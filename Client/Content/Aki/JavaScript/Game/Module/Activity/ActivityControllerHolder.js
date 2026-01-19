@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.ActivityControllerHolder = void 0;
+class ActivityControllerHolder {
+    static Clear() {
+        this.ActivitySolarSpeedController = void 0, this.ActivityInviteNewbieController = void 0, this.HonamiStoryController = void 0, this.InfrastructureController = void 0, this.ActivityRegressController = void 0, this.LifePointDrawActivityController = void 0, this.ActivityTrapDefenseController = void 0, this.ActivityFunPlayController = void 0, this.LineCrossActivityController = void 0, this.ActivityShipTowerController = void 0, this.FightPhotoController = void 0, this.PrizeDrawingController = void 0, this.ActivityPreWarmController = void 0, this.AdvanceNoticeController = void 0, this.ActivityMotorLinkageController = void 0, this.WheelTowerController = void 0, this.ActivityNewPlayerSupportController = void 0
+    }
+}(exports.ActivityControllerHolder = ActivityControllerHolder).ActivitySolarSpeedController = void 0, ActivityControllerHolder.DangoAbyssActivityController = void 0, ActivityControllerHolder.ActivityInviteNewbieController = void 0, ActivityControllerHolder.HonamiStoryController = void 0, ActivityControllerHolder.ActivityRegressController = void 0, ActivityControllerHolder.LifePointDrawActivityController = void 0, ActivityControllerHolder.ActivityTrapDefenseController = void 0, ActivityControllerHolder.InfrastructureController = void 0, ActivityControllerHolder.ActivityFunPlayController = void 0, ActivityControllerHolder.LineCrossActivityController = void 0, ActivityControllerHolder.ActivityShipTowerController = void 0, ActivityControllerHolder.FightPhotoController = void 0, ActivityControllerHolder.PrizeDrawingController = void 0, ActivityControllerHolder.ActivityPreWarmController = void 0, ActivityControllerHolder.AdvanceNoticeController = void 0, ActivityControllerHolder.ActivityMotorLinkageController = void 0, ActivityControllerHolder.MotorParkourController = void 0, ActivityControllerHolder.WheelTowerController = void 0, ActivityControllerHolder.ActivityNewPlayerSupportController = void 0;
+//# sourceMappingURL=ActivityControllerHolder.js.map

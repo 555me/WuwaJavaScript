@@ -1,0 +1,89 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.PanoramicController = void 0;
+const Log_1 = require("../../../Core/Common/Log"),
+    ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
+    GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
+    EventDefine_1 = require("../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../Common/Event/EventSystem"),
+    Global_1 = require("../../Global"),
+    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
+    ModelManager_1 = require("../../Manager/ModelManager"),
+    InputLayerHelper_1 = require("../../NewWorld/Character/Common/Component/Input/InputLayerHelper/InputLayerHelper"),
+    PanoramicDefine_1 = require("./PanoramicDefine"),
+    PANORMIC_TAG = -826780033;
+class PanoramicController extends ControllerBase_1.ControllerBase {
+    static Init() {
+        var e = super.Init();
+        return this.AVm = ModelManager_1.ModelManager.PanoramicModel, this.Onf = new InputLayerHelper_1.InputLayerHelper, this.Onf.Init(10), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicActive, this.dZm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicDisable, this.mZm), e
+    }
+    static Clear() {
+        return this.Onf && (this.Onf.Clear(), this.Onf = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPanoramicActive, this.dZm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPanoramicDisable, this.mZm), super.Clear()
+    }
+    static OnTick(e) {
+        if (!this.AVm || this.AVm?.GetPointNum() <= 0) this.AVm.SetCurrentPanoramic(void 0);
+        else if (this.IsInFight()) {
+            var r;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]进入战斗");
+            for ([, r] of this.AVm.GetPoint() ?? []) this.heg(r);
+            this.AVm.SetCurrentPanoramic(void 0, !0), this.AVm.ChangeAllPanoramicType(2), this.RemoveInputLayer()
+        } else ModelManager_1.ModelManager.PanoramicModel?.IsPanoramic || this.DVm()
+    }
+    static yWu() {
+        this.Onf?.AddInputLayer()
+    }
+    static RemoveInputLayer() {
+        this.Onf?.RemoveInputLayer()
+    }
+    static DVm() {
+        var e = this.AVm.GetPoint();
+        if (e && !(e.size <= 0)) {
+            let a = PanoramicDefine_1.PANORAMIC_MAX_ANGLE,
+                t = void 0,
+                o = -1;
+            e.forEach((e, r) => {
+                this.heg(e), e.CheckCondition() && e.Angle < a && (a = e.Angle, t = e, o = t.GetId())
+            }), this.AVm.SetCurrentPanoramic(t), t && this.yWu(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]CheckToGetNowPanoramic", ["currentPanoramic", o])
+        }
+    }
+    static heg(e) {
+        var r, a = e.Entity.GetComponent(207);
+        a && (r = a.GetInteractController(), a.ForceUpdate(), r) && r.CurrentInteractOption && (a.CanInteraction && a.IsPawnInteractive() && e.CheckInCircle() ? (e.ChangeNeedTickCheck(!0), e.ChangeSpotHidden(!1)) : (e.ChangeSpotHidden(!0), e.ChangeNeedTickCheck(!1)))
+    }
+    static InteractPawn() {
+        var e, r, a;
+        this.IsInFight() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 在战斗中") : this.CheckCanEnterCameraGuide() ? (e = this.AVm.GetCurrentPanoramic()) && e.Entity ? e.CheckCondition() ? (r = e.Entity.GetComponent(207)) && (a = r.GetInteractController()) && a.CurrentInteractOption && r.PanoramicInteract(a.CurrentInteractOption.InstanceId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn成功", ["currentPanoramic", e.GetId()]), e.ChangeSpotHidden(!0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 检查未通过", ["currentPanoramic", e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 现在的Panoramic为空") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 74, "[环视] InteractPawn 当前无法进入CameraGuide")
+    }
+    static IsInFight() {
+        return Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(215)?.HasTag(1996802261) ?? !1
+    }
+    static CheckCanEnterCameraGuide() {
+        var e = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent;
+        return !!e && e.CameraGuideController.IsCameraGuideAvailable()
+    }
+    static wdf(e) {
+        var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity,
+            a = r?.Valid && r.Entity?.GetComponent(242)?.IsOnVehicle && "Motorcycle" === r.Entity?.GetComponent(242)?.VehicleType,
+            r = a ? r.Entity?.GetComponent(242)?.VehicleEntity : void 0;
+        ModelManager_1.ModelManager.PanoramicModel && a && r && (a = r.GetComponent(254), e ? a?.HasTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) || a?.AddTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) : a?.HasTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag) && a?.RemoveTag(ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag))
+    }
+    static EnterPanoramic(r, e) {
+        ModelManager_1.ModelManager.PanoramicModel && ((ModelManager_1.ModelManager.PanoramicModel.IsPanoramic = r) && (void 0 !== e ? ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e) : (this.gXf()?.GetComponent(264)?.ExternalResetAssistInput("进入环视"), ModelManager_1.ModelManager.PanoramicModel.PlayMoveMotorTag = 1325228559)), this.wdf(r));
+        e = this.AVm?.GetPoint();
+        e && e.forEach(e => {
+            e.ChangeNeedTickCheck(!r), e.ChangeSpotHidden(r)
+        })
+    }
+    static gXf() {
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+        return e?.Valid && e.Entity?.GetComponent(242)?.IsOnVehicle && "Motorcycle" === e.Entity?.GetComponent(242)?.VehicleType ? e.Entity?.GetComponent(242)?.VehicleEntity : void 0
+    }
+}(exports.PanoramicController = PanoramicController).AVm = void 0, PanoramicController.Onf = void 0, PanoramicController.dZm = () => {
+    var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+    ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && !ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(e, PANORMIC_TAG) && ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(e, PANORMIC_TAG)
+}, PanoramicController.mZm = () => {
+    var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+    ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(e, PANORMIC_TAG) && ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(e, PANORMIC_TAG)
+};
+//# sourceMappingURL=PanoramicController.js.map

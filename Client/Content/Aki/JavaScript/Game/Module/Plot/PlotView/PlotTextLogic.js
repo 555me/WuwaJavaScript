@@ -1,0 +1,313 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.PlotTextCommonLogic = exports.PlotAudioDelegate = exports.PLAY_FLAG = void 0;
+const puerts_1 = require("puerts"),
+    UE = require("ue"),
+    AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
+    LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
+    Log_1 = require("../../../../Core/Common/Log"),
+    CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
+    CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
+    ExternalSourceSettingById_1 = require("../../../../Core/Define/ConfigQuery/ExternalSourceSettingById"),
+    InterjectionByTimberIdAndUniversalToneId_1 = require("../../../../Core/Define/ConfigQuery/InterjectionByTimberIdAndUniversalToneId"),
+    PlotAudioById_1 = require("../../../../Core/Define/ConfigQuery/PlotAudioById"),
+    SpeakerById_1 = require("../../../../Core/Define/ConfigQuery/SpeakerById"),
+    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
+    StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
+    IAction_1 = require("../../../../UniverseEditor/Interface/IAction"),
+    PublicUtil_1 = require("../../../Common/PublicUtil"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
+    UiNavigationNewController_1 = require("../../UiNavigation/New/UiNavigationNewController"),
+    GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
+    PlotAudioModel_1 = require("../PlotAudioModel"),
+    PlotOptionItem_1 = require("./PlotOptionItem"),
+    PlotPortraitItem_1 = require("./PlotPortraitItem"),
+    PlotView_1 = require("./PlotView"),
+    MAX_LOAD_AUDIO_TIME = 3e3,
+    BREAK_TIME = 1e3,
+    OPTIONHEIGHT_OFFSET = 265;
+exports.PLAY_FLAG = 8;
+class PlotAudioDelegate {
+    constructor() {
+        this.AudioDelegate = void 0, this.AudioDelegateEnable = !1, this.Callback = void 0, this.sZi = (t, i) => {
+            this.AudioDelegateEnable ? 3 === t && (t = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 21, "回调音频时长", ["", t.Duration]), this.Callback(t.Duration)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 17, "回调没移除成功")
+        }
+    }
+    Init(t) {
+        this.Callback = t
+    }
+    Clear() {
+        this.Disable(), this.Callback = void 0
+    }
+    Enable() {
+        this.AudioDelegateEnable || (this.AudioDelegate = (0, puerts_1.toManualReleaseDelegate)(this.sZi), this.AudioDelegateEnable = !0)
+    }
+    Disable() {
+        void 0 !== this.AudioDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.sZi), this.AudioDelegate = void 0), this.AudioDelegateEnable = !1
+    }
+}
+exports.PlotAudioDelegate = PlotAudioDelegate;
+class PlotTextCommonLogic {
+    constructor(t, i, s, e, o, h, r, n, l, a, _, d, m) {
+        this.PlotItem = t, this.NpcName = i, this.NpcTitle = s, this.PlotContent = e, this.LineItem = o, this.TextScrollView = h, this.Parent = r, this.LayOutBase = n, this.OptionItemBase = l, this.OptionLimitBar = a, this.UiViewSequence = _, this.BlockOption = d, this.OptionAdjustItem = m, this.CurrentContent = void 0, this.$bn = "", this.Nra = 0, this.znu = void 0, this.ceo = void 0, this.neo = void 0, this.meo = !1, this.CurOption = new Array, this.QMa = void 0, this.WUm = 0, this.QUm = 0, this.KUm = -1, this.XUm = !1, this.MuteTimeLimitedOption = !1, this.YUm = !1, this.TRn = () => {
+            this.meo || (this.ceo?.SetActive(!1), this.OptionLimitBar?.GetRootComponent().SetUIActive(!1))
+        }, this.beo = () => {
+            var t = new PlotOptionItem_1.PlotOptionItem(this.Parent);
+            return t.BindOnHover(this.qeo), t.BindOnUnHover(this.zUm), t
+        }, this.zUm = t => {
+            this.YUm || t.SetSelectedDisplay(!1)
+        }, this.qeo = t => {
+            this.neo?.SetSelectedDisplay(!1), (this.neo = t).SetSelectedDisplay(!0)
+        }, this.Geo = () => {
+            if (this.YUm) {
+                this.neo?.SetSelectedDisplay(!1);
+                var i = this.ceo.GetDisplayGridEndIndex();
+                for (let t = 0; t <= i; t++) {
+                    var s = this.ceo.GetLayoutItemByIndex(t);
+                    if (s?.GetActive() && !(t < i && s.CheckToggleGray())) return this.neo = s, this.neo?.SetSelectedDisplay(!0), void UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(this.neo.GetToggleItem().GetRootComponent(), !0)
+                }
+            }
+        }, this.JUm = () => {
+            this.ZUm(!1)
+        }, this.PlayDelayTime = void 0, this.K2n = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.uZi = void 0, this.Q2n = 1, this.X2n = !1, this.y$t = !1, this.$2n = !1, this.Y2n = void 0, this.Fbn = 0, this.Vbn = 0, this.Hbn = void 0, this.jbn = void 0, this.Wbn = () => {
+            if (this.Y2n = void 0, this.Kbn(), this.TextScrollView) {
+                var e = this.PlotContent.GetTextRenderSize().Y,
+                    o = this.TextScrollView.GetRootComponent();
+                if (e <= this.Nra) o.SetHeight(this.Nra), this.OptionAdjustItem?.SetHeight(this.Nra + OPTIONHEIGHT_OFFSET);
+                else {
+                    var h = this.PlotContent.GetRenderLineNum(),
+                        r = this.PlotContent.GetFontSpaceFinal().Y;
+                    if (h <= 6) o.SetHeight(e + r), this.OptionAdjustItem?.SetHeight(e + r + OPTIONHEIGHT_OFFSET);
+                    else {
+                        let i = 0;
+                        for (let t = 1; t <= 6; t++) i += this.PlotContent.GetRenderLineHeight(t) + r;
+                        o.SetHeight(i), this.OptionAdjustItem?.SetHeight(i + OPTIONHEIGHT_OFFSET);
+                        e = this.Qbn();
+                        let t = CommonParamById_1.configCommonParamById.GetIntConfig("PlotAutoScrollDelayCharNum") ?? 25;
+                        var o = this.PlotContent.GetDisplayCharLength(),
+                            n = (t = o <= t ? this.PlotContent.GetRenderLineCharNum(0) : t) / e * 1e3,
+                            o = o - t;
+                        let s = o;
+                        1 < h && (s = o - this.PlotContent.GetRenderLineCharNum(0)), this.Fbn = s / e * 1e3, this.jbn = TimerSystem_1.GameplayTimerSystem.Delay(this.Xbn, n)
+                    }
+                }
+            }
+        }, this.Xbn = () => {
+            this.Vbn = 0;
+            this.Hbn = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+                var t = this.Vbn / this.Fbn;
+                this.TextScrollView?.SetScrollProgress(t), 1 <= t && TimerSystem_1.GameplayTimerSystem.Has(this.Hbn) && TimerSystem_1.GameplayTimerSystem.Remove(this.Hbn), this.Vbn += 100
+            }, 100)
+        }, this.cZi = void 0, this.mZi = void 0, this.SubtitleAnimationTimer = void 0, this.IsInteraction = !1, this.IsTextAnimPlaying = !1, this.dZi = void 0, this.CZi = () => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 打字机结束"), this.cZi.GetPlayTween().from = 1, this.gZi(), this.IsTextAnimPlaying = !1, this.y$t = !0, this.dZi?.()
+        }, this.fZi = void 0, this.PlotItem.SetUIActive(!1), this.LineItem.SetUIActive(!1), this.cZi = this.PlotContent.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.mZi = this.PlotContent.GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio, this.Nra = h?.GetRootComponent()?.GetHeight() ?? 174, this.meo = !1, this.OptionLimitBar?.GetRootComponent().SetUIActive(!1), this.BlockOption?.SetUIActive(!1), this.LayOutBase && this.OptionItemBase && (this.OptionItemBase.SetUIActive(!1), this.LayOutBase.RootUIComp.SetAlpha(1), this.ceo = new GenericLayout_1.GenericLayout(this.LayOutBase, this.beo, this.OptionItemBase.GetOwner()), this.ceo.SetActive(!1)), this.UiViewSequence?.AddSequenceFinishEvent("ChoiceClose", this.TRn), this.YUm = this.Parent instanceof PlotView_1.PlotView
+    }
+    get Options() {
+        return this.ceo?.GetLayoutItemList()
+    }
+    get HasOptions() {
+        return !(!this.CurrentContent || !this.CurrentContent.Options) && 0 !== this.CurrentContent.Options.length
+    }
+    get InteractController() {
+        if (this.Parent instanceof PlotView_1.PlotView) return this.Parent.InteractController
+    }
+    OnBeforeHide() {
+        this.ClearPlotContent(), this.QMa?.Remove(), this.QMa = void 0, this.OptionLimitBar?.GetRootComponent().SetUIActive(!1), this.ceo?.SetActive(!1)
+    }
+    Clear() {
+        this.gZi(), this.ClearCurPlayAudio(), ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon && (ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon = !1, this.fZi?.Destroy(), this.fZi = void 0), this.Y2n?.Remove(), this.Y2n = void 0, this.Kbn(), this.b1u(!1), this.znu = void 0
+    }
+    ShowOptions() {
+        this.HasOptions && (ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.SetOptionsShow(!0), this.CurOption = this.jeo(this.CurrentContent.Options), this.ceo.RefreshByData(this.CurOption, this.Geo), this.exm())
+    }
+    ClearOptions() {
+        this.CurOption.length = 0, this.SetOptionsShow(!1), this.neo = void 0
+    }
+    SetOptionsShow(t) {
+        t !== this.meo && ((this.meo = t) ? (this.ceo.SetActive(!0), this.UiViewSequence?.PlaySequence("ChoiceStart"), this.BlockOption && (this.BlockOption.SetUIActive(!0), this.QMa = TimerSystem_1.TimerSystem.Delay(() => {
+            this.BlockOption.SetUIActive(!1), this.QMa = void 0
+        }, ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.ProtectOptionTime))) : (this.UiViewSequence?.PlaySequence("ChoiceClose"), this.BlockOption && (this.BlockOption.SetUIActive(!1), this.QMa?.Remove(), this.QMa = void 0)))
+    }
+    jeo(i) {
+        var s = new Array;
+        for (let t = 0; t < i.length; t++) {
+            var e = i[t],
+                o = ModelManager_1.ModelManager.PlotModel.CheckOptionCondition(e, t, this.CurrentContent);
+            (o || e.OptionLockTip) && s.push({
+                Config: e,
+                ConditionCheck: o,
+                OnClick: () => {
+                    this.JUm()
+                }
+            })
+        }
+        return s
+    }
+    exm() {
+        var t;
+        this.CurOption && this.CurrentContent?.TimeLimitOptionGroup && "Default" === this.CurrentContent.TimeLimitOptionGroup.Style.Type && ((t = this.CurrentContent.TimeLimitOptionGroup.Style).TimeLimit <= 0 || t.TimeoutOptionIndex >= this.CurrentContent.Options.length || t.TimeoutOptionIndex < 0 ? ControllerHolder_1.ControllerHolder.FlowController.LogError("限时选项配置错误") : (this.KUm = t.TimeoutOptionIndex, this.WUm = t.TimeLimit * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.QUm = 0, this.OptionLimitBar?.GetRootComponent().SetUIActive(!0), this.OptionLimitBar?.SetValue(1), this.XUm = !0))
+    }
+    ZUm(t = !1) {
+        var i;
+        this.XUm && (this.XUm = !1, t && ((i = this.Options.find(t => t.OptionIndex === this.KUm)) ? i.OptionClick() : (ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.CurrentContent.Id, this.KUm), i = this.CurrentContent.Options[this.KUm], ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.KUm, i.Actions))), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[Subtitle] 限时选项完成", ["id", this.CurrentContent.Id], ["bSelected", t]), this.WUm = 0, this.QUm = 0, this.KUm = -1)
+    }
+    InitInteractOptions() {
+        var t;
+        this.InteractController && (ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.SetOptionsShow(!0), t = this.InteractController.ShowOptions, this.ceo.RefreshByData(t, this.Geo))
+    }
+    UpdatePlotSubtitle(t) {
+        let i = !1;
+        (i = "SystemOption" === t.Type ? t.OptionConfig.KeepPreTalkItem ?? !1 : i) || this.ClearPlotContent(), this.IsInteraction = !1, this.PlaySubtitle(t)
+    }
+    ClearPlotContent() {
+        this.b1u(!1), this.uZi = void 0, this.X2n = !1, this.y$t = !1, this.$2n = !1, this.Q2n = 1, this.gZi(), this.ClearCurPlayAudio(), this.Kbn(), this.Y2n?.Remove(), this.Y2n = void 0, this.CurrentContent = void 0
+    }
+    pZi(t = !0) {
+        if (!this.$2n && this.CurrentContent.UniversalTone) {
+            var i = this.CurrentContent.UniversalTone.TimberId || this.uZi?.TimberId,
+                s = this.CurrentContent.UniversalTone.UniversalToneId;
+            if (i && s) {
+                var e = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(i, s);
+                if (e) return this.vZi(e, t), !0
+            }
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "通用语气配置无法获取，策划检查配置", ["timberId", i], ["universalToneId", s])
+        }
+        return !1
+    }
+    b1u(t) {
+        t ? (this.MZi(this.CurrentContent.TalkAkEvent), this.znu = this.CurrentContent.TalkEndAkEvent) : (this.MZi(this.znu), this.znu = void 0)
+    }
+    MZi(t) {
+        var i, s;
+        t && (i = (0, AudioSystem_1.parseAudioEventPath)(t.AkEvent)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 播放音频事件", ["name", i]), t.Type === IAction_1.EPostAkEvent.Global ? AudioSystem_1.AudioSystem.PostEvent(i) : t.Type === IAction_1.EPostAkEvent.Target && (t = t.EntityId, (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) ? (s = s.Entity.GetComponent(1)?.Owner)?.IsValid() ? AudioSystem_1.AudioSystem.PostEvent(i, s) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "未能获取到该实体对应的有效Actor", ["entityId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "实体不存在", ["entityId", t])))
+    }
+    EZi() {
+        if (this.$2n) return !1;
+        if (this.$bn !== LanguageSystem_1.LanguageSystem.PackageAudio && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 恢复时：音频切换了语言，重播"), this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio, this.ClearCurPlayAudio()), this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 恢复时：恢复音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 2, {
+            TransitionDuration: BREAK_TIME
+        }), this.hZi();
+        else if (this.K2n) this.K2n.Resume();
+        else {
+            var t = this.CurrentContent.PlayVoice ? PlotAudioById_1.configPlotAudioById.GetConfig(this.CurrentContent.TidTalk) : void 0;
+            if (!t) return !1;
+            const s = t.TailTime < 0 ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AudioEndDelay : t.TailTime;
+            var i = ExternalSourceSettingById_1.configExternalSourceSettingById.GetConfig(t.ExternalSourceSetting);
+            const e = PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(t);
+            t = (0, AudioSystem_1.parseAudioEventPath)(i.SubtitleEvent);
+            PlotTextCommonLogic.Ybn++;
+            const o = PlotTextCommonLogic.Ybn;
+            this.lZi = AudioSystem_1.AudioSystem.PostEvent(t, void 0, {
+                ExternalSourceName: i.SubtitleSrc,
+                ExternalSourceMediaName: e,
+                CallbackMask: 1048584,
+                CallbackHandler: (t, i) => {
+                    o !== PlotTextCommonLogic.Ybn ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 废弃的音频回调", ["id", o], ["mediaName", e], ["type", t]) : 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 音频播放完毕", ["mediaName", e]), this.$2n = !0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, PlotTextCommonLogic.Ybn++) : 3 === t && (this.PlayDelayTime = i.Duration + s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 音频播放开始", ["mediaName", e], ["duration", this.PlayDelayTime]), this.aZi(), ModelManager_1.ModelManager.PlotModel.PlotTemplate.HandleMouthAnim(this.CurrentContent), this.X2n || this.hZi())
+                }
+            }), this.K2n = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotTextLogic] 加载剧情音频超时，直接显示剧情文本"), this.ClearCurPlayAudio(), this.PlayDelayTime = void 0, this.hZi()
+            }, MAX_LOAD_AUDIO_TIME)
+        }
+        return !0
+    }
+    vZi(t, s) {
+        if (this.K2n) this.K2n.Resume();
+        else if (this.$bn !== LanguageSystem_1.LanguageSystem.PackageAudio && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 恢复时：音频切换了语言，重播"), this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio, this.ClearCurPlayAudio()), this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 恢复时：恢复音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 2, {
+            TransitionDuration: BREAK_TIME
+        }), s && this.hZi();
+        else {
+            const e = (0, AudioSystem_1.parseAudioEventPath)(t.AkEvent),
+                o = PlotTextCommonLogic.Ybn;
+            this.lZi = AudioSystem_1.AudioSystem.PostEvent(e, void 0, {
+                CallbackMask: 1048584,
+                CallbackHandler: (t, i) => {
+                    o !== PlotTextCommonLogic.Ybn ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotViewHud] 废弃的音频回调", ["id", o], ["eventName", e], ["type", t]) : 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 音频播放完毕", ["eventName", e]), this.$2n = !0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, PlotTextCommonLogic.Ybn++) : 3 === t && (this.PlayDelayTime = i.Duration, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 音频播放开始", ["eventName", e], ["duration", this.PlayDelayTime]), this.aZi(), !this.X2n) && s && this.hZi()
+                }
+            }), s && (this.K2n = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 17, "加载通用语气音频超时，直接显示剧情文本"), this.ClearCurPlayAudio(), this.PlayDelayTime = void 0, this.hZi()
+            }, MAX_LOAD_AUDIO_TIME))
+        }
+    }
+    ClearCurPlayAudio() {
+        this.aZi(), PlotTextCommonLogic.Ybn++, AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0, {
+            TransitionDuration: 0
+        }), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE
+    }
+    aZi() {
+        TimerSystem_1.GameplayTimerSystem.Has(this.K2n) && TimerSystem_1.GameplayTimerSystem.Remove(this.K2n), this.K2n = void 0
+    }
+    PlaySubtitle(t) {
+        var i;
+        this.CurrentContent = t, this.b1u(!0), "Option" === this.CurrentContent.Type || "SystemOption" === this.CurrentContent.Type ? (this.ClearCurPlayAudio(), this.pZi(!1)) : (i = this.CurrentContent.CaptionParams, this.uZi = SpeakerById_1.configSpeakerById.GetConfig(this.CurrentContent.WhoId), i && !i.StartTime ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "配置了字幕参数的无法播放语音", ["id", t?.Id], ["param", t?.CaptionParams]), this.hZi(i.TotalTime, i.IntervalTime)) : this.EZi() || this.pZi() || this.hZi())
+    }
+    PauseSubtitle() {
+        this.CurrentContent && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 暂停字幕"), this.X2n = !0, this.K2n ? (this.K2n.Pause(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 暂停时：音频加载中")) : (this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 1, {
+            TransitionDuration: BREAK_TIME
+        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 暂停时：音频播放中"), this.Y2n?.Remove(), this.Y2n = void 0, this.Kbn(), this.SubtitleAnimationTimer && (this.Q2n = this.mZi.GetSelectorOffset(), this.cZi.Stop(), this.SubtitleAnimationTimer.Pause(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 暂停时：打字机播放中", ["offset", this.Q2n])))
+    }
+    ResumeSubtitle(t) {
+        this.X2n = !1, this.PlaySubtitle(t)
+    }
+    hZi(t, i) {
+        this.SZi(), this.yZi(), this.IZi(t, i), this.Y2n = TimerSystem_1.GameplayTimerSystem.Next(this.Wbn)
+    }
+    SZi() {
+        var t;
+        this.PlotItem.SetUIActive(!0), this.CurrentContent.Type && "Talk" !== this.CurrentContent.Type || "InnerVoice" === this.CurrentContent.Style?.Type ? (this.LineItem.SetUIActive(!1), this.NpcName.SetUIActive(!1), this.NpcTitle.SetUIActive(!1)) : (this.LineItem.SetUIActive(!0), t = PublicUtil_1.PublicUtil.GetConfigTextByTable(0, this.uZi.Id), StringUtils_1.StringUtils.IsEmpty(t) ? this.NpcName.SetUIActive(!1) : (this.NpcName.SetUIActive(!0), this.NpcName.SetText(t)), t = PublicUtil_1.PublicUtil.GetConfigTextByTable(1, this.uZi.Id), StringUtils_1.StringUtils.IsEmpty(t) ? this.NpcTitle.SetUIActive(!1) : (this.NpcTitle.SetUIActive(!0), this.NpcTitle.SetText(t)))
+    }
+    yZi() {
+        if ("NoTextItem" === this.CurrentContent.Type) this.PlotContent.SetUIActive(!1);
+        else {
+            this.PlotContent.SetUIActive(!0);
+            let t = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.CurrentContent.TidTalk);
+            StringUtils_1.StringUtils.IsEmpty(t) && (ControllerHolder_1.ControllerHolder.FlowController.LogError("字幕为空", ["id", this.CurrentContent.TidTalk]), t = this.CurrentContent.TidTalk);
+            var i = "LevelD" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel;
+            t = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(t, i), this.PlotContent.SetGameRichText(!0), this.PlotContent.SetText(t)
+        }
+    }
+    Qbn() {
+        return this.IsInteraction ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedInteraction : "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedLevelC : ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedLevelD
+    }
+    Kbn() {
+        TimerSystem_1.GameplayTimerSystem.Has(this.Hbn) && TimerSystem_1.GameplayTimerSystem.Remove(this.Hbn), TimerSystem_1.GameplayTimerSystem.Has(this.jbn) && TimerSystem_1.GameplayTimerSystem.Remove(this.jbn)
+    }
+    IZi(i, s) {
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "CD级", ["字幕：", this.PlotContent.GetText()]), this.cZi)
+            if (this.SubtitleAnimationTimer) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 恢复时：恢复打字机动画", ["offset", this.Q2n]), this.SubtitleAnimationTimer.Resume(), this.cZi.GetPlayTween().from = this.Q2n, this.cZi.GetPlayTween().duration *= this.Q2n, this.cZi.Play();
+            else if (this.y$t) this.mZi.SetSelectorOffset(0);
+        else {
+            var e = this.PlotContent.GetDisplayCharLength();
+            this.cZi.Stop();
+            let t = 1;
+            t = i || (this.IsInteraction ? e / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedInteraction : "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? e / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedLevelC : e / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedLevelD), this.mZi.SetSelectorOffset(1), this.cZi.GetPlayTween().duration = t, this.cZi.Play(), this.IsTextAnimPlaying = !0, t *= CommonDefine_1.MILLIONSECOND_PER_SECOND, s ? this.PlayDelayTime = s * CommonDefine_1.MILLIONSECOND_PER_SECOND : this.PlayDelayTime ? this.PlayDelayTime = this.PlayDelayTime - t : this.PlayDelayTime = 0, this.TZi(t)
+        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 18, "找不到字幕动画组件"), this.CZi()
+    }
+    TZi(t) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 打字机开始", ["duration", t]), this.gZi();
+        t = Math.max(t, TimerSystem_1.MIN_TIME);
+        this.SubtitleAnimationTimer = TimerSystem_1.GameplayTimerSystem.Delay(this.CZi, t)
+    }
+    gZi() {
+        TimerSystem_1.GameplayTimerSystem.Has(this.SubtitleAnimationTimer) && TimerSystem_1.GameplayTimerSystem.Remove(this.SubtitleAnimationTimer), this.SubtitleAnimationTimer = void 0
+    }
+    SetPlotContentAnimFinishCallback(t) {
+        this.dZi = t
+    }
+    ForceSkipPlotContentAnim() {
+        this.cZi.Stop(), this.mZi.SetSelectorOffset(0), this.Kbn(), this.TextScrollView?.SetScrollProgress(1), this.CZi()
+    }
+    GetPlotContentAnimDuration() {
+        return this.cZi.GetPlayTween().duration
+    }
+    HandlePortraitVisible(t, i, s) {
+        i && s && (i.Visible && !ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon ? (ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon = !0, this.fZi = new PlotPortraitItem_1.PlotPortraitItem, this.fZi.OpenAsync(t, i.HeadStyleConfig).finally(s)) : i.Visible && ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon ? (this.fZi.CloseAsync(), this.fZi = new PlotPortraitItem_1.PlotPortraitItem, this.fZi.OpenAsync(t, i.HeadStyleConfig).finally(s)) : !i.Visible && ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon ? (ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon = !1, this.fZi.CloseAsync().finally(s), this.fZi = void 0) : s())
+    }
+    async DestroyPortraitItem() {
+        ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon && (ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon = !1, await this.fZi.CloseAsync(), this.fZi = void 0)
+    }
+    OnTick(t) {
+        this.XUm && !this.MuteTimeLimitedOption && (this.QUm += t, this.OptionLimitBar?.SetValue(1 - this.QUm / this.WUm), this.QUm >= this.WUm) && this.ZUm(!0)
+    }
+}(exports.PlotTextCommonLogic = PlotTextCommonLogic).Ybn = 0;
+//# sourceMappingURL=PlotTextLogic.js.map

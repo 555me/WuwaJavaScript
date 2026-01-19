@@ -1,0 +1,19 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.UiModelSystem = void 0;
+const UiModelDefine_1 = require("../Define/UiModelDefine"),
+    UiModelBase_1 = require("./UiModelBase");
+class UiModelSystem {
+    static CreateUiModelByUseWay(e, i) {
+        var t = (0, UiModelDefine_1.getUiModelCreateDataPreDefine)()[e];
+        return this.CreateUiModelByCreateData(t, i, e)
+    }
+    static CreateUiModelByCreateData(e, i, t) {
+        var s = new UiModelBase_1.UiModelBase(this.Xwm++, t);
+        for (const o of e.Components) s.AddComponent(o);
+        t = s.CheckGetComponent(0), t && (t.ModelType = e.ModelType, t.ModelActorType = e.ModelActorType, t.ModelUseWay = e.ModelUseWay), t = s.CheckGetComponent(1);
+        return t && (t.Actor = i), s
+    }
+}(exports.UiModelSystem = UiModelSystem).Xwm = 0;
+//# sourceMappingURL=UiModelSystem.js.map

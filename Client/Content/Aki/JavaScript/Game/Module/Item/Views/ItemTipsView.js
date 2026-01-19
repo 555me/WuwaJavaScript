@@ -1,0 +1,90 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.ItemTipsView = void 0;
+const UE = require("ue"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
+    UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
+    UiInteractLogReport_1 = require("../../../Ui/LogReport/UiInteractLogReport"),
+    ItemTipsComponent_1 = require("../../Common/ItemTips/ItemTipsComponent"),
+    ItemTipsUtilTool_1 = require("../../Common/ItemTips/ItemTipsUtilTool"),
+    HonamiStoryItemTipsComponent_1 = require("../../HonamiStory/View/Backpack/Item/HonamiStoryItemTipsComponent"),
+    PersonalCardPreviewComponent_1 = require("../../Personal/View/PersonalCardPreviewComponent"),
+    PersonalPlayerTitlePreviewComponent_1 = require("../../Personal/View/PersonalPlayerTitlePreviewComponent"),
+    PowerTipsItem_1 = require("../../Power/SubViews/PowerTipsItem");
+class ItemTipsView extends UiViewBase_1.UiViewBase {
+    constructor() {
+        super(...arguments), this.IncId = 0, this.ConfigId = 0, this.ExtraParam = void 0, this.UiTipsType = "ItemTipsComponent", this.TipsProxy = void 0, this.f7d = () => {
+            UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(11), this.DoCloseMe()
+        }, this.DoCloseMe = () => {
+            this.CloseMe()
+        }
+    }
+    OnRegisterComponent() {
+        this.ComponentRegisterInfos = [
+            [0, UE.UIButtonComponent],
+            [1, UE.UIItem]
+        ], this.BtnBindInfo = [
+            [0, this.f7d]
+        ]
+    }
+    async OnBeforeStartAsync() {
+        let e = void 0;
+        if (ModelManager_1.ModelManager.ItemTipsModel.SharpTempOpenParam ? (e = ModelManager_1.ModelManager.ItemTipsModel.SharpTempOpenParam, ModelManager_1.ModelManager.ItemTipsModel.SharpTempOpenParam = void 0) : e = this.OpenParam, this.IncId = e?.ItemUid, this.ConfigId = e.ItemId, this.ExtraParam = e.ExtraParam, "OpenTitlePreviewView" === this.ExtraParam) await this.pVd(e.ItemId);
+        else {
+            var t = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataByPram(e);
+            if (t) switch (this.UiTipsType = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsUiType(t.ItemType), this.UiTipsType) {
+                case "ItemTipsComponent":
+                    await this.DDl(t);
+                    break;
+                case "PowerTipsItem":
+                    await this.ADl(t);
+                    break;
+                case "PersonalCardPreviewComponent":
+                    await this.xDl(t);
+                    break;
+                case "HonamiStoryTipsItem":
+                    await this.bhm(t)
+            }
+        }
+    }
+    async DDl(e) {
+        var t = new ItemTipsComponent_1.ItemTipsComponent;
+        await t.CreateByResourceIdAsync("UiItem_TipsScreenTips", this.GetItem(1)), (this.TipsProxy = t).Refresh(e), void 0 === this.IncId && t.SetTipsComponentLockButton(!1)
+    }
+    async ADl(e) {
+        var t = new PowerTipsItem_1.PowerTipsItem;
+        await t.CreateByResourceIdAsync("UiItem_ItemTips1", this.GetItem(1)), (this.TipsProxy = t).SetBackBackCallBack(this.DoCloseMe), t.Refresh(e)
+    }
+    async xDl(e) {
+        var t = new PersonalCardPreviewComponent_1.PersonalCardPreviewComponent;
+        await t.CreateByResourceIdAsync("UiView_CardPreview", this.GetItem(1)), (this.TipsProxy = t).Refresh(e)
+    }
+    async bhm(e) {
+        var t = new HonamiStoryItemTipsComponent_1.HonamiStoryItemTipsComponent;
+        await t.CreateByResourceIdAsync("UiItem_TipHonamiStoryItem", this.GetItem(1)), (this.TipsProxy = t).Refresh(e)
+    }
+    async pVd(e) {
+        var t = new PersonalPlayerTitlePreviewComponent_1.PersonalPlayerTitlePreviewComponent;
+        await t.CreateByResourceIdAsync("UiItem_TitlesPreview", this.GetItem(1)), (this.TipsProxy = t).Refresh(e)
+    }
+    OnBeforeShow() {
+        this.TipsProxy?.SetActive(!0)
+    }
+    OnAddEventListener() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeChildView, this.DoCloseMe)
+    }
+    OnRemoveEventListener() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeChildView, this.DoCloseMe)
+    }
+    OnBeforeDestroy() {
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseItemTips, this.ConfigId, this.IncId)
+    }
+    async OnPlayingCloseSequenceAsync() {
+        await this.TipsProxy?.PlayCloseSequence(), this.TipsProxy?.SetActive(!1)
+    }
+}
+exports.ItemTipsView = ItemTipsView;
+//# sourceMappingURL=ItemTipsView.js.map

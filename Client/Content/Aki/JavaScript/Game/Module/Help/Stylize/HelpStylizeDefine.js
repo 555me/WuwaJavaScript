@@ -1,0 +1,24 @@
+"use strict";
+var EHelpStylizeType;
+
+function createDefaultRecord(t) {
+    const p = {};
+    return Object.values(EHelpStylizeType).forEach(e => {
+        p[e] = t
+    }), p
+}
+Object.defineProperty(exports, "__esModule", {
+        value: !0
+    }), exports.helpStylizeType2PopFrameType = exports.helpPopUpViewStylizeMap = exports.EHelpStylizeType = void 0,
+    function(e) {
+        e[e.None = 0] = "None", e[e.FloroRanch = 1] = "FloroRanch"
+    }(EHelpStylizeType = exports.EHelpStylizeType || (exports.EHelpStylizeType = {}));
+const defaultPopFrameTypeMap = createDefaultRecord(void 0),
+    defaultStylizeMap = createDefaultRecord("HelpView");
+exports.helpPopUpViewStylizeMap = {
+    ...defaultStylizeMap,
+    [EHelpStylizeType.FloroRanch]: "FloroRanchHelpView"
+}, exports.helpStylizeType2PopFrameType = {
+    ...defaultPopFrameTypeMap
+};
+//# sourceMappingURL=HelpStylizeDefine.js.map

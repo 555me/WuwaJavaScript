@@ -1,0 +1,51 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.MotorcycleControlMobilePanel = void 0;
+const UE = require("ue"),
+    Log_1 = require("../../../../../Core/Common/Log"),
+    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
+    TouchUiEditApplyHelper_1 = require("../../../../InputSettings/TouchUiEdit/TouchUiEditApplyHelper"),
+    MotorcycleControlPanelBase_1 = require("./MotorcycleControlPanelBase"),
+    MotorcycleJoystick_1 = require("./MotorcycleJoystick"),
+    MotorcycleSkillButtonMobilePanel_1 = require("./MotorcycleSkillButtonMobilePanel");
+class MotorcycleControlMobilePanel extends MotorcycleControlPanelBase_1.MotorcycleControlPanelBase {
+    constructor() {
+        super(...arguments), this.aza = void 0, this.TJe = void 0, this.FXf = e => {
+            2 === e && this.RCd()
+        }
+    }
+    OnRegisterComponent() {
+        this.ComponentRegisterInfos = [
+            [0, UE.UIItem],
+            [1, UE.UIItem]
+        ]
+    }
+    async OnBeforeStartAsync() {
+        this.InitChildType(41), await Promise.all([this.lJm(), this.XJe()])
+    }
+    async lJm() {
+        this.aza = new MotorcycleSkillButtonMobilePanel_1.MotorcycleSkillButtonMobilePanel, await this.aza.CreateByActorAsync(this.GetItem(0).GetOwner())
+    }
+    async XJe() {
+        this.TJe = new MotorcycleJoystick_1.MotorcycleJoystick, await this.TJe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner(), this.RootItem)
+    }
+    OnBeforeShow() {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]手机端操作界面显示"), super.OnBeforeShow(), this.aza?.SetVisible(0, !0), this.RCd(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTouchUiEditSave, this.FXf)
+    }
+    OnBeforeHide() {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]手机端操作界面隐藏"), super.OnBeforeHide(), this.aza?.SetVisible(0, !1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTouchUiEditSave, this.FXf)
+    }
+    Tick(e) {
+        this.IsShowOrShowing && (this.aza?.Tick(e), this.TJe?.Tick(e))
+    }
+    OnBeforeDestroy() {
+        super.OnBeforeDestroy(), this.aza?.Destroy(), this.aza = void 0, this.TJe?.Destroy(), this.TJe = void 0, super.Reset()
+    }
+    RCd() {
+        TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.aza, "UiItem_MotorcycleMobileKey"), TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.TJe, "UiItem_MotorcycleJoystickEdit")
+    }
+}
+exports.MotorcycleControlMobilePanel = MotorcycleControlMobilePanel;
+//# sourceMappingURL=MotorcycleControlMobilePanel.js.map

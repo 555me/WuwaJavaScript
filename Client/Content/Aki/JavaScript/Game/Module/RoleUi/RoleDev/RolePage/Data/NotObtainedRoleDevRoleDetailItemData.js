@@ -1,0 +1,109 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.NotObtainedRoleDevRoleDetailItemData = void 0;
+const ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../../../Manager/ModelManager"),
+    ItemDefines_1 = require("../../../../Item/Data/ItemDefines"),
+    RoleDevUtils_1 = require("../../RoleDevUtils");
+class NotObtainedRoleDevRoleDetailItemData {
+    constructor() {
+        this.E1d = []
+    }
+    InitByRoleId(e) {
+        this.E1d = [];
+        var t = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).RoleLevel,
+            a = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).RoleBreachLevel;
+        this.kyd(e, 1, t), this.Oyd(e, 0, a)
+    }
+    kyd(e, t, a) {
+        e = this.b1d(e, t, a);
+        e && this.E1d.push(e)
+    }
+    Oyd(e, t, a) {
+        e = this.R1d(e, t, a);
+        if (e)
+            for (const r of e) this.E1d.push(r)
+    }
+    b1d(e, t, a) {
+        if (!(a <= t)) return t = this.t9d(e, t, a), a = this.W7d(), a = this.$vd(a, t), this.Q7d(e, a)
+    }
+    t9d(t, a, r) {
+        let i = 0;
+        for (let e = a; e <= r; e++) i += ModelManager_1.ModelManager.RoleModel.GetRoleLevelUpExp(t, e);
+        return i
+    }
+    W7d() {
+        var e = ModelManager_1.ModelManager.RoleModel.GetExpItemInInventory();
+        return this.J7d(e)
+    }
+    J7d(e) {
+        return e.sort((e, t) => {
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
+            return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
+        })
+    }
+    Q7d(e, t) {
+        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t);
+        return RoleDevUtils_1.RoleDevUtils.BuildDetailItemData(e, t, 1)[0]
+    }
+    $vd(e, t) {
+        var a = [],
+            r = this.i9d(e, t, a, 0);
+        return this.r9d(e, t, a, r), a
+    }
+    i9d(e, t, a, r) {
+        let i = r;
+        for (const o of e) {
+            if (i >= t) break;
+            var l = ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(o.ItemId),
+                s = Math.ceil((t - i) / l),
+                s = Math.min(s, o.Count);
+            0 < s && (a.push({
+                ItemId: o.ItemId,
+                RequiredCount: s
+            }), i += s * l)
+        }
+        return i
+    }
+    r9d(e, t, a, r) {
+        var i;
+        t <= r || (e = e[e.length - 1], i = ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e.ItemId), t = Math.ceil((t - r) / i), a.push({
+            ItemId: e.ItemId,
+            RequiredCount: t
+        }))
+    }
+    R1d(e, t, a) {
+        if (!(a <= t)) {
+            t = this.o9d(e, t, a);
+            if (0 !== t.length) return this.X7d(e, t)
+        }
+    }
+    o9d(t, a, r) {
+        var i = [];
+        for (let e = a + 1; e <= r; e++) {
+            var l = ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachConfig(t, e);
+            l && this.n9d(l, i)
+        }
+        return i
+    }
+    n9d(e, t) {
+        for (var [a, r] of e.BreachConsume) a !== ItemDefines_1.EItemId.Gold && this.s9d(t, a, r)
+    }
+    s9d(e, t, a) {
+        var r = e.find(e => e.ItemId === t);
+        r ? r.RequiredCount += a : e.push({
+            ItemId: t,
+            RequiredCount: a
+        })
+    }
+    X7d(e, t) {
+        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils.BuildDetailItemData(e, t, 1);
+        return 0 < e.length ? e : []
+    }
+    get DetailItems() {
+        return this.E1d
+    }
+}
+exports.NotObtainedRoleDevRoleDetailItemData = NotObtainedRoleDevRoleDetailItemData;
+//# sourceMappingURL=NotObtainedRoleDevRoleDetailItemData.js.map

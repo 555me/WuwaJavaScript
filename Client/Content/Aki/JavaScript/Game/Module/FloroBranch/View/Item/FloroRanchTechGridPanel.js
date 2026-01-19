@@ -1,0 +1,38 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.FloroRanchTechGridPanel = void 0;
+const UE = require("ue"),
+    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
+    FloroRanchTechNodeItem_1 = require("./FloroRanchTechNodeItem");
+class FloroRanchTechGridPanel extends UiPanelBase_1.UiPanelBase {
+    constructor() {
+        super(...arguments), this.b3u = [], this.ScrollViewDelegate = void 0, this.OnSelectTechNode = e => {}, this.GridIndex = 0, this.DisplayIndex = 0
+    }
+    OnRegisterComponent() {
+        this.ComponentRegisterInfos = [
+            [0, UE.UIItem],
+            [1, UE.UIItem],
+            [2, UE.UIItem]
+        ]
+    }
+    Refresh(e, s, t) {
+        for (const r of e) {
+            var o = this.GetItem(0 + r.Row),
+                i = this.b3u[r.Row];
+            if (i) i.Refresh();
+            else {
+                const h = new FloroRanchTechNodeItem_1.FloroRanchTechNodeItem(o, r, this.RootItem);
+                h.CreateThenShowByResourceIdAsync("UiItem_PastureSkillA", o).then(() => {
+                    h.OnClickCallback = this.OnSelectTechNode, h.Refresh()
+                }), this.b3u[r.Row] = h
+            }
+        }
+    }
+    Clear() {}
+    OnSelected(e) {}
+    OnDeselected(e) {}
+    GetKey(e, s) {}
+}
+exports.FloroRanchTechGridPanel = FloroRanchTechGridPanel;
+//# sourceMappingURL=FloroRanchTechGridPanel.js.map

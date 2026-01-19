@@ -1,0 +1,129 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.ActivityLongShanController = void 0;
+const LongShanActivityConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/LongShanActivityConfigByActivityId"),
+    LongShanStageById_1 = require("../../../../../Core/Define/ConfigQuery/LongShanStageById"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
+    Net_1 = require("../../../../../Core/Net/Net"),
+    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
+    LevelGeneralCommons_1 = require("../../../../LevelGamePlay/LevelGeneralCommons"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
+    ModelManager_1 = require("../../../../Manager/ModelManager"),
+    UiManager_1 = require("../../../../Ui/UiManager"),
+    LguiUtil_1 = require("../../../Util/LguiUtil"),
+    ActivityControllerBase_1 = require("../../ActivityControllerBase"),
+    ActivityLongShanData_1 = require("./ActivityLongShanData"),
+    ActivitySubViewLongShan_1 = require("./ActivitySubViewLongShan"),
+    ActivitySubViewRoleGrowing_1 = require("./RoleGrowing/ActivitySubViewRoleGrowing"),
+    ActivitySubViewSevenHills_1 = require("./SevenHills/View/ActivitySubViewSevenHills"),
+    ActivitySubViewTheme26_1 = require("./Theme26/ActivitySubViewTheme26");
+class ActivityLongShanController extends ActivityControllerBase_1.ActivityControllerBase {
+    constructor() {
+        super(...arguments), this.TOe = e => {
+            for (const t of ActivityLongShanController.wja()) t.UpdateStage(e.gMs)
+        }
+    }
+    OnGetIsOpeningActivityRelativeView() {
+        for (const t of ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_LongShanMainActivity))
+            if (!t.CheckIfInShowTime()) {
+                let e = [];
+                switch (LongShanActivityConfigByActivityId_1.configLongShanActivityConfigByActivityId.GetConfig(t.Id)?.Type) {
+                    case 2:
+                        e = ["RoleGrowingMainView", "RoleGrowingTaskView"];
+                        break;
+                    case 3:
+                        e = ["SevenHillsMainView", "SevenHillsStageTaskView"];
+                        break;
+                    case 4:
+                        e = ["Theme26MainView", "Theme26StageTaskView"]
+                }
+                for (const i of e)
+                    if (UiManager_1.UiManager.IsViewOpen(i)) return !0
+            } return !1
+    }
+    OnOpenView(e) {}
+    OnGetActivityResource(e) {
+        switch (LongShanActivityConfigByActivityId_1.configLongShanActivityConfigByActivityId.GetConfig(e.Id)?.Type) {
+            case 1:
+                return "UiItem_LongshanMain";
+            case 2:
+                return "UiItem_ActivityRoleGrowing";
+            case 3:
+                return "UiItem_QiQiuGuide";
+            case 4:
+                return "UiItem_ActivityThemeGuide26";
+            default:
+                return "UiItem_LongshanMain"
+        }
+    }
+    OnCreateSubPageComponent(e) {
+        switch (LongShanActivityConfigByActivityId_1.configLongShanActivityConfigByActivityId.GetConfig(e.Id)?.Type) {
+            case 1:
+                return new ActivitySubViewLongShan_1.ActivitySubViewLongShan;
+            case 2:
+                return new ActivitySubViewRoleGrowing_1.ActivitySubViewRoleGrowing;
+            case 3:
+                return new ActivitySubViewSevenHills_1.ActivitySubViewSevenHills;
+            case 4:
+                return new ActivitySubViewTheme26_1.ActivitySubViewTheme26;
+            default:
+                return new ActivitySubViewLongShan_1.ActivitySubViewLongShan
+        }
+    }
+    OnCreateActivityData(e) {
+        return new ActivityLongShanData_1.ActivityLongShanData
+    }
+    OnShowActivityFirstUnlockView(e) {
+        switch (LongShanActivityConfigByActivityId_1.configLongShanActivityConfigByActivityId.GetConfig(e.Id)?.Type) {
+            case 1:
+                UiManager_1.UiManager.OpenView("LongShanUnlockView");
+                break;
+            case 3:
+                UiManager_1.UiManager.OpenView("ActivityUnlockTipSevenHillsView");
+                break;
+            case 4:
+                UiManager_1.UiManager.OpenView("Theme26UnlockTipView")
+        }
+    }
+    OnInit() {
+        return ActivityLongShanController.DOe = [], !0
+    }
+    OnRegisterNetEvent() {
+        Net_1.Net.Register(24924, this.TOe)
+    }
+    OnUnRegisterNetEvent() {
+        Net_1.Net.UnRegister(24924)
+    }
+    OnAddEvents() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, ActivityLongShanController.qdi)
+    }
+    OnRemoveEvents() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, ActivityLongShanController.qdi)
+    }
+    static wja() {
+        return ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_LongShanMainActivity)
+    }
+    static ShowUnlockTip(e) {
+        e = LongShanStageById_1.configLongShanStageById.GetConfig(e), e = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e.OpenConditionId);
+        ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, new LguiUtil_1.TableTextArgNew(e))
+    }
+    static TakeTaskReward(t) {
+        var e;
+        this.DOe.includes(t) || (this.DOe.push(t), (e = Protocol_1.Aki.Protocol.Igs.create()).B6n = [t], Net_1.Net.Call(15545, e, e => {
+            e && this.DOe.splice(this.DOe.indexOf(t), 1)
+        }))
+    }
+    static RequestScoreReward(t, e) {
+        var i = Protocol_1.Aki.Protocol.rK1.create();
+        i.w6n = t, i.BVn = e, Net_1.Net.Call(17282, i, e => {
+            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 26276) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).UpdateScoreRewardStatus(e.nK1))
+        })
+    }
+}(exports.ActivityLongShanController = ActivityLongShanController).DOe = [], ActivityLongShanController.qdi = (e, t) => {
+    var i = ActivityLongShanController.wja();
+    if (0 !== i.length)
+        for (const n of i) n.ScoreItemId === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, n.Id)
+};
+//# sourceMappingURL=ActivityLongShanController.js.map

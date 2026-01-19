@@ -1,0 +1,44 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.LevelFlowExecClientBattleAction = void 0;
+const Log_1 = require("../../../Core/Common/Log"),
+    LevelEventExecClientBattleAction_1 = require("../../LevelGamePlay/LevelEvents/LevelEventExecClientBattleAction"),
+    LevelFlowActionBase_1 = require("./LevelFlowActionBase");
+class LevelFlowExecClientBattleAction extends LevelFlowActionBase_1.LevelFlowActionBase {
+    constructor() {
+        super(...arguments), this.pDe = void 0
+    }
+    Init(e) {
+        return this.pDe = e, this
+    }
+    OnExecute() {
+        if (this.pDe) switch (this.pDe.ClientBattleOption.Type) {
+            case "SendTagEventToControlCharacter":
+                LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleSendTagEvent(this.pDe.ClientBattleOption, () => {
+                    this.FinishExecute(!0)
+                }, () => {
+                    this.FinishExecute(!1)
+                });
+                break;
+            case "TriggerHookPointSkill":
+                LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleHookPointSkill(this.pDe.ClientBattleOption, () => {
+                    this.FinishExecute(!0)
+                }, () => {
+                    this.FinishExecute(!1)
+                });
+                break;
+            case "TriggerMotorSkill":
+                LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleMotorSkill(this.pDe.ClientBattleOption, () => {
+                    this.FinishExecute(!0)
+                }, () => {
+                    this.FinishExecute(!1)
+                })
+        } else this.FinishExecute(!1)
+    }
+    LogExecuteInfo() {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["Param", this.pDe])
+    }
+}
+exports.LevelFlowExecClientBattleAction = LevelFlowExecClientBattleAction;
+//# sourceMappingURL=LevelFlowExecClientBattleAction.js.map

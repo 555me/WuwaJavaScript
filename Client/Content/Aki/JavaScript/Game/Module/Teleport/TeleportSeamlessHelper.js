@@ -1,0 +1,94 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.TeleportSeamlessHelper = void 0;
+const Log_1 = require("../../../Core/Common/Log"),
+    TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
+    Vector_1 = require("../../../Core/Utils/Math/Vector"),
+    MathUtils_1 = require("../../../Core/Utils/MathUtils"),
+    CameraController_1 = require("../../Camera/CameraController"),
+    EventDefine_1 = require("../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../Manager/ModelManager"),
+    CustomMovementDefine_1 = require("../../NewWorld/Character/Common/Component/Move/CustomMovementDefine"),
+    InputDistributeController_1 = require("../../Ui/InputDistribute/InputDistributeController"),
+    SeamlessTravelKeepKite_1 = require("../SeamlessTravel/SeamlessTravelKeepKite"),
+    SeamlessTravelKeepMovementMode_1 = require("../SeamlessTravel/SeamlessTravelKeepMovementMode"),
+    SeamlessTravelPostProcess_1 = require("../SeamlessTravel/SeamlessTravelPostProcess"),
+    SeamlessTravelSceneEffect_1 = require("../SeamlessTravel/SeamlessTravelSceneEffect"),
+    SeamlessTravelScreenEffect_1 = require("../SeamlessTravel/SeamlessTravelScreenEffect"),
+    SeamlessTravelTreadmill_1 = require("../SeamlessTravel/SeamlessTravelTreadmill"),
+    TeleportContextHolder_1 = require("./TeleportContextHolder");
+class TeleportSeamlessHelper extends TeleportContextHolder_1.TeleportContextHolder {
+    SeamlessTeleportPreStart() {
+        const t = ModelManager_1.ModelManager.TeleportModel,
+            e = (this.TeleportContext.SeamlessEndHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TeleportContext.SeamlessEndHandle), this.TeleportContext.SeamlessEndHandle = void 0), this.TeleportContext.InitSeamlessContext(), this.TeleportContext.IsInSeamlessTeleport = !0, ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity);
+        this.TeleportContext.UseTreadmill = !1, this.TeleportContext.UseKeepMovementMode = !1, this.TeleportContext.SeamlessConfig?.LeastTime && (this.TeleportContext.UseTreadmill = !0);
+        let o = void 0,
+            s = void 0;
+        if (this.TeleportContext.SeamlessConfig?.KeepMovementStateFeatures?.KeepKite && (r = e.GetComponent(105))?.GetIsHooking() && "KiteHook" === r.GetCurrentTarget()?.GetHookInteractType() && (this.TeleportContext.UseTreadmill = !1, this.TeleportContext.UseKeepKite = !0, this.TeleportContext.UseKeepMovementMode = !0, o = 6, s = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE), this.TeleportContext.UseKeepMovementMode || (r = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(this.TeleportContext.SeamlessConfig)) && (this.TeleportContext.UseTreadmill = !1, this.TeleportContext.UseKeepMovementMode = !0, o = r[0], s = r[1]), this.TeleportContext.UseTreadmill && (this.TeleportContext.Treadmill = new SeamlessTravelTreadmill_1.SeamlessTravelTreadmill, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:地板资产加载(开始)"), this.TeleportContext.Treadmill.Init(this.TeleportContext.SeamlessConfig, e => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:地板资产加载(完成)"), this.TeleportContext.TreadmillLoaded?.SetResult(e);
+                e = Vector_1.Vector.Create();
+                this.TeleportContext.SeamlessConfig?.IsTeleportInPlace ? e.DeepCopy(t.StartPosition) : (e.DeepCopy(t.TargetPosition), e.Z += SeamlessTravelTreadmill_1.DEFAULT_SEAMLESS_TRANSITION_HEIGHT), this.TeleportContext.Treadmill.ResetLockOnLocation(e, t.StartGravityDirect)
+            })), this.TeleportContext.UseKeepKite) {
+            const i = e.GetComponent(105);
+            var r = i.GetCurrentTargetEntity().Entity;
+            this.TeleportContext.KeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, this.TeleportContext.KeepKite.SetInitData(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "传送:风筝资产加载(开始)"), this.TeleportContext.KeepKite.Init(this.TeleportContext.SeamlessConfig, t => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "传送:风筝资产加载(完成)"), i?.GetIsHooking() && "KiteHook" === i.GetCurrentTarget()?.GetHookInteractType() && (i.GetCurrentTargetEntity().Entity?.Disable("传送隐藏风筝声骸"), i.SetIsHookEndByInterrupt(!0), (e?.GetComponent(41))?.EndSkill(210130, "传送停止勾风筝技能")), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "传送:伪风筝显形(开始)"), this.TeleportContext.KeepKite?.AppearEffect(e => {
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "传送:伪风筝显形(完成)"), this.TeleportContext.KiteAppeared?.SetResult(t)
+                })
+            })
+        }
+        this.TeleportContext.UseKeepMovementMode && (this.TeleportContext.KeepMovementMode = new SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode, this.TeleportContext.KeepMovementMode.SetInitDataWithTargetMode(o, s), this.TeleportContext.KeepMovementMode.Init(this.TeleportContext.SeamlessConfig, () => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:保持运动模式开始"), this.TeleportContext.KeepMovementMode?.AppearEffect()
+        })), this.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath && (this.TeleportContext.PostProcess = new SeamlessTravelPostProcess_1.SeamlessTravelPostProcess, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:后处理资产加载(开始)"), this.TeleportContext.PostProcess.Init(this.TeleportContext.SeamlessConfig, e => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:后处理资产加载(完成)"), e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:后处理混入(开始)"), this.TeleportContext.PostProcess?.AppearEffect(e => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:后处理混入(完成)"), this.TeleportContext.PostProcessBlendedIn?.SetResult(e)
+            })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Teleport", 39, "传送:后处理资产加载(失败)"), this.TeleportContext.PostProcessBlendedIn?.SetResult(!1))
+        })), this.TeleportContext.SeamlessConfig?.EffectPath && (this.TeleportContext.ScreenEffect = new SeamlessTravelScreenEffect_1.SeamlessTravelScreenEffect, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:屏幕特效资产加载(开始)"), this.TeleportContext.ScreenEffect.Init(this.TeleportContext.SeamlessConfig, e => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:屏幕特效资产加载(完成)"), e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:屏幕特效Start(开始)"), this.TeleportContext.ScreenEffect?.AppearEffect(e => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:屏幕特效Start(完成)"), this.TeleportContext.ScreenEffectStarted.SetResult(e)
+            })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Teleport", 39, "传送:屏幕特效资产加载(失败)"), this.TeleportContext.ScreenEffectStarted.SetResult(!1))
+        })), this.TeleportContext.SeamlessConfig?.SceneEffectDaPath && (this.TeleportContext.SceneEffect = new SeamlessTravelSceneEffect_1.SeamlessTravelSceneEffect, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:场景特效资产加载(开始)"), this.TeleportContext.SceneEffect.Init(this.TeleportContext.SeamlessConfig, e => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:场景特效资产加载(完成)"), e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:场景特效Start(开始)"), this.TeleportContext.SceneEffect?.AppearEffect(e => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:场景特效Start(完成)"), this.TeleportContext.SceneEffectStarted.SetResult(e)
+            })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Teleport", 39, "传送:场景特效资产加载(失败)"), this.TeleportContext.SceneEffectStarted.SetResult(!1))
+        })), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(4, [12, 23])
+    }
+    async SeamlessTeleportStart() {
+        InputDistributeController_1.InputDistributeController.RefreshInputTag(), this.TeleportContext.SeamlessConfig?.EffectPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:等待屏幕特效Start(开始)"), await this.TeleportContext.ScreenEffectStarted.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 50, "传送:等待屏幕特效Start(完成)"), this.TeleportContext.SeamlessConfig?.SceneEffectDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:等待场景特效Start(开始)"), await this.TeleportContext.SceneEffectStarted.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 50, "传送:等待场景特效Start(完成)"), this.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:等待后处理混入(开始)"), await this.TeleportContext.PostProcessBlendedIn.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 39, "传送:等待后处理混入(完成)"), this.TeleportContext.UseKeepKite && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:等待风筝出现(开始)"), await this.TeleportContext.KiteAppeared.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 39, "传送:等待风筝出现(完成)");
+        const o = () => {
+            var e = this.TeleportContext.SeamlessConfig.LeastTime * MathUtils_1.MathUtils.SecondToMillisecond;
+            e < TimerSystem_1.MIN_TIME ? this.TeleportContext.LeastTimeFinished?.SetResult(!0) : TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.TeleportContext.LeastTimeFinished?.SetResult(!0)
+            }, e)
+        };
+        this.TeleportContext.UseTreadmill ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:等待地板资产加载完成(开始)"), await this.TeleportContext.TreadmillLoaded.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:等待地板资产加载完成(完成)"), TimerSystem_1.GameplayTimerSystem.Next(() => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:地板显形(开始)"), this.TeleportContext.Treadmill.AppearEffect(() => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:地板显形(完成)"), this.TeleportContext.TreadmillAppeared?.SetResult(!0), o()
+            });
+            var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(3),
+                t = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(186)?.StopModelBuffer(), Vector_1.Vector.Create());
+            this.TeleportContext.Treadmill.GetLockOnLocation(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "无缝传送:计算中间场景信息", ["角色中间位置", t], ["角色当前旋转", e.ActorRotationProxy], ["相机当前旋转", CameraController_1.CameraController.FightCamera.LogicComponent.CameraRotation]), e.TeleportAndFindStandLocation(t), CameraController_1.CameraController.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0)
+        })) : o()
+    }
+    async SeamlessTeleportPreEnd() {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:等待过渡最小停留时长(开始)"), await this.TeleportContext.LeastTimeFinished.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:等待过渡最小停留时长(完成)"), this.TeleportContext.UseTreadmill && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:地板隐形(开始)"), this.TeleportContext.Treadmill.DisappearEffect(() => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:地板隐形(完成)"), this.TeleportContext.TreadmillDisappeared.SetResult(!0)
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:等待地板隐形(开始)"), await this.TeleportContext.TreadmillDisappeared.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 50, "传送:等待地板隐形(完成)")
+    }
+    async SeamlessTeleportEnd() {
+        this.TeleportContext.IsInSeamlessTeleport && (this.TeleportContext.SeamlessConfig?.EffectPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:屏幕特效结束(开始)"), this.TeleportContext.ScreenEffect?.DisappearEffect(e => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:屏幕特效结束(完成)"), this.TeleportContext.ScreenEffectEnded?.SetResult(e)
+        })), this.TeleportContext.SeamlessConfig?.SceneEffectDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:屏幕特效结束(开始)"), this.TeleportContext.SceneEffect?.DisappearEffect(e => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:屏幕特效结束(完成)"), this.TeleportContext.SceneEffectEnded?.SetResult(e)
+        })), this.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:后处理混出(开始)"), this.TeleportContext.PostProcess?.DisappearEffect(e => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:后处理混出(完成)"), this.TeleportContext.PostProcessBlendedOut?.SetResult(e)
+        })), this.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:等待后处理混出(开始)"), await this.TeleportContext.PostProcessBlendedOut.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 39, "传送:等待后处理混出(完成)"), this.TeleportContext.SeamlessConfig?.EffectPath && await this.TeleportContext.ScreenEffectEnded?.Promise, this.TeleportContext.SeamlessConfig?.SceneEffectDaPath && await this.TeleportContext.SceneEffectEnded?.Promise, this.TeleportContext.UseKeepKite && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:保持风筝关闭"), this.TeleportContext.KeepKite?.DisappearEffect()), this.TeleportContext.UseKeepMovementMode && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Teleport", 39, "传送:保持运动模式关闭"), this.TeleportContext.KeepMovementMode?.DisappearEffect()), this.FinishSeamlessTeleport())
+    }
+    FinishSeamlessTeleport() {
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SeamlessTravelFinishBeforeShowUI), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(4), InputDistributeController_1.InputDistributeController.RefreshInputTag(), this.TeleportContext.IsInSeamlessTeleport && (this.TeleportContext.Treadmill?.Destroy(), this.TeleportContext.Treadmill = void 0, this.TeleportContext.PostProcess?.Destroy(), this.TeleportContext.PostProcess = void 0, this.TeleportContext.ScreenEffect?.Destroy(), this.TeleportContext.ScreenEffect = void 0, this.TeleportContext.SceneEffect?.Destroy(), this.TeleportContext.SceneEffect = void 0, this.TeleportContext.KeepKite?.Destroy(), this.TeleportContext.KeepKite = void 0, this.TeleportContext.KeepMovementMode?.Destroy(), this.TeleportContext.KeepMovementMode = void 0, this.TeleportContext.UseTreadmill = !1, this.TeleportContext.UseKeepKite = !1, this.TeleportContext.UseKeepMovementMode = !1, this.TeleportContext.SeamlessEndHandle = void 0, this.TeleportContext.IsInSeamlessTeleport = !1, this.TeleportContext.SeamlessConfig = void 0, InputDistributeController_1.InputDistributeController.RefreshInputTag())
+    }
+}
+exports.TeleportSeamlessHelper = TeleportSeamlessHelper;
+//# sourceMappingURL=TeleportSeamlessHelper.js.map

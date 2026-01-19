@@ -1,0 +1,148 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.CharMaterialContainerV2 = void 0;
+const UE = require("ue"),
+    Stats_1 = require("../../../../../Core/Common/Stats"),
+    RenderConfig_1 = require("../../../Config/RenderConfig"),
+    CharRenderBase_1 = require("../../Manager/CharRenderBase"),
+    charMeshName = new UE.FName("CharacterMesh0");
+class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase {
+    constructor() {
+        super(...arguments), this.gel = void 0, this.xW = void 0, this.pk1 = void 0, this.IdentifyName = "", this.d91 = void 0, this.pel = void 0
+    }
+    Start() {
+        var t = this.GetRenderingComponent().GetCachedOwner(),
+            e = this.GetRenderingComponent().RenderType;
+        t && (this.gel = t.GetComponentByClass(UE.KuroMaterialControllerComponent.StaticClass()), this.gel || (this.gel = t.AddComponentByClass(UE.KuroMaterialControllerComponent.StaticClass(), !1, void 0, !1), 6 === e || 7 === e ? this.gel.SetInitTakeOver(!1) : this.gel.SetInitTakeOver(!0), this.gel.InitFromOwner()), 0 === e && this.gel.SetToonCustomStencilValue(1), this.IdentifyName = t.GetClass().GetName(), (e = this.gel.GetRegisteredSkeletalMeshComponent(charMeshName)?.SkeletalMesh) && (this.IdentifyName = this.IdentifyName + "_" + e.GetName()), this.d91 = this.GetRenderingComponent().GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect), this.xW = Stats_1.Stat.CreateNoFlameGraph("CharMaterialContainerV2_Tick_" + this.IdentifyName), this.pk1 = Stats_1.Stat.CreateNoFlameGraph("CharMaterialContainerV2_UpdateEffectOnly_" + this.IdentifyName), this.OnInitSuccess())
+    }
+    Update() {
+        this.xW?.Start();
+        var t = this.RenderComponent.GetTimeDilation(),
+            s = (this.gel.ManualTick(this.GetDeltaTime() * t, !1, !1), this.gel.UpdateEffects(), this.gel.SetUpdateForce(!1), this.gel.RemoveDeadEffects());
+        if (this.pel)
+            for (let t = 0, e = s.Num(); t < e; ++t)
+                for (const i of this.pel) i(s.Get(t));
+        this.d91 && (t = this.gel.GetBodyOpacity(), this.d91.SetOpacity(t, !0)), this.xW?.Stop()
+    }
+    UpdateEffectsOnly() {
+        this.pk1?.Start(), this.gel.MarkForceUpdateAllOnce(), this.gel.UpdateEffects(), this.pk1?.Stop()
+    }
+    ForceUpdateOnce() {
+        this.gel?.MarkForceUpdateAllOnce(), this.gel?.SetUpdateForce(!0)
+    }
+    AddSkeletalComponent(t, e, s = !1) {
+        this.gel.AddSkeletalMeshComponent(t, new UE.FName(e), s)
+    }
+    GetSkeletalComponent(t) {
+        return this.gel.GetRegisteredSkeletalMeshComponent(new UE.FName(t))
+    }
+    GetSkeletalMeshComponentBodyName(t) {
+        return this.gel.GetSkeletalMeshComponentBodyName(t)
+    }
+    RemoveSkeletalComponent(t) {
+        this.gel.RemoveSkeletalMeshComponent(new UE.FName(t))
+    }
+    AddEffect(t, e, s, i, a = !1) {
+        return this.gel.AddEffect_Ex(t, e, s, i, a)
+    }
+    SetEffectLoop(t, e) {
+        this.gel.SetHandleLoop(t, e, !0)
+    }
+    SetEffectPause(t, e) {
+        this.gel.SetHandlePause(t, e)
+    }
+    SetEffectProgress(t, e) {
+        this.gel.SeekHandleFactor(t, e)
+    }
+    RemoveEffect(t) {
+        if (this.gel.RemoveEffect(t), this.pel)
+            for (const e of this.pel) e(t)
+    }
+    RemoveAllUnloopedEffects() {
+        var s = this.gel.RemoveAllUnloopedEffects();
+        if (this.pel)
+            for (let t = 0, e = s.Num(); t < e; ++t)
+                for (const i of this.pel) i(s.Get(t))
+    }
+    OnResetRenderState() {
+        this.gel.RemoveAllEffects(), this.gel.UpdateEffects()
+    }
+    SetFloatUpdateParamPermanent(t, e, s, i, a) {
+        this.gel.AddFloatUpdateParamPermanent(t, e, s, i, a ?? 17)
+    }
+    AddFloatUpdateParamPermanentByIndex(t, e, s, i) {
+        this.gel.AddFloatUpdateParamPermanentByIndex(t, e, s, i)
+    }
+    SetColorUpdateParamPermanent(t, e, s, i, a) {
+        this.gel.AddColorUpdateParamPermanent(t, e, s, i, a ?? 17)
+    }
+    SetTextureUpdateParamPermanent(t, e, s, i, a) {
+        this.gel.AddTextureUpdateParamPermanent(t, e, s, i, a ?? 17)
+    }
+    RemoveFloatUpdateParamPermanent(t, e, s, i) {
+        this.gel.RemoveFloatUpdateParamPermanent(t, e, s, i ?? 17)
+    }
+    RemoveColorUpdateParamPermanent(t, e, s, i) {
+        this.gel.RemoveColorUpdateParamPermanent(t, e, s, i ?? 17)
+    }
+    RemoveTextureUpdateParamPermanent(t, e, s, i) {
+        this.gel.RemoveTextureUpdateParamPermanent(t, e, s, i ?? 17)
+    }
+    SetExternalMaterialReplace(t, e, s, i) {
+        this.gel.SetExternalMaterialReplace(t, e, s, i ?? 17)
+    }
+    RemoveExternalMaterialReplace(t, e, s) {
+        this.gel.RemoveExternalMaterialReplace(t, e, s ?? 17)
+    }
+    AddAlphaTestCount(t) {
+        this.gel.AddExternalAlphaTestRefCount(t)
+    }
+    AddOutlineStencilTestCount(t) {
+        this.gel.AddExternalOutlineStencilTestRefCount(t)
+    }
+    AddBattleCount(t) {
+        this.gel.AddExternalBattleRefCount(t)
+    }
+    AddBattleMaskCount(t) {
+        this.gel.AddExternalBattleMaskRefCount(t)
+    }
+    RemoveAlphaTestCount(t) {
+        this.gel.RemoveExternalAlphaTestRefCount(t)
+    }
+    RemoveOutlineStencilTestCount(t) {
+        this.gel.RemoveExternalOutlineStencilTestRefCount(t)
+    }
+    RemoveBattleCount(t) {
+        this.gel.RemoveExternalBattleRefCount(t)
+    }
+    RemoveBattleMaskCount(t) {
+        this.gel.RemoveExternalBattleMaskRefCount(t)
+    }
+    SetNoWater(t) {
+        this.gel.SetAllBodyNoWater(t)
+    }
+    AddEffectFinishCallback(t) {
+        t && (this.pel || (this.pel = new Set), this.pel.has(t) || this.pel.add(t))
+    }
+    RemoveEffectFinishCallback(t) {
+        t && this.pel && this.pel.delete(t)
+    }
+    GetAnyUnloopEffect() {
+        return this.gel.GetAnyUnloopEffect()
+    }
+    EnableTickGetHeadPosInAllMeshes(e) {
+        var s = this.gel.GetAllRegisteredBodyNames(),
+            i = s.Num();
+        for (let t = 0; t < i; ++t) this.gel.GetRegisteredSkeletalMeshComponent(s.Get(t))?.EnableTickGetHeadBonePos(e)
+    }
+    Destroy() {}
+    GetStatName() {
+        return "CharMaterialContainerV2"
+    }
+    GetComponentId() {
+        return RenderConfig_1.RenderConfig.IdMaterialContainerV2
+    }
+}
+exports.CharMaterialContainerV2 = CharMaterialContainerV2;
+//# sourceMappingURL=CharMaterialContainerV2.js.map

@@ -1,0 +1,33 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.VisionDestroyFilter = void 0;
+const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../../../../Manager/ModelManager"),
+    CommonFilter_1 = require("./CommonFilter"),
+    VisionDestroyFilterLogic_1 = require("./VisionDestroyFilterLogic");
+class VisionDestroyFilter extends CommonFilter_1.CommonFilter {
+    constructor() {
+        super(...arguments), this.GetPhantomItemId = i => {
+            return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(i.GetConfigId()).PhantomItem.MonsterId
+        }, this.Pqu = i => {
+            var i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i.GetUniqueId()).GetPhantomFirstMainProp().Yws,
+                i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(i),
+                e = i.AddType,
+                i = i.PropId;
+            return ModelManager_1.ModelManager.PhantomBattleModel.GetSortRuleIdByPropIndex(i, e)
+        }, this.xqu = i => {
+            return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i.GetUniqueId())?.GetCost() ?? 0
+        }, this.ZLt = i => {
+            return ModelManager_1.ModelManager.InventoryModel.GetPhantomManageSelectSet()?.has(i.GetUniqueId()) ?? !1
+        }
+    }
+    OnInitFilterMap() {
+        this.FilterMap.set(3, this.GetPhantomItemId), this.FilterMap.set(14, VisionDestroyFilterLogic_1.VisionDestroyFilterLogic.GetPhantomRarity), this.FilterMap.set(18, this.GetPhantomItemId), this.FilterMap.set(19, this.GetPhantomItemId), this.FilterMap.set(20, this.GetPhantomItemId), this.FilterMap.set(21, this.GetPhantomItemId), this.FilterMap.set(23, VisionDestroyFilterLogic_1.VisionDestroyFilterLogic.GetPhantomCost), this.FilterMap.set(24, VisionDestroyFilterLogic_1.VisionDestroyFilterLogic.GetPhantomQuality), this.FilterMap.set(25, VisionDestroyFilterLogic_1.VisionDestroyFilterLogic.GetVisionDestroyFetterGroup), this.FilterMap.set(26, VisionDestroyFilterLogic_1.VisionDestroyFilterLogic.GetVisionDestroyAttribute), this.FilterMap.set(28, VisionDestroyFilterLogic_1.VisionDestroyFilterLogic.GetPhantomDeprecate), this.FilterMap.set(41, this.Pqu), this.FilterMap.set(42, this.xqu)
+    }
+    DefaultFilterList() {
+        return [this.ZLt]
+    }
+}
+exports.VisionDestroyFilter = VisionDestroyFilter;
+//# sourceMappingURL=VisionDestroyFilter.js.map
