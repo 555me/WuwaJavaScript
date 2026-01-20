@@ -68,8 +68,8 @@ class VelocityAddition {
     }
 }
 class GravityScale {
-    constructor(t = 0, i = 0, e = 0, s = 0, h = 0, o = 0) {
-        this.ScaleUp = t, this.ScaleDown = i, this.ScaleTop = e, this.VelocityTop = s, this.Duration = h, this.ElapsedTime = o
+    constructor(t = 0, i = 0, e = 0, s = 0, h = 0, o = 0, r = !1, a = !1) {
+        this.ScaleUp = t, this.ScaleDown = i, this.ScaleTop = e, this.VelocityTop = s, this.Duration = h, this.ElapsedTime = o, this.ForceVelocityZero = r, this.Enable = a
     }
 }
 exports.GravityScale = GravityScale;
@@ -113,7 +113,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         return this.B2r
     }
     set CurrentMovementSettings(t) {
-        this.B2r = t, this.b2r.UpdateSettings(t.ControllerRotationSpeedSetting)
+        this.B2r = t, this.b2r.UpdateSettings(t.ControllerRotationSpeedSetting), this.CharacterMovement && t && this.CharacterMovement.SetKuroMovementSettings(new UE.KuroMovementSetting(t.Acceleration, t.ControllerRotationSpeed, new UE.KuroMovementRotationSetting(t.ControllerRotationSpeedSetting["最大旋转速度"], t.ControllerRotationSpeedSetting["最大角度差"], t.ControllerRotationSpeedSetting["最小旋转速度"], t.ControllerRotationSpeedSetting["最小角度差"], t.ControllerRotationSpeedSetting["渐变曲线"].CurveType, t.ControllerRotationSpeedSetting["渐变曲线"].N), t.FastSwimSpeed, t.GroundFriction, t.MovementCurve, t.NormalSwimSpeed, t.RotationRateCurve, t.RunSpeed, t.SprintSpeed, t.SwingAcceleration, t.SwingSpeed, t.WalkSpeed))
     }
     SetGravityDirectWithoutRotate(t) {
         this.SetGravityDirectWithoutRotateByNumber(t.X, t.Y, t.Z)
@@ -125,7 +125,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.TmpVector.X = t, this.TmpVector.Y = i, this.TmpVector.Z = e, this.TmpVector.Normalize() && !this.GravityDirectInternal.Equals(this.TmpVector) && (t = 0 < h ? h : Math.acos(Vector_1.Vector.DotProduct(this.GravityDirectInternal, this.TmpVector)) / Math.PI * 500, Quat_1.Quat.FindBetween(this.GravityDirectInternal, this.TmpVector, this.TmpQuat), this.IsStandardGravityInternal = MathUtils_1.MathUtils.IsNearlyEqual(this.TmpVector.Z, -1), this.IsStandardGravityInternal ? this.GravityDirectInternal.Set(0, 0, -1) : this.GravityDirectInternal.DeepCopy(this.TmpVector), this.GravityDirectInternal.UnaryNegation(this.GravityUpInternal), this.CharacterMovement && (this.CharacterMovement.Kuro_SetGravityDirect(this.GravityDirectInternal.ToUeVectorOld()), s) && this.UnifiedStateComponent?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.ActorComp?.Actor.KuroSetMovementMode({
             Mode: 3,
             Context: "[BaseMoveComponent.SetGravityDirectByNumber]"
-        }), this.ActorComp.ActorUpProxy.DotProduct(this.TmpVector) > MathUtils_1.MathUtils.KindaSmallNumber - 1 && (this.TmpQuat.RotateVector(Vector_1.Vector.UpVectorProxy, this.TmpVector), this.TmpQuat.Multiply(this.ActorComp.ActorQuatProxy, this.TmpQuat2), this.TmpQuat2.Rotator(this.TmpRotator), this.AnimComp ? this.AnimComp.SetLocationAndRotatorWithModelBuffer(this.ActorComp.ActorLocationProxy.ToUeVector(), this.TmpRotator.ToUeRotator(), t, "SetGravity") : this.ActorComp.SetActorRotation(this.TmpRotator.ToUeRotator(), "SetGravity"), this.ActorComp?.IsRoleAndCtrlByMe) && !this.Entity.GetComponent(65)?.IsLocalInput ? (this.TmpQuat.RotateVector(this.ActorComp.InputDirectProxy, this.TmpVector), this.ActorComp.SetInputDirect(this.TmpVector, !0), this.TmpQuat.RotateVector(this.ActorComp.InputFacingProxy, this.TmpVector), this.ActorComp.SetInputFacing(this.TmpVector, !0)) : this.ActorComp.ClearInput(), this.ActorComp.ResetGravityRelatedCachedTime(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged, this.GravityDirect, this.IsStandardGravity), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AnyCharGravityDirectChanged, this.Entity, this.GravityDirect, this.IsStandardGravity))
+        }), this.ActorComp.ActorUpProxy.DotProduct(this.TmpVector) > MathUtils_1.MathUtils.KindaSmallNumber - 1 && (this.TmpQuat.RotateVector(Vector_1.Vector.UpVectorProxy, this.TmpVector), this.TmpQuat.Multiply(this.ActorComp.ActorQuatProxy, this.TmpQuat2), this.TmpQuat2.Rotator(this.TmpRotator), this.AnimComp ? this.AnimComp.SetLocationAndRotatorWithModelBuffer(this.ActorComp.ActorLocationProxy.ToUeVector(), this.TmpRotator.ToUeRotator(), t, "SetGravity") : this.ActorComp.SetActorRotation(this.TmpRotator.ToUeRotator(), "SetGravity"), this.ActorComp?.IsRoleAndCtrlByMe) && !this.Entity.GetComponent(66)?.IsLocalInput ? (this.TmpQuat.RotateVector(this.ActorComp.InputDirectProxy, this.TmpVector), this.ActorComp.SetInputDirect(this.TmpVector, !0), this.TmpQuat.RotateVector(this.ActorComp.InputFacingProxy, this.TmpVector), this.ActorComp.SetInputFacing(this.TmpVector, !0)) : this.ActorComp.ClearInput(), this.ActorComp.ResetGravityRelatedCachedTime(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged, this.GravityDirect, this.IsStandardGravity), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AnyCharGravityDirectChanged, this.Entity, this.GravityDirect, this.IsStandardGravity))
     }
     SetGravityDirect(t) {
         this.SetGravityDirectByNumber(t.X, t.Y, t.Z)
@@ -155,7 +155,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         return this.IsStandardGravityInternal = !0, this.GravityDirectInternal.Set(0, 0, -1), this.GravityUpInternal.Set(0, 0, 1), !0
     }
     OnStart() {
-        return this.InitGravityDirect(), this.TimeScaleComp = this.Entity.GetComponent(131), !0
+        return this.InitGravityDirect(), this.TimeScaleComp = this.Entity.GetComponent(132), !0
     }
     SetUseDebugMovementSetting(t) {
         this.UseDebugMovementSetting = t
@@ -342,7 +342,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.CharHeightAboveGround = -1, this.CharHeightAboveGroundDetectHeight = -1, this.CanMoveWithDistanceInternal = this.Entity.DistanceWithCamera <= 7e3, this.uha && this.cha + WALK_OFF_LEDGE_DELAY_FRAME <= Time_1.Time.Frame && (this.cha = Time_1.Time.Frame, this.SetWalkOffLedge(this.WalkOffCount <= 0), this.uha = !1)
     }
     OnTickGravityScale() {
-        this.CurrentGravityScale.Duration < 0 || (this.CurrentGravityScale.ElapsedTime >= this.CurrentGravityScale.Duration || this.UnifiedStateComponent?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Air ? (OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "OnTickGravityScale结束", ["Entity.Id", this.Entity.Id]), this.CharacterMovement.GravityScale = 2, this.CurrentGravityScale.Duration = -1) : (this.CurrentGravityScale.ElapsedTime += this.DeltaTimeSeconds, OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "OnTickGravityScale", ["Entity.Id", this.Entity.Id]), this.CurrentGravityScale.VelocityTop < Math.abs(this.CharacterMovement.Velocity.Z) ? this.CharacterMovement.GravityScale = 2 * (0 < this.CharacterMovement.Velocity.Z ? this.CurrentGravityScale.ScaleUp : this.CurrentGravityScale.ScaleDown) : this.CharacterMovement.GravityScale = 2 * this.CurrentGravityScale.ScaleTop, OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "受击重力", ["EntityId", this.Entity.Id], ["Velocity", this.CharacterMovement.Velocity.Z], ["GravityScale", this.CharacterMovement.GravityScale])))
+        this.CurrentGravityScale.Enable && (this.CurrentGravityScale.ElapsedTime >= this.CurrentGravityScale.Duration || this.UnifiedStateComponent?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Air ? (OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "OnTickGravityScale结束", ["Entity.Id", this.Entity.Id]), this.CharacterMovement.GravityScale = 2, this.CurrentGravityScale.Enable = !1) : (this.CurrentGravityScale.ElapsedTime += this.DeltaTimeSeconds, OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "OnTickGravityScale", ["Entity.Id", this.Entity.Id]), this.CurrentGravityScale.VelocityTop < Math.abs(this.CharacterMovement.Velocity.Z) ? this.CharacterMovement.GravityScale = 2 * (0 < this.CharacterMovement.Velocity.Z ? this.CurrentGravityScale.ScaleUp : this.CurrentGravityScale.ScaleDown) : (this.CharacterMovement.GravityScale = 2 * this.CurrentGravityScale.ScaleTop, this.CurrentGravityScale.ForceVelocityZero && (this.CharacterMovement.Velocity = Vector_1.Vector.ZeroVector)), OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "受击重力", ["EntityId", this.Entity.Id], ["Velocity", this.CharacterMovement.Velocity.Z], ["GravityScale", this.CharacterMovement.GravityScale])))
     }
     GetAndConsumeAddMove(t, i, e) {
         if (i.Reset(), e.Reset(), this.AddMoveOffset && (this.TmpVector.FromUeVector(this.AddMoveOffset), i.AdditionEqual(this.TmpVector), this.AddMoveOffset = void 0), this.AddMoveRotation.IsNearlyZero() || (e.DeepCopy(this.AddMoveRotation), this.AddMoveRotation.Reset()), 0 !== this.VelocityAdditionMap.size) {
@@ -461,6 +461,9 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     ResetAirControl() {
         this.CharacterMovement.AirControl = DEFAULT_AIR_CONTROL
     }
+    ResetCharHeightAboveGround() {
+        this.CharHeightAboveGround = -1, this.CharHeightAboveGroundDetectHeight = -1
+    }
     OnClear() {
         return super.OnClear(), this.uha = !1, !(this.cha = 0)
     }
@@ -483,5 +486,5 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.ActorComp && (this.TmpVector.DeepCopy(t), MathUtils_1.MathUtils.GetAngleByVectorDot(this.ActorComp.ActorForwardProxy, t) <= this.MaxMoveDegree || this.TmpVector.IsNearlyZero() || (this.ActorComp.ActorForwardProxy.CrossProduct(this.TmpVector, this.TmpVector2), t = 0 < MathUtils_1.MathUtils.DotProduct(this.TmpVector2, this.ActorComp.ActorUpProxy), this.TmpVector2.DeepCopy(this.ActorComp.ActorForwardProxy), this.TmpVector2.RotateAngleAxis(t ? this.MaxMoveDegree : -1 * this.MaxMoveDegree, this.ActorComp.ActorUpProxy, i), 1 !== this.InputScale && i.MultiplyEqual(this.InputScale)))
     }
 };
-BaseMoveComponent.BaseMoveInheritCurveInternal = void 0, BaseMoveComponent.VelocityAdditionTotal = Vector_1.Vector.Create(), BaseMoveComponent.VelocityAdditionDestination = Vector_1.Vector.Create(), BaseMoveComponent = BaseMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(46)], BaseMoveComponent), exports.BaseMoveComponent = BaseMoveComponent;
+BaseMoveComponent.BaseMoveInheritCurveInternal = void 0, BaseMoveComponent.VelocityAdditionTotal = Vector_1.Vector.Create(), BaseMoveComponent.VelocityAdditionDestination = Vector_1.Vector.Create(), BaseMoveComponent = BaseMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(47)], BaseMoveComponent), exports.BaseMoveComponent = BaseMoveComponent;
 //# sourceMappingURL=BaseMoveComponent.js.map

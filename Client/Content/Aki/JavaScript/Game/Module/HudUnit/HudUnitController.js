@@ -15,10 +15,10 @@ class HudUnitController extends UiControllerBase_1.UiControllerBase {
         return !0
     }
     static OnClear() {
-        return HudUnitManager_1.HudUnitManager.Clear(), !0
+        return HudUnitManager_1.HudUnitManager.Clear(), HudUnitController.w4g.clear(), !0
     }
     static OnLeaveLevel() {
-        return HudUnitManager_1.HudUnitManager.Clear(), !0
+        return HudUnitManager_1.HudUnitManager.Clear(), HudUnitController.w4g.clear(), !0
     }
     static OnTick(e) {
         HudUnitManager_1.HudUnitManager.Tick(e)
@@ -33,19 +33,28 @@ class HudUnitController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.OnInputControllerChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicle), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(17, this.iJe)
     }
     static TryCreateHud(e) {
-        e = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e);
-        e && HudUnitManager_1.HudUnitManager.TryNew(e)
+        var t;
+        ModelManager_1.ModelManager.GameModeModel.WorldDone ? (t = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e)) && HudUnitManager_1.HudUnitManager.TryNew(t) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "WorldDone前不允许打开hud, 缓存起来"), this.w4g.add(e))
     }
     static TryDestroyHud(e) {
-        e = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e);
-        e && HudUnitManager_1.HudUnitManager.Destroy(e)
+        this.w4g.delete(e) || (e = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e)) && HudUnitManager_1.HudUnitManager.Destroy(e)
     }
 }
-exports.HudUnitController = HudUnitController, (_a = HudUnitController).iJe = () => {
+exports.HudUnitController = HudUnitController, (_a = HudUnitController).w4g = new Set, HudUnitController.iJe = () => {
     var e = UiLayer_1.UiLayer.GetBattleViewUnit(1),
         t = UiLayer_1.UiLayer.GetBattleViewUnit(3),
         n = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(17);
-    e.SetUIActive(n), t.SetUIActive(n), n ? ModelManager_1.ModelManager.GameModeModel.WorldDone ? HudUnitManager_1.HudUnitManager.ShowHud() : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "WorldDone前不允许打开hud") : HudUnitManager_1.HudUnitManager.HideHud()
+    if (e.SetUIActive(n), t.SetUIActive(n), n)
+        if (ModelManager_1.ModelManager.GameModeModel.WorldDone) {
+            if (HudUnitManager_1.HudUnitManager.ShowHud(), 0 < HudUnitController.w4g.size) {
+                for (const a of HudUnitController.w4g) {
+                    var r = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(a);
+                    r && HudUnitManager_1.HudUnitManager.TryNew(r)
+                }
+                HudUnitController.w4g.clear()
+            }
+        } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "WorldDone前不允许打开hud");
+    else HudUnitManager_1.HudUnitManager.HideHud()
 }, HudUnitController.OnInputControllerChange = (e, t) => {
     HudUnitManager_1.HudUnitManager.RefreshHudOnInputControllerChanged(e, t)
 }, HudUnitController.OnEnterVehicle = e => {

@@ -61,10 +61,10 @@ class GenericScrollViewNew {
         t = this.Sui.GetItemByKey(t);
         t && this.cNo.ScrollTo(t)
     }
-    LateScrollTo(e) {
+    LateScrollTo(e, i) {
         this.BindLateUpdate(t => {
             TimerSystem_1.GameplayTimerSystem.Next(() => {
-                this.ScrollTo(e)
+                this.ScrollTo(e), i?.()
             }), this.UnBindLateUpdate()
         })
     }

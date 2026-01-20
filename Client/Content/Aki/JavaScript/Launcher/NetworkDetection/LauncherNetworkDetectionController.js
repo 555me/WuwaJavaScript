@@ -36,7 +36,7 @@ class LauncherNetworkDetectionController {
             Success: !1
         };
         if (this.zic()) {
-            switch (t.Type) {
+            switch (LauncherLog_1.LauncherLog.Debug("[网络检测]->开始检测", ["EntryType", t.Type]), t.Type) {
                 case 0:
                     return this.StartProxyDetect();
                 case 1:
@@ -46,7 +46,9 @@ class LauncherNetworkDetectionController {
                 case 3:
                     return this.StartHttpsDetect();
                 case 4:
-                    return this.StartUdpDetect()
+                    return this.StartUdpDetect();
+                case 5:
+                    return this.StartTraceRouteDetect()
             }
             LauncherLog_1.LauncherLog.Debug("[网络检测]->没有注册对应的网络检测类型", ["EntryType", t.Type])
         }
@@ -108,23 +110,99 @@ class LauncherNetworkDetectionController {
         }
         return e
     }
+    static GetGateWayUdpCheckState() {
+        return this.Ong
+    }
     static async StartUdpDetect() {
+        LauncherLog_1.LauncherLog.Debug("[网络检测]->开始Udp端口检测");
+        let t = new Array;
+        var e, r = LauncherNetworkDetectionController.Yic.UdpPort;
+        return void 0 !== this.LoginNetworkDetectionConfig ? t = this.LoginNetworkDetectionConfig.Hosts : t.push(LauncherNetworkDetectionController.Yic.PingUrl), LauncherLog_1.LauncherLog.Debug("[网络检测]->Udp端口检测", ["pingUrl", t]), void 0 !== this.LoginNetworkDetectionConfig && 0 < this.LoginNetworkDetectionConfig.Hosts.length ? (this.Ong = !0, e = await this.Gng(), this.Ong = !1, this.Fng(), e) : 0 < t.length && r ? await this.Fng() : {
+            Success: !1,
+            Code: -1
+        }
+    }
+    static SetGateWayCheckInfo(t, e) {
+        this.LoginNetworkDetectionConfig = t, this.Nng = e, LauncherLog_1.LauncherLog.Debug("[网络检测]->设置网关检测信息", ["data", t], ["uid", e])
+    }
+    static async Gng() {
+        return LauncherLog_1.LauncherLog.Debug("[网络检测]->开始网关Udp端口检测"), new Promise(r => {
+            const o = {
+                Success: !0
+            };
+            let t = new Array;
+            void 0 !== this.LoginNetworkDetectionConfig && (t = this.LoginNetworkDetectionConfig.Hosts, LauncherLog_1.LauncherLog.Debug("[网络检测]->网关Udp端口检测", ["urlList", t]));
+            var e, n = LauncherNetworkDetectionController.Yic.UdpPort;
+            0 < t.length && n ? (LauncherLog_1.LauncherLog.Debug("[网络检测]->网关Udp端口检测", ["urlList", t]), e = UE.KismetGuidLibrary.NewGuid().ToString(), e = this.Nng ? this.Nng + "_" + e : "_" + e, this.Vng(t, 0, n, e, (t, e) => {
+                o.Success = t, o.Code = e, r(o)
+            })) : (o.Success = !1, o.Code = -1, r(o))
+        })
+    }
+    static async Fng() {
         return new Promise(r => {
             const o = {
                 Success: !0
             };
-            var t = LauncherNetworkDetectionController.Yic.PingUrl,
-                e = LauncherNetworkDetectionController.Yic.UdpPort;
-            if (t && e) {
-                const c = (t, e) => {
-                    (0, puerts_1.releaseManualReleaseDelegate)(c), o.Success = 0 < t, o.Code = e, UE.KuroNetworkDetection.DetectionFinish(o.Success), r(o)
-                };
-                var n = (0, puerts_1.toManualReleaseDelegate)(c),
-                    i = UE.NewArray(UE.BuiltinInt);
-                for (const a of e) i.Add(a);
-                UE.KuroNetworkDetection.TestUdpReachable(t, i, n)
-            }
+            var t = new Array,
+                e = (t.push(LauncherNetworkDetectionController.Yic.PingUrl), LauncherNetworkDetectionController.Yic.UdpPort);
+            0 < t.length && e ? this.XYf(t, 0, e, (t, e) => {
+                o.Success = t, o.Code = e, r(o)
+            }) : (o.Success = !1, o.Code = -1, r(o))
         })
+    }
+    static Vng(r, o, n, i, a) {
+        var t = r[o];
+        if (t) {
+            const s = (t, e) => {
+                (0, puerts_1.releaseManualReleaseDelegate)(s), LauncherLog_1.LauncherLog.Debug("[网络检测]->网关Udp端口检测", ["successCount", t], ["lastError", e]);
+                t = 0 < t;
+                !t && o < r.length - 1 ? this.Vng(r, o + 1, n, i, a) : a(t, e)
+            };
+            var e = (0, puerts_1.toManualReleaseDelegate)(s),
+                c = UE.NewArray(UE.BuiltinInt);
+            for (const u of n) c.Add(u);
+            LauncherLog_1.LauncherLog.Info("[网络检测]->网关Udp端口检测", ["url", t], ["payload", i]), UE.KuroNetworkDetection.GatewayUdpReachable(t, c, i, e)
+        }
+    }
+    static XYf(o, n, i, a) {
+        const c = o[n];
+        if (c) {
+            const s = (t, e) => {
+                (0, puerts_1.releaseManualReleaseDelegate)(s);
+                var r = 0 < t;
+                LauncherLog_1.LauncherLog.Debug("[网络检测]->UdpPort检测Finish", ["url", c], ["index", n], ["isReachable", r], ["successCount", t], ["lastError", e]), UE.KuroNetworkDetection.DetectionFinish(r), !r && n < o.length - 1 ? this.XYf(o, n + 1, i, a) : a(r, e)
+            };
+            var t = (0, puerts_1.toManualReleaseDelegate)(s),
+                e = UE.NewArray(UE.BuiltinInt);
+            for (const r of i) e.Add(r);
+            LauncherLog_1.LauncherLog.Debug("[网络检测]->UdpPort检测", ["url", c], ["portUeArray", e]), UE.KuroNetworkDetection.TestUdpReachable(c, e, t)
+        }
+    }
+    static async StartTraceRouteDetect() {
+        return new Promise(e => {
+            const r = {
+                Success: !0
+            };
+            let t = this.Xic.LoginUrl;
+            void 0 !== this.LoginNetworkDetectionConfig && (t = this.LoginNetworkDetectionConfig.Hosts), this.YYf(t, 0, t => {
+                r.Success = t, e(r)
+            })
+        })
+    }
+    static YYf(e, r, o) {
+        const n = e[r];
+        if (n) {
+            var t = function(t) {
+                if (!t) return "";
+                let e = t.trim();
+                return (e = (e = e.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//, "")).split(/[/?#]/, 1)[0]) ? e = (e = e.replace(/:\d+$/, "")).replace(/^www\./i, "") : ""
+            }(n);
+            const a = t => {
+                (0, puerts_1.releaseManualReleaseDelegate)(a), !t && r < e.length - 1 ? this.YYf(e, r + 1, o) : (LauncherLog_1.LauncherLog.Debug("[网络检测]->TraceRoute Finish", ["url", n], ["index", r], ["isReachable", t]), o(t))
+            };
+            var i = (0, puerts_1.toManualReleaseDelegate)(a);
+            (new UE.KuroTraceroute).Traceroute(t, i)
+        }
     }
     static IsGlobalPlayer() {
         return "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea")
@@ -132,5 +210,5 @@ class LauncherNetworkDetectionController {
     static ReportDetectionLog(t) {
         HotPatchLogReport_1.HotPatchLogReport.ReportNetworkDetection(t)
     }
-}(exports.LauncherNetworkDetectionController = LauncherNetworkDetectionController).Yic = void 0, LauncherNetworkDetectionController.Xic = void 0, LauncherNetworkDetectionController.Sfu = void 0, LauncherNetworkDetectionController.PingResultCacheForLog = void 0;
+}(exports.LauncherNetworkDetectionController = LauncherNetworkDetectionController).Yic = void 0, LauncherNetworkDetectionController.Xic = void 0, LauncherNetworkDetectionController.Sfu = void 0, LauncherNetworkDetectionController.PingResultCacheForLog = void 0, LauncherNetworkDetectionController.LoginNetworkDetectionConfig = void 0, LauncherNetworkDetectionController.Nng = void 0, LauncherNetworkDetectionController.Ong = !1;
 //# sourceMappingURL=LauncherNetworkDetectionController.js.map
