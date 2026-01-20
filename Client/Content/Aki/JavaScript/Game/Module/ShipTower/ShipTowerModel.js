@@ -87,7 +87,11 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         this._5_(ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON)
     }
     _5_(e) {
-        ConfigManager_1.ConfigManager.ShipTowerConfig.GetBuffCfgBySeason(e)?.forEach(e => {
+        var t, i, r = ConfigManager_1.ConfigManager.ShipTowerConfig.GetBuffCfgBySeason(e) ?? [],
+            s = this.CurSeason,
+            a = [];
+        for (const o of r) 0 !== e ? a.push(o) : (t = s >= o.StartSeason, i = -1 === o.EndSeason || s <= o.EndSeason, t && i && a.push(o));
+        a.forEach(e => {
             this.c5_(e)
         }), this.u5_()
     }

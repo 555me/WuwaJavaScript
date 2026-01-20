@@ -18,7 +18,7 @@ var ERoleSkillReferenceType;
 }(ERoleSkillReferenceType = exports.ERoleSkillReferenceType || (exports.ERoleSkillReferenceType = {}));
 class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase {
     constructor() {
-        super(...arguments), this.RoleSkillMap = new Map, this.RoleUpgradeSkillMap = new Map, this.RoleSkillReferenceMap = new Map, this.SkillNodeState = [], this.z1o = new Map, this.Z1o = []
+        super(...arguments), this.RoleSkillMap = new Map, this.RoleUpgradeSkillMap = new Map, this.RoleSkillReferenceMap = new Map, this.SkillNodeDataMap = new Map, this.z1o = new Map, this.Z1o = []
     }
     GetSkillNodeLevel(e) {
         let r = 0;
@@ -90,10 +90,10 @@ class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase {
         return e ? this.GetSkillLevel(e) : this.GetDefaultSkillLevel(r)
     }
     SetSkillNodeStateData(e) {
-        this.SkillNodeState = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeRefresh)
+        this.SkillNodeDataMap = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeRefresh)
     }
     GetSkillNodeStateData() {
-        return this.SkillNodeState
+        return this.SkillNodeDataMap
     }
     GetSkillTreeNodeState(e, r) {
         var t = e.SkillId;
@@ -115,18 +115,9 @@ class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase {
         var r, t = e.SkillId;
         return t && 0 < t ? (r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(t), t = this.GetSkillLevel(t), ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillLevelConfigByGroupIdAndLevel(r.SkillLevelGroupId, t + 1).Condition) : e.UnLockCondition
     }
-    IsSkillTreeNodeActive(r) {
-        let t = !1;
-        var i = this.GetSkillNodeStateData(),
-            l = i.length;
-        for (let e = 0; e < l; e++) {
-            var n = i[e];
-            if (n.SkillNodeId === r && n.IsActive) {
-                t = !0;
-                break
-            }
-        }
-        return t
+    IsSkillTreeNodeActive(e) {
+        e = this.GetSkillNodeStateData().get(e);
+        return !!e && e.IsActive
     }
     GetSkillTreeUnsatisfiedCondition(r) {
         var t = r.Condition,
