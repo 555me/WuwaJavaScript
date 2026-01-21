@@ -28,14 +28,14 @@ const cpp_1 = require("cpp"),
     BaseHitComponent_1 = require("../BaseHitComponent"),
     CustomMovementDefine_1 = require("../Move/CustomMovementDefine"),
     CharacterUnifiedStateTypes_1 = require("./CharacterUnifiedStateTypes"),
-    GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController");
-exports.outGameRoleTags = [1963731483, -208062360];
+    GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController"),
+    notInheritMoveStateSet = (exports.outGameRoleTags = [1963731483, -208062360], new Set([CharacterUnifiedStateTypes_1.ECharMoveState.Flying, CharacterUnifiedStateTypes_1.ECharMoveState.Roll, CharacterUnifiedStateTypes_1.ECharMoveState.WalkOnAir]));
 let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class CharacterUnifiedStateComponent extends BaseUnifiedStateComponent_1.BaseUnifiedStateComponent {
     constructor() {
         super(...arguments), this.bkr = void 0, this.qkr = void 0, this.ActorComponent = void 0, this.Gkr = void 0, this.o4o = void 0, this.rFd = !1, this.Si_ = void 0, this.Nkr = (t, e) => {
             FormationDataController_1.FormationDataController.MarkAggroDirty();
             var i, a = t.CheckGetComponent(184);
-            if (this.Okr = a.Okr, e) a.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Flying && a.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Roll && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.PositionState).has(a.MoveState) && this.SetMoveState(a.MoveState);
+            if (this.Okr = a.Okr, e) !notInheritMoveStateSet.has(a.MoveState) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.PositionState).has(a.MoveState) && this.SetMoveState(a.MoveState);
             else if (this.Gkr) switch (a.MoveState) {
                 case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
                     this.SetPositionState(a.PositionState), this.Gkr.EnableRoleGaitState(1) ? this.SetMoveState(a.MoveState) : (i = this.Gkr.FindEnableCharMoveState()) && this.SetMoveState(i);
