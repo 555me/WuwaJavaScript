@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.BaseLockOnComponent = exports.CustomizedLockedQueue = exports.LockOnInfo = exports.ShowTargetInfo = exports.lockOnEnhancedTags = void 0;
 const UE = require("ue"),
     Stats_1 = require("../../../../../../Core/Common/Stats"),
+    Time_1 = require("../../../../../../Core/Common/Time"),
     CommonParamById_1 = require("../../../../../../Core/Define/ConfigCommon/CommonParamById"),
     Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     QueryTypeDefine_1 = require("../../../../../../Core/Define/QueryTypeDefine"),
@@ -89,25 +90,26 @@ class CustomizedLockedQueue {
 exports.CustomizedLockedQueue = CustomizedLockedQueue;
 let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hfa = Stats_1.Stat.Create("BaseLockOnComponent.DetectAlternativeTargets.Total"), this.jfa = Stats_1.Stat.Create("BaseLockOnComponent.DetectAlternativeTargets.CheckBase"), this.Wfa = Stats_1.Stat.Create("BaseLockOnComponent.DetectAlternativeTargets.CheckDistance"), this.Qfa = Stats_1.Stat.Create("BaseLockOnComponent.DetectAlternativeTargets.FinalSetting"), this.Kfa = Stats_1.Stat.Create("BaseLockOnComponent.CannotBeDetected"), this.Xfa = Stats_1.Stat.Create("BaseLockOnComponent.IsBlock"), this.Yfa = Stats_1.Stat.Create("BaseLockOnComponent.IsBlock.RayEndLocation"), this.Jfa = Stats_1.Stat.Create("BaseLockOnComponent.IsBlock.TraceDetectBlock"), this.zfa = Stats_1.Stat.Create("BaseLockOnComponent.FindTheBest"), this.Zfa = Stats_1.Stat.Create("BaseLockOnComponent.FindTheBest.Direction"), this.eva = Stats_1.Stat.Create("BaseLockOnComponent.FindTheBest.Calculation"), this.tva = Stats_1.Stat.Create("BaseLockOnComponent.GetSkillBoneLocation"), this.ISa = Stats_1.Stat.Create("BaseLockOnComponent.StatLockOnDebugTick"), this.eLf = void 0, this.CreatureComp = void 0, this.GXr = void 0, this.s3u = void 0, this.a3u = void 0, this.ShowTargetInternal = void 0, this.ShowTargetSocketInternal = "", this.RestoreIgnoreTarget = void 0, this.IgnoreInfos = [], this.OldInfoAtRemoveDisableHardLockTag = void 0, this.ShowTargetSetTime = 0, this.TagComponent = void 0, this.SoftLockConfig = void 0, this.CurSoftLockConfig = void 0, this.HardLockConfig = void 0, this.WXr = void 0, this.IsLookAt = !1, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.InverseQuat = Quat_1.Quat.Create(), this.TmpVector2D = Vector2D_1.Vector2D.Create(), this.RayBeginLocation = Vector_1.Vector.Create(), this.RayEndLocation = Vector_1.Vector.Create(), this.CheckCount = 0, this.YXr = 0, this.JXr = !1, this.TimeElapsedSinceLastLock = 0, this.uoe = void 0, this.ZXr = t => {
+        super(...arguments), this.Hfa = Stats_1.Stat.Create("BaseLockOnComponent.DetectAlternativeTargets.Total"), this.jfa = Stats_1.Stat.Create("BaseLockOnComponent.DetectAlternativeTargets.CheckBase"), this.Wfa = Stats_1.Stat.Create("BaseLockOnComponent.DetectAlternativeTargets.CheckDistance"), this.Qfa = Stats_1.Stat.Create("BaseLockOnComponent.DetectAlternativeTargets.FinalSetting"), this.Kfa = Stats_1.Stat.Create("BaseLockOnComponent.CannotBeDetected"), this.Xfa = Stats_1.Stat.Create("BaseLockOnComponent.IsBlock"), this.Yfa = Stats_1.Stat.Create("BaseLockOnComponent.IsBlock.RayEndLocation"), this.Jfa = Stats_1.Stat.Create("BaseLockOnComponent.IsBlock.TraceDetectBlock"), this.zfa = Stats_1.Stat.Create("BaseLockOnComponent.FindTheBest"), this.Zfa = Stats_1.Stat.Create("BaseLockOnComponent.FindTheBest.Direction"), this.eva = Stats_1.Stat.Create("BaseLockOnComponent.FindTheBest.Calculation"), this.tva = Stats_1.Stat.Create("BaseLockOnComponent.GetSkillBoneLocation"), this.ISa = Stats_1.Stat.Create("BaseLockOnComponent.StatLockOnDebugTick"), this.cBf = void 0, this.CreatureComp = void 0, this.GXr = void 0, this.s3u = void 0, this.a3u = void 0, this.ShowTargetInternal = void 0, this.ShowTargetSocketInternal = "", this.RestoreIgnoreTarget = void 0, this.IgnoreInfos = [], this.OldInfoAtRemoveDisableHardLockTag = void 0, this.ShowTargetSetTime = 0, this.LastSkillTargetSetTime = 0, this.TagComponent = void 0, this.SoftLockConfig = void 0, this.CurSoftLockConfig = void 0, this.HardLockConfig = void 0, this.WXr = void 0, this.IsLookAt = !1, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.InverseQuat = Quat_1.Quat.Create(), this.TmpVector2D = Vector2D_1.Vector2D.Create(), this.RayBeginLocation = Vector_1.Vector.Create(), this.RayEndLocation = Vector_1.Vector.Create(), this.CheckCount = 0, this.YXr = 0, this.JXr = !1, this.TimeElapsedSinceLastLock = 0, this.uoe = void 0, this.ZXr = t => {
             this.GXr?.EntityHandle?.Id === t && this.OnTargetDeadOrRemoved()
         }, this.zpe = (t, e) => {
             this.GXr?.EntityHandle === e && this.OnTargetDeadOrRemoved()
         }, this.eTa = new Set, this.InputDirect = Vector_1.Vector.Create(), this.HasChangeInput = !1
     }
     get ActorLocationProxy() {
-        return this.s3u || this.eLf.ActorLocationProxy
+        return this.s3u || this.cBf.ActorLocationProxy
     }
     get l3u() {
-        return this.a3u || this.eLf.ActorForwardProxy
+        return this.a3u || this.cBf.ActorForwardProxy
     }
     get GetCurrentInfo() {
         return this.GXr
     }
     get SVarHardLockedQueue() {
-        return BaseLockOnComponent_1.tLf
+        return BaseLockOnComponent_1.dBf
     }
     SetCurrentInfo(t) {
+        t?.EntityHandle?.Valid && (this.LastSkillTargetSetTime = Time_1.Time.NowSeconds);
         var e = this.GXr;
         this.GXr = t, e?.EntityHandle === t?.EntityHandle && e?.SocketName === t?.SocketName || (e && e.EntityHandle && EventSystem_1.EventSystem.HasWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.GXr && this.GXr.EntityHandle && !EventSystem_1.EventSystem.HasWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.AddWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe))
     }
@@ -139,13 +141,13 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
         return this.WXr = new ShowTargetInfo, !0
     }
     OnStart() {
-        return this.eLf = this.Entity.GetComponent(1), this.TagComponent = this.Entity.GetComponent(215), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), this.koe(), !0
+        return this.cBf = this.Entity.GetComponent(1), this.TagComponent = this.Entity.GetComponent(216), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), this.koe(), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), this.SetCurrentInfo(void 0), !0
     }
     koe() {
-        this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass()), this.uoe.WorldContextObject = this.eLf.Owner, this.uoe.bIsSingle = !0, this.uoe.bIgnoreSelf = !0, this.uoe.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), this.JXr && (this.uoe.DrawTime = 5, this.uoe.SetDrawDebugTrace(2), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.uoe, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.uoe, ColorUtils_1.ColorUtils.LinearRed))
+        this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass()), this.uoe.WorldContextObject = this.cBf.Owner, this.uoe.bIsSingle = !0, this.uoe.bIgnoreSelf = !0, this.uoe.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), this.JXr && (this.uoe.DrawTime = 5, this.uoe.SetDrawDebugTrace(2), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.uoe, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.uoe, ColorUtils_1.ColorUtils.LinearRed))
     }
     SetLockOnConfig(t, e) {
         0 !== t && (this.SoftLockConfig = ConfigManager_1.ConfigManager.WorldConfig.GetLockOnConfig(t)), 0 !== e && (this.HardLockConfig = ConfigManager_1.ConfigManager.WorldConfig.GetLockOnConfig(e))
@@ -160,7 +162,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
         this.SetCurrentInfo(void 0), this.SetShowTarget(void 0)
     }
     UpdateTargetsIsLock(t) {
-        this.IsHardLock && (this.TimeElapsedSinceLastLock += t, this.TimeElapsedSinceLastLock < RESET_TARGETS_ISLOCK_TIME || (this.TimeElapsedSinceLastLock = 0, BaseLockOnComponent_1.tLf.Clear(), BaseLockOnComponent_1.tLf.Push(this.GXr)))
+        this.IsHardLock && (this.TimeElapsedSinceLastLock += t, this.TimeElapsedSinceLastLock < RESET_TARGETS_ISLOCK_TIME || (this.TimeElapsedSinceLastLock = 0, BaseLockOnComponent_1.dBf.Clear(), BaseLockOnComponent_1.dBf.Push(this.GXr)))
     }
     _3u(t) {
         "" !== t && (t = (t = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(this.Entity.Id, t)) && EntitySystem_1.EntitySystem.GetComponent(t, 1)) && (this.s3u = t.ActorLocationProxy, this.a3u = t.ActorForwardProxy)
@@ -173,13 +175,14 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
         SkillTargetPriority: i = 8,
         ShowTarget: s = !1,
         GlobalTarget: o = !1,
-        BlackboardKey: r = ""
+        BlackboardKey: r = "",
+        SkillTargetRemainTime: n = 0
     }, t = !0) {
         if (o) o = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity)?.GetComponent(33), this.SetCurrentInfo(o?.GXr);
         else if (!this.IsHardLock && !this.IsLookAt) {
             if (this._3u(r), t) {
                 let t = this.SoftLockConfig;
-                DEFAULT_LOCKON_CONFIG_ID !== e && (t = ConfigManager_1.ConfigManager.WorldConfig.GetLockOnConfig(e)), (this.CurSoftLockConfig = t) && (o = this.DetectAlternativeTargets(t, !1), r = this.FindTheBest(this.GetVipList(o, !1), i, !1, t.ToleranceAngle), this.SetAndShowTarget(r, s))
+                DEFAULT_LOCKON_CONFIG_ID !== e && (t = ConfigManager_1.ConfigManager.WorldConfig.GetLockOnConfig(e)), (this.CurSoftLockConfig = t) && (o = this.DetectAlternativeTargets(t, !1), r = this.FindTheBest(this.GetVipList(o, !1), i, !1, t.ToleranceAngle, n), this.SetAndShowTarget(r, s))
             } else this.GXr || this.DetectSoftLockTarget({});
             this.Emn()
         }
@@ -188,7 +191,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     SetShowTarget(t, e = 0, i) {
         return !1
     }
-    FindTheBest(t, e, i, s) {
+    FindTheBest(t, e, i, s, o) {
         if (this.zfa.Start(), this.Zfa.Start(), 8 === e) switch (GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.SkillLockEnemyMode)) {
             case 0:
                 e = 0;
@@ -199,53 +202,53 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
             case 2:
                 e = 3
         }
-        let o = void 0,
-            r = !1;
+        let r = void 0,
+            n = !1;
         switch (e) {
             case 0:
             case 5:
-                r = !this.HasChangeInput && !this.s3u, this.HasChangeInput = !1, o = this.InputDirect.IsNearlyZero() ? this.E$r() : this.InputDirect;
+                n = !this.HasChangeInput && !this.s3u, this.HasChangeInput = !1, r = this.InputDirect.IsNearlyZero() ? this.E$r() : this.InputDirect;
                 break;
             case 1:
             case 7:
-                o = this.l3u;
+                r = this.l3u;
                 break;
             case 2:
-                o = this.E$r(), r = !0;
+                r = this.E$r(), n = !0, 0 < o && o < Time_1.Time.NowSeconds - this.LastSkillTargetSetTime && (n = !1);
                 break;
             case 3:
                 break;
             case 4:
             case 6:
-                o = this.E$r()
+                r = this.E$r()
         }
         this.Zfa.Stop();
-        var n = [5, 7, 6].includes(e),
-            h = CommonParamById_1.configCommonParamById.GetIntConfig("LockOnOffset");
-        let a = void 0,
-            c = Number.MAX_VALUE,
-            _ = void 0,
-            l = Number.MAX_VALUE;
-        for (const m of t) {
-            switch (this.eva.Start(), this.S$r(m, i, r)) {
+        var h = [5, 7, 6].includes(e),
+            a = CommonParamById_1.configCommonParamById.GetIntConfig("LockOnOffset");
+        let c = void 0,
+            _ = Number.MAX_VALUE,
+            l = void 0,
+            C = Number.MAX_VALUE;
+        for (const f of t) {
+            switch (this.eva.Start(), this.S$r(f, i, n)) {
                 case 0:
                     this.eva.Stop();
                     continue;
                 case 1:
                     break;
                 case 2:
-                    return LockOnDebug_1.LockOnDebug.SetDebugString(m, 0, 0, this.InputDirect, o), this.eva.Stop(), this.zfa.Stop(), m
+                    return LockOnDebug_1.LockOnDebug.SetDebugString(f, 0, 0, this.InputDirect, r), this.eva.Stop(), this.zfa.Stop(), f
             }
-            this.GetSkillBoneLocation(m.EntityHandle, m.SocketName, this.TmpVector1);
-            var C = this.ActorLocationProxy,
-                u = Vector_1.Vector.Dist(C, this.TmpVector1);
+            this.GetSkillBoneLocation(f.EntityHandle, f.SocketName, this.TmpVector1);
+            var u = this.ActorLocationProxy,
+                m = Vector_1.Vector.Dist(u, this.TmpVector1);
             let t = 0;
-            o && (this.TmpVector2.DeepCopy(o), this.TmpVector2.Normalize(), this.TmpVector2.Multiply(n ? 0 : h, this.TmpVector2), C.Subtraction(this.TmpVector2, this.TmpVector2), this.TmpVector1.Subtraction(this.TmpVector2, this.TmpVector1), t = this.y$r(o, this.TmpVector1)), t < s ? (!a || u < c) && (a = m, c = u) : n || (!_ || u < l) && (_ = m, l = u), LockOnDebug_1.LockOnDebug.SetDebugString(m, t, u, this.InputDirect, o), this.eva.Stop()
+            r && (this.TmpVector2.DeepCopy(r), this.TmpVector2.Normalize(), this.TmpVector2.Multiply(h ? 0 : a, this.TmpVector2), u.Subtraction(this.TmpVector2, this.TmpVector2), this.TmpVector1.Subtraction(this.TmpVector2, this.TmpVector1), t = this.y$r(r, this.TmpVector1)), t < s ? (!c || m < _) && (c = f, _ = m) : h || (!l || m < C) && (l = f, C = m), LockOnDebug_1.LockOnDebug.SetDebugString(f, t, m, this.InputDirect, r), this.eva.Stop()
         }
-        return this.zfa.Stop(), a || _
+        return this.zfa.Stop(), c || l
     }
     S$r(e, t, i) {
-        return t && BaseLockOnComponent_1.tLf.Has(e) || this.IgnoreInfos.some(t => !t.Different(e)) ? 0 : i && LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(this.GXr?.EntityHandle) && this.GXr?.Equal(e) ? 2 : 1
+        return t && BaseLockOnComponent_1.dBf.Has(e) || this.IgnoreInfos.some(t => !t.Different(e)) ? 0 : i && LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(this.GXr?.EntityHandle) && this.GXr?.Equal(e) ? 2 : 1
     }
     E$r() {
         var t = Vector_1.Vector.Create();
@@ -278,7 +281,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
         return TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.uoe, e), !(!TraceElementCommon_1.TraceElementCommon.LineTrace(this.uoe, PROFILE_KEY) || !this.uoe.HitResult.bBlockingHit) && (t = this.uoe.HitResult.Actors.Get(0), e = ModelManager_1.ModelManager.CreatureModel.GetEntityActorByChildActor(t), i !== t) && i !== e
     }
     GetSelfCamp() {
-        return this.eLf.Owner?.Camp ?? -1
+        return this.cBf.Owner?.Camp ?? -1
     }
     DetectAlternativeTargets(e, t) {
         this.Hfa.Start(), LockOnDebug_1.LockOnDebug.Clear();
@@ -291,7 +294,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
                     var o = u.Entity.GetComponent(0)?.GetEntityType(),
                         r = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(u);
                     if (r?.IsValid()) {
-                        var n = u.Entity.GetComponent(126)?.LockControl;
+                        var n = u.Entity.GetComponent(127)?.LockControl;
                         if (!n || n.EnableCondition && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(n.EnableCondition, r) || !n.DisableCondition || !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(n.DisableCondition, r)) {
                             var h, n = r,
                                 r = r instanceof TsBaseCharacter_1.default;
@@ -318,7 +321,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
                                     this.jfa.Stop();
                                     continue
                                 }
-                                n = u.Entity.GetComponent(126)?.LockRange;
+                                n = u.Entity.GetComponent(127)?.LockRange;
                                 if (!n || n <= 0) {
                                     this.jfa.Stop();
                                     continue
@@ -350,8 +353,8 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
                                 if (this.Wfa.Stop(), this.Qfa.Start(), h) {
                                     r = u.Entity.GetComponent(3);
                                     if (r?.LockOnParts.size) {
-                                        var c, _ = u.Entity.GetComponent(72),
-                                            l = u.Entity.GetComponent(41);
+                                        var c, _ = u.Entity.GetComponent(73),
+                                            l = u.Entity.GetComponent(42);
                                         for ([, c] of r.LockOnParts)
                                             if ((t ? c.HardLockValid : c.SoftLockValid) && (!l || !l.IgnoreSocketName.has(c.BoneNameString))) {
                                                 if (_ && c.EnablePartName) {
@@ -386,19 +389,19 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
         return this.Hfa.Stop(), i
     }
     GetVipList(t, e) {
-        var i = t.filter(t => t.EntityHandle?.Entity?.GetComponent(215)?.HasTag(1659143519));
-        return e ? i.every(t => BaseLockOnComponent_1.tLf.Has(t)) ? t : i : i.length ? i : t
+        var i = t.filter(t => t.EntityHandle?.Entity?.GetComponent(216)?.HasTag(1659143519));
+        return e ? i.every(t => BaseLockOnComponent_1.dBf.Has(t)) ? t : i : i.length ? i : t
     }
     IsEntityContainsDisableHardLockTag(t) {
-        t = t.Entity?.GetComponent(215);
+        t = t.Entity?.GetComponent(216);
         return !!t?.Valid && (t.HasAnyTag([-1243968098, -620990172]) || this.TagComponent.HasAnyTag([-620990172, 63495198]))
     }
     IsEntityContainsDisableSoftLockTag(t) {
-        t = t.Entity?.GetComponent(215);
+        t = t.Entity?.GetComponent(216);
         return !!t?.Valid && (t.HasAnyTag([-1243968098, -1092371289]) || this.TagComponent.HasAnyTag([-1092371289, 63495198]))
     }
     IsEntityDetectableByMe(t) {
-        var e = (t.Entity?.GetComponent(215)).HasTag(-504316709),
+        var e = (t.Entity?.GetComponent(216)).HasTag(-504316709),
             t = t.Entity?.GetComponent(0);
         return !e || t.GetSummonerId() === this.CreatureComp.GetCreatureDataId()
     }
@@ -411,7 +414,7 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
         var s = e.Z - i.Z;
         if (s < -t.UpDistance || s > t.DownDistance) return !1;
         if (Vector_1.Vector.DistSquared(e, i) <= t.Distance * t.Distance) return !0;
-        s = this.eLf.Owner?.Controller;
+        s = this.cBf.Owner?.Controller;
         if (!s) return !1;
         s = (s.GetControlRotation().Yaw % 360 + 360) % 360;
         if (Vector_1.Vector.DistSquared(e, i) > t.SectorRadius * t.SectorRadius) return !1;
@@ -421,11 +424,11 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
     }
     A$r(t, e, i) {
         var s;
-        return !!(t.Entity?.GetComponent(215))?.HasAnyTag(exports.lockOnEnhancedTags) && !!(t = t.Entity.GetComponent(3))?.LockOnConfig && !((s = e.Z - i.Z) < -t.LockOnConfig.UpDistance || s > t.LockOnConfig.DownDistance || Vector_1.Vector.DistSquared(e, i) > t.LockOnConfig.Distance * t.LockOnConfig.Distance)
+        return !!(t.Entity?.GetComponent(216))?.HasAnyTag(exports.lockOnEnhancedTags) && !!(t = t.Entity.GetComponent(3))?.LockOnConfig && !((s = e.Z - i.Z) < -t.LockOnConfig.UpDistance || s > t.LockOnConfig.DownDistance || Vector_1.Vector.DistSquared(e, i) > t.LockOnConfig.Distance * t.LockOnConfig.Distance)
     }
     get IsHardLock() {
         return this.TagComponent.HasTag(-1150819426)
     }
 };
-BaseLockOnComponent.tLf = new CustomizedLockedQueue, BaseLockOnComponent.EnhancedEntityIds = new Set, BaseLockOnComponent = BaseLockOnComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(32)], BaseLockOnComponent), exports.BaseLockOnComponent = BaseLockOnComponent;
+BaseLockOnComponent.dBf = new CustomizedLockedQueue, BaseLockOnComponent.EnhancedEntityIds = new Set, BaseLockOnComponent = BaseLockOnComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(32)], BaseLockOnComponent), exports.BaseLockOnComponent = BaseLockOnComponent;
 //# sourceMappingURL=BaseLockOnComponent.js.map

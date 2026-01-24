@@ -23,7 +23,7 @@ const puerts_1 = require("puerts"),
     VOLUME_MAX = 60;
 class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     constructor() {
-        super(...arguments), this.EffectViewHandle = 0, this.TargetMesh = void 0, this.TargetSocket = void 0, this.gRa = void 0, this.RelativeTransform = void 0, this.IsSeekNeedProcess = !1, this.SocketTransform = Transform_1.Transform.Create(), this.TargetTransform = Transform_1.Transform.Create(), this.EffectTimeScaleType = 0, this.mmd = t => {
+        super(...arguments), this.EffectViewHandle = 0, this.TargetMesh = void 0, this.TargetSocket = void 0, this.gRa = void 0, this.RelativeTransform = void 0, this.IsSeekNeedProcess = !1, this.SocketTransform = Transform_1.Transform.Create(), this.TargetTransform = Transform_1.Transform.Create(), this.EffectTimeScaleType = 0, this.IsForceRecycle = !1, this.mmd = t => {
             this.TargetMesh?.GetName() === t && (this.SetTargetMeshAndSocket(), this.AttachEffect(!0), this.fmd())
         }
     }
@@ -48,15 +48,15 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
                 EffectSystem_1.EffectSystem.StopEffectById(this.EffectViewHandle, "[GameplayCueEffect.OnDestroy]", !0);
                 break;
             case 1:
-                this.kBu(), EffectSystem_1.EffectSystem.StopEffectById(this.EffectViewHandle, "[GameplayCueEffect.OnDestroy]", !1);
+                this.kBu(), EffectSystem_1.EffectSystem.StopEffectById(this.EffectViewHandle, "[GameplayCueEffect.OnDestroy]", this.IsForceRecycle);
                 break;
             case 2:
-                EffectSystem_1.EffectSystem.FreezeHandle(this.EffectViewHandle, !1), this.kBu(), EffectSystem_1.EffectSystem.StopEffectById(this.EffectViewHandle, "[GameplayCueEffect.OnDestroy]", !1)
+                EffectSystem_1.EffectSystem.FreezeHandle(this.EffectViewHandle, !1), this.kBu(), EffectSystem_1.EffectSystem.StopEffectById(this.EffectViewHandle, "[GameplayCueEffect.OnDestroy]", this.IsForceRecycle)
         }
         2 === this.CueConfig.Comp && (this.gRa?.RemoveBuffEffect(this.EffectViewHandle), this.fmd())
     }
     kBu() {
-        var t = this.EntityHandle.Entity?.GetComponent(131);
+        var t = this.EntityHandle.Entity?.GetComponent(132);
         t && 0 === this.EffectTimeScaleType && EffectUtil_1.EffectUtil.ListenForeverTimeScale(this.EffectViewHandle, t)
     }
     OnSetMagnitude(t) {
@@ -85,7 +85,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     }
     M$o() {
         var t;
-        return this.ActorInternal?.IsValid() && 2 === this.CueConfig.Comp && (t = this.EntityHandle.Entity?.GetComponent(84))?.Valid ? t : void 0
+        return this.ActorInternal?.IsValid() && 2 === this.CueConfig.Comp && (t = this.EntityHandle.Entity?.GetComponent(85))?.Valid ? t : void 0
     }
     E$o() {
         if (this.ActorInternal?.IsValid() && 2 === this.CueConfig.Comp) {
@@ -119,7 +119,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     }
     D9u() {
         var t;
-        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(220))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
+        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(221))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
     }
     gmd() {
         var t;

@@ -16,7 +16,7 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     GameplayAbilityVisionMisc_1 = require("./GameplayAbilityVisionMisc");
 class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAbilityVisionBase {
     constructor() {
-        super(...arguments), this.MZo = void 0, this.oMt = void 0, this.ser = 0, this.OZo = void 0, this.kZo = void 0, this.aer = void 0, this.KZo = void 0, this.fAr = void 0, this.MAr = void 0, this.kQo = 0, this.ota = void 0, this.pAr = !1, this.FZo = i => {
+        super(...arguments), this.MZo = void 0, this.oMt = void 0, this.ser = 0, this.OZo = void 0, this.kZo = void 0, this.aer = void 0, this.KZo = void 0, this.fAr = void 0, this.MAr = void 0, this.kQo = 0, this.pAr = !1, this.FZo = i => {
             i.BulletEntityId === this.ser && this.EAr(i.MoveInfo.LastFramePosition.ToUeVector())
         }, this.b9_ = (i, t) => {
             this.pAr && this.MZo?.Valid && i === this.MZo.Id && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "技能被全部打断，结束召唤幻象技能", ["reason", t]), this.SAr())
@@ -35,7 +35,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
             Reason: "幻象召唤时触发子弹、镜头和特效"
         });
         let t = void 0;
-        var i = this.Entity.GetComponent(41);
+        var i = this.Entity.GetComponent(42);
         if (i?.Valid)
             for (const s of i.GetAllActivatedSkill())
                 if (9 === s.SkillInfo?.SkillGenre) {
@@ -52,7 +52,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
         return !0
     }
     HZo() {
-        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()), this.OZo = this.MZo.Entity.GetComponent(3), this.kZo = this.MZo.Entity.GetComponent(41), this.aer = this.MZo.Entity.GetComponent(215), this.KZo = this.MZo.Entity.GetComponent(183), this.fAr = this.MZo.Entity.GetComponent(21), !0)
+        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()), this.OZo = this.MZo.Entity.GetComponent(3), this.kZo = this.MZo.Entity.GetComponent(42), this.aer = this.MZo.Entity.GetComponent(216), this.KZo = this.MZo.Entity.GetComponent(184), this.fAr = this.MZo.Entity.GetComponent(21), !0)
     }
     her() {
         return this.oMt.空中能否释放 && this.GameplayTagComponent.HasTag(40422668)
@@ -78,20 +78,21 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
         this.MAr && (this.MAr.EndTask(), this.MAr = void 0)
     }
     NZo() {
-        this.ota = TimerSystem_1.TimerSystem.Delay(() => {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底"), this.iba()
-        }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY), this.fAr?.AddCue(GameplayAbilityVisionMisc_1.SUMMON_PARTICLE_CUE_ID, {
+        let i = void 0;
+        this.fAr?.AddCue(GameplayAbilityVisionMisc_1.SUMMON_PARTICLE_CUE_ID, {
             Sync: !0,
             Instant: !0
         }), this.kQo = this.fAr.AddCue(GameplayAbilityVisionMisc_1.MATERIAL_CUE_ID, {
             EndCallback: () => {
-                TimerSystem_1.TimerSystem.Has(this.ota) && (TimerSystem_1.TimerSystem.Remove(this.ota), this.iba())
+                i && TimerSystem_1.TimerSystem.Has(i) && (TimerSystem_1.TimerSystem.Remove(i), i = void 0, this.iba())
             },
             Sync: !0
-        })
+        }), i = TimerSystem_1.TimerSystem.Delay(() => {
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底"), i = void 0, this.iba()
+        }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY)
     }
     iba() {
-        this.ota = void 0, this.MZo?.Valid && (BulletController_1.BulletController.CreateBulletCustomTarget(this.MZo.Entity, GameplayAbilityVisionMisc_1.VISION_END_BULLET, void 0), this.pAr = !1, this.SetVisionEnable(!1), this.fAr?.RemoveCueByHandle(this.kQo)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EndVisionSkill, this.VisionComponent.GetVisionId())
+        this.MZo?.Valid && (BulletController_1.BulletController.CreateBulletCustomTarget(this.MZo.Entity, GameplayAbilityVisionMisc_1.VISION_END_BULLET, void 0), this.pAr = !1, this.SetVisionEnable(!1), this.fAr?.RemoveCueByHandle(this.kQo)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EndVisionSkill, this.VisionComponent.GetVisionId())
     }
     SetVisionEnable(i) {
         ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.MZo.Entity, i, "GameplayAbilityVisionSummon.SetVisionEnable", !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomEnableStateChange, i)

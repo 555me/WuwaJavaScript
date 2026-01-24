@@ -1,15 +1,15 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, i, t, o) {
+var __decorate = this && this.__decorate || function(e, t, i, o) {
     var n, r = arguments.length,
-        s = r < 3 ? i : null === o ? o = Object.getOwnPropertyDescriptor(i, t) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, i, t, o);
+        s = r < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, i, o);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(n = e[a]) && (s = (r < 3 ? n(s) : 3 < r ? n(i, t, s) : n(i, t)) || s);
-    return 3 < r && s && Object.defineProperty(i, t, s), s
+        for (var a = e.length - 1; 0 <= a; a--)(n = e[a]) && (s = (r < 3 ? n(s) : 3 < r ? n(t, i, s) : n(t, i)) || s);
+    return 3 < r && s && Object.defineProperty(t, i, s), s
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.CharacterVisionComponent = void 0;
+}), exports.CharacterVisionComponent = exports.visionTriggerTag = void 0;
 const SummonCfgById_1 = require("../../../../../../Core/Define/ConfigQuery/SummonCfgById"),
     Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent"),
@@ -32,8 +32,7 @@ const SummonCfgById_1 = require("../../../../../../Core/Define/ConfigQuery/Summo
     GameplayAbilityVisionShow_1 = require("./GA/GameplayAbilityVisionShow"),
     GameplayAbilityVisionShowNew_1 = require("./GA/GameplayAbilityVisionShowNew"),
     GameplayAbilityVisionSummon_1 = require("./GA/GameplayAbilityVisionSummon"),
-    visionTriggerTag = -579527112,
-    visionTypes = {
+    visionTypes = (exports.visionTriggerTag = -579527112, {
         [0]: GameplayAbilityVisionSummon_1.GameplayAbilityVisionSummon,
         1: GameplayAbilityVisionMorph_1.GameplayAbilityVisionMorph,
         2: GameplayAbilityVisionShow_1.GameplayAbilityVisionShow,
@@ -41,35 +40,35 @@ const SummonCfgById_1 = require("../../../../../../Core/Define/ConfigQuery/Summo
         4: GameplayAbilityVisionPresent_1.GameplayAbilityVisionPresent,
         5: GameplayAbilityVisionBossRush_1.GameplayAbilityVisionBossRush,
         6: GameplayAbilityVisionShowNew_1.GameplayAbilityVisionShowNew
-    };
+    });
 let CharacterVisionComponent = class CharacterVisionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.yYm = void 0, this.aen = new Map, this.SYm = [], this.Bhh = void 0, this.YTc = void 0, this.cC = 0, this.bpr = e => {
-            for (const i of this.aen.values()) i.TeleportStart();
-            e && this.yYm?.forEach(e => {
+        super(...arguments), this.VJm = void 0, this.aen = new Map, this.HJm = [], this.Bhh = void 0, this.YTc = void 0, this.cC = -1, this.bpr = e => {
+            for (const t of this.aen.values()) t.TeleportStart();
+            e && this.VJm?.forEach(e => {
                 e = e.Z5n, e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e));
                 e?.Valid && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "OnTeleportStart.SetVisionEnable")
             })
         }, this.Ilt = () => {
-            this.yYm?.forEach(e => {
-                var i = e.r5n,
-                    i = PhantomUtil_1.PhantomUtil.GetVisionData(i);
-                i && 4 === i.类型 && (i = e.Z5n, (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(i)))?.Valid) && (i = e?.Entity?.GetComponent(0)) && SummonCfgById_1.configSummonCfgById.GetConfig(i.SummonCfgId)?.InitVisiable && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !0, "OnTeleportComplete.SetVisionEnable")
+            this.VJm?.forEach(e => {
+                var t = e.r5n,
+                    t = PhantomUtil_1.PhantomUtil.GetVisionData(t);
+                t && 4 === t.类型 && (t = e.Z5n, (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(t)))?.Valid) && (t = e?.Entity?.GetComponent(0)) && SummonCfgById_1.configSummonCfgById.GetConfig(t.SummonCfgId)?.InitVisiable && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !0, "OnTeleportComplete.SetVisionEnable")
             })
-        }, this.Nca = (e, i) => {
-            var t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity?.GetComponent(41);
-            t?.Valid && (t.SkillTarget = e, t.SkillTargetSocket = i)
+        }, this.Nca = (e, t) => {
+            var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity?.GetComponent(42);
+            i?.Valid && (i.SkillTarget = e, i.SkillTargetSocket = t)
         }
     }
     OnStart() {
         var e = this.Entity.GetComponent(0).ComponentDataMap.get("uys")?.uys?.CIs,
-            e = (this.yYm || (this.yYm = e ? [...e] : []), this.MYm(), this.Entity.GetComponent(215));
-        e && (this.YTc = e.ListenForTagAnyCountChanged(visionTriggerTag, (e, i, t, o) => {
-            o < e && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, t)
+            e = (this.VJm || (this.VJm = e ? [...e] : []), this.jJm(), this.Entity.GetComponent(216));
+        e && (this.YTc = e.ListenForTagAnyCountChanged(exports.visionTriggerTag, (e, t, i, o) => {
+            o < e && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, i)
         }));
-        for (const t of Object.keys(visionTypes)) {
-            var i = Number(t);
-            7 !== i && this.aen.set(i, visionTypes[i].Spawn(this))
+        for (const i of Object.keys(visionTypes)) {
+            var t = Number(i);
+            7 !== t && this.aen.set(t, visionTypes[t].Spawn(this))
         }
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSkillTargetChanged, this.Nca), this.Fhh(), !0
     }
@@ -78,42 +77,42 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         return this.YTc && this.YTc.EndTask(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharSkillTargetChanged, this.Nca), this.khh(), !0
     }
     OnTick(e) {
-        for (const i of this.aen.values()) i.Tick(e)
+        for (const t of this.aen.values()) t.Tick(e)
     }
     SetVisionData(e) {
-        this.yYm = [...e.CIs], this.MYm()
+        this.VJm = [...e.CIs], this.jJm()
     }
     GetVisionLevel() {
-        return this.yYm[this.GetCurrentPosition()].ATs
+        return this.VJm[this.GetCurrentPosition()].ATs
     }
     GetVisionLevelByBuffId(e) {
-        for (const i of this.yYm)
-            if (0 < i.ATs)
-                if (PhantomUtil_1.PhantomUtil.GetSkillBuffIds(i.r5n).includes(e)) return i.ATs;
+        for (const t of this.VJm)
+            if (0 < t.ATs)
+                if (PhantomUtil_1.PhantomUtil.GetSkillBuffIds(t.r5n).includes(e)) return t.ATs;
         return BaseAbilityComponent_1.DEFAULT_SOURCE_SKILL_LEVEL_NOT_FOUND
     }
     GetVisionLevelByDamageId(e) {
-        for (const i of this.yYm)
-            if (0 < i.ATs)
-                if (PhantomUtil_1.PhantomUtil.GetSkillSettleIds(i.r5n).includes(e)) return i.ATs;
+        for (const t of this.VJm)
+            if (0 < t.ATs)
+                if (PhantomUtil_1.PhantomUtil.GetSkillSettleIds(t.r5n).includes(e)) return t.ATs;
         return BaseAbilityComponent_1.DEFAULT_SOURCE_SKILL_LEVEL_NOT_FOUND
     }
     GetVisionData(e) {
-        if (this.SYm.includes(e)) return PhantomUtil_1.PhantomUtil.GetVisionData(e)
+        if (this.HJm.includes(e)) return PhantomUtil_1.PhantomUtil.GetVisionData(e)
     }
     ActivateAbilityVision(e) {
-        var i = this.aen.get(e)?.ActivateAbility() ?? !1;
-        return i && [0, 1, 4].includes(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, this.GetVisionId(0)), this.fmm(this.GetVisionId(0))), i
+        var t = this.aen.get(e)?.ActivateAbility() ?? !1;
+        return t && [0, 1, 4].includes(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, this.GetVisionId(0)), this.fmm(this.GetVisionId(0))), t
     }
     EndAbilityVision(e) {
         return this.aen.get(e)?.EndAbility() ?? !1
     }
     GetVisionId(e) {
-        return this.SYm[e ?? this.GetCurrentPosition()] || 0
+        return this.HJm[e ?? this.GetCurrentPosition()] || 0
     }
-    HandlePress(e, i) {
-        for (const t of this.aen.values())
-            if (t.HandlePress(e, i)) return !0;
+    HandlePress(e, t) {
+        for (const i of this.aen.values())
+            if (i.HandlePress(e, t)) return !0;
         return !1
     }
     SetCurrentPosition(e) {
@@ -123,15 +122,17 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         return this.cC
     }
     GetVisionCreatureDataId() {
-        return MathUtils_1.MathUtils.LongToNumber(this.yYm[this.GetCurrentPosition()].Z5n)
+        return MathUtils_1.MathUtils.LongToNumber(this.VJm[this.GetCurrentPosition()].Z5n)
     }
-    MYm() {
-        let e = void 0;
-        for (const i of this.yYm ?? [])
+    jJm() {
+        let e = !1;
+        for (const i of this.VJm)
             if (0 === i.c5n) {
-                e = i;
+                e = !0;
                 break
-            } this.SYm = this.yYm?.map(e => e.r5n) ?? [], e ? (this.SetCurrentPosition(0), this.Entity.GetComponent(218)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(e.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(e.r5n))) : this.SetCurrentPosition(-1)
+            } this.HJm = this.VJm.map(e => e.r5n), e ? this.SetCurrentPosition(0) : this.SetCurrentPosition(-1);
+        var t = this.Entity.GetComponent(219);
+        for (const o of this.VJm) t?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(o.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(o.r5n))
     }
     Fhh() {
         var e;
@@ -141,12 +142,12 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         this.Bhh && (InputController_1.InputController.RemoveInputLayer(this.Bhh), this.Bhh.Clear(), this.Bhh = void 0)
     }
     fmm(e) {
-        var i = Protocol_1.Aki.Protocol.Ddm.create();
-        i.Udm = e, CombatMessage_1.CombatNet.Send(18994, this.Entity, i)
+        var t = Protocol_1.Aki.Protocol.Ddm.create();
+        t.Udm = e, CombatMessage_1.CombatNet.Send(19848, this.Entity, t)
     }
-    static VisionTriggerNotify(e, i) {
-        e && (i = MathUtils_1.MathUtils.LongToNumber(i.Udm), SceneTeamController_1.SceneTeamController.EmitEvent(e, EventDefine_1.EEventName.ActivateAbilityVision, i))
+    static VisionTriggerNotify(e, t) {
+        e && (t = MathUtils_1.MathUtils.LongToNumber(t.Udm), SceneTeamController_1.SceneTeamController.EmitEvent(e, EventDefine_1.EEventName.ActivateAbilityVision, t))
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("Adm", !0)], CharacterVisionComponent, "VisionTriggerNotify", null), CharacterVisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(44)], CharacterVisionComponent), exports.CharacterVisionComponent = CharacterVisionComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("Adm", !0)], CharacterVisionComponent, "VisionTriggerNotify", null), CharacterVisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(45)], CharacterVisionComponent), exports.CharacterVisionComponent = CharacterVisionComponent;
 //# sourceMappingURL=CharacterVisionComponent.js.map

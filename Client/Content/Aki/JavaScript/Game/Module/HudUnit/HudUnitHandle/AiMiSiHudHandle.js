@@ -25,9 +25,11 @@ class AiMiSiHudHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         }, this.FGg = (t, i) => {
             this.Pe.IsModeOne = i, this.PUg?.RefreshModeIcon()
         }, this.ayo = (t, i) => {
-            this.Pe.InAir = i, this.PUg?.MarkDataDirty()
+            this.Pe.InAir = !i, this.PUg?.MarkDataDirty()
         }, this.NGg = (t, i) => {
             this.Pe.IsUltraBuff = i, this.PUg?.MarkDataDirty()
+        }, this.d5g = (t, i) => {
+            this.Pe.EmptyEndurance = i, this.PUg?.MarkDataDirty()
         }, this.gne = () => {
             this.PUg?.OnHurt()
         }, this.OUg = (t, i, s) => {
@@ -52,7 +54,7 @@ class AiMiSiHudHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     AUg() {
         var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
-        t && 1210 === t.CreatureRoleId ? (this.Wst = t, this.Xte = t.GameplayTagComponent, this.Pe.IsForeground = !0, this.Xte ? (this.mdt(225676701, this.xUg), this.mdt(833486288, this.BUg), this.mdt(982722547, this.kUg), this.mdt(935946401, this.qUg), this.mdt(1996802261, this.aXe), this.mdt(1140274167, this.FGg), this.mdt(40422668, this.ayo), this.mdt(860414201, this.NGg), this.Pe.IsMechanism = this.Xte.HasTag(225676701), this.Pe.IsJoint = this.Xte.HasTag(833486288), this.Pe.IsSpecialJoint = this.Xte.HasTag(982722547), this.Pe.IsSprint = this.Xte.HasTag(935946401), this.Pe.InFight = this.Xte.HasTag(1996802261), this.Pe.IsModeOne = this.Xte.HasTag(1140274167), this.Pe.InAir = this.Xte.HasTag(40422668), this.Pe.IsUltraBuff = this.Xte.HasTag(860414201)) : (this.Pe.IsMechanism = !1, this.Pe.IsJoint = !1, this.Pe.IsSpecialJoint = !1, this.Pe.IsSprint = !1, this.Pe.InFight = !1, this.Pe.IsModeOne = !1, this.Pe.InAir = !1, this.Pe.IsUltraBuff = !1), this.Wst?.EntityHandle?.Valid && EventSystem_1.EventSystem.AddWithTarget(this.Wst.EntityHandle.Entity, EventDefine_1.EEventName.CharBeHitLocal, this.gne), (t = this.Wst.AttributeComponent).AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy5, this.OUg), t.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy5Max, this.OUg), t.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life, this.VGg), t.AddListener(CharacterAttributeTypes_1.EAttributeId.l5n, this.VGg)) : (this.GUg(), this.Pe.IsForeground = !1), this.PUg?.MarkDataDirty()
+        t && 1210 === t.CreatureRoleId ? (this.Wst = t, this.Xte = t.GameplayTagComponent, this.Pe.IsForeground = !0, this.Xte ? (this.mdt(225676701, this.xUg), this.mdt(833486288, this.BUg), this.mdt(982722547, this.kUg), this.mdt(146914653, this.qUg), this.mdt(1996802261, this.aXe), this.mdt(1140274167, this.FGg), this.mdt(1208529032, this.ayo), this.mdt(860414201, this.NGg), this.mdt(-1750579735, this.d5g), this.Pe.IsMechanism = this.Xte.HasTag(225676701), this.Pe.IsJoint = this.Xte.HasTag(833486288), this.Pe.IsSpecialJoint = this.Xte.HasTag(982722547), this.Pe.IsSprint = this.Xte.HasTag(146914653), this.Pe.InFight = this.Xte.HasTag(1996802261), this.Pe.IsModeOne = this.Xte.HasTag(1140274167), this.Pe.InAir = !this.Xte.HasTag(1208529032), this.Pe.IsUltraBuff = this.Xte.HasTag(860414201), this.Pe.EmptyEndurance = this.Xte.HasTag(-1750579735)) : (this.Pe.IsMechanism = !1, this.Pe.IsJoint = !1, this.Pe.IsSpecialJoint = !1, this.Pe.IsSprint = !1, this.Pe.InFight = !1, this.Pe.IsModeOne = !1, this.Pe.InAir = !1, this.Pe.IsUltraBuff = !1, this.Pe.EmptyEndurance = !1), this.Wst?.EntityHandle?.Valid && EventSystem_1.EventSystem.AddWithTarget(this.Wst.EntityHandle.Entity, EventDefine_1.EEventName.CharBeHitLocal, this.gne), (t = this.Wst.AttributeComponent).AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy5, this.OUg), t.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy5Max, this.OUg), t.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life, this.VGg), t.AddListener(CharacterAttributeTypes_1.EAttributeId.l5n, this.VGg)) : (this.GUg(), this.Pe.IsForeground = !1), this.PUg?.MarkDataDirty()
     }
     GUg() {
         var t;
