@@ -15226,36 +15226,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/XeSSBlueprint.XeSSBlueprintLibrary",
-				"JsName": "XeSSBlueprintLibrary",
-				"ObfuscationName": "XeSSBlueprintLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "IsXeSSSupported",
-						"ObfuscationName": "IsXeSSSupported",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/XeFGBlueprint.XeFGBlueprintLibrary",
-				"JsName": "XeFGBlueprintLibrary",
-				"ObfuscationName": "XeFGBlueprintLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "IsXeFGSupported",
-						"ObfuscationName": "IsXeFGSupported",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/DLSSBlueprint.DLSSLibrary",
 				"JsName": "DLSSLibrary",
 				"ObfuscationName": "DLSSLibrary",
@@ -15289,6 +15259,36 @@
 					{
 						"FunctionName": "GetDLSSMode",
 						"ObfuscationName": "GetDLSSMode",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/XeSSBlueprint.XeSSBlueprintLibrary",
+				"JsName": "XeSSBlueprintLibrary",
+				"ObfuscationName": "XeSSBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "IsXeSSSupported",
+						"ObfuscationName": "IsXeSSSupported",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/XeFGBlueprint.XeFGBlueprintLibrary",
+				"JsName": "XeFGBlueprintLibrary",
+				"ObfuscationName": "XeFGBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "IsXeFGSupported",
+						"ObfuscationName": "IsXeFGSupported",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -34053,6 +34053,54 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/ReactUMG.ReactWidget",
+				"JsName": "ReactWidget",
+				"ObfuscationName": "ReactWidget",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveChild",
+						"ObfuscationName": "RemoveChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddChild",
+						"ObfuscationName": "AddChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/ReactUMG.UMGManager",
+				"JsName": "UMGManager",
+				"ObfuscationName": "UMGManager",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SynchronizeWidgetProperties",
+						"ObfuscationName": "SynchronizeWidgetProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SynchronizeSlotProperties",
+						"ObfuscationName": "SynchronizeSlotProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CreateWidget",
+						"ObfuscationName": "CreateWidget",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/KuroEditorThumbnail.KuroThumbnailLibrary",
 				"JsName": "KuroThumbnailLibrary",
 				"ObfuscationName": "KuroThumbnailLibrary",
@@ -34520,54 +34568,6 @@
 					{
 						"FunctionName": "CreateNewBlueprint",
 						"ObfuscationName": "CreateNewBlueprint",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/ReactUMG.ReactWidget",
-				"JsName": "ReactWidget",
-				"ObfuscationName": "ReactWidget",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveChild",
-						"ObfuscationName": "RemoveChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddChild",
-						"ObfuscationName": "AddChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/ReactUMG.UMGManager",
-				"JsName": "UMGManager",
-				"ObfuscationName": "UMGManager",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SynchronizeWidgetProperties",
-						"ObfuscationName": "SynchronizeWidgetProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SynchronizeSlotProperties",
-						"ObfuscationName": "SynchronizeSlotProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CreateWidget",
-						"ObfuscationName": "CreateWidget",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -35231,6 +35231,14 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
+				"JsName": "FileSystemOperation",
+				"ObfuscationName": "FileSystemOperation",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroEditorRuntime.CommandService",
 				"JsName": "CommandService",
 				"ObfuscationName": "CommandService",
@@ -35391,14 +35399,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
-				"JsName": "FileSystemOperation",
-				"ObfuscationName": "FileSystemOperation",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
@@ -37800,6 +37800,12 @@
 						"IsCache": false
 					},
 					{
+						"PropertyName": "CloseToGroundHeight",
+						"ObfuscationName": "CloseToGroundHeight",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "RiseSpeed",
 						"ObfuscationName": "RiseSpeed",
 						"IsWrapper": true,
@@ -37862,6 +37868,12 @@
 					{
 						"PropertyName": "WalkMode",
 						"ObfuscationName": "WalkMode",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "ForbidCloseToGrounTagList",
+						"ObfuscationName": "ForbidCloseToGrounTagList",
 						"IsWrapper": true,
 						"IsCache": false
 					}
