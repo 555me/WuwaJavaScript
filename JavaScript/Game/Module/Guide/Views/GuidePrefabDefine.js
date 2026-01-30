@@ -3,8 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.setPrefabText = exports.predefPrefabSetting = exports.NEW_TAG = void 0;
 const UE = require("ue"),
-    LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
-    CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
     StringBuilder_1 = require("../../../../Core/Utils/StringBuilder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     ConcertoResponseItem_1 = require("../../BattleUi/Views/ConcertoResponseItem"),
@@ -13,9 +11,9 @@ const UE = require("ue"),
 function setPrefabText(e, r) {
     var t = new StringBuilder_1.StringBuilder;
     const o = [];
-    let n = [];
-    const a = [];
-    let i = 0;
+    let i = [];
+    const n = [];
+    let a = 0;
     for (let e = 0; e < r.length;) {
         var s = r.indexOf("[", e);
         if (-1 === s) {
@@ -23,30 +21,28 @@ function setPrefabText(e, r) {
             break
         }
         t.Append(r.substring(e, s));
-        var u = r.indexOf("]", s);
-        if (!(s < u)) {
+        var l = r.indexOf("]", s);
+        if (!(s < l)) {
             t.Append(r.substring(s + 1, r.length));
             break
         }
-        s = r.substring(s + 1, u).split(",");
-        if (0 < s.length) {
-            o.push({
-                PrefabKey: s[0],
-                Args: s
-            });
-            var g = exports.predefPrefabSetting.get(s[0]);
-            if (g) {
-                var l = g.GetPrefabPathFunc(s);
-                a.push(l.length), n = n.concat(l), e = u + 1;
-                for (let e = 0; e < l.length; e++) t.Append("<snidx="), t.Append(i), t.Append("/>"), i++
-            } else if (LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.THAILAND_ISO639_1) return
-        } else if (LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.THAILAND_ISO639_1) return
+        s = r.substring(s + 1, l).split(",");
+        if (!(0 < s.length)) return;
+        o.push({
+            PrefabKey: s[0],
+            Args: s
+        });
+        var u = exports.predefPrefabSetting.get(s[0]);
+        if (!u) return;
+        var c = u.GetPrefabPathFunc(s);
+        n.push(c.length), i = i.concat(c), e = l + 1;
+        for (let e = 0; e < c.length; e++) t.Append("<snidx="), t.Append(a), t.Append("/>"), a++
     }
-    LguiUtil_1.LguiUtil.LoadAndSetText(e, t.ToString(), n, n => {
-        let i = 0;
+    LguiUtil_1.LguiUtil.LoadAndSetText(e, t.ToString(), i, i => {
+        let a = 0;
         o.forEach((e, r, t) => {
             var o = exports.predefPrefabSetting.get(e.PrefabKey);
-            o?.Callback && o.Callback(n.slice(i, i + a[r]), e.Args), i += a[r]
+            o?.Callback && o.Callback(i.slice(a, a + n[r]), e.Args), a += n[r]
         })
     })
 }
