@@ -12,20 +12,18 @@ class ExtraEffectBuffTransfer extends ExtraEffectBase_1.BuffEffect {
     constructor() {
         super(...arguments), this.BuffIds = [], this.RecordDuration = 0, this.EffectInternal = 0, this.BuffTransferRecords = [], this.KillRecord = void 0, this.NextExecutionTime = -1, this.RecordValidTime = -1, this.BuffStack = [], this.OnEvent = (e, t, i, s) => {
             if (i.SkillMessageId && i.BulletMessageId) {
-                t = t.GetComponent(220);
+                t = t.GetComponent(221);
                 if (t) {
                     var r = this.BuffTransferRecords.findIndex(e => e.RecordSkillMessageId === i.SkillMessageId),
                         f = this.BuffTransferRecords.findIndex(e => e.TargetSkillMessageId === i.SkillMessageId);
-                    if (-1 === r) {
-                        if (-1 === f) return !this.KillRecord || Time_1.Time.FlowTime > this.RecordValidTime ? !(this.NextExecutionTime > Time_1.Time.FlowTime) && s.IsTargetKilled && this.GetBuffStack(t) ? (this.KillRecord = {
-                            BulletMessageId: i.BulletMessageId,
-                            RecordSkillMessageId: i.SkillMessageId,
-                            BuffStack: [...this.BuffStack],
-                            TargetSkillMessageId: 0n,
-                            TransferEntity: new Set
-                        }, void(this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration)) : void 0 : void(this.KillRecord.RecordSkillMessageId === i.SkillMessageId && this.KillRecord.BulletMessageId === i.BulletMessageId ? s.IsTargetKilled && this.UpdateMaxBuffStack(t, this.KillRecord) : (this.AddBuff(t, this.KillRecord), this.NextExecutionTime = Time_1.Time.FlowTime + this.EffectInternal, this.KillRecord.TargetSkillMessageId = i.SkillMessageId, this.BuffTransferRecords.push(this.KillRecord), this.KillRecord = void 0, this.BuffTransferRecords.length > ExtraEffectBuffTransfer.MaxRecordCount && this.BuffTransferRecords.shift()));
-                        this.AddBuff(t, this.BuffTransferRecords[f])
-                    }
+                    if (-1 !== f) this.AddBuff(t, this.BuffTransferRecords[f]);
+                    else if (-1 === r) return !this.KillRecord || Time_1.Time.FlowTime > this.RecordValidTime ? !(this.NextExecutionTime > Time_1.Time.FlowTime) && s.IsTargetKilled && this.GetBuffStack(t) ? (this.KillRecord = {
+                        BulletMessageId: i.BulletMessageId,
+                        RecordSkillMessageId: i.SkillMessageId,
+                        BuffStack: [...this.BuffStack],
+                        TargetSkillMessageId: 0n,
+                        TransferEntity: new Set
+                    }, void(this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration)) : void 0 : void(this.KillRecord.RecordSkillMessageId === i.SkillMessageId && this.KillRecord.BulletMessageId === i.BulletMessageId ? s.IsTargetKilled && this.UpdateMaxBuffStack(t, this.KillRecord) : (this.AddBuff(t, this.KillRecord), this.NextExecutionTime = Time_1.Time.FlowTime + this.EffectInternal, this.KillRecord.TargetSkillMessageId = i.SkillMessageId, this.BuffTransferRecords.push(this.KillRecord), this.KillRecord = void 0, this.BuffTransferRecords.length > ExtraEffectBuffTransfer.MaxRecordCount && this.BuffTransferRecords.shift()))
                 }
             }
         }

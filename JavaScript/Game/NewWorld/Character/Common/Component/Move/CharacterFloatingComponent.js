@@ -260,7 +260,7 @@ class WalkState extends FloatingBaseState {
         super.OnEnterInternal(), this.Owner.DetectFloor(), this.Owner.CheckGround()
     }
     GetMoveState() {
-        return CharacterUnifiedStateTypes_1.ECharMoveState.Walk
+        return CharacterUnifiedStateTypes_1.ECharMoveState.FloatingGround
     }
     GetInStateConfigTagList() {
         return this.Owner.Config.WalkMoveModeConfig.MovementTagList
@@ -293,7 +293,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         }, this.DVr = (t, i) => {
             this.InFloatingState && (i === CharacterUnifiedStateTypes_1.ECharPositionState.Floating ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Floating"], ["Reason", "PositionState进入Floating"], ["oldPositionState", t]), this.UPg()) : t === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "None"], ["Reason", "PositionState离开Floating"], ["newPositionState", i]), this.jUg()), this.ClearCacheInputDirect())
         }, this.P3r = (t, i) => {
-            i !== CharacterUnifiedStateTypes_1.ECharMoveState.Floating && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Rise && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Drop && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "None"], ["Reason", "UnifiedMoveState不是Flotaing/Rise/Drop/Walk"], ["newMoveState", i]), this.jUg())
+            i !== CharacterUnifiedStateTypes_1.ECharMoveState.Floating && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Rise && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Drop && i !== CharacterUnifiedStateTypes_1.ECharMoveState.FloatingGround && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "None"], ["Reason", "UnifiedMoveState不是Flotaing/Rise/Drop/Walk"], ["newMoveState", i]), this.jUg())
         }, this.I3r = t => {
             var i;
             t?.Valid && (i = t.GetComponent(185))?.Valid && (t = t.GetComponent(38))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["PositionState", i.PositionState], ["Reason", "动作继承"]), this.StateComp.SetPositionState(i.PositionState)) : t.IsOnGround || this.MoveComp?.ActorComp?.Actor.KuroSetMovementMode({
@@ -405,7 +405,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         return !!t && ModelManager_1.ModelManager.InputDistributeModel.IsActionInPress(t)
     }
     OnTick(t) {
-        this.HasFloatingMoveInput = !1, this.InFloatingState && this.Config && this.ActorComp && this.MoveComp && this.TagComp && this.AnimComp && this.StateComp && this.TimeScaleComp && this.Lle ? 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_UP_TO_WALK_ON_WATER || this.StateComp.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface ? (this.$in(), this.U4g()) : 3 === this.MoveComp.CharacterMovement.MovementMode ? (this.jUg(), this.U4g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[悬浮模式][总开关]地面状态进入悬浮模式", ["entityId", this.Entity.Id]), this.qPf(), this.U4g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (this.$in(), this.U4g(), this.Lle.Update(t * this.TimeScaleComp.CurrentTimeScale * this.ActorComp.TimeDilation * MathUtils_1.MathUtils.MillisecondToSecond)) : this.U4g()
+        this.HasFloatingMoveInput = !1, this.InFloatingState && this.Config && this.ActorComp && this.MoveComp?.Active && this.TagComp && this.AnimComp && this.StateComp && this.TimeScaleComp && this.Lle ? 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_UP_TO_WALK_ON_WATER || this.StateComp.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface ? (this.$in(), this.U4g()) : 3 === this.MoveComp.CharacterMovement.MovementMode ? (this.jUg(), this.U4g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[悬浮模式][总开关]地面状态进入悬浮模式", ["entityId", this.Entity.Id]), this.qPf(), this.U4g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (this.$in(), this.U4g(), this.Lle.Update(t * this.TimeScaleComp.CurrentTimeScale * this.ActorComp.TimeDilation * MathUtils_1.MathUtils.MillisecondToSecond)) : this.U4g()
     }
     UpdateMove(t, i) {
         i.DeepCopy(this.ActorComp.InputDirectProxy), this.TempInputDirection.DeepCopy(i), i.MultiplyEqual(this.SpeedInternal * t)
@@ -481,11 +481,9 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         })
     }
     Vi(t, i) {
-        this.Config = new FloatingMovementConfig, ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_FloatingMovementConfig_C", () => {
-            ResourceSystem_1.ResourceSystem.LoadAsync(t, ue_1.BP_FloatingMovementConfig_C, t => {
-                this.Config || (this.Config = new FloatingMovementConfig), t?.IsValid() && this.Config.Init(t), i()
-            })
-        })
+        this.Config || (this.Config = new FloatingMovementConfig);
+        t = ResourceSystem_1.ResourceSystem.Load(t, ue_1.BP_FloatingMovementConfig_C);
+        t?.IsValid() && this.Config.Init(t), i()
     }
     Lng() {
         this.Lle = new StateMachine_1.StateMachine(this), this.Lle.AddState(0, DefaultState), this.Lle.AddState(1, FloatingState), this.Lle.AddState(2, RiseState), this.Lle.AddState(3, DropState), this.Lle.AddState(4, WalkState), this.Lle.Start(0)
