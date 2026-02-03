@@ -10,7 +10,7 @@ class VisionInputLayer extends InputLayer_1.InputLayer {
         super(...arguments), this.won = void 0, this.pZo = void 0
     }
     Init(t) {
-        this.won = t.Entity?.GetComponent(44), this.pZo = t.Entity?.GetComponent(18)
+        this.won = t.Entity?.GetComponent(46), this.pZo = t.Entity?.GetComponent(18)
     }
     Clear() {
         this.won = void 0, this.pZo = void 0

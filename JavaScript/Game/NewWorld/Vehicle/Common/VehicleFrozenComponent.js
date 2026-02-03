@@ -17,9 +17,9 @@ const RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent")
     MonsterFrozenComponent_1 = require("../../Character/Monster/Entity/Component/MonsterFrozenComponent");
 let VehicleFrozenComponent = class VehicleFrozenComponent extends MonsterFrozenComponent_1.MonsterFrozenComponent {
     constructor() {
-        super(...arguments), this.VehiclePerformComponent = void 0, this.JOm = (e, t) => {
-            e && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharAfterFrozenChange, this.gKm) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharAfterFrozenChange, this.gKm), t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharAfterFrozenChange, this.gKm) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharAfterFrozenChange, this.gKm), this.RefreshFrozen()
-        }, this.gKm = () => {
+        super(...arguments), this.VehiclePerformComponent = void 0, this.cFm = (e, t) => {
+            e && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharAfterFrozenChange, this.OYm) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharAfterFrozenChange, this.OYm), t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharAfterFrozenChange, this.OYm) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharAfterFrozenChange, this.OYm), this.RefreshFrozen()
+        }, this.OYm = () => {
             this.RefreshFrozen()
         }
     }
@@ -30,14 +30,14 @@ let VehicleFrozenComponent = class VehicleFrozenComponent extends MonsterFrozenC
         return super.OnEnd(), this.dSe(), !0
     }
     mSe() {
-        EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.JOm) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.JOm)
+        EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.cFm) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.cFm)
     }
     dSe() {
-        EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.JOm) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.JOm)
+        EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.cFm) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.cFm)
     }
     RefreshFrozen() {
         0 < this.FrozenLockSet.size || (this.VehiclePerformComponent?.Driver)?.GetComponent(16)?.IsFrozen() ? this.SetFrozen(!0) : this.SetFrozen(!1)
     }
 };
-VehicleFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(339)], VehicleFrozenComponent), exports.VehicleFrozenComponent = VehicleFrozenComponent;
+VehicleFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(341)], VehicleFrozenComponent), exports.VehicleFrozenComponent = VehicleFrozenComponent;
 //# sourceMappingURL=VehicleFrozenComponent.js.map

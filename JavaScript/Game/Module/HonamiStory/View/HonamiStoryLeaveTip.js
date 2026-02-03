@@ -9,7 +9,7 @@ const UE = require("ue"),
     HonamiStoryUtil_1 = require("../HonamiStoryUtil");
 class HonamiStoryLeaveTip extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.dcm = !1, this.Fhf = !1, this.osa = void 0, this.rsa = void 0, this.Ldu = () => {
+        super(...arguments), this.dcm = !1, this.o_f = !1, this.osa = void 0, this.rsa = void 0, this.Ldu = () => {
             this.dcm = !1, this.CloseMe(), this.rsa?.()
         }, this.Htu = () => {
             this.dcm = !0, this.CloseMe(), this.osa?.()
@@ -36,7 +36,7 @@ class HonamiStoryLeaveTip extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var i = this.OpenParam,
-            i = (this.Fhf = i.ShowSafeLeaveUpdate ?? !1, this.osa = i.ConfirmCallback, this.rsa = i.CancelCallback, HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryTopTower() ? 3 : i.LeaveType);
+            i = (this.o_f = i.ShowSafeLeaveUpdate ?? !1, this.osa = i.ConfirmCallback, this.rsa = i.CancelCallback, HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryTopTower() ? 3 : i.LeaveType);
         let o = "",
             t = "",
             a = "",
@@ -62,7 +62,7 @@ class HonamiStoryLeaveTip extends UiViewBase_1.UiViewBase {
         await this.PlaySequenceAsync(this.dcm ? "Close1" : "Close2", !0)
     }
     OnBeforeDestroy() {
-        this.Fhf && (HonamiStoryController_1.HonamiStoryController.ShowSafeLeaveUpdate(), this.Fhf = !1)
+        this.o_f && (HonamiStoryController_1.HonamiStoryController.ShowSafeLeaveUpdate(), this.o_f = !1)
     }
 }
 exports.HonamiStoryLeaveTip = HonamiStoryLeaveTip;

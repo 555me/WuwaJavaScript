@@ -35,7 +35,8 @@ const UE = require("ue"),
         [100024, "play_role_commonskl_gousuo_target_start"],
         [210130, "play_role_commonskl_gousuo_target_start"],
         [210032, "play_role_commonskl_gousuo_target_start"],
-        [210033, "play_role_commonskl_gousuo_target_type2_start"]
+        [210033, "play_role_commonskl_gousuo_target_type2_start"],
+        [210044, "play_role_commonskl_gousuo_target_start"]
     ]),
     footstepVariantMap = new Map([
         [0, "land"],
@@ -66,7 +67,7 @@ const UE = require("ue"),
     SPECIAL_JINXI_OPEN_BOX_COUNTRY_ID = 1;
 let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends CharacterAudioComponent_1.CharacterAudioComponent {
     constructor() {
-        super(...arguments), this.Ysl = "none", this.Config = void 0, this.LTu = "chixia", this.ATu = "DirtSurface", this.PTu = "walk", this.xTu = "weak", this.UTu = "default", this.Xvl = void 0, this.mBe = void 0, this.$te = void 0, this.IsInAudioShrubOverride = !1, this.AudioShrubTagNameOverride = void 0, this.A$_ = e => {
+        super(...arguments), this.Ysl = "none", this.Config = void 0, this.LTu = "chixia", this.ATu = "DirtSurface", this.PTu = "walk", this.xTu = "weak", this.UTu = "default", this.Xvl = void 0, this.mBe = void 0, this.$te = void 0, this.IsInAudioShrubOverride = !1, this.AudioShrubTagNameOverride = void 0, this.fsl = 0, this.A$_ = e => {
             e === this.CreatureData?.GetPbDataId() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] 更换了皮肤，刷新Config", ["roleId", e]), this.lUr())
         }, this.Hje = () => {
             ModelManager_1.ModelManager.AreaModel.AreaInfo.CountryId === SPECIAL_JINXI_OPEN_BOX_COUNTRY_ID ? "jinzhou" !== this.Xvl.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] 今汐切换至今州地区"), this.Xvl.State = "jinzhou") : "none" !== this.Xvl.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] 今汐切换至非今州地区"), this.Xvl.State = "none")
@@ -135,7 +136,7 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
         }
     }
     OnInit() {
-        return super.OnInit(), this.lUr(), this.mBe = this.Entity.CheckGetComponent(184), this.$te = this.Entity.CheckGetComponent(182), this.Config && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkinChange, this.A$_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage, this.Dca), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed, this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed, this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange, this.sk_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Hqr), this.Config.Id === SPECIAL_JINXI_OPEN_BOX_ROLE_ID) && (this.Xvl = new StateRef_1.StateRef("patch_jinxi_openbox_state", "none"), this.Hje(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje)), !0
+        return super.OnInit(), this.lUr(), this.mBe = this.Entity.CheckGetComponent(186), this.$te = this.Entity.CheckGetComponent(184), this.Config && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkinChange, this.A$_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage, this.Dca), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed, this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed, this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange, this.sk_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Hqr), this.Config.Id === SPECIAL_JINXI_OPEN_BOX_ROLE_ID) && (this.Xvl = new StateRef_1.StateRef("patch_jinxi_openbox_state", "none"), this.Hje(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje)), !0
     }
     OnEnd() {
         return super.OnEnd(), this.uId(), this.Config && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkinChange, this.A$_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage, this.Dca), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed, this.PPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed, this.xPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange, this.sk_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Hqr), this.Config.Id === SPECIAL_JINXI_OPEN_BOX_ROLE_ID) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje), this.Xvl = void 0), !0
@@ -165,6 +166,7 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
         if (this.CreatureData?.Valid && ModelManager_1.ModelManager.RoleModel) {
             var i = this.CreatureData.GetPbDataId(),
                 e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i);
+            this.fsl = e;
             let t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
             if (t && 1 !== t.RoleType && t.ParentId && (e = t.ParentId, t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)), t && 1 === t.RoleType) {
                 let e = this.CreatureData.GetSkinId();
@@ -185,9 +187,9 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
     }
     PostFootstepAudio(e) {
         this.ChangeFootstepTexture(e);
-        var e = this.GetAkComponent(),
-            t = this.Config?.FootstepEvent;
-        e && t && AudioSystem_1.AudioSystem.PostEvent(t, e)
+        e = this.GetAkComponent();
+        let t = this.Config?.FootstepEvent;
+        5701 !== this.fsl && 5702 !== this.fsl || (t = "play_role_footstep_mech"), e && t && AudioSystem_1.AudioSystem.PostEvent(t, e)
     }
     UpdateIsInAudioShrubEvent(e, t) {
         this.IsInAudioShrubOverride = e, this.AudioShrubTagNameOverride = t
@@ -203,5 +205,5 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
         return (e = t?.GetAudioShrTag() !== FNameUtil_1.FNameUtil.NONE ? t.GetAudioShrTag() : e) || FNameUtil_1.FNameUtil.NONE
     }
 };
-RoleAudioComponent.IYt = 0, RoleAudioComponent.LHo = Vector_1.Vector.Create(), RoleAudioComponent = RoleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], RoleAudioComponent), exports.RoleAudioComponent = RoleAudioComponent;
+RoleAudioComponent.IYt = 0, RoleAudioComponent.LHo = Vector_1.Vector.Create(), RoleAudioComponent = RoleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], RoleAudioComponent), exports.RoleAudioComponent = RoleAudioComponent;
 //# sourceMappingURL=RoleAudioComponent.js.map

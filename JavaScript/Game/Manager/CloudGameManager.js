@@ -8,7 +8,7 @@ const ue_1 = require("ue"),
     Info_1 = require("../../Core/Common/Info"),
     Json_1 = require("../../Core/Common/Json"),
     Log_1 = require("../../Core/Common/Log"),
-    ResourceSystem_1 = require("../../Core/Resource/ResourceSystem"),
+    LoadModeManager_1 = require("../../Core/Performance/LoadMode/LoadModeManager"),
     TimerSystem_1 = require("../../Core/Timer/TimerSystem"),
     StringUtils_1 = require("../../Core/Utils/StringUtils"),
     CloudGameManagerLauncher_1 = require("../../Launcher/Platform/CloudGameManagerLauncher"),
@@ -97,7 +97,7 @@ class CloudGameManager {
         a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "isWebMatch", ["value", a[1]]), "%d" != a[1]) && (CloudGameManager.nF1 = "1" == a[1]), Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "初始化云游戏平台类型", ["-CloudGame", CloudGameManager.IsCloudGame], ["-Device", CloudGameManager.Xu_], ["-Dpi", CloudGameManager.Hu_], ["-DeviceScreenWidth", CloudGameManager.Wu_], ["-DeviceScreenHeight", CloudGameManager.Qu_], ["-IsWeb", CloudGameManager.nF1])
     }
     static jLc() {
-        void 0 === this.HLc && (this.HLc = new CustomPromise_1.CustomPromise), ue_1.KuroStaticLibrary.SaveStringToFile("OnWaitingForUser", this.$Lc), ResourceSystem_1.ResourceSystem.SetLoadModeInGame(GlobalData_1.GlobalData.World, "GameProcedure.OnStart"), CloudGameManager.SendData("RequestLoginPreLaunch"), Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnWaitingForUser save file", ["WaitingForDbFlagFilePath", this.$Lc])
+        void 0 === this.HLc && (this.HLc = new CustomPromise_1.CustomPromise), ue_1.KuroStaticLibrary.SaveStringToFile("OnWaitingForUser", this.$Lc), LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("GameProcedureOnStart"), CloudGameManager.SendData("RequestLoginPreLaunch"), Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnWaitingForUser save file", ["WaitingForDbFlagFilePath", this.$Lc])
     }
     static async WaitForUser() {
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "WaitForUser"), !this.NLc) return void 0 === this.HLc && (this.HLc = new CustomPromise_1.CustomPromise, this.jLc()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "WaitForUser Waiting……"), this.HLc.Promise;
@@ -158,7 +158,7 @@ exports.CloudGameManager = CloudGameManager, (_a = CloudGameManager).KuroCloudGa
         else {
             CloudGameManager.CloudUserInfo = e, _a.VLc(e.Platform), CloudGameManager.Xu_ = e.Device, CloudGameManager.Hu_ = e.Dpi, CloudGameManager.Wu_ = e.DeviceResolution.Width, CloudGameManager.Qu_ = e.DeviceResolution.Height, CloudGameManager.OD_ = e.ScreenResolution.Width, CloudGameManager.GD_ = e.ScreenResolution.Height;
             e = ue_1.GameUserSettings.GetGameUserSettings();
-            e.SetScreenResolution(new ue_1.IntPoint(CloudGameManager.ScreenWidth, CloudGameManager.ScreenHeight)), e.ApplySettings(!0), ue_1.BlueprintPathsLibrary.FileExists(CloudGameManager.$Lc) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch delete file", ["WaitingForDbFlagFilePath", CloudGameManager.$Lc]), ue_1.KuroLauncherLibrary.DeleteFile(CloudGameManager.$Lc)), ResetTimeController_1.ResetTimeController.ResetTime(), ResourceSystem_1.ResourceSystem.SetLoadModeInLoading(GlobalData_1.GlobalData.World, "GameProcedure.OnStart");
+            e.SetScreenResolution(new ue_1.IntPoint(CloudGameManager.ScreenWidth, CloudGameManager.ScreenHeight)), e.ApplySettings(!0), ue_1.BlueprintPathsLibrary.FileExists(CloudGameManager.$Lc) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch delete file", ["WaitingForDbFlagFilePath", CloudGameManager.$Lc]), ue_1.KuroLauncherLibrary.DeleteFile(CloudGameManager.$Lc)), ResetTimeController_1.ResetTimeController.ResetTime(), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "GameProcedureOnStart");
             let a = 0;
             CloudGameManager.sRr = TimerSystem_1.GameplayTimerSystem.Forever(() => {
                 a++, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch Wait DB replaced", ["tryTimes", a]);

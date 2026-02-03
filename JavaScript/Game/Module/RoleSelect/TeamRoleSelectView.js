@@ -57,7 +57,7 @@ class TeamRoleSelectViewData extends UiPopViewData_1.UiPopViewData {
 exports.TeamRoleSelectViewData = TeamRoleSelectViewData;
 class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.adi = void 0, this.CurSelectRole = void 0, this.Flo = void 0, this.Vlo = void 0, this.jlo = void 0, this.Wlo = void 0, this.Klo = void 0, this.Qlo = void 0, this.Xlo = void 0, this.SPe = void 0, this.Dcl = 0, this.IsNeedRefreshTeamList = !1, this.szd = void 0, this.wVl = void 0, this.ZDf = void 0, this.Hlo = (i, t, e) => {
+        super(...arguments), this.Pe = void 0, this.adi = void 0, this.CurSelectRole = void 0, this.Flo = void 0, this.Vlo = void 0, this.jlo = void 0, this.Wlo = void 0, this.Klo = void 0, this.Qlo = void 0, this.Xlo = void 0, this.SPe = void 0, this.Dcl = 0, this.IsNeedRefreshTeamList = !1, this.szd = void 0, this.wVl = void 0, this.DOf = void 0, this.Hlo = (i, t, e) => {
             this.Vlo = i;
             i = 0 < this.Vlo.length;
             if (this.GetItem(8).SetUIActive(!i), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(i), this.GetItem(24).SetUIActive(i), this.GetItem(10).SetUIActive(i), i) {
@@ -173,7 +173,7 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
         for (const e of this.Pe.RoleList) e.GetDataId() > RoleDefine_1.ROBOT_DATA_MIN_ID && i.push(e.GetDataId());
         0 < i.length && await RoleController_1.RoleController.RobotRolePropRequest(i);
         var t = 1 === this.Pe.ForFunction;
-        t && await this.d1m(), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.wVl.CreateThenShowByActorAsync(this.GetItem(29).GetOwner()), this.GetItem(26).SetUIActive(t), this.GetItem(27).SetUIActive(!t), this.GetItem(28).SetUIActive(t), await this.eUf()
+        t && await this.d1m(), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.wVl.CreateThenShowByActorAsync(this.GetItem(29).GetOwner()), this.GetItem(26).SetUIActive(t), this.GetItem(27).SetUIActive(!t), this.GetItem(28).SetUIActive(t), await this.UOf()
     }
     OnStart() {
         this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(7).GetOwner(), this.cHe);
@@ -240,14 +240,14 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
         var i = this.Pe?.GetConfirmButtonTextCallBack?.(i);
         i && (i = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(i), this.GetText(2).ShowTextNew(i))
     }
-    OBm() {
+    N2m() {
         var i, t;
         1 === this.Pe?.ForFunction ? (i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon(), t = ModelManager_1.ModelManager.FunctionModel.IsOpen(10111), this.GetButton(3).RootUIComp.SetUIActive(!i && t)) : this.GetButton(3).RootUIComp.SetUIActive(!0)
     }
-    iGm() {
+    gFm() {
         1 === this.Pe?.ForFunction ? this.GetButton(9).RootUIComp.SetUIActive(!1) : this.GetButton(9).RootUIComp.SetUIActive(!0)
     }
-    juf() {
+    Ndf() {
         var i = this.Pe?.ShowLockPanel?.(this.CurSelectRole.GetDataId()) ?? !1;
         this.wVl.SetActive(i), i && (i = this.Pe?.GetLockTextCallBack?.(this.CurSelectRole.GetDataId()) ?? "", this.wVl.SetTextByTextId(i))
     }
@@ -259,7 +259,7 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(i),
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), e.GetName()), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i));
         if (e) {
-            1 === this.Pe?.ForFunction && this.szd?.SetData(e.Id), this.CurSelectRole && this.CurSelectRole.IsTrialRole() ? (s = this.CurSelectRole?.GetTrialRoleId(), this.tUf(s)) : this.ZDf?.SetUiActive(!1);
+            1 === this.Pe?.ForFunction && this.szd?.SetData(e.Id), this.CurSelectRole && this.CurSelectRole.IsTrialRole() ? (s = this.CurSelectRole?.GetTrialRoleId(), this.xOf(s)) : this.DOf?.SetUiActive(!1);
             var s = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(e.SkillId);
             if (s) {
                 let t = void 0;
@@ -287,7 +287,7 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
                                 break
                             } r.length <= 0 || (this.Wlo = r, this.jlo.DeselectCurrentGridProxy(), this.jlo.RefreshByData(r, () => {
                     this.jlo.SelectGridProxy(0), this.i1o(1, r[0])
-                }), s = void 0 !== (i = ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e)) && 0 < i.length, this.GetMultiTemplateLayout(16).RootUIComp.SetUIActive(s), s && this.Klo?.RefreshByData(i), this.OBm(), this.iGm(), this.juf())
+                }), s = void 0 !== (i = ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e)) && 0 < i.length, this.GetMultiTemplateLayout(16).RootUIComp.SetUIActive(s), s && this.Klo?.RefreshByData(i), this.N2m(), this.gFm(), this.Ndf())
             }
         }
     }
@@ -327,11 +327,11 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
             this.Flo.ScrollToGridIndex(e, !1)
         }), s
     }
-    async eUf() {
-        this.ZDf = new RoleTrialLabelItem_1.RoleTrialLabelItem, await this.ZDf.CreateThenShowByActorAsync(this.GetItem(30).GetOwner())
+    async UOf() {
+        this.DOf = new RoleTrialLabelItem_1.RoleTrialLabelItem, await this.DOf.CreateThenShowByActorAsync(this.GetItem(30).GetOwner())
     }
-    tUf(i) {
-        !RoleUtils_1.RoleUtils.IsTrialRole(i) || 0 === RoleUtils_1.RoleUtils.GetTrialRoleType(i) ? this.ZDf?.SetUiActive(!1) : (this.ZDf?.SetUiActive(!0), this.ZDf?.Refresh(i))
+    xOf(i) {
+        !RoleUtils_1.RoleUtils.IsTrialRole(i) || 0 === RoleUtils_1.RoleUtils.GetTrialRoleType(i) ? this.DOf?.SetUiActive(!1) : (this.DOf?.SetUiActive(!0), this.DOf?.Refresh(i))
     }
 }
 exports.TeamRoleSelectView = TeamRoleSelectView;

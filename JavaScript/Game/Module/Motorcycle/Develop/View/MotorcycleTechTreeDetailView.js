@@ -12,7 +12,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class MotorcycleTechTreeDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.eGe = void 0, this.Ncf = () => new MotorcycleTechTreeListScrollItem_1.MotorcycleTechTreeListScrollItem, this.AMo = () => {
+        super(...arguments), this.lqe = void 0, this.eGe = void 0, this.Omf = () => new MotorcycleTechTreeListScrollItem_1.MotorcycleTechTreeListScrollItem, this.AMo = () => {
             this.CloseMe()
         }
     }
@@ -25,7 +25,7 @@ class MotorcycleTechTreeDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.Ncf);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.Omf);
         var e = this.OpenParam,
             i = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(e),
             t = (this.SetTextureByPath(i.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), []);

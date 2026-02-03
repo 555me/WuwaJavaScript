@@ -11,15 +11,15 @@ class TsAnimNotifyStatePosition extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(t, e, s) {
         var r = t.GetOwner();
-        return r instanceof TsBaseCharacter_1.default && ((r.CharacterActorComponent?.Entity?.GetComponent(46))?.SetAddMoveWithMesh(t, new UE.VectorDouble(this.移动速度), s, this.速度曲线), !0)
+        return r instanceof TsBaseCharacter_1.default && ((r.CharacterActorComponent?.Entity?.GetComponent(48))?.SetAddMoveWithMesh(t, new UE.VectorDouble(this.移动速度), s, this.速度曲线), !0)
     }
     K2_NotifyTick(t, e, s) {
         var r;
-        return !!this.是否持续朝向目标 && (r = t.GetOwner()) instanceof TsBaseCharacter_1.default && ((r.CharacterActorComponent?.Entity?.GetComponent(46))?.SetAddMoveWorldSpeedWithMesh(t, UE.KismetMathLibrary.D_TransformDirection(r.D_GetTransform(), new UE.VectorDouble(this.移动速度))), !0)
+        return !!this.是否持续朝向目标 && (r = t.GetOwner()) instanceof TsBaseCharacter_1.default && ((r.CharacterActorComponent?.Entity?.GetComponent(48))?.SetAddMoveWorldSpeedWithMesh(t, UE.KismetMathLibrary.D_TransformDirection(r.D_GetTransform(), new UE.VectorDouble(this.移动速度))), !0)
     }
     K2_NotifyEnd(t, e) {
         var s = t.GetOwner();
-        return s instanceof TsBaseCharacter_1.default && ((s.CharacterActorComponent?.Entity?.GetComponent(46))?.StopAddMoveWithMesh(t), !0)
+        return s instanceof TsBaseCharacter_1.default && ((s.CharacterActorComponent?.Entity?.GetComponent(48))?.StopAddMoveWithMesh(t), !0)
     }
     GetNotifyName() {
         return "位移到坐标点"

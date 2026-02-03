@@ -19,32 +19,32 @@ const Log_1 = require("../../../Core/Common/Log"),
     VehicleStreamDefine_1 = require("./VehicleStreamDefine");
 class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWithAssistantBase {
     static OnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(20251, VehicleStreamController.DUm)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(29663, VehicleStreamController.nxm)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(20251), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(29663), super.OnUnRegisterNetEvent()
     }
     static OnAddEvents() {
-        super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TransportSystemInitDone, VehicleStreamController.cvf)
+        super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TransportSystemInitDone, VehicleStreamController.SMf)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TransportSystemInitDone, VehicleStreamController.cvf), super.OnRemoveEvents()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TransportSystemInitDone, VehicleStreamController.SMf), super.OnRemoveEvents()
     }
-    static UUm(e, t) {
+    static sxm(e, t) {
         var r = e.Entity.GetComponent(1),
-            o = e.Entity.GetComponent(338);
-        VehicleStreamController.RegisterVehicleAndLaunch(e.CreatureDataId, e.PbDataId, t.bAm, t.RAm, t.fom, t.gom, r.ActorLocationProxy, r.ActorRotationProxy, o.GetConfig().BasicConfig, "RoadNetworkEntityStartNavNotifyImp Enable")
+            o = e.Entity.GetComponent(340);
+        VehicleStreamController.RegisterVehicleAndLaunch(e.CreatureDataId, e.PbDataId, t.dAm, t.mAm, t.fom, t.gom, r.ActorLocationProxy, r.ActorRotationProxy, o.GetConfig().BasicConfig, "RoadNetworkEntityStartNavNotifyImp Enable")
     }
     static UnRegisterVehicleTeamMember(e) {
         return ModelManager_1.ModelManager.VehicleStreamModel.RemoveTeamMember(e)
     }
-    static RegisterVehicleAndLaunch(e, t, r, o, a, i, n, l, c, s) {
-        var m = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
-        return m?.Valid ? !!VehicleStreamController.RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) && !!(t = m.Entity.GetComponent(338))?.LaunchVehicle() && (t.GetMoveSyncComponent()?.SetEnableMovementSync(!0, s), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "无法获取对应实体", ["creatureDataId", e], ["enableMoveSyncReason", s]), !1)
+    static RegisterVehicleAndLaunch(e, t, r, o, a, i, n, l, c, m) {
+        var s = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
+        return s?.Valid ? !!VehicleStreamController.RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) && !!(t = s.Entity.GetComponent(340))?.LaunchVehicle() && (t.GetMoveSyncComponent()?.SetEnableMovementSync(!0, m), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "无法获取对应实体", ["creatureDataId", e], ["enableMoveSyncReason", m]), !1)
     }
     static RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) {
-        var s = ModelManager_1.ModelManager.VehicleStreamModel;
-        return s.TransportSystemInitDone ? VehicleStreamController.xUm(e, t, r, o, a, i, n, l, c) : (s.AddWaitTransportInitVehicle(e, {
+        var m = ModelManager_1.ModelManager.VehicleStreamModel;
+        return m.TransportSystemInitDone ? VehicleStreamController.axm(e, t, r, o, a, i, n, l, c) : (m.AddWaitTransportInitVehicle(e, {
             VehiclePbDataId: t,
             StartRoadId: r,
             StartRoadIndex: o,
@@ -55,18 +55,18 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
             BaseConfig: c
         }), !1)
     }
-    static xUm(e, t, r, o, a, i, n, l, c) {
-        var s = ModelManager_1.ModelManager.VehicleStreamModel;
-        let m = s.GetVehicleTeam(0);
-        m || (m = new VehicleTeam_1.VehicleTeam(0), s.AddVehicleTeam(0, m));
-        var _, S = m.GetVehicleMember(e);
-        return S ? (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStream]VehicleStreamController.RegisterVehicleTeamMember:载具实体在车队中已存在", ["CreatureDataId", e]), !1) : (o = VehicleStreamController.BUm(r, o), _ = VehicleStreamController.BUm(a, i), !(!o || !_ || ((s = ControllerHolder_1.ControllerHolder.TransportController.FindPath(o, _, !1, !0, s.EnableDebug)) && s.Roadways.Num() ? ((S = new VehicleTeamMember_1.VehicleTeamMember(m.TeamId, 0, e, t, n, l, _, a, i, c, s)).Init(), m.AddVehicleMember(e, S), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStream]VehicleStreamController.RegisterVehicleTeamMember:查找路径失败", ["CreatureDataId", e], ["startRoadId", r], ["destRoadId", a], ["startLocation", o], ["destinationLocation", _]), 1))))
+    static axm(e, t, r, o, a, i, n, l, c) {
+        var m = ModelManager_1.ModelManager.VehicleStreamModel;
+        let s = m.GetVehicleTeam(0);
+        s || (s = new VehicleTeam_1.VehicleTeam(0), m.AddVehicleTeam(0, s));
+        var _, S = s.GetVehicleMember(e);
+        return S ? (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStream]VehicleStreamController.RegisterVehicleTeamMember:载具实体在车队中已存在", ["CreatureDataId", e]), !1) : (o = VehicleStreamController.hxm(r, o), _ = VehicleStreamController.hxm(a, i), !(!o || !_ || ((m = ControllerHolder_1.ControllerHolder.TransportController.FindPath(o, _, !1, !0, m.EnableDebug)) && m.Roadways.Num() ? ((S = new VehicleTeamMember_1.VehicleTeamMember(s.TeamId, 0, e, t, n, l, _, a, i, c, m)).Init(), s.AddVehicleMember(e, S), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "载具初始化成功", ["vehicleCreatureDataId", e]), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStream]VehicleStreamController.RegisterVehicleTeamMember:查找路径失败", ["CreatureDataId", e], ["startRoadId", r], ["destRoadId", a], ["startLocation", o], ["destinationLocation", _]), 1))))
     }
     static LaunchVehicle(e, t) {
         e = ModelManager_1.ModelManager.VehicleStreamModel.GetVehicleTeamMember(e);
         return !!e && (e.Launch(t), !0)
     }
-    static BUm(e, t) {
+    static hxm(e, t) {
         var r = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(e);
         if (r) {
             var o = (0, IComponent_1.getComponent)(r.ComponentsData, "SplineComponent");
@@ -81,19 +81,19 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
         } else Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:无法找到Spline EntityData", ["SplineId", e])
     }
     static RequestNetworkEntityUpdateCurRoadPush(e, t, r) {
-        var o = Protocol_1.Aki.Protocol.xLm.create();
-        o.F4n = e, o.OLm = t, o.GLm = r, Net_1.Net.Send(18034, o)
+        var o = Protocol_1.Aki.Protocol.lPm.create();
+        o.F4n = e, o.dPm = t, o.mPm = r, Net_1.Net.Send(26733, o)
     }
-}(exports.VehicleStreamController = VehicleStreamController).cvf = () => {
+}(exports.VehicleStreamController = VehicleStreamController).SMf = () => {
     var e, t, r = ModelManager_1.ModelManager.VehicleStreamModel,
         r = (r.TransportSystemInitDone = !0, r.GetWaitTransportInitVehicles());
     for ([e, t] of r) VehicleStreamController.RegisterVehicleAndLaunch(e, t.VehiclePbDataId, t.StartRoadId, t.StartRoadIndex, t.DestRoadId, t.DestIndex, t.ActorLocation, t.ActorRotator, t.BaseConfig, "OnTransportSystemInitDone");
     r.clear()
-}, VehicleStreamController.DUm = t => {
+}, VehicleStreamController.nxm = t => {
     if (t) {
         const r = MathUtils_1.MathUtils.LongToNumber(t.F4n);
         WaitEntityTask_1.WaitEntityTask.Create("RoadNetworkEntityStartNavNotify", r, e => {
-            e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(r))?.Valid ? VehicleStreamController.UUm(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]无法获取对应实体", ["creatureDataId", r], ["F4n", t.F4n]) : Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]实体等待出错", ["creatureDataId", r], ["F4n", t.F4n])
+            e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(r))?.Valid ? VehicleStreamController.sxm(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]无法获取对应实体", ["creatureDataId", r], ["F4n", t.F4n]) : Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]实体等待出错", ["creatureDataId", r], ["F4n", t.F4n])
         }, VehicleStreamDefine_1.WAIT_ENTITY_TIMEOUT, !0, !0)
     }
 };

@@ -17,7 +17,7 @@ class PassiveSkillCdInfo {
     IsInCd(t) {
         return this.GetCurRemainingCd(t) > Math.max(this.Threshold, 0)
     }
-    fxm() {
+    Vxm() {
         for (var [t] of this.SkillCdFinishStampMap) {
             if (this.IsInCd(t)) break;
             this.SkillCdFinishStampMap.delete(t)
@@ -28,7 +28,7 @@ class PassiveSkillCdInfo {
     StartCd(t, i, e = -1) {
         if (this.IsInCd(i)) return !1;
         let s = e;
-        return (s = -1 === s ? this.SkillCd : s) <= 0 || (this.CurMaxCd = s, e = this.SkillCdFinishStampMap.get(i) ?? 0, e = (Time_1.Time.FlowTime > e ? Time_1.Time.FlowTime : e) + s * TimeUtil_1.TimeUtil.InverseMillisecond, this.fxm(), this.SkillCdFinishStampMap.delete(i), this.SkillCdFinishStampMap.set(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "被动技能CD开始", ["skillId", this.SkillId], ["cd", s])), !0
+        return (s = -1 === s ? this.SkillCd : s) <= 0 || (this.CurMaxCd = s, e = this.SkillCdFinishStampMap.get(i) ?? 0, e = (Time_1.Time.FlowTime > e ? Time_1.Time.FlowTime : e) + s * TimeUtil_1.TimeUtil.InverseMillisecond, this.Vxm(), this.SkillCdFinishStampMap.delete(i), this.SkillCdFinishStampMap.set(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "被动技能CD开始", ["skillId", this.SkillId], ["cd", s])), !0
     }
     ResetAllCd() {
         this.SkillCdFinishStampMap.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "重置被动技能CD", ["skillId", this.SkillId])

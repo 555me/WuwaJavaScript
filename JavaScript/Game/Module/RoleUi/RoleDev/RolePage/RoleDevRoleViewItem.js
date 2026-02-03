@@ -79,7 +79,7 @@ class RoleDevRoleViewItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     P5e(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.RoleName)
+        this.GetText(1).SetText(e.RoleName)
     }
     Xvd(e) {
         this.GetButton(6).RootUIComp.SetUIActive(e.IsCall)
@@ -91,12 +91,12 @@ class RoleDevRoleViewItem extends UiPanelBase_1.UiPanelBase {
         this.pnd.RefreshByData(e.DetailItems)
     }
     H1d(e) {
-        this.GetItem(3).SetUIActive(!0), void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.RoleId) ? e.RoleLevel !== e.RoleGoalUpgradeLevel || e.RoleLevelIsMax ? e.RoleLevelIsMax ? (this.GetText(2).SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetItem(7).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RoleProject_Tips06")) : (this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_TargetLevel", [e.RoleGoalUpgradeLevel]), this.pwm(e), this.GetItem(7)?.SetUIActive(!1)) : (this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_Tips04"), this.pwm(e), this.GetItem(7)?.SetUIActive(!1)) : (this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_TargetLevel", [e.RoleGoalUpgradeLevel]), this.GetItem(4)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RoleProject_Tips07")), e.IsForecast && (this.GetItem(3).SetUIActive(!1), this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_TargetLevel", [e.RoleGoalUpgradeLevel]))
+        this.GetItem(3).SetUIActive(!0), void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.RoleId) ? e.RoleLevel !== e.RoleGoalUpgradeLevel || e.RoleLevelIsMax ? e.RoleLevelIsMax ? (this.GetText(2).SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetItem(7).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RoleProject_Tips06")) : (this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_TargetLevel", [e.RoleGoalUpgradeLevel]), this.Awm(e), this.GetItem(7)?.SetUIActive(!1)) : (this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_Tips04"), this.Awm(e), this.GetItem(7)?.SetUIActive(!1)) : (this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_TargetLevel", [e.RoleGoalUpgradeLevel]), this.GetItem(4)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RoleProject_Tips07")), e.IsForecast && (this.GetItem(3).SetUIActive(!1), this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_TargetLevel", [e.RoleGoalUpgradeLevel]))
     }
-    pwm(e) {
-        !ModelManager_1.ModelManager.RoleModel.GetRoleNeedBreakUp(e.RoleId) || 4 !== ModelManager_1.ModelManager.RoleModel.GetRoleBreachState(e.RoleId) ? this.pxm(e) : (this.GetItem(4).SetUIActive(!0), this.GetItem(5).SetUIActive(!1), this.vpm?.SetLocalTextNew("RoleProject_Button02"))
+    Awm(e) {
+        !ModelManager_1.ModelManager.RoleModel.GetRoleNeedBreakUp(e.RoleId) || 4 !== ModelManager_1.ModelManager.RoleModel.GetRoleBreachState(e.RoleId) ? this.$xm(e) : (this.GetItem(4).SetUIActive(!0), this.GetItem(5).SetUIActive(!1), this.vpm?.SetLocalTextNew("RoleProject_Button02"))
     }
-    pxm(e) {
+    $xm(e) {
         (e.IsAllMaterialEnough ? (this.GetItem(4).SetUIActive(!1), this.GetItem(5).SetUIActive(!0), this.ypm) : (this.GetItem(4).SetUIActive(!0), this.GetItem(5).SetUIActive(!1), this.vpm))?.SetLocalTextNew("RoleProject_Button01")
     }
     Qvd() {

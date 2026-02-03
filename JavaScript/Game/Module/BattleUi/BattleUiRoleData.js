@@ -11,15 +11,21 @@ const UE = require("ue"),
 var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 const Log_1 = require("../../../Core/Common/Log"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../Manager/ModelManager");
+    ModelManager_1 = require("../../Manager/ModelManager"),
+    BattleUiSpecialRoleDataAiMiSi_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataAiMiSi"),
+    BattleUiSpecialRoleDataFuLuoLuo_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataFuLuoLuo"),
+    BattleUiSpecialRoleDataLuPa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuPa"),
+    specialRoleDataClassMap = new Map([
+        [1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa],
+        [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo],
+        [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi]
+    ]);
 class BattleUiRoleData {
     constructor() {
-        this.IsCurEntity = !1, this.EntityHandle = void 0, this.AttributeComponent = void 0, this.GameplayTagComponent = void 0, this.RoleElementComponent = void 0, this.BuffComponent = void 0, this.ShieldComponent = void 0, this.RoleQteComponent = void 0, this.CreatureDataComponent = void 0, this.BaseDeathComponent = void 0, this.ActorComp = void 0, this.ElementType = void 0, this.ElementConfig = void 0, this.ElementColor = void 0, this.ElementLinearColor = void 0, this.UltimateSkillColor = void 0, this.CreatureDataId = 0, this.CreatureRoleId = void 0, this.CreatureSkinId = void 0, this.RoleConfig = void 0, this.RoleBattleViewInfo = void 0, this.HeadIconEnergyBarConfig = void 0, this.QteCdTagId = 0, this.boa = void 0, this.SpecialStateMap = new Map, this.MorphShowSpecialEnergyBar = !0, this.OnlyBattleInput = !1, this.HasEnergyTag = !1, this.CheckEnergyTag = !1, this.i$e = [], this.o$e = (t, i, s) => {
+        this.IsCurEntity = !1, this.EntityHandle = void 0, this.AttributeComponent = void 0, this.GameplayTagComponent = void 0, this.RoleElementComponent = void 0, this.BuffComponent = void 0, this.ShieldComponent = void 0, this.RoleQteComponent = void 0, this.CreatureDataComponent = void 0, this.BaseDeathComponent = void 0, this.ActorComp = void 0, this.ElementType = void 0, this.ElementConfig = void 0, this.ElementColor = void 0, this.ElementLinearColor = void 0, this.UltimateSkillColor = void 0, this.CreatureDataId = 0, this.CreatureRoleId = 0, this.CreatureSkinId = void 0, this.RoleConfig = void 0, this.RoleBattleViewInfo = void 0, this.HeadIconEnergyBarConfig = void 0, this.QteCdTagId = 0, this.boa = void 0, this.SpecialStateMap = new Map, this.MorphShowSpecialEnergyBar = !0, this.OnlyBattleInput = !1, this.HasEnergyTag = !1, this.CheckEnergyTag = !1, this.i$e = [], this.XDg = void 0, this.o$e = (t, i, e) => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiElementEnergyChanged, this.EntityHandle.Id)
-        }, this.Trc = (t, i, s) => {
+        }, this.Trc = (t, i, e) => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyChanged, this.EntityHandle.Id)
-        }, this.Dgd = (t, i) => {
-            this.HasEnergyTag !== i && (this.HasEnergyTag = i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyChanged, this.EntityHandle.Id))
         }, this.r$e = (t, i) => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiElementHideTagChanged, this.EntityHandle.Id, t, i)
         }, this.n$e = (t, i) => {
@@ -45,25 +51,27 @@ class BattleUiRoleData {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiShieldChanged, this.EntityHandle.Id)
         }, this.qoa = () => {
             this.Goa()
-        }, this.hXe = (t, i, s) => {
+        }, this.hXe = (t, i, e) => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiHealthChanged, this.EntityHandle.Id)
-        }, this.m2 = (t, i, s) => {
+        }, this.m2 = (t, i, e) => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiLevelChanged, this.EntityHandle.Id)
         }
     }
     Init(t, i) {
-        this.EntityHandle = t, this.IsCurEntity = i, this.AttributeComponent = t.Entity.GetComponent(182), this.GameplayTagComponent = t.Entity.GetComponent(215), this.RoleElementComponent = t.Entity.GetComponent(97), this.BuffComponent = t.Entity.GetComponent(183), this.ShieldComponent = t.Entity.GetComponent(78), this.RoleQteComponent = t.Entity.GetComponent(104), this.CreatureDataComponent = t.Entity.GetComponent(0), this.BaseDeathComponent = t.Entity.GetComponent(15), this.ActorComp = t.Entity.GetComponent(3), this.ElementType = this.AttributeComponent.GetCurrentValue(EAttributeId.Proto_ElementPropertyType), this.ElementConfig = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(this.ElementType), this.ElementColor = UE.Color.FromHex(this.ElementConfig.ElementColor), this.ElementLinearColor = new UE.LinearColor(this.ElementColor), this.UltimateSkillColor = UE.Color.FromHex(this.ElementConfig.UltimateSkillColor), this.CreatureRoleId = this.CreatureDataComponent?.GetRoleId(), this.CreatureDataId = this.CreatureDataComponent?.GetCreatureDataId() ?? 0, this.CreatureSkinId = this.CreatureDataComponent?.GetSkinId(), this.RoleConfig = this.CreatureDataComponent?.GetRoleConfig(), this.RoleConfig && (2 === this.RoleConfig.RoleType && (this.RoleBattleViewInfo = RoleBattleViewInfoById_1.configRoleBattleViewInfoById.GetConfig(this.RoleConfig.Id)), this.HeadIconEnergyBarConfig = ModelManager_1.ModelManager.BattleUiModel?.GetHeadIconEnergyBarConfig(this.RoleConfig.Id)), this.ActorComp?.IsAutonomousProxy && 1207 === this.CreatureRoleId && ControllerHolder_1.ControllerHolder.HudUnitController.TryCreateHud(7), 1608 === this.CreatureRoleId && (this.CheckEnergyTag = !0, this.d$e(414280119, this.Dgd, !0)), this.c$e()
+        this.EntityHandle = t, this.IsCurEntity = i, this.AttributeComponent = t.Entity.GetComponent(184), this.GameplayTagComponent = t.Entity.GetComponent(217), this.RoleElementComponent = t.Entity.GetComponent(99), this.BuffComponent = t.Entity.GetComponent(185), this.ShieldComponent = t.Entity.GetComponent(80), this.RoleQteComponent = t.Entity.GetComponent(106), this.CreatureDataComponent = t.Entity.GetComponent(0), this.BaseDeathComponent = t.Entity.GetComponent(15), this.ActorComp = t.Entity.GetComponent(3), this.ElementType = this.AttributeComponent.GetCurrentValue(EAttributeId.Proto_ElementPropertyType), this.ElementConfig = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(this.ElementType), this.ElementColor = UE.Color.FromHex(this.ElementConfig.ElementColor), this.ElementLinearColor = new UE.LinearColor(this.ElementColor), this.UltimateSkillColor = UE.Color.FromHex(this.ElementConfig.UltimateSkillColor), this.CreatureRoleId = this.CreatureDataComponent?.GetRoleId() ?? 0, this.CreatureDataId = this.CreatureDataComponent?.GetCreatureDataId() ?? 0, this.CreatureSkinId = this.CreatureDataComponent?.GetSkinId(), this.RoleConfig = this.CreatureDataComponent?.GetRoleConfig(), this.RoleConfig && (2 === this.RoleConfig.RoleType && (this.RoleBattleViewInfo = RoleBattleViewInfoById_1.configRoleBattleViewInfoById.GetConfig(this.RoleConfig.Id)), this.HeadIconEnergyBarConfig = ModelManager_1.ModelManager.BattleUiModel?.GetHeadIconEnergyBarConfig(this.RoleConfig.Id));
+        i = specialRoleDataClassMap.get(this.CreatureRoleId);
+        i && (this.XDg = new i, this.XDg.Init(this)), this.c$e()
     }
     OnChangeRole(t) {
-        this.IsCurEntity = t
+        this.IsCurEntity = t, this.XDg?.OnChangeRole(t)
     }
     Clear() {
-        this.m$e(), this.ActorComp?.IsAutonomousProxy && 1207 === this.CreatureRoleId && ControllerHolder_1.ControllerHolder.HudUnitController.TryDestroyHud(7), this.IsCurEntity && (this.SpecialStateMap.clear(), ModelManager_1.ModelManager.BattleUiModel?.RefreshAllRoleSpecialState()), this.AttributeComponent = void 0, this.GameplayTagComponent = void 0, this.RoleElementComponent = void 0, this.BuffComponent = void 0, this.ShieldComponent = void 0, this.RoleQteComponent = void 0, this.CreatureDataComponent = void 0, this.BaseDeathComponent = void 0, this.ActorComp = void 0, this.ElementType = void 0, this.ElementConfig = void 0, this.ElementColor = void 0, this.ElementLinearColor = void 0, this.UltimateSkillColor = void 0, this.CreatureDataId = 0, this.CreatureRoleId = void 0, this.RoleConfig = void 0, this.RoleBattleViewInfo = void 0, this.HeadIconEnergyBarConfig = void 0, this.QteCdTagId = 0, this.CheckEnergyTag = !1, this.HasEnergyTag = !1
+        this.m$e(), this.XDg && (this.XDg.Clear(), this.XDg = void 0), this.IsCurEntity && (this.SpecialStateMap.clear(), ModelManager_1.ModelManager.BattleUiModel?.RefreshAllRoleSpecialState()), this.AttributeComponent = void 0, this.GameplayTagComponent = void 0, this.RoleElementComponent = void 0, this.BuffComponent = void 0, this.ShieldComponent = void 0, this.RoleQteComponent = void 0, this.CreatureDataComponent = void 0, this.BaseDeathComponent = void 0, this.ActorComp = void 0, this.ElementType = void 0, this.ElementConfig = void 0, this.ElementColor = void 0, this.ElementLinearColor = void 0, this.UltimateSkillColor = void 0, this.CreatureDataId = 0, this.CreatureRoleId = 0, this.RoleConfig = void 0, this.RoleBattleViewInfo = void 0, this.HeadIconEnergyBarConfig = void 0, this.QteCdTagId = 0, this.CheckEnergyTag = !1, this.HasEnergyTag = !1
     }
     c$e() {
-        for (const i of BattleUiRoleData.HideElementTagList) this.d$e(i, this.r$e);
-        this.d$e(1008164187, this.n$e), this.d$e(166024319, this.s$e), this.d$e(1674960297, this.h$e), this.d$e(-426018619, this.l$e), this.d$e(-640833006, this.wGa, !0), this.d$e(913890514, this.NQ_, !0);
-        for (const s of BattleUiRoleData.SpecialStateTagMap.keys()) this.d$e(s, this.vJ1, !0);
+        for (const i of BattleUiRoleData.HideElementTagList) this.ListenForTagSignificantChanged(i, this.r$e);
+        this.ListenForTagSignificantChanged(1008164187, this.n$e), this.ListenForTagSignificantChanged(166024319, this.s$e), this.ListenForTagSignificantChanged(1674960297, this.h$e), this.ListenForTagSignificantChanged(-426018619, this.l$e), this.ListenForTagSignificantChanged(-640833006, this.wGa, !0), this.ListenForTagSignificantChanged(913890514, this.NQ_, !0);
+        for (const e of BattleUiRoleData.SpecialStateTagMap.keys()) this.ListenForTagSignificantChanged(e, this.vJ1, !0);
         EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged, this._$e), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharShieldChange, this.u$e), this.Goa(), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharQteTagRowNameChanged, this.qoa);
         var t = this.AttributeComponent;
         t.AddListener(EAttributeId.Proto_Life, this.hXe), t.AddListener(EAttributeId.l5n, this.hXe), t.AddListener(EAttributeId.Proto_Lv, this.m2), t.AddListener(EAttributeId.Proto_ElementEnergy, this.o$e), t.AddListener(EAttributeId.Proto_ElementEnergyMax, this.o$e), t.AddListener(EAttributeId.Proto_Energy, this.Trc), t.AddListener(EAttributeId.Proto_EnergyMax, this.Trc)
@@ -73,10 +81,10 @@ class BattleUiRoleData {
         var t;
         this.i$e.length = 0, this.boa && (this.boa.EndTask(), this.boa = void 0), this.EntityHandle?.Valid ? (EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged, this._$e), EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharShieldChange, this.u$e), EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharQteTagRowNameChanged, this.qoa), (t = this.AttributeComponent).RemoveListener(EAttributeId.Proto_Life, this.hXe), t.RemoveListener(EAttributeId.l5n, this.hXe), t.RemoveListener(EAttributeId.Proto_Lv, this.m2), t.RemoveListener(EAttributeId.Proto_ElementEnergy, this.o$e), t.RemoveListener(EAttributeId.Proto_ElementEnergyMax, this.o$e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "BattelUi清理RoleData时，Entity不合法")
     }
-    d$e(t, i, s = !1) {
-        s && this.GameplayTagComponent?.HasTag(t) && i(t, !0);
-        s = this.GameplayTagComponent.ListenForTagAddOrRemove(t, i);
-        s && this.i$e.push(s)
+    ListenForTagSignificantChanged(t, i, e = !1) {
+        e && this.GameplayTagComponent?.HasTag(t) && i(t, !0);
+        e = this.GameplayTagComponent.ListenForTagAddOrRemove(t, i);
+        e && this.i$e.push(e)
     }
     Goa() {
         var t = this.RoleQteComponent?.GetQteTagData()?.NoTag.TagId ?? 0;
@@ -95,6 +103,9 @@ class BattleUiRoleData {
     CanUseUltraSkill() {
         var t, i;
         return this.CheckEnergyTag ? this.HasEnergyTag : !!(t = this.AttributeComponent) && (i = t.GetCurrentValue(EAttributeId.Proto_Energy), t.GetCurrentValue(EAttributeId.Proto_EnergyMax) <= i)
+    }
+    SetHasEnergyTag(t) {
+        this.HasEnergyTag !== t && (this.HasEnergyTag = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyChanged, this.EntityHandle.Id))
     }
 }(exports.BattleUiRoleData = BattleUiRoleData).HideElementTagList = [-1623647531, 666997186, -1987078323, -1751370752, 1522720219, 33752370], BattleUiRoleData.SpecialStateTagMap = new Map([
     [-1254507003, 0],

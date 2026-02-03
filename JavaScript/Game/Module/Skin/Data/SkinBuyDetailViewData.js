@@ -2,10 +2,11 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SkinBuyDetailViewData = void 0;
-const ModelManager_1 = require("../../../Manager/ModelManager");
+const ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../Manager/ModelManager");
 class SkinBuyDetailViewData {
     constructor() {
-        this.fyl = [], this.vyl = [], this.NOe = 0, this.vUl = ""
+        this.fyl = [], this.vyl = [], this.NOe = 0, this.vUl = "", this.x1g = !1
     }
     static Create(t) {
         var e = new SkinBuyDetailViewData;
@@ -21,8 +22,25 @@ class SkinBuyDetailViewData {
     GetPreviewTitle() {
         return this.vUl
     }
+    SetIsActivityReward(t) {
+        this.x1g = t
+    }
+    GetIsActivityReward() {
+        return this.x1g
+    }
     SetIndex(t) {
         this.NOe = t
+    }
+    GetIndex() {
+        return this.NOe
+    }
+    GetConnectOtherReward() {
+        var t = [],
+            e = {
+                IncId: 0,
+                ItemId: ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.GetCurrentSkinData().GetItemId()).HeadId
+            };
+        return t.push([e, 0]), t
     }
     InitDataByRoleSkinData(t) {
         this.fyl = t
@@ -48,6 +66,9 @@ class SkinBuyDetailViewData {
     }
     GetCurrentSkinData() {
         return this.fyl[this.NOe]
+    }
+    SwitchToNextSkinData() {
+        this.fyl.length <= 1 || (this.NOe = (this.NOe + 1) % this.fyl.length)
     }
     GetIfNeedShowSwitchItem() {
         return 0 < this.GetCurrentSkinData().GetSuitWeaponSkinId()

@@ -1,13 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.mapLoadDirectlyConfigMarkSet = exports.addMarkFilterInTeamModeSet = exports.serverMarkIgnoreReadConfigSet = exports.Circle = exports.FishingPointMarkCreateInfo = exports.FishingShipMarkCreateInfo = exports.FISHING_SHIP_MARK_ID = exports.PlayerMarkCreateInfo = exports.QuestMarkCreateInfo = exports.DynamicMarkCreateInfo = exports.ConfigMarkCreateInfo = exports.MarkCreateInfo = exports.canDisableGameplayFinishMarkType = exports.hasSingleComponentMarkType = exports.HONAMI_MAP_ID = exports.WORLD_MAP_MAX_SCALE = exports.DEFAULT_MAP_BORDER_ID = exports.DETAIL_TILE_SPACE = exports.HHA_BIG_WORLD_MAP_ID = exports.BIG_WORLD_MAP_ID = exports.MARK_WORLD_TO_HASH_SCALE = exports.MARK_HASH_XY_PANDING = exports.MARK_SCOPE = exports.UNIT = exports.MINI_MAP_UPDATE_GAP = exports.MINI_MAP_RADIUS = exports.DETAIL_TILE_REALSIZE = exports.worldToScreenScale = exports.world2UiUnit = exports.FLOAT_0_01 = void 0;
+}), exports.mapLoadDirectlyConfigMarkSet = exports.addMarkFilterInTeamModeSet = exports.serverMarkIgnoreReadConfigSet = exports.Circle = exports.FishingPointMarkCreateInfo = exports.FishingShipMarkCreateInfo = exports.FISHING_SHIP_MARK_ID = exports.PlayerMarkCreateInfo = exports.QuestMarkCreateInfo = exports.DynamicMarkCreateInfo = exports.ConfigMarkCreateInfo = exports.MarkCreateInfo = exports.canDisableGameplayFinishMarkType = exports.hasSingleComponentMarkType = exports.HONAMI_MAP_ID = exports.WORLD_MAP_MAX_SCALE = exports.DEFAULT_MAP_BORDER_ID = exports.DETAIL_TILE_SPACE = exports.HHA_BIG_WORLD_MAP_ID = exports.BIG_WORLD_MAP_ID = exports.MARK_WORLD_TO_HASH_SCALE = exports.MARK_HASH_XY_PANDING = exports.MARK_SCOPE = exports.UNIT = exports.MINI_MAP_DEFAULT_SCALE = exports.MINI_MAP_UPDATE_GAP = exports.MINI_MAP_RADIUS = exports.DETAIL_TILE_REALSIZE = exports.worldToScreenScale = exports.world2UiUnit = exports.FLOAT_0_01 = void 0;
 const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
     Vector2D_1 = require("../../../Core/Utils/Math/Vector2D"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager");
-exports.FLOAT_0_01 = .01, exports.world2UiUnit = Vector_1.Vector.Create(exports.FLOAT_0_01, -exports.FLOAT_0_01, exports.FLOAT_0_01), exports.worldToScreenScale = Vector2D_1.Vector2D.Create(exports.FLOAT_0_01, -exports.FLOAT_0_01), exports.DETAIL_TILE_REALSIZE = 850, exports.MINI_MAP_RADIUS = 200, exports.MINI_MAP_UPDATE_GAP = 20, exports.UNIT = 100, exports.MARK_SCOPE = 50, exports.MARK_HASH_XY_PANDING = 1e5, exports.MARK_WORLD_TO_HASH_SCALE = .01, exports.BIG_WORLD_MAP_ID = 8, exports.HHA_BIG_WORLD_MAP_ID = 900, exports.DETAIL_TILE_SPACE = Math.round(exports.DETAIL_TILE_REALSIZE), exports.DEFAULT_MAP_BORDER_ID = 1, exports.WORLD_MAP_MAX_SCALE = 2.5, exports.HONAMI_MAP_ID = 907, exports.hasSingleComponentMarkType = new Set([17, 12, 22]), exports.canDisableGameplayFinishMarkType = new Set([29]);
+exports.FLOAT_0_01 = .01, exports.world2UiUnit = Vector_1.Vector.Create(exports.FLOAT_0_01, -exports.FLOAT_0_01, exports.FLOAT_0_01), exports.worldToScreenScale = Vector2D_1.Vector2D.Create(exports.FLOAT_0_01, -exports.FLOAT_0_01), exports.DETAIL_TILE_REALSIZE = 850, exports.MINI_MAP_RADIUS = 200, exports.MINI_MAP_UPDATE_GAP = 20, exports.MINI_MAP_DEFAULT_SCALE = 150, exports.UNIT = 100, exports.MARK_SCOPE = 50, exports.MARK_HASH_XY_PANDING = 1e5, exports.MARK_WORLD_TO_HASH_SCALE = .01, exports.BIG_WORLD_MAP_ID = 8, exports.HHA_BIG_WORLD_MAP_ID = 900, exports.DETAIL_TILE_SPACE = Math.round(exports.DETAIL_TILE_REALSIZE), exports.DEFAULT_MAP_BORDER_ID = 1, exports.WORLD_MAP_MAX_SCALE = 2.5, exports.HONAMI_MAP_ID = 907, exports.hasSingleComponentMarkType = new Set([17, 12, 22]), exports.canDisableGameplayFinishMarkType = new Set([29]);
 class MarkCreateInfo {
     constructor(t) {
         this.CreateType = t
@@ -98,6 +98,9 @@ class QuestMarkCreateInfo extends(exports.DynamicMarkCreateInfo = DynamicMarkCre
     }
     get NodeId() {
         return this.CreateParams.NodeId
+    }
+    get IsBoundToParentQuest() {
+        return this.CreateParams.IsBoundToParentQuest ?? !1
     }
     constructor(t) {
         void 0 !== t.MapAndDungeonInfo && (t.MapAndDungeonInfo.MapConfigId = t.MapAndDungeonInfo.DungeonId), super(t)

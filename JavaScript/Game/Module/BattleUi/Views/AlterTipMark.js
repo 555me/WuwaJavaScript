@@ -43,7 +43,7 @@ class AlterTipMark extends UiPanelBase_1.UiPanelBase {
         s.AdditionEqual(Vector2D_1.Vector2D.Create(0, this.bYe(t))), this.RootItem.SetAnchorOffset(s.ToUeVector2D())
     }
     N$e() {
-        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(48).AiController.AiAlert.AlertValue;
+        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(50).AiController.AiAlert.AlertValue;
         if (0 < t) {
             if (0 < this.B$e) return;
             this.wYe.SetUIActive(!0)

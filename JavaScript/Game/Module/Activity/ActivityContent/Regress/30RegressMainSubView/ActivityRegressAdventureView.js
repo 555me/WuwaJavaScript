@@ -10,6 +10,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase"),
+    UiManager_1 = require("../../../../../Ui/UiManager"),
     AdventureDefine_1 = require("../../../../AdventureGuide/AdventureDefine"),
     NewSoundDetectRewardItem_1 = require("../../../../AdventureGuide/Views/NewSoundDetectRewardItem"),
     ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine"),
@@ -17,21 +18,30 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../../../Util/LguiUtil"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder"),
+    ConditionGroupData_1 = require("../../../ConditionGroupData"),
     ActivityRegressMainSubViewBase_1 = require("../Base/ActivityRegressMainSubViewBase");
 class ActivityRegressAdventureView extends ActivityRegressMainSubViewBase_1.ActivityRegressMainSubViewBase {
     constructor() {
-        super(...arguments), this.zo_ = 0, this.ebl = void 0, this.tFe = void 0, this.R3f = void 0, this.L3f = void 0, this.nFe = () => {
+        super(...arguments), this.zo_ = 0, this.ebl = void 0, this.tFe = void 0, this.Gjf = void 0, this.Fjf = void 0, this.RFg = () => {
+            const t = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpRole();
+            var e = 0 < t.length;
+            this.GetItem(5).SetUIActive(e), this.GetItem(6).SetUIActive(!e), e ? this.tFe?.RefreshByData(t, () => {
+                var e = this.zo_ ? t.indexOf(this.zo_) : 0;
+                this.tFe?.GetLayoutItemByIndex(0 <= e ? e : 0)?.SelectToggle()
+            }) : (this.zo_ = 0, this.ebl = void 0, this.Gjf?.RefreshByData([], void 0, !0), this.Fjf?.RefreshByData([], void 0, !0))
+        }, this.nFe = () => {
             var e = new ActivityRegressAdventureRoleItem;
-            return e.OnClickToggleCallBack = this.w3f, e
-        }, this.P3f = () => {
-            return new ActivityRegressAdventureAdventureItem
-        }, this.w3f = (e, t) => {
-            if (this.zo_ !== e) {
+            return e.OnClickToggleCallBack = this.Njf, e
+        }, this.Vjf = () => {
+            var e = new ActivityRegressAdventureAdventureItem;
+            return e.OnClickJumpToCallBack = this.RFg, e
+        }, this.Njf = (e, t) => {
+            if (this.RFg(), this.zo_ !== e) {
                 this.zo_ = e, this.ebl?.SetToggleState(0), this.ebl = t;
                 var i = [],
                     r = [];
                 for (const n of ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopInsByRoleId(e) ?? []) 1 === n.Type && i.push(n.Id), 2 === n.Type && r.push(n.Id);
-                this.R3f?.RefreshByData(i, void 0, !0), this.L3f?.RefreshByData(r, void 0, !0)
+                this.Gjf?.RefreshByData(i, void 0, !0), this.Fjf?.RefreshByData(r, void 0, !0)
             }
         }
     }
@@ -41,7 +51,9 @@ class ActivityRegressAdventureView extends ActivityRegressMainSubViewBase_1.Acti
             [1, UE.UIItem],
             [2, UE.UIVerticalLayout],
             [3, UE.UIItem],
-            [4, UE.UIVerticalLayout]
+            [4, UE.UIVerticalLayout],
+            [5, UE.UIItem],
+            [6, UE.UIItem]
         ]
     }
     async OnBeforeStartAsync() {
@@ -52,11 +64,7 @@ class ActivityRegressAdventureView extends ActivityRegressMainSubViewBase_1.Acti
         i.push(ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.NewTrialRoleGetNightmarePhantomInstInfoRequest()), await Promise.all(i)
     }
     OnStart() {
-        super.OnStart(), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.nFe), this.R3f = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.P3f, this.GetItem(3).GetOwner()), this.L3f = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.P3f, this.GetItem(3).GetOwner());
-        var e = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpRole();
-        this.tFe.RefreshByData(e, () => {
-            this.tFe?.GetLayoutItemByIndex(0)?.SelectToggle()
-        })
+        super.OnStart(), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.nFe), this.Gjf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.Vjf, this.GetItem(3).GetOwner()), this.Fjf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.Vjf, this.GetItem(3).GetOwner()), this.RFg()
     }
 }
 exports.ActivityRegressAdventureView = ActivityRegressAdventureView;
@@ -84,11 +92,32 @@ class ActivityRegressAdventureRoleItem extends GridProxyAbstract_1.GridProxyAbst
 }
 class ActivityRegressAdventureAdventureItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.A3f = 0, this.H3e = void 0, this.D3f = void 0, this.jWt = () => {
+        super(...arguments), this.Pe = void 0, this.Hjf = 0, this.H3e = void 0, this.jjf = void 0, this.OnClickJumpToCallBack = void 0, this.jWt = () => {
             return new NewSoundDetectRewardItem_1.NewSoundDetectRewardItem
+        }, this.ru_ = () => {
+            var e = this.Pe?.Conf?.Secondary,
+                e = void 0 !== e ? ConfigManager_1.ConfigManager.AdventureModuleConfig?.GetSecondaryGuideDataConf(e)?.ConditionGroupId ?? 0 : 0;
+            if (this.Pe && !(e <= 0)) {
+                var t = [];
+                for (const n of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(e)) {
+                    var i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(n);
+                    let e = -1;
+                    i?.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(i.AccessId), e = r.SkipName);
+                    var r = {
+                        ConditionId: n,
+                        ConditionTextId: i.Description,
+                        IsFinished: !1,
+                        AccessId: i.AccessId ?? 0,
+                        AccessType: e
+                    };
+                    t.push(r)
+                }
+                e = new ConditionGroupData_1.ConditionGroupData(e, t);
+                UiManager_1.UiManager.OpenView("CommonConditionView", e)
+            }
         }, this.Ykt = () => {
             var e, t;
-            ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe), t = ModelManager_1.ModelManager.GameModeModel.IsMulti, 22 === this.Pe.Conf.Secondary && e && t ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2000015_Text") : this.Pe instanceof AdventureDefine_1.DungeonDetectionRecord ? this.iql() : this.rql())
+            this.OnClickJumpToCallBack?.(), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe), t = ModelManager_1.ModelManager.GameModeModel.IsMulti, 22 === this.Pe.Conf.Secondary && e && t ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2000015_Text") : this.Pe instanceof AdventureDefine_1.DungeonDetectionRecord ? this.iql() : this.rql())
         }
     }
     OnRegisterComponent() {
@@ -99,33 +128,36 @@ class ActivityRegressAdventureAdventureItem extends GridProxyAbstract_1.GridProx
             [3, UE.UIHorizontalLayout],
             [4, UE.UIItem],
             [5, UE.UIButtonComponent],
-            [6, UE.UIItem]
+            [6, UE.UIItem],
+            [7, UE.UIItem],
+            [8, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [5, this.Ykt]
+            [5, this.Ykt],
+            [8, this.ru_]
         ]
     }
     async OnBeforeStartAsync() {
-        this.D3f = new AdventureTag, await this.D3f.CreateByActorAsync(this.GetItem(6).GetOwner())
+        this.jjf = new AdventureTag, await this.jjf.CreateByActorAsync(this.GetItem(6).GetOwner())
     }
     OnStart() {
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.jWt)
     }
     Refresh(e, t, i) {
-        var r, n, o, s = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopIns(e);
-        s && (this.A3f = e, e = ModelManager_1.ModelManager.AdventureGuideModel.GetRecordById(s.AdventureGuide), this.Pe = e, 22 === this.Pe.Conf.Secondary ? (r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(s.DungeonDetection)?.MapName ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Conf.Name), r = this.GetTexture(0), o = this.GetText(2), n = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe), e instanceof AdventureDefine_1.SilentAreaDetectionRecord && (63 === e.Conf.Secondary || 64 === e.Conf.Secondary) ? (s = n ? ModelManager_1.ModelManager.AdventureGuideModel.GetNightMarePreOpenTarget(s.DungeonDetection) : ModelManager_1.ModelManager.AdventureGuideModel.GetNightMareTarget(e.Conf?.MapId, e.Conf?.LevelPlayList?.[0]))[1] < 0 ? o?.SetUIActive(!1) : (o?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(o, "NightMareLeftTimes", s[0], s[1])) : (s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Conf.InstanceSubTypeDescription) ?? "", StringUtils_1.StringUtils.IsEmpty(s) ? o?.SetUIActive(!1) : (o?.SetUIActive(!0), o?.SetText(s))), this.SetTextureShowUntilLoaded(e.Conf.BigIcon, r), 22 === this.Pe.Conf.Secondary ? (o = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id), s = ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(o.Conf.MarkId), this.GetItem(6).SetUIActive(!s), this.D3f?.RefreshItem(!0)) : (this.GetItem(6).SetUIActive(n), this.D3f?.RefreshItem(!1)), this.Z3e(e))
+        var r, n, o, s, a = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopIns(e);
+        a && (this.Hjf = e, e = ModelManager_1.ModelManager.AdventureGuideModel.GetRecordById(a.AdventureGuide), this.Pe = e, 22 === this.Pe.Conf.Secondary ? (r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(a.DungeonDetection)?.MapName ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Conf.Name), r = this.GetTexture(0), s = this.GetText(2), n = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe), o = void 0 !== (o = this.Pe?.Conf?.Secondary) && (ModelManager_1.ModelManager.AdventureGuideModel.CheckTargetDungeonTypeCanShow(o) ?? !1), this.SetButtonUiActive(5, o), this.GetItem(7).SetUIActive(!o), e instanceof AdventureDefine_1.SilentAreaDetectionRecord && (63 === e.Conf.Secondary || 64 === e.Conf.Secondary) ? (o = n ? ModelManager_1.ModelManager.AdventureGuideModel.GetNightMarePreOpenTarget(a.DungeonDetection) : ModelManager_1.ModelManager.AdventureGuideModel.GetNightMareTarget(e.Conf?.MapId, e.Conf?.LevelPlayList?.[0]))[1] < 0 ? s?.SetUIActive(!1) : (s?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(s, "NightMareLeftTimes", o[0], o[1])) : (a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Conf.InstanceSubTypeDescription) ?? "", StringUtils_1.StringUtils.IsEmpty(a) ? s?.SetUIActive(!1) : (s?.SetUIActive(!0), s?.SetText(a))), this.SetTextureShowUntilLoaded(e.Conf.BigIcon, r), 22 === this.Pe.Conf.Secondary ? (o = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id), s = ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(o.Conf.MarkId), this.GetItem(6).SetUIActive(!s), this.jjf?.RefreshItem(!0)) : (this.GetItem(6).SetUIActive(n), this.jjf?.RefreshItem(!1)), this.Z3e(e))
     }
     Z3e(e) {
         var t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel,
             i = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(e);
         let r = void 0;
         if (22 === e.Conf.Secondary) {
-            var n = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopIns(this.A3f),
+            var n = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopIns(this.Hjf),
                 n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetInstanceRewardId(n.DungeonDetection),
                 n = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(n);
             const a = new Array;
-            for (const l of n) {
+            for (const h of n) {
                 var o = {
-                    ItemData: l,
+                    ItemData: h,
                     HaveFinish: i
                 };
                 a.push(o)
@@ -133,11 +165,11 @@ class ActivityRegressAdventureAdventureItem extends GridProxyAbstract_1.GridProx
             void this.H3e.RefreshByData(a)
         } else if (r = 63 === e.Conf.Secondary || 64 === e.Conf.Secondary ? ConfigManager_1.ConfigManager.AdventureModuleConfig.GetNightMareShowReward(e.Conf.ShowRewardMapCalabash) : ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(e.Conf.ShowRewardMap, t)) {
             const a = new Array;
-            for (const h of r.keys()) {
+            for (const l of r.keys()) {
                 var s = [{
                     IncId: 0,
-                    ItemId: h
-                }, r.get(h)];
+                    ItemId: l
+                }, r.get(l)];
                 a.push({
                     ItemData: s,
                     HaveFinish: i
@@ -148,11 +180,11 @@ class ActivityRegressAdventureAdventureItem extends GridProxyAbstract_1.GridProx
     }
     iql() {
         var e, t, i;
-        ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe) ? this.oql() : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id), t = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(e.Conf.DungeonId), i = ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(t.MarkId), ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(t.MarkId) && i ? (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(2 !== e.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, [e.Conf.DungeonId], this.Pe.Conf.Id)) : ControllerHolder_1.ControllerHolder.AdventureGuideController.HandleRegressDetection(this.A3f))
+        ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe) ? this.oql() : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id), t = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(e.Conf.DungeonId), i = ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(t.MarkId), ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(t.MarkId) && i ? (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(2 !== e.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, [e.Conf.DungeonId], this.Pe.Conf.Id)) : ControllerHolder_1.ControllerHolder.AdventureGuideController.HandleRegressDetection(this.Hjf))
     }
     rql() {
         var e;
-        ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe) ? this.oql() : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id), ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e.Conf.MarkId) || 22 !== this.Pe.Conf.Secondary ? ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(e.Conf.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, e.Conf.LevelPlayList, this.Pe.Conf.Id)) : ControllerHolder_1.ControllerHolder.AdventureGuideController.HandleRegressDetection(this.A3f))
+        ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe) ? this.oql() : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id), ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e.Conf.MarkId) || 22 !== this.Pe.Conf.Secondary ? ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(e.Conf.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, e.Conf.LevelPlayList, this.Pe.Conf.Id)) : ControllerHolder_1.ControllerHolder.AdventureGuideController.HandleRegressDetection(this.Hjf))
     }
     oql() {
         if (ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel()) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CantUseInMultiplayerMode");

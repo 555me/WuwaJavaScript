@@ -17,7 +17,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.Axt = void 0, this.hfo = void 0, this.lfo = void 0, this.KEf = void 0, this.XOe = () => {
+        super(...arguments), this.Pe = void 0, this.Axt = void 0, this.hfo = void 0, this.lfo = void 0, this.Twf = void 0, this.XOe = () => {
             var t = this.Pe.HelpId;
             0 !== t && HelpController_1.HelpController.OpenHelpById(t)
         }
@@ -50,7 +50,7 @@ class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
             e = (t.push(e), this.GetItem(11)),
             e = (this.lfo = new RouletteTipsItemPanel, this.lfo.CreateByActorAsync(e.GetOwner())),
             e = (t.push(e), this.GetItem(14)),
-            e = (this.KEf = new PhantomInteractRouletteTipsPanel_1.PhantomInteractRouletteTipsPanel, this.KEf.CreateByResourceIdAsync("UiItem_VisionEditExploring", e));
+            e = (this.Twf = new PhantomInteractRouletteTipsPanel_1.PhantomInteractRouletteTipsPanel, this.Twf.CreateByResourceIdAsync("UiItem_VisionEditExploring", e));
         t.push(e), await Promise.all(t)
     }
     OnStart() {
@@ -130,7 +130,7 @@ class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
         }
     }
     RefreshPhantomInteractEquipmentPanel() {
-        this.Pe?.ShowPhantomInteractEquipment ? (this.KEf.SetUiActive(!0), this.KEf.Refresh()) : this.KEf.SetUiActive(!1)
+        this.Pe?.ShowPhantomInteractEquipment ? (this.Twf.SetUiActive(!0), this.Twf.Refresh()) : this.Twf.SetUiActive(!1)
     }
 }
 exports.RouletteAssemblyTips = RouletteAssemblyTips;

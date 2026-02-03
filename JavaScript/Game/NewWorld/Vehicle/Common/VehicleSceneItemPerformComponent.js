@@ -23,7 +23,7 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
     }
     OnStart() {
         if (!super.OnStart()) return !1;
-        this.ActorComp = this.Entity.GetComponent(1), this.AnimComp = this.Entity.GetComponent(248), this.MoveComp = this.Entity.GetComponent(249), this.TagComp = this.Entity.GetComponent(215);
+        this.ActorComp = this.Entity.GetComponent(1), this.AnimComp = this.Entity.GetComponent(248), this.MoveComp = this.Entity.GetComponent(249), this.TagComp = this.Entity.GetComponent(217);
         var e = this.CreatureData?.GetPbEntityInitData();
         return !!e?.ComponentsData && !(!(0, IComponent_1.getComponent)(e.ComponentsData, "VehicleComponent") || !this.InitVehicleConfig())
     }
@@ -56,14 +56,14 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
             for (const t of this.Config.PassengerEnterTags) this.AddTagForPassenger(e, 1, t)
     }
     AddTagForPassenger(e, t, i) {
-        e && this.PassengerTagMap.has(e) && (e.GetComponent(215)?.TagContainer.AddExactTag(t, i), this.PassengerTagMap.get(e).add(i))
+        e && this.PassengerTagMap.has(e) && (e.GetComponent(217)?.TagContainer.AddExactTag(t, i), this.PassengerTagMap.get(e).add(i))
     }
     RemoveTagForPassenger(e, t, i) {
-        e && this.PassengerTagMap.get(e)?.has(i) && (e.GetComponent(215)?.TagContainer.RemoveExactTag(t, i), this.PassengerTagMap.get(e).delete(i))
+        e && this.PassengerTagMap.get(e)?.has(i) && (e.GetComponent(217)?.TagContainer.RemoveExactTag(t, i), this.PassengerTagMap.get(e).delete(i))
     }
     RemoveAllTagsForPassenger(e) {
         if (e) {
-            const i = e.GetComponent(215);
+            const i = e.GetComponent(217);
             var t = this.PassengerTagMap.get(e);
             t && i && (t.forEach(e => {
                 i.RemoveTag(e)

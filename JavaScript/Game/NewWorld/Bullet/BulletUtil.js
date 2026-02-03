@@ -25,7 +25,7 @@ const UE = require("ue"),
     PhantomUtil_1 = require("../../Module/Phantom/PhantomUtil"),
     CharacterUtils_1 = require("../Character/CharacterUtils"),
     CampUtils_1 = require("../Character/Common/Blueprint/Utils/CampUtils"),
-    FollowFunctionLibrary_1 = require("../Character/Common/Component/Abilities/Follow/FollowFunctionLibrary"),
+    FollowUtils_1 = require("../Character/Common/Component/Abilities/Follow/FollowUtils"),
     PawnTimeScaleComponent_1 = require("../Pawn/Component/PawnTimeScaleComponent"),
     BulletConstant_1 = require("./BulletConstant"),
     BulletStaticFunction_1 = require("./BulletStaticMethod/BulletStaticFunction"),
@@ -54,7 +54,7 @@ class BulletUtil {
         return e === t.AttackerActorComp ? !!(1 & t.BulletCamp) : !(!(t.BulletCamp & o) || 4 == o && this.DoesEntityContainsTag(e.Entity, -149285150))
     }
     static DoesEntityContainsTag(t, e) {
-        return !!t && (!!t.GetComponent(206)?.HasTag(e) || !!(t = t.GetComponent(215)) && t.HasTag(e))
+        return !!t && (!!t.GetComponent(208)?.HasTag(e) || !!(t = t.GetComponent(217)) && t.HasTag(e))
     }
     static GetCurrentRole(t) {
         return ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t.AttackerPlayerId, {
@@ -75,7 +75,7 @@ class BulletUtil {
                 o = e.GetSummonerPlayerId();
             if (o && o === ModelManager_1.ModelManager.PlayerInfoModel.GetId()) {
                 if (t.BulletDataMain.Render.CameraShakeToSummonOwner) return !0;
-                if (FollowFunctionLibrary_1.FollowFunctionLibrary.IsFollowingPlayer(e.GetCreatureDataId(), o)) return !0
+                if (FollowUtils_1.FollowUtils.IsFollowingPlayer(e.GetCreatureDataId(), o)) return !0
             }
         }
         return !1
@@ -105,7 +105,7 @@ class BulletUtil {
     static BulletUnfrozen(t) {
         t.IsFrozen = !1;
         var e = t.ActorComponent,
-            o = t.Attacker?.GetComponent(131)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
+            o = t.Attacker?.GetComponent(133)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
         e.SetBulletCustomTimeDilation(o), BulletStaticFunction_1.BulletStaticFunction.SetBulletEffectTimeScale(t.EffectInfo, 1)
     }
     static FrozenCharacterBullet(t, e, o = 0) {
@@ -128,24 +128,24 @@ class BulletUtil {
         if (r <= 0 || t.BulletDataMain.TimeScale.TimeScaleWithAttacker) return 0;
         if (0 < a && r <= a) return 0;
         var a = Time_1.Time.WorldTimeSeconds - a,
-            u = a + r;
-        let _ = n;
-        0 <= n && (t.TimeScaleId += 1, _ = t.TimeScaleId);
-        n = new PawnTimeScaleComponent_1.TimeScale(a, u, e, o, l, r, _, i, (0, PawnTimeScaleComponent_1.getSourceGroup)(i));
-        return t.TimeScaleList.Push(n), t.TimeScaleMap.set(_, n), _
+            _ = a + r;
+        let u = n;
+        0 <= n && (t.TimeScaleId += 1, u = t.TimeScaleId);
+        n = new PawnTimeScaleComponent_1.TimeScale(a, _, e, o, l, r, u, i, (0, PawnTimeScaleComponent_1.getSourceGroup)(i));
+        return t.TimeScaleList.Push(n), t.TimeScaleMap.set(u, n), u
     }
     static RemoveTimeScale(t, e) {
         t = t.TimeScaleMap.get(e);
         t && (t.MarkDelete = !0)
     }
-    static SetVictimTimeScale(t, e, o, l, r, i, a, n, u, _ = !1) {
-        a <= 0 || (o = o.SetTimeScale(l, r, i, a, n, _, !0), u && 0 < o && (l = EntitySystem_1.EntitySystem.Get(t)?.GetBulletInfo().CollisionInfo) && l.HitTimeScaleEntityMap.set(e, o))
+    static SetVictimTimeScale(t, e, o, l, r, i, a, n, _, u = !1) {
+        a <= 0 || (o = o.SetTimeScale(l, r, i, a, n, u, !0), _ && 0 < o && (l = EntitySystem_1.EntitySystem.Get(t)?.GetBulletInfo().CollisionInfo) && l.HitTimeScaleEntityMap.set(e, o))
     }
     static GetHitRotator(t, e, o) {
         o.FromUeRotator(e.ActorRotationProxy);
         var l = t.BulletDataMain.Base.RelativeDirection;
         if (3 === l) return !1;
-        if ((0, RegisterComponent_1.isComponentInstance)(e, 3) && e.Entity.GetComponent(215)?.HasTag(855966206)) return !1;
+        if ((0, RegisterComponent_1.isComponentInstance)(e, 3) && e.Entity.GetComponent(217)?.HasTag(855966206)) return !1;
         var r = t.AttackerActorComp,
             i = Vector_1.Vector.Create();
         switch (l) {
@@ -165,11 +165,11 @@ class BulletUtil {
         return !0
     }
     static SetHitRotator(t, e, o) {
-        return BulletUtil.GetHitRotator(t, e, this.TmpRotator) && !e.Entity.GetComponent(215)?.HasTag(1447214865) && (this.TmpRotator2.Set(0, o, 0), this.TmpRotator.Quaternion(this.TmpQuat), this.TmpRotator2.Quaternion(this.TmpQuat2), this.TmpQuat.Multiply(this.TmpQuat2, this.TmpQuat), this.TmpQuat.Rotator(this.TmpRotator), e.SetActorRotation(this.TmpRotator.ToUeRotator(), this.constructor.name, !1), (0, RegisterComponent_1.isComponentInstance)(e, 3)) && e.SetInputRotator(this.TmpRotator), this.TmpRotator.ToUeRotator()
+        return BulletUtil.GetHitRotator(t, e, this.TmpRotator) && !e.Entity.GetComponent(217)?.HasTag(1447214865) && (this.TmpRotator2.Set(0, o, 0), this.TmpRotator.Quaternion(this.TmpQuat), this.TmpRotator2.Quaternion(this.TmpQuat2), this.TmpQuat.Multiply(this.TmpQuat2, this.TmpQuat), this.TmpQuat.Rotator(this.TmpRotator), e.SetActorRotation(this.TmpRotator.ToUeRotator(), this.constructor.name, !1), (0, RegisterComponent_1.isComponentInstance)(e, 3)) && e.SetInputRotator(this.TmpRotator), this.TmpRotator.ToUeRotator()
     }
     static GetOverrideHitAnimByAngle(t, e, o) {
         let l = e;
-        var e = (0, RegisterComponent_1.isComponentInstance)(t, 212),
+        var e = (0, RegisterComponent_1.isComponentInstance)(t, 214),
             r = ModelManager_1.ModelManager.BulletModel,
             i = r.SelfAdaptBeHitAnim.has(l);
         return (i || e) && (o = ((o - 180 - t.ActorRotationProxy.Yaw + QUARTER_PI_DEGREE) % 360 + 360) % 360, t = Math.floor(o / 90), i ? l = (r.HeavyHitAnim.has(l) ? r.Index2HeavyHitAnimMap : r.Index2LightHitAnimMap)[t] : e && (l = r.Index2HeavyHitAnimMap[t])), l
@@ -213,39 +213,39 @@ class BulletUtil {
         }
     }
     static GetSkillContextId(e, o) {
-        e = e?.GetComponent(40);
+        e = e?.GetComponent(42);
         if (e) {
             let t = e?.GetSkill(o)?.MNc;
             if (!t && e?.Entity?.Id) {
                 var l = EntitySystem_1.EntitySystem.GetComponent(e?.Entity?.Id, 0).GetSummonerId();
                 if (0 < l) {
                     const e = ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity;
-                    l = e?.GetComponent(40);
+                    l = e?.GetComponent(42);
                     t = l?.GetSkill(o)?.MNc
                 } else {
-                    l = (PhantomUtil_1.PhantomUtil.GetSummonedEntity(e?.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom)?.Entity)?.GetComponent(40);
+                    l = (PhantomUtil_1.PhantomUtil.GetSummonedEntity(e?.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom)?.Entity)?.GetComponent(42);
                     t = l?.GetSkill(o)?.MNc
                 }
             }
             return t
         }
     }
-    static CreateBulletFromAN(t, e, o, l, r, i, a, n, u) {
-        var _ = t instanceof Entity_1.Entity ? t : t.GetEntityNoBlueprint(),
-            s = this.GetSkillContextId(_, l);
+    static CreateBulletFromAN(t, e, o, l, r, i, a, n, _) {
+        var u = t instanceof Entity_1.Entity ? t : t.GetEntityNoBlueprint(),
+            s = this.GetSkillContextId(u, l);
         return ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(t, e, o, {
             SkillId: l,
             SkillContextId: s,
             SyncType: r ? 1 : 0,
             InitTargetLocation: a,
             LocationOffset: n,
-            BeginRotatorOffset: u,
-            BattleFlags: _?.GetComponent(40)?.GetSkill(l)?.BattleFlags
+            BeginRotatorOffset: _,
+            BattleContext: u?.GetComponent(42)?.GetSkill(l)?.BattleContext
         }, i, 1)?.Id ?? 0
     }
     static AttachParentEffectSkeleton(t, e, o) {
         var l = t.BulletDataMain.Move;
-        return l.IsLockScale && t.Actor.RootComponent.SetAbsolute(!1, !1, !0), t.ClearCacheLocationAndRotation(), t.ActorComponent.ResetAllCachedTime(), t.ActorComponent.NeedDetach = !0, EffectSystem_1.EffectSystem.AttachToEffectSkeletalMesh(o, t.Actor, l.BoneName, 0), t.Actor.D_K2_SetActorRelativeLocation(t.BornLocationOffset.ToUeVector(), !1, void 0, !1), t.Actor.K2_SetActorRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), !0
+        return l.IsLockScale && t.Actor.RootComponent.SetAbsolute(!1, !1, !0), t.ClearCacheLocationAndRotation(), t.ActorComponent.ResetAllCachedTime(), t.ActorComponent.NeedDetach = !0, EffectSystem_1.EffectSystem.AttachToEffectSkeletalMesh(o, t.Actor, l.BoneName, 0), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "BulletUtil.AttachParentEffectSkeleton", ["Bullet", t.BulletRowName], ["NeedDetach", t.ActorComponent.NeedDetach]), t.Actor.D_K2_SetActorRelativeLocation(t.BornLocationOffset.ToUeVector(), !1, void 0, !1), t.Actor.K2_SetActorRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), !0
     }
     static AroundBulletAxisAndBeginVector(t, e, o, l, r, i = void 0) {
         var a;
@@ -256,7 +256,6 @@ class BulletUtil {
         if (2 !== e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "子弹数组Tag条件 格式错误! 参数需要2个!"), !1;
         var o = Number(e[1]);
         if (isNaN(o)) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "子弹数组Tag条件 格式错误! 参数需要是数字!"), !1;
-        if (o <= 0) return !0;
         switch (e[0]) {
             case ">":
                 return o < t;

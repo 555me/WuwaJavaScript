@@ -8,6 +8,7 @@ const puerts_1 = require("puerts"),
     Log_1 = require("../../../../../../Core/Common/Log"),
     Time_1 = require("../../../../../../Core/Common/Time"),
     CommonDefine_1 = require("../../../../../../Core/Define/CommonDefine"),
+    Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     EntitySystem_1 = require("../../../../../../Core/Entity/EntitySystem"),
     TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem"),
     Vector_1 = require("../../../../../../Core/Utils/Math/Vector"),
@@ -17,42 +18,45 @@ const puerts_1 = require("puerts"),
     Global_1 = require("../../../../../Global"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
+    CombatMessage_1 = require("../../../../../Module/CombatMessage/CombatMessage"),
+    LogReportController_1 = require("../../../../../Module/LogReport/LogReportController"),
+    LogReportDefine_1 = require("../../../../../Module/LogReport/LogReportDefine"),
     UiCameraAnimationManager_1 = require("../../../../../Module/UiCameraAnimation/UiCameraAnimationManager"),
     TsBaseVehicle_1 = require("../../../../Vehicle/TsBaseVehicle"),
-    FollowFunctionLibrary_1 = require("../../Component/Abilities/Follow/FollowFunctionLibrary"),
+    FollowUtils_1 = require("../../Component/Abilities/Follow/FollowUtils"),
     photographTagId = 2108050602,
     disableMotorcycleTagId = 379437700;
 class TsVehicleBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     Constructor() {}
-    static UpdateVehiclePerformData(e, t, i, r) {
+    static UpdateVehiclePerformData(e, t, r, i) {
         e = EntitySystem_1.EntitySystem.GetComponent(e, 260);
-        e && ((0, puerts_1.$set)(t, e.IsBeingImpacted), (0, puerts_1.$set)(i, e.CollisionDirection), (0, puerts_1.$set)(r, e.CollisionStrength))
+        e && ((0, puerts_1.$set)(t, e.IsBeingImpacted), (0, puerts_1.$set)(r, e.CollisionDirection), (0, puerts_1.$set)(i, e.CollisionStrength))
     }
-    static UpdateDrivedVehiclePerformData(e, t, i, r) {
+    static UpdateDrivedVehiclePerformData(e, t, r, i) {
         e = EntitySystem_1.EntitySystem.GetComponent(e, 242)?.VehicleEntity?.GetComponent(260);
-        e && ((0, puerts_1.$set)(t, e.IsBeingImpacted), (0, puerts_1.$set)(i, e.CollisionDirection), (0, puerts_1.$set)(r, e.CollisionStrength))
+        e && ((0, puerts_1.$set)(t, e.IsBeingImpacted), (0, puerts_1.$set)(r, e.CollisionDirection), (0, puerts_1.$set)(i, e.CollisionStrength))
     }
-    static GetVehicleImpactInfo(e, t, i, r) {
-        e = EntitySystem_1.EntitySystem.GetComponent(e, 267);
-        e && TsVehicleBlueprintFunctionLibrary.GetVehicleImpactInfoInternal(e, t, i, r)
+    static GetVehicleImpactInfo(e, t, r, i) {
+        e = EntitySystem_1.EntitySystem.GetComponent(e, 268);
+        e && TsVehicleBlueprintFunctionLibrary.GetVehicleImpactInfoInternal(e, t, r, i)
     }
-    static GetDrivingVehicleImpactInfo(e, t, i, r) {
-        e = EntitySystem_1.EntitySystem.GetComponent(e, 242)?.VehicleEntity?.GetComponent(267);
-        e && TsVehicleBlueprintFunctionLibrary.GetVehicleImpactInfoInternal(e, t, i, r)
+    static GetDrivingVehicleImpactInfo(e, t, r, i) {
+        e = EntitySystem_1.EntitySystem.GetComponent(e, 242)?.VehicleEntity?.GetComponent(268);
+        e && TsVehicleBlueprintFunctionLibrary.GetVehicleImpactInfoInternal(e, t, r, i)
     }
-    static GetVehicleImpactInfoInternal(e, t, i, r) {
-        (0, puerts_1.$set)(t, e.IsBeingImpacted), (0, puerts_1.$set)(i, e.ImpactedVelocity.ToUeVectorOld()), (0, puerts_1.$set)(r, e.CacheImpactHitResult)
+    static GetVehicleImpactInfoInternal(e, t, r, i) {
+        (0, puerts_1.$set)(t, e.IsBeingImpacted), (0, puerts_1.$set)(r, e.ImpactedVelocity.ToUeVectorOld()), (0, puerts_1.$set)(i, e.CacheImpactHitResult)
     }
     static UpdateAnimInfo(e) {
         TsVehicleBlueprintFunctionLibrary.UpdateAnimInfoMove(e), TsVehicleBlueprintFunctionLibrary.UpdateAnimInfoUnifiedState(e)
     }
     static UpdateAnimInfoMove(e) {
-        var t, i, r, n = EntitySystem_1.EntitySystem.GetComponent(e, 248);
-        n?.Valid && (t = n.MainAnimInstance?.LogicParams)?.IsValid() && (n = n.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(e, 247))?.Valid && (r = i.InputDirectProxy, n.InputDirect.Equals(r) || (n.InputDirect.DeepCopy(r), t.InputDirectRef = r.ToUeVectorOld()), r = i.InputRotatorProxy, n.InputRotator.Equals(r) || (n.InputRotator.DeepCopy(r), t.InputRotatorRef = r.ToUeRotator())), (i = EntitySystem_1.EntitySystem.GetComponent(e, 249))?.Valid) && (r = i.Acceleration, n.Acceleration.Equals(r) || (n.Acceleration.DeepCopy(r), t.AccelerationRef = r.ToUeVectorOld()), e = i.IsMoving, n.IsMoving !== e && (n.IsMoving = e, t.IsMovingRef = e), r = i.HasMoveInput, n.HasMoveInput !== r && (n.HasMoveInput = r, t.HasMoveInputRef = r), e = i.Speed, n.Speed !== e) && (n.Speed = e, t.SpeedRef = e)
+        var t, r, i, n = EntitySystem_1.EntitySystem.GetComponent(e, 248);
+        n?.Valid && (t = n.MainAnimInstance?.LogicParams)?.IsValid() && (n = n.AnimLogicParamsSetter, (r = EntitySystem_1.EntitySystem.GetComponent(e, 247))?.Valid && (i = r.InputDirectProxy, n.InputDirect.Equals(i) || (n.InputDirect.DeepCopy(i), t.InputDirectRef = i.ToUeVectorOld()), i = r.InputRotatorProxy, n.InputRotator.Equals(i) || (n.InputRotator.DeepCopy(i), t.InputRotatorRef = i.ToUeRotator())), (r = EntitySystem_1.EntitySystem.GetComponent(e, 249))?.Valid) && (i = r.Acceleration, n.Acceleration.Equals(i) || (n.Acceleration.DeepCopy(i), t.AccelerationRef = i.ToUeVectorOld()), e = r.IsMoving, n.IsMoving !== e && (n.IsMoving = e, t.IsMovingRef = e), i = r.HasMoveInput, n.HasMoveInput !== i && (n.HasMoveInput = i, t.HasMoveInputRef = i), e = r.Speed, n.Speed !== e) && (n.Speed = e, t.SpeedRef = e)
     }
     static UpdateAnimInfoUnifiedState(e) {
-        var t, i, e = EntitySystem_1.EntitySystem.GetComponent(e, 248);
-        e?.Valid && (t = e.MainAnimInstance?.LogicParams)?.IsValid() && (e = e.AnimLogicParamsSetter, i = ModelManager_1.ModelManager.PlotModel.IsInInteraction || ModelManager_1.ModelManager.PlotModel.IsInPlot && "LevelD" !== ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel, e.IsInPerformingPlot !== i && (e.IsInPerformingPlot = i, t.bIsInPerformingPlot = i), i = ModelManager_1.ModelManager.PlotModel.IsInPlot && ("LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel || "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel), e.IsInSequence !== i && (e.IsInSequence = i, t.bIsInSequence = i), i = UiCameraAnimationManager_1.UiCameraAnimationManager.IsDisablePlayer(), e.IsInUiCamera !== i) && (e.IsInUiCamera = i, t.bIsInUiCamera = i)
+        var t, r, e = EntitySystem_1.EntitySystem.GetComponent(e, 248);
+        e?.Valid && (t = e.MainAnimInstance?.LogicParams)?.IsValid() && (e = e.AnimLogicParamsSetter, r = ModelManager_1.ModelManager.PlotModel.IsInInteraction || ModelManager_1.ModelManager.PlotModel.IsInPlot && "LevelD" !== ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel, e.IsInPerformingPlot !== r && (e.IsInPerformingPlot = r, t.bIsInPerformingPlot = r), r = ModelManager_1.ModelManager.PlotModel.IsInPlot && ("LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel || "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel), e.IsInSequence !== r && (e.IsInSequence = r, t.bIsInSequence = r), r = UiCameraAnimationManager_1.UiCameraAnimationManager.IsDisablePlayer(), e.IsInUiCamera !== r) && (e.IsInUiCamera = r, t.bIsInUiCamera = r)
     }
     static GetAndResetEnterSprint(e) {
         var t, e = EntitySystem_1.EntitySystem.GetComponent(e, 260);
@@ -61,11 +65,11 @@ class TsVehicleBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static GetDrivedVehicleSeatRot(e, t) {
         e = EntitySystem_1.EntitySystem.GetComponent(e, 242);
         if (!e?.VehicleEntity) return !1;
-        var i = e.Seat;
-        if (-1 === i) return !1;
+        var r = e.Seat;
+        if (-1 === r) return !1;
         e = e.VehicleEntity.GetComponent(260);
         if (!e?.IsWaterfallMove) {
-            if (MathUtils_1.MathUtils.CommonTempRotator.Reset(), !e?.GetDrivedVehicleSeatLocalRot(i, MathUtils_1.MathUtils.CommonTempRotator)) return !1;
+            if (MathUtils_1.MathUtils.CommonTempRotator.Reset(), !e?.GetDrivedVehicleSeatLocalRot(r, MathUtils_1.MathUtils.CommonTempRotator)) return !1;
             e = (0, puerts_1.$unref)(t);
             e.Pitch = MathUtils_1.MathUtils.CommonTempRotator.Pitch, e.Yaw = MathUtils_1.MathUtils.CommonTempRotator.Yaw, e.Roll = MathUtils_1.MathUtils.CommonTempRotator.Roll
         }
@@ -78,21 +82,21 @@ class TsVehicleBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static GetVehicleVelocity(e, t) {
         e = EntitySystem_1.EntitySystem.GetComponent(e, 247);
         if (!e?.Actor?.IsValid()) return !1;
-        var i = MathUtils_1.MathUtils.CommonTempVector;
-        i.Reset();
-        e.Entity.GetComponent(246)?.GetVehicleVelocity(i);
+        var r = MathUtils_1.MathUtils.CommonTempVector;
+        r.Reset();
+        e.Entity.GetComponent(246)?.GetVehicleVelocity(r);
         e = (0, puerts_1.$unref)(t);
-        return e.X = i.X, e.Y = i.Y, e.Z = i.Z, !0
+        return e.X = r.X, e.Y = r.Y, e.Z = r.Z, !0
     }
     static GetDrivedVehicleVelocity(e, t) {
         e = EntitySystem_1.EntitySystem.GetComponent(e, 242);
         if (!e?.IsOnVehicle) return !1;
         if (!e.VehicleEntity.GetComponent(247)?.Actor?.IsValid()) return !1;
-        var i = MathUtils_1.MathUtils.CommonTempVector;
-        i.Reset();
-        e.VehicleEntity.GetComponent(246)?.GetVehicleVelocity(i);
+        var r = MathUtils_1.MathUtils.CommonTempVector;
+        r.Reset();
+        e.VehicleEntity.GetComponent(246)?.GetVehicleVelocity(r);
         e = (0, puerts_1.$unref)(t);
-        return e.X = i.X, e.Y = i.Y, e.Z = i.Z, !0
+        return e.X = r.X, e.Y = r.Y, e.Z = r.Z, !0
     }
     static GetVehicleRotiationSpeed(e) {
         e = EntitySystem_1.EntitySystem.GetComponent(e, 247);
@@ -102,17 +106,17 @@ class TsVehicleBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         var e = EntitySystem_1.EntitySystem.GetComponent(e, 242);
         return e?.IsOnVehicle && (e = e.VehicleEntity.GetComponent(247))?.Actor?.IsValid() ? e.SimulatedRotYawSpeed : 0
     }
-    static SmoothVehicleRotation(e, t, i, r) {
-        EntitySystem_1.EntitySystem.GetComponent(e, 249)?.SmoothVehicleRotation(t, i, Time_1.Time.DeltaTimeSeconds, !1, r)
+    static SmoothVehicleRotation(e, t, r, i) {
+        EntitySystem_1.EntitySystem.GetComponent(e, 249)?.SmoothVehicleRotation(t, r, Time_1.Time.DeltaTimeSeconds, !1, i)
     }
-    static AddBuffToVehicleFromGA(e, t, i, r, n) {
+    static AddBuffToVehicleFromGA(e, t, r, i, n) {
         var o, l, a = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e);
-        a && (o = (e = EntitySystem_1.EntitySystem.GetComponent(e, 40)?.GetSkill(Number(r)))?.MNc, e = e?.AbilityClass?.GetName(), t instanceof TsBaseVehicle_1.default) && ((l = t.VehicleActorComponent.Entity.CheckGetComponent(183)) ? l.AddBuff(Number(i), {
+        a && (o = (e = EntitySystem_1.EntitySystem.GetComponent(e, 42)?.GetSkill(Number(i)))?.MNc, e = e?.AbilityClass?.GetName(), t instanceof TsBaseVehicle_1.default) && ((l = t.VehicleActorComponent.Entity.CheckGetComponent(185)) ? l.AddBuff(Number(r), {
             InstigatorId: a,
-            Reason: `技能${r}GA${e}的buff添加`,
+            Reason: `技能${i}GA${e}的buff添加`,
             PreMessageId: o,
             OuterStackCount: n
-        }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 82, "添加buff对象没有BuffComponent", ["Target", t.GetName()], ["BuffId", i]))
+        }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 82, "添加buff对象没有BuffComponent", ["Target", t.GetName()], ["BuffId", r]))
     }
     static IsSpecificVehicle(e, t) {
         e = e.CheckGetComponent(242);
@@ -120,70 +124,74 @@ class TsVehicleBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static TryGetPlayerMotorEntityId() {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        if (e) return (TsVehicleBlueprintFunctionLibrary.IsSpecificVehicle(e.Entity, "Motorcycle") ? e.Entity.CheckGetComponent(242)?.VehicleEntity : (e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), FollowFunctionLibrary_1.FollowFunctionLibrary.GetPlayerFollowVehicle(e, "Motorcycle")?.Entity))?.Id
+        if (e) return (TsVehicleBlueprintFunctionLibrary.IsSpecificVehicle(e.Entity, "Motorcycle") ? e.Entity.CheckGetComponent(242)?.VehicleEntity : (e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(e, "Motorcycle")?.Entity))?.Id
     }
     static ClearMotorTimer() {
         TimerSystem_1.TimerSystem.Has(TsVehicleBlueprintFunctionLibrary.MotorCheckDistanceTimerHandle) && TimerSystem_1.TimerSystem.Remove(TsVehicleBlueprintFunctionLibrary.MotorCheckDistanceTimerHandle), TimerSystem_1.TimerSystem.Has(TsVehicleBlueprintFunctionLibrary.MotorDisappearTimerHandle) && TimerSystem_1.TimerSystem.Remove(TsVehicleBlueprintFunctionLibrary.MotorDisappearTimerHandle), TimerSystem_1.TimerSystem.Has(TsVehicleBlueprintFunctionLibrary.MotorHangTimerHandle) && TimerSystem_1.TimerSystem.Remove(TsVehicleBlueprintFunctionLibrary.MotorHangTimerHandle);
         var e, t = TsVehicleBlueprintFunctionLibrary.CurrentMotor?.deref();
-        t?.IsValid() && t.CharRenderingComponent?.IsValid() && (EventSystem_1.EventSystem.HasWithTarget(t.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController) && EventSystem_1.EventSystem.RemoveWithTarget(t.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController), EventSystem_1.EventSystem.HasWithTarget(t.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController) && EventSystem_1.EventSystem.RemoveWithTarget(t.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController), (e = t.VehicleActorComponent?.Entity.CheckGetComponent(0)?.GetPlayerId()) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.CheckGetComponent(210)) && e.RemoveTagAddOrRemoveListener(disableMotorcycleTagId, TsVehicleBlueprintFunctionLibrary.OnDisableMotorcycleTagChanged), TsVehicleBlueprintFunctionLibrary.MotorDisapperBuffContext = void 0, t.SetDitherEffect(1, 1))
+        t?.IsValid() && t.CharRenderingComponent?.IsValid() && (EventSystem_1.EventSystem.HasWithTarget(t.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController) && EventSystem_1.EventSystem.RemoveWithTarget(t.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController), EventSystem_1.EventSystem.HasWithTarget(t.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController) && EventSystem_1.EventSystem.RemoveWithTarget(t.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController), (e = t.VehicleActorComponent?.Entity.CheckGetComponent(0)?.GetPlayerId()) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.CheckGetComponent(212)) && e.RemoveTagAddOrRemoveListener(disableMotorcycleTagId, TsVehicleBlueprintFunctionLibrary.OnDisableMotorcycleTagChanged), TsVehicleBlueprintFunctionLibrary.MotorDisapperBuffContext = void 0, t.SetDitherEffect(1, 1))
     }
     static ClearMotorAppearanceTag(e) {
-        e instanceof TsBaseVehicle_1.default && (e = e.VehicleActorComponent.Entity.CheckGetComponent(215))?.HasTag(photographTagId) && e?.RemoveTag(photographTagId)
+        e instanceof TsBaseVehicle_1.default && (e = e.VehicleActorComponent.Entity.CheckGetComponent(217))?.HasTag(photographTagId) && e?.RemoveTag(photographTagId)
     }
-    static ExitMotorAppearance(e, t, i) {
+    static ExitMotorAppearance(e, t, r) {
         TsVehicleBlueprintFunctionLibrary.ClearMotorTimer();
-        var r = TsVehicleBlueprintFunctionLibrary.CurrentMotor?.deref();
-        r?.IsValid() && r.VehicleActorComponent ? (TsVehicleBlueprintFunctionLibrary.ClearMotorAppearanceTag(r), EventSystem_1.EventSystem.HasWithTarget(r.VehicleActorComponent.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered) && EventSystem_1.EventSystem.RemoveWithTarget(r.VehicleActorComponent.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered), 0 < t && r.CharRenderingComponent ? (EventSystem_1.EventSystem.HasWithTarget(r.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Motor", 72, "ExitMotorAppearance OnAddMaterialController 事件已存在") : EventSystem_1.EventSystem.AddWithTarget(r.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController), EventSystem_1.EventSystem.HasWithTarget(r.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Motor", 72, "ExitMotorAppearance OnRemoveMaterialController 事件已存在") : EventSystem_1.EventSystem.AddWithTarget(r.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController), TsVehicleBlueprintFunctionLibrary.AddBuffToVehicleFromGA(e, r, t, i, 1)) : (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.VehicleActorComponent.Entity, !1, "OnRemoveMaterialController", !0), TsVehicleBlueprintFunctionLibrary.CurrentMotor = void 0)) : TsVehicleBlueprintFunctionLibrary.CurrentMotor = void 0
+        var i = TsVehicleBlueprintFunctionLibrary.CurrentMotor?.deref();
+        i?.IsValid() && i.VehicleActorComponent ? (TsVehicleBlueprintFunctionLibrary.ClearMotorAppearanceTag(i), EventSystem_1.EventSystem.HasWithTarget(i.VehicleActorComponent.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered) && EventSystem_1.EventSystem.RemoveWithTarget(i.VehicleActorComponent.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered), 0 < t && i.CharRenderingComponent ? (EventSystem_1.EventSystem.HasWithTarget(i.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Motor", 72, "ExitMotorAppearance OnAddMaterialController 事件已存在") : EventSystem_1.EventSystem.AddWithTarget(i.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController), EventSystem_1.EventSystem.HasWithTarget(i.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Motor", 72, "ExitMotorAppearance OnRemoveMaterialController 事件已存在") : EventSystem_1.EventSystem.AddWithTarget(i.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController), TsVehicleBlueprintFunctionLibrary.AddBuffToVehicleFromGA(e, i, t, r, 1)) : (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.VehicleActorComponent.Entity, !1, "OnRemoveMaterialController", !0), TsVehicleBlueprintFunctionLibrary.CurrentMotor = void 0)) : TsVehicleBlueprintFunctionLibrary.CurrentMotor = void 0
     }
-    static MotorAppearance(r, t, n, e = !0, i = 2, o = BigInt(0), l = 1e3, a = 60, c = BigInt(0)) {
+    static MotorAppearance(i, t, n, e = !0, r = 2, o = BigInt(0), l = 1e3, a = 60, c = BigInt(0)) {
         if (t instanceof TsBaseVehicle_1.default && t.VehicleActorComponent) {
             TsVehicleBlueprintFunctionLibrary.ClearMotorTimer();
-            var s = i * CommonDefine_1.MILLIONSECOND_PER_SECOND,
+            var s = r * CommonDefine_1.MILLIONSECOND_PER_SECOND,
                 u = a * CommonDefine_1.MILLIONSECOND_PER_SECOND;
-            if (s < TimerSystem_1.MIN_TIME || u < TimerSystem_1.MIN_TIME) Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 72, "MotorAppearance 时间设置 太小了", ["hangTime", i], ["disappearTime", a]);
+            if (s < TimerSystem_1.MIN_TIME || u < TimerSystem_1.MIN_TIME) Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 72, "MotorAppearance 时间设置 太小了", ["hangTime", r], ["disappearTime", a]);
             else {
-                e && (i = t.VehicleActorComponent.Entity.CheckGetComponent(215))?.HasTag(photographTagId) && i?.AddTag(photographTagId), TsVehicleBlueprintFunctionLibrary.CurrentMotor = new WeakRef(t);
-                const y = t.VehicleActorComponent.Entity.CheckGetComponent(265);
-                y?.SetForceSpeed(Vector_1.Vector.ZeroVector), y?.DisableUeMovementTick("MotorAppearance"), t.SetDitherEffect(1, 1), EventSystem_1.EventSystem.HasWithTarget(t.VehicleActorComponent.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Motor", 72, "MotorAppearance 重复添加事件", ["entityId", r], ["motor", t], ["skillId", n]) : EventSystem_1.EventSystem.OnceWithTarget(t.VehicleActorComponent.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered);
-                a = t.VehicleActorComponent.Entity.CheckGetComponent(0)?.GetPlayerId();
-                a && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(a)?.CheckGetComponent(210)) && e.AddTagAddOrRemoveListener(disableMotorcycleTagId, TsVehicleBlueprintFunctionLibrary.OnDisableMotorcycleTagChanged), TsVehicleBlueprintFunctionLibrary.MotorDisapperBuffContext = {
-                    EntityId: r,
+                e && (r = t.VehicleActorComponent.Entity.CheckGetComponent(217))?.HasTag(photographTagId) && r?.AddTag(photographTagId), TsVehicleBlueprintFunctionLibrary.CurrentMotor = new WeakRef(t);
+                const _ = t.VehicleActorComponent.Entity.CheckGetComponent(265);
+                _?.SetForceSpeed(Vector_1.Vector.ZeroVector), _?.DisableUeMovementTick("MotorAppearance"), t.SetDitherEffect(1, 1), EventSystem_1.EventSystem.HasWithTarget(t.VehicleActorComponent.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Motor", 72, "MotorAppearance 重复添加事件", ["entityId", i], ["motor", t], ["skillId", n]) : EventSystem_1.EventSystem.OnceWithTarget(t.VehicleActorComponent.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered);
+                var a = t.VehicleActorComponent.Entity.CheckGetComponent(0)?.GetPlayerId();
+                a && ((r = (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(a))?.CheckGetComponent(212)) && r.AddTagAddOrRemoveListener(disableMotorcycleTagId, TsVehicleBlueprintFunctionLibrary.OnDisableMotorcycleTagChanged), a = e?.GetComponent(1)) && ((r = new LogReportDefine_1.MotorSummonGetOnLogEvent).pos_x = a.ActorLocationProxy.X, r.pos_y = a.ActorLocationProxy.Y, r.pos_z = a.ActorLocationProxy.Z, r.operation_type = 1, LogReportController_1.LogReportController.LogReport(r)), TsVehicleBlueprintFunctionLibrary.MotorDisapperBuffContext = {
+                    EntityId: i,
                     BuffId: c,
                     SkillId: n
                 }, TsVehicleBlueprintFunctionLibrary.MotorHangTimerHandle = TimerSystem_1.TimerSystem.Delay(e => {
-                    t?.IsValid() && (y?.EnableUeMovementTick("MotorAppearance"), 0 < o) && TsVehicleBlueprintFunctionLibrary.AddBuffToVehicleFromGA(r, t, o, n, 1)
+                    t?.IsValid() && (_?.EnableUeMovementTick("MotorAppearance"), 0 < o) && TsVehicleBlueprintFunctionLibrary.AddBuffToVehicleFromGA(i, t, o, n, 1)
                 }, s), TsVehicleBlueprintFunctionLibrary.MotorDisappearTimerHandle = TimerSystem_1.TimerSystem.Delay(e => {
-                    TsVehicleBlueprintFunctionLibrary.ExitMotorAppearance(r, c, n)
+                    TsVehicleBlueprintFunctionLibrary.ExitMotorAppearance(i, c, n)
                 }, u), TsVehicleBlueprintFunctionLibrary.MotorCheckDistanceTimerHandle = TimerSystem_1.TimerSystem.Forever(e => {
-                    var t, i = TsVehicleBlueprintFunctionLibrary.CurrentMotor?.deref();
-                    i?.IsValid() && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.CheckGetComponent(1)?.ActorLocationProxy, i = i.VehicleActorComponent?.Entity.CheckGetComponent(1)?.ActorLocationProxy, t) && i && (t.Subtraction(i, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.SizeSquared() > l * l) && TsVehicleBlueprintFunctionLibrary.ExitMotorAppearance(r, c, n)
+                    var t, r = TsVehicleBlueprintFunctionLibrary.CurrentMotor?.deref();
+                    r?.IsValid() && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.CheckGetComponent(1)?.ActorLocationProxy, r = r.VehicleActorComponent?.Entity.CheckGetComponent(1)?.ActorLocationProxy, t) && r && (t.Subtraction(r, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.SizeSquared() > l * l) && TsVehicleBlueprintFunctionLibrary.ExitMotorAppearance(i, c, n)
                 }, .5 * CommonDefine_1.MILLIONSECOND_PER_SECOND)
             }
         }
     }
-    static SummonAndRideMotorcycle(e, t, i) {
-        const r = EntitySystem_1.EntitySystem.GetComponent(e, 3);
-        if (r) {
+    static SummonAndRideMotorcycle(e, t, r) {
+        const i = EntitySystem_1.EntitySystem.GetComponent(e, 3);
+        if (i) {
             var n = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-            const l = FollowFunctionLibrary_1.FollowFunctionLibrary.GetPlayerFollowVehicle(n, "Motorcycle");
-            if (l?.Valid && l.Entity) {
-                var o = l.Entity.GetComponent(265);
+            const a = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(n, "Motorcycle");
+            if (a?.Valid && a.Entity) {
+                var o = a.Entity.GetComponent(265);
                 if (o) {
                     o = o.GetMotorcycleSummonTrans(e, t);
                     if (o) {
-                        t = Number(i);
-                        if (0 !== t)
-                            if (!l.Entity.GetComponent(40)?.BeginSkill(t, {
+                        r = Number(r);
+                        if (0 !== r)
+                            if (!a.Entity.GetComponent(42)?.BeginSkill(r, {
                                     Reason: "SummonAndRideMotorcycle"
                                 })) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 67, "SummonAndRideMotorcycle Error. Begin Skill Failed"));
-                        i = l.Entity.GetComponent(247);
-                        return i?.SetActorTransform(o.ToUeTransform(), "SummonAndRideMotorcycle", !1, 1), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(l.Entity, !0, "SummonAndRideMotorcycle", !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "SummonAndRideMotorcycle Step1", ["Actor", r.Actor.GetName()], ["tmpTrans", o]), TimerSystem_1.TimerSystem.Next(() => {
-                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "SummonAndRideMotorcycle Step2", ["motorHandle.Valid", l.Valid], ["actorComp.Entity.Active", r.Entity.Active]), l.Valid && r.Entity.Active && l.Entity.GetComponent(250)?.TryEnterAtOnce(r.Entity, 0, "SummonAndRideMotorcycle")
-                        }), i?.Actor
+                        var r = a.Entity.GetComponent(247),
+                            o = (r.SetActorTransform(o.ToUeTransform(), "SummonAndRideMotorcycle", !1, 1), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(a.Entity, !0, "SummonAndRideMotorcycle", !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "SummonAndRideMotorcycle Step1", ["Actor", i.Actor.GetName()], ["tmpTrans", o]), TimerSystem_1.TimerSystem.Next(() => {
+                                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "SummonAndRideMotorcycle Step2", ["motorHandle.Valid", a.Valid], ["actorComp.Entity.Active", i.Entity.Active]), a.Valid && i.Entity.Active && a.Entity.GetComponent(250)?.Enter(i.Entity, 0)
+                            }), Protocol_1.Aki.Protocol.Fxg.create()),
+                            l = (o.F4n = 0, o.lxg = MathUtils_1.MathUtils.NumberToLong(r.CreatureData.GetCreatureDataId()), o.wn1 = Protocol_1.Aki.Protocol.wn1.create(), o.wn1.l8n = Protocol_1.Aki.Protocol.Gks.create(), t.GetLocation()),
+                            l = (o.wn1.l8n.X = l.X, o.wn1.l8n.Y = l.Y, o.wn1.l8n.Z = l.Z, o.wn1._8n = Protocol_1.Aki.Protocol.D2s.create(), t.GetRotation().Rotator()),
+                            t = (o.wn1._8n.Roll = l.Roll, o.wn1._8n.Pitch = l.Pitch, o.wn1._8n.Yaw = l.Yaw, CombatMessage_1.CombatNet.Send(15615, i.Entity, o), new LogReportDefine_1.MotorSummonGetOnLogEvent);
+                        return t.pos_x = i.ActorLocationProxy.X, t.pos_y = i.ActorLocationProxy.Y, t.pos_z = i.ActorLocationProxy.Z, t.operation_type = 3, LogReportController_1.LogReportController.LogReport(t), r?.Actor
                     }
                     Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 67, "SummonAndRideMotorcycle Error. SummonTrans Undefined")
-                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "SummonAndRideMotorcycle Error. Not a Motor.", ["Actor", r.Actor.GetName()], ["follower", l.Entity.GetComponent(1)?.Owner?.GetName()])
-            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "SummonAndRideMotorcycle Error. No Follower.", ["Actor", r.Actor.GetName()], ["PlayerId", n])
+                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "SummonAndRideMotorcycle Error. Not a Motor.", ["Actor", i.Actor.GetName()], ["follower", a.Entity.GetComponent(1)?.Owner?.GetName()])
+            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "SummonAndRideMotorcycle Error. No Follower.", ["Actor", i.Actor.GetName()], ["PlayerId", n])
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "SummonAndRideMotorcycle Error. No ActorComp.", ["ActorEntityId", e])
     }
     static GetPassengerOnVehicle(e, t) {
@@ -195,18 +203,21 @@ class TsVehicleBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetMotorAndroidInitParams(t) {
         if (Info_1.Info.IsAndroidPlatform()) {
-            var i = new UE.MotorShapeConfig;
-            i.BodyShape = t.MotorShapeConfig.BodyShape, i.FrontWheelShape = t.MotorShapeConfig.FrontWheelShape, i.BackWheelShape = t.MotorShapeConfig.BackWheelShape;
-            for (let e = 0; e < t.MotorShapeConfig.BodyOtherShapes.Num(); ++e) i.BodyOtherShapes.Add(t.MotorShapeConfig.BodyOtherShapes.Get(e));
-            i.FrontWheelShape.AccurateCheckCount = 3, i.BackWheelShape.AccurateCheckCount = 3, t.MotorShapeConfig = i, t.MaxSimulationIterations = 1
+            var r = new UE.MotorShapeConfig;
+            r.BodyShape = t.MotorShapeConfig.BodyShape, r.FrontWheelShape = t.MotorShapeConfig.FrontWheelShape, r.BackWheelShape = t.MotorShapeConfig.BackWheelShape;
+            for (let e = 0; e < t.MotorShapeConfig.BodyOtherShapes.Num(); ++e) r.BodyOtherShapes.Add(t.MotorShapeConfig.BodyOtherShapes.Get(e));
+            r.FrontWheelShape.AccurateCheckCount = 3, r.BackWheelShape.AccurateCheckCount = 3, t.MotorShapeConfig = r, t.MaxSimulationIterations = 1
         }
+    }
+    static NeedSimulateMotorIk(e) {
+        return !Info_1.Info.IsAndroidPlatform() && !Info_1.Info.IsIosPlatform() && void 0 !== (e = EntitySystem_1.EntitySystem.GetComponent(e, 0)) && e.GetPlayerId() !== ModelManager_1.ModelManager.CreatureModel.GetPlayerId()
     }
 }(exports.TsVehicleBlueprintFunctionLibrary = TsVehicleBlueprintFunctionLibrary).MotorHangTimerHandle = void 0, TsVehicleBlueprintFunctionLibrary.MotorDisappearTimerHandle = void 0, TsVehicleBlueprintFunctionLibrary.MotorCheckDistanceTimerHandle = void 0, TsVehicleBlueprintFunctionLibrary.CurrentMotor = void 0, TsVehicleBlueprintFunctionLibrary.MotorDisapperBuffContext = void 0, TsVehicleBlueprintFunctionLibrary.OnVehicleBeenEntered = e => {
     TsVehicleBlueprintFunctionLibrary.ClearMotorTimer();
-    e = e.VehicleEntity?.CheckGetComponent(215);
+    e = e.VehicleEntity?.CheckGetComponent(217);
     e?.HasTag(photographTagId) && e?.RemoveTag(photographTagId), TsVehicleBlueprintFunctionLibrary.CurrentMotor = void 0, ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.clear()
-}, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController = (e, t, i) => {
-    ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.add(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 72, "OnAddMaterialController", ["handle", i], ["handles", ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles])
+}, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController = (e, t, r) => {
+    ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.add(r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 72, "OnAddMaterialController", ["handle", r], ["handles", ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles])
 }, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController = e => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 72, "OnRemoveMaterialController", ["handle", e], ["CurrentHandles", ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles]), ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.delete(e) && 0 === ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.size && (e = TsVehicleBlueprintFunctionLibrary.CurrentMotor?.deref(), TsVehicleBlueprintFunctionLibrary.CurrentMotor = void 0, e?.IsValid()) && e.VehicleActorComponent && e.CharRenderingComponent && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.VehicleActorComponent.Entity, !1, "OnRemoveMaterialController", !0), EventSystem_1.EventSystem.HasWithTarget(e.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController) && EventSystem_1.EventSystem.RemoveWithTarget(e.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, TsVehicleBlueprintFunctionLibrary.OnAddMaterialController), EventSystem_1.EventSystem.RemoveWithTarget(e.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, TsVehicleBlueprintFunctionLibrary.OnRemoveMaterialController))
 }, TsVehicleBlueprintFunctionLibrary.OnDisableMotorcycleTagChanged = (e, t) => {

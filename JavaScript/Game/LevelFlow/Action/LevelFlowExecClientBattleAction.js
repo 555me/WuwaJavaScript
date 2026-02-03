@@ -33,6 +33,13 @@ class LevelFlowExecClientBattleAction extends LevelFlowActionBase_1.LevelFlowAct
                     this.FinishExecute(!0)
                 }, () => {
                     this.FinishExecute(!1)
+                });
+                break;
+            case "FollowShooterSkill":
+                LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleFollowShooterSkill(this.pDe.ClientBattleOption, () => {
+                    this.FinishExecute(!0)
+                }, () => {
+                    this.FinishExecute(!1)
                 })
         } else this.FinishExecute(!1)
     }

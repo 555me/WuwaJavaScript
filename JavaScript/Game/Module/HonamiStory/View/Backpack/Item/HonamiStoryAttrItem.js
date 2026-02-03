@@ -7,7 +7,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class HonamiStoryAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.dXm = void 0
+        super(...arguments), this.Tzm = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,7 +26,7 @@ class HonamiStoryAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
             o = t.NewValue.toString();
         t.IsPercent && (U = 0 === t.OldValue ? 0 : 1, e = (t.OldValue / 100).toFixed(U) + "%", U = 0 === t.NewValue ? 0 : 1, o = (t.NewValue / 100).toFixed(U) + "%"), this.GetText(2).SetText(e);
         var U = this.GetText(4);
-        U.SetText(o), this.dXm || (this.dXm = U.Color), s ? (s = t.NewValue < t.OldValue ? U.changeColor : this.dXm, U.SetColor(s)) : U.SetColor(UE.Color.FromHex("#ffffff"))
+        U.SetText(o), this.Tzm || (this.Tzm = U.Color), s ? (s = t.NewValue < t.OldValue ? U.changeColor : this.Tzm, U.SetColor(s)) : U.SetColor(UE.Color.FromHex("#ffffff"))
     }
 }
 exports.HonamiStoryAttrItem = HonamiStoryAttrItem;

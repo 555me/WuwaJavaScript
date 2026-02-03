@@ -12,7 +12,7 @@ const UE = require("ue"),
     SurvivorsRogueWeaponEvolveItem_1 = require("./SurvivorsRogueWeaponEvolveItem");
 class SurvivorsRogueWeaponSettleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.CBd = void 0, this.Data = void 0, this.rHd = new ScrollingNumberTool_1.ScrollingNumberTool, this.X2m = !1, this.pBd = () => {
+        super(...arguments), this.CBd = void 0, this.Data = void 0, this.rHd = new ScrollingNumberTool_1.ScrollingNumberTool, this.hqm = !1, this.pBd = () => {
             return new SurvivorsRogueWeaponEvolveItem_1.SurvivorsRogueWeaponEvolveItem
         }, this.Wpu = (i, t) => {
             "Start" === i && "Got" === t && this.PlayAnim()
@@ -44,7 +44,7 @@ class SurvivorsRogueWeaponSettleItem extends GridProxyAbstract_1.GridProxyAbstra
         (this.Data = i).IsDisable ? this.RAd() : i.IsLock ? this.wAd() : this.LAd()
     }
     PlayAnim() {
-        this.X2m || (this.X2m = !0, !this.Data) || this.Data.IsLock || this.Data.IsDisable || (this.l6d(), this.rHd.StartScrolling())
+        this.hqm || (this.hqm = !0, !this.Data) || this.Data.IsLock || this.Data.IsDisable || (this.l6d(), this.rHd.StartScrolling())
     }
     RAd() {
         this.GetItem(0).SetUIActive(!0), this.GetItem(1).SetUIActive(!1), this.GetItem(3).SetUIActive(!1)

@@ -4,7 +4,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
-    Stats_1 = require("../../../../Core/Common/Stats"),
     QueryTypeDefine_1 = require("../../../../Core/Define/QueryTypeDefine"),
     EntitySystem_1 = require("../../../../Core/Entity/EntitySystem"),
     Quat_1 = require("../../../../Core/Utils/Math/Quat"),
@@ -18,10 +17,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     GravityUtils_1 = require("../../../Utils/GravityUtils"),
     TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase"),
-    START_MOVE_HEIGHT_LIMIT = 10,
-    initStat = Stats_1.Stat.CreateNoFlameGraph("TsTaskFollowPlayerSoftMode.InitTsVariables"),
-    updateRotateStat = Stats_1.Stat.CreateNoFlameGraph("TsTaskFollowPlayerSoftMode.UpdateRotate"),
-    lerpMoveStat = Stats_1.Stat.CreateNoFlameGraph("TsTaskFollowPlayerSoftMode.LerpMove");
+    START_MOVE_HEIGHT_LIMIT = 10;
 class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
     constructor() {
         super(...arguments), this.MoveInfo = void 0, this.RotateInfo = void 0, this.TsFollowTargetType = 0, this.TsMoveEntityIdBlackboardKey = "", this.TsKeepDistanceMin = !0, this.TsDistanceMin = 0, this.TsMinSquared = 0, this.TsDistanceMaxSpeed = 0, this.TsDistanceSweepMove = 0, this.TsSweepMoveSquared = 0, this.TsDistanceForceMove = 0, this.TsMaxMoveSpeed = 0, this.TsOffset = Vector_1.Vector.Create(), this.TsRotateSpeed = 0, this.TsRotateType = 0, this.TsRotateEntityIdBlackboardKey = "", this.TsCameraDistance = 0, this.TsNotSyncAxisList = new Array, this.IsInitTsVariables = !1, this.MoveComp = void 0, this.TraceElement = void 0, this.TempCameraForward = Vector_1.Vector.Create(), this.TempTarget = Vector_1.Vector.Create(), this.TempDirect = Vector_1.Vector.Create(), this.TempVector = Vector_1.Vector.Create(), this.TempDirection = Vector_1.Vector.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.TempQuat = Quat_1.Quat.Create(), this.TempInvertRotator1 = Rotator_1.Rotator.Create(), this.TempInvertRotator2 = Rotator_1.Rotator.Create()
@@ -30,19 +26,17 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
         super.Constructor(), this.TsFollowTargetType = 0, this.TsMoveEntityIdBlackboardKey = "", this.TsKeepDistanceMin = !0, this.TsDistanceMin = 0, this.TsMinSquared = 0, this.TsDistanceMaxSpeed = 0, this.TsDistanceSweepMove = 0, this.TsSweepMoveSquared = 0, this.TsDistanceForceMove = 0, this.TsMaxMoveSpeed = 0, this.TsOffset = Vector_1.Vector.Create(), this.TsRotateSpeed = 0, this.TsRotateType = 0, this.TsRotateEntityIdBlackboardKey = "", this.TsCameraDistance = 0, this.TsNotSyncAxisList = new Array, this.IsInitTsVariables = !1, this.MoveComp = void 0, this.TraceElement = void 0, this.TempCameraForward = Vector_1.Vector.Create(), this.TempTarget = Vector_1.Vector.Create(), this.TempDirect = Vector_1.Vector.Create(), this.TempVector = Vector_1.Vector.Create(), this.TempDirection = Vector_1.Vector.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.TempQuat = Quat_1.Quat.Create(), this.TempInvertRotator1 = Rotator_1.Rotator.Create(), this.TempInvertRotator2 = Rotator_1.Rotator.Create()
     }
     InitTsVariables() {
-        if (!this.IsInitTsVariables || GlobalData_1.GlobalData.IsPlayInEditor) {
-            if (initStat.Start(), this.IsInitTsVariables = !0, this.TsOffset = Vector_1.Vector.Create(), this.TempCameraForward = Vector_1.Vector.Create(), this.TempTarget = Vector_1.Vector.Create(), this.TempDirect = Vector_1.Vector.Create(), this.TempVector = Vector_1.Vector.Create(), this.TempDirection = Vector_1.Vector.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.TempQuat = Quat_1.Quat.Create(), this.TempInvertRotator1 = Rotator_1.Rotator.Create(), this.TempInvertRotator2 = Rotator_1.Rotator.Create(), this.MoveInfo ? (this.TsFollowTargetType = this.MoveInfo.FollowTargetType, this.TsMoveEntityIdBlackboardKey = this.MoveInfo.EntityIdBlackboardKey, this.TsKeepDistanceMin = this.MoveInfo.KeepDistanceMin, this.TsDistanceMin = this.MoveInfo.DistanceMin, this.TsDistanceMaxSpeed = this.MoveInfo.DistanceMaxSpeed, this.TsDistanceSweepMove = this.MoveInfo.DistanceMax, this.TsDistanceForceMove = this.MoveInfo.DistanceForceMove, this.TsMaxMoveSpeed = this.MoveInfo.MaxMoveSpeed, this.TsOffset.FromUeVector(this.MoveInfo.Offset), this.TsDistanceMaxSpeed <= this.TsDistanceMin && (this.TsDistanceMaxSpeed = this.TsDistanceSweepMove)) : (this.TsFollowTargetType = 0, this.TsMoveEntityIdBlackboardKey = "", this.TsKeepDistanceMin = !0, this.TsDistanceMin = 100, this.TsDistanceMaxSpeed = 200, this.TsDistanceSweepMove = 200, this.TsDistanceForceMove = 300, this.TsMaxMoveSpeed = 200, this.TsOffset.Set(0, 0, 0)), this.TsMinSquared = this.TsDistanceMin * this.TsDistanceMin, this.TsSweepMoveSquared = this.TsDistanceSweepMove * this.TsDistanceSweepMove, this.RotateInfo) {
+        if (!this.IsInitTsVariables || GlobalData_1.GlobalData.IsPlayInEditor)
+            if (this.IsInitTsVariables = !0, this.TsOffset = Vector_1.Vector.Create(), this.TempCameraForward = Vector_1.Vector.Create(), this.TempTarget = Vector_1.Vector.Create(), this.TempDirect = Vector_1.Vector.Create(), this.TempVector = Vector_1.Vector.Create(), this.TempDirection = Vector_1.Vector.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.TempQuat = Quat_1.Quat.Create(), this.TempInvertRotator1 = Rotator_1.Rotator.Create(), this.TempInvertRotator2 = Rotator_1.Rotator.Create(), this.MoveInfo ? (this.TsFollowTargetType = this.MoveInfo.FollowTargetType, this.TsMoveEntityIdBlackboardKey = this.MoveInfo.EntityIdBlackboardKey, this.TsKeepDistanceMin = this.MoveInfo.KeepDistanceMin, this.TsDistanceMin = this.MoveInfo.DistanceMin, this.TsDistanceMaxSpeed = this.MoveInfo.DistanceMaxSpeed, this.TsDistanceSweepMove = this.MoveInfo.DistanceMax, this.TsDistanceForceMove = this.MoveInfo.DistanceForceMove, this.TsMaxMoveSpeed = this.MoveInfo.MaxMoveSpeed, this.TsOffset.FromUeVector(this.MoveInfo.Offset), this.TsDistanceMaxSpeed <= this.TsDistanceMin && (this.TsDistanceMaxSpeed = this.TsDistanceSweepMove)) : (this.TsFollowTargetType = 0, this.TsMoveEntityIdBlackboardKey = "", this.TsKeepDistanceMin = !0, this.TsDistanceMin = 100, this.TsDistanceMaxSpeed = 200, this.TsDistanceSweepMove = 200, this.TsDistanceForceMove = 300, this.TsMaxMoveSpeed = 200, this.TsOffset.Set(0, 0, 0)), this.TsMinSquared = this.TsDistanceMin * this.TsDistanceMin, this.TsSweepMoveSquared = this.TsDistanceSweepMove * this.TsDistanceSweepMove, this.RotateInfo) {
                 this.TsRotateSpeed = this.RotateInfo.RotateSpeed, this.TsRotateType = this.RotateInfo.RotateType, this.TsCameraDistance = this.RotateInfo.CameraDistance, this.TsRotateEntityIdBlackboardKey = this.RotateInfo.EntityIdBlackboardKey;
                 var i = this.RotateInfo.NotSyncAxisList;
                 this.TsNotSyncAxisList = new Array;
                 for (let t = 0; t < i.Num(); t++) this.TsNotSyncAxisList.push(i.Get(t))
-            } else this.TsRotateSpeed = 2e3, this.TsRotateType = 0, this.TsCameraDistance = 1500, this.TsRotateEntityIdBlackboardKey = "";
-            initStat.Stop()
-        }
+            } else this.TsRotateSpeed = 2e3, this.TsRotateType = 0, this.TsCameraDistance = 1500, this.TsRotateEntityIdBlackboardKey = ""
     }
     ReceiveExecuteAI(t, i) {
         var s, h = t.AiController;
-        h ? (s = h.CharActorComp)?.Valid ? (this.InitTsVariables(), this.MoveComp = h.CharActorComp?.Entity?.GetComponent(46), h.CharActorComp?.Actor.KuroSetMovementMode({
+        h ? (s = h.CharActorComp)?.Valid ? (this.InitTsVariables(), this.MoveComp = h.CharActorComp?.Entity?.GetComponent(48), h.CharActorComp?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[TsTaskFollowPlayerSoftMode.ReceiveExecuteAI]"
         }), this.TraceElement || (this.TraceElement = UE.NewObject(UE.TraceCapsuleElement.StaticClass()), this.TraceElement.bIsSingle = !0, this.TraceElement.bIgnoreSelf = !0, this.TraceElement.WorldContextObject = s.Owner, this.TraceElement.HalfHeight = s.DefaultHalfHeight, this.TraceElement.Radius = s.DefaultRadius, this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet))) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 48, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1))
@@ -52,6 +46,10 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
         if (h) {
             var e, o, r = h.CharActorComp;
             if (r?.Valid) {
+                this.MoveComp && 5 !== this.MoveComp.CharacterMovement.MovementMode && r.Actor.KuroSetMovementMode({
+                    Mode: 5,
+                    Context: "[TsTaskFollowPlayerSoftMode.ReceiveTickAI]"
+                });
                 let t = void 0;
                 switch (this.TsFollowTargetType) {
                     case 0:
@@ -76,13 +74,11 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
         return !!this.TraceElement && (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.TraceElement, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.TraceElement, i), (TraceElementCommon_1.TraceElementCommon.CapsuleTrace(this.TraceElement, "FollowPlayerHardMode") && this.TraceElement.HitResult?.bBlockingHit) ?? !1)
     }
     LerpMove(t, i) {
-        lerpMoveStat.Start();
         var s, h = this.TsDistanceMaxSpeed - this.TsDistanceMin;
-        h < 0 || (h = (s = t.Size()) / h, (h = MathUtils_1.MathUtils.Lerp(0, this.TsMaxMoveSpeed, h) * i) < s && (t.Normalize(), t.MultiplyEqual(h)), this.MoveComp?.MoveCharacter(t, 0, "FollowPlayerSoftMode")), lerpMoveStat.Stop()
+        h < 0 || (h = (s = t.Size()) / h, (h = MathUtils_1.MathUtils.Lerp(0, this.TsMaxMoveSpeed, h) * i) < s && (t.Normalize(), t.MultiplyEqual(h)), this.MoveComp?.MoveCharacter(t, 1, "FollowPlayerSoftMode"))
     }
     UpdateRotate(s, h) {
         if (this.MoveComp) {
-            updateRotateStat.Start();
             var e, o = s.Entity;
             let t = void 0;
             switch (this.TsRotateType) {
@@ -91,7 +87,7 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
                     "" !== this.TsRotateEntityIdBlackboardKey && (e = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(o.Id, this.TsRotateEntityIdBlackboardKey)) && (t = EntitySystem_1.EntitySystem.Get(e));
                     break;
                 case 3:
-                    t = o.GetComponent(41)?.SkillTarget?.Entity
+                    t = o.GetComponent(43)?.SkillTarget?.Entity
             }
             let i = void 0;
             if ((i = t?.Valid ? t.GetComponent(1) : i) && 2 === this.TsRotateType ? this.TempRotator.DeepCopy(i.ActorRotationProxy) : (i ? this.TempTarget.DeepCopy(i.ActorLocationProxy) : (this.TempTarget.FromUeVector(Global_1.Global.CharacterCameraManager.D_GetCameraLocation()), this.TempCameraForward.FromUeVector(Global_1.Global.CharacterCameraManager.GetActorForwardVector()), this.TempTarget.AdditionEqual(this.TempCameraForward.MultiplyEqual(this.TsCameraDistance))), this.TempDirect.DeepCopy(this.TempTarget), this.TempDirect.Subtraction(s.ActorLocationProxy, this.TempDirect), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempDirect, this.MoveComp.GravityUp, this.TempRotator)), !(this.TsNotSyncAxisList.length <= 0)) {
@@ -100,7 +96,7 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
                 for (const a of this.TsNotSyncAxisList) 0 === a ? this.TempInvertRotator1.Roll = this.TempInvertRotator2.Roll : 1 === a ? this.TempInvertRotator1.Pitch = this.TempInvertRotator2.Pitch : 2 === a && (this.TempInvertRotator1.Yaw = this.TempInvertRotator2.Yaw);
                 r ? this.TempRotator.DeepCopy(this.TempInvertRotator1) : (this.TempQuat.Inverse(this.TempQuat), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.TempInvertRotator1, this.TempQuat, this.TempRotator))
             }
-            this.MoveComp.SmoothCharacterRotation(this.TempRotator, this.TsRotateSpeed, h, !1, "FollowPlayerSoftMode"), updateRotateStat.Stop()
+            this.MoveComp.SmoothCharacterRotation(this.TempRotator, this.TsRotateSpeed, h, !1, "FollowPlayerSoftMode")
         }
     }
 }

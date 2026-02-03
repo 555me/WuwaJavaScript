@@ -6,9 +6,6 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotPhoneMsgChatPartnerGiftIcon extends RedDotBase_1.RedDotBase {
-    OnGetParentName() {
-        return "FunctionPhoneMsg"
-    }
     IsMultiple() {
         return !0
     }
@@ -16,7 +13,7 @@ class RedDotPhoneMsgChatPartnerGiftIcon extends RedDotBase_1.RedDotBase {
         return !1
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnPhoneMsgSetReceived, EventDefine_1.EEventName.OnPhoneMsgAdd]
+        return [EventDefine_1.EEventName.OnPhoneMsgSetReceived, EventDefine_1.EEventName.OnPhoneMsgPanelOpen]
     }
     OnCheck(e) {
         return ModelManager_1.ModelManager.PhoneMsgModel.IsSomeOneHasUnReceivedMsg(e)

@@ -17,7 +17,7 @@ const UE = require("ue"),
     BattleUiNiagaraItem_1 = require("./BattleUiNiagaraItem");
 class BehaviorButton extends BattleChildView_1.BattleChildView {
     constructor() {
-        super(...arguments), this.tit = void 0, this.Mit = "", this.frt = void 0, this.prt = void 0, this.KeyActionName = void 0, this.BehaviorType = 101, this.Qtt = void 0, this.vrt = void 0, this.Mrt = void 0, this.qit = 1, this.Git = 1, this.Fnm = void 0, this.fWm = void 0, this.Ert = () => {
+        super(...arguments), this.tit = void 0, this.Mit = "", this.frt = void 0, this.prt = void 0, this.KeyActionName = void 0, this.BehaviorType = 101, this.Qtt = void 0, this.vrt = void 0, this.Mrt = void 0, this.qit = 1, this.Git = 1, this.Fnm = void 0, this.lKm = void 0, this.Ert = () => {
             var t;
             0 !== this.qit && ((t = this.tit?.InputAction) && this.Srt(t, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton, !0, this.BehaviorType))
         }, this.yrt = () => {
@@ -36,14 +36,14 @@ class BehaviorButton extends BattleChildView_1.BattleChildView {
     Initialize(t) {
         super.Initialize(), this.Ore(), this.BehaviorType = t.InputActionType;
         t = this.GetSprite(1);
-        this.prt = t.GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass()), this.vrt = new BattleUiNiagaraItem_1.BattleUiNiagaraItem(this.GetUiNiagara(2)), this.fWm = new BattleSkillItemDynamicEffect_1.BattleSkillItemDynamicEffect(this.GetUiNiagara(3))
+        this.prt = t.GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass()), this.vrt = new BattleUiNiagaraItem_1.BattleUiNiagaraItem(this.GetUiNiagara(2)), this.lKm = new BattleSkillItemDynamicEffect_1.BattleSkillItemDynamicEffect(this.GetUiNiagara(3))
     }
     async InitializeAsync() {
         var t;
         Info_1.Info.IsInTouch() || (t = this.GetItem(4), this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem(!0), await this.Qtt.CreateByActorAsync(t.GetOwner()))
     }
     OnBeforeDestroy() {
-        this.tit = void 0, this.Qtt = void 0, this.vrt.Stop(), this.vrt = void 0, this.frt && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.frt), this.frt = void 0), this.fWm?.Reset(), this.fWm = void 0, this.kre(), this.Mrt = void 0, this.Fnm = void 0
+        this.tit = void 0, this.Qtt = void 0, this.vrt.Stop(), this.vrt = void 0, this.frt && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.frt), this.frt = void 0), this.lKm?.Reset(), this.lKm = void 0, this.kre(), this.Mrt = void 0, this.Fnm = void 0
     }
     Ore() {
         var t = this.GetButton(0);
@@ -99,7 +99,7 @@ class BehaviorButton extends BattleChildView_1.BattleChildView {
     }
     RefreshDynamicEffect() {
         var t = this.GetDynamicEffectConfig();
-        this.fWm?.RefreshDynamicEffect(t)
+        this.lKm?.RefreshDynamicEffect(t)
     }
     GetDynamicEffectConfig() {
         if (this.tit) return this.tit.GetDynamicEffectConfig()

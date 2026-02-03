@@ -11,14 +11,14 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     MotorParkourLevelData_1 = require("./MotorParkourLevelData");
 class MotorParkourActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.TMf = new Map, this.dQa = []
+        super(...arguments), this.NTf = new Map, this.dQa = []
     }
     OnInit(t) {
-        this.bMf()
+        this.VTf()
     }
     PhraseEx(t) {
-        t = t.aSf;
-        t && this.UpdateMotorParkourLevelList(t.hSf)
+        t = t.STf;
+        t && this.UpdateMotorParkourLevelList(t.MTf)
     }
     GetExDataRedPointShowState() {
         for (const t of this.dQa)
@@ -30,20 +30,20 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData {
             if (!t.IsFinished) return !1;
         return !0
     }
-    bMf() {
+    VTf() {
         for (const e of ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelByActivityId(this.Id)) {
             var t = new MotorParkourLevelData_1.MotorParkourLevelData(e);
-            this.TMf.set(e.Id, t), this.dQa.push(t)
+            this.NTf.set(e.Id, t), this.dQa.push(t)
         }
         this.dQa.sort((t, e) => t.Id - e.Id);
         for (let t = 1; t < this.dQa.length; t++) this.dQa[t].PreMotorParkourLevelData = this.dQa[t - 1]
     }
     UpdateMotorParkourLevelList(t) {
         for (const r of t) {
-            var e = r.lSf,
-                e = this.TMf.get(e);
+            var e = r.ETf,
+                e = this.NTf.get(e);
             if (!e) return;
-            e.UpdateTaskStatus(r._Sf), e.UnlockTime = MathUtils_1.MathUtils.LongToNumber(r.yzs), e.BestRecordTime = r.uSf
+            e.UpdateTaskStatus(r.ITf), e.UnlockTime = MathUtils_1.MathUtils.LongToNumber(r.yzs), e.BestRecordTime = r.TTf
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
@@ -78,7 +78,7 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData {
         return this.dQa
     }
     GetLevelDataById(t) {
-        var e = this.TMf.get(t);
+        var e = this.NTf.get(t);
         if (e) return e;
         Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "获取摩托跑酷关卡数据失败，关卡不存在", ["levelId", t])
     }

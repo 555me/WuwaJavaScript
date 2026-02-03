@@ -14,25 +14,27 @@ const UE = require("ue"),
 class TsControlBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     Constructor() {}
     static GetMoveVectorCache(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 65).GetMoveVectorCache();
-        return tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        if (t) return t = t.GetMoveVectorCache(), tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
     }
     static GetMoveDirectionCache(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 65).GetMoveDirectionCache();
-        return tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        if (t) return t = t.GetMoveDirectionCache(), tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
     }
     static GetWorldMoveDirectionCache(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 65).GetWorldMoveDirectionCache();
-        return tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        if (t) return t = t.GetWorldMoveDirectionCache(), tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
     }
     static GetMoveVector(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 65).GetMoveVector(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y, tmpVector2D
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        if (t) return t.GetMoveVector(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y, tmpVector2D
     }
     static GetMoveDirection(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 65).GetMoveDirection(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y, tmpVector2D
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        if (t) return t.GetMoveDirection(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y, tmpVector2D
     }
-    static PlayKuroForceFeedback(t, e, o, r, c) {
-        Info_1.Info.IsInGamepad() && Global_1.Global.CharacterController && ControllerHolder_1.ControllerHolder.GamepadController.PlayKuroForceFeedback(t, e, o, r, c)
+    static PlayKuroForceFeedback(t, e, r, o, c) {
+        Info_1.Info.IsInGamepad() && Global_1.Global.CharacterController && ControllerHolder_1.ControllerHolder.GamepadController.PlayKuroForceFeedback(t, e, r, o, c)
     }
     static StopKuroForceFeedback(t, e) {
         Global_1.Global.CharacterController && Global_1.Global.CharacterController.StopKuroForceFeedback(t, e)
@@ -42,12 +44,13 @@ class TsControlBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         !t || t.IsEnd || UE.KuroStaticLibrary.IsWorldTearingDown(Info_1.Info.World) || Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "Bp Input Destroy at Wrong Time.", ["Actor", t.GetComponent(3)?.Actor?.GetName()])
     }
     static SetUseControllerRotationYaw(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 3).UseControllerRotation = e
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 3);
+        t && (t.UseControllerRotation = e)
     }
     static SetBpInputComponent(t, e) {
-        var o = EntitySystem_1.EntitySystem.GetComponent(t, 65),
+        var r = EntitySystem_1.EntitySystem.GetComponent(t, 67),
             t = EntitySystem_1.EntitySystem.GetComponent(t, 3);
-        o.SetBpInputComp(e), e.OwnerActor = t.Actor
+        r && (r.SetBpInputComp(e), t?.Actor) && (e.OwnerActor = t.Actor)
     }
 }
 exports.default = TsControlBlueprintFunctionLibrary;

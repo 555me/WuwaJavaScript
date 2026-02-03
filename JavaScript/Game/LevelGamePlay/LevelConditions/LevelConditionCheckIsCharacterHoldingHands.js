@@ -7,7 +7,7 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckIsCharacterHoldingHands extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, a) {
         var r;
-        return !!e && !!(r = this.m7u(e.Target)) && !!(r = r.Entity?.GetComponent(321)) && e.IsHoldingHands === (0 !== r.GetRoleState())
+        return !!e && !!(r = this.m7u(e.Target)) && !!(r = r.Entity?.GetComponent(323)) && e.IsHoldingHands === (0 !== r.GetRoleState())
     }
     m7u(e) {
         switch (e.Type) {

@@ -35,7 +35,7 @@ class BulletActionSummonBullet extends BulletActionBase_1.BulletActionBase {
                         ParentId: this.BulletInfo.Entity.Id,
                         DtType: this.BulletInfo.BulletInitParams.DtType,
                         CreateOnAuthority: e.CreateOnAuthority,
-                        BattleFlags: this.BulletInfo.BulletInitParams.BattleFlags,
+                        BattleContext: this.BulletInfo.BulletInitParams.BattleContext,
                         ParentIds: void 0
                     }, this.BulletInfo.ContextId);
                     if (u) BulletUtil_1.BulletUtil.ProcessHandOverEffectToSon(this.BulletInfo, u);
@@ -58,7 +58,7 @@ class BulletActionSummonBullet extends BulletActionBase_1.BulletActionBase {
                     ParentId: this.BulletInfo.Entity.Id,
                     DtType: this.BulletInfo.BulletInitParams.DtType,
                     CreateOnAuthority: e.CreateOnAuthority,
-                    BattleFlags: this.BulletInfo.BulletInitParams.BattleFlags,
+                    BattleContext: this.BulletInfo.BulletInitParams.BattleContext,
                     ParentIds: void 0
                 }, this.BulletInfo.ContextId);
                 if (s) BulletUtil_1.BulletUtil.ProcessHandOverEffectToSon(this.BulletInfo, s);

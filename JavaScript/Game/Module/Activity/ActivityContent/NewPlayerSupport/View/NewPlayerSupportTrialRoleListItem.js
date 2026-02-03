@@ -9,9 +9,9 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 class NewPlayerSupportTrialRoleListItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.UIi = void 0, this.uJf = void 0, this.RDf = void 0, this.$Ve = void 0, this.Wvt = () => {
-            this.UIi && this.UIi(this, this.RDf.TrialRoleGroupId)
-        }, this.Lke = () => !this.uJf || this.uJf(), this.RDf = e
+        super(), this.UIi = void 0, this.nCg = void 0, this.sOf = void 0, this.$Ve = void 0, this.Wvt = () => {
+            this.UIi && this.UIi(this, this.sOf.TrialRoleGroupId)
+        }, this.Lke = () => !this.nCg || this.nCg(), this.sOf = e
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,15 +27,15 @@ class NewPlayerSupportTrialRoleListItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$Ve = this.GetExtendToggle(0), this.$Ve.CanExecuteChange.Bind(this.Lke), this.Og(), RedDotController_1.RedDotController.BindRedDot("RedDotTrialRoleGroup", this.GetItem(6), void 0, this.RDf.TrialRoleGroupId)
+        this.$Ve = this.GetExtendToggle(0), this.$Ve.CanExecuteChange.Bind(this.Lke), this.Og(), RedDotController_1.RedDotController.BindRedDot("RedDotTrialRoleGroup", this.GetItem(6), void 0, this.sOf.TrialRoleGroupId)
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("RedDotTrialRoleGroup", this.GetItem(6), this.RDf.TrialRoleGroupId)
+        RedDotController_1.RedDotController.UnBindGivenUi("RedDotTrialRoleGroup", this.GetItem(6), this.sOf.TrialRoleGroupId)
     }
     Og() {
-        var e = this.RDf.IsLocked(),
+        var e = this.sOf.IsLocked(),
             t = (this.GetItem(1)?.SetUIActive(!e), this.GetItem(4)?.SetUIActive(!e), this.GetItem(2)?.SetUIActive(e), this.GetItem(5)?.SetUIActive(e), this.GetTexture(3)),
-            e = (t.SetChangeColor(e, t.changeColor), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RDf.RealRoleId)),
+            e = (t.SetChangeColor(e, t.changeColor), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.sOf.RealRoleId)),
             e = e.FormationRoleCard;
         this.SetTextureByPath(e, t)
     }
@@ -43,13 +43,13 @@ class NewPlayerSupportTrialRoleListItem extends UiPanelBase_1.UiPanelBase {
         this.UIi = e
     }
     SetSelected(e) {
-        this.$Ve?.SetToggleState(e ? 1 : 0), e && ModelManager_1.ModelManager.TrialRoleModel.SaveTrialRoleUnlockRedDotById(this.RDf.TrialRoleGroupId, !1)
+        this.$Ve?.SetToggleState(e ? 1 : 0), e && ModelManager_1.ModelManager.TrialRoleModel.SaveTrialRoleUnlockRedDotById(this.sOf.TrialRoleGroupId, !1)
     }
     SelectItem() {
         this.Wvt()
     }
     SetCanSelectCallback(e) {
-        this.uJf = e
+        this.nCg = e
     }
 }
 exports.NewPlayerSupportTrialRoleListItem = NewPlayerSupportTrialRoleListItem;

@@ -20,7 +20,7 @@ const UE = require("ue"),
     GAMEPAD_ENHANCE_RATE = 1.43;
 class CommonQteFullScreenPullItem extends CommonQteItemBase_1.CommonQteItemBase {
     constructor() {
-        super(...arguments), this.Qtt = void 0, this.SPe = void 0, this.fS1 = void 0, this.DZu = 0, this.PSm = 0, this.ASm = 0, this.aXa = 0, this.DSm = 0, this.NQa = !1, this.OZu = void 0, this.glm = Vector_1.Vector.Create(), this.Wad = !1, this.Qad = !1, this.bzt = !1, this.oqm = !1, this.lqt = (t, i) => {
+        super(...arguments), this.Qtt = void 0, this.SPe = void 0, this.fS1 = void 0, this.DZu = 0, this.PSm = 0, this.ASm = 0, this.aXa = 0, this.DSm = 0, this.NQa = !1, this.OZu = void 0, this.glm = Vector_1.Vector.Create(), this.Wad = !1, this.Qad = !1, this.bzt = !1, this.yOm = !1, this.lqt = (t, i) => {
             Info_1.Info.IsInGamepad() || (this.glm.Reset(), this.Qad = !1, this.Wad = !1), this.ASm = 0
         }, this.$xt = t => {
             "Start" === t ? this.IsQteEnd || (this.IsQteStart = !0, this.IsQteInteractive = !0, this.SPe?.PlayLevelSequenceByName("Loop"), this.IsMobile) || this.Qtt?.Show() : "Close" === t && this.Destroy()
@@ -63,7 +63,7 @@ class CommonQteFullScreenPullItem extends CommonQteItemBase_1.CommonQteItemBase 
         var i;
         t instanceof CommonQteDragContext_1.CommonQteDragContext && ((i = (this.fS1 = t).GetAction()) && (this.Qtt?.RefreshByActionOrAxis({
             ActionOrAxisName: i
-        }), this.Qtt?.Show()), this.IsQteInteractive = !1, (i = t.GetUiConfig()) && (this.IsQteInteractive = 0 === i.InteractiveTiming, this.DZu = i.SlideLength, 3 === i.ViewType ? this.DSm = -1 : 2 === i.ViewType && (this.DSm = 1), this.aXa = i.LerpSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.oqm = i.CheckByRealTimeInput), this.SetQteActive(t))
+        }), this.Qtt?.Show()), this.IsQteInteractive = !1, (i = t.GetUiConfig()) && (this.IsQteInteractive = 0 === i.InteractiveTiming, this.DZu = i.SlideLength, 3 === i.ViewType ? this.DSm = -1 : 2 === i.ViewType && (this.DSm = 1), this.aXa = i.LerpSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.yOm = i.CheckByRealTimeInput), this.SetQteActive(t))
     }
     RefreshOnBattleUiVisibleChanged() {
         var t;
@@ -105,7 +105,7 @@ class CommonQteFullScreenPullItem extends CommonQteItemBase_1.CommonQteItemBase 
                     this.fS1.UpdateTime(i);
                     var s, e = this.glm.HeadingAngle();
                     let t = 0;
-                    Info_1.Info.IsInGamepad() ? this.aXa < 0 ? (t = this.glm.Y * GAMEPAD_ENHANCE_RATE * this.DSm * this.DZu, this.PSm = t) : ((s = this.glm.Y * this.DSm) <= MathUtils_1.MathUtils.SmallNumber ? this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, 0, i, this.aXa) : this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, this.DZu, i, this.aXa * s), t = this.PSm) : (t = this.glm.Y * this.DSm + this.ASm, 0 < this.aXa ? this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, t, i, this.aXa) : this.PSm = t), this.PSm = MathUtils_1.MathUtils.Clamp(this.PSm, 0, this.DZu), this.fS1.SetDraggingInfo(this.PSm, e), this.oqm && this.fS1.CheckDragComplete(t, e) && (this.fS1.IsPreSuccess = !0), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.Bfc()
+                    Info_1.Info.IsInGamepad() ? this.aXa < 0 ? (t = this.glm.Y * GAMEPAD_ENHANCE_RATE * this.DSm * this.DZu, this.PSm = t) : ((s = this.glm.Y * this.DSm) <= MathUtils_1.MathUtils.SmallNumber ? this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, 0, i, this.aXa) : this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, this.DZu, i, this.aXa * s), t = this.PSm) : (t = this.glm.Y * this.DSm + this.ASm, 0 < this.aXa ? this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, t, i, this.aXa) : this.PSm = t), this.PSm = MathUtils_1.MathUtils.Clamp(this.PSm, 0, this.DZu), this.fS1.SetDraggingInfo(this.PSm, e), this.yOm && this.fS1.CheckDragComplete(t, e) && (this.fS1.IsPreSuccess = !0), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.Bfc()
                 }
         } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Item已销毁, 强制停止Qte"), this.HandleQteEnd()
     }

@@ -12,6 +12,7 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
+    VisionIntensifyView_1 = require("./VisionIntensifyView"),
     NORMALCOLOR = "EBE5D7FF",
     GREENCOLOR = "63FF9CFF",
     WHITECOLOR = "FFFFFFFF",
@@ -19,9 +20,10 @@ const UE = require("ue"),
 class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.THi = "", this.$8i = void 0, this.bPe = void 0, this.DHi = void 0, this.oMt = void 0, this.C0t = void 0, this.nqe = () => {
-            UiManager_1.UiManager.IsViewShow("VisionIntensifyView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump) : this.oMt && UiManager_1.UiManager.OpenView("VisionIntensifyView", this.oMt.GetIncrId(), () => {
+            var e;
+            UiManager_1.UiManager.IsViewShow("VisionIntensifyView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump) : this.oMt && ((e = new VisionIntensifyView_1.VisionIntensifyViewPassData).UniqueId = this.oMt.GetIncrId(), UiManager_1.UiManager.OpenView("VisionIntensifyView", e, () => {
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump)
-            })
+            }))
         }
     }
     Refresh(e, i, t) {

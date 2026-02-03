@@ -26,7 +26,8 @@ const puerts_1 = require("puerts"),
     LoginDefine_1 = require("../../Login/Data/LoginDefine"),
     LoginController_1 = require("../../Login/LoginController"),
     ReconnectDefine_1 = require("../../ReConnect/ReconnectDefine"),
-    ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
+    ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController"),
+    GameSettingsManager_1 = require("../../../GameSettings/GameSettingsManager");
 class LoginDebugView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.IRe = void 0, this._3t = -1, this.u3t = void 0, this.c3t = void 0, this.m3t = void 0, this.d3t = () => {
@@ -42,8 +43,8 @@ class LoginDebugView extends UiViewBase_1.UiViewBase {
             ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.Init) ? (this.g3t(), Platform_1.Platform.IsWindowsPlatform() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DepthOfFieldQuality 1"), e = this.M3t(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "生成账号", ["ip", e]), this.GetInputText(2).SetText(e), ModelManager_1.ModelManager.LoginModel.SetAccount(e), ModelManager_1.ModelManager.LoginModel.SetPlayerName("一键登录账号"), this.p3t()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "正在登录中, 请勿重复操作！")
         }, this.E3t = e => {
             this.GetSprite(8).SetUIActive(1 === e)
-        }, this.zWm = e => {
-            this.GetSprite(10).SetUIActive(1 === e), Platform_1.Platform.IsFakeCloudGame = 1 === e
+        }, this.$Km = e => {
+            this.GetSprite(10).SetUIActive(1 === e), Platform_1.Platform.IsFakeCloudGame = 1 === e, GameSettingsManager_1.GameSettingsManager.Clear()
         }, this.S3t = e => {
             this.GetSprite(12).SetUIActive(1 === e)
         }, this.zIa = e => {
@@ -110,7 +111,7 @@ class LoginDebugView extends UiViewBase_1.UiViewBase {
             [5, this.v3t],
             [6, this.f3t],
             [7, this.E3t],
-            [9, this.zWm],
+            [9, this.$Km],
             [11, this.S3t],
             [18, this.zIa]
         ]
@@ -119,7 +120,7 @@ class LoginDebugView extends UiViewBase_1.UiViewBase {
         this.m3t = (0, puerts_1.toManualReleaseDelegate)(this.D3t), ModelManager_1.ModelManager.LoginModel.InitConfig(), ModelManager_1.ModelManager.LoginModel.FixLoginFailInfo(), ModelManager_1.ModelManager.LoginModel.InitRecentlyAccountList(), this.GetExtendToggle(18)?.SetToggleState(0), this.GetItem(19)?.SetUIActive(!1), this.u3t = UE.NewArray(UE.UIDropdownOptionData), this.c3t = UE.NewArray(UE.UIDropdownOptionData), this.GetInputText(13).OnTextChange.Bind(this.L3t), this.GetDropdown(3).OnSelectChange.Bind(this.lLu), this._Lu(), this.GetInputText(2).SetText(ModelManager_1.ModelManager.LoginModel.GetAccount()), this.A3t()
     }
     U3t() {
-        this.P3t(), this.x3t(), this.w3t(), this.JWm(), this.B3t(), GlobalData_1.GlobalData.IsPlayInEditor && !UiManager_1.UiManager.IsViewShow("LoginStatusView") && UiManager_1.UiManager.OpenView("LoginStatusView"), this.b3t(), this.q3t(), ModelManager_1.ModelManager.LoginModel.SmokeTestReady = !0
+        this.P3t(), this.x3t(), this.w3t(), this.WKm(), this.B3t(), GlobalData_1.GlobalData.IsPlayInEditor && !UiManager_1.UiManager.IsViewShow("LoginStatusView") && UiManager_1.UiManager.OpenView("LoginStatusView"), this.b3t(), this.q3t(), ModelManager_1.ModelManager.LoginModel.SmokeTestReady = !0
     }
     P3t() {
         var o = this.GetDropdown(3);
@@ -152,10 +153,10 @@ class LoginDebugView extends UiViewBase_1.UiViewBase {
                 o = !1;
             if (a)
                 for (let e = 0; e < a.length; ++e) {
-                    var l = a[e],
-                        s = l.MapId + "-" + l.MapName,
-                        g = new UE.UIDropdownOptionData(s, r, 0, "");
-                    this.u3t.Add(g), t.Options.Add(g), l.MapId === n && (t.Value = e, t.CaptionText.UIText.SetText(s), o = !0), l.MapId === _ && (i = e)
+                    var g = a[e],
+                        s = g.MapId + "-" + g.MapName,
+                        l = new UE.UIDropdownOptionData(s, r, 0, "");
+                    this.u3t.Add(l), t.Options.Add(l), g.MapId === n && (t.Value = e, t.CaptionText.UIText.SetText(s), o = !0), g.MapId === _ && (i = e)
                 }
             o || (e = i || 0, a && a.length > e && (e = (e = a[t.Value = e]).MapId + "-" + e.MapName, t.CaptionText.UIText.SetText(e)))
         }
@@ -164,8 +165,8 @@ class LoginDebugView extends UiViewBase_1.UiViewBase {
         var e;
         this.GetExtendToggle(7) && (e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LoginSex, !0) ? 1 : 0, this.GetExtendToggle(7).SetToggleState(e), this.E3t(e))
     }
-    JWm() {
-        this.GetExtendToggle(9) && (this.GetExtendToggle(9).SetToggleState(0), this.zWm(0))
+    WKm() {
+        this.GetExtendToggle(9) && (this.GetExtendToggle(9).SetToggleState(0), this.$Km(0))
     }
     B3t() {
         var e, i = this.GetExtendToggle(11);

@@ -12,9 +12,9 @@ class BulletLogicCameraModify extends BulletLogicController_1.BulletLogicControl
     }
     BulletLogicAction(t) {
         var i = this.Lo.Player;
-        0 !== i && 2 !== i || this.Cqm(this.Bullet.GetBulletInfo().AttackerHandle), 1 !== i && 2 !== i || this.Cqm(t?.EntityHandle)
+        0 !== i && 2 !== i || this.UOm(this.Bullet.GetBulletInfo().AttackerHandle), 1 !== i && 2 !== i || this.UOm(t?.EntityHandle)
     }
-    Cqm(t) {
+    UOm(t) {
         if (t?.Valid) {
             var i = t.Entity.GetComponent(3)?.Actor;
             if (i && CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(t)) {

@@ -10,7 +10,7 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     PhantomCardSkillData_1 = require("./PhantomCardSkillData");
 class PhantomCardData {
     constructor(t = !1) {
-        this.$km = 0, this.IsNpcCard = !1, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.CardId = 0, this.FightId = PhantomArenaDefine_1.UNVALID_FIGHT_ID, this.ConfigId = 0, this.CanUse = !1, this.IsCopy = !1, this.EvolveNum = 0, this.ConfigCost = 0, this.UseCost = 0, this.ExtraFactors = [], this.UnActiveFactors = [], this.AttrMap = new Map, this.ActiveSkillId = 0, this.ClickActiveSkillId = 0, this.CountSkillId = 0, this.IsUnLimitEvolve = !1, this.SkillData = new PhantomCardSkillData_1.PhantomCardSkillData, this.LastEffectCount = 0, this.IsNpcCard = t
+        this.aOm = 0, this.IsNpcCard = !1, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.CardId = 0, this.FightId = PhantomArenaDefine_1.UNVALID_FIGHT_ID, this.ConfigId = 0, this.CanUse = !1, this.IsCopy = !1, this.EvolveNum = 0, this.ConfigCost = 0, this.UseCost = 0, this.ExtraFactors = [], this.UnActiveFactors = [], this.AttrMap = new Map, this.ActiveSkillId = 0, this.ClickActiveSkillId = 0, this.CountSkillId = 0, this.IsUnLimitEvolve = !1, this.SkillData = new PhantomCardSkillData_1.PhantomCardSkillData, this.LastEffectCount = 0, this.IsNpcCard = t
     }
     get HasActiveSkill() {
         return 0 < this.ActiveSkillId
@@ -50,13 +50,13 @@ class PhantomCardData {
         return this.ConfigCost === t
     }
     get IsField() {
-        return 3 === this.$km
+        return 3 === this.aOm
     }
     get IsTool() {
-        return 2 === this.$km
+        return 2 === this.aOm
     }
     get IsNormal() {
-        return 1 === this.$km
+        return 1 === this.aOm
     }
     get IsNoAllowDiscard() {
         return this.IsField || this.IsFourCost
@@ -65,15 +65,15 @@ class PhantomCardData {
         return this.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX
     }
     GetCardType() {
-        return this.$km
+        return this.aOm
     }
     InitData(t) {
-        this.CardId = t.$g1, this.ConfigId = t.Wg1, this.CanUse = t.Dg1, this.EvolveNum = 0, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.FightId = PhantomArenaDefine_1.UNVALID_FIGHT_ID, this.IsUnLimitEvolve = !1, this.IsCopy = !1, this.Glf(), this.Xjm(), this.kU1(), this.RGt(), this.nkm()
+        this.CardId = t.$g1, this.ConfigId = t.Wg1, this.CanUse = t.Dg1, this.EvolveNum = 0, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.FightId = PhantomArenaDefine_1.UNVALID_FIGHT_ID, this.IsUnLimitEvolve = !1, this.IsCopy = !1, this.ruf(), this.QWm(), this.kU1(), this.RGt(), this.yqm()
     }
     InitDataByNpc(t, i) {
-        this.CardId = t, this.ConfigId = i, this.CanUse = !0, this.EvolveNum = 0, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.FightId = t, this.IsCopy = !1, this.Glf(), this.Xjm(), this.kU1(), this.RGt(), this.nkm()
+        this.CardId = t, this.ConfigId = i, this.CanUse = !0, this.EvolveNum = 0, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.FightId = t, this.IsCopy = !1, this.ruf(), this.QWm(), this.kU1(), this.RGt(), this.yqm()
     }
-    Xjm() {
+    QWm() {
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.ConfigId);
         this.ActiveSkillId = t.ActiveSkillId, this.ClickActiveSkillId = t.DurableSkillId, this.CountSkillId = t.CountSkill
     }
@@ -96,13 +96,13 @@ class PhantomCardData {
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.ConfigId);
         this.ConfigCost = t.Cost, this.UseCost = this.IsFourCost ? 0 : this.ConfigCost
     }
-    nkm() {
+    yqm() {
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.ConfigId);
-        this.$km = t.Type
+        this.aOm = t.Type
     }
     RefreshFightData(t) {
         var i = t.Gg1;
-        this.RefreshFightAttr(i.Kg1), this.CardId = i.$g1, this.ConfigId = i.Wg1, this.Index = i.Qg1, this.FightId = t.kg1, this.IsCopy = i.Mxm, this.Flf(i.YM1, i.ihf), this.Xjm(), this.CanUse = !0, this.EvolveNum = i.XM1, this.IsUnLimitEvolve = i.__u, this.RGt(), this.nkm(), this.SkillData.RefreshData(i.Fqm)
+        this.RefreshFightAttr(i.Kg1), this.CardId = i.$g1, this.ConfigId = i.Wg1, this.Index = i.Qg1, this.FightId = t.kg1, this.IsCopy = i.Xxm, this.ouf(i.YM1, i.y1f), this.QWm(), this.CanUse = !0, this.EvolveNum = i.XM1, this.IsUnLimitEvolve = i.__u, this.RGt(), this.yqm(), this.SkillData.RefreshData(i._Gm)
     }
     RefreshFightAttr(t) {
         this.LastEffectCount = this.CurEffectCount, this.AttrMap.clear();
@@ -112,12 +112,12 @@ class PhantomCardData {
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaCardAttrRefresh, this.CardId)
     }
-    Glf() {
+    ruf() {
         this.ExtraFactors = [];
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.ConfigId);
         this.UnActiveFactors = [...t.CardFactorId], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaCardFactorsRefresh, this.CardId)
     }
-    Flf(t, i) {
+    ouf(t, i) {
         this.ExtraFactors = [], this.UnActiveFactors = [];
         for (const e of t) this.ExtraFactors.push(e);
         for (const s of i) this.UnActiveFactors.push(s);
@@ -143,7 +143,7 @@ class PhantomCardData {
         return e === (s = t === Protocol_1.Aki.Protocol.GC1.Proto_CostAbility ? i.Cost : i.InitAttack.get(t) ?? 0) ? 0 : e > s ? 1 : 2
     }
     IsOtherCardCanEvolve(t) {
-        return t.IsFourCost ? [!1, "PhantomBattle_1126"] : this.IsFourCost ? [!1, "PhantomBattle_1127"] : this.IsUnLimitEvolve ? [!0, ""] : 2 === this.$km ? [!1, "PhantomBattle_1181"] : (t = t.ConfigCost) === PhantomArenaDefine_1.COST_ONE && (0 < this.EvolveNum || this.ConfigCost === PhantomArenaDefine_1.COST_THREE) ? [!1, "PhantomBattle_1130"] : t === PhantomArenaDefine_1.COST_THREE && 1 !== this.EvolveNum ? [!1, "PhantomBattle_1128"] : [!0, ""]
+        return t.IsFourCost ? [!1, "PhantomBattle_1126"] : this.IsFourCost ? [!1, "PhantomBattle_1127"] : this.IsUnLimitEvolve ? [!0, ""] : 2 === this.aOm ? [!1, "PhantomBattle_1181"] : (t = t.ConfigCost) === PhantomArenaDefine_1.COST_ONE && (0 < this.EvolveNum || this.ConfigCost === PhantomArenaDefine_1.COST_THREE) ? [!1, "PhantomBattle_1130"] : t === PhantomArenaDefine_1.COST_THREE && 1 !== this.EvolveNum ? [!1, "PhantomBattle_1128"] : [!0, ""]
     }
 }
 exports.PhantomCardData = PhantomCardData;

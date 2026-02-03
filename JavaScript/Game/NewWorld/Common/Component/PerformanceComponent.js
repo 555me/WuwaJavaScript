@@ -24,10 +24,10 @@ const UE = require("ue"),
 let PerformanceComponent = PerformanceComponent_1 = class PerformanceComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.inn = void 0, this.n$t = void 0, this.rnn = void 0, this.nnn = 0, this.snn = 0, this.ann = 0, this.Uei = 0, this.hnn = void 0, this.lnn = void 0, this._nn = 0, this.unn = void 0, this.cnn = void 0, this.mnn = void 0, this.nXr = void 0, this.dnn = !1, this.Cnn = (t, e) => {
-            this.n$t.SkeletalMesh || this.LoadAndChangeStaticMesh(), this.gnn() && this.fnn(), this.pnn(t, e), this.vnn(), this.Mnn(t, e), this.Enn(t, e), (0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && this.n$t.TryRefreshShowActor()
+            this.n$t.SkeletalMesh || this.LoadAndChangeStaticMesh(), this.gnn() && this.fnn(), this.pnn(t, e), this.vnn(), this.Mnn(t, e), this.Enn(t, e), (0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && this.n$t.TryRefreshShowActor()
         }, this.Snn = t => {
             var e;
-            return !this.rnn.has(t) && (e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t), void 0 !== (e = this.nXr.场景交互物特效列表.Get(e))) && !!(0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && (this.n$t.PlaySceneInteractionEffect(e), this.rnn.set(t, e), !0)
+            return !this.rnn.has(t) && (e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t), void 0 !== (e = this.nXr.场景交互物特效列表.Get(e))) && !!(0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && (this.n$t.PlaySceneInteractionEffect(e), this.rnn.set(t, e), !0)
         }, this.ynn = t => {
             var e;
             this.lnn.has(t) || (e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t), (e = this.nXr.常驻特效列表.Get(e)) && (e = this.Inn(e.AssetPathName?.toString(), "[PerformanceComponent.CheckAndAddOwnEffectByTag]", void 0)) && (this.lnn.set(t, e), t = this.n$t.CreatureData.GetVisible(), this.Tnn(e, t)))
@@ -41,13 +41,13 @@ let PerformanceComponent = PerformanceComponent_1 = class PerformanceComponent e
         this.dnn = t
     }
     OnStart() {
-        return this.mnn = void 0, this.inn = this.Entity.CheckGetComponent(206), this.n$t = this.Entity.GetComponent(1), this.nXr = this.n$t.CreatureData.GetModelConfig(), !(this.dnn = !1)
+        return this.mnn = void 0, this.inn = this.Entity.CheckGetComponent(208), this.n$t = this.Entity.GetComponent(1), this.nXr = this.n$t.CreatureData.GetModelConfig(), !(this.dnn = !1)
     }
     OnActivate() {
-        this.n$t.SkeletalMesh || this.LoadAndChangeStaticMesh(), this.xnn(), this.rnn = new Map, (0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && !this.n$t.GetIsSceneInteractionLoadCompleted() && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.eve(), this.gnn() && this.wnn(), this.lnn = new Map, this.Bnn(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged, this.Cnn)
+        this.n$t.SkeletalMesh || this.LoadAndChangeStaticMesh(), this.xnn(), this.rnn = new Map, (0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && !this.n$t.GetIsSceneInteractionLoadCompleted() && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.eve(), this.gnn() && this.wnn(), this.lnn = new Map, this.Bnn(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged, this.Cnn)
     }
     OnEnd() {
-        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged, this.Cnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged, this.Cnn), (0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0
+        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged, this.Cnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged, this.Cnn), (0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0
     }
     OnClear() {
         if (this.rnn && (this.rnn.clear(), this.rnn = void 0), this.bnn(), this.cnn = void 0, this.lnn) {
@@ -63,7 +63,7 @@ let PerformanceComponent = PerformanceComponent_1 = class PerformanceComponent e
         this.SetPerformanceVisible(!1)
     }
     OnChangeTimeDilation(t) {
-        var e = t * (this.Entity.GetComponent(131)?.CurrentTimeScale ?? 1);
+        var e = t * (this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1);
         if (EffectSystem_1.EffectSystem.IsValid(this.Uei) && EffectSystem_1.EffectSystem.SetTimeScale(this.Uei, e), EffectSystem_1.EffectSystem.IsValid(this._nn) && EffectSystem_1.EffectSystem.SetTimeScale(this._nn, e), this.lnn?.size)
             for (var [, i] of this.lnn) EffectSystem_1.EffectSystem.IsValid(i) && EffectSystem_1.EffectSystem.SetTimeScale(i, e)
     }
@@ -81,10 +81,10 @@ let PerformanceComponent = PerformanceComponent_1 = class PerformanceComponent e
         } else {
             var e = -821437887,
                 i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e);
-            if (e === this.nnn || void 0 === this.nXr.场景交互物状态列表.Get(i)) return void((0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && -1 === this.n$t.GetSceneInteractionLevelHandleId() && this.n$t.SetIsSceneInteractionLoadCompleted());
+            if (e === this.nnn || void 0 === this.nXr.场景交互物状态列表.Get(i)) return void((0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && -1 === this.n$t.GetSceneInteractionLevelHandleId() && this.n$t.SetIsSceneInteractionLoadCompleted());
             this.nnn = e
         }
-        if ((0, RegisterComponent_1.isComponentInstance)(this.n$t, 212)) {
+        if ((0, RegisterComponent_1.isComponentInstance)(this.n$t, 214)) {
             let e = void 0;
             if (e = 1227933697 === this.nnn ? 20 : (i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(this.nnn), this.nXr.场景交互物状态列表.Get(i)), t) {
                 let t = !1; - 991879492 === this.nnn && (t = !0), this.n$t.LoadSceneInteractionLevel(e, t)
@@ -93,7 +93,7 @@ let PerformanceComponent = PerformanceComponent_1 = class PerformanceComponent e
     }
     Unn() {
         if (this.inn) {
-            if ((0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && this.rnn && 0 < this.rnn.size) {
+            if ((0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && this.rnn && 0 < this.rnn.size) {
                 for (var [, t] of this.rnn) this.n$t?.EndSceneInteractionEffect(t), this.n$t?.PlaySceneInteractionEndEffect(t);
                 this.rnn?.clear()
             }
@@ -105,24 +105,24 @@ let PerformanceComponent = PerformanceComponent_1 = class PerformanceComponent e
         if (this.inn)
             for (const e of this.inn.GetTagIds()) {
                 var t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e);
-                (0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && void 0 !== t && this.n$t.PlayExtraEffect(t)
+                (0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && void 0 !== t && this.n$t.PlayExtraEffect(t)
             }
     }
     Mnn(t, e) {
         for (const s of e) {
             var i;
-            this.rnn.has(s) && (i = this.rnn.get(s), this.rnn.delete(s), (0, RegisterComponent_1.isComponentInstance)(this.n$t, 212)) && void 0 !== i && (this.n$t.EndSceneInteractionEffect(i), this.n$t.PlaySceneInteractionEndEffect(i))
+            this.rnn.has(s) && (i = this.rnn.get(s), this.rnn.delete(s), (0, RegisterComponent_1.isComponentInstance)(this.n$t, 214)) && void 0 !== i && (this.n$t.EndSceneInteractionEffect(i), this.n$t.PlaySceneInteractionEndEffect(i))
         }
         for (const h of t) this.Snn(h)
     }
     Enn(t, e) {
         for (const h of e) {
             var i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(h);
-            (0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && void 0 !== i && this.n$t.StopExtraEffect(i)
+            (0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && void 0 !== i && this.n$t.StopExtraEffect(i)
         }
         for (const n of t) {
             var s = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(n);
-            (0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && void 0 !== s && this.n$t.PlayExtraEffect(s, !1)
+            (0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && void 0 !== s && this.n$t.PlayExtraEffect(s, !1)
         }
     }
     LoadAndChangeStaticMesh() {
@@ -136,7 +136,7 @@ let PerformanceComponent = PerformanceComponent_1 = class PerformanceComponent e
                     e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t);
                 if (t === this.snn || void 0 === this.nXr.静态网格体列表.Get(e)) return;
                 this.snn = t
-            }(0, RegisterComponent_1.isComponentInstance)(this.n$t, 212) && (e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(this.snn), this.n$t.LoadAndChangeStaticMesh(e))
+            }(0, RegisterComponent_1.isComponentInstance)(this.n$t, 214) && (e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(this.snn), this.n$t.LoadAndChangeStaticMesh(e))
         }
     }
     eve() {
@@ -210,5 +210,5 @@ let PerformanceComponent = PerformanceComponent_1 = class PerformanceComponent e
         EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.SetEffectHidden(t, !e, "PerformanceComponent"), EffectSystem_1.EffectSystem.SetTimeScale(t, e ? 1 : 0))
     }
 };
-PerformanceComponent.Onn = 1227933697, PerformanceComponent = PerformanceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(113)], PerformanceComponent), exports.PerformanceComponent = PerformanceComponent;
+PerformanceComponent.Onn = 1227933697, PerformanceComponent = PerformanceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(115)], PerformanceComponent), exports.PerformanceComponent = PerformanceComponent;
 //# sourceMappingURL=PerformanceComponent.js.map

@@ -12,6 +12,7 @@ const UE = require("ue"),
     ButtonItem_1 = require("../../Common/Button/ButtonItem"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     MenuController_1 = require("../MenuController"),
+    MenuDefine_1 = require("../MenuDefine"),
     MenuScrollSettingBaseItem_1 = require("./MenuScrollSettingBaseItem");
 class MenuScrollSettingButtonItem extends MenuScrollSettingBaseItem_1.MenuScrollSettingBaseItem {
     constructor() {
@@ -29,7 +30,8 @@ class MenuScrollSettingButtonItem extends MenuScrollSettingBaseItem_1.MenuScroll
             [2, UE.UIText],
             [3, UE.UIItem],
             [4, UE.UIText],
-            [5, UE.UISprite]
+            [5, UE.UISprite],
+            [6, UE.UIExtendToggleSpriteTransition]
         ]
     }
     OnStart() {
@@ -39,7 +41,7 @@ class MenuScrollSettingButtonItem extends MenuScrollSettingBaseItem_1.MenuScroll
         this.Data && (this.Data = void 0)
     }
     Update(t) {
-        this.Data = t, this.RefreshTitle(), this.ZGe(), this.sxi(), this.cHa(), this.SetInteractionActive(t.GetEnable()), this.Data.OnRefresh(), this.BNe()
+        this.Data = t, this.RefreshTitle(), this.ZGe(), this.sxi(), this.cHa(), this.RefreshDetailSprite(), this.SetInteractionActive(t.GetEnable()), this.Data.OnRefresh(), this.BNe()
     }
     RefreshTitle() {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Data.FunctionName, ...this.Data.CustomTitleArgs ?? [])
@@ -56,6 +58,10 @@ class MenuScrollSettingButtonItem extends MenuScrollSettingBaseItem_1.MenuScroll
     cHa() {
         this.Data && this.GetSprite(5)?.SetUIActive(this.Data.HasDetailText())
     }
+    async RefreshDetailSprite() {
+        var t;
+        this.Data && (t = this.Data.CanClickWhenDisable ? MenuDefine_1.DETAIL_SPRITE_PATH : MenuDefine_1.LOCK_SPRITE_PATH, await Promise.all([this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(6), 6), this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(6), 7), this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(6), 8)]))
+    }
     XBi(t, e = !1) {
         let i = "";
         var s = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.DISPLAYMODE);
@@ -63,14 +69,14 @@ class MenuScrollSettingButtonItem extends MenuScrollSettingBaseItem_1.MenuScroll
     }
     SetButtonText(t, e, i = !1) {
         var s = this.Data.ButtonTextId,
-            r = this.GetText(2);
-        s ? r.ShowTextNew(s) : r.ShowTextNew(t ?? ""), i && this.FireSaveMenuChange(e)
+            n = this.GetText(2);
+        s ? n.ShowTextNew(s) : n.ShowTextNew(t ?? ""), i && this.FireSaveMenuChange(e)
     }
     SetInteractionActive(t) {
         this.p4e.SetEnableClick(t && this.Data.GetButtonEnable())
     }
     OnSetDetailVisible(t) {
-        this.GetItem(3)?.SetUIActive(t)
+        this.GetItem(3)?.SetUIActive(t), this.Data && this.Data.CanClickWhenDisable && !this.Data.GetEnable() && (t = t ? UE.Color.FromHex(MenuDefine_1.DETAIL_SPRITE_VISIBLE_COLOR_SRGB) : UE.Color.FromHex("FFFFFFFF"), this.GetSprite(5).SetColor(t), this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDetermineUnHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDetermineHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDeterminePressedState.Color = t)
     }
     BNe() {
         this.p4e?.SetRedDotVisible(this.Data.EnableRedDot)

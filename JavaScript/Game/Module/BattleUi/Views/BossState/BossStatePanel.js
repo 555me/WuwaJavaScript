@@ -25,13 +25,13 @@ const UE = require("ue"),
     ]);
 class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.Drt = new Set, this.YQn = new Map, this.Rrt = -1, this.Urt = void 0, this.Art = void 0, this.Prt = void 0, this.xrt = 0, this.wrt = 0, this.Svf = [], this.Brt = t => {
+        super(...arguments), this.Drt = new Set, this.YQn = new Map, this.Rrt = -1, this.Urt = void 0, this.Art = void 0, this.Prt = void 0, this.xrt = 0, this.wrt = 0, this.DMf = [], this.Brt = t => {
             t && this.brt(t) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity, this.zpe)
         }, this.zpe = (t, e) => {
             var i, s;
-            e?.Valid && (i = e.Entity.GetComponent(3)) && i.IsBoss && (i = e.Id, this.Drt.has(i)) && (this.Drt.delete(i), this.YQn.delete(i), -1 < (s = this.Svf.indexOf(i)) && this.Svf.splice(s, 1), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe), i === this.Rrt) && this.IsTargetBossExist() && (this.qrt(!1), this.Grt())
+            e?.Valid && (i = e.Entity.GetComponent(3)) && i.IsBoss && (i = e.Id, this.Drt.has(i)) && (this.Drt.delete(i), this.YQn.delete(i), -1 < (s = this.DMf.indexOf(i)) && this.DMf.splice(s, 1), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe), i === this.Rrt) && this.IsTargetBossExist() && (this.qrt(!1), this.Grt())
         }, this.AQe = (t, e, i, s) => {
-            this.Rrt !== t && !this.Mvf(this.Rrt, t) || 2 !== e.CueType && 14 !== e.CueType || this.Art?.ChangeBuff(e, i, s, t)
+            this.Rrt !== t && !this.UMf(this.Rrt, t) || 2 !== e.CueType && 14 !== e.CueType || this.Art?.ChangeBuff(e, i, s, t)
         }, this.Nrt = t => {
             var e;
             ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, t.IsVisible), t.IsVisible ? this.Prt ? (this.Prt.Refresh(t), this.Prt.IsShowOrShowing || this.Prt.Show()) : (this.Prt = new MergeMonsterHeadStateView_1.MergeMonsterHeadStateView, this.Prt.Refresh(t), t = this.GetItem(0), e = BattleUiControl_1.BattleUiControl.Pool.GetSrcActor(this.Prt.GetResourceId()), e = LguiUtil_1.LguiUtil.DuplicateActor(e, t), this.Prt.NewByRootActorAsync(e).finally(() => {
@@ -83,7 +83,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     qrt(t = !0) {
         var e;
-        this.Art && (e = EntitySystem_1.EntitySystem.Get(this.Rrt), this.Art.Deactivate(e), t ? this.Art.Hide() : this.Art.HideWithAnim(), this.Art instanceof CommonBossStateDoubleView_1.CommonBossStateDoubleView && (this.Svf.length = 0, this.Urt.delete(2)), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.UpdateBossState(!1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1))
+        this.Art && (e = EntitySystem_1.EntitySystem.Get(this.Rrt), this.Art.Deactivate(e), t ? this.Art.Hide() : this.Art.HideWithAnim(), this.Art instanceof CommonBossStateDoubleView_1.CommonBossStateDoubleView && (this.DMf.length = 0, this.Urt.delete(2)), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.UpdateBossState(!1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1))
     }
     OnTickBattleChildViewPanel(t) {
         BossStatePanel.vJe.Start(), this.Vrt(), this.Art?.Tick(t), this.Prt?.Tick(t), BossStatePanel.vJe.Stop()
@@ -96,18 +96,18 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         i && ((i = EntitySystem_1.EntitySystem.Get(this.Rrt)) ? this.jrt(i, e, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "显示Boss状态条时找不到对应Boss实体"))
     }
     Vrt() {
-        var t = this.Krt(); - 1 === t ? this.IsTargetBossExist() && (this.qrt(!1), this.Grt()) : this.Rrt === t || this.Mvf(this.Rrt, t) || this.OnChangeBoss(t)
+        var t = this.Krt(); - 1 === t ? this.IsTargetBossExist() && (this.qrt(!1), this.Grt()) : this.Rrt === t || this.UMf(this.Rrt, t) || this.OnChangeBoss(t)
     }
-    Mvf(t, e) {
+    UMf(t, e) {
         if (this.Art instanceof CommonBossStateDoubleView_1.CommonBossStateDoubleView) {
-            if (this.Svf.includes(t) && this.Svf.includes(e)) return !0;
+            if (this.DMf.includes(t) && this.DMf.includes(e)) return !0;
             var i = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0),
                 s = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(0),
                 n = i?.GetSummonerId() ?? 0;
-            if (0 < n && i && s?.CustomServerEntityIds.includes(i.GetCreatureDataId())) return this.Svf.push(t, e), !0;
+            if (0 < n && i && s?.CustomServerEntityIds.includes(i.GetCreatureDataId())) return this.DMf.push(t, e), !0;
             n = s?.GetSummonerId() ?? 0;
-            if (0 < n && s && i?.CustomServerEntityIds.includes(s.GetCreatureDataId())) return this.Svf.push(t, e), !0;
-            this.Svf.length = 0
+            if (0 < n && s && i?.CustomServerEntityIds.includes(s.GetCreatureDataId())) return this.DMf.push(t, e), !0;
+            this.DMf.length = 0
         }
         return !1
     }

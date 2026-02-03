@@ -15,7 +15,7 @@ const UE = require("ue"),
 class ActivityDirectTrainProPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.uFe = void 0, this.kel = void 0, this.U5e = !1, this.cJs = t => {
-            this.Pe?.Id && this.Pe.Id === t && (this.P5e(), this.u3e(), this.Kbe(), this.AM1(), this.WVm(), this.QVm())
+            this.Pe?.Id && this.Pe.Id === t && (this.P5e(), this.u3e(), this.Kbe(), this.AM1(), this.Fkm(), this.Nkm())
         }, this.jbe = t => {
             this.kel?.(this.Pe, t)
         }, this.A5e = () => this.uFe?.(this.Pe.Id, 1 === this.GetExtendToggle(0).GetToggleState()) ?? !0
@@ -74,7 +74,7 @@ class ActivityDirectTrainProPageSelectContent extends GridProxyAbstract_1.GridPr
     }
     Refresh(t, e, i) {
         try {
-            this.Pe && this.Ovt(), this.Pe = t, this.K8e(t), this.Oqe(e), this.P5e(), this.u3e(), this.Kbe(), this.AM1(), this.WVm(), this.QVm()
+            this.Pe && this.Ovt(), this.Pe = t, this.K8e(t), this.Oqe(e), this.P5e(), this.u3e(), this.Kbe(), this.AM1(), this.Fkm(), this.Nkm()
         } catch (t) {
             ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Pe?.Id ?? 0, this.Pe?.Type ?? 0), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动页签状态异常", t, ["id", this.Pe?.Id ?? 0], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity] 活动页签状态异常", ["id", this.Pe?.Id ?? 0])
         }
@@ -104,11 +104,11 @@ class ActivityDirectTrainProPageSelectContent extends GridProxyAbstract_1.GridPr
             i = !!t;
         e.SetUIActive(i), i && this.SetSpriteByPath(t, e, !0)
     }
-    WVm() {
+    Fkm() {
         var t = this.Pe.FinishShowState;
         this.GetSprite(9).SetUIActive(this.Pe.LocalConfig.IsTabEffectNotice && !t)
     }
-    QVm() {
+    Nkm() {
         var t, e, i = this.Pe.LocalConfig.ShowTabTypeId,
             i = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(i);
         i && (i = i.TagIcon, (t = this.GetSprite(8)).SetUIActive(e = !!i), e) && this.SetSpriteByPath(i, t, !0)

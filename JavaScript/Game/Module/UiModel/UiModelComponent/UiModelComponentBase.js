@@ -33,5 +33,5 @@ class UiModelComponentBase {
     OnTick(t) {}
     OnEnd() {}
     OnClear() {}
-}(exports.UiModelComponentBase = UiModelComponentBase).Id = -1;
+}(exports.UiModelComponentBase = UiModelComponentBase).Id = -1, UiModelComponentBase.InterfacesMap = new Map;
 //# sourceMappingURL=UiModelComponentBase.js.map

@@ -30,14 +30,14 @@ exports.LevelConditionSlotOfCurrentRole = LevelConditionSlotOfCurrentRole;
 class LevelConditionHpLowerThan extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         var o, t, i, r;
-        return 0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : (o = Number(e.LimitParams.get("Hp"))) ? !(!(t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || (i = t.Entity.GetComponent(182)?.GetCurrentValue(EAttributeId.Proto_Life), r = t.Entity.GetComponent(182)?.GetCurrentValue(EAttributeId.l5n), !i) || !r) && i / r < o / CommonDefine_1.RATE_10000 : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${e.Id}的Hp参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.HpLowerThan}的定义`), !1)
+        return 0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : (o = Number(e.LimitParams.get("Hp"))) ? !(!(t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || (i = t.Entity.GetComponent(184)?.GetCurrentValue(EAttributeId.Proto_Life), r = t.Entity.GetComponent(184)?.GetCurrentValue(EAttributeId.l5n), !i) || !r) && i / r < o / CommonDefine_1.RATE_10000 : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${e.Id}的Hp参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.HpLowerThan}的定义`), !1)
     }
 }
 exports.LevelConditionHpLowerThan = LevelConditionHpLowerThan;
 class LevelConditionHarmonyQte extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n, ...o) {
         var t;
-        return !!o?.length && (0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : !(t = Number(e.LimitParams.get("ElementType"))) && 7 <= t ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${e.Id}的ElementType参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.HarmonyQte}的定义`), !1) : (e = o[0], o = o[1], 10 * (e = e.GetComponent(97)?.RoleElementType) + (o = o.GetComponent(97)?.RoleElementType) === t || 10 * o + e === t))
+        return !!o?.length && (0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : !(t = Number(e.LimitParams.get("ElementType"))) && 7 <= t ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${e.Id}的ElementType参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.HarmonyQte}的定义`), !1) : (e = o[0], o = o[1], 10 * (e = e.GetComponent(99)?.RoleElementType) + (o = o.GetComponent(99)?.RoleElementType) === t || 10 * o + e === t))
     }
 }
 exports.LevelConditionHarmonyQte = LevelConditionHarmonyQte;

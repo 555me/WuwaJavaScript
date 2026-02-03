@@ -197,7 +197,7 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     }
     RefreshAnimOptimization() {
         if (this.Actor) {
-            var t = this.Entity.GetComponent(184)?.IsInFighting ?? !1,
+            var t = this.Entity.GetComponent(186)?.IsInFighting ?? !1,
                 e = 0 < this.ForceDisableAnimOptimizationSet.size,
                 i = e || t,
                 s = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass()),
@@ -253,5 +253,5 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
         this.MontageManager.OnTick(t)
     }
 };
-BaseAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(45)], BaseAnimationComponent), exports.BaseAnimationComponent = BaseAnimationComponent;
+BaseAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(47)], BaseAnimationComponent), exports.BaseAnimationComponent = BaseAnimationComponent;
 //# sourceMappingURL=BaseAnimationComponent.js.map

@@ -19,14 +19,14 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
         super(...arguments), this.AnimationComponent = void 0, this.MorphComponent = void 0, this.$Rc = !1
     }
     OnStart() {
-        return this.AnimationComponent = this.Entity.CheckGetComponent(186), !!super.OnStart()
+        return this.AnimationComponent = this.Entity.CheckGetComponent(188), !!super.OnStart()
     }
     GetMainAnimInstance() {
         return this.AnimationComponent.MainAnimInstance
     }
     AddMontage(e, t, o) {
         if (this.$Rc) {
-            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(306);
+            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(308);
             var r = this.MorphComponent;
             if (r) {
                 var n = r.GetMontagePathMorphType(o);

@@ -26,8 +26,10 @@ class RoleSkillMergeView extends UiViewBase_1.UiViewBase {
             this.kWd?.OnAddCommonItemList()
         }, this.qdi = () => {
             this.OWd?.OnCommonItemCountAnyChange()
-        }, this.FFf = () => {
+        }, this.m9f = () => {
             this.kWd?.OnRoleSkillBranchChanged(), this.z0m()
+        }, this._8g = e => {
+            this.kWd?.SetSkillBranchVisible(1, !e)
         }
     }
     OnRegisterComponent() {
@@ -38,10 +40,10 @@ class RoleSkillMergeView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this.Ido), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeActive, this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeLevelUp, this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.FFf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this.Ido), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeActive, this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeLevelUp, this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.m9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible, this._8g)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this.Ido), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeActive, this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeLevelUp, this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.FFf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this.Ido), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeActive, this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeLevelUp, this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.m9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible, this._8g)
     }
     async OnBeforeStartAsync() {
         await this.$Wd(), this.AU()
@@ -50,7 +52,7 @@ class RoleSkillMergeView extends UiViewBase_1.UiViewBase {
         this.bl(), 0 <= this.hSm && (this.lSm(this.hSm), this.hSm = -1), this.kWd?.PlayItemSequence("MoveRight"), this.OWd?.PlayItemSequence("Start")
     }
     async $Wd() {
-        this.kWd = new RoleSkillTreeItem_1.RoleSkillTreeItem, this.kWd.SetEnableSwitchBranch(!0), this.OWd = new RoleSkillTreeInfoItem_1.RoleSkillTreeInfoItem, this.OWd.SetSkillBranchEnable(!0), await Promise.all([this.kWd.CreateThenShowByResourceIdAsync("UiItem_RoleSkillTree", this.GetItem(0), !1), this.OWd.CreateThenShowByResourceIdAsync("UiItem_RoleSkillTreeDetail", this.GetItem(1), !1)]), this.OWd.OnBackBtnCallBack = this.xpt
+        this.kWd = new RoleSkillTreeItem_1.RoleSkillTreeItem, this.kWd.SetEnableSwitchBranch(!0), this.OWd = new RoleSkillTreeInfoItem_1.RoleSkillTreeInfoItem, this.OWd.SetSkillBranchEnable(!0), this.OWd.SetParentView(this), await Promise.all([this.kWd.CreateThenShowByResourceIdAsync("UiItem_RoleSkillTree", this.GetItem(0), !1), this.OWd.CreateThenShowByResourceIdAsync("UiItem_RoleSkillTreeDetail", this.GetItem(1), !1)]), this.OWd.OnBackBtnCallBack = this.xpt
     }
     async OnPlayingStartSequenceAsync() {
         await this.OWd?.PlayItemSequenceAsync("Start")

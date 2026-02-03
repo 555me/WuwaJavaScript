@@ -22,8 +22,8 @@ class HonamiStoryRoleTipItem extends UiPanelBase_1.UiPanelBase {
             ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()?.CloseTips(), this.GetExtendToggle(15)?.RootUIComp.SetUIActive(!1)
         }, this.r0m = () => {
             this.PNo && this.PNo(), this.ShowTips(!1)
-        }, this.JNm = () => {
-            this.s8l()
+        }, this.C4m = () => {
+            this.s8l(), this.o0m()
         }
     }
     OnRegisterComponent() {
@@ -64,10 +64,10 @@ class HonamiStoryRoleTipItem extends UiPanelBase_1.UiPanelBase {
         };
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(e), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         e = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic().GetTipsOpen();
-        this.GetExtendToggle(15)?.RootUIComp.SetUIActive(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.JNm)
+        this.GetExtendToggle(15)?.RootUIComp.SetUIActive(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.C4m)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.JNm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.C4m)
     }
     Refresh(e) {
         this.GetScrollViewWithScrollbar(16)?.ScrollToTop(void 0, this.GetItem(0), !0), this.$Yd = e, this.RefreshItemTipsOpen(), this.s8l(), this.o0m(), this.ShowTips(!0)
@@ -101,15 +101,16 @@ class HonamiStoryRoleTipItem extends UiPanelBase_1.UiPanelBase {
             t = e && e.some(e => void 0 !== e);
         if (t) {
             var i = new Map,
-                r = new Map;
-            for (const n of e)
-                if (n) {
-                    for (const a of n.GetBuffTempIdList()) a.RoleId && !HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(a.RoleId, this.$Yd.GetParentRoleId()) || i.set(a.BuffId, a);
-                    for (const h of n.GetMainPropList()) {
-                        var s, o = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryProp(h);
-                        o && (r.has(h) ? ((s = r.get(h)).PropertyNumber ??= 0, s.PropertyNumber += o.StandardProperty) : r.set(h, {
-                            PropId: h,
-                            PropertyNumber: o.StandardProperty
+                r = new Map,
+                s = new Map;
+            for (const h of e)
+                if (h) {
+                    for (const m of h.GetBuffTempIdList()) m.RoleId && !HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(m.RoleId, this.$Yd.GetParentRoleId()) || i.set(m.BuffId, m);
+                    for (const u of h.GetMainPropList()) {
+                        var o, n, a = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryProp(u);
+                        a && (o = a.PropId, s.has(o) || s.set(o, u), o = s.get(o), r.has(o) ? ((n = r.get(o)).PropertyNumber ??= 0, n.PropertyNumber += a.StandardProperty) : r.set(o, {
+                            PropId: o,
+                            PropertyNumber: a.StandardProperty
                         }))
                     }
                 } e = Array.from(i.values());

@@ -20,7 +20,7 @@ const puerts_1 = require("puerts"),
 class AutoPilotTrackMark extends UiPanelBase_1.UiPanelBase {
     constructor() {
         var t;
-        super(), this.y$e = 0, this.I$e = 0, this.ScreenPositionRef = (0, puerts_1.$ref)(void 0), this.PointTransport = Vector2D_1.Vector2D.Create(1, -1), this.SCt = void 0, this.ScreenPosition = Vector2D_1.Vector2D.Create(), this.LastScreenPosition = Vector2D_1.Vector2D.Create(), this.InRange = !1, this.TempRotator = Rotator_1.Rotator.Create(), this.DCt = -1, this.xCt = void 0, this.DirectionComp = void 0, this.xst = void 0, this.G6m = !1, GlobalData_1.GlobalData.World && (t = UiLayer_1.UiLayer.UiRootItem, this.y$e = Math.min(TrackDefine_1.MAX_A, ((t?.GetWidth() ?? 0) - TrackDefine_1.MARGIN_A) / 2), this.I$e = Math.min(TrackDefine_1.MAX_B, ((t?.GetHeight() ?? 0) - TrackDefine_1.MARGIN_B) / 2))
+        super(), this.y$e = 0, this.I$e = 0, this.ScreenPositionRef = (0, puerts_1.$ref)(void 0), this.PointTransport = Vector2D_1.Vector2D.Create(1, -1), this.SCt = void 0, this.ScreenPosition = Vector2D_1.Vector2D.Create(), this.LastScreenPosition = Vector2D_1.Vector2D.Create(), this.InRange = !1, this.TempRotator = Rotator_1.Rotator.Create(), this.DCt = -1, this.xCt = void 0, this.DirectionComp = void 0, this.xst = void 0, this.N7m = !1, GlobalData_1.GlobalData.World && (t = UiLayer_1.UiLayer.UiRootItem, this.y$e = Math.min(TrackDefine_1.MAX_A, ((t?.GetWidth() ?? 0) - TrackDefine_1.MARGIN_A) / 2), this.I$e = Math.min(TrackDefine_1.MAX_B, ((t?.GetHeight() ?? 0) - TrackDefine_1.MARGIN_B) / 2))
     }
     Initialize(t) {
         this.CreateThenShowByResourceIdAsync("UiItem_Mark_Prefab", t, !0)
@@ -46,14 +46,14 @@ class AutoPilotTrackMark extends UiPanelBase_1.UiPanelBase {
     }
     OnUiHide() {}
     ehi() {
-        this.G6m && (this.TrySetSpriteByPath(this.xst, this.GetSprite(0), !1), this.G6m = !1)
+        this.N7m && (this.TrySetSpriteByPath(this.xst, this.GetSprite(0), !1), this.N7m = !1)
     }
-    F6m() {
+    V7m() {
         var t, i = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
         i && (t = i.PlayerPoint, i = i.GetTrackingPoint(), this.InRange && i ? (t = Vector_1.Vector.Distance(t, i) * MapDefine_1.FLOAT_0_01, i = Math.round(t), this.DCt !== i && (this.DCt = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_Meter_Text", this.DCt.toString())), this.xCt?.SetUIActive(!0)) : this.xCt?.SetUIActive(!1))
     }
     Update(t) {
-        GlobalData_1.GlobalData.World && UiLayer_1.UiLayer.UiRootItem && this.RootItem && (this.tgt() ? (this.hj1(!0), this.UpdatePositionAndRotation(t), this.F6m(), this.ehi()) : this.hj1(!1))
+        GlobalData_1.GlobalData.World && UiLayer_1.UiLayer.UiRootItem && this.RootItem && (this.tgt() ? (this.hj1(!0), this.UpdatePositionAndRotation(t), this.V7m(), this.ehi()) : this.hj1(!1))
     }
     UpdatePositionAndRotation(t) {
         var i, e, s, r = (ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult())?.GetTrackingPoint();
@@ -61,7 +61,7 @@ class AutoPilotTrackMark extends UiPanelBase_1.UiPanelBase {
     }
     tgt() {
         var t = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
-        return !!t && !(t.MapId !== ModelManager_1.ModelManager.MapModel?.CurrentWorldMapConfigId || !t.GetTrackingPoint() || (t = t.GetIsShowStartPoint() ? AutoPilotDefine_1.STARTPOPINT_ICONPATH : AutoPilotDefine_1.ENDPOINT_ICONPATH, this.xst !== t && (this.xst = t, this.G6m = !0), 0))
+        return !!t && !(t.MapId !== ModelManager_1.ModelManager.MapModel?.CurrentWorldMapConfigId || !t.GetTrackingPoint() || (t = t.GetIsShowStartPoint() ? AutoPilotDefine_1.STARTPOPINT_ICONPATH : AutoPilotDefine_1.ENDPOINT_ICONPATH, this.xst !== t && (this.xst = t, this.N7m = !0), 0))
     }
     ClampToEllipse(t, i) {
         var e = t.X,

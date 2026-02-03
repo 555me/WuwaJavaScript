@@ -56,5 +56,5 @@ let GongduolaSplineMoveComponent = class GongduolaSplineMoveComponent extends Ve
         t?.ResetVehicleConfig(!0), t?.SetEnableInputSprint(!0)
     }
 };
-GongduolaSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(118)], GongduolaSplineMoveComponent), exports.GongduolaSplineMoveComponent = GongduolaSplineMoveComponent;
+GongduolaSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(120)], GongduolaSplineMoveComponent), exports.GongduolaSplineMoveComponent = GongduolaSplineMoveComponent;
 //# sourceMappingURL=GongduolaSplineMoveComponent.js.map

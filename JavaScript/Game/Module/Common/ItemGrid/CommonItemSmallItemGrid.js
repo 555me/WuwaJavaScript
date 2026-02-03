@@ -67,7 +67,8 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 Data: i,
                 Type: 3,
                 BottomText: t && 0 < t ? "" + t : "",
-                ItemConfigId: this.ConfigId
+                ItemConfigId: this.ConfigId,
+                IsReceivedVisible: o
             };
             void this.Apply(l)
         } else {

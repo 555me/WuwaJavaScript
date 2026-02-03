@@ -40,12 +40,12 @@ let SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = class Sc
             e = e.Entity;
             const i = e.GetComponent(1);
             var o = i?.CreatureData.GetEntityType();
-            if (o === Protocol_1.Aki.Protocol.kks.Proto_Player)(this.kdn = t) ? (this.qdn = e.GetComponent(187), this.Gdn = e.GetComponent(109), this.qdn.DeltaConveyBeltSpeed = this.iun.ToUeVector()) : (this.qdn.DeltaConveyBeltSpeed = void 0, this.qdn = void 0, this.Gdn = void 0);
+            if (o === Protocol_1.Aki.Protocol.kks.Proto_Player)(this.kdn = t) ? (this.qdn = e.GetComponent(189), this.Gdn = e.GetComponent(111), this.qdn.DeltaConveyBeltSpeed = this.iun.ToUeVector()) : (this.qdn.DeltaConveyBeltSpeed = void 0, this.qdn = void 0, this.Gdn = void 0);
             else if (o === Protocol_1.Aki.Protocol.kks.Proto_Npc || o === Protocol_1.Aki.Protocol.kks.Proto_Monster || o === Protocol_1.Aki.Protocol.kks.Proto_Animal || o === Protocol_1.Aki.Protocol.kks.Proto_Vision) {
-                var s = e.GetComponent(46);
+                var s = e.GetComponent(48);
                 s && (n = this.Odn.get(s), t ? n || this.Odn.set(s, -1) : n && this.Odn.delete(s))
             } else if (o === Protocol_1.Aki.Protocol.kks.Proto_SceneItem)
-                if (e.GetComponent(165)) {
+                if (e.GetComponent(167)) {
                     const i = e.GetComponent(1);
                     var n = this.Ndn.indexOf(i);
                     t ? -1 === n && this.Ndn.push(i) : -1 !== n && this.Ndn.splice(n, 1)
@@ -66,7 +66,7 @@ let SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = class Sc
         return !0
     }
     OnStart() {
-        return this.vtn = this.Entity.GetComponent(89), this.vtn && this.vtn.AddOnEntityOverlapCallback(this.Vdn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.jdn), this.Wdn(), !0
+        return this.vtn = this.Entity.GetComponent(91), this.vtn && this.vtn.AddOnEntityOverlapCallback(this.Vdn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.jdn), this.Wdn(), !0
     }
     OnClear() {
         return this.vtn && this.vtn.RemoveOnEntityOverlapCallback(this.Vdn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.jdn), !0
@@ -91,7 +91,7 @@ let SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = class Sc
     }
     Kdn() {
         this.Bdn = void 0;
-        var t = this.Entity.GetComponent(142).State;
+        var t = this.Entity.GetComponent(144).State;
         let e = "";
         1 === t ? e = "常态" : 2 === t && (e = "激活");
         for (const i of this.bdn) i.EntityState.includes(e) && (this.Bdn = i);
@@ -102,5 +102,5 @@ let SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = class Sc
         this.Kdn(), this.Bdn && ((t = this.Bdn.FieldType.Type) === IComponent_1.EConveyorBeltFieldType.DirectionalField ? (this.jnr = this.Bdn.MoveType.Speed, e = this.Bdn.FieldType.Direction, this.iun.X = e.X ?? 0, this.iun.Y = e.Y ?? 0, this.iun.Z = e.Z ?? 0, e = this.Entity.GetComponent(1).ActorRotation.RotateVectorDouble(this.iun.ToUeVector()), this.iun.FromUeVector(e), this.iun.Normalize(NORMALIZE), this.iun.MultiplyEqual(this.jnr)) : t === IComponent_1.EConveyorBeltFieldType.PointField && (this.jnr = this.Bdn.MoveType.Speed))
     }
 };
-SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(156)], SceneItemConveyorBeltComponent), exports.SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent;
+SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(158)], SceneItemConveyorBeltComponent), exports.SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent;
 //# sourceMappingURL=SceneItemConveyorBeltComponent.js.map

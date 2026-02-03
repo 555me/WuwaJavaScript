@@ -19,7 +19,8 @@ class NormalWorldInputData extends BattleInputData_1.BattleInputData {
             [InputMappingsDefine_1.actionMappings.幻象2, InputEnums_1.EInputAction.幻象2],
             [InputMappingsDefine_1.actionMappings.通用交互, InputEnums_1.EInputAction.通用交互],
             [InputMappingsDefine_1.actionMappings.锁定目标, InputEnums_1.EInputAction.锁定目标],
-            [InputMappingsDefine_1.actionMappings.瞄准, InputEnums_1.EInputAction.瞄准]
+            [InputMappingsDefine_1.actionMappings.瞄准, InputEnums_1.EInputAction.瞄准],
+            [InputMappingsDefine_1.actionMappings.下降, InputEnums_1.EInputAction.下降]
         ]), this.mYu = new Map([
             [InputMappingsDefine_1.axisMappings.LookUp, InputEnums_1.EInputAxis.LookUp],
             [InputMappingsDefine_1.axisMappings.Turn, InputEnums_1.EInputAxis.Turn],

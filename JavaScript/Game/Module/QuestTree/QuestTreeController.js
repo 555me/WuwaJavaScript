@@ -22,10 +22,10 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
         return UE.KuroVariableFunctionLibrary.GetBoolValue("Gm_QuestTreeNode_Finish", e), (0, puerts_1.$unref)(e)
     }
     static OnInit() {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsTrackQuest, this.VIm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest, this.jIm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode, this.HIm), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsTrackQuest, this.eTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest, this.tTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode, this.iTm), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsTrackQuest, this.VIm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest, this.jIm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode, this.HIm), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsTrackQuest, this.eTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsQuestTreeGotoQuest, this.tTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestTsHandleQuestTreeNode, this.iTm), !0
     }
     static OpenMainView() {
         UiManager_1.UiManager.OpenView("QuestTreeMainView")
@@ -159,11 +159,11 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
     }
     static JumpToQuest(e) {
         var r = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromQuestId(e);
-        r ? 0 === r.State ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_NotTreeNode_Unavailable") : ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectedData?.ChapterId === r.ChapterId ? (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(r), this.OpenNodeDetailView(r)) : this.zxm(r) : ControllerHolder_1.ControllerHolder.QuestTreeController.GotoNodeByQuestId(e) || (UiManager_1.UiManager.OpenView("WorldMapView", void 0, () => {
+        r ? 0 === r.State ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_NotTreeNode_Unavailable") : ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectedData?.ChapterId === r.ChapterId ? (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(r), this.OpenNodeDetailView(r)) : this.SBm(r) : ControllerHolder_1.ControllerHolder.QuestTreeController.GotoNodeByQuestId(e) || (UiManager_1.UiManager.OpenView("WorldMapView", void 0, () => {
             ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_NotTreeNode_Unavailable")
         }), UiManager_1.UiManager.CloseView("QuestTreeNodeDetailView"))
     }
-    static async zxm(e) {
+    static async SBm(e) {
         UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !0), this.CloseNodeDetailView();
         var r = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(e.ChapterId);
         r && (await ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RefreshViewByData(r), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(e), UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !1), this.OpenNodeDetailView(e))
@@ -175,14 +175,14 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
         UE.KuroVariableFunctionLibrary.RemoveBoolValue("Gm_QuestTreeNode_Finish"), UE.KuroVariableFunctionLibrary.SetBoolValue("Gm_QuestTreeNode_Finish", !1)
     }
 }
-exports.QuestTreeController = QuestTreeController, (_a = QuestTreeController).VIm = (e, r, t, o) => {
+exports.QuestTreeController = QuestTreeController, (_a = QuestTreeController).eTm = (e, r, t, o) => {
     ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(e, r, t, o, () => {
         EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsNotifyCsTrackQuestResponse)
     })
-}, QuestTreeController.jIm = e => {
+}, QuestTreeController.tTm = e => {
     e = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromNodeId(e);
     e && _a.GotoNode(e)
-}, QuestTreeController.HIm = e => {
+}, QuestTreeController.iTm = e => {
     e = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromNodeId(e);
     e && _a.TrackOrGotoNode(e)
 };

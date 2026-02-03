@@ -31,7 +31,7 @@ class PhantomArenaCardBattleLoadingView extends LoadingViewBase_1.LoadingViewBas
         ]
     }
     async OnBeforeStartAsync() {
-        await this.nGm()
+        await this.vFm()
     }
     OnStart() {
         super.OnStart(), this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SequencePlayer.BindSequenceCloseEvent(this.Olc), this.Uan(), this.xsu()
@@ -43,7 +43,7 @@ class PhantomArenaCardBattleLoadingView extends LoadingViewBase_1.LoadingViewBas
     OnLevelSequencePlayerBandStateChange(e) {
         this.SequencePlayer?.PlayLevelSequenceByName("Start")
     }
-    async nGm() {
+    async vFm() {
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId,
             e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(e),
             a = [];

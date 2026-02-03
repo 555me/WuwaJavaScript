@@ -8,14 +8,17 @@ const Log_1 = require("../../../Core/Common/Log"),
     TsInteractionUtils_1 = require("../../Module/Interaction/TsInteractionUtils"),
     KingShipUtil_1 = require("../../Module/KingShip/KingShipUtil"),
     UiManager_1 = require("../../Ui/UiManager"),
+    FindSunSpiritController_1 = require("../FindSunSprite/FindSunSpiritController"),
     FishingQteController_1 = require("../FishingQte/FishingQteController"),
     LevelGeneralBase_1 = require("../LevelGeneralBase"),
     LevelGeneralNetworks_1 = require("../LevelGeneralNetworks"),
     SignalDeviceController_1 = require("../SignalDeviceControl/SignalDeviceController");
 class LevelEventOpenSimpleGameplay extends LevelGeneralBase_1.LevelEventBase {
     constructor() {
-        super(...arguments), this.VDe = void 0, this.E0 = -1, this.HDe = () => {
+        super(...arguments), this.VDe = void 0, this.Y4f = void 0, this.E0 = -1, this.HDe = () => {
             this.VDe && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.E0, this.VDe)
+        }, this.z4f = e => {
+            e && this.VDe && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.E0, this.VDe), !e && this.Y4f && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.E0, this.Y4f), this.VDe = void 0, this.Y4f = void 0
         }
     }
     ExecuteNew(e, i) {
@@ -97,7 +100,12 @@ class LevelEventOpenSimpleGameplay extends LevelGeneralBase_1.LevelEventBase {
                     r = EntitySystem_1.EntitySystem.Get(n.EntityId);
                     this.E0 = r.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("SeekTraceView"), ControllerHolder_1.ControllerHolder.SeekTraceController.OpenSeekTrace(t.GameplayConfig, n.EntityId, e => {
                         e && this.HDe()
-                    })
+                    });
+                    break;
+                case "FindSunSpirit":
+                    this.VDe = t.FinishSendSelfEvent, this.Y4f = t.FailSendSelfEvent;
+                    s = EntitySystem_1.EntitySystem.Get(n.EntityId).GetComponent(0);
+                    this.E0 = s.GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("FindSunSpiritView"), FindSunSpiritController_1.FindSunSpiritController.StartFindSunSpirit(t.GameplayConfig, this.z4f, s.GetPbDataId())
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "上下文不合法")
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "参数不合法")
     }

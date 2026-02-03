@@ -100,15 +100,8 @@ class TsUiNavigationPanelConfig extends UE.LGUIBehaviour {
         var t = i.DynamicTag;
         StringUtils_1.StringUtils.IsBlank(t) || StringUtils_1.StringUtils.IsBlank(i.GroupName) || (this.PanelHandle.GetNavigationGroup(i.GroupName) ? (t = this.DynamicListenerConfigMap.Get(t)) ? (t.LayoutActor && (i.LayoutActor = t.LayoutActor), t.ScrollActor && (i.ScrollViewActor = t.ScrollActor), this.PanelHandle.ReplaceDefaultNavigationListener(i, t.Index)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiNavigation", 10, "导航监听组件找不到对应的动态配置", ["导航组名字", i.GroupName], ["ViewName", this.ViewName]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "导航监听组件找不到对应的导航组", ["导航组名字", i.GroupName], ["ViewName", this.ViewName]))
     }
-    UnRegisterNavigationListener(s) {
-        this.PanelHandle.DeleteListener(s);
-        var e = this.PanelHandle.GetNavigationGroup(s.GroupName);
-        if (e)
-            for (let i = 0, t = e.ListenerList.length; i < t; ++i)
-                if (e.ListenerList[i].GetOwner() === s.GetOwner()) {
-                    e.RemoveListenerByIndex(i);
-                    break
-                }
+    UnRegisterNavigationListener(i) {
+        this.PanelHandle.TryRemoveListener(i)
     }
     SetViewHandle(i) {
         this.ViewHandle = i, this.ExecuteViewHandleFunction()
@@ -145,10 +138,11 @@ class TsUiNavigationPanelConfig extends UE.LGUIBehaviour {
             let i = s;
             if (s.IsScrollOrLayoutActor()) {
                 if (!s.IsScrollOrLayoutActive()) return void(t.Result = 0);
-                if (s.IsInScrollOrLayoutAnimation()) return void(t.Result = 4);
+                var e = s.GetNavigationGroup();
+                if ((!e || e.WaitScrollAnimation) && s.IsInScrollOrLayoutAnimation()) return void(t.Result = 4);
                 if (s.HasDynamicScrollView())
                     if (!(s.ScrollProxy?.ScrollView).IsAllDisplayItemUpdateCompleted()) return void(t.Result = 7);
-                var e = this.PanelHandle.GetLoopOrLayoutListener(s);
+                e = this.PanelHandle.GetLoopOrLayoutListener(s);
                 if (!e) return void(t.Result = 0);
                 i = e
             } else s.GetNavigationGroup()?.SuitableListenerByNoDynamic && (e = this.PanelHandle.GetSuitableListenerWithoutLayout(s)) && (i = e);

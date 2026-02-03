@@ -28,7 +28,7 @@ const UE = require("ue"),
     hardColor = UE.Color.FromHex("#A04661");
 class HonamiStoryLevelInfoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ezm = 0, this.tzm = 0, this.izm = 0, this.rzm = 0, this.lqe = void 0, this.S9_ = void 0, this.ofm = void 0, this.nfm = void 0, this.sfm = void 0, this.afm = void 0, this.kfm = void 0, this.zLm = void 0, this.Hea = void 0, this.uDm = new Map([
+        super(...arguments), this.qZm = 0, this.OZm = 0, this.GZm = 0, this.FZm = 0, this.lqe = void 0, this.S9_ = void 0, this.ofm = void 0, this.nfm = void 0, this.sfm = void 0, this.afm = void 0, this.kfm = void 0, this.SPm = void 0, this.Hea = void 0, this.RAm = new Map([
             [1, 11],
             [2, 11],
             [3, 12],
@@ -42,16 +42,16 @@ class HonamiStoryLevelInfoView extends UiViewBase_1.UiViewBase {
             0 !== this.hfm && this.dfm(0)
         }, this.nh_ = () => {
             this._vm ? 1 !== this.hfm && (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvTowerUnLockTogRedDot) && (this.nfm.SetRedDotShow(!1), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvTowerUnLockTogRedDot, !1)), this.dfm(1)) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_TowerUnlockedPrompt"), this.nfm.GetTog.SetToggleState(0, !1))
-        }, this.Bpt = i => i !== this.hfm, this.cFm = "", this.$An = i => {
-            "Enter04" === i && this.cFm && this.SetTextureByPath(this.cFm, this.GetTexture(0))
+        }, this.Bpt = i => i !== this.hfm, this.PNm = "", this.$An = i => {
+            "Enter04" === i && this.PNm && this.SetTextureByPath(this.PNm, this.GetTexture(0))
         }, this.mfm = () => {
             switch (this.hfm) {
                 case 0:
-                    if (!(this.ufm > this.ezm)) return;
+                    if (!(this.ufm > this.qZm)) return;
                     --this.ufm, this.lfm = this.ufm;
                     break;
                 case 1:
-                    if (!(this.ufm > this.izm)) return;
+                    if (!(this.ufm > this.GZm)) return;
                     --this.ufm, this._fm = this.ufm
             }
             var i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDangerLevelConfig(this.ufm);
@@ -59,11 +59,11 @@ class HonamiStoryLevelInfoView extends UiViewBase_1.UiViewBase {
         }, this.Cfm = () => {
             switch (this.hfm) {
                 case 0:
-                    if (!(this.ufm < this.tzm)) return;
+                    if (!(this.ufm < this.OZm)) return;
                     this.ufm += 1, this.lfm = this.ufm;
                     break;
                 case 1:
-                    if (!(this.ufm < this.rzm)) return;
+                    if (!(this.ufm < this.FZm)) return;
                     this.ufm += 1, this._fm = this.ufm
             }
             var i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDangerLevelConfig(this.ufm);
@@ -115,17 +115,17 @@ class HonamiStoryLevelInfoView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.ofm = new TargetTog, this.ofm.CanToggleChange = this.Bpt, this.nfm = new TargetTog, this.nfm.CanToggleChange = this.Bpt, this.sfm = new BtnGo, this.afm = new PnlTeam, this.S9_ = new HonamiStoryQuestPanel_1.HonamiStoryQuestPanel, this.kfm = new HonamiStoryBozaiTalkPanel_1.HonamiStoryBozaiTalkPanel, this.zLm = new HonamiStoryProfitPanel_1.HonamiStoryProfitPanel, this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
-        var i = [this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ofm.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.nfm.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.sfm.CreateThenShowByActorAsync(this.GetItem(20).GetOwner()), this.afm.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.S9_.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.kfm.CreateThenShowByActorAsync(this.GetItem(22).GetOwner()), this.zLm.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())];
-        await Promise.all(i), this.lqe.SetHelpCallBack(this.pcr), this.lqe.SetCloseCallBack(this.Jvt), this.Wim = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(), this.Wim && (i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryActivityConfig(this.Wim.Id), this.ezm = i.OriAreaDangerLevel, this.tzm = i.MaxAreaDangerLevel, this.izm = i.OriTopTowerDangerLevel, this.rzm = i.MaxTopTowerDangerLevel, this.sfm.SetPnlSelectLv(this), this.hvm = ModelManager_1.ModelManager.FunctionModel.IsOpen(10121), this.lvm = ModelManager_1.ModelManager.FunctionModel.IsOpen(10115), this._vm = ModelManager_1.ModelManager.FunctionModel.IsOpen(10120), this.hvm ? this.lfm = this.Wim.CurHonamiLv : this.lfm = this.Wim.GetCurrentProgressAreaDataId(), this._fm = this.Wim.CurTowerLv, this._vm ? this.dfm(this.Wim.CurTarget) : (this.dfm(0), this.cFm = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryAreaConfig(this.lfm).LvSelectBgPath), this.SetTextureByPath(this.cFm, this.GetTexture(0)), i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDangerLevelConfig(this.ufm), this.cfm = i.DangerLv, await this.lqe.SetCurrencyItemList([this.Wim.OutCoinItemId]), this.ofm.RefreshTog(0, !0), this.ofm.OnClickToggleBack = this.sh_, this.ofm.SetRedDotShow(!1), this.nfm.RefreshTog(1, this._vm), this.nfm.OnClickToggleBack = this.nh_, this.nfm.SetRedDotShow(!1), this.S9_.Refresh(0 === this.hfm), this.zLm.RefreshNormal(), this.iHd(), this.ffm(), this.uvm(), this.sfm.SetCostData(i.ConsumeItems), this.sfm.SetRedDotShow(!1), i = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(1), this.kfm.SetTalkInfoTextAndPlayAudio(i))
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.ofm = new TargetTog, this.ofm.CanToggleChange = this.Bpt, this.nfm = new TargetTog, this.nfm.CanToggleChange = this.Bpt, this.sfm = new BtnGo, this.afm = new PnlTeam, this.S9_ = new HonamiStoryQuestPanel_1.HonamiStoryQuestPanel, this.kfm = new HonamiStoryBozaiTalkPanel_1.HonamiStoryBozaiTalkPanel, this.SPm = new HonamiStoryProfitPanel_1.HonamiStoryProfitPanel, this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
+        var i = [this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ofm.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.nfm.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.sfm.CreateThenShowByActorAsync(this.GetItem(20).GetOwner()), this.afm.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.S9_.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.kfm.CreateThenShowByActorAsync(this.GetItem(22).GetOwner()), this.SPm.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())];
+        await Promise.all(i), this.lqe.SetHelpCallBack(this.pcr), this.lqe.SetCloseCallBack(this.Jvt), this.Wim = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(), this.Wim && (i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryActivityConfig(this.Wim.Id), this.qZm = i.OriAreaDangerLevel, this.OZm = i.MaxAreaDangerLevel, this.GZm = i.OriTopTowerDangerLevel, this.FZm = i.MaxTopTowerDangerLevel, this.sfm.SetPnlSelectLv(this), this.hvm = ModelManager_1.ModelManager.FunctionModel.IsOpen(10121), this.lvm = ModelManager_1.ModelManager.FunctionModel.IsOpen(10115), this._vm = ModelManager_1.ModelManager.FunctionModel.IsOpen(10120), this.hvm ? this.lfm = this.Wim.CurHonamiLv : this.lfm = this.Wim.GetCurrentProgressAreaDataId(), this._fm = this.Wim.CurTowerLv, this._vm ? this.dfm(this.Wim.CurTarget) : (this.dfm(0), this.PNm = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryAreaConfig(this.lfm).LvSelectBgPath), this.SetTextureByPath(this.PNm, this.GetTexture(0)), i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDangerLevelConfig(this.ufm), this.cfm = i.DangerLv, await this.lqe.SetCurrencyItemList([this.Wim.OutCoinItemId]), this.ofm.RefreshTog(0, !0), this.ofm.OnClickToggleBack = this.sh_, this.ofm.SetRedDotShow(!1), this.nfm.RefreshTog(1, this._vm), this.nfm.OnClickToggleBack = this.nh_, this.nfm.SetRedDotShow(!1), this.S9_.Refresh(0 === this.hfm), this.SPm.RefreshNormal(), this.iHd(), this.ffm(), this.uvm(), this.sfm.SetCostData(i.ConsumeItems), this.sfm.SetRedDotShow(!1), i = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(1), this.kfm.SetTalkInfoTextAndPlayAudio(i))
     }
     OnBeforeShow() {
-        this.afm.RefreshView(), this.S9_.Refresh(0 === this.hfm), this.zLm.RefreshNormal(), this.vEm(), this.yEm(), this.sfm.RefreshView()
+        this.afm.RefreshView(), this.S9_.Refresh(0 === this.hfm), this.SPm.RefreshNormal(), this.AEm(), this.DEm(), this.sfm.RefreshView()
     }
     OnAfterShow() {
         this.q0m(), this.JCm();
         let i = 13;
-        !this.hvm && this.uDm.has(this.ufm) && (i = this.uDm.get(this.ufm));
+        !this.hvm && this.RAm.has(this.ufm) && (i = this.RAm.get(this.ufm));
         var t = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(i);
         this.kfm.SetTalkInfoTextAndPlayAudio(t)
     }
@@ -154,20 +154,20 @@ class HonamiStoryLevelInfoView extends UiViewBase_1.UiViewBase {
         var i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvTowerUnLockTips) ?? !0;
         this._vm && i && ((i = new DifficultUnlockTipView_1.DifficultUnlockTipsData).Text = "HonamiStory_LevelUnlocked_6", UiManager_1.UiManager.OpenView("DifficultUnlockTipView", i), this.nfm.SetRedDotShow(!0), this.sfm.SetRedDotShow(!0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvTowerUnLockTogRedDot, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvTowerUnLockBtnGoRedDot, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvTowerUnLockTips, !1))
     }
-    vEm() {
+    AEm() {
         var i;
         this.hvm || (i = this.Wim.GetHonamiStoryAreaDataList().length, this.ufm <= i && this.Wim.GetHonamiStoryAreaData(this.ufm).IsAreaCanEnter && (this.ofm.SetRedDotShow(!0), this.sfm.SetRedDotShow(!0)))
     }
-    yEm() {
+    DEm() {
         LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvTowerUnLockTogRedDot) && this.nfm.SetRedDotShow(!0), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvTowerUnLockBtnGoRedDot) && this.sfm.SetRedDotShow(!0)
     }
     dfm(i) {
         switch (i) {
             case 0:
-                this.hfm = 0, this.ufm = this.lfm, this.ofm.GetTog.SetToggleState(1, !1), this.nfm.GetTog.SetToggleState(0, !1), this.cFm = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("HonamiSelectLvBg1");
+                this.hfm = 0, this.ufm = this.lfm, this.ofm.GetTog.SetToggleState(1, !1), this.nfm.GetTog.SetToggleState(0, !1), this.PNm = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("HonamiSelectLvBg1");
                 break;
             case 1:
-                this.hfm = 1, this.ufm = this._fm, this.ofm.GetTog.SetToggleState(0, !1), this.nfm.GetTog.SetToggleState(1, !1), this.cFm = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("HonamiSelectLvBg2")
+                this.hfm = 1, this.ufm = this._fm, this.ofm.GetTog.SetToggleState(0, !1), this.nfm.GetTog.SetToggleState(1, !1), this.PNm = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("HonamiSelectLvBg2")
         }
         this.Hea?.StopSequenceByKey("Switch"), this.Hea?.PlayLevelSequenceByName("Switch");
         var i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDangerLevelConfig(this.ufm),
@@ -199,10 +199,10 @@ class HonamiStoryLevelInfoView extends UiViewBase_1.UiViewBase {
                 t = 0;
             switch (this.hfm) {
                 case 0:
-                    i = this.ezm, t = this.tzm;
+                    i = this.qZm, t = this.OZm;
                     break;
                 case 1:
-                    i = this.izm, t = this.rzm
+                    i = this.GZm, t = this.FZm
             }
             e.SetSelfInteractive(this.ufm !== i), s.SetSelfInteractive(this.ufm !== t), this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a), h, !1)
         } else this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a), i, !1);
@@ -256,7 +256,7 @@ class TargetTog extends UiPanelBase_1.UiPanelBase {
 exports.TargetTog = TargetTog;
 class BtnGo extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.hgi = 0, this.vfm = 0, this.v0m = void 0, this.dvm = !1, this.U2m = new Map, this.yfm = () => {
+        super(...arguments), this.hgi = 0, this.vfm = 0, this.v0m = void 0, this.dvm = !1, this.kkm = new Map, this.yfm = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetAllRoleIdList();
             if (!t || 0 === t.length || t.every(i => 0 === i)) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_Tips_TeamUnderstaffed");
             else if (this.v0m) {
@@ -290,14 +290,14 @@ class BtnGo extends UiPanelBase_1.UiPanelBase {
         i && (this.vfm = i.OutCoinItemId)
     }
     SetCostData(i) {
-        this.U2m = i, this.RefreshView()
+        this.kkm = i, this.RefreshView()
     }
     RefreshView() {
         var i = this.GetTexture(3),
             t = this.GetText(4),
             e = this.GetItem(5);
         let s = this.v0m.GetCurSafeLeavePrice();
-        this.dvm && (s += this.U2m.get(this.vfm) ?? 0);
+        this.dvm && (s += this.kkm.get(this.vfm) ?? 0);
         var h = 0 < s,
             e = (e.SetUIActive(h), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.vfm));
         e && (this.SetTextureByPath(e.Icon, i), this.hgi = s, t.SetText(this.hgi.toString()), h = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.vfm) >= this.hgi, t.SetChangeColor(!h, t.changeColor))

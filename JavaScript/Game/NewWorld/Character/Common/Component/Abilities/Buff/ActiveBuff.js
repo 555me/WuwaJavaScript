@@ -16,7 +16,7 @@ const Stats_1 = require("../../../../../../../Core/Common/Stats"),
     MAX_POOL_COUNT = 100;
 class ActiveBuffInternal {
     constructor(t) {
-        this.TAe = t, this.tQo = ActiveBuffConfigs_1.INVALID_BUFF_HANDLE, this.PreMessageId = void 0, this.MessageId = -1n, this.iQo = "", this.oQo = void 0, this.f5l = !0, this.InstigatorIdInternal = ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, this.rQo = ActiveBuffConfigs_1.DEFAULT_GE_SERVER_ID, this.BuffTimeScaleMap = new Map, this.BuffTimeScale = 1, this.DurationTimer = void 0, this.y6o = 1, this.nQo = Stats_1.Stat.Create("ActiveBuff.ResetDurationTimer"), this.Hnf = 0, this.CB = 0, this.sQo = 0, this.j4l = 1, this.hQo = !1, this.lQo = 0, this._Qo = 0, this.PeriodInternal = 0, this.uQo = void 0, this.cQo = Stats_1.Stat.Create("ActiveBuff.ResetPeriodTimer"), this.mQo = !1, this.StackCountInternal = 0, this.StackLimitCount = 0, this.jGi = 0, this.dQo = [], this.StateModifiers = []
+        this.TAe = t, this.tQo = ActiveBuffConfigs_1.INVALID_BUFF_HANDLE, this.PreMessageId = void 0, this.MessageId = -1n, this.iQo = "", this.oQo = void 0, this.f5l = !0, this.InstigatorIdInternal = ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, this.rQo = ActiveBuffConfigs_1.DEFAULT_GE_SERVER_ID, this.BuffTimeScaleMap = new Map, this.BuffTimeScale = 1, this.DurationTimer = void 0, this.y6o = 1, this.nQo = Stats_1.Stat.Create("ActiveBuff.ResetDurationTimer"), this.lhf = 0, this.CB = 0, this.sQo = 0, this.j4l = 1, this.hQo = !1, this.lQo = 0, this._Qo = 0, this.PeriodInternal = 0, this.uQo = void 0, this.cQo = Stats_1.Stat.Create("ActiveBuff.ResetPeriodTimer"), this.mQo = !1, this.StackCountInternal = 0, this.StackLimitCount = 0, this.jGi = 0, this.dQo = [], this.StateModifiers = []
     }
     static AllocBuff(...t) {
         let i = this.BuffPool.pop();
@@ -26,7 +26,7 @@ class ActiveBuffInternal {
         t.IsValid() && t.Destroy(), t && this.BuffPool.length < MAX_POOL_COUNT && this.BuffPool.push(t)
     }
     AU(t, i, e, s, h, r, f, a, n, u, o) {
-        if (this.TAe = t, this.tQo = i, this.InstigatorIdInternal = e ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, this.oQo = s, this.iQo = s?.GetDebugName() ?? "unknown", this.f5l = o === Protocol_1.Aki.Protocol.uFs.Proto_Common && s.NeedCheck(t), this.rQo = h, this.MessageId = f ?? ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(), this.PreMessageId = r, this.jGi = a, this.StackCountInternal = n, this.mQo = !1, this.hQo = !1, this.StackLimitCount = t.StackLimitCount, this.Hnf = this.GetCurrentTime(), this.SetDuration(u), this.SetPeriod(), this.IsInstantBuff())
+        if (this.TAe = t, this.tQo = i, this.InstigatorIdInternal = e ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, this.oQo = s, this.iQo = s?.GetDebugName() ?? "unknown", this.f5l = o === Protocol_1.Aki.Protocol.uFs.Proto_Common && s.NeedCheck(t), this.rQo = h, this.MessageId = f ?? ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(), this.PreMessageId = r, this.jGi = a, this.StackCountInternal = n, this.mQo = !1, this.hQo = !1, this.StackLimitCount = t.StackLimitCount, this.lhf = this.GetCurrentTime(), this.SetDuration(u), this.SetPeriod(), this.IsInstantBuff())
             for (const l of this.Config.Modifiers) {
                 var c = l.AttributeId;
                 CharacterAttributeTypes_1.stateAttributeIds.has(c) ? this.g__(l) : this.p__(l)
@@ -35,7 +35,7 @@ class ActiveBuffInternal {
     }
     Destroy() {
         if (this.IsActive()) {
-            const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(215);
+            const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(217);
             i?.Valid && this.Config.GrantedTags?.forEach(t => {
                 i.TagContainer.UpdateExactTag(2, t, -this.StackCount)
             })
@@ -67,16 +67,16 @@ class ActiveBuffInternal {
         return this.InstigatorId ? ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity : void 0
     }
     GetInstigatorBuffComponent() {
-        if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(183)
+        if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(185)
     }
     GetInstigatorActorComponent() {
         if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(3)
     }
     GetInstigatorAttributeSet() {
-        if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(182)
+        if (this.InstigatorId) return ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.InstigatorId)?.Entity?.GetComponent(184)
     }
     GetOwnerAttributeSet() {
-        return this.oQo?.GetEntity()?.GetComponent(182)
+        return this.oQo?.GetEntity()?.GetComponent(184)
     }
     get Id() {
         return this.Config.Id ?? ActiveBuffConfigs_1.NULL_BUFF_ID
@@ -113,7 +113,7 @@ class ActiveBuffInternal {
         this.CQo(), this.y6o <= 0 || (this.sQo = t, this.CB = this.GetCurrentTime(), this.f5l && 0 < this.j4l && (t = this.sQo / this.j4l * CommonDefine_1.MILLIONSECOND_PER_SECOND, i = this.nQo, this.DurationTimer = t >= TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Delay(this.DurationCallback.bind(this), t, i, void 0, !1) : TimerSystem_1.TimerSystem.Next(this.DurationCallback.bind(this), i)))
     }
     get CreateTimestamp() {
-        return this.Hnf
+        return this.lhf
     }
     GetCurrentTime() {
         return Time_1.Time.Now
@@ -186,7 +186,7 @@ class ActiveBuffInternal {
     SetActivate(t) {
         if (this.mQo === t) return !1;
         this.mQo = t;
-        const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(215);
+        const i = this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(217);
         if (!i) return CombatLog_1.CombatLog.Error("Buff", this.GetOwner(), "buff更改激活状态时无法获取到持有者", ["handle", this.Handle], ["buffId", this.Id], ["持有者", this.oQo?.GetDebugName()]), !1;
         if (t) {
             if (ActiveBuffInternal.f__.Start(), this.ResetModifiers(), this.Config.GrantedTags?.forEach(t => {
@@ -210,7 +210,7 @@ class ActiveBuffInternal {
     SetStackCount(i, t) {
         var e = this.Config;
         const s = this.StackCountInternal,
-            h = (this.StackCountInternal = i, this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(215));
+            h = (this.StackCountInternal = i, this.GetOwnerBuffComponent()?.GetExactEntity()?.CheckGetComponent(217));
         h ? (0 === t && 0 === e.StackPeriodResetPolicy && this.SetPeriod(), this.ResetModifiers(), this.mQo && e.GrantedTags?.forEach(t => {
             GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t) && h.TagContainer.UpdateExactTag(2, t, i - s)
         })) : CombatLog_1.CombatLog.Error("Buff", this.GetOwner(), "buff更改层数时无法获取到持有者", ["handle", this.Handle], ["buffId", this.Id], ["持有者", this.oQo?.GetDebugName()])
@@ -220,7 +220,7 @@ class ActiveBuffInternal {
     }
     ClearModifiers() {
         ActiveBuffInternal.y__.Start(), this.StateModifiers.length = 0;
-        var t = this.GetOwner()?.GetComponent(181);
+        var t = this.GetOwner()?.GetComponent(183);
         if (0 < this.dQo.length && t) {
             for (const i of this.dQo) t.RemoveModifier(i[0], i[1]);
             this.dQo.length = 0
@@ -251,7 +251,7 @@ class ActiveBuffInternal {
     p__(i) {
         ActiveBuffInternal.E__.Start();
         var e = this.StackCountInternal ?? 1,
-            s = this.GetOwner()?.GetComponent(181);
+            s = this.GetOwner()?.GetComponent(183);
         if (s) {
             let t = 0;
             var h = i.AttributeId,

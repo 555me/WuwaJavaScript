@@ -58,8 +58,8 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
             t <= i ? this.Fnt() : ((s = this.GetItem(22)).SetUIActive(!0), s.SetStretchRight(this.vnt * (1 - t)), s.SetStretchLeft(this.vnt * i), this.GetUiNiagara(23).ActivateSystem(!0), this.bnt(26))
         }, this.Vnt = () => {
             this.bnt(31)
-        }, this.mLm = () => {
-            this.fLm(), this.gLm()
+        }, this.OLm = () => {
+            this.GLm(), this.FLm()
         }, this.Hnt = new Map, this.jnt = t => {
             t || this.Hide()
         }, this.Wnt = t => {
@@ -121,7 +121,7 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
         this.SPe.Clear(), this.SPe = void 0, this.ont.Reset(), this.ont = void 0, this.rnt.Reset(), this.rnt = void 0, 0 <= this.gnt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[boss血条]销毁时重置受击shader特效"), this.hst(0)), this.Qti && (this.Qti.Destroy(), this.Qti = void 0)
     }
     OnActivate() {
-        super.OnActivate(), this.Ent = this.HasFallDownTag, this.Mnt = this.GetItem(11).bIsUIActive, this.Tnt = this.GetSprite(4).bIsUIActive, this.Snt = this.GetSprite(18).bIsUIActive, this.rnt.InitVisible(this.Mnt), this.GetItem(11).SetAlpha(1), this.GetItem(11).SetUIItemScale(Vector_1.Vector.OneVector), this.jN1(), this.xnt(), this.Xnt(), this.$nt(), this.Pnt(), this.Ynt(), this.Jnt(), this.znt(), this.Znt(), this.est(), this.tst(), this.CLm(!0), this.dnt.SetUpdateCallback(this.Nnt, this.knt, this.Vnt), this.ont.SetVisible(!0, SHOW_VIEW_ANIM_TIME)
+        super.OnActivate(), this.Ent = this.HasFallDownTag, this.Mnt = this.GetItem(11).bIsUIActive, this.Tnt = this.GetSprite(4).bIsUIActive, this.Snt = this.GetSprite(18).bIsUIActive, this.rnt.InitVisible(this.Mnt), this.GetItem(11).SetAlpha(1), this.GetItem(11).SetUIItemScale(Vector_1.Vector.OneVector), this.jN1(), this.xnt(), this.Xnt(), this.$nt(), this.Pnt(), this.Ynt(), this.Jnt(), this.znt(), this.Znt(), this.est(), this.tst(), this.NLm(!0), this.dnt.SetUpdateCallback(this.Nnt, this.knt, this.Vnt), this.ont.SetVisible(!0, SHOW_VIEW_ANIM_TIME)
     }
     OnDeactivate() {
         super.OnDeactivate(), this.ist(), this.Ont(), this.Fnt(), this.dnt.Reset(), this.ost(), this.mkn.ClearAll(), this.Ent = !1, this.rnt?.Deactivate(), this.Qti?.Refresh(void 0)
@@ -160,7 +160,7 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
     }
     Pnt(t = !1) {
         var [i, s] = this.GetHpAndShieldPercent();
-        this.Cst(i), this.gst(s), t ? this.fst(i) : this.ist(), this.snt = i, this.fLm()
+        this.Cst(i), this.gst(s), t ? this.fst(i) : this.ist(), this.snt = i, this.GLm()
     }
     fst(t) {
         var i;
@@ -277,13 +277,13 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
             }
         }
     }
-    CLm(t = !1) {
-        this.GetUiNiagara(37).SetUIActive(!1), this.Qti && (this.Qti.Refresh(this.GetEntity()), this.fLm(), this.gLm(t), this.Qti.SetStateChangeCallback(this.mLm))
+    NLm(t = !1) {
+        this.GetUiNiagara(37).SetUIActive(!1), this.Qti && (this.Qti.Refresh(this.GetEntity()), this.GLm(), this.FLm(t), this.Qti.SetStateChangeCallback(this.OLm))
     }
-    fLm() {
+    GLm() {
         this.Qti && this.Qti.IsFullState() && this.GetSprite(36).SetFillAmount(this.snt)
     }
-    gLm(t = !1) {
+    FLm(t = !1) {
         this.Qti.IsInBreakAnim() && !t ? (this.GetItem(35).SetUIActive(!0), this.bnt(39)) : this.Qti.IsFullState() ? (this.GetItem(35).SetUIActive(!0), this.bnt(38)) : this.GetItem(35).SetUIActive(!1)
     }
     Qnt() {

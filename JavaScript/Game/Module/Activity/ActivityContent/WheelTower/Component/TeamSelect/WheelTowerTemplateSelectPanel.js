@@ -10,7 +10,7 @@ const UE = require("ue"),
     WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
 class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnTemplateSelect = void 0, this.xqe = void 0, this.adi = void 0, this.ECf = 0, this.Rtf = () => {
+        super(...arguments), this.OnTemplateSelect = void 0, this.xqe = void 0, this.adi = void 0, this.syf = 0, this.xrf = () => {
             var e = new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem;
             return e.SetToggleClickCallback(this.N8e), e
         }, this.N8e = e => {
@@ -30,7 +30,7 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
             }
             t.push(...s);
             e = 0 < t.length;
-            this.xqe?.ContentItem?.SetUIActive(e), e && (this.ECf = t[0], this.xqe.RefreshByData(t))
+            this.xqe?.ContentItem?.SetUIActive(e), e && (this.syf = t[0], this.xqe.RefreshByData(t))
         }
     }
     OnRegisterComponent() {
@@ -40,7 +40,7 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.Rtf);
+        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.xrf);
         var e = this.GetItem(1);
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(e, this.Hlo)
     }
@@ -49,7 +49,7 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
         this.adi?.UpdateData(5, e)
     }
     GetFirstRoleId() {
-        return this.ECf
+        return this.syf
     }
     OnlyRefreshScroll() {
         this.xqe.GetGenericLayout()?.RefreshWithoutDataSync()

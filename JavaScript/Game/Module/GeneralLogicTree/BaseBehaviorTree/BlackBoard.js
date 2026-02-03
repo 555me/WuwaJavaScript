@@ -21,13 +21,23 @@ const UE = require("ue"),
     BehaviorTreeTagComponent_1 = require("./BehaviorTreeTagComponent");
 class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
     constructor() {
-        super(...arguments), this.gQt = 0, this.fQt = 0, this.MarkType = 12, this.TrackSource = 0, this.MapMarkResident = !1, this.UseInnerTrackIconId = !1, this.OnlineType = "", this.ZU_ = 0, this.CurrentDungeonId = 0, this.ChangeCurrentDungeonIdNodeId = 0, this.IsTracking = !1, this.IsSleeping = !1, this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid, this.TreeIncId = BigInt(0), this.TreeConfigId = 0, this.GDa = [], this.ODa = new Map, this.kDa = new Set, this.fZ = new Map, this.pQt = new Map, this.vQt = new Map, this.G7u = new Map, this.gKs = new Map, this.UiTrackTextInfo = new GeneralLogicTreeDefine_1.TreeTrackTextExpressionInfo, this.SilentAreaShowInfo = [], this.ModifyTrackAreaConfig = [], this.RollbackPoint = 0, this.NoExpression = !1, this.TrackViewModel = "All", this.GetNodeConfig = e => {
+        super(...arguments), this.gQt = 0, this.fQt = 0, this.MarkType = 12, this.TrackSource = 0, this.MapMarkResident = !1, this.UseInnerTrackIconId = !1, this.OnlineType = "", this.ZU_ = 0, this.CurrentDungeonId = 0, this.ChangeCurrentDungeonIdNodeId = 0, this.IsTracking = !1, this.IsSleeping = !1, this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid, this.TreeIncId = BigInt(0), this.TreeConfigId = 0, this.BoundParentTreeId = void 0, this.GDa = [], this.ODa = new Map, this.kDa = new Set, this.fZ = new Map, this.pQt = new Map, this.vQt = new Map, this.G7u = new Map, this.gKs = new Map, this.UiTrackTextInfo = new GeneralLogicTreeDefine_1.TreeTrackTextExpressionInfo, this.SilentAreaShowInfo = [], this.ModifyTrackAreaConfig = [], this.RollbackPoint = 0, this.NoExpression = !1, this.TrackViewModel = "All", this.GetNodeConfig = e => {
             var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetNodeConfig(this.BtType, this.TreeConfigId, e);
             return t || Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到节点配置", ["行为树类型", GeneralLogicTreeDefine_1.btTypeLogString[this.BtType]], ["行为树Id", this.TreeConfigId], ["节点Id", e]), t
         }
     }
     get TaskMarkTableId() {
+        if (this.IsTrackBoundToParent) {
+            var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.BoundParentTreeId);
+            if (e) return e.GetBlackBoard().TaskMarkTableId
+        }
         return !this.UseInnerTrackIconId && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.IsChallengeUi() ? GeneralLogicTreeDefine_1.CHALLENGELEVELPLAY_TRACKICONID : this.fQt
+    }
+    get IsTrackBoundToParent() {
+        return void 0 !== this.BoundParentTreeId
+    }
+    get IsBindingLevelPlayTrack() {
+        return ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId)?.BindingExpressionHolder?.IsValid() ?? !1
     }
     get DungeonId() {
         return this.CurrentDungeonId
@@ -173,8 +183,12 @@ class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
         return this.ContainTag(11)
     }
     CreateShowData(e = !0) {
+        var t;
+        return this.ContainTag(17) && (t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId))?.BindingExpressionHolder?.IsValid() ? t.BindingExpressionHolder.GetShowData(e) : this.CreateOriginalShowData(e)
+    }
+    CreateOriginalShowData(e = !0) {
         var t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)?.NameKey : void 0;
-        if (!e) return MissionViewDefine_1.BehaviorTreeViewShowData.Create(this.BtType, this.TreeIncId, this.TreeConfigId, this.IsChallengeUi(), this.TaskMarkTableId, this.ZU_, t, this.UiTrackTextInfo.MainTitle, this.UiTrackTextInfo.SubTitles);
+        if (!e) return MissionViewDefine_1.BehaviorTreeViewShowData.Create(this.BtType, this.TreeIncId, this.TreeConfigId, this.IsChallengeUi(), this.TaskMarkTableId, this.ZU_, t, this.UiTrackTextInfo.MainTitle, this.UiTrackTextInfo.SubTitles, this.BoundParentTreeId);
         let i = void 0;
         var r, e = this.UiTrackTextInfo.MainTitle;
         e && !this.pCc(e) && (r = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.TidTitle), StringUtils_1.StringUtils.IsBlank(r) || (i = e));
@@ -196,7 +210,7 @@ class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
                     } else s.push(a)
                 } 1 !== s.length || i || (i = s[0], s.length = 0)
         }
-        return MissionViewDefine_1.BehaviorTreeViewShowData.Create(this.BtType, this.TreeIncId, this.TreeConfigId, this.IsChallengeUi(), this.TaskMarkTableId, this.ZU_, t, i, s)
+        return MissionViewDefine_1.BehaviorTreeViewShowData.Create(this.BtType, this.TreeIncId, this.TreeConfigId, this.IsChallengeUi(), this.TaskMarkTableId, this.ZU_, t, i, s, this.BoundParentTreeId)
     }
     pCc(e) {
         return e.QuestScheduleType?.Type === IQuest_1.EQuestScheduleType.ChildQuestCompleted && !!(e = this.GetNode(e.QuestScheduleType.ChildQuestId)) && e.ContainTag(1)

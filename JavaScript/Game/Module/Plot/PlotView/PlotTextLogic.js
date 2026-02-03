@@ -51,17 +51,17 @@ class PlotAudioDelegate {
 exports.PlotAudioDelegate = PlotAudioDelegate;
 class PlotTextCommonLogic {
     constructor(t, i, s, e, o, h, r, n, l, a, _, d, m) {
-        this.PlotItem = t, this.NpcName = i, this.NpcTitle = s, this.PlotContent = e, this.LineItem = o, this.TextScrollView = h, this.Parent = r, this.LayOutBase = n, this.OptionItemBase = l, this.OptionLimitBar = a, this.UiViewSequence = _, this.BlockOption = d, this.OptionAdjustItem = m, this.CurrentContent = void 0, this.$bn = "", this.Nra = 0, this.znu = void 0, this.ceo = void 0, this.neo = void 0, this.meo = !1, this.CurOption = new Array, this.QMa = void 0, this.WUm = 0, this.QUm = 0, this.KUm = -1, this.XUm = !1, this.MuteTimeLimitedOption = !1, this.YUm = !1, this.TRn = () => {
+        this.PlotItem = t, this.NpcName = i, this.NpcTitle = s, this.PlotContent = e, this.LineItem = o, this.TextScrollView = h, this.Parent = r, this.LayOutBase = n, this.OptionItemBase = l, this.OptionLimitBar = a, this.UiViewSequence = _, this.BlockOption = d, this.OptionAdjustItem = m, this.CurrentContent = void 0, this.$bn = "", this.Nra = 0, this.znu = void 0, this.ceo = void 0, this.neo = void 0, this.meo = !1, this.CurOption = new Array, this.QMa = void 0, this.vxm = 0, this.yxm = 0, this.Sxm = -1, this.Mxm = !1, this.MuteTimeLimitedOption = !1, this.Exm = !1, this.TRn = () => {
             this.meo || (this.ceo?.SetActive(!1), this.OptionLimitBar?.GetRootComponent().SetUIActive(!1))
         }, this.beo = () => {
             var t = new PlotOptionItem_1.PlotOptionItem(this.Parent);
-            return t.BindOnHover(this.qeo), t.BindOnUnHover(this.zUm), t
-        }, this.zUm = t => {
-            this.YUm || t.SetSelectedDisplay(!1)
+            return t.BindOnHover(this.qeo), t.BindOnUnHover(this.Ixm), t
+        }, this.Ixm = t => {
+            this.Exm || t.SetSelectedDisplay(!1)
         }, this.qeo = t => {
             this.neo?.SetSelectedDisplay(!1), (this.neo = t).SetSelectedDisplay(!0)
         }, this.Geo = () => {
-            if (this.YUm) {
+            if (this.Exm) {
                 this.neo?.SetSelectedDisplay(!1);
                 var i = this.ceo.GetDisplayGridEndIndex();
                 for (let t = 0; t <= i; t++) {
@@ -69,8 +69,8 @@ class PlotTextCommonLogic {
                     if (s?.GetActive() && !(t < i && s.CheckToggleGray())) return this.neo = s, this.neo?.SetSelectedDisplay(!0), void UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(this.neo.GetToggleItem().GetRootComponent(), !0)
                 }
             }
-        }, this.JUm = () => {
-            this.ZUm(!1)
+        }, this.Txm = () => {
+            this.bxm(!1)
         }, this.PlayDelayTime = void 0, this.K2n = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.uZi = void 0, this.Q2n = 1, this.X2n = !1, this.y$t = !1, this.$2n = !1, this.Y2n = void 0, this.Fbn = 0, this.Vbn = 0, this.Hbn = void 0, this.jbn = void 0, this.Wbn = () => {
             if (this.Y2n = void 0, this.Kbn(), this.TextScrollView) {
                 var e = this.PlotContent.GetTextRenderSize().Y,
@@ -102,7 +102,7 @@ class PlotTextCommonLogic {
             }, 100)
         }, this.cZi = void 0, this.mZi = void 0, this.SubtitleAnimationTimer = void 0, this.IsInteraction = !1, this.IsTextAnimPlaying = !1, this.dZi = void 0, this.CZi = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 打字机结束"), this.cZi.GetPlayTween().from = 1, this.gZi(), this.IsTextAnimPlaying = !1, this.y$t = !0, this.dZi?.()
-        }, this.fZi = void 0, this.PlotItem.SetUIActive(!1), this.LineItem.SetUIActive(!1), this.cZi = this.PlotContent.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.mZi = this.PlotContent.GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio, this.Nra = h?.GetRootComponent()?.GetHeight() ?? 174, this.meo = !1, this.OptionLimitBar?.GetRootComponent().SetUIActive(!1), this.BlockOption?.SetUIActive(!1), this.LayOutBase && this.OptionItemBase && (this.OptionItemBase.SetUIActive(!1), this.LayOutBase.RootUIComp.SetAlpha(1), this.ceo = new GenericLayout_1.GenericLayout(this.LayOutBase, this.beo, this.OptionItemBase.GetOwner()), this.ceo.SetActive(!1)), this.UiViewSequence?.AddSequenceFinishEvent("ChoiceClose", this.TRn), this.YUm = this.Parent instanceof PlotView_1.PlotView
+        }, this.fZi = void 0, this.PlotItem.SetUIActive(!1), this.LineItem.SetUIActive(!1), this.cZi = this.PlotContent.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.mZi = this.PlotContent.GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio, this.Nra = h?.GetRootComponent()?.GetHeight() ?? 174, this.meo = !1, this.OptionLimitBar?.GetRootComponent().SetUIActive(!1), this.BlockOption?.SetUIActive(!1), this.LayOutBase && this.OptionItemBase && (this.OptionItemBase.SetUIActive(!1), this.LayOutBase.RootUIComp.SetAlpha(1), this.ceo = new GenericLayout_1.GenericLayout(this.LayOutBase, this.beo, this.OptionItemBase.GetOwner()), this.ceo.SetActive(!1)), this.UiViewSequence?.AddSequenceFinishEvent("ChoiceClose", this.TRn), this.Exm = this.Parent instanceof PlotView_1.PlotView
     }
     get Options() {
         return this.ceo?.GetLayoutItemList()
@@ -120,7 +120,7 @@ class PlotTextCommonLogic {
         this.gZi(), this.ClearCurPlayAudio(), ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon && (ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon = !1, this.fZi?.Destroy(), this.fZi = void 0), this.Y2n?.Remove(), this.Y2n = void 0, this.Kbn(), this.b1u(!1), this.znu = void 0
     }
     ShowOptions() {
-        this.HasOptions && (ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.SetOptionsShow(!0), this.CurOption = this.jeo(this.CurrentContent.Options), this.ceo.RefreshByData(this.CurOption, this.Geo), this.exm())
+        this.HasOptions && (ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.SetOptionsShow(!0), this.CurOption = this.jeo(this.CurrentContent.Options), this.ceo.RefreshByData(this.CurOption, this.Geo), this.Rxm())
     }
     ClearOptions() {
         this.CurOption.length = 0, this.SetOptionsShow(!1), this.neo = void 0
@@ -139,19 +139,19 @@ class PlotTextCommonLogic {
                 Config: e,
                 ConditionCheck: o,
                 OnClick: () => {
-                    this.JUm()
+                    this.Txm()
                 }
             })
         }
         return s
     }
-    exm() {
+    Rxm() {
         var t;
-        this.CurOption && this.CurrentContent?.TimeLimitOptionGroup && "Default" === this.CurrentContent.TimeLimitOptionGroup.Style.Type && ((t = this.CurrentContent.TimeLimitOptionGroup.Style).TimeLimit <= 0 || t.TimeoutOptionIndex >= this.CurrentContent.Options.length || t.TimeoutOptionIndex < 0 ? ControllerHolder_1.ControllerHolder.FlowController.LogError("限时选项配置错误") : (this.KUm = t.TimeoutOptionIndex, this.WUm = t.TimeLimit * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.QUm = 0, this.OptionLimitBar?.GetRootComponent().SetUIActive(!0), this.OptionLimitBar?.SetValue(1), this.XUm = !0))
+        this.CurOption && this.CurrentContent?.TimeLimitOptionGroup && "Default" === this.CurrentContent.TimeLimitOptionGroup.Style.Type && ((t = this.CurrentContent.TimeLimitOptionGroup.Style).TimeLimit <= 0 || t.TimeoutOptionIndex >= this.CurrentContent.Options.length || t.TimeoutOptionIndex < 0 ? ControllerHolder_1.ControllerHolder.FlowController.LogError("限时选项配置错误") : (this.Sxm = t.TimeoutOptionIndex, this.vxm = t.TimeLimit * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.yxm = 0, this.OptionLimitBar?.GetRootComponent().SetUIActive(!0), this.OptionLimitBar?.SetValue(1), this.Mxm = !0))
     }
-    ZUm(t = !1) {
+    bxm(t = !1) {
         var i;
-        this.XUm && (this.XUm = !1, t && ((i = this.Options.find(t => t.OptionIndex === this.KUm)) ? i.OptionClick() : (ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.CurrentContent.Id, this.KUm), i = this.CurrentContent.Options[this.KUm], ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.KUm, i.Actions))), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[Subtitle] 限时选项完成", ["id", this.CurrentContent.Id], ["bSelected", t]), this.WUm = 0, this.QUm = 0, this.KUm = -1)
+        this.Mxm && (this.Mxm = !1, t && ((i = this.Options.find(t => t.OptionIndex === this.Sxm)) ? i.OptionClick() : (ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.CurrentContent.Id, this.Sxm), i = this.CurrentContent.Options[this.Sxm], ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.Sxm, i.Actions))), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[Subtitle] 限时选项完成", ["id", this.CurrentContent.Id], ["bSelected", t]), this.vxm = 0, this.yxm = 0, this.Sxm = -1)
     }
     InitInteractOptions() {
         var t;
@@ -307,7 +307,7 @@ class PlotTextCommonLogic {
         ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon && (ModelManager_1.ModelManager.PlotModel.IsShowingHeadIcon = !1, await this.fZi.CloseAsync(), this.fZi = void 0)
     }
     OnTick(t) {
-        this.XUm && !this.MuteTimeLimitedOption && (this.QUm += t, this.OptionLimitBar?.SetValue(1 - this.QUm / this.WUm), this.QUm >= this.WUm) && this.ZUm(!0)
+        this.Mxm && !this.MuteTimeLimitedOption && (this.yxm += t, this.OptionLimitBar?.SetValue(1 - this.yxm / this.vxm), this.yxm >= this.vxm) && this.bxm(!0)
     }
 }(exports.PlotTextCommonLogic = PlotTextCommonLogic).Ybn = 0;
 //# sourceMappingURL=PlotTextLogic.js.map

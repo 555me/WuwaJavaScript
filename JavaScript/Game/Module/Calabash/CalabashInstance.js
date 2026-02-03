@@ -5,10 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../Manager/ConfigManager");
 class CalabashInstance {
     constructor() {
-        this.Wft = 0, this.UQ = 10, this.Kft = 0, this.Qft = 0, this.VBm = 0, this.Xft = new Map, this.$ft = new Map, this.Yft = new Set
+        this.Wft = 0, this.UQ = 10, this.Kft = 0, this.Qft = 0, this.$2m = 0, this.Xft = new Map, this.$ft = new Map, this.Yft = new Set
     }
     SetBaseInfo(t) {
-        this.CalabashCurrentLevel = t.F6n, this.CalabashCurrentExp = t.U8n, this.CalabashMaxLevel = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashMaxLevel(), this.IdentifyGuaranteeCount = t.vLs, this.LowCostIdentifyGuaranteeCount = t.Yxm, this.SetUnlockCalabashDevelopRewards(t.fLs)
+        this.CalabashCurrentLevel = t.F6n, this.CalabashCurrentExp = t.U8n, this.CalabashMaxLevel = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashMaxLevel(), this.IdentifyGuaranteeCount = t.vLs, this.LowCostIdentifyGuaranteeCount = t.IBm, this.SetUnlockCalabashDevelopRewards(t.fLs)
     }
     SetConfigInfo(t) {
         for (const s of Object.keys(t.SLs)) {
@@ -41,10 +41,10 @@ class CalabashInstance {
         return this.Qft
     }
     set LowCostIdentifyGuaranteeCount(t) {
-        this.VBm = t
+        this.$2m = t
     }
     get LowCostIdentifyGuaranteeCount() {
-        return this.VBm
+        return this.$2m
     }
     SetUnlockCalabashDevelopRewards(t) {
         this.$ft.clear();

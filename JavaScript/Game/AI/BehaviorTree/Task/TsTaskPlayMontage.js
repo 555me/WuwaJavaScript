@@ -19,20 +19,20 @@ class TsTaskPlayMontage extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(t, s) {
         this.InitTsVariables();
         var i = t.AiController;
-        i ? (this.Entity = i.CharActorComp.Entity, ServerGmController_1.ServerGmController.AnimalDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug PlayMontage", ["Tree", this.TreeAsset?.GetName()], ["TsMontage", this.TsMontage]), "" === this.TsMontage ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 29, "播放蒙太奇未配置", ["ConfigID", this.Entity?.GetComponent(0)?.GetPbDataId()], ["BehaviorTree", this.TreeAsset.GetName()]), this.FinishExecute(!0)) : (this.InteractComponent = this.Entity.GetComponent(207), this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!1, "TsTaskPlayMontage ReceiveExecuteAI"), this.PlayMontageByPerformComp())) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!0))
+        i ? (this.Entity = i.CharActorComp.Entity, ServerGmController_1.ServerGmController.AnimalDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug PlayMontage", ["Tree", this.TreeAsset?.GetName()], ["TsMontage", this.TsMontage]), "" === this.TsMontage ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 29, "播放蒙太奇未配置", ["ConfigID", this.Entity?.GetComponent(0)?.GetPbDataId()], ["BehaviorTree", this.TreeAsset.GetName()]), this.FinishExecute(!0)) : (this.InteractComponent = this.Entity.GetComponent(209), this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!1, "TsTaskPlayMontage ReceiveExecuteAI"), this.PlayMontageByPerformComp())) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!0))
     }
     OnAbort() {
-        this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!0, "TsTaskPlayMontage OnClear"), this.InteractComponent = void 0, (this.Entity?.GetComponent(47))?.VolatileMontageStopByLoad(3, this.PlayingMontageId, this.TsKeepMontageWhenEnd ? 1 : 0), this.PlayingMontageId = -1
+        this.TsMaskInteract && this.InteractComponent && this.InteractComponent.SetInteractionState(!0, "TsTaskPlayMontage OnClear"), this.InteractComponent = void 0, (this.Entity?.GetComponent(49))?.VolatileMontageStopByLoad(3, this.PlayingMontageId, this.TsKeepMontageWhenEnd ? 1 : 0), this.PlayingMontageId = -1
     }
     PlayMontageByPerformComp() {
         var t = ServerGmController_1.ServerGmController.AnimalDebug,
-            s = this.Entity.GetComponent(47),
+            s = this.Entity.GetComponent(49),
             i = {
                 InitStateName: this.TsInitStateName,
                 EndStateName: this.TsEndStateName
             };
         this.PlayingMontageId = s.VolatileMontagePlayByLoad(3, this.TsMontage, i, t => {
-            (this.Entity?.GetComponent(197))?.ExpressionController?.ChangeFaceForExpression(t, this.TsExpressionId)
+            (this.Entity?.GetComponent(199))?.ExpressionController?.ChangeFaceForExpression(t, this.TsExpressionId)
         }, () => {
             ServerGmController_1.ServerGmController.AnimalDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug PlayMontage3"), this.FinishExecute(!0)
         }, this.TsLoopDuration, this.TsRepeatTimes), t && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug PlayMontage2", ["PlayingMontageId", this.PlayingMontageId]), this.PlayingMontageId < 0 && this.FinishExecute(!0)

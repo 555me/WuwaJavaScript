@@ -26,8 +26,8 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
         super(...arguments), this.nye = () => {
             let e = void 0;
             ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? this.zca() : UiManager_1.UiManager.IsViewOpen("DirectTrainProView") || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "尝试开启直通车 (OnWorldDone)"), e = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.TryOpenPro()), e ? e.finally(() => {
-                this.Z8f()
-            }) : this.Z8f()
+                this.czf()
+            }) : this.czf()
         }, this.itt = e => {
             var i;
             ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? void 0 !== (i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && i.Type === Protocol_1.Aki.Protocol.uks.Proto_ThroughTrain && i.Id === e && (i = i?.IsUnLock(), this.hU_.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ActivityOpen, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnActivityUpdate", ["activityId", e], ["ready", i], ["showing Activity", ModelManager_1.ModelManager.ActivityModel.HaveShowingActivity()]), i) && this.zca() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "直通车收到刷新活动协议时，活动功能还没有开启")
@@ -49,10 +49,10 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
         return !0
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.Register(17631, this.lU_), Net_1.Net.Register(28420, this.KB1), Net_1.Net.Register(24776, this.XB1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.Register(24785, this.lU_), Net_1.Net.Register(16990, this.KB1), Net_1.Net.Register(18481, this.XB1)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.UnRegister(17631), Net_1.Net.UnRegister(28420), Net_1.Net.UnRegister(24776)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.UnRegister(24785), Net_1.Net.UnRegister(16990), Net_1.Net.UnRegister(18481)
     }
     OnOpenView(e) {}
     OnCreateActivityData(e) {
@@ -67,7 +67,7 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
     get hU_() {
         return ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.DirectTrainStartConditionMap
     }
-    Z8f() {
+    czf() {
         ModelManager_1.ModelManager.ActivityDirectTrainModel.HasInitData() || ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.RequestDirectTrainInfoBeforeActivityOpen().then(e => {
             ModelManager_1.ModelManager.ActivityDirectTrainModel.LoadDataFromInfoProto(e)
         })

@@ -58,18 +58,18 @@ class HonamiStoryItemTipsBase extends UiPanelBase_1.UiPanelBase {
             var i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic(),
                 t = HonamiStoryDefine_1.HonamiBackpackTypeMap.get(this.BackpackType);
             i?.SetLogicState(3, this.ItemData, t), this.SetTipsVisible(!1)
-        }, this.zIm = () => {
+        }, this.lTm = () => {
             this.SetEnable(!0)
-        }, this.JIm = () => {
+        }, this._Tm = () => {
             this.SetEnable(!1)
         }, this.OnLayoutUpdate = () => {
             var i = this.RootItem.GetHeight();
             i !== this.UpdateHeight && (this.UpdateHeight = i, this.SetAutoLocation(this.GridLoc, this.GridSize))
-        }, this.JNm = i => {
+        }, this.C4m = i => {
             var t;
             this.ItemData && 2 !== this.ItemData.GetItemType() && (t = this.ItemData) && (t = t.GetBuffTempIdList(), this.SkillLayout?.RefreshByDataDirectlySync(t))
         }, this.Etl = (i, t) => {
-            this.z_f()
+            this.Xcf()
         }
     }
     OnRegisterComponent() {
@@ -105,7 +105,7 @@ class HonamiStoryItemTipsBase extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeCreateImplement() {
-        this.yvm = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.yvm), this.yvm.AddSequenceFinishEvent("Close", this.JIm), this.yvm.AddSequenceStartEvent("Start", this.zIm)
+        this.yvm = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.yvm), this.yvm.AddSequenceFinishEvent("Close", this._Tm), this.yvm.AddSequenceStartEvent("Start", this.lTm)
     }
     async OnBeforeStartAsync() {
         var i = [],
@@ -116,10 +116,10 @@ class HonamiStoryItemTipsBase extends UiPanelBase_1.UiPanelBase {
         this.GetTexture(4)?.SetUIActive(!0 === i), this.GetText(5)?.SetUIActive(!0 === i), i && (t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData().Id, i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryActivityConfig(t), this.SetItemIcon(this.GetTexture(4), i.OutCoinItemId))
     }
     OnStart() {
-        this.SideButtonWidth = this.GetItem(19)?.Width ?? 0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.JNm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl)
+        this.SideButtonWidth = this.GetItem(19)?.Width ?? 0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.C4m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.JNm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl), this.ButtonRightA = void 0, this.ButtonLeftA = void 0, this.ButtonLeftB = void 0, this.ButtonRightB = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.C4m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl), this.ButtonRightA = void 0, this.ButtonLeftA = void 0, this.ButtonLeftB = void 0, this.ButtonRightB = void 0
     }
     InitButtonState() {
         this.ConfirmQuick = new ButtonItem_1.ButtonItem(this.GetItem(15)), this.ConfirmQuick.SetFunction(this.vHd), this.ConfirmQuick.SetLocalTextNew("HonamiStory_Tips_QuickEquipped"), this.ConfirmRight = new ButtonItem_1.ButtonItem(this.GetItem(14)), this.ConfirmRight.SetFunction(this.iGu);
@@ -146,7 +146,7 @@ class HonamiStoryItemTipsBase extends UiPanelBase_1.UiPanelBase {
         var r = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic();
         if (i === this.ItemData) return this.ItemData = void 0, this.OnClickedMask(), !1;
         this.OnHideCb && this.OnHideCb(), this.GridLoc = o, this.GridSize = h, this.OnHideCb = e, this.SetTipsVisible(!0);
-        o = 1 === i.GetItemType() ? 2 : 1, h = 1 === i.GetItemType() ? i : void 0, e = HonamiStoryDefine_1.HonamiBackpackTypeMap.get(t), r.SetLogicState(o, h, e), this.CurrentPos = s, this.ItemData = i, this.BackpackType = t, this.RefreshButton(i, t), this.z_f(), r = i.GetName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r), o = i.GetDesc(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o), this.GetItem(7)?.SetUIActive(!1), h = 1 === i.GetItemType() ? "SP_TipsTypeIcon1" : "SP_TipsTypeIcon2", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h);
+        o = 1 === i.GetItemType() ? 2 : 1, h = 1 === i.GetItemType() ? i : void 0, e = HonamiStoryDefine_1.HonamiBackpackTypeMap.get(t), r.SetLogicState(o, h, e), this.CurrentPos = s, this.ItemData = i, this.BackpackType = t, this.RefreshButton(i, t), this.Xcf(), r = i.GetName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r), o = i.GetDesc(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o), this.GetItem(7)?.SetUIActive(!1), h = 1 === i.GetItemType() ? "SP_TipsTypeIcon1" : "SP_TipsTypeIcon2", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h);
         this.SetSpriteByPath(e, this.GetSprite(2), !1);
         let n = PublicUtil_1.PublicUtil.GetConfigTextByKey(i.GetItemTypeText());
         Info_1.Info.IsBuildShipping || (n += " ID:" + i.GetItemId(), 1 === i.GetItemType() && (s = i, n += ` Type:${i.GetSubType()} Power:` + s.GetBaseEnhance())), this.GetText(3)?.SetText(n);
@@ -208,7 +208,7 @@ class HonamiStoryItemTipsBase extends UiPanelBase_1.UiPanelBase {
         var i;
         this.ItemData.IsLock() ? (this.SetTipsVisible(!1), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_TryDiscardLockItem"), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)) : (i = 1 === this.BackpackType ? 2 : 4, !ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic().IsBackpackView() ? ModelManager_1.ModelManager.HonamiStoryModel.SetItemIntoBag(this.ItemData, i, 3) && (this.SetTipsVisible(!1), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)) : (HonamiStoryController_1.HonamiStoryController.RequestDiscardItem(this.ItemData, i), this.SetTipsVisible(!1), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)))
     }
-    z_f() {
+    Xcf() {
         if (Info_1.Info.IsInGamepad()) this.GetItem(24)?.SetUIActive(!1);
         else {
             var t = 2 === this.ItemData.GetItemType(),

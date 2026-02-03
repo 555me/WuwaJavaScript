@@ -62,7 +62,7 @@ class EnvironmentalPerceptionController extends ControllerBase_1.ControllerBase 
     }
 }
 exports.EnvironmentalPerceptionController = EnvironmentalPerceptionController, (_a = EnvironmentalPerceptionController).zvr = TICK_INTERNVAL, EnvironmentalPerceptionController.Gce = void 0, EnvironmentalPerceptionController.Lie = void 0, EnvironmentalPerceptionController.Jvr = void 0, EnvironmentalPerceptionController.xie = (e, t) => {
-    _a.Lie && _a.Lie.RemoveTagAddOrRemoveListener(1996802261, _a.v7e), _a.Gce = EntitySystem_1.EntitySystem.GetComponent(e.Id, 187), _a.Lie = EntitySystem_1.EntitySystem.GetComponent(e.Id, 215), _a.Lie?.AddTagAddOrRemoveListener(1996802261, _a.v7e)
+    _a.Lie && _a.Lie.RemoveTagAddOrRemoveListener(1996802261, _a.v7e), _a.Gce = EntitySystem_1.EntitySystem.GetComponent(e.Id, 189), _a.Lie = EntitySystem_1.EntitySystem.GetComponent(e.Id, 217), _a.Lie?.AddTagAddOrRemoveListener(1996802261, _a.v7e)
 }, EnvironmentalPerceptionController.Zvr = !1, EnvironmentalPerceptionController.v7e = (e, t) => {
     _a.Zvr = t
 }, EnvironmentalPerceptionController.oMr = () => new PlayerPerceptionEvent_1.PlayerPerceptionEvent, EnvironmentalPerceptionController.tMr = new Pool_1.Pool(PERCEPTION_EVENT_POOL_CAPACITY, _a.oMr), EnvironmentalPerceptionController.rMr = () => new PerceptionRange_1.PerceptionRange, EnvironmentalPerceptionController.iMr = new Pool_1.Pool(PERCEPTION_EVENT_POOL_CAPACITY, _a.rMr);

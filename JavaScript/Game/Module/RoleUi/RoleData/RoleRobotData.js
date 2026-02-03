@@ -33,19 +33,20 @@ class RoleRobotData extends RoleDataBase_1.RoleDataBase {
             t = this.GetRoleConfig().SkillId,
             r = this.GetRoleId(),
             i = ModelManager_1.ModelManager.RoleModel.ClientCheckRoleIsUpgradeLightMainRole(r);
-        for (const g of e.GetSkillList()) {
-            var n = this.__o(g.Id),
+        for (const l of e.GetSkillList()) {
+            var n = this.__o(l.Id),
                 n = n < a.UnlockSkillLevel ? n : a.UnlockSkillLevel,
-                o = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndSkillId(t, g.Id);
-            (o || i) && (3 === o?.NodeType ? e.SetSkillLevel(g.Id, 0) : e.SetSkillLevel(g.Id, n), e.SetSkillReferenceMapBySkillId(g.Id))
+                o = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndSkillId(t, l.Id);
+            (o || i) && (3 === o?.NodeType ? e.SetSkillLevel(l.Id, 0) : e.SetSkillLevel(l.Id, n), e.SetSkillReferenceMapBySkillId(l.Id))
         }
-        var s = [];
-        for (const h of a.UnlockSkillNodeList) {
-            var l = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(t, h),
-                _ = l?.NodeType;
-            4 !== _ && 3 !== _ || s.push(new SkillNodeDataInfo_1.SkillNodeDataInfo(l.Id, !0, l.SkillId))
-        }
-        0 < s.length && e.SetSkillNodeStateData(s)
+        var s = new Map;
+        for (const _ of a.UnlockSkillNodeList) this.yVg(t, _, s);
+        this.yVg(t, 8, s), this.yVg(t, 17, s), e.SetSkillNodeStateData(s)
+    }
+    yVg(a, e, t) {
+        var a = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(a, e),
+            e = a?.NodeType;
+        4 !== e && 3 !== e || (e = a.Id, a = new SkillNodeDataInfo_1.SkillNodeDataInfo(e, !0, a.SkillId), t.set(e, a))
     }
     __o(a) {
         a = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillLevelConfigList(a)), a.sort((a, e) => a.Id - e.Id), a = a[a.length - 1];

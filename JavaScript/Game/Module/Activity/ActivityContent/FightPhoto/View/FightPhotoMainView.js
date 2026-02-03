@@ -28,7 +28,7 @@ const UE = require("ue"),
     TEAM_MAX_NUMBER = 3;
 class FightPhotoMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.W9d = void 0, this.Hwl = void 0, this.mDm = [], this.B0m = !1, this.hLt = -1, this.lqe = void 0, this.wVl = void 0, this.ELo = void 0, this.GLl = void 0, this.IPd = void 0, this.tFe = void 0, this.ILo = (t, i, e) => {
+        super(...arguments), this.CNe = void 0, this.W9d = void 0, this.Hwl = void 0, this.zAm = [], this.B0m = !1, this.hLt = -1, this.lqe = void 0, this.wVl = void 0, this.ELo = void 0, this.GLl = void 0, this.IPd = void 0, this.tFe = void 0, this.ILo = (t, i, e) => {
             var h = new FightPhotoLevelGroupItem_1.FightPhotoLevelGroupItem(t);
             return h.CreateByActorAsync(t), h.OnToggleClickCallback = this.Bco, h.OnSelectCallback = this.TPd, h.CheckToggleCanClick = this.RHl, h
         }, this.Bco = (t, i) => {
@@ -58,7 +58,7 @@ class FightPhotoMainView extends UiTickViewBase_1.UiTickViewBase {
             }
         }, this.N4t = t => {
             for (; t.length < TEAM_MAX_NUMBER;) t.push(0);
-            this.mDm = t, this.tFe.RefreshByData(this.mDm)
+            this.zAm = t, this.tFe.RefreshByData(this.zAm)
         }, this.Oye = t => {
             if (!(t.length <= 0)) {
                 t = t.map(t => {
@@ -75,7 +75,7 @@ class FightPhotoMainView extends UiTickViewBase_1.UiTickViewBase {
             }
             return !1
         }, this.dxl = () => {
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : (ModelManager_1.ModelManager.LoadingModel.SetSpecifiedLoadingConfigId(this.Hwl.LoadingId), ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.EnterFightPhotoDungeonDirectly(this.CNe.Id, this.Hwl.LevelId, this.Hwl.InstanceId, this.mDm))
+            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : (ModelManager_1.ModelManager.LoadingModel.SetSpecifiedLoadingConfigId(this.Hwl.LoadingId), ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.EnterFightPhotoDungeonDirectly(this.CNe.Id, this.Hwl.LevelId, this.Hwl.InstanceId, this.zAm))
         }, this.Q9d = () => {
             this.ELo.GetCurrentSelectItem().RefreshRedDot()
         }, this.g6e = () => {
@@ -162,7 +162,7 @@ class FightPhotoMainView extends UiTickViewBase_1.UiTickViewBase {
     RPd(t) {
         this.Hwl && (this.SetTextureByPath(this.Hwl.RoleBigTexture, this.GetTexture(28)), this.SetTextureByPath(this.Hwl.RoleBigTexture, this.GetTexture(3))), this.Hwl = t, this.SetTextureByPath(t.RoleBigTexture, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), this.IPd.RefreshByData(t.TaskTargetText, () => {
             for (const t of this.IPd.GetLayoutItemList()) t.SetIsFinished(this.Hwl.IsFinished)
-        }), this.mDm = t.GetRoleIdListIncludeZero(), this.tFe.RefreshByData(this.mDm), this.GetButton(19)?.RootUIComp.SetUIActive(t.IsUnLock), this.wVl?.SetUiActive(t.LevelGroupData.IsUnLock && !t.IsUnLock), t.IsUnLock || (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.PreLevelName), this.wVl?.SetTextByTextId("PrefabTextItem_28127837_Text", t))
+        }), this.zAm = t.GetRoleIdListIncludeZero(), this.tFe.RefreshByData(this.zAm), this.GetButton(19)?.RootUIComp.SetUIActive(t.IsUnLock), this.wVl?.SetUiActive(t.LevelGroupData.IsUnLock && !t.IsUnLock), t.IsUnLock || (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.PreLevelName), this.wVl?.SetTextByTextId("PrefabTextItem_28127837_Text", t))
     }
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshFightPhotoLevelRedDot, this.Q9d)

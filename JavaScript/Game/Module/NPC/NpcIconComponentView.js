@@ -8,12 +8,10 @@ const UE = require("ue"),
     EffectSystem_1 = require("../../Effect/EffectSystem"),
     UiPanelBase_1 = require("../../Ui/Base/UiPanelBase"),
     UiLayer_1 = require("../../Ui/UiLayer"),
-    LevelSequencePlayer_1 = require("../Common/LevelSequencePlayer");
+    BattleUiTweenAnimPlayer_1 = require("../BattleUi/Views/BattleUiTweenAnimPlayer");
 class NpcIconComponentView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RootActorRotation = void 0, this.jqi = void 0, this.Wqi = !1, this.Kqi = !1, this.cdl = !1, this.Qqi = !1, this.Xqi = !1, this.$qi = !1, this.Yqi = !1, this.X1l = !1, this.Y1l = !1, this.I91 = void 0, this.Jqi = void 0, this.zqi = void 0, this.eGi = new UE.VectorDouble(1, 1, 1), this.tGi = 0, this.iGi = void 0, this.oGi = void 0, this.iF1 = void 0, this.rGi = void 0, this.nGi = new UE.VectorDouble(1, 1, 1), this.sGi = 0, this.aGi = void 0, this.ymt = 0, this.CRi = void 0, this.lGi = void 0, this._Gi = !1, this.uGi = void 0, this.Ueu = !1, this.cGi = t => {
-            "DialogueClose" === t ? this.uGi() : "NameClose" === t && this.Ueu && (this.Ueu = !1, this.iGi.SetUIActive(!1), void 0 !== this.I91) && (this.SetQuestTrackCellState(this.I91), this.I91 = void 0)
-        }
+        super(...arguments), this.RootActorRotation = void 0, this.jqi = void 0, this.Wqi = !1, this.Kqi = !1, this.cdl = !1, this.Qqi = !1, this.Xqi = !1, this.$qi = !1, this.Yqi = !1, this.X1l = !1, this.Y1l = !1, this.I91 = void 0, this.NGe = void 0, this.Jqi = void 0, this.zqi = void 0, this.eGi = new UE.VectorDouble(1, 1, 1), this.tGi = 0, this.iGi = void 0, this.oGi = void 0, this.iF1 = void 0, this.rGi = void 0, this.nGi = new UE.VectorDouble(1, 1, 1), this.sGi = 0, this.aGi = void 0, this.ymt = 0, this.lGi = void 0, this._Gi = !1, this.Ueu = !1, this.Eah = void 0
     }
     get ForceHideRootItem() {
         return this.cdl
@@ -40,16 +38,25 @@ class NpcIconComponentView extends UiPanelBase_1.UiPanelBase {
             [6, UE.UIItem],
             [8, UE.UIItem],
             [10, UE.UIItem],
-            [11, UE.UISprite]
+            [11, UE.UISprite],
+            [12, UE.UIItem],
+            [13, UE.UIItem],
+            [14, UE.UIItem],
+            [15, UE.UIItem],
+            [16, UE.UIItem],
+            [17, UE.UIItem],
+            [18, UE.UIItem]
         ]
     }
     OnStart() {
-        this.RootActorRotation = this.RootActor.K2_GetActorRotation(), this.jqi = new UE.VectorDouble(0, 0, 0), this.iGi = this.GetItem(6), this.tGi = this.iGi.D_K2_GetComponentScale().X, this.aGi = this.GetItem(2), this.sGi = this.aGi.D_K2_GetComponentScale().X, this.Jqi = this.GetItem(5), this.zqi = this.GetTexture(4), this.rGi = this.GetItem(8), this.oGi = this.GetItem(10), this.iF1 = this.GetSprite(11), this.$qi = this.zqi.bIsUIActive, this.Qqi = this.iGi.bIsUIActive, this.Kqi = this.RootItem.bIsUIActive, this.Wqi = this.Jqi.bIsUIActive, this._Gi = this.oGi.bIsUIActive, this.Y1l = !1, this.X1l = !1, this.mGi(), this.SetDialogueActive(!1), this.uGi = () => {
-            this.aGi.SetUIActive(!1)
-        }
+        this.Est(), this.RootActorRotation = this.RootActor.K2_GetActorRotation(), this.jqi = new UE.VectorDouble(0, 0, 0), this.iGi = this.GetItem(6), this.tGi = this.iGi.D_K2_GetComponentScale().X, this.aGi = this.GetItem(2), this.sGi = this.aGi.D_K2_GetComponentScale().X, this.NGe = this.GetText(0), this.Jqi = this.GetItem(5), this.zqi = this.GetTexture(4), this.rGi = this.GetItem(8), this.oGi = this.GetItem(10), this.iF1 = this.GetSprite(11), this.$qi = this.zqi.bIsUIActive, this.Qqi = this.iGi.bIsUIActive, this.Kqi = this.RootItem.bIsUIActive, this.Wqi = this.Jqi.bIsUIActive, this._Gi = this.oGi.bIsUIActive, this.Y1l = !1, this.X1l = !1, this.SetDialogueActive(!1), this.SetPlayerInfoItemState(!1)
     }
-    mGi() {
-        this.CRi = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.CRi.BindSequenceCloseEvent(this.cGi)
+    Est() {
+        this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.Eah.InitTweenAnim(12, this.GetItem(12)), this.Eah.InitTweenAnim(13, this.GetItem(13)), this.Eah.InitTweenAnim(14, this.GetItem(14)), this.Eah.InitTweenAnim(17, this.GetItem(17)), this.Eah.InitTweenAnim(18, this.GetItem(18)), this.Eah.InitTweenAnim(15, this.GetItem(15)), this.Eah.InitTweenAnim(16, this.GetItem(16)), this.Eah.RegisterOnComplete(14, () => {
+            this.aGi.SetUIActive(!1)
+        }), this.Eah.RegisterOnComplete(18, () => {
+            this.Ueu && (this.Ueu = !1, this.iGi.SetUIActive(!1), void 0 !== this.I91) && (this.SetQuestTrackCellState(this.I91), this.I91 = void 0)
+        })
     }
     SetNpcName(t) {
         var i = this.GetText(0);
@@ -63,19 +70,16 @@ class NpcIconComponentView extends UiPanelBase_1.UiPanelBase {
         this.RootActorRotation.Roll = i - 90, this.RootActorRotation.Pitch = 0, this.RootActorRotation.Yaw = t, this.RootItem.SetUIWorldRotation(this.RootActorRotation)
     }
     SetDialogueActive(t, i = !1, s = !1) {
-        this.ForceHideDialog ? (this.aGi.bIsUIActive && this.aGi.SetUIActive(!1), this.Yqi = t) : t === this.Yqi && !s || ((this.Yqi = t) ? (this.aGi.SetUIActive(!0), this.gGi("DialogueStart"), this.rGi.SetUIActive(i), this.X1l = i) : this.gGi("DialogueClose") || this.uGi?.())
+        this.ForceHideDialog ? (this.aGi.bIsUIActive && this.aGi.SetUIActive(!1), this.Yqi = t) : t === this.Yqi && !s || ((this.Yqi = t) ? (this.aGi.SetUIActive(!0), this.Eah.PlayTweenAnim(13), this.rGi.SetUIActive(i), this.X1l = i) : this.Eah.PlayTweenAnim(14))
     }
     GetDialogueActive() {
         return this.Yqi
-    }
-    gGi(t) {
-        return this.CRi.GetCurrentSequence() === t ? this.CRi.ReplaySequenceByKey(t) : (this.CRi.StopCurrentSequence(!1, !0), this.CRi.PlayLevelSequenceByName(t)), !0
     }
     SetDialogueText(t) {
         this.GetText(3).SetText(t)
     }
     SetHeadItemState(t) {
-        this.Qqi !== t && ((this.Qqi = t) ? (this.iGi.SetUIActive(!0), this.Ueu && (this.CRi.StopPlayingSequence(), this.Ueu = !1), this.CRi.PlayLevelSequenceByName("NameStart"), this.$qi && (0 === this.lGi ? this.fGi() : 1 === this.lGi && this.CRi.PlayLevelSequenceByName("IconStart"))) : (this.CRi.PlayLevelSequenceByName("IconClose"), this.CRi.PlayLevelSequenceByName("NameClose"), this.Ueu = !0))
+        this.Qqi !== t && ((this.Qqi = t) ? (this.iGi.SetUIActive(!0), this.Ueu && (this.Eah.StopAll(), this.Ueu = !1), this.Eah.PlayTweenAnim(17), this.$qi && (0 === this.lGi ? this.Eah.PlayTweenAnim(12) : 1 === this.lGi && this.Eah.PlayTweenAnim(15))) : (this.Eah.PlayTweenAnim(18), this.Eah.PlayTweenAnim(16), this.Ueu = !0))
     }
     GetHeadItemState() {
         return this.Qqi
@@ -84,10 +88,13 @@ class NpcIconComponentView extends UiPanelBase_1.UiPanelBase {
         return this.$qi
     }
     SetQuestTrackCellState(t) {
-        this._Gi !== t && (this.CRi?.IsPlayingSequence("NameClose") ? this.I91 = t : (this._Gi = t, this.oGi.SetUIActive(t)))
+        this._Gi !== t && (this.Eah?.CheckIsPlaying(18) ? this.I91 = t : (this._Gi = t, this.oGi.SetUIActive(t)))
     }
     SetPlayerInfoItemState(t) {
         this.iF1.SetUIActive(t)
+    }
+    SetNameTextItemState(t) {
+        this.NGe.SetUIActive(t)
     }
     SetRootItemState(t, i = !1) {
         this.ForceHideRootItem ? (this.RootItem.bIsUIActive && this.SetActive(!1), this.Kqi = t) : this.Kqi === t && !i || (this.Kqi = t, this.SetActive(t && !UiLayer_1.UiLayer.IsForceHideUi()))
@@ -126,14 +133,11 @@ class NpcIconComponentView extends UiPanelBase_1.UiPanelBase {
     SetDialogWorldScale3D(t) {
         this.sGi !== t && (this.sGi = t, this.nGi.X = t, this.nGi.Y = t, this.nGi.Z = t, this.aGi.D_SetWorldScale3D(this.nGi))
     }
-    fGi() {
-        this.CRi.PlayLevelSequenceByName("FirstStart")
-    }
     CGi(t) {
         t !== this.$qi && (this.$qi = t, this.zqi.SetUIActive(t))
     }
     OnBeforeDestroy() {
-        EffectSystem_1.EffectSystem.IsValid(this.ymt) && (EffectSystem_1.EffectSystem.StopEffectById(this.ymt, "[NpcIconComponentView.OnBeforeDestroy]", !0), this.ymt = 0), this.CRi?.Clear()
+        EffectSystem_1.EffectSystem.IsValid(this.ymt) && (EffectSystem_1.EffectSystem.StopEffectById(this.ymt, "[NpcIconComponentView.OnBeforeDestroy]", !0), this.ymt = 0), this.Eah?.Clear()
     }
 }
 exports.NpcIconComponentView = NpcIconComponentView;

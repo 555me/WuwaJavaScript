@@ -19,22 +19,22 @@ class AutoPilotAreaCheck {
                 if (o && !StringUtils_1.StringUtils.IsEmpty(o.EdgeWallName)) {
                     const r = o.EdgeWallName + "_C",
                         i = o.MapConfigId,
-                        n = new BinItem_1.BinItem;
-                    n.MapId = i, n.InitCallback = () => {
-                        if (n && n.BinSet && n.TestPoints) {
+                        a = new BinItem_1.BinItem;
+                    a.MapId = i, a.InitCallback = () => {
+                        if (a && a.BinSet && a.TestPoints) {
                             let e = this.$we.get(i);
-                            e || (e = new Set, this.$we.set(i, e)), e.add(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "BinMap添加边界", ["Path", r])
+                            e || (e = new Map, this.$we.set(i, e)), e.set(t, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "BinMap添加边界", ["Path", r])
                         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "BinMap添加边界出错", ["Path", r])
-                    }, n.Init(r)
+                    }, a.Init(r)
                 }
             } else Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "AutoPilotAreas为空")
     }
     BinTest(e, o) {
         o = this.$we.get(o);
         if (o)
-            for (const t of o)
-                if (t.BinTest(e)) return !0;
-        return !1
+            for (var [t, r] of o)
+                if (r.BinTest(e)) return t;
+        return 0
     }
     Clear() {
         this.$we.clear()

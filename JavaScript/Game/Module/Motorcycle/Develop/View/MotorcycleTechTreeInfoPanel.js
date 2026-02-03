@@ -25,7 +25,7 @@ const UE = require("ue"),
     TAG_BG_ALPHA = .3;
 class MotorcycleTechTreeInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PRr = void 0, this.ucc = void 0, this.uVd = void 0, this.wNo = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.Hea = void 0, this.hwf = () => {
+        super(...arguments), this.PRr = void 0, this.ucc = void 0, this.uVd = void 0, this.wNo = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.Hea = void 0, this.UDf = () => {
             if (this.PRr) {
                 var t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(this.PRr.NodeId);
                 if (t) {
@@ -43,10 +43,13 @@ class MotorcycleTechTreeInfoPanel extends UiPanelBase_1.UiPanelBase {
                 }
             }
         }, this.tWt = () => {
-            this.PRr && (ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(this.PRr) ? ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechLevelUp(this.PRr.NodeId) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectMotorDevelopTab, "MotorcycleTaskTabView"))
+            this.PRr && (ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(this.PRr) ? this.BAg || ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechLevelUp(this.PRr.NodeId) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectMotorDevelopTab, "MotorcycleTaskTabView"))
         }, this.dpt = () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MotorcycleDevelopDefine_1.MOTORCYCLE_DEVELOP_HELP_TECHTREE)
         }
+    }
+    get BAg() {
+        return ModelManager_1.ModelManager.MotorcycleDevelopModel.IsSwitchTechTreePlayerLocked()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -66,7 +69,7 @@ class MotorcycleTechTreeInfoPanel extends UiPanelBase_1.UiPanelBase {
             [13, UE.UIItem],
             [14, UE.UIExtendToggle]
         ], this.BtnBindInfo = [
-            [14, this.hwf]
+            [14, this.UDf]
         ]
     }
     async OnBeforeStartAsync() {
@@ -80,8 +83,8 @@ class MotorcycleTechTreeInfoPanel extends UiPanelBase_1.UiPanelBase {
     async RefreshAsync(e) {
         this.PRr = e;
         var t, i, r, o, n, s, a = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(e.TreeType),
-            h = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(e.NodeId);
-        a && h && (t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTagConfig(h.TagId)) && (s = -1 === (o = e.Status), n = 1 === o, o = 0 === o, r = ModelManager_1.ModelManager.MotorcycleDevelopModel.IsPreNodeActivated(e), this.SetTextureByPath(h.Icon, this.GetTexture(0)), this.GetItem(12).SetUIActive(s || !r), this.GetItem(11).SetUIActive(0 === h.Type), this.uVd.SetTextByTextId("MotorBike_TechTree_Locked_PreTech"), s && (s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(h.UnlockConditionDesc), i = StringUtils_1.StringUtils.Format("({0}/{1})", e.CurrentValue.toString(), e.TargetValue.toString()), this.uVd.SetTextByText(s + i)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.Name), this.GetText(4).SetColor(UE.Color.FromHex(t.NameColor)), this.GetSprite(2).SetColor(UE.Color.FromHex(t.NameColor)), this.GetSprite(3).SetColor(UE.Color.FromHex(t.NameColor)), this.GetSprite(3).SetAlpha(TAG_BG_ALPHA), this.GetItem(9).SetUIActive(!StringUtils_1.StringUtils.IsBlank(h.Video)), s = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? h.Video : h.VideoFemale, this.wNo.PlayVideo(h.VideoName, s, !0), i = this.GetText(7), s = e.NodeLevel >= h.TechLv.length, this.GetItem(13).SetUIActive(s), this.ucc.SetUiActive(!1), o ? this.ucc.SetUiActive(r) : n && this.ucc.SetUiActive(!s), (o || n) && (r = ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e), this.ucc.SetLocalTextNew(r ? "MotorBike_TechTree_Activate" : "MotorBike_TechTree_GetTechCube"), i.SetChangeColor(!r, i.changeColor)), o = 0 === (s = e.NodeLevel) ? s + 1 : s, n = Math.min(s + 1, h.TechLv.length), r = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechLvConfig(h.TechLv[o - 1]), e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechLvConfig(h.TechLv[n - 1]), n = StringUtils_1.StringUtils.Format("Lv.{0} {1}", o.toString(), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(h.Title) ?? ""), o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(h.Title) ?? "", h = h.NotActivatedPreviewDesc, e = StringUtils_1.StringUtils.Format("x{0}", e.Consume.toString()), o = 0 === s ? o : n, n = 0 === s ? h : r.Desc, this.GetText(1).SetText(o), i.SetText(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), n), s = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(a.TpItemId).IconSmall, await Promise.all([this.SetTextureAsync(s, this.GetTexture(8)), this.SetSpriteAsync(t.Icon, this.GetSprite(2), !1)]))
+            _ = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(e.NodeId);
+        a && _ && (t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTagConfig(_.TagId)) && (s = -1 === (o = e.Status), n = 1 === o, o = 0 === o, r = ModelManager_1.ModelManager.MotorcycleDevelopModel.IsPreNodeActivated(e), this.SetTextureByPath(_.Icon, this.GetTexture(0)), this.GetItem(12).SetUIActive(s || !r), this.GetItem(11).SetUIActive(0 === _.Type), this.uVd.SetTextByTextId("MotorBike_TechTree_Locked_PreTech"), s && (s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(_.UnlockConditionDesc), i = StringUtils_1.StringUtils.Format("({0}/{1})", e.CurrentValue.toString(), e.TargetValue.toString()), this.uVd.SetTextByText(s + i)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.Name), this.GetText(4).SetColor(UE.Color.FromHex(t.NameColor)), this.GetSprite(2).SetColor(UE.Color.FromHex(t.NameColor)), this.GetSprite(3).SetColor(UE.Color.FromHex(t.NameColor)), this.GetSprite(3).SetAlpha(TAG_BG_ALPHA), this.GetItem(9).SetUIActive(!StringUtils_1.StringUtils.IsBlank(_.Video)), s = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? _.Video : _.VideoFemale, this.wNo.PlayVideo(_.VideoName, s, !0), i = this.GetText(7), s = e.NodeLevel >= _.TechLv.length, this.GetItem(13).SetUIActive(s), this.ucc.SetUiActive(!1), o ? this.ucc.SetUiActive(r) : n && this.ucc.SetUiActive(!s), (o || n) && (r = ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e), this.ucc.SetLocalTextNew(r ? "MotorBike_TechTree_Activate" : "MotorBike_TechTree_GetTechCube"), i.SetChangeColor(!r, i.changeColor)), o = 0 === (s = e.NodeLevel) ? s + 1 : s, n = Math.min(s + 1, _.TechLv.length), r = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechLvConfig(_.TechLv[o - 1]), e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechLvConfig(_.TechLv[n - 1]), n = StringUtils_1.StringUtils.Format("Lv.{0} {1}", o.toString(), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(_.Title) ?? ""), o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(_.Title) ?? "", _ = _.NotActivatedPreviewDesc, e = StringUtils_1.StringUtils.Format("x{0}", e.Consume.toString()), o = 0 === s ? o : n, n = 0 === s ? _ : r.Desc, this.GetText(1).SetText(o), i.SetText(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), n), s = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(a.TpItemId).IconSmall, await Promise.all([this.SetTextureAsync(s, this.GetTexture(8)), this.SetSpriteAsync(t.Icon, this.GetSprite(2), !1)]))
     }
     PlayChangeTween() {
         this.Hea.StopSequenceByKey("Change"), this.Hea.PlayLevelSequenceByName("Change")

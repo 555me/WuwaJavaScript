@@ -13,10 +13,14 @@ const puerts_1 = require("puerts"),
     GlobalData_1 = require("../../../Game/GlobalData"),
     Platform_1 = require("../../../Launcher/Platform/Platform"),
     GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
-    KuroPerformanceController_1 = require("../KuroPerformance/KuroPerformanceController");
+    KuroPerformanceController_1 = require("../KuroPerformance/KuroPerformanceController"),
+    ModelManager_1 = require("../../Manager/ModelManager");
 class KuroAutoCoolController extends ControllerBase_1.ControllerBase {
     static SetMaxFrameRate(t) {
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "t.MaxFPS " + t)
+    }
+    static GetMaxFrameRate() {
+        return UE.KismetSystemLibrary.GetConsoleVariableFloatValue("t.MaxFPS")
     }
     static GetCurrentValue(t) {
         return GameSettingsManager_1.GameSettingsManager.GetCurrentValue(t)
@@ -40,14 +44,15 @@ class KuroAutoCoolController extends ControllerBase_1.ControllerBase {
         this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "自动渲染调节触发前", ["CurrentFps", t], ["Resolution", e], ["Niagara", i], ["ImageDetail", r], ["VolumeLight", o], ["Shadow", s], ["NpcDensity", a]), 55 < t ? (this.cZa = !0, this.SetMaxFrameRate(55), t = 55, i && i > this.nMl && (this.ApplyNiagaraQuality(this.nMl), i = this.nMl), e && e > this.sMl && (this.ApplyMobileResolution(this.sMl), e = this.sMl)) : 50 < t && t <= 55 ? (this.cZa = !0, this.SetMaxFrameRate(50), t = 50, o && o > this.aMl && (GameSettingsUtils_1.GameSettingsUtils.ApplyVolumeLight(this.aMl), o = this.aMl), r && r > this.lMl && (GameSettingsUtils_1.GameSettingsUtils.ApplyImageDetail(this.lMl), r = this.lMl)) : 45 < t && t <= 50 ? (this.cZa = !0, this.SetMaxFrameRate(45), t = 45, a && a > this.hMl && (GameSettingsUtils_1.GameSettingsUtils.ApplyNpcDensity(this.hMl), a = this.hMl)) : 40 < t && t <= 45 && (this.cZa = !0, this.SetMaxFrameRate(40), t = 40, s) && s > this._Ml && (GameSettingsUtils_1.GameSettingsUtils.ApplyShadowQuality(this._Ml), s = this._Ml), this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "自动渲染调节触发后", ["CurrentFps", t], ["Resolution", e], ["Niagara", i], ["ImageDetail", r], ["VolumeLight", o], ["NpcDensity", a], ["Shadow", s])
     }
     static RestoreImageQualityAndFrameRate(t) {
-        this.cZa = !1;
-        var e = this.GetCurrentValue(GameSettingsDefine_1.EFunction.MOBILERESOLUTION),
-            i = this.GetCurrentValue(GameSettingsDefine_1.EFunction.NIAGARAQUALITY),
-            o = this.GetCurrentValue(GameSettingsDefine_1.EFunction.VOLUMELIGHT),
-            r = this.GetCurrentValue(GameSettingsDefine_1.EFunction.IMAGEDETAIL),
-            s = this.GetCurrentValue(GameSettingsDefine_1.EFunction.SHADOWQUALITY),
-            a = this.GetCurrentValue(GameSettingsDefine_1.EFunction.NPCDENSITY);
-        this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "自动渲染调节恢复前", ["CurrentFps", t]), 55 <= t && t < 60 ? (this.SetMaxFrameRate(60), t = 60, i && i > this.nMl && this.ApplyNiagaraQuality(i), e && e > this.sMl && this.ApplyMobileResolution(e)) : 50 <= t && t < 55 ? (this.SetMaxFrameRate(55), t = 55, o && o > this.aMl && GameSettingsUtils_1.GameSettingsUtils.ApplyVolumeLight(o), r && r > this.lMl && GameSettingsUtils_1.GameSettingsUtils.ApplyImageDetail(r)) : 45 <= t && t < 50 ? (this.SetMaxFrameRate(50), t = 50, a && a > this.hMl && GameSettingsUtils_1.GameSettingsUtils.ApplyNpcDensity(a)) : 40 <= t && t < 45 && (this.SetMaxFrameRate(45), t = 45, s) && s > this._Ml && GameSettingsUtils_1.GameSettingsUtils.ApplyShadowQuality(s), this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "自动渲染调节恢复后", ["CurrentFps", t], ["Resolution", e], ["Niagara", i], ["ImageDetail", r], ["VolumeLight", o], ["NpcDensity", a], ["Shadow", s])
+        var e, i = this.GetCurrentValue(GameSettingsDefine_1.EFunction.MOBILERESOLUTION),
+            o = this.GetCurrentValue(GameSettingsDefine_1.EFunction.NIAGARAQUALITY),
+            r = this.GetCurrentValue(GameSettingsDefine_1.EFunction.VOLUMELIGHT),
+            s = this.GetCurrentValue(GameSettingsDefine_1.EFunction.IMAGEDETAIL),
+            a = this.GetCurrentValue(GameSettingsDefine_1.EFunction.SHADOWQUALITY),
+            n = this.GetCurrentValue(GameSettingsDefine_1.EFunction.NPCDENSITY);
+        this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "自动渲染调节恢复前", ["CurrentFps", t]), Platform_1.Platform.IsMobilePlatform() && (this.cZa = !1);
+        let l = t;
+        55 <= t ? (this.cZa = !1, e = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.HIGHESTFPS) ?? 0, l = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetFrameByList(e), o && o > this.nMl && this.ApplyNiagaraQuality(o), i && i > this.sMl && this.ApplyMobileResolution(i)) : 50 <= t && t < 55 ? (l = 55, r && r > this.aMl && GameSettingsUtils_1.GameSettingsUtils.ApplyVolumeLight(r), s && s > this.lMl && GameSettingsUtils_1.GameSettingsUtils.ApplyImageDetail(s)) : 45 <= t && t < 50 ? (l = 50, n && n > this.hMl && GameSettingsUtils_1.GameSettingsUtils.ApplyNpcDensity(n)) : 40 <= t && t < 45 && (l = 45, a) && a > this._Ml && GameSettingsUtils_1.GameSettingsUtils.ApplyShadowQuality(a), this.SetMaxFrameRate(l), this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "自动渲染调节恢复后", ["MaxFps", l], ["Resolution", i], ["Niagara", o], ["ImageDetail", s], ["VolumeLight", r], ["NpcDensity", n], ["Shadow", a])
     }
     static ltl() {
         var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCpuTemperature(),
@@ -63,8 +68,9 @@ class KuroAutoCoolController extends ControllerBase_1.ControllerBase {
                     s = 0 < this.cim.length ? this.cim.reduce((t, e) => t + e, 0) / this.cim.length : 0;
                 this.gim = o, this.fim = [], this.cim = [], 2 <= r ? (this.pim++, this.vim = 0) : 1 <= r ? this.vim = 0 : (this.vim++, this.pim = 0);
                 let t = this.yim;
-                var o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
-                void 0 !== o && void 0 !== (o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(o)) && void 0 !== (o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(o).get(GameSettingsDefine_1.EFunction.HIGHESTFPS)) && (o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetFrameByList(o)) < 0 && (t = .9 * o), this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "5秒窗口统计", ["JankCount", r], ["CurrentFrameTime", e], ["FpsThreshold", t], ["AvgFPS", s]), !this.cZa && (2 <= this.pim || s < t) ? (this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "触发降画质"), this.ReduceImageQualityAndFrameRate(i)) : this.cZa && (1 <= r || s < t) ? this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "维持降画质状态") : this.cZa && 3 <= this.vim && s >= t && (this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "恢复升画质"), this.RestoreImageQualityAndFrameRate(i)), this.$Xr = 0
+                var o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv(),
+                    o = (void 0 !== o && void 0 !== (o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(o)) && void 0 !== (o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(o).get(GameSettingsDefine_1.EFunction.HIGHESTFPS)) && (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetFrameByList(o)), .9 * Math.min(t, this.GetMaxFrameRate()));
+                this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "5秒窗口统计", ["JankCount", r], ["CurrentFrameTime", e], ["FpsThreshold", o], ["AvgFPS", s]), !this.cZa && (2 <= this.pim || s < o) ? (this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "触发降画质"), this.ReduceImageQualityAndFrameRate(i)) : this.cZa && (1 <= r || s < o) ? this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "维持降画质状态") : this.cZa && 3 <= this.vim && o <= s && (this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "恢复升画质"), this.RestoreImageQualityAndFrameRate(i)), this.$Xr = 0
             }
         }
     }

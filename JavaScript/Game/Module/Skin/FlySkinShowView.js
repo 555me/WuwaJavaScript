@@ -79,7 +79,7 @@ class FlySkinShowView extends UiTickViewBase_1.UiTickViewBase {
             [37, UE.UIText],
             [45, UE.UIItem],
             [46, UE.UIItem],
-            [47, UE.UIItem]
+            [51, UE.UIItem]
         ], this.BtnBindInfo = [
             [1, this.Lyl]
         ]
@@ -92,7 +92,7 @@ class FlySkinShowView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var i = this.OpenParam;
-        this.Idm = ModelManager_1.ModelManager.FlySkinModel.GetFlySkinData(i), this.y31 = this.Idm.GetFlySkinConfig().SkinType, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.$Ge), this.lqe.SetTitleLocalText("FlySkinShopTitle_Text"), this.lqe.SetTitleIconByResourceId("FlySkinShopTitle_Icon"), this.lqe.SetHelpBtnActive(!0), this.lqe.SetHelpCallBack(this.dtt), this.GetItem(7).SetUIActive(!1), this.GetItem(25).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetButton(2).RootUIComp.SetUIActive(!1), this.GetItem(45)?.SetUIActive(!1), this.GetItem(46)?.SetUIActive(!1), this.GetButton(3)?.RootUIComp.SetUIActive(!1), this.GetButton(4)?.RootUIComp.SetUIActive(!1), this.GetItem(47)?.SetUIActive(!1), this.GetItem(9).SetUIActive(!1)
+        this.Idm = ModelManager_1.ModelManager.FlySkinModel.GetFlySkinData(i), this.y31 = this.Idm.GetFlySkinConfig().SkinType, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.$Ge), this.lqe.SetTitleLocalText("FlySkinShopTitle_Text"), this.lqe.SetTitleIconByResourceId("FlySkinShopTitle_Icon"), this.lqe.SetHelpBtnActive(!1), this.lqe.SetHelpCallBack(this.dtt), this.GetItem(7).SetUIActive(!1), this.GetItem(25).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetButton(2).RootUIComp.SetUIActive(!1), this.GetItem(45)?.SetUIActive(!1), this.GetItem(46)?.SetUIActive(!1), this.GetButton(3)?.RootUIComp.SetUIActive(!1), this.GetButton(4)?.RootUIComp.SetUIActive(!1), this.GetItem(51)?.SetUIActive(!1), this.GetItem(9).SetUIActive(!1)
     }
     OnHandleLoadScene() {
         this.Kkc(), this.InitCameraInputData()

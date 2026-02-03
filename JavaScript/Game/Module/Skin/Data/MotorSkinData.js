@@ -7,10 +7,10 @@ const LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class MotorSkinData {
     constructor(e) {
-        this.ItemId = void 0, this.oFf = void 0, this.ItemId = e, this.oFf = ConfigManager_1.ConfigManager.SkinConfig.GetMotorSkinShowConfig(this.ItemId)
+        this.ItemId = void 0, this.k7f = void 0, this.ItemId = e, this.k7f = ConfigManager_1.ConfigManager.SkinConfig.GetMotorSkinShowConfig(this.ItemId)
     }
     GetName() {
-        return this.oFf?.Name ?? ""
+        return this.k7f?.Name ?? ""
     }
     GetItemId() {
         return this.ItemId
@@ -22,10 +22,10 @@ class MotorSkinData {
         return 1
     }
     GetMotorSkinShow() {
-        return this.oFf
+        return this.k7f
     }
     GetPreviewTextureInPayShop() {
-        return this.oFf?.Icon ?? ""
+        return this.k7f?.Icon ?? ""
     }
     GetHasNewFlag() {
         return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot, this.GetItemId())

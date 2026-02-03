@@ -18,7 +18,7 @@ const UE = require("ue"),
     InfrastructureMissionItem_1 = require("./InfrastructureMissionItem");
 class InfrastructureMissionPanel extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.p4m = void 0, this.LevelSequencePlayer = void 0, this.T8a = () => {
+        super(...arguments), this.Pe = void 0, this.q5m = void 0, this.LevelSequencePlayer = void 0, this.T8a = () => {
             if (0 === this.Pe?.Index) {
                 var r = ModelManager_1.ModelManager.InfrastructureModel.FireLevel;
                 for (const i of ConfigManager_1.ConfigManager.InfrastructureConfig.GetLevelConfigById(r).QuestIds) {
@@ -64,7 +64,7 @@ class InfrastructureMissionPanel extends GridProxyAbstract_1.GridProxyAbstract {
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(11).SetUIActive(!1)
     }
     async OnBeforeStartAsync() {
-        return this.p4m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), () => {
+        return this.q5m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), () => {
             return new InfrastructureMissionItem_1.InfrastructureMissionItem
         }), Promise.resolve()
     }
@@ -72,9 +72,9 @@ class InfrastructureMissionPanel extends GridProxyAbstract_1.GridProxyAbstract {
         RedDotController_1.RedDotController.UnBindGivenUi("QuestViewItem", this.GetItem(6))
     }
     Refresh(e) {
-        this.Pe = e, RedDotController_1.RedDotController.UnBindGivenUi("QuestViewItem", this.GetItem(6)), 0 === e.Index ? this.P4m() : this.A4m(), this.LevelSequencePlayer.PlayLevelSequenceByName("Start")
+        this.Pe = e, RedDotController_1.RedDotController.UnBindGivenUi("QuestViewItem", this.GetItem(6)), 0 === e.Index ? this.X5m() : this.Y5m(), this.LevelSequencePlayer.PlayLevelSequenceByName("Start")
     }
-    P4m() {
+    X5m() {
         this.GetText(0).ShowTextNew("BuildRoadNet_CoreTask"), this.GetItem(6).SetUIActive(!0);
         var e = ModelManager_1.ModelManager.InfrastructureModel,
             r = ConfigManager_1.ConfigManager.InfrastructureConfig,
@@ -84,7 +84,7 @@ class InfrastructureMissionPanel extends GridProxyAbstract_1.GridProxyAbstract {
             n = a.QuestIds.indexOf(t);
         RedDotController_1.RedDotController.BindRedDot("QuestViewItem", this.GetItem(6), void 0, t), this.GetText(3).ShowTextNew(a.QuestDescriptions[n]), i < r.GetMaxLevel() && (t = r.GetLevelConfigById(i + 1), this.GetText(9).SetUIActive(e.FireExp >= t.Exp)), this.SetSpriteByPath("/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity30/ActivityInfrastructure/Main/SP_IconActivityInfrastructure8.SP_IconActivityInfrastructure8", this.GetSprite(8), !0)
     }
-    A4m() {
+    Y5m() {
         var e = ModelManager_1.ModelManager.InfrastructureModel,
             r = ConfigManager_1.ConfigManager.InfrastructureConfig;
         this.GetItem(6).SetUIActive(!1);
@@ -100,7 +100,7 @@ class InfrastructureMissionPanel extends GridProxyAbstract_1.GridProxyAbstract {
                 CurrentCount: ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i)
             })
         }
-        this.p4m?.RefreshByData(o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "BuildRoadNet_RoadTask", e.GetCompleteRoadIds().length, r.GetRoadConfigList().length), this.GetText(0).ShowTextNew("BuildRoadNet_RoadTask"), this.GetText(3).ShowTextNew(n.QuestDescription)
+        this.q5m?.RefreshByData(o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "BuildRoadNet_RoadTask", e.GetCompleteRoadIds().length, r.GetRoadConfigList().length), this.GetText(0).ShowTextNew("BuildRoadNet_RoadTask"), this.GetText(3).ShowTextNew(n.QuestDescription)
     }
     PlayFocusSequence() {
         this.GetItem(11).SetUIActive(!0), this.LevelSequencePlayer.PlayLevelSequenceByName("Update")

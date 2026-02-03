@@ -14,17 +14,17 @@ const UE = require("ue"),
 
 function createSkillCommand(e, t) {
     if (0 !== t) {
-        var r, n, o, e = e.GetComponent(40);
+        var r, n, o, e = e.GetComponent(42);
         if (e && e.Valid) return r = e.GetSkillInfo(t), n = e.GetPriority(t), o = e.GetSkillIdWithGroupId(1), (o = e.GetActivePriority(o)) < n || e.IsMainSkillReadyEnd || n === o && e.SkillAcceptInput || r && 1 !== r.GroupId ? new UE.SInputCommand(1, t, void 0) : void 0
     }
 }
 
 function canResponseInput(e) {
-    return !!e.GetComponent(46)?.CanResponseInput() && !((e = e.GetComponent(215))?.HasAnyTag([-2044964178, 855966206, 504239013, -1159105522, -648310348, 1501154053]) || e?.HasTag(-2100129479) && !e.HasTag(2077247789))
+    return !!e.GetComponent(48)?.CanResponseInput() && !((e = e.GetComponent(217))?.HasAnyTag([-2044964178, 855966206, 504239013, -1159105522, -648310348, 1501154053]) || e?.HasTag(-2100129479) && !e.HasTag(2077247789))
 }
 
 function canVehicleResponseInput(e) {
-    return !!e.GetComponent(249)?.CanResponseInput() && !e.GetComponent(215)?.HasTag(1646668090)
+    return !!e.GetComponent(249)?.CanResponseInput() && !e.GetComponent(217)?.HasTag(1646668090)
 }
 
 function canCharacterResponseInput() {
@@ -35,8 +35,8 @@ function canCharacterResponseInput() {
 function createInputCommandFromDataTable(e, t, r) {
     var n = EntitySystem_1.EntitySystem.Get(e);
     if (n) {
-        var o = EntitySystem_1.EntitySystem.GetComponent(e, 215),
-            i = EntitySystem_1.EntitySystem.GetComponent(e, 40);
+        var o = EntitySystem_1.EntitySystem.GetComponent(e, 217),
+            i = EntitySystem_1.EntitySystem.GetComponent(e, 42);
         if (o && i) {
             e = ModelManager_1.ModelManager.InputModel?.GetInputCommandTransformData(t, r);
             if (e)
@@ -54,7 +54,7 @@ function createInputCommandFromDataTable(e, t, r) {
 }
 
 function hasEnoughEnergy(e) {
-    e = e.GetComponent(182);
+    e = e.GetComponent(184);
     return e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4) >= e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4Max)
 }
 exports.createSkillCommand = createSkillCommand, exports.canResponseInput = canResponseInput, exports.canVehicleResponseInput = canVehicleResponseInput, exports.canCharacterResponseInput = canCharacterResponseInput, exports.createInputCommandFromDataTable = createInputCommandFromDataTable, exports.hasEnoughEnergy = hasEnoughEnergy;

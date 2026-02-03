@@ -31,7 +31,7 @@ class TreasureHuntModel extends ModelBase_1.ModelBase {
     }
     AddCompassTrack(e) {
         var t, r, s, i, o, a, n;
-        this.pHl || (this.pHl = new Map), this.pHl.has(e) || (t = (o = EntitySystem_1.EntitySystem.Get(e))?.GetComponent(0)?.GetLocation(), o = o?.GetComponent(169), t && o && ((n = Vector_1.Vector.Create(0, 0, 0)).FromUeVector(t), t = o.ShowRange, r = o.CompassNearbyShowRange || this.PWl, s = o.CompassNearbyHideRange || this.PWl, i = .5 * (t + r), o = o.CompassDetectVehicleTypes, a = !!this.Moc && !!o?.includes(this.Moc), n = {
+        this.pHl || (this.pHl = new Map), this.pHl.has(e) || (t = (o = EntitySystem_1.EntitySystem.Get(e))?.GetComponent(0)?.GetLocation(), o = o?.GetComponent(171), t && o && ((n = Vector_1.Vector.Create(0, 0, 0)).FromUeVector(t), t = o.ShowRange, r = o.CompassNearbyShowRange || this.PWl, s = o.CompassNearbyHideRange || this.PWl, i = .5 * (t + r), o = o.CompassDetectVehicleTypes, a = !!this.Moc && !!o?.includes(this.Moc), n = {
             EntityId: e,
             Location: n,
             Range: t,

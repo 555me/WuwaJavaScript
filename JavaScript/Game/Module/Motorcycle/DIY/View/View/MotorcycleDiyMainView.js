@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MotorcycleDiyMainView = void 0;
 const UE = require("ue"),
+    CommonParamById_1 = require("../../../../../../Core/Define/ConfigCommon/CommonParamById"),
     FNameUtil_1 = require("../../../../../../Core/Utils/FNameUtil"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
@@ -19,17 +20,19 @@ const UE = require("ue"),
     MotorcycleDiyStickerPanel_1 = require("./MotorcycleDiyStickerPanel");
 class MotorcycleDiyMainView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.ZCf = void 0, this.epf = void 0, this.tpf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.gAf = void 0, this.ipf = !1, this.rpf = () => {
-            this.ipf = !this.ipf;
-            const e = this.ipf;
+        super(...arguments), this.kyf = void 0, this.qyf = void 0, this.Oyf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.Gyf = !1, this.Fyf = () => {
+            this.Gyf = !this.Gyf;
+            const e = this.Gyf;
             e ? (this.UiViewSequence.AddSequenceFinishEvent("UiOut", () => {
                 this.GetItem(12).SetUIActive(!e)
             }), this.UiViewSequence.StopSequenceByKey("UiOut"), this.UiViewSequence.PlaySequencePurely("UiOut")) : (this.GetItem(12).SetUIActive(!e), this.UiViewSequence.StopSequenceByKey("UiIn"), this.UiViewSequence.PlaySequencePurely("UiIn"));
             var i = {
-                IsObserving: this.ipf
-            };
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopRootUpdate, i), this.GetDraggable(13).RootUIComp.SetUIActive(this.ipf), this.CameraInputComponent.CanCameraInput = this.ipf, this.ipf ? this.gAf = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName("Cam_MotorStickerAL_0") : UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.gAf, "1001")
-        }, this.opf = () => {
+                    IsObserving: this.Gyf
+                },
+                i = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopRootUpdate, i), this.GetDraggable(13).RootUIComp.SetUIActive(this.Gyf), this.CameraInputComponent.CanCameraInput = this.Gyf, this.Gyf ? "MotorDiyMainCameraIdIn" : "MotorDiyMainCameraIdOut"),
+                i = CommonParamById_1.configCommonParamById.GetStringConfig(i) ?? "";
+            UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "1001")
+        }, this.Nyf = () => {
             UiManager_1.UiManager.OpenView("MotorcycleDiyImportPresetView")
         }
     }
@@ -49,19 +52,19 @@ class MotorcycleDiyMainView extends UiTabViewBase_1.UiTabViewBase {
             [12, UE.UIItem],
             [13, UE.UIDraggableComponent]
         ], this.BtnBindInfo = [
-            [0, this.rpf],
-            [11, this.opf]
+            [0, this.Fyf],
+            [11, this.Nyf]
         ]
     }
     async OnBeforeStartAsync() {
-        this.ZCf = new MotorcycleDiyFramePanel_1.MotorcycleDiyFramePanel, this.epf = new MotorcycleDiyStickerPanel_1.MotorcycleDiyStickerPanel, this.tpf = new MotorcycleDiyDecoratePanel_1.MotorcycleDiyDecoratePanel;
-        var e = [this.ZCf.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.epf.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.tpf.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())];
-        await Promise.all(e), this.GetItem(8).SetUIActive(!1), this.GetItem(10).SetUIActive(!1), this.InitCameraInputData()
+        this.kyf = new MotorcycleDiyFramePanel_1.MotorcycleDiyFramePanel, this.qyf = new MotorcycleDiyStickerPanel_1.MotorcycleDiyStickerPanel, this.Oyf = new MotorcycleDiyDecoratePanel_1.MotorcycleDiyDecoratePanel;
+        var e = [this.kyf.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.qyf.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.Oyf.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())];
+        await Promise.all(e), this.InitCameraInputData()
     }
     OnBeforeShow() {
-        var e = ModelManager_1.ModelManager.MotorcycleDiyModel,
-            e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(e.CurSkinId);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.BgDescription), this.epf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerIdList()), this.GetDraggable(13).RootUIComp.SetUIActive(this.ipf), this.CameraInputComponent.CanCameraInput = this.ipf
+        var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId(),
+            e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(e);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.BgDescription), this.kyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedFrameId()), this.qyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerIdList()), this.GetDraggable(13).RootUIComp.SetUIActive(this.Gyf), this.CameraInputComponent.CanCameraInput = this.Gyf, this.Oyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedDecorationIdList())
     }
     OnAfterShow() {
         this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorDiyViewShow)

@@ -13,7 +13,7 @@ class LevelEventRestorePlayerCameraAdjustment extends LevelGeneralBase_1.LevelEv
     ExecuteNew(e, r) {
         e || this.FinishExecute(!1);
         var t, o, n = Global_1.Global.BaseCharacter;
-        n && e?.ResetFocus && (t = e.ResetFocus.FadeInTime, o = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.ResetFocus.FadeInCurve), n.GetEntityNoBlueprint().GetComponent(33).ResetPitch(t, o)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 38, "离开相机调整"), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.RestoreCameraFromAdjust(e?.ResetFocus?.FadeInTime)
+        n && e?.ResetFocus && (t = e.ResetFocus.FadeInTime, o = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.ResetFocus.FadeInCurve), n.GetEntityNoBlueprint().GetComponent(34).ResetPitch(t, o)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 38, "离开相机调整"), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.RestoreCameraFromAdjust(e?.ResetFocus?.FadeInTime)
     }
     OnUpdateGuarantee() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemGuaranteeAction, this.Type, this.BaseContext, {

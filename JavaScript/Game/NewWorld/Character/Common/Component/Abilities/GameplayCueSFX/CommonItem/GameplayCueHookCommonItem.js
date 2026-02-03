@@ -14,36 +14,36 @@ const UE = require("ue"),
     RecorderBlueprintFunctionLibrary_1 = require("../../../../../../../Recorder/RecorderBlueprintFunctionLibrary"),
     EffectUtil_1 = require("../../../../../../../Utils/EffectUtil");
 class GameplayCueHookCommonItem {
-    constructor(e, t, r, i) {
-        this.OQt = e, this.u$o = t, this.TargetPosition = r, this.Paths = i, this.c$o = void 0, this.m$o = 0, this.dce = !1, this.nfn = void 0
+    constructor(t, e, i, r) {
+        this.OQt = t, this.u$o = e, this.TargetPosition = i, this.Paths = r, this.c$o = void 0, this.m$o = 0, this.dce = !1, this.nfn = void 0
     }
-    static Spawn(e, t, r, i) {
-        e = new this(e, t, r, i);
-        return e.dce = !0, e.c$o = e.d$o(), e.m$o = e.C$o(), e
+    static Spawn(t, e, i, r, s = !0) {
+        t = new this(t, e, i, r);
+        return t.dce = !0, t.c$o = t.d$o(s), t.m$o = t.C$o(), t
     }
     Destroy() {
         RecorderBlueprintFunctionLibrary_1.default.Recording && RecorderBlueprintFunctionLibrary_1.default.StopRecordGameplayCueHook(this), this.dce = !1, this.nfn = void 0, ActorSystem_1.ActorSystem.Put("GameplayCueHookCommonItem.Destroy", this.c$o), EffectSystem_1.EffectSystem.IsValid(this.m$o) && EffectSystem_1.EffectSystem.StopEffectById(this.m$o, "[GameplayCueHookCommonItem.Destroy]", !0), this.g$o()
     }
-    Tick(e) {
-        this.TargetPosition.Set(e.X, e.Y, e.Z), EffectSystem_1.EffectSystem.IsValid(this.m$o) && EffectSystem_1.EffectSystem.GetEffectActor(this.m$o)?.D_K2_SetActorLocation(e, !1, void 0, !0);
-        e = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, e);
-        this.nfn?.SetNiagaraVariableVec3("end", e)
+    Tick(t) {
+        this.TargetPosition.Set(t.X, t.Y, t.Z), EffectSystem_1.EffectSystem.IsValid(this.m$o) && EffectSystem_1.EffectSystem.GetEffectActor(this.m$o)?.D_K2_SetActorLocation(t, !1, void 0, !0);
+        t = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, t);
+        this.nfn?.SetNiagaraVariableVec3("end", t)
     }
-    d$o() {
-        const t = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), this.OQt.D_GetTransform());
-        return GlobalData_1.GlobalData.IsPlayInEditor && t.SetActorLabel(this.OQt.GetActorLabel() + ":" + GameplayCueHookCommonItem.name), ResourceSystem_1.ResourceSystem.LoadAsync(this.Paths[0], UE.NiagaraSystem, e => {
-            this.dce && e?.IsValid() && t?.IsValid() && (this.nfn = t.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.nfn.SetAsset(e), e = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.TargetPosition), this.nfn.SetNiagaraVariableVec3("end", e), TimerSystem_1.TimerSystem.Next(() => {
+    d$o(e = !0) {
+        const i = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), this.OQt.D_GetTransform());
+        return GlobalData_1.GlobalData.IsPlayInEditor && i.SetActorLabel(this.OQt.GetActorLabel() + ":" + GameplayCueHookCommonItem.name), ResourceSystem_1.ResourceSystem.LoadAsync(this.Paths[0], UE.NiagaraSystem, t => {
+            this.dce && t?.IsValid() && i?.IsValid() && (this.nfn = i.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.nfn.SetAsset(t), this.nfn.SetRenderInBurst(!0), t = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.TargetPosition), this.nfn.SetNiagaraVariableVec3("end", t), TimerSystem_1.TimerSystem.Next(() => {
                 UE.KuroEffectLibrary.SetNiagaraSimulationMinDeltaTime(this.nfn, -1)
-            }), t.K2_AttachToComponent(this.OQt.Mesh, this.u$o, 2, 2, 2, !1), RecorderBlueprintFunctionLibrary_1.default.Recording) && RecorderBlueprintFunctionLibrary_1.default.StartRecordGameplayCueHook(t, this)
-        }), t
+            }), e ? i.K2_AttachToComponent(this.OQt.Mesh, this.u$o, 2, 2, 2, !1) : (t = this.OQt.Mesh?.D_GetSocketTransform(this.u$o) ?? this.OQt.D_GetTransform(), i.D_K2_SetActorTransform(t, !1, void 0, !1)), RecorderBlueprintFunctionLibrary_1.default.Recording) && RecorderBlueprintFunctionLibrary_1.default.StartRecordGameplayCueHook(i, this)
+        }), i
     }
     C$o() {
-        var e = EffectSystem_1.EffectSystem.SpawnEffect(this.OQt, new UE.TransformDouble(this.TargetPosition), this.Paths[1], "[GameplayCueHookCommonItem.CreateBallEffect]", new EffectContext_1.EffectContext(this.OQt.EntityId), 0);
-        return EffectUtil_1.EffectUtil.SetAdditionalEffectTimeScaleByEntity(ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.OQt.EntityId), e), e
+        var t;
+        return this.Paths.length < 2 ? 0 : (t = EffectSystem_1.EffectSystem.SpawnEffect(this.OQt, new UE.TransformDouble(this.TargetPosition), this.Paths[1], "[GameplayCueHookCommonItem.CreateBallEffect]", new EffectContext_1.EffectContext(this.OQt.EntityId), 0), EffectUtil_1.EffectUtil.SetAdditionalEffectTimeScaleByEntity(ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.OQt.EntityId), t), t)
     }
     g$o() {
-        var e = EffectSystem_1.EffectSystem.SpawnEffect(this.OQt, new UE.TransformDouble(this.TargetPosition), this.Paths[2], "[GameplayCueHookCommonItem.DestroyBallEffect]", new EffectContext_1.EffectContext(this.OQt.EntityId), 0);
-        EffectUtil_1.EffectUtil.SetAdditionalEffectTimeScaleByEntity(ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.OQt.EntityId), e)
+        var t;
+        this.Paths.length < 3 || (t = EffectSystem_1.EffectSystem.SpawnEffect(this.OQt, new UE.TransformDouble(this.TargetPosition), this.Paths[2], "[GameplayCueHookCommonItem.DestroyBallEffect]", new EffectContext_1.EffectContext(this.OQt.EntityId), 0), EffectUtil_1.EffectUtil.SetAdditionalEffectTimeScaleByEntity(ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.OQt.EntityId), t))
     }
 }
 exports.GameplayCueHookCommonItem = GameplayCueHookCommonItem;

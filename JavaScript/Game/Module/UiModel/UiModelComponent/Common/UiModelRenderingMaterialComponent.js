@@ -49,6 +49,15 @@ let UiModelRenderingMaterialComponent = class UiModelRenderingMaterialComponent 
             };
         return this.tBr.set(t, e), this.oBr.add(t), this.m8(), t
     }
+    AddRenderingMaterialByPath(e) {
+        var t = this.rKt,
+            e = {
+                EffectPath: e,
+                HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
+                RenderingId: ResourceSystem_1.ResourceSystem.InvalidId
+            };
+        return this.tBr.set(t, e), this.oBr.add(t), this.m8(), t
+    }
     AddRenderingMaterialByData(e) {
         var t = this.rKt,
             e = {
@@ -88,9 +97,14 @@ let UiModelRenderingMaterialComponent = class UiModelRenderingMaterialComponent 
     rBr(e) {
         const t = this.tBr.get(e),
             i = this.ActorComponent.CharRenderingComponent;
-        t.EffectId && (e = EffectUtil_1.EffectUtil.GetEffectPath(t.EffectId), t.HandleId = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Object, e => {
-            t.RenderingId = i.AddMaterialControllerData(e)
-        }, 100, "Ui.UiSceneModel")), t.MaterialAssetData && (t.WithAnimObject ? t.RenderingId = i.AddMaterialControllerDataWithAnimObject(t.MaterialAssetData, t.AnimMeshComp, void 0) : t.IsGroup ? t.RenderingId = i.AddMaterialControllerDataGroup(t.MaterialAssetData) : t.RenderingId = i.AddMaterialControllerData(t.MaterialAssetData))
+        if (t.EffectId || t.EffectPath) {
+            e = t.EffectId ? EffectUtil_1.EffectUtil.GetEffectPath(t.EffectId) : t.EffectPath;
+            if (!e) return;
+            t.HandleId = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Object, e => {
+                t.RenderingId = i.AddMaterialControllerData(e)
+            }, 100, "Ui.UiSceneModel")
+        }
+        t.MaterialAssetData && (t.WithAnimObject ? t.RenderingId = i.AddMaterialControllerDataWithAnimObject(t.MaterialAssetData, t.AnimMeshComp, void 0) : t.IsGroup ? t.RenderingId = i.AddMaterialControllerDataGroup(t.MaterialAssetData) : t.RenderingId = i.AddMaterialControllerData(t.MaterialAssetData))
     }
     RemoveRenderingMaterial(e) {
         var t, i = this.tBr.get(e);

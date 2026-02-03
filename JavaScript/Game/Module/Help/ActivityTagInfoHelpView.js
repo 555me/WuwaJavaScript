@@ -9,7 +9,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class ActivityTagInfoHelpView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.t6m = void 0, this.i6m = void 0, this.GetExtraPopFrameType = i => 3
+        super(...arguments), this.Jwm = void 0, this.Zwm = void 0, this.GetExtraPopFrameType = i => 3
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,9 +20,9 @@ class ActivityTagInfoHelpView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.t6m = new ActivityTagInfoItem, this.i6m = new ActivityTagInfoItem;
+        this.Jwm = new ActivityTagInfoItem, this.Zwm = new ActivityTagInfoItem;
         var i = [];
-        i.push(this.t6m.CreateByActorAsync(this.GetItem(2).GetOwner())), i.push(this.i6m.CreateByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(i)
+        i.push(this.Jwm.CreateByActorAsync(this.GetItem(2).GetOwner())), i.push(this.Zwm.CreateByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(i)
     }
     OnStart() {
         this.AU()
@@ -33,8 +33,8 @@ class ActivityTagInfoHelpView extends UiViewBase_1.UiViewBase {
         else {
             var i = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(i);
             if (!i.DescInTip) return void this.GetItem(2).SetUIActive(!1);
-            this.GetItem(2).SetUIActive(!0), this.t6m.SetView(i)
-        }!(t <= 0) && (i = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(t)).DescInTip ? (this.GetItem(3).SetUIActive(!0), this.i6m.SetView(i)) : this.GetItem(3).SetUIActive(!1)
+            this.GetItem(2).SetUIActive(!0), this.Jwm.SetView(i)
+        }!(t <= 0) && (i = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(t)).DescInTip ? (this.GetItem(3).SetUIActive(!0), this.Zwm.SetView(i)) : this.GetItem(3).SetUIActive(!1)
     }
 }
 exports.ActivityTagInfoHelpView = ActivityTagInfoHelpView;

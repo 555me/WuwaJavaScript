@@ -32,10 +32,10 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
         return void 0 !== this.l3o && TimerSystem_1.GameplayTimerSystem.Has(this.l3o) && TimerSystem_1.GameplayTimerSystem.Remove(this.l3o), !0
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this._3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.u3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOpenWorldMapView, this.nkf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this._3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.u3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOpenWorldMapView, this.YNf)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this._3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.u3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsOpenWorldMapView, this.nkf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this._3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.u3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsOpenWorldMapView, this.YNf)
     }
     static TryTeleport(e, r) {
         var o;
@@ -48,7 +48,7 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
     }
     static MapOpenPush(e) {
         var r = new Protocol_1.Aki.Protocol.fas;
-        r.vjn = e, Net_1.Net.Send(27877, r)
+        r.vjn = e, Net_1.Net.Send(15468, r)
     }
     static OpenView(o, e, r, t) {
         void 0 !== ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, this.Uct) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, this.Uct), ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId = void 0), ModelManager_1.ModelManager.WorldMapModel.IsBattleViewOpen = e;
@@ -101,8 +101,8 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
     }
     static Mdl(r) {
         var e = Protocol_1.Aki.Protocol.wg_.create();
-        Net_1.Net.Call(25652, e, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 22296);
+        Net_1.Net.Call(25401, e, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 22868);
             e = {
                 InstanceDungeonId: r,
                 Position: Vector_1.Vector.Create(e.D7n, e.A7n, e.L7n)
@@ -130,8 +130,8 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
             X: r.X,
             Y: r.Y,
             Z: r.Z
-        }, t.w7n = o, Net_1.Net.Call(27173, t, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16633)
+        }, t.w7n = o, Net_1.Net.Call(23141, t, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19331)
         })
     }
     static EnableWorldNavigationDebug(e) {
@@ -187,7 +187,7 @@ exports.WorldMapController = WorldMapController, (_a = WorldMapController).l3o =
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapOpenedForQuestMapFocus, r)
         }))
     }
-}, WorldMapController.nkf = (e, r, o) => {
+}, WorldMapController.YNf = (e, r, o) => {
     e = {
         MarkType: e,
         MarkId: r,

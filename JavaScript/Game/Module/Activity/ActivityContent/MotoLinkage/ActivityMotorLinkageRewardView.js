@@ -17,15 +17,15 @@ const UE = require("ue"),
     MotorLinkageBackgroundItem_1 = require("./Component/MotorLinkageBackgroundItem");
 class ActivityMotorLinkageRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.FDm = void 0, this.NDm = -1, this.Zkf = new Map, this.nJa = (t, e) => {
-            "Switch" === t && "Switch" === e && (t = this.Zkf.get(this.NDm)) && t.RefreshTexture()
+        super(...arguments), this.Qyi = void 0, this.iDm = void 0, this.rDm = -1, this.K3f = new Map, this.nJa = (t, e) => {
+            "Switch" === t && "Switch" === e && (t = this.K3f.get(this.rDm)) && t.RefreshTexture()
         }, this.PWa = t => {
-            t === ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController?.ActivityId && this.VDm(this.NDm, !0)
+            t === ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController?.ActivityId && this.oDm(this.rDm, !0)
         }, this.qLn = () => {
-            this.VDm(this.e2f())
+            this.oDm(this.X3f())
         }, this.GLn = () => {
-            this.VDm(this.t2f())
-        }, this.HDm = () => new MotorQuestItem
+            this.oDm(this.Y3f())
+        }, this.sDm = () => new MotorQuestItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -44,24 +44,24 @@ class ActivityMotorLinkageRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.FDm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.HDm);
+        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.iDm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.sDm);
         const r = [];
-        this.jDm().forEach(t => {
+        this.nDm().forEach(t => {
             var e = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(t),
                 i = new MotorLinkageBackgroundItem_1.MotorLinkageBackgroundItem;
-            i.SetIpId(t), this.Zkf.set(t, i), r.push(i.CreateByResourceIdAsync(e.BackgroundPath, this.GetItem(6)))
+            i.SetIpId(t), this.K3f.set(t, i), r.push(i.CreateByResourceIdAsync(e.BackgroundPath, this.GetItem(6)))
         }), await Promise.all(r)
     }
     OnStart() {
         this.Qyi?.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.Zkf.forEach(t => {
+        }), this.K3f.forEach(t => {
             t = t.GetRootActor();
             t && t.OnSequencePlayEvent.Bind(this.nJa)
         })
     }
     OnBeforeShow() {
-        let t = this.NDm; - 1 === t && (t = this.OpenParam ?? this.i2f(0)), this.VDm(t)
+        let t = this.rDm; - 1 === t && (t = this.OpenParam ?? this.z3f(0)), this.oDm(t)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa)
@@ -69,54 +69,54 @@ class ActivityMotorLinkageRewardView extends UiViewBase_1.UiViewBase {
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa)
     }
-    VDm(t, e = !1) {
-        this.zW1(t, e), this.NDm = t, this.WDm(t), this.QDm(t, !e), this.r2f(), this.mGe()
+    oDm(t, e = !1) {
+        this.zW1(t, e), this.rDm = t, this.hDm(t), this.lDm(t, !e), this.J3f(), this.mGe()
     }
     mGe() {
-        var t = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this.NDm);
+        var t = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this.rDm);
         this.Qyi?.SetTitleLocalText(t.IpName)
     }
-    r2f() {
+    J3f() {
         var t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData,
-            e = this.e2f(),
+            e = this.X3f(),
             e = t.IpHasAnyRewardCanReceive(e),
-            e = (this.GetItem(8)?.SetUIActive(e), this.t2f()),
+            e = (this.GetItem(8)?.SetUIActive(e), this.Y3f()),
             t = t.IpHasAnyRewardCanReceive(e);
         this.GetItem(7)?.SetUIActive(t)
     }
     zW1(t, e = !1) {
-        var i = this.Zkf.get(this.NDm);
-        t === this.NDm ? i?.Refresh(e) : (i && i.Hide(), this.Zkf.get(t)?.Show())
+        var i = this.K3f.get(this.rDm);
+        t === this.rDm ? i?.Refresh(e) : (i && i.Hide(), this.K3f.get(t)?.Show())
     }
-    WDm(t) {
+    hDm(t) {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData,
             i = e.GetIpCurrentProgress(t),
             e = e.GetIpTotalProgress(t);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "MotorLinkage_IP_Progress", i, e)
     }
-    QDm(t, e = !0) {
+    lDm(t, e = !0) {
         t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData.GetSortedQuestList(t);
-        this.FDm?.RefreshByData(t, () => {}, e)
+        this.iDm?.RefreshByData(t, () => {}, e)
     }
-    e2f() {
-        var t = this.o2f(this.NDm),
-            e = this.jDm().length;
+    X3f() {
+        var t = this.Z3f(this.rDm),
+            e = this.nDm().length;
         let i = t - 1;
-        return i < 0 && (i += e), this.i2f(i)
+        return i < 0 && (i += e), this.z3f(i)
     }
-    t2f() {
-        var t = this.o2f(this.NDm),
-            e = this.jDm().length;
+    Y3f() {
+        var t = this.Z3f(this.rDm),
+            e = this.nDm().length;
         let i = t + 1;
-        return i >= e && (i -= e), this.i2f(i)
+        return i >= e && (i -= e), this.z3f(i)
     }
-    o2f(e) {
-        return this.jDm().findIndex(t => t === e)
+    Z3f(e) {
+        return this.nDm().findIndex(t => t === e)
     }
-    i2f(t) {
-        return this.jDm()[t]
+    z3f(t) {
+        return this.nDm()[t]
     }
-    jDm() {
+    nDm() {
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData.GetSortedIpList()
     }
 }
@@ -133,7 +133,7 @@ class MotorQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
         }, this.Y8d = () => {
             var t = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfig(this.FRe);
             SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.AccessId)
-        }, this.XDm = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+        }, this.uDm = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
     }
     get CNe() {
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData
@@ -154,18 +154,18 @@ class MotorQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.JPt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.XDm)
+        this.JPt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.uDm)
     }
     Refresh(t, e, i) {
         var r = this.FRe === t,
-            r = (this.FRe = t, r || this.r7d(t), this.YDm(t));
-        this.zDm(t), this.Svt(r), this.GetItem(7)?.SetUIActive(this.CNe.IsQuestCanReceive(t))
+            r = (this.FRe = t, r || this.r7d(t), this.cDm(t));
+        this.dDm(t), this.Svt(r), this.GetItem(7)?.SetUIActive(this.CNe.IsQuestCanReceive(t))
     }
     r7d(t) {
-        t = this.JDm(t);
+        t = this.mDm(t);
         this.JPt?.RefreshByData(t)
     }
-    JDm(t) {
+    mDm(t) {
         t = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfig(t);
         const i = [];
         return t.RewardInfo.forEach((t, e) => i.push([{
@@ -173,14 +173,14 @@ class MotorQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
             IncId: 0
         }, t])), i
     }
-    zDm(t) {
+    dDm(t) {
         var e = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfig(t);
         this.GetText(4)?.ShowTextNew(e.TaskName), this.CNe.IsQuestRewardReceived(t) ? this.GetText(5)?.ShowTextNew("MotorLinkage_Quest_Completed") : (e = this.CNe.GetQuestCurrentProgress(t), t = this.CNe.GetQuestTargetProgress(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "MotorLinkage_Quest_Progress", e, t))
     }
     Svt(t) {
         this.GetItem(2)?.SetUIActive(1 === t), this.GetItem(3)?.SetUIActive(3 === t), this.GetButton(1)?.RootUIComp.SetUIActive(2 === t), this.GetButton(0)?.RootUIComp.SetUIActive(0 === t)
     }
-    YDm(t) {
+    cDm(t) {
         return this.CNe.IsQuestCanReceive(t) ? 2 : this.CNe.IsQuestRewardReceived(t) ? 3 : 0 !== ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfig(t).AccessId ? 0 : 1
     }
 }

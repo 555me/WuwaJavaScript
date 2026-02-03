@@ -18,10 +18,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     FunctionInstance_1 = require("./View/FunctionInstance");
 class FunctionModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.I7t = new Map, this.T7t = [], this.L7t = new Map, this.D7t = () => ModelManager_1.ModelManager.ActivityModel.GetIfShowActivity(), this.R7t = () => ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowCustomerService(), this.U7t = () => ChannelController_1.ChannelController.CheckKuroStreetOpen(), this.Wtl = () => ModelManager_1.ModelManager.MailBindModel.CheckGlobalMailBindOpen(), this.Nvu = () => ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen, this.Z2m = () => !FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check()
+        super(...arguments), this.I7t = new Map, this.T7t = [], this.L7t = new Map, this.D7t = () => ModelManager_1.ModelManager.ActivityModel.GetIfShowActivity(), this.R7t = () => ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowCustomerService(), this.U7t = () => ChannelController_1.ChannelController.CheckKuroStreetOpen(), this.Wtl = () => ModelManager_1.ModelManager.MailBindModel.CheckGlobalMailBindOpen(), this.Nvu = () => ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen, this.mqm = () => !FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check()
     }
     OnInit() {
-        return this.L7t.set(10053, this.D7t), this.L7t.set(10028, this.R7t), this.L7t.set(10058, this.U7t), this.L7t.set(10072, this.Wtl), this.L7t.set(10095, this.Nvu), this.L7t.set(10086, this.Z2m), !0
+        return this.L7t.set(10053, this.D7t), this.L7t.set(10028, this.R7t), this.L7t.set(10058, this.U7t), this.L7t.set(10072, this.Wtl), this.L7t.set(10095, this.Nvu), this.L7t.set(10086, this.mqm), !0
     }
     SetFunctionOpenInfo(e) {
         for (const t of e.VUs) {

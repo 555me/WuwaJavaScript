@@ -47,7 +47,7 @@ class AnimalPerformBornState extends AnimalPerformStateBase_1.AnimalPerformState
         }
     }
     OnStart() {
-        this.PerformComp = this.Owner?.GetComponent(47), this.TagComp = this.Owner?.GetComponent(215), this.AnimComp = this.Owner?.GetComponent(186), this.CreatureData = this.Owner?.GetComponent(0), this.PerformComp && this.TagComp && (this.TagComp.AddTag(1713932038), this.InitBornMontageInfo(), this.BornMontageInfo || this.FinishBornPerformance())
+        this.PerformComp = this.Owner?.GetComponent(49), this.TagComp = this.Owner?.GetComponent(217), this.AnimComp = this.Owner?.GetComponent(188), this.CreatureData = this.Owner?.GetComponent(0), this.PerformComp && this.TagComp && (this.TagComp.AddTag(1713932038), this.InitBornMontageInfo(), this.BornMontageInfo || this.FinishBornPerformance())
     }
     OnExit(t) {
         this.TagComp.AddTag(1900394806), this.TagComp.RemoveTag(1713932038), this.AbortBornMontage(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 50, "[AnimBornState] 停止播放出生表现", ["PbDataId", this.CreatureData?.GetPbDataId()], ["NextState", t])

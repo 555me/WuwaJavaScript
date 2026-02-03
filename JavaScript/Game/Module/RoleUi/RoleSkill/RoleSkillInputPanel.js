@@ -21,7 +21,7 @@ const UE = require("ue"),
     UiAsyncTask_1 = require("../../../Ui/Base/UiAsyncTask");
 class RoleSkillInputPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this.kEm = 0, this.iUd = void 0, this.qEm = !1, this.iV1 = () => new RoleSkillInputDescItem_1.RoleSkillInputDescItem, this.Lmo = () => {
+        super(...arguments), this.dFe = 0, this.tIm = 0, this.iUd = void 0, this.iIm = !1, this.iV1 = () => new RoleSkillInputDescItem_1.RoleSkillInputDescItem, this.Lmo = () => {
             if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RoleGuideNotice01");
             else if (FormationDataController_1.FormationDataController.GlobalIsInFight) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RoleGuideNotice06");
             else if (ModelManager_1.ModelManager.GameModeModel.IsMulti) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RoleGuideNotice05");
@@ -65,7 +65,7 @@ class RoleSkillInputPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.iUd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.iV1), this.kEm = this.GetItem(13).Height
+        this.iUd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.iV1), this.tIm = this.GetItem(13).Height
     }
     Refresh(e, i, r = !1) {
         var t = new UiAsyncTask_1.UiAsyncTask("Refresh", async () => {
@@ -74,7 +74,7 @@ class RoleSkillInputPanel extends UiPanelBase_1.UiPanelBase {
         this.RunAsyncTask(t)
     }
     async RefreshUiAsync(e, i, r = !1) {
-        if (!this.qEm) {
+        if (!this.iIm) {
             this.dFe = e;
             var t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillInputConfigById(e);
             if (t) {
@@ -115,7 +115,7 @@ class RoleSkillInputPanel extends UiPanelBase_1.UiPanelBase {
                         m.push(i.RefreshAsync(e))
                     }), u.forEach((e, i) => {
                         m.push(i.RefreshAsync(e))
-                    }), await Promise.all(m), r ? (e = ModelManager_1.ModelManager.FunctionModel.IsShow(10043), t = ModelManager_1.ModelManager.FunctionModel.IsOpen(10043), this.GetItem(8).SetUIActive(!i && e && t)) : this.GetItem(8).SetUIActive(!1), this.qEm = !0
+                    }), await Promise.all(m), r ? (e = ModelManager_1.ModelManager.FunctionModel.IsShow(10043), t = ModelManager_1.ModelManager.FunctionModel.IsOpen(10043), this.GetItem(8).SetUIActive(!i && e && t)) : this.GetItem(8).SetUIActive(!1), this.iIm = !0
                 }
             }
         }
@@ -129,7 +129,7 @@ class RoleSkillInputPanel extends UiPanelBase_1.UiPanelBase {
     SetEmptyActive(e) {
         e && this.iUd.BindLateUpdate(() => {
             var e = this.GetRootItem().Height - this.GetItem(0).Height - this.GetVerticalLayout(1).RootUIComp.Height;
-            e < this.kEm ? this.GetItem(13).SetUIActive(!1) : (this.GetItem(13).SetHeight(e), this.iUd.UnBindLateUpdate())
+            e < this.tIm ? this.GetItem(13).SetUIActive(!1) : (this.GetItem(13).SetHeight(e), this.iUd.UnBindLateUpdate())
         }), this.GetItem(13).SetUIActive(e)
     }
 }

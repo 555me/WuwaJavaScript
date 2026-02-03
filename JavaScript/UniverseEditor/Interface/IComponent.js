@@ -188,7 +188,10 @@ Object.defineProperty(exports, "__esModule", {
         DynamicEntityRewardComponent: void 0,
         FurnitureSlotComponent: void 0,
         VisionDisplayComponent: void 0,
-        SystemModuleDataSyncComponent: void 0
+        SystemModuleDataSyncComponent: void 0,
+        ExhibitComponent: void 0,
+        SlidePerformComponent: void 0,
+        TimeScheduleComponent: void 0
     }, exports.componentInterfaceMap = exports.componentMap, exports.componentList = Object.keys(exports.componentInterfaceMap).sort(), exports.getComponent = getComponent, exports.getOriginalComponent = getOriginalComponent, exports.DEFAULT_INIT_SPEED = 150,
     function(o) {
         o.Npc = "Npc", o.LeisureInteraction = "LeisureInteraction"
@@ -298,7 +301,10 @@ Object.defineProperty(exports, "__esModule", {
     }(ENpcStandbyShowFinitelyPlayMode = exports.ENpcStandbyShowFinitelyPlayMode || (exports.ENpcStandbyShowFinitelyPlayMode = {})),
     function(o) {
         o.HandInItem = "HandInItem", o.Shop = "Shop", o.AntiqueShop = "AntiqueShop", o.ChengXiaoShanShop = "ChengXiaoShanShop", o.Gramophone = "Gramophone", o.SoundBox3 = "SoundBox3", o.SunSpirit = "SunSpirit", o.ShopNew = "ShopNew"
-    }(ENpcUiInteractType = exports.ENpcUiInteractType || (exports.ENpcUiInteractType = {})), (ESpecialNpcType = exports.ESpecialNpcType || (exports.ESpecialNpcType = {})).BaseRoleNpc = "BaseRoleNpc", (ESpecialNpcMarkType = exports.ESpecialNpcMarkType || (exports.ESpecialNpcMarkType = {})).TrafficLight = "TrafficLight",
+    }(ENpcUiInteractType = exports.ENpcUiInteractType || (exports.ENpcUiInteractType = {})), (ESpecialNpcType = exports.ESpecialNpcType || (exports.ESpecialNpcType = {})).BaseRoleNpc = "BaseRoleNpc",
+    function(o) {
+        o.TrafficLight = "TrafficLight", o.IgnoreCameraHideNpc = "IgnoreCameraHideNpc"
+    }(ESpecialNpcMarkType = exports.ESpecialNpcMarkType || (exports.ESpecialNpcMarkType = {})),
     function(o) {
         o.DirectionalField = "DirectionalField", o.PointField = "PointField"
     }(EConveyorBeltFieldType = exports.EConveyorBeltFieldType || (exports.EConveyorBeltFieldType = {})), (EConveyorBeltMoveType = exports.EConveyorBeltMoveType || (exports.EConveyorBeltMoveType = {})).FixSpeed = "FixSpeed",
@@ -377,7 +383,7 @@ Object.defineProperty(exports, "__esModule", {
         o.DestroySelf = "DestroySelf", o.ChangeSelfState = "ChangeSelfState"
     }(EInhaledPerResultType = exports.EInhaledPerResultType || (exports.EInhaledPerResultType = {})),
     function(o) {
-        o.FlowerBridge = "FlowerBridge", o.BookPage = "BookPage", o.FogBarrier = "FogBarrier"
+        o.FlowerBridge = "FlowerBridge", o.BookPage = "BookPage", o.FogBarrier = "FogBarrier", o.QuantumFollowShooter = "QuantumFollowShooter"
     }(ERenderSpecifiedRangeType = exports.ERenderSpecifiedRangeType || (exports.ERenderSpecifiedRangeType = {})),
     function(o) {
         o[o.Directional = 0] = "Directional"

@@ -64,15 +64,18 @@ class InstanceDungeonInfoItem extends UiPanelBase_1.UiPanelBase {
         this.NUe = t;
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
         if (e) {
-            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.CheckRightTitleAvailableByInstanceId(t) && this.Qth.RefreshItem(e.MapName, e.DungeonDesc, e.RecommendElement), this.zth.RefreshItem(e.OnlineType), this.Egl(e), this.eih(e.MonsterTips, 0 < e.MonsterPreview.length), this.tih(e.InstSubType), this.oD_(e.InstSubType), this.qnc(t), this.iih(e.InstSubType), this.rih(), this.nD_(e.InstSubType), this.UpdateInstanceDungeonLockItemAndCostItem(), this.oih(e.InstSubType), this.Q3_(t), this.K3_(t), this.X3_(t), this.Y3_(t);
+            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.CheckRightTitleAvailableByInstanceId(t) && this.Qth.RefreshItem(e.MapName, e.DungeonDesc, e.RecommendElement), this.zth.RefreshItem(e.OnlineType), this.Egl(e), this.eih(e, e.MonsterTips, 0 < e.MonsterPreview.length), this.tih(e.InstSubType), this.oD_(e.InstSubType), this.qnc(t), this.iih(e.InstSubType), this.rih(), this.nD_(e.InstSubType), this.UpdateInstanceDungeonLockItemAndCostItem(), this.oih(e.InstSubType), this.Q3_(t), this.K3_(t), this.X3_(t), this.Y3_(t);
             for (const n of this.ct_) await n();
             this.ct_ = []
         }
     }
-    eih(t, e) {
-        "" !== t || e ? this.Kth ? (this.Kth?.SetActive(!0), this.Kth?.RefreshItem(t, e)) : (this.Kth = new InstanceDungeonBuffItem_1.InstanceDungeonBuffItem, this.ct_.push(async () => this.Kth.CreateThenShowByResourceIdAsync("UiItem_InstanceDungeon_Buff", this.GetItem(0)).then(() => {
-            this.Kth?.RefreshItem(t, e)
-        }))) : this.Kth?.SetActive(!1)
+    eih(t, e, n) {
+        if ("" !== e || n) {
+            const i = 4 === t.InstSubType ? 1 : 0;
+            this.Kth ? (this.Kth?.SetActive(!0), this.Kth?.RefreshItem(e, n, i)) : (this.Kth = new InstanceDungeonBuffItem_1.InstanceDungeonBuffItem, this.ct_.push(async () => this.Kth.CreateThenShowByResourceIdAsync("UiItem_InstanceDungeon_Buff", this.GetItem(0)).then(() => {
+                this.Kth?.RefreshItem(e, n, i)
+            })))
+        } else this.Kth?.SetActive(!1)
     }
     tih(t) {
         if (21 === t) {

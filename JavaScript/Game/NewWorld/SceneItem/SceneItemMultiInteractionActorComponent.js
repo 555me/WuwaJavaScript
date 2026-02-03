@@ -51,7 +51,7 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         }
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(212), this.Lie = this.Entity.GetComponent(215), !0
+        return this.Hte = this.Entity.GetComponent(214), this.Lie = this.Entity.GetComponent(217), !0
     }
     pvn() {
         for (this.hvn = !0; !this.gvn.Empty;) {
@@ -296,5 +296,5 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         this.hvn = t
     }
 };
-SceneItemMultiInteractionActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(168)], SceneItemMultiInteractionActorComponent), exports.SceneItemMultiInteractionActorComponent = SceneItemMultiInteractionActorComponent;
+SceneItemMultiInteractionActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(170)], SceneItemMultiInteractionActorComponent), exports.SceneItemMultiInteractionActorComponent = SceneItemMultiInteractionActorComponent;
 //# sourceMappingURL=SceneItemMultiInteractionActorComponent.js.map

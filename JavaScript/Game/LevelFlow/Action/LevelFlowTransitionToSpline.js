@@ -21,11 +21,11 @@ class LevelFlowTransitionToSpline extends LevelFlowActionBase_1.LevelFlowActionB
     }
     OnExecute() {
         var e, o;
-        this.pDe ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.pDe.EntityId))?.IsInit && e.Entity ? (e = e.Entity).GetComponent(249) ? (o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.pDe.SplineId, e.Id, 1).D_GetTransformAtDistanceAlongSpline(0, 1), o = Transform_1.Transform.Create(o), this.pDe.SnapToWall && this.mqm(o), (o = VehiclePathMoveController_1.VehiclePathMoveController.CreateMotorcycleMoveToTask(e, o, this.pDe.Speed)) ? (o.CurveInfo.SplineId = -this.pDe.SplineId, o.NeedSync = !1, o.SimulateRotation = this.pDe.SimulateRotation ?? !1, o.KeepForward = this.pDe.KeepForward ?? !1, o.OnMoveEndHandle = e => {
+        this.pDe ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.pDe.EntityId))?.IsInit && e.Entity ? (e = e.Entity).GetComponent(249) ? (o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.pDe.SplineId, e.Id, 1).D_GetTransformAtDistanceAlongSpline(0, 1), o = Transform_1.Transform.Create(o), this.pDe.SnapToWall && this.POm(o), (o = VehiclePathMoveController_1.VehiclePathMoveController.CreateMotorcycleMoveToTask(e, o, this.pDe.Speed)) ? (o.CurveInfo.SplineId = -this.pDe.SplineId, o.NeedSync = !1, o.SimulateRotation = this.pDe.SimulateRotation ?? !1, o.KeepForward = this.pDe.KeepForward ?? !1, o.OnMoveEndHandle = e => {
             this.FinishExecute(e)
         }, VehiclePathMoveController_1.VehiclePathMoveController.AddSplineMoveTask(o)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "CreateMotorcycleMoveToTask failed"), this.FinishExecute(!1))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelFlow", 58, "[MoveWithSpline]实体没有MoveComp", ["PbDataId", e.Id]), this.FinishExecute(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelFlow", 58, "[MoveWithSpline]实体无效", ["PbDataId", this.pDe.EntityId]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "[LevelFlowTransitionToSpline]Param is undefined"), this.FinishExecute(!1))
     }
-    mqm(e) {
+    POm(e) {
         var o = UE.NewObject(UE.TraceSphereElement.StaticClass()),
             r = (o.bIsSingle = !0, o.bIgnoreSelf = !0, o.WorldContextObject = GlobalData_1.GlobalData.World, o.Radius = 30, o.bTraceComplex = !1, o.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), o.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet), this.TraceStartOffset),
             t = this.TraceLength,

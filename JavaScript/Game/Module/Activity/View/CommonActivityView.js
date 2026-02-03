@@ -37,7 +37,7 @@ const UE = require("ue"),
     ActivityTipsButton_1 = require("./SubView/ActivityTipsButton");
 class CommonActivityView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Dvt = !0, this.e5e = !0, this.lqe = void 0, this.t5e = 0, this.H41 = void 0, this.bel = void 0, this.i5e = void 0, this.XPd = void 0, this.qel = new Map, this.YPd = void 0, this.zPd = void 0, this.yvt = void 0, this.JPd = void 0, this.ZPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID, this.lLm = !1, this.s5e = void 0, this.xpm = void 0, this.SPe = void 0, this.h5e = [], this.Nel = new Map, this.PRn = [], this.FY_ = [void 0, void 0], this.XY_ = [void 0, void 0], this.eAd = (i, t, e) => {
+        super(...arguments), this.Dvt = !0, this.e5e = !0, this.lqe = void 0, this.t5e = 0, this.H41 = void 0, this.bel = void 0, this.i5e = void 0, this.XPd = void 0, this.qel = new Map, this.YPd = void 0, this.zPd = void 0, this.yvt = void 0, this.JPd = void 0, this.ZPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID, this.wLm = !1, this.s5e = void 0, this.xpm = void 0, this.SPe = void 0, this.h5e = [], this.Nel = new Map, this.PRn = [], this.FY_ = [void 0, void 0], this.XY_ = [void 0, void 0], this.eAd = (i, t, e) => {
             var s = new ActivitySwitchToggle_1.ActivitySwitchToggle;
             return s.InitData(i), s.SetOnToggleClicked(this.c5e), s
         }, this.tym = i => {
@@ -62,7 +62,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
         }, this.A5e = (i, t) => !0, this.Bke = (i, t) => {
             t && this.Gel(i, !0)
         }, this.jY_ = i => {
-            this.BNe(i), this.HY_(), this.Kjf(i)
+            this.BNe(i), this.HY_(), this.drg(i)
         }, this.$Y_ = () => {
             var i, t = this.FY_;
             t[0] && t[1] ? (i = this.i5e.IsItemInViewport(t[0], ActivityCommonDefine_1.REDDOT_TOLERANCE), t = this.i5e.IsItemInViewport(t[1], ActivityCommonDefine_1.REDDOT_TOLERANCE), this.XY_[0].SetUIActive(1 === i), this.XY_[1].SetUIActive(2 === t)) : (this.XY_[0].SetUIActive(!1), this.XY_[1].SetUIActive(!1))
@@ -122,10 +122,10 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        this.S5e(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewChange, this.p5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.M5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.OnActivityUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen, this.OnActivityUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetActivityViewState, this.u5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetActivityViewCurrency, this.CLn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState, this.cMl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.jY_)
+        this.S5e(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewChange, this.p5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.M5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.OnActivityUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen, this.OnActivityUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlaySequenceEventByStringParam, this.E5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetActivityViewState, this.u5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetActivityViewCurrency, this.CLn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState, this.cMl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.jY_)
     }
     OnRemoveEventListener() {
-        this.y5e(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewChange, this.p5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.M5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.OnActivityUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen, this.OnActivityUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetActivityViewState, this.u5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetActivityViewCurrency, this.CLn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState, this.cMl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.jY_)
+        this.y5e(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewChange, this.p5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.M5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.OnActivityUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen, this.OnActivityUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlaySequenceEventByStringParam, this.E5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetActivityViewState, this.u5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetActivityViewCurrency, this.CLn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState, this.cMl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.jY_)
     }
     async OnBeforeStartAsync() {
         ControllerHolder_1.ControllerHolder.ActivityController.EnableRefreshTimer(TimeUtil_1.TimeUtil.InverseMillisecond), this.I5e();
@@ -139,7 +139,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
             var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities();
             for (const n of t) {
                 var s = this.FilterActivitiesByTabId(e, n.Id);
-                0 !== s.length && (n.Id === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && i.push({
+                0 !== s.length && (0 < i.length && n.Id === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && i.push({
                     IsLineType: !0
                 }), i.push({
                     Id: n.Id,
@@ -161,36 +161,39 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetHelpCallBack(this.XOe), this.lqe.SetCloseCallBack(this.$Oe), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.bel = new ActivityTipsButton_1.ActivityTipsButton, i.push(this.bel.CreateByActorAsync(this.GetItem(7).GetOwner())), this.YPd = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(15), this.GetItem(16), new ActivitySwitchToggle_1.ActivitySwitchToggleDynamicItem, this.eAd), i.push(this.YPd.Init()), this.JPd = new CommonDropDown_1.CommonDropDown(this.GetItem(14), i => new OneTextDropDownItem_1.OneTextDropDownItem(i), i => new OneTextTitleItem_1.OneTextTitleItem(i)), this.JPd.SetOnSelectCall(this.rAd.bind(this)), this.JPd.SetShowType(0), i.push(this.JPd.Init()), await Promise.all(i)
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlaySequenceEventByStringParam, this.E5e);
-        var [i, t, e] = this.OpenParam ?? [4, 0, void 0];
-        this.H41 = e, ModelManager_1.ModelManager.ActivityModel.SendActivityViewOpenLogData(i), this.PRn = ActivityCommonDefine_1.activityViewStateSequence[0], this.lqe.SetTitleLocalText("Activity_Title"), this.uxt(), this.bvt();
-        let s = void 0;
-        var n = [];
-        for (const h of this.yvt)
-            if (!h.IsLineType)
-                for (const r of h.Activities) n.push(r.Id), r.Id === t && (s = h.Id);
-        void 0 !== (s = s ?? this.yvt?.at(0)?.Id) && (ModelManager_1.ModelManager.ActivityModel.GetDebugPermanentFilterVisible() && (s !== ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && (this.ZPd = ModelManager_1.ModelManager.ActivityModel.GetActivityPermanentFilterId()), this.oAd()), this.BindRedDotIds(n), this.XY_[0] = this.GetButton(11).RootUIComp, this.XY_[1] = this.GetButton(12).RootUIComp, this.qel.set(s, t), this.iAd(s, !0))
+        var [i, , t] = this.OpenParam ?? [4, 0, void 0];
+        this.H41 = t, ModelManager_1.ModelManager.ActivityModel.SendActivityViewOpenLogData(i), this.PRn = ActivityCommonDefine_1.activityViewStateSequence[0], this.lqe.SetTitleLocalText("Activity_Title"), this.uxt(), this.bvt()
     }
     OnBeforeShow() {
+        if (void 0 === this.XPd) {
+            var [, t] = this.OpenParam ?? [4, 0, void 0];
+            let i = void 0;
+            var e = [];
+            for (const s of this.yvt)
+                if (!s.IsLineType)
+                    for (const n of s.Activities) e.push(n.Id), n.Id === t && (i = s.Id);
+            if (void 0 === (i = i ?? this.yvt?.at(0)?.Id)) return;
+            ModelManager_1.ModelManager.ActivityModel.GetDebugPermanentFilterVisible() && (i !== ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && (this.ZPd = ModelManager_1.ModelManager.ActivityModel.GetActivityPermanentFilterId()), this.oAd()), this.BindRedDotIds(e), this.XY_[0] = this.GetButton(11).RootUIComp, this.XY_[1] = this.GetButton(12).RootUIComp, this.qel.set(i, t), this.iAd(i, !0)
+        }
         for (const i of this.h5e)
             if (!i.CheckIfInShowTime()) return void ControllerHolder_1.ControllerHolder.ActivityController.RequestActivityData().finally(() => {
                 this.OnActivityUpdate()
             });
-        this.BNe(), this.HY_(), this.Dvt || this.J$f(), this.i5e.BindScrollValueChange(this.$Y_), this.s5e?.RefreshView(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CommonActivityView"), this.Dvt = !1
+        this.BNe(), this.HY_(), this.Dvt || this.Dog(), this.i5e.BindScrollValueChange(this.$Y_), this.s5e?.RefreshView(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CommonActivityView"), this.Dvt = !1
     }
     async OnBeforeHideAsync() {
         await this.s5e?.BeforeHideSelfAsync(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CommonActivityView")
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlaySequenceEventByStringParam, this.E5e), ControllerHolder_1.ControllerHolder.ActivityController.DisableRefreshTimer(), this.i5e.UnBindScrollValueChange(), this.YPd && (this.YPd.ClearChildren(), this.YPd = void 0)
+        ControllerHolder_1.ControllerHolder.ActivityController.DisableRefreshTimer(), this.i5e.UnBindScrollValueChange(), this.YPd && (this.YPd.ClearChildren(), this.YPd = void 0)
     }
     OnAfterDestroy() {
         this.s5e?.Destroy(), this.xpm.Clear()
     }
     tAd(i, t = !0) {
-        this.XPd = i, ModelManager_1.ModelManager.ActivityModel.GetDebugPermanentFilterVisible() ? this.GetItem(13)?.SetUIActive(i === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID) : this.GetItem(13)?.SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.XY_[0]?.SetUIActive(!1), this.XY_[1]?.SetUIActive(!1), this.lLm = !0, this.v5e(i, !1).finally(() => {
+        this.XPd = i, ModelManager_1.ModelManager.ActivityModel.GetDebugPermanentFilterVisible() ? this.GetItem(13)?.SetUIActive(i === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID) : this.GetItem(13)?.SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.XY_[0]?.SetUIActive(!1), this.XY_[1]?.SetUIActive(!1), this.wLm = !0, this.v5e(i, !1).finally(() => {
             this.SPe.PlayLevelSequenceByName(t ? "SwitchModel" : "SwitchList", !0), this.GetItem(8).SetUIActive(!0), this.GetItem(9).SetUIActive(!0), this.HY_(), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.lLm = !1, this.HY_(), this.$Y_()
+                this.wLm = !1, this.HY_(), this.$Y_()
             }, 100)
         })
     }
@@ -217,7 +220,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
             }
     }
     HY_() {
-        if (this.lLm) this.FY_ = [void 0, void 0];
+        if (this.wLm) this.FY_ = [void 0, void 0];
         else {
             var t = [];
             for (let i = 0; i < this.h5e.length; i++) {
@@ -227,11 +230,11 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
             this.FY_ = t.length <= 0 ? [void 0, void 0] : [this.i5e.GetItemByIndex(t[0]), this.i5e.GetItemByIndex(t[t.length - 1])]
         }
     }
-    Kjf(i) {
+    drg(i) {
         i = this.i5e.GetGenericLayout()?.GetLayoutItemByKey(i);
         i && i.RefreshBubbleAndCheckTimer()
     }
-    J$f() {
+    Dog() {
         var i = this.i5e.GetGenericLayout()?.GetLayoutItemList();
         if (i)
             for (const t of i) t.RefreshBubbleAndCheckTimer()

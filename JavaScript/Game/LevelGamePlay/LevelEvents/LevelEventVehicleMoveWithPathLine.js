@@ -49,11 +49,11 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
         if (this.Jh) switch (this.OPt.ControlType.Type) {
             case "EnterPathMoving":
                 var e = this.OPt.SplineEntityId,
-                    t = this.Jh.GetComponent(117);
+                    t = this.Jh.GetComponent(119);
                 t?.SetExtraMoveParams(this.OPt.ControlType.ControlParams), t?.StartSplineMove(e, this.OPt.ControlType.Pattern);
                 break;
             case "ExitPathMoving":
-                t = this.OPt.SplineEntityId, e = this.Jh.GetComponent(117);
+                t = this.OPt.SplineEntityId, e = this.Jh.GetComponent(119);
                 e?.ResetExtraMoveParams(), e?.EndSplineMove(t)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "设置载具控制状态失败，无法找到目标实体")
     }

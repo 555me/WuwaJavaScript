@@ -44,10 +44,10 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
         return ModelManager_1.ModelManager.CombatMessageModel
     }
     static OnInit() {
-        return Net_1.Net.Register(17271, CombatMessageController.Zyt), Net_1.Net.Register(17075, CombatMessageController.eIt), Net_1.Net.Register(18553, CombatMessageController.tIt), Net_1.Net.Register(28747, CombatMessageController.oWf), Net_1.Net.Register(18298, CombatMessageController.sMa), Net_1.Net.Register(15408, CombatMessageController.oIt), Net_1.Net.Register(22664, CombatMessageController.PreAiControlSwitchNotify), Net_1.Net.Register(21308, this.rIt), Net_1.Net.Register(19070, CombatMessageController.Ei_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.RegisterAiHateEntity), !0
+        return Net_1.Net.Register(24624, CombatMessageController.Zyt), Net_1.Net.Register(27338, CombatMessageController.eIt), Net_1.Net.Register(22189, CombatMessageController.tIt), Net_1.Net.Register(15064, CombatMessageController.Oog), Net_1.Net.Register(25076, CombatMessageController.sMa), Net_1.Net.Register(28573, CombatMessageController.oIt), Net_1.Net.Register(21002, CombatMessageController.PreAiControlSwitchNotify), Net_1.Net.Register(24258, this.rIt), Net_1.Net.Register(24125, CombatMessageController.Ei_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.RegisterAiHateEntity), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(17271), Net_1.Net.UnRegister(17075), Net_1.Net.UnRegister(18553), Net_1.Net.UnRegister(18298), Net_1.Net.UnRegister(15408), Net_1.Net.UnRegister(22664), Net_1.Net.UnRegister(21308), Net_1.Net.UnRegister(19070), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.RegisterAiHateEntity), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
+        return Net_1.Net.UnRegister(24624), Net_1.Net.UnRegister(27338), Net_1.Net.UnRegister(22189), Net_1.Net.UnRegister(25076), Net_1.Net.UnRegister(28573), Net_1.Net.UnRegister(21002), Net_1.Net.UnRegister(24258), Net_1.Net.UnRegister(24125), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.RegisterAiHateEntity), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
     }
     static sIt(e) {
         let o = this.aIt.get(e);
@@ -71,8 +71,8 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
                         _ = (i || Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "协议找不到对应的监听器", ...t), MathUtils_1.MathUtils.LongToNumber(e.Y8n)),
                         _ = CombatMessageController.Model?.GetMessageBuffer(_);
                     if (l && !l.IsInit && i) {
-                        if (!_ || !i.IsCache) return void CombatLog_1.CombatLog.Warn("Notify", s, "协议丢弃，实体未加载完成", ...t);
-                        _.AddToQueue(r, n, e, a)
+                        if (!i.IsCache) return void CombatLog_1.CombatLog.Warn("Notify", s, "协议丢弃，实体未加载完成", ...t);
+                        _ && _.AddToQueue(r, n, e, a)
                     }!i || 0 !== i.Type || (l = i.Preprocessor) && !l(n, a, e) || (i.IsSync && _ && ModelManager_1.ModelManager.GameModeModel.IsMulti ? _.AddToQueue(r, n, e, a) : i?.Listener?.(n, a, e))
                 } else CombatLog_1.CombatLog.Warn("Notify", s, "服务器下发打包协议找不到实体", ...t, ["msg", o])
             } else CombatLog_1.CombatLog.Error("Message", void 0, "无法解析协议数据", ...t)
@@ -119,21 +119,21 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
                 let e = !1;
                 for (const m of this.WC1)
                     if (m.IsInit) {
-                        e || (l = m.Entity.GetComponent(184), e = l?.IsInFightState());
+                        e || (l = m.Entity.GetComponent(186), e = l?.IsInFightState());
                         var a, r, s = Protocol_1.Aki.Protocol.Ai.Te_.create(),
                             l = ModelManager_1.ModelManager.GameModeModel.IsMulti || this.Model.AnyHateChange;
                         if (l)
-                            for ([a, r] of m.Entity.GetComponent(48).AiController.AiHateList.GetHatredMap()) {
+                            for ([a, r] of m.Entity.GetComponent(50).AiController.AiHateList.GetHatredMap()) {
                                 var n = Protocol_1.Aki.Protocol.Ai.eNs.create();
                                 n.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(a)), n.Z8n = r.HatredValue, s.ISs.push(n)
                             }
-                        s.ISs.length > MAX_AI_INFO_COUNT && Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "仇恨数据过大", ["CreatureData", m.CreatureDataId], ["HateList", s.ISs.length]), l && CombatMessage_1.CombatNet.Send(21579, m.Entity, s)
+                        s.ISs.length > MAX_AI_INFO_COUNT && Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "仇恨数据过大", ["CreatureData", m.CreatureDataId], ["HateList", s.ISs.length]), l && CombatMessage_1.CombatNet.Send(23936, m.Entity, s)
                     } this.mIt = Time_1.Time.NowSeconds, this.CIt.Stop()
             }
             if (this.Model.AnyHateChange = !1, ModelManager_1.ModelManager.GameModeModel.IsMulti && 0 < BlackboardController_1.BlackboardController.PendingBlackboardParams.size) {
                 for (const c of this.WC1) {
                     var i, _;
-                    c.IsInit && (i = Protocol_1.Aki.Protocol.Ai.Ee_.create(), (_ = BlackboardController_1.BlackboardController.PendingBlackboardParams.get(c.CreatureDataId)) && (i.eVn = [..._.values()], CombatMessage_1.CombatNet.Send(20623, c.Entity, i)), i.eVn.length > MAX_AI_INFO_COUNT) && Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "黑板数据过大", ["CreatureData", c.CreatureDataId], ["AiBlackboards", i.eVn.length])
+                    c.IsInit && (i = Protocol_1.Aki.Protocol.Ai.Ee_.create(), (_ = BlackboardController_1.BlackboardController.PendingBlackboardParams.get(c.CreatureDataId)) && (i.eVn = [..._.values()], CombatMessage_1.CombatNet.Send(18675, c.Entity, i)), i.eVn.length > MAX_AI_INFO_COUNT) && Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "黑板数据过大", ["CreatureData", c.CreatureDataId], ["AiBlackboards", i.eVn.length])
                 }
                 BlackboardController_1.BlackboardController.PendingBlackboardParams.clear()
             }
@@ -144,10 +144,10 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
                     var M = b.CollectPendingMoveInfos();
                     M && g.WRs.push(M)
                 }
-                0 < g.WRs.length && Net_1.Net.Send(18891, g), Info_1.Info.IsBuildDevelopmentOrDebug && (C = {
+                0 < g.WRs.length && Net_1.Net.Send(16626, g), Info_1.Info.IsBuildDevelopmentOrDebug && (C = {
                     scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
                     instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-                    msg_id: 18891,
+                    msg_id: 16626,
                     sub_count: g.WRs.length,
                     is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
                     ed: IS_WITH_EDITOR,
@@ -170,12 +170,12 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
                         var t = a.x5n;
                         t && (CombatDebugController_1.CombatDebugController.CombatContextInfoMessage("Request", t.kFs, t), e.push(t.kFs))
                     }
-                    Net_1.Net.Call(28427, o, e => {
+                    Net_1.Net.Call(16152, o, e => {
                         e.XLs && this.rIt(e.XLs)
                     }), Info_1.Info.IsBuildDevelopmentOrDebug && (o = {
                         scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
                         instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-                        msg_id: 28427,
+                        msg_id: 16152,
                         sub_count: o.R5n.length,
                         is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
                         sub_msg: e,
@@ -190,7 +190,7 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
         var t, a, r = Vector_1.Vector.Create(o.ADs),
             s = e.Entity.GetComponent(0),
             l = e.Entity.GetComponent(1);
-        e.IsInit ? (l instanceof CharacterActorComponent_1.CharacterActorComponent ? l.FixBornLocation("ResetLocationForZRangeNotify", !0, r, !1, !0) : l instanceof VehicleActorComponent_1.VehicleActorComponent ? l.FixBornLocation(r, "ResetLocationForZRangeNotify") : l.SetActorLocation(r.ToUeVector(), "ResetLocationForZRangeNotify", !1), o.PDs && (a = WorldGlobal_1.WorldGlobal.ToUeRotator(o.g8n), l.SetActorRotation(a, "ResetLocationForZRangeNotify")), a = e.Entity.GetComponent(187), t = e.Entity.GetComponent(249), a?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), t?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), e.Entity.GetComponent(70)?.ClearReplaySamples(), e.Entity.GetComponent(165)?.ResetManipulatableState()) : (s.SetLocation(r), o.PDs && (a = WorldGlobal_1.WorldGlobal.ToUeRotator(o.g8n), s.SetRotation(a))), o.UDs && (s.SetInitLocation(r), e.Entity.GetComponent(3)?.SetInitLocation(r)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 14, "ResetLocationForZRangeNotify 重置实体位置", ["CreatureDataId", e.CreatureDataId], ["PbDataId", e.PbDataId], ["EntityId", e.Entity.Id], ["ChangeInitPos", o.UDs], ["IsInit", e.IsInit], ["Location", r.ToString()], ["FinalLocation", l?.ActorLocationProxy])
+        e.IsInit ? (l instanceof CharacterActorComponent_1.CharacterActorComponent ? l.FixBornLocation("ResetLocationForZRangeNotify", !0, r, !1, !0) : l instanceof VehicleActorComponent_1.VehicleActorComponent ? l.FixBornLocation(r, "ResetLocationForZRangeNotify") : l.SetActorLocation(r.ToUeVector(), "ResetLocationForZRangeNotify", !1), o.PDs && (a = WorldGlobal_1.WorldGlobal.ToUeRotator(o.g8n), l.SetActorRotation(a, "ResetLocationForZRangeNotify")), a = e.Entity.GetComponent(189), t = e.Entity.GetComponent(249), a?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), t?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), e.Entity.GetComponent(72)?.ClearReplaySamples(), e.Entity.GetComponent(167)?.ResetManipulatableState()) : (s.SetLocation(r), o.PDs && (a = WorldGlobal_1.WorldGlobal.ToUeRotator(o.g8n), s.SetRotation(a))), o.UDs && (s.SetInitLocation(r), e.Entity.GetComponent(3)?.SetInitLocation(r)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 14, "ResetLocationForZRangeNotify 重置实体位置", ["CreatureDataId", e.CreatureDataId], ["PbDataId", e.PbDataId], ["EntityId", e.Entity.Id], ["ChangeInitPos", o.UDs], ["IsInit", e.IsInit], ["Location", r.ToString()], ["FinalLocation", l?.ActorLocationProxy])
     }
     static gIt(e) {
         var o = MathUtils_1.MathUtils.LongToNumber(e.F4n),
@@ -203,20 +203,20 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
                 if (t.Entity.Active) {
                     var s = CombatMessageController.Model.GetMessageBuffer(a);
                     s && (l = t.Entity.GetComponent(0), CombatMessageController.Model.SetEntityMap(t.Id, a), s.RecordMessageTime(r, l.GetPbDataId(), !0));
-                    const n = t.Entity.GetComponent(70);
+                    const n = t.Entity.GetComponent(72);
                     n ? n.ReceiveMoveInfos(e.iVn, Number(a), r) : CombatLog_1.CombatLog.Warn("Move", t.Entity, "entity不存在组件CharacterMovementSyncComponent", ["creatureDataId", o])
                 } else {
                     if (!t.IsInit) return;
-                    const n = t.Entity.GetComponent(70);
+                    const n = t.Entity.GetComponent(72);
                     var l, s = t.Entity.GetComponent(242);
                     s && 0 <= s.Seat || (l = e.iVn[e.iVn.length - 1], CombatMessageController.fIt(l.P5n, CombatMessageController.pIt), CombatMessageController.vIt(l.g8n, CombatMessageController.MIt), t.Entity.GetComponent(3)?.SetActorLocationAndRotation(CombatMessageController.pIt, CombatMessageController.MIt, "MoveInfosHandle", !1)), void n?.ClearReplaySamples()
                 }
             }
     }
-    static nWf(e) {
+    static Gog(e) {
         var o = MathUtils_1.MathUtils.LongToNumber(e.F4n),
             t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-        t && (e.j$f.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 35, "[CombatMessageController.MotorAnimInfoHandle], Proto_MotorAnimInfos 是空的", ["creatureDataId", o]), o = t.Entity.GetComponent(272)) && o.ReceiveMotorAnimSample(e.j$f)
+        t && (e.Tog.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 35, "[CombatMessageController.MotorAnimInfoHandle], Proto_MotorAnimInfos 是空的", ["creatureDataId", o]), o = t.Entity.GetComponent(273)) && o.ReceiveMotorAnimSample(e.Tog)
     }
     static EntityIsVisibleNotify(e, o) {
         e && (e.IsInit ? (CombatLog_1.CombatLog.Info("Actor", e, "Entity通知设置显隐", ["v", o.rVn]), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, o.rVn, "CombatMessageController.EntityIsVisibleNotify")) : e.GetComponent(0)?.SetVisible(o.rVn))
@@ -228,19 +228,19 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
     static EIt(e) {
         var o = MathUtils_1.MathUtils.LongToNumber(e.F4n),
             t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-        t ? (t = t.Entity.GetComponent(48)) ? t.OnSyncAiInformation(e) : CombatLog_1.CombatLog.Warn("Ai", o, "OnSyncAiInformation 不存在CharacterAiComponent") : CombatLog_1.CombatLog.Warn("Ai", o, "OnSyncAiInformation 不存在实体")
+        t ? (t = t.Entity.GetComponent(50)) ? t.OnSyncAiInformation(e) : CombatLog_1.CombatLog.Warn("Ai", o, "OnSyncAiInformation 不存在CharacterAiComponent") : CombatLog_1.CombatLog.Warn("Ai", o, "OnSyncAiInformation 不存在实体")
     }
     static EntityLoadCompleteNotify(e, o) {
         var t = o.W5n;
         for (const r of o.PSs) {
             var a = MathUtils_1.MathUtils.LongToNumber(r),
                 a = ModelManager_1.ModelManager.CreatureModel.GetEntity(a);
-            a && a.Entity.GetComponent(48)?.SetLoadCompletePlayer(t)
+            a && a.Entity.GetComponent(50)?.SetLoadCompletePlayer(t)
         }
     }
     static PlayerRebackSceneNotify(e, o) {
         o = MathUtils_1.MathUtils.LongToNumber(o.NDs), o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-        o && o.Entity.GetComponent(71).ClearReplaySamples()
+        o && o.Entity.GetComponent(73).ClearReplaySamples()
     }
     static MaterialNotify(e, o) {
         if (o.sVn.nVn.length <= 0 || "None" === o.sVn.nVn) CombatLog_1.CombatLog.Warn("Material", e, "材质同步失败，参数非法");
@@ -290,19 +290,19 @@ class CombatMessageController extends ControllerBase_1.ControllerBase {
     for (const o of e.WRs) _a.gIt(o)
 }, CombatMessageController.tIt = e => {
     for (const o of e.WRs) _a.gIt(o)
-}, CombatMessageController.oWf = e => {
-    for (const o of e.$$f) _a.nWf(o)
+}, CombatMessageController.Oog = e => {
+    for (const o of e.bog) _a.Gog(o)
 }, CombatMessageController.sMa = e => {
     var o = MathUtils_1.MathUtils.LongToNumber(e.M0a.F4n),
         o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-    o && (o = o.Entity.GetComponent(137)) && o.HandleMoveToTarget(e)
+    o && (o = o.Entity.GetComponent(139)) && o.HandleMoveToTarget(e)
 }, CombatMessageController.oIt = e => {
     for (const o of e.ASs) CombatMessageController.EIt(o)
 }, CombatMessageController.PreAiControlSwitchNotify = e => {
     for (const a of e.PSs) {
         var o = MathUtils_1.MathUtils.LongToNumber(a),
             t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-        t ? (t = t.Entity.GetComponent(48)) && t.AiController.PreSwitchControl() : CombatLog_1.CombatLog.Warn("Ai", o, "PreAiControlSwitchNotify 不存在实体", ["id", o])
+        t ? (t = t.Entity.GetComponent(50)) && t.AiController.PreSwitchControl() : CombatLog_1.CombatLog.Warn("Ai", o, "PreAiControlSwitchNotify 不存在实体", ["id", o])
     }
 }, CombatMessageController.Ei_ = e => {
     var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e.F4n));

@@ -17,10 +17,10 @@ const UE = require("ue"),
     GameplayCueController_1 = require("../../Character/Common/Component/Abilities/GameplayCueSFX/Controller/GameplayCueController"),
     SceneItemManipulableBaseState_1 = require("./SceneItemManipulableBaseState");
 class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.SceneItemManipulableBaseState {
-    constructor(t, i) {
-        super(t), this.pYi = void 0, this.CastDuration = -0, this.CastRotAxis = void 0, this.StartLoc = void 0, this.StartRot = void 0, this.IsUsePath = !1, this.PathScaleFactor = -0, this.CastDirection = void 0, this.FinishCallback = void 0, this.HitCallback = void 0, this.Xnr = Vector_1.Vector.Create(), this.$nr = Vector_1.Vector.Create(), this.AfterHit = !1, this.NeedResetPhysicsMode = !0, this.NeedNotifyServer = !0, this.JAc = new Map, this.aeu = void 0, this.Ynr = () => {
+    constructor(t, i, e) {
+        super(t), this.pYi = void 0, this.e0g = void 0, this.CastDuration = -0, this.CastRotAxis = void 0, this.StartLoc = void 0, this.StartRot = void 0, this.IsUsePath = !1, this.PathScaleFactor = -0, this.CastDirection = void 0, this.FinishCallback = void 0, this.HitCallback = void 0, this.Xnr = Vector_1.Vector.Create(), this.$nr = Vector_1.Vector.Create(), this.AfterHit = !1, this.NeedResetPhysicsMode = !0, this.NeedNotifyServer = !0, this.JAc = new Map, this.aeu = void 0, this.Ynr = () => {
             this.AfterHit = !0
-        }, this.pYi = i
+        }, this.pYi = i, this.e0g = e
     }
     SetFinishCallback(t) {
         this.FinishCallback = t
@@ -32,7 +32,7 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
         this.EnterCallback = t
     }
     OnEnter() {
-        if (this.StartCameraShake(this.pYi), this.Timer = 0, this.AfterHit = !1, this.SceneItem.ActorComp.Owner.OnActorHit.Clear(), this.HitCallback && (this.SceneItem.ActorComp.Owner.OnActorHit.Add(this.HitCallback), this.SceneItem.ActorComp.Owner.OnActorHit.Add(this.Ynr)), this.SceneItem.NeedRemoveControllerId = !0, this.SceneItem.OnCastItem(), this.SceneItem.TryAddTagById(1488763518), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.投掷状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.投掷状态碰撞预设), this.SceneItem.ManipulateBaseConfig.投掷状态CueId && 0 < this.SceneItem.ManipulateBaseConfig.投掷状态CueId.Num() && (this.aeu = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(238), void 0 !== this.aeu))
+        if (this.StartCameraShake(this.pYi), this.StartGamepadShake(this.e0g), this.Timer = 0, this.AfterHit = !1, this.SceneItem.ActorComp.Owner.OnActorHit.Clear(), this.HitCallback && (this.SceneItem.ActorComp.Owner.OnActorHit.Add(this.HitCallback), this.SceneItem.ActorComp.Owner.OnActorHit.Add(this.Ynr)), this.SceneItem.NeedRemoveControllerId = !0, this.SceneItem.OnCastItem(), this.SceneItem.TryAddTagById(1488763518), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.投掷状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.投掷状态碰撞预设), this.SceneItem.ManipulateBaseConfig.投掷状态CueId && 0 < this.SceneItem.ManipulateBaseConfig.投掷状态CueId.Num() && (this.aeu = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(238), void 0 !== this.aeu))
             for (let t = 0; t < this.SceneItem.ManipulateBaseConfig.投掷状态CueId.Num(); t++) {
                 var i = this.SceneItem.ManipulateBaseConfig.投掷状态CueId.GetKey(t),
                     e = this.SceneItem.ManipulateBaseConfig.投掷状态CueId.Get(i);
@@ -48,7 +48,7 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
         return !0
     }
     OnExit() {
-        if (this.StopCameraShake(), this.SceneItem.TryRemoveTagById(1488763518), this.NeedResetPhysicsMode = !0, this.NeedNotifyServer = !0, this.HitCallback && this.SceneItem.ActorComp.Owner.OnActorHit.Clear(), this.JAc && 0 < this.JAc.size) {
+        if (this.StopCameraShake(), this.StopGamepadShake(this.e0g), this.SceneItem.TryRemoveTagById(1488763518), this.NeedResetPhysicsMode = !0, this.NeedNotifyServer = !0, this.HitCallback && this.SceneItem.ActorComp.Owner.OnActorHit.Clear(), this.JAc && 0 < this.JAc.size) {
             for (var [t, i] of this.JAc) TimerSystem_1.TimerSystem.Remove(i), this.aeu?.RemoveCueByHandle(t);
             this.JAc.clear()
         }

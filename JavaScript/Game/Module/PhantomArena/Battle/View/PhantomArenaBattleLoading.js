@@ -64,7 +64,7 @@ class PhantomArenaBattleLoading extends UiTickViewBase_1.UiTickViewBase {
     OnAfterHide() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaBattleLoadingHide)
     }
-    async qTm() {
+    async XTm() {
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId,
             t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallengeConfig(t);
         await this.SetTextureAsync(t.BvbBattleLoadingBg, this.GetTexture(7))
@@ -101,7 +101,7 @@ class PhantomArenaBattleLoading extends UiTickViewBase_1.UiTickViewBase {
         this.OwnLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2), this.sU1, this.GetItem(3).GetOwner()), await this.OwnLayout.RefreshByDataAsync(i)
     }
     async OnBeforeStartAsync() {
-        await ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.PrepareLoadingPromise?.Promise, await Promise.all([this.aU1(), this.hU1(), this.qTm()]), this.WaitEntityLoadFinish()
+        await ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.PrepareLoadingPromise?.Promise, await Promise.all([this.aU1(), this.hU1(), this.XTm()]), this.WaitEntityLoadFinish()
     }
     WaitEntityLoadFinish() {
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetAllEntityIdList();

@@ -20,7 +20,7 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
         super(...arguments), this.Stn = void 0, this.yj_ = -1, this.KYs = -1
     }
     OnStart() {
-        return this.Stn = this.Entity.GetComponent(130), super.OnStart(), !0
+        return this.Stn = this.Entity.GetComponent(132), super.OnStart(), !0
     }
     InitFlowLogic(t) {
         t && (this.FlowLogic = new NpcFlowLogic_1.NpcFlowLogic(this.ActorComp, t), this.InitFlowLogicRange(this.FlowData?.EnterRange, this.FlowData?.LeaveRange), this.IsEnter = !1, this.IsInit = !0)
@@ -33,7 +33,7 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
     }
     TryPlayMontage(t) {
         this.KYs = -1, this.yj_ = -1;
-        var e = this.Entity.GetComponent(47);
+        var e = this.Entity.GetComponent(49);
         return e && t?.includes("/") && (this.KYs = e.PlayPerformMontage(3, {
             MontagePath: t,
             OnStartCallback: t => {
@@ -46,7 +46,7 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
     }
     Vtn() {
         var t;
-        this.ActorComp && this.ActorComp.SkeletalMesh && (t = this.Entity.GetComponent(47)) && (t.EnableAction(this.KYs, !1), t.StopPerformMontage(3, {
+        this.ActorComp && this.ActorComp.SkeletalMesh && (t = this.Entity.GetComponent(49)) && (t.EnableAction(this.KYs, !1), t.StopPerformMontage(3, {
             Method: 0,
             BlendOutTime: STOP_MONTAGE_BLEND_OUT_TIME,
             HandleId: this.yj_
@@ -60,5 +60,5 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
         return this.FlowData?.TimberId
     }
 };
-NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(195)], NpcFlowComponent), exports.NpcFlowComponent = NpcFlowComponent;
+NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(197)], NpcFlowComponent), exports.NpcFlowComponent = NpcFlowComponent;
 //# sourceMappingURL=NpcFlowComponent.js.map

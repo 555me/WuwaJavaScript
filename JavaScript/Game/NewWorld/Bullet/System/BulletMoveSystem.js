@@ -122,7 +122,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
     QWo(t) {
         var e, l, o, r = t.MoveInfo,
             a = this.KWo(t);
-        a?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), r.FollowTargetBottom ? (l = (o = a.Entity.GetComponent(187)).ActorComp.ActorLocation, e.Set(l.X, l.Y, l.Z - o.GetHeightAboveGround(Math.min(r.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET)) - o.ActorComp.HalfHeight)) : (l = t.BulletDataMain?.Move.TrackTargetBone, o = BulletUtil_1.BulletUtil.GetTargetLocation(a, FNameUtil_1.FNameUtil.GetDynamicFName(l) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(o)), r.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, r.SpeedFollowTarget, r.LocationFollowTarget), t.SetActorLocation(r.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
+        a?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), r.FollowTargetBottom ? (l = (o = a.Entity.GetComponent(189)).ActorComp.ActorLocation, e.Set(l.X, l.Y, l.Z - o.GetHeightAboveGround(Math.min(r.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET)) - o.ActorComp.HalfHeight)) : (l = t.BulletDataMain?.Move.TrackTargetBone, o = BulletUtil_1.BulletUtil.GetTargetLocation(a, FNameUtil_1.FNameUtil.GetDynamicFName(l) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(o)), r.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, r.SpeedFollowTarget, r.LocationFollowTarget), t.SetActorLocation(r.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
     }
     VWo(t) {
         var e = this.KWo(t),
@@ -136,7 +136,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
             var r = this.KWo(e);
             let t = void 0;
             if (1 < o) {
-                o = r?.Entity?.GetComponent(187);
+                o = r?.Entity?.GetComponent(189);
                 if (!o?.Valid) return;
                 var a = BulletPool_1.BulletPool.CreateVector(),
                     i = BulletPool_1.BulletPool.CreateVector(),
@@ -149,7 +149,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
                 o = e.BulletDataMain?.Move.TrackTargetBone;
                 t = BulletUtil_1.BulletUtil.GetTargetLocation(r, StringUtils_1.StringUtils.IsNothing(o) ? e.SkillBoneName : FNameUtil_1.FNameUtil.GetDynamicFName(o), e)
             }
-            t && (r?.Entity.GetComponent(215)?.HasTag(1008164187) ? e.OnTargetInValid() : 0 !== l.TrackParams[0].X ? this.XWo(e, t) : 0 === l.TrackParams[0].Y && 0 === l.TrackParams[0].Z || this.$Wo(e, t))
+            t && (r?.Entity.GetComponent(217)?.HasTag(1008164187) ? e.OnTargetInValid() : 0 !== l.TrackParams[0].X ? this.XWo(e, t) : 0 === l.TrackParams[0].Y && 0 === l.TrackParams[0].Z || this.$Wo(e, t))
         }
     }
     XWo(e, l) {
@@ -254,11 +254,11 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
     }
     OnChangeTargetRequest(t, e) {
         var l, o, r;
-        ModelManager_1.ModelManager.GameModeModel.IsMulti && !t.BulletInitParams.FromRemote && (1 !== t.BulletDataMain.Base.SyncType ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "动态改变目标的子弹必须设置 基础设置.网络同步类型 为 网络同步子弹", ["BulletId", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()]) : (t.TargetIdLast !== e && (l = ModelManager_1.ModelManager.BulletModel.GetBulletHandleById(t.BulletEntityId), o = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e), (r = Protocol_1.Aki.Protocol.Ce_.create()).Ajn = {
+        t.TargetIdLast !== e && (t.SetTargetById(e), ModelManager_1.ModelManager.GameModeModel.IsMulti) && !t.BulletInitParams.FromRemote && (1 !== t.BulletDataMain.Base.SyncType ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "动态改变目标的子弹必须设置 基础设置.网络同步类型 为 网络同步子弹", ["BulletId", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()]) : (l = ModelManager_1.ModelManager.BulletModel.GetBulletHandleById(t.BulletEntityId), o = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e), (r = Protocol_1.Aki.Protocol.Ce_.create()).Ajn = {
             K8n: void 0,
             uVn: l,
             CVn: MathUtils_1.MathUtils.NumberToLong(o)
-        }, CombatMessage_1.CombatNet.Send(29377, t.Attacker, r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]), t.TargetIdLast = e))
+        }, CombatMessage_1.CombatNet.Send(29731, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]), t.TargetIdLast = e))
     }
 }(exports.BulletMoveSystem = BulletMoveSystem).gW = Stats_1.Stat.Create("BulletMoveTick");
 //# sourceMappingURL=BulletMoveSystem.js.map

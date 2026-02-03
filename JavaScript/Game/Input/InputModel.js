@@ -7,6 +7,7 @@ const ModelBase_1 = require("../../Core/Framework/ModelBase"),
     Switcher_1 = require("../Utils/Switcher"),
     NormalWorldInputData_1 = require("./BattleInputData/NormalWorldInputData"),
     NormalWorldMotorInputData_1 = require("./BattleInputData/NormalWorldMotorInputData"),
+    SpringManorInputData_1 = require("./BattleInputData/SpringManorInputData"),
     SurvivorsRogueInputData_1 = require("./BattleInputData/SurvivorsRogueInputData"),
     TrapDefenseInputData_1 = require("./BattleInputData/TrapDefenseInputData"),
     InputLayer_1 = require("./InputLayer");
@@ -22,11 +23,12 @@ class InputModel extends ModelBase_1.ModelBase {
             [7, 0],
             [8, 0],
             [9, 0],
-            [10, 0]
+            [10, 0],
+            [12, 0]
         ]), this.WMe = new Array, this.KMe = new Map, this.ZPu = new Map, this.QMe = new Map, this.whh = new Map, this.OnlyMoveForward = new Switcher_1.Switcher(!1), this.IsOpenInputAxisLog = !1, this.Ze_ = void 0, this.et_ = !1, this.fYu = new Map, this.gYu = 0, this.eKa = !1
     }
     OnInit() {
-        return this.fYu.set(0, new NormalWorldInputData_1.NormalWorldInputData(0)), this.fYu.set(1, new TrapDefenseInputData_1.TrapDefenseInputData(1)), this.fYu.set(2, new SurvivorsRogueInputData_1.SurvivorsRogueInputData(2)), this.fYu.set(3, new NormalWorldMotorInputData_1.NormalWorldMotorInputData(3, 1)), !0
+        return this.fYu.set(0, new NormalWorldInputData_1.NormalWorldInputData(0)), this.fYu.set(1, new TrapDefenseInputData_1.TrapDefenseInputData(1)), this.fYu.set(2, new SurvivorsRogueInputData_1.SurvivorsRogueInputData(2)), this.fYu.set(3, new NormalWorldMotorInputData_1.NormalWorldMotorInputData(3, 1)), this.fYu.set(4, new SpringManorInputData_1.SpringManorInputData(4)), !0
     }
     SetCurrentInputDataType(t) {
         this.gYu = t

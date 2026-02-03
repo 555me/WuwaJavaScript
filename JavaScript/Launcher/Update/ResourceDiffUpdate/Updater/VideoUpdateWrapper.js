@@ -7,8 +7,8 @@ const VideoResUpdate_1 = require("../../../DiffPatch/Update/VideoResUpdate"),
     LauncherLog_1 = require("../../../Util/LauncherLog"),
     ResourceDiffUpdater_1 = require("./ResourceDiffUpdater");
 class VideoUpdateWrapper extends ResourceDiffUpdater_1.ResourceDiffUpdater {
-    constructor(e, t, i, s, r, a) {
-        super(e, t, []), this.VideoUpdate = void 0, this.VideoResType = 0, this.UpdateViewImplement = void 0, this.ToDoList = [], this.VideoIds = [], this.Gender = 0, this.VideoResType = i, this.VideoUpdate = s, this.UpdateViewImplement = new ResourceUpdateView_1.ResourceUpdateViewBase, this.Name = "VideoType_" + i, this.VideoIds = r, this.Gender = a
+    constructor(e, t, i, s, r, h) {
+        super(e, t, []), this.VideoUpdate = void 0, this.VideoResType = 0, this.UpdateViewImplement = void 0, this.ToDoList = [], this.VideoIds = [], this.Gender = 0, this.VideoResType = i, this.VideoUpdate = s, this.UpdateViewImplement = new ResourceUpdateView_1.ResourceUpdateViewBase, this.Name = "VideoType_" + i, this.VideoIds = r, this.Gender = h
     }
     CreateDiffUpdater() {
         if (!this.VideoUpdate) throw new Error("VideoUpdate is not set")
@@ -18,8 +18,8 @@ class VideoUpdateWrapper extends ResourceDiffUpdater_1.ResourceDiffUpdater {
     }
     CalculateSizeInfo() {
         6 === this.VideoResType ? this.ToDoList = this.VideoUpdate.ToDoList : this.ToDoList = VideoResUpdate_1.VideoResUpdate.GetVideoResPak(this.VideoResType);
-        var [, e, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(this.ToDoList);
-        VideoResUpdate_1.VideoResUpdate.GetFreeSpace() < e - t ? (this.UpdateStatus = 6, this.ViewInfo.NotEnoughSpace = !0) : (this.UpdateStatus = 0, this.ViewInfo.NotEnoughSpace = !1), this.ViewInfo.UpdatePatchProgress(0n, t, e, 0n), this.ViewInfo.TotalSize = e
+        var [, e, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(this.ToDoList), i = VideoResUpdate_1.VideoResUpdate.GetFreeSpace();
+        e === t ? this.UpdateStatus = 4 : i < e - t ? (this.UpdateStatus = 6, this.ViewInfo.NotEnoughSpace = !0) : (this.UpdateStatus = 0, this.ViewInfo.NotEnoughSpace = !1), this.ViewInfo.UpdatePatchProgress(0n, t, e, 0n), this.ViewInfo.TotalSize = e
     }
     async UpdateResourceProcedure() {
         var e = this.ViewInfo.TotalProgress - this.ViewInfo.CurProgress;
@@ -32,11 +32,11 @@ class VideoUpdateWrapper extends ResourceDiffUpdater_1.ResourceDiffUpdater {
                 LauncherLog_1.LauncherLog.Error("VideoUpdateWrapper exception.", ["error", e])
             } finally {
                 var t = new Date;
-                this.SpendTimeInternal += .001 * (t.getTime() - e.getTime()), this.fFm(), this.InvokeDownloadFinishCallback()
+                this.SpendTimeInternal += .001 * (t.getTime() - e.getTime()), this.UNm(), this.InvokeDownloadFinishCallback()
             }
         }
     }
-    fFm() {
+    UNm() {
         if (this.VideoUpdate) switch (this.VideoUpdate.GetDownLoadState()) {
             case 0:
                 this.UpdateStatus = 0;

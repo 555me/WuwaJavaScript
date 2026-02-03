@@ -122,7 +122,7 @@ class BulletActionInitCollision extends BulletActionBase_1.BulletActionBase {
             var s = this.CollisionInfo.NeedHitObstacles,
                 l = this.BulletInfo.BulletDataMain.Base.IsOversizeForTrace;
             let t = !1;
-            (t = !this.CollisionInfo.HasObstaclesCollision && s ? !l : !l && this.BulletInfo.ActorComponent.NeedDetach) && i.SetCollisionProfileName(BulletConstant_1.BulletConstant.ProfileNameOnlyBullet), this.BulletInfo.Actor.SetActorEnableCollision(!0)
+            (t = !this.CollisionInfo.HasObstaclesCollision && s ? !l : !l && this.BulletInfo.ActorComponent.NeedDetach && !this.BulletInfo.ActorComponent.NeedDetachForBaseMovement) && i.SetCollisionProfileName(BulletConstant_1.BulletConstant.ProfileNameOnlyBullet), this.BulletInfo.Actor.SetActorEnableCollision(!0)
         }
     }
     SetCollisionIgnoreChannels(t) {

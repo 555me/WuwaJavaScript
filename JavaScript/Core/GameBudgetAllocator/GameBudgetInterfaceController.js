@@ -94,7 +94,7 @@ class GameBudgetInterfaceController extends ControllerBase_1.ControllerBase {
         this.IsInPlot = e, this.PK()
     }
     static TryUpdateCenterRoleOffset(e) {
-        e = e.GetComponent(306)?.GetCenterActorLocationOffset();
+        e = e.GetComponent(308)?.GetCenterActorLocationOffset();
         e && this.SetCenterActorLocationOffset(e)
     }
     static PK() {

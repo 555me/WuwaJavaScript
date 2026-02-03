@@ -14,7 +14,7 @@ class AiStateMachineTaskPatrol extends AiStateMachineTask_1.AiStateMachineTask {
     }
     OnEnter(t) {
         var i = this.Node.AiComponent.TsAiController;
-        i instanceof TsAiController_1.default && (this.Bte = i.AiController, this.JLn = this.Bte.AiPatrol, this.$ie = this.JLn.GetConfig(), this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity, this.Gce = this.Jh.GetComponent(46), this.mBe = this.Jh.GetComponent(109), this.zLn = this.Jh.GetComponent(49), this.Hte = this.Bte.CharActorComp, this.zLn) ? this.ZLn() : this.$ne()
+        i instanceof TsAiController_1.default && (this.Bte = i.AiController, this.JLn = this.Bte.AiPatrol, this.$ie = this.JLn.GetConfig(), this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity, this.Gce = this.Jh.GetComponent(48), this.mBe = this.Jh.GetComponent(111), this.zLn = this.Jh.GetComponent(51), this.Hte = this.Bte.CharActorComp, this.zLn) ? this.ZLn() : this.$ne()
     }
     OnExit(t) {
         this.Node.TaskFinished || (this.zLn && this.$ie && this.zLn.PausePatrol(this.$ie.SplineEntityId, "AiStateMachineTaskPatrol"), this.eDn(), this.$ne()), this.Gce && (this.Gce.StopMoveNew(), this.Gce.IsSpecialMove = !1)

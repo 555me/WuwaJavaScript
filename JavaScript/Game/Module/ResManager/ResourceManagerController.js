@@ -23,6 +23,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     RenderModuleController_1 = require("../../Render/Manager/RenderModuleController"),
     ResUpdateFactory_1 = require("./ResUpdateFactory"),
+    QuestResourceWhiteAll_1 = require("../../../Core/Define/ConfigQuery/QuestResourceWhiteAll"),
     CUE_BLOCK_PUSH_TIME = 3e3;
 class ResourceManagerController extends ControllerBase_1.ControllerBase {
     static OnInit() {
@@ -73,7 +74,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         for (const g of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? [])
             if (g.BelongKey) {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "下载条目配置强制进核心包地块:" + g.Area);
-                for (const d of g.Area) a.add(d)
+                for (const l of g.Area) a.add(l)
             } return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "核心资源中的需要的地块:" + [...a]), [...a]
     }
     static NeedDownloadResources() {
@@ -82,14 +83,6 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         for (const o of this.GetCoreMapBlocks())
             if (!e.GetBlockDownloadState(o)) return !0;
         return ModelManager_1.ModelManager.QuestResourceModel.NeedCheckQuestResource()
-    }
-    static IsAllOptionalResourceDownloaded() {
-        for (const t of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.values()) {
-            if (!t.IsCompleteUpdate()) return !1;
-            var [e, o] = t.CalculateSavedSizeAndTotalSize();
-            if (e < o) return !1
-        }
-        return !0
     }
     static async CheckOptResDownload() {
         if (this.ChangeHttpTickFrequency(), this.NeedDownloadResources()) {
@@ -100,17 +93,17 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         await ModelManager_1.ModelManager.SubPackageDownLoadModel.InitSubPackageDownLoadItemUpdater(), this.RestoreHttpTickFrequency()
     }
     static OnTick(e) {
-        this.qVf(e)
+        this.NXf(e)
     }
-    static qVf(e) {
-        this.IUf += e, this.IUf >= CUE_BLOCK_PUSH_TIME && (this.IUf = 0, e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(3)) && 0 <= (e = this.GetMapBlockFromPosition(ModelManager_1.ModelManager.GameModeModel.MapId, e?.ActorLocationProxy)) && e !== this.VGf && (this.VGf = e, this.PushCurBlock([e], "地块改变定时推送"))
+    static NXf(e) {
+        this.sGf += e, this.sGf >= CUE_BLOCK_PUSH_TIME && (this.sGf = 0, e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(3)) && 0 <= (e = this.GetMapBlockFromPosition(ModelManager_1.ModelManager.GameModeModel.MapId, e?.ActorLocationProxy)) && e !== this.i7f && (this.i7f = e, this.PushCurBlock([e], "地块改变定时推送"))
     }
     static PushCurBlock(e, o) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `推送当前地块:${e} 原因:` + o);
-        o = Protocol_1.Aki.Protocol.MUf.create({
-            EUf: e
+        o = Protocol_1.Aki.Protocol.oGf.create({
+            nGf: e
         });
-        Net_1.Net.Send(16548, o)
+        Net_1.Net.Send(28408, o)
     }
     static GetMapBlockFromPosition(e, o) {
         var t = MapBlockInfoByMapId_1.configMapBlockInfoByMapId.GetConfigList(e, !0);
@@ -167,7 +160,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         var o = VideoResUpdate_1.VideoResUpdate.GetVideoResPakByVideoIds([e]);
         return o.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, `视频资源${e}没有配置资源包`), [!0, BigInt(0), BigInt(0)]) : ([, e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(o), [e === o, e, o])
     }
-    static sKf() {
+    static ihg() {
         if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk()) {
             var o = ControllerHolder_1.ControllerHolder.KuroSdkController.GetCurrentLoginInfo().Uid ?? "",
                 t = ModelManager_1.ModelManager.QuestNewModel.GetFinishQuestList();
@@ -181,22 +174,22 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
             o = VideoResUpdate_1.VideoResUpdate.GetVideoResSavedSize(4),
             t = VideoResUpdate_1.VideoResUpdate.GetVideoResSize(3),
             r = VideoResUpdate_1.VideoResUpdate.GetVideoResSavedSize(3),
-            a = this.IsAllOptionalResourceDownloaded();
+            a = ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsAllOptionalResourceDownloaded();
         let s = 2;
-        if (a && (e === o && t === r ? s = 1 : e === o ? s = 4 : t === r && (s = 3)), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.UserSelectedVideoUpdate, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后上报服务器本地资源状态", ["ResState", s]), 2 !== s) {
+        if (a && (1 == VideoResUpdate_1.VideoResUpdate.VideoDownloadState ? s = 1 : e === o ? s = 4 : t === r && (s = 3)), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.UserSelectedVideoUpdate, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后上报服务器本地资源状态", ["ResState", s]), 2 !== s) {
             const _ = Protocol_1.Aki.Protocol.Y61.create({
                 l31: s
             });
-            Net_1.Net.Call(28715, _, e => {
+            Net_1.Net.Call(23252, _, e => {
                 e && Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "计算出新状态后通知服务器任务资源状态改变", ["新状态", s])
             })
         }
-        let n = Protocol_1.Aki.Protocol.fUm.Proto_BStateAll;
-        ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (n = a ? Protocol_1.Aki.Protocol.fUm.Proto_BStateComplete : Protocol_1.Aki.Protocol.fUm.Proto_BStateSimple), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后上报服务器地块资源状态", ["BlockState", n]);
-        const _ = Protocol_1.Aki.Protocol.aUm.create({
-            lUm: n
+        let n = Protocol_1.Aki.Protocol.ADm.Proto_BStateAll;
+        ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (n = a ? Protocol_1.Aki.Protocol.ADm.Proto_BStateComplete : Protocol_1.Aki.Protocol.ADm.Proto_BStateSimple), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后上报服务器地块资源状态", ["BlockState", n]);
+        const _ = Protocol_1.Aki.Protocol.EDm.create({
+            TDm: n
         });
-        Net_1.Net.Send(20170, _)
+        Net_1.Net.Send(21636, _)
     }
     static UpdateBlockDownloadState(e, o) {
         var t, r = ModelManager_1.ModelManager.ResourceManagerModel;
@@ -219,8 +212,8 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
             o = Protocol_1.Aki.Protocol.uau.create({
                 a2s: [...t]
             });
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "通知服务器登录任务下载完成", ["LoginQuests", t]), Net_1.Net.Call(18651, o, e => {
-                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 26131)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "通知服务器登录任务下载完成", ["LoginQuests", t]), Net_1.Net.Call(29396, o, e => {
+                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21489)
             })
         }
     }
@@ -228,14 +221,15 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         var o, t, r = [],
             a = ModelManager_1.ModelManager.QuestResourceModel,
             s = ModelManager_1.ModelManager.ResourceManagerModel,
-            n = new Set;
-        for ([o] of a.QuestIdToCgIds) n.add(o);
-        for ([t] of s.QuestsRefBlocks) n.add(t);
-        for (const i of n) {
-            var _ = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(i);
-            !_ || 1 !== _.Type && 10 !== _.Type || this.IsQuestResourceDownloaded(i, e) && r.push(i)
-        }
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "登录前已完成资源下载的任务列表:" + r), r
+            n = new Set,
+            _ = QuestResourceWhiteAll_1.configQuestResourceWhiteAll.GetConfigList() ?? [],
+            i = new Set;
+        if (_)
+            for (const c of _) i.add(c.QuestId);
+        for ([o] of a.QuestIdToCgIds) i.has(o) || n.add(o);
+        for ([t] of s.QuestsRefBlocks) i.has(t) || n.add(t);
+        for (const u of n) ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(u) && this.IsQuestResourceDownloaded(u, e) && r.push(u);
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `登录前已完成资源下载的任务列表:${r}, 性别:` + e), r
     }
     static IsQuestResourceDownloaded(e, o) {
         var t = ModelManager_1.ModelManager.ResourceManagerModel,
@@ -277,9 +271,9 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 70, "RestoreHttpTickFrequency: restore http tick to game default"), Http_1.Http.SetHttpThreadActiveMinimumSleepTimeInSeconds(.005), Http_1.Http.SetHttpThreadIdleMinimumSleepTimeInSeconds(.033)
     }
 }
-exports.ResourceManagerController = ResourceManagerController, (_a = ResourceManagerController).LoginPrepareResCheckPromise = void 0, ResourceManagerController.IUf = 0, ResourceManagerController.VGf = -1, ResourceManagerController.Gro = () => {
-    ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (_a.sKf(), ModelManager_1.ModelManager.SubPackageDownLoadModel?.UpdaterDownLoadSize(), _a.UpdateToServerResState(), _a.UpdateServerQuestState())
+exports.ResourceManagerController = ResourceManagerController, (_a = ResourceManagerController).LoginPrepareResCheckPromise = void 0, ResourceManagerController.sGf = 0, ResourceManagerController.i7f = -1, ResourceManagerController.Gro = () => {
+    ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (_a.ihg(), ModelManager_1.ModelManager.SubPackageDownLoadModel?.UpdaterDownLoadSize(), _a.UpdateToServerResState(), _a.UpdateServerQuestState())
 }, ResourceManagerController.DSe = (e, o) => {
-    o === Protocol_1.Aki.Protocol.hTs.a3_ && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && _a.sKf()
+    o === Protocol_1.Aki.Protocol.hTs.a3_ && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && _a.ihg()
 };
 //# sourceMappingURL=ResourceManagerController.js.map

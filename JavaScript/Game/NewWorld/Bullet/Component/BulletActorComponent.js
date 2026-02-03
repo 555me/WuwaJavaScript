@@ -20,7 +20,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     BulletActorPool_1 = require("../BulletActorPool");
 let BulletActorComponent = class BulletActorComponent extends BaseActorComponent_1.BaseActorComponent {
     constructor() {
-        super(...arguments), this.bjo = void 0, this.NeedDetach = !1, this.ChildrenAttached = [], this.VBr = !1
+        super(...arguments), this.bjo = void 0, this.NeedDetach = !1, this.NeedDetachForBaseMovement = !1, this.ChildrenAttached = [], this.VBr = !1
     }
     OnStart() {
         var t = this.Entity.GetBulletInfo(),
@@ -40,7 +40,7 @@ let BulletActorComponent = class BulletActorComponent extends BaseActorComponent
                 o = (o && (t.IsCollisionRelativeLocationZero || o.D_K2_SetRelativeLocation(Vector_1.Vector.ZeroVectorDouble, !1, void 0, !0), t.IsCollisionRelativeRotationModify && o.K2_SetRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), o.bHiddenInGame || (o.SetHiddenInGame(!0), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "子弹碰撞盒显隐被修改", ["Bullet", t.BulletRowName]))), t?.CollisionInfo?.RegionComponent);
             o && (t.IsCollisionRelativeLocationZero || o.D_K2_SetRelativeLocation(Vector_1.Vector.ZeroVectorDouble, !1, void 0, !0), t.IsCollisionRelativeRotationModify) && o.K2_SetRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), GlobalData_1.GlobalData.IsPlayInEditor && (this.NeedDetach || Vector_1.Vector.OneVectorDouble.Equals(this.ActorInternal.D_GetActorScale3D(), MathCommon_1.MathCommon.KindaSmallNumber) || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹回收时发现子弹缩放值异常", ["EntityId", this.Entity?.Id], ["BulletRowName", t?.BulletRowName]), !this.NeedDetach) && this.ActorInternal.GetAttachParentActor() && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹回收时发现子弹仍Attach在别的实体上", ["EntityId", this.Entity?.Id], ["BulletRowName", t?.BulletRowName]), BulletActorPool_1.BulletActorPool.Recycle(this.ActorInternal, this.bjo, this.NeedDetach)
         }
-        return this.bjo = void 0, this.ChildrenAttached.length = 0, this.NeedDetach = !1, super.OnClear()
+        return this.bjo = void 0, this.ChildrenAttached.length = 0, this.NeedDetach = !1, this.NeedDetachForBaseMovement = !1, super.OnClear()
     }
     SetAttachToComponent(t, o, e, i, r, s) {
         this.ActorInternal.K2_AttachToComponent(t, o, e, i, r, s), this.ResetAllCachedTime()
@@ -52,5 +52,5 @@ let BulletActorComponent = class BulletActorComponent extends BaseActorComponent
         this.ActorInternal.CustomTimeDilation = t
     }
 };
-BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(178)], BulletActorComponent), exports.BulletActorComponent = BulletActorComponent;
+BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(180)], BulletActorComponent), exports.BulletActorComponent = BulletActorComponent;
 //# sourceMappingURL=BulletActorComponent.js.map

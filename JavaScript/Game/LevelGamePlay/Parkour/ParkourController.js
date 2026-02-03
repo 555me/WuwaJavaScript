@@ -37,9 +37,9 @@ class ParkourController extends ControllerBase_1.ControllerBase {
                             l = o.get(1),
                             l = (l ? o.set(1, ++l) : o.set(1, 1), a.Points[r]);
                         if (l?.ModifiedTime && t.ParkourContext) {
-                            let e = Protocol_1.Aki.Protocol.s3s.TNm;
+                            let e = Protocol_1.Aki.Protocol.s3s.H3m;
                             l.ModifiedTime < 0 && (e = Protocol_1.Aki.Protocol.s3s.Proto_Sub), ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestSetTimerInfo(t.ParkourContext.TreeIncId, t.ParkourContext.NodeId, "CountDownChallenge", e, l.ModifiedTime)
-                        }!a.IsRequireToEnd && t.CurCheckPointCount <= 0 && (this.EndParkour(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ParkourFinished, e.toString(), t.TotalScore)), l?.BuffId && (o = Global_1.Global.BaseCharacter)?.IsValid() && (r = o?.CharacterActorComponent.Entity)?.Valid && ((a = r.GetComponent(183)) ? a.AddBuff(l.BuffId, {
+                        }!a.IsRequireToEnd && t.CurCheckPointCount <= 0 && (this.EndParkour(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ParkourFinished, e.toString(), t.TotalScore)), l?.BuffId && (o = Global_1.Global.BaseCharacter)?.IsValid() && (r = o?.CharacterActorComponent.Entity)?.Valid && ((a = r.GetComponent(185)) ? a.AddBuff(l.BuffId, {
                             InstigatorId: a.CreatureDataId,
                             Reason: "Parkour"
                         }) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 7, "AddBuffToPlayer 获取当前角色没有AbilityComponent"))

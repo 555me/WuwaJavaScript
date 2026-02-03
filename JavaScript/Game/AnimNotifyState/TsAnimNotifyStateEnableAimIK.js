@@ -16,7 +16,7 @@ class TsAnimNotifyStateEnableAimIK extends UE.KuroAnimNotifyState {
         if (e instanceof TsBaseCharacter_1.default) {
             var s = e.CharacterActorComponent?.Entity;
             if (s) {
-                var s = s.GetComponent(186).MainAnimInstance;
+                var s = s.GetComponent(188).MainAnimInstance;
                 if (UE.KuroStaticLibrary.IsObjectClassByName(s, CharacterNameDefines_1.CharacterNameDefines.ABP_MONSTERCOMMON)) return this.OldSightBoneName = (s = s)["Sight Bone Name"], this.OldBeginBoneName = s["Begin Bone Name"], this.OldEndBoneName = s["End Bone Name"], this.OldCameraMode = s.SightLockMode, this.OldAssistLimit = s["Assist Limit"], s["Sight Bone Name"] = this.SightBoneName, s["Begin Bone Name"] = this.BeginBoneName, s["End Bone Name"] = this.EndBoneName, s.SightLockMode = 3, s["Assist Limit"] = this.AssistLimit, this.SkeletonChange && (s.Increment += 1), !0
             } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 57, "No Entity for TsBaseCharacter ", ["Name", e.GetName()], ["location", e.D_K2_GetActorLocation()])
         }
@@ -27,7 +27,7 @@ class TsAnimNotifyStateEnableAimIK extends UE.KuroAnimNotifyState {
         if (e instanceof TsBaseCharacter_1.default) {
             var i = e.CharacterActorComponent?.Entity;
             if (i) {
-                var i = i.GetComponent(186).MainAnimInstance;
+                var i = i.GetComponent(188).MainAnimInstance;
                 if (UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_MONSTERCOMMON)) return (i = i)["Sight Bone Name"] = this.OldSightBoneName, i["Begin Bone Name"] = this.OldBeginBoneName, i["End Bone Name"] = this.OldEndBoneName, i.SightLockMode = this.OldCameraMode, i["Assist Limit"] = this.OldAssistLimit, !0
             } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 57, "No Entity for TsBaseCharacter", ["Name", e.GetName()], ["location", e.D_K2_GetActorLocation()])
         }

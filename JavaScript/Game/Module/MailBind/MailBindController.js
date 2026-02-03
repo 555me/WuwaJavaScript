@@ -24,10 +24,10 @@ class MailBindController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDay, this._Mo)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(24048, MailBindController.oil)
+        Net_1.Net.Register(23625, MailBindController.oil)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24048)
+        Net_1.Net.UnRegister(23625)
     }
     static MainBindInfoRequest() {
         MailBindController.MailBindInfoRequestAsync().then(void 0).catch(e => {
@@ -37,21 +37,21 @@ class MailBindController extends UiControllerBase_1.UiControllerBase {
     static async MailBindInfoRequestAsync() {
         return new Promise(t => {
             var e = new Protocol_1.Aki.Protocol.bC_;
-            Net_1.Net.Call(21551, e, e => {
+            Net_1.Net.Call(20565, e, e => {
                 (e = e && e.Hb_) ? (ModelManager_1.ModelManager.MailBindModel.UpdateByProtoMailBindInfo(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindInfoResponse), t(!0)) : t(!1)
             })
         })
     }
     static MailBindRequest() {
         var e = new Protocol_1.Aki.Protocol.AC_;
-        Net_1.Net.Call(18932, e, e => {
+        Net_1.Net.Call(25870, e, e => {
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindResponse)
         })
     }
     static MailBindRewardRequest() {
         var e = new Protocol_1.Aki.Protocol.LC_;
-        Net_1.Net.Call(29607, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27660) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindRewardResponse))
+        Net_1.Net.Call(19505, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20661) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindRewardResponse))
         })
     }
     static RecordMailBindNextShowRedDotTime() {

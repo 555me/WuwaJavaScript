@@ -69,9 +69,9 @@ class CalabashGrid extends AutoAttachItem_1.AutoAttachItem {
             a = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             r = e <= a,
             i = (this.GetItem(2)?.SetUIActive(r), this.GetItem(1)?.SetUIActive(!r), this.GetItem(4).SetUIActive(2 === i), this.GetItem(10).SetUIActive(3 === i), this.GetItem(11).SetUIActive(0 < e && 3 !== i), t.IsMaxLevel ? this.GetItem(5).SetUIActive(!1) : (this.GetItem(5).SetUIActive(!0), r = t.MaxExp, i = t.OverFlowExp, this.GetSprite(6).SetFillAmount(i / r), this.GetSprite(7).SetFillAmount(t.LimitExp / r)), this.GetItem(8)?.SetUIActive(t.HasOverFlowExpReach), this.GetItem(9)?.SetUIActive(!t.HasOverFlowExpReach), this.GetCurrentSelectedState());
-        this.SetSelectState(i), this.Olt(a, e), this.jBm(a, e)
+        this.SetSelectState(i), this.Olt(a, e), this.W2m(a, e)
     }
-    jBm(t, e) {
+    W2m(t, e) {
         var i = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(e);
         i && (t = e <= t && e >= CalabashDefine_1.CALABASH_SPECIALUI_LEVEL, this.GetItem(13)?.SetUIActive(t), t) && (StringUtils_1.StringUtils.IsEmpty(i.TexPatternStatePath) || this.TrySetTextureByPath(i.TexPatternStatePath, this.GetTexture(15)), StringUtils_1.StringUtils.IsEmpty(i.TexAddLight) || this.TrySetTextureByPath(i.TexAddLight, this.GetTexture(16)))
     }
@@ -139,7 +139,7 @@ class CalabashAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
             t = (ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(t))?.IntensifyCaptureGuarantee ?? 0;
         i.StringValue = new LguiUtil_1.TableTextArgNew("UpAbsorptionTimeDescText", a.toString(), t.toString()), e.push(i), this.gNe?.RefreshByData(e)
     }
-    HBm(t) {
+    Q2m(t) {
         this.GetItem(3)?.SetUIActive(!1);
         var e = this.GetText(2),
             e = (e?.SetUIActive(!0), t.Value && LguiUtil_1.LguiUtil.TrySetLocalTextNew(e, t.Value.TextKey, ...t.Value.Params), new Array);
@@ -169,7 +169,7 @@ class CalabashAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Pe?.CurrentSelect ? this.GetExtendToggle(0)?.SetToggleState(1) : this.GetExtendToggle(0)?.SetToggleState(0)
     }
     Refresh(t, e, i) {
-        switch (this.Pe = t, LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), t.Name), this.GetItem(5)?.SetUIActive(3 === t.Type && t.IsUp), this.tvt(), this.$Bm(t.IsToggleRaycast), t.Type) {
+        switch (this.Pe = t, LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), t.Name), this.GetItem(5)?.SetUIActive(3 === t.Type && t.IsUp), this.tvt(), this.K2m(t.IsToggleRaycast), t.Type) {
             case 0:
                 this.Jpt(t);
                 break;
@@ -177,7 +177,7 @@ class CalabashAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
                 this.zpt(t);
                 break;
             case 2:
-                this.HBm(t);
+                this.Q2m(t);
                 break;
             case 4:
                 this.Zpt(t);
@@ -187,7 +187,7 @@ class CalabashAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
         this.Ypt !== t.CurrentSelect && (this.Ypt = t.CurrentSelect, this.ivt(this.Ypt))
     }
-    $Bm(t) {
+    K2m(t) {
         this.GetExtendToggle(0)?.RootUIComp.SetRaycastTarget(t)
     }
     ivt(t) {
@@ -214,7 +214,7 @@ class CalabashAttributeContentItem extends GridProxyAbstract_1.GridProxyAbstract
 exports.CalabashAttributeContentItem = CalabashAttributeContentItem;
 class CalabashLevelUpTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.ovt = void 0, this.rvt = void 0, this.nvt = void 0, this.svt = [], this.WBm = [], this.H3e = void 0, this.xsm = 0, this.avt = [], this.hvt = void 0, this.lvt = 0, this._vt = -1, this.Hra = !0, this.dpt = () => {
+        super(...arguments), this.ovt = void 0, this.rvt = void 0, this.nvt = void 0, this.svt = [], this.X2m = [], this.H3e = void 0, this.xsm = 0, this.avt = [], this.hvt = void 0, this.lvt = 0, this._vt = -1, this.Hra = !0, this.dpt = () => {
             var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(160);
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
         }, this.uvt = (t, e, i) => {
@@ -323,7 +323,7 @@ class CalabashLevelUpTabView extends UiTabViewBase_1.UiTabViewBase {
         var t = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "PrefabTextItem_HuluCurrentLv_Text", t), ModelManager_1.ModelManager.CalabashModel.GetCalabashAllSchedule()),
             i = ModelManager_1.ModelManager.CalabashModel.GetCalabashOwnSchedule();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Phanton_CollectNum", i, e), this.lsf(t)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Phanton_CollectNum", i, e), this.Phf(t)
     }
     jqe() {
         var t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(this.lvt).RewardId;
@@ -362,42 +362,42 @@ class CalabashLevelUpTabView extends UiTabViewBase_1.UiTabViewBase {
         this.GetButton(6).RootUIComp.SetUIActive(2 === e), this.GetItem(8).SetUIActive(1 === e), this.GetItem(7).SetUIActive(3 === e), 1 === e && (e = this.GetText(9), this.rvt[this.lvt].HasOverFlowExpReach ? (t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(this.lvt), t = ConditionGroupById_1.configConditionGroupById.GetConfig(t.LevelUpCondition), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t.HintText)) : LguiUtil_1.LguiUtil.SetLocalTextNew(e, "PrefabTextItem_HuluLvNotEnough_Text"))
     }
     fvt() {
-        this.QBm(), this.KBm(), this.XBm(), this.YBm(), this.zBm(), this.JBm(), this.svt.forEach(t => {
+        this.Y2m(), this.z2m(), this.J2m(), this.Z2m(), this.ekm(), this.tkm(), this.svt.forEach(t => {
             t.ClickCallBack = this.gvt, t.CurrentSelect = this._vt === t.Type, t.CurrentSelectLevel = this.lvt
         }), this.nvt?.RefreshByData(this.svt)
     }
-    KBm() {
+    z2m() {
         var t = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             e = t >= this.lvt,
-            i = this.ZBm(),
+            i = this.ikm(),
             a = (i.Type = 0, i.Name = "PrefabTextItem_1948060625_Text", i.IsCost = !1, i.IsUp = !1, ModelManager_1.ModelManager.CalabashModel.GetCatchGainByLevel(this.lvt));
         i.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(a / 10)), i.IsToggleRaycast = !1, e || (e = ModelManager_1.ModelManager.CalabashModel.GetCatchGainByLevel(t), i.IsUp = e < a)
     }
-    XBm() {
+    J2m() {
         var t, e, i, a, r = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             s = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(r);
-        s ? (i = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt), t = r >= this.lvt, i ? ((e = this.ZBm()).Type = 1, e.Name = "UpAbsorptionTarget_Advanced", e.IsCost = !1, e.IsUp = !1, e.IsToggleRaycast = !0, a = ModelManager_1.ModelManager.CalabashModel.GetCatchGainByLevel(this.lvt), (i = i.TempCatchGain) <= a ? e.Value = new LguiUtil_1.TableTextArgNew("PrefabTextItem_HuluTempCatchGainDisable_Text") : (e.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(i / 10)), t || (a = s.TempCatchGain, e.IsUp = a < i))) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel", this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", r])
+        s ? (i = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt), t = r >= this.lvt, i ? ((e = this.ikm()).Type = 1, e.Name = "UpAbsorptionTarget_Advanced", e.IsCost = !1, e.IsUp = !1, e.IsToggleRaycast = !0, a = ModelManager_1.ModelManager.CalabashModel.GetCatchGainByLevel(this.lvt), (i = i.TempCatchGain) <= a ? e.Value = new LguiUtil_1.TableTextArgNew("PrefabTextItem_HuluTempCatchGainDisable_Text") : (e.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(i / 10)), t || (a = s.TempCatchGain, e.IsUp = a < i))) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel", this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", r])
     }
-    YBm() {
+    Z2m() {
         var t, e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt);
-        e ? 0 < (e = e.LowCostTempCatchGain) && ((t = this.ZBm()).Type = 2, t.Name = "UpAbsorptionTarget_Junior", t.IsCost = !1, t.IsUp = !1, t.IsToggleRaycast = !0, t.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(e / 10))) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel", this.lvt])
+        e ? 0 < (e = e.LowCostTempCatchGain) && ((t = this.ikm()).Type = 2, t.Name = "UpAbsorptionTarget_Junior", t.IsCost = !1, t.IsUp = !1, t.IsToggleRaycast = !0, t.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(e / 10))) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel", this.lvt])
     }
-    zBm() {
+    ekm() {
         var t, e, i, a = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             r = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(a);
-        r ? (e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt), i = a >= this.lvt, e ? ((t = this.ZBm()).Type = 3, t.Name = "PrefabTextItem_3681645418_Text", t.IsCost = !1, t.IsUp = !1, e = e.QualityDescription, t.Value = new LguiUtil_1.TableTextArgNew(e), i || (i = r.QualityDescription, t.IsUp = e !== i), t.IsToggleRaycast = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel", this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", a])
+        r ? (e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt), i = a >= this.lvt, e ? ((t = this.ikm()).Type = 3, t.Name = "PrefabTextItem_3681645418_Text", t.IsCost = !1, t.IsUp = !1, e = e.QualityDescription, t.Value = new LguiUtil_1.TableTextArgNew(e), i || (i = r.QualityDescription, t.IsUp = e !== i), t.IsToggleRaycast = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel", this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", a])
     }
-    JBm() {
+    tkm() {
         var t, e, i, a = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             r = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(a);
-        r ? (e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt), i = a >= this.lvt, e ? ((t = this.ZBm()).Type = 4, t.Name = "PrefabTextItem_HuluCostLimit_Text", t.IsCost = !0, t.IsUp = !1, e = e.Cost, t.CostCount = e, i || (i = r.Cost, t.IsUp = i < e), t.IsToggleRaycast = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel", this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", a])
+        r ? (e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt), i = a >= this.lvt, e ? ((t = this.ikm()).Type = 4, t.Name = "PrefabTextItem_HuluCostLimit_Text", t.IsCost = !0, t.IsUp = !1, e = e.Cost, t.CostCount = e, i || (i = r.Cost, t.IsUp = i < e), t.IsToggleRaycast = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel", this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", a])
     }
-    QBm() {
-        for (const t of this.svt) this.WBm.push(t);
+    Y2m() {
+        for (const t of this.svt) this.X2m.push(t);
         this.svt.length = 0
     }
-    ZBm() {
-        let t = this.WBm.shift();
+    ikm() {
+        let t = this.X2m.shift();
         return t = t || new CalabashAttributeData, this.svt.push(t), t
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
@@ -422,7 +422,7 @@ class CalabashLevelUpTabView extends UiTabViewBase_1.UiTabViewBase {
         else
             for (const e of this.ovt.GetItems()) e.SetData(this.rvt), e.RefreshItem()
     }
-    lsf(t) {
+    Phf(t) {
         var e;
         ModelManager_1.ModelManager.CalabashModel.GetCalabashMaxLevel() <= t ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), "DataBankLevelTips_Max") : (e = ModelManager_1.ModelManager.CalabashModel.GetCurrentExp(), t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(t)?.LevelUpExp, this.GetText(3)?.SetText(e + "/" + t))
     }

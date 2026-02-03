@@ -14,8 +14,8 @@ const UE = require("ue"),
     HonamiStoryController_1 = require("../HonamiStoryController");
 class HonamiStorySellConfirmBoxView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.NIm = [], this.LDu = () => {}, this.ZAt = void 0, this.hRa = void 0, this.vVt = void 0, this.sOt = () => {
-            HonamiStoryController_1.HonamiStoryController.RequestHonamiStorySellItem(this.NIm).then(t => {
+        super(...arguments), this.ZIm = [], this.LDu = () => {}, this.ZAt = void 0, this.hRa = void 0, this.vVt = void 0, this.sOt = () => {
+            HonamiStoryController_1.HonamiStoryController.RequestHonamiStorySellItem(this.ZIm).then(t => {
                 this.LDu(), this.CloseMe()
             })
         }, this.eDo = () => {
@@ -41,7 +41,7 @@ class HonamiStorySellConfirmBoxView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var t = this.OpenParam;
-        this.NIm = t.SellItemList, this.LDu = t.SellCallback
+        this.ZIm = t.SellItemList, this.LDu = t.SellCallback
     }
     OnBeforeShow() {
         this.Og()
@@ -50,7 +50,7 @@ class HonamiStorySellConfirmBoxView extends UiViewBase_1.UiViewBase {
         var t = [];
         let i = 0;
         var e, r, o = new Map;
-        for (const n of this.NIm) {
+        for (const n of this.ZIm) {
             var s = n.ItemData;
             o.has(s) ? o.set(s, o.get(s) + 1) : o.set(s, 1)
         }

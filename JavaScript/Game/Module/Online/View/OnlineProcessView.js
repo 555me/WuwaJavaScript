@@ -107,13 +107,13 @@ class OnlineProcessView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData;
         this.gLt?.Refresh(e?.PlayerTitleId, e?.PlayerTitleStarLevel, e?.Sex)
     }
-    m$f() {
+    Arg() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData;
         e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e.CurUsingCardId, !1)) && this.SetTextureByPath(e.FunctionViewCardPath, this.GetTexture(17))
     }
     w8t() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData,
-            e = (this.P5e(), this.r9t(), this.Nxa(), this.Gac(), this.m$f(), ModelManager_1.ModelManager.FriendModel.IsMyFriend(e.PlayerId));
+            e = (this.P5e(), this.r9t(), this.Nxa(), this.Gac(), this.Arg(), ModelManager_1.ModelManager.FriendModel.IsMyFriend(e.PlayerId));
         this.Y8t.GetRootItem().SetUIActive(e), this.W8t.GetRootItem().SetUIActive(!1), this.X8t.GetRootItem().SetUIActive(!0), this.K8t.GetRootItem().SetUIActive(!1), this.Q8t.GetRootItem().SetUIActive(e), this.GetButton(6).RootUIComp.SetUIActive(e), this.$8t?.SetActive(!0)
     }
     OnBeforeDestroy() {

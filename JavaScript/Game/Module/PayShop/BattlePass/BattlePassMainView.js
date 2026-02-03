@@ -9,6 +9,7 @@ const UE = require("ue"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiLayerType_1 = require("../../../Ui/Define/UiLayerType"),
@@ -20,6 +21,7 @@ const UE = require("ue"),
     TabComponentWithCaptionItem_1 = require("../../Common/TabComponent/TabComponentWithCaptionItem"),
     CommonTabItem_1 = require("../../Common/TabComponent/TabItem/CommonTabItem"),
     TabViewComponent_1 = require("../../Common/TabComponent/TabViewComponent"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager"),
     UiSceneManager_1 = require("../../UiComponent/UiSceneManager"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
@@ -32,8 +34,9 @@ class BattlePassMainView extends UiViewBase_1.UiViewBase {
         }, this.pqe = e => {
             var t = this.TabDataList[e],
                 i = t.ChildViewName,
-                e = this.TabComponent.GetTabItemByIndex(e);
-            this.TabViewComponent.ToggleCallBack(t, i, e, this.yki), this.q8a(), this.GetItem(2).SetUIActive("BattlePassWeaponView" !== i), this.GetItem(4).SetUIActive("BattlePassWeaponView" !== i), this.GetItem(5).SetUIActive("BattlePassWeaponView" !== i), this.GetItem(6).SetUIActive("BattlePassWeaponView" !== i), this.TabComponent?.SetPopupToggleVisible("BattlePassWeaponView" === i), ModelManager_1.ModelManager.AdventureGuideModel.CurrentGuideTabName = i
+                a = this.TabComponent.GetTabItemByIndex(e),
+                t = (this.TabViewComponent.ToggleCallBack(t, i, a, this.yki), this.q8a(), this.GetItem(2).SetUIActive("BattlePassWeaponView" !== i), this.GetItem(4).SetUIActive("BattlePassWeaponView" !== i), this.GetItem(5).SetUIActive("BattlePassWeaponView" !== i), this.GetItem(6).SetUIActive("BattlePassWeaponView" !== i), this.TabComponent?.SetPopupToggleVisible("BattlePassWeaponView" === i), ModelManager_1.ModelManager.AdventureGuideModel.CurrentGuideTabName = i, new LogReportDefine_1.OnClickBattlePassTabViewLogEvent);
+            t.i_tabIndex = e, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
         }, this.yqe = e => {
             e = this.TabDataList[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))

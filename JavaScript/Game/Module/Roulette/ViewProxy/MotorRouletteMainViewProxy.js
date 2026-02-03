@@ -8,13 +8,13 @@ const Info_1 = require("../../../../Core/Common/Info"),
     RouletteMainViewProxyBase_1 = require("./RouletteMainViewProxyBase");
 class MotorRouletteMainViewProxy extends RouletteMainViewProxyBase_1.RouletteMainViewProxyBase {
     constructor() {
-        super(...arguments), this.Cpo = void 0, this.gpo = void 0, this.sGf = [3, 1]
+        super(...arguments), this.Cpo = void 0, this.gpo = void 0, this.C6f = [3, 1]
     }
     OnGetRouletteComponent() {
         return 3 === this.RouletteType ? (this.Cpo || (this.Cpo = new RouletteComponentMain_1.RouletteComponentMainExplore, this.Cpo.RegisterViewProxy(this), this.Cpo.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0)), this.Cpo) : (this.gpo || (this.gpo = new RouletteComponentMain_1.RouletteComponentMainFunction, this.gpo.RegisterViewProxy(this), this.gpo.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0)), this.gpo)
     }
     OnCanOpenView() {
-        if (Info_1.Info.IsInGamepad()) return this.sGf.some(e => ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(e).IsMainRouletteCanOpenView(!0));
+        if (Info_1.Info.IsInGamepad()) return this.C6f.some(e => ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(e).IsMainRouletteCanOpenView(!0));
         let e = ModelManager_1.ModelManager.RouletteModel.GetRouletteActionOpenConfig(this.ActionType);
         return 0 === e && (e = 3), ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(e).IsMainRouletteCanOpenView(!0)
     }
@@ -26,10 +26,10 @@ class MotorRouletteMainViewProxy extends RouletteMainViewProxyBase_1.RouletteMai
         return 1 !== e || n ? 3 !== e || t ? e : 1 : 3
     }
     OnGetCanSwitchType() {
-        return !!Info_1.Info.IsInGamepad() && this.sGf.every(e => ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(e).IsMainRouletteCanOpenView(!1))
+        return !!Info_1.Info.IsInGamepad() && this.C6f.every(e => ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(e).IsMainRouletteCanOpenView(!1))
     }
     OnGetPanelSwitchOpen() {
-        return !!Info_1.Info.IsInGamepad() && this.sGf.every(e => ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(e).IsRouletteOpen())
+        return !!Info_1.Info.IsInGamepad() && this.C6f.every(e => ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(e).IsRouletteOpen())
     }
     OnRouletteTypeSwitch() {
         var e = 3 === this.RouletteType,

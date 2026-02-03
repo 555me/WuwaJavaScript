@@ -32,9 +32,9 @@ class ActivityPreWarmMainView extends UiViewBase_1.UiViewBase {
         }, this.wmm = () => {
             this.Rmm(!1)
         }, this.Ko1 = () => {
-            this.ewm(), this.Tmm(-1)
+            this.uwm(), this.Tmm(-1)
         }, this.Xo1 = () => {
-            this.ewm(), this.Tmm(1)
+            this.uwm(), this.Tmm(1)
         }
     }
     OnRegisterComponent() {
@@ -116,9 +116,9 @@ class ActivityPreWarmMainView extends UiViewBase_1.UiViewBase {
         this.Emm ? (this.GetButton(8)?.RootUIComp.SetUIActive(!1), this.GetButton(9)?.RootUIComp.SetUIActive(!1)) : (this.GetButton(8)?.RootUIComp.SetUIActive(1 < this.NHe), this.GetButton(9)?.RootUIComp.SetUIActive(this.NHe < (ModelManager_1.ModelManager.ActivityPreWarmModel?.GetLastFinishedId() ?? 1)))
     }
     OnBeforeDestroy() {
-        this.NZi && (this.XYt?.GetPlayTween()?.UnregisterOnComplete(this.NZi), this.NZi = void 0), (0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.GZi = void 0, this.ewm()
+        this.NZi && (this.XYt?.GetPlayTween()?.UnregisterOnComplete(this.NZi), this.NZi = void 0), (0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.GZi = void 0, this.uwm()
     }
-    ewm() {
+    uwm() {
         var i, t;
         0 === this.Pln || (i = Time_1.Time.Now - this.Pln) <= STAYTIMETHRESHOLD || ((t = new LogReportDefine_1.ActivityPreWarmStayLogEvent).i_activity_id = this.LOe, t.i_chapter_id = this.NHe, t.i_cost_time = i * TimeUtil_1.TimeUtil.Millisecond, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
     }

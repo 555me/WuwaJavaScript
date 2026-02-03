@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CharRenderingComponent = void 0;
-const UE = require("ue"),
+const puerts_1 = require("puerts"),
+    UE = require("ue"),
     Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
     EffectEnvironment_1 = require("../../../../Core/Effect/EffectEnvironment"),
@@ -24,10 +25,18 @@ const UE = require("ue"),
     CharRuntimeMaterialControllerGroupInfo_1 = require("../Components/MaterialController/CharRuntimeMaterialControllerGroupInfo");
 class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     constructor() {
-        super(...arguments), this.RenderType = void 0, this.InteractionConfig = void 0, this.DecalShadowConfig = void 0, this.AllRenderComps = void 0, this.AllRenderCompsMap = void 0, this.IsInit = !1, this.IsStartInvoke = !1, this.DeltaTime = 0, this.IsOnMobile = !1, this.AllMaterialControlRuntimeDataGroupMap = void 0, this.IndexCount = 0, this.TempRemoveList = void 0, this.SequenceHandleIds = void 0, this.IsDebug = !1, this.CachedOwner = void 0, this.CachedOwnerName = "", this.CachedOwnerEntity = void 0, this.LogicOwner = void 0, this.IsLogicOwnerTsEffectActor = !1, this.IsUiUpdate = !1, this.MonsterUseBodyEffect = !1, this.UseMaterialContainerV2 = !0, this.CanUpdate = !0, this.UseProxy = !1, this.ProxyMaterialsOverride = void 0, this.ProxyRenderInMainPass = !1, this.ProxyRenderShadow = !1, this.ProxyRenderTrail = !1, this.Proxy = void 0, this.DitherRemap = 0, this.DisableFightDither = !1, this.FightDitherRateCache = 1, this.OnRoleGoDownFinishEventAdded = !1, this.RemoveInteractionOnRoleGoDownFinish = void 0, this.IsInDebugModeInternal = !1, this.IsRecordInternal = !1
+        super(...arguments), this.RenderType = void 0, this.InteractionConfig = void 0, this.DecalShadowConfig = void 0, this.AllRenderComps = void 0, this.AllRenderCompsMap = void 0, this.IsInit = !1, this.IsStartInvoke = !1, this.DeltaTime = 0, this.IsOnMobile = !1, this.AllMaterialControlRuntimeDataGroupMap = void 0, this.IndexCount = 0, this.TempRemoveList = void 0, this.SequenceHandleIds = void 0, this.IsDebug = !1, this.CachedOwner = void 0, this.CachedOwnerName = "", this.CachedOwnerEntity = void 0, this.LogicOwner = void 0, this.IsLogicOwnerTsEffectActor = !1, this.IsUiUpdate = !1, this.MonsterUseBodyEffect = !1, this.UseMaterialContainerV2 = !0, this.CanUpdate = !0, this.UseProxy = !1, this.ProxyMaterialsOverride = void 0, this.ProxyRenderInMainPass = !1, this.ProxyRenderShadow = !1, this.ProxyRenderTrail = !1, this.Proxy = void 0, this.DitherRemap = 0, this.PreBodyInfoRuntimeInitEvent = e => {
+            this.PreBodyInfoRuntimeInit(e)
+        }, this.PostBodyInfoRuntimeInitEvent = e => {
+            this.PostBodyInfoRuntimeInit(e)
+        }, this.DisableFightDither = !1, this.FightDitherRateCache = 1, this.OnRoleGoDownFinishEventAdded = !1, this.RemoveInteractionOnRoleGoDownFinish = void 0, this.IsInDebugModeInternal = !1, this.IsRecordInternal = !1
     }
     Constructor() {
-        this.RenderType = void 0, this.AllRenderComps = void 0, this.AllRenderCompsMap = void 0, this.IsInit = !1, this.IsStartInvoke = !1, this.DeltaTime = 0, this.IsOnMobile = !1, this.AllMaterialControlRuntimeDataGroupMap = void 0, this.IndexCount = 0, this.TempRemoveList = void 0, this.SequenceHandleIds = void 0, this.IsDebug = !1, this.CachedOwner = void 0, this.CachedOwnerName = "", this.CachedOwnerEntity = void 0, this.LogicOwner = void 0, this.IsLogicOwnerTsEffectActor = !1, this.IsUiUpdate = !1, this.UseMaterialContainerV2 = !0, this.CanUpdate = !0, this.Proxy = void 0, this.DisableFightDither = !1, this.FightDitherRateCache = 1, this.OnRoleGoDownFinishEventAdded = !1, this.RemoveInteractionOnRoleGoDownFinish = void 0, this.IsInDebugModeInternal = !1, this.IsRecordInternal = !1
+        this.RenderType = void 0, this.AllRenderComps = void 0, this.AllRenderCompsMap = void 0, this.IsInit = !1, this.IsStartInvoke = !1, this.DeltaTime = 0, this.IsOnMobile = !1, this.AllMaterialControlRuntimeDataGroupMap = void 0, this.IndexCount = 0, this.TempRemoveList = void 0, this.SequenceHandleIds = void 0, this.IsDebug = !1, this.CachedOwner = void 0, this.CachedOwnerName = "", this.CachedOwnerEntity = void 0, this.LogicOwner = void 0, this.IsLogicOwnerTsEffectActor = !1, this.IsUiUpdate = !1, this.UseMaterialContainerV2 = !0, this.CanUpdate = !0, this.Proxy = void 0, this.PreBodyInfoRuntimeInitEvent = e => {
+            this.PreBodyInfoRuntimeInit(e)
+        }, this.PostBodyInfoRuntimeInitEvent = e => {
+            this.PostBodyInfoRuntimeInit(e)
+        }, this.DisableFightDither = !1, this.FightDitherRateCache = 1, this.OnRoleGoDownFinishEventAdded = !1, this.RemoveInteractionOnRoleGoDownFinish = void 0, this.IsInDebugModeInternal = !1, this.IsRecordInternal = !1
     }
     QuickInitAndAddData(e, t = void 0) {
         RenderModuleConfig_1.RenderStats.Init(), this.CheckInit() || this.Init(6), this.GetOwner() instanceof UE.TsBaseCharacter_C || t && this.AddComponentByCase(0, t.SkeletalMeshComponent);
@@ -62,17 +71,18 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
         }
     }
     AddRenderCompDynamic(e) {
-        if (this.AllRenderCompsMap.has(e.GetComponentId())) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误:动态重复添加渲染模块 ID", ["Actor", this.CachedOwnerName], ["渲染模块ID", e.GetComponentId()]);
-        else {
-            e.Awake(this), this.AllRenderCompsMap.set(e.GetComponentId(), e), this.AllRenderComps.push(e);
-            try {
-                e.Start()
-            } catch {
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:动态添加组件初始化错误:", ["Actor", this.GetOwner().GetName()], ["组件ID", e.GetComponentId()]))
+        if (this.IsInit)
+            if (this.AllRenderCompsMap.has(e.GetComponentId())) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误:动态重复添加渲染模块 ID", ["Actor", this.CachedOwnerName], ["渲染模块ID", e.GetComponentId()]);
+            else {
+                e.Awake(this), this.AllRenderCompsMap.set(e.GetComponentId(), e), this.AllRenderComps.push(e);
+                try {
+                    e.Start()
+                } catch {
+                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:动态添加组件初始化错误:", ["Actor", this.GetOwner().GetName()], ["组件ID", e.GetComponentId()]))
+                }
+                if (e.GetIsInitSuc()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "动态添加渲染模块 ID", ["Actor", this.CachedOwnerName], ["渲染模块ID", e.GetComponentId()]), e;
+                Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:动态添加组件初始化错误:", ["Actor", this.GetOwner().GetName()], ["组件ID", e.GetComponentId()])
             }
-            if (e.GetIsInitSuc()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "动态添加渲染模块 ID", ["Actor", this.CachedOwnerName], ["渲染模块ID", e.GetComponentId()]), e;
-            Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:动态添加组件初始化错误:", ["Actor", this.GetOwner().GetName()], ["组件ID", e.GetComponentId()])
-        }
     }
     SetLogicOwner(e) {
         this.LogicOwner = e, this.LogicOwner && (EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? this.IsLogicOwnerTsEffectActor = this.LogicOwner.IsA(UE.EffectSystemActor.StaticClass()) : this.IsLogicOwnerTsEffectActor = this.LogicOwner.IsA(UE.TsEffectActor_C.StaticClass()))
@@ -152,10 +162,10 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     GetDeltaTime() {
         return this.DeltaTime
     }
-    GetTimeDilation() {
-        let e = RenderModuleController_1.RenderModuleController.IsGamePaused ? 0 : RenderModuleController_1.RenderModuleController.GlobalTimeDilation;
-        var t;
-        return 0 === e ? 0 : (this.LogicOwner && this.IsLogicOwnerTsEffectActor ? EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? (t = this.LogicOwner, e *= t.GetTimeScale()) : (t = this.LogicOwner, e *= t.GetTimeScale()) : (t = this.CachedOwnerEntity?.GetComponent(188)) && 1 < (t = this.CachedOwnerEntity.TimeDilation * t.CurrentTimeScale) && (e *= t), e)
+    GetTimeDilation(e = void 0) {
+        let t = RenderModuleController_1.RenderModuleController.IsGamePaused ? 0 : RenderModuleController_1.RenderModuleController.GlobalTimeDilation;
+        var i;
+        return 0 === t ? 0 : (this.LogicOwner && this.IsLogicOwnerTsEffectActor ? EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.CachedOwnerEntity?.GetComponent(190)) && (1 < (i = this.CachedOwnerEntity.TimeDilation * i.CurrentTimeScale) ? t *= i : e && (e.LogicalTimeDilation = i)), t)
     }
     GetInWater(e = 2) {
         return this.GetComponent(RenderConfig_1.RenderConfig.IdSceneInteraction)?.GetInWater(e)
@@ -180,6 +190,12 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
         for (const e of this.AllRenderComps) e.GetIsInitSuc() && e.OnResetRenderState();
         for (const t of this.AllMaterialControlRuntimeDataGroupMap.keys()) EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnRemoveMaterialControllerGroup, t);
         this.AllMaterialControlRuntimeDataGroupMap?.clear()
+    }
+    PreBodyInfoRuntimeInit(e) {
+        for (const t of this.AllRenderComps) t.GetIsInitSuc() && t.PreBodyInfoRuntimeInit(e)
+    }
+    PostBodyInfoRuntimeInit(e) {
+        for (const t of this.AllRenderComps) t.GetIsInitSuc() && t.PostBodyInfoRuntimeInit(e)
     }
     ResetAllRenderingStateForDebug() {
         var e = this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialController);
@@ -267,7 +283,7 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     }
     UpdateNpcDitherComponent() {
         var e;
-        this.IsInit && (3 !== this.RenderType ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 11, "NPC更新不是NPC类型") : (e = this.GetComponent(RenderConfig_1.RenderConfig.IdDitherEffect)) && e.UpdateNpcDitherComponent())
+        this.IsInit && (3 !== this.RenderType ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "NPC更新不是NPC类型", ["Owner", this.CachedOwnerName], ["EntityId", this.CachedOwnerEntity?.Id], ["实际类型", this.RenderType]) : (e = this.GetComponent(RenderConfig_1.RenderConfig.IdDitherEffect)) && e.UpdateNpcDitherComponent())
     }
     SetDitherEffect(t, i) {
         var r = this.GetComponent(RenderConfig_1.RenderConfig.IdDitherEffect);
@@ -310,7 +326,7 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     }
     RegisterBodyEffect(e) {
         let t = this.GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect);
-        (t = t || this.AddRenderCompDynamic(new CharBodyEffect_1.CharBodyEffect)) && t.RegisterEffect(e)
+        this.IsInit && !(t = t || this.AddRenderCompDynamic(new CharBodyEffect_1.CharBodyEffect)) || t.RegisterEffect(e)
     }
     UnregisterBodyEffect(e) {
         var t = this.GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect);
@@ -359,9 +375,17 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
         var n = this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2);
         n && n.SetExternalMaterialReplace(e, t, i, r)
     }
+    SetMaterialReplaceV2ByIndex(e, t, i) {
+        var r = this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2);
+        r && r.SetExternalMaterialReplaceByIndex(e, t, i)
+    }
     RemoveExternalMaterialReplaceV2(e, t, i) {
         var r = this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2);
         r && r.RemoveExternalMaterialReplace(e, t, i)
+    }
+    RemoveExternalMaterialReplaceV2ByIndex(e, t) {
+        var i = this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2);
+        i && i.RemoveExternalMaterialReplaceByIndex(e, t)
     }
     SetStarScarEnergy(e) {
         var t;
@@ -470,13 +494,15 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     InvokeStart() {
         if (!this.IsStartInvoke) {
             this.IsStartInvoke = !0;
-            for (const e of this.AllRenderComps) try {
-                e.Start()
+            for (const t of this.AllRenderComps) try {
+                t.Start()
             } catch {
-                Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:组件初始化错误:", ["Actor", this.GetOwner().GetName()], ["组件ID", e.GetComponentId()])
+                Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:组件初始化错误:", ["Actor", this.GetOwner().GetName()], ["组件ID", t.GetComponentId()])
             }
-            for (const t of this.AllRenderComps) t.GetIsInitSuc() || Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误:组件初始化错误:", ["Actor", this.GetOwner().GetName()], ["组件ID", t.GetComponentId()]);
-            !this.IsRecord && Info_1.Info.IsGameRunning() && RenderModuleController_1.RenderModuleController.AddCharRenderShell(this), this.UseProxy && this.CachedOwner instanceof TsBaseCharacter_1.default && this.CachedOwner.Mesh && this.AddProxy(this.CachedOwner.Mesh)
+            for (const i of this.AllRenderComps) i.GetIsInitSuc() || Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误:组件初始化错误:", ["Actor", this.GetOwner().GetName()], ["组件ID", i.GetComponentId()]);
+            !this.IsRecord && Info_1.Info.IsGameRunning() && RenderModuleController_1.RenderModuleController.AddCharRenderShell(this), this.UseProxy && this.CachedOwner instanceof TsBaseCharacter_1.default && this.CachedOwner.Mesh && this.AddProxy(this.CachedOwner.Mesh);
+            var e = this.GetSureMaterialController();
+            e?.RegisterPreBodyInfoRuntimeInitEvent((0, puerts_1.toManualReleaseDelegate)(this.PreBodyInfoRuntimeInitEvent)), e?.RegisterPostBodyInfoRuntimeInitEvent((0, puerts_1.toManualReleaseDelegate)(this.PostBodyInfoRuntimeInitEvent))
         }
     }
     AddProxy(e) {

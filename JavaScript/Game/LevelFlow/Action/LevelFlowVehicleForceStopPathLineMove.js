@@ -15,7 +15,7 @@ class LevelFlowVehicleForceStopPathLineMove extends LevelFlowActionBase_1.LevelF
     }
     OnExecute() {
         var e = this.puc(this.E9, this.E0);
-        e ? e.GetComponent(117)?.ForceStopSplineMove() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "目标实体不存在", ["Type", this.E9], ["EntityId", this.E0]), this.FinishExecute(!0)
+        e ? e.GetComponent(119)?.ForceStopSplineMove() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "目标实体不存在", ["Type", this.E9], ["EntityId", this.E0]), this.FinishExecute(!0)
     }
     puc(e, t) {
         switch (e) {

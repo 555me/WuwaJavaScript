@@ -11,7 +11,7 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class MotorcycleLevelAttrListScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.icf = "", this.pHe = () => !StringUtils_1.StringUtils.IsBlank(this.icf), this.ToggleEvent = t => {
+        super(...arguments), this.SPe = void 0, this.Zdf = "", this.pHe = () => !StringUtils_1.StringUtils.IsBlank(this.Zdf), this.ToggleEvent = t => {
             t = 1 === t, this.GetText(8).SetUIActive(t), this.GetItem(7).SetUIActive(t), t = t ? "Show" : "Hide";
             this.SPe && (this.SPe.StopCurrentSequence(), this.SPe.PlayLevelSequenceByName(t))
         }
@@ -41,7 +41,7 @@ class MotorcycleLevelAttrListScrollItem extends GridProxyAbstract_1.GridProxyAbs
     Refresh(r, t, i) {
         var s = ConfigManager_1.ConfigManager.MotorConfig.GetMotorAttrConfig(r.AttrId);
         if (s) {
-            this.GetSprite(1).useChangeColor = !r.IsShowBg, this.icf = s.Desc, StringUtils_1.StringUtils.IsBlank(this.icf) ? this.GetItem(6).SetUIActive(!1) : (this.GetItem(6).SetUIActive(!0), this.GetText(8).ShowTextNew(this.icf));
+            this.GetSprite(1).useChangeColor = !r.IsShowBg, this.Zdf = s.Desc, StringUtils_1.StringUtils.IsBlank(this.Zdf) ? this.GetItem(6).SetUIActive(!1) : (this.GetItem(6).SetUIActive(!0), this.GetText(8).ShowTextNew(this.Zdf));
             var n = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurLevel(),
                 l = s.IsNumber,
                 o = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetAttrValueByType(r.AttrId, r.Level),

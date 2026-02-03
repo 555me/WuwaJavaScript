@@ -72,6 +72,10 @@ class VehiclePassengerInfo {
     IsNpcPassenger() {
         return (this.PassengerEntity?.GetComponent(3))?.CreatureData.IsNpc() ?? !1
     }
+    DeepCopy() {
+        var e = new VehiclePassengerInfo;
+        return e.VehicleEntity = this.VehicleEntity, e.PassengerEntity = this.PassengerEntity, e.VehicleType = this.VehicleType, e.IsDriver = this.IsDriver, e.Seat = this.Seat, e.ExitType = this.ExitType, e
+    }
 }
 exports.VehiclePassengerInfo = VehiclePassengerInfo;
 //# sourceMappingURL=VehicleInfoDefines.js.map

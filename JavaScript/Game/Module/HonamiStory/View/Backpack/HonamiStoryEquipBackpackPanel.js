@@ -27,7 +27,7 @@ class HonamiStoryEquipBackpackPanel extends HonamiStoryBackpackPanelBase_1.Honam
                 for (const t of this.GetUpdateContextEffectGridItems(i)) t.PlayPosChangeSweepAnimation();
                 Info_1.Info.IsInGamepad() && ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic().Reset()
             }), this.RefreshRoleTipItem())
-        }, this.qBm = () => {
+        }, this.F2m = () => {
             this.RefreshEquipItem(), this.RefreshRoleTipItem()
         }, this.lem = (t, i) => {
             this.RefreshNeedQuickAll(), this.TeamDataItem.RefreshPowerLevel(t !== i, t < i, t, i)
@@ -89,10 +89,10 @@ class HonamiStoryEquipBackpackPanel extends HonamiStoryBackpackPanelBase_1.Honam
         this.zgm = void 0, this.TeamDataItem = void 0
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.lem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryRoleEquipChanged, this.qBm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.ppm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveCommonItem, this.ppm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.lem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryRoleEquipChanged, this.F2m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.ppm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveCommonItem, this.ppm)
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.lem), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryRoleEquipChanged, this.qBm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.ppm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveCommonItem, this.ppm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.lem), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryRoleEquipChanged, this.F2m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.ppm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveCommonItem, this.ppm)
     }
     async Init(t) {
         this.RXl = t;
@@ -234,11 +234,11 @@ class HonamiStoryEquipBackpackPanel extends HonamiStoryBackpackPanelBase_1.Honam
         var i = [];
         for (const s of t.G$d) {
             var e = ModelManager_1.ModelManager.HonamiStoryModel.GetItemData(s.Xmd);
-            e && (0 === s.h5n || 1 === s.h5n) && (e = e.GetPosition(), e = this.YTm(e)) && i.push(e)
+            e && (0 === s.h5n || 1 === s.h5n) && (e = e.GetPosition(), e = this.JTm(e)) && i.push(e)
         }
         return i
     }
-    YTm(t) {
+    JTm(t) {
         for (const i of this.fgd)
             for (const e of i.GetPluginItemList())
                 if (e.GetPosition() === t) return e

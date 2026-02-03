@@ -10,10 +10,10 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
 class RedDotBattleViewGachaButton extends RedDotBase_1.RedDotBase {
     OnCheck() {
         var e = ModelManager_1.ModelManager.GachaModel.CheckNewGachaPool(),
-            t = this.ztg();
+            t = this.lBg();
         return e || t
     }
-    ztg() {
+    lBg() {
         var e = ModelManager_1.ModelManager.GachaModel.GachaInfoArray;
         if (e)
             for (const a of e)

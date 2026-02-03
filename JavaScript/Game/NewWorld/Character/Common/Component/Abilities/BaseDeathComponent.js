@@ -25,7 +25,7 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
         super(...arguments), this.IsDeadInternal = !1, this.MontageComponent = void 0, this.TimeScaleComponent = void 0, this.c2c = new Map, this.AOr = 0, this.u2c = new Map
     }
     OnStart() {
-        return this.MontageComponent = this.Entity.GetComponent(24), this.TimeScaleComponent = this.Entity.GetComponent(131), this.d2c(), !0
+        return this.MontageComponent = this.Entity.GetComponent(24), this.TimeScaleComponent = this.Entity.GetComponent(133), this.d2c(), !0
     }
     IsDead() {
         return this.IsDeadInternal
@@ -53,7 +53,7 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
             var n = this.GetDeathMontage(t);
             n && (i = this.MontageComponent?.CreateTaskWithMontage(n, void 0, e))
         }
-        void 0 === i ? (n = deathMontagePathMap.get(t), CombatLog_1.CombatLog.Warn("Animation", this.Entity, "蒙太奇播放失败", ["montageType", t], ["path", n]), e?.(!0)) : (a && this.Entity.GetComponent(45)?.StartForceDisableAnimOptimization(6, !1), this.MontageComponent?.PlayMontageTaskWhenReady(i, 0, o))
+        void 0 === i ? (n = deathMontagePathMap.get(t), CombatLog_1.CombatLog.Warn("Animation", this.Entity, "蒙太奇播放失败", ["montageType", t], ["path", n]), e?.(!0)) : (a && this.Entity.GetComponent(47)?.StartForceDisableAnimOptimization(6, !1), this.MontageComponent?.PlayMontageTaskWhenReady(i, 0, o))
     }
     ReplaceDeathMontage(t, e) {
         let o = this.u2c.get(t);

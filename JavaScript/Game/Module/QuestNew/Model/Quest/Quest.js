@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.Quest = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
+    HiddenQuestWhiteByQuestId_1 = require("../../../../../Core/Define/ConfigQuery/HiddenQuestWhiteByQuestId"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
@@ -140,7 +141,7 @@ class Quest extends LogicTreeContainer_1.LogicTreeContainer {
     }
     CanShowInUiPanel() {
         if (this.IsQuestCanPreShow()) return !0;
-        if ((this.Status === Protocol_1.Aki.Protocol.hTs.Proto_InActive || this.Status === Protocol_1.Aki.Protocol.hTs.CTs) && (this.LockByLackResource || this.LockByFocusMode)) return !this.IsHideInTaskList && 11 !== this.Type || 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(this.Id);
+        if ((this.Status === Protocol_1.Aki.Protocol.hTs.Proto_InActive || this.Status === Protocol_1.Aki.Protocol.hTs.CTs) && (this.LockByLackResource || this.LockByFocusMode)) return !this.IsHideInTaskList && 11 !== this.Type || 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(this.Id) && void 0 !== HiddenQuestWhiteByQuestId_1.configHiddenQuestWhiteByQuestId.GetConfig(this.Id);
         if (this.Status !== Protocol_1.Aki.Protocol.hTs.nvs) return !1;
         var t = ModelManager_1.ModelManager.QuestNewModel.GetQuestBindingActivityId(this.Id);
         if (t && !ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)?.CheckIfInOpenTime()) return !1;

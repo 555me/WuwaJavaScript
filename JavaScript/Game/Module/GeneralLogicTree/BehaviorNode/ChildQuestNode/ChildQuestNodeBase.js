@@ -8,6 +8,7 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     PublicUtil_1 = require("../../../../Common/PublicUtil"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
+    ModelManager_1 = require("../../../../Manager/ModelManager"),
     BehaviorNodeBase_1 = require("../BehaviorNodeBase");
 class ChildQuestNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase {
     constructor(t) {
@@ -21,6 +22,9 @@ class ChildQuestNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase {
     }
     get IsFinished() {
         return this.ChildQuestStatus === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Finished
+    }
+    get TrackLevelPlay() {
+        if ("LevelPlay" === this.TrackTarget?.TrackType.Type) return this.TrackTarget.TrackType
     }
     Init(t, e, i, s, h) {
         "ChildQuest" === s.Type && (super.Init(t, e, i, s, h), this.ChildQuestStatus = Protocol_1.Aki.Protocol.FNs.Proto_CQNS_NotActive, this.CustomTrackIconId = s.CustomIcon ?? 0, i.nEs) && (this.UpdateChildQuestStatus(i.nEs.H6n, e), this.UpdateProgress(i.nEs.nvs))
@@ -39,7 +43,7 @@ class ChildQuestNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase {
         }
     }
     OnNodeActive() {
-        this.AddTag(0, this.NodeId.toString()), this.ModifyTrackAreaTextConfig && this.Blackboard?.AddModifyTrackAreaConfig(this.NodeId, this.ModifyTrackAreaTextConfig)
+        this.AddTag(0, this.NodeId.toString()), this.ModifyTrackAreaTextConfig && this.Blackboard?.AddModifyTrackAreaConfig(this.NodeId, this.ModifyTrackAreaTextConfig), this.TrackLevelPlay && (ModelManager_1.ModelManager.GeneralLogicTreeModel.AddLevelPlayTrackBinding(this.NodeId, this.TreeIncId, this.TrackLevelPlay.LevelPlayId), this.Blackboard?.AddTag(17, this.NodeId.toString()))
     }
     il(t) {
         this.AddEventsOnChildQuestStart(), this.OnStart(t)
@@ -48,7 +52,7 @@ class ChildQuestNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase {
         this.wXt(!0)
     }
     OnNodeDeActive(t) {
-        this.RemoveTag(0, this.NodeId.toString()), t || (this.wXt(!1), this.ChildQuestStatus = Protocol_1.Aki.Protocol.FNs.Proto_CQNS_NotActive), this.ModifyTrackAreaTextConfig && this.Blackboard?.RemoveModifyTrackAreaConfig(this.NodeId)
+        this.RemoveTag(0, this.NodeId.toString()), t || (this.wXt(!1), this.ChildQuestStatus = Protocol_1.Aki.Protocol.FNs.Proto_CQNS_NotActive), this.ModifyTrackAreaTextConfig && this.Blackboard?.RemoveModifyTrackAreaConfig(this.NodeId), this.TrackLevelPlay && (ModelManager_1.ModelManager.GeneralLogicTreeModel.RemoveLevelPlayTrackBinding(this.TreeIncId, this.TrackLevelPlay.LevelPlayId), this.Blackboard?.RemoveTag(17, this.NodeId.toString()))
     }
     wXt(t) {
         this.RemoveEventsOnChildQuestEnd(), this.OnEnd(t)

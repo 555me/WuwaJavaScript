@@ -21,14 +21,14 @@ const UE = require("ue"),
     HonamiStorySkillDescToggle_1 = require("./Backpack/Item/HonamiStorySkillDescToggle");
 class HonamiStoryPickUpMobileView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.aIm = void 0, this.CCd = void 0, this.mCd = void 0, this.fCd = new HonamiStoryInteractController_1.HonamiStoryInteractController, this.dhm = new HonamiStoryBackpackLogicController_1.HonamiStoryBackpackLogicController, this.lqe = void 0, this._U1 = void 0, this.Zmm = void 0, this.P0m = void 0, this.ZNm = void 0, this.C1m = void 0, this.D1c = () => {
+        super(...arguments), this.EIm = void 0, this.CCd = void 0, this.mCd = void 0, this.fCd = new HonamiStoryInteractController_1.HonamiStoryInteractController, this.dhm = new HonamiStoryBackpackLogicController_1.HonamiStoryBackpackLogicController, this.lqe = void 0, this._U1 = void 0, this.Zmm = void 0, this.P0m = void 0, this.p4m = void 0, this.C1m = void 0, this.D1c = () => {
             this.C1m && this.C1m()
         }, this.lyt = () => {
             this.CloseMe()
-        }, this.hIm = () => {
-            this.aIm.OnClickedEquipToggle()
-        }, this.lIm = () => {
-            this.aIm.OnClickedBackpackToggle()
+        }, this.IIm = () => {
+            this.EIm.OnClickedEquipToggle()
+        }, this.TIm = () => {
+            this.EIm.OnClickedBackpackToggle()
         }, this.efm = (i, t) => {
             this.tfm(i, t)
         }, this.ifm = () => {
@@ -53,8 +53,8 @@ class HonamiStoryPickUpMobileView extends UiViewBase_1.UiViewBase {
             [11, UE.UIItem]
         ], this.BtnBindInfo = [
             [5, this.D1c],
-            [6, this.hIm],
-            [7, this.lIm]
+            [6, this.IIm],
+            [7, this.TIm]
         ]
     }
     async OnBeforeStartAsync() {
@@ -63,7 +63,7 @@ class HonamiStoryPickUpMobileView extends UiViewBase_1.UiViewBase {
         });
         var i = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId,
             i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryActivityConfig(i);
-        this.Zmm = new HonamiStoryItemTipsDetail_1.HonamiStoryItemTipsDetail, this.P0m = new HonamiStoryItemTipsAttrChange_1.HonamiStoryItemTipsAttrChange, this.ZNm = new HonamiStorySkillDescToggle_1.HonamiStorySkillDescToggle, await Promise.all([this.lqe.SetCurrencyItemList([i.InnerItemId]), this.fCd.Init(this.GetItem(2)), this.pCd(), this._Im(), this.gCd(), this.ZNm.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.Zmm.CreateByResourceIdAsync("UiItem_TipHonamiStoryItemDetail", this.GetItem(4)), this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange", this.GetItem(4))]), this.dhm.RegisterBackpackView(void 0), this.Zmm.SetUiActive(!1), this.P0m.SetUiActive(!1), ModelManager_1.ModelManager.HonamiStoryModel.QuickAllRefresh()
+        this.Zmm = new HonamiStoryItemTipsDetail_1.HonamiStoryItemTipsDetail, this.P0m = new HonamiStoryItemTipsAttrChange_1.HonamiStoryItemTipsAttrChange, this.p4m = new HonamiStorySkillDescToggle_1.HonamiStorySkillDescToggle, await Promise.all([this.lqe.SetCurrencyItemList([i.InnerItemId]), this.fCd.Init(this.GetItem(2)), this.pCd(), this.bIm(), this.gCd(), this.p4m.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.Zmm.CreateByResourceIdAsync("UiItem_TipHonamiStoryItemDetail", this.GetItem(4)), this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange", this.GetItem(4))]), this.dhm.RegisterBackpackView(void 0), this.Zmm.SetUiActive(!1), this.P0m.SetUiActive(!1), ModelManager_1.ModelManager.HonamiStoryModel.QuickAllRefresh()
     }
     OnStart() {
         this.GetItem(8).SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.rU1()
@@ -72,8 +72,8 @@ class HonamiStoryPickUpMobileView extends UiViewBase_1.UiViewBase {
         var i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(3);
         this.CCd = new HonamiStoryBackpackPanel_1.HonamiStoryBackpackPanel, this.CCd.OnEnterGridCb = this.efm, this.CCd.OnExitGridCb = this.ifm, this.CCd.OnDownGridCb = this.ifm, this.CCd.OnClickedGridCb = this.jbe, this.fCd.RegisterPanel(this.CCd), this.dhm.RegisterPanel(this.CCd), this.CCd.RegisterDragController(this.fCd), await this.CCd.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), await this.CCd.Init(i)
     }
-    async _Im() {
-        this.aIm = new HonamiStoryMobileEquipPanel_1.HonamiStoryMobileEquipPanel, this.aIm.ToggleA = this.GetExtendToggle(6), this.aIm.ToggleB = this.GetExtendToggle(7), this.aIm.MoveUpItem = this.GetItem(8), this.aIm.MoveDownItem = this.GetItem(9), this.aIm.OnEnterGridCb = this.efm, this.aIm.OnExitGridCb = this.ifm, this.aIm.OnDownGridCb = this.ifm, this.aIm.OnClickedGridCb = this.jbe, this.fCd.RegisterPanel(this.aIm), this.dhm.RegisterPanel(this.aIm), this.aIm.RegisterDragController(this.fCd), await this.aIm.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.aIm.Init()
+    async bIm() {
+        this.EIm = new HonamiStoryMobileEquipPanel_1.HonamiStoryMobileEquipPanel, this.EIm.ToggleA = this.GetExtendToggle(6), this.EIm.ToggleB = this.GetExtendToggle(7), this.EIm.MoveUpItem = this.GetItem(8), this.EIm.MoveDownItem = this.GetItem(9), this.EIm.OnEnterGridCb = this.efm, this.EIm.OnExitGridCb = this.ifm, this.EIm.OnDownGridCb = this.ifm, this.EIm.OnClickedGridCb = this.jbe, this.fCd.RegisterPanel(this.EIm), this.dhm.RegisterPanel(this.EIm), this.EIm.RegisterDragController(this.fCd), await this.EIm.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.EIm.Init()
     }
     async gCd() {
         this.mCd = new HonamiStoryDiscardBackpackPanel_1.HonamiStoryDiscardBackpackPanel, this.fCd.RegisterPanel(this.mCd), this.mCd.RegisterDragController(this.fCd), await this.mCd.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())
@@ -91,7 +91,7 @@ class HonamiStoryPickUpMobileView extends UiViewBase_1.UiViewBase {
         }))
     }
     OnBeforeShow() {
-        this.fCd.OnBeforeShow(), this.ZNm?.RefreshState()
+        this.fCd.OnBeforeShow(), this.p4m?.RefreshState()
     }
     rfm() {
         this.Zmm.SetUiActive(!1)

@@ -513,7 +513,7 @@ class PlotAssetManager {
         }), this.Sy1.delete(t), !0)
     }
     AddPath(t, s) {
-        t.AddOther(s) && (t = this.rI1++, this.iI1.set(s, t))
+        t.AddOther(s) && (t = this.rI1++, this.iI1.set(s, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 添加需要加载的资产", ["path", s])
     }
     RemoveAllPreload() {
         this.PendingList.Clear(), this.IdPendingMap.clear(), this.Sy1.clear(), this.iI1.clear(), this.Mfe && this.Mfe.Clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 清理所有预载剧情")
@@ -532,6 +532,16 @@ class PlotAssetManager {
             if (i && 0 < i.Assets.Num()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 加载完成的资产", ["path", t]), e(i.Assets.Get(0), t), ResourceSystem_1.ResourceSystem.InvalidId
         }
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 需要加载的资产", ["path", t]), ResourceSystem_1.ResourceSystem.LoadAsync(t, s, e)
+    }
+    GetAllLoadedAssets(t) {
+        var s, e = [],
+            t = this.Sy1.get(t);
+        if (t)
+            for (const i of t.LoadedSet) {
+                const t = this.iI1.get(i);
+                t && (s = this.Mfe?.EntityAssetMap.Get(t)) && 0 < s.Assets.Num() && e.push(s.Assets.Get(0))
+            }
+        return e
     }
     DebugLog() {}
 }

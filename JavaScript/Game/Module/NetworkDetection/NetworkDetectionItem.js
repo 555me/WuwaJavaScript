@@ -35,7 +35,7 @@ class NetworkDetectionItem extends GridProxyAbstract_1.GridProxyAbstract {
         r && (e = LauncherNetworkDetectionModel_1.LauncherNetworkDetectionModel.GetGenericErrorCodeTips(e.Type, t.Code, t), this.GetText(5).SetText(e), this.Aic.ErrorCodeText = e), this.GetItem(4).SetUIActive(r)
     }
     OnBeforeDestroy() {
-        4 === this.Aic.EntryData.Type && UE.KuroNetworkDetection.DetectionFinish(this.Aic.Result?.Success ?? !1)
+        4 === this.Aic.EntryData.Type && (LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.GetGateWayUdpCheckState() ? UE.KuroNetworkDetection.AbortGatewayUdpReachable() : UE.KuroNetworkDetection.DetectionFinish(this.Aic.Result?.Success ?? !1))
     }
     async Proceed() {
         if (this.Aic.Proceed) return !1;

@@ -11,7 +11,7 @@ const UE = require("ue"),
     WheelTowerScoreItem_1 = require("../WheelTowerScoreItem");
 class WheelTowerResultScoreList extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this._tf = void 0, this.utf = () => new ScoreInfoItem
+        super(...arguments), this.Crf = void 0, this.prf = () => new ScoreInfoItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,12 +19,12 @@ class WheelTowerResultScoreList extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this._tf = new GenericLayout_1.GenericLayout(this.RootItem.GetOwner().GetComponentByClass(UE.UIVerticalLayout.StaticClass()), this.utf, void 0)
+        this.Crf = new GenericLayout_1.GenericLayout(this.RootItem.GetOwner().GetComponentByClass(UE.UIVerticalLayout.StaticClass()), this.prf, void 0)
     }
     Refresh(e, r) {
         this.SetUiActive(!0);
         var t = ModelManager_1.ModelManager.WheelTowerModel;
-        this._tf?.RefreshByData([{
+        this.Crf?.RefreshByData([{
             Desc: "WheelBattleResult_CurTotalScore",
             Score: e.toString(),
             ScoreLevel: t.GetTotalScoreLevel(e)

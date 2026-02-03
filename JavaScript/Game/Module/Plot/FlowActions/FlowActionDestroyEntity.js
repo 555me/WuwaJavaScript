@@ -27,7 +27,7 @@ class FlowActionDestroyEntity extends FlowActionServerAction_1.FlowActionServerA
                 var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s);
                 if (r) {
                     var n = r.Entity.GetComponent(0).GetPbEntityInitData(),
-                        l = r.Entity.GetComponent(142);
+                        l = r.Entity.GetComponent(144);
                     let e = !1;
                     n && (n = (0, IComponent_1.getComponent)(n?.ComponentsData, "SceneItemLifeCycleComponent"), e = Boolean(l && n?.DestroyStageConfig.PerformDuration)), e ? (i.set(s, l.StateTagId), LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(s), l.HandleDestroyState()) : ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, !1, "FlowActionDestroyEntity.OnEntityReady")
                 } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "实体未下发，联系服务端检查配置", ["ids", s]), t = !0

@@ -38,7 +38,7 @@ const cpp_1 = require("cpp"),
     PanoramicPointView_1 = require("./PanoramicPointView");
 let PanoramicPointComponent = class PanoramicPointComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.uoe = void 0, this.Hte = void 0, this.jBr = void 0, this.Jq1 = void 0, this.sKe = 0, this.Kr = !1, this.e21 = !0, this.Zq1 = void 0, this.Eqi = void 0, this.yB = void 0, this.n8 = "", this.Lqi = void 0, this.PointView = void 0, this.zq1 = void 0, this.xe = -1, this.Angle = 180, this.AngleRange = 180, this.Range = 100, this.SafeRange = 100, this.TargetPos = Vector_1.Vector.Create(), this.toh = !0, this.BVm = !1, this.kVm = !1, this.qVm = !1, this.M91 = t => {
+        super(...arguments), this.uoe = void 0, this.Hte = void 0, this.jBr = void 0, this.Jq1 = void 0, this.sKe = 0, this.Kr = !1, this.e21 = !0, this.Zq1 = void 0, this.Eqi = void 0, this.yB = void 0, this.n8 = "", this.Lqi = void 0, this.PointView = void 0, this.zq1 = void 0, this.xe = -1, this.Angle = 180, this.AngleRange = 180, this.Range = 100, this.SafeRange = 100, this.TargetPos = Vector_1.Vector.Create(), this.toh = !0, this.e8m = !1, this.t8m = !1, this.i8m = !1, this.M91 = t => {
             this.PointView && this.e21 && this.toh && (this.UpdateCondition(), this.PointView.Update())
         }, this.DestroyShowSpotEvent = () => {
             this.Jq1 && (EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.DestroyPlayerPerceptionEvent(this.Jq1), this.Jq1 = void 0)
@@ -49,7 +49,7 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
     OnStart() {
         this.Hte = this.Entity.GetComponent(1);
         var t, i = this.Hte?.CreatureData?.GetPbEntityInitData();
-        return i && (this.xe = this.Hte?.CreatureData?.GetPbDataId() ?? -1, i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent")) && i?.InteractStyleType && (this.AngleRange = i.InteractStyleType.TriggerAngle ?? 180, this.Range = i.InteractStyleType.TriggerRange ?? 200, this.SafeRange = i.InteractStyleType.ProtectRange ?? -1, this.TargetPos.X = i.InteractStyleType.TargetPos.X ?? 0, this.TargetPos.Y = i.InteractStyleType.TargetPos.Y ?? 0, this.TargetPos.Z = i.InteractStyleType.TargetPos.Z ?? 0, this.jBr = this.Entity.GetComponent(128), this.jBr && this.jBr.SetSightRange(this.Range), i?.InteractStyleType?.TargetPos && (t = this.Entity.GameBudgetManagedToken, this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(), this.Jq1.Init(this.Range, t, () => {
+        return i && (this.xe = this.Hte?.CreatureData?.GetPbDataId() ?? -1, i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent")) && i?.InteractStyleType && (this.AngleRange = i.InteractStyleType.TriggerAngle ?? 180, this.Range = i.InteractStyleType.TriggerRange ?? 200, this.SafeRange = i.InteractStyleType.ProtectRange ?? -1, this.TargetPos.X = i.InteractStyleType.TargetPos.X ?? 0, this.TargetPos.Y = i.InteractStyleType.TargetPos.Y ?? 0, this.TargetPos.Z = i.InteractStyleType.TargetPos.Z ?? 0, this.jBr = this.Entity.GetComponent(130), this.jBr && this.jBr.SetSightRange(this.Range), i?.InteractStyleType?.TargetPos && (t = this.Entity.GameBudgetManagedToken, this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(), this.Jq1.Init(this.Range, t, () => {
             this.s21()
         }, () => {
             this.a21()
@@ -114,7 +114,7 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
                     var r = o.Actors.Get(t);
                     r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]射线检测被遮挡", ["PbDataId", this.xe], ["actor", r.GetName()])
                 }
-                if (e && o.bBlockingHit) return this.qVm = !0, void(this.Angle = PanoramicDefine_1.PANORAMIC_MAX_ANGLE)
+                if (e && o.bBlockingHit) return this.i8m = !0, void(this.Angle = PanoramicDefine_1.PANORAMIC_MAX_ANGLE)
             }
             TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t, this.TargetPos);
             var e = TraceElementCommon_1.TraceElementCommon.LineTrace(t, "InteractSpotLineTrace" + (this.xe ?? -1)),
@@ -124,9 +124,9 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
                     var n = s.Actors.Get(t);
                     n && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]射线检测被遮挡", ["PbDataId", this.xe], ["actor", n.GetName()])
                 }
-                if (e && s.bBlockingHit) return this.qVm = !0, void(this.Angle = PanoramicDefine_1.PANORAMIC_MAX_ANGLE)
+                if (e && s.bBlockingHit) return this.i8m = !0, void(this.Angle = PanoramicDefine_1.PANORAMIC_MAX_ANGLE)
             }
-            this.qVm = !1;
+            this.i8m = !1;
             var h, a, _, i = ControllerHolder_1.ControllerHolder.CameraController?.Model?.CurrentCameraActor;
             i && (t = Vector_1.Vector.Create(), e = Vector_1.Vector.Create(), h = Vector_1.Vector.Create(), a = Vector_1.Vector.Create(), _ = Vector_1.Vector.Create(), e.FromUeVector(i.D_K2_GetActorLocation()), this.TargetPos.Subtraction(e, t), t.GetSafeNormal(h, MathUtils_1.MathUtils.SmallNumber), a.FromUeVector(i.GetActorForwardVector()), a.GetSafeNormal(_, MathUtils_1.MathUtils.SmallNumber), e = Vector_1.Vector.DotProduct(h, _), this.Angle = Math.acos(e) * MathUtils_1.MathUtils.RadToDeg)
         }
@@ -144,10 +144,10 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
         return s && (t = Vector_1.Vector.Create(), r = Vector_1.Vector.Create(), i = Vector_1.Vector.Create(), e = Vector_1.Vector.Create(), o = Vector_1.Vector.Create(), r.FromUeVector(s.D_K2_GetActorLocation()), this.TargetPos.Subtraction(r, t), t.GetSafeNormal(i, MathUtils_1.MathUtils.SmallNumber), e.FromUeVector(s.GetActorForwardVector()), e.GetSafeNormal(o, MathUtils_1.MathUtils.SmallNumber), r = Vector_1.Vector.DotProduct(i, o), n = Math.acos(r) * MathUtils_1.MathUtils.RadToDeg), !(n > this.AngleRange && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]CheckInShowRange 不在范围角度内", ["pbDataId", this.xe]), 1))
     }
     UpdateCondition() {
-        this.kVm = this.CheckInCircle(), this.BVm = this.CheckInAngle(), this.kVm && this.BVm ? this.Imu() : this.Angle = PanoramicDefine_1.PANORAMIC_MAX_ANGLE
+        this.t8m = this.CheckInCircle(), this.e8m = this.CheckInAngle(), this.t8m && this.e8m ? this.Imu() : this.Angle = PanoramicDefine_1.PANORAMIC_MAX_ANGLE
     }
     CheckCondition() {
-        return this.kVm && this.BVm && this.toh && (this.PointView ?? !1) && this.e21 && !this.qVm
+        return this.t8m && this.e8m && this.toh && (this.PointView ?? !1) && this.e21 && !this.i8m
     }
     ChangeNeedTickCheck(t) {
         this.toh = t
@@ -156,5 +156,5 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
         this.DZs(), this.Yfe(), TickSystem_1.TickSystem.Has(this.sKe) && TickSystem_1.TickSystem.Remove(this.sKe), this.DestroyShowSpotEvent()
     }
 };
-PanoramicPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(340)], PanoramicPointComponent), exports.PanoramicPointComponent = PanoramicPointComponent;
+PanoramicPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(342)], PanoramicPointComponent), exports.PanoramicPointComponent = PanoramicPointComponent;
 //# sourceMappingURL=PanoramicPointComponent.js.map

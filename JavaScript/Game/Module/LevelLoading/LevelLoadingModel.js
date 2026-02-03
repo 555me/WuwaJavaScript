@@ -4,10 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.LevelLoadingModel = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
-    ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
+    LoadModeManager_1 = require("../../../Core/Performance/LoadMode/LoadModeManager"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    GlobalData_1 = require("../../GlobalData");
+    EventSystem_1 = require("../../Common/Event/EventSystem");
 class LevelLoadingModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.CameraFadeShowPromise = void 0, this.CameraFadeHidePromise = void 0, this.Epi = void 0, this.Spi = void 0, this.ypi = !1
@@ -22,8 +21,7 @@ class LevelLoadingModel extends ModelBase_1.ModelBase {
         return this.Epi?.clear(), this.Epi = void 0, this.Spi?.clear(), !(this.Spi = void 0)
     }
     SetLoadingState(e) {
-        var o;
-        this.ypi !== e && (o = "LoadingMode[Fade]", (this.ypi = e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 7, "LevelLoading:LoadingModeEnable"), ResourceSystem_1.ResourceSystem.SetLoadModeInLoading(GlobalData_1.GlobalData.World, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddLevelLoadingTimeDilationTag)) : (this.Ipi(), this.ClearLoadingPerforms(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 7, "LevelLoading:LoadingModeDisable"), ResourceSystem_1.ResourceSystem.IsLoadingReasonNotEmpty(o) && ResourceSystem_1.ResourceSystem.SetLoadModeInGame(GlobalData_1.GlobalData.World, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveLevelLoadingTimeDilationTag)))
+        this.ypi !== e && ((this.ypi = e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 7, "LevelLoading:LoadingModeEnable"), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "LevelLoading"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddLevelLoadingTimeDilationTag)) : (this.Ipi(), this.ClearLoadingPerforms(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 7, "LevelLoading:LoadingModeDisable"), LoadModeManager_1.LoadModeManager.IsReasonTargetNotDefault("LevelLoading") && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("LevelLoading"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveLevelLoadingTimeDilationTag)))
     }
     AddLoadingReason(e, o) {
         this.Epi.set(e, o), this.AddLoadingPerform(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:AddLoadingReason", ["reason", e])

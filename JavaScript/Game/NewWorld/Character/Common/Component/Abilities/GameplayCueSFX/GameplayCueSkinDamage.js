@@ -5,11 +5,11 @@ Object.defineProperty(exports, "__esModule", {
 const GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueSkinDamage extends GameplayCueBase_1.GameplayCueBase {
     OnCreate() {
-        var e, a = this.EntityHandle.Entity?.GetComponent(221);
+        var e, a = this.EntityHandle.Entity?.GetComponent(223);
         a && (a.CuePath = this.GetPath(), e = this.IsIgnoreEnableSetting(), a.IsCueIgnoreEnableSetting = e, a.ApplySkinDamage(a.CuePath, e, "GameplayCueSkinDamage生成"))
     }
     OnDestroy() {
-        var e = this.EntityHandle.Entity?.GetComponent(221);
+        var e = this.EntityHandle.Entity?.GetComponent(223);
         e && e.ResetCueSkinDamage()
     }
     IsIgnoreEnableSetting() {

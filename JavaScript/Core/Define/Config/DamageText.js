@@ -73,6 +73,9 @@ class DamageText {
     get MonsterCriticalDamageCurvePath() {
         return GameUtils_1.GameUtils.ConvertToArray(this.monstercriticaldamagecurvepathLength(), this.monstercriticaldamagecurvepath, this)
     }
+    get UseForOptimization() {
+        return this.useforoptimization()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -210,6 +213,10 @@ class DamageText {
     monstercriticaldamagecurvepathLength() {
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    useforoptimization() {
+        var t = this.J7.__offset(this.z7, 48);
+        return !t || !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.DamageText = DamageText;

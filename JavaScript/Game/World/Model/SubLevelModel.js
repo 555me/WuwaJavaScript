@@ -9,26 +9,26 @@ const Log_1 = require("../../../Core/Common/Log"),
     SubLevel_1 = require("../Controller/SubLevelAssistant/SubLevel");
 class SubLevelModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.SW_ = new Map, this.da = new Map, this.MW_ = new Map, this.CMm = !1, this.pMm = !1
+        super(...arguments), this.SW_ = new Map, this.da = new Map, this.MW_ = new Map, this.yMm = !1, this.SMm = !1
     }
     OnLeaveLevel() {
         var e, t, l = new Array;
         for ([e] of this.SW_) l.push(e);
         for ([t] of this.da) l.push(t);
         for (const r of l) this.RemoveSubLevel(r, !0);
-        return l.length = 0, this.CMm = !1, !(this.pMm = !1)
+        return l.length = 0, this.yMm = !1, !(this.SMm = !1)
     }
     SetSubLevelSwitching(e) {
-        this.CMm = !0, this.pMm = e
+        this.yMm = !0, this.SMm = e
     }
     UnsetSubLevelSwitching() {
-        this.CMm = !1, this.pMm = !1
+        this.yMm = !1, this.SMm = !1
     }
     IsInSubLevelSwitching() {
-        return this.CMm
+        return this.yMm
     }
     IsInSubLevelSwitchingAndBlockingInput() {
-        return this.CMm && this.pMm
+        return this.yMm && this.SMm
     }
     GetAllPreloadSubLevels() {
         return this.SW_
@@ -66,7 +66,7 @@ class SubLevelModel extends ModelBase_1.ModelBase {
     }
     async RemoveSubLevel(e, t = !1) {
         let l = void 0;
-        if (this.da.has(e) ? (l = this.da.get(e), this.da.delete(e)) : this.SW_.has(e) && (l = this.SW_.get(e), this.SW_.delete(e)), !l) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.RemoveSubLevel]不存在子关卡，删除子关卡失败。", ["Path", e]), !1;
+        if (this.da.has(e) ? (l = this.da.get(e), this.da.delete(e)) : this.SW_.has(e) && (l = this.SW_.get(e), this.SW_.delete(e)), !l) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 3, "[GameModeModel.RemoveSubLevel]不存在子关卡，删除子关卡失败。", ["Path", e]), !1;
         if (3 === l.LoadState) return !1;
         let r = 0;
         var o = FNameUtil_1.FNameUtil.GetDynamicFName(e),

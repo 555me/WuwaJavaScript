@@ -8,7 +8,6 @@ const UE = require("ue"),
     CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
@@ -33,21 +32,20 @@ class MotorcycleRootView extends UiViewBase_1.UiViewBase {
             var t = this.TabDataList[e];
             const o = t.ChildViewName;
             e = this.TabComponent.GetTabItemByIndex(e);
-            this.TabViewComponent.ToggleCallBack(t, o, e), this.rmo = o;
-            let i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetSelectedTreeType();
-            0 !== (i = 0 === i ? ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType() : i) && "MotorcycleTechTreeTabView" === o ? (t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(i)) && this.TabComponent.SetCurrencyItemList([t.TpItemId]) : this.TabComponent.SetCurrencyItemList([]), this.TabComponent.SetHelpButtonCallBack(() => {
+            this.TabViewComponent.ToggleCallBack(t, o, e), "MotorcycleTechTreeTabView" !== (this.rmo = o) && this.TabComponent.SetCurrencyItemList([]), this.TabComponent.SetHelpButtonCallBack(() => {
                 "MotorcycleDiyMainView" === o ? ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MotorcycleDevelopDefine_1.MOTORCYCLE_DEVELOP_HELP_DIY) : ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MotorcycleDevelopDefine_1.MOTORCYCLE_DEVELOP_HELP)
             })
         }, this.yqe = e => {
             e = this.TabDataList[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
-        }, this.kcf = e => {
-            e.Currency && this.TabComponent.SetCurrencyItemList(e.Currency);
-            const t = e.IsObserving;
-            t ? this.PlaySequence("UiOut", () => {
-                this.TabComponent.SetUiActive(!t)
-            }, !0) : (this.TabComponent.SetUiActive(!t), this.PlaySequence("UiIn", () => {}, !0))
-        }, this.$Bf = t => {
+        }, this.Umf = e => {
+            if (e.Currency && this.TabComponent.SetCurrencyItemList(e.Currency), void 0 !== e.IsObserving) {
+                const t = e.IsObserving;
+                t ? this.PlaySequence("UiOut", () => {
+                    this.TabComponent.SetUiActive(!t)
+                }, !0) : (this.TabComponent.SetUiActive(!t), this.PlaySequence("UiIn", () => {}, !0))
+            }
+        }, this.BNf = t => {
             var e = this.TabDataList.findIndex(e => e.ChildViewName === t);
             this.TabComponent.SelectToggleByIndex(e)
         }, this.CloseClick = () => {
@@ -61,13 +59,14 @@ class MotorcycleRootView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.InitTabComponent()
+        var e = this.OpenParam;
+        e && (this.rmo = e.OpenTabView, e.TreeType) && ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateSelectedTreeType(e.TreeType), this.InitTabComponent()
     }
     OnHandleLoadScene() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadEquippedMotor()
     }
     OnBeforeShow() {
-        this.RefreshTabListAsync(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ResetEquippedMotor()
+        this.RefreshTabListAsync(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0)
     }
     OnAfterHide() {
         this.TabViewComponent.SetCurrentTabViewState(!1)
@@ -76,13 +75,13 @@ class MotorcycleRootView extends UiViewBase_1.UiViewBase {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()
     }
     OnBeforeDestroy() {
-        this.TabComponent && (this.TabComponent.Destroy(), this.TabComponent = void 0), this.TabViewComponent && (this.TabViewComponent.DestroyTabViewComponent(), this.TabViewComponent = void 0)
+        this.TabComponent && (this.TabComponent.Destroy(), this.TabComponent = void 0), this.TabViewComponent && (this.TabViewComponent.DestroyTabViewComponent(), this.TabViewComponent = void 0), ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateSelectedTreeType(0)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopRootUpdate, this.kcf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectMotorDevelopTab, this.$Bf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopRootUpdate, this.Umf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectMotorDevelopTab, this.BNf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDevelopRootUpdate, this.kcf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectMotorDevelopTab, this.$Bf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDevelopRootUpdate, this.Umf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectMotorDevelopTab, this.BNf)
     }
     InitTabComponent() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e, this.pqe, this.yqe);

@@ -12,7 +12,7 @@ const puerts_1 = require("puerts"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     TowerDefenseEventController_1 = require("../../../Module/TowerDefenseEvent/TowerDefenseEventController"),
-    FollowFunctionLibrary_1 = require("../../../NewWorld/Character/Common/Component/Abilities/Follow/FollowFunctionLibrary"),
+    FollowUtils_1 = require("../../../NewWorld/Character/Common/Component/Abilities/Follow/FollowUtils"),
     KscEntityHandle_1 = require("../../KscEntityHandle"),
     KscEnv_1 = require("../../KscEnv"),
     KscLog_1 = require("../../KscLog"),
@@ -29,9 +29,9 @@ class TowerDefensePlayerController {
         return this.OMd || (this.OMd = new TDPlayerModel_1.TowerDefensePlayerModel), !0
     }
     static OnStart() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.vQm) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.vQm), this.Model.PendingRoleHandle = this.GetPlayerEntityHandle(), this.Model.TowerDefenseWorldDone = !0, this.DoPossessRole(this.Model.PendingRoleHandle);
-        var t = FollowFunctionLibrary_1.FollowFunctionLibrary.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
-        return t && this.CheckPlayerFollowerMatch(t) ? this.yQm(t) : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.yQm) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.yQm), this.TryInitKSCEnityt(), this.ced(), !0
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.Kzm) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.Kzm), this.Model.PendingRoleHandle = this.GetPlayerEntityHandle(), this.Model.TowerDefenseWorldDone = !0, this.DoPossessRole(this.Model.PendingRoleHandle);
+        var t = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
+        return t && this.CheckPlayerFollowerMatch(t) ? this.Xzm(t) : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.Xzm) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.Xzm), this.TryInitKSCEnityt(), this.ced(), !0
     }
     static SyncMainLocations(t) {
         this.Model.PossessedPlayerHandle?.SyncEntityLocation(), this.Model.PossessedFollowerHandle?.SyncEntityLocation()
@@ -40,7 +40,7 @@ class TowerDefensePlayerController {
         return this.ded(), this.ClearFollowerKSCData(), !(this.OMd = void 0)
     }
     static OnStop() {
-        return this.ded(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.vQm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.vQm), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.yQm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.yQm), this.ClearFollowerKSCData(), this.Model?.OnStop(), !0
+        return this.ded(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.Kzm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.Kzm), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.Xzm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.Xzm), this.ClearFollowerKSCData(), this.Model?.OnStop(), !0
     }
     static CheckPlayerFollowerMatch(t) {
         return void 0 !== t.Entity.GetComponent(0).TrapAuxiliaryConfigIds
@@ -76,9 +76,9 @@ class TowerDefensePlayerController {
         void 0 === this.Model.PossessedFollowerProxies && (this.Model.PossessedFollowerProxies = new Map), this.Model.PossessedFollowerProxies.clear();
         for (const o of t) {
             var e = new TDFollowerProxy_1.TowerDefenseFollowerProxy(o),
-                i = KscUtil_1.KscUtil.GetFollowerSkillIdsByProxy(o),
-                s = KscUtil_1.KscUtil.GetFollowerPropertyIdByProxy(o);
-            e.SkillIds = i, e.PropertyId = s, this.Model.PossessedFollowerProxies.set(o, e)
+                s = KscUtil_1.KscUtil.GetFollowerSkillIdsByProxy(o),
+                i = KscUtil_1.KscUtil.GetFollowerPropertyIdByProxy(o);
+            e.SkillIds = s, e.PropertyId = i, this.Model.PossessedFollowerProxies.set(o, e)
         }
     }
     static sWu(t) {
@@ -90,18 +90,18 @@ class TowerDefensePlayerController {
     }
     static ced() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(215)?.AddTag(-1383501816)
+        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(217)?.AddTag(-1383501816)
     }
     static ded() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(215)?.RemoveTag(-1383501816)
+        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(217)?.RemoveTag(-1383501816)
     }
     static TogglePlayerFollower() {
         var t = this.IsPlayerFollowerEnabled();
         this.EnablePlayerFollower(!t)
     }
     static EnablePlayerFollower(t) {
-        this.Model.CurrentFollowerEnable = t, FollowFunctionLibrary_1.FollowFunctionLibrary.SetPlayerFollowShooterEnable(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t), t || (this.RemoveChargeEffect(), this.SetFollowerSKillAutoCast(!1, !0))
+        this.Model.CurrentFollowerEnable = t, FollowUtils_1.FollowUtils.SetPlayerFollowShooterEnable(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t), t || (this.RemoveChargeEffect(), this.SetFollowerSKillAutoCast(!1, !0))
     }
     static DoPlayerFollowerEnableChange(e) {
         if (e && !1 === this.Model.PossessedFollowerHandle?.Valid && !this.Model.IsInFollowerInit) {
@@ -109,28 +109,28 @@ class TowerDefensePlayerController {
             const r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t ?? 0)?.Entity;
             if (r) {
                 KscLog_1.KscLog.Info("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物更新", ["entity", r]);
-                var i = (r.GetComponent(3)?.Actor)?.D_GetTransform() ?? new UE.TransformDouble,
-                    s = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.EntityDataDt.get(TDPlayerModel_1.TowerDefensePlayerModel.FollowerEntityKey)?.[1];
-                const n = r.GetComponent(0).ComponentDataMap.get("sEu")?.sEu;
-                s && (this.Model.IsInFollowerInit = !0, ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity({
+                var s = (r.GetComponent(3)?.Actor)?.D_GetTransform() ?? new UE.TransformDouble,
+                    i = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.EntityDataDt.get(TDPlayerModel_1.TowerDefensePlayerModel.FollowerEntityKey)?.[1];
+                const l = r.GetComponent(0).ComponentDataMap.get("sEu")?.sEu;
+                i && (this.Model.IsInFollowerInit = !0, ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity({
                     CreatureId: t,
                     SimpleCombatId: TDPlayerModel_1.TowerDefensePlayerModel.FollowerEntityKey,
-                    AssetPath: s,
+                    AssetPath: i,
                     PropertyId: 0,
-                    Transform: i,
-                    Buffs: n?.JHu,
+                    Transform: s,
+                    Buffs: l?.JHu,
                     FinishCallback: t => {
-                        KscLog_1.KscLog.Info("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物绑定", ["entity", r], ["buff", n?.JHu], ["kscHandle", this.Model.PossessedFollowerHandle], ["kscEntity", t]), this.Model.PossessedFollowerHandle?.SetKscEntity(t), this.k6d(), this.Upd(), this.ListenFollowerCDAttribute(), this.Model.IsInFollowerInit = !1
+                        KscLog_1.KscLog.Info("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物绑定", ["entity", r], ["buff", l?.JHu], ["kscHandle", this.Model.PossessedFollowerHandle], ["kscEntity", t]), this.Model.PossessedFollowerHandle?.SetKscEntity(t), this.k6d(), this.Upd(), this.ListenFollowerCDAttribute(), this.Model.IsInFollowerInit = !1
                     }
                 }))
             } else KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物更新可用性;绑定实体不存在", ["creatureId", t])
         } else {
             KscLog_1.KscLog.Info("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物更新可用性", ["isEnable", e], ["kscValid", this.Model.PossessedFollowerHandle?.Valid]);
-            s = this.Model.PossessedFollowerKscEntity;
-            if (s) {
-                s.SetActorHiddenInGame(!e);
-                var i = (0, puerts_1.$ref)(void 0),
-                    o = (s.GetAttachedActors(i, !0), (0, puerts_1.$unref)(i));
+            i = this.Model.PossessedFollowerKscEntity;
+            if (i) {
+                i.SetActorHiddenInGame(!e);
+                var s = (0, puerts_1.$ref)(void 0),
+                    o = (i.GetAttachedActors(s, !0), (0, puerts_1.$unref)(s));
                 for (let t = 0; t < o.Num(); ++t) o.Get(t).SetActorHiddenInGame(!e)
             }
         }
@@ -139,31 +139,31 @@ class TowerDefensePlayerController {
         var t = this.Model.PossessedFollowerKscEntity,
             e = this.I9u(t);
         if (e) {
-            var i, t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetAllSkillDataDt();
+            var s, t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetAllSkillDataDt();
             void 0 === this.Model.AllSkillId2SkillData ? this.Model.AllSkillId2SkillData = new Map : this.Model.AllSkillId2SkillData.clear();
-            for ([, i] of t) {
-                var s = i[0],
-                    o = i[1],
-                    r = s.Id,
-                    n = s.SkillId;
-                s.OperateType;
-                0 < n ? (n = {
+            for ([, s] of t) {
+                var i = s[0],
+                    o = s[1],
+                    r = i.Id,
+                    l = i.SkillId;
+                i.OperateType;
+                0 < l ? (l = {
                     SkillType: 1,
-                    SkillId: n,
-                    Time: s.PressTime,
-                    ChargeCueId: s.ChargeCueId,
-                    ChargeFullCueId: s.ChargeFullCueId,
-                    PsFeedback: s.PsFeedbackId,
-                    OperateType: s.OperateType
-                }, this.Model.AllSkillId2SkillData.set(r, n)) : (n = KscUtil_1.KscUtil.AssetPath2Name(o)) ? void 0 === (o = e.get(n)) ? KscLog_1.KscLog.Info("Skill", 84, KscEnv_1.KscEnv.KscWorld, "跟随物技能初始化忽略,索引异常", ["rowId", r], ["name", n]) : (n = {
+                    SkillId: l,
+                    Time: i.PressTime,
+                    ChargeCueId: i.ChargeCueId,
+                    ChargeFullCueId: i.ChargeFullCueId,
+                    PsFeedback: i.PsFeedbackId,
+                    OperateType: i.OperateType
+                }, this.Model.AllSkillId2SkillData.set(r, l)) : (l = KscUtil_1.KscUtil.AssetPath2Name(o)) ? void 0 === (o = e.get(l)) ? KscLog_1.KscLog.Info("Skill", 84, KscEnv_1.KscEnv.KscWorld, "跟随物技能初始化忽略,索引异常", ["rowId", r], ["name", l]) : (l = {
                     SkillType: 0,
                     SkillId: o,
-                    Time: s.PressTime,
-                    ChargeCueId: s.ChargeCueId,
-                    ChargeFullCueId: s.ChargeFullCueId,
-                    PsFeedback: s.PsFeedbackId,
-                    OperateType: s.OperateType
-                }, this.Model.AllSkillId2SkillData.set(r, n)) : KscLog_1.KscLog.Info("Skill", 84, KscEnv_1.KscEnv.KscWorld, "跟随物技能初始化忽略,名称异常", ["rowId", r])
+                    Time: i.PressTime,
+                    ChargeCueId: i.ChargeCueId,
+                    ChargeFullCueId: i.ChargeFullCueId,
+                    PsFeedback: i.PsFeedbackId,
+                    OperateType: i.OperateType
+                }, this.Model.AllSkillId2SkillData.set(r, l)) : KscLog_1.KscLog.Info("Skill", 84, KscEnv_1.KscEnv.KscWorld, "跟随物技能初始化忽略,名称异常", ["rowId", r])
             }
         } else KscLog_1.KscLog.Warn("Skill", 84, KscEnv_1.KscEnv.KscWorld, "辅助机技能索引异常")
     }
@@ -201,17 +201,17 @@ class TowerDefensePlayerController {
         e && (e = e.D_GetTransform(), this.D_Fire(e, t.SkillId))
     }
     static bRd(t, e) {
-        var i;
-        this.Model.CurrentFollowerProxyId && (i = this.GetFollowListenSkillData(this.Model.CurrentFollowerProxyId)) && i === t && (i = e?.GetGroupSkillCdInfo(t.SkillId)?.CurMaxCd) && 0 < i && this.OnFollowerEnterSkillCd(0, i)
+        var s;
+        this.Model.CurrentFollowerProxyId && (s = this.GetFollowListenSkillData(this.Model.CurrentFollowerProxyId)) && s === t && (s = e?.GetGroupSkillCdInfo(t.SkillId)?.CurMaxCd) && 0 < s && this.OnFollowerEnterSkillCd(0, s)
     }
     static BeginMontageSkillFollower(e) {
         var t = e.SkillId,
-            i = this.Model.PossessedFollowerEntity?.GetComponent(40);
-        const s = this.Model.PossessedFollowerEntity?.GetComponent(218);
-        i && s && !s.IsSkillInCd(t) && i.Active && i.BeginSkillAsync(t, {
+            s = this.Model.PossessedFollowerEntity?.GetComponent(42);
+        const i = this.Model.PossessedFollowerEntity?.GetComponent(220);
+        s && i && !i.IsSkillInCd(t) && s.Active && s.BeginSkillAsync(t, {
             Reason: "TDPlayerController.BeginSkillFollower"
         }).then(t => {
-            t && this.bRd(e, s)
+            t && this.bRd(e, i)
         }).catch(t => {
             KscLog_1.KscLog.Warn("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机:播放技能异常", ["error", t])
         })
@@ -220,8 +220,8 @@ class TowerDefensePlayerController {
         if (this.Model.BindFollowerSkills && 0 !== this.Model.BindFollowerSkills.size) {
             t = this.Model.BindFollowerSkills.get(t);
             if (void 0 !== t)
-                for (const i of t)
-                    if (e >= i.Time) return i
+                for (const s of t)
+                    if (e >= s.Time) return s
         }
     }
     static RRd() {
@@ -229,17 +229,17 @@ class TowerDefensePlayerController {
         if (t)
             for (const e of t) 1 === e.SkillType && this.BeginMontageSkillFollower(e)
     }
-    static SetFollowerSKillAutoCast(e, i) {
-        if (this.Model.IsInAutoCast !== e || i) {
+    static SetFollowerSKillAutoCast(e, s) {
+        if (this.Model.IsInAutoCast !== e || s) {
             this.Model.IsInAutoCast = e;
             let t = !1;
-            var s = this.Model.BindFollowerSkills?.get(3);
-            if (s) {
+            var i = this.Model.BindFollowerSkills?.get(3);
+            if (i) {
                 var o = this.Model.PossessedFollowerKscEntity,
                     r = this.Model.PossessedFollowerEntity;
                 if (o && r) {
-                    for (const n of s) 1 === n.SkillType ? (e && this.BeginMontageSkillFollower(n), t = !0) : o.SetSkillAutoCast(n.SkillId, e ? 1 : 2);
-                    (t || i) && (e ? (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharSkillCountChanged, this.OnCharSkillCountChanged) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharSkillCountChanged, this.OnCharSkillCountChanged), EventSystem_1.EventSystem.HasWithTarget(r, EventDefine_1.EEventName.OnSkillEnd, this.OnFollowerMontageSkillEnd) || EventSystem_1.EventSystem.AddWithTarget(r, EventDefine_1.EEventName.OnSkillEnd, this.OnFollowerMontageSkillEnd)) : (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharSkillCountChanged, this.OnCharSkillCountChanged) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharSkillCountChanged, this.OnCharSkillCountChanged), EventSystem_1.EventSystem.HasWithTarget(r, EventDefine_1.EEventName.OnSkillEnd, this.OnFollowerMontageSkillEnd) && EventSystem_1.EventSystem.RemoveWithTarget(r, EventDefine_1.EEventName.OnSkillEnd, this.OnFollowerMontageSkillEnd)))
+                    for (const l of i) 1 === l.SkillType ? (e && this.BeginMontageSkillFollower(l), t = !0) : o.SetSkillAutoCast(l.SkillId, e ? 1 : 2);
+                    (t || s) && (e ? (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharSkillCountChanged, this.OnCharSkillCountChanged) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharSkillCountChanged, this.OnCharSkillCountChanged), EventSystem_1.EventSystem.HasWithTarget(r, EventDefine_1.EEventName.OnSkillEnd, this.OnFollowerMontageSkillEnd) || EventSystem_1.EventSystem.AddWithTarget(r, EventDefine_1.EEventName.OnSkillEnd, this.OnFollowerMontageSkillEnd)) : (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharSkillCountChanged, this.OnCharSkillCountChanged) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharSkillCountChanged, this.OnCharSkillCountChanged), EventSystem_1.EventSystem.HasWithTarget(r, EventDefine_1.EEventName.OnSkillEnd, this.OnFollowerMontageSkillEnd) && EventSystem_1.EventSystem.RemoveWithTarget(r, EventDefine_1.EEventName.OnSkillEnd, this.OnFollowerMontageSkillEnd)))
                 } else KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机:自动射击更改失败")
             }
         }
@@ -268,9 +268,9 @@ class TowerDefensePlayerController {
                 var e = this.Model.PossessedFollowerEntity?.GetComponent(21);
                 if (e) {
                     void 0 === this.Model.FollowCueHandle && (this.Model.FollowCueHandle = []);
-                    for (const s of t) {
-                        var i = e.AddCue(s);
-                        this.Model.FollowCueHandle?.push(i)
+                    for (const i of t) {
+                        var s = e.AddCue(i);
+                        this.Model.FollowCueHandle?.push(s)
                     }
                 }
             }
@@ -282,41 +282,41 @@ class TowerDefensePlayerController {
     static RemoveChargeEffect() {
         0 < this.Model.ChargeCueHandle && ((this.Model.PossessedFollowerEntity?.GetComponent(21))?.RemoveCueByHandle(this.Model.ChargeCueHandle), this.Model.ChargeCueHandle = 0), this.Model.LastSkillChargeFull = !1, this.Model.ChargeSkill = void 0, this.SetPsFeedbackId(void 0), this.Model.PsFeedbackId = void 0
     }
-    static TryPlayCharageEffect(s, o) {
-        if (2 !== s) this.RemoveChargeEffect();
+    static TryPlayCharageEffect(i, o) {
+        if (2 !== i) this.RemoveChargeEffect();
         else {
             var r = this.Model.BindFollowerSkills?.get(1);
             if (void 0 !== r && 0 !== r.length) {
                 let t = !1,
                     e = void 0,
-                    i = -1;
-                if (o > r[0].Time) t = !0, e = r[0], i = 0;
+                    s = -1;
+                if (o > r[0].Time) t = !0, e = r[0], s = 0;
                 else
                     for (let t = r.length - 1; 0 <= t; t--)
                         if (o <= r[t].Time) {
-                            e = r[t], i = t;
+                            e = r[t], s = t;
                             break
-                        } var s = this.Model,
-                    n = s.PossessedFollowerEntity?.GetComponent(21);
-                void 0 !== n && (t && !s.LastSkillChargeFull && (s.LastSkillChargeFull = !0, 0 < e.ChargeFullCueId && n.AddCue(e.ChargeFullCueId, {
+                        } var i = this.Model,
+                    l = i.PossessedFollowerEntity?.GetComponent(21);
+                void 0 !== l && (t && !i.LastSkillChargeFull && (i.LastSkillChargeFull = !0, 0 < e.ChargeFullCueId && l.AddCue(e.ChargeFullCueId, {
                     Instant: !0
-                }), this.SetPsFeedbackId(e.PsFeedback)), s.ChargeSkill !== e) && (s.ChargeSkill && 0 < s.ChargeSkill.ChargeFullCueId && n.AddCue(s.ChargeSkill.ChargeFullCueId, {
+                }), this.SetPsFeedbackId(e.PsFeedback)), i.ChargeSkill !== e) && (i.ChargeSkill && 0 < i.ChargeSkill.ChargeFullCueId && l.AddCue(i.ChargeSkill.ChargeFullCueId, {
                     Instant: !0
-                }), 0 < s.ChargeCueHandle && (n.RemoveCueByHandle(s.ChargeCueHandle), s.ChargeCueHandle = 0), e?.ChargeCueId && 0 < e.ChargeCueId && (s.ChargeCueHandle = n.AddCue(e.ChargeCueId)), this.SetPsFeedbackId(r[i + 1]?.PsFeedback), s.ChargeSkill = e)
+                }), 0 < i.ChargeCueHandle && (l.RemoveCueByHandle(i.ChargeCueHandle), i.ChargeCueHandle = 0), e?.ChargeCueId && 0 < e.ChargeCueId && (i.ChargeCueHandle = l.AddCue(e.ChargeCueId)), this.SetPsFeedbackId(r[s + 1]?.PsFeedback), i.ChargeSkill = e)
             }
         }
     }
     static I9u(t) {
         if (t) {
             var e = t.GetSkillComp()?.Skills_,
-                i = e?.Num();
-            if (i) {
-                var s = new Map;
-                for (let t = 0; t < i; ++t) {
+                s = e?.Num();
+            if (s) {
+                var i = new Map;
+                for (let t = 0; t < s; ++t) {
                     var o = e.Get(t)?.DaSkill_;
-                    void 0 === o ? KscLog_1.KscLog.Info("Skill", 84, KscEnv_1.KscEnv.KscWorld, "获取跟随物<技能名,索引>忽略", ["index", t]) : (o = o.GetName(), s.set(o, t))
+                    void 0 === o ? KscLog_1.KscLog.Info("Skill", 84, KscEnv_1.KscEnv.KscWorld, "获取跟随物<技能名,索引>忽略", ["index", t]) : (o = o.GetName(), i.set(o, t))
                 }
-                return s
+                return i
             }
             KscLog_1.KscLog.Warn("Skill", 84, KscEnv_1.KscEnv.KscWorld, "获取跟随物<技能名,索引>异常,实体没有技能")
         } else KscLog_1.KscLog.Warn("Skill", 84, KscEnv_1.KscEnv.KscWorld, "获取跟随物<技能名,索引>异常,错误的逻辑实体")
@@ -332,11 +332,11 @@ class TowerDefensePlayerController {
                 if (e) {
                     void 0 === this.Model.BindFollowerSkills && (this.Model.BindFollowerSkills = new Map), void 0 === this.Model.SkillId2SkillData && (this.Model.SkillId2SkillData = new Map);
                     for (const r of e) {
-                        var i = this.Model.AllSkillId2SkillData?.get(r);
-                        if (i) {
-                            var s = i.OperateType;
-                            let t = this.Model.BindFollowerSkills.get(s);
-                            void 0 === t && (t = [], this.Model.BindFollowerSkills.set(s, t)), KscLog_1.KscLog.Info("Skill", 84, KscEnv_1.KscEnv.KscWorld, "跟随物技能操作绑定", ["skillId", r], ["skillData", i]), t.push(i), this.Model.SkillId2SkillData.set(r, i)
+                        var s = this.Model.AllSkillId2SkillData?.get(r);
+                        if (s) {
+                            var i = s.OperateType;
+                            let t = this.Model.BindFollowerSkills.get(i);
+                            void 0 === t && (t = [], this.Model.BindFollowerSkills.set(i, t)), KscLog_1.KscLog.Info("Skill", 84, KscEnv_1.KscEnv.KscWorld, "跟随物技能操作绑定", ["skillId", r], ["skillData", s]), t.push(s), this.Model.SkillId2SkillData.set(r, s)
                         } else KscLog_1.KscLog.Info("Skill", 85, KscEnv_1.KscEnv.KscWorld, "辅助机技能操作绑定失败", ["skillId", r])
                     }
                     for (var [, o] of this.Model.BindFollowerSkills) o.sort((t, e) => e.Time - t.Time)
@@ -360,11 +360,11 @@ class TowerDefensePlayerController {
         var t = this.Model.PossessedFollowerKscEntity?.GetSkillComp();
         if (t) {
             var e = t.GetSkillCollDown(),
-                i = this.Model.PossessedFollowerEntity?.GetComponent(218);
-            if (i) {
+                s = this.Model.PossessedFollowerEntity?.GetComponent(220);
+            if (s) {
                 t = this.Model.SkillId2SkillData;
                 if (t)
-                    for (var [, s] of t) 1 === s.SkillType && i.ModifyCdInfo(s.SkillId, e)
+                    for (var [, i] of t) 1 === i.SkillType && s.ModifyCdInfo(i.SkillId, e)
             }
         }
     }
@@ -379,8 +379,8 @@ class TowerDefensePlayerController {
         return this.Model.SkillId2SkillData?.get(t)
     }
     static SetListenSkillCD(t, e) {
-        var i;
-        void 0 !== e && t ? (t.OnSkillCD?.Unbind(), t.OnSkillReady?.Unbind(), (i = this.GetFollowListenSkillData(e)) ? 0 === i.SkillType ? (KscLog_1.KscLog.Info("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机监听KSC技能CD", ["KSCSkillId", i.SkillId]), t.ListenCDSkillIndex = i.SkillId, t.OnSkillCD?.Bind(this.OnFollowerEnterSkillCd), t.ListenSkillReadyIndex = i.SkillId, t.OnSkillReady?.Bind(this.RefreshFolloerCdCue)) : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharSkillCountChanged, this.RefreshFolloerCdCue) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharSkillCountChanged, this.RefreshFolloerCdCue) : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharSkillCountChanged, this.RefreshFolloerCdCue) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharSkillCountChanged, this.RefreshFolloerCdCue)) : KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机输入非法的proxy id", ["proxyId", e])
+        var s;
+        void 0 !== e && t ? (t.OnSkillCD?.Unbind(), t.OnSkillReady?.Unbind(), (s = this.GetFollowListenSkillData(e)) ? 0 === s.SkillType ? (KscLog_1.KscLog.Info("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机监听KSC技能CD", ["KSCSkillId", s.SkillId]), t.ListenCDSkillIndex = s.SkillId, t.OnSkillCD?.Bind(this.OnFollowerEnterSkillCd), t.ListenSkillReadyIndex = s.SkillId, t.OnSkillReady?.Bind(this.RefreshFolloerCdCue)) : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharSkillCountChanged, this.RefreshFolloerCdCue) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharSkillCountChanged, this.RefreshFolloerCdCue) : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharSkillCountChanged, this.RefreshFolloerCdCue) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharSkillCountChanged, this.RefreshFolloerCdCue)) : KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机输入非法的proxy id", ["proxyId", e])
     }
     static GetFollowerSkillRemainCD(t) {
         return this.Mad(t, !0)
@@ -389,12 +389,12 @@ class TowerDefensePlayerController {
         return this.Mad(t, !1)
     }
     static Mad(t, e) {
-        var i, s, o = this.GetFollowListenSkillData(t);
-        return o ? (s = this.Model.PossessedFollowerKscEntity) ? 1 === o.SkillType ? void 0 === (i = (this.Model.PossessedFollowerEntity?.GetComponent(218))?.GetGroupSkillCdInfo(o.SkillId)) ? 0 : e ? i.CurRemainingCd : i.CurMaxCd : (s = (i = s.GetSkillComp()?.Skills_)?.Num(), o = o.SkillId, !s || s <= o ? (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机CDSkill不合法", ["proxyId", t]), 0) : (s = i.Get(o)) && s.IsValid() ? e ? s.GetSkillCoolDownRemain() : s.GetSkillCoolDownMax() : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机技能不合法", ["proxyId", t]), 0)) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防监听辅助机实体不存在", ["proxyId", t]), 0) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机没有CD技能", ["proxyId", t]), 0)
+        var s, i, o = this.GetFollowListenSkillData(t);
+        return o ? (i = this.Model.PossessedFollowerKscEntity) ? 1 === o.SkillType ? void 0 === (s = (this.Model.PossessedFollowerEntity?.GetComponent(220))?.GetGroupSkillCdInfo(o.SkillId)) ? 0 : e ? s.CurRemainingCd : s.CurMaxCd : (i = (s = i.GetSkillComp()?.Skills_)?.Num(), o = o.SkillId, !i || i <= o ? (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机CDSkill不合法", ["proxyId", t]), 0) : (i = s.Get(o)) && i.IsValid() ? e ? i.GetSkillCoolDownRemain() : i.GetSkillCoolDownMax() : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机技能不合法", ["proxyId", t]), 0)) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防监听辅助机实体不存在", ["proxyId", t]), 0) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机没有CD技能", ["proxyId", t]), 0)
     }
     static GMd(t, e) {
-        var i;
-        t ? void 0 === e ? KscLog_1.KscLog.Warn("Attr", 84, KscEnv_1.KscEnv.KscWorld, "跟随物输入非法的proxy id", ["kscEntity", t]) : (i = this.Model.PossessedFollowerProxies?.get(e)) ? void 0 === (i = i.PropertyId) ? KscLog_1.KscLog.Warn("Attr", 84, KscEnv_1.KscEnv.KscWorld, "跟随物proxy的属性数据异常", ["kscEntity", t], ["proxy id", e]) : ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController?.SetAttrs(t, i) : KscLog_1.KscLog.Warn("Attr", 84, KscEnv_1.KscEnv.KscWorld, "跟随物输入非法的proxy", ["kscEntity", t], ["proxy id", e]) : KscLog_1.KscLog.Warn("Attr", 84, KscEnv_1.KscEnv.KscWorld, "跟随物锚定战斗实体非法")
+        var s;
+        t ? void 0 === e ? KscLog_1.KscLog.Warn("Attr", 84, KscEnv_1.KscEnv.KscWorld, "跟随物输入非法的proxy id", ["kscEntity", t]) : (s = this.Model.PossessedFollowerProxies?.get(e)) ? void 0 === (s = s.PropertyId) ? KscLog_1.KscLog.Warn("Attr", 84, KscEnv_1.KscEnv.KscWorld, "跟随物proxy的属性数据异常", ["kscEntity", t], ["proxy id", e]) : ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController?.SetAttrs(t, s) : KscLog_1.KscLog.Warn("Attr", 84, KscEnv_1.KscEnv.KscWorld, "跟随物输入非法的proxy", ["kscEntity", t], ["proxy id", e]) : KscLog_1.KscLog.Warn("Attr", 84, KscEnv_1.KscEnv.KscWorld, "跟随物锚定战斗实体非法")
     }
     static aWu(t, e) {
         this.IsPlayerFollowerEnabled() ? 0 !== t && !this.Model.IsInCharge || (0 === t ? this.Model.IsInCharge = !0 : 1 === t && (this.Model.IsInCharge = !1), this.TryPlayCharageEffect(t, e), 0 === t && this.SetFollowerSKillAutoCast(!this.Model.IsInAutoCast, !1), void 0 === (e = this.GetFollowerSkillByOperateType(t, e))) || TowerDefensePlayerController.BeginSkillFollower(e) : (0 === t && !Info_1.Info.IsInTouch() || 1 === t && Info_1.Info.IsInTouch()) && (KscLog_1.KscLog.Info("Input", 84, KscEnv_1.KscEnv.KscWorld, "塔防输入层请求陷阱"), TowerDefenseEventController_1.TowerDefenseEventController.OccupyTrap())
@@ -420,15 +420,15 @@ class TowerDefensePlayerController {
         e && this.DoSkill(e, t)
     }
     static DoSkill(t, e) {
-        var i = t.GetComponent(0)?.GetCreatureDataId();
-        i ? (i = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetKscEntityHandle(i)) && i.Valid ? (i = i.KscEntity) && (i instanceof UE.KSC_Entity_AssistMachine ? (t = (t?.GetComponent(3))?.Actor) && (t = t.D_GetTransform(), i.D_Fire(t, e)) : i.TryActiveSKill(e)) : KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防触发技能失败:无绑定的kscEntity") : KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防触发技能失败:无creatureId")
+        var s = t.GetComponent(0)?.GetCreatureDataId();
+        s ? (s = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetKscEntityHandle(s)) && s.Valid ? (s = s.KscEntity) && (s instanceof UE.KSC_Entity_AssistMachine ? (t = (t?.GetComponent(3))?.Actor) && (t = t.D_GetTransform(), s.D_Fire(t, e)) : s.TryActiveSKill(e)) : KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防触发技能失败:无绑定的kscEntity") : KscLog_1.KscLog.Warn("Input", 85, KscEnv_1.KscEnv.KscWorld, "塔防触发技能失败:无creatureId")
     }
 }
 exports.TowerDefensePlayerController = TowerDefensePlayerController, (_a = TowerDefensePlayerController).OMd = void 0, TowerDefensePlayerController.DelegateSkillCoolDown = void 0, TowerDefensePlayerController.DelegateSkillCoolDownChange = void 0, TowerDefensePlayerController.xrh = t => {
     KscEnv_1.KscEnv.KscWorld && _a.DoPlayerFollowerEnableChange(t)
-}, TowerDefensePlayerController.yQm = t => {
+}, TowerDefensePlayerController.Xzm = t => {
     _a.DoPlayerFollowerCreate(t)
-}, TowerDefensePlayerController.vQm = () => {
+}, TowerDefensePlayerController.Kzm = () => {
     _a.DoPlayerFollowerDestroy()
 }, TowerDefensePlayerController.OnCharSkillCountChanged = t => {
     _a.RRd()
@@ -440,13 +440,13 @@ exports.TowerDefensePlayerController = TowerDefensePlayerController, (_a = Tower
         let t = 0;
         if ((t = 0 < _a.GetFollowerSkillRemainCD(e) ? 1 : 2) !== _a.Model.FollowerState) {
             _a.ClearFollowerCdCue(), _a.SetFollowerState(t);
-            var i = _a.Model.PossessedFollowerEntity?.GetComponent(21),
+            var s = _a.Model.PossessedFollowerEntity?.GetComponent(21),
                 e = KscUtil_1.KscUtil.GetFollowerCdCueIds(e, t);
-            if (void 0 !== e && i) {
+            if (void 0 !== e && s) {
                 void 0 === _a.Model.FollowerCdCueHandle && (_a.Model.FollowerCdCueHandle = []);
                 for (const o of e) {
-                    var s = i.AddCue(o);
-                    _a.Model.FollowerCdCueHandle.push(s)
+                    var i = s.AddCue(o);
+                    _a.Model.FollowerCdCueHandle.push(i)
                 }
             }
         }

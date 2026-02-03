@@ -12,6 +12,9 @@ class FarmGoldMapMark {
     get MarkId() {
         return this.markid()
     }
+    get EntranceId() {
+        return this.entranceid()
+    }
     __init(t, r) {
         return this.z7 = t, this.J7 = r, this
     }
@@ -25,6 +28,10 @@ class FarmGoldMapMark {
     markid() {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    entranceid() {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.readInt32(this.z7 + t) : 8720
     }
 }
 exports.FarmGoldMapMark = FarmGoldMapMark;

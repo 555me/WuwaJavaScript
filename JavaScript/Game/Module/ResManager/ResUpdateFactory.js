@@ -38,11 +38,11 @@ class ResourceDiffUpdaterFactory {
         VideoResUpdate_1.VideoResUpdate.ManifestInited || await VideoResUpdate_1.VideoResUpdate.AnalyzeVideoManifests();
         var o = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdaterWithName(a, e),
             i = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
-            t = ModelManager_1.ModelManager.QuestResourceModel.FilterVideoByFinishedQuest(this.kVf(t)),
+            t = ModelManager_1.ModelManager.QuestResourceModel.FilterVideoByFinishedQuest(this.FXf(t)),
             e = new VideoUpdateWrapper_1.VideoUpdateWrapper(e, r, a, o, t, i);
         return await e.Init(), e
     }
-    static kVf(e) {
+    static FXf(e) {
         const r = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList);
         return r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 70, "热更阶段已下载视频列表", ["finishedVideoList", r]), e.filter(e => !r.has(e))) : e
     }

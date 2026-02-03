@@ -18,7 +18,7 @@ const UE = require("ue"),
     VisionFetterSuitItem_1 = require("./VisionFetterSuitItem");
 class VisionRecommendView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.kEd = void 0, this.Bjf = void 0, this.b9i = 0, this.zo_ = 0, this.Jo_ = void 0, this.eGe = void 0, this.OEd = !1, this.jbm = void 0, this.Hbm = void 0, this.sGe = () => {
+        super(...arguments), this.kEd = void 0, this.Zig = void 0, this.b9i = 0, this.zo_ = 0, this.Jo_ = void 0, this.eGe = void 0, this.OEd = !1, this.eRm = void 0, this.tRm = void 0, this.sGe = () => {
             return new VisionFetterDescItem_1.VisionFetterDescItem
         }, this.W2e = () => {
             return new FetterItemContent
@@ -30,14 +30,14 @@ class VisionRecommendView extends UiViewBase_1.UiViewBase {
             ModelManager_1.ModelManager.PhantomBattleModel.GetRoleIfEquipVision(t.GetRoleId()) ? this.Qji() : (e = ModelManager_1.ModelManager.VisionRecommendModel.GetRecommendEquipUniqueIdList(t.GetRoleId(), e), ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomAutoPutRequest(t.GetRoleId(), e), UiManager_1.UiManager.CloseView("VisionRecommendView"))
         }, this.OnClickGoFetterGroupDetailViewBtn = () => {
             this.CloseMe(() => {
-                var e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.zo_);
-                e && 0 !== e.length && (e = e[this.b9i].GetRecommendFetterGroupId(), ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(e, this.zo_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HideVisionTabRole))
+                var e, t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.zo_);
+                t && 0 !== t.length && (e = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.zo_), t = t[this.b9i].GetRecommendFetterGroupId(), ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(t, this.zo_, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HideVisionTabRole))
             })
         }, this.Zo_ = e => {
             this.b9i = e.Index, this.en_(), this.tn_(this.b9i), this.in_(), this.qEd()
         }, this.GEd = () => {
             var e;
-            this.OEd && (e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.zo_)) && 0 !== e.length && (e = e[this.b9i], this.jbm?.(this.zo_, e.GetRecommendFetterGroupId()), this.CloseMe())
+            this.OEd && (e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.zo_)) && 0 !== e.length && (e = e[this.b9i], this.eRm?.(this.zo_, e.GetRecommendFetterGroupId()), this.CloseMe())
         }
     }
     OnRegisterComponent() {
@@ -56,13 +56,13 @@ class VisionRecommendView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.zo_ = e.RoleId, this.OEd = e.IsFromRoleDev, this.jbm = e.SuccessCallBack, this.Hbm = e.GetSelectedFetterGroupIdCallBack, this.Jo_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.W2e), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.sGe), this.FEd(), this.kjf(), this.NEd()
+        this.zo_ = e.RoleId, this.OEd = e.IsFromRoleDev, this.eRm = e.SuccessCallBack, this.tRm = e.GetSelectedFetterGroupIdCallBack, this.Jo_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.W2e), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.sGe), this.FEd(), this.erg(), this.NEd()
     }
     FEd() {
         this.kEd = new ButtonItem_1.ButtonItem(this.GetItem(7)), this.kEd.SetLocalTextNew("RoleProject_PhantomRecommend_Tips01"), this.kEd.SetFunction(this.GEd)
     }
-    kjf() {
-        this.Bjf = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.Bjf.SetLocalTextNew("PrefabTextItem_PhantomQuickEquip_Text"), this.Bjf.SetFunction(this.OnClickConfirmBoxBtn)
+    erg() {
+        this.Zig = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.Zig.SetLocalTextNew("PrefabTextItem_PhantomQuickEquip_Text"), this.Zig.SetFunction(this.OnClickConfirmBoxBtn)
     }
     NEd() {
         var e = this.GetItem(6),
@@ -107,7 +107,7 @@ class VisionRecommendView extends UiViewBase_1.UiViewBase {
     }
     qEd() {
         var e;
-        this.OEd && this.Hbm && (e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.zo_)) && 0 !== e.length && (e = e[this.b9i], this.Hbm(this.zo_) === e.GetRecommendFetterGroupId() ? (this.kEd.SetLocalTextNew("RoleProject_PhantomRecommend_Tips01"), this.kEd.SetEnableClick(!1)) : (this.kEd.SetLocalTextNew("RoleProject_PhantomRecommend_Button01"), this.kEd.SetEnableClick(!0)))
+        this.OEd && this.tRm && (e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.zo_)) && 0 !== e.length && (e = e[this.b9i], this.tRm(this.zo_) === e.GetRecommendFetterGroupId() ? (this.kEd.SetLocalTextNew("RoleProject_PhantomRecommend_Tips01"), this.kEd.SetEnableClick(!1)) : (this.kEd.SetLocalTextNew("RoleProject_PhantomRecommend_Button01"), this.kEd.SetEnableClick(!0)))
     }
 }
 exports.VisionRecommendView = VisionRecommendView;

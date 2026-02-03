@@ -23,44 +23,44 @@ const UE = require("ue"),
     MB_BYTES = 1048576;
 class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.wGm = new Map, this.LGm = new Map, this.PGm = new Map, this.wQm = new Map, this.AGm = new Map, this.KeyPackageState = 4, this.KeyPackageStateId = 1, this.DownLoadingSubPackageId = 0, this.PauseSubPackageId = 0, this.SubPackageDownLoadList = [], this.KeyIncludeSubPackageList = [], this.HaveTipsOutOfSpaceList = [], this.UGm = !1, this.OnDownloadFinish = (e, r) => {
+        super(...arguments), this.VFm = new Map, this.jFm = new Map, this.HFm = new Map, this.XXm = new Map, this.$Fm = new Map, this.KeyPackageState = 4, this.KeyPackageStateId = 1, this.DownLoadingSubPackageId = 0, this.PauseSubPackageId = 0, this.SubPackageDownLoadList = [], this.KeyIncludeSubPackageList = [], this.HaveTipsOutOfSpaceList = [], this.QFm = !1, this.OnDownloadFinish = (e, r) => {
             var a, o = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SubPackage-OnDownloadFinish", ["state", e], ["updater", r.Name], ["downLoadingId", o]), o && (4 !== e ? (r.CalculateSizeInfo(), (a = r.ViewInfo?.NotEnoughSpace) && !UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadFreeSpaceTipsView") && UiManager_1.UiManager.OpenView("SubPackageDownLoadFreeSpaceTipsView", o), 2 !== e && ControllerHolder_1.ControllerHolder.SubPackageController.StopSubPackageDownLoading(o), a || ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || !UiManager_1.UiManager.IsViewOpen("LoginView") || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "在登录界面下载资源失败，原因不为空间不足，且没有打开其他确认框，打开保底确认框"), ControllerHolder_1.ControllerHolder.SubPackageController.ShowDownloadSubPackageNetFailedConfirm(o))) : (ControllerHolder_1.ControllerHolder.SubPackageController.ReportSubPackageDownLoadLogEvent(o, 2, r), o === SubPackageDefine_1.KEY_SUBPACKAGE_ID && ControllerHolder_1.ControllerHolder.SubPackageController.ReportSubPackageKeySubPackageLogEvent(r.SpendTime, 2), ControllerHolder_1.ControllerHolder.SubPackageController.DownLoadFinish()))
-        }, this.kso = void 0, this.vpf = 0
+        }, this.kso = void 0, this.iSf = 0
     }
     OnInit() {
         this.KeyIncludeSubPackageList = [], this.HaveTipsOutOfSpaceList = [];
         for (const r of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? []) {
-            if (this.wGm.set(r.Id, 4), 1 === r.Type && (this.KeyPackageStateId = r.Id), 2 === r.Type) {
-                this.PGm.set(r.Id, r.Area);
-                for (const a of r.Area) this.wQm.set(a, r.Id)
+            if (this.VFm.set(r.Id, 4), 1 === r.Type && (this.KeyPackageStateId = r.Id), 2 === r.Type) {
+                this.HFm.set(r.Id, r.Area);
+                for (const a of r.Area) this.XXm.set(a, r.Id)
             }
             if (3 === r.Type) {
                 var e = [];
                 for (const o of ConfigManager_1.ConfigManager.SubPackageConfig.GetVideoDataByBranch(r.BelongBranch) ?? []) e.push(o.CgId);
-                this.AGm.set(r.Id, e)
+                this.$Fm.set(r.Id, e)
             }
         }
-        return this.KeyPackageState = 4, this.DownLoadingSubPackageId = 0, this.SubPackageDownLoadList = [], !(this.UGm = !1)
+        return this.KeyPackageState = 4, this.DownLoadingSubPackageId = 0, this.SubPackageDownLoadList = [], !(this.QFm = !1)
     }
     async InitSubPackageDownLoadItemUpdater() {
-        if (!this.UGm && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) {
-            this.gMf(), this.UGm = !0;
+        if (!this.QFm && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) {
+            this.DTf(), this.QFm = !0;
             var n = [];
             let o = [],
                 t = [];
             for (const f of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? []) {
                 var i = f.Id;
                 let e = [];
-                if (this.LGm.has(i)) return void(e = this.LGm.get(i));
+                if (this.jFm.has(i)) return void(e = this.jFm.get(i));
                 let r = !1;
                 var s = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(i);
                 switch (s.Type) {
                     case 1:
-                        [e, o, t] = await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateLoginPrepareUpdaters(), this.LGm.set(i, e);
+                        [e, o, t] = await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateLoginPrepareUpdaters(), this.jFm.set(i, e);
                         break;
                     case 2:
-                        e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateMapBlockUpdater(i.toString(), s.Area, i)), this.LGm.set(i, e);
+                        e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateMapBlockUpdater(i.toString(), s.Area, i)), this.jFm.set(i, e);
                         for (const c of s.Area)
                             if (o.includes(c)) {
                                 r = !0;
@@ -70,11 +70,11 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
                         if (VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()) {
                             var u = [];
                             for (const d of ConfigManager_1.ConfigManager.SubPackageConfig.GetVideoDataByBranch(s.BelongBranch) ?? []) t.includes(d.CgId) || u.push(d.CgId);
-                            u.length <= 0 && (r = !0), e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 6, u)), this.LGm.set(i, e)
+                            u.length <= 0 && (r = !0), e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 6, u)), this.jFm.set(i, e)
                         }
                         break;
                     case 4:
-                        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (ModelManager_1.ModelManager.QuestResourceModel.CalcPrepareResource(), 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 3, [])) : e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 4, [])), this.LGm.set(i, e));
+                        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (ModelManager_1.ModelManager.QuestResourceModel.CalcPrepareResource(), 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 3, [])) : e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 4, [])), this.jFm.set(i, e));
                         break;
                     default:
                         return
@@ -92,8 +92,8 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
             ControllerHolder_1.ControllerHolder.SubPackageController.SceneBlockSplitClientLoginPush(n)
         }
     }
-    gMf() {
-        this.KeyIncludeSubPackageList = [], this.LGm.clear()
+    DTf() {
+        this.KeyIncludeSubPackageList = [], this.jFm.clear()
     }
     async InitGameCoreUpdater() {
         var e = await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateCoreUpdaters();
@@ -104,14 +104,14 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
                 }), !a.IsCompleteDownloaded()) {
                 r = !1;
                 break
-            } this.LGm.set(SubPackageDefine_1.KEY_SUBPACKAGE_ID, e), this.KeyPackageState = r ? 5 : 4, this.SetSubPackageDownLoadItemStateMap(SubPackageDefine_1.KEY_SUBPACKAGE_ID, this.KeyPackageState)
+            } this.jFm.set(SubPackageDefine_1.KEY_SUBPACKAGE_ID, e), this.KeyPackageState = r ? 5 : 4, this.SetSubPackageDownLoadItemStateMap(SubPackageDefine_1.KEY_SUBPACKAGE_ID, this.KeyPackageState)
     }
     GetSubPackageDownLoadItemUpdater(e) {
-        var r = this.LGm.get(e);
+        var r = this.jFm.get(e);
         return r || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "获取分包下载器失败", ["id", e]), [])
     }
     GetSubPackageDownLoadItemStateById(r) {
-        let a = this.wGm.get(r);
+        let a = this.VFm.get(r);
         if (!a) {
             var o = this.GetSubPackageDownLoadItemUpdater(r);
             if (!o || o.length <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("SubPackageDownLoad", 5, "获取分包下载状态失败", ["id", r]), 4;
@@ -129,7 +129,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
             a = !1,
             o = !1;
         for (const n of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(e) ?? []) {
-            var t = this.wGm.get(n.Id);
+            var t = this.VFm.get(n.Id);
             if (1 === t) return 1;
             r = r && 5 === t, a = a || 2 === t, o = !a && (o || 3 === t)
         }
@@ -178,7 +178,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
         return e
     }
     SetSubPackageDownLoadItemStateMap(e, r) {
-        e && (this.wGm.set(e, r), e === this.KeyPackageStateId && (this.KeyPackageState = r), 1 === r && (this.DownLoadingSubPackageId = e), 2 === r) && (this.PauseSubPackageId = e)
+        e && (this.VFm.set(e, r), e === this.KeyPackageStateId && (this.KeyPackageState = r), 1 === r && (this.DownLoadingSubPackageId = e), 2 === r) && (this.PauseSubPackageId = e)
     }
     GetSubPackageSpace(e) {
         e = this.GetSubPackageDownLoadItemUpdater(e);
@@ -248,33 +248,33 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
     }
     OpenSubPackageDownLoadConfirm(e, n, i, s) {
         var r;
-        s && 0 < s && this.vpf > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "分包下载确认框CD时间未到") : (this.vpf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399)).FunctionMap.set(1, () => {
-            this.vpf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
+        s && 0 < s && this.iSf > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "分包下载确认框CD时间未到") : (this.iSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399)).FunctionMap.set(1, () => {
+            this.iSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
         }), r.FunctionMap.set(2, () => {
-            this.vpf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0);
+            this.iSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0);
             var e, r = [];
             if (i)
-                for (var [a, o] of this.wGm) 5 !== o && ((o = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(a)) && 2 === o.Type) && r.push(a);
+                for (var [a, o] of this.VFm) 5 !== o && ((o = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(a)) && 2 === o.Type) && r.push(a);
             else if (n)
                 for (const t of n) t <= 0 || (e = this.GetBlockBelongToSubPackage(t), r.push(e));
             ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(r), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_StartDownload")
         }), r.SetTextArgs(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r))
     }
     GetBlockBelongToSubPackage(e) {
-        for (var [r, a] of this.PGm)
+        for (var [r, a] of this.HFm)
             if (a.includes(e)) return r;
         return 0
     }
     GetBlockBelongToBlockGroup(e) {
-        var r = this.wQm.get(e);
+        var r = this.XXm.get(e);
         if (r) {
-            r = this.PGm.get(r);
+            r = this.HFm.get(r);
             if (r) return r
         }
         return [e]
     }
     GetVideoBelongToSubPackage(e) {
-        for (var [r, a] of this.AGm)
+        for (var [r, a] of this.$Fm)
             if (a.includes(e)) return r;
         return 0
     }
@@ -295,14 +295,14 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
     }
     CheckOnlineHaveSubPackage() {
         if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit())
-            for (var [e, r] of this.wGm)
+            for (var [e, r] of this.VFm)
                 if (2 === ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e).Type && 5 !== r) return this.OpenSubPackageDownLoadConfirm("SubPackageDownLoad_OnlineLock_Confirm", void 0, !0), !1;
         return !0
     }
     CheckGenderHaveSubPackage() {
         if (!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) return !0;
         var e, r, a, o = [];
-        for ([e, r] of this.wGm) 5 !== r && ((a = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e)) && 4 === a.Type) && o.push(e);
+        for ([e, r] of this.VFm) 5 !== r && ((a = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e)) && 4 === a.Type) && o.push(e);
         var t = o.length < 1;
         return t || this.OpenSubPackageDownLoadConfirmByExpend("SubPackageDownLoad_GenderLock_Confirm", o), t
     }
@@ -332,14 +332,14 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
         return !1
     }
     UpdaterDownLoadSize() {
-        for (var [, e] of this.LGm)
+        for (var [, e] of this.jFm)
             for (const o of e) {
                 var r, a;
                 o instanceof VideoUpdateWrapper_1.VideoUpdateWrapper && (r = o) && void 0 !== r.VideoIds && (a = ModelManager_1.ModelManager.QuestResourceModel.FilterVideoByFinishedQuest(r.VideoIds), r.SetDownloadVideos(a, ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender())), o.CalculateSizeInfo()
             }
     }
     UpdaterFinishState() {
-        for (var [r, a] of this.LGm) {
+        for (var [r, a] of this.jFm) {
             let e = !0;
             for (const o of a)
                 if (!o.IsCompleteDownloaded()) {

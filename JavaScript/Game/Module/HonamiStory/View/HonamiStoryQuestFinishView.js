@@ -10,7 +10,7 @@ const UE = require("ue"),
     HonamiStoryDefine_1 = require("../HonamiStoryDefine");
 class HonamiStoryQuestFinishView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.MMm = void 0
+        super(...arguments), this.TMm = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,7 +19,7 @@ class HonamiStoryQuestFinishView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.MMm = this.OpenParam, this.UiViewSequence?.AddSequenceFinishEvent("Start", () => {
+        this.TMm = this.OpenParam, this.UiViewSequence?.AddSequenceFinishEvent("Start", () => {
             TimerSystem_1.GameplayTimerSystem.Next(() => {
                 this.CloseMe()
             })
@@ -29,7 +29,7 @@ class HonamiStoryQuestFinishView extends UiViewBase_1.UiViewBase {
         this.Og()
     }
     Og() {
-        var i = this.MMm;
+        var i = this.TMm;
         if (i) {
             var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.GetNameKey()),
                 r = this.GetText(1),

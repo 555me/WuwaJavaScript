@@ -9,13 +9,11 @@ const UE = require("ue"),
     ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
+    GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
+    GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager"),
     GlobalData_1 = require("../../GlobalData"),
     ModelManager_1 = require("../../Manager/ModelManager"),
-    ExploreProgressDefine_1 = require("../../Module/ExploreProgress/ExploreProgressDefine"),
     XUEYUAN_MAPID = 906,
-    QIQIU_AREA = 33,
-    SHOUWANG_AREA = 36,
-    lowMemoryAreaIds = new Set([QIQIU_AREA, SHOUWANG_AREA]),
     LARGE_BUILDING_TEXTURE_FACTOR = .5,
     LARGE_BUILDING_TEXTURE_FACTOR_LOW_MEMORY = .2,
     HUGE_BUILDING_TEXTURE_FACTOR = .3,
@@ -27,49 +25,50 @@ const UE = require("ue"),
     IOS_STREAMING_POOL_SIZE_LOW_MEMORY = 100,
     IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY = 50,
     IOS_STREAMING_POOL_SIZE_IN_LOADING_LOW_MEMORY = 50,
-    IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY = 20;
+    IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY = 20,
+    CLEAR_BODY_SETUP_BLACK_LIST = ["/Game/Aki/Scene/Assets/Levels/LaHaiLuo/XueYuan/Array/Mesh/SM_Col_Wal_12AL.SM_Col_Wal_12AL", "/Game/Aki/Scene/Assets/Levels/LaHaiLuo/XueYuan/Mesh/SM_Col_Wal_11EM.SM_Col_Wal_11EM", "/Game/Aki/Scene/Assets/Levels/LaHaiLuo/Common/Rock/Mesh/SM_Com3_Roc_02AH.SM_Com3_Roc_02AH", "/Game/Aki/Scene/Assets/Levels/LaHaiLuo/XueYuan/Mesh/SM_Col_Wal_05AM.SM_Col_Wal_05AM", "/Game/Aki/Scene/Assets/Levels/LaHaiLuo/XueYuan/Mesh/SM_Col_Wal_05EM.SM_Col_Wal_05EM", "/Game/Aki/Scene/Assets/Levels/LaHaiLuo/XueYuan/Array/Mesh/SM_Col_Wal_06CM.SM_Col_Wal_06CM", "/Game/Aki/Scene/Assets/Levels/LaHaiLuo/XueYuan/Array/Mesh/SM_Col_Wal_11CM.SM_Col_Wal_11CM"];
 class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase {
-    static get VZf() {
+    static get xMg() {
         return Info_1.Info.IsLowMemoryDevice
     }
     static OnInit() {
-        return this.VZf && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndTravelMap, this.jZf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManuallyClearStreamingPool, this.$Zf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManuallyResetStreamingPool, this.WZf), this.VZf) && this.QZf(), !0
+        return this.xMg && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndTravelMap, this.kMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManuallyClearStreamingPool, this.qMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManuallyResetStreamingPool, this.OMg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoadingRangeScaleChanged, this.X7g), this.xMg && this.GMg(), this.A$g()), !0
     }
     static OnClear() {
-        return this.VZf && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndTravelMap, this.jZf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnManuallyClearStreamingPool, this.$Zf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnManuallyResetStreamingPool, this.WZf)), !0
+        return this.xMg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndTravelMap, this.kMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnManuallyClearStreamingPool, this.qMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnManuallyResetStreamingPool, this.OMg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoadingRangeScaleChanged, this.X7g), UE.KuroBodySetupLibrary.EmptyClearWpBodySetupBlackList()), !0
     }
-    static QZf() {
+    static GMg() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "Init Mobile Low Memory Settings"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.UnloadHLODCellWhenAllHLODActorHidden 1")
+    }
+    static A$g() {
+        var e = UE.NewSet(UE.BuiltinName);
+        for (const _ of CLEAR_BODY_SETUP_BLACK_LIST) e.Add(new UE.FName(_));
+        UE.KuroBodySetupLibrary.InitClearWpBodySetupBlackList(e)
     }
     static IsSpecialLowMemoryMap() {
         return ModelManager_1.ModelManager.GameModeModel?.MapConfig.MapId === XUEYUAN_MAPID
     }
-    static YZf() {
+    static VMg() {
         let e = LARGE_BUILDING_TEXTURE_FACTOR,
             _ = HUGE_BUILDING_TEXTURE_FACTOR,
-            o = HUGE_ROC_TEXTURE_FACTOR,
-            a = UNCLASSIFIED_TEXTURE_FACTOR;
-        ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID && (e = LARGE_BUILDING_TEXTURE_FACTOR_LOW_MEMORY, _ = HUGE_BUILDING_TEXTURE_FACTOR_LOW_MEMORY, o = HUGE_ROC_TEXTURE_FACTOR_LOW_MEMORY, a = UNCLASSIFIED_TEXTURE_FACTOR_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.GroupBoost.LargeBuildingTextureFactor " + e), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.GroupBoost.HugeBuildingTextureFactor " + _), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.GroupBoost.HugeRocTextureFactor " + o), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.GroupBoost.UnclassifiedTextureFactor " + a)
+            a = HUGE_ROC_TEXTURE_FACTOR,
+            o = UNCLASSIFIED_TEXTURE_FACTOR;
+        ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID && (e = LARGE_BUILDING_TEXTURE_FACTOR_LOW_MEMORY, _ = HUGE_BUILDING_TEXTURE_FACTOR_LOW_MEMORY, a = HUGE_ROC_TEXTURE_FACTOR_LOW_MEMORY, o = UNCLASSIFIED_TEXTURE_FACTOR_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.GroupBoost.LargeBuildingTextureFactor " + e), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.GroupBoost.HugeBuildingTextureFactor " + _), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.GroupBoost.HugeRocTextureFactor " + a), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.GroupBoost.UnclassifiedTextureFactor " + o)
     }
-    static Peg() {
-        ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.PlannedLoadingRangeScale 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.ContinuouslyIncrementalGCWhileLevelsPendingPurge 1")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.PlannedLoadingRangeScale 0.1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.ContinuouslyIncrementalGCWhileLevelsPendingPurge 0"))
+    static Owg() {
+        ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.ContinuouslyIncrementalGCWhileLevelsPendingPurge 1"), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, 0, !1) || this.X7g(1)
     }
-    static wig() {
+    static D$g() {
         UE.KuroStaticLibrary.IsLowMemoryDevice() && (ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 36, "Enable Clear Redundancy BodySetup"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Collision.EnableClearRedundancyBodySetup 1")) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 36, "Disable Clear Redundancy BodySetup"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Collision.EnableClearRedundancyBodySetup 0")))
     }
 }
-exports.LowMemoryScalabilityController = LowMemoryScalabilityController, (_a = LowMemoryScalabilityController).jZf = () => {
-    _a.YZf(), _a.Peg(), _a.wig()
-}, LowMemoryScalabilityController.nye = () => {
-    _a.Hje()
-}, LowMemoryScalabilityController.Hje = () => {
-    let e = !1;
-    var _ = ModelManager_1.ModelManager.AreaModel.AreaInfo,
-        _ = _ ? ModelManager_1.ModelManager.AreaModel.GetAreaId(_, ExploreProgressDefine_1.AREA_LEVEL) : 0;
-    (e = lowMemoryAreaIds.has(_) ? !0 : e) ? (ModelManager_1.ModelManager.GameModeModel.ScaleStreamingSource(2, .5), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "Change Area In Low Memory Device", ["Scale", .5])) : (ModelManager_1.ModelManager.GameModeModel.CleanScaleStreamingSource(2), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "Change Area In Normal Memory Device, Clean Scale"))
-}, LowMemoryScalabilityController.$Zf = () => {
-    ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID && _a.VZf && 1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "ManuallyClearStreamingPool In IOS Low Memory for Special Map"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_IN_LOADING_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY))
-}, LowMemoryScalabilityController.WZf = () => {
-    ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID && _a.VZf && 1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "ManuallyResetStreamingPool In IOS Low Memory for Special Map"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY))
+exports.LowMemoryScalabilityController = LowMemoryScalabilityController, (_a = LowMemoryScalabilityController).kMg = () => {
+    _a.VMg(), _a.Owg(), _a.D$g()
+}, LowMemoryScalabilityController.qMg = () => {
+    ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID && _a.xMg && 1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "ManuallyClearStreamingPool In IOS Low Memory for Special Map"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_IN_LOADING_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY))
+}, LowMemoryScalabilityController.OMg = () => {
+    ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId === XUEYUAN_MAPID && _a.xMg && 1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "ManuallyResetStreamingPool In IOS Low Memory for Special Map"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY))
+}, LowMemoryScalabilityController.X7g = e => {
+    UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.PlannedLoadingRangeScaleExtra 0")
 };
 //# sourceMappingURL=LowMemoryScalabilityController.js.map

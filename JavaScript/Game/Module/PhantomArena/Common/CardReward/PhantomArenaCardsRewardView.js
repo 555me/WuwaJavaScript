@@ -15,9 +15,9 @@ const UE = require("ue"),
     MAX_CARD_NUM = 5;
 class PhantomArenaCardsRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.eVi = void 0, this.kau = void 0, this.Vnu = void 0, this.kRu = [], this.OQm = !1, this.Y5i = () => {
+        super(...arguments), this.eVi = void 0, this.kau = void 0, this.Vnu = void 0, this.kRu = [], this.nYm = !1, this.Y5i = () => {
             var e = new RewardGridCardItem;
-            return e.IsNewPhantomArenaActivity = this.OQm, e
+            return e.IsNewPhantomArenaActivity = this.nYm, e
         }, this.C0u = e => {
             "CardChange" === e && this.RefreshCardList()
         }, this.dV1 = () => {
@@ -38,7 +38,7 @@ class PhantomArenaCardsRewardView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
             e = (this.Vnu = e.CallbackOnClose, this.kRu = e.CardIdList, ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.kRu[0]).ActivityId);
-        this.OQm = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomBattle_1089"), this.kau = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Y5i), this.eVi = new RewardGridCardItem, this.eVi.IsNewPhantomArenaActivity = this.OQm, await this.eVi.CreateByActorAsync(this.GetItem(2).GetOwner()), await this.RefreshCardList()
+        this.nYm = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomBattle_1089"), this.kau = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Y5i), this.eVi = new RewardGridCardItem, this.eVi.IsNewPhantomArenaActivity = this.nYm, await this.eVi.CreateByActorAsync(this.GetItem(2).GetOwner()), await this.RefreshCardList()
     }
     async RefreshCardList() {
         var e = this.kRu.splice(0, MAX_CARD_NUM),

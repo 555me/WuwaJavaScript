@@ -12,7 +12,7 @@ class TsAnimNotifyFightStand extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(t, e) {
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (t?.CharacterActorComponent?.Entity?.GetComponent(186))?.EnterBattleIdle(this.BattleIdleTime), !0
+        return t instanceof TsBaseCharacter_1.default && (t?.CharacterActorComponent?.Entity?.GetComponent(188))?.EnterBattleIdle(this.BattleIdleTime), !0
     }
     GetNotifyName() {
         return "设置战斗待机"

@@ -43,13 +43,12 @@ class LevelEventTeleportDungeon extends LevelGeneralBase_1.LevelEventBase {
                         }), e.FunctionMap.set(1, () => {
                             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), this.EDe()
                         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e);
-                        else {
-                            if (o.TransitionOption?.Type === IAction_1.ETeleportTransitionType.Seamless && o.TransitionOption.KeepMovementStates?.includes("Kite")) {
-                                const r = new SeamlessTravelDefine_1.SeamlessTravelContext;
-                                r.ParseConfig(TeleportTransitionHelper_1.TeleportTransitionHelper.ParseTeleportTransitionOptionToPb(o.TransitionOption)), ControllerHolder_1.ControllerHolder.SeamlessTravelController.EnableSeamlessTravel(r, !0)
-                            }
+                        else if (o.TransitionOption?.Type === IAction_1.ETeleportTransitionType.Seamless && o.TransitionOption.KeepMovementStates?.includes("Kite")) {
+                        const r = new SeamlessTravelDefine_1.SeamlessTravelContext;
+                        r.ParseConfig(TeleportTransitionHelper_1.TeleportTransitionHelper.ParseTeleportTransitionOptionToPb(o.TransitionOption)), void ControllerHolder_1.ControllerHolder.SeamlessTravelController.EnableSeamlessTravel(r, !0).then(e => {
                             this.$Re(o)
-                        }
+                        })
+                    } else this.$Re(o);
                     else this.FinishExecute(!1)
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 5, "跳转副本行为错误，副本Id配置错误"), this.FinishExecute(!1)
             } else this.FinishExecute(!1)

@@ -48,7 +48,7 @@ class InputManager {
             IsAllowOpenViewByShortcutKey: () => this.IsAllowOpenViewByShortcutKey(),
             IsAllowCloseViewByShortcutKey: () => this.IsAllowCloseViewByShortcutKey(),
             IsLockShortcutKey: (e, t) => {
-                for (const n of InputManager.c7m.values())
+                for (const n of InputManager.m9m.values())
                     if (n(e, t)) return !0;
                 return !1
             }
@@ -69,11 +69,11 @@ class InputManager {
         if (t)
             for (const n of t) n.EffectiveTypeList.includes(e) && this.jZc(n)
     }
-    static RegisterLockShortcutKeyReason(e, t = InputManager.d7m) {
-        InputManager.c7m.set(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "锁定快捷键输入的原因", ["reason", e])
+    static RegisterLockShortcutKeyReason(e, t = InputManager.f9m) {
+        InputManager.m9m.set(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "锁定快捷键输入的原因", ["reason", e])
     }
     static RemoveLockShortcutKeyReason(e) {
-        InputManager.c7m.delete(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "解锁快捷键输入的原因", ["reason", e])
+        InputManager.m9m.delete(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "解锁快捷键输入的原因", ["reason", e])
     }
     static RegisterOpenViewFunc(e, t) {
         this.$ya.RegisterOpenViewFunc(e, t);
@@ -224,11 +224,11 @@ class InputManager {
         return void 0 !== this.ImmersiveMouseModule && this.ImmersiveMouseModule.IsImmersiveModeEnabled()
     }
 }
-exports.InputManager = InputManager, (_a = InputManager).ymr = 0, InputManager.Amr = !1, InputManager.Pmr = !1, InputManager.gU = !1, InputManager.Umr = new InputViewRecord_1.InputViewRecord, InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer, InputManager.IsAutoMoveCursorToCenter = !0, InputManager.IsAltPress = !1, InputManager.ImmersiveMouseModule = void 0, InputManager.c7m = new Map, InputManager.il = () => {
+exports.InputManager = InputManager, (_a = InputManager).ymr = 0, InputManager.Amr = !1, InputManager.Pmr = !1, InputManager.gU = !1, InputManager.Umr = new InputViewRecord_1.InputViewRecord, InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer, InputManager.IsAutoMoveCursorToCenter = !0, InputManager.IsAltPress = !1, InputManager.ImmersiveMouseModule = void 0, InputManager.m9m = new Map, InputManager.il = () => {
     InputManager.gU || (InputManager.smr(), InputManager.gU = !0, InputManager.Umr.Clear(), InputManager.DisableShortcutKeyViewRecord.Clear(), InputManager.DisableCloseViewByShortcutKeyViewRecord.Clear(), InputManager.IsAltPress = !1, _a.ImmersiveMouseModule = new ImmersiveMouseModule_1.ImmersiveMouseModule, _a.ImmersiveMouseModule.Initialize()), UE.KuroInputFunctionLibrary.ClearInputModeReply()
 }, InputManager.ht = () => {
     InputManager.gU && (InputManager.Bfe(), InputManager.Umr.Clear(), InputManager.DisableShortcutKeyViewRecord.Clear(), InputManager.DisableCloseViewByShortcutKeyViewRecord.Clear(), InputManager.$ya?.Clear(), InputManager.gU = !1, InputManager.IsAltPress = !1)
-}, InputManager.d7m = (e, t) => !0, InputManager.amr = (e, t) => {
+}, InputManager.f9m = (e, t) => !0, InputManager.amr = (e, t) => {
     1 === t && ModelManager_1.ModelManager.SundryModel.GmBlueprintGmIsOpen && ModelManager_1.ModelManager.SundryModel.CanOpenGmView && (UiManager_1.UiManager.IsViewOpen("GmView") ? UiManager_1.UiManager.CloseView("GmView") : UiManager_1.UiManager.OpenView("GmView"))
 }, InputManager.hmr = (e, t) => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputManager", 10, "按Alt尝试显示鼠标", ["是否通过GM总是显示鼠标", InputManager.ymr], ["是否已经打开总是显示鼠标界面", InputManager.Amr], ["是否尝试显示鼠标", 0 === t]);

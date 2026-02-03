@@ -31,7 +31,7 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
         return this.jio = void 0, super.OnClear()
     }
     static OnTick(t) {
-        0 < this.jio.DisableMotionBlurFrame && (this.jio.DisableMotionBlurFrame--, 0 === this.jio.DisableMotionBlurFrame) && this.Wio.SetMotionBlurState(!0), 0 < this.jio.BeginSwitchFrame && (this.jio.BeginSwitchFrame--, 0 === this.jio.BeginSwitchFrame) && (this.Kio ? this.Kio.EndSwitchPose() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 38, "SwitchPose 失败!"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 38, "SwitchPose 结束"), this.FlushDialogueState(), this.Xio && this.CheckSeqStreamingData()
+        0 < this.jio.DisableMotionBlurFrame && (this.jio.DisableMotionBlurFrame--, 0 === this.jio.DisableMotionBlurFrame) && this.Wio.SetMotionBlurState(!0), 0 < this.jio.BeginSwitchFrame && (this.jio.BeginSwitchFrame--, 0 === this.jio.BeginSwitchFrame) && (this.Kio ? (this.Kio.EndSwitchPose(), ControllerHolder_1.ControllerHolder.PlotBlendController.TryExecuteBlend(this.jio.Config?.Path)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 38, "SwitchPose 失败!"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 38, "SwitchPose 结束"), this.FlushDialogueState(), this.Xio && this.CheckSeqStreamingData()
     }
     static RegisterAssistant() {
         this.AddAssistant(0, new SequenceAssistant_1.SequenceAssistant), this.AddAssistant(1, new ActorAssistant_1.ActorAssistant), this.AddAssistant(2, new FunctionAssistant_1.FunctionAssistant), this.AddAssistant(3, new CameraAssistant_1.CameraAssistant), this.AddAssistant(4, new RenderAssistant_1.RenderAssistant), this.AddAssistant(5, new FlowAssistant_1.FlowAssistant), this.AddAssistant(6, new UiAssistant_1.UiAssistant)
@@ -57,8 +57,8 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
     static get zio() {
         return this.Assistants.get(6)
     }
-    static Play(t, s, i, e = !0, h = !0, a = !1, n = 1, r = !1) {
-        this.jio.IsPlaying ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("重复播放剧情Sequence，当前一次只能播放一段"), i(!1)) : t ? (s && 0 < s.length ? this.Kio.PreLoadMouthAssetName = s : this.Kio.PreLoadMouthAssetName.length = 0, this.jio.Config = t, this.jio.IsViewTargetControl = e, this.jio.IsSubtitleUiUse = h, this.jio.IsWaitRenderData = a, this.jio.PlayRate = n, this.jio.IsSeamless = r, this.jio.FinishCallback = i, this.un(t => {
+    static Play(t, s, i, e = !0, r = !0, h = !1, n = 1, a = !1) {
+        this.jio.IsPlaying ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("重复播放剧情Sequence，当前一次只能播放一段"), i(!1)) : t ? (s && 0 < s.length ? this.Kio.PreLoadMouthAssetName = s : this.Kio.PreLoadMouthAssetName.length = 0, this.jio.Config = t, this.jio.IsViewTargetControl = e, this.jio.IsSubtitleUiUse = r, this.jio.IsWaitRenderData = h, this.jio.PlayRate = n, this.jio.IsSeamless = a, this.jio.FinishCallback = i, t.SeqBlendAnim && ControllerHolder_1.ControllerHolder.PlotBlendController.SetupInfo(t.SeqBlendAnim, t.Path), this.un(t => {
             this.jio.IsEnding || (t ? this.Zio(t => {
                 this.jio.IsEnding || (t ? this.eoo(t => {
                     this.jio.IsEnding || (t ? this.too(t => {
@@ -82,14 +82,14 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
             var t = this.zio.LoadPromise(),
                 i = this.Kio.BeginLoadMouthAssetPromise();
             const e = new CustomPromise_1.CustomPromise,
-                h = new CustomPromise_1.CustomPromise;
+                r = new CustomPromise_1.CustomPromise;
             this.Qio.Load(t => {
-                t ? (this.zio.PreloadUi(h), this.Kio.Load(t => {
+                t ? (this.zio.PreloadUi(r), this.Kio.Load(t => {
                     t ? this.$io.Load(t => {
                         t ? this.jio.IsWaitRenderData ? (this.Xio = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "检查手动流送：开始检查完成"), this.CheckSeqStreamingData()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "检查手动流送：不检查完成"), this.CheckSeqStreamingData(), e.SetResult(!0)) : e.SetResult(!1)
                     }) : e.SetResult(!1)
-                })) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("Sequence加载失败"), e.SetResult(!1), h.SetResult(!1))
-            }), Promise.all([t, i, e.Promise, h.Promise]).then(t => {
+                })) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("Sequence加载失败"), e.SetResult(!1), r.SetResult(!1))
+            }), Promise.all([t, i, e.Promise, r.Promise]).then(t => {
                 t = t[0] && t[1] && t[2] && t[3];
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[剧情加载等待] Sequence加载-完成", ["result", t]), s(t)
             })
@@ -129,8 +129,8 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
                 i = s.Num(),
                 e = new UE.FName("SequencePostProcess");
             for (let t = 0; t < i; t++) {
-                var h = s.Get(t);
-                h.ActorHasTag(e) && (h.Settings = new UE.PostProcessSettings)
+                var r = s.Get(t);
+                r.ActorHasTag(e) && (r.Settings = new UE.PostProcessSettings)
             }
             this.jio.State = 0
         }

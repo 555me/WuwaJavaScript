@@ -25,6 +25,12 @@ class MotorLoadProject {
     get Sticker() {
         return GameUtils_1.GameUtils.ConvertToArray(this.stickerLength(), this.sticker, this)
     }
+    get Frame() {
+        return this.frame()
+    }
+    get Decorations() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.decorationsLength(), this.decorations, this)
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -66,6 +72,25 @@ class MotorLoadProject {
     }
     stickerArray() {
         var t = this.J7.__offset(this.z7, 14);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    frame() {
+        var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetDecorationsAt(t) {
+        return this.decorations(t)
+    }
+    decorations(t) {
+        var s = this.J7.__offset(this.z7, 18);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    decorationsLength() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    decorationsArray() {
+        var t = this.J7.__offset(this.z7, 18);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }

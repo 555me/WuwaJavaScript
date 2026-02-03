@@ -10,7 +10,7 @@ const UE = require("ue"),
     CardElementItem_1 = require("../../Common/CardItem/Item/CardElementItem");
 class DeckBuilderFieldCardItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Qpf = !1, this.FieldSlotItem = void 0, this.FieldElementLayout = void 0, this.SPe = void 0, this.OnEffectBtnClickCallback = void 0, this.jli = () => new CardElementItem_1.CardElementItem
+        super(...arguments), this.PSf = !1, this.FieldSlotItem = void 0, this.FieldElementLayout = void 0, this.SPe = void 0, this.OnEffectBtnClickCallback = void 0, this.jli = () => new CardElementItem_1.CardElementItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,7 +32,7 @@ class DeckBuilderFieldCardItem extends UiPanelBase_1.UiPanelBase {
     RefreshItem(e, t) {
         var i = e.GetFieldCardSlot(),
             s = void 0 !== i,
-            s = (this.GetItem(7).SetUIActive(s), this.GetItem(8).SetUIActive(!s), s || (this.Qpf = !1), i?.Count ?? 0),
+            s = (this.GetItem(7).SetUIActive(s), this.GetItem(8).SetUIActive(!s), s || (this.PSf = !1), i?.Count ?? 0),
             e = e.GetFieldCardCountLimit(),
             s = (this.GetText(2).SetText(s + "/" + e), []);
         i && s.push(i.Element), this.FieldElementLayout?.RefreshByData(s)
@@ -43,12 +43,12 @@ class DeckBuilderFieldCardItem extends UiPanelBase_1.UiPanelBase {
     RefreshEffectUnlock(e) {
         var t = e.CurrentProgress >= e.MaxProgress,
             i = (this.GetItem(5)?.SetUIActive(t), this.GetItem(6)?.SetUIActive(!t), t ? "PhantomBattle_1163" : "PhantomBattle_1162");
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i, e.CurrentProgress, e.MaxProgress), e.Icon && this.SetSpriteByPath(e.Icon, this.GetSprite(10), !1), t !== this.Qpf && (this.Kpf(t), this.Qpf = t)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i, e.CurrentProgress, e.MaxProgress), e.Icon && this.SetSpriteByPath(e.Icon, this.GetSprite(10), !1), t !== this.PSf && (this.ASf(t), this.PSf = t)
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0
     }
-    Kpf(e) {
+    ASf(e) {
         this.SPe?.PlayLevelSequenceByName(e ? "Activate" : "InActivate", !1)
     }
 }

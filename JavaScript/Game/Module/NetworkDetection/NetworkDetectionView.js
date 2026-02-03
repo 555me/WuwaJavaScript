@@ -8,7 +8,6 @@ const UE = require("ue"),
     HotPatchLogReport_1 = require("../../../Launcher/HotPatchLogReport"),
     LauncherLogUploadHandle_1 = require("../../../Launcher/LogUpload/LauncherLogUploadHandle"),
     LauncherNetworkDetectionController_1 = require("../../../Launcher/NetworkDetection/LauncherNetworkDetectionController"),
-    LauncherNetworkDetectionDefine_1 = require("../../../Launcher/NetworkDetection/LauncherNetworkDetectionDefine"),
     LauncherNetworkDetectionModel_1 = require("../../../Launcher/NetworkDetection/LauncherNetworkDetectionModel"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
@@ -101,7 +100,7 @@ class NetworkDetectionView extends UiViewBase_1.UiViewBase {
     }
     GetNetworkDetectionLayoutItemData() {
         var e = [];
-        for (const i of LauncherNetworkDetectionDefine_1.networkDetectionEntries) {
+        for (const i of LauncherNetworkDetectionModel_1.LauncherNetworkDetectionModel.GetDetectionDataList()) {
             var t = {
                 EntryData: i,
                 Proceed: !1

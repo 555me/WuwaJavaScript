@@ -13,11 +13,11 @@ const Info_1 = require("../../../Core/Common/Info"),
     UiManager_1 = require("../UiManager");
 class ViewHotKeyHandle {
     constructor(i) {
-        this.ConfigId = void 0, this.ActionName = void 0, this.InputControllerType = 0, this.DefaultViewName = void 0, this.ViewParam = [], this.IsPressTrigger = !0, this.PressStartTime = 0, this.PressTriggerTime = 0, this.IsReleaseTrigger = !1, this.ReleaseInvalidTime = 0, this.IsPressClose = !1, this.IsReleaseClose = !1, this.uti = void 0, this.Xya = void 0, this.Smr = void 0, this.gJa = void 0, this.ULm = void 0, this.Yya = void 0, this.Jya = 0, this.OnInputAction = (i, t) => {
-            !this.zya() || this.ULm?.(i, t) || (0 === t ? this.Press() : 1 === t && this.Release())
+        this.ConfigId = void 0, this.ActionName = void 0, this.InputControllerType = 0, this.DefaultViewName = void 0, this.ViewParam = [], this.IsPressTrigger = !0, this.PressStartTime = 0, this.PressTriggerTime = 0, this.IsReleaseTrigger = !1, this.ReleaseInvalidTime = 0, this.IsPressClose = !1, this.IsReleaseClose = !1, this.uti = void 0, this.Xya = void 0, this.Smr = void 0, this.gJa = void 0, this.rPm = void 0, this.Yya = void 0, this.Jya = 0, this.OnInputAction = (i, t) => {
+            !this.zya() || this.rPm?.(i, t) || (0 === t ? this.Press() : 1 === t && this.Release())
         }, this.Zya = () => {
             this.eIa(), this.xmr()
-        }, this.ConfigId = i.ConfigId, this.ActionName = i.ActionName, this.InputControllerType = i.InputControllerType, this.DefaultViewName = i.ViewName, this.ViewParam = i.ViewParam, this.IsPressTrigger = i.IsPressTrigger, this.PressStartTime = i.PressStartTime, this.PressTriggerTime = i.PressTriggerTime, this.IsReleaseTrigger = i.IsReleaseTrigger, this.ReleaseInvalidTime = i.ReleaseInvalidTime, this.IsPressClose = i.IsPressClose, this.IsReleaseClose = i.IsReleaseClose, this.uti = i.OpenViewCallback, this.Xya = i.CloseViewCallback, this.Smr = i.IsAllowOpenViewByShortcutKey, this.gJa = i.IsAllowCloseViewByShortcutKey, this.ULm = i.IsLockShortcutKey
+        }, this.ConfigId = i.ConfigId, this.ActionName = i.ActionName, this.InputControllerType = i.InputControllerType, this.DefaultViewName = i.ViewName, this.ViewParam = i.ViewParam, this.IsPressTrigger = i.IsPressTrigger, this.PressStartTime = i.PressStartTime, this.PressTriggerTime = i.PressTriggerTime, this.IsReleaseTrigger = i.IsReleaseTrigger, this.ReleaseInvalidTime = i.ReleaseInvalidTime, this.IsPressClose = i.IsPressClose, this.IsReleaseClose = i.IsReleaseClose, this.uti = i.OpenViewCallback, this.Xya = i.CloseViewCallback, this.Smr = i.IsAllowOpenViewByShortcutKey, this.gJa = i.IsAllowCloseViewByShortcutKey, this.rPm = i.IsLockShortcutKey
     }
     get ViewName() {
         return this.DefaultViewName

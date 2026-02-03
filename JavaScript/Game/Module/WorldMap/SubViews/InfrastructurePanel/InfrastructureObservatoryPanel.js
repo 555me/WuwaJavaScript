@@ -24,23 +24,23 @@ class InfrastructureObservatoryPanel extends WorldMapSecondaryUiLayoutA_1.WorldM
         super.SetupWorldMapSecondaryUiLayout(), this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetItem(14).SetUIActive(!0), this.GetVerticalLayout(5).RootUIComp.SetUIActive(!0)
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.LayoutContext.MarkItem = e, this.cxm(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4).ShowTextNew(e.GetLocaleDesc()), this.UpdateMultiMap(), this.UpdateTopRightIconByTeleportState();
+        this.LayoutContext.MarkItem = e, this.Gxm(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4).ShowTextNew(e.GetLocaleDesc()), this.UpdateMultiMap(), this.UpdateTopRightIconByTeleportState();
         e = this.UpdateQuickGoto();
-        this.LayoutContext.SetConfirmBtnActive(!e), this.Cjm(), this.q_o.RefreshByData(this.pjm())
+        this.LayoutContext.SetConfirmBtnActive(!e), this.wHm(), this.q_o.RefreshByData(this.LHm())
     }
-    cxm() {
+    Gxm() {
         var e = this.LayoutContext.MarkItem;
         this.LayoutContext.SetConfirmBtnEnableClick(!e.IsLocked)
     }
-    Cjm() {
+    wHm() {
         var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetLevelConfigById(ModelManager_1.ModelManager.InfrastructureModel.FireLevel),
             r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetMaxLevel(),
             e = Array.from(e.Requirement.entries());
         const a = ModelManager_1.ModelManager.InventoryModel;
         e = e.every(([e, r]) => a.GetItemCountByConfigId(e) >= r);
-        ModelManager_1.ModelManager.InfrastructureModel.FireLevel < r && ModelManager_1.ModelManager.InfrastructureModel.FireStatus === Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusProgress && e && (this.GetItem(25).SetUIActive(!0), this.GetText(30).ShowTextNew("Map_BuildObser_BuildAllowedTips"))
+        ModelManager_1.ModelManager.InfrastructureModel.FireLevel < r && ModelManager_1.ModelManager.InfrastructureModel.FireStatus === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusProgress && e && (this.GetItem(25).SetUIActive(!0), this.GetText(30).ShowTextNew("Map_BuildObser_BuildAllowedTips"))
     }
-    pjm() {
+    LHm() {
         var e;
         return ModelManager_1.ModelManager.InfrastructureModel.FireLevel < ConfigManager_1.ConfigManager.InfrastructureConfig.GetMaxLevel() ? [] : (e = new Date(ModelManager_1.ModelManager.InfrastructureModel.FireLevelReachTime * TimeUtil_1.TimeUtil.InverseMillisecond), [{
             LeftTextId: "Build_CompleteTime",

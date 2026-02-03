@@ -28,16 +28,16 @@ class CumulativeShopController extends ActivityControllerBase_1.ActivityControll
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(25984, CumulativeShopController.ConsumptiveTaskInfoNotify)
+        Net_1.Net.Register(20212, CumulativeShopController.ConsumptiveTaskInfoNotify)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(25984)
+        Net_1.Net.UnRegister(20212)
     }
     static ConsumptiveRewardRequest(e) {
         var t = Protocol_1.Aki.Protocol.Fm1.create();
-        t.w6n = this.ActivityId, t.gps = e, Net_1.Net.Call(21069, t, t => {
+        t.w6n = this.ActivityId, t.gps = e, Net_1.Net.Call(26689, t, t => {
             if (t) {
-                t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 20641);
+                t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22484);
                 var r = this.GetCumulativeShopData(),
                     o = (r.TaskDataMap.set(t.Wm1.s5n, t.Wm1), ConfigManager_1.ConfigManager.CumulativeShopConfig.GetCumulativeShopTaskConfig(t.Wm1.s5n)),
                     o = o.TaskTab;
@@ -51,7 +51,7 @@ class CumulativeShopController extends ActivityControllerBase_1.ActivityControll
     }
     static ConsumptiveActivityInfoRequest() {
         var e = Protocol_1.Aki.Protocol.bM1.create();
-        Net_1.Net.Call(23933, e, e => {
+        Net_1.Net.Call(21463, e, e => {
             var t = this.GetCumulativeShopData(),
                 e = (t.TaskDataMap.clear(), t.TaskTabMap.clear(), e.Vm1.cMs);
             for (const o of e) {

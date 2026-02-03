@@ -1,16 +1,17 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, i, o) {
-    var n, s = arguments.length,
-        r = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, i, o);
+var __decorate = this && this.__decorate || function(e, t, i, s) {
+    var o, n = arguments.length,
+        r = n < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, i, s);
     else
-        for (var h = e.length - 1; 0 <= h; h--)(n = e[h]) && (r = (s < 3 ? n(r) : 3 < s ? n(t, i, r) : n(t, i)) || r);
-    return 3 < s && r && Object.defineProperty(t, i, r), r
+        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (r = (n < 3 ? o(r) : 3 < n ? o(t, i, r) : o(t, i)) || r);
+    return 3 < n && r && Object.defineProperty(t, i, r), r
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.VehicleSplineMoveComponent = void 0;
 const RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent"),
+    Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
@@ -61,6 +62,10 @@ let VehicleSplineMoveComponent = class VehicleSplineMoveComponent extends BaseSp
     OnSelectNextSplineMoveEnd() {
         super.OnSelectNextSplineMoveEnd(), this.CharActorComp?.ClearInput(), this.LastLocation.DeepCopy(this.ActorComp.ActorLocationProxy)
     }
+    UpdateSplineGravity(e = !1) {
+        var t;
+        this.CurrentSplineMoveParams?.UseSplineGravity && (t = this.Entity.GetComponent(268), e ? t?.SetVehicleGravityDirect(Vector_1.Vector.DownVectorProxy, !0) : (this.TmpVector.DeepCopy(this.CurrentSplineMoveParams.Spline.GetUpVectorAtSplineInputKey(this.SplineTimeKey, 1)), this.TmpVector.UnaryNegation(this.TmpVector), t?.SetVehicleGravityDirect(this.TmpVector, !0)))
+    }
 };
-VehicleSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(117)], VehicleSplineMoveComponent), exports.VehicleSplineMoveComponent = VehicleSplineMoveComponent;
+VehicleSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(119)], VehicleSplineMoveComponent), exports.VehicleSplineMoveComponent = VehicleSplineMoveComponent;
 //# sourceMappingURL=VehicleSplineMoveComponent.js.map

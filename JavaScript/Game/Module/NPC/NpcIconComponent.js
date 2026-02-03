@@ -167,9 +167,17 @@ class NpcIconComponent {
         var e = ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconHeadInfoNameLimitDistance();
         return t <= e * e
     }
+    xOg(t) {
+        var e = ConfigManager_1.ConfigManager.NpcIconConfig.GetPlayerInfoNameLimitDistance();
+        return t <= e * e
+    }
+    BOg(t) {
+        var e = ConfigManager_1.ConfigManager.NpcIconConfig.GetPlayerInfoIconLimitDistance();
+        return t < e * e
+    }
     kqi(t) {
-        var e;
-        this.Pe.IsShowPlayerInfo() ? (e = this.Oqi(t), this.SetHeadInfoNameState(e), this.SetPlayerInfoIconState(e)) : this.Pe.IsShowNameInfo() && (e = this.Oqi(t), this.SetHeadInfoNameState(e))
+        var e, i;
+        this.Pe.IsShowPlayerInfo() ? (i = this.xOg(t), e = this.BOg(t), this.SetNameTextState(i), this.SetPlayerInfoIconState(e), this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t), this.SetHeadInfoNameState(i))
     }
     Fqi(t) {
         return 0 === this.MaxShowQuestDisSquared || t <= this.MaxShowQuestDisSquared * this.MaxShowQuestDisSquared
@@ -195,6 +203,9 @@ class NpcIconComponent {
     }
     SetPlayerInfoIconState(t) {
         this.tF1 && this.HeadView?.SetPlayerInfoItemState(t)
+    }
+    SetNameTextState(t) {
+        this.HeadView?.SetNameTextItemState(t)
     }
     Destroy() {
         this.Kr = !0, this.HeadView && (UiModel_1.UiModel.RemoveNpcIconViewUnit(this.HeadView), this.HeadView.Destroy(), this.HeadView = void 0), this.Eqi && (this.Eqi.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), this.Eqi = void 0, this.Pe = void 0), this.UnregisterTick()

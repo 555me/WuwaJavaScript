@@ -30,12 +30,12 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
             SkillContextId: i,
             SyncType: a ? 1 : 0,
             InitTargetLocation: o,
-            BattleFlags: t.GetEntityNoBlueprint()?.GetComponent(40)?.GetSkill(Number(l))?.BattleFlags
+            BattleContext: t.GetEntityNoBlueprint()?.GetComponent(42)?.GetSkill(Number(l))?.BattleContext
         }, i, 1)) ? e.Id : -1)
     }
     static GetBulletActorById(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        if (t?.Valid) return t.GetComponent(178).Owner
+        if (t?.Valid) return t.GetComponent(180).Owner
     }
     static DestroyBullet(t, e, r = !1) {
         return BulletController_1.BulletController.DestroyBullet(t, e, 0, r), !0

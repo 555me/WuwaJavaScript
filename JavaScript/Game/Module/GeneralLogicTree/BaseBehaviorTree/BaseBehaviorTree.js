@@ -20,14 +20,15 @@ const Log_1 = require("../../../../Core/Common/Log"),
     BehaviorTreeSuspendComponent_1 = require("./BehaviorTreeSuspendComponent"),
     BehaviorTreeTimerComponent_1 = require("./BehaviorTreeTimerComponent"),
     BlackBoard_1 = require("./BlackBoard"),
-    BehaviorTreeExpressionComponent_1 = require("./Express/BehaviorTreeExpressionComponent");
+    BehaviorTreeExpressionComponent_1 = require("./Express/BehaviorTreeExpressionComponent"),
+    BindingExpressionComponentHolder_1 = require("./Express/BindingExpressionComponentHolder");
 class BaseBehaviorTree {
-    constructor(e, t, r, i, s, o, n, a, h) {
-        this.BlackBoard = new BlackBoard_1.Blackboard, this.FlowInfo = void 0, this.Expression = void 0, this.TimerCenter = void 0, this.Suspend = void 0, this.YKt = [], this.JKt = new Queue_1.Queue, this.InnerFailNodeId = 0, this.IsPendingDestroy = !1, this.t$s = (e, t, r) => {
-            e && 1 === t && 1 === r && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s), this.ZKt(Protocol_1.Aki.Protocol.NEs.Proto_CharacterDieFail))
+    constructor(e, t, i, r, s, o, n, h, a) {
+        this.BlackBoard = new BlackBoard_1.Blackboard, this.FlowInfo = void 0, this.Expression = void 0, this.BindingExpressionHolder = void 0, this.TimerCenter = void 0, this.Suspend = void 0, this.YKt = [], this.JKt = new Queue_1.Queue, this.InnerFailNodeId = 0, this.IsPendingDestroy = !1, this.t$s = (e, t, i) => {
+            e && 1 === t && 1 === i && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s), this.ZKt(Protocol_1.Aki.Protocol.NEs.Proto_CharacterDieFail))
         }, this.ZKt = e => {
             this.BlackBoard.ContainTag(6) && GeneralLogicTreeController_1.GeneralLogicTreeController.RequestRollback(this.TreeIncId, e)
-        }, this.BlackBoard.Init(r, e, t, i, s, o, n, h ?? !1), a && this.BlackBoard.AddTag(8)
+        }, this.BlackBoard.Init(i, e, t, r, s, o, n, a ?? !1), h && this.BlackBoard.AddTag(8)
     }
     get BtType() {
         return this.BlackBoard.BtType
@@ -51,7 +52,7 @@ class BaseBehaviorTree {
         this.eQt(), this.SetSleep(t), this.Recover(e), this.tQt()
     }
     Destroy() {
-        this.iQt(), this.BlackBoard.Dispose(), this.Expression?.Dispose(), this.FlowInfo?.Dispose(), this.TimerCenter?.Dispose()
+        this.iQt(), this.BlackBoard.Dispose(), this.Expression?.Dispose(), this.FlowInfo?.Dispose(), this.TimerCenter?.Dispose(), this.BindingExpressionHolder?.Destroy()
     }
     CreateNode(e, t) {
         if (this.BlackBoard.IsSleeping) this.oQt({
@@ -60,26 +61,26 @@ class BaseBehaviorTree {
             NodeInfo: t
         });
         else if (t) {
-            var r = this.BlackBoard.GetNodeConfig(t.NodeId),
-                i = (0, NodeTypeDefine_1.newNodeObj)(r);
-            if (i) return this.BlackBoard.AddNode(t.NodeId, i), this.BlackBoard.AddNodeToStatusGroup(i, t.H6n), i.Init(this.BlackBoard, e, t, r, this.BtType), i
+            var i = this.BlackBoard.GetNodeConfig(t.NodeId),
+                r = (0, NodeTypeDefine_1.newNodeObj)(i);
+            if (r) return this.BlackBoard.AddNode(t.NodeId, r), this.BlackBoard.AddNodeToStatusGroup(r, t.H6n), r.Init(this.BlackBoard, e, t, i, this.BtType), r
         }
     }
     oQt(e) {
         this.JKt.Push(e)
     }
     eQt() {
-        this.FlowInfo = new DynamicFlowInfo, this.TimerCenter = new BehaviorTreeTimerComponent_1.BehaviorTreeTimerCenter(this.TreeIncId, this.BlackBoard), this.Suspend = new BehaviorTreeSuspendComponent_1.BehaviorTreeSuspendComponent(this.TreeIncId, this.BlackBoard), this.BlackBoard.NoExpression || (this.Expression = new BehaviorTreeExpressionComponent_1.BehaviorTreeExpressionComponent(this.BlackBoard), this.Expression.Init())
+        this.FlowInfo = new DynamicFlowInfo, this.TimerCenter = new BehaviorTreeTimerComponent_1.BehaviorTreeTimerCenter(this.TreeIncId, this.BlackBoard), this.Suspend = new BehaviorTreeSuspendComponent_1.BehaviorTreeSuspendComponent(this.TreeIncId, this.BlackBoard), this.BlackBoard.NoExpression || (this.Expression = new BehaviorTreeExpressionComponent_1.BehaviorTreeExpressionComponent(this.BlackBoard), this.Expression.Init(), this.BindingExpressionHolder = new BindingExpressionComponentHolder_1.BindingExpressionComponentHolder(this.BlackBoard), this.BindingExpressionHolder.Init())
     }
     Recover(e) {
         e && (this.rQt(e.aEs), this.nQt(e.lEs), this.sQt(e.hEs), this.UpdateOccupations(e.J61, e._Es, e.uEs), ControllerHolder_1.ControllerHolder.PerformController.RecoverTreeInfo(e.hK_))
     }
     rQt(e) {
         if (e)
-            for (const i of Object.keys(e)) {
-                var t = e[i],
-                    r = (t.NodeId = Number(i), this.GetNode(t.NodeId));
-                r ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("GeneralLogicTree", 18, "创建节点时：节点已存在", ["节点Id", t.NodeId]) : this.CreateNode(1, t)
+            for (const r of Object.keys(e)) {
+                var t = e[r],
+                    i = (t.NodeId = Number(r), this.GetNode(t.NodeId));
+                i ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("GeneralLogicTree", 18, "创建节点时：节点已存在", ["节点Id", t.NodeId]) : this.CreateNode(1, t)
             }
     }
     nQt(e) {
@@ -87,9 +88,9 @@ class BaseBehaviorTree {
             for (const t of e) this.UpdateTimer(t)
     }
     sQt(e) {
-        for (const r of Object.keys(e)) {
-            var t = e[r];
-            this.BlackBoard.UpdateTreeVar(r, t)
+        for (const i of Object.keys(e)) {
+            var t = e[i];
+            this.BlackBoard.UpdateTreeVar(i, t)
         }
     }
     tQt() {
@@ -134,14 +135,14 @@ class BaseBehaviorTree {
             }
         }
     }
-    UpdateNodeState(e, t, r) {
-        var i;
+    UpdateNodeState(e, t, i) {
+        var r;
         this.BlackBoard.IsSleeping ? this.oQt({
             ProcessType: 1,
             Reason: e,
             NodeId: t,
-            NodeStatus: r
-        }) : (i = this.GetNode(t)) ? (this.BlackBoard.UpdateNodeInStatusGroup(i, i.Status, r), i.UpdateStatus(e, r)) : ((i = new GeneralLogicTreeDefine_1.NodeInfo).NodeId = t, i.H6n = r, this.CreateNode(e, i))
+            NodeStatus: i
+        }) : (r = this.GetNode(t)) ? (this.BlackBoard.UpdateNodeInStatusGroup(r, r.Status, i), r.UpdateStatus(e, i)) : ((r = new GeneralLogicTreeDefine_1.NodeInfo).NodeId = t, r.H6n = i, this.CreateNode(e, r))
     }
     UpdateNodeProgress(e, t) {
         this.BlackBoard.IsSleeping ? this.oQt({
@@ -150,13 +151,13 @@ class BaseBehaviorTree {
             NodeInfo: t
         }) : t && (e = this.GetNode(e)) && e.UpdateProgress(t)
     }
-    UpdateChildQuestNodeState(e, t, r) {
+    UpdateChildQuestNodeState(e, t, i) {
         this.BlackBoard.IsSleeping ? this.oQt({
             ProcessType: 3,
             NodeId: e,
             NodeStatus: t,
-            Reason: r
-        }) : (e = this.GetNode(e)) && "ChildQuest" === e.NodeType && e.UpdateChildQuestStatus(t, r)
+            Reason: i
+        }) : (e = this.GetNode(e)) && "ChildQuest" === e.NodeType && e.UpdateChildQuestStatus(t, i)
     }
     GetNode(e) {
         return this.BlackBoard.GetNode(e)
@@ -180,20 +181,20 @@ class BaseBehaviorTree {
         if (!e.CanGiveUp) return !1;
         var t, e = this.GetNodesByGroupId(1);
         if (!e) return !1;
-        let r = !0;
+        let i = !0;
         for ([, t] of e)
             if ("ChildQuest" === t.NodeType && !t.CanGiveUp) {
-                r = !1;
+                i = !1;
                 break
-            } return r
+            } return i
     }
     GetProcessingCanGiveupFailedNode() {
         var t = this.GetNodesByGroupId(1);
         if (t) {
             let e = void 0;
-            for (var [, r] of t)
-                if ("QuestFailed" === r.NodeType && r.CanGiveUp) {
-                    e = r;
+            for (var [, i] of t)
+                if ("QuestFailed" === i.NodeType && i.CanGiveUp) {
+                    e = i;
                     break
                 } return e
         }
@@ -202,9 +203,9 @@ class BaseBehaviorTree {
         var t = this.GetNodesByGroupId(1);
         if (t) {
             let e = void 0;
-            for (var [, r] of t)
-                if ("QuestFailed" === r.NodeType) {
-                    e = r;
+            for (var [, i] of t)
+                if ("QuestFailed" === i.NodeType) {
+                    e = i;
                     break
                 } return e
         }
@@ -226,7 +227,7 @@ class BaseBehaviorTree {
                 if ("ChildQuest" === t.NodeType) {
                     t = t.GetCorrelativeEntities();
                     if (t)
-                        for (const r of t) this.YKt.push(r)
+                        for (const i of t) this.YKt.push(i)
                 } return this.YKt
         }
     }
@@ -241,7 +242,7 @@ class BaseBehaviorTree {
     }
     PrepareRollback(e, t) {
         this.SetRollbackWaiting(!0), this.InnerFailNodeId = t ?? 0;
-        for (const r of this.BlackBoard.GetCurrentExecuteActions()) LevelGeneralController_1.LevelGeneralController.StopActionsExecute(r);
+        for (const i of this.BlackBoard.GetCurrentExecuteActions()) LevelGeneralController_1.LevelGeneralController.StopActionsExecute(i);
         t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t = ModelManager_1.ModelManager.SceneTeamModel.GetGroupLivingState(t, 1);
         e === Protocol_1.Aki.Protocol.NEs.Proto_CharacterDieFail && 2 === t ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s) : this.ZKt(e)
     }
@@ -262,7 +263,7 @@ class BaseBehaviorTree {
         e && this.BlackBoard.IsSuspend() || (this.BlackBoard.NoExpression ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "没有表现的行为树设置了追踪", ["btType", this.BtType], ["treeConfigId", this.TreeConfigId], ["treeIncId", this.TreeIncId]) : this.BlackBoard.IsSleeping ? this.oQt({
             ProcessType: 4,
             Value: e
-        }) : this.BlackBoard.IsTracking !== e && (this.BlackBoard.IsTracking = e, this.Expression.EnableTrack(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.BtType, this.TreeIncId)))
+        }) : this.BlackBoard.IsTracking !== e && (this.BlackBoard.IsTracking = e, !this.BindingExpressionHolder?.IsValid() && e || this.BindingExpressionHolder?.EnableTrack(e, t), this.BindingExpressionHolder?.IsValid() && e || (this.Expression.UpdateLevelPlayConditionalMarks(), this.Expression.EnableTrack(e, t)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.BtType, this.TreeIncId)))
     }
     SetMapMarkResident(e) {
         this.BlackBoard.SetMapMarkResident(e)
@@ -295,7 +296,7 @@ class BaseBehaviorTree {
         return this.Expression?.CheckCanShowTrackExpression() ?? !1
     }
     GetNodeTrackPosition(e) {
-        return this.Expression?.GetNodeTrackPosition(e)
+        return this.BindingExpressionHolder?.IsValid() ? this.BindingExpressionHolder.GetNodeTrackPosition() : this.Expression?.GetNodeTrackPosition(e)
     }
     GetClosestMapMarkId() {
         return this.Expression?.GetClosestMapMarkId() ?? 0
@@ -304,10 +305,10 @@ class BaseBehaviorTree {
         return this.Expression?.GetTrackAreaInfo(e)
     }
     GetTrackDistance(e) {
-        return this.Expression?.GetTrackDistance(e) ?? 0
+        return this.BindingExpressionHolder?.IsValid() ? this.BindingExpressionHolder.GetTrackDistance() : this.Expression?.GetTrackDistance(e) ?? 0
     }
     GetDefaultMark(e) {
-        return this.Expression?.GetDefaultMark(e)
+        return this.BindingExpressionHolder?.IsValid() ? this.BindingExpressionHolder.GetDefaultMark() : this.Expression?.GetDefaultMark(e)
     }
     IsInTrackRange() {
         return this.BlackBoard.ContainTag(13)
@@ -316,10 +317,10 @@ class BaseBehaviorTree {
         return 0 !== this.GetRangeMarkSize(e)
     }
     GetRangeMarkSize(e) {
-        return this.Expression?.GetRangeMarkSize(e) ?? 0
+        return this.BindingExpressionHolder?.IsValid() ? this.BindingExpressionHolder.GetRangeMarkSize() : this.Expression?.GetRangeMarkSize(e) ?? 0
     }
     GetRangeMarkShowDis(e) {
-        return this.Expression?.GetRangeMarkShowDis(e) ?? 0
+        return this.BindingExpressionHolder?.IsValid() ? this.BindingExpressionHolder.GetRangeMarkShowDis() : this.Expression?.GetRangeMarkShowDis(e) ?? 0
     }
     GetGuideLineHideDistance(e) {
         return this.IsInTrackRange() ? this.GetRangeMarkSize(e) : 0
@@ -338,19 +339,19 @@ class BaseBehaviorTree {
         for (const e of this.GetCurrentActiveChildQuestNodes())
             if ("ChildQuest" === e.NodeType && e.TrackCustomBoard) return e.TrackCustomBoard
     }
-    DoAction(t, r, i, s, o, n, a) {
+    DoAction(t, i, r, s, o, n, h) {
         if (this.BlackBoard.IsSleeping) this.oQt({
             ProcessType: 5,
             Context: t,
-            NodeId: r,
-            PlayerId: i,
+            NodeId: i,
+            PlayerId: r,
             SessionId: s,
             StartIndex: o,
             EndIndex: n,
-            NeedFinishReq: a
+            NeedFinishReq: h
         });
         else {
-            var h, l = this.BlackBoard.GetNodeConfig(r);
+            var a, l = this.BlackBoard.GetNodeConfig(i);
             if (l) {
                 let e = void 0;
                 switch (t.fvs) {
@@ -364,7 +365,7 @@ class BaseBehaviorTree {
                         "ConditionSelector" !== l.Type && "ParallelSelect" !== l.Type && "Select" !== l.Type && "Sequence" !== l.Type || (e = l.SaveConfig?.EnterActions);
                         break;
                     case Protocol_1.Aki.Protocol.TOs.R3u:
-                        "ConditionSelector" !== l.Type && "ParallelSelect" !== l.Type && "Select" !== l.Type && "Sequence" !== l.Type || (h = t.R3u.t5n, e = l.SaveConfig?.InitConditionActions?.[h].Action);
+                        "ConditionSelector" !== l.Type && "ParallelSelect" !== l.Type && "Select" !== l.Type && "Sequence" !== l.Type || (a = t.R3u.t5n, a = l.SaveConfig?.InitConditionActions?.[a], e = a?.Action);
                         break;
                     case Protocol_1.Aki.Protocol.TOs.Gvs:
                         "QuestFailed" === l.Type && (e = l.FinishActions);
@@ -379,12 +380,12 @@ class BaseBehaviorTree {
                         "ChildQuest" === l.Type && (e = l.StuckCheck[t.IId.c5n].Actions);
                         break;
                     case Protocol_1.Aki.Protocol.TOs.Proto_RollBlockGamePlayActionCtx:
-                        "ChildQuest" === l.Type && l.Condition.Type === IQuest_1.EChildQuest.FinishRollBlock && (t.xvf?.h5n === Protocol_1.Aki.Protocol.Bvf.Proto_RbEnter ? e = l.Condition.EnterActions : t.xvf?.h5n === Protocol_1.Aki.Protocol.Bvf.Proto_RbMidWayExit ? e = l.Condition.ExitActions : t.xvf?.h5n === Protocol_1.Aki.Protocol.Bvf.Proto_RbPass && (e = l.Condition.CompleteActions))
+                        "ChildQuest" === l.Type && l.Condition.Type === IQuest_1.EChildQuest.FinishRollBlock && (t.WMf?.h5n === Protocol_1.Aki.Protocol.QMf.Proto_RbEnter ? e = l.Condition.EnterActions : t.WMf?.h5n === Protocol_1.Aki.Protocol.QMf.Proto_RbMidWayExit ? e = l.Condition.ExitActions : t.WMf?.h5n === Protocol_1.Aki.Protocol.QMf.Proto_RbPass && (e = l.Condition.CompleteActions))
                 }
-                e && 0 !== e.length ? (this.BlackBoard.AddCurrentExecuteActions(s), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(this.BtType, this.TreeIncId, this.TreeConfigId, r, t.fvs), i, s, o, n, a, () => {
+                e && 0 !== e.length ? (this.BlackBoard.AddCurrentExecuteActions(s), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(this.BtType, this.TreeIncId, this.TreeConfigId, i, t.fvs), r, s, o, n, h, () => {
                     this.BlackBoard.RemoveCurrentExecuteActions(s)
-                })) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器推送执行行为时，没有找到行为配置", ["contextType", t.fvs], ["treeConfigId", this.TreeConfigId], ["nodeId", r])
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器推送执行行为时，没有找到节点配置", ["context", t], ["treeConfigId", this.TreeConfigId], ["nodeId", r])
+                })) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器推送执行行为时，没有找到行为配置", ["contextType", t.fvs], ["treeConfigId", this.TreeConfigId], ["nodeId", i])
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器推送执行行为时，没有找到节点配置", ["context", t], ["treeConfigId", this.TreeConfigId], ["nodeId", i])
         }
     }
     UpdateTimer(e) {
@@ -414,13 +415,13 @@ class BaseBehaviorTree {
     GetOccupations() {
         return this.Suspend.GetOccupations()
     }
-    UpdateOccupations(e, t, r) {
+    UpdateOccupations(e, t, i) {
         this.BlackBoard.IsSleeping ? this.oQt({
             ProcessType: 7,
             SuspendNodeId: e,
             SuspendType: t,
-            OccupationInfo: r
-        }) : this.Suspend.UpdateOccupations(e, t, r)
+            OccupationInfo: i
+        }) : this.Suspend.UpdateOccupations(e, t, i)
     }
     HasRefOccupiedEntity() {
         return this.BlackBoard.HasRefOccupiedEntity()
@@ -431,11 +432,11 @@ class BaseBehaviorTree {
     GetNodeConfig(e) {
         return this.BlackBoard.GetNodeConfig(e)
     }
-    AddGuaranteeActionInfo(e, t, r, i) {
-        this.BlackBoard.AddGuaranteeActionInfo(e, t, r, i)
+    AddGuaranteeActionInfo(e, t, i, r) {
+        this.BlackBoard.AddGuaranteeActionInfo(e, t, i, r)
     }
-    PopGuaranteeActionInfo(e, t, r = 2) {
-        return this.BlackBoard.PopGuaranteeActionInfo(e, t, r)
+    PopGuaranteeActionInfo(e, t, i = 2) {
+        return this.BlackBoard.PopGuaranteeActionInfo(e, t, i)
     }
     ClearGuaranteeActions(e) {
         this.BlackBoard.ClearGuaranteeActions(e)
@@ -458,7 +459,7 @@ class DynamicFlowInfo {
     ClearDynamicFlowNpcList() {
         for (const t of this.hQt) {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-            e && (e = e.Entity.GetComponent(195)) && e.PlayDynamicFlowEnd()
+            e && (e = e.Entity.GetComponent(197)) && e.PlayDynamicFlowEnd()
         }
         this.hQt.splice(0, this.hQt.length)
     }

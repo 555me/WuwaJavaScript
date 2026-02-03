@@ -10,7 +10,7 @@ class AnimalPerformIdleState extends AnimalPerformStateBase_1.AnimalPerformState
     }
     OnUpdate(e) {}
     OnExit(e) {
-        this.EcologicalInterface?.IsValid() && (this.Owner.GetComponent(207)?.SetInteractionState(!0, "AnimalPerformIdleState OnExit"), this.EcologicalInterface.IdleEnd())
+        this.EcologicalInterface?.IsValid() && (this.Owner.GetComponent(209)?.SetInteractionState(!0, "AnimalPerformIdleState OnExit"), this.EcologicalInterface.IdleEnd())
     }
 }
 exports.AnimalPerformIdleState = AnimalPerformIdleState;

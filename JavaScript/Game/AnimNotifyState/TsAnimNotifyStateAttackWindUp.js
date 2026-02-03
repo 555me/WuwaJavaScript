@@ -20,8 +20,8 @@ class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState {
             s = r?.CharacterActorComponent;
         if (!s?.Valid) return !1;
         var a = s.Entity,
-            n = a.GetComponent(64),
-            c = a.GetComponent(220);
+            n = a.GetComponent(66),
+            c = a.GetComponent(222);
         if (!n?.Valid) return !1;
         c = c?.CreateAnimNotifyContent(i.GetName(), this.exportIndex), n.SetWindupAttackInfo(this.Info, c ?? 0n), n.SetCounterAttackEndTime(f), i = this.Info.Effect;
         if (ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(i)) {
@@ -42,8 +42,8 @@ class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState {
         t = t.GetOwner()?.CharacterActorComponent;
         if (!t?.Valid) return !1;
         var t = t.Entity,
-            i = t.GetComponent(64);
-        if (!t.GetComponent(41)?.Valid || !i?.Valid) return !1;
+            i = t.GetComponent(66);
+        if (!t.GetComponent(43)?.Valid || !i?.Valid) return !1;
         i.WindupAttackEnd();
         i = entityEffectMap.get(t.Id);
         return i && (EffectSystem_1.EffectSystem.StopEffectById(i, "[TsAnimNotifyStateAttackWindUp.K2_NotifyEnd]", !1), entityEffectMap.delete(t.Id)), !0

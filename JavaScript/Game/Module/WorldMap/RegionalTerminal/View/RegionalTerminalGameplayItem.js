@@ -13,7 +13,7 @@ const UE = require("ue"),
 class RegionalTerminalGameplayItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.l4e = void 0, this.eBl = 0, this.EnableRedDot = !0, this.OnClickToggleCallBack = void 0, this.IsToggleSelectOn = void 0, this.kqe = t => {
-            this.qhf(1 === t), this.OnClickToggleCallBack?.(1 === t, this.Pe)
+            this.t_f(1 === t), this.OnClickToggleCallBack?.(1 === t, this.Pe)
         }
     }
     OnRegisterComponent() {
@@ -60,13 +60,13 @@ class RegionalTerminalGameplayItem extends GridProxyAbstract_1.GridProxyAbstract
             i = this.GetTexture(2);
         i.SetChangeColor(t, i.changeColor), this.SetPin(ModelManager_1.ModelManager.RegionalTerminalModel.IsGameplayPin(this.Pe.Id)), this.GetItem(6)?.SetUIActive(t), this.l4e || this.GetItem(7).SetUIActive(this.Pe.GetRedDotState())
     }
-    qhf(t) {
+    t_f(t) {
         t = !t && this.Pe.GetLockState() ? LOCK_TEXT_ALPHA : NORMAL_TEXT_ALPHA;
         this.GetItem(8).SetAlpha(t)
     }
     EUt(t) {
         var i = t ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleState(i), this.qhf(t)
+        this.GetExtendToggle(0)?.SetToggleState(i), this.t_f(t)
     }
     OnSelected(t) {
         this.EUt(!0)

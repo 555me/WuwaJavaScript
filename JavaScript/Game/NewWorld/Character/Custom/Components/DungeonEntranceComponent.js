@@ -23,7 +23,7 @@ let DungeonEntranceComponent = class DungeonEntranceComponent extends EntityComp
         }
     }
     OnStart() {
-        return this.cen = this.Entity.GetComponent(142), this.men = new Array, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, this.gen), this.Cen(), !0
+        return this.cen = this.Entity.GetComponent(144), this.men = new Array, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, this.gen), this.Cen(), !0
     }
     OnActivate() {
         return !0
@@ -44,5 +44,5 @@ let DungeonEntranceComponent = class DungeonEntranceComponent extends EntityComp
         t ? -3775711 === t && this.cen.ChangePerformanceState(217251158, !1, !1) : 2 === this.cen?.State && this.cen.ChangePerformanceState(217251158, !1, !1)
     }
 };
-DungeonEntranceComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(87)], DungeonEntranceComponent), exports.DungeonEntranceComponent = DungeonEntranceComponent;
+DungeonEntranceComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(89)], DungeonEntranceComponent), exports.DungeonEntranceComponent = DungeonEntranceComponent;
 //# sourceMappingURL=DungeonEntranceComponent.js.map

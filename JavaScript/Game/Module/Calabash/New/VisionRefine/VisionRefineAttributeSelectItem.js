@@ -18,7 +18,7 @@ class AttributeSelectItem extends UiPanelBase_1.UiPanelBase {
             [4, UE.UIItem]
         ]
     }
-    RefreshByData(e) {
+    c4e(e) {
         this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!0);
         var t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e.PropIndexId),
             t = (this.GetText(1).ShowTextNew(t.Name), this.SetTextureShowUntilLoaded(t.Icon, this.GetTexture(0)), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(e.PropItemId)),
@@ -28,7 +28,7 @@ class AttributeSelectItem extends UiPanelBase_1.UiPanelBase {
         this.GetText(2).SetText(e)
     }
     RefreshUi(e) {
-        e ? this.RefreshByData(e) : (this.GetItem(3).SetUIActive(!0), this.GetItem(4).SetUIActive(!1))
+        e ? this.c4e(e) : (this.GetItem(3).SetUIActive(!0), this.GetItem(4).SetUIActive(!1))
     }
 }
 exports.AttributeSelectItem = AttributeSelectItem;

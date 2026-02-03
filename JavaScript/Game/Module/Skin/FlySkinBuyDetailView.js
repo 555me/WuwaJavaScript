@@ -43,8 +43,7 @@ class FlySkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
                 this.IsDestroyOrDestroying || this.GetItem(28).SetUIActive(!i)
             }, !0) : (this.GetItem(28).SetUIActive(!i), this.PlaySequence("UiIn", () => {}, !0)), this.GetItem(46)?.SetUIActive(i), this.CameraInputComponent.CanCameraInput = i, this.x11()
         }, this.zSl = () => {
-            var i;
-            this.C0t.GetIfDirect() ? (i = this.C0t.GetCurrentGoodsData().GetCurrentGoodsData().GetGoodsData().Id, ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(i)) : ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.C0t.GetCurrentGoodsData().GetCurrentGoodsData())
+            ControllerHolder_1.ControllerHolder.PayShopController.OpenBuySkinDetailView(this.C0t.GetCurrentGoodsData().GetCurrentGoodsData())
         }, this.iNe = () => {
             TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.vql < ConfigManager_1.ConfigManager.SkinConfig.GetSkinDetailButtonGap() || (this.C0t.SwitchToNextGoods(), this.E31())
         }, this.tNe = () => {
@@ -171,20 +170,20 @@ class FlySkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
             if (this.U01) {
                 var e = ConfigManager_1.ConfigManager.SkinConfig,
                     s = this.y31,
-                    h = this.C0t.GetCurrentSkinData(s).GetFlySkinConfig();
-                const r = h.StandAnim;
-                var n = e.GetFlySkinSpawnEffectId(s),
+                    n = this.C0t.GetCurrentSkinData(s).GetFlySkinConfig();
+                const r = n.StandAnim;
+                var h = e.GetFlySkinSpawnEffectId(s),
                     e = e.GetFlySkinSpawnMaterialController(s),
-                    s = EffectUtil_1.EffectUtil.GetEffectPath(n);
+                    s = EffectUtil_1.EffectUtil.GetEffectPath(h);
                 const o = EffectUtil_1.EffectUtil.GetEffectPath(e);
-                n = [r, s, o];
+                h = [r, s, o];
                 const a = i.CheckGetComponent(2),
                     U = i.CheckGetComponent(1);
                 U.SetTransformByTag(t);
-                a.LoadModelByModelId(h.ModelId, !0, () => {
+                a.LoadModelByModelId(n.ModelId, !0, () => {
                     var i, t, e = this.Vkc?.Model;
                     e && (UiModelUtil_1.UiModelUtil.SetVisible(e, !0), (i = a?.GetLoadedResource(r)) || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 71, "[FlySkin] 商城飞行皮肤待机动画预加载失败"), e.CheckGetComponent(10).PlayAnimation(i, !0), i = e.CheckGetComponent(5), (t = a.GetLoadedResource(o)) && i?.AddRenderingMaterialByData(t), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(e, "GliderEffect"))
-                }, n)
+                }, h)
             } else {
                 UiModelUtil_1.UiModelUtil.SetVisible(i, !1);
                 const U = i.CheckGetComponent(1);

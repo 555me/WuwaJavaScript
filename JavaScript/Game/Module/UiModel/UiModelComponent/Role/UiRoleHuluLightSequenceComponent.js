@@ -1,11 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, i, s) {
-    var o, n = arguments.length,
-        r = n < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, i, s);
+var __decorate = this && this.__decorate || function(e, t, i, o) {
+    var s, r = arguments.length,
+        n = r < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, i, o);
     else
-        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (r = (n < 3 ? o(r) : 3 < n ? o(t, i, r) : o(t, i)) || r);
-    return 3 < n && r && Object.defineProperty(t, i, r), r
+        for (var c = e.length - 1; 0 <= c; c--)(s = e[c]) && (n = (r < 3 ? s(n) : 3 < r ? s(t, i, n) : s(t, i)) || n);
+    return 3 < r && n && Object.defineProperty(t, i, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -16,24 +16,19 @@ const UE = require("ue"),
     TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     ObjectUtils_1 = require("../../../../../Core/Utils/ObjectUtils"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     CharacterNameDefines_1 = require("../../../../NewWorld/Character/Common/CharacterNameDefines"),
     UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
-    UiModelComponentBase_1 = require("../UiModelComponentBase");
+    UiModelComponentBase_1 = require("../UiModelComponentBase"),
+    UiModelComponentInterface_1 = require("../UiModelComponentInterface");
 let UiRoleHuluLightSequenceComponent = class UiRoleHuluLightSequenceComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.n$t = void 0, this.SPe = void 0, this.b2t = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.Twr = e => {
-            e || this.StopLightSequence()
-        }
+        super(...arguments), this.n$t = void 0, this.SPe = void 0, this.b2t = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId
     }
     OnInit() {
         this.n$t = this.Owner.CheckGetComponent(1)
     }
-    OnStart() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, this.Twr)
-    }
+    OnStart() {}
     fBr() {
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("LevelSequence_HuluLight");
         this.hJ = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LevelSequence, e => {
@@ -49,12 +44,15 @@ let UiRoleHuluLightSequenceComponent = class UiRoleHuluLightSequenceComponent ex
         this.SPe ? this.SPe.Stop() : this.hJ !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.hJ), this.hJ = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, this.Twr), this.StopLightSequence();
+        this.StopLightSequence();
         const e = this.b2t;
         TimerSystem_1.GameplayTimerSystem.Next(() => {
             ActorSystem_1.ActorSystem.Put("UiRoleHuluLightSequenceComponent.OnEnd", e)
         }), this.SPe = void 0, this.b2t = void 0
     }
+    OnModelVisibleChange(e) {
+        e || this.StopLightSequence()
+    }
 };
-UiRoleHuluLightSequenceComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(20)], UiRoleHuluLightSequenceComponent), exports.UiRoleHuluLightSequenceComponent = UiRoleHuluLightSequenceComponent;
+UiRoleHuluLightSequenceComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(20)], UiRoleHuluLightSequenceComponent), exports.UiRoleHuluLightSequenceComponent = UiRoleHuluLightSequenceComponent;
 //# sourceMappingURL=UiRoleHuluLightSequenceComponent.js.map

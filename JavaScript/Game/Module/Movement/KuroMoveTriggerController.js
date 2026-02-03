@@ -24,7 +24,7 @@ class MoveTriggerController extends ControllerBase_1.ControllerBase {
                 if (o.Actor instanceof TsBaseCharacter_1.default && o.Actor?.IsValid()) {
                     var t = o.Actor?.CharacterActorComponent?.Entity;
                     if (t?.Valid && 0 === o.Area) {
-                        const l = t.GetComponent(80);
+                        const l = t.GetComponent(82);
                         o.EnterOverlap ? l?.Valid && (l.InSwimTriggerCount++, l.LogSwimTriggerCount()) : l?.Valid && 0 < l.InSwimTriggerCount && (l.IsRole ? TimerSystem_1.TimerSystem.Delay(() => {
                             l?.Valid && 0 < l.InSwimTriggerCount && (l.InSwimTriggerCount--, l.LogSwimTriggerCount())
                         }, 1e3) : (l.InSwimTriggerCount--, l.LogSwimTriggerCount()))

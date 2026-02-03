@@ -19,7 +19,7 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase {
         super(...arguments), this.Kti = [], this.$pt = void 0, this.B6e = () => {
             ControllerHolder_1.ControllerHolder.PilotThrowController.RequestChangePilotState(!1), ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint(), 4, void 0, 1);
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-            e && e.Entity && e.Entity.GetComponent(41)?.StopAllSkills("铁驭中断,停止技能");
+            e && e.Entity && e.Entity.GetComponent(43)?.StopAllSkills("铁驭中断,停止技能");
             for (const t of this.Kti) t.Close();
             this.Kti.length = 0, this.CloseMe()
         }, this.jZd = () => {
@@ -29,7 +29,7 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase {
         }, this.bpr = () => {
             for (const e of this.Kti) e.Close();
             this.Kti.length = 0, this.CloseMeAsync()
-        }, this.JJm = e => {
+        }, this.Fef = e => {
             this.$pt?.StopSequenceByKey("Ready_In"), this.$pt?.StopSequenceByKey("Ready_Out"), this.$pt?.PlayLevelSequenceByName(e ? "Ready_In" : "Ready_Out")
         }
     }
@@ -69,7 +69,7 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase {
         var t = [];
         for (const r of e) {
             var i = new PilotThrowTargetItem_1.PilotThrowTargetItem(r);
-            i.OnTargetInOutRange = this.JJm, t.push(i.CreateThenShowByResourceIdAsync("UiItem_IronCrossbowPoint", UiLayer_1.UiLayer.WorldSpaceUiRootItem)), this.Kti.push(i)
+            i.OnTargetInOutRange = this.Fef, t.push(i.CreateThenShowByResourceIdAsync("UiItem_IronCrossbowPoint", UiLayer_1.UiLayer.WorldSpaceUiRootItem)), this.Kti.push(i)
         }
         await Promise.all(t)
     }

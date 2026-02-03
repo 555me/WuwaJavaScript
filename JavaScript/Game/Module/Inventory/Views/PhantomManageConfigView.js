@@ -11,8 +11,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
-    UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem"),
+    UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ButtonItem_1 = require("../../Common/Button/ButtonItem"),
@@ -28,9 +27,11 @@ const UE = require("ue"),
     PhantomManageConfigTypeItem_1 = require("../Items/PhantomManageConfigTypeItem"),
     PhantomManageSettingTitleItem_1 = require("../Items/PhantomManageSettingTitleItem"),
     PhantomManageConfigViewModel_1 = require("./PhantomManageConfigViewModel");
-class PhantomManageConfigView extends UiViewBase_1.UiViewBase {
+class PhantomManageConfigView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.yil = void 0, this.lqe = void 0, this.nGu = void 0, this.sGu = void 0, this.aGu = void 0, this.Drd = void 0, this.xrd = void 0, this.hGu = void 0, this.lGu = void 0, this.Vxe = void 0, this.Gdd = !1, this.fFd = !0, this.fTu = t => {
+        super(...arguments), this.yil = void 0, this.nGu = void 0, this.sGu = void 0, this.aGu = void 0, this.Drd = void 0, this.xrd = void 0, this.hGu = void 0, this.lGu = void 0, this.Vxe = void 0, this.Gdd = !1, this.fFd = !0, this.OnPlayingStartSequenceAsync = () => {
+            this.Drd?.Play(), this.xrd?.Play()
+        }, this.fTu = t => {
             if (0 === t) {
                 this.iw1();
                 var i = this.yil.GetSelectType(),
@@ -62,8 +63,6 @@ class PhantomManageConfigView extends UiViewBase_1.UiViewBase {
             this.yil.GetEditState() ? this.bGu() : this.RGu()
         }, this.wGu = t => {
             t && UiManager_1.UiManager.OpenView("PhantomManageView")
-        }, this.RWu = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(InventoryDefine_1.MANAGE_CONFIG_HELP_ID)
         }, this.wWu = () => {
             var t = this.yil.GetSelectConfig(),
                 i = this.yil.GetEditData(),
@@ -94,8 +93,6 @@ class PhantomManageConfigView extends UiViewBase_1.UiViewBase {
                     t && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhantomProject_Warning12"), this.Fwi(), this.mGe(), this.Bgt(), this._Gu(!0))
                 })
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
-        }, this.LGu = () => {
-            this.CloseMe()
         }, this.gGu = async t => {
             var i = this.yil.GetSelectConfig(),
                 e = i.Clone(),
@@ -107,7 +104,7 @@ class PhantomManageConfigView extends UiViewBase_1.UiViewBase {
                 t = 1 === t,
                 e = i.Clone(),
                 e = (e.SetIsOn(t), await ControllerHolder_1.ControllerHolder.InventoryController.PhantomManageConfigUpdateRequest(i.GetType(), e.Integrate()));
-            e === Protocol_1.Aki.Protocol.Q4n.KRs ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t ? "PhantomProject_Warning09" : "PhantomProject_Warning10"), this._Gu(!1, i)) : (this.Vxe.SetConfigState(!t), (e = this.GetTexture(13)).SetChangeColor(!t, e.changeColor)), UiLayer_1.UiLayer.SetShowMaskLayer("ManageConfigSwitchClick", !1)
+            e === Protocol_1.Aki.Protocol.Q4n.KRs ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t ? "PhantomProject_Warning09" : "PhantomProject_Warning10"), this._Gu(!1, i)) : (this.Vxe.SetConfigState(!t), (e = this.GetTexture(12)).SetChangeColor(!t, e.changeColor)), UiLayer_1.UiLayer.SetShowMaskLayer("ManageConfigSwitchClick", !1)
         }, this.AGu = () => {
             return new PhantomManageConfigTypeItem_1.PhantomManageConfigTypeItem
         }, this.PGu = () => {
@@ -118,38 +115,37 @@ class PhantomManageConfigView extends UiViewBase_1.UiViewBase {
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIHorizontalLayout],
-            [2, UE.UILoopScrollViewComponent],
+            [0, UE.UIHorizontalLayout],
+            [1, UE.UILoopScrollViewComponent],
+            [2, UE.UIItem],
             [3, UE.UIItem],
-            [4, UE.UIItem],
-            [5, UE.UIText],
-            [6, UE.UIButtonComponent],
-            [7, UE.UIItem],
-            [8, UE.UIScrollViewWithScrollbarComponent],
-            [9, UE.UIItem],
-            [10, UE.UIButtonComponent],
+            [4, UE.UIText],
+            [5, UE.UIButtonComponent],
+            [6, UE.UIItem],
+            [7, UE.UIScrollViewWithScrollbarComponent],
+            [8, UE.UIItem],
+            [9, UE.UIButtonComponent],
+            [10, UE.UIItem],
             [11, UE.UIItem],
-            [12, UE.UIItem],
-            [13, UE.UITexture],
-            [14, UE.UIButtonComponent],
-            [15, UE.UIButtonComponent]
+            [12, UE.UITexture],
+            [13, UE.UIButtonComponent],
+            [14, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [6, this.fGu],
-            [10, this.CGu],
-            [14, this.wWu],
-            [15, this.djc]
+            [5, this.fGu],
+            [9, this.CGu],
+            [13, this.wWu],
+            [14, this.djc]
         ]
     }
     async OnBeforeStartAsync() {
-        var t = [];
-        this.hGu = new ButtonItem_1.ButtonItem, t.push(this.hGu.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.hGu.SetFunction(this.SGu), this.hGu.SetLocalTextNew("PhantomProject_EditButton"), this.lGu = new ButtonItem_1.ButtonItem, t.push(this.lGu.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.lGu.SetFunction(this.TGu), this.lGu.SetLocalTextNew("PhantomProject_SiftButton"), this.Vxe = new ToggleSwitch, t.push(this.Vxe.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.Vxe.OnClickedSwitch = this.UNu, this.Vxe.OnCheckCanChange = this.X4u, await Promise.all(t)
+        var t = [],
+            i = (this.hGu = new ButtonItem_1.ButtonItem, t.push(this.hGu.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.hGu.SetFunction(this.SGu), this.hGu.SetLocalTextNew("PhantomProject_EditButton"), this.lGu = new ButtonItem_1.ButtonItem, t.push(this.lGu.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.lGu.SetFunction(this.TGu), this.lGu.SetLocalTextNew("PhantomProject_SiftButton"), this.Vxe = new ToggleSwitch, t.push(this.Vxe.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.Vxe.OnClickedSwitch = this.UNu, this.Vxe.OnCheckCanChange = this.X4u, ModelManager_1.ModelManager.InventoryModel.GetPhantomManageConfigClear());
+        i && t.push(ControllerHolder_1.ControllerHolder.InventoryController.PhantomManageConfigRequestAsync()), await Promise.all(t)
     }
     OnStart() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetHelpCallBack(this.RWu), this.lqe.SetCloseCallBack(this.LGu), this.yil = new PhantomManageConfigViewModel_1.PhantomManageConfigViewModel, this.yil.Bind(this.fTu), this.nGu = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.AGu), PhantomManageConfigTypeItem_1.PhantomManageConfigTypeItem.ViewModel = this.yil, this.sGu = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.PGu), PhantomManageConfigItem_1.PhantomManageConfigItem.CallbackBtnSelect = this.mGu, PhantomManageConfigItem_1.PhantomManageConfigItem.ViewModel = this.yil, this.aGu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.xGu, void 0, !0), PhantomManageSettingTitleItem_1.PhantomManageSettingTitleItem.ViewModel = this.yil, this.Drd = this.sGu.GetUiAnimController(), this.xrd = this.GetScrollViewWithScrollbar(8).GetContent().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.yil.SetSelectType(Protocol_1.Aki.Protocol.Oxu.Proto_AutoLock)
-    }
-    async OnPlayingStartSequenceAsync() {
-        this.Drd?.Play(), this.xrd?.Play()
+        this.yil = new PhantomManageConfigViewModel_1.PhantomManageConfigViewModel, this.yil.Bind(this.fTu), this.nGu = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.AGu), PhantomManageConfigTypeItem_1.PhantomManageConfigTypeItem.ViewModel = this.yil, this.sGu = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.PGu), PhantomManageConfigItem_1.PhantomManageConfigItem.CallbackBtnSelect = this.mGu, PhantomManageConfigItem_1.PhantomManageConfigItem.ViewModel = this.yil, this.aGu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.xGu, void 0, !0), PhantomManageSettingTitleItem_1.PhantomManageSettingTitleItem.ViewModel = this.yil, this.Drd = this.sGu.GetUiAnimController(), this.xrd = this.GetScrollViewWithScrollbar(7).GetContent().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.yil.SetSelectType(Protocol_1.Aki.Protocol.Oxu.Proto_AutoLock), this.UiViewSequence?.AddSequenceFinishEvent("Start", this.OnPlayingStartSequenceAsync), this.UiViewSequence?.AddSequenceFinishEvent("UnSelect", () => {
+            this.yil.GetEditState() || this.GetItem(3).SetUIActive(!1)
+        })
     }
     OnBeforeDestroy() {
         this.yil.UnBind(this.fTu)
@@ -177,8 +173,8 @@ class PhantomManageConfigView extends UiViewBase_1.UiViewBase {
             i = this.yil.GetSelectConfig(),
             t = (this.Vxe.SetConfigType(t), this.yil.GetEditState()),
             t = t ? this.yil.GetEditSwitch() : i.GetIsOn(),
-            e = (this.Vxe.SetConfigState(t), this.GetTexture(13));
-        e.SetChangeColor(t, e.changeColor), this.GetText(5).SetText(i.GetName())
+            e = (this.Vxe.SetConfigState(t), this.GetTexture(12));
+        e.SetChangeColor(t, e.changeColor), this.GetText(4).SetText(i.GetName())
     }
     Bgt() {
         var t = ModelManager_1.ModelManager.InventoryModel.GetSettingTitleItemDataList();
@@ -189,16 +185,13 @@ class PhantomManageConfigView extends UiViewBase_1.UiViewBase {
         this.hGu.SetLocalTextNew(t ? "PhantomProject_SaveButton02" : "PhantomProject_EditButton")
     }
     uGu() {
-        const t = this.yil.GetEditState();
-        t && this.GetItem(4).SetUIActive(!0), this.SetButtonUiActive(14, t);
-        var i = t ? "Select" : "UnSelect";
-        this.PlaySequence(i, () => {
-            t || this.GetItem(4).SetUIActive(!1)
-        })
+        var t = this.yil.GetEditState(),
+            t = (t && this.GetItem(3).SetUIActive(!0), this.SetButtonUiActive(13, t), t ? "Select" : "UnSelect");
+        this.UiViewSequence?.PlaySequence(t)
     }
     cjc() {
         var t = this.yil.GetEditState();
-        this.SetButtonUiActive(15, !t)
+        this.SetButtonUiActive(14, !t)
     }
     dGu() {
         var t = this.yil.GetSelectConfig();
@@ -225,7 +218,7 @@ class PhantomManageConfigView extends UiViewBase_1.UiViewBase {
     }
     DNu() {
         this.Vxe.SetConfigState(!1);
-        var t = this.GetTexture(13);
+        var t = this.GetTexture(12);
         t.SetChangeColor(!1, t.changeColor), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(InventoryDefine_1.EMPTY_CHECK_TEXT_ID)
     }
     MGu() {

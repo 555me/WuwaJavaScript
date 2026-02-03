@@ -71,8 +71,8 @@ class BlackScreenFadeController extends UiControllerBase_1.UiControllerBase {
         return this.r0t?.GetRootItem().GetHierarchyIndex() ?? 0
     }
 }
-exports.BlackScreenFadeController = BlackScreenFadeController, (_a = BlackScreenFadeController).r0t = void 0, BlackScreenFadeController.NeedInputDis = !1, BlackScreenFadeController.wtd = 23, BlackScreenFadeController.l0t = new Set(["GuideTutorialView", "GuideTutorialPopView"]), BlackScreenFadeController.pu1 = !0, BlackScreenFadeController.n0t = () => {
-    _a.r0t || (_a.r0t = new BlackScreenFadeView_1.BlackScreenFadeView, _a.r0t.CreateByResourceIdAsync("UiView_BlackFadeScreen_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Loading), !0))
+exports.BlackScreenFadeController = BlackScreenFadeController, (_a = BlackScreenFadeController).r0t = void 0, BlackScreenFadeController.NeedInputDis = !1, BlackScreenFadeController.wtd = 24, BlackScreenFadeController.l0t = new Set(["GuideTutorialView", "GuideTutorialPopView"]), BlackScreenFadeController.pu1 = !0, BlackScreenFadeController.n0t = () => {
+    _a.r0t || (_a.r0t = new BlackScreenFadeView_1.BlackScreenFadeView, _a.r0t.CreateByResourceIdAsync("UiView_BlackFadeScreen_Prefab", UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.Loading, UiLayerType_1.LOADING_VIEW_NODE_TYPE), !0))
 }, BlackScreenFadeController.t$s = (e, r, t) => {
     e && 1 === r && 2 === t && (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 45, "OnAllDead关闭黑幕")
 }, BlackScreenFadeController.CheckCanOpen = e => {

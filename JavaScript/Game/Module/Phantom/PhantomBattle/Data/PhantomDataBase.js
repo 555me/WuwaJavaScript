@@ -36,17 +36,23 @@ class VisionSubPropData {
         this.wVi = 0, this.Pe = void 0, this.SlotState = 0, this.PhantomSubProp = void 0, this.wVi = t, this.Pe = e
     }
     GetSubPropName() {
-        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(this.PhantomSubProp.Yws).PropId;
+        return this.GetSubPropNameByPropId(this.PhantomSubProp.Yws)
+    }
+    GetSubPropNameByPropId(t) {
+        t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(t).PropId;
         return ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t).Name
     }
     GetSlotIndex() {
         return this.wVi
     }
     GetAttributeValueString() {
-        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(this.PhantomSubProp.Yws),
-            e = t.AddType === CommonComponentDefine_1.RATIO,
-            r = AttributeModel_1.TipsDataTool.GetPropRatioValue(this.PhantomSubProp.e5n, e);
-        return ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(t.PropId, r, e)
+        return this.GetAttributeValueStringByPropId(this.PhantomSubProp.Yws, this.PhantomSubProp.e5n)
+    }
+    GetAttributeValueStringByPropId(t, e) {
+        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(t),
+            r = t.AddType === CommonComponentDefine_1.RATIO,
+            e = AttributeModel_1.TipsDataTool.GetPropRatioValue(e, r);
+        return ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(t.PropId, e, r)
     }
     GetUnlockLevel() {
         var t = this.Pe.GetQuality(),
@@ -57,7 +63,7 @@ class VisionSubPropData {
 exports.VisionSubPropData = VisionSubPropData;
 class PhantomDataBase {
     constructor() {
-        this.PhantomMainProp = [], this.PhantomSubProp = [], this.PhantomLevel = 0, this.PhantomExp = 0, this.ItemId = 0, this.FuncValue = 0, this.SuspendSlot = void 0, this.BVi = 0, this.FetterGroupId = 0, this.bVi = 0, this.X8_ = void 0
+        this.PhantomMainProp = [], this.PhantomSubProp = [], this.UnAckSubProp = [], this.LockSubPropIndices = [], this.PhantomLevel = 0, this.PhantomExp = 0, this.ItemId = 0, this.FuncValue = 0, this.SuspendSlot = void 0, this.BVi = 0, this.FetterGroupId = 0, this.bVi = 0, this.X8_ = void 0
     }
     SetPhantomLevel(t) {
         this.PhantomLevel = t
@@ -71,11 +77,11 @@ class PhantomDataBase {
     GetPhantomLevel() {
         return this.PhantomLevel
     }
-    GetVisionIfCanRecovery() {
-        return 0 === this.GetPhantomLevel() && 0 === this.GetExp() && !this.GetIsLock()
+    GetVisionIfCanRecovery(t) {
+        return !(t && this.GetQuality() < CalabashDefine_1.VISION_GOLD_QUALITY || 0 !== this.GetPhantomLevel() || 0 !== this.GetExp() || this.GetIsLock())
     }
-    GetVisionIfCanRefine() {
-        return 0 === this.GetPhantomLevel() && 0 === this.GetExp() && this.GetQuality() >= CalabashDefine_1.VISION_REFINE_FILTER_QUALITY
+    GetVisionIfCanRefine(t) {
+        return !(this.GetQuality() < CalabashDefine_1.VISION_REFINE_FILTER_QUALITY) && (0 === t ? 0 === this.GetPhantomLevel() && 0 === this.GetExp() : 1 === t && this.GetMaxSubPropCount() === this.PhantomSubProp.length)
     }
     IsMax() {
         return this.PhantomLevel >= ControllerHolder_1.ControllerHolder.PhantomBattleController.GetMaxLevel(this.BVi)
@@ -106,13 +112,13 @@ class PhantomDataBase {
         return this.PhantomExp
     }
     UpdateData(t) {
-        this.BVi = t.b9n ?? 0, this.FuncValue = t.Vws ?? 0, this.PhantomLevel = t.$ws ?? 0, this.PhantomExp = t.Hws ?? 0, this.PhantomMainProp = t.jws ?? [], this.PhantomSubProp = t.Wws ?? [], this.FetterGroupId = t.Kws ?? 0, this.bVi = t.Z7n ?? 0
+        this.BVi = t.b9n ?? 0, this.FuncValue = t.Vws ?? 0, this.PhantomLevel = t.$ws ?? 0, this.PhantomExp = t.Hws ?? 0, this.PhantomMainProp = t.jws ?? [], this.PhantomSubProp = t.Wws ?? [], this.FetterGroupId = t.Kws ?? 0, this.bVi = t.Z7n ?? 0, this.UnAckSubProp = t.DFg ?? [], this.LockSubPropIndices = t.bSg ?? []
     }
     SetMainProp(t) {
         this.PhantomMainProp = t
     }
     SetSubProp(t) {
-        this.PhantomMainProp = t
+        this.PhantomSubProp = t
     }
     GetIncrId() {
         return this.BVi
@@ -521,6 +527,12 @@ class PhantomDataBase {
     }
     GetPhantomSubProp() {
         return this.PhantomSubProp
+    }
+    GetUnAckSubProp() {
+        return this.UnAckSubProp
+    }
+    GetLockSubPropIndices() {
+        return this.LockSubPropIndices
     }
     SetConfigId(t) {
         this.ItemId = t

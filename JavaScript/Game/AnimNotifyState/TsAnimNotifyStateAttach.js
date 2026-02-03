@@ -48,17 +48,17 @@ class TsAnimNotifyStateAttach extends UE.KuroAnimNotifyState {
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var e = t.CharacterActorComponent;
         if (!e?.Valid || !e?.IsAutonomousProxy) return !1;
-        var s = e.Entity.GetComponent(41);
+        var s = e.Entity.GetComponent(43);
         if (!s?.Valid || !s.SkillTarget?.Entity) return !1;
         var s = s.SkillTarget.Entity,
             r = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(s);
         if (!r?.Valid) return !1;
         var h = s.GetComponent(3);
         if (!h?.Valid) return !1;
-        if (!s.GetComponent(189)?.Valid) return !1;
-        var o = t.GetEntityNoBlueprint()?.GetComponent(189);
+        if (!s.GetComponent(191)?.Valid) return !1;
+        var o = t.GetEntityNoBlueprint()?.GetComponent(191);
         if (!o?.Valid) return !1;
-        s = s.GetComponent(72);
+        s = s.GetComponent(74);
         if (!s?.Valid) return !1;
         this.AttachSocketName = this.GetAttachSocketName();
         var c, s = s.GetPartByCombineBoneName(this.AttachSocketName.toString());
@@ -66,11 +66,11 @@ class TsAnimNotifyStateAttach extends UE.KuroAnimNotifyState {
     }
     K2_NotifyTick(t, i, a) {
         var e, s, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(e = t.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !e.Entity.GetComponent(186)?.Valid || !(s = e.Entity.GetComponent(41))?.Valid || !s.SkillTarget?.Entity || !(s = s.SkillTarget.Entity).GetComponent(189)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttach.CacheMap.get(t)) || (t.UpdateAttachLocation(e, this.GetAttachTargetLocation(s)), e.AddActorWorldOffset(t.StepFrameLocationOffset(e, a).ToUeVector(), "TsAnimNotifyStateAttach", !1), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(e = t.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !e.Entity.GetComponent(188)?.Valid || !(s = e.Entity.GetComponent(43))?.Valid || !s.SkillTarget?.Entity || !(s = s.SkillTarget.Entity).GetComponent(191)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttach.CacheMap.get(t)) || (t.UpdateAttachLocation(e, this.GetAttachTargetLocation(s)), e.AddActorWorldOffset(t.StepFrameLocationOffset(e, a).ToUeVector(), "TsAnimNotifyStateAttach", !1), 0))
     }
     K2_NotifyEnd(t, i) {
         var a, e, s, r, h, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !(e = a.Entity.GetComponent(41))?.Valid || !e.SkillTarget?.Entity || !(e = e.SkillTarget.Entity).GetComponent(189)?.Valid || !(s = e.GetComponent(3))?.Valid || !(r = t.GetEntityNoBlueprint()?.GetComponent(189))?.Valid || !(h = TsAnimNotifyStateAttach.CacheMap.get(t)) || (i = a.Entity.GetComponent(220).CreateAnimNotifyContent(i.GetName(), this.exportIndex), h.UpdateAttachLocation(a, this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(h.StepFrameLocationOffset(a, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttach", !1), r.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e), i, !0), TsAnimNotifyStateAttach.CacheMap?.delete(t), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !(e = a.Entity.GetComponent(43))?.Valid || !e.SkillTarget?.Entity || !(e = e.SkillTarget.Entity).GetComponent(191)?.Valid || !(s = e.GetComponent(3))?.Valid || !(r = t.GetEntityNoBlueprint()?.GetComponent(191))?.Valid || !(h = TsAnimNotifyStateAttach.CacheMap.get(t)) || (i = a.Entity.GetComponent(222).CreateAnimNotifyContent(i.GetName(), this.exportIndex), h.UpdateAttachLocation(a, this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(h.StepFrameLocationOffset(a, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttach", !1), r.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e), i, !0), TsAnimNotifyStateAttach.CacheMap?.delete(t), 0))
     }
     GetAttachSocketName() {
         return !this.AttachSocketName || StringUtils_1.StringUtils.IsNothing(this.AttachSocketName.toString()) ? ATTACH_SOCKET_NAME : this.AttachSocketName

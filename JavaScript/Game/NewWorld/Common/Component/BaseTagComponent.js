@@ -85,6 +85,12 @@ let BaseTagComponent = BaseTagComponent_1 = class BaseTagComponent extends Entit
             if (this.HasTag(e)) return !0;
         return !1
     }
+    HasAnyTagContainer(t) {
+        var e = t.GameplayTags;
+        for (let t = e.Num() - 1; 0 <= t; --t)
+            if (this.HasTag(e.Get(t).TagId)) return !0;
+        return !1
+    }
     HasAllTag(t) {
         for (const e of t)
             if (!this.HasTag(e)) return !1;
@@ -132,7 +138,7 @@ let BaseTagComponent = BaseTagComponent_1 = class BaseTagComponent extends Entit
     }
     OnAnyTagChanged(t, e, a, n) {
         var o;
-        BaseTagComponent_1.Pc_.Start(), void 0 !== t && a !== e && (BaseTagComponent_1.wc_.Start(), 0 < a != (o = 0 < e) && this.Emit(t, this.TagSwitchedCallbacks.get(t), t, o), this.Emit(t, this.TagChangedCallbacks.get(t), e, t, n, a), BaseTagComponent_1.wc_.Stop(), BaseTagComponent_1.Dc_.Start(), (o = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) && EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.OnGlobalGameplayTagChanged, this.Entity.Id, t, a, e), BaseTagComponent_1.Dc_.Stop(), this.Entity.GetComponent(220)?.OnTagChanged(t)), BaseTagComponent_1.Pc_.Stop()
+        BaseTagComponent_1.Pc_.Start(), void 0 !== t && a !== e && (BaseTagComponent_1.wc_.Start(), 0 < a != (o = 0 < e) && this.Emit(t, this.TagSwitchedCallbacks.get(t), t, o), this.Emit(t, this.TagChangedCallbacks.get(t), e, t, n, a), BaseTagComponent_1.wc_.Stop(), BaseTagComponent_1.Dc_.Start(), (o = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) && EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.OnGlobalGameplayTagChanged, this.Entity.Id, t, a, e), BaseTagComponent_1.Dc_.Stop(), this.Entity.GetComponent(222)?.OnTagChanged(t)), BaseTagComponent_1.Pc_.Stop()
     }
     GetChildrenTags(t) {
         var e = [];
@@ -140,5 +146,5 @@ let BaseTagComponent = BaseTagComponent_1 = class BaseTagComponent extends Entit
         return e
     }
 };
-BaseTagComponent.Rc_ = new Map, BaseTagComponent.Pc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged"), BaseTagComponent.wc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged.Callbacks"), BaseTagComponent.Dc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged.OnGlobalGameplayTagChanged"), BaseTagComponent = BaseTagComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(215)], BaseTagComponent), exports.BaseTagComponent = BaseTagComponent;
+BaseTagComponent.Rc_ = new Map, BaseTagComponent.Pc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged"), BaseTagComponent.wc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged.Callbacks"), BaseTagComponent.Dc_ = Stats_1.Stat.Create("BaseTagComponent.OnAnyTagChanged.OnGlobalGameplayTagChanged"), BaseTagComponent = BaseTagComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(217)], BaseTagComponent), exports.BaseTagComponent = BaseTagComponent;
 //# sourceMappingURL=BaseTagComponent.js.map

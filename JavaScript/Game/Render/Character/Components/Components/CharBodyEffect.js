@@ -59,7 +59,7 @@ class CharBodyEffect extends CharRenderBase_1.CharRenderBase {
     }
     LateUpdate() {}
     Destroy() {
-        this.Entity && (EventSystem_1.EventSystem.RemoveWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden, this.OnSetActorVisible), 0 !== this.GetRenderingComponent()?.RenderType && 1 !== this.GetRenderingComponent()?.RenderType || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s)))
+        this.vJ && EventSystem_1.EventSystem.RemoveWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden, this.OnSetActorVisible), !this.Entity || 0 !== this.GetRenderingComponent()?.RenderType && 1 !== this.GetRenderingComponent()?.RenderType || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s))
     }
     SetOpacity(t, e = !1) {
         if (!this.NeedUpdate) {

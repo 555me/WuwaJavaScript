@@ -15,7 +15,7 @@ class PhantomArenaBattleDetailsAreaItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.Layout = void 0, this.RoleItem = void 0, this.SkillItem = void 0, this.FieldItem = void 0, this.Proxy = void 0, this.IsOwn = !1, this.EntityIdList = [], this.IsBattleEnd = !1, this.DetailsTipsItem = void 0, this.n8i = () => {
             var t = new PhantomArenaBattleDetailsIconItem_1.PhantomArenaBattleDetailsMonsterItem;
             return t.IsOwn = this.IsOwn, t.OnClickCb = this.u2u, t.RegisterProxy(this.Proxy), t
-        }, this.IFm = (t, e) => {
+        }, this.jNm = (t, e) => {
             this.DetailsTipsItem.SetUiActive(!0), this.DetailsTipsItem.RefreshByCardData(t.CardData)
         }, this.u2u = t => {
             t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetCardDataByEntityId(t);
@@ -44,7 +44,7 @@ class PhantomArenaBattleDetailsAreaItem extends UiPanelBase_1.UiPanelBase {
     async t1o() {
         this.SkillItem = new PhantomArenaBattleDetailsIconItem_1.PhantomArenaBattleDetailsSkillItem, await this.SkillItem.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.SetSettlePoint(0)
     }
-    async TFm() {
+    async HNm() {
         this.DetailsTipsItem = new PhantomArenaBattleDetailsTips_1.PhantomArenaBattleDetailsTips, await this.DetailsTipsItem.CreateThenShowByResourceIdAsync("PnlCardTips", this.GetItem(4)), this.DetailsTipsItem.SetTipsActive(0), this.DetailsTipsItem.SetUiActive(!1);
         var t = this.IsOwn ? 1 : 2,
             e = this.IsOwn ? 3 : 0,
@@ -55,12 +55,12 @@ class PhantomArenaBattleDetailsAreaItem extends UiPanelBase_1.UiPanelBase {
             };
         this.DetailsTipsItem.SetTipsPositionByAttachItem(e), this.DetailsTipsItem.SetBtnMaskCallback(this.c2u)
     }
-    async bFm() {
+    async $Nm() {
         var t;
-        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetItem(5).SetUIActive(!1) : (t = (this.IsOwn ? ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData : ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData).FieldData, this.GetItem(5).SetUIActive(!0), this.FieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem, this.FieldItem.SetInteractClickCallback(this.IFm), await this.FieldItem.CreateByActorAsync(this.GetItem(6).GetOwner()), await this.FieldItem.Refresh(t), this.FieldItem.SetFieldItemActive(!0))
+        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetItem(5).SetUIActive(!1) : (t = (this.IsOwn ? ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData : ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData).FieldData, this.GetItem(5).SetUIActive(!0), this.FieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem, this.FieldItem.SetInteractClickCallback(this.jNm), await this.FieldItem.CreateByActorAsync(this.GetItem(6).GetOwner()), await this.FieldItem.Refresh(t), this.FieldItem.SetFieldItemActive(!0))
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.t1o(), this.tU1(), this.iU1(), this.TFm(), this.bFm()])
+        await Promise.all([this.t1o(), this.tU1(), this.iU1(), this.HNm(), this.$Nm()])
     }
     RegisterProxy(t) {
         this.Proxy = t

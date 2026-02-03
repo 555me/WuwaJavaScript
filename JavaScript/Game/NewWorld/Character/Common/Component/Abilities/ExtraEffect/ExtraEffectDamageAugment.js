@@ -20,7 +20,7 @@ class DamageAugment extends ExtraEffectBase_1.BuffEffect {
     }
     OnExecute() {
         var t = this.gXo,
-            e = this.InstigatorEntity?.Entity?.CheckGetComponent(182),
+            e = this.InstigatorEntity?.Entity?.CheckGetComponent(184),
             r = this.fXo,
             s = this.pXo,
             r = r * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;

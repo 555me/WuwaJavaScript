@@ -16,7 +16,14 @@ class BulletConditionResult {
         this.HasConstResult = !1, this.ConstResult = !1, this.KeepEnable = !1, this.KeepDisable = !1
     }
 }
-exports.BulletConditionResult = BulletConditionResult, exports.bulletHitPriorityList = [void 0, 3e3, 6e3, 2e3, 1e3, 4e3, 5e3];
+exports.BulletConditionResult = BulletConditionResult;
+const PRIORITY_OBSTACLE = 1e3,
+    PRIORITY_SCENEITEM = 2e3,
+    PRIORITY_CHARACTER = 3e3,
+    PRIORITY_NPC = 4e3,
+    PRIORITY_ANIMAL = 5e3,
+    PRIORITY_BULLET = 6e3;
+exports.bulletHitPriorityList = [void 0, PRIORITY_CHARACTER, PRIORITY_BULLET, PRIORITY_SCENEITEM, PRIORITY_OBSTACLE, PRIORITY_NPC, PRIORITY_ANIMAL];
 class BulletCollisionInfo {
     constructor() {
         this.ActorCollisionEnable = !1, this.CollisionComponent = void 0, this.RegionDetectComponent = void 0, this.RegionComponent = void 0, this.HasObstaclesCollision = !1, this.NeedHitObstacles = !1, this.MapBulletConditionResult = new Map, this.MapHitActorData = new Map, this.ArrayHitActorData = new Array, this.LastMapHitActorData = new Map, this.LastArrayHitActorData = new Array, this.ArrayHitActor = new Array, this.IsInProcessHit = !1, this.HasSearchedHitActorsCurFrame = !1, this.ObjectsHitCurrent = new Map, this.SceneItemPartHitEntityId = void 0, this.SceneItemPartsHitCurrent = new Set, this.StopHit = !1, this.HaveCharacterInBullet = !1, this.CharacterEntityMap = new Map, this.BulletEntityMap = new Map, this.HitTimeScaleEntityMap = new Map, this.HitObstaclesCurFrame = !1, this.IsPassDelay = !1, this.AllowedEnergy = !1, this.ActiveDelayMs = -0, this.ActiveLengthMs = 0, this.IntervalMs = -0, this.IsProcessOpen = !1, this.LastStageInterval = 0, this.StageInterval = 0, this.IsStartup = !1, this.CenterLocalLocation = Vector_1.Vector.Create(), this.FinalScale = Vector_1.Vector.Create(), this.LastFramePosition = Vector_1.Vector.Create(), this.UpdateTraceBox = void 0, this.UpdateTraceSphere = void 0, this.UpdateTraceLine = void 0, this.ObstaclesTraceElement = void 0, this.IgnoreChannels = new Set, this.IgnoreQueries = new Set, this.DamageId = 0, this.BeHitEffect = FNameUtil_1.FNameUtil.NONE, this.WeaknessBeHitEffect = FNameUtil_1.FNameUtil.NONE

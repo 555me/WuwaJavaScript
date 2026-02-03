@@ -13,6 +13,7 @@ const CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
     LevelGeneralCommons_1 = require("../../../LevelGamePlay/LevelGeneralCommons"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder"),
     ItemDefines_1 = require("../../Item/Data/ItemDefines"),
     PayShopItemBase_1 = require("../PayShopTab/TabItem/PayShopItemBase");
 class PayShopGoods {
@@ -416,6 +417,9 @@ class PayShopGoods {
     }
     GetCloudGameIcon() {
         return this.Pe.CloudGameIcon
+    }
+    GetIfShowTotalTopUpScore() {
+        return 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetGoodsScore(this.GetGoodsId()) ?? 0)
     }
 }
 exports.PayShopGoods = PayShopGoods;

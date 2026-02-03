@@ -22,10 +22,10 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState {
             t = t.GetEntityNoBlueprint();
             if (!t?.Valid) return !1;
             if (this.在横板模式中禁用) {
-                if (t.GetComponent(116)?.Active) return !1
+                if (t.GetComponent(118)?.Active) return !1
             } else if (this.只在横板模式中生效)
-                if (!t.GetComponent(116)?.Active) return !1;
-            t = t.GetComponent(41);
+                if (!t.GetComponent(118)?.Active) return !1;
+            t = t.GetComponent(43);
             if (t?.Valid) return t.SetSkillRotateToTarget(this.是否自动朝向目标, !1, 0), !0
         }
         return !1
@@ -36,12 +36,12 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState {
             var r = t.CharacterActorComponent?.Entity;
             if (!r?.Valid) return !1;
             if (this.在横板模式中禁用) {
-                if (r.GetComponent(116)?.Active) return !1
+                if (r.GetComponent(118)?.Active) return !1
             } else if (this.只在横板模式中生效)
-                if (!r.GetComponent(116)?.Active) return !1;
-            var s = r?.GetComponent(41);
+                if (!r.GetComponent(118)?.Active) return !1;
+            var s = r?.GetComponent(43);
             if (!s?.Valid) return !1;
-            if ((r?.GetComponent(184))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ride) return !1;
+            if ((r?.GetComponent(186))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ride) return !1;
             if (this.是否自动朝向目标) s.SetSkillRotateToTarget(s.GetSkillTargetForAns()?.Valid ?? !1, !1, 0), s.SetSkillRotateSpeed(this.旋转速度);
             else {
                 r = t.CharacterActorComponent, s = r.InputDirectProxy;
@@ -53,7 +53,7 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState {
     K2_NotifyEnd(t, i) {
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default) {
-            t = t.CharacterActorComponent?.Entity?.GetComponent(41);
+            t = t.CharacterActorComponent?.Entity?.GetComponent(43);
             if (t?.Valid) return t.SetSkillCanRotate(!1), !0
         }
         return !1

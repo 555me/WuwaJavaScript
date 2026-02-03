@@ -44,11 +44,11 @@ class WorldMapSecondaryUi extends UiPanelBase_1.UiPanelBase {
         var e;
         this.UiBgItem && (await this.UiBgItem.CreateByResourceIdAsync("UiView_PopupR", this.ParentUiItem, this.UsePool), e = this.GetOriginalActor().GetComponentByClass(UE.UIItem.StaticClass()), this.UiBgItem.AttachItem(e, this.GetRootItem()), this.UiBgItem.SetPopupViewBase(), this.UiBgItem.OverrideBackBtnCallBack(this.Close), this.AddChild(this.UiBgItem))
     }
-    Gh_() {
-        this.SetActive(!1), this.m2e()
+    Gh_(e = !1) {
+        this.SetActive(!1), this.m2e(e)
     }
-    m2e() {
-        this.OnCloseWorldMapSecondaryUi(), this.jHa = 2, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSecondaryUiClosed), this.h3o && this.h3o()
+    m2e(e = !1) {
+        this.OnCloseWorldMapSecondaryUi(), this.jHa = 2, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSecondaryUiClosed, e), this.h3o && this.h3o()
     }
     OnBeforeHide() {
         this.SPe.IsPlayingSequence("Close") && (this.SPe.StopCurrentSequence(), this.m2e())
@@ -57,7 +57,10 @@ class WorldMapSecondaryUi extends UiPanelBase_1.UiPanelBase {
         this.jHa = 0
     }
     async ShowPanel(e, ...t) {
-        this.IsUiOpen && (this.Map = e, this.SetupWorldMapSecondaryUiLayout(), await this.OnBeforeShowWorldMapSecondaryUiAsync(...t), this.RootItem.SetAlpha(1), this.SetActive(!0), this.OnShowWorldMapSecondaryUi(...t), this.OnAfterShowWorldMapSecondaryUi(), this.SPe.PlayLevelSequenceByName("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSecondaryUiOpened))
+        this.IsUiOpen && (this.Map = e, this.SetupWorldMapSecondaryUiLayout(), await this.OnBeforeShowWorldMapSecondaryUiAsync(...t), this.IsUiOpen ? (this.RootItem.SetAlpha(1), this.SetActive(!0), this.OnShowWorldMapSecondaryUi(...t), this.SPe.PlayLevelSequenceByName("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSecondaryUiOpened)) : this.Gh_(!0))
+    }
+    OnAfterShow() {
+        this.OnAfterShowWorldMapSecondaryUi()
     }
     UpdateMap(e) {
         this.Map = e

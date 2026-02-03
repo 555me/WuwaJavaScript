@@ -13,7 +13,7 @@ class UiCameraTargetTypePlayer extends UiCameraTargetTypeBase_1.UiCameraTargetTy
         return ControllerHolder_1.ControllerHolder.CharacterController.GetActor(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)
     }
     GetTargetBodyKey() {
-        if (this.AQm()) return "Motor";
+        if (this.JXm()) return "Motor";
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem;
         if (e) {
             e = e.GetConfigId, e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
@@ -24,7 +24,7 @@ class UiCameraTargetTypePlayer extends UiCameraTargetTypeBase_1.UiCameraTargetTy
         var e = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity);
         if (e) return e.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())
     }
-    AQm() {
+    JXm() {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         return !(!e || !(e = e.Entity.CheckGetComponent(242)) || !e.VehicleEntity?.Valid || "Motorcycle" !== e.VehicleType)
     }

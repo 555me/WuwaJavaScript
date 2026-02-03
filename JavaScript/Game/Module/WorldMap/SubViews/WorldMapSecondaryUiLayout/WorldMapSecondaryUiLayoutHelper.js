@@ -83,14 +83,12 @@ class WorldMapSecondaryUiLayoutHelper {
         t.DownStateIcon.SetUIActive(a), a && t.SetSpriteByPathAction(e, t.DownStateIcon, !1)
     }
     static UpdateAutoPilotState(t) {
-        var e, a = t.LayoutContext.MarkItem;
-        a && this.u7m(t) && ((e = ModelManager_1.ModelManager.AutoPilotModel?.IsPlayerInAutoPilotArea) || (t.LayoutContext.MapTipsActivateTipPanel?.SetUiActive(!0), t.LayoutContext.MapTipsActivateTipPanel?.SetActivatedTip("AutoPilot_AreaNotSupported", !1)), t.UpdateAutoPilotTrackToggle(!e ? 2 : a.IsAutoPilotTracked ? 1 : 0), t.SetDownStateBtnRootActive(!a.IsAutoPilotTracked), t.RefreshAutoPilotTrackBtnGroup(a.IsAutoPilotTracked))
+        var e, a, r = t.LayoutContext.MarkItem;
+        r && (a = ControllerHolder_1.ControllerHolder.AutoPilotController.GetAutoPilotAreaId(r.WorldPosition, r.MapId), this.d9m(t, a)) && ((a = 0 !== (e = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotAreaId) && e === a) || (t.LayoutContext.MapTipsActivateTipPanel?.SetUiActive(!0), t.LayoutContext.MapTipsActivateTipPanel?.SetActivatedTip(0 === e ? "AutoPilot_AreaNotSupported" : "AutoPilot_AreaIsolatedTips", !1)), t.UpdateAutoPilotNavBtn(r.IsAutoPilotTracked, a), t.SetDownStateBtnRootActive(!r.IsAutoPilotTracked), t.RefreshAutoPilotTrackBtnGroup(r.IsAutoPilotTracked))
     }
-    static u7m(t) {
-        let e = !0;
-        t.LayoutContext.GetIsConfirmBtnActive() && (e = !1);
-        var a = t.LayoutContext.MarkItem;
-        return ControllerHolder_1.ControllerHolder.AutoPilotController.CheckIsInAutoPilotArea(a.WorldPosition, a.MapId) || (e = !1), t.SetAutoPilotTrackToggleActive(e), e
+    static d9m(t, e) {
+        let a = !0;
+        return !t.LayoutContext.GetIsConfirmBtnActive() && t.LayoutContext.TrackButtonItem.IsUiActiveInHierarchy() || (a = !1), 0 === e && (a = !1), t.SetAutoPilotNavBtnActive(a), a
     }
 }
 exports.WorldMapSecondaryUiLayoutHelper = WorldMapSecondaryUiLayoutHelper;

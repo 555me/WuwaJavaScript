@@ -1,9 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.extraUiPanelInfoMap = exports.SCALE_STEP = exports.onlinePlayerIconPathList2 = exports.onlinePlayerIconPathList = exports.MarkPriority2HierarchyIndexHelper = exports.HUANG_LONG_COUNTRY_ID = exports.secondaryUiPanelComponentsRegisterInfoB = exports.secondaryUiPanelComponentsRegisterInfoA = exports.ESecondaryPanel = exports.DEBUG_SPHERE_DEFAULT_DURATION = exports.DEBUG_SPHERE_DEFAULT_SEGMENTS = exports.DEBUG_SPHERE_DEFAULT_RADIUS = exports.MARK_CLICK_RANGE = exports.MARK_ITEM_VIEW_PATH = exports.MORALE_FLAG_BOX_ICON_PATH = exports.TEMPORARY_TELEPORT_NORMAL_ICON_PATH = exports.MULTI_MAP_ICON_PATH = exports.SUB_ICON_PATH = exports.BLOCK_MARK_ICON_PATH = exports.MULTI_MAP_SELECT_ICON_PATH = void 0;
-const UE = require("ue"),
-    PhantomArenaMapEntrancePanel_1 = require("../PhantomArena/Prepare/Entrance/PhantomArenaMapEntrancePanel");
+}), exports.SCALE_STEP = exports.onlinePlayerIconPathList2 = exports.onlinePlayerIconPathList = exports.MarkPriority2HierarchyIndexHelper = exports.HUANG_LONG_COUNTRY_ID = exports.secondaryUiPanelComponentsRegisterInfoB = exports.secondaryUiPanelComponentsRegisterInfoA = exports.ESecondaryPanel = exports.DEBUG_SPHERE_DEFAULT_DURATION = exports.DEBUG_SPHERE_DEFAULT_SEGMENTS = exports.DEBUG_SPHERE_DEFAULT_RADIUS = exports.MARK_CLICK_RANGE = exports.MARK_ITEM_VIEW_PATH = exports.MORALE_FLAG_BOX_ICON_PATH = exports.TEMPORARY_TELEPORT_NORMAL_ICON_PATH = exports.MULTI_MAP_ICON_PATH = exports.SUB_ICON_PATH = exports.BLOCK_MARK_ICON_PATH = exports.MULTI_MAP_SELECT_ICON_PATH = void 0;
+const UE = require("ue");
 var ESecondaryPanel;
 exports.MULTI_MAP_SELECT_ICON_PATH = "SP_MarkMultiMapSelect", exports.BLOCK_MARK_ICON_PATH = "SP_MarkBlock", exports.SUB_ICON_PATH = "SP_MarkRecommend", exports.MULTI_MAP_ICON_PATH = "SP_MarkMultiMap", exports.TEMPORARY_TELEPORT_NORMAL_ICON_PATH = "SP_MarkTime", exports.MORALE_FLAG_BOX_ICON_PATH = "SP_MarkGift", exports.MARK_ITEM_VIEW_PATH = "UiItem_WorldMapMark_Prefab", exports.MARK_CLICK_RANGE = 50, exports.DEBUG_SPHERE_DEFAULT_RADIUS = 30, exports.DEBUG_SPHERE_DEFAULT_SEGMENTS = 30, exports.DEBUG_SPHERE_DEFAULT_DURATION = 3,
     function(e) {
@@ -93,30 +92,30 @@ class MarkPriority2HierarchyIndexHelper {
     }
     AddMarkItem(e, r) {
         var a = this.C3o(e, r),
-            n = this.d3o.length;
-        let t = 0;
-        if (0 === n) this.d3o.push(new PriorityHierarchyIndexNode(a));
+            t = this.d3o.length;
+        let o = 0;
+        if (0 === t) this.d3o.push(new PriorityHierarchyIndexNode(a));
         else {
             let r = -1;
-            for (let e = 0; e < n; ++e) {
-                var o = this.d3o[e],
-                    E = o.Priority;
+            for (let e = 0; e < t; ++e) {
+                var n = this.d3o[e],
+                    E = n.Priority;
                 if (!(E < a)) {
                     if (E === a) {
-                        t += o.MaxHierarchyIndex, ++o.MaxHierarchyIndex;
+                        o += n.MaxHierarchyIndex, ++n.MaxHierarchyIndex;
                         break
                     }
                     r = e;
                     break
                 }
-                if (t += o.MaxHierarchyIndex, e === n - 1) {
-                    r = n;
+                if (o += n.MaxHierarchyIndex, e === t - 1) {
+                    r = t;
                     break
                 }
             }
             0 <= r && this.d3o.splice(r, 0, new PriorityHierarchyIndexNode(a))
         }
-        return t
+        return o
     }
     RemoveMarkItem(e, r) {
         const a = this.C3o(e, r);
@@ -126,7 +125,5 @@ class MarkPriority2HierarchyIndexHelper {
         this.d3o.length = 0
     }
 }
-exports.MarkPriority2HierarchyIndexHelper = MarkPriority2HierarchyIndexHelper, exports.onlinePlayerIconPathList = ["SP_MapFollowing1", "SP_MapFollowing2", "SP_MapFollowing3"], exports.onlinePlayerIconPathList2 = ["SP_IconMap_Mark_1P_UI", "SP_IconMap_Mark_2P_UI", "SP_IconMap_Mark_3P_UI"], exports.SCALE_STEP = .1, exports.extraUiPanelInfoMap = {
-    PhantomArenaMapEntrance: [PhantomArenaMapEntrancePanel_1.PhantomArenaMapEntrancePanel, "UiView_SoundRemnantArenaMap"]
-};
+exports.MarkPriority2HierarchyIndexHelper = MarkPriority2HierarchyIndexHelper, exports.onlinePlayerIconPathList = ["SP_MapFollowing1", "SP_MapFollowing2", "SP_MapFollowing3"], exports.onlinePlayerIconPathList2 = ["SP_IconMap_Mark_1P_UI", "SP_IconMap_Mark_2P_UI", "SP_IconMap_Mark_3P_UI"], exports.SCALE_STEP = .1;
 //# sourceMappingURL=WorldMapDefine.js.map

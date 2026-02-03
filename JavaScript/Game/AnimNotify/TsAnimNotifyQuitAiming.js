@@ -14,7 +14,7 @@ class TsAnimNotifyQuitAiming extends UE.KuroAnimNotify {
         if (e instanceof TsBaseCharacter_1.default) {
             var r = e.CharacterActorComponent.Entity;
             if (!e.CharacterActorComponent.IsWorldOwner()) return !1;
-            if ("None" === this.Tag.TagName || r.GetComponent(215).HasTag(this.Tag.TagId)) return r.GetComponent(184).ExitAimStatus(), !0
+            if ("None" === this.Tag.TagName || r.GetComponent(217).HasTag(this.Tag.TagId)) return r.GetComponent(186).ExitAimStatus(), !0
         }
         return !1
     }

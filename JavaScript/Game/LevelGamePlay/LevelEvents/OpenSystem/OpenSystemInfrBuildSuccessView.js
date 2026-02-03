@@ -14,11 +14,11 @@ class OpenSystemInfrBuildSuccessView extends OpenSystemBase_1.OpenSystemBase {
             NeedFocusBuildQuest: !1,
             NeedPlayBuildSuccessSeq: !0,
             SettleInfo: {
-                DeliveryType: Protocol_1.Aki.Protocol.VNm.Proto_Observatory,
+                DeliveryType: Protocol_1.Aki.Protocol.a4m.Proto_Observatory,
                 RoadId: e.Stage
             }
         }, await InfrastructureController_1.InfrastructureController.OpenInfrastructureMainView(t)) : (t = {
-            DeliveryType: Protocol_1.Aki.Protocol.VNm.Proto_Road,
+            DeliveryType: Protocol_1.Aki.Protocol.a4m.Proto_Road,
             RoadId: e.Id,
             NeedPlayFinishSeq: !0
         }, await UiManager_1.UiManager.OpenViewAsync("InfrRoadNetworkMainView", t)))

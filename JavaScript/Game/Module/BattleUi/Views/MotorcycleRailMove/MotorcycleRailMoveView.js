@@ -24,9 +24,9 @@ class MotorcycleRailMoveView extends UiTickViewBase_1.UiTickViewBase {
                         this.det[e].OnInputAction();
                         break
                     }
-        }, this.CRm = (e, t) => {
+        }, this.wRm = (e, t) => {
             this.det[0].SetCustomSkillItemEnable(t), this.det[0].SetCustomDynamicEffectId(t ? EFFECT_ID : 0)
-        }, this.pRm = (e, t) => {
+        }, this.LRm = (e, t) => {
             this.det[1].SetCustomSkillItemEnable(t), this.det[1].SetCustomDynamicEffectId(t ? EFFECT_ID : 0)
         }
     }
@@ -75,7 +75,7 @@ class MotorcycleRailMoveView extends UiTickViewBase_1.UiTickViewBase {
     }
     c$e() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(210)) && (this.mdt(e, switchLeftTag, this.CRm, !0), this.mdt(e, switchRightTag, this.pRm, !0))
+        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(212)) && (this.mdt(e, switchLeftTag, this.wRm, !0), this.mdt(e, switchRightTag, this.LRm, !0))
     }
     m$e() {
         for (const e of this.ldt) e.EndTask();

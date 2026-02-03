@@ -40,8 +40,10 @@ class RoleSkillTreeView extends UiTabViewBase_1.UiTabViewBase {
             this.kWd?.GetCurrentSelectedSkillItem() && (this.tCm(), UiManager_1.UiManager.OpenView("RoleSkillTreeInfoView", this.Z0m, (e, t) => {
                 this.eCm = t
             }), this.Ado(!1), this.kWd.PlayItemSequence("MoveRight"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleInternalViewEnter))
-        }, this.FFf = () => {
+        }, this.m9f = () => {
             this.kWd?.OnRoleSkillBranchChanged()
+        }, this._8g = e => {
+            this.kWd?.SetSkillBranchVisible(1, !e)
         }
     }
     OnRegisterComponent() {
@@ -53,10 +55,10 @@ class RoleSkillTreeView extends UiTabViewBase_1.UiTabViewBase {
         this.d1o = this.ExtraParams, void 0 !== this.d1o && (this.kWd = new RoleSkillTreeItem_1.RoleSkillTreeItem, this.kWd.SetEnableSwitchBranch(2 !== this.d1o.GetRoleSystemMode()), await this.kWd.CreateThenShowByResourceIdAsync("UiItem_RoleSkillTree", this.GetItem(0), !1))
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole, this.Kco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this.Ido), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleInternalViewQuit, this.Qco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectRoleTabOutside, this.Pdo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeActive, this.Ldo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeLevelUp, this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.FFf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole, this.Kco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this.Ido), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleInternalViewQuit, this.Qco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectRoleTabOutside, this.Pdo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeActive, this.Ldo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeLevelUp, this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.m9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible, this._8g)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.Kco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this.Ido), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleInternalViewQuit, this.Qco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectRoleTabOutside, this.Pdo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeActive, this.Ldo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeLevelUp, this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.FFf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.Kco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this.Ido), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleInternalViewQuit, this.Qco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectRoleTabOutside, this.Pdo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeActive, this.Ldo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeLevelUp, this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.m9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible, this._8g)
     }
     OnBeforeShow() {
         RoleController_1.RoleController.PlayRoleMontage(5);
@@ -71,7 +73,7 @@ class RoleSkillTreeView extends UiTabViewBase_1.UiTabViewBase {
         LogReportController_1.LogReportController.LogReport(e)
     }
     OnShowUiTabViewFromToggle() {
-        this.kWd?.PlayItemSequence("Sle")
+        this.d1o.GetPreSelectTabName() === this.GetViewName() ? this.kWd?.PlayItemSequence("ChangeRole") : this.kWd?.PlayItemSequence("Sle")
     }
     OnShowUiTabViewFromView() {
         this.kWd?.PlayItemSequence("Start")

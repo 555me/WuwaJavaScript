@@ -94,7 +94,7 @@ class RoleLevelUpSuccessAttributeView extends UiViewBase_1.UiViewBase {
         void 0 !== t && this.XHi.Update(t)
     }
     Huo() {
-        void 0 === this.Pe.AttributeInfo || 0 === this.Pe.AttributeInfo.length ? this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!1) : this.h_d.RefreshByData(this.Pe.AttributeInfo)
+        void 0 === this.Pe.AttributeInfo || 0 === this.Pe.AttributeInfo.length ? this.GetUIDynScrollViewComponent(6).RootUIComp.SetUIActive(!1) : this.h_d.RefreshByData(this.Pe.AttributeInfo)
     }
     juo() {
         this.GetItem(4).SetUIActive(this.Pe.IsShowArrow ?? !1)

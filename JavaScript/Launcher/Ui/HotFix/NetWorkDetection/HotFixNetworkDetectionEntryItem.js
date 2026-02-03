@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.HotFixNetworkDetectionEntryItem = void 0;
 const UE = require("ue"),
+    HotPatchLogReport_1 = require("../../../HotPatchLogReport"),
     LauncherNetworkDetectionController_1 = require("../../../NetworkDetection/LauncherNetworkDetectionController"),
     LauncherNetworkDetectionModel_1 = require("../../../NetworkDetection/LauncherNetworkDetectionModel"),
     LaunchComponentsAction_1 = require("../../LaunchComponentsAction"),
-    HotFixManager_1 = require("../HotFixManager"),
-    HotPatchLogReport_1 = require("../../../HotPatchLogReport");
+    HotFixManager_1 = require("../HotFixManager");
 class HotFixNetworkDetectionEntryItem extends LaunchComponentsAction_1.LaunchComponentsAction {
     constructor() {
         super(...arguments), this.ItemClickCallBack = void 0, this.Pe = void 0
@@ -28,7 +28,7 @@ class HotFixNetworkDetectionEntryItem extends LaunchComponentsAction_1.LaunchCom
         this.Pe = t
     }
     OnBeforeDestroy() {
-        4 === this.Pe.EntryData.Type && UE.KuroNetworkDetection.DetectionFinish(this.Pe.Result?.Success ?? !1)
+        4 === this.Pe.EntryData.Type && (LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.GetGateWayUdpCheckState() ? UE.KuroNetworkDetection.AbortGatewayUdpReachable() : UE.KuroNetworkDetection.DetectionFinish(this.Pe.Result?.Success ?? !1))
     }
     async Proceed() {
         var t, e, o, i;

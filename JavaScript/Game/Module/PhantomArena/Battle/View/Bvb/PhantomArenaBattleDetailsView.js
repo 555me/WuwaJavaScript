@@ -37,7 +37,7 @@ class PhantomArenaBattleDetailsView extends UiTickViewBase_1.UiTickViewBase {
         }, this.$Ht = () => {
             ModelManager_1.ModelManager.PhantomArenaBattleModel.SetSpeedUp(), this.Emu()
         }, this.Pcu = t => {
-            this.IsWin = t.nD1, this.NpcDamaged = t.hD1, this.NpcOriginalDamage = t.wWm, this.MeDamaged = t.sD1, this.MeOriginalDamage = t.RWm, this.IsFinishSettle = t.Oxm, this.kTm()
+            this.IsWin = t.nD1, this.NpcDamaged = t.hD1, this.NpcOriginalDamage = t.MKm, this.MeDamaged = t.sD1, this.MeOriginalDamage = t.SKm, this.IsFinishSettle = t.uBm, this.KTm()
         }, this.Ucu = t => {
             "DamageAccumulate" === t ? this.AccumulateTween || (this.AccumulateTween = !0, (this.IsWin || 0 < this.NpcBeforeDamaged) && this.OwnArea?.StartAccumulate(this.CurveMeX, this.CurveZ, this.CurveCommon), !this.IsWin && 0 < this.MeBeforeDamaged && this.OpponentArea?.StartAccumulate(this.CurveOppositeX, this.CurveZ, this.CurveCommon)) : "Damage" === t ? this.AnimDamageTween || (this.AnimDamageTween = !0, 0 < this.MeDamaged && this.OwnArea?.SetDamageTween(this.CurveDamageX, this.MeDamaged)) : "DamageNPC" !== t || this.AnimDamageTween || (this.AnimDamageTween = !0, 0 < this.NpcDamaged && this.OpponentArea?.SetDamageTween(this.CurveDamageX, this.NpcDamaged))
         }, this.oSu = t => {
@@ -57,12 +57,12 @@ class PhantomArenaBattleDetailsView extends UiTickViewBase_1.UiTickViewBase {
                 i = Vector_1.Vector.Create(i.X, i.Y, t).ToUeVector();
             this.GetUiNiagara(7).D_K2_SetWorldLocation(i, !1, void 0, !1)
         }, this.hSu = () => {
-            this.GetUiNiagara(5).SetUIActive(!1), this.SequencePlayer?.PlayLevelSequenceByName("Damage"), this.nBf()
+            this.GetUiNiagara(5).SetUIActive(!1), this.SequencePlayer?.PlayLevelSequenceByName("Damage"), this.XFf()
         }, this._Su = () => {
-            this.GetUiNiagara(7).SetUIActive(!1), this.SequencePlayer?.PlayLevelSequenceByName("DamageNPC"), this.sBf()
+            this.GetUiNiagara(7).SetUIActive(!1), this.SequencePlayer?.PlayLevelSequenceByName("DamageNPC"), this.YFf()
         }, this.Bcu = () => {
             var t, i;
-            this.IsWin && this.IsFinishSettle ? (t = ModelManager_1.ModelManager.PhantomArenaBattleModel.InstId, (i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetSeqConfig(t)) ? (this.FlowListName = i.FlowListName, FlowController_1.FlowController.StartFlow(i.FlowListName, i.FlowId, i.StateId)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.TryPhantomBattleDealCardNotify(), Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 77, "声骸竞技场3D BvB缺少胜利Seq配置", ["instId", t]))) : (this.MeBeforeDamaged && this.kcu(), this.NpcBeforeDamaged && this.mYm())
+            this.IsWin && this.IsFinishSettle ? (t = ModelManager_1.ModelManager.PhantomArenaBattleModel.InstId, (i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetSeqConfig(t)) ? (this.FlowListName = i.FlowListName, FlowController_1.FlowController.StartFlow(i.FlowListName, i.FlowId, i.StateId)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.TryPhantomBattleDealCardNotify(), Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 77, "声骸竞技场3D BvB缺少胜利Seq配置", ["instId", t]))) : (this.MeBeforeDamaged && this.kcu(), this.NpcBeforeDamaged && this.kJm())
         }, this.Ocu = t => {
             "Damage" !== t && "DamageNPC" !== t || this.DamageAnimEnd || (this.DamageAnimEnd = !0, ModelManager_1.ModelManager.PhantomArenaBattleModel.TryPhantomBattleDealCardNotify())
         }, this.djo = () => {
@@ -102,49 +102,49 @@ class PhantomArenaBattleDetailsView extends UiTickViewBase_1.UiTickViewBase {
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetPlayerEntityIdListBySort(),
             t = (this.OwnArea.EntityIdList = t, await this.OwnArea.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.OwnArea.RoleItem.SetBarActive(!0), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.RoleId),
             t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(t);
-        this.OwnArea.RoleItem.RefreshHeadIcon(t.RoleHeadTexture), this.VU1(), this.nBf()
+        this.OwnArea.RoleItem.RefreshHeadIcon(t.RoleHeadTexture), this.VU1(), this.XFf()
     }
     async Wi1() {
         this.OpponentArea = new PhantomArenaBattleDetailsAreaItem_1.PhantomArenaBattleDetailsAreaItem, this.OpponentArea.IsOwn = !1, this.OpponentArea.RegisterProxy(this.Proxy);
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetNpcEntityIdListBySort(),
             t = (this.OpponentArea.EntityIdList = t, await this.OpponentArea.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.OpponentArea.RoleItem.SetBarActive(!1), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.RoleId);
-        t && (t = ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId, t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallengeConfig(t), this.OpponentArea.RoleItem.RefreshHeadIcon(t.NpcHead)), this.jU1(), this.sBf()
+        t && (t = ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId, t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallengeConfig(t), this.OpponentArea.RoleItem.RefreshHeadIcon(t.NpcHead)), this.jU1(), this.YFf()
     }
     async qcu() {
-        var t = [this.VTf(), this.HTf(), this.jTf(), this.$Tf(), this.WTf(), this.QTf(), this.KTf()];
+        var t = [this.aAf(), this.hAf(), this.lAf(), this._Af(), this.uAf(), this.cAf(), this.dAf()];
         await Promise.all(t)
     }
-    async VTf() {
+    async aAf() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleAccumulateY"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         this.CurveZ = await t.Promise
     }
-    async HTf() {
+    async hAf() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleAccumulateMeX"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         this.CurveMeX = await t.Promise
     }
-    async jTf() {
+    async lAf() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleAccumulateNpcX"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         this.CurveOppositeX = await t.Promise
     }
-    async $Tf() {
+    async _Af() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleAccumulateCommon"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         this.CurveCommon = await t.Promise
     }
-    async WTf() {
+    async uAf() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleDamage"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         this.CurveDamageX = await t.Promise
     }
-    async QTf() {
+    async cAf() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleDamageY"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         this.CurveDamageYMe = await t.Promise
     }
-    async KTf() {
+    async dAf() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleDamageYNPC"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         this.CurveDamageYNpc = await t.Promise
@@ -153,11 +153,11 @@ class PhantomArenaBattleDetailsView extends UiTickViewBase_1.UiTickViewBase {
         var t = UiManager_1.UiManager.GetViewByName("BattleView").OpenParam;
         this.HeadStatePanel = t.HeadStatePanel
     }
-    async y3m() {
+    async G4m() {
         this.DamageStatistics = new PhantomArenaBattleDamageStatisticsPanel_1.PhantomArenaBattleDamageStatisticsPanel, await this.DamageStatistics.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())
     }
     async OnBeforeStartAsync() {
-        this.Proxy.RegisterView(this), await Promise.all([this.$i1(), this.Wi1(), this.EEu(), this.qcu(), this.y3m()]), this.oU1()
+        this.Proxy.RegisterView(this), await Promise.all([this.$i1(), this.Wi1(), this.EEu(), this.qcu(), this.G4m()]), this.oU1()
     }
     OnStart() {
         this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SequencePlayer.BindSequenceCloseEvent(this.Ocu), this.TweenerNpcX = new LguiFloatTween_1.LguiFloatTween, this.TweenerNpcX.BindUpdateTween(this.oSu), this.TweenerNpcX.BindCompleteTween(this.hSu), this.TweenerNpcZ = new LguiFloatTween_1.LguiFloatTween, this.TweenerNpcZ.BindUpdateTween(this.nSu), this.TweenerMeX = new LguiFloatTween_1.LguiFloatTween, this.TweenerMeX.BindUpdateTween(this.sSu), this.TweenerMeX.BindCompleteTween(this._Su), this.TweenerMeZ = new LguiFloatTween_1.LguiFloatTween, this.TweenerMeZ.BindUpdateTween(this.aSu), this.GetUiNiagara(5).SetUIActive(!1), this.GetUiNiagara(7).SetUIActive(!1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(1), this.W31(), this.Gk1(), this.Fk1(), this.Emu();
@@ -198,7 +198,7 @@ class PhantomArenaBattleDetailsView extends UiTickViewBase_1.UiTickViewBase {
             i = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleMaxLife);
         this.OwnArea.RoleItem.RefreshLifeNum(t, i)
     }
-    nBf() {
+    XFf() {
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleBattleAttr(Protocol_1.Aki.Protocol.GC1.Proto_Defence);
         this.OwnArea.RoleItem.RefreshShieldNum(t)
     }
@@ -207,7 +207,7 @@ class PhantomArenaBattleDetailsView extends UiTickViewBase_1.UiTickViewBase {
             i = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleMaxLife);
         this.OpponentArea.RoleItem.RefreshLifeNum(t, i)
     }
-    sBf() {
+    YFf() {
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleBattleAttr(Protocol_1.Aki.Protocol.GC1.Proto_Defence);
         this.OpponentArea.RoleItem.RefreshShieldNum(t)
     }
@@ -234,21 +234,21 @@ class PhantomArenaBattleDetailsView extends UiTickViewBase_1.UiTickViewBase {
             t = Array.from(t);
         return 0 === t.length || t[t.length - 1] !== this.Info.Name
     }
-    kTm() {
+    KTm() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 77, "声骸竞技场BvB结算表现开始", ["isWin", this.IsWin], ["MeDamaged", this.MeDamaged], ["NpcDamaged", this.NpcDamaged]), this.NpcBeforeDamaged = this.OwnArea.GetBeforeDamage(), this.MeBeforeDamaged = this.OpponentArea.GetBeforeDamage(), this.NpcBeforeDamaged || this.MeBeforeDamaged ? (this.OwnArea?.SetHitNum(this.MeDamaged), this.OpponentArea?.SetHitNum(this.NpcDamaged), (this.IsWin || this.NpcBeforeDamaged) && this.OwnArea?.StartShowWinAnim(), this.IsWin && !this.MeBeforeDamaged || this.OpponentArea?.StartShowWinAnim()) : ModelManager_1.ModelManager.PhantomArenaBattleModel.TryPhantomBattleDealCardNotify()
     }
-    fYm(t) {
+    qJm(t) {
         let i = "";
         return i = t < DAMAGE_FIRST ? "NS_Fx_LGUI_Trail_0" : "NS_Fx_LGUI_Trail_1", ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i)
     }
     async kcu() {
-        var t = this.fYm(this.NpcOriginalDamage),
+        var t = this.qJm(this.NpcOriginalDamage),
             t = (await this.SetNiagaraSystemByPathAsync(t, this.GetUiNiagara(5)), this.GetUiNiagara(5).SetUIActive(!0), this.OwnArea.GetHeadLocation()),
             i = this.OpponentArea.GetHeadLocation();
         this.GetUiNiagara(5).D_K2_SetWorldLocation(i, !1, void 0, !1), this.TweenerNpcX.PlayTween(i.X, t.X, PhantomArenaDefine_1.DAMAGE_TWEEN_TIME, this.CurveDamageX), this.TweenerNpcZ.PlayTween(i.Z, t.Z, PhantomArenaDefine_1.DAMAGE_TWEEN_TIME, this.CurveDamageYNpc), AudioSystem_1.AudioSystem.PostEvent(PhantomArenaDefine_1.DAMAGE_AUDIO)
     }
-    async mYm() {
-        var t = this.fYm(this.MeOriginalDamage),
+    async kJm() {
+        var t = this.qJm(this.MeOriginalDamage),
             t = (await this.SetNiagaraSystemByPathAsync(t, this.GetUiNiagara(7)), this.GetUiNiagara(7).SetUIActive(!0), this.OpponentArea.GetHeadLocation()),
             i = this.OwnArea.GetHeadLocation();
         this.GetUiNiagara(7).D_K2_SetWorldLocation(i, !1, void 0, !1), this.TweenerMeX.PlayTween(i.X, t.X, PhantomArenaDefine_1.DAMAGE_TWEEN_TIME, this.CurveDamageX), this.TweenerMeZ.PlayTween(i.Z, t.Z, PhantomArenaDefine_1.DAMAGE_TWEEN_TIME, this.CurveDamageYMe), AudioSystem_1.AudioSystem.PostEvent(PhantomArenaDefine_1.DAMAGE_AUDIO)

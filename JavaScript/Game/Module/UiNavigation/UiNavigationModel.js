@@ -6,7 +6,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     InputSettingsManager_1 = require("../../InputSettings/InputSettingsManager"),
     CursorData_1 = require("./Data/CursorData"),
-    UiNavigationGlobalData_1 = require("./New/UiNavigationGlobalData");
+    UiNavigationGlobalData_1 = require("./New/UiNavigationGlobalData"),
+    UiNavigationViewManager_1 = require("./New/UiNavigationViewManager");
 class UiNavigationModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.yBo = new CursorData_1.Cursor, this.IsOpenLog = !1, this.Nqo = new Map, this.Oqo = new Map, this.kqo = new Set, this.Fqo = void 0
@@ -15,8 +16,16 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
         for (const t of this.Nqo.values())
             for (const e of t) e.RefreshMode();
         for (const i of this.Oqo.values())
-            for (const r of i) r.RefreshMode();
-        for (const o of this.kqo) o.ChangeAlpha()
+            for (const o of i) o.RefreshMode();
+        for (const r of this.kqo) r.ChangeAlpha()
+    }
+    CustomShieldHotKeyComponent(t, e) {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "业务触发自定义屏蔽热键组件", ["excludeHotKeyIndexSet", t], ["bActive", e]);
+        for (const i of this.Nqo.values())
+            for (const o of i) t.has(o.GetHotKeyMapIndex()) || o.OnlySetVisibleMode(128, e);
+        for (const r of this.Oqo.values())
+            for (const n of r) t.has(n.GetHotKeyMapIndex()) || n.OnlySetVisibleMode(128, e);
+        UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKey()
     }
     OnClear() {
         return this.ClearCursor(), UiNavigationGlobalData_1.UiNavigationGlobalData.ClearBlockListener(), !0
@@ -68,12 +77,12 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
             e = e[1];
             if (e === t[1])
                 if (e) {
-                    var r = new Set;
-                    for (const o of t[0]) i.has(o) && r.add(o);
-                    if (r.size === i.size) return Array.from(r)
+                    var o = new Set;
+                    for (const r of t[0]) i.has(r) && o.add(r);
+                    if (o.size === i.size) return Array.from(o)
                 } else
-                    for (const s of t[0])
-                        if (i.has(s)) return [s]
+                    for (const n of t[0])
+                        if (i.has(n)) return [n]
         }
     }
     rNa(t, e) {
@@ -101,23 +110,23 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
     CheckActionNameListInNavigation(t) {
         var e = this.lWd(t);
         if (e)
-            for (var [i, r] of this.Nqo)
+            for (var [i, o] of this.Nqo)
                 if (t !== i) {
-                    var o = this.Vqo(i, e);
-                    if (o)
-                        for (const s of r)
-                            if (s.IsHotKeyActive() && s.IsOccupancyFightInput()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "非导航输入被导航输入占用", ["非导航输入", t], ["导航输入", i], ["交集的KeyName", o]), !0
+                    var r = this.Vqo(i, e);
+                    if (r)
+                        for (const n of o)
+                            if (n.IsHotKeyActive() && n.IsOccupancyFightInput()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "非导航输入被导航输入占用", ["非导航输入", t], ["导航输入", i], ["交集的KeyName", r]), !0
                 } return !1
     }
     CheckAxisNameListInNavigation(t) {
         var e = this.oNa(t);
         if (e) {
-            var i, r, o = new Set(e);
-            for ([i, r] of this.Oqo)
+            var i, o, r = new Set(e);
+            for ([i, o] of this.Oqo)
                 if (t !== i)
-                    if (this.rNa(i, o))
-                        for (const s of r)
-                            if (s.IsHotKeyActive() && "ShowOnly" !== s.GetHotKeyFunctionType()) return !0
+                    if (this.rNa(i, r))
+                        for (const n of o)
+                            if (n.IsHotKeyActive() && "ShowOnly" !== n.GetHotKeyFunctionType()) return !0
         }
         return !1
     }

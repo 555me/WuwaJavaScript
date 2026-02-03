@@ -4,9 +4,12 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MotorSkinTabView = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
     UiManager_1 = require("../../../Ui/UiManager"),
+    TotalTopUpPayAdditiveTagItem_1 = require("../../Activity/ActivityContent/TotalTopUp/View/TotalTopUpPayAdditiveTagItem"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     MotorSkinBuyDetailViewData_1 = require("../../Skin/Data/MotorSkinBuyDetailViewData"),
     ShopMotorSkinData_1 = require("../../Skin/Data/ShopMotorSkinData"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
@@ -23,7 +26,7 @@ class MotorSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this._3i = this.ExtraParams, this.bD = this.Params, this.eGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.oWi)
+        this._3i = this.ExtraParams, this.bD = this.Params, this.eGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.oWi, void 0, !1, !1)
     }
     OnBeforeShow() {
         this.v4e()
@@ -48,15 +51,17 @@ class SkinItemContentData {
 }
 class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.H3e = void 0, this.tFf = void 0, this.NOe = 0, this.d2t = () => new RewardItemGrid, this.zSl = () => {
-            if (this.tFf) {
+        super(...arguments), this.H3e = void 0, this.U7f = void 0, this.DNg = void 0, this.NOe = 0, this.d2t = () => new RewardItemGrid, this.zSl = () => {
+            if (this.U7f) {
                 var t = new Array;
-                for (const r of this.tFf.AllData) {
-                    var i = ShopMotorSkinData_1.ShopMotorSkinData.Create(r);
+                for (const a of this.U7f.AllData) {
+                    var i = ShopMotorSkinData_1.ShopMotorSkinData.Create(a);
                     t.push(i)
                 }
-                var e = MotorSkinBuyDetailViewData_1.MotorSkinBuyDetailViewData.Create(t);
-                e.SetIndex(this.NOe), e.SetPreviewTitle("MotorSkinShopTitle_Text"), UiManager_1.UiManager.OpenView("MotorSkinBuyDetailView", e)
+                var e = MotorSkinBuyDetailViewData_1.MotorSkinBuyDetailViewData.Create(t),
+                    r = (e.SetIndex(this.NOe), e.SetPreviewTitle("MotorSkinShopTitle_Text"), t[this.NOe].GetPayShopGoods()),
+                    s = new LogReportDefine_1.OnClickPayShopItemLogEvent;
+                s.i_id = r.GetGoodsId(), s.i_shop_id = r.PayShopId, s.i_tab_id = r.GetGoodsData().TabId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(s), UiManager_1.UiManager.OpenView("MotorSkinBuyDetailView", e)
             }
         }
     }
@@ -78,27 +83,28 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
             [13, UE.UIText],
             [14, UE.UIText],
             [15, UE.UIItem],
-            [16, UE.UIItem]
+            [16, UE.UIItem],
+            [17, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.zSl]
         ]
     }
     async OnBeforeStartAsync() {
-        this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.d2t)
+        this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.d2t), this.DNg = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.DNg.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(17))
     }
     Refresh(t, i, e) {
         var r = t.ShopMotorSkinData;
-        if (this.tFf = t, this.NOe = e, r) {
-            t = r?.GetMotorSkinData()?.GetMotorSkinShow();
-            if (t) {
-                this.P5e(t), this.Kbe(t), this.BGt(t), this.iFi(r), this.u3e(r), this.iFf(r), this.rFf(r), this.HEl(r);
+        if (this.U7f = t, this.NOe = e, r) {
+            e = r?.GetMotorSkinData()?.GetMotorSkinShow();
+            if (e) {
+                this.P5e(e), this.Kbe(e), this.BGt(e), this.iFi(r), this.u3e(r), this.x7f(r), this.B7f(r), this.HEl(r);
                 const s = [];
-                t.ItemCount.forEach((t, i) => {
+                e.ItemCount.forEach((t, i) => {
                     s.push({
                         IconPath: i,
                         Count: t
                     })
-                }), this.H3e?.RefreshByData(s)
+                }), this.H3e?.RefreshByData(s), this.DNg?.RefreshByGoodsId(t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0)
             }
         }
     }
@@ -121,11 +127,11 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
         var i;
         t ? (i = (t = t.GetCurrentGoodsData().GetCountDownData())[1], 0 === t[2] ? this.GetItem(12).SetUIActive(!1) : (this.GetItem(12).SetUIActive(!0), t = this.GetText(13), "string" == typeof i ? t.SetText(i) : LguiUtil_1.LguiUtil.SetLocalText(t, i.TextId, i.TimeValue))) : this.GetItem(13).SetUIActive(!1)
     }
-    iFf(t) {
+    x7f(t) {
         var i = this.GetText(14);
         t.GetIfCanBuy() ? (t = t.GetCurrentGoodsData().GetShopTipsText(), i?.SetText(t), i?.SetUIActive(!0)) : i?.SetUIActive(!1)
     }
-    rFf(t) {
+    B7f(t) {
         t = !t.GetIfCanBuy();
         this.GetItem(15)?.SetUIActive(t)
     }

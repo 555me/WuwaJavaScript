@@ -16,17 +16,17 @@ const UE = require("ue"),
     wheelTowerDiffList = [0, 1];
 class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.Ilf = void 0, this.T8e = void 0, this.Tlf = !1, this.Hwn = () => {
+        super(...arguments), this.Qyi = void 0, this.V_f = void 0, this.T8e = void 0, this.H_f = !1, this.Hwn = () => {
             var e = new RewardTabItem;
             return e.SetToggleClickCallback(this.pqe), e
         }, this.pqe = e => {
-            this.Ilf?.SelectGridProxy(e), this.Tlf = 1 === e, this.blf()
+            this.V_f?.SelectGridProxy(e), this.H_f = 1 === e, this.j_f()
         }, this.rOe = () => {
             var e = new RewardItem;
-            return e.SetOnClickReceiveCallback(this.Rlf), e
-        }, this.Rlf = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestTaskReceive(this.Tlf).then(() => {
-                this.Ilf?.GetGenericLayout()?.RefreshWithoutDataSync(), this.blf()
+            return e.SetOnClickReceiveCallback(this.$_f), e
+        }, this.$_f = () => {
+            ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestTaskReceive(this.H_f).then(() => {
+                this.V_f?.GetGenericLayout()?.RefreshWithoutDataSync(), this.j_f()
             })
         }
     }
@@ -40,18 +40,18 @@ class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Ilf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Hwn, void 0), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.rOe, void 0)
+        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.V_f = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Hwn, void 0), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.rOe, void 0)
     }
     OnStart() {
-        this.Ilf?.RefreshByData(wheelTowerDiffList, () => {
-            this.Ilf?.GetScrollItemByIndex(0)?.SetToggleStateForce(!0, !0)
+        this.V_f?.RefreshByData(wheelTowerDiffList, () => {
+            this.V_f?.GetScrollItemByIndex(0)?.SetToggleStateForce(!0, !0)
         }, !0), this.Qyi?.SetCloseCallBack(() => {
             this.CloseMe()
         })
     }
-    blf() {
+    j_f() {
         const t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData;
-        var e = t.GetLevelRecord(this.Tlf),
+        var e = t.GetLevelRecord(this.H_f),
             e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetRewardConfigListByLevelId(e.gG_);
         const s = e => {
             switch (t.GetTaskState(e)) {
@@ -74,8 +74,8 @@ class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase {
 exports.ActivityWheelTowerRewardView = ActivityWheelTowerRewardView;
 class RewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.wlf = -1, this.gtf = void 0, this.kqe = () => {
-            this.gtf?.(this.wlf)
+        super(...arguments), this.W_f = -1, this.Erf = void 0, this.kqe = () => {
+            this.Erf?.(this.W_f)
         }
     }
     OnRegisterComponent() {
@@ -90,10 +90,10 @@ class RewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {
         const e = this.GetExtendToggle(0);
-        e.CanExecuteChange.Bind(() => 1 !== e.ToggleState)
+        e.CanExecuteChange.Bind(() => 1 !== e.ToggleState), ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.RecordReadReward()
     }
     Refresh(e, t, i) {
-        var e = 1 === (this.wlf = e),
+        var e = 1 === (this.W_f = e),
             r = e ? "WheelBattleMode_Endless" : "WheelBattleMode_Normal",
             r = (this.GetText(2)?.ShowTextNew(r), ModelManager_1.ModelManager.WheelTowerModel.ActivityData),
             e = e ? 2 : 1,
@@ -103,7 +103,7 @@ class RewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetItem(1)?.SetUIActive(o)
     }
     SetToggleClickCallback(e) {
-        this.gtf = e
+        this.Erf = e
     }
     SetToggleStateForce(e, t) {
         this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0, t)
@@ -114,8 +114,8 @@ class RewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 class RewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.H3e = void 0, this.Llf = void 0, this.FVc = () => {
-            this.Llf?.()
+        super(...arguments), this.H3e = void 0, this.Q_f = void 0, this.FVc = () => {
+            this.Q_f?.()
         }
     }
     OnRegisterComponent() {
@@ -144,7 +144,7 @@ class RewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetText(1)?.SetText(s.Current + "/" + s.Target)
     }
     SetOnClickReceiveCallback(e) {
-        this.Llf = e
+        this.Q_f = e
     }
 }
 //# sourceMappingURL=WheelTowerRewardView.js.map

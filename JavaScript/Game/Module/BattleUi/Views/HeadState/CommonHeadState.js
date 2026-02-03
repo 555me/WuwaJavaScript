@@ -12,8 +12,8 @@ const UE = require("ue"),
     HeadStateViewBase_1 = require("./HeadStateViewBase");
 class CommonHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     constructor() {
-        super(...arguments), this.mkn = new BuffItemContainer_1.BuffItemContainer, this.pnt = 0, this.uUf = void 0, this.Qti = void 0, this.mLm = () => {
-            this.fLm(), this.gLm()
+        super(...arguments), this.mkn = new BuffItemContainer_1.BuffItemContainer, this.pnt = 0, this.FOf = void 0, this.Qti = void 0, this.OLm = () => {
+            this.GLm(), this.FLm()
         }, this.OnAddOrRemoveBuff = (t, e, i, s) => {
             this.HeadStateData.GetEntityId() === t && (i ? this.mkn.AddBuffByCue(e, s, !0) : this.mkn.RemoveBuffByCue(e, s, !0))
         }, this.OnShieldChanged = t => {
@@ -45,10 +45,10 @@ class CommonHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Qti = new HeadStateWeaknessItem_1.HeadStateWeaknessItem, this.uUf = this.GetItem(8), await this.Qti.InitializeAsync(this.uUf, .5)
+        this.Qti = new HeadStateWeaknessItem_1.HeadStateWeaknessItem, this.FOf = this.GetItem(8), await this.Qti.InitializeAsync(this.FOf, .5)
     }
     ActiveBattleHeadState(t) {
-        super.ActiveBattleHeadState(t), this.RefreshHpAndShield(), this.Olt(), this.klt(), this.Flt(), this.Vlt(), this.tst(), this.Hlt(), this.CLm(!0)
+        super.ActiveBattleHeadState(t), this.RefreshHpAndShield(), this.Olt(), this.klt(), this.Flt(), this.Vlt(), this.tst(), this.Hlt(), this.NLm(!0)
     }
     OnStart() {
         this.Qnt(), this.pnt = this.GetSprite(2).GetParentAsUIItem().GetWidth(), this.mkn.Init(this.GetItem(5), void 0, !0)
@@ -64,13 +64,13 @@ class CommonHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     ResetBattleHeadState() {
         this.mkn.ClearAll(), this.Qti?.Refresh(void 0), super.ResetBattleHeadState()
     }
-    CLm(t = !1) {
-        this.GetUiNiagara(11).SetUIActive(!1), this.Qti && (this.Qti.Refresh(this.HeadStateData?.GetEntity()), this.fLm(), this.gLm(t), this.Qti.SetStateChangeCallback(this.mLm))
+    NLm(t = !1) {
+        this.GetUiNiagara(11).SetUIActive(!1), this.Qti && (this.Qti.Refresh(this.HeadStateData?.GetEntity()), this.GLm(), this.FLm(t), this.Qti.SetStateChangeCallback(this.OLm))
     }
-    fLm() {
+    GLm() {
         this.Qti && this.Qti.IsFullState() && this.GetSprite(10).SetFillAmount(this.CurrentBarPercent)
     }
-    gLm(t = !1) {
+    FLm(t = !1) {
         this.Qti.IsInBreakAnim() ? (this.GetItem(9).SetUIActive(!0), t || this.bnt(13)) : this.Qti.IsFullState() ? (this.GetItem(9).SetUIActive(!0), t || this.bnt(12)) : this.GetItem(9).SetUIActive(!1)
     }
     GetResourceId() {
@@ -89,7 +89,7 @@ class CommonHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     }
     klt() {
         var t = this.IsDetailVisible();
-        this.GetItem(4).SetUIActive(t), this.ExtraItem?.SetUiActive(t), this.uUf.SetUIActive(t)
+        this.GetItem(4).SetUIActive(t), this.ExtraItem?.SetUiActive(t), this.FOf.SetUIActive(t)
     }
     Flt() {
         var t = this.IsLevelTextVisible();
@@ -104,7 +104,7 @@ class CommonHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     }
     RefreshHpAndShield(t = !1) {
         var [e, i] = this.GetHpAndShieldPercent();
-        this.Cst(e), this.gst(i), t ? this.PlayBarAnimation(e) : this.StopBarLerpAnimation(), this.fLm()
+        this.Cst(e), this.gst(i), t ? this.PlayBarAnimation(e) : this.StopBarLerpAnimation(), this.GLm()
     }
     OnBeginBarAnimation(t) {
         this.ast(t)

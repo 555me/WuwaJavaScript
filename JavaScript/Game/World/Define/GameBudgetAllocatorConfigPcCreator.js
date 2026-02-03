@@ -154,6 +154,19 @@ class GameBudgetAllocatorConfigPcCreator {
             Cutscene_NotRendered: void 0
         }
     }
+    CreateNormalEntityAlwaysTickWithoutNotRenderedConfig() {
+        return {
+            Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1),
+            Normal_Render: void 0,
+            Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 1e3, 500, 10),
+            Normal_Fighting: void 0,
+            Fighting_Rendered: void 0,
+            Fighting_NotRendered: void 0,
+            Fighting_Fighting: void 0,
+            Cutscene_Rendered: void 0,
+            Cutscene_NotRendered: void 0
+        }
+    }
     CreateAlwaysTickConfig() {
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1)
     }
@@ -226,8 +239,8 @@ class GameBudgetAllocatorConfigPcCreator {
     }
     CreateFarBlueprintActorConfig() {
         return {
-            Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 8e3, 1e3),
-            Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 8e3, 1e3),
+            Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 8e3, 1e3, .2, .005),
+            Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 8e3, 1e3, .2, .005),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 120, 2e3, 200),
             Normal_Fighting: void 0,
             Fighting_Rendered: void 0,
@@ -239,8 +252,8 @@ class GameBudgetAllocatorConfigPcCreator {
     }
     CreateSuperFarBlueprintActorConfig() {
         return {
-            Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 5e4, 3e4),
-            Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 5e4, 3e4),
+            Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 5e4, 3e4, .2, .008),
+            Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 5e4, 3e4, .2, .008),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 60, 5e3, 5e3),
             Normal_Fighting: void 0,
             Fighting_Rendered: void 0,

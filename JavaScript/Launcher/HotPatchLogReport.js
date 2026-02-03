@@ -30,13 +30,13 @@ class AppLinksLog {
 exports.AppLinksLog = AppLinksLog;
 class InitialResDownloadStateLog {
     constructor() {
-        this.event_id = "1700", this.i_download_type = 0, this.i_download_time = 0, this.i_download_status = 0, this.unique_id = "", this.s_trace_id = ""
+        this.event_id = "1700", this.i_download_type = 0, this.i_download_time = 0, this.i_download_status = 0, this.unique_id = "", this.s_trace_id = "", this.i_type = 0
     }
 }
 exports.InitialResDownloadStateLog = InitialResDownloadStateLog;
 class ResDownloadDeviceStorageState {
     constructor() {
-        this.event_id = "1702", this.i_download_type = 0, this.b_if_storage_alert = !1, this.i_required_space = 0, this.i_remaining_space = 0, this.unique_id = "", this.s_trace_id = ""
+        this.event_id = "1702", this.i_download_type = 0, this.b_if_storage_alert = !1, this.i_required_space = 0, this.i_remaining_space = 0, this.unique_id = "", this.s_trace_id = "", this.i_type = 0
     }
 }
 exports.ResDownloadDeviceStorageState = ResDownloadDeviceStorageState;
@@ -96,13 +96,13 @@ class HotPatchLogReport {
         var e = new AppLinksLog;
         e.s_step_id = "launch_by_deeplink", e.s_deepvalue = t, e.s_source = o, e.event_time = Math.round((new Date).getTime() / 1e3).toString(), e.device_id = HotPatchLogReport.FSr, e.s_client_version = ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.ClientVersion, e.client_platform = HotPatchLogReport.rwi, ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + e.event_id, JSON.stringify(e))
     }
-    static ReportInitialResDownloadState(t, o, e, r, i) {
-        var a = new InitialResDownloadStateLog;
-        a.i_download_type = t, a.i_download_time = o, a.i_download_status = e, a.unique_id = r, a.s_trace_id = i, ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + a.event_id, JSON.stringify(a))
+    static ReportInitialResDownloadState(t, o, e, r, i, a) {
+        var s = new InitialResDownloadStateLog;
+        s.i_download_type = t, s.i_download_time = o, s.i_download_status = e, s.unique_id = r, s.s_trace_id = i, s.i_type = a, ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + s.event_id, JSON.stringify(s))
     }
-    static ReportResDownloadDeviceStorageState(t, o, e, r, i, a) {
-        var s = new ResDownloadDeviceStorageState;
-        s.i_download_type = t, s.b_if_storage_alert = o, s.i_required_space = e, s.i_remaining_space = r, s.unique_id = i, s.s_trace_id = a, ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + s.event_id, JSON.stringify(s))
+    static ReportResDownloadDeviceStorageState(t, o, e, r, i, a, s) {
+        var n = new ResDownloadDeviceStorageState;
+        n.i_download_type = t, (n.b_if_storage_alert = o) ? (n.i_required_space = e, n.i_remaining_space = r) : (n.i_required_space = 0, n.i_remaining_space = 0), n.unique_id = i, n.s_trace_id = a, n.i_type = s, ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + n.event_id, JSON.stringify(n))
     }
     static ReportNetworkDetection(t) {
         t.device_id = HotPatchLogReport.FSr ?? "", t.s_client_version = ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.ClientVersion, t.client_platform = HotPatchLogReport.rwi, t.event_time = Math.round((new Date).getTime() / 1e3).toString(), ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + t.event_id, JSON.stringify(t) ?? "")

@@ -13,13 +13,13 @@ const Log_1 = require("../../../Core/Common/Log"),
     WAITE_ENTITY_PRELOAD_TIME = 6e4;
 class LevelFlowPreload extends LevelFlowActionBase_1.LevelFlowActionBase {
     constructor() {
-        super(...arguments), this.oGf = void 0
+        super(...arguments), this.f6f = void 0
     }
     Init(e) {
-        return this.oGf = e, this
+        return this.f6f = e, this
     }
     OnExecute() {
-        var e, o = this.oGf;
+        var e, o = this.f6f;
         "PreloadFlows" === o.PreloadObjectType.Type ? (e = o.PreloadObjectType.FlowData, ControllerHolder_1.ControllerHolder.PreloadControllerNew.PreloadPlot(e.FlowListName, e.FlowId, e.StateId), this.FinishExecute(!0)) : "PreloadMp4s" === o.PreloadObjectType.Type ? (!(e = o.PreloadObjectType.Mp4s) || e.length < 1 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 45, "[VideoBp] Mp4数组异常") : (ControllerHolder_1.ControllerHolder.VideoBpController.PreloadMp4s(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, "LevelEventPreload", void 0, {
             Name: "Preload",
             Params: {

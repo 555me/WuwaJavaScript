@@ -11,11 +11,11 @@ const Log_1 = require("../../../../Core/Common/Log"),
     HonamiStoryUtil_1 = require("../HonamiStoryUtil");
 class HonamiStoryQuickRoleData {
     constructor() {
-        this.RoleId = 0, this.RoleData = void 0, this.SuitNeedList = [], this.SuitNeedMap = new Map, this.SlotUnlockCount = 0, this.eem = [], this.tem = new Map, this.BestResult = [], this.BestPower = 0, this.RealBestPower = 0, this.CKm = new HonamiSortOrderListClass, this.iem = (t, i) => {
+        this.RoleId = 0, this.RoleData = void 0, this.SuitNeedList = [], this.SuitNeedMap = new Map, this.SlotUnlockCount = 0, this.eem = [], this.tem = new Map, this.BestResult = [], this.BestPower = 0, this.RealBestPower = 0, this.GYm = new HonamiSortOrderListClass, this.iem = (t, i) => {
             var r = this.GetPower(i),
                 o = this.GetPower(t);
             return r === o ? (t = t, HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(this.RoleId, t.GetRoleId()) ? -1 : (t = i, HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(this.RoleId, t.GetRoleId()) ? 1 : 0)) : r - o
-        }, this.MTm = (t, i) => {
+        }, this.xTm = (t, i) => {
             return this.GetPower(i, !1) - this.GetPower(t, !1)
         }
     }
@@ -57,7 +57,7 @@ class HonamiStoryQuickRoleData {
                     ItemList: []
                 }),
                 e = this.tem.get(o);
-            s.ItemList = this.ETm(e, 2 * this.SlotUnlockCount, i ?? new Set), r[o - 1] = s
+            s.ItemList = this.BTm(e, 2 * this.SlotUnlockCount, i ?? new Set), r[o - 1] = s
         }
         return this.BestPower = this.nem(r), this.RealBestPower = this.RoleData.GetPowerLevelByItemList(this.BestResult, !0), this.BestPower
     }
@@ -67,19 +67,19 @@ class HonamiStoryQuickRoleData {
     }
     nem(r) {
         let o = 0;
-        for (const i of this.CKm.GetSortOrderList(3)) {
+        for (const i of this.GYm.GetSortOrderList(3)) {
             var t = i[0],
                 s = i[1],
                 e = i[2];
             for (let i = 0; i <= this.SlotUnlockCount; i++) {
                 var h = new Set,
                     a = [];
-                [h, a] = this.pKm(r[t].ItemList, h, i);
+                [h, a] = this.FYm(r[t].ItemList, h, i);
                 for (let t = 0; t <= this.SlotUnlockCount - i; t++) {
                     var n = new Set(h),
                         l = [],
-                        f = ([n, l] = this.pKm(r[s].ItemList, n, t), []),
-                        n = ([n, f] = this.pKm(r[e].ItemList, n, this.SlotUnlockCount - i - t), a.concat(l).concat(f)),
+                        f = ([n, l] = this.FYm(r[s].ItemList, n, t), []),
+                        n = ([n, f] = this.FYm(r[e].ItemList, n, this.SlotUnlockCount - i - t), a.concat(l).concat(f)),
                         l = this.RoleData.GetPowerLevelByItemList(n, !1);
                     l > o && (this.BestResult = n, o = l)
                 }
@@ -87,15 +87,15 @@ class HonamiStoryQuickRoleData {
         }
         return o
     }
-    ETm(t, i, r) {
+    BTm(t, i, r) {
         let o = 0;
         for (var s = new Set, e = [], h = []; o < t.length && e.length < i;) {
             var a, n = t[o];
             r.has(n) ? o++ : (0 !== (a = n.GetGroupId()) && !s.has(a) ? (e.push(n), s.add(a)) : h.push(n), o++)
         }
-        return h.sort(this.MTm), this.ITm(e, h, i)
+        return h.sort(this.xTm), this.kTm(e, h, i)
     }
-    ITm(t, i, r) {
+    kTm(t, i, r) {
         var o, s = [];
         let e = 0,
             h = 0;
@@ -103,12 +103,12 @@ class HonamiStoryQuickRoleData {
             (e < t.length || h < i.length) && s.length < r;) e < t.length && h < i.length ? (o = this.GetPower(t[e]) >= this.GetPower(i[h], !1), s.push(o ? t[e] : i[h]), e += o ? 1 : 0, h += o ? 0 : 1) : e >= t.length ? (s.push(i[h]), h++) : h >= i.length && (s.push(t[e]), e++);
         return s
     }
-    pKm(t, i, r) {
+    FYm(t, i, r) {
         var o = new Set(i),
             s = [],
             e = [];
         for (const h of t)(h.GetRoleId() === this.RoleId && 0 !== this.RoleId ? o.has(h.GetGroupId()) ? e : (o.add(h.GetGroupId()), s) : s).push(h);
-        t = this.ITm(s, e, r);
+        t = this.kTm(s, e, r);
         for (const a of t) 0 !== a.GetGroupId() && i.add(a.GetGroupId());
         return [i, t]
     }
@@ -126,25 +126,25 @@ class HonamiStoryQuickRoleData {
 }
 class HonamiSortOrderListClass {
     constructor() {
-        this.Gkm = [], this.Fkm = [], this.Nkm = [], this.Vkm = 0
+        this.tOm = [], this.iOm = [], this.rOm = [], this.oOm = 0
     }
     GetSortOrderList(i) {
-        if (i !== this.Vkm) {
-            this.Nkm.length = 0, this.Gkm.length = 0;
-            for (let t = this.Fkm.length = 0; t < i; t++) this.Fkm.push(!1);
-            this.jkm(), this.Vkm = i
+        if (i !== this.oOm) {
+            this.rOm.length = 0, this.tOm.length = 0;
+            for (let t = this.iOm.length = 0; t < i; t++) this.iOm.push(!1);
+            this.nOm(), this.oOm = i
         }
-        return this.Nkm
+        return this.rOm
     }
-    jkm() {
-        if (this.Gkm.length === this.Fkm.length) this.Nkm.push(this.Gkm.slice());
+    nOm() {
+        if (this.tOm.length === this.iOm.length) this.rOm.push(this.tOm.slice());
         else
-            for (let t = 0; t < this.Fkm.length; t++) this.Fkm[t] || (this.Fkm[t] = !0, this.Gkm.push(t), this.jkm(), this.Gkm.pop(), this.Fkm[t] = !1)
+            for (let t = 0; t < this.iOm.length; t++) this.iOm[t] || (this.iOm[t] = !0, this.tOm.push(t), this.nOm(), this.tOm.pop(), this.iOm[t] = !1)
     }
 }
 class HonamiStoryQuickEquipAllManager {
     constructor() {
-        this.CurPowerLevel = 0, this.CurRealPowerLevel = 0, this.sem = 0, this.IsDirty = !0, this.aem = new Set, this.pXe = new Map, this.Hkm = new HonamiSortOrderListClass
+        this.CurPowerLevel = 0, this.CurRealPowerLevel = 0, this.sem = 0, this.IsDirty = !0, this.aem = new Set, this.pXe = new Map, this.sOm = new HonamiSortOrderListClass
     }
     Refresh(t) {
         if (!this.IsDirty && !t) return !1;
@@ -159,11 +159,11 @@ class HonamiStoryQuickEquipAllManager {
         var s = this.hem(i);
         let e = 0,
             h = [];
-        var a, t = this.Hkm.GetSortOrderList(i.length),
+        var a, t = this.sOm.GetSortOrderList(i.length),
             n = new Map;
         for (let t = 0; t < this.pXe.size; t++) {
             var l = this.pXe.get(t);
-            0 === l.RoleId ? n.set(t, []) : (l = this.vKm(l.RoleId, s), n.set(t, l))
+            0 === l.RoleId ? n.set(t, []) : (l = this.NYm(l.RoleId, s), n.set(t, l))
         }
         for (const u of t) {
             var f, _ = new Set;
@@ -260,7 +260,7 @@ class HonamiStoryQuickEquipAllManager {
     GetDirty() {
         return this.IsDirty
     }
-    vKm(t, i) {
+    NYm(t, i) {
         var r = [];
         if (!(t <= 0)) {
             var o, s, e = new Map;

@@ -42,14 +42,14 @@ class CookController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveRole, CookController.qqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, CookController.Gqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, CookController.Nqt)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(20415, e => {
+        Net_1.Net.Register(21011, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10264_服务端主动推送厨师数据"), ModelManager_1.ModelManager.CookModel.UpdateCookerInfo(e.TPs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateCookerInfo)
-        }), Net_1.Net.Register(19882, e => {
+        }), Net_1.Net.Register(17576, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10265_服务端主动推送配方更新"), ModelManager_1.ModelManager.CookModel.UpdateCookingDataList(e.LPs), ModelManager_1.ModelManager.CookModel.UpdateMachiningDataList(e.RPs, !0)
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(20415), Net_1.Net.UnRegister(19882)
+        Net_1.Net.UnRegister(21011), Net_1.Net.UnRegister(17576)
     }
     static CheckCanShowExpItem() {
         return 0 !== ModelManager_1.ModelManager.CookModel.GetCookerInfo().AddExp
@@ -60,23 +60,23 @@ class CookController extends UiControllerBase_1.UiControllerBase {
     static async SendCookingDataRequestAsync() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10260_客户端请求烹饪系统相关数据(异步刷新用)");
         var e = new Protocol_1.Aki.Protocol.LZn,
-            e = await Net_1.Net.CallAsync(19793, e);
-        return e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10260_返回请求烹饪系统相关数据(异步刷新用)"), CookController.Oqt(e), !0) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 27769, void 0, !0, !1), UiManager_1.UiManager.IsViewShow("CookRootView") && UiManager_1.UiManager.CloseView("CookRootView"), !1)
+            e = await Net_1.Net.CallAsync(16150, e);
+        return e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10260_返回请求烹饪系统相关数据(异步刷新用)"), CookController.Oqt(e), !0) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18969, void 0, !0, !1), UiManager_1.UiManager.IsViewShow("CookRootView") && UiManager_1.UiManager.CloseView("CookRootView"), !1)
     }
     static SendCookFormulaRequest(t) {
         var e = new Protocol_1.Aki.Protocol.gZn;
-        e.LVn = t, Net_1.Net.Call(24991, Protocol_1.Aki.Protocol.gZn.create(e), e => {
+        e.LVn = t, Net_1.Net.Call(27629, Protocol_1.Aki.Protocol.gZn.create(e), e => {
             var o;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10252_食物配方解锁请求返回"), e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.CookModel.UnlockCookMenuData(e.LVn), o = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(t), o = ConfigManager_1.ConfigManager.CookConfig.GetLocalText(o.Name), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CookStudy", o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFormula)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17586)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10252_食物配方解锁请求返回"), e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.CookModel.UnlockCookMenuData(e.LVn), o = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(t), o = ConfigManager_1.ConfigManager.CookConfig.GetLocalText(o.Name), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CookStudy", o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFormula)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17430)
         })
     }
     static SendCookFoodRequest(e, o, t) {
         var r = new Protocol_1.Aki.Protocol.vZn;
-        r.s5n = e, r.Q6n = o, r.DVn = t, r.AVn = ModelManager_1.ModelManager.CookModel.CurrentInteractCreatureDataLongId, Net_1.Net.Call(24555, Protocol_1.Aki.Protocol.vZn.create(r), e => {
+        r.s5n = e, r.Q6n = o, r.DVn = t, r.AVn = ModelManager_1.ModelManager.CookModel.CurrentInteractCreatureDataLongId, Net_1.Net.Call(21492, Protocol_1.Aki.Protocol.vZn.create(r), e => {
             var o;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10254_食物烹饪请求返回"), e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? ((o = ModelManager_1.ModelManager.CookModel.GetCookingDataById(e.s5n)) && (o.LastRoleId = e.Q6n), o = e.MPs, 0 !== e.EPs.length && o.push(...e.EPs), ModelManager_1.ModelManager.CookModel.UpdateCookItemList(o), CookController.kqt(e), CookController.PlayCookSuccessDisplay(() => {
                 ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2001, !0)
-            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CookSuccess)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 18513), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CookFail))
+            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CookSuccess)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16466), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CookFail))
         })
     }
     static kqt(e) {
@@ -112,25 +112,25 @@ class CookController extends UiControllerBase_1.UiControllerBase {
     }
     static SendFoodProcessRequest(e, o, t) {
         var r = new Protocol_1.Aki.Protocol.MZn;
-        r.s5n = e, r.RVn = CookController.Fqt(o), r.DVn = t, r.AVn = ModelManager_1.ModelManager.CookModel.CurrentInteractCreatureDataLongId, Net_1.Net.Call(21415, Protocol_1.Aki.Protocol.MZn.create(r), e => {
+        r.s5n = e, r.RVn = CookController.Fqt(o), r.DVn = t, r.AVn = ModelManager_1.ModelManager.CookModel.CurrentInteractCreatureDataLongId, Net_1.Net.Call(19524, Protocol_1.Aki.Protocol.MZn.create(r), e => {
             var o, t;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10256_食物加工返回"), e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = ModelManager_1.ModelManager.CookModel.GetMachiningDataById(e.s5n), t = e.fPs, o && (o.IsUnLock = t, 0 !== e.IPs.length) && (o.UnlockList = e.IPs), ModelManager_1.ModelManager.CookModel.UpdateCookItemList(e.yPs), t ? CookController.PlayCookSuccessDisplay(() => {
                 ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2002)
             }) : CookController.PlayCookFailDisplay(() => {
                 ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2005, !1)
-            }), e.fPs ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MachiningSuccess) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MachiningStudyFail)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 24598)
+            }), e.fPs ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MachiningSuccess) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MachiningStudyFail)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 15226)
         })
     }
     static SendCertificateLevelRewardRequest() {
         var e = new Protocol_1.Aki.Protocol.EZn;
-        Net_1.Net.Call(29272, Protocol_1.Aki.Protocol.EZn.create(e), e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10258_领取厨师等级奖励返回"), e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpgradeCookerLevel) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 27176)
+        Net_1.Net.Call(16847, Protocol_1.Aki.Protocol.EZn.create(e), e => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10258_领取厨师等级奖励返回"), e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpgradeCookerLevel) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 27071)
         })
     }
     static SendFixToolRequest(o, e) {
         var t = new Protocol_1.Aki.Protocol.mZn;
-        t.xVn = o, t.F4n = e, Net_1.Net.Call(17428, Protocol_1.Aki.Protocol.mZn.create(t), e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10250_请求修复厨具返回"), e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Cook", 49, "请求修复厨具成功", ["修复Id", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FixSuccess)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17076)
+        t.xVn = o, t.F4n = e, Net_1.Net.Call(23899, Protocol_1.Aki.Protocol.mZn.create(t), e => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Cook", 49, "10250_请求修复厨具返回"), e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Cook", 49, "请求修复厨具成功", ["修复Id", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FixSuccess)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 15179)
         })
     }
     static SetCurrentFixId(e) {
@@ -324,7 +324,7 @@ class CookController extends UiControllerBase_1.UiControllerBase {
         var e = ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId;
         if (e) {
             e = EntitySystem_1.EntitySystem.Get(e);
-            if (e) return e.GetComponent(206)
+            if (e) return e.GetComponent(208)
         }
     }
     static TryRequestChangeEntityStateByEvent(e, o) {

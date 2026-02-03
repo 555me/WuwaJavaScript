@@ -243,6 +243,13 @@ class TimeUtil {
             i = (e.Append(i.toString().padStart(2, "0")), e.Append(":"), t % 60);
         return e.Append(i.toString().padStart(2, "0")), e.ToString()
     }
+    static GetTimeDataFormatWithHour(t) {
+        var t = Math.max(0, t),
+            e = Math.floor(t / TimeUtil.Hour),
+            i = Math.floor(t % TimeUtil.Hour / TimeUtil.Minute),
+            t = Math.floor(t % TimeUtil.Minute);
+        return e.toString().padStart(2, "0") + `:${i.toString().padStart(2,"0")}:` + t.toString().padStart(2, "0")
+    }
     static GetTimeZoneOffset() {
         const t = UE.KismetMathLibrary.UtcNow(),
             e = UE.KismetMathLibrary.Now();

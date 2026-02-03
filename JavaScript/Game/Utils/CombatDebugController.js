@@ -67,7 +67,7 @@ class CombatDebugController extends ControllerBase_1.ControllerBase {
     }
     static ir1() {
         var e;
-        this.DebugEntityId && (e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(200)) && (e.GetFormationBuffComp()?.Entity.GetComponent(22))?.ServerDebugInfoRequest()
+        this.DebugEntityId && (e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(202)) && (e.GetFormationBuffComp()?.Entity.GetComponent(22))?.ServerDebugInfoRequest()
     }
     static RefreshServerDebugInfo() {
         var e;

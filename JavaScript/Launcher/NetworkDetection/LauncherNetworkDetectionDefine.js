@@ -16,6 +16,9 @@ Object.defineProperty(exports, "__esModule", {
 }, {
     NameLocalKey: "NetworkDetection_Udp",
     Type: 4
+}, {
+    NameLocalKey: "NetworkDetection_Route_Detection",
+    Type: 5
 }], exports.SendStateToCustomServiceLogMap = new Map([
     [0, 6],
     [1, 5],

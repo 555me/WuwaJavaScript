@@ -93,10 +93,10 @@ class ResourceVersionInfo extends ResVersionInfo {
 exports.ResourceVersionInfo = ResourceVersionInfo;
 class OptionalDownloadVersionInfo extends ResVersionInfo {
     constructor(e, r, t, s) {
-        super(e, r, t), this.SBm = "", this.SBm = s
+        super(e, r, t), this.KBm = "", this.KBm = s
     }
     GetResType() {
-        return "Option_" + this.SBm
+        return "Option_" + this.KBm
     }
 }
 exports.OptionalDownloadVersionInfo = OptionalDownloadVersionInfo;

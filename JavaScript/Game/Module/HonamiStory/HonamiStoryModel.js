@@ -37,7 +37,7 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     HonamiStoryUtil_1 = require("./HonamiStoryUtil");
 class HonamiStoryModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ActivityId = 0, this.QuickAllManager = new HonamiStoryQuickEquipAllManager_1.HonamiStoryQuickEquipAllManager, this.CurBackpackLogicController = void 0, this.f2m = void 0, this.PickUpItemDataQueue = [], this.PickUpTime = 0, this.IsPickingUp = !1, this.PickedEntityId = new Set, this.NormalRotation = Rotator_1.Rotator.Create(0, 0, 0).ToUeRotator(), this.TransRotation = Rotator_1.Rotator.Create(0, 90, 0).ToUeRotator(), this.IsLastPickUpViewDirty = !1, this.CanSafeLeave = !1, this.CacheShowSafeLeaveUpdate = !1, this.PollutionLevel = 0, this.PollutionMaxLevel = 0, this.PollutionStarTime = 0, this.PollutionLevelMap = void 0, this.PollutionWarningLevel = 0, this.PollutionDangerLevel = 0, this.MonsterBaseEnhanceLevel = 0, this.DangerLevel = 0, this.MonsterLevelSafeOffset = 0, this.MonsterLevelDangerOffset = 0, this.ScanMarkId = void 0, this.ScanMarkItemIds = new Set, this.CurrentUnlockFogId = 0, this.CurAreaId = 0, this.rwm = void 0, this.owm = void 0, this.CNe = void 0, this.PlayerData = HonamiStoryPlayerData_1.HonamiStoryPlayerData.Create(), this.gfd = void 0, this.Lko = new Map, this.LastRecordRevenue = 0, this.kwm = 0, this.Ccm = void 0, this._5d = new Map, this.gzd = new Map, this.CurrentSelectNode = void 0, this.CurrentSelectNodeItem = void 0, this.RoleParentMap = new Map, this.ItemDataMap = new Map, this.WeaponSuitMap = new Map, this.AddLevel = [-1, -1], this.CurTrackTaskData = void 0, this.aDm = new Map, this.Cfd = new Map, this.Ugm = (t, o) => {
+        super(...arguments), this.ActivityId = 0, this.QuickAllManager = new HonamiStoryQuickEquipAllManager_1.HonamiStoryQuickEquipAllManager, this.CurBackpackLogicController = void 0, this.pkm = void 0, this.PickUpItemDataQueue = [], this.PickUpTime = 0, this.IsPickingUp = !1, this.PickedEntityId = new Set, this.NormalRotation = Rotator_1.Rotator.Create(0, 0, 0).ToUeRotator(), this.TransRotation = Rotator_1.Rotator.Create(0, 90, 0).ToUeRotator(), this.IsLastPickUpViewDirty = !1, this.CanSafeLeave = !1, this.CacheShowSafeLeaveUpdate = !1, this.PollutionLevel = 0, this.PollutionMaxLevel = 0, this.PollutionStarTime = 0, this.PollutionLevelMap = void 0, this.PollutionWarningLevel = 0, this.PollutionDangerLevel = 0, this.MonsterBaseEnhanceLevel = 0, this.DangerLevel = 0, this.MonsterLevelSafeOffset = 0, this.MonsterLevelDangerOffset = 0, this.ScanMarkId = void 0, this.ScanMarkItemIds = new Set, this.CurrentUnlockFogId = 0, this.CurAreaId = 0, this.mwm = void 0, this.fwm = void 0, this.CNe = void 0, this.PlayerData = HonamiStoryPlayerData_1.HonamiStoryPlayerData.Create(), this.gfd = void 0, this.Lko = new Map, this.LastRecordRevenue = 0, this.aLm = 0, this.Ccm = void 0, this._5d = new Map, this.gzd = new Map, this.CurrentSelectNode = void 0, this.CurrentSelectNodeItem = void 0, this.RoleParentMap = new Map, this.ItemDataMap = new Map, this.WeaponSuitMap = new Map, this.AddLevel = [-1, -1], this.CurTrackTaskData = void 0, this.yAm = new Map, this.Cfd = new Map, this.Ugm = (t, o) => {
             var i, e;
             return t.IsLock() !== o.IsLock() ? t.IsLock() ? -1 : 1 : (i = t.GetGridHeight() * t.GetGridWidth()) != (e = o.GetGridHeight() * o.GetGridWidth()) ? e - i : t.GetSubType() !== o.GetSubType() ? o.GetSubType() - t.GetSubType() : t.GetQuality() !== o.GetQuality() ? o.GetQuality() - t.GetQuality() : t.GetItemId() !== o.GetItemId() ? t.GetItemId() - o.GetItemId() : t.GetIncId() - o.GetIncId()
         }, this.xgm = (t, o) => t.IsLock() !== o.IsLock() ? t.IsLock() ? -1 : 1 : t.GetSubType() !== o.GetSubType() ? o.GetSubType() - t.GetSubType() : t.GetQuality() !== o.GetQuality() ? o.GetQuality() - t.GetQuality() : t.GetItemId() !== o.GetItemId() ? t.GetItemId() - o.GetItemId() : t.GetIncId() - o.GetIncId()
@@ -46,12 +46,12 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
         return this.CNe = void 0, this.ItemDataMap.clear(), this.vJc(), !0
     }
     OnClear() {
-        return this.PBm(), !0
+        return this.r2m(), !0
     }
     vJc() {
         UiManager_1.UiManager.AddOpenViewCheckFunction("HonamiStoryBackpackView", HonamiStoryController_1.HonamiStoryController.CanOpenBackpack, "HonamiStoryController.CanOpenView"), UiManager_1.UiManager.AddOpenViewCheckFunction("HonamiStoryPickUpBackpackView", HonamiStoryController_1.HonamiStoryController.CanOpenBackpack, "HonamiStoryController.CanOpenView"), UiManager_1.UiManager.AddOpenViewCheckFunction("HonamiStoryPickUpMobileView", HonamiStoryController_1.HonamiStoryController.CanOpenBackpack, "HonamiStoryController.CanOpenView")
     }
-    PBm() {
+    r2m() {
         UiManager_1.UiManager.RemoveOpenViewCheckFunction("HonamiStoryBackpackView", HonamiStoryController_1.HonamiStoryController.CanOpenBackpack), UiManager_1.UiManager.RemoveOpenViewCheckFunction("HonamiStoryPickUpBackpackView", HonamiStoryController_1.HonamiStoryController.CanOpenBackpack), UiManager_1.UiManager.RemoveOpenViewCheckFunction("HonamiStoryPickUpMobileView", HonamiStoryController_1.HonamiStoryController.CanOpenBackpack)
     }
     OnLeaveLevel() {
@@ -68,10 +68,10 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
         return this.PlayerData
     }
     InitActivityInfo(t, o) {
-        this.ActivityId = t, this.Uan(t, o.T$d), this.InitBackPackInfo(o.T$d.$md), this.f5d(), this.RefreshTalentInfos(o.UMm), this.Klm(o.y4d)
+        this.ActivityId = t, this.Uan(t, o.T$d), this.InitBackPackInfo(o.T$d.$md), this.f5d(), this.RefreshTalentInfos(o.kMm), this.Klm(o.y4d)
     }
     UpdateActivityInfo(t, o) {
-        this.bdf(t, o.T$d), this.UpdateBackPackInfo(o.T$d.$md), this.RefreshTalentInfos(o.UMm), this.Klm(o.y4d)
+        this.Tff(t, o.T$d), this.UpdateBackPackInfo(o.T$d.$md), this.RefreshTalentInfos(o.kMm), this.Klm(o.y4d)
     }
     Klm(t) {
         this.PlayerData.SetLifeSupportLevel(t)
@@ -87,7 +87,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
             this.UpdateWeaponDataList(o.M4d)
         }
     }
-    bdf(t, o) {
+    Tff(t, o) {
         if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "InitPlayerBagInfo 无效playerInfo");
         else {
             this.gfd.RefreshEquipInfo(o.O$d), o.Wmd && this.gfd.RefreshGridItemInfo(o.Wmd.k$d);
@@ -164,10 +164,10 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
                 if (o.GetWeaponId() === t) return o
     }
     SetTotalRevenueInternal(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "SetTotalRevenueInternal", ["value", t]), this.kwm = t
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "SetTotalRevenueInternal", ["value", t]), this.aLm = t
     }
     get TotalRevenue() {
-        return this.kwm >= HonamiStoryDefine_1.HONAMI_MAX_SHOW_REVENUE ? HonamiStoryDefine_1.HONAMI_MAX_SHOW_REVENUE : this.kwm
+        return this.aLm >= HonamiStoryDefine_1.HONAMI_MAX_SHOW_REVENUE ? HonamiStoryDefine_1.HONAMI_MAX_SHOW_REVENUE : this.aLm
     }
     GetInventory() {
         return this.Ccm
@@ -305,7 +305,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
     }
     GetQuestDataListByQuestType(t) {
         var o;
-        return this.CNe ? (this.aDm.has(t) || (1 === t ? ((o = []).push(new HonamiStoryQuestData_1.HonamiStoryMainQuestData), this.aDm.set(t, o)) : 2 === t && (o = this.CNe.GetSubQuestTaskDataList(), this.aDm.set(t, o))), this.aDm.get(t)) : []
+        return this.CNe ? (this.yAm.has(t) || (1 === t ? ((o = []).push(new HonamiStoryQuestData_1.HonamiStoryMainQuestData), this.yAm.set(t, o)) : 2 === t && (o = this.CNe.GetSubQuestTaskDataList(), this.yAm.set(t, o))), this.yAm.get(t)) : []
     }
     SetSubQuestTrack(t) {
         var o, i;
@@ -381,7 +381,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
     }
     TryPickUp(t, o) {
         var i = this.GetBackPackData(2);
-        if (t.SetBackpackWidth(i.GetWidthCount()), this.IsPickUpViewOpened()) this.IsPickingUp = !1, (i = o.CheckGetComponent(207)) && i.SetInteractionState(!0, "HonamiStoryPickUp"), this.ABm(), this.PickedEntityId.clear();
+        if (t.SetBackpackWidth(i.GetWidthCount()), this.IsPickUpViewOpened()) this.IsPickingUp = !1, (i = o.CheckGetComponent(209)) && i.SetInteractionState(!0, "HonamiStoryPickUp"), this.o2m(), this.PickedEntityId.clear();
         else if (this.IsPickingUp) {
             for (const e of this.PickUpItemDataQueue)
                 if (e.ItemData.GetIncId() === t.GetIncId()) return;
@@ -395,34 +395,34 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
         }), this.OnPickUpEnd()
     }
     OnPickUpEnd() {
-        if (0 === this.PickUpItemDataQueue.length) this.IsPickingUp = !1, this.ABm();
+        if (0 === this.PickUpItemDataQueue.length) this.IsPickingUp = !1, this.o2m();
         else {
             const o = this.PickUpItemDataQueue.shift();
             var t;
             o ? (t = Time_1.Time.Now) - this.PickUpTime < 200 ? (t = Math.max(200 - (t - this.PickUpTime), TimerSystem_1.MIN_TIME), TimerSystem_1.TimerSystem.Delay(() => {
-                this.DBm(o)
-            }, t)) : this.DBm(o) : (this.IsPickingUp = !1, this.ABm())
+                this.n2m(o)
+            }, t)) : this.n2m(o) : (this.IsPickingUp = !1, this.o2m())
         }
     }
-    async DBm(t) {
+    async n2m(t) {
         var o = await this.DoPickUpLogic(t);
-        this.PickUpTime = Time_1.Time.Now, o || ((o = t.EntitySelf.CheckGetComponent(207)) && o.SetInteractionState(!0, "HonamiStoryPickUp"), this.PickUpItemDataQueue.unshift(t)), this.OnPickUpEnd()
+        this.PickUpTime = Time_1.Time.Now, o || ((o = t.EntitySelf.CheckGetComponent(209)) && o.SetInteractionState(!0, "HonamiStoryPickUp"), this.PickUpItemDataQueue.unshift(t)), this.OnPickUpEnd()
     }
     async DoPickUpLogic(t) {
         var o = t.ItemData,
             i = this.GetBackPackData(2),
             i = HonamiStoryUtil_1.HonamiStoryUtil.FindFirstAvailablePosition(i.GetEmptyGridSet(), o, i.GetWidthCount()),
             t = (o.SetIsDragCross(i.IsCross), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPickUpHonamiStoryItem, o), t.EntitySelf);
-        return 0 <= i.Position ? (i = await this.PickUpFromWorld(o, i.Position), o.SetNewInBackpack(!0), this.YLm(o), this.PickedEntityId.add(t.Id), i) : (1 === o.GetItemType() && await this.TryQuickEquipOnEmpty(o) ? (o.SetNewInBackpack(!0), this.YLm(o), this.PickedEntityId.add(t.Id)) : ((i = t.CheckGetComponent(207)) && i.SetInteractionState(!0, "HonamiStoryPickUp"), this.ABm(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10102) && ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(10102), this.PickedEntityId.clear()), !0)
+        return 0 <= i.Position ? (i = await this.PickUpFromWorld(o, i.Position), o.SetNewInBackpack(!0), this.yPm(o), this.PickedEntityId.add(t.Id), i) : (1 === o.GetItemType() && await this.TryQuickEquipOnEmpty(o) ? (o.SetNewInBackpack(!0), this.yPm(o), this.PickedEntityId.add(t.Id)) : ((i = t.CheckGetComponent(209)) && i.SetInteractionState(!0, "HonamiStoryPickUp"), this.o2m(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10102) && ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(10102), this.PickedEntityId.clear()), !0)
     }
-    ABm() {
+    o2m() {
         for (const o of this.PickUpItemDataQueue) {
-            var t = o.EntitySelf.CheckGetComponent(207);
+            var t = o.EntitySelf.CheckGetComponent(209);
             t && t.SetInteractionState(!0, "HonamiStoryPickUp")
         }
         this.PickUpItemDataQueue.length = 0
     }
-    YLm(o) {
+    yPm(o) {
         var i = o.GetItemId(),
             e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(i);
         if (e) {
@@ -644,22 +644,22 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
         return [this.GetSortContext(t, n), 0]
     }
     GetGamepadLogic() {
-        return this.f2m || (this.f2m = new HonamiStoryGamepadLogicController_1.HonamiStoryGamepadLogicController), this.f2m
+        return this.pkm || (this.pkm = new HonamiStoryGamepadLogicController_1.HonamiStoryGamepadLogicController), this.pkm
     }
     SetGamepadLogic(t) {
-        this.f2m = t
+        this.pkm = t
     }
     SetMainTaskLoadingData(t) {
-        this.rwm = t
+        this.mwm = t
     }
     SetGamePlayLoadingData(t) {
-        this.owm = t
+        this.fwm = t
     }
     ClearCurLoadingData() {
-        this.rwm = void 0, this.owm = void 0
+        this.mwm = void 0, this.fwm = void 0
     }
     GetCurLoadingData() {
-        return this.rwm ?? this.owm
+        return this.mwm ?? this.fwm
     }
     GetCurLoadViewName() {
         var o = this.GetCurLoadingData();

@@ -4,26 +4,27 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.SelectablePropVisionRecoveryItemGrid = void 0;
 const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
+    CalabashDefine_1 = require("../../../Calabash/CalabashDefine"),
     SelectablePropMediumItemGrid_1 = require("./SelectablePropMediumItemGrid");
 class SelectablePropVisionRecoveryItemGrid extends SelectablePropMediumItemGrid_1.SelectablePropMediumItemGrid {
     RefreshUi(e) {
         this.SelectablePropData = e;
-        var r, i = ModelManager_1.ModelManager.InventoryModel,
-            t = e.IncId,
-            o = e.ItemId,
-            a = e.ItemDataType,
-            n = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(o);
-        let s = void 0;
-        (s = 0 < t ? i.GetAttributeItemData(t) : i.GetCommonItemData(o)) && (i = this.SelectablePropData.SelectedCount, r = this.SelectablePropData.Count, e = {
+        var a, i = ModelManager_1.ModelManager.InventoryModel,
+            r = e.IncId,
+            t = e.ItemId,
+            o = e.ItemDataType,
+            s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
+        let n = void 0;
+        (n = 0 < r ? i.GetAttributeItemData(r) : i.GetCommonItemData(t)) && (i = this.SelectablePropData.SelectedCount, a = this.SelectablePropData.Count, e = {
             Type: 4,
             Data: e,
-            ItemConfigId: o,
-            StarLevel: n.QualityId,
+            ItemConfigId: t,
+            StarLevel: s.QualityId,
             ReduceButtonInfo: {
                 IsVisible: 0 < i,
                 LongPressConfigId: 1
             }
-        }, 3 === a ? (n = (o = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t)).GetPhantomLevel(), a = o.GetExp(), e.ItemConfigId = o.GetConfigId(!0), e.QualityId = o.GetQuality(), e.Level = o.GetCost(), e.IsLevelTextUseChangeColor = !0, e.BottomTextId = "VisionLevel", e.IsDisable = 1 < n || 0 < a, e.BottomTextParameter = [o.GetPhantomLevel()], e.VisionFetterGroupId = o.GetFetterGroupId(), e.IsOmitBottomText = !0, e.IsLockVisible = o.GetIsLock(), e.IsDeprecate = o.GetIsDeprecated()) : 0 < i ? (e.BottomTextId = "Text_ItemEnoughText_Text", e.BottomTextParameter = [i, r]) : e.BottomText = r.toString(), this.Apply(e))
+        }, 3 === o ? (s = (t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r)).GetPhantomLevel(), o = t.GetExp(), e.ItemConfigId = t.GetConfigId(!0), e.QualityId = t.GetQuality(), e.Level = t.GetCost(), e.IsLevelTextUseChangeColor = !0, e.BottomTextId = "VisionLevel", e.IsDisable = 1 < s || 0 < o || this.SelectablePropData.OnlyGold && t.GetQuality() < CalabashDefine_1.VISION_GOLD_QUALITY, e.BottomTextParameter = [t.GetPhantomLevel()], e.VisionFetterGroupId = t.GetFetterGroupId(), e.IsOmitBottomText = !0, e.IsLockVisible = t.GetIsLock(), e.IsDeprecate = t.GetIsDeprecated()) : 0 < i ? (e.BottomTextId = "Text_ItemEnoughText_Text", e.BottomTextParameter = [i, a]) : e.BottomText = a.toString(), this.Apply(e))
     }
 }
 exports.SelectablePropVisionRecoveryItemGrid = SelectablePropVisionRecoveryItemGrid;

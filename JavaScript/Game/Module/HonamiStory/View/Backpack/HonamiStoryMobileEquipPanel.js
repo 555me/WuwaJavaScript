@@ -22,22 +22,22 @@ const UE = require("ue"),
     HonamiStoryRoleEquipItem_1 = require("./Item/HonamiStoryRoleEquipItem");
 class HonamiStoryMobileEquipPanel extends HonamiStoryBackpackPanelBase_1.HonamiStoryBackpackPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.d0m = !1, this.L6e = 0, this.xqe = void 0, this.ViewportItem = void 0, this.ViewportHeight = 0, this.ContentItem = void 0, this.TeamDataItem = void 0, this.RXl = void 0, this.fgd = [], this.f_a = void 0, this.tIm = void 0, this.InsteadValueItem = void 0, this.CurrentValueItem = void 0, this.Fmi = void 0, this.Vmi = void 0, this.n2m = !0, this.HXl = void 0, this.ToggleA = void 0, this.ToggleB = void 0, this.MoveUpItem = void 0, this.MoveDownItem = void 0, this.kdm = !1, this.qdm = 10, this.rIm = 0, this.oIm = 0, this.lem = (t, i) => {
+        super(...arguments), this.SPe = void 0, this.d0m = !1, this.L6e = 0, this.xqe = void 0, this.ViewportItem = void 0, this.ViewportHeight = 0, this.ContentItem = void 0, this.TeamDataItem = void 0, this.RXl = void 0, this.fgd = [], this.f_a = void 0, this.CIm = void 0, this.InsteadValueItem = void 0, this.CurrentValueItem = void 0, this.Fmi = void 0, this.Vmi = void 0, this.hkm = !0, this.HXl = void 0, this.ToggleA = void 0, this.ToggleB = void 0, this.MoveUpItem = void 0, this.MoveDownItem = void 0, this.kdm = !1, this.qdm = 10, this.vIm = 0, this.yIm = 0, this.lem = (t, i) => {
             this.RefreshNeedQuickAll(), this.TeamDataItem.RefreshPowerLevel(t !== i, t < i, t, i)
-        }, this.pHm = () => {
+        }, this.Y$m = () => {
             this.xqe.StopMovement(), this.xqe.ScrollToTop(void 0, this.HXl.GetRootItem(), !0)
         }, this.TQd = i => {
             i.Qmd === this.RXl.BackpackId && this.RefreshEquipItem().then(() => {
                 for (const t of this.GetUpdateContextEffectGridItems(i)) t.PlayPosChangeSweepAnimation()
             })
         }, this.Ga_ = t => {
-            this.nIm(t), ModelManager_1.ModelManager.HonamiStoryModel.GetInteractController().RefreshSelectedUiItem(), this.HXl.UpdateViewportItems(), this.f_a && this.vgd(this.f_a, this.tIm)
+            this.SIm(t), ModelManager_1.ModelManager.HonamiStoryModel.GetInteractController().RefreshSelectedUiItem(), this.HXl.UpdateViewportItems(), this.f_a && this.vgd(this.f_a, this.CIm)
         }, this.qLn = () => {
             var t, i = Time_1.Time.Now;
             i - this.L6e < HonamiStoryDefine_1.HONAMI_BAKCPACK_CLICK_CD || (this.L6e = i, 0 === (t = (i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()).GetLogicState()) ? ModelManager_1.ModelManager.HonamiStoryModel.ApplyQuickAll() : 2 !== t && 1 !== t || i?.CloseTips())
         }, this.GLn = () => {
             var t, i = Time_1.Time.Now;
-            i - this.L6e < HonamiStoryDefine_1.HONAMI_BAKCPACK_CLICK_CD || (this.L6e = i, 0 === (t = (i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()).GetLogicState()) ? this.n2m ? ModelManager_1.ModelManager.HonamiStoryModel.QuickUnloadAllSlot() : ModelManager_1.ModelManager.HonamiStoryModel.SortBackpack() : 2 !== t && 1 !== t || i?.CloseTips())
+            i - this.L6e < HonamiStoryDefine_1.HONAMI_BAKCPACK_CLICK_CD || (this.L6e = i, 0 === (t = (i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()).GetLogicState()) ? this.hkm ? ModelManager_1.ModelManager.HonamiStoryModel.QuickUnloadAllSlot() : ModelManager_1.ModelManager.HonamiStoryModel.SortBackpack() : 2 !== t && 1 !== t || i?.CloseTips())
         }
     }
     OnRegisterComponent() {
@@ -72,13 +72,13 @@ class HonamiStoryMobileEquipPanel extends HonamiStoryBackpackPanelBase_1.HonamiS
         0 < this.fgd.length && this.ScrollAfterInit()
     }
     dde() {
-        this.xqe.OnScrollValueChange.Bind(this.Ga_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.lem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySortSuccess, this.pHm)
+        this.xqe.OnScrollValueChange.Bind(this.Ga_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.lem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySortSuccess, this.Y$m)
     }
     OnBeforeHide() {
         this.Cde()
     }
     Cde() {
-        this.xqe.OnScrollValueChange.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.lem), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySortSuccess, this.pHm)
+        this.xqe.OnScrollValueChange.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.lem), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySortSuccess, this.Y$m)
     }
     async Init() {
         this.RXl = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerBackpackData();
@@ -113,10 +113,10 @@ class HonamiStoryMobileEquipPanel extends HonamiStoryBackpackPanelBase_1.HonamiS
     }
     OnHover(t, i) {
         var e = this.Egd(t);
-        this.RefreshScrollMoveState(t), this.f_a !== e && (this.f_a = e, this.tIm = i, this.vgd(e, i), this.OnCheckAttrItem(e, i))
+        this.RefreshScrollMoveState(t), this.f_a !== e && (this.f_a = e, this.CIm = i, this.vgd(e, i), this.OnCheckAttrItem(e, i))
     }
     OnHoverEnd() {
-        this.f_a = void 0, this.tIm = void 0, this.RefreshScrollMoveState(void 0), this.vgd(void 0, void 0), this.OnCheckAttrItem(void 0, void 0)
+        this.f_a = void 0, this.CIm = void 0, this.RefreshScrollMoveState(void 0), this.vgd(void 0, void 0), this.OnCheckAttrItem(void 0, void 0)
     }
     GetBackpackType() {
         return this.RXl.GetBackpackType()
@@ -184,11 +184,11 @@ class HonamiStoryMobileEquipPanel extends HonamiStoryBackpackPanelBase_1.HonamiS
         var i = [];
         for (const s of t.G$d) {
             var e = ModelManager_1.ModelManager.HonamiStoryModel.GetItemData(s.Xmd);
-            e && (0 === s.h5n || 1 === s.h5n) && (e = e.GetPosition(), e = this.YTm(e)) && i.push(e)
+            e && (0 === s.h5n || 1 === s.h5n) && (e = e.GetPosition(), e = this.JTm(e)) && i.push(e)
         }
         return i
     }
-    YTm(t) {
+    JTm(t) {
         for (const i of this.fgd)
             for (const e of i.GetPluginItemList())
                 if (e.GetPosition() === t) return e
@@ -208,7 +208,7 @@ class HonamiStoryMobileEquipPanel extends HonamiStoryBackpackPanelBase_1.HonamiS
             var t = this.GetItem(11).GetHeight(),
                 i = this.ContentItem.GetHeight(),
                 e = this.ViewportItem.GetHeight(),
-                t = (this.oIm = t / (i - e), this.fgd[this.fgd.length - 1]);
+                t = (this.yIm = t / (i - e), this.fgd[this.fgd.length - 1]);
             this.xqe.ScrollToTop(void 0, t.GetRootItem(), !0)
         })
     }
@@ -247,7 +247,7 @@ class HonamiStoryMobileEquipPanel extends HonamiStoryBackpackPanelBase_1.HonamiS
         var t = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogicState(),
             i = 3 === t,
             t = 5 === t || 6 === t,
-            e = (this.InsteadValueItem?.SetVisible(i), this.CurrentValueItem?.SetVisible(!i && this.d0m && !this.n2m), i || (e = this.n2m ? "HonamiStory_QuickUnloadAll" : "HonamiStory_BackpackSort", this.Vmi?.SetLocalTextNew(e)), this.Vmi?.SetUiActive(!i), this.Fmi?.SetUiActive(this.n2m && !i), this.Vmi?.SetEnableClick(!t), this.Fmi?.SetEnableClick(!t), t ? HonamiStoryDefine_1.HONAMI_DISABLE_ALPHA : HonamiStoryDefine_1.HONAMI_ENABLE_ALPHA);
+            e = (this.InsteadValueItem?.SetVisible(i), this.CurrentValueItem?.SetVisible(!i && this.d0m && !this.hkm), i || (e = this.hkm ? "HonamiStory_QuickUnloadAll" : "HonamiStory_BackpackSort", this.Vmi?.SetLocalTextNew(e)), this.Vmi?.SetUiActive(!i), this.Fmi?.SetUiActive(this.hkm && !i), this.Vmi?.SetEnableClick(!t), this.Fmi?.SetEnableClick(!t), t ? HonamiStoryDefine_1.HONAMI_DISABLE_ALPHA : HonamiStoryDefine_1.HONAMI_ENABLE_ALPHA);
         this.Vmi?.GetRootItem().SetAlpha(e), this.Fmi?.GetRootItem().SetAlpha(e)
     }
     RefreshScrollMoveState(t) {
@@ -267,20 +267,20 @@ class HonamiStoryMobileEquipPanel extends HonamiStoryBackpackPanelBase_1.HonamiS
             e = e.GetUIWorldPosition();
         return t ? i.Z > e.Z ? 2 : 1 : i.Z > e.Z ? 1 : 2
     }
-    nIm(t) {
+    SIm(t) {
         var i, e, s;
-        t && (e = this.GetItem(11).GetHeight(), s = this.ContentItem.GetHeight(), i = this.ViewportItem.GetHeight(), this.oIm = e / (s - i), this.rIm = t.Y, e = this.rIm <= this.oIm ? 1 : 0, s = this.rIm <= this.oIm ? 0 : 1, this.n2m = this.rIm <= this.oIm, this.RefreshBottomPanel(), this.ToggleA.SetToggleState(e), this.ToggleB.SetToggleState(s))
+        t && (e = this.GetItem(11).GetHeight(), s = this.ContentItem.GetHeight(), i = this.ViewportItem.GetHeight(), this.yIm = e / (s - i), this.vIm = t.Y, e = this.vIm <= this.yIm ? 1 : 0, s = this.vIm <= this.yIm ? 0 : 1, this.hkm = this.vIm <= this.yIm, this.RefreshBottomPanel(), this.ToggleA.SetToggleState(e), this.ToggleB.SetToggleState(s))
     }
     RefreshNeedQuickAll() {
         var t, i;
         this.GetUiNiagara(12) && (t = this.GetUiNiagara(12).IsUIActiveSelf(), (i = ModelManager_1.ModelManager.HonamiStoryModel.QuickAllCheck()) !== t ? i ? this.SPe.PlayLevelSequenceByName("Tips_Rect") : (this.SPe.StopSequenceByKey("Tips_Rect"), this.GetUiNiagara(12).SetUIActive(!1)) : i || (this.SPe.StopSequenceByKey("Tips_Rect"), this.GetUiNiagara(12).SetUIActive(!1)))
     }
     OnClickedEquipToggle() {
-        var t = this.rIm <= this.oIm ? 1 : 0;
+        var t = this.vIm <= this.yIm ? 1 : 0;
         this.ToggleA.SetToggleState(t), this.xqe.ScrollToTop(void 0, this.GetItem(11), !0)
     }
     OnClickedBackpackToggle() {
-        var t = this.rIm <= this.oIm ? 0 : 1;
+        var t = this.vIm <= this.yIm ? 0 : 1;
         this.ToggleB.SetToggleState(t), this.xqe.ScrollToTop(void 0, this.HXl.GetRootItem(), !0)
     }
 }

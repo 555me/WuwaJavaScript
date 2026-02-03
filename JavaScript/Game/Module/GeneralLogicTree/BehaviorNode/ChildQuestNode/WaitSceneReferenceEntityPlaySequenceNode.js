@@ -21,7 +21,7 @@ class WaitSceneReferenceEntityPlaySequenceNode extends TickBehaviorNode_1.TickBe
     }
     OnTick(e) {
         var t;
-        this.YJc || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.wDe))?.Entity?.Valid && t.Entity.IsInit && ((t = t.Entity.GetComponent(172)) ? t.IsPlayToMarkFinished(this.$Pe) && this.SubmitNode() : (this.RemoveTimer(), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "WaitSceneReferenceEntityPlaySequenceNode.OnTick:找不到实体身上的SceneItemReferenceComponent组件", ["treeConfigId", this.TreeConfigId], ["nodeId", this.NodeId], ["pbDataId", this.wDe])))
+        this.YJc || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.wDe))?.Entity?.Valid && t.Entity.IsInit && ((t = t.Entity.GetComponent(174)) ? t.IsPlayToMarkFinished(this.$Pe) && this.SubmitNode() : (this.RemoveTimer(), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "WaitSceneReferenceEntityPlaySequenceNode.OnTick:找不到实体身上的SceneItemReferenceComponent组件", ["treeConfigId", this.TreeConfigId], ["nodeId", this.NodeId], ["pbDataId", this.wDe])))
     }
     OnAfterSubmit(e) {
         super.OnAfterSubmit(e), this.YJc = e

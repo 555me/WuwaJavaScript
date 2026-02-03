@@ -69,8 +69,8 @@ class CommonQteModel extends ModelBase_1.ModelBase {
             m.QteGroupId = t, m.Source = n, m.HandleId = this.ZEl++, m.SetGroupConfig(i), m.SuccessCallback = e, m.FailCallback = o, m.ExtraParams = r;
             for (let e = 0; e < i.CommonQteIdSet.Num(); e++) {
                 var s = i.CommonQteIdSet.Get(e),
-                    C = this.CreateQteContext(s, void 0, m.OnContextFail, n, r);
-                C && (C.QteGroupId = t, C.GroupHandleId = m.HandleId, C.GroupContext = m, C.SetGroupConfig(i), m.AddContext(s, C, s === i.MainQteId))
+                    a = this.CreateQteContext(s, void 0, m.OnContextFail, n, r);
+                a && (a.QteGroupId = t, a.GroupHandleId = m.HandleId, a.GroupContext = m, a.SetGroupConfig(i), m.AddContext(s, a, s === i.MainQteId))
             }
             return m
         }
@@ -178,7 +178,7 @@ class CommonQteModel extends ModelBase_1.ModelBase {
     }
     LoadQteResource(e) {
         var t, o;
-        return this.Dod?.has(e) ? [] : (t = [], (o = this.GetQteIconPath(e)) && t.push(this.xod(e, o)), (o = this.GetQteScreenEffectPath(e, 1)) && t.push(this.Uod(e, o)), (o = this.GetQteScreenEffectPath(e, 2)) && t.push(this.Bod(e, o)), (o = this.GetQteCameraShakePath(e)) && t.push(this.kod(e, o)), (o = this.GetQteScaleCurvePath(e)) && t.push(this.s3d(e, o)), t)
+        return this.Dod?.has(e) ? [] : (t = [], (o = this.GetQteIconPath(e)) && t.push(this.xod(e, o)), (o = this.GetQteScreenEffectPath(e, 1)) && t.push(this.Uod(e, o)), (o = this.GetQteScreenEffectPath(e, 2)) && t.push(this.Bod(e, o)), (o = this.GetQteCameraShakePath(e)) && t.push(this.kod(e, o)), (o = this.GetQteGamepadShakePath(e)) && t.push(this.XCg(e, o)), (o = this.GetQteScaleCurvePath(e)) && t.push(this.s3d(e, o)), t)
     }
     GetQteIconPath(t) {
         t = this.GetCommonQteConfig(t);
@@ -194,6 +194,10 @@ class CommonQteModel extends ModelBase_1.ModelBase {
     GetQteCameraShakePath(e) {
         var e = this.GetCommonQteConfig(e);
         return (e = e && e.ExtraConfig.CameraShake.ToAssetPathName()) && "None" !== e ? e : void 0
+    }
+    GetQteGamepadShakePath(e) {
+        var e = this.GetCommonQteConfig(e);
+        return (e = e && e.ExtraConfig.GamepadShake.ToAssetPathName()) && "None" !== e ? e : void 0
     }
     GetQteScaleCurvePath(e) {
         var e = this.GetCommonQteConfig(e);
@@ -227,6 +231,13 @@ class CommonQteModel extends ModelBase_1.ModelBase {
         return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.Class, e => {
             var t;
             e ? ((t = this.GetQteResource(o, !0)) && (t.CameraShake = e), r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE震屏效果加载失败", ["path", n]), r.SetResult(!1))
+        }, 100), r.Promise
+    }
+    async XCg(o, n) {
+        const r = new CustomPromise_1.CustomPromise;
+        return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.KuroForceFeedbackEffect, e => {
+            var t;
+            e ? ((t = this.GetQteResource(o, !0)) && (t.GamepadShake = e), r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 18, "QTE手柄震动效果加载失败", ["path", n]), r.SetResult(!1))
         }, 100), r.Promise
     }
     async s3d(o, n) {

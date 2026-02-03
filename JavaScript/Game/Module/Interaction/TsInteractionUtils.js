@@ -24,7 +24,6 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiManager_1 = require("../../Ui/UiManager"),
     WaitEntityTask_1 = require("../../World/Define/WaitEntityTask"),
     ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine"),
-    FlowController_1 = require("../Plot/Flow/FlowController"),
     ReconnectDefine_1 = require("../ReConnect/ReconnectDefine"),
     ResourceManagerController_1 = require("../ResManager/ResourceManagerController"),
     InteractConfirmController_1 = require("./SecondConfirm/InteractConfirmController");
@@ -40,7 +39,7 @@ class TsInteractionUtils {
     }
     static HandleInteractionOptionNew(t, n) {
         if (this.q_i) n.OnInteractActionEnd && n.OnInteractActionEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "当前正在等待交互协议返回，无法继续发送交互请求");
-        else switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DynamicInteractServerResponse, t.Guid), 3 !== t.OptionType && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(71)?.CollectSampleAndSend(!0), t.DelayRemove ? 3 : t.OptionType) {
+        else switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DynamicInteractServerResponse, t.Guid), 3 !== t.OptionType && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(73)?.CollectSampleAndSend(!0), t.DelayRemove ? 3 : t.OptionType) {
             case 0:
                 this.q_i = !0, n.HandleInteractRequest();
                 var e = t.InstanceId - 1;
@@ -62,7 +61,7 @@ class TsInteractionUtils {
                 if ("Flow" === t.Type.Type) {
                     var e = t.Type,
                         i = LevelGeneralContextDefine_1.EntityContext.Create(n.EntityId);
-                    e && FlowController_1.FlowController.StartFlow(e.Flow.FlowListName, e.Flow.FlowId, e.Flow.StateId, i), n?.OnInteractActionEnd && n.OnInteractActionEnd()
+                    e && ControllerHolder_1.ControllerHolder.FlowController.StartFlow(e.Flow.FlowListName, e.Flow.FlowId, e.Flow.StateId, i), n?.OnInteractActionEnd && n.OnInteractActionEnd()
                 } else if ("Actions" === t.Type.Type) {
                     n?.HandleInteractClientAction();
                     let e = t.Context;
@@ -128,7 +127,7 @@ class TsInteractionUtils {
             if (t) {
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
                 if (t) {
-                    t = t.Entity.GetComponent(207);
+                    t = t.Entity.GetComponent(209);
                     if (t) {
                         t = t.GetInteractController();
                         if (t) {
@@ -174,11 +173,11 @@ class TsInteractionUtils {
                 for (const _ of t)
                     if (r === _.OptionIndex && o === _.CurInstConfigId) {
                         var a = Vector_1.Vector.Create(_.TargetPosition[0], _.TargetPosition[1], _.TargetPosition[2]),
-                            [l, s] = ResourceManagerController_1.ResourceManagerController.IsBlockResourceDownloaded(_.TargetMapConfigId, a);
-                        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "交互实体确认需要进行拦截检测", ["EntityId", n?.Id], ["PdDataId", i.GetPbDataId()], ["OptionIndex", r], ["CurDungeonId", o], ["TargetDungeonId", _.TargetMapConfigId], ["TargetPosition", a], ["Result", l], ["needReLogin", s]), !l) return (a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(405)).FunctionMap.set(1, () => {
+                            [s, l] = ResourceManagerController_1.ResourceManagerController.IsBlockResourceDownloaded(_.TargetMapConfigId, a);
+                        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "交互实体确认需要进行拦截检测", ["EntityId", n?.Id], ["PdDataId", i.GetPbDataId()], ["OptionIndex", r], ["CurDungeonId", o], ["TargetDungeonId", _.TargetMapConfigId], ["TargetPosition", a], ["Result", s], ["needReLogin", l]), !s) return (a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(405)).FunctionMap.set(1, () => {
                             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.InvalidTeleportPosition)
                         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(a), !0;
-                        if (s) return ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm(), !0
+                        if (l) return ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm(), !0
                     }
             }
         }

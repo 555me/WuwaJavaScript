@@ -74,7 +74,7 @@ class PhantomArenaHandArea extends UiPanelBase_1.UiPanelBase {
         for (const e of a) t.push(this.ru1(e));
         await Promise.all(t), this.iu1()
     }
-    async UIf(a) {
+    async ERf(a) {
         let t = 1;
         var e = [],
             i = [];
@@ -84,14 +84,14 @@ class PhantomArenaHandArea extends UiPanelBase_1.UiPanelBase {
         for (const n of this.CardMap.values()) n.GetCard().Data.IsField && (i.push(n.PlayStartTimeLocationTween(a, r * PhantomArenaDefine_1.PLAY_STARTTIME_CARD_TWEEN_DELAY)), r++);
         await Promise.all(i)
     }
-    async xIf(a) {
+    async IRf(a) {
         var t = [];
         let e = 1;
         for (const i of this.CardMap.values()) i.IsNoAllowDiscard() || (t.push(i.PlayStartTimeLocationTween(a, e * PhantomArenaDefine_1.PLAY_STARTTIME_CARD_TWEEN_DELAY)), e++);
         await Promise.all(t)
     }
     async knu(a) {
-        this.IsFirstTimeDrawCard ? (this.IsFirstTimeDrawCard = !1, await this.UIf(a)) : await this.xIf(a)
+        this.IsFirstTimeDrawCard ? (this.IsFirstTimeDrawCard = !1, await this.ERf(a)) : await this.IRf(a)
     }
     async Onu(a) {
         var t = [];

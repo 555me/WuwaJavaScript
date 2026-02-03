@@ -25,7 +25,7 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase {
     ExecuteWhenEntitiesReady() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.pDe.EntityId);
         if (t?.IsInit) {
-            var o = t.Entity.GetComponent(47);
+            var o = t.Entity.GetComponent(49);
             if (o) {
                 let e = void 0;
                 switch (this.pDe.Target.Type) {
@@ -49,7 +49,7 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase {
                         i = Rotator_1.Rotator.Create(),
                         r = (e.Subtraction(n.ActorLocationProxy, r), r.ToOrientationRotator(i), i.Pitch = 0, i.Roll = 0, Protocol_1.Aki.Protocol.ecs.create()),
                         s = Protocol_1.Aki.Protocol.Zks.create();
-                    s.F4n = t.CreatureDataId, s.P5n = n.ActorLocationProxy, s.g8n = i, r.iVn = [s], Net_1.Net.Send(27928, r), this.IsAsync ? (o.PerformTurn(2, {
+                    s.F4n = t.CreatureDataId, s.P5n = n.ActorLocationProxy, s.g8n = i, r.iVn = [s], Net_1.Net.Send(27349, r), this.IsAsync ? (o.PerformTurn(2, {
                         TargetLocation: e
                     }), this.FinishExecute(!0)) : (this.sDe = t, EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity, this.zpe), o.PerformTurn(2, {
                         TargetLocation: e

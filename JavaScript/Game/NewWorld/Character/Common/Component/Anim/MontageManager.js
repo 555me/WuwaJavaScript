@@ -138,14 +138,16 @@ class MontageManager {
     }
     uj_(t = !0) {
         const e = this.hJ,
-            i = (this.hJ++, this.j7l !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.j7l), this.sj_),
-            s = (this.j7l = ResourceSystem_1.ResourceSystem.InvalidId, this.r1t = 0, this.sj_ = void 0, this.aj_ = void 0, this.nj_),
-            h = this.ej_;
-        this.nj_ = void 0, this.ej_ = void 0, i || (this.hj_ ? this.lj_.Push(() => {
-            s?.(void 0)
-        }) : s?.(void 0)), this.hj_ ? this.lj_.Push(() => {
-            h?.(i, t), EventSystem_1.EventSystem.EmitWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop, e)
-        }) : (h?.(i, t), EventSystem_1.EventSystem.EmitWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop, e))
+            i = (this.hJ++, this.j7l !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.j7l), this.sj_);
+        var s = !this.sj_ && !this.aj_;
+        this.j7l = ResourceSystem_1.ResourceSystem.InvalidId, this.r1t = 0, this.sj_ = void 0, this.aj_ = void 0;
+        const h = this.nj_,
+            a = this.ej_;
+        this.nj_ = void 0, this.ej_ = void 0, s || (i || (this.hj_ ? this.lj_.Push(() => {
+            h?.(void 0)
+        }) : h?.(void 0)), this.hj_ ? this.lj_.Push(() => {
+            a?.(i, t), EventSystem_1.EventSystem.EmitWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop, e)
+        }) : (a?.(i, t), EventSystem_1.EventSystem.EmitWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop, e)))
     }
     dj_(e) {
         var i = e.SlotAnimTracks,
@@ -159,6 +161,9 @@ class MontageManager {
     }
     GetRemainDuration(t) {
         return this.hJ !== t ? 0 : this.r1t
+    }
+    GetCurrentMontage() {
+        return ObjectUtils_1.ObjectUtils.IsValid(this.sj_) ? this.sj_ : void 0
     }
 }
 exports.MontageManager = MontageManager;

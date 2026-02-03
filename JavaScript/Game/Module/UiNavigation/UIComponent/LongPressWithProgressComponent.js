@@ -7,28 +7,28 @@ const TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     HotKeyComponent_1 = require("./HotKeyComponent");
 class LongPressWithProgressComponent extends HotKeyComponent_1.HotKeyComponent {
     constructor() {
-        super(...arguments), this.gct = void 0, this.HLf = () => {
+        super(...arguments), this.gct = void 0, this.ikf = () => {
             var e = this.OnGetProgress();
             if (this.IsPress) {
-                if (1 <= e) return this.CurComponent?.SetLongPressState(0), this.ReleaseWithoutCheck(), void this.jLf()
-            } else if (e <= 0) return this.CurComponent?.SetLongPressState(0), void this.jLf();
+                if (1 <= e) return this.CurComponent?.SetLongPressState(0), this.ReleaseWithoutCheck(), void this.rkf()
+            } else if (e <= 0) return this.CurComponent?.SetLongPressState(0), void this.rkf();
             this.CurComponent?.SetLongPressState(e)
         }
     }
-    $Lf() {
-        this.gct || (this.gct = TimerSystem_1.GameplayTimerSystem.Forever(this.HLf, TimerSystem_1.MIN_TIME))
+    okf() {
+        this.gct || (this.gct = TimerSystem_1.GameplayTimerSystem.Forever(this.ikf, TimerSystem_1.MIN_TIME))
     }
     OnPress(e) {
-        UiNavigationNewController_1.UiNavigationNewController.SimulationPointDown(e.BindButtonTag), this.$Lf()
+        UiNavigationNewController_1.UiNavigationNewController.SimulationPointDown(e.BindButtonTag), this.okf()
     }
     OnRelease(e) {
         UiNavigationNewController_1.UiNavigationNewController.SimulationPointUp(e.BindButtonTag)
     }
-    jLf() {
+    rkf() {
         this.gct && (TimerSystem_1.GameplayTimerSystem.Remove(this.gct), this.gct = void 0)
     }
     OnClear() {
-        this.jLf()
+        this.rkf()
     }
     OnGetProgress() {
         return 0

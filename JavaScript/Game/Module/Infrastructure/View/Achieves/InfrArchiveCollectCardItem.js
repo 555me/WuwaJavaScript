@@ -12,12 +12,12 @@ const UE = require("ue"),
     InfrastructureController_1 = require("../../InfrastructureController");
 class InfrArchiveCollectCardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.cTf = 0, this.Y3m = () => {
-            var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.cTf),
+        super(...arguments), this.ZLf = 0, this.f5m = () => {
+            var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.ZLf),
                 e = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r.ItemId);
-            r && e && (ModelManager_1.ModelManager.InfrastructureModel.GetArchiveIsUnRead(this.cTf) && InfrastructureController_1.InfrastructureController.RequestInfrArchiveReadRequest([this.cTf]), ControllerHolder_1.ControllerHolder.InfoDisplayController.OpenInfoDisplay(r.InfoDisplayId, void 0, void 0, !1, UiLayerType_1.ELayerType.Pop))
-        }, this.z3m = () => {
-            var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.cTf);
+            r && e && (ModelManager_1.ModelManager.InfrastructureModel.GetArchiveIsUnRead(this.ZLf) && InfrastructureController_1.InfrastructureController.RequestInfrArchiveReadRequest([this.ZLf]), ControllerHolder_1.ControllerHolder.InfoDisplayController.OpenInfoDisplay(r.InfoDisplayId, void 0, void 0, !1, UiLayerType_1.ELayerType.Pop))
+        }, this.g5m = () => {
+            var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.ZLf);
             r && SkipTaskManager_1.SkipTaskManager.RunByConfigId(r.AccessPath)
         }
     }
@@ -35,19 +35,19 @@ class InfrArchiveCollectCardItem extends GridProxyAbstract_1.GridProxyAbstract {
             [9, UE.UIItem],
             [10, UE.UINiagara]
         ], this.BtnBindInfo = [
-            [0, this.Y3m],
-            [4, this.z3m]
+            [0, this.f5m],
+            [4, this.g5m]
         ]
     }
     Refresh(r) {
-        this.cTf = r, this.J3m()
+        this.ZLf = r, this.C5m()
     }
-    J3m() {
-        var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.cTf),
+    C5m() {
+        var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.ZLf),
             e = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r.ItemId),
             i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(r.ItemId),
             e = (this.GetItem(1).SetUIActive(!e), this.GetItem(5).SetUIActive(e), this.SetTextureByPath(i.Icon, this.GetTexture(2)), this.SetTextureByPath(i.Icon, this.GetTexture(6)), this.GetText(7).ShowTextNew(i.Name), ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemQualityPath(i.QualityId));
-        this.SetTextureByPath(e, this.GetTexture(8)), this.GetItem(9).SetUIActive(ModelManager_1.ModelManager.InfrastructureModel.GetArchiveIsUnRead(this.cTf)), this.GetUiNiagara(10).SetNiagaraVarInt("Subuv", r.EffectId)
+        this.SetTextureByPath(e, this.GetTexture(8)), this.GetItem(9).SetUIActive(ModelManager_1.ModelManager.InfrastructureModel.GetArchiveIsUnRead(this.ZLf)), this.GetUiNiagara(10).SetNiagaraVarInt("Subuv", r.EffectId)
     }
 }
 exports.InfrArchiveCollectCardItem = InfrArchiveCollectCardItem;

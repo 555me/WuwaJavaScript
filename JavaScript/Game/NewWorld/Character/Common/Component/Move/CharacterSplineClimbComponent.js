@@ -47,7 +47,7 @@ class SplineRuntime {
 }
 let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class CharacterSplineClimbComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.oRe = void 0, this.RWr = void 0, this.Lie = void 0, this.Gce = void 0, this.D2d = void 0, this.U2d = void 0, this.x2d = Vector_1.Vector.Create(), this.rRe = void 0, this.B2d = 0, this.mWi = void 0, this.k2d = !1, this.kKd = 0, this.mZd = !1, this.cOm = !1, this.ZQl = Transform_1.Transform.Create(), this.O2d = Vector_1.Vector.Create(), this.Due = Vector_1.Vector.Create(), this.Ele = Rotator_1.Rotator.Create(), this.Mme = Transform_1.Transform.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.e7o = Quat_1.Quat.Create(), this.q2d = t => {
+        super(...arguments), this.Hte = void 0, this.oRe = void 0, this.RWr = void 0, this.Lie = void 0, this.Gce = void 0, this.D2d = void 0, this.U2d = void 0, this.x2d = Vector_1.Vector.Create(), this.rRe = void 0, this.B2d = 0, this.mWi = void 0, this.k2d = !1, this.kKd = 0, this.mZd = !1, this.bGm = !1, this.ZQl = Transform_1.Transform.Create(), this.O2d = Vector_1.Vector.Create(), this.Due = Vector_1.Vector.Create(), this.Ele = Rotator_1.Rotator.Create(), this.Mme = Transform_1.Transform.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.e7o = Quat_1.Quat.Create(), this.q2d = t => {
             this.SRa(t)
         }, this.bpr = () => {
             this.ExitSplineClimb("OnTeleportStart", !0, !1)
@@ -64,7 +64,7 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         return CharacterSplineClimbComponent_1.k2u || (CharacterSplineClimbComponent_1.k2u = CharacterSplineClimbComponent_1.wX1()), CharacterSplineClimbComponent_1.k2u
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.RWr = this.Entity.CheckGetComponent(35), this.oRe = this.Entity.CheckGetComponent(186), this.Lie = this.Entity.CheckGetComponent(215), this.Gce = this.Entity.CheckGetComponent(187), this.rRe = this.oRe?.MainAnimInstance, !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.RWr = this.Entity.CheckGetComponent(36), this.oRe = this.Entity.CheckGetComponent(188), this.Lie = this.Entity.CheckGetComponent(217), this.Gce = this.Entity.CheckGetComponent(189), this.rRe = this.oRe?.MainAnimInstance, !0
     }
     OnEnd() {
         return this.kre(), !0
@@ -80,12 +80,12 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         });
         for (const s of this.OPt.Tags) this.Lie?.AddTag(s);
         this.Ore();
-        i = this.Entity?.GetComponent(40);
+        i = this.Entity?.GetComponent(42);
         i && i.StopAllSkills("开始样条跑墙"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "[CharacterSplineClimbComponent] 开始样条跑墙"), this.D2d = e, this.k2d = !0, GlobalData_1.GlobalData.IsPlayInEditor && CharacterSplineClimbComponent_1.wX1(), this.nz1() && this.Gce?.SetLockedRotation(!1), this.RWr && (this.kKd = this.RWr.Disable("样条跑墙开始")), this.Due.DeepCopy(this.Hte.ActorLocationProxy), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 82, "开始样条跑墙", ["SourceLength", this.U2d?.SourceSpline.GetSplineLength()], ["DistanceInSource", this.U2d?.DistanceInSource], ["SourceLengthUe", this.U2d?.SourceSplineUe?.GetSplineLength()], ["SplineLocation", this.U2d?.SourceSpline.SplineTransform.GetLocation()])
     }
     ExitSplineClimb(t, i = !0, e = !0) {
         this.kre(), this.RWr && (this.RWr.Enable(this.kKd, "样条跑墙结束"), this.kKd = 0);
-        var s, h = this.Entity.GetComponent(184).PositionState,
+        var s, h = this.Entity.GetComponent(186).PositionState,
             e = !e || this.nz1(),
             n = i && e && (h === CharacterUnifiedStateTypes_1.ECharPositionState.Air || h === CharacterUnifiedStateTypes_1.ECharPositionState.Climb),
             i = i && h === CharacterUnifiedStateTypes_1.ECharPositionState.Climb;
@@ -111,10 +111,10 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         this.U2d.DistanceInSource = t
     }
     Ore() {
-        this.cOm || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSplineClimb, this.q2d), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa), this.cOm = !0)
+        this.bGm || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSplineClimb, this.q2d), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa), this.bGm = !0)
     }
     kre() {
-        this.cOm && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSplineClimb, this.q2d), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa), this.cOm = !1)
+        this.bGm && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSplineClimb, this.q2d), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa), this.bGm = !1)
     }
     SRa(e) {
         var s = this.U2d;
@@ -199,5 +199,5 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         return void 0 !== this.Lie && this.Lie.HasTag(-869438579)
     }
 };
-CharacterSplineClimbComponent.k2u = void 0, CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(326)], CharacterSplineClimbComponent), exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
+CharacterSplineClimbComponent.k2u = void 0, CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(328)], CharacterSplineClimbComponent), exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
 //# sourceMappingURL=CharacterSplineClimbComponent.js.map

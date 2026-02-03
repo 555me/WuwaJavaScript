@@ -18,7 +18,7 @@ class GenericLayout {
             this.UnBindLateUpdate()
         }, this.IsRefreshAsync = e, this.IsGridShowWhenCreate = r, this.eGe = t, this.eGe.GetOwner().OnDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)?.GetOwner(), this.fGo && (this.fGo.GetUIItem().SetUIActive(!1), this.uGo = new ScrollViewDelegate_1.ScrollViewDelegate(i), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController())
     }
-    get Rjt() {
+    get IsLock() {
         return this.pjt
     }
     Ujt() {
@@ -86,7 +86,7 @@ class GenericLayout {
     }
     RefreshByData(t, i, s = !1) {
         var e;
-        this.Rjt ? (e = new OperationParam(t, i, s), this.gWt.Push(e)) : (this.Ujt(), this.RefreshByDataAsync(t, s).finally(() => {
+        this.IsLock ? (e = new OperationParam(t, i, s), this.gWt.Push(e)) : (this.Ujt(), this.RefreshByDataAsync(t, s).finally(() => {
             i?.(), this.Jft()
         }))
     }

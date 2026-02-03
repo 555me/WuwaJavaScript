@@ -12,17 +12,17 @@ class PerformMachine {
     constructor(t) {
         this.ph_ = t, this.NUe = 0, this.Modes = new Map, this.bj_ = 0, this.jG1 = new Map, this.CurrentAction = void 0, this.EntityHandle = void 0, this.wj_ = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[PerformMachine] 执行行为-完毕", ["id", this.CurrentAction.Id], ["name", this.CurrentAction.constructor.name], ["PbDataId", this.EntityHandle.PbDataId], ["valid", this.CurrentAction.IsValid]), PerformActionCenter_1.PerformActionPool.ReturnAction(this.CurrentAction), this.CurrentAction = void 0, this.bl()
-        }, this.yKm = t => {
+        }, this.VYm = t => {
             t && this.bl()
         }
     }
     Init() {
-        this.Modes.set(1, new PerformMode_1.PlotMode(1, this.ph_, this)), this.Modes.set(2, new PerformMode_1.ActionMode(2, this.ph_, this)), this.Modes.set(3, new PerformMode_1.EcologyMode(3, this.ph_, this)), this.EntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.ph_.Entity.Id), EventSystem_1.EventSystem.AddWithTarget(this.ph_.Entity, EventDefine_1.EEventName.AnimCompActiveStateChange, this.yKm)
+        this.Modes.set(1, new PerformMode_1.PlotMode(1, this.ph_, this)), this.Modes.set(2, new PerformMode_1.ActionMode(2, this.ph_, this)), this.Modes.set(3, new PerformMode_1.EcologyMode(3, this.ph_, this)), this.EntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.ph_.Entity.Id), EventSystem_1.EventSystem.AddWithTarget(this.ph_.Entity, EventDefine_1.EEventName.AnimCompActiveStateChange, this.VYm)
     }
     Clear() {
         this.Modes.forEach(t => {
             t.Clear()
-        }), this.Modes.clear(), this.CurrentAction && PerformActionCenter_1.PerformActionPool.ReturnAction(this.CurrentAction), this.CurrentAction = void 0, this.jG1.clear(), this.EntityHandle = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.ph_.Entity, EventDefine_1.EEventName.AnimCompActiveStateChange, this.yKm)
+        }), this.Modes.clear(), this.CurrentAction && PerformActionCenter_1.PerformActionPool.ReturnAction(this.CurrentAction), this.CurrentAction = void 0, this.jG1.clear(), this.EntityHandle = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.ph_.Entity, EventDefine_1.EEventName.AnimCompActiveStateChange, this.VYm)
     }
     CleanAction() {
         this.CurrentAction && (PerformActionCenter_1.PerformActionPool.ReturnAction(this.CurrentAction), this.CurrentAction = void 0), this.Modes.forEach(t => {
@@ -46,7 +46,7 @@ class PerformMachine {
     }
     bl() {
         var i;
-        if (!this.CurrentAction?.IsAtomic && this.ph_.Entity.GetComponent(45)?.Active) {
+        if (!this.CurrentAction?.IsAtomic && this.ph_.Entity.GetComponent(47)?.Active) {
             let t = !0;
             0 !== this.bj_ && this.Modes.get(this.bj_).CheckExit() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[PerformMachine] 状态切换-退出 [1-Plot 2-Action 3-Ecology]", ["mode", this.bj_], ["PbDataId", this.EntityHandle.PbDataId]), this.bj_ = 0), (t = 0 === this.bj_ ? this.Rj_(1) || this.Rj_(2) || this.Rj_(3) : t) && (i = this.Modes.get(this.bj_).PopAction()) && (this.jG1.delete(i.Id), this.CurrentAction && (this.CurrentAction.IsPersistent && this.CurrentAction.Mode !== this.bj_ ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[PerformMachine] 执行行为-打断并入栈", ["id", this.CurrentAction.Id], ["name", this.CurrentAction.constructor.name], ["PbDataId", this.EntityHandle.PbDataId]), this.CurrentAction.Interrupt(), this.jG1.set(i.Id, i), this.Modes.get(this.CurrentAction.Mode).PushAction(this.CurrentAction, !0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[PerformMachine] 执行行为-中止", ["id", this.CurrentAction.Id], ["name", this.CurrentAction.constructor.name], ["PbDataId", this.EntityHandle.PbDataId]), PerformActionCenter_1.PerformActionPool.ReturnAction(this.CurrentAction))), this.CurrentAction = void 0, this.Aj_(i), this.bl())
         }

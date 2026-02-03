@@ -34,7 +34,7 @@ const Stats_1 = require("../../../../../../Core/Common/Stats"),
 let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOnComponent_1.BaseLockOnComponent {
     constructor() {
         super(...arguments), this.SSa = Stats_1.Stat.Create("CharacterLockOnComponent.StatTickMoveDir"), this.ESa = Stats_1.Stat.Create("CharacterLockOnComponent.StatTickCurrentInfo"), this.ySa = Stats_1.Stat.Create("CharacterLockOnComponent.StatCheck"), this.Hte = void 0, this.HBr = void 0, this.RSo = void 0, this.m1t = void 0, this.I3r = t => {
-            t = t.GetComponent(33);
+            t = t.GetComponent(34);
             this.IsLookAt = t.IsLookAt, this.IgnoreInfos = t.IgnoreInfos.slice(), this.SetCurrentInfo(t.GetCurrentInfo), this.RestoreIgnoreTarget = t.RestoreIgnoreTarget, this.SetShowTarget(t.ShowTarget, t.ShowTargetSocket)
         }, this._$r = Vector_1.Vector.Create(), this.Zpe = t => {
             var i = this.IsCompensateLockDirection();
@@ -45,13 +45,13 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         }, this.l$r = !1, this.CCa = void 0
     }
     static get Dependencies() {
-        return [184]
+        return [186]
     }
     OnTargetDeadOrRemoved() {
         this.IsLookAt ? this.ForceLookAt(void 0, !1) : this.IsHardLock ? this.t$r(!0) : (this.SetCurrentInfo(void 0), this.SetShowTarget(void 0))
     }
     OnStart() {
-        return super.OnStart(), this.Hte = this.Entity.GetComponent(3), this.CreatureComp = this.Entity.GetComponent(0), this.SetLockOnConfig(this.CreatureComp.GetRoleConfig()?.LockOnDefaultId ?? 0, this.CreatureComp.GetRoleConfig()?.LockOnLookOnId ?? 0), this.HBr = this.Entity.GetComponent(184), this.RSo = this.Entity.GetComponent(65), this.m1t = this.Entity.GetComponent(183), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), this.TagComponent.ListenForTagAddOrRemove(483118073, this.a$r), !0
+        return super.OnStart(), this.Hte = this.Entity.GetComponent(3), this.CreatureComp = this.Entity.GetComponent(0), this.SetLockOnConfig(this.CreatureComp.GetRoleConfig()?.LockOnDefaultId ?? 0, this.CreatureComp.GetRoleConfig()?.LockOnLookOnId ?? 0), this.HBr = this.Entity.GetComponent(186), this.RSo = this.Entity.GetComponent(67), this.m1t = this.Entity.GetComponent(185), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), this.TagComponent.ListenForTagAddOrRemove(483118073, this.a$r), !0
     }
     OnEnd() {
         return super.OnEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), !0
@@ -141,7 +141,7 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         if (this.HardLockConfig) {
             t && this.SVarHardLockedQueue.Clear();
             for (var i = this.DetectAlternativeTargets(this.HardLockConfig, !0); i.length && i.every(t => this.SVarHardLockedQueue.Has(t));) this.SVarHardLockedQueue.Pop();
-            t = this.FindTheBest(this.GetVipList(i, !0), 4, !0, this.HardLockConfig.ToleranceAngle);
+            t = this.FindTheBest(this.GetVipList(i, !0), 4, !0, this.HardLockConfig.ToleranceAngle, 0);
             this.SetCurrentInfo(t), t ? (this.SVarHardLockedQueue.Push(t), this.SetShowTarget(t.EntityHandle, t.SocketName, !0), this.TimeElapsedSinceLastLock = 0, t?.EntityHandle?.Valid && LockOnDebug_1.LockOnDebug.SetDebugArrow(t)) : (this.SetShowTarget(void 0), this.ExitLockDirection())
         }
     }
@@ -150,14 +150,14 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     g$r() {
         var t = this.IsHardLock;
-        this.l$r !== t && (CombatMessage_1.CombatNet.Send(t ? 18965 : 22051, this.Entity, (t ? Protocol_1.Aki.Protocol.Ue_ : Protocol_1.Aki.Protocol.De_).create()), this.l$r = t)
+        this.l$r !== t && (CombatMessage_1.CombatNet.Send(t ? 29003 : 28226, this.Entity, (t ? Protocol_1.Aki.Protocol.Ue_ : Protocol_1.Aki.Protocol.De_).create()), this.l$r = t)
     }
     RefreshCurrentLockState(t, i = "") {
         var s;
         this.GetCurrentInfo?.EntityHandle === t && (t = t?.Entity?.GetComponent(3)) && (s = this.GetCurrentInfo?.SocketName) && s === i && t.LockOnParts.has(s) && ((i = t.LockOnParts.get(s)).HardLockValid || this.ExitLockDirection(), i.SoftLockValid || this.SetShowTarget(void 0))
     }
     SpeedUpCleanTarget() {
-        var t = this.Entity.GetComponent(187);
+        var t = this.Entity.GetComponent(189);
         return !(!(t?.Valid && t.Speed > FightCameraLogicComponent_1.CLEAN_TARGET_SPEED_THRESHOLD) || this.TagComponent.HasTag(-1371021686))
     }
     ResetTarget() {
@@ -180,5 +180,5 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         this.CCa = t
     }
 };
-CharacterLockOnComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(33)], CharacterLockOnComponent), exports.CharacterLockOnComponent = CharacterLockOnComponent;
+CharacterLockOnComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(34)], CharacterLockOnComponent), exports.CharacterLockOnComponent = CharacterLockOnComponent;
 //# sourceMappingURL=CharacterLockOnComponent.js.map

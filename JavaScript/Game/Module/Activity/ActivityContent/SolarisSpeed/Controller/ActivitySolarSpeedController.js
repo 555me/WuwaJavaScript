@@ -54,10 +54,10 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(29645, this.g3_), Net_1.Net.Register(17964, this.C3_)
+        Net_1.Net.Register(18106, this.g3_), Net_1.Net.Register(29423, this.C3_)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29645), Net_1.Net.UnRegister(17964)
+        Net_1.Net.UnRegister(18106), Net_1.Net.UnRegister(29423)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectInstanceIdChallenge, this.U6_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseInstanceEntrancePositively, this.OY_)
@@ -71,8 +71,8 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
     }
     async RequestTeamParkourRewardRequest(e) {
         var r = Proto_TeamParkourRewardRequest.create(),
-            r = (r.w6n = ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId, r.N6n = e, await Net_1.Net.CallAsync(21051, r));
-        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 18432), !1) : (ModelManager_1.ModelManager.SolarSpeedModel.SyncAfterRewardedById(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SolarSpeedRewarded), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId), !0))
+            r = (r.w6n = ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId, r.N6n = e, await Net_1.Net.CallAsync(20732, r));
+        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 26587), !1) : (ModelManager_1.ModelManager.SolarSpeedModel.SyncAfterRewardedById(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SolarSpeedRewarded), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId), !0))
     }
     SyncCurrentChosenLevelId(e) {
         ModelManager_1.ModelManager.SolarSpeedModel.SetCurrentChosenTabInRewardView(e)

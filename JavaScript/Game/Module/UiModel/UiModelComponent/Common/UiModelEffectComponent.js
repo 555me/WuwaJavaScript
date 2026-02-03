@@ -4,7 +4,7 @@ var __decorate = this && this.__decorate || function(t, e, i, s) {
         h = f < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (h = (f < 3 ? o(h) : 3 < f ? o(e, i, h) : o(e, i)) || h);
+        for (var r = t.length - 1; 0 <= r; r--)(o = t[r]) && (h = (f < 3 ? o(h) : 3 < f ? o(e, i, h) : o(e, i)) || h);
     return 3 < f && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule", {
@@ -15,14 +15,13 @@ const UE = require("ue"),
     Rotator_1 = require("../../../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     EffectContext_1 = require("../../../../Effect/EffectContext/EffectContext"),
     EffectSystem_1 = require("../../../../Effect/EffectSystem"),
     GlobalData_1 = require("../../../../GlobalData"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
-    UiModelComponentBase_1 = require("../UiModelComponentBase");
+    UiModelComponentBase_1 = require("../UiModelComponentBase"),
+    UiModelComponentInterface_1 = require("../UiModelComponentInterface");
 class UiModelEffectPlayContext {
     constructor() {
         this.EffectPath = void 0, this.Transform = MathUtils_1.MathUtils.DefaultTransformDouble, this.AttachTargetComponent = void 0, this.Attached = !0, this.AttachLocationOnly = !1, this.SocketName = FNameUtil_1.FNameUtil.EMPTY, this.IsForceShow = !0, this.Location = Vector_1.Vector.ZeroVectorDouble, this.Rotator = Rotator_1.Rotator.ZeroRotator, this.Scale = Vector_1.Vector.OneVectorDouble, this.LocationRule = 0, this.RotationRule = 0, this.ScaleRule = 0, this.EffectType = 1, this.Callback = void 0
@@ -34,13 +33,7 @@ class UiModelEffectPlayContext {
 exports.UiModelEffectPlayContext = UiModelEffectPlayContext;
 let UiModelEffectComponent = class UiModelEffectComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.led = new Set, this.Ywr = new Map, this.Jwr = void 0, this.rb1 = void 0, this.Zla = !0, this.e1a = .5, this.t1a = .5, this.Twr = t => {
-            var e = this.rb1.GetDitherEffectValue();
-            t && !this.Zla && e > this.e1a && (this.Zla = !0, this.SetAllEffectShowState(this.Zla)), !t && this.Zla && (this.Zla = !1, this.SetAllEffectShowState(this.Zla)), t ? this.VCm() : this.jCm()
-        }, this.i1a = t => {
-            var e = this.rb1.GetVisible();
-            t > this.e1a && !this.Zla && e && (this.Zla = !0, this.SetAllEffectShowState(this.Zla)), t < this.t1a && this.Zla && (this.Zla = !1, this.SetAllEffectShowState(this.Zla))
-        }, this.OnAnsBegin = t => {
+        super(...arguments), this.led = new Set, this.Ywr = new Map, this.Jwr = void 0, this.rb1 = void 0, this.Zla = !0, this.e1a = .5, this.t1a = .5, this.OnAnsBegin = t => {
             this.PlayEffectByAnsContext(t)
         }, this.OnAnsEnd = t => {
             var e = t.EffectContext.AnsSlotName;
@@ -51,18 +44,26 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
         this.Jwr = this.Owner.CheckGetComponent(6), this.rb1 = this.Owner.CheckGetComponent(0)
     }
     OnStart() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, this.Twr), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetDitherEffect, this.i1a), this.Jwr?.RegisterAnsTrigger("UiEffectAnsContext", this.OnAnsBegin, this.OnAnsEnd), ControllerHolder_1.ControllerHolder.UiModelEffectController.SetEffectAdditionTimeScaleEnable(!0, this.Owner.Id)
+        this.Jwr?.RegisterAnsTrigger("UiEffectAnsContext", this.OnAnsBegin, this.OnAnsEnd), ControllerHolder_1.ControllerHolder.UiModelEffectController.SetEffectAdditionTimeScaleEnable(!0, this.Owner.Id)
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, this.Twr), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetDitherEffect, this.i1a), ControllerHolder_1.ControllerHolder.UiModelEffectController.SetEffectAdditionTimeScaleEnable(!1, this.Owner.Id), this.DestroyAllEffect()
+        ControllerHolder_1.ControllerHolder.UiModelEffectController.SetEffectAdditionTimeScaleEnable(!1, this.Owner.Id), this.DestroyAllEffect()
+    }
+    OnModelVisibleChange(t) {
+        var e = this.rb1.GetDitherEffectValue();
+        t && !this.Zla && e > this.e1a && (this.Zla = !0, this.SetAllEffectShowState(this.Zla)), !t && this.Zla && (this.Zla = !1, this.SetAllEffectShowState(this.Zla)), t ? this.VCm() : this.jCm()
+    }
+    OnModelDitherEffectChange(t) {
+        var e = this.rb1.GetVisible();
+        t > this.e1a && !this.Zla && e && (this.Zla = !0, this.SetAllEffectShowState(this.Zla)), t < this.t1a && this.Zla && (this.Zla = !1, this.SetAllEffectShowState(this.Zla))
     }
     PlayEffectOnRoot(t, e, i, s) {
         this.PlayEffectByPath(t, e, i, !0, !1, Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVectorDouble, s)
     }
-    PlayEffectByPath(t, i, s, o, f, h, n, r, a, e, c) {
+    PlayEffectByPath(t, i, s, o, f, h, r, n, a, e, c) {
         t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t, "[RoleAnimStateEffectManager.PlayEffect]", e || new EffectContext_1.EffectContext(void 0, i), 1, t => {
             var e, t = EffectSystem_1.EffectSystem.GetEffectActor(t);
-            t && t.IsValid() && (o && !f ? (t.K2_AttachToComponent(i, s, 0, 0, 0, !1), e = new UE.TransformDouble(n, h, r), t.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = i.D_GetSocketTransform(s, 0), t.D_K2_SetActorLocationAndRotation(e.TransformPosition(h), e.TransformRotation(n.Quaternion()).Rotator(), !1, void 0, !0), t.D_SetActorScale3D(r)), t.SetActorHiddenInGame(!this.Zla && !a))
+            t && t.IsValid() && (o && !f ? (t.K2_AttachToComponent(i, s, 0, 0, 0, !1), e = new UE.TransformDouble(r, h, n), t.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = i.D_GetSocketTransform(s, 0), t.D_K2_SetActorLocationAndRotation(e.TransformPosition(h), e.TransformRotation(r.Quaternion()).Rotator(), !1, void 0, !0), t.D_SetActorScale3D(n)), t.SetActorHiddenInGame(!this.Zla && !a))
         }, c);
         return EffectSystem_1.EffectSystem.IsValid(t) && this.led.add(t), t
     }
@@ -118,5 +119,5 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
                 } return !1
     }
 };
-UiModelEffectComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(4)], UiModelEffectComponent), exports.UiModelEffectComponent = UiModelEffectComponent;
+UiModelEffectComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(4)], UiModelEffectComponent), exports.UiModelEffectComponent = UiModelEffectComponent;
 //# sourceMappingURL=UiModelEffectComponent.js.map

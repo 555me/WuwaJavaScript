@@ -10,7 +10,7 @@ const UE = require("ue"),
     BG_ITEM_OFFSETZ = 20;
 class SubPackageDownLoadVersionTipsView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.WWm = new UE.VectorDouble, this.aRo = () => {
+        super(...arguments), this.FKm = new UE.VectorDouble, this.aRo = () => {
             this.SetUiActive(!1)
         }
     }
@@ -26,7 +26,7 @@ class SubPackageDownLoadVersionTipsView extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem(e, i) {
         e = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadVersionByVersion(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.HelpTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.HelpDesc), this.WWm.X = i.X + BG_ITEM_OFFSETX, this.WWm.Z = i.Z + BG_ITEM_OFFSETZ, this.GetItem(1).D_K2_SetWorldLocation(this.WWm, !1, void 0, !1))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.HelpTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.HelpDesc), this.FKm.X = i.X + BG_ITEM_OFFSETX, this.FKm.Z = i.Z + BG_ITEM_OFFSETZ, this.GetItem(1).D_K2_SetWorldLocation(this.FKm, !1, void 0, !1))
     }
 }
 exports.SubPackageDownLoadVersionTipsView = SubPackageDownLoadVersionTipsView;

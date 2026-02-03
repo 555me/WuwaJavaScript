@@ -20,18 +20,18 @@ class MoraleController extends UiControllerBase_1.UiControllerBase {
     }
     static async RequestProgressReward(e) {
         var o = Protocol_1.Aki.Protocol.F91.create(),
-            e = (o.BVn = e ?? [], Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "F91", ["", o]), await Net_1.Net.CallAsync(18430, o));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "N91", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 22133) || ModelManager_1.ModelManager.MoraleModel?.ProtoProgressRewardResponse(e)
+            e = (o.BVn = e ?? [], Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "F91", ["", o]), await Net_1.Net.CallAsync(25800, o));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "N91", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18550) || ModelManager_1.ModelManager.MoraleModel?.ProtoProgressRewardResponse(e)
     }
     static async RequestGetPlayerMoraleAreaId() {
         var e = Protocol_1.Aki.Protocol.duu.create(),
-            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "duu", ["", e]), await Net_1.Net.CallAsync(17183, e));
+            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "duu", ["", e]), await Net_1.Net.CallAsync(28869, e));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "muu", ["", e]), ModelManager_1.ModelManager.MoraleModel?.ProtoMoralePosResponse(e)
     }
     static async RequestGetExplorerBoxTrackList(e) {
         var o = Protocol_1.Aki.Protocol.pUu.create(),
-            e = (o.puu = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Morale", 69, "pUu", ["", o]), await Net_1.Net.CallAsync(27708, o));
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Morale", 69, "vUu", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26122) || ModelManager_1.ModelManager.MoraleModel?.ProtoMoraleTreasureBoxTraceResponse(e)
+            e = (o.puu = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Morale", 69, "pUu", ["", o]), await Net_1.Net.CallAsync(22496, o));
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Morale", 69, "vUu", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15929) || ModelManager_1.ModelManager.MoraleModel?.ProtoMoraleTreasureBoxTraceResponse(e)
     }
 }(exports.MoraleController = MoraleController).k$1 = e => {
     e && ModelManager_1.ModelManager.MoraleModel?.InitData()

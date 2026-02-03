@@ -74,7 +74,7 @@ class WeeklyRogueEntrancePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSeco
         }), this.GetItem(8).SetUIActive(!0), this.RewardsView.RebuildRewardsByData(e))
     }
     x2o() {
-        this.jqe(), this.h4i(), this.hea(), this.Kbf(), this.IRe && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe), this.IRe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+        this.jqe(), this.h4i(), this.hea(), this.vDf(), this.IRe && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe), this.IRe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
             this.h4i()
         }, 1e3)
     }
@@ -91,7 +91,7 @@ class WeeklyRogueEntrancePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSeco
         var e, i = ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityData;
         i && (this.U2o.AddItemToLayout([ROGUE_SCORE_KEY]), (e = this.U2o.GetLayoutItemByKey(ROGUE_SCORE_KEY)).SetIconVisible(!1), e.SetStarVisible(!1), i = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("WeRogueMapScoreText") ?? "{0}", i.Score.toString(), i.GetCycleConfig().MaxScore.toString()), e.SetRightText(i), i = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_Weekly_Rogue_Week_Score") ?? "", ""), e.SetLeftText(i), e.SetHelpButtonVisible(!1))
     }
-    Kbf() {
+    vDf() {
         var e, i, t = ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityData;
         t && (this.U2o.AddItemToLayout([ROGUE_FREE_COUNT]), (e = this.U2o.GetLayoutItemByKey(ROGUE_FREE_COUNT)).SetIconVisible(!1), e.SetStarVisible(!1), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_WeeklyRogue_FreeTime_Map") ?? "", e.SetLeftText(i), i = t.FreeCount + "/" + t.FreeCountMax, e.SetRightText(i), e.SetHelpButtonVisible(!1))
     }

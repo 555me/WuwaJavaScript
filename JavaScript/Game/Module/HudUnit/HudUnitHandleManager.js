@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.HudUnitHandleManager = void 0;
 const AimHandle_1 = require("./HudUnitHandle/AimHandle"),
+    AiMiSiHudHandle_1 = require("./HudUnitHandle/AiMiSiHudHandle"),
     CameraAimHandle_1 = require("./HudUnitHandle/CameraAimHandle"),
     FlyRaceStrengthHandle_1 = require("./HudUnitHandle/FlyRaceStrengthHandle"),
     FollowShootAimHandle_1 = require("./HudUnitHandle/FollowShootAimHandle"),
@@ -34,7 +35,8 @@ class HudUnitHandleManager {
             [6, FlyRaceStrengthHandle_1.FlyRaceStrengthHandle],
             [7, LuPaAimHandle_1.LuPaAimHandle],
             [8, WeeklyRogueHandle_1.WeeklyRogueHandle],
-            [9, TDFollowShootAimHandle_1.TDFollowShootAimHandle]
+            [9, TDFollowShootAimHandle_1.TDFollowShootAimHandle],
+            [10, AiMiSiHudHandle_1.AiMiSiHudHandle]
         ])
     }
 }

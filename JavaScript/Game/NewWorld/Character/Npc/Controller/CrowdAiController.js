@@ -101,7 +101,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase {
         }
     }
     static SpawnCrowdAiBoid(t, i, s = !0) {
-        return this.IsCrowdAiEnable && !(t >= this.BoidActorSystemPool.length) && (t = this.BoidActorSystemPool[t].SpawnBoidActor(i.ToUeTransformOld(), s) ?? 0) ? (this.CrowdAiBoidIdSet.add(t), Global_1.Global.BaseCharacter?.IsValid() && (s = (((i = Global_1.Global.BaseCharacter.CharacterActorComponent)?.Entity.GetComponent(333))?.BoidComponent)?.BoidId ?? 0) && (this.CurPlayerEntityId = i.Entity.Id, this.CrowdAiSubsystem?.SetWatchingBoidAndJoinGroup(t, s)), t) : 0
+        return this.IsCrowdAiEnable && !(t >= this.BoidActorSystemPool.length) && (t = this.BoidActorSystemPool[t].SpawnBoidActor(i.ToUeTransformOld(), s) ?? 0) ? (this.CrowdAiBoidIdSet.add(t), Global_1.Global.BaseCharacter?.IsValid() && (s = (((i = Global_1.Global.BaseCharacter.CharacterActorComponent)?.Entity.GetComponent(335))?.BoidComponent)?.BoidId ?? 0) && (this.CurPlayerEntityId = i.Entity.Id, this.CrowdAiSubsystem?.SetWatchingBoidAndJoinGroup(t, s)), t) : 0
     }
     static GetRandomExistBoidId() {
         var t;
@@ -163,7 +163,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase {
 }
 exports.CrowdAiController = CrowdAiController, (_a = CrowdAiController).CrowdAiSubsystem = void 0, CrowdAiController.UseParallelUpdate = !1, CrowdAiController.ProxyActor = void 0, CrowdAiController.BoidActorSystemPool = new Array, CrowdAiController.CrowdAiBoidIdSet = new Set, CrowdAiController.CrowdAiSwitch = !1, CrowdAiController.RoleParams = void 0, CrowdAiController.CurPlayerEntityId = 0, CrowdAiController.BoundsUpdateCounter = 0, CrowdAiController.BoundsOrigin = Vector_1.Vector.Create(), CrowdAiController.DelayRemovedProxyActorInfo = void 0, CrowdAiController.DelayRemovedItemSet = new Set, CrowdAiController.TmpVector1 = Vector_1.Vector.Create(), CrowdAiController.OnChangeRole = (t, i) => {
     if (_a.IsCrowdAiEnable && _a.CrowdAiBoidIdSet.size) {
-        var s = (t.Entity?.GetComponent(333))?.BoidComponent;
+        var s = (t.Entity?.GetComponent(335))?.BoidComponent;
         if (s) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 切换玩家实体，更换跟随对象", ["oldEntityId", i?.Id], ["newEntityId", t.Id]), _a.CurPlayerEntityId = t.Id;
             var e = s.BoidId,

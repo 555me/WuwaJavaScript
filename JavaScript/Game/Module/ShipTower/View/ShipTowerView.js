@@ -129,7 +129,7 @@ class ShipTowerView extends UiViewBase_1.UiViewBase {
         return new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat).Promise
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await this.nH_(), await ModelManager_1.ModelManager.ShipTowerModel.CheckInitProto(), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.Usa), this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this._ti), await this.Na_()
+        this.Es_(), await this.nH_(), await ModelManager_1.ModelManager.ShipTowerModel.CheckInitProto(!1), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.Usa), this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this._ti), await this.Na_()
     }
     OnStart() {
         this.i$_ = this.GetItem(24), this.r$_ = this.GetSprite(26), this.o$_ = this.GetSprite(25), this.n$_ = this.GetSprite(27), this.UiScrollViewStage = this.GetScrollViewWithScrollbar(21), this.m$_(), this.f$_(), this.g$_(), this.C$_(), this.UiScrollViewStage.ScrollToEaseType = 28, this.UiScrollViewStage.OnScrollValueChange.Bind(this.Ga_), this.UiScrollViewStage.OnPointerBeginDragCallBack.Bind(this.pKe), this.UiScrollViewStage.OnPointerEndDragCallBack.Bind(this.SKe), this.e$_ = this.UiScrollViewStage.ContentUIItem.GetAnchorOffsetY() ?? 0, this.t$_ = this.e$_, this.Z9_ = this.GetItem(20), this.Ua_ = ConfigManager_1.ConfigManager.ShipTowerConfig.GetAllShowStageCfg(), this.sH_(), this.Fa_(this.e$_), this.bA_(), this.InitCurStageItemPos(), this._rm()

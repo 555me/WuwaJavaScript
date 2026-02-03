@@ -21,7 +21,7 @@ class VisionFetterSort extends CommonSort_1.CommonSort {
                 }
             return 0
         }, this.hUt = (e, r, t) => 0, this.iRt = (e, r, t) => {
-            return e.Id !== r.Id ? (e.Id - r.Id) * (t ? -1 : 1) : 0
+            return e.SortId !== r.SortId ? (e.SortId - r.SortId) * (t ? 1 : -1) : 0
         }
     }
     OnInitSortMap() {

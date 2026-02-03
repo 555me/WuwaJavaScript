@@ -1,17 +1,18 @@
 "use strict";
 var __decorate = this && this.__decorate || function(e, t, i, r) {
-    var s, o = arguments.length,
-        h = o < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, r);
+    var s, h = arguments.length,
+        o = h < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(e, t, i, r);
     else
-        for (var n = e.length - 1; 0 <= n; n--)(s = e[n]) && (h = (o < 3 ? s(h) : 3 < o ? s(t, i, h) : s(t, i)) || h);
-    return 3 < o && h && Object.defineProperty(t, i, h), h
+        for (var n = e.length - 1; 0 <= n; n--)(s = e[n]) && (o = (h < 3 ? s(o) : 3 < h ? s(t, i, o) : s(t, i)) || o);
+    return 3 < h && o && Object.defineProperty(t, i, o), o
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.VehiclePerformComponent = void 0;
 const cpp_1 = require("cpp"),
     UE = require("ue"),
+    Log_1 = require("../../../../Core/Common/Log"),
     Time_1 = require("../../../../Core/Common/Time"),
     QueryTypeDefine_1 = require("../../../../Core/Define/QueryTypeDefine"),
     RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent"),
@@ -21,12 +22,13 @@ const cpp_1 = require("cpp"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     InputEnums_1 = require("../../../Input/InputEnums"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     GameBudgetAllocatorConfigCreator_1 = require("../../../World/Define/GameBudgetAllocatorConfigCreator"),
     BaseVehiclePerformComponent_1 = require("./BaseVehiclePerformComponent");
 let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehiclePerformComponent_1.BaseVehiclePerformComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.AnimComp = void 0, this.MoveComp = void 0, this.TagComp = void 0, this.IsBeingImpacted = !1, this.ImpactedVelocity = Vector_1.Vector.Create(), this.CacheImpactHitResult = void 0, this.SimulatedHitNormal = void 0, this.m$m = 0, this.CollisionVelocity = Vector_1.Vector.Create(), this.HasRoleAndCtrlByMe = !1, this.IsHidePassenger = !1, this.LastActorRotation = Rotator_1.Rotator.Create(), this.VehicleTagListeners = void 0, this.kIc = void 0, this.OnEnterHitCollision = (e, t, i, r, s) => {
+        super(...arguments), this.ActorComp = void 0, this.AnimComp = void 0, this.MoveComp = void 0, this.TagComp = void 0, this.IsBeingImpacted = !1, this.ImpactedVelocity = Vector_1.Vector.Create(), this.CacheImpactHitResult = void 0, this.SimulatedHitNormal = void 0, this.uQm = 0, this.CollisionVelocity = Vector_1.Vector.Create(), this.HasRoleAndCtrlByMe = !1, this.IsHidePassenger = !1, this.LastActorRotation = Rotator_1.Rotator.Create(), this.VehicleTagListeners = void 0, this.kIc = void 0, this.J2g = 0, this.cOg = !1, this.OnEnterHitCollision = (e, t, i, r, s) => {
             this.CacheImpact(s), this.OnHit(s), this.MoveComp?.EnableUeMovementTick("载具受到碰撞")
         }
     }
@@ -38,12 +40,12 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
     }
     OnStart() {
         if (!super.OnStart()) return !1;
-        this.ActorComp = this.Entity.GetComponent(247), this.AnimComp = this.Entity.GetComponent(248), this.MoveComp = this.Entity.GetComponent(249), this.TagComp = this.Entity.GetComponent(215), this.HasRoleAndCtrlByMe = !1;
+        this.ActorComp = this.Entity.GetComponent(247), this.AnimComp = this.Entity.GetComponent(248), this.MoveComp = this.Entity.GetComponent(249), this.TagComp = this.Entity.GetComponent(217), this.HasRoleAndCtrlByMe = !1;
         var e = this.ActorComp?.Owner;
         return e?.IsValid() && e.CapsuleComponent.OnComponentHit.Add(this.OnEnterHitCollision), !!this.InitVehicleConfig()
     }
     OnTick(e) {
-        this.UpdateRotYawSpeed(e), Time_1.Time.Frame !== this.m$m && this.ActorComp?.IsMoveAutonomousProxy && (this.IsBeingImpacted = !1)
+        this.UpdateRotYawSpeed(e), Time_1.Time.Frame !== this.uQm && this.ActorComp?.IsMoveAutonomousProxy && (this.IsBeingImpacted = !1)
     }
     LoadVehicleConfigAsset() {
         if (this.ActorComp?.Actor.VehicleMovementComponent?.IsValid()) return super.LoadVehicleConfigAsset()
@@ -63,7 +65,7 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
             if (r.IsDriver && r.IsRolePassenger()) {
                 i = !0;
                 break
-            } i || this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName, this.Entity.GameBudgetManagedToken, !1), e.GetComponent(3)?.IsRoleAndCtrlByMe && this.RemoveVehicleTagListeners()
+            } i || this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName, this.Entity.GameBudgetManagedToken, !1), e.GetComponent(3)?.IsRoleAndCtrlByMe && this.RemoveVehicleTagListeners(), this.cOg && e.GetComponent(189)?.SetGravityDirect(Vector_1.Vector.DownVectorProxy)
     }
     CheckIfCanLeave() {
         return !0
@@ -99,11 +101,11 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
     OnBulletHit(e, t) {}
     SetGravityDirectForVehicle(e) {
         this.MoveComp.SetGravityDirect(e);
-        for (const t of this.PassengerInfoMap.values())(t.PassengerEntity?.GetComponent(46))?.SetGravityDirectWithoutRotate(e)
+        for (const t of this.PassengerInfoMap.values())(t.PassengerEntity?.GetComponent(48))?.SetGravityDirectWithoutRotate(e)
     }
     SetGravityDirectForVehicleWithoutRotate(e) {
         this.MoveComp.SetGravityDirectWithoutRotate(e);
-        for (const t of this.PassengerInfoMap.values())(t.PassengerEntity?.GetComponent(46))?.SetGravityDirectWithoutRotate(e)
+        for (const t of this.PassengerInfoMap.values())(t.PassengerEntity?.GetComponent(48))?.SetGravityDirectWithoutRotate(e)
     }
     GetVehicleVelocity(e) {
         this.ActorComp && e.DeepCopy(this.ActorComp.ActorVelocityProxy)
@@ -114,12 +116,42 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
         this.ActorComp.SimulatedRotYawSpeed = MathUtils_1.MathUtils.WrapAngle(i - t) / (.001 * e), this.LastActorRotation.DeepCopy(this.ActorComp.ActorRotationProxy)
     }
     CacheImpact(e) {
-        this.ActorComp?.IsMoveAutonomousProxy && (this.m$m = Time_1.Time.Frame, this.IsBeingImpacted = !0, this.ImpactedVelocity.FromUeVector(this.MoveComp.VehicleMovement.Velocity), this.CacheImpactHitResult = e)
+        this.ActorComp?.IsMoveAutonomousProxy && (this.uQm = Time_1.Time.Frame, this.IsBeingImpacted = !0, this.ImpactedVelocity.FromUeVector(this.MoveComp.VehicleMovement.Velocity), this.CacheImpactHitResult = e)
     }
-    SimulatedImpactInfo(e, t, i, r, s, o) {
-        this.CacheImpactHitResult || (this.CacheImpactHitResult = new UE.HitResult), this.SimulatedHitNormal || (this.SimulatedHitNormal = new UE.Vector), this.SimulatedHitNormal.Set(r, s, o), this.CacheImpactHitResult.Normal = this.SimulatedHitNormal, this.ImpactedVelocity.Set(e, t, i)
+    SimulatedImpactInfo(e, t, i, r, s, h) {
+        this.CacheImpactHitResult || (this.CacheImpactHitResult = new UE.HitResult), this.SimulatedHitNormal || (this.SimulatedHitNormal = new UE.Vector), this.SimulatedHitNormal.Set(r, s, h), this.CacheImpactHitResult.Normal = this.SimulatedHitNormal, this.ImpactedVelocity.Set(e, t, i)
     }
-    OnHit(e) {}
+    OnHit(t) {
+        if (this.ConfigInternal?.Asset && this.Driver?.GetComponent(3)?.IsRoleAndCtrlByMe && !(Time_1.Time.NowSeconds <= this.J2g)) {
+            this.TmpVector1.FromUeVector(this.MoveComp.VehicleMovement.Velocity), this.TmpVector2.FromUeVector(t.Normal);
+            t = -this.TmpVector1.DotProduct(this.TmpVector2);
+            if (!(t < 100)) {
+                this.ActorComp.ActorQuatProxy.UnRotateVector(this.TmpVector2, this.TmpVector1);
+                var i = Math.abs(this.TmpVector1.Z) * t,
+                    t = this.TmpVector1.Size2D() * t;
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "Vehicle OnHit", ["Actor", this.ActorComp?.Actor.GetName()], ["HitNormal", this.TmpVector2], ["hitSpeedXy", t], ["hitSpeedZ", i]);
+                let e = !1;
+                (e = this.TagComp?.HasTag(-1636232993) ? i <= t ? this.ChooseCameraShake(this.ConfigInternal.Asset.撞击震屏_第一人称, t) || this.ChooseCameraShake(this.ConfigInternal.Asset.撞击震屏Z_第一人称, i) : this.ChooseCameraShake(this.ConfigInternal.Asset.撞击震屏Z_第一人称, i) || this.ChooseCameraShake(this.ConfigInternal.Asset.撞击震屏_第一人称, t) : i <= t ? this.ChooseCameraShake(this.ConfigInternal.Asset.撞击震屏, t) || this.ChooseCameraShake(this.ConfigInternal.Asset.撞击震屏Z, i) : this.ChooseCameraShake(this.ConfigInternal.Asset.撞击震屏Z, i) || this.ChooseCameraShake(this.ConfigInternal.Asset.撞击震屏, t)) && (this.J2g = Time_1.Time.NowSeconds + this.ConfigInternal.Asset.震屏CD)
+            }
+        }
+    }
+    ChooseCameraShake(t, i) {
+        if (t) {
+            var r = t.Num();
+            for (let e = 0; e < r; ++e) {
+                var s = t.Get(e);
+                if (i < s.Threshold) return !!s.CameraShakeAndForceFeedback && (ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(s.CameraShakeAndForceFeedback, void 0, void 0, void 0, !0), !0)
+            }
+        }
+        return !1
+    }
+    SetVehicleGravityDirect(e, t = !0) {
+        this.MoveComp.SetGravityDirectWithoutRotate(e), this.cOg = t;
+        for (var [, i] of this.PassengerInfoMap) {
+            i = i.PassengerEntity?.GetComponent(189);
+            i && i.SetGravityDirectWithoutRotate(e)
+        }
+    }
 };
 VehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(250)], VehiclePerformComponent), exports.VehiclePerformComponent = VehiclePerformComponent;
 //# sourceMappingURL=VehiclePerformComponent.js.map

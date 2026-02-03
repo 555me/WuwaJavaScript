@@ -32,19 +32,19 @@ const UE = require("ue"),
     SCALE_SPEED = .05;
 let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class SceneItemSunSpiritGearComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.EIe = void 0, this.Hte = void 0, this.Lie = void 0, this.lHf = void 0, this.Ssm = void 0, this.Msm = void 0, this.wzi = Vector_1.Vector.Create(Vector_1.Vector.OneVectorProxy), this.X1t = Vector_1.Vector.Create(Vector_1.Vector.OneVectorProxy), this.Zlf = Transform_1.Transform.Create(), this.e1f = Vector_1.Vector.Create(), this.Esm = () => {
+        super(...arguments), this.EIe = void 0, this.Hte = void 0, this.Lie = void 0, this.Stg = void 0, this.Ssm = void 0, this.Msm = void 0, this.wzi = Vector_1.Vector.Create(Vector_1.Vector.OneVectorProxy), this.X1t = Vector_1.Vector.Create(Vector_1.Vector.OneVectorProxy), this.Y0f = Transform_1.Transform.Create(), this.z0f = Vector_1.Vector.Create(), this.Esm = () => {
             if (!this.EIe?.GetRemoveState() && this.Hte?.GetIsSceneInteractionLoadCompleted()) {
                 if (this.Msm)
-                    for (var [t, i] of this.Msm) this.G0f(t, i);
-                this.t1f(!0)
+                    for (var [t, i] of this.Msm) this.Mvf(t, i);
+                this.J0f(!0)
             }
-        }, this.F0f = () => {
-            this.N0f("SceneItemSunSpiritGearComponent.OnSceneInteractionHide"), this.wzi.DeepCopy(Vector_1.Vector.OneVectorProxy)
-        }, this.Y9f = void 0, this.z9f = t => {
-            this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && this.J9f(t)
-        }, this.V0f = void 0, this._Hf = t => {
-            this.V0f?.IsValid() && this.V0f.KuroTickActorOutside(t)
-        }, this.Z9f = 0
+        }, this.Evf = () => {
+            this.Ivf("SceneItemSunSpiritGearComponent.OnSceneInteractionHide"), this.wzi.DeepCopy(Vector_1.Vector.OneVectorProxy)
+        }, this.veg = void 0, this.yeg = t => {
+            this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && this.Seg(t)
+        }, this.Tvf = void 0, this.Mtg = t => {
+            this.Tvf?.IsValid() && this.Tvf.KuroTickActorOutside(t)
+        }, this.Meg = 0
     }
     OnInitData(t) {
         t = t.GetParam(SceneItemSunSpiritGearComponent_1)[0], t && (this.Ssm = t.PerformConfig), this.EIe = this.Entity.GetComponent(0), t = this.EIe?.ComponentDataMap.get("iom")?.iom, t = t?.nom;
@@ -60,44 +60,44 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
         return !0
     }
     OnInit() {
-        return this.Hte = this.Entity.GetComponent(212), this.Lie = this.Entity.GetComponent(215), this.lHf = this.Entity.GetComponent(148), !0
+        return this.Hte = this.Entity.GetComponent(214), this.Lie = this.Entity.GetComponent(217), this.Stg = this.Entity.GetComponent(150), !0
     }
     OnActivate() {
-        EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Esm) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Esm), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted, this.F0f) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted, this.F0f), this.Hte?.GetIsSceneInteractionLoadCompleted() && this.Esm()
+        EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Esm) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Esm), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted, this.Evf) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted, this.Evf), this.Hte?.GetIsSceneInteractionLoadCompleted() && this.Esm()
     }
     OnEnd() {
-        return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.N0f("SceneItemSunSpiritGearComponent.OnEnd"), !0
+        return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.Ivf("SceneItemSunSpiritGearComponent.OnEnd"), !0
     }
     OnClear() {
         return !0
     }
-    eHf() {
-        this.tHf(), this.Y9f = TimerSystem_1.GameplayTimerSystem.Forever(this.z9f, MANUAL_TICK_INTERVAL)
+    Eeg() {
+        this.Ieg(), this.veg = TimerSystem_1.GameplayTimerSystem.Forever(this.yeg, MANUAL_TICK_INTERVAL)
     }
-    tHf() {
-        this.Y9f?.Valid() && this.Y9f.Remove(), this.Y9f = void 0
+    Ieg() {
+        this.veg?.Valid() && this.veg.Remove(), this.veg = void 0
     }
-    G0f(t, i) {
+    Mvf(t, i) {
         var e, r, s;
-        "ToGearRelativePos" !== this.GetSunSpiritPerformType() || this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && ((s = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataById(t)) ? (e = this.H0f()) ? (r = this.j0f(i)) ? (s = s.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? (s = s.GetCrowdAiBoidId()) ? e.AddRoute(r, s) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到日灵的BoidId", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，日灵非GpuNpc集群表现", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到ProxyActor", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到路由Actor", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到日灵数据", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]))
+        "ToGearRelativePos" !== this.GetSunSpiritPerformType() || this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && ((s = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataById(t)) ? (e = this.bvf()) ? (r = this.wvf(i)) ? (s = s.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? (s = s.GetCrowdAiBoidId()) ? e.AddRoute(r, s) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到日灵的BoidId", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，日灵非GpuNpc集群表现", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到ProxyActor", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到路由Actor", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到日灵数据", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]))
     }
-    $0f(t, i) {
+    Rvf(t, i) {
         var e, r;
-        "ToGearRelativePos" !== this.GetSunSpiritPerformType() || this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && ((e = this.H0f(!1)) ? (r = this.j0f(i)) ? e.RemoveRouteByProxyActor(r) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 机关取消绑定日灵时，找不到绑定的ProxyActor，无法通过ProxyActor解绑", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]), (r = (r = (ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataById(t))?.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? r.GetCrowdAiBoidId() : void 0) ? e.RemoveRouteByBoidId(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 机关取消绑定日灵时，找不到绑定的BoidId，无法通过BoidId解绑", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: 机关取消绑定日灵时，已经拿不到路由Actor，无需再处理解绑", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]))
+        "ToGearRelativePos" !== this.GetSunSpiritPerformType() || this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && ((e = this.bvf(!1)) ? (r = this.wvf(i)) ? e.RemoveRouteByProxyActor(r) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 机关取消绑定日灵时，找不到绑定的ProxyActor，无法通过ProxyActor解绑", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]), (r = (r = (ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataById(t))?.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? r.GetCrowdAiBoidId() : void 0) ? e.RemoveRouteByBoidId(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 机关取消绑定日灵时，找不到绑定的BoidId，无法通过BoidId解绑", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: 机关取消绑定日灵时，已经拿不到路由Actor，无需再处理解绑", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]))
     }
-    H0f(t = !0) {
-        return this.V0f?.IsValid() || (this.V0f = void 0, t && (t = ActorSystem_1.ActorSystem.Get(UE.KuroCrowdAiBoidInstanceSequenceProxyRouter.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.V0f = t?.IsValid() ? t : void 0), this.V0f && (this.uHf() && this.lHf ? (this.V0f.SetKuroOnlyTickOutside(!0), this.V0f.SetActorTickEnabled(!1), this.lHf.RegisterAfterElevatorTickHandler(this, this._Hf)) : (this.V0f.SetKuroOnlyTickOutside(!1), this.V0f.SetActorTickEnabled(!0)))), this.V0f
+    bvf(t = !0) {
+        return this.Tvf?.IsValid() || (this.Tvf = void 0, t && (t = ActorSystem_1.ActorSystem.Get(UE.KuroCrowdAiBoidInstanceSequenceProxyRouter.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.Tvf = t?.IsValid() ? t : void 0), this.Tvf && (this.Etg() && this.Stg ? (this.Tvf.SetKuroOnlyTickOutside(!0), this.Tvf.SetActorTickEnabled(!1), this.Stg.RegisterAfterElevatorTickHandler(this, this.Mtg)) : (this.Tvf.SetKuroOnlyTickOutside(!1), this.Tvf.SetActorTickEnabled(!0)))), this.Tvf
     }
-    N0f(t) {
-        this.V0f?.IsValid() && (this.V0f.ClearRoute(), this.V0f.SetActorTickEnabled(!1), this.V0f.SetKuroOnlyTickOutside(!1), ActorSystem_1.ActorSystem.Put(t, this.V0f)), this.V0f = void 0, this.uHf() && this.lHf && this.lHf.UnRegisterAfterElevatorTickHandlers(this)
+    Ivf(t) {
+        this.Tvf?.IsValid() && (this.Tvf.ClearRoute(), this.Tvf.SetActorTickEnabled(!1), this.Tvf.SetKuroOnlyTickOutside(!1), ActorSystem_1.ActorSystem.Put(t, this.Tvf)), this.Tvf = void 0, this.Etg() && this.Stg && this.Stg.UnRegisterAfterElevatorTickHandlers(this)
     }
-    j0f(t) {
+    wvf(t) {
         if (this.Hte?.GetIsSceneInteractionLoadCompleted()) {
             t = this.Hte.GetReferenceActor("SunSpiritProxy" + t);
             if (t?.IsValid() && t instanceof UE.KuroCrowdAiBoidInstanceSequenceProxy) return t
         }
     }
-    uHf() {
+    Etg() {
         var t = this.EIe?.GetPbEntityInitData();
         return !!t && !!(0, IComponent_1.getComponent)(t.ComponentsData, "LiftComponent")
     }
@@ -105,13 +105,13 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
         return this.Ssm?.Type
     }
     GetSunSpiritSocketLocAndRot(t, i, e) {
-        return !(!this.EIe || !this.Hte || ("ToGearRelativePos" === this.Ssm?.Type && (t = this.j0f(t)) ? (i?.FromUeVector(t.D_K2_GetActorLocation()), e?.FromUeQuat(t.K2_GetActorQuaternion())) : (i?.DeepCopy(this.Hte.ActorLocationProxy), e?.DeepCopy(this.Hte.ActorQuatProxy)), 0))
+        return !(!this.EIe || !this.Hte || ("ToGearRelativePos" === this.Ssm?.Type && (t = this.wvf(t)) ? (i?.FromUeVector(t.D_K2_GetActorLocation()), e?.FromUeQuat(t.K2_GetActorQuaternion())) : (i?.DeepCopy(this.Hte.ActorLocationProxy), e?.DeepCopy(this.Hte.ActorQuatProxy)), 0))
     }
     GetSunSpiritSocketTransform(t, i) {
         if (!this.EIe || !this.Hte) return !1;
         switch (this.Ssm?.Type) {
             case "ToGearRelativePos":
-                var e = this.j0f(t);
+                var e = this.wvf(t);
                 return e ? i.FromUeTransform(e.D_GetTransform()) : (i.FromUeTransform(this.Hte.ActorTransform), i.SetScale3D(Vector_1.Vector.OneVectorProxy)), !0;
             case "ScaleUp":
                 return i.FromUeTransform(this.Hte.ActorTransform), i.SetScale3D(Vector_1.Vector.OneVectorProxy), !0;
@@ -123,31 +123,31 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
         return this.Msm?.size ?? 0
     }
     OnSunSpiritTakeUp(t, i) {
-        this.Msm?.get(t.SunSpiritId) !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关捕获日灵", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritConfigId", t.ConfigId], ["SunSpiritId", t.SunSpiritId]), this.Msm || (this.Msm = new Map), this.Msm.set(t.SunSpiritId, i), this.G0f(t.SunSpiritId, i), this.t1f(!1))
+        this.Msm?.get(t.SunSpiritId) !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关捕获日灵", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritConfigId", t.ConfigId], ["SunSpiritId", t.SunSpiritId]), this.Msm || (this.Msm = new Map), this.Msm.set(t.SunSpiritId, i), this.Mvf(t.SunSpiritId, i), this.J0f(!1))
     }
     OnSunSpiritRelease(t, i) {
-        this.Msm?.has(t.SunSpiritId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关释放日灵", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritConfigId", t.ConfigId], ["SunSpiritId", t.SunSpiritId]), this.Msm?.delete(t.SunSpiritId), this.$0f(t.SunSpiritId, i), this.t1f(!1), this.Msm.size || this.N0f("SceneItemSunSpiritGearComponent.OnSunSpiritRelease 机关持有日灵数量为空"))
+        this.Msm?.has(t.SunSpiritId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关释放日灵", ["GearConfigId", this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritConfigId", t.ConfigId], ["SunSpiritId", t.SunSpiritId]), this.Msm?.delete(t.SunSpiritId), this.Rvf(t.SunSpiritId, i), this.J0f(!1), this.Msm.size || this.Ivf("SceneItemSunSpiritGearComponent.OnSunSpiritRelease 机关持有日灵数量为空"))
     }
-    t1f(t) {
-        this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && "ScaleUp" === this.Ssm?.Type && this.i1f(t)
+    J0f(t) {
+        this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && "ScaleUp" === this.Ssm?.Type && this.Z0f(t)
     }
-    r1f(t) {
+    eCf(t) {
         var i, e;
         "ScaleUp" === this.Ssm?.Type && (i = this.GetNumOfSunSpiritOccupiedByMe(), (e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.EIe?.GetPbDataId())) && e.IsScaleEnabled && e.Transform ? t.Set(e.Transform.Scale?.X ?? 1, e.Transform.Scale?.Y ?? 1, e.Transform.Scale?.Z ?? 1) : t.Set(1, 1, 1), e = i * this.Ssm.Scale, t.AdditionEqual(e))
     }
-    i1f(t) {
+    Z0f(t) {
         var i, e;
-        "ScaleUp" === this.Ssm?.Type && this.Hte && (this.e1f.DeepCopy(this.wzi), this.r1f(this.wzi), Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关缩放", ["GearConfigId", this.EIe?.GetPbDataId()], ["OldScale", this.e1f], ["NewScale", this.wzi], ["bInit", t]), i = this.Z9f, e = this.GetNumOfSunSpiritOccupiedByMe(), this.Z9f = e, t ? this.J9f(0) : this.eHf(), t && this.Ssm.ScaleUpPerformConfig?.IsInitHide && 0 === e ? this.Hte.SetSceneItemActorHide(!0) : this.Hte.SetSceneItemActorHide(!1), this.Zlf.FromUeTransform(this.Hte.ActorTransform), this.Zlf.SetScale3D(Vector_1.Vector.OneVectorProxy), i < e) && (0 === i ? this.Ssm.ScaleUpPerformConfig?.AppearEffectDa && EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, this.Zlf.ToUeTransform(), this.Ssm.ScaleUpPerformConfig.AppearEffectDa, "[SceneItemSunSpiritGearComponent] PlayAppearEffect") : this.Ssm.ScaleUpPerformConfig?.ScaleUpEffectDa && EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, this.Zlf.ToUeTransform(), this.Ssm.ScaleUpPerformConfig.ScaleUpEffectDa, "[SceneItemSunSpiritGearComponent] PlayScaleUpEffect"), this.Ssm.ScaleUpPerformConfig?.ScaleUpPerformTag) && (this.Lie?.HasTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag) && this.Lie.RemoveTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag), this.Lie?.AddTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag))
+        "ScaleUp" === this.Ssm?.Type && this.Hte && (this.z0f.DeepCopy(this.wzi), this.eCf(this.wzi), Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关缩放", ["GearConfigId", this.EIe?.GetPbDataId()], ["OldScale", this.z0f], ["NewScale", this.wzi], ["bInit", t]), i = this.Meg, e = this.GetNumOfSunSpiritOccupiedByMe(), this.Meg = e, t ? this.Seg(0) : this.Eeg(), t && this.Ssm.ScaleUpPerformConfig?.IsInitHide && 0 === e ? this.Hte.SetSceneItemActorHide(!0) : this.Hte.SetSceneItemActorHide(!1), this.Y0f.FromUeTransform(this.Hte.ActorTransform), this.Y0f.SetScale3D(Vector_1.Vector.OneVectorProxy), i < e) && (0 === i ? this.Ssm.ScaleUpPerformConfig?.AppearEffectDa && EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, this.Y0f.ToUeTransform(), this.Ssm.ScaleUpPerformConfig.AppearEffectDa, "[SceneItemSunSpiritGearComponent] PlayAppearEffect") : this.Ssm.ScaleUpPerformConfig?.ScaleUpEffectDa && EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, this.Y0f.ToUeTransform(), this.Ssm.ScaleUpPerformConfig.ScaleUpEffectDa, "[SceneItemSunSpiritGearComponent] PlayScaleUpEffect"), this.Ssm.ScaleUpPerformConfig?.ScaleUpPerformTag) && (this.Lie?.HasTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag) && this.Lie.RemoveTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag), this.Lie?.AddTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag))
     }
-    J9f(i) {
+    Seg(i) {
         if (!this.EIe?.GetRemoveState()) {
             var t = this.Hte?.GetInteractionMainActor();
             if (t?.IsValid()) {
-                if (i <= 0) this.X1t.DeepCopy(this.wzi), this.tHf();
+                if (i <= 0) this.X1t.DeepCopy(this.wzi), this.Ieg();
                 else {
                     var e = this.wzi.X - this.X1t.X;
                     let t = 1;
-                    if (MathUtils_1.MathUtils.IsNearlyZero(e)) return void this.tHf();
+                    if (MathUtils_1.MathUtils.IsNearlyZero(e)) return void this.Ieg();
                     t = MathUtils_1.MathUtils.Clamp(Math.abs(SCALE_SPEED * i / e), 0, 1);
                     i = MathUtils_1.MathUtils.Lerp(this.X1t.X, this.wzi.X, t);
                     this.X1t.Set(i, i, i)
@@ -168,5 +168,5 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
         return t
     }
 };
-SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(334)], SceneItemSunSpiritGearComponent), exports.SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent;
+SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(336)], SceneItemSunSpiritGearComponent), exports.SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent;
 //# sourceMappingURL=SceneItemSunSpiritGearComponent.js.map

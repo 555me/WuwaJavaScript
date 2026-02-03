@@ -31,7 +31,7 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
         return this.Qdn = t || 100, this.Xdn = e.GetDurabilityValue(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "初始化破坏组件完成", ["最大耐久度", this.Qdn], ["当前耐久度", this.Xdn], ["PbDataId", e.GetPbDataId()]), !0
     }
     OnStart() {
-        return this.Xln = this.Entity.GetComponent(163), this.Xln.RegisterComponent(this, this.Lo), this.$dn = e => {
+        return this.Xln = this.Entity.GetComponent(165), this.Xln.RegisterComponent(this, this.Lo), this.$dn = e => {
             this.Zln(e)
         }, EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.$dn), this.Qlt = e => {
             this.Xdn !== e && (this.Xdn = e)
@@ -58,5 +58,5 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
         return this.Qdn
     }
 };
-SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(157)], SceneItemDamageComponent), exports.SceneItemDamageComponent = SceneItemDamageComponent;
+SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(159)], SceneItemDamageComponent), exports.SceneItemDamageComponent = SceneItemDamageComponent;
 //# sourceMappingURL=SceneItemDamageComponent.js.map

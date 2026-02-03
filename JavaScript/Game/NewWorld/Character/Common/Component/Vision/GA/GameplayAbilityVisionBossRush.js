@@ -17,8 +17,8 @@ class GameplayAbilityVisionBossRush extends GameplayAbilityVisionMorph_1.Gamepla
     }
     SetVisionEnable(o, i = this.VisionEntity) {
         ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, o, "GameplayAbilityVisionBossRush.SetVisionEnable", !0);
-        i = this.VisionEntity?.Entity?.GetComponent(59);
-        o ? i?.SetRelationship(this.EntityHandle) : i?.DeleteFollowEntity()
+        i = this.VisionEntity?.Entity?.GetComponent(61);
+        o ? i?.SetRelationship(this.EntityHandle) : i?.RemoveFromAttributeHolder()
     }
 }
 exports.GameplayAbilityVisionBossRush = GameplayAbilityVisionBossRush;

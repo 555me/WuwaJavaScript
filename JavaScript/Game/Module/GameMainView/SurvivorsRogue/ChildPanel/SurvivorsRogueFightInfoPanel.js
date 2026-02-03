@@ -18,7 +18,7 @@ const UE = require("ue"),
     DEFAULT_COMBO_DURATION_TIME = 5e3;
 class SurvivorsRogueFightInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.UUd = void 0, this.xUd = void 0, this.Ubd = void 0, this.Bbd = void 0, this.BUd = void 0, this.Obd = void 0, this.kUd = void 0, this.Gbd = void 0, this.Fbd = void 0, this.Nbd = void 0, this.CKd = void 0, this.jbd = void 0, this.NNd = 0, this.OUd = void 0, this.mNe = 0, this.ztm = 0, this.Jtm = 0, this._fe = !1, this.tHd = !1, this.uqm = 0, this.cqm = !1, this.Qbd = () => {
+        super(...arguments), this.UUd = void 0, this.xUd = void 0, this.Ubd = void 0, this.Bbd = void 0, this.BUd = void 0, this.Obd = void 0, this.kUd = void 0, this.Gbd = void 0, this.Fbd = void 0, this.Nbd = void 0, this.CKd = void 0, this.jbd = void 0, this.NNd = 0, this.OUd = void 0, this.mNe = 0, this.ztm = 0, this.Jtm = 0, this._fe = !1, this.tHd = !1, this.ROm = 0, this.wOm = !1, this.Qbd = () => {
             SurvivorsRogueController_1.SurvivorsRogueController.OpenLeaveInstanceView()
         }, this.xNi = () => {
             UiManager_1.UiManager.OpenView("MenuView")
@@ -79,7 +79,7 @@ class SurvivorsRogueFightInfoPanel extends UiPanelBase_1.UiPanelBase {
         this.RefreshComboNum(0), this.RefreshPositiveArea(0)
     }
     RefreshComboNum(i) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "RefreshComboNum", ["ComboNum", i]), 0 === i ? (this.ztm = 0, this.mNe = 0, this.Kbd(0), this.SetComboAreaActive(!1, 0 < this.uqm), this._fe = !1, this.uqm = 0) : (this.Gbd.SetText(i.toString()), this.Kbd(1), this.SetComboAreaActive(!0, 0 === this.uqm), this._fe = !0, this.uqm = i), this.Ztm(i)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "RefreshComboNum", ["ComboNum", i]), 0 === i ? (this.ztm = 0, this.mNe = 0, this.Kbd(0), this.SetComboAreaActive(!1, 0 < this.ROm), this._fe = !1, this.ROm = 0) : (this.Gbd.SetText(i.toString()), this.Kbd(1), this.SetComboAreaActive(!0, 0 === this.ROm), this._fe = !0, this.ROm = i), this.Ztm(i)
     }
     Ztm(e) {
         var t = ModelManager_1.ModelManager.SurvivorsRogueModel,
@@ -119,7 +119,7 @@ class SurvivorsRogueFightInfoPanel extends UiPanelBase_1.UiPanelBase {
     RefreshPositiveArea(i) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "RefreshPositiveArea", ["Value", i]);
         var e = 0 < i;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.CKd, "SurvivorsCombat_IncomeBuff", Math.ceil(i / 100)), this.SetPositiveAreaActive(e, this.cqm !== e), this.cqm = e
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.CKd, "SurvivorsCombat_IncomeBuff", Math.ceil(i / 100)), this.SetPositiveAreaActive(e, this.wOm !== e), this.wOm = e
     }
     Kbd(i) {
         this.Fbd.bIsUIActive && this.Fbd.SetFillAmount(i)

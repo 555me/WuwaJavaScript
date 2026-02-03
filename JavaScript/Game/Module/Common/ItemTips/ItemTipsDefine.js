@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.TipsHonamiStoryData = exports.TipsAbyssDangoData = exports.TipsCardData = exports.TipsOverPowerData = exports.TipsCharacterData = exports.TipsVisionData = exports.TipsWeaponData = exports.TipsMaterialData = exports.ItemTipsData = void 0;
+}), exports.TipsFurnitureData = exports.TipsHonamiStoryData = exports.TipsAbyssDangoData = exports.TipsCardData = exports.TipsOverPowerData = exports.TipsCharacterData = exports.TipsVisionData = exports.TipsWeaponData = exports.TipsMaterialData = exports.ItemTipsData = void 0;
 const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
     PhantomRarityByRare_1 = require("../../../../Core/Define/ConfigQuery/PhantomRarityByRare"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
@@ -126,15 +126,15 @@ class TipsVisionData extends ItemTipsData {
                 }
             e = t?.GetSubPropShowAttributeList(1);
             if (void 0 !== e)
-                for (const g of e) {
-                    var n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(g.Id),
+                for (const d of e) {
+                    var n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(d.Id),
                         n = {
-                            Id: g.Id,
+                            Id: d.Id,
                             IsMainAttribute: !1,
                             Name: n.Name,
                             IconPath: n.Icon,
-                            Value: g.BaseValue,
-                            IsRatio: g.IsRatio
+                            Value: d.BaseValue,
+                            IsRatio: d.IsRatio
                         };
                     o.push(n)
                 }
@@ -202,4 +202,10 @@ class TipsHonamiStoryData extends ItemTipsData {
     }
 }
 exports.TipsHonamiStoryData = TipsHonamiStoryData;
+class TipsFurnitureData extends ItemTipsData {
+    constructor(t) {
+        super(t), this.ItemType = 8
+    }
+}
+exports.TipsFurnitureData = TipsFurnitureData;
 //# sourceMappingURL=ItemTipsDefine.js.map

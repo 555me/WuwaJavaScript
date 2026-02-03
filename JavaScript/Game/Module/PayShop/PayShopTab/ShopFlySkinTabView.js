@@ -11,7 +11,9 @@ const UE = require("ue"),
     ShopFlySkinData_1 = require("../../Skin/Data/ShopFlySkinData"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
-    LguiUtil_1 = require("../../Util/LguiUtil");
+    LguiUtil_1 = require("../../Util/LguiUtil"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class ShopFlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this._3i = 0, this.bD = 0, this.eGe = void 0, this.oWi = () => new FlySkinItemContent
@@ -29,16 +31,16 @@ class ShopFlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.v4e()
     }
     v4e() {
-        var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this._3i, this.bD),
-            e = new Array;
-        for (const r of t) {
+        var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this._3i, this.bD),
+            t = new Array;
+        for (const s of e) {
             var i = new FlySkinItemContentData,
-                s = ShopFlySkinData_1.ShopFlySkinData.Create(r);
-            i.ShopFlySkinData = s, i.AllData = t, e.push(i)
+                r = ShopFlySkinData_1.ShopFlySkinData.Create(s);
+            i.ShopFlySkinData = r, i.AllData = e, t.push(i)
         }
-        this.eGe.RefreshByData(e, void 0, !0)
+        this.eGe.RefreshByData(t, void 0, !0)
     }
-    RefreshView(t) {}
+    RefreshView(e) {}
 }
 exports.ShopFlySkinTabView = ShopFlySkinTabView;
 class FlySkinItemContentData {
@@ -49,14 +51,16 @@ class FlySkinItemContentData {
 class FlySkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.g31 = void 0, this.NOe = 0, this.zSl = () => {
-            var t = this.g31.AllData,
-                e = new Array;
-            for (const s of t) {
-                var i = ShopFlySkinData_1.ShopFlySkinData.Create(s);
-                e.push(i)
+            var e = this.g31.AllData,
+                t = new Array;
+            for (const h of e) {
+                var i = ShopFlySkinData_1.ShopFlySkinData.Create(h);
+                t.push(i)
             }
-            t = FlySkinBuyDetailViewData_1.FlySkinBuyDetailViewData.Create(e);
-            t.SetIndex(this.NOe), t.SetPreviewTitle("FlySkinShopTitle_Text"), UiManager_1.UiManager.OpenView("FlySkinBuyDetailView", t)
+            var e = FlySkinBuyDetailViewData_1.FlySkinBuyDetailViewData.Create(t),
+                r = (e.SetIndex(this.NOe), e.SetPreviewTitle("FlySkinShopTitle_Text"), t[this.NOe].GetPayShopGoods()),
+                s = new LogReportDefine_1.OnClickPayShopItemLogEvent;
+            s.i_id = r.GetGoodsId(), s.i_shop_id = r.PayShopId, s.i_tab_id = r.GetGoodsData().TabId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(s), UiManager_1.UiManager.OpenView("FlySkinBuyDetailView", e)
         }
     }
     OnRegisterComponent() {
@@ -83,64 +87,64 @@ class FlySkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
             [0, this.zSl]
         ]
     }
-    Refresh(t, e, i) {
-        var s = t.ShopFlySkinData;
-        this.g31 = t, this.NOe = i, this.Zke(s), this.ZSl(), this.eyl(s), this.tyl(s), this.iyl(s), this.ryl(s), this.oyl(s), this.nyl(s), this.syl(s), this.FEl(s), this.VEl(s), this.HEl(s), this.JSl(s), this.nbl(s), this.f7l(s)
+    Refresh(e, t, i) {
+        var r = e.ShopFlySkinData;
+        this.g31 = e, this.NOe = i, this.Zke(r), this.ZSl(), this.eyl(r), this.tyl(r), this.iyl(r), this.ryl(r), this.oyl(r), this.nyl(r), this.syl(r), this.FEl(r), this.VEl(r), this.HEl(r), this.JSl(r), this.nbl(r), this.f7l(r)
     }
-    f7l(t) {
-        t = 1 === t.GetFlySkinData().GetSkinGrade();
-        this.GetItem(17).SetUIActive(t), this.GetItem(16).SetUIActive(t)
+    f7l(e) {
+        e = 1 === e.GetFlySkinData().GetSkinGrade();
+        this.GetItem(17).SetUIActive(e), this.GetItem(16).SetUIActive(e)
     }
-    HEl(t) {
-        t = t.GetCurrentGoodsData().GetIfNeedRemind();
-        this.GetItem(13).SetUIActive(t)
+    HEl(e) {
+        e = e.GetCurrentGoodsData().GetIfNeedRemind();
+        this.GetItem(13).SetUIActive(e)
     }
-    FEl(t) {
-        t = t.GetIfCanBuy();
-        this.GetItem(11).SetUIActive(t)
+    FEl(e) {
+        e = e.GetIfCanBuy();
+        this.GetItem(11).SetUIActive(e)
     }
-    VEl(t) {
-        t = !t.GetIfCanBuy();
-        this.GetItem(12).SetUIActive(t)
+    VEl(e) {
+        e = !e.GetIfCanBuy();
+        this.GetItem(12).SetUIActive(e)
     }
-    Zke(t) {
-        t = t.GetPreviewTextureInPayShop();
-        this.SetTextureByPath(t, this.GetTexture(1))
+    Zke(e) {
+        e = e.GetPreviewTextureInPayShop();
+        this.SetTextureByPath(e, this.GetTexture(1))
     }
     ZSl() {
         this.GetTexture(2)?.SetUIActive(!1)
     }
-    ryl(t) {
-        t ? !t.GetIfDirect() && (t = t.GetPriceData().OriginalPrice) ? (this.GetText(6).SetUIActive(!0), this.GetText(6).SetText(`<s>${t.toString()}</s>`)) : this.GetText(6).SetUIActive(!1) : this.GetText(6).SetText("")
+    ryl(e) {
+        e ? !e.GetIfDirect() && (e = e.GetPriceData().OriginalPrice) ? (this.GetText(6).SetUIActive(!0), this.GetText(6).SetText(`<s>${e.toString()}</s>`)) : this.GetText(6).SetUIActive(!1) : this.GetText(6).SetText("")
     }
-    iyl(t) {
-        var e;
-        t ? t.GetIfDirect() ? (e = t.GetDirectPriceText(), this.GetText(5).SetText(e)) : (e = t.GetPriceData().NowPrice, this.GetText(5).SetText(e.toString())) : this.GetText(5).SetText("")
+    iyl(e) {
+        var t;
+        e ? e.GetIfDirect() ? (t = e.GetDirectPriceText(), this.GetText(5).SetText(t)) : (t = e.GetPriceData().NowPrice, this.GetText(5).SetText(t.toString())) : this.GetText(5).SetText("")
     }
-    syl(t) {
-        var e;
-        t ? (e = t.GetIfDirect(), this.GetTexture(10).SetUIActive(!e), e || (e = t.GetPriceData(), this.SetItemIcon(this.GetTexture(10), e.CurrencyId))) : this.GetTexture(10).SetUIActive(!1)
+    syl(e) {
+        var t;
+        e ? (t = e.GetIfDirect(), this.GetTexture(10).SetUIActive(!t), t || (t = e.GetPriceData(), this.SetItemIcon(this.GetTexture(10), t.CurrencyId))) : this.GetTexture(10).SetUIActive(!1)
     }
-    eyl(t) {
-        t = t.GetPayShopGoods().GetShopTipsText();
-        this.GetText(3).SetText(t)
+    eyl(e) {
+        e = e.GetPayShopGoods().GetShopTipsText();
+        this.GetText(3).SetText(e)
     }
-    tyl(t) {
-        t = t.GetPayShopGoods().GetItemData().Name;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t)
+    tyl(e) {
+        e = e.GetPayShopGoods().GetItemData().Name;
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e)
     }
-    oyl(t) {
-        var e;
-        (t = t && t.GetDiscountTimeData()) ? (this.GetItem(7).SetUIActive(!0), e = this.GetText(9), "string" == typeof t ? e.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(e, t.TextId, t.TimeValue)) : this.GetItem(7).SetUIActive(!1)
+    oyl(e) {
+        var t;
+        (e = e && e.GetDiscountTimeData()) ? (this.GetItem(7).SetUIActive(!0), t = this.GetText(9), "string" == typeof e ? t.SetText(e) : LguiUtil_1.LguiUtil.SetLocalText(t, e.TextId, e.TimeValue)) : this.GetItem(7).SetUIActive(!1)
     }
-    nyl(t) {
-        t ? (t = t.GetDiscountText(), this.GetItem(7).SetUIActive("" !== t), this.GetText(8).SetText(t)) : this.GetItem(7).SetUIActive(!1)
+    nyl(e) {
+        e ? (e = e.GetDiscountText(), this.GetItem(7).SetUIActive("" !== e), this.GetText(8).SetText(e)) : this.GetItem(7).SetUIActive(!1)
     }
-    JSl(t) {
-        t ? (t = 1 === t.GetFlySkinData().GetSkinGrade() ? "T_ShopRoleItemBg1" : "T_ShopRoleItemBg", t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.SetTextureByPath(t, this.GetTexture(14))) : this.GetTexture(14).SetUIActive(!1)
+    JSl(e) {
+        e ? (e = 1 === e.GetFlySkinData().GetSkinGrade() ? "T_ShopRoleItemBg1" : "T_ShopRoleItemBg", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(e, this.GetTexture(14))) : this.GetTexture(14).SetUIActive(!1)
     }
-    nbl(t) {
-        t ? (t = 1 === t.GetFlySkinData().GetSkinGrade() ? "T_ShopRoleItemTopBg1" : "T_ShopRoleItemTopBg", t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.SetTextureByPath(t, this.GetTexture(15))) : this.GetTexture(15).SetUIActive(!1)
+    nbl(e) {
+        e ? (e = 1 === e.GetFlySkinData().GetSkinGrade() ? "T_ShopRoleItemTopBg1" : "T_ShopRoleItemTopBg", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(e, this.GetTexture(15))) : this.GetTexture(15).SetUIActive(!1)
     }
 }
 //# sourceMappingURL=ShopFlySkinTabView.js.map

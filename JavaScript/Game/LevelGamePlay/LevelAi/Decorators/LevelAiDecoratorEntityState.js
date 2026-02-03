@@ -14,15 +14,15 @@ class LevelAiDecoratorEntityState extends LevelAiDecorator_1.LevelAiDecorator {
     }
     OnExecutionStart() {
         var e, t = this.Params;
-        t && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), e.Entity.GetComponent(206)?.AddTagAddOrRemoveListener(t, this.gIe))
+        t && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), e.Entity.GetComponent(208)?.AddTagAddOrRemoveListener(t, this.gIe))
     }
     OnExecutionFinish() {
         var e, t = this.Params;
-        t && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), e.Entity.GetComponent(206)?.RemoveTagAddOrRemoveListener(t, this.gIe))
+        t && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), e.Entity.GetComponent(208)?.RemoveTagAddOrRemoveListener(t, this.gIe))
     }
     CheckCondition(e) {
         var t, a = this.Params;
-        return !!a && !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId))?.Valid && !!(t = t.Entity.GetComponent(206)) && (t = t.ContainsTagByName(a.State), "Eq" === a.Compare ? t : !t)
+        return !!a && !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId))?.Valid && !!(t = t.Entity.GetComponent(208)) && (t = t.ContainsTagByName(a.State), "Eq" === a.Compare ? t : !t)
     }
 }
 exports.LevelAiDecoratorEntityState = LevelAiDecoratorEntityState;

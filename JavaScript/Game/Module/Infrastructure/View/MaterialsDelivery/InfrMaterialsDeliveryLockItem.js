@@ -13,8 +13,8 @@ class InfrMaterialsDeliveryLockItemBase extends UiPanelBase_1.UiPanelBase {
 }
 class InfrMaterialsDeliveryLockItem extends(exports.InfrMaterialsDeliveryLockItemBase = InfrMaterialsDeliveryLockItemBase) {
     constructor() {
-        super(...arguments), this.T5m = void 0, this.GGt = () => {
-            this.T5m?.()
+        super(...arguments), this.HVm = void 0, this.GGt = () => {
+            this.HVm?.()
         }
     }
     OnRegisterComponent() {
@@ -27,7 +27,7 @@ class InfrMaterialsDeliveryLockItem extends(exports.InfrMaterialsDeliveryLockIte
         ]
     }
     SetOnClickFunction(e) {
-        this.T5m = e
+        this.HVm = e
     }
 }
 exports.InfrMaterialsDeliveryLockItem = InfrMaterialsDeliveryLockItem;

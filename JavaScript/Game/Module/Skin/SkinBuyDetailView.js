@@ -11,6 +11,7 @@ const UE = require("ue"),
     InputSettings_1 = require("../../InputSettings/InputSettings"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
+    RenderUtil_1 = require("../../Render/Utils/RenderUtil"),
     UiTickViewBase_1 = require("../../Ui/Base/UiTickViewBase"),
     PopupCaptionItem_1 = require("../../Ui/Common/PopupCaptionItem"),
     InputDistributeController_1 = require("../../Ui/InputDistribute/InputDistributeController"),
@@ -28,7 +29,6 @@ const UE = require("ue"),
     GenericLayout_1 = require("../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../Util/LguiUtil"),
     SkinDefine_1 = require("./SkinDefine"),
-    RenderUtil_1 = require("../../Render/Utils/RenderUtil"),
     SkinRewardItemGrid_1 = require("./SkinRewardItemGrid");
 class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
@@ -68,6 +68,10 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
             this.A8i?.PauseTick()
         }, this.mmo = i => {
             this.Tyl()
+        }, this.B1g = i => {
+            1 === i && this.C0t && (this.C0t.SwitchToNextSkinData(), this.Uyl(), this.Og(), this.Iyl())
+        }, this.k1g = i => {
+            1 === i && this.C0t && (this.C0t.SwitchToNextSkinData(), this.Uyl(), this.Og(), this.Iyl())
         }, this.Lyl = () => {
             const i = this.GetItem(28).bIsUIActive;
             i ? this.PlaySequence("UiOut", () => {
@@ -136,7 +140,11 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
             [41, UE.UITexture],
             [44, UE.UIText],
             [45, UE.UIItem],
-            [46, UE.UIItem]
+            [46, UE.UIItem],
+            [47, UE.UIItem],
+            [48, UE.UIExtendToggle],
+            [49, UE.UIExtendToggle],
+            [50, UE.UIText]
         ], this.BtnBindInfo = [
             [2, this.Dyl],
             [3, this.tNe],
@@ -144,7 +152,9 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
             [17, this.zSl],
             [8, this.D5l],
             [31, this.U5l],
-            [1, this.Lyl]
+            [1, this.Lyl],
+            [48, this.B1g],
+            [49, this.k1g]
         ]
     }
     OnAddEventListener() {
@@ -228,14 +238,13 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
         }))
     }
     Ryl() {
-        var i;
-        this.C0t.GetIfDirect() ? (i = this.C0t.GetCurrentGoodsData().GetCurrentGoodsData().GetGoodsData().Id, ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(i)) : ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.C0t.GetCurrentGoodsData().GetCurrentGoodsData())
+        ControllerHolder_1.ControllerHolder.PayShopController.OpenBuySkinDetailView(this.C0t.GetCurrentGoodsData().GetCurrentGoodsData())
     }
     Uyl() {
         this.Syl = 0
     }
     Og() {
-        this.C0t?.GetCurrentGoodsData()?.GetCurrentGoodsData().SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), this.wyl(this.C0t), this.Byl(this.C0t), this.Nft(this.C0t), this.Myl(this.C0t), this.Iwn(this.C0t), this.byl(this.C0t), this.Zke(this.C0t), this.ZSl(this.C0t), this.qyl(this.C0t), this.Gyl(this.C0t), this.nyl(this.C0t), this.c3i(this.C0t), this.syl(this.C0t), this.iyl(this.C0t), this.ryl(this.C0t), this.kyl(this.C0t), this.Oyl(this.C0t), this.Ywn(this.C0t), this.Nyl(this.C0t), this.KWt(this.C0t), this.Fyl(), this.Eyl(), this.xyl(), this.jQl(this.C0t), this.f7l(this.C0t), this.SK1(this.C0t)
+        this.C0t?.GetCurrentGoodsData()?.GetCurrentGoodsData().SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), this.wyl(this.C0t), this.Byl(this.C0t), this.q1g(this.C0t), this.Nft(this.C0t), this.Myl(this.C0t), this.Iwn(this.C0t), this.byl(this.C0t), this.Zke(this.C0t), this.ZSl(this.C0t), this.qyl(this.C0t), this.Gyl(this.C0t), this.nyl(this.C0t), this.c3i(this.C0t), this.syl(this.C0t), this.iyl(this.C0t), this.ryl(this.C0t), this.kyl(this.C0t), this.Oyl(this.C0t), this.Ywn(this.C0t), this.Nyl(this.C0t), this.KWt(this.C0t), this.Fyl(), this.Eyl(), this.xyl(), this.jQl(this.C0t), this.f7l(this.C0t), this.SK1(this.C0t)
     }
     Fyl() {
         this.GetExtendToggle(8).SetToggleState(0 === this.Syl ? 1 : 0, !1), this.GetExtendToggle(31).SetToggleState(1 === this.Syl ? 1 : 0, !1), this.Eyl()
@@ -304,17 +313,25 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
         i && i.GetCurrentGoodsData() ? (i = i.GetIfHaveSkinNeedRole(), this.GetItem(13).SetUIActive(!i)) : this.GetItem(13).SetUIActive(!1)
     }
     KWt(i) {
-        if (i && i.GetCurrentGoodsData()) {
-            var t = [];
-            for (const s of i.GetCurrentGoodsData().GetOtherReward()) {
-                var e = new SkinRewardItemGrid_1.SkinRewardData;
-                e.ItemData = s, e.FinishState = !i.GetCurrentGoodsData().GetIfCanBuy(), t.push(e)
+        if (i)
+            if (i.GetIsActivityReward()) {
+                var t = [];
+                for (const r of i.GetConnectOtherReward()) {
+                    var e = new SkinRewardItemGrid_1.SkinRewardData;
+                    e.ItemData = r, e.FinishState = 1 <= i.GetCurrentSkinData().GetItemCount(), t.push(e)
+                }
+                this.s4e?.SetActive(0 !== t.length), this.s4e?.RefreshByData(t)
+            } else if (i.GetCurrentGoodsData()) {
+            var s = [];
+            for (const n of i.GetCurrentGoodsData().GetOtherReward()) {
+                var h = new SkinRewardItemGrid_1.SkinRewardData;
+                h.ItemData = n, h.FinishState = !i.GetCurrentGoodsData().GetIfCanBuy(), s.push(h)
             }
-            this.s4e?.SetActive(0 !== t.length), this.s4e?.RefreshByData(t)
+            this.s4e?.SetActive(0 !== s.length), this.s4e?.RefreshByData(s)
         } else this.s4e?.SetActive(!1)
     }
     jQl(i) {
-        i && i.GetCurrentGoodsData() ? this.GetItem(9).SetUIActive(!0) : this.GetItem(9).SetUIActive(!1)
+        i && (i.GetIsActivityReward() ? (this.GetItem(9).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(50), "RoverSkinEvent_ExtraReward")) : i.GetCurrentGoodsData() ? (this.GetItem(9).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(50), "PrefabTextitem_RoleSkinExtraAcquisition_Text")) : this.GetItem(9).SetUIActive(!1))
     }
     f7l(i) {
         i && i.GetCurrentGoodsData() ? (i = 0 < i.GetCurrentSkinData().GetSuitWeaponSkinId(), this.GetItem(33).SetUIActive(i), this.GetItem(32).SetUIActive(i)) : (this.GetItem(33).SetUIActive(!1), this.GetItem(32).SetUIActive(!1))
@@ -322,6 +339,10 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
     SK1(i) {
         var t, e, s, h;
         i && i.GetCurrentGoodsData() && (i.GetIfDirect() || (t = i.GetCurrentGoodsData().GetCurrentGoodsData().GetAvailableCouponItem()) && (s = (e = i.GetPriceData()).OriginalPrice ?? 0, i = i.GetCurrentGoodsData().GetCurrentGoodsData().GetAvailableCouponDiscount(), h = e.NowPrice, this.GetText(40).SetText("-" + i), this.GetText(42).SetText(`<s>${s}</s>`), this.GetText(44).SetText(h.toString()), this.SetItemIcon(this.GetTexture(41), t.GetConfigId()), this.SetItemIcon(this.GetTexture(43), e.CurrencyId)))
+    }
+    q1g(i) {
+        var t;
+        i ? (t = i.GetIsActivityReward(), this.GetItem(47)?.SetUIActive(t), this.lqe.SetHelpBtnActive(!t), this.GetExtendToggle(48)?.SetToggleState(0 === i.GetIndex() ? 1 : 0), this.GetExtendToggle(49)?.SetToggleStateForce(1 === i.GetIndex() ? 1 : 0)) : this.GetItem(47)?.SetUIActive(!1)
     }
     OnTick(i) {
         var t, e = this.C0t?.GetCurrentGoodsData()?.GetCurrentGoodsData();

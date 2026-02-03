@@ -16,7 +16,7 @@ class DeliverBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.FXt);
                 if (t) {
                     let e = "";
-                    t && (e = t.Entity.GetComponent(126)?.PawnName ?? ""), this.HXt ? ItemDeliverController_1.ItemDeliverController.OpenItemDeliverViewByHandInItem(this.HXt, e, this.HGe, this.ts, this.Context) : this.jXt && ItemDeliverController_1.ItemDeliverController.OpenItemDeliverViewByHandInGroup(this.jXt, e, this.HGe, this.ts, this.Context)
+                    t && (e = t.Entity.GetComponent(128)?.PawnName ?? ""), this.HXt ? ItemDeliverController_1.ItemDeliverController.OpenItemDeliverViewByHandInItem(this.HXt, e, this.HGe, this.ts, this.Context) : this.jXt && ItemDeliverController_1.ItemDeliverController.OpenItemDeliverViewByHandInGroup(this.jXt, e, this.HGe, this.ts, this.Context)
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 58, "交付道具的NPC不存在", ["实体Id", this.FXt])
             }
         }

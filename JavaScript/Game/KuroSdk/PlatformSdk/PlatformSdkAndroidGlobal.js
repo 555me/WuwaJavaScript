@@ -63,9 +63,9 @@ class PlatformSdkAndroidGlobal extends PlatformSdkBase_1.PlatformSdkBase {
     OpenWebView(e, r, o, t, n, a) {
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
-        var s = new KuroSdkData_1.OpenWebViewParamAndroid,
-            s = (s.title = e, s.url = r, s.isLandscape = o, s.transparent = t, s.webAccelerated = n, s.identifier = a, s.showInDialog = !1, Json_1.Json.Stringify(s));
-        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, a, s)
+        var _ = new KuroSdkData_1.OpenWebViewParamAndroid,
+            _ = (_.title = e, _.url = r, _.isLandscape = o, _.transparent = t, _.webAccelerated = n, _.identifier = a, _.showInDialog = !1, Json_1.Json.Stringify(_));
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, a, _)
     }
     OnQueryProduct(e) {
         var e = e.split("|");
@@ -174,6 +174,12 @@ class PlatformSdkAndroidGlobal extends PlatformSdkBase_1.PlatformSdkBase {
     }
     CurrentPlatformYearReviewTime() {
         return MAXREVIEWTIME
+    }
+    UnlockSdkTrophy(e) {
+        var r = new KuroSdkData_1.GPUnlockAchievementData,
+            o = (r.func = "unlock", new KuroSdkData_1.GPUnlockAchievementDataParams),
+            e = (o.achievement = e, r.params = o, Json_1.Json.Stringify(r));
+        ue_1.KuroSDKManager.CallPlugin(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "UnlockSdkTrophy", ["json", e])
     }
 }
 exports.PlatformSdkAndroidGlobal = PlatformSdkAndroidGlobal;

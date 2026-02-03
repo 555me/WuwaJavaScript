@@ -35,7 +35,7 @@ class ComposePopupGridItem extends GridProxyAbstract_1.GridProxyAbstract {
                     var e = this.bdm.Item.Count - this.bdm.Item.SelectedCount;
                     ControllerHolder_1.ControllerHolder.ComposeController.SendSynthesisItemRequestNew(this.bdm.Item.ItemId, e, t, () => {
                         ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AutoSynthesis_PurificationFinish_Tips")
-                    }), this.XAm();
+                    }), this.fAm();
                     break
                 }
                 case 1:
@@ -43,7 +43,7 @@ class ComposePopupGridItem extends GridProxyAbstract_1.GridProxyAbstract {
                     if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 90, "置换材料列表为空，请检查数据！"));
                     ControllerHolder_1.ControllerHolder.ComposeController.SendExchangeRequest(this.bdm.Item.ItemId, e.ItemId, e.Count, () => {
                         ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AutoSynthesis_SynthesizeFinish_Tips")
-                    }), this.XAm();
+                    }), this.fAm();
                     break;
                 case 3:
                     0 === this.rgm ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SkipTask_Prevent") : SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.rgm, this.bdm.Item.ItemId)
@@ -138,7 +138,7 @@ class ComposePopupGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     ngm(e) {
         ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId, !0), ModelManager_1.ModelManager.ComposeModel.ComposeSelectItem = e, ModelManager_1.ModelManager.ComposeModel.ComposeSkipSourceView = this.BelongView, ModelManager_1.ModelManager.InventoryModel.SetItemNeedCount(e.Count - e.SelectedCount)
     }
-    XAm() {
+    fAm() {
         this.GetUiNiagara(14)?.SetUIActive(!0)
     }
     StopNiagara() {

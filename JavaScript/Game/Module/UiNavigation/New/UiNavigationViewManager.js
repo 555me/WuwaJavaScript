@@ -142,7 +142,7 @@ class UiNavigationViewManager {
     static CanFocusViewHandle(i) {
         return !this.Xbo?.HasGamepadControlMouse() || this.Xbo === i
     }
-    static b2m(i, a = !1) {
+    static Lkm(i, a = !1) {
         Info_1.Info.IsInTouch() || i?.IsValid() && (ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i, a), this.CacheUiItem = void 0, this.CacheCheckDirty = !1)
     }
     static SetNavigationFocusForView(i, a = !1) {
@@ -152,7 +152,7 @@ class UiNavigationViewManager {
 exports.UiNavigationViewManager = UiNavigationViewManager, (_a = UiNavigationViewManager).Xbo = void 0, UiNavigationViewManager.Vbo = new Map, UiNavigationViewManager.hbo = new Map, UiNavigationViewManager.jbo = new Map, UiNavigationViewManager.kbo = new Map, UiNavigationViewManager.s4_ = TickSystem_1.TickSystem.InvalidId, UiNavigationViewManager.h4_ = TickSystem_1.TickSystem.InvalidId, UiNavigationViewManager.a4_ = () => {
     UiNavigationViewManager.zbo()
 }, UiNavigationViewManager.l4_ = i => {
-    UiNavigationViewManager.Zbo(), UiNavigationViewManager.iqo(i), UiNavigationViewManager.$bo(), UiNavigationViewManager.eqo(), UiNavigationViewManager.tqo(), UiNavigationViewManager.b2m(_a.CacheUiItem, _a.CacheCheckDirty)
+    UiNavigationViewManager.Zbo(), UiNavigationViewManager.iqo(i), UiNavigationViewManager.$bo(), UiNavigationViewManager.eqo(), UiNavigationViewManager.tqo(), UiNavigationViewManager.Lkm(_a.CacheUiItem, _a.CacheCheckDirty)
 }, UiNavigationViewManager.Bbo = (i, a) => {
     a = a.GetComponentByClass(UE.TsUiNavigationPanelConfig_C.StaticClass());
     a && (Info_1.Info.IsInTouch() ? Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "移动端出现PC配置", ["ViewName", a.ViewName]) : a.Independent ? (UiNavigationViewManager.Fbo(i, a), UiNavigationViewManager.MarkCalculateCurrentPanelDirty()) : _a.Gbo(i, a))

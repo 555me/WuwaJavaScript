@@ -16,19 +16,19 @@ class FormationTrialItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(0).Clear(), this.fht && this.y4f(this.fht), this.fht = void 0, this.Ddt && this.YDf(this.Ddt), this.Ddt = void 0
+        this.GetText(0).Clear(), this.fht && this.D$f(this.fht), this.fht = void 0, this.Ddt && this.wOf(this.Ddt), this.Ddt = void 0
     }
     SetNameText(t) {
-        this.InAsyncLoading() ? this.fht = t : this.y4f(t)
+        this.InAsyncLoading() ? this.fht = t : this.D$f(t)
     }
     SetTrialIcon(t) {
-        this.InAsyncLoading() ? this.Ddt = t : this.YDf(t)
+        this.InAsyncLoading() ? this.Ddt = t : this.wOf(t)
     }
-    y4f(t) {
+    D$f(t) {
         var e = this.GetText(0);
         e.Clear(), e.SetText(t)
     }
-    YDf(t) {
+    wOf(t) {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         this.SetSpriteByPath(t, this.GetSprite(1), !1)
     }

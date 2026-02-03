@@ -1,9 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.KscSubControllerBase = exports.KscEntityRedirectFilter = void 0;
+}), exports.KscSubControllerBase = exports.KscEntityRedirectFilter = exports.DIVIDED_TEN_THOUSAND = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
+    ActorSystem_1 = require("../../Core/Actor/ActorSystem"),
     CustomPromise_1 = require("../../Core/Common/CustomPromise"),
     Info_1 = require("../../Core/Common/Info"),
     Log_1 = require("../../Core/Common/Log"),
@@ -24,8 +25,7 @@ const puerts_1 = require("puerts"),
     KscEnv_1 = require("./KscEnv"),
     KscLog_1 = require("./KscLog"),
     KscUtil_1 = require("./KscUtil"),
-    DIVIDED_TEN_THOUSAND = 1e-4,
-    PLAYER_ENTITY_KEY = 1001;
+    PLAYER_ENTITY_KEY = (exports.DIVIDED_TEN_THOUSAND = 1e-4, 1001);
 class KscEntityRedirectFilter {
     constructor() {
         this.lYc = new Set, this.TryCreateEntity = e => {
@@ -63,7 +63,7 @@ class KscSubControllerBase {
         this.CreateModel(), this.Model.KscGameplayType = e, this.OnInit()
     }
     InitMap() {
-        this.Model.Init(), this.InitPropertyConfigs(), this.InitEntityAndSkillDt(), this.InitEntityFilter(), this.OnInitMap(), this.AddEvents()
+        this.Model.Init(), this.Model.KscInitState = 1, this.InitPropertyConfigs(), this.InitEntityAndSkillDt(), this.InitEntityFilter(), this.OnInitMap(), this.AddEvents()
     }
     OnPreload() {
         const t = new CustomPromise_1.CustomPromise;
@@ -77,10 +77,10 @@ class KscSubControllerBase {
         await this.PreloadHeadStateRes()
     }
     MapLoaded() {
-        this.vYc(), this.PAd = 1, this.InitDamageConfigs(), this.OnMapLoaded()
+        this.Model.KscInitState = 2, this.vYc(), this.PAd = 1, this.InitDamageConfigs(), this.OnMapLoaded()
     }
     WorldDone() {
-        this.OnWorldDone(), this.InitHeadStateManagerRes(), this.AddKscPlayerEntity()
+        this.Model.KscInitState = 3, this.OnWorldDone(), this.InitHeadStateManagerRes(), this.AddKscPlayerEntity()
     }
     WorldReset() {
         this.yYc(), this.RemoveInputLayer(), this.OnWorldReset()
@@ -145,11 +145,11 @@ class KscSubControllerBase {
     }
     InitDamageConfigs() {
         var e = KscEnv_1.KscEnv.KscWorld,
-            t = (e || KscLog_1.KscLog.Error("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), e?.DamageData);
-        t && t.IsValid() || KscLog_1.KscLog.Error("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed");
-        for (const r of KSCDamageByKscGameplayType_1.configKSCDamageByKscGameplayType.GetConfigList(this.Model.GameplayType)) {
-            var i = new UE.KSCDamage(r.CalculateType, r.Element, r.Amplify * DIVIDED_TEN_THOUSAND, r.RelatedProperty);
-            t.AddDamageData(r.Id, i)
+            t = (e || KscLog_1.KscLog.Error("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), e?.DamageData),
+            i = (t && t.IsValid() || KscLog_1.KscLog.Error("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), this.Model.DamageIds);
+        for (const s of KSCDamageByKscGameplayType_1.configKSCDamageByKscGameplayType.GetConfigList(this.Model.GameplayType)) {
+            var r = new UE.KSCDamage(s.CalculateType, s.Element, s.Amplify * exports.DIVIDED_TEN_THOUSAND, s.RelatedProperty);
+            i.set(s.Id, r), t.AddDamageData(s.Id, r)
         }
     }
     InitEntityAndSkillDt() {
@@ -165,10 +165,13 @@ class KscSubControllerBase {
         this.RedirectFilter.Reset(), ControllerHolder_1.ControllerHolder.CreatureController.UnregisterCreateEntityFilter(this.RedirectFilter)
     }
     AddKscPlayerEntity() {
-        var e, t;
-        KscEnv_1.KscEnv.KscWorld ? (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid ? (KscLog_1.KscLog.Info("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc尝试添加玩家角色", ["Player", e?.Id]), t = e.Entity.GetComponent(3).ActorTransform, ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AddEntityDt(e.CreatureDataId, PLAYER_ENTITY_KEY, void 0, t, e => {
-            this.Model.SetKscPlayerEntity(e, 0), this.OnPlayerEntityCreated(), this.AddInputLayer()
-        })) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc尝试添加玩家角色,entity非法") : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc尝试添加玩家角色,世界非法")
+        if (KscEnv_1.KscEnv.KscWorld) {
+            const t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
+            var e;
+            t?.Valid ? (KscLog_1.KscLog.Info("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc尝试添加玩家角色", ["Player", t?.Id]), e = t.Entity.GetComponent(3).ActorTransform, ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AddEntityDt(t.CreatureDataId, PLAYER_ENTITY_KEY, void 0, e, e => {
+                this.Model.SetKscPlayerEntity(e, t.CreatureDataId), this.OnPlayerEntityCreated(), this.AddInputLayer(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnKscPlayerCreate)
+            })) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc尝试添加玩家角色,entity非法")
+        } else KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc尝试添加玩家角色,世界非法")
     }
     OnPlayerEntityCreated() {
         this.SyncPlayerTransform()
@@ -236,7 +239,7 @@ class KscSubControllerBase {
         KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "推送的血条数据没有处理")
     }
     ClearHeadState() {
-        this.HeadStateScaleCurve = void 0, this.HeadStateDynamicBatchActor = void 0, (this.HeadStateViewActor = void 0, puerts_1.$unref)(this.HeadInfos).Empty()
+        this.HeadStateScaleCurve = void 0, this.HeadStateDynamicBatchActor?.IsValid() && (ActorSystem_1.ActorSystem.Put("Ksc.ClearHeadState", this.HeadStateDynamicBatchActor), this.HeadStateDynamicBatchActor = void 0), this.HeadStateViewActor?.IsValid() && (ActorSystem_1.ActorSystem.Put("Ksc.ClearHeadState", this.HeadStateViewActor), this.HeadStateViewActor = void 0), (0, puerts_1.$unref)(this.HeadInfos).Empty()
     }
     GmAddPlayerEntity() {
         var e, t;

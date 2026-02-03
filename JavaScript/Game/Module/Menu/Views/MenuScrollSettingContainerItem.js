@@ -22,14 +22,16 @@ const UE = require("ue"),
     MenuScrollSettingTitleItem_1 = require("./MenuScrollSettingTitleItem");
 class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Type = void 0, this.Pe = void 0, this.MenuScrollItemData = void 0, this.IGe = void 0, this.YBi = void 0, this.SPe = void 0, this.mHa = void 0, this.Yai = e => {
+        super(...arguments), this.Type = void 0, this.Pe = void 0, this.MenuScrollItemData = void 0, this.IGe = void 0, this.YBi = void 0, this.SPe = void 0, this.mHa = void 0, this.yMa = () => {
+            this.Pe && this.Pe.CanClickWhenDisable && !this.Pe.GetEnable() && (this.Pe.GetIsDetailTextVisible() ? this.SetDetailVisible(!1) : this.SetDetailVisible(!0))
+        }, this.Yai = e => {
             this.Pe && (1 === e && this.dHa(), this.mHa) && this.mHa(this, e)
         }, this.JBi = e => {
             void 0 !== this.Pe && this.Pe.FunctionId === e && this.bNe()
         }, this.tbi = e => {
             this.SPe.PlayLevelSequenceByName(e)
         }, this.ibi = e => {
-            this.Pe.FunctionId === GameSettingsDefine_1.EFunction.RayTracing ? this.yBc(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.NVIDIADLSSFG ? this.SBc(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.Vulkan ? this.E91(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.HIGHESTFPS ? this.sku(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.HDR ? this.BBm(e) : ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, e)
+            this.Pe.FunctionId === GameSettingsDefine_1.EFunction.RayTracing ? this.yBc(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.NVIDIADLSSFG ? this.SBc(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.Vulkan ? this.E91(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.HIGHESTFPS ? this.sku(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.HDR ? this.h2m(e) : ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, e)
         }
     }
     async Init(e) {
@@ -54,10 +56,10 @@ class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase {
         void 0 === this.SPe && (this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)), this.AddEventListener()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshMenuSetting, this.JBi), this.GetExtendToggle(0).OnStateChange.Add(this.Yai)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshMenuSetting, this.JBi), this.GetExtendToggle(0).OnStateChange.Add(this.Yai), this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.yMa)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshMenuSetting, this.JBi), this.GetExtendToggle(0).OnStateChange.Clear()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshMenuSetting, this.JBi), this.GetExtendToggle(0).OnUndeterminedClicked.Clear(), this.GetExtendToggle(0).OnStateChange.Clear()
     }
     BindOnToggleStateChangedCallback(e) {
         this.mHa = e
@@ -134,8 +136,8 @@ class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase {
         this.GetItem(1).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetItem(10).SetUIActive(!1)
     }
     ZBi(e) {
-        var t = this.GetExtendToggle(0);
-        e ? 1 === t.GetToggleState() ? t.SetToggleState(1, !1) : t.SetToggleState(0, !1) : t.SetToggleState(2, !1), t.SetSelfInteractive(e), 0 !== this.Type && this.YBi && (this.YBi.SetInteractionActive(e), e || this.YBi.SetDetailVisible(!1))
+        var t, i = this.GetExtendToggle(0);
+        e ? (1 === i.GetToggleState() ? i.SetToggleState(1, !1) : i.SetToggleState(0, !1), i.SetSelfInteractive(!0)) : (t = 0 !== this.MenuScrollItemData?.Type, i.SetToggleState(2, !1), i.SetSelfInteractive(t ?? !0)), 0 !== this.Type && this.YBi && (this.YBi.SetInteractionActive(e), !e && this.Pe?.CanClickWhenDisable ? this.SetDetailVisible(this.Pe.GetIsDetailTextVisible()) : e || this.YBi.SetDetailVisible(!1))
     }
     LM1(e) {
         e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e);
@@ -163,7 +165,7 @@ class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase {
             ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, 0)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, e)
     }
-    BBm(e) {
+    h2m(e) {
         ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, e)
     }
     E91(e) {

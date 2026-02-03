@@ -2,15 +2,17 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.KeySettingRowData = void 0;
-const KeyPoolById_1 = require("../../../../Core/Define/ConfigQuery/KeyPoolById"),
+const Log_1 = require("../../../../Core/Common/Log"),
+    KeyPoolById_1 = require("../../../../Core/Define/ConfigQuery/KeyPoolById"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
+    InputBindingDefine_1 = require("../../../InputSettings/Binding/InputBindingDefine"),
     InputKeyUtils_1 = require("../../../InputSettings/InputKeyUtils"),
     InputSettings_1 = require("../../../InputSettings/InputSettings"),
     InputSettingsManager_1 = require("../../../InputSettings/InputSettingsManager"),
     ConfigManager_1 = require("../../../Manager/ConfigManager");
 class KeySettingRowData {
     constructor() {
-        this.xPi = void 0, this.wPi = void 0, this.BPi = 0, this.IsExpandDetail = !1, this.bPi = "", this.qPi = "", this.Ipm = new Set, this.IsActionOrAxis = !0, this.ActionBinding = void 0, this.AxisBinding = void 0, this.CombinationAxisBinding = void 0, this.OneActionBinding = void 0, this.TwoActionBinding = void 0, this.kPi = 0, this.wAn = 0, this.HPi = 0, this.BAn = 0, this.IsLock = !1, this.W_1 = "", this.Q_1 = "", this.K_1 = "", this.ConnectedKeySettingIdList = [], this.KeyTypeName = "", this.KeyTypeIconSpritePath = "", this.DetailTextId = "", this.ConfigId = 0, this.SortId = 0, this.BothActionName = [], this.CanCombination = !1, this.OpenViewType = 0, this.IsCheckSameKey = !0, this.ButtonTextId = void 0, this.CanDisable = !1, this.BindingType = 0
+        this.xPi = void 0, this.wPi = void 0, this.BPi = 0, this.IsExpandDetail = !1, this.bPi = "", this.qPi = "", this.Ipm = new Set, this.IsActionOrAxis = !0, this.ActionBinding = void 0, this.AxisBinding = void 0, this.CombinationAxisBinding = void 0, this.OneActionBinding = void 0, this.TwoActionBinding = void 0, this.kPi = 0, this.wAn = 0, this.HPi = 0, this.BAn = 0, this.IsLock = !1, this.W_1 = "", this.Q_1 = "", this.K_1 = "", this.ConnectedKeySettingIdList = [], this.KeyTypeName = "", this.KeyTypeIconSpritePath = "", this.DetailTextId = "", this.ConfigId = 0, this.SortId = 0, this.BothActionName = [], this.BothActionSyncAllExclusive = !1, this.CanCombination = !1, this.OpenViewType = 0, this.IsCheckSameKey = !0, this.ButtonTextId = void 0, this.CanDisable = !1, this.BindingType = 0
     }
     get KPi() {
         return "" === this.W_1 ? [] : KeyPoolById_1.configKeyPoolById.GetConfig(this.W_1)?.ValidKeys ?? []
@@ -26,7 +28,7 @@ class KeySettingRowData {
     }
     InitializeKeySetting(t) {
         var i;
-        this.ConfigId = t.Id, this.SortId = t.SortId, this.wPi = t, this.BPi = 2, this.bPi = t.Name, this.qPi = t.ActionOrAxisName, this.IsActionOrAxis = 1 === t.ActionOrAxis, this.kPi = t.PcKeyIndex, this.wAn = t.XBoxKeyIndex, this.HPi = t.PcAxisValue, this.BAn = t.XBoxAxisValue, this.IsLock = t.IsLock, this.DetailTextId = t.DetailTextId, this.BothActionName = t.BothActionName, this.CanCombination = t.CanCombination, this.OpenViewType = t.OpenViewType, this.IsCheckSameKey = t.IsCheckSameKey, this.ButtonTextId = t.ButtonTextId, this.ConnectedKeySettingIdList = t.ConnectedKeySettingIdList, this.CanDisable = t.CanDisable, this.W_1 = t.AllowKeysPool, this.Q_1 = t.AllowMainKeysPool, this.K_1 = t.AllowSecondKeysPool, this.BindingType = InputSettingsManager_1.InputSettingsManager.GetBindTypeByExclusiveType(t.ExclusiveType), this.BothActionName && 2 === this.BothActionName.length ? (t = this.BothActionName[0], i = this.BothActionName[1], this.OneActionBinding = InputSettingsManager_1.InputSettingsManager.GetActionBinding(t), this.TwoActionBinding = InputSettingsManager_1.InputSettingsManager.GetActionBinding(i)) : this.IsActionOrAxis ? this.ActionBinding = InputSettingsManager_1.InputSettingsManager.GetActionBinding(this.qPi) : (this.CombinationAxisBinding = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByAxisName(this.qPi), this.AxisBinding = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(this.qPi)), this.Tpm()
+        this.ConfigId = t.Id, this.SortId = t.SortId, this.wPi = t, this.BPi = 2, this.bPi = t.Name, this.qPi = t.ActionOrAxisName, this.IsActionOrAxis = 1 === t.ActionOrAxis, this.kPi = t.PcKeyIndex, this.wAn = t.XBoxKeyIndex, this.HPi = t.PcAxisValue, this.BAn = t.XBoxAxisValue, this.IsLock = t.IsLock, this.DetailTextId = t.DetailTextId, this.BothActionName = t.BothActionName, this.BothActionSyncAllExclusive = t.BothActionSyncAllExclusive, this.CanCombination = t.CanCombination, this.OpenViewType = t.OpenViewType, this.IsCheckSameKey = t.IsCheckSameKey, this.ButtonTextId = t.ButtonTextId, this.ConnectedKeySettingIdList = t.ConnectedKeySettingIdList, this.CanDisable = t.CanDisable, this.W_1 = t.AllowKeysPool, this.Q_1 = t.AllowMainKeysPool, this.K_1 = t.AllowSecondKeysPool, this.BindingType = InputSettingsManager_1.InputSettingsManager.GetBindTypeByExclusiveType(t.ExclusiveType), this.BothActionName && 2 === this.BothActionName.length ? (t = this.BothActionName[0], i = this.BothActionName[1], this.OneActionBinding = InputSettingsManager_1.InputSettingsManager.GetActionBinding(t), this.TwoActionBinding = InputSettingsManager_1.InputSettingsManager.GetActionBinding(i)) : this.IsActionOrAxis ? this.ActionBinding = InputSettingsManager_1.InputSettingsManager.GetActionBinding(this.qPi) : (this.CombinationAxisBinding = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByAxisName(this.qPi), this.AxisBinding = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(this.qPi)), this.Tpm()
     }
     Tpm() {
         this.Ipm.clear(), InputSettingsManager_1.InputSettingsManager.IsOriginalCombinationActionName(this.qPi, 1) && this.Ipm.add(1), InputSettingsManager_1.InputSettingsManager.IsOriginalCombinationActionName(this.qPi, 2) && this.Ipm.add(2)
@@ -172,8 +174,18 @@ class KeySettingRowData {
             }
     }
     ChangeBothAction(t) {
-        var i, s, e;
-        this.OneActionBinding && this.TwoActionBinding && (s = [], this.OneActionBinding.GetKeyNameListByBindingType(i = [], this.BindingType), this.TwoActionBinding.GetKeyNameListByBindingType(s, this.BindingType), i) && s && (e = s[t = this.GetKeyIndex(t)], s[t] = i[t], i[t] = e, this.OneActionBinding.SetKeys(i, this.BindingType), this.TwoActionBinding.SetKeys(s, this.BindingType))
+        if (this.OneActionBinding && this.TwoActionBinding) {
+            var i = [],
+                s = [];
+            if (this.OneActionBinding.GetKeyNameListByBindingType(i, this.BindingType), this.TwoActionBinding.GetKeyNameListByBindingType(s, this.BindingType), i && s) {
+                var t = this.GetKeyIndex(t),
+                    e = s[t];
+                if (s[t] = i[t], i[t] = e, this.BothActionSyncAllExclusive) {
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "同步互换类型设置到所有独占类型: " + this.wPi?.Id);
+                    for (const h of InputBindingDefine_1.inputBindingTypesArray) this.OneActionBinding.SetKeys(i, h), this.TwoActionBinding.SetKeys(s, h)
+                } else this.OneActionBinding.SetKeys(i, this.BindingType), this.TwoActionBinding.SetKeys(s, this.BindingType)
+            }
+        }
     }
     IsBothAction() {
         return void 0 !== this.OneActionBinding && void 0 !== this.TwoActionBinding
@@ -299,7 +311,7 @@ class KeySettingRowData {
         let e = !1;
         return e = !this.XPi || this.XPi.length <= 0 || this.XPi.includes(i)
     }
-    W5f(t, i) {
+    bQf(t, i) {
         return !(!t || !i || t !== i && !(t.includes("Gamepad_LeftTrigger") && i.includes("Gamepad_LeftTrigger") || t.includes("Gamepad_RightTrigger") && i.includes("Gamepad_RightTrigger")))
     }
     HasKey(t, i) {
@@ -311,11 +323,11 @@ class KeySettingRowData {
             }
         } else {
             var e = t[0];
-            if (this.ActionBinding) return s = this.GetKeyIndex(i), this.ActionBinding.GetKeyNameListByBindingType(t = [], this.BindingType), this.W5f(t[s], e);
+            if (this.ActionBinding) return s = this.GetKeyIndex(i), this.ActionBinding.GetKeyNameListByBindingType(t = [], this.BindingType), this.bQf(t[s], e);
             if (this.AxisBinding) {
                 t = this.GetKeyScale(i);
                 for (const h of this.AxisBinding.GetKey(t, this.BindingType))
-                    if (this.W5f(h.KeyName, e)) return !0
+                    if (this.bQf(h.KeyName, e)) return !0
             }
         }
         return !1

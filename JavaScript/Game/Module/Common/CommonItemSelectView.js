@@ -28,8 +28,8 @@ class CommonItemSelectView extends UiPanelBase_1.UiPanelBase {
     WTt(e) {
         this.GetItem(3).SetUIActive(e?.length <= 0)
     }
-    UpdateSelectableComponent(e, t, i, o, s = void 0) {
-        this.jTt || (this.jTt = new(0 === e ? SelectableComponent_1.SelectableComponent : VisionRecoverySelectableComponent_1.VisionRecoverySelectableComponent), this.jTt.InitLoopScroller(this.GetLoopScrollViewComponent(0), this.GetItem(1), o)), this.SetMaxSize(o.MaxSelectedGridNum), this.WTt(t), this.jTt.UpdateComponent(t, i, s)
+    UpdateSelectableComponent(e, t, i, s, o = void 0) {
+        this.jTt || (this.jTt = new(0 === e ? SelectableComponent_1.SelectableComponent : VisionRecoverySelectableComponent_1.VisionRecoverySelectableComponent), this.jTt.InitLoopScroller(this.GetLoopScrollViewComponent(0), this.GetItem(1), s)), this.SetMaxSize(s.MaxSelectedGridNum), this.SetOnlyGold(s.OnlyGold), this.WTt(t), this.jTt.UpdateComponent(t, i, o)
     }
     GetCurrentSelectedData() {
         return this.jTt.GetCurrentSelectedData()
@@ -45,6 +45,9 @@ class CommonItemSelectView extends UiPanelBase_1.UiPanelBase {
     }
     SetMaxSize(e) {
         this.jTt.SetMaxSize(e)
+    }
+    SetOnlyGold(e) {
+        this.jTt.SetOnlyGold(e)
     }
     OnBeforeDestroy() {
         this.jTt?.Destroy()

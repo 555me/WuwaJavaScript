@@ -34,7 +34,7 @@ const UE = require("ue"),
     SELF_CENTERED_SKILL_ID = 210027;
 class CharacterModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.nK = new Array, this.Tuu = new Array, this.buu = new Array, this.hRu = new Array, this.Ruu = new Array, this.uBf = void 0, this.AwakeQueue = new PriorityQueue_1.PriorityQueue((e, t) => {
+        super(...arguments), this.nK = new Array, this.Tuu = new Array, this.buu = new Array, this.hRu = new Array, this.Ruu = new Array, this.tNf = void 0, this.AwakeQueue = new PriorityQueue_1.PriorityQueue((e, t) => {
             var i = t[0].Priority,
                 r = e[0].Priority;
             return i !== r ? i - r : (i = e[0].Valid ? e[0].Entity.GetComponent(0) : void 0, r = t[0].Valid ? t[0].Entity.GetComponent(0) : void 0, i && r ? (e = i.GetLocation(), aEntityLocation.X = e.X, aEntityLocation.Y = e.Y, aEntityLocation.Z = e.Z, t = r.GetLocation(), bEntityLocation.X = t.X, bEntityLocation.Y = t.Y, bEntityLocation.Z = t.Z, i = ModelManager_1.ModelManager.GameModeModel.RoleLocation, Vector_1.Vector.DistSquared(i, aEntityLocation) - Vector_1.Vector.DistSquared(i, bEntityLocation)) : 0)
@@ -57,13 +57,13 @@ class CharacterModel extends ModelBase_1.ModelBase {
         }
     }
     get ExtraEntitiesToEnterSelfCenteredState() {
-        return this.uBf
+        return this.tNf
     }
     AddExtraEntityToEnterSelfCenteredState(e) {
-        e && (this.uBf || (this.uBf = new Set), this.uBf.add(e))
+        e && (this.tNf || (this.tNf = new Set), this.tNf.add(e))
     }
     ClearExtraEntitiesToEnterSelfCenteredState() {
-        this.uBf?.clear()
+        this.tNf?.clear()
     }
     get EnabledSelfCentered() {
         return 0 !== this.SEu || 1 !== this.ZLc
@@ -128,7 +128,7 @@ class CharacterModel extends ModelBase_1.ModelBase {
         this.EnableSelfCenteredMode(e, t, i), this.SwitchSelfCenteredMode(this.GetNextSelfCenteredMode())
     }
     ExitSkillSelfCenteredMode() {
-        var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(40);
+        var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(42);
         e?.Valid && e.BeginSkillAsync(SELF_CENTERED_SKILL_ID), ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(5)
     }
     ExitSelfCenteredMode(e) {
@@ -136,7 +136,7 @@ class CharacterModel extends ModelBase_1.ModelBase {
     }
     ExitAllSelfCenteredMode() {
         var e;
-        this.IsSelfCenteredModeEnabled(5) && (e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(40))?.Valid && e.BeginSkillAsync(SELF_CENTERED_SKILL_ID);
+        this.IsSelfCenteredModeEnabled(5) && (e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(42))?.Valid && e.BeginSkillAsync(SELF_CENTERED_SKILL_ID);
         for (const t of this.Ruu) this.Tuu[t] = !1, this.buu[t] = 1, this.hRu[t] = 0;
         this.SwitchSelfCenteredMode(this.GetNextSelfCenteredMode())
     }
@@ -164,7 +164,7 @@ class CharacterModel extends ModelBase_1.ModelBase {
         var t, i = this.wuu(e);
         return !(this.SEu === e && MathUtils_1.MathUtils.IsNearlyEqual(this.ZLc, i) || (t = this.SEu, this.SEu = e, this.ZLc = i, this.V8c = 1 / i, UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance, i), Time_1.Time.SetInverseSelfCenteredTimeDilation(this.V8c), Time_1.Time.SetFlowTimeDilation(this.V8c), ControllerHolder_1.ControllerHolder.FormationDataController.SetTimeDilation(this.InverseSelfCenteredTimeDilation), UE.LGUIManagerActor.GetSequencerManager(GlobalData_1.GlobalData.World)?.SetGlobalPlayRate(this.InverseSelfCenteredTimeDilation), UE.LTweenActor.GetLTweenInstance(GlobalData_1.GlobalData.World)?.SetGlobalPlayRate(this.InverseSelfCenteredTimeDilation), MathUtils_1.MathUtils.IsNearlyEqual(this.ZLc, 1) ? (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "none"), AudioSystem_1.AudioSystem.PostEvent("disable_monster_effect_2_5_time_slow"), this.HTu(!1), TimerSystem_1.TimerSystem.Next(() => {
             MathUtils_1.MathUtils.IsNearlyEqual(this.ZLc, 1) ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200")
-        }), EffectSystem_1.EffectSystem.EnableNiagaraDownSampling(), RenderUtil_1.RenderUtil.UnsetNeedRenderKuroToonDepth()) : (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "enable"), AudioSystem_1.AudioSystem.PostEvent("enable_monster_effect_2_5_time_slow"), this.HTu(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200"), EffectSystem_1.EffectSystem.DisableNiagaraDownSampling(), RenderUtil_1.RenderUtil.SetNeedRenderKuroToonDepth()), this.w2u(), this.cBf(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "SelfCentered Change.", ["timeDilation", i], ["SelfCenteredMode", this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.SEu, i), (t = Protocol_1.Aki.Protocol.kpu.create()).A6n = i, t.o5n = 1 !== i, t.n5n = this.lRu(e) * TimeUtil_1.TimeUtil.InverseMillisecond, Net_1.Net.Send(24043, t), 0))
+        }), EffectSystem_1.EffectSystem.EnableNiagaraDownSampling(), RenderUtil_1.RenderUtil.UnsetNeedRenderKuroToonDepth()) : (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "enable"), AudioSystem_1.AudioSystem.PostEvent("enable_monster_effect_2_5_time_slow"), this.HTu(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200"), EffectSystem_1.EffectSystem.DisableNiagaraDownSampling(), RenderUtil_1.RenderUtil.SetNeedRenderKuroToonDepth()), this.w2u(), this.iNf(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "SelfCentered Change.", ["timeDilation", i], ["SelfCenteredMode", this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.SEu, i), (t = Protocol_1.Aki.Protocol.kpu.create()).A6n = i, t.o5n = 1 !== i, t.n5n = this.lRu(e) * TimeUtil_1.TimeUtil.InverseMillisecond, Net_1.Net.Send(17010, t), 0))
     }
     yTu() {
         FormationAttributeController_1.FormationAttributeController.AddThresholdListener(12, this.grn, 0, 0, "Strength.RoleStrengthComponent"), FormationDataController_1.FormationDataController.AddPlayerTag(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), 1250079979)
@@ -175,14 +175,14 @@ class CharacterModel extends ModelBase_1.ModelBase {
     HTu(t) {
         for (let e = 0; e < 17; e++) EffectSystem_1.EffectSystem.SetAdditionTimeScaleEnable(e, t)
     }
-    static dBf(e, t) {
-        t?.Valid && (t = t.Entity.GetComponent(312))?.Valid && t.SetSelfCenterTimeDilation(e)
+    static rNf(e, t) {
+        t?.Valid && (t = t.Entity.GetComponent(314))?.Valid && t.SetSelfCenterTimeDilation(e)
     }
     w2u() {
-        ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0).forEach(CharacterModel.dBf.bind(CharacterModel, this.InverseSelfCenteredTimeDilation))
+        ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0).forEach(CharacterModel.rNf.bind(CharacterModel, this.InverseSelfCenteredTimeDilation))
     }
-    cBf() {
-        this.uBf?.forEach(CharacterModel.dBf.bind(CharacterModel, this.InverseSelfCenteredTimeDilation))
+    iNf() {
+        this.tNf?.forEach(CharacterModel.rNf.bind(CharacterModel, this.InverseSelfCenteredTimeDilation))
     }
 }
 exports.CharacterModel = CharacterModel;

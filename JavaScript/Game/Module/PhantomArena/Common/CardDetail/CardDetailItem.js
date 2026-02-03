@@ -18,7 +18,7 @@ const UE = require("ue"),
     CardDetailTaskDescItem_1 = require("./CardDetailTaskDescItem");
 class CardDetailItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.nvt = void 0, this.CA1 = void 0, this.BTu = void 0, this.Wqm = void 0, this.Qqm = void 0, this.fuo = void 0, this.hFm = void 0, this.BQm = void 0
+        super(...arguments), this.Pe = void 0, this.nvt = void 0, this.CA1 = void 0, this.BTu = void 0, this.tGm = void 0, this.iGm = void 0, this.fuo = void 0, this.RNm = void 0, this.iYm = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -47,29 +47,29 @@ class CardDetailItem extends UiPanelBase_1.UiPanelBase {
     async ou_() {
         this.BTu = new CardDetailTaskDescItem_1.CardDetailTaskDescItem, await this.BTu.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())
     }
-    async Kqm() {
-        this.Wqm = new CardDetailActiveSkillItem_1.CardDetailActiveSkillItem, await this.Wqm.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())
+    async rGm() {
+        this.tGm = new CardDetailActiveSkillItem_1.CardDetailActiveSkillItem, await this.tGm.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())
     }
-    async Xqm() {
-        this.Qqm = new CardDetailPassiveSkillItem_1.CardDetailPassiveSkillItem, await this.Qqm.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())
+    async oGm() {
+        this.iGm = new CardDetailPassiveSkillItem_1.CardDetailPassiveSkillItem, await this.iGm.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())
     }
     async B1h() {
         this.fuo = new CardDetailLockItem_1.CardDetailLockItem, await this.fuo.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())
     }
-    async lFm() {
-        this.hFm = new CardDetailDurationItem_1.CardDetailDurationItem, await this.hFm.CreateThenShowByActorAsync(this.GetItem(18).GetOwner())
+    async wNm() {
+        this.RNm = new CardDetailDurationItem_1.CardDetailDurationItem, await this.RNm.CreateThenShowByActorAsync(this.GetItem(18).GetOwner())
     }
-    async kQm() {
-        this.BQm = new CardDetailRemainRoundItem_1.CardDetailRemainRoundItem, await this.BQm.CreateThenShowByActorAsync(this.GetItem(19).GetOwner())
+    async rYm() {
+        this.iYm = new CardDetailRemainRoundItem_1.CardDetailRemainRoundItem, await this.iYm.CreateThenShowByActorAsync(this.GetItem(19).GetOwner())
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.ou_(), this.Kqm(), this.Xqm(), this.B1h(), this.lFm(), this.kQm()])
+        await Promise.all([this.ou_(), this.rGm(), this.oGm(), this.B1h(), this.wNm(), this.rYm()])
     }
     OnStart() {
         this.nvt = new CardDetailAttributeLayoutItem_1.CardDetailAttributeLayoutItem(this.GetMultiTemplateLayout(1), this.GetItem(2)), this.CA1 = new CardDetailFactorDescLayoutItem_1.CardDetailFactorDescLayoutItem(this.GetLayoutBase(6), this.GetItem(7)), this.GetItem(19).SetUIActive(!1)
     }
     Refresh(t) {
-        this.Pe = t, this.RefreshName(), this.RefreshAttributeLayout(t.AttributeData), this.RefreshCardDesc(t.CardDescriptionData), this.RefreshFactorDescLayout(t.FactorDataList), this.RefreshBgDescription(), this.iOe(t.TaskData), this.pj1(t.ActiveSkillData), this.bwc(t.PassiveSkillData), this.Rxt(t.LockData), this._Fm(t.DurationData), this.qQm(t.RemainRoundData)
+        this.Pe = t, this.RefreshName(), this.RefreshAttributeLayout(t.AttributeData), this.RefreshCardDesc(t.CardDescriptionData), this.RefreshFactorDescLayout(t.FactorDataList), this.RefreshBgDescription(), this.iOe(t.TaskData), this.pj1(t.ActiveSkillData), this.bwc(t.PassiveSkillData), this.Rxt(t.LockData), this.LNm(t.DurationData), this.oYm(t.RemainRoundData)
     }
     RefreshName() {
         this.Pe && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Pe.Name)
@@ -93,19 +93,19 @@ class CardDetailItem extends UiPanelBase_1.UiPanelBase {
         t ? (this.GetItem(11).SetUIActive(!0), this.GetLayoutBase(13).RootUIComp.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "PhantomBattle_1081"), this.BTu?.Refresh(t)) : (this.GetItem(11).SetUIActive(!1), this.GetLayoutBase(13).RootUIComp.SetUIActive(!1))
     }
     pj1(t) {
-        t ? (this.GetItem(15).SetUIActive(!0), this.Wqm?.Refresh(t)) : this.GetItem(15).SetUIActive(!1)
+        t ? (this.GetItem(15).SetUIActive(!0), this.tGm?.Refresh(t)) : this.GetItem(15).SetUIActive(!1)
     }
     bwc(t) {
-        t ? (this.GetItem(16).SetUIActive(!0), this.Qqm?.Refresh(t)) : this.GetItem(16).SetUIActive(!1)
+        t ? (this.GetItem(16).SetUIActive(!0), this.iGm?.Refresh(t)) : this.GetItem(16).SetUIActive(!1)
     }
     Rxt(t) {
         t ? (this.GetItem(17).SetUIActive(!0), this.fuo?.Refresh(t)) : this.GetItem(17).SetUIActive(!1)
     }
-    _Fm(t) {
-        t ? (this.GetItem(18).SetUIActive(!0), this.hFm?.Refresh(t)) : this.GetItem(18).SetUIActive(!1)
+    LNm(t) {
+        t ? (this.GetItem(18).SetUIActive(!0), this.RNm?.Refresh(t)) : this.GetItem(18).SetUIActive(!1)
     }
-    qQm(t) {
-        t ? (this.GetItem(19).SetUIActive(!0), this.BQm?.Refresh(t)) : this.GetItem(19).SetUIActive(!1)
+    oYm(t) {
+        t ? (this.GetItem(19).SetUIActive(!0), this.iYm?.Refresh(t)) : this.GetItem(19).SetUIActive(!1)
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         var i;

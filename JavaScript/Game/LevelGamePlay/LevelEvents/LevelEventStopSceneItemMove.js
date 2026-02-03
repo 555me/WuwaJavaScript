@@ -29,7 +29,7 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase {
                 var n = Protocol_1.Aki.Protocol.Sta.create(),
                     i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(v);
                 if (i?.Valid) {
-                    var l = i.Entity.GetComponent(137);
+                    var l = i.Entity.GetComponent(139);
                     if (l?.Valid) {
                         let e = void 0;
                         r && (e = l.GetNextTarget());
@@ -44,11 +44,11 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase {
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "Entity找不到SceneItemMoveComponent", ["entityId", v])
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "实体不合法", ["entityId", v])
             }
-            Net_1.Net.Call(23742, t, e => {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16562)
+            Net_1.Net.Call(20752, t, e => {
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29945)
             });
             for (const M of o) {
-                var _ = M.Entity.GetComponent(137),
+                var _ = M.Entity.GetComponent(139),
                     a = (_.StopMove(), Vector_1.Vector.Create(M.Entity.GetComponent(1)?.ActorLocationProxy));
                 M.Velocity && (a = Vector_1.Vector.Distance(a, M.Location) / M.Velocity.Size(), _.AddMoveTarget(new SceneItemMoveComponent_1.MoveTarget(M.Location, a)))
             }

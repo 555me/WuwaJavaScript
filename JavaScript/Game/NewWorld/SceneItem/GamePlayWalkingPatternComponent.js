@@ -47,7 +47,7 @@ let GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = class 
         return this.Lo = t, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(212), this.mBe = this.Entity.GetComponent(142), this.HFl = this.Disable("GamePlayWalkingPatternComponent 默认关闭Tick"), this.i3l(), this.r3l(), this.mSe(), this.t3l(this.mBe.StateTagId), this.Lo?.StayAwayFailConfig && (this.GCu = this.Lo.StayAwayFailConfig.SplineDistance, this.FCu = this.Lo.StayAwayFailConfig.StayAwayTime ?? -1), !0
+        return this.Hte = this.Entity.GetComponent(214), this.mBe = this.Entity.GetComponent(144), this.HFl = this.Disable("GamePlayWalkingPatternComponent 默认关闭Tick"), this.i3l(), this.r3l(), this.mSe(), this.t3l(this.mBe.StateTagId), this.Lo?.StayAwayFailConfig && (this.GCu = this.Lo.StayAwayFailConfig.SplineDistance, this.FCu = this.Lo.StayAwayFailConfig.StayAwayTime ?? -1), !0
     }
     i3l() {
         this.Hnr = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.zie = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(this.Lo.SplineEntityId, this.Hnr);
@@ -138,10 +138,10 @@ let GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = class 
     }
     EDe(t = void 0) {
         var i = Protocol_1.Aki.Protocol.L0_.create();
-        i.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), i.F4n = this.Hte.CreatureData.GetCreatureDataId(), i.Eps = t ?? this.Vsh, Net_1.Net.Call(25234, i, t => {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 28949)
+        i.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), i.F4n = this.Hte.CreatureData.GetCreatureDataId(), i.Eps = t ?? this.Vsh, Net_1.Net.Call(28374, i, t => {
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26531)
         }), void 0 === this.HFl && (this.HFl = this.Disable("GamePlayWalkingPatternComponent 请求完成后关闭Tick"))
     }
 };
-GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(294)], GamePlayWalkingPatternComponent), exports.GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent;
+GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(296)], GamePlayWalkingPatternComponent), exports.GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent;
 //# sourceMappingURL=GamePlayWalkingPatternComponent.js.map

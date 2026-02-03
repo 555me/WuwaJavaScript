@@ -38,9 +38,9 @@ const UE = require("ue"),
     LoginAgeTipView_1 = require("./LoginAgeTipView");
 class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.VEi = !1, this.Ws1 = void 0, this.jeu = !1, this.rFm = () => {
+        super(...arguments), this.VEi = !1, this.Ws1 = void 0, this.jeu = !1, this.CNm = () => {
             this.RefreshDownLoadState()
-        }, this.fMf = !1, this.OnClickQRCodeLoginBtn = () => {
+        }, this.ATf = !1, this.OnClickQRCodeLoginBtn = () => {
             ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfCanQRCodeLogin() ? ControllerHolder_1.ControllerHolder.KuroSdkController.DoQRCodeLogin() : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "扫码登录未开启")
         }, this.HEi = () => {
             this.qMi(!0)
@@ -99,18 +99,18 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Ckt = e => {
             var o;
             e && (this.CloseMe(), void 0 === (e = ModelManager_1.ModelManager.LoginModel.GetPlayerSex()) ? Log_1.Log.CheckError() && Log_1.Log.Error("Login", 10, "性别获取为空,账号走的直接登录,性别设置异常") : (Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:Start"), ModelManager_1.ModelManager.LoginModel.CreateLoginPromise(), o = ConfigManager_1.ConfigManager.CreateCharacterConfig.GetInitialRoles(), UiLoginSceneManager_1.UiLoginSceneManager.PlayRoleMontage(o[e], 18), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功"), UiLoginSceneManager_1.UiLoginSceneManager.LoadSequenceAsync(this.GetLoginSequenceName(e), () => {
-                Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功,进入游戏"), ModelManager_1.ModelManager.LoginModel.FinishLoginPromise()
+                Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功,进入游戏"), ModelManager_1.ModelManager.LoginModel.FinishLoginPromise(), ControllerHolder_1.ControllerHolder.BlackScreenController.AddBlackScreen("None", "LoginFinish")
             })))
         }, this.tSi = () => {
-            ModelManager_1.ModelManager.LoginModel.IsSdkLoggedIn() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录成功"), Stats_1.Stat.CreateInstantStat("LoginProcedure.SdkLogin:End"), this.iSi(!0), Platform_1.Platform.IsWindowsPlatform() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DepthOfFieldQuality 1"), this.Krc(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && !this.fSi() ? this.fUf().then(() => {
-                ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(), this.RefreshDownLoadState()) : this.gUf()
-            }) : this.gUf()) : (this.iSi(!1), ModelManager_1.ModelManager.LoginModel.PlayStationGameAutoLoginId = "-1", Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录失败, 重新打开SDK登录界面"))
+            ModelManager_1.ModelManager.LoginModel.IsSdkLoggedIn() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录成功"), Stats_1.Stat.CreateInstantStat("LoginProcedure.SdkLogin:End"), this.iSi(!0), Platform_1.Platform.IsWindowsPlatform() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DepthOfFieldQuality 1"), this.Krc(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && !this.fSi() ? this.KOf().then(() => {
+                ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(), this.RefreshDownLoadState()) : this.XOf()
+            }) : this.XOf()) : (this.iSi(!1), ModelManager_1.ModelManager.LoginModel.PlayStationGameAutoLoginId = "-1", Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录失败, 重新打开SDK登录界面"))
         }, this.nSi = () => {
             this.sSi()
         }, this.$Oe = e => {
-            "LoginServerView" === e && (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (this.wtg(), this.fUf().then(() => {
-                ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-选服后 -需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(), this.RefreshDownLoadState()) : this.gUf()
-            })) : this.gUf())
+            "LoginServerView" === e && (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (this._Dg(), this.KOf().then(() => {
+                ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-选服后 -需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(), this.RefreshDownLoadState()) : this.XOf()
+            })) : this.XOf())
         }, this.V5a = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮 事件触发"), this.qMi(!1)
         }, this.aSi = () => {}, this.WEi = () => {
@@ -173,9 +173,12 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
         this.Ws1 = new PreDownloadButton_1.PreDownloadButtonItemA, await this.Ws1.CreateThenShowByActorAsync(this.GetItem(19).GetOwner())
     }
     OnStart() {
-        ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginViewOpen), ModelManager_1.ModelManager.LoginModel.FixLoginFailInfo(), this.GetButton(14).RootUIComp.SetUIActive(!1), this.iSi(!1), this._Si(), this.uSi();
+        ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency(), ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginViewOpen), ModelManager_1.ModelManager.LoginModel.FixLoginFailInfo(), this.GetButton(14).RootUIComp.SetUIActive(!1), this.iSi(!1), this._Si(), this.uSi();
         var e = Info_1.Info.IsPcOrGamepadPlatform();
         this.GetButton(12).RootUIComp.SetUIActive(e), this.GetItem(13).SetUIActive(!1), this.eSi(), this.cSi(), this.mSi(), this.dSi(), this.CSi(), this.gSi(), this.Pfa(), this.xfa(), this.RefreshQRCodeLoginBtn(), this.RefreshDownLoadState(), this.Ws1?.Refresh(), UiManager_1.UiManager.IsViewShow("LoginOfficialStatusView") || UiManager_1.UiManager.OpenView("LoginOfficialStatusView")
+    }
+    OnBeforeDestroy() {
+        ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency()
     }
     Pfa() {
         var e;
@@ -191,11 +194,11 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
     }
     RefreshDownLoadState() {
         var e;
-        ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (e = !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish(), this.fMf = e && this.jeu, this.GetItem(22).SetUIActive(this.fMf), this.GetItem(18).SetUIActive(!this.fMf), this.GetButton(0).RootUIComp.SetUIActive(!this.fMf), this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.fMf), this.GetButton(2).SetSelfInteractive(!this.fMf), this.GetButton(1).SetSelfInteractive(!this.fMf), this.fMf && (this.GetButton(2).RootUIComp.SetAlpha(.5), this.GetButton(1).RootUIComp.SetAlpha(.5)), this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.fMf), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-刷新下载状态", ["this.NeedTickDownLoad", this.fMf]), this.fMf || this.gUf())
+        ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (e = !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish(), this.ATf = e && this.jeu, this.GetItem(22).SetUIActive(this.ATf), this.GetItem(18).SetUIActive(!this.ATf), this.GetButton(0).RootUIComp.SetUIActive(!this.ATf), this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.ATf), this.GetButton(2).SetSelfInteractive(!this.ATf), this.GetButton(1).SetSelfInteractive(!this.ATf), this.ATf && (this.GetButton(2).RootUIComp.SetAlpha(.5), this.GetButton(1).RootUIComp.SetAlpha(.5)), this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.ATf), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-刷新下载状态", ["this.NeedTickDownLoad", this.ATf]), this.ATf || this.XOf())
     }
     OnTick(e) {
         var o, r;
-        this.fMf && (r = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentHaveDownLoadSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID), o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentTotalSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID), r = Number(r) / Number(o), this.GetSprite(23).SetFillAmount(r), this.GetText(25).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadSpeed()) + "/s"), this.GetText(26).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeyPackageDownLoadingFileName()), this.GetText(24).SetText(Math.floor(100 * r) + "%"))
+        this.ATf && (r = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentHaveDownLoadSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID), o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentTotalSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID), r = Number(r) / Number(o), this.GetSprite(23).SetFillAmount(r), this.GetText(25).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadSpeed()) + "/s"), this.GetText(26).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeyPackageDownLoadingFileName()), this.GetText(24).SetText(Math.floor(100 * r) + "%"))
     }
     _Si() {
         this.VEi = !0, this.GetExtendToggle(5).SetToggleState(this.VEi ? 1 : 0, !1)
@@ -204,10 +207,10 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(10), "ClickEnterGame")
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoginRequestResult, this.Ckt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh, this.ZEi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkLoginResult, this.tSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetLoginPlayerInfo, this.aSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConfirmServerItem, this.nSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Oe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayStationJoinSessionEvent, this.V5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.rFm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoginRequestResult, this.Ckt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh, this.ZEi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkLoginResult, this.tSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetLoginPlayerInfo, this.aSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConfirmServerItem, this.nSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Oe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayStationJoinSessionEvent, this.V5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginRequestResult, this.Ckt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh, this.ZEi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkLoginResult, this.tSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetLoginPlayerInfo, this.aSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConfirmServerItem, this.nSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Oe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayStationJoinSessionEvent, this.V5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.rFm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginRequestResult, this.Ckt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh, this.ZEi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkLoginResult, this.tSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetLoginPlayerInfo, this.aSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConfirmServerItem, this.nSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Oe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayStationJoinSessionEvent, this.V5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm)
     }
     OnBeforeShow() {
         ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-界面打开检测sdk状态设置表现"), this.tSi())
@@ -242,7 +245,7 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
             }
         else ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("AgreementTips")
     }
-    async fUf() {
+    async KOf() {
         ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-获取HTTP"), await ControllerHolder_1.ControllerHolder.LoginController.GetSubPackageHttp(), HotFixManager_1.HotFixManager.LaunchSubPackageHttpData = ControllerHolder_1.ControllerHolder.LoginController.GameSubPackageHttpData, Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-创建下载器"), await ModelManager_1.ModelManager.SubPackageDownLoadModel.InitGameCoreUpdater()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-分包灰度未命中")
     }
     Krc() {
@@ -250,10 +253,10 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
             ModelManager_1.ModelManager.LoginModel.SetServerName(e.name), ModelManager_1.ModelManager.LoginModel.SetServerId(e.id)
         }), this.fSi() && (UiManager_1.UiManager.OpenView("LoginServerView"), ModelManager_1.ModelManager.LoginModel.PlayStationGameAutoLoginId = "-1"), this.GetButton(14).RootUIComp.SetUIActive(!0), this.sSi(), "-1" !== ModelManager_1.ModelManager.LoginModel.PlayStationGameAutoLoginId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮2"), this.qMi(!1))) : this.GetButton(14).RootUIComp.SetUIActive(!1)
     }
-    gUf() {
+    XOf() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-最后刷新登录成功表现"), this.GetItem(22).SetUIActive(!1), this.GetItem(18).SetUIActive(!0), this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode()), this.GetButton(0).RootUIComp.SetUIActive(!0), this.GetButton(2).SetSelfInteractive(!0), this.GetButton(1).SetSelfInteractive(!0), this.GetButton(2).RootUIComp.SetAlpha(1), this.GetButton(1).RootUIComp.SetAlpha(1), this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode())
     }
-    wtg() {
+    _Dg() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "LoginOfficialView-DisableDownLoadAbout"), this.GetItem(18).SetUIActive(!1), this.GetButton(0).RootUIComp.SetUIActive(!1), this.GetButton(2).SetSelfInteractive(!1), this.GetButton(1).SetSelfInteractive(!1), this.GetButton(14).RootUIComp.SetUIActive(!1)
     }
     fSi() {

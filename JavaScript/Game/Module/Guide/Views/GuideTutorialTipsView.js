@@ -20,7 +20,7 @@ class GuideTutorialTipsView extends UiTickViewBase_1.UiTickViewBase {
         super(...arguments), this.TutorialInfo = void 0, this.vZt = void 0, this.MZt = 0, this.EZt = void 0, this.SZt = (i, e = 1) => {
             e && this.RootItem?.bIsUIActive && !ModelManager_1.ModelManager.LoadingModel.IsLoadingView && (this.TutorialInfo.ClickToPopState(), this.UiViewSequence.PlaySequence("CloseTips", !0))
         }, this.cZt = () => {
-            this.TutorialInfo.TipState = 1, UiManager_1.UiManager.CloseView(this.Info.Name, () => {
+            this.TutorialInfo.TipState = 1, this.CloseMe(() => {
                 ModelManager_1.ModelManager.GuideModel.TryShowTutorial()
             })
         }, this.yZt = () => {
@@ -74,7 +74,7 @@ class GuideTutorialTipsView extends UiTickViewBase_1.UiTickViewBase {
         this.IsShow && (e = this.TutorialInfo.Duration / this.MZt, this.GetSprite(3)?.SetFillAmount(e), this.TutorialInfo.Duration <= 0) && "CloseTips" !== this.UiViewSequence.CurrentSequenceName && (this.UiViewSequence.StopPrevSequence(!1), this.UiViewSequence.PlaySequence("CloseTips", !0))
     }
     IZt() {
-        UiManager_1.UiManager.CloseView(this.Info.Name, () => {
+        this.CloseMe(() => {
             TutorialController_1.TutorialController.TryOpenAwardUiViewPending(), ModelManager_1.ModelManager.GuideModel.TryShowTutorial()
         })
     }

@@ -26,38 +26,38 @@ class GamepadMoveRightComponent extends GamepadInteractComponentBase {
 exports.GamepadMoveRightComponent = GamepadMoveRightComponent;
 class GamepadCheckComponent extends GamepadInteractComponentBase {
     constructor() {
-        super(...arguments), this.r0f = !1
+        super(...arguments), this.spf = !1
     }
     OnPress(e) {
-        !ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging() && this.r0f && (this.r0f = !1), this.r0f ? this.r0f = !1 : (this.r0f = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsGamepadHitListenerUseDrag(), this.r0f && ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!0), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!0))
+        !ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging() && this.spf && (this.spf = !1), this.spf ? this.spf = !1 : (this.spf = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsGamepadHitListenerUseDrag(), this.spf && ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!0), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!0))
     }
     OnRelease(e) {
-        this.r0f || (ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!1), ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!1))
+        this.spf || (ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!1), ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!1))
     }
     OnRefreshByControllerChange() {
-        this.r0f && (this.r0f = !1, ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!1), ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!1))
+        this.spf && (this.spf = !1, ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!1), ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!1))
     }
 }
 exports.GamepadCheckComponent = GamepadCheckComponent;
 class GamepadCheckDragComponent extends GamepadInteractComponentBase {
     constructor() {
-        super(...arguments), this.r0f = !1
+        super(...arguments), this.spf = !1
     }
     OnPress(e) {
-        if (this.r0f) this.r0f = !1;
+        if (this.spf) this.spf = !1;
         else {
-            this.r0f = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsGamepadHitListenerUseDrag();
+            this.spf = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsGamepadHitListenerUseDrag();
             var t = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle();
             let e = t.GetGuideUiListener();
-            e = e || t.GetHitComponentListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.GamepadInteractSimulationPointer(e?.GetSelectableComponent(), !0), !ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging() && this.r0f && (this.r0f = !1)
+            e = e || t.GetHitComponentListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.GamepadInteractSimulationPointer(e?.GetSelectableComponent(), !0), !ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging() && this.spf && (this.spf = !1)
         }
     }
     OnRelease(e) {
         var t;
-        this.r0f || ((t = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()).GetGuideUiListener() || t.GetHitComponentListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!1))
+        this.spf || ((t = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()).GetGuideUiListener() || t.GetHitComponentListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!1))
     }
     OnRefreshByControllerChange() {
-        this.r0f && (this.r0f = !1, ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!1), ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!1))
+        this.spf && (this.spf = !1, ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulationPointerTrigger(!1), ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!1))
     }
 }
 exports.GamepadCheckDragComponent = GamepadCheckDragComponent;

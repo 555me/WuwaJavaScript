@@ -16,10 +16,10 @@ class HelpController extends UiControllerBase_1.UiControllerBase {
         return UE.UIExtendButtonComponent.SetDelegateForHelpClick((0, puerts_1.toManualReleaseDelegate)(HelpController._ti)), !0
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyOpenHelpView, this.KAm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyOpenHelpView, this.nAm)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyOpenHelpView, this.KAm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyOpenHelpView, this.nAm)
     }
     static OpenHelpById(e) {
         var r = ConfigManager_1.ConfigManager.HelpConfig.GetHelpContentInfoByGroupId(e);
@@ -43,7 +43,7 @@ exports.HelpController = HelpController, (_a = HelpController).HelpGroupId = voi
     HelpController.OpenHelpById(e)
 }, HelpController.uti = e => {
     e && (_a.HelpGroupId = void 0)
-}, HelpController.KAm = e => {
+}, HelpController.nAm = e => {
     _a.OpenHelpById(e)
 };
 //# sourceMappingURL=HelpController.js.map

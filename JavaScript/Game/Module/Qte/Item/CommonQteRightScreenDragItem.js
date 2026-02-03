@@ -23,7 +23,7 @@ const UE = require("ue"),
     CURVE_PATH = "/Game/Aki/UI/UIResources/UiFight/Curve/PlotQTE/PlotQteDragRT1.PlotQteDragRT1";
 class CommonQteRightScreenDragItem extends CommonQteItemBase_1.CommonQteItemBase {
     constructor() {
-        super(...arguments), this.Qtt = void 0, this.SPe = void 0, this.fS1 = void 0, this.NHc = void 0, this.NQa = !1, this.Wad = !1, this.Qad = !1, this.bzt = !1, this.Clm = !1, this.dbe = 0, this.USm = 0, this.ISm = 0, this.aXa = 0, this.plm = 0, this.s7 = 0, this.vlm = Vector2D_1.Vector2D.Create(), this.ylm = Vector2D_1.Vector2D.Create(), this.flm = Vector2D_1.Vector2D.Create(), this.oqm = !1, this.$xt = t => {
+        super(...arguments), this.Qtt = void 0, this.SPe = void 0, this.fS1 = void 0, this.NHc = void 0, this.NQa = !1, this.Wad = !1, this.Qad = !1, this.bzt = !1, this.Clm = !1, this.dbe = 0, this.USm = 0, this.ISm = 0, this.aXa = 0, this.plm = 0, this.s7 = 0, this.vlm = Vector2D_1.Vector2D.Create(), this.ylm = Vector2D_1.Vector2D.Create(), this.flm = Vector2D_1.Vector2D.Create(), this.yOm = !1, this.$xt = t => {
             "Start" === t ? this.IsQteEnd || (this.IsQteStart = !0, this.IsQteInteractive = !0, this.SPe?.PlayLevelSequenceByName("Loop"), this.IsMobile) || this.Qtt?.Show() : "Close" === t && this.Destroy()
         }, this.lqt = (t, i) => {
             Info_1.Info.IsInGamepad() ? (this.USm = 0, this.Clm = !1, this.ylm.Reset()) : (this.flm.Reset(), this.Qad = !1, this.Wad = !1), this.Kad(!1)
@@ -70,7 +70,7 @@ class CommonQteRightScreenDragItem extends CommonQteItemBase_1.CommonQteItemBase
         var i;
         t instanceof CommonQteDragContext_1.CommonQteDragContext && ((i = (this.fS1 = t).GetAction()) && (this.Qtt?.RefreshByActionOrAxis({
             ActionOrAxisName: i
-        }), this.Qtt?.Show()), this.IsQteInteractive = !1, (i = t.GetUiConfig()) && (this.IsQteInteractive = 0 === i.InteractiveTiming, this.plm = i.DragBounds, this.s7 = i.DragLength, this.aXa = i.LerpSpeed / this.s7 / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.oqm = i.CheckByRealTimeInput), this.SetQteActive(t))
+        }), this.Qtt?.Show()), this.IsQteInteractive = !1, (i = t.GetUiConfig()) && (this.IsQteInteractive = 0 === i.InteractiveTiming, this.plm = i.DragBounds, this.s7 = i.DragLength, this.aXa = i.LerpSpeed / this.s7 / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.yOm = i.CheckByRealTimeInput), this.SetQteActive(t))
     }
     RefreshOnBattleUiVisibleChanged() {
         var t;
@@ -119,7 +119,7 @@ class CommonQteRightScreenDragItem extends CommonQteItemBase_1.CommonQteItemBase
                             this.dbe += s * i.X
                         }
                     else this.Clm ? (this.dbe = (this.ylm.X - this.vlm.X) / this.s7 + this.USm, s = (this.ylm.Y - this.vlm.Y) / this.s7, Math.abs(this.NHc.GetFloatValue(MathUtils_1.MathUtils.Clamp(this.dbe, 0, 1)) - s) * this.s7 > this.plm && (this.ylm.Reset(), this.vlm.Reset(), this.Clm = !1, this.Kad(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 26, "出界")) : this.dbe = this.USm;
-                    this.dbe = MathUtils_1.MathUtils.Clamp(this.dbe, 0, 1), this.ISm = MathUtils_1.MathUtils.InterpConstantTo(this.ISm, this.dbe, t, this.aXa), this.fS1.SetDraggingInfo(this.ISm, 0), this.oqm && this.fS1.CheckDragComplete(this.dbe, 0) && (this.fS1.IsPreSuccess = !0), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.Bfc()
+                    this.dbe = MathUtils_1.MathUtils.Clamp(this.dbe, 0, 1), this.ISm = MathUtils_1.MathUtils.InterpConstantTo(this.ISm, this.dbe, t, this.aXa), this.fS1.SetDraggingInfo(this.ISm, 0), this.yOm && this.fS1.CheckDragComplete(this.dbe, 0) && (this.fS1.IsPreSuccess = !0), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.Bfc()
                 }
         } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Item已销毁, 强制停止Qte"), this.HandleQteEnd()
     }

@@ -66,16 +66,16 @@ class SkillRotateTarget {
 exports.SkillRotateTarget = SkillRotateTarget;
 let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.cn_ = new Map, this.sZr = !1, this.LoadedSkills = new Map, this.aZr = new Map, this.hZr = new Set, this.Cn_ = !1, this.StartOnGivenList = [], this.cel = [], this.lZr = void 0, this._Zr = void 0, this.w6a = new Map, this.DtSkillInfoExtraList = void 0, this.DtSkillInfoMapForDebug = new Map, this.VFm = !1, this.DtBulletInfo = void 0, this.DtBulletInfoExtraList = void 0, this.DtHitEffect = void 0, this.DtHitEffectExtraList = void 0, this.EIe = void 0, this.Bzr = void 0, this.TagComp = void 0, this.BuffComp = void 0, this.AbilityComp = void 0, this.ActorComp = void 0, this.uZr = void 0, this.LockOnComp = void 0, this.mZr = void 0, this.bre = void 0, this.vHr = void 0, this.dZr = void 0, this.FightStateComp = void 0, this.StateMachineComp = void 0, this.MontageComp = void 0, this.qk_ = void 0, this.oxr = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpTransform = Transform_1.Transform.Create(), this.CZr = t => {
+        super(...arguments), this.cn_ = new Map, this.sZr = !1, this.LoadedSkills = new Map, this.aZr = new Map, this.hZr = new Set, this.Cn_ = !1, this.StartOnGivenList = [], this.cel = [], this.lZr = void 0, this._Zr = void 0, this.w6a = new Map, this.DtSkillInfoExtraList = void 0, this.DtSkillInfoMapForDebug = new Map, this.a3m = !1, this.DtBulletInfo = void 0, this.DtBulletInfoExtraList = void 0, this.DtHitEffect = void 0, this.DtHitEffectExtraList = void 0, this.EIe = void 0, this.Bzr = void 0, this.TagComp = void 0, this.BuffComp = void 0, this.AbilityComp = void 0, this.ActorComp = void 0, this.uZr = void 0, this.LockOnComp = void 0, this.mZr = void 0, this.bre = void 0, this.vHr = void 0, this.dZr = void 0, this.FightStateComp = void 0, this.StateMachineComp = void 0, this.MontageComp = void 0, this.qk_ = void 0, this.oxr = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpTransform = Transform_1.Transform.Create(), this.CZr = t => {
             this.SkillTarget?.Id === t.Id && (this.SkillTarget = void 0)
         }, this.bpr = t => {
-            this.SkillTarget = void 0, this.SkillTargetSocket = "", this.EIe?.IsRole() && this.ActorComp.IsAutonomousProxy && (t && !ModelManager_1.ModelManager.LevelLoadingModel?.IsLoading || this.StopAllSkills("BaseSkillComponent.OnTeleportStart"))
+            this.EIe?.IsRole() && this.ActorComp.IsAutonomousProxy && (t && !ModelManager_1.ModelManager.LevelLoadingModel?.IsLoading || (this.SkillTarget = void 0, this.SkillTargetSocket = "", this.StopAllSkills("BaseSkillComponent.OnTeleportStart")))
         }, this.Oul = () => {
             this.EIe?.IsRole() && this.ActorComp.IsAutonomousProxy && this.StopAllSkills("BaseSkillComponent.OnTeleportOpenLoadingEnd")
         }, this.gZr = () => {
             this.StopGroup1Skill("受击打断技能")
-        }, this.jFm = () => {
-            this.VFm = !0
+        }, this.h3m = () => {
+            this.a3m = !0
         }, this.OnSwitchControl = t => {
             for (var [i, e] of this.LoadedSkills) e.Active && (CombatLog_1.CombatLog.Info("Skill", this.Entity, "切换控制权，结束当前技能", ["技能Id", i]), e.IsSimulated ? this.SimulateEndSkill(i) : this.EndSkill(i, "BaseSkillComponent.OnSwitchControl"))
         }, this.vZr = !1, this.IsMainSkillReadyEnd = !0, this.SkillTarget = void 0, this.SkillTargetSocket = "", this.MZr = t => {
@@ -86,7 +86,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         }, this.zpe = (t, i) => {
             this.SkillTarget === i && this.AUn()
         }, this.I3r = t => {
-            t = t.GetComponent(40);
+            t = t.GetComponent(42);
             this.SkillTarget = t.SkillTarget, this.SkillTargetSocket = t.SkillTargetSocket
         }, this.Vma = () => {
             this.StopGroup1Skill("电梯开始移动")
@@ -140,7 +140,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
                 for (const h of this.EIe.CustomServerEntityIds) {
                     var n = ModelManager_1.ModelManager.CreatureModel.GetEntity(h);
                     if (n) {
-                        i = n.Entity?.GetComponent(40)?.GetSkillInfo(t);
+                        i = n.Entity?.GetComponent(42)?.GetSkillInfo(t);
                         break
                     }
                 }
@@ -148,11 +148,11 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
                 for (const a of this.EIe.VisionServerEntityIds) {
                     var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(a);
                     if (o) {
-                        i = o.Entity?.GetComponent(40)?.GetSkillInfo(t);
+                        i = o.Entity?.GetComponent(42)?.GetSkillInfo(t);
                         break
                     }
                 }
-            return i || this.EIe.VisionControlCreatureDataId && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EIe.VisionControlCreatureDataId)) && (i = e.Entity?.GetComponent(40)?.GetSkillInfo(t)), i
+            return i || this.EIe.VisionControlCreatureDataId && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EIe.VisionControlCreatureDataId)) && (i = e.Entity?.GetComponent(42)?.GetSkillInfo(t)), i
         }
     }
     GetSkill(t) {
@@ -175,10 +175,10 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return this.SZr = new AnimNotifyStateSkillRotateStyle, this.IZr = new SkillRotateTarget, this.EIe = this.Entity.CheckGetComponent(0), this.ActorComp = this.Entity.CheckGetComponent(1), !0
     }
     OnStart() {
-        return this.wZr(), this.BZr(), this.sZr = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnEndPlay, this.CZr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd, this.Oul), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetFightDtTypeForDebug, this.jFm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.gZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, this.OnSwitchControl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateTargetChanged, this.MZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), !0
+        return this.wZr(), this.BZr(), this.sZr = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnEndPlay, this.CZr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd, this.Oul), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetFightDtTypeForDebug, this.h3m), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.gZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, this.OnSwitchControl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateTargetChanged, this.MZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), !0
     }
     OnInit() {
-        return this.Bzr = this.Entity.CheckGetComponent(181), this.TagComp = this.Entity.CheckGetComponent(215), this.AbilityComp = this.Entity.CheckGetComponent(17), this.BuffComp = this.Entity.GetComponent(183), this.uZr = this.Entity.GetComponent(16), this.LockOnComp = this.Entity.GetComponent(32), this.bre = this.Entity.GetComponent(48), this.mZr = this.Entity.GetComponent(101), this.vHr = this.Entity.GetComponent(131), this.dZr = this.Entity.GetComponent(218), this.FightStateComp = this.Entity.GetComponent(58), this.StateMachineComp = this.Entity.GetComponent(79), this.MontageComp = this.Entity.GetComponent(24), this.qk_ = this.Entity.GetComponent(230), !0
+        return this.Bzr = this.Entity.CheckGetComponent(183), this.TagComp = this.Entity.CheckGetComponent(217), this.AbilityComp = this.Entity.CheckGetComponent(17), this.BuffComp = this.Entity.GetComponent(185), this.uZr = this.Entity.GetComponent(16), this.LockOnComp = this.Entity.GetComponent(33), this.bre = this.Entity.GetComponent(50), this.mZr = this.Entity.GetComponent(103), this.vHr = this.Entity.GetComponent(133), this.dZr = this.Entity.GetComponent(220), this.FightStateComp = this.Entity.GetComponent(60), this.StateMachineComp = this.Entity.GetComponent(81), this.MontageComp = this.Entity.GetComponent(24), this.qk_ = this.Entity.GetComponent(232), !0
     }
     OnDisable(t) {
         this.StopGroup1Skill(t)
@@ -201,7 +201,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         }
     }
     OZr(i, e) {
-        if (!this.LoadedSkills.has(i) || this.VFm) try {
+        if (!this.LoadedSkills.has(i) || this.a3m) try {
             var t = new Skill_1.Skill;
             this.LoadedSkills.set(i, t), t.Initialize(i, e, this)
         } catch (t) {
@@ -227,7 +227,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         for (const i of this.GetAllActivatedSkill()) i.SetTimeDilation(this.vHr, t)
     }
     OnEnd() {
-        if (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnEndPlay, this.CZr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportOpenLoadingEnd, this.Oul), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetFightDtTypeForDebug, this.jFm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.gZr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, this.OnSwitchControl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiHateTargetChanged, this.MZr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), this.IgnoreSocketName.clear(), this.SZr.Reset(), this.LoadedSkills)
+        if (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnEndPlay, this.CZr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportOpenLoadingEnd, this.Oul), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetFightDtTypeForDebug, this.h3m), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.gZr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, this.OnSwitchControl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiHateTargetChanged, this.MZr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), this.IgnoreSocketName.clear(), this.SZr.Reset(), this.LoadedSkills)
             for (const t of this.LoadedSkills.values()) t.Clear();
         return this.LoadedSkills.clear(), this.vZr = !1, this.IsMainSkillReadyEnd = !0, this.SkillCanRotateInternal = !1, this.SkillRotateToTargetInternal = !1, this.SkillRotateSpeedInternal = 0, this.UZr = 0, !(this.sZr = !1)
     }
@@ -258,11 +258,11 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         })
     }
     EndOwnerAndFollowSkills() {
-        this.StopAllSkills("BaseSkillComponent.EndOwnerAndFollowSkills");
-        var t = this.Entity.GetComponent(59)?.FollowIds;
+        this.StopGroup1Skill("BaseSkillComponent.EndOwnerAndFollowSkills");
+        var t = this.Entity.GetComponent(61)?.AttributeSharerIds;
         if (t)
             for (const e of t) {
-                var i = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(40);
+                var i = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(42);
                 i && i.StopGroup1Skill("BaseSkillComponent.EndOwnerAndFollowSkills")
             }
     }
@@ -346,7 +346,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return this.ActorComp.IsAutonomousProxy || l.AutonomouslyBySimulate ? this.TagComp.HasTag(-1388400236) && !l.SkillCanBeginWithoutControl && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于不可控制状态" : this.TagComp.HasTag(1008164187) ? "角色处于死亡状态" : this.uZr?.IsFrozen() && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于冰冻状态" : this.IsSkillGenreForbidden(l) ? "该类别技能被临时禁止" : t.AbilityClass && t.AbilityClass.IsChildOf(UE.Ga_Passive_C.StaticClass()) && !ModelManager_1.ModelManager.SkillCdModel?.SkillDebugMode ? "策划可能误把被动GA放在普攻0技能组里" : this.IsSkillInCd(t.SkillId) ? "技能处于CD中" : 0 !== l.StrengthCost && FormationAttributeController_1.FormationAttributeController.GetValue(1) <= 1 ? "体力不足" : this.dZr?.IsMultiSkill(l) && !this.dZr.CanStartMultiSkill(t) ? "多段技能启动失败" : (s = this.EIe.GetEntityType(), e = this.bre?.AiController?.IsWaitingSwitchControl(), s === Protocol_1.Aki.Protocol.kks.Proto_Monster && !l.AutonomouslyBySimulate && e ? "在等待切换控制权期间，不允许释放普通技能" : this.HZr(t, i, s = []) ? "" : "技能打断失败[" + s.join(",") + "]") : "非主控无权限释放技能"
     }
     KZr(t) {
-        if (!this.LoadedSkills.has(t) && PreloadDefine_1.PreloadSetting.UseNewPreload || this.VFm) {
+        if (!this.LoadedSkills.has(t) && PreloadDefine_1.PreloadSetting.UseNewPreload || this.a3m) {
             this.qk_.LoadSkillAsync(t), this.qk_.FlushSkill(t);
             var i = this.GetSkillInfo(t);
             if (!i) return;
@@ -355,7 +355,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return this.LoadedSkills.get(t)
     }
     async qj1(t) {
-        if (!this.LoadedSkills.has(t) && PreloadDefine_1.PreloadSetting.UseNewPreload || this.VFm) {
+        if (!this.LoadedSkills.has(t) && PreloadDefine_1.PreloadSetting.UseNewPreload || this.a3m) {
             var i = await this.qk_.LoadSkillAsync(t, 105);
             if (3 !== i && (CombatLog_1.CombatLog.Error("Skill", this.Entity, "没有预加载数据", ["技能Id", t]), !Info_1.Info.IsPlayInEditor)) return;
             if (!this.Valid) return;
@@ -423,7 +423,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
             if (!r) return !1;
             n.FightStateHandle = r
         } else n.FightStateHandle = 0;
-        return CombatLog_1.CombatLog.Info("Skill", this.Entity, "执行远端技能", ["技能Id", t], ["技能名", n.SkillName], ["特殊技能", e], ["打断等级", n.InterruptLevel]), e && (this.CurrentSkill && this.FZr(this.CurrentSkill, "远端特殊技能"), this.ActorComp.SetMoveControlled(!1, s, "远端特殊技能")), this.Entity.GetComponent(184)?.ExitHitState("远端释放技能"), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote, this.Entity.Id, n.SkillId), this.YZr(o.GroupId, n), n.SimulatedBeginSkill(l), this.IsMainSkillReadyEnd = !1, this.SkillTarget = ModelManager_1.ModelManager.CreatureModel.GetEntity(i), !0
+        return CombatLog_1.CombatLog.Info("Skill", this.Entity, "执行远端技能", ["技能Id", t], ["技能名", n.SkillName], ["特殊技能", e], ["打断等级", n.InterruptLevel]), e && (this.CurrentSkill && this.FZr(this.CurrentSkill, "远端特殊技能"), this.ActorComp.SetMoveControlled(!1, s, "远端特殊技能")), this.Entity.GetComponent(186)?.ExitHitState("远端释放技能"), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote, this.Entity.Id, n.SkillId), this.YZr(o.GroupId, n), n.SimulatedBeginSkill(l), this.IsMainSkillReadyEnd = !1, this.SkillTarget = ModelManager_1.ModelManager.CreatureModel.GetEntity(i), !0
     }
     SimulateEndSkill(t) {
         var i;
@@ -679,5 +679,5 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return this.GetSkill(t)?.ExtraTargetLocation
     }
 };
-BaseSkillComponent.Ozr = Stats_1.Stat.Create("BeginSkill"), BaseSkillComponent.kzr = Stats_1.Stat.Create("BeginSkill1 CheckSkillCanUse"), BaseSkillComponent.Fzr = Stats_1.Stat.Create("BeginSkill2 InterruptSkill"), BaseSkillComponent.Vzr = Stats_1.Stat.Create("BeginSkill3 StateMachine"), BaseSkillComponent.Hzr = Stats_1.Stat.Create("BeginSkill4 SelectTarget"), BaseSkillComponent.jzr = Stats_1.Stat.Create("BeginSkill5 ActiveSkill"), BaseSkillComponent.nva = Stats_1.Stat.Create("BeginSkill6 EmitSkillBegin"), BaseSkillComponent.Wzr = Stats_1.Stat.Create("DoSkillBegin"), BaseSkillComponent.Kzr = Stats_1.Stat.Create("DoSkillBegin1 NetSend"), BaseSkillComponent.Qzr = Stats_1.Stat.Create("DoSkillBegin2 SkillBehaviorStart"), BaseSkillComponent.Xzr = Stats_1.Stat.Create("DoSkillBegin3 CD&Cost"), BaseSkillComponent.$zr = Stats_1.Stat.Create("DoSkillBegin4 Buff&Tag"), BaseSkillComponent.Zzr = Stats_1.Stat.Create("RequestEndSkill"), BaseSkillComponent.eZr = Stats_1.Stat.Create("DoSkillEnd"), BaseSkillComponent.tZr = Stats_1.Stat.Create("DoSkillEnd1 SkillBehaviorEnd"), BaseSkillComponent.iZr = Stats_1.Stat.Create("DoSkillEnd2 RestoreSkillInfoStaff"), BaseSkillComponent.oZr = Stats_1.Stat.Create("DoSkillEnd3 RestoreMoveState"), BaseSkillComponent.rZr = Stats_1.Stat.Create("DoSkillEnd4 NetSend"), BaseSkillComponent.nZr = Stats_1.Stat.Create("DoSkillEnd5 EmitSkillEnd"), BaseSkillComponent = BaseSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(40)], BaseSkillComponent), exports.BaseSkillComponent = BaseSkillComponent;
+BaseSkillComponent.Ozr = Stats_1.Stat.Create("BeginSkill"), BaseSkillComponent.kzr = Stats_1.Stat.Create("BeginSkill1 CheckSkillCanUse"), BaseSkillComponent.Fzr = Stats_1.Stat.Create("BeginSkill2 InterruptSkill"), BaseSkillComponent.Vzr = Stats_1.Stat.Create("BeginSkill3 StateMachine"), BaseSkillComponent.Hzr = Stats_1.Stat.Create("BeginSkill4 SelectTarget"), BaseSkillComponent.jzr = Stats_1.Stat.Create("BeginSkill5 ActiveSkill"), BaseSkillComponent.nva = Stats_1.Stat.Create("BeginSkill6 EmitSkillBegin"), BaseSkillComponent.Wzr = Stats_1.Stat.Create("DoSkillBegin"), BaseSkillComponent.Kzr = Stats_1.Stat.Create("DoSkillBegin1 NetSend"), BaseSkillComponent.Qzr = Stats_1.Stat.Create("DoSkillBegin2 SkillBehaviorStart"), BaseSkillComponent.Xzr = Stats_1.Stat.Create("DoSkillBegin3 CD&Cost"), BaseSkillComponent.$zr = Stats_1.Stat.Create("DoSkillBegin4 Buff&Tag"), BaseSkillComponent.Zzr = Stats_1.Stat.Create("RequestEndSkill"), BaseSkillComponent.eZr = Stats_1.Stat.Create("DoSkillEnd"), BaseSkillComponent.tZr = Stats_1.Stat.Create("DoSkillEnd1 SkillBehaviorEnd"), BaseSkillComponent.iZr = Stats_1.Stat.Create("DoSkillEnd2 RestoreSkillInfoStaff"), BaseSkillComponent.oZr = Stats_1.Stat.Create("DoSkillEnd3 RestoreMoveState"), BaseSkillComponent.rZr = Stats_1.Stat.Create("DoSkillEnd4 NetSend"), BaseSkillComponent.nZr = Stats_1.Stat.Create("DoSkillEnd5 EmitSkillEnd"), BaseSkillComponent = BaseSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(42)], BaseSkillComponent), exports.BaseSkillComponent = BaseSkillComponent;
 //# sourceMappingURL=BaseSkillComponent.js.map

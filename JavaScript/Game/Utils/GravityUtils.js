@@ -24,6 +24,10 @@ class GravityUtils {
         var i;
         return MathUtils_1.MathUtils.IsNearlyEqual(t.Z, -1) ? (i = r.Z, r.Z = 0) : (i = -Vector_1.Vector.DotProduct(r, t), t.Multiply(i, this.TmpVector), r.AdditionEqual(this.TmpVector)), i
     }
+    static ConvertToVerticalVectorForActor(t, r) {
+        var i, t = this.GetMoveComponentForActor(t);
+        return !t || t.IsStandardGravity ? (i = r.Z, r.X = 0, r.Y = 0) : (i = Vector_1.Vector.DotProduct(r, t.GravityDirect), t.GravityDirect.Multiply(i, this.TmpVector), r.DeepCopy(this.TmpVector)), i
+    }
     static GetPlanarSizeSquared2dForActor(t, r) {
         var t = this.GetMoveComponentForActor(t);
         return !t || t.IsStandardGravity ? r.SizeSquared2D() : (t = r.DotProduct(t.GravityDirect), r.SizeSquared() - t * t)

@@ -23,6 +23,7 @@ const AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
     UiManager_1 = require("../../../Ui/UiManager"),
     GameModeController_1 = require("../../../World/Controller/GameModeController"),
     CommonQteGroupContext_1 = require("./CommonQteGroupContext"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     EXTRA_EXPIRED_TIME = 5e3,
     MAX_EXPIRED_TIME = 6e4;
 class CommonQteController extends ControllerBase_1.ControllerBase {
@@ -193,11 +194,19 @@ class CommonQteController extends ControllerBase_1.ControllerBase {
             Global_1.Global.CharacterCameraManager.StopCameraShake(this.pYi, !1), this.pYi = void 0, this.Pod = void 0
         }, MathUtils_1.MathUtils.Clamp(t, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)))
     }
+    static PlayGamepadShake() {
+        var t;
+        this.nx && (t = this.nx.Resource?.GamepadShake) && this.nx.Type && ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeByQte(this.nx.Type, t)
+    }
+    static StopGamepadShake() {
+        var t;
+        this.nx && (t = this.nx.Resource?.GamepadShake) && this.nx.Type && ControllerHolder_1.ControllerHolder.GamepadController.StopQteGamepadShake(this.nx.Type, t)
+    }
     static PlayExtraEffect(t) {
-        this.nx && t === this.nx.HandleId && (this.PlayScreenEffect(), this.PlayCameraShake())
+        this.nx && t === this.nx.HandleId && (this.PlayScreenEffect(), this.PlayCameraShake(), this.PlayGamepadShake())
     }
     static StopExtraEffect(t) {
-        this.nx && t === this.nx.HandleId && (this.Tod(), this.bod(!1))
+        this.nx && t === this.nx.HandleId && (this.Tod(), this.bod(!1), this.StopGamepadShake())
     }
     static PlayQteAudio(t, e) {
         return (t = t && (0, AudioSystem_1.parseAudioEventPath)(t.ToAssetPathName())) ? e ? AudioSystem_1.AudioSystem.PostEvent(t, e) : AudioSystem_1.AudioSystem.PostEvent(t) : AudioSystem_1.INVALID_AUDIO_EVENT_VALUE
@@ -220,34 +229,34 @@ class CommonQteController extends ControllerBase_1.ControllerBase {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载开始", ["HandleId", this.nx?.HandleId], ["qteIdList", t]), this.wfc = !0;
             var o = new Set,
                 s = new Map;
-            for (const c of t) {
-                var r = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteViewName(c);
+            for (const g of t) {
+                var r = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteViewName(g);
                 let t = void 0;
-                r || (t = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteItemName(c)), r && !i ? o.add(r) : t && s.set(c, t)
+                r || (t = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteItemName(g)), r && !i ? o.add(r) : t && s.set(g, t)
             }
             var a = Array.from(o),
                 n = [];
             for (const M of a) UiManager_1.UiManager.IsViewOpen(M) && n.push(UiManager_1.UiManager.CloseViewAsync(M));
             await Promise.allSettled(n);
-            var m = Info_1.Info.IsBuildDevelopmentOrDebug,
-                h = [];
-            for (const u of a) h.push(UiManager_1.UiManager.OpenViewAsync(u));
-            var _ = await Promise.allSettled(h);
+            var h = Info_1.Info.IsBuildDevelopmentOrDebug,
+                m = [];
+            for (const u of a) m.push(UiManager_1.UiManager.OpenViewAsync(u));
+            var _ = await Promise.allSettled(m);
             for (let t = 0; t < _.length; t++) {
                 var l = a[t],
                     d = _[t];
-                "fulfilled" === d.status && void 0 !== d.value && void 0 !== l && (d = d.value, this.sS1.set(l, UiManager_1.UiManager.GetView(d)), m) && (this.CommonQteViewMapDebug || (this.CommonQteViewMapDebug = new Map), this.CommonQteViewMapDebug.set(l, UiManager_1.UiManager.GetView(d)))
+                "fulfilled" === d.status && void 0 !== d.value && void 0 !== l && (d = d.value, this.sS1.set(l, UiManager_1.UiManager.GetView(d)), h) && (this.CommonQteViewMapDebug || (this.CommonQteViewMapDebug = new Map), this.CommonQteViewMapDebug.set(l, UiManager_1.UiManager.GetView(d)))
             }
             var Q, C, v = [];
             for ([Q, C] of s.entries()) {
                 var f = ModelManager_1.ModelManager.CommonQteModel?.CreateCommonQteItem(C);
-                f && (f.SetPreloadQte(Q), this.NXu.set(Q, f), v.push(f.CreateByResourceIdAsync(C)), m) && (this.CommonQteItemMapDebug || (this.CommonQteItemMapDebug = new Map), this.CommonQteItemMapDebug.set(Q, f))
+                f && (f.SetPreloadQte(Q), this.NXu.set(Q, f), v.push(f.CreateByResourceIdAsync(C)), h) && (this.CommonQteItemMapDebug || (this.CommonQteItemMapDebug = new Map), this.CommonQteItemMapDebug.set(Q, f))
             }
             await Promise.allSettled(v), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载界面完成", ["HandleId", this.nx?.HandleId], ["qteIdList", t]);
-            var g = [];
+            var c = [];
             for (const S of t)
-                for (const I of ModelManager_1.ModelManager.CommonQteModel.LoadQteResource(S)) g.push(I);
-            await Promise.all(g), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载全部完成", ["HandleId", this.nx?.HandleId], ["qteIdList", t]), this.wfc = !1
+                for (const I of ModelManager_1.ModelManager.CommonQteModel.LoadQteResource(S)) c.push(I);
+            await Promise.all(c), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载全部完成", ["HandleId", this.nx?.HandleId], ["qteIdList", t]), this.wfc = !1
         }
         return !0
     }

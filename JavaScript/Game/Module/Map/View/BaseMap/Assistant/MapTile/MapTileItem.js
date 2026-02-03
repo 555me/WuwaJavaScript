@@ -13,7 +13,7 @@ const UE = require("ue"),
     HD_SCALAR_NAME = new UE.FName("UseHDPicture");
 class MapTileItem {
     constructor(e) {
-        this.Param = e, this.IsStreaming = !0, this.IsVisible = !1, this.Y__ = void 0, this.z__ = void 0, this.X__ = void 0, this.MUe = ResourceSystem_1.ResourceSystem.InvalidId, this.$Sf = e => {
+        this.Param = e, this.IsStreaming = !0, this.IsVisible = !1, this.Y__ = void 0, this.z__ = void 0, this.X__ = void 0, this.MUe = ResourceSystem_1.ResourceSystem.InvalidId, this.UIf = e => {
             this.MUe = ResourceSystem_1.ResourceSystem.InvalidId, this.Y__.LoadMapTileCallBack(e)
         }, this.Y__ = e, this.z__ = Vector_1.Vector.Create(e.AnchorOffset.X, e.AnchorOffset.Y, 0);
         e = e.MapTile;
@@ -27,7 +27,7 @@ class MapTileItem {
             o = this.Y__.MapTile;
         var r = this.Y__.FogDefaultColor;
         const h = this.Y__.MapId;
-        t && !StringUtils_1.StringUtils.IsEmpty(t.MapTilePath) ? (this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(t.MapTilePath, UE.Texture, this.$Sf, 102, "Ui.MapUi"), Info_1.Info.IsPcOrGamepadPlatform() && !StringUtils_1.StringUtils.IsEmpty(t.HdMapTilePath) && 2 === e && (this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(t.HdMapTilePath, UE.Texture, e => {
+        t && !StringUtils_1.StringUtils.IsEmpty(t.MapTilePath) ? (this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(t.MapTilePath, UE.Texture, this.UIf, 102, "Ui.MapUi"), Info_1.Info.IsPcOrGamepadPlatform() && !StringUtils_1.StringUtils.IsEmpty(t.HdMapTilePath) && 2 === e && (this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(t.HdMapTilePath, UE.Texture, e => {
             void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->loadHdCallback 高清切块贴图为空", ["MapId", h], ["TileX", s], ["TileY", i], ["assetData", t]), o.SetCustomMaterialScalarParameter(HD_SCALAR_NAME, 1), o.SetCustomMaterialTextureParameter(HD_TEXTURE_NAME, e)
         }, 102, "Ui.MapUi"))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->切块贴图为空", ["MapId", h], ["TileX", s], ["TileY", i]), o.SetTexture(void 0), o.SetColor(r))
     }

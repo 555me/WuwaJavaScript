@@ -48,7 +48,7 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
         super(...arguments), this.jrm = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.Mme = Transform_1.Transform.Create(), this.Man = void 0, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.Lie = void 0, this.Hrm = void 0, this.rRe = void 0, this.elm = void 0, this.tlm = void 0, this.IsSwinging = !1, this.SwingState = 0, this.LastEndSwingTime = 0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(46), this.oRe = this.Entity.GetComponent(186), this.Lie = this.Entity.GetComponent(215), !0
+        return this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(48), this.oRe = this.Entity.GetComponent(188), this.Lie = this.Entity.GetComponent(217), !0
     }
     OnTick(t) {
         2 === this.SwingState && this.Gce?.HasMoveInput && this.ExitLoopSwing()
@@ -89,18 +89,18 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
     }
     $rm(t) {
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity,
-            e = i?.GetComponent(207),
-            r = i?.GetComponent(212);
-        i && e && r ? (this.Man = e.GetSubEntityInteractLogicController(), this.Man.Possess(this.Entity), this.Man.IgnoreCollision(), this.FTe(this.Man.Entity), i = this.Man.GetSitLocation(), (e = this.Man.GetForwardDirection()).Multiply(this.Hrm.StandUpMoveAwayDist, this.jrm), this.jrm.AdditionEqual(i), e.Rotation(this.cie), this.Hte?.SetActorLocationAndRotation(this.jrm.ToUeVector(), this.cie.ToUeRotator(), "[CharacterSwingComponent] SitOnChair", !1), this.Hte?.ClearInput(), i = this.Entity.GetComponent(186)?.GetMeshTransform(), this.Qrm(r), i && this.Entity.GetComponent(186)?.SetModelBuffer(i, this.Hrm.SitOnModelBufferTime), this.f7f(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterSwing] 椅子Entity无效", ["PbDataId", t])
+            e = i?.GetComponent(209),
+            r = i?.GetComponent(214);
+        i && e && r ? (this.Man = e.GetSubEntityInteractLogicController(), this.Man.Possess(this.Entity), this.Man.IgnoreCollision(), this.FTe(this.Man.Entity), i = this.Man.GetSitLocation(), (e = this.Man.GetForwardDirection()).Multiply(this.Hrm.StandUpMoveAwayDist, this.jrm), this.jrm.AdditionEqual(i), e.Rotation(this.cie), this.Hte?.SetActorLocationAndRotation(this.jrm.ToUeVector(), this.cie.ToUeRotator(), "[CharacterSwingComponent] SitOnChair", !1), this.Hte?.ClearInput(), i = this.Entity.GetComponent(188)?.GetMeshTransform(), this.Qrm(r), i && this.Entity.GetComponent(188)?.SetModelBuffer(i, this.Hrm.SitOnModelBufferTime), this.qJf(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterSwing] 椅子Entity无效", ["PbDataId", t])
     }
     Wrm() {
         this.Man?.ResetCollision(), this.Man?.UnPossess(this.Entity), this.Man?.Entity && this.VTe(this.Man.Entity), this.Krm();
-        var t = this.Entity.GetComponent(186)?.GetMeshTransform();
-        this.Hte?.SetActorLocation(this.jrm.ToUeVector(), "[CharacterSwingComponent] SitOnChair", !1), t && this.Entity.GetComponent(186)?.SetModelBuffer(t, this.Hrm.StandUpModelBufferTime), TimerSystem_1.TimerSystem.Delay(() => {
-            this.f7f(!1)
+        var t = this.Entity.GetComponent(188)?.GetMeshTransform();
+        this.Hte?.SetActorLocation(this.jrm.ToUeVector(), "[CharacterSwingComponent] SitOnChair", !1), t && this.Entity.GetComponent(188)?.SetModelBuffer(t, this.Hrm.StandUpModelBufferTime), TimerSystem_1.TimerSystem.Delay(() => {
+            this.qJf(!1)
         }, SWING_INTERVAL_TIME)
     }
-    f7f(t) {
+    qJf(t) {
         t && !this.Lie?.HasTag(1453459227) && this.Lie?.AddTag(1453459227), !t && this.Lie?.HasTag(1453459227) && this.Lie?.RemoveTag(1453459227)
     }
     Qrm(t) {
@@ -114,17 +114,17 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
         })
     }
     FTe(t) {
-        t = t.GetComponent(212);
+        t = t.GetComponent(214);
         t && t.Entity && this.HTe(t, !0), this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 0)
     }
     VTe(t) {
-        this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2), t && (t = t.GetComponent(212)) && t.Entity && this.HTe(t, !1)
+        this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2), t && (t = t.GetComponent(214)) && t.Entity && this.HTe(t, !1)
     }
     HTe(t, i) {
         var e = t.Entity.GetComponent(0)?.GetPbDataId() ?? 0,
             e = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(e);
         let r = void 0;
-        r = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(212) : t;
+        r = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(214) : t;
         var e = (0, puerts_1.$ref)(void 0),
             s = (r.Owner.GetAttachedActors(e), (0, puerts_1.$unref)(e)),
             h = s.Num();
@@ -186,5 +186,5 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
         return ""
     }
 };
-CharacterSwingComponent = CharacterSwingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(325)], CharacterSwingComponent), exports.CharacterSwingComponent = CharacterSwingComponent;
+CharacterSwingComponent = CharacterSwingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(327)], CharacterSwingComponent), exports.CharacterSwingComponent = CharacterSwingComponent;
 //# sourceMappingURL=CharacterSwingComponent.js.map

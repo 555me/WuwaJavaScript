@@ -91,7 +91,7 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
             };
         this.DetailItem.Refresh(a), this.EntryDescLayoutItem.RefreshByCardConfig(i)
     }
-    S3m(t) {
+    F4m(t) {
         if (t.IsTool) return [];
         var i = [];
         for (const s of t.ExtraFactors) {
@@ -104,7 +104,7 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
         }
         return i
     }
-    ZBm(t) {
+    ikm(t) {
         var i, e;
         if (!t.IsTool) return i = t.GetFightValueByAttr(Protocol_1.Aki.Protocol.GC1.Proto_AttackAbility), e = t.GetFightValueByAttr(Protocol_1.Aki.Protocol.GC1.Proto_LifeAbility), {
             Cost: t.GetFightValueByAttr(Protocol_1.Aki.Protocol.GC1.Proto_CostAbility),
@@ -112,24 +112,24 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
             Life: e
         }
     }
-    M3m(t) {
+    N4m(t) {
         if (!t.IsTool) return {
             Description: (t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId)).CardEffectDescription,
             DescriptionParams: t.CardEffectDescriptionParams
         }
     }
-    E3m(t) {
+    V4m(t) {
         if (t.HasDurability) return {
             DurationDesc: t.Durable + "/" + t.DurableMax
         }
     }
-    I3m(t) {
+    j4m(t) {
         if (t.HasClickActiveSkill) return {
             Desc: (t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId)).DurableSkillDescription,
             Params: t.DurableSkillDescriptionParams
         }
     }
-    T3m(t) {
+    H4m(t) {
         var i, e, a;
         if (t.IsField) return i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId), e = (t.IsNpcCard ? ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData : ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData).IsFieldActive ? "PhantomBattle_1144" : "PhantomBattle_1143", e = {
             TextArg: new LguiUtil_1.TableTextArgNew(e)
@@ -145,7 +145,7 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
             EffectCountData: a
         }
     }
-    b3m(t) {
+    $4m(t) {
         var i;
         if (t.HasCountSkill) return i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId), t = {
             CurrentEffectCount: t.CurEffectCount,
@@ -156,19 +156,19 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
             EffectCountData: t
         }
     }
-    xQm(t) {
+    tYm(t) {
         if (t.IsCopy) return {
             RemainRound: 1
         }
     }
-    B7m(t) {
-        var i = this.S3m(t),
-            e = this.ZBm(t),
-            a = this.M3m(t),
-            s = this.E3m(t),
-            r = this.I3m(t),
-            h = this.b3m(t),
-            o = this.xQm(t),
+    gjm(t) {
+        var i = this.F4m(t),
+            e = this.ikm(t),
+            a = this.N4m(t),
+            s = this.V4m(t),
+            r = this.j4m(t),
+            h = this.$4m(t),
+            o = this.tYm(t),
             t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId),
             e = {
                 Name: t.Name,
@@ -182,9 +182,9 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
             };
         this.DetailItem.Refresh(e), this.EntryDescLayoutItem.RefreshByCardConfig(t)
     }
-    k7m(t) {
-        var i = this.I3m(t),
-            e = this.T3m(t),
+    Cjm(t) {
+        var i = this.j4m(t),
+            e = this.H4m(t),
             t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId),
             i = {
                 Name: t.Name,
@@ -193,15 +193,15 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
             };
         this.DetailItem.Refresh(i), this.EntryDescLayoutItem.RefreshByCardConfig(t)
     }
-    QWm(t) {
+    NKm(t) {
         t && (this.TempWorldPos.FromUeVector(t.D_K2_GetComponentLocation()), this.ItemWorldTrans.FromUeTransform(this.ParentUiItem.K2_GetComponentToWorld()), this.ItemWorldTrans.InverseTransformPosition(this.TempWorldPos, this.TempWorldPos), this.GetOriginalItem()?.SetUIRelativeLocation(this.TempWorldPos.ToUeVectorOld()))
     }
-    KWm(t) {
+    VKm(t) {
         this.ShowType = t.ShowType, 0 === t.PositionType ? (this.GetItem(0).SetHierarchyIndex(0), this.SetPivotAndResetOffset(0, 1)) : 1 === t.PositionType ? (this.GetItem(1).SetHierarchyIndex(0), this.SetPivotAndResetOffset(1, 1)) : 2 === t.PositionType ? (this.GetItem(0).SetHierarchyIndex(0), this.SetPivotAndResetOffset(0, 0)) : (this.GetItem(1).SetHierarchyIndex(0), this.SetPivotAndResetOffset(1, 0))
     }
-    cGf() {
+    b6f() {
         this.FBd(), this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            this.tmf()
+            this.ygf()
         }, 100)
     }
     FBd() {
@@ -213,21 +213,21 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
     dbu() {
         this.FBd(), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence("Close"), this.ShowType = 0
     }
-    tmf() {
+    ygf() {
         this.RootItem ? LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0, !0).enterComponentStack.Contains(this.RootItem) || this.dbu() : this.FBd()
     }
     RefreshByCardData(t) {
-        t.IsField ? this.k7m(t) : this.B7m(t)
+        t.IsField ? this.Cjm(t) : this.gjm(t)
     }
     SetTipsPositionByAttachItem(t) {
-        this.GetOriginalItem()?.SetUIParent(t.AttachItem), this.KWm(t)
+        this.GetOriginalItem()?.SetUIParent(t.AttachItem), this.VKm(t)
     }
     SetTipsPositionByTriggerItem(t) {
-        this.KWm(t), this.QWm(t.TriggerItem)
+        this.VKm(t), this.NKm(t.TriggerItem)
     }
     SetTipsActive(t) {
         var i = 2 === t || 3 === t;
-        this.IsInActive !== i && (this.IsInActive = i, i = this.ShowTipsType, this.ShowTipsType = t, this.IsInActive ? this.jt_() : 2 === i ? this.dbu() : 3 === i && this.cGf())
+        this.IsInActive !== i && (this.IsInActive = i, i = this.ShowTipsType, this.ShowTipsType = t, this.IsInActive ? this.jt_() : 2 === i ? this.dbu() : 3 === i && this.b6f())
     }
     SetPivotAndResetOffset(t, i) {
         this.GetOriginalItem()?.SetPivot(new UE.Vector2D(t, i)), this.GetOriginalItem()?.SetAnchorOffset(new UE.Vector2D(0, 0))

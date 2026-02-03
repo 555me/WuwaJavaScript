@@ -32,10 +32,10 @@ let SceneItemTimeTrackControlComponent = SceneItemTimeTrackControlComponent_1 = 
         return this.m_n = e.ControlGroups, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(212), this.Lie = this.Entity.GetComponent(215), this.mBe = this.Entity.GetComponent(142), !0
+        return this.Hte = this.Entity.GetComponent(214), this.Lie = this.Entity.GetComponent(217), this.mBe = this.Entity.GetComponent(144), !0
     }
     OnActivate() {
-        var e = this.Entity.GetComponent(207);
+        var e = this.Entity.GetComponent(209);
         if (e) {
             var t = e.GetInteractController();
             if (t) {
@@ -90,5 +90,5 @@ let SceneItemTimeTrackControlComponent = SceneItemTimeTrackControlComponent_1 = 
         }, t * CommonDefine_1.MILLIONSECOND_PER_SECOND))
     }
 };
-SceneItemTimeTrackControlComponent = SceneItemTimeTrackControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(143)], SceneItemTimeTrackControlComponent), exports.SceneItemTimeTrackControlComponent = SceneItemTimeTrackControlComponent;
+SceneItemTimeTrackControlComponent = SceneItemTimeTrackControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(145)], SceneItemTimeTrackControlComponent), exports.SceneItemTimeTrackControlComponent = SceneItemTimeTrackControlComponent;
 //# sourceMappingURL=SceneItemTimeTrackControlComponent.js.map

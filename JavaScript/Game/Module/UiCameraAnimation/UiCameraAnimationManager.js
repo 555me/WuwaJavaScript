@@ -30,6 +30,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiCameraTargetTypePlayer_1 = require("./UiCameraTargetType/UiCameraTargetTypePlayer"),
     UiCameraTargetTypeSailDock_1 = require("./UiCameraTargetType/UiCameraTargetTypeSailDock"),
     UiCameraTargetTypeUiGlider_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiGlider"),
+    UiCameraTargetTypeUiSceneActor_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneActor"),
     UiCameraTargetTypeUiSceneHulu_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneHulu"),
     UiCameraTargetTypeUiSceneInfr_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneInfr"),
     UiCameraTargetTypeUiSceneRole_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneRole"),
@@ -53,7 +54,7 @@ class UiCameraAnimationManager {
         }
     }
     static Sxd() {
-        this.Mxd.set(1, new UiCameraTargetTypePlayer_1.UiCameraTargetTypePlayer), this.Mxd.set(2, new UiCameraTargetTypeNpc_1.UiCameraTargetTypeNpc), this.Mxd.set(3, new UiCameraTargetTypeUiSceneRole_1.UiCameraTargetTypeUiSceneRole), this.Mxd.set(4, new UiCameraTargetTypeUiSceneSkeletal_1.UiCameraTargetTypeUiSceneSkeletal), this.Mxd.set(5, new UiCameraTargetTypeUiVisionHandBook_1.UiCameraTargetTypeUiVisionHandBook), this.Mxd.set(6, new UiCameraTargetTypeUiGlider_1.UiCameraTargetTypeUiGlider), this.Mxd.set(7, new UiCameraTargetTypeSailDock_1.UiCameraTargetTypeSailDock), this.Mxd.set(8, new UiCameraTargetTypeUiSceneHulu_1.UiCameraTargetTypeUiSceneHulu), this.Mxd.set(9, new UiCameraTargetTypeUiSceneInfr_1.UiCameraTargetTypeUiSceneInfr)
+        this.Mxd.set(1, new UiCameraTargetTypePlayer_1.UiCameraTargetTypePlayer), this.Mxd.set(2, new UiCameraTargetTypeNpc_1.UiCameraTargetTypeNpc), this.Mxd.set(3, new UiCameraTargetTypeUiSceneRole_1.UiCameraTargetTypeUiSceneRole), this.Mxd.set(4, new UiCameraTargetTypeUiSceneSkeletal_1.UiCameraTargetTypeUiSceneSkeletal), this.Mxd.set(5, new UiCameraTargetTypeUiVisionHandBook_1.UiCameraTargetTypeUiVisionHandBook), this.Mxd.set(6, new UiCameraTargetTypeUiGlider_1.UiCameraTargetTypeUiGlider), this.Mxd.set(7, new UiCameraTargetTypeSailDock_1.UiCameraTargetTypeSailDock), this.Mxd.set(8, new UiCameraTargetTypeUiSceneHulu_1.UiCameraTargetTypeUiSceneHulu), this.Mxd.set(9, new UiCameraTargetTypeUiSceneInfr_1.UiCameraTargetTypeUiSceneInfr), this.Mxd.set(10, new UiCameraTargetTypeUiSceneActor_1.UiCameraTargetTypeUiSceneActor)
     }
     static SetDynamicDisablePushCamera(a, e) {
         e ? this.SAl.has(a) || this.SAl.add(a) : this.SAl.has(a) && this.SAl.delete(a)
@@ -229,17 +230,17 @@ class UiCameraAnimationManager {
     static GetHandleDataStack() {
         return this.lPo
     }
-    static GetTargetActor(a) {
+    static GetTargetActor(a, e) {
         a = this.Mxd.get(a);
-        if (a) return a.GetTargetActor()
+        if (a) return a.GetTargetActor(e)
     }
     static GetTargetBodyKey(a) {
         a = this.Mxd.get(a);
         if (a) return a.GetTargetBodyKey()
     }
-    static GetTargetActorSkeletalMesh(a, e = 0) {
+    static GetTargetActorSkeletalMesh(a, e) {
         a = this.Mxd.get(a);
-        if (a) return a.GetTargetSkeletalMesh()
+        if (a) return a.GetTargetSkeletalMesh(e)
     }
     static yPo() {
         this.EnablePlayerActor(), this.EnableCustomCreatureActor(), Global_1.Global.BaseCharacter?.SetDitherEffect(1, 2)

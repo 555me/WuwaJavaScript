@@ -8,7 +8,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     tagIds = [-684077214, 1503565066, -2131570346, -1330179523, 1362022063, -963438012, -1745025559, 498792026];
 class TopBuffBuLing extends TopBuffContainer_1.TopBuffContainer {
     constructor() {
-        super(...arguments), this.HYc = !1, this.x5e = [], this.pTm = 0, this.Zmt = (t, s) => {
+        super(...arguments), this.HYc = !1, this.x5e = [], this.PTm = 0, this.Zmt = (t, s) => {
             this.HYc = !0
         }
     }
@@ -42,9 +42,9 @@ class TopBuffBuLing extends TopBuffContainer_1.TopBuffContainer {
             }
             let i = 0;
             for (const n of f) 0 < n && i++;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "卜灵能量条图标变化", ["", f]), 4 === this.pTm && 4 === i && (t = this.x5e.shift(), this.x5e.push(t), t.GetRootItem().SetHierarchyIndex(this.x5e[2].GetRootItem().GetHierarchyIndex()));
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "卜灵能量条图标变化", ["", f]), 4 === this.PTm && 4 === i && (t = this.x5e.shift(), this.x5e.push(t), t.GetRootItem().SetHierarchyIndex(this.x5e[2].GetRootItem().GetHierarchyIndex()));
             let s = -1;
-            this.pTm - i == 2 && (s = i), this.pTm = i;
+            this.PTm - i == 2 && (s = i), this.PTm = i;
             for (let s = 0; s < i; s++) {
                 let t = 0;
                 0 === i ? t = 0 : 1 === i ? t = 2 : i - s <= 2 && (t = 1), this.x5e[s].Refresh(f[s], t, 0, !e)

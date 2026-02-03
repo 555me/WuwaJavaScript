@@ -17,11 +17,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.PAt = 0, this.UQa = 0, this.zVl = 0, this.JVl = 0, this.ZVl = 0, this.e4l = 0, this.t4l = 0, this.i4l = 0, this.r4l = 0, this.GLl = void 0, this.P9m = 0, this.A9m = void 0, this.D9m = 0, this.$An = t => {
+        super(...arguments), this.PAt = 0, this.UQa = 0, this.zVl = 0, this.JVl = 0, this.ZVl = 0, this.e4l = 0, this.t4l = 0, this.i4l = 0, this.r4l = 0, this.GLl = void 0, this.UHm = 0, this.xHm = void 0, this.BHm = 0, this.$An = t => {
             "TipsChange" === t && this.o4l()
-        }, this.U9m = t => {
+        }, this.kHm = t => {
             this.GLl.GetRootUiItem()?.SetAnchorOffsetX(t)
-        }, this.x9m = () => {
+        }, this.qHm = () => {
             this.GLl.GetLayoutItemByIndex(this.zVl)?.PlayLevelUpAnim()
         }, this.oWi = () => new LevelItemGrid, this.TickHandle = void 0, this.BarAnimTime = CommonParamById_1.configCommonParamById.GetIntConfig("TravelExpBarDisplayTime"), this.RunBarAnim = !1, this.RunBarAnimTime = 0, this.StartValue = 0, this.TargetValue = 0, this.EndValue = 0, this.BarAnimPromise = new CustomPromise_1.CustomPromise, this.Refresh = t => {
             this.RunBarAnim && (this.RunBarAnimTime += t, t = MathUtils_1.MathUtils.Lerp(this.StartValue, this.TargetValue, this.RunBarAnimTime / this.BarAnimTime), this.n4l(t, this.EndValue), this.RunBarAnimTime >= this.BarAnimTime) && this.s4l()
@@ -38,12 +38,12 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.A9m = new LguiFloatTween_1.LguiFloatTween, this.A9m.BindUpdateTween(this.U9m), this.A9m.BindCompleteTween(this.x9m);
+        this.xHm = new LguiFloatTween_1.LguiFloatTween, this.xHm.BindUpdateTween(this.kHm), this.xHm.BindCompleteTween(this.qHm);
         var t = this.OpenParam,
             i = (this.UQa = t.LastTravelLevel, this.zVl = t.TravelLevel, this.JVl = t.LastExpCount, this.ZVl = t.GetExpItemCount(), this.t4l = t.LastCurrentExpCount, t.TravelLevelData.get(this.UQa)),
             i = (this.e4l = i.TargetExp, this.i4l = t.GetCurrentExp(), this.r4l = t.GetCurrentTargetExp(), this.zVl > this.UQa),
             s = this.ZVl > this.JVl;
-        i ? this.PAt = s ? 2 : 1 : s ? this.PAt = 0 : this.CloseMe(), this.GLl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.oWi), this.P9m = this.GetItem(3).Width, this.D9m = this.GetHorizontalLayout(2).Spacing, this.v4e(t.MaxTravelLevel)
+        i ? this.PAt = s ? 2 : 1 : s ? this.PAt = 0 : this.CloseMe(), this.GLl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.oWi), this.UHm = this.GetItem(3).Width, this.BHm = this.GetHorizontalLayout(2).Spacing, this.v4e(t.MaxTravelLevel)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
@@ -76,24 +76,24 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase {
         }
     }
     OnBeforeDestroy() {
-        this.S0t(), this.A9m?.Destroy()
+        this.S0t(), this.xHm?.Destroy()
     }
     v4e(i) {
         var s = [];
         for (let t = 0; t <= i; t++) s.push(t);
         this.GLl.RefreshByData(s, () => {
             this.GLl.SelectGridProxy(this.UQa)
-        }), this.GLl.GetRootUiItem()?.SetAnchorOffsetX(this.B9m(this.UQa))
+        }), this.GLl.GetRootUiItem()?.SetAnchorOffsetX(this.OHm(this.UQa))
     }
-    B9m(t) {
-        return -(t * (this.P9m + this.D9m) + .5 * this.P9m)
+    OHm(t) {
+        return -(t * (this.UHm + this.BHm) + .5 * this.UHm)
     }
     async _4l() {
         var t = this.i4l >= this.r4l;
         await this.c4l(this.t4l, this.i4l, this.r4l), t && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise), this.CloseMe()
     }
     async l4l() {
-        await this.c4l(this.t4l, this.e4l, this.e4l), this.UiViewSequence.PlaySequence("LevelChange"), this.A9m?.PlayTween(this.GLl.GetRootUiItem().GetAnchorOffsetX(), this.B9m(this.zVl), 1), this.GLl.GetLayoutItemByIndex(this.UQa)?.PlaySmallAnim(), this.GLl.GetLayoutItemByIndex(this.zVl)?.PlayBigAnim(), this.n4l(0, this.r4l), await this.c4l(0, this.i4l, this.r4l);
+        await this.c4l(this.t4l, this.e4l, this.e4l), this.UiViewSequence.PlaySequence("LevelChange"), this.xHm?.PlayTween(this.GLl.GetRootUiItem().GetAnchorOffsetX(), this.OHm(this.zVl), 1), this.GLl.GetLayoutItemByIndex(this.UQa)?.PlaySmallAnim(), this.GLl.GetLayoutItemByIndex(this.zVl)?.PlayBigAnim(), this.n4l(0, this.r4l), await this.c4l(0, this.i4l, this.r4l);
         this.i4l >= this.r4l && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise);
         await TimerSystem_1.TimerSystem.Wait(500), this.CloseMe()
     }

@@ -127,7 +127,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
         return !0
     }
     OnActivate() {
-        this.Hte = this.Entity.GetComponent(1), this.I5r = this.Entity.GetComponent(109);
+        this.Hte = this.Entity.GetComponent(1), this.I5r = this.Entity.GetComponent(111);
         var e = this.Hte.Owner.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass()),
             i = e.Num();
         for (let t = 0; t < i; ++t) {
@@ -135,7 +135,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
             s instanceof UE.SkeletalMeshComponent && (s.bConsumeAllRootMotion = !0, s.MasterPoseComponent ? this.Asn.push(s) : (this.SkeletalComps.push(s), this.MainSkelComp ? s.PrerequisiteComp = this.MainSkelComp : this.MainSkelComp = s), this.mYs || (this.mYs = s.GetAnimInstance()))
         }
         this.mYs && this.mYs.SetDelayAnimTime(0, 0), PerformanceController_1.PerformanceController.IsEntityTickPerformanceTest ? this.TickMode = 1 : this.Psn();
-        var t = this.Entity.GetComponent(186);
+        var t = this.Entity.GetComponent(188);
         !this.Active && t && TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, t.EndAnimNotifyStates), this.TickType = 1, this.Rsn = Stats_1.Stat.CreateNoFlameGraph("ProxyTick " + this.Hte?.Owner?.GetName())
     }
     OnEnd() {
@@ -144,7 +144,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
         return !0
     }
     OnTick(t) {
-        t = t * MathUtils_1.MathUtils.MillisecondToSecond * (this.Entity.GetComponent(131)?.CurrentTimeScale ?? 1);
+        t = t * MathUtils_1.MathUtils.MillisecondToSecond * (this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1);
         1 < this.Entity.GetTickInterval() && 0 === this.ForceDisableAnimDelaySet.size ? this.mYs?.SetDelayAnimTime(Math.min(MAX_TIME_DELAY_ANIM, t), Math.min(MAX_COLLECT_PERIOD_DELAY_ANIM, t / 2)) : this.I5r?.IsInFighting ? this.mYs?.SetDelayAnimTime(0, MAX_TIME_DELAY_ANIM) : this.mYs?.SetDelayAnimTime(0, Math.min(MAX_COLLECT_PERIOD_DELAY_ANIM, t)), 3 === this.TickMode && this.TakeOverModeTick(t), this.Psn()
     }
     TakeOverModeTick(t) {
@@ -158,12 +158,12 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
     ProxyTick(t, e = !1) {
         if (1 === this.TickType || 2 === this.TickType) {
             this.Rsn?.Start(), this.d3r = Time_1.Time.Frame;
-            var i = this.Entity.GetComponent(131)?.CurrentTimeScale,
+            var i = this.Entity.GetComponent(133)?.CurrentTimeScale,
                 s = t * this.TimeDilation * (void 0 === i || this.Tsn && 0 === i ? 1 : i);
             this.mYs?.AddDeltaForDelayAnim(s), this.gtc.length = 0;
             for (const r of this.SkeletalComps) {
                 var o = this.CheckMainMesh(r);
-                2 === this.TickType && !o || (r ? (!e || o && 2 === this.TickMode || this.gtc.push(r), r.SetUseProxyDataBuffer(!0), r.KuroTickComponentOutside(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "NoSkeletalMesh", ["EntityId", this.Entity.Id], ["Actor", this.Hte?.Owner?.GetName()]))
+                2 === this.TickType && !o || (r ? (!e || o && 2 === this.TickMode || this.gtc.push(r), r.KuroTickComponentOutside(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "NoSkeletalMesh", ["EntityId", this.Entity.Id], ["Actor", this.Hte?.Owner?.GetName()]))
             }
             this.Rsn?.Stop()
         }
@@ -177,7 +177,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
     AfterProxyTick(t) {
         if (1 === this.TickType) {
             this.Rsn?.Start();
-            var e = this.Entity.GetComponent(131)?.CurrentTimeScale,
+            var e = this.Entity.GetComponent(133)?.CurrentTimeScale,
                 i = t * this.TimeDilation * (void 0 === e || this.Tsn && 0 === e ? 1 : e);
             if (this.Tsn && (this.Tsn = !1, this.d3r !== Time_1.Time.Frame))
                 for (const s of this.SkeletalComps) s.KuroTickComponentOutside(t);
@@ -223,5 +223,5 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
         this.mYs = this.Hte?.SkeletalMesh?.GetAnimInstance(), this.mYs?.SetDelayAnimTime(0, 0)
     }
 };
-UeSkeletalTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(123)], UeSkeletalTickManageComponent), exports.UeSkeletalTickManageComponent = UeSkeletalTickManageComponent;
+UeSkeletalTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(125)], UeSkeletalTickManageComponent), exports.UeSkeletalTickManageComponent = UeSkeletalTickManageComponent;
 //# sourceMappingURL=UeSkeletalTickManageComponent.js.map

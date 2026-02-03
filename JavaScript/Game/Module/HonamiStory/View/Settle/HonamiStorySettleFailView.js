@@ -36,9 +36,9 @@ class HonamiStorySettleFailView extends UiViewBase_1.UiViewBase {
         var e, i = this.OpenParam;
         i && (this.GetItem(6).SetUIActive(!1), this.xqe?.RefreshByData(i.DisplayItems, () => {
             this.xqe?.IsExpand && this.GetItem(6).SetUIActive(!0)
-        }, !0), this.GetText(1).SetText(i.TotalReward.toString()), this.GetItem(2).SetUIActive(i.IsNewRecord), e = 0 < (i = i.FailAddProportion), this.GetItem(4).SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "HonamiStory_EvacuationInterface_4", i), this.c9m())
+        }, !0), this.GetText(1).SetText(i.TotalReward.toString()), this.GetItem(2).SetUIActive(i.IsNewRecord), e = 0 < (i = i.FailAddProportion), this.GetItem(4).SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "HonamiStory_EvacuationInterface_4", i), this.Qjm())
     }
-    c9m() {
+    Qjm() {
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(3);
         AudioSystem_1.AudioSystem.PostEvent(e.AudioEvent)
     }

@@ -23,7 +23,7 @@ class RefCompLevelSequenceController extends RefCompControllerBase_1.RefCompCont
         super(...arguments), this.Type = 0, this.aRl = void 0, this.SimpleSequenceActor = void 0, this.NextSequenceJumpToEnd = !0, this.O2_ = void 0
     }
     OnStart() {
-        this.aRl = this.Entity.GetComponent(173)
+        this.aRl = this.Entity.GetComponent(175)
     }
     OnEnd() {
         for (; this.O2_ && !this.O2_.Empty;) {

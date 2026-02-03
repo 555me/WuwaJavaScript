@@ -25,10 +25,11 @@ const UE = require("ue"),
     FlySkinChildTabItem_1 = require("./FlySkinChildTabItem"),
     FlySkinDefine_1 = require("./FlySkinDefine"),
     FlySkinGridItem_1 = require("./FlySkinGridItem"),
-    FlySkinObtainItem_1 = require("./FlySkinObtainItem");
+    FlySkinObtainItem_1 = require("./FlySkinObtainItem"),
+    FlySkinTabViewModel_1 = require("./FlySkinTabViewModel");
 class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.yil = void 0, this.Nkc = void 0, this.GridLayout = void 0, this.ObtainLayout = void 0, this.ucc = void 0, this.c3c = void 0, this.u3c = void 0, this.d3c = void 0, this.A11 = 0, this.P11 = !1, this.m3c = !1, this.x01 = void 0, this.U01 = !1, this.D01 = () => {
+        super(...arguments), this.L9m = void 0, this.Nkc = void 0, this.GridLayout = void 0, this.ObtainLayout = void 0, this.ucc = void 0, this.c3c = void 0, this.u3c = void 0, this.d3c = void 0, this.A11 = 0, this.P11 = !1, this.m3c = !1, this.x01 = void 0, this.U01 = !1, this.GliderObserver = void 0, this.D01 = () => {
             this.Tt1()
         }, this.CanTabToggleChange = () => {
             var i;
@@ -74,10 +75,17 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
             this.k01()
         }, this.mmo = i => {
             i.HandleName === this.x01 && (this.x01 = void 0, this.U01 || (this.U01 = !0, this.TryLoadModel()))
+        }, this.fTu = i => {
+            if (2 === i) {
+                const t = this.Nkc;
+                this.x11(), this.GridLayout.RefreshByData(t.GetGridDataList(), () => {
+                    this.GridLayout.SelectGridProxy(t.GetSelectedGridIndex(), !1)
+                }), this.OnGridSelected()
+            } else 1 === i && (i = this.GetTabItem(this.Nkc.GetSelectedTab()), this.d3c?.SetItemToggleState(0, !1), (this.d3c = i).SetItemToggleState(1, !1))
         }
     }
     OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
+        this.L9m = this.ExtraParams, this.Nkc = new FlySkinTabViewModel_1.FlySkinTabViewModel, this.Nkc.Init(this.L9m.ViewData), this.ComponentRegisterInfos = [
             [0, UE.UIItem],
             [1, UE.UILayoutBase],
             [2, UE.UIItem],
@@ -101,16 +109,16 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.ucc = new ButtonItem_1.ButtonItem, this.c3c = new FlySkinChildTabItem_1.FlySkinChildTabItem, this.u3c = new FlySkinChildTabItem_1.FlySkinChildTabItem, await Promise.all([this.ucc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.c3c.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()), this.u3c.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())]), this.ucc.SetFunction(this.tWt), this.c3c.Update(1), this.u3c.Update(0)
     }
     OnStart() {
-        this.yil = this.ExtraParams, this.Nkc = this.yil.FlySkinTabViewModel, this.c3c.SetItemToggleState(0, !1), this.u3c.SetItemToggleState(0, !1), this.d3c = void 0, this.Nkc.ResetSelectedTab(), this.c3c.AddItemToggleStateChange(this.Hkc), this.u3c.AddItemToggleStateChange(this.$kc), this.c3c.SetCanItemToggleStateChange(this.CanTabToggleChange), this.u3c.SetCanItemToggleStateChange(this.CanTabToggleChange), this.GetExtendToggle(3).OnStateChange.Add(this.Wkc), this.GetExtendToggle(10).OnStateChange.Add(this.Qkc), this.GridLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.W2e, this.GetItem(2).GetOwner()), this.ObtainLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5), this.qil, this.GetItem(6).GetOwner())
+        this.c3c.SetItemToggleState(0, !1), this.u3c.SetItemToggleState(0, !1), this.d3c = void 0, this.Nkc.ResetSelectedTab(), this.c3c.AddItemToggleStateChange(this.Hkc), this.u3c.AddItemToggleStateChange(this.$kc), this.c3c.SetCanItemToggleStateChange(this.CanTabToggleChange), this.u3c.SetCanItemToggleStateChange(this.CanTabToggleChange), this.GetExtendToggle(3).OnStateChange.Add(this.Wkc), this.GetExtendToggle(10).OnStateChange.Add(this.Qkc), this.GridLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.W2e, this.GetItem(2).GetOwner()), this.ObtainLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5), this.qil, this.GetItem(6).GetOwner()), this.Nkc.Bind(this.fTu)
     }
     OnBeforeDestroy() {
-        this.Xkc()
+        this.Nkc.UnBind(this.fTu), this.Xkc()
     }
     OnBeforeShow() {
-        this.Kkc(), this.A11 = 0, this.U01 = !1, this.yil.ChangeModelState(2);
+        this.Kkc(), this.A11 = 0, this.U01 = !1, this.L9m.SetModelState(2);
         var i = this.Nkc.SelectedFlySkinId,
             i = -1 === i ? ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipParaglidingSkinId(this.Nkc.RoleDataId) : i,
-            t = this.Nkc.SelectedTab ?? 0;
+            t = this.Nkc.GetSelectedTab() ?? 0;
         this.UpdateView({
             Tab: t,
             SelectedSkinId: i ?? 0,
@@ -122,7 +130,7 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.P11 = !0, this.x11(), this.U11()
     }
     B01() {
-        var i, t = this.yil.GliderObserver?.Model;
+        var i, t = this.GliderObserver?.Model;
         t && (UiModelUtil_1.UiModelUtil.SetVisible(t, !1), 2 === (t?.CheckGetComponent(0))?.GetModelLoadState()) && (i = this.Nkc.SelectedFlySkinType, i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinSpawnEffectId(i), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(t, i))
     }
     OnBeforeHide() {
@@ -140,23 +148,18 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     Kkc() {
         UiSceneManager_1.UiSceneManager.InitGliderSkeletalHandle();
         var i = UiSceneManager_1.UiSceneManager.GetGliderSkeletalHandle();
-        i.Model.CheckGetComponent(1).SetTransformByTag(FlySkinDefine_1.DEFAULT_FLY_SKIN_CASE), this.yil.GliderObserver = i
+        i.Model.CheckGetComponent(1).SetTransformByTag(FlySkinDefine_1.DEFAULT_FLY_SKIN_CASE), this.GliderObserver = i
     }
     Xkc() {
-        UiSceneManager_1.UiSceneManager.DestroyGliderSkeletalHandle(), this.yil.GliderObserver = void 0
+        UiSceneManager_1.UiSceneManager.DestroyGliderSkeletalHandle(), this.GliderObserver = void 0
     }
     UpdateView(i) {
         this.UpdateIsApplyToAll(i.IsApplyToAll), this.UpdateUiShowState(i.UiShowState, !1), this.SelectTab(i.Tab, i.SelectedSkinId)
     }
     SelectTab(i, t) {
-        var e = this.Nkc;
-        e.SelectTab(i);
-        const s = this.Nkc.GetGridIndexBySkinId(t);
-        e.SelectGridByIndex(s);
-        i = this.GetTabItem(e.SelectedTab);
-        this.d3c?.SetItemToggleState(0, !1), (this.d3c = i).SetItemToggleState(1, !1), this.x11(), this.GridLayout.RefreshByData(e.GridDataList, () => {
-            this.GridLayout.SelectGridProxy(s, !1)
-        }), this.OnGridSelected()
+        var e = this.Nkc,
+            i = (e.SelectTab(i), this.Nkc.GetGridIndexBySkinId(t));
+        e.SelectGridByIndex(i)
     }
     SelectGridByIndex(i) {
         this.Nkc.SelectGridByIndex(i), this.GridLayout.SelectGridProxy(i), this.OnGridSelected()
@@ -169,7 +172,7 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     }
     TryLoadModel() {
         var i = this.Nkc,
-            t = this.yil.GliderObserver?.Model;
+            t = this.GliderObserver?.Model;
         if (t)
             if (this.U01) {
                 var e = ConfigManager_1.ConfigManager.SkinConfig,
@@ -182,22 +185,22 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
                 const o = EffectUtil_1.EffectUtil.GetEffectPath(e);
                 h = [r, s, o];
                 const a = t.CheckGetComponent(2),
-                    _ = t.CheckGetComponent(1);
-                _.SetTransformByTag(i.ModelCase);
+                    l = t.CheckGetComponent(1);
+                l.SetTransformByTag(i.ModelCase);
                 a.LoadModelByModelId(n.GetModelId(), !0, () => {
-                    var i, t, e = this.yil.GliderObserver?.Model;
+                    var i, t, e = this.GliderObserver?.Model;
                     e && (UiModelUtil_1.UiModelUtil.SetVisible(e, !0), (i = a?.GetLoadedResource(r)) || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[FlySkin] 飞行皮肤待机动画预加载失败"), e.CheckGetComponent(10).PlayAnimation(i, !0), i = e.CheckGetComponent(5), (t = a.GetLoadedResource(o)) && i?.AddRenderingMaterialByData(t), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(e, "GliderEffect"))
                 }, h)
             } else {
                 UiModelUtil_1.UiModelUtil.SetVisible(t, !1);
-                const _ = t.CheckGetComponent(1);
-                void _.SetTransformByTag(i.ModelCase)
+                const l = t.CheckGetComponent(1);
+                void l.SetTransformByTag(i.ModelCase)
             }
     }
     UpdateUiShowState(i, t) {
         this.Nkc.SetUiShowState(i);
         var e = i ? 1 : 0;
-        this.GetExtendToggle(3).SetToggleState(e, !1), this.GetItem(0)?.SetUIActive(i), this.yil.SetCaptionItemActive(i), this.yil.RefreshGamePadKeyTip(), this.yil.CameraInputComponent.CanCameraInput = !i, i && t && this.x11()
+        this.GetExtendToggle(3).SetToggleState(e, !1), this.GetItem(0)?.SetUIActive(i), this.L9m.SetCaptionItemActive(i), this.L9m.NotifyGamePadKeyTipRefresh(), this.L9m.CameraInputComponent.CanCameraInput = !i, i && t && this.x11()
     }
     UpdateIsApplyToAll(i) {
         this.Nkc.SetIsApplyToAll(i);
@@ -213,11 +216,15 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         var i;
         this.P11 && (i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinModelCameraId(this.Nkc.SelectedFlySkinType), this.x01 = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "10010"))
     }
+    Y9m() {
+        var i;
+        this.GliderObserver?.Model && (i = this.Nkc.GetFlySkinTabCameraInputData(this.L9m.GetDragItem()), this.L9m.CameraInputComponent.InitData(i))
+    }
     U11() {
-        this.m3c || (this.yil.InitFlySkinTabCameraInputData(), this.yil.CameraInputComponent.Start(), this.yil.CameraInputComponent.TryActivate(), this.m3c = !0)
+        this.m3c || (this.Y9m(), this.L9m.CameraInputComponent.Start(), this.L9m.CameraInputComponent.TryActivate(), this.m3c = !0)
     }
     D11() {
-        this.m3c && (this.yil.CameraInputComponent.End(), this.m3c = !1)
+        this.m3c && (this.L9m.CameraInputComponent.End(), this.m3c = !1)
     }
     ChangeSelectedTab(i) {
         var t = ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipFlySkinId(this.Nkc.RoleDataId, FlySkinDefine_1.flySkinTabToType[i]);

@@ -10,10 +10,10 @@ const UE = require("ue"),
 class AttributeSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.eGe = void 0, this.CallBackClick = void 0, this.G1o = () => {
-            var e = new AttributeSelectGrid_1.AttributeSelectGrid;
-            return e.OnClickToggleCallBack = this.y1c, e
-        }, this.y1c = (e, t) => {
-            this.CallBackClick && this.CallBackClick(e), this.eGe.DeselectCurrentGridProxy(), this.eGe.SelectGridProxy(t)
+            var t = new AttributeSelectGrid_1.AttributeSelectGrid;
+            return t.OnClickToggleCallBack = this.y1c, t
+        }, this.y1c = (t, e) => {
+            this.CallBackClick && this.CallBackClick(t), this.eGe.DeselectCurrentGridProxy(), this.eGe.SelectGridProxy(e)
         }
     }
     OnRegisterComponent() {
@@ -26,8 +26,11 @@ class AttributeSelectPanel extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "VisionRefineAttributeSelect"), this.eGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.G1o, this.GetItem(1).GetOwner())
     }
-    RefreshByData(e) {
-        this.eGe.RefreshByData(e)
+    RefreshByData(t, e = void 0) {
+        this.eRg(t, e)
+    }
+    async eRg(t, e = void 0) {
+        await this.eGe.RefreshByDataAsync(t), void 0 !== e && this.eGe.SelectGridProxy(e)
     }
 }
 exports.AttributeSelectPanel = AttributeSelectPanel;

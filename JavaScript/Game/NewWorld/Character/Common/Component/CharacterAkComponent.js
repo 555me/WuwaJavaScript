@@ -61,14 +61,14 @@ let CharacterAkComponent = class CharacterAkComponent extends EntityComponent_1.
         return this.DynamicConditionProxy = new AkComponentDynamicConditionProxy_1.AkComponentDynamicConditionProxy, this.XZt = new AudioController_1.PlayResult, !0
     }
     OnStart() {
-        return this.Ovr = this.Entity.GetComponent(0), !(!this.Ovr || (this.Hte = this.Entity.GetComponent(3), !this.Hte?.Actor) || (this.Gce = this.Entity.GetComponent(46), !this.Gce) || (this.jFr = !1, this.VFr = !0, AkComponentStatic.Load(), this.DynamicConditionProxy.Init(this.Hte, this.AkComponentConfig), 0))
+        return this.Ovr = this.Entity.GetComponent(0), !(!this.Ovr || (this.Hte = this.Entity.GetComponent(3), !this.Hte?.Actor) || (this.Gce = this.Entity.GetComponent(48), !this.Gce) || (this.jFr = !1, this.VFr = !0, AkComponentStatic.Load(), this.DynamicConditionProxy.Init(this.Hte, this.AkComponentConfig), 0))
     }
     OnTick(t) {
         this.jFr && this.Ybt(), this.IsRole && this.IsP1 && (this.XFr(), this.$Fr(), this.WFr) && this.WFr.Tick(t)
     }
     OnActivate() {
         var t;
-        this.IsRole = this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player, this.IsP1 = !1, (this.IsRole && this.Hte?.IsAutonomousProxy || this.Ovr?.IsConcomitantEntity && (t = this.Ovr.GetSummonerId(), t = ModelManager_1.ModelManager.CreatureModel?.GetEntityId(t)) && EntitySystem_1.EntitySystem.GetComponent(t, 50)?.IsP1) && (this.IsP1 = !0), this.IsRole && (this.Lie = this.Entity.GetComponent(215), this.IsP1) && (this.WFr = new FoleySynthController_1.FoleySynthController(this.Hte, this, this.Lie), this.WFr.Init(this.HFr)), this.YFr()
+        this.IsRole = this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player, this.IsP1 = !1, (this.IsRole && this.Hte?.IsAutonomousProxy || this.Ovr?.IsConcomitantEntity && (t = this.Ovr.GetSummonerId(), t = ModelManager_1.ModelManager.CreatureModel?.GetEntityId(t)) && EntitySystem_1.EntitySystem.GetComponent(t, 52)?.IsP1) && (this.IsP1 = !0), this.IsRole && (this.Lie = this.Entity.GetComponent(217), this.IsP1) && (this.WFr = new FoleySynthController_1.FoleySynthController(this.Hte, this, this.Lie), this.WFr.Init(this.HFr)), this.YFr()
     }
     YFr() {
         this.Hte?.Valid && GameAudioController_1.GameAudioController.SetRolePriority(this.IsP1 ? 0 : 2, this.Hte.Actor)
@@ -158,8 +158,8 @@ let CharacterAkComponent = class CharacterAkComponent extends EntityComponent_1.
     }
     static SetGlobalCharacterFoleySynthFileDebug(t, o) {
         var e;
-        Global_1.Global.BaseCharacter && (e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(50)) && (0 < o?.length ? e.SetFoleySynthFileDebug(t, o) : e.SetDebug(t))
+        Global_1.Global.BaseCharacter && (e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(52)) && (0 < o?.length ? e.SetFoleySynthFileDebug(t, o) : e.SetDebug(t))
     }
 };
-CharacterAkComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(50)], CharacterAkComponent), exports.CharacterAkComponent = CharacterAkComponent;
+CharacterAkComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(52)], CharacterAkComponent), exports.CharacterAkComponent = CharacterAkComponent;
 //# sourceMappingURL=CharacterAkComponent.js.map

@@ -8,10 +8,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class AreaSwitchGroupItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.xof = [], this.Bof = 0, this.OnSwitchCallBack = void 0, this.kof = () => {
-            this.Bof--, this.Bof < 0 && (this.Bof = this.xof.length - 1), this.bl()
+        super(...arguments), this.eaf = [], this.taf = 0, this.OnSwitchCallBack = void 0, this.iaf = () => {
+            this.taf--, this.taf < 0 && (this.taf = this.eaf.length - 1), this.bl()
         }, this.hrd = () => {
-            this.Bof++, this.Bof >= this.xof.length && (this.Bof = 0), this.bl()
+            this.taf++, this.taf >= this.eaf.length && (this.taf = 0), this.bl()
         }
     }
     OnRegisterComponent() {
@@ -21,16 +21,16 @@ class AreaSwitchGroupItem extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIButtonComponent],
             [3, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [2, this.kof],
+            [2, this.iaf],
             [3, this.hrd]
         ]
     }
     RefreshAreaList(t, i) {
-        t = (this.xof = t).indexOf(i);
-        this.Bof = 0 <= t ? t : 0, this.bl()
+        t = (this.eaf = t).indexOf(i);
+        this.taf = 0 <= t ? t : 0, this.bl()
     }
     bl() {
-        var t = this.xof[this.Bof],
+        var t = this.eaf[this.taf],
             i = MotorRoleCategoryById_1.configMotorRoleCategoryById.GetConfig(t);
         i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.RegionName), this.SetSpriteByPath(i.Icon, this.GetSprite(0), !1), this.OnSwitchCallBack?.(t))
     }

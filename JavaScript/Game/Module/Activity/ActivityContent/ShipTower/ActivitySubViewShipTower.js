@@ -47,7 +47,7 @@ class ActivitySubViewShipTower extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnSetData() {}
     async OnBeforeStartAsync() {
-        await ModelManager_1.ModelManager.ShipTowerModel.CheckInitProto();
+        await ModelManager_1.ModelManager.ShipTowerModel.CheckInitProto(!1);
         var e = [],
             i = (this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), this.CommonInfoPanel.SetClickFunc(this.Jk_), this.GetItem(0).GetOwner());
         e.push(this.CommonInfoPanel.CreateThenShowByActorAsync(i)), this.fZc = new ActivitySubViewShipTowerRewardProgress, e.push(this.fZc.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.gZc = new ActivitySubViewShipTowerRewardProgress, e.push(this.gZc.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(e)

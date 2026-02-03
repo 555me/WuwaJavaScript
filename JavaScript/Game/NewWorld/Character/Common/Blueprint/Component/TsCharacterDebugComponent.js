@@ -26,7 +26,7 @@ class TsCharacterDebugComponent extends UE.ActorComponent {
         this.BaseChar = void 0
     }
     SetMovementDebug(t) {
-        this.BaseChar.CharacterActorComponent.Entity.GetComponent(30).SetDebug(t)
+        this.BaseChar.CharacterActorComponent.Entity.GetComponent(31).SetDebug(t)
     }
     ChangeEnterClimbTrace() {
         switch (this.EnterClimbTrace) {
@@ -39,7 +39,7 @@ class TsCharacterDebugComponent extends UE.ActorComponent {
             default:
                 this.EnterClimbTrace = 0
         }
-        this.BaseChar.CharacterActorComponent.Entity.GetComponent(35).UpdateClimbDebug()
+        this.BaseChar.CharacterActorComponent.Entity.GetComponent(36).UpdateClimbDebug()
     }
     ChangeVaultClimbTrace() {
         switch (this.VaultClimbTrace) {
@@ -52,7 +52,7 @@ class TsCharacterDebugComponent extends UE.ActorComponent {
             default:
                 this.VaultClimbTrace = 0
         }
-        this.BaseChar.CharacterActorComponent.Entity.GetComponent(35).UpdateClimbDebug()
+        this.BaseChar.CharacterActorComponent.Entity.GetComponent(36).UpdateClimbDebug()
     }
     ChangeUpArriveClimbTrace() {
         switch (this.UpArriveClimbTrace) {
@@ -65,13 +65,13 @@ class TsCharacterDebugComponent extends UE.ActorComponent {
             default:
                 this.UpArriveClimbTrace = 0
         }
-        this.BaseChar.CharacterActorComponent.Entity.GetComponent(35).UpdateClimbDebug()
+        this.BaseChar.CharacterActorComponent.Entity.GetComponent(36).UpdateClimbDebug()
     }
     ChangeClimbingTrace() {
-        0 === this.ClimbingTrace ? this.ClimbingTrace = 1 : this.ClimbingTrace = 0, this.BaseChar.CharacterActorComponent.Entity.GetComponent(35).UpdateClimbDebug()
+        0 === this.ClimbingTrace ? this.ClimbingTrace = 1 : this.ClimbingTrace = 0, this.BaseChar.CharacterActorComponent.Entity.GetComponent(36).UpdateClimbDebug()
     }
     ChangeNoTop() {
-        this.NoTop = !this.NoTop, this.BaseChar.CharacterActorComponent.Entity.GetComponent(35).UpdateClimbDebug()
+        this.NoTop = !this.NoTop, this.BaseChar.CharacterActorComponent.Entity.GetComponent(36).UpdateClimbDebug()
     }
     ReceiveBeginPlay() {
         this.BaseChar = this.GetOwner(), this.OriginWalkableAngle = this.BaseChar.CharacterMovement.K2_GetWalkableFloorAngle(), this.DebugRiseModeOn = !1, this.SetComponentTickEnabled(this.DebugRiseModeOn)

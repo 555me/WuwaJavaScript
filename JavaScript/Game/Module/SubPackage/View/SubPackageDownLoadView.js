@@ -30,14 +30,14 @@ const UE = require("ue"),
     closeTag = new UE.FName("Close");
 class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.XGm = void 0, this.YGm = void 0, this.bhd = void 0, this.Lhd = void 0, this.zGm = void 0, this.JGm = [], this.Sjm = 0, this.Mjm = [], this.Ejm = [], this.TDe = void 0, this.gnf = !1, this.Qgf = void 0, this.NPn = () => {
+        super(...arguments), this.lqe = void 0, this.lNm = void 0, this._Nm = void 0, this.bhd = void 0, this.Lhd = void 0, this.uNm = void 0, this.cNm = [], this.i$m = 0, this.r$m = [], this.o$m = [], this.TDe = void 0, this.kaf = !1, this.JCf = void 0, this.NPn = () => {
             var e = new SubPackageDownLoadItem_1.SubPackageDownLoadItem;
-            return e.OnClickCallBack = this.eFm, e.OnClickHelpBtnCallBack = this.tFm, e.OnClickBtnCallBack = this.Kgf, this.JGm.push(e), e
+            return e.OnClickCallBack = this.mNm, e.OnClickHelpBtnCallBack = this.fNm, e.OnClickBtnCallBack = this.ZCf, this.cNm.push(e), e
         }, this.C5e = () => {
             var e = new SubPackageTab;
             return e.OnClickCallBack = this.Dhd, e
-        }, this.eFm = (i, e) => {
-            var t = 0 === this.Sjm ? this.Mjm : this.Ejm;
+        }, this.mNm = (i, e) => {
+            var t = 0 === this.i$m ? this.r$m : this.o$m;
             if (e) {
                 let e = -1;
                 for (const a of t) a.VersionId === i && (e = t.indexOf(a));
@@ -48,52 +48,52 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
                     var o = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
                     o.SubPackageId = n.Id, r.push(o)
                 }
-                r.sort(this.iFm), t.splice(e + 1, 0, ...r)
+                r.sort(this.gNm), t.splice(e + 1, 0, ...r)
             } else
                 for (let e = 0; e < t.length; e++) {
                     t[e].VersionId === i && (t[e].IsShowItem = !1);
                     var s = t[e].SubPackageId;
                     s && ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(s)?.Version === i && (t.splice(e, 1), e--)
                 }
-            this.XGm?.RefreshByData(t, !0, !0), this.XGm?.BindLateUpdate(() => {
-                for (const e of this.JGm)
+            this.lNm?.RefreshByData(t, !0, !0), this.lNm?.BindLateUpdate(() => {
+                for (const e of this.cNm)
                     if (e.GetData()?.VersionId === i) {
                         ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e.GetInteractItem(), !0, !0);
                         break
-                    } this.XGm?.UnBindLateUpdate()
+                    } this.lNm?.UnBindLateUpdate()
             })
-        }, this.rFm = () => {
+        }, this.CNm = () => {
             var e = [];
-            for (const r of 0 === this.Sjm ? this.Mjm : this.Ejm)
+            for (const r of 0 === this.i$m ? this.r$m : this.o$m)
                 if (!r.SubPackageId && (e.push(r), r.IsShowItem)) {
                     var i = [];
                     for (const o of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageListByVersion(r.VersionId) ?? []) {
                         var t = new SubPackageDefine_1.SubPackageDownLoadDynamicData;
                         t.SubPackageId = o.Id, i.push(t)
                     }
-                    i.sort(this.iFm), e.push(...i)
-                } 0 === this.Sjm ? (this.Mjm = e, this.XGm?.RefreshByData(this.Mjm, !0, !0)) : (this.Ejm = e, this.XGm?.RefreshByData(this.Ejm, !0, !0)), this.XGm?.BindLateUpdate(() => {
-                for (const i of this.JGm) {
+                    i.sort(this.gNm), e.push(...i)
+                } 0 === this.i$m ? (this.r$m = e, this.lNm?.RefreshByData(this.r$m, !0, !0)) : (this.o$m = e, this.lNm?.RefreshByData(this.o$m, !0, !0)), this.lNm?.BindLateUpdate(() => {
+                for (const i of this.cNm) {
                     var e = i.GetData();
-                    if (e?.VersionId && e.VersionId === this.Qgf?.VersionId || e?.SubPackageId && e.SubPackageId === this.Qgf?.SubPackageId) {
+                    if (e?.VersionId && e.VersionId === this.JCf?.VersionId || e?.SubPackageId && e.SubPackageId === this.JCf?.SubPackageId) {
                         ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i.GetInteractItem(), !0, !0);
                         break
                     }
                 }
-                this.Qgf = void 0, this.XGm?.UnBindLateUpdate()
-            }), this.RHm()
-        }, this.yZm = () => {
+                this.JCf = void 0, this.lNm?.UnBindLateUpdate()
+            }), this.nWm()
+        }, this.sif = () => {
             this.GetExtendToggle(3).SetToggleState(1, !0)
-        }, this.iFm = (e, i) => {
+        }, this.gNm = (e, i) => {
             var t = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(e.SubPackageId),
                 r = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(i.SubPackageId);
             return t !== r ? t - r : (t = ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.indexOf(e.SubPackageId)) === (r = ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.indexOf(i.SubPackageId)) && -1 === t ? e.SubPackageId - i.SubPackageId : t === r || -1 !== t && -1 !== r ? t !== r ? t - r : e.SubPackageId - i.SubPackageId : r - t
-        }, this.KGm = () => {
-            this.oFm(), this.RHm()
-        }, this.tFm = (e, i) => {
-            this.YGm?.RefreshItem(e, i.D_K2_GetComponentLocation()), this.YGm?.SetUiActive(!0)
+        }, this.hNm = () => {
+            this.pNm(), this.nWm()
+        }, this.fNm = (e, i) => {
+            this._Nm?.RefreshItem(e, i.D_K2_GetComponentLocation()), this._Nm?.SetUiActive(!0)
         }, this.Dhd = (e, i) => {
-            this.Lhd?.SetToggleStateForce(0), this.Lhd = e, this.Sjm = i, this.nFm(i)
+            this.Lhd?.SetToggleStateForce(0), this.Lhd = e, this.i$m = i, this.vNm(i)
         }, this.tPu = () => {
             var e;
             ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (this.CloseMe(), ControllerHolder_1.ControllerHolder.ResourceManagerController.LoginPrepareResCheckPromise?.SetResult()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(397)).FunctionMap.set(1, () => {
@@ -101,17 +101,17 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
             }), e.FunctionMap.set(2, () => {
                 ControllerHolder_1.ControllerHolder.SubPackageController.RestartSubPackageDownLoading(SubPackageDefine_1.KEY_SUBPACKAGE_ID)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e))
-        }, this.sFm = e => {
+        }, this.yNm = e => {
             var e = 1 === e;
             LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData, e);
             const i = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
             !e && ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.GetNetworkType() === NetworkDefine_1.ENetworkType.Cell && 0 < i && (ControllerHolder_1.ControllerHolder.SubPackageController.StopSubPackageDownLoading(i), (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(398)).FunctionMap.set(1, () => {
                 ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
             }), e.FunctionMap.set(2, () => {
-                this.yZm(), ControllerHolder_1.ControllerHolder.SubPackageController.RestartSubPackageDownLoading(i)
+                this.sif(), ControllerHolder_1.ControllerHolder.SubPackageController.RestartSubPackageDownLoading(i)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e))
-        }, this.Kgf = e => {
-            this.Qgf = e
+        }, this.ZCf = e => {
+            this.JCf = e
         }
     }
     OnRegisterComponent() {
@@ -129,22 +129,22 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
             [10, UE.UIItem]
         ], this.BtnBindInfo = [
             [5, this.tPu],
-            [3, this.sFm]
+            [3, this.yNm]
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState, this.KGm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.rFm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackUseCellData, this.yZm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState, this.hNm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackUseCellData, this.sif)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.rFm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState, this.KGm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackUseCellData, this.yZm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState, this.hNm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackUseCellData, this.sif)
     }
     async OnBeforeStartAsync() {
-        this.gnf = LevelSequencePlayer_1.LevelSequencePlayer.GetBanned(), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!1);
+        this.kaf = LevelSequencePlayer_1.LevelSequencePlayer.GetBanned(), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!1);
         var e = [],
             i = this.GetItem(0);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(i.GetOwner())), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.zGm = new SubPackageDownLoadDynamicItem_1.SubPackageDownLoadDynamicItem, this.XGm = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(4), this.GetItem(8), this.zGm, this.NPn), e.push(this.XGm.Init()), this.bhd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.C5e), this.YGm = new SubPackageDownLoadVersionTipsView_1.SubPackageDownLoadVersionTipsView, e.push(this.YGm.CreateByResourceIdAsync("UiItem_TipsInfo1", this.GetItem(7))), await Promise.all(e)
+        }), this.uNm = new SubPackageDownLoadDynamicItem_1.SubPackageDownLoadDynamicItem, this.lNm = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(4), this.GetItem(8), this.uNm, this.NPn), e.push(this.lNm.Init()), this.bhd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.C5e), this._Nm = new SubPackageDownLoadVersionTipsView_1.SubPackageDownLoadVersionTipsView, e.push(this._Nm.CreateByResourceIdAsync("UiItem_TipsInfo1", this.GetItem(7))), await Promise.all(e)
     }
     OnStart() {
         ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterDownLoadSize(), ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterFinishState(), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency();
@@ -163,12 +163,12 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetLogoPathByLanguage("LoginLogo");
         this.SetTextureByPath(e, this.GetTexture(1)), ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingNone() ? ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage() : ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() && 0 < t.length && ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading(t), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
             this.WF1()
-        }, TimeUtil_1.TimeUtil.InverseMillisecond), i ? (this.lqe?.SetCloseBtnActive(i.IsShowCloseBtn), this.GetButton(5).RootUIComp?.SetUIActive(!i.IsShowCloseBtn), this.GetText(9).SetUIActive(!i.IsShowCloseBtn)) : (this.lqe?.SetCloseBtnActive(!0), this.GetButton(5).RootUIComp?.SetUIActive(!1), this.GetText(9).SetUIActive(!1)), this.oFm(), this.RHm(), this.AniPlay(startTag)
+        }, TimeUtil_1.TimeUtil.InverseMillisecond), i ? (this.lqe?.SetCloseBtnActive(i.IsShowCloseBtn), this.GetButton(5).RootUIComp?.SetUIActive(!i.IsShowCloseBtn), this.GetText(9).SetUIActive(!i.IsShowCloseBtn)) : (this.lqe?.SetCloseBtnActive(!0), this.GetButton(5).RootUIComp?.SetUIActive(!1), this.GetText(9).SetUIActive(!1)), this.pNm(), this.nWm(), this.AniPlay(startTag)
     }
     WF1() {
-        for (const e of this.JGm) e.RefreshDownLoadState()
+        for (const e of this.cNm) e.RefreshDownLoadState()
     }
-    oFm() {
+    pNm() {
         var e = VideoResUpdate_1.VideoResUpdate.GetFreeSpace();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "SubPackageDownLoad_FreeSpace", ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(e))
     }
@@ -176,12 +176,12 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
         this.AniPlay(closeTag)
     }
     OnBeforeDestroy() {
-        LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(this.gnf), ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency(), this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
+        LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(this.kaf), ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency(), this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
-    nFm(e) {
-        0 === e ? (this.Mjm.length <= 0 && (this.Mjm = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeySubPackageData()), this.XGm?.RefreshByData(this.Mjm, !0, !0)) : 1 === e && (this.Ejm.length <= 0 && (this.Ejm = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetExpendSubPackageData()), this.XGm?.RefreshByData(this.Ejm, !0, !0))
+    vNm(e) {
+        0 === e ? (this.r$m.length <= 0 && (this.r$m = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeySubPackageData()), this.lNm?.RefreshByData(this.r$m, !0, !0)) : 1 === e && (this.o$m.length <= 0 && (this.o$m = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetExpendSubPackageData()), this.lNm?.RefreshByData(this.o$m, !0, !0))
     }
-    RHm() {
+    nWm() {
         var e = ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish();
         this.GetButton(5)?.SetSelfInteractive(e)
     }

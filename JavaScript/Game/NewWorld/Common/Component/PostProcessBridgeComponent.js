@@ -42,7 +42,7 @@ let PostProcessBridgeComponent = PostProcessBridgeComponent_1 = class PostProces
         var t, i = this.Entity.GetComponent(1).Owner;
         if (i?.IsValid()) {
             if (this.OC = i, GlobalData_1.GlobalData.IsPlayInEditor && (t = this.Entity.GetComponent(0)?.GetPbDataId(), i.SetActorLabel("SkyboxEntity_" + t)), this.Wnn = i.GetComponentByClass(UE.KuroPostProcessComponent.StaticClass()), this.Wnn?.IsValid() || (this.Wnn = i.AddComponentByClass(UE.KuroPostProcessComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)), this.Wnn.bUnbound = !0, this.Wnn.BlendWeight = this.znn, this.tsn(), this.Knn) {
-                if (this.jnn = this.Entity.GetComponent(89), !this.jnn) return this.gU = !1, Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 17, "氛围组件初始化失败，缺少RangeComponent"), !1;
+                if (this.jnn = this.Entity.GetComponent(91), !this.jnn) return this.gU = !1, Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 17, "氛围组件初始化失败，缺少RangeComponent"), !1;
                 this.jnn.AddOnPlayerOverlapCallback(this.Znn)
             }
             if (this.gU = !0, this.EnableComponent(), !StringUtils_1.StringUtils.IsEmpty(this.knn)) return ResourceSystem_1.ResourceSystem.LoadAsync(this.knn, UE.KuroWeatherDataAsset, t => {
@@ -92,5 +92,5 @@ let PostProcessBridgeComponent = PostProcessBridgeComponent_1 = class PostProces
         return this.jnn && (this.jnn.RemoveOnPlayerOverlapCallback(this.Znn), this.jnn = void 0), this.gU = !1, Info_1.Info.EnableForceTick || ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this), !0
     }
 };
-PostProcessBridgeComponent = PostProcessBridgeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(114)], PostProcessBridgeComponent), exports.PostProcessBridgeComponent = PostProcessBridgeComponent;
+PostProcessBridgeComponent = PostProcessBridgeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(116)], PostProcessBridgeComponent), exports.PostProcessBridgeComponent = PostProcessBridgeComponent;
 //# sourceMappingURL=PostProcessBridgeComponent.js.map

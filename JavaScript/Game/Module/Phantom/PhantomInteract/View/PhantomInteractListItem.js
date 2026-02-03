@@ -11,7 +11,7 @@ const UE = require("ue"),
     PhantomInteractListItemSlotIndexPanel_1 = require("./PhantomInteractListItemSlotIndexPanel");
 class PhantomInteractListItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Mgf = void 0, this.fGt = void 0, this.bwf = void 0, this.V1i = void 0, this.Hea = void 0, this.OnClickCb = void 0, this.OnHoverCb = void 0, this.OnPointerDownCb = void 0, this.OnPointerUpCb = void 0, this.OnToggleStateChangeCb = void 0, this.Yai = t => {
+        super(...arguments), this.aMf = void 0, this.fGt = void 0, this.YDf = void 0, this.V1i = void 0, this.Hea = void 0, this.OnClickCb = void 0, this.OnHoverCb = void 0, this.OnPointerDownCb = void 0, this.OnPointerUpCb = void 0, this.OnToggleStateChangeCb = void 0, this.Yai = t => {
             t = 1 === t;
             this.OnToggleStateChangeCb && this.fGt && this.OnToggleStateChangeCb(this, this.fGt, t), t && this.OnClickCb && this.OnClickCb(this.fGt)
         }
@@ -34,9 +34,9 @@ class PhantomInteractListItem extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         var t = [],
             e = this.GetItem(2),
-            e = (this.Mgf = new PhantomInteractListItemSlotIndexPanel_1.PhantomInteractListItemSlotIndexPanel, this.Mgf.CreateByResourceIdAsync("UiItem_ItemBSortNumA", e)),
+            e = (this.aMf = new PhantomInteractListItemSlotIndexPanel_1.PhantomInteractListItemSlotIndexPanel, this.aMf.CreateByResourceIdAsync("UiItem_ItemBSortNumA", e)),
             e = (t.push(e), this.GetItem(3)),
-            e = (this.bwf = new PhantomInteractListItemSkillTagPanel_1.PhantomInteractListItemSkillTagPanel, this.bwf.CreateByResourceIdAsync("UiItem_VisionTag", e)),
+            e = (this.YDf = new PhantomInteractListItemSkillTagPanel_1.PhantomInteractListItemSkillTagPanel, this.YDf.CreateByResourceIdAsync("UiItem_VisionTag", e)),
             i = this.GetExtendToggle(0);
         i?.OnHover.Add(() => {
             this.OnHoverCb && this.fGt && this.OnHoverCb(this.fGt, !0)
@@ -46,7 +46,7 @@ class PhantomInteractListItem extends UiPanelBase_1.UiPanelBase {
             this.OnPointerDownCb && this.fGt && this.OnPointerDownCb(this.fGt)
         }), i?.OnPointUpCallBack.Bind(() => {
             this.OnPointerUpCb && this.fGt && this.OnPointerUpCb(this.fGt)
-        }), t.push(e), await Promise.all(t), this.bwf?.SetUiActive(!0), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        }), t.push(e), await Promise.all(t), this.YDf?.SetUiActive(!0), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnStart() {
         super.OnStart()
@@ -59,7 +59,7 @@ class PhantomInteractListItem extends UiPanelBase_1.UiPanelBase {
             s && this.V1i !== e.MonsterId && 0 !== e.MonsterId && this.Hea?.PlayLevelSequenceByName("Cease"), this.V1i = e.MonsterId, this.fGt = e;
             var h, s = ModelManager_1.ModelManager.PhantomInteractModel.EditViewModel.GridViewModelMap.get(e.MonsterId);
             let t = 0;
-            s && s.IsSpecial && (t = s.IsInArea ? 1 : 2), this.bwf?.Refresh(t), (0 === e.MonsterId ? (this.GetTexture(1).SetUIActive(!1), this.GetItem(4)) : (this.GetItem(4).SetUIActive(!1), h = this.GetTexture(1), s && void 0 !== s.IconPath || Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸列表刷新找不到图标数据", ["MonsterId", e.MonsterId]), await this.SetTextureAsync(s.IconPath, h), this.GetTexture(1))).SetUIActive(!0), this.Mgf?.SetUiActive(i), i && this.Mgf?.SetIndex(e.ItemIndex + 1)
+            s && s.IsSpecial && (t = s.IsInArea ? 1 : 2), this.YDf?.Refresh(t), (0 === e.MonsterId ? (this.GetTexture(1).SetUIActive(!1), this.GetItem(4)) : (this.GetItem(4).SetUIActive(!1), h = this.GetTexture(1), s && void 0 !== s.IconPath || Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸列表刷新找不到图标数据", ["MonsterId", e.MonsterId]), await this.SetTextureAsync(s.IconPath, h), this.GetTexture(1))).SetUIActive(!0), this.aMf?.SetUiActive(i), i && this.aMf?.SetIndex(e.ItemIndex + 1)
         }
     }
     SetSelected(t) {

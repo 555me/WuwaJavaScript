@@ -26,6 +26,7 @@ const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest"),
     ReadPhoneMessageBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ReadPhoneMessageBehaviorNode"),
     ServerAchieveChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/ServerAchieveChildQuestNode"),
     ShowUiBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ShowUiBehaviorNode"),
+    SpringManorGameplayCloseNode_1 = require("../BehaviorNode/ChildQuestNode/SpringManorGameplayCloseNode"),
     TakePicturesWithTimeScaleChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/TakePicturesWithTimeScaleChildQuestNode"),
     UseItemBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/UseItemBehaviorNode"),
     WaitSceneReferenceEntityPlaySequenceNode_1 = require("../BehaviorNode/ChildQuestNode/WaitSceneReferenceEntityPlaySequenceNode"),
@@ -113,6 +114,7 @@ exports.childQuestNodeType = {
     [IQuest_1.EChildQuest.AtomicProcess]: new NodeTypeData(AtomicProcessBehaviorNode_1.AtomicProcessBehaviorNode),
     [IQuest_1.EChildQuest.FinishRollBlock]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.ReadPhoneMessage]: new NodeTypeData(ReadPhoneMessageBehaviorNode_1.ReadPhoneMessageBehaviorNode),
-    [IQuest_1.EChildQuest.UseWeatherSwitch]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode)
+    [IQuest_1.EChildQuest.UseWeatherSwitch]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
+    [IQuest_1.EChildQuest.CheckSpringFestivalGameplayCompleted]: new NodeTypeData(SpringManorGameplayCloseNode_1.SpringManorGameplayCloseNode)
 }, exports.newNodeObj = newNodeObj;
 //# sourceMappingURL=NodeTypeDefine.js.map

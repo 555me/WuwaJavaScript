@@ -8,10 +8,10 @@ const AudioSystem_1 = require("../../../../../../../Core/Audio/AudioSystem"),
     GameplayCueMagnitude_1 = require("./GameplayCueMagnitude");
 class GameplayCueRtpc extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     constructor() {
-        super(...arguments), this.prm = !1, this.Hte = void 0, this.qkf = void 0, this.Okf = !1
+        super(...arguments), this.prm = !1, this.Hte = void 0, this.P3f = void 0, this.A3f = !1
     }
     OnInit() {
-        super.OnInit(), this.qkf = this.CueConfig.Parameters[0], this.Okf = "1" === this.CueConfig.Parameters[1];
+        super.OnInit(), this.P3f = this.CueConfig.Parameters[0], this.A3f = "1" === this.CueConfig.Parameters[1];
         var e = this.EntityHandle.Entity.GetComponent(0);
         this.prm = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() !== e.GetPlayerId(), this.prm || (this.Hte = this.EntityHandle.Entity.GetComponent(1))
     }
@@ -19,16 +19,16 @@ class GameplayCueRtpc extends GameplayCueMagnitude_1.GameplayCueMagnitude {
         return !this.prm && super.UseMagnitude()
     }
     OnDestroy() {
-        this.Okf && this.Gkf(0), this.Hte = void 0, super.OnDestroy()
+        this.A3f && this.D3f(0), this.Hte = void 0, super.OnDestroy()
     }
     OnSetMagnitude(e) {
-        this.Gkf(e)
+        this.D3f(e)
     }
     Normalize() {
         return this.Value
     }
-    Gkf(e) {
-        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[Rtpc] 角色变量同步给音频", ["RtpcKey", this.qkf], ["value", e], ["cueId", this.CueConfig.Id]), AudioSystem_1.AudioSystem.SetRtpcValue(this.qkf, e, {
+    D3f(e) {
+        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[Rtpc] 角色变量同步给音频", ["RtpcKey", this.P3f], ["value", e], ["cueId", this.CueConfig.Id]), AudioSystem_1.AudioSystem.SetRtpcValue(this.P3f, e, {
             Actor: this.Hte.Owner
         }))
     }

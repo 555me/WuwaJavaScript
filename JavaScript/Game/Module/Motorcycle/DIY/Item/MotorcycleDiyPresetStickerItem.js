@@ -23,8 +23,8 @@ class MotorcycleDiyPresetStickerItem extends GridProxyAbstract_1.GridProxyAbstra
             a = this.GetItem(2),
             n = this.GetItem(4),
             c = this.GetSprite(5),
-            i = (i.SetToggleState(2), s.SetUIActive(!1), a.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(!1), ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(e.StickerPart));
-        this.SetTextureByPath(i.Icon, o), e.StickerId <= 0 ? n.SetUIActive(!0) : (i = (a = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.StickerId)).QualityId, o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(i), s.SetUIActive(!0), c.SetUIActive(!0), this.SetSpriteByPath(o.Path, c, !1), this.SetTextureByPath(a.StickerIconPath, s))
+            i = (i.SetToggleState(2), s.SetUIActive(!1), a.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(!1), ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(e.Part));
+        this.SetTextureByPath(i.Icon, o), e.ItemId <= 0 ? n.SetUIActive(!0) : (i = (a = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.ItemId)).QualityId, o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(i), s.SetUIActive(!0), c.SetUIActive(!0), this.SetSpriteByPath(o.Path, c, !1), this.SetTextureByPath(a.StickerIconPath, s))
     }
 }
 exports.MotorcycleDiyPresetStickerItem = MotorcycleDiyPresetStickerItem;

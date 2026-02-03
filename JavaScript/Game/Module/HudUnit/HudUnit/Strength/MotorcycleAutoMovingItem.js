@@ -11,7 +11,7 @@ const UE = require("ue"),
     CLOSE_ANIM_TIME = 300;
 class MotorcycleAutoMovingItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.xii = void 0, this.R2f = -1, this.L2f = -1, this.Lti = !1, this.w2f = !1, this.P2f = !1, this.A2f = void 0, this.D2f = void 0, this.U2f = !1, this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer
+        super(...arguments), this.xii = void 0, this.i5f = -1, this.r5f = -1, this.Lti = !1, this.o5f = !1, this.n5f = !1, this.s5f = void 0, this.a5f = void 0, this.h5f = !1, this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,7 +25,7 @@ class MotorcycleAutoMovingItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.InitTweenAnim(6), this.InitTweenAnim(4), this.InitTweenAnim(5), this.A2f = this.GetSprite(3), this.D2f = this.GetSprite(1)
+        this.InitTweenAnim(6), this.InitTweenAnim(4), this.InitTweenAnim(5), this.s5f = this.GetSprite(3), this.a5f = this.GetSprite(1)
     }
     OnBeforeDestroy() {
         this.Gii(), super.OnBeforeDestroy()
@@ -42,19 +42,19 @@ class MotorcycleAutoMovingItem extends UiPanelBase_1.UiPanelBase {
         this.xii && (TimerSystem_1.TimerSystem.Remove(this.xii), this.xii = void 0)
     }
     SetPercentNitrogen(t) {
-        t !== this.R2f && (this.A2f.SetFillAmount(t), 1 === t ? (this.SetChangeColorNitrogen(!0), this.PlayTweenAnim(4)) : 1 === this.R2f && this.SetChangeColorNitrogen(!1), this.R2f = t)
+        t !== this.i5f && (this.s5f.SetFillAmount(t), 1 === t ? (this.SetChangeColorNitrogen(!0), this.PlayTweenAnim(4)) : 1 === this.i5f && this.SetChangeColorNitrogen(!1), this.i5f = t)
     }
     SetPercentAccelerator(t) {
-        t !== this.L2f && (this.D2f.SetFillAmount(t), 1 === t ? (this.SetChangeColorAccelerator(!0), this.PlayTweenAnim(4)) : 1 === this.L2f && this.SetChangeColorAccelerator(!1), this.L2f = t)
+        t !== this.r5f && (this.a5f.SetFillAmount(t), 1 === t ? (this.SetChangeColorAccelerator(!0), this.PlayTweenAnim(4)) : 1 === this.r5f && this.SetChangeColorAccelerator(!1), this.r5f = t)
     }
     SetChangeColorNitrogen(t) {
-        this.w2f !== t && (this.w2f = t, this.A2f.SetChangeColor(t, this.A2f.changeColor))
+        this.o5f !== t && (this.o5f = t, this.s5f.SetChangeColor(t, this.s5f.changeColor))
     }
     SetChangeColorAccelerator(t) {
-        this.P2f !== t && (this.P2f = t, this.D2f.SetChangeColor(t, this.D2f.changeColor))
+        this.n5f !== t && (this.n5f = t, this.a5f.SetChangeColor(t, this.a5f.changeColor))
     }
     SetNitrogen(t) {
-        this.U2f !== t && (this.U2f = t, this.GetItem(0).SetUIActive(!t), this.GetItem(2).SetUIActive(t))
+        this.h5f !== t && (this.h5f = t, this.GetItem(0).SetUIActive(!t), this.GetItem(2).SetUIActive(t))
     }
     GetTargetVisible() {
         return this.Lti

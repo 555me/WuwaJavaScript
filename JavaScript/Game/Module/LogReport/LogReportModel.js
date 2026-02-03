@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.LogReportModel = void 0;
-const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
+const UE = require("ue"),
+    ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     TimeUtil_1 = require("../../Common/TimeUtil"),
     LogReportController_1 = require("./LogReportController"),
     LogReportDefine_1 = require("./LogReportDefine"),
@@ -17,15 +18,15 @@ class LogReportModel extends ModelBase_1.ModelBase {
     static get HangUpTime() {
         return this.Vvi
     }
-    static RecordOperateTime(e = !1, t = "", o = 0) {
-        var r = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-        if (0 === this.Hvi && (this.Hvi = r), e && t) {
+    static RecordOperateTime(e = !1, t = "", r = 0) {
+        var o = TimeUtil_1.TimeUtil.GetServerTimeStamp();
+        if (0 === this.Hvi && (this.Hvi = o), e && t) {
             e = this.jvi.get(t);
-            if (0 === e && this.jvi.set(t, o), e === o) return;
-            this.jvi.set(t, o)
+            if (0 === e && this.jvi.set(t, r), e === r) return;
+            this.jvi.set(t, r)
         }
-        e = (r - this.Hvi) * TimeUtil_1.TimeUtil.Millisecond;
-        e > RECORD_HANG_UP_OFFSET && (this.Vvi += e, (t = new LogReportDefine_1.HangUpTimeLogData).f_hang_up_time = e.toString(), LogReportController_1.LogReportController.LogReport(t)), this.Hvi = r
+        e = (o - this.Hvi) * TimeUtil_1.TimeUtil.Millisecond;
+        e > RECORD_HANG_UP_OFFSET && (this.Vvi += e, (t = new LogReportDefine_1.HangUpTimeLogData).f_hang_up_time = e.toString(), LogReportController_1.LogReportController.LogReport(t)), this.Hvi = o
     }
     SetTimerAssemblyLogData(e, t) {
         this.Jba.set(e, t)
@@ -35,6 +36,11 @@ class LogReportModel extends ModelBase_1.ModelBase {
     }
     GetAllTimerAssemblyLogData() {
         return Array.from(this.Jba.values())
+    }
+    GetPresetProperties() {
+        var e = new LogReportDefine_1.PresetProperties,
+            t = (e.system_language = UE.KismetInternationalizationLibrary.GetCurrentLanguage(), e.os_version = UE.KuroStaticLibrary.GetOSVersion(), e.device_id = UE.ThinkingAnalytics.GetDeviceId(), UE.KuroRenderingRuntimeBPPluginBPLibrary.GetGameResolution());
+        return e.screen_height = t.Y.toString(), e.screen_width = t.X.toString(), e
     }
 }(exports.LogReportModel = LogReportModel).Hvi = 0, LogReportModel.Vvi = 0, LogReportModel.jvi = new Map;
 //# sourceMappingURL=LogReportModel.js.map

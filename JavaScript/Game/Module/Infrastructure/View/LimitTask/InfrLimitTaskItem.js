@@ -13,7 +13,7 @@ class InfrLimitTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.OnClickToGet = i => {}, this.T8e = void 0, this.GKc = void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.zNd = () => {
             0 !== this.Pe.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.JumpId)
-        }, this.m4m = () => {
+        }, this.U5m = () => {
             this.GKc?.()
         }
     }
@@ -32,7 +32,7 @@ class InfrLimitTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
             [10, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [9, this.zNd],
-            [10, this.m4m]
+            [10, this.U5m]
         ]
     }
     OnStart() {

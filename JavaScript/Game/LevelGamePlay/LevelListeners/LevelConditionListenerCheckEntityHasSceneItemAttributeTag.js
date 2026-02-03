@@ -9,28 +9,28 @@ const Log_1 = require("../../../Core/Common/Log"),
     LevelListenerBase_1 = require("./LevelListenerBase");
 class LevelConditionListenerCheckEntityHasSceneItemAttributeTag extends LevelListenerBase_1.LevelListenerBase {
     constructor() {
-        super(...arguments), this.cMm = void 0, this.kHa = void 0, this.dMm = () => {
+        super(...arguments), this.fMm = void 0, this.kHa = void 0, this.gMm = () => {
             this.Callback?.()
         }
     }
     OnListen(t, e, i) {
         this.kHa = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelConditionListenerCheckEntityHasSceneItemAttributeTag", t.EntityId, e => {
-            this.kHa = void 0, this.cMm = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId)?.Entity, this.mMm()
+            this.kHa = void 0, this.fMm = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId)?.Entity, this.CMm()
         }, void 0, !1, !0)
     }
-    mMm() {
-        if (this.cMm?.Valid) {
-            var e = this.cMm.GetComponent(215);
+    CMm() {
+        if (this.fMm?.Valid) {
+            var e = this.fMm.GetComponent(217);
             if (e)
-                for (const t of this.ListeningInfo.Tags) e.AddTagAddOrRemoveListener(t, this.dMm);
+                for (const t of this.ListeningInfo.Tags) e.AddTagAddOrRemoveListener(t, this.gMm);
             else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体状态条件监听失败: 实体无Tag组件")
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体状态条件监听失败: 实体无效")
     }
     OnUnListen() {
-        if (EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.kHa && this.kHa.Cancel(), this.kHa = void 0, this.cMm?.Valid) {
-            var e = this.cMm.GetComponent(215);
+        if (EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.kHa && this.kHa.Cancel(), this.kHa = void 0, this.fMm?.Valid) {
+            var e = this.fMm.GetComponent(217);
             if (e)
-                for (const t of this.ListeningInfo.Tags) e.RemoveTagAddOrRemoveListener(t, this.dMm)
+                for (const t of this.ListeningInfo.Tags) e.RemoveTagAddOrRemoveListener(t, this.gMm)
         }
     }
 }

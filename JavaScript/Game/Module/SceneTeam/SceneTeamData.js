@@ -73,7 +73,7 @@ class SceneTeamPlayer {
                     o = i?.GetCurrentRole()?.CreatureDataId ?? 0;
                 for (const u of f) {
                     var n, a, h = ModelManager_1.ModelManager.CreatureModel.GetEntity(u)?.Entity;
-                    h ? t || !(n = h.GetComponent(15)) || n.IsDead() ? this.wvl(h, !1) : e ? (n = h.GetComponent(0)) && n.IsAutoRole() ? (n = i?.HasRole(u) ?? !1, this.wvl(h, n)) : (n = c.has(u), a = u === s || u === o || n, this.wvl(h, a), n && h.GetComponent(99)?.OutOfControl()) : (a = u === o && !r, this.wvl(h, a)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "更新编队实体显隐时无法获取", ["CreatureDataId", u])
+                    h ? t || !(n = h.GetComponent(15)) || n.IsDead() ? this.wvl(h, !1) : e ? (n = h.GetComponent(0)) && n.IsAutoRole() ? (n = i?.HasRole(u) ?? !1, this.wvl(h, n)) : (n = c.has(u), a = u === s || u === o || n, this.wvl(h, a), n && h.GetComponent(101)?.OutOfControl()) : (a = u === o && !r, this.wvl(h, a)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "更新编队实体显隐时无法获取", ["CreatureDataId", u])
                 }
             })
         }
@@ -86,7 +86,7 @@ class SceneTeamPlayer {
         return !1
     }
     wvl(t, e) {
-        e ? t.EnableByKey(1, !0) : (t.DisableByKey(1, !0), t.GetComponent(99)?.SetTeamTag(2))
+        e ? t.EnableByKey(1, !0) : (t.DisableByKey(1, !0), t.GetComponent(101)?.SetTeamTag(2))
     }
 }
 exports.SceneTeamPlayer = SceneTeamPlayer;

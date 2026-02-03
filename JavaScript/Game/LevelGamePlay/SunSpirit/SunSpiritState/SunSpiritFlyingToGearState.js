@@ -10,7 +10,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class SunSpiritFlyingToGearState extends SunSpiritFlyingEffectState_1.SunSpiritFlyingEffectState {
     constructor(t, i, e, r, n, S) {
         super(1, t, i, e), this.GearConfigId = r, this.GearSocketIndex = n, this.FlyingTargetGetter = (t, i) => {
-            return (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(334))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i) ?? !1
+            return (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(336))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i) ?? !1
         }, this.FlyingFinishCallback = S, this.FlyingInterruptCallback = S
     }
     IsSameState(t) {

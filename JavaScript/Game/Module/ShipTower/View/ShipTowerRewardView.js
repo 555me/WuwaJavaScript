@@ -51,7 +51,7 @@ class ShipTowerRewardView extends UiViewBase_1.UiViewBase {
         this.uA_ = ModelManager_1.ModelManager.ShipTowerModel.GetAreaList(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam", this.OpenParam])
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), await this.s1c(), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.CloseMe.bind(this)), this.zJa.SetHelpBtnActive(!1), this.PA_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(3).GetOwner(), this.UA_, !0), this.xA_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(4).GetOwner(), this.rOe, !0), await this.PA_.RefreshByDataAsync(this.uA_)
+        await super.OnBeforeStartAsync(), await this.s1c(), this.Es_(), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.CloseMe.bind(this)), this.zJa.SetHelpBtnActive(!1), this.PA_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(3).GetOwner(), this.UA_, !0), this.xA_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(4).GetOwner(), this.rOe, !0), await this.PA_.RefreshByDataAsync(this.uA_)
     }
     async s1c() {
         UiManager_1.UiManager.IsViewOpen("ShipTowerView") || await ModelManager_1.ModelManager.ShipTowerModel.CheckIsNeedShowSeasonReview()

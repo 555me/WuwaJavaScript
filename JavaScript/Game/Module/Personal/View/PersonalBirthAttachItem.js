@@ -10,7 +10,7 @@ const UE = require("ue"),
     MAX_ALPHA = 1;
 class PersonalBirthAttachItem extends AutoAttachItem_1.AutoAttachItem {
     constructor() {
-        super(...arguments), this.kG = new UE.Vector(0), this.wst = 0, this.q6e = void 0, this.ekm = 0
+        super(...arguments), this.kG = new UE.Vector(0), this.wst = 0, this.q6e = void 0, this.fqm = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,7 +21,7 @@ class PersonalBirthAttachItem extends AutoAttachItem_1.AutoAttachItem {
         this.wst = void 0
     }
     OnRefreshItem(t) {
-        this.wst = t, this.GetText(0).SetText(ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(t, this.ekm))
+        this.wst = t, this.GetText(0).SetText(ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(t, this.fqm))
     }
     OnMoveItem() {
         var t = this.GetCurrentMovePercentage(),
@@ -36,7 +36,7 @@ class PersonalBirthAttachItem extends AutoAttachItem_1.AutoAttachItem {
     }
     OnUnSelect() {}
     SetDateType(t) {
-        this.ekm = t
+        this.fqm = t
     }
 }
 exports.PersonalBirthAttachItem = PersonalBirthAttachItem;

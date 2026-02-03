@@ -64,9 +64,9 @@ class MarkUiUtils {
             }
         }
     }
-    static QuickGotoTeleport(r, a, o, n) {
-        const t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
-        if (t) {
+    static QuickGotoTeleport(r, a, o) {
+        const n = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
+        if (n) {
             const M = () => {
                 TrackHelper_1.TrackHelper.SetMarkItemTrack(r)
             };
@@ -78,28 +78,19 @@ class MarkUiUtils {
                     m = () => {
                         M(), l()
                     };
-                var i = () => {
+                var t, i = () => {
                     var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id;
-                    !MarkUiUtils.IsDungeonBelongDiffMap(e, r.MapId) && Vector_1.Vector.DistSquared(t, r.WorldPosition) <= Vector_1.Vector.DistSquared(a.WorldPosition, r.WorldPosition) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(223)).FunctionMap.set(2, () => {
+                    !MarkUiUtils.IsDungeonBelongDiffMap(e, r.MapId) && Vector_1.Vector.DistSquared(n, r.WorldPosition) <= Vector_1.Vector.DistSquared(a.WorldPosition, r.WorldPosition) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(223)).FunctionMap.set(2, () => {
                         m()
                     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : m()
                 };
-                (n ? !ModelManager_1.ModelManager.AutoPilotModel?.HideQuickTransferConfirmBox : !ModelManager_1.ModelManager.WorldMapModel.HideQuickTransferConfirmBox) ? n ? this.Vxf(i) : ((n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(216)).HasToggle = !0, n.ToggleTextKey = "Text_FastTravelConfirmToggle_text", n.SetToggleFunction(e => {
+                !ModelManager_1.ModelManager.WorldMapModel.HideQuickTransferConfirmBox ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(216)).HasToggle = !0, t.ToggleTextKey = "Text_FastTravelConfirmToggle_text", t.SetToggleFunction(e => {
                     ModelManager_1.ModelManager.WorldMapModel.HideQuickTransferConfirmBox = e
-                }), n.FunctionMap.set(1, () => {
+                }), t.FunctionMap.set(1, () => {
                     ModelManager_1.ModelManager.WorldMapModel.HideQuickTransferConfirmBox = !1
-                }), n.FunctionMap.set(2, i), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n)): i()
+                }), t.FunctionMap.set(2, i), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : i()
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]MarkUiUtils->没有玩家坐标，快速前往失败", ["markId", a.MarkId])
-    }
-    static Vxf(e) {
-        var r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(427);
-        r.HasToggle = !0, r.ToggleTextKey = "Text_FastTravelConfirmToggle_text", r.SetToggleFunction(e => {
-            ModelManager_1.ModelManager.AutoPilotModel.HideQuickTransferConfirmBox = e
-        });
-        r.FunctionMap.set(1, () => {
-            ModelManager_1.ModelManager.AutoPilotModel.HideQuickTransferConfirmBox = !1
-        }), r.FunctionMap.set(2, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
     }
     static IsDungeonBelongDiffMap(e, r) {
         var a = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(e),

@@ -7,7 +7,6 @@ const Protocol_1 = require("../../../../../../../Core/Define/Net/Protocol"),
     EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
-    GameCommand_1 = require("../../../../../../Utils/Command/GameCommand"),
     ResponsibilityChain_1 = require("../../../../../../Utils/ResponsibilityChain/ResponsibilityChain"),
     WaitEntityTask_1 = require("../../../../../../World/Define/WaitEntityTask"),
     IFollow_1 = require("./IFollow");
@@ -26,49 +25,49 @@ class RegardAsVehicleHandler extends ResponsibilityChain_1.AbstractHandler {
 exports.RegardAsVehicleHandler = RegardAsVehicleHandler;
 class PlayerFollowerVehicleHandler extends IFollow_1.PlayerFollowerSwallowHandler {
     constructor() {
-        super(...arguments), this.Q8f = new Set, this.IHf = new Map, this.MKf = new Map, this.CommandInvoker = new GameCommand_1.CommandInvoker
+        super(...arguments), this.szf = new Set, this.ktg = new Map, this.plg = new Map
     }
     GetPlayerFollowVehicle(e) {
-        for (const r of this.Q8f) {
+        for (const r of this.szf) {
             var o = (ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity?.GetComponent(0))?.GetPbEntityInitData();
             if (o)
                 if ((0, IComponent_1.getComponent)(o.ComponentsData, "BaseInfoComponent")?.Category.VehicleType === e) return r
         }
     }
     HasFollower(e) {
-        return this.Q8f.has(e)
+        return this.szf.has(e)
     }
     AddFollowerReceiver() {
         return {
             ReceiveExecute: o => {
                 var e = WaitEntityTask_1.WaitEntityTask.Create("PlayerFollowerVehicleHandler.AddFollower", o.CreatureDataId, e => {
-                    this.IHf.delete(o.CreatureDataId), e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o.CreatureDataId))?.EntityType === Protocol_1.Aki.Protocol.kks.HI_ && (this.Q8f.add(o.CreatureDataId), this.EKf(e))
+                    this.ktg.delete(o.CreatureDataId), e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o.CreatureDataId))?.EntityType === Protocol_1.Aki.Protocol.kks.HI_ && (this.szf.add(o.CreatureDataId), this.vlg(e))
                 }, IFollow_1.WAIT_FOLLOWER_TIME, !1, !0);
-                e && this.IHf.set(o.CreatureDataId, e)
+                e && this.ktg.set(o.CreatureDataId, e)
             }
         }
     }
     RemoveFollowerReceiver() {
         return {
             ReceiveExecute: e => {
-                this.Q8f.delete(e), this.IKf(e);
-                var o = this.IHf.get(e);
-                o && (o.Cancel(), this.IHf.delete(e))
+                this.szf.delete(e), this.ylg(e);
+                var o = this.ktg.get(e);
+                o && (o.Cancel(), this.ktg.delete(e))
             }
         }
     }
     OnClear() {
-        this.Q8f.clear(), this.IHf.forEach(e => {
+        this.szf.clear(), this.ktg.forEach(e => {
             e.Cancel()
-        }), this.IHf.clear()
+        }), this.ktg.clear()
     }
-    EKf(e) {
+    vlg(e) {
         var o;
-        e && (o = e?.Entity?.GetComponent(0)?.GetPbEntityInitData()) && (o = (0, IComponent_1.getComponent)(o.ComponentsData, "BaseInfoComponent")?.Category.VehicleType) && (this.MKf.set(e.CreatureDataId, o), "Motorcycle" === o) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetBattleUiChildCacheStateNotify, 0, !0)
+        e && (o = e?.Entity?.GetComponent(0)?.GetPbEntityInitData()) && (o = (0, IComponent_1.getComponent)(o.ComponentsData, "BaseInfoComponent")?.Category.VehicleType) && (this.plg.set(e.CreatureDataId, o), "Motorcycle" === o) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetBattleUiChildCacheStateNotify, 0, !0)
     }
-    IKf(e) {
-        var o = this.MKf.get(e);
-        o && ("Motorcycle" === o && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetBattleUiChildCacheStateNotify, 0, !1), this.MKf.delete(e))
+    ylg(e) {
+        var o = this.plg.get(e);
+        o && ("Motorcycle" === o && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetBattleUiChildCacheStateNotify, 0, !1), this.plg.delete(e))
     }
 }
 exports.PlayerFollowerVehicleHandler = PlayerFollowerVehicleHandler;

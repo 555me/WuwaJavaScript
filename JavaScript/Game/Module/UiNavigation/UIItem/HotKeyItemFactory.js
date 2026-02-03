@@ -14,11 +14,14 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ClickBtnInsideReleaseComponent_1 = require("../UIComponent/ClickBtnInsideReleaseComponent"),
     ClickBtnReleaseComponent_1 = require("../UIComponent/ClickBtnReleaseComponent"),
     CloseBtnComponent_1 = require("../UIComponent/CloseBtnComponent"),
+    CommonConsumeNavigationInsideNext_1 = require("../UIComponent/CommonConsumeNavigationInsideNext"),
     CommonConsumeNavigationNext_1 = require("../UIComponent/CommonConsumeNavigationNext"),
     CommonFilterResetComponent_1 = require("../UIComponent/CommonFilterResetComponent"),
     DraggableComponent_1 = require("../UIComponent/DraggableComponent"),
     DraggableInsideComponent_1 = require("../UIComponent/DraggableInsideComponent"),
     FollowItemComponent_1 = require("../UIComponent/FollowItemComponent"),
+    FormationCancelChoseRoleComponent_1 = require("../UIComponent/FormationCancelChoseRoleComponent"),
+    FormationChoseRoleComponent_1 = require("../UIComponent/FormationChoseRoleComponent"),
     GamepadInteractComponent_1 = require("../UIComponent/GamepadInteractComponent"),
     HonamiStoryCancelComponent_1 = require("../UIComponent/HonamiStory/HonamiStoryCancelComponent"),
     HonamiStoryCancelShowOnlyComponent_1 = require("../UIComponent/HonamiStory/HonamiStoryCancelShowOnlyComponent"),
@@ -76,7 +79,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
     TextInputInsideComponent_1 = require("../UIComponent/TextInputInsideComponent"),
     WorldMapShowOnlyComponent_1 = require("../UIComponent/WorldMapShowOnlyComponent"),
     MultipleHotKeyItem_1 = require("./MultipleHotKeyItem"),
-    SingleHotKeyItem_1 = require("./SingleHotKeyItem");
+    SingleHotKeyItem_1 = require("./SingleHotKeyItem"),
+    RouletteSwitchToggleComponent_1 = require("../UIComponent/RouletteSwitchToggleComponent");
 class HotKeyItemFactory {
     static async CreateHotKeyItem(o, e, n) {
         switch (e) {
@@ -149,6 +153,7 @@ class HotKeyItemFactory {
     ["FollowItem", FollowItemComponent_1.FollowItemComponent],
     ["BagTagNavigationNext", BagTagNavigationNextComponent_1.BagTagNavigationNextComponent],
     ["CommonConsumeNavigationNext", CommonConsumeNavigationNext_1.CommonConsumeNavigationNext],
+    ["CommonConsumeNavigationInsideNext", CommonConsumeNavigationInsideNext_1.CommonConsumeNavigationInsideNext],
     ["BattleViewCamera", BattleViewCameraComponent_1.BattleViewCameraComponent],
     ["RouletteNavigation", RouletteNavigationComponent_1.RouletteNavigationComponent],
     ["SettingSliderIncreaseInside", SliderInsideComponent_1.SettingSliderIncreaseInsideComponent],
@@ -177,6 +182,7 @@ class HotKeyItemFactory {
     ["PlotZoom", PlotInteractComponent_1.PlotZoomComponent],
     ["PlotNextPage", PlotInteractComponent_1.PlotNextPageComponent],
     ["OpenRouletteSetView", OpenRouletteSetViewComponent_1.OpenRouletteSetViewComponent],
+    ["RouletteSwitchToggle", RouletteSwitchToggleComponent_1.RouletteSwitchToggleComponent],
     ["PhotographSetVisible", PhotographSetVisibleComponent_1.PhotographSetVisibleComponent],
     ["MapTravelTaskNavigationNext", MapTravelTaskNavigationNextComponent_1.MapTravelTaskNavigationNextComponent],
     ["ShipTowerSwitchRightTeam", ShipTowerSwitchRightTeamComponent_1.ShipTowerSwitchRightTeamComponent],
@@ -216,6 +222,8 @@ class HotKeyItemFactory {
     ["CloseButton", CloseBtnComponent_1.CloseBtnComponent],
     ["KujiLongTimeToTrigger", KujiLongTimeToTriggerComponent_1.KujiLongTimeToTriggerComponent],
     ["AutoPilotRideShareBtn", AutoPilotRideShareBtnComponent_1.AutoPilotRideShareBtnComponent],
-    ["MotorMusicSortDragCancel", MotorMusicSortCancelComponent_1.MotorMusicSortDragCancelComponent]
+    ["MotorMusicSortDragCancel", MotorMusicSortCancelComponent_1.MotorMusicSortDragCancelComponent],
+    ["FormationChoseRole", FormationChoseRoleComponent_1.FormationChoseRoleComponent],
+    ["FormationCancelChoseRole", FormationCancelChoseRoleComponent_1.FormationCancelChoseRoleComponent]
 ]);
 //# sourceMappingURL=HotKeyItemFactory.js.map

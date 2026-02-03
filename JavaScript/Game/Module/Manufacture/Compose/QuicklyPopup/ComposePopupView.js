@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ComposePopupView = void 0;
 const UE = require("ue"),
-    TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
@@ -13,16 +12,13 @@ const UE = require("ue"),
     ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine"),
     ItemDefines_1 = require("../../../Item/Data/ItemDefines"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"),
-    ComposePopupGridItem_1 = require("./ComposePopupGridItem"),
-    DELAY_REFRESH_TIME = 20;
+    ComposePopupGridItem_1 = require("./ComposePopupGridItem");
 class ComposePopupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.JPt = void 0, this.hRa = void 0, this.ZAt = void 0, this.fgm = void 0, this.ggm = void 0, this.Cgm = !1, this.pgm = void 0, this.vgm = void 0, this.UBm = !1, this.xBm = void 0, this.N8e = e => {
+        super(...arguments), this.JPt = void 0, this.hRa = void 0, this.ZAt = void 0, this.fgm = void 0, this.ggm = void 0, this.Cgm = !1, this.pgm = void 0, this.vgm = void 0, this.s2m = !1, this.N8e = e => {
             this.Cgm = 1 === e, this.Og()
         }, this.ygm = () => {
-            this.UBm || (TimerSystem_1.GameplayTimerSystem.Has(this.xBm) && TimerSystem_1.GameplayTimerSystem.Remove(this.xBm), this.xBm = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.xBm = void 0, this.Og()
-            }, DELAY_REFRESH_TIME))
+            this.s2m || this.Og()
         }, this.jWt = () => {
             var e = new ComposePopupGridItem_1.ComposePopupGridItem;
             return e.BelongView = this.vgm, e
@@ -72,7 +68,7 @@ class ComposePopupView extends UiViewBase_1.UiViewBase {
     OnStart() {
         this.JPt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.jWt), this.hRa?.SetFunction(this.rki), this.ZAt?.SetFunction(this.p5t);
         var e, t = this.OpenParam;
-        t && (e = ModelManager_1.ModelManager.ComposePopupModel.MergeDuplicateSelectedData(t.SelectedItemList), this.fgm = this.Kwm(e), this.pgm = t.ClickConfirm, this.vgm = t.BelongView, e = this.Mgm(this.fgm), this.Cgm = 0 !== e.Result, this.GetText(0)?.ShowTextNew(0 === e.Result ? "AutoSynthesis_MaterialEnough_Title" : "AutoSynthesis_MaterialMissing_Title"), this.GetExtendToggle(5).SetToggleStateForce(this.Cgm ? 1 : 0, !1))
+        t && (e = ModelManager_1.ModelManager.ComposePopupModel.MergeDuplicateSelectedData(t.SelectedItemList), this.fgm = this.pLm(e), this.pgm = t.ClickConfirm, this.vgm = t.BelongView, e = this.Mgm(this.fgm), this.Cgm = 0 !== e.Result, this.GetText(0)?.ShowTextNew(0 === e.Result ? "AutoSynthesis_MaterialEnough_Title" : "AutoSynthesis_MaterialMissing_Title"), this.GetExtendToggle(5).SetToggleStateForce(this.Cgm ? 1 : 0, !1))
     }
     OnBeforeShow() {
         this.Og()
@@ -81,9 +77,6 @@ class ComposePopupView extends UiViewBase_1.UiViewBase {
         this.JPt?.GetScrollItemList().forEach(e => {
             e.StopNiagara()
         })
-    }
-    OnBeforeDestroy() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.xBm) && TimerSystem_1.GameplayTimerSystem.Remove(this.xBm)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.ygm)
@@ -107,7 +100,7 @@ class ComposePopupView extends UiViewBase_1.UiViewBase {
     }
     Sgm() {
         this.ZAt?.SetEnableClick(!1), ControllerHolder_1.ControllerHolder.ComposeController.SendSynthesisItemRequestBatchNew(this.ggm, () => {
-            this.UBm = !0, this.pgm?.()
+            this.s2m = !0, this.pgm?.()
         }).finally(() => {
             this.CloseMe()
         })
@@ -125,7 +118,7 @@ class ComposePopupView extends UiViewBase_1.UiViewBase {
             GridDataList: t.GridDataList
         }
     }
-    Kwm(e) {
+    pLm(e) {
         return e.sort((e, t) => {
             e = 0 <= e.SelectedCount - e.Count, t = 0 <= t.SelectedCount - t.Count;
             return e && !t ? 1 : !e && t ? -1 : 0

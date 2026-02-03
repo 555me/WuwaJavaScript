@@ -21,14 +21,14 @@ const puerts_1 = require("puerts"),
     SCREEN_EFFECT_PATH = "/Game/Aki/Effect/DataAsset/ScreenDA/SD_Fight/Bigworld/DA_Fx_Screen_ForTimeStop_White.DA_Fx_Screen_ForTimeStop_White";
 class TakePicturesWithTimeScaleChildQuestNode extends TickBehaviorNode_1.TickBehaviorNode {
     constructor() {
-        super(...arguments), this.TipType = void 0, this.PhotographCondition = void 0, this.CameraCondition = void 0, this.i6d = !1, this.YQd = !1, this.dBm = !1, this.q6d = 0, this.Lod = 0, this.XQd = !1, this.fOd = ["Bip001Head", "Bip001Spine2", "Bip001LFoot", "Bip001RFoot"], this.PPd = () => {
+        super(...arguments), this.TipType = void 0, this.PhotographCondition = void 0, this.CameraCondition = void 0, this.i6d = !1, this.YQd = !1, this.FBm = !1, this.q6d = 0, this.Lod = 0, this.XQd = !1, this.fOd = ["Bip001Head", "Bip001Spine2", "Bip001LFoot", "Bip001RFoot"], this.PPd = () => {
             this.SubmitNode()
         }, this.F6d = (e, t) => {
             5 === e && this.zQd()
         }, this.FQe = e => {
             "FightPhotographView" === e && (this.XQd = !0, this.G6d())
         }, this.$Ge = e => {
-            "FightPhotographView" === e && (this.XQd = !1, this.dBm = !0)
+            "FightPhotographView" === e && (this.XQd = !1, this.FBm = !0)
         }
     }
     get CorrelativeEntities() {}
@@ -42,10 +42,10 @@ class TakePicturesWithTimeScaleChildQuestNode extends TickBehaviorNode_1.TickBeh
         super.RemoveEventsOnChildQuestEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish, this.PPd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge)
     }
     OnTick(e) {
-        ControllerHolder_1.ControllerHolder.PhotographController.CheckIfInFightPhotographCamera() ? this.i6d && (this.i6d = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1)) : 0 !== this.TipType && (this.CheckRoleInCamera() && this.CheckPhotographCondition() ? !this.dBm && this.i6d || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !0), this.r6d(!0), this.i6d = !0, this.dBm = !1, 2 === this.TipType && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(ModelManager_1.ModelManager.BattleUiModel.TimeDilationSkillRatio), this.YQd = !0, this.G6d())) : (this.dBm || this.i6d) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1), this.r6d(!1), this.i6d = !1, this.dBm = !1, 2 === this.TipType) && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), this.YQd = !1, this.G6d()))
+        ControllerHolder_1.ControllerHolder.PhotographController.CheckIfInFightPhotographCamera() ? this.i6d && (this.i6d = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1)) : 0 !== this.TipType && (this.CheckRoleInCamera() && this.CheckPhotographCondition() ? !this.FBm && this.i6d || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !0), this.r6d(!0), this.i6d = !0, this.FBm = !1, 2 === this.TipType && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(ModelManager_1.ModelManager.BattleUiModel.TimeDilationSkillRatio), this.YQd = !0, this.G6d())) : (this.FBm || this.i6d) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1), this.r6d(!1), this.i6d = !1, this.FBm = !1, 2 === this.TipType) && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), this.YQd = !1, this.G6d()))
     }
     r6d(e) {
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(56);
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(58);
         t && (e ? t.ShowHighlightExploreSkill(1029, -1, !1, "系统.活动.拍照活动.时停技能高亮") : t.HideHighlightExploreSkill())
     }
     GetTargetRoleId() {

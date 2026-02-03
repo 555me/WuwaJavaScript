@@ -15,7 +15,7 @@ class BehaviorButtonData {
     Refresh(t, i) {
         this.EntityHandle = t, this.Config = i;
         t = t.Entity;
-        if (this.InputAction = i.ActionType, this.ButtonType = i.ButtonType, this.ActionName = InputEnums_1.EInputAction[this.InputAction], this.DefaultSkillId = i.SkillId, this.Kst = t.GetComponent(215), this.u1t = t.GetComponent(0), this.TSo = t.GetComponent(40), this.State = 0, this.SkillIconPathList = [], i.SkillIcons)
+        if (this.InputAction = i.ActionType, this.ButtonType = i.ButtonType, this.ActionName = InputEnums_1.EInputAction[this.InputAction], this.DefaultSkillId = i.SkillId, this.Kst = t.GetComponent(217), this.u1t = t.GetComponent(0), this.TSo = t.GetComponent(42), this.State = 0, this.SkillIconPathList = [], i.SkillIcons)
             for (const s of i.SkillIcons) this.SkillIconPathList.push(s);
         this.RoleConfig = this.u1t?.GetRoleConfig(), this.qSo(), this.RefreshSkillId(), this.RefreshDynamicEffect(), this.RefreshIsEnable(), this.RefreshIsVisible(), this.RefreshSkillTexturePath()
     }
@@ -117,12 +117,12 @@ class BehaviorButtonData {
     }
     GetActionName() {
         if (ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving) {
-            var t = BehaviorButtonData.EVf.get(this.ButtonType);
+            var t = BehaviorButtonData.dXf.get(this.ButtonType);
             if (t) return t
         }
         return this.ActionName
     }
-}(exports.BehaviorButtonData = BehaviorButtonData).EVf = new Map([
+}(exports.BehaviorButtonData = BehaviorButtonData).dXf = new Map([
     [101, InputMappingsDefine_1.actionMappings.载具视角切换],
     [102, InputMappingsDefine_1.actionMappings.载具锁定目标]
 ]);

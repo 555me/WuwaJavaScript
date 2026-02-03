@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CalabashModel = exports.CalabashDevelopRewardData = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     ConfigCommon_1 = require("../../../Core/Config/ConfigCommon"),
+    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     PhantomFetterGroupById_1 = require("../../../Core/Define/ConfigQuery/PhantomFetterGroupById"),
     RefineRecommendByCost_1 = require("../../../Core/Define/ConfigQuery/RefineRecommendByCost"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
@@ -54,7 +55,10 @@ class CalabashDevelopRewardData {
 exports.CalabashDevelopRewardData = CalabashDevelopRewardData;
 class CalabashModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.OnlyShowBattleFettersTab = !1, this.OnlyMonsterCostShowMaxLevel = void 0, this.OnlyShowPhantomFetterGroupIdList = void 0, this.Me = void 0, this.ept = void 0, this.tpt = void 0, this.ipt = void 0, this.HideVisionRecoveryConfirmBox = !1, this.opt = new Array
+        super(...arguments), this.OnlyShowBattleFettersTab = !1, this.OnlyMonsterCostShowMaxLevel = void 0, this.OnlyShowPhantomFetterGroupIdList = void 0, this.Me = void 0, this.ept = void 0, this.tpt = void 0, this.ipt = void 0, this.HideVisionRecoveryConfirmBox = !1, this.opt = new Array, this.DirectionalFusionTime = 0, this.DirectionalFusionTimeMax = 0, this.DirectionalFusionTargetFetterGroup = 0
+    }
+    OnInit() {
+        return this.DirectionalFusionTimeMax = CommonParamById_1.configCommonParamById.GetIntConfig("PhantomDirectRefiningWeekTimes") ?? 0, !0
     }
     rpt() {
         this.CalabashInstance = new CalabashInstance_1.CalabashInstance, this.npt(), this.InitMonsterIdRecord()
@@ -128,6 +132,10 @@ class CalabashModel extends ModelBase_1.ModelBase {
     }
     GetUnlockCalabashDevelopRewards() {
         return this.CalabashInstance.GetUnlockCalabashDevelopRewards()
+    }
+    CheckCalabashMonsterUnlocked(e) {
+        e = this.ept.get(e);
+        return !!e && e.UnlockData
     }
     GetMonsterName(e) {
         return "CalabashCatchGain_" + e
@@ -247,6 +255,9 @@ class CalabashModel extends ModelBase_1.ModelBase {
     }
     ClearOnlyShowData() {
         this.OnlyShowBattleFettersTab = !1, this.OnlyMonsterCostShowMaxLevel = void 0
+    }
+    SetDirectionalFusionTargetFetter(e) {
+        this.DirectionalFusionTargetFetterGroup = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectDirectionalFusionTarget)
     }
 }
 exports.CalabashModel = CalabashModel;

@@ -36,7 +36,7 @@ class QuestResourceUpdateProxy {
 }
 class QuestResourceModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.GF1 = new Map, this.FF1 = new Map, this.qkm = new Map, this.KQ1 = !1, this.f1u = 0, this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0, this.UserClickOutOfMemoryViewPromise = void 0, this.UserClickNetWorkErrorPromise = void 0, this.LoginQuests = new Set, this.Qeu = void 0, this.uIm = 0, this.cIm = void 0, this.Keu = !1, this.Ypu = void 0
+        super(...arguments), this.GF1 = new Map, this.FF1 = new Map, this.Zqm = new Map, this.KQ1 = !1, this.f1u = 0, this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0, this.UserClickOutOfMemoryViewPromise = void 0, this.UserClickNetWorkErrorPromise = void 0, this.LoginQuests = new Set, this.Qeu = void 0, this.RIm = 0, this.wIm = void 0, this.Keu = !1, this.Ypu = void 0
     }
     get IsSeparateVideo() {
         return VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()
@@ -51,7 +51,7 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
             for (const a of e) {
                 0 === a.GirlOrBoy ? (this.FF1.has(a.QuestId) ? this.FF1.get(a.QuestId).push(a.PakName) : ((s = new Array).push(a.PakName), this.FF1.set(a.QuestId, s)), a.PakName.endsWith("2") || t.add(a.PakName)) : 1 === a.GirlOrBoy && (this.GF1.has(a.QuestId) ? this.GF1.get(a.QuestId).push(a.PakName) : ((s = new Array).push(a.PakName), this.GF1.set(a.QuestId, s)), a.PakName.endsWith("2") || o.add(a.PakName));
                 var s, r, i = Number(a.PakName.split("_")[0]);
-                isNaN(i) || (this.qkm.has(a.QuestId) ? this.qkm.get(a.QuestId).add(i) : ((r = new Set).add(i), this.qkm.set(a.QuestId, r)))
+                isNaN(i) || (this.Zqm.has(a.QuestId) ? this.Zqm.get(a.QuestId).add(i) : ((r = new Set).add(i), this.Zqm.set(a.QuestId, r)))
             }
             VideoResUpdate_1.VideoResUpdate.SetAllSpecialVideoResPak(3, [...t]), VideoResUpdate_1.VideoResUpdate.SetAllSpecialVideoResPak(4, [...o]), VideoResUpdate_1.VideoResUpdate.CheckVideoManifestsData(), this.f1u = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.UserFirstSelectedVideoUpdate, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "用户最初选择任务资源状态", ["state", this.f1u])
         }
@@ -64,7 +64,7 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
         return this.GF1
     }
     get QuestIdToCgIds() {
-        return this.qkm
+        return this.Zqm
     }
     OnClear() {
         return VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo(), !0
@@ -129,31 +129,31 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
         var e = [];
         this.UserClickPromise = new CustomPromise_1.CustomPromise, this.UserDownloadSucPromise = new CustomPromise_1.CustomPromise, e.push(this.UserDownloadSucPromise.Promise), e.push(this.UserClickPromise.Promise), this.TryCheckQuestResource(), UiManager_1.UiManager.OpenView("ResDownLoadLoadingView"), await Promise.all(e), this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0
     }
-    dIm() {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络: 打开蜂窝网络下载同意弹窗"), this.cIm?.IsPending()) Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 39, "检查网络: 已存在蜂窝网络下载同意弹窗的Promise, 不重复打开");
+    LIm() {
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络: 打开蜂窝网络下载同意弹窗"), this.wIm?.IsPending()) Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 39, "检查网络: 已存在蜂窝网络下载同意弹窗的Promise, 不重复打开");
         else {
-            this.cIm = new CustomPromise_1.CustomPromise;
+            this.wIm = new CustomPromise_1.CustomPromise;
             const t = () => {
                 var e;
-                this.uIm = 0, this.cIm?.IsPending() && (e = this.cIm, this.cIm = void 0, e.SetResult(!1))
+                this.RIm = 0, this.wIm?.IsPending() && (e = this.wIm, this.wIm = void 0, e.SetResult(!1))
             };
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(396);
             e.FunctionMap.set(0, t), e.FunctionMap.set(1, t), e.FunctionMap.set(2, () => {
                 var e;
-                this.uIm = 0, this.cIm?.IsPending() && (VideoResUpdate_1.VideoResUpdate.SetIsAllowCellDownload(!0), e = this.cIm, this.cIm = void 0, e.SetResult(!0))
+                this.RIm = 0, this.wIm?.IsPending() && (VideoResUpdate_1.VideoResUpdate.SetIsAllowCellDownload(!0), e = this.wIm, this.wIm = void 0, e.SetResult(!0))
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e, (e, o) => {
-                e ? this.cIm?.IsPending() ? this.uIm = o : ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseNetWorkConfirmBoxView(o) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 39, "检查网络: 蜂窝网络下载同意弹窗打开失败"), t())
+                e ? this.wIm?.IsPending() ? this.RIm = o : ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseNetWorkConfirmBoxView(o) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 39, "检查网络: 蜂窝网络下载同意弹窗打开失败"), t())
             })
         }
     }
-    mIm(e) {
+    PIm(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络: 程序主动关闭蜂窝网络下载同意弹窗", ["bConfirm", e]);
-        var o = this.cIm;
-        this.cIm = void 0, ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseNetWorkConfirmBoxView(this.uIm), o?.SetResult(e)
+        var o = this.wIm;
+        this.wIm = void 0, ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseNetWorkConfirmBoxView(this.RIm), o?.SetResult(e)
     }
-    async fIm() {
-        if (this.cIm) {
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：等待用户确认蜂窝网络下载"), !await this.cIm.Promise) return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：用户拒绝蜂窝网络下载"), !1;
+    async AIm() {
+        if (this.wIm) {
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：等待用户确认蜂窝网络下载"), !await this.wIm.Promise) return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：用户拒绝蜂窝网络下载"), !1;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：用户同意蜂窝网络下载")
         }
         return !0
@@ -170,11 +170,11 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
                 let a = void 0;
                 a = 0 === u ? VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3) : VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4);
                 const d = () => {
-                    this.cIm?.IsPending() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：已有开启中的蜂窝网络下载同意弹窗，再次检测"), VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：再次检测后可以继续下载，关闭蜂窝网络下载同意弹窗"), this.mIm(!0))) : VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() && (this.dIm(), a?.Pause())
+                    this.wIm?.IsPending() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：已有开启中的蜂窝网络下载同意弹窗，再次检测"), VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：再次检测后可以继续下载，关闭蜂窝网络下载同意弹窗"), this.PIm(!0))) : VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() && (this.LIm(), a?.Pause())
                 };
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "开始 下载缺失视频"), void 0 === this.Qeu && (this.Qeu = new QuestResourceUpdateProxy), this.SetIsDownloadNotEnoughSpaceError(!1), await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () => {
                     var [, e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...n]);
-                    if (VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5).SetDownLoadProgress(o, e), VideoResUpdate_1.VideoResUpdate.SetVideoResSize(5, e), this.SetIsReportDownloadNotEnoughSpace(!1), d(), this.cIm?.IsPending()) return {
+                    if (VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5).SetDownLoadProgress(o, e), VideoResUpdate_1.VideoResUpdate.SetVideoResSize(5, e), this.SetIsReportDownloadNotEnoughSpace(!1), d(), this.wIm?.IsPending()) return {
                         Success: !1
                     };
                     VideoResUpdate_1.VideoResUpdate.ResetNetworkTypeRecord(), VideoResUpdate_1.VideoResUpdate.SetCallbackOnNetworkTypeChange(d);
@@ -185,7 +185,7 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
                         Success: o
                     }
                 }, async (e, o) => {
-                    if (this.cIm) return await this.fIm() ? o() : (AppUtil_1.AppUtil.QuitGame("DownloadVideoNotAllowedInCellNetwork"), {
+                    if (this.wIm) return await this.AIm() ? o() : (AppUtil_1.AppUtil.QuitGame("DownloadVideoNotAllowedInCellNetwork"), {
                         Success: !0
                     });
                     if (this.Keu) return this.SetIsDownloadNotEnoughSpaceError(!1), o();
@@ -237,13 +237,13 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
         return 0 === o && (s = this.FF1.get(e)) && (t = s), 1 === o && (s = this.GF1.get(e)) && (t = s), 2 === o && ((s = this.GF1.get(e)) && (t = s), o = this.FF1.get(e)) && (t = t.concat(o)), Array.from(new Set(t))
     }
     GetQuestRefCgIds(e) {
-        e = this.qkm.get(e);
+        e = this.Zqm.get(e);
         return e ? Array.from(e) : []
     }
     FilterVideoByFinishedQuest(e) {
         var o, t, s = [],
             r = new Set;
-        for ([o, t] of this.qkm)
+        for ([o, t] of this.Zqm)
             if (ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(o))
                 for (const i of t) r.add(i);
         for (const a of e) r.has(a) || s.push(a);

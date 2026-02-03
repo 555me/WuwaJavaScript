@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ConfirmBoxController = void 0;
 const cpp_1 = require("cpp"),
     UE = require("ue"),
+    Log_1 = require("../../../Core/Common/Log"),
     GlobalData_1 = require("../../GlobalData"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
@@ -14,7 +15,7 @@ const cpp_1 = require("cpp"),
 class ConfirmBoxController extends UiControllerBase_1.UiControllerBase {
     static ShowConfirmBoxNew(o) {
         var e = ConfirmBoxController.GetUiViewName(o.ConfigId);
-        return 0 < o.FunctionMap.size && (o.IsMultipleView = !0), !!e && (UiManager_1.UiManager.OpenView(e, o, o.FinishOpenFunction), !0)
+        return 0 < o.FunctionMap.size && (o.IsMultipleView = !0), !!e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("ConfirmBox", 10, "打开确认弹窗", ["ConfigId", o.ConfigId], ["UiViewName", e]), UiManager_1.UiManager.OpenView(e, o, o.FinishOpenFunction), !0)
     }
     static CheckIsConfirmBoxOpen() {
         for (const o of ConfirmBoxController.mqt.values())

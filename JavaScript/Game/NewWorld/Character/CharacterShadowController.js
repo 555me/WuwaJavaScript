@@ -33,7 +33,7 @@ class CharacterShadowController extends ControllerBase_1.ControllerBase {
     }
     static async xqn() {
         var e, t = new Date;
-        3 <= (t.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = t, t = UE.Guid.NewGuid(), cpp_1.KuroCharacterShadowLibrary.Set(t), (e = new Protocol_1.Aki.Protocol.CombatMessage.Vfs).s5n = t.ToString(), t = await Net_1.Net.CallAsync(26459, e)) && cpp_1.KuroCharacterShadowLibrary.SetR(t.YLs)
+        3 <= (t.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = t, t = UE.Guid.NewGuid(), cpp_1.KuroCharacterShadowLibrary.Set(t), (e = new Protocol_1.Aki.Protocol.CombatMessage.Vfs).s5n = t.ToString(), t = await Net_1.Net.CallAsync(20133, e)) && cpp_1.KuroCharacterShadowLibrary.SetR(t.YLs)
     }
     static OnTick(e) {
         if (Net_1.Net.IsFinishLogin() && this.xqn(), !(TickSystem_1.TickSystem.IsPaused || Time_1.Time.Frame - this.IDa < 15)) {

@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RoleDevPhantomVisionSuitItemData = void 0;
 class RoleDevPhantomVisionSuitItemData {
     constructor() {
-        this.FFe = 0, this.FGi = "", this.Ivd = 0, this.Tvd = "", this.B7d = [], this.k7d = [], this.EMh = 0, this.O7d = 0, this.JGi = 0, this.q7d = 0, this.ZIm = ""
+        this.FFe = 0, this.FGi = "", this.Ivd = 0, this.Tvd = "", this.B7d = [], this.k7d = [], this.EMh = 0, this.O7d = 0, this.JGi = 0, this.q7d = 0, this.uTm = ""
     }
     get Id() {
         return this.FFe
@@ -37,10 +37,10 @@ class RoleDevPhantomVisionSuitItemData {
         return this.q7d
     }
     get TypeIcon() {
-        return this.ZIm
+        return this.uTm
     }
     InitByBaseData(t, e, s, i, h, r) {
-        this.FFe = t, this.q7d = e, this.FGi = s, this.Ivd = i, this.Tvd = h, this.ZIm = r
+        this.FFe = t, this.q7d = e, this.FGi = s, this.Ivd = i, this.Tvd = h, this.uTm = r
     }
     SetItemType(t) {
         this.q7d = t

@@ -63,8 +63,8 @@ let LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = clas
     }
     sRl(e) {
         var t = Protocol_1.Aki.Protocol.Tp_.create();
-        t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), t.F4n = this.Wpo, t.Z4n = e, Net_1.Net.Call(24624, t, e => {})
+        t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), t.F4n = this.Wpo, t.Z4n = e, Net_1.Net.Call(15191, t, e => {})
     }
 };
-LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(173)], LevelSequenceFrameEventComponent), exports.LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent;
+LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(175)], LevelSequenceFrameEventComponent), exports.LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent;
 //# sourceMappingURL=LevelSequenceFrameEventComponent.js.map

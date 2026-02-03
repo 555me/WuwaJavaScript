@@ -46,7 +46,7 @@ class LevelGeneralCommons {
         o ? o.IsInit ? this.LUe(e, o, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[ChangePerformanceTag] 对应的Entity并未初始化完成", ["pbDataId", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[ChangePerformanceTag] 找不到对应的Entity", ["pbDataId", e])
     }
     static LUe(e, t, o) {
-        var a = t?.Entity?.GetComponent(206);
+        var a = t?.Entity?.GetComponent(208);
         if (a) {
             var r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(o);
             if (a.HasTag(o)) Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 39, "[ChangePerformanceTag] 已经拥有该状态Tag, 无需再切状态", ["TagName", r], ["pbDataId", e]);
@@ -64,11 +64,11 @@ class LevelGeneralCommons {
     }
     static ChangeToDestroyState(e) {
         var t, e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        e && e.IsInit && (t = e.Entity.GetComponent(206), (e = e.Entity.GetComponent(142))?.StateTagId && t?.RemoveServerTagByIdLocal(e?.StateTagId, "ChangeToDestroyState"), t?.AddServerTagByIdLocal(-1278190765, "ChangeToDestroyState"))
+        e && e.IsInit && (t = e.Entity.GetComponent(208), (e = e.Entity.GetComponent(144))?.StateTagId && t?.RemoveServerTagByIdLocal(e?.StateTagId, "ChangeToDestroyState"), t?.AddServerTagByIdLocal(-1278190765, "ChangeToDestroyState"))
     }
     static RollbackDestroyState(e, t) {
         var o, e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        e && e.IsInit && (o = e.Entity.GetComponent(206), e.Entity.GetComponent(142)?.StateTagId && o?.RemoveServerTagByIdLocal(-1278190765, "RollbackDestroyState"), o?.AddServerTagByIdLocal(t, "RollbackDestroyState"))
+        e && e.IsInit && (o = e.Entity.GetComponent(208), e.Entity.GetComponent(144)?.StateTagId && o?.RemoveServerTagByIdLocal(-1278190765, "RollbackDestroyState"), o?.AddServerTagByIdLocal(t, "RollbackDestroyState"))
     }
 }(exports.LevelGeneralCommons = LevelGeneralCommons).IUe = void 0, LevelGeneralCommons.TUe = void 0;
 //# sourceMappingURL=LevelGeneralCommons.js.map

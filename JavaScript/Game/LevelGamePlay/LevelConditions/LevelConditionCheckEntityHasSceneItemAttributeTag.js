@@ -7,7 +7,7 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckEntityHasSceneItemAttributeTag extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, t) {
         var r = e,
-            a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.EntityId)?.Entity?.GetComponent(215);
+            a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.EntityId)?.Entity?.GetComponent(217);
         if (a) switch (r.CheckType) {
             case 0:
                 return a.HasAllTag(r.Tags);

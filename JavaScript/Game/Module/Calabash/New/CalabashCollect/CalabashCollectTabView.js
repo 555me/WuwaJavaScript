@@ -13,6 +13,7 @@ const UE = require("ue"),
     UiTabViewBase_1 = require("../../../../Ui/Base/UiTabViewBase"),
     UiLayerType_1 = require("../../../../Ui/Define/UiLayerType"),
     UiLayer_1 = require("../../../../Ui/UiLayer"),
+    UiManager_1 = require("../../../../Ui/UiManager"),
     FilterEntrance_1 = require("../../../Common/FilterSort/Filter/View/FilterEntrance"),
     SortEntrance_1 = require("../../../Common/FilterSort/Sort/View/SortEntrance"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
@@ -29,10 +30,10 @@ const UE = require("ue"),
     CalabashCollectGridItem_1 = require("./CalabashCollectGridItem");
 class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.vpt = void 0, this.Mpt = void 0, this.Ept = void 0, this.Spt = void 0, this.ypt = void 0, this.Ipt = void 0, this.Tpt = void 0, this.Dpt = 0, this.Rpt = 0, this.Upt = ResourceSystem_1.ResourceSystem.InvalidId, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.Apt = !1, this.SPe = void 0, this.Ppt = () => {
+        super(...arguments), this.vpt = void 0, this.Mpt = void 0, this.Ept = void 0, this.Spt = void 0, this.ypt = void 0, this.Ipt = void 0, this.Tpt = void 0, this.Dpt = 0, this.Rpt = 0, this.Upt = ResourceSystem_1.ResourceSystem.InvalidId, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.Apt = !1, this.SPe = void 0, this.h7g = 0, this.l7g = !1, this.Ppt = () => {
             ModelManager_1.ModelManager.CalabashModel.GetIfSimpleState() ? this.Ept.PlayDetailShowSequence() : this.Ept.PlayDetailHideSequence()
         }, this.xpt = () => {
-            this.wpt()
+            this.l7g ? UiManager_1.UiManager.CloseView("CalabashRootView") : this.wpt()
         }, this.w7 = () => {
             var e = new CalabashCollectGridItem_1.CalabashCollectGridItem;
             return e.OnToggleClick = this.N8e, e.CanToggleChange = this.Bpt, e
@@ -44,12 +45,12 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
             let i = 0,
                 e = (0 < this.Dpt ? (i = this.Dpt, this.Dpt = 0) : 0 < this.Rpt && (i = this.Rpt), 0);
             0 < i && (e = this.ypt.findIndex(e => e.DevelopRewardData.MonsterId === i)), e = Math.max(0, e), this.Spt.SelectGridProxy(e), this.Spt.ScrollToGridIndex(e), this.bpt()
-        }, this.Npt = () => {
+        }, this.Npt = (e = !1) => {
             if (this.Apt) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "重复进入声骸图鉴的内部界面");
             else {
-                this.Apt = !0, this.SPe?.PlayLevelSequenceByName("Enter", !0);
+                this.Apt = !0, this.SPe?.PlayLevelSequenceByName("Enter", !0, void 0, e);
                 const i = UiCameraManager_1.UiCameraManager.Get().GetUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent);
-                var e = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(this.Rpt);
+                e = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(this.Rpt);
                 const t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterBodyTypeConfig(e.MonsterBodyType);
                 ResourceSystem_1.ResourceSystem.LoadAsync(t.MoveForwardCurvePath, UE.CurveFloat, e => {
                     e && i.DoMoveForward(t.MoveForwardDistance, t.MoveForwardDuration, e)
@@ -94,11 +95,10 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeCalabashCollectSimplyState, this.Ppt)
     }
     async OnBeforeStartAsync() {
+        var e;
         this.Apt = !1, this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.Ipt = new VisionCameraInputItem_1.VisionCameraInputItem, await this.Ipt.OnlyCreateByActorAsync(this.GetItem(7).GetOwner()), this.AddChild(this.Ipt), this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.w7, !0), this.Tpt = new RoleModelLoadingItem_1.RoleModelLoadingItem, await this.Tpt.CreateThenShowByResourceIdAsync("UiItem_Loading_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop)).finally(() => {
             this.Tpt.SetLoadingActive(!1)
-        }), this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(2), this.qpt), this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(3), this.qpt);
-        var e = this.ExtraParams;
-        0 < e && (this.Dpt = e), this.Vpt(), this.Ept = new CalabashCollectDetailItem_1.CalabashCollectDetailItem, this.Ept.OnLookOverBtnClick = this.Npt, this.Ept.OnMonsterSkinBtnClickCallBack = this.Opt, await this.Ept.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
+        }), this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(2), this.qpt), this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(3), this.qpt), void 0 !== this.ExtraParams && (e = this.ExtraParams, this.Dpt = e.MonsterId, this.l7g = e.OnlyShow ?? !1, this.l7g) && (this.h7g = e.MonsterId), this.Vpt(), this.Ept = new CalabashCollectDetailItem_1.CalabashCollectDetailItem, this.Ept.OnLookOverBtnClick = this.Npt, this.Ept.OnMonsterSkinBtnClickCallBack = this.Opt, await this.Ept.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
     OnBeforeShow() {
         this.vpt.UpdateData(15, ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardSortData());
@@ -115,7 +115,7 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
     bpt() {
         var e = this.Spt.GetSelectedGridIndex(),
             e = this.ypt[e];
-        this.Ept.Update(e), this.Rpt = e.DevelopRewardData.MonsterId, this.kpt(), this.U$l(!1, !e.UnlockData), e.UnlockData && this.Fpt()
+        this.Ept.Update(e), this.Rpt = e.DevelopRewardData.MonsterId, this.kpt(), this.l7g ? (this.Rpt = this.h7g, this.U$l(!0, !1), this.Fpt(), this.Npt(!0), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "CalabashCollectOnlyShow")) : (this.U$l(!1, !e.UnlockData), e.UnlockData && this.Fpt())
     }
     Fpt() {
         if (this.Upt !== ResourceSystem_1.ResourceSystem.InvalidId || void 0 !== UiSceneManager_1.UiSceneManager.GetHandBookVision()) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "声骸模型重复加载");

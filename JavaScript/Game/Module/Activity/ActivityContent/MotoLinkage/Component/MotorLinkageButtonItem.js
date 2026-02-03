@@ -8,12 +8,12 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class MotorLinkageButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.KDm = 0, this.NTt = void 0, this.vGf = void 0, this.cNf = void 0, this.Fr = () => {
-            this.NTt?.(this.KDm)
-        }, this.CGf = () => {
-            this.vGf?.(this.KDm)
-        }, this.lNf = () => {
-            this.cNf?.()
+        super(...arguments), this._Dm = 0, this.NTt = void 0, this.U6f = void 0, this.Y9f = void 0, this.Fr = () => {
+            this.NTt?.(this._Dm)
+        }, this.A6f = () => {
+            this.U6f?.(this._Dm)
+        }, this.Q9f = () => {
+            this.Y9f?.()
         }
     }
     OnRegisterComponent() {
@@ -28,26 +28,26 @@ class MotorLinkageButton extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var t = this.GetButton(0);
-        t && (t.OnPointEnterCallBack.Bind(this.CGf), t.OnPointExitCallBack.Bind(this.lNf))
+        t && (t.OnPointEnterCallBack.Bind(this.A6f), t.OnPointExitCallBack.Bind(this.Q9f))
     }
     OnBeforeShow() {
         this.Refresh()
     }
     Refresh() {
-        var t, i = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this.KDm);
-        i && (t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData, this.GetItem(1)?.SetUIActive(t.IsStickerReceived(i.IpStickerList[0])), this.GetItem(2)?.SetUIActive(t.IsStickerReceived(i.IpStickerList[1])), i = t.IpHasAnyRewardCanReceive(this.KDm), this.GetItem(3)?.SetUIActive(i))
+        var t, i = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this._Dm);
+        i && (t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData, this.GetItem(1)?.SetUIActive(t.IsStickerReceived(i.IpStickerList[0])), this.GetItem(2)?.SetUIActive(t.IsStickerReceived(i.IpStickerList[1])), i = t.IpHasAnyRewardCanReceive(this._Dm), this.GetItem(3)?.SetUIActive(i))
     }
     SetIpId(t) {
-        this.KDm = t
+        this._Dm = t
     }
     SetClickCallback(t) {
         this.NTt = t
     }
     SetEnterCallback(t) {
-        this.vGf = t
+        this.U6f = t
     }
     SetExitCallback(t) {
-        this.cNf = t
+        this.Y9f = t
     }
 }
 exports.MotorLinkageButton = MotorLinkageButton;

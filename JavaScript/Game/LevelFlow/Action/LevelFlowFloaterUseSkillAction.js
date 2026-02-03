@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../Core/Common/Log"),
     Global_1 = require("../../Global"),
     ModelManager_1 = require("../../Manager/ModelManager"),
-    FollowFunctionLibrary_1 = require("../../NewWorld/Character/Common/Component/Abilities/Follow/FollowFunctionLibrary"),
+    FollowUtils_1 = require("../../NewWorld/Character/Common/Component/Abilities/Follow/FollowUtils"),
     LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowFloaterUseSkillAction extends LevelFlowActionBase_1.LevelFlowActionBase {
     constructor() {
@@ -17,7 +17,7 @@ class LevelFlowFloaterUseSkillAction extends LevelFlowActionBase_1.LevelFlowActi
     OnExecute() {
         var e, o, l = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity,
             t = l.GetComponent(242);
-        t && t.VehicleEntity ? (e = FollowFunctionLibrary_1.FollowFunctionLibrary.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())) && e.Entity ? (o = e.Entity.GetComponent(40)) ? (o.BeginSkillAsync(this.wmo, {
+        t && t.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())) && e.Entity ? (o = e.Entity.GetComponent(42)) ? (o.BeginSkillAsync(this.wmo, {
             Reason: "LevelFlowUseSkillAction"
         }), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${e.Id} not found BaseSkillComponent`), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${t.VehicleEntity.Id} not found FollowerEntity`), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${l.Id} not found CharacterDriveVehicleComponent`), this.FinishExecute(!1))
     }

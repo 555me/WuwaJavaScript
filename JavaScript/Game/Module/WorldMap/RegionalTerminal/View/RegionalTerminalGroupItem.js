@@ -12,14 +12,14 @@ const UE = require("ue"),
     RegionalTerminalGameplayItem_1 = require("./RegionalTerminalGameplayItem");
 class RegionalTerminalGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.Pe = void 0, this.BXm = void 0, this.vIl = !1, this.OnClickToggleCallBack = void 0, this.IsToggleSelectOnCallBack = void 0, this.Wpu = (e, t) => {
-            "Start" === e && "Start" === t && this.BXm?.PlayGridAnim()
-        }, this.HXm = () => {
+        super(...arguments), this.SPe = void 0, this.Pe = void 0, this.rJm = void 0, this.vIl = !1, this.OnClickToggleCallBack = void 0, this.IsToggleSelectOnCallBack = void 0, this.Wpu = (e, t) => {
+            "Start" === e && "Start" === t && this.rJm?.PlayGridAnim()
+        }, this.uJm = () => {
             var e = new RegionalTerminalGameplayItem_1.RegionalTerminalGameplayItem;
-            return e.OnClickToggleCallBack = this.kqe, e.IsToggleSelectOn = this.QXm, e
+            return e.OnClickToggleCallBack = this.kqe, e.IsToggleSelectOn = this.fJm, e
         }, this.kqe = (e, t) => {
             this.OnClickToggleCallBack?.(e, t, this.Pe.GroupId)
-        }, this.QXm = e => this.IsToggleSelectOnCallBack?.(e) ?? !1
+        }, this.fJm = e => this.IsToggleSelectOnCallBack?.(e) ?? !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,15 +33,15 @@ class RegionalTerminalGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.BXm = new GenericLayout_1.GenericLayout(this.GetGridLayout(4), this.HXm, void 0, !0), this.GetGridLayout(4).GetOwner().OnSequencePlayEvent.Bind(this.Wpu), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(6).SetUIActive(!1)
+        this.rJm = new GenericLayout_1.GenericLayout(this.GetGridLayout(4), this.uJm, void 0, !0), this.GetGridLayout(4).GetOwner().OnSequencePlayEvent.Bind(this.Wpu), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(6).SetUIActive(!1)
     }
     async RefreshAsync(e, t, i) {
         this.Pe = e;
         e = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalGroup(e.GroupId);
-        this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(0)), this.SetTextureShowUntilLoaded(e.IconShadow, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), await this.BXm.RefreshByDataAsync(this.Pe.GameplayDataList.filter(e => e.GetShowState()).sort(ModelManager_1.ModelManager.RegionalTerminalModel.SortGameplayData))
+        this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(0)), this.SetTextureShowUntilLoaded(e.IconShadow, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), await this.rJm.RefreshByDataAsync(this.Pe.GameplayDataList.filter(e => e.GetShowState()).sort(ModelManager_1.ModelManager.RegionalTerminalModel.SortGameplayData))
     }
     RefreshFunctional() {
-        this.BXm.GetLayoutItemList().forEach(e => {
+        this.rJm.GetLayoutItemList().forEach(e => {
             e.RefreshFunctional()
         })
     }
@@ -49,7 +49,7 @@ class RegionalTerminalGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.vIl !== e && (this.vIl = e, this.GetItem(6).SetUIActive(e), e) && this.SPe?.PlayOrReplaySequenceByName("Select")
     }
     GetGameplayItem(e) {
-        return this.BXm.GetLayoutItemByKey(e)
+        return this.rJm.GetLayoutItemByKey(e)
     }
     GetKey(e, t) {
         return e.GroupId

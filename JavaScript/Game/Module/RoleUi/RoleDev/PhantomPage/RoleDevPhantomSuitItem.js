@@ -12,7 +12,7 @@ const UE = require("ue"),
     RoleDevPhantomVisionSuitItem_1 = require("./RoleDevPhantomVisionSuitItem");
 class RoleDevPhantomSuitItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.PMm = void 0, this.Hsd = void 0, this.ko_ = 0, this.AMm = () => new RoleDevPhantomVisionSuitItem_1.RoleDevPhantomVisionSuitItem
+        super(...arguments), this.UMm = void 0, this.Hsd = void 0, this.ko_ = 0, this.xMm = () => new RoleDevPhantomVisionSuitItem_1.RoleDevPhantomVisionSuitItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,7 +26,7 @@ class RoleDevPhantomSuitItem extends GridProxyAbstract_1.GridProxyAbstract {
         await this.$sd()
     }
     async $sd() {
-        this.Hsd = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(0)), this.PMm = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3), this.AMm), await Promise.all([this.Hsd.Init()])
+        this.Hsd = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(0)), this.UMm = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3), this.xMm), await Promise.all([this.Hsd.Init()])
     }
     Refresh(t) {
         this.ko_ = t.RoleId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.SuitName), 0 < t.UseRate ? (this.GetText(2).SetUIActive(!0), this.GetText(2).SetText(t.UseRateText)) : this.GetText(2).SetUIActive(!1), this.Wsd(t), this.Qsd(t)
@@ -43,7 +43,7 @@ class RoleDevPhantomSuitItem extends GridProxyAbstract_1.GridProxyAbstract {
             var o = new RoleDevPhantomDungeonData_1.RoleDevPhantomDungeonData;
             o.InitByDungeon(r), e.push(o)
         }
-        this.PMm?.RefreshByData(e)
+        this.UMm?.RefreshByData(e)
     }
     GetKey(t, e) {
         return t.SuitId

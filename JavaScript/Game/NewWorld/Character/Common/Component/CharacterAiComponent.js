@@ -74,7 +74,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
         this.vFr ? this.vFr.Possess(e.Actor) : ((t = this.AFr(e.ActorTransform)).Possess(e.Actor), this.PFr(t, "CheckAndInitTsAiController"))
     }
     OnInit() {
-        this.Mne = this.Entity.GetComponent(0)?.GetPbDataId() ?? 0, this.Hte = this.Entity.GetComponent(3), this.SFr = this.Entity.GetComponent(79);
+        this.Mne = this.Entity.GetComponent(0)?.GetPbDataId() ?? 0, this.Hte = this.Entity.GetComponent(3), this.SFr = this.Entity.GetComponent(81);
         var t = this.Hte.Actor.GetController();
         return t && (t.SetActorTickEnabled(!1), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("AI", 29, "AIC配置在AI基础表，请清理BP自带的AIC配置信息", ["ConfigId", this.Mne], ["Actor", this.Hte.Actor?.GetName()], ["AIController", t?.GetName()]), !0
     }
@@ -220,7 +220,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
         var r = this.Entity.GetComponent(3);
         if (r.IsAutonomousProxy !== i) {
             let t = i;
-            var s = this.Entity.GetComponent(58);
+            var s = this.Entity.GetComponent(60);
             !s || 2 !== s.CurrentState && 4 !== s.CurrentState || (t = r.IsMoveAutonomousProxy), r.SetAutonomous(i, t), i && this.TsAiController?.获取控制权时(), this.MFr.OnSwitchControl(i, e.W5n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, i), i && this.SFr.OnControl()
         } else this.MFr.SetControllerPlayerId(e.W5n)
     }
@@ -228,7 +228,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
         this.Entity.GetComponent(3).SetAutonomous(t), t && this.TsAiController?.获取控制权时(), this.MFr.OnSwitchControl(t, ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, t)
     }
     static AiHateNotify(t, e) {
-        var i = t.GetComponent(48).MFr.AiHateList;
+        var i = t.GetComponent(50).MFr.AiHateList;
         for (const r of e.ISs) {
             var o = MathUtils_1.MathUtils.LongToNumber(r.F4n),
                 o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
@@ -323,5 +323,5 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
             }
     }
 };
-CharacterAiComponent.NFr = Stats_1.Stat.Create("SetUeController"), CharacterAiComponent.kFr = Stats_1.Stat.Create("StartUeController"), __decorate([CombatMessage_1.CombatNet.Listen("a3n", !0)], CharacterAiComponent, "AiHateNotify", null), CharacterAiComponent = CharacterAiComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(48)], CharacterAiComponent), exports.CharacterAiComponent = CharacterAiComponent;
+CharacterAiComponent.NFr = Stats_1.Stat.Create("SetUeController"), CharacterAiComponent.kFr = Stats_1.Stat.Create("StartUeController"), __decorate([CombatMessage_1.CombatNet.Listen("a3n", !0)], CharacterAiComponent, "AiHateNotify", null), CharacterAiComponent = CharacterAiComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(50)], CharacterAiComponent), exports.CharacterAiComponent = CharacterAiComponent;
 //# sourceMappingURL=CharacterAiComponent.js.map

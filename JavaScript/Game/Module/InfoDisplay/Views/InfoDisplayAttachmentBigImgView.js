@@ -9,7 +9,7 @@ const puerts_1 = require("puerts"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 class InfoDisplayAttachmentBigImgView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.QKf = "Image", this.Jvt = () => {
+        super(...arguments), this.E1g = "Image", this.Jvt = () => {
             this.CloseMe()
         }
     }
@@ -25,7 +25,7 @@ class InfoDisplayAttachmentBigImgView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        switch (this.QKf = ModelManager_1.ModelManager.InfoDisplayModel.GetCurrentShowAttachmentType(), this.GetTexture(0).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetTexture(4).SetUIActive(!1), this.QKf) {
+        switch (this.E1g = ModelManager_1.ModelManager.InfoDisplayModel.GetCurrentShowAttachmentType(), this.GetTexture(0).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetTexture(4).SetUIActive(!1), this.E1g) {
             case "Image":
                 this.GetTexture(0).SetUIActive(!0), this.GetTexture(4).SetUIActive(!0);
                 var e = ModelManager_1.ModelManager.InfoDisplayModel.CurrentCurrentInformationTexture(),

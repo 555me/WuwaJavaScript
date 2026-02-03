@@ -19,7 +19,7 @@ class TsTaskAnimalDropItem extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(e, s) {
         this.InitTsVariables();
         var t = e.AiController;
-        t ? (t = t.CharActorComp.Entity).GetComponent(48) ? (this.TsDoOnce && this.HasDone || (t = t.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.CreatureController.AnimalDropItemRequest(Number(t)), this.HasDone = !0), this.FinishExecute(!0)) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!1))
+        t ? (t = t.CharActorComp.Entity).GetComponent(50) ? (this.TsDoOnce && this.HasDone || (t = t.GetComponent(0).GetCreatureDataId(), ControllerHolder_1.ControllerHolder.CreatureController.AnimalDropItemRequest(Number(t)), this.HasDone = !0), this.FinishExecute(!0)) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!1))
     }
 }
 exports.default = TsTaskAnimalDropItem;

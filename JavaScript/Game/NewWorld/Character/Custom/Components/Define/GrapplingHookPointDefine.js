@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.motorcycleDetectableHookType = exports.multipurposeHookTagMap = exports.normalHookTagMap = exports.hookPointStateToTagMap = exports.updateTargetSkillIds = exports.HOOK_VISION_ID = void 0, exports.HOOK_VISION_ID = 1001, exports.updateTargetSkillIds = new Set([1208713, 100020, 100021, 100022, 200004, 50170004, 501700042, 501700043, 501700044, 501700045, 50170001, 501700011, 50180004, 210130, 100024, 200006, 5021005, 5021008, 5021009, 210032, 210033, 210034, 210041, 800006]), exports.hookPointStateToTagMap = new Map([
+}), exports.motorcycleDetectableHookType = exports.multipurposeHookTagMap = exports.normalHookTagMap = exports.hookPointStateToTagMap = exports.updateTargetSkillIds = exports.HOOK_MAX_SPEED = exports.HOOK_VISION_ID = void 0, exports.HOOK_VISION_ID = 1001, exports.HOOK_MAX_SPEED = 3500, exports.updateTargetSkillIds = new Set([1208713, 100020, 100021, 100022, 200004, 50170004, 501700042, 501700043, 501700044, 501700045, 50170001, 501700011, 50180004, 210130, 100024, 200006, 5021005, 5021008, 5021009, 210032, 210033, 210034, 210041, 800006, 210044]), exports.hookPointStateToTagMap = new Map([
     [0, 1888174838],
     [1, -1156116864],
     [2, -43463105],
@@ -20,7 +20,8 @@ Object.defineProperty(exports, "__esModule", {
     ["PilotThrow", -1740611181],
     ["CableWay", -1769499080],
     ["MotorPullInteract", -833935142],
-    ["SunSpiritLauncher", 419065454]
+    ["SunSpiritLauncher", 419065454],
+    ["SpaceStationEnergyCore", -1587786340]
 ]), exports.multipurposeHookTagMap = new Map([
     ["FixedPointHook", [-833935142, -1716814103]],
     ["CableWay", [-1769499080, -1955755865]],

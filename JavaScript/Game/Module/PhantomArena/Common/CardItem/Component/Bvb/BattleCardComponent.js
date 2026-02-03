@@ -18,7 +18,7 @@ const UE = require("ue"),
     BattleCardSpineItem_1 = require("./BattleCardSpineItem");
 class BattleCardComponent extends CardComponentBase_1.CardComponentBase {
     constructor() {
-        super(...arguments), this.CardClickCallback = void 0, this.aho = void 0, this.Sequence = void 0, this.Data = void 0, this.LoopEffectItem = void 0, this.EffectItem = void 0, this.SpineItem = void 0, this.NormalEvolveItem = void 0, this.GoldEvolveItem = void 0, this.Ui1 = t => {
+        super(...arguments), this.CardClickCallback = void 0, this.aho = void 0, this.Sequence = void 0, this.RootUiSequencePlayer = void 0, this.Data = void 0, this.LoopEffectItem = void 0, this.EffectItem = void 0, this.SpineItem = void 0, this.NormalEvolveItem = void 0, this.GoldEvolveItem = void 0, this.Ui1 = t => {
             this.CardClickCallback(t)
         }
     }

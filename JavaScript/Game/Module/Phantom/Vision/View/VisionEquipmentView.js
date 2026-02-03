@@ -40,12 +40,13 @@ const UE = require("ue"),
     VisionEquipmentDropDownItem_1 = require("./VisionEquipmentDropDownItem"),
     VisionEquipmentDropDownTitleItem_1 = require("./VisionEquipmentDropDownTitleItem"),
     VisionEquipmentRecommendItem_1 = require("./VisionEquipmentRecommendItem"),
+    VisionIntensifyView_1 = require("./VisionIntensifyView"),
     VisionMediumItemGrid_1 = require("./VisionMediumItemGrid"),
     ANIMATIONTIME = 300,
     INVALIDINDEX = 999;
 class VisionEquipmentView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Z6i = 10, this.T9i = void 0, this.L9i = TickSystem_1.TickSystem.InvalidId, this.D9i = TickSystem_1.TickSystem.InvalidId, this.R9i = TickSystem_1.TickSystem.InvalidId, this.U9i = TickSystem_1.TickSystem.InvalidId, this.dFe = 0, this.A9i = 0, this.P9i = 0, this.Uqe = 0, this.x9i = new Array, this.lqe = void 0, this.LoopScrollView = void 0, this.w9i = new Array, this.B9i = void 0, this.b9i = 0, this.q9i = void 0, this.G9i = void 0, this.N9i = 0, this.vpt = void 0, this.Mpt = void 0, this.O9i = void 0, this.k9i = INVALIDINDEX, this.rut = 0, this.F9i = 0, this.V9i = !1, this.H9i = !1, this.j9i = 0, this.W9i = 0, this.K9i = TickSystem_1.TickSystem.InvalidId, this.Q9i = void 0, this.VisionEquipmentDragItem = void 0, this.X9i = new Array, this.$9i = void 0, this.xut = 0, this.Y9i = 0, this.J9i = 0, this.z9i = 0, this.Z9i = 0, this.e7i = void 0, this.O5t = 0, this.t7i = new Array, this.h8e = void 0, this.i7i = new Array, this.Ife = !1, this.H8i = !1, this.o7i = !1, this.r7i = 0, this.n7i = !0, this.s7i = !1, this.Gsa = 0, this.Ko_ = void 0, this.cGd = 0, this.JTt = i => {
+        super(...arguments), this.Z6i = 10, this.T9i = void 0, this.L9i = TickSystem_1.TickSystem.InvalidId, this.D9i = TickSystem_1.TickSystem.InvalidId, this.R9i = TickSystem_1.TickSystem.InvalidId, this.U9i = TickSystem_1.TickSystem.InvalidId, this.dFe = 0, this.A9i = 0, this.P9i = 0, this.Uqe = 0, this.x9i = new Array, this.lqe = void 0, this.LoopScrollView = void 0, this.w9i = new Array, this.B9i = void 0, this.b9i = 0, this.q9i = void 0, this.G9i = void 0, this.N9i = 0, this.vpt = void 0, this.Mpt = void 0, this.O9i = void 0, this.k9i = INVALIDINDEX, this.rut = 0, this.F9i = 0, this.V9i = !1, this.H9i = !1, this.j9i = 0, this.W9i = 0, this.K9i = TickSystem_1.TickSystem.InvalidId, this.Q9i = void 0, this.VisionEquipmentDragItem = void 0, this.X9i = new Array, this.$9i = void 0, this.xut = 0, this.Y9i = 0, this.J9i = 0, this.z9i = 0, this.Z9i = 0, this.e7i = void 0, this.O5t = 0, this.t7i = new Array, this.h8e = void 0, this.i7i = new Array, this._Zf = new Map, this.Ife = !1, this.H8i = !1, this.o7i = !1, this.r7i = 0, this.n7i = !0, this.s7i = !1, this.Gsa = 0, this.Ko_ = void 0, this.cGd = 0, this.JTt = i => {
             "ContrastSwitch" === i && this.GetItem(11).SetUIActive(this.o7i)
         }, this.Vcm = () => {
             this.Z9i = 0, this.vpt?.TryClearData(), this.h8e.GetSelectedIndex() !== this.Z9i && this.h8e.SetSelectedIndex(this.Z9i)
@@ -68,7 +69,10 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
         }, this.h7i = i => {
             ModelManager_1.ModelManager.PhantomBattleModel.SaveIfSimpleState(1, !i)
         }, this.Cpt = () => {
-            UiManager_1.UiManager.OpenView("VisionSkinView", this.B9i?.GetUniqueId())
+            var i = {
+                UniqueId: this.B9i?.GetUniqueId()
+            };
+            UiManager_1.UiManager.OpenView("VisionSkinView", i)
         }, this.l7i = i => {
             "VisionEquipmentView" === i.ToHandleData.ViewName && this.IsShowOrShowing && !this.n7i && (this.n7i = !0, this._7i(this.B9i?.GetUniqueId() ?? 0))
         }, this.zqn = i => {
@@ -79,7 +83,8 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
                 ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomPutOnRequest(this.B9i.GetUniqueId(), i.GetRoleId(), this.b9i)
             })
         }, this.m7i = () => {
-            UiManager_1.UiManager.OpenView("VisionIntensifyView", this.B9i.GetUniqueId())
+            var i = new VisionIntensifyView_1.VisionIntensifyViewPassData;
+            i.UniqueId = this.B9i.GetUniqueId(), i.RoleId = this.dFe, UiManager_1.UiManager.OpenView("VisionIntensifyView", i)
         }, this.Osa = () => {
             this.Gsa = this.N9i, this.CHi(), CalabashController_1.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
         }, this.Hl_ = () => {
@@ -287,12 +292,13 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
     }
     aHi() {
         const h = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.dFe);
-        ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray().forEach(i => {
-            this.i7i.push(i.Id)
+        var i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray();
+        this._Zf.clear(), i.forEach(i => {
+            this.i7i.push(i.Id), this._Zf.set(i.Id, i.SortId)
         }), this.i7i.sort((t, s) => {
             var i = h.find(i => i.GetRecommendFetterGroupId() === t),
                 e = h.find(i => i.GetRecommendFetterGroupId() === s);
-            return i && !e ? -1 : !i && e ? 1 : i && e ? (i = i.GetUsage(), e.GetUsage() - i) : t - s
+            return i && !e ? -1 : !i && e ? 1 : i && e ? (i = i.GetUsage(), e.GetUsage() - i) : this._Zf.get(s) - this._Zf.get(t)
         }), this.i7i.unshift(0), this.h8e.SetOnSelectCall(this.C8e), this.h8e.SetShowType(0), this.h8e.InitScroll(this.i7i, this.g8e, this.Z9i)
     }
     sHi() {

@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WorldModel = exports.WorldEnvironmentInfo = exports.MOBILE_CSM_DISTANCE_OUTCAVE = exports.MOBILE_CSM_DISTANCE_INCAVE = void 0;
 const cpp_1 = require("cpp"),
-    UE = require("ue"),
     Time_1 = require("../../../Core/Common/Time"),
     Queue_1 = require("../../../Core/Container/Queue"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
@@ -37,8 +36,8 @@ class WorldEnvironmentInfo {
     }
     RequestUpdateVoxelEnv() {
         var e;
-        this.UTl === this.ServerCaveMode || Time_1.Time.Now - this.pk < VOXEL_ENV_REQUEST_INTERVAL || ((e = Protocol_1.Aki.Protocol.Rp_.create()).DTl = this.UTl, Net_1.Net.Call(15862, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25288) : this.ServerCaveMode = e.DTl)
+        this.UTl === this.ServerCaveMode || Time_1.Time.Now - this.pk < VOXEL_ENV_REQUEST_INTERVAL || ((e = Protocol_1.Aki.Protocol.Rp_.create()).DTl = this.UTl, Net_1.Net.Call(29226, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24952) : this.ServerCaveMode = e.DTl)
         }), this.pk = Time_1.Time.Now)
     }
     IsEqual(e) {
@@ -69,7 +68,7 @@ class WorldEnvironmentInfo {
     ResetInfo() {
         this.E9 = DEFAULT_ENVIRONMENTTYPE, cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(1);
         var e, t, r = GlobalData_1.GlobalData.World;
-        r?.IsValid() && (UE.KuroRenderingRuntimeBPPluginBPLibrary.WpCancelAdjustLoadRange(r), e = FNameUtil_1.FNameUtil.GetDynamicFName("DataLayerRuntime_EncloseSpace"), t = FNameUtil_1.FNameUtil.GetDynamicFName("DataLayerRuntime_EncloseSpaceSub"), UE.KuroRenderingRuntimeBPPluginBPLibrary.WpBeginLeaveCaveOrRoom(r, e, t))
+        r?.IsValid() && (e = FNameUtil_1.FNameUtil.GetDynamicFName("DataLayerRuntime_EncloseSpace"), t = FNameUtil_1.FNameUtil.GetDynamicFName("DataLayerRuntime_EncloseSpaceSub"), ControllerHolder_1.ControllerHolder.WorldController.ChangeCaveOrRoomDatalayer(r, e, t, !1))
     }
 }
 exports.WorldEnvironmentInfo = WorldEnvironmentInfo;

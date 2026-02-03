@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../Manager/ConfigManager");
 class PhantomArenaFieldData {
     constructor() {
-        this.CardData = void 0, this.Z$m = 0
+        this.CardData = void 0, this.QQm = 0
     }
     get CardConfigId() {
         return this.CardData?.ConfigId ?? 0
@@ -187,13 +187,13 @@ class PhantomArenaFieldData {
         return 0 < this.CurrentCd
     }
     get SealRemainRound() {
-        return this.Z$m
+        return this.QQm
     }
     get IsInSeal() {
-        return 0 < this.Z$m
+        return 0 < this.QQm
     }
     SetSealRemainRound(e) {
-        void 0 !== this.CardData && (this.Z$m = e)
+        void 0 !== this.CardData && (this.QQm = e)
     }
     SetCardData(e) {
         this.CardData = e

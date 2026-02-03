@@ -20,6 +20,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
+    ActivityGamePlayPlotView_1 = require("../../ActivityGamePlay/ActivityGamePlayPlotView"),
     InputMultiKeyItem_1 = require("../../Common/InputKey/InputMultiKeyItem"),
     ToggleActionItem_1 = require("../../Common/Toggle/ToggleActionItem"),
     InteractionModel_1 = require("../../Interaction/InteractionModel"),
@@ -49,7 +50,7 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
                         this.vzi ? (PlotController_1.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(this.Mzi, this.vzi, this.Eom)) : PlotController_1.PlotController.EndInteraction();
                         break;
                     case 1:
-                        ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.Ezi, this.OptionIndex), this.yzi instanceof PlotView_1.PlotView || this.yzi instanceof PlotViewHud_1.PlotViewHud ? ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.OptionIndex, this.Option.Config.Actions) : SequenceController_1.SequenceController.SelectOption(this.OptionIndex, this.Ezi)
+                        ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.Ezi, this.OptionIndex), this.yzi instanceof PlotView_1.PlotView || this.yzi instanceof PlotViewHud_1.PlotViewHud || this.yzi instanceof ActivityGamePlayPlotView_1.ActivityGamePlayPlotView ? ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.OptionIndex, this.Option.Config.Actions) : SequenceController_1.SequenceController.SelectOption(this.OptionIndex, this.Ezi)
                 }
             }, () => {})) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情选项点击失效", ["index", this.OptionIndex], ["id", this.Ezi])
         }, this.Eom = (t, i, e) => {
@@ -153,9 +154,19 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
                 break
             }
             case 1:
-                this.Option && (e = this.Option.Config.Icon || 1, e = TalkOptionIconById_1.configTalkOptionIconById.GetConfig(e)) && (i = e.Icon)
+                e = this.Llg();
+                e && (i = e)
         }
         return i ?? ""
+    }
+    Llg() {
+        if (this.Option) {
+            let t = !1;
+            let i = 1;
+            (t = this.Option.Config.ChangeIcon && ((e = this.Option.Config.ChangeIcon.ChangeWhenMatchConditions) && (t = t || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e, void 0)), this.Option.Config.ChangeIcon.ChangeWhenSelectedInCurrentTalk) ? t || ModelManager_1.ModelManager.PlotModel.IsOptionGray(this.Ezi, this.OptionIndex) : t) ? i = this.Option.Config.ChangeIcon.Icon: this.Option.Config.Icon && (i = this.Option.Config.Icon);
+            var e = TalkOptionIconById_1.configTalkOptionIconById.GetConfig(i);
+            if (e) return e.Icon
+        }
     }
     Lzi(t, i) {
         let e = i;
@@ -179,7 +190,7 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
         return this.Szi
     }
     CheckToggleGray() {
-        return !this.Szi && (this.Mzi ? !this.Mzi.ConditionCheck : !this.Option?.ConditionCheck || !!this.Option?.Config.ReadMarkEnabled && ModelManager_1.ModelManager.PlotModel.IsOptionGray(this.Ezi, this.OptionIndex))
+        return !this.Szi && (this.Mzi ? !this.Mzi.ConditionCheck : !this.Option?.ConditionCheck || !!this.Option?.Config.ReadMarkEnabled && !this.Option.Config.ChangeIcon && ModelManager_1.ModelManager.PlotModel.IsOptionGray(this.Ezi, this.OptionIndex))
     }
     Refresh(t, i, e) {
         this.Mzi = void 0, this.Option = void 0, t ? t instanceof LevelGameplayActionsDefine_1.CommonInteractOption ? this.Rzi(t) : this.Uzi(t) : this.Azi(), this.aui = !1, this.SetSelectedDisplay(!1), this.$_i.SetRaycastTarget(!0)

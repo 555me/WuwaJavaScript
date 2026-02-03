@@ -51,12 +51,12 @@ class LockCursorUnit extends HudUnitBase_1.HudUnitBase {
     }
     Refresh(t, e, i) {
         var s = t?.Entity?.Id ?? 0,
-            s = (this.e6a = s, t?.Entity?.GetComponent(215)),
+            s = (this.e6a = s, t?.Entity?.GetComponent(217)),
             t = (this.Vti = s?.HasTag(-625862347) ?? !1, this.SetVisible(!this.Vti, 2), this.wke(e, i));
         this.i6a(t), this.Euo(t)
     }
     wke(t, e) {
-        return this.Vti ? 0 : e ? t?.Valid ? (e = t.Entity.GetComponent(215)).HasTag(-1150819426) ? 1 : e.HasTag(1260125908) ? 2 : 3 : 0 : 3
+        return this.Vti ? 0 : e ? t?.Valid ? (e = t.Entity.GetComponent(217)).HasTag(-1150819426) ? 1 : e.HasTag(1260125908) ? 2 : 3 : 0 : 3
     }
     i6a(t) {
         1 === t && (t !== this.Dxt ? (this.r6a(), this.t6a = this.e6a) : this.t6a !== this.e6a && (this.t6a = this.e6a, this.o6a()))

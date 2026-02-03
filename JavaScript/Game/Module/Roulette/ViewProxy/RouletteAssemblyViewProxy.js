@@ -8,7 +8,7 @@ const Info_1 = require("../../../../Core/Common/Info"),
     RouletteComponentAssembly_1 = require("../RouletteComponent/RouletteComponentAssembly");
 class RouletteAssemblyViewProxy {
     constructor() {
-        this.WOm = new Map, this.View = void 0, this.OpenParam = void 0, this.TypeList = [], this.RouletteListDataMap = new Map, this.CurrentRouletteType = 0, this.AssemblyGridDataMap = new Map, this.CurrentRouletteListSaveData = void 0
+        this.sFm = new Map, this.View = void 0, this.OpenParam = void 0, this.TypeList = [], this.RouletteListDataMap = new Map, this.CurrentRouletteType = 0, this.AssemblyGridDataMap = new Map, this.CurrentRouletteListSaveData = void 0
     }
     get CurrentRouletteDataList() {
         return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(this.CurrentRouletteType)
@@ -17,21 +17,21 @@ class RouletteAssemblyViewProxy {
         this.View = t
     }
     async OnBeforeStartAsync() {
-        this.TypeList = this.QOm(), this.CurrentRouletteType = this.OpenParam.RouletteType ?? this.TypeList[0], this.TypeList.includes(this.CurrentRouletteType) || (this.CurrentRouletteType = this.TypeList[0]);
+        this.TypeList = this.aFm(), this.CurrentRouletteType = this.OpenParam.RouletteType ?? this.TypeList[0], this.TypeList.includes(this.CurrentRouletteType) || (this.CurrentRouletteType = this.TypeList[0]);
         for (const e of this.TypeList) {
             var t = new RouletteComponentAssembly_1.RouletteComponentAssembly;
-            t.RegisterViewProxy(this), t.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0), this.WOm.set(e, t)
+            t.RegisterViewProxy(this), t.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0), this.sFm.set(e, t)
         }
     }
     Start() {}
     BeforeShow() {}
     OnRouletteTypeSwitch(t) {
         this.CurrentRouletteType = t, this.AssemblyGridDataMap = this.CurrentRouletteDataList.CreateAssemblyGridData();
-        for (var [e, s] of this.WOm.entries()) e !== this.CurrentRouletteType && s.DeactivateGridToggleChangeEvent();
+        for (var [e, s] of this.sFm.entries()) e !== this.CurrentRouletteType && s.DeactivateGridToggleChangeEvent();
         this.CurrentRouletteListSaveData = this.CurrentRouletteDataList.GetRouletteListSaveData()
     }
     GetRouletteComponent() {
-        return this.WOm.get(this.CurrentRouletteType)
+        return this.sFm.get(this.CurrentRouletteType)
     }
     GetRouletteDataMap() {
         return this.CurrentRouletteDataList.GetRouletteDataMap()
@@ -40,13 +40,13 @@ class RouletteAssemblyViewProxy {
         return this.CurrentRouletteDataList.GetRouletteGridId(t, e, !1)
     }
     Destroy() {
-        for (const t of this.WOm.values()) t.Destroy();
-        this.WOm.clear()
+        for (const t of this.sFm.values()) t.Destroy();
+        this.sFm.clear()
     }
     CanOpenView() {
-        return 0 < this.QOm().length
+        return 0 < this.aFm().length
     }
-    QOm() {
+    aFm() {
         var t, e, s, o = [];
         for ([t, e] of ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.entries()) e.IsRouletteOpen() && (!(s = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreRouletteTypeById(t)).ShowInPad && 1 === Info_1.Info.OperationType || o.push({
             Type: t,

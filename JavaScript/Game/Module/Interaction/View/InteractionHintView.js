@@ -138,7 +138,7 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
         if (this.YJs) return !1;
         var e = this.Pui[t];
         if (!e?.Valid) return !1;
-        e = e.GetComponent(127);
+        e = e.GetComponent(129);
         if (!e?.IsPawnInteractive()) return !1;
         if (this.Hui)
             if (i) {

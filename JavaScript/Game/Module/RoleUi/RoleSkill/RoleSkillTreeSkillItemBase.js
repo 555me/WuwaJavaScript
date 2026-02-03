@@ -12,7 +12,7 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RoleSkillIconItem_1 = require("./RoleSkillIconItem");
 class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.pdo = void 0, this.ac = void 0, this.cXf = void 0, this.dXf = void 0, this.T4f = !1, this.N8e = () => {
+        super(...arguments), this.pdo = void 0, this.ac = void 0, this.v_g = void 0, this.y_g = void 0, this.q$f = !1, this.N8e = () => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this)
         }
     }
@@ -21,8 +21,8 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
     }
     InitBranchSequencePlayer() {
         var e = this.GetLeftBranchItem(),
-            e = (e && (this.cXf = new LevelSequencePlayer_1.LevelSequencePlayer(e)), this.GetRightBranchItem());
-        e && (this.dXf = new LevelSequencePlayer_1.LevelSequencePlayer(e))
+            e = (e && (this.v_g = new LevelSequencePlayer_1.LevelSequencePlayer(e)), this.GetRightBranchItem());
+        e && (this.y_g = new LevelSequencePlayer_1.LevelSequencePlayer(e))
     }
     Update(e, t) {
         this.pdo.SetId(e, t), this.Refresh()
@@ -110,18 +110,21 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
     RefreshSkillBranch(e = !1) {
         var t, i, s, h = this.GetLeftBranchItem(),
             r = this.GetRightBranchItem();
-        this.GXf() ? (s = this.GetRoleId(), t = this.GetSkillNodeId(), i = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(s), e && this.cXf && this.dXf ? (h?.SetUIActive(!0), r?.SetUIActive(!0), this.cXf.StopCurrentSequence(!1, !0), this.dXf.StopCurrentSequence(!1, !0), this.cXf.PlayLevelSequenceByName(0 === i ? "Start" : "Close", !0), this.dXf.PlayLevelSequenceByName(0 !== i ? "Start" : "Close", !0)) : (h?.SetUIActive(0 === i), r?.SetUIActive(0 !== i)), (e = 0 === i ? this.GetLeftBranchIcon() : this.GetRightBranchIcon()) && (i = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(s, t), s = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i), this.SetSpriteByPath(s.Icon, e, !1))) : (h?.SetUIActive(!1), r?.SetUIActive(!1))
+        this.Sug() ? (s = this.GetRoleId(), t = this.GetSkillNodeId(), i = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(s), e && this.v_g && this.y_g ? (h?.SetUIActive(!0), r?.SetUIActive(!0), this.v_g.StopCurrentSequence(!1, !0), this.y_g.StopCurrentSequence(!1, !0), this.v_g.PlayLevelSequenceByName(0 === i ? "Start" : "Close", !0), this.y_g.PlayLevelSequenceByName(0 !== i ? "Start" : "Close", !0)) : (this.B7g(), h?.SetUIActive(0 === i), r?.SetUIActive(0 !== i)), (e = 0 === i ? this.GetLeftBranchIcon() : this.GetRightBranchIcon()) && (i = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(s, t), s = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i), this.SetSpriteByPath(s.Icon, e, !1))) : (h?.SetUIActive(!1), r?.SetUIActive(!1))
     }
-    GXf() {
+    B7g() {
+        this.v_g?.PlayLevelSequenceByName("Start"), this.v_g?.EndSequenceLastFrame("Start"), this.y_g?.PlayLevelSequenceByName("Start"), this.y_g?.EndSequenceLastFrame("Start")
+    }
+    Sug() {
         var e = this.GetRoleId(),
             t = this.GetSkillNodeId();
-        return 0 !== e && 0 !== t && this.T4f && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e) && ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(t)
+        return 0 !== e && 0 !== t && this.q$f && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e) && ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(t)
     }
     OnSkillBranchChanged() {
-        this.GXf() && this.RefreshSkillBranch(!0)
+        this.Sug() && this.RefreshSkillBranch(!0)
     }
     SetSkillBranchEnable(e) {
-        this.T4f = e
+        this.q$f = e
     }
 }
 exports.RoleSkillTreeSkillItemBase = RoleSkillTreeSkillItemBase;

@@ -147,6 +147,9 @@ class Damage {
     weaknessratioValue(t) {
         return this.weaknessratio(t)?.value()
     }
+    get SpecialWeaknessDamageRatio() {
+        return this.specialweaknessdamageratio()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -632,6 +635,10 @@ class Damage {
     weaknessratioLength() {
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    specialweaknessdamageratio() {
+        var t = this.J7.__offset(this.z7, 88);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.Damage = Damage;

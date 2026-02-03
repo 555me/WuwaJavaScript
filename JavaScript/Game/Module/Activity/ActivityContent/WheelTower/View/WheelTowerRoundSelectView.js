@@ -26,33 +26,33 @@ const UE = require("ue"),
     WheelTowerScoreItem_1 = require("../Component/WheelTowerScoreItem");
 class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Txf = void 0, this.Qyi = void 0, this.Ytf = void 0, this.fDo = void 0, this.d8t = void 0, this.Plf = void 0, this.Alf = void 0, this.Hea = void 0, this.$Ge = e => {
-            "WheelTowerTeamSelectView" === e && this.iif()
-        }, this.ztf = () => {
+        super(...arguments), this.dFf = void 0, this.Qyi = void 0, this.rof = void 0, this.fDo = void 0, this.d8t = void 0, this.K_f = void 0, this.X_f = void 0, this.Hea = void 0, this.$Ge = e => {
+            "WheelTowerTeamSelectView" === e && this.lof()
+        }, this.oof = () => {
             var e = new WheelTowerBossItem_1.WheelTowerBossItem;
-            return e.SetClickCallback(this.Jmf), e
-        }, this.Jmf = (e, t) => {
-            this.Ytf?.SelectGridProxy(e);
+            return e.SetClickCallback(this.C0f), e
+        }, this.C0f = (e, t) => {
+            this.rof?.SelectGridProxy(e);
             e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(t);
             this.GetText(9)?.ShowTextNew(e.Desc)
-        }, this.Ztf = () => {
-            if (!this.Txf?.MovingState()) {
+        }, this.sof = () => {
+            if (!this.dFf?.MovingState()) {
                 var t = ModelManager_1.ModelManager.WheelTowerModel.GetMaxChallengeRound(),
                     i = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound;
-                if (0 === t) this.bxf(0);
+                if (0 === t) this.mFf(0);
                 else {
                     let e = i - 1;
-                    e < 0 && (e += t + 1), this.bxf(e)
+                    e < 0 && (e += t + 1), this.mFf(e)
                 }
             }
-        }, this.eif = () => {
+        }, this.aof = () => {
             var e, t;
-            this.Txf?.MovingState() || (e = ModelManager_1.ModelManager.WheelTowerModel.GetMaxChallengeRound(), t = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound, 0 === e ? this.bxf(0) : this.bxf((t + 1) % (e + 1)))
-        }, this.tif = () => {
+            this.dFf?.MovingState() || (e = ModelManager_1.ModelManager.WheelTowerModel.GetMaxChallengeRound(), t = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound, 0 === e ? this.mFf(0) : this.mFf((t + 1) % (e + 1)))
+        }, this.hof = () => {
             var e = ModelManager_1.ModelManager.WheelTowerModel;
             e.CheckSelectedRoleEnergyEnough() ? e.CheckBuffIsSelected() ? e.CheckSelectedIsConflict() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(420)).FunctionMap.set(2, () => {
-                this.Zmf()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.Zmf() : ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(new ConfirmBoxDefine_1.ConfirmBoxDataNew(408)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelBattleTips_NoFatiguevalue")
+                this.p0f()
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.p0f() : ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(new ConfirmBoxDefine_1.ConfirmBoxDataNew(408)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelBattleTips_NoFatiguevalue")
         }, this.Fc_ = () => {
             var e;
             ModelManager_1.ModelManager.WheelTowerModel.HasChallengeAnyRound() && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(409)).FunctionMap.set(2, () => {
@@ -63,7 +63,7 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }, this.I5t = () => {
             ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? UiManager_1.UiManager.OpenView("WheelTowerModeSelectView") : this.CloseMe()
-        }, this._Uf = () => {
+        }, this.VOf = () => {
             UiManager_1.UiManager.OpenView("WheelTowerTeamSelectView", void 0, (e, t) => {
                 e && this.AddChildViewById(t)
             })
@@ -71,7 +71,7 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
             var r = new RoundTab;
             return r.OnClickCallback = this.N8e, r.CreateThenShowByActor(e), r
         }, this.N8e = e => {
-            this.bxf(e)
+            this.mFf(e)
         }
     }
     OnRegisterComponent() {
@@ -97,26 +97,26 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
             [18, UE.UIItem],
             [19, UE.UIText]
         ], this.BtnBindInfo = [
-            [4, this.Ztf],
-            [5, this.eif],
-            [15, this.tif],
+            [4, this.sof],
+            [5, this.aof],
+            [15, this.hof],
             [16, this.Fc_]
         ]
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.fDo = new WheelTowerBuffItem_1.WheelTowerBuffItem, e.push(this.fDo.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.d8t = new WheelTowerTeamItem_1.WheelTowerTeamItem, e.push(this.d8t.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.Ytf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.ztf), this.Plf = new RecordItem, this.Alf = new RecordItem, e.push(this.Plf.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), e.push(this.Alf.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())), this.Txf = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(6).GetOwner()), await Promise.all(e)
+        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.fDo = new WheelTowerBuffItem_1.WheelTowerBuffItem, e.push(this.fDo.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.d8t = new WheelTowerTeamItem_1.WheelTowerTeamItem, e.push(this.d8t.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.rof = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.oof), this.K_f = new RecordItem, this.X_f = new RecordItem, e.push(this.K_f.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), e.push(this.X_f.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())), this.dFf = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(6).GetOwner()), await Promise.all(e)
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode,
             t = (this.GetItem(0)?.SetUIActive(e), this.GetItem(1)?.SetUIActive(!e), this.Qyi?.SetCloseCallBack(this.I5t), e ? "WheelBattleMode_Endless" : "WheelBattleMode_Normal"),
-            t = (this.Qyi?.SetTitleLocalText(t), this.d8t.ClickCallback = this._Uf, ModelManager_1.ModelManager.WheelTowerModel.GetTowerConfig().DefaultCostEnergy);
+            t = (this.Qyi?.SetTitleLocalText(t), this.d8t.ClickCallback = this.VOf, ModelManager_1.ModelManager.WheelTowerModel.GetTowerConfig().DefaultCostEnergy);
         this.GetText(14)?.SetText(t.toString()), this.pO(), ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.TryOpenOverridePopupView(() => {
             this.pO()
-        }), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this._rm(), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterWheelTowerEndlessMode)
+        }), ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.RecordEnterLevel(e), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this._rm(), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterWheelTowerEndlessMode)
     }
     pO() {
-        this.Rxf(), this.Oqf(), this.Gqf(), this.oif()
+        this.fFf(), this.$Vf(), this.WVf(), this.uof()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge)
@@ -125,7 +125,7 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge)
     }
     OnBeforeShow() {
-        this.iif()
+        this.lof()
     }
     OnBeforeDestroy() {
         this.Hea?.Clear()
@@ -135,24 +135,24 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
             ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         })
     }
-    oif() {
+    uof() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.GetMaxChallengeRound(),
             t = this.OpenParam;
         let i = e;
-        void 0 !== t && (i = MathUtils_1.MathUtils.Clamp(t, 0, e)), this.Txf?.AttachToIndex(i, !0), this.rLn(i)
+        void 0 !== t && (i = MathUtils_1.MathUtils.Clamp(t, 0, e)), this.dFf?.AttachToIndex(i, !0), this.rLn(i)
     }
     rLn(e, t = !0) {
-        !t && e === ModelManager_1.ModelManager.WheelTowerModel.SelectedRound || (this.Hea?.PlayOrReplaySequenceByName("Switch"), ModelManager_1.ModelManager.WheelTowerModel.UpdateSelectRound(e, t), this.iif(), this.nif(e), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode ? (t = ModelManager_1.ModelManager.WheelTowerModel.GetRoundBossRound(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "PrefabTextItem_414249711_Text", t)) : this.GetText(17)?.ShowTextNew("WheelTower_RoundSelect_NormalTips"), this.Plf?.Refresh(!0), this.Alf?.Refresh(!1), t = ModelManager_1.ModelManager.WheelTowerModel.IsRoundChallenged(e), this.GetText(19)?.ShowTextNew(t ? "WheelTower_RoundSelect_Retry" : "WheelTower_RoundSelect_Start"))
+        !t && e === ModelManager_1.ModelManager.WheelTowerModel.SelectedRound || (this.Hea?.PlayOrReplaySequenceByName("Switch"), ModelManager_1.ModelManager.WheelTowerModel.UpdateSelectRound(e, t), this.lof(), this.cof(e), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode ? (t = ModelManager_1.ModelManager.WheelTowerModel.GetRoundBossRound(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "PrefabTextItem_414249711_Text", t)) : this.GetText(17)?.ShowTextNew("WheelTower_RoundSelect_NormalTips"), this.K_f?.Refresh(!0), this.X_f?.Refresh(!1), t = ModelManager_1.ModelManager.WheelTowerModel.IsRoundChallenged(e), this.GetText(19)?.ShowTextNew(t ? "WheelTower_RoundSelect_Retry" : "WheelTower_RoundSelect_Start"))
     }
-    Gqf() {
+    WVf() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.HasChallengeAnyRound();
         this.GetButton(16)?.RootUIComp.SetUIActive(e)
     }
-    Oqf() {
+    $Vf() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.GetMaxChallengeRound();
         this.GetButton(4)?.SetSelfInteractive(0 < e), this.GetButton(5)?.SetSelfInteractive(0 < e)
     }
-    iif() {
+    lof() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList;
         const i = [];
         for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) i.push(0);
@@ -163,7 +163,7 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
             t = ModelManager_1.ModelManager.WheelTowerModel.CheckSelectedIsConflict();
         this.GetButton(15)?.SetSelfInteractive(e && !t)
     }
-    nif(e) {
+    cof(e) {
         const t = ModelManager_1.ModelManager.WheelTowerModel.GetRoundBossInfo(e);
         let i = t.findIndex(e => 0 < e.HpPercentage);
         i < 0 && (i = t.length - 1);
@@ -175,25 +175,25 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
                 BossInfo: e,
                 StartPercent: t.HpPercentage
             })
-        }), this.Ytf?.RefreshByData(s, () => {
-            this.Ytf?.GetScrollItemByIndex(i)?.SetCurrentChallenge(!0), this.Ytf?.ScrollToItemByKey(i), this.Jmf(i, t[i].WaveConfigId)
+        }), this.rof?.RefreshByData(s, () => {
+            this.rof?.GetScrollItemByIndex(i)?.SetCurrentChallenge(!0), this.rof?.ScrollToItemByKey(i), this.C0f(i, t[i].WaveConfigId)
         })
     }
-    Zmf() {
+    p0f() {
         ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestSelectedRoundChallenge(), this.CloseMe()
     }
-    Rxf() {
-        this.Txf?.SetControllerItem(this.GetItem(6)), this.Txf?.CreateItems(this.GetItem(18).GetOwner(), 0, this.Hwn), this.Txf?.SetIfNeedFakeItem(!0), this.GetItem(18)?.SetUIActive(!1);
+    fFf() {
+        this.dFf?.SetControllerItem(this.GetItem(6)), this.dFf?.CreateItems(this.GetItem(18).GetOwner(), 0, this.Hwn), this.dFf?.SetIfNeedFakeItem(!0), this.GetItem(18)?.SetUIActive(!1);
         var t = ModelManager_1.ModelManager.WheelTowerModel.GetMaxChallengeRound(),
             i = [];
         for (let e = 0; e <= t; e++) i.push({
             Round: e,
             IsLock: !1
         });
-        this.Txf.ReloadView(i.length, i, t)
+        this.dFf.ReloadView(i.length, i, t)
     }
-    bxf(e) {
-        this.Txf?.GetCurrentSelectIndex() !== e && this.Txf?.AttachToIndex(e), this.rLn(e, !1)
+    mFf(e) {
+        this.dFf?.GetCurrentSelectIndex() !== e && this.dFf?.AttachToIndex(e), this.rLn(e, !1)
     }
 }
 exports.WheelTowerRoundSelectView = WheelTowerRoundSelectView;

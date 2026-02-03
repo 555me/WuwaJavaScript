@@ -29,27 +29,27 @@ class CardSkillComponent extends CardComponentBase_1.CardComponentBase {
     OnBeforeDestroy() {
         this.Sequence.Clear()
     }
-    wjm() {
+    b$m() {
         this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence("UseToNor"), this.GetItem(0).SetUIActive(!0)
     }
-    Ljm() {
+    R$m() {
         this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence("NorToUse"), this.GetItem(0).SetUIActive(!0), this.GetButton(3).RootUIComp.SetUIActive(!0)
     }
-    Pjm() {
+    w$m() {
         this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence("CdToNor"), this.GetSprite(1).SetUIActive(!0)
     }
-    Ajm() {
+    L$m() {
         this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence("UseToCd"), this.GetItem(0).SetUIActive(!0), this.GetButton(3).RootUIComp.SetUIActive(!1), this.GetSprite(2).SetUIActive(!0)
     }
     Refresh(t) {
         t.InFight ? (this.SetActive(!0), t.InSelect && t.SkillCd <= 0 ? this.TriggerCanUseState() : this.TriggerNormalState(t)) : this.SetActive(!1), this.Data = t
     }
     TriggerCanUseState() {
-        this.Ljm()
+        this.R$m()
     }
     TriggerNormalState(t) {
         var s = !!this.Data?.SkillCd && 0 < this.Data.SkillCd;
-        0 < t.SkillCd ? s || this.Ajm() : s ? this.Pjm() : !t.InSelect && this.Data?.InSelect && this.wjm()
+        0 < t.SkillCd ? s || this.L$m() : s ? this.w$m() : !t.InSelect && this.Data?.InSelect && this.b$m()
     }
 }
 exports.CardSkillComponent = CardSkillComponent;

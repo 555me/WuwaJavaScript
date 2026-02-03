@@ -16,7 +16,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     UiManager_1 = require("../../../Ui/UiManager"),
     LoadingDefine_1 = require("../../Loading/LoadingDefine"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
-    guideConflictView = new Set(["MonthCardRewardView", "QuestRewardView", "ExploreRewardView", "CommonRewardView", "ItemTipsView", "ExploreDetailView", "TowerUnlockView", "TowerOverLockUnlockView", "PowerView", "ActivityRewardPopUpView", "RoleGenderChangeView", "ConfirmBoxView", "CdKeyInputView", "CompositeRewardView", "LogUploadView", "RacingBetsSuccessTip", "RacingBetsFailTip", "DangoAbyssInfoView", "PhantomArenaStartView", "TutorialPopView", "ResolutionListView", ...LoadingDefine_1.loadingViewList]);
+    guideConflictView = new Set(["MonthCardRewardView", "QuestRewardView", "ExploreRewardView", "CommonRewardView", "ItemTipsView", "ExploreDetailView", "TowerUnlockView", "TowerOverLockUnlockView", "PowerView", "ActivityRewardPopUpView", "RoleGenderChangeView", "ConfirmBoxView", "CdKeyInputView", "CompositeRewardView", "LogUploadView", "RacingBetsSuccessTip", "RacingBetsFailTip", "DangoAbyssInfoView", "PhantomArenaStartView", "TutorialPopView", "ResolutionListView", "HelpGuideView", ...LoadingDefine_1.loadingViewList]);
 class GuideBaseView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.IgnoreState = !1, this.IsFinished = !1, this.GuideStepInfo = void 0, this.CombineInputMap = new Map, this.RemainDuration = 0, this.Czt = 0, this.gzt = !1, this.Khc = !1, this.fzt = void 0, this.pzt = void 0, this.TimeTicker = void 0, this.vzt = void 0, this.Mzt = i => {

@@ -70,7 +70,7 @@ class KuroEffectSystem {
         let r = !0;
         e && !t && cpp_1.FEffectSystem.HasEffectForSpecData() && (r = !1);
         t = new Array;
-        return r && (this.amc(e), this.hmc(t, e)), this.rmc.length = 0, this.omc.length = 0, !!cpp_1.FEffectSystem.Initialize(GlobalData_1.GlobalData.GameInstance, t, Info_1.Info.IsGameRunning(), .1, .3, .3, !0, UE.BP_EffectPreview_C.StaticClass(), r) && (cpp_1.FEffectSystem.InitStaticGlobalData(EffectEnvironment_1.EffectEnvironment.UseLog, Info_1.Info.IsInEditorTick(), PublicUtil_1.PublicUtil.UseDbConfig()), cpp_1.FEffectSystem.RegisterJsFunction(KuroEffectSystem.lmc, KuroEffectSystem._mc, KuroEffectSystem.cmc, KuroEffectSystem.umc, KuroEffectSystem.dmc, KuroEffectSystem.mmc, KuroEffectSystem.fmc, KuroEffectSystem.gmc, KuroEffectSystem.Cmc, KuroEffectSystem.pmc, KuroEffectSystem.vmc, KuroEffectSystem.ymc, KuroEffectSystem.Smc, KuroEffectSystem.Mmc, KuroEffectSystem.Emc, KuroEffectSystem.Imc, KuroEffectSystem.Tmc, KuroEffectSystem.bmc, KuroEffectSystem.Lmc, KuroEffectSystem.wmc, KuroEffectSystem.Rmc, KuroEffectSystem.Amc, KuroEffectSystem.Pmc, KuroEffectSystem.xmc, KuroEffectSystem.Umc, KuroEffectSystem.Dmc, KuroEffectSystem.j2c, KuroEffectSystem.H2c, KuroEffectSystem.$2c), !0)
+        return r && (this.amc(e), this.hmc(t, e)), this.rmc.length = 0, this.omc.length = 0, !!cpp_1.FEffectSystem.Initialize(GlobalData_1.GlobalData.GameInstance, t, Info_1.Info.IsGameRunning(), .1, .3, .3, !0, UE.BP_EffectPreview_C.StaticClass(), r) && (cpp_1.FEffectSystem.InitStaticGlobalData(EffectEnvironment_1.EffectEnvironment.UseLog, Info_1.Info.IsInEditorTick(), PublicUtil_1.PublicUtil.UseDbConfig()), cpp_1.FEffectSystem.RegisterJsFunction(KuroEffectSystem.lmc, KuroEffectSystem.bFg, KuroEffectSystem._mc, KuroEffectSystem.cmc, KuroEffectSystem.umc, KuroEffectSystem.dmc, KuroEffectSystem.mmc, KuroEffectSystem.fmc, KuroEffectSystem.gmc, KuroEffectSystem.Cmc, KuroEffectSystem.pmc, KuroEffectSystem.vmc, KuroEffectSystem.ymc, KuroEffectSystem.Smc, KuroEffectSystem.Mmc, KuroEffectSystem.Emc, KuroEffectSystem.Imc, KuroEffectSystem.Tmc, KuroEffectSystem.bmc, KuroEffectSystem.Lmc, KuroEffectSystem.wmc, KuroEffectSystem.Rmc, KuroEffectSystem.Amc, KuroEffectSystem.Pmc, KuroEffectSystem.xmc, KuroEffectSystem.Umc, KuroEffectSystem.Dmc, KuroEffectSystem.j2c, KuroEffectSystem.H2c, KuroEffectSystem.$2c), !0)
     }
     Clear() {
         this.Zdc = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.kpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGamePaused, this.imc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGlobalUiSceneStateChanged, this.tmc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterGameSettingsAppliedOnOpenLoading, this.mna), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetNiagaraQuality, this.mna), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.Tfe), this.PreviewInitState = !1, EffectEnvironment_1.EffectEnvironment.GameTimeInSeconds = 0;
@@ -355,6 +355,10 @@ class KuroEffectSystem {
     static lmc(e, t, r, i) {
         let o = t;
         return e < 1 ? ((o = o || i.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || (o = i.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1), GlobalData_1.GlobalData.IsUiSceneOpen ? o.Init(5) : o.Init(7), o.SetLogicOwner(i), o.AddComponentByCase(0, r)), o.SetDitherEffect(e, 1)) : o && o.SetDitherEffect(1, 1), o
+    }
+    static bFg(e, t, r) {
+        let i = e;
+        return (i = i || r.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || (i = r.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1), GlobalData_1.GlobalData.IsUiSceneOpen ? i.Init(5) : i.Init(7), i.SetLogicOwner(r), i.AddComponentByCase(0, t)), i
     }
     static _mc(e, t) {
         let r = t;

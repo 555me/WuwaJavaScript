@@ -16,10 +16,10 @@ const UE = require("ue"),
     allTogItems = [0, 1, 2, 3, 4, 5, 6, 7];
 class LongPressContext {
     constructor(t) {
-        this.Param = t, this.wwf = 0, this.Rwf = !1, this.Lwf = !1, this.j9i = 0, this.W9i = 0
+        this.Param = t, this.zDf = 0, this.JDf = !1, this.ZDf = !1, this.j9i = 0, this.W9i = 0
     }
     Reset() {
-        this.wwf = 0, this.Lwf = !1, this.Rwf = !1
+        this.zDf = 0, this.ZDf = !1, this.JDf = !1
     }
     Start() {
         var t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0).GetWorldPointInPlane();
@@ -32,36 +32,36 @@ class LongPressContext {
         return Math.abs(s) + Math.abs(t) > this.Param.InvalidMoveDistance
     }
     Update(t) {
-        this.wwf += t;
+        this.zDf += t;
         t = [!1, !1];
-        return !this.Rwf && this.wwf >= this.Param.BeforeLongPressThreshold && (this.Rwf = !0, t[0] = !0), !this.Lwf && 1 <= this.LongPressProgress && (this.Lwf = !0, t[1] = !0), [t[0], t[1]]
+        return !this.JDf && this.zDf >= this.Param.BeforeLongPressThreshold && (this.JDf = !0, t[0] = !0), !this.ZDf && 1 <= this.LongPressProgress && (this.ZDf = !0, t[1] = !0), [t[0], t[1]]
     }
     IsBeforeLongPressThreshold() {
-        return this.wwf < this.Param.BeforeLongPressThreshold
+        return this.zDf < this.Param.BeforeLongPressThreshold
     }
     IsLongPressing() {
-        return this.wwf >= this.Param.BeforeLongPressThreshold
+        return this.zDf >= this.Param.BeforeLongPressThreshold
     }
     get LongPressProgress() {
-        var t = this.wwf - this.Param.BeforeLongPressThreshold,
+        var t = this.zDf - this.Param.BeforeLongPressThreshold,
             s = Math.max(this.Param.LongPressThreshold, .01);
         return Math.max(Math.min(t / s, 1), 0)
     }
 }
 class PhantomInteractListPanel extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.UseLongPress = t, this.Egf = [], this.Igf = void 0, this.Pwf = void 0, this.Awf = void 0, this.Dwf = TickSystem_1.TickSystem.InvalidId, this.Uwf = void 0, this.OnClickCb = void 0, this.OnHoverCb = void 0, this.HRu = -1, this.xwf = () => {
-            var [t, s] = this.Awf.Update(Time_1.Time.DeltaTime);
-            this.Awf.IsBeforeLongPressThreshold() || (this.Awf.CheckIsMoved() ? (this.Bwf(this.Uwf), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "Long press cancelled due to movement")) : (t && this.T7i(), this.Awf.LongPressProgress < 1 ? (this.Igf?.SetUiActive(!0), this.Igf?.SetFillProgress(this.Awf.LongPressProgress)) : this.Igf?.SetUiActive(!1), s && this.OnHoverCb && this.Uwf && this.OnHoverCb(this.Uwf, !0)))
-        }, this.pgf = t => {
+        super(), this.UseLongPress = t, this.hMf = [], this.lMf = void 0, this.eUf = void 0, this.tUf = void 0, this.iUf = TickSystem_1.TickSystem.InvalidId, this.rUf = void 0, this.OnClickCb = void 0, this.OnHoverCb = void 0, this.HRu = -1, this.oUf = () => {
+            var [t, s] = this.tUf.Update(Time_1.Time.DeltaTime);
+            this.tUf.IsBeforeLongPressThreshold() || (this.tUf.CheckIsMoved() ? (this.nUf(this.rUf), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "Long press cancelled due to movement")) : (t && this.T7i(), this.tUf.LongPressProgress < 1 ? (this.lMf?.SetUiActive(!0), this.lMf?.SetFillProgress(this.tUf.LongPressProgress)) : this.lMf?.SetUiActive(!1), s && this.OnHoverCb && this.rUf && this.OnHoverCb(this.rUf, !0)))
+        }, this.rMf = t => {
             this.OnClickCb && this.OnClickCb(t)
-        }, this.Tgf = (t, s) => {
+        }, this._Mf = (t, s) => {
             this.OnHoverCb && this.OnHoverCb(t, s)
-        }, this.kwf = t => {
-            t.MonsterId <= 0 || (this.Gtd(), this.Uwf = t, this.Dwf = TickSystem_1.TickSystem.Add(this.xwf, "PhantomInteractDetailPressTick", 0, !0, void 0, !0).Id, this.Awf?.Reset(), this.Awf?.Start(), this.Igf?.SetFillProgress(0))
-        }, this.Bwf = t => {
-            this.Awf.IsBeforeLongPressThreshold() ? this.OnClickCb && this.OnClickCb(t) : this.OnHoverCb && this.OnHoverCb(t, !1), this.Gtd(), this.Uwf = void 0, this.Igf?.SetUiActive(!1), this.Awf.Reset()
-        }, this.sQf = (t, s, e) => {
+        }, this.sUf = t => {
+            t.MonsterId <= 0 || (this.Gtd(), this.rUf = t, this.iUf = TickSystem_1.TickSystem.Add(this.oUf, "PhantomInteractDetailPressTick", 0, !0, void 0, !0).Id, this.tUf?.Reset(), this.tUf?.Start(), this.lMf?.SetFillProgress(0))
+        }, this.nUf = t => {
+            this.tUf.IsBeforeLongPressThreshold() ? this.OnClickCb && this.OnClickCb(t) : this.OnHoverCb && this.OnHoverCb(t, !1), this.Gtd(), this.rUf = void 0, this.lMf?.SetUiActive(!1), this.tUf.Reset()
+        }, this.bsg = (t, s, e) => {
             s = s.ItemIndex === this.HRu;
             e !== s && t.SetSelected(s)
         }
@@ -84,40 +84,40 @@ class PhantomInteractListPanel extends UiPanelBase_1.UiPanelBase {
         for (const h of allTogItems) {
             var s = this.GetItem(h),
                 e = new PhantomInteractListItem_1.PhantomInteractListItem;
-            this.Egf.push(e), t.push(e.CreateByActorAsync(s.GetOwner()))
+            this.hMf.push(e), t.push(e.CreateByActorAsync(s.GetOwner()))
         }
-        this.Igf = new PhantomInteractListLongPressPanel_1.PhantomInteractListLongPressPanel, t.push(this.Igf.CreateByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(t);
-        for (const r of this.Egf) r.SetUiActive(!0), this.UseLongPress ? (r.OnPointerDownCb = this.kwf, r.OnPointerUpCb = this.Bwf) : (r.OnClickCb = this.pgf, r.OnHoverCb = this.Tgf), r.OnToggleStateChangeCb = this.sQf;
-        this.Igf.SetUiActive(!1);
-        var i = PhantomInteractListPanel.qwf();
-        this.Pwf = i, this.Awf = new LongPressContext(i)
+        this.lMf = new PhantomInteractListLongPressPanel_1.PhantomInteractListLongPressPanel, t.push(this.lMf.CreateByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(t);
+        for (const r of this.hMf) r.SetUiActive(!0), this.UseLongPress ? (r.OnPointerDownCb = this.sUf, r.OnPointerUpCb = this.nUf) : (r.OnClickCb = this.rMf, r.OnHoverCb = this._Mf), r.OnToggleStateChangeCb = this.bsg;
+        this.lMf.SetUiActive(!1);
+        var i = PhantomInteractListPanel.aUf();
+        this.eUf = i, this.tUf = new LongPressContext(i)
     }
     T7i() {
         var t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0),
             t = Vector2D_1.Vector2D.Create(t.X, t.Y),
-            s = (t.FromUeVector2D(UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromViewportToLGUICanvas(t.ToUeVector2D(!0))), this.Pwf.OffsetX),
-            e = this.Pwf.OffsetY,
+            s = (t.FromUeVector2D(UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromViewportToLGUICanvas(t.ToUeVector2D(!0))), this.eUf.OffsetX),
+            e = this.eUf.OffsetY,
             s = t.X + s,
             t = t.Y + e;
         this.GetItem(8).SetLGUISpaceAbsolutePosition(new UE.Vector(s, t, 0))
     }
     Gtd() {
-        this.Dwf !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Dwf), this.Dwf = TickSystem_1.TickSystem.InvalidId)
+        this.iUf !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.iUf), this.iUf = TickSystem_1.TickSystem.InvalidId)
     }
     OnBeforeDestroy() {
         this.Gtd()
     }
     Refresh(s, e, i = !0) {
-        for (let t = 0; t < this.Egf.length; t++) {
+        for (let t = 0; t < this.hMf.length; t++) {
             var h = s[t];
-            this.Egf[t].Refresh(h, e, i)
+            this.hMf[t].Refresh(h, e, i)
         }
     }
     SetSelectedItem(t) {
         this.HRu = t;
-        for (const s of this.Egf) s.SetSelected(t === s.ItemIndex)
+        for (const s of this.hMf) s.SetSelected(t === s.ItemIndex)
     }
-    static qwf() {
+    static aUf() {
         return {
             BeforeLongPressThreshold: CommonParamById_1.configCommonParamById.GetIntConfig("PhantomInteractBeforeLongPressTime") ?? 0,
             LongPressThreshold: CommonParamById_1.configCommonParamById.GetIntConfig("PhantomInteractLongPressTime") ?? 0,

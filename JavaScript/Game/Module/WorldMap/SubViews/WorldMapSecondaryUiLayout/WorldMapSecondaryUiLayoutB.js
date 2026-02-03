@@ -20,17 +20,17 @@ class WorldMapSecondaryUiLayoutB extends WorldMapSecondaryUi_1.WorldMapSecondary
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.RUf(), this.MapTipsActivateTipPanel = new MapTipsActivateTipPanel_1.MapTipsActivateTipPanel, this.LUf();
+        await super.OnBeforeStartAsync(), this.OLf(), this.MapTipsActivateTipPanel = new MapTipsActivateTipPanel_1.MapTipsActivateTipPanel, this.lGf();
         var t = [];
-        t.push(this.wUf(this.LayoutContext)), t.push(this.MapTipsActivateTipPanel.CreateByActorAsync(this.GetItem(13).GetOwner())), await Promise.all(t)
+        t.push(this._Gf(this.LayoutContext)), t.push(this.MapTipsActivateTipPanel.CreateByActorAsync(this.GetItem(13).GetOwner())), await Promise.all(t)
     }
-    RUf() {
+    OLf() {
         this.LeftConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(7)), this.LeftConfirmBtn.SetFunction(this.OnLeftConfirmBtnClick), this.RightConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(8)), this.RightConfirmBtn.SetFunction(this.OnRightConfirmBtnClick), this.MiddleCenterBtn = new ButtonItem_1.ButtonItem(this.GetButton(12).RootUIComp), this.MiddleCenterBtn.SetFunction(this.OnMiddleCenterBtnClick)
     }
-    LUf() {
+    lGf() {
         this.LayoutContext = new WorldMapSecondaryUiContext_1.WorldMapSecondaryUiContext, this.LayoutContext.TrackButtonItem = this.LeftConfirmBtn, this.LayoutContext.MapTipsActivateTipPanel = this.MapTipsActivateTipPanel
     }
-    async wUf(t) {
+    async _Gf(t) {
         this.AutoPilotContext = new WorldMapSecondaryUiAutoPilotContext_1.WorldMapSecondaryUiAutoPilotContext(t), this.AutoPilotContext.SetCloseSecondaryUiFunction(this.Close), this.AutoPilotContext.SetDownStateBtnRoot(this.GetItem(15)), this.AutoPilotContext.SetUiParent(this.GetItem(14)), this.AutoPilotContext.RefreshPanelCallback = this.PKt, await this.AutoPilotContext.InitAutoPilotUi()
     }
     OnStart() {
@@ -40,7 +40,7 @@ class WorldMapSecondaryUiLayoutB extends WorldMapSecondaryUi_1.WorldMapSecondary
         this.LeftConfirmBtn.Destroy(), this.RightConfirmBtn.Destroy(), this.MiddleCenterBtn.Destroy()
     }
     SetupWorldMapSecondaryUiLayout() {
-        this.MapTipsActivateTipPanel.SetUiActive(!1), this.AutoPilotContext?.SetMap(this.Map), this.AutoPilotContext?.SetDownStateBtnRootActive(!0), this.AutoPilotContext?.SetAutoPilotTrackToggleActive(!1), this.AutoPilotContext?.RefreshAutoPilotTrackBtnGroup(!1)
+        this.MapTipsActivateTipPanel.SetUiActive(!1), this.AutoPilotContext?.SetMap(this.Map), this.AutoPilotContext?.SetDownStateBtnRootActive(!0), this.AutoPilotContext?.SetAutoPilotNavBtnActive(!1), this.AutoPilotContext?.RefreshAutoPilotTrackBtnGroup(!1)
     }
     SetDelBtnActive(t) {
         this.GetButton(10).RootUIComp.SetUIActive(t)

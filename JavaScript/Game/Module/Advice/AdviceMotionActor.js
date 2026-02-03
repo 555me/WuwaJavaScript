@@ -28,7 +28,7 @@ class AdviceMotionActor {
     }
     M9e(t, e) {
         var t = EntitySystem_1.EntitySystem.Get(t),
-            i = t.GetComponent(212),
+            i = t.GetComponent(214),
             t = t.GetComponent(0).GetAdviceInfo().GetAdviceData().GetAdviceMotionId();
         0 !== t && (this.ActorInternal || (this.ActorInternal = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), i.ActorTransform), this.SkeletalMeshInternal = this.ActorInternal.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.l9e = this.ActorInternal.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.SkeletalMeshInternal.SetEnableGravity(!1), this.SkeletalMeshInternal.SetCollisionEnabled(0), this.SkeletalMeshInternal.SetSimulatePhysics(!1), this.l9e.Init(0)), this.ActorInternal.D_K2_SetActorRelativeLocation(i.ActorLocationProxy.ToUeVector(), !1, void 0, !0), this.ActorInternal.K2_SetActorRotation(i.ActorRotationProxy.ToUeRotator(), !1), i = ConfigManager_1.ConfigManager.MotionConfig.GetMotionRoleId(t), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i), i = ModelUtil_1.ModelUtil.GetModelConfig(t.MeshId), t = UiConfig_1.UiConfig.GetMemoryTag("AdviceInfoView"), ResourceSystem_1.ResourceSystem.LoadAsync(i.网格体.ToAssetPathName(), UE.SkeletalMesh, (t, i) => {
             this.SkeletalMeshInternal?.SetSkeletalMesh(t), this.SkeletalMeshInternal?.SetHiddenInGame(!0), e()

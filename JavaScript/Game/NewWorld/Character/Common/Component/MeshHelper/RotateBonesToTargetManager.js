@@ -46,7 +46,7 @@ class RotateBonesParams {
 }
 class RotateBonesToTargetManager {
     constructor(t) {
-        this.ActorComp = t, this.Ffe = 0, this.cBe = void 0, this.OPt = new DoublyList_1.default(void 0), this.vKa = new Map, this.nXa = Vector_1.Vector.Create(), this.sXa = !1, this.MKa = Vector_1.Vector.Create(), this.aXa = 100, this.hXa = 100, this.lle = Vector_1.Vector.Create(), this.cBe = this.ActorComp.Entity.GetComponent(41)
+        this.ActorComp = t, this.Ffe = 0, this.cBe = void 0, this.OPt = new DoublyList_1.default(void 0), this.vKa = new Map, this.nXa = Vector_1.Vector.Create(), this.sXa = !1, this.MKa = Vector_1.Vector.Create(), this.aXa = 100, this.hXa = 100, this.lle = Vector_1.Vector.Create(), this.cBe = this.ActorComp.Entity.GetComponent(43)
     }
     ClearObject() {
         return this.OPt.RemoveAllNodeWithoutHead(), this.vKa.clear(), this.MKa.Reset(), !0

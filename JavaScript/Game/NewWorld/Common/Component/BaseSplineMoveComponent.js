@@ -31,22 +31,22 @@ const UE = require("ue"),
     AUTO_PILOT_ROUTE_ID = exports.INVALID_TIME_KEY = -1;
 class SplineMoveParams {
     constructor() {
-        this.Id = 0, this.Config = void 0, this.Entity = void 0, this.AutopilotRoute = void 0, this.AllowInherit = !1, this.Spline = void 0, this.b9m = 0, this.R9m = 0, this.InputLimitCos = 0, this.InputLimitSin = 0, this.Type = "PathLine", this.MaxOffsetDist = 0, this.OnlyForward = !1, this.Mbm = !1, this.InputLimitAngle = 0, this.LayerVerticalLimit = HEIGHT_LIMIT, this.EdgeLimitCurve = CurveUtils_1.CurveUtils.DefaultLinear, this.EarliestLeaveTime = 0, this.NeedLimitSoarTransform = !1, this.MaxSoarSplineSpeed = 0, this.SoarFriction = 0, this.SoarSprintLimit = 0, this.AdjustFacingType = void 0, this.AdjustFacingLimit = 0, this.AdjustFacingLimitCurve = void 0, this.AdjustFacingLimitPitchSin = Math.sin(60 * MathUtils_1.MathUtils.DegToRad), this.PredictDist = 2e3, this.InputCorrectionBaseAngle = 30, this.AutoDriveStandbyTime = 0, this.AutoSprint = !1, this.InputCorrectionCurve = void 0, this.CurrentRouteIndex = 0, this.KeyOfAutopilotRoute = new Array
+        this.Id = 0, this.Config = void 0, this.Entity = void 0, this.AllowInherit = !1, this.MarkInherited = !1, this.Spline = void 0, this.aHm = 0, this.hHm = 0, this.Type = "PathLine", this.MaxOffsetDist = 0, this.OnlyForward = !1, this.xbm = !1, this.InputLimitAngle = 0, this.InputLimitCos = 0, this.InputLimitSin = 0, this.LayerVerticalLimit = HEIGHT_LIMIT, this.AutoExitSplineDist = 0, this.UseSplineGravity = !1, this.AdjustFacingType = void 0, this.AdjustFacingLimit = 0, this.AdjustFacingLimitCurve = void 0, this.AdjustFacingLimitPitchSin = Math.sin(60 * MathUtils_1.MathUtils.DegToRad), this.EdgeLimitCurve = CurveUtils_1.CurveUtils.DefaultLinear, this.IsDelayClear = !1, this.EarliestLeaveTime = 0, this.NeedLimitSoarTransform = !1, this.MaxSoarSplineSpeed = 0, this.SoarFriction = 0, this.SoarSprintLimit = 0, this.PredictDist = 2e3, this.InputCorrectionBaseAngle = 30, this.InputCorrectionCurve = void 0, this.AutoDriveStandbyTime = 0, this.AutoSprint = !1, this.AutopilotRoute = void 0, this.CurrentRouteIndex = 0, this.KeyOfAutopilotRoute = new Array
     }
     get CurrentMaxOffset() {
-        return this.b9m
+        return this.aHm
     }
     set CurrentMaxOffset(t) {
-        this.b9m = t, this.R9m = t * t
+        this.aHm = t, this.hHm = t * t
     }
     get CurrentMaxOffsetSquared() {
-        return this.R9m
+        return this.hHm
     }
-    get PositiveMove() {
-        return this.OnlyForward || this.Mbm
+    get OnlyPositiveMove() {
+        return this.OnlyForward || this.xbm
     }
     InitBase(t, i, s) {
-        switch (this.Id = t, this.Config = i, this.Entity = s, this.Type = i.Type, this.MaxOffsetDist = i.MaxOffsetDistance ?? 0, this.OnlyForward = i.IsOneWay ?? !1, this.LayerVerticalLimit = i.LayerVerticalLimit ?? HEIGHT_LIMIT, i.Type) {
+        switch (this.Id = t, this.Config = i, this.Entity = s, this.Type = i.Type, this.MaxOffsetDist = i.MaxOffsetDistance ?? 0, this.OnlyForward = i.IsOneWay ?? !1, this.AutoExitSplineDist = i.AutoExitDistance ?? 0, this.UseSplineGravity = i.DynamicGravity ?? !1, this.LayerVerticalLimit = i.LayerVerticalLimit ?? HEIGHT_LIMIT, i.Type) {
             case "RacingTrack":
                 this.InputLimitAngle = i.DirectionAngleLimit, this.InputLimitCos = Math.cos(this.InputLimitAngle * MathUtils_1.MathUtils.DegToRad), this.InputLimitSin = Math.sin(this.InputLimitAngle * MathUtils_1.MathUtils.DegToRad);
                 break;
@@ -63,7 +63,7 @@ class SplineMoveParams {
                 }
                 break;
             case "AirPassage":
-                var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(286);
+                var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(288);
                 e?.SplineData ? (this.MaxSoarSplineSpeed = e.SplineData.SpeedLimit, this.MaxOffsetDist = e.SplineData.MovableRadius, this.SoarFriction = e.SplineData.Resistance, this.SoarSprintLimit = e.SplineData.SprintSpeedLimit) : (this.MaxSoarSplineSpeed = 3e3, this.SoarFriction = .5, this.SoarSprintLimit = 0), this.NeedLimitSoarTransform = !!i.Limit, i.Limit && (this.InputLimitAngle = i.Limit.DirectionAngleLimit, this.EdgeLimitCurve = new PowerCurve3_1.PowerCurve3(i.Limit.EdgeLimitCurveFactor));
                 break;
             case "MotorcycleTrack":
@@ -72,7 +72,7 @@ class SplineMoveParams {
         this.CurrentMaxOffset = this.MaxOffsetDist + MAX_OFFSET_INCREASE, "AirPassage" === this.Type ? this.EarliestLeaveTime = Time_1.Time.NowSeconds + 1 : this.EarliestLeaveTime = Time_1.Time.NowSeconds
     }
     InitByAutoPilotRoute(i, t) {
-        this.Id = AUTO_PILOT_ROUTE_ID, this.Entity = t, this.AutopilotRoute = i, this.Spline = i.RoadSpline, this.Type = "MotorcycleTrack", this.CurrentMaxOffset = 0, this.UpdateRouteParamsByIndex(0), this.CurrentMaxOffset += MAX_OFFSET_INCREASE, this.OnlyForward = !1, this.Mbm = !0, this.LayerVerticalLimit = HEIGHT_LIMIT, this.AdjustFacingLimit = 180, this.AdjustFacingLimitPitchSin = Math.sin(60 * MathUtils_1.MathUtils.DegToRad), this.PredictDist = 2e3, this.AdjustFacingLimitCurve = ResourceSystem_1.ResourceSystem.Load("", UE.CurveFloat), this.InputCorrectionCurve = ResourceSystem_1.ResourceSystem.Load("", UE.CurveFloat), this.EarliestLeaveTime = Time_1.Time.NowSeconds;
+        this.Id = AUTO_PILOT_ROUTE_ID, this.Entity = t, this.AutopilotRoute = i, this.Spline = i.RoadSpline, this.Type = "MotorcycleTrack", this.CurrentMaxOffset = 0, this.UpdateRouteParamsByIndex(0), this.CurrentMaxOffset += MAX_OFFSET_INCREASE, this.OnlyForward = !1, this.xbm = !0, this.LayerVerticalLimit = HEIGHT_LIMIT, this.AdjustFacingLimit = 180, this.AdjustFacingLimitPitchSin = Math.sin(60 * MathUtils_1.MathUtils.DegToRad), this.PredictDist = 2e3, this.AdjustFacingLimitCurve = void 0, this.InputCorrectionCurve = void 0, this.EarliestLeaveTime = Time_1.Time.NowSeconds;
         var s = i.RoadSegmentInfos.Num();
         for (let t = 0; t < s; ++t) {
             var e = i.RoadSegmentInfos.Get(t);
@@ -96,25 +96,16 @@ class SplineMoveParams {
         this.MaxOffsetDist = t.Width / 2, this.AutoSprint = MathUtils_1.MathUtils.IsNearlyEqual(t.PavedRoadConfig, 2), this.MaxOffsetDist <= 0 && (this.MaxOffsetDist = 1), this.CurrentMaxOffset = Math.max(this.CurrentMaxOffset, this.MaxOffsetDist)
     }
     EnableParams(t) {
-        !this.Spline && t ? this.Spline = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.Id, this.Entity.Id, 1) : this.Spline && !t && (ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.Id, this.Entity.Id, 1), this.Spline = void 0)
-    }
-    AdjustSplineTimeKey(t) {
-        let i = t;
-        if (this.AutopilotRoute)
-            for (const s of this.KeyOfAutopilotRoute)
-                if (t > s - 1 && t < s) {
-                    i = t + 1;
-                    break
-                } return i
+        !this.Spline && t ? this.Spline = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.Id, this.Entity.Id, 1) : this.Spline && !t && (ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.Id, this.Entity.Id, 1), this.Spline = void 0), t || this.Clear()
     }
     Clear() {
-        this.AutopilotRoute && this.AutopilotRoute.Clear()
+        this.AutopilotRoute && !this.MarkInherited && this.AutopilotRoute.Clear()
     }
 }
 exports.SplineMoveParams = SplineMoveParams;
 let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.TagComp = void 0, this.DisableKey = void 0, this.SplineMoveParamsMap = new Map, this.SplineStack = new Array, this.CurrentSplineMoveParamsInternal = void 0, this.SplineTimeKey = 0, this.SplineDirection = Vector_1.Vector.Create(), this.SplineLocation = Vector_1.Vector.Create(), this.SplineQuat = Quat_1.Quat.Create(), this.LastTimeKey = exports.INVALID_TIME_KEY, this.LastSplineLocation = Vector_1.Vector.Create(), this.LastSplineDirection = Vector_1.Vector.Create(), this.AllowInherit = !1, this.InheritThisFrame = !1, this.LastLocation = Vector_1.Vector.Create(), this.TargetLocation = Vector_1.Vector.Create(), this.OffsetVector = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create(), this.TmpVector1 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat1 = Quat_1.Quat.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.OnTeleportWrapper = () => {
+        super(...arguments), this.ActorComp = void 0, this.TagComp = void 0, this.DisableKey = void 0, this.SplineMoveParamsMap = new Map, this.SplineStack = new Array, this.CurrentSplineMoveParamsInternal = void 0, this.IsPositiveMoving = !0, this.SplineTimeKey = 0, this.SplineDirection = Vector_1.Vector.Create(), this.SplineLocation = Vector_1.Vector.Create(), this.SplineQuat = Quat_1.Quat.Create(), this.LastTimeKey = exports.INVALID_TIME_KEY, this.LastSplineLocation = Vector_1.Vector.Create(), this.LastSplineDirection = Vector_1.Vector.Create(), this.AllowInherit = !1, this.InheritThisFrame = !1, this.LastLocation = Vector_1.Vector.Create(), this.TargetLocation = Vector_1.Vector.Create(), this.OffsetVector = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create(), this.TmpVector1 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat1 = Quat_1.Quat.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.OnTeleportWrapper = () => {
             (this.SplineMoveParamsMap.size || this.SplineStack.length) && this.OnTeleportChangeLocation()
         }
     }
@@ -125,11 +116,11 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
         return this.CurrentSplineMoveParamsInternal
     }
     OnStart() {
-        return this.DisableKey = this.Disable("[SplineMoveComponent.OnStart] 默认Disable"), this.ActorComp = this.Entity.GetComponent(1), this.TagComp = this.Entity.GetComponent(215), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportWrapper), !0
+        return this.DisableKey = this.Disable("[SplineMoveComponent.OnStart] 默认Disable"), this.ActorComp = this.Entity.GetComponent(1), this.TagComp = this.Entity.GetComponent(217), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportWrapper), !0
     }
     OnTick(t) {
         var i = this.CurrentSplineMoveParams;
-        i ? !this.SplineMoveParamsMap.has(i.Id) && i.EarliestLeaveTime <= Time_1.Time.NowSeconds && !this.SelectNextSplineMove() || (this.UpdateSplineLocationAndDirection(), this.UpdateLastSplineLocationAndDirection(), i = t * MathUtils_1.MathUtils.MillisecondToSecond, this.PositionAdjust(this.SplineTimeKey, i), this.InputAdjust(), this.LastLocation.DeepCopy(this.TargetLocation), this.LastTimeKey = this.SplineTimeKey) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Tick in No SplineMove!"), this.DisableKey = this.Disable("[SplineMoveComponent.OnTick] this.CurrentSplineMoveParams为false"))
+        i ? !this.SplineMoveParamsMap.has(i.Id) && i.EarliestLeaveTime <= Time_1.Time.NowSeconds && (i.IsDelayClear && i.EnableParams(!1), !this.SelectNextSplineMove()) || (this.UpdateSplineLocationAndDirection(), this.UpdateLastSplineLocationAndDirection(), i = t * MathUtils_1.MathUtils.MillisecondToSecond, this.PositionAdjust(this.SplineTimeKey, i), this.InputAdjust(), this.CheckAutoExitCurrentSpline(), this.LastLocation.DeepCopy(this.TargetLocation), this.LastTimeKey = this.SplineTimeKey, this.UpdateSplineGravity()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Tick in No SplineMove!"), this.DisableKey = this.Disable("[SplineMoveComponent.OnTick] this.CurrentSplineMoveParams为false"))
     }
     OnEnd() {
         return this.ClearSplineMoveParams(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportWrapper), !0
@@ -165,14 +156,11 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
     InputAdjust() {}
     StartSplineMove(t, i, s = !1) {
         var e;
-        this.StartMoveConditionCheck(t, i) && ((e = new SplineMoveParams).InitBase(t, i, this.Entity), e.AllowInherit = s, this.StartSplineMoveInternal(e), t = {
-            ...e
-        }, Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Test", 6, "TestClone", ["newParams2", t.Id])
+        this.StartMoveConditionCheck(t, i) && ((e = new SplineMoveParams).InitBase(t, i, this.Entity), e.AllowInherit = s, this.StartSplineMoveInternal(e))
     }
     InheritStartSplineMove(t) {
-        this.StartMoveConditionCheck(t.Id, t.Config) && (t = {
-            ...t
-        }, this.StartSplineMoveInternal(t))
+        var i;
+        this.StartMoveConditionCheck(t.Id, t.Config) && (t = t, i = new SplineMoveParams, t.Id === AUTO_PILOT_ROUTE_ID && "MotorcycleTrack" === t.Type ? i.InitByAutoPilotRoute(t.AutopilotRoute, this.Entity) : i.InitBase(t.Id, t.Config, this.Entity), t.MarkInherited = !0, i.AllowInherit = !0, this.StartSplineMoveInternal(i))
     }
     StartSplineMoveWithAutoPilotRoute(t) {
         var i = new SplineMoveParams;
@@ -183,7 +171,8 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
         this.DisableKey && (this.Enable(this.DisableKey, "SplineMoveComponent.StartSplineMoveInternal"), this.DisableKey = void 0, this.OnSplineMoveEnable(i, t)), this.AddSplineMoveParams(i, t), this.SelectNextSplineMove(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartSplineMove", ["Spline Id", i], ["Actor", this.ActorComp.Owner.GetName()], ["StackCount", this.SplineStack.length])
     }
     EndSplineMove(t) {
-        this.EndMoveConditionCheck(t) && (this.RemoveSplineMoveParams(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "EndSplineMove", ["Spline Id", t], ["Actor", this.ActorComp.Owner.GetName()], ["StackCount", this.SplineStack.length]), this.CurrentSplineMoveParamsInternal.EarliestLeaveTime > Time_1.Time.NowSeconds || this.SelectNextSplineMove())
+        var i;
+        this.EndMoveConditionCheck(t) && (i = this.CurrentSplineMoveParamsInternal.EarliestLeaveTime > Time_1.Time.NowSeconds, this.RemoveSplineMoveParams(t, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "EndSplineMove", ["Spline Id", t], ["Actor", this.ActorComp.Owner.GetName()], ["StackCount", this.SplineStack.length]), i || this.SelectNextSplineMove())
     }
     EndSplineMoveForAutoPilot() {
         this.EndSplineMove(AUTO_PILOT_ROUTE_ID)
@@ -202,14 +191,14 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
     }
     SelectNextSplineMove() {
         var t;
-        return this.SplineStack.length ? (t = this.SplineMoveParamsMap.get(this.SplineStack[this.SplineStack.length - 1]), this.CurrentSplineMoveParamsInternal = t, this.UpdateSplineLocationAndDirection()) : (this.DisableKey || (this.DisableKey = this.Disable("[SplineMoveComponent.EndSplineMove] 没有下一个SplineMove"), this.OnSplineMoveDisable()), this.CurrentSplineMoveParamsInternal = void 0), this.OnSelectNextSplineMoveEnd(), !!this.CurrentSplineMoveParams
+        return this.OnSelectNextSplineMoveBegin(), this.SplineStack.length ? (t = this.SplineMoveParamsMap.get(this.SplineStack[this.SplineStack.length - 1]), this.CurrentSplineMoveParamsInternal = t, this.UpdateSplineLocationAndDirection()) : (this.DisableKey || (this.DisableKey = this.Disable("[SplineMoveComponent.EndSplineMove] 没有下一个SplineMove"), this.OnSplineMoveDisable()), this.CurrentSplineMoveParamsInternal = void 0), this.OnSelectNextSplineMoveEnd(), !!this.CurrentSplineMoveParams
     }
     AddSplineMoveParams(t, i) {
         this.SplineMoveParamsMap.get(t) || (i.EnableParams(!0), this.SplineMoveParamsMap.set(t, i)), this.SplineStack.push(t)
     }
-    RemoveSplineMoveParams(t) {
-        var i = this.SplineMoveParamsMap.get(t);
-        for (i && (i.EnableParams(!1), i.Clear()), this.SplineMoveParamsMap.delete(t); this.SplineStack.length && !this.SplineMoveParamsMap.has(this.SplineStack[this.SplineStack.length - 1]);) this.SplineStack.length = this.SplineStack.length - 1
+    RemoveSplineMoveParams(t, i) {
+        var s = this.SplineMoveParamsMap.get(t);
+        for (s && (i || s.EnableParams(!1), s.IsDelayClear = i), this.SplineMoveParamsMap.delete(t); this.SplineStack.length && !this.SplineMoveParamsMap.has(this.SplineStack[this.SplineStack.length - 1]);) this.SplineStack.length = this.SplineStack.length - 1
     }
     ClearSplineMoveParams() {
         for (var [t] of this.SplineMoveParamsMap) ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(t, this.Entity.Id, 1);
@@ -217,13 +206,16 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
     }
     OnSplineMoveEnable(t, i) {}
     OnSplineMoveDisable() {}
+    OnSelectNextSplineMoveBegin() {
+        this.UpdateSplineGravity(!0)
+    }
     OnSelectNextSplineMoveEnd() {
-        this.LastLocation.DeepCopy(this.ActorComp.ActorLocationProxy), this.LastSplineDirection.DeepCopy(this.SplineDirection), this.LastSplineLocation.DeepCopy(this.SplineLocation), this.LastTimeKey = exports.INVALID_TIME_KEY
+        this.LastLocation.DeepCopy(this.ActorComp.ActorLocationProxy), this.LastSplineDirection.DeepCopy(this.SplineDirection), this.LastSplineLocation.DeepCopy(this.SplineLocation), this.LastTimeKey = exports.INVALID_TIME_KEY, this.UpdateSplineGravity()
     }
     UpdateSplineLocationAndDirection() {
-        var t = this.CurrentSplineMoveParams.Spline,
-            i = t.D_FindInputKeyClosestToWorldLocationInGravity(this.ActorComp.ActorLocationProxy.ToUeVector(), this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld(), this.CurrentSplineMoveParams.LayerVerticalLimit);
-        this.SplineTimeKey = i, this.SplineLocation.FromUeVector(t.D_GetLocationAtSplineInputKey(i, 1)), this.SplineDirection.DeepCopy(t.GetDirectionAtSplineInputKey(i, 1)), this.IsPlannerMove() && GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, this.SplineDirection), this.SplineDirection.Normalize(), this.TmpVector.DeepCopy(this.ActorComp.ActorGravityDirectProxy), this.TmpVector.UnaryNegation(this.TmpVector), MathUtils_1.MathUtils.LookRotationUpFirst(this.SplineDirection, this.TmpVector, this.SplineQuat)
+        var t = this.CurrentSplineMoveParams.Spline;
+        let i = 0;
+        i = this.CurrentSplineMoveParams.UseSplineGravity ? t.D_FindInputKeyClosestToWorldLocation(this.ActorComp.ActorLocationProxy.ToUeVector()) : t.D_FindInputKeyClosestToWorldLocationInGravity(this.ActorComp.ActorLocationProxy.ToUeVector(), this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld(), this.CurrentSplineMoveParams.LayerVerticalLimit), this.SplineTimeKey = i, this.SplineLocation.FromUeVector(t.D_GetLocationAtSplineInputKey(i, 1)), this.SplineDirection.DeepCopy(t.GetDirectionAtSplineInputKey(i, 1)), this.CurrentSplineMoveParams.OnlyForward || this.CurrentSplineMoveParams.OnlyPositiveMove ? this.IsPositiveMoving = !0 : (t = this.ActorComp.ActorForwardProxy, t = this.SplineDirection.DotProduct(t), this.IsPositiveMoving = 0 <= t), this.IsPlannerMove() && GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, this.SplineDirection), this.SplineDirection.Normalize(), this.TmpVector.DeepCopy(this.ActorComp.ActorGravityDirectProxy), this.TmpVector.UnaryNegation(this.TmpVector), MathUtils_1.MathUtils.LookRotationUpFirst(this.SplineDirection, this.TmpVector, this.SplineQuat)
     }
     UpdateLastSplineLocationAndDirection() {
         var t;
@@ -232,6 +224,14 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
     OnTeleportChangeLocation() {
         this.LastLocation.DeepCopy(this.ActorComp.ActorLocationProxy), this.LastSplineDirection.DeepCopy(this.SplineDirection), this.LastSplineLocation.DeepCopy(this.SplineLocation), this.LastTimeKey = exports.INVALID_TIME_KEY
     }
+    UpdateSplineGravity(t = !1) {
+        var i;
+        this.CurrentSplineMoveParams?.UseSplineGravity && (i = this.Entity.GetComponent(189), t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "ResetSpline MoveGravity", ["Spline Id", this.CurrentSplineMoveParams?.Id], ["Actor", this.ActorComp.Owner.GetName()]), i?.SetGravityDirect(Vector_1.Vector.DownVectorProxy)) : (this.TmpVector.DeepCopy(this.CurrentSplineMoveParams.Spline.GetUpVectorAtSplineInputKey(this.SplineTimeKey, 1)), this.TmpVector.UnaryNegation(this.TmpVector), i?.SetGravityDirect(this.TmpVector)))
+    }
+    CheckAutoExitCurrentSpline() {
+        var t, i;
+        this.CurrentSplineMoveParams.AutoExitSplineDist <= 0 || (i = (t = this.CurrentSplineMoveParams.Spline).GetDistanceAlongSplineAtSplineInputKey(this.SplineTimeKey), this.IsPositiveMoving ? i > t.GetDistanceAlongSplineAtSplineInputKey(t.GetNumberOfSplinePoints()) - this.CurrentSplineMoveParams.AutoExitSplineDist && this.EndSplineMove(this.CurrentSplineMoveParams.Id) : i < this.CurrentSplineMoveParams.AutoExitSplineDist && this.EndSplineMove(this.CurrentSplineMoveParams.Id))
+    }
 };
-BaseSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(115)], BaseSplineMoveComponent), exports.BaseSplineMoveComponent = BaseSplineMoveComponent;
+BaseSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(117)], BaseSplineMoveComponent), exports.BaseSplineMoveComponent = BaseSplineMoveComponent;
 //# sourceMappingURL=BaseSplineMoveComponent.js.map

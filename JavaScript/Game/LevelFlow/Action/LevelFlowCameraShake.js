@@ -14,13 +14,13 @@ const puerts_1 = require("puerts"),
     MAX_SHAKE_DURATION = CommonDefine_1.SECOND_PER_MINUTE;
 class LevelFlowCameraShake extends LevelFlowActionBase_1.LevelFlowActionBase {
     constructor() {
-        super(...arguments), this.emf = void 0
+        super(...arguments), this.vgf = void 0
     }
     Init(e) {
-        return this.emf = e, this
+        return this.vgf = e, this
     }
     OnExecute() {
-        var e = this.emf;
+        var e = this.vgf;
         if (e) {
             const a = e.CameraShakeConfig;
             ResourceSystem_1.ResourceSystem.LoadAsync(e.CameraShakeBp + "_C", UE.Class, r => {

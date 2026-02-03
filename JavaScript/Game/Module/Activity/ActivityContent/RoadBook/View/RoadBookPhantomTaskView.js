@@ -19,7 +19,7 @@ const puerts_1 = require("puerts"),
     CLICK_COOLDOWN_MS = 3e3;
 class RoadBookPhantomTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Otl = void 0, this.b4c = void 0, this.LevelSequencePlayer = void 0, this.F9m = void 0, this.oWi = () => {
+        super(...arguments), this.Otl = void 0, this.b4c = void 0, this.LevelSequencePlayer = void 0, this.jHm = void 0, this.oWi = () => {
             return new PhantomCardItem(this.b4c)
         }, this.pcr = () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.b4c.LocalConfig.HelpId)
@@ -33,7 +33,7 @@ class RoadBookPhantomTaskView extends UiViewBase_1.UiViewBase {
         ], this.BtnBindInfo = []
     }
     async OnBeforeStartAsync() {
-        this.b4c = this.OpenParam, this.F9m = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.oWi);
+        this.b4c = this.OpenParam, this.jHm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.oWi);
         var e = [];
         this.Otl = new PopupCaptionItem_1.PopupCaptionItem, this.Otl.SetHelpCallBack(this.pcr), e.push(this.Otl.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Otl.SetCloseCallBack(() => {
             this.CloseMe()
@@ -49,18 +49,18 @@ class RoadBookPhantomTaskView extends UiViewBase_1.UiViewBase {
                 h = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(h.UnLockReward)[0][1];
             i && (-1 === a && this.b4c.GetPhantomNewUnlockState(e) && (a = e), o += h), s += h
         }
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoadBookPhantomGain_Progress", o, s), await this.F9m.RefreshByDataAsync(r.sort((e, i) => e - i)), this.F9m.GetGenericLayout().PlayGridAnim();
-        t = r.indexOf(a); - 1 !== t && this.S6f(t)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoadBookPhantomGain_Progress", o, s), await this.jHm.RefreshByDataAsync(r.sort((e, i) => e - i)), this.jHm.GetGenericLayout().PlayGridAnim();
+        t = r.indexOf(a); - 1 !== t && this.Ozf(t)
     }
-    S6f(t) {
-        const r = this.F9m.GetItemByIndex(Math.max(t, 0));
-        r && this.F9m.BindLateUpdate(e => {
+    Ozf(t) {
+        const r = this.jHm.GetItemByIndex(Math.max(t, 0));
+        r && this.jHm.BindLateUpdate(e => {
             TimerSystem_1.GameplayTimerSystem.Next(() => {
                 var e = this.GetScrollViewWithScrollbar(2),
-                    i = Math.floor(this.F9m.ScrollWidth / r.Width / 2),
-                    i = this.F9m.GetItemByIndex(Math.max(t - i, 0));
+                    i = Math.floor(this.jHm.ScrollWidth / r.Width / 2),
+                    i = this.jHm.GetItemByIndex(Math.max(t - i, 0));
                 e.ScrollToLeft((0, puerts_1.$ref)(new UE.Vector2D(e.ContentUIItem.RelativeLocation)), i)
-            }), this.F9m.UnBindLateUpdate()
+            }), this.jHm.UnBindLateUpdate()
         })
     }
 }
@@ -69,7 +69,7 @@ class PhantomCardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(e) {
         super(), this.ActivityBaseData = e, this.PhantomId = 0, this.jbe = () => {
             var e = Time_1.Time.SystemNow;
-            e - PhantomCardItem.M6f < CLICK_COOLDOWN_MS || (PhantomCardItem.M6f = e, e = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetPhantomConfig(this.PhantomId), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster, [], e.MonsterInfoId)))
+            e - PhantomCardItem.Gzf < CLICK_COOLDOWN_MS || (PhantomCardItem.Gzf = e, e = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetPhantomConfig(this.PhantomId), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster, [], e.MonsterInfoId)))
         }
     }
     OnRegisterComponent() {
@@ -115,5 +115,5 @@ class PhantomCardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.ActivityBaseData.SaveFirstCheckRedDotState(4, this.PhantomId)
     }
 }
-PhantomCardItem.M6f = 0;
+PhantomCardItem.Gzf = 0;
 //# sourceMappingURL=RoadBookPhantomTaskView.js.map

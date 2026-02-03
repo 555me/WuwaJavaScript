@@ -14,12 +14,12 @@ const Info_1 = require("../../../Core/Common/Info"),
     InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine");
 class GamepadSwitchInteractData {
     constructor() {
-        this.GamepadDataType = 0, this.IsSwitchInteractOpen = !1, this.State = 0, this.Uah = new Set, this.SwitchTime = 0, this.xah = void 0, this.Pah = !1, this.F8f = InputMappingsDefine_1.actionMappings.幻象1, this.wah = () => {
+        this.GamepadDataType = 0, this.IsSwitchInteractOpen = !1, this.State = 0, this.Uah = new Set, this.SwitchTime = 0, this.xah = void 0, this.Pah = !1, this.ZYf = InputMappingsDefine_1.actionMappings.幻象1, this.wah = () => {
             this.Owt(2), this.xah = void 0
         }
     }
     Init(t, e) {
-        this.GamepadDataType = t, this.F8f = e, this.SwitchTime = CommonParamById_1.configCommonParamById.GetIntConfig("SwitchInteractTime") ?? 500
+        this.GamepadDataType = t, this.ZYf = e, this.SwitchTime = CommonParamById_1.configCommonParamById.GetIntConfig("SwitchInteractTime") ?? 500
     }
     SetInteractExist(t, e) {
         t ? this.Uah.add(e) : this.Uah.delete(e), this.Bah(0 < this.Uah.size)
@@ -29,7 +29,7 @@ class GamepadSwitchInteractData {
         e !== this.IsSwitchInteractOpen && (this.IsSwitchInteractOpen = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SwitchInteract]是否开启交互切换探索", ["", e]), t || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiSwitchInteractOpenChanged, e), this.Bah(0 < this.Uah.size), InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
     InputInteractButton(t) {
-        t ? this.IsSwitchInteractOpen && Info_1.Info.IsInGamepad() && 2 === this.State && (this.Pah = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SwitchInteract]按下交互，同时触发按下探索工具"), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(this.F8f, !0)) : this.Pah && (this.Pah = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SwitchInteract]抬起交互，同时触发抬起探索工具"), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(this.F8f, !1))
+        t ? this.IsSwitchInteractOpen && Info_1.Info.IsInGamepad() && 2 === this.State && (this.Pah = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SwitchInteract]按下交互，同时触发按下探索工具"), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(this.ZYf, !0)) : this.Pah && (this.Pah = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SwitchInteract]抬起交互，同时触发抬起探索工具"), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(this.ZYf, !1))
     }
     Bah(t) {
         if (this.IsSwitchInteractOpen)

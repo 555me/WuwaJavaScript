@@ -35,7 +35,7 @@ class HonamiStoryLevelPowerItem extends UiPanelBase_1.UiPanelBase {
 }
 class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.H61 = e, this.d0m = !1, this.Xpm = !1, this.Ypm = 0, this.zpm = 0, this.Jpm = 0, this.Zpm = !1, this.SPe = void 0, this.evm = void 0, this.wY = 0, this.m7m = void 0, this._em = () => {
+        super(), this.H61 = e, this.d0m = !1, this.Xpm = !1, this.Ypm = 0, this.zpm = 0, this.Jpm = 0, this.Zpm = !1, this.SPe = void 0, this.evm = void 0, this.wY = 0, this.g9m = void 0, this._em = () => {
             if (!this.H61) {
                 var t = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().LifeSupportLevel;
                 if (t < ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().GetLifeSupportMaxLevel()) {
@@ -112,13 +112,13 @@ class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.m7m = new HonamiStoryLevelPowerItem, await this.m7m.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
+        this.g9m = new HonamiStoryLevelPowerItem, await this.g9m.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
     }
     OnStart() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow() {
-        this.d0m = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(!1)?.GetPreGuideQuestFinishState() ?? !1, this.m7m?.RefreshPowerVisible(this.d0m), this.RefreshLifeSupport(), this.RefreshPowerLevel(!1, !1, 0, 0), this.CheckCanUpgrade(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryLifeSupportLevelUp, this.Ymm)
+        this.d0m = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(!1)?.GetPreGuideQuestFinishState() ?? !1, this.g9m?.RefreshPowerVisible(this.d0m), this.RefreshLifeSupport(), this.RefreshPowerLevel(!1, !1, 0, 0), this.CheckCanUpgrade(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryLifeSupportLevelUp, this.Ymm)
     }
     OnBeforeHide() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryLifeSupportLevelUp, this.Ymm)

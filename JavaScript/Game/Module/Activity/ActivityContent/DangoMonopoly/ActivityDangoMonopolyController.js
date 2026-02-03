@@ -34,20 +34,20 @@ class ActivityDangoMonopolyController extends ActivityControllerBase_1.ActivityC
         return this.Data = new ActivityDangoMonopolyData_1.ActivityDangoMonopolyData, this.Data
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(27158, o => {
+        Net_1.Net.Register(18142, o => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "$Uc", ["", o]), this.Data?.ProtoTaskUpdateNotify(o.CJ_)
-        }), Net_1.Net.Register(19724, o => {
+        }), Net_1.Net.Register(26388, o => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "TBc", ["", o]), this.Data?.ProtoSceneGridInfoNotify(o)
-        }), Net_1.Net.Register(20011, o => {
+        }), Net_1.Net.Register(17025, o => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "qa1", ["", o]), this.Data?.ProtoTaskAddNotify(o.CJ_)
-        }), Net_1.Net.Register(28741, o => {
+        }), Net_1.Net.Register(19180, o => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "Ga1", ["", o]), this.Data?.ProtoTaskRemoveNotify(o.B6n)
-        }), Net_1.Net.Register(20547, o => {
+        }), Net_1.Net.Register(19598, o => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "Yp1", ["", o]), this.Data?.ProtoRewardNotify(o)
         })
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(27158), Net_1.Net.UnRegister(19724), Net_1.Net.UnRegister(20011), Net_1.Net.UnRegister(28741), Net_1.Net.UnRegister(20547)
+        Net_1.Net.UnRegister(18142), Net_1.Net.UnRegister(26388), Net_1.Net.UnRegister(17025), Net_1.Net.UnRegister(19180), Net_1.Net.UnRegister(19598)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.Jn_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.vB1)
@@ -68,32 +68,32 @@ class ActivityDangoMonopolyController extends ActivityControllerBase_1.ActivityC
     async RequestReceiveTaskReward(o) {
         var e = this.Data,
             t = Protocol_1.Aki.Protocol.lPc.create(),
-            e = (t.w6n = e?.Id ?? 0, t.B6n = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "lPc", ["", t]), await Net_1.Net.CallAsync(18183, t));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "_Pc", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28231)
+            e = (t.w6n = e?.Id ?? 0, t.B6n = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "lPc", ["", t]), await Net_1.Net.CallAsync(26366, t));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "_Pc", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15633)
     }
     async RequestReceiveBoardReward(o) {
         var e = this.Data,
             t = Protocol_1.Aki.Protocol.aPc.create(),
-            t = (t.w6n = e?.Id ?? 0, t.pPc = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "aPc", ["", t]), await Net_1.Net.CallAsync(20364, t));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "hPc", ["", t]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 15321) || (e?.ProtoReceiveBoardRewardResponse(o), this.RefreshActivityRedDot())
+            t = (t.w6n = e?.Id ?? 0, t.pPc = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "aPc", ["", t]), await Net_1.Net.CallAsync(16261, t));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "hPc", ["", t]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 27151) || (e?.ProtoReceiveBoardRewardResponse(o), this.RefreshActivityRedDot())
     }
     async RequestReceiveGridReward() {
         var o = this.Data,
             e = Protocol_1.Aki.Protocol.nPc.create(),
-            e = (e.w6n = o?.Id ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "nPc", ["", e]), await Net_1.Net.CallAsync(21826, e));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "sPc", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20548) || o?.ProtoReceiveGridRewardResponse()
+            e = (e.w6n = o?.Id ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "nPc", ["", e]), await Net_1.Net.CallAsync(28731, e));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "sPc", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 23021) || o?.ProtoReceiveGridRewardResponse()
     }
     async RequestDice() {
         var o = this.Data,
             e = Protocol_1.Aki.Protocol.rPc.create(),
-            e = (e.w6n = o?.Id ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "rPc", ["", e]), await Net_1.Net.CallAsync(18401, e));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "oPc", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28290, !1) ? o?.SetIsDangoMoveProcess(!1) : (o?.ProtoDiceResponse(e), this.RefreshActivityRedDot())
+            e = (e.w6n = o?.Id ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "rPc", ["", e]), await Net_1.Net.CallAsync(22127, e));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "oPc", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 16997, !1) ? o?.SetIsDangoMoveProcess(!1) : (o?.ProtoDiceResponse(e), this.RefreshActivityRedDot())
     }
     async RequestEnterNextBoard() {
         var o = this.Data,
             e = Protocol_1.Aki.Protocol.bBc.create(),
-            e = (e.w6n = o?.Id ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "bBc", ["", e]), await Net_1.Net.CallAsync(25026, e));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "LBc", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 19086) || (o?.ProtoEnterNextBoardResponse(e), this.RefreshActivityRedDot())
+            e = (e.w6n = o?.Id ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "bBc", ["", e]), await Net_1.Net.CallAsync(16120, e));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "LBc", ["", e]), ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 22079) || (o?.ProtoEnterNextBoardResponse(e), this.RefreshActivityRedDot())
     }
 }
 exports.ActivityDangoMonopolyController = ActivityDangoMonopolyController;

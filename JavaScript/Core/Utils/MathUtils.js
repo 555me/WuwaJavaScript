@@ -455,28 +455,28 @@ class MathUtils {
     static VectorDistance(t, a) {
         return Math.sqrt(this.VectorDistanceSquared(t, a))
     }
-    static uRm() {
+    static MRm() {
         let t = void 0;
-        return this.cRm.length && (t = this.cRm.pop())?.Reset(), t = t || Vector_1.Vector.Create()
+        return this.ERm.length && (t = this.ERm.pop())?.Reset(), t = t || Vector_1.Vector.Create()
     }
-    static dRm(t) {
-        t.Reset(), this.cRm.push(t)
+    static IRm(t) {
+        t.Reset(), this.ERm.push(t)
     }
-    static mRm() {
+    static TRm() {
         let t = void 0;
-        return this.fRm.length && (t = this.fRm.pop())?.Reset(), t = t || Rotator_1.Rotator.Create()
+        return this.bRm.length && (t = this.bRm.pop())?.Reset(), t = t || Rotator_1.Rotator.Create()
     }
-    static gRm(t) {
-        t.Reset(), this.fRm.push(t)
+    static RRm(t) {
+        t.Reset(), this.bRm.push(t)
     }
     static ExecWithTmpVectorAndRotator(a, i, t) {
         var r = [],
             e = [];
-        for (let t = 0; t < a; t++) r.push(this.uRm());
-        for (let t = 0; t < i; t++) e.push(this.mRm());
+        for (let t = 0; t < a; t++) r.push(this.MRm());
+        for (let t = 0; t < i; t++) e.push(this.TRm());
         t(r, e);
-        for (let t = 0; t < a; t++) this.dRm(r[t]);
-        for (let t = 0; t < i; t++) this.gRm(e[t])
+        for (let t = 0; t < a; t++) this.IRm(r[t]);
+        for (let t = 0; t < i; t++) this.RRm(e[t])
     }
     static GetSpiralGrid(t, a) {
         let i = t;
@@ -526,5 +526,5 @@ class MathUtils {
             r = this.cz;
         return r.DeepCopy(a), r.SubtractionEqual(t).Normalize(), t.AdditionEqual(r.MultiplyEqual(i))
     }
-}(exports.MathUtils = MathUtils).MaxFloat = 3402823466e29, MathUtils.Int32Max = 2147483647, MathUtils.Int16Max = 32767, MathUtils.SmallNumber = 1e-8, MathUtils.KindaSmallNumber = 1e-4, MathUtils.LargeNumber = 1e50, MathUtils.MillisecondToSecond = .001, MathUtils.SecondToMillisecond = 1e3, MathUtils.CircumradiusRatio = 4, MathUtils.RadToDeg = exports.PI_DEG / Math.PI, MathUtils.DegToRad = Math.PI / exports.PI_DEG, MathUtils.DefaultTransform = new UE.Transform, MathUtils.DefaultTransformDouble = new UE.TransformDouble, MathUtils.DefaultTransformProxy = Transform_1.Transform.Create(), MathUtils.cz = Vector_1.Vector.Create(), MathUtils.fz = Vector_1.Vector.Create(), MathUtils.pz = Vector_1.Vector.Create(), MathUtils.CommonTempVector = Vector_1.Vector.Create(), MathUtils.CommonTempRotator = Rotator_1.Rotator.Create(), MathUtils.CommonTempQuat = Quat_1.Quat.Create(), MathUtils.az = Quat_1.Quat.Create(), MathUtils.cRm = [], MathUtils.fRm = [];
+}(exports.MathUtils = MathUtils).MaxFloat = 3402823466e29, MathUtils.Int32Max = 2147483647, MathUtils.Int16Max = 32767, MathUtils.SmallNumber = 1e-8, MathUtils.KindaSmallNumber = 1e-4, MathUtils.LargeNumber = 1e50, MathUtils.MillisecondToSecond = .001, MathUtils.SecondToMillisecond = 1e3, MathUtils.CircumradiusRatio = 4, MathUtils.RadToDeg = exports.PI_DEG / Math.PI, MathUtils.DegToRad = Math.PI / exports.PI_DEG, MathUtils.DefaultTransform = new UE.Transform, MathUtils.DefaultTransformDouble = new UE.TransformDouble, MathUtils.DefaultTransformProxy = Transform_1.Transform.Create(), MathUtils.cz = Vector_1.Vector.Create(), MathUtils.fz = Vector_1.Vector.Create(), MathUtils.pz = Vector_1.Vector.Create(), MathUtils.CommonTempVector = Vector_1.Vector.Create(), MathUtils.CommonTempVector2 = Vector_1.Vector.Create(), MathUtils.CommonTempRotator = Rotator_1.Rotator.Create(), MathUtils.CommonTempQuat = Quat_1.Quat.Create(), MathUtils.az = Quat_1.Quat.Create(), MathUtils.ERm = [], MathUtils.bRm = [];
 //# sourceMappingURL=MathUtils.js.map

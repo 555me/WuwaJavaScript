@@ -41,7 +41,7 @@ class StareActionInfo {
 exports.StareActionInfo = StareActionInfo;
 class NpcSightController {
     constructor(t) {
-        this.Entity = void 0, this.ActorComp = void 0, this.AnimComp = void 0, this.PerformComp = void 0, this.StareActionStackMap = new Map, this.TarActionType = -1, this.CurActionType = -1, this.LockedStareActionTypeSet = new Set, this.LockActionType = -1, this.DisableSightTarget = !1, this.Entity = t, this.ActorComp = this.Entity.GetComponent(2), this.AnimComp = this.Entity.GetComponent(45), this.PerformComp = this.Entity.GetComponent(197)
+        this.Entity = void 0, this.ActorComp = void 0, this.AnimComp = void 0, this.PerformComp = void 0, this.StareActionStackMap = new Map, this.TarActionType = -1, this.CurActionType = -1, this.LockedStareActionTypeSet = new Set, this.LockActionType = -1, this.DisableSightTarget = !1, this.Entity = t, this.ActorComp = this.Entity.GetComponent(2), this.AnimComp = this.Entity.GetComponent(47), this.PerformComp = this.Entity.GetComponent(199)
     }
     Init() {
         this.PerformComp?.HandleCachedStareAction()

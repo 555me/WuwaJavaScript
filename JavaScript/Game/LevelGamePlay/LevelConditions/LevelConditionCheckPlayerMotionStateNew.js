@@ -11,7 +11,7 @@ class LevelConditionCheckPlayerMotionStateNew extends LevelGeneralBase_1.LevelCo
         if (!e) return !1;
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 7, "[CheckPlayerMotionState]无法获取当前角色"), !1;
-        var r = t.Entity.GetComponent(184);
+        var r = t.Entity.GetComponent(186);
         if (!r) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 7, "[CheckPlayerMotionState]无法获取当前角色UnifiedState组件"), !1;
         let i = !1,
             n = !1;
@@ -50,7 +50,7 @@ class LevelConditionCheckPlayerMotionStateNew extends LevelGeneralBase_1.LevelCo
                 n = !0
         }
         if (n) {
-            var s = t.Entity.GetComponent(215);
+            var s = t.Entity.GetComponent(217);
             if (!s) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 7, "[CheckPlayerMotionState]无法获取当前角色CharacterGameplayTag组件"), !1;
             switch (e.MotionState) {
                 case "SwitchSkill":

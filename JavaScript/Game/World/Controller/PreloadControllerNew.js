@@ -147,7 +147,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         (u = new PreloadDefine_1.EntityAssetElement(e)).LoadState = 0, u.Promise = a.Promise, u.AddCallback(t), u.MainAsset.AddObjectCallback = (e, o) => {
             r.HoldPreloadObject.AddEntityAsset(i.GetCreatureDataId(), e)
         };
-        var o = e.Entity.GetComponent(3),
+        var o = e.Entity.GetComponent(1),
             c = i.GetModelConfig();
         if (o?.SetupReplacement(c, u), r.AddEntityAsset(i.GetCreatureDataId(), u), i.ModelBlueprintPath) {
             o = i.GetPbEntityInitData();
@@ -158,7 +158,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         o = new GameModePromise_1.GameModePromise, ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主要资源", ["CreatureDataId", u?.CreatureDataComponent?.GetCreatureDataId()], ["EntityId", e.Entity?.Id], ["ModelId", i?.GetModelId()], ["Dis", c?.描述], ["BP", c?.蓝图.ToAssetPathName()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o), t = await o.Promise;
         if (_?.Stop(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载主要资源失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()]), u.DoCallback(2), l?.Stop(), n.Stop(), 2;
         if (!e?.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        var c = e.Entity.GetComponent(230),
+        var c = e.Entity.GetComponent(232),
             C = (c && (c.InitPreload(u), await c.InitMorph()), new Array);
         switch (d?.Start(), i.GetEntityConfigType()) {
             case Protocol_1.Aki.Protocol.rLs.F6n:
@@ -199,17 +199,17 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         let v = P.BulletAssetMap.size;
         if (v)
             for (const [L, I] of P.BulletAssetMap) {
-                var D, h = new GameModePromise_1.GameModePromise;
-                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && (D = P.IndexMapping.get(L), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载子弹资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["bulletId", D], ["\nAssets", "\n" + Array.from(I.AssetPathSet).map(e => "" + e).join("\n")]), this.LoadAssetAsync(I, u.LoadPriority, !1, h, e => {
+                var D, M = new GameModePromise_1.GameModePromise;
+                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && (D = P.IndexMapping.get(L), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载子弹资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["bulletId", D], ["\nAssets", "\n" + Array.from(I.AssetPathSet).map(e => "" + e).join("\n")]), this.LoadAssetAsync(I, u.LoadPriority, !1, M, e => {
                     --v || f?.Stop(), e || (e = P.IndexMapping.get(L), Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载子弹失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["BulletId", e]))
-                }), C.push(h.Promise)
+                }), C.push(M.Promise)
             } else f?.Stop();
         t = await Promise.all(C);
         if (!e.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
         if (i.GetRemoveState()) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        let M = !0;
-        for (const S of t) S || (M = !1);
-        return M ? (a.SetResult(3), i.SetPreloadFinished(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreloadEntityFinished, e), u.DoCallback(3), l?.Stop(), n.Stop(), a.Promise) : (u.DoCallback(2), l?.Stop(), n.Stop(), 2)
+        let h = !0;
+        for (const S of t) S || (h = !1);
+        return h ? (a.SetResult(3), i.SetPreloadFinished(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreloadEntityFinished, e), u.DoCallback(3), l?.Stop(), n.Stop(), a.Promise) : (u.DoCallback(2), l?.Stop(), n.Stop(), 2)
     }
     static RemoveEntity(e) {
         var o, t = ModelManager_1.ModelManager.PreloadModelNew,
@@ -233,31 +233,35 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         if (!t) return 3;
         if (this.hI1(o, t), 0 === t.AssetPathSet.size) return 3;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 开始", ["id", e], ["length", t.AssetPathSet.size]);
-        o = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(t, 101, !1, o), t = await o.Promise;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 结束", ["id", e], ["result", t]), t ? 3 : 2
+        o = new GameModePromise_1.GameModePromise;
+        this.LoadAssetAsync(t, 101, !1, o);
+        let r = await o.Promise;
+        return r && (this.QUg(e, t), o = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(t, 101, !1, o), r = await o.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 结束", ["id", e], ["result", r]), r ? 3 : 2
     }
     static hI1(e, o) {
-        var t, r = ModelManager_1.ModelManager.PreloadModelNew;
-        let a = void 0,
-            i = !1;
-        for (const s of e)
-            if ("SetPlotMode" === s.Name) {
-                var n = s.Params;
-                a = n.Mode
-            } else if ("ShowTalk" === s.Name) {
-            if ("LevelA" === a || "LevelB" === a) {
-                var l, n = s.Params,
-                    _ = n.SequenceDataAsset;
-                if (_ && (i = !0, r.PlotAssetManager.AddPath(o, _)), "LevelB" === a) {
-                    const f = [];
-                    n.TalkItems.forEach(e => {
-                        e.TidTalk && e.PlayVoice && f.push(e.TidTalk)
+        var t = ModelManager_1.ModelManager.PreloadModelNew;
+        let r = void 0;
+        for (const l of e)
+            if ("SetPlotMode" === l.Name) {
+                var a = l.Params;
+                r = a.Mode
+            } else if ("ShowTalk" === l.Name) {
+            if ("LevelA" === r || "LevelB" === r) {
+                var i, a = l.Params,
+                    n = a.SequenceDataAsset;
+                if (n && t.PlotAssetManager.AddPath(o, n), "LevelB" === r) {
+                    const _ = [];
+                    a.TalkItems.forEach(e => {
+                        e.TidTalk && e.PlayVoice && _.push(e.TidTalk)
                     });
-                    for (const d of f) StringUtils_1.StringUtils.IsEmpty(d) || (l = PlotAudioById_1.configPlotAudioById.GetConfig(d)) && l.GenLipSync && (l = PlotAudioModel_1.PlotAudioModel.GetAudioMouthAnimName(l), r.PlotAssetManager.AddPath(o, l))
+                    for (const s of _) StringUtils_1.StringUtils.IsEmpty(s) || (i = PlotAudioById_1.configPlotAudioById.GetConfig(s)) && i.GenLipSync && (i = PlotAudioModel_1.PlotAudioModel.GetAudioMouthAnimName(i), t.PlotAssetManager.AddPath(o, i))
                 }
             }
-        } else "PlaySequenceData" === s.Name && (_ = s.Params.Path) && (i = !0, r.PlotAssetManager.AddPath(o, _));
-        i && (e = ModelManager_1.ModelManager.SequenceModel.SeqMainCharacterModelConfig.网格体?.ToAssetPathName(), t = ModelManager_1.ModelManager.SequenceModel.SeqMainCharacterModelConfig.蓝图?.ToAssetPathName(), r.PlotAssetManager.AddPath(o, e), r.PlotAssetManager.AddPath(o, t))
+        } else "PlaySequenceData" === l.Name && (n = l.Params.Path) && t.PlotAssetManager.AddPath(o, n)
+    }
+    static QUg(e, o) {
+        var t, r = ModelManager_1.ModelManager.PreloadModelNew;
+        for (const a of r.PlotAssetManager.GetAllLoadedAssets(e)) a.IsA(UE.BP_SequenceData_C.StaticClass()) && (t = a).NeedSwitchMainCharacter && t.GeneratedData && (1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? (r.PlotAssetManager.AddPath(o, t.GeneratedData.MalePlayerBP.ToAssetPathName()), r.PlotAssetManager.AddPath(o, t.GeneratedData.MaleMesh.ToAssetPathName())) : 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() && (r.PlotAssetManager.AddPath(o, t.GeneratedData.FemalePlayerBP.ToAssetPathName()), r.PlotAssetManager.AddPath(o, t.GeneratedData.FemaleMesh.ToAssetPathName())))
     }
     static sI1(e) {
         var o = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.RemovePlotAssetElement(e);

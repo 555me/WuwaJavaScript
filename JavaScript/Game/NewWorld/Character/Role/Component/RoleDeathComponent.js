@@ -20,6 +20,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     FormationDataController_1 = require("../../../../Module/Abilities/FormationDataController"),
     CombatMessage_1 = require("../../../../Module/CombatMessage/CombatMessage"),
+    SceneTeamController_1 = require("../../../../Module/SceneTeam/SceneTeamController"),
     TeleportController_1 = require("../../../../Module/Teleport/TeleportController"),
     BaseDeathComponent_1 = require("../../Common/Component/Abilities/BaseDeathComponent"),
     CharacterAttributeTypes_1 = require("../../Common/Component/Abilities/CharacterAttributeTypes"),
@@ -32,7 +33,7 @@ let RoleDeathComponent = class RoleDeathComponent extends BaseDeathComponent_1.B
             var t, e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0);
             if (this.m1t && this.m1t.HasBuffAuthority()) {
                 this.m1t.TriggerEvents(14, this.m1t, {});
-                for (const i of e.values()) this.Entity.Id !== i.Id && i.Valid && ((t = i.Entity.GetComponent(201)).IsDead() || t.m1t?.TriggerEvents(15, this.m1t, {}))
+                for (const i of e.values()) this.Entity.Id !== i.Id && i.Valid && ((t = i.Entity.GetComponent(203)).IsDead() || t.m1t?.TriggerEvents(15, this.m1t, {}))
             }
             EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadEnd), this.IsDead() && ModelManager_1.ModelManager.SceneTeamModel.RoleDeathEnded(this.Entity.Id)
         }, this.ResetDrowning = () => {
@@ -43,13 +44,13 @@ let RoleDeathComponent = class RoleDeathComponent extends BaseDeathComponent_1.B
             this.m1t.AddBuff(CharacterBuffIds_1.buffId.AfterDrownRecoverStrength, {
                 InstigatorId: this.m1t.CreatureDataId,
                 Reason: "溺水蒙太奇后添加"
-            }), this.Xte.RemoveTag(191377386), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDrown, !1), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrown, !1), ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (t = ModelManager_1.ModelManager.FormationDataModel.GetLastPositionOnLand(), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (this.bin = !0, e = new Protocol_1.Aki.Protocol.Ne_, t && ((i = Protocol_1.Aki.Protocol.Gks.create()).X = t.X, i.Y = t.Y, i.Z = t.Z, e.rdu = i), CombatMessage_1.CombatNet.Send(16972, this.Entity, e)) : t && TeleportController_1.TeleportController.TeleportToPositionNoLoading(t.ToUeVector(), void 0, "DrowningPunishment").finally(this.qin)), this.HBr.ResetCharState();
-            var t, e, i = this.Entity.CheckGetComponent(201);
+            }), this.Xte.RemoveTag(191377386), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDrown, !1), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrown, !1), ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (t = ModelManager_1.ModelManager.FormationDataModel.GetLastPositionOnLand(), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (this.bin = !0, e = new Protocol_1.Aki.Protocol.Ne_, t && ((i = Protocol_1.Aki.Protocol.Gks.create()).X = t.X, i.Y = t.Y, i.Z = t.Z, e.rdu = i), CombatMessage_1.CombatNet.Send(16552, this.Entity, e)) : t && TeleportController_1.TeleportController.TeleportToPositionNoLoading(t.ToUeVector(), void 0, "DrowningPunishment").finally(this.qin)), this.HBr.ResetCharState();
+            var t, e, i = this.Entity.CheckGetComponent(203);
             i.IsDead() && i.OnDeathEnded()
         }
     }
     OnInit() {
-        return this.n$t = this.Entity.GetComponent(3), this.u1t = this.Entity.CheckGetComponent(0), this.Xte = this.Entity.GetComponent(215), this.tRr = this.Entity.GetComponent(41), this.m1t = this.Entity.GetComponent(183), this.HBr = this.Entity.GetComponent(184), this.$te = this.Entity.GetComponent(182), this.aTu = this.Entity.GetComponent(306), !0
+        return this.n$t = this.Entity.GetComponent(3), this.u1t = this.Entity.CheckGetComponent(0), this.Xte = this.Entity.GetComponent(217), this.tRr = this.Entity.GetComponent(43), this.m1t = this.Entity.GetComponent(185), this.HBr = this.Entity.GetComponent(186), this.$te = this.Entity.GetComponent(184), this.aTu = this.Entity.GetComponent(308), !0
     }
     OnStart() {
         return !!super.OnStart() && (this.u1t.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead && this.ExecuteDeath(void 0), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.ResetDrowning), !0)
@@ -62,11 +63,11 @@ let RoleDeathComponent = class RoleDeathComponent extends BaseDeathComponent_1.B
     }
     ExecuteDeath(t) {
         if (!super.ExecuteDeath(t)) return !1;
-        if (this.m1t?.RemoveBuffByEffectType(36, "实体死亡移除冰冻buff"), this.Xte?.AddTag(1008164187), this.tRr?.StopAllSkills("RoleDeathComponent.ExecuteDeath"), this.HBr?.Valid && this.Entity.IsInit) {
+        if (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadBefore), this.m1t?.RemoveBuffByEffectType(36, "实体死亡移除冰冻buff"), this.Xte?.AddTag(1008164187), this.tRr?.StopAllSkills("RoleDeathComponent.ExecuteDeath"), this.HBr?.Valid && this.Entity.IsInit) {
             switch (this.HBr.ResetCharState(), this.HBr.PositionState) {
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Air:
                     var e = this.HBr.MoveState;
-                    e === CharacterUnifiedStateTypes_1.ECharMoveState.Glide ? this.Entity.GetComponent(62)?.ExitGlideState("Death") : e === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && this.Entity.GetComponent(62)?.ExitSoarState(3, "Death");
+                    e === CharacterUnifiedStateTypes_1.ECharMoveState.Glide ? this.Entity.GetComponent(64)?.ExitGlideState("Death") : e === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && this.Entity.GetComponent(64)?.ExitSoarState(3, "Death");
                     break;
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Climb:
                     this.Entity.GetComponent(3)?.Actor.KuroSetMovementMode({
@@ -103,19 +104,19 @@ let RoleDeathComponent = class RoleDeathComponent extends BaseDeathComponent_1.B
             for (const e of this.Plr) t.RemoveMaterialControllerData(e)
     }
     static DrownNotify(t, e) {
-        t = t?.CheckGetComponent(201);
+        t = t?.CheckGetComponent(203);
         t && (t.PlayDeathMontageWithType(1), t.m1t?.HasBuffAuthority()) && t.m1t.RemoveBuffByEffectType(36, "溺水移除冰冻buff")
     }
     Drowning() {
         var t, e;
-        this.IsDrowning() || (this.Entity.CheckGetComponent(215).AddTag(191377386), t = (e = this.Entity.CheckGetComponent(182)).GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life), this.m1t.AddBuff(CharacterBuffIds_1.buffId.DrownPunishment, {
+        this.IsDrowning() || (this.Entity.CheckGetComponent(217).AddTag(191377386), t = (e = this.Entity.CheckGetComponent(184)).GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life), this.m1t.AddBuff(CharacterBuffIds_1.buffId.DrownPunishment, {
             InstigatorId: this.m1t.CreatureDataId,
             Reason: "溺水流程添加"
-        }), e = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life), this.PlayDeathMontageWithType(1, this.DrowningPunishment), this.m1t?.HasBuffAuthority() && this.m1t.RemoveBuffByEffectType(36, "溺水移除冰冻buff"), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure, 0 < t && e <= 0)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDrown, !0), CombatMessage_1.CombatNet.Send(28721, this.Entity, {})
+        }), e = e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life), this.PlayDeathMontageWithType(1, this.DrowningPunishment), this.m1t?.HasBuffAuthority() && this.m1t.RemoveBuffByEffectType(36, "溺水移除冰冻buff"), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure, 0 < t && e <= 0)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDrown, !0), CombatMessage_1.CombatNet.Send(16754, this.Entity, {})
     }
     IsDrowning() {
         return this.Xte?.HasTag(191377386) ?? !1
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("VFn", !0)], RoleDeathComponent, "DrownNotify", null), RoleDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], RoleDeathComponent), exports.RoleDeathComponent = RoleDeathComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("VFn", !0)], RoleDeathComponent, "DrownNotify", null), RoleDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(203)], RoleDeathComponent), exports.RoleDeathComponent = RoleDeathComponent;
 //# sourceMappingURL=RoleDeathComponent.js.map

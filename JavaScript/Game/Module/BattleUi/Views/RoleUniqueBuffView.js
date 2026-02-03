@@ -24,7 +24,7 @@ class RoleUniqueBuffView extends BattleVisibleChildView_1.BattleVisibleChildView
         }
     }
     OnStart() {
-        super.OnStart(), this.InitChildType(41), this.E4u();
+        super.OnStart(), this.InitChildType(43), this.E4u();
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("RoleUniqueBuffItemCount");
         this.mkn.Init(this.RootItem, e, !1, !0, !0, this.S4u.GetRootItem()), this.Ore()
     }

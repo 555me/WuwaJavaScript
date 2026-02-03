@@ -68,7 +68,7 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
         var t = new Array;
         if (e.EnableLevels)
             for (const i of e.EnableLevels) t.push(this.FCc(i));
-        if (t.length = 0, e.DisableLevels)
+        if (e.DisableLevels)
             for (const s of e.DisableLevels) t.push(this.NCc(s));
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelEnvChange, 4), this.fj1(e.EnableLevels, e.DisableLevels), await Promise.all(t), Global_1.Global.BaseCharacter?.CharacterActorComponent?.RefreshCurrentFloor(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible SetVisibleImp结束")
     }
@@ -107,7 +107,7 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
             $$_: e,
             j$_: t
         });
-        Net_1.Net.Call(23994, e, e => {})
+        Net_1.Net.Call(26832, e, e => {})
     }
 }
 exports.SubLevelVisibleAssistant = SubLevelVisibleAssistant;

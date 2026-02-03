@@ -20,7 +20,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
         super(...arguments), this.p7l = e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23797), e = {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18614), e = {
                 ButtonTextId: "ConfirmBox_250_ButtonText_0",
                 DescriptionTextId: void 0,
                 IsTimeDownCloseView: !1,
@@ -45,10 +45,10 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
         return "UiItem_ActivityRoleSkinOntrial"
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(23797, this.p7l)
+        Net_1.Net.Register(18614, this.p7l)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(23797)
+        Net_1.Net.UnRegister(18614)
     }
     static CheckIfInRoleSkinTrialInstance() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
@@ -57,8 +57,8 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
     }
     static RequestRoleSkinTrailInstanceReward(r, n) {
         var e = new Protocol_1.Aki.Protocol.bv_;
-        e.v7l = n, Net_1.Net.Call(16387, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21634), e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)) && (e.FinishRewardById(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "[角色皮肤试用活动]试用副本奖励领取成功", ["id", n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r))
+        e.v7l = n, Net_1.Net.Call(15203, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17138), e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)) && (e.FinishRewardById(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "[角色皮肤试用活动]试用副本奖励领取成功", ["id", n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r))
         })
     }
     static EnterRoleTrialDungeonDirectly(e, r, n) {
@@ -70,7 +70,7 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
     }
     static RequestRoleSkinTrialUiEndPush() {
         var e = Protocol_1.Aki.Protocol.Wp_.create();
-        Net_1.Net.Send(23705, e)
+        Net_1.Net.Send(19004, e)
     }
 }(exports.RoleSkinTrialController = RoleSkinTrialController).CurrentActivityId = 0;
 //# sourceMappingURL=RoleSkinTrialController.js.map

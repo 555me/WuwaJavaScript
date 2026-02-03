@@ -23,7 +23,7 @@ class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
             if (e && e === this.TreeId && this.InnerTimerType === i) {
                 var n = 1e3 * r;
                 switch (t) {
-                    case Protocol_1.Aki.Protocol.s3s.TNm:
+                    case Protocol_1.Aki.Protocol.s3s.H3m:
                         this.MYt += n;
                         break;
                     case Protocol_1.Aki.Protocol.s3s.Proto_Sub:
@@ -79,7 +79,7 @@ class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
                 this.HWc(e);
                 break;
             case 5:
-                this.Wdf(e)
+                this.Kff(e)
         }
     }
     bqa(e) {
@@ -104,7 +104,7 @@ class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
         var i;
         UiManager_1.UiManager.GetViewByName("GreatSwordCountDownView") && !ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing || (i = new GeneralLogicTreeDefine_1.ChallengeCountDownViewParams(this.MYt, this.wqa), UiManager_1.UiManager.OpenView("GreatSwordCountDownView", i)), this.LYt(e)
     }
-    Wdf(e) {
+    Kff(e) {
         UiManager_1.UiManager.GetViewByName("MotorcycleCountDownView") && !ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing || UiManager_1.UiManager.OpenView("MotorcycleCountDownView"), this.LYt(e)
     }
     GetRemainTime() {

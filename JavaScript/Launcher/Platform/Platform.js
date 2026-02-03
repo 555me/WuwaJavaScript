@@ -35,16 +35,16 @@ class Platform {
         return 2 === Platform.Type || 1 === Platform.Type
     }
     static set IsFakeCloudGame(t) {
-        this.ZWm = t
+        this.QKm = t
     }
     static IsCloudGame() {
-        return !!this.ZWm || this.lXi
+        return !!this.QKm || this.lXi
     }
     static IsCloudGameRunningHotPatch() {
         return this.t5l
     }
     static get CloudGamePlatform() {
-        return this.ZWm ? "Windows" : this.Vu_
+        return this.QKm ? "Windows" : this.Vu_
     }
     static set CloudGamePlatform(t) {
         this.Vu_ = t
@@ -57,7 +57,7 @@ class Platform {
     }
     static IsRedMagicDeviceLow() {
         var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceModel();
-        return t.includes("NX789J") || t.includes("NP05J")
+        return t.includes("NX789J") || t.includes("NP05J") || t.includes("NX799J") || t.includes("NX809J")
     }
     static IsRedMagicDeviceHigh() {
         return !1
@@ -107,5 +107,5 @@ class Platform {
     static CheckAssetPlatformInclude(t) {
         return UE.KuroActorSubsystem.CheckAssetPlatformInclude(t)
     }
-}(exports.Platform = Platform).kPt = !1, Platform.f8o = 0, Platform.lXi = !1, Platform.t5l = !1, Platform.Vu_ = "", Platform.ZWm = !1;
+}(exports.Platform = Platform).kPt = !1, Platform.f8o = 0, Platform.lXi = !1, Platform.t5l = !1, Platform.Vu_ = "", Platform.QKm = !1;
 //# sourceMappingURL=Platform.js.map

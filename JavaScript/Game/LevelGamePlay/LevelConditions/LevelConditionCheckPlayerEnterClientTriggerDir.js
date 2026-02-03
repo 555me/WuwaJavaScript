@@ -24,7 +24,7 @@ class LevelConditionCheckPlayerEnterClientTriggerDir extends LevelGeneralBase_1.
         var l = e.DirConfigs;
         if (!l || !t) return !1;
         if (5 !== t.Type) return !1;
-        var a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.TriggerEntityId ?? 0)?.Entity?.CheckGetComponent(89)?.GetRangeActor()?.K2_GetActorQuaternion();
+        var a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.TriggerEntityId ?? 0)?.Entity?.CheckGetComponent(91)?.GetRangeActor()?.K2_GetActorQuaternion();
         if (!a) return !1;
         MathUtils_1.MathUtils.CommonTempQuat.FromUeQuat(a);
         a = e.TargetType;

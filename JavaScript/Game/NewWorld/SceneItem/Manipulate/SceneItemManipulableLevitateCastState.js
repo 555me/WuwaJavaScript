@@ -18,8 +18,8 @@ const puerts_1 = require("puerts"),
     SPHERE_TRACE_RADIUS = 50,
     PROFILE_KEY = "[SceneItemManipulableLevitateCastState.GetTraceResult]";
 class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastState_1.SceneItemManipulableCastState {
-    constructor(t, e) {
-        super(t, e), this.xVs = void 0, this.Anr = -0, this.XWe = void 0, this.$We = void 0, this.bnr = 0, this.qnr = .033, this.Bnr = 0, this.Gnr = Vector_1.Vector.Create(), this.PVs = 0, this.wsr = 0, this.Asr = Vector_1.Vector.Create(), this.Psr = Vector_1.Vector.Create(), this.xsr = Vector_1.Vector.Create(), this.BVs = (t, e) => {
+    constructor(t, e, i) {
+        super(t, e, i), this.xVs = void 0, this.Anr = -0, this.XWe = void 0, this.$We = void 0, this.bnr = 0, this.qnr = .033, this.Bnr = 0, this.Gnr = Vector_1.Vector.Create(), this.PVs = 0, this.wsr = 0, this.Asr = Vector_1.Vector.Create(), this.Psr = Vector_1.Vector.Create(), this.xsr = Vector_1.Vector.Create(), this.BVs = (t, e) => {
             this.SceneItem?.SetState(1, "LevitateCastState OnHit")
         }, this.xVs = this.SceneItem.Config.ThrowCfg.MotionConfig, this.Anr = this.xVs.Velocity, this.XWe = Vector_1.Vector.Create();
         t = this.xVs.RenderTrajectoryConfig?.Time;
@@ -37,8 +37,8 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     }
     _Qs() {
         var t = Protocol_1.Aki.Protocol._$s.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.SceneItem.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(17680, t, t => {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29629)
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.SceneItem.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(19579, t, t => {
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22298)
         })
     }
     SetVelocityDirection(t) {

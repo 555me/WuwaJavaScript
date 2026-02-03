@@ -72,9 +72,9 @@ class HonamiStoryQuestView extends UiViewBase_1.UiViewBase {
     }
     Wjt() {
         var t, i, e, s;
-        this.s1m ? (t = this.s1m.Data) ? (i = t.IsInDungeon, this.Cef(t), this.GetText(8).SetText(t.GetDesc()), 0 === (s = t.GetRewardId()) ? (this.H3e.SetActive(!1), this.GetText(14).SetUIActive(!1)) : (e = 0 < (s = this.I2e(s)).length, this.H3e.RefreshByData(s), this.H3e.SetActive(e), this.GetText(14).SetUIActive(e)), this.p9t.SetActive(!1), i && 2 === t.TaskType && (s = t.IsFinished(), this.GetItem(11).SetUIActive(s), s || (this.b8t(t), this.p9t.SetEnableClick(!0), this.p9t.SetActive(!0))), i || 1 !== t.TaskType || (this.p9t.SetLocalTextNew("HonamiStory_MainTask_Tracking"), this.p9t.SetEnableClick(!1), this.p9t.SetActive(!0)), this.qfm(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryQuestView 没有任务数据") : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryQuestView 没有当前选中任务item")
+        this.s1m ? (t = this.s1m.Data) ? (i = t.IsInDungeon, this.bif(t), this.GetText(8).SetText(t.GetDesc()), 0 === (s = t.GetRewardId()) ? (this.H3e.SetActive(!1), this.GetText(14).SetUIActive(!1)) : (e = 0 < (s = this.I2e(s)).length, this.H3e.RefreshByData(s), this.H3e.SetActive(e), this.GetText(14).SetUIActive(e)), this.p9t.SetActive(!1), i && 2 === t.TaskType && (s = t.IsFinished(), this.GetItem(11).SetUIActive(s), s || (this.b8t(t), this.p9t.SetEnableClick(!0), this.p9t.SetActive(!0))), i || 1 !== t.TaskType || (this.p9t.SetLocalTextNew("HonamiStory_MainTask_Tracking"), this.p9t.SetEnableClick(!1), this.p9t.SetActive(!0)), this.qfm(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryQuestView 没有任务数据") : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryQuestView 没有当前选中任务item")
     }
-    Cef(t) {
+    bif(t) {
         var i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.GetNameKey()),
             e = this.GetText(3);
         let s = "";

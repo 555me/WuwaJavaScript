@@ -31,7 +31,7 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
     }
     static ApplyEffects(e) {
         var t = new Set,
-            r = e.GetComponent(183),
+            r = e.GetComponent(185),
             e = r?.BuffEffectManager;
         if (e)
             for (const s of e.FilterById(77))

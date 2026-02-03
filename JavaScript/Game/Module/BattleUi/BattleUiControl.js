@@ -38,21 +38,25 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
         return this.Pool.Clear(), !0
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLevelUp, this.TQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowTypeChange, this.lEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive, this.UQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUIPrefab, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.mWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.mWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeWalkOrRun, this.PQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetImageQuality, this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetResolution, this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetDisplayMode, this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged, this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.CQm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerConfigChanged, this.SQm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.pQm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupOpening, this.IJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiSpecialSkillEnableChanged, this.Dwc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLevelUp, this.TQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowTypeChange, this.lEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive, this.UQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUIPrefab, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.mWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.mWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeWalkOrRun, this.PQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetImageQuality, this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetResolution, this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetDisplayMode, this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged, this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.Wzm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerConfigChanged, this.Yzm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.Qzm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupOpening, this.IJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiSpecialSkillEnableChanged, this.Dwc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l);
         var e = ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.GetActionNames(),
             e = (InputDistributeController_1.InputDistributeController.BindActions(e, this.bMe), ModelManager_1.ModelManager.BattleUiModel.FormationPanelData);
-        e.RegisterInputHandler(0, CooperationController_1.CooperationController.FormationInputHandler), e.RegisterInputHandler(1, ControllerHolder_1.ControllerHolder.FishingController.FishingInputHandler), e.SetInputType(0), InputDistributeController_1.InputDistributeController.BindActions(e.GetActionNames(), this.gTn), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(0, this.wQe), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(18, this.BQe)
+        e.RegisterInputHandler(0, CooperationController_1.CooperationController.FormationInputHandler), e.RegisterInputHandler(1, ControllerHolder_1.ControllerHolder.FishingController.FishingInputHandler), e.RegisterInputHandler(2, ControllerHolder_1.ControllerHolder.SpringManorController.SpringManorInputHandler), e.SetInputType(0), InputDistributeController_1.InputDistributeController.BindActions(e.GetActionNames(), this.gTn), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(0, this.wQe), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(18, this.BQe)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLevelUp, this.TQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowTypeChange, this.lEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive, this.UQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUIPrefab, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.mWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.mWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeWalkOrRun, this.PQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQuality, this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetResolution, this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetDisplayMode, this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged, this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.CQm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.pQm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerConfigChanged, this.SQm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupOpening, this.IJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiSpecialSkillEnableChanged, this.Dwc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLevelUp, this.TQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowTypeChange, this.lEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive, this.UQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUIPrefab, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.mWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.mWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeWalkOrRun, this.PQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQuality, this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetResolution, this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetDisplayMode, this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged, this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.Wzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.Qzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerConfigChanged, this.Yzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupOpening, this.IJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiSpecialSkillEnableChanged, this.Dwc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l);
         var e = ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.GetActionNames();
         InputDistributeController_1.InputDistributeController.UnBindActions(e, this.bMe), InputDistributeController_1.InputDistributeController.UnBindActions(ModelManager_1.ModelManager.BattleUiModel.FormationPanelData.GetActionNames(), this.gTn), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(0, this.wQe), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(18, this.BQe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(24045, this.Omc), Net_1.Net.Register(19418, this.qmc)
+        Net_1.Net.Register(29448, this.Omc), Net_1.Net.Register(26378, this.qmc)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24045), Net_1.Net.UnRegister(19418)
+        Net_1.Net.UnRegister(29448), Net_1.Net.UnRegister(26378)
+    }
+    static RefreshWorldFormationInputType() {
+        var e = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData;
+        e && (ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() ? e.SetInputType(2) : e.SetInputType(0))
     }
     static async PreloadBattleViewFromLoading(e) {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "battleView preload start"), await this.Pool.Init(), await ModelManager_1.ModelManager.BattleUiModel.Preload(), e || (e = this.GetMainViewName(), BattleUiControl.bQe = await UiManager_1.UiManager.PreOpenViewAsync(e)), DamageUiManager_1.DamageUiManager.PreloadDamageView(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "battleView preload end"), !0
@@ -77,17 +81,16 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
         }
     }
     static GetMainViewName() {
-        var e;
-        return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e))?.InstSubType ? (e = GameMainViewStorage_1.GameMainViewStorage.HasRegisterMainViewInfo(e.InstSubType), UiModel_1.UiModel.MainViewName = e ? "CommonGameMainView" : "BattleView") : UiModel_1.UiModel.MainViewName = "BattleView") : UiModel_1.UiModel.MainViewName = "BattleView", UiModel_1.UiModel.MainViewName
+        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
+            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
+        return e?.InstSubType ? 12 === e.InstSubType || ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (e = GameMainViewStorage_1.GameMainViewStorage.HasRegisterMainViewInfo(e.InstSubType, e.WorldDungeonSubType), UiModel_1.UiModel.MainViewName = e ? "CommonGameMainView" : "BattleView") : UiModel_1.UiModel.MainViewName = "BattleView" : UiModel_1.UiModel.MainViewName = "BattleView", UiModel_1.UiModel.MainViewName
     }
     static GetMainViewProxy() {
-        if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) {
-            var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-                e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
-            if (e?.InstSubType) {
-                e = GameMainViewStorage_1.GameMainViewStorage.GetMainViewInfo(e.InstSubType);
-                if (e) return new e
-            }
+        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
+            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
+        if (e?.InstSubType && (12 === e.InstSubType || ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())) {
+            e = GameMainViewStorage_1.GameMainViewStorage.GetMainViewInfo(e.InstSubType, e.WorldDungeonSubType);
+            if (e) return new e
         }
     }
     static OpenMainView() {
@@ -123,7 +126,7 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
     }
     static ResetFocus() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e?.Valid && e.Entity.GetComponent(33).ResetFocus()
+        e?.Valid && e.Entity.GetComponent(34).ResetFocus()
     }
     static TryOpenPureMode() {
         const t = ModelManager_1.ModelManager.BattleUiModel?.PureModeData;
@@ -152,7 +155,7 @@ exports.BattleUiControl = BattleUiControl, (_a = BattleUiControl).kQe = Stats_1.
     [31, "RacingBetsMainView"],
     [36, "PhantomArenaBattleView"]
 ]), BattleUiControl.nye = () => {
-    ModelManager_1.ModelManager.BattleUiModel.OnWorldDone()
+    ModelManager_1.ModelManager.BattleUiModel.OnWorldDone(), BattleUiControl.RefreshWorldFormationInputType()
 }, BattleUiControl.xie = (e, t) => {
     BattleUiControl.kQe.Start(), ModelManager_1.ModelManager.BattleUiModel.OnChangeRole(e, t), BattleUiControl.kQe.Stop()
 }, BattleUiControl.GUe = (e, t) => {
@@ -180,11 +183,11 @@ exports.BattleUiControl = BattleUiControl, (_a = BattleUiControl).kQe = Stats_1.
     n && ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Valid && Info_1.Info.IsInKeyBoard() && e !== t && (n = ModelManager_1.ModelManager.InputModel.GetCurrentInputData()) && (e = n.GetActionNameByInputAction(InputEnums_1.EInputAction.走跑切换)) && (n = InputSettingsManager_1.InputSettingsManager.GetActionBinding(e)?.GetCurrentPlatformKey()?.GetKeyIconPath(), t ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ChangeWalk", `<texture=${n}/>`) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ChangeRun", `<texture=${n}/>`))
 }, BattleUiControl.xQe = () => {
     ModelManager_1.ModelManager.BattleUiModel.UpdateViewPortSize()
-}, BattleUiControl.SQm = e => {
+}, BattleUiControl.Yzm = e => {
     ModelManager_1.ModelManager.BattleUiModel.FormationData.RefreshFollowerConfig(e)
-}, BattleUiControl.CQm = e => {
+}, BattleUiControl.Wzm = e => {
     ModelManager_1.ModelManager.BattleUiModel.FormationData.AddFollower(e)
-}, BattleUiControl.pQm = () => {
+}, BattleUiControl.Qzm = () => {
     ModelManager_1.ModelManager.BattleUiModel.FormationData.RemoveFollower()
 }, BattleUiControl.xrh = e => {
     ModelManager_1.ModelManager.BattleUiModel.FormationData.ChangePlayerFollowerEnable(e)

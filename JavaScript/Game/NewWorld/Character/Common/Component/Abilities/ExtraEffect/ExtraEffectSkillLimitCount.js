@@ -12,14 +12,14 @@ class ExtraEffectSkillLimitCount extends ExtraEffectBase_1.BuffEffect {
         this.NXo = t[0].split("#"), this.OXo = t[1].split("#").map(t => Number(t)), 0 === Number(t[2] ?? 0) ? this.kXo = 0 : this.kXo = 1
     }
     OnCreated() {
-        var e = this.FXo().CheckGetComponent(218);
+        var e = this.FXo().CheckGetComponent(220);
         for (let t = 0; t < this.NXo.length; t++) {
             var s = Number(this.NXo[t]);
             e.IsSkillInCd(s), e.SetLimitCount(s, this.OXo[t])
         }
     }
     OnRemoved() {
-        var t = this.FXo().CheckGetComponent(218);
+        var t = this.FXo().CheckGetComponent(220);
         if (t)
             for (const s of this.NXo) {
                 var e = Number(s);

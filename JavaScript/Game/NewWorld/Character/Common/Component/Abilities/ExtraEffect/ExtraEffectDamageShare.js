@@ -40,7 +40,7 @@ class DamageShare extends ExtraEffectBase_1.BuffEffect {
         }
     }
     static GetShareRateMap(t, e) {
-        var r, i, s = t.GetComponent(183),
+        var r, i, s = t.GetComponent(185),
             t = s.BuffEffectManager.FilterById(18),
             a = new Map;
         for (const o of t) o.Check({}, s) && ([r, i] = o.Execute(e), void 0 !== r) && a.set(r, i + (a.get(r) ?? 0));

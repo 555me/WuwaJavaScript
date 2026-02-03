@@ -28,7 +28,7 @@ class TsAnimNotifyStateTurnModelBlackboard extends UE.KuroAnimNotifyState {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var a = t.CharacterActorComponent.Entity;
-        if (!a.GetComponent(186)?.Valid) return !1;
+        if (!a.GetComponent(188)?.Valid) return !1;
         a = a.Id;
         if (!this.TurnModelKey) return !1;
         a = ControllerHolder_1.ControllerHolder.BlackboardController.GetRotatorValueByEntity(a, this.TurnModelKey);
@@ -40,7 +40,7 @@ class TsAnimNotifyStateTurnModelBlackboard extends UE.KuroAnimNotifyState {
     K2_NotifyTick(t, r, e) {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
-        var a = t.CharacterActorComponent.Entity.GetComponent(186);
+        var a = t.CharacterActorComponent.Entity.GetComponent(188);
         if (!a?.Valid) return !1;
         t = this.ParamsMap.get(t);
         if (!t) return !1;
@@ -59,7 +59,7 @@ class TsAnimNotifyStateTurnModelBlackboard extends UE.KuroAnimNotifyState {
             s = this.ParamsMap.get(t);
         if (!s) return !1;
         this.ParamsMap.delete(t), this.TurnActorOnEnd && e.AddActorLocalRotation(s.TurnModel.ToUeRotator(), "TsAnimNotifyStateTurnModelBlackboard", !1);
-        t = a.GetComponent(186);
+        t = a.GetComponent(188);
         return !!t && (t.ResetModelQuat(), !0)
     }
     GetNotifyName() {

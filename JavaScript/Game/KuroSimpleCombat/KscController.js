@@ -9,6 +9,9 @@ const puerts_1 = require("puerts"),
     Protocol_1 = require("../../Core/Define/Net/Protocol"),
     ControllerBase_1 = require("../../Core/Framework/ControllerBase"),
     Net_1 = require("../../Core/Net/Net"),
+    Rotator_1 = require("../../Core/Utils/Math/Rotator"),
+    Vector_1 = require("../../Core/Utils/Math/Vector"),
+    MathUtils_1 = require("../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
     GlobalData_1 = require("../GlobalData"),
@@ -25,6 +28,7 @@ const puerts_1 = require("puerts"),
     KscEnv_1 = require("./KscEnv"),
     KscLog_1 = require("./KscLog"),
     KscUtil_1 = require("./KscUtil"),
+    MotorcycleArrowSubController_1 = require("./MA/MotorcycleArrowSubController"),
     SurvivorsRogueSubController_1 = require("./SR/SurvivorsRogueSubController"),
     TDPlayerController_1 = require("./TD/TDPlayer/TDPlayerController"),
     TowerDefenseSubController_1 = require("./TD/TowerDefenseSubController");
@@ -47,11 +51,11 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     static OnInit() {
         this.PauseTick();
         for (var [t, e] of this.DSd) e.Init(t);
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(25191, KuroSimpleCombatController.GKu), Net_1.Net.Register(26617, KuroSimpleCombatController.qSd), Net_1.Net.Register(28487, KuroSimpleCombatController.wId), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(27907, KuroSimpleCombatController.GKu), Net_1.Net.Register(26322, KuroSimpleCombatController.qSd), Net_1.Net.Register(22777, KuroSimpleCombatController.wId), !0
     }
     static OnClear() {
         for (const t of this.DSd.values()) t.Clear();
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(25191), Net_1.Net.UnRegister(26617), this.StopKscHeadStateManager(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(27907), Net_1.Net.UnRegister(26322), this.StopKscHeadStateManager(), !0
     }
     static OnLeaveLevel() {
         return this.StopKscHeadStateManager(), !0
@@ -144,7 +148,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     }
     static _Wu(e) {
         var t = Protocol_1.Aki.Protocol.Cwu.create();
-        t.pWc = e, Net_1.Net.Call(24110, t, t => {
+        t.pWc = e, Net_1.Net.Call(24373, t, t => {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "请求实体死亡异常", ["requestInfos", e], ["error", t?.Q4n])
         })
     }
@@ -187,7 +191,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
             i = {},
             s = Protocol_1.Aki.Protocol.MGd.create(),
             n = {};
-        n[3] = e, n[2] = o, s.vGd = n, i[t] = s, r.yGd = i, Net_1.Net.Send(28355, r)
+        n[3] = e, n[2] = o, s.vGd = n, i[t] = s, r.yGd = i, Net_1.Net.Send(21551, r)
     }
     static SetDebugOn(t) {
         this.IsDebug = t
@@ -207,13 +211,21 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     static StopKscHeadStateManager() {
         this.zjd && (UE.KSC_HeadStateManager.DestroyInstance(), this.zjd = void 0)
     }
+    static GmCreateEntity(t, e) {
+        var o, r = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetEntityPathById(t);
+        r ? (o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) ? (o = o.GetComponent(1)) ? (o = o.ActorLocationProxy.Addition(o.ActorForwardProxy.Multiply(e, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector), e = new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, o.ToUeVector(), Vector_1.Vector.OneVectorDouble), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity({
+            CreatureId: -1,
+            SimpleCombatId: t,
+            AssetPath: r,
+            PropertyId: 0,
+            Transform: e
+        })) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]baseActorComponent为空") : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]playerEntity为空") : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]实体资产路径不存在", ["simpleCombatId", t])
+    }
     static GmAddBuff(t, e) {
-        t = 0 === t ? this.GmGetPlayerEntityId() : t;
-        0 !== t && this.ModifyBuffAsync(t, !0, e)
+        0 === t && this.CurSubController instanceof MotorcycleArrowSubController_1.MotorcycleArrowSubController ? this.CurSubController.EffectManager.AddBuffEffect(e, void 0, !0) : 0 !== (t = 0 === t ? this.GmGetPlayerEntityId() : t) && this.ModifyBuffAsync(t, !0, e)
     }
     static GmRemoveBuff(t, e) {
-        t = 0 === t ? this.GmGetPlayerEntityId() : t;
-        0 !== t && this.ModifyBuffAsync(t, !1, e)
+        0 === t && this.CurSubController instanceof MotorcycleArrowSubController_1.MotorcycleArrowSubController ? this.CurSubController.EffectManager.RemovePlayerBuff(e) : 0 !== (t = 0 === t ? this.GmGetPlayerEntityId() : t) && this.ModifyBuffAsync(t, !1, e)
     }
     static GmGetPlayerEntityId() {
         return this.CurSubModel?.KscPlayerEntity?.EntityId_ ?? 0
@@ -224,10 +236,14 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     static GmPrintInfo() {
         this.CurSubController && this.CurSubController.GmPrintInfo()
     }
+    static GmCreateKSCWorld(t) {
+        this.CurSubController || (t = this.DSd.get(t)) && (this.CurSubController = t, this.ECd = !0, this.CurSubController.InitMap(), this.CurSubController.MapLoaded(), this.CurSubController.WorldDone(), this.ResumeTick())
+    }
 }
 exports.KuroSimpleCombatController = KuroSimpleCombatController, (_a = KuroSimpleCombatController).DSd = new Map([
     [0, new TowerDefenseSubController_1.TowerDefenseSubController],
-    [1, new SurvivorsRogueSubController_1.SurvivorsRogueSubController]
+    [1, new SurvivorsRogueSubController_1.SurvivorsRogueSubController],
+    [2, new MotorcycleArrowSubController_1.MotorcycleArrowSubController]
 ]), KuroSimpleCombatController.CurSubController = void 0, KuroSimpleCombatController.vbd = (0, puerts_1.$ref)(UE.NewArray(UE.KSC_MiniMapContext)), KuroSimpleCombatController.ECd = !1, KuroSimpleCombatController.ICd = !1, KuroSimpleCombatController.dYc = () => {
     if (_a.CurSubController = void 0, ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) {
         var t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType;

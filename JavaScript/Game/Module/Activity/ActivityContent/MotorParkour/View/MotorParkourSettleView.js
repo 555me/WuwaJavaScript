@@ -11,9 +11,9 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class MotorParkourSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.HMf = () => {
+        super(...arguments), this.nbf = () => {
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
-        }, this.jMf = () => {
+        }, this.sbf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController.IsNeedShowMotorParkourMainView = !0, ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController.LeaveInstanceDungeon()
         }
     }
@@ -38,8 +38,8 @@ class MotorParkourSettleView extends UiViewBase_1.UiViewBase {
             [16, UE.UIText],
             [17, UE.UIText]
         ], this.BtnBindInfo = [
-            [4, this.HMf],
-            [5, this.jMf]
+            [4, this.nbf],
+            [5, this.sbf]
         ]
     }
     OnBeforeShow() {

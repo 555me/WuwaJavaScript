@@ -47,6 +47,12 @@ class CharDitherEffect extends CharRenderBase_1.CharRenderBase {
     yhr() {
         this.Thr(), this.vhr = !0
     }
+    PreBodyInfoRuntimeInit(t) {
+        this.vhr && this.Ihr()
+    }
+    PostBodyInfoRuntimeInit(t) {
+        this.vhr && (this.Thr(), this.Lhr(this.mhr))
+    }
     Update() {}
     GetComponentId() {
         return RenderConfig_1.RenderConfig.IdDitherEffect

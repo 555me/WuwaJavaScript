@@ -19,7 +19,7 @@ const UE = require("ue"),
     MAIN_QUEST_ITEM_ID = 1;
 class ActivityRegressRecommendView extends ActivityRegressMainSubViewBase_1.ActivityRegressMainSubViewBase {
     constructor() {
-        super(...arguments), this.U3f = void 0, this.x3f = void 0, this.sGe = () => {
+        super(...arguments), this.$jf = void 0, this.Wjf = void 0, this.sGe = () => {
             return new ActivityRegressRecommendItem
         }
     }
@@ -30,26 +30,26 @@ class ActivityRegressRecommendView extends ActivityRegressMainSubViewBase_1.Acti
         ]
     }
     async OnBeforeStartAsync() {
-        this.U3f = new ActivityRegressRecommendItem, await this.U3f?.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.U3f.Refresh(MAIN_QUEST_ITEM_ID, !1, 0)
+        this.$jf = new ActivityRegressRecommendItem, await this.$jf?.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.$jf.Refresh(MAIN_QUEST_ITEM_ID, !1, 0)
     }
     OnStart() {
-        super.OnStart(), this.x3f = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.sGe)
+        super.OnStart(), this.Wjf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.sGe)
     }
     OnBeforeShow() {
         super.OnBeforeShow();
         var i = ModelManager_1.ModelManager.ActivityRegressModel.GetRecommendDataList();
-        this.x3f.RefreshByData(i, void 0, !0)
+        this.Wjf.RefreshByData(i, void 0, !0)
     }
 }
 exports.ActivityRegressRecommendView = ActivityRegressRecommendView;
 class ActivityRegressRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.H3e = void 0, this.B3f = 0, this.aNe = 0, this.k3f = 0, this.q3f = 4, this.Ftl = "", this.jWt = () => {
+        super(...arguments), this.H3e = void 0, this.Qjf = 0, this.aNe = 0, this.Kjf = 0, this.Xjf = 4, this.Ftl = "", this.jWt = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.Wpa = () => {
-            switch (this.q3f) {
+            switch (this.Xjf) {
                 case 1:
-                    UiManager_1.UiManager.OpenView("QuestView", this.k3f);
+                    UiManager_1.UiManager.OpenView("QuestView", this.Kjf);
                     break;
                 case 4:
                     ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController?.ExploreJump();
@@ -58,7 +58,7 @@ class ActivityRegressRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
                 case 3:
                     this.d7t()
             }
-        }, this.O3f = () => {
+        }, this.Yjf = () => {
             this.d7t()
         }
     }
@@ -81,7 +81,7 @@ class ActivityRegressRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
             [14, UE.UIItem]
         ], this.BtnBindInfo = [
             [11, this.Wpa],
-            [12, this.O3f]
+            [12, this.Yjf]
         ]
     }
     OnStart() {
@@ -89,31 +89,31 @@ class ActivityRegressRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(i, e, t) {
         var s = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(i);
-        if (s) switch (this.B3f = i, this.q3f = s.Type, this.aNe = s.JumpParam, this.q3f) {
+        if (s) switch (this.Qjf = i, this.Xjf = s.Type, this.aNe = s.JumpParam, this.Xjf) {
             case 1:
-                this.G3f();
+                this.zjf();
                 break;
             case 4:
-                this.F3f();
+                this.Jjf();
                 break;
             case 2:
-                this.N3f();
+                this.Zjf();
                 break;
             case 3:
-                this.V3f()
+                this.e$f()
         }
     }
-    G3f() {
-        var i, e, t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(this.B3f);
+    zjf() {
+        var i, e, t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(this.Qjf);
         t && (this.GetTexture(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_Regress_MainQuest"), this.SetSpriteByPath(e, this.GetSprite(1), !1, void 0, () => {
             this.GetSprite(1).SetUIActive(!0)
-        }), e = ModelManager_1.ModelManager.ActivityRegressModel.GetCurrentMainLineQuest(), 0 === (this.k3f = e) ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Recall_Main_Task_Finish"), this.GetText(4).SetUIActive(!1), this.H3e?.GetRootUiItem()?.SetUIActive(!1), this.GetButton(11).RootUIComp.SetUIActive(!1), this.GetButton(12).RootUIComp.SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetItem(14).SetUIActive(!1)) : (this.GetItem(14).SetUIActive(!0), e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e), i = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(e.RewardId), this.H3e?.RefreshByData(i), i = ConfigManager_1.ConfigManager.QuestNewConfig.GetChapterConfig(e.ChapterId), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.ChapterName) ?? "", this.GetText(3).SetText(e), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.ChapterNum), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.SectionNum), this.GetText(4).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "QuestChapterText", e, i), e = !(1 !== this.q3f || !t.JumpParam) && ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(t.JumpParam), ModelManager_1.ModelManager.ActivityRegressModel.GetCurrentMainLineBranch() < ModelManager_1.ModelManager.ActivityRegressModel.LatestBranch && e ? (this.GetButton(11).RootUIComp.SetUIActive(!1), this.GetButton(12).RootUIComp.SetUIActive(!0)) : (this.GetButton(11).RootUIComp.SetUIActive(!0), this.GetButton(12).RootUIComp.SetUIActive(!1))))
+        }), e = ModelManager_1.ModelManager.ActivityRegressModel.GetCurrentMainLineQuest(), 0 === (this.Kjf = e) ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Recall_Main_Task_Finish"), this.GetText(4).SetUIActive(!1), this.H3e?.GetRootUiItem()?.SetUIActive(!1), this.GetButton(11).RootUIComp.SetUIActive(!1), this.GetButton(12).RootUIComp.SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetItem(14).SetUIActive(!1)) : (this.GetItem(14).SetUIActive(!0), e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e), i = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(e.RewardId), this.H3e?.RefreshByData(i), i = ConfigManager_1.ConfigManager.QuestNewConfig.GetChapterConfig(e.ChapterId), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.ChapterName) ?? "", this.GetText(3).SetText(e), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.ChapterNum), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.SectionNum), this.GetText(4).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "QuestChapterText", e, i), e = !(1 !== this.Xjf || !t.JumpParam) && ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(t.JumpParam), ModelManager_1.ModelManager.ActivityRegressModel.GetCurrentMainLineBranch() < ModelManager_1.ModelManager.ActivityRegressModel.LatestBranch && e ? (this.GetButton(11).RootUIComp.SetUIActive(!1), this.GetButton(12).RootUIComp.SetUIActive(!0)) : (this.GetButton(11).RootUIComp.SetUIActive(!0), this.GetButton(12).RootUIComp.SetUIActive(!1))))
     }
-    N3f() {
-        var i, e, t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(this.B3f);
-        t && (i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.aNe), this.GetSprite(1).SetUIActive(!1), this.H3f(i), this.GetItem(5).SetUIActive(!0), e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i.EndShowTime, this.Ftl), this.GetText(8).SetColor(ActivityRegressDefine_1.regressYellowColor), this.GetText(8).SetText(e), this.j3f(i), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA"), this.SetSpriteByPath(e, this.GetSprite(6), !1), this.GetItem(13).SetUIActive(!1), this.GetButton(12).RootUIComp.SetUIActive(!1), this.GetButton(11).RootUIComp.SetUIActive(!0), this.$3f(i), this.GetText(4).SetUIActive(!1), e = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(t.ShowReward), this.H3e?.RefreshByData(e))
+    Zjf() {
+        var i, e, t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(this.Qjf);
+        t && (i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.aNe), this.GetSprite(1).SetUIActive(!1), this.t$f(i), this.GetItem(5).SetUIActive(!0), e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i.EndShowTime, this.Ftl), this.GetText(8).SetColor(ActivityRegressDefine_1.regressYellowColor), this.GetText(8).SetText(e), this.i$f(i), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA"), this.SetSpriteByPath(e, this.GetSprite(6), !1), this.GetItem(13).SetUIActive(!1), this.GetButton(12).RootUIComp.SetUIActive(!1), this.GetButton(11).RootUIComp.SetUIActive(!0), this.r$f(i), this.GetText(4).SetUIActive(!1), e = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(t.ShowReward), this.H3e?.RefreshByData(e))
     }
-    H3f(e) {
+    t$f(e) {
         var t, e = e.LocalConfig.TabTexture;
         const s = this.GetTexture(2);
         if (s.SetUIActive(!1), e && 0 !== e.length) {
@@ -123,20 +123,20 @@ class ActivityRegressRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
             })
         }
     }
-    j3f(i) {
+    i$f(i) {
         var e, i = i.LocalConfig;
         i && (e = this.GetSprite(7), 1 <= i.ShowActTypeIds.length ? (e.SetUIActive(!0), (i = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(i.ShowActTypeIds[0])) && (i = i.TogIcon, this.SetSpriteByPath(i, e, !1), e.SetColor(ActivityRegressDefine_1.regressYellowColor))) : e.SetUIActive(!1))
     }
-    $3f(i) {
+    r$f(i) {
         i = i.LocalConfig;
         i && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Title)
     }
-    V3f() {
-        var i, e, t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(this.B3f);
-        t && (i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.aNe), this.GetSprite(1).SetUIActive(!1), this.H3f(i), this.GetItem(5).SetUIActive(!0), this.j3f(i), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA"), this.SetSpriteByPath(e, this.GetSprite(6), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Regress_Recommend_Tag_NormalActivity"), this.GetButton(12).RootUIComp.SetUIActive(!1), e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.aNe)?.FinishShowState, this.GetItem(13).SetUIActive(e), this.GetButton(11).RootUIComp.SetUIActive(!e), this.$3f(i), this.GetText(4).SetUIActive(!1), e = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(t.ShowReward), this.H3e?.RefreshByData(e))
+    e$f() {
+        var i, e, t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(this.Qjf);
+        t && (i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.aNe), this.GetSprite(1).SetUIActive(!1), this.t$f(i), this.GetItem(5).SetUIActive(!0), this.i$f(i), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA"), this.SetSpriteByPath(e, this.GetSprite(6), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Regress_Recommend_Tag_NormalActivity"), this.GetButton(12).RootUIComp.SetUIActive(!1), e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.aNe)?.FinishShowState, this.GetItem(13).SetUIActive(e), this.GetButton(11).RootUIComp.SetUIActive(!e), this.r$f(i), this.GetText(4).SetUIActive(!1), e = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(t.ShowReward), this.H3e?.RefreshByData(e))
     }
-    F3f() {
-        var i, e, t, s = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(this.B3f);
+    Jjf() {
+        var i, e, t, s = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressRecommend(this.Qjf);
         s && (i = ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController?.GetFirstUnlockArea()) && (this.GetTexture(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_Regress_Area"), this.SetSpriteByPath(t, this.GetSprite(1), !1, void 0, () => {
             this.GetSprite(1).SetUIActive(!0)
         }), this.GetItem(5).SetUIActive(!0), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_Regress_Tag_Area"), e = this.GetSprite(7), this.SetSpriteByPath(t, e, !1), e.SetColor(ActivityRegressDefine_1.regressBlueColor), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgB"), this.SetSpriteByPath(t, this.GetSprite(6), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Regress_Recommend_Tag_Area", (i.GetProgress() ?? 0) + "%"), this.GetText(8).SetColor(ActivityRegressDefine_1.regressBlueColor), this.GetButton(12).RootUIComp.SetUIActive(!1), e = i.IsReachMaxProgress, this.GetItem(13).SetUIActive(e), this.GetButton(11).RootUIComp.SetUIActive(!e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.GetNameId()), this.GetText(4).SetUIActive(!1), t = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(s.ShowReward), this.H3e?.RefreshByData(t, () => {

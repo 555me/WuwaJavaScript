@@ -220,7 +220,7 @@ class LevelGamePlayUtils {
             case 1:
             case 5:
                 var a = this.GetEntityHandle(void 0, e),
-                    r = a?.Entity?.GetComponent(131);
+                    r = a?.Entity?.GetComponent(133);
                 a?.Valid && r && (t = r.CurrentTimeScale * r.TimeDilation);
                 break;
             case 6:
@@ -283,12 +283,12 @@ class LevelGamePlayUtils {
     static TogglePlayerControl(e, t) {
         var a = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
         if (a?.Valid) {
-            var r = a.GetComponent(184),
-                i = a.GetComponent(41),
+            var r = a.GetComponent(186),
+                i = a.GetComponent(43),
                 n = a.GetComponent(3),
-                o = a.GetComponent(65),
-                s = a.GetComponent(215),
-                a = a.GetComponent(187),
+                o = a.GetComponent(67),
+                s = a.GetComponent(217),
+                a = a.GetComponent(189),
                 l = [-1697149502, -541178966, -542518289, -732810197, -1802431900, -1752099043, 581080458, -469423249, -2140742267, -1013832153];
             if (e) {
                 a?.StopMove(!1), a?.ResetMaxSpeed(r?.MoveState), n?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!0);

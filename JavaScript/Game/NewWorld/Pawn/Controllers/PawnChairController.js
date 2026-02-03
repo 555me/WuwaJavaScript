@@ -9,7 +9,7 @@ const puerts_1 = require("puerts"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class SubEntityInteractLogicController {
     constructor(t) {
-        this.MasterEntity = void 0, this.Entity = void 0, this.CreatureDataComp = void 0, this.InteractComp = void 0, this.CreatureDataComp = t, this.Entity = t.Entity, this.InteractComp = this.Entity.GetComponent(207)?.GetInteractController()
+        this.MasterEntity = void 0, this.Entity = void 0, this.CreatureDataComp = void 0, this.InteractComp = void 0, this.CreatureDataComp = t, this.Entity = t.Entity, this.InteractComp = this.Entity.GetComponent(209)?.GetInteractController()
     }
     Possess(t, r = 0) {
         return !0
@@ -70,14 +70,14 @@ class PawnChairController extends SubEntityInteractLogicController {
         }
     }
     ResetCollision() {
-        this.Entity.GetComponent(212) && this.drr(!1)
+        this.Entity.GetComponent(214) && this.drr(!1)
     }
     IgnoreCollision() {
-        this.Entity.GetComponent(212) && this.drr(!0)
+        this.Entity.GetComponent(214) && this.drr(!0)
     }
     IsSceneInteractionLoadCompleted() {
-        var t, r = this.Entity.GetComponent(212);
-        return !(!r || !r.GetIsSceneInteractionLoadCompleted() || (t = this.CreatureDataComp.GetPbDataId(), (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t)) ? !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.Valid || (this.mrr = t.Entity.GetComponent(212), !this.mrr) || !this.mrr.GetIsSceneInteractionLoadCompleted() : (this.mrr = r, 0)))
+        var t, r = this.Entity.GetComponent(214);
+        return !(!r || !r.GetIsSceneInteractionLoadCompleted() || (t = this.CreatureDataComp.GetPbDataId(), (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t)) ? !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.Valid || (this.mrr = t.Entity.GetComponent(214), !this.mrr) || !this.mrr.GetIsSceneInteractionLoadCompleted() : (this.mrr = r, 0)))
     }
 }
 exports.PawnChairController = PawnChairController;

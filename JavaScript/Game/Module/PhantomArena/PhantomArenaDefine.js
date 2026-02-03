@@ -44,8 +44,8 @@ exports.cardSlotDefaultSortFunc = cardSlotDefaultSortFunc, exports.addCardFailed
     8: "PhantomBattle_1054",
     5: "PhantomBattle_1052",
     7: "PhantomBattle_1052",
-    9: "PhantomBattleGym_cost1_Limit",
-    10: "PhantomBattleGym_cost3_Limit"
+    9: "PhantomBattleGym_cost3_Limit",
+    10: "PhantomBattleGym_cost1_Limit"
 }, exports.POINTS_NAME_TEXT = "PhantomBattle_1106", exports.ACTIVITY_SUBVIEW_TEXT_UNLOCK = "PhantomBattle_1103", exports.GYM_MAX_LEVEL = 7, exports.positionGymLevel = ["left", "left", "middle", "middle", "right", "right", "right"], exports.REPEAT_GYM_MAX_DIFFICULTY = 2, exports.GYM_INERTIA_TWEEN_TIME = .618, exports.GYM_BG_OFFSET_MAX = 330, exports.GYM_GYM_OFFSET_MIDDLE = -700, exports.ENTRANCE_TASK_TEXT_ID = "PhantomBattle_1093", exports.ENTRANCE_SHOP_TEXT_ID = "PhantomBattle_1094", exports.ENTRANCE_CARD_TEXT_ID = "PhantomBattle_1095", exports.ENTRANCE_ROLE_TEXT_ID = "PhantomBattle_1096", exports.ENTRANCE_COLLECTION_TEXT_ID = "PhantomBattle_1097", exports.ENTRANCE_MAINSHOP_ID = "PhantomBattle_1098", exports.ENTRANCE_LEVEL_COUNT_ID = "PhantomBattle_1025", exports.ENTRANCE_SHOP_COUNT_ID = "PhantomBattle_1100", exports.BVB_SPEEDUP_TIPS = "PhantomBattle_1107", exports.ENTRANCE_GYM_LOCK_TEXT_ID = "PhantomBattleGym_Locked", exports.ENTRANCE_NPC_LOCK_TEXT_ID = "PhantomBattleNpc_Locked", exports.ENTRANCE_MASTER_INFO_EXP_TEXT_ID = "TowerDefence_LV", exports.COLLECT_BADGE_GROUP_TITLE = "PrefabTextItem_3661046131_Text", exports.COLLECT_ELEMENT_PHYSICAL_NAME = "PhantomBattle_1123", exports.HELP_ID_ENTRANCE = 334, exports.HELP_ID_SHOP = 335, exports.HELP_ID_COLLECT = 338, exports.HELP_ID_COLLECT_NEW = 477, exports.HELP_ID_LEVEL = 341, exports.INSTANCE_SUCCESS = 3029, exports.INSTANCE_FAIL = 3030, exports.TEXT_RESULT_LEVEL_SKILL_DESC = "Text_ResultLevelSkillDesc_Text", exports.phantomArenaEntranceShopTabIconMap = new Map([
     ["PhantomArenaEntranceTaskTabView", ["SP_IconOutsideShop1Nor", "SP_IconOutsideShop1Sle"]],
     ["PhantomArenaEntranceShopTabView", ["SP_IconOutsideShop2Nor", "SP_IconOutsideShop2Sle"]]

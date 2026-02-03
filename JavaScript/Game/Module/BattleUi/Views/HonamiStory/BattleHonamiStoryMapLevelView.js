@@ -19,7 +19,7 @@ const UE = require("ue"),
     BAR_MAX_YAW = 76;
 class BattleHonamiStoryMapLevelView extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.cie = Rotator_1.Rotator.Create(), this.G2e = 0, this.tnm = void 0, this.Oml = void 0, this.qbi = 0, this.f_a = void 0, this.wHm = () => {
+        super(...arguments), this.cie = Rotator_1.Rotator.Create(), this.G2e = 0, this.tnm = void 0, this.Oml = void 0, this.qbi = 0, this.f_a = void 0, this.sWm = () => {
             this.rnm(!0)
         }, this.inm = () => {
             this.rnm(), this.f_a?.Refresh()
@@ -27,7 +27,7 @@ class BattleHonamiStoryMapLevelView extends BattleVisibleChildView_1.BattleVisib
             10114 === e && t && (this.SetVisible(1, !0), this.avm())
         }, this.kqe = e => {
             this.f_a?.SetActive(e)
-        }, this.rqm = () => {
+        }, this.vOm = () => {
             var e = this.GetExtendToggle(9);
             e && (1 === e.GetToggleState() ? e.SetToggleState(0, !0) : e.SetToggleState(1, !0))
         }
@@ -49,19 +49,19 @@ class BattleHonamiStoryMapLevelView extends BattleVisibleChildView_1.BattleVisib
         ]
     }
     async OnBeforeStartAsync() {
-        this.f_a = new BattleHonamiStoryMapLevelHoverItem_1.BattleHonamiStoryMapLevelHoverItem, this.f_a.RegisterOnAutoClose(this.rqm), await this.f_a.CreateByResourceIdAsync("UiItem_HoverTipsC", this.GetItem(8))
+        this.f_a = new BattleHonamiStoryMapLevelHoverItem_1.BattleHonamiStoryMapLevelHoverItem, this.f_a.RegisterOnAutoClose(this.vOm), await this.f_a.CreateByResourceIdAsync("UiItem_HoverTipsC", this.GetItem(8))
     }
     Initialize(e) {
-        super.Initialize(e), this.InitChildType(4), this.Oml = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.Oml.InitTweenAnim(6, this.GetItem(6)), this.Oml.InitTweenAnim(7, this.GetItem(7)), this.wHm(), this.Ore(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10114) || (this.SetVisible(1, !1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe))
+        super.Initialize(e), this.InitChildType(4), this.Oml = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.Oml.InitTweenAnim(6, this.GetItem(6)), this.Oml.InitTweenAnim(7, this.GetItem(7)), this.sWm(), this.Ore(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10114) || (this.SetVisible(1, !1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe))
     }
     Reset() {
         this.kre(), this.tnm?.Remove(), this.tnm = void 0, this.Oml?.Clear(), this.Oml = void 0, super.Reset()
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryInstInfoUpdate, this.wHm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPollutionUpdate, this.inm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryInstInfoUpdate, this.sWm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPollutionUpdate, this.inm)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryInstInfoUpdate, this.wHm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPollutionUpdate, this.inm), this.avm()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryInstInfoUpdate, this.sWm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPollutionUpdate, this.inm), this.avm()
     }
     avm() {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe)

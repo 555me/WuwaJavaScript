@@ -17,8 +17,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
         [3, "PiPapa"],
         [4, "MammothCollision"],
         [5, "MammothSlide"],
-        [6, "MachineFalcon"],
-        [7, "BiologicalFalcon"]
+        [6, "MammothSmashDown"]
     ]);
 class TsTaskLookForVisionDisplayTarget extends TsTaskAbortImmediatelyBase_1.default {
     constructor() {
@@ -40,7 +39,7 @@ class TsTaskLookForVisionDisplayTarget extends TsTaskAbortImmediatelyBase_1.defa
                 let i = MathUtils_1.MathUtils.Square(this.TsDetectDistance),
                     t = void 0;
                 var o, a, l, h = Vector_1.Vector.Create(0, 0, 0);
-                for (const n of this.TmpHandles) n.Entity?.Activate && (o = n.Entity.GetComponent(145)) && o.IsVisionDisplayType && o.VisionDisplayIsCanBeInteract && (!(a = o.GetMoveTargetPos()) || !(l = o.GetVisionDisplayType()) || l !== this.TsInteractVisionDisplayType || !o.CheckOnVisionDisplayType() || (l = Vector_1.Vector.DistSquared(r, a)) > i || this.TsNavigationOn && !AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, r.ToUeVector(), a.ToUeVector()) || (i = l, t = n, h.DeepCopy(a)));
+                for (const n of this.TmpHandles) n.Entity?.Activate && (o = n.Entity.GetComponent(147)) && o.IsVisionDisplayType && o.VisionDisplayIsCanBeLookFor() && (!(a = o.GetMoveTargetPos()) || !(l = o.GetVisionDisplayType()) || l !== this.TsInteractVisionDisplayType || !o.CheckOnVisionDisplayType() || (l = Vector_1.Vector.DistSquared(r, a)) > i || this.TsNavigationOn && !AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, r.ToUeVector(), a.ToUeVector()) || (i = l, t = n, h.DeepCopy(a)));
                 s = s.CharActorComp.Entity.Id;
                 t ? (ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(s, this.TsOutEntityIdBlackboardKey, t.Entity.Id), ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s, this.TsOutLocationBlackboardKey, h.X, h.Y, h.Z), this.FinishExecute(!0)) : (ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(s, this.TsOutLocationBlackboardKey), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(s, this.TsOutEntityIdBlackboardKey), this.FinishExecute(!1))
             } else this.FinishExecute(!1);

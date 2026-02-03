@@ -47,9 +47,9 @@ let SceneItemGroupAiComponent = class SceneItemGroupAiComponent extends EntityCo
     ePl(e = !1) {
         for (const o of this.Bih) {
             var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityIdByPbDataId(o);
-            t && (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t))?.Entity?.GetComponent(215)) && (e ? t.RemoveTag(-1250067672) : t.AddTag(-1250067672))
+            t && (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t))?.Entity?.GetComponent(217)) && (e ? t.RemoveTag(-1250067672) : t.AddTag(-1250067672))
         }
     }
 };
-SceneItemGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], SceneItemGroupAiComponent), exports.SceneItemGroupAiComponent = SceneItemGroupAiComponent;
+SceneItemGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(285)], SceneItemGroupAiComponent), exports.SceneItemGroupAiComponent = SceneItemGroupAiComponent;
 //# sourceMappingURL=SceneItemGroupAiComponent.js.map

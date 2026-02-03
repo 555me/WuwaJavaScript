@@ -6,13 +6,13 @@ const Info_1 = require("../../../../Core/Common/Info"),
     ModelBase_1 = require("../../../../Core/Framework/ModelBase");
 class ItemTipsModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.gxt = void 0, this.SharpTempOpenParam = void 0, this.zDf = 0
+        super(...arguments), this.gxt = void 0, this.SharpTempOpenParam = void 0, this.POf = 0
     }
     get DebugCacheTipsItemId() {
-        return this.zDf
+        return this.POf
     }
     SetCurrentItemTipsData(e) {
-        this.gxt = e, !Info_1.Info.IsBuildShipping && e && (this.zDf = e.ConfigId)
+        this.gxt = e, !Info_1.Info.IsBuildShipping && e && (this.POf = e.ConfigId)
     }
     GetCurrentItemTipsData() {
         return this.gxt

@@ -6,6 +6,7 @@ const UE = require("ue"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
+    MenuDefine_1 = require("../MenuDefine"),
     MenuTool_1 = require("../MenuTool"),
     MenuScrollSettingBaseItem_1 = require("./MenuScrollSettingBaseItem");
 class MenuScrollSettingSliderItem extends MenuScrollSettingBaseItem_1.MenuScrollSettingBaseItem {
@@ -27,7 +28,8 @@ class MenuScrollSettingSliderItem extends MenuScrollSettingBaseItem_1.MenuScroll
             [2, UE.UIText],
             [3, UE.UIItem],
             [4, UE.UIText],
-            [5, UE.UISprite]
+            [5, UE.UISprite],
+            [6, UE.UIExtendToggleSpriteTransition]
         ]
     }
     OnStart() {
@@ -37,7 +39,7 @@ class MenuScrollSettingSliderItem extends MenuScrollSettingBaseItem_1.MenuScroll
         this.GetSlider(1).OnValueChangeCb?.Unbind(), this.GetSlider(1).OnEndDragCb?.Unbind(), this.Data && (this.Data = void 0)
     }
     Update(t, i) {
-        this.Data = t, this.mGe(), i || this.tOt(), this.sxi(), this.cHa()
+        this.Data = t, this.mGe(), i || this.tOt(), this.sxi(), this.cHa(), this.RefreshDetailSprite()
     }
     mGe() {
         this.GetText(0).ShowTextNew(this.Data.FunctionName ?? "")
@@ -62,7 +64,7 @@ class MenuScrollSettingSliderItem extends MenuScrollSettingBaseItem_1.MenuScroll
         this.GetSlider(1).SetSelfInteractive(t), t || (this.ubi = this.GetSlider(1).GetValue())
     }
     OnSetDetailVisible(t) {
-        this.GetItem(3)?.SetUIActive(t)
+        this.GetItem(3)?.SetUIActive(t), this.Data && this.Data.CanClickWhenDisable && !this.Data.GetEnable() && (t = t ? UE.Color.FromHex(MenuDefine_1.DETAIL_SPRITE_VISIBLE_COLOR_SRGB) : UE.Color.FromHex("FFFFFFFF"), this.GetSprite(5).SetColor(t), this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDetermineUnHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDetermineHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDeterminePressedState.Color = t)
     }
     sxi() {
         var t, i;
@@ -70,6 +72,10 @@ class MenuScrollSettingSliderItem extends MenuScrollSettingBaseItem_1.MenuScroll
     }
     cHa() {
         this.Data && this.GetSprite(5)?.SetUIActive(this.Data.HasDetailText())
+    }
+    async RefreshDetailSprite() {
+        var t;
+        this.Data && (t = this.Data.CanClickWhenDisable ? MenuDefine_1.DETAIL_SPRITE_PATH : MenuDefine_1.LOCK_SPRITE_PATH, await Promise.all([this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(6), 6), this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(6), 7), this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(6), 8)]))
     }
 }
 exports.MenuScrollSettingSliderItem = MenuScrollSettingSliderItem;

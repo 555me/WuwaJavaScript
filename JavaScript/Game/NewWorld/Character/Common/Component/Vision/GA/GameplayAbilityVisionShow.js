@@ -29,7 +29,7 @@ class GameplayAbilityVisionShow extends GameplayAbilityVisionBase_1.GameplayAbil
         }), !0)
     }
     HZo() {
-        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !this.MZo.Entity.Active && (this.OZo = this.MZo.Entity.GetComponent(3), this.kZo = this.MZo.Entity.GetComponent(41), !0)
+        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !this.MZo.Entity.Active && (this.OZo = this.MZo.Entity.GetComponent(3), this.kZo = this.MZo.Entity.GetComponent(43), !0)
     }
     VZo(i) {
         let t = 1;

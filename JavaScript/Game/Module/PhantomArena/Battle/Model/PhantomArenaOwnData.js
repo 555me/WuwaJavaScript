@@ -179,7 +179,7 @@ class PhantomArenaOwnData {
     HandCardToRecycle(t) {
         this.RemoveHandCardByCardId(t)
     }
-    iBm(t) {
+    LBm(t) {
         for (const a of t) {
             var e = this.GetHandCardDataByCardId(a.kg1);
             e && this.HandCardToFightCard(e, a)
@@ -192,7 +192,7 @@ class PhantomArenaOwnData {
         }
     }
     CallCardListToFight(t, e) {
-        e === Protocol_1.Aki.Protocol.Qxm.Proto_Heap ? this.AddCardListToFight(t) : this.iBm(t)
+        e === Protocol_1.Aki.Protocol.yBm.Proto_Heap ? this.AddCardListToFight(t) : this.LBm(t)
     }
     HandleFunctionalAreaCard(t) {
         var e = this.xD1.get(t.uC1);

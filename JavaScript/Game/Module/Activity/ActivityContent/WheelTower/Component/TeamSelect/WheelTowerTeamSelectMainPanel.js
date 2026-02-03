@@ -11,21 +11,21 @@ const UE = require("ue"),
     WheelTowerTemplateSelectPanel_1 = require("./WheelTowerTemplateSelectPanel");
 class WheelTowerTeamSelectMainPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnSelectModeChange = void 0, this.OnRoleSelect = void 0, this.OnTeamSelect = void 0, this.Ivt = void 0, this.wtf = void 0, this.Ltf = void 0, this.Ptf = void 0, this.Atf = () => {
+        super(...arguments), this.OnSelectModeChange = void 0, this.OnRoleSelect = void 0, this.OnTeamSelect = void 0, this.Ivt = void 0, this.Brf = void 0, this.krf = void 0, this.qrf = void 0, this.Orf = () => {
             var e = new TeamTabItem;
             return e.SetToggleClickCallback(this.l6c), e
         }, this.l6c = e => {
-            this.Ivt?.SelectGridProxy(e), this.wtf?.SetUiActive(0 === e), this.Ltf?.SetUiActive(1 === e), this.Ptf?.SetUiActive(2 === e);
+            this.Ivt?.SelectGridProxy(e), this.Brf?.SetUiActive(0 === e), this.krf?.SetUiActive(1 === e), this.qrf?.SetUiActive(2 === e);
             let t = void 0;
             switch (e) {
                 case 0:
-                    this.wtf?.Refresh(), t = this.wtf.GetFirstRoleId();
+                    this.Brf?.Refresh(), t = this.Brf.GetFirstRoleId();
                     break;
                 case 1:
-                    this.Ltf?.Refresh();
+                    this.krf?.Refresh();
                     break;
                 case 2:
-                    this.Ptf?.Refresh(), t = this.Ptf.GetFirstRoleId()
+                    this.qrf?.Refresh(), t = this.qrf.GetFirstRoleId()
             }
             this.OnSelectModeChange?.(e, t ?? 0)
         }
@@ -41,24 +41,24 @@ class WheelTowerTeamSelectMainPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.wtf = new WheelTowerRoleSelectPanel_1.WheelTowerRoleSelectPanel, e.push(this.wtf.CreateByActorAsync(this.GetItem(2).GetOwner())), this.Ltf = new WheelTowerTeamSelectPanel_1.WheelTowerTeamSelectPanel, e.push(this.Ltf.CreateByActorAsync(this.GetItem(3).GetOwner())), this.Ptf = new WheelTowerTemplateSelectPanel_1.WheelTowerTemplateSelectPanel, e.push(this.Ptf.CreateByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
+        this.Brf = new WheelTowerRoleSelectPanel_1.WheelTowerRoleSelectPanel, e.push(this.Brf.CreateByActorAsync(this.GetItem(2).GetOwner())), this.krf = new WheelTowerTeamSelectPanel_1.WheelTowerTeamSelectPanel, e.push(this.krf.CreateByActorAsync(this.GetItem(3).GetOwner())), this.qrf = new WheelTowerTemplateSelectPanel_1.WheelTowerTemplateSelectPanel, e.push(this.qrf.CreateByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
     }
     OnStart() {
-        this.Ivt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Atf), this.Ivt.RefreshByData(["WheelBattleSelect_Role", "WheelBattleSelect_Team", "WheelBattleSelect_Template"], () => {
+        this.Ivt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Orf), this.Ivt.RefreshByData(["WheelBattleSelect_Role", "WheelBattleSelect_Team", "WheelBattleSelect_Template"], () => {
             this.l6c(0)
-        }), this.wtf.OnRoleSelect = e => this.OnRoleSelect?.(e), this.Ltf.OnTeamSelectCallback = e => this.OnTeamSelect?.(e), this.Ptf.OnTemplateSelect = e => this.OnRoleSelect?.(e)
+        }), this.Brf.OnRoleSelect = e => this.OnRoleSelect?.(e), this.krf.OnTeamSelectCallback = e => this.OnTeamSelect?.(e), this.qrf.OnTemplateSelect = e => this.OnRoleSelect?.(e)
     }
     RefreshPanel() {
         var e = this.Ivt.GetSelectedGridIndex();
         if (!(e < 0)) switch (e) {
             case 0:
-                this.wtf?.OnlyRefreshScroll();
+                this.Brf?.OnlyRefreshScroll();
                 break;
             case 2:
-                this.Ptf?.OnlyRefreshScroll();
+                this.qrf?.OnlyRefreshScroll();
                 break;
             case 1:
-                this.Ltf?.Refresh()
+                this.krf?.Refresh()
         }
     }
     GetTabItem(e) {
@@ -68,8 +68,8 @@ class WheelTowerTeamSelectMainPanel extends UiPanelBase_1.UiPanelBase {
 exports.WheelTowerTeamSelectMainPanel = WheelTowerTeamSelectMainPanel;
 class TeamTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.gtf = void 0, this.Bke = e => {
-            1 === e && this.gtf?.(this.GridIndex)
+        super(...arguments), this.Erf = void 0, this.Bke = e => {
+            1 === e && this.Erf?.(this.GridIndex)
         }
     }
     OnRegisterComponent() {
@@ -88,7 +88,7 @@ class TeamTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetText(1)?.ShowTextNew(e), this.Oei(t)
     }
     SetToggleClickCallback(e) {
-        this.gtf = e
+        this.Erf = e
     }
     OnSelected(e) {
         this.Oei(!0)

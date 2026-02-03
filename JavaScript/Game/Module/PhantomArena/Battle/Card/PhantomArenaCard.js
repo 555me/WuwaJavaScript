@@ -57,13 +57,13 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
             for (var [e, s, h] of this.CardLogic.GetComponentsDataList()) this.ComponentsRegisterInfoByResourceId.push([e, s, h])
     }
     async OnBeforeChildStartAsync() {
-        var t = this.ikm();
+        var t = this.Cqm();
         this.Data && (t.SetCardData(this.Data), await t.InitSpine(), await t.InitEffect())
     }
     OnStart() {
         this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.GetCardRootItem()), this.Sequence.BindOnEndSequenceEvent(this.vK1);
-        var t = this.ikm(),
-            t = (t.CardClickCallback = this.Ui1, t.GetCardToggle());
+        var t = this.Cqm(),
+            t = (t.RootUiSequencePlayer = this.Sequence, t.CardClickCallback = this.Ui1, t.GetCardToggle());
         t.OnPointEnterCallBack.Bind(this.ki1), t.OnPointDownCallBack.Bind(this.Ngo), t.OnPointUpCallBack.Bind(this.GFo), t.OnPointCancelCallBack.Bind(this.nh1), t.OnPointerBeginDragCallBack.Bind(this.pKe), t.OnPointerDragCallBack.Bind(this.vKe), t.OnPointerEndDragCallBack.Bind(this.SKe), this.CardLogic?.BeforeStart(), this.sKe = TickSystem_1.TickSystem.Add(this.r6, "LongPressComponent", 0, !0, void 0, !0).Id, this.HalfWidth = this.GetCardRootItem().Width / 2, this.HalfHeight = this.GetCardRootItem().Height / 2, this.TweenLogic = new PhantomArenaCardTweenLogic_1.PhantomArenaCardTweenLogic, this.TweenLogic.Init(this.GetRootItem())
     }
     OnBeforeDestroy() {
@@ -72,10 +72,10 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
     oh1(t) {
         t !== this.wut && (this.e8 = 0, this.ih1 = t, this.wut = t)
     }
-    ikm() {
+    Cqm() {
         return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetComponent(3) : this.GetComponent(4)
     }
-    rkm(t) {
+    pqm(t) {
         this.Data = t
     }
     Bi1() {
@@ -83,7 +83,7 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
         this.rh1 = !1
     }
     async InitializePhantomArenaCard(t, i) {
-        this.rkm(t);
+        this.pqm(t);
         t = ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "UiItem_SoundRemnantItem" : "UiItem_SoundRemnantItemNew";
         await this.CreateByResourceIdAsync(t, i), await this.RefreshSelfAsync()
     }
@@ -94,10 +94,10 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
         this.RefreshAsync(t)
     }
     async RefreshAsync(t) {
-        this.rkm(t), await this.RefreshSelfAsync()
+        this.pqm(t), await this.RefreshSelfAsync()
     }
     async RefreshSelfAsync() {
-        this.CardLogic?.Refresh(this.Data), await this.ikm()?.RefreshAsync(this.Data)
+        this.CardLogic?.Refresh(this.Data), await this.Cqm()?.RefreshAsync(this.Data)
     }
     RegisterCardLogic(t) {
         this.CardLogic = t
@@ -119,13 +119,13 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
         return this.QTc.FromUeVector(this.RootItem.D_K2_GetComponentLocation()), this.QTc
     }
     SetToggleState(t, i = !0) {
-        this.ikm().GetCardToggle().SetToggleState(t, i)
+        this.Cqm().GetCardToggle().SetToggleState(t, i)
     }
     GetToggleState() {
-        return this.ikm().GetCardToggle().GetToggleState()
+        return this.Cqm().GetCardToggle().GetToggleState()
     }
     RefreshDebugText() {
-        this.ikm()?.SetDebugText()
+        this.Cqm()?.SetDebugText()
     }
     OverrideCanvasSortOrder(t) {
         var i = this.GetOriginalItem()?.GetRenderCanvas();
@@ -142,7 +142,7 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
         await this.Sequence.PlaySequenceAsync("MagicUse", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "Card Magic Use End")
     }
     PlayStateSequence(t) {
-        this.ikm()?.PlaySequence(t)
+        this.Cqm()?.PlaySequence(t)
     }
     PlayLocationByItem(t, i, e) {
         this.TweenLogic.PlayLocationByItem(t, i, e)
@@ -161,7 +161,7 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
         await this.Sequence.PlaySequenceAsync(t, i)
     }
     PlaySpineAnimAndEffect(t, i) {
-        var e = this.ikm();
+        var e = this.Cqm();
         e?.PlaySpineAnim(t, i), e?.PlayEffect()
     }
     SetSelectedStateWithoutSequence() {
@@ -180,7 +180,7 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
         this.CopyEffect || (this.CopyEffect = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_CardTemporary", this.GetSpineRootItem())), await Promise.all([this.ShowAsync(), this.PlaySequenceAsync("Copy"), this.PlaySequenceAsync("PutDownHandtoTable")])
     }
     async PlayHitEffect(t) {
-        AudioSystem_1.AudioSystem.PostEvent(PhantomArenaDefine_1.HIT_AUDIO), await Promise.all([this.PlaySequenceAsync("CardHit"), this.ikm()?.PlayHitEffect?.(t)])
+        AudioSystem_1.AudioSystem.PostEvent(PhantomArenaDefine_1.HIT_AUDIO), await Promise.all([this.PlaySequenceAsync("CardHit"), this.Cqm()?.PlayHitEffect?.(t)])
     }
     GetPhantomArenaCardRootItem() {
         return this.GetCardRootItem()
@@ -190,7 +190,7 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem {
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         var i;
-        if (t && !(t.length <= 0)) return "BattleCardSkillById" === t[0] ? (i = (t = this.GetComponent(12))?.GetGuideUiItem("T_技能按钮"), t = t?.GetGuideUiItem("V_技能按钮"), i && t ? [i, t] : void 0) : (i = this.ikm()?.GetRootItem()) ? [i, i] : void 0
+        if (t && !(t.length <= 0)) return "BattleCardSkillById" === t[0] ? (i = (t = this.GetComponent(12))?.GetGuideUiItem("T_技能按钮"), t = t?.GetGuideUiItem("V_技能按钮"), i && t ? [i, t] : void 0) : (i = this.Cqm()?.GetRootItem()) ? [i, i] : void 0
     }
 }
 exports.PhantomArenaCard = PhantomArenaCard;

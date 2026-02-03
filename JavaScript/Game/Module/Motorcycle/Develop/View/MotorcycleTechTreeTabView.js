@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MotorcycleTechTreeTabView = void 0;
 const UE = require("ue"),
+    CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
@@ -16,25 +17,35 @@ const UE = require("ue"),
     MotorcycleTechTreeFirstNodeItem_1 = require("../Item/MotorcycleTechTreeFirstNodeItem"),
     MotorcycleTechTreeNodeListItem_1 = require("../Item/MotorcycleTechTreeNodeListItem"),
     MotorcycleTreeTypeTabItem_1 = require("../TabItem/MotorcycleTreeTypeTabItem"),
-    MotorcycleTechTreeInfoPanel_1 = require("./MotorcycleTechTreeInfoPanel");
+    MotorcycleTechTreeInfoPanel_1 = require("./MotorcycleTechTreeInfoPanel"),
+    MotorcycleUiModelUtil_1 = require("../../Model/MotorcycleUiModelUtil");
 class MotorcycleTechTreeTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.Ivt = void 0, this.jcf = void 0, this.$cf = void 0, this.Wcf = void 0, this.Qcf = void 0, this.ja_ = void 0, this.Kcf = [], this.LSc = void 0, this.ebl = void 0, this.Xcf = void 0, this.Hcf = 0, this.V6f = !1, this.Ycf = () => {
-            this.Ajd(!1), this.zcf()
-        }, this.Ncf = () => {
+        super(...arguments), this.Ivt = void 0, this.Nmf = void 0, this.Vmf = void 0, this.Hmf = void 0, this.jmf = void 0, this.ja_ = void 0, this.$mf = [], this.LSc = void 0, this.ebl = void 0, this.Wmf = void 0, this.Fmf = 0, this.Zwg = !0, this.AXf = !1, this.Qmf = e => {
+            this.Xmf(), e ? this.Ajd(!1) : (this.ePg(), this.Kmf())
+        }, this.Omf = () => {
             var e = new MotorcycleTechTreeNodeListItem_1.MotorcycleTechTreeNodeListItem;
             return e.OnAfterRefreshOneNode = this.gVd, e
-        }, this.Fcf = (e, t) => new MotorcycleTreeTypeTabItem_1.MotorcycleTreeTypeTabItem, this.gVd = e => {
-            e && (e.OnClickToggleBack = this.Djd, this.Kcf.push(e))
+        }, this.qmf = (e, t) => new MotorcycleTreeTypeTabItem_1.MotorcycleTreeTypeTabItem, this.gVd = e => {
+            e && (e.OnClickToggleBack = this.Djd, this.$mf.push(e))
         }, this.Djd = (e, t) => {
-            this.ebl && this.ebl.SetToggleState(0), this.ebl = t, this.ebl.SetToggleState(1), this.Xcf = e, new UiAsyncTask_1.UiAsyncTask("UpdateNodeInfoPanel", async () => {
-                await this.LSc.RefreshAsync(e), this.UiViewSequence.HasSequenceNameInPlaying("Start") || this.LSc.PlayChangeTween()
+            this.ebl && this.ebl.SetToggleState(0), this.ebl = t, this.ebl.SetToggleState(1), this.Wmf = e, new UiAsyncTask_1.UiAsyncTask("UpdateNodeInfoPanel", async () => {
+                await this.LSc.RefreshAsync(e), this.AXf && this.LSc.PlayChangeTween()
             }).Run()
         }, this.pqe = e => {
-            this.H6f(e)
-        }, this.edf = () => {
-            ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechTreeSwitch(this.Hcf)
+            this.Zwg || this.sJf(e)
+        }, this.zmf = () => {
+            this.kAg ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorBike_TechTree_ChangeFail_Time") : this.BAg || ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechTreeSwitch(this.Fmf, () => {
+                var e = CommonParamById_1.configCommonParamById.GetIntConfig("SwitchMotorTechTreeCD");
+                e && ModelManager_1.ModelManager.MotorcycleDevelopModel.StartSwitchTechTreeLockTimer(e)
+            })
         }
+    }
+    get kAg() {
+        return ModelManager_1.ModelManager.MotorcycleDevelopModel.IsSwitchTechTreeTimeLocked()
+    }
+    get BAg() {
+        return ModelManager_1.ModelManager.MotorcycleDevelopModel.IsSwitchTechTreePlayerLocked()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -51,87 +62,100 @@ class MotorcycleTechTreeTabView extends UiTabViewBase_1.UiTabViewBase {
             [10, UE.UIHorizontalLayout],
             [11, UE.UIItem]
         ], this.BtnBindInfo = [
-            [8, this.edf]
+            [8, this.zmf]
         ]
     }
     async OnBeforeStartAsync() {
-        this.Ivt = new TabComponent_1.TabComponent(this.GetHorizontalLayout(10).RootUIComp, this.Fcf, this.pqe, this.GetItem(11)), this.jcf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.Ncf), this.$cf = new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem, this.Wcf = new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem, this.Qcf = new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem, this.ja_ = new MotorcycleTechTreeFirstNodeItem_1.MotorcycleTechTreeFirstNodeItem, this.LSc = new MotorcycleTechTreeInfoPanel_1.MotorcycleTechTreeInfoPanel;
-        var e = [this.$cf.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.Wcf.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.Qcf.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.ja_.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.LSc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())];
-        this.Hcf = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType(), await Promise.all(e), this.$cf.OnClickToggleBack = this.Djd, this.Wcf.OnClickToggleBack = this.Djd, this.Qcf.OnClickToggleBack = this.Djd, this.ja_.OnClickToggleBack = this.Djd, await this.Gcf()
+        this.Ivt = new TabComponent_1.TabComponent(this.GetHorizontalLayout(10).RootUIComp, this.qmf, this.pqe, this.GetItem(11)), this.Nmf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.Omf), this.Vmf = new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem, this.Hmf = new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem, this.jmf = new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem, this.ja_ = new MotorcycleTechTreeFirstNodeItem_1.MotorcycleTechTreeFirstNodeItem, this.LSc = new MotorcycleTechTreeInfoPanel_1.MotorcycleTechTreeInfoPanel;
+        var e = [this.Vmf.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.Hmf.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.jmf.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.ja_.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.LSc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())];
+        await Promise.all(e), this.Vmf.OnClickToggleBack = this.Djd, this.Hmf.OnClickToggleBack = this.Djd, this.jmf.OnClickToggleBack = this.Djd, this.ja_.OnClickToggleBack = this.Djd
     }
     OnBeforeShow() {
-        0 === this.Hcf && (this.Hcf = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()), this.V6f && (this.Ajd(!0), this.zcf())
+        this.Fmf = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetSelectedTreeType(), 0 === this.Fmf && (this.Fmf = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()), this.kmf(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotorLoadingIcon(!1)
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, this.Ycf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, this.Qmf)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, this.Ycf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, this.Qmf)
     }
     OnBeforeHide() {
-        this.V6f = !0
+        this.AXf = !1
     }
     async Ajd(e) {
         var t = [],
             i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(this.ja_.Node.NodeId);
-        t.push(this.ja_.RefreshNodeAsyncByData(i)), i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(this.$cf.Node.NodeId), t.push(this.$cf.RefreshNodeAsyncByData(i)), i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(this.Wcf.Node.NodeId), t.push(this.Wcf.RefreshNodeAsyncByData(i)), i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(this.Qcf.Node.NodeId), t.push(this.Qcf.RefreshNodeAsyncByData(i)), await Promise.all(t);
-        for (const s of this.Kcf) i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(s.Node.NodeId), s.RefreshNodeData(i, e);
-        await this.LSc.RefreshAsync(this.Xcf)
+        t.push(this.ja_.RefreshNodeAsyncByData(i)), i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(this.Vmf.Node.NodeId), t.push(this.Vmf.RefreshNodeAsyncByData(i)), i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(this.Hmf.Node.NodeId), t.push(this.Hmf.RefreshNodeAsyncByData(i)), i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(this.jmf.Node.NodeId), t.push(this.jmf.RefreshNodeAsyncByData(i)), await Promise.all(t);
+        for (const r of this.$mf) i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(r.Node.NodeId), r.RefreshNodeData(i), e && r.PlayNodeSequence();
+        await this.LSc.RefreshAsync(this.Wmf)
     }
-    async Gcf() {
+    async ePg() {
+        var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetActivatedTreeTypeList();
+        const r = [];
+        e.forEach(e => {
+            var t = new MotorcycleTreeTypeTabItem_1.MotorcycleTreeTypeTabItemData,
+                i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType() === e;
+            t.IsFinish = i, t.TreeType = e, r.push(t)
+        }), await this.Ivt.RefreshTabItemAsync(r, !1)
+    }
+    async kmf() {
         var e, t, i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetActivatedTreeTypeList();
-        const s = [];
+        const r = [];
         i.forEach(e => {
             var t = new MotorcycleTreeTypeTabItem_1.MotorcycleTreeTypeTabItemData,
                 i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType() === e;
-            t.IsFinish = i, t.TreeType = e, s.push(t)
-        }), await this.Ivt.RefreshTabItemAsync(s);
-        for ([e, t] of this.Ivt.GetTabItemMap()) t.BindRedDot("MotorcycleTreeTypeTechTab", s[e].TreeType);
-        let r = 0;
-        for (let e = 0; e < s.length; e++)
-            if (s[e].TreeType === this.Hcf) {
-                r = e;
+            t.IsFinish = i, t.TreeType = e, r.push(t)
+        }), await this.Ivt.RefreshTabItemAsync(r);
+        for ([e, t] of this.Ivt.GetTabItemMap()) t.BindRedDot("MotorcycleTreeTypeTechTab", r[e].TreeType), t.BindNewRedDot("MotorcycleTreeTypeTechTabNew", r[e].TreeType);
+        let o = 0;
+        for (let e = 0; e < r.length; e++)
+            if (r[e].TreeType === this.Fmf) {
+                o = e;
                 break
-            } this.Ivt.SelectToggleByIndex(r, !0, !1), await this.H6f(r)
+            } this.Ivt.SelectToggleByIndex(o, !0), this.Zwg && await this.sJf(o)
     }
-    async H6f(e) {
+    async sJf(e) {
         var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetActivatedTreeTypeList(),
-            t = (this.Hcf = t[e], this.Kcf = [], this.Jcf(), this.zcf(), await this.Zcf(), ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasNewTechTree(this.Hcf));
-        t && (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateTechTreeNewUnlocked(this.Hcf, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopTreeTypeRedDotUpdate))
+            t = (this.Fmf = t[e], this.$mf = [], this.Kmf(), this.Xmf(), await this.Ymf(), this.Zwg = !1, ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasNewTechTree(this.Fmf));
+        t && (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateTechTreeNewUnlocked(this.Fmf, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopTreeTypeRedDotUpdate))
     }
-    zcf() {
-        var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType() === this.Hcf;
+    Kmf() {
+        var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType() === this.Fmf;
         this.GetItem(7).SetUIActive(!e), this.GetItem(9).SetUIActive(e)
     }
-    Jcf() {
+    Xmf() {
         var e;
-        ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType() !== this.Hcf && (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateSelectedTreeType(this.Hcf), e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.Hcf)) && (e = {
+        ModelManager_1.ModelManager.MotorcycleDevelopModel.IsAllNodeMaxLevel(this.Fmf) ? (e = {
+            Currency: []
+        }, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopRootUpdate, e)) : (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateSelectedTreeType(this.Fmf), (e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.Fmf)) && (e = {
             Currency: [e.TpItemId]
-        }, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopRootUpdate, e))
+        }, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopRootUpdate, e)))
     }
-    async Zcf() {
+    async Ymf() {
         var e = [],
-            t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCommonTechNodeIdList(this.Hcf),
-            t = ((i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(t[0])) && e.push(this.$cf.RefreshNodeAsyncByData(i)), (i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(t[1])) && e.push(this.Qcf.RefreshNodeAsyncByData(i)), (i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(t[2])) && e.push(this.Wcf.RefreshNodeAsyncByData(i)), ModelManager_1.ModelManager.MotorcycleDevelopModel.FindTechNodeIdByCoord([0, 0], this.Hcf)),
+            t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCommonTechNodeIdList(this.Fmf),
+            t = ((i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(t[0])) && e.push(this.Vmf.RefreshNodeAsyncByData(i)), (i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(t[1])) && e.push(this.jmf.RefreshNodeAsyncByData(i)), (i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(t[2])) && e.push(this.Hmf.RefreshNodeAsyncByData(i)), ModelManager_1.ModelManager.MotorcycleDevelopModel.FindTechNodeIdByCoord([0, 0], this.Fmf)),
             i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(t),
-            t = (e.push(this.ja_.RefreshNodeAsyncByData(i)), await Promise.all(e), ModelManager_1.ModelManager.MotorcycleDevelopModel.GetExclusiveNodeParamList(this.Hcf));
-        await this.jcf.RefreshByDataAsync(t), this.ja_.SelectNode()
+            t = (e.push(this.ja_.RefreshNodeAsyncByData(i)), await Promise.all(e), ModelManager_1.ModelManager.MotorcycleDevelopModel.GetExclusiveNodeParamList(this.Fmf));
+        await this.Nmf.RefreshByDataAsync(t), this.ja_.SelectNode()
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        if ("ComNode" === t[0]) {
+        var i, e = t[0];
+        if ("ComNode" === e) {
             let e = void 0;
             switch (Number(t[1])) {
                 case 0:
-                    e = this.$cf;
+                    e = this.Vmf;
                     break;
                 case 1:
-                    e = this.Wcf;
+                    e = this.Hmf;
                     break;
                 case 2:
-                    e = this.Qcf
+                    e = this.jmf
             }
-            if (e) return (t = e.GetRootItem()) ? [t, t] : void 0
+            if (e) return (i = e.GetRootItem()) ? [i, i] : void 0
         }
+        if ("moto_skill_tab" === e) return i = Number(t[1]), (e = (this.Ivt?.GetTabItemByIndex(i))?.GetRootItem()) ? [e, e] : void 0
     }
 }
 exports.MotorcycleTechTreeTabView = MotorcycleTechTreeTabView;

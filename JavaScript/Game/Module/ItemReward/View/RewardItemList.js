@@ -9,14 +9,14 @@ const UE = require("ue"),
     RewardSmallItemGrid_1 = require("./RewardSmallItemGrid");
 class RewardItemList extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.wqe = void 0, this.kGe = void 0, this.OFt = void 0, this.cZf = void 0, this.d2t = () => {
+        super(...arguments), this.wqe = void 0, this.kGe = void 0, this.OFt = void 0, this.pSg = void 0, this.d2t = () => {
             return this.Pfi()
         }, this.wYt = e => {
             this.OFt?.SetSelected(!1, !0), this.OFt = e.MediumItemGrid;
             var e = e.Data,
                 r = e.ConfigId,
                 e = e.UniqueId;
-            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, r) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r, this.cZf)
+            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, r) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r, this.pSg)
         }
     }
     OnRegisterComponent() {
@@ -37,7 +37,7 @@ class RewardItemList extends UiPanelBase_1.UiPanelBase {
             var i = e.GetDropItemType(),
                 t = r.GetDropItemType();
             return i !== t ? t - i : (t = e.GetTypeSortIndex()) !== (i = r.GetTypeSortIndex()) ? i - t : (i = e.GetQualityId()) !== (t = r.GetQualityId()) ? t - i : e.ConfigId - r.ConfigId
-        }), this.kGe.RefreshByData(e), this.cZf = r
+        }), this.kGe.RefreshByData(e), this.pSg = r
     }
     Pfi() {
         var e = new RewardSmallItemGrid_1.RewardSmallItemGrid;

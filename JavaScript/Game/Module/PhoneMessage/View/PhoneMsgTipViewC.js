@@ -10,7 +10,7 @@ const UE = require("ue"),
     CLOSE_TIME = 4e3;
 class PhoneMsgTipViewC extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Fsf = void 0, this.j3 = void 0
+        super(...arguments), this.dlf = void 0, this.j3 = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -18,21 +18,21 @@ class PhoneMsgTipViewC extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.Fsf = this.OpenParam, void 0 === this.Fsf && Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[PhoneMsgTipViewC] MsgData is undefined")
+        this.dlf = this.OpenParam, void 0 === this.dlf && Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[PhoneMsgTipViewC] MsgData is undefined")
     }
     OnAfterShow() {
         this.j3 = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.j3 = void 0, this.uMf()
+            this.j3 = void 0, this.cTf()
         }, CLOSE_TIME)
     }
-    uMf() {
-        UiManager_1.UiManager.CloseAndOpenView("PhoneMsgTipViewC", "PhoneMsgPanelViewSmall", this.Fsf)
+    cTf() {
+        UiManager_1.UiManager.CloseAndOpenView("PhoneMsgTipViewC", "PhoneMsgPanelViewSmall", this.dlf)
     }
-    cMf() {
+    dTf() {
         this.j3 && (TimerSystem_1.GameplayTimerSystem.Remove(this.j3), this.j3 = void 0)
     }
     OnBeforeDestroy() {
-        this.j3 && (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[PhoneMsgTipViewC] Timer is not released"), this.cMf())
+        this.j3 && (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[PhoneMsgTipViewC] Timer is not released"), this.dTf())
     }
 }
 exports.PhoneMsgTipViewC = PhoneMsgTipViewC;

@@ -79,7 +79,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase {
                 for (const t of this.Hno) t.UpdateList();
                 this.zno(0)
             }
-        }, this.rFm = () => {
+        }, this.CNm = () => {
             if (0 < this.kno && this.Xno(this.kno, !1), this.Hno)
                 for (const e of this.Hno) e.UpdateAllItem()
         }, this.Jno = () => {
@@ -233,7 +233,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase {
                             }), !0
                         }
                     }
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.点击Go按钮时:找不到任务标记id", ["任务Id", this.kno])
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "QuestView.点击Go按钮时:找不到任务标记id", ["任务Id", this.kno])
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.点击Go按钮时:找不到任务节点", ["任务Id", this.kno])
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.点击Go按钮时:找不到任务", ["任务Id", this.kno]);
             return !1
@@ -380,10 +380,10 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase {
         })
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateQuestDetails, this.Xno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.$Ct), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.Qno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.Qno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNavigationQuest, this.$no), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityQuestCountdownEnd, this.OGn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.rFm), this.GetText(8).OnSelfLanguageChange.Bind(this.QuestDescChangeLang), ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(8), 1, 3, 1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateQuestDetails, this.Xno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.$Ct), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.Qno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.Qno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNavigationQuest, this.$no), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityQuestCountdownEnd, this.OGn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm), this.GetText(8).OnSelfLanguageChange.Bind(this.QuestDescChangeLang), ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(8), 1, 3, 1)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateQuestDetails, this.Xno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.Qno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.Qno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNavigationQuest, this.$no), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityQuestCountdownEnd, this.OGn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.rFm), this.GetText(8).OnSelfLanguageChange.Unbind(), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(8))
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateQuestDetails, this.Xno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.Qno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.Qno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNavigationQuest, this.$no), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityQuestCountdownEnd, this.OGn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm), this.GetText(8).OnSelfLanguageChange.Unbind(), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(8))
     }
     async sso() {
         const t = new CommonTabComponentData_1.CommonTabComponentData(this.jdi, this.zno, this.yqe);

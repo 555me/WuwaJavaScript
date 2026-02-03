@@ -68,7 +68,7 @@ class SceneCharacterInteraction {
         this.IsEnable = !1, this.TempVector = Vector_1.Vector.Create(), this.ActorSpeed = Vector_1.Vector.Create(), this.OwnerCharacter && (this.ActorLocation = this.OwnerCharacter.D_K2_GetActorLocation(), this.TsActorLocation = Vector_1.Vector.Create(this.ActorLocation), this.TsPreviousActorLocation = Vector_1.Vector.Create(this.ActorLocation)), t && (this.UpdateWaterStateInternal = this.UpdateWaterStateInternalPc), this.UpdateWaterStateInternal *= this.UpdateWaterStateInternalScale
     }
     Enable() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "交互配置启用", ["Actor", this.OwnerCharacter?.GetName()]), SceneCharacterInteraction.koe(), this.IsEnable = !0, this.SwimComponent = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(80), this.EnviInteractionComponent = this.OwnerCharacter?.GetComponentByClass(UE.KuroEnviInteractionComponent.StaticClass()), this.EnviInteractionComponent && (this.EnviInteractionComponent.bUpdateWaterEID = !0, this.EnviInteractionComponent.bUpdateRainOcclusion = !0), this.OwnerCharacter.CapsuleComponent && this.CheckInWater(0)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "交互配置启用", ["Actor", this.OwnerCharacter?.GetName()]), SceneCharacterInteraction.koe(), this.IsEnable = !0, this.SwimComponent = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(82), this.EnviInteractionComponent = this.OwnerCharacter?.GetComponentByClass(UE.KuroEnviInteractionComponent.StaticClass()), this.EnviInteractionComponent && (this.EnviInteractionComponent.bUpdateWaterEID = !0, this.EnviInteractionComponent.bUpdateRainOcclusion = !0), this.OwnerCharacter.CapsuleComponent && this.CheckInWater(0)
     }
     Disable() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "交互配置禁用", ["Actor", this.OwnerCharacter?.GetName()]), this.IsEnable = !1, this.ClearInWaterOrOnMaterialState(), this.WaterEffect && this.WaterEffect.Disable(), this.TriggerEffect && this.TriggerEffect.Disable(), this.FoliageEffect && this.FoliageEffect.Disable(), this.EnviInteractionComponent && (this.EnviInteractionComponent.bUpdateWaterEID = !1, this.EnviInteractionComponent.bUpdateRainOcclusion = !1)
@@ -105,7 +105,7 @@ class SceneCharacterInteraction {
             SceneCharacterInteraction.bsr || SceneCharacterInteraction.koe();
             var e = this.OwnerCharacter.CapsuleComponent,
                 h = e.D_K2_GetComponentLocation(),
-                s = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(187);
+                s = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(189);
             let t = new UE.VectorDouble(0, 0, e.CapsuleHalfHeight),
                 i = new UE.VectorDouble(0, 0, -e.CapsuleHalfHeight - this.Config.射线向下延长);
             s && (s = s.GravityDirect.ToUeVector().GetSafeNormal(MathCommon_1.MathCommon.SmallNumber), t = s.op_Multiply(-e.CapsuleHalfHeight), i = s.op_Multiply(e.CapsuleHalfHeight + this.Config.射线向下延长));

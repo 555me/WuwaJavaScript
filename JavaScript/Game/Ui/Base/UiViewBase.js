@@ -81,6 +81,9 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
         var n = new CustomPromise_1.CustomPromise;
         await this.UiViewSequence.PlaySequenceAsync(e, n, i, t, s)
     }
+    PlayOrReplaySequence(e, i = !1, t = void 0) {
+        this.UiViewSequence.PlayOrReplaySequenceByName(e, i, t)
+    }
     SetAudioEvent(e) {
         this.AudioEvent = e
     }
@@ -125,7 +128,7 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
     }
     Zur() {
         var e, i;
-        return this.IsPreOpening ? UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool) : (e = this.GetLayer()) === UiLayerType_1.ELayerType.Float ? (i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(this.Info.Name)).OnlyShowInMain ? UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.BattleFloat, i.RootItemIndex) : UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.Float, i.RootItemIndex) : UiLayer_1.UiLayer.GetLayerRootUiItem(e)
+        return this.IsPreOpening ? UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool) : (e = this.GetLayer()) === UiLayerType_1.ELayerType.Float ? (i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(this.Info.Name)).OnlyShowInMain ? UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.BattleFloat, i.RootItemIndex) : UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.Float, i.RootItemIndex) : e === UiLayerType_1.ELayerType.Loading ? UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.Loading, UiLayerType_1.LOADING_VIEW_NODE_TYPE) : UiLayer_1.UiLayer.GetLayerRootUiItem(e)
     }
     InitRootActorLoadInfo() {
         var e = this.Info;
@@ -173,7 +176,7 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
         this.LoadScene(), this.Hur ? (this.Jur(this.UiViewSequence.StartSequenceName), this.OnAfterPlayStartSequence(), this.UiViewSequence?.PlaySequencePurely("AutoLoop"), this.Hur = !1) : this.Jur(this.UiViewSequence.ShowSequenceName)
     }
     OnAfterShowImplement() {
-        this.OpenPromise?.SetResult(!0), this.ShowPromise?.SetResult(void 0), this.HandleAllLoadingFinishOperation(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnViewShow, this.Info.Name, this)
+        this.OpenPromise?.SetResult(!0), this.ShowPromise?.SetResult(void 0), this.HandleAllLoadingFinishOperation(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnViewShow, this.Info.Name, this), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 95, "界面显示完成", ["ViewName", this.Info.Name])
     }
     OnFinishShowImplementImplement() {
         this.OnFinishShowImplementImplementImplement()

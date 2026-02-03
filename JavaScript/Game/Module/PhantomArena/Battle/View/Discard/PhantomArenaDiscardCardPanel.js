@@ -58,7 +58,7 @@ class PhantomArenaDiscardCardPanel extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaChooseCardPanelShow)
     }
     async OnBeforeShowAsyncImplement() {
-        this.ViewProxy.RegisterCantDragReason(1), this.SelectedIdSet.clear(), await this.Scroll.RefreshByDataAsync(this.Data.CardDataList), this.mGe(), this.GLf(), this.pG1(), this.ViewProxy.HideCardTips(), this.ViewProxy.SetCaptionItemActive(!1), this.ViewProxy.SetInPanelInteractType(2), this.ViewProxy.SetIsMainInVisible(!1)
+        this.ViewProxy.RegisterCantDragReason(1), this.SelectedIdSet.clear(), await this.Scroll.RefreshByDataAsync(this.Data.CardDataList), this.mGe(), this.XBf(), this.pG1(), this.ViewProxy.HideCardTips(), this.ViewProxy.SetCaptionItemActive(!1), this.ViewProxy.SetInPanelInteractType(2), this.ViewProxy.SetIsMainInVisible(!1)
     }
     OnAfterHide() {
         this.GetItem(3).SetUIActive(!0), this.ViewProxy.HideCardTips(), this.ViewProxy.SetCaptionItemActive(!0), this.ViewProxy.UnRegisterCantDragReason(1), this.ViewProxy.SetIsMainInVisible(!0), this.ViewProxy.SetInPanelInteractType(0)
@@ -81,7 +81,7 @@ class PhantomArenaDiscardCardPanel extends UiPanelBase_1.UiPanelBase {
     mGe() {
         this.GetText(0).SetText(this.SelectedIdSet.size + "/" + this.Data.LimitCount)
     }
-    GLf() {
+    XBf() {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), this.Data.TitleTips)
     }
     pG1() {

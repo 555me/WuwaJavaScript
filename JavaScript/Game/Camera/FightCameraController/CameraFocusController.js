@@ -24,7 +24,7 @@ class CameraFocusController extends CameraControllerBase_1.CameraControllerBase 
     constructor() {
         super(...arguments), this.RelativeRotationLagYawSpeedMin = 0, this.RelativeRotationLagYawSpeedMax = 0, this.RelativeRotationLagYawAngleRange = 0, this.RelativeRotationLagYawCurve = void 0, this.RelativeRotationLagPitchSpeedMin = 0, this.RelativeRotationLagPitchSpeedMax = 0, this.RelativeRotationLagPitchAngleRange = 0, this.RelativeRotationLagPitchCurve = void 0, this.RelativeRotationLagRatioMin = 0, this.RelativeRotationLagRatioMax = 0, this.RelativeRotationLagDistanceRangeMin = 0, this.RelativeRotationLagDistanceRangeMax = 0, this.RelativeRotationLagRatioCurve = void 0, this.YawSignAdaptionOn = 0, this.YawSignAdaptionThreshold = 0, this.YawSignAdaptionCooldown = 0, this.YawSignAdaptionDistanceThreshold = 0, this.RelativeYawSoftMin = 0, this.RelativeYawSoftMax = 0, this.CameraOffsetSoft = 0, this.CameraOffset = 0, this.HardLockInputYawSensitivity = 0, this.HardLockInputPitchSensitivity = 0, this.HardLockInputYawSensitivityGamepad = 0, this.HardLockInputPitchSensitivityGamepad = 0, this.SoftLockInputYawSensitivity = 0, this.SoftLockInputPitchSensitivity = 0, this.SoftLockInputYawSensitivityGamepad = 0, this.SoftLockInputPitchSensitivityGamepad = 0, this.ChangeShowTargetDamping = 0, this.ChangeShowTargetAngleCoefficient = 0, this.ChangeShowTargetDistCoefficient = 0, this.ChangeShowTargetSensitivity = 0, this.ChangeShowTargetSensitivityGamepad = 0, this.RelativeYawHardMax = 0, this.RelativeYawHardMin = 0, this.RelativePitchHardMax = 0, this.RelativePitchHardMin = 0, this.SoftUnlockYawSpeed = 0, this.SoftUnlockPitchSpeed = 0, this.SoftUnlockInputTime = 0, this.SoftUnlockInputYawMinSpeed = 0, this.SoftUnlockInputPitchMinSpeed = 0, this.YKa = 0, this.Gue = Rotator_1.Rotator.Create(), this.xzi = Vector_1.Vector.Create(), this.Ele = Rotator_1.Rotator.Create(), this.h_e = 0, this.AddCameraOffsetY = void 0, this.l_e = Vector2D_1.Vector2D.Create(), this.dTn = !0, this.Iic = 0, this.BJe = (t, i, s) => {
             var h = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
-            t === h?.Id && (t = h.GetComponent(41))?.Valid && t.CurrentSkill?.SkillInfo.IsLockOn && this.KJa()
+            t === h?.Id && (t = h.GetComponent(43))?.Valid && t.CurrentSkill?.SkillInfo.IsLockOn && this.KJa()
         }
     }
     Name() {
@@ -50,11 +50,11 @@ class CameraFocusController extends CameraControllerBase_1.CameraControllerBase 
     }
     iza(t) {
         var i, s;
-        this.FQd() && this.Camera.IsTargetLocationValid && ([i, s] = this.Camera.CharacterEntityHandle.Entity.GetComponent(65).GetCameraInput(), i *= Info_1.Info.IsInGamepad() ? this.SoftLockInputYawSensitivityGamepad : this.SoftLockInputYawSensitivity, s *= Info_1.Info.IsInGamepad() ? this.SoftLockInputPitchSensitivityGamepad : this.SoftLockInputPitchSensitivity, (Math.abs(i) > this.SoftUnlockInputYawMinSpeed || Math.abs(s) > this.SoftUnlockInputPitchMinSpeed) && (this.YKa = this.SoftUnlockInputTime), this.YKa <= 0 || (this.YKa -= t))
+        this.FQd() && this.Camera.IsTargetLocationValid && ([i, s] = this.Camera.CharacterEntityHandle.Entity.GetComponent(67).GetCameraInput(), i *= Info_1.Info.IsInGamepad() ? this.SoftLockInputYawSensitivityGamepad : this.SoftLockInputYawSensitivity, s *= Info_1.Info.IsInGamepad() ? this.SoftLockInputPitchSensitivityGamepad : this.SoftLockInputPitchSensitivity, (Math.abs(i) > this.SoftUnlockInputYawMinSpeed || Math.abs(s) > this.SoftUnlockInputPitchMinSpeed) && (this.YKa = this.SoftUnlockInputTime), this.YKa <= 0 || (this.YKa -= t))
     }
     rza(t) {
         var i, s, h, e, a;
-        this.FQd() && this.Camera.IsTargetLocationValid && (this.Camera.IsModifiedArmRotationPitch && this.Camera.IsModifiedArmRotationYaw || ([i, s] = this.Camera.CharacterEntityHandle.Entity.GetComponent(65).GetCameraInput(), e = !(h = this.Camera.ContainsAnyTag([-1150819426, 1260125908])) && ModelManager_1.ModelManager.CameraModel.IsSoftLockEnable() && !this.ShouldSoftUnlock() && !this.CanMoveCameraInSoftLock(), a = this.Camera.PlayerLocation, this.Camera.TargetLocation.Subtraction(a, this.xzi), this.Mtl(t, h || this.Camera.IsSpecificLockTarget, e, i), this.Stl(t, h || this.Camera.IsSpecificLockTarget, e, s)))
+        this.FQd() && this.Camera.IsTargetLocationValid && (this.Camera.IsModifiedArmRotationPitch && this.Camera.IsModifiedArmRotationYaw || ([i, s] = this.Camera.CharacterEntityHandle.Entity.GetComponent(67).GetCameraInput(), e = !(h = this.Camera.ContainsAnyTag([-1150819426, 1260125908])) && ModelManager_1.ModelManager.CameraModel.IsSoftLockEnable() && !this.ShouldSoftUnlock() && !this.CanMoveCameraInSoftLock(), a = this.Camera.PlayerLocation, this.Camera.TargetLocation.Subtraction(a, this.xzi), this.Mtl(t, h || this.Camera.IsSpecificLockTarget, e, i), this.Stl(t, h || this.Camera.IsSpecificLockTarget, e, s)))
     }
     Mtl(t, l, i, _) {
         if (!this.Camera.IsModifiedArmRotationYaw) {
@@ -85,7 +85,7 @@ class CameraFocusController extends CameraControllerBase_1.CameraControllerBase 
                     }
                     t = MathUtils_1.MathUtils.Clamp(t, n - 179, n + 179), this.Ele.Yaw = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + t), h = r * this.CameraOffset
                 }
-            } else i ? (l = this.Camera.CharacterEntityHandle.Entity.GetComponent(33)) && l?.ShowTarget?.Valid && (Math.abs(n) < this.RelativeYawSoftMin ? this.Ele.Yaw += r * this.RelativeYawSoftMin : Math.abs(n) > this.RelativeYawSoftMax ? this.Ele.Yaw += r * this.RelativeYawSoftMax : this.Ele.Yaw = s) : this.Ele.Yaw = v, h = r * this.CameraOffsetSoft;
+            } else i ? (l = this.Camera.CharacterEntityHandle.Entity.GetComponent(34)) && l?.ShowTarget?.Valid && (Math.abs(n) < this.RelativeYawSoftMin ? this.Ele.Yaw += r * this.RelativeYawSoftMin : Math.abs(n) > this.RelativeYawSoftMax ? this.Ele.Yaw += r * this.RelativeYawSoftMax : this.Ele.Yaw = s) : this.Ele.Yaw = v, h = r * this.CameraOffsetSoft;
             const S = Math.abs(h - this.AddCameraOffsetY);
             S > ARM_OFFSET_Y_SPEED * t ? this.AddCameraOffsetY = MathUtils_1.MathUtils.Lerp(this.AddCameraOffsetY, h, ARM_OFFSET_Y_SPEED * t / S) : this.AddCameraOffsetY = h;
             _ = MathUtils_1.MathUtils.Lerp(this.RelativeRotationLagRatioMin, this.RelativeRotationLagRatioMax, this.RelativeRotationLagRatioCurve.GetCurrentValue((this.xzi.Size2D() - this.RelativeRotationLagDistanceRangeMin) / (this.RelativeRotationLagDistanceRangeMax - this.RelativeRotationLagDistanceRangeMin))), M = MathUtils_1.MathUtils.Lerp(this.RelativeRotationLagYawSpeedMin, this.RelativeRotationLagYawSpeedMax, this.RelativeRotationLagYawCurve.GetCurrentValue(Math.abs(n) / this.RelativeRotationLagYawAngleRange));
@@ -112,14 +112,14 @@ class CameraFocusController extends CameraControllerBase_1.CameraControllerBase 
     }
     oza(t) {
         var i, s, h;
-        !this.Camera.ContainsTag(-1150819426) || ([s, h] = this.Camera.CharacterEntityHandle.Entity.GetComponent(65).GetCameraInput(), 0 === s && 0 === h) ? (this.l_e.Reset(), this.dTn = !0) : (h = -h, i = (Info_1.Info.IsInGamepad() ? this.ChangeShowTargetSensitivityGamepad : this.ChangeShowTargetSensitivity) * t, s * this.l_e.X + h * this.l_e.Y <= 0 ? (this.dTn = !0, this.l_e.Set(s * i, h * i)) : (this.l_e.X += s * i, this.l_e.Y += h * i), (s = this.l_e.SizeSquared()) > (this.dTn ? FIRST_THRESHOLD_SQUARED : 1) && (h = Math.sqrt(s), this.l_e.DivisionEqual(h), this.Camera.CharacterEntityHandle.Entity.GetComponent(33).ChangeShowTarget(this.l_e, this.ChangeShowTargetAngleCoefficient, this.ChangeShowTargetDistCoefficient), this.l_e.MultiplyEqual(h - (this.dTn ? FIRST_THRESHOLD : 1)), this.dTn = !1), this.l_e.MultiplyEqual(Math.pow(1 - this.ChangeShowTargetDamping, t * DEFAULT_FPS)))
+        !this.Camera.ContainsTag(-1150819426) || ([s, h] = this.Camera.CharacterEntityHandle.Entity.GetComponent(67).GetCameraInput(), 0 === s && 0 === h) ? (this.l_e.Reset(), this.dTn = !0) : (h = -h, i = (Info_1.Info.IsInGamepad() ? this.ChangeShowTargetSensitivityGamepad : this.ChangeShowTargetSensitivity) * t, s * this.l_e.X + h * this.l_e.Y <= 0 ? (this.dTn = !0, this.l_e.Set(s * i, h * i)) : (this.l_e.X += s * i, this.l_e.Y += h * i), (s = this.l_e.SizeSquared()) > (this.dTn ? FIRST_THRESHOLD_SQUARED : 1) && (h = Math.sqrt(s), this.l_e.DivisionEqual(h), this.Camera.CharacterEntityHandle.Entity.GetComponent(34).ChangeShowTarget(this.l_e, this.ChangeShowTargetAngleCoefficient, this.ChangeShowTargetDistCoefficient), this.l_e.MultiplyEqual(h - (this.dTn ? FIRST_THRESHOLD : 1)), this.dTn = !1), this.l_e.MultiplyEqual(Math.pow(1 - this.ChangeShowTargetDamping, t * DEFAULT_FPS)))
     }
     UpdateDeactivateInternal(t) {
         var i;
         this.KJa(), void 0 !== this.AddCameraOffsetY && ((i = Math.abs(0 - this.AddCameraOffsetY)) > ARM_OFFSET_Y_SPEED * t ? this.AddCameraOffsetY = MathUtils_1.MathUtils.Lerp(this.AddCameraOffsetY, 0, ARM_OFFSET_Y_SPEED * t / i) : this.AddCameraOffsetY = void 0)
     }
     ShouldSoftUnlock() {
-        var [t, i] = this.Camera.CharacterEntityHandle.Entity.GetComponent(65).GetCameraInput();
+        var [t, i] = this.Camera.CharacterEntityHandle.Entity.GetComponent(67).GetCameraInput();
         return t *= Info_1.Info.IsInGamepad() ? this.SoftLockInputYawSensitivityGamepad : this.SoftLockInputYawSensitivity, i *= Info_1.Info.IsInGamepad() ? this.SoftLockInputPitchSensitivityGamepad : this.SoftLockInputPitchSensitivity, Math.abs(t) > this.SoftUnlockYawSpeed || Math.abs(i) > this.SoftUnlockPitchSpeed
     }
     CanMoveCameraInSoftLock() {

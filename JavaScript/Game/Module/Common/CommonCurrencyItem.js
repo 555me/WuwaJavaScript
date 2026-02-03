@@ -10,28 +10,31 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../Ui/Base/UiPanelBase"),
+    ItemDefines_1 = require("../Item/Data/ItemDefines"),
+    LogReportDefine_1 = require("../LogReport/LogReportDefine"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class CommonCurrencyItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.ItemId = 0, this.SkipAutoAddEvent = !1, this._Y_ = void 0, this.STt = void 0, this.cX_ = void 0, this.ije = () => {
-            this.STt?.(), this._Y_?.(this.ItemId)
+            var e;
+            this.STt?.(), this._Y_?.(this.ItemId), this.ItemId !== ItemDefines_1.EItemId.PayGold && this.ItemId !== ItemDefines_1.EItemId.BlackCard && this.ItemId !== ItemDefines_1.GACHAITEM || ((e = new LogReportDefine_1.OnClickAddCurrencyLogEvent).i_id = this.ItemId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
         }, this.yTt = () => {
             this.cX_ && !this.cX_(this.ItemId) || ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ItemId)
         }, this.ITt = () => {
             this.RefreshCountText()
-        }, this.TTt = t => {
-            for (const e of t)
-                if (this.ItemId === e.s5n) return void this.RefreshCountText()
-        }, this.LTt = t => {
-            t.includes(this.ItemId) && this.RefreshCountText()
-        }, this.DTt = (t, e, i) => {
-            this.ItemId === t.s5n && this.RefreshCountText()
-        }, this.RTt = t => {
-            t === ConfigManager_1.ConfigManager.GachaConfig.PrimaryCurrency() ? ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewToRecharge() : t === ConfigManager_1.ConfigManager.GachaConfig.SecondCurrency() && ControllerHolder_1.ControllerHolder.ItemExchangeController.OpenExchangeViewByItemId(t)
+        }, this.TTt = e => {
+            for (const t of e)
+                if (this.ItemId === t.s5n) return void this.RefreshCountText()
+        }, this.LTt = e => {
+            e.includes(this.ItemId) && this.RefreshCountText()
+        }, this.DTt = (e, t, i) => {
+            this.ItemId === e.s5n && this.RefreshCountText()
+        }, this.RTt = e => {
+            e === ConfigManager_1.ConfigManager.GachaConfig.PrimaryCurrency() ? ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewToRecharge() : e === ConfigManager_1.ConfigManager.GachaConfig.SecondCurrency() && ControllerHolder_1.ControllerHolder.ItemExchangeController.OpenExchangeViewByItemId(e)
         }
     }
-    set ButtonFunction(t) {
-        t !== this._Y_ && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "Test"), this._Y_ = t
+    set ButtonFunction(e) {
+        e !== this._Y_ && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "Test"), this._Y_ = e
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -62,58 +65,58 @@ class CommonCurrencyItem extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy, this.ITt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange, this.ITt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
     }
     UTt() {
-        const t = this.GetTexture(0);
-        t.SetUIActive(!1), this.SetItemIcon(this.GetTexture(0), this.ItemId, void 0, () => {
-            this.ATt(), t.SetUIActive(!0)
+        const e = this.GetTexture(0);
+        e.SetUIActive(!1), this.SetItemIcon(this.GetTexture(0), this.ItemId, void 0, () => {
+            this.ATt(), e.SetUIActive(!0)
         })
     }
     ATt() {
-        var t = this.GetUiTextureTransitionComponent(4);
-        t && t.SetAllStateTexture(this.GetTexture(0).GetTexture())
+        var e = this.GetUiTextureTransitionComponent(4);
+        e && e.SetAllStateTexture(this.GetTexture(0).GetTexture())
     }
-    RefreshTemp(t, e) {
-        this.ShowWithoutText(t), this.RefreshCountText(e)
+    RefreshTemp(e, t) {
+        this.ShowWithoutText(e), this.RefreshCountText(t)
     }
-    ShowWithoutText(t) {
-        this.ItemId = t, this.UTt()
+    ShowWithoutText(e) {
+        this.ItemId = e, this.UTt()
     }
-    RefreshCountText(t) {
-        var e = this.GetText(1),
-            t = t ?? ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ItemId);
-        e?.SetText(t.toString())
+    RefreshCountText(e) {
+        var t = this.GetText(1),
+            e = e ?? ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ItemId);
+        t?.SetText(e.toString())
     }
-    SetCountText(t, ...e) {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), t, ...e)
+    SetCountText(e, ...t) {
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), e, ...t)
     }
-    SetCountTextNew(t, ...e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, ...e)
+    SetCountTextNew(e, ...t) {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, ...t)
     }
-    SetCount(t) {
-        this.GetText(1).SetText(t.toString())
+    SetCount(e) {
+        this.GetText(1).SetText(e.toString())
     }
-    SetButtonFunction(t) {
-        this.ButtonFunction = t
+    SetButtonFunction(e) {
+        this.ButtonFunction = e
     }
-    SetBeforeButtonFunction(t) {
-        this.STt = t
+    SetBeforeButtonFunction(e) {
+        this.STt = e
     }
-    SetTextureClickCheckFunction(t) {
-        this.cX_ = t
+    SetTextureClickCheckFunction(e) {
+        this.cX_ = e
     }
-    SetButtonActive(t) {
-        this.GetButton(2).RootUIComp.SetUIActive(t)
+    SetButtonActive(e) {
+        this.GetButton(2).RootUIComp.SetUIActive(e)
     }
-    RefreshMaxItem(t) {
-        this.GetItem(8).SetUIActive(t)
+    RefreshMaxItem(e) {
+        this.GetItem(8).SetUIActive(e)
     }
     SetToPayShopFunction() {
         this.ButtonFunction = this.RTt
     }
     RefreshAddButtonActive() {
-        var t = ConfigManager_1.ConfigManager.GachaConfig.PrimaryCurrency(),
-            e = ConfigManager_1.ConfigManager.GachaConfig.SecondCurrency(),
+        var e = ConfigManager_1.ConfigManager.GachaConfig.PrimaryCurrency(),
+            t = ConfigManager_1.ConfigManager.GachaConfig.SecondCurrency(),
             i = this.GetButton(2);
-        this.ItemId !== t && this.ItemId !== e ? i.RootUIComp.SetUIActive(!1) : i.RootUIComp.SetUIActive(!0)
+        this.ItemId !== e && this.ItemId !== t ? i.RootUIComp.SetUIActive(!1) : i.RootUIComp.SetUIActive(!0)
     }
 }
 exports.CommonCurrencyItem = CommonCurrencyItem;

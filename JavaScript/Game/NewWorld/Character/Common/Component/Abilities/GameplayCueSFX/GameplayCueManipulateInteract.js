@@ -2,31 +2,30 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.GameplayCueManipulateInteract = void 0;
-const UE = require("ue"),
-    ActorSystem_1 = require("../../../../../../../Core/Actor/ActorSystem"),
-    ResourceSystem_1 = require("../../../../../../../Core/Resource/ResourceSystem"),
-    FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil"),
-    MathUtils_1 = require("../../../../../../../Core/Utils/MathUtils"),
-    GlobalData_1 = require("../../../../../../GlobalData"),
+const FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil"),
+    ModelManager_1 = require("../../../../../../Manager/ModelManager"),
+    GameplayCueHookCommonItem_1 = require("./CommonItem/GameplayCueHookCommonItem"),
     GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueManipulateInteract extends GameplayCueBase_1.GameplayCueBase {
     constructor() {
-        super(...arguments), this.g1t = void 0, this.sYo = [], this.c$o = void 0
+        super(...arguments), this.$$o = void 0
     }
     OnInit() {}
     OnTick(e) {}
     OnCreate() {
-        this.g1t = FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), this.sYo = this.CueConfig.Resources, this.c$o = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), this.ActorInternal.D_GetTransform()), GlobalData_1.GlobalData.IsPlayInEditor && this.c$o.SetActorLabel(this.ActorInternal.GetActorLabel() + ":" + GameplayCueManipulateInteract.name), ResourceSystem_1.ResourceSystem.LoadAsync(this.sYo[0], UE.NiagaraSystem, e => {
-            var t = this.c$o.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1),
-                e = (t.SetAsset(e), UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.GetTargetPosition()));
-            t.SetNiagaraVariableVec3("End", e), this.c$o.K2_AttachToComponent(this.ActorInternal.Mesh, this.g1t, 2, 2, 2, !1)
-        })
+        var e, t = this.GetTargetPosition();
+        t && (e = !(0 < (e = this.CueConfig.Parameters).length) || 0 === Number(e[0]), this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), t, this.CueConfig.Resources, e))
     }
     OnDestroy() {
-        ActorSystem_1.ActorSystem.Put("GameplayCueManipulateInteract.OnDestroy", this.c$o)
+        this.$$o && (this.$$o.Destroy(), this.$$o = void 0)
     }
     GetTargetPosition() {
-        return this.EntityHandle.Entity.GetComponent(69).GetTargetLocation().ToUeVector()
+        return this.lsf()?.GetTargetLocation()?.ToUeVector()
+    }
+    lsf() {
+        var e = this.EntityHandle.Entity,
+            t = e.GetComponent(71);
+        return t || (e.GetComponent(235) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(71) : void 0)
     }
 }
 exports.GameplayCueManipulateInteract = GameplayCueManipulateInteract;

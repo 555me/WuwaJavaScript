@@ -28,6 +28,7 @@ const UE = require("ue"),
     RefCompAirWallController_1 = require("./RefCompController/RefCompAirWallController"),
     RefCompLevelSequenceController_1 = require("./RefCompController/RefCompLevelSequenceController"),
     RefCompModifyActorMaterial_1 = require("./RefCompController/RefCompModifyActorMaterial"),
+    RefCompModifyActorMedia_1 = require("./RefCompController/RefCompModifyActorMedia"),
     DEBUG_DETAIL_KEY_PREFIX = "SceneItemReferenceComponent";
 let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneItemReferenceComponent extends EntityComponent_1.EntityComponent {
     constructor() {
@@ -62,14 +63,14 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
         return 0 === this.MTd.length
     }
     static get Dependencies() {
-        return [212, 206]
+        return [214, 208]
     }
     OnInitData(e) {
         e = e.GetParam(SceneItemReferenceComponent_1)[0];
-        return this.Lo = e, this.mBe = this.Entity.CheckGetComponent(142), this.BWa = this.mBe.StateTagId, !0
+        return this.Lo = e, this.mBe = this.Entity.CheckGetComponent(144), this.BWa = this.mBe.StateTagId, !0
     }
     OnStart() {
-        this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), this.Hte = this.Entity.GetComponent(212), this.Xte = this.Entity.GetComponent(206), this.EIe = this.Entity.GetComponent(0), this.wWa = this.mBe.StateTagId === this.BWa, this.VQc();
+        this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), this.Hte = this.Entity.GetComponent(214), this.Xte = this.Entity.GetComponent(208), this.EIe = this.Entity.GetComponent(0), this.wWa = this.mBe.StateTagId === this.BWa, this.VQc();
         for (var [, e] of this.ILr) e.OnStart();
         return this._Mn(), this.uMn(), this.aln.OnAddToSubsystem.Add(this.hMn), this.aln.OnRemoveFromSubsystem.Add(this.lMn), this.aln.RecordEntityModifiedActor(this.EIe.GetPbDataId()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, this.Je_), !0
     }
@@ -80,14 +81,18 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
     OnClear() {
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.den) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, this.Je_) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, this.Je_), this.rMn && (this.rMn.Destroy(), this.rMn = void 0), this.aln?.IsValid() && (this.aln.OnAddToSubsystem.Remove(this.hMn), this.aln.OnRemoveFromSubsystem.Remove(this.lMn)), !0
     }
+    OnTick(e) {
+        for (const t of this.ILr.values()) t.TickController(e)
+    }
     VQc() {
         this.ILr.clear();
         var e = this.EIe.GetPbDataId(),
             t = this.EIe.GetCreatureDataId(),
             i = new RefCompLevelSequenceController_1.RefCompLevelSequenceController(this.Entity, t, e),
             i = (this.ILr.set(0, i), new RefCompAirWallController_1.RefCompAirWallController(this.Entity, t, e)),
-            i = (this.ILr.set(1, i), new RefCompModifyActorMaterial_1.RefCompModifyActorMaterial(this.Entity, t, e));
-        this.ILr.set(2, i), this.Lo.VolumesRef?.length && (this.rMn = new ReferenceTriggerVolumeLogic_1.ReferenceTriggerVolumeLogic(this.Lo.VolumesRef))
+            i = (this.ILr.set(1, i), new RefCompModifyActorMaterial_1.RefCompModifyActorMaterial(this.Entity, t, e)),
+            i = (this.ILr.set(2, i), new RefCompModifyActorMedia_1.RefCompModifyActorMedia(this.Entity, t, e));
+        this.ILr.set(3, i), this.Lo.VolumesRef?.length && (this.rMn = new ReferenceTriggerVolumeLogic_1.ReferenceTriggerVolumeLogic(this.Lo.VolumesRef))
     }
     _Mn() {
         if (this.Xvn.clear(), this.Lo.ActorRefGroups.length || this.Lo.VolumesRef?.length) {
@@ -156,6 +161,12 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
     HandleActorMaterial(e) {
         this.UU_(2).HandleActorMaterial(e)
     }
+    HandleModifyActorMaterialParamBySplineProgress(e) {
+        this.UU_(2).HandleModifyActorMaterialParamBySplineProgress(e)
+    }
+    HandleActorMedia(e) {
+        this.UU_(3).HandleActorMedia(e)
+    }
     GetRefVolumes() {
         return this.rMn?.GetVolumes()
     }
@@ -169,12 +180,12 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
         return !!this.rMn?.IsPlayerOverlapped()
     }
     OnChangeTimeDilation(e) {
-        e *= this.Entity.GetComponent(131)?.CurrentTimeScale ?? 1;
+        e *= this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1;
         this.UU_(0).OnChangeTimeDilation(e)
     }
     IsValidPlatFormPath(e) {
         return this.Xvn.has(e)
     }
 };
-SceneItemReferenceComponent = SceneItemReferenceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(172)], SceneItemReferenceComponent), exports.SceneItemReferenceComponent = SceneItemReferenceComponent;
+SceneItemReferenceComponent = SceneItemReferenceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(174)], SceneItemReferenceComponent), exports.SceneItemReferenceComponent = SceneItemReferenceComponent;
 //# sourceMappingURL=SceneItemReferenceComponent.js.map

@@ -22,7 +22,7 @@ const UE = require("ue"),
     noAimGameplayTag = -1036349300;
 class CameraConfig {
     constructor(t) {
-        this.Type = 0, this.Tag = void 0, this.PcValid = !1, this.MobileValid = !1, this.Priority = 0, this.EnableModifyCamera = !1, this.EnableAdjustCamera = !1, this.EnableAutoCamera = !1, this.EnableFocusCamera = !1, this.EnableSidestepCamera = !1, this.EnableClimbCamera = !1, this.FadeInTime = -0, this.FadeOutTime = -0, this.IsOpenMainLoop = !1, this.IsResetDefaultConfig = !1, this.IsUniqueFade = !1, this.CameraArmLocationSocketName = FNameUtil_1.FNameUtil.EMPTY, this.CameraArmLocationSocketOverrideType = 0, this.Type = t.Type, this.Tag = "None" === t.Tag.TagName ? void 0 : t.Tag, this.PcValid = t.PC生效, this.MobileValid = t.手机生效, this.Priority = t.优先级, this.EnableModifyCamera = t.启用Modify镜头, this.EnableAdjustCamera = t.启用技能修正镜头, this.EnableAutoCamera = t.启用自动镜头, this.EnableFocusCamera = t.启用锁定镜头, this.EnableSidestepCamera = t.启用移动自动镜头, this.EnableClimbCamera = t.启用攀爬镜头, this.FadeInTime = t.淡入时间, this.FadeInCurve = CurveUtils_1.CurveUtils.CreateCurveByStruct(t.淡入曲线), this.FadeOutTime = t.淡出时间, this.FadeOutCurve = CurveUtils_1.CurveUtils.CreateCurveByStruct(t.淡出曲线), this.LockOnParts = FightCameraLogicComponent_1.FightCameraLogicComponent.TArrayToArray(t.锁定点名称), this.DefaultConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.基础), this.DefaultCurveConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.基础曲线配置), this.AdjustConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.技能修正), this.CurveAdjustConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.技能修正曲线配置), this.AutoConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.自动镜头), this.CurveAutoConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.自动镜头曲线配置), this.FocusConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.锁定镜头), this.CurveFocusConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.锁定镜头曲线配置), this.InputConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.镜头输入), this.CurveInputConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.镜头输入曲线配置), this.ModifyConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.Modify镜头), this.CurveModifyConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.Modify镜头曲线配置), this.GuideConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.引导镜头), this.CurveGuideConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.引导镜头曲线配置), this.ExploreConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.跑图镜头), this.CurveExploreConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.跑图镜头曲线配置), this.DialogueConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.对话镜头), this.CurveDialogueConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.对话镜头曲线配置), this.ClimbConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.攀爬镜头), this.CurveClimbConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.攀爬镜头曲线配置), this.SidestepConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.移动自动镜头), this.CurveSidestepConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.移动自动镜头曲线配置), this.VehicleConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.载具镜头), this.VehicleCurveConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.载具镜头曲线配置), this.IsOpenMainLoop = t.是否开启主镜头缓入缓出, this.IsResetDefaultConfig = t.是否重置默认配置, this.IsUniqueFade = t.是否独立过渡时间, this.CameraArmLocationSocketName = t.主控角色骨骼, this.CameraArmLocationSocketOverrideType = t.主控角色骨骼覆盖方式
+        this.Type = 0, this.Tag = void 0, this.PcValid = !1, this.MobileValid = !1, this.Priority = 0, this.EnableModifyCamera = !1, this.EnableAdjustCamera = !1, this.EnableAutoCamera = !1, this.EnableFocusCamera = !1, this.EnableSidestepCamera = !1, this.EnableClimbCamera = !1, this.FadeInTime = -0, this.FadeOutTime = -0, this.IsOpenMainLoop = !1, this.IsResetDefaultConfig = !1, this.IsResetCameraLock = !1, this.IsUniqueFade = !1, this.CameraArmLocationSocketName = FNameUtil_1.FNameUtil.EMPTY, this.CameraArmLocationSocketOverrideType = 0, this.Type = t.Type, this.Tag = "None" === t.Tag.TagName ? void 0 : t.Tag, this.PcValid = t.PC生效, this.MobileValid = t.手机生效, this.Priority = t.优先级, this.EnableModifyCamera = t.启用Modify镜头, this.EnableAdjustCamera = t.启用技能修正镜头, this.EnableAutoCamera = t.启用自动镜头, this.EnableFocusCamera = t.启用锁定镜头, this.EnableSidestepCamera = t.启用移动自动镜头, this.EnableClimbCamera = t.启用攀爬镜头, this.FadeInTime = t.淡入时间, this.FadeInCurve = CurveUtils_1.CurveUtils.CreateCurveByStruct(t.淡入曲线), this.FadeOutTime = t.淡出时间, this.FadeOutCurve = CurveUtils_1.CurveUtils.CreateCurveByStruct(t.淡出曲线), this.LockOnParts = FightCameraLogicComponent_1.FightCameraLogicComponent.TArrayToArray(t.锁定点名称), this.DefaultConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.基础), this.DefaultCurveConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.基础曲线配置), this.AdjustConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.技能修正), this.CurveAdjustConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.技能修正曲线配置), this.AutoConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.自动镜头), this.CurveAutoConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.自动镜头曲线配置), this.FocusConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.锁定镜头), this.CurveFocusConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.锁定镜头曲线配置), this.InputConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.镜头输入), this.CurveInputConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.镜头输入曲线配置), this.ModifyConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.Modify镜头), this.CurveModifyConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.Modify镜头曲线配置), this.GuideConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.引导镜头), this.CurveGuideConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.引导镜头曲线配置), this.ExploreConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.跑图镜头), this.CurveExploreConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.跑图镜头曲线配置), this.DialogueConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.对话镜头), this.CurveDialogueConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.对话镜头曲线配置), this.ClimbConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.攀爬镜头), this.CurveClimbConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.攀爬镜头曲线配置), this.SidestepConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.移动自动镜头), this.CurveSidestepConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.移动自动镜头曲线配置), this.VehicleConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.载具镜头), this.VehicleCurveConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.载具镜头曲线配置), this.IsOpenMainLoop = t.是否开启主镜头缓入缓出, this.IsResetDefaultConfig = t.是否重置默认配置, this.IsResetCameraLock = t.是否重置镜头锁定, this.IsUniqueFade = t.是否独立过渡时间, this.CameraArmLocationSocketName = t.主控角色骨骼, this.CameraArmLocationSocketOverrideType = t.主控角色骨骼覆盖方式
     }
 }
 exports.CameraConfig = CameraConfig;
@@ -58,9 +58,9 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
                 for (var [s, h] of this.AdjustCameraTagMap) this.EnableHookConfig(s, h)
         }, this.JJs = t => {
             this.SelfCharacterEntity = t
-        }, this.CQm = t => {
+        }, this.Wzm = t => {
             this.FloatCharacterEntity = t
-        }, this.pQm = () => {
+        }, this.Qzm = () => {
             this.FloatCharacterEntity = void 0
         }, this.Kle = !1, this.Qle = !1, this.Xle = DEFAULT_MAX_FADE_TIME, this.$le = void 0, this.Yle = !1, this.Jle = DEFAULT_MAX_FADE_TIME, this.zle = void 0, this.AutoCamera = !0, this.AdjustCamera = !0, this.ModifyCamera = !0, this.FocusCamera = !0, this.SidestepCamera = !0, this.ClimbCamera = !0, this.Zle = !0, this.e1e = void 0, this.DebugSubCameraModifications = void 0, Info_1.Info.IsMobilePlatform() ? this.e1e = "MobileValid" : this.e1e = "PcValid", this.LoadConfig()
     }
@@ -73,12 +73,12 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
     set SelfCharacterEntity(t) {
         if (this.Ole !== t) {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "CharacterChange", ["old", this.Ole?.Id], ["new", t?.Id]), this.Ole?.Valid) {
-                var i = this.Ole.Entity.GetComponent(215);
+                var i = this.Ole.Entity.GetComponent(217);
                 if (i?.Valid)
                     for (var [, s] of this.Ple) i.RemoveTagAddOrRemoveListener(s.Tag.TagId, this.OXa)
             }
             if (t?.Valid) {
-                var h = t.Entity.GetComponent(215);
+                var h = t.Entity.GetComponent(217);
                 if (h?.Valid)
                     for (var [, e] of this.Ple) h.AddTagAddOrRemoveListener(e.Tag.TagId, this.OXa)
             }
@@ -91,12 +91,12 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
     set FloatCharacterEntity(t) {
         if (this.cDn !== t) {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "FloatCharacterChange", ["old", this.cDn?.Id], ["new", t?.Id]), this.cDn?.Valid) {
-                var i = this.cDn.Entity.GetComponent(215);
+                var i = this.cDn.Entity.GetComponent(217);
                 if (i?.Valid)
                     for (var [, s] of this.Ltc) i.RemoveTagAddOrRemoveListener(s.Tag.TagId, this.Rtc)
             }
             if (t?.Valid) {
-                var h = t.Entity.GetComponent(215);
+                var h = t.Entity.GetComponent(217);
                 if (h?.Valid)
                     for (var [, e] of this.Ltc) h.AddTagAddOrRemoveListener(e.Tag.TagId, this.Rtc)
             }
@@ -108,12 +108,12 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
         if (this.Hle === t) this.jle !== i && (s = !0);
         else {
             if (this.Hle?.Valid) {
-                var h = this.Hle.GetComponent(215);
+                var h = this.Hle.GetComponent(217);
                 if (h?.Valid)
                     for (var [, e] of this.xle) h.RemoveTagAddOrRemoveListener(e.Tag.TagId, this.Wle)
             }
             if (t?.Valid) {
-                var o = t.GetComponent(215);
+                var o = t.GetComponent(217);
                 if (o?.Valid)
                     for (var [, a] of this.xle) o.AddTagAddOrRemoveListener(a.Tag.TagId, this.Wle)
             }
@@ -125,14 +125,14 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
         return "ConfigController"
     }
     OnStart() {
-        super.OnStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraCharacterChanged, this.JJs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.CQm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.pQm)
+        super.OnStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraCharacterChanged, this.JJs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.Wzm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.Qzm)
     }
     UpdateInternal(t) {
         this.UpdateConfig()
     }
     EnableHookConfig(t, i = void 0) {
         var s, h = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t);
-        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e?.Valid && (s = e.Entity.GetComponent(215)) && (void 0 === i || s.HasTag(i) || s.AddTag(i), s.HasTag(h) && s.RemoveTag(h), s.AddTag(h), CameraController_1.CameraController.FightCamera.LogicComponent.CameraConfigController.AdjustCameraEntityHandleSet.add(e));
+        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e?.Valid && (s = e.Entity.GetComponent(217)) && (void 0 === i || s.HasTag(i) || s.AddTag(i), s.HasTag(h) && s.RemoveTag(h), s.AddTag(h), CameraController_1.CameraController.FightCamera.LogicComponent.CameraConfigController.AdjustCameraEntityHandleSet.add(e));
         this.AdjustCameraTagMap.set(t, i)
     }
     DisableHookConfig(i = void 0) {
@@ -140,7 +140,7 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
             this.o1e(t, i)
         });
         for (const t of this.AdjustCameraEntityHandleSet) {
-            const s = t?.Entity?.GetComponent(215);
+            const s = t?.Entity?.GetComponent(217);
             s && (Object.values(IAction_1.EAdjustPlayerCamera).forEach(t => {
                 s.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t))
             }), s.RemoveTag(noAimGameplayTag))
@@ -149,7 +149,7 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
     }
     DisableHookConfigByType(t) {
         for (const s of this.AdjustCameraEntityHandleSet) {
-            var i = s?.Entity?.GetComponent(215);
+            var i = s?.Entity?.GetComponent(217);
             i && (i.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t)), i.RemoveTag(noAimGameplayTag))
         }
         this.AdjustCameraTagMap.delete(t)
@@ -174,17 +174,17 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
             let t = this.Gle.get(i);
             if (!t) {
                 if ((t = new DtCameraConfig(i)).SetToConfigs(this.Ple, this.xle, this.Ltc, this.e1e), this.Gle.set(i, t), this.Ole?.Valid) {
-                    var s = this.Ole.Entity.GetComponent(215);
+                    var s = this.Ole.Entity.GetComponent(217);
                     if (s?.Valid)
                         for (const n of t.SubValidKeys) s.AddTagAddOrRemoveListener(n, this.OXa)
                 }
                 if (this.Hle?.Valid) {
-                    var h = this.Hle.GetComponent(215);
+                    var h = this.Hle.GetComponent(217);
                     if (h?.Valid)
                         for (const g of t.FocusValidKeys) h.AddTagAddOrRemoveListener(g, this.Wle)
                 }
                 if (this.FloatCharacterEntity?.Valid) {
-                    var e = this.cDn.Entity.GetComponent(215);
+                    var e = this.cDn.Entity.GetComponent(217);
                     if (e?.Valid)
                         for (const C of t.AccompanyValidKeys) e.AddTagAddOrRemoveListener(C, this.Rtc)
                 }
@@ -212,17 +212,17 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
             if (e) {
                 if (--e.ReferenceCount, 0 === e.ReferenceCount) {
                     if (this.Ole?.Valid) {
-                        var o = this.Ole.Entity.GetComponent(215);
+                        var o = this.Ole.Entity.GetComponent(217);
                         if (o?.Valid)
                             for (const n of e.SubValidKeys) o.RemoveTagAddOrRemoveListener(n, this.OXa)
                     }
                     if (this.Hle?.Valid) {
-                        var a = this.Hle.GetComponent(215);
+                        var a = this.Hle.GetComponent(217);
                         if (a?.Valid)
                             for (const g of e.FocusValidKeys) a.RemoveTagAddOrRemoveListener(g, this.Wle)
                     }
                     if (this.cDn?.Valid) {
-                        var r = this.cDn.Entity.GetComponent(215);
+                        var r = this.cDn.Entity.GetComponent(217);
                         if (r?.Valid)
                             for (const C of e.AccompanyValidKeys) r.RemoveTagAddOrRemoveListener(C, this.Rtc)
                     }
@@ -297,7 +297,7 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
         this.AutoCamera || this.Camera.CameraAutoController.Unlock(this), this.ModifyCamera || this.Camera.CameraModifyController.Unlock(this), this.AdjustCamera || this.Camera.CameraAdjustController.Unlock(this), this.FocusCamera || this.Camera.CameraFocusController.Unlock(this), this.SidestepCamera || this.Camera.CameraSidestepController.Unlock(this), this.ClimbCamera || this.Camera.CameraClimbController.Unlock(this), this.AutoCamera = !0, this.ModifyCamera = !0, this.AdjustCamera = !0, this.FocusCamera = !0, this.SidestepCamera = !0, this.ClimbCamera = !0, this.Camera.CameraCollision.IsOpenBlend = !0
     }
     _1e(t) {
-        t.IsResetDefaultConfig && (this.Camera.ResetDefaultConfig(), this.Camera.CameraFocusController.ResetDefaultConfig(), this.Camera.CameraInputController.ResetDefaultConfig(), this.Camera.CameraModifyController.ResetDefaultConfig(), this.Camera.CameraAdjustController.ResetDefaultConfig(), this.Camera.CameraSidestepController.ResetDefaultConfig(), this.Camera.CameraAutoController.ResetDefaultConfig(), this.Camera.CameraGuideController.ResetDefaultConfig(), this.Camera.CameraRunningController.ResetDefaultConfig(), this.Camera.CameraDialogueController.ResetDefaultConfig(), this.Camera.CameraClimbController.ResetDefaultConfig()), this.Camera.SetConfigs(t.DefaultConfig, t.DefaultCurveConfig, t.VehicleConfig, t.VehicleCurveConfig, t.Tag?.TagName ?? "None", t.CameraArmLocationSocketName, t.CameraArmLocationSocketOverrideType, !1), this.Camera.CameraFocusController.SetConfigs(t.FocusConfig, t.CurveFocusConfig), this.Camera.CameraInputController.SetConfigs(t.InputConfig, t.CurveInputConfig), this.Camera.CameraModifyController.SetConfigs(t.ModifyConfig, t.CurveModifyConfig), this.Camera.CameraAdjustController.SetConfigs(t.AdjustConfig, t.CurveAdjustConfig), this.Camera.CameraSidestepController.SetConfigs(t.SidestepConfig, t.CurveSidestepConfig), this.Camera.CameraAutoController.SetConfigs(t.AutoConfig, t.CurveAutoConfig), this.Camera.CameraGuideController.SetConfigs(t.GuideConfig, t.CurveGuideConfig), this.Camera.CameraRunningController.SetConfigs(t.ExploreConfig, t.CurveExploreConfig), this.Camera.CameraDialogueController.SetConfigs(t.DialogueConfig, t.CurveDialogueConfig), this.Camera.CameraClimbController.SetConfigs(t.ClimbConfig, t.CurveClimbConfig), t.EnableAutoCamera || (this.Camera.CameraAutoController.Lock(this), this.AutoCamera = !1), t.EnableModifyCamera || (this.Camera.CameraModifyController.Lock(this), this.ModifyCamera = !1), t.EnableAdjustCamera || (this.Camera.CameraAdjustController.Lock(this), this.AdjustCamera = !1), t.EnableFocusCamera || (this.Camera.CameraFocusController.Lock(this), this.FocusCamera = !1), t.EnableSidestepCamera || (this.Camera.CameraSidestepController.Lock(this), this.SidestepCamera = !1), t.EnableClimbCamera || (this.Camera.CameraClimbController.Lock(this), this.ClimbCamera = !1), this.Camera.CameraCollision.IsOpenBlend = t.IsOpenMainLoop
+        t.IsResetDefaultConfig && (this.Camera.ResetDefaultConfig(), this.Camera.CameraFocusController.ResetDefaultConfig(), this.Camera.CameraInputController.ResetDefaultConfig(), this.Camera.CameraModifyController.ResetDefaultConfig(), this.Camera.CameraAdjustController.ResetDefaultConfig(), this.Camera.CameraSidestepController.ResetDefaultConfig(), this.Camera.CameraAutoController.ResetDefaultConfig(), this.Camera.CameraGuideController.ResetDefaultConfig(), this.Camera.CameraRunningController.ResetDefaultConfig(), this.Camera.CameraDialogueController.ResetDefaultConfig(), this.Camera.CameraClimbController.ResetDefaultConfig()), this.Camera.SetConfigs(t.DefaultConfig, t.DefaultCurveConfig, t.VehicleConfig, t.VehicleCurveConfig, t.Tag?.TagName ?? "None", t.CameraArmLocationSocketName, t.CameraArmLocationSocketOverrideType, !1), this.Camera.CameraFocusController.SetConfigs(t.FocusConfig, t.CurveFocusConfig), this.Camera.CameraInputController.SetConfigs(t.InputConfig, t.CurveInputConfig), this.Camera.CameraModifyController.SetConfigs(t.ModifyConfig, t.CurveModifyConfig), this.Camera.CameraAdjustController.SetConfigs(t.AdjustConfig, t.CurveAdjustConfig), this.Camera.CameraSidestepController.SetConfigs(t.SidestepConfig, t.CurveSidestepConfig), this.Camera.CameraAutoController.SetConfigs(t.AutoConfig, t.CurveAutoConfig), this.Camera.CameraGuideController.SetConfigs(t.GuideConfig, t.CurveGuideConfig), this.Camera.CameraRunningController.SetConfigs(t.ExploreConfig, t.CurveExploreConfig), this.Camera.CameraDialogueController.SetConfigs(t.DialogueConfig, t.CurveDialogueConfig), this.Camera.CameraClimbController.SetConfigs(t.ClimbConfig, t.CurveClimbConfig), t.IsResetCameraLock && this.h1e(), t.EnableAutoCamera || (this.Camera.CameraAutoController.Lock(this), this.AutoCamera = !1), t.EnableModifyCamera || (this.Camera.CameraModifyController.Lock(this), this.ModifyCamera = !1), t.EnableAdjustCamera || (this.Camera.CameraAdjustController.Lock(this), this.AdjustCamera = !1), t.EnableFocusCamera || (this.Camera.CameraFocusController.Lock(this), this.FocusCamera = !1), t.EnableSidestepCamera || (this.Camera.CameraSidestepController.Lock(this), this.SidestepCamera = !1), t.EnableClimbCamera || (this.Camera.CameraClimbController.Lock(this), this.ClimbCamera = !1), this.Camera.CameraCollision.IsOpenBlend = t.IsOpenMainLoop
     }
     l1e() {
         this.Camera.ResetDefaultConfig(), this.Camera.CameraFocusController.ResetDefaultConfig(), this.Camera.CameraInputController.ResetDefaultConfig(), this.Camera.CameraModifyController.ResetDefaultConfig(), this.Camera.CameraAdjustController.ResetDefaultConfig(), this.Camera.CameraSidestepController.ResetDefaultConfig(), this.Camera.CameraAutoController.ResetDefaultConfig(), this.Camera.CameraGuideController.ResetDefaultConfig(), this.Camera.CameraRunningController.ResetDefaultConfig(), this.Camera.CameraDialogueController.ResetDefaultConfig(), this.Camera.CameraClimbController.ResetDefaultConfig()
@@ -306,7 +306,7 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
         return !(this.AdjustCameraTagMap.size <= 0) && this.AdjustCameraTagMap.has(IAction_1.EAdjustPlayerCamera.Fixed)
     }
     OnEnd() {
-        super.OnEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraCharacterChanged, this.JJs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.CQm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.pQm)
+        super.OnEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraCharacterChanged, this.JJs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed, this.Wzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed, this.Qzm)
     }
 }
 exports.CameraConfigController = CameraConfigController;

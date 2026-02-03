@@ -32,13 +32,13 @@ class UiNavigationLogic {
     static oj1(i, e) {
         return !(!e || (!e.SlideToRightOrDown || !i) && (!e.SlideToLeftOrTop || i))
     }
-    static FBm(i, e, a) {
+    static j2m(i, e, a) {
         var t = i.ScrollProxy?.ScrollView,
             i = i.GetNavigationGroup(),
             n = 2 === a || 4 === a;
         this.oj1(n, i) && this.efc(t, a) && (e ? UiNavigationModeModule_1.UiNavigationModeModule.FindOppositeNavigationResult.IsOppositeNavigationPositive || (t?.SetScrollProgress(n ? 0 : 1), ModelManager_1.ModelManager.UiNavigationModel?.RepeatMove(), UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKey()) : (t?.SetScrollProgress(!n ? 0 : 1), ModelManager_1.ModelManager.UiNavigationModel?.RepeatMove(), UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKey()))
     }
-    static NBm(i, e, a) {
+    static H2m(i, e, a) {
         var t = e.GetNavigationGroup(),
             t = e.ScrollProxy?.ScrollView?.Horizontal ? t.HorizontalWrapMode : t.VerticalWrapMode,
             n = e.ScrollProxy?.ScrollView,
@@ -46,7 +46,7 @@ class UiNavigationLogic {
         n.NavigateScrollToUIItem(e?.GetRootComponent(), a, t)
     }
     static TBo(i, e, a) {
-        i?.HasNormalScrollView() && UiNavigationLogic.FBm(i, e, a), e?.HasDynamicScrollView() && UiNavigationLogic.NBm(i, e, a)
+        i?.HasNormalScrollView() && UiNavigationLogic.j2m(i, e, a), e?.HasDynamicScrollView() && UiNavigationLogic.H2m(i, e, a)
     }
     static LBo(i) {
         i && AudioSystem_1.AudioSystem.PostEvent("play_ui_gamepad_navigation_common")

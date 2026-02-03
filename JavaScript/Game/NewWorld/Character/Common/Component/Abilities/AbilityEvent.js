@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AbilityEvent = exports.DEFAULT_KEY = void 0;
-const Event_1 = require("../../../../../../Core/Event/Event");
+const Log_1 = require("../../../../../../Core/Common/Log"),
+    Event_1 = require("../../../../../../Core/Event/Event");
 exports.DEFAULT_KEY = 0;
 class AbilityEventInstance {
     constructor() {
@@ -36,7 +37,7 @@ class TargetEmitter {
     Emit(t, e, ...s) {
         this.iqc(e);
         t = this.Emitters.get(t);
-        t && t.Emit(e, ...s)
+        t && (t.IsEmitting(e) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 85, "技能事件重复发送", ["name", this.Vx_[e]]) : t.Emit(e, ...s))
     }
     Remove(t, e, s) {
         this.iqc(e);

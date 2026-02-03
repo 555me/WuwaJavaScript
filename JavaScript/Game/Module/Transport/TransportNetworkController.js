@@ -23,10 +23,10 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase {
         return UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTransportNetworkSubsystem.StaticClass())
     }
     static OnInit() {
-        return Net_1.Net.Register(16842, TransportNetworkController.nhm), Net_1.Net.Register(21755, TransportNetworkController.shm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitStaticEntity, this.YVf), !0
+        return Net_1.Net.Register(27271, TransportNetworkController.nhm), Net_1.Net.Register(21292, TransportNetworkController.shm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitStaticEntity, this.bYf), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(16842), Net_1.Net.UnRegister(21755), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InitStaticEntity, this.YVf), !0
+        return Net_1.Net.UnRegister(27271), Net_1.Net.UnRegister(21292), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InitStaticEntity, this.bYf), !0
     }
     static OnLeaveLevel() {
         return TransportNetworkController.GetTransportSystem().CleanUpTransportNetwork(), !(this.IsLoadRoadway = !1)
@@ -133,7 +133,7 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase {
         }
     }
 }
-exports.TransportNetworkController = TransportNetworkController, (_a = TransportNetworkController).IsLoadRoadway = !1, TransportNetworkController.RoadwayEnableCache = [], TransportNetworkController.EntityLevelIds = [], TransportNetworkController.YVf = r => {
+exports.TransportNetworkController = TransportNetworkController, (_a = TransportNetworkController).IsLoadRoadway = !1, TransportNetworkController.RoadwayEnableCache = [], TransportNetworkController.EntityLevelIds = [], TransportNetworkController.bYf = r => {
     var r = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(r.d5n);
     r && r.MapConfigId && (_a.EntityLevelIds = r.EntityLevelIds, 1 <= (r = (0, TransportDefine_1.getRoadZoneData)(r.MapConfigId)).length) && TransportNetworkController.SetKuroRoadwayEnable(r, !1), _a.IsLoadRoadway = !0, 0 < _a.RoadwayEnableCache.length && (TransportNetworkController.SetKuroRoadwayEnable(_a.RoadwayEnableCache, !0), _a.RoadwayEnableCache = [], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TransportSystemInitDone))
 }, TransportNetworkController.shm = r => {

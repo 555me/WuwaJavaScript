@@ -41,7 +41,7 @@ class RoadBookMainView extends UiViewBase_1.UiViewBase {
             this.qVl = this.qVl + 1, this._Vl(this.qVl), this.UiViewSequence.PlaySequence("Switch", !0)
         }, this.kVl = () => {
             this.CloseMe()
-        }, this.$_f = () => {
+        }, this.Hcf = () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.ActivityBaseData.LocalConfig.HelpId)
         }
     }
@@ -72,7 +72,7 @@ class RoadBookMainView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t;
-        this.ActivityBaseData = this.OpenParam, this.ActivityBaseData && (t = [], this.Otl = new PopupCaptionItem_1.PopupCaptionItem, t.push(this.Otl.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Otl.SetCloseCallBack(this.kVl), this.Otl.SetHelpCallBack(this.$_f), this.UVl = new ActivityButtonItem_1.ActivityButtonItem, t.push(this.UVl.CreateByActorAsync(this.GetItem(11).GetOwner())), this.UVl.SetFunction(this.NVl), this.UVl.SetUiActive(!0), t.push(this.HVl()), this.GV_ = new ButtonWithRedDot, this.GV_.SetFunction(this.OVl), t.push(this.GV_.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.FV_ = new ButtonWithRedDot, this.FV_.SetFunction(this.FVl), t.push(this.FV_.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.RVl = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), () => new ActivitySmallItemGrid_1.ActivitySmallItemGrid), await Promise.all(t))
+        this.ActivityBaseData = this.OpenParam, this.ActivityBaseData && (t = [], this.Otl = new PopupCaptionItem_1.PopupCaptionItem, t.push(this.Otl.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Otl.SetCloseCallBack(this.kVl), this.Otl.SetHelpCallBack(this.Hcf), this.UVl = new ActivityButtonItem_1.ActivityButtonItem, t.push(this.UVl.CreateByActorAsync(this.GetItem(11).GetOwner())), this.UVl.SetFunction(this.NVl), this.UVl.SetUiActive(!0), t.push(this.HVl()), this.GV_ = new ButtonWithRedDot, this.GV_.SetFunction(this.OVl), t.push(this.GV_.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.FV_ = new ButtonWithRedDot, this.FV_.SetFunction(this.FVl), t.push(this.FV_.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.RVl = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), () => new ActivitySmallItemGrid_1.ActivitySmallItemGrid), await Promise.all(t))
     }
     OnStart() {
         this.qVl = this.ActivityBaseData.TravelLevel

@@ -24,24 +24,24 @@ const UE = require("ue"),
     CD_BUFF_ID = 3199;
 class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.FYf = 0, this.kG = 1, this.mLm = void 0, this.ac = 0, this.E0 = 0, this.$te = void 0, this.Xte = void 0, this.m1t = void 0, this.SPe = void 0, this.Pst = void 0, this.a2d = void 0, this.yst = -1, this.zpm = 0, this.BY = 0, this.RRf = 0, this.Rjt = !1, this.DP_ = !1, this.eEc = !1, this.LRf = !1, this.bst = void 0, this.p2a = 0, this.yLm = !1, this.vFf = !1, this.yFf = !1, this.Lti = !1, this.ldt = [], this.Xzf = !1, this.Yzf = void 0, this.zHu = (t, i) => {
-            4 === t && (this.yFf = i, this.MLm())
+        super(...arguments), this._fg = 0, this.kG = 1, this.OLm = void 0, this.ac = 0, this.E0 = 0, this.$te = void 0, this.Xte = void 0, this.m1t = void 0, this.SPe = void 0, this.Pst = void 0, this.a2d = void 0, this.yst = -1, this.zpm = 0, this.BY = 0, this.Gxf = 0, this.Rjt = !1, this.DP_ = !1, this.eEc = !1, this.Fxf = !1, this.bst = void 0, this.p2a = 0, this.HLm = !1, this.Q7f = !1, this.K7f = !1, this.Lti = !1, this.ldt = [], this.Hgg = !1, this.jgg = void 0, this.zHu = (t, i) => {
+            4 === t && (this.K7f = i, this.WLm())
         }, this._yo = (t, i, s) => {
-            t === CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp ? this.zpm = i : t === CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax && (this.BY = i), this.Gdl(), this.MLm()
+            t === CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp ? this.zpm = i : t === CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax && (this.BY = i), this.Gdl(), this.WLm()
         }, this.YAl = (t, i) => {
-            this.Rjt = i, this.MLm()
+            this.Rjt = i, this.WLm()
         }, this.lNu = (t, i) => {
-            this.DP_ !== i && (this.DP_ = i), this.MLm()
-        }, this.ELm = (t, i) => {
-            this.yLm !== i && (this.yLm = i, this.MLm(), this.yLm) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiShowWeaknessBreakEffect, !0)
-        }, this.PRf = (t, i) => {
-            this.eEc = i, this.GetItem(8).SetUIActive(this.eEc), this.ARf(), i && this.zzf(), this.MLm()
-        }, this.DRf = (t, i) => {
-            this.LRf = i, this.MLm()
-        }, this.SFf = (t, i) => {
-            this.yFf = i, this.MLm()
-        }, this.Jzf = () => {
-            this.Xzf = !1, this.Yzf = void 0, this.mLm?.()
+            this.DP_ !== i && (this.DP_ = i), this.WLm()
+        }, this.QLm = (t, i) => {
+            this.HLm !== i && (this.HLm = i, this.WLm(), this.HLm) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiShowWeaknessBreakEffect, !0)
+        }, this.Nxf = (t, i) => {
+            this.eEc = i, this.GetItem(8).SetUIActive(this.eEc), this.Vxf(), i && this.$gg(), this.WLm()
+        }, this.Hxf = (t, i) => {
+            this.Fxf = i, this.WLm()
+        }, this.X7f = (t, i) => {
+            this.K7f = i, this.WLm()
+        }, this.Wgg = () => {
+            this.Hgg = !1, this.jgg = void 0, this.OLm?.()
         }
     }
     async InitializeAsync(t, i = 1) {
@@ -67,7 +67,7 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        1 !== this.kG && this.RootItem?.SetUIItemScale(new UE.Vector(this.kG, this.kG, 1)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.ac = 0, this.Pst = this.GetSprite(1), this.yst = 0, this.Pst?.SetFillAmount(0), this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetUiNiagara(6).SetUIActive(!1), this.GetItem(7).SetAlpha(1), this.GetItem(8).SetUIActive(!1), this.a2d = this.GetSprite(9), this.a2d.SetFillAmount(0), this.yFf = ModelManager_1.ModelManager.BattleUiModel.GetRoleSpecialState(4), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, this.zHu)
+        1 !== this.kG && this.RootItem?.SetUIItemScale(new UE.Vector(this.kG, this.kG, 1)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.ac = 0, this.Pst = this.GetSprite(1), this.yst = 0, this.Pst?.SetFillAmount(0), this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetUiNiagara(6).SetUIActive(!1), this.GetItem(7).SetAlpha(1), this.GetItem(8).SetUIActive(!1), this.a2d = this.GetSprite(9), this.a2d.SetFillAmount(0), this.K7f = ModelManager_1.ModelManager.BattleUiModel.GetRoleSpecialState(4), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, this.zHu)
     }
     OnAfterShow() {
         HeadStateWeaknessItem.cW.Start(), this.SPe?.PlayLevelSequenceByName("Start"), HeadStateWeaknessItem.cW.Stop()
@@ -77,16 +77,16 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase {
         await this.SPe?.PlaySequenceAsync("Close", t)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, this.zHu), this.Zzf(), this.Refresh(void 0), super.OnBeforeDestroy()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, this.zHu), this.Qgg(), this.Refresh(void 0), super.OnBeforeDestroy()
     }
     Refresh(t) {
         var i = t?.Id ?? 0;
-        i !== this.E0 && (this.bLm(), this.E0 = i, this.$te = t?.CheckGetComponent(182), this.Xte = t?.CheckGetComponent(215), this.m1t = t?.CheckGetComponent(220), i = (t?.CheckGetComponent(0))?.GetBaseInfo()?.Category.MonsterMatchType ?? 3, this.FYf = HeadStateWeaknessItem.NYf.get(i) ?? CD_BUFF_ID, this.Xzf = !1), t && this.$te && this.Xte ? (this.RLm(), this.Rjt = this.Xte.HasTag(lockTag), this.DP_ = this.Xte.HasTag(fullTag), this.eEc = this.Xte.HasTag(cdTag), this.LRf = this.Xte.HasTag(deBuffTag), this.vFf = this.Xte.HasTag(forbidTag), this.zpm = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp), this.BY = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax), this.Gdl(), this.MLm(), this.GetItem(8).SetUIActive(this.eEc), this.ARf()) : (this.Rjt = !1, this.DP_ = !1, this.eEc = !1, this.LRf = !1, this.vFf = !1, this.zpm = 0, this.BY = 0, this.mLm = void 0, this.MLm()), this.Lri()
+        i !== this.E0 && (this.YLm(), this.E0 = i, this.$te = t?.CheckGetComponent(184), this.Xte = t?.CheckGetComponent(217), this.m1t = t?.CheckGetComponent(222), i = (t?.CheckGetComponent(0))?.GetBaseInfo()?.Category.MonsterMatchType ?? 3, this._fg = HeadStateWeaknessItem.ufg.get(i) ?? CD_BUFF_ID, this.Hgg = !1), t && this.$te && this.Xte ? (this.zLm(), this.Rjt = this.Xte.HasTag(lockTag), this.DP_ = this.Xte.HasTag(fullTag), this.eEc = this.Xte.HasTag(cdTag), this.Fxf = this.Xte.HasTag(deBuffTag), this.Q7f = this.Xte.HasTag(forbidTag), this.zpm = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp), this.BY = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax), this.Gdl(), this.WLm(), this.GetItem(8).SetUIActive(this.eEc), this.Vxf()) : (this.Rjt = !1, this.DP_ = !1, this.eEc = !1, this.Fxf = !1, this.Q7f = !1, this.zpm = 0, this.BY = 0, this.OLm = void 0, this.WLm()), this.Lri()
     }
-    RLm() {
-        this.$te && (this.$te.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp, this._yo), this.$te.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax, this._yo)), this.mdt(lockTag, this.YAl), this.mdt(fullTag, this.lNu), this.mdt(breakTag, this.ELm), this.mdt(cdTag, this.PRf), this.mdt(deBuffTag, this.DRf), this.mdt(forbidTag, this.SFf)
+    zLm() {
+        this.$te && (this.$te.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp, this._yo), this.$te.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax, this._yo)), this.mdt(lockTag, this.YAl), this.mdt(fullTag, this.lNu), this.mdt(breakTag, this.QLm), this.mdt(cdTag, this.Nxf), this.mdt(deBuffTag, this.Hxf), this.mdt(forbidTag, this.X7f)
     }
-    bLm() {
+    YLm() {
         this.$te && (this.$te.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp, this._yo), this.$te.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax, this._yo));
         for (const t of this.ldt) t.EndTask();
         this.ldt.length = 0
@@ -99,26 +99,26 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase {
         var i = 1 === (t = 0 < this.BY && 0 < this.zpm ? this.zpm / this.BY : t) || 0 === t ? 0 : .01;
         Math.abs(t - this.yst) > i && (this.yst = t, this.Pst.SetFillAmount(t))
     }
-    MLm() {
+    WLm() {
         let t = 0;
         var i, s;
-        this.vFf || this.yFf ? t = 0 : this.Rjt ? t = 5 : this.yLm ? t = this.DP_ ? 4 : 3 : this.DP_ ? t = 2 : this.LRf ? t = 6 : (0 < this.BY && 0 < this.zpm || this.eEc) && (t = 1), this.ac !== t && (i = this.ac, this.ac = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "血条弱点状态改变", ["EntityId", this.E0], ["state", t]), this.Lri(), HeadStateWeaknessItem.VYf.Start(), 5 === this.ac ? (this.SPe.StopSequenceByKey("Unlock"), this.SPe.PlayLevelSequenceByName("Lock")) : 5 === i && (this.SPe.StopSequenceByKey("Lock"), this.SPe.PlayLevelSequenceByName("Unlock")), s = 3 === this.ac || 6 === this.ac || 4 === this.ac, !(i = 3 === i || 6 === i || 4 === i) && s ? (this.SPe.StopSequenceByKey("Unbreak"), this.SPe.PlayLevelSequenceByName("Break")) : i && !s && (this.SPe.StopSequenceByKey("Break"), this.SPe.PlayLevelSequenceByName("Unbreak")), 2 === this.ac && (this.SPe.PlayLevelSequenceByName("Full"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiShowWeaknessBreakEffect, !1)), HeadStateWeaknessItem.VYf.Stop(), this.Lti && this.Kbe(), this.mLm?.())
+        this.Q7f || this.K7f ? t = 0 : this.Rjt ? t = 5 : this.HLm ? t = this.DP_ ? 4 : 3 : this.DP_ ? t = 2 : this.Fxf ? t = 6 : (0 < this.BY && 0 < this.zpm || this.eEc) && (t = 1), this.ac !== t && (i = this.ac, this.ac = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "血条弱点状态改变", ["EntityId", this.E0], ["state", t]), this.Lri(), HeadStateWeaknessItem.cfg.Start(), 5 === this.ac ? (this.SPe.StopSequenceByKey("Unlock"), this.SPe.PlayLevelSequenceByName("Lock")) : 5 === i && (this.SPe.StopSequenceByKey("Lock"), this.SPe.PlayLevelSequenceByName("Unlock")), s = 3 === this.ac || 6 === this.ac || 4 === this.ac, !(i = 3 === i || 6 === i || 4 === i) && s ? (this.SPe.StopSequenceByKey("Unbreak"), this.SPe.PlayLevelSequenceByName("Break")) : i && !s && (this.SPe.StopSequenceByKey("Break"), this.SPe.PlayLevelSequenceByName("Unbreak")), 2 === this.ac && (this.SPe.PlayLevelSequenceByName("Full"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiShowWeaknessBreakEffect, !1)), HeadStateWeaknessItem.cfg.Stop(), this.Lti && this.Kbe(), this.OLm?.())
     }
     IsFullState(t = !0) {
         return 2 === this.ac || !(!t || 4 !== this.ac)
     }
     IsInBreakAnim() {
-        return this.Xzf
+        return this.Hgg
     }
     SetStateChangeCallback(t) {
-        this.mLm = t
+        this.OLm = t
     }
-    ARf() {
+    Vxf() {
         if (this.eEc) {
             let t = 0;
-            this.bst && this.m1t?.GetBuffByHandle(this.p2a) || (this.bst = this.m1t?.GetBuffById(this.FYf), this.p2a = this.bst?.Handle ?? 0);
+            this.bst && this.m1t?.GetBuffByHandle(this.p2a) || (this.bst = this.m1t?.GetBuffById(this._fg), this.p2a = this.bst?.Handle ?? 0);
             var i = 1 === (t = this.bst ? this.bst.GetRemainDuration() / this.bst.Duration : t) || 0 === t ? 0 : .01;
-            Math.abs(t - this.RRf) > i && (this.RRf = t, this.a2d.SetFillAmount(t))
+            Math.abs(t - this.Gxf) > i && (this.Gxf = t, this.a2d.SetFillAmount(t))
         }
     }
     Lri() {
@@ -126,19 +126,19 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase {
         this.Lti !== t && ((this.Lti = t) ? (this.Kbe(), this.Show()) : this.Hide())
     }
     Tick(t) {
-        this.ARf()
+        this.Vxf()
     }
     Kbe() {
         var t = 3 === this.ac || 6 === this.ac || 4 === this.ac;
         this.GetItem(2).SetUIActive(1 === this.ac || 2 === this.ac), this.GetItem(3).SetUIActive(t), this.GetItem(4).SetUIActive(t), this.GetItem(5).SetUIActive(5 === this.ac)
     }
-    zzf() {
-        this.Xzf = !0, this.Yzf && (TimerSystem_1.TimerSystem.Remove(this.Yzf), this.Yzf = void 0), this.Yzf = TimerSystem_1.TimerSystem.Delay(this.Jzf, 1e3), this.mLm?.()
+    $gg() {
+        this.Hgg = !0, this.jgg && (TimerSystem_1.TimerSystem.Remove(this.jgg), this.jgg = void 0), this.jgg = TimerSystem_1.TimerSystem.Delay(this.Wgg, 1e3), this.OLm?.()
     }
-    Zzf() {
-        this.Yzf && (this.Xzf = !1, TimerSystem_1.TimerSystem.Remove(this.Yzf), this.Yzf = void 0)
+    Qgg() {
+        this.jgg && (this.Hgg = !1, TimerSystem_1.TimerSystem.Remove(this.jgg), this.jgg = void 0)
     }
-}(exports.HeadStateWeaknessItem = HeadStateWeaknessItem).cW = Stats_1.Stat.Create("HeadStateWeaknessItemStart"), HeadStateWeaknessItem.VYf = Stats_1.Stat.Create("HeadStateWeaknessItemRefresh"), HeadStateWeaknessItem.NYf = new Map([
+}(exports.HeadStateWeaknessItem = HeadStateWeaknessItem).cW = Stats_1.Stat.Create("HeadStateWeaknessItemStart"), HeadStateWeaknessItem.cfg = Stats_1.Stat.Create("HeadStateWeaknessItemRefresh"), HeadStateWeaknessItem.ufg = new Map([
     [0, 3196],
     [1, 3197],
     [2, 3198],

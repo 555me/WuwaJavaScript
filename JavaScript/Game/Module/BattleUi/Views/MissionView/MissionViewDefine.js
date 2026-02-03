@@ -44,17 +44,17 @@ class LackResourceQuestTextInfo extends MissionViewStepTextInfoBase {
 }
 exports.LackResourceQuestTextInfo = LackResourceQuestTextInfo;
 class BehaviorTreeViewShowData {
-    constructor(t, s, e, i, h, r, o, a, n) {
-        this.BtType = t, this.Id = s, this.TreeConfigId = e, this.IsInChallenge = i, this.TrackIconConfigId = h, this.ShowPriority = r, this.TitleTextKey = o, this.MainStepInfo = a, this.SubStepInfos = n, this.DataSource = 0
+    constructor(t, s, e, i, h, r, o, a, n, u) {
+        this.BtType = t, this.Id = s, this.TreeConfigId = e, this.IsInChallenge = i, this.TrackIconConfigId = h, this.ShowPriority = r, this.TitleTextKey = o, this.MainStepInfo = a, this.SubStepInfos = n, this.ParentId = u, this.DataSource = 0
     }
-    static Create(t, s, e, i, h, r, o, a, n) {
-        return new BehaviorTreeViewShowData(t, s, e, i, h, r, o, a, n)
+    static Create(t, s, e, i, h, r, o, a, n, u) {
+        return new BehaviorTreeViewShowData(t, s, e, i, h, r, o, a, n, u)
     }
 }
 exports.BehaviorTreeViewShowData = BehaviorTreeViewShowData;
 class FishingEntrustViewShowData {
     constructor(t, s, e, i, h) {
-        this.Id = t, this.TrackIconConfigId = s, this.TitleTextKey = e, this.MainStepInfo = i, this.SubStepInfos = h, this.DataSource = 1, this.ShowPriority = 0, this.ShowPriority = t
+        this.Id = t, this.TrackIconConfigId = s, this.TitleTextKey = e, this.MainStepInfo = i, this.SubStepInfos = h, this.DataSource = 1, this.ShowPriority = 0, this.ParentId = 0, this.ShowPriority = t
     }
     static Create(t, s, e, i, h) {
         return new FishingEntrustViewShowData(t, s, e, i, h)
@@ -63,7 +63,7 @@ class FishingEntrustViewShowData {
 exports.FishingEntrustViewShowData = FishingEntrustViewShowData;
 class LackResourceQuestViewShowData {
     constructor(t, s, e, i, h) {
-        this.Id = t, this.TrackIconConfigId = s, this.TitleTextKey = e, this.MainStepInfo = i, this.SubStepInfos = h, this.DataSource = 2, this.ShowPriority = 0, this.ShowPriority = t
+        this.Id = t, this.TrackIconConfigId = s, this.TitleTextKey = e, this.MainStepInfo = i, this.SubStepInfos = h, this.DataSource = 2, this.ShowPriority = 0, this.ParentId = 0, this.ShowPriority = t
     }
     static Create(t, s, e, i, h) {
         return new LackResourceQuestViewShowData(t, s, e, i, h)

@@ -23,13 +23,13 @@ let BaseFrozenComponent = class BaseFrozenComponent extends EntityComponent_1.En
         }, this.Dbr = new Map, this.mdu = new Map, this.DBu = 0, this.BBu = 0, this.FrozenLockSet = new Set
     }
     OnStart() {
-        return this.ActorComponent = this.Entity.GetComponent(2), this.$br = this.Entity.GetComponent(64), this.ybr = this.Entity.CheckGetComponent(131), this.Ubr(), !0
+        return this.ActorComponent = this.Entity.GetComponent(2), this.$br = this.Entity.GetComponent(66), this.ybr = this.Entity.CheckGetComponent(133), this.Ubr(), !0
     }
     OnEnd() {
         return this.Ibr && (this.Ibr.EndTask(), this.Ibr = void 0), this.Tbr && (this.Tbr.EndTask(), this.Tbr = void 0), !0
     }
     Ubr() {
-        var t = this.Entity.CheckGetComponent(215);
+        var t = this.Entity.CheckGetComponent(217);
         this.Ibr = t.ListenForTagAddOrRemove(2118071836, this.Lbr)
     }
     AddTimeScaleByBuff(t, e, i, s, o) {

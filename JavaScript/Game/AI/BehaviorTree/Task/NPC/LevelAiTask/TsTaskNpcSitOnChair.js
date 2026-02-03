@@ -36,7 +36,7 @@ class TsTaskNpcSitOnChair extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(i, t) {
         this.InitTsVariables();
         var s = i.AiController;
-        s ? (this.Entity = s.CharAiDesignComp.Entity, this.Character = this.Entity.GetComponent(3), this.MoveComp = this.Entity.GetComponent(46), this.AnimComp = this.Entity.GetComponent(186), this.MoveComp?.CharacterMovement?.IsValid() ? (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId), this.ChairController = s?.Entity?.GetComponent(207)?.GetSubEntityInteractLogicController(), this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskSitOnChair]无效的Montage路径", ["Type", i.GetClass().GetName()], ["PbDataId", this.Character.CreatureData.GetPbDataId()]), this.FinishExecute(!0)) : this.Phase = 1 : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskSitOnChair]MoveComp不合法", ["Type", i.GetClass().GetName()], ["PbDataId", this.Character.CreatureData.GetPbDataId()]), this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", i.GetClass().GetName()]), this.FinishExecute(!0))
+        s ? (this.Entity = s.CharAiDesignComp.Entity, this.Character = this.Entity.GetComponent(3), this.MoveComp = this.Entity.GetComponent(48), this.AnimComp = this.Entity.GetComponent(188), this.MoveComp?.CharacterMovement?.IsValid() ? (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId), this.ChairController = s?.Entity?.GetComponent(209)?.GetSubEntityInteractLogicController(), this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskSitOnChair]无效的Montage路径", ["Type", i.GetClass().GetName()], ["PbDataId", this.Character.CreatureData.GetPbDataId()]), this.FinishExecute(!0)) : this.Phase = 1 : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskSitOnChair]MoveComp不合法", ["Type", i.GetClass().GetName()], ["PbDataId", this.Character.CreatureData.GetPbDataId()]), this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", i.GetClass().GetName()]), this.FinishExecute(!0))
     }
     ReceiveTickAI(i, t, s) {
         switch (this.Phase) {
@@ -67,7 +67,7 @@ class TsTaskNpcSitOnChair extends TsTaskAbortImmediatelyBase_1.default {
     }
     OnAbort() {
         var i;
-        2 === this.Phase || 3 === this.Phase || 6 === this.Phase ? this.MoveComp?.StopMoveNew() : 4 === this.Phase ? this.Character?.ClearInput() : 5 === this.Phase && (i = this.Entity?.GetComponent(47), -1 !== this.PlayingMontage) && (i?.VolatileMontageStopByLoad(3, this.PlayingMontage, 0), this.PlayingMontage = -1)
+        2 === this.Phase || 3 === this.Phase || 6 === this.Phase ? this.MoveComp?.StopMoveNew() : 4 === this.Phase ? this.Character?.ClearInput() : 5 === this.Phase && (i = this.Entity?.GetComponent(49), -1 !== this.PlayingMontage) && (i?.VolatileMontageStopByLoad(3, this.PlayingMontage, 0), this.PlayingMontage = -1)
     }
     OnClear() {
         this.Character = void 0, this.MovementMode = 0, this.IsExecuteMoveNearby = !1, this.IsExecuteMoveClose = !1, this.IsExecuteTurnTo = !1, this.IsExecutePlayMontage = !1, this.IsExecuteMoveAway = !1
@@ -117,7 +117,7 @@ class TsTaskNpcSitOnChair extends TsTaskAbortImmediatelyBase_1.default {
     }
     ExecutePlayMontage() {
         var i;
-        this.IsExecutePlayMontage || (this.IsExecutePlayMontage = !0, this.AnimComp?.SetLocationAndRotatorWithModelBuffer(this.ChairSitPos.ToUeVector(), this.Character.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_SMOOTH_TIME, "TsTaskNpcSitOnChair.ExecuteTurnToFinish"), i = this.Entity.GetComponent(47), this.PlayingMontage = i.VolatileMontagePlayByLoad(3, this.TsMontagePath, void 0, void 0, i => {
+        this.IsExecutePlayMontage || (this.IsExecutePlayMontage = !0, this.AnimComp?.SetLocationAndRotatorWithModelBuffer(this.ChairSitPos.ToUeVector(), this.Character.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_SMOOTH_TIME, "TsTaskNpcSitOnChair.ExecuteTurnToFinish"), i = this.Entity.GetComponent(49), this.PlayingMontage = i.VolatileMontagePlayByLoad(3, this.TsMontagePath, void 0, void 0, i => {
             i ? this.Phase = 6 : this.FinishExecute(!0)
         }, this.TsLoopDuration, this.TsRepeatTimes))
     }

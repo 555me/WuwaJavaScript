@@ -30,19 +30,19 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
         return DeadReviveController.i0a(), !0
     }
     static OnAddEvents() {
-        Net_1.Net.Register(17798, e => {
+        Net_1.Net.Register(23452, e => {
             DeadReviveController.r0a(e)
-        }), Net_1.Net.Register(20498, e => {
+        }), Net_1.Net.Register(20057, e => {
             DeadReviveController.o0a(e)
-        }), Net_1.Net.Register(18168, DeadReviveController.PLc), Net_1.Net.Register(17707, DeadReviveController.RBc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, DeadReviveController.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive, DeadReviveController.g7r)
+        }), Net_1.Net.Register(21779, DeadReviveController.PLc), Net_1.Net.Register(15353, DeadReviveController.RBc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, DeadReviveController.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive, DeadReviveController.g7r)
     }
     static OnRemoveEvents() {
-        Net_1.Net.UnRegister(17798), Net_1.Net.UnRegister(20498), Net_1.Net.UnRegister(18168), Net_1.Net.UnRegister(17707), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, DeadReviveController.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive, DeadReviveController.g7r)
+        Net_1.Net.UnRegister(23452), Net_1.Net.UnRegister(20057), Net_1.Net.UnRegister(21779), Net_1.Net.UnRegister(15353), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, DeadReviveController.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive, DeadReviveController.g7r)
     }
     static ReviveRequest(e, r) {
         var o;
-        DeadReviveController.n0a || ((o = new Protocol_1.Aki.Protocol.z1s).bVn = e, DeadReviveController.n0a = !0, Net_1.Net.Call(17060, o, e => {
-            DeadReviveController.n0a = !1, e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20168), r?.(!1)) : r?.(!0) : r?.(!1)
+        DeadReviveController.n0a || ((o = new Protocol_1.Aki.Protocol.z1s).bVn = e, DeadReviveController.n0a = !0, Net_1.Net.Call(20066, o, e => {
+            DeadReviveController.n0a = !1, e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26018), r?.(!1)) : r?.(!0) : r?.(!1)
         }))
     }
     static TryReviveRole(e, r, o = !1) {
@@ -98,7 +98,7 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
         if (!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 48, "非副本中不允许复活表演"), !1;
         let r = !1;
         for (const o of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0))
-            if ((o.Entity?.GetComponent(215))?.HasTag(-58810558)) {
+            if ((o.Entity?.GetComponent(217))?.HasTag(-58810558)) {
                 r = !0;
                 break
             } return !(!r || !ControllerHolder_1.ControllerHolder.TeleportController.QueryCanTeleportNoLoading(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 48, "复活位置不可无加载传送，不允许复活表演"), 1))
@@ -110,7 +110,7 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
             if (a?.Valid)
                 if (a.IsInit) {
                     var t = a.Entity.GetComponent(3);
-                    t.SetInputRotator(o), t.SetActorLocationAndRotation(r, o, "复活流程.复活其他角色", !1), a.Entity.GetComponent(71)?.ClearReplaySamples()
+                    t.SetInputRotator(o), t.SetActorLocationAndRotation(r, o, "复活流程.复活其他角色", !1), a.Entity.GetComponent(73)?.ClearReplaySamples()
                 } else {
                     t = a.Entity.GetComponent(0);
                     t?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive);
@@ -154,7 +154,7 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
         }).finally(() => {
             SceneTeamController_1.SceneTeamController.ShowControlledRole(ModelManager_1.ModelManager.PlayerInfoModel.GetId());
             var e = new Protocol_1.Aki.Protocol.pCs,
-                e = (Net_1.Net.Call(21130, e, () => {}), ModelManager_1.ModelManager.DeadReviveModel.ChangeRoleIdAfterRevive);
+                e = (Net_1.Net.Call(18760, e, () => {}), ModelManager_1.ModelManager.DeadReviveModel.ChangeRoleIdAfterRevive);
             e && (e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e, {
                 ParamType: 0,
                 OnlyMyRole: !0
@@ -173,7 +173,7 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
     }
     static DLc(e) {
         var r = new Protocol_1.Aki.Protocol.Cec;
-        r.Q6n = e, Net_1.Net.Call(16833, r, () => {})
+        r.Q6n = e, Net_1.Net.Call(26430, r, () => {})
     }
 }(exports.DeadReviveController = DeadReviveController).n0a = !1, DeadReviveController.s0a = () => {
     EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, DeadReviveController.s0a), ModelManager_1.ModelManager.DeadReviveModel.DeadDelayTimer = TimerSystem_1.GameplayTimerSystem.Delay(DeadReviveController.a0a, LOGIN_REVIVE)

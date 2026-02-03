@@ -110,7 +110,7 @@ class VideoUpdateManager {
     }
     static GetVideoUpdaterWithName(e, t) {
         e = e + "_" + t;
-        return this.RBm.has(e) ? this.RBm.get(e) : (t = VideoUpdateManager.gN1(e), this.RBm.set(e, t), t)
+        return this.e2m.has(e) ? this.e2m.get(e) : (t = VideoUpdateManager.gN1(e), this.e2m.set(e, t), t)
     }
     static GetLoginLoadingUpdater() {
         return this.pN1 || (this.pN1 = VideoUpdateManager.gN1("login-loading")), this.pN1
@@ -118,5 +118,5 @@ class VideoUpdateManager {
     static StopAllDownload() {
         this.CN1.Pause()
     }
-}(exports.VideoUpdateManager = VideoUpdateManager).pN1 = void 0, VideoUpdateManager.CN1 = void 0, VideoUpdateManager.RBm = new Map, VideoUpdateManager.y51 = new Map;
+}(exports.VideoUpdateManager = VideoUpdateManager).pN1 = void 0, VideoUpdateManager.CN1 = void 0, VideoUpdateManager.e2m = new Map, VideoUpdateManager.y51 = new Map;
 //# sourceMappingURL=VideoUpdateManager.js.map

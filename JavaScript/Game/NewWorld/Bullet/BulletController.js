@@ -105,7 +105,7 @@ class BulletController extends ControllerBase_1.ControllerBase {
         BeginRotatorOffset: c,
         DtType: C = -1,
         CreateOnAuthority: d = !0,
-        BattleFlags: g = void 0,
+        BattleContext: g = void 0,
         ParentIds: M = void 0
     } = {}, h = void 0, m = 0) {
         if (ModelManager_1.ModelManager.GameModeModel.WorldDone) {
@@ -114,7 +114,7 @@ class BulletController extends ControllerBase_1.ControllerBase {
                     v = (BulletController.$9o.Start(), ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(S, e, !0, C));
                 if (BulletController.$9o.Stop(), v) {
                     if (1 === m && v.Base.DestroyOnSkillEnd) {
-                        var y = S.GetComponent(40);
+                        var y = S.GetComponent(42);
                         if (!y?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "勾选了技能结束是否销毁子弹, 技能组件不存在", ["bulletRowName", e], ["SkillId", r]), void BulletController.U7c(e);
                         if (!y.GetSkill(r)?.Active) return void BulletController.U7c(e)
                     }
@@ -134,12 +134,12 @@ class BulletController extends ControllerBase_1.ControllerBase {
                         LocationOffset: B,
                         BeginRotatorOffset: c,
                         DtType: C,
-                        BattleFlags: g,
+                        BattleContext: g,
                         ParentIds: M
                     }, h, m), BulletController.U7c(e), a;
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 17, "等待远端创建同步子弹", ["bulletRowName", e], ["skillId", r])
                 }
-            } else CombatLog_1.CombatLog.Error("Bullet", 35, "创建子弹时contextId为空", ["rowName", e]);
+            } else CombatLog_1.CombatLog.Error("Bullet", void 0, "创建子弹时contextId为空", ["rowName", e]);
             BulletController.U7c(e)
         }
     }
@@ -151,7 +151,7 @@ class BulletController extends ControllerBase_1.ControllerBase {
         if (8 === i) return o;
         if (10 === i || 11 === i) return r = parseInt(e.Base.BlackboardKey), this.Z9o(t, r, l);
         if (4 === i) {
-            o = t.GetComponent(33)?.GetCurrentTarget();
+            o = t.GetComponent(34)?.GetCurrentTarget();
             if (o?.Valid) return o.Id
         } else if (9 === i) return this.hNn();
         return 0
@@ -174,12 +174,12 @@ class BulletController extends ControllerBase_1.ControllerBase {
         var t = t.GetEntityNoBlueprint()?.Id ?? 0,
             t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t),
             l = new Protocol_1.Aki.Protocol.Gzn;
-        return l.VVn = 0, l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(22424, Protocol_1.Aki.Protocol.Gzn.create(l), () => {}), 0
+        return l.VVn = 0, l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(20381, Protocol_1.Aki.Protocol.Gzn.create(l), () => {}), 0
     }
     static Y9o(t, e, l, r, o) {
         var i = e.Move.TrackTarget;
         if (4 === i || 3 === i) {
-            var a = t.GetComponent(33)?.GetCurrentTarget();
+            var a = t.GetComponent(34)?.GetCurrentTarget();
             if (a?.Valid) return a.Id
         } else {
             if (5 === i) return ModelManager_1.ModelManager.BulletModel.GetEntityIdByCustomKey(t.Id, e.Move.TrackTargetBlackboardKey, l);
@@ -205,17 +205,17 @@ class BulletController extends ControllerBase_1.ControllerBase {
         return 0
     }
     static z9o(t, e) {
-        var l, t = t.GetComponent(40)?.SkillTarget;
+        var l, t = t.GetComponent(42)?.SkillTarget;
         return BulletConstant_1.BulletConstant.OpenCreateLog && (l = t?.Entity?.GetComponent(1)?.Owner?.GetName(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "获取技能目标", ["BulletId", e], ["Target", l ?? StringUtils_1.NONE_STRING]), t?.Valid ? t.Id : 0
     }
     static hNn() {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(33)?.GetCurrentTarget();
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(34)?.GetCurrentTarget();
         return t?.Valid ? t.Id : 0
     }
     static J9o(t, e, l, r, o) {
         var i = e.Move.InitVelocityDirStandard;
         if (5 === i) {
-            var a = t.GetComponent(33)?.GetCurrentTarget();
+            var a = t.GetComponent(34)?.GetCurrentTarget();
             if (a?.Valid) return a.Id
         } else {
             if (6 === i) return ModelManager_1.ModelManager.BulletModel.GetEntityIdByCustomKey(t.Id, e.Move.TrackTargetBlackboardKey, l);
@@ -244,7 +244,7 @@ class BulletController extends ControllerBase_1.ControllerBase {
         DtType: g = -1,
         RandomPosOffset: M = void 0,
         RandomInitSpeedOffset: h = void 0,
-        BattleFlags: m = void 0,
+        BattleContext: m = void 0,
         ParentIds: S = void 0
     } = {}, v = void 0, y = 0) {
         var I = 2 === i,

@@ -8,13 +8,13 @@ class AdvanceNoticeSwitchComponent {
     constructor() {
         this.yil = void 0, this.qym = void 0, this.Oym = void 0, this.Nym = void 0, this.Vym = void 0, this.jym = void 0, this.kPt = !1, this.Hym = () => {
             var t = new AdvanceNoticeThumbItem_1.AdvanceNoticeThumbItem;
-            return t.OnItemToggleClickDelegate = this.$ym, t.CanItemToggleChangeDelegate = this.NLm, t
+            return t.OnItemToggleClickDelegate = this.$ym, t.CanItemToggleChangeDelegate = this.nPm, t
         }, this.H0d = () => {
             var t;
             this.Nym?.IsValid() && this.yil && (t = this.jym?.GetScrollItemByIndex(this.yil.CurrentSubTabIndex)) && this.jym?.LateScrollTo(t.GetRootItem())
         }, this.$ym = (t, i) => {
-            this.VLm(t.TabId) && this.SelectThumb(i)
-        }, this.NLm = (t, i) => this.VLm(t.TabId)
+            this.sPm(t.TabId) && (this.SelectThumb(i), this.yil?.ClickTabLogEvent())
+        }, this.nPm = (t, i) => this.sPm(t.TabId)
     }
     Initialize(t, i, h, s) {
         this.kPt || (this.kPt = !0, this.qym = t, this.Oym = i, this.Nym = h, this.Vym = s, this.jym = new GenericScrollViewNew_1.GenericScrollViewNew(this.Nym, this.Hym, this.Vym.GetOwner()))
@@ -31,7 +31,7 @@ class AdvanceNoticeSwitchComponent {
             for (let t = 0; t < i.length; t++) i[t].IsSelected = t === this.yil.CurrentSubTabIndex
         }
     }
-    VLm(t) {
+    sPm(t) {
         return t === this.yil.TabId
     }
     SelectThumb(t) {

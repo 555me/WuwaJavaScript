@@ -11,11 +11,9 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
     GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    UiManager_1 = require("../../Ui/UiManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventEnterMovieMode extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, t) {
-        UiManager_1.UiManager.IsViewOpen("BirthdayRoleSelectView") && UiManager_1.UiManager.CloseView("BirthdayRoleSelectView");
         var i = {
             BlendTime: e.BorderAnimDuration ?? CommonParamById_1.configCommonParamById.GetIntConfig("EnterMovieModeTimeThreshold") ?? 1,
             MovieCameraConfig: e.MovieCameraConfig,
@@ -25,9 +23,9 @@ class LevelEventEnterMovieMode extends LevelGeneralBase_1.LevelEventBase {
             IsAutoExitInFlowSequence: e.AutoExitInFlow,
             IsBanAdaptation: !GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation)
         };
-        this.uhf(i, e.DurationType)
+        this.L1f(i, e.DurationType)
     }
-    async uhf(e, t) {
+    async L1f(e, t) {
         const i = new CustomPromise_1.CustomPromise;
         ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e, e => {
             i.SetResult()

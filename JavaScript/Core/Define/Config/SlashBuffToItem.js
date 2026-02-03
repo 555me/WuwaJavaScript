@@ -19,6 +19,12 @@ class SlashBuffToItem {
     get Tips() {
         return this.tips()
     }
+    get StartSeason() {
+        return this.startseason()
+    }
+    get EndSeason() {
+        return this.endseason()
+    }
     get Unlimited() {
         return this.unlimited()
     }
@@ -50,23 +56,31 @@ class SlashBuffToItem {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlimited() {
+    startseason() {
         var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readInt32(this.z7 + t) : -1
+    }
+    endseason() {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : -1
+    }
+    unlimited() {
+        var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     GetBuffidsAt(t) {
         return this.buffids(t)
     }
     buffids(t) {
-        var s = this.J7.__offset(this.z7, 14);
+        var s = this.J7.__offset(this.z7, 18);
         return s ? this.J7.readInt64(this.J7.__vector(this.z7 + s) + 8 * t) : BigInt(0)
     }
     buffidsLength() {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     bufftime() {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

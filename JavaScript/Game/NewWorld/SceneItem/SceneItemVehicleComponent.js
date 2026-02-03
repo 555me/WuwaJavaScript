@@ -38,7 +38,7 @@ class MontageConfig extends SceneItemVehicleFeature {
     Init(t) {
         t = t.MovePerformConfig?.VehicleMontagePlayConfigs;
         if (t) {
-            this.wO_ = new Map, this.Lie = this.ActorComp?.Entity.GetComponent(215);
+            this.wO_ = new Map, this.Lie = this.ActorComp?.Entity.GetComponent(217);
             for (const i of t) {
                 var e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i.TargetState);
                 e ? this.wO_.set(e, {
@@ -156,7 +156,7 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
         super(...arguments), this.Ovr = void 0, this.Hte = void 0, this.Ist = 0, this.mie = 0, this.wZt = [], this.tZl = void 0, this.iZl = void 0, this.Wnr = Vector_1.Vector.Create()
     }
     OnStart() {
-        return this.Ovr = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(212), this.aGe(), !0
+        return this.Ovr = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(214), this.aGe(), !0
     }
     OnTick(t) {
         if (!MathUtils_1.MathUtils.IsNearlyZero(t) && this.Hte && (this.mie += t, !(this.mie < DELTA_TIME))) {
@@ -213,5 +213,5 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
         return this.Hte?.GetReferenceActor(t)?.RootComponent
     }
 };
-SceneItemVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(298)], SceneItemVehicleComponent), exports.SceneItemVehicleComponent = SceneItemVehicleComponent;
+SceneItemVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(300)], SceneItemVehicleComponent), exports.SceneItemVehicleComponent = SceneItemVehicleComponent;
 //# sourceMappingURL=SceneItemVehicleComponent.js.map

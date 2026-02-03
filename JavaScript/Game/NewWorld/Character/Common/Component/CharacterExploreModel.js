@@ -7,21 +7,21 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     Global_1 = require("../../../../Global");
 class CharacterExploreModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.iZf = new Set, this.AutoResetSkillFinishedInternal = !0, this.FAc = new Array(3).fill(0), this.NAc = 1001, this.VAc = 0
+        super(...arguments), this.Cvg = new Set, this.AutoResetSkillFinishedInternal = !0, this.FAc = new Array(4).fill(0), this.NAc = 1001, this.VAc = 0
     }
     GetActiveExploreComponent() {
-        if (0 === this.iZf.size) Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件");
+        if (0 === this.Cvg.size) Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件");
         else {
-            1 < this.iZf.size && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 同时存在多个激活的探索组件,", ["数量", this.iZf.size]);
-            for (const e of this.iZf)
+            1 < this.Cvg.size && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 同时存在多个激活的探索组件,", ["数量", this.Cvg.size]);
+            for (const e of this.Cvg)
                 if (e.Valid) return e
         }
     }
     RegisterExploreComponent(e) {
-        this.iZf.add(e)
+        this.Cvg.add(e)
     }
     UnregisterExploreComponent(e) {
-        e.Valid || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "[CharacterExploreModel] 注销探索组件时组件已失效", ["EntityId", e.Entity.Id]), this.iZf.delete(e)
+        e.Valid || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "[CharacterExploreModel] 注销探索组件时组件已失效", ["EntityId", e.Entity.Id]), this.Cvg.delete(e)
     }
     get AutoResetSkillFinished() {
         return this.AutoResetSkillFinishedInternal
@@ -37,7 +37,7 @@ class CharacterExploreModel extends ModelBase_1.ModelBase {
         if (void 0 !== e) this.VAc = 0 === e ? this.NAc : e;
         else {
             let t = this.NAc;
-            for (let e = 2; 0 <= e; e--)
+            for (let e = 3; 0 <= e; e--)
                 if (0 !== this.FAc[e]) {
                     t = this.FAc[e], this.VAc = t;
                     break
@@ -56,7 +56,7 @@ class CharacterExploreModel extends ModelBase_1.ModelBase {
     $Ac(e, t, r) {
         if (this.FAc[t] = e, 0 !== t) this.HAc(e, t, r), this.jAc();
         else {
-            for (let e = 2; 0 < e; e--) this.FAc[e] = 0;
+            for (let e = 3; 0 < e; e--) this.FAc[e] = 0;
             this.HAc(e, t, r), this.jAc(e)
         }
     }
@@ -67,11 +67,11 @@ class CharacterExploreModel extends ModelBase_1.ModelBase {
         this.$Ac(0, e, t)
     }
     ExistAutoLayerSkill() {
-        return 0 !== this.FAc[2]
+        return 0 !== this.FAc[3]
     }
     CheckNeedChangeSkill(e, t) {
         if (this.FAc[t] === e || this.VAc === e) return !1;
-        for (let e = t + 1; e < 3; e++)
+        for (let e = t + 1; e < 4; e++)
             if (0 !== this.FAc[e]) return !1;
         return !0
     }

@@ -21,7 +21,7 @@ class TsAnimNotifyStateAddTag extends UE.KuroAnimNotifyState {
         if (t instanceof TsBaseCharacter_1.default && i) {
             let e = t.CharacterActorComponent?.Entity;
             if (this.给召唤者添加 && (r = e?.GetComponent(0)?.GetSummonerId() ?? 0, e = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity), e) {
-                var r = e.GetComponent(215);
+                var r = e.GetComponent(217);
                 if (r) return r.TagContainer.UpdateExactTag(4, i, 1), !0
             } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "No Entity for TsBaseCharacter", ["Name", t.GetName()], ["location", t.D_K2_GetActorLocation()])
         } else i && t instanceof TsUiSceneRoleActor_1.default && (this.UiTagAnsContext = new UiTagAnsContext_1.UiTagAnsContext(i), t.Model?.CheckGetComponent(6).AddAns("UiTagAnsContext", this.UiTagAnsContext));
@@ -33,7 +33,7 @@ class TsAnimNotifyStateAddTag extends UE.KuroAnimNotifyState {
         if (t instanceof TsBaseCharacter_1.default && o) {
             let e = t.CharacterActorComponent?.Entity;
             if (this.给召唤者添加 && (i = e?.GetComponent(0)?.GetSummonerId() ?? 0, e = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)?.Entity), e) {
-                var i = e.GetComponent(215);
+                var i = e.GetComponent(217);
                 if (i) return i.TagContainer.UpdateExactTag(4, o, -1), !0
             } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "No Entity for TsBaseCharacter", ["Name", t.GetName()], ["location", t.D_K2_GetActorLocation()])
         } else this.UiTagAnsContext && t instanceof TsUiSceneRoleActor_1.default && t.Model?.CheckGetComponent(6).ReduceAns("UiTagAnsContext", this.UiTagAnsContext);

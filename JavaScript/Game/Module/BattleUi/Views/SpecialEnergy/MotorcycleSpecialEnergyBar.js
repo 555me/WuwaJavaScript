@@ -8,52 +8,52 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     SpecialEnergyBarMotorcycle_1 = require("./Motorcycle/SpecialEnergyBarMotorcycle");
 class MotorcycleSpecialEnergyBar {
     constructor() {
-        this.sit = void 0, this.EntityId = 0, this.TLf = void 0, this.CJm = void 0, this.bLf = void 0, this.RLf = void 0, this.LLf = () => {
-            this.wLf()
-        }, this.PLf = (t, e) => {
+        this.sit = void 0, this.EntityId = 0, this.kBf = void 0, this.rtf = void 0, this.qBf = void 0, this.OBf = void 0, this.GBf = () => {
+            this.FBf()
+        }, this.NBf = (t, e) => {
             var i = this.IsEnable();
-            e ? this.ALf() : this.DLf(), i !== this.IsEnable() && this.RLf?.()
+            e ? this.VBf() : this.HBf(), i !== this.IsEnable() && this.OBf?.()
         }
     }
     Init(t, e) {
-        this.sit = t, this.RLf = e, this.wLf()
+        this.sit = t, this.OBf = e, this.FBf()
     }
     IsEnable() {
-        return void 0 !== this.TLf
+        return void 0 !== this.kBf
     }
     Destroy() {
-        this.ULf(), this.DLf(), this.CJm = void 0
+        this.jBf(), this.HBf(), this.rtf = void 0
     }
     Tick(t) {
-        this.TLf?.Tick(t)
+        this.kBf?.Tick(t)
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.LLf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.GBf)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.LLf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.GBf)
     }
-    wLf() {
+    FBf() {
         var t = this.IsEnable();
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? (this.CJm = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.MotorcycleEntityHandle, this.xLf(this.CJm.Entity)) : (this.ULf(), this.DLf(), this.CJm = void 0), t !== this.IsEnable() && this.RLf?.()
+        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? (this.rtf = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.MotorcycleEntityHandle, this.$Bf(this.rtf.Entity)) : (this.jBf(), this.HBf(), this.rtf = void 0), t !== this.IsEnable() && this.OBf?.()
     }
-    xLf(t) {
-        t = t.GetComponent(215);
-        this.bLf = t.ListenForTagAddOrRemove(923901365, this.PLf), t.HasTag(923901365) && this.ALf()
+    $Bf(t) {
+        t = t.GetComponent(217);
+        this.qBf = t.ListenForTagAddOrRemove(923901365, this.NBf), t.HasTag(923901365) && this.VBf()
     }
-    ULf() {
-        this.bLf?.EndTask(), this.bLf = void 0
+    jBf() {
+        this.qBf?.EndTask(), this.qBf = void 0
     }
-    ALf() {
-        this.TLf && this.DLf(), this.BLf(this.CJm)
+    VBf() {
+        this.kBf && this.HBf(), this.WBf(this.rtf)
     }
-    async BLf(t) {
+    async WBf(t) {
         this.EntityId = t.Id;
         var e = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(101);
-        e && (this.TLf = new SpecialEnergyBarMotorcycle_1.SpecialEnergyBarMotorcycle, this.TLf.InitMotorcycleData(t, e), await this.TLf.InitByPathAsync(this.sit, e.PrefabPath))
+        e && (this.kBf = new SpecialEnergyBarMotorcycle_1.SpecialEnergyBarMotorcycle, this.kBf.InitMotorcycleData(t, e), await this.kBf.InitByPathAsync(this.sit, e.PrefabPath))
     }
-    DLf() {
-        this.TLf && (this.TLf.Destroy(), this.TLf = void 0)
+    HBf() {
+        this.kBf && (this.kBf.Destroy(), this.kBf = void 0)
     }
 }
 exports.MotorcycleSpecialEnergyBar = MotorcycleSpecialEnergyBar;

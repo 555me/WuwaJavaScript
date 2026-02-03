@@ -53,7 +53,7 @@ class SceneTeamItem {
     }
     CanGoBattle() {
         var t;
-        return this.EntityHandle ? this.IsDead() ? 4 : (t = this.EntityHandle.Entity.CheckGetComponent(215)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
+        return this.EntityHandle ? this.IsDead() ? 4 : (t = this.EntityHandle.Entity.CheckGetComponent(217)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
     }
     CanControl() {
         return !this.IsDead() && !this.IsAutoRole()

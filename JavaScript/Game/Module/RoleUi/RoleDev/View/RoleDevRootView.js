@@ -47,7 +47,7 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
                     e = e.Data;
                 this.xnd(t, e)
             }), e.BindOnCanExecuteChange(this.dyd), e
-        }, this.jbm = (e, t) => {
+        }, this.eRm = (e, t) => {
             this.Pnd.RoleDevPhantomViewItemData?.RefreshSuitDataList(), this.Iyd()
         }, this.myd = () => {
             var e = new RoleDevSelectionMediumItemGrid_1.RoleDevSelectionMediumItemGrid;
@@ -75,7 +75,7 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
             var e = new RoleDevRootTabItem_1.RoleDevRootTabItem;
             return e.OnClickToggleCallBack = this.etc, this.GEo.push(e), e
         }, this.etc = e => {
-            this._Mm(e), this.Cxd(e)
+            this.dMm(e), this.Cxd(e)
         }, this.Z4d = () => {
             var t = this.CurSelectRoleId;
             if (ModelManager_1.ModelManager.RoleModel.IsRoleOwned(t)) {
@@ -158,7 +158,7 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
         this.CloseMe()
     }
     async jnd() {
-        this.J1d = new RoleDevRoleViewItem_1.RoleDevRoleViewItem, this.Z1d = new RoleDevWeaponViewItem_1.RoleDevWeaponViewItem, this.eud = new RoleDevPhantomViewItem_1.RoleDevPhantomViewItem, this.tud = new RoleDevSkillViewItem_1.RoleDevSkillViewItem, this.tud.OnPlanChangeCallback = this.nMm, await Promise.all([this.J1d.CreateByResourceIdAsync("UiItem_PlanRole", this.GetItem(13), !1), this.Z1d.CreateByResourceIdAsync("UiItem_PlanWeapon", this.GetItem(17), !1), this.eud.CreateByResourceIdAsync("UiItem_PlanVision", this.GetItem(19), !1), this.tud.CreateByResourceIdAsync("UiItem_PlanRoleSkill", this.GetItem(15), !1)]), this.eud.OnChangeFetterGroupSuccessCallBack = this.jbm
+        this.J1d = new RoleDevRoleViewItem_1.RoleDevRoleViewItem, this.Z1d = new RoleDevWeaponViewItem_1.RoleDevWeaponViewItem, this.eud = new RoleDevPhantomViewItem_1.RoleDevPhantomViewItem, this.tud = new RoleDevSkillViewItem_1.RoleDevSkillViewItem, this.tud.OnPlanChangeCallback = this.nMm, await Promise.all([this.J1d.CreateByResourceIdAsync("UiItem_PlanRole", this.GetItem(13), !1), this.Z1d.CreateByResourceIdAsync("UiItem_PlanWeapon", this.GetItem(17), !1), this.eud.CreateByResourceIdAsync("UiItem_PlanVision", this.GetItem(19), !1), this.tud.CreateByResourceIdAsync("UiItem_PlanRoleSkill", this.GetItem(15), !1)]), this.eud.OnChangeFetterGroupSuccessCallBack = this.eRm
     }
     async Cpm() {
         this.yvt = [{
@@ -232,7 +232,7 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
         this.slo(e.Id, 1)
     }
     slo(t, e) {
-        0 === e ? this.WEd.SelectGridProxyByKey(t, !1) : -1 !== this.Pnd.HotRoleDataList.findIndex(e => e.Id === t) && this.cyd.SelectGridProxyByKey(t, !1), this.Myd(t, e), this.p2d(), this.Fnd(this.CurSelectTab), this._Mm(this.CurSelectTab)
+        0 === e ? this.WEd.SelectGridProxyByKey(t, !1) : -1 !== this.Pnd.HotRoleDataList.findIndex(e => e.Id === t) && this.cyd.SelectGridProxyByKey(t, !1), this.Myd(t, e), this.p2d(), this.Fnd(this.CurSelectTab), this.dMm(this.CurSelectTab)
     }
     CLd(t, i) {
         if (this.oTd) {
@@ -271,7 +271,7 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
     pyd(t, e) {
         this.SetCurSelectRoleId(t), this.SetCurSelectRoleListType(e), 0 === e ? (e = this.Pnd.RoleDataList.find(e => e.GetRoleConfig().Id === t)) && this.NPd(e) : (e = this.Pnd.HotRoleDataList.find(e => e.Id === t)) && this.Syd(e)
     }
-    _Mm(e) {
+    dMm(e) {
         this.SetCurSelectTab(e), this.vyd(e);
         e = RoleDevDefine_1.tabTypeToMainPageMap[e];
         RoleDevController_1.RoleDevController.LogRoleDevPageClick(this.CurSelectRoleId, e)
@@ -320,7 +320,7 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
     }
     tje(e) {
         var t;
-        0 === RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(e) ? (t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.RoleName)) : (t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.Name))
+        0 === RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(e) ? (t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(e), this.GetText(6).SetText(t.RoleName)) : (t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.Name))
     }
     Zke(e) {
         var t, i, s = this.GetTexture(5);

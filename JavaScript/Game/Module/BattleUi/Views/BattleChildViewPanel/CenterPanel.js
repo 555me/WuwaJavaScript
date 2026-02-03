@@ -13,6 +13,7 @@ const UE = require("ue"),
     AutoPilotController_1 = require("../../../AutoPilot/AutoPilotController"),
     AlterMarksView_1 = require("../AlterMarksView"),
     AutoPilotTrackedMarksView_1 = require("../AutoPilotTrackedMarksView"),
+    BattleSkillSlideControlItem_1 = require("../BattleSkillSlideControlItem"),
     BreakWeaknessPanel_1 = require("../Execution/BreakWeaknessPanel"),
     ExecutionPanel_1 = require("../Execution/ExecutionPanel"),
     GrapplingHookPoint_1 = require("../GrapplingHookPoint/GrapplingHookPoint"),
@@ -30,26 +31,30 @@ const UE = require("ue"),
     forbidMoveTagId = 1616400338;
 class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.MJe = void 0, this.EJe = void 0, this.SJe = void 0, this.yJe = [], this.IJe = 0, this.TJe = void 0, this.LJe = void 0, this.nXf = !1, this.PKf = void 0, this.UJe = void 0, this.Q0f = void 0, this.X9e = void 0, this.V6m = void 0, this.cHf = () => {
-            this.AKf()
+        super(...arguments), this.MJe = void 0, this.EJe = void 0, this.SJe = void 0, this.yJe = [], this.IJe = 0, this.TJe = void 0, this.LJe = void 0, this.c_g = !1, this.xlg = void 0, this.UJe = void 0, this.Pvf = void 0, this.X9e = void 0, this.H7m = void 0, this.Itg = () => {
+            this.Blg()
         }, this.kJe = () => {
             var t = this.ChildViewData.GetChildVisible(17);
             this.GetItem(0).SetUIActive(t), this.SJe?.OnBattleHudVisibleChanged(t)
-        }, this.sXf = t => {
-            this.nXf = !t
+        }, this.d_g = t => {
+            this.c_g = !t
         }, this.FJe = t => {
             this.GetItem(2).SetUIActive(t), this.GetItem(2).SetRaycastTarget(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 37, "轮盘界面显隐，设置CenterPanel遮罩", ["bVisible", t])
         }, this.VJe = (t, e, i) => {
-            t ? 1 === i ? (this.UJe || (this.UJe = new ExecutionPanel_1.ExecutionPanel, this.UJe.Init(this.RootItem)), this.UJe.ShowByEntity(e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "进入处决范围")) : 3 === i && (this.Q0f || (this.Q0f = new BreakWeaknessPanel_1.BreakWeaknessPanel, Info_1.Info.IsInTouch() ? this.Q0f.Init(this.RootItem) : this.Q0f.Init(UiLayer_1.UiLayer.GetBattleViewUnit(1))), this.Q0f.ShowByEntity(e, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "进入破弱范围") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "离开处决or破弱范围"), this.UJe?.HideByEntity(e), this.Q0f?.HideByEntity(e))
+            t ? 1 === i ? (this.UJe || (this.UJe = new ExecutionPanel_1.ExecutionPanel, this.UJe.Init(this.RootItem)), this.UJe.ShowByEntity(e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "进入处决范围")) : 3 === i && (this.Pvf || (this.Pvf = new BreakWeaknessPanel_1.BreakWeaknessPanel, Info_1.Info.IsInTouch() ? this.Pvf.Init(this.RootItem) : this.Pvf.Init(UiLayer_1.UiLayer.GetBattleViewUnit(1))), this.Pvf.ShowByEntity(e, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "进入破弱范围") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "离开处决or破弱范围"), this.UJe?.HideByEntity(e), this.Pvf?.HideByEntity(e))
         }, this.HJe = t => {
             this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(t), this.GetItem(2).SetUIActive(t)
         }, this.fHe = () => {
             var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
             this.X9e = t.EntityHandle, this.jJe()
-        }, this.oJm = void 0, this.nJm = void 0, this.lkf = void 0, this.sJm = () => {
-            this.aJm(), this.Ntg()
-        }, this.yKf = (t, e) => {
-            0 === t && this.aJm()
+        }, this.jef = void 0, this.$ef = void 0, this.e3f = void 0, this.Wef = () => {
+            this.Qef(), this.rxg()
+        }, this.glg = (t, e) => {
+            0 === t && this.Qef()
+        }, this.pqg = void 0, this.vqg = t => {
+            this.yqg()
+        }, this.C8g = () => {
+            this.rxg()
         }
     }
     OnRegisterComponent() {
@@ -69,51 +74,51 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.kJe(), this.X9e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity
     }
     async InitializeAsync() {
-        await Promise.all([this.WJe(), this.KJe(), this.QJe(), this.j6m(), this.XJe()]), this.GetItem(2).SetUIActive(!1), this.AKf(), this.aJm()
+        await Promise.all([this.WJe(), this.KJe(), this.QJe(), this.$7m(), this.XJe()]), this.GetItem(2).SetUIActive(!1), this.Blg(), this.Qef()
     }
     OnShowBattleChildViewPanel() {
-        this.TJe?.ShowBattleVisibleChildView(), this.MJe?.OnShowBattleChildViewPanel(), this.V6m?.OnShowBattleChildViewPanel(), this.nJm?.OnShowBattleChildViewPanel()
+        this.TJe?.ShowBattleVisibleChildView(), this.MJe?.OnShowBattleChildViewPanel(), this.H7m?.OnShowBattleChildViewPanel(), this.$ef?.OnShowBattleChildViewPanel()
     }
     OnHideBattleChildViewPanel() {
-        this.TJe?.HideBattleVisibleChildView(), this.MJe?.OnHideBattleChildViewPanel(), this.V6m?.OnHideBattleChildViewPanel(), this.nJm?.OnHideBattleChildViewPanel()
+        this.TJe?.HideBattleVisibleChildView(), this.MJe?.OnHideBattleChildViewPanel(), this.H7m?.OnHideBattleChildViewPanel(), this.$ef?.OnHideBattleChildViewPanel()
     }
     SetEventVisible(t) {}
     Reset() {
-        this.MJe = void 0, this.V6m = void 0, this.SJe = void 0, this.TJe = void 0, this.PKf?.Destroy(), this.PKf = void 0, this.UJe?.Destroy(), this.UJe = void 0, this.Q0f?.Destroy(), this.Q0f = void 0, this.oJm && (this.oJm.Destroy(), this.oJm = void 0), this.nJm && (this.nJm.Destroy(), this.nJm = void 0), this.lkf && (this.lkf.Destroy(), this.lkf = void 0), this.yJe.length = 0, super.Reset()
+        this.MJe = void 0, this.H7m = void 0, this.SJe = void 0, this.TJe = void 0, this.xlg?.Destroy(), this.xlg = void 0, this.UJe?.Destroy(), this.UJe = void 0, this.Pvf?.Destroy(), this.Pvf = void 0, this.jef && (this.jef.Destroy(), this.jef = void 0), this.$ef && (this.$ef.Destroy(), this.$ef = void 0), this.e3f && (this.e3f.Destroy(), this.e3f = void 0), this.pqg && (this.pqg.Destroy(), this.pqg = void 0, ModelManager_1.ModelManager.BattleUiModel.SlideControlData.ForceStop()), this.yJe.length = 0, super.Reset()
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.fHe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExploreComponentTargetChanged, this.cHf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, this.FJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowJoyStick, this.HJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.sJm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableGrapplingHookMark, this.sXf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, this.yKf), this.ChildViewData.AddCallback(17, this.kJe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.fHe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExploreComponentTargetChanged, this.Itg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, this.FJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowJoyStick, this.HJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableGrapplingHookMark, this.d_g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, this.glg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiSlideControlVisibleChanged, this.vqg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.C8g), this.ChildViewData.AddCallback(17, this.kJe)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.fHe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ExploreComponentTargetChanged, this.cHf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, this.FJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowJoyStick, this.HJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.sJm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableGrapplingHookMark, this.sXf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, this.yKf), this.ChildViewData.RemoveCallback(17, this.kJe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.fHe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ExploreComponentTargetChanged, this.Itg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, this.FJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowJoyStick, this.HJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableGrapplingHookMark, this.d_g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, this.glg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiSlideControlVisibleChanged, this.vqg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.C8g), this.ChildViewData.RemoveCallback(17, this.kJe)
     }
     OnTickBattleChildViewPanel(t) {
-        CenterPanel.$Je.Start(), this.TJe?.Tick(t), this.LJe?.Tick(t), this.oJm?.Tick(t), this.nJm?.Tick(t), this.lkf?.Tick(t), CenterPanel.$Je.Stop(), CenterPanel.YJe.Start(), this.SJe.Update(t), this.DKf(), this.Q0f?.Tick(t), CenterPanel.YJe.Stop()
+        CenterPanel.$Je.Start(), this.TJe?.Tick(t), this.LJe?.Tick(t), this.jef?.Tick(t), this.$ef?.Tick(t), this.e3f?.Tick(t), this.pqg?.Tick(t), CenterPanel.$Je.Stop(), CenterPanel.YJe.Start(), this.SJe.Update(t), this.klg(), this.Pvf?.Tick(t), CenterPanel.YJe.Stop()
     }
     OnAfterTickBattleChildViewPanel(t) {
-        CenterPanel.JJe.Start(), this.MJe?.Update(t), CenterPanel.JJe.Stop(), CenterPanel.zJe.Start(), this.EJe.Update(), CenterPanel.zJe.Stop(), CenterPanel.ZJe.Start(), this.eze(), CenterPanel.ZJe.Stop(), CenterPanel.H6m.Start(), this.V6m?.Update(t), CenterPanel.H6m.Stop()
+        CenterPanel.JJe.Start(), this.MJe?.Update(t), CenterPanel.JJe.Stop(), CenterPanel.zJe.Start(), this.EJe.Update(), CenterPanel.zJe.Stop(), CenterPanel.ZJe.Start(), this.eze(), CenterPanel.ZJe.Stop(), CenterPanel.W7m.Start(), this.H7m?.Update(t), CenterPanel.W7m.Stop()
     }
-    UKf(t) {
+    qlg(t) {
         var e;
-        this.PKf ? (this.PKf.UpdateHookPointLocation(t.ToUeVector()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "已创建钩锁点交互提示, 更新位置")) : (e = UiLayer_1.UiLayer.GetBattleViewUnit(1), this.PKf = new GrapplingHookPoint_1.GrapplingHookPoint(t, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "创建钩锁点交互提示"))
+        this.xlg ? (this.xlg.UpdateHookPointLocation(t.ToUeVector()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "已创建钩锁点交互提示, 更新位置")) : (e = UiLayer_1.UiLayer.GetBattleViewUnit(1), this.xlg = new GrapplingHookPoint_1.GrapplingHookPoint(t, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "创建钩锁点交互提示"))
     }
-    xKf() {
-        this.PKf && (this.PKf.Destroy(), this.PKf = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 79, "移除钩锁点交互提示")
+    Olg() {
+        this.xlg && (this.xlg.Destroy(), this.xlg = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 79, "移除钩锁点交互提示")
     }
-    DKf() {
+    klg() {
         var t, e;
-        this.PKf && (t = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent())?.Valid && (e = t.FocusTarget, t.FocusTargetLegal) && e?.Valid && e.IsMovable() && this.PKf.UpdateHookPointLocation(e.HookLocation.ToUeVector())
+        this.xlg && (t = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent())?.Valid && (e = t.FocusTarget, t.FocusTargetLegal) && e?.Valid && e.IsMovable() && this.xlg.UpdateHookPointLocation(e.HookLocation.ToUeVector())
     }
-    AKf() {
+    Blg() {
         var t, e = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent();
-        !e?.Valid || (t = e.FocusTarget, e = e.FocusTargetLegal, !t) || this.nXf ? this.xKf() : (this.UKf(t.HookLocation), e ? this.PKf?.EnableMarker() : this.PKf?.DisableMarker())
+        !e?.Valid || (t = e.FocusTarget, e = e.FocusTargetLegal, !t) || this.c_g ? this.Olg() : (this.qlg(t.HookLocation), e ? this.xlg?.EnableMarker() : this.xlg?.DisableMarker())
     }
     GetExecutionItem() {
         return this.UJe?.GetExecutionItem()
     }
     eze() {
         var t;
-        this.PKf && ((t = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent())?.Valid && t.FocusTarget?.Valid ? t.FocusTargetLegal ? (this.PKf.EnableMarker(), this.PKf.AfterTick()) : this.PKf.DisableMarker() : this.xKf())
+        this.xlg && ((t = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent())?.Valid && t.FocusTarget?.Valid ? t.FocusTargetLegal ? (this.xlg.EnableMarker(), this.xlg.AfterTick()) : this.xlg.DisableMarker() : this.Olg())
     }
     async WJe() {
         var t = this.GetItem(0);
@@ -127,9 +132,9 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         var t = this.GetItem(1);
         this.SJe = await this.NewStaticChildViewAsync(t.GetOwner(), AlterMarksView_1.AlterMarksView)
     }
-    async j6m() {
+    async $7m() {
         var t = this.GetItem(0);
-        this.V6m = await this.NewStaticChildViewAsync(t.GetOwner(), AutoPilotTrackedMarksView_1.AutoPilotTrackedMarksView)
+        this.H7m = await this.NewStaticChildViewAsync(t.GetOwner(), AutoPilotTrackedMarksView_1.AutoPilotTrackedMarksView)
     }
     async XJe() {
         var t;
@@ -142,32 +147,36 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             }), this.TJe.SetForbidMove(this.ContainsTag(this.X9e, forbidMoveTagId)));
             var e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
             let t = 0;
-            e?.RoleBattleViewInfo && (t = e.RoleBattleViewInfo.JoystickType), this.IJe !== t && (this.IJe = t, this.TJe?.SetVisible(3, 0 === t), this.Ntg(), this.LJe && (this.LJe.Destroy(), this.LJe = void 0), 1 === t && ((e = new MoveSkillPanel_1.MoveSkillPanel).CreateDynamic(this.GetRootItem()), this.LJe = e), 3 === t) && (1 === this.GetOperationType() ? this.NewDynamicChildViewByResourceIdWithCallback(this.RootItem, "PnlLevelJoystick", JoystickStatic_1.JoystickStatic, !0, t => {
+            e?.RoleBattleViewInfo && (t = e.RoleBattleViewInfo.JoystickType), this.IJe !== t && (this.IJe = t, this.TJe?.SetVisible(3, 0 === t), this.rxg(), this.LJe && (this.LJe.Destroy(), this.LJe = void 0), 1 === t && ((e = new MoveSkillPanel_1.MoveSkillPanel).CreateDynamic(this.GetRootItem()), this.LJe = e), 3 === t) && (1 === this.GetOperationType() ? this.NewDynamicChildViewByResourceIdWithCallback(this.RootItem, "PnlLevelJoystick", JoystickStatic_1.JoystickStatic, !0, t => {
                 (this.LJe = t).SetVisible(3, !0), t.SetEnable(!0), t.ShowBattleVisibleChildView()
             }, this.RootItem) : ((e = new MoveCursorPanel_1.MoveCursorPanel).CreateDynamic(this.GetRootItem()), this.LJe = e))
         }
     }
-    Ntg() {
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? this.TJe?.SetEnable(!1) : this.TJe?.SetEnable(0 === this.IJe)
+    rxg() {
+        var t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
+        t.IsDriving && !t.GetIsRoundJoystick() ? this.TJe?.SetEnable(!1) : this.TJe?.SetEnable(0 === this.IJe)
     }
-    aJm() {
-        this.qXf()
+    Qef() {
+        this.Y_g()
     }
-    qXf() {
+    Y_g() {
         var t, e = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving,
             i = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsNeedCacheUi;
         let s = !1;
         if (i) {
-            if (this.oJm || (Info_1.Info.IsInTouch() ? this.oJm = new MotorcycleControlMobilePanel_1.MotorcycleControlMobilePanel : this.oJm = new MotorcycleControlPanel_1.MotorcycleControlPanel, this.oJm.Init(this.GetRootItem(), "UiItem_MotorcycleControl"), s = !0), this.nJm || (this.nJm = new MotorcycleControlTopPanel_1.MotorcycleControlTopPanel, this.nJm.Init(this.GetRootItem(), "UiItem_MotorcycleControlTop")), this.lkf || (this.lkf = new MotorcycleControlHudPanel_1.MotorcycleControlHudPanel, t = UiLayer_1.UiLayer.GetBattleViewUnit(1), this.lkf.Init(t, "UiItem_MotoParkourHUD_T")), s) return
-        } else if (e) return this.oJm || (Info_1.Info.IsInTouch() ? this.oJm = new MotorcycleControlMobilePanel_1.MotorcycleControlMobilePanel : this.oJm = new MotorcycleControlPanel_1.MotorcycleControlPanel, this.oJm.Init(this.GetRootItem(), "UiItem_MotorcycleControl")), this.nJm || (this.nJm = new MotorcycleControlTopPanel_1.MotorcycleControlTopPanel, this.nJm.Init(this.GetRootItem(), "UiItem_MotorcycleControlTop")), void(this.lkf || (this.lkf = new MotorcycleControlHudPanel_1.MotorcycleControlHudPanel, t = UiLayer_1.UiLayer.GetBattleViewUnit(1), this.lkf.Init(t, "UiItem_MotoParkourHUD_T")));
-        e ? (this.oJm && !this.oJm.IsCreateOrCreating && this.oJm.ShowBattleVisibleChildView(), this.nJm && !this.nJm.IsCreateOrCreating && this.nJm.ShowBattleVisibleChildView(), this.lkf && !this.lkf.IsCreateOrCreating && this.lkf.ShowBattleVisibleChildView()) : (this.oJm && (i ? this.oJm.HideBattleVisibleChildView() : (this.oJm.Destroy(), this.oJm = void 0)), this.nJm && (i ? this.nJm.HideBattleVisibleChildView() : (this.nJm.Destroy(), this.nJm = void 0)), this.lkf && (i ? this.lkf.HideBattleVisibleChildView() : (this.lkf.Destroy(), this.lkf = void 0)))
+            if (this.jef || (Info_1.Info.IsInTouch() ? this.jef = new MotorcycleControlMobilePanel_1.MotorcycleControlMobilePanel : this.jef = new MotorcycleControlPanel_1.MotorcycleControlPanel, this.jef.Init(this.GetRootItem(), "UiItem_MotorcycleControl"), s = !0), this.$ef || (this.$ef = new MotorcycleControlTopPanel_1.MotorcycleControlTopPanel, this.$ef.Init(this.GetRootItem(), "UiItem_MotorcycleControlTop")), this.e3f || (this.e3f = new MotorcycleControlHudPanel_1.MotorcycleControlHudPanel, t = UiLayer_1.UiLayer.GetBattleViewUnit(1), this.e3f.Init(t, "UiItem_MotoParkourHUD_T")), s) return
+        } else if (e) return this.jef || (Info_1.Info.IsInTouch() ? this.jef = new MotorcycleControlMobilePanel_1.MotorcycleControlMobilePanel : this.jef = new MotorcycleControlPanel_1.MotorcycleControlPanel, this.jef.Init(this.GetRootItem(), "UiItem_MotorcycleControl")), this.$ef || (this.$ef = new MotorcycleControlTopPanel_1.MotorcycleControlTopPanel, this.$ef.Init(this.GetRootItem(), "UiItem_MotorcycleControlTop")), void(this.e3f || (this.e3f = new MotorcycleControlHudPanel_1.MotorcycleControlHudPanel, t = UiLayer_1.UiLayer.GetBattleViewUnit(1), this.e3f.Init(t, "UiItem_MotoParkourHUD_T")));
+        e ? (this.jef && !this.jef.IsCreateOrCreating && this.jef.ShowBattleVisibleChildView(), this.$ef && !this.$ef.IsCreateOrCreating && this.$ef.ShowBattleVisibleChildView(), this.e3f && !this.e3f.IsCreateOrCreating && this.e3f.ShowBattleVisibleChildView()) : (this.jef && (i ? this.jef.HideBattleVisibleChildView() : (this.jef.Destroy(), this.jef = void 0)), this.$ef && (i ? this.$ef.HideBattleVisibleChildView() : (this.$ef.Destroy(), this.$ef = void 0)), this.e3f && (i ? this.e3f.HideBattleVisibleChildView() : (this.e3f.Destroy(), this.e3f = void 0)))
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        if ("MotorMobile" === t[0]) return this.ktg(this.oJm, t) ?? this.ktg(this.nJm, t) ?? this.ktg(AutoPilotController_1.AutoPilotController.AutoPilotViewInstance, t)
+        if ("MotorMobile" === t[0]) return this.xDg(this.jef, t) ?? this.xDg(this.$ef, t) ?? this.xDg(AutoPilotController_1.AutoPilotController.AutoPilotViewInstance, t)
     }
-    ktg(t, e) {
+    xDg(t, e) {
         var i;
         if (t) return i = e[1], e = e[2], i = i ? t.GetGuideUiItem(i) : void 0, t = e ? t.GetGuideUiItem(e) : void 0, i && t ? [i, t] : i ? [i, i] : void 0
     }
-}(exports.CenterPanel = CenterPanel).JJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick1"), CenterPanel.zJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick2"), CenterPanel.$Je = Stats_1.Stat.Create("[BattleView]CenterPanelTick5"), CenterPanel.ZJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick6"), CenterPanel.YJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick9"), CenterPanel.H6m = Stats_1.Stat.Create("[BattleView]CenterPanelTick7");
+    yqg() {
+        ModelManager_1.ModelManager.BattleUiModel.SlideControlData.GetVisible() ? (this.pqg || (this.pqg = new BattleSkillSlideControlItem_1.BattleSkillSlideControlItem, this.pqg.CreateByResourceIdAsync("UiItem_AimisiFlyControl", this.RootItem)), this.pqg.SetComponentActive(!0)) : this.pqg && this.pqg.SetComponentActive(!1)
+    }
+}(exports.CenterPanel = CenterPanel).JJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick1"), CenterPanel.zJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick2"), CenterPanel.$Je = Stats_1.Stat.Create("[BattleView]CenterPanelTick5"), CenterPanel.ZJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick6"), CenterPanel.YJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick9"), CenterPanel.W7m = Stats_1.Stat.Create("[BattleView]CenterPanelTick7");
 //# sourceMappingURL=CenterPanel.js.map

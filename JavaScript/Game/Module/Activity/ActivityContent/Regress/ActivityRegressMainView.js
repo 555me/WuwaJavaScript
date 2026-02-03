@@ -31,7 +31,7 @@ const UE = require("ue"),
     TAB_CD = 600;
 class ActivityRegressMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.HVf = 0, this.GOe = void 0, this._da = new Map, this.uda = void 0, this.cda = void 0, this.z3f = [], this.lBa = !1, this.Ftl = "", this.kOe = () => {
+        super(...arguments), this.CNe = void 0, this.QXf = 0, this.GOe = void 0, this._da = new Map, this.uda = void 0, this.cda = void 0, this.l$f = [], this.lBa = !1, this.Ftl = "", this.kOe = () => {
             var e;
             this.CNe?.CheckIfInShowTime() ? (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime, this.Ftl), this.GetText(5).SetText(e)) : this.CloseMe()
         }, this.itt = () => {
@@ -39,11 +39,11 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase {
         }, this.jdi = (e, i) => {
             return new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel
         }, this.zno = e => {
-            this.lBa ? this.lBa = !1 : (this.L6e = Time_1.Time.Now, this.mda(this.z3f[e]))
+            this.lBa ? this.lBa = !1 : (this.L6e = Time_1.Time.Now, this.mda(this.l$f[e]))
         }, this.yqe = e => {
-            var e = this.z3f[e],
-                i = this.J3f(e) ?? "",
-                e = this.Z3f(e),
+            var e = this.l$f[e],
+                i = this._$f(e) ?? "",
+                e = this.u$f(e),
                 e = void 0 !== e ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e) : "";
             return new CommonTabData_1.CommonTabData(e, new CommonTabTitleData_1.CommonTabTitleData(i))
         }, this.L6e = 0, this.CanToggleChange = e => {
@@ -65,7 +65,7 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase {
         this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
         var e = this.OpenParam,
             i = e.SubView;
-        switch (this.HVf = e.OpenType, e.OpenType) {
+        switch (this.QXf = e.OpenType, e.OpenType) {
             case 0:
                 this.CNe = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData;
                 break;
@@ -74,7 +74,7 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase {
                 var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_ActivityBeginnerSupportRecommendBg");
                 this.SetTextureByPath(t, this.GetTexture(1))
         }
-        await this.sso(), this.cda.SelectToggleByIndex(this.z3f.indexOf(i) ?? 0, !0, !0), this.cda.SetPnlListUiActive(6 !== i), this.cda.BindCanExecuteChange(this.CanToggleChange)
+        await this.sso(), this.cda.SelectToggleByIndex(this.l$f.indexOf(i) ?? 0, !0, !0), this.cda.SetPnlListUiActive(6 !== i), this.cda.BindCanExecuteChange(this.CanToggleChange)
     }
     OnBeforeShow() {
         var e, i = this._da.get(this.uda);
@@ -127,13 +127,13 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase {
                 await (i = new RegressBpMainView_1.RegressBpMainView).CreateThenShowByResourceIdAsync("UiItem_CircumfluenceBPRoot", t);
                 break;
             case 1:
-                await (i = new ActivityRegressRecommendView_1.ActivityRegressRecommendView).CreateThenShowByResourceIdAsync(1 === this.HVf ? "UiItem_BeginnerSupportRecommend" : "UiItem_CircumfluenceRecommend30", t);
+                await (i = new ActivityRegressRecommendView_1.ActivityRegressRecommendView).CreateThenShowByResourceIdAsync(1 === this.QXf ? "UiItem_BeginnerSupportRecommend" : "UiItem_CircumfluenceRecommend30", t);
                 break;
             case 2:
                 await (i = new ActivityRegressDoubleDropView_1.ActivityRegressDoubleDropView).CreateThenShowByResourceIdAsync("UiItem_CircumfluenceChallenge", t);
                 break;
             case 3:
-                await (i = new ActivityRegressAdventureView_1.ActivityRegressAdventureView).CreateThenShowByResourceIdAsync(1 === this.HVf ? "UiItem_BeginnerSupportRoleDevelop" : "UiItem_CircumfluenceRoleDevelop30", t);
+                await (i = new ActivityRegressAdventureView_1.ActivityRegressAdventureView).CreateThenShowByResourceIdAsync(1 === this.QXf ? "UiItem_BeginnerSupportRoleDevelop" : "UiItem_CircumfluenceRoleDevelop30", t);
                 break;
             case 4:
                 await (i = new ActivityRegressNewVersionRoleView_1.ActivityRegressNewVersionRoleView).CreateThenShowByResourceIdAsync("UiItem_InvocationGuide", t);
@@ -153,7 +153,7 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase {
             i = void 0 !== i ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i) : "";
         e && this.cda.UpdateTitle(i, new CommonTabTitleData_1.CommonTabTitleData(e)), this.GetItem(4).SetUIActive(6 !== this.uda)
     }
-    Z3f(e) {
+    u$f(e) {
         switch (e) {
             case 0:
                 return "SP_IconCircumfluence1";
@@ -171,7 +171,7 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase {
                 return "SP_FuncIconRenwu"
         }
     }
-    J3f(e) {
+    _$f(e) {
         switch (e) {
             case 0:
                 return "Regress_BattlePass_Title";
@@ -220,11 +220,11 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase {
         })
     }
     async Tfa() {
-        this.z3f = ModelManager_1.ModelManager.ActivityRegressModel.GetNewRegressSubView(6 === this.OpenParam.SubView, this.HVf);
+        this.l$f = ModelManager_1.ModelManager.ActivityRegressModel.GetNewRegressSubView(6 === this.OpenParam.SubView, this.QXf);
         var i = new Array;
-        for (let e = 0; e < this.z3f.length; e++) {
+        for (let e = 0; e < this.l$f.length; e++) {
             var t = new CommonTabItemBase_1.CommonTabItemData;
-            t.Index = e, t.Data = this.cda.GetTabComponentData(e), i.push(t), 1 === this.z3f[e] && (t.RedDotName = "ActivityRegressRecommend"), 2 === this.z3f[e] && (t.RedDotName = "ActivityRegressDoubleDrop"), 3 === this.z3f[e] && (t.RedDotName = "ActivityRegressAdventure")
+            t.Index = e, t.Data = this.cda.GetTabComponentData(e), i.push(t), 1 === this.l$f[e] && (t.RedDotName = "ActivityRegressRecommend"), 2 === this.l$f[e] && (t.RedDotName = "ActivityRegressDoubleDrop"), 3 === this.l$f[e] && (t.RedDotName = "ActivityRegressAdventure")
         }
         await this.cda.RefreshTabItemByDataAsync(i)
     }

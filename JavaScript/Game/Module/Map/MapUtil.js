@@ -125,7 +125,7 @@ class MapUtil {
         var r = MapUtil.GetInstanceDungeonBelongWorldId(e) ?? e,
             a = ConfigManager_1.ConfigManager.WorldMapConfig.GetAllMapRangeConfigByMapId(r);
         if (a)
-            for (const _ of a) {
+            for (const _ of a.map(e => e).sort((e, t) => t.AreaRange.length - e.AreaRange.length)) {
                 if (!(4 <= _.AreaRange.length)) return ConfigManager_1.ConfigManager.MapConfig.GetLocalText(_.MapName);
                 var i = _.AreaRange[0],
                     n = _.AreaRange[1],
@@ -190,7 +190,7 @@ class MapUtil {
                     n = a.InstSubType;
                 let e = r.MapConfigId,
                     t = a.MapConfigId;
-                return 12 === i && (i = MapUtil.slh(r), e = i.MapConfigId), 12 === n && (r = MapUtil.slh(a), t = r.MapConfigId), e !== t
+                return 12 === i && 1 <= r.EntranceEntities.length && (i = MapUtil.slh(r)) && (e = i.MapConfigId), 12 === n && 1 <= a.EntranceEntities.length && (r = MapUtil.slh(a)) && (t = r.MapConfigId), e !== t
             }
         }
     }

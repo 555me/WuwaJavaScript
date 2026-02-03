@@ -23,21 +23,21 @@ const UE = require("ue"),
     PhantomArenaSelectCardData_1 = require("./PhantomArenaSelectCardData");
 class PhantomArenaBattleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.LoadingConfig = void 0, this.InstId = 0, this.ReplaceCardData = void 0, this.OwnData = void 0, this.OpponentData = void 0, this.BattleData = void 0, this.BuffEffectData = void 0, this.SelectCardData = void 0, this.IsNeedShowTimeEndConfirm = !0, this.usu = 0, this.Nhu = 0, this.Vhu = ConfigManager_1.ConfigManager.CommonConfig.GetPhantomArenaBattleSpeed(), this.jhu = !1, this.Scu = !1, this.HD1 = void 0, this.Mcu = void 0, this.L8u = !1, this.A8u = new Map, this.okm = 0, this.IsOldBvb = !1, this.IsBattleLoading = !1, this.CurrentLoading = 0, this.OnClickExitButtonConfirm = () => {
+        super(...arguments), this.LoadingConfig = void 0, this.InstId = 0, this.ReplaceCardData = void 0, this.OwnData = void 0, this.OpponentData = void 0, this.BattleData = void 0, this.BuffEffectData = void 0, this.SelectCardData = void 0, this.IsNeedShowTimeEndConfirm = !0, this.usu = 0, this.Nhu = 0, this.Vhu = ConfigManager_1.ConfigManager.CommonConfig.GetPhantomArenaBattleSpeed(), this.jhu = !1, this.Scu = !1, this.HD1 = void 0, this.Mcu = void 0, this.L8u = !1, this.A8u = new Map, this.vqm = 0, this.IsOldBvb = !1, this.IsBattleLoading = !1, this.CurrentLoading = 0, this.OnClickExitButtonConfirm = () => {
             this.SetIsInBattle(!1), AudioSystem_1.AudioSystem.ExecuteAction("play_music_arena_battle", 0)
-        }, this.Xeg = new Map, this.Yeg = new Map
+        }, this.YPg = new Map, this.JPg = new Map
     }
     get Round() {
         return this.usu
     }
     get ChallengeId() {
-        return this.okm
+        return this.vqm
     }
     InitData() {
         this.usu = 1, this.ReplaceCardData = new PhantomArenaReplaceCardData_1.PhantomArenaReplaceCardData, this.OwnData = new PhantomArenaOwnData_1.PhantomArenaOwnData, this.OpponentData = new PhantomArenaOpponentData_1.PhantomArenaOpponentData, this.BattleData = new PhantomArenaBattleData_1.PhantomArenaBattleData, this.BuffEffectData = new PhantomArenaBuffEffectData_1.PhantomArenaBuffEffectData, this.SelectCardData = new PhantomArenaSelectCardData_1.PhantomArenaSelectCardData
     }
     SetChallengeId(t) {
-        this.okm = t;
+        this.vqm = t;
         t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t), t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(t.ActivityId);
         this.IsOldBvb = t?.Type === Protocol_1.Aki.Protocol.uks.Proto_PhantomBattle
     }
@@ -90,7 +90,7 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase {
     ApplySpeedBuff(t) {
         var t = 1 / t,
             e = Global_1.Global.BaseCharacter;
-        void 0 !== e && UE.KismetSystemLibrary.IsValid(e) && (e = e.EntityId, e = EntitySystem_1.EntitySystem.GetComponent(e, 131)) && e.SetForeverTimeScale(13, t)
+        void 0 !== e && UE.KismetSystemLibrary.IsValid(e) && (e = e.EntityId, e = EntitySystem_1.EntitySystem.GetComponent(e, 133)) && e.SetForeverTimeScale(13, t)
     }
     SetIsInBattle(t) {
         (this.jhu = t) ? (this.SetTurnCountResultEnd(!1), this.SetDealCardNotify(void 0), this.SetPhantomBattleBoardSettleNotify(void 0), this.ApplySpeedUp()) : this.SetNormalSpeed()
@@ -130,46 +130,49 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase {
     AddWaitCallCardIdList(t) {
         for (const a of t) {
             var e = this.OwnData.GetBattleCardByCardId(a);
-            this.Xeg.set(a, e.Index)
+            this.YPg.set(a, e.Index)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "添加等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap", this.Xeg.size])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "添加等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap", this.YPg.size])
     }
     RemoveWaitCallCardIdList(t) {
-        for (const e of t) this.Xeg.delete(e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap", this.Xeg.size])
+        for (const e of t) this.YPg.delete(e);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap", this.YPg.size])
     }
     InWaitCallCardIdList(t) {
-        return this.Xeg.has(t)
+        return this.YPg.has(t)
     }
-    zeg() {
-        this.Xeg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待召唤卡牌ID列表")
+    zPg() {
+        this.YPg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待召唤卡牌ID列表")
     }
     AddWaitReconstructCardIdList(t) {
         for (const a of t) {
             var e = this.OwnData.GetBattleCardByCardId(a);
-            this.Yeg.set(a, e.Index)
+            this.JPg.set(a, e.Index)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "添加等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdSet", this.Yeg.size])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "添加等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdSet", this.JPg.size])
     }
     RemoveWaitReconstructCardIdList(t) {
-        for (const e of t) this.Yeg.delete(e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdMap", this.Yeg.size])
+        for (const e of t) this.JPg.delete(e);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdMap", this.JPg.size])
     }
     InWaitReconstructCardIdList(t) {
-        return this.Yeg.has(t)
+        return this.JPg.has(t)
     }
-    Jeg() {
-        this.Yeg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待重构卡牌ID列表")
+    ZPg() {
+        this.JPg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待重构卡牌ID列表")
     }
     CanSetSlotIndex(t) {
-        for (const e of this.Xeg.values())
+        for (const e of this.YPg.values())
             if (e === t) return !1;
-        for (const a of this.Yeg.values())
+        for (const a of this.JPg.values())
             if (a === t) return !1;
         return !0
     }
+    CanDragCard(t) {
+        return !this.InWaitCallCardIdList(t) && !this.InWaitReconstructCardIdList(t)
+    }
     ClearWaitBattleData() {
-        this.zeg(), this.Jeg()
+        this.zPg(), this.ZPg()
     }
 }
 exports.PhantomArenaBattleModel = PhantomArenaBattleModel;

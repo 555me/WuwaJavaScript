@@ -20,7 +20,7 @@ const UE = require("ue"),
     HonamiStoryShopGriditem_1 = require("./Items/HonamiStoryShopGriditem");
 class HonamiStoryShopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.PopupCaption = void 0, this.c6c = void 0, this.kom = new Map, this.CVm = () => {
+        super(...arguments), this.CNe = void 0, this.PopupCaption = void 0, this.c6c = void 0, this.kom = new Map, this.k6m = () => {
             var e = this.CNe.ShopId;
             this.c6c.Refresh(e)
         }, this.Hh_ = () => {
@@ -54,16 +54,16 @@ class HonamiStoryShopView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e, i = this.CNe.ShopId;
-        0 < i && (e = ConfigManager_1.ConfigManager.PayShopConfig.GetPayShopConfig(i), this.PopupCaption.SetCurrencyItemList(e.Money), ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopUpdate(i, !1)), this.qom(9), this.eWm()
+        0 < i && (e = ConfigManager_1.ConfigManager.PayShopConfig.GetPayShopConfig(i), this.PopupCaption.SetCurrencyItemList(e.Money), ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopUpdate(i, !1)), this.qom(9), this.KQm()
     }
     OnBeforeHide() {
-        this.tWm()
+        this.XQm()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop, this.CVm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.Hh_)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop, this.k6m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.Hh_)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop, this.CVm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy, this.Hh_)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop, this.k6m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy, this.Hh_)
     }
     qom(i) {
         var t = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(i);
@@ -77,18 +77,18 @@ class HonamiStoryShopView extends UiViewBase_1.UiViewBase {
     }
     Yh_(e) {
         var i, t = e.EntityId;
-        t <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(t), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) && (i = t?.Entity?.GetComponent(196), t = t?.Entity?.GetComponent(45), i?.PlayPerformMontage(2, {
+        t <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(t), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) && (i = t?.Entity?.GetComponent(198), t = t?.Entity?.GetComponent(47), i?.PlayPerformMontage(2, {
             MontagePath: t?.GetMontageResPathByName(e.MontagePath)
         })))
     }
     XZi(e) {
         "" !== e.AudioEvent && AudioSystem_1.AudioSystem.PostEvent(e.AudioEvent)
     }
-    eWm() {
+    KQm() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e && ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(e.Entity, !1, !0, !0, "HonamiStoryShopView")
     }
-    tWm() {
+    XQm() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e && ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(e.Entity, !0, !0, !0, "HonamiStoryShopView")
     }

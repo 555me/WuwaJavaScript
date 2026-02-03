@@ -14,7 +14,7 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect {
     }
     OnCreated() {
         var t = this.FXo(),
-            e = t.CheckGetComponent(218);
+            e = t.CheckGetComponent(220);
         if (e)
             for (let t = 0; t < this.NXo.length; t++) {
                 var s = Number(this.NXo[t]);
@@ -23,7 +23,7 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect {
     }
     OnRemoved() {
         var t = this.FXo(),
-            e = t.CheckGetComponent(218);
+            e = t.CheckGetComponent(220);
         if (e)
             for (let t = 0; t < this.NXo.length; t++) {
                 var s = Number(this.NXo[t]);

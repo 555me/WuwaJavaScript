@@ -11,7 +11,7 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../../../Util/Layout/GenericLayout");
 class WheelTowerTeamItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ftf = void 0, this.ClickCallback = void 0, this.eTt = () => {
+        super(...arguments), this.Mrf = void 0, this.ClickCallback = void 0, this.eTt = () => {
             this.ClickCallback?.()
         }
     }
@@ -27,10 +27,10 @@ class WheelTowerTeamItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ftf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => new RoleItem)
+        this.Mrf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => new RoleItem)
     }
     Refresh(e) {
-        this.ftf?.RefreshByData(e);
+        this.Mrf?.RefreshByData(e);
         e = ModelManager_1.ModelManager.WheelTowerModel.CheckCurrentSelectConflict();
         let t = !1;
         e.forEach(e => {

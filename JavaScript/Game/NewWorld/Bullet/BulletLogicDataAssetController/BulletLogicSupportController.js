@@ -28,8 +28,8 @@ class BulletLogicSupportController extends BulletLogicController_1.BulletLogicCo
         e.AttackerCamp !== this.LogicController.Camp || e.HasTag(this.LogicController.Tag) || (e.AddTag(this.LogicController.Tag), ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(this.LogicController.Effect) && (t = this.$7o(t), BulletStaticFunction_1.BulletStaticFunction.PlayBulletEffect(GlobalData_1.GlobalData.World, this.LogicController.Effect.ToAssetPathName(), t, this.Bullet.GetBulletInfo(), "[BulletLogicSupportController.BulletLogicAction] " + e.BulletRowName)))
     }
     $7o(t) {
-        var e = this.Bullet.GetComponent(178),
-            i = t.GetComponent(178).Owner,
+        var e = this.Bullet.GetComponent(180),
+            i = t.GetComponent(180).Owner,
             t = UE.KismetMathLibrary.D_TransformLocation(i.D_GetTransform(), t.Data.Base.CenterOffset.ToUeVector()),
             o = UE.KismetMathLibrary.D_TransformLocation(e.ActorTransform, this.Bullet.Data.Base.CenterOffset.ToUeVector());
         this.uoe || this.koe(), this.uoe.WorldContextObject = i, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.uoe, o);

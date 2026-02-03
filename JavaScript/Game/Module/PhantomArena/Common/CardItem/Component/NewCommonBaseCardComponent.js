@@ -11,7 +11,7 @@ const UE = require("ue"),
     CardElementItem_1 = require("../Item/CardElementItem");
 class NewCommonBaseCardComponent extends CardComponentBase_1.CardComponentBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.aho = void 0, this.$km = void 0, this.GFo = () => {
+        super(...arguments), this.Data = void 0, this.aho = void 0, this.aOm = void 0, this.GFo = () => {
             this.Data?.OnPointerUp?.()
         }, this.sui = e => {
             this.Data?.OnToggleStateChanged?.(e)
@@ -51,16 +51,16 @@ class NewCommonBaseCardComponent extends CardComponentBase_1.CardComponentBase {
         }).Run()
     }
     async RefreshAsync(e) {
-        this.Data = e, this.nkm(), this.RefreshElementIcon(), this.RefreshElementFrame(), this.RefreshToggleState(), this.RefreshLightItem(), this.hPu(), this.akm(), this.hkm(), await this.RefreshCardFaceAsync()
+        this.Data = e, this.yqm(), this.RefreshElementIcon(), this.RefreshElementFrame(), this.RefreshToggleState(), this.RefreshLightItem(), this.hPu(), this.Mqm(), this.Eqm(), await this.RefreshCardFaceAsync()
     }
-    nkm() {
+    yqm() {
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.Data.CardId);
-        this.$km = e.Type
+        this.aOm = e.Type
     }
     mU1() {
         this.GetText(1).SetText(this.Data.Attack.toString())
     }
-    Wkm() {
+    hOm() {
         this.GetText(3).SetText(this.Data.Life.toString())
     }
     RGt() {
@@ -85,15 +85,15 @@ class NewCommonBaseCardComponent extends CardComponentBase_1.CardComponentBase {
         } else e.SetUIActive(!1)
     }
     hPu() {
-        var e = 1 === this.$km;
-        this.GetItem(12)?.SetUIActive(e), e && (this.mU1(), this.Wkm(), this.RGt())
+        var e = 1 === this.aOm;
+        this.GetItem(12)?.SetUIActive(e), e && (this.mU1(), this.hOm(), this.RGt())
     }
-    akm() {
-        var e = 3 === this.$km;
+    Mqm() {
+        var e = 3 === this.aOm;
         this.GetItem(14)?.SetUIActive(e)
     }
-    hkm() {
-        var e = 2 === this.$km;
+    Eqm() {
+        var e = 2 === this.aOm;
         this.GetItem(15)?.SetUIActive(e), e && (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.Data.CardId).InitAttack.get(Protocol_1.Aki.Protocol.GC1.Proto_DurableMax), this.GetText(16)?.SetText("" + e))
     }
     RefreshToggleState() {

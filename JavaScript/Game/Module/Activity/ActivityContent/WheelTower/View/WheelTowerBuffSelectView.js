@@ -12,13 +12,13 @@ const UE = require("ue"),
     LoopScrollView_1 = require("../../../../Util/ScrollView/LoopScrollView");
 class WheelTowerBuffSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.ktf = void 0, this.qtf = -1, this.Otf = () => {
+        super(...arguments), this.lqe = void 0, this.Hrf = void 0, this.jrf = -1, this.$rf = () => {
             var e = new BuffCard;
             return e.SetToggleCallback(this.ZW1), e
         }, this.ZW1 = (e, i) => {
-            this.qtf = e, this.ktf?.SelectGridProxy(i)
+            this.jrf = e, this.Hrf?.SelectGridProxy(i)
         }, this.p5t = () => {
-            -1 !== this.qtf && (ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = this.qtf), this.CloseMe()
+            -1 !== this.jrf && (ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = this.jrf), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -33,11 +33,11 @@ class WheelTowerBuffSelectView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ktf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.Otf), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.Hrf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.$rf), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.GetLevelBuffList();
-        this.ktf?.RefreshByData([...e]), this.lqe?.SetCloseCallBack(() => {
+        this.Hrf?.RefreshByData([...e]), this.lqe?.SetCloseCallBack(() => {
             this.CloseMe()
         })
     }

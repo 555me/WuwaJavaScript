@@ -26,12 +26,12 @@ class TsTaskPatrol extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(t, i) {
         this.InitTsVariables();
         var s, e = t.AiController;
-        e ? (this.PatrolLogic = e.AiPatrol, this.PatrolConfig = this.PatrolLogic.GetConfig(), this.PatrolConfig && (this.Entity = e.CharAiDesignComp.Entity, this.MoveComp = this.Entity.GetComponent(46), this.StateComp = this.Entity.GetComponent(109), this.ActorComp = e.CharActorComp, this.PatrolConfig.ContainZ && e.CharActorComp?.Actor.KuroSetMovementMode({
+        e ? (this.PatrolLogic = e.AiPatrol, this.PatrolConfig = this.PatrolLogic.GetConfig(), this.PatrolConfig && (this.Entity = e.CharAiDesignComp.Entity, this.MoveComp = this.Entity.GetComponent(48), this.StateComp = this.Entity.GetComponent(111), this.ActorComp = e.CharActorComp, this.PatrolConfig.ContainZ && e.CharActorComp?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[TsTaskPatrol.ReceiveExecuteAI]"
         }), this.HandleMoveEnd || (this.HandleMoveEnd = t => {
             this.ExecuteMoveEnd(t)
-        }), this.InitPatrolInfo(), this.PatrolLogic?.PatrolPoint) ? ((s = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.CharActorComp.CreatureData.GetCreatureDataId()), s.V4n = !this.PatrolLogic.StartWithInversePath, Net_1.Net.Call(22211, s, () => {}), this.MoveToPatrolPoint(), void 0 !== e.AiPatrol.StartWithInversePath && (e.AiPatrol.StartWithInversePath = void 0)) : this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1))
+        }), this.InitPatrolInfo(), this.PatrolLogic?.PatrolPoint) ? ((s = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.CharActorComp.CreatureData.GetCreatureDataId()), s.V4n = !this.PatrolLogic.StartWithInversePath, Net_1.Net.Call(18670, s, () => {}), this.MoveToPatrolPoint(), void 0 !== e.AiPatrol.StartWithInversePath && (e.AiPatrol.StartWithInversePath = void 0)) : this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1))
     }
     CallOutside() {
         var t;
@@ -97,7 +97,7 @@ class TsTaskPatrol extends TsTaskAbortImmediatelyBase_1.default {
     }
     OnClear() {
         var t;
-        this.AIOwner instanceof TsAiController_1.default && (EntitySystem_1.EntitySystem.Get(this.Entity.Id) && ((t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(21531, t, () => {})), this.MoveComp && (this.TsMoveOnePath && this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), this.MoveComp.IsSpecialMove = !1), this.Entity = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.StateComp = void 0, this.PatrolLogic = void 0, this.PatrolConfig = void 0)
+        this.AIOwner instanceof TsAiController_1.default && (EntitySystem_1.EntitySystem.Get(this.Entity.Id) && ((t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(15120, t, () => {})), this.MoveComp && (this.TsMoveOnePath && this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), this.MoveComp.IsSpecialMove = !1), this.Entity = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.StateComp = void 0, this.PatrolLogic = void 0, this.PatrolConfig = void 0)
     }
 }
 exports.default = TsTaskPatrol;

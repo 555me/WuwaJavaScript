@@ -26,7 +26,7 @@ class ActivitySubViewPreWarm extends ActivitySubViewBase_1.ActivitySubViewBase {
         super(...arguments), this.T8e = void 0, this.Dmm = void 0, this.Umm = void 0, this.xmm = new Map, this.Bmm = [5, 6, 7, 8, 9, 10, 11], this.kmm = void 0, this.$pt = void 0, this.ActivityBaseData = void 0, this.j0m = void 0, this.JGe = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.qmm = i => {
-            this.Dmm && this.xmm.get(this.Dmm.GetId())?.SetToggleState(0), this.I3e(this.Dmm?.GetId(), i), this.xmm.get(i)?.SetToggleState(1), this.Dmm = ModelManager_1.ModelManager.ActivityPreWarmModel?.GetCollectItemDataById(i), this.jqe(), this.brd(), this.mGe(), this.Dsd(), this.ijm()
+            this.Dmm && this.xmm.get(this.Dmm.GetId())?.SetToggleState(0), this.I3e(this.Dmm?.GetId(), i), this.xmm.get(i)?.SetToggleState(1), this.Dmm = ModelManager_1.ModelManager.ActivityPreWarmModel?.GetCollectItemDataById(i), this.jqe(), this.brd(), this.mGe(), this.Dsd(), this.dHm()
         }, this.Dwa = () => {
             this.PKt()
         }, this.Omm = () => {
@@ -125,16 +125,16 @@ class ActivitySubViewPreWarm extends ActivitySubViewBase_1.ActivitySubViewBase {
             })
         })
     }
-    get tjm() {
+    get cHm() {
         return this.ActivityBaseData?.IsUnLock() ?? !1
     }
-    ijm() {
+    dHm() {
         var i;
-        !this.tjm || (i = this.Dmm?.GetIsUnlock())?.IsUnlock || LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(16), "RestoreFrequency_Unlock_0", i?.CdTime)
+        !this.cHm || (i = this.Dmm?.GetIsUnlock())?.IsUnlock || LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(16), "RestoreFrequency_Unlock_0", i?.CdTime)
     }
     brd() {
         var i;
-        if (this.GetButton(22)?.RootUIComp.SetUIActive(!this.tjm), this.tjm) {
+        if (this.GetButton(22)?.RootUIComp.SetUIActive(!this.cHm), this.cHm) {
             switch (this.kmm?.SetUIActive(!1), this.Dmm?.GetQuestState()) {
                 case 0:
                 case 1:
@@ -172,7 +172,7 @@ class ActivitySubViewPreWarm extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.PKt()
     }
     OnTimer(i) {
-        this.FNe(), this.ijm()
+        this.FNe(), this.dHm()
     }
     FNe() {
         var [i, e] = this.GetTimeVisibleAndRemainTime();

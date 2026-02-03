@@ -9,12 +9,17 @@ const PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformS
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     DiscountShopView_1 = require("./DiscountShopView"),
     PayShopBigItem_1 = require("./TabItem/PayShopBigItem");
 class PayShopRechargeView extends DiscountShopView_1.DiscountShopView {
     constructor() {
         super(...arguments), this.r3i = !1, this.InitItem = () => {
-            return new PayShopBigItem_1.PayShopBigItem
+            var e = new PayShopBigItem_1.PayShopBigItem;
+            return e.SetOnClickRechargeCallback(e => {
+                var r = new LogReportDefine_1.OnClickRechargeItemLogEvent;
+                r.i_id = e.PayItemId, r.i_shop_id = 100, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)
+            }), e
         }, this.GetProxyData = e => this.PayShopGoodsList[e], this.USe = e => {}, this.l3i = () => {
             var e;
             this.r3i ? this.RefreshLoopScroll(this.CurrentSelectTabId) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(138)).FunctionMap.set(1, () => {
@@ -33,9 +38,9 @@ class PayShopRechargeView extends DiscountShopView_1.DiscountShopView {
     }
     RefreshLoopScroll(e) {
         var r = ModelManager_1.ModelManager.PayItemModel.GetDataList().sort((e, r) => e.ItemCount - r.ItemCount),
-            t = new Array;
-        for (const o of r) o.GetIfCanShow() && t.push(o);
-        this.PayShopGoodsList = t, this.G3a(t), this.LoopScrollView.ReloadProxyData(this.GetProxyData, this.PayShopGoodsList.length, !1), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!0)
+            o = new Array;
+        for (const t of r) t.GetIfCanShow() && o.push(t);
+        this.PayShopGoodsList = o, this.G3a(o), this.LoopScrollView.ReloadProxyData(this.GetProxyData, this.PayShopGoodsList.length, !1), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!0)
     }
     G3a(e) {
         return !PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedConfirmSdkProductInfo() || 0 < e.length || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(213)).FunctionMap.set(1, () => {
@@ -49,7 +54,9 @@ class PayShopRechargeView extends DiscountShopView_1.DiscountShopView {
         this.r3i = await ControllerHolder_1.ControllerHolder.PayItemController.SendPayItemInfoRequestAsync(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce() && await Promise.all([ControllerHolder_1.ControllerHolder.PayItemController.QueryPayItemInfoAsync()]), this.l3i()
     }
     OnBeforeShow() {
-        this.GetItem(4).SetUIActive(!1), this.TabGroup.SetActive(!1)
+        this.GetItem(4).SetUIActive(!1), this.TabGroup.SetActive(!1);
+        var e = new LogReportDefine_1.OnClickPayShopTabLogEvent;
+        e.i_shop_id = this.CurrentShopId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
     }
     AfterShowUiTabViewFromToggle() {
         PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.ShowPlayStationStoreIcon(0)

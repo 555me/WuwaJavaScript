@@ -177,7 +177,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
     }
     OnStart() {
         var t;
-        return (void 0 !== this.Entity.GetComponent(165) || void 0 !== this.Entity.GetComponent(232)) && (this.OverrideStaticMeshFromSceneInteraction(), this.PhysicsMode = 0, (t = this.GetPrimitiveComponent()).SetCollisionEnabled(3), t = t?.BodyInstance) && (t.bLockXRotation = !1, t.bLockYRotation = !1, t.bLockZRotation = !1, t.LinearDamping = 1, t.AngularDamping = 1.5), this.gJl(), this.Vr(), !0
+        return (void 0 !== this.Entity.GetComponent(167) || void 0 !== this.Entity.GetComponent(234)) && (this.OverrideStaticMeshFromSceneInteraction(), this.PhysicsMode = 0, (t = this.GetPrimitiveComponent()).SetCollisionEnabled(3), t = t?.BodyInstance) && (t.bLockXRotation = !1, t.bLockYRotation = !1, t.bLockZRotation = !1, t.LinearDamping = 1, t.AngularDamping = 1.5), this.gJl(), this.Vr(), !0
     }
     gJl() {
         var t = this.CreatureDataInternal.GetPbDataId();
@@ -267,8 +267,10 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
             var s = SceneInteractionManager_1.SceneInteractionManager.Get().GetReceivingDecalsActors(this.u9e);
             if (s)
                 for (let t = 0, e = s.Num(); t < e; t++) s.Get(t).GetComponentByClass(UE.PrimitiveComponent.StaticClass())?.SetReceivesDecals(!0);
-            this.rmn ? this.gmn() : this.lua(), this.fmn(), this.RefreshShowActor(), this.kMl();
-            e = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(214)?.CurrentTimeScale ?? 1);
+            this.rmn ? this.gmn() : this.lua(), this.fmn(), TimerSystem_1.TimerSystem.Delay(() => {
+                this.RefreshShowActor()
+            }, 250), this.kMl();
+            e = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(216)?.CurrentTimeScale ?? 1);
             this.UpdateAkFinalTimeScale(e, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().EnableInteractionLevel(this.u9e), this.cca || (this.ToggleSceneInteractionVisible(!1, () => {
                 this.b4a()
             }, "SetupSceneInteractionWhenLoadCompleted, IsShowInternal is " + this.cca), this.cca = !0)
@@ -433,7 +435,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         }
     }
     OnChangeTimeDilation(t) {
-        var t = t * (this.Entity.GetComponent(131)?.CurrentTimeScale ?? 1),
+        var t = t * (this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1),
             e = (this.ActorInternal.CustomTimeDilation = t, this.GetInteractionMainActor());
         e?.IsValid() && e.SetTimeDilation(t)
     }
@@ -474,5 +476,5 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         return this.CachedDesiredActorLocation.FromUeVector(e), this.IsChangingLocation = !0, t = t.SetActorTransformExceptSkeletalMesh(e, i, s, void 0, !0, !0), this.IsChangingLocation = !1, this.CheckIsForbidSettingLocAndRot(!0, !0), this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(n + ".SetActorLocationAndRotationExceptMesh", 1), this.ResetTransformCachedTime(), t
     }
 };
-SceneItemActorComponent.Zsh = void 0, SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(212)], SceneItemActorComponent), exports.SceneItemActorComponent = SceneItemActorComponent;
+SceneItemActorComponent.Zsh = void 0, SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(214)], SceneItemActorComponent), exports.SceneItemActorComponent = SceneItemActorComponent;
 //# sourceMappingURL=SceneItemActorComponent.js.map

@@ -7,29 +7,29 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     UiViewBase_1 = require("../../Base/UiViewBase");
 class CsViewProxy extends UiViewBase_1.UiViewBase {
-    Lbm() {
+    Nbm() {
         this.CsUiLife.OnCreateAsyncPromise || (this.CsUiLife.OnCreateAsyncPromise = new CustomPromise_1.CustomPromise)
     }
     async OnCreateAsync() {
-        this.Lbm(), await this.CsUiLife.OnCreateAsyncPromise.Promise, this.CsUiLife.OnCreateAsyncPromise = void 0
+        this.Nbm(), await this.CsUiLife.OnCreateAsyncPromise.Promise, this.CsUiLife.OnCreateAsyncPromise = void 0
     }
-    Pbm() {
+    Vbm() {
         this.CsUiLife.OnBeforeStartAsyncPromise || (this.CsUiLife.OnBeforeStartAsyncPromise = new CustomPromise_1.CustomPromise)
     }
     async OnBeforeStartAsync() {
-        this.Pbm(), await this.CsUiLife.OnBeforeStartAsyncPromise.Promise, this.CsUiLife.OnBeforeStartAsyncPromise = void 0
+        this.Vbm(), await this.CsUiLife.OnBeforeStartAsyncPromise.Promise, this.CsUiLife.OnBeforeStartAsyncPromise = void 0
     }
-    Abm() {
+    jbm() {
         this.CsUiLife.OnBeforeHideAsyncPromise || (this.CsUiLife.OnBeforeHideAsyncPromise = new CustomPromise_1.CustomPromise)
     }
     async OnBeforeHideAsync() {
-        this.Abm(), await this.CsUiLife.OnBeforeHideAsyncPromise.Promise, this.CsUiLife.OnBeforeHideAsyncPromise = void 0
+        this.jbm(), await this.CsUiLife.OnBeforeHideAsyncPromise.Promise, this.CsUiLife.OnBeforeHideAsyncPromise = void 0
     }
-    Dbm() {
+    Hbm() {
         this.CsUiLife.OnBeforeShowAsyncImplementImplementPromise || (this.CsUiLife.OnBeforeShowAsyncImplementImplementPromise = new CustomPromise_1.CustomPromise)
     }
     async OnBeforeShowAsyncImplementImplement() {
-        this.Dbm(), await this.CsUiLife.OnBeforeShowAsyncImplementImplementPromise.Promise, this.CsUiLife.OnBeforeShowAsyncImplementImplementPromise = void 0
+        this.Hbm(), await this.CsUiLife.OnBeforeShowAsyncImplementImplementPromise.Promise, this.CsUiLife.OnBeforeShowAsyncImplementImplementPromise = void 0
     }
     async OnCreateAsyncImplement() {
         return await this.OnCreateAsync(), !0
@@ -42,7 +42,7 @@ class CsViewProxy extends UiViewBase_1.UiViewBase {
         return Promise.resolve()
     }
     async OnHideAsyncImplementImplement() {
-        return Promise.resolve()
+        return await this.ReleaseScene(), Promise.resolve()
     }
     OnStartImplementImplement() {}
     OnStartImplement() {

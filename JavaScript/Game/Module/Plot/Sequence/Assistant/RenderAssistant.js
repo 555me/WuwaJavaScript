@@ -45,8 +45,9 @@ class RenderAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         if (SequenceDefine_1.SequenceRenderSettings.GetTexureStreamingEnable(GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY) ?? 2)) {
             var a = this.Model.SequenceData;
             for (let e = 0; e < a.剧情资源.Num(); e++) {
-                var i = a.剧情资源.Get(e);
-                UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(i, !0) || (t = !1)
+                var i = a.剧情资源.Get(e),
+                    r = a.CollectExtraTexture;
+                UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(i, !0, r) || (t = !1)
             }
             this.Model.SequenceData.NeedSwitchMainCharacter && this.Model.MainSeqCharacterMesh && (UE.KuroMeshTextureFunctionLibrary.IsSkeletalMeshComponentStreamingComplete(this.Model.MainSeqCharacterMesh) || (t = !1)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "检查手动流送", ["是否流送完成", t])
         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "当前画质等级不开启纹理流送");
@@ -56,8 +57,9 @@ class RenderAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         if (SequenceDefine_1.SequenceRenderSettings.GetTexureStreamingEnable(GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY) ?? 2)) {
             var t = this.Model.SequenceData;
             for (let e = 0; e < t.剧情资源.Num(); e++) {
-                var a = t.剧情资源.Get(e);
-                UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(a, !1)
+                var a = t.剧情资源.Get(e),
+                    i = t.CollectExtraTexture;
+                UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(a, !1, i)
             }
             this.Model.SequenceData.NeedSwitchMainCharacter && this.Model.MainSeqCharacterMesh && UE.KuroMeshTextureFunctionLibrary.HandleSkeletalMeshComponentStreaming(this.Model.MainSeqCharacterMesh, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "关闭手动流送")
         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "当前画质等级不开启纹理流送")

@@ -11,7 +11,7 @@ const UE = require("ue"),
     NpcIconDefine_1 = require("./NpcIconDefine");
 class NpcIconConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.pGi = new Map, this.ult = void 0, this.vGi = void 0, this.MGi = "", this.EGi = 0, this.SGi = 0, this.yGi = 0, this.IGi = 0, this.TGi = 0, this.LGi = 0, this.qJ1 = 0
+        super(...arguments), this.pGi = new Map, this.ult = void 0, this.vGi = void 0, this.MGi = "", this.EGi = 0, this.SGi = 0, this.yGi = 0, this.IGi = 0, this.TGi = 0, this.LGi = 0, this.qJ1 = 0, this.kOg = 0, this.qOg = 0
     }
     get NpcIconHeadInfoLimitMinDistanceSquared() {
         return this.yGi
@@ -49,6 +49,14 @@ class NpcIconConfig extends ConfigBase_1.ConfigBase {
     }
     GetPlayerInfoIconLocationOffsetZ() {
         return this.qJ1 || (this.qJ1 = CommonParamById_1.configCommonParamById.GetIntConfig("OnlinePlayerNameZOffset")), this.qJ1
+    }
+    GetPlayerInfoNameLimitDistance() {
+        var e;
+        return this.kOg || (e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("OnlineTeammateDistanceThreshold"), this.kOg = 100 * e[0], this.qOg = 100 * e[1]), this.kOg
+    }
+    GetPlayerInfoIconLimitDistance() {
+        var e;
+        return this.qOg || (e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("OnlineTeammateDistanceThreshold"), this.kOg = 100 * e[0], this.qOg = 100 * e[1]), this.qOg
     }
     OnClear() {
         return this.pGi.clear(), this.MGi = void 0, this.EGi = void 0, this.SGi = void 0, this.IGi = void 0, this.LGi = void 0, this.ult = void 0, !(this.vGi = void 0)

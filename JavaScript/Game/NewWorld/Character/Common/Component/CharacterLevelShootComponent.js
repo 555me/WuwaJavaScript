@@ -30,7 +30,7 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
         super(...arguments), this.Hte = void 0, this.Lie = void 0, this.h9r = 5e3, this.dce = !1, this.l9r = void 0, this._9r = void 0, this.u9r = void 0, this.c9r = void 0, this.m9r = void 0, this.cz = void 0, this.d9r = void 0, this.C9r = void 0, this.g9r = void 0, this.f9r = (t, e) => {}
     }
     OnInitData() {
-        return this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(215), this._9r = new Array, this.u9r = Vector_1.Vector.Create(), this.c9r = Vector_1.Vector.Create(), this.m9r = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.g9r = Vector_1.Vector.Create(), this.d9r = new Map, !0
+        return this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(217), this._9r = new Array, this.u9r = Vector_1.Vector.Create(), this.c9r = Vector_1.Vector.Create(), this.m9r = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.g9r = Vector_1.Vector.Create(), this.d9r = new Map, !0
     }
     OnActivate() {
         this.p9r(), this.C9r = this.Lie.ListenForTagAddOrRemove(-1167409290, this.f9r)
@@ -81,7 +81,7 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
                     i = !0;
                     break
                 }
-                var a = n.Entity.GetComponent(171);
+                var a = n.Entity.GetComponent(173);
                 if (!a) {
                     i = !0;
                     break
@@ -121,5 +121,5 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
         this._9r.length = 0, this.d9r.clear()
     }
 };
-CharacterLevelShootComponent.I9r = Vector_1.Vector.ForwardVectorProxy, CharacterLevelShootComponent.Mz = new Array, CharacterLevelShootComponent.y9r = new Array, CharacterLevelShootComponent = CharacterLevelShootComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(66)], CharacterLevelShootComponent), exports.CharacterLevelShootComponent = CharacterLevelShootComponent;
+CharacterLevelShootComponent.I9r = Vector_1.Vector.ForwardVectorProxy, CharacterLevelShootComponent.Mz = new Array, CharacterLevelShootComponent.y9r = new Array, CharacterLevelShootComponent = CharacterLevelShootComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(68)], CharacterLevelShootComponent), exports.CharacterLevelShootComponent = CharacterLevelShootComponent;
 //# sourceMappingURL=CharacterLevelShootComponent.js.map

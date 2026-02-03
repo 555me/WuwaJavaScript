@@ -26,7 +26,7 @@ class LevelConditionCheckEntityGravityDirection extends LevelGeneralBase_1.Level
         return Vector_1.Vector.Create(0, 0, 0)
     }
     $j_(e) {
-        var t, i = e.Entity.GetComponent(187);
+        var t, i = e.Entity.GetComponent(189);
         return i ? i.GravityDirect : (i = e.Entity.GetComponent(1)) ? (t = Vector_1.Vector.Create(0, 0, 0), i.ActorQuatProxy.RotateVector(LevelConditionCheckEntityGravityDirection.Wj_, t), t) : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", ["entityHandle", e]))
     }
     Qj_(e, t, i) {

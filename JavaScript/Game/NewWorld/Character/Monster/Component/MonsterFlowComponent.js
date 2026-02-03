@@ -17,7 +17,7 @@ let MonsterFlowComponent = class MonsterFlowComponent extends CharacterFlowCompo
         super(...arguments), this.Stn = void 0, this.I5r = void 0
     }
     OnStart() {
-        return this.I5r = this.Entity.GetComponent(184), this.Stn = this.Entity.GetComponent(130), super.OnStart(), !0
+        return this.I5r = this.Entity.GetComponent(186), this.Stn = this.Entity.GetComponent(132), super.OnStart(), !0
     }
     InitFlowLogicRange(e, t) {
         return !!super.InitFlowLogicRange(e, t) && (this.Stn?.SetLogicRange(t ?? CharacterFlowComponent_1.DEFAULT_BUBBLE_LEAVE_RANGE), !0)
@@ -26,5 +26,5 @@ let MonsterFlowComponent = class MonsterFlowComponent extends CharacterFlowCompo
         return !!super.CheckCondition() && !!this.Stn && (this.Stn.IsInLogicRange && !this.I5r.IsInFightState() || (this.ForceStopFlow(), !1))
     }
 };
-MonsterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(191)], MonsterFlowComponent), exports.MonsterFlowComponent = MonsterFlowComponent;
+MonsterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(193)], MonsterFlowComponent), exports.MonsterFlowComponent = MonsterFlowComponent;
 //# sourceMappingURL=MonsterFlowComponent.js.map

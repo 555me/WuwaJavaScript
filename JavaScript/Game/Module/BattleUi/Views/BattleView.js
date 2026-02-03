@@ -95,10 +95,10 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
                     n = (n || Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "战斗界面挂接组件(GuideHookRegistry)不存在该挂接点名称，请检查聚焦引导配置或挂接组件"), n.GetUIItem());
                 let t = e[1];
                 StringUtils_1.StringUtils.IsEmpty(t) && (t = s);
-                e = i.GuideHookComponents.Get(t), s = (e || Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "战斗界面挂接组件(GuideHookRegistry)不存在该挂接点（展示用）名称，请检查聚焦引导配置或挂接组件"), e.GetUIItem());
-                return [n, s]
+                s = i.GuideHookComponents.Get(t), i = (s || Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "战斗界面挂接组件(GuideHookRegistry)不存在该挂接点（展示用）名称，请检查聚焦引导配置或挂接组件"), s.GetUIItem());
+                return [n, i]
             }
-            Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "战斗界面挂接组件(GuideHookRegistry)缺失")
+            Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "战斗界面挂接组件(GuideHookRegistry)缺失", ["步骤参数", e])
         }, this.Ala = () => {
             var t, e = this.ort(2);
             if (e)
@@ -126,7 +126,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
             return this.ort(5)?.GetGuideUiItemAndUiItemForShowEx(t)
         }, this.V0m = t => {
             return this.ort(5)?.GetGuideUiItemAndUiItemForShowEx(t)
-        }, this.qtg = t => {
+        }, this.BDg = t => {
             return this.ort(6)?.GetGuideUiItemAndUiItemForShowEx(t)
         }, this.Ula = new Map([
             ["Execution", this.Tla],
@@ -145,7 +145,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
             ["HonamiStoryPlayerLevel", this.F0m],
             ["HonamiStoryMapLevel", this.N0m],
             ["HonamiStoryLeaveBtn", this.V0m],
-            ["MotorMobile", this.qtg]
+            ["MotorMobile", this.BDg]
         ]), this.cah = (t, e, i, s) => {
             this.Hot?.RefreshFormationCooldownExternal(t, e, i, s), this.sza?.RefreshFormationCooldownExternal(t, e, i, s)
         }
@@ -172,7 +172,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.OpenParam = this.Proxy, this.Proxy.RegisterBattleView(this), await Promise.all([this.uza(), this.art(), this.hrt(0, BossStatePanel_1.BossStatePanel, !0, 13), this.hrt(5, TopPanel_1.TopPanel, !0, 41), this.hrt(4, BottomPanel_1.BottomPanel, !0, 11), this.hrt(1, MissionPanel_1.MissionPanel, !0, 5), this.hrt(6, CenterPanel_1.CenterPanel, !0, 41), this.hrt(7, ChatPanel_1.ChatPanel, !1, 6), this.hrt(8, FullScreenPanel_1.FullScreenPanel, !0, 23), this.hrt(9, PositionPanel_1.PositionPanel, !0, 41), this.hrt(11, ScorePanel_1.ScorePanel, !0, 24), this.xFc(), this.rNu(), this.qId()]), this.lrt(), this._rt(), this.iNu.Init(this.sza, this.Hot), this.Ore(), this.UiViewSequence.AddSequenceStartEvent("ShowView", this.irt), ModelManager_1.ModelManager.BattleUiModel.UpdateViewPortSize(), this.LEl()
+        this.OpenParam = this.Proxy, this.Proxy.RegisterBattleView(this), await Promise.all([this.uza(), this.art(), this.hrt(0, BossStatePanel_1.BossStatePanel, !0, 13), this.hrt(5, TopPanel_1.TopPanel, !0, 43), this.hrt(4, BottomPanel_1.BottomPanel, !0, 11), this.hrt(1, MissionPanel_1.MissionPanel, !0, 5), this.hrt(6, CenterPanel_1.CenterPanel, !0, 43), this.hrt(7, ChatPanel_1.ChatPanel, !1, 6), this.hrt(8, FullScreenPanel_1.FullScreenPanel, !0, 23), this.hrt(9, PositionPanel_1.PositionPanel, !0, 43), this.hrt(11, ScorePanel_1.ScorePanel, !0, 24), this.xFc(), this.rNu(), this.qId()]), this.lrt(), this._rt(), this.iNu.Init(this.sza, this.Hot), this.Ore(), this.UiViewSequence.AddSequenceStartEvent("ShowView", this.irt), ModelManager_1.ModelManager.BattleUiModel.UpdateViewPortSize(), this.LEl()
     }
     async xFc() {
         var t, e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();

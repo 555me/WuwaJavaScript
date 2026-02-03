@@ -21,7 +21,7 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
             var e = this.Pe?.ItemGroup[0].ItemId ?? 0,
                 t = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(e),
                 i = t?.SpecialJumpGroup ?? 0;
-            0 < i && ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByPreOpenId(i) ? this.oql(i) : (i = this.Pe?.ButtonType ?? -1, ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.Pe?.RoleId ?? 0, this.Pe?.MainPage ?? 0, i), 22 === i && this.oDf(e) || (i = t?.JumpGroup ?? [], e = RoleDevUtils_1.RoleDevUtils.GetFirstUnlockedTeleportId(i), this._xd(e)))
+            0 < i && ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByPreOpenId(i) ? this.oql(i) : (i = this.Pe?.ButtonType ?? -1, ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.Pe?.RoleId ?? 0, this.Pe?.MainPage ?? 0, i), 22 === i && this.Bqf(e) || (i = t?.JumpGroup ?? [], e = RoleDevUtils_1.RoleDevUtils.GetFirstUnlockedTeleportId(i), this._xd(e)))
         }
     }
     OnRegisterComponent() {
@@ -66,7 +66,7 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
         return !0
     }
-    oDf(e) {
+    Bqf(e) {
         var t = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(e);
         if (t) {
             e = this.Pe?.RoleId, e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProjectConfig(e);

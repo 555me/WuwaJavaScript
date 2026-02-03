@@ -14,7 +14,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, i, r) {
         super(), this.i6c = r, this.LoopScrollView = void 0, this.ZHe = void 0, this.HOi = void 0, this.r6c = 0, this.t3i = (e, t, i) => {
-            t = this.sdf(t);
+            t = this.nff(t);
             this.LoopScrollView.RefreshByDataAsync(t, !1, !0)
         }, this.Z1l = () => {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131);
@@ -34,7 +34,7 @@ class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.ZHe, this.HOi.GetOwner(), this.sGe), this.AddEventListener()
     }
-    sdf(e) {
+    nff(e) {
         var t = [];
         for (const r of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(e)) {
             var i = r;
@@ -43,7 +43,7 @@ class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase {
         return t
     }
     async Refresh(e) {
-        e = this.sdf(e);
+        e = this.nff(e);
         await this.LoopScrollView.RefreshByDataAsync(e, !1, !0)
     }
     OnBeforeDestroy() {

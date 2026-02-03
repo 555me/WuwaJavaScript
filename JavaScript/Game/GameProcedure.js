@@ -9,6 +9,7 @@ const puerts_1 = require("puerts"),
     Log_1 = require("../Core/Common/Log"),
     LogAnalyzer_1 = require("../Core/Common/LogAnalyzer"),
     Stats_1 = require("../Core/Common/Stats"),
+    LoadModeManager_1 = require("../Core/Performance/LoadMode/LoadModeManager"),
     ResourceSystem_1 = require("../Core/Resource/ResourceSystem"),
     TickProcessSystem_1 = require("../Core/Tick/TickProcessSystem"),
     BaseConfigController_1 = require("../Launcher/BaseConfig/BaseConfigController"),
@@ -16,10 +17,9 @@ const puerts_1 = require("puerts"),
     GlobalData_1 = require("./GlobalData");
 class GameProcedure {
     static Start(e) {
-        this.USr = e, Info_1.Info.Initialize(e);
-        var r = UE.KuroLauncherLibrary.GetAppParallel(),
-            a = UE.CSharpBlueprintFunctionLibrary.HasSharpherealModuleStartup();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "GameProcedure—>Start", ["c#环境开关是否开启", a], ["平台", Info_1.Info.PlatformType], ["平行", r]), Info_1.Info.IsIosPlatform() && "p0" === r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "Ios平台p0平行环境下,跳过cs灰度测试"), this.ZSm(e)) : a ? this.YSm() : (this.zSm = new UE.KuroTickManager(e, "GameProcedure"), this.zSm.AddTick(0, (0, puerts_1.toManualReleaseDelegate)(this.JSm)))
+        this.USr = e;
+        var r = UE.CSharpBlueprintFunctionLibrary.HasSharpherealModuleStartup();
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "c#环境启动:", ["csEnvStartup", r]), r ? this.YSm() : (this.zSm = new UE.KuroTickManager(e, "GameProcedure"), this.zSm.AddTick(0, (0, puerts_1.toManualReleaseDelegate)(this.JSm)))
     }
     static YSm() {
         var a = UE.CSharpBlueprintFunctionLibrary.HasSharpherealModuleGreyBoxHit();
@@ -32,11 +32,12 @@ class GameProcedure {
         } else this.ZSm(this.USr)
     }
     static ZSm(e) {
+        Info_1.Info.Initialize(e);
         var r = BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("JSDebugId");
         Log_1.Log.SetJsDebugId(r), LogAnalyzer_1.LogAnalyzer.Initialize(ThinkDataLaunchReporter_1.ENABLE_THINKING_ANALYTICS, BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("Stream")), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：启动游戏初始化"), GameProcedure.Mve(e)
     }
     static async Mve(e) {
-        Stats_1.Stat.CreateInstantStat("GameProcedure_OnStart:Start"), ResourceSystem_1.ResourceSystem.SetLoadModeInLoading(GlobalData_1.GlobalData.World, "GameProcedure.OnStart"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "kuro.MaxTimeForFinishDestroy 7257600"), Info_1.Info.IsPlayInEditor && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.KuroSkipMissingPackageEnabled 0");
+        Stats_1.Stat.CreateInstantStat("GameProcedure_OnStart:Start"), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "GameProcedureOnStart"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "kuro.MaxTimeForFinishDestroy 7257600"), Info_1.Info.IsPlayInEditor && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.KuroSkipMissingPackageEnabled 0");
         var r = (await this.m2a(Promise.resolve().then(() => require("../Core/Tick/TickSystem")), "TickSystem")).TickSystem,
             a = (r.Initialize(e), TickProcessSystem_1.TickProcessSystem.Initialize(), r.Add(this.r6.bind(this), "GameProcedure", 0).Id);
         if (!Info_1.Info.IsPlayInEditor) {
@@ -58,7 +59,7 @@ class GameProcedure {
         await this.d2a("Game.Start", !0, t.Start.bind(t), e), await this.d2a("Game.ModuleStart", !0, t.ModuleStart.bind(t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化 UI");
         await (await Promise.resolve().then(() => require("./Ui/UiManager"))).UiManager.Initialize(), this.Inited = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化完成"), t.TickerStart(), UE.PuertsBlueprintLibrary.ClearJSCache();
         e = (await Promise.resolve().then(() => require("./Module/Login/LoginController"))).LoginController;
-        Stats_1.Stat.CreateInstantStat("GameProcedure_Login:Start"), e.DoPreLogin(), GlobalData_1.GlobalData.IsRunWithEditorStartConfig() ? e.DevLoginWithEditorConfig() : (await Promise.resolve().then(() => require("./Common/PublicUtil"))).PublicUtil.GetIsSilentLogin() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：开始登录"), e.OpenLoginView()), ResourceSystem_1.ResourceSystem.SetLoadModeInGame(GlobalData_1.GlobalData.World, "GameProcedure.OnStart"), r.Remove(a), Stats_1.Stat.CreateInstantStat("GameProcedure_OnStart:End")
+        Stats_1.Stat.CreateInstantStat("GameProcedure_Login:Start"), e.DoPreLogin(), GlobalData_1.GlobalData.IsRunWithEditorStartConfig() ? e.DevLoginWithEditorConfig() : (await Promise.resolve().then(() => require("./Common/PublicUtil"))).PublicUtil.GetIsSilentLogin() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：开始登录"), e.OpenLoginView()), LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("GameProcedureOnStart"), r.Remove(a), Stats_1.Stat.CreateInstantStat("GameProcedure_OnStart:End")
     }
     static async C2a() {
         await this.c2a(), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadConfigStatementPart1")), "PreloadConfigStatementPart1"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadConfigStatementPart2")), "PreloadConfigStatementPart2"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadConfigStatementPart3")), "PreloadConfigStatementPart3"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadConfigStatementPart4")), "PreloadConfigStatementPart4"), await this.b8a(Promise.resolve().then(() => require("../Core/Define/ConfigQuery/ConfigStatement")), "ConfigStatement"), await this.b8a(Promise.resolve().then(() => require("./Module/UiComponent/UiSceneManager")), "UiSceneManager"), await this.b8a(Promise.resolve().then(() => require("./Ui/UiManager")), "UiManager"), await this.b8a(Promise.resolve().then(() => require("./NewWorld/Bullet/BulletController")), "BulletController"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadControllerClassPart1")), "PreloadControllerClassPart1"), await this.b8a(Promise.resolve().then(() => require("./Module/Activity/ActivityController")), "ActivityController"), await this.b8a(Promise.resolve().then(() => require("./LevelGamePlay/LevelGeneralController")), "LevelGeneralController"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadControllerClassPart2")), "PreloadControllerClassPart2"), await this.b8a(Promise.resolve().then(() => require("./Manager/ControllerRegisterManager")), "ControllerRegisterManager"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadUiViewClassPart1")), "PreloadUiViewClassPart1"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadUiViewClassPart2")), "PreloadUiViewClassPart2"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadUiViewClassPart3")), "PreloadUiViewClassPart3"), await this.b8a(Promise.resolve().then(() => require("./Manager/UiViewManager")), "UiViewManager"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadEntityComponentClassPart1")), "PreloadEntityComponentClassPart1"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadModelClassPart1")), "PreloadModelClassPart1"), await this.b8a(Promise.resolve().then(() => require("./Preload/PreloadModelClassPart2")), "PreloadModelClassPart2"), await this.b8a(Promise.resolve().then(() => require("./Manager/ModelManagerCreator")), "ModelManagerCreator"), await this.b8a(Promise.resolve().then(() => require("./Manager/ConfigManagerCreator")), "ConfigManagerCreator")

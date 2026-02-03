@@ -30,6 +30,8 @@ const Info_1 = require("../../../../Core/Common/Info"),
     PhantomSkillByPhantomSkillId_1 = require("../../../../Core/Define/ConfigQuery/PhantomSkillByPhantomSkillId"),
     PhantomSubPropertyById_1 = require("../../../../Core/Define/ConfigQuery/PhantomSubPropertyById"),
     PhantomSubPropertyByPropId_1 = require("../../../../Core/Define/ConfigQuery/PhantomSubPropertyByPropId"),
+    PhantomVicePolishConfigAll_1 = require("../../../../Core/Define/ConfigQuery/PhantomVicePolishConfigAll"),
+    PhantomVicePolishConfigByPropCount_1 = require("../../../../Core/Define/ConfigQuery/PhantomVicePolishConfigByPropCount"),
     PhantomWildItemAll_1 = require("../../../../Core/Define/ConfigQuery/PhantomWildItemAll"),
     TrailPhantomPropById_1 = require("../../../../Core/Define/ConfigQuery/TrailPhantomPropById"),
     TrialPhantomPropItemById_1 = require("../../../../Core/Define/ConfigQuery/TrialPhantomPropItemById"),
@@ -84,6 +86,10 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     GetPhantomRareConfigAll() {
         var e = PhantomRarityAll_1.configPhantomRarityAll.GetConfigList();
         return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象洗炼材料配置失败, 请检查配置表"), e
+    }
+    GetPhantomVicePolishConfigAll() {
+        var e = PhantomVicePolishConfigAll_1.configPhantomVicePolishConfigAll.GetConfigList();
+        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象辅音洗炼材料配置失败, 请检查配置表"), e
     }
     GetPhantomQualityByItemQuality(e) {
         var t = PhantomQualityByQuality_1.configPhantomQualityByQuality.GetConfig(e);
@@ -352,6 +358,9 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetVisionAttrSortArray() {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionMainViewExtraAttributeForPreset")
+    }
+    GetPhantomVicePolishCostByLockCount(e) {
+        return PhantomVicePolishConfigByPropCount_1.configPhantomVicePolishConfigByPropCount.GetConfig(e)
     }
     OnClear() {
         return this.jVi.clear(), !0

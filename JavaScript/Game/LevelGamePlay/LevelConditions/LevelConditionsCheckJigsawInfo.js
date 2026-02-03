@@ -21,13 +21,13 @@ class LevelConditionCheckJigsawInfo extends LevelGeneralBase_1.LevelConditionBas
     }
     _ra(e) {
         var r, a = e.FoundationEntityId,
-            a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a)?.Entity?.GetComponent(146);
-        return !!a && (r = e.ItemEntityId, !!(r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r)?.Entity?.GetComponent(147))) && !!a.GetAllItemOnBase().includes(r) && (a = a.GetPutItemIndex(r), r = e.PlaceIndex, a.Col === r.ColumnIndex) && a.Row === r.RowIndex
+            a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a)?.Entity?.GetComponent(148);
+        return !!a && (r = e.ItemEntityId, !!(r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r)?.Entity?.GetComponent(149))) && !!a.GetAllItemOnBase().includes(r) && (a = a.GetPutItemIndex(r), r = e.PlaceIndex, a.Col === r.ColumnIndex) && a.Row === r.RowIndex
     }
     ura(e) {
         var e = e.ItemEntityId,
             e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        return !!e?.Entity?.GetComponent(164) && !!(e = e?.Entity?.GetComponent(137)) && e.IsMoving
+        return !!e?.Entity?.GetComponent(166) && !!(e = e?.Entity?.GetComponent(139)) && e.IsMoving
     }
 }
 exports.LevelConditionCheckJigsawInfo = LevelConditionCheckJigsawInfo;

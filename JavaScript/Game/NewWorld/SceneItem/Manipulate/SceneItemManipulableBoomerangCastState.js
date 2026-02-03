@@ -9,8 +9,8 @@ const UE = require("ue"),
     IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent"),
     SceneItemManipulableCastState_1 = require("./SceneItemManipulableCastState");
 class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastState_1.SceneItemManipulableCastState {
-    constructor(t, i) {
-        super(t, i), this.Anr = -0, this.XWe = void 0, this.Pnr = 180, this.xnr = Vector_1.Vector.Create(), this.wnr = void 0, this.sKo = void 0, this.$We = void 0, this.Bnr = 0, this.bnr = 0, this.qnr = .033, this.Gnr = Vector_1.Vector.Create(), this.Nnr = Vector_1.Vector.Create(), this.Onr = 0, this.wnr = this.SceneItem.Config.ThrowCfg.MotionConfig, this.Anr = this.wnr.Velocity, this.Pnr = this.wnr.AngularVelocity, StringUtils_1.StringUtils.IsEmpty(this.wnr.AngularVelocityCurve) || ResourceSystem_1.ResourceSystem.LoadAsync(this.wnr.AngularVelocityCurve, UE.CurveFloat, t => {
+    constructor(t, i, s) {
+        super(t, i, s), this.Anr = -0, this.XWe = void 0, this.Pnr = 180, this.xnr = Vector_1.Vector.Create(), this.wnr = void 0, this.sKo = void 0, this.$We = void 0, this.Bnr = 0, this.bnr = 0, this.qnr = .033, this.Gnr = Vector_1.Vector.Create(), this.Nnr = Vector_1.Vector.Create(), this.Onr = 0, this.wnr = this.SceneItem.Config.ThrowCfg.MotionConfig, this.Anr = this.wnr.Velocity, this.Pnr = this.wnr.AngularVelocity, StringUtils_1.StringUtils.IsEmpty(this.wnr.AngularVelocityCurve) || ResourceSystem_1.ResourceSystem.LoadAsync(this.wnr.AngularVelocityCurve, UE.CurveFloat, t => {
             this.sKo = t
         }), StringUtils_1.StringUtils.IsEmpty(this.wnr.VelocityCurve) || ResourceSystem_1.ResourceSystem.LoadAsync(this.wnr.VelocityCurve, UE.CurveFloat, t => {
             this.$We = t

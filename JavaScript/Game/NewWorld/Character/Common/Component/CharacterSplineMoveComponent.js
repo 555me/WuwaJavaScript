@@ -35,7 +35,7 @@ const UE = require("ue"),
 let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class CharacterSplineMoveComponent extends BaseSplineMoveComponent_1.BaseSplineMoveComponent {
     constructor() {
         super(...arguments), this.isn = void 0, this.rJo = void 0, this.Gce = void 0, this.oRe = void 0, this.osn = void 0, this.LastRightSpeed = 0, this.LastForward = !0, this.MinTurnAngle = 0, this.MaxTurnAngle = 0, this.CurMaxWidth = 0, this.CurMaxHeight = 0, this.CurLongLen = 0, this.CurShortLen = 0, this.LocalOffset = Vector_1.Vector.Create(), this.LocalQuat = Quat_1.Quat.Create(), this.DebugMode = !1, this.I3r = (t, i) => {
-            var s = t.GetComponent(116);
+            var s = t.GetComponent(118);
             if (s?.Active) {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 50, "[CharacterSplineMoveComp] 轨道模式继承", ["LastEntity", t.Id], ["CurEntity", this.Entity.Id]), this.InheritThisFrame = !0;
                 for (const e of s.SplineStack) {
@@ -52,7 +52,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         return this.msn || (this.msn = ResourceSystem_1.ResourceSystem.GetLoadedAsset(this.DaPath, UE.Object)), this.msn
     }
     OnStart() {
-        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 3) && (this.isn = this.ActorComp), this.Gce = this.Entity.GetComponent(187), this.oRe = this.Entity.GetComponent(186), this.rJo = this.Entity.GetComponent(184), this.osn = this.Entity.GetComponent(182), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), !0
+        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 3) && (this.isn = this.ActorComp), this.Gce = this.Entity.GetComponent(189), this.oRe = this.Entity.GetComponent(188), this.rJo = this.Entity.GetComponent(186), this.osn = this.Entity.GetComponent(184), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), super.OnEnd()
@@ -215,13 +215,13 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         return "AirPassage" !== this.CurrentSplineMoveType
     }
     ApplySplineMoveDaConfig(t) {
-        "SlideTrack" !== t.Type && "AirPassage" !== t.Type && this.FEm(!0)
+        "SlideTrack" !== t.Type && "AirPassage" !== t.Type && this.nIm(!0)
     }
     ResetSplineMoveDaConfig() {
-        this.FEm(!1)
+        this.nIm(!1)
     }
-    FEm(t) {
-        t ? (this.Gce?.SetTurnRate(CharacterSplineMoveComponent_1.SplineMoveConfig.TurnRate), this.Gce?.SetAirControl(CharacterSplineMoveComponent_1.SplineMoveConfig.AirControl), this.Gce?.SetOverrideMaxFallingSpeed(CharacterSplineMoveComponent_1.SplineMoveConfig.MaxFlySpeed), this.TagComp?.AddTag(-451106150), this.osn?.SetBaseValue(Protocol_1.Aki.Protocol.Vks.RIm, CharacterAttributeTypes_1.PER_TEN_THOUSAND * CharacterSplineMoveComponent_1.SplineMoveConfig.JumpHeightRate), t = this.oRe?.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && t.设置跳跃速率(CharacterSplineMoveComponent_1.SplineMoveConfig.JumpTimeScale)) : (this.Gce?.ResetTurnRate(), this.Gce?.ResetAirControl(), this.Gce?.ResetOverrideMaxFallingSpeed(), this.TagComp?.RemoveTag(-451106150), this.osn?.SetBaseValue(Protocol_1.Aki.Protocol.Vks.RIm, CharacterAttributeTypes_1.PER_TEN_THOUSAND), t = this.oRe?.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && t.设置跳跃速率(1))
+    nIm(t) {
+        t ? (this.Gce?.SetTurnRate(CharacterSplineMoveComponent_1.SplineMoveConfig.TurnRate), this.Gce?.SetAirControl(CharacterSplineMoveComponent_1.SplineMoveConfig.AirControl), this.Gce?.SetOverrideMaxFallingSpeed(CharacterSplineMoveComponent_1.SplineMoveConfig.MaxFlySpeed), this.TagComp?.AddTag(-451106150), this.osn?.SetBaseValue(Protocol_1.Aki.Protocol.Vks.jIm, CharacterAttributeTypes_1.PER_TEN_THOUSAND * CharacterSplineMoveComponent_1.SplineMoveConfig.JumpHeightRate), t = this.oRe?.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && t.设置跳跃速率(CharacterSplineMoveComponent_1.SplineMoveConfig.JumpTimeScale)) : (this.Gce?.ResetTurnRate(), this.Gce?.ResetAirControl(), this.Gce?.ResetOverrideMaxFallingSpeed(), this.TagComp?.RemoveTag(-451106150), this.osn?.SetBaseValue(Protocol_1.Aki.Protocol.Vks.jIm, CharacterAttributeTypes_1.PER_TEN_THOUSAND), t = this.oRe?.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && t.设置跳跃速率(1))
     }
     OnSplineMoveEnable(t, i) {
         super.OnSplineMoveEnable(t, i), this.ApplySplineMoveDaConfig(i)
@@ -236,5 +236,5 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         this.CurrentSplineMoveParamsInternal && (this.MinTurnAngle = -this.CurrentSplineMoveParamsInternal.InputLimitAngle, this.MaxTurnAngle = this.CurrentSplineMoveParamsInternal.InputLimitAngle)
     }
 };
-CharacterSplineMoveComponent.DaPath = "/Game/Aki/Data/Fight/DA_SplineMoveConfig.DA_SplineMoveConfig", CharacterSplineMoveComponent.msn = void 0, CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(116)], CharacterSplineMoveComponent), exports.CharacterSplineMoveComponent = CharacterSplineMoveComponent;
+CharacterSplineMoveComponent.DaPath = "/Game/Aki/Data/Fight/DA_SplineMoveConfig.DA_SplineMoveConfig", CharacterSplineMoveComponent.msn = void 0, CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(118)], CharacterSplineMoveComponent), exports.CharacterSplineMoveComponent = CharacterSplineMoveComponent;
 //# sourceMappingURL=CharacterSplineMoveComponent.js.map

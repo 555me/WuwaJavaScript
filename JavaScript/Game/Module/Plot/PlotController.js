@@ -75,9 +75,9 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
         e ? t?.EnableStreamingSource() : t?.DisableStreamingSource()
     }
     static TogglePlotIndependentStreaming(e, t = void 0) {
-        this.$qf?.IsValid() || (this.$qf = ModelManager_1.ModelManager.GameModeModel?.CreateShapedStreamingSource(360));
-        var o = this.$qf?.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass());
-        e && t ? (this.$qf?.D_K2_SetActorLocation(t.ToUeVector(!0), !1, void 0, !1), o?.EnableStreamingSource()) : o?.DisableStreamingSource()
+        this.ZVf?.IsValid() || (this.ZVf = ModelManager_1.ModelManager.GameModeModel?.CreateShapedStreamingSource(360));
+        var o = this.ZVf?.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass());
+        e && t ? (this.ZVf?.D_K2_SetActorLocation(t.ToUeVector(!0), !1, void 0, !1), o?.EnableStreamingSource()) : o?.DisableStreamingSource()
     }
     static ChangeFormation() {
         this.yYi.ChangeFormation()
@@ -94,7 +94,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
     static OnEndPlotNetwork() {
         PerfSightController_1.PerfSightController.IsEnable && (cpp_1.FKuroPerfSightHelper.EndExtTag("Plot"), cpp_1.FKuroPerfSightHelper.EndExtTag(this.qwa), this.qwa = ""), ModelManager_1.ModelManager.PlotModel.KeepBgAudio = !1, ModelManager_1.ModelManager.PlotModel.ResetAudioState(), ModelManager_1.ModelManager.PlotModel.IsInPlot = !1, ModelManager_1.ModelManager.PlotModel.FinishMontage(), SequenceController_1.SequenceController.ManualFinish(), ModelManager_1.ModelManager.PlotModel.SetRender(!1), ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!1), ModelManager_1.ModelManager.PlotModel.FinishTemplate(), ModelManager_1.ModelManager.PlotModel.PlotWeather.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotTimeOfDay.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotCleanRange.Close(), ModelManager_1.ModelManager.PlotModel.GrayOptionMap.clear(), ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1, ModelManager_1.ModelManager.PlotModel.IsTipsViewShowed = !1, ModelManager_1.ModelManager.PlotModel.CurTalkItem = void 0, ModelManager_1.ModelManager.PlotModel.CurShowTalk = void 0, ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !1, Global_1.Global.CharacterCameraManager.FadeAmount = 0, CameraController_1.CameraController.ExitDialogMode(), InputDistributeController_1.InputDistributeController.RefreshInputTag(), this.TogglePlotProtect(!1), this.EnableViewControl(!1);
         var e = ModelManager_1.ModelManager.PlotModel.PlotResult;
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotNetworkEnd, e), ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(e.FlowListName, e.FlowId, e.StateId), e.Reset(), ModelManager_1.ModelManager.PlotModel.ClearContext(), ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Clear(), 0 < ModelManager_1.ModelManager.PlotModel.PlotPendingList.length ? (ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow = !1, this.EndInteraction(!0)) : ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow && (ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow = !1, this.TriggerInteraction())
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotNetworkEnd, e), UiManager_1.UiManager.IsViewOpen("MusicSubtitleView") && UiManager_1.UiManager.CloseView("MusicSubtitleView"), ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(e.FlowListName, e.FlowId, e.StateId), e.Reset(), ModelManager_1.ModelManager.PlotModel.ClearContext(), ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Clear(), 0 < ModelManager_1.ModelManager.PlotModel.PlotPendingList.length ? (ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow = !1, this.EndInteraction(!0)) : ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow && (ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow = !1, this.TriggerInteraction())
     }
     static CloseAllUi() {
         this.PlotViewManager.ClosePlotView(), this.PlotViewManager.CloseTipsView()
@@ -119,7 +119,8 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
                 o = "PlotSubtitleView";
                 break;
             case "LevelC":
-                o = "PlotView";
+                var r = ModelManager_1.ModelManager.PlotModel.PlotConfig.ActivityGamePlayPlotConfig;
+                o = r ? "ActivityGamePlayPlotView" : "PlotView";
                 break;
             case "LevelD":
                 o = "PlotViewHUD"
@@ -170,7 +171,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
     }
     static ProtectCurrentRole() {
         var e, t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        t && !this.TYi.has(t.Id) && (this.TYi.add(t.Id), e = t?.Entity?.GetComponent(183), (t = t?.Entity?.GetComponent(215)) && (t.HasTag(this.LYi) || t.AddTag(this.LYi), t.HasTag(this.DYi) || t.AddTag(this.DYi)), e?.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, {
+        t && !this.TYi.has(t.Id) && (this.TYi.add(t.Id), e = t?.Entity?.GetComponent(185), (t = t?.Entity?.GetComponent(217)) && (t.HasTag(this.LYi) || t.AddTag(this.LYi), t.HasTag(this.DYi) || t.AddTag(this.DYi)), e?.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, {
             InstigatorId: e.CreatureDataId,
             Reason: "PlotController.ProtectCurrentRole"
         }))
@@ -183,8 +184,8 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
         this.TYi.clear()
     }
     static RYi(e, t) {
-        var o = e?.GetComponent(183),
-            e = e?.GetComponent(215);
+        var o = e?.GetComponent(185),
+            e = e?.GetComponent(217);
         t && (e?.RemoveTag(this.LYi), e?.RemoveTag(this.DYi)), o?.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "PlotController.RemoveProtect")
     }
     static IsEnableInteract() {
@@ -204,7 +205,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
         if (e) {
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
             if (!o) return this.EndInteraction(), !1;
-            var r = o.Entity.GetComponent(207);
+            var r = o.Entity.GetComponent(209);
             if (!r) return this.EndInteraction(), !1;
             if (!r.IsPawnInteractive()) return this.EndInteraction(), !1;
             ModelManager_1.ModelManager.PlotModel.CurrentInteractEntity = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "设置当前交互目标", ["EntityId", e]), EventSystem_1.EventSystem.EmitWithTarget(o.Entity, EventDefine_1.EEventName.OnInteractPlotStart);
@@ -377,7 +378,7 @@ exports.PlotController = PlotController, (_a = PlotController).PlotViewManager =
     }), 0 < _a.$cd.size && (_a.$cd.forEach(e => {
         _a.Hcd.delete(e)
     }), _a.$cd.clear()))
-}, PlotController.O01 = void 0, PlotController.$qf = void 0, PlotController.SYi = () => {
+}, PlotController.O01 = void 0, PlotController.ZVf = void 0, PlotController.SYi = () => {
     ModelManager_1.ModelManager.PlotModel.IsInPlot && (ModelManager_1.ModelManager.PlotModel.PlotResult.ResultCode = 1, ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("加载地图前跳过当前剧情", !1))
 }, PlotController.nye = () => {
     ModelManager_1.ModelManager.PlotModel.IsInPlot || PlotController.RYi(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity, !1)

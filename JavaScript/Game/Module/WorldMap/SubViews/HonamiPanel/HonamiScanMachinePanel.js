@@ -16,11 +16,11 @@ class HonamiScanMachinePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecond
         super.SetupWorldMapSecondaryUiLayout(), this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetVerticalLayout(5).RootUIComp.SetUIActive(!1), this.GetItem(14).SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(r) {
-        this.LayoutContext.MarkItem = r, this.cxm(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4).ShowTextNew(r.GetLocaleDesc()), this.UpdateMultiMap(), this.UpdateTopRightIconByTeleportState();
+        this.LayoutContext.MarkItem = r, this.Gxm(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4).ShowTextNew(r.GetLocaleDesc()), this.UpdateMultiMap(), this.UpdateTopRightIconByTeleportState();
         r = this.UpdateQuickGoto();
         this.LayoutContext.SetConfirmBtnActive(!r)
     }
-    cxm() {
+    Gxm() {
         var r = this.LayoutContext.MarkItem;
         this.LayoutContext.SetConfirmBtnEnableClick(!r.IsLocked)
     }

@@ -8,6 +8,7 @@ const PayItem_1 = require("../../../Core/Define/Config/PayItem"),
     PlatformSdkManagerNew_1 = require("../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
+    ActivityControllerHolder_1 = require("../Activity/ActivityControllerHolder"),
     PayShopItemBase_1 = require("../PayShop/PayShopTab/TabItem/PayShopItemBase");
 class PayItemData {
     constructor() {
@@ -46,6 +47,9 @@ class PayItemData {
     }
     CJd() {
         return this.CanSpecialBonus ? this.ItemCount + this.SpecialBonusItemCount : this.ItemCount + this.BonusItemCount
+    }
+    GetIfShowTotalTopUpScore() {
+        return 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetRechargeItemScore(this.PayItemId) ?? 0)
     }
 }
 exports.PayItemData = PayItemData;

@@ -18,7 +18,7 @@ const Log_1 = require("../../../Core/Common/Log"),
 class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
     constructor(e, t, i) {
         super(e), this.Spline = t, this.SplineData = i, this.gLe = void 0, this.RCl = !1, this.il = 0, this.wXt = 0, this.B7 = void 0, this.xsa = (e, t) => {
-            this.EntityHandle?.Entity?.Valid && t !== CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (t = this.EntityHandle.Entity.GetComponent(46)) && t.IsMovingToLocation() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "MoveWithSpline打断墙上移动"), t.MoveToLocationEnd(2))
+            this.EntityHandle?.Entity?.Valid && t !== CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (t = this.EntityHandle.Entity.GetComponent(48)) && t.IsMovingToLocation() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "MoveWithSpline打断墙上移动"), t.MoveToLocationEnd(2))
         }
     }
     static Create(e, t) {
@@ -27,16 +27,16 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
     }
     OnStartTask() {
         var e, t;
-        super.OnStartTask(), this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow ? (this.EntityHandle.Entity.GetComponent(197)?.PauseAi("StartMoveWithSpline"), EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.StartMoveWithSpline, this.gLe, this.RCl, e => {
+        super.OnStartTask(), this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow ? (this.EntityHandle.Entity.GetComponent(199)?.PauseAi("StartMoveWithSpline"), EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.StartMoveWithSpline, this.gLe, this.RCl, e => {
             this.EndTask(e)
-        })) : this.gLe?.MoveOnWallConfig ? (e = this.EntityHandle.Entity.GetComponent(326)) ? ((t = Vector_1.Vector.Create()).FromConfigVector(this.gLe?.MoveOnWallConfig.WallDetectDir), Rotator_1.Rotator.Create(t.Y, t.Z, t.X).Vector(t), e.EnterSplineClimb(this.Spline, t, e => {
+        })) : this.gLe?.MoveOnWallConfig ? (e = this.EntityHandle.Entity.GetComponent(328)) ? ((t = Vector_1.Vector.Create()).FromConfigVector(this.gLe?.MoveOnWallConfig.WallDetectDir), Rotator_1.Rotator.Create(t.Y, t.Z, t.X).Vector(t), e.EnterSplineClimb(this.Spline, t, e => {
             this.EndTask(e)
         })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 82, "[CharacterSplineMoveTask] 样条跑墙失败，无SplineClimbComponent"), this.EndTask(!1)) : (this.LCl(), this.ODe())
     }
     OnEndTask(e) {
         super.OnEndTask(e);
         var t, i, s = this.EntityHandle.Entity.GetComponent(3);
-        s?.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, 2), this.gLe?.CheckClimb && this.EntityHandle?.Entity?.Valid && EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa) && EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa), s?.ClearInput(), "Player" === this.gLe?.MoveTarget.Type && (s = this.EntityHandle.Entity.GetComponent(46), t = this.EntityHandle.Entity.GetComponent(109), s && (s.StopMove(!1), i = t?.MoveState, s.ResetMaxSpeed(i)), this.gLe?.CheckClimb && (s = this.EntityHandle.Entity.GetComponent(35)) && t && t.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && s.KickWallExit(), (i = this.EntityHandle.Entity.GetComponent(65))?.ClearMoveVectorCache(), i?.SetActive(!0)), this.EntityHandle.Entity.GetComponent(46).IsSpecialMove = !1, this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow && this.EntityHandle.Entity.GetComponent(197)?.ResumeAi("StartMoveWithSpline"), this.B7?.(e)
+        s?.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, 2), this.gLe?.CheckClimb && this.EntityHandle?.Entity?.Valid && EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa) && EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa), s?.ClearInput(), "Player" === this.gLe?.MoveTarget.Type && (s = this.EntityHandle.Entity.GetComponent(48), t = this.EntityHandle.Entity.GetComponent(111), s && (s.StopMove(!1), i = t?.MoveState, s.ResetMaxSpeed(i)), this.gLe?.CheckClimb && (s = this.EntityHandle.Entity.GetComponent(36)) && t && t.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && s.KickWallExit(), (i = this.EntityHandle.Entity.GetComponent(67))?.ClearMoveVectorCache(), i?.SetActive(!0)), this.EntityHandle.Entity.GetComponent(48).IsSpecialMove = !1, this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow && this.EntityHandle.Entity.GetComponent(199)?.ResumeAi("StartMoveWithSpline"), this.B7?.(e)
     }
     nKl(e, t) {
         var i = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation,
@@ -52,7 +52,7 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
     sKl(e) {
         var t, i, s, r = this.EntityHandle.Entity.GetComponent(1),
             h = this.nKl(e, r.Owner);
-        return h[0] ? (h = h[1], t = CharacterSplineMoveTask.jye, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(h, 0, t), t.MultiplyEqual(CHARACTER_TRACE_DISTANCE), i = CharacterSplineMoveTask.RTe, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(h, 0, i), i.AdditionEqual(t), s = (h = this.EntityHandle.Entity.GetComponent(186)).GetMeshTransform(), r.SetActorLocation(i.ToUeVector(), "MoveWithSplineDetectClimb", !0), h.SetModelBuffer(s, 10), (r = t).UnaryNegation(r), this.EntityHandle.Entity.GetComponent(109)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb || (this.EntityHandle.Entity.GetComponent(35)?.DetectClimbWithDirect(!1, r.ToUeVector(), !0) ?? !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "MoveWithSpline上墙失败,射线检测不到墙面", ["loc", e]), !1)
+        return h[0] ? (h = h[1], t = CharacterSplineMoveTask.jye, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(h, 0, t), t.MultiplyEqual(CHARACTER_TRACE_DISTANCE), i = CharacterSplineMoveTask.RTe, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(h, 0, i), i.AdditionEqual(t), s = (h = this.EntityHandle.Entity.GetComponent(188)).GetMeshTransform(), r.SetActorLocation(i.ToUeVector(), "MoveWithSplineDetectClimb", !0), h.SetModelBuffer(s, 10), (r = t).UnaryNegation(r), this.EntityHandle.Entity.GetComponent(111)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb || (this.EntityHandle.Entity.GetComponent(36)?.DetectClimbWithDirect(!1, r.ToUeVector(), !0) ?? !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "MoveWithSpline上墙失败,射线检测不到墙面", ["loc", e]), !1)
     }
     ODe() {
         if (this.gLe?.CheckClimb) {
@@ -90,7 +90,7 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
                 NoAsyncPoint: this.RCl,
                 StartIndex: this.gLe?.CheckClimb && 1 < r.length ? 1 : 0
             },
-            o = (this.SplineData?.CycleOption && this.SplineData.CycleOption.Type === IComponent_1.EPatrolCycleMode.Loop && (t.Loop = !0, t.CircleMove = this.SplineData.CycleOption.IsCircle), this.SplineData?.TurnSpeed && (t.TurnSpeed = this.SplineData.TurnSpeed), this.EntityHandle.Entity.GetComponent(46));
+            o = (this.SplineData?.CycleOption && this.SplineData.CycleOption.Type === IComponent_1.EPatrolCycleMode.Loop && (t.Loop = !0, t.CircleMove = this.SplineData.CycleOption.IsCircle), this.SplineData?.TurnSpeed && (t.TurnSpeed = this.SplineData.TurnSpeed), this.EntityHandle.Entity.GetComponent(48));
         o.IsMovingToLocation() && o.MoveToLocationEnd(1), this.EntityHandle.Entity.GetComponent(3)?.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, 0), o.MoveAlongPath(t), this.gLe?.CheckClimb && this.EntityHandle.Entity?.Valid && !EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa) && EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa)
     }
     LCl() {

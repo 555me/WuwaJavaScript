@@ -6,12 +6,16 @@ const UE = require("ue"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
     PublicUtil_1 = require("../../Common/PublicUtil"),
-    UiViewBase_1 = require("../../Ui/Base/UiViewBase");
+    UiViewBase_1 = require("../../Ui/Base/UiViewBase"),
+    LevelGamePlayPrepareCountDownDefine_1 = require("./LevelGamePlayPrepareCountDownDefine");
 class LevelGamePlayMotorPrepareCountDownView extends UiViewBase_1.UiViewBase {
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
             [0, UE.UIText]
         ]
+    }
+    GetExtraResourceId(e) {
+        return e.UiStyle ? LevelGamePlayPrepareCountDownDefine_1.countDownUiStyleToResourceId[e.UiStyle] ?? "" : ""
     }
     OnStart() {
         var e = this.OpenParam;

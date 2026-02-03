@@ -5,13 +5,13 @@ Object.defineProperty(exports, "__esModule", {
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class HonamiStoryTechNodeData {
     constructor(t) {
-        this.Lo = void 0, this.CEm = 0, this.Lo = t
+        this.Lo = void 0, this.LEm = 0, this.Lo = t
     }
     SetNodeStatus(t) {
-        1 === t ? this.CEm = 1 : 2 === t && (this.CEm = 2)
+        1 === t ? this.LEm = 1 : 2 === t && (this.LEm = 2)
     }
     get GetNodeStatus() {
-        return this.CEm
+        return this.LEm
     }
     get PreNodeIsActive() {
         for (const t of this.Lo.PreId)

@@ -20,7 +20,7 @@ let CharacterGameplayCueComponent = class CharacterGameplayCueComponent extends 
         super(...arguments), this.ybr = void 0, this.JWu = new Map
     }
     OnStart() {
-        return super.OnStart(), this.ybr = this.Entity.GetComponent(131), !0
+        return super.OnStart(), this.ybr = this.Entity.GetComponent(133), !0
     }
     OnEnable() {
         this.SetHidden(!1)

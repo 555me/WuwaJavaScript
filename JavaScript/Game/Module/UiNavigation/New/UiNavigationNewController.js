@@ -209,7 +209,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
     static obo(i) {
         if (i.DefaultListener) {
             var t = i.DefaultListener;
-            if (t.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.rbo(i);
+            if (t.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.Mjg(i);
             if (!t.IsScrollOrLayoutActor() && t.IsCanFocus()) return t
         }
         return this.FindLoopOrDynListener(i)
@@ -220,9 +220,9 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
             t = this.nbo(i, t);
             if (t) return t
         }
-        return this.rbo(i)
+        return this.Mjg(i)
     }
-    static Exf(a, i) {
+    static uFf(a, i) {
         let e = void 0;
         var n = (i.ScrollProxy?.ScrollView).DisplayItemArray;
         for (let i = 0, t = n.Num(); i < t; ++i) {
@@ -236,19 +236,30 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
         return e
     }
-    static rbo(a) {
+    static Ejg(i, t) {
+        let a = void 0;
+        var e = t.GetScrollOrLayoutActor(),
+            n = i.MultiTemplateScrollSortListenerList;
+        for (let i = 0, t = n.length; i < t; ++i) {
+            var r = n[i];
+            if (!a && r.IsCanFocus() && (a = r), r.IsInScrollDisplayByGridActor() && ((!e || r.GetScrollOrLayoutActor() === e) && r.IsInScrollOrLayoutCanFocus())) return r
+        }
+        return a
+    }
+    static rbo(i, t) {
+        return t.HasDynamicScrollView() ? UiNavigationNewController.uFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.Ejg(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
+    }
+    static Mjg(a) {
         let e = void 0;
         for (let i = 0, t = a.ListenerList.length; i < t; ++i) {
-            var n = a.ListenerList[i];
-            if (!e && n.IsCanFocus() && (e = n), n.HasDynamicScrollView()) {
-                var r = UiNavigationNewController.Exf(a, n);
-                if (r) return r
-            } else if (n.IsInScrollOrLayoutCanFocus()) return n
+            var n = a.ListenerList[i],
+                n = (!e && n.IsCanFocus() && (e = n), UiNavigationNewController.rbo(a, n));
+            if (n) return n
         }
         return e
     }
     static nbo(i, t) {
-        return t.HasDynamicScrollView() ? UiNavigationNewController.AWs(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.sRf(i, t) : UiNavigationNewController.UWs(i, t)
+        return t.HasDynamicScrollView() ? UiNavigationNewController.AWs(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.PUf(i, t) : UiNavigationNewController.UWs(i, t)
     }
     static hBd(i, t) {
         var a = UE.LGUIBPLibrary.GetComponentsInChildren(i, UE.TsUiNavigationBehaviorListener_C.StaticClass(), !0),
@@ -283,7 +294,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
         return a
     }
-    static sRf(i, t) {
+    static PUf(i, t) {
         let a = void 0;
         var e = t.GetScrollOrLayoutActor(),
             n = i.MultiTemplateScrollSortListenerList;
@@ -309,6 +320,17 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
                 var n = e.Get(i);
                 if (!StringUtils_1.StringUtils.IsEmpty(n.GroupName) && (a.has(n.GroupName) && n.IsCanFocus())) return n
             }
+    }
+    static GetCanFocusInsideListenerList(i) {
+        var a = i.GetNavigationGroup().InsideGroupNameSet,
+            e = UE.LGUIBPLibrary.GetComponentsInChildrenWithHirerarchyIndex(i.InsideGroupActor, UE.TsUiNavigationBehaviorListener_C.StaticClass(), !0);
+        if (!e) return [];
+        var n = [];
+        for (let i = 0, t = e.Num(); i < t; ++i) {
+            var r = e.Get(i);
+            StringUtils_1.StringUtils.IsEmpty(r.GroupName) || a.has(r.GroupName) && r.IsCanFocus() && n.push(r)
+        }
+        return n
     }
     static IsInFocusInsideListenerList(i, t) {
         var a;
@@ -490,6 +512,10 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
     static HandleCommonConsumeNavigation(i) {
         var t, a, e;
         StringUtils_1.StringUtils.IsBlank(i) || (a = this.QBo()) && (i = i ? a.GroupNameMap.Get(i) : a.NextGroupName, StringUtils_1.StringUtils.IsEmpty(i) || (t = (e = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()).GetActiveNavigationGroupByNameCheckAll(i)) && (1 < t.ActiveListenerList.length ? this.tbo(e, i) && (t.PrevGroupName = a.GroupName) : 1 === t.ActiveListenerList.length && (a = (i = e.GetFocusListener()).IsInScrollOrLayoutCanFocus(), e = t.ActiveListenerList[0], this.Dje(e), a) && !i.IsInScrollOrLayoutCanFocus() && this.MarkViewHandleRefreshNavigationDirty()))
+    }
+    static HandleCommonConsumeNavigationInside() {
+        var i, t, a = this.GetCurrentNavigationFocusListener();
+        a && (1 < (t = this.GetCanFocusInsideListenerList(a)).length ? (i = t[0], this.SwitchNavigationFocus(i)) : 1 === t.length && (i = a.IsInScrollOrLayoutCanFocus(), t = t[0], this.Dje(t), i) && !a.IsInScrollOrLayoutCanFocus() && this.MarkViewHandleRefreshNavigationDirty())
     }
     static IsGamepadHitListenerUseDrag() {
         return !!Info_1.Info.IsInGamepad() && UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle().IsGamepadHitListenerUseDrag()

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.VisionIntensifyView = void 0;
+}), exports.VisionIntensifyViewPassData = exports.VisionIntensifyView = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../../Core/Common/Log"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
@@ -24,7 +24,7 @@ const UE = require("ue"),
     VISION_INTENSIFY_HELPID = 32;
 class VisionIntensifyView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TabComponent = void 0, this.TabViewComponent = void 0, this.yvt = [], this.aji = 0, this.PTt = [], this.I6e = 0, this.lji = e => {
+        super(...arguments), this.TabComponent = void 0, this.TabViewComponent = void 0, this.yvt = [], this.aji = 0, this.ko_ = 0, this.PTt = [], this.I6e = 0, this.lji = e => {
             this.TabComponent.SetCloseBtnShowState(e)
         }, this._ji = () => {
             this.TabComponent.SelectToggleByIndex(1)
@@ -39,9 +39,9 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase {
             var i = this.yvt[e],
                 t = i.ChildViewName,
                 n = this.TabComponent.GetTabItemByIndex(e),
-                o = this.TabViewComponent.GetCurrentTabView(),
-                o = (o && o.HideUiTabView(!1), this.SetCurrencyItemList(t), this.CreateExtraParams(t));
-            this.TabViewComponent.ToggleCallBack(i, t, n, o), this.TabComponent.SetHelpButtonCallBack(this.mji), this.iId(t), this.I6e = e
+                s = this.TabViewComponent.GetCurrentTabView(),
+                s = (s && s.HideUiTabView(!1), this.SetCurrencyItemList(t), this.CreateExtraParams(t));
+            this.TabViewComponent.ToggleCallBack(i, t, n, s), this.TabComponent.SetHelpButtonCallBack(this.mji), this.iId(t), this.I6e = e
         }, this.mji = () => {
             HelpController_1.HelpController.OpenHelpById(VISION_INTENSIFY_HELPID)
         }, this.yqe = e => {
@@ -82,8 +82,8 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase {
                 };
             case "VisionRefineTabView":
                 return ModelManager_1.ModelManager.FunctionModel.IsOpen(e.FunctionId) ? {
-                    IsUnlocked: t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.aji).GetVisionIfCanRefine(),
-                    Message: t ? void 0 : "Text_PhantomRefineConditionUnfit_Text"
+                    IsUnlocked: !0,
+                    Message: void 0
                 } : {
                     IsUnlocked: !1,
                     Message: "Text_PhantomRefineNotOpen_Text"
@@ -110,19 +110,34 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase {
     }
     CreateExtraParams(e) {
         let i = void 0;
-        return i = "VisionRefineTabView" === e ? {
-            ViewState: 2,
-            UniqueId: this.aji,
-            ActiveCaptionItem: !1,
-            SlotInteractive: !1,
-            ResultShowTips: !1,
-            IsSingleMode: !0
-        } : this.aji
+        switch (e) {
+            case "VisionRefineTabView": {
+                var t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.aji);
+                let e = 0;
+                t && !t.GetVisionIfCanRefine(1) || (e = 1);
+                t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(this.ko_, t?.GetCost() ?? 0)?.GetSubAttrRecommendInfo(), t = {
+                    ViewState: 2,
+                    RefineType: e,
+                    UniqueId: this.aji,
+                    ActiveCaptionItem: !1,
+                    SlotInteractive: !1,
+                    ResultShowTips: !1,
+                    IsSingleMode: !0,
+                    CurrencyChangeCallback: e => {
+                        this.TabComponent.SetCurrencyItemList(e)
+                    },
+                    RecommendRefineSubList: t
+                };
+                i = t;
+                break
+            }
+            default:
+                i = this.aji
+        }
+        return i
     }
     SetCurrencyItemList(e) {
-        this.PTt.length = 0, "VisionRefineTabView" === e ? ModelManager_1.ModelManager.PhantomBattleModel.GetVisionRefineMaterialCost(this.aji)?.forEach((e, i) => {
-            this.PTt.push(i)
-        }) : this.PTt.push(ItemDefines_1.EItemId.Gold), this.TabComponent.SetCurrencyItemList(this.PTt)
+        this.PTt.length = 0, "VisionRefineTabView" !== e && (this.PTt.push(ItemDefines_1.EItemId.Gold), this.TabComponent.SetCurrencyItemList(this.PTt))
     }
     OnHandleLoadScene() {
         var e = this.TabViewComponent.GetCurrentTabViewName();
@@ -170,7 +185,8 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase {
         e && e.HideUiTabView(!1)
     }
     OnBeforeCreate() {
-        this.aji = this.OpenParam
+        var e = this.OpenParam;
+        this.aji = e.UniqueId, this.ko_ = e.RoleId
     }
     OnBeforeDestroy() {
         this.TabViewComponent.DestroyTabViewComponent(), this.TabComponent.Destroy(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIntensifyViewShow, !1)
@@ -186,4 +202,10 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase {
     }
 }
 exports.VisionIntensifyView = VisionIntensifyView;
+class VisionIntensifyViewPassData {
+    constructor() {
+        this.UniqueId = 0, this.Cost = 0, this.RoleId = 0
+    }
+}
+exports.VisionIntensifyViewPassData = VisionIntensifyViewPassData;
 //# sourceMappingURL=VisionIntensifyView.js.map

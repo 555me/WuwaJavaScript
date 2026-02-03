@@ -40,7 +40,7 @@ class LevelEventPlayMontage extends LevelGeneralBase_1.LevelEventBase {
     }
     zCa() {
         var e, t, i;
-        this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0), this.sDe?.Valid ? this.sDe.Entity.GetComponent(48)?.IsAiDriver ? (e = this.sDe.Entity.GetComponent(1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "当前实体正在由行为树AI驱动，请检查需求设计是否合理（播放蒙太奇动画）", ["PbDataId", this.E0], ["Name", e.Owner.GetName()]), this.FinishExecute(!0)) : (e = this.sDe.Entity?.GetComponent(47), t = this.sDe.Entity?.GetComponent(45), e || t ? (i = void 0 === this.gLe.Duration || 0 <= this.gLe.Duration && this.gLe.Duration < TimerSystem_1.MIN_TIME, this.IsAsync ? (e ? e.PlayPerformMontage(2, {
+        this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0), this.sDe?.Valid ? this.sDe.Entity.GetComponent(50)?.IsAiDriver ? (e = this.sDe.Entity.GetComponent(1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "当前实体正在由行为树AI驱动，请检查需求设计是否合理（播放蒙太奇动画）", ["PbDataId", this.E0], ["Name", e.Owner.GetName()]), this.FinishExecute(!0)) : (e = this.sDe.Entity?.GetComponent(49), t = this.sDe.Entity?.GetComponent(47), e || t ? (i = void 0 === this.gLe.Duration || 0 <= this.gLe.Duration && this.gLe.Duration < TimerSystem_1.MIN_TIME, this.IsAsync ? (e ? e.PlayPerformMontage(2, {
             MontagePath: this.gLe.ActionMontage.Path,
             IsLoop: !i,
             Duration: this.gLe.Duration

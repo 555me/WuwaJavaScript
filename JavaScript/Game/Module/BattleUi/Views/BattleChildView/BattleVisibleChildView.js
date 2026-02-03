@@ -13,7 +13,7 @@ class BattleVisibleChildView extends BattleChildView_1.BattleChildView {
         }
     }
     InitChildType(i = 0) {
-        this.ChildType = i, 41 === this.ChildType ? (this.BaseVisible = !0, this.InnerVisibleState = 1) : (this.ChildViewData = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.BaseVisible = this.ChildViewData.GetChildVisible(i), this.InnerVisibleState = 1, this.ChildViewData.AddCallback(i, this.iJe))
+        this.ChildType = i, 43 === this.ChildType ? (this.BaseVisible = !0, this.InnerVisibleState = 1) : (this.ChildViewData = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.BaseVisible = this.ChildViewData.GetChildVisible(i), this.InnerVisibleState = 1, this.ChildViewData.AddCallback(i, this.iJe))
     }
     ShowBattleVisibleChildView(i = !1) {
         this.IsEnable = !0, this.rJe(0, !0);

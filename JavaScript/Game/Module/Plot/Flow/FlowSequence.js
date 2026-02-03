@@ -71,7 +71,8 @@ class FlowSequence {
             })) : SequenceController_1.SequenceController.Play({
                 Path: this.v$i.SequenceDataAsset,
                 ResetCamera: this.v$i.ResetCamera,
-                FrameEvents: i
+                FrameEvents: i,
+                SeqBlendAnim: this.v$i.SeqBlendAnim
             }, t, this.OnSequenceStop, !0, !0, this.nx.IsWaitRenderData, 1, e)
         }
     }
@@ -79,7 +80,7 @@ class FlowSequence {
         this.IsInit && (this.IsPlaying && (this.p$i = !1, SequenceController_1.SequenceController.ManualFinish()), this.q$i().finally(this.P$i))
     }
     async q$i() {
-        if (await PlotController_1.PlotController.CheckFormation(), await PlotController_1.PlotController.CheckSwitchSubLevel(), ModelManager_1.ModelManager.SequenceModel?.IsTempEnableDynamicStreamingSource && 2 === MovementLockController_1.MovementLockController.LockMode && await ControllerHolder_1.ControllerHolder.GameModeController?.ResetStreamingSourceAttachment(), this.T$i && !ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) {
+        if (await PlotController_1.PlotController.CheckFormation(), await PlotController_1.PlotController.CheckSwitchSubLevel(), 2 === MovementLockController_1.MovementLockController.LockMode && await ControllerHolder_1.ControllerHolder.GameModeController?.ResetStreamingSourceAttachment(), this.T$i && !ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) {
             var e = this.S$i ? this.M$i.get(this.S$i.Id) : 0;
             0 <= e && e < this.R$i.length && this.R$i[e] && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0), this.D$i && ((e = e < this.D$i.length ? this.D$i[e] : void 0) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SaveFinalPos", ["transform", e]), await TeleportController_1.TeleportController.TeleportToPositionNoLoading(e.GetLocation().ToUeVector(), e.GetRotation().Rotator().ToUeRotator(), "FlowSequence.Stop", !1), FlowNetworks_1.FlowNetworks.RequestSeqEndPosition(this.nx, e.GetLocation(), e.GetRotation().Rotator())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情SeqDA的FinalPos未配置，跳过时最终位置将不准确，联系策划修改"));
             for (const s of this.njc) {

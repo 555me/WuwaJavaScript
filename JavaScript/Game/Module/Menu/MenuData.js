@@ -2,10 +2,13 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MenuData = void 0;
-const StringUtils_1 = require("../../../Core/Utils/StringUtils"),
+const UE = require("ue"),
+    StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
     GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender"),
-    ModelManager_1 = require("../../Manager/ModelManager");
+    ConfigManager_1 = require("../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../Manager/ModelManager"),
+    MenuDefine_1 = require("./MenuDefine");
 class MenuData {
     constructor(e) {
         this.rSl = e, this.aHa = !1, this.gac = new Map
@@ -106,16 +109,28 @@ class MenuData {
     get hHa() {
         return this.rSl.DetailText
     }
+    get CanClickWhenDisable() {
+        return this.rSl.CanDisableDetailShow
+    }
     get CustomTitleArgs() {}
     GetEnable() {
         if (this.FunctionId === GameSettingsDefine_1.EFunction.MobileGamepadMode) return 1 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.MobileGamepadMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.Filter) return 1 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.EyeProtection) return 2 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
+        if (this.FunctionId === GameSettingsDefine_1.EFunction.HDR) return UE.KuroGISystem.CheckWindowsSupportHDR();
+        if (this.N6g()) return !1;
         for (var [e, t] of this.gac) {
             e = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(e);
             if (void 0 !== e && t.includes(e)) return !1
         }
         return !0
+    }
+    N6g() {
+        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
+            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
+        if (!e) return !1;
+        let t = void 0;
+        return !!(t = 12 !== e.InstSubType ? MenuDefine_1.disableSettingsInstMap.get(e.InstSubType) : MenuDefine_1.disableSettingsWorldInstMap.get(e.WorldDungeonSubType)) && t.includes(this.FunctionId)
     }
     get EnableRedDot() {
         return !1

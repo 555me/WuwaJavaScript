@@ -24,10 +24,10 @@ const UE = require("ue"),
     fallDownMaxAttributeId = CharacterAttributeTypes_1.EAttributeId.Proto_ParalysisTimeMax;
 class EliteMonsterHeadStateView extends HeadStateViewBase_1.HeadStateViewBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.rnt = void 0, this.nnt = 0, this.hnt = !1, this.mkn = new BuffItemContainer_1.BuffItemContainer, this.t1t = new RageBufferStateMachine_1.RageBufferStateMachine, this.i1t = 1, this.pnt = 0, this.vnt = 1, this.Mnt = !0, this.Ent = !1, this.Snt = !1, this.ynt = !0, this.Tnt = !0, this.Lnt = !1, this.Dnt = !1, this.Rnt = 0, this.Unt = 0, this.uUf = void 0, this.Qti = void 0, this.OnFallDownVisibleChange = () => {
+        super(...arguments), this.SPe = void 0, this.rnt = void 0, this.nnt = 0, this.hnt = !1, this.mkn = new BuffItemContainer_1.BuffItemContainer, this.t1t = new RageBufferStateMachine_1.RageBufferStateMachine, this.i1t = 1, this.pnt = 0, this.vnt = 1, this.Mnt = !0, this.Ent = !1, this.Snt = !1, this.ynt = !0, this.Tnt = !0, this.Lnt = !1, this.Dnt = !1, this.Rnt = 0, this.Unt = 0, this.FOf = void 0, this.Qti = void 0, this.OnFallDownVisibleChange = () => {
             this.HeadStateData.HasFallDownTag ? (this.t1t.GetHit(0, this.i1t), this.nst(), this.sst(!0)) : this.sst(!1)
-        }, this.mLm = () => {
-            this.fLm(), this.gLm()
+        }, this.OLm = () => {
+            this.GLm(), this.FLm()
         }, this.OnAddOrRemoveBuff = (t, i, e, s) => {
             this.HeadStateData.GetEntityId() === t && (e ? this.mkn.AddBuffByCue(i, s, !0) : this.mkn.RemoveBuffByCue(i, s, !0))
         }, this.OnShieldChanged = t => {
@@ -99,10 +99,10 @@ class EliteMonsterHeadStateView extends HeadStateViewBase_1.HeadStateViewBase {
         ], this.ScaleToleration = SCALE_TOLERATION
     }
     async OnBeforeStartAsync() {
-        this.Qti = new HeadStateWeaknessItem_1.HeadStateWeaknessItem, this.uUf = this.GetItem(26), await this.Qti.InitializeAsync(this.uUf, .5)
+        this.Qti = new HeadStateWeaknessItem_1.HeadStateWeaknessItem, this.FOf = this.GetItem(26), await this.Qti.InitializeAsync(this.FOf, .5)
     }
     ActiveBattleHeadState(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[EliteHeadState]激活血条"), super.ActiveBattleHeadState(t), this.Mnt = this.GetItem(8).bIsUIActive, this.Tnt = this.GetItem(5).bIsUIActive, this.Snt = this.GetSprite(12).bIsUIActive, this.rnt.InitVisible(this.Mnt), this.GetItem(8).SetAlpha(1), this.Dnt = t.HasTag(242005298), this.GetSprite(15).SetUIActive(this.Dnt), this.Ent = t.HasFallDownTag, this.o1t(), this.RefreshHpAndShield(), this.Olt(), this.RefreshHeadStateRotation(), this.klt(), this.Flt(), this.Vlt(), this.Ynt(), this.Jnt(), this.znt(), this.Znt(), this.est(), this.tst(), this.Hlt(), this.CLm(!0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[EliteHeadState]激活血条"), super.ActiveBattleHeadState(t), this.Mnt = this.GetItem(8).bIsUIActive, this.Tnt = this.GetItem(5).bIsUIActive, this.Snt = this.GetSprite(12).bIsUIActive, this.rnt.InitVisible(this.Mnt), this.GetItem(8).SetAlpha(1), this.Dnt = t.HasTag(242005298), this.GetSprite(15).SetUIActive(this.Dnt), this.Ent = t.HasFallDownTag, this.o1t(), this.RefreshHpAndShield(), this.Olt(), this.RefreshHeadStateRotation(), this.klt(), this.Flt(), this.Vlt(), this.Ynt(), this.Jnt(), this.znt(), this.Znt(), this.est(), this.tst(), this.Hlt(), this.NLm(!0)
     }
     OnStart() {
         this.Qnt(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.nnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitLargeBufferPercent") / 1e4, this.t1t.SetUpdateCallback(this.Nnt, this.knt, this.Vnt), this.pnt = this.GetSprite(2).GetParentAsUIItem().GetWidth(), this.vnt = this.GetSprite(14).GetParentAsUIItem().GetWidth(), this.rnt = new VisibleAnimMachine_1.VisibleAnimMachine, this.rnt.InitCallback(this.wnt, this.Bnt, this.qnt), this.mkn.Init(this.GetItem(9), void 0, !0)
@@ -118,13 +118,13 @@ class EliteMonsterHeadStateView extends HeadStateViewBase_1.HeadStateViewBase {
     ResetBattleHeadState() {
         this.mkn.ClearAll(), this.Qti?.Refresh(void 0), super.ResetBattleHeadState()
     }
-    CLm(t = !1) {
-        this.GetUiNiagara(29).SetUIActive(!1), this.Qti && (this.Qti.Refresh(this.HeadStateData?.GetEntity()), this.fLm(), this.gLm(t), this.Qti.SetStateChangeCallback(this.mLm))
+    NLm(t = !1) {
+        this.GetUiNiagara(29).SetUIActive(!1), this.Qti && (this.Qti.Refresh(this.HeadStateData?.GetEntity()), this.GLm(), this.FLm(t), this.Qti.SetStateChangeCallback(this.OLm))
     }
-    fLm() {
+    GLm() {
         this.Qti && this.Qti.IsFullState() && this.GetSprite(28).SetFillAmount(this.CurrentBarPercent)
     }
-    gLm(t = !1) {
+    FLm(t = !1) {
         this.Qti.IsInBreakAnim() ? (this.GetItem(27).SetUIActive(!0), t || this.bnt(31)) : this.Qti.IsFullState() ? (this.GetItem(27).SetUIActive(!0), t || this.bnt(30)) : this.GetItem(27).SetUIActive(!1)
     }
     GetResourceId() {
@@ -139,7 +139,7 @@ class EliteMonsterHeadStateView extends HeadStateViewBase_1.HeadStateViewBase {
     }
     klt() {
         var t = this.IsDetailVisible();
-        this.GetItem(7).SetUIActive(t), this.ExtraItem?.SetUiActive(t), this.uUf.SetUIActive(t)
+        this.GetItem(7).SetUIActive(t), this.ExtraItem?.SetUiActive(t), this.FOf.SetUIActive(t)
     }
     Flt() {
         var t = this.IsLevelTextVisible();
@@ -161,7 +161,7 @@ class EliteMonsterHeadStateView extends HeadStateViewBase_1.HeadStateViewBase {
     }
     RefreshHpAndShield(t = !1) {
         var [i, e] = this.GetHpAndShieldPercent();
-        this.Cst(i), this.gst(e), t ? (i < this.CurrentBarPercent && (this.CurrentBarPercent - i < this.nnt ? this.bnt(19) : this.bnt(20)), this.PlayBarAnimation(i)) : this.StopBarLerpAnimation(), this.fLm()
+        this.Cst(i), this.gst(e), t ? (i < this.CurrentBarPercent && (this.CurrentBarPercent - i < this.nnt ? this.bnt(19) : this.bnt(20)), this.PlayBarAnimation(i)) : this.StopBarLerpAnimation(), this.GLm()
     }
     OnBeginBarAnimation(t) {
         this.ast(t)

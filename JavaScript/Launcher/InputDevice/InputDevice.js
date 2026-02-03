@@ -87,7 +87,20 @@ class InputDevice {
             var e = InputDevice.uEa();
             if (e) return InputDevice.iqa(e), !0
         }
-        return !1
+        var t = UE.KismetSystemLibrary.GetCurrentActiveGamepadName();
+        if (LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]当前激活的手柄", ["设备名", t]), Platform_1.Platform.IsAndroidPlatform()) {
+            if ("None" !== t) {
+                var r, n, e = exports.deviceIdMap.get(t);
+                if (e) return InputDevice.iqa(e), !0;
+                for ([r, n] of exports.deviceIdMap)
+                    if (r.includes("*")) {
+                        var o = r.split("*")[0];
+                        if (t.startsWith(o)) return InputDevice.iqa(n), !0
+                    }
+            }
+            return !1
+        }
+        return !!Platform_1.Platform.IsIOSPlatform() && !("None" === t || (t.includes("Xbox") ? (InputDevice.iqa(2), 0) : t.includes("DualShock") ? (InputDevice.iqa(4), 0) : t.includes("BackBoneOne") ? (InputDevice.iqa(6), 0) : !t.includes("nspro") || (InputDevice.iqa(7), 0)))
     }
     static iqa(e) {
         InputDevice.cXi(e)

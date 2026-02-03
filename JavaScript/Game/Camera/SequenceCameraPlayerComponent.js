@@ -43,10 +43,10 @@ const UE = require("ue"),
     RELATIVE_LENGTH = 1e4;
 let SequenceCameraPlayerComponent = class SequenceCameraPlayerComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ZPr = void 0, this._sr = UE.NewArray(UE.Actor), this.nZo = void 0, this.exr = void 0, this.vxr = -0, this.uAo = -0, this.Mxr = 1, this.Exr = 1, this.Sxr = 1, this.yxr = -0, this.Ixr = void 0, this.rRe = void 0, this.Txr = void 0, this.Lxr = void 0, this.Dxr = !1, this.Rxr = !1, this.Uxr = 0, this.GPe = UE.NewArray(UE.Actor), this.Axr = UE.NewArray(UE.Actor), this.wxr = void 0, this.Bxr = !1, this.Mth = void 0, this.Sth = !1, this.sor = void 0, this.Tae = void 0, this.bxr = void 0, this.qxr = void 0, this.Gxr = void 0, this.g1t = FNameUtil_1.FNameUtil.EMPTY, this.Nxr = FNameUtil_1.FNameUtil.EMPTY, this.Oxr = void 0, this.kxr = Vector_1.Vector.Create(RELATIVE_LENGTH, RELATIVE_LENGTH, RELATIVE_LENGTH), this.Fxr = !1, this.Vxr = 0, this.hQa = !0, this.qKd = !1, this.Hxr = !0, this.pIm = new Set, this.Lz = Vector_1.Vector.Create(), this.Fse = void 0, this.jxr = void 0, this.Wxr = !1, this.Wse = Vector_1.Vector.Create(), this.Kxr = Vector_1.Vector.Create(), this.ZHa = Rotator_1.Rotator.Create(), this.vIm = Rotator_1.Rotator.Create(), this.Qxr = void 0, this.Xxr = Vector_1.Vector.Create(), this.$xr = Vector_1.Vector.Create(), this.Yxr = Vector_1.Vector.Create(), this.I7 = Vector_1.Vector.Create()
+        super(...arguments), this.ZPr = void 0, this._sr = UE.NewArray(UE.Actor), this.nZo = void 0, this.exr = void 0, this.vxr = -0, this.uAo = -0, this.Mxr = 1, this.Exr = 1, this.Sxr = 1, this.yxr = -0, this.Ixr = void 0, this.rRe = void 0, this.Txr = void 0, this.Lxr = void 0, this.Dxr = !1, this.Rxr = !1, this.Uxr = 0, this.GPe = UE.NewArray(UE.Actor), this.Axr = UE.NewArray(UE.Actor), this.wxr = void 0, this.Bxr = !1, this.Mth = void 0, this.Sth = !1, this.sor = void 0, this.Tae = void 0, this.bxr = void 0, this.qxr = void 0, this.Gxr = void 0, this.g1t = FNameUtil_1.FNameUtil.EMPTY, this.Nxr = FNameUtil_1.FNameUtil.EMPTY, this.Oxr = void 0, this.kxr = Vector_1.Vector.Create(RELATIVE_LENGTH, RELATIVE_LENGTH, RELATIVE_LENGTH), this.Fxr = !1, this.Vxr = 0, this.hQa = !0, this.qKd = !1, this.Hxr = !0, this.xIm = new Set, this.Lz = Vector_1.Vector.Create(), this.Fse = void 0, this.jxr = void 0, this.Wxr = !1, this.Wse = Vector_1.Vector.Create(), this.Kxr = Vector_1.Vector.Create(), this.ZHa = Rotator_1.Rotator.Create(), this.BIm = Rotator_1.Rotator.Create(), this.Qxr = void 0, this.Xxr = Vector_1.Vector.Create(), this.$xr = Vector_1.Vector.Create(), this.Yxr = Vector_1.Vector.Create(), this.I7 = Vector_1.Vector.Create()
     }
     get IsDitherEffectEnabled() {
-        return 0 < this.pIm.size
+        return 0 < this.xIm.size
     }
     SetPlayCameraSequenceEnabled(t) {
         this.Hxr = t
@@ -105,10 +105,10 @@ let SequenceCameraPlayerComponent = class SequenceCameraPlayerComponent extends 
             var e = this.Tae.GetEntityIdNoBlueprint();
             if (!e || !EntitySystem_1.EntitySystem.Get(e)) return void this.StopSequence()
         }
-        this.Ixr && this.rRe && this.Txr ? (this.twr(), this.iwr(), this.vxr += t * MathUtils_1.MathUtils.MillisecondToSecond * this.Mxr, this.exr.SequencePlayer.PlayToSeconds(this.vxr), this.yIm(), this.owr(), this.CheckCollision(!1), this.SIm(), this.vxr >= this.uAo ? this.Zxr() : this.Rxr && 0 < this.Uxr && this.vxr >= this.Uxr && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(2), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Float, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Pop, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Guide, !0, "SeqCamera"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible, !0), this.Rxr = !1)) : this.yxr && (this.yxr = Math.max(0, this.yxr - t * MathUtils_1.MathUtils.MillisecondToSecond), this.yIm(), this.CheckCollision(!0))
+        this.Ixr && this.rRe && this.Txr ? (this.twr(), this.iwr(), this.vxr += t * MathUtils_1.MathUtils.MillisecondToSecond * this.Mxr, this.exr.SequencePlayer.PlayToSeconds(this.vxr), this.kIm(), this.owr(), this.CheckCollision(!1), this.qIm(), this.vxr >= this.uAo ? this.Zxr() : this.Rxr && 0 < this.Uxr && this.vxr >= this.Uxr && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(2), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Float, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Pop, !0, "SeqCamera"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Guide, !0, "SeqCamera"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible, !0), this.Rxr = !1)) : this.yxr && (this.yxr = Math.max(0, this.yxr - t * MathUtils_1.MathUtils.MillisecondToSecond), this.kIm(), this.CheckCollision(!0))
     }
     iwr() {
-        this.Mxr = this.Tae?.GetEntityNoBlueprint()?.GetComponent(131)?.CurrentTimeScale ?? 1
+        this.Mxr = this.Tae?.GetEntityNoBlueprint()?.GetComponent(133)?.CurrentTimeScale ?? 1
     }
     nwr() {
         return this.sor ?? ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()
@@ -154,10 +154,10 @@ let SequenceCameraPlayerComponent = class SequenceCameraPlayerComponent extends 
         var t = this.nwr();
         if (!t) return !1;
         if (!this.exr) return !1;
-        var e = t.CharacterActorComponent.Entity.GetComponent(186),
+        var e = t.CharacterActorComponent.Entity.GetComponent(188),
             i = (e.Valid && e.StopModelBuffer(), this.exr.bOverrideInstanceData = !0, this.exr.DefaultInstanceData);
         if (!i) return !1;
-        this.Ixr = i, this.Txr = CameraUtility_1.CameraUtility.GetRootTransform(t), this.Lxr = t?.CharacterActorComponent?.Entity?.GetComponent(46), e.Valid ? (i = e.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ANIM_INSTANCE_ROLE) && (this.rRe = i)) : this.rRe = void 0, this.owr();
+        this.Ixr = i, this.Txr = CameraUtility_1.CameraUtility.GetRootTransform(t), this.Lxr = t?.CharacterActorComponent?.Entity?.GetComponent(48), e.Valid ? (i = e.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ANIM_INSTANCE_ROLE) && (this.rRe = i)) : this.rRe = void 0, this.owr();
         t = this.exr.SequencePlayer;
         return t.Play(), t.SetPlayRate(0), t.Pause(), t.JumpToSeconds(this.vxr), !0
     }
@@ -178,15 +178,15 @@ let SequenceCameraPlayerComponent = class SequenceCameraPlayerComponent extends 
         var t;
         FNameUtil_1.FNameUtil.IsEmpty(this.g1t) ? (t = this._wr(this.Txr), t = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(t), this.Ixr.TransformOrigin = t) : this.Oxr?.IsValid() && (this.Ixr.TransformOriginActor = this.Oxr, this.ZPr?.CineCamera) && (t = this.ZPr.CineCamera.D_K2_GetActorLocation(), this.ZPr.CineCamera.D_K2_SetActorLocation(t, !1, void 0, !1))
     }
-    SIm() {
+    qIm() {
         if (this.IsDitherEffectEnabled && this.Tae?.IsValid() && this.Qxr?.IsValid()) {
             var i = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent;
             if (i) {
-                this.Lz.DeepCopy(this.Qxr.GetLocation()), this.Kxr.DeepCopy(this.ZPr.CineCamera.D_K2_GetActorLocation()), this.ZHa.DeepCopy(this.ZPr.CineCamera.K2_GetActorRotation()), CameraUtility_1.CameraUtility.GetRotatorInGravity(this.ZHa, this.vIm);
+                this.Lz.DeepCopy(this.Qxr.GetLocation()), this.Kxr.DeepCopy(this.ZPr.CineCamera.D_K2_GetActorLocation()), this.ZHa.DeepCopy(this.ZPr.CineCamera.K2_GetActorRotation()), CameraUtility_1.CameraUtility.GetRotatorInGravity(this.ZHa, this.BIm);
                 var s = Vector_1.Vector.DistSquared(this.Lz, this.Kxr);
                 let t = 1;
                 s < i.StartHideDistanceSquared && (t = MathUtils_1.MathUtils.RangeClamp(Math.sqrt(s), i.StartHideDistance, i.CompleteHideDistance, i.StartDitherValue, .01));
-                s = this.vIm.Pitch;
+                s = this.BIm.Pitch;
                 let e = 1;
                 s > i.StartHidePitch && (e = MathUtils_1.MathUtils.RangeClamp(s, i.StartHidePitch, i.CompleteHidePitch, i.StartDitherValue, .01));
                 s = Math.min(t, e);
@@ -204,24 +204,24 @@ let SequenceCameraPlayerComponent = class SequenceCameraPlayerComponent extends 
         return new UE.TransformDouble(t.GetRotation(), t.GetTranslation(), t.GetScale3D())
     }
     OnChangeTimeDilation(t) {}
-    yIm() {
+    kIm() {
         var t;
-        this.Tae?.IsValid() && (FNameUtil_1.FNameUtil.IsEmpty(this.Nxr) ? (t = this.Tae.GetEntityNoBlueprint().GetComponent(186), this.Qxr = t.GetCameraTransform()) : this.Qxr = this.GetBoneTransform(this.Nxr))
+        this.Tae?.IsValid() && (FNameUtil_1.FNameUtil.IsEmpty(this.Nxr) ? (t = this.Tae.GetEntityNoBlueprint().GetComponent(188), this.Qxr = t.GetCameraTransform()) : this.Qxr = this.GetBoneTransform(this.Nxr))
     }
     CheckCollision(t) {
         this.Qxr?.IsValid() ? (this.Fse.WorldContextObject = GlobalData_1.GlobalData.World, this._sr.Empty(), this._sr.Add(ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()), this.Fse.ActorsToIgnore = this._sr, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse, this.Qxr.GetLocation()), this.Kxr.DeepCopy(this.ZPr.CineCamera.D_K2_GetActorLocation()), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse, this.Kxr), this.Fse.Radius = 10, this.Wxr = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY2), this.Wxr && (t || this.hQa) && (TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.Fse.HitResult, 0, this.Wse), this.ZPr.CineCamera.D_K2_SetActorLocation(this.Wse.ToUeVector(), !1, void 0, !1))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 22, "CheckCollision  SocketTransform 不存在")
     }
     CheckSphereCollision() {
-        return 0 !== this.Vxr && (this.jxr.WorldContextObject = GlobalData_1.GlobalData.World, this.Tae.GetEntityNoBlueprint().GetComponent(186).GetCameraPosition(this.Xxr), this.$xr.DeepCopy(this.Tae.CharacterActorComponent.ActorForwardProxy), this.$xr.Multiply(this.kxr.X, this.$xr), this.Yxr.DeepCopy(Vector_1.Vector.OneVectorProxy), this.Yxr.Multiply(this.kxr.Y, this.Yxr), this.I7.DeepCopy(Vector_1.Vector.UpVectorProxy), this.I7.Multiply(this.kxr.Z, this.I7), this.Xxr.Addition(this.$xr, this.Xxr), this.Xxr.Addition(this.Yxr, this.Xxr), this.Xxr.Addition(this.I7, this.Xxr), this._sr.Empty(), this._sr.Add(ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()), this.jxr.ActorsToIgnore = this._sr, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.jxr, this.Xxr), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.jxr, this.Xxr), this.jxr.Radius = this.Vxr, TraceElementCommon_1.TraceElementCommon.SphereTrace(this.jxr, PROFILE_KEY2))
+        return 0 !== this.Vxr && (this.jxr.WorldContextObject = GlobalData_1.GlobalData.World, this.Tae.GetEntityNoBlueprint().GetComponent(188).GetCameraPosition(this.Xxr), this.$xr.DeepCopy(this.Tae.CharacterActorComponent.ActorForwardProxy), this.$xr.Multiply(this.kxr.X, this.$xr), this.Yxr.DeepCopy(Vector_1.Vector.OneVectorProxy), this.Yxr.Multiply(this.kxr.Y, this.Yxr), this.I7.DeepCopy(Vector_1.Vector.UpVectorProxy), this.I7.Multiply(this.kxr.Z, this.I7), this.Xxr.Addition(this.$xr, this.Xxr), this.Xxr.Addition(this.Yxr, this.Xxr), this.Xxr.Addition(this.I7, this.Xxr), this._sr.Empty(), this._sr.Add(ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()), this.jxr.ActorsToIgnore = this._sr, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.jxr, this.Xxr), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.jxr, this.Xxr), this.jxr.Radius = this.Vxr, TraceElementCommon_1.TraceElementCommon.SphereTrace(this.jxr, PROFILE_KEY2))
     }
     GetBoneTransform(t) {
         return this.Tae.Mesh.D_GetSocketTransform(t, 0)
     }
     SetDitherEffectEnable(t) {
-        this.pIm.add(t)
+        this.xIm.add(t)
     }
     SetDitherEffectDisable(t) {
-        this.pIm.delete(t)
+        this.xIm.delete(t)
     }
     SetCameraCollisionState(t) {
         this.hQa = t

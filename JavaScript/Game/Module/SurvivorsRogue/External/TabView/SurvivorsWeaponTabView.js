@@ -61,9 +61,9 @@ class SurvivorsWeaponTabView extends SurvivorsTabViewBase_1.SurvivorsTabViewBase
                     SortId: e.SortId
                 }
             });
-        return this.BMm(e), e
+        return this.OMm(e), e
     }
-    BMm(e) {
+    OMm(e) {
         e.sort((e, t) => e.LockState !== t.LockState ? e.LockState ? 1 : -1 : e.SortId !== t.SortId ? e.SortId - t.SortId : e.Id - t.Id)
     }
     iGd(e) {

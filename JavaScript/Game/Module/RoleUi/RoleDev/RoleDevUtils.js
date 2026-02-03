@@ -35,7 +35,7 @@ class RoleDevUtils {
             if (e) {
                 var r = e.GachaId,
                     r = (r && ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(r) && t.push(r), e.SpecialGachaId);
-                for (const a of r) ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(a.Item2) && t.push(a.Item2)
+                for (const a of r) ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(a.GachaId) && t.push(a.GachaId)
             }
         }
         return t
@@ -136,7 +136,7 @@ class RoleDevUtils {
             var o = (ConfigManager_1.ConfigManager.RoleDevConfig?.GetTypeManageConfig(l))?.TypeDescribe ?? "",
                 i = t.find(e => e.Type === l)?.Materials ?? [],
                 i = this.Zzd(i),
-                n = this._Bm(r, l);
+                n = this.qBm(r, l);
             a.push({
                 RoleId: e,
                 MainPage: r,
@@ -148,7 +148,7 @@ class RoleDevUtils {
         }
         return a
     }
-    static _Bm(e, t) {
+    static qBm(e, t) {
         let r = void 0;
         switch (e) {
             case 1:

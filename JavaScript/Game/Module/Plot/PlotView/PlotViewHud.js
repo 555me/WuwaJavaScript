@@ -18,14 +18,14 @@ const UE = require("ue"),
     TRANSLUCENT_ALPHA = .6;
 class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.geo = void 0, this.xOi = void 0, this._9_ = !1, this.txm = !1, this.vto = !1, this.$gf = !1, this.Wgf = !1, this.CZi = () => {
+        super(...arguments), this.geo = void 0, this.xOi = void 0, this._9_ = !1, this.wxm = !1, this.vto = !1, this.YCf = !1, this.zCf = !1, this.CZi = () => {
             this.$eo()
         }, this.Jeo = () => {
             this.Feo(), this._9_ = !1, ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.geo.CurrentContent)
         }, this.lqt = () => {
-            (this.$gf || this.Wgf) && (this.ixm(!1), this.ixm(!0))
+            (this.YCf || this.zCf) && (this.Lxm(!1), this.Lxm(!0))
         }, this.Heo = () => {
-            this.txm = !0, this.geo.ShowOptions(), this.oXi()
+            this.wxm = !0, this.geo.ShowOptions(), this.oXi()
         }, this.Mto = t => {
             this.vto || (this._9_ = !0, this.ito(), this.geo.UpdatePlotSubtitle(t))
         }, this.Weo = (t, e) => {
@@ -33,13 +33,13 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
         }, this.rto = () => {
             this._9_ = !1, this.geo.ClearPlotContent(), this.ito(), this.Feo()
         }, this.Eto = (t = !1, e = !0) => {
-            this.vto === t || !t && this.IsHideOrHiding || ((this.vto = t) ? (e && this.SetUiActive(!1), this.Abn(), this.rxm(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!0)) : (e && this.SetUiActive(!0), this.J2n(), this.oxm(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1)))
+            this.vto === t || !t && this.IsHideOrHiding || ((this.vto = t) ? (e && this.SetUiActive(!1), this.Abn(), this.Pxm(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!0)) : (e && this.SetUiActive(!0), this.J2n(), this.Axm(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1)))
         }, this.Sto = t => {
             this.OpenParam = t, this.yto(), this.Ito(), this.Tto()
-        }, this.nxm = () => {
-            this.sxm(0)
-        }, this.axm = () => {
-            this.sxm(1)
+        }, this.Dxm = () => {
+            this.Uxm(0)
+        }, this.xxm = () => {
+            this.Uxm(1)
         }
     }
     SimulateClickSubtitle() {}
@@ -86,7 +86,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle, this.Mto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePortraitVisible, this.Weo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle, this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HangPlotViewHud, this.Eto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotUiParam, this.Sto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowPlotSubtitleOptions, this.Heo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt)
     }
     ito() {
-        this.txm = !1, this.geo.ClearOptions(), this.Atm()
+        this.wxm = !1, this.geo.ClearOptions(), this.Atm()
     }
     OnAfterPlayStartSequence() {
         this.yto()
@@ -118,22 +118,22 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
     J2n() {
         ModelManager_1.ModelManager.PlotModel.CurTalkItem && (this._9_ ? (this.geo.ResumeSubtitle(ModelManager_1.ModelManager.PlotModel.CurTalkItem), this.xOi && this.xOi.Resume()) : this.Mto(ModelManager_1.ModelManager.PlotModel.CurTalkItem))
     }
-    rxm() {
-        this.txm && (this.geo.MuteTimeLimitedOption = !0, this.Atm())
+    Pxm() {
+        this.wxm && (this.geo.MuteTimeLimitedOption = !0, this.Atm())
     }
-    oxm() {
-        ModelManager_1.ModelManager.PlotModel.InOptions && (this.txm ? (this.geo.MuteTimeLimitedOption = !1, this.oXi()) : this.Heo())
+    Axm() {
+        ModelManager_1.ModelManager.PlotModel.InOptions && (this.wxm ? (this.geo.MuteTimeLimitedOption = !1, this.oXi()) : this.Heo())
     }
     oXi() {
-        ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(14, [12, 23]), this.ixm(!0)
+        ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(14, [12, 23]), this.Lxm(!0)
     }
     Atm() {
-        ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(14), this.ixm(!1)
+        ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(14), this.Lxm(!1)
     }
-    ixm(t) {
-        t ? Info_1.Info.IsInGamepad() ? this.$gf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.nxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.axm), this.$gf = !0) : this.Wgf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.nxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.axm), this.Wgf = !0) : (this.$gf && (this.$gf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.nxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.axm)), this.Wgf && (this.Wgf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.nxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.axm)))
+    Lxm(t) {
+        t ? Info_1.Info.IsInGamepad() ? this.YCf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.xxm), this.YCf = !0) : this.zCf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.xxm), this.zCf = !0) : (this.YCf && (this.YCf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.xxm)), this.zCf && (this.zCf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.xxm)))
     }
-    sxm(e) {
+    Uxm(e) {
         var t;
         this.geo?.Options && (t = this.geo.Options.find(t => t.OptionIndex === e)) && t.OptionClick()
     }

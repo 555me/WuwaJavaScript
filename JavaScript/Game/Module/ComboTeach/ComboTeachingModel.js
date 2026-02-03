@@ -90,8 +90,8 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
         this.CurrentNodeIndex = 0;
         const o = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConfig(e);
         e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), e = EntitySystem_1.EntitySystem.Get(e);
-        const t = e?.GetComponent(215),
-            i = e?.GetComponent(183);
+        const t = e?.GetComponent(217),
+            i = e?.GetComponent(185);
         this.AddTagList.forEach(e => {
             t?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
         }), this.AddTagList.length = 0, ComboTeachingDefine_1.banKeyMap.forEach((e, t) => {
@@ -117,10 +117,10 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
         else {
             var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
                 e = EntitySystem_1.EntitySystem.Get(e);
-            const t = e?.GetComponent(215),
+            const t = e?.GetComponent(217),
                 o = (this.AddTagList.forEach(e => {
                     t?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
-                }), this.AddTagList.length = 0, e?.GetComponent(183));
+                }), this.AddTagList.length = 0, e?.GetComponent(185));
             this.AddBuffList.forEach(e => {
                 o?.GetBuffTotalStackById(e) && 0 < o?.GetBuffTotalStackById(e) && o?.RemoveBuff(e, -1, "ComboTeachingView.OnBeforeDestroy")
             }), this.AddBuffList.length = 0
@@ -174,7 +174,7 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
             i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
             i = EntitySystem_1.EntitySystem.Get(i);
         if (0 < t.RemoveBuff.length) {
-            var r = i?.GetComponent(183);
+            var r = i?.GetComponent(185);
             for (const n of t.RemoveBuff) r?.GetBuffTotalStackById(n) && 0 < r?.GetBuffTotalStackById(n) && r?.RemoveBuff(n, -1, "ComboTeachingView.OnNodeStart")
         }
         if (0 < t.RemoveBullet.length) {
@@ -203,7 +203,7 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
             var i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
                 i = PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(i, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, o);
             if (i) {
-                var r = i.Entity?.GetComponent(183);
+                var r = i.Entity?.GetComponent(185);
                 if (r) {
                     for (const s of t.SummonRemoveBuff) r.RemoveBuff(s, -1, "ComboTeachingView.SummonRemoveBuff");
                     for (const n of t.SummonAddBuff) r.AddBuff(n, {

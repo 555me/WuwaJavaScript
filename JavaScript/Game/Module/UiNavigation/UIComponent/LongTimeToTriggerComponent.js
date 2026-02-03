@@ -13,14 +13,14 @@ class LongTimeToTriggerComponent extends HotKeyComponent_1.HotKeyComponent {
             this.vqo += TimerSystem_1.MIN_TIME;
             var e, t = this.GetHotKeyConfig();
             let i = 0;
-            this.vqo > t.ReleaseFailureTime && (this.yqo(), e = t.LongPressTime, i = (this.vqo - t.ReleaseFailureTime) / e), 1 <= i ? (this.OnHandleLongPressRefresh(i), this.ReleaseWithoutCheck()) : (this.rDm(i), this.eJd(0 < i ? 1 : 0))
+            this.vqo > t.ReleaseFailureTime && (this.yqo(), e = t.LongPressTime, i = (this.vqo - t.ReleaseFailureTime) / e), 1 <= i ? (this.OnHandleLongPressRefresh(i), this.ReleaseWithoutCheck()) : (this.cAm(i), this.eJd(0 < i ? 1 : 0))
         }
     }
     OnPress(e) {
         this.Iqo(), this.Tqo(), this.OnPressAction()
     }
     OnRelease(e) {
-        this.vqo >= e.LongPressTime + e.ReleaseFailureTime && this.ClickButton(e.BindButtonTag), this.rDm(0), this.eJd(0), this.Iqo(), this.OnReleaseAction(), this.Eqo = !1
+        this.vqo >= e.LongPressTime + e.ReleaseFailureTime && this.ClickButton(e.BindButtonTag), this.cAm(0), this.eJd(0), this.Iqo(), this.OnReleaseAction(), this.Eqo = !1
     }
     ClickButton(e) {
         e === HotKeyViewDefine_1.EXIT_TAG ? UiNavigationNewController_1.UiNavigationNewController.HotKeyCloseView() : UiNavigationNewController_1.UiNavigationNewController.ClickButton(e)
@@ -34,7 +34,7 @@ class LongTimeToTriggerComponent extends HotKeyComponent_1.HotKeyComponent {
     Tqo() {
         this.Mqo = TimerSystem_1.GameplayTimerSystem.Forever(this.Sqo, TimerSystem_1.MIN_TIME)
     }
-    rDm(e) {
+    cAm(e) {
         this.CurComponent.SetLongPressState(e), this.OnHandleLongPressRefresh(e)
     }
     eJd(e) {

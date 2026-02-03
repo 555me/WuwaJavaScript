@@ -20,28 +20,24 @@ const Log_1 = require("../../../Core/Common/Log"),
     SeamlessTravelTreadmill_1 = require("../SeamlessTravel/SeamlessTravelTreadmill"),
     TeleportContextHolder_1 = require("./TeleportContextHolder");
 class TeleportSeamlessHelper extends TeleportContextHolder_1.TeleportContextHolder {
-    SeamlessTeleportPreStart() {
-        const t = ModelManager_1.ModelManager.TeleportModel,
-            e = (this.TeleportContext.SeamlessEndHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TeleportContext.SeamlessEndHandle), this.TeleportContext.SeamlessEndHandle = void 0), this.TeleportContext.InitSeamlessContext(), this.TeleportContext.IsInSeamlessTeleport = !0, ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity);
-        this.TeleportContext.UseTreadmill = !1, this.TeleportContext.UseKeepMovementMode = !1, this.TeleportContext.SeamlessConfig?.LeastTime && (this.TeleportContext.UseTreadmill = !0);
-        let o = void 0,
-            s = void 0;
-        if (this.TeleportContext.SeamlessConfig?.KeepMovementStateFeatures?.KeepKite && (r = e.GetComponent(105))?.GetIsHooking() && "KiteHook" === r.GetCurrentTarget()?.GetHookInteractType() && (this.TeleportContext.UseTreadmill = !1, this.TeleportContext.UseKeepKite = !0, this.TeleportContext.UseKeepMovementMode = !0, o = 6, s = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE), this.TeleportContext.UseKeepMovementMode || (r = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(this.TeleportContext.SeamlessConfig)) && (this.TeleportContext.UseTreadmill = !1, this.TeleportContext.UseKeepMovementMode = !0, o = r[0], s = r[1]), this.TeleportContext.UseTreadmill && (this.TeleportContext.Treadmill = new SeamlessTravelTreadmill_1.SeamlessTravelTreadmill, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:地板资产加载(开始)"), this.TeleportContext.Treadmill.Init(this.TeleportContext.SeamlessConfig, e => {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:地板资产加载(完成)"), this.TeleportContext.TreadmillLoaded?.SetResult(e);
-                e = Vector_1.Vector.Create();
-                this.TeleportContext.SeamlessConfig?.IsTeleportInPlace ? e.DeepCopy(t.StartPosition) : (e.DeepCopy(t.TargetPosition), e.Z += SeamlessTravelTreadmill_1.DEFAULT_SEAMLESS_TRANSITION_HEIGHT), this.TeleportContext.Treadmill.ResetLockOnLocation(e, t.StartGravityDirect)
-            })), this.TeleportContext.UseKeepKite) {
-            const i = e.GetComponent(105);
-            var r = i.GetCurrentTargetEntity().Entity;
-            this.TeleportContext.KeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, this.TeleportContext.KeepKite.SetInitData(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "传送:风筝资产加载(开始)"), this.TeleportContext.KeepKite.Init(this.TeleportContext.SeamlessConfig, t => {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "传送:风筝资产加载(完成)"), i?.GetIsHooking() && "KiteHook" === i.GetCurrentTarget()?.GetHookInteractType() && (i.GetCurrentTargetEntity().Entity?.Disable("传送隐藏风筝声骸"), i.SetIsHookEndByInterrupt(!0), (e?.GetComponent(41))?.EndSkill(210130, "传送停止勾风筝技能")), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "传送:伪风筝显形(开始)"), this.TeleportContext.KeepKite?.AppearEffect(e => {
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "传送:伪风筝显形(完成)"), this.TeleportContext.KiteAppeared?.SetResult(t)
-                })
-            })
-        }
-        this.TeleportContext.UseKeepMovementMode && (this.TeleportContext.KeepMovementMode = new SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode, this.TeleportContext.KeepMovementMode.SetInitDataWithTargetMode(o, s), this.TeleportContext.KeepMovementMode.Init(this.TeleportContext.SeamlessConfig, () => {
+    async SeamlessTeleportPreStart() {
+        const t = ModelManager_1.ModelManager.TeleportModel;
+        this.TeleportContext.SeamlessEndHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TeleportContext.SeamlessEndHandle), this.TeleportContext.SeamlessEndHandle = void 0), this.TeleportContext.InitSeamlessContext(), this.TeleportContext.IsInSeamlessTeleport = !0, ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[传送:等待当前正在加载的编队(开始)]"), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SeamlessTravel", 39, "[传送:等待当前正在加载的编队(完成)]");
+        var e, o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
+        this.TeleportContext.UseTreadmill = !1, this.TeleportContext.UseKeepKite = !1, this.TeleportContext.UseKeepMovementMode = !1;
+        let s = void 0,
+            r = void 0;
+        o?.Valid && (this.TeleportContext.SeamlessConfig?.KeepMovementStateFeatures?.KeepKite && (e = o.GetComponent(107))?.GetIsHooking() && "KiteHook" === e.GetCurrentTarget()?.GetHookInteractType() && (this.TeleportContext.UseKeepKite = !0), this.TeleportContext.UseKeepKite ? (this.TeleportContext.UseKeepMovementMode = !0, s = 6, r = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE) : this.TeleportContext.SeamlessConfig?.KeepMovementStateFeatures && (e = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(this.TeleportContext.SeamlessConfig)) && (this.TeleportContext.UseKeepMovementMode = !0, s = e[0], r = e[1]), this.TeleportContext.SeamlessConfig?.LeastTime) && (this.TeleportContext.UseKeepMovementMode ? this.TeleportContext.UseTreadmill = !1 : this.TeleportContext.UseTreadmill = !0), this.TeleportContext.UseTreadmill && (this.TeleportContext.Treadmill = new SeamlessTravelTreadmill_1.SeamlessTravelTreadmill, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:地板资产加载(开始)"), this.TeleportContext.Treadmill.Init(this.TeleportContext.SeamlessConfig, e => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:地板资产加载(完成)"), this.TeleportContext.TreadmillLoaded?.SetResult(e);
+            e = Vector_1.Vector.Create();
+            this.TeleportContext.SeamlessConfig?.IsTeleportInPlace ? e.DeepCopy(t.StartPosition) : (e.DeepCopy(t.TargetPosition), e.Z += SeamlessTravelTreadmill_1.DEFAULT_SEAMLESS_TRANSITION_HEIGHT), this.TeleportContext.Treadmill.ResetLockOnLocation(e, t.StartGravityDirect)
+        })), this.TeleportContext.UseKeepMovementMode && (this.TeleportContext.KeepMovementMode = new SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode, this.TeleportContext.KeepMovementMode.SetInitDataWithTargetMode(s, r), this.TeleportContext.KeepMovementMode.Init(this.TeleportContext.SeamlessConfig, () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:保持运动模式开始"), this.TeleportContext.KeepMovementMode?.AppearEffect()
-        })), this.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath && (this.TeleportContext.PostProcess = new SeamlessTravelPostProcess_1.SeamlessTravelPostProcess, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:后处理资产加载(开始)"), this.TeleportContext.PostProcess.Init(this.TeleportContext.SeamlessConfig, e => {
+        })), this.TeleportContext.UseKeepKite && (e = (o?.GetComponent(107))?.GetCurrentTargetEntity()?.Entity, this.TeleportContext.KeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, e && o ? (this.TeleportContext.KeepKite.SetInitData(e, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "传送:风筝资产加载(开始)"), this.TeleportContext.KeepKite.Init(this.TeleportContext.SeamlessConfig, t => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "传送:风筝资产加载(完成)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "传送:伪风筝显形(开始)"), this.TeleportContext.KeepKite?.AppearEffect(e => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "传送:伪风筝显形(完成)"), this.TeleportContext.KeepMovementMode?.CheckAndKeepMoveState(), this.TeleportContext.KiteAppeared?.SetResult(t)
+            })
+        })) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "传送:风筝表现失败，关联实体出错", ["HookTargetEntityValid", !!e?.Valid], ["TargetEntityValid", !!o?.Valid]), this.TeleportContext.UseKeepKite = !1)), this.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath && (this.TeleportContext.PostProcess = new SeamlessTravelPostProcess_1.SeamlessTravelPostProcess, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:后处理资产加载(开始)"), this.TeleportContext.PostProcess.Init(this.TeleportContext.SeamlessConfig, e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "传送:后处理资产加载(完成)"), e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:后处理混入(开始)"), this.TeleportContext.PostProcess?.AppearEffect(e => {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:后处理混入(完成)"), this.TeleportContext.PostProcessBlendedIn?.SetResult(e)
             })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Teleport", 39, "传送:后处理资产加载(失败)"), this.TeleportContext.PostProcessBlendedIn?.SetResult(!1))
@@ -68,7 +64,7 @@ class TeleportSeamlessHelper extends TeleportContextHolder_1.TeleportContextHold
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "传送:地板显形(完成)"), this.TeleportContext.TreadmillAppeared?.SetResult(!0), o()
             });
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(3),
-                t = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(186)?.StopModelBuffer(), Vector_1.Vector.Create());
+                t = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(188)?.StopModelBuffer(), Vector_1.Vector.Create());
             this.TeleportContext.Treadmill.GetLockOnLocation(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "无缝传送:计算中间场景信息", ["角色中间位置", t], ["角色当前旋转", e.ActorRotationProxy], ["相机当前旋转", CameraController_1.CameraController.FightCamera.LogicComponent.CameraRotation]), e.TeleportAndFindStandLocation(t), CameraController_1.CameraController.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0)
         })) : o()
     }

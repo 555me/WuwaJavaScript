@@ -2,11 +2,13 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.BehaviorTreeExpressionComponent = void 0;
-const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
+const Log_1 = require("../../../../../Core/Common/Log"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../../../Manager/ModelManager"),
     MapDefine_1 = require("../../../Map/MapDefine"),
     TrackDefine_1 = require("../../../Track/TrackDefine"),
     GeneralLogicTreeUtil_1 = require("../../GeneralLogicTreeUtil"),
@@ -16,8 +18,8 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     TrackTextExpressController_1 = require("./TrackTextExpressController");
 class BehaviorTreeExpressionComponent {
     constructor(e) {
-        this.Yre = e, this.yQt = void 0, this.IQt = void 0, this.TQt = void 0, this.LQt = void 0, this.DQt = (e, t, i, s) => {
-            6 === e.Type && (e = this.Yre.GetNode(e.NodeId)) && (this.yQt?.UpdateOnNodeStatusChange(e, i, s), e.ContainTag(1) || this.TQt?.UpdateOnNodeStatusChange(this.Yre, e, i))
+        this.Yre = e, this.yQt = void 0, this.IQt = void 0, this.TQt = void 0, this.LQt = void 0, this.yhg = !1, this.DQt = (e, t, i, s) => {
+            6 === e.Type && (e = this.Yre.GetNode(e.NodeId)) && (this.yQt?.UpdateOnNodeStatusChange(e, i, s), e.ContainTag(1) || (this.TQt?.UpdateOnNodeStatusChange(this.Yre, e, i), this.Yre.IsTrackBoundToParent && "ChildQuest" !== e.NodeType && i === Protocol_1.Aki.Protocol.BNs._5n && (s = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.BoundParentTreeId)) && s.BindingExpressionHolder?.GetCurFocusLevelPlayId() === this.Yre.TreeConfigId && s?.BindingExpressionHolder?.OnBindingNodeUpdate()))
         }, this.RSe = (t, e, i, s) => {
             if (6 === t.Type) {
                 t = this.Yre.GetNode(t.NodeId);
@@ -25,7 +27,7 @@ class BehaviorTreeExpressionComponent {
                     let e = !1;
                     e = 1 === s ? i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction || i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress : t.ShowTipBeforeEnterActions && i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction || !t.ShowTipBeforeEnterActions && i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress;
                     s = i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Finished;
-                    this.TQt?.UpdateOnChildQuestNodeStatusChange(t, e, s), this.LQt?.UpdateOnChildQuestNodeStatusChange(t, e, s), this.IQt?.UpdateOnChildQuestNodeStatusChange(t, e, s)
+                    this.TQt?.UpdateOnChildQuestNodeStatusChange(t, e, s), this.LQt?.UpdateOnChildQuestNodeStatusChange(t, e, s), this.IQt?.UpdateOnChildQuestNodeStatusChange(t, e, s), this.Yre.IsBindingLevelPlayTrack && this.EnableTrack(!1), this.Yre.IsTrackBoundToParent && e && (i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.BoundParentTreeId)) && i.BindingExpressionHolder?.GetCurFocusLevelPlayId() === this.Yre.TreeConfigId && i?.BindingExpressionHolder?.OnBindingNodeUpdate()
                 }
             }
         }, this.UQt = (e, t, i) => {
@@ -63,16 +65,20 @@ class BehaviorTreeExpressionComponent {
         }, this.yQt = new TrackTextExpressController_1.TrackTextExpressController(e), this.TQt = new TrackMarkExpressController_1.TrackMarkExpressController(e), this.IQt = new TrackEffectExpressController_1.TrackEffectExpressController(this, e), this.LQt = new CheckPointEffectController_1.CheckPointEffectController(e)
     }
     Init() {
-        this.tQt()
+        this.tQt(), this.yhg = !0
     }
     Dispose() {
-        this.EnableTrack(!1, 2), this.yQt?.Clear(), this.TQt?.Clear(), this.IQt?.Clear(), this.LQt?.EnableAllEffects(!1), this.iQt()
+        this.EnableTrack(!1, 2), this.yQt?.Clear(), this.TQt?.Clear(), this.IQt?.Clear(), this.LQt?.EnableAllEffects(!1), this.iQt(), this.yhg = !1
     }
-    EnableTrack(e, t = 0) {
-        this.yQt?.EnableTrack(e, t), this.TQt?.EnableTrack(e), this.IQt?.EnableTrack(e), this.LQt?.EnableAllEffects(e)
+    EnableTrack(e, t = 0, i = !1) {
+        this.Yre.IsTrackBoundToParent && !i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 74, "当前玩法追踪绑定于父任务，不能独立设置追踪状态", ["当前玩法", this.Yre.TreeConfigId]) : (this.yQt?.EnableTrack(e, t), this.TQt?.EnableTrack(e), this.IQt?.EnableTrack(e), this.LQt?.EnableAllEffects(e))
     }
     RefreshMapMark(e) {
         this.TQt?.EnableTrack(e)
+    }
+    ForceSetAllMapMarksVisible(e) {
+        var t;
+        for ([, t] of this.TQt?.GetAllTrackMarkCreator() ?? []) t.ForceSetAllMarksVisible(e)
     }
     StartTextExpress(e = 0) {
         this.yQt?.StartTextExpress(e)
@@ -130,6 +136,24 @@ class BehaviorTreeExpressionComponent {
     }
     CreateMapMarks() {
         this.TQt?.CreateMapMarks()
+    }
+    GetBlackBoard() {
+        return this.Yre
+    }
+    CreateShowData() {
+        return this.Yre.CreateShowData()
+    }
+    UpdateLevelPlayConditionalMarks() {
+        this.TQt?.UpdateLevelPlayConditionalMarks()
+    }
+    get BoundParentTreeId() {
+        return this.Yre.BoundParentTreeId
+    }
+    set BoundParentTreeId(e) {
+        this.Yre.BoundParentTreeId = e
+    }
+    get IsValid() {
+        return this.yhg
     }
     tQt() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.PQt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView, this.xQt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeApplyExpressionOccupation, this.BQt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeReleaseExpressionOccupation, this.bQt), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeChildQuestNodeStatusChange, this.RSe), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeNodeProgressChange, this.wQt), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.DQt), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.UQt), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.AQt)

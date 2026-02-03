@@ -192,7 +192,7 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !0)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !1), ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.SetTextureByPath(DEFAULT_PATH, this.veo), this.SetTextureByPath(DEFAULT_PATH, this.Meo), this.SetTextureByPath(DEFAULT_PATH, this.Eeo), this.xeo = !1, this.Reo = 0, this.Ueo = 0, this.hto(), this.mto(), this.geo.OnBeforeHide(), this.nto(), this.vya?.Remove(), this.vya = void 0, this.GetItem(30).SetUIActive(!1), this.CloseChildView()
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !1), ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.xeo = !1, this.Reo = 0, this.Ueo = 0, this.hto(), this.mto(), this.geo.OnBeforeHide(), this.nto(), this.vya?.Remove(), this.vya = void 0, this.GetItem(30).SetUIActive(!1), this.CloseChildView()
     }
     OnBeforeDestroy() {
         this.geo.Clear(), this.RemoveScreenEffectPlotRoot(), this.InteractController = void 0, this.Ieo = void 0, this.Teo = void 0, this.deo?.OnClear(), this.deo = void 0, this.Fuc?.OnClear(), this.Fuc = void 0

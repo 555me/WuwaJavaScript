@@ -18,7 +18,7 @@ let BaseSkillCdComponent = class BaseSkillCdComponent extends EntityComponent_1.
         super(...arguments), this.BuffComp = void 0, this.HasModifyCdEffect = !1, this.Gzr = void 0, this.bzr = void 0
     }
     OnInit() {
-        return this.BuffComp = this.Entity.CheckGetComponent(220), this.Gzr = new Map, this.bzr = ModelManager_1.ModelManager.SkillCdModel.GetCurWorldPassiveSkillCdData(), !0
+        return this.BuffComp = this.Entity.CheckGetComponent(222), this.Gzr = new Map, this.bzr = ModelManager_1.ModelManager.SkillCdModel.GetCurWorldPassiveSkillCdData(), !0
     }
     OnEnd() {
         return super.OnEnd(), this.bzr && (this.bzr.RemoveEntity(this.Entity), this.bzr = void 0), !0
@@ -50,5 +50,5 @@ let BaseSkillCdComponent = class BaseSkillCdComponent extends EntityComponent_1.
         return this.Gzr.get(t)
     }
 };
-BaseSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(217)], BaseSkillCdComponent), exports.BaseSkillCdComponent = BaseSkillCdComponent;
+BaseSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], BaseSkillCdComponent), exports.BaseSkillCdComponent = BaseSkillCdComponent;
 //# sourceMappingURL=BaseSkillCdComponent.js.map

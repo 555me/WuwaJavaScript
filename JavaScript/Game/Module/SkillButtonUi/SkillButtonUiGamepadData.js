@@ -213,7 +213,7 @@ class SkillButtonUiGamepadData extends SkillButtonUiGamepadDataBase_1.SkillButto
     rIo() {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (t?.Valid) {
-            var i = t.Entity.CheckGetComponent(215),
+            var i = t.Entity.CheckGetComponent(217),
                 t = (this.Climbing = i.HasTag(504239013), this.CurStateTagId = 0, this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData?.ButtonIndexConfig?.GamepadButtonTypeMap);
             if (t)
                 for (var [e, s] of t)
@@ -236,7 +236,7 @@ class SkillButtonUiGamepadData extends SkillButtonUiGamepadDataBase_1.SkillButto
         return ModelManager_1.ModelManager.SkillButtonUiModel.GetBehaviorButtonDataByButton(t)
     }
     RefreshSkillButtonData(t) {
-        1 === t && (this.mHs(), this.vEa(), this.ChangeSkillOnAimStateChange(), this.RefreshButtonData())
+        1 === t && (this.mHs(), this.vEa(), this.ChangeSkillOnAimStateChange(), this.RefreshButtonData(), this.RefreshInteractBehaviorData())
     }
     mHs() {
         this.IsPhantomRole = !1;

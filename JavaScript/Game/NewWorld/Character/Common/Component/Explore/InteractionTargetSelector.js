@@ -4,56 +4,76 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.InteractionTargetSelector = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
+    Log_1 = require("../../../../../../Core/Common/Log"),
     QueryTypeDefine_1 = require("../../../../../../Core/Define/QueryTypeDefine"),
     Vector_1 = require("../../../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../../../Core/Utils/MathUtils"),
     TraceElementCommon_1 = require("../../../../../../Core/Utils/TraceElementCommon"),
     Global_1 = require("../../../../../Global"),
+    LevelGamePlayController_1 = require("../../../../../LevelGamePlay/LevelGamePlayController"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     SceneTeamController_1 = require("../../../../../Module/SceneTeam/SceneTeamController"),
     GrapplingHookPointComponent_1 = require("../../../Custom/Components/GrapplingHookPointComponent"),
+    LockOnUtils_1 = require("../LockOn/LockOnUtils"),
     SPHERE_TRACE_RADIUS = 5,
     NORMAL_HOOK_MIN_RADIUS = 500,
     NORMAL_HOOK_MIN_RADIUS_SQUARED = NORMAL_HOOK_MIN_RADIUS * NORMAL_HOOK_MIN_RADIUS,
     TRACE_TAG_NAME = "RoleSceneInteract",
-    PROFILE_KEY = "FindBestTargetForMotorcycle";
+    PROFILE_KEY = "FindBestTargetForMotorcycle",
+    DEBUG_KEY = "MotorcycleExploreComponent";
 class InteractionTargetSelector {
     constructor() {
-        this.QWs = Vector_1.Vector.Create(), this.UVd = Vector_1.Vector.Create(), this.xVd = Vector_1.Vector.Create(), this.BVd = Vector_1.Vector.Create(), this.kVd = Vector_1.Vector.Create(), this.S$e = (0, puerts_1.$ref)(void 0), this.TraceDebugEnabled = !1, this.P7f = void 0, this.SJf = void 0, this.uoe = void 0, this.n$t = void 0, this.qjf = void 0, this.DXe = 0, this.RXe = 0, this.Ojf = 0, this.Gjf = 0, this.WWf = !0, this.Fjf = Number.MAX_VALUE, this.Njf = Number.MAX_VALUE, this.DetectedTargetLegal = !1, this.DetectedTarget = void 0
+        this.QWs = Vector_1.Vector.Create(), this.UVd = Vector_1.Vector.Create(), this.xVd = Vector_1.Vector.Create(), this.BVd = Vector_1.Vector.Create(), this.kVd = Vector_1.Vector.Create(), this.S$e = (0, puerts_1.$ref)(void 0), this.TraceDebugEnabled = !1, this._tg = void 0, this.fCg = void 0, this.uoe = void 0, this.n$t = void 0, this.trg = void 0, this.DXe = 0, this.RXe = 0, this.irg = 0, this.rrg = 0, this.Xng = !0, this.nrg = Number.MAX_VALUE, this.srg = Number.MAX_VALUE, this.DetectedTargetLegal = !1, this.DetectedTarget = void 0
     }
     ClearObject() {
         return !0
     }
     InitForMotorcycle(t) {
-        this.P7f = t, this.n$t = t.ActorComponent, this.qjf = this.n$t.Actor.CapsuleComponent, this.SJf = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.SJf.WorldContextObject = this.n$t.Owner, this.SJf.bIsSingle = !1, this.SJf.bIgnoreSelf = !0, this.SJf.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.SJf.Radius = SPHERE_TRACE_RADIUS, this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass()), this.uoe.WorldContextObject = this.n$t.Owner, this.uoe.bIsSingle = !0, this.uoe.bIgnoreSelf = !0, this.uoe.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic)
+        this._tg = t, this.n$t = t.ActorComponent, this.trg = this.n$t.Actor.CapsuleComponent, this.fCg = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.fCg.WorldContextObject = this.n$t.Owner, this.fCg.bIsSingle = !1, this.fCg.bIgnoreSelf = !0, this.fCg.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.fCg.Radius = SPHERE_TRACE_RADIUS, this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass()), this.uoe.WorldContextObject = this.n$t.Owner, this.uoe.bIsSingle = !0, this.uoe.bIgnoreSelf = !0, this.uoe.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic)
+    }
+    DetectEntityByRestrictTags(t, e, i, r = !0) {
+        let s = void 0;
+        if (Global_1.Global.CharacterController) {
+            var h = [];
+            if (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(t, e, h), 0 !== h.length) {
+                t = (0, puerts_1.$ref)(0), e = (0, puerts_1.$ref)(0);
+                Global_1.Global.CharacterController.GetViewportSize(t, e), this.DXe = (0, puerts_1.$unref)(t), this.RXe = (0, puerts_1.$unref)(e), this.irg = this.DXe / 2, this.rrg = this.RXe / 2, this.nrg = Number.MAX_VALUE, this.srg = Number.MAX_VALUE;
+                for (const n of h) {
+                    var o = n.Entity?.CheckGetComponent(1),
+                        _ = n.Entity?.CheckGetComponent(0);
+                    o?.Owner?.IsValid() && _ && (r && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(_.GetEntityOnlineInteractType(), !1) || !LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(n, i, void 0, !0) || !(_ = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(o.Owner)) || !this.hrg(_) || this.h6g(_, o.Owner) || this.srg > this.nrg || (s = o.Owner, this.nrg = this.srg))
+                }
+            }
+        }
+        return s
     }
     DetectBestTargetForMotorcycle() {
-        if (this.Vjf(), this.SJf.SetDrawDebugTrace(this.TraceDebugEnabled ? 1 : 0), this.uoe.SetDrawDebugTrace(this.TraceDebugEnabled ? 1 : 0), Global_1.Global.CharacterController) {
+        if (this.arg(), this.fCg.SetDrawDebugTrace(this.TraceDebugEnabled ? 1 : 0), this.uoe.SetDrawDebugTrace(this.TraceDebugEnabled ? 1 : 0), Global_1.Global.CharacterController) {
             this.QWs.FromConfigVector(this.n$t.ActorLocationProxy);
             var t = (0, puerts_1.$ref)(0),
                 e = (0, puerts_1.$ref)(0),
-                t = (Global_1.Global.CharacterController.GetViewportSize(t, e), this.DXe = (0, puerts_1.$unref)(t), this.RXe = (0, puerts_1.$unref)(e), this.Ojf = this.DXe / 2, this.Gjf = this.RXe / 2, this.UVd.FromConfigVector(this.n$t.ActorLocationProxy), this.xVd.FromConfigVector(this.n$t.ActorForwardProxy), this.n$t.ActorGravityDirectProxy),
+                t = (Global_1.Global.CharacterController.GetViewportSize(t, e), this.DXe = (0, puerts_1.$unref)(t), this.RXe = (0, puerts_1.$unref)(e), this.irg = this.DXe / 2, this.rrg = this.RXe / 2, this.UVd.FromConfigVector(this.n$t.ActorLocationProxy), this.xVd.FromConfigVector(this.n$t.ActorForwardProxy), this.n$t.ActorGravityDirectProxy),
                 e = Vector_1.Vector.DotProduct(this.n$t.ActorForwardProxy, t);
-            t.Multiply(e, this.kVd), this.xVd.Subtraction(this.kVd, this.xVd), this.WWf = !0;
-            for (const i of GrapplingHookPointComponent_1.GrapplingHookPointComponent.MotorcycleDetectableHookPoints) !this.o1h(i) || this.Mig(i) && this.PZf(i) && this.Hjf(i) && this.yzt(i) && this.jjf(i) && this.$jf(i) && this.Ogi(i) && this.x1h(i) && this.Wjf(i) && !(this.Njf > this.Fjf) && (this.DetectedTargetLegal = !this.QWf(i), this.DetectedTarget = i, this.Fjf = this.Njf)
+            t.Multiply(e, this.kVd), this.xVd.Subtraction(this.kVd, this.xVd), this.Xng = !0;
+            for (const i of GrapplingHookPointComponent_1.GrapplingHookPointComponent.MotorcycleDetectableHookPoints) !this.o1h(i) || this.ZGg(i) && this.DSg(i) && this.hrg(i.HookLocation.ToUeVector()) && this.yzt(i) && this.lrg(i) && this._rg(i) && this.Ogi(i) && this.x1h(i) && this.urg(i) && !(this.srg > this.nrg) && (this.DetectedTargetLegal = !this.Yng(i), this.DetectedTarget = i, this.nrg = this.srg)
         }
     }
-    Vjf() {
-        this.Fjf = Number.MAX_VALUE, this.Njf = Number.MAX_VALUE, this.DetectedTargetLegal = !1, this.DetectedTarget = void 0
+    arg() {
+        this.nrg = Number.MAX_VALUE, this.srg = Number.MAX_VALUE, this.DetectedTargetLegal = !1, this.DetectedTarget = void 0
     }
-    Hjf(t) {
+    hrg(t) {
         var e;
-        return !!UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, t.HookLocation.ToUeVector(), this.S$e, !1) && !((t = (0, puerts_1.$unref)(this.S$e)).X < 0 || t.X > this.DXe || t.Y < 0 || t.Y > this.RXe || (t = (e = t.X - this.Ojf) * e + (e = t.Y - this.Gjf) * e) > this.Fjf || (this.Njf = t, 0))
+        return !!UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, t, this.S$e, !1) && !((t = (0, puerts_1.$unref)(this.S$e)).X < 0 || t.X > this.DXe || t.Y < 0 || t.Y > this.RXe || (t = (e = t.X - this.irg) * e + (e = t.Y - this.rrg) * e) > this.nrg || (this.srg = t, 0))
     }
     o1h(t) {
-        return !!t.Valid && !(t.IsHookDisabled || t.Entity.GetComponent(142)?.IsInState(3) || t.Entity.GetComponent(0)?.GetRemoveState() || t.IsInCd)
+        return !!t.Valid && !(t.IsHookDisabled || t.Entity.GetComponent(144)?.IsInState(3) || t.Entity.GetComponent(0)?.GetRemoveState() || t.IsInCd)
     }
-    Mig(t) {
+    ZGg(t) {
         return "HookPullSoundBox" !== t.EntityType || !ModelManager_1.ModelManager.GameModeModel.IsMulti || ModelManager_1.ModelManager.PlayerInfoModel.GetId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner()
     }
-    PZf(t) {
-        var e = this.P7f.InteractingTarget;
-        return !(e?.Valid && e.Entity.Id === t.Entity.Id || (e = this.P7f.PullingTarget)?.Valid && e.Entity.Id === t.Entity.Id)
+    DSg(t) {
+        var e = this._tg.InteractingTarget;
+        return !(e?.Valid && e.Entity.Id === t.Entity.Id || (e = this._tg.PullingTarget)?.Valid && e.Entity.Id === t.Entity.Id)
     }
     yzt(t) {
         return t.CheckCondition()
@@ -62,10 +82,10 @@ class InteractionTargetSelector {
         t = t.MatchRoleOption;
         return !t || t.length <= 0 ? !ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam : SceneTeamController_1.SceneTeamController.IsMatchRoleOption(t)
     }
-    jjf(t) {
-        return t.UseRangeComponent ? !!t.Entity.GetComponent(89)?.IsOverlappingPlayer() : Vector_1.Vector.DistSquared(t.TriggerLocation, this.QWs) < (0 < t.MotorcycleHookMaxRadiusSquared ? t.MotorcycleHookMaxRadiusSquared : t.NormalHookMaxRadiusSquared)
+    lrg(t) {
+        return t.UseRangeComponent ? !!t.Entity.GetComponent(91)?.IsOverlappingPlayer() : Vector_1.Vector.DistSquared(t.TriggerLocation, this.QWs) < (0 < t.MotorcycleHookMaxRadiusSquared ? t.MotorcycleHookMaxRadiusSquared : t.NormalHookMaxRadiusSquared)
     }
-    $jf(t) {
+    _rg(t) {
         var e = Vector_1.Vector.DistSquared(t.TriggerLocation, this.QWs),
             t = 0 < t.MotorcycleHookMinRadiusSquared ? t.MotorcycleHookMinRadiusSquared : t.NormalHookMinRadiusSquared ?? NORMAL_HOOK_MIN_RADIUS_SQUARED;
         return t <= 0 || t < e
@@ -73,7 +93,7 @@ class InteractionTargetSelector {
     Ogi(t) {
         return t.WasRecentlyRenderOnScreen()
     }
-    Wjf(t) {
+    urg(t) {
         var e = t.MotorInteractConstraintTarget;
         if (e) {
             var i = this.UVd,
@@ -84,9 +104,24 @@ class InteractionTargetSelector {
         }
         return !0
     }
-    QWf(t) {
+    Yng(t) {
         var e;
-        return !(!this.uoe || !this.SJf) && (this.WWf && (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.SJf, this.QWs), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, this.QWs), this.WWf = !1), "MotorPullInteract" === t.HookInteractType ? (TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.uoe, t.TriggerLocation), this.uoe.ActorsToIgnore.Add(t.ActorComp.Owner), e = TraceElementCommon_1.TraceElementCommon.LineTrace(this.uoe, PROFILE_KEY), this.uoe.ActorsToIgnore.Empty(), e) : (TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.SJf, t.TriggerLocation), TraceElementCommon_1.TraceElementCommon.ShapeTrace(this.qjf, this.SJf, TRACE_TAG_NAME, PROFILE_KEY)))
+        return !(!this.uoe || !this.fCg) && (this.Xng && (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.fCg, this.QWs), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, this.QWs), this.Xng = !1), "MotorPullInteract" === t.HookInteractType ? (TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.uoe, t.TriggerLocation), this.uoe.ActorsToIgnore.Add(t.ActorComp.Owner), e = TraceElementCommon_1.TraceElementCommon.LineTrace(this.uoe, PROFILE_KEY), this.uoe.ActorsToIgnore.Empty(), e) : (TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.fCg, t.TriggerLocation), TraceElementCommon_1.TraceElementCommon.ShapeTrace(this.trg, this.fCg, TRACE_TAG_NAME, PROFILE_KEY)))
+    }
+    h6g(t, e) {
+        if (!this.uoe?.IsValid() || !this.n$t || !this.n$t.Owner) return !1;
+        var i = 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(DEBUG_KEY),
+            i = (this.uoe.SetDrawDebugTrace(i ? 2 : 0), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, this.n$t.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.uoe, t), this.uoe.ActorsToIgnore.Add(e), TraceElementCommon_1.TraceElementCommon.LineTrace(this.uoe, PROFILE_KEY));
+        if (this.uoe.ActorsToIgnore.Empty(), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(DEBUG_KEY)) {
+            var r = [];
+            if (this.uoe.HitResult)
+                for (let t = 0, e = this.uoe.HitResult.Actors.Num(); t < e; t++) {
+                    var s = this.uoe.HitResult.Actors.Get(t);
+                    s?.IsValid() && r.push(s.GetName())
+                }
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 72, "InteractionTargetSelector.CheckBlockMidwayByLocation", ["Actors", r])
+        }
+        return i && this.uoe.HitResult.bBlockingHit
     }
 }
 exports.InteractionTargetSelector = InteractionTargetSelector;

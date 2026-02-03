@@ -1,11 +1,11 @@
 "use strict";
 var __decorate = this && this.__decorate || function(e, t, i, s) {
     var o, h = arguments.length,
-        n = h < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, i, s);
+        r = h < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, i, s);
     else
-        for (var r = e.length - 1; 0 <= r; r--)(o = e[r]) && (n = (h < 3 ? o(n) : 3 < h ? o(t, i, n) : o(t, i)) || n);
-    return 3 < h && n && Object.defineProperty(t, i, n), n
+        for (var n = e.length - 1; 0 <= n; n--)(o = e[n]) && (r = (h < 3 ? o(r) : 3 < h ? o(t, i, r) : o(t, i)) || r);
+    return 3 < h && r && Object.defineProperty(t, i, r), r
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -16,23 +16,14 @@ const UE = require("ue"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
     FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     CharacterNameDefines_1 = require("../../../../NewWorld/Character/Common/CharacterNameDefines"),
     RoleDefine_1 = require("../../../RoleUi/RoleDefine"),
     UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
-    UiModelComponentBase_1 = require("../UiModelComponentBase");
+    UiModelComponentBase_1 = require("../UiModelComponentBase"),
+    UiModelComponentInterface_1 = require("../UiModelComponentInterface");
 let UiModelActorComponent = class UiModelActorComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.Actor = void 0, this.MainMeshComponent = void 0, this.ChildMeshComponentList = void 0, this.DecorationMeshComponentList = void 0, this.CharRenderingComponent = void 0, this.ywr = void 0, this.D_r = void 0, this.Iwr = void 0, this.Twr = e => {
-            var t;
-            if (this.MainMeshComponent && (this.Lwr(this.MainMeshComponent, e), e || (t = this.MainMeshComponent.GetAnimInstance(), UE.KuroAnimLibrary.EndAnimNotifyStates(t))), this.ChildMeshComponentList && 0 < this.ChildMeshComponentList.length)
-                for (const i of this.ChildMeshComponentList) this.Lwr(i, e);
-            if (this.DecorationMeshComponentList && 0 < this.DecorationMeshComponentList.length)
-                for (const s of this.DecorationMeshComponentList) this.Lwr(s, e)
-        }, this.Dwr = e => {
-            this.CharRenderingComponent?.SetDitherEffect(e, 0)
-        }
+        super(...arguments), this.Actor = void 0, this.MainMeshComponent = void 0, this.ChildMeshComponentList = void 0, this.DecorationMeshComponentList = void 0, this.CharRenderingComponent = void 0, this.ywr = void 0, this.D_r = void 0, this.Iwr = void 0
     }
     OnInit() {
         switch (this.ywr = this.Owner.CheckGetComponent(0), this.D_r = this.Owner.GetComponent(4), this.ywr.ModelActorType) {
@@ -44,11 +35,17 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
                 this.CharRenderingComponent = this.Rwr(7)
         }
     }
-    OnStart() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, this.Twr), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetDitherEffect, this.Dwr)
+    OnStart() {}
+    OnEnd() {}
+    OnModelVisibleChange(e) {
+        var t;
+        if (this.MainMeshComponent && (this.Lwr(this.MainMeshComponent, e), e || (t = this.MainMeshComponent.GetAnimInstance(), UE.KuroAnimLibrary.EndAnimNotifyStates(t))), this.ChildMeshComponentList && 0 < this.ChildMeshComponentList.length)
+            for (const i of this.ChildMeshComponentList) this.Lwr(i, e);
+        if (this.DecorationMeshComponentList && 0 < this.DecorationMeshComponentList.length)
+            for (const s of this.DecorationMeshComponentList) this.Lwr(s, e)
     }
-    OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, this.Twr), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetDitherEffect, this.Dwr)
+    OnModelDitherEffectChange(e) {
+        this.CharRenderingComponent?.SetDitherEffect(e, 0)
     }
     Uwr(e) {
         e = this.Actor.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, e ?? MathUtils_1.MathUtils.DefaultTransform, !1);
@@ -92,6 +89,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             case 3:
             case 4:
             case 5:
+            case 7:
                 this.xwr(e, t, void 0, o);
                 break;
             case 6:
@@ -104,7 +102,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             h = o?.GetAnimInstance(),
             h = (h && UE.KuroAnimLibrary.EndAnimNotifyStates(h), this.Uwr());
         if (this.QN1(h, e, s), h?.SetAnimClass(t), this.MainMeshComponent = h, o && this.Bwr(o), i && 0 < i.length)
-            for (const n of i) this.bwr(n);
+            for (const r of i) this.bwr(r);
         this.Awr()
     }
     QN1(e, t, i = 0) {
@@ -113,21 +111,21 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
     Pwr(i, e, s, o, h = 0) {
         if (0 !== this.ywr?.ModelActorType) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "actor类型必须为TsUiSceneRoleActor");
         else {
-            this.CharRenderingComponent.ResetAllRenderingState(), this.wwr(), this.lPm(), this.D_r?.DestroyAllEffect();
-            var n = this.MainMeshComponent;
+            this.CharRenderingComponent.ResetAllRenderingState(), this.wwr(), this.LPm(), this.D_r?.DestroyAllEffect();
+            var r = this.MainMeshComponent;
             let t = void 0;
-            n && 0 === n.GetAnimationMode() && (t = this.GetAnimInstanceFromSkeletalMesh(n)) && UE.KuroAnimLibrary.EndAnimNotifyStates(t);
-            var r = this.Uwr(),
-                i = (this.QN1(r, i, h), r?.SetAnimClass(e), this.GetAnimInstanceFromSkeletalMesh(r));
+            r && 0 === r.GetAnimationMode() && (t = this.GetAnimInstanceFromSkeletalMesh(r)) && UE.KuroAnimLibrary.EndAnimNotifyStates(t);
+            var n = this.Uwr(),
+                i = (this.QN1(n, i, h), n?.SetAnimClass(e), this.GetAnimInstanceFromSkeletalMesh(n));
             if (t) {
                 let e = !1;
                 h = t.StateInternal;
                 (e = h && (13 <= h && h <= 15 || 7 === h) ? !0 : e) && i && i.SyncAnimInstance(t)
             }
-            if (this.MainMeshComponent = r, n && this.Bwr(n), s && 0 < s.length)
+            if (this.MainMeshComponent = n, r && this.Bwr(r), s && 0 < s.length)
                 for (const a of s) this.bwr(a);
             if (o && 0 < o.length)
-                for (const _ of o) this._Pm(_);
+                for (const c of o) this.PPm(c);
             this.Awr()
         }
     }
@@ -137,7 +135,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             e = (this.QN1(t, e), t.SetMasterPoseComponent(this.MainMeshComponent), this.ChildMeshComponentList.push(t), this.ChildMeshComponentList.length - 1);
         return this.CharRenderingComponent.AddComponent("OtherCase" + e, t), t
     }
-    _Pm(e) {
+    PPm(e) {
         this.DecorationMeshComponentList || (this.DecorationMeshComponentList = []);
         var t = this.Uwr(e.Transform);
         this.QN1(t, e.SkeletalMesh), t.K2_AttachToComponent(this.MainMeshComponent, FNameUtil_1.FNameUtil.GetDynamicFName(e.SocketName), 0, 0, 0, !1), this.CharRenderingComponent.AddComponentByCase(7, t), this.DecorationMeshComponentList.push(t)
@@ -148,7 +146,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             this.ChildMeshComponentList.length = 0
         }
     }
-    lPm() {
+    LPm() {
         if (this.DecorationMeshComponentList) {
             for (const e of this.DecorationMeshComponentList) this.Bwr(e);
             this.DecorationMeshComponentList.length = 0
@@ -187,5 +185,5 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
         Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 58, "Ui团子获取网格体AnimInstance失败", ["Mesh:", e.SkeletalMesh?.GetName()])
     }
 };
-UiModelActorComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(1)], UiModelActorComponent), exports.UiModelActorComponent = UiModelActorComponent;
+UiModelActorComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(1)], UiModelActorComponent), exports.UiModelActorComponent = UiModelActorComponent;
 //# sourceMappingURL=UiModelActorComponent.js.map

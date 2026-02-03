@@ -29,7 +29,7 @@ class PhantomArenaDeckOverviewTabView extends PhantomArenaChildViewBase_1.Phanto
                 })
             }), i = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId), PhantomArenaController_1.PhantomArenaController.OpenPhantomArenaConfirmBoxView(t, i))
         }, this.T61 = () => {
-            if (this.ViewModel?.RecommendDeck) this.rKm(this.ViewModel.RecommendDeck);
+            if (this.ViewModel?.RecommendDeck) this.IYm(this.ViewModel.RecommendDeck);
             else {
                 var t = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId) ? "PhantomArenaNewDeckBuilderTabView" : "PhantomArenaDeckBuilderTabView",
                     i = this.ViewModel.EditableDeckList[this.ViewModel.SelectedDeckIndex];
@@ -95,7 +95,7 @@ class PhantomArenaDeckOverviewTabView extends PhantomArenaChildViewBase_1.Phanto
     SelectDeckByIndex(t) {
         t < 0 || t >= this.ViewModel.EditableDeckList.length || (this.ViewModel.SelectedDeckIndex = t, this.Hlu.SelectGridProxy(t))
     }
-    rKm(t) {
+    IYm(t) {
         var i, e;
         const s = this.ViewModel.EditableDeckList[this.ViewModel.SelectedDeckIndex].GetDeckServerId();
         0 <= s ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(414)).FunctionMap.set(2, () => {

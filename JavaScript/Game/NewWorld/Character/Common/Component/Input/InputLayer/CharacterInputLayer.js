@@ -70,7 +70,10 @@ class CharacterInputLayer extends InputLayer_1.InputLayer {
                     s = this.Aia.瞄准按下(e);
                     break;
                 case InputEnums_1.EInputAction.通用交互:
-                    s = this.Aia.通用交互按下(e)
+                    s = this.Aia.通用交互按下(e);
+                    break;
+                case InputEnums_1.EInputAction.下降:
+                    s = this.Aia.下降按下(e)
             }
             return CharacterInputLayer.b0l.Stop(), s
         }
@@ -117,7 +120,10 @@ class CharacterInputLayer extends InputLayer_1.InputLayer {
                     s = this.Aia.切换角色3抬起(e);
                     break;
                 case InputEnums_1.EInputAction.瞄准:
-                    s = this.Aia.瞄准抬起(e)
+                    s = this.Aia.瞄准抬起(e);
+                    break;
+                case InputEnums_1.EInputAction.下降:
+                    s = this.Aia.下降抬起(e)
             }
             return CharacterInputLayer.q0l.Stop(), s
         }
@@ -151,7 +157,9 @@ class CharacterInputLayer extends InputLayer_1.InputLayer {
             case InputEnums_1.EInputAction.锁定目标:
                 return this.Aia.锁定目标长按(t);
             case InputEnums_1.EInputAction.瞄准:
-                return this.Aia.瞄准长按(t)
+                return this.Aia.瞄准长按(t);
+            case InputEnums_1.EInputAction.下降:
+                return this.Aia.下降长按(t)
         }
     }
     DispatchPressEvent(s, t) {
@@ -196,7 +204,10 @@ class CharacterInputLayer extends InputLayer_1.InputLayer {
                 this.Aia.锁定目标按下事件(t);
                 break;
             case InputEnums_1.EInputAction.瞄准:
-                this.Aia.瞄准按下事件(t)
+                this.Aia.瞄准按下事件(t);
+                break;
+            case InputEnums_1.EInputAction.下降:
+                this.Aia.下降按下事件(t)
         }
     }
     DispatchReleaseEvent(s, t) {
@@ -241,7 +252,10 @@ class CharacterInputLayer extends InputLayer_1.InputLayer {
                 this.Aia.锁定目标抬起事件(t);
                 break;
             case InputEnums_1.EInputAction.瞄准:
-                this.Aia.瞄准抬起事件(t)
+                this.Aia.瞄准抬起事件(t);
+                break;
+            case InputEnums_1.EInputAction.下降:
+                this.Aia.下降抬起事件(t)
         }
     }
     GetBpInputComp() {

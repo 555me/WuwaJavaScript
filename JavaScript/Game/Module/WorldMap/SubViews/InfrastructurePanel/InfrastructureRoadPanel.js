@@ -21,46 +21,46 @@ class InfrastructureRoadPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecon
         return "UiItem_GeneralPanel_Prefab"
     }
     async OnBeforeStartAsync() {
-        await Promise.all([super.OnBeforeStartAsync(), this.Akf()]), this.q_o = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5), () => new MapVerticalLayoutItem_1.MapVerticalLayoutItem)
+        await Promise.all([super.OnBeforeStartAsync(), this.b3f()]), this.q_o = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5), () => new MapVerticalLayoutItem_1.MapVerticalLayoutItem)
     }
     SetupWorldMapSecondaryUiLayout() {
         super.SetupWorldMapSecondaryUiLayout(), this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetItem(14).SetUIActive(!0), this.GetVerticalLayout(5).RootUIComp.SetUIActive(!0)
     }
-    async Akf() {
+    async b3f() {
         await this.RewardsView.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.LayoutContext.MarkItem = e, this.cxm(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4).ShowTextNew(e.GetLocaleDesc()), this.UpdateMultiMap(), this.UpdateTopRightIconActive();
+        this.LayoutContext.MarkItem = e, this.Gxm(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4).ShowTextNew(e.GetLocaleDesc()), this.UpdateMultiMap(), this.UpdateTopRightIconActive();
         e = this.UpdateQuickGoto();
-        this.LayoutContext.SetConfirmBtnActive(!e), this.Cjm(), this.q_o.RefreshByData(this.pjm()), this.Dkf(), this.Nqe()
+        this.LayoutContext.SetConfirmBtnActive(!e), this.wHm(), this.q_o.RefreshByData(this.LHm()), this.R3f(), this.Nqe()
     }
-    cxm() {
+    Gxm() {
         var e = this.LayoutContext.MarkItem;
         this.LayoutContext.SetConfirmBtnEnableClick(!e.IsLocked)
     }
-    Cjm() {
+    wHm() {
         var e = this.LayoutContext.MarkItem,
             e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(e.MarkId),
-            t = ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e.Id)?.Status ?? Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusLock,
+            t = ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e.Id)?.Status ?? Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusLock,
             e = Array.from(e.Requirement.entries());
         const r = ModelManager_1.ModelManager.InventoryModel;
         e = e.every(([e, t]) => r.GetItemCountByConfigId(e) >= t);
-        t === Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusProgress && e && (this.GetItem(25).SetUIActive(!0), this.GetText(30).ShowTextNew("Map_BuildRoad_BuildAllowedTips"))
+        t === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusProgress && e && (this.GetItem(25).SetUIActive(!0), this.GetText(30).ShowTextNew("Map_BuildRoad_BuildAllowedTips"))
     }
-    pjm() {
+    LHm() {
         var e = this.LayoutContext.MarkItem,
             e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(e.MarkId),
             t = ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e.Id),
-            r = t?.Status ?? Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusLock,
+            r = t?.Status ?? Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusLock,
             a = {
                 LeftTextId: "Map_BuildRoad_State",
-                RightTextId: r === Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusComplete ? "Map_BuildRoad_State_BuildingComplete" : "Map_BuildRoad_State_Building",
+                RightTextId: r === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? "Map_BuildRoad_State_BuildingComplete" : "Map_BuildRoad_State_Building",
                 ShowBtnHelp: !1,
                 ShowIcon: !1,
                 ShowSprite: !1,
                 ShowScaleIcon: !1
             };
-        return r === Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusComplete ? (r = new Date((t?.CompleteTime ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond), [a, {
+        return r === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? (r = new Date((t?.CompleteTime ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond), [a, {
             LeftTextId: "PrefabTextItem_1724067072_Text",
             RightText: TimeUtil_1.TimeUtil.DateFormat3(r),
             ShowBtnHelp: !1,
@@ -75,10 +75,10 @@ class InfrastructureRoadPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecon
             ScaleIconPath: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourceConfig(InfrastructureDefine_1.difficultySpriteResourceId[e.Difficulty]).Path
         }]
     }
-    Dkf() {
+    R3f() {
         var e = this.LayoutContext.MarkItem,
             e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(e.MarkId);
-        ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e.Id)?.Status !== Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusComplete && (this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0), this.GetItem(8).SetUIActive(!0), e = Array.from(e.Requirement.entries()).sort((e, t) => e[0] - t[0]).map(([e, t]) => [{
+        ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e.Id)?.Status !== Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete && (this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0), this.GetItem(8).SetUIActive(!0), e = Array.from(e.Requirement.entries()).sort((e, t) => e[0] - t[0]).map(([e, t]) => [{
             ItemId: e,
             IncId: 0
         }, t]), this.RewardsView.RebuildRewardsByData(e), this.RewardsView.SetTitleNewTxt("PrefabTextItem_3987853903_Text"))
@@ -86,7 +86,7 @@ class InfrastructureRoadPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecon
     Nqe() {
         var e = this.LayoutContext.MarkItem,
             e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(e.MarkId);
-        ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e.Id)?.Status === Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusComplete ? this.GetItem(48).SetUIActive(!1) : (this.GetItem(48).SetUIActive(!0), this.GetText(49).ShowTextNew("PrefabTextItem_3953589534_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(50), e.EffectDes[0], e.FireExpReward.toString()))
+        ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e.Id)?.Status === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? this.GetItem(48).SetUIActive(!1) : (this.GetItem(48).SetUIActive(!0), this.GetText(49).ShowTextNew("PrefabTextItem_3953589534_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(50), e.EffectDes[0], e.FireExpReward.toString()))
     }
 }
 exports.InfrastructureRoadPanel = InfrastructureRoadPanel;

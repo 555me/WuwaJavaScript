@@ -42,5 +42,15 @@ class UiModel {
         var i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(e);
         if (i) return e = StringUtils_1.StringUtils.IsEmpty(i.Area) ? e : i.Area, this.ShowViewMap.get(e)
     }
-}(exports.UiModel = UiModel).HudMap = new Map, UiModel.NormalStack = new Stack_1.Stack, UiModel.PlotNormalStack = new Stack_1.Stack, UiModel.PopList = [], UiModel.FloatQueueMap = new Map, UiModel.ShowViewMap = new Map, UiModel.HideViewMap = new Map, UiModel.GuideList = [], UiModel.LoadingMap = new Map, UiModel.DebugMap = new Map, UiModel.NetWorkList = [], UiModel.tgr = new Set, UiModel.ResetToViewWhiteSet = new Set(["ReviveView"]), UiModel.IsInMainView = !1, UiModel.InNormalQueue = !1, UiModel.SeamlessStackWhileList = new Set(["BattleView"]), UiModel.MainViewName = "BattleView", UiModel.CanShowPlotViewWhiteList = new Set(["BattleView", "CommonGameMainView", "DangoAbyssWorldView", "PhantomArenaBattleDetailsView", "HonamiStoryTechnologyView", "LaHaiLuoCollectView", "LaHaiLuoCollectView"]);
+    static PeekNormalView(i = 0) {
+        if (!(UiModel.NormalStack.Size <= i)) {
+            var o = UiModel.NormalStack.Size - 1 - i;
+            let e = 0;
+            for (const t of UiModel.NormalStack) {
+                if (e === o) return t;
+                e++
+            }
+        }
+    }
+}(exports.UiModel = UiModel).HudMap = new Map, UiModel.NormalStack = new Stack_1.Stack, UiModel.PlotNormalStack = new Stack_1.Stack, UiModel.PopList = [], UiModel.FloatQueueMap = new Map, UiModel.ShowViewMap = new Map, UiModel.HideViewMap = new Map, UiModel.GuideList = [], UiModel.LoadingMap = new Map, UiModel.DebugMap = new Map, UiModel.NetWorkList = [], UiModel.tgr = new Set, UiModel.ResetToViewWhiteSet = new Set(["ReviveView"]), UiModel.IsInMainView = !1, UiModel.InNormalQueue = !1, UiModel.SeamlessStackWhileList = new Set(["BattleView"]), UiModel.MainViewName = "BattleView", UiModel.CanShowPlotViewWhiteList = new Set(["BattleView", "CommonGameMainView", "DangoAbyssWorldView", "PhantomArenaBattleDetailsView", "HonamiStoryTechnologyView", "LaHaiLuoCollectView", "LaHaiLuoCollectView", "DrinksSelectRoleView", "DrinksGameplayView", "DrinksShowView", "GuessJokerSelectRoleView"]);
 //# sourceMappingURL=UiModel.js.map

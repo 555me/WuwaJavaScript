@@ -18,11 +18,11 @@ class KscEntityHandle {
     }
     eWu() {
         var t;
-        return !!this.CreatureDataId && !!((t = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.CreatureDataId)) && t.Entity && this.Valid) && !!(t.Entity.GetComponent(3)?.Actor)?.D_GetTransform()
+        return !!this.CreatureDataId && !!((t = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.CreatureDataId)) && t.Entity && this.Valid) && !!(t.Entity.GetComponent(1)?.Owner)?.D_GetTransform()
     }
     SyncEntityLocation() {
         var t;
-        this.eWu() && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.CreatureDataId).Entity.GetComponent(3).Actor.D_GetTransform(), this.KscEntity.SetTransformByWorld(t))
+        this.eWu() && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.CreatureDataId).Entity.GetComponent(1).Owner.D_GetTransform(), this.KscEntity.SetTransformByWorld(t))
     }
 }
 exports.KscEntityHandle = KscEntityHandle;

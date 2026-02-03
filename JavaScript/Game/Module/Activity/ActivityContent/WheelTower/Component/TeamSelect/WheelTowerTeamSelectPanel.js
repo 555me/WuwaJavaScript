@@ -12,10 +12,10 @@ const UE = require("ue"),
     WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
 class WheelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnTeamSelectCallback = void 0, this.xqe = void 0, this.yvf = [], this.Dtf = () => {
+        super(...arguments), this.OnTeamSelectCallback = void 0, this.xqe = void 0, this.AMf = [], this.Grf = () => {
             var e = new WheelTowerTeamItem;
-            return e.OnToggleClickCallback = this.Utf, e
-        }, this.Utf = (e, t) => {
+            return e.OnToggleClickCallback = this.Frf, e
+        }, this.Frf = (e, t) => {
             this.OnTeamSelectCallback?.(e), this.xqe?.GetGenericLayout()?.RefreshWithoutDataSync(), this.xqe?.SelectGridProxy(t)
         }, this.eje = () => {
             ControllerHolder_1.ControllerHolder.EditFormationController.OpenEditFormationView(!1)
@@ -31,20 +31,20 @@ class WheelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.Dtf);
-        for (let e = 1; e <= EditFormationDefine_1.MAX_FORMATION_ID; e++) this.yvf.push(e);
-        this.xqe?.RefreshByData(this.yvf)
+        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.Grf);
+        for (let e = 1; e <= EditFormationDefine_1.MAX_FORMATION_ID; e++) this.AMf.push(e);
+        this.xqe?.RefreshByData(this.AMf)
     }
     Refresh() {
         var e = this.xqe.GetSelectedIndex();
-        this.xqe?.GetScrollItemByIndex(e)?.SetToggleForce(!1, !0), this.xqe?.RefreshByData(this.yvf)
+        this.xqe?.GetScrollItemByIndex(e)?.SetToggleForce(!1, !0), this.xqe?.RefreshByData(this.AMf)
     }
 }
 exports.WheelTowerTeamSelectPanel = WheelTowerTeamSelectPanel;
 class WheelTowerTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnToggleClickCallback = void 0, this.xtf = -1, this.Btf = [], this.N8e = () => {
-            this.OnToggleClickCallback?.(this.xtf, this.GridIndex)
+        super(...arguments), this.OnToggleClickCallback = void 0, this.Nrf = -1, this.Vrf = [], this.N8e = () => {
+            this.OnToggleClickCallback?.(this.Nrf, this.GridIndex)
         }
     }
     OnRegisterComponent() {
@@ -61,16 +61,16 @@ class WheelTowerTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
     async OnBeforeStartAsync() {
         var e = [],
             t = new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem,
-            t = (this.Btf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem),
-            t = (this.Btf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem);
-        this.Btf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
+            t = (this.Vrf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem),
+            t = (this.Vrf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem);
+        this.Vrf.push(t), e.push(t.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         const e = this.GetExtendToggle(0);
         e?.CanExecuteChange.Bind(() => 0 === e.ToggleState)
     }
     Refresh(e, t, i) {
-        this.xtf = e;
+        this.Nrf = e;
         const r = [];
         for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) r.push(0);
         var s = ModelManager_1.ModelManager.EditFormationModel.GetFormationData(e);
@@ -78,7 +78,7 @@ class WheelTowerTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
             h = (s?.GetRoleDataMapWithTrial(!1).forEach(e => {
                 r[o] = e.ConfigId, o++
             }), r.forEach((e, t) => {
-                this.Btf[t].Refresh(e, !1, t)
+                this.Vrf[t].Refresh(e, !1, t)
             }), "");
         h = 9 < e ? e.toString() : "0" + e, this.GetText(1)?.SetText(h)
     }

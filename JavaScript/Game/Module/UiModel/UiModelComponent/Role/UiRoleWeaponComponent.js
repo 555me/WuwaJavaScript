@@ -1,11 +1,11 @@
 "use strict";
 var __decorate = this && this.__decorate || function(e, t, i, s) {
-    var n, o = arguments.length,
-        h = o < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    var o, n = arguments.length,
+        h = n < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, s);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(n = e[a]) && (h = (o < 3 ? n(h) : 3 < o ? n(t, i, h) : n(t, i)) || h);
-    return 3 < o && h && Object.defineProperty(t, i, h), h
+        for (var a = e.length - 1; 0 <= a; a--)(o = e[a]) && (h = (n < 3 ? o(h) : 3 < n ? o(t, i, h) : o(t, i)) || h);
+    return 3 < n && h && Object.defineProperty(t, i, h), h
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -22,14 +22,11 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     WeaponSkinDefine_1 = require("../../../Skin/Tab/Weapon/WeaponSkinDefine"),
     UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
     UiModelUtil_1 = require("../../UiModelUtil"),
-    UiModelComponentBase_1 = require("../UiModelComponentBase");
+    UiModelComponentBase_1 = require("../UiModelComponentBase"),
+    UiModelComponentInterface_1 = require("../UiModelComponentInterface");
 let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.ywr = void 0, this.mBr = void 0, this.n$t = void 0, this.Jwr = void 0, this.yBr = void 0, this.nxl = WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, this.IBr = new Array, this.TBr = 0, this.LBr = new Array, this.DBr = new Array, this.NFm = new Array, this.Dwr = e => {
-            this.SetDitherEffect(e)
-        }, this.Twr = t => {
-            for (let e = 0; e < this.NFm.length; e++) this.NFm[e] && t ? this.ShowWeaponByIndex(e) : this.HideWeaponByIndex(e)
-        }, this.OnRoleIdChange = () => {
+        super(...arguments), this.ywr = void 0, this.mBr = void 0, this.n$t = void 0, this.Jwr = void 0, this.yBr = void 0, this.nxl = WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, this.IBr = new Array, this.TBr = 0, this.LBr = new Array, this.DBr = new Array, this.s3m = new Array, this.OnRoleIdChange = () => {
             this.RefreshWeaponCase(), this.HideAllWeapon(), this.ResetWeaponStatesOnRole();
             var e = this.mBr.RoleDataId,
                 t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e),
@@ -39,28 +36,34 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
             this.AttachWeaponToRole()
         }, this.OnAnsBegin = e => {
             var t = e.Index;
-            0 <= t && t < this.NFm.length ? this.NFm[t] = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "武器Ans索引错误", ["index", t]), this.ShowWeaponByIndex(t, e.ShowMaterialController), FNameUtil_1.FNameUtil.IsEmpty(e.HangSocketName) || this.fMl(t, e.HangSocketName), e.Transform && this.SetWeaponTransformByIndex(t, e.Transform)
+            0 <= t && t < this.s3m.length ? this.s3m[t] = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "武器Ans索引错误", ["index", t]), this.ShowWeaponByIndex(t, e.ShowMaterialController), FNameUtil_1.FNameUtil.IsEmpty(e.HangSocketName) || this.fMl(t, e.HangSocketName), e.Transform && this.SetWeaponTransformByIndex(t, e.Transform)
         }, this.OnAnsEnd = e => {
             var t = e.Index;
-            0 <= t && t < this.NFm.length ? this.NFm[t] = !1 : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "武器Ans索引错误", ["index", t]), this.HideWeaponByIndex(e.Index, e.HideEffect), FNameUtil_1.FNameUtil.IsEmpty(e.HangSocketName) || this.fMl(e.Index, void 0)
+            0 <= t && t < this.s3m.length ? this.s3m[t] = !1 : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "武器Ans索引错误", ["index", t]), this.HideWeaponByIndex(e.Index, e.HideEffect), FNameUtil_1.FNameUtil.IsEmpty(e.HangSocketName) || this.fMl(e.Index, void 0)
         }
     }
     OnInit() {
         this.mBr = this.Owner.CheckGetComponent(13), this.ywr = this.Owner.CheckGetComponent(0), this.n$t = this.Owner.CheckGetComponent(1), this.Jwr = this.Owner.CheckGetComponent(6)
     }
     OnStart() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.OnRoleMeshLoadComplete), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete, this.OnRoleMeshLoadComplete), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleDataIdChange, this.OnRoleIdChange), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetDitherEffect, this.Dwr), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, this.Twr), this.Jwr?.RegisterAnsTrigger("UiWeaponAnsContext", this.OnAnsBegin, this.OnAnsEnd)
+        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.OnRoleMeshLoadComplete), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete, this.OnRoleMeshLoadComplete), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleDataIdChange, this.OnRoleIdChange), this.Jwr?.RegisterAnsTrigger("UiWeaponAnsContext", this.OnAnsBegin, this.OnAnsEnd)
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.OnRoleMeshLoadComplete), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete, this.OnRoleMeshLoadComplete), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleDataIdChange, this.OnRoleIdChange), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetDitherEffect, this.Dwr), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, this.Twr);
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.OnRoleMeshLoadComplete), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete, this.OnRoleMeshLoadComplete), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleDataIdChange, this.OnRoleIdChange);
         for (const e of this.IBr) SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(e)
+    }
+    OnModelDitherEffectChange(e) {
+        this.SetDitherEffect(e)
+    }
+    OnModelVisibleChange(t) {
+        for (let e = 0; e < this.s3m.length; e++) this.s3m[e] && t ? this.ShowWeaponByIndex(e) : this.HideWeaponByIndex(e)
     }
     Refresh() {
         var t = this.yBr.GetModels(this.nxl);
         this.TBr = t.length;
         for (let e = this.IBr.length; e < this.TBr; e++) {
             var i = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(2);
-            this.IBr.push(i), this.DBr.push(0), this.NFm.push(!1), this.HideWeaponByIndex(e)
+            this.IBr.push(i), this.DBr.push(0), this.s3m.push(!1), this.HideWeaponByIndex(e)
         }
         for (let e = 0; e < this.TBr; e++) {
             var s = this.IBr[e].Model;
@@ -80,7 +83,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
         for (let e = 0; e < this.IBr.length; e++) this.HideWeaponByIndex(e, t)
     }
     ResetWeaponStatesOnRole() {
-        for (let e = 0; e < this.NFm.length; e++) this.NFm[e] = !1
+        for (let e = 0; e < this.s3m.length; e++) this.s3m[e] = !1
     }
     ShowWeaponByIndex(e, t = !1) {
         var i, s;
@@ -127,15 +130,15 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
         this.TBr = t.length;
         for (let e = this.IBr.length; e < this.TBr; e++) {
             var i = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(2);
-            this.IBr.push(i), this.DBr.push(0), this.NFm.push(!1), this.HideWeaponByIndex(e)
+            this.IBr.push(i), this.DBr.push(0), this.s3m.push(!1), this.HideWeaponByIndex(e)
         }
         let s = 0;
-        var n = () => {
+        var o = () => {
             ++s >= this.TBr && e?.()
         };
         for (let e = 0; e < this.TBr; e++) {
-            var o = this.IBr[e].Model;
-            o.CheckGetComponent(0)?.ModelConfigId !== t[e] && o.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, n)
+            var n = this.IBr[e].Model;
+            n.CheckGetComponent(0)?.ModelConfigId !== t[e] && n.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, o)
         }
     }
     HasWeapon() {
@@ -151,5 +154,5 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
         return this.TBr
     }
 };
-UiRoleWeaponComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(17)], UiRoleWeaponComponent), exports.UiRoleWeaponComponent = UiRoleWeaponComponent;
+UiRoleWeaponComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(17)], UiRoleWeaponComponent), exports.UiRoleWeaponComponent = UiRoleWeaponComponent;
 //# sourceMappingURL=UiRoleWeaponComponent.js.map

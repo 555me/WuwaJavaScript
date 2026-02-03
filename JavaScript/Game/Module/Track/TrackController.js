@@ -33,18 +33,18 @@ class TrackController extends ControllerBase_1.ControllerBase {
     static SetInteractSpotOccupied(e, r, t) {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetInteractSpotOccupied, e, r, t)
     }
-    static znf() {
+    static ghf() {
         var e, r, t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id;
         !t || !(e = ModelManager_1.ModelManager.MapModel.GetCurTrackMark()) || 12 === e.MarkType || !(e = ModelManager_1.ModelManager.TrackModel.GetTrackData(2, e.MarkId)) || (r = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id)) && r.InstanceDungeonId !== t || (r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.Id)) && r.InstanceDungeonId !== t || (e.TrackTarget instanceof UE.Actor ? e.TrackTarget.IsValid() || this.EndTrack(2, e.Id) : "number" == typeof e.TrackTarget && ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(ModelManager_1.ModelManager.GameModeModel.MapId, e.TrackTarget) || this.EndTrack(2, e.Id))
     }
 }
 exports.TrackController = TrackController, (_a = TrackController).gRo = r => {
     if (r) {
-        var t = r.GetComponent(169);
+        var t = r.GetComponent(171);
         if (t?.Valid && "Compass" !== t.TrackConfigType) {
             var n = r.GetComponent(1).CreatureData.GetPbEntityInitData(),
                 a = (0, IComponent_1.getComponent)(n.ComponentsData, "InteractComponent"),
-                e = r.GetComponent(206);
+                e = r.GetComponent(208);
             if (!e || !e.HasTag(1196894179)) {
                 let e = 3;
                 a && (e = a.Range / 100), TrackController.StartTrack({
@@ -64,6 +64,6 @@ exports.TrackController = TrackController, (_a = TrackController).gRo = r => {
 }, TrackController.fRo = e => {
     TrackController.EndTrack(3, e.Id)
 }, TrackController.o1m = () => {
-    _a.znf()
+    _a.ghf()
 };
 //# sourceMappingURL=TrackController.js.map

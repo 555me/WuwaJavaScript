@@ -52,5 +52,5 @@ let LevelQteComponent = LevelQteComponent_1 = class LevelQteComponent extends En
         return e.ClientExecuteActions = !0, e
     }
 };
-LevelQteComponent = LevelQteComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(292)], LevelQteComponent), exports.LevelQteComponent = LevelQteComponent;
+LevelQteComponent = LevelQteComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(294)], LevelQteComponent), exports.LevelQteComponent = LevelQteComponent;
 //# sourceMappingURL=LevelQteComponent.js.map

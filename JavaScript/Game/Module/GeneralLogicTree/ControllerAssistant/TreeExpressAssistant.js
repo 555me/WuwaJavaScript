@@ -76,7 +76,7 @@ class TreeExpressAssistant extends ControllerAssistantBase_1.ControllerAssistant
                     break;
                 case IQuest_1.EQuestScheduleType.EntityHP:
                     var i, s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId);
-                    s && (s = s.Entity.GetComponent(182)) && (i = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n), r = Math.floor(i / s * ONE_HUNDRED))
+                    s && (s = s.Entity.GetComponent(184)) && (i = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n), r = Math.floor(i / s * ONE_HUNDRED))
             }
         }
         return r
@@ -85,66 +85,70 @@ class TreeExpressAssistant extends ControllerAssistantBase_1.ControllerAssistant
         let i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r);
         var o = e;
         if (o) {
-            switch (o.Type) {
-                case IQuest_1.EQuestScheduleType.ChildQuestCompleted:
-                    var n = o;
-                    i = n.TitlePreState && a ? this.GetNodeTrackText(t, n.ChildQuestId, n.TitlePreState?.TidPreStateTitle, n.Vars, n.OnlyShowWhileRunning) : this.GetNodeTrackText(t, n.ChildQuestId, r, n.Vars, n.OnlyShowWhileRunning);
-                    break;
-                case IQuest_1.EQuestScheduleType.TimeLeft:
-                    i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r), o.ShowTime && (n = this.GetQCount(t, e), i = i.replace("{q_count}", "" + n));
-                    break;
-                case IQuest_1.EQuestScheduleType.EntityHP:
-                    i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r);
-                    n = this.GetQCount(t, e);
-                    i = i.replace("{q_count}", n + "%");
-                    break;
-                case IQuest_1.EQuestScheduleType.ChildQuestCompletedCount: {
-                    var l = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
-                    if (!l) break;
-                    var n = PublicUtil_1.PublicUtil.GetConfigTextByKey(r),
-                        c = o.AssociatedChildQuestIds,
-                        _ = c.length;
-                    let e = 0;
-                    for (const M of c) l.GetNode(M)?.IsSuccess && e++;
-                    i = `${n}(${e}/${_})`;
-                    break
-                }
-                case IQuest_1.EQuestScheduleType.Score:
-                    i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r);
-                    c = this.Okn(ModelManager_1.ModelManager.ScoreModel.GetCurrentScore()?.toString());
-                    i = (i = i.replace("{currentScore}", "" + c)).replace("{targetScore}", "" + ModelManager_1.ModelManager.ScoreModel.GetTargetScore());
-                    break;
-                case IQuest_1.EQuestScheduleType.TowerChallengeTitle:
-                    ModelManager_1.ModelManager.TowerModel.CheckInTower() && (i = ModelManager_1.ModelManager.TowerModel.GetCurrentFloorName());
-                    break;
-                case IQuest_1.EQuestScheduleType.Var:
-                    n = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
-                    n && (i = this.rr1(r, o.Var, void 0 !== o.ShowAsWordArt, LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(n.BtType, n.TreeIncId, n.TreeConfigId)));
-                    break;
-                case IQuest_1.EQuestScheduleType.MultiVar:
-                case IQuest_1.EQuestScheduleType.Condition:
-                    var u = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
-                    if (u) {
-                        _ = o.Vars;
-                        if (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r), _ && 0 !== _.length) {
-                            var v = o?.ShowAsWordArt;
-                            for (const h of _) i = this.p2_(i, h, void 0 !== v, LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(u.BtType, u.TreeIncId, u.TreeConfigId))
-                        }
+            const u = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
+            if (!0 !== u?.BindingExpressionHolder?.IsValid()) {
+                switch (o.Type) {
+                    case IQuest_1.EQuestScheduleType.ChildQuestCompleted:
+                        var n = o;
+                        i = n.TitlePreState && a ? this.GetNodeTrackText(t, n.ChildQuestId, n.TitlePreState?.TidPreStateTitle, n.Vars, n.OnlyShowWhileRunning) : this.GetNodeTrackText(t, n.ChildQuestId, r, n.Vars, n.OnlyShowWhileRunning);
+                        break;
+                    case IQuest_1.EQuestScheduleType.TimeLeft:
+                        i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r), o.ShowTime && (n = this.GetQCount(t, e), i = i.replace("{q_count}", "" + n));
+                        break;
+                    case IQuest_1.EQuestScheduleType.EntityHP:
+                        i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r);
+                        n = this.GetQCount(t, e);
+                        i = i.replace("{q_count}", n + "%");
+                        break;
+                    case IQuest_1.EQuestScheduleType.ChildQuestCompletedCount: {
+                        const u = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
+                        if (!u) break;
+                        var n = PublicUtil_1.PublicUtil.GetConfigTextByKey(r),
+                            l = o.AssociatedChildQuestIds,
+                            c = l.length;
+                        let e = 0;
+                        for (const v of l) u.GetNode(v)?.IsSuccess && e++;
+                        i = `${n}(${e}/${c})`;
+                        break
                     }
-                    break;
-                case IQuest_1.EQuestScheduleType.ProgressValue:
-                    var c = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o.TargetProgressEntity);
-                    c ? (n = c.Entity.GetComponent(138), i = n ? (_ = n.GetProgressData()?.CurrentValue ?? 0, n = 0 === (c = n.GetProgressData()?.MaxValue ?? 0) ? 0 : Math.round(_ / c * 100), c = Math.round(_), (i = (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r)).replace("{percent}", n + "%")).replace("{real_progress}", "" + c)) : "") : i = "";
-                    break;
-                case IQuest_1.EQuestScheduleType.DistanceValue:
-                    var _ = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
-                    _ && (n = Vector_1.Vector.Create(o.Pos.X ?? 0, o.Pos.Y ?? 0, o.Pos.Z ?? 0), c = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Meter"), _ = Math.round(.01 * Vector_1.Vector.Dist2D(_, n)), n = StringUtils_1.StringUtils.Format(c, _.toString()), i += n)
+                    case IQuest_1.EQuestScheduleType.Score:
+                        i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r);
+                        l = this.Okn(ModelManager_1.ModelManager.ScoreModel.GetCurrentScore()?.toString());
+                        i = (i = i.replace("{currentScore}", "" + l)).replace("{targetScore}", "" + ModelManager_1.ModelManager.ScoreModel.GetTargetScore());
+                        break;
+                    case IQuest_1.EQuestScheduleType.TowerChallengeTitle:
+                        ModelManager_1.ModelManager.TowerModel.CheckInTower() && (i = ModelManager_1.ModelManager.TowerModel.GetCurrentFloorName());
+                        break;
+                    case IQuest_1.EQuestScheduleType.Var: {
+                        const u = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
+                        if (!u) break;
+                        i = this.rr1(r, o.Var, void 0 !== o.ShowAsWordArt, LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(u.BtType, u.TreeIncId, u.TreeConfigId));
+                        break
+                    }
+                    case IQuest_1.EQuestScheduleType.MultiVar:
+                    case IQuest_1.EQuestScheduleType.Condition: {
+                        const u = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
+                        if (!u) break;
+                        n = o.Vars;
+                        if (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r), !n || 0 === n.length) break;
+                        var _ = o?.ShowAsWordArt;
+                        for (const M of n) i = this.p2_(i, M, void 0 !== _, LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(u.BtType, u.TreeIncId, u.TreeConfigId));
+                        break
+                    }
+                    case IQuest_1.EQuestScheduleType.ProgressValue:
+                        var c = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o.TargetProgressEntity);
+                        c ? (l = c.Entity.GetComponent(140), i = l ? (n = l.GetProgressData()?.CurrentValue ?? 0, l = 0 === (c = l.GetProgressData()?.MaxValue ?? 0) ? 0 : Math.round(n / c * 100), c = Math.round(n), (i = (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(r)).replace("{percent}", l + "%")).replace("{real_progress}", "" + c)) : "") : i = "";
+                        break;
+                    case IQuest_1.EQuestScheduleType.DistanceValue:
+                        n = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
+                        n && (l = Vector_1.Vector.Create(o.Pos.X ?? 0, o.Pos.Y ?? 0, o.Pos.Z ?? 0), c = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Meter"), n = Math.round(.01 * Vector_1.Vector.Dist2D(n, l)), l = StringUtils_1.StringUtils.Format(c, n.toString()), i += l)
+                }
+                for (const h of s ?? []) i = i.replace(`{${h.PlaceHolderName}}`, this.TCf(h.BindingProgressType))
             }
-            for (const d of s ?? []) i = i.replace(`{${d.PlaceHolderName}}`, this.igf(d.BindingProgressType))
         }
         return i
     }
-    static igf(e) {
+    static TCf(e) {
         return e.Type !== IQuest_1.EBindingProgressType.PlayerHavingItemCount ? "" : (e = e.ItemId, ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e).toString())
     }
     static rr1(e, t, r, a) {
@@ -215,7 +219,7 @@ class TreeExpressAssistant extends ControllerAssistantBase_1.ControllerAssistant
                 break;
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay:
-                r && this._Yt(t)
+                r ? ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t)?.GetBlackBoard()?.IsTrackBoundToParent ? this.TryReleaseExpressionOccupation(t) : this._Yt(t) : this.TryReleaseExpressionOccupation(t)
         }
     }
     static _Yt(e) {

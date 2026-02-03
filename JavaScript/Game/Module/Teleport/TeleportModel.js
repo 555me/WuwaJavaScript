@@ -34,54 +34,54 @@ class TeleportContext {
     }
     static CreateContext(e) {
         e = new TeleportContext(e);
-        return this.Axf += 1, e.TeleportContextId = this.Axf, e
+        return this.vFf += 1, e.TeleportContextId = this.vFf, e
     }
     InitSeamlessContext() {
         this.SeamlessConfig = new SeamlessTravelDefine_1.SeamlessTravelContext, this.SeamlessConfig.ParseConfig(this.Option.R$s), this.ScreenEffectStarted = new GameModePromise_1.GameModePromise, this.ScreenEffectEnded = new GameModePromise_1.GameModePromise, this.SceneEffectStarted = new GameModePromise_1.GameModePromise, this.SceneEffectEnded = new GameModePromise_1.GameModePromise, this.LeastTimeFinished = new GameModePromise_1.GameModePromise, this.TreadmillLoaded = new GameModePromise_1.GameModePromise, this.TreadmillAppeared = new GameModePromise_1.GameModePromise, this.TreadmillDisappeared = new GameModePromise_1.GameModePromise, this.PostProcessBlendedIn = new GameModePromise_1.GameModePromise, this.PostProcessBlendedOut = new GameModePromise_1.GameModePromise, this.KiteAppeared = new GameModePromise_1.GameModePromise
     }
-}(exports.TeleportContext = TeleportContext).Axf = 0;
+}(exports.TeleportContext = TeleportContext).vFf = 0;
 class TeleportModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.kxf = [], this.Dxf = void 0, this.Uxf = void 0, this.atg = void 0, this.xxf = void 0, this.Bxe = void 0, this.htg = void 0, this.ltg = void 0, this.Bxf = !0
+        super(...arguments), this.IFf = [], this.yFf = void 0, this.SFf = void 0, this.yAg = void 0, this.MFf = void 0, this.Bxe = void 0, this.SAg = void 0, this.MAg = void 0, this.EFf = !0
     }
     get TeleportContext() {
-        if (0 !== this.kxf.length) return this.kxf[this.kxf.length - 1]
+        if (0 !== this.IFf.length) return this.IFf[this.IFf.length - 1]
     }
     get IsTeleport() {
-        return 0 < this.kxf.length
+        return 0 < this.IFf.length
     }
     get StartPosition() {
-        return this.Dxf
+        return this.yFf
     }
     get StartRotation() {
-        return this.Uxf
+        return this.SFf
     }
     get StartGravityDirect() {
-        return this.atg
+        return this.yAg
     }
     get TargetPosition() {
-        return this.xxf
+        return this.MFf
     }
     get TargetRotation() {
         return this.Bxe
     }
     get TargetGravityDirect() {
-        return this.htg
+        return this.SAg
     }
     get CameraStartRotation() {
-        return this.ltg
+        return this.MAg
     }
     SetAllowTeleportByUi(e, t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送: 设置是否允许UI发起传送", ["AllowTeleport", e], ["Reason", t]), this.Bxf = e
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送: 设置是否允许UI发起传送", ["AllowTeleport", e], ["Reason", t]), this.EFf = e
     }
     get AllowTeleportByUi() {
-        return this.Bxf
+        return this.EFf
     }
     OnInit() {
-        return this.Dxf = Vector_1.Vector.Create(), this.xxf = Vector_1.Vector.Create(), this.Uxf = Rotator_1.Rotator.Create(), this.ltg = Rotator_1.Rotator.Create(), this.Bxe = Rotator_1.Rotator.Create(), this.atg = Vector_1.Vector.Create(), this.htg = Vector_1.Vector.Create(), !0
+        return this.yFf = Vector_1.Vector.Create(), this.MFf = Vector_1.Vector.Create(), this.SFf = Rotator_1.Rotator.Create(), this.MAg = Rotator_1.Rotator.Create(), this.Bxe = Rotator_1.Rotator.Create(), this.yAg = Vector_1.Vector.Create(), this.SAg = Vector_1.Vector.Create(), !0
     }
     OnClear() {
-        return this.Dxf = void 0, this.xxf = void 0, this.Uxf = void 0, this.ltg = void 0, this.Bxe = void 0, this.atg = void 0, !(this.htg = void 0)
+        return this.yFf = void 0, this.MFf = void 0, this.SFf = void 0, this.MAg = void 0, this.Bxe = void 0, this.yAg = void 0, !(this.SAg = void 0)
     }
     OnLeaveLevel() {
         return this.SetAllowTeleportByUi(!0, "OnLeaveLevel"), !0
@@ -91,14 +91,14 @@ class TeleportModel extends ModelBase_1.ModelBase {
         return !!(this.TeleportContext && this.TeleportContext.IsInSeamlessTeleport && this.TeleportContext.KeepMovementMode?.IsActive) && (e = (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.MoveComp?.CharacterMovement)?.MovementMode, t = t?.CustomMovementMode, void 0 !== e) && void 0 !== t && this.TeleportContext.KeepMovementMode.TargetMovementMode === e && this.TeleportContext.KeepMovementMode.TargetCustomMode === t
     }
     CreateContext(e) {
-        0 < this.kxf.length && Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 79, "传送: 尝试在传送过程中再次发起传送, 需要关注");
+        0 < this.IFf.length && Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 79, "传送: 尝试在传送过程中再次发起传送, 需要关注");
         e = TeleportContext.CreateContext(e);
-        return this.kxf.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送: 创建上下文", ["TeleportContextId", e.TeleportContextId], ["ClientReason", e.ClientReason], ["ServerReason", e.ServerReason]), e
+        return this.IFf.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送: 创建上下文", ["TeleportContextId", e.TeleportContextId], ["ClientReason", e.ClientReason], ["ServerReason", e.ServerReason]), e
     }
     RemoveContext(t) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送: 移除上下文", ["TeleportContextId", t.TeleportContextId]);
-        for (let e = 0; e < this.kxf.length; e++)
-            if (this.kxf[e] === t) return void this.kxf.splice(e);
+        for (let e = 0; e < this.IFf.length; e++)
+            if (this.IFf[e] === t) return void this.IFf.splice(e);
         Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 79, "传送: 移除上下文失败", ["TeleportContextId", t.TeleportContextId])
     }
 }

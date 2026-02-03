@@ -5,10 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 class RoleDevPhantomSuitItemData {
     constructor() {
-        this.fvd = 0, this.JGi = 0, this.vMm = void 0
+        this.fvd = 0, this.JGi = 0, this.MMm = void 0
     }
     Init(t, e, r) {
-        this.fvd = t, this.JGi = e, this.vMm = r
+        this.fvd = t, this.JGi = e, this.MMm = r
     }
     get SuitId() {
         return this.fvd
@@ -17,10 +17,10 @@ class RoleDevPhantomSuitItemData {
         return this.JGi
     }
     get UseRate() {
-        return this.vMm?.GetUsage() ?? 0
+        return this.MMm?.GetUsage() ?? 0
     }
     get UseRateText() {
-        return this.vMm?.GetUsageText() ?? ""
+        return this.MMm?.GetUsageText() ?? ""
     }
     get FetterGroupConfig() {
         return ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetFetterGroupById(this.fvd)

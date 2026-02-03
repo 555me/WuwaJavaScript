@@ -21,7 +21,7 @@ let CharacterPartScanComponent = class CharacterPartScanComponent extends Entity
         super(...arguments), this.ljr = void 0, this.n$t = void 0, this._jr = void 0
     }
     OnInit() {
-        return this.ljr = this.Entity.GetComponent(72), this.n$t = this.Entity.GetComponent(3), this._jr = this.n$t.Actor.CharRenderingComponent, !0
+        return this.ljr = this.Entity.GetComponent(74), this.n$t = this.Entity.GetComponent(3), this._jr = this.n$t.Actor.CharRenderingComponent, !0
     }
     ShowScanEffect() {
         if (this.ljr.IsMultiPart)
@@ -31,5 +31,5 @@ let CharacterPartScanComponent = class CharacterPartScanComponent extends Entity
             }
     }
 };
-CharacterPartScanComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(73)], CharacterPartScanComponent), exports.CharacterPartScanComponent = CharacterPartScanComponent;
+CharacterPartScanComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(75)], CharacterPartScanComponent), exports.CharacterPartScanComponent = CharacterPartScanComponent;
 //# sourceMappingURL=CharacterPartScanComponent.js.map

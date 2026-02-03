@@ -70,6 +70,9 @@ class DeviceRenderFeature {
     get Raytracing() {
         return this.raytracing()
     }
+    get LoadingRangeScale() {
+        return this.loadingrangescale()
+    }
     get OtherCommand() {
         return this.othercommand()
     }
@@ -163,8 +166,12 @@ class DeviceRenderFeature {
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
+    loadingrangescale() {
+        var t = this.J7.__offset(this.z7, 46);
+        return t ? this.J7.readInt32(this.z7 + t) : 100
+    }
     othercommand(t) {
-        var i = this.J7.__offset(this.z7, 46),
+        var i = this.J7.__offset(this.z7, 48),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

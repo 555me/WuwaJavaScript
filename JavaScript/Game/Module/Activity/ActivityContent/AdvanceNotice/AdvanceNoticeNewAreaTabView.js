@@ -12,7 +12,8 @@ class AdvanceNoticeNewAreaTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoti
             [0, UE.UITexture],
             [1, UE.UIText],
             [2, UE.UIText],
-            [3, UE.UIText]
+            [3, UE.UIText],
+            [4, UE.UIScrollViewWithScrollbarComponent]
         ]
     }
     RefreshView() {

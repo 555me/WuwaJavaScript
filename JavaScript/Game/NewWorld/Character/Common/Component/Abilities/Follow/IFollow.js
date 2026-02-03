@@ -8,6 +8,7 @@ exports.playerFollowerPriority = new Map([
     [Protocol_1.Aki.Protocol.Summon.tJs.Proto_EPlayerFollowerExploreSkill, 100],
     [Protocol_1.Aki.Protocol.Summon.tJs.Proto_EPlayerFollowerAuxiliary, 98],
     [Protocol_1.Aki.Protocol.Summon.tJs.Proto_EPlayerFollowerSpecialItem, 99],
+    [666, 97],
     [Protocol_1.Aki.Protocol.Summon.tJs.Proto_EPlayerFollowerMotor, 99999]
 ]), exports.PRIORITY_VEHICLE = 103, exports.WAIT_FOLLOWER_TIME = 9e4;
 class PlayerFollowerInfo {

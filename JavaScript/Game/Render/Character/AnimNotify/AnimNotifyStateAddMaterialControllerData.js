@@ -6,7 +6,10 @@ const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
     TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter"),
-    TsUiSceneRoleActor_1 = require("../../../Module/UiComponent/TsUiSceneRoleActor");
+    TsUiSceneRoleActor_1 = require("../../../Module/UiComponent/TsUiSceneRoleActor"),
+    UiModelUtil_1 = require("../../../Module/UiModel/UiModelUtil"),
+    TsBaseVehicle_1 = require("../../../NewWorld/Vehicle/TsBaseVehicle"),
+    TsAnimNotifyUtils_1 = require("../../../Utils/TsAnimNotifyUtils");
 class MaterialControllerData {
     constructor() {
         this.HandleId = -1, this.CharRenderingComponent = void 0
@@ -15,26 +18,20 @@ class MaterialControllerData {
 const materialControllerStateHandleMap = new Map;
 class AnimNotifyStateAddMaterialControllerData extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.MaterialAssetData = void 0
+        super(...arguments), this.MaterialAssetData = void 0, this.NeedAnyTag = !1, this.PlayNeedTags = void 0, this.TagCheckWithOwner = !1
     }
     Constructor() {}
-    K2_NotifyBegin(r, a, e) {
-        let o = -1;
-        if (this.IsAllValid(r, a)) {
-            a = r.GetOwner();
-            if (a) {
+    K2_NotifyBegin(r, e, t) {
+        let i = -1;
+        if (this.IsAllValid(r, e)) {
+            e = r.GetOwner();
+            if (e && (!(e instanceof UE.TsUiSceneRoleActor_C || e instanceof UE.TsSkeletalObserver_C) || this.UiModelTagsCheck(e))) {
                 let t = void 0;
-                if (a instanceof UE.TsBaseCharacter_C) {
-                    (t = a.CharRenderingComponent).CheckInit() || t.Init(a.RenderType);
-                    let e = void 0;
-                    var i = (e = a instanceof TsBaseCharacter_1.default ? a.CharacterActorComponent?.GetReplaceEffect(UE.KismetSystemLibrary.GetPathName(this.MaterialAssetData)) : e) ? ResourceSystem_1.ResourceSystem.Load(e, UE.PD_CharacterControllerData_C) : this.MaterialAssetData;
-                    o = t.AddMaterialControllerDataWithAnimObject(i, r, void 0)
-                } else o = a instanceof TsUiSceneRoleActor_1.default ? a.Model.CheckGetComponent(5).AddRenderingMaterialWithAnimObject(this.MaterialAssetData, r) : ((t = a.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || ((t = a.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8), t.SetLogicOwner(a)), t.AddMaterialControllerDataWithAnimObject(this.MaterialAssetData, r, void 0));
-                if (0 <= o) {
+                if (0 <= (i = e instanceof TsBaseCharacter_1.default || e instanceof TsBaseVehicle_1.default ? ((t = e.CharRenderingComponent).CheckInit() || t.Init(e.RenderType), o = void 0, o = (o = e.GetEntityNoBlueprint()?.GetComponent(1)?.GetReplaceEffect(UE.KismetSystemLibrary.GetPathName(this.MaterialAssetData))) ? ResourceSystem_1.ResourceSystem.Load(o, UE.PD_CharacterControllerData_C) : this.MaterialAssetData, t.AddMaterialControllerDataWithAnimObject(o, r, void 0)) : e instanceof TsUiSceneRoleActor_1.default ? e.Model.CheckGetComponent(5).AddRenderingMaterialWithAnimObject(this.MaterialAssetData, r) : ((t = e.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || ((t = e.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8), t.SetLogicOwner(e)), t.AddMaterialControllerDataWithAnimObject(this.MaterialAssetData, r, void 0)))) {
                     let e = materialControllerStateHandleMap.get(r);
                     e || (e = new Map, materialControllerStateHandleMap.set(r, e));
-                    i = new MaterialControllerData;
-                    return i.HandleId = o, i.CharRenderingComponent = t, e.set(this, i), !0
+                    var o = new MaterialControllerData;
+                    return o.HandleId = i, o.CharRenderingComponent = t, e.set(this, o), !0
                 }
             }
         }
@@ -43,14 +40,14 @@ class AnimNotifyStateAddMaterialControllerData extends UE.KuroAnimNotifyState {
     K2_NotifyEnd(e, t) {
         var r = materialControllerStateHandleMap.get(e);
         if (!r) return !0;
-        var a = r.get(this);
-        if (!a) return !0;
+        var i = r.get(this);
+        if (!i) return !0;
         r.delete(this), r.size || materialControllerStateHandleMap.delete(e);
         r = e.GetOwner();
         if (r) try {
-            return r instanceof TsUiSceneRoleActor_1.default ? r.Model.CheckGetComponent(5).RemoveRenderingMaterialWithEnding(a.HandleId) : a.CharRenderingComponent?.RemoveMaterialControllerDataWithEnding(a.HandleId), !0
+            return r instanceof TsUiSceneRoleActor_1.default ? r.Model.CheckGetComponent(5).RemoveRenderingMaterialWithEnding(i.HandleId) : i.CharRenderingComponent?.RemoveMaterialControllerDataWithEnding(i.HandleId), !0
         } catch {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", e?.GetOwner()?.GetName()], ["动画", t?.GetName()], ["handleId", a.HandleId])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", e?.GetOwner()?.GetName()], ["动画", t?.GetName()], ["handleId", i.HandleId])
         }
         return !1
     }
@@ -60,6 +57,10 @@ class AnimNotifyStateAddMaterialControllerData extends UE.KuroAnimNotifyState {
     GetNotifyName() {
         var e = this.MaterialAssetData.GetName();
         return e && "" !== e ? "材质控制器:" + UE.BlueprintPathsLibrary.GetBaseFilename(e, !0) : "材质控制器"
+    }
+    UiModelTagsCheck(e) {
+        e = UiModelUtil_1.UiModelUtil.GetSelfAndOwnerComponents(e, 7, this.TagCheckWithOwner);
+        return 0 === e.length || e.some(e => TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag, this.PlayNeedTags, e.ContainsTagById.bind(e)))
     }
 }
 exports.default = AnimNotifyStateAddMaterialControllerData;

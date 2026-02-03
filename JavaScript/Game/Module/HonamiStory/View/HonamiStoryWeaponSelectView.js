@@ -25,7 +25,7 @@ const UE = require("ue"),
     HonamiStoryWeaponTagItem_1 = require("./Items/HonamiStoryWeaponTagItem");
 class HonamiStoryWeaponSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.PopupCaption = void 0, this.$Yd = void 0, this.ram = void 0, this.oam = [], this.QYd = void 0, this.ESc = void 0, this.XYd = void 0, this.p9t = void 0, this.wVl = void 0, this.ZNm = void 0, this.YYd = () => {
+        super(...arguments), this.PopupCaption = void 0, this.$Yd = void 0, this.ram = void 0, this.oam = [], this.QYd = void 0, this.ESc = void 0, this.XYd = void 0, this.p9t = void 0, this.wVl = void 0, this.p4m = void 0, this.YYd = () => {
             var t = new HonamiStoryWeaponPanelItem_1.HonamiStoryWeaponPanelItem;
             return t.BindWeaponToggleClick(this.zYd), t
         }, this.ySc = () => new HonamiStoryWeaponTagItem_1.HonamiStoryWeaponTagItem, this.JYd = () => new HonamiStoryWeaponSuitInfoItem_1.HonamiStoryWeaponSuitInfoItem, this.zYd = t => {
@@ -43,16 +43,16 @@ class HonamiStoryWeaponSelectView extends UiViewBase_1.UiViewBase {
             }
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponEquipState(e) ?? this.ram?.GetEquipData();
             t && 0 !== t.GetRoleId() && this.$Yd?.GetRoleId() !== t.GetRoleId() ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(421)).FunctionMap.set(2, () => {
-                this.rIf(e, this.$Yd.GetPosition())
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.rIf(e, this.$Yd.GetPosition())
-        }, this.rIf = (t, e) => {
+                this.xwf(e, this.$Yd.GetPosition())
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.xwf(e, this.$Yd.GetPosition())
+        }, this.xwf = (t, e) => {
             HonamiStoryController_1.HonamiStoryController.SendHonamiStoryWeaponDressRequest(t, e, () => {
                 this.ZYd();
                 for (const t of this.oam) t && (t.RefreshItem(), t.RefreshCurSelectLightSprite(this.$Yd))
             })
         }, this._5e = () => {
             this.CloseMe()
-        }, this.JNm = t => {
+        }, this.C4m = t => {
             this.ZYd()
         }
     }
@@ -82,16 +82,16 @@ class HonamiStoryWeaponSelectView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.JNm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.C4m)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.JNm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySkillDescModeChange, this.C4m)
     }
     async OnBeforeStartAsync() {
         this.Fq(), this.eQt(), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.wVl.CreateThenShowByActorAsync(this.GetItem(20).GetOwner());
         var t = [];
         for (const e of ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponTypeList()) t.push(e);
-        await this.QYd?.RefreshByDataAsync(t), this.nam(), this.ZNm = new HonamiStorySkillDescToggle_1.HonamiStorySkillDescToggle, await this.ZNm.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        await this.QYd?.RefreshByDataAsync(t), this.nam(), this.p4m = new HonamiStorySkillDescToggle_1.HonamiStorySkillDescToggle, await this.p4m.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     OnStart() {
         var t = {

@@ -40,7 +40,7 @@ function visionSkill1Function(n) {
             if (0 !== (n = i && 2 === i.类型 ? i.技能ID : n)) {
                 i = getFishingSkillType(o);
                 if (void 0 === i) return (0, InputFunctionCommon_1.createSkillCommand)(e, n);
-                o = e.GetComponent(218);
+                o = e.GetComponent(220);
                 if (o && o.Valid && o.IsSkillInCd(n)) ControllerHolder_1.ControllerHolder.FishingController.ShowFishingSkillTips(i, 2);
                 else {
                     o = ControllerHolder_1.ControllerHolder.FishingController.CheckFishingSkillCanBegin(i);
@@ -73,7 +73,7 @@ function fishingBoatVisionSkill1OnRelease(n) {
 
 function createFishingBoatSprintCommand(n) {
     var e, o = ModelManager_1.ModelManager.FishingModel.GetShipData().GetEntityHandle()?.Entity;
-    return o?.Valid ? (e = o.GetComponent(301)) && e.CheckCanSprint() ? (0, InputFunctionCommon_1.createSkillCommand)(o, n) : void 0 : new UE.SInputCommand(1, n, void 0)
+    return o?.Valid ? (e = o.GetComponent(303)) && e.CheckCanSprint() ? (0, InputFunctionCommon_1.createSkillCommand)(o, n) : void 0 : new UE.SInputCommand(1, n, void 0)
 }
 exports.fishingBoatVisionSkill1OnPress = fishingBoatVisionSkill1OnPress, exports.fishingBoatVisionSkill1OnRelease = fishingBoatVisionSkill1OnRelease, exports.createFishingBoatSprintCommand = createFishingBoatSprintCommand;
 //# sourceMappingURL=InputFunctionFishingBoat.js.map

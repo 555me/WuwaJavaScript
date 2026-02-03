@@ -30,10 +30,10 @@ let UiModelFadeComponent = class UiModelFadeComponent extends UiModelComponentBa
     }
     Fade(t, i, s, e, o) {
         this.APn || (this.av(), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.hJ = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.CurveFloat, e => {
-            e && this.Uwm(t, i, s, e, o)
+            e && this.oLm(t, i, s, e, o)
         }, 100, "Ui.UiSceneModel"))
     }
-    Uwm(e, t, i, s, o) {
+    oLm(e, t, i, s, o) {
         this.APn || (this.FHt = e, this.zwr = t, this.r1t = i, this.kJo = s, this.gle = 0, this.NeedTick = !0, this.FadeFinishCallBack = o, this.ywr?.SetDitherEffect(e))
     }
     Tick(e) {

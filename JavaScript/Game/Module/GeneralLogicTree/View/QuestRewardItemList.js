@@ -5,16 +5,13 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
-    GenericScrollView_1 = require("../../Util/ScrollView/GenericScrollView"),
+    GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
     QuestRewardItemGrid_1 = require("./QuestRewardItemGrid");
 class QuestRewardItemList extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.wqe = void 0, this.kGe = void 0, this.OFt = void 0, this.d2t = (e, r, t) => {
-            r = this.xYt(r);
-            return r.Refresh(e, !1, t), {
-                Key: t,
-                Value: r
-            }
+        super(), this.wqe = void 0, this.kGe = void 0, this.OFt = void 0, this.d2t = () => {
+            var e = new QuestRewardItemGrid_1.QuestRewardItemGrid;
+            return e.ItemGrid.BindOnCanExecuteChange(() => !1), e.ItemGrid.BindOnExtendToggleClicked(this.wYt), e
         }, this.wYt = e => {
             this.OFt?.SetSelected(!1, !0), this.OFt = e.MediumItemGrid;
             var e = e.Data,
@@ -31,7 +28,7 @@ class QuestRewardItemList extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     OnStart() {
-        this.wqe = this.GetItem(1), this.wqe.SetUIActive(!1), this.kGe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(2), this.d2t)
+        this.wqe = this.GetItem(1), this.wqe.SetUIActive(!1), this.kGe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.d2t)
     }
     Refresh(e) {
         e.sort((e, r) => {
@@ -39,10 +36,6 @@ class QuestRewardItemList extends UiPanelBase_1.UiPanelBase {
                 i = r.GetTypeSortIndex();
             return t !== i ? i - t : (i = e.GetQualityId()) !== (t = r.GetQualityId()) ? t - i : e.ConfigId - r.ConfigId
         }), this.kGe.RefreshByData(e)
-    }
-    xYt(e) {
-        var r = new QuestRewardItemGrid_1.QuestRewardItemGrid;
-        return r.Initialize(e.GetOwner()), r.BindOnCanExecuteChange(() => !1), r.BindOnExtendToggleClicked(this.wYt), r.SetActive(!0), r
     }
 }
 exports.QuestRewardItemList = QuestRewardItemList;

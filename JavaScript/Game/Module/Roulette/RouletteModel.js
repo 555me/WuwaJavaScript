@@ -34,16 +34,16 @@ class RouletteModel extends ModelBase_1.ModelBase {
         }
     }
     IsExploreRouletteOpen(e = !1) {
-        return !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(215))?.HasAnyTag(this.GetExploreRouletteBanTagIds()) && ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1) ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10026) : (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), !1)
+        return !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(217))?.HasAnyTag(this.GetExploreRouletteBanTagIds()) && ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1) ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10026) : (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), !1)
     }
     IsFunctionRouletteOpen() {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10056)
     }
     OnInit() {
-        return this.VOm(), this.Y0o(), this.AddEvents(), !(this.OnSettingExploreSkillIdList.length = 0)
+        return this.iFm(), this.Y0o(), this.AddEvents(), !(this.OnSettingExploreSkillIdList.length = 0)
     }
     OnClear() {
-        return this.jOm(), this.RemoveEvents(), !0
+        return this.rFm(), this.RemoveEvents(), !0
     }
     GetExploreRouletteBanTagIds() {
         var e = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreRouletteConfig(),
@@ -72,7 +72,7 @@ class RouletteModel extends ModelBase_1.ModelBase {
     GetCurrentFunctionRouletteListData() {
         return this.RouletteListDataMap.get(1)
     }
-    VOm() {
+    iFm() {
         this.RouletteListDataMap.clear();
         var e = new RouletteListDataExplore_1.RouletteListDataExplore,
             e = (this.RouletteListDataMap.set(0, e), new RouletteListDataFunc_1.RouletteListDataFunc),
@@ -80,7 +80,7 @@ class RouletteModel extends ModelBase_1.ModelBase {
         this.RouletteListDataMap.set(3, e);
         for (const t of this.RouletteListDataMap.values()) t.Init()
     }
-    jOm() {
+    rFm() {
         for (const e of this.RouletteListDataMap.values()) e.Clear();
         this.RouletteListDataMap.clear()
     }
@@ -210,14 +210,14 @@ class RouletteModel extends ModelBase_1.ModelBase {
                 var o = this.RouletteListDataMap.get(e);
                 o && (o.UpdateData(t[e]), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Phantom", 37, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer])
             }
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange), this.HOm()
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange), this.oFm()
         }
     }
     UpdateRouletteDataByType(e, t) {
         var o = this.RouletteListDataMap.get(e);
-        o && (o.UpdateData(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Phantom", 37, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange), this.HOm()
+        o && (o.UpdateData(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Phantom", 37, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange), this.oFm()
     }
-    HOm() {
+    oFm() {
         var e = this.GetCurrentExploreRouletteListData(),
             t = e.GetEquipExploreSkillId();
         0 !== t && t !== this.CurrentExploreSkillId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "TryEquipActivateRoulette", ["Type", e.RouletteType], ["EquipId", t]), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(t, 0, "TryEquipActivateRouletteExploreSkillId"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(t, void 0, !0))

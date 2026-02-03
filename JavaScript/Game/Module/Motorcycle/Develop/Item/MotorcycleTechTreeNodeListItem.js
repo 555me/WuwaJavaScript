@@ -4,12 +4,11 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MotorcycleTechTreeNodeListItem = void 0;
 const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
-    UiAsyncTask_1 = require("../../../../Ui/Base/UiAsyncTask"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
     MotorcycleTechTreeNodeItem_1 = require("./MotorcycleTechTreeNodeItem");
 class MotorcycleTechTreeNodeListItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Mjf = [], this._cf = void 0, this.Ejf = [], this.OnAfterRefreshOneNode = void 0
+        super(...arguments), this.Fig = [], this.amf = void 0, this.Nig = [], this.OnAfterRefreshOneNode = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,45 +20,43 @@ class MotorcycleTechTreeNodeListItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetItem(0).SetUIActive(!1), this._cf = new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem, this.OnAfterRefreshOneNode?.(this._cf), await this._cf.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode", this.GetRootItem())
+        this.GetItem(0).SetUIActive(!1), this.amf = new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem, await this.amf.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode", this.GetRootItem())
     }
     Refresh(e, t, r) {
-        new UiAsyncTask_1.UiAsyncTask("RefreshTopOrBottom", async () => {
-            await this.ucf(e)
-        }).Run()
+        this.hmf(e)
     }
-    async ucf(e) {
+    async hmf(e) {
         this.GetItem(1).SetUIActive(0 < e.TopIds.length), this.GetItem(2).SetUIActive(0 < e.BottomIds.length);
         var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(e.MiddleId),
-            r = (this._cf.RefreshNodeData(t), []),
+            r = (this.amf && (this.amf.RefreshNodeData(t), this.amf.PlayNodeSequence(), this.OnAfterRefreshOneNode?.(this.amf)), []),
             o = e.TopIds,
-            t = this.Mjf.length;
-        for (const d of this.Mjf) d.SetUiActive(!1);
+            t = this.Fig.length;
+        for (const n of this.Fig) n.SetUiActive(!1);
         if (o.length > t)
             for (let e = t; e < o.length; e++) {
                 var s = new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem;
-                this.Mjf.push(s), r.push(s.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode", this.GetItem(3)))
+                this.Fig.push(s), r.push(s.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode", this.GetItem(3)))
             }
         var i = e.BottomIds,
-            t = this.Ejf.length;
-        for (const l of this.Ejf) l.SetUiActive(!1);
+            t = this.Nig.length;
+        for (const M of this.Nig) M.SetUiActive(!1);
         if (i.length > t)
             for (let e = t; e < i.length; e++) {
                 var c = new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem;
-                this.Ejf.push(c), r.push(c.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode", this.GetItem(4)))
+                this.Nig.push(c), r.push(c.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode", this.GetItem(4)))
             }
         await Promise.all(r);
         for (let e = 0; e < o.length; e++) {
-            var h = this.Mjf[e],
+            var h = this.Fig[e],
                 a = o[e],
                 a = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(a);
-            a && (h.RefreshNodeData(a), h.SetUiActive(!0), this.OnAfterRefreshOneNode?.(h))
+            a && (h.RefreshNodeData(a), h.SetUiActive(!0), h.PlayNodeSequence(), this.OnAfterRefreshOneNode?.(h))
         }
         for (let e = 0; e < i.length; e++) {
-            var n = this.Ejf[e],
-                T = i[e],
-                T = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(T);
-            T && (n.RefreshNodeData(T), n.SetUiActive(!0), this.OnAfterRefreshOneNode?.(n))
+            var d = this.Nig[e],
+                l = i[e],
+                l = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(l);
+            l && (d.RefreshNodeData(l), d.SetUiActive(!0), d.PlayNodeSequence(), this.OnAfterRefreshOneNode?.(d))
         }
     }
 }

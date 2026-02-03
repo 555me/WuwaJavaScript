@@ -6,6 +6,7 @@ const UE = require("ue"),
     Info_1 = require("../../../../../../Core/Common/Info"),
     Time_1 = require("../../../../../../Core/Common/Time"),
     CommonParamById_1 = require("../../../../../../Core/Define/ConfigCommon/CommonParamById"),
+    TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem"),
     FNameUtil_1 = require("../../../../../../Core/Utils/FNameUtil"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
@@ -24,12 +25,16 @@ const UE = require("ue"),
     UiCameraAnimationManager_1 = require("../../../../UiCameraAnimation/UiCameraAnimationManager"),
     MotorcycleTabItem_1 = require("../../../Develop/TabItem/MotorcycleTabItem"),
     MotorcycleUiModelUtil_1 = require("../../../Model/MotorcycleUiModelUtil"),
-    MotorcycleDiyDefine_1 = require("../../MotorcycleDiyDefine"),
-    TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem");
+    MotorcycleDiyDefine_1 = require("../../MotorcycleDiyDefine");
 class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.L6e = void 0, this.rmo = void 0, this.npf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.TDe = void 0, this.Yyf = !0, this.zyf = !0, this.zFf = 0, this.R6e = (e, t) => {
-            return new MotorcycleTabItem_1.MotorcycleTabItem
+        super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.L6e = void 0, this.TDe = void 0, this.Vyf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.ZEf = !0, this.eIf = !0, this.rmo = void 0, this.hIg = 0, this.lIg = 0, this.q6g = !1, this.N9g = !1, this.R6e = (e, t) => {
+            var i = new MotorcycleTabItem_1.MotorcycleTabItem;
+            return i.OnRegisterViewCallback = e => {
+                e && (e.OnTabCameraClick = this.sPg)
+            }, i
+        }, this.sPg = e => {
+            this.hIg = e, this.tIf(e), this.Mzf()
         }, this.Bpt = e => {
             var t;
             return !!Info_1.Info.IsInGamepad() || (t = CommonParamById_1.configCommonParamById.GetIntConfig("panel_interval_time"), !this.L6e) || Time_1.Time.Now - this.L6e >= t
@@ -38,27 +43,29 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
             var t = this.yvt[e],
                 i = t.ChildViewName,
                 e = this.Ivt.GetTabItemByIndex(e);
-            this.Tvt.ToggleCallBack(t, i, e), this.rmo = i
+            0 < this.lIg ? (this.Tvt.ToggleCallBack(t, i, e, this.lIg), this.lIg = 0) : this.Tvt.ToggleCallBack(t, i, e), this.rmo = i
         }, this.yqe = e => {
             e = this.yvt[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
-        }, this.kcf = () => {
-            this.npf.SetEnableClick(!1)
-        }, this.PVi = (e, t) => {
-            this.zFf !== e && (this.zFf = e, this.spf(e, t), this.Jyf(e), this.m6f())
-        }, this.Zyf = () => {
-            this.zyf = !this.zyf, this.Jyf(3), this.m6f()
-        }, this.hpf = () => {
+        }, this.Umf = () => {
+            this.Vyf.SetEnableClick(!1)
+        }, this.PVi = (e, t, i) => {
+            this.Hyf(e, t, i)
+        }, this.iIf = () => {
+            this.eIf = !this.eIf, this.tIf(3), this.Mzf()
+        }, this.$yf = () => {
             var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList();
             ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorStickerRequest(e)
-        }, this.rpf = () => {
-            this.Yyf = !this.Yyf;
-            const e = this.Yyf;
-            e ? (this.GetItem(0).SetUIActive(e), this.PlaySequence("UiIn", () => {}, !0)) : this.PlaySequence("UiOut", () => {
+        }, this.Fyf = () => {
+            this.ZEf = !this.ZEf;
+            const e = this.ZEf;
+            e ? (this.GetItem(0).SetUIActive(e), this.PlaySequence("UiIn", () => {}, !0), this.CameraInputComponent.End()) : (this.PlaySequence("UiOut", () => {
                 this.GetItem(0).SetUIActive(e)
-            }, !0), this.Jyf(this.zFf)
+            }, !0), this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate()), this.tIf(this.hIg)
         }, this.CloseClick = () => {
-            ModelManager_1.ModelManager.MotorcycleDiyModel.ResetSelectStickerInfo(), this.CloseMe()
+            this.q6g ? (ModelManager_1.ModelManager.MotorcycleDiyModel.ResetSelectedItemInfo(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadEquippedMotor(() => {
+                this.CloseMe()
+            })) : this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -71,26 +78,35 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
             [5, UE.UIExtendToggle],
             [6, UE.UIDraggableComponent]
         ], this.BtnBindInfo = [
-            [3, this.Zyf],
-            [5, this.rpf]
+            [3, this.iIf],
+            [5, this.Fyf]
         ]
     }
     async OnBeforeStartAsync() {
-        this.InitTabComponent(), this.npf = new ButtonItem_1.ButtonItem, await Promise.all([this.npf.CreateThenShowByActorAsync(this.GetButton(4).RootUIComp.GetOwner()), this.RefreshTabListAsync()]), this.npf.SetFunction(this.hpf), this.npf.SetUiActive(!1)
+        var e = this.OpenParam;
+        e && (this.rmo = e.OpenTabView, this.lIg = e.PartTabIndex ?? 0, this.q6g = e.IsNeedResetMotor ?? !1), this.InitTabComponent(), this.Vyf = new ButtonItem_1.ButtonItem, await Promise.all([this.Vyf.CreateThenShowByActorAsync(this.GetButton(4).RootUIComp.GetOwner()), this.RefreshTabListAsync()]), this.Vyf.SetFunction(this.$yf), this.Vyf.SetUiActive(!1)
     }
     OnHandleLoadScene() {
-        var e = ModelManager_1.ModelManager.MotorcycleDiyModel.CurSkinId,
-            t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(!1);
-        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(e, t)
+        var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId(),
+            t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(!1),
+            i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!1),
+            e = (MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor(), {
+                FrameId: e,
+                StickerIds: t,
+                DecorationIds: i
+            });
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(e)
     }
     OnBeforeShow() {
-        this.jkf(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), 0 !== this.zFf && (this.Jyf(this.zFf), this.m6f(), this.Tvt) && "MotorcycleDiyStickerTabView" === this.Tvt.GetCurrentTabViewName() && this.Tvt.GetCurrentTabView()?.RefreshPartScrollView()
-    }
-    OnAfterShow() {
-        this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate()
+        var e;
+        this.G3f(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), this.Tvt && (e = this.Tvt.GetCurrentTabView()) && (e.RefreshItemScrollView(), e.OnTabCameraClick?.(this.hIg)), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.IsMotorCreated() && (e = {
+            FrameId: ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId(),
+            StickerIds: ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(!1),
+            DecorationIds: ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!1)
+        }, MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(e))
     }
     OnBeforeHide() {
-        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1), this.CameraInputComponent.End()
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1)
     }
     OnHandleReleaseScene() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()
@@ -99,38 +115,42 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
         this.Ivt && (this.Ivt.Destroy(), this.Ivt = void 0), this.Tvt && (this.Tvt.DestroyTabViewComponent(), this.Tvt = void 0)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.kcf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyOnSelectToggleClick, this.PVi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.Umf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyOnSelectToggleClick, this.PVi)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.kcf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyOnSelectToggleClick, this.PVi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.Umf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyOnSelectToggleClick, this.PVi)
     }
     InitTabComponent() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e, this.pqe, this.yqe);
-        this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(1), e, this.CloseClick), this.L6e = void 0, this.Ivt.SetCanChange(this.Bpt), this.Ivt.SetTabComponentShowState(!1), this.Tvt = new TabViewComponent_1.TabViewComponent(this.GetItem(2))
+        this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(1), e, this.CloseClick), this.L6e = void 0, this.Ivt.SetCanChange(this.Bpt), this.Tvt = new TabViewComponent_1.TabViewComponent(this.GetItem(2))
     }
-    jkf() {
-        var e = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(MotorcycleDiyDefine_1.MOTORCYCLE_DIY_ROOT_VIEW_CAMERA_CONFIG_ID),
-            t = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase"), 1).D_K2_GetActorLocation(),
-            e = {
-                DragComponent: this.GetDraggable(6),
-                CameraSettingConfig: e,
-                SourceLocation: t
-            };
-        this.CameraInputComponent.InitData(e)
+    G3f() {
+        var e, t;
+        this.N9g || (t = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(MotorcycleDiyDefine_1.MOTORCYCLE_DIY_ROOT_VIEW_CAMERA_CONFIG_ID), e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase"), 1).D_K2_GetActorLocation(), t = {
+            DragComponent: this.GetDraggable(6),
+            CameraSettingConfig: t,
+            SourceLocation: e
+        }, this.CameraInputComponent.InitData(t), this.N9g = !0)
     }
     async RefreshTabListAsync() {
         UiLayer_1.UiLayer.SetShowMaskLayer("RefreshTabListAsync", !0);
-        var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetMotorDiyTabList(),
-            t = this.yvt.toString() !== e.toString(),
-            i = (this.yvt = e, this.yvt.length),
-            o = this.Ivt.CreateTabItemDataByLength(i);
-        for (let e = 0; e < i; e++) {
+        var e, t, i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetMotorDiyTabList(),
+            o = this.yvt.toString() !== i.toString(),
+            r = (this.yvt = i, this.yvt.length),
+            a = this.Ivt.CreateTabItemDataByLength(r);
+        for (let e = 0; e < r; e++) {
             var n = this.yvt[e].ChildViewName;
-            o[e].RedDotName = this.GetRedDotName(n)
+            a[e].RedDotName = this.GetRedDotName(n)
         }
-        if (await this.Ivt.RefreshTabItemAsync(o, t).finally(() => {
-                UiLayer_1.UiLayer.SetShowMaskLayer("RefreshTabListAsync", !1)
-            }), t) {
+        await this.Ivt.RefreshTabItemAsync(a, o).finally(() => {
+            UiLayer_1.UiLayer.SetShowMaskLayer("RefreshTabListAsync", !1)
+        });
+        for ([e, t] of this.Ivt.GetTabItemMap()) {
+            var s = this.yvt[e].ChildViewName,
+                s = this.GetPreviewRedDotName(s);
+            s && t.BindPreviewRedDot(s)
+        }
+        if (o) {
             let t = 0;
             for (let e = 0; e < this.yvt.length; e++)
                 if (this.yvt[e].ChildViewName === this.rmo) {
@@ -140,30 +160,33 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
         } else this.Tvt?.SetCurrentTabViewState(!0)
     }
     GetRedDotName(e) {
-        if ("MotorcycleDiyStickerTabView" === e) return "MotorcycleDiyStickerTab"
+        return "MotorcycleDiyFrameTabView" === e ? "MotorcycleDiyFrameTab" : "MotorcycleDiyStickerTabView" === e ? "MotorcycleDiyStickerTab" : "MotorcycleDiyDecorationTabView" === e ? "MotorcycleDiyDecorationTab" : void 0
     }
-    spf(e, t) {
-        this.GetExtendToggle(3).RootUIComp.SetUIActive(3 === e)
+    GetPreviewRedDotName(e) {
+        return "MotorcycleDiyFrameTabView" === e ? "MotorcycleDiyFramePreTab" : "MotorcycleDiyStickerTabView" === e ? "MotorcycleDiyStickerPreTab" : "MotorcycleDiyDecorationTabView" === e ? "MotorcycleDiyDecorationPreTab" : void 0
+    }
+    Hyf(e, t, i) {
+        3 === e || 1 === e ? this.GetExtendToggle(3).RootUIComp.SetUIActive(!1) : this.GetExtendToggle(3).RootUIComp.SetUIActive(3 === t)
     }
     n8_() {
         this.TDe && (TimerSystem_1.RealTimeTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
-    m6f() {
+    Mzf() {
         this.n8_();
         var e = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorDiyChangeBPartDelay");
         void 0 !== e && (UiLayer_1.UiLayer.SetShowMaskLayer("DiyChangeBPartPos", !0), this.TDe = TimerSystem_1.RealTimeTimerSystem.Delay(() => {
             this.n8_(), UiLayer_1.UiLayer.SetShowMaskLayer("DiyChangeBPartPos", !1)
         }, 1e3 * e))
     }
-    Jyf(t) {
-        var i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(t);
-        if (i && !(i.CameraIds.length <= 0)) {
+    tIf(t) {
+        let i = void 0;
+        if ("MotorcycleDiyFrameTabView" === this.rmo ? i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFramePartConfig() : "MotorcycleDiyStickerTabView" === this.rmo ? 0 < t && (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(t)) : "MotorcycleDiyDecorationTabView" === this.rmo && 0 < t && (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(t)), i && !(i.CameraIds.length <= 0)) {
             const o = [];
-            (this.Yyf ? i.CameraIds : i.DetailCameraIds).forEach((e, t) => {
+            (this.ZEf ? i.CameraIds : i.DetailCameraIds).forEach((e, t) => {
                 o.push(e)
             });
             let e = o[0];
-            3 === t && (e = this.zyf ? o[0] : o[1]), this.CameraInputComponent.CanCameraInput = !this.Yyf, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e, !0, !0, "1001")
+            3 === t && (e = this.eIf ? o[0] : o[1]), this.CameraInputComponent.CanCameraInput = !this.ZEf, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e, !0, !0, "1001")
         }
     }
 }

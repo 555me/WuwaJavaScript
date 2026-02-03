@@ -21,10 +21,10 @@ let CharacterLinkedAnimInstComponent = class CharacterLinkedAnimInstComponent ex
         super(...arguments), this.ActorComp = void 0, this.AnimComp = void 0, this.CurrentActivate = 0
     }
     static get Dependencies() {
-        return [3, 215, 186]
+        return [3, 217, 188]
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(3), this.AnimComp = this.Entity.GetComponent(186), !0
+        return this.ActorComp = this.Entity.GetComponent(3), this.AnimComp = this.Entity.GetComponent(188), !0
     }
     SyncLinkGameplayAnimBlueprint(e) {
         if (this.CurrentActivate === e) return !1;
@@ -42,5 +42,5 @@ let CharacterLinkedAnimInstComponent = class CharacterLinkedAnimInstComponent ex
         return ""
     }
 };
-CharacterLinkedAnimInstComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(108)], CharacterLinkedAnimInstComponent), exports.CharacterLinkedAnimInstComponent = CharacterLinkedAnimInstComponent;
+CharacterLinkedAnimInstComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(110)], CharacterLinkedAnimInstComponent), exports.CharacterLinkedAnimInstComponent = CharacterLinkedAnimInstComponent;
 //# sourceMappingURL=CharacterLinkedAnimInstComponent.js.map

@@ -51,14 +51,14 @@ class InteractEntity {
 exports.InteractEntity = InteractEntity;
 class PawnInteractController {
     constructor(t) {
-        this.Hte = void 0, this.frr = void 0, this.prr = void 0, this.vrr = void 0, this.Mrr = void 0, this.Err = void 0, this.Srr = void 0, this.yrr = "", this.Irr = DEFAULT_INTERACT_RANGE, this.Trr = -1, this.Xkf = new Map, this.SectorRange = void 0, this.LocationOffset = void 0, this.InteractCameraOffsetConifg = void 0, this.Lrr = -0, this.Drr = "Option", this._i_ = void 0, this.IsTurnAround = !1, this.IsTurnRecoveryImmediately = !1, this.IsWaitTurnComplete = !1, this.A_d = "Dialog", this.D_d = void 0, this.x_d = void 0, this.PreTalkConfigs = void 0, this.PlayerInteractiveRange = void 0, this.IsPlayerTurnAround = !1, this.NUe = 0, this.Rrr = 0, this.Urr = 0, this.InteractEntity = void 0, this.Arr = void 0, this.Prr = Vector_1.Vector.Create(), this.a$t = void 0, this.TempDirectOptionInstances = new Array, this.PreDirectOptionInstances = new Array, this.OnInteractionUpdate = void 0, this.OnInteractActionEnd = void 0, this.rOu = new Set, this.Ykf = new Set, this.zkf = new Map, this.SecondConfirmHandle = 0, this.NeedActiveUi = !0, this.Jkf = (t, i) => {
-            !i && this.Ykf.has(t) ? (this.Ykf.delete(t), this.frr?.ForceUpdate()) : i && !this.Ykf.has(t) && (this.Ykf.add(t), this.frr?.ForceUpdate())
+        this.Hte = void 0, this.frr = void 0, this.prr = void 0, this.vrr = void 0, this.Mrr = void 0, this.Err = void 0, this.Srr = void 0, this.yrr = "", this.Irr = DEFAULT_INTERACT_RANGE, this.Trr = -1, this.j3f = new Map, this.SectorRange = void 0, this.LocationOffset = void 0, this.InteractCameraOffsetConifg = void 0, this.Lrr = -0, this.Drr = "Option", this._i_ = void 0, this.IsTurnAround = !1, this.IsTurnRecoveryImmediately = !1, this.IsWaitTurnComplete = !1, this.IsWaitMontageFinish = void 0, this.A_d = "Dialog", this.D_d = void 0, this.x_d = void 0, this.PreTalkConfigs = void 0, this.PlayerInteractiveRange = void 0, this.IsPlayerTurnAround = !1, this.NUe = 0, this.Rrr = 0, this.Urr = 0, this.InteractEntity = void 0, this.Arr = void 0, this.Prr = Vector_1.Vector.Create(), this.a$t = void 0, this.TempDirectOptionInstances = new Array, this.PreDirectOptionInstances = new Array, this.OnInteractionUpdate = void 0, this.OnInteractActionEnd = void 0, this.rOu = new Set, this.$3f = new Set, this.W3f = new Map, this.SecondConfirmHandle = 0, this.NeedActiveUi = !0, this.Q3f = (t, i) => {
+            !i && this.$3f.has(t) ? (this.$3f.delete(t), this.frr?.ForceUpdate()) : i && !this.$3f.has(t) && (this.$3f.add(t), this.frr?.ForceUpdate())
         }, this.InteractEntity = new InteractEntity(t.Entity), this.frr = t, this.Hte = t.Entity.GetComponent(1), this.wrr(), this.InteractEntity.InteractRange = Math.max(this.InteractRange, this.InteractExitRange)
     }
     Dispose() {
-        this.Hte = void 0, this.frr = void 0, this.prr = void 0, this.Mrr = void 0, this.Err = void 0, this.vrr = void 0, this.Arr = void 0, this.Srr = void 0, this.PlayerInteractiveRange = void 0, this.PreTalkConfigs = void 0, this.SectorRange = void 0, this.OnInteractionUpdate = void 0, this.OnInteractActionEnd = void 0, InteractConfirmController_1.InteractConfirmController.CheckHandleValid(this.SecondConfirmHandle) && InteractConfirmController_1.InteractConfirmController.CancelAction(this.SecondConfirmHandle), this.SecondConfirmHandle = 0, this.Ykf.clear();
-        for (const t of this.zkf.values()) t.EndTask();
-        this.zkf.clear(), this.Xkf.clear()
+        this.Hte = void 0, this.frr = void 0, this.prr = void 0, this.Mrr = void 0, this.Err = void 0, this.vrr = void 0, this.Arr = void 0, this.Srr = void 0, this.PlayerInteractiveRange = void 0, this.PreTalkConfigs = void 0, this.SectorRange = void 0, this.OnInteractionUpdate = void 0, this.OnInteractActionEnd = void 0, InteractConfirmController_1.InteractConfirmController.CheckHandleValid(this.SecondConfirmHandle) && InteractConfirmController_1.InteractConfirmController.CancelAction(this.SecondConfirmHandle), this.SecondConfirmHandle = 0, this.$3f.clear();
+        for (const t of this.W3f.values()) t.EndTask();
+        this.W3f.clear(), this.j3f.clear()
     }
     get DefaultShowOption() {
         var t = this.GetInteractiveOption();
@@ -78,14 +78,14 @@ class PawnInteractController {
             var e = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
             if (e) {
                 if (e.InteractStyleType && (this.NeedActiveUi = !1), this.PreTalkConfigs = e.PreFlow, e.Range && (this.Irr = e.Range), e.RangesByTags)
-                    for (const r of e.RangesByTags) this.Xkf.set(r.Tag, r);
+                    for (const r of e.RangesByTags) this.j3f.set(r.Tag, r);
                 if (e.ExitRange && (this.Trr = e.ExitRange), e.SectorRange && (this.SectorRange = e.SectorRange), e.SectorRangeFromPlayerToEntity) switch (e.SectorRangeFromPlayerToEntity.Type) {
                     case IComponent_1.EInteractPlayerDiractionType.LeisureInteraction:
                         this.PlayerInteractiveRange = e.SectorRangeFromPlayerToEntity;
                         break;
                     case IComponent_1.EInteractPlayerDiractionType.Npc:
                 }
-                if (e.InteractPointOffset && (this.LocationOffset = Vector_1.Vector.Create(e.InteractPointOffset.X || 0, e.InteractPointOffset.Y, e.InteractPointOffset.Z)), e.InteractCameraOffsetConfig && (this.InteractCameraOffsetConifg = e.InteractCameraOffsetConfig), e.TidContent && (this.yrr = e.TidContent), this.Drr = e.DoIntactType, e.TurnAroundType) {
+                if (e.InteractPointOffset && (this.LocationOffset = Vector_1.Vector.Create(e.InteractPointOffset.X || 0, e.InteractPointOffset.Y, e.InteractPointOffset.Z)), e.InteractCameraOffsetConfig && (this.InteractCameraOffsetConifg = e.InteractCameraOffsetConfig), e.TidContent && (this.yrr = e.TidContent), e.InterruptMontageType && (this.IsWaitMontageFinish = e.InterruptMontageType), this.Drr = e.DoIntactType, e.TurnAroundType) {
                     switch (e.TurnAroundType) {
                         case IComponent_1.EInteractTurnAround.FaceEachOther:
                         case IComponent_1.EInteractTurnAround.FaceEachOtherWithRecoveryImmediately:
@@ -508,10 +508,10 @@ class PawnInteractController {
                 if (i.Guid === t) return i
     }
     HandleInteractRequest() {
-        this.frr?.Valid && (WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.frr.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (this.frr.Entity.GetComponent(46)?.MoveController)?.PushMoveInfo(), this.frr.SetInteractionState(!1, "发送交互请求"), InputDistributeController_1.InputDistributeController.RefreshInputTag()), this.OnInteractActionEnd && this.OnInteractActionEnd()
+        this.frr?.Valid && (WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.frr.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (this.frr.Entity.GetComponent(48)?.MoveController)?.PushMoveInfo(), this.frr.SetInteractionState(!1, "发送交互请求"), InputDistributeController_1.InputDistributeController.RefreshInputTag()), this.OnInteractActionEnd && this.OnInteractActionEnd()
     }
     HandleInteractResponse(t, i) {
-        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"), this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "交互失败", ["errorCode", t]), this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 21923), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(150)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
+        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"), this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "交互失败", ["errorCode", t]), this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 23746), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(152)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
     }
     HandleInteractClientAction() {
         this.frr?.Valid && (this.frr.SetInteractionState(!1, "执行纯客户端行为"), InputDistributeController_1.InputDistributeController.RefreshInputTag())
@@ -555,25 +555,25 @@ class PawnInteractController {
         return "无"
     }
     InitInteractPerceptionWithOffset(t) {
-        var i = this.Xkf;
+        var i = this.j3f;
         if (0 !== i.size)
             for (const r of i.values()) {
                 var e = r.ExitRange || this.Trr;
                 t(r.Tag, r.Range, e, this.LocationOffset, () => {
                     var t;
-                    this.Ykf.add(r.Tag), this.zkf.has(r.Tag) || (t = this.frr.PlayerTagComponent.ListenForTagAddOrRemove(r.Tag, this.Jkf), this.zkf.set(r.Tag, t)), this.frr?.PlayerTagComponent?.HasExactTag(r.Tag) && this.frr?.ForceUpdate()
+                    this.$3f.add(r.Tag), this.W3f.has(r.Tag) || (t = this.frr.PlayerTagComponent.ListenForTagAddOrRemove(r.Tag, this.Q3f), this.W3f.set(r.Tag, t)), this.frr?.PlayerTagComponent?.HasExactTag(r.Tag) && this.frr?.ForceUpdate()
                 }, () => {
-                    this.Ykf.delete(r.Tag);
-                    var t = this.zkf.get(r.Tag);
-                    t && (t.EndTask(), this.zkf.delete(r.Tag)), this.frr?.PlayerTagComponent?.HasExactTag(r.Tag) && this.frr?.ForceUpdate()
+                    this.$3f.delete(r.Tag);
+                    var t = this.W3f.get(r.Tag);
+                    t && (t.EndTask(), this.W3f.delete(r.Tag)), this.frr?.PlayerTagComponent?.HasExactTag(r.Tag) && this.frr?.ForceUpdate()
                 })
             }
     }
     IsAnyTagCheckInRange() {
-        return 0 < this.Ykf.size
+        return 0 < this.$3f.size
     }
     IsHasTagInTagCheckRange() {
-        for (const t of this.Ykf)
+        for (const t of this.$3f)
             if (this.frr?.PlayerTagComponent?.HasExactTag(t)) return !0;
         return !1
     }

@@ -168,7 +168,7 @@ class EditFormationModel extends ModelBase_1.ModelBase {
         let t = 0,
             r = 0;
         for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()) {
-            var o = e.Entity?.GetComponent(182);
+            var o = e.Entity?.GetComponent(184);
             o && (t += o.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv), r++)
         }
         return r ? t / r : 0

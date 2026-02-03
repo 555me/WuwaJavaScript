@@ -21,7 +21,7 @@ class PatrolMoveLogic {
         this.Entity = void 0, this.Hte = void 0, this.oRe = void 0, this.mBe = void 0, this.sJo = !1, this.lJo = 0, this.nJo = 0, this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.jJo = Quat_1.Quat.Create(), this.nRi = -0, this.WJo = Vector_1.Vector.Create(), this.c6a = Vector_1.Vector.Create(), this.KJo = Vector_1.Vector.Create(0, 0, 0), this.XJo = 0, this.NOe = 0, this.$Jo = Vector_1.Vector.Create(), this.YJo = []
     }
     Init(t) {
-        this.Entity = t, this.Hte = t.CheckGetComponent(3), this.oRe = t.CheckGetComponent(186), this.mBe = t.GetComponent(109)
+        this.Entity = t, this.Hte = t.CheckGetComponent(3), this.oRe = t.CheckGetComponent(188), this.mBe = t.GetComponent(111)
     }
     GetMovePoint(t) {
         if (0 <= t && t < this.YJo.length) return this.YJo[t]

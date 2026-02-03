@@ -8,6 +8,7 @@ const cpp_1 = require("cpp"),
     PlatformSdkManagerNew_1 = require("../Platform/PlatformSdk/PlatformSdkManagerNew"),
     LauncherLog_1 = require("../Util/LauncherLog"),
     HotPatchKuroTdm_1 = require("./HotPatchKuroTdm"),
+    LauncherSdk_1 = require("./LauncherSdk"),
     SdkReportData_1 = require("./SdkReportData"),
     USESDK = "1";
 class HotPatchKuroSdk {
@@ -18,7 +19,7 @@ class HotPatchKuroSdk {
         return !(!UE.KuroStaticLibrary.IsModuleLoaded("KuroSDK") || BaseConfigController_1.BaseConfigController.GetPublicValue("UseSDK") !== USESDK)
     }
     static Init() {
-        this.CanUseSdk() ? this.qSr = new Promise(t => {
+        LauncherSdk_1.LauncherSdk.Init(), this.CanUseSdk() ? this.qSr = new Promise(t => {
             UE.KuroLauncherLibrary.IsFirstIntoLauncher() ? (this.GSr(t), this.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(0, void 0))) : t()
         }) : HotPatchKuroTdm_1.HotPatchKuroTdm.Init()
     }

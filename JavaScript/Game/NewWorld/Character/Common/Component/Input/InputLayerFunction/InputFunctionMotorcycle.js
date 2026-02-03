@@ -17,13 +17,13 @@ function visionSkill1Function(n, e = !1) {
     if (o) {
         o = ((o.CharacterActorComponent?.Entity)?.GetComponent(242))?.VehicleEntity;
         if (o) {
-            var l = o.GetComponent(215);
+            var l = o.GetComponent(217);
             if (l) {
                 var r = (0, InputFunctionCommon_1.createInputCommandFromDataTable)(o.Id, 7, 1);
                 if (r) return r;
                 let n = 0,
                     i = 0;
-                var r = o?.GetComponent(57),
+                var r = o?.GetComponent(59),
                     t = r?.GetSkillIdByCurrentTarget();
                 if (t && (n = t, i = 6004), 0 === n) {
                     i = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId;

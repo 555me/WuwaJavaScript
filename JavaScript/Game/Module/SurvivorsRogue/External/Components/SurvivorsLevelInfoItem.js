@@ -22,7 +22,7 @@ const UE = require("ue"),
     INFO_KILL_COUNT = "SurvivorsLevelSelection_KillNumberTips";
 class SurvivorsLevelInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.LevelInfo = void 0, this.LevelSequencePlayer = void 0, this.Bbm = !1
+        super(...arguments), this.LevelInfo = void 0, this.LevelSequencePlayer = void 0, this.Wbm = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -47,7 +47,7 @@ class SurvivorsLevelInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RGd(e) {
         var i = this.LevelInfo.Info,
-            t = (this.Bbm = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetLevelTimeUnlockState(this.LevelInfo.LevelId), ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetLevelUnlockState(this.LevelInfo.LevelId, !0)),
+            t = (this.Wbm = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetLevelTimeUnlockState(this.LevelInfo.LevelId), ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetLevelUnlockState(this.LevelInfo.LevelId, !0)),
             r = 0 < i.vDd,
             s = this.GetSprite(1),
             v = this.GetItem(3),
@@ -61,7 +61,7 @@ class SurvivorsLevelInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     LGd(e) {
         var i = this.LevelInfo.Info,
-            t = (this.Bbm = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetLevelTimeUnlockState(this.LevelInfo.LevelId), ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetLevelUnlockState(this.LevelInfo.LevelId, !1)),
+            t = (this.Wbm = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetLevelTimeUnlockState(this.LevelInfo.LevelId), ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetLevelUnlockState(this.LevelInfo.LevelId, !1)),
             r = i.CM_,
             s = this.GetSprite(1),
             v = this.GetItem(3),
@@ -96,7 +96,7 @@ class SurvivorsLevelInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
         e.LevelId === this.LevelInfo.LevelId ? (this.GetItem(7).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "SurvivorsExitPopup_Text", e.Batch, e.MaxBatch)) : this.GetItem(7).SetUIActive(!1)
     }
     OnTick(e) {
-        !this.LevelInfo || this.Bbm || this.wke(!1)
+        !this.LevelInfo || this.Wbm || this.wke(!1)
     }
     PlaySequenceByName(e) {
         this.LevelSequencePlayer.PlayLevelSequenceByName(e, !0)

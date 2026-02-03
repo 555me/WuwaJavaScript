@@ -115,7 +115,7 @@ class RoleVisionTabView extends UiTabViewBase_1.UiTabViewBase {
     OnStart() {
         this.GetItem(7).SetUIActive(!0), this.GetItem(7).SetRaycastTarget(!1), this.cCo.SetActive(!0), this.cCo.SetConfirmButtonCall(() => {
             this.OnClickVision(this.b9i)
-        }), this.GetButton(6).RootUIComp.SetUIActive(!0), this.uCo = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionDragCurveTime()
+        }), this.GetButton(6).RootUIComp.SetUIActive(!0), this.uCo = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionDragCurveTime(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineSubNeedAck)
     }
     async vCo() {
         var t = this.d1o?.GetCurSelectRoleData();

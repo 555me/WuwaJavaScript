@@ -90,6 +90,7 @@ exports.inputDistributeTagDefine = {
     [InputMappingsDefine_1.actionMappings.通用交互, exports.inputDistributeTagDefine.InteractionRootTag],
     [InputMappingsDefine_1.actionMappings.锁定目标, exports.inputDistributeTagDefine.FightInputRoot.ActionInputTag],
     [InputMappingsDefine_1.actionMappings.闪避, exports.inputDistributeTagDefine.FightInputRoot.ActionInputTag],
+    [InputMappingsDefine_1.actionMappings.下降, exports.inputDistributeTagDefine.FightInputRoot.ActionInputTag],
     [InputMappingsDefine_1.actionMappings.切换角色1, exports.inputDistributeTagDefine.FightInputRoot.ActionInputTag],
     [InputMappingsDefine_1.actionMappings.切换角色2, exports.inputDistributeTagDefine.FightInputRoot.ActionInputTag],
     [InputMappingsDefine_1.actionMappings.切换角色3, exports.inputDistributeTagDefine.FightInputRoot.ActionInputTag],

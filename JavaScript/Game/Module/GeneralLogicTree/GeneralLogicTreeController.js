@@ -142,7 +142,7 @@ class GeneralLogicTreeController extends ControllerWithAssistantBase_1.Controlle
             o = s.IId.ups;
             break;
         case Protocol_1.Aki.Protocol.TOs.Proto_RollBlockGamePlayActionCtx:
-            o = s.xvf.ups
+            o = s.WMf.ups
     }
     o && (t = MathUtils_1.MathUtils.LongToBigInt(o.w5n), (r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t)) ? r.DoAction(s, o.b5n, e.W5n, e.w5n, e.K5n, e.mvs, e.sS_) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知执行行为时：对应的数据不存在，联系程序检查Bug", ["treeType", o.hps], ["treeId", t], ["actionIncId", e.w5n]))
 }, GeneralLogicTreeController.u$1 = e => {

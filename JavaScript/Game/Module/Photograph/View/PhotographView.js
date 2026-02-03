@@ -115,7 +115,7 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Ixi = () => {
             PhotographController_1.PhotographController.ResetCamera(), this.SetCameraFov()
         }, this.KQi = () => {
-            UiManager_1.UiManager.IsViewOpen("PhotographSetupView") && UiManager_1.UiManager.CloseView("PhotographSetupView"), Net_1.Net.Send(22282, Protocol_1.Aki.Protocol._Zn.create()), PhotographController_1.PhotographController.ScreenShot({
+            UiManager_1.UiManager.IsViewOpen("PhotographSetupView") && UiManager_1.UiManager.CloseView("PhotographSetupView"), Net_1.Net.Send(23186, Protocol_1.Aki.Protocol._Zn.create()), PhotographController_1.PhotographController.ScreenShot({
                 ScreenShot: !0,
                 PrepareFullScreenShot: !0,
                 IsHiddenBattleView: !1,
@@ -190,12 +190,12 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase {
     OnStart() {
         GlobalData_1.GlobalData.BpEventManager.OnEnterPhotograph.Broadcast();
         var t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        t?.Valid && t.GetComponent(123)?.SetLodBias(PhotographDefine_1.MAX_LOD_BIAS)
+        t?.Valid && t.GetComponent(125)?.SetLodBias(PhotographDefine_1.MAX_LOD_BIAS)
     }
     OnAfterDestroy() {
         GlobalData_1.GlobalData.BpEventManager.OnExitPhotograph.Broadcast();
         var t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        t?.Valid && t.GetComponent(123)?.SetLodBias(PhotographDefine_1.DEFAULT_LOD_BIAS)
+        t?.Valid && t.GetComponent(125)?.SetLodBias(PhotographDefine_1.DEFAULT_LOD_BIAS)
     }
     OnAddEventListener() {
         var t = this.GetButton(0),
@@ -229,7 +229,7 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnBeforeShow() {
         var t, e, o, i = ModelManager_1.ModelManager.PhotographModel.GetPhotographerStructure();
-        i && (this.gSl(), (t = Global_1.Global.BaseCharacter) && PhotographController_1.PhotographController.GetFightCameraActor() && PhotographController_1.PhotographController.CheckIfInEntityCamera() && (t = new UE.VectorDouble(t?.D_K2_GetActorLocation().X, t?.D_K2_GetActorLocation().Y, PhotographController_1.PhotographController.GetFightCameraActor().D_K2_GetActorLocation().Z), e = PhotographController_1.PhotographController.GetFightCameraActor().K2_GetActorRotation(), o = PhotographController_1.PhotographController.GetFightCameraActor().D_GetActorScale3D(), i.SetSpringArmLength(0), i.SetCameraInitializeTransform(new UE.TransformDouble(e, t, o))), InputDistributeController_1.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2], this.Eqt), PhotographController_1.PhotographController.CheckIfInFightPhotographCamera() ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroEnableScreenFilter 1"), this.BQd = CommonParamById_1.configCommonParamById.GetIntConfig("FightCameraMinFov"), this.kQd = CommonParamById_1.configCommonParamById.GetIntConfig("FightCameraMaxFov"), this.Phm = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoFightCameraZoomSpeed") ?? 1) : (UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag(this.Info.Name), this.Phm = CommonParamById_1.configCommonParamById.GetFloatConfig("CommonCameraZoomSpeed") ?? 1, ControllerHolder_1.ControllerHolder.FilterSettingController.SwitchFilter(!1)), ControllerHolder_1.ControllerHolder.EyeProtectController.SwitchFilter(!1), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.EnableCharacterLut 0"), this.ZQi(), this.JQi(), RedDotController_1.RedDotController.BindRedDot("FunctionPhotograph", this.GetItem(19)))
+        i && (this.gSl(), (t = Global_1.Global.BaseCharacter) && PhotographController_1.PhotographController.GetFightCameraActor() && PhotographController_1.PhotographController.CheckIfInEntityCamera() && (t = new UE.VectorDouble(t?.D_K2_GetActorLocation().X, t?.D_K2_GetActorLocation().Y, PhotographController_1.PhotographController.GetFightCameraActor().D_K2_GetActorLocation().Z), e = PhotographController_1.PhotographController.GetFightCameraActor().K2_GetActorRotation(), o = PhotographController_1.PhotographController.GetFightCameraActor().D_GetActorScale3D(), i.SetSpringArmLength(0), i.SetCameraInitializeTransform(new UE.TransformDouble(e, t, o))), InputDistributeController_1.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2], this.Eqt), PhotographController_1.PhotographController.CheckIfInFightPhotographCamera() ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroEnableScreenFilter 1"), this.BQd = CommonParamById_1.configCommonParamById.GetIntConfig("FightCameraMinFov"), this.kQd = CommonParamById_1.configCommonParamById.GetIntConfig("FightCameraMaxFov"), this.Phm = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoFightCameraZoomSpeed") ?? 1) : (UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag(this.Info.Name), this.Phm = CommonParamById_1.configCommonParamById.GetFloatConfig("CommonCameraZoomSpeed") ?? 1, ControllerHolder_1.ControllerHolder.FilterSettingController.SwitchFilter(!1)), ControllerHolder_1.ControllerHolder.EyeProtectController.SwitchFilter(!1), this.ZQi(), this.JQi(), RedDotController_1.RedDotController.BindRedDot("FunctionPhotograph", this.GetItem(19)))
     }
     OnAfterHide() {
         InputDistributeController_1.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2], this.Eqt), RedDotController_1.RedDotController.UnBindGivenUi("FunctionPhotograph", this.GetItem(19)), PhotographController_1.PhotographController.CheckIfInFightPhotographCamera() || UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag(this.Info.Name), ControllerHolder_1.ControllerHolder.MenuController.OpenAllFilter()

@@ -25,7 +25,7 @@ const UE = require("ue"),
     };
 class RegressBpTaskTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.VMf = void 0, this.kou = () => new RegressBpTaskItem
+        super(...arguments), this.obf = void 0, this.kou = () => new RegressBpTaskItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,7 +34,7 @@ class RegressBpTaskTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.VMf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.kou), this.RefreshView()
+        this.obf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.kou), this.RefreshView()
     }
     OnClickBtnClaimAll() {
         ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestClaimAllTaskReward()
@@ -48,12 +48,12 @@ class RegressBpTaskTabView extends UiTabViewBase_1.UiTabViewBase {
     RefreshView(e) {
         const i = ModelManager_1.ModelManager.ActivityRegressModel?.ActivityData;
         var r;
-        this.VMf && i && 0 !== (r = [0, 1, 6].reduce((e, r) => {
+        this.obf && i && 0 !== (r = [0, 1, 6].reduce((e, r) => {
             r = i.GetRegressTaskListByType(r);
             return r?.length && e.push(...r), e
-        }, [])).length && (this.OBf(r), this.VMf.RefreshByData(r, void 0, void 0, e))
+        }, [])).length && (this.LNf(r), this.obf.RefreshByData(r, void 0, void 0, e))
     }
-    OBf(e) {
+    LNf(e) {
         e.sort((e, r) => {
             var i = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(e.Id),
                 t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(r.Id);
@@ -64,7 +64,7 @@ class RegressBpTaskTabView extends UiTabViewBase_1.UiTabViewBase {
 exports.RegressBpTaskTabView = RegressBpTaskTabView;
 class RegressBpTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.GBf = void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.YP = () => {
+        super(...arguments), this.Pe = void 0, this.wNf = void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.YP = () => {
             var e = this.Pe,
                 r = e.Id,
                 i = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(r);
@@ -91,7 +91,7 @@ class RegressBpTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GBf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.rOe)
+        this.wNf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.rOe)
     }
     Refresh(e, r, i) {
         this.Pe = e, this.GridIndex = i;
@@ -99,14 +99,14 @@ class RegressBpTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.TargetName), e.Id),
             [t, s] = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskProgressTuple(i),
             o = this.GetText(1),
-            e = (this.s7f() && 0 === e.TaskType ? LguiUtil_1.LguiUtil.SetLocalTextNew(o, "Recall_BP_Task_Repeat", t, s) : o.SetText(t + "/" + s), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(i));
+            e = (this.LJf() && 0 === e.TaskType ? LguiUtil_1.LguiUtil.SetLocalTextNew(o, "Recall_BP_Task_Repeat", t, s) : o.SetText(t + "/" + s), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(i));
         this.Z3e(), this.GetButton(4).RootUIComp.SetUIActive(0 === e), this.GetButton(6).RootUIComp.SetUIActive(1 === e), this.GetSprite(5).SetUIActive(2 === e), this.qSo()
     }
     Z3e() {
         var e = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(this.Pe.TargetReward);
-        this.GBf.RefreshByData(e)
+        this.wNf.RefreshByData(e)
     }
-    s7f() {
+    LJf() {
         var e = this.Pe,
             r = e.TaskType,
             e = e.TaskSubType;
@@ -117,7 +117,7 @@ class RegressBpTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         var e, r, i, t = this.Pe,
             s = this.GetItem(8),
             t = t.TaskType;
-        this.s7f() ? (s.SetUIActive(!0), e = this.GetSprite(9), r = this.GetSprite(10), i = this.GetText(11), 0 === t ? (e.SetUIActive(!0), r.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Recall_BP_Task_Type_2")) : 1 === t && (e.SetUIActive(!1), r.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Recall_BP_Task_Type_1"))) : s.SetUIActive(!1)
+        this.LJf() ? (s.SetUIActive(!0), e = this.GetSprite(9), r = this.GetSprite(10), i = this.GetText(11), 0 === t ? (e.SetUIActive(!0), r.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Recall_BP_Task_Type_2")) : 1 === t && (e.SetUIActive(!1), r.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Recall_BP_Task_Type_1"))) : s.SetUIActive(!1)
     }
 }
 //# sourceMappingURL=RegressBpTaskTabView.js.map

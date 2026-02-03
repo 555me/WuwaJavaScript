@@ -11,19 +11,19 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ActivityData_1 = require("../../ActivityData");
 class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.ODm = new Map, this.LVf = !1
+        super(...arguments), this.eDm = new Map, this.wXf = !1
     }
     PhraseEx(e) {
-        e.aLm?.nAu.forEach(e => {
+        e.kLm?.nAu.forEach(e => {
             var t = new ActivityCommonDefine_1.ActivityTaskData;
-            t.Id = e.s5n, t.Current = e.lMs, t.Target = e.j6n, t.Status = this.GDm(e.H6n), this.ODm.set(e.s5n, t)
+            t.Id = e.s5n, t.Current = e.lMs, t.Target = e.j6n, t.Status = this.tDm(e.H6n), this.eDm.set(e.s5n, t)
         })
     }
     CanSubViewPlayShowView() {
-        return !!this.LVf && !(this.LVf = !1)
+        return !!this.wXf && !(this.wXf = !1)
     }
     SetCanSubViewPlayShowView(e) {
-        this.LVf = e
+        this.wXf = e
     }
     GetSortedQuestList(e) {
         var t = [
@@ -46,27 +46,27 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
         return 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e)
     }
     GetQuestCurrentProgress(e) {
-        e = this.ODm.get(e);
+        e = this.eDm.get(e);
         return e ? e.Current : 0
     }
     GetQuestTargetProgress(e) {
-        e = this.ODm.get(e);
+        e = this.eDm.get(e);
         return e ? e.Target : 0
     }
     IsQuestCanReceive(e) {
-        return 0 === this.ODm.get(e)?.Status
+        return 0 === this.eDm.get(e)?.Status
     }
     IsQuestRewardReceived(e) {
-        return 2 === this.ODm.get(e)?.Status
+        return 2 === this.eDm.get(e)?.Status
     }
     OnQuestUpdateNotify(e) {
         var t = e.vlu?.s5n,
-            t = t ? this.ODm.get(t) : void 0;
-        t && (t.Current = e.vlu.lMs, t.Target = e.vlu.j6n, t.Status = this.GDm(e.vlu.H6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
+            t = t ? this.eDm.get(t) : void 0;
+        t && (t.Current = e.vlu.lMs, t.Target = e.vlu.j6n, t.Status = this.tDm(e.vlu.H6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
     }
     OnRewardReceiveNotify(e) {
         e.forEach(e => {
-            e = this.ODm.get(e);
+            e = this.eDm.get(e);
             e && (e.Status = 2)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
@@ -108,7 +108,7 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
         for (const r of e) this.IsQuestRewardReceived(r.TaskId) && t++;
         return t >= e.length
     }
-    GDm(e) {
+    tDm(e) {
         switch (e) {
             case Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning:
                 return 1;

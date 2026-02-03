@@ -7,8 +7,8 @@ const TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class WeaknessBreakItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.sye = !1, this.SLm = void 0, this.TLm = () => {
-            this.SLm = void 0, this.sye = !1, this.Hide()
+        super(...arguments), this.SPe = void 0, this.sye = !1, this.$Lm = void 0, this.XLm = () => {
+            this.$Lm = void 0, this.sye = !1, this.Hide()
         }
     }
     async InitializeAsync(e) {
@@ -21,13 +21,13 @@ class WeaknessBreakItem extends UiPanelBase_1.UiPanelBase {
         this.sye || (this.sye = !0, this.Show())
     }
     OnAfterShow() {
-        this.SPe?.PlayLevelSequenceByName("Start"), this.wLm(), this.SLm = TimerSystem_1.TimerSystem.Delay(this.TLm, 2e3)
+        this.SPe?.PlayLevelSequenceByName("Start"), this.JLm(), this.$Lm = TimerSystem_1.TimerSystem.Delay(this.XLm, 2e3)
     }
-    wLm() {
-        this.SLm && (TimerSystem_1.TimerSystem.Remove(this.SLm), this.SLm = void 0)
+    JLm() {
+        this.$Lm && (TimerSystem_1.TimerSystem.Remove(this.$Lm), this.$Lm = void 0)
     }
     OnBeforeHide() {
-        this.SPe?.StopPlayingSequence(), this.sye = !1, this.wLm()
+        this.SPe?.StopPlayingSequence(), this.sye = !1, this.JLm()
     }
 }
 exports.WeaknessBreakItem = WeaknessBreakItem;

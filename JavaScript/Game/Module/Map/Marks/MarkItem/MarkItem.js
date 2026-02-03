@@ -135,9 +135,9 @@ class MarkItem {
     }
     u8_() {
         var t;
-        void 0 === this.InnerView ? (t = this.GetMarkItemViewType(), void 0 !== (t = MarkPanelPoolFactory_1.MarkItemViewPoolFactory.Get(t + "_" + this.MapType)) ? (this.InnerView = t, this.UYc()) : (this.InnerView = this.CreateView(), t = this.InnerView, this.hZm(t))) : this.UYc()
+        void 0 === this.InnerView ? (t = this.GetMarkItemViewType(), void 0 !== (t = MarkPanelPoolFactory_1.MarkItemViewPoolFactory.Get(t + "_" + this.MapType)) ? (this.InnerView = t, this.UYc()) : (this.InnerView = this.CreateView(), t = this.InnerView, this.Wtf(t))) : this.UYc()
     }
-    async hZm(t) {
+    async Wtf(t) {
         await this.InnerView.InitializeMarkItemViewNewAsync(() => {
             this.InnerView === t && this.UYc()
         })

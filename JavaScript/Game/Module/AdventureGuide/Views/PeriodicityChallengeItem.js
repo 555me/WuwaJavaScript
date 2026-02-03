@@ -24,7 +24,7 @@ const UE = require("ue"),
     PeriodicityChallengeItemTopTips_1 = require("./PeriodicityChallengeItemTopTips");
 class PeriodicityChallengeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Aam = void 0, this.Dam = void 0, this.Nbf = void 0
+        super(...arguments), this.Aam = void 0, this.Dam = void 0, this.RAf = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,10 +36,10 @@ class PeriodicityChallengeItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Aam = new PeriodicityChallengeTitleItem, e.push(this.Aam.CreateByActorAsync(this.GetItem(0).GetOwner())), this.Dam = new PeriodicityChallengeDetectionItem, e.push(this.Dam.CreateByActorAsync(this.GetItem(2).GetOwner())), this.Nbf = new PeriodicityChallengeItemTopTips_1.PeriodicityChallengeItemTopTips, e.push(this.Nbf.CreateByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(e)
+        this.Aam = new PeriodicityChallengeTitleItem, e.push(this.Aam.CreateByActorAsync(this.GetItem(0).GetOwner())), this.Dam = new PeriodicityChallengeDetectionItem, e.push(this.Dam.CreateByActorAsync(this.GetItem(2).GetOwner())), this.RAf = new PeriodicityChallengeItemTopTips_1.PeriodicityChallengeItemTopTips, e.push(this.RAf.CreateByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(e)
     }
     Refresh(e, i, t) {
-        e.Title ? (this.Aam.SetUiActive(!0), this.Aam.RefreshItem(e.Data)) : this.Aam.SetUiActive(!1), e.TopTips ? (this.Nbf.SetUiActive(!0), this.Nbf.Refresh(e.TopTips)) : this.Nbf.SetUiActive(!1), this.Dam?.SetUiActive(!0), this.Dam?.RefreshItem(e.Data)
+        e.Title ? (this.Aam.SetUiActive(!0), this.Aam.RefreshItem(e.Data)) : this.Aam.SetUiActive(!1), e.TopTips ? (this.RAf.SetUiActive(!0), this.RAf.Refresh(e.TopTips)) : this.RAf.SetUiActive(!1), this.Dam?.SetUiActive(!0), this.Dam?.RefreshItem(e.Data)
     }
 }
 exports.PeriodicityChallengeItem = PeriodicityChallengeItem;

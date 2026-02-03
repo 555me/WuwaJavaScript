@@ -42,10 +42,10 @@ const UE = require("ue"),
     characterTag = new UE.FName("Character");
 class BattleLinkController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(18163, this.JAl), Net_1.Net.Register(19572, this.ZAl), !0
+        return Net_1.Net.Register(20740, this.JAl), Net_1.Net.Register(26913, this.ZAl), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(18163), Net_1.Net.UnRegister(19572), this.Nmt(), !0
+        return Net_1.Net.UnRegister(20740), Net_1.Net.UnRegister(26913), this.Nmt(), !0
     }
     static OnPreload() {
         if (ModelManager_1.ModelManager.BattleLinkModel?.CheckInBattleLink()) return this.yWe(), this.PJa(), ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() || ModelManager_1.ModelManager.MapRogueModel.GameInfo?.InBattle && ModelManager_1.ModelManager.BattleLinkModel.CheckInNewBattleLink() ? ["BattleLinkController", ModelManager_1.ModelManager.BattleLinkModel.PreloadTeamRoleRes()] : void 0
@@ -94,7 +94,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
     }
     static UseLinkSkill(e) {
         var t, i;
-        e && (this.Zqi ? ModelManager_1.ModelManager.BattleLinkModel.HasLinkEntityId(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招失败, 该entity已触发过", ["entityId", e.Id]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招成功", ["MessageId", this.Zqi], ["entityId", e.Id]), e = e.GetComponent(183), t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), (i = CommonParamById_1.configCommonParamById.GetLong54Config("LinkSkillNotifyBuff")) && e.AddBuff(i, {
+        e && (this.Zqi ? ModelManager_1.ModelManager.BattleLinkModel.HasLinkEntityId(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招失败, 该entity已触发过", ["entityId", e.Id]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招成功", ["MessageId", this.Zqi], ["entityId", e.Id]), e = e.GetComponent(185), t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), (i = CommonParamById_1.configCommonParamById.GetLong54Config("LinkSkillNotifyBuff")) && e.AddBuff(i, {
             InstigatorId: e.CreatureDataId,
             Reason: "触发Link大招",
             PreMessageId: t
@@ -139,7 +139,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
         if (UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("BattleLinkController.LinkExplosionStart"), this.dgl = !1, this.tJa && BattleUiControl_1.BattleUiControl.SetBattleViewVisible(this.tJa), this.tJa = void 0, GameModeController_1.GameModeController.SetTimeDilation(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏假时停结束"), ModelManager_1.ModelManager.BattleLinkModel?.ResetLinkSkillStatus(), this.Zqi) {
             var i, a = MathUtils_1.MathUtils.LongToBigInt(this.Zqi),
                 n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity,
-                o = n.GetComponent(183);
+                o = n.GetComponent(185);
             let e = void 0,
                 t = void 0;
             if (ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? (e = CommonParamById_1.configCommonParamById.GetLong54ArrayConfig("LinkBrustBuffs"), t = CommonParamById_1.configCommonParamById.GetLong54ArrayConfig("LinkBrustBullets")) : (i = ModelManager_1.ModelManager.BattleLinkModel?.GetLinkConfig()) && (e = i.BuffIdsInBrust, t = i.BulletIdsInBrust), e)
@@ -157,7 +157,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
     }
     static yBu() {
         if (this.vBu && 0 !== this.vBu.length) {
-            var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(183);
+            var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(185);
             if (e) {
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]离开Link爆发状态, 开始移除Link爆发Buff");
                 for (const t of this.vBu) e.RemoveBuff(t, -1, "离开Link爆发状态移除buff")
@@ -166,7 +166,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
         }
     }
     static SetPlayerUltraSkillEnable(e) {
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(215);
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(217);
         t && (e ? t.RemoveTag(-732810197) : t.AddTag(-732810197))
     }
     static ShowLinkButton(e, t) {
@@ -202,7 +202,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
     }
     static RequestNewLinkBurst() {
         var e, t;
-        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(29617, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]Link爆发请求", ["msgId", t]), this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(), this.TryPlaySplitScreen())
+        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(24998, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]Link爆发请求", ["msgId", t]), this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(), this.TryPlaySplitScreen())
     }
     static async NewLinkBurstTest() {
         this.w8c || (this.w8c = !0, this.PJa(), this.SLd ? (await this.PreloadRes(1), ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : (this.RefreshAliveRoleIdList(), await ModelManager_1.ModelManager.BattleLinkModel.PreloadRes().Promise), this.TryPlaySplitScreen(), this.w8c = !1)
@@ -215,7 +215,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
 }(_a = BattleLinkController).zHa = !1, BattleLinkController.tJa = void 0, BattleLinkController.Zqi = void 0, BattleLinkController.Zza = !1, BattleLinkController.yau = GameplayCueController_1.INVALID_CUE_HANDLE, BattleLinkController.awa = void 0, BattleLinkController.GPe = UE.NewArray(UE.Actor), BattleLinkController.Mth = void 0, BattleLinkController.j3 = void 0, BattleLinkController.Ash = new Map, BattleLinkController.Dsh = !0, BattleLinkController.dgl = !1, BattleLinkController.Sr1 = [], BattleLinkController.vBu = void 0, BattleLinkController.ILd = void 0, BattleLinkController.MLd = void 0, BattleLinkController.SLd = void 0, BattleLinkController.w8c = !1, BattleLinkController.BJe = (e, t, i) => {
     _a.Dsh && !_a.Ash.has(e) && _a.Rsh(e);
     var a = _a.Ash.get(e);
-    a ? 3 === (a.Entity?.GetComponent(41)?.GetSkillInfo(t))?.SkillGenre && ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill(e) && (ModelManager_1.ModelManager.BattleLinkModel.AddLinkEntityId(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStop), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 3)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]EntityCache中找不到entity", ["entityId", e])
+    a ? 3 === (a.Entity?.GetComponent(43)?.GetSkillInfo(t))?.SkillGenre && ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill(e) && (ModelManager_1.ModelManager.BattleLinkModel.AddLinkEntityId(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStop), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 3)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]EntityCache中找不到entity", ["entityId", e])
 }, BattleLinkController.dLe = () => {
     if (ModelManager_1.ModelManager.BattleLinkModel.CheckInNewBattleLink()) {
         _a.Sr1.length = 0;

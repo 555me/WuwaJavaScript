@@ -111,8 +111,8 @@ class HonamiStoryDragItemFrameItem extends UiPanelBase_1.UiPanelBase {
 exports.HonamiStoryDragItemFrameItem = HonamiStoryDragItemFrameItem;
 class HonamiStoryItemSweepItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.zTm = void 0, this.Dlu = e => {
-            this.zTm?.(e), this.f$m(!1)
+        super(...arguments), this.SPe = void 0, this.ZTm = void 0, this.Dlu = e => {
+            this.ZTm?.(e), this.cQm(!1)
         }
     }
     OnRegisterComponent() {
@@ -126,7 +126,7 @@ class HonamiStoryItemSweepItem extends UiPanelBase_1.UiPanelBase {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.Dlu)
     }
     BindSeqEndCb(e) {
-        this.zTm = e
+        this.ZTm = e
     }
     SetData(i, s) {
         if (i) {
@@ -140,22 +140,22 @@ class HonamiStoryItemSweepItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     PlaySequenceByNamePurely(e) {
-        this.f$m(!0), this.SPe?.PlaySequencePurely(e)
+        this.cQm(!0), this.SPe?.PlaySequencePurely(e)
     }
     ClearSequence() {
-        this.SPe?.StopCurrentSequence(!1, !0), this.f$m(!1), this.g$m(!1)
+        this.SPe?.StopCurrentSequence(!1, !0), this.cQm(!1), this.dQm(!1)
     }
-    f$m(e) {
+    cQm(e) {
         this.GetTexture(0)?.SetUIActive(e), this.GetTexture(1)?.SetUIActive(e)
     }
-    g$m(e) {
+    dQm(e) {
         this.GetTexture(2)?.SetUIActive(e)
     }
     OnBeforeShow() {
-        this.f$m(!1)
+        this.cQm(!1)
     }
     OnBeforeHide() {
-        this.f$m(!1)
+        this.cQm(!1)
     }
 }
 exports.HonamiStoryItemSweepItem = HonamiStoryItemSweepItem;

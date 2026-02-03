@@ -2,60 +2,112 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FlySkinTabViewModel = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+const UE = require("ue"),
+    FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil"),
+    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+    SkinViewModelBase_1 = require("../../SkinViewModelBase"),
     FlySkinDefine_1 = require("./FlySkinDefine"),
     FlySkinGridData_1 = require("./FlySkinGridData");
-class FlySkinTabViewModel {
+class FlySkinTabViewModel extends SkinViewModelBase_1.ViewModelBase {
     constructor() {
-        this.RoleDataId = 0, this.SelectedTab = void 0, this.SelectedFlySkinType = 1, this.SelectedGridIndex = -1, this.SelectedFlySkinId = -1, this.SelectedFlySkinConfig = void 0, this.SelectedGridData = void 0, this.GridDataList = [], this.SkinIdToGridIndexMap = new Map, this.GetWayDataList = void 0, this.UiShowState = !0, this.IsApplyToAll = !1, this.ModelCase = ""
+        super(), this._Br = 0, this.z9m = 1, this.J9m = -1, this.Z9m = void 0, this.ejm = void 0, this.tjm = new Map, this.ijm = void 0, this.rjm = "", this.UiShowState = !0, this.IsApplyToAll = !1;
+        this.DataMap.set(0, []), this.DataMap.set(1, void 0), this.DataMap.set(2, -1)
     }
-    SelectTab(i) {
-        this.SelectedTab = i, this.SelectedFlySkinType = FlySkinDefine_1.flySkinTabToType[i], this.ModelCase = FlySkinDefine_1.flySkinTypeToCase[this.SelectedFlySkinType], this.SelectedGridIndex = -1, this.UpdateGridData()
+    get RoleDataId() {
+        return this._Br
+    }
+    get SelectedFlySkinType() {
+        return this.z9m
+    }
+    get SelectedFlySkinId() {
+        return this.J9m
+    }
+    get SelectedGridData() {
+        return this.ejm
+    }
+    get GetWayDataList() {
+        return this.ijm
+    }
+    get ModelCase() {
+        return this.rjm
+    }
+    GetGridDataList() {
+        return this.GetData(0)
+    }
+    SetSelectedTab(t, e) {
+        this.SetData(1, t, e)
+    }
+    GetSelectedTab() {
+        return this.GetData(1)
+    }
+    SetSelectedGridIndex(t, e) {
+        this.SetData(2, t, e)
+    }
+    GetSelectedGridIndex() {
+        return this.GetData(2)
+    }
+    Init(t) {
+        this._Br = t.RoleId, this.J9m = t.FlySkinId ?? -1;
+        t = t.FlySkinTab ?? 0;
+        this.SetSelectedTab(t)
+    }
+    SelectTab(t) {
+        this.z9m = FlySkinDefine_1.flySkinTabToType[t], this.rjm = FlySkinDefine_1.flySkinTypeToCase[this.z9m], this.SetSelectedGridIndex(-1, !0), this.UpdateGridData(), this.SetSelectedTab(t)
     }
     UpdateGridData() {
-        this.GridDataList.length = 0, this.SkinIdToGridIndexMap.clear();
-        var i = this.SelectedFlySkinType,
-            t = (this.GridDataList.push(new FlySkinGridData_1.FlySkinGridData(0, this.RoleDataId, i)), ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfigListByType(i));
-        for (const e of t) {
-            var s = new FlySkinGridData_1.FlySkinGridData(e.Id, this.RoleDataId, i, e);
-            this.GridDataList.push(s)
+        var e = this.GetGridDataList(),
+            t = (e.length = 0, this.tjm.clear(), this.z9m),
+            i = (e.push(new FlySkinGridData_1.FlySkinGridData(0, this._Br, t)), ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfigListByType(t));
+        for (const r of i) {
+            var s = new FlySkinGridData_1.FlySkinGridData(r.Id, this._Br, t, r);
+            e.push(s)
         }
-        this.GridDataList.sort((i, t) => void 0 === i.SkinConfig ? -1 : void 0 === t.SkinConfig ? 1 : i.GetIsLock() !== t.GetIsLock() ? i.GetIsLock() ? 1 : -1 : i.SkinConfig.SortIndex !== t.SkinConfig.SortIndex ? t.SkinConfig.SortIndex - i.SkinConfig.SortIndex : t.SkinId - i.SkinId);
-        for (let i = 0; i < this.GridDataList.length; i++) this.SkinIdToGridIndexMap.set(this.GridDataList[i].SkinId, i)
+        e.sort((t, e) => void 0 === t.SkinConfig ? -1 : void 0 === e.SkinConfig ? 1 : t.GetIsLock() !== e.GetIsLock() ? t.GetIsLock() ? 1 : -1 : t.SkinConfig.SortIndex !== e.SkinConfig.SortIndex ? e.SkinConfig.SortIndex - t.SkinConfig.SortIndex : e.SkinId - t.SkinId);
+        for (let t = 0; t < e.length; t++) this.tjm.set(e[t].SkinId, t);
+        this.SetData(0, e)
     }
-    GetGridIndexBySkinId(i) {
-        return this.SkinIdToGridIndexMap?.get(i)
+    GetGridIndexBySkinId(t) {
+        return this.tjm?.get(t)
     }
-    SelectGridByIndex(i) {
-        this.SelectedGridIndex = i, this.SelectedGridData = this.GridDataList[i], this.SelectedFlySkinId = this.SelectedGridData.SkinId, this.SelectedFlySkinConfig = 0 < this.SelectedFlySkinId ? ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(this.SelectedFlySkinId) : void 0, this.UpdateGetWayDataList()
+    SelectGridByIndex(t) {
+        this.ejm = this.GetGridDataList()[t], this.J9m = this.ejm.SkinId, this.Z9m = 0 < this.J9m ? ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(this.J9m) : void 0, this.UpdateGetWayDataList(), this.SetSelectedGridIndex(t)
     }
     UpdateGetWayDataList() {
-        if (this.GetWayDataList = [], this.SelectedFlySkinConfig) {
-            for (const t of this.SelectedFlySkinConfig.ItemAccess) {
-                var i = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(t);
-                i && (i = {
-                    Id: t,
+        if (this.ijm = [], this.Z9m) {
+            for (const e of this.Z9m.ItemAccess) {
+                var t = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(e);
+                t && (t = {
+                    Id: e,
                     ConfigId: this.SelectedFlySkinId,
-                    Type: i?.Type,
-                    Text: i.Description,
-                    SortIndex: i.SortIndex
-                }, this.GetWayDataList.push(i))
+                    Type: t?.Type,
+                    Text: t.Description,
+                    SortIndex: t.SortIndex
+                }, this.ijm.push(t))
             }
-            this.GetWayDataList.sort((i, t) => {
-                var s = i.SortIndex,
-                    e = t.SortIndex;
-                return s === e ? t.Id - i.Id : e - s
+            this.ijm.sort((t, e) => {
+                var i = t.SortIndex,
+                    s = e.SortIndex;
+                return i === s ? e.Id - t.Id : s - i
             })
         }
     }
-    SetUiShowState(i) {
-        this.UiShowState = i
+    SetUiShowState(t) {
+        this.UiShowState = t
     }
-    SetIsApplyToAll(i) {
-        this.IsApplyToAll = i
+    SetIsApplyToAll(t) {
+        this.IsApplyToAll = t
     }
     ResetSelectedTab() {
-        this.SelectedTab = void 0, this.SelectedGridIndex = -1
+        this.SetSelectedTab(void 0), this.SetSelectedGridIndex(-1)
+    }
+    GetFlySkinTabCameraInputData(t) {
+        var e = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig("翱翔滑翔皮肤旋转查看"),
+            i = this.rjm;
+        return {
+            DragComponent: t,
+            CameraSettingConfig: e,
+            SourceLocation: UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(i), 1).D_K2_GetActorLocation()
+        }
     }
 }
 exports.FlySkinTabViewModel = FlySkinTabViewModel;

@@ -56,7 +56,7 @@ class LevelConditionCheckIsUsingVehicle extends LevelGeneralBase_1.LevelConditio
     Wgl(e, t) {
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 6, "没有context"), !1;
         if (5 !== t.Type) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 6, "只有Trigger类型才能承载这个检测的信息"), !1;
-        var r = EntitySystem_1.EntitySystem.GetComponent(t.TriggerEntityId, 89)?.GetRangeActor();
+        var r = EntitySystem_1.EntitySystem.GetComponent(t.TriggerEntityId, 91)?.GetRangeActor();
         if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 6, "缺失TriggerActor"), !1;
         this.az.FromUeQuat(r.K2_GetActorQuaternion());
         r = EntitySystem_1.EntitySystem.GetComponent(t.OtherEntityId, 247);

@@ -26,7 +26,7 @@ const UE = require("ue"),
     RoadBookTaskItem_1 = require("./RoadBookTaskItem");
 class RoadBookTravelTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Otl = void 0, this.b4c = void 0, this.AreaLayoutList = void 0, this.LevelSequencePlayer = void 0, this.TabLayout = void 0, this.MVl = void 0, this.EVl = [], this.fVl = -1, this.B5l = !1, this.Gbf = 0, this.E6f = [], this.I6f = (t, i, e) => {
+        super(...arguments), this.Otl = void 0, this.b4c = void 0, this.AreaLayoutList = void 0, this.LevelSequencePlayer = void 0, this.TabLayout = void 0, this.MVl = void 0, this.EVl = [], this.fVl = -1, this.B5l = !1, this.bAf = 0, this.Fzf = [], this.Nzf = (t, i, e) => {
             return new AreaLayout(this.b4c)
         }, this.Hwn = (t, i, e) => {
             var s = new RoadBookTabDynamicScrollItem_1.RoadBookTabDynamicScrollItem(this.b4c);
@@ -37,11 +37,11 @@ class RoadBookTravelTaskView extends UiViewBase_1.UiViewBase {
         }, this.RefreshCurrent = () => {
             this.MVl?.Refresh();
             var t = this.b4c.GetAllAreaData().filter(t => 0 < t.TravelTaskIdSet.size),
-                t = (this.TabLayout.RefreshByData(t), this.T6f(t));
+                t = (this.TabLayout.RefreshByData(t), this.Vzf(t));
             this.AreaLayoutList.RefreshByData(t)
         }, this.TVl = () => {
             var t, i, e, s, h, r, o, a;
-            this.B5l || (a = this.TabLayout.GetDisplayGridStartIndex(), t = this.TabLayout.GetDisplayGridEndIndex(), -1 !== (i = this.Fbf()) && (this.XN(this.fVl, !1, !1), h = (s = (e = this.GetUIDynScrollViewComponent(2)).ContentUIItem.GetAnchorOffsetY()) + e.RootUIComp.Height, o = (r = this.TabLayout.GetGrid(i)).GetAnchorOffsetY(), (i < a || t < i || -o + r.GetHeight() > h || -o < s) && (a = 0 === i ? 0 : (i + 1) / (this.EVl.length - 1), e.SetScrollProgress(a)), this.fVl = i, this.XN(this.fVl, !0, !1)))
+            this.B5l || (a = this.TabLayout.GetDisplayGridStartIndex(), t = this.TabLayout.GetDisplayGridEndIndex(), -1 !== (i = this.wAf()) && (this.XN(this.fVl, !1, !1), h = (s = (e = this.GetUIDynScrollViewComponent(2)).ContentUIItem.GetAnchorOffsetY()) + e.RootUIComp.Height, o = (r = this.TabLayout.GetGrid(i)).GetAnchorOffsetY(), (i < a || t < i || -o + r.GetHeight() > h || -o < s) && (a = 0 === i ? 0 : (i + 1) / (this.EVl.length - 1), e.SetScrollProgress(a)), this.fVl = i, this.XN(this.fVl, !0, !1)))
         }, this.pVl = (t, i) => {
             i !== this.fVl && this.XN(this.fVl, !1, !1), this.fVl = i, this.GetUIDynScrollViewComponent(4).StopMovement(), this.q5l(i)
         }, this.IVl = (t, i) => this.fVl === i, this.pcr = () => {
@@ -63,7 +63,7 @@ class RoadBookTravelTaskView extends UiViewBase_1.UiViewBase {
         var t = [],
             i = (this.Otl = new PopupCaptionItem_1.PopupCaptionItem, this.Otl.SetHelpCallBack(this.pcr), t.push(this.Otl.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Otl.SetCloseCallBack(() => {
                 this.CloseMe()
-            }), this.MVl = new RewardPanel(this.b4c), t.push(this.MVl.CreateByActorAsync(this.GetItem(1).GetOwner())), this.AddChild(this.MVl), this.AreaLayoutList = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(4), this.GetItem(5), new AreaLayoutBaseItem, this.I6f), t.push(this.AreaLayoutList.Init()), this.GetUIDynScrollViewComponent(4));
+            }), this.MVl = new RewardPanel(this.b4c), t.push(this.MVl.CreateByActorAsync(this.GetItem(1).GetOwner())), this.AddChild(this.MVl), this.AreaLayoutList = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(4), this.GetItem(5), new AreaLayoutBaseItem, this.Nzf), t.push(this.AreaLayoutList.Init()), this.GetUIDynScrollViewComponent(4));
         i && i.OnScrollValueChange.Bind(this.TVl), this.TabLayout = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(2), this.GetItem(3), new RoadBookTabDynamicItem_1.RoadBookTabDynamicItem, this.Hwn), t.push(this.TabLayout.Init()), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await Promise.all(t), this.bl()
     }
     OnAddEventListener() {
@@ -79,17 +79,17 @@ class RoadBookTravelTaskView extends UiViewBase_1.UiViewBase {
             s = !1;
         for (let t = 0; t < i.length; t++) this.b4c.GetAreaNewUnlockState(i[t].AreaId) && (this.b4c.SaveFirstCheckRedDotState(5, i[t].AreaId), s || (e = t, s = !0));
         this.TabLayout.RefreshByData(i);
-        var h = this.T6f(i);
-        this.E6f = [];
-        for (let t = 0; t < h.length; t++) h[t].IsTitle && this.E6f.push(t);
+        var h = this.Vzf(i);
+        this.Fzf = [];
+        for (let t = 0; t < h.length; t++) h[t].IsTitle && this.Fzf.push(t);
         this.bVl(h), this.AreaLayoutList.RefreshByData(h, !1, !1), await this.AreaLayoutList.WaitForInit();
         var t = 0 === (this.fVl = e) ? 0 : (e + 1) / (this.EVl.length - 1);
         this.GetUIDynScrollViewComponent(2).SetScrollProgress(t), this.XN(e, !0, !1), this.AreaLayoutList.BindLateUpdate(() => {
             var t;
-            this.q5l(e), s && (t = this.E6f[e], t = this.AreaLayoutList?.GetScrollItemFromIndex(t)) && t.PlayUnlockAnim(), this.AreaLayoutList.UnBindLateUpdate()
+            this.q5l(e), s && (t = this.Fzf[e], t = this.AreaLayoutList?.GetScrollItemFromIndex(t)) && t.PlayUnlockAnim(), this.AreaLayoutList.UnBindLateUpdate()
         })
     }
-    T6f(t) {
+    Vzf(t) {
         var i = [];
         for (const e of t)
             if (i.push(new AreaLayoutItemData(!0, e)), e.IsUnlock)
@@ -107,30 +107,30 @@ class RoadBookTravelTaskView extends UiViewBase_1.UiViewBase {
             var o = this.AreaLayoutList.GetItemSizeFromData(i[t]).Y;
             t === i.length - 1 ? (h += o, r += o) : (h += o + s, r += o + s), 0 < t && i[t].IsTitle && (this.EVl.push(h - o), r = o)
         }
-        this.EVl.push(MathUtils_1.MathUtils.Int32Max), r < e && (t = e - r, i[i.length - 1].ExtraHeight = t), this.Gbf = e
+        this.EVl.push(MathUtils_1.MathUtils.Int32Max), r < e && (t = e - r, i[i.length - 1].ExtraHeight = t), this.bAf = e
     }
     XN(t, i, e) {
         this.TabLayout.GetScrollItemFromIndex(t)?.SetSelected(i, e)
     }
-    Fbf() {
+    wAf() {
         var i = this.GetUIDynScrollViewComponent(4).ContentUIItem.GetAnchorOffsetY();
-        if (this.EVl[this.fVl] < i + this.Gbf && this.EVl[this.fVl + 1] > i) return -1;
+        if (this.EVl[this.fVl] < i + this.bAf && this.EVl[this.fVl + 1] > i) return -1;
         let e = -1;
         if (0 < (i > this.EVl[this.fVl] ? 1 : -1)) {
             for (let t = this.fVl + 1; t < this.EVl.length; t++)
-                if (this.EVl[t] <= i + this.Gbf && i < this.EVl[t + 1]) {
+                if (this.EVl[t] <= i + this.bAf && i < this.EVl[t + 1]) {
                     e = t;
                     break
                 }
         } else
             for (let t = this.fVl - 1; 0 <= t; t--)
-                if (this.EVl[t] <= i + this.Gbf && i < this.EVl[t + 1]) {
+                if (this.EVl[t] <= i + this.bAf && i < this.EVl[t + 1]) {
                     e = t;
                     break
                 } return e
     }
     q5l(t) {
-        t = this.E6f[t];
+        t = this.Fzf[t];
         this.GetUIDynScrollViewComponent(4).ScrollToItemIndex(t)
     }
     async PlayStartSequence() {

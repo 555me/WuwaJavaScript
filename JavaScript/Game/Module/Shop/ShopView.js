@@ -24,7 +24,7 @@ const UE = require("ue"),
     ShopMediumItemGrid_1 = require("./SubViews/ShopMediumItemGrid");
 class ShopView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.mMo = 0, this.ShopItemScrollView = void 0, this.dMo = void 0, this.PTt = [], this.CMo = void 0, this.gMo = void 0, this.gAf = void 0, this.Jgt = e => {
+        super(...arguments), this.mMo = 0, this.ShopItemScrollView = void 0, this.dMo = void 0, this.PTt = [], this.CMo = void 0, this.gMo = void 0, this.V2f = void 0, this.Jgt = e => {
             e = e.Data, e = this.CMo.indexOf(e);
             this.ShopItemScrollView.DeselectCurrentGridProxy(), e < 0 || this.ShopItemScrollView.SelectGridProxy(e)
         }, this.Mxe = () => {
@@ -65,10 +65,10 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase {
     PushCameraHandle(e, t, i) {
         var s = this.OpenParam;
         let r = "";
-        r = s.UiCameraName && "" !== s.UiCameraName ? s.UiCameraName : ConfigManager_1.ConfigManager.ShopConfig.GetShopInfoConfig(s.ShopId).UiCamera, this.gAf = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(r, !0, !0)
+        r = s.UiCameraName && "" !== s.UiCameraName ? s.UiCameraName : ConfigManager_1.ConfigManager.ShopConfig.GetShopInfoConfig(s.ShopId).UiCamera, this.V2f = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(r, !0, !0)
     }
     PopCameraHandle(e, t, i, s) {
-        UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.gAf)
+        UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.V2f)
     }
     OnBeforeCreate() {
         var e = "ShopView" + (1e4 + this.OpenParam.ShopId);
@@ -98,7 +98,7 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase {
     yMo(e) {
         let t = "";
         var i = EntitySystem_1.EntitySystem.Get(ModelManager_1.ModelManager.ShopModel.InteractTarget);
-        i && (t = i.GetComponent(126)?.PawnName ?? ""), this.GetText(2).SetText(t)
+        i && (t = i.GetComponent(128)?.PawnName ?? ""), this.GetText(2).SetText(t)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenItemInfo, this.vMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseItemInfo, this.MMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem, this.pMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopUpdate, this.aoo)

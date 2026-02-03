@@ -13,7 +13,7 @@ class SurvivorsRogueBattleSkillData extends BattleSkillDataBase_1.BattleSkillDat
     }
     OnInitData() {
         var t;
-        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.sDe && (t = this.sDe.Entity, this.LSo = t.GetComponent(218), this.TSo = t.GetComponent(41)), this.GetActionName() === InputMappingsDefine_1.actionMappings.闪避 ? (this.NUd = !1, this.ESo = this.TSo.GetSkillInfo(this.wmo)) : this.FUd = this.VUd(), this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
+        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.sDe && (t = this.sDe.Entity, this.LSo = t.GetComponent(220), this.TSo = t.GetComponent(43)), this.GetActionName() === InputMappingsDefine_1.actionMappings.闪避 ? (this.NUd = !1, this.ESo = this.TSo.GetSkillInfo(this.wmo)) : this.FUd = this.VUd(), this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
     }
     VUd() {
         var t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSkillButtonConfigByType(2);

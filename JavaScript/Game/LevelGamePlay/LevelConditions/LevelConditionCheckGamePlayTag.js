@@ -8,7 +8,7 @@ const GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
 class LevelConditionCheckGamePlayTag extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, a) {
         var l, r;
-        return !!e && !!(l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) && !!(l = l.GetComponent(215)) && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.GameplayTag), !("Eq" !== e.Compare || !l.HasTag(r)) || "Ne" === e.Compare && !l.HasTag(r))
+        return !!e && !!(l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) && !!(l = l.GetComponent(217)) && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.GameplayTag), !("Eq" !== e.Compare || !l.HasTag(r)) || "Ne" === e.Compare && !l.HasTag(r))
     }
 }
 exports.LevelConditionCheckGamePlayTag = LevelConditionCheckGamePlayTag;

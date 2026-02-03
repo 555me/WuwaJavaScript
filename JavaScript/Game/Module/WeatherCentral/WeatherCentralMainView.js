@@ -21,57 +21,57 @@ const UE = require("ue"),
     MAX_TOGGLE_COUNT = 8;
 class WeatherCentralMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.puf = void 0, this.vuf = void 0, this.A4c = void 0, this.cpu = void 0, this.yuf = void 0, this.Suf = void 0, this.duf = -1, this.RId = () => {
-            this.puf?.GetLayoutItemList().forEach(e => {
+        super(...arguments), this.Qyi = void 0, this.gdf = void 0, this.Cdf = void 0, this.A4c = void 0, this.cpu = void 0, this.pdf = void 0, this.vdf = void 0, this.udf = -1, this.RId = () => {
+            this.gdf?.GetLayoutItemList().forEach(e => {
                 e.RefreshRedDot()
-            }), this.vuf?.GetLayoutItemList().forEach(e => {
+            }), this.Cdf?.GetLayoutItemList().forEach(e => {
                 e.RefreshRedDot()
             })
-        }, this.Muf = () => {
+        }, this.ydf = () => {
             const e = new WeatherToggleItem;
             return e.SetToggleClickCallback(() => {
                 this.N8e(!0, e)
             }), e.SetCanExecuteChange(e => this.Lke(!0, e)), e
-        }, this.Euf = () => {
+        }, this.Sdf = () => {
             const e = new WeatherToggleItem;
             return e.SetToggleClickCallback(() => {
                 this.N8e(!1, e)
             }), e.SetCanExecuteChange(e => this.Lke(!1, e)), e
         }, this.p5t = () => {
-            if (this.duf < 0) Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 90, "选择的天气非法或没有选择天气！");
+            if (this.udf < 0) Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 90, "选择的天气非法或没有选择天气！");
             else {
                 var e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId();
                 const i = ConfigManager_1.ConfigManager.AreaConfig.GetLevelOneAreaId(e);
                 var e = ModelManager_1.ModelManager.WeatherModel.IsInValidArea(i),
-                    t = ModelManager_1.ModelManager.WeatherModel.IsWeatherBanArea(this.duf, i);
+                    t = ModelManager_1.ModelManager.WeatherModel.IsWeatherBanArea(this.udf, i);
                 if (!e || t) {
-                    const r = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(this.duf).MarkConfigId;
+                    const r = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(this.udf).MarkConfigId;
                     return ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(r) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(429)).FunctionMap.set(2, () => {
                         ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(r, () => {
-                            ModelManager_1.ModelManager.WeatherModel?.SetTargetWeatherSwitchConfigId(this.duf)
+                            ModelManager_1.ModelManager.WeatherModel?.SetTargetWeatherSwitchConfigId(this.udf)
                         })
                     }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WeatherControl_InvalidAreaTips")
-                }!ModelManager_1.ModelManager.WeatherModel.IsCurrentTimeInValidTime(this.duf) && ModelManager_1.ModelManager.WeatherModel.TimeSwitchConfirmNeedShow ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(392)).HasToggle = !0, t.ToggleText = ConfigManager_1.ConfigManager.TextConfig.GetTextById("PlotSkipConfirmToggle"), t.SetToggleFunction(e => {
+                }!ModelManager_1.ModelManager.WeatherModel.IsCurrentTimeInValidTime(this.udf) && ModelManager_1.ModelManager.WeatherModel.TimeSwitchConfirmNeedShow ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(392)).HasToggle = !0, t.ToggleText = ConfigManager_1.ConfigManager.TextConfig.GetTextById("PlotSkipConfirmToggle"), t.SetToggleFunction(e => {
                     ModelManager_1.ModelManager.WeatherModel.TimeSwitchConfirmNeedShow = !e
                 }), t.FunctionMap.set(2, () => {
                     this.pgm(i)
                 }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.pgm(i)
             }
-        }, this.iGf = () => {
+        }, this.u6f = () => {
             ModelManager_1.ModelManager.WeatherModel?.RecordSwitchTime();
             var e = ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second;
             ControllerHolder_1.ControllerHolder.TimeOfDayController.AdjustTime(e, Protocol_1.Aki.Protocol.C4s.Proto_PlayerOperate)
-        }, this.rGf = () => {
-            ControllerHolder_1.ControllerHolder.WeatherController.RequestSwitchWeather(this.duf)
+        }, this.c6f = () => {
+            ControllerHolder_1.ControllerHolder.WeatherController.RequestSwitchWeather(this.udf)
         }, this.Ga_ = e => {
             var t = this.cpu.GetLGUISpaceAbsolutePosition().Y,
                 i = this.cpu.Width / 2;
-            const r = this.Iuf(this.yuf, t, i),
-                s = (this.yuf.forEach((e, t) => {
+            const r = this.Mdf(this.pdf, t, i),
+                s = (this.pdf.forEach((e, t) => {
                     t = r[t];
                     e.SetPivot(new UE.Vector2D(MathUtils_1.MathUtils.Lerp(.6, -.35, t), .5))
-                }), this.Iuf(this.Suf, t, i));
-            this.Suf.forEach((e, t) => {
+                }), this.Mdf(this.vdf, t, i));
+            this.vdf.forEach((e, t) => {
                 t = s[t];
                 e.SetPivot(new UE.Vector2D(MathUtils_1.MathUtils.Lerp(.4, 1.35, t), .5))
             })
@@ -91,18 +91,18 @@ class WeatherCentralMainView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.A4c = new WeatherCentralBottomItem_1.WeatherCentralBottomItem, e.push(this.A4c.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.puf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Muf), this.vuf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.Euf), e.push(this.Tuf()), await Promise.all(e)
+        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.A4c = new WeatherCentralBottomItem_1.WeatherCentralBottomItem, e.push(this.A4c.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.gdf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.ydf), this.Cdf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.Sdf), e.push(this.Edf()), await Promise.all(e)
     }
     OnStart() {
         this.Qyi?.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.GetScrollViewWithScrollbar(7)?.OnScrollValueChange.Bind(this.Ga_), this.A4c?.SetClickConfirmCallback(this.p5t), this.cpu = this.GetItem(5), this.yuf = this.puf.GetLayoutItemList().map(e => e.GetRootItem()), this.Suf = this.vuf.GetLayoutItemList().map(e => e.GetRootItem());
+        }), this.GetScrollViewWithScrollbar(7)?.OnScrollValueChange.Bind(this.Ga_), this.A4c?.SetClickConfirmCallback(this.p5t), this.cpu = this.GetItem(5), this.pdf = this.gdf.GetLayoutItemList().map(e => e.GetRootItem()), this.vdf = this.Cdf.GetLayoutItemList().map(e => e.GetRootItem());
         let e = 0;
         var t = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfigAll();
         let i = this.OpenParam;
         void 0 === i && (r = ModelManager_1.ModelManager.WeatherModel.CurrentWeatherId, i = ModelManager_1.ModelManager.WeatherModel.GetSwitchConfigIdByWeatherId(r));
         var r = t.findIndex(e => e.Id === i);
-        0 <= r && (e = r), this.Y5f(e), this.RId()
+        0 <= r && (e = r), this.FQf(e), this.RId()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWeatherCentralRedDotUpdate, this.RId)
@@ -110,11 +110,11 @@ class WeatherCentralMainView extends UiViewBase_1.UiViewBase {
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWeatherCentralRedDotUpdate, this.RId)
     }
-    Y5f(e) {
+    FQf(e) {
         var t;
-        e % 2 == 0 ? (t = this.puf.GetLayoutItemByIndex(e / 2)) && t.SetToggleStateForce(!0, !0, !0) : (t = this.vuf.GetLayoutItemByIndex((e - 1) / 2)) && t.SetToggleStateForce(!0, !0, !0)
+        e % 2 == 0 ? (t = this.gdf.GetLayoutItemByIndex(e / 2)) && t.SetToggleStateForce(!0, !0, !0) : (t = this.Cdf.GetLayoutItemByIndex((e - 1) / 2)) && t.SetToggleStateForce(!0, !0, !0)
     }
-    async Tuf() {
+    async Edf() {
         var i = ConfigManager_1.ConfigManager.WeatherModuleConfig?.GetWeatherSwitchConfigAll();
         if (i) {
             var r = [],
@@ -126,21 +126,21 @@ class WeatherCentralMainView extends UiViewBase_1.UiViewBase {
                     a = i[e];
                 a && (o.ConfigId = a.Id), (e % 2 == 0 ? r : s).push(o)
             }
-            await Promise.all([this.puf?.RefreshByDataAsync(r, !0), this.vuf?.RefreshByDataAsync(s, !0)])
+            await Promise.all([this.gdf?.RefreshByDataAsync(r, !0), this.Cdf?.RefreshByDataAsync(s, !0)])
         }
     }
     pgm(e) {
         UiManager_1.UiManager.ResetToBattleView(), ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("WeatherSwitch");
-        var t = ModelManager_1.ModelManager.WeatherModel.GetAccelerateWeatherTime(this.duf);
-        t <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 90, "无需时间加速"), this.iGf(), ModelManager_1.ModelManager.WeatherModel.ObservatoryModule.PlayWeatherControlSequence(this.rGf)) : ModelManager_1.ModelManager.WeatherModel.ObservatoryModule.AccelerateTime(e, t, this.rGf, this.iGf)
+        var t = ModelManager_1.ModelManager.WeatherModel.GetAccelerateWeatherTime(this.udf);
+        t <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 90, "无需时间加速"), this.u6f(), ModelManager_1.ModelManager.WeatherModel.ObservatoryModule.PlayWeatherControlSequence(this.c6f)) : ModelManager_1.ModelManager.WeatherModel.ObservatoryModule.AccelerateTime(e, t, this.c6f, this.u6f)
     }
     N8e(e, t) {
-        (e ? (this.vuf?.DeselectCurrentGridProxy(), this.puf) : (this.puf?.DeselectCurrentGridProxy(), this.vuf))?.SelectGridProxy(t.GridIndex), this.A4c?.RefreshByConfigId(t.ConfigId), this.duf = t.ConfigId, ModelManager_1.ModelManager.WeatherModel.IsWeatherSwitchConfigUnlocked(t.ConfigId) && ModelManager_1.ModelManager.WeatherModel.RecordWeatherClicked(t.ConfigId)
+        (e ? (this.Cdf?.DeselectCurrentGridProxy(), this.gdf) : (this.gdf?.DeselectCurrentGridProxy(), this.Cdf))?.SelectGridProxy(t.GridIndex), this.A4c?.RefreshByConfigId(t.ConfigId), this.udf = t.ConfigId, ModelManager_1.ModelManager.WeatherModel.IsWeatherSwitchConfigUnlocked(t.ConfigId) && ModelManager_1.ModelManager.WeatherModel.RecordWeatherClicked(t.ConfigId)
     }
     Lke(e, t) {
-        return e ? this.puf?.GetSelectedGridIndex() !== t : this.vuf?.GetSelectedGridIndex() !== t
+        return e ? this.gdf?.GetSelectedGridIndex() !== t : this.Cdf?.GetSelectedGridIndex() !== t
     }
-    Iuf(e, t, i) {
+    Mdf(e, t, i) {
         const r = [];
         return e.forEach(e => {
             e = e.GetLGUISpaceAbsolutePosition().Y, e = Math.abs(e - t), e = Math.min(e / i, 1), e = Math.sqrt(1 - e * e);
@@ -149,7 +149,7 @@ class WeatherCentralMainView extends UiViewBase_1.UiViewBase {
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (0 !== e.length && "WeatherNotSelected" === e[0])
-            for (const i of this.puf.GetLayoutItemList()) {
+            for (const i of this.gdf.GetLayoutItemList()) {
                 var t = i.GetToggleState();
                 if (0 === t) return (t = i.GetToggleItem()) ? [t, t] : void 0
             }
@@ -158,7 +158,7 @@ class WeatherCentralMainView extends UiViewBase_1.UiViewBase {
 exports.WeatherCentralMainView = WeatherCentralMainView;
 class WeatherToggleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.ConfigId = 0, this.NTt = void 0, this.Lke = void 0, this.Ruf = !1, this.kqe = e => {
+        super(...arguments), this.ConfigId = 0, this.NTt = void 0, this.Lke = void 0, this.Idf = !1, this.kqe = e => {
             1 === e && this.NTt?.()
         }
     }
@@ -179,7 +179,7 @@ class WeatherToggleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => !this.Ruf && (!this.Lke || this.Lke(this.GridIndex)))
+        this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => !this.Idf && (!this.Lke || this.Lke(this.GridIndex)))
     }
     SetToggleClickCallback(e) {
         this.NTt = e
@@ -198,7 +198,7 @@ class WeatherToggleItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var r = this.ConfigId === e.ConfigId;
-        this.Ruf = void 0 === e.ConfigId, this.ConfigId = e.ConfigId ?? 0, r || (this.RefreshMainPerformance(), this.Oqe()), e.ConfigId && (this.RefreshCurrentTimeState(), this.RefreshCurrentTips(), this.RefreshRedDot())
+        this.Idf = void 0 === e.ConfigId, this.ConfigId = e.ConfigId ?? 0, r || (this.RefreshMainPerformance(), this.Oqe()), e.ConfigId && (this.RefreshCurrentTimeState(), this.RefreshCurrentTips(), this.RefreshRedDot())
     }
     Oqe() {
         let e = 0;

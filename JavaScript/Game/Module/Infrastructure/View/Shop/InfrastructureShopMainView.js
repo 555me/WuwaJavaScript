@@ -17,12 +17,12 @@ const UE = require("ue"),
     InfrastructureShopMenuItem_1 = require("./InfrastructureShopMenuItem");
 class InfrastructureShopMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.qVl = 0, this.dqc = new PopupCaptionItem_1.PopupCaptionItem, this.mVm = void 0, this.fVm = void 0, this.gVm = e => {
-            this.mVm.GetLayoutItemList().forEach(e => {
+        super(...arguments), this.qVl = 0, this.dqc = new PopupCaptionItem_1.PopupCaptionItem, this.U6m = void 0, this.x6m = void 0, this.B6m = e => {
+            this.U6m.GetLayoutItemList().forEach(e => {
                 e.Level === this.qVl && e.SetDeselect()
-            }), this.qVl = e, this.CVm()
+            }), this.qVl = e, this.k6m()
         }, this.YFi = () => {
-            this.CVm()
+            this.k6m()
         }
     }
     OnRegisterComponent() {
@@ -40,38 +40,38 @@ class InfrastructureShopMainView extends UiViewBase_1.UiViewBase {
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.YFi)
     }
-    mjm() {
+    THm() {
         return ConfigManager_1.ConfigManager.InfrastructureConfig.GetAllLevelConfigs().filter(e => 1 < e.Level).map(e => e.Level).sort((e, t) => e - t)
     }
     async OnBeforeStartAsync() {
-        await ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopInfo(!0), await Promise.all([this.dqc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.fjm()]), await this.cQa(), this.vVm()
+        await ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopInfo(!0), await Promise.all([this.dqc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.bHm()]), await this.cQa(), this.O6m()
     }
     async cQa() {
         this.dqc.SetCloseCallBack(() => {
             this.CloseMe()
         }), this.dqc.SetHelpBtnActive(!1), await this.dqc.SetCurrencyItemList([InfrastructureDefine_1.INFR_SHOP_CURRENCY_ID])
     }
-    async fjm() {
-        this.mVm = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => {
+    async bHm() {
+        this.U6m = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => {
             var e = new InfrastructureShopMenuItem_1.InfrastructureShopMenuItem;
-            return e.SetOnClickToggleItem(this.gVm), e
-        }), await this.mVm.RefreshByDataAsync(this.mjm())
+            return e.SetOnClickToggleItem(this.B6m), e
+        }), await this.U6m.RefreshByDataAsync(this.THm())
     }
-    vVm() {
-        this.fVm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), () => {
+    O6m() {
+        this.x6m = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), () => {
             return new InfrastructureShopItem_1.InfrastructureShopItem
         })
     }
     OnStart() {
-        ModelManager_1.ModelManager.InfrastructureModel.RefreshShopHasNewRedDot(), this.qVl = this.mjm()[0], this.CVm(), this.gjm(), this.mVm.GetLayoutItemList().forEach(e => {
+        ModelManager_1.ModelManager.InfrastructureModel.RefreshShopHasNewRedDot(), this.qVl = this.THm()[0], this.k6m(), this.RHm(), this.U6m.GetLayoutItemList().forEach(e => {
             e.Level === this.qVl && e.SetSelect()
         })
     }
-    CVm() {
+    k6m() {
         var e = ModelManager_1.ModelManager.InfrastructureModel.GetShopDataList(this.qVl);
-        this.fVm.RefreshByData(e)
+        this.x6m.RefreshByData(e)
     }
-    gjm() {}
+    RHm() {}
 }
 exports.InfrastructureShopMainView = InfrastructureShopMainView;
 //# sourceMappingURL=InfrastructureShopMainView.js.map

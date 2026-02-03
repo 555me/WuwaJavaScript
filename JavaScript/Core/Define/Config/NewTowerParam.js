@@ -17,6 +17,9 @@ class NewTowerParam {
     get TimerId() {
         return this.timerid()
     }
+    get ShowTimerId() {
+        return this.showtimerid()
+    }
     get RoleCount() {
         return this.rolecount()
     }
@@ -50,23 +53,27 @@ class NewTowerParam {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rolecount() {
+    showtimerid() {
         var t = this.J7.__offset(this.z7, 10);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    rolecount() {
+        var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 3
     }
     defaultcostenergy() {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 10
     }
     GetCostenergyAt(t, e) {
         return this.costenergy(t)
     }
     costenergy(t, e) {
-        var r = this.J7.__offset(this.z7, 14);
+        var r = this.J7.__offset(this.z7, 16);
         return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     costenergyLength() {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

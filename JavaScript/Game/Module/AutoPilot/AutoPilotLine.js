@@ -20,75 +20,75 @@ const UE = require("ue"),
     AutoPilotUtil_1 = require("./AutoPilotUtil");
 class AutoPilotLine {
     constructor(t) {
-        this.Map = t, this.h8m = void 0, this.ENf = void 0, this.CTn = Vector2D_1.Vector2D.Create(), this.l8m = Vector2D_1.Vector2D.Create(), this._8m = Vector2D_1.Vector2D.Create(), this.u8m = Vector2D_1.Vector2D.Create(), this.c8m = Vector2D_1.Vector2D.Create(), this.d8m = Rotator_1.Rotator.Create(), this.m8m = Rotator_1.Rotator.Create(), this.f8m = Rotator_1.Rotator.Create(), this.g8m = 1, this.nz = Vector_1.Vector.Create(), this.LXf = Stats_1.Stat.Create("DrawFindPathHighLightLine"), this.INf = () => {
+        this.Map = t, this.d8m = void 0, this.aHf = void 0, this.CTn = Vector2D_1.Vector2D.Create(), this.m8m = Vector2D_1.Vector2D.Create(), this.f8m = Vector2D_1.Vector2D.Create(), this.g8m = Vector2D_1.Vector2D.Create(), this.C8m = Vector2D_1.Vector2D.Create(), this.p8m = Rotator_1.Rotator.Create(), this.v8m = Rotator_1.Rotator.Create(), this.y8m = Rotator_1.Rotator.Create(), this.S8m = 1, this.nz = Vector_1.Vector.Create(), this.O_g = Stats_1.Stat.Create("DrawFindPathHighLightLine"), this.hHf = () => {
             this.CheckAutoPilotLineInfo()
-        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateAutoPilotLine, this.INf)
+        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateAutoPilotLine, this.hHf)
     }
-    Kzf() {
+    Vgg() {
         var t = this.Map.MapTileMgr?.TotalTileSize;
-        t && (this.h8m?.GetRootItem()?.SetWidth(t.X), this.h8m?.GetRootItem()?.SetHeight(t.Y))
+        t && (this.d8m?.GetRootItem()?.SetWidth(t.X), this.d8m?.GetRootItem()?.SetHeight(t.Y))
     }
-    async C8m() {
-        this.h8m || (this.h8m = new AutoPilotLineComponent, this.ENf = this.h8m.CreateThenShowByResourceIdAsync("UiItem_AutoPilot_Line", this.Map.GetRootItem())), await this.ENf
+    async M8m() {
+        this.d8m || (this.d8m = new AutoPilotLineComponent, this.aHf = this.d8m.CreateThenShowByResourceIdAsync("UiItem_AutoPilot_Line", this.Map.GetRootItem())), await this.aHf
     }
     CheckAutoPilotLineInfo() {
-        this.TNf()
+        this.lHf()
     }
-    async TNf() {
-        await this.C8m(), this.Kzf(), this.RefreshFindPathLine(), this.cmf(), this.bNf()
+    async lHf() {
+        await this.M8m(), this.Vgg(), this.RefreshFindPathLine(), this.Agf(), this._Hf()
     }
     Destroy() {
-        this.h8m && (this.h8m.SkipDestroyActor = !1, this.h8m.Destroy(), this.h8m = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateAutoPilotLine, this.INf)
+        this.d8m && (this.d8m.SkipDestroyActor = !1, this.d8m.Destroy(), this.d8m = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateAutoPilotLine, this.hHf)
     }
     RefreshFindPathLine() {
         var t = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
-        !t || t.MapId !== this.Map.MapId && 105 !== t.MapId ? this.h8m?.FindPathRoot?.SetUIActive(!1) : (this.h8m?.FindPathRoot?.SetUIActive(!0), this.SetScale(), this.y8m(t), this.S8m(t), this.M8m(t), this.E8m(t), this.I8m(t), this.dmf(t))
+        !t || t.MapId !== this.Map.MapId && 105 !== t.MapId ? this.d8m?.FindPathRoot?.SetUIActive(!1) : (this.d8m?.FindPathRoot?.SetUIActive(!0), this.SetScale(), this.T8m(t), this.b8m(t), this.R8m(t), this.w8m(t), this.L8m(t), this.Dgf(t))
     }
-    y8m(t) {
+    T8m(t) {
         var i = ModelManager_1.ModelManager.WorldMapModel.MapScale <= ModelManager_1.ModelManager.WorldMapModel.MapScaleMin && 2 === this.Map.MapType;
-        !t.GetIsShowStartPoint() || i ? this.h8m?.StartPoint?.SetUIActive(!1) : (this.h8m?.StartPoint?.SetUIActive(!0), this.CTn.Set(t.StartPoint.X, t.StartPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.l8m), this.h8m?.StartPoint?.SetAnchorOffset(this.l8m.ToUeVector2D(!0)), this.h8m?.StartPoint?.SetUIItemScale(this.nz.ToUeVectorOld(!0)))
+        !t.GetIsShowStartPoint() || i ? this.d8m?.StartPoint?.SetUIActive(!1) : (this.d8m?.StartPoint?.SetUIActive(!0), this.CTn.Set(t.StartPoint.X, t.StartPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.m8m), this.d8m?.StartPoint?.SetAnchorOffset(this.m8m.ToUeVector2D(!0)), this.d8m?.StartPoint?.SetUIItemScale(this.nz.ToUeVectorOld(!0)))
     }
-    S8m(t) {
+    b8m(t) {
         var i = ModelManager_1.ModelManager.WorldMapModel.MapScale <= ModelManager_1.ModelManager.WorldMapModel.MapScaleMin && 2 === this.Map.MapType;
-        !t.GetIsShowEndPoint() || i ? this.h8m?.EndPoint?.SetUIActive(!1) : (this.h8m?.EndPoint?.SetUIActive(!0), this.CTn.Set(t.EndPoint.X, t.EndPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.c8m), this.h8m?.EndPoint?.SetAnchorOffset(this.c8m.ToUeVector2D(!0)), this.h8m?.EndPoint?.SetUIItemScale(this.nz.ToUeVectorOld(!0)))
+        !t.GetIsShowEndPoint() || i ? this.d8m?.EndPoint?.SetUIActive(!1) : (this.d8m?.EndPoint?.SetUIActive(!0), this.CTn.Set(t.EndPoint.X, t.EndPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.C8m), this.d8m?.EndPoint?.SetAnchorOffset(this.C8m.ToUeVector2D(!0)), this.d8m?.EndPoint?.SetUIItemScale(this.nz.ToUeVectorOld(!0)))
     }
-    M8m(t) {
-        t.GetIsShowPlayerToStartLine() ? (this.h8m?.PlayerToStartLine?.SetUIActive(!0), this.CTn.Set(t.PlayerPoint.X, t.PlayerPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this._8m), this.h8m?.PlayerToStartLine?.SetAnchorOffset(this._8m.ToUeVector2D(!0)), this.CTn.Set(t.StartPoint.X, t.StartPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.l8m), t = Vector2D_1.Vector2D.Distance(this._8m, this.l8m), t *= this.g8m, this.h8m?.PlayerToStartLine?.SetHeight(t), this.h8m?.PlayerToStartLine?.SetUIItemScale(this.nz.ToUeVectorOld(!0)), this.d8m.Yaw = Math.atan2(this.l8m.Y - this._8m.Y, this.l8m.X - this._8m.X) * MathUtils_1.MathUtils.RadToDeg - 90, this.h8m?.PlayerToStartLine?.SetUIRelativeRotation(this.d8m.ToUeRotator())) : this.h8m?.PlayerToStartLine?.SetUIActive(!1)
+    R8m(t) {
+        t.GetIsShowPlayerToStartLine() ? (this.d8m?.PlayerToStartLine?.SetUIActive(!0), this.CTn.Set(t.PlayerPoint.X, t.PlayerPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.f8m), this.d8m?.PlayerToStartLine?.SetAnchorOffset(this.f8m.ToUeVector2D(!0)), this.CTn.Set(t.StartPoint.X, t.StartPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.m8m), t = Vector2D_1.Vector2D.Distance(this.f8m, this.m8m), t *= this.S8m, this.d8m?.PlayerToStartLine?.SetHeight(t), this.d8m?.PlayerToStartLine?.SetUIItemScale(this.nz.ToUeVectorOld(!0)), this.p8m.Yaw = Math.atan2(this.m8m.Y - this.f8m.Y, this.m8m.X - this.f8m.X) * MathUtils_1.MathUtils.RadToDeg - 90, this.d8m?.PlayerToStartLine?.SetUIRelativeRotation(this.p8m.ToUeRotator())) : this.d8m?.PlayerToStartLine?.SetUIActive(!1)
     }
-    E8m(t) {
-        t.GetIsShowEndToTargetLine() ? (this.h8m?.EndToTargetLine?.SetUIActive(!0), this.CTn.Set(t.EndPoint.X, t.EndPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.c8m), this.h8m?.EndToTargetLine?.SetAnchorOffset(this.c8m.ToUeVector2D(!0)), this.CTn.Set(t.TargetPoint.X, t.TargetPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.u8m), t = Vector2D_1.Vector2D.Distance(this.c8m, this.u8m), t *= this.g8m, this.h8m?.EndToTargetLine?.SetHeight(t), this.h8m?.EndToTargetLine?.SetUIItemScale(this.nz.ToUeVectorOld(!0)), this.m8m.Yaw = Math.atan2(this.u8m.Y - this.c8m.Y, this.u8m.X - this.c8m.X) * MathUtils_1.MathUtils.RadToDeg - 90, this.h8m?.EndToTargetLine?.SetUIRelativeRotation(this.m8m.ToUeRotator())) : this.h8m?.EndToTargetLine?.SetUIActive(!1)
+    w8m(t) {
+        t.GetIsShowEndToTargetLine() ? (this.d8m?.EndToTargetLine?.SetUIActive(!0), this.CTn.Set(t.EndPoint.X, t.EndPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.C8m), this.d8m?.EndToTargetLine?.SetAnchorOffset(this.C8m.ToUeVector2D(!0)), this.CTn.Set(t.TargetPoint.X, t.TargetPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.g8m), t = Vector2D_1.Vector2D.Distance(this.C8m, this.g8m), t *= this.S8m, this.d8m?.EndToTargetLine?.SetHeight(t), this.d8m?.EndToTargetLine?.SetUIItemScale(this.nz.ToUeVectorOld(!0)), this.v8m.Yaw = Math.atan2(this.g8m.Y - this.C8m.Y, this.g8m.X - this.C8m.X) * MathUtils_1.MathUtils.RadToDeg - 90, this.d8m?.EndToTargetLine?.SetUIRelativeRotation(this.v8m.ToUeRotator())) : this.d8m?.EndToTargetLine?.SetUIActive(!1)
     }
-    I8m(t) {
-        t.GetIsShowPlayerToTargetLine() ? (this.h8m?.PlayerToTargetLine?.SetUIActive(!0), this.CTn.Set(t.PlayerPoint.X, t.PlayerPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this._8m), this.h8m?.PlayerToTargetLine?.SetAnchorOffset(this._8m.ToUeVector2D(!0)), this.CTn.Set(t.TargetPoint.X, t.TargetPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.u8m), t = Vector2D_1.Vector2D.Distance(this._8m, this.u8m), t *= this.g8m, this.h8m?.PlayerToTargetLine?.SetHeight(t), this.h8m?.PlayerToTargetLine?.SetUIItemScale(this.nz.ToUeVectorOld(!0)), this.f8m.Yaw = Math.atan2(this.u8m.Y - this._8m.Y, this.u8m.X - this._8m.X) * MathUtils_1.MathUtils.RadToDeg - 90, this.h8m?.PlayerToTargetLine?.SetUIRelativeRotation(this.f8m.ToUeRotator())) : this.h8m?.PlayerToTargetLine?.SetUIActive(!1)
+    L8m(t) {
+        t.GetIsShowPlayerToTargetLine() ? (this.d8m?.PlayerToTargetLine?.SetUIActive(!0), this.CTn.Set(t.PlayerPoint.X, t.PlayerPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.f8m), this.d8m?.PlayerToTargetLine?.SetAnchorOffset(this.f8m.ToUeVector2D(!0)), this.CTn.Set(t.TargetPoint.X, t.TargetPoint.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.g8m), t = Vector2D_1.Vector2D.Distance(this.f8m, this.g8m), t *= this.S8m, this.d8m?.PlayerToTargetLine?.SetHeight(t), this.d8m?.PlayerToTargetLine?.SetUIItemScale(this.nz.ToUeVectorOld(!0)), this.y8m.Yaw = Math.atan2(this.g8m.Y - this.f8m.Y, this.g8m.X - this.f8m.X) * MathUtils_1.MathUtils.RadToDeg - 90, this.d8m?.PlayerToTargetLine?.SetUIRelativeRotation(this.y8m.ToUeRotator())) : this.d8m?.PlayerToTargetLine?.SetUIActive(!1)
     }
-    dmf(t) {
-        t.GetIsShowHighLightLine() ? (this.LXf.Start(), this.h8m?.FindPathHighLightLine?.SetUIActive(!0), this.h8m?.FindPathHighLightLine?.SetPoints(t.SplinePoints), this.LXf.Stop()) : this.h8m?.FindPathHighLightLine?.SetUIActive(!1)
+    Dgf(t) {
+        t.GetIsShowHighLightLine() ? (this.O_g.Start(), this.d8m?.FindPathHighLightLine?.SetUIActive(!0), this.d8m?.FindPathHighLightLine?.SetPoints(t.SplinePoints), this.O_g.Stop()) : this.d8m?.FindPathHighLightLine?.SetUIActive(!1)
     }
     SetScale() {
         var t = 1 === this.Map.MapType,
             i = t ? 1 : ModelManager_1.ModelManager.WorldMapModel.MapScale,
             t = t ? this.Map?.GetRootItem()?.RelativeScale3D.X ?? 1 : 1,
-            i = (this.g8m = i * t, 1 / this.g8m);
+            i = (this.S8m = i * t, 1 / this.S8m);
         this.nz.Set(i, i, i)
     }
-    cmf() {
+    Agf() {
         var t = ModelManager_1.ModelManager.AutoPilotModel?.GetCirclePathResult();
-        !t || t.MapId !== this.Map.MapId && 105 !== t.MapId ? (this.h8m?.CirclePathRoot?.SetUIActive(!1), this.h8m?.ResetCircleId()) : (this.h8m?.CirclePathRoot?.SetUIActive(!0), this.mmf(t), this.MIf(t))
+        !t || t.MapId !== this.Map.MapId && 105 !== t.MapId ? (this.d8m?.CirclePathRoot?.SetUIActive(!1), this.d8m?.ResetCircleId()) : (this.d8m?.CirclePathRoot?.SetUIActive(!0), this.Ugf(t), this.Zwf(t))
     }
-    mmf(t) {
-        this.h8m?.LoadCirclePathHighLightLine(t.CircleId)
+    Ugf(t) {
+        this.d8m?.LoadCirclePathHighLightLine(t.CircleId)
     }
-    MIf(t) {
-        !t || t.GetIsInCircle() ? this.h8m?.PathToCircleHighLightLine?.SetUIActive(!1) : (this.h8m?.PathToCircleHighLightLine?.SetUIActive(!0), this.h8m?.PathToCircleHighLightLine?.SetPoints(t.PathToCircleSplinePoints))
+    Zwf(t) {
+        !t || t.GetIsInCircle() ? this.d8m?.PathToCircleHighLightLine?.SetUIActive(!1) : (this.d8m?.PathToCircleHighLightLine?.SetUIActive(!0), this.d8m?.PathToCircleHighLightLine?.SetPoints(t.PathToCircleSplinePoints))
     }
     OnMiniMapTick() {
         this.CheckAutoPilotLineInfo()
     }
     DrawDebugLine(t) {
-        this.h8m?.RecycleDebugLine();
+        this.d8m?.RecycleDebugLine();
         for (const h of t) {
             var i, s = TransportNetworkController_1.TransportNetworkController.GetTransportSystem().GetRoadWay(h);
-            s && s.RoadSpline && (i = UE.NewArray(UE.Vector2D), AutoPilotUtil_1.AutoPilotUtil.GenerateSingleSplinePoints(s.RoadSpline, i), this.h8m?.CreateDebugRoadLine(i))
+            s && s.RoadSpline && (i = UE.NewArray(UE.Vector2D), AutoPilotUtil_1.AutoPilotUtil.GenerateSingleSplinePoints(s.RoadSpline, i), this.d8m?.CreateDebugRoadLine(i))
         }
     }
     DebugDrawCircle(t) {
@@ -98,9 +98,9 @@ class AutoPilotLine {
             s && s.RoadSpline && i.push(s)
         }
         t = UE.NewArray(UE.Vector2D);
-        AutoPilotUtil_1.AutoPilotUtil.GenerateAllSplinePoints(i, t), this.h8m?.CreateDebugRoadLine(t)
+        AutoPilotUtil_1.AutoPilotUtil.GenerateAllSplinePoints(i, t), this.d8m?.CreateDebugRoadLine(t)
     }
-    bNf() {
+    _Hf() {
         if (2 === this.Map.MapType) {
             let t = void 0;
             if (0 !== ModelManager_1.ModelManager.AutoPilotModel.DebugCircleId) return (t = AutoPilotCirclesById_1.configAutoPilotCirclesById.GetConfig(ModelManager_1.ModelManager.AutoPilotModel.DebugCircleId)?.WaySplines) && 0 !== t.length ? (this.DebugDrawCircle(t), void(ModelManager_1.ModelManager.AutoPilotModel.DebugCircleId = 0)) : void 0;
@@ -111,7 +111,7 @@ class AutoPilotLine {
 exports.AutoPilotLine = AutoPilotLine;
 class AutoPilotLineComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.StartPoint = void 0, this.EndPoint = void 0, this.PlayerToStartLine = void 0, this.EndToTargetLine = void 0, this.PlayerToTargetLine = void 0, this.FindPathHighLightLine = void 0, this.FindPathRoot = void 0, this.CirclePathRoot = void 0, this.DXf = new Map, this.PathToCircleHighLightLine = void 0, this.DebugPathRoot = void 0, this.RNf = "/Game/Aki/UI/UIResources/UiWorldMap/Prefabs/UiItem_DebugHighLightLine.UiItem_DebugHighLightLine", this.LNf = [], this.wNf = [], this.LXf = Stats_1.Stat.Create("LoadCirclePathHighLightLine"), this.CurrentCircleId = 0
+        super(...arguments), this.StartPoint = void 0, this.EndPoint = void 0, this.PlayerToStartLine = void 0, this.EndToTargetLine = void 0, this.PlayerToTargetLine = void 0, this.FindPathHighLightLine = void 0, this.FindPathRoot = void 0, this.CirclePathRoot = void 0, this.V_g = new Map, this.PathToCircleHighLightLine = void 0, this.DebugPathRoot = void 0, this.uHf = "/Game/Aki/UI/UIResources/UiWorldMap/Prefabs/UiItem_DebugHighLightLine.UiItem_DebugHighLightLine", this.cHf = [], this.dHf = [], this.O_g = Stats_1.Stat.Create("LoadCirclePathHighLightLine"), this.CurrentCircleId = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -131,26 +131,26 @@ class AutoPilotLineComponent extends UiPanelBase_1.UiPanelBase {
         this.StartPoint = this.GetItem(4), this.EndPoint = this.GetItem(5), this.PlayerToStartLine = this.GetItem(0), this.EndToTargetLine = this.GetItem(1), this.PlayerToTargetLine = this.GetItem(2), this.FindPathHighLightLine = this.GetItem(3)?.GetOwner()?.GetComponentByClass(UE.UI2DLineRaw.StaticClass()), this.FindPathRoot = this.GetItem(6), this.CirclePathRoot = this.GetItem(7), this.PathToCircleHighLightLine = this.GetItem(8)?.GetOwner()?.GetComponentByClass(UE.UI2DLineRaw.StaticClass()), this.DebugPathRoot = this.GetItem(9)
     }
     async CreateDebugRoadLine(t) {
-        let i = this.LNf.shift();
+        let i = this.cHf.shift();
         var s;
-        i || (s = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(this.RNf, this.DebugPathRoot), i = s?.GetComponentByClass(UE.UI2DLineRaw.StaticClass())), i.SetUIActive(!0), i?.SetPoints(t)
+        i || (s = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(this.uHf, this.DebugPathRoot), i = s?.GetComponentByClass(UE.UI2DLineRaw.StaticClass())), i.SetUIActive(!0), i?.SetPoints(t)
     }
     RecycleDebugLine() {
-        for (const t of this.wNf) t.SetUIActive(!1), this.LNf.push(t);
-        this.wNf.length = 0
+        for (const t of this.dHf) t.SetUIActive(!1), this.cHf.push(t);
+        this.dHf.length = 0
     }
     async LoadCirclePathHighLightLine(i) {
         if (this.CurrentCircleId !== i) {
             this.CurrentCircleId = i;
-            for (const t of this.DXf.values()) t.SetUIActive(!1);
-            let t = this.DXf.get(i);
+            for (const t of this.V_g.values()) t.SetUIActive(!1);
+            let t = this.V_g.get(i);
             if (!t) {
                 var s = InfrAutoPilotCircleByAutoPilotCirclePathId_1.configInfrAutoPilotCircleByAutoPilotCirclePathId.GetConfig(i);
                 if (!s) return;
-                this.LXf.Start();
+                this.O_g.Start();
                 s = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(s.PrefabPath, this.CirclePathRoot);
-                if (this.LXf.Stop(), this.IsDestroy) return void s?.K2_DestroyActor();
-                t = s?.GetComponentByClass(UE.UIItem.StaticClass()), this.DXf.set(i, t)
+                if (this.O_g.Stop(), this.IsDestroy) return void s?.K2_DestroyActor();
+                t = s?.GetComponentByClass(UE.UIItem.StaticClass()), this.V_g.set(i, t)
             }
             t.SetUIActive(!0)
         }
@@ -159,10 +159,10 @@ class AutoPilotLineComponent extends UiPanelBase_1.UiPanelBase {
         this.CurrentCircleId = 0
     }
     OnBeforeDestroy() {
-        for (const t of this.wNf) UE.LGUIBPLibrary.DestroyActorWithHierarchy(t.GetOwner());
-        for (const i of this.LNf) UE.LGUIBPLibrary.DestroyActorWithHierarchy(i.GetOwner());
-        for (const s of this.DXf.values()) UE.LGUIBPLibrary.DestroyActorWithHierarchy(s.GetOwner());
-        this.LNf.length = 0, this.wNf.length = 0, this.DXf.clear(), this.ResetCircleId()
+        for (const t of this.dHf) UE.LGUIBPLibrary.DestroyActorWithHierarchy(t.GetOwner());
+        for (const i of this.cHf) UE.LGUIBPLibrary.DestroyActorWithHierarchy(i.GetOwner());
+        for (const s of this.V_g.values()) UE.LGUIBPLibrary.DestroyActorWithHierarchy(s.GetOwner());
+        this.cHf.length = 0, this.dHf.length = 0, this.V_g.clear(), this.ResetCircleId()
     }
 }
 exports.AutoPilotLineComponent = AutoPilotLineComponent;

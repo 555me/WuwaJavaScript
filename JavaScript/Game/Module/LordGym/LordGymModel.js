@@ -19,7 +19,7 @@ const puerts_1 = require("puerts"),
     LordGymDefine_1 = require("./LordGymDefine");
 class LordGymModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.LordId2EntranceIdMap = void 0, this.UnLockLordGym = [], this.ReadLoadGymIds = [], this.FirstUnLockLordGym = [], this.EntranceEntityId = 0, this.EntranceSetId = 0, this.EntryChallengeId = 0, this.LastChallengeLordEntranceId = 0, this.CurrentChallengeLordGymId = 0, this.IsDeadInChallenge = !1, this.LastChallengeLordId = 0, this.LordGymRecord = new Map, this.LordGymEntranceInfo = [], this.LordGymEntrancesWithNewTag = [], this.NewLordGymEntranceIdRecord = void 0, this.CacheTransform = void 0, this.CacheLocation = void 0, this.CacheRotator = void 0, this.CacheScale = void 0, this.iHf = void 0, this.Leg = 0
+        super(...arguments), this.LordId2EntranceIdMap = void 0, this.UnLockLordGym = [], this.ReadLoadGymIds = [], this.FirstUnLockLordGym = [], this.EntranceEntityId = 0, this.EntranceSetId = 0, this.EntryChallengeId = 0, this.LastChallengeLordEntranceId = 0, this.CurrentChallengeLordGymId = 0, this.IsDeadInChallenge = !1, this.LastChallengeLordId = 0, this.LordGymRecord = new Map, this.LordGymEntranceInfo = [], this.LordGymEntrancesWithNewTag = [], this.NewLordGymEntranceIdRecord = void 0, this.CacheTransform = void 0, this.CacheLocation = void 0, this.CacheRotator = void 0, this.CacheScale = void 0, this.mtg = void 0
     }
     OnInit() {
         this.LordId2EntranceIdMap = new Map;
@@ -124,12 +124,12 @@ class LordGymModel extends ModelBase_1.ModelBase {
             t = 0;
         var i = ConfigManager_1.ConfigManager.LordGymConfig,
             o = ConfigManager_1.ConfigManager.ExchangeRewardConfig;
-        for (const s of e)
-            for (const h of i.GetLordGymEntranceConfig(s).LordGymList) {
+        for (const a of e)
+            for (const h of i.GetLordGymEntranceConfig(a).LordGymList) {
                 var n = i.GetLordGymConfig(h).RewardId,
                     n = o.GetExchangeRewardPreviewRewardList(n),
-                    a = this.GetLordGymIsFinish(h);
-                for (const d of n) d[0].ItemId !== PayShopDefine_1.LORD_GYM_CURRENCY_ID && d[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD_CURRENCY_ID || (a && (r += d[1]), t += d[1])
+                    s = this.GetLordGymIsFinish(h);
+                for (const f of n) f[0].ItemId !== PayShopDefine_1.LORD_GYM_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD_CURRENCY_ID || (s && (r += f[1]), t += f[1])
             }
         return [r, t]
     }
@@ -163,27 +163,26 @@ class LordGymModel extends ModelBase_1.ModelBase {
         return this.LordGymEntrancesWithNewTag
     }
     GetLordGymThirdBossSequenceActor() {
-        return this.iHf
+        return this.mtg
     }
     DestroyLordGymThirdBossSequenceActor() {
-        this.iHf?.IsValid() && (this.iHf.SequencePlayer?.Stop(), this.iHf.K2_DestroyActor(), this.iHf = void 0)
+        this.mtg?.IsValid() && (this.mtg.SequencePlayer?.Stop(), this.mtg.K2_DestroyActor(), this.mtg = void 0)
     }
     PlaybackPosition(e) {
         var r, t;
-        this.iHf?.IsValid() && (r = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroSceneInteractionActorSystem.StaticClass()), (t = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("MonsterCase"), 1))?.IsValid() && r.SetSequenceWithTargetLevelActor(this.iHf, this.iHf.GetSequence(), t), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(this.iHf.GetSequence(), !0), this.iHf.bOverrideInstanceData = !0, r = this.iHf.DefaultInstanceData, t = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(ControllerHolder_1.ControllerHolder.RenderModuleController.GetKuroCurrentUiSceneTransform()), r.TransformOrigin = t, r = (e ? this.iHf?.SequencePlayer?.GetStartTime() : this.iHf?.SequencePlayer?.GetEndTime()).Time) && (t = new UE.MovieSceneSequencePlaybackParams(r, 0, "", 0, 0), this.iHf?.SequencePlayer?.SetPlaybackPosition(t))
+        this.mtg?.IsValid() && (r = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroSceneInteractionActorSystem.StaticClass()), (t = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("MonsterCase"), 1))?.IsValid() && r.SetSequenceWithTargetLevelActor(this.mtg, this.mtg.GetSequence(), t), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(this.mtg.GetSequence(), !0), this.mtg.bOverrideInstanceData = !0, r = this.mtg.DefaultInstanceData, t = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(ControllerHolder_1.ControllerHolder.RenderModuleController.GetKuroCurrentUiSceneTransform()), r.TransformOrigin = t, r = (e ? this.mtg?.SequencePlayer?.GetStartTime() : this.mtg?.SequencePlayer?.GetEndTime()).Time) && (t = new UE.MovieSceneSequencePlaybackParams(r, 0, "", 0, 0), this.mtg?.SequencePlayer?.SetPlaybackPosition(t))
     }
-    async weg(e) {
+    async Fwg(e) {
         this.DestroyLordGymThirdBossSequenceActor();
         var r, t = await new LoadAsyncPromise_1.LoadAsyncPromise(LordGymDefine_1.LORD_GYM_THIRD_SEQUENCE_PATH, UE.LevelSequence).Promise;
-        t && !this.iHf?.IsValid() && (r = (0, puerts_1.$ref)(void 0), UE.LevelSequencePlayer.CreateLevelSequencePlayer(GlobalData_1.GlobalData.World, t, new UE.MovieSceneSequencePlaybackSettings, r), this.iHf = (0, puerts_1.$unref)(r), (r = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !1, r.bPauseAtEnd = !0, this.iHf.PlaybackSettings = r, this.iHf.SetTickableWhenPaused(!0), this.iHf.SetSequence(t), this.PlaybackPosition(e))
+        t && !this.mtg?.IsValid() && (r = (0, puerts_1.$ref)(void 0), UE.LevelSequencePlayer.CreateLevelSequencePlayer(GlobalData_1.GlobalData.World, t, new UE.MovieSceneSequencePlaybackSettings, r), this.mtg = (0, puerts_1.$unref)(r), (r = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !1, r.bPauseAtEnd = !0, this.mtg.PlaybackSettings = r, this.mtg.SetTickableWhenPaused(!0), this.mtg.SetSequence(t), this.PlaybackPosition(e))
     }
     async EnterLordGymThirdBossScene(e) {
-        this.Leg = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.HideLandscape"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.HideLandscape 0"), await this.weg(e);
+        await this.Fwg(e);
         var e = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
         e && ((e = e.GetKuroGlobalGIActor()).UINeedLerpData = !0, e.GlobalUiScenePostProcess && (e.GlobalUiScenePostProcess.bEnabled = !1), e.GlobalPostProcessVolume) && (e.GlobalPostProcessVolume.bIsUISceneRendering = !0)
     }
     ExitLordGymThirdBossScene() {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.HideLandscape " + this.Leg);
         var e = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
         e && ((e = e.GetKuroGlobalGIActor()).UINeedLerpData = !1, e.GlobalUiScenePostProcess && (e.GlobalUiScenePostProcess.bEnabled = !0), e.GlobalPostProcessVolume) && (e.GlobalPostProcessVolume.bIsUISceneRendering = !1)
     }

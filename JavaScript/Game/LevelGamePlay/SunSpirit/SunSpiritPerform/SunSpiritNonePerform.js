@@ -8,19 +8,19 @@ const Quat_1 = require("../../../../Core/Utils/Math/Quat"),
     SunSpiritBasePerform_1 = require("./SunSpiritBasePerform");
 class SunSpiritNonePerform extends SunSpiritBasePerform_1.SunSpiritBasePerform {
     constructor(t, r) {
-        super(t), this.S8f = Transform_1.Transform.Create(), this.S8f.Set(r.GetLocation(), r.GetRotation(), r.GetScale3D())
+        super(t), this.AYf = Transform_1.Transform.Create(), this.AYf.Set(r.GetLocation(), r.GetRotation(), r.GetScale3D())
     }
     GetTransformData(t, r, e) {
-        return t && t.DeepCopy(this.S8f.GetLocation()), r instanceof Quat_1.Quat ? r.DeepCopy(this.S8f.GetRotation()) : r instanceof Rotator_1.Rotator && this.S8f.GetRotation().Rotator(r), e && e.DeepCopy(this.S8f.GetScale3D()), !0
+        return t && t.DeepCopy(this.AYf.GetLocation()), r instanceof Quat_1.Quat ? r.DeepCopy(this.AYf.GetRotation()) : r instanceof Rotator_1.Rotator && this.AYf.GetRotation().Rotator(r), e && e.DeepCopy(this.AYf.GetScale3D()), !0
     }
     GetTransform(t) {
-        return t.Set(this.S8f.GetLocation(), this.S8f.GetRotation(), this.S8f.GetScale3D()), !0
+        return t.Set(this.AYf.GetLocation(), this.AYf.GetRotation(), this.AYf.GetScale3D()), !0
     }
     SetTransformData(t, r, e) {
-        return t && this.S8f.SetLocation(t), r instanceof Quat_1.Quat ? this.S8f.SetRotation(r) : r instanceof Rotator_1.Rotator && this.S8f.SetRotation(r.Quaternion()), e && this.S8f.SetScale3D(e), !0
+        return t && this.AYf.SetLocation(t), r instanceof Quat_1.Quat ? this.AYf.SetRotation(r) : r instanceof Rotator_1.Rotator && this.AYf.SetRotation(r.Quaternion()), e && this.AYf.SetScale3D(e), !0
     }
     SetTransform(t) {
-        return this.S8f.Set(t.GetLocation(), t.GetRotation(), t.GetScale3D()), !0
+        return this.AYf.Set(t.GetLocation(), t.GetRotation(), t.GetScale3D()), !0
     }
 }
 exports.SunSpiritNonePerform = SunSpiritNonePerform;

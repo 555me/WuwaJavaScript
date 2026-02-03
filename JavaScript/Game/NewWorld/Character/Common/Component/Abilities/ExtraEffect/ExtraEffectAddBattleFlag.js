@@ -40,32 +40,36 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect {
     CheckExecutable() {
         return this.OwnerBuffComponent?.HasBuffAuthority() ?? !1
     }
-    static Fod(e, t, s) {
-        var r = e.GetComponent(183),
+    static Fod(e, t, s, a) {
+        var r = e.GetComponent(185),
             e = r?.BuffEffectManager;
         if (e)
-            for (const a of e.FilterById(76))
-                if (a.Check({}, r) && !a.OZc?.has(t.SkillId)) {
+            for (const i of e.FilterById(76))
+                if (i.Check({}, r) && !i.OZc?.has(t.SkillId)) {
                     let e = void 0;
-                    switch (a.LNc) {
+                    switch (i.LNc) {
                         case 1:
-                            e = a.Execute(s);
+                            e = i.Execute(s);
                             break;
                         case 2:
-                            a.KXo.includes(t.SkillId) && (e = a.Execute(s));
+                            i.KXo.includes(t.SkillId) && (e = i.Execute(s));
                             break;
                         case 3:
-                            a.wNc.includes(t.SkillInfo.SkillGenre) && (e = a.Execute(s))
+                            i.wNc.includes(t.SkillInfo.SkillGenre) && (e = i.Execute(s))
                     }
-                    e && t.BattleFlags.push(e)
+                    e && a.push(e)
                 }
     }
     static ApplyEffects(e, t) {
-        t.BattleFlags = [], this.Fod(e, t, !1);
-        var e = e.GetComponent(0),
-            s = e?.IsVision(),
+        t.BattleContext = {
+            BattleFlags: [],
+            VisionId: 0
+        };
+        var s = t.BattleContext.BattleFlags,
+            e = (this.Fod(e, t, !1, s), e.GetComponent(0)),
+            a = e?.IsVision(),
             e = e?.GetSummonerId();
-        s && e && (s = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity) && this.Fod(s, t, !0), t.BattleFlags.length
+        a && e && (a = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity) && this.Fod(a, t, !0, s), s.length
     }
 }
 exports.AddBattleFlag = AddBattleFlag;

@@ -14,11 +14,11 @@ const UE = require("ue"),
     HonamiStoryGridDynamic_1 = require("./HonamiStoryGridDynamic");
 class HonamiStoryItemGridItem extends UiPanelBase_1.UiPanelBase {
     constructor(i) {
-        super(), this.ItemData = i, this.SPe = void 0, this.OnClickedGridTipsCb = void 0, this.DraggableComponent = void 0, this.BackpackType = 1, this.LockItem = void 0, this.SellItem = void 0, this.SellValueItem = void 0, this.OverflowItem = void 0, this.DragGridFrame = void 0, this.Lnm = !1, this.Ekm = !0, this.OnTipsCallback = () => {
+        super(), this.ItemData = i, this.SPe = void 0, this.OnClickedGridTipsCb = void 0, this.DraggableComponent = void 0, this.BackpackType = 1, this.LockItem = void 0, this.SellItem = void 0, this.SellValueItem = void 0, this.OverflowItem = void 0, this.DragGridFrame = void 0, this.Lnm = !1, this.Oqm = !0, this.OnTipsCallback = () => {
             this.OnClickedGridTipsCb && this.OnClickedGridTipsCb()
         }, this.OnClickedToggle = () => {
             var i, t;
-            this.Ekm ? 0 === (t = (i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()).GetLogicState()) ? i.OnClickGrid(this.ItemData, this.OnTipsCallback, this) && (i.TipsItem.SetItemDataOut(void 0), this.ExecuteDoubleClickLogic()) : this.DoLogicStateFunc(t) : this.CancelToggleSelect()
+            this.Oqm ? 0 === (t = (i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()).GetLogicState()) ? i.OnClickGrid(this.ItemData, this.OnTipsCallback, this) && (i.TipsItem.SetItemDataOut(void 0), this.ExecuteDoubleClickLogic()) : this.DoLogicStateFunc(t) : this.CancelToggleSelect()
         }, this.OnHideCallback = () => {
             this.CancelToggleSelect()
         }
@@ -95,7 +95,7 @@ class HonamiStoryItemGridItem extends UiPanelBase_1.UiPanelBase {
         (this.Lnm = i) && (this.GetItem(3)?.SetUIActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon(), this.BackpackType = i ? 1 : 0, this.GetExtendToggle(0)?.SetSelfInteractive(!1), this.DragGridFrame = new HonamiStoryGridDynamic_1.HonamiStoryDragItemFrameItem, this.DragGridFrame.CreateThenShowByResourceIdAsync("UiItem_HonamiStoryItemDrag", this.GetItem(2)))
     }
     SetCanOpenTips(i) {
-        this.Ekm = i
+        this.Oqm = i
     }
     SetOverFlowEnable(i) {
         i ? this.OverflowItem ? this.OverflowItem.InAsyncLoading() || this.OverflowItem?.SetUiActive(!0) : (this.OverflowItem = new UiPanelBase_1.UiPanelBase, this.OverflowItem.CreateThenShowByResourceIdAsync("UiItem_HonamiStoryItemTagOverflow", this.GetItem(2)).then(() => {

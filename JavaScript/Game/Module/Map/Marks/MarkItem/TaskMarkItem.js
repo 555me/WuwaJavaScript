@@ -19,7 +19,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ONE_HUNDRED = 100;
 class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
     constructor(t, e, i, r) {
-        super(t, e, i, r), this.MarkRange = 0, this.RangeMarkShowDisUp = 0, this.RangeMarkShowDisDown = 0, this.RangeMarkShowDis = 0, this.BtType = void 0, this.TreeIncId = void 0, this.TreeConfigId = 0, this.Tree = void 0, this.NodeId = 0, this.iRi = 0, this.oRi = !1, this.rRi = 0, this.nRi = void 0, this.sRi = !0, this.aRi = !1
+        super(t, e, i, r), this.MarkRange = 0, this.RangeMarkShowDisUp = 0, this.RangeMarkShowDisDown = 0, this.RangeMarkShowDis = 0, this.BtType = void 0, this.TreeIncId = void 0, this.TreeConfigId = 0, this.Tree = void 0, this.NodeId = 0, this.iRi = 0, this.oRi = !1, this.rRi = 0, this.$wg = !1, this.nRi = void 0, this.sRi = !0, this.aRi = !1
     }
     get MarkType() {
         return 12
@@ -47,7 +47,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
         super.OnInitialize();
         var t = this.ServerMarkInfo;
         if (this.SetTrackData(t.TrackTarget), this.EnableCachePosition = !1, this.rRi = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId).IconDistant, this.NodeId = t.NodeId, this.NodeId) {
-            if (this.TreeIncId = t.TreeId, this.Tree = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId), !this.Tree) return;
+            if (this.TreeIncId = t.TreeId, this.Tree = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId), this.$wg = t.IsBoundToParentQuest, !this.Tree) return;
             this.BtType = this.Tree.BtType, this.TreeConfigId = this.Tree.TreeConfigId;
             var e = this.Tree.GetNode(this.NodeId),
                 e = (e?.TrackTarget && e.TrackTarget.ZaxisViewRange && (this.RangeMarkShowDisUp = e.TrackTarget.ZaxisViewRange.Up / ONE_HUNDRED, this.RangeMarkShowDisDown = -e.TrackTarget.ZaxisViewRange.Down / ONE_HUNDRED), this.Tree.GetRangeMarkSize(this.NodeId)),
@@ -94,7 +94,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
         this._Ri(t), this.nRi = void 0
     }
     CheckCanShowView() {
-        return this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || 1 === this.MapType : !("number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked)
+        return this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || 1 === this.MapType : !(!this.$wg && this.Tree?.GetBlackBoard()?.IsBindingLevelPlayTrack || "number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked)
     }
     IsTracking() {
         var t = this.TreeConfigId,

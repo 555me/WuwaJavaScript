@@ -90,16 +90,16 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         return !0
     }
     OnStart() {
-        if (this.mBe = this.Entity.CheckGetComponent(142), this.Lie = this.Entity.CheckGetComponent(206), this.Hte = this.Entity.CheckGetComponent(212), !this.mBe || !this.Lie || !this.Hte) return !1;
+        if (this.mBe = this.Entity.CheckGetComponent(144), this.Lie = this.Entity.CheckGetComponent(208), this.Hte = this.Entity.CheckGetComponent(214), !this.mBe || !this.Lie || !this.Hte) return !1;
         switch (this.Lo.Control.Type) {
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
-                if (this.vtn = this.Entity.CheckGetComponent(89), !this.vtn) return !1;
+                if (this.vtn = this.Entity.CheckGetComponent(91), !this.vtn) return !1;
                 EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.E1n), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, this.y1n), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe);
                 break;
             case "ChargingDevice":
             case "TimedStrikeDevice":
-                this.$br = this.Entity.CheckGetComponent(163), this.$br && this.$br.RegisterComponent(this, this.Lo), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Zln)
+                this.$br = this.Entity.CheckGetComponent(165), this.$br && this.$br.RegisterComponent(this, this.Lo), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Zln)
         }
         return !0
     }
@@ -136,7 +136,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
     }
     L1n() {
         var t = Protocol_1.Aki.Protocol.zls.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(21369, t, t => {})
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(29343, t, t => {})
     }
     g1n() {
         var t = this.Lo.Control;
@@ -340,5 +340,5 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         }
     }
 };
-SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(138)], SceneItemProgressControlComponent), exports.SceneItemProgressControlComponent = SceneItemProgressControlComponent;
+SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(140)], SceneItemProgressControlComponent), exports.SceneItemProgressControlComponent = SceneItemProgressControlComponent;
 //# sourceMappingURL=SceneItemProgressControlComponent.js.map

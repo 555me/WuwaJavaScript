@@ -9,7 +9,7 @@ const UE = require("ue"),
     AutoPilotView_1 = require("./AutoPilotView");
 class AutoPilotPcView extends AutoPilotView_1.AutoPilotView {
     constructor() {
-        super(...arguments), this.r6m = void 0
+        super(...arguments), this.n7m = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,7 +43,7 @@ class AutoPilotPcView extends AutoPilotView_1.AutoPilotView {
         return 2
     }
     InitUi() {
-        super.InitUi(), this.hPf()
+        super.InitUi(), this.xkf()
     }
     InitUiItemAspectOffsetConfig() {
         var e = this.GetItem(8);
@@ -57,21 +57,21 @@ class AutoPilotPcView extends AutoPilotView_1.AutoPilotView {
     HandleClickSkipBtn() {
         ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
     }
-    hPf() {
-        this.r6m = this.GetButton(5), this.r6m?.OnClickCallBack.Bind(this.OnClickPhotoBtn)
+    xkf() {
+        this.n7m = this.GetButton(5), this.n7m?.OnClickCallBack.Bind(this.OnClickPhotoBtn)
     }
     RefreshUiVisible() {
-        super.RefreshUiVisible(), this.lPf()
+        super.RefreshUiVisible(), this.Bkf()
     }
     RefreshUiByIsMovieModeHideUi() {
-        super.RefreshUiByIsMovieModeHideUi(), this.lPf()
+        super.RefreshUiByIsMovieModeHideUi(), this.Bkf()
     }
     RefreshUiByIsInMovieMode() {
-        super.RefreshUiByIsInMovieMode(), this.RefreshPhotoBtnVisible(), this.lPf()
+        super.RefreshUiByIsInMovieMode(), this.RefreshPhotoBtnVisible(), this.Bkf()
     }
-    lPf() {
+    Bkf() {
         var e = ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode();
-        this.r6m?.RootUIComp?.SetUIActive(e && !this.IsMovieModeHideUi)
+        this.n7m?.RootUIComp?.SetUIActive(e && !this.IsMovieModeHideUi)
     }
     RefreshPhotoBtnVisible() {
         var e = ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode();

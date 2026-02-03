@@ -2,20 +2,21 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FeatureRestrictionTemplate = void 0;
-const ConfigManager_1 = require("../../Manager/ConfigManager");
+const ConfigManager_1 = require("../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../Manager/ControllerHolder");
 class FeatureRestrictionTemplate {
-    constructor(t, e = 0) {
-        this.lNn = 0, this._Nn = 0, this.uNn = 2, this.cNn = 0, this.uNn = t, this.cNn = e
+    constructor(e, t = 0) {
+        this.lNn = 0, this._Nn = 0, this.uNn = 2, this.cNn = 0, this.uNn = e, this.cNn = t
     }
-    mNn(t) {
-        this.lNn = this.lNn | t
+    mNn(e) {
+        this.lNn = this.lNn | e
     }
-    dNn(t, e) {
-        return (t & e) === e
+    dNn(e, t) {
+        return (e & t) === t
     }
     CNn() {
-        let t = 0;
-        return ConfigManager_1.ConfigManager.CommonConfig?.GetPioneerFlag() && (t |= 8), t
+        let e = 0;
+        return (ConfigManager_1.ConfigManager.CommonConfig?.GetPioneerFlag() || ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfPioneer()) && (e |= 8), e
     }
     gNn() {
         return 0
@@ -39,8 +40,8 @@ class FeatureRestrictionTemplate {
         }
     }
     static get TemplateForPioneerClient() {
-        var t;
-        return FeatureRestrictionTemplate.fNn || ((t = new FeatureRestrictionTemplate(0)).mNn(8), FeatureRestrictionTemplate.fNn = t)
+        var e;
+        return FeatureRestrictionTemplate.fNn || ((e = new FeatureRestrictionTemplate(0)).mNn(8), FeatureRestrictionTemplate.fNn = e)
     }
 }(exports.FeatureRestrictionTemplate = FeatureRestrictionTemplate).fNn = void 0;
 //# sourceMappingURL=FeatureRestrictionTemplate.js.map

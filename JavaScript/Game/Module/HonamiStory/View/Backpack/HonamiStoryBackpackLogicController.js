@@ -13,14 +13,14 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     HonamiStoryUtil_1 = require("../../HonamiStoryUtil");
 class HonamiStoryBackpackLogicController {
     constructor() {
-        this.BackpackView = void 0, this.ahm = void 0, this.hhm = void 0, this.K_f = void 0, this.PanelBaseList = [], this._ii = 0, this.Bhm = void 0, this.khm = new Set, this.qhm = 0, this.d_m = void 0, this.m_m = void 0, this.TipsItem = void 0, this.vzi = void 0
+        this.BackpackView = void 0, this.ahm = void 0, this.hhm = void 0, this.Wcf = void 0, this.PanelBaseList = [], this._ii = 0, this.Bhm = void 0, this.khm = new Set, this.qhm = 0, this.d_m = void 0, this.m_m = void 0, this.TipsItem = void 0, this.vzi = void 0
     }
     Destroy() {
         this.BCe()
     }
     OnClickGrid(t, i, o) {
-        return void 0 !== this.hhm && t !== this.hhm && (this.K_f?.CancelToggleSelect(), this.BCe()), this.K_f = o, this.hhm = t, this.ahm && this.ahm.Valid() ? (this.BCe(), this.K_f = void 0, !(this.hhm = void 0)) : (o = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDoubleClickDelay(), this.ahm = TimerSystem_1.TimerSystem.Delay(() => {
-            this.ahm = void 0, this.K_f = void 0, this.hhm = void 0, i()
+        return void 0 !== this.hhm && t !== this.hhm && (this.Wcf?.CancelToggleSelect(), this.BCe()), this.Wcf = o, this.hhm = t, this.ahm && this.ahm.Valid() ? (this.BCe(), this.Wcf = void 0, !(this.hhm = void 0)) : (o = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDoubleClickDelay(), this.ahm = TimerSystem_1.TimerSystem.Delay(() => {
+            this.ahm = void 0, this.Wcf = void 0, this.hhm = void 0, i()
         }, o), !1)
     }
     BCe() {

@@ -65,9 +65,9 @@ class SnapModifyBuffEffect extends ExtraEffectBase_1.BuffEffect {
     WXo(t, s) {
         switch (s) {
             case 1:
-                return this.OwnerEntity?.CheckGetComponent(182);
+                return this.OwnerEntity?.CheckGetComponent(184);
             case 0:
-                return this.InstigatorEntity?.Entity?.CheckGetComponent(182);
+                return this.InstigatorEntity?.Entity?.CheckGetComponent(184);
             case 2:
                 return t.AttackerSnapshot;
             case 3:
@@ -81,7 +81,7 @@ class ModifierCalculator extends SnapModifyBuffEffect {
     constructor() {
         super(...arguments), this.CalculationPolicy = 0, this.RefAttrId = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.RefValueType = 0, this.StackParam = [], this.RefTargetType = 2, this.AttributeThreshold = 0, this.ModifierMax = 0, this.RefParam1 = 0, this.RefParam2 = 0
     }
-    mRf(t, s, i, e) {
+    Txf(t, s, i, e) {
         var r;
         return 0 < this.AttributeThreshold ? (r = this.GetAttrValue(t, s, i, e) - this.AttributeThreshold, Math.max(r, 0)) : this.GetAttrValue(t, s, i, e)
     }
@@ -96,11 +96,11 @@ class ModifierCalculator extends SnapModifyBuffEffect {
                 break;
             case 1:
                 var h = s * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-                r = this.mRf(t, this.RefAttrId, this.RefValueType, this.RefTargetType) * h;
+                r = this.Txf(t, this.RefAttrId, this.RefValueType, this.RefTargetType) * h;
                 break;
             case 2:
                 h = s * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-                r = this.mRf(t, this.RefAttrId, this.RefValueType, this.RefTargetType) * h + e
+                r = this.Txf(t, this.RefAttrId, this.RefValueType, this.RefTargetType) * h + e
         }
         return r = 0 < this.ModifierMax && r > this.ModifierMax ? this.ModifierMax : r
     }
@@ -136,7 +136,7 @@ class ShieldSnapshotModify extends SnapModifyBuffEffect {
         var r = i.get(this.AttributeId) ?? 0,
             h = this.BuffHolderType ? this.InstigatorEntity?.Entity : this.OwnerEntity;
         if (h) {
-            var a, h = h.CheckGetComponent(78)?.GetShieldValue(this.ShieldId) ?? 0;
+            var a, h = h.CheckGetComponent(80)?.GetShieldValue(this.ShieldId) ?? 0;
             let t = h >= this.ConvertThreshold,
                 s = h;
             0 < this.ConvertLimit && (s = Math.min(s, this.ConvertLimit)), 0 < this.CompareFactor && (a = 0 === this.BuffHolderType ? 1 : 0, e = this.GetAttrValue(e, this.CompareFactor, 1, a), t = h >= e * this.ConvertThreshold * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 0 < this.ConvertLimit) && (s = Math.min(h, e * this.ConvertLimit * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)), t && (a = s * this.ConvertRatio * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + this.ConvertMagnitude, i.set(this.AttributeId, r + a))

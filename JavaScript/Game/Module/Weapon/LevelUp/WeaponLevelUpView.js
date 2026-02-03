@@ -36,7 +36,7 @@ const UE = require("ue"),
     WeaponController_1 = require("../WeaponController");
 class WeaponLevelUpView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.dji = void 0, this.vji = new SelectableExpData_1.SelectableExpData, this.WeaponInstance = void 0, this.UOo = void 0, this.Cji = void 0, this.zuo = [], this.POo = void 0, this.pji = void 0, this.Mji = void 0, this.nvt = void 0, this.N2i = void 0, this.O2i = void 0, this.qdi = () => {
+        super(...arguments), this.dji = void 0, this.vji = new SelectableExpData_1.SelectableExpData, this.WeaponInstance = void 0, this.UOo = void 0, this.Cji = void 0, this.zuo = [], this.POo = void 0, this.pji = void 0, this.Mji = void 0, this.nvt = void 0, this.N2i = void 0, this.O2i = void 0, this.Boo = () => {
             this.FOo()
         }, this.xOo = () => {
             this.aco(), this.dji.PlayExpTween(this.vji), this.POo.length = 0, this.Iji(), this.Cji.UpdateComponent(ItemDefines_1.EItemId.Gold, 0, this.pji), this.Cji.SetMaxState(this.WeaponInstance.IsLevelMax())
@@ -128,10 +128,10 @@ class WeaponLevelUpView extends UiTabViewBase_1.UiTabViewBase {
         this.bOo(), this.P5e(), this.k1o(), this.FOo()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponLevelUp, this.xOo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponLevelUpReceiveItem, this.wOo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponLevelUp, this.xOo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponLevelUpReceiveItem, this.wOo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange, this.Boo)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponLevelUp, this.xOo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponLevelUpReceiveItem, this.wOo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponLevelUp, this.xOo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponLevelUpReceiveItem, this.wOo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange, this.Boo)
     }
     OnHideUiTabViewBase(e) {
         e && UiManager_1.UiManager.CloseView("CommonItemSelectViewRight")

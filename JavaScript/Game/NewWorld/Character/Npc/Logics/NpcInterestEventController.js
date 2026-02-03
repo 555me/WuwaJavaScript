@@ -27,18 +27,18 @@ class InterestActionLookAt extends InterestActionBase {
         super(...arguments), this.Type = 0, this.IsExclusive = !0
     }
     OnEnter(t, e) {
-        t = t.GetComponent(197);
-        t && (e = this.Twm(e)) && t.SightTarget(e, 0)
+        t = t.GetComponent(199);
+        t && (e = this.kwm(e)) && t.SightTarget(e, 0)
     }
     OnLeave(t, e) {
-        t = t.GetComponent(197);
+        t = t.GetComponent(199);
         t && t.SightTarget(void 0, 0)
     }
     GetPriority(t, e) {
         t = t.GetComponent(1);
         return t && e.GetLocation(InterestActionBase.TmpVector1) ? Vector_1.Vector.DistSquared(t.ActorLocationProxy, InterestActionBase.TmpVector1) : 1 / 0
     }
-    Twm(t) {
+    kwm(t) {
         switch (t.Type) {
             case 1:
                 return t.Position;
@@ -118,7 +118,7 @@ class InterestConditionAngle extends InterestConditionBase {
 class InterestEvent {
     constructor(t) {
         this.OwnerEntity = void 0, this.OwnerController = void 0, this.Id = 0, this.Radius = 0, this.Target = void 0, this.Conditions = [], this.Action = void 0, this.IsEntered = !1, this.Id = ++InterestEvent.Yla, this.OwnerEntity = t;
-        t = this.OwnerEntity.GetComponent(197);
+        t = this.OwnerEntity.GetComponent(199);
         this.OwnerController = t.InterestEventController
     }
     GetPriority() {

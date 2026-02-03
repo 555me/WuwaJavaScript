@@ -9,7 +9,7 @@ const UE = require("ue"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 class BulletDataBase {
     constructor(t) {
-        this.$Vo = void 0, this.YVo = void 0, this.JVo = void 0, this.lGl = !1, this.hGl = void 0, this.zVo = void 0, this.ZVo = void 0, this.e6o = void 0, this.t6o = void 0, this.i6o = void 0, this.o6o = void 0, this.r6o = void 0, this.n6 = void 0, this.IsOversizeForTrace = !1, this.kJ = void 0, this.n6o = void 0, this.s6o = 0, this.a6o = !1, this.h6o = void 0, this.l6o = !1, this._6o = "", this.BulletCamp = void 0, this.u6o = void 0, this.c6o = void 0, this.m6o = void 0, this.d6o = 0, this.C6o = !1, this.g6o = void 0, this.f6o = void 0, this.p6o = !1, this.v6o = void 0, this.M6o = !1, this._Gl = void 0, this.uGl = !1, this.E6o = void 0, this.S6o = void 0, this.y6o = void 0, this.I6o = void 0, this.T6o = !1, this.L6o = void 0, this.Huc = void 0, this.D6o = void 0, this.R6o = void 0, this.Ptc = void 0, this.U6o = void 0, this.A6o = void 0, this.P6o = void 0, this.x6o = void 0, this.w6o = void 0, this.B6o = void 0, this.b6o = !1, this.cGl = void 0, this.mGl = !1, this.q6o = void 0, this.G6o = 0, this.N6o = !1, this.O6o = void 0, this.iSa = void 0, this.HitActorTypeInternal = void 0, this._au = void 0, this.Pe = t
+        this.$Vo = void 0, this.YVo = void 0, this.JVo = void 0, this.lGl = !1, this.hGl = void 0, this.zVo = void 0, this.ZVo = void 0, this.e6o = void 0, this.t6o = void 0, this.i6o = void 0, this.o6o = void 0, this.r6o = void 0, this.n6 = void 0, this.IsOversizeForTrace = !1, this.kJ = void 0, this.n6o = void 0, this.s6o = 0, this.a6o = !1, this.h6o = void 0, this.l6o = !1, this._6o = "", this.BulletCamp = void 0, this.u6o = void 0, this.c6o = void 0, this.m6o = void 0, this.d6o = 0, this.C6o = !1, this.g6o = void 0, this.f6o = void 0, this.p6o = !1, this.v6o = void 0, this.M6o = !1, this._Gl = void 0, this.uGl = !1, this.E6o = void 0, this.S6o = void 0, this.y6o = void 0, this.I6o = void 0, this.T6o = !1, this.L6o = void 0, this.Huc = void 0, this.D6o = void 0, this.R6o = void 0, this.Ptc = void 0, this.U6o = void 0, this.A6o = void 0, this.P6o = void 0, this.x6o = void 0, this.w6o = void 0, this.B6o = void 0, this.b6o = !1, this.cGl = void 0, this.mGl = !1, this.q6o = void 0, this.G6o = 0, this.N6o = !1, this.O6o = void 0, this.iSa = void 0, this.HitActorTypeInternal = void 0, this._au = void 0, this.DLg = void 0, this.Pe = t
     }
     get IgnoreGradient() {
         return void 0 === this.$Vo && (this.$Vo = this.Pe.不适配坡度), this.$Vo
@@ -238,6 +238,9 @@ class BulletDataBase {
     }
     get BigRangeSearchType() {
         return void 0 === this._au && (this._au = this.Pe.大范围子弹检测方式), this._au
+    }
+    get IsRandomVictim() {
+        return void 0 === this.DLg && (this.DLg = this.Pe.IsRandomVictim), this.DLg
     }
     Preload() {
         this.F6o(), this.H6o(), this.k6o(), this.j6o();

@@ -23,15 +23,15 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase {
         super(...arguments), this.SkillPriorityButtonConfigMap = new Map, this._Io = new Map, this.uIo = void 0, this.SkillButtonFormationData = void 0, this.Gxa = void 0, this.m3_ = void 0, this.DefaultSkillButtonIndexData = void 0, this.OtherSkillButtonIndexData = void 0, this.CurSkillButtonIndexData = void 0, this.SkillButtonRotationRate = 0, this.Feh = void 0, this.GamepadDataMap = new Map, this.mIo = void 0, this.gU = !1
     }
     get GamepadData() {
-        return this.Feh || this.gU && !Info_1.Info.IsInTouch() && this.csf(), this.Feh
+        return this.Feh || this.gU && !Info_1.Info.IsInTouch() && this.Uhf(), this.Feh
     }
     OnInit() {
         this.SkillButtonRotationRate = CommonParamById_1.configCommonParamById.GetFloatConfig("SkillButtonRotationRate"), this.SkillButtonFormationData = new SkillButtonFormationData_1.SkillButtonFormationData, this.SkillButtonFormationData.Init(), this.SkillPriorityButtonConfigMap.clear();
         for (const e of ConfigManager_1.ConfigManager.SkillButtonConfig.GetAllSkillPriorityButtonConfig()) this.SkillPriorityButtonConfigMap.set(e.ButtonType, e);
-        Info_1.Info.IsInTouch() || this.csf();
+        Info_1.Info.IsInTouch() || this.Uhf();
         var t = 2 === Info_1.Info.OperationType,
             i = ConfigManager_1.ConfigManager.SkillButtonConfig.GetSkillIndexConfig(0);
-        return this.DefaultSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData, this.DefaultSkillButtonIndexData.UpdateSkillButtonIndexConfig(i, t), this.OtherSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData, this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData, this.gU = !0
+        return this.DefaultSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData, this.DefaultSkillButtonIndexData.UpdateSkillButtonIndexConfig(i, t), this.DefaultSkillButtonIndexData.InitMotorPadSkillButtonIndexConfig(), this.OtherSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData, this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData, this.gU = !0
     }
     OnClear() {
         return this.SkillButtonFormationData?.Clear(), this.SkillButtonFormationData = void 0, this.ClearAllSkillButtonEntityData(), this.ClearSkillButtonFollowerEntityData(), this.ClearSkillButtonVehicleEntityData(), this.Feh?.Clear(), this.Feh = void 0, this.gU = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDataClear), !0
@@ -39,7 +39,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase {
     OnLeaveLevel() {
         return !0
     }
-    csf() {
+    Uhf() {
         this.ChangeGamepadData(0, !1)
     }
     ChangeGamepadData(t, i = 0) {
@@ -92,7 +92,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase {
             t || (this.uIo = this.CreateSkillButtonEntityData(i, !0))
         }
         var n = this.uIo.SkillButtonIndexConfig;
-        n && (0 === n.Id ? this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData : (this.OtherSkillButtonIndexData.UpdateSkillButtonIndexConfig(n, t), this.CurSkillButtonIndexData = this.OtherSkillButtonIndexData)), this.CurSkillButtonIndexData.RefreshSkillButtonIndex(i), this.Feh?.RefreshSkillButtonData(e), this.uIo.RefreshSkillButtonData(e)
+        n && (0 === n.Id ? this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData : (this.OtherSkillButtonIndexData.UpdateSkillButtonIndexConfig(n, t), this.CurSkillButtonIndexData = this.OtherSkillButtonIndexData)), this.CurSkillButtonIndexData.RefreshSkillButtonIndex(i), this.CurSkillButtonIndexData.RefreshMotorPadSkillButtonIndex(i, ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick()), this.Feh?.RefreshSkillButtonData(e), this.uIo.RefreshSkillButtonData(e)
     }
     RefreshSkillButtonExplorePhantomSkillId(t) {
         for (const i of this._Io.values()) i.RefreshSkillButtonExplorePhantomSkillId(t);
@@ -107,9 +107,22 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase {
     RefreshSkillButtonIndexByTag(t, i, e, n) {
         t.Id === this.CurSkillButtonIndexData?.ButtonIndexConfigId && (n && this.CurSkillButtonIndexData.IsNormalButtonTypeList && !this.CurSkillButtonIndexData.ButtonIndexTagIdSet.has(e) ? this.CurSkillButtonIndexData.RefreshSkillButtonIndexByTag(i, e) : this.CurSkillButtonIndexData.RefreshSkillButtonIndex(i))
     }
+    RefreshMotorPadSkillButtonIndexOnJoystickChange(t) {
+        var i = this.uIo?.EntityHandle;
+        i && this.CurSkillButtonIndexData?.RefreshMotorPadSkillButtonIndex(i, t), this.uIo?.MarkMotorPadSkillIndexChanged()
+    }
     RefreshSkillButtonIndexOnOperationTypeChanged() {
         var t = 2 === Info_1.Info.OperationType;
         this.CurSkillButtonIndexData.UpdateSkillButtonIndexConfig(this.CurSkillButtonIndexData.ButtonIndexConfig, t), this.DefaultSkillButtonIndexData !== this.uIo && this.DefaultSkillButtonIndexData.UpdateSkillButtonIndexConfig(this.DefaultSkillButtonIndexData.ButtonIndexConfig, t)
+    }
+    GetMotorPadSkillButtonIndexByButton(t) {
+        return this.GetMotorPadButtonTypeList().indexOf(t)
+    }
+    GetMotorPadButtonTypeList() {
+        return this.CurSkillButtonIndexData?.MotorPadButtonTypeList ?? []
+    }
+    RefreshMotorPadSkillButtonIndex(t, i) {
+        t.Id === this.CurSkillButtonIndexData?.ButtonIndexConfigId && this.CurSkillButtonIndexData.RefreshMotorPadSkillButtonIndex(i, this.CurSkillButtonIndexData.IsRoundJoystick)
     }
     ExecuteMultiSkillIdChanged(t, i, e) {
         this._Io.get(t)?.ExecuteMultiSkillIdChanged(i, e)
@@ -196,6 +209,9 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase {
     }
     GetGamepadDataByType(t) {
         return this.GamepadDataMap.get(t)
+    }
+    OnInputControllerChange(t, i) {
+        for (const e of this._Io.values()) e.OnInputControllerChange(t, i)
     }
 }
 exports.SkillButtonUiModel = SkillButtonUiModel;

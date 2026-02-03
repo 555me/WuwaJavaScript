@@ -13,15 +13,15 @@ const Log_1 = require("../../../../Core/Common/Log"),
     InfrastructureLimitTaskData_1 = require("./InfrastructureLimitTaskData");
 class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.L3m = new Map
+        super(...arguments), this.K4m = new Map
     }
     OnInit(t) {
-        t = t.yNm;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityData初始化 无效activityInfo") : this.JHf(t.L$s)
+        t = t.G3m;
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityData初始化 无效activityInfo") : this.uig(t.L$s)
     }
     PhraseEx(t) {
-        t = t.yNm;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityDataPhrase 无效activityInfo") : this.JHf(t.L$s)
+        t = t.G3m;
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityDataPhrase 无效activityInfo") : this.uig(t.L$s)
     }
     GetExDataRedPointShowState() {
         return this.CheckRedDot()
@@ -30,7 +30,7 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
         return !!this.IsUnLock() && (this.GetLimitedTaskReadDot() || this.GetShopHasNewRedDot() || ModelManager_1.ModelManager.InfrastructureModel.GetArchiveRedDot())
     }
     GetLimitedTaskReadDot() {
-        for (const t of this.L3m.values())
+        for (const t of this.K4m.values())
             if (t.Status === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0;
         return !1
     }
@@ -49,25 +49,25 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
             r = t >= CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
         return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e, r)
     }
-    JHf(t) {
-        this.L3m.clear();
+    uig(t) {
+        this.K4m.clear();
         for (const r of t?.E$s ?? []) {
             var e = new InfrastructureLimitTaskData_1.InfrastructureLimitTaskData(r.s5n);
-            e.UpdateData(r), this.L3m.set(r.s5n, e)
+            e.UpdateData(r), this.K4m.set(r.s5n, e)
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate)
     }
     UpdateActivityTaskData(t) {
-        var e = this.L3m.get(t.s5n);
+        var e = this.K4m.get(t.s5n);
         void 0 !== e && (e.UpdateData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate))
     }
     GetActivityTaskDataList() {
-        var e = Array.from(this.L3m.values());
-        e.sort((t, e) => t.Status !== e.Status ? this.A3m(t.Status) - this.A3m(e.Status) : t.ConfigId - e.ConfigId);
+        var e = Array.from(this.K4m.values());
+        e.sort((t, e) => t.Status !== e.Status ? this.Y4m(t.Status) - this.Y4m(e.Status) : t.ConfigId - e.ConfigId);
         for (let t = 0; t < e.length; t++) e[t].Index = t + 1;
         return e
     }
-    A3m(t) {
+    Y4m(t) {
         switch (t) {
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish:
                 return 1;
@@ -80,19 +80,19 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
         }
     }
     GetActivityTaskDataById(t) {
-        return this.L3m.get(t)
+        return this.K4m.get(t)
     }
     GetActivityTaskDataListByStatus(e) {
-        return Array.from(this.L3m.values()).filter(t => t.Status === e)
+        return Array.from(this.K4m.values()).filter(t => t.Status === e)
     }
     GetExDataFinishShowState() {
-        for (const e of this.L3m.values())
+        for (const e of this.K4m.values())
             if (e.Status !== Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken) return !1;
         var t = ModelManager_1.ModelManager.InfrastructureModel;
         for (const r of t.GetLibraryTaskData())
-            if (r.Status !== Protocol_1.Aki.Protocol.YNm.Proto_InfrTaskTaken) return !1;
+            if (r.Status !== Protocol_1.Aki.Protocol.f4m.Proto_InfrTaskTaken) return !1;
         for (const i of t.GetPhoneTaskData())
-            if (i.Status !== Protocol_1.Aki.Protocol.YNm.Proto_InfrTaskTaken) return !1;
+            if (i.Status !== Protocol_1.Aki.Protocol.f4m.Proto_InfrTaskTaken) return !1;
         return t.GetAllShopCurrencyNum() === t.MoneyHistorySpent
     }
 }

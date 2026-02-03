@@ -12,7 +12,7 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     MapUtil_1 = require("../Map/MapUtil");
 class LevelPlayReportModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.gLl = new Map, this.pLl = new Map, this.fLl = new Map, this.cWl = new Map, this.Ox_ = new Map, this.Op1 = new Map, this.WSd = new Map, this.X2f = new Map, this.Y2f = new Map
+        super(...arguments), this.gLl = new Map, this.pLl = new Map, this.fLl = new Map, this.cWl = new Map, this.Ox_ = new Map, this.Op1 = new Map, this.WSd = new Map, this.U5f = new Map, this.x5f = new Map
     }
     HasRequestDetail(e, t) {
         e = this.vLl(e, t);
@@ -42,7 +42,7 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
             var s = d.r6n;
             for (const p of d.Uxs) {
                 var i = this.vLl(s, p);
-                this.cWl.delete(i), this.Ox_.delete(i), this.Op1.delete(i), this.WSd.delete(i), this.X2f.delete(i), this.Y2f.delete(i)
+                this.cWl.delete(i), this.Ox_.delete(i), this.Op1.delete(i), this.WSd.delete(i), this.U5f.delete(i), this.x5f.delete(i)
             }
         }
         for (const u of t) {
@@ -50,24 +50,24 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
                 a = u.Ob_,
                 o = u.X4_,
                 n = u.ASd,
-                h = u.Ukf;
+                h = u.U3f;
             for (const f of new Set(Array.from(Object.keys(r).concat(Object.keys(a)).concat(Object.keys(o)).concat(Object.keys(n)).concat(Object.keys(h))))) {
                 var l = Number(f),
                     v = !!o[l] ? 5 : r[l],
                     M = this.vLl(u.r6n, l);
-                void 0 !== v && this.cWl.set(M, v), void 0 !== a[l] && this.Ox_.set(M, a[l]), void 0 !== o[l] ? this.Op1.set(M, o[l]) : this.Op1.delete(M), void 0 !== n[l] ? this.WSd.set(M, n[l]) : this.WSd.delete(M), void 0 !== h[l] ? (this.X2f.set(M, h[l].jdf), this.Y2f.set(M, h[l].$df)) : (this.X2f.delete(M), this.Y2f.delete(M))
+                void 0 !== v && this.cWl.set(M, v), void 0 !== a[l] && this.Ox_.set(M, a[l]), void 0 !== o[l] ? this.Op1.set(M, o[l]) : this.Op1.delete(M), void 0 !== n[l] ? this.WSd.set(M, n[l]) : this.WSd.delete(M), void 0 !== h[l] ? (this.U5f.set(M, h[l].Hff), this.x5f.set(M, h[l].jff)) : (this.U5f.delete(M), this.x5f.delete(M))
             }
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelPlayStateDetailUpdate)
     }
     UpdateLevelPlayRewardsMsg(e, t, s, i) {
         e = this.vLl(e, t);
-        this.X2f.set(e, s), this.Y2f.set(e, i)
+        this.U5f.set(e, s), this.x5f.set(e, i)
     }
     UpdateLevelPlayRewardMsgByNotify(e) {
-        for (var [t, s] of Object.entries(e.Ukf)) {
+        for (var [t, s] of Object.entries(e.U3f)) {
             var i = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(Number(t));
-            void 0 !== i && this.UpdateLevelPlayRewardsMsg(i.LevelId, Number(t), s.jdf, s.$df)
+            void 0 !== i && this.UpdateLevelPlayRewardsMsg(i.LevelId, Number(t), s.Hff, s.jff)
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate)
     }
@@ -155,11 +155,11 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
     }
     GetLevelPlayRewardNodeIds(e, t) {
         e = this.vLl(e, t);
-        return this.X2f.get(e) ?? []
+        return this.U5f.get(e) ?? []
     }
     GetLevelPlayRewardTreasureBoxIds(e, t) {
         e = this.vLl(e, t);
-        return this.Y2f.get(e) ?? []
+        return this.x5f.get(e) ?? []
     }
 }
 exports.LevelPlayReportModel = LevelPlayReportModel;

@@ -1,10 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
+}), exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
+const Info_1 = require("../../../../Core/Common/Info");
 class SkillButtonCustomHandleBase {
     constructor() {
-        this.SkillButtonData = void 0, this.TagIds = [], this.BuffIds = [], this.ForceEnable = !1, this.SkillCdModifyMark = !1, this.EnableModifyMark = !1
+        this.SkillButtonData = void 0, this.TagIds = [], this.BuffIds = [], this.Params = [], this.ForceEnable = !1, this.SkillCdModifyMark = !1, this.EnableModifyMark = !1, this.CustomHdModifyMark = !1, this.CustomHdMarkFrom = -1
     }
     Init(t) {
         this.SkillButtonData = t, this.OnInit()
@@ -12,6 +13,9 @@ class SkillButtonCustomHandleBase {
     OnInit() {}
     Refresh() {}
     RefreshByTagChanged() {}
+    RefreshOnInputControllerChange() {
+        return !1
+    }
     ClearModifyMark() {
         this.SkillCdModifyMark = !1, this.EnableModifyMark = !1
     }
@@ -41,7 +45,7 @@ class SkillButtonCustomHandleHackFollowAttach extends SkillButtonCustomHandleBas
         super(...arguments), this.P2_ = void 0
     }
     OnInit() {
-        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(304))
+        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(306))
     }
     Refresh() {
         var t;
@@ -78,4 +82,30 @@ class SkillButtonCustomHandleZanNiUltimate extends SkillButtonCustomHandleBase {
     }
 }
 exports.SkillButtonCustomHandleZanNiUltimate = SkillButtonCustomHandleZanNiUltimate;
+class SkillButtonCustomHandleAimisiMobileUpDown extends SkillButtonCustomHandleBase {
+    Refresh() {
+        var t;
+        !this.SkillButtonData || this.TagIds.length < 1 || (Info_1.Info.IsInTouch() && (t = this.SkillButtonData.GameplayTagComponent)?.HasTag(this.TagIds[0]) && t.HasTag(this.TagIds[1]) ? (this.SkillButtonData.CustomSkillTexturePath = this.Params[0], this.SkillButtonData.CustomSkillIconName = this.Params[1], this.SkillButtonData.IsEnableSlideControl = !0) : (this.SkillButtonData.CustomSkillIconName = void 0, this.SkillButtonData.CustomSkillTexturePath = void 0, this.SkillButtonData.IsEnableSlideControl = !1))
+    }
+    RefreshByTagChanged() {
+        this.Refresh()
+    }
+    RefreshOnInputControllerChange() {
+        return this.Refresh(), !0
+    }
+}
+exports.SkillButtonCustomHandleAimisiMobileUpDown = SkillButtonCustomHandleAimisiMobileUpDown;
+class SkillButtonCustomHandleDotIndicator extends SkillButtonCustomHandleBase {
+    Refresh() {
+        var t;
+        !this.SkillButtonData || this.TagIds.length < 2 || (this.Params.length < 1 || "" === this.Params[0] || this.SkillButtonData.GetActionType() === Number(this.Params[0])) && (t = this.SkillButtonData.GameplayTagComponent, this.SkillButtonData.IsEnableDotIndicator = t?.HasTag(this.TagIds[0]) ?? !1, this.SkillButtonData.DotIndicatorCount = t?.GetTagCount(this.TagIds[1]) ?? 0, this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 5)
+    }
+    RefreshByTagChanged() {
+        this.Refresh()
+    }
+    RefreshOnInputControllerChange() {
+        return this.Refresh(), !0
+    }
+}
+exports.SkillButtonCustomHandleDotIndicator = SkillButtonCustomHandleDotIndicator;
 //# sourceMappingURL=SkillButtonCustomHandle.js.map

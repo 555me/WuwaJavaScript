@@ -20,10 +20,11 @@ const UE = require("ue"),
     CANVAS_CLIP_FEATHER = 10;
 class GuideFocusItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, i) {
-        super(), this.Pzt = void 0, this.Owner = void 0, this.xzt = void 0, this.wzt = void 0, this.tYe = void 0, this.RectItem = void 0, this.Config = void 0, this.Bzt = !1, this.bzt = !1, this.qzt = !1, this.Gzt = void 0, this.Nzt = void 0, this.Ozt = void 0, this.uwm = new UE.Vector2D(0, 0), this.cwm = new UE.Vector(0, 0, 0), this.Fr = () => {
+        super(), this.Pzt = void 0, this.Owner = void 0, this.xzt = void 0, this.wzt = void 0, this.tYe = void 0, this.RectItem = void 0, this.Config = void 0, this.Bzt = !1, this.bzt = !1, this.qzt = !1, this.Gzt = void 0, this.Nzt = void 0, this.Ozt = void 0, this.Iwm = new UE.Vector2D(0, 0), this.Twm = new UE.Vector(0, 0, 0), this.l9g = !1, this.Fr = () => {
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick enter");
             var e = this.Nzt;
-            if (this.kzt(), e?.IsInteractable() && this.xzt.bIsUIActive) {
+            if (this.kzt(), this.l9g) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "引导框连点，不重复执行点击回调");
+            else if (this.l9g = !0, e?.IsInteractable() && this.xzt.bIsUIActive) {
                 if (e.IsA(UE.UIExtendButtonComponent.StaticClass())) {
                     var t = e;
                     if (!t.OnClickCallBack.IsBound() && 0 < t.HelpGroupId) return GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonClick execute parent SetDelegateForHelpClick UIExtendButtonComponent"), void ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t.HelpGroupId)
@@ -142,10 +143,10 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase {
             var i = [1e4, 1e4],
                 o = [0, 0];
             for (const g of this.Owner.GetGuideStepInfo().ViewData.GetMultiAttachItems() ?? []) {
-                var [n, s, u, a] = this.dwm(g);
+                var [n, s, u, a] = this.bwm(g);
                 i[0] = Math.min(i[0], n), i[1] = Math.min(i[1], s), o[0] = Math.max(o[0], u), o[1] = Math.max(o[1], a)
             }
-            this.RootItem.SetPivot(this.uwm), this.cwm.X = i[1], this.cwm.Y = i[0], this.RootItem.SetLGUISpaceAbsolutePosition(this.cwm), this.RootItem.SetHeight(o[0] - i[0]), this.RootItem.SetWidth(o[1] - i[1])
+            this.RootItem.SetPivot(this.Iwm), this.Twm.X = i[1], this.Twm.Y = i[0], this.RootItem.SetLGUISpaceAbsolutePosition(this.Twm), this.RootItem.SetHeight(o[0] - i[0]), this.RootItem.SetWidth(o[1] - i[1])
         } else this.RootItem.D_K2_SetWorldLocation(e.D_K2_GetComponentLocation(), !1, void 0, !1), this.RootItem.SetPivot(e.GetPivot()), this.RootItem.SetHeight(e.Height * t.Y), this.RootItem.SetWidth(e.Width * t.X);
         var t = this.xzt,
             r = this.GetButton(0).RootUIComp;
@@ -155,7 +156,7 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase {
         var e;
         this.Config.UseMask && ((e = this.tYe).D_K2_SetWorldLocation(UiLayer_1.UiLayer.UiRootItem.D_K2_GetComponentLocation(), !1, void 0, !1), e.SetPivot(UiLayer_1.UiLayer.UiRootItem.GetPivot()), e.SetHeight(UiLayer_1.UiLayer.UiRootItem.Height), e.SetWidth(UiLayer_1.UiLayer.UiRootItem.Width))
     }
-    dwm(e) {
+    bwm(e) {
         var t = e.GetLGUISpaceCenterAbsolutePosition(),
             i = e.D_K2_GetComponentScale(),
             o = e.Width * i.X,

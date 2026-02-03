@@ -15,9 +15,9 @@ const UE = require("ue"),
     BattleHonamiStoryRoleItem_1 = require("./BattleHonamiStoryRoleItem");
 class BattleHonamiStoryPlayerStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.ckm = -1, this.dkm = [], this.mkm = void 0, this.fkm = 0, this.PW1 = [], this.r9m = new Queue_1.Queue, this.gkm = [], this.pkm = new Queue_1.Queue, this.$pt = void 0, this.TZs = (e, t) => {
-            this.mkm?.RefreshLevel(e, t), this.vkm(t)
-        }, this.ykm = i => {
+        super(...arguments), this.Rqm = -1, this.wqm = [], this.Lqm = void 0, this.Pqm = 0, this.PW1 = [], this.Ojm = new Queue_1.Queue, this.Aqm = [], this.Uqm = new Queue_1.Queue, this.$pt = void 0, this.TZs = (e, t) => {
+            this.Lqm?.RefreshLevel(e, t), this.xqm(t)
+        }, this.Bqm = i => {
             var s = ModelManager_1.ModelManager.HonamiStoryModel.GetRoleItemDataByPosition(i);
             if (s) {
                 i = s.GetItemDataByPosition(i);
@@ -36,12 +36,12 @@ class BattleHonamiStoryPlayerStateView extends BattleVisibleChildView_1.BattleVi
                         SuitIdList: e,
                         SuitDataList: t
                     };
-                    this.r9m.Push(r), this.o9m()
+                    this.Ojm.Push(r), this.Gjm()
                 }
             }
-        }, this.n9m = () => {
-            var e = this.pkm.Pop();
-            void 0 !== e && this.gkm.push(e), this.o9m()
+        }, this.Fjm = () => {
+            var e = this.Uqm.Pop();
+            void 0 !== e && this.Aqm.push(e), this.Gjm()
         }
     }
     OnRegisterComponent() {
@@ -59,8 +59,8 @@ class BattleHonamiStoryPlayerStateView extends BattleVisibleChildView_1.BattleVi
         var t = [],
             e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("HonamiStoryRankLevelList");
         if (e)
-            for (const n of e) this.dkm.push(n);
-        this.mkm = new BattleHonamiStoryPlayerLevelView_1.BattleHonamiStoryPlayerLevelView, t.push(this.mkm.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.fkm = CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryRoleAutoEquipTipsDuration") ?? 0;
+            for (const n of e) this.wqm.push(n);
+        this.Lqm = new BattleHonamiStoryPlayerLevelView_1.BattleHonamiStoryPlayerLevelView, t.push(this.Lqm.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Pqm = CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryRoleAutoEquipTipsDuration") ?? 0;
         var i = CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryRoleAutoEquipTipsMaxSize") ?? 0,
             s = this.GetItem(1),
             r = this.GetItem(2);
@@ -68,55 +68,55 @@ class BattleHonamiStoryPlayerStateView extends BattleVisibleChildView_1.BattleVi
         for (let e = 0; e < i; e++) {
             var a = LguiUtil_1.LguiUtil.CopyItem(r, s),
                 o = new BattleHonamiStoryRoleItem_1.BattleHonamiStoryRoleItem;
-            o.RegisterOnAfterHide(this.n9m), this.PW1.push(o), this.gkm.push(e), t.push(o.CreateByActorAsync(a.GetOwner()))
+            o.RegisterOnAfterHide(this.Fjm), this.PW1.push(o), this.Aqm.push(e), t.push(o.CreateByActorAsync(a.GetOwner()))
         }
         await Promise.all(t)
     }
     Initialize(e) {
         super.Initialize(e), this.InitChildType(4);
         e = ModelManager_1.ModelManager.HonamiStoryModel.PlayerData.PowerLevel ?? 0;
-        this.mkm?.RefreshLevel(0, e, !0), this.vkm(e, !0), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.GetItem(6).SetUIActive(!0), this.s9m(!1), this.Ore()
+        this.Lqm?.RefreshLevel(0, e, !0), this.xqm(e, !0), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.GetItem(6).SetUIActive(!0), this.Njm(!1), this.Ore()
     }
     Reset() {
         this.kre(), this.$pt?.Clear(), this.$pt = void 0, super.Reset()
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.TZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPickUpAutoEquip, this.ykm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.TZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryPickUpAutoEquip, this.Bqm)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.TZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPickUpAutoEquip, this.ykm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPowerLevelUpdate, this.TZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryPickUpAutoEquip, this.Bqm)
     }
-    vkm(t, e = !1) {
+    xqm(t, e = !1) {
         let i = -1;
-        for (let e = 0; e < this.dkm.length; e++) {
-            if (t < this.dkm[e]) break;
+        for (let e = 0; e < this.wqm.length; e++) {
+            if (t < this.wqm[e]) break;
             i = e
         }
-        if (e || i !== this.ckm) {
-            this.ckm = i;
+        if (e || i !== this.Rqm) {
+            this.Rqm = i;
             var s = [4, 3, 5];
             for (let e = 0; e < s.length; e++) this.GetItem(s[e]).SetUIActive(i >= e)
         }
     }
-    o9m() {
-        if (0 === this.r9m.Size) this.gkm.length === this.PW1.length && this.s9m(!1);
-        else if (this.gkm.length <= 0)(e = this.pkm.Front) && this.PW1[e].HideRoleItem();
+    Gjm() {
+        if (0 === this.Ojm.Size) this.Aqm.length === this.PW1.length && this.Njm(!1);
+        else if (this.Aqm.length <= 0)(e = this.Uqm.Front) && this.PW1[e].HideRoleItem();
         else {
-            var e = this.gkm.pop();
+            var e = this.Aqm.pop();
             if (void 0 !== e) {
-                0 === this.pkm.Size && this.s9m(!0);
-                var t = this.r9m.Pop();
+                0 === this.Uqm.Size && this.Njm(!0);
+                var t = this.Ojm.Pop();
                 if (t) {
-                    this.PW1[e].ShowRoleItem(t, this.fkm), this.pkm.Push(e);
-                    for (let e = 0; e < this.pkm.Size; e++) {
-                        var i = this.pkm.Get(e);
+                    this.PW1[e].ShowRoleItem(t, this.Pqm), this.Uqm.Push(e);
+                    for (let e = 0; e < this.Uqm.Size; e++) {
+                        var i = this.Uqm.Get(e);
                         void 0 !== i && this.PW1[i].GetRootItem().SetHierarchyIndex(e)
                     }
                 }
             }
         }
     }
-    s9m(e) {
+    Njm(e) {
         this.$pt?.StopPrevSequence(!1, !0), this.$pt?.PlaySequencePurely(e ? "Extended" : "Basics")
     }
 }

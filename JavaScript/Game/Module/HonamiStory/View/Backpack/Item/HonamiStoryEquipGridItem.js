@@ -51,13 +51,13 @@ class HonamiStoryEquipGridItem extends HonamiStoryGridItemBase_1.HonamiStoryGrid
             o = ModelManager_1.ModelManager.HonamiStoryModel.GetRoleItemDataByPosition(this.GetPosition());
             if (o) {
                 const r = o.CheckRoleItemBuffIsActive(t);
-                this.ItemGridItem ? (this.ItemGridItem?.SetUiActive(!0), e = t.GetQualityConfig(), this.ItemGridItem.Refresh(t, -1 !== i), this.SetSpriteByPath(e.GridBg, this.SpriteBg, !1), this.PlayNewlyPickedUpSweepAnimation(t), this.Fwm(r)) : this.InitItemGridItem(t, -1).then(() => {
-                    this.PlayNewlyPickedUpSweepAnimation(t), this.Fwm(r)
+                this.ItemGridItem ? (this.ItemGridItem?.SetUiActive(!0), e = t.GetQualityConfig(), this.ItemGridItem.Refresh(t, -1 !== i), this.SetSpriteByPath(e.GridBg, this.SpriteBg, !1), this.PlayNewlyPickedUpSweepAnimation(t), this.uLm(r)) : this.InitItemGridItem(t, -1).then(() => {
+                    this.PlayNewlyPickedUpSweepAnimation(t), this.uLm(r)
                 })
             } else Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "获取位置失败", ["GetPos", this.GetPosition()], ["DataPos", t.GetPosition()], ["incId", t.GetIncId()], ["id", t.GetItemId()])
         }
     }
-    Fwm(t) {
+    uLm(t) {
         t ? this.PlaySequenceByName("Activate") : this.ClearSequence()
     }
     CreateGridItem(t) {

@@ -35,18 +35,18 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
         return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(21259, this.XVi), Net_1.Net.Register(28617, this.$Vi), Net_1.Net.Register(17907, this.YVi), Net_1.Net.Register(23205, this.JVi), Net_1.Net.Register(21910, this.zVi), Net_1.Net.Register(29453, this.ZVi)
+        Net_1.Net.Register(15484, this.XVi), Net_1.Net.Register(25896, this.$Vi), Net_1.Net.Register(24640, this.YVi), Net_1.Net.Register(20297, this.JVi), Net_1.Net.Register(22396, this.zVi), Net_1.Net.Register(28080, this.ZVi)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(21259), Net_1.Net.UnRegister(28617), Net_1.Net.UnRegister(17907), Net_1.Net.UnRegister(23205), Net_1.Net.UnRegister(21910), Net_1.Net.UnRegister(29453)
+        Net_1.Net.UnRegister(15484), Net_1.Net.UnRegister(25896), Net_1.Net.UnRegister(24640), Net_1.Net.UnRegister(20297), Net_1.Net.UnRegister(22396), Net_1.Net.UnRegister(28080)
     }
     static SendPhantomLevelUpRequest(n, e, t) {
         var o = new Protocol_1.Aki.Protocol.Cls;
         o.w5n = n, o.tHn = e, o.wxu = t;
         const r = ModelManager_1.ModelManager.PhantomBattleModel.CreatePhantomLevelCacheData(n);
-        Net_1.Net.Call(26336, Protocol_1.Aki.Protocol.Cls.create(o), e => {
+        Net_1.Net.Call(19417, Protocol_1.Aki.Protocol.Cls.create(o), e => {
             var t, o = ModelManager_1.ModelManager.PhantomBattleModel;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "9903_返回请求幻象升级!!!!"), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29966) : (o.ResetLevelUpItemData(), (t = PhantomBattleController.GetPhantomItemDataByUniqueId(e.xPs.b9n)) ? (t.SetData(e.xPs), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "幻象升级返回", ["升级幻象", e.xPs.b9n], ["升级等级", e.xPs.$ws]), o.PhantomLevelUpReceiveItem(e._vs), o.CachePhantomLevelUpData(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomLevelUp), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomLevelUpWithId, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "幻象升级返回，获取phantomBattleData异常"))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "9903_返回请求幻象升级!!!!"), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28978) : (o.ResetLevelUpItemData(), (t = PhantomBattleController.GetPhantomItemDataByUniqueId(e.xPs.b9n)) ? (t.SetData(e.xPs), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "幻象升级返回", ["升级幻象", e.xPs.b9n], ["升级等级", e.xPs.$ws]), o.PhantomLevelUpReceiveItem(e._vs), o.CachePhantomLevelUpData(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomLevelUp), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomLevelUpWithId, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "幻象升级返回，获取phantomBattleData异常"))
         })
     }
     static TryShowReceiveItem() {
@@ -63,7 +63,7 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
         }
     }
     static SendPhantomPutOnRequest(e, t, n, r = -1, a = !1) {
-        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(215).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
+        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(217).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
         else if (PhantomUtil_1.PhantomUtil.IsInVisionSkill()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
         else {
             var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem.GetConfigId,
@@ -77,49 +77,49 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
                 l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Id, _ = EntitySystem_1.EntitySystem.Get(l), o = PhantomUtil_1.PhantomUtil.GetSummonedEntity(_, Number(Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision));
                 if (e = o && o.Entity.Active ? !0 : e) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError)
             }
-            RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "9907_主动角色幻象装备信息"), (s = new Protocol_1.Aki.Protocol.vls).w5n = e, s.Q6n = t, s.l8n = n, Net_1.Net.Call(29278, Protocol_1.Aki.Protocol.vls.create(s), e => {
+            RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "9907_主动角色幻象装备信息"), (s = new Protocol_1.Aki.Protocol.vls).w5n = e, s.Q6n = t, s.l8n = n, Net_1.Net.Call(21970, Protocol_1.Aki.Protocol.vls.create(s), e => {
                 if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "9908_返回角色幻象装备信息!!!!"), e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                     var t = e.UBs;
                     if (t) {
                         for (const o of t) ModelManager_1.ModelManager.PhantomBattleModel.UpdateRoleEquipmentData(o), ModelManager_1.ModelManager.PhantomBattleModel.UpdateFetterList(o.Q6n);
                         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquip), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipWithSourceAndTargetPos, r, n, a)
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "角色幻象装备数据异常")
-                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25853), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError)
+                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26566), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError)
             }))
         }
     }
     static SendPhantomAutoPutRequest(t, o, n) {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "10014_角色幻象一键装配请求!!!!"), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(215).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "10014_角色幻象一键装配请求!!!!"), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(217).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
         else if (PhantomUtil_1.PhantomUtil.IsInVisionSkill()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
         else {
             let e = !1;
             var r = EntitySystem_1.EntitySystem.Get(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Id),
                 r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(r, Number(Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision));
-            (e = r && r.Entity.Active ? !0 : e) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"): RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() || ((r = new Protocol_1.Aki.Protocol.Lls).Q6n = t, r.eHn = o, Net_1.Net.Call(20430, Protocol_1.Aki.Protocol.Lls.create(r), e => {
+            (e = r && r.Entity.Active ? !0 : e) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"): RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() || ((r = new Protocol_1.Aki.Protocol.Lls).Q6n = t, r.eHn = o, Net_1.Net.Call(19273, Protocol_1.Aki.Protocol.Lls.create(r), e => {
                 if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "10014_角色幻象一键装配返回!!!!"), e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                     var t = e.UBs;
                     if (t) {
                         for (const o of t) ModelManager_1.ModelManager.PhantomBattleModel.UpdateRoleEquipmentData(o), ModelManager_1.ModelManager.PhantomBattleModel.UpdateFetterList(o.Q6n);
                         n?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquip), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipWithSourceAndTargetPos, 0, 0, !1)
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "角色幻象装备数据异常!!!!")
-                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26460)
+                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18942)
             }))
         }
     }
     static async RequestPhantomIdentify(e, t) {
         var o;
-        RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError) : ((o = new Protocol_1.Aki.Protocol.Pls).b9n = e, o.m9n = t, t = this.GetPhantomItemDataByUniqueId(e).GetPhantomSubProp(), (o = await Net_1.Net.CallAsync(28975, o)).Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 20979) : (PhantomBattleController.GetPhantomItemDataByUniqueId(o.xPs.b9n).SetData(o.xPs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentify), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentifyWithId, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentifyDoAnimation, e, t)))
+        RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError) : ((o = new Protocol_1.Aki.Protocol.Pls).b9n = e, o.m9n = t, t = this.GetPhantomItemDataByUniqueId(e).GetPhantomSubProp(), (o = await Net_1.Net.CallAsync(25691, o)).Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 16692) : (PhantomBattleController.GetPhantomItemDataByUniqueId(o.xPs.b9n).SetData(o.xPs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentify), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentifyWithId, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentifyDoAnimation, e, t)))
     }
     static PhantomSkinChangeRequest(t, o, n) {
-        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(215).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
+        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(217).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
         else if (PhantomUtil_1.PhantomUtil.IsInVisionSkill()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
         else {
             let e = !1;
             var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Id,
                 r = EntitySystem_1.EntitySystem.Get(r),
                 r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(r, Number(Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision));
-            (e = r && r.Entity.Active ? !0 : e) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"): RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() || ((r = new Protocol_1.Aki.Protocol.bls).b9n = t, r.Z7n = o, r.iHn = n, Net_1.Net.Call(25332, r, e => {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28383) : ((e = PhantomBattleController.GetPhantomItemDataByUniqueId(t)).SetSkinId(o), n && ModelManager_1.ModelManager.PhantomBattleModel.SetDefaultSkin(e.GetConfig().MonsterId, o), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("PhantomSkinUse"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionSkinEquip))
+            (e = r && r.Entity.Active ? !0 : e) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"): RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() || ((r = new Protocol_1.Aki.Protocol.bls).b9n = t, r.Z7n = o, r.iHn = n, Net_1.Net.Call(17101, r, e => {
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29992) : ((e = PhantomBattleController.GetPhantomItemDataByUniqueId(t)).SetSkinId(o), n && ModelManager_1.ModelManager.PhantomBattleModel.SetDefaultSkin(e.GetConfig().MonsterId, o), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("PhantomSkinUse"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionSkinEquip))
             }))
         }
     }
@@ -136,8 +136,8 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 27, "手动探测怪物", ["探测Id", t]), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster, e, t)
         }
     }
-    static async OpenPhantomBattleFetterView(e, t) {
-        await HandBookController_1.HandBookController.SendIllustratedInfoRequestAsync([1]), UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [e, t])
+    static async OpenPhantomBattleFetterView(e, t, o = !0) {
+        await HandBookController_1.HandBookController.SendIllustratedInfoRequestAsync([1]), UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [e, t, o])
     }
     static e6i() {
         var e;

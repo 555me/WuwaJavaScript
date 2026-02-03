@@ -19,6 +19,9 @@ class SkillButtonCustom {
     get BuffIds() {
         return GameUtils_1.GameUtils.ConvertToArray(this.buffidsLength(), this.buffids, this)
     }
+    get Params() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.paramsLength(), this.params, this)
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -62,6 +65,18 @@ class SkillButtonCustom {
     buffidsArray() {
         var t = this.J7.__offset(this.z7, 10);
         return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetParamsAt(t) {
+        return this.params(t)
+    }
+    params(t, s) {
+        var i = this.J7.__offset(this.z7, 12),
+            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    paramsLength() {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }
 exports.SkillButtonCustom = SkillButtonCustom;

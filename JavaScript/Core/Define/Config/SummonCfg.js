@@ -56,6 +56,9 @@ class SummonCfg {
     get BornSelectDamageAttributeTargetBuff() {
         return GameUtils_1.GameUtils.ConvertToArray(this.bornselectdamageattributetargetbuffLength(), this.bornselectdamageattributetargetbuff, this)
     }
+    get ShowWeaponSubMesh() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.showweaponsubmeshLength(), this.showweaponsubmesh, this)
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -169,6 +172,18 @@ class SummonCfg {
     bornselectdamageattributetargetbuffArray() {
         var t = this.J7.__offset(this.z7, 30);
         return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetShowweaponsubmeshAt(t) {
+        return this.showweaponsubmesh(t)
+    }
+    showweaponsubmesh(t, i) {
+        var r = this.J7.__offset(this.z7, 32),
+            r = r ? this.J7.__string(this.J7.__vector(this.z7 + r) + 4 * t, i) : null;
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+    }
+    showweaponsubmeshLength() {
+        var t = this.J7.__offset(this.z7, 32);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }
 exports.SummonCfg = SummonCfg;

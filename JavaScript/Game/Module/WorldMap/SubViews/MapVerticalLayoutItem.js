@@ -7,7 +7,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class MapVerticalLayoutItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.vjm = () => {
+        super(...arguments), this.Pe = void 0, this.PHm = () => {
             this.Pe?.OnBtnClickCb?.()
         }
     }
@@ -20,7 +20,7 @@ class MapVerticalLayoutItem extends GridProxyAbstract_1.GridProxyAbstract {
             [4, UE.UISprite],
             [5, UE.UISprite]
         ], this.BtnBindInfo = [
-            [2, this.vjm]
+            [2, this.PHm]
         ]
     }
     Refresh(t, i, s) {

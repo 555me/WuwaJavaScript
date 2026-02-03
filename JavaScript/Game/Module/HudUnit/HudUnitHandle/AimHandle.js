@@ -48,13 +48,13 @@ class AimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
                                     var _, l = t.Entity.GetComponent(0),
                                         m = l?.GetEntityType();
                                     if (m === Protocol_1.Aki.Protocol.kks.Proto_Npc) return void this.noi.SetAimStatus(1);
-                                    if (m === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) return void(void 0 === t.Entity.GetComponent(163) || 7 !== l.GetBaseInfo().Camp ? this.noi.SetAimStatus(1) : this.noi.SetAimStatus(2));
+                                    if (m === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) return void(void 0 === t.Entity.GetComponent(165) || 7 !== l.GetBaseInfo().Camp ? this.noi.SetAimStatus(1) : this.noi.SetAimStatus(2));
                                     if (m === Protocol_1.Aki.Protocol.kks.Proto_Animal) return void((_ = t.Entity.GetComponent(2)) && LockOnUtils_1.LockOnUtils.CheckFriendCamp(_.Actor.Camp) ? this.noi.SetAimStatus(1) : this.noi.SetAimStatus(2));
                                     if (m !== Protocol_1.Aki.Protocol.kks.Proto_Monster) return void this.noi.SetAimStatus(1);
                                     var v = n.Get(e);
                                     if (v?.IsValid()) {
                                         var d, c = v.GetName();
-                                        if ("CollisionCylinder" !== c && t.Entity.GetComponent(3)?.IsPartComponentEnable(c)) return (d = t.Entity.GetComponent(2)) && LockOnUtils_1.LockOnUtils.CheckFriendCamp(d.Actor.Camp) ? void this.noi.SetAimStatus(1) : t.Entity.GetComponent(72)?.IsWeakness(c) ? void this.noi.SetAimStatus(3) : void this.noi.SetAimStatus(2)
+                                        if ("CollisionCylinder" !== c && t.Entity.GetComponent(3)?.IsPartComponentEnable(c)) return (d = t.Entity.GetComponent(2)) && LockOnUtils_1.LockOnUtils.CheckFriendCamp(d.Actor.Camp) ? void this.noi.SetAimStatus(1) : t.Entity.GetComponent(74)?.IsWeakness(c) ? void this.noi.SetAimStatus(3) : void this.noi.SetAimStatus(2)
                                     }
                                 }
                             }
@@ -91,7 +91,7 @@ class AimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
             if (s?.Valid) {
                 let t = !1,
                     e = !0;
-                this.VRn ? t = !0 : (i = s.Entity.GetComponent(184), s = s.Entity.GetComponent(215), i = i.DirectionState, !(t = i === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) && this._oi && (t = s.HasTag(aimTagId)), s.HasTag(jmxjTagId) && (e = !1)), this.noi.SetArrowLineVisible(e), this.noi.SetTargetVisible(t, !1)
+                this.VRn ? t = !0 : (i = s.Entity.GetComponent(186), s = s.Entity.GetComponent(217), i = i.DirectionState, !(t = i === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) && this._oi && (t = s.HasTag(aimTagId)), s.HasTag(jmxjTagId) && (e = !1)), this.noi.SetArrowLineVisible(e), this.noi.SetTargetVisible(t, !1)
             } else this.noi.SetTargetVisible(!1, !0)
         }
     }

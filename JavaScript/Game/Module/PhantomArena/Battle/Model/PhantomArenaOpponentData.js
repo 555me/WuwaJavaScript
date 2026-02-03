@@ -24,7 +24,7 @@ class PhantomArenaOpponentData {
     }
     InitNpcAiOperationData(t) {
         this.yD1 = [];
-        for (const a of t) this.SD1(a.vC1), this.MD1(a.yC1), this.ED1(a.eE1), this.ID1(a.pC1), this.TD1(a.tE1), this.bD1(a.iE1), this.RD1(a.rE1), this.LD1(a.oE1), this.wD1(a.nE1), this.AD1(a.sE1), this.hG1(a.J21), this.lG1(a.Z21), this.V81(a.N81), this.Wou(a.$ou), this.phu(a.Xau), this.Quu(a.xuu), this.CHm(a.rHm);
+        for (const a of t) this.SD1(a.vC1), this.MD1(a.yC1), this.ED1(a.eE1), this.ID1(a.pC1), this.TD1(a.tE1), this.bD1(a.iE1), this.RD1(a.rE1), this.LD1(a.oE1), this.wD1(a.nE1), this.AD1(a.sE1), this.hG1(a.J21), this.lG1(a.Z21), this.V81(a.N81), this.Wou(a.$ou), this.phu(a.Xau), this.Quu(a.xuu), this.X$m(a.B$m);
         this.InitPromise?.SetResult(void 0), this.InitPromise = void 0
     }
     GetNpcAiOperationList() {
@@ -224,7 +224,7 @@ class PhantomArenaOpponentData {
     Quu(t) {
         t && (t = PhantomArenaAiOperationFactory_1.PhantomArenaAiOperationFactory.GetAiOperation(15, t), this.yD1.push(t))
     }
-    CHm(t) {
+    X$m(t) {
         t && (t = PhantomArenaAiOperationFactory_1.PhantomArenaAiOperationFactory.GetAiOperation(16, t), this.yD1.push(t))
     }
     SetPrevShowLife(t) {

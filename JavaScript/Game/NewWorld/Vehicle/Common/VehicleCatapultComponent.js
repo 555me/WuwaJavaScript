@@ -42,6 +42,9 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
     StartCatapult() {
         this.CatapultUnit.SetStartPoint(this.ActorComp.ActorLocationProxy), this.CatapultUnit.Init(), this.RunTime = 0, this.DisableKey && (this.Enable(this.DisableKey, "VehicleCatapult.StartCatapult"), this.DisableKey = void 0), this.MoveComp.VehicleMovement.EnableFixFlyMode(!0, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartCatapult", ["Actor", this.ActorComp.Actor.GetName()], ["CatapultUnit", this.CatapultUnit])
     }
+    GetCatapultUnit() {
+        return this.CatapultUnit
+    }
 };
-VehicleCatapultComponent.TmpVector = Vector_1.Vector.Create(), VehicleCatapultComponent = VehicleCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(327)], VehicleCatapultComponent), exports.VehicleCatapultComponent = VehicleCatapultComponent;
+VehicleCatapultComponent.TmpVector = Vector_1.Vector.Create(), VehicleCatapultComponent = VehicleCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], VehicleCatapultComponent), exports.VehicleCatapultComponent = VehicleCatapultComponent;
 //# sourceMappingURL=VehicleCatapultComponent.js.map

@@ -100,8 +100,8 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
                 Z: e.Z
             }, m.CWn = o, m.gWn = s, m.fWn = r, m.pWn = 1 === a, m.vWn = 2 === a, m.MWn = n, void 0 !== i.HitEffect),
             e = (m.SWn = u, m.EWn = i.HitPart?.toString() ?? "", m.yWn = l, t.GetBulletInfo()),
-            o = (m.r5n = e.BulletInitParams.SkillId, m.IWn = e.BulletInitParams.Source, void 0 !== h && (m.mVn = h), Protocol_1.Aki.Protocol.P3n.create());
-        o.TWn = m, e.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(e.BulletInitParams.SkillContextId)), this.lra(o), CombatMessage_1.CombatNet.Call(17149, this.Entity, o, t => {
+            o = (m.r5n = e.BulletInitParams.SkillId, m.IWn = e.BulletInitParams.Source, m.t8f = e.BulletInitParams.BattleContext?.VisionId ?? 0, void 0 !== h && (m.mVn = h), Protocol_1.Aki.Protocol.P3n.create());
+        o.TWn = m, e.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(e.BulletInitParams.SkillContextId)), this.lra(o), CombatMessage_1.CombatNet.Call(29178, this.Entity, o, t => {
             _?.(t)
         }, t?.GetBulletInfo().ContextId)
     }
@@ -110,15 +110,15 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
     }
     static HitEndRequest(t) {
         var e = Protocol_1.Aki.Protocol.oe_.create();
-        CombatMessage_1.CombatNet.Send(23508, t, e)
+        CombatMessage_1.CombatNet.Send(20202, t, e)
     }
     static PreHitNotify(t, e) {
-        return e.TWn?.SWn && !e.TWn.gWn && (t = t.GetComponent(58)) && !t.PreSwitchRemoteFightState(e.TWn.mVn) && (e.TWn.gWn = !0, e.TWn.mVn = 0), !0
+        return e.TWn?.SWn && !e.TWn.gWn && (t = t.GetComponent(60)) && !t.PreSwitchRemoteFightState(e.TWn.mVn) && (e.TWn.gWn = !0, e.TWn.mVn = 0), !0
     }
     static HitNotify(t, e) {
         var i, o, s, r = MathUtils_1.MathUtils.LongToNumber(e.TWn.s5n),
             a = ModelManager_1.ModelManager.CreatureModel.GetEntity(r);
-        a?.Valid ? (a = a.Entity, i = e.TWn.Mjn ? MathUtils_1.MathUtils.LongToBigInt(e.TWn.Mjn).toString() : "", (o = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(a, i)) ? (o = new BulletTypes_1.HitInformation(a, t, void 0, 0, void 0, e.TWn.zDs ?? !1, void 0, void 0, 0, o, i, o.Base.DamageId, void 0, 0, 0, !1), e.TWn.mWn && o.HitEffectRotation.Set(e.TWn.mWn.Pitch, e.TWn.mWn.Yaw, e.TWn.mWn.Roll), e.TWn.dWn && o.HitPosition.Set(e.TWn.dWn.X, e.TWn.dWn.Y, e.TWn.dWn.Z), e.TWn.EWn && (o.HitPart = FNameUtil_1.FNameUtil.GetDynamicFName(e.TWn.EWn)), s = WorldGlobal_1.WorldGlobal.ToUeRotator(e.TWn.MWn), (t = t?.GetComponent(63))?.ReceiveOnHit(o, a, e.TWn.SWn ?? !1, e.TWn.yWn ?? !1, e.TWn.gWn ?? !1, e.TWn.fWn ?? !1, e.TWn.pWn ?? !1, e.TWn.vWn ?? !1, s, e.TWn.mVn, e.TWn.CWn), t?.BroadcastRemoteEvent(a, e.TWn)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 14, `[ControllerHolder.CreatureController.HitNotify] 子弹数据不存在;${i}。`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 14, "[ControllerHolder.CreatureController.HitNotify] 攻击者为空，不存在动态实体:" + r)
+        a?.Valid ? (a = a.Entity, i = e.TWn.Mjn ? MathUtils_1.MathUtils.LongToBigInt(e.TWn.Mjn).toString() : "", (o = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(a, i)) ? (o = new BulletTypes_1.HitInformation(a, t, void 0, 0, void 0, e.TWn.zDs ?? !1, void 0, void 0, 0, o, i, o.Base.DamageId, void 0, 0, 0, !1), e.TWn.mWn && o.HitEffectRotation.Set(e.TWn.mWn.Pitch, e.TWn.mWn.Yaw, e.TWn.mWn.Roll), e.TWn.dWn && o.HitPosition.Set(e.TWn.dWn.X, e.TWn.dWn.Y, e.TWn.dWn.Z), e.TWn.EWn && (o.HitPart = FNameUtil_1.FNameUtil.GetDynamicFName(e.TWn.EWn)), s = WorldGlobal_1.WorldGlobal.ToUeRotator(e.TWn.MWn), (t = t?.GetComponent(65))?.ReceiveOnHit(o, a, e.TWn.SWn ?? !1, e.TWn.yWn ?? !1, e.TWn.gWn ?? !1, e.TWn.fWn ?? !1, e.TWn.pWn ?? !1, e.TWn.vWn ?? !1, s, e.TWn.mVn, e.TWn.CWn), t?.BroadcastRemoteEvent(a, e.TWn)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 14, `[ControllerHolder.CreatureController.HitNotify] 子弹数据不存在;${i}。`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 14, "[ControllerHolder.CreatureController.HitNotify] 攻击者为空，不存在动态实体:" + r)
     }
     ReceiveOnHit(t, e, i, o, s, r, a, n, l, h, _) {}
     BroadcastEvent(t) {
@@ -126,7 +126,7 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
             i = EntitySystem_1.EntitySystem.Get(t.BulletEntityId).GetBulletInfo(),
             o = Number(i.BulletInitParams.SkillId),
             s = i.BulletInitParams.SkillContextId,
-            r = e?.GetComponent(40),
+            r = e?.GetComponent(42),
             s = {
                 Attacker: e,
                 Target: this.Entity,
@@ -139,13 +139,13 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
                 SkillHitCount: ModelManager_1.ModelManager.CombatMessageModel?.AddSkillHitCount(s),
                 BulletHitCount: i.HitNumberAll,
                 SkillGenre: r?.GetSkillInfo(o)?.SkillGenre ?? -1,
-                BattleFlags: r?.GetSkill(o)?.BattleFlags ?? []
+                BattleFlags: r?.GetSkill(o)?.BattleContext?.BattleFlags ?? []
             };
         e && SceneTeamController_1.SceneTeamController.EmitEvent(e, EventDefine_1.EEventName.CharHitLocal, t, s), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, t, s)
     }
     BroadcastRemoteEvent(t, e) {
         var i, o;
-        t && e && t && (i = MathUtils_1.MathUtils.LongToNumber(e.r5n), o = t.GetComponent(40), e = {
+        t && e && t && (i = MathUtils_1.MathUtils.LongToNumber(e.r5n), o = t.GetComponent(42), e = {
             Attacker: t,
             Target: this.Entity,
             BulletId: MathUtils_1.MathUtils.LongToNumber(e.Mjn),
@@ -157,9 +157,9 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
             SkillHitCount: void 0,
             BulletHitCount: void 0,
             SkillGenre: o?.GetSkillInfo(i)?.SkillGenre ?? -1,
-            BattleFlags: o?.GetSkill(i)?.BattleFlags ?? []
+            BattleFlags: o?.GetSkill(i)?.BattleContext?.BattleFlags ?? []
         }, SceneTeamController_1.SceneTeamController.EmitEvent(t, EventDefine_1.EEventName.CharHitRemote, e), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharBeHitRemote, e))
     }
 };
-__decorate([CombatMessage_1.CombatNet.Preprocess("TFn")], BaseHitComponent, "PreHitNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("TFn", !0)], BaseHitComponent, "HitNotify", null), BaseHitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(63)], BaseHitComponent), exports.BaseHitComponent = BaseHitComponent;
+__decorate([CombatMessage_1.CombatNet.Preprocess("TFn")], BaseHitComponent, "PreHitNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("TFn", !0)], BaseHitComponent, "HitNotify", null), BaseHitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(65)], BaseHitComponent), exports.BaseHitComponent = BaseHitComponent;
 //# sourceMappingURL=BaseHitComponent.js.map

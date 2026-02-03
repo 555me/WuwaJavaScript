@@ -4,12 +4,11 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.UiModelResourcesManager = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../Core/Common/Log"),
+    LoadModeManager_1 = require("../../../Core/Performance/LoadMode/LoadModeManager"),
     ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
     ModelUtil_1 = require("../../../Core/Utils/ModelUtil"),
-    GlobalData_1 = require("../../GlobalData"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
-    EffectUtil_1 = require("../../Utils/EffectUtil"),
-    LOADMODE_REASON_STRING = "UiModelResourcesManager.LoadUiModelResources";
+    EffectUtil_1 = require("../../Utils/EffectUtil");
 class UiModelResourcesManager {
     static get cxo() {
         return UiModelResourcesManager.mxo++
@@ -17,17 +16,17 @@ class UiModelResourcesManager {
     static LoadUiModelResources(r, a) {
         if (!r || 0 === r.length) return Log_1.Log.CheckError() && Log_1.Log.Error("UiModelResourcesManager", 10, "加载资源内容为空,检查一下传进来的数据"), a?.(1), 0;
         const s = [],
-            t = [],
-            l = UiModelResourcesManager.cxo,
-            i = new Map;
-        ResourceSystem_1.ResourceSystem.SetLoadModeInLoading(GlobalData_1.GlobalData.World, LOADMODE_REASON_STRING), UiModelResourcesManager.dxo.set(l, []);
+            M = [],
+            i = UiModelResourcesManager.cxo,
+            t = new Map;
+        LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "LoadUiModelResources"), UiModelResourcesManager.dxo.set(i, []);
         for (const o of r) {
             var e = ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.Object, (e, o) => {
-                e && (s.push(o), i.set(o, e)), t.push(o), t.length === r.length && (UiModelResourcesManager.dxo.delete(l), s.length !== t.length ? a?.(3) : a?.(2, i), ResourceSystem_1.ResourceSystem.IsLoadingReasonNotEmpty(LOADMODE_REASON_STRING)) && ResourceSystem_1.ResourceSystem.SetLoadModeInGame(GlobalData_1.GlobalData.World, LOADMODE_REASON_STRING)
+                e && (s.push(o), t.set(o, e)), M.push(o), M.length === r.length && (UiModelResourcesManager.dxo.delete(i), s.length !== M.length ? a?.(3) : a?.(2, t), LoadModeManager_1.LoadModeManager.IsReasonTargetNotDefault("LoadUiModelResources")) && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("LoadUiModelResources")
             }, 100, "Ui.UiSceneModel");
-            UiModelResourcesManager.dxo.has(l) && UiModelResourcesManager.dxo.get(l).push(e)
+            UiModelResourcesManager.dxo.has(i) && UiModelResourcesManager.dxo.get(i).push(e)
         }
-        return l
+        return i
     }
     static LoadUiRoleAllResourceByRoleConfigId(e, o) {
         var r = [];
@@ -38,7 +37,7 @@ class UiModelResourcesManager {
             var o = UiModelResourcesManager.dxo.get(e);
             if (o) {
                 for (const e of o) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e);
-                ResourceSystem_1.ResourceSystem.IsLoadingReasonNotEmpty(LOADMODE_REASON_STRING) && ResourceSystem_1.ResourceSystem.SetLoadModeInGame(GlobalData_1.GlobalData.World, LOADMODE_REASON_STRING)
+                LoadModeManager_1.LoadModeManager.IsReasonTargetNotDefault("LoadUiModelResources") && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("LoadUiModelResources")
             }
         }
     }

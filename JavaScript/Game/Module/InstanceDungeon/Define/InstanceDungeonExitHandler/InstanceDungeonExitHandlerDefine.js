@@ -9,6 +9,7 @@ const BattleBabelTowerExitHandler_1 = require("./BattleBabelTowerExitHandler"),
     LordGymExitHanlder_1 = require("./LordGymExitHanlder"),
     LordInInstanceExitHandler_1 = require("./LordInInstanceExitHandler"),
     MapRogueExitHandler_1 = require("./MapRogueExitHandler"),
+    MotorFightExitHandler_1 = require("./MotorFightExitHandler"),
     RoguelikeExitHandler_1 = require("./RoguelikeExitHandler"),
     RoleTrialExitHandler_1 = require("./RoleTrialExitHandler"),
     TowerDefenseExitHandler_1 = require("./TowerDefenseExitHandler"),
@@ -29,6 +30,7 @@ exports.dungeonExitHandlerMap = new Map([
     [39, new HonamiStoryExitHandler_1.HonamiStoryExitHandler],
     [4, new LordInInstanceExitHandler_1.LordInInstanceExitHandler],
     [48, new LordGymExitHanlder_1.LordGymExitHandler],
-    [47, new WheelTowerExitHandler_1.WheelTowerExitHandler]
+    [47, new WheelTowerExitHandler_1.WheelTowerExitHandler],
+    [44, new MotorFightExitHandler_1.MotorFightExitHandler]
 ]);
 //# sourceMappingURL=InstanceDungeonExitHandlerDefine.js.map

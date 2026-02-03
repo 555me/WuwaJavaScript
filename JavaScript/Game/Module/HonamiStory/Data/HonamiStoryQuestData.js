@@ -68,13 +68,13 @@ class HonamiStoryMainQuestData extends HonamiStoryQuestDataBase {
 exports.HonamiStoryMainQuestData = HonamiStoryMainQuestData;
 class HonamiStorySubQuestData extends HonamiStoryQuestDataBase {
     constructor(t) {
-        super(), this.sDm = 0, this.h0i = 1, this.le = 0, this.sor = 1, this.sDm = t, this.TaskType = 2
+        super(), this.vAm = 0, this.h0i = 1, this.le = 0, this.sor = 1, this.vAm = t, this.TaskType = 2
     }
     UpdateData(t) {
-        this.h0i = ActivityCommonDefine_1.taskStateResolver[t.H6n], this.le = t.lMs, this.sor = t.j6n, Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "HonamiStoryLimitTaskData UpdateData", ["taskId", this.sDm.toString()], ["status", this.h0i], ["current", this.le], ["target", this.sor])
+        this.h0i = ActivityCommonDefine_1.taskStateResolver[t.H6n], this.le = t.lMs, this.sor = t.j6n, Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "HonamiStoryLimitTaskData UpdateData", ["taskId", this.vAm.toString()], ["status", this.h0i], ["current", this.le], ["target", this.sor])
     }
     get Config() {
-        return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryAreaTaskById(this.sDm)
+        return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryAreaTaskById(this.vAm)
     }
     GetNameKey() {
         return this.Config.Name

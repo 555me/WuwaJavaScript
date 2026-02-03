@@ -29,7 +29,7 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
             var t = this.EIe.GetEntityOnlineInteractType();
             LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t) && 1 !== this.$mn && (this.$mn = 1, this.Zmn(1), this.edn(Protocol_1.Aki.Protocol._ks.Proto_BeginAction), 0 === this.Ymn ? this.tdn(e) : this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) || (this.Jmn = TimerSystem_1.TimerSystem.Delay(() => {
                 this.tdn(e)
-            }, this.Ymn), this.Jmn && (t = this.Entity.GetComponent(131)?.CurrentTimeScale ?? 1, 0 == (t = this.TimeDilation * t) ? TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < t && TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, t))))
+            }, this.Ymn), this.Jmn && (t = this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1, 0 == (t = this.TimeDilation * t) ? TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < t && TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, t))))
         }, this.idn = e => {
             var t = this.EIe.GetEntityOnlineInteractType();
             LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t) && 0 !== this.$mn && (this.$mn = 0, this.Zmn(0), this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) && TimerSystem_1.TimerSystem.Remove(this.Jmn), this.Jmn = void 0, this.edn(Protocol_1.Aki.Protocol._ks.Proto_StopAction))
@@ -44,13 +44,13 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
         return e ? (this.Lo = e, this.Ymn = this.Lo.Duration * BattleUiDefine_1.SECOND_TO_MILLISECOND, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamReceiveComp] 组件配置缺失", ["PbDataId", this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate() {
-        this.Hte = this.Entity.GetComponent(212), this.Lie = this.Entity.GetComponent(206), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn)
+        this.Hte = this.Entity.GetComponent(214), this.Lie = this.Entity.GetComponent(208), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn)
     }
     OnEnd() {
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn), !0
     }
     OnChangeTimeDilation(e) {
-        this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) && (0 == (e = e * (this.Entity.GetComponent(131)?.CurrentTimeScale ?? 1)) ? TimerSystem_1.TimerSystem.IsPause(this.Jmn) || TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && (TimerSystem_1.TimerSystem.IsPause(this.Jmn) && TimerSystem_1.TimerSystem.Resume(this.Jmn), TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e)))
+        this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) && (0 == (e = e * (this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1)) ? TimerSystem_1.TimerSystem.IsPause(this.Jmn) || TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && (TimerSystem_1.TimerSystem.IsPause(this.Jmn) && TimerSystem_1.TimerSystem.Resume(this.Jmn), TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e)))
     }
     Zmn(e) {
         switch (e) {
@@ -66,7 +66,7 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
     }
     edn(t) {
         var e = Protocol_1.Aki.Protocol.Cgs.create();
-        e.F4n = this.EIe.GetCreatureDataId(), e.c6n = t, Net_1.Net.Call(21737, e, e => {
+        e.F4n = this.EIe.GetCreatureDataId(), e.c6n = t, Net_1.Net.Call(16599, e, e => {
             e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[BeamReceiveComp] 请求执行光线接收行为出错", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["EntityBeamReceiveType", t], ["Response", e])
         })
     }
@@ -83,5 +83,5 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
         }
     }
 };
-SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(223)], SceneItemBeamReceiveComponent), exports.SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent;
+SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(225)], SceneItemBeamReceiveComponent), exports.SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent;
 //# sourceMappingURL=SceneItemBeamReceiveComponent.js.map

@@ -32,11 +32,17 @@ class PhantomFetterGroup {
     get FetterGroupDesc() {
         return this.fettergroupdesc()
     }
+    get SortId() {
+        return this.sortid()
+    }
     get FetterElementColor() {
         return this.fetterelementcolor()
     }
     get FetterElementPath() {
         return this.fetterelementpath()
+    }
+    get AimModelElementPath() {
+        return this.aimmodelelementpath()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
@@ -77,13 +83,22 @@ class PhantomFetterGroup {
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
+    sortid() {
+        var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     fetterelementcolor(t) {
-        var e = this.J7.__offset(this.z7, 16),
+        var e = this.J7.__offset(this.z7, 18),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     fetterelementpath(t) {
-        var e = this.J7.__offset(this.z7, 18),
+        var e = this.J7.__offset(this.z7, 20),
+            e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    aimmodelelementpath(t) {
+        var e = this.J7.__offset(this.z7, 22),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

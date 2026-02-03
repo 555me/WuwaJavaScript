@@ -9,6 +9,7 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     MainRoleConfigById_1 = require("../../../Core/Define/ConfigQuery/MainRoleConfigById"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
     RoleAnimAudioByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleAnimAudioByRoleId"),
+    RoleBodyById_1 = require("../../../Core/Define/ConfigQuery/RoleBodyById"),
     RoleBreachByBreachGroupId_1 = require("../../../Core/Define/ConfigQuery/RoleBreachByBreachGroupId"),
     RoleBreachByBreachGroupIdAndBreachLevel_1 = require("../../../Core/Define/ConfigQuery/RoleBreachByBreachGroupIdAndBreachLevel"),
     RoleExpItemAll_1 = require("../../../Core/Define/ConfigQuery/RoleExpItemAll"),
@@ -246,6 +247,10 @@ class RoleConfig extends ConfigBase_1.ConfigBase {
     ar1() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         return 0 === e ? 0 : 1 === e ? 1 : -1
+    }
+    GetRoleBodyConfig(e) {
+        e = this.GetRoleConfig(e);
+        return RoleBodyById_1.configRoleBodyById.GetConfig(e.RoleBody)
     }
 }
 exports.RoleConfig = RoleConfig;

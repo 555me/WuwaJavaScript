@@ -11,9 +11,9 @@ const UE = require("ue"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 class HonamiStoryLoadingView extends LoadingViewBase_1.LoadingViewBase {
     constructor() {
-        super(...arguments), this.BGc = void 0, this._9m = () => {
+        super(...arguments), this.BGc = void 0, this.$jm = () => {
             this.BGc && "" !== this.BGc.StartAudioEvent && AudioSystem_1.AudioSystem.PostEvent(this.BGc.StartAudioEvent)
-        }, this.u9m = () => {
+        }, this.Wjm = () => {
             this.BGc && "" !== this.BGc.EndAudioEvent && AudioSystem_1.AudioSystem.PostEvent(this.BGc.EndAudioEvent)
         }
     }
@@ -32,7 +32,7 @@ class HonamiStoryLoadingView extends LoadingViewBase_1.LoadingViewBase {
     OnStart() {
         super.OnStart();
         var i, e = ModelManager_1.ModelManager.HonamiStoryModel.GetCurLoadingData();
-        e && ((e = e).LoadingId && 0 < e.LoadingId ? this.BGc = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLoadingPerformConfigById(e.LoadingId) : e.Timing && 0 < e.Timing && (e.BtId && 0 < e.BtId ? this.BGc = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLoadingPerformConfigByBtAndTime(e.BtId, e.Timing) : (i = (e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLoadingPerformConfigListByTiming(e.Timing)).length, i = Math.floor(Math.random() * i), this.BGc = e[i])), this.UiViewSequence.AddSequenceStartEvent("Start", this._9m), this.UiViewSequence.AddSequenceStartEvent("Close", this.u9m), this.upm())
+        e && ((e = e).LoadingId && 0 < e.LoadingId ? this.BGc = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLoadingPerformConfigById(e.LoadingId) : e.Timing && 0 < e.Timing && (e.BtId && 0 < e.BtId ? this.BGc = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLoadingPerformConfigByBtAndTime(e.BtId, e.Timing) : (i = (e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLoadingPerformConfigListByTiming(e.Timing)).length, i = Math.floor(Math.random() * i), this.BGc = e[i])), this.UiViewSequence.AddSequenceStartEvent("Start", this.$jm), this.UiViewSequence.AddSequenceStartEvent("Close", this.Wjm), this.upm())
     }
     UpdateProgressRate(i) {}
     UpdateProgressValue(i) {

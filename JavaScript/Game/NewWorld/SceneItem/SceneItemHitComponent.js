@@ -45,13 +45,13 @@ class BulletHitReg {
 }
 let SceneItemHitComponent = SceneItemHitComponent_1 = class SceneItemHitComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.inn = void 0, this.Hte = void 0, this.Ifn = void 0, this.Dcd = void 0, this.xcd = new Array, this.Ucd = new Map, this.Ufn = void 0, this.Afn = Rotator_1.Rotator.Create(), this.w0n = 0, this.AimParts = new Array, this.Bcd = new Map, this.kcd = 0, this.C$f = (t, e) => {
+        super(...arguments), this.inn = void 0, this.Hte = void 0, this.Ifn = void 0, this.Dcd = void 0, this.xcd = new Array, this.Ucd = new Map, this.Ufn = void 0, this.Afn = Rotator_1.Rotator.Create(), this.w0n = 0, this.AimParts = new Array, this.Bcd = new Map, this.kcd = 0, this.krg = (t, e) => {
             var i = this.Hte?.GetSceneInteractionLevelHandleId();
             void 0 !== i && SceneInteractionManager_1.SceneInteractionManager.Get().UpdateRangeOverlapInfo(i, t, e)
         }
     }
     OnStart() {
-        this.inn = this.Entity.GetComponent(206), this.Ifn = this.Entity.GetComponent(139), this.Hte = this.Entity.GetComponent(212), this.w0n = this.Entity.GetComponent(0).GetEntityOnlineInteractType();
+        this.inn = this.Entity.GetComponent(208), this.Ifn = this.Entity.GetComponent(141), this.Hte = this.Entity.GetComponent(214), this.w0n = this.Entity.GetComponent(0).GetEntityOnlineInteractType();
         var t = this.Hte?.CreatureData;
         if (t)
             if (t.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n) {
@@ -65,10 +65,10 @@ let SceneItemHitComponent = SceneItemHitComponent_1 = class SceneItemHitComponen
             t = (0, IComponent_1.getComponent)(e.ComponentsData, "HitComponent");
             t && (this.Dcd = t)
         }
-        return this.Ocd(this.Dcd), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.C$f), !0
+        return this.Ocd(this.Dcd), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.krg), !0
     }
     OnEnd() {
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.C$f), super.OnEnd()
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.krg), super.OnEnd()
     }
     Ocd(t) {
         var e = new BulletHitReg;
@@ -125,7 +125,7 @@ let SceneItemHitComponent = SceneItemHitComponent_1 = class SceneItemHitComponen
         if (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitAlways, t), !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1)) return !1;
         var i = EntitySystem_1.EntitySystem.Get(t.BulletEntityId)?.GetBulletInfo();
         if (i) {
-            if (this.Entity.GetComponent(171)?.ReboundBullet(t, i)) return !1;
+            if (this.Entity.GetComponent(173)?.ReboundBullet(t, i)) return !1;
             if (this.Gcd(t)) return this.Fcd(t), !1;
             if (0 !== t.CalculateType) return !1;
             if (this.Pfn(t)) {
@@ -142,10 +142,10 @@ let SceneItemHitComponent = SceneItemHitComponent_1 = class SceneItemHitComponen
     WVr(t, e) {
         let i = void 0;
         var n = t.ReBulletData.Render.EffectOnHit.get(12);
-        ((i = n && 0 < n.length && t.Attacker.GetComponent(215)?.HasTag(412116357) ? n : i) || (i = t.ReBulletData.Render.EffectOnHit.get(4)) && 0 !== i.length) && (n = new UE.TransformDouble(t.HitEffectRotation.ToUeRotator(), t.HitPosition.ToUeVector(), Vector_1.Vector.OneVectorDouble), BulletCollisionUtil_1.BulletCollisionUtil.PlaySceneItemHitEffect(t.Attacker, i, n, t.ReBulletData.Render.AudioOnHit, e))
+        ((i = n && 0 < n.length && t.Attacker.GetComponent(217)?.HasTag(412116357) ? n : i) || (i = t.ReBulletData.Render.EffectOnHit.get(4)) && 0 !== i.length) && (n = new UE.TransformDouble(t.HitEffectRotation.ToUeRotator(), t.HitPosition.ToUeVector(), Vector_1.Vector.OneVectorDouble), BulletCollisionUtil_1.BulletCollisionUtil.PlaySceneItemHitEffect(t.Attacker, i, n, t.ReBulletData.Render.AudioOnHit, e))
     }
     Bfn(e, i) {
-        var n = this.Entity.GetComponent(206);
+        var n = this.Entity.GetComponent(208);
         if (n) {
             var r = SceneInteractionManager_1.SceneInteractionManager.Get().GetPartCollisionActorsNum(this.Hte.GetSceneInteractionLevelHandleId());
             let t = void 0;
@@ -170,19 +170,19 @@ let SceneItemHitComponent = SceneItemHitComponent_1 = class SceneItemHitComponen
             s = n?.AttackerHitTimeScaleRatio?.MaxExtraTime ?? 0;
         if (t.TimeScaleOnAttackIgnoreAttacker) 0 < i.时间膨胀时长 && (n = EntitySystem_1.EntitySystem.Get(e.BulletEntityId).GetBulletInfo(), BulletUtil_1.BulletUtil.SetTimeScale(n, i.优先级, i.时间膨胀值 * r, i.时间膨胀变化曲线, Math.min(i.时间膨胀时长 * o, i.时间膨胀时长 + s), 1));
         else if (0 < i.时间膨胀时长) {
-            e.Attacker.GetComponent(131)?.SetTimeScale(i.优先级 - 1, i.时间膨胀值 * r, i.时间膨胀变化曲线, Math.min(i.时间膨胀时长 * o, i.时间膨胀时长 + s), 1);
+            e.Attacker.GetComponent(133)?.SetTimeScale(i.优先级 - 1, i.时间膨胀值 * r, i.时间膨胀变化曲线, Math.min(i.时间膨胀时长 * o, i.时间膨胀时长 + s), 1);
             var a = t.CharacterCustomKeyTimeScale,
                 h = a?.length ?? 0;
             for (let t = 0; t < h; t++) {
                 var l = ModelManager_1.ModelManager.BulletModel.GetEntityIdByCustomKey(e.Attacker.Id, a[t], e.BulletId.toString());
                 if (!l) return;
-                EntitySystem_1.EntitySystem.Get(l)?.GetComponent(131)?.SetTimeScale(i.优先级, i.时间膨胀值 * r, i.时间膨胀变化曲线, Math.min(i.时间膨胀时长 * o, i.时间膨胀时长 + s), 1)
+                EntitySystem_1.EntitySystem.Get(l)?.GetComponent(133)?.SetTimeScale(i.优先级, i.时间膨胀值 * r, i.时间膨胀变化曲线, Math.min(i.时间膨胀时长 * o, i.时间膨胀时长 + s), 1)
             }
         }
     }
     Ofn(t) {
         var e, i, n, r, o, s, a;
-        t.ReBulletData.Base.ContinuesCollision || (e = this.Entity.GetComponent(131)) && (i = this.Gcd(t), r = (n = t.ReBulletData.TimeScale).TimeScaleOnHit, o = (a = this.qcd(t))?.VictimHitTimeScaleRatio?.ValueRatio ?? 1, s = a?.VictimHitTimeScaleRatio?.TimeRatio ?? 1, a = a?.VictimHitTimeScaleRatio?.MaxExtraTime ?? 0, 0 < r.时间膨胀时长) && BulletUtil_1.BulletUtil.SetVictimTimeScale(t.BulletEntityId, this.Entity.Id, e, r.优先级, r.时间膨胀值 * o, r.时间膨胀变化曲线, Math.min(r.时间膨胀时长 * s, r.时间膨胀时长 + a), 2, n.RemoveHitTimeScaleOnDestroy, i)
+        t.ReBulletData.Base.ContinuesCollision || (e = this.Entity.GetComponent(133)) && (i = this.Gcd(t), r = (n = t.ReBulletData.TimeScale).TimeScaleOnHit, o = (a = this.qcd(t))?.VictimHitTimeScaleRatio?.ValueRatio ?? 1, s = a?.VictimHitTimeScaleRatio?.TimeRatio ?? 1, a = a?.VictimHitTimeScaleRatio?.MaxExtraTime ?? 0, 0 < r.时间膨胀时长) && BulletUtil_1.BulletUtil.SetVictimTimeScale(t.BulletEntityId, this.Entity.Id, e, r.优先级, r.时间膨胀值 * o, r.时间膨胀变化曲线, Math.min(r.时间膨胀时长 * s, r.时间膨胀时长 + a), 2, n.RemoveHitTimeScaleOnDestroy, i)
     }
     Gcd(t) {
         return 0 !== t.CalculateType && 0 < t.ReBulletData.TimeScale.TimeScaleOnHit.时间膨胀时长
@@ -225,5 +225,5 @@ SceneItemHitComponent.kfn = new Map([
     [3, -1876401816],
     [11, -350051159],
     [2, -2061161961]
-]), SceneItemHitComponent = SceneItemHitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(163)], SceneItemHitComponent), exports.SceneItemHitComponent = SceneItemHitComponent;
+]), SceneItemHitComponent = SceneItemHitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(165)], SceneItemHitComponent), exports.SceneItemHitComponent = SceneItemHitComponent;
 //# sourceMappingURL=SceneItemHitComponent.js.map

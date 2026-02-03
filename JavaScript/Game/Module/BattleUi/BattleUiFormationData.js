@@ -29,7 +29,7 @@ const followTypeToHudInfo = new Map([
 ]);
 class BattleUiFormationData {
     constructor() {
-        this.sXe = void 0, this.EnvironmentPropertyList = [], this.UiEnvironmentPropertyMap = new Map, this.gU = !1, this.ORn = void 0, this.doh = 0, this.z$f = "", this.Coh = !1, this.buc = !1, this.$C1 = !1
+        this.sXe = void 0, this.EnvironmentPropertyList = [], this.UiEnvironmentPropertyMap = new Map, this.gU = !1, this.ORn = void 0, this.doh = 0, this.Aog = "", this.Coh = !1, this.buc = !1, this.$C1 = !1
     }
     Init() {
         this.gU = !0;
@@ -55,9 +55,9 @@ class BattleUiFormationData {
     AddFollower(t) {
         if (t !== this.ORn) {
             this.FRn();
-            var o = (this.ORn = t).Entity.GetComponent(234);
+            var o = (this.ORn = t).Entity.GetComponent(235);
             let e = o?.FollowShooterConfig?.AimType;
-            e = e || (followerMap.get(t.PbDataId) ?? 0), this.doh = e, this.z$f = o?.FollowShooterConfig?.SightResId ?? "", this.goh(o?.GetEnable() ?? !1)
+            e = e || (followerMap.get(t.PbDataId) ?? 0), this.doh = e, this.Aog = o?.FollowShooterConfig?.SightResId ?? "", this.goh(o?.GetEnable() ?? !1)
         }
     }
     RefreshFollowerConfig(e) {
@@ -77,7 +77,7 @@ class BattleUiFormationData {
         return this.doh
     }
     GetSightResId() {
-        return this.z$f
+        return this.Aog
     }
     GetFollowerAiming() {
         return this.Coh && 2 !== this.doh

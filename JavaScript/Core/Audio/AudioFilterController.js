@@ -4,15 +4,16 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.AudioFilterController = void 0;
 const Log_1 = require("../Common/Log"),
     PriorityQueue_1 = require("../Container/PriorityQueue"),
-    AudioSystem_1 = require("./AudioSystem");
+    AudioSystem_1 = require("./AudioSystem"),
+    NONE_STATE = "none";
 class AudioFilterState {
     constructor(t, e, i) {
-        this.State = "none", this.Priority = 0, this.Uid = 0, this.Uid = t, this.State = e, this.Priority = i ?? 0
+        this.State = NONE_STATE, this.Priority = 0, this.Uid = 0, this.Uid = t, this.State = e, this.Priority = i ?? 0
     }
 }
 AudioFilterState.Compare = (t, e) => {
-    let i = e.Priority - t.Priority;
-    return 0 === i && i--, i
+    var i = e.Priority - t.Priority;
+    return i = 0 == i ? e.Uid - t.Uid : i
 };
 class AudioFilterController {
     static set zyi(t) {
@@ -28,7 +29,7 @@ class AudioFilterController {
         return this.I$_
     }
     static T$_() {
-        this.b$_.Empty || "none" === this.b$_.Top.State ? this.L$_.Empty ? this.zyi = AudioFilterController.E$_ : this.zyi = this.L$_.Top : this.zyi = this.b$_.Top
+        this.b$_.Empty || this.b$_.Top.State === NONE_STATE ? this.L$_.Empty ? this.zyi = AudioFilterController.E$_ : this.zyi = this.L$_.Top : this.zyi = this.b$_.Top
     }
     static PushFilterState(t, e, i = "", r = 0) {
         var o = ++this._A,
@@ -54,5 +55,5 @@ class AudioFilterController {
     static CreateFilterState(t, e, i) {
         return e ? new AudioFilterState(t, e, i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[FilterState] [Create] 传入异常的State", ["State", e], ["priority", i]), this.E$_)
     }
-}(exports.AudioFilterController = AudioFilterController)._A = 0, AudioFilterController.w$_ = new Map, AudioFilterController.b$_ = new PriorityQueue_1.PriorityQueue(AudioFilterState.Compare), AudioFilterController.L$_ = new PriorityQueue_1.PriorityQueue(AudioFilterState.Compare), AudioFilterController.E$_ = new AudioFilterState(0, "none"), AudioFilterController.I$_ = AudioFilterController.E$_;
+}(exports.AudioFilterController = AudioFilterController)._A = 0, AudioFilterController.w$_ = new Map, AudioFilterController.b$_ = new PriorityQueue_1.PriorityQueue(AudioFilterState.Compare), AudioFilterController.L$_ = new PriorityQueue_1.PriorityQueue(AudioFilterState.Compare), AudioFilterController.E$_ = new AudioFilterState(0, NONE_STATE), AudioFilterController.I$_ = AudioFilterController.E$_;
 //# sourceMappingURL=AudioFilterController.js.map

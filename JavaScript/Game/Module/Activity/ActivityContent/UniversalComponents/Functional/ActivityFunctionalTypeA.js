@@ -94,8 +94,8 @@ class ActivityFunctionalTypeA extends UiPanelBase_1.UiPanelBase {
         this.GetItem(6).SetUIActive(t)
     }
     RefreshGeneralPerformance(t) {
-        var e, i, s;
-        this.Data ? (e = this.Data.IsUnLock(), i = this.Data.CanPreOpen(), s = this.Data.HasPreOpenCondition(), e ? t && this.SetGeneralUnlockPerformance(t) : s ? i ? (this.SetPanelTipByTextId("ActivityPreOpenTip"), this.SetPanelTipVisible(!0), this.FunctionButton.SetLocalTextNew("ActivityPreOpen"), this.FunctionButton.SetFunction(() => {
+        var e, i, n;
+        this.Data ? (e = this.Data.IsUnLock(), i = this.Data.CanPreOpen(), n = this.Data.HasPreOpenCondition(), e ? t && this.SetGeneralUnlockPerformance(t) : n ? i ? (this.SetPanelTipByTextId("ActivityPreOpenTip"), this.SetPanelTipVisible(!0), this.FunctionButton.SetLocalTextNew("ActivityPreOpen"), this.FunctionButton.SetFunction(() => {
             t?.BeforePreOpenCheck && !t.BeforePreOpenCheck() || this.OpenPreOpenRequestConfirmBox()
         }), this.FunctionButton.SetUiActive(!0), this.SetPanelConditionVisible(!1)) : (this.FunctionButton.SetUiActive(!1), this.SetPerformanceConditionLock(this.Data.PreOpenConditionGroupId, this.Data.Id)) : (this.FunctionButton.SetUiActive(!1), this.SetPerformanceConditionLock(this.Data.ConditionGroupId, this.Data.Id))) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "未传递活动数据,请传递数据再刷新")
     }
@@ -118,6 +118,9 @@ class ActivityFunctionalTypeA extends UiPanelBase_1.UiPanelBase {
                 if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(t)) return void ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm();
             ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirm(e, i)
         }
+    }
+    GetFunctionButtonItem() {
+        return this.GetItem(1)
     }
 }
 exports.ActivityFunctionalTypeA = ActivityFunctionalTypeA;

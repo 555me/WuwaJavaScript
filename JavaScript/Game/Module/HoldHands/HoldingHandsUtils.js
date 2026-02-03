@@ -59,7 +59,7 @@ class HandRuntime {
 exports.HandRuntime = HandRuntime;
 class IkTarget {
     constructor(t, i, s) {
-        this.Location = Vector_1.Vector.Create(), this.Rotation = Quat_1.Quat.Create(), this.Alpha = 0, this.Wxf = new UE.IKTarget, this.Location = t ?? Vector_1.Vector.Create(0, 0, 0), this.Rotation = i ?? Quat_1.Quat.Create(0, 0, 0, 1), this.Alpha = s ?? 0
+        this.Location = Vector_1.Vector.Create(), this.Rotation = Quat_1.Quat.Create(), this.Alpha = 0, this.kFf = new UE.IKTarget, this.Location = t ?? Vector_1.Vector.Create(0, 0, 0), this.Rotation = i ?? Quat_1.Quat.Create(0, 0, 0, 1), this.Alpha = s ?? 0
     }
     Equals(t) {
         return t ? this.Location.Equals(t.Location) && this.Rotation.Equals(t.Rotation) && this.Alpha === t.Alpha : 0 === this.Alpha
@@ -68,7 +68,7 @@ class IkTarget {
         t ? (this.Location.DeepCopy(t.Location), this.Rotation.DeepCopy(t.Rotation), this.Alpha = t.Alpha) : this.Alpha = 0
     }
     ToUeIkTarget() {
-        var t = this.Wxf;
+        var t = this.kFf;
         return t.Location = this.Location.ToUeVectorOld(), t.Rotation = this.Rotation.ToUeQuat(), t.Alpha = this.Alpha, t
     }
 }

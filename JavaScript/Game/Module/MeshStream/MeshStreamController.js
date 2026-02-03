@@ -34,7 +34,7 @@ class MeshStreamController extends ControllerBase_1.ControllerBase {
         0 !== e.SteamingHandleId && (UE.KuroMeshTextureFunctionLibrary.StopMeshesBundleStreamingInAllMips(e.SteamingHandleId), e.MeshStreamFinishDelegate && (0, puerts_1.releaseManualReleaseDelegate)(e.MeshStreamFinishDelegate), e.SteamingHandleId = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("MeshStream", 43, "[MeshStream] 释放网格体流送", ["TaskId", e.Id], ["SteamingHandleId", e.SteamingHandleId])
     }
     static OnClear() {
-        return 0 < this.Fpd.size && (Log_1.Log.CheckError() && Log_1.Log.Error("MeshStream", 43, "[MeshStream] 清理时有未完成的网格体流送任务", ["TaskCount", this.Fpd.size]), this.Fpd.clear()), 0 < this.Gpd.size && (Log_1.Log.CheckError() && Log_1.Log.Error("MeshStream", 43, "[MeshStream] 清理时有未完成的网格体流送回调", ["TaskCount", this.Gpd.size]), this.Gpd.clear()), !0
+        return 0 < this.Fpd.size && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MeshStream", 43, "[MeshStream] 清理时有未完成的网格体流送任务", ["TaskCount", this.Fpd.size]), this.Fpd.clear()), 0 < this.Gpd.size && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MeshStream", 43, "[MeshStream] 清理时有未完成的网格体流送回调", ["TaskCount", this.Gpd.size]), this.Gpd.clear()), !0
     }
 }(exports.MeshStreamController = MeshStreamController).Npd = 1, MeshStreamController.Gpd = new Set, MeshStreamController.Fpd = new Map, MeshStreamController.IsTickEvenPausedInternal = !0;
 //# sourceMappingURL=MeshStreamController.js.map

@@ -44,7 +44,7 @@ class SurvivorsRogueMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy 
             this.UpdateWaveTipsByState(e)
         }, this.oRd = () => {
             this.BonusWaveTips.ShowTips()
-        }, this.TTm = () => {
+        }, this.qTm = () => {
             this.EndlessWaveTips.ShowTips()
         }, this.WNd = (e, i) => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "OnBossTrackedMarkerUpdate", ["EntityId", e], ["IsAdd", i]), i ? this.pRd(e) : (i = this.HNd.get(e), this.HNd.delete(e), i?.DelayRecycle())
@@ -74,12 +74,12 @@ class SurvivorsRogueMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy 
         for (const t of this.HNd) t[1].OnTick(i)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRogueSwitchWaveTipsState, this.rRd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRogueShowBonusWaveTips, this.oRd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRogueShowEndlessWaveTips, this.TTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRogueBossTrackedMarkerUpdate, this.WNd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRoguePlayerEntityCreated, this.jNd);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRogueSwitchWaveTipsState, this.rRd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRogueShowBonusWaveTips, this.oRd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRogueShowEndlessWaveTips, this.qTm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRogueBossTrackedMarkerUpdate, this.WNd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SurvivorsRoguePlayerEntityCreated, this.jNd);
         var e = ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate;
         e.AddTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.jUd), e.AddTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.ConsecutiveKillCount, this.HUd), e.AddTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.TreasureBoxCount, this.$Ud), e.AddTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.GoldGainEfficiency, this.WUd)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRogueSwitchWaveTipsState, this.rRd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRogueShowBonusWaveTips, this.oRd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRogueShowEndlessWaveTips, this.TTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRogueBossTrackedMarkerUpdate, this.WNd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRoguePlayerEntityCreated, this.jNd);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRogueSwitchWaveTipsState, this.rRd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRogueShowBonusWaveTips, this.oRd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRogueShowEndlessWaveTips, this.qTm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRogueBossTrackedMarkerUpdate, this.WNd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SurvivorsRoguePlayerEntityCreated, this.jNd);
         var e = ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate;
         e.RemoveTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.jUd), e.RemoveTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.ConsecutiveKillCount, this.HUd), e.RemoveTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.TreasureBoxCount, this.$Ud), e.RemoveTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.GoldGainEfficiency, this.WUd)
     }

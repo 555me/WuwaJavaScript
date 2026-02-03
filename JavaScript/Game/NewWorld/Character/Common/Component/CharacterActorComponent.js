@@ -73,7 +73,7 @@ class LockOnConfig {
 exports.LockOnConfig = LockOnConfig;
 let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorComponent extends BaseCharacterComponent_1.BaseCharacterComponent {
     constructor() {
-        super(...arguments), this.Oea = void 0, this.V2r = Vector_1.Vector.Create(0, 0, 0), this.H2r = Rotator_1.Rotator.Create(0, 0, 0), this.j2r = Vector_1.Vector.Create(1, 0, 0), this.UseControllerRotation = !1, this.NewestInputFacingType = 0, this.OverrideTurnSpeed = 0, this.DisableKey = void 0, this.W2r = Vector_1.Vector.Create(0, 0, 0), this.IsSummonsAndCtrlByMe = !1, this.Q2r = Vector_1.Vector.Create(0, 0, 0), this.X2r = !0, this.$2r = !1, this.Y2r = !1, this.J2r = 0, this.z2r = !0, this.rDn = 3, this.NNn = void 0, this.poa = void 0, this.kNn = !1, this.Lz = Vector_1.Vector.Create(), this.IsChangingMeshAnim = !1, this.ShowDebug = !1, this.Z2r = void 0, this.IsPartHitInternal = !1, this.eFr = !1, this.NeedFixBornLocation = !0, this.ReplaceEffectMap = new Map, this.ReplaceMontageMap = new Map, this.v9e = () => {
+        super(...arguments), this.Oea = void 0, this.V2r = Vector_1.Vector.Create(0, 0, 0), this.H2r = Rotator_1.Rotator.Create(0, 0, 0), this.j2r = Vector_1.Vector.Create(1, 0, 0), this.UseControllerRotation = !1, this.NewestInputFacingType = 0, this.OverrideTurnSpeed = 0, this.DisableKey = void 0, this.IsSummonsAndCtrlByMe = !1, this.Q2r = Vector_1.Vector.Create(0, 0, 0), this.X2r = !0, this.$2r = !1, this.Y2r = !1, this.J2r = 0, this.z2r = !0, this.rDn = 3, this.NNn = void 0, this.poa = void 0, this.kNn = !1, this.Lz = Vector_1.Vector.Create(), this.IsChangingMeshAnim = !1, this.ShowDebug = !1, this.Z2r = void 0, this.IsPartHitInternal = !1, this.eFr = !1, this.NeedFixBornLocation = !0, this.v9e = () => {
             !this.CreatureDataInternal || this.CreatureDataInternal.GetRemoveState() || Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "Entity还没销毁，Actor已经被销毁了，需检查造物点是否会使生成的实体掉出边界外", ["CreatureData", this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType", this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()])
         }, this.iFr = () => {
             !this.eFr && this.NeedFixBornLocation && (this.eFr = !0, this.oFr())
@@ -180,16 +180,6 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
         var a = this.CreatureDataInternal.GetInitLocation();
         return a ? this.SetInitLocation(a) : this.SetInitLocation(this.ActorLocation), this.InitSizeInternal(), t?.Stop(), !0
     }
-    GetReplaceEffect(t) {
-        return this.ReplaceEffectMap.get(t)
-    }
-    GetReplaceMontage(t) {
-        return this.ReplaceMontageMap.get(t)
-    }
-    SetupReplacement(t, e) {
-        var i;
-        t.特效替换表 && 0 < (i = t.特效替换表.ToAssetPathName()).length && (this.ReplaceEffectMap = e.MainAsset.SetupReplaceEffect(i)), t.蒙太奇替换表 && 0 < (i = t.蒙太奇替换表.ToAssetPathName()).length && (this.ReplaceMontageMap = e.MainAsset.SetupReplaceMontage(i))
-    }
     InitDefaultController(t) {
         this.Oea = t.GetController(), this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Player && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Npc ? this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Animal && this.SetDefaultMovementMode(t) : this.DefaultController ? (this.DefaultController instanceof UE.AIController || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "Character初始化的默认Controller基类为非AiController", ["CreatureData", this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType", this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()], ["DefaultController", this.DefaultController]), this.DefaultController instanceof UE.PlayerController && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "Character初始化的默认Controller基类为PlayerController,下场的人将会导致Movement不执行", ["CreatureData", this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType", this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()]), this.DefaultController.Pawn === t && this.DefaultController.Pawn.DetachFromControllerPendingDestroy(), this.Oea = void 0, this.CreateDefaultController(t))) : this.CreateDefaultController(t)
     }
@@ -239,7 +229,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     OnStart() {
         super.OnStart(), AoiController_1.AoiController.AddMonsterSizeTag(this.Entity);
         var t, e = this.Actor;
-        return this.DebugMovementComp = this.Entity.GetComponent(30), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(215)?.AddTag(t), GlobalData_1.GlobalData.BpFightManager.添加Debug的对象(this.Actor), this.uFr(), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss, this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation, this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
+        return this.DebugMovementComp = this.Entity.GetComponent(31), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(217)?.AddTag(t), GlobalData_1.GlobalData.BpFightManager.添加Debug的对象(this.Actor), this.uFr(), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss, this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation, this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate() {
         var t = this.Entity.GetComponent(0).ActorVisible;
@@ -263,11 +253,11 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
         this.OnSetActorActive(!1, t)
     }
     OnChangeTimeDilation(t) {
-        var e = this.Entity.GetComponent(131)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     dFr() {
-        this.ActorInternal ? GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.ActorInternal), this.G61()) : (this.Entity.RegisterToGameBudgetController(this.ActorInternal), this.Entity.GetComponent(130)?.RegisterPerceptionEvent()), this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player || this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Vision || this.IsSummonsAndCtrlByMe ? cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, 3) : cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.Entity.IsEncloseSpace ? 2 : 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 24, "[CharacterActorComponent.OnActivate] 没有找到Actor", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id, this.ActorInternal)
+        this.ActorInternal ? GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.ActorInternal), this.G61()) : (this.Entity.RegisterToGameBudgetController(this.ActorInternal), this.Entity.GetComponent(132)?.RegisterPerceptionEvent()), this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player || this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Vision || this.IsSummonsAndCtrlByMe ? cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, 3) : cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.Entity.IsEncloseSpace ? 2 : 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 24, "[CharacterActorComponent.OnActivate] 没有找到Actor", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id, this.ActorInternal)
     }
     OnSetActorActive(e, t) {
         if (super.OnSetActorActive(e, t), e && this.MoveComp?.StopMove(!e), this.Actor?.IsValid()) {
@@ -308,26 +298,23 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
             case 7:
                 break;
             case 6:
-                this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SLIDE && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SKI && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RAIL_SLIDE && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_ROLL && (h = !0);
+                this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SLIDE && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SKI && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RAIL_SLIDE && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_ROLL && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_FLOATING && (h = !0);
                 break;
             default:
                 h = !0
         }
         return h ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[CharacterActorComponent.FixBornLocation] 实体地面修正:无需修正", ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()], ["MovementMode", this.Actor.CharacterMovement.MovementMode], ["Context", t]), !1) : !!(i = this.FixActorLocation(exports.FIX_SPAWN_TRACE_HEIGHT, e, i, t, r, o))[0] && (s ? this.TeleportTo(i[1].ToUeVector(), this.ActorRotationProxy.ToUeRotator(), t) : this.SetActorLocation(i[1].ToUeVector(), t, !1), e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[CharacterActorComponent.FixBornLocation] 实体地面修正:后", ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()], ["K2_GetActorLocation", this.Actor.D_K2_GetActorLocation()], ["Context", t]), !0)
     }
-    FixSwitchLocation(t = "unknown.FixSwitchLocation", e = !0, i = !1) {
-        i = this.FixActorLocation(FIX_SWITCH_SPAWN_TRACE_HEIGHT, e, void 0, t, !1, i);
-        return !!i[0] && (this.SetActorLocation(i[1].ToUeVector(), t, !1), e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[CharacterActorComponent.FixSwitchLocation] 实体地面修正:后", ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()], ["K2_GetActorLocation", this.Actor.D_K2_GetActorLocation()], ["Context", t]), !0)
+    FixSwitchLocation(t = "unknown.FixSwitchLocation", e = !0, i = !1, s = 0) {
+        s = this.FixActorLocation(FIX_SWITCH_SPAWN_TRACE_HEIGHT + s, e, void 0, t, !1, i);
+        return !!s[0] && (this.SetActorLocation(s[1].ToUeVector(), t, !1), e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[CharacterActorComponent.FixSwitchLocation] 实体地面修正:后", ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()], ["K2_GetActorLocation", this.Actor.D_K2_GetActorLocation()], ["Context", t]), !0)
     }
     RestoreDefaultController() {
         this.DefaultController || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "[CharacterActorComponent.RestoreDefaultController] 没有DefaultController,将导致这个实体部分功能失效比如移动,查看OnStart 有无正常初始化DefaultController", ["Id", this.Entity.Id]), this.DefaultController.Possess(this.Actor)
     }
-    get ActorVelocityProxy() {
-        return this.CachedVelocityTime < Time_1.Time.Frame && (this.CachedVelocityTime = Time_1.Time.Frame, this.W2r.DeepCopy(this.Actor.D_GetVelocity())), this.W2r
-    }
     SetActorVelocity(t) {
         var e;
-        this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(), this.Actor.RootComponent.ComponentVelocity = e, this.Actor.CharacterMovement && (this.Actor.CharacterMovement.Velocity = e), this.W2r.DeepCopy(t), this.Entity.GetComponent(122)?.CacheVelocityInfo("SetActorVelocity"), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this, t) < -1e4 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，设置速度", ["Name", this.Actor.GetName()], ["Velocity", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Invalid Velocity", ["v", t]))
+        this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(), this.Actor.RootComponent.ComponentVelocity = e, this.Actor.CharacterMovement && (this.Actor.CharacterMovement.Velocity = e), this.CachedActorVelocity.DeepCopy(t), this.Entity.GetComponent(124)?.CacheVelocityInfo("SetActorVelocity"), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this, t) < -1e4 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，设置速度", ["Name", this.Actor.GetName()], ["Velocity", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Invalid Velocity", ["v", t]))
     }
     get IsActorMoveInfoCache() {
         return !(this.CachedLocationTime < Time_1.Time.Frame || this.CachedRotationTime < Time_1.Time.Frame || this.CachedVelocityTime < Time_1.Time.Frame)
@@ -366,7 +353,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
                 case 3:
                     break;
                 case 6:
-                    this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SLIDE && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SKI && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RAIL_SLIDE && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_ROLL && (t = !0);
+                    this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SLIDE && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SKI && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RAIL_SLIDE && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_ROLL && this.Actor.CharacterMovement.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_FLOATING && (t = !0);
                     break;
                 default:
                     t = !0
@@ -379,7 +366,8 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
         this.DefaultRadiusInternal = t, this.DefaultHalfHeightInternal = e, this.X2r = t === this.RadiusInternal && e === this.HalfHeightInternal
     }
     ChangeMeshAnim(t, e) {
-        this.Entity.GetComponent(186)?.MainAnimInstance?.SyncAnimStates(void 0), ControllerHolder_1.ControllerHolder.CreatureController.ChangeMeshAnim(this.Actor.Mesh, t, e), this.Actor.CharRenderingComponent.Init(this.Actor.RenderType), this.IsChangingMeshAnim = !0, TimerSystem_1.TimerSystem.Next(() => {
+        var i = this.Entity.GetComponent(188)?.MainAnimInstance;
+        i && (i.SyncAnimStates(void 0), i.ClearMontage()), ControllerHolder_1.ControllerHolder.CreatureController.ChangeMeshAnim(this.Actor.Mesh, t, e), this.Actor.CharRenderingComponent.Init(this.Actor.RenderType), this.IsChangingMeshAnim = !0, TimerSystem_1.TimerSystem.Next(() => {
             EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharChangeMeshAnim), this.IsChangingMeshAnim = !1
         })
     }
@@ -409,7 +397,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     }
     ClearInput(t = !1, e = !0) {
         var i;
-        this.SetInputDirect(Vector_1.Vector.ZeroVector), this.SetInputFacing(this.ActorForwardProxy), this.SetOverrideTurnSpeed(0), Info_1.Info.AxisInputOptimize && ((i = this.Entity.GetComponent(65)) && (i.ClearInputAxis(!1, t), i.InterruptAutoMoving("ActorComp.ClearInput")), e) && ModelManager_1.ModelManager.InputModel?.TemporaryClearAxisValues()
+        this.SetInputDirect(Vector_1.Vector.ZeroVector), this.SetInputFacing(this.ActorForwardProxy), this.SetOverrideTurnSpeed(0), Info_1.Info.AxisInputOptimize && ((i = this.Entity.GetComponent(67)) && (i.ClearInputAxis(!1, t), i.InterruptAutoMoving("ActorComp.ClearInput")), e) && ModelManager_1.ModelManager.InputModel?.TemporaryClearAxisValues()
     }
     cFr() {
         var t = UE.KismetSystemLibrary.Conv_ClassToSoftClassReference(this.Actor.GetClass());
@@ -459,7 +447,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
         t && t?.IsHiddenWithCamera && this.Actor.CharRenderingComponent.SetCapsuleDither(1)
     }
     SetMoveControlled(t, e = 2, i = "") {
-        this.Y2r = !0, this.J2r = e, this.IsMoveAutonomousProxy !== t && (this.SetMoveAutonomous(t, i), this.Entity.GetComponent(51)?.ClearOrders())
+        this.Y2r = !0, this.J2r = e, this.IsMoveAutonomousProxy !== t && (this.SetMoveAutonomous(t, i), this.Entity.GetComponent(53)?.ClearOrders())
     }
     ResetMoveControlled(t = "") {
         this.Y2r = !1, this.J2r = 0, this.SetMoveAutonomous(this.IsAutonomousProxy, t)
@@ -470,8 +458,8 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     SetMoveAutonomous(t, e = "") {
         CombatLog_1.CombatLog.Info("Control", this.Entity, "设置移动主控", [e, t]);
         var e = this.Y2r,
-            i = (super.SetMoveAutonomous(t), this.Entity.GetComponent(186));
-        i && (i.MainAnimInstance?.SetStateMachineNetMode(!t), i.SpecialAnimInstance?.SetStateMachineNetMode(!t)), t !== e && (this.IsAutonomousProxy && ((i = this.MoveComp) && (i.StopAllAddMove(), i.SetAddMoveOffset(void 0), i.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)), this.Entity.GetComponent(71)?.ClearReplaySamples()), this.Entity.GetComponent(51)?.ClearOrders())
+            i = (super.SetMoveAutonomous(t), this.Entity.GetComponent(188));
+        i && (i.MainAnimInstance?.SetStateMachineNetMode(!t), i.SpecialAnimInstance?.SetStateMachineNetMode(!t)), t !== e && (this.IsAutonomousProxy && ((i = this.MoveComp) && (i.StopAllAddMove(), i.SetAddMoveOffset(void 0), i.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)), this.Entity.GetComponent(73)?.ClearReplaySamples()), this.Entity.GetComponent(53)?.ClearOrders())
     }
     GetMapPartCollision() {
         return this.nFr
@@ -499,7 +487,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     mFr() {
         var t = this.Entity.GetComponent(0)?.GetEntityType();
         if (Protocol_1.Aki.Protocol.kks.Proto_Monster === t) {
-            var e = this.Entity.GetComponent(215);
+            var e = this.Entity.GetComponent(217);
             if (this.LockOnConfig?.IsOpened) {
                 CharacterLockOnComponent_1.CharacterLockOnComponent.EnhancedEntityIds.add(this.Entity.Id);
                 for (const s of BaseLockOnComponent_1.lockOnEnhancedTags) e?.AddTag(s)
@@ -523,7 +511,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     }
     get WanderDirectionType() {
         var t;
-        return 3 === this.rDn && (t = this.Entity.GetComponent(187)?.MovementData, this.rDn = t?.WanderDirection ?? 0), this.rDn
+        return 3 === this.rDn && (t = this.Entity.GetComponent(189)?.MovementData, this.rDn = t?.WanderDirection ?? 0), this.rDn
     }
     GetWanderDirection(t, e, i) {
         return this.Lz.DeepCopy(t), 1 === i && this.Lz.MultiplyEqual(-1), 2 !== this.WanderDirectionType || (t = MathUtils_1.MathUtils.WrapAngle(MathUtils_1.MathUtils.GetAngleByVector2D(this.Lz) - this.ActorRotationProxy.Yaw), Math.abs(Math.abs(t) - 90) < MAX_NO_ROTATER_ANGLE) || (this.Lz.CrossProduct(this.ActorUpProxy, this.Lz), 0 < e.Y && this.Lz.MultiplyEqual(-1)), this.Lz
@@ -594,7 +582,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     }
     G61() {
         var t, e;
-        GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && this.Entity.GameBudgetConfig && this.Entity.GameBudgetManagedToken && (t = this.Entity.GetComponent(184)?.IsInFighting, e = !!this.Entity.GetComponent(187)?.BasePlatform, cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, t || e))
+        GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && this.Entity.GameBudgetConfig && this.Entity.GameBudgetManagedToken && (t = this.Entity.GetComponent(186)?.IsInFighting, e = !!this.Entity.GetComponent(189)?.BasePlatform, cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, t || e))
     }
     GetSocketTransform(t) {
         if (!this.Entity.IsInit) return this.CreatureData.D_GetTransform();
@@ -655,7 +643,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
             Mode: 1,
             Context: "[CharacterActorComponent.CharacterReady]"
         });
-        var e = this.Entity.GetComponent(48);
+        var e = this.Entity.GetComponent(50);
         e && e.SetLoadCompletePlayer(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Player && this.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.SetSceneTrailState(!0), this.CFr(), this.kNn = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharBornFinished, this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished, this.Entity.Id)
     }
     GetBodyTagFromBodyType(t) {

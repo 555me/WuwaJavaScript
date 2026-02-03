@@ -25,14 +25,14 @@ class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase {
                 e = this.ViewModel.TabList[t],
                 e = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabInfoById(e),
                 e = AdvanceNoticeDefine_1.advanceNoticeTabTypeToTabViewName[e.Type];
-            this.TabViewComponent.ToggleCallBack(this.ViewModel, e, i), this.ViewModel.UpdateTabDataOnTabChange(t), this.AdvanceNoticeSwitchComponent.Refresh(this.ViewModel)
+            this.TabViewComponent.ToggleCallBack(this.ViewModel, e, i), this.ViewModel.UpdateTabDataOnTabChange(t), this.AdvanceNoticeSwitchComponent.Refresh(this.ViewModel), this.ViewModel?.ClickTabLogEvent()
         }, this.yqe = t => {
             var t = this.ViewModel.TabList[t],
                 t = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabInfoById(t),
                 i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("AdvanceNoticeTitleIcon"),
                 t = new CommonTabData_1.CommonTabData(t.TabIcon, new CommonTabTitleData_1.CommonTabTitleData("Advertising_SubTitle"), new CommonTabTitleData_1.CommonTabTitleData(t.TabTitle));
             return t.SetSmallIcon(i), t
-        }, this.FLm = t => {
+        }, this.oPm = t => {
             var i = this.TabViewComponent.GetTabViewByTabKey(this.ViewModel.CurrentTabView);
             i && i.OnSwitchSubTab(t)
         }, this.TIc = () => {
@@ -41,9 +41,9 @@ class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase {
             this.AdvanceNoticeSwitchComponent.SelectPreviousThumb()
         }, this.ZA1 = () => {
             this.AdvanceNoticeSwitchComponent.SelectNextThumb()
-        }, this.xkm = () => {
+        }, this.Xqm = () => {
             this.HasTabScrollFirstLateUpdate && this.gsi()
-        }, this.Bkm = () => {
+        }, this.Yqm = () => {
             this.HasTabScrollFirstLateUpdate || (this.gsi(), this.HasTabScrollFirstLateUpdate = !0)
         }
     }
@@ -64,14 +64,14 @@ class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ViewModel = this.OpenParam, this.ViewModel.OnSwitchSubTabDelegate = this.FLm, this.InitTabComponent(), this.AdvanceNoticeSwitchComponent = new AdvanceNoticeSwitchComponent_1.AdvanceNoticeSwitchComponent, this.AdvanceNoticeSwitchComponent.Initialize(this.GetButton(6), this.GetButton(7), this.GetScrollViewWithScrollbar(4), this.GetItem(5)), await this.Cpm();
+        this.ViewModel = this.OpenParam, this.ViewModel.OnSwitchSubTabDelegate = this.oPm, this.InitTabComponent(), this.AdvanceNoticeSwitchComponent = new AdvanceNoticeSwitchComponent_1.AdvanceNoticeSwitchComponent, this.AdvanceNoticeSwitchComponent.Initialize(this.GetButton(6), this.GetButton(7), this.GetScrollViewWithScrollbar(4), this.GetItem(5)), await this.Cpm();
         var t = this.TabComponent.GetScrollView(),
-            t = (t.OnScrollValueChange.Bind(this.xkm), t.OnLateUpdate.Bind(this.Bkm), this.ViewModel?.ActivityId),
+            t = (t.OnScrollValueChange.Bind(this.Xqm), t.OnLateUpdate.Bind(this.Yqm), this.ViewModel?.ActivityId),
             t = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingPageInfoByActivityId(t);
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), "Advertising_VersionText", t?.TitleVersion)
     }
     OnBeforeShow() {
-        this.kkm(), this.HasTabScrollFirstLateUpdate = !1;
+        this.zqm(), this.HasTabScrollFirstLateUpdate = !1;
         let t = this.ViewModel.TabIndex;
         t && -1 !== t || (t = 0), this.TabComponent.LateScrollToToggleByIndex(t)
     }
@@ -87,9 +87,9 @@ class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase {
     }
     gsi() {
         var t, i, e, o, s = this.ViewModel.TabList.length;
-        this.TabComponent && !(s <= 0) && (t = this.TabComponent.GetScrollView(), e = this.TabComponent.GetTabItemByIndex(0)?.GetRootItem(), s = this.TabComponent.GetTabItemByIndex(s - 1)?.GetRootItem(), e) && s ? (i = (0, puerts_1.$ref)(3), o = (0, puerts_1.$ref)(3), t.GetOutOfBottomBoundsType(e, i, o, ActivityCommonDefine_1.REDDOT_TOLERANCE), e = (0, puerts_1.$ref)(3), o = (0, puerts_1.$ref)(3), t.GetOutOfBottomBoundsType(s, e, o, ActivityCommonDefine_1.REDDOT_TOLERANCE), this.GetItem(2).SetUIActive(1 === (0, puerts_1.$unref)(i)), this.GetItem(3).SetUIActive(2 === (0, puerts_1.$unref)(e))) : this.kkm()
+        this.TabComponent && !(s <= 0) && (t = this.TabComponent.GetScrollView(), e = this.TabComponent.GetTabItemByIndex(0)?.GetRootItem(), s = this.TabComponent.GetTabItemByIndex(s - 1)?.GetRootItem(), e) && s ? (i = (0, puerts_1.$ref)(3), o = (0, puerts_1.$ref)(3), t.GetOutOfBottomBoundsType(e, i, o, ActivityCommonDefine_1.REDDOT_TOLERANCE), e = (0, puerts_1.$ref)(3), o = (0, puerts_1.$ref)(3), t.GetOutOfBottomBoundsType(s, e, o, ActivityCommonDefine_1.REDDOT_TOLERANCE), this.GetItem(2).SetUIActive(1 === (0, puerts_1.$unref)(i)), this.GetItem(3).SetUIActive(2 === (0, puerts_1.$unref)(e))) : this.zqm()
     }
-    kkm() {
+    zqm() {
         this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1)
     }
     OnBeforeDestroy() {

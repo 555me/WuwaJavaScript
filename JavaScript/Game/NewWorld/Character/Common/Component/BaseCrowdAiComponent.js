@@ -65,7 +65,7 @@ let BaseCrowdAiComponent = class BaseCrowdAiComponent extends EntityComponent_1.
         else if (t?.IsSceneItem()) {
             var o = t.GetPbEntityInitData(),
                 t = (0, IComponent_1.getComponent)(o.ComponentsData, "ExtraRangeComponent"),
-                n = this.Entity.GetComponent(212);
+                n = this.Entity.GetComponent(214);
             let e = DEFAULT_MIN_RADIUS,
                 i = DEFAULT_MIN_RADIUS;
             this.BoidComponent.Radius = DEFAULT_MIN_RADIUS, this.BoidComponent.HalfHeight = DEFAULT_MIN_RADIUS, this.BoidComponent.ExtrusionRadius = DEFAULT_MIN_RADIUS;
@@ -93,5 +93,5 @@ let BaseCrowdAiComponent = class BaseCrowdAiComponent extends EntityComponent_1.
         t && this.DisableKey ? (this.Enable(this.DisableKey, "BaseCrowdAiComp.OnEnableCrowdAiSystem"), this.DisableKey = void 0) : t || this.DisableKey || (this.DisableKey = this.Disable("BaseCrowdAiComp.OnDisableCrowdAiSystem"))
     }
 };
-BaseCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(332)], BaseCrowdAiComponent), exports.BaseCrowdAiComponent = BaseCrowdAiComponent;
+BaseCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(334)], BaseCrowdAiComponent), exports.BaseCrowdAiComponent = BaseCrowdAiComponent;
 //# sourceMappingURL=BaseCrowdAiComponent.js.map

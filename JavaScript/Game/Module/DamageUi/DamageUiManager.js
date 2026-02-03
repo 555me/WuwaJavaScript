@@ -36,7 +36,7 @@ exports.DamageInfo = DamageInfo;
 class DamageUiManager {
     static Initialize() {
         this.MinDamageOffsetScale = CommonParamById_1.configCommonParamById.GetIntConfig("MinDamageOffsetScale") / 100, this.MaxDamageOffsetScale = CommonParamById_1.configCommonParamById.GetIntConfig("MaxDamageOffsetScale") / 100, this.MinDamageOffsetDistance = CommonParamById_1.configCommonParamById.GetIntConfig("MinDamageOffsetDistance"), this.MaxDamageOffsetDistance = CommonParamById_1.configCommonParamById.GetIntConfig("MaxDamageOffsetDistance"), this.DamagePositionCache = Vector_1.Vector.Create(), this.k2t = ConfigManager_1.ConfigManager.DamageUiConfig.GetAllDamageTextConfig();
-        for (const a of ConfigManager_1.ConfigManager.DamageUiConfig.GetAllDamageTextArea()) this.nqm.set(a.Id, a);
+        for (const a of ConfigManager_1.ConfigManager.DamageUiConfig.GetAllDamageTextArea()) this.SOm.set(a.Id, a);
         this.InitializeDamageViewData()
     }
     static InitializeDamageViewData() {
@@ -98,7 +98,7 @@ class DamageUiManager {
         if (this.YFa) {
             var i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
             if (i?.Valid) {
-                var t = i.Entity?.GetComponent(188)?.CurrentTimeScale ?? 1;
+                var t = i.Entity?.GetComponent(190)?.CurrentTimeScale ?? 1;
                 for (const o of DamageUiManager.$2t) o.SetTimeScale(t)
             }
         }
@@ -169,7 +169,7 @@ class DamageUiManager {
         this.EnableOptimization = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "关闭伤害飘字优化", ["id", a], ["优化是否仍然开启", e])
     }
     static GetDamageTextAreaById(a) {
-        return this.nqm.get(a)
+        return this.SOm.get(a)
     }
     static OnLeaveLevel() {
         for (const a of DamageUiManager.$2t) a.ClearData(), a.Destroy();
@@ -182,9 +182,9 @@ class DamageUiManager {
     }
     static InitUeDamageUiManager(a) {
         this.Bem && a.InitDamageConfig(this.Bem), a.InitAllRes(UiLayer_1.UiLayer.GetBattleViewUnit(0), this.aXd, this.hXd, this.HideDamageCritEffect ? 1 : 20, Info_1.Info.IsMobilePlatform());
-        for (const i of this.lXd) {
-            var e = this.F2t.get(i);
-            e && (e = new UE.DamageViewData(e.ConfigId, e.MinRandomOffsetX, e.MinRandomOffsetY, e.MaxRandomOffsetX, e.MaxRandomOffsetY, e.TextColor, e.CriticalTextColor, this.HideDamageCritEffect ? -1 : e.CriticalNiagaraId, this.LFt.get(e.DamageTextConfig.OwnDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.OwnCriticalDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.MonsterDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.MonsterCriticalDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.DamageTextSequence) ?? 0), a.AddDamageViewData(e))
+        for (const i of this.k2t) {
+            var e;
+            i.UseForOptimization && (e = i.Id, e = this.F2t.get(e)) && (e = new UE.DamageViewData(e.ConfigId, e.MinRandomOffsetX, e.MinRandomOffsetY, e.MaxRandomOffsetX, e.MaxRandomOffsetY, e.TextColor, e.CriticalTextColor, this.HideDamageCritEffect ? -1 : e.CriticalNiagaraId, this.LFt.get(e.DamageTextConfig.OwnDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.OwnCriticalDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.MonsterDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.MonsterCriticalDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.DamageTextSequence) ?? 0), a.AddDamageViewData(e))
         }
         for (const t of this.sXd) a.AddCritNiagara(t);
         a.bDamageViewVisible = this.H2t
@@ -218,7 +218,7 @@ class DamageUiManager {
     static SetUeDamageConfig(a, e = !1) {
         this.UeDamageUiManager ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "UeDamageUiManager已经初始化过，此时再设置DamageConfig不会生效") : (this.Bem = a, this.HideDamageCritEffect = e)
     }
-}(exports.DamageUiManager = DamageUiManager).W2t = new Queue_1.Queue, DamageUiManager.j2t = [], DamageUiManager.TotalDamageViewNum = 0, DamageUiManager.$2t = new Set, DamageUiManager.V2t = new Array, DamageUiManager.F2t = new Map, DamageUiManager.H2t = !0, DamageUiManager.MinDamageOffsetScale = 0, DamageUiManager.MaxDamageOffsetScale = 0, DamageUiManager.MinDamageOffsetDistance = 0, DamageUiManager.MaxDamageOffsetDistance = 0, DamageUiManager.DamagePositionCache = void 0, DamageUiManager.k2t = void 0, DamageUiManager.nqm = new Map, DamageUiManager.Y2t = (0, puerts_1.$ref)(void 0), DamageUiManager.YFa = !1, DamageUiManager.EnableOptimization = !1, DamageUiManager.jVu = 0, DamageUiManager.HVu = new Set, DamageUiManager.rXd = new Map, DamageUiManager.sXd = [], DamageUiManager.oXd = 0, DamageUiManager.aXd = void 0, DamageUiManager.hXd = void 0, DamageUiManager.lXd = [1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 301, 302, 303, 1001, 1002, 1003, 1004, 1005, 1006, 1010], DamageUiManager.LFt = new Map([
+}(exports.DamageUiManager = DamageUiManager).W2t = new Queue_1.Queue, DamageUiManager.j2t = [], DamageUiManager.TotalDamageViewNum = 0, DamageUiManager.$2t = new Set, DamageUiManager.V2t = new Array, DamageUiManager.F2t = new Map, DamageUiManager.H2t = !0, DamageUiManager.MinDamageOffsetScale = 0, DamageUiManager.MaxDamageOffsetScale = 0, DamageUiManager.MinDamageOffsetDistance = 0, DamageUiManager.MaxDamageOffsetDistance = 0, DamageUiManager.DamagePositionCache = void 0, DamageUiManager.k2t = void 0, DamageUiManager.SOm = new Map, DamageUiManager.Y2t = (0, puerts_1.$ref)(void 0), DamageUiManager.YFa = !1, DamageUiManager.EnableOptimization = !1, DamageUiManager.jVu = 0, DamageUiManager.HVu = new Set, DamageUiManager.rXd = new Map, DamageUiManager.sXd = [], DamageUiManager.oXd = 0, DamageUiManager.aXd = void 0, DamageUiManager.hXd = void 0, DamageUiManager.LFt = new Map([
     ["", 0],
     ["Ani_OwnDamageSequence", 1],
     ["Ani_OwnCriticalDamageSequence", 2],
@@ -226,6 +226,7 @@ class DamageUiManager {
     ["Ani_MonsterCriticalDamageSequence", 4],
     ["Ani_BuffSequence", 5],
     ["Ani_SpecialDamage", 6],
-    ["Ani_SpecialCriticalDamage", 7]
+    ["Ani_SpecialCriticalDamage", 7],
+    ["Ani_SpecialPathDamage", 8]
 ]), DamageUiManager.Z81 = Stats_1.Stat.Create("DamageUiManager.TickStat1"), DamageUiManager.nXd = void 0, DamageUiManager.Bem = void 0, DamageUiManager.HideDamageCritEffect = !1;
 //# sourceMappingURL=DamageUiManager.js.map

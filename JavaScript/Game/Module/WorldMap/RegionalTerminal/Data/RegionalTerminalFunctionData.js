@@ -12,26 +12,26 @@ const StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
     RegionalTerminalGameplayData_1 = require("./RegionalTerminalGameplayData");
 class RegionalTerminalFunctionData extends RegionalTerminalGameplayData_1.RegionalTerminalGameplayData {
     constructor() {
-        super(...arguments), this.XBf = () => {
+        super(...arguments), this.GNf = () => {
             var a = [];
-            const r = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(this.GameplayId).OpenConditionId;
-            var e = ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(r);
-            for (const r of e) {
-                var t, n = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(r);
+            const n = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(this.GameplayId).OpenConditionId;
+            var e = ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(n);
+            for (const n of e) {
+                var r, t = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(n);
                 let e = -1;
-                if (!StringUtils_1.StringUtils.IsEmpty(n.Description)) {
-                    n.AccessId && (t = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(n.AccessId), e = t.SkipName);
+                if (!StringUtils_1.StringUtils.IsEmpty(t.Description)) {
+                    t.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(t.AccessId), e = r.SkipName);
                     const o = {
-                        ConditionId: r,
-                        ConditionTextId: n.Description,
-                        IsFinished: ModelManager_1.ModelManager.RegionalTerminalModel.GetFuncIdConditionFinishedState(this.GameplayId, r),
-                        AccessId: n.AccessId,
+                        ConditionId: n,
+                        ConditionTextId: t.Description,
+                        IsFinished: ModelManager_1.ModelManager.RegionalTerminalModel.GetFuncIdConditionFinishedState(this.GameplayId, n),
+                        AccessId: t.AccessId,
                         AccessType: e
                     };
                     a.push(o)
                 }
             }
-            const o = new ConditionGroupData_1.ConditionGroupData(r, a);
+            const o = new ConditionGroupData_1.ConditionGroupData(n, a);
             UiManager_1.UiManager.OpenView("CommonConditionView", o)
         }
     }
@@ -39,8 +39,7 @@ class RegionalTerminalFunctionData extends RegionalTerminalGameplayData_1.Region
         ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(this.GameplayId), e?.(!0)
     }
     BarFunction() {
-        var e;
-        this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView(this.Id) : (e = this.GetGameplayConfig()).AreaForbiddenTips && !ModelManager_1.ModelManager.RegionalTerminalModel.CheckGameplayAreaAvailable(this.Id) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e.AreaForbiddenTips) : this.TerminalFunction()
+        this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView(this.Id) : this.TerminalFunction()
     }
     GetShowState() {
         return ModelManager_1.ModelManager.FunctionModel.IsShow(this.GameplayId)
@@ -64,7 +63,7 @@ class RegionalTerminalFunctionData extends RegionalTerminalGameplayData_1.Region
         return {
             ShowLockPanel: a,
             ShowButton: !a,
-            LockClickFunc: this.XBf,
+            LockClickFunc: this.GNf,
             LockTxtId: 0 < e.OpenConditionId ? LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e.OpenConditionId) ?? "" : "",
             ButtonTxtId: this.GetGameplayConfig().UnlockButtonText
         }

@@ -74,7 +74,7 @@ class PhantomArenaOwnArea {
         t.Distance > PhantomArenaDefine_1.HIDETIPS_BY_FUNCTIONALDRAG_DISTANCE && (this.ViewProxy.HideCardTips(), this.ViewProxy.CancelSelectedCard())
     }
     async InitArea(t, a, i, e) {
-        await Promise.all([this.Ai1(t), this.Pi1(a), this.nFe(i), this.Iiu(), this.yFm(e)])
+        await Promise.all([this.Ai1(t), this.Pi1(a), this.nFe(i), this.Iiu(), this.GNm(e)])
     }
     RegisterViewProxy(t) {
         this.ViewProxy = t
@@ -175,12 +175,12 @@ class PhantomArenaOwnArea {
     ResetFunctionalToHand(t, a) {
         this.FunctionalArea.RemoveCard(a), this.HandArea.FunctionalToHand(t)
     }
-    async Jxm(t, a) {
+    async TBm(t, a) {
         var i = new PhantomArenaCard_1.PhantomArenaCard;
         return i.RegisterCardLogic(PhantomArenaLogicFactory_1.PhantomArenaLogicFactory.CreateLogic(i, t.GetCardType(), this.ViewProxy)), await i.InitializePhantomArenaCard(t, a), i
     }
-    async Zxm(t, a, i) {
-        const e = await this.Jxm(t, i.AreaItem.GetRootItem()),
+    async bBm(t, a, i) {
+        const e = await this.TBm(t, i.AreaItem.GetRootItem()),
             n = (await i.SetCard(e), new CustomPromise_1.CustomPromise);
         t = {
             StartCallback: () => {
@@ -197,17 +197,17 @@ class PhantomArenaOwnArea {
         };
         e.PlayLocationByItem(a, i.AreaItem.GetRootItem(), t), e.PlaySequenceWithoutStop("DragUpHandtoTable"), await n.Promise
     }
-    async eBm(t, a) {
-        var i = this.HandArea.GetCardProxy(t.CardId),
-            e = i.GetCard();
-        await i.CallHandCardToFight(t, a.AreaItem.GetRootItem()), await Promise.all([this.HandArea.RemoveCard(e), a.SetCard(e)])
+    async RBm(t, a) {
+        var t = this.HandArea.GetCardProxy(t.CardId),
+            i = t.GetCard();
+        await t.CallHandCardToFight(a.AreaItem.GetRootItem()), await Promise.all([this.HandArea.RemoveCard(i), a.SetCard(i)])
     }
     async CallHandCardListToFight(t) {
         var a = [];
         for (const n of t) {
             var i, e = n.kg1,
                 e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleCardByCardId(e);
-            e && (i = this.FunctionalArea.GetCardProxyByIndex(e.Index), a.push(this.eBm(e, i)))
+            e && (i = this.FunctionalArea.GetCardProxyByIndex(e.Index), a.push(this.RBm(e, i)))
         }
         await Promise.all(a)
     }
@@ -216,14 +216,14 @@ class PhantomArenaOwnArea {
         for (const n of t) {
             var i, e = n.kg1,
                 e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleCardByCardId(e);
-            e && (i = this.FunctionalArea.GetCardProxyByIndex(e.Index), a.push(this.Zxm(e, this.ViewProxy.GetOwnCardLibraryItem(), i)))
+            e && (i = this.FunctionalArea.GetCardProxyByIndex(e.Index), a.push(this.bBm(e, this.ViewProxy.GetOwnCardLibraryItem(), i)))
         }
         await Promise.all(a)
     }
-    async yFm(t) {
+    async GNm(t) {
         ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || (this.FiledArea = new PhantomArenaFieldArea_1.PhantomArenaFieldArea, this.FiledArea.RegisterViewProxy(this.ViewProxy), await this.FiledArea.CreateThenShowByActorAsync(t.GetOwner()))
     }
-    async Nif() {
+    async tnf() {
         var t;
         this.FieldEffect || (t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FieldData, this.FieldEffect = new PhantomArenaFieldEffectItem_1.PhantomArenaFieldEffectItem, await this.FieldEffect.CreateByPathAsync(t.FieldEffectResource, this.ViewProxy.GetSkillTriggerAttachItem()), this.FieldEffect.SetName(t.FieldName)), this.FieldEffect.PlayStart(), await this.ViewProxy.PlayShowFieldEffect()
     }
@@ -231,7 +231,7 @@ class PhantomArenaOwnArea {
         await this.FiledArea?.Refresh(ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FieldData), this.RolePanel.RefreshField()
     }
     async ShowField() {
-        await this.Nif(), await this.ShowFiledArea()
+        await this.tnf(), await this.ShowFiledArea()
     }
     async ShowFiledArea() {
         await this.RefreshFiledArea(), this.SwitchFieldState(Info_1.Info.IsInGamepad())

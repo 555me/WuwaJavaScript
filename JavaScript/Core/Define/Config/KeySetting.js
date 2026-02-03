@@ -64,6 +64,9 @@ class KeySetting {
     get BothActionName() {
         return GameUtils_1.GameUtils.ConvertToArray(this.bothactionnameLength(), this.bothactionname, this)
     }
+    get BothActionSyncAllExclusive() {
+        return this.bothactionsyncallexclusive()
+    }
     get IsCheckSameKey() {
         return this.ischecksamekey()
     }
@@ -198,72 +201,76 @@ class KeySetting {
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    ischecksamekey() {
+    bothactionsyncallexclusive() {
         var t = this.J7.__offset(this.z7, 42);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    ischecksamekey() {
+        var t = this.J7.__offset(this.z7, 44);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     candisable() {
-        var t = this.J7.__offset(this.z7, 44);
+        var t = this.J7.__offset(this.z7, 46);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     GetAllowkeysAt(t) {
         return this.allowkeys(t)
     }
     allowkeys(t, i) {
-        var s = this.J7.__offset(this.z7, 46),
+        var s = this.J7.__offset(this.z7, 48),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     allowkeysLength() {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetAllowmainkeysAt(t) {
         return this.allowmainkeys(t)
     }
     allowmainkeys(t, i) {
-        var s = this.J7.__offset(this.z7, 48),
+        var s = this.J7.__offset(this.z7, 50),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     allowmainkeysLength() {
-        var t = this.J7.__offset(this.z7, 48);
+        var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetAllowsecondkeysAt(t) {
         return this.allowsecondkeys(t)
     }
     allowsecondkeys(t, i) {
-        var s = this.J7.__offset(this.z7, 50),
+        var s = this.J7.__offset(this.z7, 52),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     allowsecondkeysLength() {
-        var t = this.J7.__offset(this.z7, 50);
+        var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     allowkeyspool(t) {
-        var i = this.J7.__offset(this.z7, 52),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
-    }
-    allowmainkeyspool(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    allowsecondkeyspool(t) {
+    allowmainkeyspool(t) {
         var i = this.J7.__offset(this.z7, 56),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    detailtextid(t) {
+    allowsecondkeyspool(t) {
         var i = this.J7.__offset(this.z7, 58),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    detailtextid(t) {
+        var i = this.J7.__offset(this.z7, 60),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     onlyworknotshow() {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

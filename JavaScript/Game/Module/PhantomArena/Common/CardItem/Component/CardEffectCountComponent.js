@@ -10,7 +10,7 @@ const UE = require("ue"),
     CardComponentBase_1 = require("../CardComponentBase");
 class CardEffectCountComponent extends CardComponentBase_1.CardComponentBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.Layout = void 0, this.Sequence = void 0, this.lkm = () => new EffectCountItem
+        super(...arguments), this.Data = void 0, this.Layout = void 0, this.Sequence = void 0, this.Iqm = () => new EffectCountItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,35 +20,35 @@ class CardEffectCountComponent extends CardComponentBase_1.CardComponentBase {
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Layout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.lkm, this.GetItem(2).GetOwner())
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Layout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.Iqm, this.GetItem(2).GetOwner())
     }
     OnBeforeDestroy() {
         this.Sequence.Clear()
     }
-    PFm() {
+    XNm() {
         this.GetText(0).SetText(this.Data.EffectCount + "/" + this.Data.EffectCountMax)
     }
-    async Tjm() {
-        this.PFm();
+    async E$m() {
+        this.XNm();
         var t = [];
         for (const s of this.Layout.GetLayoutItemList()) t.push(s.FullSequence());
         var e = new CustomPromise_1.CustomPromise;
         t.push(this.Sequence.PlaySequenceAsync("Full", e)), await Promise.all(t)
     }
-    async bjm(e, s) {
-        this.PFm();
+    async I$m(e, s) {
+        this.XNm();
         var i = this.Layout.GetLayoutItemList(),
             r = [];
         for (let t = e; t < s && !(t >= i.length); t++) r.push(i[t].ActiveSequence());
         await Promise.all(r)
     }
-    async Rjm() {
-        this.PFm();
+    async T$m() {
+        this.XNm();
         var t = [];
         for (const e of this.Layout.GetLayoutItemList()) t.push(e.ResetSequence());
         await Promise.all(t)
     }
-    AFm() {
+    YNm() {
         var e = [];
         for (let t = 0; t < this.Data.EffectCountMax; t++) {
             var s = {
@@ -60,12 +60,12 @@ class CardEffectCountComponent extends CardComponentBase_1.CardComponentBase {
     }
     Refresh(t) {
         var e;
-        t.InFight ? (this.SetActive(!0), e = this.Data?.InFight ?? !1, t.InFight !== e && (this.Data = t, this.PFm(), this.AFm())) : this.SetActive(!1)
+        t.InFight ? (this.SetActive(!0), e = this.Data?.InFight ?? !1, t.InFight !== e && (this.Data = t, this.XNm(), this.YNm())) : this.SetActive(!1)
     }
     async RefreshEffect(t) {
         var e = this.Data.EffectCountMax,
             s = this.Data.EffectCount;
-        (this.Data = t).EffectCount === e ? await this.Tjm() : t.EffectCount > s ? await this.bjm(s, t.EffectCount) : 0 === t.EffectCount && await this.Rjm()
+        (this.Data = t).EffectCount === e ? await this.E$m() : t.EffectCount > s ? await this.I$m(s, t.EffectCount) : 0 === t.EffectCount && await this.T$m()
     }
 }
 exports.CardEffectCountComponent = CardEffectCountComponent;

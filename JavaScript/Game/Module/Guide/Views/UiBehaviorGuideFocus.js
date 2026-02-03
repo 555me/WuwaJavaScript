@@ -39,9 +39,9 @@ class UiBehaviorGuideFocus {
         return this.RZt.ViewData.ResetAttachedUiItem(), this.AZt !== this.UZt ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导配置依附的界面与实际打开的界面不一致", ["当前打开的界面名称", this.AZt], ["引导应该依附的界面", this.UZt], ["引导组id", this.RZt.OwnerGroup.Id], ["聚焦引导Id", this.RZt.Id]), !1) : this.xZt() ? !(!(i = this.RZt.ViewData.GetAttachedView())?.GetRootActor() || !i?.GetActive()) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导步骤  附着界面不可见而挂起", ["this.GuideStepInfo!.Id", this.RZt.Id]), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导步骤  因找不到挂点ui而挂起", ["this.GuideStepInfo!.Id", this.RZt.Id]), !1)
     }
     xZt() {
-        return this.OQt ? this.OQt.GetRootItem() && this.OQt.GetActive() ? !(!this.mwm() && (this.fvm() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[GuideMark]"), 0) : this.gvm() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[ExtraParam]"), 0) : !this.Cvm() || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[HookName]"), 0))) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} 依附界面还没打开, 打开后再来`), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} AttachedUiComponentAction为空`), !1)
+        return this.OQt ? this.OQt.GetRootItem() && this.OQt.GetActive() ? !(!this.Rwm() && (this.fvm() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[GuideMark]"), 0) : this.gvm() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[ExtraParam]"), 0) : !this.Cvm() || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[HookName]"), 0))) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} 依附界面还没打开, 打开后再来`), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} AttachedUiComponentAction为空`), !1)
     }
-    mwm() {
+    Rwm() {
         var i = this.RZt,
             e = this.PZt.MultiGuideBox;
         if (!e || 0 === e.length) return !1;

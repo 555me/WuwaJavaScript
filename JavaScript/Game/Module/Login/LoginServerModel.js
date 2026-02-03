@@ -138,14 +138,14 @@ class LoginServerModel extends ModelBase_1.ModelBase {
     SetPlayerLoginInfo(e, r) {
         this.DEi.set(e, r)
     }
-    _Wm(r) {
+    oKm(r) {
         var o = Array.from(this.REi.keys()),
             t = o.length;
         for (let e = 0; e < t; e++)
             if (o[e].Region === r.Region) return o[e]
     }
     InitSuggestData(e, r) {
-        LauncherServer_1.LauncherServer.CacheSuggestLoginServerData?.get(e) ? (this.CurrentSelectServerData = LauncherServer_1.LauncherServer.CacheSuggestLoginServerData.get(e), r(LauncherServer_1.LauncherServer.CacheSuggestLoginServerData.get(e)), LauncherServer_1.LauncherServer.CacheSuggestLoginServerData.delete(e)) : (this.CurrentSelectServerData = void 0, e = this.UEi(e), this.CurrentSelectServerData = this._Wm(e), this.OnBeginSuggestServerData = this.CurrentSelectServerData, this.OnBeginSuggestServerData || (e = this.GetLoginServersByClientRegion()) && 0 < e.length && (this.OnBeginSuggestServerData = e[0], this.CurrentSelectServerData = e[0]), r?.(this.CurrentSelectServerData))
+        LauncherServer_1.LauncherServer.CacheSuggestLoginServerData?.get(e) ? (this.CurrentSelectServerData = LauncherServer_1.LauncherServer.CacheSuggestLoginServerData.get(e), r(LauncherServer_1.LauncherServer.CacheSuggestLoginServerData.get(e)), LauncherServer_1.LauncherServer.CacheSuggestLoginServerData.delete(e), this.OnBeginSuggestServerData = this.CurrentSelectServerData) : (this.CurrentSelectServerData = void 0, e = this.UEi(e), this.CurrentSelectServerData = this.oKm(e), this.OnBeginSuggestServerData = this.CurrentSelectServerData, this.OnBeginSuggestServerData || (e = this.GetLoginServersByClientRegion()) && 0 < e.length && (this.OnBeginSuggestServerData = e[0], this.CurrentSelectServerData = e[0]), r?.(this.CurrentSelectServerData))
     }
     UEi(e) {
         var r = Array.from(this.REi.keys()),
@@ -154,23 +154,24 @@ class LoginServerModel extends ModelBase_1.ModelBase {
         if (!t) return (e = this.LastTimeLoginData(e)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "没有服务器信息拿本地登录信息", ["data", e.Region]), e) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "没有拿到服务器推荐返回低Ping"), this.AEi(DEFAULTSERVERREGION));
         let i = "";
         if (0 < t.UserInfos.length) {
-            var n = t.UserInfos[0].LastOnlineTime,
-                a = (i = t.UserInfos[0].Region, t.UserInfos.length);
-            for (let e = 0; e < a; e++) t.UserInfos[e].LastOnlineTime > n && (i = t.UserInfos[e].Region)
+            let r = t.UserInfos[0].LastOnlineTime;
+            i = t.UserInfos[0].Region;
+            var n = t.UserInfos.length;
+            for (let e = 0; e < n; e++) t.UserInfos[e].LastOnlineTime > r && (i = t.UserInfos[e].Region, r = t.UserInfos[e].LastOnlineTime)
         }
         if ("" !== i) {
-            var g, e = this.PEi(i);
-            if (e) return (g = new RegionAndIpSt).Phrase(e.Region, e.ip), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "recommendRegion", ["recommendRegion", i]), g
+            var a, e = this.PEi(i);
+            if (e) return (a = new RegionAndIpSt).Phrase(e.Region, e.ip), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "recommendRegion", ["recommendRegion", i]), a
         }
-        var s = t.RecommendRegion;
+        var g = t.RecommendRegion;
         for (let e = 0; e < o; e++)
-            if (r[e].Region === s) {
-                if (this.xEi()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "PingHigh", [r[e].Region, r[e].ip]), (l = new RegionAndIpSt).Phrase(r[e].Region, r[e].ip), l;
-                var l = this.REi.get(r[e]);
-                if (l && 100 < l) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "this.RegionPingMap.get(keys[i]) > 100"), this.AEi(DEFAULTSERVERREGION);
+            if (r[e].Region === g) {
+                if (this.xEi()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "PingHigh", [r[e].Region, r[e].ip]), (s = new RegionAndIpSt).Phrase(r[e].Region, r[e].ip), s;
+                var s = this.REi.get(r[e]);
+                if (s && 100 < s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "this.RegionPingMap.get(keys[i]) > 100"), this.AEi(DEFAULTSERVERREGION);
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "返回推荐");
-                var L = new RegionAndIpSt;
-                return L.Phrase(r[e].Region, r[e].ip), L
+                var l = new RegionAndIpSt;
+                return l.Phrase(r[e].Region, r[e].ip), l
             } return this.AEi(DEFAULTSERVERREGION)
     }
     PEi(r) {

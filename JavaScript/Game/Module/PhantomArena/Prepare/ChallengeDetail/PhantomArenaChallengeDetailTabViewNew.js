@@ -17,7 +17,7 @@ const UE = require("ue"),
     PhantomArenaRoleOverviewItem_1 = require("./PhantomArenaRoleOverviewItem");
 class PhantomArenaChallengeDetailTabViewNew extends PhantomArenaChildViewBase_1.PhantomArenaChildViewBase {
     constructor() {
-        super(...arguments), this.y81 = void 0, this.x3_ = void 0, this.S81 = void 0, this.M81 = void 0, this.E81 = void 0, this.I81 = void 0, this.jQm = void 0, this.RewardLayout = void 0, this.pct = !1, this.rOe = () => {
+        super(...arguments), this.y81 = void 0, this.x3_ = void 0, this.S81 = void 0, this.M81 = void 0, this.E81 = void 0, this.I81 = void 0, this.uYm = void 0, this.RewardLayout = void 0, this.pct = !1, this.rOe = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.tWt = () => {
             var e, i, t;
@@ -36,15 +36,15 @@ class PhantomArenaChallengeDetailTabViewNew extends PhantomArenaChildViewBase_1.
                 ActivityId: this.ActivityId
             }, e = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId) ? "PhantomArenaDeckDetailViewNew" : "PhantomArenaDeckDetailView", UiManager_1.UiManager.OpenView(e, i))
         }, this.mxl = () => {
-            var e, i = this.jQm;
+            var e, i = this.uYm;
             i && (i = {
                 DeckInfo: i,
                 ShowLocked: !0,
                 ActivityId: this.ActivityId,
                 IsRecommend: !0,
-                SaveRecommendDeckCallback: this.$Qm
+                SaveRecommendDeckCallback: this.cYm
             }, e = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId) ? "PhantomArenaDeckDetailViewNew" : "PhantomArenaDeckDetailView", UiManager_1.UiManager.OpenView(e, i))
-        }, this.$Qm = e => {
+        }, this.cYm = e => {
             this.ViewModel.SelectedDeckIndex = 0 <= this.ViewModel.UsedDeckIndex ? this.ViewModel.UsedDeckIndex : 0, this.ViewModel.RecommendDeck = e, this.OpenChildView("PhantomArenaDeckOverviewTabView")
         }
     }
@@ -87,7 +87,7 @@ class PhantomArenaChallengeDetailTabViewNew extends PhantomArenaChildViewBase_1.
             t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.ChallengeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.NpcName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.NpcTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.PassConditionDesc), this.GetText(6)?.SetText("Lv." + i.NpcLevel), this.SetTextureByPath(i.NpcChallengeIcon, this.GetTexture(3)), this.y81 = {
                 CardRoleId: this.ViewModel.SelectedCardRoleId
             }, this.x3_.Refresh(this.y81), this.S81 = this.ViewModel.GetUsedDeck(), this.S81 ? this.M81.Refresh(this.S81) : this.M81.Refresh(void 0), this.E81 = ModelManager_1.ModelManager.PhantomArenaModel.CreateDeckInfoFromDeckConfigId(this.ViewModel.NpcDeckConfigId), this.E81 ? this.I81.Refresh(this.E81) : this.I81.Refresh(void 0), i.RecommendCardGroupId),
-            t = (ModelManager_1.ModelManager.FunctionModel.IsOpen(10139) && 0 !== t ? (this.GetButton(13)?.RootUIComp.SetUIActive(!0), this.jQm = ModelManager_1.ModelManager.PhantomArenaModel.CreateDeckInfoFromDeckConfigId(t)) : this.GetButton(13)?.RootUIComp.SetUIActive(!1), 2 === ModelManager_1.ModelManager.PhantomArenaModel.GetChallengeStateById(e)),
+            t = (ModelManager_1.ModelManager.FunctionModel.IsOpen(10139) && 0 !== t ? (this.GetButton(13)?.RootUIComp.SetUIActive(!0), this.uYm = ModelManager_1.ModelManager.PhantomArenaModel.CreateDeckInfoFromDeckConfigId(t)) : this.GetButton(13)?.RootUIComp.SetUIActive(!1), 2 === ModelManager_1.ModelManager.PhantomArenaModel.GetChallengeStateById(e)),
             e = t ? "PhantomBattle_1087" : "PhantomBattle_1088";
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), e);
         let h = void 0;

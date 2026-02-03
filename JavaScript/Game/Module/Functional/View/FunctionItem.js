@@ -4,15 +4,18 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FunctionItem = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     RedDotController_1 = require("../../../RedDot/RedDotController"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     FunctionController_1 = require("../FunctionController");
 class FunctionItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.FunctionId = 0, this.l4e = void 0, this.ije = () => {
-            this.FunctionId && FunctionController_1.FunctionController.OpenFunctionRelateView(this.FunctionId)
+            var e;
+            this.FunctionId && (FunctionController_1.FunctionController.OpenFunctionRelateView(this.FunctionId), 10010 !== this.FunctionId && 10040 !== this.FunctionId || ((e = new LogReportDefine_1.OnClickFunctionViewButtonLogEvent).i_id = this.FunctionId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)))
         }, this.CreateThenShowByActor(e.GetOwner())
     }
     GetButtonItem() {

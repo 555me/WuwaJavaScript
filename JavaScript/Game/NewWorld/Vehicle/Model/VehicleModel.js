@@ -135,7 +135,7 @@ class KeepDrivingAtSpeedCondition extends(exports.KeepDrivingInfo = KeepDrivingI
         e = this.ConditionMap.get(e);
         e && (e.Triggered = !0)
     }
-    JYm() {
+    RZm() {
         if (Math.abs(TimerSystem_1.TimerSystem.Now - this.LastTime) > this.CoolDown) this.LastTime = TimerSystem_1.TimerSystem.Now;
         else {
             var e = ModelManager_1.ModelManager.WeatherModel;
@@ -145,7 +145,7 @@ class KeepDrivingAtSpeedCondition extends(exports.KeepDrivingInfo = KeepDrivingI
                         var t = r.Duration,
                             i = r.Weather,
                             s = r.Time;
-                        if (this.CurrentDuration > t && (0 === i.length || i.includes(e.CurrentWeatherId)) && (0 === s.length || this.ZYm(s))) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "[VehicleModel] 达成持续驾驶条件", ["configId", r.Id], ["duration", t], ["weather", r.Weather], ["dayTime", s]), r.Id
+                        if (this.CurrentDuration > t && (0 === i.length || i.includes(e.CurrentWeatherId)) && (0 === s.length || this.wZm(s))) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "[VehicleModel] 达成持续驾驶条件", ["configId", r.Id], ["duration", t], ["weather", r.Weather], ["dayTime", s]), r.Id
                     }
         }
         return 0
@@ -153,7 +153,7 @@ class KeepDrivingAtSpeedCondition extends(exports.KeepDrivingInfo = KeepDrivingI
     UpdateDrivingInfo(e, t) {
         if (MathUtils_1.MathUtils.InRangeArray(t.Speed, this.SpeedRange)) {
             this.CurrentDuration += e;
-            t = this.JYm();
+            t = this.RZm();
             if (t) return this.LastTime = TimerSystem_1.TimerSystem.Now, this.MeetConditionCallback?.(t), !0
         } else this.CurrentDuration = 0;
         return !1
@@ -161,7 +161,7 @@ class KeepDrivingAtSpeedCondition extends(exports.KeepDrivingInfo = KeepDrivingI
     ToString() {
         return `保持速度在区间[${this.SpeedRange[0]},${this.SpeedRange[1]}]内,满足指定条件,冷却时间${this.CoolDown}毫秒`
     }
-    ZYm(e) {
+    wZm(e) {
         for (const i of e) {
             let e = 0,
                 t = 0;

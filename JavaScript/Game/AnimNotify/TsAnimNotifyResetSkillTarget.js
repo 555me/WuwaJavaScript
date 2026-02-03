@@ -11,7 +11,7 @@ class TsAnimNotifyResetSkillTarget extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, t) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity.GetComponent(41)) && (e.LockOnTargetAndSetShow(this.技能目标配置), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity.GetComponent(43)) && (e.LockOnTargetAndSetShow(this.技能目标配置), !0)
     }
     GetNotifyName() {
         return "重置技能目标"

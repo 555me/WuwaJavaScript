@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const BaseConfigController_1 = require("../../../BaseConfig/BaseConfigController"),
     LauncherConfigLib_1 = require("../../../Define/LauncherConfigLib"),
     LauncherNetworkDetectionDefine_1 = require("../../../NetworkDetection/LauncherNetworkDetectionDefine"),
+    LauncherNetworkDetectionModel_1 = require("../../../NetworkDetection/LauncherNetworkDetectionModel"),
     PlatformSdkManagerNew_1 = require("../../../Platform/PlatformSdk/PlatformSdkManagerNew"),
     LauncherLog_1 = require("../../../Util/LauncherLog"),
     SEASERVER = "SEA";
@@ -41,7 +42,7 @@ class HotFixNetworkDetectionModel {
     }
     static GetNetworkDetectionLayoutItemData() {
         var e = [];
-        for (const r of LauncherNetworkDetectionDefine_1.networkDetectionEntries) {
+        for (const r of LauncherNetworkDetectionModel_1.LauncherNetworkDetectionModel.GetDetectionDataList()) {
             var t = {
                 EntryData: r,
                 Proceed: !1

@@ -36,6 +36,9 @@ class PayShopGoodsData {
         if (this.CheckIfMonthCardItem() && !ModelManager_1.ModelManager.MonthCardModel.CheckMonthCardIfCanBuy()) return !1;
         return !!this.yFi
     }
+    GetCanBuyValue() {
+        return this.yFi
+    }
     IfRoleItem() {
         return 1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.ItemId)
     }

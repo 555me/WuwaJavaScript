@@ -12,7 +12,7 @@ const Stats_1 = require("../../../Core/Common/Stats"),
     SkillButtonMapping_1 = require("./SkillButtonMapping");
 class SkillButtonVehicleEntityData {
     constructor() {
-        this.EntityHandle = void 0, this.AttributeComponent = void 0, this.TagComponent = void 0, this.SkillComponent = void 0, this.SkillButtonConfigList = void 0, this.SkillButtonDataMap = new Map, this.AttributeIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.AttributeIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.EnableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableSkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.CustomHandleSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DynamicEffectTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIconTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.XSo = new Set, this.GYe = new Map, this.wXe = void 0, this.$So = new Set, this.YSo = new Set, this.JSo = new Set, this.zSo = new Set, this.ZSo = new Set, this.tyo = new Set, this.pdt = new Set, this.oyo = !1, this.ryo = 5, this.GXe = () => {
+        this.EntityHandle = void 0, this.AttributeComponent = void 0, this.TagComponent = void 0, this.SkillComponent = void 0, this.SkillButtonConfigList = void 0, this.SkillButtonDataMap = new Map, this.AttributeIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.AttributeIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.EnableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableSkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.CustomHandleSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DynamicEffectTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIconTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.XSo = new Set, this.GYe = new Map, this.wXe = void 0, this.$So = new Set, this.YSo = new Set, this.JSo = new Set, this.zSo = new Set, this.ZSo = new Set, this.y5g = new Set, this.tyo = new Set, this.pdt = new Set, this.oyo = !1, this.ryo = 5, this.GXe = () => {
             this.wXe = void 0;
             for (const t of this.$So) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, t.GetButtonType(), -1);
             this.$So.clear();
@@ -24,9 +24,11 @@ class SkillButtonVehicleEntityData {
             this.zSo.clear();
             for (const e of this.ZSo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, e.GetButtonType());
             this.ZSo.clear();
-            for (const o of this.tyo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, o.GetButtonType());
+            for (const o of this.y5g) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, o.GetButtonType(), o.GetCustomHdMarkFrom());
+            this.y5g.clear();
+            for (const n of this.tyo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, n.GetButtonType());
             this.tyo.clear();
-            for (const n of this.pdt) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, n.GetButtonType());
+            for (const r of this.pdt) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, r.GetButtonType());
             this.pdt.clear(), this.oyo && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.ryo), this.oyo = !1)
         }, this.hyo = (t, i) => {
             t = this.AttributeIdTagSkillButtonMapping.Get(t);
@@ -85,7 +87,7 @@ class SkillButtonVehicleEntityData {
         }, this.Wpl = (t, i) => {
             var s, i = this.CustomHandleSkillButtonMapping?.Get(i);
             if (i)
-                for (const h of i) h.CustomHandle && (h.CustomHandle.RefreshByTagChanged(), h.CustomHandle.SkillCdModifyMark && (this.tyo.add(h), this.VXe()), h.CustomHandle.EnableModifyMark && (s = h.IsEnable(), h.RefreshIsEnable(), s !== h.IsEnable()) && (this.$So.add(h), this.VXe()), h.CustomHandle.ClearModifyMark())
+                for (const h of i) h.CustomHandle && (h.CustomHandle.RefreshByTagChanged(), h.CustomHandle.SkillCdModifyMark && (this.tyo.add(h), this.VXe()), h.CustomHandle.EnableModifyMark && (s = h.IsEnable(), h.RefreshIsEnable(), s !== h.IsEnable()) && (this.$So.add(h), this.VXe()), h.CustomHandle.CustomHdModifyMark && (h.CustomHandle.CustomHdModifyMark = !1, this.y5g.add(h), this.VXe()), h.CustomHandle.ClearModifyMark())
         }, this._yo = (t, i, s) => {
             this.RefreshSkillButtonEnableByAttributeId(t);
             t = this.GetSkillButtonDataByAttributeId(t);
@@ -98,7 +100,7 @@ class SkillButtonVehicleEntityData {
     Init(t) {
         var t = (this.EntityHandle = t).Entity,
             i = t.GetComponent(0).GetTemplateId();
-        this.AttributeComponent = t.GetComponent(181), this.TagComponent = t.GetComponent(215), this.SkillComponent = t.GetComponent(41);
+        this.AttributeComponent = t.GetComponent(183), this.TagComponent = t.GetComponent(217), this.SkillComponent = t.GetComponent(43);
         t = ConfigManager_1.ConfigManager.SkillButtonConfig.GetAllSkillVehicleButtonConfig(i);
         if (this.SkillButtonConfigList = t)
             for (const e of t) {
@@ -161,7 +163,7 @@ class SkillButtonVehicleEntityData {
         this.wXe || (this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, SkillButtonVehicleEntityData.jXe))
     }
     OXe() {
-        this.wXe || (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe), this.wXe = void 0, this.$So.clear(), this.YSo.clear(), this.JSo.clear(), this.zSo.clear(), this.ZSo.clear(), this.tyo.clear(), this.pdt.clear())
+        this.wXe || (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe), this.wXe = void 0, this.$So.clear(), this.y5g.clear(), this.YSo.clear(), this.JSo.clear(), this.zSo.clear(), this.ZSo.clear(), this.tyo.clear(), this.pdt.clear())
     }
     RefreshSkillButtonEnableByAttributeId(t) {
         t = this.GetSkillButtonDataByAttributeId(t);

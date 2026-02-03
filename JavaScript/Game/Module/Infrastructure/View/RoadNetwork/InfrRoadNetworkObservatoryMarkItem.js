@@ -9,10 +9,10 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class InfrRoadNetworkObservatoryMarkItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Hea = void 0, this.klf = !1, this.aVm = void 0, this.Olf = void 0, this.hVm = () => {
-            this.aVm?.()
+        super(...arguments), this.Hea = void 0, this.euf = !1, this.b6m = void 0, this.iuf = void 0, this.R6m = () => {
+            this.b6m?.()
         }, this.yct = e => {
-            "Finish" === e && (this.Olf?.(), this.Olf = void 0)
+            "Finish" === e && (this.iuf?.(), this.iuf = void 0)
         }
     }
     OnRegisterComponent() {
@@ -22,36 +22,36 @@ class InfrRoadNetworkObservatoryMarkItem extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIItem],
             [3, UE.UIText]
         ], this.BtnBindInfo = [
-            [0, this.hVm]
+            [0, this.R6m]
         ]
     }
     OnStart() {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea.BindSequenceCloseEvent(this.yct), this.Refresh()
     }
     OnAfterShow() {
-        this.klf || this.Hea?.PlayLevelSequenceByName("Start")
+        this.euf || this.Hea?.PlayLevelSequenceByName("Start")
     }
     Refresh() {
-        this.Kbe(), this._Vm()
+        this.Kbe(), this.L6m()
     }
     Kbe() {
         ModelManager_1.ModelManager.InfrastructureModel.FireLevel === ConfigManager_1.ConfigManager.InfrastructureConfig.GetMaxLevel() && (this.GetItem(2).SetUIActive(!0), this.GetItem(1).SetUIActive(!0))
     }
-    _Vm() {
+    L6m() {
         var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetLevelConfigById(ModelManager_1.ModelManager.InfrastructureModel.FireLevel);
         e ? this.GetText(3).ShowTextNew(e.Description) : this.GetText(3).SetUIActive(!1)
     }
     SetOnClickToggleCb(e) {
-        this.aVm = e
+        this.b6m = e
     }
     SetNeedPlayFinishSeq(e) {
-        this.klf = e
+        this.euf = e
     }
     SetSelected(e) {
-        this.GetExtendToggle(0).SetToggleState(e ? 1 : 0), e && this.aVm?.()
+        this.GetExtendToggle(0).SetToggleState(e ? 1 : 0), e && this.b6m?.()
     }
     ShowMarkFinish(e) {
-        this.Hea?.PlayLevelSequenceByName("Finish"), this.Olf = e
+        this.Hea?.PlayLevelSequenceByName("Finish"), this.iuf = e
     }
     ShowLevelUpSeq() {
         this.Hea?.PlayLevelSequenceByName("LevelUp")

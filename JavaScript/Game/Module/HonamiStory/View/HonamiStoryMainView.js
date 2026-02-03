@@ -30,18 +30,18 @@ const UE = require("ue"),
     showWhenMainTask = [1, 2];
 class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.zJa = void 0, this.S9_ = void 0, this.Vwm = void 0, this.YEm = void 0, this.$5d = new Map, this.W5d = [], this.TDe = void 0, this.$hm = "", this.Whm = 0, this.Kkm = !1, this.Xkm = !1, this.$An = t => {
+        super(...arguments), this.zJa = void 0, this.S9_ = void 0, this.dLm = void 0, this.cIm = void 0, this.$5d = new Map, this.W5d = [], this.TDe = void 0, this.$hm = "", this.Whm = 0, this._Om = !1, this.uOm = !1, this.$An = t => {
             for (const i of this.$5d.values()) i.SpecialParamName === t && (i.SetText(), i.SetRedDot())
-        }, this.IMf = () => {
-            this.zkm(!0)
+        }, this.FTf = () => {
+            this.dOm(!0)
         }, this.l7i = t => {
             "HonamiStoryMainView" === t.ViewName && this.Qhm(!1)
-        }, this.ZOm = () => {
+        }, this.dFm = () => {
             this.RefreshSpecialButtonsStates()
         }, this.Khm = () => {
             ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText("剧情对话")
-        }, this.Ykm = () => {
-            this.Xkm = !this.Xkm, this.zkm(!this.Xkm)
+        }, this.cOm = () => {
+            this.uOm = !this.uOm, this.dOm(!this.uOm)
         }, this.Q5d = () => {
             UiManager_1.UiManager.OpenView("HonamiStoryTechnologyView")
         }, this.K5d = () => {
@@ -56,7 +56,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             UiManager_1.UiManager.OpenView("HonamiStoryPermanentTaskView")
         }, this.Z5d = () => {
             UiManager_1.UiManager.OpenView("HonamiStoryLimitTaskView")
-        }, this.Gtg = () => {
+        }, this.WDg = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
             return !!t && t.CheckIfInLimitTime()
         }, this._eh = async () => {
@@ -73,16 +73,16 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
         }, this.Uom = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
             return !!t && t.IsLimitTaskHasRedDot()
-        }, this.SEm = () => {
+        }, this.UEm = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
             return !!t && t.IsItemCollectionHasRedDot()
-        }, this.zEm = () => ModelManager_1.ModelManager.HonamiStoryModel.CheckIsNewInInventory(), this.jgf = () => ModelManager_1.ModelManager.HonamiStoryModel.IsShopHasRedDot(), this.MEm = () => ModelManager_1.ModelManager.HonamiStoryModel.IsTechHasRedDot(), this.xom = t => {
+        }, this.dIm = () => ModelManager_1.ModelManager.HonamiStoryModel.CheckIsNewInInventory(), this.XCf = () => ModelManager_1.ModelManager.HonamiStoryModel.IsShopHasRedDot(), this.xEm = () => ModelManager_1.ModelManager.HonamiStoryModel.IsTechHasRedDot(), this.xom = t => {
             var i = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
             i && (i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i.EndRewardTime, "{0}") ?? "", t?.SetText(i))
         }, this.Bom = t => {
             var i, e = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
             e && (i = e.GetPermanentTaskIdsByState(2).length, e = e.GetPermanentTaskTotalNum(), t?.SetText(i + "/" + e))
-        }, this.hDm = t => {
+        }, this.SAm = t => {
             var i, e, n = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(1);
             n && (i = n.GetCapacity(), e = n.GetOccupy(), 0 < n.GetOverflowCapacity() ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, "HonamiStory_OverflowCapacity", e, i) : t?.SetText(e + "/" + i))
         }
@@ -110,33 +110,33 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             [18, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [12, this.Khm],
-            [14, this.Ykm]
+            [14, this.cOm]
         ]
     }
     async OnBeforeStartAsync() {
         var t;
-        this.OpenParam && (t = this.OpenParam, this.$hm = t.UiCameraName, this.Whm = t.TalkEntityId), await super.OnBeforeStartAsync(), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.V2i), this.S9_ = new HonamiStoryQuestPanel_1.HonamiStoryQuestPanel, await this.S9_.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.Vwm = new HonamiStoryProfitPanel_1.HonamiStoryProfitPanel, await this.Vwm.CreateThenShowByActorAsync(this.GetItem(13).GetOwner()), this.YEm = new HonamiStoryMainButtonGoItem, this.YEm.SetOnBtnEnterCallback(() => {
-            this.eGm(this._eh)
-        }), await this.YEm.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.CZm(), this.HVd(), await this.$Vd()
+        this.OpenParam && (t = this.OpenParam, this.$hm = t.UiCameraName, this.Whm = t.TalkEntityId), await super.OnBeforeStartAsync(), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.V2i), this.S9_ = new HonamiStoryQuestPanel_1.HonamiStoryQuestPanel, await this.S9_.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.dLm = new HonamiStoryProfitPanel_1.HonamiStoryProfitPanel, await this.dLm.CreateThenShowByActorAsync(this.GetItem(13).GetOwner()), this.cIm = new HonamiStoryMainButtonGoItem, this.cIm.SetOnBtnEnterCallback(() => {
+            this.mFm(this._eh)
+        }), await this.cIm.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.rif(), this.HVd(), await this.$Vd()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished, this.l7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySetVisible, this.IMf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished, this.l7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySetVisible, this.FTf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished, this.l7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySetVisible, this.IMf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished, this.l7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySetVisible, this.FTf)
     }
     OnBeforeShow() {
         UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor(), HonamiStoryUtil_1.HonamiStoryUtil.CheckInMainQuest() || (this.sSt(), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
             this.sSt()
         }, TimeUtil_1.TimeUtil.InverseMillisecond));
-        var t = this.pZm();
-        t && (this.S9_.Refresh(!1), this.Vwm.Refresh()), this.S9_.SetActive(t), this.Vwm.SetActive(t), this.tGm(), this.YEm.RefreshButtonState(), this.Qhm(!1), this.Bim(), this.Xkm = !1, this.zkm(!this.Xkm)
+        var t = this.oif();
+        t && (this.S9_.Refresh(!1), this.dLm.Refresh()), this.S9_.SetActive(t), this.dLm.SetActive(t), this.fFm(), this.cIm.RefreshButtonState(), this.Qhm(!1), this.Bim(), this.uOm = !1, this.dOm(!this.uOm)
     }
     OnStart() {
-        this.UiViewSequence?.AddSequenceFinishEvent("ShowView", this.ZOm)
+        this.UiViewSequence?.AddSequenceFinishEvent("ShowView", this.dFm)
     }
     OnBeforeHide() {
-        this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0), this.Zkm()
+        this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0), this.fOm()
     }
     OnBeforeDestroy() {
         for (const t of this.$5d.values()) t.Clear();
@@ -147,14 +147,14 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
     }
     RefreshSpecialButtonsStates() {
         for (const t of this.$5d.values()) t.CheckIsSpecialSet() && (t.SetButtonState(), this.UiViewSequence.PlaySequence(t.SpecialSequenceName));
-        ModelManager_1.ModelManager.HonamiStoryModel.LastRecordRevenue !== ModelManager_1.ModelManager.HonamiStoryModel.TotalRevenue && this.Vwm.PlayChangeSequence()
+        ModelManager_1.ModelManager.HonamiStoryModel.LastRecordRevenue !== ModelManager_1.ModelManager.HonamiStoryModel.TotalRevenue && this.dLm.PlayChangeSequence()
     }
-    tGm() {
+    fFm() {
         for (const t of this.$5d.values()) t.SetButtonState(), t.SetText(), t.SetRedDot()
     }
     sSt() {
         var t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
-        t && (t = t.CheckIfInLimitTime(), this.GetItem(11).SetUIActive(t && !this.Xkm), !t && this.TDe ? (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0) : (t = this.$5d.get(7)) && (t.SetText(), t.SetRedDot()))
+        t && (t = t.CheckIfInLimitTime(), this.GetItem(11).SetUIActive(t && !this.uOm), !t && this.TDe ? (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0) : (t = this.$5d.get(7)) && (t.SetText(), t.SetRedDot()))
     }
     Qhm(t) {
         var i, e = this.GetButton(12);
@@ -170,32 +170,32 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
     PopCameraHandle(t, i, e, n) {
         0 < this.$hm.length && UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(this.$hm, i, e, n)
     }
-    eqm() {
-        return !this.Kkm
+    gOm() {
+        return !this._Om
     }
-    tqm() {
-        this.Kkm = !0
+    COm() {
+        this._Om = !0
     }
-    Zkm() {
-        this.Kkm = !1
+    fOm() {
+        this._Om = !1
     }
-    Jkm(t) {
-        this.eqm() && (this.tqm(), t(), this.Zkm())
+    mOm(t) {
+        this.gOm() && (this.COm(), t(), this.fOm())
     }
-    async eGm(t) {
-        this.eqm() && (this.tqm(), await t(), this.Zkm())
+    async mFm(t) {
+        this.gOm() && (this.COm(), await t(), this.fOm())
     }
-    zkm(t) {
+    dOm(t) {
         this.GetExtendToggle(14).SetToggleState(t ? 0 : 1), this.GetItem(15).SetUIActive(t), this.GetButton(16).RootUIComp.SetUIActive(t);
         var i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInMainQuest();
-        this.GetButton(18).RootUIComp.SetUIActive(!i && t), this.S9_.SetActive(this.pZm() && t), this.Vwm.SetActive(this.pZm() && t);
+        this.GetButton(18).RootUIComp.SetUIActive(!i && t), this.S9_.SetActive(this.oif() && t), this.dLm.SetActive(this.oif() && t);
         for (const e of this.$5d.values()) t ? e.SetButtonState() : e.SetUiActive(t);
-        this.YEm.SetUiActive(t)
+        this.cIm.SetUiActive(t)
     }
-    pZm() {
+    oif() {
         return !HonamiStoryUtil_1.HonamiStoryUtil.CheckInMainQuest()
     }
-    CZm() {
+    rif() {
         for (let t = 5; t <= 11; t++) {
             var i = this.GetItem(t);
             i && i.SetUIActive(!1)
@@ -207,13 +207,13 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             ComponentId: 5,
             FunctionId: 10107,
             OnClickCallback: this.Q5d,
-            ShowRedDot: this.MEm
+            ShowRedDot: this.xEm
         }, {
             Type: 2,
             ComponentId: 6,
             OnClickCallback: this.K5d,
-            SetTextCallback: this.hDm,
-            ShowRedDot: this.zEm,
+            SetTextCallback: this.SAm,
+            ShowRedDot: this.dIm,
             SpecialParamName: "Enter",
             SpecialSequenceName: "Acquire"
         }, {
@@ -221,7 +221,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             ComponentId: 7,
             FunctionId: 10117,
             OnClickCallback: this.X5d,
-            ShowRedDot: this.jgf
+            ShowRedDot: this.XCf
         }, {
             Type: 4,
             ComponentId: 8,
@@ -233,7 +233,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             ComponentId: 9,
             FunctionId: 10118,
             OnClickCallback: this.z5d,
-            ShowRedDot: this.SEm
+            ShowRedDot: this.UEm
         }, {
             Type: 6,
             ComponentId: 10,
@@ -244,7 +244,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             Type: 7,
             ComponentId: 11,
             OnClickCallback: this.Z5d,
-            ShowCallback: this.Gtg,
+            ShowCallback: this.WDg,
             SetTextCallback: this.xom,
             ShowRedDot: this.Uom
         }])
@@ -252,7 +252,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
     async $Vd() {
         var t, i = [];
         for (const e of this.W5d) !this.oJd(e.Type) || this.$5d.has(e.Type) || ((t = new HonamiStoryMainButtonItem_1.HonamiStoryMainButtonItem).SetConfigData(e), void 0 !== e.OnClickCallback && t.SetClickCallback(() => {
-            this.Jkm(e.OnClickCallback)
+            this.mOm(e.OnClickCallback)
         }), this.$5d.set(e.Type, t), i.push(t.CreateThenShowByActorAsync(this.GetItem(e.ComponentId).GetOwner())));
         await Promise.all(i)
     }
@@ -264,8 +264,8 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
 exports.HonamiStoryMainView = HonamiStoryMainView;
 class HonamiStoryMainButtonGoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.iqm = void 0, this._eh = () => {
-            this.iqm?.()
+        super(...arguments), this.pOm = void 0, this._eh = () => {
+            this.pOm?.()
         }
     }
     OnRegisterComponent() {
@@ -285,7 +285,7 @@ class HonamiStoryMainButtonGoItem extends UiPanelBase_1.UiPanelBase {
         t ? (t = t.IsLevelSelectHasViewRedDot(), this.GetItem(2).SetUIActive(t)) : this.GetItem(2).SetUIActive(!1)
     }
     SetOnBtnEnterCallback(t) {
-        this.iqm = t
+        this.pOm = t
     }
 }
 //# sourceMappingURL=HonamiStoryMainView.js.map

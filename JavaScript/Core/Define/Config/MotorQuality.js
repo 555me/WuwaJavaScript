@@ -13,6 +13,12 @@ class MotorQuality {
     get Path() {
         return this.path()
     }
+    get FramePath() {
+        return this.framepath()
+    }
+    get FrameShinePath() {
+        return this.frameshinepath()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -25,6 +31,16 @@ class MotorQuality {
     }
     path(t) {
         var i = this.J7.__offset(this.z7, 6),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    framepath(t) {
+        var i = this.J7.__offset(this.z7, 8),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    frameshinepath(t) {
+        var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

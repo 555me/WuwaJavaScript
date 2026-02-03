@@ -189,10 +189,14 @@ class WeaponModel extends ModelBase_1.ModelBase {
         return 1 < e.GetResonanceLevel()
     }
     GetWeaponItemExp(e, t) {
-        return e && 0 < e ? (e = this.GetWeaponDataByIncId(e)) ? e.GetMaterialExp() : 0 : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(t).BasicExp
+        return e && 0 < e ? this.GetWeaponDataByIncId(e).GetMaterialExp() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(t).BasicExp
     }
     GetWeaponItemExpCost(e, t) {
-        return e && 0 < e ? (e = this.GetWeaponDataByIncId(e)) ? e.GetMaterialCost() : 0 : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(t).Cost
+        if (e && 0 < e) {
+            e = this.GetWeaponDataByIncId(e);
+            if (e) return e.GetMaterialCost()
+        }
+        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(t).Cost
     }
     GetWeaponExpItemListCost(e) {
         let t = 0;

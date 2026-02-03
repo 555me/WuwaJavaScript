@@ -78,7 +78,7 @@ class CameraSpecificLocLocation extends CameraSpecificLockTarget {
 exports.CameraSpecificLocLocation = CameraSpecificLocLocation;
 class CameraModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.AimAssistDebugDraw = !1, this.CameraDebugToolEnabled = !1, this.CameraDebugToolDrawRotator = !1, this.CameraDebugToolDrawCameraCollision = !1, this.CameraDebugToolDrawSpringArm = !1, this.CameraDebugToolDrawFocusTargetLine = !1, this.CameraDebugToolDrawSpringArmEdgeRange = !1, this.CameraDebugToolDrawLockCameraMoveLine = !1, this.CameraDebugToolDrawSettlementCamera = !1, this.CameraDebugToolDrawCameraZone = !1, this.CameraDebugToolDrawCameraRotator = !1, this.UiCameraDebugToolEnabled = !1, this.CurrentCameraActor = void 0, this.CameraLocation = Vector_1.Vector.Create(), this.CameraRotator = Rotator_1.Rotator.Create(), this.CameraTransform = void 0, this.CameraDitherStartHideDistance = 0, this.NextFindStartHideDistanceTime = 0, this.dhe = void 0, this.Che = void 0, this.ghe = 0, this.fhe = void 0, this.phe = void 0, this.vhe = void 0, this.ei1 = void 0, this.Mhe = void 0, this.Ehe = new Array, this.She = new Array, this.yhe = new Array, this.CameraMovieModeController = void 0, this.Ihe = !1, this.The = void 0, this.Lhe = 1, this.rwa = 1, this.owa = new Map, this.nwa = this.rwa, this.CameraShakeInstanceId = -1, this.CameraShakeMap = new Map, this.Rhe = CAMERA_DEFAULT_SENSITIVITY, this.Uhe = CAMERA_DEFAULT_SENSITIVITY, this.Ahe = CAMERA_DEFAULT_SENSITIVITY, this.Phe = CAMERA_DEFAULT_SENSITIVITY, this.IsEnableSpecificCameraSensitivity = !1, this.SpecificCameraBaseYawSensitivity = 1, this.SpecificCameraBasePitchSensitivity = 1, this.SpecificCameraAimingYawSensitivity = 1, this.SpecificCameraAimingPitchSensitivity = 1, this.xhe = CAMERA_DEFAULT_REVERSE, this.whe = CAMERA_DEFAULT_REVERSE, this.Bhe = CAMERA_DEFAULT_REVERSE, this.bhe = CAMERA_DEFAULT_REVERSE, this.qhe = !0, this.Ghe = MOTION_BLUR_DEFAULT_VALUE, this.IsEnableResetFocus = !0, this.IsEnableSidestepCamera = !0, this.h6a = !0, this.CameraSettingFightAdditionArmLength = CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT, this.CameraSettingNormalAdditionArmLength = CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT, this.Nhe = void 0, this.Ohe = !0, this.l6a = new Set, this.WWu = 0, this.qQd = new Map, this.GQd = new PriorityQueue_1.PriorityQueue(CameraModel.CompareCameraSpecificLockIdPriority), this.DitherEntityGroups = new DisjointSet_1.DisjointSet, this.sZc = new Set, this.CHf = new Set, this.OnCameraViewTargetChanged = () => {
+        super(...arguments), this.AimAssistDebugDraw = !1, this.CameraDebugToolEnabled = !1, this.CameraDebugToolDrawRotator = !1, this.CameraDebugToolDrawCameraCollision = !1, this.CameraDebugToolDrawSpringArm = !1, this.CameraDebugToolDrawFocusTargetLine = !1, this.CameraDebugToolDrawSpringArmEdgeRange = !1, this.CameraDebugToolDrawLockCameraMoveLine = !1, this.CameraDebugToolDrawSettlementCamera = !1, this.CameraDebugToolDrawCameraZone = !1, this.CameraDebugToolDrawCameraRotator = !1, this.UiCameraDebugToolEnabled = !1, this.CurrentCameraActor = void 0, this.CameraLocation = Vector_1.Vector.Create(), this.CameraRotator = Rotator_1.Rotator.Create(), this.CameraTransform = void 0, this.CameraDitherStartHideDistance = 0, this.NextFindStartHideDistanceTime = 0, this.dhe = void 0, this.Che = void 0, this.ghe = 0, this.fhe = void 0, this.phe = void 0, this.vhe = void 0, this.ei1 = void 0, this.Mhe = void 0, this.Ehe = new Array, this.She = new Array, this.yhe = new Array, this.CameraMovieModeController = void 0, this.Ihe = !1, this.The = void 0, this.Lhe = 1, this.rwa = 1, this.owa = new Map, this.nwa = this.rwa, this.CameraShakeInstanceId = -1, this.CameraShakeMap = new Map, this.Rhe = CAMERA_DEFAULT_SENSITIVITY, this.Uhe = CAMERA_DEFAULT_SENSITIVITY, this.Ahe = CAMERA_DEFAULT_SENSITIVITY, this.Phe = CAMERA_DEFAULT_SENSITIVITY, this.IsEnableSpecificCameraSensitivity = !1, this.SpecificCameraBaseYawSensitivity = 1, this.SpecificCameraBasePitchSensitivity = 1, this.SpecificCameraAimingYawSensitivity = 1, this.SpecificCameraAimingPitchSensitivity = 1, this.xhe = CAMERA_DEFAULT_REVERSE, this.whe = CAMERA_DEFAULT_REVERSE, this.Bhe = CAMERA_DEFAULT_REVERSE, this.bhe = CAMERA_DEFAULT_REVERSE, this.qhe = !0, this.Ghe = MOTION_BLUR_DEFAULT_VALUE, this.IsEnableResetFocus = !0, this.IsEnableSidestepCamera = !0, this.h6a = !0, this.CameraSettingFightAdditionArmLength = CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT, this.CameraSettingNormalAdditionArmLength = CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT, this.Nhe = void 0, this.Ohe = !0, this.l6a = new Set, this.WWu = 0, this.qQd = new Map, this.GQd = new PriorityQueue_1.PriorityQueue(CameraModel.CompareCameraSpecificLockIdPriority), this.DitherEntityGroups = new DisjointSet_1.DisjointSet, this.sZc = new Set, this.wtg = new Set, this.OQf = -1, this.OnCameraViewTargetChanged = () => {
             this.LogicHideHeadEnabled && (2 === this.CameraMode ? this.SetHideHeadDisabled(!0, EHideHeadDisabledEnum.UI) : this.SetHideHeadDisabled(!1, EHideHeadDisabledEnum.UI), this.FightCamera?.LogicComponent?.ForceTickOutSide(), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly())
         }
     }
@@ -159,7 +159,7 @@ class CameraModel extends ModelBase_1.ModelBase {
         return this.FightCamera?.LogicComponent?.FinalCameraDistance ?? 0
     }
     get ViewHideHeadEnabled() {
-        return this.CHf.size <= 0 && 0 < this.sZc.size
+        return this.wtg.size <= 0 && 0 < this.sZc.size
     }
     get LogicHideHeadEnabled() {
         return 0 < this.sZc.size
@@ -168,14 +168,18 @@ class CameraModel extends ModelBase_1.ModelBase {
         var i = this.sZc.has(e);
         t && i || !t && !i || (t ? this.sZc.add(e) : (this.sZc.delete(e), Object.values(EHideHeadDisabledEnum).forEach(t => {
             this.SetHideHeadDisabled(!1, t)
-        })), this.pHf())
+        })), this.Ptg())
     }
     SetHideHeadDisabled(t, e) {
-        var i = this.CHf.has(e);
-        t && i || !t && !i || (t ? this.CHf.add(e) : this.CHf.delete(e), this.pHf())
+        var i = this.wtg.has(e);
+        t && i || !t && !i || (t ? this.wtg.add(e) : this.wtg.delete(e), this.Ptg())
     }
-    pHf() {
+    Ptg() {
         this.ViewHideHeadEnabled ? (this.FightCamera?.LogicComponent?.ContainsTag(1325052483) ? this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherUseHeadMaskHideEffect(!0) : this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherApplyHeadsOnly(), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherEffect(0, 1), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly(), this.FightCamera?.LogicComponent?.VehicleActorComponent?.EnterFirstPersonMode()) : (this.FightCamera?.LogicComponent?.ContainsTag(1325052483) ? this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherUseHeadMaskHideEffect(!1) : this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherApplyAll(), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherEffect(1, 1), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly(), this.FightCamera?.LogicComponent?.VehicleActorComponent?.ExitFirstPersonMode())
+    }
+    SetHidePlayer(t) {
+        var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
+        e?.Valid ? t ? this.OQf = e.DisableActor("LevelEventAdjustPlayerCamera.HidePlayer") : -1 !== this.OQf && e.EnableActor(this.OQf) : this.OQf = -1
     }
     SetCameraShakeModify(t) {
         this.Lhe = MathUtils_1.MathUtils.Clamp(t, CAMERA_SHAKE_MODIFIER_MIN, CAMERA_SHAKE_MODIFIER_MAX)
@@ -313,6 +317,12 @@ class CameraModel extends ModelBase_1.ModelBase {
     }
     StopMovieCamera(t = void 0, e = "外部调用,停止播放") {
         this.CameraMovieModeController && this.CameraMovieModeController.StopMovieCamera(t, e)
+    }
+    HasLockTarget() {
+        return !!this.FightCamera?.LogicComponent && !!this.FightCamera.LogicComponent.TargetEntity?.Valid && this.FightCamera.LogicComponent.IsTargetLocationValid
+    }
+    GetLockTargetLocation(t) {
+        return t.Reset(), !!this.HasLockTarget() && (t.DeepCopy(this.FightCamera.LogicComponent.TargetLocation), !0)
     }
     OnInit() {
         this.Che = EntitySystem_1.EntitySystem.Create(SequenceCamera_1.SequenceCamera, CAMERA_TICK_PRIORITY), EntitySystem_1.EntitySystem.Init(this.Che), EntitySystem_1.EntitySystem.Start(this.Che), EntitySystem_1.EntitySystem.Activate(this.Che), EntitySystem_1.EntitySystem.PostActive(this.Che), this.Che.SetTimeDilation(Time_1.Time.TimeDilation), this.dhe = EntitySystem_1.EntitySystem.Create(FightCamera_1.FightCamera, CAMERA_TICK_PRIORITY), EntitySystem_1.EntitySystem.Init(this.dhe), EntitySystem_1.EntitySystem.Start(this.dhe), EntitySystem_1.EntitySystem.Activate(this.dhe), EntitySystem_1.EntitySystem.PostActive(this.dhe), this.dhe.SetTimeDilation(Time_1.Time.TimeDilation), this.fhe = EntitySystem_1.EntitySystem.Create(WidgetCamera_1.WidgetCamera, CAMERA_TICK_PRIORITY), EntitySystem_1.EntitySystem.Init(this.fhe), EntitySystem_1.EntitySystem.Start(this.fhe), EntitySystem_1.EntitySystem.Activate(this.fhe), EntitySystem_1.EntitySystem.PostActive(this.fhe), this.fhe.SetTimeDilation(Time_1.Time.TimeDilation), this.phe = EntitySystem_1.EntitySystem.Create(SceneCamera_1.SceneCamera, CAMERA_TICK_PRIORITY), EntitySystem_1.EntitySystem.Init(this.phe), EntitySystem_1.EntitySystem.Start(this.phe), EntitySystem_1.EntitySystem.Activate(this.phe), EntitySystem_1.EntitySystem.PostActive(this.phe), this.phe.SetTimeDilation(Time_1.Time.TimeDilation), this.vhe = EntitySystem_1.EntitySystem.Create(OrbitalCamera_1.OrbitalCamera, CAMERA_TICK_PRIORITY), EntitySystem_1.EntitySystem.Init(this.vhe), EntitySystem_1.EntitySystem.Start(this.vhe), EntitySystem_1.EntitySystem.Activate(this.vhe), EntitySystem_1.EntitySystem.PostActive(this.vhe), this.vhe.SetTimeDilation(Time_1.Time.TimeDilation), Global_1.Global.CharacterCameraManager.CameraModifyCustomTimeDilation = Time_1.Time.TimeDilation, this.CameraTransform = new UE.TransformDouble, this.CameraMovieModeController = new CameraMovieModeController_1.CameraMovieModeController, this.CameraMovieModeController.Start();

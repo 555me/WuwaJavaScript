@@ -33,6 +33,9 @@ class VisionDetailDesc {
     GetNeedWarn() {
         return this.EquipSameMonster || this.EquipOverNeed
     }
+    GetIsFetterData() {
+        return 0 < this.FetterId
+    }
     static CreateEmptySkillDescData() {
         var t = new Array,
             i = new VisionDetailDesc;
@@ -219,8 +222,8 @@ class VisionDetailDescContentItem extends GridProxyAbstract_1.GridProxyAbstract 
                 i = !1;
             e.GreenActiveState && e.NewState && 0 < e.FetterId && (t = "Choose", i = !0), 0 < e.FetterId && !i && e.FetterData.ActiveState && (t = "Activate");
             var s = this.SPe.GetCurrentSequence();
-            void 0 !== s && t !== s && this.SPe.StopSequenceByKey(s, !1, !0), void 0 !== t && (t !== s ? this.SPe.PlayLevelSequenceByName(t) : this.SPe.ReplaySequenceByKey(t)), this.GetItem(10)?.SetUIActive(e.GetNeedWarn() && void 0 === t)
-        } else this.GetItem(10)?.SetUIActive(e.GetNeedWarn())
+            void 0 !== s && t !== s && this.SPe.StopSequenceByKey(s, !1, !0), void 0 !== t && (t !== s ? this.SPe.PlayLevelSequenceByName(t) : this.SPe.ReplaySequenceByKey(t)), this.GetItem(10)?.SetUIActive(e.GetNeedWarn() && !e.GetIsFetterData() && void 0 === t)
+        } else this.GetItem(10)?.SetUIActive(e.GetNeedWarn() && !e.GetIsFetterData())
     }
     s9i(t) {
         this.GetItem(0).SetUIActive(t.NeedActiveState || t.GetNeedWarn())
@@ -229,7 +232,7 @@ class VisionDetailDescContentItem extends GridProxyAbstract_1.GridProxyAbstract 
         t.NeedActiveState ? this.GetItem(2).SetUIActive(t.GreenActiveState) : t.GetNeedWarn() && this.GetItem(2).SetUIActive(!1)
     }
     a9i(t) {
-        t.GreenActiveState && !t.NewState && 0 < t.FetterId || t.GetNeedWarn() || t.GreenActiveState && t.SkillConfig ? this.GetItem(1).SetUIActive(!1) : this.GetItem(1).SetUIActive(!0)
+        t.GreenActiveState && !t.NewState && 0 < t.FetterId || t.GetNeedWarn() && !t.GetIsFetterData() || t.GreenActiveState && t.SkillConfig ? this.GetItem(1).SetUIActive(!1) : this.GetItem(1).SetUIActive(!0)
     }
     Hxt(e) {
         if (0 < e.FetterId) {

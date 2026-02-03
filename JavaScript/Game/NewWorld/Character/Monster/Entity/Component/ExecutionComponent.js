@@ -27,7 +27,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
 let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.ytn = void 0, this.Itn = void 0, this.vzi = void 0, this.Ttn = void 0, this.Ltn = (e, t) => {
-            var o = this.Entity.GetComponent(207);
+            var o = this.Entity.GetComponent(209);
             o ? (this.vzi = o.GetInteractController(), this.vzi ? t ? this.Dtn() ? this.Rtn() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "队伍内没有符合处决条件的角色") : this.Itn && (this.vzi.RemoveClientInteractOption(this.Itn), this.Itn = void 0) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find interactController")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find PawnInteractNewComponent")
         }
     }
@@ -35,7 +35,7 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         return !0
     }
     OnActivate() {
-        var e = this.Entity.GetComponent(215),
+        var e = this.Entity.GetComponent(217),
             t = this.Entity.GetComponent(0),
             o = t.GetMonsterComponent().FightConfigId;
         this.Ttn = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(o), this.ytn = e.ListenForTagAddOrRemove(-121513115, this.Ltn), this.ytn = e.ListenForTagAddOrRemove(-450292135, (e, t) => {
@@ -152,21 +152,21 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         return t?.IsMyRole() ? !t.IsDead() || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Execution_Error_Die"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "Execution character is dead!", ["CreatureDataId", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Execution character is not Player!", ["CreatureDataId", e]), !1)
     }
     xtn(e, t) {
-        t = e.GetComponent(41)?.BeginSkill(t.ExecutionSkillId, {
+        t = e.GetComponent(43)?.BeginSkill(t.ExecutionSkillId, {
             Reason: "ExecutionComponent.UseExecutionSkill"
         });
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "触发处决技能！", ["触发者", e.Id], ["处决对象", this.Entity.Id], ["是否成功执行", t]), t ?? !1
     }
     wtn(e) {
-        e = e.GetComponent(183);
+        e = e.GetComponent(185);
         e?.AddBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff, {
             InstigatorId: e?.CreatureDataId,
             Reason: "处决换人"
         })
     }
     btn(e) {
-        e.GetComponent(183)?.RemoveBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff, -1, "处决换人失败")
+        e.GetComponent(185)?.RemoveBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff, -1, "处决换人失败")
     }
 };
-ExecutionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(91)], ExecutionComponent), exports.ExecutionComponent = ExecutionComponent;
+ExecutionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(93)], ExecutionComponent), exports.ExecutionComponent = ExecutionComponent;
 //# sourceMappingURL=ExecutionComponent.js.map

@@ -20,20 +20,20 @@ const UE = require("ue"),
     MotorcycleTogetherRoleItem_1 = require("./Components/MotorcycleTogetherRoleItem");
 class MotorcycleTogetherView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.qof = void 0, this.Flo = void 0, this.DLu = void 0, this.zo_ = 0, this.Nmf = void 0, this.Oof = e => {
+        super(...arguments), this.lqe = void 0, this.raf = void 0, this.Flo = void 0, this.DLu = void 0, this.zo_ = 0, this.s0f = void 0, this.oaf = e => {
             this.HLu(e)
         }, this.I2i = () => {
             var e = new MotorcycleTogetherRoleItem_1.MotorcycleTogetherRoleItem;
-            return e.OnClickToggleCallBack = this.tbl, e.IsToggleSelectOn = this.Gof, e
+            return e.OnClickToggleCallBack = this.tbl, e.IsToggleSelectOn = this.naf, e
         }, this.tbl = (e, t, i) => {
-            this.Flo.DeselectCurrentGridProxy(), e ? (this.zo_ = t, this.Flo.SelectGridProxy(i, !1)) : this.zo_ = 0, this.Fof()
-        }, this.Gof = e => this.zo_ === e, this.L3e = () => {
+            this.Flo.DeselectCurrentGridProxy(), e ? (this.zo_ = t, this.Flo.SelectGridProxy(i, !1)) : this.zo_ = 0, this.saf()
+        }, this.naf = e => this.zo_ === e, this.L3e = () => {
             var e;
             ModelManager_1.ModelManager.ShipTogetherModel.IsInMovieRideSharingMode && (e = ModelManager_1.ModelManager.ShipTogetherModel.RiderSharingRoleId, 0 !== this.zo_ && this.zo_ !== e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassenger, this.zo_, 1) : 0 === this.zo_ && 0 !== e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, -1, -1), this.CloseMe())
         }, this.DSi = () => {
-            ModelManager_1.ModelManager.ShipTogetherModel?.RiderSharingState && ModelManager_1.ModelManager.ShipTogetherModel.IsInMovieRideSharingMode && void 0 === this.Nmf && this.Vmf()
-        }, this.bmf = (e, t) => {
-            this.Nmf?.SetResult(), this.Nmf = void 0, e || this.CloseMe()
+            ModelManager_1.ModelManager.ShipTogetherModel?.RiderSharingState && ModelManager_1.ModelManager.ShipTogetherModel.IsInMovieRideSharingMode && void 0 === this.s0f && this.a0f()
+        }, this.$gf = (e, t) => {
+            this.s0f?.SetResult(), this.s0f = void 0, e || this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -52,20 +52,20 @@ class MotorcycleTogetherView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.I2i, !0), this.qof = new AreaSwitchGroupItem_1.AreaSwitchGroupItem, this.qof.OnSwitchCallBack = this.Oof, await this.qof.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetButton(4).GetOwner()), this.DLu.SetFunction(this.L3e), this.fA_()
+        }), this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.I2i, !0), this.raf = new AreaSwitchGroupItem_1.AreaSwitchGroupItem, this.raf.OnSwitchCallBack = this.oaf, await this.raf.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetButton(4).GetOwner()), this.DLu.SetFunction(this.L3e), this.fA_()
     }
     fA_() {
         var e, t = [...MotorRoleCategoryAll_1.configMotorRoleCategoryAll.GetConfigList() ?? []].sort((e, t) => e.SortId - t.SortId).map(e => e.Id);
         this.zo_ = ModelManager_1.ModelManager.ShipTogetherModel.RiderSharingRoleId;
         let i = 0;
-        0 !== this.zo_ && (e = VehicleRidingRolesById_1.configVehicleRidingRolesById.GetConfig(this.zo_)) && (i = e.RegionId), this.qof.RefreshAreaList(t, i)
+        0 !== this.zo_ && (e = VehicleRidingRolesById_1.configVehicleRidingRolesById.GetConfig(this.zo_)) && (i = e.RegionId), this.raf.RefreshAreaList(t, i)
     }
     OnBeforeShow() {}
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, this.bmf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, this.$gf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, this.bmf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, this.$gf)
     }
     HLu(e) {
         var t, i = ModelManager_1.ModelManager.RoleModel.GetRoleList();
@@ -81,14 +81,14 @@ class MotorcycleTogetherView extends UiViewBase_1.UiViewBase {
         r.RootUIComp.SetUIActive(i), i && (r.StopMovement(), this.Flo.RefreshByData(o, !1, () => {
             var e;
             this.zo_ <= 0 || (e = o.findIndex(e => e.GetRoleId() === this.zo_)) < 0 ? this.Flo.ScrollToGridIndex(0) : (this.Flo.ScrollToGridIndex(e), this.Flo.DeselectCurrentGridProxy(), this.Flo.SelectGridProxy(e, !1))
-        }, !0)), this.Fof()
+        }, !0)), this.saf()
     }
-    Fof() {
+    saf() {
         var e = 0 !== this.zo_;
         this.DLu.SetLocalTextNew(e ? "MotorSharingRide_Button01" : "MotorSharingRide_Button02")
     }
-    async Vmf() {
-        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, ModelManager_1.ModelManager.ShipTogetherModel?.MotorSharingRideBlackScreenLoad), ModelManager_1.ModelManager.ShipTogetherModel?.RiderSharingState && (this.Nmf = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeRequest, !1, !1), await this.Nmf.Promise, await TimerSystem_1.GameplayTimerSystem.Wait(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingRideBlackScreenQuit * MathUtils_1.MathUtils.SecondToMillisecond)), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0)
+    async a0f() {
+        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, ModelManager_1.ModelManager.ShipTogetherModel?.MotorSharingRideBlackScreenLoad), ModelManager_1.ModelManager.ShipTogetherModel?.RiderSharingState && (this.s0f = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeRequest, !1, !1), await this.s0f.Promise, await TimerSystem_1.GameplayTimerSystem.Wait(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingRideBlackScreenQuit * MathUtils_1.MathUtils.SecondToMillisecond)), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0)
     }
 }
 exports.MotorcycleTogetherView = MotorcycleTogetherView;

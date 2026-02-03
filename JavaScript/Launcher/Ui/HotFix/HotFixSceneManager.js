@@ -4,13 +4,14 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.HotFixSceneManager = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
+    LauncherEnum_1 = require("../../Define/LauncherEnum"),
     LauncherLog_1 = require("../../Util/LauncherLog"),
     LauncherResourceLib_1 = require("../../Util/LauncherResourceLib"),
-    LauncherEnum_1 = require("../../Define/LauncherEnum"),
     BLACK_SEQUENCE = "/Game/Aki/HotPatch/Sequence/XuanJue1_Black.XuanJue1_Black",
     HOTPATCH_START_SEQUENCE = "/Game/Aki/HotPatch/Sequence/XuanJue1_Sky.XuanJue1_Sky",
     HOTPATCH_BGM = "/Game/Aki/WwiseAudio/Events/play_login_bgm.play_login_bgm",
-    SEQUNCE_CAMERA_NAME = new UE.FName("SequenceCamera");
+    SEQUNCE_CAMERA_NAME = new UE.FName("SequenceCamera"),
+    HOTPATCH_BGM_FADE_TIME = 1500;
 class HotFixSceneManager {
     constructor() {
         this.RSr = void 0, this.Myr = void 0
@@ -44,7 +45,7 @@ class HotFixSceneManager {
         LauncherLog_1.LauncherLog.Info("热更场景结束")
     }
     static StopHotPatchBgm() {
-        HotFixSceneManager.hKe && (UE.AkGameplayStatics.ExecuteActionOnEvent(HotFixSceneManager.hKe, 0, void 0), HotFixSceneManager.hKe = void 0), HotFixSceneManager.Syr && (HotFixSceneManager.Syr = void 0), LauncherLog_1.LauncherLog.Info("背景音乐销毁", ["path", HOTPATCH_BGM])
+        HotFixSceneManager.hKe && (UE.AkGameplayStatics.ExecuteActionOnEvent(HotFixSceneManager.hKe, 0, void 0, HOTPATCH_BGM_FADE_TIME), HotFixSceneManager.hKe = void 0), HotFixSceneManager.Syr && (HotFixSceneManager.Syr = void 0), LauncherLog_1.LauncherLog.Info("背景音乐销毁", ["path", HOTPATCH_BGM])
     }
     PlayHotPatchBgm() {
         LauncherResourceLib_1.LauncherResourceLib.LoadAsync(HOTPATCH_BGM, UE.AkAudioEvent, e => {

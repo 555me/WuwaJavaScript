@@ -1,5 +1,5 @@
 "use strict";
-var EEntityActorLoadMode, EActorDeleteMode, EActionDisabledType, ETreeNodeDisabledType, EMaximumDisplayCountInSelector, ERecentSelectRecordMode, EEditorLoginAccountType, EEditorLaunchMode, EPackageServerType, EEditorSearchMode, ESyncBlockContext, EAreaConflictSelector, EEntityAssignPriority;
+var EEntityActorLoadMode, EActorDeleteMode, EActionDisabledType, ETreeNodeDisabledType, EMaximumDisplayCountInSelector, ERecentSelectRecordMode, EEditorLoginAccountType, EEditorLaunchMode, EEditorFullDataMode, EPackageServerType, EEditorSearchMode, ESyncBlockContext, EAreaConflictSelector, EEntityAssignPriority;
 
 function getEntityActorLoadModeName(e) {
     return exports.actorLoadOptions[e]
@@ -20,7 +20,7 @@ function createDefaultDeployConfig() {
 }
 Object.defineProperty(exports, "__esModule", {
         value: !0
-    }), exports.EEntityAssignPriority = exports.EAreaConflictSelector = exports.ESyncBlockContext = exports.EEditorSearchMode = exports.EPackageServerType = exports.EEditorLaunchMode = exports.EEditorLoginAccountType = exports.ERecentSelectRecordMode = exports.defaultEditorArgConfig = exports.EMaximumDisplayCountInSelector = exports.ETreeNodeDisabledType = exports.EActionDisabledType = exports.createDefaultDeployConfig = exports.EActorDeleteMode = exports.getEntityActorLoadModeName = exports.actorLoadOptions = exports.EEntityActorLoadMode = exports.multiplyValue = exports.EDITOR_SAVE_CONFIG_PATH = exports.MAX_MAP_SIZE = exports.GRID_SIZE = exports.WORLD_PARTITION_MAP_SIZE = exports.WORLD_PARTITION_BOUNDS_SIZE = void 0, exports.WORLD_PARTITION_BOUNDS_SIZE = 50400, exports.WORLD_PARTITION_MAP_SIZE = 64 * exports.WORLD_PARTITION_BOUNDS_SIZE, exports.GRID_SIZE = 85e3, exports.MAX_MAP_SIZE = Math.ceil(exports.WORLD_PARTITION_MAP_SIZE / exports.GRID_SIZE) * exports.GRID_SIZE, exports.EDITOR_SAVE_CONFIG_PATH = "Saved/Editor/JsonConfig/EditorSaveConfig.json", exports.multiplyValue = null,
+    }), exports.EEntityAssignPriority = exports.EAreaConflictSelector = exports.ESyncBlockContext = exports.EEditorSearchMode = exports.EPackageServerType = exports.EEditorFullDataMode = exports.EEditorLaunchMode = exports.EEditorLoginAccountType = exports.ERecentSelectRecordMode = exports.defaultEditorArgConfig = exports.EMaximumDisplayCountInSelector = exports.ETreeNodeDisabledType = exports.EActionDisabledType = exports.createDefaultDeployConfig = exports.EActorDeleteMode = exports.getEntityActorLoadModeName = exports.actorLoadOptions = exports.EEntityActorLoadMode = exports.multiplyValue = exports.EDITOR_SAVE_CONFIG_PATH = exports.MAX_MAP_SIZE = exports.GRID_SIZE = exports.WORLD_PARTITION_MAP_SIZE = exports.WORLD_PARTITION_BOUNDS_SIZE = void 0, exports.WORLD_PARTITION_BOUNDS_SIZE = 50400, exports.WORLD_PARTITION_MAP_SIZE = 64 * exports.WORLD_PARTITION_BOUNDS_SIZE, exports.GRID_SIZE = 85e3, exports.MAX_MAP_SIZE = Math.ceil(exports.WORLD_PARTITION_MAP_SIZE / exports.GRID_SIZE) * exports.GRID_SIZE, exports.EDITOR_SAVE_CONFIG_PATH = "Saved/Editor/JsonConfig/EditorSaveConfig.json", exports.multiplyValue = null,
     function(e) {
         e.Self = "Self", e.ParentChild = "ParentChild", e.SizeCell = "SizeCell", e.WpCell = "WpCell"
     }(EEntityActorLoadMode = exports.EEntityActorLoadMode || (exports.EEntityActorLoadMode = {})), exports.actorLoadOptions = {
@@ -59,6 +59,9 @@ Object.defineProperty(exports, "__esModule", {
     function(e) {
         e.PIE = "PIE", e.Attach = "Attach", e.Package = "Package（不可用）"
     }(EEditorLaunchMode = exports.EEditorLaunchMode || (exports.EEditorLaunchMode = {})),
+    function(e) {
+        e.ON = "开启", e.OFF = "关闭", e.DEFAULT = "自动"
+    }(EEditorFullDataMode = exports.EEditorFullDataMode || (exports.EEditorFullDataMode = {})),
     function(e) {
         e.Package = "Package", e.Local = "Local"
     }(EPackageServerType = exports.EPackageServerType || (exports.EPackageServerType = {})),

@@ -10,7 +10,7 @@ const UE = require("ue"),
     MotorcycleTechTreeLevelItem_1 = require("./MotorcycleTechTreeLevelItem");
 class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.acf = () => {
+        super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.omf = () => {
             this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
         }
     }
@@ -28,7 +28,7 @@ class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
             [8, UE.UIItem],
             [10, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.acf]
+            [0, this.omf]
         ]
     }
     OnStart() {
@@ -50,8 +50,8 @@ class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
                 h = this.GetSprite(9),
                 n = this.GetTexture(2),
                 c = this.GetItem(6),
-                s = (o.SetUIActive(!1), h.SetUIActive(!1), c.SetUIActive(!1), this.GetItem(10).SetUIActive(s), this.GetItem(5).SetUIActive(s), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
-                l = (i ? (o.SetUIActive(!0), h.SetUIActive(!1), c.SetUIActive(a && s)) : r && (i = e.NodeLevel >= t.TechLv.length, o.SetUIActive(!0), h.SetUIActive(!0), c.SetUIActive(!i && s), n.SetChangeColor(!0, n.changeColor)), e.NodeLevel),
+                s = (o.SetUIActive(!1), h.SetUIActive(!1), n.SetChangeColor(!1, n.changeColor), c.SetUIActive(!1), this.GetItem(10).SetUIActive(s), this.GetItem(5).SetUIActive(s), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
+                l = (i ? (o.SetUIActive(!0), h.SetUIActive(!1), c.SetUIActive(a && s)) : r && (i = e.NodeLevel >= t.TechLv.length, o.SetUIActive(!0), h.SetUIActive(!0), n.SetChangeColor(!0, n.changeColor), c.SetUIActive(!i && s)), e.NodeLevel),
                 M = [];
             for (let e = 0; e < t.TechLv.length; e++) {
                 var u = {
@@ -65,7 +65,7 @@ class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     SelectNode() {
-        this.acf()
+        this.omf()
     }
 }
 exports.MotorcycleTechTreeComNodeItem = MotorcycleTechTreeComNodeItem;

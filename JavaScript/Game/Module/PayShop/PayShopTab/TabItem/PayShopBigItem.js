@@ -17,19 +17,20 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     PayShopGoods_1 = require("../../PayShopData/PayShopGoods"),
     PayShopDefine_1 = require("../../PayShopDefine"),
+    PayShopExtraTagItem_1 = require("./PayShopExtraTagItem"),
     PayShopTagItem_1 = require("./PayShopTagItem"),
     NORMALCOLOR = "000000FF",
     REDCOLOR = "BA5C59FF";
 class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.U71 = void 0, this.B71 = new Map, this.G3i = void 0, this.C3i = !1, this.E3i = 0, this.k71 = !0, this.O71 = 0, this.ckn = "", this.q71 = 0, this.R3i = () => {
+        super(...arguments), this.Pe = void 0, this.U71 = void 0, this.B71 = new Map, this.G3i = void 0, this.C3i = !1, this.E3i = 0, this.k71 = !0, this.O71 = 0, this.ckn = "", this.q71 = 0, this.mGg = () => {}, this.JGg = void 0, this.R3i = () => {
             this.Pe && this.IsUiActiveInHierarchy() && (this.RefreshCommonItem(), this.RefreshRechargeItem(), this.G71(), this.iFi(), this.pJd(), this.F71(), this.RefreshRedDot(), this.Pe instanceof PayShopGoods_1.PayShopGoods) && (this.N71(this.Pe) || this.V71(this.Pe)) && this.TryEmitRefreshTips()
         }, this.USe = t => {
             this.Pe instanceof PayShopGoods_1.PayShopGoods || t.PayItemId !== this.Pe.PayItemId || (this.Pe.CanSpecialBonus = !1, this.Refresh(this.Pe, !1, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 充值成功,道具到账", ["订单号", t.OrderId], ["道具id", t.ItemId], ["道具数量", t.ItemCount]))
         }, this.j71 = () => {
             HelpController_1.HelpController.OpenHelpById(PayShopDefine_1.MONTH_CARD_HELP_ID)
         }, this.jbe = () => {
-            this.Pe instanceof PayItemDefine_1.PayItemData ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击充值", ["Id", this.Pe.PayItemId]), PayItemController_1.PayItemController.SdkPay(this.Pe.PayItemId)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击商品", ["Id", this.Pe.GetGoodsData().Id]), ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe))
+            this.Pe instanceof PayItemDefine_1.PayItemData ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击充值", ["Id", this.Pe.PayItemId]), PayItemController_1.PayItemController.SdkPay(this.Pe.PayItemId), this.mGg(this.Pe)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击商品", ["Id", this.Pe.GetGoodsData().Id]), ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe))
         }
     }
     OnRegisterComponent() {
@@ -65,15 +66,18 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
     OnBeforeShow() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPayItemSuccess, this.USe)
     }
+    SetOnClickRechargeCallback(t) {
+        this.mGg = t
+    }
     Refresh(t, i, e) {
         var s;
         t && ((this.Pe = t) instanceof PayShopGoods_1.PayShopGoods ? (this.U71 = t.ConvertToPayShopBaseSt(), s = t.GetCountDownData(), this.k71 = 0 !== s[2], this.O71 = s[0], this.C3i = t.HasDiscount(), this.E3i = t.GetDiscountNew()) : this.U71 = ModelManager_1.ModelManager.PayItemModel.ConvertPayItemDataToPayShopItemBaseSt(t), this.GetText(3).SetText(this.U71.ItemName), s = this.GetTexture(2), "" !== this.U71.StageImage ? (t = this.U71.StageImage, this.SetTextureByPath(t, s)) : this.SetItemIcon(s, this.U71.ItemId), t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(this.U71.Quality), this.SetTextureByPath(t.PayShopQualityTexture, this.GetTexture(1)), this.GetUiNiagara(14)?.SetUIActive(this.U71.Quality === PayShopDefine_1.GOLD_QUALITY), this.GetUiNiagara(15)?.SetUIActive(this.U71.Quality === PayShopDefine_1.GOLD_QUALITY), s = ConfigManager_1.ConfigManager.PayShopConfig.GetMonthCardShopId(), this.GetButton(7).RootUIComp.SetUIActive(this.U71.Id === s), t = this.GetTexture(13), s = this.U71.PriceData, this.U71.IsDirect || 0 === s.NowPrice ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, s.CurrencyId)), this.G71(), this.iFi(), this.pJd(), this.F71(), this.RefreshRedDot(), this.RefreshCommonItem(), this.RefreshRechargeItem())
     }
     RefreshCommonItem() {
-        !this.Pe || this.Pe instanceof PayItemDefine_1.PayItemData || (this.$71(this.Pe), this.H71(this.Pe), this.U3i(this.Pe), this.B2t(this.Pe))
+        !this.Pe || this.Pe instanceof PayItemDefine_1.PayItemData || (this.$71(this.Pe), this.H71(this.Pe), this.U3i(this.Pe), this.B2t(this.Pe), this.fqg(this.Pe))
     }
     RefreshRechargeItem() {
-        !this.Pe || this.Pe instanceof PayShopGoods_1.PayShopGoods || this.W71(this.Pe)
+        !this.Pe || this.Pe instanceof PayShopGoods_1.PayShopGoods || (this.W71(this.Pe), this.kxg(this.Pe))
     }
     U3i(e) {
         var t;
@@ -83,6 +87,12 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
                 i = (t?.SetText(StringUtils_1.StringUtils.Format("+{0}%", i.toString())), e.IsLimitGoods() && e.IsSoldOut() || !e.IfCanBuy());
             t?.SetMaskVisible(i)
         }))
+    }
+    fqg(t) {
+        this.Q71(12, t.GetIfShowTotalTopUpScore(), () => {})
+    }
+    kxg(t) {
+        this.Q71(12, t.GetIfShowTotalTopUpScore(), () => {})
     }
     B2t(t) {
         var t = t.GetCountDownData(),
@@ -128,10 +138,21 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
         ModelManager_1.ModelManager.PayShopModel.BusinessCompliance ? (i = 0 < (t = this.U71.GachaAverageCount ? this.U71.GachaAverageCount() : 0), this.GetItem(17).SetUIActive(i), i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "DisclaimerNumText", t.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(19), "DisclaimerText", this.U71.GachaPrice ? this.U71.GachaPrice() : ""))) : this.GetItem(17).SetUIActive(!1)
     }
     Q71(t, i, e, s = !0) {
-        var h, r = this.B71.get(t);
-        i && !r && (h = new PayShopTagItem_1.PayShopTagItem, this.B71.set(t, h), t = PayShopDefine_1.payShopTagTypeToResourceId[t], s = s ? this.GetItem(12) : this.GetItem(11), h.CreateThenShowByResourceIdAsync(t, s).then(() => {
-            e()
-        })), r?.SetUiActive(i), e()
+        var h = this.B71.get(t);
+        i && !h && (this.JGg = this.zGg(t, e, s)), h?.SetUiActive(i), h instanceof PayShopExtraTagItem_1.PayShopExtraTagItem && i && h.Refresh(this.Pe), e()
+    }
+    async zGg(t, i, e = !0) {
+        if (this.JGg && await this.JGg, !this.B71.get(t)) {
+            var s = new(PayShopDefine_1.payShopTagTypeToExtraConstructor.get(t) ?? PayShopTagItem_1.PayShopTagItem),
+                t = (this.B71.set(t, s), PayShopDefine_1.payShopTagTypeToResourceId[t]),
+                e = e ? this.GetItem(12) : this.GetItem(11);
+            await s.CreateThenShowByResourceIdAsync(t, e), s instanceof PayShopExtraTagItem_1.PayShopExtraTagItem && s.Refresh(this.Pe);
+            for (const r of PayShopDefine_1.payShopTagSortList) {
+                var h = this.B71.get(r);
+                h && h.GetRootItem().SetAsLastHierarchy()
+            }
+        }
+        i()
     }
     G71() {
         var t = this.GetText(6),

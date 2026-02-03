@@ -34,7 +34,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         this.GetVerticalLayout(7).RootUIComp.SetUIActive(e)
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.LayoutContext.MarkItem = e, this.UpdateEnableFastMoveLayout(), this.UpdateMultiMap(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDownStateIcon(this.LayoutContext), this.UpdateTopRightIconActive(), this.UpdateDeliveryPropLayout() || this.UpdateMoraleFlagReward(e), 1 === e.MarkConfig.RelativeType && this.Dkf(e)
+        this.LayoutContext.MarkItem = e, this.UpdateEnableFastMoveLayout(), this.UpdateMultiMap(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDownStateIcon(this.LayoutContext), this.UpdateTopRightIconActive(), this.UpdateDeliveryPropLayout() || this.UpdateMoraleFlagReward(e), 1 === e.MarkConfig.RelativeType && this.R3f(e)
     }
     UpdateMoraleFlagReward(e) {
         !e.IsMoraleFlag() || !(e = ModelManager_1.ModelManager.MoraleModel?.GetFlagDataByMarkId(e.MarkId)) || (e = e.Config.BoxRewardId) <= 0 || (this.hDu(!0), this.GetItem(8).SetUIActive(!0), this.RewardsView?.RebuildRewardsByData(this.GetItemListByDropId(e)), this.RewardsView?.SetTitleNewTxt("Morale_title_18"))
@@ -70,7 +70,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         var e;
         this.RewardsView || (this.RewardsView = new RewardItemBar_1.RewardItemBar, e = this.GetItem(8).GetOwner(), await this.RewardsView.CreateThenShowByActorAsync(e))
     }
-    Dkf(i) {
+    R3f(i) {
         var t = i.MarkConfig.RelativeId;
         if (ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(t)) {
             t = i.MarkItemEntity.GamePlay.GameplayDropPreviewItemList;

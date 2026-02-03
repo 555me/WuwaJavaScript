@@ -9,7 +9,7 @@ const CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonPa
     ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class CommonTouchUiEditDataFacade {
     constructor() {
-        this.hs = 0, this.NQ = new Map, this.wZt = void 0, this.n_f = void 0, this.MinTouchMoveDifference = 0, this.MaxTouchMoveDifference = 0, this.MaxTouchMoveValue = 0, this.MinTouchMoveValue = 0, this.ControlScaleRate = 0, this.oJc = e => {
+        this.hs = 0, this.NQ = new Map, this.wZt = void 0, this.Ccf = void 0, this.MinTouchMoveDifference = 0, this.MaxTouchMoveDifference = 0, this.MaxTouchMoveValue = 0, this.MinTouchMoveValue = 0, this.ControlScaleRate = 0, this.oJc = e => {
             if (e.THc)
                 for (const r of e.THc) {
                     var t = r.s5n,
@@ -30,16 +30,16 @@ class CommonTouchUiEditDataFacade {
         }
     }
     Init() {
-        this.MinTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MinTouchMoveDifference"), this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTouchMoveDifference"), this.MaxTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MaxTouchMoveValue"), this.MinTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MinTouchMoveValue"), this.ControlScaleRate = CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), Net_1.Net.Register(24830, this.oJc)
+        this.MinTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MinTouchMoveDifference"), this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTouchMoveDifference"), this.MaxTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MaxTouchMoveValue"), this.MinTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MinTouchMoveValue"), this.ControlScaleRate = CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), Net_1.Net.Register(20720, this.oJc)
     }
     Clear() {
-        this.NQ.clear(), this.wZt = void 0, Net_1.Net.UnRegister(24830)
+        this.NQ.clear(), this.wZt = void 0, Net_1.Net.UnRegister(20720)
     }
     SetGroup(e) {
-        this.hs = e, this.wZt = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigListByEditGroup(this.hs), this.n_f = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetGroupConfigById(this.hs)
+        this.hs = e, this.wZt = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigListByEditGroup(this.hs), this.Ccf = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetGroupConfigById(this.hs)
     }
     GetGroupConfig() {
-        return this.n_f
+        return this.Ccf
     }
     GetResIdList() {
         var e = new Set;
@@ -86,8 +86,8 @@ class CommonTouchUiEditDataFacade {
             I8n: o.HierarchyIndex
         }));
         e = Protocol_1.Aki.Protocol.oHc.create();
-        e.v8n = t, Net_1.Net.Call(29996, e, e => {
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18091)
+        e.v8n = t, Net_1.Net.Call(20627, e, e => {
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26958)
         })
     }
     GetData(e, t) {

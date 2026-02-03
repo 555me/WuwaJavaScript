@@ -68,7 +68,7 @@ class TrackedMarkForTower extends TrackedMark_1.TrackedMark {
             if (!t) return;
             t = t.Entity;
             if (!t) return;
-            if (this.$te = t.GetComponent(182), !this.$te) return
+            if (this.$te = t.GetComponent(184), !this.$te) return
         }
         var i, e, t = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
         t >= this.zna || (i = t / this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n), this.GetSprite(0).SetFillAmount(i), this.bnt(5), e = this.GetSprite(3).GetFillAmount(), this.Zna(), this.isa(e, i), this.zna = t)

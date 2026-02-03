@@ -43,13 +43,13 @@ const UE = require("ue"),
     MOVE_VECTOR_CACHE_TIME = 100;
 let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Bhh = void 0, this.ActorComp = void 0, this.PerformComp = void 0, this.TagComp = void 0, this.MoveDirectionDistanceMin = 0, this.MoveDirectionDistanceMax = 0, this.MovementDirectionAngleThreshold = 0, this.InputEvents = new Array, this.InputCaches = new Array, this.AxisValues = new Map, this.NextFrameClear = !1, this.InputGroup = void 0, this.HoldConfigs = new Map, this.CacheTimes = new Map, this.MoveVectorCache = Vector_1.Vector.Create(), this.MoveDirectionCache = Vector_1.Vector.Create(), this.WorldMoveDirectionCache = Vector_1.Vector.Create(), this.LastMovementInputTime = INVALID_INPUT_TIME, this.TagEventJump = void 0, this.TagEventClimb = void 0, this.TagEventAttack = void 0, this.TagEventDodge = void 0, this.TagEventSkill = void 0, this.TagEventVision1 = void 0, this.TagEventUltimateSkill = void 0, this.TagEventVision2 = void 0, this.TagEventLock = void 0, this.TagEventAim = void 0, this.TagEventMove = void 0, this.PassengerInputForbidTagArray = new Array, this.TempVector = Vector_1.Vector.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.TempQuat = Quat_1.Quat.Create(), this.TempQuat2 = Quat_1.Quat.Create(), this.VehicleType = "Gongduola", this.IsEnableLongPressLeave = !1, this.LongPressLeaveCondition = !1, this.InvalidHoldTime = 0, this.ForwardInputCurve = void 0, this.vZf = 0, this.WLm = t => {
+        super(...arguments), this.Bhh = void 0, this.ActorComp = void 0, this.PerformComp = void 0, this.TagComp = void 0, this.MoveDirectionDistanceMin = 0, this.MoveDirectionDistanceMax = 0, this.MovementDirectionAngleThreshold = 0, this.InputEvents = new Array, this.InputCaches = new Array, this.AxisValues = new Map, this.NextFrameClear = !1, this.InputGroup = void 0, this.HoldConfigs = new Map, this.CacheTimes = new Map, this.MoveVectorCache = Vector_1.Vector.Create(), this.MoveDirectionCache = Vector_1.Vector.Create(), this.WorldMoveDirectionCache = Vector_1.Vector.Create(), this.LastMovementInputTime = INVALID_INPUT_TIME, this.TagEventJump = void 0, this.TagEventClimb = void 0, this.TagEventAttack = void 0, this.TagEventDodge = void 0, this.TagEventSkill = void 0, this.TagEventVision1 = void 0, this.TagEventUltimateSkill = void 0, this.TagEventVision2 = void 0, this.TagEventLock = void 0, this.TagEventAim = void 0, this.TagEventMove = void 0, this.PassengerInputForbidTagArray = new Array, this.TempVector = Vector_1.Vector.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.TempQuat = Quat_1.Quat.Create(), this.TempQuat2 = Quat_1.Quat.Create(), this.VehicleType = "Gongduola", this.IsEnableLongPressLeave = !1, this.LongPressLeaveCondition = !1, this.InvalidHoldTime = 0, this.ForwardInputCurve = void 0, this.Cyg = 0, this.gPm = t => {
             this.IsEnableLongPressLeave && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillLongPressEnd, t)
-        }, this.QLm = t => {
+        }, this.CPm = t => {
             this.IsEnableLongPressLeave && (this.LongPressLeaveCondition = !0, this.InvalidHoldTime = 0, this.CheckIfCanLeave()) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillLongPressStart, t)
         }, this.W$a = new Set, this.OnEnterVehicle = t => {
             var e;
-            t.IsRolePassenger(!0) && (this.RegisterInputHandler(), this.SetVehicleRelatedInputEnable(t.PassengerEntity, !1), this.SetVehicleType(t.VehicleType), t.IsDriver || (this.SetVehicleRelatedInputEnable(this.Entity, !1), (e = this.Entity.GetComponent(215))?.RemoveTag(-469423249), e?.RemoveTag(-1802431900)), this.OnEnterOrLeaveVehicle(t, !0))
+            t.IsRolePassenger(!0) && (this.RegisterInputHandler(), this.SetVehicleRelatedInputEnable(t.PassengerEntity, !1), this.SetVehicleType(t.VehicleType), t.IsDriver || (this.SetVehicleRelatedInputEnable(this.Entity, !1), (e = this.Entity.GetComponent(217))?.RemoveTag(-469423249), e?.RemoveTag(-1802431900)), this.OnEnterOrLeaveVehicle(t, !0))
         }, this.OnLeaveVehicle = t => {
             t.IsRolePassenger(!0) && (this.UnRegisterInputHandler(), this.SetVehicleRelatedInputEnable(t.PassengerEntity, !0), t.IsDriver ? this.ActorComp.ClearInput() : this.SetVehicleRelatedInputEnable(this.Entity, !0), this.OnEnterOrLeaveVehicle(t, !1))
         }, this.TestInputEvent = []
@@ -61,19 +61,19 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
         return !0
     }
     OnStart() {
-        this.PerformComp = this.Entity.GetComponent(246), this.TagComp = this.Entity.GetComponent(215), this.ActorComp = this.Entity.CheckGetComponent(247) ?? this.Entity.CheckGetComponent(3), this.KLm(), this.AddBlockEvents(), this.InitPassengerInputForbidTagInfo(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle);
+        this.PerformComp = this.Entity.GetComponent(246), this.TagComp = this.Entity.GetComponent(217), this.ActorComp = this.Entity.CheckGetComponent(247) ?? this.Entity.CheckGetComponent(3), this.pPm(), this.AddBlockEvents(), this.InitPassengerInputForbidTagInfo(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle);
         var t = this.Entity.GetComponent(246)?.Config?.Asset;
         return t && (this.ForwardInputCurve = t.前后输入映射曲线), !0
     }
     OnTick(t) {
         this.Mqu(t), this.NeedUpdateInputDirectAndFacing() && this.UpdateVehicleInputDirectAndFacing()
     }
-    XLm() {
-        this.Bhh && (EventSystem_1.EventSystem.RemoveWithTarget(this.Bhh, EventDefine_1.EEventName.VehicleInputLayerPress, this.QLm), EventSystem_1.EventSystem.RemoveWithTarget(this.Bhh, EventDefine_1.EEventName.VehicleInputLayerRelease, this.WLm), InputController_1.InputController.RemoveInputLayer(this.Bhh), this.Bhh.Clear(), this.Bhh = void 0)
+    vPm() {
+        this.Bhh && (EventSystem_1.EventSystem.RemoveWithTarget(this.Bhh, EventDefine_1.EEventName.VehicleInputLayerPress, this.CPm), EventSystem_1.EventSystem.RemoveWithTarget(this.Bhh, EventDefine_1.EEventName.VehicleInputLayerRelease, this.gPm), InputController_1.InputController.RemoveInputLayer(this.Bhh), this.Bhh.Clear(), this.Bhh = void 0)
     }
-    KLm() {
+    pPm() {
         var t;
-        this.Bhh && this.XLm(), this.Bhh = InputController_1.InputController.CreateInputLayer(4), this.Bhh && ((t = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity)) && (this.Bhh.Init(t), InputController_1.InputController.AddInputLayer(this.Entity.Id, this.Bhh)), EventSystem_1.EventSystem.AddWithTarget(this.Bhh, EventDefine_1.EEventName.VehicleInputLayerPress, this.QLm), EventSystem_1.EventSystem.AddWithTarget(this.Bhh, EventDefine_1.EEventName.VehicleInputLayerRelease, this.WLm))
+        this.Bhh && this.vPm(), this.Bhh = InputController_1.InputController.CreateInputLayer(4), this.Bhh && ((t = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity)) && (this.Bhh.Init(t), InputController_1.InputController.AddInputLayer(this.Entity.Id, this.Bhh)), EventSystem_1.EventSystem.AddWithTarget(this.Bhh, EventDefine_1.EEventName.VehicleInputLayerPress, this.CPm), EventSystem_1.EventSystem.AddWithTarget(this.Bhh, EventDefine_1.EEventName.VehicleInputLayerRelease, this.gPm))
     }
     Mqu(t) {
         if (0 !== this.InputCaches.length) {
@@ -91,10 +91,10 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
         return this.InputGroup
     }
     HandlePressEvent(t, e) {
-        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? this.InputEvents.push(new CharacterInputComponent_1.InputEvent(t, 1, e, this.vZf++)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "该战斗输入被禁用，不执行按下操作", ["action", t])
+        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? this.InputEvents.push(new CharacterInputComponent_1.InputEvent(t, 1, e, this.Cyg++)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "该战斗输入被禁用，不执行按下操作", ["action", t])
     }
     HandleReleaseEvent(t, e) {
-        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? (this.InputEvents.push(new CharacterInputComponent_1.InputEvent(t, 2, e, this.vZf++)), VehicleInputComponent_1.HoldPressMap.set(t, !1), VehicleInputComponent_1.HoldActionMap.delete(t)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "该战斗输入被禁用，不执行放开操作", ["action", t])
+        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? (this.InputEvents.push(new CharacterInputComponent_1.InputEvent(t, 2, e, this.Cyg++)), VehicleInputComponent_1.HoldPressMap.set(t, !1), VehicleInputComponent_1.HoldActionMap.delete(t)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "该战斗输入被禁用，不执行放开操作", ["action", t])
     }
     HandleHoldEvent(t, e) {
         ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? (this.InputEvents.push(new CharacterInputComponent_1.InputEvent(t, 3, e)), VehicleInputComponent_1.HoldActionMap.set(t, !0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 72, "该战斗输入被禁用，不执行长按操作", ["action", t])
@@ -152,10 +152,10 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
         InputController_1.InputController.AddInputHandler(this)
     }
     UnRegisterInputHandler() {
-        InputController_1.InputController.RemoveInputHandler(this), this.LastMovementInputTime = INVALID_INPUT_TIME, this.InputEvents.length = 0, this.InputCaches.length = 0, this.vZf = 0, this.AxisValues.clear(), this.LongPressLeaveCondition = !1, VehicleInputComponent_1.HoldPressMap.clear(), VehicleInputComponent_1.HoldActionMap.clear()
+        InputController_1.InputController.RemoveInputHandler(this), this.LastMovementInputTime = INVALID_INPUT_TIME, this.InputEvents.length = 0, this.InputCaches.length = 0, this.Cyg = 0, this.AxisValues.clear(), this.LongPressLeaveCondition = !1, VehicleInputComponent_1.HoldPressMap.clear(), VehicleInputComponent_1.HoldActionMap.clear()
     }
     SetVehicleRelatedInputEnable(t, e) {
-        const i = t?.GetComponent(215);
+        const i = t?.GetComponent(217);
         i && (e ? this.PassengerInputForbidTagArray.forEach(t => {
             i.RemoveTag(t)
         }) : this.PassengerInputForbidTagArray.forEach(t => {

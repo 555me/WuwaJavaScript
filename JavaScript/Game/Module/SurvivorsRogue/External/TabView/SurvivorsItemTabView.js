@@ -51,7 +51,7 @@ class SurvivorsItemTabView extends SurvivorsTabViewBase_1.SurvivorsTabViewBase {
             if (!t) return [];
             t.LockState = ModelManager_1.ModelManager.SurvivorsRogueModel.GetItemIsLock(this.ItemType, i.Id), t.IsNew = ModelManager_1.ModelManager.SurvivorsRogueModel.GetItemIsNew(this.ItemType, i.Id), t.LockState && (t.TitleId = "Text_Unknown_Text", t.DescId = "SurvivorsItem_Lock_Desc"), r.push(t)
         }
-        return this.BMm(r), r
+        return this.OMm(r), r
     }
     OnSelectItem(e, r = !0) {
         var t = new UiAsyncTask_1.UiAsyncTask("SurvivorsRogueCardBase.Apply", async () => {
@@ -59,7 +59,7 @@ class SurvivorsItemTabView extends SurvivorsTabViewBase_1.SurvivorsTabViewBase {
         });
         this.RunAsyncTask(t), r && (this.UiViewSequence?.StopSequenceByKey("Switch"), this.UiViewSequence?.PlaySequence("Switch"))
     }
-    BMm(e) {
+    OMm(e) {
         e && e.sort((e, r) => e.LockState !== r.LockState ? e.LockState ? 1 : -1 : e.QualityId !== r.QualityId ? r.QualityId - e.QualityId : e.Id - r.Id)
     }
 }

@@ -44,17 +44,17 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent {
         var e = this.ParentEntity.GetComponent(15)?.Config;
         if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark) && 0 !== e.RelativeId) return e.RelativeId
     }
-    LKf() {
+    Dlg() {
         var e = this.ParentEntity.GetComponent(15)?.Config;
         if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeDungeonId
     }
-    Qzf() {
+    Ngg() {
         var e = this.ParentEntity.GetComponent(15)?.Config;
         if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeType
     }
     get GameplayRewardIdList() {
         var e, t;
-        if (1 !== this.Qzf()) return [];
+        if (1 !== this.Ngg()) return [];
         const r = this.UQu();
         return void 0 !== r && (t = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(r)) ? (e = t.RewardConfig?.TreasureBoxIds?.flatMap(e => this.GetTreasureBoxRewardId(e) ?? []) ?? [], t = t.RewardConfig?.RewardNodeIds?.flatMap(e => this.GetNodeRewardId(r, e) ?? []) ?? [], e.concat(t, this.GameplayCompleteRewardIds)) : []
     }
@@ -68,31 +68,31 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent {
     }
     get GameplayCompleteRewardIds() {
         var e;
-        return 1 === this.Qzf() && void 0 !== (e = this.UQu()) && 0 !== e && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.CompleteRewardIds ?? [] : []
+        return 1 === this.Ngg() && void 0 !== (e = this.UQu()) && 0 !== e && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.CompleteRewardIds ?? [] : []
     }
     get GameplayDropPreviewItemList() {
         return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemListByIdList(this.GameplayRewardIdList)
     }
     get ReceivedGameplayRewardIdList() {
         var e, t, r, a;
-        if (1 !== this.Qzf()) return [];
+        if (1 !== this.Ngg()) return [];
         const i = this.UQu();
-        return void 0 === i || !(a = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(i)) || void 0 === (r = this.LKf()) ? [] : (e = (t = ModelManager_1.ModelManager.LevelPlayReportModel).GetLevelPlayRewardTreasureBoxIds(r, a.Id) ?? [], t = t.GetLevelPlayRewardNodeIds(r, a.Id) ?? [], r = e.flatMap(e => this.GetTreasureBoxRewardId(e) ?? []), a = t.flatMap(e => this.GetNodeRewardId(i, e) ?? []), r.concat(a))
+        return void 0 === i || !(a = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(i)) || void 0 === (r = this.Dlg()) ? [] : (e = (t = ModelManager_1.ModelManager.LevelPlayReportModel).GetLevelPlayRewardTreasureBoxIds(r, a.Id) ?? [], t = t.GetLevelPlayRewardNodeIds(r, a.Id) ?? [], r = e.flatMap(e => this.GetTreasureBoxRewardId(e) ?? []), a = t.flatMap(e => this.GetNodeRewardId(i, e) ?? []), r.concat(a))
     }
     get RewardNodeIds() {
         var e;
-        return 1 === this.Qzf() && void 0 !== (e = this.UQu()) && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.RewardNodeIds ?? [] : []
+        return 1 === this.Ngg() && void 0 !== (e = this.UQu()) && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.RewardNodeIds ?? [] : []
     }
     get RewardTreasureBoxIds() {
         var e = this.UQu();
-        return void 0 !== e && 1 === this.Qzf() && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.TreasureBoxIds ?? [] : []
+        return void 0 !== e && 1 === this.Ngg() && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.TreasureBoxIds ?? [] : []
     }
     get ReceivedGameplayDropPreviewItemList() {
         return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemListByIdList(this.ReceivedGameplayRewardIdList)
     }
     get IsAllRewardReceived() {
         var e, t, r, a, i, n = this.UQu();
-        return void 0 !== n && void 0 !== (e = this.LKf()) && !!(n = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(n)) && (t = this.RewardNodeIds, r = this.RewardTreasureBoxIds, a = (i = ModelManager_1.ModelManager.LevelPlayReportModel).GetLevelPlayRewardNodeIds(e, n.Id), i = i.GetLevelPlayRewardTreasureBoxIds(e, n.Id), a.length >= t.length) && i.length >= r.length
+        return void 0 !== n && void 0 !== (e = this.Dlg()) && !!(n = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(n)) && (t = this.RewardNodeIds, r = this.RewardTreasureBoxIds, a = (i = ModelManager_1.ModelManager.LevelPlayReportModel).GetLevelPlayRewardNodeIds(e, n.Id), i = i.GetLevelPlayRewardTreasureBoxIds(e, n.Id), a.length >= t.length) && i.length >= r.length
     }
 }
 exports.MarkGamePlayComponent = MarkGamePlayComponent;

@@ -29,7 +29,7 @@ const UE = require("ue"),
     EXTRA_BALANCE_UP_REDUCE = 50;
 class QuestTreeChapterView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.NRd = void 0, this.Qyi = void 0, this.VRd = void 0, this.kDd = void 0, this.U$u = new UE.Vector(1, 1, 1), this.ODd = !1, this.mie = 0, this.qDd = void 0, this.acc = void 0, this.i2d = void 0, this.sKd = void 0, this.pWd = 0, this.tdm = !1, this.idm = !1, this.IEm = !1, this.A2t = t => {
+        super(...arguments), this.Pe = void 0, this.NRd = void 0, this.Qyi = void 0, this.VRd = void 0, this.kDd = void 0, this.U$u = new UE.Vector(1, 1, 1), this.ODd = !1, this.mie = 0, this.qDd = void 0, this.acc = void 0, this.i2d = void 0, this.sKd = void 0, this.pWd = 0, this.tdm = !1, this.idm = !1, this.kEm = !1, this.A2t = t => {
             var e = this.GetSlider(4);
             this.qDd.SetInteractive(t < e.GetMaxValue()), this.acc.SetInteractive(t > e.GetMinValue()), this.U$u.X = t, this.U$u.Y = t, this.U$u.Z = t, this.GetHorizontalLayout(6).GetRootComponent().SetUIRelativeScale3D(this.U$u), this.ODd = !0
         }, this.GDd = () => {
@@ -92,7 +92,7 @@ class QuestTreeChapterView extends UiTickViewBase_1.UiTickViewBase {
     }
     async OnBeforeStartAsync() {
         var t, e = this.GetScrollViewWithScrollbar(5),
-            e = (e.SetVertical(!0), e.SetHorizontal(!0), this.IEm = !0, this.OpenParam.ChapterId),
+            e = (e.SetVertical(!0), e.SetHorizontal(!0), this.kEm = !0, this.OpenParam.ChapterId),
             e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(e);
         e && (this.Pe = e, t = [], this.VRd = QuestTreeNodeItemFactory_1.QuestTreeNodeItemFactory.Instance, this.NRd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => this.VRd.CreateLogicalNodeItem(1), this.GetItem(7).GetOwner(), !0), await this.NRd.RefreshByDataAsync(e.GetMainNodeList(), !0), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.Qyi.SetCloseCallBack(() => {
             this.CloseMe()
@@ -112,7 +112,7 @@ class QuestTreeChapterView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnBeforeShow() {}
     OnAfterShow() {
-        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.NotifyUpdateNode(), this.AOe(void 0), this.IEm = !1;
+        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.NotifyUpdateNode(), this.AOe(void 0), this.kEm = !1;
         var t, e = this.OpenParam.ChapterId,
             e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(e);
         e && (t = (t = this.OpenParam.NodeId) ? e.NodeMap.get(t) : e.GetDefaultLocatingNode()) && ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(t)
@@ -124,20 +124,20 @@ class QuestTreeChapterView extends UiTickViewBase_1.UiTickViewBase {
         this.VRd = void 0, this.GetSlider(4).OnValueChangeCb.Unbind(), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.OnViewClose(), this.GetScrollViewWithScrollbar(5).OnPointerBeginDragCallBack.Unbind(), this.GetDraggable(15).OnPointerScrollCallBack.Unbind(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouches([TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two], this.Eqt), this.idm = !1
     }
     OnTick(t) {
-        this.TEm(t), this.bEm(t), this.REm(t), this.wEm(t)
+        this.qEm(t), this.OEm(t), this.GEm(t), this.FEm(t)
     }
-    TEm(t) {
+    qEm(t) {
         this.mie += t, 100 <= this.mie && (this.mie = 0, this.ODd) && ((t = this.GetHorizontalLayout(6)).GetRootComponent().SetUIActive(!1), t.GetRootComponent().SetUIActive(!0), this.ODd = !1)
     }
-    bEm(t) {
+    OEm(t) {
         var e, i, s;
         this.kDd && (e = this.GetHorizontalLayout(6), i = ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.MaxTopHeight, 0 < (s = ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.MaxBottomHeight - i) ? (this.kDd.Top = -s + ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.MaxToggleHeight * (0 < i ? 0 : 1) + EXTRA_BALANCE_UP_REDUCE, this.kDd.Bottom = 50) : (this.kDd.Top = 50, this.kDd.Bottom = -s), e.SetPadding(this.kDd))
     }
-    wEm(t) {
+    FEm(t) {
         var e, i;
-        this.IEm && (e = this.OpenParam.ChapterId, e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(e)) && (i = (i = this.OpenParam.NodeId) ? e.NodeMap.get(i) : e.GetDefaultLocatingNode()) && ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(i, !1)
+        this.kEm && (e = this.OpenParam.ChapterId, e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(e)) && (i = (i = this.OpenParam.NodeId) ? e.NodeMap.get(i) : e.GetDefaultLocatingNode()) && ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocateToNode(i, !1)
     }
-    REm(t) {
+    GEm(t) {
         var e;
         this.tdm ? this.tdm = !1 : this.idm && ((e = this.GetScrollViewWithScrollbar(5)).SetHorizontal(!0), e.SetVertical(!0))
     }

@@ -13,10 +13,12 @@ const UE = require("ue"),
     ButtonItem_1 = require("../../Common/Button/ButtonItem"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     ItemRewardController_1 = require("../ItemRewardController"),
-    RewardItemList_1 = require("./RewardItemList");
+    RewardItemList_1 = require("./RewardItemList"),
+    RewardItemLoopList_1 = require("./RewardItemLoopList"),
+    MAXROWCNT = 2;
 class CommonRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.$Tt = void 0, this.sOe = void 0, this.q9a = void 0, this.s$a = void 0, this.V0i = t => {
+        super(...arguments), this.$Tt = void 0, this.sOe = void 0, this.q9a = void 0, this.s$a = void 0, this.Awf = void 0, this.V0i = t => {
             var e = t.GetRewardInfo();
             1 === e.Type && "CommonRewardView" === e.ViewName && (this.UiViewSequence?.PlaySequencePurely("Start01", !0), this.$Tt = t, this.bYt()) && this.qYt()
         }, this.dSt = () => {
@@ -38,7 +40,9 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
             [3, UE.UIItem],
             [4, UE.UIItem],
             [5, UE.UIItem],
-            [6, UE.UIItem]
+            [6, UE.UIItem],
+            [7, UE.UIItem],
+            [8, UE.UIGridLayout]
         ], this.BtnBindInfo = [
             [0, this.dSt]
         ]
@@ -50,8 +54,9 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardViewItemList, this.BYt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeChildView, this.dSt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
     }
     async OnBeforeStartAsync() {
-        var t = this.GetItem(3);
-        this.sOe = new RewardItemList_1.RewardItemList, await this.sOe.CreateThenShowByActorAsync(t.GetOwner(), t), this.q9a = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.s$a = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.q9a?.SetFunction(this.tNe), this.s$a?.SetFunction(this.iNe)
+        var t = this.GetItem(3),
+            t = (this.sOe = new RewardItemList_1.RewardItemList, await this.sOe.CreateThenShowByActorAsync(t.GetOwner(), t), this.q9a = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.s$a = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.q9a?.SetFunction(this.tNe), this.s$a?.SetFunction(this.iNe), this.GetItem(7));
+        this.Awf = new RewardItemLoopList_1.RewardItemLoopList, await this.Awf.CreateByActorAsync(t.GetOwner(), t)
     }
     OnStart() {
         var t = this.OpenParam,
@@ -68,6 +73,7 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         this.UiViewSequence.StopSequenceByKey("Switch")
     }
     OnBeforeDestroy() {
+        this.Awf = void 0, this.sOe = void 0;
         var t = this.$Tt.GetRewardInfo().OnCloseCallback;
         t && t(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData()
     }
@@ -99,8 +105,13 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
             t = t && void 0 !== e && 0 < e?.length;
         return this.sOe.GetActive() !== t && this.sOe.SetActive(t), t
     }
+    Dwf() {
+        var t = this.GetGridLayout(8).GetCellSize().X,
+            e = this.GetGridLayout(8).RootUIComp;
+        return Math.floor(e.GetWidth() / t) * MAXROWCNT
+    }
     qYt() {
-        this.sOe.Refresh(this.$Tt.GetItemList(), this.$Tt.GetRewardInfo().TipsCanSkip)
+        this.$Tt && this.sOe && this.Awf && (this.$Tt.GetItemList().length < this.Dwf() ? (this.sOe.Show(), this.Awf.Hide(), this.sOe) : (this.sOe.Hide(), this.Awf.Show(), this.Awf)).Refresh(this.$Tt.GetItemList(), this.$Tt.GetRewardInfo().TipsCanSkip)
     }
     ZGe(t) {
         t = t.GetRewardInfo();

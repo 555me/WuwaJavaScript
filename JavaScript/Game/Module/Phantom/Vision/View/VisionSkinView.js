@@ -18,7 +18,7 @@ const UE = require("ue"),
     VisionSkinItem_1 = require("./VisionSkinItem");
 class VisionSkinView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.aji = -1, this.V1i = -1, this.Xji = 0, this.jJs = 0, this.$ji = void 0, this.Yji = void 0, this.Jji = !1, this.tHi = void 0, this.zji = void 0, this.Zji = 0, this.eWi = () => {
+        super(...arguments), this.lqe = void 0, this.Cwg = void 0, this.aji = -1, this.V1i = -1, this.Xji = 0, this.jJs = 0, this.$ji = void 0, this.Yji = void 0, this.Jji = !1, this.tHi = void 0, this.zji = void 0, this.Zji = 0, this.eWi = () => {
             this.Jji = !this.Jji, this.GetItem(2).SetUIActive(this.Jji)
         }, this.tWi = () => {
             var i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(this.Xji);
@@ -33,13 +33,15 @@ class VisionSkinView extends UiViewBase_1.UiViewBase {
         }, this.g7i = (i, t) => {
             this.zji?.SetToggleStateForce(0), this.zji = t;
             var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(i),
-                e = (this.rWi(!!t.ParentMonsterId && !ModelManager_1.ModelManager.PhantomBattleModel.GetSkinIsUnlock(i)), t.MonsterName);
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e), this.Zji ? this.nWi(i !== this.Zji) : this.nWi(!!t.ParentMonsterId), this._7i(i)
+                e = t.MonsterName;
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e), this._7i(i), this.pwg || (this.rWi(!!t.ParentMonsterId && !ModelManager_1.ModelManager.PhantomBattleModel.GetSkinIsUnlock(i)), this.Zji ? this.nWi(i !== this.Zji) : this.nWi(!!t.ParentMonsterId))
         }, this.Bpt = i => this.Xji !== i, this.sWi = () => {
-            var t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(this.V1i);
-            if (t) {
-                this.Zji = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.aji).SkinId;
-                let i = 0; - 1 === (i = this.Zji ? t.indexOf(this.Zji) : 0) && (i = 0), this.Yji?.SetCurrentEquipmentVisible(!1), this.Yji = this.$ji?.UnsafeGetGridProxy(i), this.Yji?.SetCurrentEquipmentVisible(!0), this.nWi(!1)
+            if (!this.pwg) {
+                var t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(this.V1i);
+                if (t) {
+                    this.Zji = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.aji).SkinId;
+                    let i = 0; - 1 === (i = this.Zji ? t.indexOf(this.Zji) : 0) && (i = 0), this.Yji?.SetCurrentEquipmentVisible(!1), this.Yji = this.$ji?.UnsafeGetGridProxy(i), this.Yji?.SetCurrentEquipmentVisible(!0), this.nWi(!1)
+                }
             }
         }
     }
@@ -62,9 +64,16 @@ class VisionSkinView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.Jji = !1, this.GetItem(2).SetUIActive(!1), this.tHi = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle(), this.aji = this.OpenParam;
-        var i, t, e = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.aji);
-        e && (this.V1i = e.GetConfig()?.MonsterId, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Awe), this.lqe.SetTitleByTextIdAndArgNew("VisionSkinTitleText"), this.lqe.SetHelpBtnActive(!1), i = e.GetSkinConfig().MonsterName, t = e.GetConfig().MonsterName, t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "ChangeDefaultVisionSkinText", t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i), this.$ji = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(6), this.GetItem(7).GetOwner(), this.oWi), this.Zji = e.SkinId)
+        this.Jji = !1, this.GetItem(2).SetUIActive(!1), this.tHi = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Awe), this.lqe.SetTitleByTextIdAndArgNew("VisionSkinTitleText"), this.lqe.SetHelpBtnActive(!1), this.$ji = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(6), this.GetItem(7).GetOwner(), this.oWi), this.Cwg = this.OpenParam, void 0 !== this.Cwg.UniqueId ? this.vwg(this.Cwg.UniqueId) : void 0 !== this.Cwg.ShowItemIdList && this.ywg(this.Cwg.ShowItemIdList)
+    }
+    vwg(i) {
+        this.aji = i;
+        var t, i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.aji);
+        i && (this.V1i = i.GetConfig()?.MonsterId, this.Zji = i.SkinId, t = i.GetSkinConfig().MonsterName, i = i.GetConfig().MonsterName, i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "ChangeDefaultVisionSkinText", i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t))
+    }
+    ywg(i) {
+        i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(i[0]).MonsterName;
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i), this.GetItem(8)?.SetUIActive(!1), this.GetButton(1)?.RootUIComp.SetUIActive(!1), this.GetButton(4)?.RootUIComp.SetUIActive(!1)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionSkinEquip, this.sWi)
@@ -73,17 +82,29 @@ class VisionSkinView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionSkinEquip, this.sWi)
     }
     OnBeforeShow() {
-        const t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(this.V1i);
+        0 < this.V1i ? this.Swg(this.V1i) : void 0 !== this.Cwg?.ShowItemIdList && this.Mwg(this.Cwg.ShowItemIdList)
+    }
+    Swg(i) {
+        const t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(i);
         if (t) {
             let i = 0; - 1 === (i = this.Zji ? t.indexOf(this.Zji) : 0) && (i = 0), this.$ji?.RefreshByData(t, !1, () => {
                 this.$ji?.SelectGridProxy(i), this.Yji = this.$ji?.UnsafeGetGridProxy(i), this.zji = this.Yji?.GetItemGridExtendToggle(), this.Yji?.SetCurrentEquipmentVisible(!0), this.Xji = t[i], this.jJs = this.Xji
             }), this.rWi(!1), this.nWi(!1)
         }
     }
+    Mwg(t) {
+        let e = t.indexOf(this.Xji);
+        e < 0 && (e = 0), this.$ji?.RefreshByData(t, !1, () => {
+            this.$ji?.ScrollToGridIndex(e), this.$ji?.SelectGridProxy(e);
+            var i = this.$ji?.UnsafeGetGridProxy(e)?.GetItemGridExtendToggle();
+            this.g7i(t[e], i)
+        })
+    }
     _7i(i) {
-        this.Xji === i ? this.EHi() : (this.SHi(), ControllerHolder_1.ControllerHolder.PhantomBattleController.SetMeshShow(i, () => {
+        var t;
+        this.Xji === i ? this.EHi() : (this.SHi(), t = void 0 !== this.Cwg?.ShowItemIdList, ControllerHolder_1.ControllerHolder.PhantomBattleController.SetMeshShow(i, () => {
             this.EHi()
-        }, this.tHi, !1), this.Xji = i)
+        }, this.tHi, t), this.Xji = i)
     }
     EHi() {
         var i;
@@ -99,7 +120,10 @@ class VisionSkinView extends UiViewBase_1.UiViewBase {
         this.GetButton(4)?.SetSelfInteractive(i)
     }
     OnAfterDestroy() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionSkinViewClose, this.Xji !== this.jJs)
+        this.pwg ? UiSceneManager_1.UiSceneManager.DestroyVisionSkeletalHandle() : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionSkinViewClose, this.Xji !== this.jJs)
+    }
+    get pwg() {
+        return void 0 !== this.Cwg?.ShowItemIdList
     }
 }
 exports.VisionSkinView = VisionSkinView;

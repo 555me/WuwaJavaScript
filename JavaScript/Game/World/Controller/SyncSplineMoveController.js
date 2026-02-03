@@ -18,10 +18,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     WAIT_ENTITY_TIMEOUT = 6e4;
 class SyncSplineMoveController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(20124, this.OnMoveSplineStatusNotify), !0
+        return Net_1.Net.Register(19078, this.OnMoveSplineStatusNotify), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(20124), !0
+        return Net_1.Net.UnRegister(19078), !0
     }
     static RecvSyncSplineMoveStatus(e, o) {
         switch (e.GetComponent(0)?.GetEntityType()) {
@@ -34,7 +34,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase {
     }
     static RecvSyncSceneItemSplineMoveStatus(e, o) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SyncSplineMoveController.RecvSyncSceneItemSplineMoveStatus] 接收同步场景物件样条移动信息", ["CreatureDataId", o.F4n], ["SplineId", o.dTs], ["Status", splineMoveStatusLogString[o.bAc]], ["RuntimeData", o.yAc], ["Config", o.vAc]);
-        var t = e.GetComponent(137);
+        var t = e.GetComponent(139);
         if (t?.Valid) switch (o.bAc) {
             case Protocol_1.Aki.Protocol.bAc.Proto_MoveStatusMoving:
                 t.OnRecvSyncSplineMoving(o.dTs, o.vAc, o.yAc);
@@ -49,14 +49,14 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase {
     static SendSyncSceneItemSplineMoveRunning(o, t, e, n, r) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning] 发送同步场景物件样条移动运行中信息", ["CreatureDataId", o], ["SplineId", t], ["CurDistanceAlongSpline", e], ["CurPos", n], ["CurRot", r]);
         var l = Protocol_1.Aki.Protocol.uAc.create();
-        l.F4n = o, l.dTs = t, l.bAc = Protocol_1.Aki.Protocol.bAc.Proto_MoveStatusMoving, l.wAc = Protocol_1.Aki.Protocol.PAc.create(), l.wAc.RAc = e ?? -1, l.wAc.AAc = Protocol_1.Aki.Protocol.Gks.create(), l.wAc.AAc.X = n.X, l.wAc.AAc.Y = n.Y, l.wAc.AAc.Z = n.Z, r && (l.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(), l.wAc.hXu.Roll = r.Roll, l.wAc.hXu.Pitch = r.Pitch, l.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(27600, l, e => {
+        l.F4n = o, l.dTs = t, l.bAc = Protocol_1.Aki.Protocol.bAc.Proto_MoveStatusMoving, l.wAc = Protocol_1.Aki.Protocol.PAc.create(), l.wAc.RAc = e ?? -1, l.wAc.AAc = Protocol_1.Aki.Protocol.Gks.create(), l.wAc.AAc.X = n.X, l.wAc.AAc.Y = n.Y, l.wAc.AAc.Z = n.Z, r && (l.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(), l.wAc.hXu.Roll = r.Roll, l.wAc.hXu.Pitch = r.Pitch, l.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(15654, l, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning] 发送同步场景物件样条移动运行中信息: 失败", ["CreatureDataId", o], ["SplineId", t], ["ErrorCode", e?.Q4n])
         })
     }
     static SendSyncSceneItemSplineMoveEnd(o, t, e, n, r, l) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveEnd] 发送同步场景物件样条移动中断/结束信息", ["CreatureDataId", o], ["SplineId", t], ["CurDistanceAlongSpline", e], ["CurPos", n], ["CurRot", r], ["IsInterrupt", l]);
         var i = Protocol_1.Aki.Protocol.uAc.create();
-        i.F4n = o, i.dTs = t, i.bAc = l ? Protocol_1.Aki.Protocol.bAc.Proto_MoveStatusInterrupt : Protocol_1.Aki.Protocol.bAc.Proto_MoveStatusStop, i.wAc = Protocol_1.Aki.Protocol.PAc.create(), i.wAc.RAc = e ?? -1, i.wAc.AAc = Protocol_1.Aki.Protocol.Gks.create(), i.wAc.AAc.X = n.X, i.wAc.AAc.Y = n.Y, i.wAc.AAc.Z = n.Z, r && (i.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(), i.wAc.hXu.Roll = r.Roll, i.wAc.hXu.Pitch = r.Pitch, i.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(27600, i, e => {
+        i.F4n = o, i.dTs = t, i.bAc = l ? Protocol_1.Aki.Protocol.bAc.Proto_MoveStatusInterrupt : Protocol_1.Aki.Protocol.bAc.Proto_MoveStatusStop, i.wAc = Protocol_1.Aki.Protocol.PAc.create(), i.wAc.RAc = e ?? -1, i.wAc.AAc = Protocol_1.Aki.Protocol.Gks.create(), i.wAc.AAc.X = n.X, i.wAc.AAc.Y = n.Y, i.wAc.AAc.Z = n.Z, r && (i.wAc.hXu = Protocol_1.Aki.Protocol.D2s.create(), i.wAc.hXu.Roll = r.Roll, i.wAc.hXu.Pitch = r.Pitch, i.wAc.hXu.Yaw = r.Yaw), Net_1.Net.Call(15654, i, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveEnd] 发送同步场景物件样条移动中断/结束信息: 失败", ["CreatureDataId", o], ["SplineId", t], ["ErrorCode", e?.Q4n])
         })
     }
@@ -72,7 +72,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase {
     }
     static SendSyncVehicleSplineMoveEndRequest(e, o, t) {
         var n, r = e.GetComponent(0);
-        r ? (r = r.GetCreatureDataId(), (n = Protocol_1.Aki.Protocol.gAc.create()).F4n = MathUtils_1.MathUtils.NumberToLong(r), n.dTs = o, n.LAc = t, Net_1.Net.Call(27859, n, () => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "[SyncSplineMoveController.MoveSplineStatusNotify] 结束时无法获取对应实体CreatureData", ["EntityId", e.Id], ["SplineId", o], ["IsInterrupt", t])
+        r ? (r = r.GetCreatureDataId(), (n = Protocol_1.Aki.Protocol.gAc.create()).F4n = MathUtils_1.MathUtils.NumberToLong(r), n.dTs = o, n.LAc = t, Net_1.Net.Call(23606, n, () => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "[SyncSplineMoveController.MoveSplineStatusNotify] 结束时无法获取对应实体CreatureData", ["EntityId", e.Id], ["SplineId", o], ["IsInterrupt", t])
     }
     static SyncVehicleMoveAlongPath(o, t) {
         var e, n = o.GetComponent(249);

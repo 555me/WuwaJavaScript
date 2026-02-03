@@ -13,7 +13,7 @@ class MotorcycleCountDownView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.dJu = !1, this.Rki = 10, this.AYt = void 0, this.KWc = (e, t) => {
             var i;
-            e <= 0 ? this.Qtd() : (i = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat5(e), this.AYt?.SetText(i), e < this.Rki && this.Qdf())
+            e <= 0 ? this.Qtd() : (i = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat5(e), this.AYt?.SetText(i), e < this.Rki && this.Xff())
         }
     }
     OnRegisterComponent() {
@@ -41,7 +41,7 @@ class MotorcycleCountDownView extends UiViewBase_1.UiViewBase {
             e && (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !1)
         })
     }
-    Qdf() {
+    Xff() {
         this.dJu || (this.dJu = !0, this.UiViewSequence?.PlaySequence("Loop"))
     }
 }

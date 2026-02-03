@@ -15,7 +15,7 @@ class PhantomArenaFieldItem extends UiPanelBase_1.UiPanelBase {
             this.InteractClickCallback?.(this.FieldData, this)
         }, this.ki1 = () => {
             this.PointerEnterCallback?.(this.FieldData, this.GetItem(16))
-        }, this.T9m = () => {
+        }, this.sHm = () => {
             this.PointerExitCallback?.()
         }, this.$xt = t => {
             "CdClose" === t ? this.GetSprite(7)?.SetUIActive(!1) : "CdStart" === t && this.GetTexture(3).SetUIActive(!1)
@@ -48,9 +48,9 @@ class PhantomArenaFieldItem extends UiPanelBase_1.UiPanelBase {
         this.SealItem = new PhantomArenaSealItem_1.PhantomArenaSealItem, await this.SealItem.CreateByActorAsync(this.GetItem(10).GetOwner())
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.$xt), this.OLf(!1);
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.$xt), this.YBf(!1);
         var t = this.GetButton(0);
-        t.OnPointEnterCallBack.Bind(this.ki1), t.OnPointExitCallBack.Bind(this.T9m)
+        t.OnPointEnterCallBack.Bind(this.ki1), t.OnPointExitCallBack.Bind(this.sHm)
     }
     OnBeforeDestroy() {
         this.Sequence.Clear()
@@ -61,14 +61,14 @@ class PhantomArenaFieldItem extends UiPanelBase_1.UiPanelBase {
     iEc() {
         this.IsLastInSkillCd && !this.FieldData.IsInSkillCd ? (this.GetSprite(3)?.SetUIActive(!0), this.Sequence.PlaySequence("CdClose")) : !this.IsLastInSkillCd && this.FieldData.IsInSkillCd && (this.GetSprite(7)?.SetUIActive(!0), this.Sequence.PlaySequence("CdStart")), this.IsLastInSkillCd = this.FieldData.IsInSkillCd
     }
-    Ijm() {
-        !this.IsLastCanInteract && this.FieldData.IsCanInteractive ? (this.Sequence.PlaySequence("Activate"), this.OLf(!0)) : this.IsLastCanInteract && !this.FieldData.IsCanInteractive && this.OLf(!1), this.IsLastCanInteract = this.FieldData.IsCanInteractive
+    M$m() {
+        !this.IsLastCanInteract && this.FieldData.IsCanInteractive ? (this.Sequence.PlaySequence("Activate"), this.YBf(!0)) : this.IsLastCanInteract && !this.FieldData.IsCanInteractive && this.YBf(!1), this.IsLastCanInteract = this.FieldData.IsCanInteractive
     }
-    d1f() {
+    guf() {
         var t;
         this.FieldData.CardData && !StringUtils_1.StringUtils.IsBlank(this.FieldData.FieldButtonColor) && (t = UE.Color.FromHex(this.FieldData.FieldButtonColor), this.GetTexture(11).SetColor(t), this.GetTexture(12).SetColor(t))
     }
-    u1f() {
+    muf() {
         var t, i;
         this.FieldData.CardData && (StringUtils_1.StringUtils.IsBlank(this.FieldData.FieldNorColor) || (t = this.GetUiNiagara(13), i = new UE.LinearColor(UE.Color.FromHex(this.FieldData.FieldNorColor)), t.SetNiagaraVarLinearColor("Base_Color", i)), StringUtils_1.StringUtils.IsBlank(this.FieldData.FieldActivateColor) || (t = this.GetUiNiagara(15), i = UE.Color.FromHex(this.FieldData.FieldActivateColor), t.SetColor(i)))
     }
@@ -76,21 +76,21 @@ class PhantomArenaFieldItem extends UiPanelBase_1.UiPanelBase {
         var t, i, s, e;
         this.FieldData.CardData && (t = this.GetTexture(3), i = this.GetTexture(6), s = this.GetTexture(2), e = this.GetTexture(5), await Promise.all([this.SetTextureAsync(this.FieldData.FieldIcon, t), this.SetTextureAsync(this.FieldData.FieldActivateIcon, i), this.SetTextureAsync(this.FieldData.FieldRing, s), this.SetTextureAsync(this.FieldData.FieldActivateRing, e)]))
     }
-    async m1f() {
+    async Cuf() {
         var t;
         this.FieldData.CardData && (t = this.GetUiNiagara(14), await this.SetNiagaraSystemByPathAsync(this.FieldData.FieldActivateElementNiagara, t))
     }
     async wke() {
         this.FieldData.IsInSeal ? await this.SealItem.ShowSeal(this.FieldData.SealRemainRound) : await this.SealItem.HideSeal()
     }
-    OLf(t) {
+    YBf(t) {
         this.GetItem(4).SetUIActive(t), this.GetItem(1).SetUIActive(!t)
     }
     async Refresh(t) {
         this.FieldData = t, await this.RefreshSelf()
     }
     async RefreshSelf() {
-        this.d7s(), this.iEc(), this.Ijm(), this.d1f(), this.u1f(), await Promise.all([this.m1f(), this.wke(), this.Kbe()])
+        this.d7s(), this.iEc(), this.M$m(), this.guf(), this.muf(), await Promise.all([this.Cuf(), this.wke(), this.Kbe()])
     }
     UseSkill() {
         this.Sequence.PlaySequence("Use")

@@ -24,9 +24,9 @@ class PhantomArenaDeckDetailView extends UiViewBase_1.UiViewBase {
             PhantomArenaController_1.PhantomArenaController.CardUnlockRequest(this.Pe.CurCardId)
         }, this.sOu = (t, e) => {
             1 === e && this.SelectCoreCardSlot()
-        }, this.KTu = t => !0, this.nKm = (t, e) => {
+        }, this.KTu = t => !0, this.bYm = (t, e) => {
             1 === e && this.SelectFieldCardSlot()
-        }, this.XQm = t => !0, this.aOu = (t, e) => {
+        }, this.gYm = t => !0, this.aOu = (t, e) => {
             1 === e && this.SelectNormalCardSlotByIndex(t.GridIndex)
         }, this.i61 = t => !0, this.AMo = () => {
             this.CloseMe()
@@ -102,8 +102,8 @@ class PhantomArenaDeckDetailView extends UiViewBase_1.UiViewBase {
                 CanCoreSlotItemToggleChange: this.KTu,
                 OnNormalSlotItemToggleStateChange: this.aOu,
                 CanNormalSlotItemToggleChange: this.i61,
-                OnFieldSlotItemToggleStateChange: this.nKm,
-                CanFieldSlotItemToggleChange: this.XQm,
+                OnFieldSlotItemToggleStateChange: this.bYm,
+                CanFieldSlotItemToggleChange: this.gYm,
                 SortContext: {
                     SortType: 1,
                     IsAscending: !0

@@ -24,7 +24,7 @@ const UE = require("ue"),
     WeaponController_1 = require("../WeaponController");
 class WeaponBreachView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.AttributeLayout = void 0, this.b1o = void 0, this.StarLayout = void 0, this.ROo = 0, this.UOo = void 0, this.DOo = 0, this.N2i = void 0, this.O2i = void 0, this.dmo = void 0, this.pef = void 0, this.AOo = () => {
+        super(...arguments), this.AttributeLayout = void 0, this.b1o = void 0, this.StarLayout = void 0, this.ROo = 0, this.UOo = void 0, this.DOo = 0, this.N2i = void 0, this.O2i = void 0, this.dmo = void 0, this.Rif = void 0, this.AOo = () => {
             var e;
             0 === this.ROo || 1 === this.ROo ? (e = {
                 SelectedItemList: this.Rgm(),
@@ -79,7 +79,7 @@ class WeaponBreachView extends UiTabViewBase_1.UiTabViewBase {
         })
     }
     Rgm() {
-        return this.pef ?? []
+        return this.Rif ?? []
     }
     OnBeforeShow() {
         this.DOo = this.ExtraParams, this.FTt(), this.P5e()
@@ -104,9 +104,9 @@ class WeaponBreachView extends UiTabViewBase_1.UiTabViewBase {
                 n.push(a)
             }
         r = t.GoldConsume;
-        this.pef = n.map(e => ({
+        this.Rif = n.map(e => ({
             ...e
-        })), 0 < r && this.pef.push({
+        })), 0 < r && this.Rif.push({
             ItemId: ItemDefines_1.EItemId.Gold,
             IncId: 0,
             Count: r,

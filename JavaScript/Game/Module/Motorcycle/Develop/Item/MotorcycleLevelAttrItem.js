@@ -20,7 +20,7 @@ class MotorcycleLevelAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
             [4, UE.UISprite]
         ]
     }
-    Jwf(t, e) {
+    EUf(t, e) {
         var r = new StringBuilder_1.StringBuilder;
         return r.Append(t ? "<color=#97ff86>" : "<color=#c25757>"), r.Append(e), r.Append("</color>"), r.ToString()
     }
@@ -28,9 +28,9 @@ class MotorcycleLevelAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
         var i = ConfigManager_1.ConfigManager.MotorConfig.GetMotorAttrConfig(r.AttrId);
         if (i) {
             let t = "";
-            this.GetSprite(4).SetUIActive(r.IsSpecial), this.GetItem(0).SetUIActive(!r.IsSpecial && r.IsShowBg), this.SetTextureByPath(i.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name);
             var l = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurLevel(),
-                o = i.IsNumber,
+                o = l < r.Level && r.IsSpecial,
+                o = (this.GetSprite(4).SetUIActive(o), this.GetItem(0).SetUIActive(!o && r.IsShowBg), this.SetTextureByPath(i.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), i.IsNumber),
                 n = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetAttrValueByType(r.AttrId, r.Level);
             let e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetAttrValueByType(r.AttrId, l);
             r.IsSpecial && (e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetAttrValueByType(r.AttrId, r.Level - 1));
@@ -41,7 +41,7 @@ class MotorcycleLevelAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
                 s = i.IsPercent ? StringUtils_1.StringUtils.Format("{0}%", s) : s,
                 _ = i.IsPercent ? StringUtils_1.StringUtils.Format("{0}%", _) : _,
                 n = i.IsPercent ? StringUtils_1.StringUtils.Format("{0}%", n) : n;
-            t = 0 !== a ? (i = r.Level > l, o ? (s = this.Jwf(i, s), i ? StringUtils_1.StringUtils.Format("{0}{1}", _, s) : n) : (a = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorBike_Status_Speed_LvUp"), _, n), r = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorBike_Status_Speed_Lv"), n), a = this.Jwf(i, a), i ? a : r)) : o ? n : StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorBike_Status_Speed_Lv"), n), this.GetText(3).SetText(t)
+            t = 0 !== a ? (i = r.Level > l, o ? (s = this.EUf(i, s), i ? StringUtils_1.StringUtils.Format("{0}{1}", _, s) : n) : (a = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorBike_Status_Speed_LvUp"), _, n), r = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorBike_Status_Speed_Lv"), n), a = this.EUf(i, a), i ? a : r)) : o ? n : StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorBike_Status_Speed_Lv"), n), this.GetText(3).SetText(t)
         }
     }
 }

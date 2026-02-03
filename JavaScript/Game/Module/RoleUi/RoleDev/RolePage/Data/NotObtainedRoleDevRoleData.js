@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.NotObtainedRoleDevRoleData = void 0;
-const ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
+const MultiTextLang_1 = require("../../../../../../Core/Define/ConfigQuery/MultiTextLang"),
+    ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     RoleDevUtils_1 = require("../../RoleDevUtils"),
     NotObtainedRoleDevRoleDetailItemData_1 = require("./NotObtainedRoleDevRoleDetailItemData"),
     RoleDevRoleViewItemDataBase_1 = require("./RoleDevRoleViewItemDataBase");
@@ -35,7 +36,8 @@ class NotObtainedRoleDevRoleData extends RoleDevRoleViewItemDataBase_1.RoleDevRo
         return this.F7d.DetailItems
     }
     GetRoleName() {
-        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId).Name
+        var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId).Name;
+        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""
     }
     GetIsCanUpgrade() {
         return !0

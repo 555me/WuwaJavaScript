@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SceneItemManipulableBaseState = void 0;
 const UE = require("ue"),
-    Global_1 = require("../../../Global");
+    Global_1 = require("../../../Global"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class SceneItemManipulableBaseState {
     constructor(e) {
         this.SceneItem = void 0, this.PropComp = void 0, this.Unr = void 0, this.EnterCallback = void 0, this.ExitCallback = void 0, this.Timer = 0, this.UeActorComp = void 0, this.SceneItem = e, this.PropComp = e.PropComp, this.UeActorComp = e.ActorComp?.Owner?.GetComponentByClass(UE.ActorComponent.StaticClass())
@@ -44,6 +45,12 @@ class SceneItemManipulableBaseState {
     StopCameraShake() {
         var e = Global_1.Global.CharacterCameraManager;
         e?.IsValid() && this.Unr?.IsValid() && e.StopCameraShake(this.Unr)
+    }
+    StartGamepadShake(e) {
+        e?.IsValid() && ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeByManipulatable(e)
+    }
+    StopGamepadShake(e) {
+        e?.IsValid() && ControllerHolder_1.ControllerHolder.GamepadController.StopManipulatableGamepadShake(e)
     }
     OpenPhysicsSplit() {
         this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !0)

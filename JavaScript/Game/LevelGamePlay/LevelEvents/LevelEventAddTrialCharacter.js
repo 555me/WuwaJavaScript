@@ -57,7 +57,7 @@ class LevelEventAddTrialCharacter extends LevelGeneralBase_1.LevelEventBase {
         }
         if (i !== this.LMd.length)
             for (const l of n)
-                if (l.GetComponent(89)?.IsOverlappingPlayer()) return !1;
+                if (l.GetComponent(91)?.IsOverlappingPlayer()) return !1;
         return !0
     }
     DMd() {

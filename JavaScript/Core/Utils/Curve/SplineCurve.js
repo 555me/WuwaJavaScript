@@ -345,7 +345,7 @@ class SplineCurve {
         this.xXs(this.Position, e, SplineCurve.sqn), SplineCurve.sqn.GetSafeNormal(SplineCurve.sqn), this.Rotation ? (this.RXs(this.Rotation, e, SplineCurve.pXs), SplineCurve.pXs.Normalize(), SplineCurve.Lz.DeepCopy(Vector_1.Vector.UpVectorProxy), SplineCurve.pXs.RotateVector(SplineCurve.Lz, SplineCurve.Lz)) : (this.SplineTransform.GetRotation().Inverse(SplineCurve.KJ), SplineCurve.KJ.RotateVector(this.Q8c, SplineCurve.Lz)), MathUtils_1.MathUtils.LookRotationForwardFirst(SplineCurve.sqn, SplineCurve.Lz, i), 1 === t && this.SplineTransform.GetRotation().Multiply(i, i)
     }
     GetRotationAtSplineInputKey(e, t, i) {
-        this.DXs(e, t, SplineCurve._Rm), SplineCurve._Rm.Rotator(i)
+        this.DXs(e, t, SplineCurve.SRm), SplineCurve.SRm.Rotator(i)
     }
     RXs(e, t, i, r = Quat_1.Quat.IdentityProxy) {
         var n = e.length,
@@ -404,10 +404,10 @@ class SplineCurve {
     }
     FindInputKeyClosestToWorldLocation(e) {
         this.SplineTransform.InverseTransformPosition(e, SplineCurve.jye);
-        var [e] = this.$Kf(this.Position, SplineCurve.jye);
+        var [e] = this.t1g(this.Position, SplineCurve.jye);
         return e
     }
-    $Kf(n, s) {
+    t1g(n, s) {
         let e = 0,
             o = 0;
         var t = n.length,
@@ -451,5 +451,5 @@ class SplineCurve {
         }
         return C[0] <= C[1] && C[0] <= C[2] ? (e = C[0], [h[0], e]) : C[1] <= C[2] ? (e = C[1], [h[1], e]) : (e = C[2], [h[2], e])
     }
-}(exports.SplineCurve = SplineCurve).jye = Vector_1.Vector.Create(), SplineCurve.RTe = Vector_1.Vector.Create(), SplineCurve.sqn = Vector_1.Vector.Create(), SplineCurve.Lz = Vector_1.Vector.Create(), SplineCurve.Tz = Vector_1.Vector.Create(), SplineCurve.fHo = Vector_1.Vector.Create(), SplineCurve.pHo = Vector_1.Vector.Create(), SplineCurve.vHo = Vector_1.Vector.Create(), SplineCurve.CXs = Vector_1.Vector.Create(), SplineCurve.gXs = Vector_1.Vector.Create(), SplineCurve.jJo = Quat_1.Quat.Create(), SplineCurve.az = Quat_1.Quat.Create(), SplineCurve.KJ = Quat_1.Quat.Create(), SplineCurve.QJ = Quat_1.Quat.Create(), SplineCurve.fXs = Quat_1.Quat.Create(), SplineCurve.pXs = Quat_1.Quat.Create(), SplineCurve._Rm = Quat_1.Quat.Create(), SplineCurve.Gue = Rotator_1.Rotator.Create(), SplineCurve.Z_e = Transform_1.Transform.Create();
+}(exports.SplineCurve = SplineCurve).jye = Vector_1.Vector.Create(), SplineCurve.RTe = Vector_1.Vector.Create(), SplineCurve.sqn = Vector_1.Vector.Create(), SplineCurve.Lz = Vector_1.Vector.Create(), SplineCurve.Tz = Vector_1.Vector.Create(), SplineCurve.fHo = Vector_1.Vector.Create(), SplineCurve.pHo = Vector_1.Vector.Create(), SplineCurve.vHo = Vector_1.Vector.Create(), SplineCurve.CXs = Vector_1.Vector.Create(), SplineCurve.gXs = Vector_1.Vector.Create(), SplineCurve.jJo = Quat_1.Quat.Create(), SplineCurve.az = Quat_1.Quat.Create(), SplineCurve.KJ = Quat_1.Quat.Create(), SplineCurve.QJ = Quat_1.Quat.Create(), SplineCurve.fXs = Quat_1.Quat.Create(), SplineCurve.pXs = Quat_1.Quat.Create(), SplineCurve.SRm = Quat_1.Quat.Create(), SplineCurve.Gue = Rotator_1.Rotator.Create(), SplineCurve.Z_e = Transform_1.Transform.Create();
 //# sourceMappingURL=SplineCurve.js.map

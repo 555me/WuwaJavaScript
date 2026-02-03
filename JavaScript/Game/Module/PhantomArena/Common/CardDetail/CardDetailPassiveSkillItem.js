@@ -27,17 +27,17 @@ class CardDetailPassiveSkillItem extends UiPanelBase_1.UiPanelBase {
         var i, e = this.GetText(3);
         t && 0 !== t.MaxProgress ? (e.SetUIActive(!0), StringUtils_1.StringUtils.IsBlank(t.Icon) || this.SetSpriteByPath(t.Icon, this.GetSprite(4), !0), i = t.CurrentProgress >= t.MaxProgress ? "PhantomBattle_1163" : "PhantomBattle_1162", LguiUtil_1.LguiUtil.SetLocalTextNew(e, i, t.CurrentProgress, t.MaxProgress)) : e.SetUIActive(!1)
     }
-    fQm(t) {
+    lXm(t) {
         t && (this.GetItem(1).SetUIActive(!1), this.GetSprite(4).SetUIActive(!1), this.GetText(3).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.TextArg.TextKey, ...t.TextArg.Params))
     }
-    gQm(t) {
+    _Xm(t) {
         this._Fe(t), this.Nqe(t)
     }
-    PFm(t) {
+    XNm(t) {
         this.GetItem(6).SetUIActive(void 0 !== t), t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "PhantomBattle_1161", t.CurrentEffectCount, t.TotalEffectCount)
     }
     Refresh(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Desc, ...t.Params), this.gQm(t.FieldData?.OutData), this.fQm(t.FieldData?.InData), this.PFm(t.EffectCountData)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Desc, ...t.Params), this._Xm(t.FieldData?.OutData), this.lXm(t.FieldData?.InData), this.XNm(t.EffectCountData)
     }
 }
 exports.CardDetailPassiveSkillItem = CardDetailPassiveSkillItem;

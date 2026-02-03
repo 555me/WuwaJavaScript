@@ -88,7 +88,7 @@ class KeepFollowingMoveLogic {
         this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Jh = void 0, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.rJo = void 0, this.j5u = !1, this.H5u = void 0, this.$5u = !1, this.aO1 = !1, this.fKu = ASYNC_INTERVAL, this.CapsuleHeight = 0, this.W5u = !1, this.lJo = 0, this.K5u = 0, this.X5u = Vector_1.Vector.Create(), this.gKu = void 0, this.CKu = void 0, this.Y5u = !1, this.J5u = 0, this.Z5u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.e6u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.t6u = 0, this.qad = 0, this.JQd = 0, this.kud = 0, this.xgd = Vector_1.Vector.Create(), this.ZQd = !1
     }
     Init(t) {
-        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(109), this.Gce = this.Jh.GetComponent(46), this.oRe = this.Jh.GetComponent(186);
+        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(111), this.Gce = this.Jh.GetComponent(48), this.oRe = this.Jh.GetComponent(188);
         t = this.Hte?.CreatureData.GetEntityType();
         this.aO1 = t === Protocol_1.Aki.Protocol.kks.Proto_Player || t === Protocol_1.Aki.Protocol.kks.Proto_Npc, this.CapsuleHeight = 2 * (this.Hte.ScaledHalfHeight - this.Hte.ScaledRadius)
     }
@@ -160,7 +160,7 @@ class KeepFollowingMoveLogic {
                         if (this.qad = 0, !this.ZQd && this.eKd(t, E, T, c)) return void this.Bgd(s, e, "检测到在范围内位移很小，保持跟随目标面向");
                         if (this.ZQd) return void this.Bgd(s, e, "站立下检测到在范围内位移很小，保持跟随目标面向")
                     }
-                    var h = s.Entity.GetComponent(109)?.MoveState,
+                    var h = s.Entity.GetComponent(111)?.MoveState,
                         E = this.rJo?.MoveState,
                         g = h === CharacterUnifiedStateTypes_1.ECharMoveState.Stand || T < c,
                         C = Vector_1.Vector.Dist(this.pz, this.fz),

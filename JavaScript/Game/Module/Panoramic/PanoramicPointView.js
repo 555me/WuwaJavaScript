@@ -21,7 +21,7 @@ const puerts_1 = require("puerts"),
     center = Vector2D_1.Vector2D.Create(0, CENTER_Y);
 class PanoramicPointView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OVm = void 0, this.Qtt = void 0, this.ScreenPositionRef = (0, puerts_1.$ref)(void 0), this.Hea = void 0, this.zLe = Vector_1.Vector.Create(), this.ScreenPosition = Vector2D_1.Vector2D.Create(), this.ICt = Vector2D_1.Vector2D.Create(), this.cie = Rotator_1.Rotator.Create(), this.y$e = 0, this.I$e = 0, this.TCt = !1, this.A$e = Vector2D_1.Vector2D.Create(1, -1), this.v9a = 0, this.Id = -1
+        super(...arguments), this.r8m = void 0, this.Qtt = void 0, this.ScreenPositionRef = (0, puerts_1.$ref)(void 0), this.Hea = void 0, this.zLe = Vector_1.Vector.Create(), this.ScreenPosition = Vector2D_1.Vector2D.Create(), this.ICt = Vector2D_1.Vector2D.Create(), this.cie = Rotator_1.Rotator.Create(), this.y$e = 0, this.I$e = 0, this.TCt = !1, this.A$e = Vector2D_1.Vector2D.Create(1, -1), this.v9a = 0, this.Id = -1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,7 +31,7 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var t = UiLayer_1.UiLayer.UiRootItem;
-        this.y$e = Math.min(TrackDefine_1.MAX_A, ((t?.GetWidth() ?? 0) - TrackDefine_1.MARGIN_A) / 2), this.I$e = Math.min(TrackDefine_1.MAX_B, ((t?.GetHeight() ?? 0) - TrackDefine_1.MARGIN_B) / 2), this.RootItem?.SetUIActive(!0), this.OVm = this.GetItem(1), this.OVm.SetUIActive(!1), this.Qtt?.SetUiActive(!1), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.ICt.Reset(), this.ScreenPosition.Reset(), this.RootItem.ResetRelativeTransform(), this.RootItem.SetAnchorOffset(new UE.Vector2D(0, 0)), Info_1.Info.IsInTouch() || this.RootItem.GetParentAsUIItem()?.SetUIRelativeRotation(new UE.Rotator(0, 0, 0)), this.v9a = 0
+        this.y$e = Math.min(TrackDefine_1.MAX_A, ((t?.GetWidth() ?? 0) - TrackDefine_1.MARGIN_A) / 2), this.I$e = Math.min(TrackDefine_1.MAX_B, ((t?.GetHeight() ?? 0) - TrackDefine_1.MARGIN_B) / 2), this.RootItem?.SetUIActive(!0), this.r8m = this.GetItem(1), this.r8m.SetUIActive(!1), this.Qtt?.SetUiActive(!1), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.ICt.Reset(), this.ScreenPosition.Reset(), this.RootItem.ResetRelativeTransform(), this.RootItem.SetAnchorOffset(new UE.Vector2D(0, 0)), Info_1.Info.IsInTouch() || this.RootItem.GetParentAsUIItem()?.SetUIRelativeRotation(new UE.Rotator(0, 0, 0)), this.v9a = 0
     }
     async OnBeforeStartAsync() {
         var t;
@@ -48,7 +48,7 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase {
             i = this.zLe.ToUeVector(),
             s = UE.GameplayStatics.D_ProjectWorldToScreen(e, i, this.ScreenPositionRef),
             i = (s || ((i = (t = ModelManager_1.ModelManager.CameraModel.CameraTransform).InverseTransformPositionNoScale(i)).X = -i.X, t = t.TransformPositionNoScale(i), UE.GameplayStatics.D_ProjectWorldToScreen(e, t, this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
-        this.ScreenPosition.Set(i.X, i.Y), this.ICt.Equals(this.ScreenPosition, 1) || (this.ICt.DeepCopy(this.ScreenPosition), e = ModelManager_1.ModelManager.BattleUiModel, this.ScreenPosition.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset).MultiplyEqual(this.A$e), this.TCt = this.ClampToEllipse(this.ScreenPosition, s), t = this.ScreenPosition.AdditionEqual(center), this.RootItem.SetAnchorOffset(t.ToUeVector2D()), this.TCt ? (this.RootItem.bIsUIActive || this.RootItem.SetUIActive(!0), this.OVm.SetUIActive(!1)) : (ControllerHolder_1.ControllerHolder.PanoramicController.IsInFight() ? this.RootItem.bIsUIActive && this.RootItem.SetUIActive(!1) : this.RootItem.bIsUIActive || this.RootItem.SetUIActive(!0), this.cie.Reset(), this.cie.Yaw = Math.atan2(this.ScreenPosition.Y, this.ScreenPosition.X) * TrackDefine_1.RAD_2_DEG, this.OVm.SetUIRelativeRotation(this.cie.ToUeRotator()), this.OVm.SetUIActive(!0)))
+        this.ScreenPosition.Set(i.X, i.Y), this.ICt.Equals(this.ScreenPosition, 1) || (this.ICt.DeepCopy(this.ScreenPosition), e = ModelManager_1.ModelManager.BattleUiModel, this.ScreenPosition.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset).MultiplyEqual(this.A$e), this.TCt = this.ClampToEllipse(this.ScreenPosition, s), t = this.ScreenPosition.AdditionEqual(center), this.RootItem.SetAnchorOffset(t.ToUeVector2D()), this.TCt ? (this.RootItem.bIsUIActive || this.RootItem.SetUIActive(!0), this.r8m.SetUIActive(!1)) : (ControllerHolder_1.ControllerHolder.PanoramicController.IsInFight() ? this.RootItem.bIsUIActive && this.RootItem.SetUIActive(!1) : this.RootItem.bIsUIActive || this.RootItem.SetUIActive(!0), this.cie.Reset(), this.cie.Yaw = Math.atan2(this.ScreenPosition.Y, this.ScreenPosition.X) * TrackDefine_1.RAD_2_DEG, this.r8m.SetUIRelativeRotation(this.cie.ToUeRotator()), this.r8m.SetUIActive(!0)))
     }
     SetTargetPos(t) {
         this.zLe.X = t?.X ?? 0, this.zLe.Y = t?.Y ?? 0, this.zLe.Z = t?.Z ?? 0

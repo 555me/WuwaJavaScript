@@ -24,15 +24,15 @@ class BulletLogicCreateBulletController extends BulletLogicController_1.BulletLo
             var i = this.Bullet.GetBulletInfo();
             let t = void 0;
             e && e instanceof BulletHitActorData_1.BulletHitActorData && (t = e.Entity);
-            const a = r.FlashBulletRowName;
-            if (a !== StringUtils_1.NONE_STRING) {
+            const n = r.FlashBulletRowName;
+            if (n !== StringUtils_1.NONE_STRING) {
                 e = ModelManager_1.ModelManager.BulletModel.GetBulletSetByAttacker(i.Attacker.Id);
                 let l = !1;
                 var o = t.GetComponent(1);
                 if (e && (0, RegisterComponent_1.isComponentInstance)(o, 3)) {
-                    const n = o?.Actor;
-                    n && e.forEach((t, e, r) => {
-                        t.GetBulletInfo().BulletRowName === a && t.GetComponent(1).Owner.GetAttachParentActor() === n && (t.GetBulletInfo().GenerateTime = Time_1.Time.WorldTime, l = !0)
+                    const a = o?.Actor;
+                    a && e.forEach((t, e, r) => {
+                        t.GetBulletInfo().BulletRowName === n && t.GetComponent(1).Owner.GetAttachParentActor() === a && (t.GetBulletInfo().GenerateTime = Time_1.Time.WorldTime, l = !0)
                     })
                 }
                 if (l) return
@@ -46,10 +46,10 @@ class BulletLogicCreateBulletController extends BulletLogicController_1.BulletLo
                     ParentTargetId: i.Target?.Id,
                     ParentId: this.Bullet.Id,
                     DtType: i.BulletInitParams.DtType,
-                    BattleFlags: i.BulletInitParams.BattleFlags,
+                    BattleContext: i.BulletInitParams.BattleContext,
                     ParentIds: void 0
                 }, o);
-            l && ((e = l.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect ? BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(i, e) : (o = r.AttachToBoneName, (i = this.l7o(r.AttachToActor, t)) && o !== StringUtils_1.NONE_STRING && (e = FNameUtil_1.FNameUtil.GetDynamicFName(o), (r = l.GetComponent(178)).SetActorLocation(i.GetSocketLocation(e)), r.SetAttachToComponent(i.Owner.Mesh, e, 1, 0, 0, !1), r.NeedDetach = !0)))
+            l && ((e = l.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect ? BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(i, e) : (o = r.AttachToBoneName, (i = this.l7o(r.AttachToActor, t)) && o !== StringUtils_1.NONE_STRING && (e = FNameUtil_1.FNameUtil.GetDynamicFName(o), (r = l.GetComponent(180)).SetActorLocation(i.GetSocketLocation(e)), r.SetAttachToComponent(i.Owner.Mesh, e, 1, 0, 0, !1), r.NeedDetach = !0)))
         }
     }
     l7o(t, e) {

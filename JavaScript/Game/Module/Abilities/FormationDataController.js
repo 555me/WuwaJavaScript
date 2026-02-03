@@ -8,14 +8,12 @@ const Info_1 = require("../../../Core/Common/Info"),
     EntitySystem_1 = require("../../../Core/Entity/EntitySystem"),
     ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
     Net_1 = require("../../../Core/Net/Net"),
-    ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
+    LoadModeManager_1 = require("../../../Core/Performance/LoadMode/LoadModeManager"),
     StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
-    GlobalData_1 = require("../../GlobalData"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    CharacterBuffIds_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterBuffIds");
+    ModelManager_1 = require("../../Manager/ModelManager");
 
 function isBattleMulti() {
     return 1 < (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerSize() : ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer().length)
@@ -26,10 +24,10 @@ class FormationDataController extends ControllerBase_1.ControllerBase {
         return ModelManager_1.ModelManager.FormationDataModel
     }
     static OnInit() {
-        return Net_1.Net.Register(25249, FormationDataController.BHa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.Nom), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish, this.Nom), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Nom), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.Nom), !0
+        return Net_1.Net.Register(21189, FormationDataController.BHa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(25249), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.Nom), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish, this.Nom), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Nom), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.Nom), !0
+        return Net_1.Net.UnRegister(21189), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), !0
     }
     static OnTick(t) {
         this.RefreshFightState(), this.Model?.RefreshOnLandPosition()
@@ -70,7 +68,7 @@ class FormationDataController extends ControllerBase_1.ControllerBase {
     static RefreshFightState() {
         if (this.tbe) {
             this.tbe = !1;
-            var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(184)?.GetAggroSet();
+            var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(186)?.GetAggroSet();
             const a = this.Model.PlayerAggroSet;
             this.ibe.length = 0, this.bie.length = 0, t?.forEach(t => {
                 a.has(t) || this.ibe.push(t)
@@ -87,22 +85,22 @@ class FormationDataController extends ControllerBase_1.ControllerBase {
         }
     }
     static NotifyInFight(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 24, "NotifyInFight: " + t), t && ResourceSystem_1.ResourceSystem.ResetLoadMode(GlobalData_1.GlobalData.World, !0), FormationDataController.wK !== t && (FormationDataController.wK = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleStateChanged, t))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 24, "NotifyInFight: " + t), t && LoadModeManager_1.LoadModeManager.ClearReasonAndResetLoadMode("FormationDataController.NotifyInFight 进战保底清除"), FormationDataController.wK !== t && (FormationDataController.wK = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleStateChanged, t))
     }
     static AddPlayerTag(t, e) {
-        var r = this.GetPlayerEntity(t)?.GetComponent(210);
+        var r = this.GetPlayerEntity(t)?.GetComponent(212);
         r ? r?.AddTag(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "找不到对应的PlayerTag组件", ["PlayerId", t])
     }
     static RemovePlayerTag(t, e) {
-        var r = this.GetPlayerEntity(t)?.GetComponent(210);
+        var r = this.GetPlayerEntity(t)?.GetComponent(212);
         r ? r?.RemoveTag(e) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "找不到对应的PlayerTag组件", ["PlayerId", t], ["tagId", e])
     }
     static GetPlayerTagCount(t, e) {
-        var r = this.GetPlayerEntity(t)?.GetComponent(210);
+        var r = this.GetPlayerEntity(t)?.GetComponent(212);
         return r ? r?.GetTagCount(e) ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "找不到对应的PlayerTag组件", ["PlayerId", t]), 0)
     }
     static HasPlayerTag(t, e, r = !1) {
-        var a = this.GetPlayerEntity(t)?.GetComponent(210);
+        var a = this.GetPlayerEntity(t)?.GetComponent(212);
         return a ? r && a?.TagContainerHasTag(e) || a?.HasTag(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "找不到对应的PlayerTag组件", ["PlayerId", t]), !1)
     }
     static SetKeyboardLockEnemyMode(t) {
@@ -134,15 +132,5 @@ exports.FormationDataController = FormationDataController, (_a = FormationDataCo
     var e = t.W5n,
         r = _a.GetPlayerEntity(e)?.GetComponent(237);
     r ? r.UpdatePlayerFollowers(t.OI_) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "找不到对应的PlayerFollower组件", ["PlayerId", e])
-}, FormationDataController.ibe = [], FormationDataController.bie = [], FormationDataController.tbe = !1, FormationDataController.wK = !1, FormationDataController.Nom = () => {
-    var t, e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
-        e = _a.GetPlayerEntity(e)?.GetComponent(209);
-    e && (t = CharacterBuffIds_1.buffId.MultiBuff, ModelManager_1.ModelManager.GameModeModel.IsMulti ? e.HasBuff(t) || e.AddBuff(t, {
-        InstigatorId: e.CreatureDataId,
-        Reason: "OnRefreshMultiTag"
-    }) : e.HasBuff(t) && e.RemoveBuff(t, -1, "OnRefreshMultiTag"), t = CharacterBuffIds_1.buffId.BattleMultiBuff, isBattleMulti() ? e.HasBuff(t) || e.AddBuff(t, {
-        InstigatorId: e.CreatureDataId,
-        Reason: "OnRefreshMultiTag"
-    }) : e.HasBuff(t) && e.RemoveBuff(t, -1, "OnRefreshMultiTag"))
-};
+}, FormationDataController.ibe = [], FormationDataController.bie = [], FormationDataController.tbe = !1, FormationDataController.wK = !1;
 //# sourceMappingURL=FormationDataController.js.map

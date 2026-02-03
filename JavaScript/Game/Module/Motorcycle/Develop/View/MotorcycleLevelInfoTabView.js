@@ -25,23 +25,23 @@ const UE = require("ue"),
     SHOW_GAP = 40;
 class MotorcycleLevelInfoTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.Wnu = void 0, this.R0m = void 0, this.s4e = void 0, this.Mcf = void 0, this.scc = void 0, this.acc = void 0, this.wVf = void 0, this.Hea = void 0, this.Ecf = [], this.qzf = void 0, this.qVl = -1, this.UQ = 1, this.PVf = !1, this.cKf = () => {
+        super(...arguments), this.Wnu = void 0, this.R0m = void 0, this.s4e = void 0, this.vmf = void 0, this.scc = void 0, this.acc = void 0, this.PXf = void 0, this.Hea = void 0, this.ymf = [], this.Agg = void 0, this.qVl = -1, this.UQ = 1, this.AXf = !1, this.Vhg = () => {
             var e;
             this.Wnu && (e = this.Wnu.FindNearestMiddleItem()) && (e = e.GetCurrentPosition(), this.GetSprite(1).SetAnchorOffsetX(-e))
-        }, this.Icf = e => {
-            this.Ozf(), this.PVf = !0, this.Wnu.AttachToIndex(e.GetCurrentShowItemIndex())
-        }, this.bcf = e => {
-            this.qVl = e.GetCurrentShowItemIndex() + 1, this.nqf()
-        }, this.RHl = e => !this.Wnu.MovingState() && e?.Level !== this.qVl, this.Gzf = () => void 0 === this.qzf, this.Rcf = (e, t, i) => {
+        }, this.Smf = e => {
+            this.Dgg(), this.AXf = !0, this.Wnu.AttachToIndex(e.GetCurrentShowItemIndex())
+        }, this.Emf = e => {
+            this.qVl = e.GetCurrentShowItemIndex() + 1, this.mVf()
+        }, this.RHl = e => !this.Wnu.MovingState() && e?.Level !== this.qVl, this.Ugg = () => void 0 === this.Agg, this.Imf = (e, t, i) => {
             var s = new MotorcycleLevelAttachItem_1.MotorcycleLevelAttachItem;
-            return s.CreateByActorAsync(e), s.OnClickAttachItem = this.Icf, s.OnSelectAttachItem = this.bcf, s.CheckToggleCanClick = this.RHl, s.GetSelectAnimEnable = this.Gzf, s
+            return s.CreateByActorAsync(e), s.OnClickAttachItem = this.Smf, s.OnSelectAttachItem = this.Emf, s.CheckToggleCanClick = this.RHl, s.GetSelectAnimEnable = this.Ugg, s
         }, this.W2e = () => {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return e.ShowReceivedCallBack = this.tmu, e
-        }, this.OWe = () => new MotorcycleLevelAttrItem_1.MotorcycleLevelAttrItem, this.wcf = () => {
+        }, this.OWe = () => new MotorcycleLevelAttrItem_1.MotorcycleLevelAttrItem, this.Tmf = () => {
             var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurLevel();
-            this.qVl = e, this.Mcf.SetUiActive(0 !== ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()), this.Mcf.Refresh(), this.Tcf()
-        }, this.Ojm = () => {
+            this.qVl = e, this.rVg(), this.Mmf()
+        }, this.kWm = () => {
             var e = [];
             for (const r of ConfigManager_1.ConfigManager.MotorConfig.GetAllMotorLevelHintList()) {
                 var t, i, s = {
@@ -52,24 +52,24 @@ class MotorcycleLevelInfoTabView extends UiTabViewBase_1.UiTabViewBase {
                     AccessType: r.Type,
                     RecommendQuestId: 0
                 };
-                1 === r.Type && (t = this.gTf(r.JumpTaskList), i = 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t), s.RecommendQuestId = t, s.IsFinished = i), e.push(s)
+                1 === r.Type && (t = this.rPf(r.JumpTaskList), i = 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t), s.RecommendQuestId = t, s.IsFinished = i), e.push(s)
             }
             UiManager_1.UiManager.OpenView("MotorcycleConditionView", e)
-        }, this.Gjm = () => {
-            this.Ozf(), this.PVf = !0, this.Wnu.AttachToNextItem(-1)
-        }, this.Fjm = () => {
-            this.Ozf(), this.PVf = !0, this.Wnu.AttachToNextItem(1)
+        }, this.qWm = () => {
+            this.Dgg(), this.AXf = !0, this.Wnu.AttachToNextItem(-1)
+        }, this.OWm = () => {
+            this.Dgg(), this.AXf = !0, this.Wnu.AttachToNextItem(1)
         }, this.hcc = () => {
-            this.Ozf(), this.PVf = !0, this.Wnu.AttachToNextItem(-1)
+            this.Dgg(), this.AXf = !0, this.Wnu.AttachToNextItem(-1)
         }, this._o = () => {
-            this.Ozf(), this.PVf = !0, this.Wnu.AttachToNextItem(1)
-        }, this.Lcf = () => {
-            var e = this.Pcf(!1);
+            this.Dgg(), this.AXf = !0, this.Wnu.AttachToNextItem(1)
+        }, this.bmf = () => {
+            var e = this.Rmf(!1);
             UiManager_1.UiManager.OpenView("MotorcycleLevelAttrDetailView", e)
-        }, this.Vjm = () => {
+        }, this.FWm = () => {
             var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetAllPreviewReward();
             UiManager_1.UiManager.OpenView("MotorcycleRewardPreviewView", e)
-        }, this.Acf = () => {
+        }, this.wmf = () => {
             ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorLevelOneKeyReward()
         }, this.tmu = e => {
             var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurRewardedMaxLv();
@@ -98,26 +98,29 @@ class MotorcycleLevelInfoTabView extends UiTabViewBase_1.UiTabViewBase {
             [17, UE.UIItem],
             [21, UE.UIItem]
         ], this.BtnBindInfo = [
-            [5, this.Ojm],
-            [6, this.Gjm],
-            [7, this.Fjm],
-            [10, this.Lcf],
-            [11, this.Vjm]
+            [5, this.kWm],
+            [6, this.qWm],
+            [7, this.OWm],
+            [10, this.bmf],
+            [11, this.FWm]
         ]
     }
     async OnBeforeStartAsync() {
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.scc = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(7), 1, this._o), this.acc = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(6), 1, this.hcc), this.wVf = new ButtonItem_1.ButtonItem, this.scc.ShouldPlayLongPressSound = !0, this.acc.ShouldPlayLongPressSound = !0, this.Wnu = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(2).GetOwner(), !0), this.Wnu.SetMoveItemsCallback(this.cKf), this.GetItem(3).SetUIActive(!1), this.Wnu.CreateItems(this.GetItem(3).GetOwner(), SHOW_GAP, this.Rcf, 0), this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(12), this.W2e), this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8), this.OWe, this.GetItem(9).GetOwner()), this.Mcf = new MotorcycleLevelActiveTreeItem_1.MotorcycleLevelActiveTreeItem, await Promise.all([this.wVf.CreateThenShowByActorAsync(this.GetButton(14).GetOwner()), this.Mcf.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())]), this.Dcf();
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.scc = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(7), 1, this._o), this.acc = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(6), 1, this.hcc), this.PXf = new ButtonItem_1.ButtonItem, this.scc.ShouldPlayLongPressSound = !0, this.acc.ShouldPlayLongPressSound = !0, this.Wnu = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(2).GetOwner(), !0), this.Wnu.SetMoveItemsCallback(this.Vhg), this.GetItem(3).SetUIActive(!1), this.Wnu.CreateItems(this.GetItem(3).GetOwner(), SHOW_GAP, this.Imf, 0), this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(12), this.W2e), this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8), this.OWe, this.GetItem(9).GetOwner()), this.vmf = new MotorcycleLevelActiveTreeItem_1.MotorcycleLevelActiveTreeItem, await Promise.all([this.PXf.CreateThenShowByActorAsync(this.GetButton(14).GetOwner()), this.vmf.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())]), this.Lmf();
         const t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurLevel();
-        var e = this.Ecf.findIndex(e => e.Level === t);
-        this.Wnu.ReloadView(this.Ecf.length, this.Ecf, e), this.wVf.SetFunction(this.Acf), this.qVl = t, this.Mcf.SetUiActive(0 !== ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()), this.Mcf.Refresh()
+        var e = this.ymf.findIndex(e => e.Level === t);
+        this.Wnu.ReloadView(this.ymf.length, this.ymf, e), this.PXf.SetFunction(this.wmf), this.qVl = t
+    }
+    OnBeforeShow() {
+        this.rVg()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopInfoUpdate, this.wcf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopInfoUpdate, this.Tmf)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDevelopInfoUpdate, this.wcf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDevelopInfoUpdate, this.Tmf)
     }
-    Dcf() {
+    Lmf() {
         var e = ConfigManager_1.ConfigManager.MotorConfig.GetAllMotorLevelList(),
             t = (this.UQ = e.length, ModelManager_1.ModelManager.MotorcycleDevelopModel.GetNextLevelExp());
         for (const s of e) {
@@ -125,27 +128,27 @@ class MotorcycleLevelInfoTabView extends UiTabViewBase_1.UiTabViewBase {
                 Level: s.Level,
                 Exp: t
             };
-            this.Ecf.push(i)
+            this.ymf.push(i)
         }
     }
-    Fzf() {
-        this.qzf && (TimerSystem_1.TimerSystem.Remove(this.qzf), this.qzf = void 0)
+    xgg() {
+        this.Agg && (TimerSystem_1.TimerSystem.Remove(this.Agg), this.Agg = void 0)
     }
-    Ozf() {
-        this.Wnu?.GetItems() && (this.Fzf(), this.qzf = TimerSystem_1.TimerSystem.Delay(() => {
+    Dgg() {
+        this.Wnu?.GetItems() && (this.xgg(), this.Agg = TimerSystem_1.TimerSystem.Delay(() => {
             var e = this.Wnu?.GetItemByShowIndex(this.qVl - 1);
-            e && e instanceof MotorcycleLevelAttachItem_1.MotorcycleLevelAttachItem && e.GetSelectedState() && e.PlaySelectTween(), this.Fzf()
+            e && e instanceof MotorcycleLevelAttachItem_1.MotorcycleLevelAttachItem && e.GetSelectedState() && e.PlaySelectTween(), this.xgg()
         }, 420))
     }
-    nqf() {
+    mVf() {
         new UiAsyncTask_1.UiAsyncTask("RefreshSkillInfo", async () => {
-            await this.Tcf(), this.PVf && (this.Hea.StopSequenceByKey("Change"), this.Hea.PlayLevelSequenceByName("Change"))
+            await this.Mmf(), this.AXf && (this.Hea.StopSequenceByKey("Change"), this.Hea.PlayLevelSequenceByName("Change"))
         }).Run()
     }
-    async Tcf() {
-        this.Ucf(), this.Bcf(), await Promise.all([this.sqf(), this.aqf()])
+    async Mmf() {
+        this.Pmf(), this.Dmf(), await Promise.all([this.fVf(), this.gVf()])
     }
-    Pcf(e) {
+    Rmf(e) {
         var t = [];
         for (const r of ConfigManager_1.ConfigManager.MotorConfig.GetAllMotorAttrList()) e && 1 === r.ShowMain && t.push(r), e && r.SpecialLevelShow === this.qVl && t.push(r), e || 1 !== r.ShowProperty || t.push(r);
         t.sort(e ? (e, t) => e.SpecialLevelShow !== t.SpecialLevelShow ? e.SpecialLevelShow - t.SpecialLevelShow : e.ShowMainOrder - t.ShowMainOrder : (e, t) => e.ShowDetailOrder - t.ShowDetailOrder);
@@ -162,30 +165,33 @@ class MotorcycleLevelInfoTabView extends UiTabViewBase_1.UiTabViewBase {
         }
         return i
     }
-    Ucf() {
+    rVg() {
+        this.vmf.SetUiActive(0 !== ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()), this.vmf.Refresh()
+    }
+    Pmf() {
         var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurLevel(),
             t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurExp(),
             i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetNextLevelExp(),
             t = StringUtils_1.StringUtils.Format("<color=#ece5d8>{0}/</color><color=#adadad>{1}</color>", t.toString(), i.toString());
         this.GetText(4).SetText(t), this.GetItem(21).SetUIActive(ModelManager_1.ModelManager.MotorcycleDevelopModel.IsDailyExpToLimit()), this.GetButton(6).RootUIComp.SetUIActive(1 < this.qVl), this.GetButton(7).RootUIComp.SetUIActive(this.qVl < this.UQ), e === this.UQ && this.GetText(4).SetText("--/--")
     }
-    async sqf() {
-        var e = this.Pcf(!0);
+    async fVf() {
+        var e = this.Rmf(!0);
         await this.R0m.RefreshByDataAsync(e)
     }
-    async aqf() {
+    async gVf() {
         var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetPreviewRewardByLevel(this.qVl);
         await this.s4e.RefreshByDataAsync(e)
     }
-    Bcf() {
+    Dmf() {
         var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurLevel(),
             t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurRewardedMaxLv(),
             i = this.qVl > e,
             t = this.qVl <= t,
             e = this.qVl <= e && !t;
-        this.GetItem(15).SetUIActive(i), this.GetItem(16).SetUIActive(t), this.wVf.SetActive(e), this.wVf.SetRedDotVisible(e)
+        this.GetItem(15).SetUIActive(i), this.GetItem(16).SetUIActive(t), this.PXf.SetActive(e), this.PXf.SetRedDotVisible(e)
     }
-    gTf(t) {
+    rPf(t) {
         for (let e = t.length - 1; 0 <= e; --e) {
             var i = t[e],
                 s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i),

@@ -59,21 +59,21 @@ class PhysicsAssetLoader {
 let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class CharacterPhysicsAssetComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.Ijr = !1, this.Tjr = void 0, this.Ljr = void 0, this.Hte = void 0, this.Lie = void 0, this.oRe = void 0, this.Cer = new Array, this.Djr = 0, this.Ype = !1, this.I3r = t => {
-            t = t.GetComponent(75);
+            t = t.GetComponent(77);
             t.Tjr.ClearAnimState()
         }, this.Rjr = (t, e) => {
             e ? this.Djr++ : this.Djr--, 0 === this.Djr ? this.Ujr(!1) : this.Ujr(!0)
         }
     }
     static get Dependencies() {
-        return [3, 215, 186]
+        return [3, 217, 188]
     }
     OnInitData() {
         return this.Tjr = new PhysicsState, this.Ljr = new PhysicsAssetLoader, !0
     }
     OnStart() {
         if (this.Hte = this.Entity.GetComponent(3), this.Hte.CreatureData?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || !this.Hte.IsAutonomousProxy) return this.Ijr = !1, !(this.Hte = void 0);
-        this.Lie = this.Entity.GetComponent(215), this.oRe = this.Entity.GetComponent(186);
+        this.Lie = this.Entity.GetComponent(217), this.oRe = this.Entity.GetComponent(188);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody,
             t = ConfigManager_1.ConfigManager.EntityPhysicsAssetConfig.GetPhysicsAssetConfigByRoleBody(t);
         for (const e of CharacterPhysicsAssetComponent_1.Ajr) this.Lie.HasTag(e) && this.Djr++;
@@ -120,5 +120,5 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
             `, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 57, t)
     }
 };
-CharacterPhysicsAssetComponent.Ajr = [-648310348], CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(75)], CharacterPhysicsAssetComponent), exports.CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent;
+CharacterPhysicsAssetComponent.Ajr = [-648310348], CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(77)], CharacterPhysicsAssetComponent), exports.CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent;
 //# sourceMappingURL=CharacterPhysicsAssetComponent.js.map

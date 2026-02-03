@@ -8,26 +8,27 @@ class LockOnUtils {
     static CheckFriendCamp(r) {
         return 0 === r || 2 === r || 4 === r
     }
-    static IsValidLockOnTarget(r, e = void 0, t = void 0) {
+    static IsValidLockOnTarget(r, e = void 0, t = void 0, i = !1) {
         if (!r?.Valid || !r?.IsInit) return !1;
         if (!r?.Entity?.Active) return !1;
-        var i = r.Entity.GetComponent(0);
-        if (i?.GetRemoveState()) return !1;
-        if (!i?.GetVisible()) return !1;
-        var o = r.Entity.GetComponent(215);
-        if (o) {
-            var s = t ? t.GameplayTags.Num() : 0;
-            if (0 < s)
-                for (let r = 0; r < s; ++r) {
-                    var a = t.GameplayTags.Get(r);
-                    if (o.HasTag(a.TagId)) return !1
-                } else if (o.HasAnyTag([1008164187, -1243968098])) return !1;
-            var n = e ? e.GameplayTags.Num() : 0;
-            if (0 < n) {
-                let t = !1;
+        var o = r.Entity.GetComponent(0);
+        if (o?.GetRemoveState()) return !1;
+        if (!o?.GetVisible()) return !1;
+        var s = r.Entity.GetComponent(217);
+        if (!s && i) return !1;
+        if (s) {
+            var n = t ? t.GameplayTags.Num() : 0;
+            if (0 < n)
                 for (let r = 0; r < n; ++r) {
-                    var c = e.GameplayTags.Get(r);
-                    if (o.HasTag(c.TagId)) {
+                    var a = t.GameplayTags.Get(r);
+                    if (s.HasTag(a.TagId)) return !1
+                } else if (s.HasAnyTag([1008164187, -1243968098])) return !1;
+            var c = e ? e.GameplayTags.Num() : 0;
+            if (0 < c) {
+                let t = !1;
+                for (let r = 0; r < c; ++r) {
+                    var l = e.GameplayTags.Get(r);
+                    if (s.HasTag(l.TagId)) {
                         t = !0;
                         break
                     }
@@ -40,7 +41,7 @@ class LockOnUtils {
     static GetLockOnTargetLocation(r) {
         let t = void 0;
         var e, i;
-        return r?.IsValid() && (e = ActorUtils_1.ActorUtils.GetEntityByActor(r, !1), t = e ? (i = e.Entity?.GetComponent(212), (t = i && (i = i.GetInteractionMainActor()) && (i = i.GetActorByKey(SCENE_ITEM_ACTOR_KEY)) ? i.D_K2_GetActorLocation() : t) || e.Entity.GetComponent(1).ActorLocation) : r.D_K2_GetActorLocation()), t
+        return r?.IsValid() && (e = ActorUtils_1.ActorUtils.GetEntityByActor(r, !1), t = e ? (i = e.Entity?.GetComponent(214), (t = i && (i = i.GetInteractionMainActor()) && (i = i.GetActorByKey(SCENE_ITEM_ACTOR_KEY)) ? i.D_K2_GetActorLocation() : t) || e.Entity.GetComponent(1).ActorLocation) : r.D_K2_GetActorLocation()), t
     }
 }
 exports.LockOnUtils = LockOnUtils;

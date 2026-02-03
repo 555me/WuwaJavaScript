@@ -34,7 +34,7 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
         return !!super.OnStart() && (this.ActorComp = this.Entity.CheckGetComponent(2), !0)
     }
     OnActivate() {
-        var t = this.Entity.GetComponent(186)?.MainAnimInstance,
+        var t = this.Entity.GetComponent(188)?.MainAnimInstance,
             t = (t && UE.KuroStaticLibrary.IsObjectClassByName(t, new UE.FName("ABP_TuanziNPC_C")) && (this.rRe = t), this.ActorComp?.Owner);
         t?.IsValid() && (this.cz.Set(SCALE_SIZE, SCALE_SIZE, SCALE_SIZE), t.D_SetActorScale3D(this.cz.ToUeVector()), t = t.GetComponentByClass(UE.CharacterMovementComponent.StaticClass())) && t.SetComponentTickEnabled(!1)
     }
@@ -122,5 +122,5 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
         s?.IsValid() && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, t.ToUeVector(), Vector_1.Vector.OneVectorDouble), e, "[DangoPerformComponent.SpawnEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), FNameUtil_1.FNameUtil.IsNothing(i) || EffectSystem_1.EffectSystem.GetEffectActor(t)?.K2_AttachToComponent(s, i, 2, 2, 2, !1))
     }
 };
-DangoPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(310)], DangoPerformComponent), exports.DangoPerformComponent = DangoPerformComponent;
+DangoPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(312)], DangoPerformComponent), exports.DangoPerformComponent = DangoPerformComponent;
 //# sourceMappingURL=DangoPerformComponent.js.map

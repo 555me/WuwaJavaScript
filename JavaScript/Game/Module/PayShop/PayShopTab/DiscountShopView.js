@@ -17,6 +17,7 @@ const UE = require("ue"),
     PayShopGoods_1 = require("../PayShopData/PayShopGoods"),
     PayShopItem_1 = require("./TabItem/PayShopItem"),
     PayShopSwitchItem_1 = require("./TabItem/PayShopSwitchItem"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     TIMEGAP = 1e3;
 class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
@@ -30,8 +31,9 @@ class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
             return new PayShopSwitchItem_1.PayShopSwitchItem
         }, this.pqe = e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 点击刷新商品", ["ViewName", this.GetViewName()]);
-            var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
-            this.CurrentSelectTabId = t[e], this.RefreshLoopScroll(this.CurrentSelectTabId)
+            var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId),
+                t = (this.CurrentSelectTabId = t[e], this.RefreshLoopScroll(this.CurrentSelectTabId), new LogReportDefine_1.OnClickPayShopTabLogEvent);
+            t.i_shop_id = this.CurrentShopId, t.i_tab_id = this.CurrentSelectTabId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
         }, this.CheckIfNeedShowPlayStationStoreIcon = () => {
             if (this.Uhh) {
                 let e = !1;

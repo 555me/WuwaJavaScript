@@ -20,14 +20,14 @@ const UE = require("ue"),
     TAB_CD = 600;
 class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this._da = new Map, this.uda = void 0, this.z3f = [], this.cda = void 0, this.jdi = (e, i) => {
+        super(...arguments), this._da = new Map, this.uda = void 0, this.l$f = [], this.cda = void 0, this.jdi = (e, i) => {
             return new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel
         }, this.zno = e => {
-            this.L6e = Time_1.Time.Now, this.mda(this.z3f[e])
+            this.L6e = Time_1.Time.Now, this.mda(this.l$f[e])
         }, this.yqe = e => {
-            var e = this.z3f[e],
-                i = this.J3f(e) ?? "",
-                e = this.Z3f(e),
+            var e = this.l$f[e],
+                i = this._$f(e) ?? "",
+                e = this.u$f(e),
                 e = void 0 !== e ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e) : "";
             return new CommonTabData_1.CommonTabData(e, new CommonTabTitleData_1.CommonTabTitleData(i))
         }, this.L6e = 0, this.CanToggleChange = e => {
@@ -60,9 +60,9 @@ class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
         })
     }
     async Tfa() {
-        0 < ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpPool()?.length && this.z3f.push(0), this.z3f.push(1);
+        0 < ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpPool()?.length && this.l$f.push(0), this.l$f.push(1);
         var i = new Array;
-        for (let e = 0; e < this.z3f.length; e++) {
+        for (let e = 0; e < this.l$f.length; e++) {
             var t = new CommonTabItemBase_1.CommonTabItemData;
             t.Index = e, t.Data = this.cda.GetTabComponentData(e), i.push(t)
         }
@@ -72,8 +72,8 @@ class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
         e !== this.uda && (void 0 !== this.uda && await this.pda(this.uda), await this.gda(e, i), this.uda = e, this.qEi())
     }
     qEi() {
-        var e = this.J3f(this.uda) ?? "",
-            i = this.Z3f(this.uda) ?? "",
+        var e = this._$f(this.uda) ?? "",
+            i = this.u$f(this.uda) ?? "",
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
         this.cda.UpdateTitle(i, new CommonTabTitleData_1.CommonTabTitleData(e))
     }
@@ -97,7 +97,7 @@ class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
     async pda(e) {
         this._da.has(e) && await this._da.get(e).HideAsync()
     }
-    J3f(e) {
+    _$f(e) {
         switch (e) {
             case 0:
                 return "Regress_NewVersion_Role_Title";
@@ -105,7 +105,7 @@ class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
                 return "Regress_NewVersion_MainLine_Title"
         }
     }
-    Z3f(e) {
+    u$f(e) {
         switch (e) {
             case 0:
                 return "SP_IconComDrawcard";

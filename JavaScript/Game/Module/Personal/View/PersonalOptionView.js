@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PersonalOptionView = void 0;
 const UE = require("ue"),
     BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById"),
+    PersonalTipsById_1 = require("../../../../Core/Define/ConfigQuery/PersonalTipsById"),
     Platform_1 = require("../../../../Launcher/Platform/Platform"),
     PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
@@ -97,7 +98,10 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
     }
     RefreshOptions() {
         var e = [];
-        e.push(6), ModelManager_1.ModelManager.FunctionModel.IsOpen(10061) && e.push(7), ModelManager_1.ModelManager.FunctionModel.IsOpen(10082) && e.push(14), e.push(8), e.push(9), e.push(10), Platform_1.Platform.IsPs5Platform() || e.push(11), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) && e.push(15), this.H8t || (this.H8t = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(9), this.J8t)), this.H8t.ClearChildren(), this.H8t.RebuildLayoutByDataNew(e)
+        e.push(6), ModelManager_1.ModelManager.FunctionModel.IsOpen(10061) && e.push(7), ModelManager_1.ModelManager.FunctionModel.IsOpen(10082) && e.push(14), e.push(8), e.push(9), ModelManager_1.ModelManager.FunctionModel.IsOpen(10140) && e.push(16), e.push(10), Platform_1.Platform.IsPs5Platform() || e.push(11), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) && e.push(15), this.H8t || (this.H8t = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(9), this.J8t)), this.H8t.ClearChildren(), e.sort((e, t) => {
+            e = PersonalTipsById_1.configPersonalTipsById.GetConfig(e), t = PersonalTipsById_1.configPersonalTipsById.GetConfig(t);
+            return e.Sort - t.Sort
+        }), this.H8t.RebuildLayoutByDataNew(e)
     }
     OnBeforeDestroy() {
         this.H8t && (this.H8t.ClearChildren(), this.H8t = void 0), this.gLt && (this.gLt.Destroy(), this.gLt = void 0)

@@ -20,7 +20,7 @@ let CharacterSkillTriggerComponent = class CharacterSkillTriggerComponent extend
         super(...arguments), this.cBe = void 0, this.dHs = void 0
     }
     OnInit() {
-        return this.cBe = this.Entity.CheckGetComponent(40), this.dHs = this.Entity.CheckGetComponent(28), !0
+        return this.cBe = this.Entity.CheckGetComponent(42), this.dHs = this.Entity.CheckGetComponent(28), !0
     }
     OnStart() {
         return !0
@@ -66,5 +66,5 @@ let CharacterSkillTriggerComponent = class CharacterSkillTriggerComponent extend
         this.pVs(t, e)
     }
 };
-CharacterSkillTriggerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], CharacterSkillTriggerComponent), exports.CharacterSkillTriggerComponent = CharacterSkillTriggerComponent;
+CharacterSkillTriggerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(221)], CharacterSkillTriggerComponent), exports.CharacterSkillTriggerComponent = CharacterSkillTriggerComponent;
 //# sourceMappingURL=CharacterSkillTriggerComponent.js.map

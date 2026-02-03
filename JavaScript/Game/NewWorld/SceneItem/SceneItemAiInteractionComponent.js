@@ -22,14 +22,14 @@ let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent exte
         super(...arguments), this.IsSearchByAi = void 0, this.SearchEntity = void 0, this.IsUsingByAi = void 0, this.LastUsedTime = -AI_USED_COLD_DOWN, this.EnableHandler = void 0, this.MoveComp = void 0, this.OnEntityDeadEvent = void 0
     }
     static get Dependencies() {
-        return [212]
+        return [214]
     }
     OnStart() {
         this.LastUsedTime = -AI_USED_COLD_DOWN, this.IsUsingByAi = !1, this.Emn(), this.OnEntityDeadEvent = () => {
             this.OnEntityDead()
         };
         var e = this.Entity.GetComponent(0).GetVisible();
-        return this.EnableHandler = e ? -1 : this.Entity.Disable("[SceneItemAiInteractionComponent.OnStart] visible为false"), this.MoveComp = this.Entity.GetComponent(132), AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().RegisterItem(this.Entity), !0
+        return this.EnableHandler = e ? -1 : this.Entity.Disable("[SceneItemAiInteractionComponent.OnStart] visible为false"), this.MoveComp = this.Entity.GetComponent(134), AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().RegisterItem(this.Entity), !0
     }
     OnEnd() {
         return AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().UnRegisterItem(this.Entity), !0
@@ -60,5 +60,5 @@ let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent exte
         return !!this.IsSearchByAi && this.SearchEntity.Id !== e
     }
 };
-SceneItemAiInteractionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(153)], SceneItemAiInteractionComponent), exports.SceneItemAiInteractionComponent = SceneItemAiInteractionComponent;
+SceneItemAiInteractionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(155)], SceneItemAiInteractionComponent), exports.SceneItemAiInteractionComponent = SceneItemAiInteractionComponent;
 //# sourceMappingURL=SceneItemAiInteractionComponent.js.map

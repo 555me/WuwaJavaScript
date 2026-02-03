@@ -26,12 +26,14 @@ class SkinObtainView extends UiViewBase_1.UiViewBase {
         }, this.Awe = () => {
             this.CloseMe()
         }, this.L3e = () => {
-            var e;
-            this.Vyl.GetIfHaveRole() ? (BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "OpenRoleSkinView"), this.CloseMe(() => {
-                ControllerHolder_1.ControllerHolder.SkinController.SkipToSkinView(this.Vyl.GetRoleId(), "RoleSkinTabView", !0, this.Vyl.GetItemId(), () => {
+            let e = this.Vyl.GetRoleId(),
+                i = this.Vyl.GetIfHaveRole();
+            var t;
+            ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && (e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId(), i = !0), i ? (BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "OpenRoleSkinView"), this.CloseMe(() => {
+                ControllerHolder_1.ControllerHolder.SkinController.SkipToSkinView(e, "RoleSkinTabView", !0, this.Vyl.GetItemId(), () => {
                     BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "OpenRoleSkinView")
                 })
-            })) : (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(233), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e))
+            })) : (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(233), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(t))
         }, this.JWi = () => {
             var e = {
                 ScreenShot: !1,

@@ -273,10 +273,10 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData()).contentUrl.length ? t.contentUrl[e - 1] : t.contentUrl[e] : ""
     }
     GetQueryNoticeReadStateUrl(e = 0) {
-        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? this.nHm(e) + `/notice/read-ids/list?uid=${void 0===ModelManager_1.ModelManager.PlayerInfoModel.GetId()?"0":ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString()}&sign=${ModelManager_1.ModelManager.KuroSdkModel.NoticeSign}&serverId=` + ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId() : ""
+        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? this.q$m(e) + `/notice/read-ids/list?uid=${void 0===ModelManager_1.ModelManager.PlayerInfoModel.GetId()?"0":ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString()}&sign=${ModelManager_1.ModelManager.KuroSdkModel.NoticeSign}&serverId=` + ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId() : ""
     }
     GetQueryNoticeRedDotStateUrl(e = 0) {
-        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? this.nHm(e) + `/notice/red-dot/get?uid=${void 0===ModelManager_1.ModelManager.PlayerInfoModel.GetId()?"0":ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString()}&sign=${ModelManager_1.ModelManager.KuroSdkModel.NoticeSign}&serverId=${ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId()}&language=${LanguageSystem_1.LanguageSystem.PackageLanguage}&channel=${ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId()}&platform=${this.GetPlatformStr()}&gameId=${PublicUtil_1.PublicUtil.GetGameId()}&svrArea=` + (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn") : ""
+        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? this.q$m(e) + `/notice/red-dot/get?uid=${void 0===ModelManager_1.ModelManager.PlayerInfoModel.GetId()?"0":ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString()}&sign=${ModelManager_1.ModelManager.KuroSdkModel.NoticeSign}&serverId=${ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId()}&language=${LanguageSystem_1.LanguageSystem.PackageLanguage}&channel=${ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId()}&platform=${this.GetPlatformStr()}&gameId=${PublicUtil_1.PublicUtil.GetGameId()}&svrArea=` + (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn") : ""
     }
     GetEntryPointUrl() {
         var e = ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId();
@@ -286,7 +286,7 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         var t;
         return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData()).h5AppUrl.length ? t.h5AppUrl[e - 1] : t.h5AppUrl[e] : ""
     }
-    nHm(e = 0) {
+    q$m(e = 0) {
         var t;
         return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData()).apiUrls.length ? t.apiUrls[e - 1] : t.apiUrls[e] : ""
     }

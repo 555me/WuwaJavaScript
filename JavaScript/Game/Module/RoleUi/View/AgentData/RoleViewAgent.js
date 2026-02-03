@@ -8,7 +8,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     RoleUtils_1 = require("../../RoleUtils");
 class RoleViewAgent {
     constructor() {
-        this.RoleIdList = [], this.CurSelectTabName = void 0, this.CurSelectRoleId = 0, this.RoleViewStateInternal = 0, this.TeamPositionType = void 0
+        this.RoleIdList = [], this.CurSelectTabName = void 0, this.CurSelectRoleId = 0, this.RoleViewStateInternal = 0, this.TeamPositionType = void 0, this.PreSelectTabName = void 0
     }
     Init(e, t, r) {
         this.RoleIdList = e, this.CurSelectRoleId = t, this.CurSelectTabName = r
@@ -49,8 +49,17 @@ class RoleViewAgent {
         var e = this.GetRoleSystemMode();
         return RoleUiDefine_1.roleSystemModeUiParam[e]
     }
+    SetCurSelectTabName(e) {
+        this.CurSelectTabName = e
+    }
     GetCurSelectTabName() {
         return this.CurSelectTabName
+    }
+    SetPreSelectTabName(e) {
+        this.PreSelectTabName = e
+    }
+    GetPreSelectTabName() {
+        return this.PreSelectTabName
     }
     GetRoleTabDataList() {
         var e = this.GetRoleSystemMode();

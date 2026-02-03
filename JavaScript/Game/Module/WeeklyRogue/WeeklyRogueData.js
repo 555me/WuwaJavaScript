@@ -89,7 +89,7 @@ class WeeklyRogueData extends ActivityData_1.ActivityBaseData {
     }
     PhraseEx(e) {
         var t = e.TN_;
-        t ? (this.CheckIfInShowTime() && (ModelManager_1.ModelManager.WeeklyRogueModel.CurrentActivityId = e.s5n), e = this.CycleId, this.CycleId = t.bN_, e !== t.bN_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueCycleRefresh), this.LastInstInfo = t.LN_, this.Score = t.SMs, this.AwardsInfoList = t.wN_, this.WorldLevel = t.cSs, this.FreeCount = Math.max(0, t.LTf - t.RTf), this.FreeCountMax = t.LTf, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRefreshScoreRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh)) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "WeeklyRogueData无周常数据")
+        t ? (this.CheckIfInShowTime() && (ModelManager_1.ModelManager.WeeklyRogueModel.CurrentActivityId = e.s5n), e = this.CycleId, this.CycleId = t.bN_, e !== t.bN_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueCycleRefresh), this.LastInstInfo = t.LN_, this.Score = t.SMs, this.AwardsInfoList = t.wN_, this.WorldLevel = t.cSs, this.FreeCount = Math.max(0, t.iAf - t.tAf), this.FreeCountMax = t.iAf, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRefreshScoreRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh)) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "WeeklyRogueData无周常数据")
     }
     GetExDataFinishShowState() {
         return !(!this.IsUnLock() || !this.GetPreGuideQuestFinishState() || !this.AwardsInfoList || this.AwardsInfoList.some(e => e.zps !== Protocol_1.Aki.Protocol.zps.ovs))

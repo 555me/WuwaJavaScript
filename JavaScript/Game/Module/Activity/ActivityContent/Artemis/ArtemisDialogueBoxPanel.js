@@ -10,12 +10,12 @@ const UE = require("ue"),
     ArtemisDialogueParentItem_1 = require("./ArtemisDialogueParentItem");
 class ArtemisDialogueBoxPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Uzm = void 0, this.s4e = void 0, this.xzm = !1, this.Y_c = void 0, this.O8f = !1, this.UiScrollView = void 0, this.W2e = () => {
+        super(...arguments), this.pef = void 0, this.s4e = void 0, this.vef = !1, this.Y_c = void 0, this.zYf = !1, this.UiScrollView = void 0, this.W2e = () => {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = () => this.xzm, e
+            return e.ShowReceivedCallBack = () => this.vef, e
         }, this.DelayScrollToBotttom = () => {
             this.Y_c = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                var e = this.O8f ? this.Uzm?.GetFirstItem() : this.Uzm?.GetLastItem();
+                var e = this.zYf ? this.pef?.GetFirstItem() : this.pef?.GetLastItem();
                 e && (this.UiScrollView?.StopMovement(), this.UiScrollView.ScrollTo(e))
             }, 100)
         }
@@ -32,9 +32,9 @@ class ArtemisDialogueBoxPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Uzm = new ArtemisDialogueParentItem_1.ArtemisDialogueParentItem;
+        this.pef = new ArtemisDialogueParentItem_1.ArtemisDialogueParentItem;
         var e = this.GetVerticalLayout(1).GetOwner();
-        await this.Uzm.CreateThenShowByActorAsync(e), this.Uzm.WaitCallback = this.DelayScrollToBotttom
+        await this.pef.CreateThenShowByActorAsync(e), this.pef.WaitCallback = this.DelayScrollToBotttom
     }
     OnStart() {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.W2e), this.UiScrollView = this.GetScrollViewWithScrollbar(0)
@@ -46,16 +46,16 @@ class ArtemisDialogueBoxPanel extends UiPanelBase_1.UiPanelBase {
         this.GetItem(2)?.SetUIActive(e)
     }
     SetRewardItems(e, t) {
-        this.xzm = t, this.s4e?.SetActive(0 !== e?.length), 0 !== e?.length && this.s4e?.RefreshByData(e)
+        this.vef = t, this.s4e?.SetActive(0 !== e?.length), 0 !== e?.length && this.s4e?.RefreshByData(e)
     }
     ShowDialogue(e, t, i) {
-        this.Uzm?.RefreshChatUiItem(e, t, i)
+        this.pef?.RefreshChatUiItem(e, t, i)
     }
     ScrollToTop(e) {
-        this.O8f = e
+        this.zYf = e
     }
     PlayFixDoneSequence() {
-        this.Uzm?.LeftPlayFixDoneLevelSequence()
+        this.pef?.LeftPlayFixDoneLevelSequence()
     }
 }
 exports.ArtemisDialogueBoxPanel = ArtemisDialogueBoxPanel;

@@ -23,6 +23,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     GeneralLogicTreeConfigUtil_1 = require("../../GeneralLogicTree/GeneralLogicTreeConfigUtil"),
+    QuestController_1 = require("../Controller/QuestController"),
     QuestDefine_1 = require("../QuestDefine"),
     QuestTypeDefine_1 = require("./Quest/QuestTypeDefine");
 class QuestNewModel extends ModelBase_1.ModelBase {
@@ -39,7 +40,7 @@ class QuestNewModel extends ModelBase_1.ModelBase {
                 t = void 0 !== r ? r.LocalConfig?.IfShowQuestLeftTime && r.CheckIfInOpenTime() && 0 !== r.EndOpenTime ? 0 : 1 : 2, i.push(t)
             }
             return i[0] !== i[1] ? i[0] - i[1] : e.Id - t.Id
-        }, this.jWm = new Map
+        }, this.OKm = new Map
     }
     OnInit() {
         return this.eno = new Map, this.tno = new Map, this.ino = new Map, this.nVa = new Map, this.OF1 = new Map, this.TH1 = new Map, this.ono = new Map, this.rno = new Map, this.ano = new Map, this.ActivityIdsByQuestId = new Map, this.ActivityStatesByQuestId = new Map, this.FinishedMainQuests = [], this.InitQuestConfig(), this.SetActivityStates(), PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), !0
@@ -93,13 +94,13 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     }
     AddLackResourceQuest(e) {
         this.OF1.set(e, !0);
-        e = this.AddQuest(e);
-        e && (e.LockByLackResource = !0)
+        var t = this.AddQuest(e);
+        t && (t.LockByLackResource = !0, 1 === this.GetQuestState(e)) && QuestController_1.QuestNewController.RedDotRequest(e, 0)
     }
     RemoveLackResourceQuest(e) {
         this.OF1.delete(e);
-        e = this.GetQuest(e);
-        e && (e.LockByLackResource = !1)
+        var t = this.GetQuest(e);
+        t && (t.LockByLackResource = !1, 1 === this.GetQuestState(e)) && QuestController_1.QuestNewController.RedDotRequest(e, 1)
     }
     IsTrackingQuest(e) {
         return this.GetCurTrackedQuest()?.Id === e
@@ -172,8 +173,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     }
     AddPendingAcceptQuestOnFocusMode(e) {
         this.TH1.set(e, !0);
-        e = this.AddQuest(e);
-        e && (e.LockByFocusMode = !0)
+        var t = this.AddQuest(e);
+        t && (t.LockByFocusMode = !0, 1 !== this.GetQuestState(e) || t.LockByLackResource || QuestController_1.QuestNewController.RedDotRequest(e, 1))
     }
     RemovePendingAcceptQuestOnFocusMode(e) {
         this.TH1.delete(e);
@@ -318,7 +319,7 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         if (t.IsSuspend()) return 4;
         if (t.HasRefOccupiedEntity()) return 7;
         if (t.LockByLackResource) {
-            if (!this.$Wm(t.Id)) return 2;
+            if (!this.GKm(t.Id)) return 2;
             if (!t.SuspendByOnline) return 3
         }
         return t.SuspendByOnline ? 5 : t.IsQuestCanPreShow() ? 1 : t.IsQuestHasRecommendPreQuest() ? 6 : t.LockByFocusMode ? this.IsInFocusMode() ? 8 : 9 : this.IsInFocusMode() && !this.IsInFocusOnQuest(t.Id) ? 10 : 0 !== this.GetQuestBindingActivityId(t.Id) ? 11 : 0 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestActivityId(t.Id) ? 12 : 0
@@ -431,20 +432,20 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     GetAllLockQuests() {
         return this.j7u
     }
-    $Wm(e) {
+    GKm(e) {
         if (!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) return !0;
-        let t = this.jWm.get(e);
+        let t = this.OKm.get(e);
         if (!t) {
             var [i, r] = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetQuestRefRes(e);
             for (const n of i) {
                 var s = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetBlockBelongToSubPackage(n);
-                if (5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(s)) return t = !1, this.jWm.set(e, t), t
+                if (5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(s)) return t = !1, this.OKm.set(e, t), t
             }
-            for (const a of r) {
-                var o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetVideoBelongToSubPackage(a);
-                if (0 < o && 5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(o)) return t = !1, this.jWm.set(e, t), t
+            for (const u of r) {
+                var o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetVideoBelongToSubPackage(u);
+                if (0 < o && 5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(o)) return t = !1, this.OKm.set(e, t), t
             }
-            t = !0, this.jWm.set(e, t)
+            t = !0, this.OKm.set(e, t)
         }
         return t
     }

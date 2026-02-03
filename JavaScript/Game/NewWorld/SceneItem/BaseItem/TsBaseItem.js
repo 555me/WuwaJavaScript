@@ -12,7 +12,7 @@ class TsBaseItem extends UE.Actor {
         this.EntityHandle = void 0, this.DebugComp = void 0
     }
     ReceiveBeginPlay() {
-        this.EntityHandle = ActorUtils_1.ActorUtils.GetEntityByActor(this), this.DebugComp = this.EntityHandle.Entity.GetComponent(135)
+        this.EntityHandle = ActorUtils_1.ActorUtils.GetEntityByActor(this), this.DebugComp = this.EntityHandle.Entity.GetComponent(137)
     }
     GetTagDebugStrings() {
         return this.DebugComp.GetTagDebugStrings()

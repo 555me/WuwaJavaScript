@@ -14,10 +14,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnClickConfirm = void 0, this.ESc = void 0, this.jlo = void 0, this.Quf = void 0, this.dFe = 0, this.mqu = () => {
+        super(...arguments), this.OnClickConfirm = void 0, this.ESc = void 0, this.jlo = void 0, this.jdf = void 0, this.dFe = 0, this.mqu = () => {
             var e = new RoleSkillItem;
-            return e.SetToggleCallback(this.ytf), e
-        }, this.ytf = e => {
+            return e.SetToggleCallback(this.Rrf), e
+        }, this.Rrf = e => {
             this.jlo?.SelectGridProxyByKey(e);
             var i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(e),
                 t = (this.GetText(5)?.ShowTextNew(i.SkillName), ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTypeNameLocalText(i.SkillType)),
@@ -53,29 +53,29 @@ class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ESc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.mqu), this.Quf = new WarningTips, await this.Quf.CreateByActorAsync(this.GetItem(19).GetOwner())
+        this.ESc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.mqu), this.jdf = new WarningTips, await this.jdf.CreateByActorAsync(this.GetItem(19).GetOwner())
     }
     OnStart() {
         this.GetItem(18)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1)
     }
     Refresh(e) {
         var i;
-        0 !== e && (this.dFe = e, ModelManager_1.ModelManager.WheelTowerModel.TmpSelectRoleId = e, i = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e), i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i), this.GetText(0)?.ShowTextNew(i.Name), this.qSo(i), this.Twc(i), this.Etf(e), this.Itf(e))
+        0 !== e && (this.dFe = e, ModelManager_1.ModelManager.WheelTowerModel.TmpSelectRoleId = e, i = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e), i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i), this.GetText(0)?.ShowTextNew(i.Name), this.qSo(i), this.Twc(i), this.Prf(e), this.Arf(e))
     }
-    Etf(e) {
+    Prf(e) {
         var i = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(e);
         this.GetItem(13)?.SetUIActive(i), i && (i = ModelManager_1.ModelManager.WheelTowerModel.GetTemplateRoleDesc(e), this.GetText(14)?.ShowTextNew(i))
     }
-    Itf(e) {
+    Arf(e) {
         var i = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(e);
-        if (i) this.Quf?.SetUiActive(!1);
+        if (i) this.jdf?.SetUiActive(!1);
         else if (0 < ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(e)) {
             i = ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(e);
-            if (this.Quf?.SetUiActive(void 0 !== i), void 0 !== i) {
+            if (this.jdf?.SetUiActive(void 0 !== i), void 0 !== i) {
                 let e = "";
-                i.WeaponConflict && i.PhantomConflict ? e = "WheelBattleRoleInfo_WeaponAndPhantomConflict" : i.WeaponConflict ? e = "WheelBattleRoleInfo_WeaponConflict" : i.PhantomConflict && (e = "WheelBattleRoleInfo_PhantomConflict"), this.Quf?.SetTextById(e)
+                i.WeaponConflict && i.PhantomConflict ? e = "WheelBattleRoleInfo_WeaponAndPhantomConflict" : i.WeaponConflict ? e = "WheelBattleRoleInfo_WeaponConflict" : i.PhantomConflict && (e = "WheelBattleRoleInfo_PhantomConflict"), this.jdf?.SetTextById(e)
             }
-        } else this.Quf?.SetUiActive(!1)
+        } else this.jdf?.SetUiActive(!1)
     }
     qSo(e) {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e),
@@ -105,7 +105,7 @@ class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
                     r.push(n.Id);
                     break
                 } this.jlo?.RefreshByData(r, () => {
-            this.jlo.GetLayoutItemByIndex(0)?.SetSelected(!0, !0), this.ytf(r[0])
+            this.jlo.GetLayoutItemByIndex(0)?.SetSelected(!0, !0), this.Rrf(r[0])
         })
     }
 }

@@ -15,19 +15,19 @@ const CommonDefine_1 = require("../../../../../Core/Define/CommonDefine"),
     displaySkillTypes = [11, 2, 3, 6];
 class WheelTowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.dif = -1, this.mif = void 0, this.fif = -1, this.EndlessMode = !1, this.SelectedRound = -1, this.SelectedBuff = -1, this.SelectedRoleList = [], this.SelectedEnergyInfo = void 0, this.TmpSelectedRoleMap = new Map, this.hff = new Map, this.BlockEndlessUnlockTips = !0, this.s9f = !1, this.CachedRoundInProgress = -1, this.IsTimeStopBanned = !1, this.pif = new Map, this.vif = new Map, this.yif = new Set, this.TmpSelectRoleId = 0
+        super(...arguments), this.yof = -1, this.Sof = void 0, this.Mof = -1, this.EndlessMode = !1, this.SelectedRound = -1, this.SelectedBuff = -1, this.SelectedRoleList = [], this.SelectedEnergyInfo = void 0, this.TmpSelectedRoleMap = new Map, this.T0f = new Map, this.BlockEndlessUnlockTips = !0, this.lZf = !1, this.CachedRoundInProgress = -1, this.IsTimeStopBanned = !1, this.Tof = new Map, this.bof = new Map, this.Rof = new Set, this.TmpSelectRoleId = 0
     }
     OnInit() {
         return this.$Nr(), !0
     }
     OnClear() {
-        return this.Sif(), !0
+        return this.wof(), !0
     }
     SetActivityId(e) {
-        this.dif = e
+        this.yof = e
     }
     get ActivityData() {
-        return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.dif)
+        return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.yof)
     }
     GetTowerConfig() {
         return ConfigManager_1.ConfigManager.WheelTowerConfig.GetTowerConfig(this.ActivityData.CycleId)
@@ -36,9 +36,9 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         return this.GetTowerConfig().RoleCount
     }
     GetRoleCost(e) {
-        return this.mif || (this.mif = new Map, this.GetTowerConfig().CostEnergy.forEach((e, t) => {
-            this.mif.set(t, e)
-        }), this.fif = this.GetTowerConfig().DefaultCostEnergy), this.mif.get(e) ?? this.fif
+        return this.Sof || (this.Sof = new Map, this.GetTowerConfig().CostEnergy.forEach((e, t) => {
+            this.Sof.set(t, e)
+        }), this.Mof = this.GetTowerConfig().DefaultCostEnergy), this.Sof.get(e) ?? this.Mof
     }
     GetSeasonCountDownData() {
         var e = this.ActivityData.EndOpenTime;
@@ -65,10 +65,10 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         return ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e).NewTowerBuffCount
     }
     IsLevelCompleted(e) {
-        return !e && !(!(e = this.ActivityData.GetLevelRecord(!1).kef) || 0 < this.GetBossHpPercentage(e))
+        return !e && !(!(e = this.ActivityData.GetLevelRecord(!1).Hif) || 0 < this.GetBossHpPercentage(e))
     }
     GetLastChallengeRound() {
-        return this.GetCurrentLevelRecord().qef.length - 1
+        return this.GetCurrentLevelRecord().jif.length - 1
     }
     IsRoundChallenged(e) {
         return e <= this.GetLastChallengeRound()
@@ -92,23 +92,23 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         let t = void 0;
         var r = this.GetCurrentLevelRecord(),
             i = this.IsRoundChallenged(e);
-        return (t = i ? r.qef[e].Hef : r.kef).UJ_
+        return (t = i ? r.jif[e].Yif : r.Hif).UJ_
     }
     GetRoundBossInfo(e) {
         let t = void 0;
         var r = this.GetCurrentLevelRecord(),
             i = this.IsRoundChallenged(e);
-        const s = (t = i ? r.qef[e].Hef : r.kef).Gef,
-            n = t.UJ_,
+        const n = (t = i ? r.jif[e].Yif : r.Hif).Wif,
+            s = t.UJ_,
             o = this.GetBossHpPercentage(t);
-        i = this.GetWaveBatch(r.gG_, s);
-        const h = i.findIndex(e => e === s),
+        i = this.GetWaveBatch(r.gG_, n);
+        const h = i.findIndex(e => e === n),
             a = [];
         return i.forEach((e, t) => {
             let r = 0;
             t === h ? r = o : t > h && (r = 100), a.push({
                 WaveConfigId: e,
-                Round: n,
+                Round: s,
                 HpPercentage: r
             })
         }), a
@@ -128,27 +128,27 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         return t
     }
     GetRecordPrevBossHpPercentage(t, r, i) {
-        var s = this.GetCurrentLevelRecord();
-        for (let e = Math.min(t, s.qef.length); 0 <= e; e--) {
-            var n = s.qef[e].Hef;
-            if (n?.Gef === r && n?.UJ_ === i) return this.GetBossHpPercentage(n)
+        var n = this.GetCurrentLevelRecord();
+        for (let e = Math.min(t, n.jif.length); 0 <= e; e--) {
+            var s = n.jif[e].Yif;
+            if (s?.Wif === r && s?.UJ_ === i) return this.GetBossHpPercentage(s)
         }
         return 100
     }
     GetBossHpPercentage(e) {
-        return e.$7s ? 0 : (e = e.Fef, MathUtils_1.MathUtils.Clamp(e / 100, .01, 100))
+        return e.$7s ? 0 : (e = e.Qif, MathUtils_1.MathUtils.Clamp(e / 100, .01, 100))
     }
     GetWaveBatch(e, t) {
         var t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(t).Wave,
             r = WheelTowerDefine_1.LEVEL_BOSS_NUM,
             t = Math.floor((t - 1) / r) * r + 1,
             i = t + r - 1,
-            s = [];
-        for (let e = t; e <= i; e++) s.push(e);
-        const n = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigListByLevelId(e),
+            n = [];
+        for (let e = t; e <= i; e++) n.push(e);
+        const s = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigListByLevelId(e),
             o = [];
-        return s.forEach(e => {
-            for (const t of n)
+        return n.forEach(e => {
+            for (const t of s)
                 if (t.Wave === e) {
                     o.push(t.Id);
                     break
@@ -156,10 +156,10 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         }), o
     }
     GetRoundSelectBuffList(e) {
-        return this.GetCurrentLevelRecord().qef[e].$As
+        return this.GetCurrentLevelRecord().jif[e].$As
     }
     GetRoundSelectRoleIdList(e) {
-        return this.GetCurrentLevelRecord().qef[e].Vef.map(e => e.Q6n)
+        return this.GetCurrentLevelRecord().jif[e].Xif.map(e => e.Q6n)
     }
     GetRoundScore(e) {
         return this.ActivityData.GetRoundScore(this.EndlessMode, e)
@@ -210,15 +210,15 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
             if (!r) {
                 var i = this.SelectedEnergyInfo,
                     r = this.GetRoleInfo(t),
-                    s = !i.GetWeaponCanUse(r.Weapon, t);
+                    n = !i.GetWeaponCanUse(r.Weapon, t);
                 let e = !1;
-                for (const n of r.Phantom)
-                    if (!i.GetPhantomCanUse(n, t)) {
+                for (const s of r.Phantom)
+                    if (!i.GetPhantomCanUse(s, t)) {
                         e = !0;
                         break
-                    } return s || e ? {
+                    } return n || e ? {
                     RoleId: t,
-                    WeaponConflict: s,
+                    WeaponConflict: n,
                     PhantomConflict: e
                 } : void 0
             }
@@ -250,7 +250,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         })
     }
     TryAddOrDeleteRole(e) {
-        var t, r = this.GetRoleSlot(e); - 1 === r ? 0 <= (t = this.Mif()) ? this.TmpSelectedRoleMap.set(t, e) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelTower_TeamSelectFullTips") : this.TmpSelectedRoleMap.delete(r)
+        var t, r = this.GetRoleSlot(e); - 1 === r ? 0 <= (t = this.Lof()) ? this.TmpSelectedRoleMap.set(t, e) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelTower_TeamSelectFullTips") : this.TmpSelectedRoleMap.delete(r)
     }
     GetRoleSlot(t) {
         if (!(t <= 0))
@@ -262,21 +262,21 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         return 0 <= this.GetRoleSlot(e)
     }
     IsTempHasAnyEmptySlot() {
-        return 0 <= this.Mif()
+        return 0 <= this.Lof()
     }
-    Mif() {
+    Lof() {
         for (let e = 0; e < this.GetTeamMaxRoleCount(); e++)
             if (!this.TmpSelectedRoleMap.has(e)) return e;
         return -1
     }
     GetRecordPopupData() {
-        return this.hff.get(this.EndlessMode)
+        return this.T0f.get(this.EndlessMode)
     }
     SetRecordPopupData(e) {
-        this.hff.set(this.EndlessMode, e)
+        this.T0f.set(this.EndlessMode, e)
     }
     DeleteRecordPopupData() {
-        this.hff.delete(this.EndlessMode)
+        this.T0f.delete(this.EndlessMode)
     }
     GetScoreResourceIdByLevel(e) {
         return WheelTowerDefine_1.levelItemMappingTable.get(e) ?? ""
@@ -286,39 +286,48 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
     }
     GetTotalScoreLevel(e) {
         var t, r, i = this.GetCurrentLevelRecord().gG_;
-        let s = 0;
+        let n = 0;
         for ([t, r] of ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(i).ScoreLevelRule) {
             if (!(e >= r)) break;
-            s = t
+            n = t
         }
-        return s
+        return n
     }
     CheckInInstanceDungeon() {
         var e;
         return !!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), 47 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)?.InstSubType)
     }
     GetIsEndlessUnlockedInInstance() {
-        return !!this.s9f && !(this.s9f = !1)
+        return !!this.lZf && !(this.lZf = !1)
     }
     SetIsEndlessUnlockedInInstance(e) {
-        this.s9f = e
+        this.lZf = e
+    }
+    GetNextCycleRemainTime() {
+        var e, t = this.ActivityData.CycleBeginTime;
+        if (-1 !== t) return e = TimeUtil_1.TimeUtil.GetServerTime(), this.F0g(t - e)
+    }
+    F0g(e) {
+        var t = (e = e <= 1 ? 1 : e) >= CommonDefine_1.SECOND_PER_DAY ? 3 : e >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
+            r = e >= CommonDefine_1.SECOND_PER_DAY ? 2 : e >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
+        return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, t, r).CountDownText
     }
     $Nr() {
         ConfigManager_1.ConfigManager.WheelTowerConfig.GetRoleConfigList()?.forEach(e => {
-            0 < e.AddBuffs.length && this.yif.add(e.Id), 0 !== e.TemplateRoleId && (this.pif.set(e.Id, e.TemplateRoleId), this.vif.set(e.TemplateRoleId, e.Id))
+            0 < e.AddBuffs.length && this.Rof.add(e.Id), 0 !== e.TemplateRoleId && (this.Tof.set(e.Id, e.TemplateRoleId), this.bof.set(e.TemplateRoleId, e.Id))
         })
     }
-    Sif() {
-        this.pif.clear(), this.vif.clear(), this.yif.clear()
+    wof() {
+        this.Tof.clear(), this.bof.clear(), this.Rof.clear()
     }
     IsTemplateRole(e) {
-        return this.vif.has(e)
+        return this.bof.has(e)
     }
     GetTemplateRoleId(e) {
-        return this.pif.get(e) ?? 0
+        return this.Tof.get(e) ?? 0
     }
     GetRealRoleId(e) {
-        return this.vif.get(e) ?? 0
+        return this.bof.get(e) ?? 0
     }
     TryGetRealRoleId(e) {
         return this.IsTemplateRole(e) ? this.GetRealRoleId(e) : e
@@ -329,7 +338,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
     }
     IsEnhanceRole(e) {
         e = this.TryGetRealRoleId(e);
-        return this.yif.has(e)
+        return this.Rof.has(e)
     }
     GetRoleEnhanceDesc(e) {
         const r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetRoleConfigByRoleId(e),
@@ -337,10 +346,10 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         return displaySkillTypes.forEach(e => {
             var t = r.EnhanceSkillDesc.get(e),
                 e = r.EnhanceSkillDescParam.get(e);
-            void 0 !== t && void 0 !== e && i.push(this.Yuf(t, e.ArrayString))
+            void 0 !== t && void 0 !== e && i.push(this.Qdf(t, e.ArrayString))
         }), i
     }
-    Yuf(e, t) {
+    Qdf(e, t) {
         e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e);
         return StringUtils_1.StringUtils.Format(e, ...t)
     }

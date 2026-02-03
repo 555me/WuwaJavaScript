@@ -25,7 +25,7 @@ class HonamiStoryViewBase extends BattleVisibleChildView_1.BattleVisibleChildVie
         }
     }
     OnStart() {
-        this.OnInitData(), this.InitChildType(41), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.DangerPercent = CommonParamById_1.configCommonParamById.GetFloatConfig(this.DangerPercentConfigId) ?? 0, this.NormalPercent = 1 - this.DangerPercent;
+        this.OnInitData(), this.InitChildType(43), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.DangerPercent = CommonParamById_1.configCommonParamById.GetFloatConfig(this.DangerPercentConfigId) ?? 0, this.NormalPercent = 1 - this.DangerPercent;
         var t = this.GetText(this.HpTextType),
             t = (t.SetRichText(!0), t.SetGameRichText(!0), this.Oml = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.Oml.InitTweenAnim(this.InTweenType, this.GetItem(this.InTweenType)), this.Oml.InitTweenAnim(this.OutTweenType, this.GetItem(this.OutTweenType)), !this.ShowFunctionType || ModelManager_1.ModelManager.FunctionModel.IsOpen(this.ShowFunctionType)),
             e = !this.HideFunctionType || ModelManager_1.ModelManager.FunctionModel.IsOpen(this.HideFunctionType);

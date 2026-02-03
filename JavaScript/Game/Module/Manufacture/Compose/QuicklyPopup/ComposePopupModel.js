@@ -41,16 +41,15 @@ class ComposePopupModel extends ModelBase_1.ModelBase {
             if (t <= 0) return [];
             var o = [],
                 i = this.GetMaxCreateCountNormal(e, !1),
-                [n, s] = this.mMf(e, r = t <= i ? !1 : r, t, i);
+                [n, s] = this.fTf(e, r = t <= i ? !1 : r, t, i);
             if (n <= 0) return this.ugm(s);
             for (const u of a.ConsumeItems) {
                 let e = u.Count * n;
-                var f = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(u.ItemId),
-                    f = Math.min(f, e);
-                if (o.push({
+                var f = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(u.ItemId);
+                if (0 < f && (f = Math.min(f, e), o.push({
                         ItemId: u.ItemId,
                         RequiredNum: f
-                    }), e -= f, r && 0 < e && (f = this.CalcGiftExchangeList(u.ItemId, e)) && (s.push(...f), e = 0), 0 < e) return
+                    }), e -= f), r && 0 < e && (f = this.CalcGiftExchangeList(u.ItemId, e)) && (s.push(...f), e = 0), 0 < e) return
             }
             return this.ugm([...o, ...s])
         }
@@ -127,7 +126,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase {
         if (!ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(e)) return r ? this.CalcGiftExchangeList(e, t) : void 0;
         var a = [],
             o = this.GetMaxCreateCountPurification(e, !1),
-            [t, i] = this.mMf(e, r = t <= o ? !1 : r, t, o);
+            [t, i] = this.fTf(e, r = t <= o ? !1 : r, t, o);
         if (t <= 0) return this.ugm(i);
         var n = this.GetLowestLevelExchangeMap(e);
         let s = n.get(e) * t;
@@ -142,7 +141,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase {
         }
         return 0 < s ? void 0 : this.ugm([...a, ...i])
     }
-    mMf(e, t, r, a) {
+    fTf(e, t, r, a) {
         if (t && a < r) {
             t = this.GetMaxGiftExchangeCount(e), a = Math.min(t, r), t = this.CalcGiftExchangeList(e, a);
             if (0 < a && void 0 !== t) return [r - a, t]

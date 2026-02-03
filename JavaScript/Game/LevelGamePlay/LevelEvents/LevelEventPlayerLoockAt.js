@@ -14,8 +14,8 @@ const Quat_1 = require("../../../Core/Utils/Math/Quat"),
     tmpRotator = Rotator_1.Rotator.Create();
 class LevelEventPlayerLoockAt extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(t, e) {
-        var r, a, o;
-        t && (r = t.Pos.X, a = t.Pos.Y, o = t.Pos.Z, t = t.CameraMove, r = Vector_1.Vector.Create(r ?? 0, a ?? 0, o ?? 0), a = Global_1.Global.BaseCharacter) && (o = a.CharacterActorComponent, r.Subtraction(o.ActorLocationProxy, tmpVector), MathUtils_1.MathUtils.LookRotationUpFirst(tmpVector, o.ActorUpProxy, tmpQuat), tmpQuat.IsNearZero() || (tmpQuat.Rotator(tmpRotator), o.SetActorRotation(tmpRotator.ToUeRotator(), "LevelEventPlayerLoockAt", !1), o.SetInputRotator(tmpRotator), t && CameraBlueprintFunctionLibrary_1.default.SetCameraRotation(tmpRotator.ToUeRotator())))
+        var r, a, o, l;
+        t && (a = t.Pos.X, o = t.Pos.Y, l = t.Pos.Z, r = t.CameraMove, a = Vector_1.Vector.Create(a ?? 0, o ?? 0, l ?? 0), o = Global_1.Global.BaseCharacter) && (l = o.CharacterActorComponent, a.Subtraction(l.ActorLocationProxy, tmpVector), MathUtils_1.MathUtils.LookRotationUpFirst(tmpVector, l.ActorUpProxy, tmpQuat), tmpQuat.IsNearZero() || (tmpQuat.Rotator(tmpRotator), t.PlayAnimation || l.SetActorRotation(tmpRotator.ToUeRotator(), "LevelEventPlayerLoockAt", !1), l.SetInputRotator(tmpRotator), r && CameraBlueprintFunctionLibrary_1.default.SetCameraRotation(tmpRotator.ToUeRotator())))
     }
     ExecuteInGm(t, e) {
         this.FinishExecute(!0)

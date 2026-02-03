@@ -15,7 +15,7 @@ const UE = require("ue"),
     PhantomArenaSkillItem_1 = require("./PhantomArenaSkillItem");
 class PhantomArenaOwnRolePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ParentArea = void 0, this.RoleItem = void 0, this.IsFourCostShowInFirstTime = !1, this.RoleHpTween = void 0, this.SkillList = [], this.GamepadFieldItem = void 0, this.I9m = (e, t) => {
+        super(...arguments), this.ParentArea = void 0, this.RoleItem = void 0, this.IsFourCostShowInFirstTime = !1, this.RoleHpTween = void 0, this.SkillList = [], this.GamepadFieldItem = void 0, this.nHm = (e, t) => {
             this.ParentArea.ViewProxy.FieldPointerEnter(e, t, !0)
         }
     }
@@ -28,7 +28,7 @@ class PhantomArenaOwnRolePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async InitGamepadFieldItem() {
-        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || Info_1.Info.IsInTouch() ? this.GetItem(3).SetUIActive(!1) : (this.GamepadFieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem, this.GamepadFieldItem.SetInteractClickCallback(this.ParentArea.ViewProxy.FieldInteractClick), this.GamepadFieldItem.SetFinishSkillInteractCallback(this.ParentArea.ViewProxy.FieldFinishSkillInteract), this.GamepadFieldItem.SetPointerEnterCallback(this.I9m), this.GamepadFieldItem.SetPointerExitCallback(this.ParentArea.ViewProxy.FieldPointerExit), await this.GamepadFieldItem.CreateByActorAsync(this.GetItem(3).GetOwner()))
+        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || Info_1.Info.IsInTouch() ? this.GetItem(3).SetUIActive(!1) : (this.GamepadFieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem, this.GamepadFieldItem.SetInteractClickCallback(this.ParentArea.ViewProxy.FieldInteractClick), this.GamepadFieldItem.SetFinishSkillInteractCallback(this.ParentArea.ViewProxy.FieldFinishSkillInteract), this.GamepadFieldItem.SetPointerEnterCallback(this.nHm), this.GamepadFieldItem.SetPointerExitCallback(this.ParentArea.ViewProxy.FieldPointerExit), await this.GamepadFieldItem.CreateByActorAsync(this.GetItem(3).GetOwner()))
     }
     async InitRoleHpTween() {
         this.RoleHpTween = new PhantomArenaRoleHpTween_1.PhantomArenaRoleHpTween, await this.RoleHpTween.InitCurveDamage()

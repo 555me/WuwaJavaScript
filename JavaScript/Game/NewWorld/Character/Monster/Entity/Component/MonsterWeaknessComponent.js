@@ -16,35 +16,35 @@ const EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent
     CombatLog_1 = require("../../../../../Utils/CombatLog");
 let MonsterWeaknessComponent = class MonsterWeaknessComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.vzi = void 0, this.Itn = 0, this.yYf = "", this.SYf = 0, this.MYf = 0, this.EYf = 0
+        super(...arguments), this.vzi = void 0, this.Itn = 0, this.adg = "", this.hdg = 0, this.ldg = 0, this._dg = 0
     }
     get TargetSocket() {
-        return this.yYf
+        return this.adg
     }
     get HorizontalDistance() {
-        return this.SYf
+        return this.hdg
     }
     get UpDistance() {
-        return this.MYf
+        return this.ldg
     }
     get DownDistance() {
-        return this.EYf
+        return this._dg
     }
     OnStart() {
-        return this.vzi = this.Entity.GetComponent(207)?.GetInteractController(), !0
+        return this.vzi = this.Entity.GetComponent(209)?.GetInteractController(), !0
     }
     OnEnd() {
         return !0
     }
     ShowWeaknessButton(t, e, s, i) {
-        CombatLog_1.CombatLog.Info("Skill", this.Entity, "激活破弱按钮", ["socket", t]), this.yYf = t, this.SYf = e, this.MYf = s, this.EYf = i, this.Itn = this.vzi?.AddClientInteractOption(new LevelGameplayActionsDefine_1.BreakWeakness, void 0, "Direct", Number.MAX_SAFE_INTEGER, void 0, 3) ?? 0
+        CombatLog_1.CombatLog.Info("Skill", this.Entity, "激活破弱按钮", ["socket", t]), this.adg = t, this.hdg = e, this.ldg = s, this._dg = i, this.Itn = this.vzi?.AddClientInteractOption(new LevelGameplayActionsDefine_1.BreakWeakness, void 0, "Direct", Number.MAX_SAFE_INTEGER, void 0, 3) ?? 0
     }
     UpdateTargetSocket(t) {
-        this.Itn && this.yYf !== t && (this.yYf = t, CombatLog_1.CombatLog.Info("Skill", this.Entity, "更新破弱按钮Socket", ["socket", t]))
+        this.Itn && this.adg !== t && (this.adg = t, CombatLog_1.CombatLog.Info("Skill", this.Entity, "更新破弱按钮Socket", ["socket", t]))
     }
     HideWeaknessButton() {
-        this.Itn && (CombatLog_1.CombatLog.Info("Skill", this.Entity, "移除破弱按钮"), this.vzi?.RemoveClientInteractOption(this.Itn), this.Itn = 0, this.yYf = "", this.SYf = 0, this.MYf = 0, this.EYf = 0)
+        this.Itn && (CombatLog_1.CombatLog.Info("Skill", this.Entity, "移除破弱按钮"), this.vzi?.RemoveClientInteractOption(this.Itn), this.Itn = 0, this.adg = "", this.hdg = 0, this.ldg = 0, this._dg = 0)
     }
 };
-MonsterWeaknessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(92)], MonsterWeaknessComponent), exports.MonsterWeaknessComponent = MonsterWeaknessComponent;
+MonsterWeaknessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(94)], MonsterWeaknessComponent), exports.MonsterWeaknessComponent = MonsterWeaknessComponent;
 //# sourceMappingURL=MonsterWeaknessComponent.js.map

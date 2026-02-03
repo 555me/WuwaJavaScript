@@ -28,6 +28,9 @@ class MotorTechTree {
     get Icon() {
         return this.icon()
     }
+    get Icon512() {
+        return this.icon512()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -61,6 +64,11 @@ class MotorTechTree {
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 16),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    icon512(t) {
+        var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

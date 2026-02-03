@@ -80,7 +80,7 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         s && this.LNe?.SetSubTitleIconByPath(s)
     }
     mGe() {
-        this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
+        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
         var [t, i] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(i), this.LNe.SetActivityBaseData(this.ActivityBaseData)
     }

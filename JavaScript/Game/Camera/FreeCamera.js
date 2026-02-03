@@ -27,7 +27,7 @@ class FreeCamera extends Entity_1.Entity {
         return !(!this.AddComponent(FreeCameraLogicComponent_1.FreeCameraLogicComponent) || !this.AddComponent(FreeCameraDisplayComponent_1.FreeCameraDisplayComponent) || !this.AddComponent(FreeCameraInputComponent_1.FreeCameraInputComponent) || (this.RegisterToGameBudgetController(void 0), 0))
     }
     OnStart() {
-        return this.Zhe = this.GetComponent(316), this.ele = this.GetComponent(315), this.yB1 = this.GetComponent(317), !0
+        return this.Zhe = this.GetComponent(318), this.ele = this.GetComponent(317), this.yB1 = this.GetComponent(319), !0
     }
     OnClear() {
         return this.Zhe = void 0, this.ele = void 0, !(this.yB1 = void 0)

@@ -28,7 +28,7 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
             e.Info?.GetContainerLayerType() === UiLayerType_1.ELayerType.Pop && this.Config?.ViewName !== t && (this.zJc = t)
         }, this.ZJc = t => {
             this.zJc === t && (this.zJc = void 0)
-        }, this.fDm = t => {
+        }, this.JAm = t => {
             this.GetRootItem()?.SetUIActive(t)
         }
     }
@@ -52,10 +52,10 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
         this.sZt && this.UiViewSequence.AddSequenceFinishEvent(this.sZt, this.cZt), this.Config?.HideWhenOtherPopViewOccur && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnViewDone, this.JJc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.ZJc))
     }
     OnGuideBaseViewAddEvent() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonIndexRefresh, this.aZt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreparePhotoScreenShot, this.fDm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonIndexRefresh, this.aZt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreparePhotoScreenShot, this.JAm)
     }
     OnGuideBaseViewRemoveEvent() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonIndexRefresh, this.aZt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreparePhotoScreenShot, this.fDm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonIndexRefresh, this.aZt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreparePhotoScreenShot, this.JAm)
     }
     OnGuideViewAfterShow() {
         this.RootItem.SetRaycastTarget(!1), this.lZt(), this.BindInputAfterSequence(), InputManager_1.InputManager.SetShowCursor(this.Config.ShowMouse)

@@ -17,35 +17,35 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     TrialRoleGroupData_1 = require("./TrialRoleGroupData");
 class TrialRoleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.EBf = [], this.IBf = new Map, this.TBf = new Map, this.bBf = new Map, this.fJf = new Set, this.o5t = "TrialRoleOperateForbidState"
+        super(...arguments), this.CNf = [], this.pNf = new Map, this.vNf = new Map, this.yNf = new Map, this.lCg = new Set, this.o5t = "TrialRoleOperateForbidState"
     }
     AddTrialRoles(e) {
         for (const r of e) this.AddTrialRole(r)
     }
     AddTrialRole(e) {
         var r, t = e.TrialRoleId;
-        RoleUtils_1.RoleUtils.IsSpecialTrialRole(t) && (r = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(t), this.IBf.get(r) || ((r = new TrialRoleGroupData_1.TrialRoleGroupData(t)).SetIsUnlocked(e.IsUnlocked), this.EBf.push(r), this.IBf.set(r.TrialRoleGroupId, r), t = r.TrialRoleType, this.TBf.get(t) || this.TBf.set(t, []), this.TBf.get(t).push(r)))
+        RoleUtils_1.RoleUtils.IsSpecialTrialRole(t) && (r = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(t), this.pNf.get(r) || ((r = new TrialRoleGroupData_1.TrialRoleGroupData(t)).SetIsUnlocked(e.IsUnlocked), this.CNf.push(r), this.pNf.set(r.TrialRoleGroupId, r), t = r.TrialRoleType, this.vNf.get(t) || this.vNf.set(t, []), this.vNf.get(t).push(r)))
     }
     GetDataListByType(e) {
-        return this.TBf.get(e) ?? []
+        return this.vNf.get(e) ?? []
     }
     GetDataByGroupId(e) {
-        return this.IBf.get(e)
+        return this.pNf.get(e)
     }
     GetCurUseTrialRole(e) {
-        return this.bBf.get(e)
+        return this.yNf.get(e)
     }
     SetCurUseTrialRole(e, r) {
         var t;
         RoleUtils_1.RoleUtils.IsTrialRole(e) && (t = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(e)) && (this.SetCurUseTrialRoleByGroupId(t), r) && (t = RoleUtils_1.RoleUtils.GetTrialRoleType(e), this.GetCurUseTrialRole(t).SetActivatedRoleAttr(r.bws, r.Bws))
     }
     SetCurUseTrialRoleByGroupId(e) {
-        var r, t, e = this.IBf.get(e);
-        e && (r = e.TrialRoleType, (t = this.bBf.get(r))?.TrialRoleData?.SetIsVisibleInFormation(!1), t?.TrialRoleData?.SetIsVisibleInRoleSystem(!1), this.bBf.set(r, e), e.TrialRoleData.SetIsVisibleInFormation(!0), e.TrialRoleData.SetIsVisibleInRoleSystem(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCurTrialRoleGroupChanged, t?.TrialRoleGroupId, e.TrialRoleGroupId))
+        var r, t, e = this.pNf.get(e);
+        e && (r = e.TrialRoleType, (t = this.yNf.get(r))?.TrialRoleData?.SetIsVisibleInFormation(!1), t?.TrialRoleData?.SetIsVisibleInRoleSystem(!1), this.yNf.set(r, e), e.TrialRoleData.SetIsVisibleInFormation(!0), e.TrialRoleData.SetIsVisibleInRoleSystem(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCurTrialRoleGroupChanged, t?.TrialRoleGroupId, e.TrialRoleGroupId))
     }
     SetGroupTrialRoleId(e, r) {
         var t, o, i, a = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(e);
-        a && (t = this.IBf.get(a)) && (t.IsLocked() && this.SaveTrialRoleUnlockRedDotById(t.TrialRoleGroupId, !0), o = t.TrialRoleId, t.SetActivatedTrialRoleId(e), t.SetIsUnlocked(!0), i = this.GetCurUseTrialRole(t.TrialRoleType) === t, t.SetIsVisibleInFormation(i), t.SetIsVisibleInRoleSystem(i), r && t.SetActivatedRoleAttr(r.bws, r.Bws), (ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? []).includes(e) && (i = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(o), r = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(e), i) && r && r.Level > i.Level && this.fJf.add(a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGroupTrialRoleChanged, o, e, t.TrialRoleGroupId))
+        a && (t = this.pNf.get(a)) && (t.IsLocked() && this.SaveTrialRoleUnlockRedDotById(t.TrialRoleGroupId, !0), o = t.TrialRoleId, t.SetActivatedTrialRoleId(e), t.SetIsUnlocked(!0), i = this.GetCurUseTrialRole(t.TrialRoleType) === t, t.SetIsVisibleInFormation(i), t.SetIsVisibleInRoleSystem(i), r && t.SetActivatedRoleAttr(r.bws, r.Bws), (ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? []).includes(e) && (i = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(o), r = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(e), i) && r && r.Level > i.Level && this.lCg.add(a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGroupTrialRoleChanged, o, e, t.TrialRoleGroupId))
     }
     SaveTrialRoleUnlockRedDotById(e, r) {
         let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrialRoleGroupUnlock);
@@ -66,14 +66,14 @@ class TrialRoleModel extends ModelBase_1.ModelBase {
         if (!ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole()) return e.ShowTipsById(this.o5t), !1;
         if (ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.CheckInstanceShieldView("EditFormationView")) return e.ShowTipsById(this.o5t), !1;
         var r = ModelManager_1.ModelManager.SceneTeamModel;
-        if (r.IsPhantomTeam) return e.ShowTipsById("PhantomFormationEnterFormationTip"), !1;
+        if (r.IsPhantomTeam) return e.ShowTipsById(this.o5t), !1;
         var t = r.GetCurrentEntity;
         if (!t?.Valid) return !1;
         var o = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         if (2 === r.GetCurrentGroupLivingState(o)) return !1;
-        o = t.Entity.GetComponent(215);
+        o = t.Entity.GetComponent(217);
         if (!o?.Valid) return !1;
-        var i = t.Entity.GetComponent(183);
+        var i = t.Entity.GetComponent(185);
         if (!i?.Valid) return !1;
         if (t.Entity.GetComponent(243)?.IsOnVehicle) return e.ShowTipsById(this.o5t), !1;
         if (ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial()) return e.ShowTipsById(this.o5t), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTeamLimit"), !1;
@@ -85,9 +85,9 @@ class TrialRoleModel extends ModelBase_1.ModelBase {
         if (o.HasTag(-1697149502)) return e.ShowTipsById(this.o5t), !1;
         if (o.HasTag(-2100129479)) {
             var o = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision);
-            if (o && o.Entity.GetComponent(215)?.HasTag(40422668)) return e.ShowTipsById(this.o5t), !1
+            if (o && o.Entity.GetComponent(217)?.HasTag(40422668)) return e.ShowTipsById(this.o5t), !1
         }
-        return 0 < i.GetBuffTotalStackById(90003001) || (o = t.Entity.GetComponent(82)) && 0 < o.WalkOnWaterStage ? (e.ShowTipsById(this.o5t), !1) : 1 === r.CurrentGroupType
+        return 0 < i.GetBuffTotalStackById(90003001) || (o = t.Entity.GetComponent(84)) && 0 < o.WalkOnWaterStage ? (e.ShowTipsById(this.o5t), !1) : 1 === r.CurrentGroupType
     }
     SetTrialRoleVisibility(e, r) {
         RoleUtils_1.RoleUtils.IsSpecialTrialRole(e) && (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)) instanceof RoleSpecialRobotData_1.RoleSpecialRobotData && (e.SetIsVisibleInFormation(r), e.SetIsVisibleInRoleSystem(r))

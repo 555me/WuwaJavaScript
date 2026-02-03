@@ -1,11 +1,11 @@
 "use strict";
 var __decorate = this && this.__decorate || function(o, e, t, n) {
-    var i, d = arguments.length,
-        r = d < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, t) : n;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(o, e, t, n);
+    var i, s = arguments.length,
+        d = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, t) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) d = Reflect.decorate(o, e, t, n);
     else
-        for (var s = o.length - 1; 0 <= s; s--)(i = o[s]) && (r = (d < 3 ? i(r) : 3 < d ? i(e, t, r) : i(e, t)) || r);
-    return 3 < d && r && Object.defineProperty(e, t, r), r
+        for (var r = o.length - 1; 0 <= r; r--)(i = o[r]) && (d = (s < 3 ? i(d) : 3 < s ? i(e, t, d) : i(e, t)) || d);
+    return 3 < s && d && Object.defineProperty(e, t, d), d
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -14,16 +14,16 @@ const UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
     UiModelLoadComponent_1 = require("../Common/UiModelLoadComponent");
 let UiMotorLoadComponent = class UiMotorLoadComponent extends UiModelLoadComponent_1.UiModelLoadComponent {
     constructor() {
-        super(...arguments), this.Cpf = void 0
+        super(...arguments), this.eSf = void 0
     }
     OnInit() {
-        super.OnInit(), this.Cpf = this.Owner.CheckGetComponent(32)
+        super.OnInit(), this.eSf = this.Owner.CheckGetComponent(32)
     }
     OnEnd() {
-        super.OnEnd(), this.Cpf = void 0
+        super.OnEnd(), this.eSf = void 0
     }
-    LoadModelBySkinId(o, e, t) {
-        this.Cpf.SetSkinId(o), this.UiModelDataComponent.ModelConfigId = o, this.LoadFinishCallBack = t, this.LoadModel(e, void 0, 1)
+    LoadModelBySkinId(o, e, t, n, i) {
+        this.eSf.SetSkinId(o), this.UiModelDataComponent.ModelConfigId = o, this.LoadFinishCallBack = t, n && i && this.eSf.SetRoleData(n, i), this.LoadModel(e, void 0, 1)
     }
 };
 UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(33)], UiMotorLoadComponent), exports.UiMotorLoadComponent = UiMotorLoadComponent;

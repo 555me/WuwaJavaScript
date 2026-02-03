@@ -10,7 +10,7 @@ const UE = require("ue"),
 class ActivityNewPlayerSupportStartupView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.AMo = () => {
-            this.O6f()
+            this.tJf()
         }
     }
     OnRegisterComponent() {
@@ -24,7 +24,7 @@ class ActivityNewPlayerSupportStartupView extends UiViewBase_1.UiViewBase {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData;
         SplashScreenController_1.SplashScreenController.FinishCurTask(6), e.RecordActivityFirstShow(), e.AlreadyStartView = !0
     }
-    O6f() {
+    tJf() {
         this.CloseMe();
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData.Id;
         0 !== e && ActivityController_1.ActivityController.OpenActivityById(e)

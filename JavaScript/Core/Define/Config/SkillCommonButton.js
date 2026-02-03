@@ -111,6 +111,9 @@ class SkillCommonButton {
     get ShowLongPressTags() {
         return GameUtils_1.GameUtils.ConvertToArray(this.showlongpresstagsLength(), this.showlongpresstags, this)
     }
+    get CustomHandleId() {
+        return this.customhandleid()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -325,6 +328,10 @@ class SkillCommonButton {
     showlongpresstagsArray() {
         var t = this.J7.__offset(this.z7, 50);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    customhandleid() {
+        var t = this.J7.__offset(this.z7, 52);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.SkillCommonButton = SkillCommonButton;

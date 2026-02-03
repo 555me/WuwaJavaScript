@@ -15,7 +15,7 @@ const UE = require("ue"),
     PhantomArenaSkillItem_1 = require("./PhantomArenaSkillItem");
 class PhantomArenaOpponentRolePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ParentArea = void 0, this.RoleItem = void 0, this.SkillItem = void 0, this.GamepadSkillItem = void 0, this.GamepadFieldItem = void 0, this.RoleHpTween = void 0, this.I9m = (e, t) => {
+        super(...arguments), this.ParentArea = void 0, this.RoleItem = void 0, this.SkillItem = void 0, this.GamepadSkillItem = void 0, this.GamepadFieldItem = void 0, this.RoleHpTween = void 0, this.nHm = (e, t) => {
             this.ParentArea.ViewProxy.FieldPointerEnter(e, t, !0)
         }
     }
@@ -28,7 +28,7 @@ class PhantomArenaOpponentRolePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async InitGamepadFieldItem() {
-        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || Info_1.Info.IsInTouch() ? this.GetItem(2).SetUIActive(!1) : (this.GamepadFieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem, this.GamepadFieldItem.SetPointerEnterCallback(this.I9m), this.GamepadFieldItem.SetPointerExitCallback(this.ParentArea.ViewProxy.FieldPointerExit), await this.GamepadFieldItem.CreateByActorAsync(this.GetItem(2).GetOwner()))
+        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || Info_1.Info.IsInTouch() ? this.GetItem(2).SetUIActive(!1) : (this.GamepadFieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem, this.GamepadFieldItem.SetPointerEnterCallback(this.nHm), this.GamepadFieldItem.SetPointerExitCallback(this.ParentArea.ViewProxy.FieldPointerExit), await this.GamepadFieldItem.CreateByActorAsync(this.GetItem(2).GetOwner()))
     }
     async CreateSkillItem(e) {
         this.SkillItem = new PhantomArenaSkillItem_1.PhantomArenaSkill, this.SkillItem.ViewProxy = this.ParentArea.ViewProxy, this.ParentArea.ViewProxy.CanvasManager.AddAreaCanvas(this.SkillItem), Info_1.Info.IsInGamepad() ? await this.SkillItem.CreateByActorAsync(this.GetItem(3).GetOwner()) : await this.SkillItem.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.SkillItem.Refresh(e)
@@ -37,26 +37,23 @@ class PhantomArenaOpponentRolePanel extends UiPanelBase_1.UiPanelBase {
         Info_1.Info.IsInTouch() ? this.GetItem(1)?.SetUIActive(!1) : (this.GamepadSkillItem = new PhantomArenaSkillItem_1.PhantomArenaSkill, this.GamepadSkillItem.ViewProxy = this.ParentArea.ViewProxy, this.ParentArea.ViewProxy.CanvasManager.AddAreaCanvas(this.GamepadSkillItem), Info_1.Info.IsInGamepad() ? await this.GamepadSkillItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()) : await this.GamepadSkillItem.CreateByActorAsync(this.GetItem(1).GetOwner()), this.GamepadSkillItem.Refresh(e))
     }
     async InitSkillItem() {
-        if (ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb) this.GetItem(3).SetUIActive(!1), this.GetItem(1).SetUIActive(!1);
-        else {
-            var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId,
-                t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(e),
-                i = [];
-            for (let e = 0; e < t.NpcChallengeSkillId.length; e++) {
-                var a = {
-                    IsOwn: !1,
-                    SkillId: t.NpcChallengeSkillId[e],
-                    IsPassive: !0,
-                    Icon: t.NpcSkillIconList[e],
-                    SkillName: t.NpcSkillNameList[e],
-                    SkillDesc: t.NpcSkillDescList[e],
-                    SkillDescParams: t.NpcSkillDescParamsList[e]?.ArrayString ?? [],
-                    CostConsume: 0
-                };
-                i.push(a)
-            }
-            i.length <= 0 ? (this.GetItem(3).SetUIActive(!1), this.GetItem(1).SetUIActive(!1)) : await Promise.all([this.CreateSkillItem(i[0]), this.CreateGamepadSkillItem(i[0])])
+        var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId,
+            t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(e),
+            i = [];
+        for (let e = 0; e < t.NpcChallengeSkillId.length; e++) {
+            var a = {
+                IsOwn: !1,
+                SkillId: t.NpcChallengeSkillId[e],
+                IsPassive: !0,
+                Icon: t.NpcSkillIconList[e],
+                SkillName: t.NpcSkillNameList[e],
+                SkillDesc: t.NpcSkillDescList[e],
+                SkillDescParams: t.NpcSkillDescParamsList[e]?.ArrayString ?? [],
+                CostConsume: 0
+            };
+            i.push(a)
         }
+        i.length <= 0 ? (this.GetItem(3).SetUIActive(!1), this.GetItem(1).SetUIActive(!1)) : await Promise.all([this.CreateSkillItem(i[0]), this.CreateGamepadSkillItem(i[0])])
     }
     async nFe() {
         this.RoleItem = new PhantomArenaRoleItem_1.PhantomArenaRoleItem, this.RoleItem.IsOwn = !1, this.RoleItem.RegisterViewProxy(this.ParentArea.ViewProxy), await this.RoleItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());

@@ -9,9 +9,9 @@ class QteCooperationHandler {
         if (!r.IsMyRole()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "上场角色为其他玩家的角色", ["CreatureDataId", r.GetCreatureDataId()]), SceneTeamController_1.SceneTeamController.TryUseMultiQte(r.EntityHandle), !0;
         var e = e.EntityHandle,
             r = r.EntityHandle,
-            o = e.Entity.GetComponent(104),
-            t = r.Entity.GetComponent(104),
-            n = e.Entity.GetComponent(215);
+            o = e.Entity.GetComponent(106),
+            t = r.Entity.GetComponent(106),
+            n = e.Entity.GetComponent(217);
         if (!o || !t) return !1;
         var a = t.GetQteTagData();
         if (!a) return !1;

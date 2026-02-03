@@ -145,18 +145,18 @@ let CharacterCustomValueComponent = CharacterCustomValueComponent_1 = class Char
                 if (1 === a.ReturnType) {
                     if (3 === a.VecSource) o = Vector_1.Vector.Create(this.Entity.GetComponent(1)?.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]使用者位置 计算结果", ["Key", r], ["Value", o]);
                     else if (2 === a.VecSource) {
-                        var e = this.Entity.GetComponent(41)?.SkillTarget;
+                        var e = this.Entity.GetComponent(43)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                         o = Vector_1.Vector.Create(e.Entity.GetComponent(1)?.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标位置 计算结果", ["Key", r], ["Value", o])
                     } else if (4 === a.VecSource) {
-                        e = this.Entity.GetComponent(41)?.SkillTarget;
+                        e = this.Entity.GetComponent(43)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                         var e = e.Entity.GetComponent(1).ActorLocationProxy,
                             _ = this.Entity.GetComponent(1).ActorLocationProxy,
                             l = Vector_1.Vector.Create();
                         e.Subtraction(_, l), l.Normalize(), o = l, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标位置 计算结果", ["Key", r], ["Value", o])
                     } else if (5 === a.VecSource) {
-                        e = this.Entity.GetComponent(41)?.SkillTarget;
+                        e = this.Entity.GetComponent(43)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                         _ = e.Entity.GetComponent(1).ActorLocationProxy, l = this.Entity.GetComponent(1).ActorLocationProxy, e = Vector_1.Vector.Create();
                         _.Subtraction(l, e), e.Z = 0, e.Normalize(), o = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标位置 计算结果", ["Key", r], ["Value", o])
@@ -170,17 +170,17 @@ let CharacterCustomValueComponent = CharacterCustomValueComponent_1 = class Char
                         e = this.Entity.GetComponent(1)?.ActorUpProxy;
                         e && (o = Vector_1.Vector.Create(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     } else if (9 === a.VecSource) {
-                        _ = this.Entity.GetComponent(41)?.SkillTarget;
+                        _ = this.Entity.GetComponent(43)?.SkillTarget;
                         if (!_?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                         l = _.Entity.GetComponent(1)?.ActorForwardProxy;
                         l && (o = Vector_1.Vector.Create(l), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     } else if (10 === a.VecSource) {
-                        e = this.Entity.GetComponent(41)?.SkillTarget;
+                        e = this.Entity.GetComponent(43)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                         _ = e.Entity.GetComponent(1)?.ActorRightProxy;
                         _ && (o = Vector_1.Vector.Create(_), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     } else if (11 === a.VecSource) {
-                        l = this.Entity.GetComponent(41)?.SkillTarget;
+                        l = this.Entity.GetComponent(43)?.SkillTarget;
                         if (!l?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                         e = l.Entity.GetComponent(1)?.ActorUpProxy;
                         e && (o = Vector_1.Vector.Create(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
@@ -188,7 +188,7 @@ let CharacterCustomValueComponent = CharacterCustomValueComponent_1 = class Char
                 } else if (2 === a.ReturnType)
                     if (3 === a.RotSource) o = Rotator_1.Rotator.Create(this.Entity.GetComponent(1)?.ActorRotationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]使用者朝向 计算结果", ["Key", r], ["Value", o]);
                     else if (2 === a.RotSource) {
-                    _ = this.Entity.GetComponent(41)?.SkillTarget;
+                    _ = this.Entity.GetComponent(43)?.SkillTarget;
                     if (!_?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                     o = Rotator_1.Rotator.Create(_.Entity.GetComponent(1)?.ActorRotationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标朝向 计算结果", ["Key", r], ["Value", o])
                 }
@@ -197,5 +197,5 @@ let CharacterCustomValueComponent = CharacterCustomValueComponent_1 = class Char
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]AN配置的key在DT表中找不到对应的行", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()])
     }
 };
-CharacterCustomValueComponent.Q4_ = new Map, CharacterCustomValueComponent = CharacterCustomValueComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(305)], CharacterCustomValueComponent), exports.CharacterCustomValueComponent = CharacterCustomValueComponent;
+CharacterCustomValueComponent.Q4_ = new Map, CharacterCustomValueComponent = CharacterCustomValueComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(307)], CharacterCustomValueComponent), exports.CharacterCustomValueComponent = CharacterCustomValueComponent;
 //# sourceMappingURL=CharacterCustomValueComponent.js.map

@@ -16,11 +16,14 @@ const Info_1 = require("../../../Core/Common/Info"),
     Global_1 = require("../../Global"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
-    UiManager_1 = require("../../Ui/UiManager"),
+    UiLayerType_1 = require("../../Ui/Define/UiLayerType"),
+    UiLayer_1 = require("../../Ui/UiLayer"),
     WaitEntityTask_1 = require("../../World/Define/WaitEntityTask"),
     SunSpiritCrowdPerform_1 = require("./SunSpiritPerform/SunSpiritCrowdPerform"),
     SunSpiritFlyingToGearState_1 = require("./SunSpiritState/SunSpiritFlyingToGearState"),
     SunSpiritFlyingToPlayerState_1 = require("./SunSpiritState/SunSpiritFlyingToPlayerState"),
+    SunSpiritHintView_1 = require("./View/SunSpiritHintView"),
+    SunSpiritLauncherHintView_1 = require("./View/SunSpiritLauncherHintView"),
     DEBUG_KEY = "SunSpirit",
     TICK_INTERVAL = 33,
     ENABLE_TAGS = [1802753086];
@@ -29,206 +32,214 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         return !!ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_KEY)
     }
     static OnInit() {
-        return Net_1.Net.Register(24472, this.Xnm), Net_1.Net.Register(29036, this.Ynm), Net_1.Net.Register(28576, this.znm), Net_1.Net.Register(20576, this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), !0
+        return Net_1.Net.Register(19989, this.Xnm), Net_1.Net.Register(28132, this.Ynm), Net_1.Net.Register(28229, this.znm), Net_1.Net.Register(17440, this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), !0
     }
-    static I$m() {
-        var e, t = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable();
-        t ? (e = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig().CrowdAiConfig) ? ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigAsset(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 集群启用失败，日灵集群配置获取不到"), ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigPath()) : ControllerHolder_1.ControllerHolder.CrowdAiController.DisableCrowdAiSystem(), this.T$m(!0), t ? this.AZm() : this.DZm(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, t)
+    static SQm() {
+        const i = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable();
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵系统开启状态更新", ["NewEnable", i]), i ? ModelManager_1.ModelManager.SunSpiritModel.LoadAndInitSunSpiritConfig(!1, e => {
+            e ? ((e = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig().CrowdAiConfig) ? ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigAsset(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 集群启用失败，日灵集群配置获取不到"), ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigPath()), this.MQm(!0), this.w0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵系统开启失败，加载并初始化SunSpiritConfig时被中断")
+        }) : (ControllerHolder_1.ControllerHolder.CrowdAiController.DisableCrowdAiSystem(), ModelManager_1.ModelManager.SunSpiritModel?.ClearAndReleaseSunSpiritConfig(), this.MQm(!0), this.L0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, i))
     }
-    static AZm() {
-        UiManager_1.UiManager.IsViewOpen("SunSpiritHintView") || UiManager_1.UiManager.OpenView("SunSpiritHintView"), UiManager_1.UiManager.IsViewOpen("SunSpiritLauncherHintView") || UiManager_1.UiManager.OpenView("SunSpiritLauncherHintView")
+    static w0f() {
+        this.CNg || (this.CNg = new SunSpiritHintView_1.SunSpiritHintView, this.CNg.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD))), this.pNg || (this.pNg = new SunSpiritLauncherHintView_1.SunSpiritLauncherHintView, this.pNg.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD)))
     }
-    static DZm() {
-        UiManager_1.UiManager.IsViewOpen("SunSpiritHintView") && UiManager_1.UiManager.CloseView("SunSpiritHintView"), UiManager_1.UiManager.IsViewOpen("SunSpiritLauncherHintView") && UiManager_1.UiManager.CloseView("SunSpiritLauncherHintView")
+    static L0f() {
+        this.CNg && (this.CNg.Destroy(), this.CNg = void 0), this.pNg && (this.pNg.Destroy(), this.pNg = void 0)
     }
-    static b$m() {
-        var t = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
-        if (t) {
+    static EQm() {
+        var i = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
+        if (i) {
             let e = !1;
-            for (const o of ENABLE_TAGS)
-                if (e ||= ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(t, o, !0)) break;
-            var i = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable(),
-                r = (i !== e && ModelManager_1.ModelManager.SunSpiritModel.SetIsSunSpiritEnable(e), ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable());
-            i !== r && this.I$m()
+            for (const t of ENABLE_TAGS)
+                if (e ||= ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(i, t, !0)) break;
+            this.SetSunSpiritEnable(e)
         }
     }
+    static SetSunSpiritEnable(e) {
+        var i = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable(),
+            e = (i !== e && ModelManager_1.ModelManager.SunSpiritModel.SetIsSunSpiritEnable(e), ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable());
+        i !== e && this.SQm()
+    }
     static SetGmOverrideSunSpiritEnable(e) {
-        var t = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable(),
+        var i = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable(),
             e = (ModelManager_1.ModelManager.SunSpiritModel.GmOverrideIsSunSpiritEnable = e, ModelManager_1.ModelManager.SunSpiritModel.IsUsingGmOverrideSunSpiritEnable = !0, ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable());
-        t !== e && this.I$m()
+        i !== e && this.SQm()
     }
     static ClearGmOverrideSunSpiritEnable() {
         var e = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable(),
-            t = (ModelManager_1.ModelManager.SunSpiritModel.GmOverrideIsSunSpiritEnable = !1, ModelManager_1.ModelManager.SunSpiritModel.IsUsingGmOverrideSunSpiritEnable = !1, ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable());
-        e !== t && this.I$m()
+            i = (ModelManager_1.ModelManager.SunSpiritModel.GmOverrideIsSunSpiritEnable = !1, ModelManager_1.ModelManager.SunSpiritModel.IsUsingGmOverrideSunSpiritEnable = !1, ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable());
+        e !== i && this.SQm()
     }
-    static T$m(e) {
-        this.R$m.length = 0, ModelManager_1.ModelManager.SunSpiritModel?.GetAllSunSpiritDataByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), ModelManager_1.ModelManager.AreaModel?.AreaInfo?.AreaId, !0, void 0, this.R$m);
-        for (const t of this.R$m) t.RefreshSunSpiritStateByCachedProto(e);
-        this.R$m.length = 0
+    static MQm(e) {
+        this.IQm.length = 0, ModelManager_1.ModelManager.SunSpiritModel?.GetAllSunSpiritDataByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), ModelManager_1.ModelManager.AreaModel?.AreaInfo?.AreaId, !0, void 0, this.IQm);
+        for (const i of this.IQm) i.RefreshSunSpiritStateByCachedProto(e);
+        this.IQm.length = 0
     }
     static OnClear() {
-        Net_1.Net.UnRegister(24472), Net_1.Net.UnRegister(29036), Net_1.Net.UnRegister(28576), Net_1.Net.UnRegister(20576), this.DZm(), this.R$m.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe);
+        Net_1.Net.UnRegister(19989), Net_1.Net.UnRegister(28132), Net_1.Net.UnRegister(28229), Net_1.Net.UnRegister(17440), this.L0f(), this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe);
         for (const e of this.Cer) e.EndTask();
         return !(this.Cer.length = 0)
     }
     static OnTick(e) {
-        this.tsm(e)
+        this.tsm(e), this.vNg(e)
+    }
+    static vNg(e) {
+        this.CNg && this.CNg.Tick(e), this.pNg && this.pNg.Tick(e)
     }
     static tsm(e) {
         if (this.esm += e, !(this.esm < TICK_INTERVAL)) {
-            var t = this.esm * CommonDefine_1.SECOND_PER_MILLIONSECOND;
-            this.esm = 0, this.R$m.length = 0, ModelManager_1.ModelManager.SunSpiritModel?.GetAllSunSpiritDataByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), ModelManager_1.ModelManager.AreaModel?.AreaInfo?.AreaId, !0, void 0, this.R$m);
-            for (const i of this.R$m) i.TickState(t);
-            this.R$m.length = 0
+            var i = this.esm * CommonDefine_1.SECOND_PER_MILLIONSECOND;
+            this.esm = 0, this.IQm.length = 0, ModelManager_1.ModelManager.SunSpiritModel?.GetAllSunSpiritDataByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), ModelManager_1.ModelManager.AreaModel?.AreaInfo?.AreaId, !0, void 0, this.IQm);
+            for (const t of this.IQm) t.TickState(i);
+            this.IQm.length = 0
         }
     }
     static OnEntityInitSetSunSpirit(e) {
         this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新(实体添加)", ["SpiritConfigs", e]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新(实体添加)");
-        for (const t of e) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(t, !0)
+        for (const i of e) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(i, !0)
     }
-    static C8f(u) {
-        if (u.aom === Protocol_1.Aki.Protocol.lom.Proto_Fly) {
-            const d = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
-            if (d) {
+    static RYf(d) {
+        if (d.aom === Protocol_1.Aki.Protocol.lom.Proto_Fly) {
+            const M = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
+            if (M) {
                 const c = [];
-                for (const t of u.nom) {
-                    var e = t.oom?.rom;
-                    e && c.push(e), ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(t, !1)
+                for (const i of d.nom) {
+                    var e = i.oom?.rom;
+                    e && c.push(e), ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(i, !1)
                 }
                 WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("HandleSunSpiritActionOperationNotifyFly", c, () => {
-                    let e = d.FlyFromPlayerToGearDefaultDuration;
-                    var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
-                        i = Vector_1.Vector.Create();
+                    let e = M.FlyFromPlayerToGearDefaultDuration;
+                    var i = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
+                        t = Vector_1.Vector.Create();
                     let r = !1;
-                    t?.Valid && (r = !!t.Entity?.GetComponent(334)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
-                    const o = e = r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (i = Vector_1.Vector.Dist(i, t), 0 < (t = d.FlyFromPlayerToGearSpeedForCalc)) ? i / t : e;
+                    i?.Valid && (r = !!i.Entity?.GetComponent(336)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
+                    const o = e = r && (i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = Vector_1.Vector.Dist(t, i), 0 < (i = M.FlyFromPlayerToGearSpeedForCalc)) ? t / i : e;
                     var n = new Map,
                         a = [];
-                    for (const s of u.nom)
-                        if (s.oom) {
-                            var _ = s.oom.rom;
+                    for (const l of d.nom)
+                        if (l.oom) {
+                            var _ = l.oom.rom;
                             let e = n.get(_);
-                            e || (e = [], n.set(_, e)), e.push(s)
-                        } else a.push(s);
-                    for (const p of n.values()) p.sort((e, t) => d.FlyFromPlayerToGearInOrderFromMinToMax ? e.oom.c5n - t.oom.c5n : t.oom.c5n - e.oom.c5n);
-                    var S = d.FlyFromPlayerToGearDelayInterval * CommonDefine_1.MILLIONSECOND_PER_SECOND;
-                    const l = d.FlyFromPlayerToGearWaitTimeBeforeFly;
+                            e || (e = [], n.set(_, e)), e.push(l)
+                        } else a.push(l);
+                    for (const p of n.values()) p.sort((e, i) => M.FlyFromPlayerToGearInOrderFromMinToMax ? e.oom.c5n - i.oom.c5n : i.oom.c5n - e.oom.c5n);
+                    var S = M.FlyFromPlayerToGearDelayInterval * CommonDefine_1.MILLIONSECOND_PER_SECOND;
+                    const s = M.FlyFromPlayerToGearWaitTimeBeforeFly;
                     for (const g of n.values()) {
                         let e = 0;
-                        for (const M of g) e < TimerSystem_1.MIN_TIME ? this.p8f(u, M, l, o) : TimerSystem_1.TimerSystem.Delay(() => {
-                            this.p8f(u, M, l, o)
+                        for (const u of g) e < TimerSystem_1.MIN_TIME ? this.LYf(d, u, s, o) : TimerSystem_1.TimerSystem.Delay(() => {
+                            this.LYf(d, u, s, o)
                         }, Math.min(e, TimerSystem_1.MAX_TIME)), e += S
                     }
-                    for (const f of a) this.p8f(u, f, l, o)
+                    for (const f of a) this.LYf(d, f, s, o)
                 })
             }
         }
     }
-    static v8f(u) {
-        if (u.aom === Protocol_1.Aki.Protocol.lom.Proto_Back) {
-            const d = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
-            if (d) {
+    static wYf(d) {
+        if (d.aom === Protocol_1.Aki.Protocol.lom.Proto_Back) {
+            const M = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
+            if (M) {
                 const c = [];
-                for (const t of u.nom) {
-                    var e = t.oom?.rom;
+                for (const i of d.nom) {
+                    var e = i.oom?.rom;
                     e && c.push(e)
                 }
                 WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("HandleSunSpiritActionOperationNotifyBack", c, () => {
-                    let e = d.FlyFromGearToPlayerDefaultDuration;
-                    var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
-                        i = Vector_1.Vector.Create();
+                    let e = M.FlyFromGearToPlayerDefaultDuration;
+                    var i = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
+                        t = Vector_1.Vector.Create();
                     let r = !1;
-                    t?.Valid && (r = !!t.Entity?.GetComponent(334)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
-                    const o = e = r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (i = Vector_1.Vector.Dist(i, t), 0 < (t = d.FlyFromGearToPlayerSpeedForCalc)) ? i / t : e;
+                    i?.Valid && (r = !!i.Entity?.GetComponent(336)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
+                    const o = e = r && (i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = Vector_1.Vector.Dist(t, i), 0 < (i = M.FlyFromGearToPlayerSpeedForCalc)) ? t / i : e;
                     var n = new Map,
                         a = [];
-                    for (const s of u.nom)
-                        if (s.oom) {
-                            var _ = s.oom.rom;
+                    for (const l of d.nom)
+                        if (l.oom) {
+                            var _ = l.oom.rom;
                             let e = n.get(_);
-                            e || (e = [], n.set(_, e)), e.push(s)
-                        } else a.push(s);
-                    for (const p of n.values()) p.sort((e, t) => d.FlyFromGearToPlayerInOrderFromMinToMax ? e.oom.c5n - t.oom.c5n : t.oom.c5n - e.oom.c5n);
-                    var S = d.FlyFromGearToPlayerDelayInterval * CommonDefine_1.MILLIONSECOND_PER_SECOND;
-                    const l = d.FlyFromGearToPlayerWaitTimeBeforeFly;
+                            e || (e = [], n.set(_, e)), e.push(l)
+                        } else a.push(l);
+                    for (const p of n.values()) p.sort((e, i) => M.FlyFromGearToPlayerInOrderFromMinToMax ? e.oom.c5n - i.oom.c5n : i.oom.c5n - e.oom.c5n);
+                    var S = M.FlyFromGearToPlayerDelayInterval * CommonDefine_1.MILLIONSECOND_PER_SECOND;
+                    const s = M.FlyFromGearToPlayerWaitTimeBeforeFly;
                     for (const g of n.values()) {
                         let e = 0;
-                        for (const M of g) e < TimerSystem_1.MIN_TIME ? this.y8f(u, M, l, o) : TimerSystem_1.TimerSystem.Delay(() => {
-                            this.y8f(u, M, l, o)
+                        for (const u of g) e < TimerSystem_1.MIN_TIME ? this.PYf(d, u, s, o) : TimerSystem_1.TimerSystem.Delay(() => {
+                            this.PYf(d, u, s, o)
                         }, Math.min(e, TimerSystem_1.MAX_TIME)), e += S
                     }
-                    for (const f of a) this.y8f(u, f, l, o)
+                    for (const f of a) this.PYf(d, f, s, o)
                 })
             }
         }
     }
-    static p8f(e, t, i, r) {
-        var o, n, a = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataByPlayerIdAndConfigId(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t.r6n, t.A5n);
-        a ? t.oom ? (o = t.oom.rom, n = t.oom.c5n, i = new SunSpiritFlyingToGearState_1.SunSpiritFlyingToGearState(a, i, r, o, n, () => {
-            this.w$m(e, t)
-        }), a.StopAllAndSetNextSunSpiritState(i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 操作协议内容有误", ["SpiritConfigId", t.A5n]), this.w$m(e, t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", t.A5n]), this.w$m(e, t))
+    static LYf(e, i, t, r) {
+        var o, n, a = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataByPlayerIdAndConfigId(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), i.r6n, i.A5n);
+        a ? i.oom ? (o = i.oom.rom, n = i.oom.c5n, t = new SunSpiritFlyingToGearState_1.SunSpiritFlyingToGearState(a, t, r, o, n, () => {
+            this.TQm(e, i)
+        }), a.StopAllAndSetNextSunSpiritState(t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 操作协议内容有误", ["SpiritConfigId", i.A5n]), this.TQm(e, i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", i.A5n]), this.TQm(e, i))
     }
-    static y8f(e, t, i, r) {
-        var o, n, a = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataByPlayerIdAndConfigId(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t.r6n, t.A5n);
-        a ? t.oom ? (o = t.oom.rom, n = t.oom.c5n, i = new SunSpiritFlyingToPlayerState_1.SunSpiritFlyingToPlayerState(a, i, r, o, n, () => {
-            this.w$m(e, t)
-        }), a.StopAllAndSetNextSunSpiritState(i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 操作协议内容有误", ["SpiritConfigId", t.A5n]), this.w$m(e, t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", t.A5n]), this.w$m(e, t))
+    static PYf(e, i, t, r) {
+        var o, n, a = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataByPlayerIdAndConfigId(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), i.r6n, i.A5n);
+        a ? i.oom ? (o = i.oom.rom, n = i.oom.c5n, t = new SunSpiritFlyingToPlayerState_1.SunSpiritFlyingToPlayerState(a, t, r, o, n, () => {
+            this.TQm(e, i)
+        }), a.StopAllAndSetNextSunSpiritState(t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 操作协议内容有误", ["SpiritConfigId", i.A5n]), this.TQm(e, i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", i.A5n]), this.TQm(e, i))
     }
     static ism(e) {
         this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["OperationType", e.aom]);
-        var t = Protocol_1.Aki.Protocol.eom.create();
-        t.w5n = e.w5n, t.c5n = e.c5n, t.W5n = e.W5n, Net_1.Net.Send(24694, t)
+        var i = Protocol_1.Aki.Protocol.eom.create();
+        i.w5n = e.w5n, i.c5n = e.c5n, i.W5n = e.W5n, Net_1.Net.Send(29686, i)
     }
-    static w$m(e, t) {
-        var i = this.L$m.get(e);
-        if (i)
-            if (i.has(t)) {
-                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n]), i.delete(t), 0 === i.size) {
-                    if (this.L$m.delete(e), e.aom === Protocol_1.Aki.Protocol.lom.Proto_Fly)
+    static TQm(e, i) {
+        var t = this.bQm.get(e);
+        if (t)
+            if (t.has(i)) {
+                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", i.A5n]), t.delete(i), 0 === t.size) {
+                    if (this.bQm.delete(e), e.aom === Protocol_1.Aki.Protocol.lom.Proto_Fly)
                         for (const r of e.nom) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(r, !0);
                     this.ism(e)
                 }
-            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所执行的操作已非活跃", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n]);
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所属的操作列表已非活跃", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n])
+            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所执行的操作已非活跃", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", i.A5n]);
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所属的操作列表已非活跃", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", i.A5n])
     }
 }
 exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).nye = () => {
     var e = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
     if (e) {
-        var t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(215);
-        if (t) {
+        var i = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(217);
+        if (i) {
             for (const r of ENABLE_TAGS) {
-                var i = t.ListenForTagAddOrRemove(r, _a.P$m);
-                i && _a.Cer.push(i)
+                var t = i.ListenForTagAddOrRemove(r, _a.RQm);
+                t && _a.Cer.push(t)
             }
-            _a.b$m()
+            _a.EQm()
         }
     }
-}, SunSpiritController.Cer = [], SunSpiritController.P$m = () => {
-    _a.b$m()
-}, SunSpiritController.esm = 0, SunSpiritController.R$m = [], SunSpiritController.Xnm = e => {
+}, SunSpiritController.CNg = void 0, SunSpiritController.pNg = void 0, SunSpiritController.Cer = [], SunSpiritController.RQm = () => {
+    _a.EQm()
+}, SunSpiritController.esm = 0, SunSpiritController.IQm = [], SunSpiritController.Xnm = e => {
     _a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表初始化", ["SpiritConfigs", e.som]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表初始化");
-    for (const t of e.som) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(t, !0)
+    for (const i of e.som) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(i, !0)
 }, SunSpiritController.Ynm = e => {
     e = e.som;
     e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 收集", ["SpiritConfigId", e.A5n]), ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(e, !0))
 }, SunSpiritController.znm = e => {
     _a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新", ["SpiritConfigs", e.som]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新");
-    for (const t of e.som) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(t, !0)
+    for (const i of e.som) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(i, !0)
 }, SunSpiritController.Jnm = e => {
-    switch (_a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作", ["OperationType", e.aom]), _a.L$m.set(e, new Set(e.nom)), e.aom) {
+    switch (_a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作", ["OperationType", e.aom]), _a.bQm.set(e, new Set(e.nom)), e.aom) {
         case Protocol_1.Aki.Protocol.lom.Proto_Fly:
-            _a.C8f(e);
+            _a.RYf(e);
             break;
         case Protocol_1.Aki.Protocol.lom.Proto_Back:
-            _a.v8f(e)
+            _a.wYf(e)
     }
-}, SunSpiritController.L$m = new Map, SunSpiritController.Zpe = e => {
-    ModelManager_1.ModelManager.SunSpiritModel?.GetAllSunSpiritDataByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), ModelManager_1.ModelManager.AreaModel?.AreaInfo?.AreaId, !0, void 0, _a.R$m);
-    for (const i of _a.R$m) {
-        var t;
-        4 === i.GetSunSpiritState().StateType && (t = i.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform && t.OnBattleStateChanged(e)
+}, SunSpiritController.bQm = new Map, SunSpiritController.Zpe = e => {
+    ModelManager_1.ModelManager.SunSpiritModel?.GetAllSunSpiritDataByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), ModelManager_1.ModelManager.AreaModel?.AreaInfo?.AreaId, !0, void 0, _a.IQm);
+    for (const t of _a.IQm) {
+        var i;
+        4 === t.GetSunSpiritState().StateType && (i = t.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform && i.OnBattleStateChanged(e)
     }
 };
 //# sourceMappingURL=SunSpiritController.js.map

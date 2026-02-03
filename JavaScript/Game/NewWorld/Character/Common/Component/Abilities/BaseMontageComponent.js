@@ -91,7 +91,7 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
     }
     PlayMontageTaskWhenReady(t, e, i, s = -1) {
         var o, n = this.UOr.get(t);
-        n ? (n.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = n.MontageName, o.V7s = n.MontagePathHash, o.vVn = 1, o.MVn = "", o.SVn = e, this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(20413, this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), n.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
+        n ? (n.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = n.MontageName, o.V7s = n.MontagePathHash, o.vVn = 1, o.MVn = "", o.SVn = e, this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(21618, this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), n.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
     }
     EndMontageTask(t) {
         var e = this.UOr.get(t);

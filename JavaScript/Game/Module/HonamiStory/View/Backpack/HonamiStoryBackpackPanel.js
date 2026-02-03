@@ -25,7 +25,7 @@ const UE = require("ue"),
     CONTENT_FOR_SAFE = 6;
 class HonamiStoryBackpackPanel extends HonamiStoryBackpackPanelBase_1.HonamiStoryBackpackPanelBase {
     constructor() {
-        super(...arguments), this.RXl = void 0, this.xqe = void 0, this.Ffd = void 0, this.yGe = void 0, this.Nfd = new Map, this.Vfd = new Set, this.jfd = void 0, this.Hfd = -1, this.Ue1 = 0, this.$fd = -1, this.Wfd = -1, this.Qfd = -1, this.Kfd = -1, this.Ohm = void 0, this.Vmi = void 0, this.Ghm = void 0, this._s1 = void 0, this.kdm = !1, this.qdm = 10, this.Dpf = -1, this.iCm = new Set, this.rCm = void 0, this.Ga_ = t => {
+        super(...arguments), this.RXl = void 0, this.xqe = void 0, this.Ffd = void 0, this.yGe = void 0, this.Nfd = new Map, this.Vfd = new Set, this.jfd = void 0, this.Hfd = -1, this.Ue1 = 0, this.$fd = -1, this.Wfd = -1, this.Qfd = -1, this.Kfd = -1, this.Ohm = void 0, this.Vmi = void 0, this.Ghm = void 0, this._s1 = void 0, this.kdm = !1, this.qdm = 10, this.fSf = -1, this.iCm = new Set, this.rCm = void 0, this.Ga_ = t => {
             ModelManager_1.ModelManager.HonamiStoryModel.GetInteractController().RefreshSelectedUiItem(), this.Xfd()
         }, this.TQd = s => {
             s.Qmd === this.RXl.BackpackId && (UiLayer_1.UiLayer.SetShowMaskLayer("HonamiStoryBackpackView", !0), this.zfd(s).then(() => {
@@ -34,7 +34,7 @@ class HonamiStoryBackpackPanel extends HonamiStoryBackpackPanelBase_1.HonamiStor
                 var t = this.GetUpdateContextEffectGridItems(s);
                 for (const i of t) i.PlayPosChangeSweepAnimation()
             }))
-        }, this.pHm = () => {
+        }, this.Y$m = () => {
             this.xqe.StopMovement(), this.xqe.ScrollToTop(void 0, this.yGe, !0)
         }, this.Fhm = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic(),
@@ -73,7 +73,7 @@ class HonamiStoryBackpackPanel extends HonamiStoryBackpackPanelBase_1.HonamiStor
         this.dde()
     }
     dde() {
-        this.xqe.OnScrollValueChange.Bind(this.Ga_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySortSuccess, this.pHm)
+        this.xqe.OnScrollValueChange.Bind(this.Ga_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySortSuccess, this.Y$m)
     }
     async Init(t) {
         var i = 0 === (this.RXl = t).BackpackType,
@@ -286,7 +286,7 @@ class HonamiStoryBackpackPanel extends HonamiStoryBackpackPanelBase_1.HonamiStor
         this.Cde()
     }
     Cde() {
-        this.xqe.OnScrollValueChange.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySortSuccess, this.pHm)
+        this.xqe.OnScrollValueChange.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, this.TQd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySortSuccess, this.Y$m)
     }
     async RQd(t = !1, i = void 0) {
         var s;
@@ -303,13 +303,13 @@ class HonamiStoryBackpackPanel extends HonamiStoryBackpackPanelBase_1.HonamiStor
         this.Hfd = -1, this.jfd = void 0, this.RefreshScrollMoveState(void 0), this.egd(void 0)
     }
     OnDragBegin(t, i) {
-        return this.Dpf = i.GetData()?.GetIncId() ?? -1, this.uGu(i.GetData()), this.RefreshScrollMoveState(void 0), super.OnDragBegin(t, i)
+        return this.fSf = i.GetData()?.GetIncId() ?? -1, this.uGu(i.GetData()), this.RefreshScrollMoveState(void 0), super.OnDragBegin(t, i)
     }
     OnDrag(t, i) {
-        return this.Dpf === (i.GetData()?.GetIncId() ?? -1) ? this.uGu(i.GetData()) : this.uGu(void 0), super.OnDrag(t, i)
+        return this.fSf === (i.GetData()?.GetIncId() ?? -1) ? this.uGu(i.GetData()) : this.uGu(void 0), super.OnDrag(t, i)
     }
     OnDragEnd(t, i) {
-        this.Dpf = -1, this.uGu(void 0), super.OnDragEnd(t, i), this.RefreshScrollMoveState(void 0)
+        this.fSf = -1, this.uGu(void 0), super.OnDragEnd(t, i), this.RefreshScrollMoveState(void 0)
     }
     GetDragItemPositionInContent(t) {
         var t = HonamiStoryUtil_1.HonamiStoryUtil.GetOffsetVector(t.GetWorldPointInPlane()),
@@ -490,14 +490,14 @@ class HonamiStoryBackpackPanel extends HonamiStoryBackpackPanelBase_1.HonamiStor
                     if (!s) return !1;
                     for (const m of f.GetGridFillPositionList())
                         if (!a.has(m)) return !1;
-                    if (!this._hf(i, e, r, f, h)) return !1;
+                    if (!this.w1f(i, e, r, f, h)) return !1;
                     n.add(f)
                 }
             }
         }
         return !0
     }
-    _hf(t, i, s, e, r) {
+    w1f(t, i, s, e, r) {
         var h = this.RXl.GetItemDataByInstanceId(s.GetIncId(), !1),
             a = this.RXl.GetItemDataByInstanceId(e.GetIncId(), !1);
         if (h && a) {

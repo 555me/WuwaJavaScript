@@ -8,36 +8,41 @@ const ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
     CommonTouchUiEditContainer_1 = require("./Common/CommonTouchUiEditContainer"),
     CommonTouchUiEditDataFacade_1 = require("./Common/CommonTouchUiEditDataFacade"),
     CommonTouchUiEditItem_1 = require("./Common/CommonTouchUiEditItem"),
-    TouchUiEditProxy_1 = require("./TouchUiEditProxy");
+    TouchUiEditProxy_1 = require("./TouchUiEditProxy"),
+    GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager");
 class TouchUiEditController extends ControllerBase_1.ControllerBase {
     static OnInit() {
         this.G$u(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade);
-        for (var [, o] of this.F$u) o.Init();
+        for (var [, e] of this.F$u) e.Init();
         return !0
     }
     static OnClear() {
-        for (var [, o] of this.F$u) o.Clear();
+        for (var [, e] of this.F$u) e.Clear();
         return this.F$u.clear(), !0
     }
-    static G$u(o) {
-        var t = new o;
-        this.F$u.set(o.name, t)
+    static G$u(e) {
+        var t = new e;
+        this.F$u.set(e.name, t)
     }
-    static GetDataFacade(o) {
-        return this.F$u.get(o.name)
+    static GetDataFacade(e) {
+        return this.F$u.get(e.name)
     }
-    static OpenCommonTouchUiEditView(o) {
+    static OpenCommonTouchUiEditView(e) {
         var t = new CommonTouchUiEditContainer_1.CommonTouchUiEditContainer,
-            e = this.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade);
-        e && (e.SetGroup(o), o = new TouchUiEditProxy_1.TouchUiEditProxy(t, e, (o, t) => new CommonTouchUiEditItem_1.CommonTouchUiEditItem(o, t)), UiManager_1.UiManager.OpenView("CommonTouchUiEditView", o))
+            i = this.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade);
+        i && (i.SetGroup(e), e = new TouchUiEditProxy_1.TouchUiEditProxy(t, i, (e, t) => new CommonTouchUiEditItem_1.CommonTouchUiEditItem(e, t)), UiManager_1.UiManager.OpenView("CommonTouchUiEditView", e))
     }
-    static CreateProxyForFunction(o) {
-        if (o === GameSettingsDefine_1.EFunction.MotorMobileButtonCustom) return this.s_f(2)
+    static CreateProxyForFunction(t) {
+        if (t === GameSettingsDefine_1.EFunction.MotorMobileButtonCustom) {
+            let e = 2;
+            t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout), t = (void 0 !== t && 0 === t && (e = 3), this.pcf(e));
+            return t
+        }
     }
-    static s_f(o) {
+    static pcf(e) {
         var t = new CommonTouchUiEditContainer_1.CommonTouchUiEditContainer,
-            e = this.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade);
-        if (e) return e.SetGroup(o), new TouchUiEditProxy_1.TouchUiEditProxy(t, e, (o, t) => new CommonTouchUiEditItem_1.CommonTouchUiEditItem(o, t))
+            i = this.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade);
+        if (i) return i.SetGroup(e), new TouchUiEditProxy_1.TouchUiEditProxy(t, i, (e, t) => new CommonTouchUiEditItem_1.CommonTouchUiEditItem(e, t))
     }
 }(exports.TouchUiEditController = TouchUiEditController).F$u = new Map;
 //# sourceMappingURL=TouchUiEditController.js.map

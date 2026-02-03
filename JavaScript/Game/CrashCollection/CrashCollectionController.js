@@ -10,7 +10,7 @@ const cpp_1 = require("cpp"),
     Protocol_1 = require("../../Core/Define/Net/Protocol"),
     ControllerBase_1 = require("../../Core/Framework/ControllerBase"),
     GameBudgetInterfaceController_1 = require("../../Core/GameBudgetAllocator/GameBudgetInterfaceController"),
-    ResourceSystem_1 = require("../../Core/Resource/ResourceSystem"),
+    LoadModeManager_1 = require("../../Core/Performance/LoadMode/LoadModeManager"),
     FNameUtil_1 = require("../../Core/Utils/FNameUtil"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
@@ -35,7 +35,7 @@ class CrashCollectionController extends ControllerBase_1.ControllerBase {
         if (Stats_1.Stat.Enable) return Stats_1.Stat.CreateNoFlameGraph("Level: " + e)
     }
     static ZFa() {
-        if (Stats_1.Stat.Enable) return 2 === ResourceSystem_1.ResourceSystem.GetLoadMode() ? this.e3a : this.t3a
+        if (Stats_1.Stat.Enable) return LoadModeManager_1.LoadModeManager.IsLoadModeInGameOrForceInGame() ? this.e3a : this.t3a
     }
     static OnInit() {
         return this.sCe(), cpp_1.FKuroCrashCollectionController.Initialize(GlobalData_1.GlobalData.World, new UE.FName("ActorLocation"), new UE.FName("ActorRotation"), new UE.FName("CameraLocation"), new UE.FName("CameraRotation"), new UE.FName("World")), super.OnInit()

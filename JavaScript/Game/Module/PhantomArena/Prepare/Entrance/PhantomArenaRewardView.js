@@ -19,7 +19,7 @@ const UE = require("ue"),
     PhantomArenaEntranceTaskItem_1 = require("./PhantomArenaEntranceTaskItem");
 class PhantomArenaRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LOe = 0, this.B7t = void 0, this.qoh = void 0, this.Bou = 0, this.TabTypeList = [], this.ypt = [], this.hKm = void 0, this.lKm = () => {
+        super(...arguments), this.LOe = 0, this.B7t = void 0, this.qoh = void 0, this.Bou = 0, this.TabTypeList = [], this.ypt = [], this.LYm = void 0, this.PYm = () => {
             var e = new PhantomArenaEntranceTaskItem_1.PhantomBattleTaskTabItem;
             return e.OnClickedCb = this.l6c, e.ActivityId = this.LOe, e
         }, this.l6c = t => {
@@ -30,11 +30,11 @@ class PhantomArenaRewardView extends UiViewBase_1.UiViewBase {
             this.Esi(this.Bou), this.wyl()
         }, this.VOe = () => {
             return new PhantomArenaEntranceTaskItem_1.PhantomBattleTaskItem
-        }, this._Km = () => {
+        }, this.AYm = () => {
             var e = ModelManager_1.ModelManager.PhantomArenaModel.GetRewardItemId(this.LOe);
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)
         }, this.g6e = () => {
-            this.hKm ? PhantomArenaController_1.PhantomArenaController.TaskRewardRequest(this.hKm.s5n) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 71, "特殊奖励不存在")
+            this.LYm ? PhantomArenaController_1.PhantomArenaController.TaskRewardRequest(this.LYm.s5n) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 71, "特殊奖励不存在")
         }, this.AMo = () => {
             this.CloseMe()
         }
@@ -50,7 +50,7 @@ class PhantomArenaRewardView extends UiViewBase_1.UiViewBase {
             [6, UE.UIButtonComponent],
             [7, UE.UIText]
         ], this.BtnBindInfo = [
-            [6, this._Km],
+            [6, this.AYm],
             [5, this.g6e]
         ]
     }
@@ -63,11 +63,11 @@ class PhantomArenaRewardView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.LOe = this.OpenParam;
         var e = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
-        e.SetHelpBtnActive(!1), e.SetCloseCallBack(this.AMo), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.lKm), this.qoh = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.VOe), this.TabTypeList = ModelManager_1.ModelManager.PhantomArenaModel.GetTaskTabList(this.LOe), await this.B7t.RefreshByDataAsync(this.TabTypeList), this.Bou = this.TabTypeList[0], this.l6c(this.Bou), this.GetText(7)?.SetUIActive(!1), this.wyl()
+        e.SetHelpBtnActive(!1), e.SetCloseCallBack(this.AMo), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.PYm), this.qoh = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.VOe), this.TabTypeList = ModelManager_1.ModelManager.PhantomArenaModel.GetTaskTabList(this.LOe), await this.B7t.RefreshByDataAsync(this.TabTypeList), this.Bou = this.TabTypeList[0], this.l6c(this.Bou), this.GetText(7)?.SetUIActive(!1), this.wyl()
     }
     wyl() {
         var e;
-        this.hKm = ModelManager_1.ModelManager.PhantomArenaModel.GetSpecialTask(this.LOe), this.hKm && (this.GetButton(6)?.RootUIComp.SetUIActive(this.hKm.H6n !== Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetButton(5)?.RootUIComp.SetUIActive(this.hKm.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetTaskConfigById(this.hKm.s5n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc))
+        this.LYm = ModelManager_1.ModelManager.PhantomArenaModel.GetSpecialTask(this.LOe), this.LYm && (this.GetButton(6)?.RootUIComp.SetUIActive(this.LYm.H6n !== Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetButton(5)?.RootUIComp.SetUIActive(this.LYm.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetTaskConfigById(this.LYm.s5n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc))
     }
     Esi(e) {
         this.ypt.length = 0, this.ypt = ModelManager_1.ModelManager.PhantomArenaModel.GetTaskDataByTabId(e, this.LOe), this.qoh.RefreshByData(this.ypt, () => {

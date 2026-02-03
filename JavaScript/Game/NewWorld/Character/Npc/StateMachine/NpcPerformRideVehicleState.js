@@ -11,7 +11,7 @@ class NpcPerformRideVehicleState extends NpcPerformBaseState_1.NpcPerformBaseSta
         super(...arguments), this._Ul = new Map, this.uUl = !1, this.uKl = !1, this.dKl = !1, this.Qer = void 0, this.mKl = (t, e) => {
             this.uUl = !1, this.dKl = !1, this.Qer = void 0
         }, this.OnLoopMontageEndForTurning = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformRideVehicleState.OnLoopMontageEndForTurning][交互转身] Montage播放完毕", ["PbDataID", this.ConfigId]), this.AnimComp?.MainAnimInstance?.OnAllMontageInstancesEnded.Remove(this.OnLoopMontageEndForTurning), 9 !== this.Owner.Entity.GetComponent(197)?.GetCurrentState() && this.TurnActionController.TurnToInteractTarget()
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformRideVehicleState.OnLoopMontageEndForTurning][交互转身] Montage播放完毕", ["PbDataID", this.ConfigId]), this.AnimComp?.MainAnimInstance?.OnAllMontageInstancesEnded.Remove(this.OnLoopMontageEndForTurning), 9 !== this.Owner.Entity.GetComponent(199)?.GetCurrentState() && this.TurnActionController.TurnToInteractTarget()
         }
     }
     OnCreate(t) {
@@ -46,16 +46,16 @@ class NpcPerformRideVehicleState extends NpcPerformBaseState_1.NpcPerformBaseSta
     }
     OnPlayerInteractTurnActionStart() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionStart] 开始执行交互转身", ["PbDataID", this.ConfigId]), this.InteractRequestWaiting = !0;
-        (this.Owner?.Entity?.GetComponent(215))?.AddTag(170413930);
-        var t = this.Owner?.Entity?.GetComponent(45);
+        (this.Owner?.Entity?.GetComponent(217))?.AddTag(170413930);
+        var t = this.Owner?.Entity?.GetComponent(47);
         t?.MainAnimInstance?.IsAnyMontagePlaying() && this.TurnActionController.NeedTurn ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionStart][交互转身] 停止播放Montage", ["PbDataID", this.ConfigId], ["CurrentMontage", t?.MainAnimInstance?.GetCurrentActiveMontage()?.GetName()]), this.AnimComp?.MainAnimInstance?.OnAllMontageInstancesEnded.Add(this.OnLoopMontageEndForTurning), this.Utr()) : this.TurnActionController.TurnToInteractTarget()
     }
     OnPlayerInteractTurnActionEnd() {
-        var t = this.Owner.Entity.GetComponent(45);
+        var t = this.Owner.Entity.GetComponent(47);
         t.MainAnimInstance.IsAnyMontagePlaying() && this.TurnActionController.NeedTurn && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionEnd][结束交互转身] 停止播放Montage", ["PbDataID", this.ConfigId], ["CurrentMontage", t?.MainAnimInstance?.GetCurrentActiveMontage()?.GetName()]), this.Utr());
         const e = this.Owner.Entity.GetComponent(242);
         e?.GetSeatTransform(this.TmpTrans) && (this.TmpTrans.GetRotation().GetForwardVector(this.TmpVector), this.TurnActionController.UpdateDefaultDirect(this.TmpVector), this.TurnActionController.OnTurnToDefaultForwardEndHandle = () => {
-            this?.Owner?.Valid && (this.TurnActionController.NeedTurn = !1, e?.AttachAndSetPassengerTransform(), (this.Owner?.Entity?.GetComponent(215))?.RemoveTag(170413930))
+            this?.Owner?.Valid && (this.TurnActionController.NeedTurn = !1, e?.AttachAndSetPassengerTransform(), (this.Owner?.Entity?.GetComponent(217))?.RemoveTag(170413930))
         }, this.TurnActionController.TurnToDefaultForward(), this.InteractRequestWaiting = !1)
     }
     Utr() {

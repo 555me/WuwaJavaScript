@@ -18,11 +18,11 @@ class InputDistributeController extends ControllerBase_1.ControllerBase {
     }
     static Ore() {
         for (const e of InputDistributeDefine_1.inputDistributeEvents) EventSystem_1.EventSystem.Add(e, this.Gmr);
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewBegined, this.Nmr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewFail, this.Omr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloatQueueCloseView, this.Rdf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetModuleByResetToBattleView, this.OAo)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewBegined, this.Nmr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewFail, this.Omr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloatQueueCloseView, this.bff), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetModuleByResetToBattleView, this.OAo)
     }
     static kre() {
         for (const e of InputDistributeDefine_1.inputDistributeEvents) EventSystem_1.EventSystem.Remove(e, this.Gmr);
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenViewBegined, this.Nmr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenViewFail, this.Omr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloatQueueCloseView, this.Rdf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResetModuleByResetToBattleView, this.OAo)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenViewBegined, this.Nmr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenViewFail, this.Omr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloatQueueCloseView, this.bff), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResetModuleByResetToBattleView, this.OAo)
     }
     static kmr() {
         ModelManager_1.ModelManager.InputDistributeModel.ClearAllNotAllowFightInputViewNames(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClearNotAllowFightInputViewName)
@@ -137,7 +137,7 @@ class InputDistributeController extends ControllerBase_1.ControllerBase {
     ConfigManager_1.ConfigManager.InputDistributeConfig.IsViewAllowFightInput(e) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]当打开界面开始时, 将界面添加至“不允许战斗输入”Set中", ["viewName", e]), ModelManager_1.ModelManager.InputDistributeModel.AddNotAllowFightInputViewName(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddNotAllowFightInputViewName)
 }, InputDistributeController.Omr = e => {
     ConfigManager_1.ConfigManager.InputDistributeConfig.IsViewAllowFightInput(e) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]当打开界面结束时, 清理“不允许战斗输入”Set", ["viewName", e]), ModelManager_1.ModelManager.InputDistributeModel.RemoveNotAllowFightInputViewName(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveNotAllowFightInputViewName)
-}, InputDistributeController.Rdf = (e, t) => {
+}, InputDistributeController.bff = (e, t) => {
     ConfigManager_1.ConfigManager.InputDistributeConfig.IsViewAllowFightInput(e) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]当Float队列关闭界面时, 删除不允许输入的界面", ["viewName", e]), ModelManager_1.ModelManager.InputDistributeModel.RemoveNotAllowFightInputViewName(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveNotAllowFightInputViewName)
 };
 //# sourceMappingURL=InputDistributeController.js.map

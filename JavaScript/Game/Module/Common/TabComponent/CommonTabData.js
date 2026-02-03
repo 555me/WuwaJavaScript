@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CommonTabData = void 0;
 class CommonTabData {
     constructor(t, e, s) {
-        this.xbt = t, this.wbt = e, this._Dm = s, this.Bbt = ""
+        this.xbt = t, this.wbt = e, this.bAm = s, this.Bbt = ""
     }
     SetSmallIcon(t) {
         this.Bbt = t
@@ -19,7 +19,7 @@ class CommonTabData {
         return this.wbt
     }
     GetTabItemTitleData() {
-        return this._Dm
+        return this.bAm
     }
 }
 exports.CommonTabData = CommonTabData;

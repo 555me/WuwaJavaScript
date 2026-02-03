@@ -12,7 +12,7 @@ const UE = require("ue"),
     CardDetailItem_1 = require("../../Common/CardDetail/CardDetailItem");
 class DeckBuilderCardDetailTip extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.DetailItem = void 0, this.EntryDescLayoutItem = void 0, this.TDe = void 0, this.IsEntryShow = !1, this.IsMouseInSlotItem = !1, this.tmf = () => {
+        super(...arguments), this.DetailItem = void 0, this.EntryDescLayoutItem = void 0, this.TDe = void 0, this.IsEntryShow = !1, this.IsMouseInSlotItem = !1, this.ygf = () => {
             !this.RootItem || this.IsMouseInSlotItem ? this.RemoveTimer() : LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0, !0).enterComponentStack.Contains(this.RootItem) || (this.SetUiActive(!1), this.RemoveTimer())
         }, this.cgu = () => {
             this.IsEntryShow = !this.IsEntryShow, this.RefreshEntryShowState()
@@ -45,7 +45,7 @@ class DeckBuilderCardDetailTip extends UiPanelBase_1.UiPanelBase {
     }
     AddTimer() {
         this.RemoveTimer(), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            this.tmf()
+            this.ygf()
         }, 100)
     }
     RemoveTimer() {

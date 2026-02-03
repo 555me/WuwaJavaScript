@@ -47,7 +47,7 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic {
         super(...arguments), this.Per = new AudioController_1.PlayResult, this.YZt = new AudioDelegate, this.xer = !1, this.wer = void 0, this.lei = (i, t, e) => {
             this.xer = !1, this.WaitSecondsRemain = 0 < i ? TimeUtil_1.TimeUtil.SetTimeSecond(i) : DEFAULT_WAIT_TIME;
             i = this.GetFlowText(e.TidTalk);
-            StringUtils_1.StringUtils.IsEmpty(i) || (e = e.WaitTime && 0 < e.WaitTime ? e.WaitTime + .05 : this.WaitSecondsRemain + .05, t = t.GetComponent(85), this.IsWaitForDialogueUi = !0, t.SetDialogueText(i, e).finally(() => {
+            StringUtils_1.StringUtils.IsEmpty(i) || (e = e.WaitTime && 0 < e.WaitTime ? e.WaitTime + .05 : this.WaitSecondsRemain + .05, t = t.GetComponent(87), this.IsWaitForDialogueUi = !0, t.SetDialogueText(i, e).finally(() => {
                 this.IsWaitForDialogueUi = !1
             }))
         }
@@ -63,13 +63,13 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic {
     }
     HandleTalkAction(i, t) {
         if (!i) return !1;
-        this.MZi(t?.TalkAkEvent), this.xer = !1, t.Montage && i.GetComponent(195)?.TryPlayMontage(t.Montage.ActionMontage.Path);
+        this.MZi(t?.TalkAkEvent), this.xer = !1, t.Montage && i.GetComponent(197)?.TryPlayMontage(t.Montage.ActionMontage.Path);
         var e = t.PlayVoice ? PlotAudioById_1.configPlotAudioById.GetConfig(t.TidTalk) : void 0;
         if (e) this.Ber(e, t, i);
         else {
             if (t.UniversalTone) {
                 var e = t.UniversalTone.UniversalToneId,
-                    o = t.UniversalTone.TimberId || i.GetComponent(195)?.GetTimberId();
+                    o = t.UniversalTone.TimberId || i.GetComponent(197)?.GetTimberId();
                 if (o && e) {
                     var s = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(o, e);
                     if (s) return this.ber(s, t, i), !0
@@ -77,7 +77,7 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic {
                 Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "通用语气配置无法获取，策划检查配置捏", ["entity", i.Id], ["timberId", o], ["universalToneId", e])
             }
             s = this.GetFlowText(t.TidTalk), o = (this.WaitSecondsRemain = this.GetWaitSeconds(t), this.WaitSecondsRemain + .05);
-            this.IsWaitForDialogueUi = !0, i.GetComponent(85).SetDialogueText(s, o, this.RedDotLogic.GetRedDotActive()).finally(() => {
+            this.IsWaitForDialogueUi = !0, i.GetComponent(87).SetDialogueText(s, o, this.RedDotLogic.GetRedDotActive()).finally(() => {
                 this.IsWaitForDialogueUi = !1
             })
         }

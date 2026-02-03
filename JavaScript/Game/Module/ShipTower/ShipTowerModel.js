@@ -71,8 +71,8 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
     OnLeaveLevel() {
         return !0
     }
-    InitData() {
-        this.Z7_ || (this.Z7_ = !0, this.l5_(), this.fA_(), this.UW_())
+    InitData(e = !1) {
+        this.Z7_ && !e || (this.Z7_ = !0, this.fA_(), this.UW_())
     }
     UW_() {
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShipTowerGetBuffSet);
@@ -87,7 +87,11 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         this._5_(ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON)
     }
     _5_(e) {
-        ConfigManager_1.ConfigManager.ShipTowerConfig.GetBuffCfgBySeason(e)?.forEach(e => {
+        var t, i, r = ConfigManager_1.ConfigManager.ShipTowerConfig.GetBuffCfgBySeason(e) ?? [],
+            s = this.CurSeason,
+            a = [];
+        for (const o of r) 0 !== e ? a.push(o) : (t = s >= o.StartSeason, i = -1 === o.EndSeason || s <= o.EndSeason, t && i && a.push(o));
+        a.forEach(e => {
             this.c5_(e)
         }), this.u5_()
     }
@@ -98,7 +102,8 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         })
     }
     d5_(e) {
-        return this.IsOldSeason(e.Season)
+        var t, i;
+        return e.Season === ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON ? (i = ConfigManager_1.ConfigManager.ShipTowerConfig.GetBuffCfgByItemId(e.ItemId), t = this.CurSeason >= i.StartSeason, i = -1 === i.EndSeason || this.CurSeason <= i.EndSeason, !t || !i) : this.IsOldSeason(e.Season)
     }
     IsOldSeason(e) {
         return e !== ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON && e !== this.CurSeason
@@ -114,8 +119,8 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
     u5_() {
         this.ts_.length = 0, this.ts_.push(...Array.from(this.is_.values())), this.ts_.sort((e, t) => t.Quality - e.Quality)
     }
-    async CheckInitProto() {
-        this.qG_() && await ControllerHolder_1.ControllerHolder.ShipTowerController.SlashAndTowerInfoRequest()
+    async CheckInitProto(e = !1) {
+        return !!this.qG_() && (await ControllerHolder_1.ControllerHolder.ShipTowerController.SlashAndTowerInfoRequest(), e && (this.InitData(!0), this.ClearAreaList(), this.GetAreaList()), !0)
     }
     qG_() {
         return !(!this.IsOpen() || this.TowerStageDataList[0]?.IsHaveProtoData && !this.TimeIsOver() && !UiManager_1.UiManager.IsViewOpen("ShipTowerReviewView"))
@@ -289,21 +294,21 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         }), this.CA_()
     }
     SlashAndTowerInfoResponse(e) {
-        this.ls_(e, 16849, !1) || (this.Zn_.length = 0, e?.BL_.forEach(e => {
+        this.ls_(e, 20873, !1) || (this.es_.clear(), this.Zn_.length = 0, e?.BL_.forEach(e => {
             this.as_(e.s5n)
-        }), this.cA_ = this.Zn_[this.Zn_.length - 1]?.BelongToSeason ?? 1, this.UG_ = MathUtils_1.MathUtils.LongToNumber(e.dG_), this.DG_ = !!e.fG_, this.BG_ = !!e.mG_, this.CheckOldSeasonBuffQualityList(), this._5_(this.CurSeason), e?.BL_.forEach(e => {
+        }), this.cA_ = this.Zn_[this.Zn_.length - 1]?.BelongToSeason ?? 1, this.l5_(), this.UG_ = MathUtils_1.MathUtils.LongToNumber(e.dG_), this.DG_ = !!e.fG_, this.BG_ = !!e.mG_, this.CheckOldSeasonBuffQualityList(), this._5_(this.CurSeason), e?.BL_.forEach(e => {
             this.GetStageDataById(e.s5n)?.ProtoNotifyInitData(e)
         }), this.dA_.clear(), e?.kL_.forEach(e => {
             this.dA_.add(e)
-        }), this.Pac(e?.Mac ?? []), this.ClearAreaList(), this.GetAreaList())
+        }), this.Pac(e?.Mac ?? []))
     }
     SlashAndTowerScoreRewardResponse(e) {
-        this.ls_(e, 23571) || (e.cOl.forEach(e => {
+        this.ls_(e, 26796) || (e.cOl.forEach(e => {
             this.dA_.add(e)
         }), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerRewardReceive, this.mA_))
     }
     EndLessHistoryResponse(e) {
-        this.ls_(e, 19548) || (this.RecordList.length = 0, this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_), this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
+        this.ls_(e, 27511) || (this.RecordList.length = 0, this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_), this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
     }
     nq_(e, t) {
         if (t && 0 !== t?.s5n) {
@@ -337,16 +342,16 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         }
     }
     SlashAndTowerSaveRecordResponse(e, t) {
-        this.ls_(t, 28508) || (this.GetStageDataById(e)?.CoverChallenge(), this.CA_(), this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
+        this.ls_(t, 15066) || (this.GetStageDataById(e)?.CoverChallenge(), this.CA_(), this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
     }
     SlashAndTowerResetResponse(e, t) {
-        this.ls_(t, 16258) || (this.GetStageDataById(e)?.ResetStage(), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
+        this.ls_(t, 29777) || (this.GetStageDataById(e)?.ResetStage(), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
     }
     SlashAndTowerRecommendResponse(e, t) {
-        this.ls_(t, 22559) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
+        this.ls_(t, 19490) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
     }
     SlashAndTowerReviewResponse(e) {
-        this.ls_(e, 16655) || (this.ReviewList.length = 0, e?.CG_.forEach(e => {
+        this.ls_(e, 21545) || (this.ReviewList.length = 0, e?.CG_.forEach(e => {
             var t = e.gG_,
                 i = e.SMs;
             this.ReviewList.push({
@@ -525,11 +530,11 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
     }
     async CheckIsNeedShowSeasonReview() {
         if (!this.QH_ || this.QH_.IsFulfilled()) {
-            if (this.TimeIsOver() && await this.CheckInitProto(), !this.BG_) return !1;
+            if (this.TimeIsOver() && await this.CheckInitProto(!0), !this.BG_) return !1;
             await ControllerHolder_1.ControllerHolder.ShipTowerController.SlashAndTowerReviewRequest(), this.QH_ = new CustomPromise_1.CustomPromise, this.OpenViewReview({
                 SeasonId: this.CurSeason,
                 Promise: this.QH_
-            }), this.BG_ = !1, this.btc(), await this.CheckInitProto()
+            }), this.BG_ = !1, this.btc(), await this.CheckInitProto(!0)
         }
         return await this.QH_.Promise, !0
     }

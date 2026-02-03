@@ -11,10 +11,10 @@ const UE = require("ue"),
     InfrastructureDefine_1 = require("../../InfrastructureDefine");
 class InfrRoadNetworkMarkItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.U4m = 0, this.klf = !1, this.MXf = 0, this.Hea = void 0, this.aVm = void 0, this.Olf = void 0, this.JRf = void 0, this.hVm = () => {
-            this.aVm?.(this.U4m)
+        super(...arguments), this.J5m = 0, this.euf = !1, this.D_g = 0, this.Hea = void 0, this.b6m = void 0, this.iuf = void 0, this.lBf = void 0, this.R6m = () => {
+            this.b6m?.(this.J5m)
         }, this.yct = t => {
-            "Finish" === t ? (this.Olf?.(), this.Olf = void 0) : "Unlock" === t && (this.JRf?.(), this.JRf = void 0)
+            "Finish" === t ? (this.iuf?.(), this.iuf = void 0) : "Unlock" === t && (this.lBf?.(), this.lBf = void 0)
         }
     }
     OnRegisterComponent() {
@@ -30,49 +30,49 @@ class InfrRoadNetworkMarkItem extends UiPanelBase_1.UiPanelBase {
             [8, UE.UIItem],
             [9, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.hVm]
+            [0, this.R6m]
         ]
     }
     get Lo() {
-        return ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigById(this.U4m)
+        return ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigById(this.J5m)
     }
     OnStart() {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea.BindSequenceCloseEvent(this.yct)
     }
     OnAfterShow() {
-        this.klf || this.Hea?.PlayLevelSequenceByName("Start")
+        this.euf || this.Hea?.PlayLevelSequenceByName("Start")
     }
     Refresh(t) {
-        this.U4m = t, this.zhu(), this.lVm(), this.PKt()
+        this.J5m = t, this.zhu(), this.w6m(), this.PKt()
     }
     zhu() {
         var t;
-        ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(this.U4m)?.Status !== Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusProgress ? this.GetSprite(5).SetUIActive(!1) : (t = this.Lo.Difficulty, t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourceConfig(InfrastructureDefine_1.difficultySpriteResourceId[t]).Path, this.SetSpriteByPath(t, this.GetSprite(5), !0))
+        ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(this.J5m)?.Status !== Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusProgress ? this.GetSprite(5).SetUIActive(!1) : (t = this.Lo.Difficulty, t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourceConfig(InfrastructureDefine_1.difficultySpriteResourceId[t]).Path, this.SetSpriteByPath(t, this.GetSprite(5), !0))
     }
-    lVm() {
+    w6m() {
         var t = ModelManager_1.ModelManager.InfrastructureModel,
-            e = t.GetRoadDataByRoadId(this.U4m);
-        this.GetSprite(4).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1), e && e?.Status !== Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusLock ? t.TracedRoadId === this.U4m ? this.GetSprite(3).SetUIActive(!0) : t.RecommendRoadId === this.U4m && this.GetSprite(4).SetUIActive(!0) : (this.GetItem(2).SetUIActive(!1), this.GetItem(1).SetUIActive(!0), this.Hea?.PlayLevelSequenceByName("LockState"))
+            e = t.GetRoadDataByRoadId(this.J5m);
+        this.GetSprite(4).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1), e && e?.Status !== Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusLock ? t.TracedRoadId === this.J5m ? this.GetSprite(3).SetUIActive(!0) : t.RecommendRoadId === this.J5m && this.GetSprite(4).SetUIActive(!0) : (this.GetItem(2).SetUIActive(!1), this.GetItem(1).SetUIActive(!0), this.Hea?.PlayLevelSequenceByName("LockState"))
     }
     PKt() {
-        var t = ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(this.U4m)?.Status ?? Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusLock,
-            e = (t === Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusLock ? (this.GetItem(8).SetUIActive(!0), this.GetUiNiagara(7).SetUIActive(!1)) : t === Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusComplete ? this.klf && this.MXf === this.U4m || (this.GetItem(8).SetUIActive(!1), this.GetItem(2).SetUIActive(!0), this.GetItem(1).SetUIActive(!0), this.GetUiNiagara(7).SetUIActive(!0), this.GetItem(6).SetUIActive(!0)) : (this.GetItem(8).SetUIActive(!1), this.GetUiNiagara(7).SetUIActive(!0)), ModelManager_1.ModelManager.InfrastructureModel.GetRoadMaterialEnough(this.U4m));
-        this.GetItem(9).SetUIActive(e && t === Protocol_1.Aki.Protocol.zNm.Proto_InfrStatusProgress)
+        var t = ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(this.J5m)?.Status ?? Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusLock,
+            e = (t === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusLock ? (this.GetItem(8).SetUIActive(!0), this.GetUiNiagara(7).SetUIActive(!1)) : t === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? this.euf && this.D_g === this.J5m || (this.GetItem(8).SetUIActive(!1), this.GetItem(2).SetUIActive(!0), this.GetItem(1).SetUIActive(!0), this.GetUiNiagara(7).SetUIActive(!0), this.GetItem(6).SetUIActive(!0)) : (this.GetItem(8).SetUIActive(!1), this.GetUiNiagara(7).SetUIActive(!0)), ModelManager_1.ModelManager.InfrastructureModel.GetRoadMaterialEnough(this.J5m));
+        this.GetItem(9).SetUIActive(e && t === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusProgress)
     }
     SetOnClickToggleCb(t) {
-        this.aVm = t
+        this.b6m = t
     }
     SetSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(t ? 1 : 0), t && this.aVm?.(this.U4m)
+        this.GetExtendToggle(0).SetToggleState(t ? 1 : 0), t && this.b6m?.(this.J5m)
     }
     SetNeedPlayFinishSeq(t, e) {
-        this.klf = t, this.MXf = e
+        this.euf = t, this.D_g = e
     }
     ShowMarkFinish(t) {
-        this.klf = !1, this.PKt(), this.Hea?.PlayLevelSequenceByName("Finish"), this.Olf = t
+        this.euf = !1, this.PKt(), this.Hea?.PlayLevelSequenceByName("Finish"), this.iuf = t
     }
     ShowMarkUnlock(t) {
-        ModelManager_1.ModelManager.InfrastructureModel.SetUnlockRoadMarkPlaySeq(this.U4m), this.Hea?.PlayLevelSequenceByName("Unlock"), this.JRf = t
+        ModelManager_1.ModelManager.InfrastructureModel.SetUnlockRoadMarkPlaySeq(this.J5m), this.Hea?.PlayLevelSequenceByName("Unlock"), this.lBf = t
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         var e = this.GetExtendToggle(0)?.GetRootComponent();

@@ -71,7 +71,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.o21), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.n21), this.z_i && this.z_i.Entity && (EventSystem_1.EventSystem.HasWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e) && EventSystem_1.EventSystem.RemoveWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.HasWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)) && EventSystem_1.EventSystem.RemoveWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e), this.Cui(), this.$_i = void 0, this.Z_i.OnSelfLanguageChange.Unbind(), this.Z_i = void 0, this.J_i = void 0, this.tui = void 0, this.Y_i = -1, this.z_i = void 0, this.XJs = void 0, this.oui = void 0, this.rui = void 0
     }
     Refresh(t, e, i) {
-        this.Y_i = this.GridIndex, this.J_i = t.GetComponent(127), this.z_i = t.GetComponent(126), this.wDe = t.GetComponent(0)?.GetPbDataId() ?? 0, this.Mfu = t.GetComponent(320), this.z_i && (this.ETt = this.z_i.DropItemId, this.ETt && (this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)), this.VT1 && (EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)), this.VT1 = this.z_i.Entity, EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e));
+        this.Y_i = this.GridIndex, this.J_i = t.GetComponent(129), this.z_i = t.GetComponent(128), this.wDe = t.GetComponent(0)?.GetPbDataId() ?? 0, this.Mfu = t.GetComponent(322), this.z_i && (this.ETt = this.z_i.DropItemId, this.ETt && (this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)), this.VT1 && (EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)), this.VT1 = this.z_i.Entity, EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e));
         t = this.KSl(this.apt), this.nui = UE.Color.FromHex(t), this.Fhc = ModelManager_1.ModelManager.InteractionModel.GetToggleGray(this.ActorIndex), t = this.$_i.GetToggleItem();
         this.Fhc ? t.SetToggleState(2) : t.SetToggleState(0, !1), this.P5e(), this.dui(), this.rIn(), this.rui?.ResetLongPress()
     }
@@ -123,7 +123,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
     pui() {
         var t = ModelManager_1.ModelManager.InteractionModel.GetOptionNameByIndex(this.ActorIndex);
         if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionHint]GetInteractText", ["optionName", t]), t;
-        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 207)) {
+        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 209)) {
             t = this.J_i.GetInteractController().DefaultShowOption;
             if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionHint]GetInteractText", ["showOption", t]), t
         }
@@ -143,7 +143,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         }
         if (this.gui()) return e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt), (t = e?.IconMiddle) ?? "";
         if (t = ModelManager_1.ModelManager.InteractionModel.GetConditionIconPath(this.ActorIndex)) return t;
-        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 207)) {
+        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 209)) {
             e = this.J_i.GetInteractController().GetInteractIcon();
             if ("Collect" === e) {
                 var i = this.J_i.GetInteractController().CreatureData.GetPbEntityInitData(),
@@ -224,7 +224,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         return this.cui
     }
     UpdatePriority() {
-        (0, RegisterComponent_1.isComponentInstance)(this.J_i, 207) && (this.cui = this.J_i.GetInteractController().InteractEntity.Priority)
+        (0, RegisterComponent_1.isComponentInstance)(this.J_i, 209) && (this.cui = this.J_i.GetInteractController().InteractEntity.Priority)
     }
     GetButtonForGuide() {
         return this.GetItem(0)

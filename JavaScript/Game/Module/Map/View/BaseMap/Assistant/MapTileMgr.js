@@ -46,8 +46,10 @@ class FogOpenParams {
 }
 class MapTileMgr {
     constructor(i) {
-        this.qUi = void 0, this.pfc = [], this.J__ = void 0, this.GUi = void 0, this.vKs = void 0, this.NUi = void 0, this.OUi = void 0, this.wUi = new Map, this.AUi = void 0, this.OpenFogSet = void 0, this.Rbc = -1, this.xUi = void 0, this.Abc = 0, this.kUi = void 0, this.FUi = void 0, this.VUi = void 0, this.HUi = void 0, this.dil = !1, this.jUi = void 0, this.tzs = void 0, this.MKs = void 0, this.SKs = 0, this.PUi = 2, this._Ui = 0, this.z3t = 0, this.WUi = new UE.Color(0, 0, 0, MAX_COLOR), this.ish = new UE.Color(0, 0, 0, 0), this.lPn = new Map, this.DPn = new Map, this.RPn = -1, this.MapOffset = void 0, this.FakeOffset = 0, this.KUi = Number.MAX_SAFE_INTEGER, this.QUi = Number.MAX_SAFE_INTEGER, this.XUi = Number.MAX_SAFE_INTEGER, this.$Ui = Number.MAX_SAFE_INTEGER, this.JUi = void 0, this.zUi = void 0, this.ZUi = void 0, this.eAi = !1, this.L7s = void 0, this.D7s = void 0, this.EKs = void 0, this.Ata = 1, this.yua = void 0, this.Iua = void 0, this.h8l = void 0, this.Yfe = !1, this.Cfc = 1, this.TLc = [], this.vv1 = void 0, this.TotalTileSize = Vector2D_1.Vector2D.Create(), this.tAi = () => {
-            this.NUi && (this.NUi.GetOwner()?.K2_DestroyActor(), this.NUi = void 0), this.LoadMapBorder()
+        this.qUi = void 0, this.pfc = [], this.J__ = void 0, this.GUi = void 0, this.vKs = void 0, this.r1g = [], this.OUi = void 0, this.wUi = new Map, this.AUi = void 0, this.OpenFogSet = void 0, this.Rbc = -1, this.xUi = void 0, this.Abc = 0, this.kUi = void 0, this.FUi = void 0, this.VUi = void 0, this.HUi = void 0, this.dil = !1, this.jUi = void 0, this.tzs = void 0, this.MKs = void 0, this.SKs = 0, this.PUi = 2, this._Ui = 0, this.z3t = 0, this.WUi = new UE.Color(0, 0, 0, MAX_COLOR), this.ish = new UE.Color(0, 0, 0, 0), this.lPn = new Map, this.DPn = new Map, this.RPn = -1, this.MapOffset = void 0, this.FakeOffset = 0, this.KUi = Number.MAX_SAFE_INTEGER, this.QUi = Number.MAX_SAFE_INTEGER, this.XUi = Number.MAX_SAFE_INTEGER, this.$Ui = Number.MAX_SAFE_INTEGER, this.JUi = void 0, this.zUi = void 0, this.ZUi = void 0, this.eAi = !1, this.L7s = void 0, this.D7s = void 0, this.EKs = void 0, this.Ata = 1, this.yua = void 0, this.Iua = void 0, this.h8l = void 0, this.Yfe = !1, this.Cfc = 1, this.TLc = [], this.vv1 = void 0, this.TotalTileSize = Vector2D_1.Vector2D.Create(), this.U1g = !0, this.tAi = () => {
+            this.r1g.forEach(i => {
+                i.GetOwner()?.K2_DestroyActor()
+            }), this.r1g.length = 0, this.LoadMapBorder()
         }, this.bLc = () => {
             var i = 2 * (this.qUi.length - 1) + 1;
             if (!(this.TLc.length <= i))
@@ -98,14 +100,16 @@ class MapTileMgr {
     yfc() {
         this.AUi && (this.AUi.splice(0, this.AUi.length), this.AUi = void 0), this.yKs(), this.J__.forEach(i => {
             i.ReleaseLoadHandle()
-        }), this.J__.length = 0, this.HUi?.SetAlpha(this.SKs), this.HUi?.SetUIActive(!1), this.dil = !1, this.NUi?.GetOwner()?.K2_DestroyActor(), this.Rbc = -1
+        }), this.J__.length = 0, this.HUi?.SetAlpha(this.SKs), this.HUi?.SetUIActive(!1), this.dil = !1, this.r1g.forEach(i => {
+            i.GetOwner()?.K2_DestroyActor()
+        }), this.r1g.length = 0, this.Rbc = -1
     }
     Dispose() {
         this.Cde(), this.yfc(), this.vfc(), this.pfc.forEach(i => {
             this.VUi !== i && i.GetOwner()?.K2_DestroyActor()
         }), this.GUi.forEach(i => {
             i.SetTexture(void 0), this.jUi !== i && i.GetOwner()?.K2_DestroyActor()
-        }), this.pfc.length = 0, this.qUi = void 0, this.J__ = void 0, this.GUi = void 0, this.vKs = void 0, this.Yfe = !0
+        }), ModelManager_1.ModelManager.RegionalTerminalModel.CurrentAreaMapGroupId = 0, this.pfc.length = 0, this.qUi = void 0, this.J__ = void 0, this.GUi = void 0, this.vKs = void 0, this.Yfe = !0
     }
     dde() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapOpenFogChange, this.Vhl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapOpenFogFullUpdate, this.Hhl), 1 === this.PUi && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MiniMapForceUpdate, this.bLc), this.OUi = new LevelConditionRegistry_1.ConditionPassCallback(this.tAi);
@@ -135,7 +139,7 @@ class MapTileMgr {
             t.MapId === this._Ui && t.Area.forEach(i => {
                 this.DPn.set(i, t.Id)
             })
-        }), this.KUi = Number.MAX_SAFE_INTEGER, this.QUi = Number.MAX_SAFE_INTEGER) : this.eAi = !1
+        }), this.KUi = Number.MAX_SAFE_INTEGER, this.QUi = Number.MAX_SAFE_INTEGER, i = ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(this._Ui), i = MapDefine_1.MINI_MAP_DEFAULT_SCALE / i.LittleMapDefaultScale, this.tzs?.SetWidth(MapDefine_1.DETAIL_TILE_REALSIZE * i), this.tzs?.SetHeight(MapDefine_1.DETAIL_TILE_REALSIZE * i), void 0 !== (i = ModelManager_1.ModelManager.RegionalTerminalModel.GetAreaMapGroupIdByInstanceId(this.z3t)) ? (ModelManager_1.ModelManager.RegionalTerminalModel.CurrentAreaMapGroupId = i, this.U1g = !1) : (ModelManager_1.ModelManager.RegionalTerminalModel.CurrentAreaMapGroupId = 0, this.U1g = !0)) : this.eAi = !1
     }
     _Ai(i, t) {
         return 1 === this.PUi ? t : i
@@ -156,14 +160,14 @@ class MapTileMgr {
                     t = "";
                 t = 0 !== e ? (e = ConfigManager_1.ConfigManager.MapConfig.GetUnlockMapTileConfigById(e), i = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(e.MapTilePath), ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(e.MiniMapTilePath)) : (i = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(r.MapTilePath), ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(r.MiniMapTilePath));
                 var e = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(r.HdMapTilePath),
-                    h = this._Ai(i, t),
-                    a = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(r.FogTilePath),
+                    a = this._Ai(i, t),
+                    h = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(r.FogTilePath),
                     _ = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(r.MiniFogTilePath),
-                    a = this._Ai(a, _);
+                    h = this._Ai(h, _);
                 this.AUi.push({
-                    MapTilePath: h,
+                    MapTilePath: a,
                     HdMapTilePath: e,
-                    FogTilePath: a,
+                    FogTilePath: h,
                     MapTileName: s
                 })
             }
@@ -185,8 +189,8 @@ class MapTileMgr {
         }
         this.qUi.length = 0, this.VUi.SetUIActive(!0), this.qUi.push(this.VUi), this.J__.length = 0;
         for (let i = 1; i < t; ++i) {
-            var h = this.Mfc();
-            this.qUi.push(h)
+            var a = this.Mfc();
+            this.qUi.push(a)
         }
         return [t, i]
     }
@@ -194,10 +198,10 @@ class MapTileMgr {
         var t = i.MaxX,
             e = 1 - i.MinX,
             s = Math.max(t, e),
-            h = i.MaxY,
+            a = i.MaxY,
             i = 1 - i.MinY,
-            a = Math.max(h, i);
-        this.kUi.SetWidth(2 * s * MapDefine_1.DETAIL_TILE_REALSIZE), this.kUi.SetHeight(2 * a * MapDefine_1.DETAIL_TILE_REALSIZE), this.MapOffset.Set(Math.max(0, t - e) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, e - t) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, i - h) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, h - i) * MapDefine_1.DETAIL_TILE_REALSIZE * 2), this.FakeOffset = MapDefine_1.DETAIL_TILE_REALSIZE * FAKE_TILE_COUNT
+            h = Math.max(a, i);
+        this.kUi.SetWidth(2 * s * MapDefine_1.DETAIL_TILE_REALSIZE), this.kUi.SetHeight(2 * h * MapDefine_1.DETAIL_TILE_REALSIZE), this.MapOffset.Set(Math.max(0, t - e) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, e - t) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, i - a) * MapDefine_1.DETAIL_TILE_REALSIZE * 2, Math.max(0, a - i) * MapDefine_1.DETAIL_TILE_REALSIZE * 2), this.FakeOffset = MapDefine_1.DETAIL_TILE_REALSIZE * FAKE_TILE_COUNT
     }
     lAi() {
         this.Efc();
@@ -206,20 +210,20 @@ class MapTileMgr {
         for (const r of this.AUi) {
             var s = this.bUi(r.MapTileName);
             if (2 === this.Ata) {
-                var h = `${e}_${s.X}_` + s.Y,
-                    h = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, h);
+                var a = `${e}_${s.X}_` + s.Y,
+                    a = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, a);
                 let i = V2FogPath;
-                1 === this.PUi && (i = V2FogMiniPath), h && (h.IsFogP1 && (r.FogTilePath = `${i}/T_FogTiles_${e}_${s.X}_${s.Y}_UI_p1.T_FogTiles_${e}_${s.X}_${s.Y}_UI_p1`), h.IsFogP2) && (r.FogTilePath2 = `${i}/T_FogTiles_${e}_${s.X}_${s.Y}_UI_p2.T_FogTiles_${e}_${s.X}_${s.Y}_UI_p2`)
+                1 === this.PUi && (i = V2FogMiniPath), a && (a.IsFogP1 && (r.FogTilePath = `${i}/T_FogTiles_${e}_${s.X}_${s.Y}_UI_p1.T_FogTiles_${e}_${s.X}_${s.Y}_UI_p1`), a.IsFogP2) && (r.FogTilePath2 = `${i}/T_FogTiles_${e}_${s.X}_${s.Y}_UI_p2.T_FogTiles_${e}_${s.X}_${s.Y}_UI_p2`)
             }
             t.set(s.X + "_" + s.Y, r)
         }
-        var a, _ = Vector2D_1.Vector2D.Create();
+        var h, _ = Vector2D_1.Vector2D.Create();
         for (let i = 0; i < this.qUi.length; i++) {
             const n = this.qUi[i];
             if (n.SetWidth(MapDefine_1.DETAIL_TILE_SPACE), n.SetHeight(MapDefine_1.DETAIL_TILE_SPACE), 1 === this.PUi) this.uAi(n);
             else {
                 const [o, M] = this.Pbc(i), l = (_.X = (o - .5) * MapDefine_1.DETAIL_TILE_SPACE, _.Y = (M - .5) * MapDefine_1.DETAIL_TILE_SPACE, n.SetAnchorOffset(_.ToUeVector2D()), GlobalData_1.GlobalData.IsPlayInEditor && n.GetOwner()?.SetActorLabel(`X:${o}_Y:` + M), t.get(o + "_" + M));
-                l && (GlobalData_1.GlobalData.IsPlayInEditor && n.GetOwner()?.SetActorLabel(l.MapTileName), n.SetCustomMaterialScalarParameter(HD_SCALAR_NAME, 0), a = {
+                l && (GlobalData_1.GlobalData.IsPlayInEditor && n.GetOwner()?.SetActorLabel(l.MapTileName), n.SetCustomMaterialScalarParameter(HD_SCALAR_NAME, 0), h = {
                     TileX: o,
                     TileY: M,
                     AnchorOffset: _,
@@ -232,7 +236,7 @@ class MapTileMgr {
                     MapType: this.PUi,
                     MapTile: n,
                     MapId: e
-                }, a = new MapTileItem_1.MapTileItem(a), this.J__.push(a))
+                }, h = new MapTileItem_1.MapTileItem(h), this.J__.push(h))
             }
         }
         1 !== this.PUi && this.Tfc(this.xUi)
@@ -255,15 +259,15 @@ class MapTileMgr {
         })
     }
     gil(i, t, e, s) {
-        const h = i;
+        const a = i;
         this.rsh(t, i => {
-            i ? this.uAi(h, i, e) : h.SetColor(this.WUi), s && s()
+            i ? this.uAi(a, i, e) : a.SetColor(this.WUi), s && s()
         })
     }
     osh(i, t, e, s = 1) {
-        const h = i;
+        const a = i;
         this.rsh(t, i => {
-            i ? this.nsh(h, i, s) : h.SetColor(this.ish), e && e()
+            i ? this.nsh(a, i, s) : a.SetColor(this.ish), e && e()
         })
     }
     rsh(i, t) {
@@ -271,9 +275,18 @@ class MapTileMgr {
         e ? t(e) : ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.Texture, t, 102, "Ui.MapUi")
     }
     async LoadMapBorder() {
-        this.NUi && (this.NUi.GetOwner()?.K2_DestroyActor(), this.NUi = void 0);
+        this.r1g.forEach(i => {
+            i.GetOwner()?.K2_DestroyActor()
+        }), this.r1g.length = 0;
         var i = ModelManager_1.ModelManager.MapModel.GetCurMapBorderConfig(this._Ui, this.z3t, this.PUi, this.Cfc);
-        void 0 !== i && (i = i.PrefabPath, i = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(i, this.kUi), this.Yfe ? i?.K2_DestroyActor() : (this.NUi = i.GetComponentByClass(UE.UIItem.StaticClass()), this.NUi.SetAnchorOffset(new UE.Vector2D(0, 0))))
+        void 0 !== i && (i = i.PrefabPaths, await Promise.all(i.map(async i => LguiUtil_1.LguiUtil.LoadPrefabByAsync(i, this.kUi))).then(i => {
+            this.Yfe ? i.forEach(i => {
+                i?.K2_DestroyActor()
+            }) : i.forEach(i => {
+                i = i.GetComponentByClass(UE.UIItem.StaticClass());
+                i.SetAnchorOffset(new UE.Vector2D(0, 0)), this.r1g.push(i)
+            })
+        }))
     }
     UpdateMinimapTiles(i) {
         if (1 === this.PUi && this.eAi) {
@@ -281,12 +294,12 @@ class MapTileMgr {
                 e = t.X,
                 t = t.Y,
                 s = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(),
-                h = this.DPn.has(s) ? this.DPn.get(s) : 0,
-                a = this.RPn !== h;
-            if (!(Math.abs(this.XUi - i.X) < MapDefine_1.MINI_MAP_UPDATE_GAP * MapDefine_1.UNIT && Math.abs(this.$Ui - i.Y) < MapDefine_1.MINI_MAP_UPDATE_GAP * MapDefine_1.UNIT && this.KUi === e && this.QUi === t) || a) {
+                a = this.DPn.has(s) ? this.DPn.get(s) : 0,
+                h = this.RPn !== a;
+            if (!(Math.abs(this.XUi - i.X) < MapDefine_1.MINI_MAP_UPDATE_GAP * MapDefine_1.UNIT && Math.abs(this.$Ui - i.Y) < MapDefine_1.MINI_MAP_UPDATE_GAP * MapDefine_1.UNIT && this.KUi === e && this.QUi === t) || h) {
                 this.TLc = [e, t, e - 1, t, e, t - 1, e - 1, t - 1];
                 var _ = this.izs(i, e, t),
-                    r = (this.rzs(this.qUi, this.TLc, _), 0 !== h && void 0 !== this.HUi);
+                    r = (this.rzs(this.qUi, this.TLc, _), 0 !== a && void 0 !== this.HUi);
                 if (r) {
                     this.rzs(this.GUi, this.TLc, _);
                     for (let i = 0; i < this.GUi.length; i++) {
@@ -299,41 +312,41 @@ class MapTileMgr {
                         }
                     }
                 }
-                if (this.HUi?.SetUIActive(r), this.dil = r, this.KUi !== e || this.QUi !== t || a) {
+                if (this.HUi?.SetUIActive(r), this.dil = r, this.KUi !== e || this.QUi !== t || h) {
                     this.KUi = e, this.QUi = t;
                     for (let i = 0; i < this.qUi.length; i++) {
                         var M = this.TLc[2 * i],
                             l = this.TLc[2 * i + 1];
-                        r && this.ozs(this.GUi[i], M, l, h, s), this.nzs(this.qUi[i], M, l)
+                        r && this.ozs(this.GUi[i], M, l, a, s), this.nzs(this.qUi[i], M, l)
                     }
-                    r ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChanged, h) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChanged, 0), this.RPn = h ?? 0
+                    r ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChanged, a) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChanged, 0), this.RPn = a ?? 0
                 }
             }
         }
     }
-    ozs(e, s, h, i, t) {
-        var a = ConfigManager_1.ConfigManager.MapConfig.GetTileConfig(s.toString() + "_" + h.toString(), this._Ui, this.Cfc);
-        if (!a || StringUtils_1.StringUtils.IsEmpty(a.MapTilePath)) e.SetColor(this.ish);
+    ozs(e, s, a, i, t) {
+        var h = ConfigManager_1.ConfigManager.MapConfig.GetTileConfig(s.toString() + "_" + a.toString(), this._Ui, this.Cfc);
+        if (!h || StringUtils_1.StringUtils.IsEmpty(h.MapTilePath)) e.SetColor(this.ish);
         else {
             var _ = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigById(i);
             if (_) {
-                _ = _.MiniMapTilePath.find(i => i.includes(s + "_" + h));
+                _ = _.MiniMapTilePath.find(i => i.includes(s + "_" + a));
                 if (_) {
                     _ = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(_);
-                    if (StringUtils_1.StringUtils.IsEmpty(_)) Log_1.Log.CheckError() && Log_1.Log.Error("Map", 34, "UpdateMinimapTiles 多层地图小地图获取地图块资源为空", ["x", s], ["y", h], ["MultiMapId", i], ["AreaId", t]), e.SetColor(this.ish);
+                    if (StringUtils_1.StringUtils.IsEmpty(_)) Log_1.Log.CheckError() && Log_1.Log.Error("Map", 34, "UpdateMinimapTiles 多层地图小地图获取地图块资源为空", ["x", s], ["y", a], ["MultiMapId", i], ["AreaId", t]), e.SetColor(this.ish);
                     else if (2 === this.Ata) {
-                        i = this._Ui + `_${s}_` + h;
+                        i = this._Ui + `_${s}_` + a;
                         const r = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, i);
                         ResourceSystem_1.ResourceSystem.LoadAsync(_, UE.Texture, t => {
                             if (t)
                                 if (e.SetTexture(t), r && (r.IsFogP1 || r.IsFogP2)) {
                                     e.SetColor(this.WUi);
                                     let i = V2FogPath;
-                                    1 === this.PUi && (i = V2FogMiniPath), r.IsFogP1 && (t = `${i}/T_FogTiles_${this._Ui}_${s}_${h}_UI_p1.T_FogTiles_${this._Ui}_${s}_${h}_UI_p1`, this.osh(e, t, void 0, 1)), r.IsFogP2 && (t = `${i}/T_FogTiles_${this._Ui}_${s}_${h}_UI_p2.T_FogTiles_${this._Ui}_${s}_${h}_UI_p2`, this.osh(e, t, void 0, 2))
+                                    1 === this.PUi && (i = V2FogMiniPath), r.IsFogP1 && (t = `${i}/T_FogTiles_${this._Ui}_${s}_${a}_UI_p1.T_FogTiles_${this._Ui}_${s}_${a}_UI_p1`, this.osh(e, t, void 0, 1)), r.IsFogP2 && (t = `${i}/T_FogTiles_${this._Ui}_${s}_${a}_UI_p2.T_FogTiles_${this._Ui}_${s}_${a}_UI_p2`, this.osh(e, t, void 0, 2))
                                 } else e.SetColor(this.WUi)
                         }, 100, "Ui.MapUi")
                     } else {
-                        t = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(a.MiniFogTilePath), i = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(a.FogTilePath);
+                        t = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(h.MiniFogTilePath), i = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(h.FogTilePath);
                         const n = this._Ai(i, t);
                         ResourceSystem_1.ResourceSystem.LoadAsync(_, UE.Texture, i => {
                             i && (e.SetTexture(i), StringUtils_1.StringUtils.IsEmpty(n) ? e.SetColor(this.WUi) : this.osh(e, n, void 0))
@@ -343,26 +356,26 @@ class MapTileMgr {
             } else e.SetColor(this.ish)
         }
     }
-    nzs(e, s, h) {
-        var a = ConfigManager_1.ConfigManager.MapConfig.GetTileConfig(s.toString() + "_" + h.toString(), this._Ui, this.Cfc);
-        if (a && !StringUtils_1.StringUtils.IsEmpty(a.MapTilePath)) {
-            var _ = ModelManager_1.ModelManager.MapModel.CheckUnlockMapBlockIds(a.Block, this.Cfc, this._Ui);
+    nzs(e, s, a) {
+        var h = ConfigManager_1.ConfigManager.MapConfig.GetTileConfig(s.toString() + "_" + a.toString(), this._Ui, this.Cfc);
+        if (h && !StringUtils_1.StringUtils.IsEmpty(h.MapTilePath)) {
+            var _ = ModelManager_1.ModelManager.MapModel.CheckUnlockMapBlockIds(h.Block, this.Cfc, this._Ui);
             let i = "",
                 t = "";
-            t = 0 !== _ ? (_ = ConfigManager_1.ConfigManager.MapConfig.GetUnlockMapTileConfigById(_), i = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(_.MapTilePath), ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(_.MiniMapTilePath)) : (i = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(a.MapTilePath), ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(a.MiniMapTilePath));
+            t = 0 !== _ ? (_ = ConfigManager_1.ConfigManager.MapConfig.GetUnlockMapTileConfigById(_), i = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(_.MapTilePath), ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(_.MiniMapTilePath)) : (i = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(h.MapTilePath), ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(h.MiniMapTilePath));
             _ = this._Ai(i, t);
             if (2 === this.Ata) {
-                var r = this._Ui + `_${s}_` + h;
+                var r = this._Ui + `_${s}_` + a;
                 const n = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, r);
                 ResourceSystem_1.ResourceSystem.LoadAsync(_, UE.Texture, t => {
                     if (t?.IsValid() && (e.SetTexture(t), n)) {
                         let i = V2FogPath;
-                        1 === this.PUi && (i = V2FogMiniPath), n.IsFogP1 && (t = `${i}/T_FogTiles_${this._Ui}_${s}_${h}_UI_p1.T_FogTiles_${this._Ui}_${s}_${h}_UI_p1`, this.gil(e, t, 1)), n.IsFogP2 && (t = `${i}/T_FogTiles_${this._Ui}_${s}_${h}_UI_p2.T_FogTiles_${this._Ui}_${s}_${h}_UI_p2`, this.gil(e, t, 2))
+                        1 === this.PUi && (i = V2FogMiniPath), n.IsFogP1 && (t = `${i}/T_FogTiles_${this._Ui}_${s}_${a}_UI_p1.T_FogTiles_${this._Ui}_${s}_${a}_UI_p1`, this.gil(e, t, 1)), n.IsFogP2 && (t = `${i}/T_FogTiles_${this._Ui}_${s}_${a}_UI_p2.T_FogTiles_${this._Ui}_${s}_${a}_UI_p2`, this.gil(e, t, 2))
                     }
                 }, 100, "Ui.MapUi")
             } else {
-                r = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(a.FogTilePath), a = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(a.MiniFogTilePath);
-                const o = this._Ai(r, a);
+                r = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(h.FogTilePath), h = ConfigManager_1.ConfigManager.MapConfig.GetUiResourcePathById(h.MiniFogTilePath);
+                const o = this._Ai(r, h);
                 ResourceSystem_1.ResourceSystem.LoadAsync(_, UE.Texture, i => {
                     i?.IsValid() && (e.SetTexture(i), StringUtils_1.StringUtils.IsEmpty(o) ? e.SetColor(this.WUi) : this.cAi(e, o))
                 }, 100, "Ui.MapUi")
@@ -375,21 +388,21 @@ class MapTileMgr {
             s = s.Y + e,
             e = (this.XUi = i.X, this.$Ui = i.Y, MapDefine_1.MINI_MAP_RADIUS / MapDefine_1.DETAIL_TILE_REALSIZE),
             i = Math.min(t + e, 1),
-            h = Math.max(t - e, 0),
-            a = Math.min(s + e, 1),
+            a = Math.max(t - e, 0),
+            h = Math.min(s + e, 1),
             _ = Math.max(s - e, 0),
-            i = new UE.LinearColor(i - h, a - _, h, _),
-            a = new UE.LinearColor(2 * e - i.R, i.G, Math.min(1 - e + t, 1), _),
-            t = new UE.LinearColor(i.R, 2 * e - i.G, h, Math.max(s - e - 1, 0));
-        return [i, a, t, new UE.LinearColor(a.R, t.G, a.B, t.A)]
+            i = new UE.LinearColor(i - a, h - _, a, _),
+            h = new UE.LinearColor(2 * e - i.R, i.G, Math.min(1 - e + t, 1), _),
+            t = new UE.LinearColor(i.R, 2 * e - i.G, a, Math.max(s - e - 1, 0));
+        return [i, h, t, new UE.LinearColor(h.R, t.G, h.B, t.A)]
     }
     rzs(t, e, s) {
-        var h = Vector2D_1.Vector2D.Create();
+        var a = Vector2D_1.Vector2D.Create();
         for (let i = 0; i < t.length; i++) {
-            var a = t[i],
-                _ = (a.SetWidth(Math.max(s[i].R * MapDefine_1.DETAIL_TILE_REALSIZE, 0)), a.SetHeight(Math.max(s[i].G * MapDefine_1.DETAIL_TILE_REALSIZE, 0)), e[2 * i]),
+            var h = t[i],
+                _ = (h.SetWidth(Math.max(s[i].R * MapDefine_1.DETAIL_TILE_REALSIZE, 0)), h.SetHeight(Math.max(s[i].G * MapDefine_1.DETAIL_TILE_REALSIZE, 0)), e[2 * i]),
                 r = e[2 * i + 1];
-            h.X = (_ - .5 - .5 + s[i].B + s[i].R / 2) * MapDefine_1.DETAIL_TILE_SPACE, h.Y = (r - .5 + .5 - s[i].A - s[i].G / 2) * MapDefine_1.DETAIL_TILE_SPACE, a.SetAnchorOffset(h.ToUeVector2D()), a.SetCustomMaterialVectorParameter(new UE.FName("UVCorrect"), s[i])
+            a.X = (_ - .5 - .5 + s[i].B + s[i].R / 2) * MapDefine_1.DETAIL_TILE_SPACE, a.Y = (r - .5 + .5 - s[i].A - s[i].G / 2) * MapDefine_1.DETAIL_TILE_SPACE, h.SetAnchorOffset(a.ToUeVector2D()), h.SetCustomMaterialVectorParameter(new UE.FName("UVCorrect"), s[i])
         }
     }
     ShowSubMapByPosition(i, t, e = !1) {
@@ -416,8 +429,8 @@ class MapTileMgr {
         void 0 !== this.EKs && ((this.MKs?.GetPlayTween()).UnregisterOnComplete(this.EKs), this.EKs = void 0), this.yv1()
     }
     TKs(i, t = !0) {
-        var e, s, h = this.MKs?.GetPlayTween();
-        h && (s = (e = i.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()))?.GetPlayTween(), e.Stop(), s.duration = h.duration - .25 * h.duration, s.from = t ? 0 : i.GetAlpha(), s.to = t ? i.GetAlpha() : 0, e.Play())
+        var e, s, a = this.MKs?.GetPlayTween();
+        a && (s = (e = i.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()))?.GetPlayTween(), e.Stop(), s.duration = a.duration - .25 * a.duration, s.from = t ? 0 : i.GetAlpha(), s.to = t ? i.GetAlpha() : 0, e.Play())
     }
     LKs(i, t = !0) {
         var e = i.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()),
@@ -425,66 +438,80 @@ class MapTileMgr {
         e.Stop();
         s.duration = t ? .3 : .15, t ? (s.from = i.GetAlpha(), s.to = 1) : s.to = i.GetAlpha(), e.Play()
     }
-    GetWorldMapCenterAreaId() {
-        var i = this.GetSubMapGroupByRootItemPosition(),
-            i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByGroupId(i);
+    GetMultiMapAreaIdByPosition(i) {
+        i = this.GetSubMapGroupByPosition(i), i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByGroupId(i);
         if (i && 0 < i.length) {
             i = i.find(i => -1 === i.Floor);
             if (i && 0 < i.Area.length) return i.Area[0]
         }
         return 0
     }
-    GetSubMapGroupByRootItemPosition() {
+    GetWorldMapCenterPosition() {
         var i = UE.LGUIBPLibrary.SimulationLineTraceOnCenterScreen(GlobalData_1.GlobalData.World, this.D7s);
-        if (i && i.enterComponent) {
-            var t = this.kUi.GetWidth(),
-                e = this.kUi.GetHeight(),
-                i = i.GetLocalPointInPlane(),
-                s = MapUtil_1.MapUtil.GetTilePositionByUiPosition(i),
-                h = s.X,
-                s = s.Y,
-                a = (i.X + t / 2) % MapDefine_1.DETAIL_TILE_SPACE,
-                _ = (i.Y + e / 2) % MapDefine_1.DETAIL_TILE_SPACE,
-                r = this.lPn.get(h + "_" + s);
-            if (r)
-                for (let t = 0; t < r?.MultiMapRangeList.length; t++) {
-                    var n = r?.MultiMapRangeList[t];
-                    for (let i = 0; i < n.ArrayInt.length; i += 4) {
-                        var o = n.ArrayInt[i],
-                            M = n.ArrayInt[i + 1],
-                            l = n.ArrayInt[i + 2],
-                            v = n.ArrayInt[i + 3];
-                        if (o <= a && a <= l && M <= _ && _ <= v) return r.MultiMapList[t]
-                    }
+        if (i && i.enterComponent) return i = i.GetLocalPointInPlane(), Vector_1.Vector.Create(i)
+    }
+    GetSubMapGroupByPosition(i) {
+        var t = this.kUi.GetWidth(),
+            e = this.kUi.GetHeight(),
+            s = MapUtil_1.MapUtil.GetTilePositionByUiPosition(i.ToUeVectorOld()),
+            a = s.X,
+            s = s.Y,
+            h = (i.X + t / 2) % MapDefine_1.DETAIL_TILE_SPACE,
+            _ = (i.Y + e / 2) % MapDefine_1.DETAIL_TILE_SPACE,
+            r = this.lPn.get(a + "_" + s);
+        if (r)
+            for (let t = 0; t < r?.MultiMapRangeList.length; t++) {
+                var n = r?.MultiMapRangeList[t];
+                for (let i = 0; i < n.ArrayInt.length; i += 4) {
+                    var o = n.ArrayInt[i],
+                        M = n.ArrayInt[i + 1],
+                        l = n.ArrayInt[i + 2],
+                        g = n.ArrayInt[i + 3];
+                    if (o <= h && h <= l && M <= _ && _ <= g) return r.MultiMapList[t]
                 }
-        }
+            }
         return 0
     }
-    CreateSubMapTile(i, e, s = !1) {
+    CreateSubMapTile(e, s, a = !1) {
         this.vKs = [];
-        i = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByGroupId(i));
-        if (i) {
-            let t = 0;
-            i.sort((i, t) => i.Floor === e && t.Floor !== e ? 1 : i.Floor !== e && t.Floor === e ? -1 : i.Floor - t.Floor);
-            for (const r of i)
-                for (const n of r.MapTilePath) {
+        e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByGroupId(e));
+        if (e) {
+            let t = 0,
+                i = 0;
+            e.sort((i, t) => i.Floor === s && t.Floor !== s ? 1 : i.Floor !== s && t.Floor === s ? -1 : i.Floor - t.Floor);
+            for (const n of e) {
+                i++;
+                for (const o of n.MapTilePath) {
                     this.GUi && !this.GUi[t] && (h = LguiUtil_1.LguiUtil.CopyItem(this.jUi, this.HUi), this.GUi.push(h)), t++;
-                    var h = n.split("_"),
-                        a = Number(h[2]),
-                        _ = Number(h[3]);
-                    const o = this.GUi[t - 1];
-                    s && o.SetColor(this.ish), o.SetAnchorOffsetX((a - .5) * MapDefine_1.DETAIL_TILE_SPACE), o.SetAnchorOffsetY((_ - .5) * MapDefine_1.DETAIL_TILE_SPACE), o.SetHierarchyIndex(t), o.SetWidth(MapDefine_1.DETAIL_TILE_SPACE), o.SetHeight(MapDefine_1.DETAIL_TILE_SPACE);
-                    a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(n);
-                    const M = e === r.Floor ? 255 : 20 + 20 * t;
-                    ResourceSystem_1.ResourceSystem.LoadAsync(a, UE.Texture, i => {
-                        i ? (o.SetTexture(i), o.SetColor(new UE.Color(M, M, M, 255))) : o.SetColor(this.WUi), o.SetUIActive(!0), s ? this.LKs(o, e === r.Floor) : this.TKs(o, !0), this.vKs.push(o)
+                    var h = o.split("_"),
+                        _ = Number(h[2]),
+                        r = Number(h[3]);
+                    const M = this.GUi[t - 1];
+                    a && M.SetColor(this.ish), M.SetAnchorOffsetX((_ - .5) * MapDefine_1.DETAIL_TILE_SPACE), M.SetAnchorOffsetY((r - .5) * MapDefine_1.DETAIL_TILE_SPACE), M.SetHierarchyIndex(t), M.SetWidth(MapDefine_1.DETAIL_TILE_SPACE), M.SetHeight(MapDefine_1.DETAIL_TILE_SPACE);
+                    _ = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(o);
+                    const l = s === n.Floor ? 255 : 20 + 20 * i;
+                    ResourceSystem_1.ResourceSystem.LoadAsync(_, UE.Texture, i => {
+                        i ? (M.SetTexture(i), M.SetColor(new UE.Color(l, l, l, 255))) : M.SetColor(this.WUi), M.SetUIActive(!0), a ? this.LKs(M, s === n.Floor) : this.TKs(M, !0), this.vKs.push(M)
                     }, 100, "Ui.MapUi")
                 }
+            }
             for (let i = t; i < this.GUi.length; i++) this.GUi[i].SetUIActive(!1)
         }
     }
     ConvertUiPositionToMapTilePosition(i) {
         return Vector2D_1.Vector2D.Create()
+    }
+    UpdateCurrentAreaMapGroupId(i) {
+        if (this.U1g) {
+            var i = MapUtil_1.MapUtil.GetTilePositionByUiPosition(i.ToUeVectorOld()),
+                t = i.X,
+                e = i.Y;
+            for (const s of ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAllAreaMapGroup())
+                if (this._Ui === s.MapId)
+                    for (const a of s.BlockBorder)
+                        if (t >= a.XMin && t <= a.XMax && e >= a.YMin && e <= a.YMax) return void(ModelManager_1.ModelManager.RegionalTerminalModel.CurrentAreaMapGroupId = s.Id);
+            ModelManager_1.ModelManager.RegionalTerminalModel.CurrentAreaMapGroupId = 0
+        }
     }
     rAi() {
         for (const i of this.qUi) this.uAi(i);
@@ -494,9 +521,9 @@ class MapTileMgr {
         if (this.zUi = [], this.JUi || (this.JUi = (0, puerts_1.toManualReleaseDelegate)(this.nAi)), this.Rbc = e, 2 === this.Ata) {
             var i = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.yua, e.toString());
             if (void 0 === i) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 63, "fog data not found", ["fogId", e]));
-            var s, h, a = i.Mask;
+            var s, a, h = i.Mask;
             let t = !1;
-            for (let i = 0; i < this.qUi.length; i++) this.qUi[i] && ([h, s] = this.Pbc(i), h = this._Ui + `_${h}_` + s, s = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, h)) && s.AreaFogIDs && s.AreaFogIDs.Contains(e) && ((h = new FogOpenParams).MapTileIndex = i, this.zUi.push(h), h.ChannelV2 = a, t || (s = this.Mwl(e), h = Vector_1.Vector.Create(s.X, s.Y, s.Z), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoveWorldMapToPosition, h), t = !0))
+            for (let i = 0; i < this.qUi.length; i++) this.qUi[i] && ([a, s] = this.Pbc(i), a = this._Ui + `_${a}_` + s, s = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, a)) && s.AreaFogIDs && s.AreaFogIDs.Contains(e) && ((a = new FogOpenParams).MapTileIndex = i, this.zUi.push(a), a.ChannelV2 = h, t || (s = this.Mwl(e), a = Vector_1.Vector.Create(s.X, s.Y, s.Z), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoveWorldMapToPosition, a), t = !0))
         } else
             for (let i = 0; i < this.qUi.length; i++) {
                 var t, _ = this.qUi[i],
@@ -534,46 +561,46 @@ class MapTileMgr {
     Cil(i, t, e) {
         if (t < 4) {
             var s = i.CustomVectorParameterTMap.Get(FOG_MASK_1),
-                h = s || new UE.LinearColor(0, 0, 0, 0);
-            switch (t) {
-                case 0:
-                    h.R = e;
-                    break;
-                case 1:
-                    h.G = e;
-                    break;
-                case 2:
-                    h.B = e;
-                    break;
-                case 3:
-                    h.A = e
-            }
-            i.SetCustomMaterialVectorParameter(FOG_MASK_1, h)
-        } else {
-            var s = i.CustomVectorParameterTMap.Get(FOG_MASK_2),
                 a = s || new UE.LinearColor(0, 0, 0, 0);
             switch (t) {
-                case 4:
+                case 0:
                     a.R = e;
                     break;
-                case 5:
+                case 1:
                     a.G = e;
                     break;
-                case 6:
+                case 2:
                     a.B = e;
                     break;
-                case 7:
+                case 3:
                     a.A = e
             }
-            i.SetCustomMaterialVectorParameter(FOG_MASK_2, a)
+            i.SetCustomMaterialVectorParameter(FOG_MASK_1, a)
+        } else {
+            var s = i.CustomVectorParameterTMap.Get(FOG_MASK_2),
+                h = s || new UE.LinearColor(0, 0, 0, 0);
+            switch (t) {
+                case 4:
+                    h.R = e;
+                    break;
+                case 5:
+                    h.G = e;
+                    break;
+                case 6:
+                    h.B = e;
+                    break;
+                case 7:
+                    h.A = e
+            }
+            i.SetCustomMaterialVectorParameter(FOG_MASK_2, h)
         }
     }
     ywl() {
         if (2 === this.Ata && this.zUi && 0 !== this.zUi.length && this.qUi) {
             let i = void 0;
-            for (const a of this.zUi) {
-                var t, e, s, h = a.MapTileIndex;
-                void 0 === i && (s = this.h8l.FogUnlockItem, e = UiLayer_1.UiLayer.UiRootItem.GetRenderCanvas(), t = s.GetAnchorOffset(), s = s.GetPositionInViewPort(!0), e = e.GetViewportSize(), i = new UE.Vector2D(s.X / e.X, s.Y / e.Y), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Map", 63, "Fog unlock center screen uv", ["anchorOffset", t], ["screenUv", i]), 0 <= h && h < this.qUi.length && ((s = this.qUi[h]).SetCustomMaterialScalarParameter(FOG_UNLOCK_CENTERX_NAME, i?.X ?? .5), s.SetCustomMaterialScalarParameter(FOG_UNLOCK_CENTERY_NAME, i?.Y ?? .5))
+            for (const h of this.zUi) {
+                var t, e, s, a = h.MapTileIndex;
+                void 0 === i && (s = this.h8l.FogUnlockItem, e = UiLayer_1.UiLayer.UiRootItem.GetRenderCanvas(), t = s.GetAnchorOffset(), s = s.GetPositionInViewPort(!0), e = e.GetViewportSize(), i = new UE.Vector2D(s.X / e.X, s.Y / e.Y), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Map", 63, "Fog unlock center screen uv", ["anchorOffset", t], ["screenUv", i]), 0 <= a && a < this.qUi.length && ((s = this.qUi[a]).SetCustomMaterialScalarParameter(FOG_UNLOCK_CENTERX_NAME, i?.X ?? .5), s.SetCustomMaterialScalarParameter(FOG_UNLOCK_CENTERY_NAME, i?.Y ?? .5))
             }
         }
     }
@@ -597,14 +624,14 @@ class MapTileMgr {
             var s = t.texture.GetName();
             if (s === MAP_TILE_COMMON) t.SetColor(this.ish);
             else {
-                var [s, h] = this.hsh(s);
+                var [s, a] = this.hsh(s);
                 if (2 === this.Ata) {
-                    var h = this._Ui + "_" + h;
-                    const a = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, h);
-                    void 0 !== a && void 0 !== this.OpenFogSet && this.OpenFogSet?.forEach(i => {
-                        a.AreaFogIDs.Contains(i) && t.SetColor(new UE.Color(MAX_COLOR, MAX_COLOR, MAX_COLOR, MAX_COLOR))
+                    var a = this._Ui + "_" + a;
+                    const h = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, a);
+                    void 0 !== h && void 0 !== this.OpenFogSet && this.OpenFogSet?.forEach(i => {
+                        h.AreaFogIDs.Contains(i) && t.SetColor(new UE.Color(MAX_COLOR, MAX_COLOR, MAX_COLOR, MAX_COLOR))
                     })
-                } else s ? (i?.IsValid() && t.SetCustomMaterialTextureParameter(FOG_TEXTURE_NAME, i), h = this.lsh(s), t.SetColor(h)) : t.SetColor(this.ish)
+                } else s ? (i?.IsValid() && t.SetCustomMaterialTextureParameter(FOG_TEXTURE_NAME, i), a = this.lsh(s), t.SetColor(a)) : t.SetColor(this.ish)
             }
         }
     }
@@ -620,39 +647,39 @@ class MapTileMgr {
                 this.Rbc !== i && e.AreaFogIDs.Contains(i) && (i = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.yua, i.toString()), s[i.Mask] = 1)
             }), ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark && this._Ui !== MapDefine_1.HONAMI_MAP_ID)
             for (let i = 0; i < s.length; i++) s[i] = 1;
-        var h = new UE.LinearColor(s[0], s[1], s[2], s[3]),
-            a = new UE.LinearColor(s[4], s[5], s[6], s[7]),
+        var a = new UE.LinearColor(s[0], s[1], s[2], s[3]),
+            h = new UE.LinearColor(s[4], s[5], s[6], s[7]),
             _ = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, t);
         if (this.OpenFogSet && _)
             for (let i = 0; i < _.AreaFogIDs.Num(); i++) {
                 var r = _.AreaFogIDs.Get(i);
                 if (this.Rbc !== r && this.OpenFogSet.has(r)) switch (DataTableUtil_1.DataTableUtil.GetDataTableRow(this.yua, r.toString()).Mask) {
                     case 0:
-                        h.R = 1;
-                        break;
-                    case 1:
-                        h.G = 1;
-                        break;
-                    case 2:
-                        h.B = 1;
-                        break;
-                    case 3:
-                        h.A = 1;
-                        break;
-                    case 4:
                         a.R = 1;
                         break;
-                    case 5:
+                    case 1:
                         a.G = 1;
                         break;
-                    case 6:
+                    case 2:
                         a.B = 1;
                         break;
+                    case 3:
+                        a.A = 1;
+                        break;
+                    case 4:
+                        h.R = 1;
+                        break;
+                    case 5:
+                        h.G = 1;
+                        break;
+                    case 6:
+                        h.B = 1;
+                        break;
                     case 7:
-                        a.A = 1
+                        h.A = 1
                 }
             }
-        i.SetCustomMaterialVectorParameter(FOG_MASK_1, h), i.SetCustomMaterialVectorParameter(FOG_MASK_2, a)
+        i.SetCustomMaterialVectorParameter(FOG_MASK_1, a), i.SetCustomMaterialVectorParameter(FOG_MASK_2, h)
     }
     ash(i) {
         var t = this.OpenFogSet.has(i.R) ? MAX_COLOR : 0,
@@ -685,8 +712,8 @@ class MapTileMgr {
             MaxY: -1,
             MinY: 1
         };
-        for (const a of this.AUi) {
-            var i = this.bUi(a.MapTileName),
+        for (const h of this.AUi) {
+            var i = this.bUi(h.MapTileName),
                 t = i.X,
                 i = i.Y;
             this.xUi.MaxX = Math.max(t, this.xUi.MaxX), this.xUi.MinX = Math.min(t, this.xUi.MinX), this.xUi.MaxY = Math.max(i, this.xUi.MaxY), this.xUi.MinY = Math.min(i, this.xUi.MinY)
@@ -695,8 +722,8 @@ class MapTileMgr {
             s = 1 - this.xUi.MinX,
             e = Math.max(e, s),
             s = this.xUi.MaxY,
-            h = 1 - this.xUi.MinY,
-            s = Math.max(s, h);
+            a = 1 - this.xUi.MinY,
+            s = Math.max(s, a);
         this.TotalTileSize.Set(2 * e * MapDefine_1.DETAIL_TILE_REALSIZE, 2 * s * MapDefine_1.DETAIL_TILE_REALSIZE)
     }
 }

@@ -9,7 +9,7 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     WheelTowerDefine_1 = require("../../WheelTowerDefine");
 class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
-        super(...arguments), this.dFe = 0, this.gtf = void 0
+        super(...arguments), this.dFe = 0, this.Erf = void 0
     }
     OnStart() {
         this.BindOnCanExecuteChange(() => !1)
@@ -54,10 +54,10 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
         }
     }
     SetToggleClickCallback(e) {
-        this.gtf = e
+        this.Erf = e
     }
     OnExtendToggleClicked() {
-        this.gtf?.(this.dFe)
+        this.Erf?.(this.dFe)
     }
 }
 exports.WheelTowerRoleGridItem = WheelTowerRoleGridItem;

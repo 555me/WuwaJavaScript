@@ -37,7 +37,7 @@ const puerts_1 = require("puerts"),
 exports.DEFAULT_CAMERA_HEIGHT_RATE = .5;
 let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnimationComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Actor = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.PerformComp = void 0, this.Mesh = void 0, this.AnimationComp = void 0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.AnimLogicParamsSetter = void 0, this.d3r = -1, this.Wnr = Vector_1.Vector.Create(), this.MovementNormal = Vector_1.Vector.Create(), this.BufferModelTransform = Transform_1.Transform.Create(), this.BufferOriginTransform = Transform_1.Transform.Create(), this.BufferShowTransform = Transform_1.Transform.Create(), this.BufferNowTime = 0, this.BufferTimeLength = 0, this.LastRemainBufferFrame = 0, this.RemainBufferTime = 0, this.MeshLocationOffset = Vector_1.Vector.Create(), this.BufferLocation = !1, this.Handle = void 0, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.TemporaryHiddenHandle = 0, this.HiddenCount = -1, this.CameraPositionType = 2, this.CameraPositionOffset = Vector_1.Vector.Create(), this.TmpTransform = Transform_1.Transform.Create(), this.TmpTransform2 = Transform_1.Transform.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.TmpDirect = Vector_1.Vector.Create(), this.TmpDirect2 = Vector_1.Vector.Create(), this.TmpDirect3 = Vector_1.Vector.Create(), this.ri_ = 0, this.Dof = (t, i) => {
+        super(...arguments), this.Actor = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.PerformComp = void 0, this.Mesh = void 0, this.AnimationComp = void 0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.AnimLogicParamsSetter = void 0, this.d3r = -1, this.Wnr = Vector_1.Vector.Create(), this.MovementNormal = Vector_1.Vector.Create(), this.BufferModelTransform = Transform_1.Transform.Create(), this.BufferOriginTransform = Transform_1.Transform.Create(), this.BufferShowTransform = Transform_1.Transform.Create(), this.BufferNowTime = 0, this.BufferTimeLength = 0, this.LastRemainBufferFrame = 0, this.RemainBufferTime = 0, this.MeshLocationOffset = Vector_1.Vector.Create(), this.BufferLocation = !1, this.Handle = void 0, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.TemporaryHiddenHandle = 0, this.HiddenCount = -1, this.CameraPositionType = 2, this.CameraPositionOffset = Vector_1.Vector.Create(), this.TmpTransform = Transform_1.Transform.Create(), this.TmpTransform2 = Transform_1.Transform.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.TmpDirect = Vector_1.Vector.Create(), this.TmpDirect2 = Vector_1.Vector.Create(), this.TmpDirect3 = Vector_1.Vector.Create(), this.ri_ = 0, this.zsf = (t, i) => {
             t === this.Entity.Id && i && (this.StartForceDisableAnimOptimization(1), this.ri_ = 2)
         }, this.OnRequestClearMeshRotationBuffer = () => {
             this.StopModelBuffer()
@@ -168,7 +168,7 @@ let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnima
         this.ForceDisableAnimOptimizationSet.delete(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 35, "动画优化强制关闭-结束", ["reason", t]), this.RefreshAnimOptimization())
     }
     RefreshAnimOptimization() {
-        var i = this.Entity.GetComponent(184)?.IsInFighting ?? !1,
+        var i = this.Entity.GetComponent(186)?.IsInFighting ?? !1,
             s = 0 < this.ForceDisableAnimOptimizationSet.size,
             e = s || i,
             h = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
@@ -252,10 +252,10 @@ let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnima
         return this.Actor.Mesh.D_K2_GetComponentToWorld()
     }
     AddEvents() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer, this.OnRequestClearMeshRotationBuffer), EventSystem_1.EventSystem.AddWithTarget(this.Handle, EventDefine_1.EEventName.OnPreSetActorHidden, this.Dof)
+        EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer, this.OnRequestClearMeshRotationBuffer), EventSystem_1.EventSystem.AddWithTarget(this.Handle, EventDefine_1.EEventName.OnPreSetActorHidden, this.zsf)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer, this.OnRequestClearMeshRotationBuffer), EventSystem_1.EventSystem.RemoveWithTarget(this.Handle, EventDefine_1.EEventName.OnPreSetActorHidden, this.Dof)
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer, this.OnRequestClearMeshRotationBuffer), EventSystem_1.EventSystem.RemoveWithTarget(this.Handle, EventDefine_1.EEventName.OnPreSetActorHidden, this.zsf)
     }
     ConsumeRootMotion() {
         this.Mesh?.GetAnimInstance()?.ConsumeExtractedRootMotion(1);

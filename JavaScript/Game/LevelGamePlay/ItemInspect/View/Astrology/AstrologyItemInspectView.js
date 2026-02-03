@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     Log_1 = require("../../../../../Core/Common/Log"),
+    Queue_1 = require("../../../../../Core/Container/Queue"),
     CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
     TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
@@ -29,7 +30,7 @@ const puerts_1 = require("puerts"),
     DEFAULT_DELAY_CHAR_NUM = 25;
 class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase {
     constructor() {
-        super(...arguments), this.$pt = void 0, this._zu = [], this.uzu = [], this.Ead = [], this.czu = !1, this.Iad = new Set, this.Tad = new Set, this.mzu = (0, puerts_1.$ref)(void 0), this.fzu = (0, puerts_1.$ref)(void 0), this.gzu = (0, puerts_1.$ref)(void 0), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.Czu = Vector2D_1.Vector2D.Create(), this.A$e = Vector2D_1.Vector2D.Create(1, -1), this.ZWc = Vector2D_1.Vector2D.Create(), this.ZZu = !1, this.X7c = 0, this.Y7c = 0, this.z7c = void 0, this.J7c = void 0, this.pzu = [], this.vzu = void 0, this.bad = !1, this.$_d = !1, this.NMd = "", this.VMd = !1, this.X9d = void 0, this.Rad = () => {
+        super(...arguments), this.$pt = void 0, this._zu = [], this.uzu = [], this.Ead = [], this.czu = !1, this.Iad = new Set, this.Tad = new Set, this.mzu = (0, puerts_1.$ref)(void 0), this.fzu = (0, puerts_1.$ref)(void 0), this.gzu = (0, puerts_1.$ref)(void 0), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.Czu = Vector2D_1.Vector2D.Create(), this.A$e = Vector2D_1.Vector2D.Create(1, -1), this.ZWc = Vector2D_1.Vector2D.Create(), this.ZZu = !1, this.X7c = 0, this.Y7c = 0, this.z7c = void 0, this.J7c = void 0, this.pzu = new Queue_1.Queue, this.vzu = void 0, this.bad = !1, this.$_d = !1, this.NMd = "", this.VMd = !1, this.X9d = void 0, this.m4g = 0, this.Rad = () => {
             this.eQc(!1), this.GetButton(12).RootUIComp.SetUIActive(!1)
         }, this.xzu = t => {
             this.R_d(!1), ControllerHolder_1.ControllerHolder.ItemInspectController.InteractPoint(t, () => {
@@ -45,7 +46,7 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
             }))
         }, this.jMd = () => {
             var t;
-            ModelManager_1.ModelManager.ItemInspectModel.CloseSkipConfirmBox ? this.Ezu() : (this.VMd = !1, (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(369)).HasToggle = !0, t.ToggleText = this.NMd, t.SetToggleFunction(this.HMd), t.FunctionMap.set(2, () => {
+            ModelManager_1.ModelManager.ItemInspectModel.CloseSkipConfirmBox ? this.Ezu() : (this.VMd = !1, (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(this.m4g)).HasToggle = !0, t.ToggleText = this.NMd, t.SetToggleFunction(this.HMd), t.FunctionMap.set(2, () => {
                 ModelManager_1.ModelManager.ItemInspectModel.CloseSkipConfirmBox = this.VMd, this.Ezu()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
         }, this.HMd = t => {
@@ -138,7 +139,8 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
     OnStart() {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.NMd = ConfigManager_1.ConfigManager.TextConfig?.GetTextById("PlotSkipConfirmToggle") ?? "", this.InitDrag(this.GetDraggable(0)), this.Mzu();
         var t = this.OpenParam,
-            i = t.ProgressTipText,
+            i = t.SkipConfirmBoxId ?? 0,
+            i = (this.m4g = 0 < i ? i : 369, t.ProgressTipText),
             i = (i && this.GetText(16).SetText(this.iIr(i)), t.FinishText),
             i = (i && this.GetText(23).SetText(this.iIr(i)), t.SkipText),
             i = (i && this.GetText(24).SetText(this.iIr(i)), this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.z7c = this.GetText(15).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.J7c = this.GetText(15).GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.GetScrollView(17)),
@@ -225,13 +227,13 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
         if (t.length <= 0 || this.$_d) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "物品检视，对话框效果无对话或重复执行"), i();
         else {
             this.$_d = !0;
-            for (const s of t) this.pzu.push(s);
+            for (const s of t) this.pzu.Push(s);
             this.vzu = i, this.GetItem(13).SetUIActive(!0), this.Tzu()
         }
     }
     Tzu() {
         var t, i;
-        this.X7c > TimeUtil_1.TimeUtil.GetServerTimeStamp() || ((t = this.pzu.pop()) ? (this.ZZu = !1, (i = this.GetText(15)).SetGameRichText(!0), i.SetText(this.iIr(t)), t = i.GetDisplayCharLength(), this.z7c && (i = t / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq, this.J7c.SetSelectorOffset(1), this.z7c.GetPlayTween().duration = i, this.z7c.Play(), this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!0), this.X9d?.Remove(), this.X9d = TimerSystem_1.TimerSystem.Delay(() => {
+        this.X7c > TimeUtil_1.TimeUtil.GetServerTimeStamp() || ((t = this.pzu.Pop()) ? (this.ZZu = !1, (i = this.GetText(15)).SetGameRichText(!0), i.SetText(this.iIr(t)), t = i.GetDisplayCharLength(), this.z7c && (i = t / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq, this.J7c.SetSelectorOffset(1), this.z7c.GetPlayTween().duration = i, this.z7c.Play(), this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!0), this.X9d?.Remove(), this.X9d = TimerSystem_1.TimerSystem.Delay(() => {
             this.GetItem(22).SetUIActive(!0), this.GetItem(21).SetUIActive(!1), this.X9d = void 0
         }, i * MathUtils_1.MathUtils.SecondToMillisecond)), TimerSystem_1.TimerSystem.Next(this.ojc)) : this.Pzu())
     }
@@ -239,7 +241,7 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
         this.Kbn(), this.z7c.Stop(), this.J7c.SetSelectorOffset(0), this.X7c = TimeUtil_1.TimeUtil.GetServerTimeStamp() + NEXT_PAGE_DELAY_TIME, this.ZZu = !0, this.GetItem(22).SetUIActive(!0), this.GetItem(21).SetUIActive(!1), this.X9d?.Remove(), this.X9d = void 0
     }
     Pzu() {
-        this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.pzu.length = 0, this.vzu?.(), this.vzu = void 0, this.$_d = !1
+        this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.pzu.Clear(), this.vzu?.(), this.vzu = void 0, this.$_d = !1
     }
     Kbn() {
         TimerSystem_1.TimerSystem.Has(this.Hbn) && TimerSystem_1.TimerSystem.Remove(this.Hbn), TimerSystem_1.TimerSystem.Has(this.jbn) && TimerSystem_1.TimerSystem.Remove(this.jbn)

@@ -53,14 +53,14 @@ class DeckBuilderCardInfoView extends UiViewBase_1.UiViewBase {
         var t = this.OpenParam,
             i = (this.Data = t, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(this.AMo), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.CurCardId).ActivityId),
             i = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(i),
-            e = (this.cs1 = new DeckBuilderCardDetailPanel_1.DeckBuilderCardDetailPanel, this.cs1.IsNewPhantomArenaActivity = i, this.B7t = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.Hwn), this.TabDataList = [], new TabData);
+            e = (this.cs1 = new DeckBuilderCardDetailPanel_1.DeckBuilderCardDetailPanel, this.cs1.IsNewPhantomArenaActivity = i, this.Piu = new DeckBuilderCardOutlookUnlockPanel_1.DeckBuilderCardOutlookUnlockPanel, this.B7t = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.Hwn), this.TabDataList = [], new TabData);
         e.TabNameTextId = "PhantomBattle_1013", e.Panel = this.cs1, e.SequencePlayer = this.cs1, e.OnShow = this.YA1, this.TabDataList.push(e), t.NeedOutlookTab && ((e = new TabData).TabNameTextId = "PhantomBattle_1014", e.Panel = this.Piu, e.SequencePlayer = this.Piu, e.OnShow = this.zA1, this.TabDataList.push(e)), this.TabItemDataList = new Array(this.TabDataList.length);
         for (let t = 0; t < this.TabDataList.length; t++) {
             var s = this.TabDataList[t],
                 h = (s.TabIndex = t, new DeckBuilderCardInfoTabItem_1.DeckBuilderCardInfoTabItemData);
             h.TabIndex = t, h.TabNameTextId = s.TabNameTextId, h.OnSelect = this.XA1, this.TabItemDataList[t] = h
         }
-        e = [], i ? e.push(this.cs1.CreateByResourceIdAsync("UiItem_CardDetailNew", this.GetItem(4))) : (this.Piu = new DeckBuilderCardOutlookUnlockPanel_1.DeckBuilderCardOutlookUnlockPanel, e.push(this.cs1.CreateByResourceIdAsync("UiItem_CardDetail", this.GetItem(4))), e.push(this.Piu.CreateByResourceIdAsync("UiItem_CardLevelUp", this.GetItem(4)))), e.push(this.B7t.RefreshByDataAsync(this.TabItemDataList)), e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), await Promise.all(e), t.CurrencyId && await this.lqe.SetCurrencyItemList([t.CurrencyId]), e = t.NeedOutlookTab;
+        e = [], i ? e.push(this.cs1.CreateByResourceIdAsync("UiItem_CardDetailNew", this.GetItem(4))) : (e.push(this.cs1.CreateByResourceIdAsync("UiItem_CardDetail", this.GetItem(4))), e.push(this.Piu.CreateByResourceIdAsync("UiItem_CardLevelUp", this.GetItem(4)))), e.push(this.B7t.RefreshByDataAsync(this.TabItemDataList)), e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), await Promise.all(e), t.CurrencyId && await this.lqe.SetCurrencyItemList([t.CurrencyId]), e = t.NeedOutlookTab;
         this.GetButton(2).RootUIComp.SetUIActive(e), this.GetButton(3).RootUIComp.SetUIActive(e), this.GetItem(5)?.SetUIActive(!i)
     }
     OnStart() {

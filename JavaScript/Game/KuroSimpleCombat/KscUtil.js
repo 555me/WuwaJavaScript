@@ -106,5 +106,12 @@ class KscUtil {
         var r = new Map;
         return r.set(1, e.Lv), r.set(2, e.LifeMax), r.set(13, e.LifeMax), r.set(3, e.Life), r.set(4, e.Sheild), r.set(7, e.Atk), r.set(8, e.Crit), r.set(9, e.CritDamage), r.set(10, e.Def), r.set(190, e.MoveSpeed), r.set(117, e.SkillCoolDown), r.set(119, e.SkillCoolDownChangeMin), r.set(21, e.DamageChangePhys), r.set(22, e.DamageChangeElement1), r.set(23, e.DamageChangeElement2), r.set(24, e.DamageChangeElement3), r.set(25, e.DamageChangeElement4), r.set(26, e.DamageChangeElement5), r.set(27, e.DamageChangeElement6), r.set(28, e.DamageResistancePhys), r.set(29, e.DamageResistanceElement1), r.set(30, e.DamageResistanceElement2), r.set(31, e.DamageResistanceElement3), r.set(32, e.DamageResistanceElement4), r.set(33, e.DamageResistanceElement5), r.set(34, e.DamageResistanceElement6), r.set(35, e.HealChange), r.set(36, e.HealedChange), r.set(37, e.DamageReducePhys), r.set(38, e.DamageReduceElement1), r.set(39, e.DamageReduceElement2), r.set(40, e.DamageReduceElement3), r.set(41, e.DamageReduceElement4), r.set(42, e.DamageReduceElement5), r.set(43, e.DamageReduceElement6), r.set(99, e.IgnoreDefRate), r.set(100, e.IgnoreDamageResistancePhys), r.set(101, e.IgnoreDamageResistanceElement1), r.set(102, e.IgnoreDamageResistanceElement2), r.set(103, e.IgnoreDamageResistanceElement3), r.set(104, e.IgnoreDamageResistanceElement4), r.set(105, e.IgnoreDamageResistanceElement5), r.set(106, e.IgnoreDamageResistanceElement6), r.set(44, e.DamageAmplify1), r.set(45, e.DamageAmplify2), r
     }
+    static ToBuffParam(e, r) {
+        var t = {};
+        for (const o of e) t[o.toString()] = 1;
+        if (r)
+            for (const s of r) t[s.toString()] = 1;
+        return t
+    }
 }(exports.KscUtil = KscUtil).ujd = 0;
 //# sourceMappingURL=KscUtil.js.map

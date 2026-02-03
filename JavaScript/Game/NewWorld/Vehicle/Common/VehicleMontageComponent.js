@@ -23,5 +23,5 @@ let VehicleMontageComponent = class VehicleMontageComponent extends BaseMontageC
         return this.AnimationComponent.MainAnimInstance
     }
 };
-VehicleMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(302)], VehicleMontageComponent), exports.VehicleMontageComponent = VehicleMontageComponent;
+VehicleMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(304)], VehicleMontageComponent), exports.VehicleMontageComponent = VehicleMontageComponent;
 //# sourceMappingURL=VehicleMontageComponent.js.map

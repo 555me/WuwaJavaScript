@@ -9,7 +9,7 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class VisionRefineMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
-        super(...arguments), this.CheckSelectByView = void 0, this.ZBt = () => {
+        super(...arguments), this.CheckSelectByView = void 0, this.CheckWarningByView = void 0, this.GetRefineType = void 0, this.ZBt = () => {
             var e = this.fGt;
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectItemAdd, e.GetConfigId(), e.GetUniqueId())
         }
@@ -20,41 +20,53 @@ class VisionRefineMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMe
     OnBeforeDestroy() {
         super.OnBeforeDestroy(), this.GetItemGridExtendToggle().FocusListenerDelegate.Unbind()
     }
-    OnRefresh(e, t, r) {
-        this.MRu(e)
+    OnRefresh(e, i, t) {
+        this.Data = e, this.MRu(e)
     }
-    MRu(e) {
-        var t = e.GetUniqueId(),
+    MRu(i) {
+        var t = i.GetUniqueId(),
             r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t);
         if (r) {
-            var i, o, s, n = e.GetItemDataType(),
-                a = {
+            var e = i.GetItemDataType(),
+                s = {
                     Type: 4,
-                    Data: e,
-                    ItemConfigId: e.GetConfigId(),
-                    IsLockVisible: e.GetIsLock(),
-                    IsDeprecate: e.GetIsDeprecated(),
-                    StarLevel: e.GetQuality()
+                    Data: i,
+                    ItemConfigId: i.GetConfigId(),
+                    IsLockVisible: i.GetIsLock(),
+                    IsDeprecate: i.GetIsDeprecated(),
+                    StarLevel: i.GetQuality()
                 };
-            switch (n) {
+            switch (e) {
                 case 3: {
-                    a.ItemConfigId = r.GetConfigId(!0), a.QualityId = r.GetQuality(), a.Level = r.GetCost(), a.IsLevelTextUseChangeColor = !0, a.BottomTextId = "VisionLevel", a.BottomTextParameter = [r.GetPhantomLevel()], a.VisionFetterGroupId = r.GetFetterGroupId(), a.IsOmitBottomText = !0, a.IsDisable = !r.GetVisionIfCanRefine();
+                    var o, n, a, l = s,
+                        d = this.GetRefineType?.() ?? 0;
+                    l.ItemConfigId = r.GetConfigId(!0), l.QualityId = r.GetQuality(), l.Level = r.GetCost(), l.IsLevelTextUseChangeColor = !0, l.BottomTextId = "VisionLevel", l.BottomTextParameter = [r.GetPhantomLevel()], l.VisionFetterGroupId = r.GetFetterGroupId(), l.IsOmitBottomText = !0, l.IsDisable = !r.GetVisionIfCanRefine(d);
                     let e = !1;
-                    !(e = this.CheckSelectByView ? this.CheckSelectByView(this.fGt) : e) && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(t) && (i = r.GetUniqueId(), o = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(i), s = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(i), a.VisionRoleHeadInfo = {
-                        RoleConfigId: o,
-                        VisionUniqueId: i
-                    }, a.IsMainVisionVisible = s);
+                    this.CheckSelectByView && (e = this.CheckSelectByView(i)), 0 !== d && !e && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(t) && (o = r.GetUniqueId(), n = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(o), a = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(o), l.VisionRoleHeadInfo = {
+                        RoleConfigId: n,
+                        VisionUniqueId: o
+                    }, l.IsMainVisionVisible = a), this.SetSelected(e, !0);
+                    var h = e && r.GetVisionIfCanRefine(d);
+                    switch (d) {
+                        case 0: {
+                            let e = !(l.ReduceButtonInfo = {
+                                IsVisible: h
+                            });
+                            this.CheckWarningByView && (e = this.CheckWarningByView(this.fGt)), l.IsWarning = e, l.IsGreenSelected = !1;
+                            break
+                        }
+                        case 1:
+                            l.ReduceButtonInfo = {
+                                IsVisible: !1
+                            }, l.IsWarning = !1, l.IsGreenSelected = h
+                    }
                     break
                 }
                 default:
-                    a.BottomText = e.GetCount().toString()
+                    s.BottomText = i.GetCount().toString()
             }
-            this.Apply(a), this.ERu(e)
+            this.Apply(s)
         }
-    }
-    ERu(e) {
-        var t;
-        this.CheckSelectByView && (t = this.CheckSelectByView(this.fGt), this.SetSelected(t, !0), e = e.GetUniqueId(), e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e), this.SetGreenSelected(t && e.GetVisionIfCanRefine()))
     }
     RefreshByView(e) {
         this.MRu(e)

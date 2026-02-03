@@ -8,7 +8,9 @@ const UE = require("ue"),
     LocalStorage_1 = require("../../../Common/LocalStorage"),
     LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class GachaTagItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -36,28 +38,28 @@ class GachaTagItem extends GridProxyAbstract_1.GridProxyAbstract {
     OnStart() {
         this.GetExtendToggle(3).CanExecuteChange.Bind(() => !this.CanExecuteChange || this.CanExecuteChange(this.GridIndex))
     }
-    SetSelected(t) {
-        t ? this.GetExtendToggle(3).SetToggleState(1) : this.GetExtendToggle(3).SetToggleState(0)
+    SetSelected(e) {
+        e ? (this.GetExtendToggle(3).SetToggleState(1), (e = new LogReportDefine_1.OnClickGachaScrollLogEvent).i_gacha_id = this.GachaId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)) : this.GetExtendToggle(3).SetToggleState(0)
     }
     RefreshRedDot() {
-        let t = ModelManager_1.ModelManager.GachaModel.CheckNewGachaPoolById(this.GachaId);
-        var e, i;
-        t || 5 === ((e = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(this.GachaId))?.GetFirstValidPool())?.UiType && (e = 0 === e?.UsePoolId, i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenCommonWeaponSelect, !1) ?? !1, t = e && !i), this.GetItem(2)?.SetUIActive(t)
+        let e = ModelManager_1.ModelManager.GachaModel.CheckNewGachaPoolById(this.GachaId);
+        var t, i;
+        e || 5 === ((t = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(this.GachaId))?.GetFirstValidPool())?.UiType && (t = 0 === t?.UsePoolId, i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenCommonWeaponSelect, !1) ?? !1, e = t && !i), this.GetItem(2)?.SetUIActive(e)
     }
     InitData() {
-        var t, e;
-        this.Data && (t = this.Data.PoolInfo.Id, (t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(t)) ? (this.SetSpriteByPath(t.TagNotSelectedSpritePath, this.GetSprite(0), !1), this.SetSpriteByPath(t.TagSelectedSpritePath, this.GetSprite(1), !1), this.GetItem(4).SetUIActive(!0), t = t.Type, (e = (t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(t)).TagText) && !StringUtils_1.StringUtils.IsBlank(e) ? (this.GetItem(4).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.TagText), e = UE.Color.FromHex(t.TagColor), this.GetSprite(5).SetColor(e)) : this.GetItem(4).SetUIActive(!1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Gacha", 34, "获取抽卡界面信息失败，请检查GachaViewInfo表，GachaId:" + this.GachaId))
+        var e, t;
+        this.Data && (e = this.Data.PoolInfo.Id, (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(e)) ? (this.SetSpriteByPath(e.TagNotSelectedSpritePath, this.GetSprite(0), !1), this.SetSpriteByPath(e.TagSelectedSpritePath, this.GetSprite(1), !1), this.GetItem(4).SetUIActive(!0), e = e.Type, (t = (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e)).TagText) && !StringUtils_1.StringUtils.IsBlank(t) ? (this.GetItem(4).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.TagText), t = UE.Color.FromHex(e.TagColor), this.GetSprite(5).SetColor(t)) : this.GetItem(4).SetUIActive(!1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Gacha", 34, "获取抽卡界面信息失败，请检查GachaViewInfo表，GachaId:" + this.GachaId))
     }
-    Refresh(t, e, i) {
-        this.Data = t, this.InitData(), this.RefreshRedDot(), e ? this.OnSelected(!1) : this.OnDeselected(!1)
+    Refresh(e, t, i) {
+        this.Data = e, this.InitData(), this.RefreshRedDot(), t ? this.OnSelected(!1) : this.OnDeselected(!1)
     }
-    GetKey(t, e) {
+    GetKey(e, t) {
         return this.GachaId
     }
-    OnSelected(t) {
+    OnSelected(e) {
         this.SetSelected(!0)
     }
-    OnDeselected(t) {
+    OnDeselected(e) {
         this.SetSelected(!1)
     }
 }

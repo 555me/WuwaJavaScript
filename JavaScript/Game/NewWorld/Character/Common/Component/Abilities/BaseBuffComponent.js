@@ -1,16 +1,17 @@
 "use strict";
 var BaseBuffComponent_1, __decorate = this && this.__decorate || function(t, e, f, i) {
-    var o, r = arguments.length,
-        s = r < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, f) : i;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, f, i);
+    var o, s = arguments.length,
+        r = s < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, f) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, f, i);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(o = t[a]) && (s = (r < 3 ? o(s) : 3 < r ? o(e, f, s) : o(e, f)) || s);
-    return 3 < r && s && Object.defineProperty(e, f, s), s
+        for (var a = t.length - 1; 0 <= a; a--)(o = t[a]) && (r = (s < 3 ? o(r) : 3 < s ? o(e, f, r) : o(e, f)) || r);
+    return 3 < s && r && Object.defineProperty(e, f, r), r
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.BaseBuffComponent = void 0;
-const Info_1 = require("../../../../../../Core/Common/Info"),
+const cpp_1 = require("cpp"),
+    Info_1 = require("../../../../../../Core/Common/Info"),
     Stats_1 = require("../../../../../../Core/Common/Stats"),
     Time_1 = require("../../../../../../Core/Common/Time"),
     CommonDefine_1 = require("../../../../../../Core/Define/CommonDefine"),
@@ -23,6 +24,7 @@ const Info_1 = require("../../../../../../Core/Common/Info"),
     GameplayTagUtils_1 = require("../../../../../../Core/Utils/GameplayTagUtils"),
     MathUtils_1 = require("../../../../../../Core/Utils/MathUtils"),
     StatDefine_1 = require("../../../../../Common/StatDefine"),
+    ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     CombatMessage_1 = require("../../../../../Module/CombatMessage/CombatMessage"),
     SkillMessageController_1 = require("../../../../../Module/CombatMessage/SkillMessageController"),
@@ -32,14 +34,12 @@ const Info_1 = require("../../../../../../Core/Common/Info"),
     ActiveBuffConfigs_1 = require("./Buff/ActiveBuffConfigs"),
     BuffTypes_1 = require("./Buff/BuffTypes"),
     CharacterAttributeTypes_1 = require("./CharacterAttributeTypes"),
-    CharacterBuffController_1 = require("./CharacterBuffController"),
     CharacterBuffIds_1 = require("./CharacterBuffIds"),
     ExtraEffectDefine_1 = require("./ExtraEffect/ExtraEffectDefine"),
-    GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController"),
-    clientForceRemoveBuffId = [1607210102, 1607210103, 1607210203];
+    GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController");
 let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.CreatureDataComponent = void 0, this.DeathComponent = void 0, this.BuffContainer = new Map, this.BuffIdToHandleMap = new Map, this.BuffGarbageSet = new Set, this.BuffEffectManager = void 0, this.TagListenerDict = new Map, this.BuffListenerDict = new Map, this.TagImmuneListenerDict = new Map, this.VictimTagListenerDict = new Map, this.VictimBuffListenerDict = new Map, this.BuffRoutineExpirationLock = new Map, this.EffectTimeoutMap = new Map, this.CHu = new Set, this.Mbr = 0, this.TriggerMap = new Map, this.OwnerBuffTimeModifiers = new Map, this.InstigatorBuffTimeModifiers = new Map, this.BuffStackModifiers = new Map, this.Buff2CueMap = new Map, this.SeamlessTravelBuffCue = void 0
+        super(...arguments), this.CreatureDataComponent = void 0, this.DeathComponent = void 0, this.BuffContainer = new Map, this.BuffIdToHandleMap = new Map, this.BuffGarbageSet = new Set, this.WaitRemoveBuffResponse = new Map, this.PendingAddBuff = new Map, this.BuffEffectManager = void 0, this.TagListenerDict = new Map, this.BuffListenerDict = new Map, this.TagImmuneListenerDict = new Map, this.VictimTagListenerDict = new Map, this.VictimBuffListenerDict = new Map, this.BuffRoutineExpirationLock = new Map, this.EffectTimeoutMap = new Map, this.CHu = new Set, this.Mbr = 0, this.TriggerMap = new Map, this.OwnerBuffTimeModifiers = new Map, this.InstigatorBuffTimeModifiers = new Map, this.BuffStackModifiers = new Map, this.E8g = !1, this.Buff2CueMap = new Map, this.L4g = new Set, this.I8g = [], this.w4g = new Set, this.SeamlessTravelBuffCue = void 0
     }
     get CreatureDataId() {
         return this.CreatureDataComponent.GetCreatureDataId()
@@ -51,6 +51,7 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         return super.OnInit(), this.CreatureDataComponent = this.Entity.GetComponent(0), this.DeathComponent = this.Entity.GetComponent(15), !0
     }
     OnClear() {
+        ControllerHolder_1.ControllerHolder.BuffController.UnregisterBuffComponent(this);
         var t = this.BuffEffectManager;
         if (t) {
             for (const e of t.GetAllEffects()) e?.OnRemoved(!0);
@@ -95,16 +96,16 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
     }
     EUi(t, e, f, i) {
         let o = t.get(e),
-            r = (o || t.set(e, o = new Map), o.get(f));
-        r || o.set(f, r = new Set), r.add(i)
+            s = (o || t.set(e, o = new Map), o.get(f));
+        s || o.set(f, s = new Set), s.add(i)
     }
     _Sa(t, e, f) {
         var i = t.get(e);
         i && (i.delete(f), i.size <= 0) && t.delete(e)
     }
     uSa(t, e, f, i) {
-        var o, r = t.get(e);
-        r && (o = r.get(f)) && (o.delete(i), o.size <= 0) && (r.delete(f), r.size <= 0) && t.delete(e)
+        var o, s = t.get(e);
+        s && (o = s.get(f)) && (o.delete(i), o.size <= 0) && (s.delete(f), s.size <= 0) && t.delete(e)
     }
     GetInvolvedTags(t) {
         var e = [];
@@ -175,8 +176,8 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
             var e = t.Config;
             if (e) {
                 var f = t.Handle;
-                for (const r of this.GetInvolvedTags(e)) this.lSa(this.TagListenerDict, r, f);
-                for (const s of this.GetInvolvedBuffIds(e)) this.lSa(this.BuffListenerDict, s, f);
+                for (const s of this.GetInvolvedTags(e)) this.lSa(this.TagListenerDict, s, f);
+                for (const r of this.GetInvolvedBuffIds(e)) this.lSa(this.BuffListenerDict, r, f);
                 if (e.ImmuneTags)
                     for (const a of e.ImmuneTags.values()) this.lSa(this.TagImmuneListenerDict, a, f);
                 var i = t.GetInstigatorBuffComponent(),
@@ -193,8 +194,8 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
             var e = t.Config;
             if (e) {
                 var f = t.Handle;
-                for (const r of this.GetInvolvedTags(e)) this._Sa(this.TagListenerDict, r, f);
-                for (const s of this.GetInvolvedBuffIds(e)) this._Sa(this.BuffListenerDict, s, f);
+                for (const s of this.GetInvolvedTags(e)) this._Sa(this.TagListenerDict, s, f);
+                for (const r of this.GetInvolvedBuffIds(e)) this._Sa(this.BuffListenerDict, r, f);
                 if (e.ImmuneTags)
                     for (const a of e.ImmuneTags.values()) this._Sa(this.TagImmuneListenerDict, a, f);
                 var i = t.GetInstigatorBuffComponent(),
@@ -211,26 +212,26 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         const e = this.TagListenerDict.get(t);
         var f = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t);
         if (e) {
-            for (const B of [...e]) {
-                var i = this.GetBuffByHandle(B);
-                i && this.CheckRemove(i.Config, i.GetInstigator()) && this.RemoveBuffInner(B, -1, !0, `因为tag ${f}的变化触发`)
-            }
             for (const l of [...e]) {
-                var o, r = this.GetBuffByHandle(l);
-                r ? (o = this.CheckActivate(r.Config, r.GetInstigator())) !== r.IsActive() && this.OnBuffActiveChanged(r, o) : this._Sa(this.TagListenerDict, t, l)
+                var i = this.GetBuffByHandle(l);
+                i && this.CheckRemove(i.Config, i.GetInstigator()) && this.RemoveBuffInner(l, -1, !0, `因为tag ${f}的变化触发`)
+            }
+            for (const B of [...e]) {
+                var o, s = this.GetBuffByHandle(B);
+                s ? (o = this.CheckActivate(s.Config, s.GetInstigator())) !== s.IsActive() && this.OnBuffActiveChanged(s, o) : this._Sa(this.TagListenerDict, t, B)
             }
         }
-        var s = this.VictimTagListenerDict.get(t);
-        if (s) {
-            for (const [d, e] of [...s])
+        var r = this.VictimTagListenerDict.get(t);
+        if (r) {
+            for (const [d, e] of [...r])
                 for (const _ of [...e]) {
-                    var a = ModelManager_1.ModelManager.CreatureModel.GetEntity(d)?.Entity?.GetComponent(220),
+                    var a = ModelManager_1.ModelManager.CreatureModel.GetEntity(d)?.Entity?.GetComponent(222),
                         n = a?.GetBuffByHandle(_);
                     a && n && a.CheckRemove(n.Config, n.GetInstigator()) && a.RemoveBuffInner(_, -1, !0, `因为施加者的tag ${f}的变化触发`)
                 }
-            for (const [C, e] of [...s])
+            for (const [C, e] of [...r])
                 for (const v of [...e]) {
-                    var u, h = ModelManager_1.ModelManager.CreatureModel.GetEntity(C)?.Entity?.GetComponent(220),
+                    var u, h = ModelManager_1.ModelManager.CreatureModel.GetEntity(C)?.Entity?.GetComponent(222),
                         c = h?.GetBuffByHandle(v);
                     h && c ? (u = h.CheckActivate(c.Config, c.GetInstigator())) !== c.IsActive() && h?.OnBuffActiveChanged(c, u) : this.uSa(this.VictimTagListenerDict, t, C, v)
                 }
@@ -246,24 +247,24 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
                 var f = this.GetBuffByHandle(c);
                 f && this.CheckRemove(f.Config, f.GetInstigator()) && this.RemoveBuffInner(c, -1, !0, `因为buff ${t}的变化触发`)
             }
-            for (const B of [...e]) {
-                var i, o = this.GetBuffByHandle(B);
-                o ? (i = this.CheckActivate(o.Config, o.GetInstigator())) !== o.IsActive() && this.OnBuffActiveChanged(o, i) : this._Sa(this.BuffListenerDict, t, B)
+            for (const l of [...e]) {
+                var i, o = this.GetBuffByHandle(l);
+                o ? (i = this.CheckActivate(o.Config, o.GetInstigator())) !== o.IsActive() && this.OnBuffActiveChanged(o, i) : this._Sa(this.BuffListenerDict, t, l)
             }
             this.BuffLock--
         }
-        var r = this.VictimBuffListenerDict.get(t);
-        if (r) {
+        var s = this.VictimBuffListenerDict.get(t);
+        if (s) {
             this.BuffLock++;
-            for (const [l, e] of [...r])
+            for (const [B, e] of [...s])
                 for (const d of [...e]) {
-                    var s = ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity?.GetComponent(220),
-                        a = s?.GetBuffByHandle(d);
-                    s && a && s.CheckRemove(a.Config, a.GetInstigator()) && s.RemoveBuffInner(d, -1, !0, `因为施加者的buff ${t}的变化触发`)
+                    var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(B)?.Entity?.GetComponent(222),
+                        a = r?.GetBuffByHandle(d);
+                    r && a && r.CheckRemove(a.Config, a.GetInstigator()) && r.RemoveBuffInner(d, -1, !0, `因为施加者的buff ${t}的变化触发`)
                 }
-            for (const [_, e] of [...r])
+            for (const [_, e] of [...s])
                 for (const C of [...e]) {
-                    var n, u = ModelManager_1.ModelManager.CreatureModel.GetEntity(_)?.Entity?.GetComponent(220),
+                    var n, u = ModelManager_1.ModelManager.CreatureModel.GetEntity(_)?.Entity?.GetComponent(222),
                         h = u?.GetBuffByHandle(C);
                     u && h ? (n = u.CheckActivate(h.Config, h.GetInstigator())) !== h.IsActive() && u?.OnBuffActiveChanged(h, n) : this.uSa(this.VictimBuffListenerDict, t, _, C)
                 }
@@ -302,7 +303,7 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
             if (this.DeathComponent?.IsDead() && t.EffectInfos?.some(t => 36 === t.ExtraEffectId)) return !1;
             const i = this.GetTagComponent();
             f = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity;
-            const o = f?.GetComponent(215);
+            const o = f?.GetComponent(217);
             if (t.Probability < CharacterAttributeTypes_1.PER_TEN_THOUSAND && RandomSystem_1.default.GetRandomPercent() > t.Probability) return !1;
             if (!i) return !1;
             if (t.AddTagIgnores?.some(t => i.HasTag(t)) || t.AddTagRequirements?.some(t => !i.HasTag(t))) return !1;
@@ -334,114 +335,114 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
     }
     CheckRemoveAction(t, e) {
         if (t.BuffAction) {
-            const f = e?.GetComponent(215),
-                i = e?.GetComponent(220),
+            const f = e?.GetComponent(217),
+                i = e?.GetComponent(222),
                 o = this.GetTagComponent();
-            for (const r of t.BuffAction) switch (r.Type) {
+            for (const s of t.BuffAction) switch (s.Type) {
                 case 2:
-                    if (f && r.Tags.every(t => f.HasTag(t))) return !0;
+                    if (f && s.Tags.every(t => f.HasTag(t))) return !0;
                     break;
                 case 1:
-                    if (f && r.Tags.some(t => f.HasTag(t))) return !0;
+                    if (f && s.Tags.some(t => f.HasTag(t))) return !0;
                     break;
                 case 4:
-                    if (f && r.Tags.every(t => !f.HasTag(t))) return !0;
+                    if (f && s.Tags.every(t => !f.HasTag(t))) return !0;
                     break;
                 case 3:
-                    if (f && r.Tags.some(t => !f.HasTag(t))) return !0;
+                    if (f && s.Tags.some(t => !f.HasTag(t))) return !0;
                     break;
                 case 10:
-                    if (i && r.Buffs.every(t => i.HasActiveBuff(t))) return !0;
+                    if (i && s.Buffs.every(t => i.HasActiveBuff(t))) return !0;
                     break;
                 case 9:
-                    if (i && r.Buffs.some(t => i.HasActiveBuff(t))) return !0;
+                    if (i && s.Buffs.some(t => i.HasActiveBuff(t))) return !0;
                     break;
                 case 12:
-                    if (i && r.Buffs.every(t => !i.HasActiveBuff(t))) return !0;
+                    if (i && s.Buffs.every(t => !i.HasActiveBuff(t))) return !0;
                     break;
                 case 11:
-                    if (i && r.Buffs.some(t => !i.HasActiveBuff(t))) return !0;
+                    if (i && s.Buffs.some(t => !i.HasActiveBuff(t))) return !0;
                     break;
                 case 102:
-                    if (o && r.Tags.every(t => o.HasTag(t))) return !0;
+                    if (o && s.Tags.every(t => o.HasTag(t))) return !0;
                     break;
                 case 101:
-                    if (o && r.Tags.some(t => o.HasTag(t))) return !0;
+                    if (o && s.Tags.some(t => o.HasTag(t))) return !0;
                     break;
                 case 104:
-                    if (o && r.Tags.every(t => !o.HasTag(t))) return !0;
+                    if (o && s.Tags.every(t => !o.HasTag(t))) return !0;
                     break;
                 case 103:
-                    if (o && r.Tags.some(t => !o.HasTag(t))) return !0;
+                    if (o && s.Tags.some(t => !o.HasTag(t))) return !0;
                     break;
                 case 110:
-                    if (r.Buffs.every(t => this.HasActiveBuff(t))) return !0;
+                    if (s.Buffs.every(t => this.HasActiveBuff(t))) return !0;
                     break;
                 case 109:
-                    if (r.Buffs.some(t => this.HasActiveBuff(t))) return !0;
+                    if (s.Buffs.some(t => this.HasActiveBuff(t))) return !0;
                     break;
                 case 112:
-                    if (r.Buffs.every(t => !this.HasActiveBuff(t))) return !0;
+                    if (s.Buffs.every(t => !this.HasActiveBuff(t))) return !0;
                     break;
                 case 111:
-                    if (r.Buffs.some(t => !this.HasActiveBuff(t))) return !0
+                    if (s.Buffs.some(t => !this.HasActiveBuff(t))) return !0
             }
         }
         return !1
     }
     CheckInactivateAction(t, e) {
         if (t.BuffAction) {
-            const f = e?.GetComponent(215),
-                i = e?.GetComponent(220),
+            const f = e?.GetComponent(217),
+                i = e?.GetComponent(222),
                 o = this.GetTagComponent();
-            for (const r of t.BuffAction) switch (r.Type) {
+            for (const s of t.BuffAction) switch (s.Type) {
                 case 6:
-                    if (f && r.Tags.every(t => f.HasTag(t))) return !0;
+                    if (f && s.Tags.every(t => f.HasTag(t))) return !0;
                     break;
                 case 5:
-                    if (f && r.Tags.some(t => f.HasTag(t))) return !0;
+                    if (f && s.Tags.some(t => f.HasTag(t))) return !0;
                     break;
                 case 8:
-                    if (f && r.Tags.every(t => !f.HasTag(t))) return !0;
+                    if (f && s.Tags.every(t => !f.HasTag(t))) return !0;
                     break;
                 case 7:
-                    if (f && r.Tags.some(t => !f.HasTag(t))) return !0;
+                    if (f && s.Tags.some(t => !f.HasTag(t))) return !0;
                     break;
                 case 14:
-                    if (i && r.Buffs.every(t => i.HasActiveBuff(t))) return !0;
+                    if (i && s.Buffs.every(t => i.HasActiveBuff(t))) return !0;
                     break;
                 case 13:
-                    if (i && r.Buffs.some(t => i.HasActiveBuff(t))) return !0;
+                    if (i && s.Buffs.some(t => i.HasActiveBuff(t))) return !0;
                     break;
                 case 16:
-                    if (i && r.Buffs.every(t => !i.HasActiveBuff(t))) return !0;
+                    if (i && s.Buffs.every(t => !i.HasActiveBuff(t))) return !0;
                     break;
                 case 15:
-                    if (i && r.Buffs.some(t => !i.HasActiveBuff(t))) return !0;
+                    if (i && s.Buffs.some(t => !i.HasActiveBuff(t))) return !0;
                     break;
                 case 106:
-                    if (o && r.Tags.every(t => o.HasTag(t))) return !0;
+                    if (o && s.Tags.every(t => o.HasTag(t))) return !0;
                     break;
                 case 105:
-                    if (o && r.Tags.some(t => o.HasTag(t))) return !0;
+                    if (o && s.Tags.some(t => o.HasTag(t))) return !0;
                     break;
                 case 108:
-                    if (o && r.Tags.every(t => !o.HasTag(t))) return !0;
+                    if (o && s.Tags.every(t => !o.HasTag(t))) return !0;
                     break;
                 case 107:
-                    if (o && r.Tags.some(t => !o.HasTag(t))) return !0;
+                    if (o && s.Tags.some(t => !o.HasTag(t))) return !0;
                     break;
                 case 114:
-                    if (r.Buffs.every(t => this.HasActiveBuff(t))) return !0;
+                    if (s.Buffs.every(t => this.HasActiveBuff(t))) return !0;
                     break;
                 case 113:
-                    if (r.Buffs.some(t => this.HasActiveBuff(t))) return !0;
+                    if (s.Buffs.some(t => this.HasActiveBuff(t))) return !0;
                     break;
                 case 116:
-                    if (r.Buffs.every(t => !this.HasActiveBuff(t))) return !0;
+                    if (s.Buffs.every(t => !this.HasActiveBuff(t))) return !0;
                     break;
                 case 115:
-                    if (r.Buffs.some(t => !this.HasActiveBuff(t))) return !0
+                    if (s.Buffs.some(t => !this.HasActiveBuff(t))) return !0
             }
         }
         return !1
@@ -496,45 +497,45 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
     }
     AddBuff(t, e) {
         var f;
-        t <= ActiveBuffConfigs_1.NULL_BUFF_ID ? CombatLog_1.CombatLog.Error("Buff", this.Entity, "尝试添加buff时传入了不合法的buffId", ["buffId", t], ["创建者", e.InstigatorId], ["持有者", this.GetDebugName()]) : (f = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.CustomTypes.includes(5), e.PreMessageId || (0, CharacterBuffIds_1.checkBuffInSpecialList)(t) || f ? (e.Level = e.Level ?? ModelManager_1.ModelManager.CreatureModel.GetEntity(e.InstigatorId)?.Entity?.GetComponent(220).GetBuffLevel(t), this.HasBuffAuthority() ? this.AddBuffLocal(t, e) : this.NeedAddBuffOrder(t) && this.AddBuffOrder(t, e)) : CombatLog_1.CombatLog.Error("Buff", this.Entity, "加Buff上文无效", ["原因", e.Reason], ["buffId", t]))
+        t <= ActiveBuffConfigs_1.NULL_BUFF_ID ? CombatLog_1.CombatLog.Error("Buff", this.Entity, "尝试添加buff时传入了不合法的buffId", ["buffId", t], ["创建者", e.InstigatorId], ["持有者", this.GetDebugName()]) : (f = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.CustomTypes.includes(5), e.PreMessageId || (0, CharacterBuffIds_1.checkBuffInSpecialList)(t) || f ? (e.Level = e.Level ?? ModelManager_1.ModelManager.CreatureModel.GetEntity(e.InstigatorId)?.Entity?.GetComponent(222).GetBuffLevel(t), this.HasBuffAuthority() ? this.AddBuffLocal(t, e) : this.NeedAddBuffOrder(t) && this.AddBuffOrder(t, e)) : CombatLog_1.CombatLog.Error("Buff", this.Entity, "加Buff上文无效", ["原因", e.Reason], ["buffId", t]))
     }
     AddBuffLocal(t, {
         InstigatorId: e = ActiveBuffConfigs_1.NULL_INSTIGATOR_ID,
         Level: f,
         OuterStackCount: i,
         ApplyType: o = Protocol_1.Aki.Protocol.uFs.Proto_Common,
-        PreMessageId: r = void 0,
-        MessageId: s = void 0,
+        PreMessageId: s = void 0,
+        MessageId: r = void 0,
         Duration: a = ActiveBuffConfigs_1.USE_INTERNAL_DURATION,
         ServerId: n = ActiveBuffConfigs_1.DEFAULT_GE_SERVER_ID,
         IsIterable: u = !0,
         IsServerOrder: h = !1,
         Reason: c,
-        BulletMessageId: B = void 0,
-        BornBuff: l = !1
+        BulletMessageId: l = void 0,
+        BornBuff: B = !1
     }) {
         var d, _;
-        return this.HasBuffAuthority() ? (d = CharacterBuffController_1.default.GetBuffDefinition(t)) ? (_ = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(220), f = f ?? _?.GetBuffLevel(t) ?? ActiveBuffConfigs_1.DEFAULT_BUFF_LEVEL, this.AddBuffInner(t, d, e, f, i, o, r, s, a, void 0, n, c, !1, u, h, void 0, B, l)) : ActiveBuffConfigs_1.INVALID_BUFF_HANDLE : (CombatLog_1.CombatLog.Warn("Buff", this.Entity, "[local] 模拟端不本地添加buff", ["buffId", t], ["施加者", e], ["持有者", this.GetDebugName()], ["前置行为id", r], ["原因", c]), ActiveBuffConfigs_1.INVALID_BUFF_HANDLE)
+        return this.HasBuffAuthority() ? (d = ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(t, c)) ? (_ = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(222), f = f ?? _?.GetBuffLevel(t) ?? ActiveBuffConfigs_1.DEFAULT_BUFF_LEVEL, this.AddBuffInner(t, d, e, f, i, o, s, r, a, void 0, n, c, !1, u, h, void 0, l, B)) : ActiveBuffConfigs_1.INVALID_BUFF_HANDLE : (CombatLog_1.CombatLog.Warn("Buff", this.Entity, "[local] 模拟端不本地添加buff", ["buffId", t], ["施加者", e], ["持有者", this.GetDebugName()], ["前置行为id", s], ["原因", c]), ActiveBuffConfigs_1.INVALID_BUFF_HANDLE)
     }
     AddBuffOrder(t, e) {}
     AddBuffRemote(t, e, {
         InstigatorId: f = ActiveBuffConfigs_1.NULL_INSTIGATOR_ID,
         Level: i = ActiveBuffConfigs_1.DEFAULT_BUFF_LEVEL,
         OuterStackCount: o = void 0,
-        ApplyType: r = Protocol_1.Aki.Protocol.uFs.Proto_Common,
-        PreMessageId: s = void 0,
+        ApplyType: s = Protocol_1.Aki.Protocol.uFs.Proto_Common,
+        PreMessageId: r = void 0,
         MessageId: a = void 0,
         Duration: n = ActiveBuffConfigs_1.USE_INTERNAL_DURATION,
         RemainDuration: u,
         ServerId: h = ActiveBuffConfigs_1.DEFAULT_GE_SERVER_ID,
         IsActive: c,
-        Reason: B,
-        BornBuff: l = !1
+        Reason: l,
+        BornBuff: B = !1
     }) {
-        t = this.AddBuffInner(t, CharacterBuffController_1.default.GetBuffDefinition(t), f, i, o, r, s, a, n, c, h, B, !0, !0, !1, e, void 0, l), f = this.BuffContainer.get(t);
+        t = this.AddBuffInner(t, ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(t, l), f, i, o, s, r, a, n, c, h, l, !0, !0, !1, e, void 0, B), f = this.BuffContainer.get(t);
         f && void 0 !== u && f.SetRemainDuration(u)
     }
-    AddIterativeBuff(e, f, i, o, r, s, a) {
+    AddIterativeBuff(e, f, i, o, s, r, a) {
         if (f) {
             let t = f.InstigatorId ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID;
             a && (t = a?.CreatureDataId), this.AddBuff(e, {
@@ -544,54 +545,54 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
                 ServerId: f.ServerId,
                 OuterStackCount: i,
                 IsIterable: o,
-                Reason: r,
-                BulletMessageId: s
+                Reason: s,
+                BulletMessageId: r
             })
-        } else CombatLog_1.CombatLog.Error("Buff", this.Entity, "尝试添加迭代buff失败，未找到前置buff", ["buffId", e], ["持有者", this.GetDebugName()], ["原因", r])
+        } else CombatLog_1.CombatLog.Error("Buff", this.Entity, "尝试添加迭代buff失败，未找到前置buff", ["buffId", e], ["持有者", this.GetDebugName()], ["原因", s])
     }
     static GetBuffStat(t) {
         if (Stats_1.Stat.Enable) return this.Ebr.has(t) || this.Ebr.set(t, Stats_1.Stat.CreateNoFlameGraph(t.toString(), "", StatDefine_1.BATTLESTAT_GROUP)), this.Ebr.get(t)
     }
-    AddBuffInner(e, f, i, o, r, s, a, n, u, h, c, B, l, d, _, C, v, t) {
+    AddBuffInner(e, f, i, o, s, r, a, n, u, h, c, l, B, d, _, C, v, t) {
         var m = BaseBuffComponent_1.GetBuffStat(e),
             g = (m?.Start(), this.BuffLock++, [
                 ["buffId", e],
                 ["创建者id", i],
                 ["持有者", this.GetDebugName()],
                 ["初始激活", h],
-                ["原因", B]
+                ["原因", l]
             ]);
         if (!f) return CombatLog_1.CombatLog.Error("Buff", this.Entity, "[local] 添加buff时找不到配置", ...g), this.BuffLock--, m?.Stop(), ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
-        s = s ?? Protocol_1.Aki.Protocol.uFs.Proto_Common;
-        let b = void 0;
-        if (i && i !== ActiveBuffConfigs_1.NULL_INSTIGATOR_ID && !(b = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)?.Entity)) return CombatLog_1.CombatLog.Warn("Buff", this.Entity, "[local] 添加buff时找不到施加者，将被丢弃", ...g), this.BuffLock--, m?.Stop(), ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
-        let p = r && 0 < r ? r : f.DefaultStackCount;
-        if (!this.CheckAdd(f, i ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, l)) return b && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(b, 2, e, e, this.Entity, b, p, v), this.BuffLock--, m?.Stop(), ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
-        b && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(b, 1, e, e, this.Entity, b, t);
+        r = r ?? Protocol_1.Aki.Protocol.uFs.Proto_Common;
+        let p = void 0;
+        if (i && i !== ActiveBuffConfigs_1.NULL_INSTIGATOR_ID && !(p = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)?.Entity)) return CombatLog_1.CombatLog.Warn("Buff", this.Entity, "[local] 添加buff时找不到施加者，将被丢弃", ...g), this.BuffLock--, m?.Stop(), ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
+        let b = s && 0 < s ? s : f.DefaultStackCount;
+        if (!this.CheckAdd(f, i ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, B)) return p && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(p, 2, e, e, this.Entity, p, b, v), this.BuffLock--, m?.Stop(), ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
+        p && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(p, 1, e, e, this.Entity, p, t);
         var y = this.GetStackableBuff(i ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, e, f.StackingType),
             t = this.CalculateBuffStackMax(e);
         if (!y) {
             let t = void 0;
-            0 === f.DurationPolicy ? (C = ActiveBuffConfigs_1.SUCCESS_INSTANT_BUFF_HANDLE, u = ActiveBuffConfigs_1.INFINITY_DURATION) : C = C ?? CharacterBuffController_1.default.GenerateHandle();
+            0 === f.DurationPolicy ? (C = ActiveBuffConfigs_1.SUCCESS_INSTANT_BUFF_HANDLE, u = ActiveBuffConfigs_1.INFINITY_DURATION) : C = C ?? ControllerHolder_1.ControllerHolder.BuffController.GenerateHandle();
             try {
-                t = ActiveBuff_1.ActiveBuffInternal.AllocBuff(f, C, i, this, c, a, n, o, p, u, s)
+                t = ActiveBuff_1.ActiveBuffInternal.AllocBuff(f, C, i, this, c, a, n, o, b, u, r)
             } catch (t) {
                 CombatLog_1.CombatLog.ErrorWithStack("Buff", this.Entity, "Buff初始过程中发生异常", t, ...g)
             }
             if (!t) return this.BuffLock--, m?.Stop(), ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
-            BaseBuffComponent_1.NoLogBuffSet.has(e) || CombatLog_1.CombatLog.Info("Buff", this.Entity, "本地添加buff", ...g, ["handle", C], ["前置行为id", a], ["说明", f.Desc], ["是否迭代", d], ["层数", p], ["bulletMessage", v]);
+            BaseBuffComponent_1.NoLogBuffSet.has(e) || CombatLog_1.CombatLog.Info("Buff", this.Entity, "本地添加buff", ...g, ["handle", C], ["前置行为id", a], ["说明", f.Desc], ["是否迭代", d], ["层数", b], ["bulletMessage", v]);
             try {
-                this.OnBuffAdded(t, r, s, a, u, h, c, l, d, _, B)
+                this.OnBuffAdded(t, s, r, a, u, h, c, B, d, _, l)
             } catch (t) {
                 CombatLog_1.CombatLog.ErrorWithStack("Buff", this.Entity, "Buff添加中发生异常", t, ...g)
             }
             return 0 === f.DurationPolicy && ActiveBuff_1.ActiveBuffInternal.ReleaseBuff(t), SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 3, e, e, C), this.BuffLock--, m?.Stop(), C
         }
         if (y.Config && (t <= 0 || !y.Config.DenyOverflowAdd || y.StackCount < t)) {
-            0 < f.StackAppendCount && (p = f.StackAppendCount);
-            n = y.StackCount, v = n + p, h = Math.min(v, t);
+            0 < f.StackAppendCount && (b = f.StackAppendCount);
+            n = y.StackCount, v = n + b, h = Math.min(v, t);
             try {
-                this.OnBuffStackIncreased(y, n, h, i ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, o, r, s, a, u, c, d, _, B);
+                this.OnBuffStackIncreased(y, n, h, i ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, o, s, r, a, u, c, d, _, l);
                 for (const M of y.Config.EffectInfos) M.ExecutionEffect?.OnBuffAddedCallback(y, d);
                 t < v && this.BuffEffectManager?.OnBuffStackOverflow(y, n, v, t)
             } catch (t) {
@@ -601,15 +602,15 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         return SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 3, e, e, y.Handle), this.BuffLock--, m?.Stop(), y.Handle
     }
     RemoveBuff(t, e, f, i, o) {
-        this.HasBuffAuthority() ? this.RemoveBuffLocal(t, e, f, i, o) : (this.RemoveBuffOrder(t, e, f), clientForceRemoveBuffId.includes(t) && (i = this.GetBuffById(t)) && this.RemoveBuffInner(i.Handle, -1, !0, "客户端特判提前移除buff"))
+        this.HasBuffAuthority() ? this.RemoveBuffLocal(t, e, f, i, o) : this.RemoveBuffOrder(t, e, f)
     }
     RemoveBuffOrder(t, e, f) {}
     RemoveBuffLocal(t, e, f, i, o) {
         if (t <= ActiveBuffConfigs_1.NULL_BUFF_ID) return CombatLog_1.CombatLog.Error("Buff", this.Entity, "尝试本地移除buff时传入了不合法的buffId", ["buffId", t], ["持有者", this.GetDebugName()], ["原因", f]), 0;
         if (!this.HasBuffAuthority()) return CombatLog_1.CombatLog.Error("Buff", this.Entity, "无法直接移除非本端控制实体持有的buff，请换用RemoveBuff接口", ["buffId", t], ["持有者", this.GetDebugName()], ["原因", f]), 0;
-        let r = 0;
-        for (const s of [...this.GetAllBuffById(t)]) r = this.RemoveBuffInner(s.Handle, e, !0, f, i, o);
-        return r
+        let s = 0;
+        for (const r of [...this.GetAllBuffById(t)]) s = this.RemoveBuffInner(r.Handle, e, !0, f, i, o);
+        return s
     }
     RemoveBuffByServerId(t, e, f, i) {
         for (const o of this.GetAllBuffs()) o.ServerId === t && this.RemoveBuffInner(o.Handle, e, !0, i, f, !0)
@@ -625,12 +626,12 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
             i = (0, ExtraEffectDefine_1.getBuffEffectClass)(t);
         if (i) {
             for (const o of this.BuffEffectManager.GetAllEffects()) o instanceof i && f.add(o.BuffId);
-            for (const r of f.values()) this.RemoveBuff(r, -1, e)
+            for (const s of f.values()) this.RemoveBuff(s, -1, e)
         }
     }
     RemoveBuffByHandle(t, e = -1, f, i, o) {
-        var r;
-        return this.HasBuffAuthority() || (r = this.GetBuffByHandle(t)) && 0 < r.Id && CombatLog_1.CombatLog.Warn("Buff", this.Entity, "尝试直接通过handle移除非本端控制buff，后续需要新增协议", ["buffId", r?.Id], ["handle", t], ["持有者", this.GetDebugName()], ["说明", r?.Config?.Desc], ["原因", f]), this.RemoveBuffByHandleLocal(t, e, f, i, o)
+        var s;
+        return this.HasBuffAuthority() || (s = this.GetBuffByHandle(t)) && 0 < s.Id && CombatLog_1.CombatLog.Warn("Buff", this.Entity, "尝试直接通过handle移除非本端控制buff，后续需要新增协议", ["buffId", s?.Id], ["handle", t], ["持有者", this.GetDebugName()], ["说明", s?.Config?.Desc], ["原因", f]), this.RemoveBuffByHandleLocal(t, e, f, i, o)
     }
     RemoveBuffByHandleLocal(t, e = -1, f, i, o) {
         return this.RemoveBuffInner(t, e, !0, f, i, o)
@@ -639,29 +640,29 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         var e = t.Config.StackExpirationRemoveNumber;
         this.RemoveBuffInner(t.Handle, e, !1, "时间结束自然移除"), 0 < e && t.IsValid() && t.SetDuration()
     }
-    RemoveBuffInner(t, e, f, i, o, r) {
+    RemoveBuffInner(t, e, f, i, o, s) {
         t = this.GetBuffByHandle(t);
         if (!t) return 0;
         this.BuffLock++;
-        var s = [
+        var r = [
                 ["buffId", t.Id],
                 ["持有者", this.GetDebugName()],
                 ["handle", t?.Handle],
                 ["说明", t?.Config.Desc],
                 ["原因", i]
             ],
-            a = (BaseBuffComponent_1.NoLogBuffSet.has(t.Id) || CombatLog_1.CombatLog.Info("Buff", this.Entity, "本地移除buff", ...s), t.StackCount);
+            a = (BaseBuffComponent_1.NoLogBuffSet.has(t.Id) || CombatLog_1.CombatLog.Info("Buff", this.Entity, "本地移除buff", ...r), t.StackCount);
         let n = e <= 0 ? 0 : Math.max(0, a - e);
         if (n <= 0) try {
-            this.OnBuffRemoved(t, f, i, r, o)
+            this.OnBuffRemoved(t, f, i, s, o)
         } catch (t) {
-            CombatLog_1.CombatLog.ErrorWithStack("Buff", this.Entity, "Buff移除时发生异常", t, ...s)
+            CombatLog_1.CombatLog.ErrorWithStack("Buff", this.Entity, "Buff移除时发生异常", t, ...r)
         } else {
             !f && this.HasBuffRoutineExpirationLock(t.Id) && (n = a);
             try {
                 this.OnBuffStackDecreased(t, a, n, f, i)
             } catch (t) {
-                CombatLog_1.CombatLog.ErrorWithStack("Buff", this.Entity, "Buff层数降低时发生异常", t, ...s)
+                CombatLog_1.CombatLog.ErrorWithStack("Buff", this.Entity, "Buff层数降低时发生异常", t, ...r)
             }
         }
         return this.BuffLock--, a - n
@@ -680,8 +681,11 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
     HasActiveBuff(t) {
         return void 0 !== this.GetActiveBuffById(t)
     }
-    HasBuff(t) {
-        return void 0 !== this.GetBuffById(t)
+    HasBuff(t, e = !1) {
+        return !(e && this.WaitRemoveBuffResponse.has(t) || void 0 === this.GetBuffById(t))
+    }
+    IsPendingAddBuff(t, e = 200) {
+        return !!this.PendingAddBuff.has(t) && Time_1.Time.Now - this.PendingAddBuff.get(t) < e
     }
     GetBuffApplyTarget(t, e) {
         return this
@@ -740,11 +744,11 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
                 if (o)
                     if (0 === o.size) this.BuffIdToHandleMap.delete(e);
                     else
-                        for (const s of o) {
-                            var r = this.BuffContainer.get(s);
-                            if (r) {
-                                if (!this.BuffGarbageSet.has(r.Handle) && r.InstigatorId === t) return BaseBuffComponent_1.pu_.Stop(), r
-                            } else o.delete(s)
+                        for (const r of o) {
+                            var s = this.BuffContainer.get(r);
+                            if (s) {
+                                if (!this.BuffGarbageSet.has(s.Handle) && s.InstigatorId === t) return BaseBuffComponent_1.pu_.Stop(), s
+                            } else o.delete(r)
                         }
                 return void BaseBuffComponent_1.pu_.Stop();
             default:
@@ -757,25 +761,25 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         if (!f) return 0;
         if (0 === f.size) return this.BuffIdToHandleMap.delete(t), 0;
         let i = 0;
-        for (const r of f) {
-            var o = this.BuffContainer.get(r);
-            o ? this.BuffGarbageSet.has(o.Handle) || e && !o.IsActive() || (i += o.StackCount) : f.delete(r)
+        for (const s of f) {
+            var o = this.BuffContainer.get(s);
+            o ? this.BuffGarbageSet.has(o.Handle) || e && !o.IsActive() || (i += o.StackCount) : f.delete(s)
         }
         return i
     }
-    OnBuffAdded(e, t, f, i, o, r, s, a, n, u, h) {
+    OnBuffAdded(e, t, f, i, o, s, r, a, n, u, h) {
         if (e) {
             var c = e.Config;
             if (e.IsInstantBuff()) this.ApplyPeriodExecution(e);
             else {
-                var B = e.Handle;
-                this.BuffContainer.set(B, e);
+                var l = e.Handle;
+                this.BuffContainer.set(l, e);
                 let t = this.BuffIdToHandleMap.get(e.Id);
-                t || this.BuffIdToHandleMap.set(e.Id, t = new Set), t.add(B), this.MarkListenerBuff(e), this.BuffEffectManager.OnBuffAdded(e)
+                t || this.BuffIdToHandleMap.set(e.Id, t = new Set), t.add(l), this.MarkListenerBuff(e), this.BuffEffectManager.OnBuffAdded(e)
             }
-            this.NeedCheck(e.Config) ? this.OnBuffActiveChanged(e, this.CheckActivate(e.Config, e.GetInstigator())) : void 0 === r ? CombatLog_1.CombatLog.Error("Buff", this.Entity, "buff激活状态未知", ["buffId", e.Id], ["handle", e.Handle]) : this.OnBuffActiveChanged(e, r), e.IsActive() && c && 0 < c.Period && c.ExecutePeriodicOnAdd && e.ResetPeriodTimer(TimerSystem_1.MIN_TIME * CommonDefine_1.SECOND_PER_MILLIONSECOND), Info_1.Info.IsBuildDevelopmentOrDebug && (this.Entity.GetComponent(27)?.OnBuffAdded(e), this.Entity.GetComponent(22)?.OnBuffAdded(e)), this.CheckWhenBuffChanged(e.Id);
-            for (const l of e.Config.EffectInfos) l.ExecutionEffect?.OnBuffAddedCallback(e, n);
-            e.OnTimeScaleChanged(this.GetTimeScale(), this.IsPaused())
+            this.NeedCheck(e.Config) ? this.OnBuffActiveChanged(e, this.CheckActivate(e.Config, e.GetInstigator())) : void 0 === s ? CombatLog_1.CombatLog.Error("Buff", this.Entity, "buff激活状态未知", ["buffId", e.Id], ["handle", e.Handle]) : this.OnBuffActiveChanged(e, s), e.IsActive() && c && 0 < c.Period && c.ExecutePeriodicOnAdd && e.ResetPeriodTimer(TimerSystem_1.MIN_TIME * CommonDefine_1.SECOND_PER_MILLIONSECOND), Info_1.Info.IsBuildDevelopmentOrDebug && (this.Entity.GetComponent(27)?.OnBuffAdded(e), this.Entity.GetComponent(22)?.OnBuffAdded(e)), this.CheckWhenBuffChanged(e.Id);
+            for (const B of e.Config.EffectInfos) B.ExecutionEffect?.OnBuffAddedCallback(e, n);
+            e.OnTimeScaleChanged(this.GetTimeScale(), this.IsPaused()), SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 0, e.Id, e.Id, 0, e.StackCount, this.Entity)
         }
     }
     ApplyPeriodExecution(t) {
@@ -784,8 +788,8 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         if (e.Modifiers && 0 < e.Modifiers.length) {
             var i = this.GetAttributeComponent();
             if (i) {
-                var o, r, s = this.GetTimeScale();
-                for ([o, r] of t.StateModifiers) this.HasBuffAuthority() && ActiveBuff_1.ActiveBuffInternal.ModifyStateAttribute(f, i, o, t.Level, s, t.StackCount, r)
+                var o, s, r = this.GetTimeScale();
+                for ([o, s] of t.StateModifiers) this.HasBuffAuthority() && ActiveBuff_1.ActiveBuffInternal.ModifyStateAttribute(f, i, o, t.Level, r, t.StackCount, s)
             } else CombatLog_1.CombatLog.Warn("Buff", this.Entity, "周期buff尝试修改属性，但owner不存在", ["buffId", t.Id], ["handle", t.Handle], ["持有者", t.GetOwnerBuffComponent()?.GetDebugName()], ["施加者", t.InstigatorId])
         }
         for (const a of e.EffectInfos) a.ExecutionEffect?.OnPeriodCallback(t);
@@ -793,33 +797,34 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
     }
     OnBuffRemoved(t, e, f, i, o) {
         if (t) {
-            var r = t.Handle,
-                s = t.StackCount,
-                r = (this.RemoveListenerBuff(t), this.BuffGarbageSet.add(r), t.Destroy(), this.CheckWhenBuffChanged(t.Id), this.BuffEffectManager.OnBuffRemoved(t, e), t.GetInstigatorBuffComponent());
-            if ((void 0 === r || r.Valid) && this.HasBuffAuthority()) {
-                r = e ? t.Config?.PrematureExpirationEffects : t.Config?.RoutineExpirationEffects;
-                if (r)
-                    for (const a of r) this.AddIterativeBuff(a, t, void 0, !0, `因为Buff${t.Id}移除导致的添加`);
-                r = t.Config.BuffsAddedByStackCountOnRemoved;
-                e && r && (e = r[s - 1]) && this.AddIterativeBuff(e, t, void 0, !0, `buff${t.Id}移除时根据buff层数获取指定buff`)
+            var s = t.Handle,
+                r = t.StackCount,
+                s = (this.RemoveListenerBuff(t), this.BuffGarbageSet.add(s), t.Destroy(), this.CheckWhenBuffChanged(t.Id), this.BuffEffectManager.OnBuffRemoved(t, e), t.GetInstigatorBuffComponent());
+            if ((void 0 === s || s.Valid) && this.HasBuffAuthority()) {
+                s = e ? t.Config?.PrematureExpirationEffects : t.Config?.RoutineExpirationEffects;
+                if (s)
+                    for (const a of s) this.AddIterativeBuff(a, t, void 0, !0, `因为Buff${t.Id}移除导致的添加`);
+                s = t.Config.BuffsAddedByStackCountOnRemoved;
+                e && s && (e = s[r - 1]) && this.AddIterativeBuff(e, t, void 0, !0, `buff${t.Id}移除时根据buff层数获取指定buff`)
             }
+            SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 0, t.Id, t.Id, r, 0, this.Entity)
         }
     }
-    OnBuffStackDecreased(t, e, f, i, o, r = 0) {
-        t && (BaseBuffComponent_1.m__.Start(), t.SetStackCount(f, r), this.CheckWhenBuffChanged(t.Id), this.BuffEffectManager.OnStackDecreased(t, f, e, i), SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 0, t.Id, t.Id, e, f, this.Entity), BaseBuffComponent_1.m__.Stop())
+    OnBuffStackDecreased(t, e, f, i, o, s = 0) {
+        t && (BaseBuffComponent_1.m__.Start(), t.SetStackCount(f, s), this.CheckWhenBuffChanged(t.Id), this.BuffEffectManager.OnStackDecreased(t, f, e, i), SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 0, t.Id, t.Id, e, f, this.Entity), BaseBuffComponent_1.m__.Stop())
     }
-    OnBuffStackIncreased(t, e, f, i, o, r, s, a, n, u, h, c, B, l = 0, d = 0) {
+    OnBuffStackIncreased(t, e, f, i, o, s, r, a, n, u, h, c, l, B = 0, d = 0) {
         if (t) {
-            BaseBuffComponent_1.C__.Start(), t.SetStackCount(f, d), 0 !== l || 0 !== t.Config.StackDurationRefreshPolicy || !this.NeedCheck(t.Config) && s === Protocol_1.Aki.Protocol.uFs.Proto_Common || t.SetDuration(n);
+            BaseBuffComponent_1.C__.Start(), t.SetStackCount(f, d), 0 !== B || 0 !== t.Config.StackDurationRefreshPolicy || !this.NeedCheck(t.Config) && r === Protocol_1.Aki.Protocol.uFs.Proto_Common || t.SetDuration(n);
             var d = t.Config,
                 _ = t.Handle;
             if (d) {
                 if (t.Id, this.BuffEffectManager.OnStackIncreased(t, f, e, i), this.HasBuffAuthority()) {
-                    l = 0 < t.StackLimitCount ? t.StackLimitCount : 1 / 0;
-                    if (l <= e && l <= f) {
-                        s = d.OverflowEffects;
-                        if (s && 0 < s.length)
-                            for (const C of s) this.AddIterativeBuff(C, t, void 0, !0, `Buff层数溢出时迭代添加新buff（前置buff Id=${t.Id}, handle=${_}）`);
+                    B = 0 < t.StackLimitCount ? t.StackLimitCount : 1 / 0;
+                    if (B <= e && B <= f) {
+                        r = d.OverflowEffects;
+                        if (r && 0 < r.length)
+                            for (const C of r) this.AddIterativeBuff(C, t, void 0, !0, `Buff层数溢出时迭代添加新buff（前置buff Id=${t.Id}, handle=${_}）`);
                         t.Config.ClearStackOnOverflow && this.RemoveBuffByHandle(_, -1, "Buff层数溢出时清除")
                     }
                 }
@@ -865,7 +870,7 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
     AddGameplayCue(t, e, f) {
         if (!t || t.length <= 0) return ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
         BaseBuffComponent_1.Sbr.Start();
-        var i = CharacterBuffController_1.default.CreateDynamicBuffRef(),
+        var i = ControllerHolder_1.ControllerHolder.BuffController.CreateDynamicBuffRef(),
             t = (i.GameplayCueIds = t, i.Desc = f, i.DurationPolicy = 0 === e ? 0 : e < 0 ? 1 : 2, 0 < e && (i.DurationCalculationPolicy = [0], i.DurationMagnitude = [e]), this.AddBuffInner(ActiveBuffConfigs_1.DYNAMIC_BUFF_ID, i, void 0, 1, void 0, Protocol_1.Aki.Protocol.uFs.Proto_Common, void 0, void 0, e, void 0, ActiveBuffConfigs_1.DEFAULT_GE_SERVER_ID, f, !1, !0, !1, void 0));
         return BaseBuffComponent_1.Sbr.Stop(), t
     }
@@ -873,22 +878,22 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         BaseBuffComponent_1.Wbr.Start();
         var i = e.uVn,
             o = MathUtils_1.MathUtils.LongToNumber(e.s5n),
-            r = MathUtils_1.MathUtils.LongToNumber(e.Rjn),
-            t = t?.GetComponent(220),
-            s = MathUtils_1.MathUtils.LongToBigInt(f?.X8n ?? -1),
+            s = MathUtils_1.MathUtils.LongToNumber(e.Rjn),
+            t = t?.GetComponent(222),
+            r = MathUtils_1.MathUtils.LongToBigInt(f?.X8n ?? -1),
             f = MathUtils_1.MathUtils.LongToBigInt(f?.$8n ?? -1);
         if (t?.Valid) {
-            var a = CharacterBuffController_1.default.GetBuffDefinition(o);
+            var a = ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(o);
             if (t && a && i !== ActiveBuffConfigs_1.INVALID_BUFF_HANDLE) {
                 const n = t.GetTagComponent();
                 n && a.RemoveBuffWithTags?.forEach(t => {
                     n.RemoveTag(t)
                 }), t.AddBuffRemote(o, i, {
                     IsActive: e.WHn,
-                    InstigatorId: r,
+                    InstigatorId: s,
                     Level: e.F6n,
                     ApplyType: e.xjn,
-                    PreMessageId: s,
+                    PreMessageId: r,
                     MessageId: f,
                     ServerId: e.wjn,
                     Duration: e.n5n,
@@ -908,56 +913,56 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
     }
     static BroadcastBuffStackChangedNotify(t, e) {
         var f, i, o = e.cVn,
-            r = e.Gjn,
-            s = t?.GetComponent(220),
-            a = s?.GetBuffByHandle(o);
-        s && a && (a.StackCount > r ? s.OnBuffStackDecreased(a, a.StackCount, r, !0, "远端Buff层数变化通知", e.WL1 ? 1 : 0) : a.StackCount <= r && (f = MathUtils_1.MathUtils.LongToNumber(e.Rjn ?? 0), i = void 0, (i = ModelManager_1.ModelManager.CreatureModel.GetEntity(f)?.Entity) && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(i, 1, a.Id, a.Id, s.Entity, i), SceneTeamController_1.SceneTeamController.EmitAbilityEvent(t, 3, a.Id, a.Id, o), s.OnBuffStackIncreased(a, a.StackCount, r, a.InstigatorId ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, a.Level, void 0, Protocol_1.Aki.Protocol.uFs.Proto_Common, void 0, void 0, a.ServerId, !1, !1, "远端Buff层数变化通知", e.$L1 ? 1 : 0, e.WL1 ? 1 : 0)), void 0 !== (f = e.n5n) && a.SetDuration(f), void 0 !== (i = e.QEs)) && a.SetRemainDuration(i)
+            s = e.Gjn,
+            r = t?.GetComponent(222),
+            a = r?.GetBuffByHandle(o);
+        r && a && (a.StackCount > s ? r.OnBuffStackDecreased(a, a.StackCount, s, !0, "远端Buff层数变化通知", e.WL1 ? 1 : 0) : a.StackCount <= s && (f = MathUtils_1.MathUtils.LongToNumber(e.Rjn ?? 0), i = void 0, (i = ModelManager_1.ModelManager.CreatureModel.GetEntity(f)?.Entity) && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(i, 1, a.Id, a.Id, r.Entity, i), SceneTeamController_1.SceneTeamController.EmitAbilityEvent(t, 3, a.Id, a.Id, o), r.OnBuffStackIncreased(a, a.StackCount, s, a.InstigatorId ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, a.Level, void 0, Protocol_1.Aki.Protocol.uFs.Proto_Common, void 0, void 0, a.ServerId, !1, !1, "远端Buff层数变化通知", e.$L1 ? 1 : 0, e.WL1 ? 1 : 0)), void 0 !== (f = e.n5n) && a.SetDuration(f), void 0 !== (i = e.QEs)) && a.SetRemainDuration(i)
     }
     static BroadcastRemoveBuffNotify(t, e) {
         var f = e.uVn,
-            i = t?.GetComponent(220);
+            i = t?.GetComponent(222);
         i?.Valid ? i?.RemoveBuffInner(f, -1, !0, "远端通知移除buff") : CombatLog_1.CombatLog.Warn("Buff", t, "Invalid entity when processing RemoveGameplayEffectNotify", ["entity id", e.F4n], ["handle", e.uVn])
     }
     static BuffDurationNotify(t, e) {
         var f = e.cVn,
-            t = t?.GetComponent(220),
+            t = t?.GetComponent(222),
             f = t?.GetBuffByHandle(f);
         t && f && (t = e.n5n, e = e.QEs, void 0 !== t && f.SetDuration(t), void 0 !== e) && f.SetRemainDuration(e)
     }
     static OrderAddBuffS2cNotify(t, e, f) {
-        var i = t?.GetComponent(220),
+        var i = t?.GetComponent(222),
             o = MathUtils_1.MathUtils.LongToNumber(e.s5n),
-            r = MathUtils_1.MathUtils.LongToNumber(e.Rjn),
+            s = MathUtils_1.MathUtils.LongToNumber(e.Rjn),
             f = MathUtils_1.MathUtils.LongToBigInt(f?.$8n ?? -1),
-            s = CharacterBuffController_1.default.GetBuffDefinition(o),
+            r = ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(o),
             a = new Protocol_1.Aki.Protocol.G4n;
-        if (t && i?.Valid && s) {
+        if (t && i?.Valid && r) {
             const n = i.GetTagComponent();
-            n && s.RemoveBuffWithTags?.forEach(t => {
+            n && r.RemoveBuffWithTags?.forEach(t => {
                 n.RemoveTag(t)
-            }), s = i.AddBuffInner(o, CharacterBuffController_1.default.GetBuffDefinition(o), r, e.F6n, e.Bjn, e.xjn, f, void 0, e.n5n, void 0, e.wjn, "远端请求添加玩家Buff(s2c)", !1, e.Pjn, !0, void 0), o = i.BuffContainer.get(s), a.uVn = s, a.WHn = !!o?.IsActive(), a.Q4n = Protocol_1.Aki.Protocol.Q4n.KRs
+            }), r = i.AddBuffInner(o, ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(o), s, e.F6n, e.Bjn, e.xjn, f, void 0, e.n5n, void 0, e.wjn, "远端请求添加玩家Buff(s2c)", !1, e.Pjn, !0, void 0), o = i.BuffContainer.get(r), a.uVn = r, a.WHn = !!o?.IsActive(), a.Q4n = Protocol_1.Aki.Protocol.Q4n.KRs
         } else a.Q4n = Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError;
         CombatMessage_1.CombatNet.Send(NetDefine_1.ECombatPushDataMessage.G4n, t, a, f, void 0, !0)
     }
     static OrderRemoveBuffS2cNotify(t, e, f) {
-        var i = t?.GetComponent(220),
+        var i = t?.GetComponent(222),
             f = MathUtils_1.MathUtils.LongToBigInt(f?.$8n ?? -1),
             i = (i?.RemoveBuffByHandle(e.uVn, e.Bjn, "远端请求移除buff(s2c)", f, !0), new Protocol_1.Aki.Protocol.O4n);
         i.Q4n = Protocol_1.Aki.Protocol.Q4n.KRs, CombatMessage_1.CombatNet.Send(NetDefine_1.ECombatPushDataMessage.O4n, t, i, f, void 0, !0)
     }
     static OrderRemoveBuffByIdS2cNotify(t, e, f) {
-        var i = t?.GetComponent(220),
+        var i = t?.GetComponent(222),
             o = MathUtils_1.MathUtils.LongToNumber(e.b6n),
             f = MathUtils_1.MathUtils.LongToBigInt(f?.$8n ?? -1),
-            r = new Protocol_1.Aki.Protocol.N4n;
-        i?.Valid ? (i.RemoveBuff(o, e.Bjn, "远端移除buff(s2c) reason=" + e.x9n, f, !0), r.Q4n = Protocol_1.Aki.Protocol.Q4n.KRs) : (CombatLog_1.CombatLog.Warn("Buff", t, "Invalid entity when processing RemoveBuffByIdS2cRequestNotify", ["entity id", t?.Id], ["buffId", o]), r.Q4n = Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError), CombatMessage_1.CombatNet.Send(NetDefine_1.ECombatPushDataMessage.N4n, t, r, f, void 0, !0)
+            s = new Protocol_1.Aki.Protocol.N4n;
+        i?.Valid ? (i.RemoveBuff(o, e.Bjn, "远端移除buff(s2c) reason=" + e.x9n, f, !0), s.Q4n = Protocol_1.Aki.Protocol.Q4n.KRs) : (CombatLog_1.CombatLog.Warn("Buff", t, "Invalid entity when processing RemoveBuffByIdS2cRequestNotify", ["entity id", t?.Id], ["buffId", o]), s.Q4n = Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError), CombatMessage_1.CombatNet.Send(NetDefine_1.ECombatPushDataMessage.N4n, t, s, f, void 0, !0)
     }
     static OrderRemoveBuffByServerIdNotify(t, e, f) {
-        var i, o, r, s = t?.GetComponent(220);
-        s && s.HasBuffAuthority() ? (i = e.wjn, o = e.x9n, r = e.Bjn, f = MathUtils_1.MathUtils.LongToBigInt(f?.$8n ?? -1), s.RemoveBuffByServerId(i, r, f, "远端移除buff(s2c):" + o)) : CombatLog_1.CombatLog.Error("Buff", t, "[buffComp] 服务端通知移除非主控buff", ["serverId", e.wjn], ["reason", e.x9n])
+        var i, o, s, r = t?.GetComponent(222);
+        r && r.HasBuffAuthority() ? (i = e.wjn, o = e.x9n, s = e.Bjn, f = MathUtils_1.MathUtils.LongToBigInt(f?.$8n ?? -1), r.RemoveBuffByServerId(i, s, f, "远端移除buff(s2c):" + o)) : CombatLog_1.CombatLog.Error("Buff", t, "[buffComp] 服务端通知移除非主控buff", ["serverId", e.wjn], ["reason", e.x9n])
     }
     static OrderAddBuffNotify(t, e, f) {
-        var i, o = t?.CheckGetComponent(220);
+        var i, o = t?.CheckGetComponent(222);
         o ? o && (i = MathUtils_1.MathUtils.LongToNumber(e.s5n), o.AddBuffLocal(i, {
             InstigatorId: MathUtils_1.MathUtils.LongToNumber(e.Rjn),
             Level: e.F6n,
@@ -972,12 +977,12 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         })) : CombatLog_1.CombatLog.Error("Buff", t, "收到服务端请求添加buff，但找不到对应的entity", ["entity", t], ["buffId", e.s5n], ["InstigatorId", e.Rjn])
     }
     static OrderRemoveBuffNotify(t, e) {
-        var f = t?.GetComponent(220),
+        var f = t?.GetComponent(222),
             i = MathUtils_1.MathUtils.LongToNumber(e.s5n);
-        f ? f.RemoveBuffLocal(i, e.Bjn, "服务端或其它客户端请求本端移除buff") : (f = CharacterBuffController_1.default.GetBuffDefinition(i), CombatLog_1.CombatLog.Error("Buff", t, "[order] 移除Buff请求找不到对应实体", ["buffId", i], ["持有者", t?.Id], ["说明", f?.Desc]))
+        f ? f.RemoveBuffLocal(i, e.Bjn, "服务端或其它客户端请求本端移除buff") : (f = ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(i), CombatLog_1.CombatLog.Error("Buff", t, "[order] 移除Buff请求找不到对应实体", ["buffId", i], ["持有者", t?.Id], ["说明", f?.Desc]))
     }
     static OrderRemoveBuffByTagsNotify(t, e) {
-        var f = t?.GetComponent(220);
+        var f = t?.GetComponent(222);
         if (f)
             for (const o of e.bjn) {
                 var i = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(o);
@@ -985,17 +990,17 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
             } else CombatLog_1.CombatLog.Error("Buff", t, "[order] 根据tag移除Buff请求找不到对应实体", ["tagId", e?.bjn.map(t => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t))])
     }
     static BroadcastActivateBuffNotify(t, e) {
-        var f = t?.GetComponent(220),
+        var f = t?.GetComponent(222),
             i = e.uVn,
             o = e.qjn,
-            r = f?.GetBuffByHandle(i);
-        !f || f.HasBuffAuthority() ? CombatLog_1.CombatLog.Warn("Buff", t, "主端收到了非主控端发来的buff激活状态变更请求，或找不到Buff持有者，将不做处理", ["handle", i], ["buffId", r?.Id], ["本地激活状态", o], ["远端激活状态", e.qjn]) : f.OnBuffActiveChanged(r, o)
+            s = f?.GetBuffByHandle(i);
+        !f || f.HasBuffAuthority() ? CombatLog_1.CombatLog.Warn("Buff", t, "主端收到了非主控端发来的buff激活状态变更请求，或找不到Buff持有者，将不做处理", ["handle", i], ["buffId", s?.Id], ["本地激活状态", o], ["远端激活状态", e.qjn]) : f.OnBuffActiveChanged(s, o)
     }
-    AddBuffTimeModifier(e, f, i, o, r) {
+    AddBuffTimeModifier(e, f, i, o, s) {
         if (0 !== i || 0 !== o) {
-            r = r ? this.InstigatorBuffTimeModifiers : this.OwnerBuffTimeModifiers;
-            let t = r.get(e);
-            t || r.set(e, t = new Map), t.set(f, [i, o])
+            s = s ? this.InstigatorBuffTimeModifiers : this.OwnerBuffTimeModifiers;
+            let t = s.get(e);
+            t || s.set(e, t = new Map), t.set(f, [i, o])
         }
     }
     RemoveBuffTimeModifier(t, e, f) {
@@ -1027,7 +1032,7 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
     }
     OnRefreshBuffDuration(t, e) {
         var f = Protocol_1.Aki.Protocol.GG1.create();
-        f.$As = t, CombatMessage_1.CombatNet.Send(18507, this.Entity, f);
+        f.$As = t, CombatMessage_1.CombatNet.Send(28006, this.Entity, f);
         for (const i of t)
             for (const o of this.GetAllBuffById(i)) o.SetDuration()
     }
@@ -1060,25 +1065,68 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         f && (e = f.StackCount, (t = this.CalculateBuffStackMax(t)) < e) && (this.HasBuffAuthority() && this.BuffEffectManager?.OnBuffStackOverflow(f, e, e, t), this.OnBuffStackDecreased(f, e, t, !0, "buff层数修改器导致"))
     }
     CheckBuffStackChangeable(t) {
-        t = CharacterBuffController_1.default.GetBuffDefinition(t);
+        t = ControllerHolder_1.ControllerHolder.BuffController.GetBuffDefinition(t);
         return !!t && 0 < t.StackLimitCount
     }
     static BroadcastTransformBuffStackNotify(t, e) {
-        var t = t?.GetComponent(220),
+        var t = t?.GetComponent(222),
             f = MathUtils_1.MathUtils.LongToNumber(e.b6n),
             i = MathUtils_1.MathUtils.LongToNumber(e.ITs);
-        t?.AddBuffStackModifier(f, i, e.YFf)
+        t?.AddBuffStackModifier(f, i, e.x9f)
     }
     ChangeBuffStack(t, e, f, i, o) {
         if (this.HasBuffAuthority())
             for (const a of this.GetAllBuffById(t)) {
-                var r = a.StackCount,
-                    s = a.StackLimitCount,
-                    s = Math.min(r + i, s);
-                s <= 0 ? this.RemoveBuffInner(a.Handle, -1, !0, o) : s < r ? this.OnBuffStackDecreased(a, r, s, !0, o, f) : r < s && this.OnBuffStackIncreased(a, r, s, a.InstigatorId ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, a.Level, void 0, Protocol_1.Aki.Protocol.uFs.Proto_Common, void 0, void 0, a.ServerId, !1, !1, o, e, f)
+                var s = a.StackCount,
+                    r = a.StackLimitCount,
+                    r = Math.min(s + i, r);
+                r <= 0 ? this.RemoveBuffInner(a.Handle, -1, !0, o) : r < s ? this.OnBuffStackDecreased(a, s, r, !0, o, f) : s < r && this.OnBuffStackIncreased(a, s, r, a.InstigatorId ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID, a.Level, void 0, Protocol_1.Aki.Protocol.uFs.Proto_Common, void 0, void 0, a.ServerId, !1, !1, o, e, f)
             }
     }
+    SetDeferredCueCreationEnable(t) {
+        this.E8g = t
+    }
+    ProcessPendingCues() {
+        for (; 0 < this.I8g.length && !ControllerHolder_1.ControllerHolder.BuffController.CueTimeLimit.IsTimeLimitExceeded();) {
+            var t = cpp_1.KuroTime.GetMicroseconds64(),
+                e = this.I8g.shift(),
+                f = (e && (f = this.GetCueComponent()) && f.AddCue(e.CueId, e.Param), cpp_1.KuroTime.GetMicroseconds64());
+            ControllerHolder_1.ControllerHolder.BuffController.CueTimeLimit.AddCost(f - t)
+        }
+        for (; 0 < this.w4g.size && !ControllerHolder_1.ControllerHolder.BuffController.CueTimeLimit.IsTimeLimitExceeded();) {
+            var i = cpp_1.KuroTime.GetMicroseconds64(),
+                o = this.w4g.values().next().value,
+                o = (void 0 !== o && (this.w4g.delete(o), this.DestroyGameplayCueByBuffImmediate(o)), cpp_1.KuroTime.GetMicroseconds64());
+            ControllerHolder_1.ControllerHolder.BuffController.CueTimeLimit.AddCost(o - i)
+        }
+        for (; 0 < this.L4g.size && !ControllerHolder_1.ControllerHolder.BuffController.CueTimeLimit.IsTimeLimitExceeded();) {
+            var s, r = cpp_1.KuroTime.GetMicroseconds64(),
+                a = this.L4g.values().next().value,
+                a = (void 0 !== a && (this.L4g.delete(a), s = this.GetBuffByHandle(a)) && s.IsActive() && !this.Buff2CueMap.has(a) && this.CreateGameplayCueByBuffImmediate(s), cpp_1.KuroTime.GetMicroseconds64());
+            ControllerHolder_1.ControllerHolder.BuffController.CueTimeLimit.AddCost(a - r)
+        }
+        0 === this.L4g.size && 0 === this.w4g.size && 0 === this.I8g.length && ControllerHolder_1.ControllerHolder.BuffController.UnregisterBuffComponent(this)
+    }
     CreateGameplayCueByBuff(t) {
+        if (t.Config.GameplayCueIds && 0 !== t.Config.GameplayCueIds.length)
+            if (this.w4g.has(t.Handle)) this.w4g.delete(t.Handle);
+            else if (this.E8g) {
+            if (t.IsInstantBuff()) {
+                const e = t.GetInstigator();
+                t.Config.GameplayCueIds.forEach(t => {
+                    this.I8g.push({
+                        CueId: t,
+                        Param: {
+                            Instant: !0,
+                            Instigator: ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e)
+                        }
+                    })
+                })
+            } else this.L4g.add(t.Handle);
+            ControllerHolder_1.ControllerHolder.BuffController.RegisterBuffComponent(this)
+        } else this.CreateGameplayCueByBuffImmediate(t)
+    }
+    CreateGameplayCueByBuffImmediate(t) {
         const f = this.GetCueComponent();
         if (f && t.IsActive()) {
             const i = t.Handle;
@@ -1096,9 +1144,13 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         }
     }
     DestroyGameplayCueByBuff(t) {
+        t = t.Handle;
+        this.L4g.has(t) ? this.L4g.delete(t) : this.E8g ? this.Buff2CueMap.has(t) && (this.w4g.add(t), ControllerHolder_1.ControllerHolder.BuffController.RegisterBuffComponent(this)) : this.DestroyGameplayCueByBuffImmediate(t)
+    }
+    DestroyGameplayCueByBuffImmediate(t) {
         const e = this.GetCueComponent();
         var f;
-        e && (t = t.Handle, f = this.Buff2CueMap.get(t)) && (f.forEach(t => {
+        e && (f = this.Buff2CueMap.get(t)) && (f.forEach(t => {
             e.RemoveCueByHandle(t)
         }), this.Buff2CueMap.delete(t))
     }
@@ -1121,24 +1173,24 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         var t = new Set;
         for (const o of this.GetAllBuffs()) this.SeamlessTravelBuffRetain(o) || t.add(o);
         void 0 === this.SeamlessTravelBuffCue && (this.SeamlessTravelBuffCue = new Map);
-        for (const r of t) {
-            var e = this.Buff2CueMap.get(r.Handle);
+        for (const s of t) {
+            var e = this.Buff2CueMap.get(s.Handle);
             if (e) {
-                let t = this.SeamlessTravelBuffCue.get(r.Id);
-                t || this.SeamlessTravelBuffCue.set(r.Id, t = []), t.push(e), this.Buff2CueMap.delete(r.Handle)
+                let t = this.SeamlessTravelBuffCue.get(s.Id);
+                t || this.SeamlessTravelBuffCue.set(s.Id, t = []), t.push(e), this.Buff2CueMap.delete(s.Handle)
             }
-            this.RemoveBuffByHandle(r.Handle, -1, "无缝加载移除旧buff")
+            this.RemoveBuffByHandle(s.Handle, -1, "无缝加载移除旧buff")
         }
         this.InitBornBuff();
         const f = this.GetCueComponent();
         if (f)
             for (var [, i] of this.SeamlessTravelBuffCue)
-                for (const s of i) s.forEach(t => {
+                for (const r of i) r.forEach(t => {
                     f.RemoveCueByHandle(t)
                 });
         this.SeamlessTravelBuffCue.clear(), this.OnSeamlessTravelingRefreshEnd()
     }
     OnSeamlessTravelingRefreshEnd() {}
 };
-BaseBuffComponent.NoLogBuffSet = new Set([ActiveBuffConfigs_1.DYNAMIC_BUFF_ID, 1101003012, 800080191, 800100003081, 1302121034, 1304700001, 640007016, 1202803014, 1202002003]), BaseBuffComponent.u__ = Stats_1.Stat.Create("BaseBuffComponent.CheckWhenTagChanged"), BaseBuffComponent.d__ = Stats_1.Stat.Create("BaseBuffComponent.CheckWhenBuffChanged"), BaseBuffComponent.Ebr = new Map, BaseBuffComponent.pu_ = Stats_1.Stat.CreateNoFlameGraph("BaseBuffComponent.GetStackableBuff"), BaseBuffComponent.m__ = Stats_1.Stat.Create("BaseBuffComponent.OnBuffStackDecreased"), BaseBuffComponent.C__ = Stats_1.Stat.Create("BaseBuffComponent.OnBuffStackIncreased"), BaseBuffComponent.Sbr = Stats_1.Stat.Create("AddBuff_Cue"), BaseBuffComponent.Wbr = Stats_1.Stat.Create("BaseBuffComponent.BroadcastAddBuffNotify"), __decorate([CombatMessage_1.CombatNet.Listen("yFn", !1)], BaseBuffComponent, "BroadcastAddBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("ev1", !1)], BaseBuffComponent, "BroadcastAddBuffFailedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("i3n", !1)], BaseBuffComponent, "BroadcastBuffStackChangedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("IFn", !1)], BaseBuffComponent, "BroadcastRemoveBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("W7l", !1)], BaseBuffComponent, "BuffDurationNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("d3n", !1)], BaseBuffComponent, "OrderAddBuffS2cNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("C3n", !1)], BaseBuffComponent, "OrderRemoveBuffS2cNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("M3n", !1)], BaseBuffComponent, "OrderRemoveBuffByIdS2cNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("rpm", !1)], BaseBuffComponent, "OrderRemoveBuffByServerIdNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("HFn", !1)], BaseBuffComponent, "OrderAddBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("jFn", !1)], BaseBuffComponent, "OrderRemoveBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("KFn", !1)], BaseBuffComponent, "OrderRemoveBuffByTagsNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("WFn", !1)], BaseBuffComponent, "BroadcastActivateBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("XFf", !1)], BaseBuffComponent, "BroadcastTransformBuffStackNotify", null), BaseBuffComponent = BaseBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(220)], BaseBuffComponent), exports.BaseBuffComponent = BaseBuffComponent;
+BaseBuffComponent.NoLogBuffSet = new Set([ActiveBuffConfigs_1.DYNAMIC_BUFF_ID, 1101003012, 800080191, 800100003081, 1302121034, 1304700001, 640007016, 1202803014, 1202002003]), BaseBuffComponent.u__ = Stats_1.Stat.Create("BaseBuffComponent.CheckWhenTagChanged"), BaseBuffComponent.d__ = Stats_1.Stat.Create("BaseBuffComponent.CheckWhenBuffChanged"), BaseBuffComponent.Ebr = new Map, BaseBuffComponent.pu_ = Stats_1.Stat.CreateNoFlameGraph("BaseBuffComponent.GetStackableBuff"), BaseBuffComponent.m__ = Stats_1.Stat.Create("BaseBuffComponent.OnBuffStackDecreased"), BaseBuffComponent.C__ = Stats_1.Stat.Create("BaseBuffComponent.OnBuffStackIncreased"), BaseBuffComponent.Sbr = Stats_1.Stat.Create("AddBuff_Cue"), BaseBuffComponent.Wbr = Stats_1.Stat.Create("BaseBuffComponent.BroadcastAddBuffNotify"), __decorate([CombatMessage_1.CombatNet.Listen("yFn", !1)], BaseBuffComponent, "BroadcastAddBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("ev1", !1)], BaseBuffComponent, "BroadcastAddBuffFailedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("i3n", !1)], BaseBuffComponent, "BroadcastBuffStackChangedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("IFn", !1)], BaseBuffComponent, "BroadcastRemoveBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("W7l", !1)], BaseBuffComponent, "BuffDurationNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("d3n", !1)], BaseBuffComponent, "OrderAddBuffS2cNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("C3n", !1)], BaseBuffComponent, "OrderRemoveBuffS2cNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("M3n", !1)], BaseBuffComponent, "OrderRemoveBuffByIdS2cNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("rpm", !1)], BaseBuffComponent, "OrderRemoveBuffByServerIdNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("HFn", !1)], BaseBuffComponent, "OrderAddBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("jFn", !1)], BaseBuffComponent, "OrderRemoveBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("KFn", !1)], BaseBuffComponent, "OrderRemoveBuffByTagsNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("WFn", !1)], BaseBuffComponent, "BroadcastActivateBuffNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("U9f", !1)], BaseBuffComponent, "BroadcastTransformBuffStackNotify", null), BaseBuffComponent = BaseBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(222)], BaseBuffComponent), exports.BaseBuffComponent = BaseBuffComponent;
 //# sourceMappingURL=BaseBuffComponent.js.map

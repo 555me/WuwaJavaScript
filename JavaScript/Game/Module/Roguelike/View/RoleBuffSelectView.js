@@ -57,7 +57,7 @@ class RoleBuffSelectView extends RogueSelectBaseView_1.RogueSelectBaseView {
     constructor() {
         super(...arguments), this.ulo = void 0, this.clo = void 0, this.ButtonItem = void 0, this.RoleBuffSelectLayout = void 0, this.m8t = () => {
             var e;
-            this.ulo.RogueGainEntryList.length <= 0 ? ((e = new Protocol_1.Aki.Protocol.c_s).RHn = this.ulo?.Index ?? 0, e.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, Net_1.Net.Call(26444, e, () => {
+            this.ulo.RogueGainEntryList.length <= 0 ? ((e = new Protocol_1.Aki.Protocol.c_s).RHn = this.ulo?.Index ?? 0, e.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, Net_1.Net.Call(17132, e, () => {
                 UiManager_1.UiManager.CloseView(this.Info.Name, this.ulo?.CallBack)
             })) : (e = this.GetRoleBuffSelectItem()) ? (ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = e.RogueGainEntry, RoguelikeController_1.RoguelikeController.RogueChooseDataResultRequest(3)) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 8, "当前没有选中的角色Buff")
         }, this.RefreshBtnEnableClick = () => {

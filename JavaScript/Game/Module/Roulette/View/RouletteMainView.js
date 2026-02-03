@@ -33,6 +33,8 @@ class RouletteMainView extends UiTickViewBase_1.UiTickViewBase {
             1 === t && this.CloseSelf()
         }, this.WXa = () => {
             ControllerHolder_1.ControllerHolder.RouletteController.OpenAssemblyView(this.ts1.RouletteType), this.CloseSelf(!1)
+        }, this.Q7g = () => {
+            this.fpo()
         }
     }
     get pfo() {
@@ -87,12 +89,12 @@ class RouletteMainView extends UiTickViewBase_1.UiTickViewBase {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(10, [19], !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, !1)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Epo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenRouletteSetView, this.WXa);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Epo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenRouletteSetView, this.WXa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RouletteSwitchToggleComponentEmit, this.Q7g);
         var e = this.ts1.GetActionName();
         InputDistributeController_1.InputDistributeController.BindAction(e, this.jXa), this.ts1.AddEventListener()
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Epo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenRouletteSetView, this.WXa);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Epo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenRouletteSetView, this.WXa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RouletteSwitchToggleComponentEmit, this.Q7g);
         var e = this.ts1.GetActionName();
         InputDistributeController_1.InputDistributeController.UnBindAction(e, this.jXa), this.ts1.RemoveEventListener()
     }

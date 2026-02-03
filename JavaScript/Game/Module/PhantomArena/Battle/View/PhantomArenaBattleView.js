@@ -27,8 +27,8 @@ const UE = require("ue"),
     PhantomArenaBattleProxy_1 = require("./PhantomArenaBattleProxy");
 class PhantomArenaBattleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.MSr = void 0, this.DesktopBg = void 0, this.FirstShowDirty = !0, this.DissolveTween = void 0, this.f1f = e => {
-            this.g1f(e)
+        super(...arguments), this.MSr = void 0, this.DesktopBg = void 0, this.FirstShowDirty = !0, this.DissolveTween = void 0, this.puf = e => {
+            this.vuf(e)
         }
     }
     OnRegisterComponent() {
@@ -72,11 +72,11 @@ class PhantomArenaBattleView extends UiViewBase_1.UiViewBase {
             [7, this.MSr.TimeEndClick]
         ]
     }
-    async LFm() {
+    async KNm() {
         var e;
         ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_DesktopCardAll"), await Promise.all([this.SetSpriteAsync(e, this.GetSprite(24), !0), this.SetSpriteAsync(e, this.GetSprite(25), !0)]))
     }
-    async skm() {
+    async Sqm() {
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "OldPnlDesktopBg" : "NewPnlDesktopBg",
             e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
         this.DesktopBg = await this.LoadPrefabAsync(e, this.GetItem(26))
@@ -118,10 +118,10 @@ class PhantomArenaBattleView extends UiViewBase_1.UiViewBase {
         this.MSr.SkillTriggerMask = new PhantomArenaSkillTriggerMask_1.PhantomArenaSkillTriggerMask, this.MSr.SkillTriggerMask.RegisterViewProxy(this.MSr), await this.MSr.SkillTriggerMask.CreateByResourceIdAsync("UiItem_SkillRelease", this.GetItem(6))
     }
     async OnBeforeStartAsync() {
-        this.zDn(), await Promise.all([this.skm(), this.LFm(), this.$i1(), this.Wi1(), this.lU1(), this.rU1(), this.Xeu(), this.wtu(), this.yG1(), this.J31(), this.K81()]), this.MSr.ProcessManager.InitStateMap()
+        this.zDn(), await Promise.all([this.Sqm(), this.KNm(), this.$i1(), this.Wi1(), this.lU1(), this.rU1(), this.Xeu(), this.wtu(), this.yG1(), this.J31(), this.K81()]), this.MSr.ProcessManager.InitStateMap()
     }
     OnStart() {
-        this.DissolveTween = new LguiFloatTween_1.LguiFloatTween, this.DissolveTween.SetCurrentEase(12), this.DissolveTween.BindUpdateTween(this.f1f), this.C1f(!1), this.p1f(!1), this.Ydf(!1), this.MSr.BanButtonClickModule.RegisterButton(this.GetButton(7)), this.MSr.BanButtonClickModule.RegisterButton(this.MSr.CaptionItem.GetCloseBtn()), this.MSr.BanButtonClickModule.RegisterButton(this.MSr.CaptionItem.GetHelpBtn())
+        this.DissolveTween = new LguiFloatTween_1.LguiFloatTween, this.DissolveTween.SetCurrentEase(12), this.DissolveTween.BindUpdateTween(this.puf), this.yuf(!1), this.Suf(!1), this.fgf(!1), this.MSr.BanButtonClickModule.RegisterButton(this.GetButton(7)), this.MSr.BanButtonClickModule.RegisterButton(this.MSr.CaptionItem.GetCloseBtn()), this.MSr.BanButtonClickModule.RegisterButton(this.MSr.CaptionItem.GetHelpBtn())
     }
     OnBeforeShow() {
         this.FirstShowDirty ? this.FirstShowDirty = !1 : this.MSr.Show(!1)
@@ -177,26 +177,26 @@ class PhantomArenaBattleView extends UiViewBase_1.UiViewBase {
         this.GetText(19).SetText(e.toString() + "/" + PhantomArenaDefine_1.LIMIT_BATTLE_CARD_NUM)
     }
     async PlayShowFieldEffect() {
-        await Promise.all([this.nSt(), this.y1f()]);
+        await Promise.all([this.nSt(), this.Euf()]);
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FieldData;
-        AudioSystem_1.AudioSystem.PostEvent(e.FieldAudio), this.p1f(!0), await this.UiViewSequence?.PlaySequenceAsync("FieldRelease", new CustomPromise_1.CustomPromise), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaPlayFieldEffect)
+        AudioSystem_1.AudioSystem.PostEvent(e.FieldAudio), this.Suf(!0), await this.UiViewSequence?.PlaySequenceAsync("FieldRelease", new CustomPromise_1.CustomPromise), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaPlayFieldEffect)
     }
     LockNpcField() {
         this.DissolveTween.PlayTween(PhantomArenaDefine_1.NPC_DISSOLVE_VALUE, 0, PhantomArenaDefine_1.NPC_DISSOLVE_TWEEN_TIME)
     }
     UnlockNpcField() {
-        this.S1f(), this.C1f(!0), this.UiViewSequence?.PlaySequencePurely("FieldReleaseNpc"), this.DissolveTween.PlayTween(0, PhantomArenaDefine_1.NPC_DISSOLVE_VALUE, PhantomArenaDefine_1.NPC_DISSOLVE_TWEEN_TIME)
+        this.Iuf(), this.yuf(!0), this.UiViewSequence?.PlaySequencePurely("FieldReleaseNpc"), this.DissolveTween.PlayTween(0, PhantomArenaDefine_1.NPC_DISSOLVE_VALUE, PhantomArenaDefine_1.NPC_DISSOLVE_TWEEN_TIME)
     }
-    C1f(e) {
+    yuf(e) {
         this.GetUiNiagara(30).SetUIActive(e)
     }
-    Ydf(e) {
+    fgf(e) {
         this.GetUiNiagara(31).SetUIActive(e)
     }
-    p1f(e) {
+    Suf(e) {
         this.GetUiNiagara(29).SetUIActive(e)
     }
-    S1f() {
+    Iuf() {
         var e, t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.FieldData,
             i = this.GetUiNiagara(30);
         StringUtils_1.StringUtils.IsBlank(t.BaseColor) || (e = new UE.LinearColor(UE.Color.FromHex(t.BaseColor)), i.SetNiagaraVarLinearColor("Base_Color", e)), StringUtils_1.StringUtils.IsBlank(t.BackGroundColor) || (e = new UE.LinearColor(UE.Color.FromHex(t.BackGroundColor)), i.SetNiagaraVarLinearColor("Background_Color", e))
@@ -205,7 +205,7 @@ class PhantomArenaBattleView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FieldData;
         e.FieldActivateMaterial && await this.SetTextureCustomMaterialAsync(e.FieldActivateMaterial, this.GetTexture(27)), e.FieldBg && await this.SetTextureAsync(e.FieldBg, this.GetTexture(27))
     }
-    async y1f() {
+    async Euf() {
         var e, t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FieldData,
             i = this.GetUiNiagara(29),
             i = (StringUtils_1.StringUtils.IsBlank(t.BaseColor) || (e = new UE.LinearColor(UE.Color.FromHex(t.BaseColor)), i.SetNiagaraVarLinearColor("Base_Color", e)), StringUtils_1.StringUtils.IsBlank(t.BackGroundColor) || (e = new UE.LinearColor(UE.Color.FromHex(t.BackGroundColor)), i.SetNiagaraVarLinearColor("Background_Color", e)), this.GetUiNiagara(32));
@@ -214,7 +214,7 @@ class PhantomArenaBattleView extends UiViewBase_1.UiViewBase {
     OnGetBlurRootItem() {
         return this.MSr.IsMainInVisible ? this.RootItem : 1 === this.MSr.InPanelInteractType ? this.MSr.ChooseCardPanel.GetRootItem() : 2 === this.MSr.InPanelInteractType ? this.MSr.DiscardPanel.GetRootItem() : this.RootItem
     }
-    g1f(e) {
+    vuf(e) {
         this.GetUiNiagara(30).SetNiagaraVarFloat("Dissolve", e)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {

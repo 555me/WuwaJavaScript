@@ -23,8 +23,8 @@ class TsTaskPatrolWithEvents extends TsTaskAbortImmediatelyBase_1.default {
         var r = e.AiController;
         if (r) {
             const s = r.CharAiDesignComp.Entity,
-                i = (this.PatrolComp = s.GetComponent(49), this.TsSplineId),
-                o = s.GetComponent(49);
+                i = (this.PatrolComp = s.GetComponent(51), this.TsSplineId),
+                o = s.GetComponent(51);
             o && (o.HasPatrolRecord(this.TsSplineId) ? o.ResumePatrol(this.TsSplineId, "PatrolWithEvents") : (r = {
                 DebugMode: !1,
                 UseNearestPoint: this.TsStartWithNearestPoint,

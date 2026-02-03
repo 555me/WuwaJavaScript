@@ -9,6 +9,7 @@ const puerts_1 = require("puerts"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     Global_1 = require("../../../../Global"),
+    ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     InputMappingsDefine_1 = require("../../../../Ui/InputDistribute/InputMappingsDefine"),
     UiLayer_1 = require("../../../../Ui/UiLayer"),
@@ -16,7 +17,9 @@ const puerts_1 = require("puerts"),
     CombineKeyItem_1 = require("../KeyItem/CombineKeyItem");
 class GrapplingHookPoint extends UiPanelBase_1.UiPanelBase {
     constructor(e, t) {
-        super(), this.Due = new UE.VectorDouble, this.S$e = (0, puerts_1.$ref)(void 0), this.R$e = void 0, this.BKf = !0, this.SPe = void 0, this.Qtt = void 0, this.Xht = e => {
+        super(), this.Due = new UE.VectorDouble, this.S$e = (0, puerts_1.$ref)(void 0), this.R$e = void 0, this.Glg = !0, this.SPe = void 0, this.Qtt = void 0, this.Wef = e => {
+            this.xHg()
+        }, this.Xht = e => {
             e && "LevelD" !== e.PlotLevel && "Prompt" !== e.PlotLevel && this.DisableMarker()
         }, this.Yht = e => {
             this.EnableMarker()
@@ -32,32 +35,35 @@ class GrapplingHookPoint extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e;
-        Info_1.Info.IsInTouch() || ((e = this.GetItem(4)).SetUIActive(!1), this.Qtt = new CombineKeyItem_1.CombineKeyItem, this.Qtt.SkipDestroyActor = !0, await this.Qtt.CreateByActorAsync(e.GetOwner()), this.Qtt.RefreshAction(InputMappingsDefine_1.actionMappings.幻象1))
+        Info_1.Info.IsInTouch() || ((e = this.GetItem(4)).SetUIActive(!1), this.Qtt = new CombineKeyItem_1.CombineKeyItem, this.Qtt.SkipDestroyActor = !0, await this.Qtt.CreateByActorAsync(e.GetOwner()))
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.BKf && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 显示交互提示"), this.Qtt?.GetRootItem().SetUIActive(!0)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.Xht), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.Yht)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.Glg && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 显示交互提示"), this.Qtt?.GetRootItem().SetUIActive(!0)), this.xHg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.Xht), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.Yht)
     }
     EnableMarker() {
-        this.BKf || (this.BKf = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 显示交互提示"), this.Qtt?.GetRootItem().SetUIActive(!0))
+        this.Glg || (this.Glg = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 显示交互提示"), this.Qtt?.GetRootItem().SetUIActive(!0))
     }
     DisableMarker() {
-        this.BKf && (this.BKf = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 隐藏交互提示"), this.Qtt?.GetRootItem().SetUIActive(!1))
+        this.Glg && (this.Glg = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 隐藏交互提示"), this.Qtt?.GetRootItem().SetUIActive(!1))
     }
     UpdateHookPointLocation(e) {
         this.Due.Set(e.X, e.Y, e.Z)
     }
     OnBeforeDestroy() {
-        this.SPe && (this.SPe.Clear(), this.SPe = void 0), this.Qtt && (this.Qtt.Destroy(), this.Qtt = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlotNetworkStart, this.Xht) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.Xht), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlotNetworkEnd, this.Yht) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.Yht)
+        this.SPe && (this.SPe.Clear(), this.SPe = void 0), this.Qtt && (this.Qtt.Destroy(), this.Qtt = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlotNetworkStart, this.Xht) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.Xht), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlotNetworkEnd, this.Yht) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.Yht)
     }
     AfterTick() {
         var e;
-        this.BKf && (e = this.elt(this.Due)) && this.Ad(e)
+        this.Glg && (e = this.elt(this.Due)) && this.Ad(e)
     }
     Ad(e) {
         this.RootItem?.SetAnchorOffset(e)
     }
     elt(e) {
         if (UE.GameplayStatics.D_ProjectWorldToScreen(this.R$e, e, this.S$e)) return e = (0, puerts_1.$unref)(this.S$e), UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromViewportToLGUICanvas(e)
+    }
+    xHg() {
+        this.Qtt && (ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? this.Qtt.RefreshAction(InputMappingsDefine_1.actionMappings.载具探索工具) : this.Qtt.RefreshAction(InputMappingsDefine_1.actionMappings.幻象1))
     }
 }
 exports.GrapplingHookPoint = GrapplingHookPoint;

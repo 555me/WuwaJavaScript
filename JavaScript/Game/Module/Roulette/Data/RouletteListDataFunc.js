@@ -13,7 +13,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RouletteListDataBase_1 = require("./RouletteListDataBase");
 class RouletteListDataFunc extends RouletteListDataBase_1.RouletteListDataBase {
     constructor() {
-        super(...arguments), this.LOm = [
+        super(...arguments), this.jGm = [
             [
                 [1], 4, 1
             ],
@@ -38,13 +38,14 @@ class RouletteListDataFunc extends RouletteListDataBase_1.RouletteListDataBase {
             [
                 [8], 11, 1
             ]
-        ], this.Priority = 100, this.Bcc = void 0, this.kcc = [], this.Vbm = new Map, this.EOm = [], this.RouletteType = 1, this.nye = () => {
-            var e, t;
-            ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), (t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) && this.POm(e, t.InstSubType)) : this.AOm()
+        ], this.Priority = 100, this.Bcc = void 0, this.kcc = [], this.Kbm = new Map, this.qGm = [], this.RouletteType = 1, this.nye = () => {
+            var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
+                t = void 0 !== this.Kbm.get(e);
+            ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || t ? (t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) && this.HGm(e, t.InstSubType) : this.$Gm()
         }
     }
     GetRouletteIdList() {
-        return this.IsRouletteReplace() ? this.EOm : this.RouletteIdListServer
+        return this.IsRouletteReplace() ? this.qGm : this.RouletteIdListServer
     }
     GetExtraItemId() {
         return 0
@@ -81,7 +82,7 @@ class RouletteListDataFunc extends RouletteListDataBase_1.RouletteListDataBase {
         return new RouletteMainViewProxy_1.RouletteMainViewProxy
     }
     GetRouletteDataMap() {
-        return this.LOm
+        return this.jGm
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye)
@@ -90,19 +91,19 @@ class RouletteListDataFunc extends RouletteListDataBase_1.RouletteListDataBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye)
     }
     Gcc() {
-        this.kcc.length = 0, this.Vbm.clear();
+        this.kcc.length = 0, this.Kbm.clear();
         for (const e of ConfigManager_1.ConfigManager.RouletteConfig.GetAllFuncReplaceConfig())
             if (0 < e.InstIdList.length)
-                for (const t of e.InstIdList) this.Vbm.set(t, e.Id);
+                for (const t of e.InstIdList) this.Kbm.set(t, e.Id);
             else 0 !== e.InstSubType && this.kcc.push(e.InstSubType)
     }
-    POm(e, t) {
+    HGm(e, t) {
         let i = void 0,
             n = 0;
-        e = this.Vbm.get(e);
-        e ? (i = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncReplaceConfigById(e), n = e) : this.kcc.includes(t) && (i = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncReplaceConfig(t), n = i?.Id ?? 0), 0 !== n && i ? this.Bcc !== n && (this.Bcc = n, i.FuncMenuIdList.length !== RouletteDefine_1.ROULETTE_FUNCTION_IN_USE ? Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "[FunctionRoulette] 替换配置功能轮盘Id数量错误", ["ReplaceId", n]) : (this.EOm.length = 0, this.EOm.push(...i.FuncMenuIdList), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[FunctionRoulette] 功能轮盘进入替换模式", ["ReplaceId", this.Bcc]))) : this.AOm()
+        e = this.Kbm.get(e);
+        e ? (i = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncReplaceConfigById(e), n = e) : this.kcc.includes(t) && (i = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncReplaceConfig(t), n = i?.Id ?? 0), 0 !== n && i ? this.Bcc !== n && (this.Bcc = n, i.FuncMenuIdList.length !== RouletteDefine_1.ROULETTE_FUNCTION_IN_USE ? Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "[FunctionRoulette] 替换配置功能轮盘Id数量错误", ["ReplaceId", n]) : (this.qGm.length = 0, this.qGm.push(...i.FuncMenuIdList), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[FunctionRoulette] 功能轮盘进入替换模式", ["ReplaceId", this.Bcc]))) : this.$Gm()
     }
-    AOm() {
+    $Gm() {
         this.Bcc && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[FunctionRoulette] 功能轮盘退出替换模式", ["LastReplaceId", this.Bcc]), this.Bcc = void 0)
     }
     ifo() {

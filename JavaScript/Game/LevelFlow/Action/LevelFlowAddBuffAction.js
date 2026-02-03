@@ -15,7 +15,7 @@ class LevelFlowAddBuffAction extends LevelFlowActionBase_1.LevelFlowActionBase {
     }
     OnExecute() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0);
-        e ? (e = e.Entity) ? e.GetComponent(183) ? (ControllerHolder_1.ControllerHolder.LevelFlowController.LevelFlowAddBuffRequest(this.jQo), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "实体没有BuffComponent", ["EntityId", this.E0]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "未找到实体", ["EntityId", this.E0]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity加载超时或已被移除", ["EntityId", this.E0]), this.FinishExecute(!1))
+        e ? (e = e.Entity) ? e.GetComponent(185) ? (ControllerHolder_1.ControllerHolder.LevelFlowController.LevelFlowAddBuffRequest(this.jQo), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "实体没有BuffComponent", ["EntityId", this.E0]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "未找到实体", ["EntityId", this.E0]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity加载超时或已被移除", ["EntityId", this.E0]), this.FinishExecute(!1))
     }
     LogExecuteInfo() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["EntityId", this.E0], ["BuffIds", this.jQo.toString()])

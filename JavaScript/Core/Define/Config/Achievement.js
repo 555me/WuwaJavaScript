@@ -43,6 +43,9 @@ class Achievement {
     get ExternalTrophyId() {
         return this.externaltrophyid()
     }
+    get GPExternalTrophyId() {
+        return this.gpexternaltrophyid()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -98,6 +101,11 @@ class Achievement {
     }
     externaltrophyid(t) {
         var i = this.J7.__offset(this.z7, 26),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    gpexternaltrophyid(t) {
+        var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

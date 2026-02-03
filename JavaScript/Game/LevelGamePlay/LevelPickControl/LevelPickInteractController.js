@@ -43,7 +43,7 @@ class LevelPickInteractController extends ControllerBase_1.ControllerBase {
     static EnterPickInteractModel(e, t = !1) {
         var i = e.Chessboard,
             r = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(i);
-        r ? (this.kHa = void 0, this.zOa = !0, this.A6l = 0, this.JOa = t, "Chessboard" === EntitySystem_1.EntitySystem.GetComponent(r.Id, 0)?.GetPbModelConfig()?.EntityType && (r = EntitySystem_1.EntitySystem.GetComponent(r.Id, 146)) && this.YOa(r), UiModel_1.UiModel.IsInMainView ? (UiManager_1.UiManager.OpenView("PickInteractionView"), this.Z7a(e), this.zla()) : (this.Ikl = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe))) : this.kHa || (this.kHa = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelPickInteractController.EnterPickInteractModel", i, () => {
+        r ? (this.kHa = void 0, this.zOa = !0, this.A6l = 0, this.JOa = t, "Chessboard" === EntitySystem_1.EntitySystem.GetComponent(r.Id, 0)?.GetPbModelConfig()?.EntityType && (r = EntitySystem_1.EntitySystem.GetComponent(r.Id, 148)) && this.YOa(r), UiModel_1.UiModel.IsInMainView ? (UiManager_1.UiManager.OpenView("PickInteractionView"), this.Z7a(e), this.zla()) : (this.Ikl = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe))) : this.kHa || (this.kHa = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelPickInteractController.EnterPickInteractModel", i, () => {
             LevelPickInteractController.EnterPickInteractModel(e, t)
         }, 6e4, !1))
     }
@@ -62,7 +62,7 @@ class LevelPickInteractController extends ControllerBase_1.ControllerBase {
     }
     static x6l(e) {
         var t;
-        UiManager_1.UiManager.CloseView("PickInteractionView"), this.zOa || 0 !== this.A6l || e instanceof SceneItemJigsawBaseComponent_1.SceneItemJigsawBaseComponent && (t = new Protocol_1.Aki.Protocol.Mv_, e = e.Entity?.GetComponent(0)?.GetCreatureDataId()) && (t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19620, t, e => {
+        UiManager_1.UiManager.CloseView("PickInteractionView"), this.zOa || 0 !== this.A6l || e instanceof SceneItemJigsawBaseComponent_1.SceneItemJigsawBaseComponent && (t = new Protocol_1.Aki.Protocol.Mv_, e = e.Entity?.GetComponent(0)?.GetCreatureDataId()) && (t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(29570, t, e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "CloseInteractionView RenjuExitMatchedActionResponse", ["ErrorCode", e.G9n])
         }))
     }
@@ -75,7 +75,7 @@ class LevelPickInteractController extends ControllerBase_1.ControllerBase {
                     var t, i = e.GetComponent(29),
                         r = (i && (i.PreLeaveSitDownAction("ExitPickInteractModel"), e = e.GetComponent(3)) && (r = Vector_1.Vector.Create(), t = Vector_1.Vector.Create(), e.ActorForwardProxy.Multiply(50, r), e.ActorLocationProxy.Addition(r, t), e.SetActorLocation(t.ToUeVector(), "LevelPickInteract Leave Chair Offset")), i?.Chair);
                     if (r) {
-                        const n = r.GetComponent(207);
+                        const n = r.GetComponent(209);
                         n && (n.SetInteractionState(!1, "ExitPickInteractModel.Close"), TimerSystem_1.TimerSystem.Delay(() => {
                             n.SetInteractionState(!0, "ExitPickInteractModel.Resume")
                         }, 2e3))

@@ -56,7 +56,7 @@ class DefaultLevelSequencePlayParam {
 exports.DefaultLevelSequencePlayParam = DefaultLevelSequencePlayParam;
 class SimpleLevelSequenceActor {
     constructor(t) {
-        this.bPe = void 0, this.qPe = void 0, this.Oxr = void 0, this.vrf = void 0, this.Tae = void 0, this.GPe = UE.NewArray(UE.Actor), this.NPe = 0, this.OPe = 0, this.kPe = 0, this.FPe = 0, this.VPe = 0, this.HPe = 0, this.jPe = 0, this.WPe = 0, this.KPe = !1, this.QPe = !1, this.XPe = !1, this.$Pe = "", this.qQc = "", this.rT1 = !1, this.oT1 = -1, this.nT1 = 1, this.sT1 = void 0, this.aT1 = 0, this.YPe = !1, this.JPe = !1, this.X2n = !1, this.ZBf = !1, this.zPe = 1, this.exe = void 0, this.txe = !1, this.ixe = 0, this.oxe = 0, this.rxe = !1, this.nxe = 1, this.sxe = !1, this.yrf = void 0, this.Srf = TickSystem_1.TickSystem.InvalidId, this.zLf = !1, this.Fse = void 0, this.fsf = Rotator_1.Rotator.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.Mme = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)), this.sZu = void 0, this.uIn = void 0, this.Otr = void 0, this.hT1 = () => {
+        this.bPe = void 0, this.qPe = void 0, this.Oxr = void 0, this.Onf = void 0, this.Tae = void 0, this.GPe = UE.NewArray(UE.Actor), this.NPe = 0, this.OPe = 0, this.kPe = 0, this.FPe = 0, this.VPe = 0, this.HPe = 0, this.jPe = 0, this.WPe = 0, this.KPe = !1, this.QPe = !1, this.XPe = !1, this.$Pe = "", this.qQc = "", this.rT1 = !1, this.oT1 = -1, this.nT1 = 1, this.sT1 = void 0, this.aT1 = 0, this.YPe = !1, this.JPe = !1, this.X2n = !1, this.HNf = !1, this.zPe = 1, this.exe = void 0, this.txe = !1, this.ixe = 0, this.oxe = 0, this.rxe = !1, this.nxe = 1, this.sxe = !1, this.Gnf = void 0, this.Fnf = TickSystem_1.TickSystem.InvalidId, this.Ekf = !1, this.Fse = void 0, this.Vhf = Rotator_1.Rotator.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.Mme = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)), this.sZu = void 0, this.uIn = void 0, this.Otr = void 0, this.hT1 = () => {
             ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.GetComponent(10)?.GetIsInCinematic() || this.sxe ? this.PlayLevelSequence() : this.XPe || !this.hxe ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark为JumpToEnd或者没有camera轨道", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]), this.PlayLevelSequence()) : (this.YPe ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark非首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]), 1 === this.jPe ? this.lxe(this.ixe, this.VPe, this.NPe, this.OPe, () => {
                 this._xe()
             }, () => {
@@ -65,22 +65,22 @@ class SimpleLevelSequenceActor {
                 this.PlayLevelSequence()
             }))
         }, this.B_e = () => {
-            this.exe = void 0, ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.rxe = !1, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8), this.Srf !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Srf), this.Srf = TickSystem_1.TickSystem.InvalidId), this.yrf && this.yrf.BindSetting.IsBindToTarget() && this.Oxr?.K2_DetachFromActor(1, 1, 1), this.yrf = void 0, this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.SetUiActive(!0)
-        }, this.Mrf = i => {
-            if (this.qPe?.IsValid() && (!this.X2n || this.ZBf)) {
-                this.ZBf = !1, this.qPe.bOverrideInstanceData = !0;
+            this.exe = void 0, ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.rxe = !1, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8), this.Fnf !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Fnf), this.Fnf = TickSystem_1.TickSystem.InvalidId), this.Gnf && this.Gnf.BindSetting.IsBindToTarget() && this.Oxr?.K2_DetachFromActor(1, 1, 1), this.Gnf = void 0, this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.SetUiActive(!0)
+        }, this.Nnf = i => {
+            if (this.qPe?.IsValid() && (!this.X2n || this.HNf)) {
+                this.HNf = !1, this.qPe.bOverrideInstanceData = !0;
                 var t = this.qPe.SequencePlayer;
-                if (this.Tae = Global_1.Global.BaseCharacter, t?.IsValid() && this.Tae?.IsValid() && this.yrf) {
-                    var s = this.yrf.BindSetting;
+                if (this.Tae = Global_1.Global.BaseCharacter, t?.IsValid() && this.Tae?.IsValid() && this.Gnf) {
+                    var s = this.Gnf.BindSetting;
                     if (s.IsBindToTarget()) {
                         this.cz.DeepCopy(s.AttachLocationOffset);
                         var h = FNameUtil_1.FNameUtil.IsNothing(s.AttachSocketName) ? CharacterNameDefines_1.CharacterNameDefines.ROOT : s.AttachSocketName,
                             h = (h.op_Equality(CharacterNameDefines_1.CharacterNameDefines.ROOT) || (h = this.Tae.Mesh.D_GetSocketTransform(h, 2), h = this.Tae.Mesh.D_GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.ROOT, 2).TransformPosition(h.GetLocation()), this.fz.DeepCopy(h), this.cz.AdditionEqual(this.fz)), this.Tae.CharacterActorComponent);
-                        this.cie.DeepCopy(h.ActorRotationProxy), this.cie.Pitch = 0, this.cie.Roll = 0, this.cie.Quaternion(this.e7o), this.e7o.RotateVector(this.cz, this.cz), this.cz.AdditionEqual(h.FloorLocation), this.cie.AdditionEqual(s.AttachRotatorOffset), this.cie.Quaternion(this.e7o), this.yrf.HasLastFrameFloorLocationZ || (this.yrf.HasLastFrameFloorLocationZ = !0, this.yrf.LastFrameFloorLocationZ = this.cz.Z);
-                        let t = this.yrf.LastFrameFloorLocationZ;
-                        Math.abs(t - this.cz.Z) >= this.yrf.SmoothDelta && (t = MathUtils_1.MathUtils.Lerp(t, this.cz.Z, MathUtils_1.MathUtils.Clamp(this.yrf.SmoothFactor * i * MathUtils_1.MathUtils.MillisecondToSecond, 0, 1)), this.yrf.LastFrameFloorLocationZ = t), this.fz.DeepCopy(this.cz), this.fz.Z = t, this.Mme.SetLocation(this.fz.ToUeVector()), this.Mme.SetRotation(this.e7o.ToUeQuat()), this.vrf.TransformOrigin = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(this.Mme)
-                    } else s.IsBindToTargetAndPutWorld() ? (this.cie.DeepCopy(this.yrf.InitPlayerRotator), this.cie.Roll = 0, this.cie.Quaternion(this.e7o), this.e7o.RotateVector(s.SpecificLocationOffset, this.cz), this.cz.AdditionEqual(this.yrf.InitPlayerFloorLocation), this.cie.AdditionEqual(s.SpecificRotatorOffset), this.cie.Quaternion(this.e7o), this.vrf.TransformOriginActor = void 0, this.Mme.SetLocation(this.cz.ToUeVector()), this.Mme.SetRotation(this.e7o.ToUeQuat()), this.vrf.TransformOrigin = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(this.Mme)) : s.IsBindToWorld() && (s.WorldRotation.Quaternion(this.e7o), this.Mme.SetLocation(s.WorldLocation.ToUeVector()), this.Mme.SetRotation(this.e7o.ToUeQuat()), this.vrf.TransformOrigin = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(this.Mme));
-                    this.yrf.PlayedTime += i * MathUtils_1.MathUtils.MillisecondToSecond, t.PlayToSeconds(this.yrf.PlayedTime), this.yrf.DelayUpdateFrame === this.yrf.MaxDelayUpdateFrame && this.fsf.DeepCopy(this.exe.Camera.K2_GetActorRotation()), this.yrf.FollowSetting.IsFollowTarget && this.yrf.DelayUpdateFrame >= this.yrf.MaxDelayUpdateFrame && (this.fz.DeepCopy(this.Tae.CharacterActorComponent.FloorLocation), this.pz.DeepCopy(this.exe.Camera.D_K2_GetActorLocation()), this.fz.SubtractionEqual(this.pz), this.fz.Normalize(), this.fz.Rotation(this.cie), this.fsf.Vector(this.tdc), this.yrf.FollowSetting.IsFollowTargetAngle ? (Quat_1.Quat.FindBetween(this.fz, this.tdc, this.e7o), h = Math.acos(Vector_1.Vector.DotProduct(this.fz, this.tdc)) * MathUtils_1.MathUtils.RadToDeg, t = 1 < (s = this.yrf.FollowSetting.AngleFollowSpeed * i * MathUtils_1.MathUtils.MillisecondToSecond) || s < 0 ? h : h * s, s = MathUtils_1.MathUtils.Clamp(t / h, 0, 1), MathUtils_1.MathUtils.SqLerpVector(this.tdc, this.fz, s, this.fz), this.fz.Rotation(this.fsf)) : this.yrf.FollowSetting.IsFollowTargetPitch ? (t = this.cie.Pitch, h = this.fsf.Pitch, s = MathUtils_1.MathUtils.WrapAngle(t - h), s = 1 < (t = this.yrf.FollowSetting.PitchFollowSpeed * i * MathUtils_1.MathUtils.MillisecondToSecond) || t < 0 ? s : s * t, this.fsf.Pitch = MathUtils_1.MathUtils.WrapAngle(h + s)) : this.yrf.FollowSetting.IsFollowTargetYaw && (t = this.cie.Yaw, h = this.fsf.Yaw, s = MathUtils_1.MathUtils.WrapAngle(t - h), i = 1 < (t = this.yrf.FollowSetting.YawFollowSpeed * i * MathUtils_1.MathUtils.MillisecondToSecond) || t < 0 ? s : s * t, this.fsf.Yaw = MathUtils_1.MathUtils.WrapAngle(h + i)), this.exe.Camera.K2_SetActorRotation(this.fsf.ToUeRotator(), !0)), this.yrf.DelayUpdateFrame++, this.xJf() && (this.zLf = !0, this.StopSequence()), this.yrf.PlayedTime >= this.yrf.TimeLength && (this.zLf = !0, this.StopSequence())
+                        this.cie.DeepCopy(h.ActorRotationProxy), this.cie.Pitch = 0, this.cie.Roll = 0, this.cie.Quaternion(this.e7o), this.e7o.RotateVector(this.cz, this.cz), this.cz.AdditionEqual(h.FloorLocation), this.cie.AdditionEqual(s.AttachRotatorOffset), this.cie.Quaternion(this.e7o), this.Gnf.HasLastFrameFloorLocationZ || (this.Gnf.HasLastFrameFloorLocationZ = !0, this.Gnf.LastFrameFloorLocationZ = this.cz.Z);
+                        let t = this.Gnf.LastFrameFloorLocationZ;
+                        Math.abs(t - this.cz.Z) >= this.Gnf.SmoothDelta && (t = MathUtils_1.MathUtils.Lerp(t, this.cz.Z, MathUtils_1.MathUtils.Clamp(this.Gnf.SmoothFactor * i * MathUtils_1.MathUtils.MillisecondToSecond, 0, 1)), this.Gnf.LastFrameFloorLocationZ = t), this.fz.DeepCopy(this.cz), this.fz.Z = t, this.Mme.SetLocation(this.fz.ToUeVector()), this.Mme.SetRotation(this.e7o.ToUeQuat()), this.Onf.TransformOrigin = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(this.Mme)
+                    } else s.IsBindToTargetAndPutWorld() ? (this.cie.DeepCopy(this.Gnf.InitPlayerRotator), this.cie.Roll = 0, this.cie.Quaternion(this.e7o), this.e7o.RotateVector(s.SpecificLocationOffset, this.cz), this.cz.AdditionEqual(this.Gnf.InitPlayerFloorLocation), this.cie.AdditionEqual(s.SpecificRotatorOffset), this.cie.Quaternion(this.e7o), this.Onf.TransformOriginActor = void 0, this.Mme.SetLocation(this.cz.ToUeVector()), this.Mme.SetRotation(this.e7o.ToUeQuat()), this.Onf.TransformOrigin = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(this.Mme)) : s.IsBindToWorld() && (s.WorldRotation.Quaternion(this.e7o), this.Mme.SetLocation(s.WorldLocation.ToUeVector()), this.Mme.SetRotation(this.e7o.ToUeQuat()), this.Onf.TransformOrigin = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(this.Mme));
+                    this.Gnf.PlayedTime += i * MathUtils_1.MathUtils.MillisecondToSecond, t.PlayToSeconds(this.Gnf.PlayedTime), this.Gnf.DelayUpdateFrame === this.Gnf.MaxDelayUpdateFrame && this.Vhf.DeepCopy(this.exe.Camera.K2_GetActorRotation()), this.Gnf.FollowSetting.IsFollowTarget && this.Gnf.DelayUpdateFrame >= this.Gnf.MaxDelayUpdateFrame && (this.fz.DeepCopy(this.Tae.CharacterActorComponent.FloorLocation), this.pz.DeepCopy(this.exe.Camera.D_K2_GetActorLocation()), this.fz.SubtractionEqual(this.pz), this.fz.Normalize(), this.fz.Rotation(this.cie), this.Vhf.Vector(this.tdc), this.Gnf.FollowSetting.IsFollowTargetAngle ? (Quat_1.Quat.FindBetween(this.fz, this.tdc, this.e7o), h = Math.acos(Vector_1.Vector.DotProduct(this.fz, this.tdc)) * MathUtils_1.MathUtils.RadToDeg, t = 1 < (s = this.Gnf.FollowSetting.AngleFollowSpeed * i * MathUtils_1.MathUtils.MillisecondToSecond) || s < 0 ? h : h * s, s = MathUtils_1.MathUtils.Clamp(t / h, 0, 1), MathUtils_1.MathUtils.SqLerpVector(this.tdc, this.fz, s, this.fz), this.fz.Rotation(this.Vhf)) : this.Gnf.FollowSetting.IsFollowTargetPitch ? (t = this.cie.Pitch, h = this.Vhf.Pitch, s = MathUtils_1.MathUtils.WrapAngle(t - h), s = 1 < (t = this.Gnf.FollowSetting.PitchFollowSpeed * i * MathUtils_1.MathUtils.MillisecondToSecond) || t < 0 ? s : s * t, this.Vhf.Pitch = MathUtils_1.MathUtils.WrapAngle(h + s)) : this.Gnf.FollowSetting.IsFollowTargetYaw && (t = this.cie.Yaw, h = this.Vhf.Yaw, s = MathUtils_1.MathUtils.WrapAngle(t - h), i = 1 < (t = this.Gnf.FollowSetting.YawFollowSpeed * i * MathUtils_1.MathUtils.MillisecondToSecond) || t < 0 ? s : s * t, this.Vhf.Yaw = MathUtils_1.MathUtils.WrapAngle(h + i)), this.exe.Camera.K2_SetActorRotation(this.Vhf.ToUeRotator(), !0)), this.Gnf.DelayUpdateFrame++, this.r0g() && (this.Ekf = !0, this.StopSequence()), this.Gnf.PlayedTime >= this.Gnf.TimeLength && (this.Ekf = !0, this.StopSequence())
                 }
             }
         }, (this.bPe = t).HasBindingTag(CAMERA_TAG, !0) && (this.hxe = !0), this.mxe()
@@ -128,7 +128,7 @@ class SimpleLevelSequenceActor {
     }
     PlaySequence(t) {
         var i = this.qPe?.SequencePlayer?.GetEndTime();
-        this.NPe = t.InTime, this.OPe = t.OutTime, this.Tae = t.Target, this.yrf = t, this.yrf.DelayUpdateFrame = 0, this.yrf.PlayedTime = 0, this.yrf.TimeLength = i ? (i.Time.FrameNumber.Value + i.Time.SubFrame) * i.Rate.Denominator / i.Rate.Numerator : 0, this.zPe = 0, this.JPe = !0, this.ZBf = !0, this.gxe()
+        this.NPe = t.InTime, this.OPe = t.OutTime, this.Tae = t.Target, this.Gnf = t, this.Gnf.DelayUpdateFrame = 0, this.Gnf.PlayedTime = 0, this.Gnf.TimeLength = i ? (i.Time.FrameNumber.Value + i.Time.SubFrame) * i.Rate.Denominator / i.Rate.Numerator : 0, this.zPe = 0, this.JPe = !0, this.HNf = !0, this.gxe()
     }
     PlayToMarkOld(t, i, s, h) {
         this.Cxe(t) && (this.$Pe = t, this.NPe = i, this.FPe = s, this.XPe = h, this.zPe = 1, this.gxe())
@@ -192,7 +192,7 @@ class SimpleLevelSequenceActor {
     PlayLevelSequence() {
         switch (this.zPe) {
             case 0:
-                this.Erf();
+                this.Vnf();
                 break;
             case 1:
             case 2:
@@ -205,9 +205,9 @@ class SimpleLevelSequenceActor {
                 this.GQc(this.XPe)
         }
     }
-    Erf() {
+    Vnf() {
         var t;
-        this.qPe?.IsValid() && (this.qPe.bOverrideInstanceData = !0, (t = this.qPe.SequencePlayer)?.IsValid()) && this.Tae?.IsValid() && this.yrf && (this.Oxr || (this.Oxr = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.Oxr.D_AddComponentByClass(UE.SceneComponent.StaticClass(), !1, this.Oxr.D_GetTransform(), !1)), this.Srf = TickSystem_1.TickSystem.Add(this.Mrf, "SimpleLevelSequenceActor", 4, !1).Id, this.yrf.InitPlayerRotator.DeepCopy(this.Tae.CharacterActorComponent.ActorRotationProxy), this.yrf.InitPlayerFloorLocation.DeepCopy(this.Tae.CharacterActorComponent.FloorLocation), t.Play(), t.SetPlayRate(0), t.Pause(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 57, "LevelSequence默认播放", ["levelSequence", this.bPe.GetName()])
+        this.qPe?.IsValid() && (this.qPe.bOverrideInstanceData = !0, (t = this.qPe.SequencePlayer)?.IsValid()) && this.Tae?.IsValid() && this.Gnf && (this.Oxr || (this.Oxr = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.Oxr.D_AddComponentByClass(UE.SceneComponent.StaticClass(), !1, this.Oxr.D_GetTransform(), !1)), this.Fnf = TickSystem_1.TickSystem.Add(this.Nnf, "SimpleLevelSequenceActor", 4, !1).Id, this.Gnf.InitPlayerRotator.DeepCopy(this.Tae.CharacterActorComponent.ActorRotationProxy), this.Gnf.InitPlayerFloorLocation.DeepCopy(this.Tae.CharacterActorComponent.FloorLocation), t.Play(), t.SetPlayRate(0), t.Pause(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 57, "LevelSequence默认播放", ["levelSequence", this.bPe.GetName()])
     }
     lT1(t, i) {
         if (this.qPe?.IsValid()) {
@@ -242,14 +242,14 @@ class SimpleLevelSequenceActor {
     }
     mxe() {
         var t = new UE.MovieSceneSequencePlaybackSettings,
-            t = (t.bDisableMovementInput = !1, t.bDisableLookAtInput = !1, this.qPe = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0, !1), this.qPe.PlaybackSettings = t, this.qPe.SetSequence(this.bPe), this.vrf = this.qPe.DefaultInstanceData, this.qPe.SequencePlayer);
+            t = (t.bDisableMovementInput = !1, t.bDisableLookAtInput = !1, this.qPe = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0, !1), this.qPe.PlaybackSettings = t, this.qPe.SetSequence(this.bPe), this.Onf = this.qPe.DefaultInstanceData, this.qPe.SequencePlayer);
         t?.IsValid() ? (t.OnPause.Add(this.pxe.bind(this)), t.OnStop.Add(this.vxe.bind(this)), t.OnFinished.Add(this.Mxe.bind(this))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 45, "SimpleLevelSequenceActor 没找到Player")
     }
-    BJf() {
+    o0g() {
         this.Fse?.IsValid() || (this.Fse = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.Fse.bIsSingle = !1, this.Fse.bTraceComplex = !1, this.Fse.bIgnoreSelf = !0, this.Fse.WorldContextObject = GlobalData_1.GlobalData.World, this.Fse.Radius = 10, this.Fse.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Camera))
     }
     vxe() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 33, "SimpleLevelSequenceActor OnSequenceStop", ["levelSequence", this.bPe.GetName()]), this.uIn?.(this.zLf), this.qPe?.IsValid() && !this.XPe && (1 !== this.WPe || this.sxe ? this.Exe() : this.lxe(this.oxe, this.HPe, this.kPe, this.FPe, () => {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 33, "SimpleLevelSequenceActor OnSequenceStop", ["levelSequence", this.bPe.GetName()]), this.uIn?.(this.Ekf), this.qPe?.IsValid() && !this.XPe && (1 !== this.WPe || this.sxe ? this.Exe() : this.lxe(this.oxe, this.HPe, this.kPe, this.FPe, () => {
             ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, void 0, this.WPe)
         }, () => {
             this.Exe()
@@ -368,9 +368,9 @@ class SimpleLevelSequenceActor {
     Resume() {
         this.qPe && (this.X2n = !1, 0 !== this.zPe) && this.qPe.SequencePlayer.Play()
     }
-    xJf() {
+    r0g() {
         var t = Global_1.Global.BaseCharacter;
-        return !!(t?.IsValid() && t.CharacterActorComponent?.Valid && this.exe?.Camera?.IsValid()) && (this.BJf(), this.Fse.ActorsToIgnore.Empty(), this.Fse.ActorsToIgnore.Add(t), this.cz.FromUeVector(this.exe.Camera.D_K2_GetActorLocation()), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse, t.CharacterActorComponent.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse, this.cz), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY))
+        return !!(t?.IsValid() && t.CharacterActorComponent?.Valid && this.exe?.Camera?.IsValid()) && (this.o0g(), this.Fse.ActorsToIgnore.Empty(), this.Fse.ActorsToIgnore.Add(t), this.cz.FromUeVector(this.exe.Camera.D_K2_GetActorLocation()), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse, t.CharacterActorComponent.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse, this.cz), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY))
     }
 }
 exports.default = SimpleLevelSequenceActor;

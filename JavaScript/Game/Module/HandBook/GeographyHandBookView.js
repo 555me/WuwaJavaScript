@@ -63,7 +63,7 @@ class GeographyHandBookView extends UiViewBase_1.UiViewBase {
                 }
             }
             var t = this.yvt?.findIndex(t => t.Id === n.GeographyTabType);
-            this.I6e = t, this.Ivt.SelectToggleByIndex(this.I6e), this.eSf(n)
+            this.I6e = t, this.Ivt.SelectToggleByIndex(this.I6e), this.rIf(n)
         }
     }
     OnRegisterComponent() {
@@ -84,12 +84,12 @@ class GeographyHandBookView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookRead, this.OnHandBookRead), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotoSelect, this.OnGeographyPhotoSelect)
     }
     async OnBeforeStartAsync() {
-        this.QPn(), this.tSf(), await this.InitCommonTabTitle()
+        this.QPn(), this.oIf(), await this.InitCommonTabTitle()
     }
     QPn() {
         this.yvt = ConfigManager_1.ConfigManager.HandBookConfig.GetGeographyTabList()
     }
-    tSf() {
+    oIf() {
         var t = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetGeographyTypeConfigList()),
             t = (t.sort(this.aei), this.pei = t, this.OpenParam);
         if (t && t.SelectedId) {
@@ -101,7 +101,7 @@ class GeographyHandBookView extends UiViewBase_1.UiViewBase {
         if (this.Oqe(), this.Ivt.SelectToggleByIndex(this.I6e), this.KO1 && 0 < this.KO1) {
             const t = ConfigManager_1.ConfigManager.HandBookConfig.GetGeographyHandBookConfig(this.KO1);
             TimerSystem_1.TimerSystem.Next(() => {
-                this.eSf(t, !0), this.KO1 = 0
+                this.rIf(t, !0), this.KO1 = 0
             })
         }
     }
@@ -143,7 +143,7 @@ class GeographyHandBookView extends UiViewBase_1.UiViewBase {
         var t = HandBookController_1.HandBookController.GetCollectProgress(2);
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "RoleExp", t[0], t[1])
     }
-    eSf(e, i = !1) {
+    rIf(e, i = !1) {
         var o = this.GetScrollViewWithScrollbar(3),
             n = this.GenericLayout.GetLayoutItemList(),
             s = n.length;

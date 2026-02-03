@@ -19,7 +19,7 @@ let PlayerTagComponent = PlayerTagComponent_1 = class PlayerTagComponent extends
     constructor() {
         super(...arguments), this.PlayerId = 0, this.TagContainerHasTag = super.HasTag.bind(this), this.OnAnyExactTagChanged = (e, t, o) => {
             if (PlayerTagComponent_1.kc_.Start(), void 0 !== e && o !== t)
-                for (const n of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) n.EntityHandle?.Entity?.GetComponent(215)?.TagContainer.UpdateExactTag(5, e, t - o);
+                for (const n of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) n.EntityHandle?.Entity?.GetComponent(217)?.TagContainer.UpdateExactTag(5, e, t - o);
             PlayerTagComponent_1.kc_.Stop()
         }
     }
@@ -33,7 +33,7 @@ let PlayerTagComponent = PlayerTagComponent_1 = class PlayerTagComponent extends
     OnClear() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 19, "清理编队tag", ["PlayerId", this.PlayerId]);
         for (const e of this.TagContainer.GetAllExactTags())
-            for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) t.EntityHandle?.Entity?.GetComponent(215)?.TagContainer.RemoveExactTag(5, e);
+            for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) t.EntityHandle?.Entity?.GetComponent(217)?.TagContainer.RemoveExactTag(5, e);
         return !0
     }
     GetEntity() {
@@ -43,11 +43,11 @@ let PlayerTagComponent = PlayerTagComponent_1 = class PlayerTagComponent extends
         })?.EntityHandle?.Entity
     }
     GetCurrentTagComponent() {
-        return this.GetEntity()?.GetComponent(215)
+        return this.GetEntity()?.GetComponent(217)
     }
     HasTag(e) {
         return this.GetCurrentTagComponent()?.HasTag(e) ?? !1
     }
 };
-PlayerTagComponent.kc_ = Stats_1.Stat.Create("PlayerTagComponent.OnAnyExactTagChanged"), PlayerTagComponent = PlayerTagComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(210)], PlayerTagComponent), exports.PlayerTagComponent = PlayerTagComponent;
+PlayerTagComponent.kc_ = Stats_1.Stat.Create("PlayerTagComponent.OnAnyExactTagChanged"), PlayerTagComponent = PlayerTagComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(212)], PlayerTagComponent), exports.PlayerTagComponent = PlayerTagComponent;
 //# sourceMappingURL=PlayerTagComponent.js.map

@@ -44,7 +44,7 @@ class AdvanceNoticeSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     OnRefreshView() {
         var e, i, t;
-        this.ActivityBaseData && (e = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingPageInfoByActivityId(this.ActivityBaseData.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.TitleText), this.GetText(5).SetText(e.TitleVersion), i = this.ActivityBaseData.GetUnlockTimeStamp(), i = new Date(i * TimeUtil_1.TimeUtil.InverseMillisecond), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.OpenTimeText, i.getMonth() + 1, i.getDate()), i = this.GetText(7), t = 0 < e.PVLinkId, i.SetUIActive(t), this.GetSprite(2).SetUIActive(!t), this.GetButton(1).RootUIComp.SetUIActive(t), t) && LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.PVText)
+        this.ActivityBaseData && (e = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingPageInfoByActivityId(this.ActivityBaseData.Id), this.SetTextureByPath(e.InscriptionPic, this.GetTexture(8)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.TitleText), this.GetText(5).SetText(e.TitleVersion), i = this.ActivityBaseData.GetUnlockTimeStamp(), i = new Date(i * TimeUtil_1.TimeUtil.InverseMillisecond), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.OpenTimeText, i.getMonth() + 1, i.getDate()), i = this.GetText(7), t = 0 < e.PVLinkId, i.SetUIActive(t), this.GetSprite(2).SetUIActive(!t), this.GetButton(1).RootUIComp.SetUIActive(t), t) && LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.PVText)
     }
 }
 exports.AdvanceNoticeSubView = AdvanceNoticeSubView;

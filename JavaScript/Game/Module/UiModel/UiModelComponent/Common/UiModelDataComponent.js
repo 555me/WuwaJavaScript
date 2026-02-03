@@ -38,7 +38,7 @@ let UiModelDataComponent = class UiModelDataComponent extends UiModelComponentBa
         if (1 === this.Xwr) this.tSa = e;
         else {
             if (this.yne === e) return !1;
-            this.yne = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 58, "设置Ui模型显隐", ["ModelUseWay", this.Owner.UseWay], ["Visible", e]), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelVisibleChange, e)
+            this.yne = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 58, "设置Ui模型显隐", ["ModelUseWay", this.Owner.UseWay], ["Visible", e]), this.Owner.OnVisibleChange(e)
         }
         return !0
     }
@@ -46,7 +46,7 @@ let UiModelDataComponent = class UiModelDataComponent extends UiModelComponentBa
         return this.$wr
     }
     SetDitherEffect(e) {
-        this.$wr = e, EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetDitherEffect, e)
+        this.$wr = e, this.Owner.OnSetDitherEffect(e)
     }
     GetLoadingIconFollowState() {
         return this.kjs

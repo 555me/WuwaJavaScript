@@ -20,8 +20,8 @@ class VehicleAudioEventInfo {
     constructor() {
         this.o6l = 0, this.n6l = 0, this.Xbl = 0, this.Ybl = 0, this.G2l = 0, this.jbl = 0, this.Wbl = 0, this.Qbl = !1, this.s6l = 0, this.a6l = 0, this.h6l = 0, this.l6l = 0, this._6l = void 0, this.Cjo = e => {
             e.FlowIncId === this._6l?.PlotHandle?.Handle && (this._6l.PlotHandle = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] 贡多拉与角色共乘剧情播放结束")
-        }, this.c6l = !1, this.y5_ = 0, this.S5_ = 0, this.M5_ = 0, this.E5_ = 0, this.iQ_ = !1, this.I5_ = void 0, this.T5_ = !1, this.VYm = 0, this.HYm = void 0, this.jYm = e => {
-            e.FlowIncId === this.HYm?.PlotHandle?.Handle && (this.HYm.PlotHandle = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] 摩托车角色共乘剧情播放结束")
+        }, this.c6l = !1, this.y5_ = 0, this.S5_ = 0, this.M5_ = 0, this.E5_ = 0, this.iQ_ = !1, this.I5_ = void 0, this.T5_ = !1, this.CZm = 0, this.pZm = void 0, this.vZm = e => {
+            e.FlowIncId === this.pZm?.PlotHandle?.Handle && (this.pZm.PlotHandle = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] 摩托车角色共乘剧情播放结束")
         }
     }
     Init() {
@@ -165,30 +165,30 @@ class VehicleAudioEventInfo {
         return ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.toString(), void 0, !1)
     }
     RegisterMotorDriveAudioEvent(e, i) {
-        this.HYm && this.RemoveMotorDriveAudioEvent(), this.HYm = {
+        this.pZm && this.RemoveMotorDriveAudioEvent(), this.pZm = {
             RoleId: e,
             RoleCreatureId: i,
             PassengerId: 0,
             PassengerActor: void 0
-        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.jYm), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] 触发与角色共乘", ["roleId", this.HYm.RoleId], ["roleCreatureId", this.HYm.RoleCreatureId]), this.VYm = this.$Ym(e)
+        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.vZm), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] 触发与角色共乘", ["roleId", this.pZm.RoleId], ["roleCreatureId", this.pZm.RoleCreatureId]), this.CZm = this.yZm(e)
     }
     RemoveMotorDriveAudioEvent() {
-        this.HYm && (ModelManager_1.ModelManager.VehicleModel.RemoveKeepDrivingInfo(this.VYm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.jYm), this.u6l(MathUtils_1.MathUtils.MaxFloat, this.HYm), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] 退出摩托车与角色共乘", ["roleId", this.HYm?.RoleId], ["roleCreatureId", this.HYm?.RoleCreatureId]), this.HYm = void 0)
+        this.pZm && (ModelManager_1.ModelManager.VehicleModel.RemoveKeepDrivingInfo(this.CZm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.vZm), this.u6l(MathUtils_1.MathUtils.MaxFloat, this.pZm), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] 退出摩托车与角色共乘", ["roleId", this.pZm?.RoleId], ["roleCreatureId", this.pZm?.RoleCreatureId]), this.pZm = void 0)
     }
     PlayMotorPlotAudioDefault(e) {
-        return !!(ModelManager_1.ModelManager.VehicleModel?.RideSharingInfoMap.size && this.HYm?.PassengerActor?.Owner || (this.WYm(), this.HYm?.PassengerActor)) && this.jq1(e, this.HYm, "Motorcycle")
+        return !!(ModelManager_1.ModelManager.VehicleModel?.RideSharingInfoMap.size && this.pZm?.PassengerActor?.Owner || (this.SZm(), this.pZm?.PassengerActor)) && this.jq1(e, this.pZm, "Motorcycle")
     }
     PlayMotorPlotAudio(e, i) {
-        return !!(ModelManager_1.ModelManager.VehicleModel?.RideSharingInfoMap.size && this.HYm?.PassengerActor?.Owner || (this.WYm(), this.HYm?.PassengerActor)) && this.QYm(e, i, this.HYm)
+        return !!(ModelManager_1.ModelManager.VehicleModel?.RideSharingInfoMap.size && this.pZm?.PassengerActor?.Owner || (this.SZm(), this.pZm?.PassengerActor)) && this.MZm(e, i, this.pZm)
     }
-    WYm() {
+    SZm() {
         var e, i;
-        this.HYm && (i = (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.HYm.RoleCreatureId))?.Entity?.GetComponent(1), e?.Entity && i ? (this.HYm.PassengerActor = i, this.HYm.PassengerId = e.Entity.Id) : (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Vehicle.Audio] 摩托车角色共乘语音事件播放,没有乘客实体", ["roleId", this.HYm.RoleId], ["roleCreatureId", this.HYm.RoleCreatureId]), this.HYm = void 0))
+        this.pZm && (i = (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.pZm.RoleCreatureId))?.Entity?.GetComponent(1), e?.Entity && i ? (this.pZm.PassengerActor = i, this.pZm.PassengerId = e.Entity.Id) : (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Vehicle.Audio] 摩托车角色共乘语音事件播放,没有乘客实体", ["roleId", this.pZm.RoleId], ["roleCreatureId", this.pZm.RoleCreatureId]), this.pZm = void 0))
     }
     CheckMotorState() {
-        return !!ModelManager_1.ModelManager.VehicleModel.IsReadyRiderSharing && !(!ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.size || !this.HYm || !this.HYm.PassengerActor && (this.WYm(), !this.HYm?.PassengerActor))
+        return !!ModelManager_1.ModelManager.VehicleModel.IsReadyRiderSharing && !(!ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.size || !this.pZm || !this.pZm.PassengerActor && (this.SZm(), !this.pZm?.PassengerActor))
     }
-    $Ym(e) {
+    yZm(e) {
         const i = new VehicleModel_1.KeepDrivingAtSpeedCondition([1, MathUtils_1.MathUtils.MaxFloat], () => this.CheckMotorState(), e => {
             this.PlayMotorPlotAudio(e, IAction_1.EGondolaVoiceTriggeredType.KeepMovingByCustomSec) && i.SetConditionTriggered(e)
         }, this.n6l);
@@ -204,12 +204,12 @@ class VehicleAudioEventInfo {
         return ModelManager_1.ModelManager.VehicleModel?.AddKeepDrivingInfo(i) ?? 0
     }
     jq1(e, i, o) {
-        return !!i.PassengerActor?.Owner && !(!(o = this.GetPassengerPlotAudioConfigList(i.RoleId, e, o)) || o.length < 1) && (o = o[0], this.KYm(o, e, i))
+        return !!i.PassengerActor?.Owner && !(!(o = this.GetPassengerPlotAudioConfigList(i.RoleId, e, o)) || o.length < 1) && (o = o[0], this.EZm(o, e, i))
     }
-    QYm(e, i, o) {
-        return !!o.PassengerActor?.Owner && !!(e = this.GetPassengerPlotAudioConfigById(e)) && this.KYm(e, i, o)
+    MZm(e, i, o) {
+        return !!o.PassengerActor?.Owner && !!(e = this.GetPassengerPlotAudioConfigById(e)) && this.EZm(e, i, o)
     }
-    KYm(e, i, o) {
+    EZm(e, i, o) {
         var t = e.PlotFlow && 3 === e.PlotFlow.length,
             r = this.C6l(t, e);
         return 0 === r.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Vehicle.Audio] 共乘角色语音播放失败，没有对应Event配置", ["roleId", o.RoleId], ["type", this.g6l(i)], ["PlotFlow", e.PlotFlow], ["Voice", e.Voice]), !1) : this.u6l(e.Priority, o) ? ModelManager_1.ModelManager.GameAudioModel.CheckAudioProbabilityInfo(o.PassengerId, r, {

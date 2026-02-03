@@ -4,6 +4,11 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MotorDiyConfig = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
     MotorComponentGroupById_1 = require("../../../../Core/Define/ConfigQuery/MotorComponentGroupById"),
+    MotorDecorationsById_1 = require("../../../../Core/Define/ConfigQuery/MotorDecorationsById"),
+    MotorDecorationsPartById_1 = require("../../../../Core/Define/ConfigQuery/MotorDecorationsPartById"),
+    MotorFrameById_1 = require("../../../../Core/Define/ConfigQuery/MotorFrameById"),
+    MotorFramePartById_1 = require("../../../../Core/Define/ConfigQuery/MotorFramePartById"),
+    MotorGeneralPreviewById_1 = require("../../../../Core/Define/ConfigQuery/MotorGeneralPreviewById"),
     MotorLoadProjectAll_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectAll"),
     MotorLoadProjectById_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectById"),
     MotorQualityByQualityId_1 = require("../../../../Core/Define/ConfigQuery/MotorQualityByQualityId"),
@@ -18,11 +23,23 @@ class MotorDiyConfig extends ConfigBase_1.ConfigBase {
     GetMotorStickerPartConfig(o) {
         return MotorStickerPartById_1.configMotorStickerPartById.GetConfig(o)
     }
+    GetMotorDecorationPartConfig(o) {
+        return MotorDecorationsPartById_1.configMotorDecorationsPartById.GetConfig(o)
+    }
+    GetMotorFramePartConfig() {
+        return MotorFramePartById_1.configMotorFramePartById.GetConfig(1)
+    }
     GetMotorQualityConfig(o) {
         return MotorQualityByQualityId_1.configMotorQualityByQualityId.GetConfig(o)
     }
     GetMotorStickerConfig(o) {
         return MotorStickerById_1.configMotorStickerById.GetConfig(o)
+    }
+    GetMotorFrameConfig(o) {
+        return MotorFrameById_1.configMotorFrameById.GetConfig(o)
+    }
+    GetMotorDecorationConfig(o) {
+        return MotorDecorationsById_1.configMotorDecorationsById.GetConfig(o)
     }
     GetMotorComponentGroupConfig(o) {
         return MotorComponentGroupById_1.configMotorComponentGroupById.GetConfig(o)
@@ -33,6 +50,9 @@ class MotorDiyConfig extends ConfigBase_1.ConfigBase {
     }
     GetMotorPresetConfig(o) {
         return MotorLoadProjectById_1.configMotorLoadProjectById.GetConfig(o)
+    }
+    GetMotorGeneralPreviewConfig(o) {
+        return MotorGeneralPreviewById_1.configMotorGeneralPreviewById.GetConfig(o)
     }
 }
 exports.MotorDiyConfig = MotorDiyConfig;

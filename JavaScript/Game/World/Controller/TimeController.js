@@ -34,10 +34,10 @@ class TimeController extends ControllerBase_1.ControllerBase {
     static AddLock(e, t) {
         return this.Qhh.has(e) ? (CombatLog_1.CombatLog.Error("Skill", e, "同一实体重复添加时停，将不被处理"), !1) : (this.Qhh.set(e, {
             StopMove: t
-        }), EntitySystem_1.EntitySystem.Get(e)?.GetComponent(131)?.AddDelayLock("ANS AbsoluteTimeStop Role"), this.Khh(), !0)
+        }), EntitySystem_1.EntitySystem.Get(e)?.GetComponent(133)?.AddDelayLock("ANS AbsoluteTimeStop Role"), this.Khh(), !0)
     }
     static RemoveLock(e) {
-        return !!this.Qhh.delete(e) && (EntitySystem_1.EntitySystem.Get(e)?.GetComponent(131)?.RemoveDelayLock("ANS AbsoluteTimeStop Role"), this.Khh(), !0)
+        return !!this.Qhh.delete(e) && (EntitySystem_1.EntitySystem.Get(e)?.GetComponent(133)?.RemoveDelayLock("ANS AbsoluteTimeStop Role"), this.Khh(), !0)
     }
     static Khh() {
         ModelManager_1.ModelManager.GameModeModel?.IsMulti && this.Qhh.clear();
@@ -86,28 +86,28 @@ class TimeController extends ControllerBase_1.ControllerBase {
     }
     static Jhh(e, t) {
         this.Zll.add(e);
-        (e.Entity?.GetComponent(131))?.AddPauseLock("ANS AbsoluteTimeStop monster");
-        var r = e.Entity?.GetComponent(46);
+        (e.Entity?.GetComponent(133))?.AddPauseLock("ANS AbsoluteTimeStop monster");
+        var r = e.Entity?.GetComponent(48);
         t ? r?.AddPauseLock("ANS AbsoluteTimeStop monster") : r?.RemovePauseLock("ANS AbsoluteTimeStop monster"), BulletUtil_1.BulletUtil.FrozenCharacterBullet(e.Id)
     }
     static zhh(e) {
-        this.Zll.delete(e), (e.Entity?.GetComponent(131))?.RemovePauseLock("ANS AbsoluteTimeStop monster"), (e.Entity?.GetComponent(46))?.RemovePauseLock("ANS AbsoluteTimeStop monster"), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(e.Id)
+        this.Zll.delete(e), (e.Entity?.GetComponent(133))?.RemovePauseLock("ANS AbsoluteTimeStop monster"), (e.Entity?.GetComponent(48))?.RemovePauseLock("ANS AbsoluteTimeStop monster"), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(e.Id)
     }
     static AddTimeStopRequestLock(e) {
-        return this.OVf.has(e) ? (CombatLog_1.CombatLog.Error("Skill", e, "同一实体重复添加副本时停请求，将不被处理"), !1) : (this.OVf.add(e), 1 === this.OVf.size && this.GVf(), !0)
+        return this.VXf.has(e) ? (CombatLog_1.CombatLog.Error("Skill", e, "同一实体重复添加副本时停请求，将不被处理"), !1) : (this.VXf.add(e), 1 === this.VXf.size && this.HXf(), !0)
     }
     static RemoveTimeStopRequestLock(e) {
-        return !!this.OVf.delete(e) && (0 === this.OVf.size && this.FVf(), !0)
+        return !!this.VXf.delete(e) && (0 === this.VXf.size && this.jXf(), !0)
     }
-    static GVf() {
+    static HXf() {
         Time_1.Time.SetFlowTimeDilation(0);
-        for (const e of ModelManager_1.ModelManager.CreatureModel?.GetAllEntities() ?? []) e.IsInit && ((e.Entity?.GetComponent(183))?.AddPauseLock("ANS AbsoluteTimeStop"), this.NVf.add(e));
+        for (const e of ModelManager_1.ModelManager.CreatureModel?.GetAllEntities() ?? []) e.IsInit && ((e.Entity?.GetComponent(185))?.AddPauseLock("ANS AbsoluteTimeStop"), this.$Xf.add(e));
         FormationAttributeController_1.FormationAttributeController.AddPauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !0)
     }
-    static FVf() {
+    static jXf() {
         Time_1.Time.SetFlowTimeDilation(ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation);
-        for (const e of this.NVf)(e.Entity?.GetComponent(183))?.RemovePauseLock("ANS AbsoluteTimeStop");
-        this.NVf.clear(), FormationAttributeController_1.FormationAttributeController.RemovePauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !1)
+        for (const e of this.$Xf)(e.Entity?.GetComponent(185))?.RemovePauseLock("ANS AbsoluteTimeStop");
+        this.$Xf.clear(), FormationAttributeController_1.FormationAttributeController.RemovePauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !1)
     }
 }
 exports.TimeController = TimeController, (_a = TimeController).vP_ = 0, TimeController.VBe = 0, TimeController.FBe = void 0, TimeController.nye = () => {
@@ -125,11 +125,11 @@ exports.TimeController = TimeController, (_a = TimeController).vP_ = 0, TimeCont
     _a.TimeCheck(t, r, i, o, e)
 }, TimeController.TimeCheckRequest = () => {
     var e;
-    Net_1.Net.IsServerConnected() && ((e = Protocol_1.Aki.Protocol.WCs.create()).D6n = Time_1.Time.WorldTime, Info_1.Info.IsBuildDevelopmentOrDebug ? e.A6n = Time_1.Time.TimeDilation * UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.World) : e.A6n = Time_1.Time.TimeDilation, e.U6n = Time_1.Time.FlowTimeDilation, Net_1.Net.Call(21575, e, e => {
+    Net_1.Net.IsServerConnected() && ((e = Protocol_1.Aki.Protocol.WCs.create()).D6n = Time_1.Time.WorldTime, Info_1.Info.IsBuildDevelopmentOrDebug ? e.A6n = Time_1.Time.TimeDilation * UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.World) : e.A6n = Time_1.Time.TimeDilation, e.U6n = Time_1.Time.FlowTimeDilation, Net_1.Net.Call(20186, e, e => {
         var t, r, i, o;
         e && (t = MathUtils_1.MathUtils.LongToNumber(e.D6n), r = MathUtils_1.MathUtils.LongToNumber(e.pGs), i = MathUtils_1.MathUtils.LongToNumber(e.SGs), o = MathUtils_1.MathUtils.LongToNumber(e.QL_), e = MathUtils_1.MathUtils.LongToNumber(e.MGs), _a.TimeCheck(t, r, i, o, e))
     }))
 }, TimeController.Qhh = new Map, TimeController.Zll = new Set, TimeController.$hh = !1, TimeController.NYs = e => {
     _a.$hh && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e))?.Valid && _a.Jhh(e, !0)
-}, TimeController.NVf = new Set, TimeController.OVf = new Set;
+}, TimeController.$Xf = new Set, TimeController.VXf = new Set;
 //# sourceMappingURL=TimeController.js.map

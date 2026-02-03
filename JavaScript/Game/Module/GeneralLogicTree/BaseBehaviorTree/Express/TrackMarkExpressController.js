@@ -7,6 +7,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
+    LevelGeneralContextDefine_1 = require("../../../../LevelGamePlay/LevelGeneralContextDefine"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -41,6 +42,9 @@ class TrackMarkExpressController {
     }
     CreateMapMarks() {
         for (var [, e] of this.JQt) e.CreateMapMarks()
+    }
+    UpdateLevelPlayConditionalMarks() {
+        for (var [, e] of this.JQt) e.UpdateLevelPlayConditionalMark()
     }
     UpdateOnNodeStatusChange(e, t, i) {
         var r = t.TrackTarget;
@@ -94,7 +98,7 @@ class TrackMarkExpressController {
 exports.TrackMarkExpressController = TrackMarkExpressController;
 class NodeTrackMark {
     constructor(e, t, i, r, s, a) {
-        switch (this.eXt = e, this.$mt = t, this.Yut = i, this.Jut = r, this._jf = s, this.MarkRange = 0, this.RangeMarkShowDis = 0, this.zQt = [], this.RDc = void 0, this.ZQt = new Map, this.tXt = new Map, this.iXt = new Map, this.oXt = new Map, this.rXt = !1, this.nXt = !1, this.sXt = (e, t) => {
+        switch (this.eXt = e, this.$mt = t, this.Yut = i, this.Jut = r, this.Tig = s, this.Lo = a, this.MarkRange = 0, this.RangeMarkShowDis = 0, this.zQt = [], this.RDc = void 0, this.ZQt = new Map, this.tXt = new Map, this.iXt = new Map, this.oXt = new Map, this.rXt = !1, this.nXt = !1, this.sXt = (e, t) => {
                 this.ZQt.size && (e = this.ZQt.get(e)) && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), this.eXt?.IsOccupied || this.eXt?.IsTracking && (e.EntityId = t, t = this.hXt(e.DungeonId, e, "CaptureVisions", e.ConfigIndex), ModelManager_1.ModelManager.MapModel.SetTrackMark(this.MarkType, t, !0)))
             }, this.aXt = e => {
                 var t;
@@ -103,17 +107,30 @@ class NodeTrackMark {
                 t === this.$mt && i === this.Jut && (this.tXt.set(r, s), this.DefaultMapMarkId ? (i = this.tXt.get(this.DefaultMapMarkId)) !== this.eXt.ContainTag(13) && (i ? this.eXt.AddTag(13) : this.eXt.RemoveTag(13), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RangeTrackStateChanged, t)) : this.eXt.RemoveTag(13))
             }, a.TrackType.Type) {
             case "Locations":
-                for (const o of a.TrackType.Locations) this.zQt.push(Vector_1.Vector.Create(o.X ?? 0, o.Y ?? 0, o.Z ?? 0));
+                for (const _ of a.TrackType.Locations) this.zQt.push(Vector_1.Vector.Create(_.X ?? 0, _.Y ?? 0, _.Z ?? 0));
                 this.RDc = a.TrackType.GravityDirection;
                 break;
             case "Entities":
-                for (const h of a.TrackType.EntityIds) this.zQt.push(h);
+                for (const l of a.TrackType.EntityIds) this.zQt.push(l);
                 break;
             case "CaptureVisions":
-                for (const _ of a.TrackType.VisionDropEntities) {
-                    var n = new TrackVision;
-                    n.VisionOwnerId = _, this.zQt.push(n)
+                for (const c of a.TrackType.VisionDropEntities) {
+                    var o = new TrackVision;
+                    o.VisionOwnerId = c, this.zQt.push(o)
                 }
+                break;
+            case "LevelPlay":
+                var n = a.TrackType.OutOfRangeTrackPos,
+                    n = Vector_1.Vector.Create(n.X ?? 0, n.Y ?? 0, n.Z ?? 0);
+                for (const f of a.TrackType.ConditionTrackPosList ?? []) {
+                    var h = LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(this.eXt?.BtType, this.eXt?.TreeIncId, this.eXt?.TreeConfigId);
+                    if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(f.Condition, void 0, h)) {
+                        h = f.TrackPos, h = Vector_1.Vector.Create(h.X ?? 0, h.Y ?? 0, h.Z ?? 0);
+                        this.zQt.push(h);
+                        break
+                    }
+                }
+                0 === this.zQt.length && this.zQt.push(n)
         }
         this.MarkRange = a.Range ?? 0, this.RangeMarkShowDis = a.ViewRange || 1.3 * a.Range, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TaskRangeTrackStateChange, this.egt)
     }
@@ -155,6 +172,9 @@ class NodeTrackMark {
     EnableTrack(e) {
         this.rXt && (e ? (this.CreateMapMarks(), this.CXt(!0), this.eXt?.IsOccupied && this.OnExpressOccupied()) : this.eXt.MapMarkResident ? this.CXt(!1) : this._Xt())
     }
+    ForceSetAllMarksVisible(e) {
+        for (var [, t] of this.oXt) MapController_1.MapController.ForceSetMarkVisible(this.MarkType, t, e)
+    }
     GetWorldMapTrackPositions() {
         if (0 !== this.oXt.size) {
             var e, t = new Map;
@@ -184,10 +204,26 @@ class NodeTrackMark {
                 a && (s = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r, a.MapConfigId)?.AreaId ?? 0);
                 break;
             case "CaptureVisions":
-                var n, a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
-                a && (n = r, s = ModelManager_1.ModelManager.CreatureModel.GetEntityData(n.EntityId, a.MapConfigId)?.AreaId ?? 0)
+                var o, a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
+                a && (o = r, s = ModelManager_1.ModelManager.CreatureModel.GetEntityData(o.EntityId, a.MapConfigId)?.AreaId ?? 0)
         }
         return s
+    }
+    UpdateLevelPlayConditionalMark() {
+        if ("LevelPlay" === this.Lo.TrackType.Type) {
+            this.zQt.length = 0;
+            var e = this.Lo.TrackType.OutOfRangeTrackPos,
+                e = Vector_1.Vector.Create(e.X ?? 0, e.Y ?? 0, e.Z ?? 0);
+            for (const i of this.Lo.TrackType.ConditionTrackPosList ?? []) {
+                var t = LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(this.eXt?.BtType, this.eXt?.TreeIncId, this.eXt?.TreeConfigId);
+                if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition, void 0, t)) {
+                    t = i.TrackPos, t = Vector_1.Vector.Create(t.X ?? 0, t.Y ?? 0, t.Z ?? 0);
+                    this.zQt.push(t);
+                    break
+                }
+            }
+            0 === this.zQt.length && this.zQt.push(e)
+        }
     }
     OnExpressOccupied() {
         if (0 !== this.oXt.size)
@@ -228,22 +264,26 @@ class NodeTrackMark {
             s = this.dXt(t);
         let a = void 0;
         "number" == typeof s && (a = s);
-        s = new MapDefine_1.QuestMarkCreateInfo({
-            TrackTarget: s,
-            MarkConfigId: 0 !== this._jf ? this._jf : this.eXt.TaskMarkTableId,
-            MarkType: this.MarkType,
-            MarkId: 0,
-            TrackSource: this.TrackSource,
-            TreeId: this.$mt,
-            NodeId: this.Jut,
-            AreaId: i,
-            EntityConfigId: a,
-            Gravity: this.ADc(e),
-            MapAndDungeonInfo: {
-                DungeonId: e
-            }
-        }), i = ModelManager_1.ModelManager.MapModel.CreateMapMark(s);
-        return this.oXt.set(r, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "行为树添加追踪标记", ["行为树Id", this.Yut], ["节点Id", this.Jut], ["追踪目标副本Id", e], ["追踪目标", t], ["标记Id", i]), i
+        var o = this.eXt.BoundParentTreeId ?? 0n,
+            n = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(o)?.BindingExpressionHolder?.GetNodeIdByLevelPlayConfigId(this.Yut) ?? 0,
+            s = new MapDefine_1.QuestMarkCreateInfo({
+                TrackTarget: s,
+                MarkConfigId: 0 !== this.Tig ? this.Tig : this.eXt.TaskMarkTableId,
+                MarkType: this.MarkType,
+                MarkId: 0,
+                TrackSource: this.TrackSource,
+                TreeId: 0n !== o ? o : this.$mt,
+                NodeId: 0 !== n ? n : this.Jut,
+                AreaId: i,
+                EntityConfigId: a,
+                Gravity: this.ADc(e),
+                MapAndDungeonInfo: {
+                    DungeonId: e
+                },
+                IsBoundToParentQuest: this.eXt.IsTrackBoundToParent
+            }),
+            o = ModelManager_1.ModelManager.MapModel.CreateMapMark(s);
+        return this.oXt.set(r, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "行为树添加追踪标记", ["行为树Id", this.Yut], ["节点Id", this.Jut], ["追踪目标副本Id", e], ["追踪目标", t], ["标记Id", o]), o
     }
     dXt(e) {
         return e instanceof TrackVision ? e.EntityId : e
@@ -261,7 +301,7 @@ class NodeTrackMark {
         ModelManager_1.ModelManager.MapModel.RemoveMapMark(this.MarkType, e), TrackController_1.TrackController.EndTrack(this.TrackSource, e), this.oXt.delete(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "行为树删除追踪标记", ["行为树Id", this.Yut], ["节点Id", this.Jut], ["markId", e])
     }
     CXt(e) {
-        if (e && this.eXt.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst) switch (this.eXt.OnlineType) {
+        if (this.eXt.IsTrackBoundToParent && this.Ghg(), e && this.eXt.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst) switch (this.eXt.OnlineType) {
             case "Hang":
             case "Local":
                 if (ModelManager_1.ModelManager.GameModeModel.IsMulti) return
@@ -289,8 +329,8 @@ class NodeTrackMark {
                             IsInTrackRange: this.eXt.ContainTag(13),
                             IsSubTrack: this.eXt.IsNeedScaledTrackMark(this.Jut),
                             TaskMarkConfigId: s.MarkConfigId,
-                            WeakTrack: 0 !== this._jf
-                        }, TrackController_1.TrackController.StartTrack(a))
+                            WeakTrack: 0 !== this.Tig
+                        }, this.eXt.IsTrackBoundToParent ? this.Fhg(a) : TrackController_1.TrackController.StartTrack(a))
                     }
                 } else TrackController_1.TrackController.EndTrack(this.TrackSource, r);
             else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "BehaviorTree:创建追踪标记时找不到地图标记数据", ["行为树Id", this.Yut], ["节点Id", this.Jut], ["markId", r])
@@ -301,21 +341,21 @@ class NodeTrackMark {
         var s = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
             a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(s);
         if (a) {
-            var n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.DungeonId);
-            if (n) {
+            var o = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.DungeonId);
+            if (o) {
                 if (s === this.DungeonId) return a.InstSubType, [s, r];
-                var o = a.InstSubType,
-                    h = n.InstSubType;
+                var n = a.InstSubType,
+                    h = o.InstSubType;
                 let e = void 0,
                     t = 0;
-                switch (o) {
+                switch (n) {
                     case 13:
-                        13 === h ? (e = r, t = this.DungeonId) : (_ = n.EntranceEntities)?.length && (e = _[0].EntranceEntityId, t = _[0].DungeonId);
+                        13 === h ? (e = r, t = this.DungeonId) : (_ = o.EntranceEntities)?.length && (e = _[0].EntranceEntityId, t = _[0].DungeonId);
                         break;
                     case 12:
                         if (0 === i) {
                             if (13 !== h) {
-                                var _ = n.EntranceEntities;
+                                var _ = o.EntranceEntities;
                                 if (!_?.length) break;
                                 e = _[0].EntranceEntityId, t = _[0].DungeonId;
                                 break
@@ -330,7 +370,7 @@ class NodeTrackMark {
                         if (1 !== i)
                             if (13 === h) t = this.DungeonId, e = r;
                             else {
-                                _ = n.EntranceEntities;
+                                _ = o.EntranceEntities;
                                 if (!_?.length) break;
                                 t = _[0].DungeonId, e = _[0].EntranceEntityId
                             }
@@ -361,6 +401,14 @@ class NodeTrackMark {
     }
     mXt(e, t, i) {
         return e.MapId === t && (e.TrackTarget instanceof Vector_1.Vector && i instanceof Vector_1.Vector ? e.TrackTarget.Equality(i) : e.TrackTarget === i)
+    }
+    Fhg(e) {
+        var t;
+        this.eXt.IsTrackBoundToParent && (t = this.eXt.BoundParentTreeId, (t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t))?.BindingExpressionHolder) && (t.BindingExpressionHolder.BindingMapTrackDataCache.has(this.Yut) || t.BindingExpressionHolder.BindingMapTrackDataCache.set(this.Yut, new Map), (t = t.BindingExpressionHolder.BindingMapTrackDataCache.get(this.Yut)).has(this.Jut) || t.set(this.Jut, []), t.get(this.Jut).push(e))
+    }
+    Ghg() {
+        var e;
+        this.eXt.IsTrackBoundToParent && (e = this.eXt.BoundParentTreeId, (e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e))?.BindingExpressionHolder) && e.BindingExpressionHolder.BindingMapTrackDataCache.has(this.Yut) && e.BindingExpressionHolder.BindingMapTrackDataCache.get(this.Yut).delete(this.Jut)
     }
 }
 //# sourceMappingURL=TrackMarkExpressController.js.map

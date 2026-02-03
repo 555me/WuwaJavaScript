@@ -35,10 +35,10 @@ class CiacconaGalController extends ControllerBase_1.ControllerBase {
         0 !== ModelManager_1.ModelManager.CiacconaGalModel.DataUpdateMask && (CiacconaGalController.j4c(ModelManager_1.ModelManager.CiacconaGalModel.DataUpdateMask), ModelManager_1.ModelManager.CiacconaGalModel.DataUpdateMask = 0)
     }
     static q4c() {
-        Net_1.Net.Register(21602, CiacconaGalController.H4c), Net_1.Net.Register(25673, CiacconaGalController.$4c), Net_1.Net.Register(18508, CiacconaGalController.W4c), Net_1.Net.Register(20323, CiacconaGalController.Q4c), Net_1.Net.Register(15361, CiacconaGalController.K4c)
+        Net_1.Net.Register(28864, CiacconaGalController.H4c), Net_1.Net.Register(21532, CiacconaGalController.$4c), Net_1.Net.Register(28949, CiacconaGalController.W4c), Net_1.Net.Register(19910, CiacconaGalController.Q4c), Net_1.Net.Register(26046, CiacconaGalController.K4c)
     }
     static F4c() {
-        Net_1.Net.UnRegister(21602), Net_1.Net.UnRegister(25673), Net_1.Net.UnRegister(18508), Net_1.Net.UnRegister(20323), Net_1.Net.UnRegister(15361)
+        Net_1.Net.UnRegister(28864), Net_1.Net.UnRegister(21532), Net_1.Net.UnRegister(28949), Net_1.Net.UnRegister(19910), Net_1.Net.UnRegister(26046)
     }
     static j4c(a) {
         1 & a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaChapterDataUpdate), 2 & a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaInspirationDataUpdate), 4 & a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaRewardDataUpdate), 8 & a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaEndingDataUpdate), 16 & a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaActivityStateUpdate);
@@ -129,27 +129,27 @@ class CiacconaGalController extends ControllerBase_1.ControllerBase {
     }
     static async RequestFinishChapterSubEnding(a, e, t) {
         var r = new Protocol_1.Aki.Protocol.O3c,
-            a = (r.w6n = a, r.g4c = e, r.u4c = t, await Net_1.Net.CallAsync(19763, r));
-        a && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 29083)
+            a = (r.w6n = a, r.g4c = e, r.u4c = t, await Net_1.Net.CallAsync(28678, r));
+        a && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 26970)
     }
     static async RequestUnlockChoice(a, e, t) {
         var r = ModelManager_1.ModelManager.CiacconaGalModel.GetChoiceDataById(t);
-        !r || !r.NeedInspiration || ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(a).InspirationCount < r.RequiredInspiration || ((r = new Protocol_1.Aki.Protocol.N3c).w6n = a, r.g4c = e, r.l4c = t, (a = await Net_1.Net.CallAsync(16728, r)) && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 26333))
+        !r || !r.NeedInspiration || ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(a).InspirationCount < r.RequiredInspiration || ((r = new Protocol_1.Aki.Protocol.N3c).w6n = a, r.g4c = e, r.l4c = t, (a = await Net_1.Net.CallAsync(15806, r)) && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 21299))
     }
     static async RequestGetSubEndingReward(a, e, t) {
         var r = new Protocol_1.Aki.Protocol.G3c,
-            a = (r.w6n = a, r.g4c = e, r.u4c = t, await Net_1.Net.CallAsync(24338, r));
-        a && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 15644)
+            a = (r.w6n = a, r.g4c = e, r.u4c = t, await Net_1.Net.CallAsync(23175, r));
+        a && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 17489)
     }
     static async RequestGetActivityEndingReward(a, e) {
         var t = new Protocol_1.Aki.Protocol.j3c,
-            a = (t.w6n = a, t.u4c = e, await Net_1.Net.CallAsync(21243, t));
-        a && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 17208)
+            a = (t.w6n = a, t.u4c = e, await Net_1.Net.CallAsync(27927, t));
+        a && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 19596)
     }
     static async RequestGetActivityProgressReward(a, e) {
         var t = new Protocol_1.Aki.Protocol.$3c,
-            a = (t.w6n = a, t.N6n = e, await Net_1.Net.CallAsync(18001, t));
-        a && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 19130)
+            a = (t.w6n = a, t.N6n = e, await Net_1.Net.CallAsync(16235, t));
+        a && a.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 21834)
     }
     static ReportEnterChapterEntryView(a) {
         a && (a = new LogReportDefine_1.CiacconaEnterMainViewLogEvent(a), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(a))

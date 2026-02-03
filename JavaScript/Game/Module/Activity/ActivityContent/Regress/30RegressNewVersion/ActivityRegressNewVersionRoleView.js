@@ -20,23 +20,23 @@ const UE = require("ue"),
     POOL_ITEM_PADDING = 15;
 class ActivityRegressNewVersionRoleView extends ActivityRegressMainSubViewBase_1.ActivityRegressMainSubViewBase {
     constructor() {
-        super(...arguments), this.e4f = void 0, this.j2e = void 0, this.t4f = void 0, this.i4f = [], this.ebl = void 0, this.wDf = new Map, this.PDf = void 0, this.LDf = void 0, this.wqo = () => {
+        super(...arguments), this.c$f = void 0, this.j2e = void 0, this.d$f = void 0, this.m$f = [], this.ebl = void 0, this.hOf = new Map, this.lOf = void 0, this.aOf = void 0, this.wqo = () => {
             var i = new PoolScrollItem;
-            return i.OnClickToggleCallBack = this.r4f, i
-        }, this.r4f = (i, e) => {
-            i && this.t4f !== i && (this.t4f = i, this.ebl?.SetToggleState(0), this.ebl = e, this.Og())
-        }, this.o4f = () => {
-            ActivityRegressController_1.ActivityRegressController.OpenGameIntroductionByRoleId(this.t4f.PreviewIdList[0])
+            return i.OnClickToggleCallBack = this.f$f, i
+        }, this.f$f = (i, e) => {
+            i && this.d$f !== i && (this.d$f = i, this.ebl?.SetToggleState(0), this.ebl = e, this.Og())
+        }, this.g$f = () => {
+            ActivityRegressController_1.ActivityRegressController.OpenGameIntroductionByRoleId(this.d$f.PreviewIdList[0])
         }, this.Wpa = () => {
-            var i, e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(this.t4f.Id),
+            var i, e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(this.d$f.Id),
                 e = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e.GachaId);
             e ? (i = UiManager_1.UiManager.IsViewOpen("ActivityRegressNewVersionMainView"), UiManager_1.UiManager.OpenView("GachaMainView", e.Id), UiManager_1.UiManager.CloseView(i ? "ActivityRegressNewVersionMainView" : "ActivityRegressMainView"), UiManager_1.UiManager.CloseView("CommonActivityView")) : this.$Oe()
         }, this.wwe = () => {
             var i;
-            !this.t4f || (i = this.i4f.indexOf(this.t4f)) <= 0 || (this.e4f?.GetScrollItemByIndex(--i))?.SelectedToggle()
+            !this.d$f || (i = this.m$f.indexOf(this.d$f)) <= 0 || (this.c$f?.GetScrollItemByIndex(--i))?.SelectedToggle()
         }, this.Pwe = () => {
             var i;
-            !this.t4f || (i = this.i4f.indexOf(this.t4f)) >= this.i4f.length - 1 || (this.e4f?.GetScrollItemByIndex(++i))?.SelectedToggle()
+            !this.d$f || (i = this.m$f.indexOf(this.d$f)) >= this.m$f.length - 1 || (this.c$f?.GetScrollItemByIndex(++i))?.SelectedToggle()
         }
     }
     OnRegisterComponent() {
@@ -53,7 +53,7 @@ class ActivityRegressNewVersionRoleView extends ActivityRegressMainSubViewBase_1
             [9, UE.UIText],
             [10, UE.UIText]
         ], this.BtnBindInfo = [
-            [5, this.o4f],
+            [5, this.g$f],
             [6, this.Wpa],
             [3, this.wwe],
             [4, this.Pwe]
@@ -65,35 +65,35 @@ class ActivityRegressNewVersionRoleView extends ActivityRegressMainSubViewBase_1
         await this.j2e.CreateThenShowByActorAsync(i.GetOwner()), await ControllerHolder_1.ControllerHolder.GachaController.GachaInfoRequestAsync()
     }
     OnStart() {
-        super.OnStart(), this.e4f = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.wqo), this.i4f = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpPool(), this.e4f.RefreshByData(this.i4f, () => {
-            this.e4f?.GetScrollItemByIndex(0)?.SelectedToggle()
+        super.OnStart(), this.c$f = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.wqo), this.m$f = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpPool(), this.c$f.RefreshByData(this.m$f, () => {
+            this.c$f?.GetScrollItemByIndex(0)?.SelectedToggle()
         });
-        var i = this.e4f.ContentItem,
+        var i = this.c$f.ContentItem,
             e = i.Width,
             t = i.GetChildComponent(0).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).GetWidth() + POOL_ITEM_PADDING;
-        e <= t * this.i4f.length && (i.SetAnchorAlign(1, 2), i.SetWidth(t * this.i4f.length))
+        e <= t * this.m$f.length && (i.SetAnchorAlign(1, 2), i.SetWidth(t * this.m$f.length))
     }
     Og() {
         var i, e;
-        this.t4f && (this.j2e?.Update(this.t4f.PreviewIdList[0]), i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(this.t4f.Id)) && (this.SetTextureByPath(i.UnderBgTexturePath, this.GetTexture(7)), e = this.t4f.UiType) && (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), e.TypeText), this.GetText(9).SetText(this.t4f.Title), e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(this.t4f.Id), (e = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e.GachaId)) ? 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.t4f)) && (e = e - TimeUtil_1.TimeUtil.GetServerTime(), e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Text_GachaRemainingTime_Text", e.CountDownText), this.n4f(), this.UDf(i.SpinePrefabResource, 0 < i.TrialRoleId ? i.TrialRoleId : i.Id)) : this.$Oe())
+        this.d$f && (this.j2e?.Update(this.d$f.PreviewIdList[0]), i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(this.d$f.Id)) && (this.SetTextureByPath(i.UnderBgTexturePath, this.GetTexture(7)), e = this.d$f.UiType) && (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), e.TypeText), this.GetText(9).SetText(this.d$f.Title), e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(this.d$f.Id), (e = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e.GachaId)) ? 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.d$f)) && (e = e - TimeUtil_1.TimeUtil.GetServerTime(), e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Text_GachaRemainingTime_Text", e.CountDownText), this.C$f(), this.cOf(i.SpinePrefabResource, 0 < i.TrialRoleId ? i.TrialRoleId : i.Id)) : this.$Oe())
     }
-    async UDf(i, e) {
-        StringUtils_1.StringUtils.IsBlank(i) ? await this.HDf() : await this.jDf(i, e);
-        for (var [t, s] of this.wDf) s.SetUiActive(t === e);
-        this.PDf?.UpdateByRoleId(e)
+    async cOf(i, e) {
+        StringUtils_1.StringUtils.IsBlank(i) ? await this.MOf() : await this.EOf(i, e);
+        for (var [t, s] of this.hOf) s.SetUiActive(t === e);
+        this.lOf?.UpdateByRoleId(e)
     }
-    async jDf(i, e) {
-        let t = this.wDf.get(e);
+    async EOf(i, e) {
+        let t = this.hOf.get(e);
         var s;
-        t || (t = new NewPlayerSupportRoleSpineItem_1.NewPlayerSupportRoleSpineItem, s = this.GetItem(8), await t.CreateThenShowByResourceIdAsync(i, s), this.wDf.set(e, t)), this.PDf = t
+        t || (t = new NewPlayerSupportRoleSpineItem_1.NewPlayerSupportRoleSpineItem, s = this.GetItem(8), await t.CreateThenShowByResourceIdAsync(i, s), this.hOf.set(e, t)), this.lOf = t
     }
-    async HDf() {
+    async MOf() {
         var i, e;
-        this.LDf || (i = new NewPlayerSupportRoleCommonItem_1.NewPlayerSupportRoleCommonItem, e = this.GetItem(8), await i.CreateThenShowByResourceIdAsync("UiItem_BaseGachaPool", e), this.LDf = i), this.PDf = this.LDf
+        this.aOf || (i = new NewPlayerSupportRoleCommonItem_1.NewPlayerSupportRoleCommonItem, e = this.GetItem(8), await i.CreateThenShowByResourceIdAsync("UiItem_BaseGachaPool", e), this.aOf = i), this.lOf = this.aOf
     }
-    n4f() {
+    C$f() {
         var i;
-        this.t4f && ((i = this.i4f.indexOf(this.t4f)) <= 0 ? this.GetButton(3).RootUIComp.SetUIActive(!1) : this.GetButton(3).RootUIComp.SetUIActive(!0), i >= this.i4f.length - 1 ? this.GetButton(4).RootUIComp.SetUIActive(!1) : this.GetButton(4).RootUIComp.SetUIActive(!0))
+        this.d$f && ((i = this.m$f.indexOf(this.d$f)) <= 0 ? this.GetButton(3).RootUIComp.SetUIActive(!1) : this.GetButton(3).RootUIComp.SetUIActive(!0), i >= this.m$f.length - 1 ? this.GetButton(4).RootUIComp.SetUIActive(!1) : this.GetButton(4).RootUIComp.SetUIActive(!0))
     }
     $Oe() {
         UiManager_1.UiManager.IsViewOpen("ActivityRegressMainView") && UiManager_1.UiManager.CloseView("ActivityRegressMainView"), UiManager_1.UiManager.IsViewOpen("ActivityRegressNewVersionMainView") && UiManager_1.UiManager.CloseView("ActivityRegressNewVersionMainView")
@@ -102,8 +102,8 @@ class ActivityRegressNewVersionRoleView extends ActivityRegressMainSubViewBase_1
 exports.ActivityRegressNewVersionRoleView = ActivityRegressNewVersionRoleView;
 class PoolScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.s4f = void 0, this.OnClickToggleCallBack = void 0, this.kqe = () => {
-            this.OnClickToggleCallBack?.(this.s4f, this.GetExtendToggle(0))
+        super(...arguments), this.p$f = void 0, this.OnClickToggleCallBack = void 0, this.kqe = () => {
+            this.OnClickToggleCallBack?.(this.p$f, this.GetExtendToggle(0))
         }
     }
     OnRegisterComponent() {
@@ -118,7 +118,7 @@ class PoolScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(i, e, t) {
         var s = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(i.Id);
-        s && (this.s4f = i, this.SetSpriteByPath(s.TagNotSelectedSpritePath, this.GetSprite(1), !0), this.GetText(2).SetText(i.Title))
+        s && (this.p$f = i, this.SetSpriteByPath(s.TagNotSelectedSpritePath, this.GetSprite(1), !0), this.GetText(2).SetText(i.Title))
     }
     SelectedToggle() {
         this.GetExtendToggle(0).SetToggleStateForce(1, !0)

@@ -22,7 +22,7 @@ const UE = require("ue"),
     autoNitrogenTagId = -904464547;
 class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
     constructor() {
-        super(...arguments), this.mii = !0, this.uRl = !0, this.Rhm = !1, this.Rjt = !1, this.bld = !1, this.yni = 0, this.Eii = 0, this.Sii = 1, this.dii = [], this.Mni = 0, this.Sni = 0, this.gii = new UE.Rotator(0, 0, 0), this.x2f = !1, this.xii = void 0, this.uAl = void 0, this.Pni = (t, i, s) => {
+        super(...arguments), this.mii = !0, this.uRl = !0, this.Rhm = !1, this.Rjt = !1, this.bld = !1, this.yni = 0, this.Eii = 0, this.Sii = 1, this.dii = [], this.Mni = 0, this.Sni = 0, this.gii = new UE.Rotator(0, 0, 0), this.l5f = !1, this.xii = void 0, this.uAl = void 0, this.Pni = (t, i, s) => {
             this.xni()
         }, this.bni = (t, i, s) => {
             this.xni()
@@ -32,14 +32,14 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
             this.Rjt !== i && (this.Rjt = i, this.wke(), this.Lri())
         }, this.Yst = (t, i) => {
             this.bld !== i && (this.bld = i, this.Lri())
-        }, this.B2f = !1, this.k2f = !1, this.Ruc = void 0, this.Auc = 0, this.CJm = void 0, this.q2f = void 0, this.O2f = !1, this.G2f = !1, this.MotorcycleTagTaskList = [], this.Duc = t => {
-            this.Uuc(), this.F2f(), this.Buc()
-        }, this.sJm = t => {
-            this.F2f(), this.Buc()
-        }, this.N2f = (t, i) => {
-            this.O2f = i, this.Buc()
-        }, this.V2f = (t, i) => {
-            this.G2f = i, this.Buc()
+        }, this._5f = !1, this.u5f = !1, this.Ruc = void 0, this.Auc = 0, this.rtf = void 0, this.c5f = void 0, this.d5f = !1, this.m5f = !1, this.MotorcycleTagTaskList = [], this.Duc = t => {
+            this.Uuc(), this.f5f(), this.Buc()
+        }, this.Wef = t => {
+            this.f5f(), this.Buc()
+        }, this.g5f = (t, i) => {
+            this.d5f = i, this.Buc()
+        }, this.C5f = (t, i) => {
+            this.m5f = i, this.Buc()
         }
     }
     GetResourceId() {
@@ -65,7 +65,7 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
     }
     OnStart() {
         for (let t = 0; t < PRELOAD_SINGLE_STRENGTH_ITEM_COUNT; t++) this.bii(0 === t);
-        this.yni = CommonParamById_1.configCommonParamById.GetIntConfig("LowEndurancePercent") / CommonDefine_1.RATE_10000, this.Eii = CommonParamById_1.configCommonParamById.GetIntConfig("MotorcycleSingleStrengthValue"), this.Sii = CommonParamById_1.configCommonParamById.GetIntConfig("MotorcycleMaxSingleStrengthItemCount"), this.InitTweenAnim(7), this.InitTweenAnim(8), super.OnStart(), this.x2f = !1, this.GetItem(9).SetAlpha(0), this.Uuc(!0), this.F2f(), this.Buc(!0), this.xni(!0)
+        this.yni = CommonParamById_1.configCommonParamById.GetIntConfig("LowEndurancePercent") / CommonDefine_1.RATE_10000, this.Eii = CommonParamById_1.configCommonParamById.GetIntConfig("MotorcycleSingleStrengthValue"), this.Sii = CommonParamById_1.configCommonParamById.GetIntConfig("MotorcycleMaxSingleStrengthItemCount"), this.InitTweenAnim(7), this.InitTweenAnim(8), super.OnStart(), this.l5f = !1, this.GetItem(9).SetAlpha(0), this.Uuc(!0), this.f5f(), this.Buc(!0), this.xni(!0)
     }
     async OnBeforeHideAsync() {
         this.uAl ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("HudUnit", 17, "重复隐藏摩托车体力条") : (this.Gii(), this.uAl = new CustomPromise_1.CustomPromise, this.xii = TimerSystem_1.TimerSystem.Delay(() => {
@@ -73,13 +73,13 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
         }, CLOSE_ANIM_TIME, MotorcycleStrengthItem.Xii), await this.uAl.Promise)
     }
     OnBeforeDestroy() {
-        this.Gii(), this.H2f(), super.OnBeforeDestroy()
+        this.Gii(), this.p5f(), super.OnBeforeDestroy()
     }
     OnAddEvents() {
-        FormationAttributeController_1.FormationAttributeController.AddValueListener(14, this.Pni), FormationAttributeController_1.FormationAttributeController.AddMaxListener(14, this.bni), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorcycleAutoAcceleratorSettingChanged, this.Duc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorcycleAutoNitrogenSettingChanged, this.Duc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.sJm)
+        FormationAttributeController_1.FormationAttributeController.AddValueListener(14, this.Pni), FormationAttributeController_1.FormationAttributeController.AddMaxListener(14, this.bni), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorcycleAutoAcceleratorSettingChanged, this.Duc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorcycleAutoNitrogenSettingChanged, this.Duc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef)
     }
     OnRemoveEvents() {
-        FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14, this.Pni), FormationAttributeController_1.FormationAttributeController.RemoveMaxListener(14, this.bni), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorcycleAutoAcceleratorSettingChanged, this.Duc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorcycleAutoNitrogenSettingChanged, this.Duc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.sJm)
+        FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14, this.Pni), FormationAttributeController_1.FormationAttributeController.RemoveMaxListener(14, this.bni), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorcycleAutoAcceleratorSettingChanged, this.Duc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorcycleAutoNitrogenSettingChanged, this.Duc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef)
     }
     OnAddEntityEvents() {
         var t;
@@ -133,7 +133,7 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
         var t = !this.bld && (this.Rjt || this.Rhm && !this.uRl),
             i = !this.bld && this.Ruc.GetTargetVisible(),
             i = t || i;
-        this.SetActive(i), this.x2f && !t ? (this.x2f = !1, this.StopTweenAnim(7), this.PlayTweenAnim(8)) : !this.x2f && t && (this.x2f = !0, this.StopTweenAnim(8), this.PlayTweenAnim(7)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "摩托车体力条显隐", ["visible", i], ["IsHideTag", this.bld], ["IsLock", this.Rjt], ["IsDriving", this.Rhm], ["IsFullState", this.uRl])
+        this.SetActive(i), this.l5f && !t ? (this.l5f = !1, this.StopTweenAnim(7), this.PlayTweenAnim(8)) : !this.l5f && t && (this.l5f = !0, this.StopTweenAnim(8), this.PlayTweenAnim(7)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "摩托车体力条显隐", ["visible", i], ["IsHideTag", this.bld], ["IsLock", this.Rjt], ["IsDriving", this.Rhm], ["IsFullState", this.uRl])
     }
     wke() {
         this.GetItem(6)?.SetUIActive(this.Rjt)
@@ -146,11 +146,11 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
     }
     Uuc(t = !1) {
         var i = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
-        this.B2f === i.AutoAcceleratorSettingEnable && this.k2f === i.AutoNitrogenSettingEnable || (this.B2f = i.AutoAcceleratorSettingEnable, this.k2f = i.AutoNitrogenSettingEnable, this.B2f) || this.k2f || this.kuc(0, 0, t)
+        this._5f === i.AutoAcceleratorSettingEnable && this.u5f === i.AutoNitrogenSettingEnable || (this._5f = i.AutoAcceleratorSettingEnable, this.u5f = i.AutoNitrogenSettingEnable, this._5f) || this.u5f || this.kuc(0, 0, t)
     }
-    F2f() {
+    f5f() {
         var t;
-        this.CJm = void 0, this.ClearMotorcycleTagTask(), (this.B2f || this.k2f) && (t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData).IsDriving && (this.CJm = t.MotorcycleEntityHandle, this.CJm?.Valid ? (this.q2f = this.CJm.Entity.GetComponent(215), this.O2f = this.q2f?.HasTag(autoAcceleratorTagId) ?? !1, this.G2f = this.q2f?.HasTag(autoNitrogenTagId) ?? !1, this.ListenForMotorcycleTagAddOrRemove(this.q2f, autoAcceleratorTagId, this.N2f), this.ListenForMotorcycleTagAddOrRemove(this.q2f, autoNitrogenTagId, this.V2f)) : this.q2f = void 0)
+        this.rtf = void 0, this.ClearMotorcycleTagTask(), (this._5f || this.u5f) && (t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData).IsDriving && (this.rtf = t.MotorcycleEntityHandle, this.rtf?.Valid ? (this.c5f = this.rtf.Entity.GetComponent(217), this.d5f = this.c5f?.HasTag(autoAcceleratorTagId) ?? !1, this.m5f = this.c5f?.HasTag(autoNitrogenTagId) ?? !1, this.ListenForMotorcycleTagAddOrRemove(this.c5f, autoAcceleratorTagId, this.g5f), this.ListenForMotorcycleTagAddOrRemove(this.c5f, autoNitrogenTagId, this.C5f)) : this.c5f = void 0)
     }
     ListenForMotorcycleTagAddOrRemove(t, i, s) {
         t = t.ListenForTagAddOrRemove(i, s);
@@ -161,11 +161,11 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
         this.MotorcycleTagTaskList.length = 0
     }
     Buc(t = !1) {
-        if (this.B2f || this.k2f) {
-            var i = this.CJm?.Entity?.GetComponent(264);
+        if (this._5f || this.u5f) {
+            var i = this.rtf?.Entity?.GetComponent(264);
             if (i) {
-                if (this.k2f) {
-                    if (this.G2f) return void this.kuc(4, 1, t);
+                if (this.u5f) {
+                    if (this.m5f) return void this.kuc(4, 1, t);
                     var s = i.GetNitroBoostInfo();
                     if (s) {
                         var e = s.GetDuration(),
@@ -173,8 +173,8 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
                         if (0 < s) return void this.kuc(3, s / e, t)
                     }
                 }
-                if (this.B2f) {
-                    if (this.O2f) return void this.kuc(2, 1, t);
+                if (this._5f) {
+                    if (this.d5f) return void this.kuc(2, 1, t);
                     s = i.GetHoldThrottleInfo();
                     if (s) {
                         e = s.GetDuration(), i = s.GetCurrentTime();
@@ -188,8 +188,8 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
     kuc(t, i = 0, s = !1) {
         this.Ruc && (this.Auc === t ? 3 === this.Auc ? this.Ruc.SetPercentNitrogen(i) : 1 === this.Auc && this.Ruc.SetPercentAccelerator(i) : (this.Auc = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "摩托车体力条自动油门氮气状态切换", ["state", t]), 0 === t ? this.Ruc.SetVisible(!1) : (this.Ruc.SetVisible(!0), this.Ruc.SetNitrogen(t = 4 === t || 3 === t), t ? this.Ruc.SetPercentNitrogen(i) : this.Ruc.SetPercentAccelerator(i)), s || this.Lri()))
     }
-    H2f() {
-        this.ClearMotorcycleTagTask(), this.CJm = void 0, this.q2f = void 0
+    p5f() {
+        this.ClearMotorcycleTagTask(), this.rtf = void 0, this.c5f = void 0
     }
 }(exports.MotorcycleStrengthItem = MotorcycleStrengthItem).Xii = Stats_1.Stat.Create("MotorcycleStrengthCloseAnim");
 //# sourceMappingURL=MotorcycleStrengthItem.js.map

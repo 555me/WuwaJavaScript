@@ -34,7 +34,7 @@ class MascotCollectBookMascotPanel extends UiPanelBase_1.UiPanelBase {
                 this.bId = !0
             })
         }, this.v6e = () => {
-            this.bId && this.IYm()
+            this.bId && this.WJm()
         }
     }
     OnRegisterComponent() {
@@ -115,7 +115,7 @@ class MascotCollectBookMascotPanel extends UiPanelBase_1.UiPanelBase {
     CloseWithSequence() {
         this.yvm.PlaySequence("Close")
     }
-    IYm() {
+    WJm() {
         this.bId = !1, this.P5d.Refresh(this.P5d.Data, !0, 0), this._$c(), this.yvm.PlaySequence("Stamp")
     }
 }

@@ -13,7 +13,7 @@ class SkinRewardData {
 exports.SkinRewardData = SkinRewardData;
 class SkinRewardItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
     constructor() {
-        super(...arguments), this.Mne = 0
+        super(...arguments), this.Mne = 0, this.OnClickRecommendSkinButtonCallback = () => {}
     }
     OnRefresh(e, r, t) {
         this.Refresh(e)
@@ -36,7 +36,7 @@ class SkinRewardItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGr
         return !1
     }
     OnExtendToggleClicked() {
-        ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Mne, !1)
+        ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Mne, !1), this.OnClickRecommendSkinButtonCallback(this.Mne)
     }
 }
 exports.SkinRewardItemGrid = SkinRewardItemGrid;

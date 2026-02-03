@@ -12,9 +12,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     RoleDevWeaponViewItemDataFactory_1 = require("../WeaponPage/Data/RoleDevWeaponViewItemDataFactory");
 class RoleDevViewModel {
     constructor() {
-        this.nud = [], this.byd = [], this.lud = void 0, this._ud = void 0, this.uud = void 0, this.cud = void 0, this.HEd = {
-            DevPropsList: []
-        }, this.sMm = new Set, this.yMm = new Map, this.SMm = new Map, this.Qbm = new Map
+        this.nud = [], this.byd = [], this.lud = void 0, this._ud = void 0, this.uud = void 0, this.cud = void 0, this.sMm = new Set, this.EMm = new Map, this.IMm = new Map, this.oRm = new Map
     }
     InitHotRoleDataList() {
         this.byd.length = 0;
@@ -40,31 +38,25 @@ class RoleDevViewModel {
         this.lud = RoleDevRoleViewItemDataFactory_1.RoleDevRoleViewItemDataFactory.Create(e), this._ud = RoleDevWeaponViewItemDataFactory_1.RoleDevWeaponViewItemDataFactory.Create(e, this), this.cud = RoleDevSkillViewItemDataFactory_1.RoleDevSkillViewItemDataFactory.Create(e, this), this.uud = RoleDevPhantomViewItemDataFactory_1.RoleDevPhantomViewItemDataFactory.Create(e, this), this.sMm.add(e)
     }
     GetRoleSkillPlanState(e) {
-        var t = this.yMm.get(e);
+        var t = this.EMm.get(e);
         return void 0 === t ? RoleDevUtils_1.RoleDevUtils.GetDefaultSkillPlanByRoleId(e) : t
     }
     SetRoleSkillPlanState(e, t) {
-        this.yMm.set(e, t)
+        this.EMm.set(e, t)
     }
     GetRoleWeaponTabType(e) {
-        e = this.SMm.get(e);
+        e = this.IMm.get(e);
         return void 0 === e ? 0 : e
     }
     SetRoleWeaponTabType(e, t) {
-        this.SMm.set(e, t)
+        this.IMm.set(e, t)
     }
     GetRoleRecommendFetterGroupId(e) {
-        e = this.Qbm.get(e);
+        e = this.oRm.get(e);
         return void 0 === e ? 0 : e
     }
     SetRoleRecommendFetterGroupId(e, t) {
-        this.Qbm.set(e, t)
-    }
-    InitRoleDevelopConfigData(e) {
-        this.HEd = e
-    }
-    get DevPropsList() {
-        return this.HEd.DevPropsList
+        this.oRm.set(e, t)
     }
     get RoleDataList() {
         return this.nud

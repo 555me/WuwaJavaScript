@@ -15,7 +15,7 @@ class AimPart {
         this.OwnerCharacter = this.OwnerBase, this.BoneNameString = t.BoneName, this.Offset.DeepCopy(t.Offset), this.IgnoreCollisionBoneName = t.忽略的骨骼碰撞, this.BoneName = new UE.FName(this.BoneNameString), this.RadiusIn = t.RadiusIn, this.RadiusOut = t.RadiusOut, this.RadiusOutOnStart = t.RadiusOutOnStart, this.MobileCorrect = t.MobileCorrect, this.GamePadCorrect = t.GamePadCorrect
     }
     InitSceneItem(t) {
-        this.SceneItemHit = this.OwnerBase.Entity.GetComponent(163), this.BoneNameString = t.BoneName ?? "", this.Offset.X = t.Offset.X ?? 0, this.Offset.Y = t.Offset.Y ?? 0, this.Offset.Z = t.Offset.Z ?? 0, this.BoneName = new UE.FName(this.BoneNameString), this.RadiusIn = t.RadiusIn, this.RadiusOut = t.RadiusOut, this.RadiusOutOnStart = t.RadiusOutOnStart, this.MobileCorrect = t.MobileCorrect, this.GamePadCorrect = t.GamePadCorrect
+        this.SceneItemHit = this.OwnerBase.Entity.GetComponent(165), this.BoneNameString = t.BoneName ?? "", this.Offset.X = t.Offset.X ?? 0, this.Offset.Y = t.Offset.Y ?? 0, this.Offset.Z = t.Offset.Z ?? 0, this.BoneName = new UE.FName(this.BoneNameString), this.RadiusIn = t.RadiusIn, this.RadiusOut = t.RadiusOut, this.RadiusOutOnStart = t.RadiusOutOnStart, this.MobileCorrect = t.MobileCorrect, this.GamePadCorrect = t.GamePadCorrect
     }
     GetRadius(t) {
         let i = t ? this.RadiusOutOnStart : this.RadiusOut;

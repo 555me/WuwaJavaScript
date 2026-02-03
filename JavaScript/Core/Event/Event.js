@@ -56,7 +56,7 @@ class Event {
         return !0
     }
     Emit(t, ...e) {
-        if (this.cK(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 1, "事件重复派发，请检查事件链是否产生循环调用", ["name", this.rK[t]], ["emittingEventInArray", [...this.AF_.entries()].filter(t => 0 !== t[1]).map(t => t[0])], ["emittingEventInSet", this.PF_]), !1;
+        if (this.IsEmitting(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 1, "事件重复派发，请检查事件链是否产生循环调用", ["name", this.rK[t]], ["emittingEventInArray", [...this.AF_.entries()].filter(t => 0 !== t[1]).map(t => t[0])], ["emittingEventInSet", this.PF_]), !1;
         this.mK(t, !0);
         var i = this.LCu.get(t);
         i && (r = i.GetHandlesByParam(e[0])) && (this.wCu(t, r, i, ...e), 0 === r.size) && i.DeleteHandlesByParam(e[0]);
@@ -113,7 +113,7 @@ class Event {
     YW(t, e, i) {
         if (void 0 === this.rK[t]) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 1, "事件名不存在，请检查事件名是否正确", ["name", t]), !1;
         e = this.UCu(t, e);
-        if (!this.cK(t)) return this.fK(t, e, i);
+        if (!this.IsEmitting(t)) return this.fK(t, e, i);
         var n = this.nK.get(t),
             r = this._K.get(t);
         if (n && n.has(e)) return r && r.has(e) ? (r.delete(e), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 1, "事件已存在，请检查同一个事件名同一个处理函数的注册逻辑", ["name", this.rK[t]]), !1);
@@ -133,7 +133,7 @@ class Event {
         return n.set(e, i), !0
     }
     O7(t, e) {
-        if (!this.cK(t)) return this.gK(t, e);
+        if (!this.IsEmitting(t)) return this.gK(t, e);
         var i = this.nK.get(t),
             n = this.uK.get(t);
         if (!i || !i.has(e)) return n && n.has(e) ? (n.delete(e), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 1, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name", this.rK[t]]), !1);
@@ -144,7 +144,7 @@ class Event {
         var i = this.nK.get(t);
         return i && i.delete(e) ? (0 === i.size && this.nK.delete(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 1, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name", this.rK[t]]), !1)
     }
-    cK(t) {
+    IsEmitting(t) {
         return t >= this.RF_ || t < 0 ? this.xF_(t) : 0 !== this.AF_[t]
     }
     xF_(t) {
@@ -176,7 +176,7 @@ class Event {
         if (void 0 === this.rK[t]) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "事件名不存在，请检查事件名是否正确", ["name", t]), !1;
         e = this.UCu(t, e);
         let r = this.LCu.get(t);
-        if (r || (r = new EventConditionListener_1.ConditionListener, this.LCu.set(t, r)), !this.cK(t)) return this.PCu(t, r, e, i, n);
+        if (r || (r = new EventConditionListener_1.ConditionListener, this.LCu.set(t, r)), !this.IsEmitting(t)) return this.PCu(t, r, e, i, n);
         if (r.Has(n, e)) {
             const s = r.RemoveFromPendingMoveHandles(n, e);
             return s || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "条件事件已存在，请检查同一个事件名同一个处理函数的注册逻辑", ["name", this.rK[t]]), s
@@ -192,7 +192,7 @@ class Event {
         return !!e && this.xCu(t, e, i)
     }
     xCu(t, e, i) {
-        if (!this.cK(t)) return this.ACu(t, i, e);
+        if (!this.IsEmitting(t)) return this.ACu(t, i, e);
         var n = this.LCu.get(t);
         if (!n) return !0;
         if (!n.Has(i, e)) {

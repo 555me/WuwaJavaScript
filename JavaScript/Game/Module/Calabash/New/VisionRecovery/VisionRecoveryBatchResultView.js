@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.VisionRecoveryBatchResultView = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../../Core/Common/Log"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
     ItemController_1 = require("../../../Item/ItemController"),
@@ -33,7 +34,7 @@ class VisionRecoveryBatchResultView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e, i = this.OpenParam;
-        void 0 === i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Calabash", 58, "VisionRecoveryBatchResultView responseData为空") : (this.c3a = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.m3a, this.GetItem(0).GetOwner()), this.qWt = new GenericLayout_1.GenericLayout(this.GetGridLayout(4), this.m3a, this.GetItem(0).GetOwner()), e = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionRecoverySortPhantomItemList(i.bMs), await this.c3a.RefreshByDataAsync(e), i = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionRecoverySortPhantomItemList(i.GBs), await this.qWt.RefreshByDataAsync(i), this.GetItem(3).SetUIActive(0 < i.length), this.GetGridLayout(4).RootUIComp.SetUIActive(0 < i.length), e = e.length > CELLS_PER_LINE ? 0 : 1, this.GetGridLayout(2).SetAlign(e), e = i.length > CELLS_PER_LINE ? 0 : 1, this.GetGridLayout(4).SetAlign(e))
+        void 0 === i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Calabash", 58, "VisionRecoveryBatchResultView responseData为空") : (this.c3a = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.m3a, this.GetItem(0).GetOwner()), this.qWt = new GenericLayout_1.GenericLayout(this.GetGridLayout(4), this.m3a, this.GetItem(0).GetOwner()), e = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionRecoverySortPhantomItemList(i.bMs), await this.c3a.RefreshByDataAsync(e), i instanceof Protocol_1.Aki.Protocol.Wm_ ? (i = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionRecoverySortPhantomItemList(i.GBs), await this.qWt.RefreshByDataAsync(i), this.GetItem(3).SetUIActive(0 < i.length), this.GetGridLayout(4).RootUIComp.SetUIActive(0 < i.length), e = e.length > CELLS_PER_LINE ? 0 : 1, this.GetGridLayout(2).SetAlign(e), e = i.length > CELLS_PER_LINE ? 0 : 1, this.GetGridLayout(4).SetAlign(e)) : (this.qWt.GetRootUiItem().SetUIActive(!1), this.GetItem(3).SetUIActive(!1)))
     }
 }
 exports.VisionRecoveryBatchResultView = VisionRecoveryBatchResultView;

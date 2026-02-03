@@ -11,7 +11,7 @@ class TableReader {
     constructor() {
         this.Rows = [], this.RowMap = new Map
     }
-    bPf() {
+    E2f() {
         return cpp_1.KuroApplication.ProjectContentDir() + "Aki/ConfigDB/" + this.GetDbFile()
     }
     GetById(e) {
@@ -20,7 +20,7 @@ class TableReader {
     LoadFromDbById(e) {
         var t = `SELECT BinData FROM \`${this.GetTableName()}\` WHERE ${this.GetIdString()}=` + e,
             r = new UE.KuroSqliteResultSet;
-        if (UE.KuroSqliteLibrary.Query(this.bPf(), t, r) && r.HasValue()) {
+        if (UE.KuroSqliteLibrary.Query(this.E2f(), t, r) && r.HasValue()) {
             var t = (0, puerts_1.$ref)(void 0);
             if (r.GetBytes("BinData", t)) return t = new DataView((0, puerts_1.$unref)(t).slice(0)), (t = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)))) && this.RowMap.set(e, t), r.Release(), t;
             LauncherLog_1.LauncherLog.Error(`获取${this.GetTableName()}数据字段失败，没有BinData字段`)
@@ -29,7 +29,7 @@ class TableReader {
     LoadFromDb() {
         var e = `SELECT BinData FROM \`${this.GetTableName()}\``,
             t = new UE.KuroSqliteResultSet;
-        if (!UE.KuroSqliteLibrary.Query(this.bPf(), e, t) || !t.HasValue()) return LauncherLog_1.LauncherLog.Error(`查询${this.GetTableName()}失败`), [];
+        if (!UE.KuroSqliteLibrary.Query(this.E2f(), e, t) || !t.HasValue()) return LauncherLog_1.LauncherLog.Error(`查询${this.GetTableName()}失败`), [];
         var r = [];
         do {
             var i = (0, puerts_1.$ref)(void 0);
@@ -48,9 +48,9 @@ class TableBaseRow {}
 exports.TableBaseRow = TableBaseRow;
 class TableRegistry {
     static Register(e, t) {
-        this.RPf.has(e) ? LauncherLog_1.LauncherLog.Warn(`TableRegistry: 表 ${e} 已经注册过了`) : (t = new t, this.RPf.set(e, t))
+        this.I2f.has(e) ? LauncherLog_1.LauncherLog.Warn(`TableRegistry: 表 ${e} 已经注册过了`) : (t = new t, this.I2f.set(e, t))
     }
-}(exports.TableRegistry = TableRegistry).RPf = new Map;
+}(exports.TableRegistry = TableRegistry).I2f = new Map;
 class TableReaderUtil {
     static ReadArray(e, t, r, i) {
         var a = t.__offset(r, e),
@@ -62,22 +62,22 @@ class TableReaderUtil {
         return n
     }
     static GetIntFromCommonConfig(e, t) {
-        var r = cpp_1.KuroApplication.ProjectContentDir() + "Aki/ConfigDB/" + this.ZGf,
+        var r = cpp_1.KuroApplication.ProjectContentDir() + "Aki/ConfigDB/" + this.d7f,
             i = new UE.KuroSqliteResultSet,
-            a = `select BinData from \`${this.eFf}\` where KeyName = '${e}'`;
+            a = `select BinData from \`${this.m7f}\` where KeyName = '${e}'`;
         if (UE.KuroSqliteLibrary.Query(r, a, i) && i.HasValue()) {
             r = (0, puerts_1.$ref)(void 0);
             if (i.GetBytes("BinData", r)) {
                 a = new DataView((0, puerts_1.$unref)(r).slice(0));
                 if (4 <= a.byteLength) return r = a.getInt32(0, !0), i.Release(), r;
                 i.Release()
-            } else LauncherLog_1.LauncherLog.Error(`获取${this.eFf}数据字段失败，没有BinData字段`)
-        } else LauncherLog_1.LauncherLog.Error(`查询${this.eFf}失败`, ["key", e]);
+            } else LauncherLog_1.LauncherLog.Error(`获取${this.m7f}数据字段失败，没有BinData字段`)
+        } else LauncherLog_1.LauncherLog.Error(`查询${this.m7f}失败`, ["key", e]);
         return t
     }
 }(exports.TableReaderUtil = TableReaderUtil).xpl = {
     length: 0
-}, TableReaderUtil.Ppl = () => 0, TableReaderUtil.ZGf = "db_common_param.db", TableReaderUtil.eFf = "CommonParam";
+}, TableReaderUtil.Ppl = () => 0, TableReaderUtil.d7f = "db_common_param.db", TableReaderUtil.m7f = "CommonParam";
 class Vector2D {
     constructor(e, t) {
         this.X = 0, this.Y = 0, this.X = e, this.Y = t

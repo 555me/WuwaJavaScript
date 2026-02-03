@@ -47,346 +47,346 @@ const UE = require("ue"),
     MORTOR_MAX_SPEED = 3500;
 let MotorcycleRailMoveComponent = class MotorcycleRailMoveComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.BRm = !1, this.kRm = void 0, this.qRm = new Queue_1.Queue, this.EIe = void 0, this.Hte = void 0, this.ph_ = void 0, this.Lie = void 0, this.aeu = void 0, this.$zo = void 0, this.TXf = void 0, this.uyf = !1, this.cyf = void 0, this.z$m = void 0, this.IWf = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig, this.vqf = void 0, this.yqf = new Map, this.myf = ResourceSystem_1.ResourceSystem.InvalidId, this.WQf = t => {
-            if (this.z$m && this.BRm) {
-                t = this.TWf.BasicRailMoveConfig.ClientEventHandlers.get(t.TagId);
+        super(...arguments), this.WRm = !1, this.QRm = void 0, this.KRm = new Queue_1.Queue, this.EIe = void 0, this.Hte = void 0, this.ph_ = void 0, this.Lie = void 0, this.aeu = void 0, this.$zo = void 0, this.B_g = void 0, this.EEf = !1, this.IEf = void 0, this.$Qm = void 0, this.Cng = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig, this.RVf = void 0, this.LVf = new Map, this.bEf = ResourceSystem_1.ResourceSystem.InvalidId, this.vag = t => {
+            if (this.$Qm && this.WRm) {
+                t = this.png.BasicRailMoveConfig.ClientEventHandlers.get(t.TagId);
                 if (t)
-                    for (var [i, e] of t.ModifyCues) e ? this.QQf(i) : this.KQf(i)
+                    for (var [i, e] of t.ModifyCues) e ? this.yag(i) : this.Sag(i)
             }
-        }, this.XQf = new Map, this.GetRailMoveConfigUeData = t => {
-            let i = this.yqf.get(t);
+        }, this.Mag = new Map, this.GetRailMoveConfigUeData = t => {
+            let i = this.LVf.get(t);
             if (!i) {
-                if (this.vqf || this.p$f(!1), !(i = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.vqf, t))) return void(Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 查询摩托滑轨配置失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["RowName", t]));
-                this.yqf.set(t, i)
+                if (this.RVf || this.qrg(!1), !(i = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.RVf, t))) return void(Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 查询摩托滑轨配置失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["RowName", t]));
+                this.LVf.set(t, i)
             }
             return i
-        }, this.fyf = t => {
-            if (this.vqf && this.Hte?.IsAutonomousProxy) switch (t) {
-                case this.TWf.JumpAlongRailConfig.SkillId:
-                    this.gyf();
+        }, this.wEf = t => {
+            if (this.RVf && this.Hte?.IsAutonomousProxy) switch (t) {
+                case this.png.JumpAlongRailConfig.SkillId:
+                    this.REf();
                     break;
-                case this.TWf.SwitchRailConfig.SkillId:
-                    this.Cyf();
+                case this.png.SwitchRailConfig.SkillId:
+                    this.LEf();
                     break;
-                case this.TWf.JumpOffRailConfig.SkillId:
-                    this.pyf();
+                case this.png.JumpOffRailConfig.SkillId:
+                    this.PEf();
                     break;
-                case this.TWf.JumpToRailConfig.SkillId:
-                    this.vyf();
+                case this.png.JumpToRailConfig.SkillId:
+                    this.AEf();
                     break;
                 default:
-                    this.kRm && this.qRm.Size && (this.TWf.BasicRailMoveConfig.AllowUseSkillIds.has(t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 尝试使用滑轨中不允许的技能，自动退出摩托滑轨", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["SkillId", t]), this.SetClearAllRailMoveAndTickImmediately()))
+                    this.QRm && this.KRm.Size && (this.png.BasicRailMoveConfig.AllowUseSkillIds.has(t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 尝试使用滑轨中不允许的技能，自动退出摩托滑轨", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["SkillId", t]), this.SetClearAllRailMoveAndTickImmediately()))
             }
         }, this.OnVehicleBeenEntered = t => {}, this.OnVehicleBeenLeaved = t => {
             t.IsDriver && this.SetClearAllRailMoveAndTickImmediately()
-        }, this.k8f = void 0, this.Ytg = !1, this.v$f = void 0, this.yyf = (t, i, e, o = !1) => {
+        }, this.WYf = void 0, this.hBg = !1, this.Org = void 0, this.DEf = (t, i, e, o = !1) => {
             var s;
-            this.Hte && (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(MotorcycleRailMoveDefine_1.MOTOR_RAIL_MOVE_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleRailMoveComponent] VehicleRailMoveUpdater", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["Dist", this.k8f?.GetLocation() && t ? Vector_1.Vector.Dist(this.k8f.GetLocation(), t) : void 0]), (t || i) && (s = this.k8f?.GetLocation(), this.k8f || (this.k8f = Transform_1.Transform.Create(this.Hte.ActorQuatProxy, this.Hte.ActorLocationProxy, Vector_1.Vector.OneVectorProxy)), t && s && Vector_1.Vector.DistSquared(s, t) > LOG_THRESHOLD_MOVE_TOO_FAR_DIST_SQUARED && (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(MotorcycleRailMoveDefine_1.MOTOR_RAIL_MOVE_DEBUG_KEY) ? Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] VehicleRailMove too far!", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OldLoc", s], ["NewLoc", t], ["Dist", Vector_1.Vector.Dist(s, t)]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] VehicleRailMove too far!", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OldLoc", s], ["NewLoc", t], ["Dist", Vector_1.Vector.Dist(s, t)])), t && this.k8f.SetLocation(t), i) && this.k8f.SetRotation(i.Quaternion()), this.Ytg = o, e) && (this.v$f || (this.v$f = Vector_1.Vector.Create()), e.GetClampedToSize(0, MORTOR_MAX_SPEED, this.v$f), this.v$f.Equals(e) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 设置速度过大，限制在区间内", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OriginVelocitySize", e.Size()], ["OriginVelocity", e]))
-        }, this.Syf = (t, i, e) => {
-            return !!this.Hte && (t && t.DeepCopy(this.k8f?.GetLocation() ?? this.Hte.ActorLocationProxy), i && i.DeepCopy(this.k8f?.GetRotation().Rotator() ?? this.Hte.ActorRotationProxy), !e || !(!this.kRm?.GetVelocity(e) && ((t = this.Hte?.Actor?.VehicleMovementComponent)?.IsValid() ? (e.FromUeVector(t.Velocity), 0) : !(i = this.Hte.Owner?.D_GetVelocity()) || (e.FromUeVector(i), 0))))
+            this.Hte && (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(MotorcycleRailMoveDefine_1.MOTOR_RAIL_MOVE_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleRailMoveComponent] VehicleRailMoveUpdater", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["Dist", this.WYf?.GetLocation() && t ? Vector_1.Vector.Dist(this.WYf.GetLocation(), t) : void 0]), (t || i) && (s = this.WYf?.GetLocation(), this.WYf || (this.WYf = Transform_1.Transform.Create(this.Hte.ActorQuatProxy, this.Hte.ActorLocationProxy, Vector_1.Vector.OneVectorProxy)), t && s && Vector_1.Vector.DistSquared(s, t) > LOG_THRESHOLD_MOVE_TOO_FAR_DIST_SQUARED && (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(MotorcycleRailMoveDefine_1.MOTOR_RAIL_MOVE_DEBUG_KEY) ? Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] VehicleRailMove too far!", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OldLoc", s], ["NewLoc", t], ["Dist", Vector_1.Vector.Dist(s, t)]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] VehicleRailMove too far!", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OldLoc", s], ["NewLoc", t], ["Dist", Vector_1.Vector.Dist(s, t)])), t && this.WYf.SetLocation(t), i) && this.WYf.SetRotation(i.Quaternion()), this.hBg = o, e) && (this.Org || (this.Org = Vector_1.Vector.Create()), e.GetClampedToSize(0, MORTOR_MAX_SPEED, this.Org), this.Org.Equals(e) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 设置速度过大，限制在区间内", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OriginVelocitySize", e.Size()], ["OriginVelocity", e]))
+        }, this.UEf = (t, i, e) => {
+            return !!this.Hte && (t && t.DeepCopy(this.WYf?.GetLocation() ?? this.Hte.ActorLocationProxy), i && i.DeepCopy(this.WYf?.GetRotation().Rotator() ?? this.Hte.ActorRotationProxy), !e || !(!this.QRm?.GetVelocity(e) && ((t = this.Hte?.Actor?.VehicleMovementComponent)?.IsValid() ? (e.FromUeVector(t.Velocity), 0) : !(i = this.Hte.Owner?.D_GetVelocity()) || (e.FromUeVector(i), 0))))
         }
     }
     GetIsInRailMoveMode() {
-        return this.BRm
+        return this.WRm
     }
-    get TWf() {
-        return this.z$m?.GetRailMoveConfig() ?? this.IWf
+    get png() {
+        return this.$Qm?.GetRailMoveConfig() ?? this.Cng
     }
-    bWf(t) {
-        t !== this.z$m && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 更新当前轨道", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OldRailSplineId", this.z$m?.GetRailSplineId()], ["NewRailSplineId", t?.GetRailSplineId()]), this.z$m && this.RWf(), this.z$m = t, this.z$m) && this.LWf()
+    vng(t) {
+        t !== this.$Qm && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 更新当前轨道", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OldRailSplineId", this.$Qm?.GetRailSplineId()], ["NewRailSplineId", t?.GetRailSplineId()]), this.$Qm && this.yng(), this.$Qm = t, this.$Qm) && this.Sng()
     }
-    LWf() {
-        if (this.z$m) {
-            for (var [t, i] of this.TWf.BasicRailMoveConfig.ModifyVehicleTagsOnEnterRail) this.tPm(t, i);
-            for (var [e, o] of this.TWf.BasicRailMoveConfig.ModifyVehicleBuffsOnEnterRail) this.DJf(e, o, "摩托入轨修改Buff");
-            for (var [s, r] of this.TWf.BasicRailMoveConfig.ModifyDriverPlayerTagsOnEnterRail) this.VRm(s, r);
-            for (var [a, h] of this.TWf.BasicRailMoveConfig.ModifyDriverBuffsOnEnterRail) this.UJf(a, h, "摩托入轨修改Buff");
-            var l = this.z$m.GetRailCreatureDataId();
-            l && this.wWf(l)
+    Sng() {
+        if (this.$Qm) {
+            for (var [t, i] of this.png.BasicRailMoveConfig.ModifyVehicleTagsOnEnterRail) this.TPm(t, i);
+            for (var [e, o] of this.png.BasicRailMoveConfig.ModifyVehicleBuffsOnEnterRail) this.NCg(e, o, "摩托入轨修改Buff");
+            for (var [s, r] of this.png.BasicRailMoveConfig.ModifyDriverPlayerTagsOnEnterRail) this.ZRm(s, r);
+            for (var [a, h] of this.png.BasicRailMoveConfig.ModifyDriverBuffsOnEnterRail) this.VCg(a, h, "摩托入轨修改Buff");
+            var l = this.$Qm.GetRailCreatureDataId();
+            l && this.Mng(l)
         }
     }
-    RWf() {
-        if (this.z$m) {
-            for (var [t, i] of this.TWf.BasicRailMoveConfig.ModifyVehicleTagsOnLeaveRail) this.tPm(t, i);
-            for (var [e, o] of this.TWf.BasicRailMoveConfig.ModifyVehicleBuffsOnLeaveRail) this.DJf(e, o, "摩托离轨修改Buff");
-            for (var [s, r] of this.TWf.BasicRailMoveConfig.ModifyDriverPlayerTagsOnLeaveRail) this.VRm(s, r);
-            for (var [a, h] of this.TWf.BasicRailMoveConfig.ModifyDriverBuffsOnLeaveRail) this.UJf(a, h, "摩托离轨修改Buff");
-            var l = this.z$m.GetRailCreatureDataId();
-            l && this.PWf(l), this.Mqf(this.TWf.BasicRailMoveConfig.AutoEnterRailCdAfterLeaveRail * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+    yng() {
+        if (this.$Qm) {
+            for (var [t, i] of this.png.BasicRailMoveConfig.ModifyVehicleTagsOnLeaveRail) this.TPm(t, i);
+            for (var [e, o] of this.png.BasicRailMoveConfig.ModifyVehicleBuffsOnLeaveRail) this.NCg(e, o, "摩托离轨修改Buff");
+            for (var [s, r] of this.png.BasicRailMoveConfig.ModifyDriverPlayerTagsOnLeaveRail) this.ZRm(s, r);
+            for (var [a, h] of this.png.BasicRailMoveConfig.ModifyDriverBuffsOnLeaveRail) this.VCg(a, h, "摩托离轨修改Buff");
+            var l = this.$Qm.GetRailCreatureDataId();
+            l && this.Eng(l), this.PVf(this.png.BasicRailMoveConfig.AutoEnterRailCdAfterLeaveRail * CommonDefine_1.MILLIONSECOND_PER_SECOND)
         }
     }
-    PWf(i) {
-        var t = Protocol_1.Aki.Protocol.sOm.create();
-        t.F4n = i, t.lOm = Protocol_1.Aki.Protocol._Om.Proto_MotorSliderInteractType_NormalExit, Net_1.Net.Call(25867, t, t => {
+    Eng(i) {
+        var t = Protocol_1.Aki.Protocol.MNm.create();
+        t.F4n = i, t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_NormalExit, Net_1.Net.Call(21584, t, t => {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 请求退出旧轨道失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OldRailCreatureDataId", i], ["ErrorCode", t?.Q4n])
         })
     }
-    wWf(i) {
-        var t = Protocol_1.Aki.Protocol.sOm.create();
-        t.F4n = i, t.lOm = Protocol_1.Aki.Protocol._Om.Proto_MotorSliderInteractType_Enter, Net_1.Net.Call(25867, t, t => {
-            t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 请求进入新轨道失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["NewRailCreatureDataId", i], ["ErrorCode", t?.Q4n]), this.z$m?.GetRailCreatureDataId() === i && this.SetFinishCurrentRailMove())
+    Mng(i) {
+        var t = Protocol_1.Aki.Protocol.MNm.create();
+        t.F4n = i, t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_Enter, Net_1.Net.Call(21584, t, t => {
+            t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 请求进入新轨道失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["NewRailCreatureDataId", i], ["ErrorCode", t?.Q4n]), this.$Qm?.GetRailCreatureDataId() === i && this.SetFinishCurrentRailMove())
         })
     }
-    QQf(i) {
+    yag(i) {
         var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id);
         if (e) {
             e = this.aeu?.AddCue(i, {
                 Instigator: e
             });
             if (void 0 !== e && e !== GameplayCueController_1.INSTANT_CUE_HANDLE) {
-                let t = this.XQf.get(i);
-                t || (t = new Set, this.XQf.set(i, t)), t.add(e)
+                let t = this.Mag.get(i);
+                t || (t = new Set, this.Mag.set(i, t)), t.add(e)
             }
         }
     }
-    KQf(t) {
-        var i = this.XQf.get(t);
+    Sag(t) {
+        var i = this.Mag.get(t);
         if (i) {
             for (const e of i) this.aeu?.RemoveCueByHandle(e);
-            this.XQf.delete(t)
+            this.Mag.delete(t)
         }
     }
-    YQf() {
-        for (const t of this.XQf.values())
+    Eag() {
+        for (const t of this.Mag.values())
             for (const i of t) this.aeu?.RemoveCueByHandle(i);
-        this.XQf.clear()
+        this.Mag.clear()
     }
     UpdateDefaultRailMoveConfig() {
-        MotorcycleRailMoveUtils_1.MotorcycleRailMoveUtils.UpdateRailMoveConfig(MotorcycleRailMoveDefine_1.DEFAULT_MOTOR_RAIL_MOVE_CONFIG_NAME, this.IWf, this.GetRailMoveConfigUeData)
+        MotorcycleRailMoveUtils_1.MotorcycleRailMoveUtils.UpdateRailMoveConfig(MotorcycleRailMoveDefine_1.DEFAULT_MOTOR_RAIL_MOVE_CONFIG_NAME, this.Cng, this.GetRailMoveConfigUeData)
     }
-    p$f(t = !0) {
-        if (this.myf !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.myf), this.myf = ResourceSystem_1.ResourceSystem.InvalidId), !this.vqf) {
+    qrg(t = !0) {
+        if (this.bEf !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.bEf), this.bEf = ResourceSystem_1.ResourceSystem.InvalidId), !this.RVf) {
             const e = MotorcycleRailMoveDefine_1.DT_MOTOR_RAIL_MOVE_CONFIG_PATH;
             if (t) {
                 let i = !1;
                 t = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.DataTable, t => {
-                    i = !0, t ? (this.vqf = t, this.myf !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.myf), this.myf = ResourceSystem_1.ResourceSystem.InvalidId)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 加载轨道移动配置DT表失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["DtPath", e])
+                    i = !0, t ? (this.RVf = t, this.bEf !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.bEf), this.bEf = ResourceSystem_1.ResourceSystem.InvalidId)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 加载轨道移动配置DT表失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["DtPath", e])
                 });
-                i || t === ResourceSystem_1.ResourceSystem.InvalidId || (this.myf = t)
+                i || t === ResourceSystem_1.ResourceSystem.InvalidId || (this.bEf = t)
             } else {
                 t = ResourceSystem_1.ResourceSystem.Load(e, UE.DataTable);
-                t ? this.vqf = t : Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 加载轨道移动配置DT表失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["DtPath", e])
+                t ? this.RVf = t : Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 加载轨道移动配置DT表失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["DtPath", e])
             }
         }
     }
     OnInitData(t) {
-        return this.p$f(!0), !0
+        return this.qrg(!0), !0
     }
     OnInit(t) {
         return this.Hte = this.Entity.GetComponent(247), this.EIe = this.Entity.GetComponent(0), !0
     }
     OnActivate() {
-        this.UpdateDefaultRailMoveConfig(), this.ph_ = this.Entity.GetComponent(250), this.Lie = this.Entity.GetComponent(254), this.aeu = this.Entity.GetComponent(238), this.$zo = this.Entity.GetComponent(257), this.TXf = this.Entity.GetComponent(30), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.fyf) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.fyf), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnVehicleBeenEntered) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnVehicleBeenEntered), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnVehicleBeenLeaved) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnVehicleBeenLeaved)
+        this.UpdateDefaultRailMoveConfig(), this.ph_ = this.Entity.GetComponent(250), this.Lie = this.Entity.GetComponent(254), this.aeu = this.Entity.GetComponent(238), this.$zo = this.Entity.GetComponent(257), this.B_g = this.Entity.GetComponent(31), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.wEf) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.wEf), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnVehicleBeenEntered) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnVehicleBeenEntered), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnVehicleBeenLeaved) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnVehicleBeenLeaved)
     }
     OnEnd() {
-        return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.Eyf(), !0
+        return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.BEf(), !0
     }
-    gyf() {
-        this.BRm && this.gxf()
+    REf() {
+        this.WRm && this.oFf()
     }
-    Cyf() {
+    LEf() {
         var t;
-        this.BRm && void 0 !== (t = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight)) && 0 !== t && (t < 0 ? this.i2m(0) : this.i2m(2))
+        this.WRm && void 0 !== (t = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight)) && 0 !== t && (t < 0 ? this.nkm(0) : this.nkm(2))
     }
-    pyf() {
+    PEf() {
         var t;
-        this.BRm && void 0 !== (t = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight)) && 0 !== t && (t < 0 ? this.Iyf(0) : this.Iyf(2))
+        this.WRm && void 0 !== (t = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight)) && 0 !== t && (t < 0 ? this.kEf(0) : this.kEf(2))
     }
-    vyf() {
-        this.BRm || this.o2m()
+    AEf() {
+        this.WRm || this.akm()
     }
     OnTick(t) {
-        this.vqf && (this.GRm(t * CommonDefine_1.SECOND_PER_MILLIONSECOND), this.FRm(), this.Tyf(), this.IGf())
+        this.RVf && (this.YRm(t * CommonDefine_1.SECOND_PER_MILLIONSECOND), this.zRm(), this.qEf(), this.O6f())
     }
-    GRm(t) {
-        var i = this.kRm;
-        this.kRm?.IsFinishMove && (this.kRm.IsFinishMoveOnFailure && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "VehicleRailMoveData因失败而结束，清除后续滑轨移动", ["Type", this.kRm.Type]), this.qRm.Clear()), this.kRm.Exit(), this.kRm = void 0), void 0 === this.kRm && this.qRm.Size && (this.kRm = this.qRm.Pop(), this.kRm.Enter(i) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 尝试进入目标MoveData失败，自动退出，并清除后续滑轨移动", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["RailMoveDataType", this.kRm?.Type]), this.qRm.Clear(), this.kRm.Exit(), this.kRm = void 0)), !i && this.kRm ? (this.bWf(this.kRm.RelatedRail), this.NRm()) : i && !this.kRm ? (this.jRm(), this.bWf(void 0)) : this.bWf(this.kRm?.RelatedRail), this.BRm && this.kRm && (t > LOG_THRESHOLD_DELTA_TIME_TOO_BIG && (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(MotorcycleRailMoveDefine_1.MOTOR_RAIL_MOVE_DEBUG_KEY) ? Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] Delta time too big!", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["deltaSeconds", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] Delta time too big!", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["deltaSeconds", t])), this.kRm.Tick(t), this.y$f(t))
+    YRm(t) {
+        var i = this.QRm;
+        this.QRm?.IsFinishMove && (this.QRm.IsFinishMoveOnFailure && (Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "VehicleRailMoveData因失败而结束，清除后续滑轨移动", ["Type", this.QRm.Type]), this.KRm.Clear()), this.QRm.Exit(), this.QRm = void 0), void 0 === this.QRm && this.KRm.Size && (this.QRm = this.KRm.Pop(), this.QRm.Enter(i) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 尝试进入目标MoveData失败，自动退出，并清除后续滑轨移动", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["RailMoveDataType", this.QRm?.Type]), this.KRm.Clear(), this.QRm.Exit(), this.QRm = void 0)), !i && this.QRm ? (this.vng(this.QRm.RelatedRail), this.JRm()) : i && !this.QRm ? (this.ewm(), this.vng(void 0)) : this.vng(this.QRm?.RelatedRail), this.WRm && this.QRm && (t > LOG_THRESHOLD_DELTA_TIME_TOO_BIG && (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(MotorcycleRailMoveDefine_1.MOTOR_RAIL_MOVE_DEBUG_KEY) ? Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] Delta time too big!", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["deltaSeconds", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] Delta time too big!", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["deltaSeconds", t])), this.QRm.Tick(t), this.Grg(t))
     }
-    y$f(t) {
+    Grg(t) {
         if (this.Hte?.VehicleMoveComp) {
             var i, e = this.Hte.VehicleMoveComp,
-                o = (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(MotorcycleRailMoveDefine_1.MOTOR_RAIL_MOVE_DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveComponent] ApplyRailMove", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["DeltaSec", t], ["Dist", this.k8f?.GetLocation() && this.Hte.ActorLocationProxy ? Vector_1.Vector.Dist(this.k8f.GetLocation(), this.Hte.ActorLocationProxy) : void 0]), e.VehicleMovement);
-            if (this.v$f && (e.SetForceSpeed(this.v$f), (e = o?.WheelDisplayInfosObj) && 2 <= e.DisplayInfos.Num() && (i = this.v$f.Size(), e.DisplayInfos.Get(0).WheelSpeed = i, e.DisplayInfos.Get(1).WheelSpeed = i, e.DisplayInfos.Get(0).WheelAccel = 0, e.DisplayInfos.Get(1).WheelAccel = 0), this.Hte.ResetCachedVelocityTime()), this.k8f && o) {
-                if (o.UpdateMotorRailMoveTransform(t, this.k8f.ToUeTransform(), !0, this.Ytg), this.TXf?.MarkDebugRecord("MotorcycleRailMoveComponent应用移动后"), this.ph_)
-                    for (const s of this.ph_.PassengerInfoMap.values())(s.PassengerEntity?.GetComponent(30))?.MarkDebugRecord("MotorcycleRailMoveComponent应用移动后");
+                o = (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(MotorcycleRailMoveDefine_1.MOTOR_RAIL_MOVE_DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveComponent] ApplyRailMove", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["DeltaSec", t], ["Dist", this.WYf?.GetLocation() && this.Hte.ActorLocationProxy ? Vector_1.Vector.Dist(this.WYf.GetLocation(), this.Hte.ActorLocationProxy) : void 0]), e.VehicleMovement);
+            if (this.Org && (e.SetForceSpeed(this.Org), (e = o?.WheelDisplayInfosObj) && 2 <= e.DisplayInfos.Num() && (i = this.Org.Size(), e.DisplayInfos.Get(0).WheelSpeed = i, e.DisplayInfos.Get(1).WheelSpeed = i, e.DisplayInfos.Get(0).WheelAccel = 0, e.DisplayInfos.Get(1).WheelAccel = 0), this.Hte.ResetCachedVelocityTime()), this.WYf && o) {
+                if (o.UpdateMotorRailMoveTransform(t, this.WYf.ToUeTransform(), !0, this.hBg), this.B_g?.MarkDebugRecord("MotorcycleRailMoveComponent应用移动后"), this.ph_)
+                    for (const s of this.ph_.PassengerInfoMap.values())(s.PassengerEntity?.GetComponent(31))?.MarkDebugRecord("MotorcycleRailMoveComponent应用移动后");
                 this.Hte.ResetLocationCachedTime(), this.Hte.ResetRotationCachedTime()
             }
         }
     }
-    NRm() {
-        this.BRm || (this.BRm = !0, this.Hte?.VehicleMoveComp && (this.Hte.VehicleMoveComp.IsSpecialMove = !0, this.Hte.VehicleMoveComp.DisableUeMovementTick("进入滑轨移动"), this.Hte.VehicleMoveComp.VehicleMovement?.ResetMotorRailMoveData()), this.tPm(248120534, !0), this.VRm(342806233, !0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.WQf)) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CheckClientEvent, this.WQf)
+    JRm() {
+        this.WRm || (this.WRm = !0, this.Hte?.VehicleMoveComp && (this.Hte.VehicleMoveComp.IsSpecialMove = !0, this.Hte.VehicleMoveComp.DisableUeMovementTick("进入滑轨移动"), this.Hte.VehicleMoveComp.VehicleMovement?.ResetMotorRailMoveData()), this.TPm(248120534, !0), this.ZRm(342806233, !0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.vag)) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CheckClientEvent, this.vag)
     }
-    jRm() {
-        this.BRm && (this.BRm = !1, this.k8f = void 0, this.Ytg = !1, this.v$f = void 0, this.Hte?.VehicleMoveComp && (this.Hte.VehicleMoveComp.IsSpecialMove = !1, this.Hte.VehicleMoveComp.EnableUeMovementTick("退出滑轨移动"), this.Hte.VehicleMoveComp.VehicleMovement?.ResetMotorRailMoveData()), this.tPm(248120534, !1), this.VRm(342806233, !1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.WQf) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CheckClientEvent, this.WQf), this.YQf(), this.Mqf(this.TWf.BasicRailMoveConfig.AutoEnterRailCdAfterLeaveRailMove * CommonDefine_1.MILLIONSECOND_PER_SECOND))
+    ewm() {
+        this.WRm && (this.WRm = !1, this.WYf = void 0, this.hBg = !1, this.Org = void 0, this.Hte?.VehicleMoveComp && (this.Hte.VehicleMoveComp.IsSpecialMove = !1, this.Hte.VehicleMoveComp.EnableUeMovementTick("退出滑轨移动"), this.Hte.VehicleMoveComp.VehicleMovement?.ResetMotorRailMoveData()), this.TPm(248120534, !1), this.ZRm(342806233, !1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.vag) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CheckClientEvent, this.vag), this.Eag(), this.PVf(this.png.BasicRailMoveConfig.AutoEnterRailCdAfterLeaveRailMove * CommonDefine_1.MILLIONSECOND_PER_SECOND))
     }
-    FRm() {
-        this.ph_?.Driver && this.ph_.Driver.Id === Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() && this.Hte && (this.HRm(), this.$Rm())
+    zRm() {
+        this.ph_?.Driver && this.ph_.Driver.Id === Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() && this.Hte && (this.twm(), this.iwm())
     }
-    HRm() {
+    twm() {
         let t = !1;
-        var i = this.wyf();
-        i ? this.Ryf(i) : this.Lyf() && (t = !0), this.tPm(1506180277, t)
+        var i = this.GEf();
+        i ? this.FEf(i) : this.NEf() && (t = !0), this.TPm(1506180277, t)
     }
-    wyf() {
-        if (!this.uyf && this.Hte && !this.BRm && this.qRm.Empty && !this.kRm && !this.IsInNotAllowedSkill()) {
+    GEf() {
+        if (!this.EEf && this.Hte && !this.WRm && this.KRm.Empty && !this.QRm && !this.IsInNotAllowedSkill()) {
             let t = Number.MAX_VALUE,
                 i = void 0;
             for (const o of MotorcycleRailComponent_1.MotorcycleRailComponent.AllRailsThatPlayerInRange) {
                 var e;
-                o.GetRailSplineType() !== IComponent_1.ESplineType.MotorSlide || (e = o.GetDistanceToRail(this.Syf)) < 0 || e >= t || (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanDirectlyEnter(this.Syf) && (t = e, i = o))
+                o.GetRailSplineType() !== IComponent_1.ESplineType.MotorSlide || (e = o.GetDistanceToRail(this.UEf)) < 0 || e >= t || (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanDirectlyEnter(this.UEf) && (t = e, i = o))
             }
             return i || void 0
         }
     }
-    Lyf() {
-        if (this.Hte && !this.BRm && this.qRm.Empty && !this.kRm && !this.IsInNotAllowedSkill()) {
+    NEf() {
+        if (this.Hte && !this.WRm && this.KRm.Empty && !this.QRm && !this.IsInNotAllowedSkill()) {
             let t = Number.MAX_VALUE,
                 i = void 0;
             for (const o of MotorcycleRailComponent_1.MotorcycleRailComponent.AllRailsThatPlayerInRange) {
                 var e;
-                o.GetRailSplineType() !== IComponent_1.ESplineType.MotorSlide || (e = o.GetDistanceToRail(this.Syf)) < 0 || e >= t || (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanJumpEnter(this.Syf) && (t = e, i = o))
+                o.GetRailSplineType() !== IComponent_1.ESplineType.MotorSlide || (e = o.GetDistanceToRail(this.UEf)) < 0 || e >= t || (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanJumpEnter(this.UEf) && (t = e, i = o))
             }
             return i || void 0
         }
     }
-    $Rm() {
-        var t = !!this.XRm(0),
-            i = !!this.XRm(2);
-        this.VRm(1284083505, t), this.VRm(578211242, i), this.tPm(1126125546, t || i)
+    iwm() {
+        var t = !!this.swm(0),
+            i = !!this.swm(2);
+        this.ZRm(1284083505, t), this.ZRm(578211242, i), this.TPm(1126125546, t || i)
     }
-    XRm(i) {
-        if (this.Hte && this.BRm && this.qRm.Empty && this.kRm && this.kRm instanceof MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData) {
-            var e = this.kRm.GetCurrentSegmentPointOption();
+    swm(i) {
+        if (this.Hte && this.WRm && this.KRm.Empty && this.QRm && this.QRm instanceof MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData) {
+            var e = this.QRm.GetCurrentSegmentPointOption();
             if (e) {
-                var o = this.kRm.GetIsMoveAlongSplineForward();
+                var o = this.QRm.GetIsMoveAlongSplineForward();
                 let t = void 0;
                 if (t = 0 === i ? o ? e.LeftTargetId : e.RightTargetId : o ? e.RightTargetId : e.LeftTargetId) {
-                    o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity?.GetComponent(337);
+                    o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity?.GetComponent(339);
                     if (o && o.GetRailSplineType() === IComponent_1.ESplineType.MotorSlide)
-                        if (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanSwitch(this.Syf), o.GetRelativeSideOfTarget(this.Syf) === i) return o
+                        if (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanSwitch(this.UEf), o.GetRelativeSideOfTarget(this.UEf) === i) return o
                 }
             }
         }
     }
-    IGf() {
-        this.kRm && this.IsInNotAllowedSkill() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 检测到使用滑轨中不允许的技能，自动退出摩托滑轨", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()]), this.SetClearAllRailMove())
+    O6f() {
+        this.QRm && this.IsInNotAllowedSkill() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 检测到使用滑轨中不允许的技能，自动退出摩托滑轨", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()]), this.SetClearAllRailMove())
     }
-    Tyf() {
+    qEf() {
         let t = !1;
         var i;
-        this.BRm && (i = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight), t = void 0 !== i && 0 !== i), this.tPm(1114941504, t), t && this.Pyf(1126125546) && this.Entity.GetComponent(42)?.BeginSkillAsync(this.TWf.SwitchRailConfig.SkillId, {
+        this.WRm && (i = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight), t = void 0 !== i && 0 !== i), this.TPm(1114941504, t), t && this.VEf(1126125546) && this.Entity.GetComponent(44)?.BeginSkillAsync(this.png.SwitchRailConfig.SkillId, {
             Reason: "[MotorcycleRailMoveComponent] 释放切轨技能"
         }).finally(void 0)
     }
-    VRm(t, i) {
+    ZRm(t, i) {
         var e, o = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(o) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(o, t, !0), i && !e ? ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(o, t) : !i && e && ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(o, t))
     }
-    tPm(t, i) {
+    TPm(t, i) {
         var e, o = this.Lie;
         o && (e = o.HasTag(t), i && !e ? o.AddTag(t) : !i && e && o.RemoveTag(t))
     }
-    Pyf(t) {
+    VEf(t) {
         var i = this.Lie;
         return !!i && i.HasTag(t)
     }
-    DJf(t, i, e) {
+    NCg(t, i, e) {
         this.EIe && this.$zo && (i ? this.$zo?.AddBuff(t, {
             InstigatorId: this.EIe.GetCreatureDataId(),
             Reason: e,
             PreMessageId: this.EIe.MotorContextId
         }) : this.$zo?.RemoveBuff(t, -1, e, this.EIe.MotorContextId))
     }
-    UJf(t, i, e) {
+    VCg(t, i, e) {
         var o;
-        this.EIe && (o = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(200)) && (i ? o.AddBuff(t, {
+        this.EIe && (o = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(202)) && (i ? o.AddBuff(t, {
             InstigatorId: this.EIe.GetCreatureDataId(),
             Reason: e,
             PreMessageId: this.EIe.MotorContextId
         }) : o.RemoveBuff(t, -1, e, this.EIe.MotorContextId))
     }
     SetClearAllRailMove() {
-        this.kRm && (this.kRm.IsFinishMove = !0), this.qRm.Clear()
+        this.QRm && (this.QRm.IsFinishMove = !0), this.KRm.Clear()
     }
     SetClearAllRailMoveAndTickImmediately() {
-        this.kRm && (this.kRm.IsFinishMove = !0), this.qRm.Clear(), this.OnTick(0)
+        this.QRm && (this.QRm.IsFinishMove = !0), this.KRm.Clear(), this.OnTick(0)
     }
     SetFinishCurrentRailMove() {
-        this.kRm && (this.kRm.IsFinishMove = !0)
+        this.QRm && (this.QRm.IsFinishMove = !0)
     }
     TryJumpToSpecifiedRail(t) {
-        t?.Entity.IsInit && (this.BRm && this.SetClearAllRailMove(), this.YRm(t))
+        t?.Entity.IsInit && (this.WRm && this.SetClearAllRailMove(), this.awm(t))
     }
     TryDirectlyEnterSpecifiedRail(t) {
-        t?.Entity.IsInit && (this.BRm && this.SetClearAllRailMove(), this.Ryf(t))
+        t?.Entity.IsInit && (this.WRm && this.SetClearAllRailMove(), this.FEf(t))
     }
-    YRm(t) {
+    awm(t) {
         var i = t.GetRailSplineComp(),
             e = t.GetRailSplineCurve(),
             o = t.GetRailSplineData(),
             s = (t.GetRailMoveConfig() || t.InitRailMoveConfig(this.GetRailMoveConfigUeData), t.GetRailMoveConfig());
-        i && o && s && e ? ((i = new MotorcycleJumpToRailMoveData_1.MotorcycleJumpToRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.TargetSpline = e, i.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)), i.MoveUpdater = this.yyf, i.MoveGetter = this.Syf, this.qRm.Push(i), (i = new MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.Spline = e, i.SplinePointOptions.push(...o.Points), i.MoveUpdater = this.yyf, i.MoveGetter = this.Syf, this.qRm.Push(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddJumpToTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
+        i && o && s && e ? ((i = new MotorcycleJumpToRailMoveData_1.MotorcycleJumpToRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.TargetSpline = e, i.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)), i.MoveUpdater = this.DEf, i.MoveGetter = this.UEf, this.KRm.Push(i), (i = new MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.Spline = e, i.SplinePointOptions.push(...o.Points), i.MoveUpdater = this.DEf, i.MoveGetter = this.UEf, this.KRm.Push(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddJumpToTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
     }
-    Ryf(t) {
+    FEf(t) {
         var i = t.GetRailSplineComp(),
             e = t.GetRailSplineCurve(),
             o = t.GetRailSplineData(),
             s = (t.GetRailMoveConfig() || t.InitRailMoveConfig(this.GetRailMoveConfigUeData), t.GetRailMoveConfig());
-        i && o && s && e ? ((i = new MotorcycleSimpleMoveToRailMoveData_1.MotorcycleSimpleMoveToRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.TargetSpline = e, i.MoveUpdater = this.yyf, i.MoveGetter = this.Syf, this.qRm.Push(i), (i = new MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.Spline = e, i.SplinePointOptions.push(...o.Points), i.MoveUpdater = this.yyf, i.MoveGetter = this.Syf, this.qRm.Push(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
+        i && o && s && e ? ((i = new MotorcycleSimpleMoveToRailMoveData_1.MotorcycleSimpleMoveToRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.TargetSpline = e, i.MoveUpdater = this.DEf, i.MoveGetter = this.UEf, this.KRm.Push(i), (i = new MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.Spline = e, i.SplinePointOptions.push(...o.Points), i.MoveUpdater = this.DEf, i.MoveGetter = this.UEf, this.KRm.Push(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
     }
-    Ayf(t) {
+    HEf(t) {
         var i = t.GetRailSplineComp(),
             e = t.GetRailSplineCurve(),
             o = t.GetRailSplineData(),
             s = (t.GetRailMoveConfig() || t.InitRailMoveConfig(this.GetRailMoveConfigUeData), t.GetRailMoveConfig());
-        i && o && s && e ? ((i = new MotorcycleSwitchRailMoveData_1.MotorcycleSwitchRailMoveData(this.Entity, this.z$m)).MoveConfig.DeepCopy(s), i.TargetSpline = e, i.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)), i.MoveUpdater = this.yyf, i.MoveGetter = this.Syf, this.qRm.Push(i), (i = new MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.Spline = e, i.SplinePointOptions.push(...o.Points), i.MoveUpdater = this.yyf, i.MoveGetter = this.Syf, this.qRm.Push(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddSwitchTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
+        i && o && s && e ? ((i = new MotorcycleSwitchRailMoveData_1.MotorcycleSwitchRailMoveData(this.Entity, this.$Qm)).MoveConfig.DeepCopy(s), i.TargetSpline = e, i.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)), i.MoveUpdater = this.DEf, i.MoveGetter = this.UEf, this.KRm.Push(i), (i = new MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(s), i.Spline = e, i.SplinePointOptions.push(...o.Points), i.MoveUpdater = this.DEf, i.MoveGetter = this.UEf, this.KRm.Push(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddSwitchTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
     }
-    Dyf(t, i) {
+    jEf(t, i) {
         var e = t.GetRailSplineComp(),
             o = t.GetRailSplineCurve(),
             s = t.GetRailSplineData(),
             r = (t.GetRailMoveConfig() || t.InitRailMoveConfig(this.GetRailMoveConfigUeData), t.GetRailMoveConfig());
-        e && s && r && o ? ((e = new MotorcycleJumpFromRailMoveData_1.MotorcycleJumpFromRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(r), e.Spline = o, e.SplinePointOptions.push(...s.Points), e.JumpSideDir = i, e.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)), e.MoveUpdater = this.yyf, e.MoveGetter = this.Syf, this.qRm.Push(e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
+        e && s && r && o ? ((e = new MotorcycleJumpFromRailMoveData_1.MotorcycleJumpFromRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(r), e.Spline = o, e.SplinePointOptions.push(...s.Points), e.JumpSideDir = i, e.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)), e.MoveUpdater = this.DEf, e.MoveGetter = this.UEf, this.KRm.Push(e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
     }
-    Cxf(t, i) {
+    nFf(t, i) {
         var e = t.GetRailSplineComp(),
             o = t.GetRailSplineCurve(),
             s = t.GetRailSplineData(),
             r = (t.GetRailMoveConfig() || t.InitRailMoveConfig(this.GetRailMoveConfigUeData), t.GetRailMoveConfig());
-        e && s && r && o ? ((e = new MotorcycleJumpAlongRailMoveData_1.MotorcycleJumpAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(r), e.TargetSpline = o, e.TargetIsForward = i, e.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)), e.MoveUpdater = this.yyf, e.MoveGetter = this.Syf, this.qRm.Push(e), (i = new MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(r), i.Spline = o, i.SplinePointOptions.push(...s.Points), i.MoveUpdater = this.yyf, i.MoveGetter = this.Syf, this.qRm.Push(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
+        e && s && r && o ? ((e = new MotorcycleJumpAlongRailMoveData_1.MotorcycleJumpAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(r), e.TargetSpline = o, e.TargetIsForward = i, e.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)), e.MoveUpdater = this.DEf, e.MoveGetter = this.UEf, this.KRm.Push(e), (i = new MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData(this.Entity, t)).MoveConfig.DeepCopy(r), i.Spline = o, i.SplinePointOptions.push(...s.Points), i.MoveUpdater = this.DEf, i.MoveGetter = this.UEf, this.KRm.Push(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()])
     }
-    i2m(t) {
-        t = this.XRm(t);
-        return !!t && (this.SetClearAllRailMove(), this.Ayf(t), !0)
+    nkm(t) {
+        t = this.swm(t);
+        return !!t && (this.SetClearAllRailMove(), this.HEf(t), !0)
     }
-    o2m() {
-        var t = this.Lyf();
-        return !!t && (this.YRm(t), !0)
+    akm() {
+        var t = this.NEf();
+        return !!t && (this.awm(t), !0)
     }
-    Iyf(t) {
+    kEf(t) {
         var i;
-        return !!this.BRm && !(!this.kRm || this.kRm.IsFinishMove || !this.qRm.Empty) && this.kRm instanceof MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData && !(!(i = this.kRm.RelatedRail) || i.GetRailSplineType() !== IComponent_1.ESplineType.MotorSlide || (this.SetClearAllRailMove(), this.Dyf(i, t), 0))
+        return !!this.WRm && !(!this.QRm || this.QRm.IsFinishMove || !this.KRm.Empty) && this.QRm instanceof MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData && !(!(i = this.QRm.RelatedRail) || i.GetRailSplineType() !== IComponent_1.ESplineType.MotorSlide || (this.SetClearAllRailMove(), this.jEf(i, t), 0))
     }
-    gxf() {
+    oFf() {
         var t, i;
-        return !!(this.BRm && this.kRm && !this.kRm.IsFinishMove && this.kRm instanceof MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData) && (t = this.kRm.GetIsMoveAlongSplineForward(), (i = this.kRm.RelatedRail) && !i.GetRailMoveConfig() && i.InitRailMoveConfig(this.GetRailMoveConfigUeData), !!i?.CheckIsRailCanJumpAlongAtDirection(this.Syf, this.kRm)) && (this.SetClearAllRailMove(), this.Cxf(i, t), !0)
+        return !!(this.WRm && this.QRm && !this.QRm.IsFinishMove && this.QRm instanceof MotorcycleAccelerateAlongRailMoveData_1.MotorcycleAccelerateAlongRailMoveData) && (t = this.QRm.GetIsMoveAlongSplineForward(), (i = this.QRm.RelatedRail) && !i.GetRailMoveConfig() && i.InitRailMoveConfig(this.GetRailMoveConfigUeData), !!i?.CheckIsRailCanJumpAlongAtDirection(this.UEf, this.QRm)) && (this.SetClearAllRailMove(), this.nFf(i, t), !0)
     }
-    Mqf(t) {
-        this.Eyf(), t < TimerSystem_1.MIN_TIME || t > TimerSystem_1.MAX_TIME ? this.uyf = !1 : (this.cyf = TimerSystem_1.TimerSystem.Delay(() => {
-            this.uyf = !1, this.Eyf()
-        }, t), this.cyf?.Valid() && (this.uyf = !0))
+    PVf(t) {
+        this.BEf(), t < TimerSystem_1.MIN_TIME || t > TimerSystem_1.MAX_TIME ? this.EEf = !1 : (this.IEf = TimerSystem_1.TimerSystem.Delay(() => {
+            this.EEf = !1, this.BEf()
+        }, t), this.IEf?.Valid() && (this.EEf = !0))
     }
-    Eyf() {
-        this.cyf?.Valid() && TimerSystem_1.TimerSystem.Remove(this.cyf), this.cyf = void 0
+    BEf() {
+        this.IEf?.Valid() && TimerSystem_1.TimerSystem.Remove(this.IEf), this.IEf = void 0
     }
     IsInNotAllowedSkill() {
-        var t = this.Entity.GetComponent(42);
-        return !!t?.CurrentSkill && (t = t.CurrentSkill.SkillId, !this.TWf.BasicRailMoveConfig.AllowUseSkillIds.has(t)) && this.TWf.JumpAlongRailConfig.SkillId !== t && this.TWf.SwitchRailConfig.SkillId !== t && this.TWf.JumpOffRailConfig.SkillId !== t && this.TWf.JumpToRailConfig.SkillId !== t
+        var t = this.Entity.GetComponent(44);
+        return !!t?.CurrentSkill && (t = t.CurrentSkill.SkillId, !this.png.BasicRailMoveConfig.AllowUseSkillIds.has(t)) && this.png.JumpAlongRailConfig.SkillId !== t && this.png.SwitchRailConfig.SkillId !== t && this.png.JumpOffRailConfig.SkillId !== t && this.png.JumpToRailConfig.SkillId !== t
     }
     GmForceReloadRailMoveConfig() {
         this.UpdateDefaultRailMoveConfig();
         for (const t of MotorcycleRailComponent_1.MotorcycleRailComponent.AllRailsThatPlayerInRange) t.GetRailSplineType() === IComponent_1.ESplineType.MotorSlide && t.GetRailMoveConfig() && t.InitRailMoveConfig(this.GetRailMoveConfigUeData)
     }
 };
-MotorcycleRailMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(336)], MotorcycleRailMoveComponent), exports.MotorcycleRailMoveComponent = MotorcycleRailMoveComponent;
+MotorcycleRailMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], MotorcycleRailMoveComponent), exports.MotorcycleRailMoveComponent = MotorcycleRailMoveComponent;
 //# sourceMappingURL=MotorcycleRailMoveComponent.js.map

@@ -40,7 +40,7 @@ let SceneItemChessmanComponent = SceneItemChessmanComponent_1 = class SceneItemC
         return this.Lo = e, !0
     }
     OnStart() {
-        return this.DGa = this.Entity.GetComponent(147), this.o4o = this.Entity.GetComponent(137), this.n$t = this.Entity.GetComponent(212), this.Xte = this.Entity.GetComponent(206), this.o4o?.AddStopMoveCallback(this.RGa), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0
+        return this.DGa = this.Entity.GetComponent(149), this.o4o = this.Entity.GetComponent(139), this.n$t = this.Entity.GetComponent(214), this.Xte = this.Entity.GetComponent(208), this.o4o?.AddStopMoveCallback(this.RGa), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.o4o?.RemoveStopMoveCallback(this.RGa), !0
@@ -67,5 +67,5 @@ let SceneItemChessmanComponent = SceneItemChessmanComponent_1 = class SceneItemC
         e ? this.Xte?.AddTag(1683487425) : this.Xte?.RemoveTag(1683487425), t ? this.Xte?.AddTag(1462419867) : this.Xte?.RemoveTag(1462419867)
     }
 };
-SceneItemChessmanComponent = SceneItemChessmanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(281)], SceneItemChessmanComponent), exports.SceneItemChessmanComponent = SceneItemChessmanComponent;
+SceneItemChessmanComponent = SceneItemChessmanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], SceneItemChessmanComponent), exports.SceneItemChessmanComponent = SceneItemChessmanComponent;
 //# sourceMappingURL=SceneItemChessmanComponent.js.map

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.GeneralLogicTreeUtil = void 0;
+}), exports.GeneralLogicTreeUtil = exports.GENERAL_LOGIC_TREE_DEBUG_KEY = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     QuestChapterById_1 = require("../../../Core/Define/ConfigQuery/QuestChapterById"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
@@ -13,6 +13,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     LguiUtil_1 = require("../Util/LguiUtil");
+exports.GENERAL_LOGIC_TREE_DEBUG_KEY = "GeneralLogicTree";
 class GeneralLogicTreeUtil {
     static GetEntityConfigPosition(e, r) {
         let t = void 0;
@@ -35,6 +36,12 @@ class GeneralLogicTreeUtil {
             e = e.Entity.GetComponent(3);
             if (e) return e.ActorLocationProxy
         }
+    }
+    static GetEntitySpeed(e) {
+        let r = e?.Entity;
+        var t = e?.Entity?.GetComponent(242),
+            t = (r = t && t.VehicleEntity ? t.VehicleEntity : r)?.GetComponent(1);
+        return t ? t.SafeActorVelocityProxy ? t.SafeActorVelocityProxy.Size() : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "GeneralLogicTreeUtil.GetEntitySpeed 获取速度时Actor无效", ["entityHandle", e], ["targetEntity", r]), 0) : 0
     }
     static GetNodeConfig(e, r, t) {
         let o = void 0;

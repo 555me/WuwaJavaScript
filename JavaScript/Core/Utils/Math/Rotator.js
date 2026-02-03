@@ -54,6 +54,11 @@ class Rotator {
         let o = this.ClampAxis(t);
         return o > MathCommon_1.MathCommon.FlatAngle && (o -= MathCommon_1.MathCommon.RoundAngle), o
     }
+    Normalize(t) {
+        var o = this.Tuple,
+            a = t.Tuple;
+        return a[0] = Rotator.NormalizeAxis(o[0]), a[1] = Rotator.NormalizeAxis(o[1]), a[2] = Rotator.NormalizeAxis(o[2]), t
+    }
     static ClampAxis(t) {
         let o = t % MathCommon_1.MathCommon.RoundAngle;
         return o < 0 && (o += MathCommon_1.MathCommon.RoundAngle), o

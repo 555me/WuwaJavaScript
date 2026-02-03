@@ -107,6 +107,9 @@ class PeriodicityChallengeTypeItem extends GridProxyAbstract_1.GridProxyAbstract
     SetSelectToggle(e = 1) {
         this.GetExtendToggle(0).SetToggleStateForce(e, !1, !0), this.G8e(this.q8e, this.H5e)
     }
+    OnlySetSelectToggle(e = 1) {
+        this.GetExtendToggle(0).SetToggleStateForce(e, !1, !0)
+    }
     GetSelfToggle() {
         return this.GetExtendToggle(0)
     }

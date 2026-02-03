@@ -14,7 +14,7 @@ class LevelEventExecution extends LevelGeneralBase_1.LevelEventBase {
     }
     MDe() {
         var e = EntitySystem_1.EntitySystem.Get(this.E0);
-        e && ((e = e.GetComponent(91)) ? e.StartExecution() : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find ExecutionComponent"))
+        e && ((e = e.GetComponent(93)) ? e.StartExecution() : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find ExecutionComponent"))
     }
     OnReset() {
         this.E0 = 0

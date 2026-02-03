@@ -37,18 +37,18 @@ let RoleBuffComponent = RoleBuffComponent_1 = class RoleBuffComponent extends Ch
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DoLeaveLevel, this.M2n), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOnlineWorld, this.M2n), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.M2n), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterInstanceDungeon, this.M2n), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, this.M2n), !0
     }
     GetFormationBuffComp() {
-        if (this.HasBuffAuthority()) return FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(209);
+        if (this.HasBuffAuthority()) return FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(211);
         CombatLog_1.CombatLog.Warn("Buff", this.Entity, "暂不支持对其它玩家操作编队buff")
     }
     AddBuffInner(e, t, r, n, o, f, s, i, u, a, l, m, h, v, C, _, c, p) {
         return abnormalBuffIds.includes(e) && !this.TagComponent?.HasTag(-1384309247) ? ActiveBuffConfigs_1.INVALID_BUFF_HANDLE : 5 === t.FormationPolicy ? this.GetFormationBuffComp()?.AddBuffInner(e, t, r, n, o, f, s, i, u, a, l, m, h, v, C, _, c, p) ?? ActiveBuffConfigs_1.INVALID_BUFF_HANDLE : super.AddBuffInner(e, t, r, n, o, f, s, i, u, a, l, m, h, v, C, _, c, p)
     }
     RemoveBuffLocal(e, t, r) {
-        var n = CharacterBuffController_1.default.GetBuffDefinition(e);
+        var n = CharacterBuffController_1.default.GetBuffDefinition(e, r);
         return n ? 5 === n.FormationPolicy ? this.GetFormationBuffComp()?.RemoveBuffLocal(e, t, r) ?? 0 : super.RemoveBuffLocal(e, t, r) : (CombatLog_1.CombatLog.Error("Buff", this.Entity, "[buffComp] 尝试本地移除buff时找不到合法配置", ["buffId", e], ["持有者", this.GetDebugName()], ["原因", r]), 0)
     }
     RemoveBuffOrder(e, t, r) {
-        5 === CharacterBuffController_1.default.GetBuffDefinition(e)?.FormationPolicy ? CombatLog_1.CombatLog.Warn("Buff", this.Entity, "暂不支持移除远端编队buff", ["buffId", e], ["原因", r]) : super.RemoveBuffOrder(e, t, r)
+        5 === CharacterBuffController_1.default.GetBuffDefinition(e, r)?.FormationPolicy ? CombatLog_1.CombatLog.Warn("Buff", this.Entity, "暂不支持移除远端编队buff", ["buffId", e], ["原因", r]) : super.RemoveBuffOrder(e, t, r)
     }
     RemoveBuffByServerId(e, t, r, n) {
         super.RemoveBuffByServerId(e, t, r, n), this.GetFormationBuffComp()?.RemoveBuffByServerId(e, t, r, n)
@@ -69,7 +69,7 @@ let RoleBuffComponent = RoleBuffComponent_1 = class RoleBuffComponent extends Ch
                     i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0);
                 if (i.some(e => e.Entity === this.Entity))
                     for (const m of i) {
-                        var u = m.Entity?.GetComponent(183);
+                        var u = m.Entity?.GetComponent(185);
                         m.Entity !== this.Entity && u && s.push(u)
                     }
                 var a = e.Id,
@@ -142,5 +142,5 @@ let RoleBuffComponent = RoleBuffComponent_1 = class RoleBuffComponent extends Ch
         this.SeamlessTravelRetainBuffPreMessage = 0n
     }
 };
-RoleBuffComponent.FrozenImmuneTags = [400631093, -2100129479, -1009010563, -1221493771, 1733479717, 855966206, 1918148596, 1918148596], RoleBuffComponent = RoleBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(200)], RoleBuffComponent), exports.RoleBuffComponent = RoleBuffComponent;
+RoleBuffComponent.FrozenImmuneTags = [400631093, -2100129479, -1009010563, -1221493771, 1733479717, 855966206, 1918148596, 1918148596], RoleBuffComponent = RoleBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(202)], RoleBuffComponent), exports.RoleBuffComponent = RoleBuffComponent;
 //# sourceMappingURL=RoleBuffComponent.js.map

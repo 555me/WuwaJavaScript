@@ -282,13 +282,14 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase {
                 Type: 0
             }, i.push(s))
         }
-        this.EOd = t, this.SOd?.RefreshByData(i, !0, !0), e && !Info_1.Info.IsInTouch() && this.SOd?.BindLateUpdate(() => {
+        this.EOd = t, this.SOd?.RefreshByData(i, !0, !0), e && Info_1.Info.IsInGamepad() && this.SOd?.BindLateUpdate(() => {
             this.SOd?.ScrollToItemIndex(i.length - 1).then(() => {
-                for (const t of this.SOd?.GetScrollItemItems() ?? [])
-                    if (t.Data.ChatContentData.TimeStamp === i[i.length - 1].ChatContentData.TimeStamp) {
-                        ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t.GetInteractItem(), !0, !0);
-                        break
-                    }
+                if (!this.GetInputText(2).IsInputActive())
+                    for (const t of this.SOd?.GetScrollItemItems() ?? [])
+                        if (t.Data.ChatContentData.TimeStamp === i[i.length - 1].ChatContentData.TimeStamp) {
+                            ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t.GetInteractItem(), !0, !0);
+                            break
+                        }
             }), this.SOd?.UnBindLateUpdate()
         })
     }

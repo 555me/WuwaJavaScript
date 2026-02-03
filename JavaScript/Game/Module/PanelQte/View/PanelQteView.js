@@ -71,7 +71,7 @@ class PanelQteView extends UiTickViewBase_1.UiTickViewBase {
     }
     AddBuff() {
         var e, t, i;
-        this.BuffId && !(Time_1.Time.WorldTime < this.BuffEnableTime) && (this.BuffEnableTime = Time_1.Time.WorldTime + this.BuffCd, t = (e = ModelManager_1.ModelManager.PanelQteModel.GetContext()).GetSourceEntity()) && (i = t.GetComponent(0).GetCreatureDataId(), t.GetComponent(183)?.AddBuff(this.BuffId, {
+        this.BuffId && !(Time_1.Time.WorldTime < this.BuffEnableTime) && (this.BuffEnableTime = Time_1.Time.WorldTime + this.BuffCd, t = (e = ModelManager_1.ModelManager.PanelQteModel.GetContext()).GetSourceEntity()) && (i = t.GetComponent(0).GetCreatureDataId(), t.GetComponent(185)?.AddBuff(this.BuffId, {
             InstigatorId: i,
             Reason: "界面QTE输入时添加",
             PreMessageId: e.PreMessageId

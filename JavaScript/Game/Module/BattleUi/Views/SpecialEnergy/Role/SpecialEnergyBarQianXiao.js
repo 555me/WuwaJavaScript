@@ -11,12 +11,12 @@ const UE = require("ue"),
     CURVE_PATH = "/Game/Aki/UI/UIResources/UiFight/Curve/EnergyBar/Qianxiao/GearRollbackCurve.GearRollbackCurve";
 class SpecialEnergyBarQianXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.Rdt = void 0, this._ii = 0, this.pOm = !1, this.Nml = !1, this.pqm = .5, this.vqm = -1373839165, this.yqm = -1284882786, this.Sqm = 1812379303, this.ppf = new UE.Color(255, 133, 246, 255), this.Mqm = (t, i) => {
+        super(...arguments), this.Rdt = void 0, this._ii = 0, this.DGm = !1, this.Nml = !1, this.xOm = .5, this.BOm = -1373839165, this.kOm = -1284882786, this.qOm = 1812379303, this.tSf = new UE.Color(255, 133, 246, 255), this.OOm = (t, i) => {
             this.Owt(i ? 1 : 0, !1)
-        }, this.Eqm = (t, i) => {
+        }, this.GOm = (t, i) => {
             this.Owt(i ? 2 : 0, !1)
-        }, this.Iqm = (t, i) => {
-            this.Tqm(i)
+        }, this.FOm = (t, i) => {
+            this.NOm(i)
         }
     }
     OnRegisterComponent() {
@@ -51,10 +51,10 @@ class SpecialEnergyBarQianXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     OnInitData() {
         this.AttributeId = 64, this.MaxAttributeId = 63;
         var t = this.Config?.ExtraFloatParams[0];
-        t && (this.pqm = t)
+        t && (this.xOm = t)
     }
     AddEvents() {
-        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(this.vqm, this.Mqm), this.ListenForTagAddOrRemoveChanged(this.yqm, this.Eqm), this.ListenForTagAddOrRemoveChanged(this.Sqm, this.Iqm)
+        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(this.BOm, this.OOm), this.ListenForTagAddOrRemoveChanged(this.kOm, this.GOm), this.ListenForTagAddOrRemoveChanged(this.qOm, this.FOm)
     }
     async OnBeforeStartAsync() {
         var t = [];
@@ -86,12 +86,12 @@ class SpecialEnergyBarQianXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         this.Rdt?.StopCoolDownState()
     }
     _Oe(t = !1) {
-        this.TagComponent?.HasTag(this.yqm) ? this.Owt(2, t) : this.TagComponent?.HasTag(this.vqm) ? this.Owt(1, t) : this.Owt(0, t), t && this.TagComponent?.HasTag(this.Sqm) && this.Tqm(!0)
+        this.TagComponent?.HasTag(this.kOm) ? this.Owt(2, t) : this.TagComponent?.HasTag(this.BOm) ? this.Owt(1, t) : this.Owt(0, t), t && this.TagComponent?.HasTag(this.qOm) && this.NOm(!0)
     }
     Owt(t, i = !1) {
         if (t !== this._ii || i) {
             i = this._ii;
-            switch (this._ii = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "千咲能量条改变状态", ["状态", t]), 2 === i && 2 !== t && (this.StopTweenAnim(20), this.PlayTweenAnim(18), this.Rdt?.SetState(2), this.Tqm(!1)), this._ii) {
+            switch (this._ii = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "千咲能量条改变状态", ["状态", t]), 2 === i && 2 !== t && (this.StopTweenAnim(20), this.PlayTweenAnim(18), this.Rdt?.SetState(2), this.NOm(!1)), this._ii) {
                 case 0:
                     this.GetItem(3)?.SetUIActive(!0), this.GetItem(5)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!1), this.PlayTweenAnim(16);
                     break;
@@ -104,14 +104,14 @@ class SpecialEnergyBarQianXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
             this.OnBarPercentChanged()
         }
     }
-    Tqm(t) {
-        this.pOm !== t && (t && !this.Rdt?.IsInSlotState(2) ? (this.pOm = !0, this.Rdt?.SetFullEffectEnable(!0), this.PlayTweenAnim(13)) : t || 2 === this._ii || (this.pOm = !1, this.Rdt?.SetFullEffectEnable(!1), this.PlayTweenAnim(14)))
+    NOm(t) {
+        this.DGm !== t && (t && !this.Rdt?.IsInSlotState(2) ? (this.DGm = !0, this.Rdt?.SetFullEffectEnable(!0), this.PlayTweenAnim(13)) : t || 2 === this._ii || (this.DGm = !1, this.Rdt?.SetFullEffectEnable(!1), this.PlayTweenAnim(14)))
     }
     Tick(t) {
-        super.Tick(t), this.Rdt?.Tick(t), 1 === this._ii && this.PercentMachine.GetCurPercent() < this.pqm ? this.bMc(!0) : this.bMc(!1)
+        super.Tick(t), this.Rdt?.Tick(t), 1 === this._ii && this.PercentMachine.GetCurPercent() < this.xOm ? this.bMc(!0) : this.bMc(!1)
     }
     bMc(t) {
-        this.Nml !== t && ((this.Nml = t) ? this.PlayTweenAnim(19) : (this.StopTweenAnim(19), this.GetTexture(6)?.SetColor(this.ppf), this.GetTexture(24)?.SetAlpha(1)))
+        this.Nml !== t && ((this.Nml = t) ? this.PlayTweenAnim(19) : (this.StopTweenAnim(19), this.GetTexture(6)?.SetColor(this.tSf), this.GetTexture(24)?.SetAlpha(1)))
     }
     async NWr(i) {
         const s = new CustomPromise_1.CustomPromise;

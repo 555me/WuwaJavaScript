@@ -21,20 +21,25 @@ const Log_1 = require("../../../Core/Common/Log"),
     DeckInfo_1 = require("./Prepare/DeckBuilder/DeckInfo");
 class PhantomArenaModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.RoleUnlockQueue = [], this.BadgeUnlockQueue = [], this.CardUnlockQueue = [], this.CardOutlookUnlockQueue = [], this.EntranceOpenQueue = !1, this.Krf = void 0, this.itu = (e, t) => {
-            return e.ElementId - t.ElementId
+        super(...arguments), this.RoleUnlockQueue = [], this.BadgeUnlockQueue = [], this.CardUnlockQueue = [], this.CardOutlookUnlockQueue = [], this.EntranceOpenQueue = !1, this.msf = void 0, this.itu = (e, t) => {
+            e = e.ElementId, t = t.ElementId;
+            return 0 === e && 0 !== t ? 1 : 0 === t && 0 !== e ? -1 : e - t
+        }, this.xvg = (e, t) => {
+            var r = e.Element,
+                a = t.Element;
+            return 0 === r && 0 !== a ? 1 : 0 === a && 0 !== r ? -1 : r === a ? t.Cost - e.Cost : r - a
         }, this.XOu = (e, t) => {
             e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(e), t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(t);
             return e.SortIndex - t.SortIndex
         }
     }
     GetPermanentPhantomArenaActivityData() {
-        if (!this.Krf)
+        if (!this.msf)
             for (const e of ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap().values())
                 if (e.Type === Protocol_1.Aki.Protocol.uks.Proto_PhantomBattleRecord) {
-                    this.Krf = ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomArenaActivityData(e.Id);
+                    this.msf = ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomArenaActivityData(e.Id);
                     break
-                } return this.Krf
+                } return this.msf
     }
     GetPhantomArenaActivityData(e) {
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)
@@ -299,20 +304,31 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
     GetFinishedChallengeCount(e) {
         return this.GetPhantomArenaActivityData(e).GetFinishedChallengeCount()
     }
-    GetPermanentFinishedChallengeCount() {
-        var e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap();
+    GetPermanentFinishedChallengeCount(e) {
+        e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(e);
         if (void 0 === e) return 0;
         let t = 0;
         for (const r of e.values())
             for (const a of r) 2 === this.GetPermanentChallengeStateById(a) && t++;
         return t
     }
-    GetPermanentAllChallengeCount() {
-        var e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap();
+    GetPermanentAllChallengeCount(e) {
+        e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(e);
         if (void 0 === e) return 0;
         let t = 0;
         for (const r of e.values()) t += r.length;
         return t
+    }
+    GetMapUnlock(e) {
+        e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(e);
+        if (!e) return !1;
+        let t = !1;
+        for (const r of e.values())
+            for (const a of r)
+                if (0 !== this.GetPermanentChallengeStateById(a)) {
+                    t = !0;
+                    break
+                } return t
     }
     GetRepeatChallengeOpen(e) {
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(e);
@@ -429,36 +445,55 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
             t = this.GetPointsItemId(t);
         return e === r || e === t
     }
-    GetPermanentIsDifficultCompleted(e) {
-        e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap().get(e);
+    GetPermanentIsDifficultCompleted(e, t) {
+        e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(e)?.get(t);
         if (!e) return !1;
-        for (const t of e)
-            if (2 !== this.GetPermanentChallengeStateById(t)) return !1;
+        for (const r of e)
+            if (2 !== this.GetPermanentChallengeStateById(r)) return !1;
         return !0
     }
-    GetPermanentDefaultChallengeIdAndMarkId() {
-        var t = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap();
+    GetPermanentDefaultChallengeIdAndMarkId(t) {
+        if (void 0 !== t) return this.rPg(t);
+        t = ModelManager_1.ModelManager.WorldMapModel?.WorldMapId;
+        if (t) {
+            t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleMapParamByMapId(t);
+            if (t)
+                for (const e of t) {
+                    const a = this.rPg(e.Id);
+                    if (a) return a
+                }
+        }
+        t = this.GetPermanentPhantomArenaActivityData()?.GetAllChallengeIds();
         if (t) {
             let e = void 0;
-            for (const n of t.values())
-                for (const o of n) {
-                    var r = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(o).MarkId,
-                        a = this.GetPermanentChallengeStateById(o);
-                    if (0 === a) break;
-                    if (1 === a) return {
-                        ChallengeId: o,
-                        MarkId: r
-                    };
-                    2 === a && (e = {
-                        ChallengeId: o,
-                        MarkId: r
-                    })
-                }
+            for (const n of t) {
+                e = {
+                    ChallengeId: n,
+                    MarkId: ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(n).MarkId
+                };
+                var r = this.GetPermanentChallengeStateById(n);
+                if (1 === r || 0 === r) return e
+            }
             return e
         }
     }
-    GetPermanentSortedDifficultList() {
-        var e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap();
+    rPg(e) {
+        let t = void 0;
+        e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMapId(e);
+        if (e) {
+            for (const a of e) {
+                var r = a.MarkId,
+                    r = (t = {
+                        ChallengeId: a.Id,
+                        MarkId: r
+                    }, this.GetPermanentChallengeStateById(a.Id));
+                if (0 === r || 1 === r) break
+            }
+            return t
+        }
+    }
+    GetPermanentSortedDifficultList(e) {
+        var e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(e);
         if (e) return (e = Array.from(e.keys())).sort((e, t) => e - t), e
     }
     GetCollectTabDataList(e) {
@@ -510,22 +545,22 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
         }
         return t
     }
-    GetCollectCardDataList(e, t = !1) {
-        var r, a, n, o = [];
-        for (const i of ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardByActivityId(e)) i.ActivityId !== e || i.IsNpcCard && !t || (r = i.Id, n = i.InitAttack, a = this.IsCardOutlookUnlock(r), n = {
-            CardId: r,
-            CardFaceTexturePath: i.CardFaceTexture,
-            Cost: i.Cost,
-            Element: i.Element,
-            Attack: n.get(Protocol_1.Aki.Protocol.GC1.Proto_AttackAbility) ?? 0,
-            Life: n.get(Protocol_1.Aki.Protocol.GC1.Proto_LifeAbility) ?? 0,
-            IsLocked: !this.IsCardUnlock(r),
-            CardSpineData: this.CreateCardSpineData(r),
-            CardFaceType: this.GetCardFaceType(r),
-            OutlookUnlocked: a,
-            CardType: i.Type
-        }, o.push(n));
-        return o
+    GetCollectCardDataList(e, t = -1, r = !1) {
+        var a, n, o, i = [];
+        for (const s of ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardByActivityId(e)) s.ActivityId !== e || s.IsNpcCard && !r || -1 !== t && s.Element !== t || (a = s.Id, o = s.InitAttack, n = this.IsCardOutlookUnlock(a), o = {
+            CardId: a,
+            CardFaceTexturePath: s.CardFaceTexture,
+            Cost: s.Cost,
+            Element: s.Element,
+            Attack: o.get(Protocol_1.Aki.Protocol.GC1.Proto_AttackAbility) ?? 0,
+            Life: o.get(Protocol_1.Aki.Protocol.GC1.Proto_LifeAbility) ?? 0,
+            IsLocked: !this.IsCardUnlock(a),
+            CardSpineData: this.CreateCardSpineData(a),
+            CardFaceType: this.GetCardFaceType(a),
+            OutlookUnlocked: n,
+            CardType: s.Type
+        }, i.push(o));
+        return i.sort(this.xvg), i
     }
     GetCollectCardElementCount(e) {
         var e = this.GetCollectCardDataList(e),
@@ -538,13 +573,21 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
         return t
     }
     GetCollectCardElementDataList(e) {
-        var t, r, a, n = [];
-        for ([t, r] of this.GetCollectCardElementCount(e)) 0 !== t && (a = {
+        var t, r, a, n = this.GetCollectCardElementCount(e),
+            o = [],
+            i = this.IsNewPhantomArenaActivity(e);
+        let s = void 0;
+        i && (s = {
+            ElementId: -1,
+            Count: 0,
+            All: 0
+        });
+        for ([t, r] of n)(0 !== t || i) && (a = {
             ElementId: t,
             Count: r[0],
             All: r[1]
-        }, n.push(a));
-        return n.sort(this.itu), n
+        }, o.push(a), s) && (s.Count += r[0], s.All += r[1]);
+        return o.sort(this.itu), s && o.unshift(s), o
     }
     GetCollectBadgeIdList(e) {
         var t, r = [];
@@ -680,7 +723,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
         e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e);
         return 3 === e.Type ? this.GetFieldCardDetailItemData(e, t) : this.GetNormalCardDetailItemData(e)
     }
-    I3m(e) {
+    j4m(e) {
         if (0 < e.DurableSkillId) return {
             Desc: e.DurableSkillDescription,
             Params: e.DurableSkillDescriptionParams
@@ -710,14 +753,14 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
                 },
                 EffectCountData: t
             },
-            a = this.I3m(e);
+            a = this.j4m(e);
         return {
             Name: e.Name,
             ActiveSkillData: 0 < e.DurableSkillId ? a : void 0,
             PassiveSkillData: r
         }
     }
-    b3m(e) {
+    $4m(e) {
         var t;
         if (0 < e.CountSkill) return t = e.InitAttack.get(Protocol_1.Aki.Protocol.GC1.Proto_MaxEffectCount) ?? 0, {
             Desc: e.CountSkillDescription,
@@ -728,7 +771,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
             }
         }
     }
-    E3m(e) {
+    V4m(e) {
         e = e.InitAttack.get(Protocol_1.Aki.Protocol.GC1.Proto_DurableMax) ?? 0;
         if (0 < e) return {
             DurationDesc: e + "/" + e
@@ -750,9 +793,9 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
                 Description: e.CardEffectDescription,
                 DescriptionParams: e.CardEffectDescriptionParams
             },
-            o = this.E3m(e),
-            i = this.I3m(e),
-            s = this.b3m(e),
+            o = this.V4m(e),
+            i = this.j4m(e),
+            s = this.$4m(e),
             f = 2 === e.Type;
         return {
             Name: e.Name,
@@ -967,15 +1010,14 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
         return this.GetMasterLevelRewardRedDot(e) || this.CheckTaskRedDot(e) || this.CheckShopRedDot(e) || this.GetRoleRewardRedDot(e) || this.GetCardRewardRedDot(e) || this.GetBadgeRewardRedDot(e) || this.GetGymRedDot(e)
     }
     GetPermanentPhantomArenaActivityRedDot(e) {
-        return this.CheckTaskRedDot(e) || this.GetRoleRewardRedDot(e) || this.GetCardRewardRedDot(e) || this.GetChallengeUnlockRedDot(e)
+        return this.CheckTaskRedDot(e) || this.GetRoleRewardRedDot(e) || this.GetCardRewardRedDot(e) || this.GetChallengeUnlockRedDot(e) || this.GetMapUnlockRedDot()
     }
     GetChallengeUnlockRedDot(e) {
         if (this.GetActivityUnlock(e)) {
-            e = this.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap();
+            e = this.GetPermanentPhantomArenaActivityData()?.GetAllChallengeIds();
             if (e)
-                for (const t of e.values())
-                    for (const r of t)
-                        if (this.GetChallengeUnlockRedDotById(r)) return !0
+                for (const t of e)
+                    if (this.GetChallengeUnlockRedDotById(t)) return !0
         }
         return !1
     }
@@ -983,9 +1025,23 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
         var t;
         return 0 !== this.GetPermanentChallengeStateById(e) && !(!(t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomArenaChallengeUnlockRedDotCheck)) || !t.has(e) || t.get(e))
     }
+    GetMapUnlockRedDot() {
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomArenaMapUnlockRedDotCheck);
+        if (e)
+            for (const t of e.values())
+                if (t) return !0;
+        return !1
+    }
+    GetMapUnlockRedDotById(e) {
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomArenaMapUnlockRedDotCheck)?.get(e) ?? !1
+    }
     SaveChallengeUnlockRedDotById(e, t) {
         let r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomArenaChallengeUnlockRedDotCheck);
         (r = r || new Map).set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomArenaChallengeUnlockRedDotCheck, r)
+    }
+    SaveMapUnlockRedDotById(e, t) {
+        var r;
+        1 !== e && (r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomArenaMapUnlockRedDotCheck) ?? new Map, t ? r.has(e) || (r.set(e, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaMapUnlockUpdate, e)) : r?.has(e) && (r.set(e, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaMapUnlockUpdate, e)), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomArenaMapUnlockRedDotCheck, r))
     }
     R8u(e) {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)

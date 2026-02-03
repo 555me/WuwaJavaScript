@@ -11,19 +11,19 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityModel_1 = require("../../ActivityModel");
 class ActivityDirectTrainModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.aU_ = 0, this.f9m = new Map, this.ActivityDataList = [], this.ForceRemindIndex = void 0, this.HasValidDirectTrainProData = !1, this.AlreadyStartView = !1, this.P4l = !1
+        super(...arguments), this.aU_ = 0, this.Yjm = new Map, this.ActivityDataList = [], this.ForceRemindIndex = void 0, this.HasValidDirectTrainProData = !1, this.AlreadyStartView = !1, this.P4l = !1
     }
     HasInitData() {
         return this.P4l
     }
     LoadDataFromInfoProto(t) {
-        if (this.P4l = !0, this.f9m.clear(), this.ActivityDataList.length = 0, this.HasValidDirectTrainProData = !1, t) {
-            var e = t.t9m;
-            if (!e || e.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->活动数据为空", ["proto.Proto_Activitys", t.t9m]);
+        if (this.P4l = !0, this.Yjm.clear(), this.ActivityDataList.length = 0, this.HasValidDirectTrainProData = !1, t) {
+            var e = t.kjm;
+            if (!e || e.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->活动数据为空", ["proto.Proto_Activitys", t.kjm]);
             else {
                 for (const o of e) {
                     var i = ActivityController_1.ActivityController.CreateActivityData(o);
-                    this.f9m.set(i.Id, i), this.ActivityDataList.push(i)
+                    this.Yjm.set(i.Id, i), this.ActivityDataList.push(i)
                 }
                 this.HasValidDirectTrainProData = 0 < this.ActivityDataList.length;
                 t = ActivityModel_1.ActivityModel.SortFunc;
@@ -65,7 +65,7 @@ class ActivityDirectTrainModel extends ModelBase_1.ModelBase {
         return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t).SkipQuestId
     }
     CheckDirectTrainProRedDotById(t) {
-        t = this.f9m.get(t);
+        t = this.Yjm.get(t);
         return !!t && !(!t.IsUnLock() || t.FinishShowState) && t.IsShowRedDot()
     }
     CheckDirectTrainProEntryRedDot() {

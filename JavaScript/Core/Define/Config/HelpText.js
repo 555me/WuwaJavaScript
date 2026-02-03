@@ -28,11 +28,14 @@ class HelpText {
     get Style() {
         return this.style()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    get TimeDilation() {
+        return this.timedilation()
     }
-    static getRootAsHelpText(t, e) {
-        return (e || new HelpText).__init(t.readInt32(t.position()) + t.position(), t)
+    __init(t, i) {
+        return this.z7 = t, this.J7 = i, this
+    }
+    static getRootAsHelpText(t, i) {
+        return (i || new HelpText).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -43,19 +46,19 @@ class HelpText {
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     title(t) {
-        var e = this.J7.__offset(this.z7, 8),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var i = this.J7.__offset(this.z7, 8),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     picture(t) {
-        var e = this.J7.__offset(this.z7, 10),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var i = this.J7.__offset(this.z7, 10),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     content(t) {
-        var e = this.J7.__offset(this.z7, 12),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var i = this.J7.__offset(this.z7, 12),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     type() {
         var t = this.J7.__offset(this.z7, 14);
@@ -64,6 +67,10 @@ class HelpText {
     style() {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    timedilation() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 1
     }
 }
 exports.HelpText = HelpText;

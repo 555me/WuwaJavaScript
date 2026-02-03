@@ -12,7 +12,7 @@ const LocalStorage_1 = require("../../../../../Common/LocalStorage"),
     MotorParkourTaskData_1 = require("./MotorParkourTaskData");
 class MotorParkourLevelData {
     constructor(t) {
-        this.Lo = void 0, this.PreMotorParkourLevelData = void 0, this.TaskList = [], this.RecordList = [], this.wMf = void 0, this.RMf = 0, this.NAu = 0;
+        this.Lo = void 0, this.PreMotorParkourLevelData = void 0, this.TaskList = [], this.RecordList = [], this.HTf = void 0, this.jTf = 0, this.NAu = 0;
         for (const i of (this.Lo = t).RewardIds) {
             var e = new MotorParkourTaskData_1.MotorParkourTaskData(i),
                 r = (e.LevelId = t.Id, ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourRecordById(e.RecordId)),
@@ -38,11 +38,11 @@ class MotorParkourLevelData {
         return !(this.PreMotorParkourLevelData && !this.PreMotorParkourLevelData.IsPass) && this.IsReachUnlockTime()
     }
     get BestRecordTime() {
-        return this.RMf
+        return this.jTf
     }
     set BestRecordTime(t) {
         var e;
-        0 !== (this.RMf = t) && (this.wMf ? this.wMf.Time = t : (e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName(), this.wMf = new MotorParkourRankData_1.MotorParkourRankData(e, t, [], !0)))
+        0 !== (this.jTf = t) && (this.HTf ? this.HTf.Time = t : (e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName(), this.HTf = new MotorParkourRankData_1.MotorParkourRankData(e, t, [], !0)))
     }
     get IsPass() {
         return 0 !== this.BestRecordTime
@@ -60,7 +60,7 @@ class MotorParkourLevelData {
     }
     get HistoryRankList() {
         var t = [...this.RecordList],
-            t = (this.wMf && t.push(this.wMf), t.sort((t, e) => t.Time - e.Time), t.slice(0, 3));
+            t = (this.HTf && t.push(this.HTf), t.sort((t, e) => t.Time - e.Time), t.slice(0, 3));
         return t
     }
     get BestRank() {

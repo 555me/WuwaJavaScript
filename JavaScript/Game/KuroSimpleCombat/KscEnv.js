@@ -24,7 +24,7 @@ class KscEnv {
         return UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, s)
     }
     static Start() {
-        this.Started || (this.Started = !0, KscLog_1.KscLog.Info("Common", 84, this.KscWorld, "KscEnv启动"), KscEnv.KscSubsystem?.GetKSCWorld() ? this.OAd = KscEnv.KscSubsystem?.GetKSCWorld() : (KscEnv.KscSubsystem?.CreateWorld(), KscUtil_1.KscUtil.SetKscWorldHandle(++this.ljd), this.OAd = KscEnv.KscSubsystem?.GetKSCWorld(), KscEnv.R8d()), this.Mve(), this.P0d && (this.KscWorld?.SetWorldAttr(1, this.P0d), this.P0d = void 0), this.vYd && (this.KscWorld?.SetObstacleSegments(this.vYd), this.vYd = void 0))
+        this.Started || (this.Started = !0, KscLog_1.KscLog.Info("Common", 84, this.KscWorld, "KscEnv启动"), KscEnv.KscSubsystem?.GetKSCWorld() ? this.OAd = KscEnv.KscSubsystem?.GetKSCWorld() : (KscEnv.KscSubsystem?.CreateWorld(), KscUtil_1.KscUtil.SetKscWorldHandle(++this.ljd), this.OAd = KscEnv.KscSubsystem?.GetKSCWorld(), KscEnv.R8d()), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "log LogKSC Verbose"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "bullet.kfc.enable 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "ksc.entity.kfc.enable 1"), this.Mve(), this.P0d && (this.KscWorld?.SetWorldAttr(1, this.P0d), this.P0d = void 0), this.vYd && (this.KscWorld?.SetObstacleSegments(this.vYd), this.vYd = void 0))
     }
     static R8d() {
         var s, e, t;

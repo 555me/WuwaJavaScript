@@ -18,7 +18,7 @@ class InfrastructureSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Button = new InfrastructureSettleViewButton, this.zFe = () => {
             UiManager_1.UiManager.ResetToBattleView()
-        }, this.y5f = () => {
+        }, this.eQf = () => {
             this.CloseMe()
         }
     }
@@ -40,7 +40,7 @@ class InfrastructureSettleView extends UiViewBase_1.UiViewBase {
         this.GetItem(13).SetUIActive(!0), this.GetText(14).SetUIActive(!0), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_Logo_Activity_1_UI"), this.GetTexture(2)), this.GetText(10).SetColor(UE.Color.FromHex("#F0D33F")), this.GetText(11).SetColor(UE.Color.FromHex("#ECE5D8")), this.GetText(14).SetColor(UE.Color.FromHex("#ECE5D8")), this.GetText(1).ShowTextNew("Build_CompleteTitle");
         this.GetText(1).GetOwner().GetComponentByClass(UE.UIEffectOutline.StaticClass()).SetOutlineColor(UE.Color.FromHex("#C48B29"));
         var t, e = this.OpenParam;
-        e.DeliveryType === Protocol_1.Aki.Protocol.VNm.Proto_Observatory ? (t = ConfigManager_1.ConfigManager.InfrastructureConfig.GetLevelConfigById(ModelManager_1.ModelManager.InfrastructureModel.FireLevel), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), t.BuildSuccessDes)) : (t = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigById(e.RoadId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Build_CompleteDes", new LguiUtil_1.TableTextArgNew(t.Name))), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Build_CompleteTime"), this.GetText(10).SetText(TimeUtil_1.TimeUtil.DateFormatString(Time_1.Time.ServerTimeStamp / CommonDefine_1.MILLIONSECOND_PER_SECOND)), this.ZGe()
+        e.DeliveryType === Protocol_1.Aki.Protocol.a4m.Proto_Observatory ? (t = ConfigManager_1.ConfigManager.InfrastructureConfig.GetLevelConfigById(ModelManager_1.ModelManager.InfrastructureModel.FireLevel), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), t.BuildSuccessDes)) : (t = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigById(e.RoadId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Build_CompleteDes", new LguiUtil_1.TableTextArgNew(t.Name))), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Build_CompleteTime"), this.GetText(10).SetText(TimeUtil_1.TimeUtil.DateFormatString(Time_1.Time.ServerTimeStamp / CommonDefine_1.MILLIONSECOND_PER_SECOND)), this.ZGe()
     }
     OnAfterPlayStartSequence() {
         this.UiViewSequence.PlaySequence("Success", !0)
@@ -49,14 +49,14 @@ class InfrastructureSettleView extends UiViewBase_1.UiViewBase {
         await this.Button.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
     }
     ZGe() {
-        this.GetItem(5).SetUIActive(!0), this.Button.SetUiActive(!0), this.Button.SetBtnText("Leave"), this.Button.HideFloatText(), this.Button.SetOnClickEvent(this.zFe), this.Button.SetOnClickLeftEvent(this.y5f)
+        this.GetItem(5).SetUIActive(!0), this.Button.SetUiActive(!0), this.Button.SetBtnText("Leave"), this.Button.HideFloatText(), this.Button.SetOnClickEvent(this.zFe), this.Button.SetOnClickLeftEvent(this.eQf)
     }
 }
 exports.InfrastructureSettleView = InfrastructureSettleView;
 class InfrastructureSettleViewButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RFe = void 0, this.S5f = void 0, this.q9a = new ButtonItem_1.ButtonItem, this.EVt = () => {
-            this.S5f?.()
+        super(...arguments), this.RFe = void 0, this.tQf = void 0, this.q9a = new ButtonItem_1.ButtonItem, this.EVt = () => {
+            this.tQf?.()
         }, this.UFe = () => {
             this.RFe?.()
         }
@@ -88,7 +88,7 @@ class InfrastructureSettleViewButton extends UiPanelBase_1.UiPanelBase {
         this.RFe = t
     }
     SetOnClickLeftEvent(t) {
-        this.S5f = t
+        this.tQf = t
     }
 }
 exports.InfrastructureSettleViewButton = InfrastructureSettleViewButton;

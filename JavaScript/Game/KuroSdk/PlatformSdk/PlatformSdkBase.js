@@ -389,21 +389,8 @@ class PlatformSdkBase {
     QueryExternalAchievement() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CacheExternalAchievement"), ue_1.KuroSDKManager.QueryExternalAchievements()
     }
-    UnlockSdkTrophy(e) {
-        this.UpdateExternalAchievementProgress(e.toString(), 100)
-    }
-    UpdateExternalAchievementProgress(e, o) {
-        var r;
-        !this.ExternalLoginState || 100 <= (this.AchievementMap.get(e) ? this.AchievementMap.get(e).Progress : 0) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "UpdateExternalAchievementProgress", ["achievementName", e]), (r = new KuroSdkData_1.AchievementContentData).AchievementId = e, r.Progress = o, (e = new KuroSdkData_1.AchievementData).Achievements = new Array, e.Achievements.push(r), o = Json_1.Json.Stringify(e), ue_1.KuroSDKManager.WriteExternalAchievements(o))
-    }
-    BindExternalEvent() {
-        this.KuroBindExternalLoginResult(), this.KuroBindExternalAchievementWriteResult(), this.KuroBindExternalAchievementQueryResult()
-    }
-    KuroBindExternalLoginResult() {
-        UE.KuroSDKManager.Get().ExternalLoginCallBack.Clear(), UE.KuroSDKManager.Get().ExternalLoginCallBack.Add(e => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "ShowExternalLoginUI", ["result", e]), e && (this.ExternalLoginState = !0, this.QueryExternalAchievement()), this.ExternalLoginState = e
-        })
-    }
+    UnlockSdkTrophy(e) {}
+    BindExternalEvent() {}
     KuroBindExternalAchievementQueryResult() {
         UE.KuroSDKManager.Get().ExternalQueryAchievementsDelegate.Clear(), UE.KuroSDKManager.Get().ExternalQueryAchievementsDelegate.Add((e, o) => {
             if (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "CacheExternalAchievement", ["result", e]), this.AchievementMap.clear(), e) {

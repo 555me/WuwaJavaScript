@@ -2,15 +2,16 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.StrengthItemBase = void 0;
-const Stats_1 = require("../../../../../Core/Common/Stats"),
+const Log_1 = require("../../../../../Core/Common/Log"),
+    Stats_1 = require("../../../../../Core/Common/Stats"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     BattleUiTweenAnimPlayer_1 = require("../../../BattleUi/Views/BattleUiTweenAnimPlayer");
 class StrengthItemBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.IsAfterStart = !1, this.RoleData = void 0, this.UiVisibleChanged = void 0, this.TagTaskList = [], this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer
+        super(...arguments), this.IsAfterStart = !1, this.RoleData = void 0, this.UiVisibleChanged = void 0, this.TagTaskList = [], this.IsEnableStrengthItem = !0, this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer
     }
-    Init(t, e, s) {
-        this.RoleData = e, this.UiVisibleChanged = s, this.InitAsync(t).catch(() => {})
+    Init(t, e, i) {
+        this.RoleData = e, this.UiVisibleChanged = i, this.InitAsync(t).catch(() => {})
     }
     async InitAsync(t) {
         await this.CreateByResourceIdAsync(this.GetResourceId(), t)
@@ -19,7 +20,7 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase {
         return "UiItem_Endurance"
     }
     OnStart() {
-        this.IsAfterStart = !0, this.OnAddEvents(), this.OnAddEntityEvents(), this.OnRefreshRoleData()
+        this.IsAfterStart = !0, this.OnAddEvents(), this.OnAddEntityEvents(), this.OnRefreshRoleData(), this.IsEnableStrengthItem || this.SetEnableStrengthItem(!1)
     }
     OnBeforeShow() {
         this.UiVisibleChanged?.(!0)
@@ -39,11 +40,15 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase {
     }
     OnAddEvents() {}
     OnRemoveEvents() {}
+    SetEnableStrengthItem(t) {
+        this.IsEnableStrengthItem !== t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("HudUnit", 96, "体力条 SetEnableStrengthItem", ["", this.constructor.name], ["", t]), this.IsEnableStrengthItem = t, this.IsAfterStart) && this.OnEnableStrengthItem(t)
+    }
+    OnEnableStrengthItem(t) {}
     OnAddEntityEvents() {}
     OnRemoveEntityEvents() {}
     OnRefreshRoleData() {}
-    ListenForTagAddOrRemove(t, e, s) {
-        t = t.ListenForTagAddOrRemove(e, s, StrengthItemBase.SYe);
+    ListenForTagAddOrRemove(t, e, i) {
+        t = t.ListenForTagAddOrRemove(e, i, StrengthItemBase.SYe);
         t && this.TagTaskList.push(t)
     }
     ClearTagTask() {

@@ -13,7 +13,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
 class BattleHonamiStoryRoleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Skm = [], this.$pt = void 0, this.a9m = void 0, this.h9m = void 0, this.l9m = void 0
+        super(...arguments), this.kqm = [], this.$pt = void 0, this.Vjm = void 0, this.jjm = void 0, this.Hjm = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,7 +34,7 @@ class BattleHonamiStoryRoleItem extends UiPanelBase_1.UiPanelBase {
     }
     async JYd(e) {
         var t = new BattleHonamiStoryRoleSuitItem_1.BattleHonamiStoryRoleSuitItem;
-        return this.Skm.push(t), t.CreateThenShowByActorAsync(this.GetItem(e).GetOwner())
+        return this.kqm.push(t), t.CreateThenShowByActorAsync(this.GetItem(e).GetOwner())
     }
     OnStart() {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.GetUiNiagara(7).SetUIActive(!1)
@@ -43,16 +43,16 @@ class BattleHonamiStoryRoleItem extends UiPanelBase_1.UiPanelBase {
         this.$pt?.PlaySequencePurely("Start")
     }
     async OnHideAsyncImplementImplement() {
-        this.$pt?.StopPrevSequence(!1, !0), await this.$pt?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise), this.h9m && (this.h9m.Remove(), this.h9m = void 0, this.GetUiNiagara(7).SetUIActive(!1))
+        this.$pt?.StopPrevSequence(!1, !0), await this.$pt?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise), this.jjm && (this.jjm.Remove(), this.jjm = void 0, this.GetUiNiagara(7).SetUIActive(!1))
     }
     OnAfterHide() {
-        this.l9m?.()
+        this.Hjm?.()
     }
     OnBeforeDestroy() {
-        this.l9m = void 0, this.$pt?.Clear(), this.$pt = void 0, this.a9m?.Remove(), this.a9m = void 0
+        this.Hjm = void 0, this.$pt?.Clear(), this.$pt = void 0, this.Vjm?.Remove(), this.Vjm = void 0
     }
     RegisterOnAfterHide(e) {
-        this.l9m = e
+        this.Hjm = e
     }
     ShowRoleItem(e, t) {
         var i = e.RoleId,
@@ -64,36 +64,36 @@ class BattleHonamiStoryRoleItem extends UiPanelBase_1.UiPanelBase {
                 r = (void 0 !== r ? r.GetRoleSkinConfig() : s).RoleHeadIconLarge,
                 a = (this.SetRoleIconByRoleIdOrSkinId(r, o, i, s.SkinId, () => {
                     this.GetTexture(0)?.SetUIActive(!0)
-                }), e.BuffActive && (this.GetUiNiagara(7).SetUIActive(!0), this.h9m = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                    this.h9m = void 0, this.GetUiNiagara(7).SetUIActive(!1)
+                }), e.BuffActive && (this.GetUiNiagara(7).SetUIActive(!0), this.jjm = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                    this.jjm = void 0, this.GetUiNiagara(7).SetUIActive(!1)
                 }, 1e3)), e.SuitIdList),
                 h = e.SuitDataList,
                 r = void 0 === a || void 0 === h;
             if (this.GetSprite(4).SetUIActive(r), this.GetItem(5).SetUIActive(!r), !r) {
                 var n = e.ItemSubType,
-                    m = this.Skm.length,
+                    m = this.kqm.length,
                     l = Math.min(a.length, m);
                 let t = void 0;
                 for (let e = 0; e < l; e++) {
                     var d = a[e],
                         u = h[e],
                         d = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponSuitData(d).WeaponPluginType,
-                        v = this.Skm[e];
+                        v = this.kqm[e];
                     v.Refresh(u, d), v.SetUiActive(!0), u.IsActive && n === d && (t = v)
                 }
                 t?.PlayBurst();
-                for (let e = l; e < m; e++) this.Skm[e].SetUiActive(!1)
+                for (let e = l; e < m; e++) this.kqm[e].SetUiActive(!1)
             }
-            this.Djm(t)
-        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 48, "拾取提示角色配置不存在", ["RoleId", i]), this.l9m?.()
+            this.P$m(t)
+        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 48, "拾取提示角色配置不存在", ["RoleId", i]), this.Hjm?.()
     }
-    Djm(e) {
-        this.a9m = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.a9m = void 0, this.IsHideOrHiding || this.SetActive(!1)
+    P$m(e) {
+        this.Vjm = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            this.Vjm = void 0, this.IsHideOrHiding || this.SetActive(!1)
         }, e)
     }
     HideRoleItem() {
-        this.a9m?.Remove(), this.a9m = void 0, this.IsHideOrHiding || this.SetActive(!1)
+        this.Vjm?.Remove(), this.Vjm = void 0, this.IsHideOrHiding || this.SetActive(!1)
     }
 }
 exports.BattleHonamiStoryRoleItem = BattleHonamiStoryRoleItem;

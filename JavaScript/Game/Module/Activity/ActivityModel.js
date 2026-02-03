@@ -30,8 +30,8 @@ const Info_1 = require("../../../Core/Common/Info"),
     ACTIVITY_TIME_REASON = "活动开启关闭时间倒计时 [ActivityId:{0}, IsOpen:{1}]";
 class ActivityModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.h3e = new Map, this.F4e = new Array, this.V4e = new ActivityCache_1.ActivityCache, this.H4e = new Set, this.j4e = new Map, this.q5e = "", this.G5e = "", this.N5e = "", this.O5e = "", this.ykf = "", this.KPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID, this.vdm = !1, this.OnLanguageChange = () => {
-            this.q5e = "", this.G5e = "", this.N5e = "", this.O5e = "", this.ykf = "", this.Lma()
+        super(...arguments), this.h3e = new Map, this.F4e = new Array, this.V4e = new ActivityCache_1.ActivityCache, this.H4e = new Set, this.j4e = new Map, this.q5e = "", this.G5e = "", this.N5e = "", this.O5e = "", this.f3f = "", this.KPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID, this.vdm = !1, this.OnLanguageChange = () => {
+            this.q5e = "", this.G5e = "", this.N5e = "", this.O5e = "", this.f3f = "", this.Lma()
         }, this.W4e = new Map, this.K4e = new Set, this.Q4e = new Set, this.X4e = new Map, this.u8a = (t, e) => {
             var i = t.IsFinished ? 1 : 0,
                 r = e.IsFinished ? 1 : 0;
@@ -63,7 +63,7 @@ class ActivityModel extends ModelBase_1.ModelBase {
     }
     Lma() {
         var t;
-        StringUtils_1.StringUtils.IsEmpty(this.q5e) && (this.q5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityForeverTip")), StringUtils_1.StringUtils.IsEmpty(this.G5e) && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActiveClose"), this.G5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t)), StringUtils_1.StringUtils.IsEmpty(this.N5e) && (this.N5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityClosePanelTime")), StringUtils_1.StringUtils.IsEmpty(this.O5e) && (this.O5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")), StringUtils_1.StringUtils.IsEmpty(this.ykf) && (this.ykf = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime_Reward_Text"))
+        StringUtils_1.StringUtils.IsEmpty(this.q5e) && (this.q5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityForeverTip")), StringUtils_1.StringUtils.IsEmpty(this.G5e) && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActiveClose"), this.G5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t)), StringUtils_1.StringUtils.IsEmpty(this.N5e) && (this.N5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityClosePanelTime")), StringUtils_1.StringUtils.IsEmpty(this.O5e) && (this.O5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")), StringUtils_1.StringUtils.IsEmpty(this.f3f) && (this.f3f = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime_Reward_Text"))
     }
     OnReceiveMessageData(t) {
         this.h3e.forEach((t, e) => {
@@ -159,7 +159,10 @@ class ActivityModel extends ModelBase_1.ModelBase {
         }), r
     }
     GetCurrentShowingActivities() {
-        return Array.from(this.W4e.values()).sort(ActivityModel.SortFunc)
+        var t = Array.from(this.W4e.values());
+        return t.forEach(t => {
+            t.UpdateImportantBubble()
+        }), t.sort(ActivityModel.SortFunc)
     }
     IsHasShowingRecommendRecActivity() {
         for (const t of this.hMc())
@@ -252,19 +255,19 @@ class ActivityModel extends ModelBase_1.ModelBase {
         t = ActivityManager_1.ActivityManager.GetActivityController(t);
         return !!t && t.GetActivityMapMarkState(e)
     }
-    GetTimeVisibleAndRemainTime(t) {
-        var e = t.CheckIfInShowTime(),
-            i = t.CheckIfInOpenTime();
-        if (!i && !e) return r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActiveClose"), [!1, MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), -1];
-        var r = t.EndOpenTime,
-            n = t.EndShowTime,
-            o = t.EndLimitTime;
-        let s = "",
-            a = !0,
+    GetTimeVisibleAndRemainTime(t, e) {
+        var i = t.CheckIfInShowTime(),
+            r = t.CheckIfInOpenTime();
+        if (!r && !i) return n = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActiveClose"), [!1, MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n), -1];
+        var n = t.EndOpenTime,
+            o = t.EndShowTime,
+            s = t.EndLimitTime;
+        let a = "",
+            v = !0,
             h = 0;
-        var v = t.LocalConfig,
-            _ = v ? v.TimeIsDisplay : 0;
-        return v?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (a = e && t) && (1 === _ ? (h = 0, s = this.q5e) : 0 === _ && (h = o, s = this.ykf))) : (v?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || v?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== r && 0 !== n && (a = !0, h = i ? r : n, s = i ? this.O5e : this.N5e), 0 === r && 0 !== n && (a = !0, h = n, s = this.N5e), 0 === r) && 0 === n) && (a = 1 === _, s = this.q5e), a && 0 < h && (s = this.GetRemainTimeText(h, s) ?? ""), [a, s, h]
+        var _ = t.LocalConfig,
+            c = _ ? _.TimeIsDisplay : 0;
+        return _?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (v = i && t) && (1 === c ? (h = 0, a = this.q5e) : 0 === c && (h = s, a = this.f3f))) : (_?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || _?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (v = !0, h = r ? n : o, a = r ? this.O5e : this.N5e), 0 === n && 0 !== o && (v = !0, h = o, a = this.N5e), 0 === n) && 0 === o) && (v = 1 === c, a = this.q5e), v && 0 < h && (a = this.GetRemainTimeText(h, e ?? a) ?? ""), [v, a, h]
     }
     GetRemainTimeText(t, e) {
         var i = TimeUtil_1.TimeUtil.GetServerTime(),
@@ -301,11 +304,11 @@ class ActivityModel extends ModelBase_1.ModelBase {
     SetBubbleHasClicked(t, e) {
         this.SaveActivityData(t, ActivityDefine_1.ACTIVITY_BUBBLE_CACHE_KEY, e, 0, 1)
     }
-    e6m(t, e) {
+    Kkm(t, e) {
         return void 0 !== t && e >= t[0] && e < t[1]
     }
     GetBubbleTypeByTimeInterval(t, e) {
-        return this.e6m(t.WhiteInterval, e) ? 1 : this.e6m(t.YellowInterval, e) ? 2 : this.e6m(t.RedInterval, e) ? 3 : 0
+        return this.Kkm(t.WhiteInterval, e) ? 1 : this.Kkm(t.YellowInterval, e) ? 2 : this.Kkm(t.RedInterval, e) ? 3 : 0
     }
     SetForceHideActivityTimeTextFlag(t) {
         this.Apl = t
@@ -325,5 +328,14 @@ class ActivityModel extends ModelBase_1.ModelBase {
     GetDebugPermanentFilterVisible() {
         return this.vdm
     }
-}(exports.ActivityModel = ActivityModel).SortFunc = (t, e) => t.FinishSinkState !== e.FinishSinkState ? t.FinishSinkState ? 1 : -1 : t.Sort !== e.Sort ? t.Sort - e.Sort : t.BeginOpenTime !== e.BeginOpenTime ? t.BeginOpenTime - e.BeginOpenTime : t.Id - e.Id;
+}(exports.ActivityModel = ActivityModel).SortFunc = (t, e) => {
+    if (t.FinishSinkState !== e.FinishSinkState) return t.FinishSinkState ? 1 : -1;
+    if (t.IsShowImportantBubble !== e.IsShowImportantBubble) return t.IsShowImportantBubble ? -1 : 1;
+    if (t.IsShowImportantBubble && e.IsShowImportantBubble) {
+        var i = t.BubbleEndShowTime,
+            r = e.BubbleEndShowTime;
+        if (0 < i && 0 < r && i !== r) return i - r
+    }
+    return t.Sort !== e.Sort ? t.Sort - e.Sort : t.BeginOpenTime !== e.BeginOpenTime ? t.BeginOpenTime - e.BeginOpenTime : t.Id - e.Id
+};
 //# sourceMappingURL=ActivityModel.js.map

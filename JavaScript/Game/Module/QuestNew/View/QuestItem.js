@@ -19,7 +19,8 @@ const UE = require("ue"),
     GeneralLogicTreeController_1 = require("../../GeneralLogicTree/GeneralLogicTreeController"),
     MapUtil_1 = require("../../Map/MapUtil"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
-    TICK_INTERVAL = 1e3;
+    TICK_INTERVAL = 1e3,
+    ONLINE_LIMIT_TAG_ID = 9;
 class QuestItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.QuestId = 0, this.TreeId = BigInt(0), this.QuestType = 0, this.qGn = !1, this.e8 = 0, this.Cno = void 0, this.Mno = void 0, this.Yai = e => {
@@ -84,8 +85,8 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
         this.GetText(2).SetText(e.Name)
     }
     Ino(e) {
-        var t, i, a, r = this.GetText(3);
-        e.IsSuspend() || !(t = e.GetCurrentActiveChildQuestNode()) || !GeneralLogicTreeController_1.GeneralLogicTreeController.IsShowNodeTrackDistance(e.TreeId, t.NodeId) || !(i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e.TreeId)) || (a = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), 3 === MapUtil_1.MapUtil.GetDungeonsRelation(a, i.DungeonId)) || (a = e.GetTrackDistance(t.NodeId), e.IsInTrackRange()) || !a ? r.SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalText(r, "Meter", a), r.SetUIActive(!0))
+        var t, i, r, a = this.GetText(3);
+        e.IsSuspend() || !(t = e.GetCurrentActiveChildQuestNode()) || !GeneralLogicTreeController_1.GeneralLogicTreeController.IsShowNodeTrackDistance(e.TreeId, t.NodeId) || !(i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e.TreeId)) || (r = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), 3 === MapUtil_1.MapUtil.GetDungeonsRelation(r, i.DungeonId)) || (r = e.GetTrackDistance(t.NodeId), e.IsInTrackRange()) || !r ? a.SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalText(a, "Meter", r), a.SetUIActive(!0))
     }
     UpdateFunctionIcon(e) {
         var t = this.GetTexture(8),
@@ -95,55 +96,75 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     Tno(t) {
         var e = ModelManager_1.ModelManager.QuestNewModel,
             i = (this.qGn = !1, this.GetText(10));
-        let a = void 0,
-            r = void 0;
+        let r = void 0,
+            a = void 0;
         switch (e.GetQuestSpecialState(t)) {
             case 4:
-                a = t.GetSuspendText()?.split("，")[0], r = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
+                r = t.GetSuspendText()?.split("，")[0], a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
                 break;
             case 5:
-                a = ConfigManager_1.ConfigManager.TextConfig.GetTextById("SuspendByOnline") ?? "SuspendByOnline", r = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
+                r = ConfigManager_1.ConfigManager.TextConfig.GetTextById("SuspendByOnline") ?? "SuspendByOnline", a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
                 break;
             case 7:
-                a = t.GetRefOccupiedEntityText()?.split("，")[0], r = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
+                r = t.GetRefOccupiedEntityText()?.split("，")[0], a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
                 break;
             case 1:
-                a = ModelManager_1.ModelManager.QuestNewModel.GetShowQuestConditionDescribe(t.Id), r = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
+                r = ModelManager_1.ModelManager.QuestNewModel.GetShowQuestConditionDescribe(t.Id), a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
                 break;
             case 2:
-                a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DownloadResource") ?? "DownloadResource", r = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
+                r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DownloadResource") ?? "DownloadResource", a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
                 break;
             case 6: {
                 var o = t.GetRecommendPreQuest();
                 let e = "";
-                o?.length && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o[0])?.Name ?? ""), LguiUtil_1.LguiUtil.SetLocalText(i, "QuestRecommendTip", e), r = CommonParamById_1.configCommonParamById.GetStringConfig("TaskRemindColor") ?? "";
+                o?.length && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o[0])?.Name ?? ""), LguiUtil_1.LguiUtil.SetLocalText(i, "QuestRecommendTip", e), a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskRemindColor") ?? "";
                 break
             }
             case 8:
-                a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Task_Focus_Tips01") ?? "Task_Focus_Tips01", r = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
+                r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Task_Focus_Tips01") ?? "Task_Focus_Tips01", a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
                 break;
             case 11:
             case 12:
-                this.qGn = !0, this.GGn(t.Id, !1), r = CommonParamById_1.configCommonParamById.GetStringConfig("TaskCountDownColor") ?? ""
+                this.qGn = !0, this.GGn(t.Id, !1), a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskCountDownColor") ?? ""
         }
-        r && !StringUtils_1.StringUtils.IsBlank(r) && (e = UE.Color.FromHex(r), i.SetColor(e)), a && !StringUtils_1.StringUtils.IsBlank(a) ? (i.SetText(a), i.SetUIActive(!0)) : i.SetUIActive(!1)
+        a && !StringUtils_1.StringUtils.IsBlank(a) && (e = UE.Color.FromHex(a), i.SetColor(e)), r && !StringUtils_1.StringUtils.IsBlank(r) ? (i.SetText(r), i.SetUIActive(!0)) : i.SetUIActive(!1)
     }
-    GGn(i, a) {
+    GGn(i, r) {
         if (this.qGn)
             if (ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId)) {
-                var r = this.GetText(10);
+                var a = this.GetText(10);
                 let e = 0,
                     t = void 0;
                 if (0 === (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestBindingActivityId(i))) {
-                    if (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestActivityId(i), !(t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestShowQuestLeftTime(i)) return void r.SetUIActive(!1)
-                } else if (!(t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) || !t.LocalConfig?.IfShowQuestLeftTime) return void r.SetUIActive(!1);
-                var o, n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
-                n ? t.CheckIfInOpenTime() ? t.EndOpenTime ? (o = TimeUtil_1.TimeUtil.GetServerTime(), o = t.EndOpenTime - o, o = ModelManager_1.ModelManager.QuestNewModel.GetActivityGuideQuestRemainTimeText(o, n), r.SetText(o)) : r.SetUIActive(!1) : a && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1) : r.SetUIActive(!1)
-            } else a && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1)
+                    if (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestActivityId(i), !(t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestShowQuestLeftTime(i)) return void a.SetUIActive(!1)
+                } else if (!(t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) || !t.LocalConfig?.IfShowQuestLeftTime) return void a.SetUIActive(!1);
+                var o, s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
+                s ? t.CheckIfInOpenTime() ? t.EndOpenTime ? (o = TimeUtil_1.TimeUtil.GetServerTime(), o = t.EndOpenTime - o, o = ModelManager_1.ModelManager.QuestNewModel.GetActivityGuideQuestRemainTimeText(o, s), a.SetText(o)) : a.SetUIActive(!1) : r && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1) : a.SetUIActive(!1)
+            } else r && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1)
     }
     kfa(e) {
-        var t, i, a = this.GetItem(11);
-        a && (e.TagId ? (t = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? ((i = this.GetSprite(12)) && (this.SetSpriteByPath(t.BgSpritePath, i, !1), i.SetUIActive(!0)), (i = this.GetText(13)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Text), i.SetUIActive(!0)), a.SetUIActive(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : a.SetUIActive(!1))
+        var t = this.GetItem(11);
+        if (t)
+            if (this.b_g(this.QuestId)) {
+                const i = QuestTagById_1.configQuestTagById.GetConfig(ONLINE_LIMIT_TAG_ID),
+                    r = this.GetSprite(12),
+                    a = (r && (this.SetSpriteByPath(i.BgSpritePath, r, !1), r.SetUIActive(!0)), this.GetText(13));
+                a && (LguiUtil_1.LguiUtil.SetLocalTextNew(a, i.Text), a.SetUIActive(!0)), void t.SetUIActive(!0)
+            } else if (e.TagId) {
+            const i = QuestTagById_1.configQuestTagById.GetConfig(e.TagId);
+            if (i) {
+                const r = this.GetSprite(12),
+                    a = (r && (this.SetSpriteByPath(i.BgSpritePath, r, !1), r.SetUIActive(!0)), this.GetText(13));
+                a && (LguiUtil_1.LguiUtil.SetLocalTextNew(a, i.Text), a.SetUIActive(!0)), t.SetUIActive(!0)
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId])
+        } else t.SetUIActive(!1)
+    }
+    b_g(e) {
+        var t = ModelManager_1.ModelManager.OnlineModel.GetOnlineDisabledSource();
+        if (t)
+            for (var [i] of t)
+                if (0 === i.Type && i.TreeId === e) return !0;
+        return !1
     }
     SetSelected(e) {
         var t = e ? 1 : 0;

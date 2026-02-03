@@ -12,7 +12,7 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState {
     K2_NotifyBegin(i, t, e) {
         i = i.GetOwner();
         if (i instanceof TsBaseCharacter_1.default) {
-            i = i.CharacterActorComponent.Entity?.GetComponent(186);
+            i = i.CharacterActorComponent.Entity?.GetComponent(188);
             if (!(i && i.MainAnimInstance && i.MainAnimInstance instanceof UE.KuroAnimInstance)) return !1;
             let t = 1,
                 e = (this.TurnSpeed && (t = this.TurnSpeed.GetFloatValue(0)), 1);
@@ -24,7 +24,7 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState {
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default) {
             if (!t.CharacterActorComponent) return !1;
-            t = t.CharacterActorComponent.Entity?.GetComponent(186);
+            t = t.CharacterActorComponent.Entity?.GetComponent(188);
             if (!(t && t.MainAnimInstance && t.MainAnimInstance instanceof UE.KuroAnimInstance)) return !1;
             t.MainAnimInstance.SetBoneRotateToLocationInfoRunEnd()
         }
@@ -33,7 +33,7 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState {
     K2_NotifyTick(i, t, e) {
         i = i.GetOwner();
         if (i instanceof TsBaseCharacter_1.default) {
-            i = i.CharacterActorComponent.Entity?.GetComponent(186);
+            i = i.CharacterActorComponent.Entity?.GetComponent(188);
             if (!(i && i.MainAnimInstance && i.MainAnimInstance instanceof UE.KuroAnimInstance)) return !1;
             var s = this.GetCurrentTriggerOffsetInThisNotifyTick();
             let t = 1,

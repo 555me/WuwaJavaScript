@@ -9,7 +9,7 @@ const UE = require("ue"),
     MotorcycleTechTreeNodeItem_1 = require("./MotorcycleTechTreeNodeItem");
 class MotorcycleTechTreeNodeListSubItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ccf = void 0, this.sGe = () => new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem
+        super(...arguments), this.lmf = void 0, this.sGe = () => new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,17 +19,17 @@ class MotorcycleTechTreeNodeListSubItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ccf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.sGe, this.GetItem(2).GetOwner()), this.GetItem(1).SetUIActive(!1)
+        this.lmf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.sGe, this.GetItem(2).GetOwner()), this.GetItem(1).SetUIActive(!1)
     }
     async RefreshAsync(e) {
         const r = [];
         e.forEach((e, t) => {
             e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(e);
             e && r.push(e)
-        }), await this.ccf.RefreshByDataAsync(r)
+        }), await this.lmf.RefreshByDataAsync(r)
     }
     GetSubLayoutItemList() {
-        return this.ccf.GetLayoutItemList()
+        return this.lmf.GetLayoutItemList()
     }
 }
 exports.MotorcycleTechTreeNodeListSubItem = MotorcycleTechTreeNodeListSubItem;

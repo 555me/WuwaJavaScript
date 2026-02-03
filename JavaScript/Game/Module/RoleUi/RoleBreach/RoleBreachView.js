@@ -30,7 +30,7 @@ const UE = require("ue"),
     RoleBreachSuccessViewData_1 = require("./RoleBreachSuccessViewData");
 class RoleBreachView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this.AttributeLayout = void 0, this.StarLayout = void 0, this.lqe = void 0, this.b1o = void 0, this.q1o = void 0, this.yil = void 0, this.pef = void 0, this.CloseClick = () => {
+        super(...arguments), this.dFe = 0, this.AttributeLayout = void 0, this.StarLayout = void 0, this.lqe = void 0, this.b1o = void 0, this.q1o = void 0, this.yil = void 0, this.Rif = void 0, this.CloseClick = () => {
             UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(3), UiManager_1.UiManager.CloseView("RoleLevelUpView"), this.CloseMe()
         }, this.LevelUpClick = () => {
             var e, t = () => {
@@ -52,7 +52,7 @@ class RoleBreachView extends UiViewBase_1.UiViewBase {
             }), e.InteractionMap.set(1, !0)), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         }, this.G1o = () => new AttributeItem_1.AttributeItem, this.vke = () => {
             return new StarItem_1.StarItem
-        }, this.GEm = () => {
+        }, this.oIm = () => {
             var e;
             ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe).GetLevelData().GetRoleIsMaxLevel() ? (this.CloseMe(), UiManager_1.UiManager.CloseView("RoleBreachSuccessView")) : ((e = new RoleViewViewModel_1.RoleViewViewModel(this.dFe, !1)).FadeInCurveId = this.yil.FadeInCurveId, e.NeedHideOnViewPlayingCloseSequence = this.yil.NeedHideOnViewPlayingCloseSequence, this.yil.NeedHideOnViewPlayingCloseSequence = !1, this.CloseMe(), RoleController_1.RoleController.CloseAndOpenRoleViewByViewModel("RoleBreachSuccessView", "RoleLevelUpView", e))
         }, this.N1o = (e, t) => {
@@ -106,7 +106,7 @@ class RoleBreachView extends UiViewBase_1.UiViewBase {
         this.yil.HandleReleaseScene()
     }
     Rgm() {
-        return this.pef ?? []
+        return this.Rif ?? []
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleBreakUp, this.N1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi)
@@ -129,9 +129,9 @@ class RoleBreachView extends UiViewBase_1.UiViewBase {
                 SelectedCount: ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n),
                 Count: a
             }, o.push(n));
-        this.pef = o.map(e => ({
+        this.Rif = o.map(e => ({
             ...e
-        })), 0 < r && this.pef.push({
+        })), 0 < r && this.Rif.push({
             ItemId: ItemDefines_1.EItemId.Gold,
             IncId: 0,
             Count: r,
@@ -178,7 +178,7 @@ class RoleBreachView extends UiViewBase_1.UiViewBase {
         this.StarLayout.RefreshByData(r)
     }
     O1o() {
-        var e = new RoleBreachSuccessViewData_1.RoleBreachSuccessViewData(this.dFe, this.GEm);
+        var e = new RoleBreachSuccessViewData_1.RoleBreachSuccessViewData(this.dFe, this.oIm);
         UiManager_1.UiManager.OpenView("RoleBreachSuccessView", e)
     }
 }

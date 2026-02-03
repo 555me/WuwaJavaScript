@@ -16,7 +16,7 @@ class SpecialSkillBuling extends SpecialSkillBase_1.SpecialSkillBase {
         }
     }
     OnStart() {
-        this.Jh = this.SpecialSkillComponent.Entity, this.$te = this.Jh.GetComponent(181), this.Xte = this.Jh.GetComponent(203), this.n$t = this.Jh.CheckGetComponent(3), this.fwu(), this.n$t?.IsRoleAndCtrlByMe && (this.$te && (this.$te.AddListener(slotSpecialEnergyType, this._yo), this.CFd = !0), this.yFd(), this.SFd())
+        this.Jh = this.SpecialSkillComponent.Entity, this.$te = this.Jh.GetComponent(183), this.Xte = this.Jh.GetComponent(205), this.n$t = this.Jh.CheckGetComponent(3), this.fwu(), this.n$t?.IsRoleAndCtrlByMe && (this.$te && (this.$te.AddListener(slotSpecialEnergyType, this._yo), this.CFd = !0), this.yFd(), this.SFd())
     }
     OnEnd() {
         this.CFd && this.$te?.RemoveListener(slotSpecialEnergyType, this._yo)

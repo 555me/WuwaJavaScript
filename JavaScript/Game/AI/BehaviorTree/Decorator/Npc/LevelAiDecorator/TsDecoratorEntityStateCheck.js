@@ -21,7 +21,7 @@ class TsDecoratorEntityStateCheck extends UE.BTDecorator_BlueprintBase {
         if (this.InitTsVariables(), !this.TsStatusEntityId || "" === this.TsState) return !1;
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsStatusEntityId);
         if (!t?.Valid) return !1;
-        t = t.Entity.GetComponent(206);
+        t = t.Entity.GetComponent(208);
         if (!t) return !1;
         var r = t.ContainsTagByName(this.TsState);
         switch (this.TsCheckType) {

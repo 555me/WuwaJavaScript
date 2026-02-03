@@ -12,7 +12,7 @@ const UE = require("ue"),
     InputKeyItem_1 = require("./InputKeyItem");
 class InputMultiKeyItem extends UiPanelBase_1.UiPanelBase {
     constructor(e = !0, s = !0, t) {
-        super(), this._At = void 0, this.uAt = void 0, this.cAt = void 0, this.mAt = void 0, this.jBf = !1, this.vq = !1, this.dAt = !0, this.CAt = !0, this.wTt = void 0, this.YJm = 0, this.XBo = () => {
+        super(), this._At = void 0, this.uAt = void 0, this.cAt = void 0, this.mAt = void 0, this.xNf = !1, this.vq = !1, this.dAt = !0, this.CAt = !0, this.wTt = void 0, this.ktf = 0, this.XBo = () => {
             this.mAt && this.gAt(this.mAt)
         }, this.Dut = e => {
             this.mAt && this.mAt.ActionOrAxisName === e && this.gAt(this.mAt)
@@ -46,24 +46,24 @@ class InputMultiKeyItem extends UiPanelBase_1.UiPanelBase {
         this.fAt(e, s), this.mAt = void 0
     }
     fAt(e, s, t) {
-        e && (this._At?.Refresh(e), this._At?.SetActive(!0), this.YJm = 1), e = this.GetText(0);
-        s ? (this.uAt?.Refresh(s), this.uAt?.SetActive(!0), e.SetText(t ?? "+"), e.SetUIActive(!0), this.YJm = 2) : (e.SetUIActive(!1), this.uAt?.SetActive(!1))
+        e && (this._At?.Refresh(e), this._At?.SetActive(!0), this.ktf = 1), e = this.GetText(0);
+        s ? (this.uAt?.Refresh(s), this.uAt?.SetActive(!0), e.SetText(t ?? "+"), e.SetUIActive(!0), this.ktf = 2) : (e.SetUIActive(!1), this.uAt?.SetActive(!1))
     }
     RefreshByKey(e) {
         this.pAt(e), this.mAt = void 0
     }
     pAt(e) {
-        this._At?.Refresh(e), this.GetText(0)?.SetUIActive(!1), this.uAt?.SetActive(!1), this.YJm = 1
+        this._At?.Refresh(e), this.GetText(0)?.SetUIActive(!1), this.uAt?.SetActive(!1), this.ktf = 1
     }
     RefreshByActionOrAxis(e, s = !1) {
-        this.mAt = e, this.jBf = s, this.gAt(e, s)
+        this.mAt = e, this.xNf = s, this.gAt(e, s)
     }
     gAt(s, e = 0) {
         if (this.cAt) {
             var t, i = s.ActionOrAxisName;
             this.cAt.Reset();
             let e = InputSettingsManager_1.InputSettingsManager.GetActionKeyDisplayData(this.cAt, i);
-            !(e = e || InputSettingsManager_1.InputSettingsManager.GetAxisKeyDisplayData(this.cAt, i)) || (i = s.Index ?? 0, !(i = this.cAt.GetDisplayKeyNameList(i))) || i.length <= 0 || this.jBf && 1 === i.length ? (this._At?.SetActive(!1), this.uAt?.SetActive(!1), this.GetText(0)?.SetUIActive(!1), this.YJm = 0) : (1 === i.length && (this.YJm = 1, t = {
+            !(e = e || InputSettingsManager_1.InputSettingsManager.GetAxisKeyDisplayData(this.cAt, i)) || (i = s.Index ?? 0, !(i = this.cAt.GetDisplayKeyNameList(i))) || i.length <= 0 || this.xNf && 1 === i.length ? (this._At?.SetActive(!1), this.uAt?.SetActive(!1), this.GetText(0)?.SetUIActive(!1), this.ktf = 0) : (1 === i.length && (this.ktf = 1, t = {
                 KeyName: i[0],
                 IsLongPressDisable: s.IsLongPressDisable,
                 LongPressTime: s.LongPressTime,
@@ -77,7 +77,7 @@ class InputMultiKeyItem extends UiPanelBase_1.UiPanelBase {
                 IsShowTextArrowWhenPress: s.IsShowTextArrowWhenPress,
                 IsShowTextArrowWhenRelease: s.IsShowTextArrowWhenRelease,
                 DescriptionId: s.DescriptionId
-            }, this.fAt(t)), 2 === i.length && (this.YJm = 2, t = {
+            }, this.fAt(t)), 2 === i.length && (this.ktf = 2, t = {
                 KeyName: i[0]
             }, i = {
                 KeyName: i[1],
@@ -91,7 +91,7 @@ class InputMultiKeyItem extends UiPanelBase_1.UiPanelBase {
                 IsShowTextArrowWhenPress: s.IsShowTextArrowWhenPress,
                 IsShowTextArrowWhenRelease: s.IsShowTextArrowWhenRelease,
                 DescriptionId: s.DescriptionId
-            }, this.jBf ? this.fAt(i) : this.fAt(t, i, s.LinkString)))
+            }, this.xNf ? this.fAt(i) : this.fAt(t, i, s.LinkString)))
         }
     }
     SetEnable(e, s = !1) {
@@ -108,10 +108,10 @@ class InputMultiKeyItem extends UiPanelBase_1.UiPanelBase {
     }
     SetDisableBySingleKeyList(e) {
         var s;
-        1 === this.YJm && (s = this._At?.GetKeyName()) ? this.SetEnable(!e.includes(s)) : this.SetEnable(!0)
+        1 === this.ktf && (s = this._At?.GetKeyName()) ? this.SetEnable(!e.includes(s)) : this.SetEnable(!0)
     }
     GetKeyLength() {
-        return this.YJm
+        return this.ktf
     }
 }
 exports.InputMultiKeyItem = InputMultiKeyItem;

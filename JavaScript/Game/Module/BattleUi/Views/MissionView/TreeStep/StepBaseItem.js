@@ -53,10 +53,10 @@ class StepBaseItem extends UiPanelBase_1.UiPanelBase {
                 }
                 var h = i.GetNode(r);
                 let t = "CrossMapMissionTips";
-                return (s && (e = s.ModifyTrackAreaText, t = void 0), this.DescribeTextVisible || "ChildQuest" !== h?.NodeType || h.ChildQuestType !== IQuest_1.EChildQuest.PlayFlow) ? (this._Zm(this.DistanceTextComp, t, e), !0) : (this._Zm(this.DescribeTextComp, t, e), !(this.DescribeTextVisible = !0))
+                return (s && (e = s.ModifyTrackAreaText, t = void 0), this.DescribeTextVisible || "ChildQuest" !== h?.NodeType || h.ChildQuestType !== IQuest_1.EChildQuest.PlayFlow) ? (this.Ktf(this.DistanceTextComp, t, e), !0) : (this.Ktf(this.DescribeTextComp, t, e), !(this.DescribeTextVisible = !0))
             }
             n = i.GetNodeTrackPosition(r);
-            return n ? QuestUtil_1.QuestUtil.SetTrackDistanceText(this.DistanceTextComp, n) : !!s && (this._Zm(this.DistanceTextComp, void 0, s.ModifyTrackAreaText), !0)
+            return n ? QuestUtil_1.QuestUtil.SetTrackDistanceText(this.DistanceTextComp, n) : !!s && (this.Ktf(this.DistanceTextComp, void 0, s.ModifyTrackAreaText), !0)
         }
     }
     get IsDescribeTextVisible() {
@@ -130,7 +130,7 @@ class StepBaseItem extends UiPanelBase_1.UiPanelBase {
     async OnReset() {
         await this.Refresh(void 0, void 0)
     }
-    _Zm(e, t, i) {
+    Ktf(e, t, i) {
         t ? LguiUtil_1.LguiUtil.SetLocalTextNew(e, t, i) : e.SetText(i)
     }
 }

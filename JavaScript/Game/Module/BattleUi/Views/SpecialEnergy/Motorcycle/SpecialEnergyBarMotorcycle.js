@@ -8,7 +8,7 @@ const UE = require("ue"),
     countTag = -1680267849;
 class SpecialEnergyBarMotorcycle extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.sDe = void 0, this.Rdt = void 0, this.DP_ = !1, this.q7o = 100, this.ELf = t => {
+        super(...arguments), this.sDe = void 0, this.Rdt = void 0, this.DP_ = !1, this.q7o = 100, this.xBf = t => {
             this.PercentMachine.SetTargetPercent(Math.min(1, t / this.q7o)), this.RefreshBarPercent()
         }
     }
@@ -20,7 +20,7 @@ class SpecialEnergyBarMotorcycle extends SpecialEnergyBarBase_1.SpecialEnergyBar
         ]
     }
     InitMotorcycleData(t, e) {
-        this.sDe = t, this.Config = e, this.TagComponent = t.Entity.GetComponent(215), this.OnInitData(), this.PercentMachine.Init(0), this.InitKeyEnableTag()
+        this.sDe = t, this.Config = e, this.TagComponent = t.Entity.GetComponent(217), this.OnInitData(), this.PercentMachine.Init(0), this.InitKeyEnableTag()
     }
     async OnBeforeStartAsync() {
         var t = [];
@@ -37,7 +37,7 @@ class SpecialEnergyBarMotorcycle extends SpecialEnergyBarBase_1.SpecialEnergyBar
         this.PercentMachine.SetTargetPercent(Math.min(1, t / this.q7o)), super.OnStart()
     }
     AddEvents() {
-        super.AddEvents(), this.ListenForTagCountChanged(countTag, this.ELf)
+        super.AddEvents(), this.ListenForTagCountChanged(countTag, this.xBf)
     }
     Tick(t) {
         super.Tick(t), this.Rdt?.Tick(t)
@@ -48,9 +48,9 @@ class SpecialEnergyBarMotorcycle extends SpecialEnergyBarBase_1.SpecialEnergyBar
     RefreshBarPercent(t = !1) {
         var e = this.PercentMachine.GetCurPercent(),
             s = this.GetKeyEnable();
-        this.Rdt?.UpdatePercent(e, s, t), this.ILf(s, t)
+        this.Rdt?.UpdatePercent(e, s, t), this.BBf(s, t)
     }
-    ILf(t, e = !1) {
+    BBf(t, e = !1) {
         this.DP_ === t && !e || (this.DP_ = t, this.GetItem(2).SetUIActive(t), this.GetItem(1).SetUIActive(!t))
     }
 }

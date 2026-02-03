@@ -14,7 +14,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
     BulletLogicActionOnHitObstacles(t = void 0) {
         if (t && t instanceof BulletHitActorData_1.BulletHitActorData && t.Entity && t.Entity.GetComponent(0).IsSceneItem()) {
             var e = t.Entity;
-            if (e?.GetComponent(165) && this.CheckCondition(e)) {
+            if (e?.GetComponent(167) && this.CheckCondition(e)) {
                 var l = this.Bullet.GetBulletInfo(),
                     r = l.Attacker,
                     i = e.GetComponent(1)?.ActorTransform ?? MathUtils_1.MathUtils.DefaultTransformDouble,
@@ -29,7 +29,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
                         ParentTargetId: l.Target?.Id,
                         ParentId: this.Bullet.Id,
                         DtType: l.BulletInitParams.DtType,
-                        BattleFlags: l.BulletInitParams.BattleFlags,
+                        BattleContext: l.BulletInitParams.BattleContext,
                         ParentIds: void 0
                     }, a)
                 }
@@ -38,7 +38,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
     }
     CheckCondition(t) {
         var e = this.h7o,
-            l = t?.GetComponent(206);
+            l = t?.GetComponent(208);
         if (!l) return !1;
         var r = e.ExistTagsCondition.GameplayTags,
             i = r.Num();
@@ -49,8 +49,8 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
         var a = e.UnExistTagsCondition.GameplayTags,
             u = a.Num();
         for (let t = 0; t < u; t++) {
-            var s = a.Get(t).TagId;
-            if (l.HasTag(s)) return !1
+            var n = a.Get(t).TagId;
+            if (l.HasTag(n)) return !1
         }
         return !0
     }

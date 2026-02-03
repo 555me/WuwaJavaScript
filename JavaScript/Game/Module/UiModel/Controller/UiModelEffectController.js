@@ -7,9 +7,9 @@ const Log_1 = require("../../../../Core/Common/Log"),
     EffectSystem_1 = require("../../../Effect/EffectSystem");
 class UiModelEffectController extends ControllerBase_1.ControllerBase {
     static SetEffectAdditionTimeScaleEnable(e, t) {
-        e ? this.Ywm.add(t) : this.Ywm.delete(t);
-        var o = 0 < this.Ywm.size;
+        e ? this.yLm.add(t) : this.yLm.delete(t);
+        var o = 0 < this.yLm.size;
         EffectSystem_1.EffectSystem.SetAdditionTimeScaleEnable(18, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 43, "[UiModelSystem] 设置特效时间缩放是否生效: ", ["bEnable", e], ["modelId", t], ["allEnable", o])
     }
-}(exports.UiModelEffectController = UiModelEffectController).Ywm = new Set;
+}(exports.UiModelEffectController = UiModelEffectController).yLm = new Set;
 //# sourceMappingURL=UiModelEffectController.js.map

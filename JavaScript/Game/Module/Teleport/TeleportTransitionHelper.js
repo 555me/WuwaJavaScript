@@ -90,7 +90,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
                 TeleportTransitionHelper.PlayTransitionEffect(o.q$_);
                 break;
             case Protocol_1.Aki.Protocol.p5n.Proto_Seamless:
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "TransitionType.Seamless开始"), this.TeleportContext.TeleportSeamlessHelper?.SeamlessTeleportPreStart();
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 50, "TransitionType.Seamless开始"), await this.TeleportContext.TeleportSeamlessHelper?.SeamlessTeleportPreStart();
                 break;
             case Protocol_1.Aki.Protocol.p5n.Proto_FadeInScreen:
                 await TeleportTransitionHelper.PlayTransitionFadeInScreen(o.EIl);
@@ -142,7 +142,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
     async PlayTransitionMp4(e) {
         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, e.WNc ? (ModelManager_1.ModelManager.GameModeModel.Mp4FadeOutScreenColor = e.QNc?.$Nc === Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite ? IAction_1.EMovieBackgroundType.White : IAction_1.EMovieBackgroundType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3, 1, e.QNc?.HNc === Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, !1, !1, void 0, !0), ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !0) : ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !1, ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(18, 5, e.y5n, () => {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.y5n, Net_1.Net.Call(17997, o, o => {
+            o.x$_ = e.y5n, Net_1.Net.Call(25201, o, o => {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 45, "播放CG完成请求失败", ["ErrorCode", o.Cvs]), this.TeleportContext.CgTeleportCompleted?.SetResult(!0)
             })
         }, this.TeleportContext.ServerReason === Protocol_1.Aki.Protocol.v4s.Xvs)
@@ -209,7 +209,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
         return r
     }
     static sOd(o, e) {
-        o.p5n = Protocol_1.Aki.Protocol.p5n.Proto_WithSpine, o.Lxd = Protocol_1.Aki.Protocol.Lxd.create(), o.Lxd.Pxd = Protocol_1.Aki.Protocol.Pxd.create(), e.ScreenType.Type === IAction_1.ECustomScreenType.Spine ? (o.Lxd.Pxd.xxd = Protocol_1.Aki.Protocol.xxd.create()).kxd = e.ScreenType.SpineId : e.ScreenType.Type === IAction_1.ECustomScreenType.BackgroundImage && ((o.Lxd.Pxd.Bxd = Protocol_1.Aki.Protocol.Bxd.create()).Oxd = e.ScreenType.BackgroundImagePath), e.FadeInEffect && (o.Lxd.Axd = Protocol_1.Aki.Protocol.Axd.create()), e.FadeOutEffect && (o.Lxd.Dxd = Protocol_1.Aki.Protocol.Dxd.create()), e.KeepTime && (o.Lxd.Zps = e.KeepTime), e.CustomShowUi && (o.Lxd.Uxd = Protocol_1.Aki.Protocol.Uxd.create())
+        o.p5n = Protocol_1.Aki.Protocol.p5n.Proto_WithSpine, o.Lxd = Protocol_1.Aki.Protocol.Lxd.create(), o.Lxd.Pxd = Protocol_1.Aki.Protocol.Pxd.create(), e.ScreenType.Type === IAction_1.ECustomScreenType.Spine ? (o.Lxd.Pxd.xxd = Protocol_1.Aki.Protocol.xxd.create()).kxd = e.ScreenType.SpineId : e.ScreenType.Type === IAction_1.ECustomScreenType.BackgroundImage && ((o.Lxd.Pxd.Bxd = Protocol_1.Aki.Protocol.Bxd.create()).Oxd = e.ScreenType.BackgroundImagePath), e.FadeInEffect && (o.Lxd.Axd = Protocol_1.Aki.Protocol.Axd.create()), e.FadeOutEffect && (o.Lxd.Dxd = Protocol_1.Aki.Protocol.Dxd.create()), e.KeepTime && (o.Lxd.Zps = e.KeepTime), e.CustomShowUi && (o.Lxd.Uxd = Protocol_1.Aki.Protocol.Uxd.create()), e.StartAkEvent && (o.Lxd.AWf = e.StartAkEvent)
     }
     static fpm(o, e) {
         o.p5n = Protocol_1.Aki.Protocol.p5n.Proto_WithSpecialCustomLoading, o.Qum = Protocol_1.Aki.Protocol.Qum.create(), e.LoadingType && (o.Qum.Kum = Protocol_1.Aki.Protocol.Kum.create(), o.Qum.Kum.Xum = e.LoadingType.LoadingId)

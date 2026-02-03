@@ -32,10 +32,10 @@ class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default {
         this.TsMoveState = this.MoveState, this.TsMoveOnePath = this.MoveOnePath, this.TsCheckObstacleLength = this.CheckObstacleLength, this.TsCheckObstacleTime = this.CheckObstacleTime, this.TsCheckObstacles = this.CheckObstacles, this.TsUseLastMoveIndex = this.UseLastMoveIndex, this.TsMoveSpeed = this.MoveSpeed, this.IsInitTsVariables = !0
     }
     InitComp(t) {
-        this.FrameRate = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, this.FrameSeconds = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameSeconds, this.PatrolLogic = t.AiPatrol, this.PatrolConfig = this.PatrolLogic.GetConfig(), this.PatrolConfig ? (this.IsMoveFlyingState = this.PatrolConfig.ContainZ, this.Entity = t.CharAiDesignComp.Entity, this.ActorComp = t.CharActorComp, this.MoveComp = this.Entity.GetComponent(46), this.IsMoveFlyingState && this.MoveComp && this.ActorComp?.Actor.KuroSetMovementMode({
+        this.FrameRate = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, this.FrameSeconds = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameSeconds, this.PatrolLogic = t.AiPatrol, this.PatrolConfig = this.PatrolLogic.GetConfig(), this.PatrolConfig ? (this.IsMoveFlyingState = this.PatrolConfig.ContainZ, this.Entity = t.CharAiDesignComp.Entity, this.ActorComp = t.CharActorComp, this.MoveComp = this.Entity.GetComponent(48), this.IsMoveFlyingState && this.MoveComp && this.ActorComp?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[TsTaskPatrolLogic.InitComp]"
-        }), this.StateComp = this.Entity.GetComponent(109), this.AnimComp = this.Entity.GetComponent(186), this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1), this.IsSplineLoading = !0, this.IsInitComp = !0) : this.Finish(!1)
+        }), this.StateComp = this.Entity.GetComponent(111), this.AnimComp = this.Entity.GetComponent(188), this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1), this.IsSplineLoading = !0, this.IsInitComp = !0) : this.Finish(!1)
     }
     ReceiveExecuteAI(t, i) {
         if (this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || this.InitTsVariables(), !this.IsInitComp) {

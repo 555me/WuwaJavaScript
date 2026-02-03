@@ -11,12 +11,16 @@ const Log_1 = require("../../../Core/Common/Log"),
     BackgroundCardById_1 = require("../../../Core/Define/ConfigQuery/BackgroundCardById"),
     CalabashSkinById_1 = require("../../../Core/Define/ConfigQuery/CalabashSkinById"),
     FlySkinConfigById_1 = require("../../../Core/Define/ConfigQuery/FlySkinConfigById"),
+    FurnitureById_1 = require("../../../Core/Define/ConfigQuery/FurnitureById"),
     HonamiStoryItemById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryItemById"),
     HonamiStoryWeaponById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryWeaponById"),
     ItemInfoById_1 = require("../../../Core/Define/ConfigQuery/ItemInfoById"),
     ItemMainTypeAll_1 = require("../../../Core/Define/ConfigQuery/ItemMainTypeAll"),
     ItemMainTypeById_1 = require("../../../Core/Define/ConfigQuery/ItemMainTypeById"),
     ItemShowTypeById_1 = require("../../../Core/Define/ConfigQuery/ItemShowTypeById"),
+    MotorDecorationsById_1 = require("../../../Core/Define/ConfigQuery/MotorDecorationsById"),
+    MotorFrameById_1 = require("../../../Core/Define/ConfigQuery/MotorFrameById"),
+    MotorSkinById_1 = require("../../../Core/Define/ConfigQuery/MotorSkinById"),
     MotorStickerById_1 = require("../../../Core/Define/ConfigQuery/MotorStickerById"),
     PackageCapacityAll_1 = require("../../../Core/Define/ConfigQuery/PackageCapacityAll"),
     PackageCapacityByPackageId_1 = require("../../../Core/Define/ConfigQuery/PackageCapacityByPackageId"),
@@ -67,8 +71,8 @@ class InventoryConfig extends ConfigBase_1.ConfigBase {
     }
     jBa(e) {
         let n = void 0;
-        var r, t = this.GetItemDataTypeByConfigId(e);
-        switch (t) {
+        var r, o = this.GetItemDataTypeByConfigId(e);
+        switch (o) {
             case 2:
                 n = this.GetWeaponItemConfig(e);
                 break;
@@ -131,13 +135,25 @@ class InventoryConfig extends ConfigBase_1.ConfigBase {
             case 20:
                 n = this.GetItemConfig(e);
                 break;
+            case 25:
+                n = MotorFrameById_1.configMotorFrameById.GetConfig(e);
+                break;
             case 21:
-                n = MotorStickerById_1.configMotorStickerById.GetConfig(e)
+                n = MotorStickerById_1.configMotorStickerById.GetConfig(e);
+                break;
+            case 26:
+                n = MotorDecorationsById_1.configMotorDecorationsById.GetConfig(e);
+                break;
+            case 27:
+                n = MotorSkinById_1.configMotorSkinById.GetConfig(e);
+                break;
+            case 24:
+                n = FurnitureById_1.configFurnitureById.GetConfig(e)
         }
-        if (n) return (r = new ItemConfig_1.ItemConfig).Refresh(n, t, e), r
+        if (n) return (r = new ItemConfig_1.ItemConfig).Refresh(n, o, e), r
     }
     GetItemDataTypeByConfigId(e) {
-        return void 0 === InventoryConfig._bc && (InventoryConfig._bc = ConfigManager_1.ConfigManager.InventoryConfig.GetErrorPhantomSpecialIdList()), void 0 !== InventoryConfig._bc && InventoryConfig._bc.includes(e) ? 4 : e >= InventoryDefine_1.weaponIdRange[0] && e <= InventoryDefine_1.weaponIdRange[1] ? 2 : e >= InventoryDefine_1.phantomIdRange[0] && e <= InventoryDefine_1.phantomIdRange[1] ? 3 : e >= InventoryDefine_1.phantomSpecificIdRange[0] && e <= InventoryDefine_1.phantomSpecificIdRange[1] ? 4 : e >= InventoryDefine_1.roleIdRange[0] && e <= InventoryDefine_1.roleIdRange[1] ? 1 : e >= InventoryDefine_1.virtualIdRange[0] && e <= InventoryDefine_1.virtualIdRange[1] ? 5 : e >= InventoryDefine_1.cardIdRange[0] && e <= InventoryDefine_1.cardIdRange[1] ? 6 : e >= InventoryDefine_1.previewItemIdRange[0] && e <= InventoryDefine_1.previewItemIdRange[1] ? 7 : e >= InventoryDefine_1.rogueCurrencyIdRange[0] && e <= InventoryDefine_1.rogueCurrencyIdRange[1] ? 8 : e >= InventoryDefine_1.rogueResCurrencyIdRange[0] && e <= InventoryDefine_1.rogueResCurrencyIdRange[1] ? 9 : e >= InventoryDefine_1.weaponSkinIdRange[0] && e < InventoryDefine_1.weaponSkinIdRange[1] ? 10 : e >= InventoryDefine_1.roleSkinIdRange[0] && e < InventoryDefine_1.roleSkinIdRange[1] ? 11 : e >= InventoryDefine_1.playerHeadRange[0] && e < InventoryDefine_1.playerHeadRange[1] ? 12 : e >= InventoryDefine_1.DangoAbyssItemRange[0] && e < InventoryDefine_1.DangoAbyssItemRange[1] ? 13 : e >= InventoryDefine_1.flySkinIdRange[0] && e < InventoryDefine_1.flySkinIdRange[1] ? 14 : e >= InventoryDefine_1.PhantomArenaCardItemRange[0] && e < InventoryDefine_1.PhantomArenaCardItemRange[1] ? 15 : e >= InventoryDefine_1.PhantomArenaBadgeItemRange[0] && e < InventoryDefine_1.PhantomArenaBadgeItemRange[1] ? 16 : e >= InventoryDefine_1.HonamiStoryItemRange[0] && e <= InventoryDefine_1.HonamiStoryItemRange[1] ? 17 : e >= InventoryDefine_1.HonamiStoryWeaponRange[0] && e <= InventoryDefine_1.HonamiStoryWeaponRange[1] ? 19 : e >= InventoryDefine_1.calabashSkinIdRange[0] && e < InventoryDefine_1.calabashSkinIdRange[1] ? 18 : e >= InventoryDefine_1.InfrastructureItemRange[0] && e < InventoryDefine_1.InfrastructureItemRange[1] ? 20 : e >= InventoryDefine_1.MotorStickerItemRange[0] && e < InventoryDefine_1.MotorStickerItemRange[1] ? 21 : e >= InventoryDefine_1.PhoneChatDialogItemRange[0] && e < InventoryDefine_1.PhoneChatDialogItemRange[1] ? 22 : e >= InventoryDefine_1.PhoneChatBackGroundItemRange[0] && e < InventoryDefine_1.PhoneChatBackGroundItemRange[1] ? 23 : 0
+        return void 0 === InventoryConfig._bc && (InventoryConfig._bc = ConfigManager_1.ConfigManager.InventoryConfig.GetErrorPhantomSpecialIdList()), void 0 !== InventoryConfig._bc && InventoryConfig._bc.includes(e) ? 4 : e >= InventoryDefine_1.weaponIdRange[0] && e <= InventoryDefine_1.weaponIdRange[1] ? 2 : e >= InventoryDefine_1.phantomIdRange[0] && e <= InventoryDefine_1.phantomIdRange[1] ? 3 : e >= InventoryDefine_1.phantomSpecificIdRange[0] && e <= InventoryDefine_1.phantomSpecificIdRange[1] ? 4 : e >= InventoryDefine_1.roleIdRange[0] && e <= InventoryDefine_1.roleIdRange[1] ? 1 : e >= InventoryDefine_1.virtualIdRange[0] && e <= InventoryDefine_1.virtualIdRange[1] ? 5 : e >= InventoryDefine_1.cardIdRange[0] && e <= InventoryDefine_1.cardIdRange[1] ? 6 : e >= InventoryDefine_1.previewItemIdRange[0] && e <= InventoryDefine_1.previewItemIdRange[1] ? 7 : e >= InventoryDefine_1.rogueCurrencyIdRange[0] && e <= InventoryDefine_1.rogueCurrencyIdRange[1] ? 8 : e >= InventoryDefine_1.rogueResCurrencyIdRange[0] && e <= InventoryDefine_1.rogueResCurrencyIdRange[1] ? 9 : e >= InventoryDefine_1.weaponSkinIdRange[0] && e < InventoryDefine_1.weaponSkinIdRange[1] ? 10 : e >= InventoryDefine_1.roleSkinIdRange[0] && e < InventoryDefine_1.roleSkinIdRange[1] ? 11 : e >= InventoryDefine_1.playerHeadRange[0] && e < InventoryDefine_1.playerHeadRange[1] ? 12 : e >= InventoryDefine_1.DangoAbyssItemRange[0] && e < InventoryDefine_1.DangoAbyssItemRange[1] ? 13 : e >= InventoryDefine_1.flySkinIdRange[0] && e < InventoryDefine_1.flySkinIdRange[1] ? 14 : e >= InventoryDefine_1.PhantomArenaCardItemRange[0] && e < InventoryDefine_1.PhantomArenaCardItemRange[1] ? 15 : e >= InventoryDefine_1.PhantomArenaBadgeItemRange[0] && e < InventoryDefine_1.PhantomArenaBadgeItemRange[1] ? 16 : e >= InventoryDefine_1.HonamiStoryItemRange[0] && e <= InventoryDefine_1.HonamiStoryItemRange[1] ? 17 : e >= InventoryDefine_1.HonamiStoryWeaponRange[0] && e <= InventoryDefine_1.HonamiStoryWeaponRange[1] ? 19 : e >= InventoryDefine_1.calabashSkinIdRange[0] && e < InventoryDefine_1.calabashSkinIdRange[1] ? 18 : e >= InventoryDefine_1.InfrastructureItemRange[0] && e < InventoryDefine_1.InfrastructureItemRange[1] ? 20 : e >= InventoryDefine_1.MotorFrameItemRange[0] && e < InventoryDefine_1.MotorFrameItemRange[1] ? 25 : e >= InventoryDefine_1.MotorStickerItemRange[0] && e < InventoryDefine_1.MotorStickerItemRange[1] ? 21 : e >= InventoryDefine_1.MotorDecorationItemRange[0] && e < InventoryDefine_1.MotorDecorationItemRange[1] ? 26 : e >= InventoryDefine_1.MotorSkinItemRange[0] && e < InventoryDefine_1.MotorSkinItemRange[1] ? 27 : e >= InventoryDefine_1.PhoneChatDialogItemRange[0] && e < InventoryDefine_1.PhoneChatDialogItemRange[1] ? 22 : e >= InventoryDefine_1.PhoneChatBackGroundItemRange[0] && e < InventoryDefine_1.PhoneChatBackGroundItemRange[1] ? 23 : e >= InventoryDefine_1.FurnitureItemRange[0] && e < InventoryDefine_1.FurnitureItemRange[1] ? 24 : 0
     }
     GetItemConfig(e) {
         return ItemInfoById_1.configItemInfoById.GetConfig(e)

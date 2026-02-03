@@ -29,7 +29,7 @@ class TsAnimNotifyStateVehicleAddTag extends UE.KuroAnimNotifyState {
         var e = e.VehicleActorComponent?.Entity,
             s = e?.GetComponent(254);
         if (!e || !s) return !1;
-        this.AddToVehicle && (e?.GetComponent(215))?.TagContainer.RemoveExactTag(4, i);
+        this.AddToVehicle && (e?.GetComponent(217))?.TagContainer.RemoveExactTag(4, i);
         e = e.GetComponent(246);
         if (this.AddToDriver && e.Driver && s.RemoveTagForPassenger(e.Driver, 4, i), this.AddToPassengerExceptDriver)
             for (const r of e.PassengerInfoMap.values()) !r.IsDriver && r.PassengerEntity && s.RemoveTagForPassenger(r.PassengerEntity, 4, i);

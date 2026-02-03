@@ -20,8 +20,8 @@ const UE = require("ue"),
     MapTileMgr_1 = require("./Assistant/MapTileMgr");
 class MiniMap extends UiPanelBase_1.UiPanelBase {
     constructor(t, i, e, s = 1, a) {
-        super(), this.MapType = 1, this.Z3_ = 0, this.e4_ = 0, this.CAi = void 0, this.MapTileMgr = void 0, this.ODl = void 0, this.fAi = void 0, this.dAi = 1, this.lUi = 1, this.Lfc = void 0, this.Y6m = void 0, this.d5f = void 0, this.MAi = () => {
-            this.MapTileMgr.OnMapSetUp(), this.MapTileMgr.LoadMapBorder(), this.CAi.OnMapSetup(), this.d5f?.OnMapSetup(), this.RootItem.SetUIActive(!0)
+        super(), this.MapType = 1, this.Z3_ = 0, this.e4_ = 0, this.CAi = void 0, this.MapTileMgr = void 0, this.ODl = void 0, this.fAi = void 0, this.dAi = 1, this.lUi = 1, this.Lfc = void 0, this.J7m = void 0, this.HWf = void 0, this.MAi = () => {
+            this.MapTileMgr.OnMapSetUp(), this.MapTileMgr.LoadMapBorder(), this.CAi.OnMapSetup(), this.HWf?.OnMapSetup(), this.RootItem.SetUIActive(!0)
         }, this.MapType = t, this.e4_ = i, this.Z3_ = ModelManager_1.ModelManager.MapModel.GetDungeonMapConfigId(i), this.dAi = e, this.lUi = s, this.fAi = a
     }
     get MapId() {
@@ -40,7 +40,7 @@ class MiniMap extends UiPanelBase_1.UiPanelBase {
         return ModelManager_1.ModelManager.MapModel.CurrentPlayerGravity
     }
     OnBeforeDestroy() {
-        this.UnBindEvents(), this.CAi?.Dispose(), this.CAi = void 0, this.MapTileMgr?.Dispose(), this.MapTileMgr = void 0, this.ODl = void 0, this.Lfc?.Destroy(), this.Lfc = void 0, this.Y6m?.Destroy(), this.Y6m = void 0, this.d5f?.Dispose(), this.d5f = void 0
+        this.UnBindEvents(), this.CAi?.Dispose(), this.CAi = void 0, this.MapTileMgr?.Dispose(), this.MapTileMgr = void 0, this.ODl = void 0, this.Lfc?.Destroy(), this.Lfc = void 0, this.J7m?.Destroy(), this.J7m = void 0, this.HWf?.Dispose(), this.HWf = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -55,7 +55,7 @@ class MiniMap extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SetMapScale(this.dAi), this.F$t(this.lUi), this.yWe(), this.RootItem.SetUIActive(!1), this.RootItem.SetHierarchyIndex(0), this.Lfc = new MapRangePanel_1.MapRangePanel(this), this.Lfc.CheckExploreMarkRangeInfo(), this.Y6m = new AutoPilotLine_1.AutoPilotLine(this), this.Y6m?.CheckAutoPilotLineInfo()
+        this.SetMapScale(this.dAi), this.F$t(this.lUi), this.yWe(), this.RootItem.SetUIActive(!1), this.RootItem.SetHierarchyIndex(0), this.Lfc = new MapRangePanel_1.MapRangePanel(this), this.Lfc.CheckExploreMarkRangeInfo(), this.J7m = new AutoPilotLine_1.AutoPilotLine(this), this.J7m?.CheckAutoPilotLineInfo()
     }
     F$t(t) {
         var i = this.GetItem(0),
@@ -84,7 +84,7 @@ class MiniMap extends UiPanelBase_1.UiPanelBase {
                 PreloadTiles: this.fAi,
                 SubMapMask: h
             });
-        this.MapTileMgr = new MapTileMgr_1.MapTileMgr(t), this.MapTileMgr.Initialize(), this.ODl = new MapSoundBoxSfxMgr_1.MapSoundBoxSfxMgr, this.d5f = new MapRoadWaysMgr_1.MapRoadWaysMgr({
+        this.MapTileMgr = new MapTileMgr_1.MapTileMgr(t), this.MapTileMgr.Initialize(), this.ODl = new MapSoundBoxSfxMgr_1.MapSoundBoxSfxMgr, this.HWf = new MapRoadWaysMgr_1.MapRoadWaysMgr({
             MapId: this.MapId,
             Container: this.GetItem(7)
         })
@@ -119,7 +119,7 @@ class MiniMap extends UiPanelBase_1.UiPanelBase {
         }), this.Lfc.MiniMapUpdate()
     }
     Tick() {
-        this.CAi?.Tick(), this.Y6m?.OnMiniMapTick()
+        this.CAi?.Tick(), this.J7m?.OnMiniMapTick()
     }
     UpdateMinimapTiles(t) {
         this.MapTileMgr.UpdateMinimapTiles(t)
@@ -132,7 +132,7 @@ class MiniMap extends UiPanelBase_1.UiPanelBase {
     }
     async ChangeMapAsync(t) {
         this.MapId !== t && (t = ModelManager_1.ModelManager.MapModel.GetInstanceIdByWorldMapId(t), this.InstanceDungeonId = t, this.Z3_ = ModelManager_1.ModelManager.MapModel.GetDungeonWorldMapConfigId(t), t = new UiAsyncTask_1.UiAsyncTask("Map.ChangeMapAsync", async () => {
-            this.WaitToDestroy || (this.Lfc?.Destroy(), this.Lfc = new MapRangePanel_1.MapRangePanel(this), this.Y6m?.Destroy(), this.Y6m = new AutoPilotLine_1.AutoPilotLine(this), await this.MapTileMgr.OnChangeTilesAsync(this.Z3_, this.e4_, this.MapGravity), this.Lfc.CheckExploreMarkRangeInfo(), this.Y6m?.CheckAutoPilotLineInfo(), this.CAi.OnChangeWorldMap(this.Z3_, this.e4_, this.MapGravity), this.d5f?.OnChangeWorldMap(this.Z3_))
+            this.WaitToDestroy || (this.Lfc?.Destroy(), this.Lfc = new MapRangePanel_1.MapRangePanel(this), this.J7m?.Destroy(), this.J7m = new AutoPilotLine_1.AutoPilotLine(this), await this.MapTileMgr.OnChangeTilesAsync(this.Z3_, this.e4_, this.MapGravity), this.Lfc.CheckExploreMarkRangeInfo(), this.J7m?.CheckAutoPilotLineInfo(), this.CAi.OnChangeWorldMap(this.Z3_, this.e4_, this.MapGravity), this.HWf?.OnChangeWorldMap(this.Z3_))
         }), await this.RunAsyncTask(t))
     }
 }(exports.MiniMap = MiniMap).MapMaterialVersion = 2;

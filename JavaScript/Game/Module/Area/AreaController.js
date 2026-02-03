@@ -26,10 +26,10 @@ class AreaController extends UiControllerBase_1.UiControllerBase {
         AreaController.TWe && AreaController.TWe.OnTick(e)
     }
     static RegisterNetEvent() {
-        Net_1.Net.Register(15954, this.LWe)
+        Net_1.Net.Register(15196, this.LWe)
     }
     static UnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15954)
+        Net_1.Net.UnRegister(15196)
     }
     static RegisterEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitArea, this.DWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt)
@@ -42,8 +42,8 @@ class AreaController extends UiControllerBase_1.UiControllerBase {
             s5n: e,
             NKa: 0
         });
-        Net_1.Net.Call(20512, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_PlayerNotInTheScene ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22966) : o && ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId === e.s5n || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 72, "[AreaController.EnterAreaRequest]", ["CurArea", r], ["EnterArea", e.s5n], ["reason", t]), ModelManager_1.ModelManager.AreaModel.SetAreaName(e.s5n)))
+        Net_1.Net.Call(17571, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_PlayerNotInTheScene ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27376) : o && ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId === e.s5n || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 72, "[AreaController.EnterAreaRequest]", ["CurArea", r], ["EnterArea", e.s5n], ["reason", t]), ModelManager_1.ModelManager.AreaModel.SetAreaName(e.s5n)))
         })
     }
     static EndOverlap(r) {
@@ -51,8 +51,8 @@ class AreaController extends UiControllerBase_1.UiControllerBase {
         0 !== r && 1 !== r && (e = Protocol_1.Aki.Protocol.iYn.create({
             s5n: 0,
             NKa: r
-        }), Net_1.Net.Call(20512, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_PlayerNotInTheScene ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22966) : (ModelManager_1.ModelManager.AreaModel.SetAreaInfo(e.s5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, r, e.s5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 7, "[AreaController.EndOverlap] 离开区域", ["LeaveArea", r], ["EnterArea", e.s5n])))
+        }), Net_1.Net.Call(17571, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_PlayerNotInTheScene ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27376) : (ModelManager_1.ModelManager.AreaModel.SetAreaInfo(e.s5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, r, e.s5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Area", 7, "[AreaController.EndOverlap] 离开区域", ["LeaveArea", r], ["EnterArea", e.s5n])))
         }))
     }
 }(exports.AreaController = AreaController).IWe = void 0, AreaController.TWe = void 0, AreaController.M3l = void 0, AreaController.DWe = e => {

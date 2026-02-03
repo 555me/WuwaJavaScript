@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.SoPathConfig = void 0;
 class SoVersion {
     constructor() {
-        this.CurVer = -1, this.Versions = new Map, this.ChannelInfos = new Map, this.UpdateTime = -1
+        this.CurVer = -1, this.Versions = new Map, this.UpdateTime = -1
     }
 }
 class MobileFilter {
@@ -14,7 +14,7 @@ class MobileFilter {
 }
 class VersionInfo {
     constructor() {
-        this.VerNum = 0, this.IsPublished = !1, this.Filters = [], this.Gray = void 0
+        this.VerNum = 0, this.IsPublished = !1, this.Filters = [], this.Gray = void 0, this.PatchInfo = void 0
     }
 }
 class GrayInfo {
@@ -22,7 +22,7 @@ class GrayInfo {
         this.Divisor = 0, this.Down = 0, this.Up = 0
     }
 }
-class ChannelFileInfo {
+class SoPatchFileInfo {
     constructor() {
         this.Name = "", this.Size = 0, this.Hash = "", this.Md5 = ""
     }
@@ -31,23 +31,23 @@ class CheckConditions {
     constructor() {
         this.ZXd = 0, this.Xe = 0
     }
-    ExpectChange(i) {
-        0 < (this.ZXd & 1 << i) || (this.ZXd += 1 << i)
+    ExpectChange(t) {
+        0 < (this.ZXd & 1 << t) || (this.ZXd += 1 << t)
     }
-    ValueChange(i) {
-        0 < (this.Xe & 1 << i) || (this.Xe += 1 << i)
+    ValueChange(t) {
+        0 < (this.Xe & 1 << t) || (this.Xe += 1 << t)
     }
     Meet() {
         return this.ZXd === this.Xe
     }
 }
 
-function checkCondition(i, t, o, e) {
-    o.ExpectChange(e), (!i || i.length <= 0 || i === t) && o.ValueChange(e)
+function checkCondition(t, i, o, e) {
+    o.ExpectChange(e), (!t || t.length <= 0 || t === i) && o.ValueChange(e)
 }
 class SoPathConfig {
-    constructor(i) {
-        this.eYd = i
+    constructor(t) {
+        this.eYd = t
     }
     get CurVerNum() {
         return this.eYd.CurVer
@@ -55,98 +55,75 @@ class SoPathConfig {
     get UpdateTime() {
         return this.eYd.UpdateTime
     }
-    GetLatestAvailableVer(i, o, e, r, n) {
-        if (!(void 0 === i || i.length <= 0)) {
-            var s = this.eYd.ChannelInfos.get(i);
-            if (s) {
-                let t = this.eYd.CurVer;
-                for (; 0 < t; t--) {
-                    var f = this.eYd.Versions.get(t),
-                        h = s.get(t);
-                    if (f && h && f.IsPublished) {
-                        let i = !0;
-                        if (f.Filters && 0 < f.Filters.length) {
-                            for (const v of f.Filters)
-                                if (v.OSVersion && !(v.OSVersion.length <= 0) || v.Manufacturer && !(v.Manufacturer.length <= 0) || v.Model && !(v.Model.length <= 0)) {
-                                    var c = new CheckConditions,
-                                        a = 0;
-                                    if (checkCondition(v.OSVersion, e, c, a++), checkCondition(v.Manufacturer, r, c, +a), checkCondition(v.Model, n, c, 2), c.Meet()) {
-                                        i = !1;
-                                        break
-                                    }
-                                } if (!i) continue
-                        }
-                        if (f.Gray) {
-                            var u = Number(o % BigInt(f.Gray.Divisor));
-                            if (!(i = u >= f.Gray.Down && u <= f.Gray.Up)) continue
-                        }
-                        return [t, h.Md5]
-                    }
+    GetLatestAvailableVer(i, o, e, n) {
+        let r = this.eYd.CurVer;
+        for (; 0 < r; r--) {
+            var s = this.eYd.Versions.get(r);
+            if (s && s.PatchInfo && s.IsPublished) {
+                let t = !0;
+                if (s.Filters && 0 < s.Filters.length) {
+                    for (const a of s.Filters)
+                        if (a.OSVersion && !(a.OSVersion.length <= 0) || a.Manufacturer && !(a.Manufacturer.length <= 0) || a.Model && !(a.Model.length <= 0)) {
+                            var f = new CheckConditions,
+                                c = 0;
+                            if (checkCondition(a.OSVersion, o, f, c++), checkCondition(a.Manufacturer, e, f, +c), checkCondition(a.Model, n, f, 2), f.Meet()) {
+                                t = !1;
+                                break
+                            }
+                        } if (!t) continue
                 }
+                if (s.Gray) {
+                    var h = Number(i % BigInt(s.Gray.Divisor));
+                    if (!(t = h >= s.Gray.Down && h <= s.Gray.Up)) continue
+                }
+                return [r, s.PatchInfo.Md5]
             }
         }
         return [-1, ""]
     }
-    FindVerNum(i, t, o, e, r, n) {
-        if (!(void 0 === i || i.length <= 0 || void 0 === t || t.length <= 0)) {
-            t = this.eYd.ChannelInfos.get(t);
-            if (t)
-                for (var [s, f] of t)
-                    if (f.Md5 === i) {
-                        f = this.eYd.Versions.get(s);
-                        if (!f) return -1;
-                        if (!f.IsPublished) return -1;
-                        let i = !0;
-                        if (f.Filters && 0 < f.Filters.length) {
-                            for (const u of f.Filters)
-                                if (u.OSVersion && !(u.OSVersion.length <= 0) || u.Manufacturer && !(u.Manufacturer.length <= 0) || u.Model && !(u.Model.length <= 0)) {
-                                    var h = new CheckConditions,
-                                        c = 0;
-                                    if (checkCondition(u.OSVersion, e, h, c++), checkCondition(u.Manufacturer, r, h, +c), checkCondition(u.Model, n, h, 2), h.Meet()) {
-                                        i = !1;
-                                        break
-                                    }
-                                } if (!i) return -1
-                        }
-                        if (f.Gray) {
-                            var a = Number(o % BigInt(f.Gray.Divisor));
-                            if (!(i = a >= f.Gray.Down && a <= f.Gray.Up)) return -1
-                        }
-                        return s
+    FindVerNum(t, i, o, e, n) {
+        if (!(void 0 === t || t.length <= 0))
+            for (var [r, s] of this.eYd.Versions)
+                if (s && s.PatchInfo && s.PatchInfo.Md5 === t) {
+                    if (!s.IsPublished) return -1;
+                    let t = !0;
+                    if (s.Filters && 0 < s.Filters.length) {
+                        for (const a of s.Filters)
+                            if (a.OSVersion && !(a.OSVersion.length <= 0) || a.Manufacturer && !(a.Manufacturer.length <= 0) || a.Model && !(a.Model.length <= 0)) {
+                                var f = new CheckConditions,
+                                    c = 0;
+                                if (checkCondition(a.OSVersion, o, f, c++), checkCondition(a.Manufacturer, e, f, +c), checkCondition(a.Model, n, f, 2), f.Meet()) {
+                                    t = !1;
+                                    break
+                                }
+                            } if (!t) return -1
                     }
-        }
-        return -1
+                    if (s.Gray) {
+                        var h = Number(i % BigInt(s.Gray.Divisor));
+                        if (!(t = h >= s.Gray.Down && h <= s.Gray.Up)) return -1
+                    }
+                    return r
+                } return -1
     }
-    GetFileInfo(i, t) {
-        return !(i <= 0 || !t || t.length <= 0) && (t = this.eYd.ChannelInfos.get(t)) && (t = t.get(i)) ? [t.Size, t.Name, t.Hash] : [-1, "", ""]
+    GetFileInfo(t) {
+        return !(t <= 0) && (t = this.eYd.Versions.get(t)) && t.PatchInfo ? [t.PatchInfo.Size, t.PatchInfo.Name, t.PatchInfo.Hash] : [-1, "", ""]
     }
-    static Parse(i, t) {
+    static Parse(t, i) {
         var o = new SoVersion;
-        if (!("string" != typeof i || i.trim().length <= 0)) {
-            var t = JSON.parse(t),
-                e = t.UpdateTime,
-                t = t.Infos[i];
-            if (o.CurVer = void 0 !== t.CurVer && "number" == typeof t.CurVer ? t.CurVer : -1, o.UpdateTime = void 0 !== e && "number" == typeof e ? e : -1, t.Versions)
-                for (var [r, n] of Object.entries(t.Versions)) {
+        if (!("string" != typeof t || t.trim().length <= 0)) {
+            var i = JSON.parse(i),
+                e = i.UpdateTime,
+                i = i.Infos[t];
+            if (o.CurVer = void 0 !== i.CurVer && "number" == typeof i.CurVer ? i.CurVer : -1, o.UpdateTime = void 0 !== e && "number" == typeof e ? e : -1, i.Versions)
+                for (var [n, r] of Object.entries(i.Versions)) {
                     var s, f = new VersionInfo;
-                    if (f.VerNum = void 0 !== n.VerNum && "number" == typeof n.VerNum ? n.VerNum : -1, f.IsPublished = void 0 !== n.IsPublished && "boolean" == typeof n.IsPublished && n.IsPublished, n.Filters)
-                        for (const b of n.Filters) {
-                            var h = new MobileFilter;
-                            h.OSVersion = void 0 !== b.OSVersion && "string" == typeof b.OSVersion ? b.OSVersion : "", h.Manufacturer = void 0 !== b.Manufacturer && "string" == typeof b.Manufacturer ? b.Manufacturer : "", h.Model = void 0 !== b.Model && "string" == typeof b.Model ? b.Model : "", f.Filters.push(h)
+                    if (f.VerNum = void 0 !== r.VerNum && "number" == typeof r.VerNum ? r.VerNum : -1, f.IsPublished = void 0 !== r.IsPublished && "boolean" == typeof r.IsPublished && r.IsPublished, r.Filters)
+                        for (const h of r.Filters) {
+                            var c = new MobileFilter;
+                            c.OSVersion = void 0 !== h.OSVersion && "string" == typeof h.OSVersion ? h.OSVersion : "", c.Manufacturer = void 0 !== h.Manufacturer && "string" == typeof h.Manufacturer ? h.Manufacturer : "", c.Model = void 0 !== h.Model && "string" == typeof h.Model ? h.Model : "", f.Filters.push(c)
                         }
-                    n.Gray && ((s = new GrayInfo).Divisor = void 0 !== n.Gray.Divisor && "number" == typeof n.Gray.Divisor ? n.Gray.Divisor : 1, s.Down = void 0 !== n.Gray.Down && "number" == typeof n.Gray.Down ? n.Gray.Down : 0, s.Up = void 0 !== n.Gray.Up && "number" == typeof n.Gray.Up ? n.Gray.Up : 0, f.Gray = s), o.Versions.set(Number.parseInt(r), f)
+                    r.Gray && ((s = new GrayInfo).Divisor = void 0 !== r.Gray.Divisor && "number" == typeof r.Gray.Divisor ? r.Gray.Divisor : 1, s.Down = void 0 !== r.Gray.Down && "number" == typeof r.Gray.Down ? r.Gray.Down : 0, s.Up = void 0 !== r.Gray.Up && "number" == typeof r.Gray.Up ? r.Gray.Up : 0, f.Gray = s), r.PatchInfo && ((s = new SoPatchFileInfo).Name = void 0 !== r.PatchInfo.Name && "string" == typeof r.PatchInfo.Name ? r.PatchInfo.Name : "", s.Size = void 0 !== r.PatchInfo.Size && "number" == typeof r.PatchInfo.Size ? r.PatchInfo.Size : 0, s.Hash = void 0 !== r.PatchInfo.Hash && "string" == typeof r.PatchInfo.Hash ? r.PatchInfo.Hash : "", s.Md5 = void 0 !== r.PatchInfo.Md5 && "string" == typeof r.PatchInfo.Md5 ? r.PatchInfo.Md5 : "", f.PatchInfo = s), o.Versions.set(Number.parseInt(n), f)
                 }
-            if (t.ChannelInfos)
-                for (var [c, a] of Object.entries(t.ChannelInfos))
-                    if (a) {
-                        var u, v, d = new Map;
-                        for ([u, v] of Object.entries(a)) {
-                            var l = v,
-                                p = new ChannelFileInfo;
-                            p.Name = void 0 !== l.Name && "string" == typeof l.Name ? l.Name : "", p.Size = void 0 !== l.Size && "number" == typeof l.Size ? l.Size : 0, p.Hash = void 0 !== l.Hash && "string" == typeof l.Hash ? l.Hash : "", p.Md5 = void 0 !== l.Md5 && "string" == typeof l.Md5 ? l.Md5 : "", d.set(Number.parseInt(u), p)
-                        }
-                        o.ChannelInfos.set(c, d)
-                    }
         }
         return new SoPathConfig(o)
     }

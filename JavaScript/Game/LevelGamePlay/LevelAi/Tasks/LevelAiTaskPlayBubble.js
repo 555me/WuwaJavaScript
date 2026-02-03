@@ -11,9 +11,9 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask {
         var e, r = this.Params;
         if (!r) return 1;
         let o = void 0;
-        return r.EntityId ? o = this.ejf(r.EntityId, r.Flow) : (e = this.CharacterPlanComponent.Entity.GetComponent(1)?.CreatureData.GetCreatureDataId()) && (o = this.tjf(e, r.Flow)), o ? (ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(o), 0) : 1
+        return r.EntityId ? o = this.fig(r.EntityId, r.Flow) : (e = this.CharacterPlanComponent.Entity.GetComponent(1)?.CreatureData.GetCreatureDataId()) && (o = this.gig(e, r.Flow)), o ? (ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(o), 0) : 1
     }
-    ejf(e, r) {
+    fig(e, r) {
         var o = new DynamicFlowController_1.CharacterDynamicFlowData,
             r = {
                 EntityIds: [e],
@@ -28,7 +28,7 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask {
             ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(t)
         }, o
     }
-    tjf(e, r) {
+    gig(e, r) {
         var o = new DynamicFlowController_1.CharacterDynamicFlowData,
             r = {
                 EntityIds: [],

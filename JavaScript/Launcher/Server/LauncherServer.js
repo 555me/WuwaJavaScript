@@ -28,7 +28,7 @@ class LauncherServer {
         var e;
         HotPatchKuroSdk_1.HotPatchKuroSdk.CanUseSdk() && HotPatchKuroSdk_1.HotPatchKuroSdk.GetIfGlobalSdk() && ((e = LauncherServer.GetLoginServersByClientRegion()).forEach(e => {
             this.REi.set(e, LauncerServerDefine_1.LauncherServerDefine.DEFAULTPING)
-        }), LauncherServer.gdf = 0, LauncherServer.m3t = (0, puerts_1.toManualReleaseDelegate)(LauncherServer.D3t), e.forEach(e => {
+        }), LauncherServer.fff = 0, LauncherServer.m3t = (0, puerts_1.toManualReleaseDelegate)(LauncherServer.D3t), e.forEach(e => {
             LauncherLog_1.LauncherLog.Debug("尝试ping", ["ipAddress", e.PingUrl]), UE.KuroStaticLibrary.IcmpPing(e.PingUrl, LauncerServerDefine_1.LauncherServerDefine.ICMP_TIME_OUT, LauncherServer.m3t)
         }))
     }
@@ -52,19 +52,19 @@ class LauncherServer {
     }
     static RequestLoginPlayerInfo(e, r, t, a, i, n = 0) {
         var o;
-        this.Cdf.has(e) ? i(this.Cdf.get(e)) : (o = this.GetCurrentArea(), (r = LauncherServer.pdf(e, r, t, a, o)) ? (LauncherLog_1.LauncherLog.Info("GetLoginPlayerInfo", ["url", r]), this.S$f(e, r, i, n)) : (LauncherLog_1.LauncherLog.Info("GetGARUrl is null"), i(void 0)))
+        this.gff.has(e) ? i(this.gff.get(e)) : (o = this.GetCurrentArea(), (r = LauncherServer.Cff(e, r, t, a, o)) ? (LauncherLog_1.LauncherLog.Info("GetLoginPlayerInfo", ["url", r]), this.Yrg(e, r, i, n)) : (LauncherLog_1.LauncherLog.Info("GetGARUrl is null"), i(void 0)))
     }
     static GetCurrentArea() {
         var e = UE.KuroStaticLibrary.GetCultureRegion().split("-"),
             r = e.length;
         return !(1 < r) || "" === e[r - 1] ? "US" : e[r - 1]
     }
-    static async S$f(e, r, t, a) {
+    static async Yrg(e, r, t, a) {
         var i = await (0, UrlPrefixHttpRequest_1.httpRequest)(r);
-        if (200 === i.Code) return (i = JSON.parse(i.Result)) ? (this.Cdf.set(e, i), void t(i)) : void t(void 0);
-        3 <= a ? t(void 0) : this.S$f(e, r, t, a + 1)
+        if (200 === i.Code) return (i = JSON.parse(i.Result)) ? (this.gff.set(e, i), void t(i)) : void t(void 0);
+        3 <= a ? t(void 0) : this.Yrg(e, r, t, a + 1)
     }
-    static pdf(e, r, t, a, i) {
+    static Cff(e, r, t, a, i) {
         var n = BaseConfigController_1.BaseConfigController.GetGARUrl();
         if (n) return n + `/UserRegion/GetUserInfo?loginType=${e}&userId=${r}&token=${a}&area=${i}&userName=` + t
     }
@@ -78,30 +78,31 @@ class LauncherServer {
         var t = Array.from(this.REi.keys()),
             a = t.length,
             i = (LauncherLog_1.LauncherLog.Debug("GetSuggestServerData"), r);
-        if (!i) return (r = this.ydf(e)) ? (LauncherLog_1.LauncherLog.Debug("没有服务器信息拿本地登录信息", ["data", r]), this.PEi(r)) : (LauncherLog_1.LauncherLog.Debug("没有拿到服务器推荐返回低Ping"), this.PEi(this.Sdf(LauncerServerDefine_1.LauncherServerDefine.DEFAULTSERVERREGION)));
+        if (!i) return (r = this.vff(e)) ? (LauncherLog_1.LauncherLog.Debug("没有服务器信息拿本地登录信息", ["data", r]), this.PEi(r)) : (LauncherLog_1.LauncherLog.Debug("没有拿到服务器推荐返回低Ping"), this.PEi(this.yff(LauncerServerDefine_1.LauncherServerDefine.DEFAULTSERVERREGION)));
         let n = "";
         if (0 < i.UserInfos.length) {
-            var o = i.UserInfos[0].LastOnlineTime,
-                u = (n = i.UserInfos[0].Region, i.UserInfos.length);
-            for (let e = 0; e < u; e++) i.UserInfos[e].LastOnlineTime > o && (n = i.UserInfos[e].Region)
+            let r = i.UserInfos[0].LastOnlineTime;
+            n = i.UserInfos[0].Region;
+            var o = i.UserInfos.length;
+            for (let e = 0; e < o; e++) i.UserInfos[e].LastOnlineTime > r && (n = i.UserInfos[e].Region, r = i.UserInfos[e].LastOnlineTime)
         }
         if ("" !== n) {
             e = this.PEi(n);
             if (e) return LauncherLog_1.LauncherLog.Debug("recommendRegion", ["recommendRegion", n]), e
         }
-        var s = i.RecommendRegion;
+        var u = i.RecommendRegion;
         for (let e = 0; e < a; e++)
-            if (t[e].Region === s) {
+            if (t[e].Region === u) {
                 if (this.xEi()) LauncherLog_1.LauncherLog.Debug("PingHigh", [t[e].Region, t[e].ip]);
                 else {
-                    var h = this.REi.get(t[e]);
-                    if (h && 100 < h) return LauncherLog_1.LauncherLog.Debug("this.RegionPingMap.get(keys[i]) > 100"), this.PEi(this.Sdf(LauncerServerDefine_1.LauncherServerDefine.DEFAULTSERVERREGION));
+                    var s = this.REi.get(t[e]);
+                    if (s && 100 < s) return LauncherLog_1.LauncherLog.Debug("this.RegionPingMap.get(keys[i]) > 100"), this.PEi(this.yff(LauncerServerDefine_1.LauncherServerDefine.DEFAULTSERVERREGION));
                     LauncherLog_1.LauncherLog.Debug("返回推荐")
                 }
                 return t[e]
-            } return this.PEi(this.Sdf(LauncerServerDefine_1.LauncherServerDefine.DEFAULTSERVERREGION))
+            } return this.PEi(this.yff(LauncerServerDefine_1.LauncherServerDefine.DEFAULTSERVERREGION))
     }
-    static ydf(e) {
+    static vff(e) {
         var r = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.SdkLastTimeLoginRegion);
         if (r?.has(e)) return LauncherLog_1.LauncherLog.Debug("LastTimeLoginData", ["sdkId", e], ["result?.get(sdkUid).Region", r.get(e)]), r.get(e)
     }
@@ -127,7 +128,7 @@ class LauncherServer {
         }
         return !0
     }
-    static Sdf(e) {
+    static yff(e) {
         var r = Array.from(this.REi.keys()),
             t = r.length;
         let a = LauncerServerDefine_1.LauncherServerDefine.DEFAULTPING,
@@ -136,13 +137,13 @@ class LauncherServer {
         return "" === i && (LauncherLog_1.LauncherLog.Debug("找不到低ping，用默认服务器"), i = e), i
     }
 }
-exports.LauncherServer = LauncherServer, (_a = LauncherServer).Cdf = new Map, LauncherServer.REi = new Map, LauncherServer.Eml = void 0, LauncherServer.gdf = 0, LauncherServer.m3t = void 0, LauncherServer.D3t = (r, t) => {
+exports.LauncherServer = LauncherServer, (_a = LauncherServer).gff = new Map, LauncherServer.REi = new Map, LauncherServer.Eml = void 0, LauncherServer.fff = 0, LauncherServer.m3t = void 0, LauncherServer.D3t = (r, t) => {
     var a = Array.from(_a.REi.keys()),
         i = a.length;
     for (let e = 0; e < i; e++)
         if (a[e].PingUrl === r) {
             LauncherLog_1.LauncherLog.Debug("RefreshIpPing", [a[e].Region, 1e3 * t]), _a.REi.set(a[e], 1e3 * t);
             break
-        } LauncherServer.gdf++, LauncherServer.gdf === a.length && ((0, puerts_1.releaseManualReleaseDelegate)(LauncherServer.D3t), LauncherServer.m3t = void 0), LauncherLog_1.LauncherLog.Debug("IcmpCallBack", ["ipAddress", r], ["time", t])
+        } LauncherServer.fff++, LauncherServer.fff === a.length && ((0, puerts_1.releaseManualReleaseDelegate)(LauncherServer.D3t), LauncherServer.m3t = void 0), LauncherLog_1.LauncherLog.Debug("IcmpCallBack", ["ipAddress", r], ["time", t])
 }, LauncherServer.CacheSuggestLoginServerData = new Map;
 //# sourceMappingURL=LauncherServer.js.map

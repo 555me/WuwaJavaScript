@@ -16,7 +16,7 @@ const UE = require("ue"),
     HonamiStoryDefine_1 = require("../HonamiStoryDefine");
 class HonamiStoryPermanentTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.lqe = void 0, this.T8e = void 0, this.Vwm = void 0, this.VOe = () => {
+        super(...arguments), this.CNe = void 0, this.lqe = void 0, this.T8e = void 0, this.dLm = void 0, this.VOe = () => {
             var e = new HonamiStoryPermanentTaskItem_1.HonamiStoryPermanentTaskItem;
             return e.OnClickToGet = this.qim, e
         }, this.qim = e => {
@@ -41,7 +41,7 @@ class HonamiStoryPermanentTaskView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.CNe = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.VOe, this.GetItem(2).GetOwner()), this.Vwm = new HonamiStoryProfitPanel_1.HonamiStoryProfitPanel, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Vwm.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.Gim()]), this.lqe.SetHelpCallBack(this.pcr), this.lqe.SetCloseCallBack(this.Jvt), this.Vwm.RefreshNormal(!1);
+        this.CNe = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.VOe, this.GetItem(2).GetOwner()), this.dLm = new HonamiStoryProfitPanel_1.HonamiStoryProfitPanel, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.dLm.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.Gim()]), this.lqe.SetHelpCallBack(this.pcr), this.lqe.SetCloseCallBack(this.Jvt), this.dLm.RefreshNormal(!1);
         var e = this.CNe.IsUnLock(),
             i = (this.GetItem(3).SetUIActive(e), this.GetText(4)),
             t = this.GetText(5);

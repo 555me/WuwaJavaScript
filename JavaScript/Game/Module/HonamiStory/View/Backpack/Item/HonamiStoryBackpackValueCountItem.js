@@ -16,10 +16,10 @@ class HonamiStoryBackpackValueCountItem extends UiPanelBase_1.UiPanelBase {
         }, this.EXu = () => {
             var t = 1 === this.GetExtendToggle(3).GetToggleState();
             ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()?.DoSellToAll(t, 2)
-        }, this.X_f = () => {
+        }, this.Qcf = () => {
             var t = 1 === this.GetExtendToggle(5).GetToggleState();
             ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()?.DoSellToAll(t, 1, 1)
-        }, this.Y_f = () => {
+        }, this.Kcf = () => {
             var t = 1 === this.GetExtendToggle(6).GetToggleState();
             ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()?.DoSellToAll(t, 1, 2)
         }
@@ -37,8 +37,8 @@ class HonamiStoryBackpackValueCountItem extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = [
             [0, this.jhm],
             [3, this.EXu],
-            [5, this.X_f],
-            [6, this.Y_f]
+            [5, this.Qcf],
+            [6, this.Kcf]
         ]
     }
     OnStart() {

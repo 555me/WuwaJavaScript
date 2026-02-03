@@ -17,12 +17,12 @@ const UE = require("ue"),
     RoadBookTaskItem_1 = require("./RoadBookTaskItem");
 class RoadBookVehicleTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Otl = void 0, this.b4c = void 0, this.LevelSequencePlayer = void 0, this.j9m = void 0, this.OOe = void 0, this.fVl = -1, this.H9m = void 0, this.hkf = () => {
+        super(...arguments), this.Otl = void 0, this.b4c = void 0, this.LevelSequencePlayer = void 0, this.WHm = void 0, this.OOe = void 0, this.fVl = -1, this.QHm = void 0, this.ZNf = () => {
             var t = this.b4c.GetAllMotorTabData()[this.fVl];
-            this.Q9m(), this.Dke(t)
-        }, this.$9m = () => {
+            this.YHm(), this.Dke(t)
+        }, this.KHm = () => {
             var t = new TabGroupGridItem;
-            return t.OnChildToggleCallback = this.W9m, t
+            return t.OnChildToggleCallback = this.XHm, t
         }, this.kou = () => {
             var t = new RoadBookTaskItem_1.MotorChallengeItem(this.b4c);
             return t.SetClickRewardCb(this.GKc), t
@@ -30,8 +30,8 @@ class RoadBookVehicleTaskView extends UiViewBase_1.UiViewBase {
             var t = this.b4c.GetAllMotorTabData()[this.fVl],
                 t = this.b4c.GetMotorItemDataList(t.RewardIds).filter(t => 0 === t.Status).map(t => t.Id);
             ActivityRoadBookController_1.ActivityRoadBookController.RequestMultiTakeMotorChallengeReward(t)
-        }, this.W9m = (t, i) => {
-            this.H9m && this.H9m.SetIsSelect(!1), this.H9m = i, this.H9m.SetIsSelect(!0), this.fVl !== t.TabIndex && (this.fVl = t.TabIndex, t.IsUnlock && !this.b4c.SaveFirstCheckRedDotState(7, t.PlayId) && i.SetItemNewVisible(!1), this.Dke(t))
+        }, this.XHm = (t, i) => {
+            this.QHm && this.QHm.SetIsSelect(!1), this.QHm = i, this.QHm.SetIsSelect(!0), this.fVl !== t.TabIndex && (this.fVl = t.TabIndex, t.IsUnlock && !this.b4c.SaveFirstCheckRedDotState(7, t.PlayId) && i.SetItemNewVisible(!1), this.Dke(t))
         }, this.syd = () => {
             for (const t of this.b4c.GetAllMotorTabData())
                 if (t.TabIndex === this.fVl) return void SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.JumpId)
@@ -55,19 +55,19 @@ class RoadBookVehicleTaskView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.b4c = this.OpenParam, this.j9m = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.$9m, void 0, !0), this.OOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.kou);
+        this.b4c = this.OpenParam, this.WHm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.KHm, void 0, !0), this.OOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.kou);
         var t = [];
         this.Otl = new PopupCaptionItem_1.PopupCaptionItem, this.Otl.SetHelpCallBack(this.pcr), t.push(this.Otl.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Otl.SetCloseCallBack(() => {
             this.CloseMe()
-        }), await Promise.all(t), await this.Q9m(), this.j9m.GetScrollItemByIndex(0)?.SelectFirstTab()
+        }), await Promise.all(t), await this.YHm(), this.WHm.GetScrollItemByIndex(0)?.SelectFirstTab()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoadBookMotorRefresh, this.hkf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoadBookMotorRefresh, this.ZNf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoadBookMotorRefresh, this.hkf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoadBookMotorRefresh, this.ZNf)
     }
-    async Q9m() {
+    async YHm() {
         var t = this.b4c.GetAllMotorTabData(),
             i = new Map;
         for (const h of t) {
@@ -81,7 +81,7 @@ class RoadBookVehicleTaskView extends UiViewBase_1.UiViewBase {
                 TabDataList: t,
                 GroupTitleId: r.VehicleClassificationName.get(i)
             })
-        }), await this.j9m.RefreshByDataAsync(s)
+        }), await this.WHm.RefreshByDataAsync(s)
     }
     Dke(t) {
         var i = t.IsUnlock,
@@ -119,7 +119,7 @@ class TabGroupGridItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 class TabGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnChildToggleCallback = void 0, this.X9m = void 0, this.Y9m = void 0, this.Pe = void 0
+        super(...arguments), this.OnChildToggleCallback = void 0, this.JHm = void 0, this.ZHm = void 0, this.Pe = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -129,21 +129,21 @@ class TabGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.X9m = new MenuTabToggleItem, this.Y9m = new MenuTabToggleItem, t.push(this.X9m.CreateByActorAsync(this.GetItem(0).GetOwner())), t.push(this.Y9m.CreateByActorAsync(this.GetItem(1).GetOwner())), this.X9m.OnChildToggleCallback = this.OnChildToggleCallback, this.Y9m.OnChildToggleCallback = this.OnChildToggleCallback, await Promise.all(t)
+        this.JHm = new MenuTabToggleItem, this.ZHm = new MenuTabToggleItem, t.push(this.JHm.CreateByActorAsync(this.GetItem(0).GetOwner())), t.push(this.ZHm.CreateByActorAsync(this.GetItem(1).GetOwner())), this.JHm.OnChildToggleCallback = this.OnChildToggleCallback, this.ZHm.OnChildToggleCallback = this.OnChildToggleCallback, await Promise.all(t)
     }
     SetItemNewVisible(t) {
-        this.Pe.IsUnlock && this.X9m.SetItemNewVisible(t)
+        this.Pe.IsUnlock && this.JHm.SetItemNewVisible(t)
     }
     Refresh(t, i, e) {
-        ((this.Pe = t).IsUnlock ? this.X9m : this.Y9m).Refresh(t), (this.Pe.IsUnlock ? this.X9m : this.Y9m).SetIsSelect(i, !1), this.GetItem(0)?.SetUIActive(t.IsUnlock), this.GetItem(1)?.SetUIActive(!t.IsUnlock)
+        ((this.Pe = t).IsUnlock ? this.JHm : this.ZHm).Refresh(t), (this.Pe.IsUnlock ? this.JHm : this.ZHm).SetIsSelect(i, !1), this.GetItem(0)?.SetUIActive(t.IsUnlock), this.GetItem(1)?.SetUIActive(!t.IsUnlock)
     }
     OnSelected(t) {
-        (this.Pe.IsUnlock ? this.X9m : this.Y9m).SetIsSelect(!0, t)
+        (this.Pe.IsUnlock ? this.JHm : this.ZHm).SetIsSelect(!0, t)
     }
 }
 class MenuTabToggleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnChildToggleCallback = void 0, this.Pe = void 0, this.z9m = t => {
+        super(...arguments), this.OnChildToggleCallback = void 0, this.Pe = void 0, this.e$m = t => {
             this.OnChildToggleCallback?.(this.Pe, this)
         }
     }
@@ -156,7 +156,7 @@ class MenuTabToggleItem extends UiPanelBase_1.UiPanelBase {
             [4, UE.UIItem],
             [5, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.z9m]
+            [0, this.e$m]
         ]
     }
     async OnBeforeStartAsync() {

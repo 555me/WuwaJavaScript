@@ -19,13 +19,13 @@ const UE = require("ue"),
     PersonalDefine_1 = require("./PersonalDefine");
 class PersonalOptionController extends UiControllerBase_1.UiControllerBase {
     static InitOptionMap() {
-        this.v5i.set(1, this.M5i), this.v5i.set(2, this.M5i), this.v5i.set(3, this.E5i), this.v5i.set(4, this.qHe), this.v5i.set(5, this.S5i), this.v5i.set(11, this.z7t), this.v5i.set(6, this.y5i), this.v5i.set(7, this.I5i), this.v5i.set(8, this.W0), this.v5i.set(9, this.T5i), this.v5i.set(10, this.L5i), this.v5i.set(12, this.D5i), this.v5i.set(13, this.R5i), this.v5i.set(14, this.Kac), this.v5i.set(15, this.BEd)
+        this.v5i.set(1, this.M5i), this.v5i.set(2, this.M5i), this.v5i.set(3, this.E5i), this.v5i.set(4, this.qHe), this.v5i.set(5, this.S5i), this.v5i.set(11, this.z7t), this.v5i.set(6, this.y5i), this.v5i.set(7, this.I5i), this.v5i.set(8, this.W0), this.v5i.set(9, this.T5i), this.v5i.set(10, this.L5i), this.v5i.set(12, this.D5i), this.v5i.set(13, this.R5i), this.v5i.set(14, this.Kac), this.v5i.set(15, this.BEd), this.v5i.set(16, this.p0g)
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController._Ef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.uEf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.OXf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController.Vbf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.Hbf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.yug)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController._Ef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.uEf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.OXf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController.Vbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.Hbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.yug)
     }
     static GetOptionFunc(e) {
         return 0 === this.v5i.size && this.InitOptionMap(), this.v5i.get(e)
@@ -38,7 +38,7 @@ class PersonalOptionController extends UiControllerBase_1.UiControllerBase {
 }
 exports.PersonalOptionController = PersonalOptionController, (_a = PersonalOptionController).v5i = new Map, PersonalOptionController.M5i = () => {
     var e = (UiManager_1.UiManager.IsViewOpen("OnlineProcessView") ? ModelManager_1.ModelManager.OnlineModel : ModelManager_1.ModelManager.FriendModel).CachePlayerData;
-    ModelManager_1.ModelManager.ChatModel.IsInMute(e.PlayerId) ? ChatController_1.ChatController.ChatMutePlayerRequest(e.PlayerId, !1) : ChatController_1.ChatController.ChatMutePlayerRequest(e.PlayerId, !0)
+    ModelManager_1.ModelManager.FriendModel.IsMyFriend(e.PlayerId) ? ModelManager_1.ModelManager.ChatModel.IsInMute(e.PlayerId) ? ChatController_1.ChatController.ChatMutePlayerRequest(e.PlayerId, !1) : ChatController_1.ChatController.ChatMutePlayerRequest(e.PlayerId, !0) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("NotFriendShieldTips")
 }, PersonalOptionController.S5i = () => {
     var e = (UiManager_1.UiManager.IsViewOpen("OnlineProcessView") ? ModelManager_1.ModelManager.OnlineModel : ModelManager_1.ModelManager.FriendModel).CachePlayerData;
     ReportController_1.ReportController.OpenReportView(e, 2)
@@ -66,6 +66,8 @@ exports.PersonalOptionController = PersonalOptionController, (_a = PersonalOptio
     UiManager_1.UiManager.OpenView("PersonalEditView", 2)
 }, PersonalOptionController.BEd = () => {
     UiManager_1.UiManager.OpenView("PersonalRootView", ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData()), UiManager_1.UiManager.CloseView("PersonalOptionView")
+}, PersonalOptionController.p0g = () => {
+    UiManager_1.UiManager.OpenView("FeedbackRewardMainView"), UiManager_1.UiManager.CloseView("PersonalOptionView")
 }, PersonalOptionController.W0 = () => {
     CommonInputViewController_1.CommonInputViewController.OpenSetRoleNameInputView()
 }, PersonalOptionController.T5i = () => {
@@ -81,11 +83,11 @@ exports.PersonalOptionController = PersonalOptionController, (_a = PersonalOptio
     }, () => {}) : UiManager_1.UiManager.OpenView("PersonalRootView", e)
 }, PersonalOptionController.R5i = () => {
     CommonInputViewController_1.CommonInputViewController.OpenSetPlayerRemarkNameInputView()
-}, PersonalOptionController._Ef = () => {
+}, PersonalOptionController.Vbf = () => {
     _a.D5i()
-}, PersonalOptionController.uEf = e => {
+}, PersonalOptionController.Hbf = e => {
     _a.S5i()
-}, PersonalOptionController.OXf = e => {
+}, PersonalOptionController.yug = e => {
     ModelManager_1.ModelManager.FriendModel.SetCurrentOperationPlayerId(e), _a.R5i()
 };
 //# sourceMappingURL=PersonalOptionController.js.map

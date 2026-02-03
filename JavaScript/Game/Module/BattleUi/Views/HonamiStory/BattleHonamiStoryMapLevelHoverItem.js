@@ -55,7 +55,7 @@ class HonamiStoryHoverInfoItem extends UiPanelBase_1.UiPanelBase {
 }
 class BattleHonamiStoryMapLevelHoverItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.xKt = void 0, this.$pt = void 0, this.TDe = void 0, this.rqm = void 0
+        super(...arguments), this.xKt = void 0, this.$pt = void 0, this.TDe = void 0, this.vOm = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -72,7 +72,7 @@ class BattleHonamiStoryMapLevelHoverItem extends UiPanelBase_1.UiPanelBase {
     }
     OnBeforeShow() {
         this.$pt.StopPrevSequence(!1, !0), this.$pt.PlaySequencePurely("Start"), this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.TDe = void 0, this.$pt?.StopPrevSequence(!1, !0), this.SetActive(!1), this.rqm?.()
+            this.TDe = void 0, this.$pt?.StopPrevSequence(!1, !0), this.SetActive(!1), this.vOm?.()
         }, 8e3)
     }
     async OnBeforeHideAsync() {
@@ -82,7 +82,7 @@ class BattleHonamiStoryMapLevelHoverItem extends UiPanelBase_1.UiPanelBase {
         this.xKt?.Refresh()
     }
     RegisterOnAutoClose(e) {
-        this.rqm = e
+        this.vOm = e
     }
 }
 exports.BattleHonamiStoryMapLevelHoverItem = BattleHonamiStoryMapLevelHoverItem;

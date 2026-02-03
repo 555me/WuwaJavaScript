@@ -24,13 +24,13 @@ let CharacterRollComponent = class CharacterRollComponent extends EntityComponen
         }
     }
     static get Dependencies() {
-        return [187]
+        return [189]
     }
     OnInit(e) {
         return !0
     }
     OnStart() {
-        return this.Gce = this.Entity.GetComponent(187), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll, this.Uxa), !0
+        return this.Gce = this.Entity.GetComponent(189), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll, this.Uxa), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll, this.Uxa), !0
@@ -49,5 +49,5 @@ let CharacterRollComponent = class CharacterRollComponent extends EntityComponen
         })
     }
 };
-CharacterRollComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(38)], CharacterRollComponent), exports.CharacterRollComponent = CharacterRollComponent;
+CharacterRollComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(40)], CharacterRollComponent), exports.CharacterRollComponent = CharacterRollComponent;
 //# sourceMappingURL=CharacterRollComponent.js.map

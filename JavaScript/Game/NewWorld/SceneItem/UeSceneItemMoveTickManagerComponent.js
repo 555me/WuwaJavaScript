@@ -25,7 +25,7 @@ let UeSceneItemMoveTickManagerComponent = class UeSceneItemMoveTickManagerCompon
         }
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(212), this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0), this.o4o = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()), this.o4o?.IsValid() || (this.o4o = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1), this.o4o.Kuro_SetGravityDirect(this.Hte.ActorGravityDirectProxy.ToUeVectorOld()), this.o4o.SetTickingMoveEnable(!1), this.H7u && this.o4o.SetKuroOnlyTickOutside(!0)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, this.O4u), !0
+        return this.Hte = this.Entity.GetComponent(214), this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0), this.o4o = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()), this.o4o?.IsValid() || (this.o4o = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1), this.o4o.Kuro_SetGravityDirect(this.Hte.ActorGravityDirectProxy.ToUeVectorOld()), this.o4o.SetTickingMoveEnable(!1), this.H7u && this.o4o.SetKuroOnlyTickOutside(!0)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, this.O4u), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, this.O4u), !0
@@ -41,5 +41,5 @@ let UeSceneItemMoveTickManagerComponent = class UeSceneItemMoveTickManagerCompon
         }
     }
 };
-UeSceneItemMoveTickManagerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(322)], UeSceneItemMoveTickManagerComponent), exports.UeSceneItemMoveTickManagerComponent = UeSceneItemMoveTickManagerComponent;
+UeSceneItemMoveTickManagerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(324)], UeSceneItemMoveTickManagerComponent), exports.UeSceneItemMoveTickManagerComponent = UeSceneItemMoveTickManagerComponent;
 //# sourceMappingURL=UeSceneItemMoveTickManagerComponent.js.map

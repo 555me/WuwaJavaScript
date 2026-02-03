@@ -15,7 +15,7 @@ const UE = require("ue"),
     BG_MOVEMENT_RATE = .2;
 class QuestTreeMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.JMd = void 0, this.Qyi = void 0, this.ZMd = 0, this.wEm = !1, this.Ga_ = e => {
+        super(...arguments), this.JMd = void 0, this.Qyi = void 0, this.ZMd = 0, this.FEm = !1, this.Ga_ = e => {
             var r = this.GetHorizontalLayout(4)?.GetRootComponent()?.GetAnchorOffsetX() ?? 0,
                 i = r - this.ZMd,
                 r = (this.ZMd = r, this.GetScrollViewWithScrollbar(0)?.ContentUIItem),
@@ -57,25 +57,25 @@ class QuestTreeMainView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var e = this.GetScrollViewWithScrollbar(3),
-            e = (e.OnScrollValueChange.Bind(this.Ga_), this.GetScrollViewWithScrollbar(0).SetCanScroll(!1), ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.InitLocatingHelper(e), this.GetButton(6).GetRootComponent().SetUIActive(!1), this.GMm(), new LogReportDefine_1.QuestTreeEnterLogEvent);
+            e = (e.OnScrollValueChange.Bind(this.Ga_), this.GetScrollViewWithScrollbar(0).SetCanScroll(!1), ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.InitLocatingHelper(e), this.GetButton(6).GetRootComponent().SetUIActive(!1), this.VMm(), new LogReportDefine_1.QuestTreeEnterLogEvent);
         ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
     }
     OnBeforeShow() {
-        this.wEm = !0, this.JMd.RefreshByData(ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.GetViewDataList()), this.GMm()
+        this.FEm = !0, this.JMd.RefreshByData(ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.GetViewDataList()), this.VMm()
     }
     OnAfterShow() {
-        this.LEm(!0), this.wEm = !1
+        this.NEm(!0), this.FEm = !1
     }
     OnBeforeDestroy() {
         this.GetScrollViewWithScrollbar(3).OnScrollValueChange.Unbind(), ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.SetShouldLocateToDefaultNode(!0), ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.OnViewClose()
     }
     OnTick(e) {
-        this.wEm && this.LEm(!1)
+        this.FEm && this.NEm(!1)
     }
-    GMm() {
+    VMm() {
         this.GetButton(7).GetRootComponent().SetUIActive(void 0 !== ModelManager_1.ModelManager.QuestTreeModel.GetCurTrackingChapterData())
     }
-    LEm(e = !0) {
+    NEm(e = !0) {
         var r = ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.GetDefaultLocatingNode();
         r && ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.ShouldLocateToDefaultNode && ModelManager_1.ModelManager.QuestTreeModel.ViewModelMain.LocateNode(r, e)
     }

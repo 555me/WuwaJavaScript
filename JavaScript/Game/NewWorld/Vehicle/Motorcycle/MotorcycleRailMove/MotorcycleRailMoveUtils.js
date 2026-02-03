@@ -55,7 +55,7 @@ class MotorcycleRailMoveUtils {
     static GetRailRelativeSideOfTarget(t, e) {
         var o = this.dHo,
             r = this.Tz,
-            i = this.KKf;
+            i = this.H1g;
         if (e(o, i)) return e = t.D_FindInputKeyClosestToWorldLocation(o.ToUeVector()), r.FromUeVector(t.D_GetLocationAtSplineInputKey(e, 1)), r.SubtractionEqual(o), i.Quaternion(MathUtils_1.MathUtils.CommonTempQuat).UnRotateVector(r, r), MathUtils_1.MathUtils.IsNearlyZero(r.Y) ? 1 : r.Y < 0 ? 0 : 2
     }
     static UpdateRailMoveConfig(t, e, o) {
@@ -64,7 +64,7 @@ class MotorcycleRailMoveUtils {
         r ? e.UpdateFromUeData(r) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveUtils] UpdateRailMoveConfig失败，找不到对应行的数据", ["targetRowName", t])
     }
 }
-exports.MotorcycleRailMoveUtils = MotorcycleRailMoveUtils, (_a = MotorcycleRailMoveUtils).dHo = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.Tz = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.fHo = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.pHo = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.vHo = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.KKf = Rotator_1.Rotator.Create(), MotorcycleRailMoveUtils.RailMoveCheckerCheckRelativeLocation = (t, e) => {
+exports.MotorcycleRailMoveUtils = MotorcycleRailMoveUtils, (_a = MotorcycleRailMoveUtils).dHo = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.Tz = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.fHo = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.pHo = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.vHo = Vector_1.Vector.Create(), MotorcycleRailMoveUtils.H1g = Rotator_1.Rotator.Create(), MotorcycleRailMoveUtils.RailMoveCheckerCheckRelativeLocation = (t, e) => {
     if (!e) return !1;
     var o = t.RailMoveTarget,
         t = t.SourceLoc,

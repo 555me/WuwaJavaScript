@@ -3,26 +3,19 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 });
 const UE = require("ue"),
-    MathUtils_1 = require("../../Core/Utils/MathUtils"),
-    TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle"),
-    GravityUtils_1 = require("../Utils/GravityUtils");
+    TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
 class TsAnimNotifyVehicleBounce extends UE.KuroAnimNotify {
     constructor() {
         super(...arguments), this.Time = 0, this.Height = 0, this.MotionCurve = void 0
     }
     Constructor() {}
-    K2_Notify(t, e) {
-        t = t.GetOwner();
-        if (t instanceof TsBaseVehicle_1.default) {
-            var t = t.VehicleActorComponent,
-                i = (t?.Entity)?.GetComponent(327);
-            if (t && i) {
-                if (t.ActorGravityDirectProxy.DotProduct(t.ActorUpProxy) > MathUtils_1.MathUtils.KindaSmallNumber) return !1;
-                var s = this.MotionCurve?.ToAssetPathName() ?? "";
-                MathUtils_1.MathUtils.CommonTempVector.DeepCopy(t.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravity(t.ActorGravityDirectProxy, MathUtils_1.MathUtils.CommonTempVector, this.Height), i.SetConfig(this.Time, t.ActorLocationProxy, MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempVector, s, 0, void 0, t.ActorGravityDirectProxy), i.StartCatapult()
-            }
-        }
-        return !0
+    K2_Notify(e, s) {
+        var e = e.GetOwner();
+        return e instanceof TsBaseVehicle_1.default && !!(e = e.VehicleActorComponent?.Entity?.GetComponent(275)) && (e.StartBounce({
+            Time: this.Time,
+            Height: this.Height,
+            CurvePath: this.MotionCurve?.ToAssetPathName() ?? ""
+        }), !0)
     }
     GetNotifyName() {
         return "载具弹射运动"

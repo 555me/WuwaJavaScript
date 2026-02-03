@@ -11,16 +11,16 @@ const UE = require("ue"),
     LOADINGRANGE = 1e4;
 class SpecialSkillShachong extends SpecialSkillBase_1.SpecialSkillBase {
     constructor() {
-        super(...arguments), this.yig = void 0, this.Hte = void 0, this.pZo = void 0, this.Qor = 0, this.OnEvent = (i, e) => {
-            this.Hte && this.yig?.D_K2_SetActorLocation(this.Hte.GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName("Root")), !1, void 0, !0)
+        super(...arguments), this.pGg = void 0, this.Hte = void 0, this.pZo = void 0, this.Qor = 0, this.OnEvent = (i, e) => {
+            this.Hte && this.pGg?.D_K2_SetActorLocation(this.Hte.GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName("Root")), !1, void 0, !0)
         }
     }
     OnStart() {
-        this.yig = GameModeModel_1.GameModeModel.CreateIndependentStreamingSource([FNameUtil_1.FNameUtil.GetDynamicFName("Grid_Navigation")], LOADINGRANGE, 0), this.Hte = this.SpecialSkillComponent.Entity.GetComponent(3), this.yig?.D_K2_SetActorLocation(this.Hte.GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName("Root")), !1, void 0, !0), this.pZo = this.SpecialSkillComponent.Entity.GetComponent(18), this.Qor = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("怪物.ML1WeiZuoShenWangMd00601.功能标签.变招点"), this.pZo?.AddGameplayEventListener(this.Qor, this.OnEvent)
+        this.pGg = GameModeModel_1.GameModeModel.CreateIndependentStreamingSource([FNameUtil_1.FNameUtil.GetDynamicFName("Grid_Navigation")], LOADINGRANGE, 0), this.Hte = this.SpecialSkillComponent.Entity.GetComponent(3), this.pGg?.D_K2_SetActorLocation(this.Hte.GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName("Root")), !1, void 0, !0), this.pZo = this.SpecialSkillComponent.Entity.GetComponent(18), this.Qor = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("怪物.ML1WeiZuoShenWangMd00601.功能标签.变招点"), this.pZo?.AddGameplayEventListener(this.Qor, this.OnEvent)
     }
     OnEnd() {
         var i;
-        this.yig?.IsValid() && ((i = this.yig.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass()))?.IsValid() && i.DisableStreamingSource(), ActorSystem_1.ActorSystem.Put("SpecialSkillShachong.OnEnd", this.yig), this.yig = void 0), this.Hte = void 0, this.pZo?.RemoveGameplayEventListener(this.Qor, this.OnEvent), this.pZo = void 0
+        this.pGg?.IsValid() && ((i = this.pGg.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass()))?.IsValid() && i.DisableStreamingSource(), ActorSystem_1.ActorSystem.Put("SpecialSkillShachong.OnEnd", this.pGg), this.pGg = void 0), this.Hte = void 0, this.pZo?.RemoveGameplayEventListener(this.Qor, this.OnEvent), this.pZo = void 0
     }
 }
 exports.SpecialSkillShachong = SpecialSkillShachong;

@@ -10,8 +10,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class ActivityTitleTypeA extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.FVm = 0, this.NVm = 0, this.kqe = () => {
-            UiManager_1.UiManager.OpenView("ActivityTagInfoHelpView", [this.FVm, this.NVm])
+        super(...arguments), this.CNe = void 0, this.Kwm = 0, this.Xwm = 0, this.kqe = () => {
+            UiManager_1.UiManager.OpenView("ActivityTagInfoHelpView", [this.Kwm, this.Xwm])
         }
     }
     OnRegisterComponent() {
@@ -37,17 +37,17 @@ class ActivityTitleTypeA extends UiPanelBase_1.UiPanelBase {
         this.SetSubTitleVisible(!1), this.GetExtendToggle(5).RootUIComp.SetUIActive(!1)
     }
     SetActivityBaseData(t) {
-        t && (this.CNe = t, this.VVm())
+        t && (this.CNe = t, this.pwm())
     }
-    VVm() {
+    pwm() {
         var t, i, e;
-        this.CNe && ((t = this.CNe.LocalConfig) && (i = 1 <= t.ShowActTypeIds.length, e = 2 <= t.ShowActTypeIds.length, i) ? (this.GetExtendToggle(5).RootUIComp.SetUIActive(!0), this.GetItem(6).SetUIActive(i), this.GetItem(9).SetUIActive(e), i && t.ShowActTypeIds[0] && (this.FVm = t.ShowActTypeIds[0], this.jVm(this.FVm)), e && t.ShowActTypeIds[1] && (this.NVm = t.ShowActTypeIds[1], this.HVm(this.NVm))) : this.GetExtendToggle(5).RootUIComp.SetUIActive(!1))
+        this.CNe && ((t = this.CNe.LocalConfig) && (i = 1 <= t.ShowActTypeIds.length, e = 2 <= t.ShowActTypeIds.length, i) ? (this.GetExtendToggle(5).RootUIComp.SetUIActive(!0), this.GetItem(6).SetUIActive(i), this.GetItem(9).SetUIActive(e), i && t.ShowActTypeIds[0] && (this.Kwm = t.ShowActTypeIds[0], this.Ywm(this.Kwm)), e && t.ShowActTypeIds[1] && (this.Xwm = t.ShowActTypeIds[1], this.zwm(this.Xwm))) : this.GetExtendToggle(5).RootUIComp.SetUIActive(!1))
     }
-    jVm(t) {
+    Ywm(t) {
         var i, t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(t);
         t && (i = t.TogIcon, this.SetSpriteByPath(i, this.GetSprite(7), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.TagName))
     }
-    HVm(t) {
+    zwm(t) {
         var i, t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(t);
         t && (i = t.TogIcon, this.SetSpriteByPath(i, this.GetSprite(10), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.TagName))
     }

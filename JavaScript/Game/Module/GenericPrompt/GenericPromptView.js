@@ -25,13 +25,14 @@ class GenericPromptView extends UiTickViewBase_1.UiTickViewBase {
             this.eJt.Empty || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GenericPrompt", 10, "获取下一个显示数据"), this.oJt())
         }, this.OnPreparePhotoScreenShot = () => {
             this.tJt?.IsShowOrShowing && (this.tJt?.GetRootItem()?.SetUIActive(!1), this.tJt?.SetActive(!1))
-        }, this.RTm = (e, t) => {
+        }, this.GTm = (e, t, i) => {
             this.iJt({
                 TypeId: e,
-                MainTextObj: {
+                MainTextObj: "" === t ? void 0 : {
                     Params: [],
-                    TextKey: t ?? ""
-                }
+                    TextKey: t
+                },
+                MainTextParams: i
             })
         }
     }
@@ -51,10 +52,10 @@ class GenericPromptView extends UiTickViewBase_1.UiTickViewBase {
         this.tJt.SetHideCallback(void 0), this.eJt.Clear(), this.CanCancelPromptMap.clear()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InsertFloatTips, this.iJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveFloatTips, this.nbu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreparePhotoScreenShot, this.OnPreparePhotoScreenShot), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyShowTips, this.RTm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InsertFloatTips, this.iJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveFloatTips, this.nbu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreparePhotoScreenShot, this.OnPreparePhotoScreenShot), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyShowTips, this.GTm)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InsertFloatTips, this.iJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveFloatTips, this.nbu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreparePhotoScreenShot, this.OnPreparePhotoScreenShot), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyShowTips, this.RTm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InsertFloatTips, this.iJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveFloatTips, this.nbu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreparePhotoScreenShot, this.OnPreparePhotoScreenShot), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyShowTips, this.GTm)
     }
     nJt() {
         var e, t = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptTypeInfo(9);

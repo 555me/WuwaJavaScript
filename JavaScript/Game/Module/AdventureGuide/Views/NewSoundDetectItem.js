@@ -49,8 +49,8 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
                         for (const i of e) t.push(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleIdConfigByGroupId(i));
                         e = {
                             Kah: this.Pe.Conf.Id
-                        };
-                        ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.Vah = e, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(o, t, 0, 0), 6 === this.Pe.Conf.Secondary && ModelManager_1.ModelManager.AdventureGuideModel.SetRoleTutorialNew(this.Pe.Conf.Id)
+                        }, e = (ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.Vah = e, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(o, t, 0, 0), this.Pe.Conf.Secondary);
+                        6 !== e && 62 !== e || ModelManager_1.ModelManager.AdventureGuideModel.SetRoleTutorialNew(this.Pe.Conf.Id)
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 5, "未配置出战人物")
                 }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
             } else {
@@ -120,6 +120,9 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
     async OnBeforeStartAsync() {
         this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, await Promise.all([this.D8e.CreateByActorAsync(this.GetItem(2).GetOwner()), this.R8e.CreateByActorAsync(this.GetItem(5).GetOwner()), this.U8e.CreateByActorAsync(this.GetItem(4).GetOwner()), this.A8e.CreateByActorAsync(this.GetItem(3).GetOwner()), this.Z4_.CreateByActorAsync(this.GetItem(10).GetOwner())])
     }
+    SyncStart() {
+        this.ZAt = new ButtonItem_1.ButtonItem, this.ZAt.CreateThenShowByActor(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, this.D8e.CreateByActor(this.GetItem(2).GetOwner()), this.R8e.CreateByActor(this.GetItem(5).GetOwner()), this.U8e.CreateByActor(this.GetItem(4).GetOwner()), this.A8e.CreateByActor(this.GetItem(3).GetOwner()), this.Z4_.CreateByActor(this.GetItem(10).GetOwner())
+    }
     OnStart() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NewSoundAreaRefreshReward, this.x8e)
     }
@@ -151,7 +154,7 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
         var n = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(o),
             s = n || !o.IsLock,
             a = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionNewContentOpen(o);
-        this.GetItem(7).SetUIActive(n), this.ZAt?.SetUiActive(s), 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary ? (this.GetItem(6).SetUIActive(!1), this.GetItem(11).SetUIActive(!s)) : (this.GetItem(6).SetUIActive(!s), this.GetItem(11).SetUIActive(!1)), 6 === r ? (s = ModelManager_1.ModelManager.AdventureGuideModel.IsRoleTutorialNew(o.Conf.Id) && !ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe), this.GetItem(9).SetUIActive(s)) : (r = !n && a, this.GetItem(9).SetUIActive(r));
+        this.GetItem(7).SetUIActive(n), this.ZAt?.SetUiActive(s), 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary ? (this.GetItem(6).SetUIActive(!1), this.GetItem(11).SetUIActive(!s)) : (this.GetItem(6).SetUIActive(!s), this.GetItem(11).SetUIActive(!1)), 6 === r || 62 === r ? (s = ModelManager_1.ModelManager.AdventureGuideModel.IsRoleTutorialNew(o.Conf.Id) && !ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe), this.GetItem(9).SetUIActive(s)) : (r = !n && a, this.GetItem(9).SetUIActive(r));
         let h = 0;
         if (0 === o.Type) {
             s = o.Conf;
@@ -166,12 +169,12 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
         if (d) {
             var _ = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe),
                 u = new Array;
-            for (const g of d.keys()) {
+            for (const c of d.keys()) {
                 const o = {
                     ItemData: [{
                         IncId: 0,
-                        ItemId: g
-                    }, d.get(g)],
+                        ItemId: c
+                    }, d.get(c)],
                     HaveFinish: _
                 };
                 u.push(o)

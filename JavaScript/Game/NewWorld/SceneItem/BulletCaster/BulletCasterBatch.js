@@ -30,7 +30,7 @@ class BulletCasterBatch {
         this.mCl?.Valid() && this.mCl.Remove(), this.mCl = void 0, this.cCl?.Valid() && this.cCl.Remove(), this.cCl = void 0
     }
     SetTimeDilationRespectOwnerEntity() {
-        var t = this.OwnerEntity.GetComponent(131),
+        var t = this.OwnerEntity.GetComponent(133),
             t = this.OwnerEntity.TimeDilation * (t?.CurrentTimeScale ?? 1);
         this.SetTimeDilation(t)
     }

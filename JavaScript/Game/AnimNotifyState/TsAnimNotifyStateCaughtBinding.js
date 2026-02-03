@@ -18,7 +18,7 @@ class TsAnimNotifyStateCaughtBinding extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(e, t, r) {
         var i, e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(220)?.CreateAnimNotifyContent(t.GetName(), this.exportIndex), i = e.GetComponent(41), !!(e = e.GetComponent(53))) && (0 < this.DetectionRadius && this.CheckPosition(e), e.SetCaughtBindingAnsInfo(t), e.BeginCaught(this.CaughtIds, i?.CurrentSkill?.SkillId ?? 0), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(222)?.CreateAnimNotifyContent(t.GetName(), this.exportIndex), i = e.GetComponent(43), !!(e = e.GetComponent(55))) && (0 < this.DetectionRadius && this.CheckPosition(e), e.SetCaughtBindingAnsInfo(t), e.BeginCaught(this.CaughtIds, i?.CurrentSkill?.SkillId ?? 0), !0)
     }
     CheckPosition(r) {
         for (let e = 0; e < this.CaughtIds.Num(); e++) {
@@ -50,7 +50,7 @@ class TsAnimNotifyStateCaughtBinding extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(e, t) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !(!e.CharacterActorComponent || !(e = e.CharacterActorComponent.Entity) || !(e = e.GetComponent(53)) || (e.EndCaught(), 0))
+        return e instanceof TsBaseCharacter_1.default && !(!e.CharacterActorComponent || !(e = e.CharacterActorComponent.Entity) || !(e = e.GetComponent(55)) || (e.EndCaught(), 0))
     }
     GetNotifyName() {
         return "抓取绑定"

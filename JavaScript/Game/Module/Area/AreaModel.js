@@ -17,7 +17,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     DEFAULT_AREA_ID = 1;
 class AreaModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.UWe = void 0, this.AWe = "", this.PWe = new Map, this.xWe = new Map, this.wWe = new Map, this.BWe = 0, this.Dtc = new Set
+        super(...arguments), this.UWe = void 0, this.AWe = "", this.PWe = new Map, this.xWe = new Map, this.wWe = new Map, this.BWe = 0, this.Dtc = new Set, this.s8g = !0
     }
     OnInit() {
         return this.SetAreaInfo(DEFAULT_AREA_ID), this.BWe = CommonParamById_1.configCommonParamById.GetIntConfig("AreaTipsShowCd"), !0
@@ -33,6 +33,9 @@ class AreaModel extends ModelBase_1.ModelBase {
             if (this.AWe) return ConfigManager_1.ConfigManager.AreaConfig.GetAreaLocalName(this.AWe);
             Log_1.Log.CheckError() && Log_1.Log.Error("Area", 7, "[区域.xlsx]当前需要显示的区域提示没有配置对应文本", ["区域id", this.UWe.AreaId])
         }
+    }
+    SetEnableAreaNamePrompt(e) {
+        this.s8g = !e
     }
     get AreaInfo() {
         return this.UWe
@@ -86,7 +89,7 @@ class AreaModel extends ModelBase_1.ModelBase {
     }
     SetAreaName(e, r = !1) {
         var t, a = this.UWe?.AreaId;
-        this.SetAreaInfo(e), this.UWe.Tips && (this.AWe = this.UWe.Title, void 0 === (t = this.wWe.get(e)) || r || Time_1.Time.PlayerTime - t > this.BWe) && (UiManager_1.UiManager.IsViewOpen("AreaView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateAreaView) : UiManager_1.UiManager.OpenView("AreaView"), this.wWe.set(e, Time_1.Time.PlayerTime)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, a, e)
+        this.SetAreaInfo(e), this.UWe.Tips && (this.AWe = this.UWe.Title, t = this.wWe.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "地区弹窗", ["Time", t], ["TimerIgnore", r], ["EnableAreaNamePrompt", this.s8g]), void 0 === t || r || Time_1.Time.PlayerTime - t > this.BWe) && this.s8g && (UiManager_1.UiManager.IsViewOpen("AreaView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateAreaView) : UiManager_1.UiManager.OpenView("AreaView"), this.wWe.set(e, Time_1.Time.PlayerTime)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, a, e)
     }
     AddArea(e, r) {
         this.PWe.has(e) || (this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72, "传送时应该完成流送的Volume加载完成并触发BeginPlay", ["CurAreaId", this.UWe?.AreaId], ["BlockedAreaId", e], ["StreamingBlockedAreas", this.Dtc]), this.Dtc.delete(e)), this.PWe.set(e, r))

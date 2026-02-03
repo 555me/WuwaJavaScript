@@ -13,18 +13,18 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class QuestTreeConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.w7m = new Map
+        super(...arguments), this.w9m = new Map
     }
     OnInit() {
         for (const r of this.GetAllCustomGotoConfig()) {
-            let e = this.w7m.get(r.QuestId);
-            e || (e = new Map, this.w7m.set(r.QuestId, e)), e.set(r.PreConditionType, r)
+            let e = this.w9m.get(r.QuestId);
+            e || (e = new Map, this.w9m.set(r.QuestId, e)), e.set(r.PreConditionType, r)
         }
         return !0
     }
     OnClear() {
-        for (var [, e] of this.w7m) e.clear();
-        return this.w7m.clear(), !0
+        for (var [, e] of this.w9m) e.clear();
+        return this.w9m.clear(), !0
     }
     GetAllChapters() {
         return QuestTreeChapterAll_1.configQuestTreeChapterAll.GetConfigList() ?? []
@@ -51,7 +51,7 @@ class QuestTreeConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetFloatConfig("QuestTreeScrollingScaleDelta") ?? .01
     }
     GetCustomGotoConfigByQuestIdAndType(e, r) {
-        return this.w7m.get(e)?.get(r)
+        return this.w9m.get(e)?.get(r)
     }
     GetAllCustomGotoConfig() {
         return QuestTreeCustomJumpConfigAll_1.configQuestTreeCustomJumpConfigAll.GetConfigList() ?? []

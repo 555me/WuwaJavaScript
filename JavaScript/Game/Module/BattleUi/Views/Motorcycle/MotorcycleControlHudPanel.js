@@ -14,6 +14,7 @@ const UE = require("ue"),
     TimeUtil_1 = require("../../../../Common/TimeUtil"),
     Global_1 = require("../../../../Global"),
     GlobalData_1 = require("../../../../GlobalData"),
+    InputEnums_1 = require("../../../../Input/InputEnums"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
@@ -40,123 +41,135 @@ class SpeedColorObj {
 }
 class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.SPe = void 0, this._kf = void 0, this.ukf = void 0, this.CJm = void 0, this.Ggm = void 0, this.yJm = 0, this.vNf = !1, this.JFf = 0, this.ZFf = 0, this.eNf = 300, this.tNf = 0, this.iNf = !1, this.rNf = new MotorcyclePercentMachine_1.MotorcyclePercentMachine, this.xGf = 0, this.v9f = void 0, this.y9f = [], this.UGf = t => {
+        super(...arguments), this.SPe = void 0, this.t3f = void 0, this.i3f = void 0, this.rtf = void 0, this.Ggm = void 0, this.stf = 0, this.rHf = !1, this.k9f = 0, this.q9f = 0, this.O9f = 300, this.G9f = 0, this.F9f = !1, this.N9f = new MotorcyclePercentMachine_1.MotorcyclePercentMachine, this.K6f = 0, this.yZf = void 0, this.SZf = [], this.aSg = void 0, this.hSg = 0, this.lSg = 0, this.Pnr = 0, this._Sg = 0, this.uSg = 0, this.cSg = 0, this.dSg = 0, this.Gue = new UE.Rotator(0, 0, 0), this.Q6f = t => {
             this.SetVisible(1, t)
-        }, this.qGf = t => {
-            0 === this.xGf && 0 !== t ? (this.SPe?.IsPlayingSequence("BoostOut") && this.SPe?.StopSequenceByKey("BoostOut"), this.SPe?.PlayLevelSequenceByName("BoostIn")) : 0 !== this.xGf && 0 === t && (this.SPe?.IsPlayingSequence("BoostIn") && this.SPe?.StopSequenceByKey("BoostIn"), this.SPe?.PlayLevelSequenceByName("BoostOut")), this.OGf(t)
-        }, this.S9f = t => {
-            this.v9f && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.v9f, FNameUtil_1.FNameUtil.GetDynamicFName("MainColor"), t), this._kf?.SetMainColor(t), this.ukf?.SetMainColor(t)
-        }, this.M9f = t => {
-            this.v9f && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.v9f, FNameUtil_1.FNameUtil.GetDynamicFName("ColorA"), t)
-        }, this.E9f = t => {
-            this.v9f && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.v9f, FNameUtil_1.FNameUtil.GetDynamicFName("ColorB"), t)
-        }, this.I9f = t => {
-            this._kf?.SetPointerColor(t), this.ukf?.SetPointerColor(t)
+        }, this.z6f = t => {
+            0 === this.K6f && 0 !== t ? (this.SPe?.IsPlayingSequence("BoostOut") && this.SPe?.StopSequenceByKey("BoostOut"), this.SPe?.PlayLevelSequenceByName("BoostIn")) : 0 !== this.K6f && 0 === t && (this.SPe?.IsPlayingSequence("BoostIn") && this.SPe?.StopSequenceByKey("BoostIn"), this.SPe?.PlayLevelSequenceByName("BoostOut")), this.J6f(t)
+        }, this.MZf = t => {
+            this.yZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.yZf, FNameUtil_1.FNameUtil.GetDynamicFName("MainColor"), t), this.t3f?.SetMainColor(t), this.i3f?.SetMainColor(t)
+        }, this.EZf = t => {
+            this.yZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.yZf, FNameUtil_1.FNameUtil.GetDynamicFName("ColorA"), t)
+        }, this.IZf = t => {
+            this.yZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.yZf, FNameUtil_1.FNameUtil.GetDynamicFName("ColorB"), t)
+        }, this.TZf = t => {
+            this.t3f?.SetPointerColor(t), this.i3f?.SetPointerColor(t)
+        }, this.h4g = t => {
+            this.t3f?.SetNumTextColor(t)
+        }, this.l4g = t => {
+            this.t3f?.SetNumTextStrokeColor(t)
+        }, this._4g = t => {
+            this.t3f?.SetNumTextGlowColor(t)
         }
     }
-    async Init(t, e) {
-        await this.CreateByResourceIdAsync(e, t), this.Initialize(), await this.InitializeAsync(), this.oNf(), await this.T9f(), this.b9f(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && this.ShowBattleVisibleChildView()
+    async Init(t, i) {
+        await this.CreateByResourceIdAsync(i, t), this.Initialize(), await this.InitializeAsync(), this.V9f(), await this.bZf(), this.RZf(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && this.ShowBattleVisibleChildView()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
             [0, UE.UIItem],
-            [1, UE.UIItem]
+            [1, UE.UIItem],
+            [2, UE.UIItem]
         ]
     }
     async OnBeforeStartAsync() {
-        this._kf = new MotorcycleHudSpeedItem_1.MotorcycleHudSpeedItem, this._kf.IsLeft = !0, await this._kf.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.ukf = new MotorcycleHudSpeedItem_1.MotorcycleHudSpeedItem, await this.ukf.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.t3f = new MotorcycleHudSpeedItem_1.MotorcycleHudSpeedItem, this.t3f.IsLeft = !0, await this.t3f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.i3f = new MotorcycleHudSpeedItem_1.MotorcycleHudSpeedItem, await this.i3f.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
     }
     OnStart() {
-        this.InitChildType(40), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Ore(), this.NJm(!0), this.SetVisible(1, ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetHudVisible())
+        this.InitChildType(40), this._Sg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateYaw"), this.uSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateSpeed"), this.cSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateBackSpeed"), this.dSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateOutSpeed"), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.aSg = this.GetItem(2), this.Ore(), this.Rtf(!0), this.SetVisible(1, ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetHudVisible())
     }
     OnShowBattleChildViewPanel() {}
     OnHideBattleChildViewPanel() {}
     OnBeforeShow() {
-        super.OnBeforeShow(), this.NJm(!0)
+        super.OnBeforeShow(), this.Rtf(!0)
     }
     OnAfterHide() {
-        super.OnAfterHide(), this.CJm = void 0, this.Ggm = void 0
+        super.OnAfterHide(), this.rtf = void 0, this.Ggm = void 0
     }
     OnAfterShow() {
-        this.GGf(0, !0), this.iNf = !0, this.SPe?.PlayLevelSequenceByName("Start"), this.vNf && (this.vNf = !1, this.SPe?.PlayLevelSequenceByName("FPVOut"))
+        this.Z6f(0, !0), this.F9f = !0, this.SPe?.PlayLevelSequenceByName("Start")
     }
     async OnBeforeHideAsync() {
-        this.iNf = !1;
+        this.F9f = !1;
         var t = [],
-            e = new CustomPromise_1.CustomPromise;
-        t.push(e), this.SPe?.PlaySequenceAsync("Close", e), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsInFirstPersonMode() ? (this.vNf = !0, e = new CustomPromise_1.CustomPromise, t.push(e), this.SPe?.PlaySequenceAsync("FPVIn", e)) : this.vNf && (this.vNf = !1, e = new CustomPromise_1.CustomPromise, t.push(e), this.SPe?.PlaySequenceAsync("FPVOut", e)), await Promise.all(t)
+            i = new CustomPromise_1.CustomPromise;
+        t.push(i), this.SPe?.PlaySequenceAsync("Close", i), await Promise.all(t)
     }
     OnBeforeDestroy() {
-        this.Reset(), this.kre(), this.v9f = void 0;
-        for (const t of this.y9f) t.Clear();
-        this.y9f.length = 0
+        this.Reset(), this.kre(), this.yZf = void 0;
+        for (const t of this.SZf) t.Clear();
+        this.SZf.length = 0
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudVisibleChanged, this.UGf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.qGf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudVisibleChanged, this.Q6f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.z6f)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudVisibleChanged, this.UGf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.qGf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudVisibleChanged, this.Q6f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.z6f)
     }
-    NJm(t) {
-        if (this.yJm = TICK_INTERVAL, this.CJm?.Valid || this.VJm(), this.Ggm) {
-            var e = this.Ggm.VehicleMoveComp?.VehicleMovement;
-            if (e) {
-                var i = e.WheelDisplayInfosObj?.DisplayInfos;
+    Rtf(t) {
+        if (this.stf = TICK_INTERVAL, this.rtf?.Valid || this.wtf(), this.Ggm) {
+            var i = this.Ggm.VehicleMoveComp?.VehicleMovement;
+            if (i) {
+                var e = i.WheelDisplayInfosObj?.DisplayInfos;
                 let t = 0;
-                i && 2 <= i.Num() && (o = e.MotorShapeConfig, t = Math.max(Math.abs(i.Get(0).WheelSpeed * o.FrontWheelShape.Radius), Math.abs(i.Get(1).WheelSpeed * o.BackWheelShape.Radius)), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud WheelInfo", ["speed0", i.Get(0).WheelSpeed.toFixed(2)], ["speed1", i.Get(1).WheelSpeed.toFixed(2)], ["radius0", o.FrontWheelShape.Radius.toFixed(2)], ["radius1", o.BackWheelShape.Radius.toFixed(2)]);
-                var i = e.MotorAccelConfig.MaxSpeed,
-                    o = (this._kf.SetSpeed(t, i), e.MotorAccelConfig.PowerAccel.ToMax),
-                    e = e.GetCurrentMotorPower();
-                this.ukf.SetSpeed(e, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud", ["speed", t], ["mSpeed", i], ["acc", e], ["mAcc", o])
+                e && 2 <= e.Num() && (o = i.MotorShapeConfig, t = Math.max(Math.abs(e.Get(0).WheelSpeed * o.FrontWheelShape.Radius), Math.abs(e.Get(1).WheelSpeed * o.BackWheelShape.Radius)), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud WheelInfo", ["speed0", e.Get(0).WheelSpeed.toFixed(2)], ["speed1", e.Get(1).WheelSpeed.toFixed(2)], ["radius0", o.FrontWheelShape.Radius.toFixed(2)], ["radius1", o.BackWheelShape.Radius.toFixed(2)]);
+                var e = i.MotorAccelConfig.MaxSpeed,
+                    o = (this.t3f.SetSpeed(t, e), i.MotorAccelConfig.PowerAccel.ToMax),
+                    i = i.GetCurrentMotorPower();
+                this.i3f.SetSpeed(i, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud", ["speed", t], ["mSpeed", e], ["acc", i], ["mAcc", o])
             }
         }
     }
-    VJm() {
+    wtf() {
         var t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
-        this.CJm = t.MotorcycleEntityHandle, this.CJm?.Valid ? this.Ggm = this.CJm.Entity.GetComponent(247) : this.Ggm = void 0
+        this.rtf = t.MotorcycleEntityHandle, this.rtf?.Valid ? this.Ggm = this.rtf.Entity.GetComponent(247) : this.Ggm = void 0
     }
     Tick(t) {
         if (this.IsShowOrShowing) {
-            this.yJm -= t, this.yJm <= 0 && this.NJm(!1), this._kf.Tick(t), this.ukf.Tick(t), this.iNf && this.GGf(t);
-            for (const e of this.y9f) e.Update(t)
+            this.stf -= t, this.stf <= 0 && this.Rtf(!1), this.t3f.Tick(t), this.i3f.Tick(t), this.F9f && this.Z6f(t);
+            for (const i of this.SZf) i.Update(t);
+            this.mSg(t)
         }
     }
-    GGf(t, e = !1) {
-        var i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        i && (i = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw * MathCommon_1.MathCommon.DegToRad - i.ActorForwardProxy.HeadingAngle(), Math.abs(i) < this.ZFf ? this.nNf(0, e) : this.nNf(1, e), e || this.rNf.Update(t)) && this.GetRootItem().SetAlpha(this.rNf.GetCurPercent())
+    Z6f(t, i = !1) {
+        var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
+        e && (e = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw * MathCommon_1.MathCommon.DegToRad - e.ActorForwardProxy.HeadingAngle(), Math.abs(e) < this.q9f ? this.H9f(0, i) : this.H9f(1, i), i || this.N9f.Update(t)) && this.GetRootItem().SetAlpha(this.N9f.GetCurPercent())
     }
-    nNf(t, e = !1) {
-        t === this.JFf && !e || (t = 0 === (this.JFf = t) ? 1 : this.tNf, e ? this.rNf.Init(t, this.eNf) : this.rNf.SetTargetPercent(t))
+    H9f(t, i = !1) {
+        t === this.k9f && !i || (t = 0 === (this.k9f = t) ? 1 : this.G9f, i ? this.N9f.Init(t, this.O9f) : this.N9f.SetTargetPercent(t))
     }
-    oNf() {
+    V9f() {
         var t = CommonParamById_1.configCommonParamById.GetFloatArrayConfig("MotorHudAlphaParams");
-        t && (0 < t.length && (this.ZFf = .5 * t[0] * MathCommon_1.MathCommon.DegToRad), 1 < t.length && (this.tNf = t[1]), 2 < t.length) && (this.eNf = t[2] * TimeUtil_1.TimeUtil.InverseMillisecond)
+        t && (0 < t.length && (this.q9f = .5 * t[0] * MathCommon_1.MathCommon.DegToRad), 1 < t.length && (this.G9f = t[1]), 2 < t.length) && (this.O9f = t[2] * TimeUtil_1.TimeUtil.InverseMillisecond)
     }
-    OGf(t) {
-        if (this.xGf !== t) {
-            this.xGf = t;
-            for (const i of this.y9f) {
-                var e = i.ColorMap.get(t);
-                e && i.ColorMachine.SetTargetColor(e)
+    J6f(t) {
+        if (this.K6f !== t) {
+            this.K6f = t;
+            for (const e of this.SZf) {
+                var i = e.ColorMap.get(t);
+                i && e.ColorMachine.SetTargetColor(i)
             }
         }
     }
-    async T9f() {
-        const e = new CustomPromise_1.CustomPromise;
+    async bZf() {
+        const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(SPEED_COLOR_MPC_PATH, UE.MaterialParameterCollection, t => {
-            this.v9f = t, e.SetResult(!0)
-        }), e.Promise
+            this.yZf = t, i.SetResult(!0)
+        }), i.Promise
     }
-    b9f() {
-        var e = ["MotorHudMainColor", "MotorHudColorA", "MotorHudColorB", "MotorHudPointerColor"],
-            i = [this.S9f, this.M9f, this.E9f, this.I9f];
-        for (let t = 0; t < 4; t++) {
+    RZf() {
+        var i = ["MotorHudMainColor", "MotorHudColorA", "MotorHudColorB", "MotorHudPointerColor", "MotorHudTextColor", "MotorHudTextStrokeColor", "MotorHudTextGlowColor"],
+            e = [this.MZf, this.EZf, this.IZf, this.TZf, this.h4g, this.l4g, this._4g];
+        for (let t = 0; t < i.length; t++) {
             var o = new SpeedColorObj,
-                s = (o.UpdateFunc = i[t], CommonParamById_1.configCommonParamById.GetStringArrayConfig(e[t]));
+                s = (o.UpdateFunc = e[t], CommonParamById_1.configCommonParamById.GetStringArrayConfig(i[t]));
             if (s)
                 for (let t = 0; t < 3; t++) s[t] && o.ColorMap.set(t, s[t]);
-            o.Init(), this.y9f.push(o)
+            o.Init(), this.SZf.push(o)
         }
+    }
+    mSg(t) {
+        var i = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsInFirstPersonMode();
+        this.rHf !== i && ((this.rHf = i) ? this.SPe?.PlaySequencePurely("FPVIn") : this.SPe?.PlaySequencePurely("FPVOut")), i ? 0 === (i = ModelManager_1.ModelManager.InputModel.GetAxisValues().get(InputEnums_1.EInputAxis.MoveRight) ?? 0) ? (this.hSg = 0, this.Pnr = this.cSg) : (this.hSg = 0 < i ? -this._Sg : this._Sg, this.Pnr = this.uSg) : (this.hSg = 0, this.Pnr = this.dSg), this.lSg !== this.hSg && (this.lSg < this.hSg ? (this.lSg += this.Pnr * t, this.lSg = Math.min(this.lSg, this.hSg)) : (this.lSg -= this.Pnr * t, this.lSg = Math.max(this.lSg, this.hSg)), this.Gue.Yaw = this.lSg, this.aSg?.SetUIRelativeRotation(this.Gue))
     }
 }
 exports.MotorcycleControlHudPanel = MotorcycleControlHudPanel;

@@ -13,7 +13,7 @@ const UE = require("ue"),
     PhantomArenaGuideController_1 = require("../../PhantomArenaGuideController");
 class PhantomArenaGuideSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.Q6a = void 0, this.aKm = e => {
+        super(...arguments), this.ActivityBaseData = void 0, this.Q6a = void 0, this.wYm = e => {
             this.ActivityBaseData.Id === e && this.A3d()
         }, this.p5t = e => {
             var i = this.ActivityBaseData.GetQuestId();
@@ -35,10 +35,10 @@ class PhantomArenaGuideSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.aKm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wYm)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.aKm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wYm)
     }
     async OnBeforeStartAsync() {
         this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this.ActivityBaseData), this.Q6a.SetClickFunc(this.p5t), await Promise.all([this.Q6a.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())])

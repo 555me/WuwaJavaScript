@@ -17,7 +17,7 @@ const Queue_1 = require("../../../Core/Container/Queue"),
     LoadingDefine_1 = require("./LoadingDefine");
 class LoadingModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ScreenEffect = void 0, this.TargetTeleportId = 0, this.Tvi = 0, this.Ohi = 0, this.Lvi = !0, this.ypi = !1, this.Speed = 0, this.SpeedRate = 1, this.ReachHandleQueue = new Queue_1.Queue, this.CurrentProgress = 0, this.NextProgress = 0, this.Dvi = !1, this.Rvi = !1, this.dla = void 0, this.LoadingTexturePathOverride = void 0, this.Cla = void 0, this.gla = void 0, this.nwm = [new HonamiStoryLoadingChecker_1.HonamiStoryLoadingChecker], this.BGc = void 0, this.Fu1 = void 0, this.etd = void 0
+        super(...arguments), this.ScreenEffect = void 0, this.TargetTeleportId = 0, this.Tvi = 0, this.Ohi = 0, this.Lvi = !0, this.ypi = !1, this.Speed = 0, this.SpeedRate = 1, this.ReachHandleQueue = new Queue_1.Queue, this.CurrentProgress = 0, this.NextProgress = 0, this.Dvi = !1, this.Rvi = !1, this.dla = void 0, this.LoadingTexturePathOverride = void 0, this.Cla = void 0, this.gla = void 0, this.gwm = [new HonamiStoryLoadingChecker_1.HonamiStoryLoadingChecker], this.BGc = void 0, this.Fu1 = void 0, this.etd = void 0
     }
     get TipTime() {
         return this.Tvi || (this.Tvi = ConfigManager_1.ConfigManager.LoadingConfig.GetLoadingTipsTime()), this.Tvi
@@ -82,7 +82,7 @@ class LoadingModel extends ModelBase_1.ModelBase {
         }
     }
     mpm(e) {
-        for (const i of this.nwm)
+        for (const i of this.gwm)
             if (i.CanHandle(e)) return i.GetLoadingViewName(e)
     }
     SetLoadingConfig(e) {

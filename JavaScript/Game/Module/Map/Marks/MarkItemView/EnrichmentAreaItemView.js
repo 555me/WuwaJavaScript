@@ -11,7 +11,7 @@ class EnrichmentAreaItemView extends ServerMarkItemView_1.ServerMarkItemView {
         super(e), this.Zbn = e => {
             var t = this.Holder;
             t.IsSelectThisFloor = t.GetMultiMapId() === e, this.OnIconPathChanged(t.IconPath)
-        }, this.lZm = () => {
+        }, this.Qtf = () => {
             var e = this.Holder;
             this.OnIconPathChanged(e.IconPath)
         }
@@ -22,10 +22,10 @@ class EnrichmentAreaItemView extends ServerMarkItemView_1.ServerMarkItemView {
         this.MarkItemRangeHandle.SetVisible(e), this.UpdateMultiMapFloorSelectedState(), this.OnIconPathChanged(this.Holder.IconPath)
     }
     RegisterEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMapMark, this.lZm)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMapMark, this.Qtf)
     }
     UnRegisterEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMapMark, this.lZm)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMapMark, this.Qtf)
     }
     OnIconPathChanged(e) {
         var t = this.Holder.CheckCanShowIcon(),

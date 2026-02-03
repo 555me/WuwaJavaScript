@@ -42,7 +42,7 @@ class TsAnimNotifyStateDetectSphere extends UE.KuroAnimNotifyState {
                     if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "使用DetectSphereANS的角色没有AbilityComponent", ["Owner", e.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(t)]), !1;
                     i.SendGameplayEventToActor(this.TagOnHit)
                 } else {
-                    i = e.Entity.GetComponent(215);
+                    i = e.Entity.GetComponent(217);
                     if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "使用DetectSphereANS的角色没有BaseTagComponent", ["Owner", e.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(t)]), !1;
                     i.AddTag(this.TagOnHit?.TagId)
                 }
@@ -57,7 +57,7 @@ class TsAnimNotifyStateDetectSphere extends UE.KuroAnimNotifyState {
                 e = e.CharacterActorComponent;
             if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "获取不到状态", ["Owner", e.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(t)]), !1;
             if (i.SphereElement.Dispose(), detectStateMap.delete(r), e && !this.SendGamePlayEvent) {
-                i = e.Entity.GetComponent(215);
+                i = e.Entity.GetComponent(217);
                 if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "使用DetectSphereANS的角色没有BaseTagComponent", ["Owner", e.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(t)]), !1;
                 i.RemoveTag(this.TagOnHit?.TagId)
             }

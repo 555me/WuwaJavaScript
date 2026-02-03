@@ -24,7 +24,7 @@ class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default {
         var s, e, o = t.AiController;
         o ? (s = (o = o.CharActorComp).Entity, (e = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s.Id, this.TsBlackboardLocation)) ? (e = Vector_1.Vector.Create(e), this.HandleMoveEnd || (this.HandleMoveEnd = t => {
             1 === t ? this.Finish(!0) : this.Finish(!1)
-        }), this.MoveComp = s.GetComponent(46), s = {
+        }), this.MoveComp = s.GetComponent(48), s = {
             Index: 0,
             Position: e,
             MoveState: this.TsMoveState

@@ -25,18 +25,18 @@ const UE = require("ue"),
     YAW_MAX = 30;
 class MotorcycleJoystick extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.H_t = void 0, this.ITa = void 0, this.TTa = void 0, this.Q_t = Vector2D_1.Vector2D.Create(0, 0), this.X_t = 0, this.Y_t = Vector_1.Vector.Create(), this.J_t = Vector_1.Vector.Create(0, 0, 0), this.TargetVector = Vector_1.Vector.Create(0, 0, 0), this.Z_t = Rotator_1.Rotator.Create(), this.IsDynamicJoystick = !1, this.LTa = 0, this.$Jm = .5, this.WJm = 200, this.JoystickTouchId = -1, this.eut = !1, this.R$e = void 0, this.tut = !1, this.aut = 0, this.DTa = !1, this.JoystickVisible = !1, this.IZf = 0, this.hut = t => {
+        super(...arguments), this.SPe = void 0, this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.H_t = void 0, this.ITa = void 0, this.TTa = void 0, this.Q_t = Vector2D_1.Vector2D.Create(0, 0), this.X_t = 0, this.Y_t = Vector_1.Vector.Create(), this.J_t = Vector_1.Vector.Create(0, 0, 0), this.TargetVector = Vector_1.Vector.Create(0, 0, 0), this.Z_t = Rotator_1.Rotator.Create(), this.IsDynamicJoystick = !1, this.LTa = 0, this.Atf = .5, this.Dtf = 200, this.JoystickTouchId = -1, this.eut = !1, this.R$e = void 0, this.tut = !1, this.aut = 0, this.DTa = !1, this.JoystickVisible = !1, this.fSg = 0, this.hut = t => {
             this.lut(t) && this.IsDynamicJoystick && this.tut && InputDistributeController_1.InputDistributeController.IsAllowFightMoveInput() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[摩托车]动态摇杆开始拖动立即响应输入", ["Position", this.Y_t]), this._ut(this.Y_t))
         }, this.uut = t => {
             this.lut(t)
         }, this.cut = t => {
             this.JoystickTouchId = t.pointerID;
             var t = t.GetLocalPointInPlane();
-            this.Y_t.X = t.X, this.Y_t.Y = t.Y, this.tut = !0, this.QJm(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsPressJoyStick = !0, this.eut = !0, this.DTa && (this.RTa(), this.TTa?.SetUIActive(!0)), this.IsDynamicJoystick && (this.J_t.X = this.Y_t.X, this.J_t.Y = this.Y_t.Y, this.Q_t.Set(this.J_t.X, this.J_t.Y), t = this.Q_t.ToUeVector2D(), this.ITa.SetAnchorOffset(t)), this.Eah.PlayTweenAnim(9), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "JoystickPress", ["", this.JoystickTouchId], ["", this.Y_t]), this.Y_t.IsZero() || this._ut(this.Y_t)
+            this.Y_t.X = t.X, this.Y_t.Y = t.Y, this.tut = !0, this.Utf(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsPressJoyStick = !0, this.eut = !0, this.DTa && (this.RTa(), this.TTa?.SetUIActive(!0)), this.IsDynamicJoystick && (this.J_t.X = this.Y_t.X, this.J_t.Y = this.Y_t.Y, this.Q_t.Set(this.J_t.X, this.J_t.Y), t = this.Q_t.ToUeVector2D(), this.ITa.SetAnchorOffset(t)), this.Eah.PlayTweenAnim(9), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "JoystickPress", ["", this.JoystickTouchId], ["", this.Y_t]), this.Y_t.IsZero() || this._ut(this.Y_t)
         }, this.mut = () => {
             this.dut(), this.Eah.PlayTweenAnim(10)
         }, this.OnDynamicChanged = t => {
-            this.IsDynamicJoystick = t, this.IsDynamicJoystick || (this.J_t.Set(0, 0, 0), this.Q_t.Set(this.J_t.X, this.J_t.Y)), this.QJm()
+            this.IsDynamicJoystick = t, this.IsDynamicJoystick || (this.J_t.Set(0, 0, 0), this.Q_t.Set(this.J_t.X, this.J_t.Y)), this.Utf()
         }, this.UTa = () => {
             this.UpdateJoystickVisible()
         }
@@ -56,7 +56,7 @@ class MotorcycleJoystick extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.ParentUiItem = this.OpenParam, this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Eah.InitTweenAnim(5, this.GetItem(5)), this.Eah.InitTweenAnim(7, this.GetItem(7)), this.Eah.InitTweenAnim(6, this.GetItem(6)), this.Eah.InitTweenAnim(8, this.GetItem(8)), this.Eah.InitTweenAnim(9, this.GetItem(9)), this.Eah.InitTweenAnim(10, this.GetItem(10)), this.H_t = this.GetRootActor().GetComponentByClass(UE.UIDraggableComponent.StaticClass()), this.Ore(), this.ITa = this.GetItem(2), this.TTa = this.GetItem(4), this.R$e = Global_1.Global.CharacterController, this.IsDynamicJoystick = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsDynamicJoystick(), this.LTa = CommonParamById_1.configCommonParamById.GetFloatConfig("MaskAreaEnableRootX"), this.$Jm = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorcycleJoystickMidRate"), this.WJm = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorcycleJoystickRadius"), this.UpdateJoystickVisible(), this.QJm()
+        super.OnStart(), this.ParentUiItem = this.OpenParam, this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Eah.InitTweenAnim(5, this.GetItem(5)), this.Eah.InitTweenAnim(7, this.GetItem(7)), this.Eah.InitTweenAnim(6, this.GetItem(6)), this.Eah.InitTweenAnim(8, this.GetItem(8)), this.Eah.InitTweenAnim(9, this.GetItem(9)), this.Eah.InitTweenAnim(10, this.GetItem(10)), this.H_t = this.GetRootActor().GetComponentByClass(UE.UIDraggableComponent.StaticClass()), this.Ore(), this.ITa = this.GetItem(2), this.TTa = this.GetItem(4), this.R$e = Global_1.Global.CharacterController, this.IsDynamicJoystick = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsDynamicJoystick(), this.LTa = CommonParamById_1.configCommonParamById.GetFloatConfig("MaskAreaEnableRootX"), this.Atf = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorcycleJoystickMidRate"), this.Dtf = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorcycleJoystickRadius"), this.UpdateJoystickVisible(), this.Utf()
     }
     OnAfterShow() {
         var t, i;
@@ -103,26 +103,29 @@ class MotorcycleJoystick extends UiPanelBase_1.UiPanelBase {
         this.DTa && (this.Q_t.Set(Math.min(this.Y_t.X, MASK_AREA_MAX_X), Math.min(this.Y_t.Y, MASK_AREA_MAX_Y)), t = this.Q_t.ToUeVector2D(), this.TTa.SetAnchorOffset(t))
     }
     dut() {
-        this._ut(this.J_t, !1), this.JoystickTouchId = -1, this.eut = !1, this.tut = !1, this.QJm(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsPressJoyStick = !1, this.TTa?.SetUIActive(!1)
+        this._ut(this.J_t, !1), this.JoystickTouchId = -1, this.eut = !1, this.tut = !1, this.Utf(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsPressJoyStick = !1, this.TTa?.SetUIActive(!1)
     }
     SetInputAxis(i, t) {
         if (this.JoystickVisible && t && !i.Equality(Vector_1.Vector.ZeroVectorProxy)) {
-            let t = i.X / this.WJm;
-            1 < t ? t = 1 : t < -1 && (t = -1), t >= this.$Jm ? (this.KJm(2), this.Z_t.Yaw = (t - this.$Jm) * -YAW_MAX) : t <= -this.$Jm ? (this.KJm(1), this.Z_t.Yaw = (-this.$Jm - t) * YAW_MAX) : (this.KJm(0), this.Z_t.Yaw = 0), this.GetItem(0).SetUIRelativeRotation(this.Z_t.ToUeRotator()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]开始进行调用InputController输入逻辑", ["resultX", t]), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, t)
-        } else this.KJm(0), this.Z_t.Yaw = 0, this.GetItem(0).SetUIRelativeRotation(this.Z_t.ToUeRotator()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]摇杆移回原位，开始进行调用InputController输入逻辑"), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 0)
+            let t = i.X / this.Dtf;
+            1 < t ? t = 1 : t < -1 && (t = -1), t >= this.Atf ? (this.xtf(2), this.Z_t.Yaw = (t - this.Atf) * -YAW_MAX) : t <= -this.Atf ? (this.xtf(1), this.Z_t.Yaw = (-this.Atf - t) * YAW_MAX) : (this.xtf(0), this.Z_t.Yaw = 0), this.GetItem(0).SetUIRelativeRotation(this.Z_t.ToUeRotator()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]开始进行调用InputController输入逻辑", ["resultX", t]), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, t)
+        } else this.xtf(0), this.Z_t.Yaw = 0, this.GetItem(0).SetUIRelativeRotation(this.Z_t.ToUeRotator()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]摇杆移回原位，开始进行调用InputController输入逻辑"), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 0)
     }
-    KJm(t) {
+    xtf(t) {
         var i;
-        this.X_t !== t && (i = this.X_t, this.X_t = t, 1 === this.X_t ? this.TZf(7) : 2 === this.X_t ? this.TZf(5) : 1 === i ? this.TZf(8) : 2 === i && this.TZf(6))
+        this.X_t !== t && (i = this.X_t, this.X_t = t, 1 === this.X_t ? this.gSg(7) : 2 === this.X_t ? this.gSg(5) : 1 === i ? this.gSg(8) : 2 === i && this.gSg(6))
     }
-    TZf(t) {
-        0 < this.IZf && this.Eah.StopTweenAnim(this.IZf), this.IZf = t, this.Eah.PlayTweenAnim(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]摇杆播放Tween动画", ["", t])
+    gSg(t) {
+        0 < this.fSg && this.Eah.StopTweenAnim(this.fSg), this.fSg = t, this.Eah.PlayTweenAnim(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]摇杆播放Tween动画", ["", t])
     }
-    QJm() {
+    Utf() {
         this.tut ? this.RootItem.SetAlpha(1) : this.IsDynamicJoystick ? this.RootItem.SetAlpha(0) : this.RootItem.SetAlpha(.5)
     }
     UpdateJoystickVisible() {
         this.JoystickVisible = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.GetChildVisible(39) ?? !1, this.ITa?.SetUIActive(this.JoystickVisible)
+    }
+    SetEnable(t) {
+        this.SetActive(t)
     }
 }
 exports.MotorcycleJoystick = MotorcycleJoystick;

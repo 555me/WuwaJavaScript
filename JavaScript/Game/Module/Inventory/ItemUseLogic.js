@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ItemUseLogic = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     GiftType_1 = require("../../../Core/Define/Config/SubType/GiftType"),
+    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     ItemInfoById_1 = require("../../../Core/Define/ConfigQuery/ItemInfoById"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
     UiPlayItemById_1 = require("../../../Core/Define/ConfigQuery/UiPlayItemById"),
@@ -17,6 +18,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     CharacterAttributeTypes_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes"),
     UiManager_1 = require("../../Ui/UiManager"),
     AcquireData_1 = require("../Acquire/AcquireData"),
+    TotalTopUpData_1 = require("../Activity/ActivityContent/TotalTopUp/TotalTopUpData"),
+    TotalTopUpViewModel_1 = require("../Activity/ActivityContent/TotalTopUp/TotalTopUpViewModel"),
     BirthdayController_1 = require("../Birthday/BirthdayController"),
     BuffItemControl_1 = require("../BuffItem/BuffItemControl"),
     CalabashController_1 = require("../Calabash/CalabashController"),
@@ -35,7 +38,7 @@ class ItemUseLogic {
         if (!n) return !1;
         if (n.GetConfigId > RoleDefine_1.ROBOT_DATA_MIN_ID) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoneRole");
         else {
-            n = (n?.EntityHandle?.Entity)?.GetComponent(182);
+            n = (n?.EntityHandle?.Entity)?.GetComponent(184);
             if (!n) return !1;
             var t = Math.ceil(n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life));
             Math.ceil(n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n)) <= t ? (n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("HpFull"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(n)) : BuffItemControl_1.BuffItemControl.RequestUseBuffItem(e, r, o)
@@ -122,7 +125,14 @@ exports.ItemUseLogic = ItemUseLogic, (_a = ItemUseLogic).TryUseParameterItem = (
 }, ItemUseLogic.TryUseVisionRefineItem = e => {
     e = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(e);
     return !!e && !!e.GetConfig().ShowTypes.includes(54) && (CalabashController_1.CalabashController.JumpToCalabashRootView("VisionRefineTabView", {
-        ViewState: 1
+        ViewState: 1,
+        RefineType: 0
+    }), !0)
+}, ItemUseLogic.TryUseVisionRefineSubItem = e => {
+    e = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(e);
+    return !!e && !!e.GetConfig().ShowTypes.includes(58) && (CalabashController_1.CalabashController.JumpToCalabashRootView("VisionRefineTabView", {
+        ViewState: 1,
+        RefineType: 1
     }), !0)
 }, ItemUseLogic.TryUseBuffEquipItem = e => {
     var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e);
@@ -138,5 +148,14 @@ exports.ItemUseLogic = ItemUseLogic, (_a = ItemUseLogic).TryUseParameterItem = (
         }), o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(o).Name, r.SetTextArgs(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o)), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r), !0
     }
     return ControllerHolder_1.ControllerHolder.InventoryController.RequestItemUse(e, 1), !0
+}, ItemUseLogic.TryUseTotalTopUpRolePickItem = e => {
+    var r, e = TotalTopUpData_1.TotalTopUpRolePackageData.TryParsePackageData(e);
+    return !!e && ((r = new TotalTopUpViewModel_1.TotalTopUpPickRoleViewModel).LoadFromGiftPackageInBag(e), UiManager_1.UiManager.OpenView("TotalTopUpPickRoleRewardView", r), !0)
+}, ItemUseLogic.TryUseBrochureItem = e => {
+    var r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("SpringManorBrochureItemId");
+    return !!r && r[0] === e && (e = {
+        IsHideReward: !0,
+        ActivityId: r[1]
+    }, UiManager_1.UiManager.OpenView("Spring26BrochureView", e), !0)
 };
 //# sourceMappingURL=ItemUseLogic.js.map

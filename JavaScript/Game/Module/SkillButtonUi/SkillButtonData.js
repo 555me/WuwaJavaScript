@@ -24,7 +24,7 @@ const UE = require("ue"),
 exports.controlVisionTagId = 1427742187;
 class SkillButtonData {
     constructor() {
-        this.qxa = 0, this.sDe = void 0, this.Config = void 0, this.ConfigRole = void 0, this.ConfigFollower = void 0, this.ConfigVehicle = void 0, this.PriorityConfig = void 0, this.wmo = 0, this.DefaultSkillId = 0, this.SkillIdTagMap = new Map, this.E9_ = 0, this.RO = InputEnums_1.EInputAction.None, this.CSo = 0, this.ZMe = "", this.FormationData = void 0, this.gSo = [], this.pri = [], this.fSo = new Map, this.Tdm = [], this.mEa = 0, this.pSo = [], this.DY_ = [], this.DynamicEffectTagIdMap = new Map, this.DynamicEffectId = 0, this.SkillIconTagIds = void 0, this.I9_ = 0, this.AttributeIdTagMap = new Map, this.AttributeEnableTagIds = void 0, this.AttributeId = 0, this.MaxAttributeId = 0, this.IsEnableWhenAttributeNoEnough = !1, this.FormationAttributeIdTagMap = new Map, this.FormationAttributeId = 0, this.vSo = !1, this.RoleConfig = void 0, this.Qst = void 0, this.ESo = void 0, this.SSo = void 0, this.ySo = !1, this.ISo = void 0, this.TSo = void 0, this.LSo = void 0, this.DSo = !1, this.J6a = 0, this.GameplayTagComponent = void 0, this.BuffComponent = void 0, this.u1t = void 0, this.RSo = void 0, this.$te = void 0, this.USo = void 0, this.Cvl = void 0, this.pWu = void 0, this.xut = 0, this.XMc = !1, this.ConfigShowLongPressTagIds = [], this.ASo = !1, this.DefaultHidden = !1, this.BY_ = !0, this.PSo = "", this.SkillIconName = "", this.xSo = void 0, this.wSo = "", this.Aot = void 0, this.npo = !1, this.BSo = !0, this.CustomHandle = void 0, this.IsLimitCountCustom = !1, this.RemainingCountCustom = 0, this.TotalCoolDownCustom = 0, this.HideCoolDownTextCustom = !1, this.gvl = !0, this.pvl = !1, this.fvl = 0, this.IsLimitCountVehicleSkill = !1, this.RemainingCountVehicleSkill = 0, this.ExploreAsFightTagIds = [], this.IsExploreAsFight = !1
+        this.qxa = 0, this.sDe = void 0, this.Config = void 0, this.ConfigRole = void 0, this.ConfigFollower = void 0, this.ConfigVehicle = void 0, this.PriorityConfig = void 0, this.wmo = 0, this.DefaultSkillId = 0, this.SkillIdTagMap = new Map, this.E9_ = 0, this.RO = InputEnums_1.EInputAction.None, this.CSo = 0, this.ZMe = "", this.FormationData = void 0, this.gSo = [], this.pri = [], this.fSo = new Map, this.Tdm = [], this.mEa = 0, this.pSo = [], this.DY_ = [], this.DynamicEffectTagIdMap = new Map, this.DynamicEffectId = 0, this.SkillIconTagIds = void 0, this.I9_ = 0, this.AttributeIdTagMap = new Map, this.AttributeEnableTagIds = void 0, this.AttributeId = 0, this.MaxAttributeId = 0, this.IsEnableWhenAttributeNoEnough = !1, this.FormationAttributeIdTagMap = new Map, this.FormationAttributeId = 0, this.vSo = !1, this.RoleConfig = void 0, this.Qst = void 0, this.ESo = void 0, this.SSo = void 0, this.ySo = !1, this.ISo = void 0, this.TSo = void 0, this.LSo = void 0, this.DSo = !1, this.J6a = 0, this.GameplayTagComponent = void 0, this.BuffComponent = void 0, this.u1t = void 0, this.RSo = void 0, this.$te = void 0, this.USo = void 0, this.Cvl = void 0, this.pWu = void 0, this.xut = 0, this.XMc = !1, this.ConfigShowLongPressTagIds = [], this.ASo = !1, this.DefaultHidden = !1, this.BY_ = !0, this.PSo = "", this.SkillIconName = "", this.xSo = void 0, this.wSo = "", this.Aot = void 0, this.npo = !1, this.BSo = !0, this.CustomHandle = void 0, this.IsLimitCountCustom = !1, this.RemainingCountCustom = 0, this.TotalCoolDownCustom = 0, this.HideCoolDownTextCustom = !1, this.CustomSkillTexturePath = void 0, this.CustomSkillIconName = void 0, this.IsEnableDotIndicator = !1, this.DotIndicatorCount = 0, this.gvl = !0, this.pvl = !1, this.fvl = 0, this.IsLimitCountVehicleSkill = !1, this.RemainingCountVehicleSkill = 0, this.ExploreAsFightTagIds = [], this.IsExploreAsFight = !1, this.IsEnableSlideControl = !1
     }
     get bSo() {
         return this.DSo
@@ -43,7 +43,7 @@ class SkillButtonData {
         for ([o, n] of this.Config.DynamicEffectTagMap) this.DynamicEffectTagIdMap.set(o, n);
         this.SkillIconTagIds = [];
         for (const d of this.Config.SkillIconTags) this.SkillIconTagIds.push(d);
-        this.ConfigRole && (this.kY_(this.ConfigRole), this.WXd(this.ConfigRole), this.DefaultHidden = 0 < this.ConfigRole.VisibleTags.length), this.ConfigFollower && (this.kY_(this.ConfigFollower), this.DefaultHidden = !this.ConfigFollower.IsVisible), this.ConfigVehicle && this.kY_(this.ConfigVehicle), this.vSo = i.IsLongPressControlCamera, this.TSo = t.GetComponent(40), this.LSo = t.GetComponent(218), this.GameplayTagComponent = t.GetComponent(215), this.BuffComponent = t.GetComponent(220), this.u1t = t.GetComponent(0), this.RSo = t.GetComponent(65), this.$te = t.GetComponent(182), this.USo = t.GetComponent(44), this.Cvl = t.GetComponent(242), this.pWu = t.GetComponent(321), this.InitCustomHandle(), this.InitVehicleHandle(), this.qSo(), this.RefreshIsExploreAsFight(), this.RefreshSkillId(), this.RefreshAttributeId(), this.RefreshFormationAttributeId(), this.SetExploreSkillChange(!1), this.pmi(), this.RefreshDynamicEffect(), this.RefreshIsEnable(), this.RefreshIsVisible(), this.RefreshSkillTexturePath(), (this.ConfigRole || this.ConfigFollower) && (this.RefreshFrameSpriteColor(), this.NSo(), this.OSo()), this.RefreshLongPressTime(), this.RefreshIsShowLongPress(), this.RefreshIsEnableLongPress(), this.RefreshConfigIsShowLongPress()
+        this.ConfigRole && (this.kY_(this.ConfigRole), this.WXd(this.ConfigRole), this.DefaultHidden = 0 < this.ConfigRole.VisibleTags.length), this.ConfigFollower && (this.kY_(this.ConfigFollower), this.DefaultHidden = !this.ConfigFollower.IsVisible), this.ConfigVehicle && this.kY_(this.ConfigVehicle), this.vSo = i.IsLongPressControlCamera, this.TSo = t.GetComponent(42), this.LSo = t.GetComponent(220), this.GameplayTagComponent = t.GetComponent(217), this.BuffComponent = t.GetComponent(222), this.u1t = t.GetComponent(0), this.RSo = t.GetComponent(67), this.$te = t.GetComponent(184), this.USo = t.GetComponent(46), this.Cvl = t.GetComponent(242), this.pWu = t.GetComponent(323), this.InitCustomHandle(), this.InitVehicleHandle(), this.qSo(), this.RefreshIsExploreAsFight(), this.RefreshSkillId(), this.RefreshAttributeId(), this.RefreshFormationAttributeId(), this.SetExploreSkillChange(!1), this.pmi(), this.RefreshDynamicEffect(), this.RefreshIsEnable(), this.RefreshIsVisible(), this.RefreshSkillTexturePath(), (this.ConfigRole || this.ConfigFollower) && (this.RefreshFrameSpriteColor(), this.NSo(), this.OSo()), this.RefreshLongPressTime(), this.RefreshIsShowLongPress(), this.RefreshIsEnableLongPress(), this.RefreshConfigIsShowLongPress(), this.RefreshIsOccupy()
     }
     Reset() {
         this.qxa = 0, this.sDe = void 0, this.Config = void 0, this.ConfigRole = void 0, this.ConfigFollower = void 0, this.DefaultSkillId = void 0, this.SkillIdTagMap = void 0, this.E9_ = 0, this.RO = InputEnums_1.EInputAction.None, this.ZMe = void 0, this.FormationData = void 0, this.AttributeIdTagMap = void 0, this.AttributeEnableTagIds = void 0, this.AttributeId = 0, this.MaxAttributeId = 0, this.IsEnableWhenAttributeNoEnough = !1, this.FormationAttributeIdTagMap.clear(), this.FormationAttributeId = 0, this.XMc = !1, this.vSo = void 0, this.TSo = void 0, this.LSo = void 0, this.GameplayTagComponent = void 0, this.BuffComponent = void 0, this.u1t = void 0, this.RSo = void 0, this.$te = void 0, this.Cvl = void 0, this.RoleConfig = void 0, this.ESo = void 0, this.SSo = void 0, this.ySo = void 0, this.ISo = void 0, this.npo = !1, this.BSo = !0, this.CustomHandle = void 0, this.IsLimitCountCustom = !1, this.RemainingCountCustom = 0, this.TotalCoolDownCustom = 0, this.HideCoolDownTextCustom = !1, this.gvl = !0, this.pvl = !1, this.fvl = 0, this.IsExploreAsFight = !1, this.I9_ = 0
@@ -324,19 +324,22 @@ class SkillButtonData {
         return !!s && (i = s.IconPath, this.SkillIconName = s.Name, !StringUtils_1.StringUtils.IsEmpty(i)) && (this.PSo = i, this.I9_ = t, !0)
     }
     RefreshSkillTexturePath() {
-        if (this.I9_ = 0, this.SkillIconTagIds && 0 < this.SkillIconTagIds.length)
-            for (const s of this.SkillIconTagIds)
-                if (this.mSo(s) && this.T9_(s)) return;
-        var t = this.FormationData?.SkillIconPath;
-        if (t) {
-            var i = this.FormationData.EnableSkillId;
-            if (0 === i || i === this.wmo) return this.PSo = t, void(this.SkillIconName = void 0)
+        if (this.CustomSkillTexturePath) this.PSo = this.CustomSkillTexturePath, this.SkillIconName = this.CustomSkillIconName, this.I9_ = -1;
+        else {
+            if (this.I9_ = 0, this.SkillIconTagIds && 0 < this.SkillIconTagIds.length)
+                for (const s of this.SkillIconTagIds)
+                    if (this.mSo(s) && this.T9_(s)) return;
+            var t = this.FormationData?.SkillIconPath;
+            if (t) {
+                var i = this.FormationData.EnableSkillId;
+                if (0 === i || i === this.wmo) return this.PSo = t, void(this.SkillIconName = void 0)
+            }
+            if (this.SkillIconName = void 0, this.ConfigRole || this.ConfigVehicle)
+                if (this.RO === InputEnums_1.EInputAction.幻象1) {
+                    var i = this.WSo();
+                    if (i) return void(this.PSo = i)
+                } else if (this.RO === InputEnums_1.EInputAction.幻象2 && void 0 !== this.PSo) return; - 1 === this.wmo && this.ConfigFollower ? this.PSo = this.ConfigFollower.SkillIcon : -1 === this.wmo && this.ConfigVehicle ? this.PSo = this.ConfigVehicle.SkillIcon : !(t = this.GetSkillConfig()) || !(i = t.SkillIcon) || (t = i.AssetPathName, FNameUtil_1.FNameUtil.IsNothing(t)) ? this.PSo = void 0 : this.PSo = t.toString()
         }
-        if (this.SkillIconName = void 0, this.ConfigRole || this.ConfigVehicle)
-            if (this.RO === InputEnums_1.EInputAction.幻象1) {
-                var i = this.WSo();
-                if (i) return void(this.PSo = i)
-            } else if (this.RO === InputEnums_1.EInputAction.幻象2 && void 0 !== this.PSo) return; - 1 === this.wmo && this.ConfigFollower ? this.PSo = this.ConfigFollower.SkillIcon : -1 === this.wmo && this.ConfigVehicle ? this.PSo = this.ConfigVehicle.SkillIcon : !(t = this.GetSkillConfig()) || !(i = t.SkillIcon) || (t = i.AssetPathName, FNameUtil_1.FNameUtil.IsNothing(t)) ? this.PSo = void 0 : this.PSo = t.toString()
     }
     NSo() {
         var t = this.VSo().SkillEffectColor;
@@ -482,10 +485,14 @@ class SkillButtonData {
         return `Type:${this.CSo},SkillId:${this.wmo},Visible:${this.ASo},Enable:${this.bSo},${this.J6a},`
     }
     InitCustomHandle() {
-        (this.Config instanceof SkillButton_1.SkillButton || this.Config instanceof SkillFollowerButton_1.SkillFollowerButton) && (this.CustomHandle = SkillButtonCustomHandleFactory_1.SkillButtonCustomHandleFactory.GetSkillButtonCustomHandleById(this.Config.CustomHandleId), this.CustomHandle) && (this.CustomHandle.Init(this), this.CustomHandle.Refresh())
+        let t = 0;
+        this.ConfigRole ? t = this.ConfigRole.CustomHandleId : this.ConfigFollower && (t = this.ConfigFollower.CustomHandleId), t && (this.CustomHandle = SkillButtonCustomHandleFactory_1.SkillButtonCustomHandleFactory.GetSkillButtonCustomHandleById(t), this.CustomHandle) && (this.CustomHandle.Init(this), this.CustomHandle.Refresh())
     }
     GetRemainingCoolDownCustom() {
         return this.CustomHandle?.GetCustomRemainingCoolDown() ?? 0
+    }
+    GetCustomHdMarkFrom() {
+        return this.CustomHandle?.CustomHdMarkFrom ?? -1
     }
     InitVehicleHandle() {
         var t;

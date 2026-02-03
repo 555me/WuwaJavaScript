@@ -15,10 +15,10 @@ const UE = require("ue"),
     PhotographController_1 = require("../Photograph/PhotographController");
 class MovieModeUiView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.n6m = void 0, this.s6m = void 0, this.a6m = void 0, this.LDe = -1, this.Phf = 0, this.Ahf = !1, this.c6m = !0, this.TDe = void 0, this.Hxf = !1, this.aRo = () => {
+        super(...arguments), this.a7m = void 0, this.h7m = void 0, this.l7m = void 0, this.LDe = -1, this.K1f = 0, this.X1f = !1, this.m7m = !0, this.TDe = void 0, this.UFf = !1, this.aRo = () => {
             ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!1)
-        }, this.Rmf = e => {
-            this.wmf(e)
+        }, this.Wgf = e => {
+            this.Qgf(e)
         }, this.DSi = () => {
             var e = {
                 BlendTime: CommonParamById_1.configCommonParamById.GetIntConfig("ExitMovieModeTimeThreshold") ?? 1
@@ -35,9 +35,9 @@ class MovieModeUiView extends UiPanelBase_1.UiPanelBase {
                 RoleSkinData: void 0
             })
         }, this.OnTick = e => {
-            this.Dhf(e)
+            this.Y1f(e)
         }, this.rAt = (e, t) => {
-            e ? (this.t91(), this.Hxf = !0, ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!1)) : this.Hxf && (this.ActivateTimer(), this.Hxf = !1)
+            e ? (this.t91(), this.UFf = !0, ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!1)) : this.UFf && (this.ActivateTimer(), this.UFf = !1)
         }
     }
     OnRegisterComponent() {
@@ -50,29 +50,29 @@ class MovieModeUiView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Ore(), this.Uhf(), this.b6m(), this.L6m(), this.xhf(), this.Bhf(), this.v0t()
+        this.Ore(), this.z1f(), this.w7m(), this.A7m(), this.J1f(), this.Z1f(), this.v0t()
     }
-    Uhf() {
+    z1f() {
         var e = this.OpenParam;
-        this.Phf = e.DelayDuration ?? 0, this.Phf *= CommonDefine_1.MILLIONSECOND_PER_SECOND, this.Ahf = 0 === this.Phf
+        this.K1f = e.DelayDuration ?? 0, this.K1f *= CommonDefine_1.MILLIONSECOND_PER_SECOND, this.X1f = 0 === this.K1f
     }
-    b6m() {
-        this.a6m = this.GetButton(0), this.a6m?.OnClickCallBack.Bind(this.aRo)
+    w7m() {
+        this.l7m = this.GetButton(0), this.l7m?.OnClickCallBack.Bind(this.aRo)
     }
-    wmf(e) {
-        this.c6m !== e && (this.c6m = e, this.y6m())
+    Qgf(e) {
+        this.m7m !== e && (this.m7m = e, this.M7m())
     }
-    L6m() {
-        this.n6m = this.GetButton(1), this.n6m?.OnClickCallBack.Bind(this.DSi)
+    A7m() {
+        this.a7m = this.GetButton(1), this.a7m?.OnClickCallBack.Bind(this.DSi)
     }
-    xhf() {
-        this.GetItem(4).GetAnchorOffset(), this.D6m()
+    J1f() {
+        this.GetItem(4).GetAnchorOffset(), this.x7m()
     }
-    D6m() {
-        this.s6m = this.GetButton(2), this.s6m?.OnClickCallBack.Bind(this.NI1)
+    x7m() {
+        this.h7m = this.GetButton(2), this.h7m?.OnClickCallBack.Bind(this.NI1)
     }
-    Dhf(e) {
-        this.Ahf || (this.Phf -= e, this.Phf <= 0 && (this.Ahf = !0, ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!1)))
+    Y1f(e) {
+        this.X1f || (this.K1f -= e, this.K1f <= 0 && (this.X1f = !0, ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!1)))
     }
     v0t() {
         this.LDe = ControllerHolder_1.ControllerHolder.MovieModeController.AddTick(this.OnTick)
@@ -80,25 +80,25 @@ class MovieModeUiView extends UiPanelBase_1.UiPanelBase {
     S0t() {
         ControllerHolder_1.ControllerHolder.MovieModeController.RemoveTick(this.LDe), this.LDe = -1
     }
-    Bhf() {
+    Z1f() {
         var e, t, i = ControllerHolder_1.ControllerHolder.MovieModeController.GetAspectOffset();
         i ? (e = this.GetButton(1).RootUIComp.GetAnchorOffset(), t = this.GetItem(4).GetAnchorOffset(), i.IsWidthBlend ? (this.GetButton(1)?.RootUIComp.SetAnchorOffsetX(e.X - i.Offset), this.GetItem(4)?.SetAnchorOffsetX(t.X - i.Offset)) : (this.GetButton(1)?.RootUIComp.SetAnchorOffsetY(e.Y - i.Offset), this.GetItem(4)?.SetAnchorOffsetY(t.Y + i.Offset))) : Log_1.Log.CheckError() && Log_1.Log.Error("MovieMode", 87, "MovieModeUiView:MovieModeController.GetAspectOffset is undefined")
     }
-    y6m() {
-        this.q6m(), this.O6m(), this.Wmf()
+    M7m() {
+        this.G7m(), this.F7m(), this.u0f()
     }
-    q6m() {
+    G7m() {
         var e = this.OpenParam.IsEnableEsc ?? !1;
-        this.n6m?.RootUIComp?.SetUIActive(!this.c6m && e && this.Ahf)
+        this.a7m?.RootUIComp?.SetUIActive(!this.m7m && e && this.X1f)
     }
-    O6m() {
+    F7m() {
         var e = this.OpenParam.IsEnablePhoto ?? !1;
-        this.s6m?.RootUIComp?.SetUIActive(!this.c6m && e && this.Ahf)
+        this.h7m?.RootUIComp?.SetUIActive(!this.m7m && e && this.X1f)
     }
-    Wmf() {
-        this.a6m?.RootUIComp.SetUIActive(this.c6m)
+    u0f() {
+        this.l7m?.RootUIComp.SetUIActive(this.m7m)
     }
-    jxf() {
+    xFf() {
         this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
             ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!0), this.t91()
         }, ModelManager_1.ModelManager.MovieModeModel.MovieModeHideUiTimeThreshold)
@@ -107,13 +107,13 @@ class MovieModeUiView extends UiPanelBase_1.UiPanelBase {
         this.TDe && TimerSystem_1.GameplayTimerSystem.Has(this.TDe) && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeHideUiChange, this.Rmf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeHideUiChange, this.Wgf)
     }
     ActivateTimer() {
-        this.t91(), this.jxf()
+        this.t91(), this.xFf()
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeHideUiChange, this.Rmf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeHideUiChange, this.Wgf)
     }
     OnBeforeDestroy() {
         this.S0t(), this.kre(), this.t91()

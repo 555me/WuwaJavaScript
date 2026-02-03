@@ -7,8 +7,8 @@ const UE = require("ue"),
     InfrastructureDefine_1 = require("../../InfrastructureDefine");
 class InfrastructureShopMenuItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Level = 0, this.yVm = void 0, this.SVm = t => {
-            1 === t && this.yVm?.(this.Level)
+        super(...arguments), this.Level = 0, this.G6m = void 0, this.F6m = t => {
+            1 === t && this.G6m?.(this.Level)
         }
     }
     OnRegisterComponent() {
@@ -16,14 +16,14 @@ class InfrastructureShopMenuItem extends GridProxyAbstract_1.GridProxyAbstract {
             [0, UE.UIExtendToggle],
             [1, UE.UIText]
         ], this.BtnBindInfo = [
-            [0, this.SVm]
+            [0, this.F6m]
         ]
     }
     Refresh(t) {
         this.Level = t, this.GetText(1).ShowTextNew(InfrastructureDefine_1.infrShopTabMenuName[this.Level] ?? "")
     }
     SetOnClickToggleItem(t) {
-        this.yVm = t
+        this.G6m = t
     }
     SetDeselect() {
         this.GetExtendToggle(0).SetToggleState(0)

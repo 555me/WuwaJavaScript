@@ -44,7 +44,7 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     }
     Load(t) {
         StringUtils_1.StringUtils.IsEmpty(this.Model.Config?.Path) ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("剧情SequenceDA路径为空，检查配置"), t(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "[剧情加载等待] SequenceDA-开始"), this.Cio = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(this.Model.Config.Path, UE.BP_SequenceData_C, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "[剧情加载等待] SequenceDA-结束"), this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.Model.SequenceData = e, this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, t(!0)) : t(!1)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "[剧情加载等待] SequenceDA-结束"), this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.Model.SequenceData = e, this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, t(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 38, "DA加载失败"), t(!1))
         }))
     }
     PreAllPlay() {

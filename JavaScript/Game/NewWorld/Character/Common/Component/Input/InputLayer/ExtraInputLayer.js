@@ -11,12 +11,12 @@ const UE = require("ue"),
     InputLayer_1 = require("../../../../../../Input/InputLayer");
 class ExtraInputLayer extends InputLayer_1.InputLayer {
     constructor() {
-        super(...arguments), this.Aia = void 0, this.Vjd = !1, this.XIm = !1
+        super(...arguments), this.Aia = void 0, this.Vjd = !1, this.aTm = !1, this.vq = !0
     }
     Init(s, t) {
-        this.XIm = t;
+        this.aTm = t;
         var t = s.Entity,
-            s = t.GetComponent(230),
+            s = t.GetComponent(232),
             e = s?.GetCharacterLoadTypeList(),
             a = s?.GetFightInfo()?.BpInputMap;
         let n = "";
@@ -30,10 +30,13 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
             }
         if (this.Vjd)
             if (n) {
-                const i = t.GetComponent(3).Actor;
-                ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.Class, s => {
-                    this.Aia = i.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = i
-                })
+                {
+                    const i = t.GetComponent(3).Actor;
+                    ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.Class, s => {
+                        this.Aia = i.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = i
+                    })
+                }
+                t.GetComponent(308)?.IsMorphing() ? this.vq = !1 : this.vq = !0
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[ExtraInputLayer]加载BpInput失败", ["EntityId", t.Id])
     }
     Clear() {
@@ -43,7 +46,7 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
         return 2
     }
     HandlePress(t, e) {
-        if (this.Aia) {
+        if (this.Aia && this.vq) {
             ExtraInputLayer.b0l.Start();
             let s = void 0;
             switch (t) {
@@ -89,11 +92,11 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
                 case InputEnums_1.EInputAction.通用交互:
                     s = this.Aia.通用交互按下(e)
             }
-            return ExtraInputLayer.b0l.Stop(), !this.XIm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
+            return ExtraInputLayer.b0l.Stop(), !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
         }
     }
     HandleRelease(t, e) {
-        if (this.Aia) {
+        if (this.Aia && this.vq) {
             ExtraInputLayer.q0l.Start();
             let s = void 0;
             switch (t) {
@@ -136,11 +139,11 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
                 case InputEnums_1.EInputAction.瞄准:
                     s = this.Aia.瞄准抬起(e)
             }
-            return ExtraInputLayer.q0l.Stop(), !this.XIm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
+            return ExtraInputLayer.q0l.Stop(), !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
         }
     }
     HandleHold(t, e) {
-        if (this.Aia) {
+        if (this.Aia && this.vq) {
             let s = void 0;
             switch (t) {
                 case InputEnums_1.EInputAction.跳跃:
@@ -185,11 +188,11 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
                 case InputEnums_1.EInputAction.瞄准:
                     s = this.Aia.瞄准长按(e)
             }
-            return !this.XIm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
+            return !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
         }
     }
     DispatchPressEvent(s, t) {
-        if (this.Aia) switch (s) {
+        if (this.Aia && this.vq) switch (s) {
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃按下事件(t);
                 break;
@@ -234,7 +237,7 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
         }
     }
     DispatchReleaseEvent(s, t) {
-        if (this.Aia) switch (s) {
+        if (this.Aia && this.vq) switch (s) {
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃抬起事件(t);
                 break;
@@ -280,6 +283,9 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
     }
     IsValid() {
         return this.Vjd
+    }
+    SetEnable(s) {
+        this.vq = s
     }
 }(exports.ExtraInputLayer = ExtraInputLayer).b0l = Stats_1.Stat.Create("ExtraInputLayer.HandlePress"), ExtraInputLayer.q0l = Stats_1.Stat.Create("ExtraInputLayer.HandleRelease");
 //# sourceMappingURL=ExtraInputLayer.js.map

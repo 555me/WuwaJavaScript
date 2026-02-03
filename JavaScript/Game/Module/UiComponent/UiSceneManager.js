@@ -166,8 +166,8 @@ class UiSceneManager {
     }
     static InitRoleSystemRoleActor(e) {
         var a = this.Sxo.Peek(),
-            a = (a && a.SetMoveOutActor(), UiSceneRoleActorManager_1.UiSceneRoleActorManager.CreateUiSceneRoleActor(e));
-        return this.Sxo.Push(a), a
+            a = (a && (a.SetMoveOutActor(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("UiSceneManager", 58, "InitRoleSystemRoleActor MoveOutActor", ["ActorIndex", a.GetRoleActorIndex()]), UiSceneRoleActorManager_1.UiSceneRoleActorManager.CreateUiSceneRoleActor(e));
+        return this.Sxo.Push(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 58, "InitRoleSystemRoleActor", ["ActorIndex", a.GetRoleActorIndex()], ["UseWay", e]), a
     }
     static GetRoleSystemRoleActor() {
         if (!this.Sxo.Empty) return UiSceneManager.Sxo.Peek();
@@ -187,9 +187,9 @@ class UiSceneManager {
     static DestroyRoleSystemRoleActor(e) {
         let a = !1,
             r = !1;
-        if (this.Sxo.Empty || (r = this.Sxo.Peek() === e, UiSceneManager.Sxo.Delete(e), e = e.GetRoleActorIndex(), a = UiSceneRoleActorManager_1.UiSceneRoleActorManager.DestroyUiSceneRoleActor(e)), !this.Sxo.Empty && r) {
+        if (this.Sxo.Empty || (r = this.Sxo.Peek() === e, UiSceneManager.Sxo.Delete(e), e = e.GetRoleActorIndex(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 58, "DestroyRoleSystemRoleActor", ["ActorIndex", e]), a = UiSceneRoleActorManager_1.UiSceneRoleActorManager.DestroyUiSceneRoleActor(e)), !this.Sxo.Empty && r) {
             const e = UiSceneManager.Sxo.Peek();
-            e.SetMoveInActor()
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 58, "DestroyRoleSystemRoleActor MoveInActor", ["ActorIndex", e.GetRoleActorIndex()]), e.SetMoveInActor()
         }
         return a
     }
@@ -349,16 +349,16 @@ class UiSceneManager {
     static DestroyGliderSkeletalHandle() {
         UiSceneManager.Jkc && (SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(UiSceneManager.Jkc), UiSceneManager.Jkc = void 0)
     }
-    static InitMotorSkeletalHandle() {
-        void 0 !== UiSceneManager.$jm ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 43, "[MotorSkeletalHandle]重复初始化") : UiSceneManager.$jm = UiSceneManager.fxo(18)
+    static InitMotorSkeletalHandle(e = 18) {
+        void 0 !== UiSceneManager.HWm ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 43, "[MotorSkeletalHandle]重复初始化") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 43, "InitMotorSkeletalHandle", ["UseWay", e]), UiSceneManager.HWm = UiSceneManager.fxo(e))
     }
     static GetMotorSkeletalHandle() {
-        var e = UiSceneManager.$jm;
+        var e = UiSceneManager.HWm;
         if (e) return e;
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 43, "[LordSkeletalHandle]未初始化")
     }
     static DestroyMotorSkeletalHandle() {
-        UiSceneManager.$jm && (SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(UiSceneManager.$jm), UiSceneManager.$jm = void 0)
+        UiSceneManager.HWm && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 43, "DestroyMotorSkeletalHandle"), SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(UiSceneManager.HWm), UiSceneManager.HWm = void 0)
     }
     static AddUiShowRoomShowActor(e, a) {
         var r = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BP_UIShowRoom"), 1);
@@ -369,13 +369,19 @@ class UiSceneManager {
         const n = new CustomPromise_1.CustomPromise;
         UiSceneManager.OpenUiScene(e, a, () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "3D UI场景加载成功！"), this.Ixo(), r(), n.SetResult(void 0)
-        }) || (r(), n.SetResult(void 0)), await n.Promise, this.SetSceneFloorReflection(!0, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilClear 1"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInLoadScene)
+        }) || (r(), n.SetResult(void 0)), await n.Promise, UiSceneManager.KUg(), this.SetSceneFloorReflection(!0, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilClear 1"), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInLoadScene)
     }
     static async ExitScene() {
-        await WorldController_1.WorldController.EndWorldOriginInUiMode(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilClear 0"), this.SetSceneFloorReflection(!1, !1), UiSceneManager.CloseUiScene(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInExitScene)
+        await WorldController_1.WorldController.EndWorldOriginInUiMode(), UiSceneManager.XUg(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilClear 0"), this.SetSceneFloorReflection(!1, !1), UiSceneManager.CloseUiScene(), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInExitScene)
     }
     static SetSceneFloorReflection(e, a) {
         GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsQualcommGpu() && Info_1.Info.IsPcPlatform() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.EnablePlanarReflection 0") : this.Jeh === e && !a || ((this.Jeh = e) ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.EnablePlanarReflection 1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.EnablePlanarReflection 0"))
+    }
+    static KUg() {
+        this.Gwg = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.HideLandscape"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.HideLandscape 0")
+    }
+    static XUg() {
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.HideLandscape " + this.Gwg)
     }
     static Ixo() {
         GlobalData_1.GlobalData.World && (ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, 0, 2, 0), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(2, 0, 2, 0))
@@ -412,5 +418,5 @@ class UiSceneManager {
     }
 }(exports.UiSceneManager = UiSceneManager).CurUiSceneName = "", UiSceneManager.CurSubUiSceneNameList = [], UiSceneManager.LoadSuccessFunction = void 0, UiSceneManager.fWi = () => {
     UiSceneManager.ForceCloseUiSceneImmediately()
-}, UiSceneManager.pxo = new Stack_1.Stack, UiSceneManager.vxo = new Stack_1.Stack, UiSceneManager.Mxo = void 0, UiSceneManager.VBd = void 0, UiSceneManager.Exo = void 0, UiSceneManager.Sxo = new Stack_1.Stack, UiSceneManager.MKt = void 0, UiSceneManager.deh = void 0, UiSceneManager.Hil = [], UiSceneManager.yxo = void 0, UiSceneManager.tHi = void 0, UiSceneManager.xwc = void 0, UiSceneManager.oPl = void 0, UiSceneManager.QTc = new UE.Vector, UiSceneManager.KTc = new UE.Vector, UiSceneManager.PBa = Vector_1.Vector.Create(), UiSceneManager.AYe = new UE.Vector2D, UiSceneManager.Jkc = void 0, UiSceneManager.$jm = void 0, UiSceneManager.Jeh = !0, UiSceneManager.Txo = 0, UiSceneManager.Lxo = 0;
+}, UiSceneManager.pxo = new Stack_1.Stack, UiSceneManager.vxo = new Stack_1.Stack, UiSceneManager.Mxo = void 0, UiSceneManager.VBd = void 0, UiSceneManager.Exo = void 0, UiSceneManager.Sxo = new Stack_1.Stack, UiSceneManager.MKt = void 0, UiSceneManager.deh = void 0, UiSceneManager.Hil = [], UiSceneManager.yxo = void 0, UiSceneManager.tHi = void 0, UiSceneManager.xwc = void 0, UiSceneManager.oPl = void 0, UiSceneManager.QTc = new UE.Vector, UiSceneManager.KTc = new UE.Vector, UiSceneManager.PBa = Vector_1.Vector.Create(), UiSceneManager.AYe = new UE.Vector2D, UiSceneManager.Jkc = void 0, UiSceneManager.HWm = void 0, UiSceneManager.Jeh = !0, UiSceneManager.Gwg = 0, UiSceneManager.Txo = 0, UiSceneManager.Lxo = 0;
 //# sourceMappingURL=UiSceneManager.js.map

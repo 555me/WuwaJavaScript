@@ -34,5 +34,5 @@ let PlayerLifeCycleComponent = class PlayerLifeCycleComponent extends EntityComp
         return FormationDataController_1.FormationDataController.UnRegisterPlayerEntity(this.PlayerId), !0
     }
 };
-PlayerLifeCycleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(211)], PlayerLifeCycleComponent), exports.PlayerLifeCycleComponent = PlayerLifeCycleComponent;
+PlayerLifeCycleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(213)], PlayerLifeCycleComponent), exports.PlayerLifeCycleComponent = PlayerLifeCycleComponent;
 //# sourceMappingURL=PlayerLifeCycleComponent.js.map

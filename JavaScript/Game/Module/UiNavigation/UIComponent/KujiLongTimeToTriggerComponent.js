@@ -6,19 +6,19 @@ const UiManager_1 = require("../../../Ui/UiManager"),
     LongTimeToTriggerComponent_1 = require("./LongTimeToTriggerComponent");
 class KujiLongTimeToTriggerComponent extends LongTimeToTriggerComponent_1.LongTimeToTriggerComponent {
     constructor() {
-        super(...arguments), this.iDm = void 0
+        super(...arguments), this.uAm = void 0
     }
     OnInit() {
-        this.iDm = UiManager_1.UiManager.GetViewByName("PrizeDrawingTearView")
+        this.uAm = UiManager_1.UiManager.GetViewByName("PrizeDrawingTearView")
     }
     OnHandleLongPressRefresh(e) {
-        this.iDm && this.iDm.OnGamepadHold(e)
+        this.uAm && this.uAm.OnGamepadHold(e)
     }
     OnPressAction() {
-        this.iDm && this.iDm.OnGamepadPress()
+        this.uAm && this.uAm.OnGamepadPress()
     }
     OnReleaseAction() {
-        this.iDm && this.iDm.OnGamepadRelease()
+        this.uAm && this.uAm.OnGamepadRelease()
     }
     OnRefreshSelfHotKeyState(e) {
         var i = UiManager_1.UiManager.GetViewByName("PrizeDrawingTearView");

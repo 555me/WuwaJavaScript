@@ -32,7 +32,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
         return !!super.OnInitData() && (this.ActorComp = this.Entity.GetComponent(3), CharacterSkillComponent_1.AZr || (CharacterSkillComponent_1.PZr = CommonParamById_1.configCommonParamById.GetIntConfig("jump_priority"), CharacterSkillComponent_1.xZr = CommonParamById_1.configCommonParamById.GetIntConfig("fly_priority"), CharacterSkillComponent_1.AZr = !0), !0)
     }
     OnInit() {
-        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(187), this.mBe = this.Entity.CheckGetComponent(184), this.oRe = this.Entity.GetComponent(186), !0)
+        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(189), this.mBe = this.Entity.CheckGetComponent(186), this.oRe = this.Entity.GetComponent(188), !0)
     }
     OnEnd() {
         return !!super.OnEnd() && (this.DZr = 0, void(this.RZr = 0) !== this.pZr && (TimerSystem_1.TimerSystem.Remove(this.pZr), this.pZr = void 0), !0)
@@ -53,7 +53,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
         }
     }
     een() {
-        this.ActorComp.IsAutonomousProxy && this.IsHasInputDir() && !this.Entity.GetComponent(65)?.IsLocalInput && (MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComp.InputDirectProxy, this.Gce.GravityUp, this.TmpRotator), this.TmpTransform.Set(this.ActorComp.ActorLocationProxy, this.TmpRotator.Quaternion(), this.ActorComp.ActorScaleProxy), this.ActorComp.SetActorTransform(this.TmpTransform.ToUeTransform(), "释放技能.转向输入方向", !1, 1))
+        this.ActorComp.IsAutonomousProxy && this.IsHasInputDir() && !this.Entity.GetComponent(67)?.IsLocalInput && (MathUtils_1.MathUtils.LookRotationUpFirst(this.ActorComp.InputDirectProxy, this.Gce.GravityUp, this.TmpRotator), this.TmpTransform.Set(this.ActorComp.ActorLocationProxy, this.TmpRotator.Quaternion(), this.ActorComp.ActorScaleProxy), this.ActorComp.SetActorTransform(this.TmpTransform.ToUeTransform(), "释放技能.转向输入方向", !1, 1))
     }
     IsHasInputDir() {
         var t;
@@ -70,7 +70,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
     }
     RGl(t, i) {
         if (i.WalkOffLedge && this.Gce.SetWalkOffLedgeRecord(!1), i.SkillStepUp && this.Gce.SetStepUpParamsRecord(!1), BaseSkillComponent_1.SKILL_GROUP_MAIN === i.GroupId) {
-            this.Gce && 6 === this.Gce.CharacterMovement.MovementMode && ((i = this.Gce.CharacterMovement.CustomMovementMode) === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE ? (e = this.Entity.GetComponent(62)).Valid && e.ExitGlideState("Skill") : i === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SOAR && (e = this.Entity.GetComponent(62)).Valid && e.ExitSoarState(3, "Skill"));
+            this.Gce && 6 === this.Gce.CharacterMovement.MovementMode && ((i = this.Gce.CharacterMovement.CustomMovementMode) === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE ? (e = this.Entity.GetComponent(64)).Valid && e.ExitGlideState("Skill") : i === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SOAR && (e = this.Entity.GetComponent(64)).Valid && e.ExitSoarState(3, "Skill"));
             var e, r, i = this.mBe.MoveState;
             switch (i) {
                 case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
@@ -128,5 +128,5 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
         this.RZr = t
     }
 };
-CharacterSkillComponent.Yzr = Stats_1.Stat.Create("DoSkillBegin5 SetAnimState"), CharacterSkillComponent.Jzr = Stats_1.Stat.Create("DoSkillBegin6 Target&Rotation"), CharacterSkillComponent.zzr = Stats_1.Stat.Create("DoSkillBegin7 SetMoveState"), CharacterSkillComponent.AZr = !1, CharacterSkillComponent.PZr = 0, CharacterSkillComponent.xZr = 0, CharacterSkillComponent = CharacterSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(41)], CharacterSkillComponent), exports.CharacterSkillComponent = CharacterSkillComponent;
+CharacterSkillComponent.Yzr = Stats_1.Stat.Create("DoSkillBegin5 SetAnimState"), CharacterSkillComponent.Jzr = Stats_1.Stat.Create("DoSkillBegin6 Target&Rotation"), CharacterSkillComponent.zzr = Stats_1.Stat.Create("DoSkillBegin7 SetMoveState"), CharacterSkillComponent.AZr = !1, CharacterSkillComponent.PZr = 0, CharacterSkillComponent.xZr = 0, CharacterSkillComponent = CharacterSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(43)], CharacterSkillComponent), exports.CharacterSkillComponent = CharacterSkillComponent;
 //# sourceMappingURL=CharacterSkillComponent.js.map

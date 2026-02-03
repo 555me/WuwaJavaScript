@@ -12,9 +12,9 @@ const UE = require("ue"),
     MotorParkourRankPanel_1 = require("./Item/MotorParkourRankPanel");
 class MotorParkourBattleView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.m_i = void 0, this.Jjs = void 0, this.Xut = void 0, this.OMf = void 0, this.GMf = (e, t) => {
+        super(...arguments), this.m_i = void 0, this.Jjs = void 0, this.Xut = void 0, this.ebf = void 0, this.tbf = (e, t) => {
             e = this.m_i.GetLapRankList(e, t);
-            this.OMf.RefreshRankList(e)
+            this.ebf.RefreshRankList(e)
         }
     }
     OnRegisterComponent() {
@@ -25,15 +25,15 @@ class MotorParkourBattleView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorParkourFinishLap, this.GMf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorParkourFinishLap, this.tbf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorParkourFinishLap, this.GMf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorParkourFinishLap, this.tbf)
     }
     async OnBeforeStartAsync() {
         this.m_i = this.OpenParam;
         var e = [],
-            e = (this.Jjs = new MotorParkourMapItem_1.MotorParkourMapItem(this.m_i), e.push(this.Jjs.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Xut = new MissionPanel_1.MissionPanel, this.Xut.OpenParam = 5, e.push(this.Xut.CreateThenShowByResourceIdAsync("UiItem_Mission", this.GetItem(1))), this.OMf = new MotorParkourRankPanel_1.MotorParkourRankPanel, this.OMf.SetUiActive(!1), e.push(this.OMf.CreateByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(e), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(16, [5], !1), ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo()?.Tree);
+            e = (this.Jjs = new MotorParkourMapItem_1.MotorParkourMapItem(this.m_i), e.push(this.Jjs.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Xut = new MissionPanel_1.MissionPanel, this.Xut.OpenParam = 5, e.push(this.Xut.CreateThenShowByResourceIdAsync("UiItem_Mission", this.GetItem(1))), this.ebf = new MotorParkourRankPanel_1.MotorParkourRankPanel, this.ebf.SetUiActive(!1), e.push(this.ebf.CreateByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(e), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(16, [5], !1), ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo()?.Tree);
         e && (e.SetTrack(!1), e.SetTrack(!0))
     }
     OnTick(e) {

@@ -58,7 +58,7 @@ class DockyardWareHouseView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnTick(i) {
         var t;
-        this.oec && (0 === this.vQ_ ? (t = this.HLn.GetItemBlockData(this.nec), this.WXl.Refresh(t), this.WXl.SetPanelVisible(!0), this.MQ_().SetPanelVisible(!1)) : 1 === this.vQ_ && (this.WXl.SetPanelVisible(!1), this.MQ_().SetPanelVisible(!0)), this.oec = !1, this.nec = 0)
+        this.oec && (0 === this.vQ_ ? (t = this.HLn.GetItemBlockData(this.nec)) && (this.WXl.Refresh(t), this.WXl.SetPanelVisible(!0), this.MQ_().SetPanelVisible(!1)) : 1 === this.vQ_ && (this.WXl.SetPanelVisible(!1), this.MQ_().SetPanelVisible(!0)), this.oec = !1, this.nec = 0)
     }
     ShowTipsPanel(i) {
         this.oec = !0, this.vQ_ = 0, this.nec = i

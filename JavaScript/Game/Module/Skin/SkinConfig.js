@@ -10,6 +10,7 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     FlySkinConfigByType_1 = require("../../../Core/Define/ConfigQuery/FlySkinConfigByType"),
     MotorGiftQualityByQualityId_1 = require("../../../Core/Define/ConfigQuery/MotorGiftQualityByQualityId"),
     MotorSkinShowById_1 = require("../../../Core/Define/ConfigQuery/MotorSkinShowById"),
+    RoleSkinByGroupId_1 = require("../../../Core/Define/ConfigQuery/RoleSkinByGroupId"),
     RoleSkinById_1 = require("../../../Core/Define/ConfigQuery/RoleSkinById"),
     RoleSkinByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleSkinByRoleId"),
     WeaponSkinById_1 = require("../../../Core/Define/ConfigQuery/WeaponSkinById"),
@@ -75,6 +76,9 @@ class SkinConfig extends ConfigBase_1.ConfigBase {
     }
     GetRoleSkinConfigList(n) {
         return RoleSkinByRoleId_1.configRoleSkinByRoleId.GetConfigList(n)
+    }
+    GetSkinGroupList(n) {
+        return RoleSkinByGroupId_1.configRoleSkinByGroupId.GetConfigList(n)
     }
     GetSkinDetailButtonGap() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("SkinDetailButtonGap")

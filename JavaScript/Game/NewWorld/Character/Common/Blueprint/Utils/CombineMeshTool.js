@@ -87,7 +87,7 @@ class CombineMeshTool {
             t && t.IsValid() && i.SetBaseMaterialByIndex(t, e, s + o)
         }))
     }
-    static HWm(e, s) {
+    static qKm(e, s) {
         if (!ObjectUtils_1.ObjectUtils.IsValid(e)) return !1;
         if (s && !(s.Num() <= 0))
             for (let t = 0, i = s.Num(); t < i; t++) {
@@ -107,7 +107,7 @@ class CombineMeshTool {
                         c = l.MorphTargets,
                         U = l.MaterialInfos,
                         l = this.NKo(r, e, n, s, _, h, !0, t);
-                    if (l && (this.HWm(l, c), a.AddSkeletalMeshComponent(l, h), U) && 0 < U.Num())
+                    if (l && (this.qKm(l, c), a.AddSkeletalMeshComponent(l, h), U) && 0 < U.Num())
                         for (let t = 0; t < U.Num(); t++) {
                             var v = U.Get(t),
                                 E = v.SlotID,

@@ -16,7 +16,9 @@ const UE = require("ue"),
     LoginDefine_1 = require("../../Login/Data/LoginDefine"),
     ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
-    MainRoleController_1 = require("../MainRoleController");
+    MainRoleController_1 = require("../MainRoleController"),
+    MALE_CONFIGID = 1501,
+    FEMALE_CONFIGID = 1502;
 class RoleGenderChangeView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Ylo = () => {
@@ -25,7 +27,7 @@ class RoleGenderChangeView extends UiViewBase_1.UiViewBase {
             this.CloseMe()
         }, this.OnClickConfirm = () => {
             var e;
-            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(215)?.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")), this.CloseMe()) : ModelManager_1.ModelManager.RoleModel.HasAnyTrialRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_CanNotChangeSexWhenTrail_Text"), this.CloseMe()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(240)).FunctionMap.set(2, () => {
+            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(217)?.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")), this.CloseMe()) : ModelManager_1.ModelManager.RoleModel.HasAnyTrialRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_CanNotChangeSexWhenTrail_Text"), this.CloseMe()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(240)).FunctionMap.set(2, () => {
                 this.Tkl()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }
@@ -48,23 +50,23 @@ class RoleGenderChangeView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId();
         if (e) {
-            var r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
+            var n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
                 o = ModelManager_1.ModelManager.WorldLevelModel.Sex,
-                t = r.ElementId,
+                t = n.ElementId,
                 o = o === LoginDefine_1.ELoginSex.Boy ? LoginDefine_1.ELoginSex.Girl : LoginDefine_1.ELoginSex.Boy,
                 a = ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleByGender(o),
                 l = a.length;
-            let i = void 0,
-                n = void 0;
+            let r = void 0,
+                i = void 0;
             for (let e = 0; e < l; e++) {
-                var s = a[e],
-                    _ = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(s.Id);
-                if (t === _.ElementId) {
-                    n = s.Id, i = _;
+                var _ = a[e],
+                    s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(_.Id);
+                if (t === s.ElementId) {
+                    i = _.Id, r = s;
                     break
                 }
             }
-            i && (this.SetRoleIcon(r.RoleHeadIconBig, this.GetTexture(0), e), this.SetRoleIcon(i.RoleHeadIconBig, this.GetTexture(1), n), o = ModelManager_1.ModelManager.MainRoleModel.CanChangeSex(), this.GetInteractionGroup(7)?.SetInteractable(o), r = CommonParamById_1.configCommonParamById.GetIntConfig("ChangeSexCd"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "GenderTransfer", Math.round(r / TimeUtil_1.TimeUtil.Hour)), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "Cancel"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "Confirm"))
+            r && (o = this.wSg(n, r), this.SetRoleIcon(o.FromPath, this.GetTexture(0), e), this.SetRoleIcon(o.TargetPath, this.GetTexture(1), i), n = ModelManager_1.ModelManager.MainRoleModel.CanChangeSex(), this.GetInteractionGroup(7)?.SetInteractable(n), e = CommonParamById_1.configCommonParamById.GetIntConfig("ChangeSexCd"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "GenderTransfer", Math.round(e / TimeUtil_1.TimeUtil.Hour)), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "Cancel"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "Confirm"))
         }
     }
     OnAddEventListener() {
@@ -76,6 +78,27 @@ class RoleGenderChangeView extends UiViewBase_1.UiViewBase {
     Tkl() {
         var e = ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Boy ? LoginDefine_1.ELoginSex.Girl : LoginDefine_1.ELoginSex.Boy;
         MainRoleController_1.MainRoleController.SendRoleSexChangeRequest(e)
+    }
+    wSg(e, r) {
+        var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Id);
+        if (!i) return {
+            FromPath: e.RoleHeadIconBig,
+            TargetPath: r.RoleHeadIconBig
+        };
+        var i = i.GetRoleSkinId(),
+            i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i),
+            n = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
+            o = ConfigManager_1.ConfigManager.SkinConfig.GetSkinGroupList(i.GetRoleSkinConfig().GroupId);
+        if (!o) return {
+            FromPath: e.RoleHeadIconBig,
+            TargetPath: r.RoleHeadIconBig
+        };
+        let t = void 0;
+        for (const a of o) n ? a.RoleId === MALE_CONFIGID && (t = a.RoleHeadIconBig) : a.RoleId === FEMALE_CONFIGID && (t = a.RoleHeadIconBig);
+        return {
+            FromPath: i.GetRoleSkinConfig().RoleHeadIconBig,
+            TargetPath: t
+        }
     }
 }
 exports.RoleGenderChangeView = RoleGenderChangeView;

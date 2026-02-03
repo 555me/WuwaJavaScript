@@ -21,6 +21,9 @@ class EntityMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     CheckCanShowView() {
         return ("number" != typeof this.TrackTarget || !!ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget)) && super.CheckCanShowView()
     }
+    get MapId() {
+        return 16 === this.MarkType ? ModelManager_1.ModelManager.MapModel.CurrentMapConfigId : this.MarkConfig.MapId
+    }
 }
 exports.EntityMarkItem = EntityMarkItem;
 //# sourceMappingURL=EntityMarkItem.js.map

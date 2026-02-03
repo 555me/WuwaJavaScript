@@ -28,7 +28,7 @@ class PayPackageData {
         this.he = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name), 1 < this.ItemCount && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("GoodsName"), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), this.he = StringUtils_1.StringUtils.Format(t, this.he, this.ItemCount.toString()))
     }
     ShowInShop() {
-        return 2 !== this.Type && !this.ShowInSkinShop() && !this.ShowInFlySkinShop() && !this.ShowInMotorSkinShop() && 6 !== this.Type
+        return 2 !== this.Type && !this.ShowInSkinShop() && !this.ShowInFlySkinShop() && !this.ShowInMotorSkinShop() && 6 !== this.Type && 7 !== this.Type
     }
     ShowInSkinShop() {
         return this.vFi?.CheckIfRoleSkinGoods() ?? !1

@@ -13,17 +13,17 @@ class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(o, t, e) {
         if (o) {
             let r = void 0;
-            if (o.EntityId) 6 === t?.Type && ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.TreeIncId)?.AddDynamicFlowNpc(o.EntityId), r = this.ejf(o.EntityId, o.Flow);
+            if (o.EntityId) 6 === t?.Type && ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.TreeIncId)?.AddDynamicFlowNpc(o.EntityId), r = this.fig(o.EntityId, o.Flow);
             else {
                 let e = 0;
                 1 === t?.Type ? e = t.EntityId ?? 0 : 5 === t?.Type && (e = t.TriggerEntityId ?? 0);
                 var l = (EntitySystem_1.EntitySystem.Get(e ?? 0)?.GetComponent(1))?.CreatureData.GetCreatureDataId();
-                l && (r = this.tjf(l, o.Flow))
+                l && (r = this.gig(l, o.Flow))
             }
             r ? (ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(r), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "添加动态冒泡失败,无法创建动态冒泡数据", ["EntityId", o.EntityId], ["FlowId", o.Flow.FlowId], ["FlowName", o.Flow.FlowListName], ["State", o.Flow.StateId], ["ContextType", t.Type]), this.FinishExecute(!1))
         } else this.FinishExecute(!1)
     }
-    ejf(e, r) {
+    fig(e, r) {
         var o = new DynamicFlowController_1.CharacterDynamicFlowData,
             r = {
                 EntityIds: [e],
@@ -37,7 +37,7 @@ class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase {
             ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(t)
         }, o
     }
-    tjf(e, r) {
+    gig(e, r) {
         var o = new DynamicFlowController_1.CharacterDynamicFlowData,
             r = {
                 EntityIds: [],

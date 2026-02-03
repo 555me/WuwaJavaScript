@@ -23,8 +23,8 @@ class TsAnimNotifyStateRotateMesh extends UE.KuroAnimNotifyState {
         if (this.BaseChar?.IsValid()) {
             var e = this.BaseChar.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
-            var r = e.GetComponent(41),
-                e = e.GetComponent(46);
+            var r = e.GetComponent(43),
+                e = e.GetComponent(48);
             if (!r?.Valid || !e?.Valid) return !1;
             let t = 0;
             r = r.GetSkillTargetForAns()?.Entity?.GetComponent(1)?.Owner;

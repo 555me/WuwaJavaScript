@@ -13,7 +13,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiManager_1 = require("../UiManager");
 class SnapshotData {
     constructor() {
-        this.InTimeFlowViewId = void 0, this.CacheTimeDilationData = void 0, this.TimeDilationData = void 0, this.WaitSetTimeDilationTagSet = new Set, this.ViewIdList = [], this.TimeDilationMap = new Map
+        this.InTimeFlowViewId = void 0, this.CacheTimeDilationData = void 0, this.TimeDilationData = void 0, this.CacheTimeDilationTagSet = new Set, this.WaitSetTimeDilationTagSet = new Set, this.ViewIdList = [], this.TimeDilationMap = new Map
     }
 }
 class UiTimeDilation {
@@ -63,7 +63,7 @@ class UiTimeDilation {
         UiTimeDilation.ajs = 1 !== e ? i : void 0, UiTimeDilation.Aur(e, i.Reason), UiTimeDilation.wur ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "界面时停被更高级别时停影响，实际未生效") : UiTimeDilation.GmSwitch ? ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(e * UiTimeDilation.djs) : e < MathUtils_1.MathUtils.KindaSmallNumber ? ControllerHolder_1.ControllerHolder.GameModeController.SetGamePaused(!0, "UiTimeDilation") : ControllerHolder_1.ControllerHolder.GameModeController.SetGamePaused(!1, "UiTimeDilation", e * UiTimeDilation.djs)
     }
     static SetGameTimeDilation(i) {
-        return Net_1.Net.IsServerConnected() || UiTimeDilation.AddWaitSetTimeDilationTag("ServerConnect"), UiTimeDilation.Gur() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "有需要等待设置时停的tag,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId], ["Tag", UiTimeDilation.vur]), UiTimeDilation.cjs(i), !1) : UiTimeDilation.mjs(i)
+        return Net_1.Net.IsServerConnected() || UiTimeDilation.AddWaitSetTimeDilationTag("ServerConnect"), UiTimeDilation.KWf() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "指定Plot层级,有需要等待设置时停的tag,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId], ["Tag", UiTimeDilation.vur]), UiTimeDilation.XWf(i), !1) : UiTimeDilation.Gur() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "有需要等待设置时停的tag,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId], ["Tag", UiTimeDilation.vur]), UiTimeDilation.cjs(i), !1) : UiTimeDilation.mjs(i)
     }
     static qur() {
         return ModelManager_1.ModelManager.GameModeModel.IsMulti
@@ -111,7 +111,7 @@ class UiTimeDilation {
     }
     static DeleteWaitSetTimeDilationTag(i) {
         let e = !1;
-        (e = (UiTimeDilation.mF_ ? UiTimeDilation.mF_.WaitSetTimeDilationTagSet : UiTimeDilation.vur).delete(i)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "删除等待设置时停的tag", ["Tag", i]), UiTimeDilation.Our()
+        UiTimeDilation.mF_ ? UiTimeDilation.mF_.CacheTimeDilationTagSet.has(i) ? (e = UiTimeDilation.mF_.CacheTimeDilationTagSet.delete(i)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "指定Plot层级,缓存数据中删除等待设置时停的tag", ["Tag", i]) : (e = UiTimeDilation.mF_.WaitSetTimeDilationTagSet.delete(i)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "指定Plot层级,删除等待设置时停的tag", ["Tag", i]) : (e = UiTimeDilation.vur.delete(i)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "删除等待设置时停的tag", ["Tag", i]), UiTimeDilation.Our()
     }
     static Gur() {
         return 0 < UiTimeDilation.vur.size
@@ -120,10 +120,10 @@ class UiTimeDilation {
         UiTimeDilation.kur = void 0, UiTimeDilation.Nur = void 0, UiTimeDilation.ajs = void 0, UiTimeDilation.Vur = new Map, UiTimeDilation.Fur = [], UiTimeDilation.vur = new Set
     }
     static dF_() {
-        UiTimeDilation.mF_ || (UiTimeDilation.mF_ = new SnapshotData, UiTimeDilation.mF_.InTimeFlowViewId = UiTimeDilation.kur, UiTimeDilation.mF_.CacheTimeDilationData = UiTimeDilation.Nur, UiTimeDilation.mF_.TimeDilationData = UiTimeDilation.ajs, UiTimeDilation.mF_.TimeDilationMap = UiTimeDilation.Vur, UiTimeDilation.mF_.ViewIdList = UiTimeDilation.Fur, UiTimeDilation.mF_.WaitSetTimeDilationTagSet = UiTimeDilation.vur)
+        UiTimeDilation.mF_ || (UiTimeDilation.mF_ = new SnapshotData, UiTimeDilation.mF_.InTimeFlowViewId = UiTimeDilation.kur, UiTimeDilation.mF_.CacheTimeDilationData = UiTimeDilation.Nur, UiTimeDilation.mF_.TimeDilationData = UiTimeDilation.ajs, UiTimeDilation.mF_.TimeDilationMap = UiTimeDilation.Vur, UiTimeDilation.mF_.ViewIdList = UiTimeDilation.Fur, UiTimeDilation.mF_.CacheTimeDilationTagSet = UiTimeDilation.vur)
     }
     static fF_() {
-        UiTimeDilation.mF_ && (UiTimeDilation.kur = UiTimeDilation.mF_.InTimeFlowViewId, UiTimeDilation.Nur = UiTimeDilation.mF_.CacheTimeDilationData, UiTimeDilation.ajs = UiTimeDilation.mF_.TimeDilationData, UiTimeDilation.Vur = UiTimeDilation.mF_.TimeDilationMap, UiTimeDilation.Fur = UiTimeDilation.mF_.ViewIdList, UiTimeDilation.vur = UiTimeDilation.mF_.WaitSetTimeDilationTagSet, UiTimeDilation.mF_ = void 0)
+        UiTimeDilation.mF_ && (UiTimeDilation.mF_.InTimeFlowViewId && (UiTimeDilation.kur = UiTimeDilation.mF_.InTimeFlowViewId), UiTimeDilation.Nur = UiTimeDilation.mF_.CacheTimeDilationData, UiTimeDilation.ajs = UiTimeDilation.mF_.TimeDilationData, UiTimeDilation.Vur = UiTimeDilation.mF_.TimeDilationMap, UiTimeDilation.Fur = UiTimeDilation.mF_.ViewIdList, UiTimeDilation.vur = UiTimeDilation.mF_.CacheTimeDilationTagSet, UiTimeDilation.mF_ = void 0)
     }
     static Hcc(i) {
         var e;
@@ -134,6 +134,12 @@ class UiTimeDilation {
     }
     static RestoreSaveData() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "[CloseView]指定Plot层级关闭界面,还原数据快照,设置时停表现"), UiTimeDilation.fF_(), UiTimeDilation.ajs && UiTimeDilation.SetGameTimeDilation(UiTimeDilation.ajs)
+    }
+    static KWf() {
+        return !!UiTimeDilation.mF_ && 0 < UiTimeDilation.mF_.WaitSetTimeDilationTagSet.size
+    }
+    static XWf(i) {
+        !UiTimeDilation.mF_ || UiTimeDilation.mF_.CacheTimeDilationData && 1 !== UiTimeDilation.mF_.CacheTimeDilationData.TimeDilation || (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "指定Plot层级,缓存数据添加", ["触发界面", i.DebugName], ["界面Id", i.ViewId]), UiTimeDilation.Nur = i)
     }
 }(exports.UiTimeDilation = UiTimeDilation).Enable = !0, UiTimeDilation.sjs = !1, UiTimeDilation.kur = void 0, UiTimeDilation.wur = !1, UiTimeDilation.Nur = void 0, UiTimeDilation.ajs = void 0, UiTimeDilation.Sur = (i, e) => {
     var t;

@@ -19,16 +19,17 @@ const UE = require("ue"),
     EndSkillInfo_1 = require("./EndSkillInfo");
 var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 const EffectUtil_1 = require("../../../../../Utils/EffectUtil"),
+    CharacterVisionComponent_1 = require("../Vision/CharacterVisionComponent"),
     MONTAGE_BLEND_TIME = (exports.MONTAGE_INVALID_INDEX = -1, exports.MONTAGE_DEFAULT_INDEX = 0, .2);
 class Skill {
     constructor() {
-        this.Dzo = Stats_1.Stat.Create("Add Spec Tag"), this.Rzo = Stats_1.Stat.Create("Add InSkill Tag"), this.Uzo = Stats_1.Stat.Create("Add Spec Buff"), this.Azo = Stats_1.Stat.Create("Remove Spec Buff&Tag"), this.Pzo = Stats_1.Stat.Create("Remove InSkill Tag"), this.xzo = Stats_1.Stat.Create("Add Spec EndBuff"), this.ActiveAbility = void 0, this.wzo = void 0, this.Bzo = void 0, this.MontageContextId = void 0, this.PreContextId = void 0, this.ANc = void 0, this.BattleFlags = [], this.SkillBehaviorAnimNotifyMessageId = void 0, this.FightStateHandle = 0, this.bzo = 0, this.qzo = !1, this.Gzo = !1, this.Nzo = void 0, this.kzo = [], this.Vzo = void 0, this.Hzo = void 0, this.jzo = void 0, this.CurrentMontageIndex = exports.MONTAGE_INVALID_INDEX, this.Wzo = [], this.Kzo = new Map, this.oGl = 0, this.ExtraTargetLocation = void 0, this.Xzo = 0, this.EndSkillInfo = void 0, this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Hte = void 0, this.C51 = void 0, this.vHr = void 0
+        this.Dzo = Stats_1.Stat.Create("Add Spec Tag"), this.Rzo = Stats_1.Stat.Create("Add InSkill Tag"), this.Uzo = Stats_1.Stat.Create("Add Spec Buff"), this.Azo = Stats_1.Stat.Create("Remove Spec Buff&Tag"), this.Pzo = Stats_1.Stat.Create("Remove InSkill Tag"), this.xzo = Stats_1.Stat.Create("Add Spec EndBuff"), this.ActiveAbility = void 0, this.wzo = void 0, this.Bzo = void 0, this.MontageContextId = void 0, this.PreContextId = void 0, this.ANc = void 0, this.BattleContext = void 0, this.SkillBehaviorAnimNotifyMessageId = void 0, this.FightStateHandle = 0, this.bzo = 0, this.qzo = !1, this.Gzo = !1, this.Nzo = void 0, this.kzo = [], this.gIg = 0, this.Vzo = void 0, this.Hzo = void 0, this.jzo = void 0, this.CurrentMontageIndex = exports.MONTAGE_INVALID_INDEX, this.Wzo = [], this.Kzo = new Map, this.oGl = 0, this.ExtraTargetLocation = void 0, this.Xzo = 0, this.EndSkillInfo = void 0, this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Hte = void 0, this.C51 = void 0, this.vHr = void 0
     }
     get MNc() {
         return this.ANc
     }
     set MNc(t) {
-        this.ANc = t, ExtraEffectAddBattleFlag_1.AddBattleFlag.ApplyEffects(this.cBe.Entity, this)
+        this.ANc = t, ExtraEffectAddBattleFlag_1.AddBattleFlag.ApplyEffects(this.cBe.Entity, this), this.BattleContext.VisionId = this.CIg()
     }
     get SkillId() {
         return this.bzo
@@ -67,11 +68,11 @@ class Skill {
         this.oGl = t
     }
     Initialize(t, i, s) {
-        this.cBe = s, this.$zo = s.Entity.GetComponent(183), this.Lie = s.Entity.GetComponent(215), this.Hte = s.Entity.GetComponent(3), this.C51 = s.Entity.GetComponent(25), this.vHr = s.Entity.GetComponent(131), this.bzo = t, this.Nzo = i, this.qzo = !1, this.EndSkillInfo = new EndSkillInfo_1.EndSkillInfo, this.oGl = i.InterruptLevel;
+        this.cBe = s, this.$zo = s.Entity.GetComponent(185), this.Lie = s.Entity.GetComponent(217), this.Hte = s.Entity.GetComponent(3), this.C51 = s.Entity.GetComponent(25), this.vHr = s.Entity.GetComponent(133), this.bzo = t, this.Nzo = i, this.qzo = !1, this.EndSkillInfo = new EndSkillInfo_1.EndSkillInfo, this.oGl = i.InterruptLevel, this.gIg = 0;
         for (let t = i.SkillTag.Num() - 1; 0 <= t; t--) {
             var e = i.SkillTag.Get(t),
                 e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e?.TagName);
-            this.kzo.push(e)
+            GameplayTagUtils_1.GameplayTagUtils.IsChildTag(e, CharacterVisionComponent_1.visionTriggerTag) && (this.gIg = e), this.kzo.push(e)
         }
         1 === i.SkillMode && this.Yzo(), this.Jzo()
     }
@@ -220,7 +221,7 @@ class Skill {
     }
     PlayMontage(t, i, s, e, h, r) {
         var a = this.GetMontageByIndex(t);
-        if (!a?.IsValid()) return CombatLog_1.CombatLog.Error("Skill", this.cBe.Entity, "PlaySkillMontage 播放的蒙太奇索引不存在", ["技能id:", this.SkillId], ["MontageIndex", t]), !1;
+        if (!a?.IsValid()) return CombatLog_1.CombatLog.Error("Skill", this.cBe.Entity, "PlaySkillMontage 播放的蒙太奇索引不存在", ["技能id:", this.SkillId], ["技能名:", this.SkillName], ["MontageIndex", t]), !1;
         this.CurrentMontageIndex = t;
         s = s ? FNameUtil_1.FNameUtil.GetDynamicFName(s) : FNameUtil_1.FNameUtil.EMPTY;
         return this.wzo = UE.AsyncTaskPlayMontageAndWait.ListenForPlayMontage(this.cBe.GetMainAnimInstance(), a, i, e, s), this.wzo.MontageLength <= 0 ? (h?.(!0), !1) : (this.wzo.bShouldEmitOnEndedEvent = !0, this.wzo.EndCallback.Add(t => {
@@ -250,6 +251,16 @@ class Skill {
             for (const i of t.pI_)
                 if (this.SkillId === MathUtils_1.MathUtils.LongToNumber(i.r5n)) return MathUtils_1.MathUtils.LongToBigInt(i._Vn);
         CombatLog_1.CombatLog.Error("Skill", this.cBe.Entity, "未找到服务器对应被动ga技能的上下文，检查该技能是否有导出给服务器", ["技能Id", this.SkillId])
+    }
+    CIg() {
+        if (0 !== this.gIg) return this.gIg;
+        var t = this.cBe.Entity.GetComponent(0),
+            i = t?.GetSummonerId();
+        if (i && 0 !== i) {
+            i = ModelManager_1.ModelManager.CreatureModel?.GetEntity(i)?.Entity;
+            if ((i?.GetComponent(0))?.VisionServerEntityIds?.includes(t.GetCreatureDataId())) return i?.GetComponent(46)?.GetVisionId(0) ?? 0
+        }
+        return 0
     }
 }
 exports.Skill = Skill;

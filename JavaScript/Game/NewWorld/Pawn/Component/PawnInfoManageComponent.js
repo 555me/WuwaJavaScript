@@ -21,16 +21,16 @@ const LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
     SOCKET_NAME = "MarkCase";
 let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.he = "", this.Om1 = void 0, this.qm1 = void 0, this.Ovr = void 0, this.han = void 0, this.lan = void 0, this._an = -1, this.Aif = void 0, this.xrr = void 0, this.KQs = void 0
+        super(...arguments), this.he = "", this.Om1 = void 0, this.qm1 = void 0, this.Ovr = void 0, this.han = void 0, this.lan = void 0, this._an = -1, this.$of = void 0, this.xrr = void 0, this.KQs = void 0
     }
     OnInit() {
-        return this.Ovr = this.Entity.GetComponent(0), this.han = this.Entity.GetComponent(158), !0
+        return this.Ovr = this.Entity.GetComponent(0), this.han = this.Entity.GetComponent(160), !0
     }
     get LockRange() {
         return this._an
     }
     get LockControl() {
-        return this.Aif
+        return this.$of
     }
     get PawnName() {
         return this.xrr !== LanguageSystem_1.LanguageSystem.PackageLanguage && this.oCo(), this.he
@@ -72,12 +72,12 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
         return this.Entity.Id
     }
     get HasQuestOption() {
-        var t = this.Entity.GetComponent(207);
+        var t = this.Entity.GetComponent(209);
         return !!t && !!(t = t.GetInteractController()) && t.HasDynamicOption
     }
     uan() {
         var t;
-        return this.lan = this.Ovr.GetPbEntityInitData(), this.lan ? (t = this.Ovr.GetBaseInfo(), this.he = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName), (t = (0, IComponent_1.getComponent)(this.lan.ComponentsData, "FightInteractComponent")) ? (this._an = t.LockRange, this.Aif = t.LockControl ?? void 0) : (this._an = -1, this.Aif = void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息", ["CreatureDataId", this.Ovr.GetCreatureDataId()], ["TidName", this.Ovr.GetBaseInfo()?.TidName], ["PbDataId", this.Ovr.GetPbDataId()]), !1)
+        return this.lan = this.Ovr.GetPbEntityInitData(), this.lan ? (t = this.Ovr.GetBaseInfo(), this.he = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName), (t = (0, IComponent_1.getComponent)(this.lan.ComponentsData, "FightInteractComponent")) ? (this._an = t.LockRange, this.$of = t.LockControl ?? void 0) : (this._an = -1, this.$of = void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息", ["CreatureDataId", this.Ovr.GetCreatureDataId()], ["TidName", this.Ovr.GetBaseInfo()?.TidName], ["PbDataId", this.Ovr.GetPbDataId()]), !1)
     }
     OnStart() {
         return this.uan() && this.oCo(), !0
@@ -94,5 +94,5 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
         return t || ((t = this.Entity.GetComponent(0)?.GetModelConfig()) ? t.名字Z偏移 : 0)
     }
 };
-PawnInfoManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(126)], PawnInfoManageComponent), exports.PawnInfoManageComponent = PawnInfoManageComponent;
+PawnInfoManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(128)], PawnInfoManageComponent), exports.PawnInfoManageComponent = PawnInfoManageComponent;
 //# sourceMappingURL=PawnInfoManageComponent.js.map

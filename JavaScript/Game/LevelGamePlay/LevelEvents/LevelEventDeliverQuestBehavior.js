@@ -10,7 +10,7 @@ class LevelEventDeliverQuestBehavior extends LevelGeneralBase_1.LevelEventBase {
         if (r) {
             var l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.EntityId);
             let e = "";
-            l && (e = l.Entity.GetComponent(126)?.PawnName ?? ""), ControllerHolder_1.ControllerHolder.ItemDeliverController.OpenItemDeliverViewByHandInItem(r.Items, e, void 0, r.DescText)
+            l && (e = l.Entity.GetComponent(128)?.PawnName ?? ""), ControllerHolder_1.ControllerHolder.ItemDeliverController.OpenItemDeliverViewByHandInItem(r.Items, e, void 0, r.DescText)
         }
     }
 }

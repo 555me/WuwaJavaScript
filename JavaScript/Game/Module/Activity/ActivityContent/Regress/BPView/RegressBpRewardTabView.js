@@ -15,9 +15,9 @@ const UE = require("ue"),
     ActivityRegressHelper_1 = require("../Misc/ActivityRegressHelper");
 class RegressBpRewardTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.vVt = void 0, this.E2i = void 0, this.d2t = () => new RegressBpRewardItem, this.utg = () => {
+        super(...arguments), this.vVt = void 0, this.E2i = void 0, this.d2t = () => new RegressBpRewardItem, this.LAg = () => {
             this.R2i(!1)
-        }, this.BBf = () => {
+        }, this.TNf = () => {
             ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetBpPayButtonRedDotChecked(), UiManager_1.UiManager.OpenView("RegressBpPayView", void 0, (e, r) => {
                 UiManager_1.UiManager.GetViewByName("ActivityRegressMainView")?.AddChildViewById(r)
             })
@@ -31,11 +31,11 @@ class RegressBpRewardTabView extends UiTabViewBase_1.UiTabViewBase {
             [3, UE.UIItem],
             [4, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [4, this.BBf]
+            [4, this.TNf]
         ]
     }
     async OnBeforeStartAsync() {
-        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.d2t), this.E2i = new RegressBpRewardItem, await this.E2i.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.vVt.BindOnScrollValueChanged(this.utg)
+        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.d2t), this.E2i = new RegressBpRewardItem, await this.E2i.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.vVt.BindOnScrollValueChanged(this.LAg)
     }
     OnBeforeShow() {
         this.RefreshView(!0)
@@ -60,7 +60,7 @@ class RegressBpRewardTabView extends UiTabViewBase_1.UiTabViewBase {
 exports.RegressBpRewardTabView = RegressBpRewardTabView;
 class RegressBpRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.avt = [], this.X5f = [], this.q3e = e => {
+        super(...arguments), this.avt = [], this.GQf = [], this.q3e = e => {
             var e = this.avt[e];
             e && (1 === e.RewardState ? ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestAllTaskScoreRewards() : (e = e.ItemInfo.Id, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)))
         }
@@ -77,7 +77,7 @@ class RegressBpRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         var e = new SmallItemGrid_1.SmallItemGrid,
             r = new SmallItemGrid_1.SmallItemGrid,
             i = new SmallItemGrid_1.SmallItemGrid;
-        e.Initialize(this.GetItem(1).GetOwner()), r.Initialize(this.GetItem(2).GetOwner()), i.Initialize(this.GetItem(3).GetOwner()), this.X5f = [e, r, i], this.X5f.forEach((e, r) => {
+        e.Initialize(this.GetItem(1).GetOwner()), r.Initialize(this.GetItem(2).GetOwner()), i.Initialize(this.GetItem(3).GetOwner()), this.GQf = [e, r, i], this.GQf.forEach((e, r) => {
             e.BindOnCanExecuteChange(() => !1), e.BindOnExtendToggleClicked(() => {
                 this.q3e(r)
             })
@@ -108,7 +108,7 @@ class RegressBpRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
                 RewardState: e.PayRewardState
             })
         }
-        for (let e = 0; e < this.X5f.length; e++) t.length > e ? (ActivityRegressHelper_1.ActivityRegressHelper.RefreshItemGridByData(this.X5f[e], t[e]), this.X5f[e].SetUiActive(!0)) : this.X5f[e].SetUiActive(!1);
+        for (let e = 0; e < this.GQf.length; e++) t.length > e ? (ActivityRegressHelper_1.ActivityRegressHelper.RefreshItemGridByData(this.GQf[e], t[e]), this.GQf[e].SetUiActive(!0)) : this.GQf[e].SetUiActive(!1);
         this.avt = t
     }
 }

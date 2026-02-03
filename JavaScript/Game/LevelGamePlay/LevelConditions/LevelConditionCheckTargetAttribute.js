@@ -37,18 +37,18 @@ class LevelConditionCheckTargetAttribute extends LevelGeneralBase_1.LevelConditi
     Tnm(e) {
         let r = !0;
         for (const t of e)
-            if (t.Type === ICondition_1.EPlayerAttributeType.StabilityPoint ? r &&= this.Dwm(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 93, "检测目标战斗属性 队伍属性检查", ["不支持的属性类型", t.Type]), r = !1), !r) return !1;
+            if (t.Type === ICondition_1.EPlayerAttributeType.StabilityPoint ? r &&= this.rLm(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 93, "检测目标战斗属性 队伍属性检查", ["不支持的属性类型", t.Type]), r = !1), !r) return !1;
         return !0
     }
     rLe(e, r) {
-        var t, e = e.Entity?.GetComponent(182);
+        var t, e = e.Entity?.GetComponent(184);
         return !!e && (t = e.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), e = e.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n), this.Rnm(r.Compare, t / e * 100, r.Value))
     }
     bnm(e, r, t) {
         r = ControllerHolder_1.ControllerHolder.FormationAttributeController.GetValue(r);
         return this.Rnm(e.Compare, r, t ?? e.Value)
     }
-    Dwm(e) {
+    rLm(e) {
         var r = e;
         let t = !0;
         return r.ValueGroup && 0 < r.ValueGroup ? (r = HonamiStoryUtil_1.HonamiStoryUtil.GetSteadyConsumeByCostGroup(r.ValueGroup), t &&= this.bnm(e, 13, r)) : t &&= this.bnm(e, 13), t

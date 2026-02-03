@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.getSkipClassMap = void 0;
 const SkipTaskActivity_1 = require("./SkipTask/SkipTaskActivity"),
     SkipTaskAdventureGuide_1 = require("./SkipTask/SkipTaskAdventureGuide"),
+    SkipTaskCommonView_1 = require("./SkipTask/SkipTaskCommonView"),
     SkipTaskDailyTask_1 = require("./SkipTask/SkipTaskDailyTask"),
+    SkipTaskDetectionMaterial_1 = require("./SkipTask/SkipTaskDetectionMaterial"),
     SkipTaskEnterEntrance_1 = require("./SkipTask/SkipTaskEnterEntrance"),
     SkipTaskFishingRelatedView_1 = require("./SkipTask/SkipTaskFishingRelatedView"),
     SkipTaskFloroRanchRelatedView_1 = require("./SkipTask/SkipTaskFloroRanchRelatedView"),
@@ -77,7 +79,9 @@ const getSkipClassMap = () => skipClassMap = skipClassMap || new Map([
     [33, SkipTaskMapWithMarkCheck_1.SkipToMapWithMarkCheck],
     [34, SkipToMapWithPhantomAreaChallenge_1.SkipToMapWithPhantomAreaChallenge],
     [35, SkipToInfrastructureMainView_1.SkipToInfrastructureMainView],
-    [36, SkipTaskMotorcycleView_1.SkipTaskMotorcycleView]
+    [36, SkipTaskMotorcycleView_1.SkipTaskMotorcycleView],
+    [37, SkipTaskDetectionMaterial_1.SkipTaskDetectionMaterial],
+    [38, SkipTaskCommonView_1.SkipTaskCommonView]
 ]);
 exports.getSkipClassMap = getSkipClassMap;
 //# sourceMappingURL=SkipInterfaceDefine.js.map

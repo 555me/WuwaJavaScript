@@ -9,7 +9,7 @@ const UE = require("ue"),
     SimpleGenericLayout_1 = require("../../Util/Layout/SimpleGenericLayout");
 class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.cWt = 0, this.SPe = void 0, this.$be = void 0, this.OpenRolePreview = () => {}
+        super(...arguments), this.cWt = 0, this.SPe = void 0, this.$be = void 0, this.OnClickLookCallback = void 0, this.OpenRolePreview = () => {}
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,6 +21,10 @@ class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase {
             [5, UE.UISprite],
             [6, UE.UIButtonComponent],
             [7, UE.UIItem]
+        ], this.BtnBindInfo = [
+            [6, () => {
+                this.OnClickLookCallback?.()
+            }]
         ]
     }
     OnStart() {
@@ -36,6 +40,9 @@ class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase {
     }
     GetJumpBtnRoot() {
         return this.GetItem(7)
+    }
+    SetLookBtnActive(e) {
+        this.GetButton(6).RootUIComp.SetUIActive(e)
     }
 }
 exports.RoleDescribeComponent = RoleDescribeComponent;

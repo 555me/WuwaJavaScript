@@ -38,8 +38,8 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase {
     SetPointColor(t) {
         this.GetSprite(8).SetColor(t)
     }
-    SetFullEffectColor(t, s = !1) {
-        this.GetUiNiagara(3).SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(4).SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(6).SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(3).SetNiagaraVarFloat("Default", s ? 0 : 1), this.GetUiNiagara(3).SetNiagaraVarFloat("Shift", s ? 1 : 0)
+    SetFullEffectColor(t, i = !1) {
+        this.GetUiNiagara(3).SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(4).SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(6).SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(3).SetNiagaraVarFloat("Default", i ? 0 : 1), this.GetUiNiagara(3).SetNiagaraVarFloat("Shift", i ? 1 : 0)
     }
     SetBgAndUseEffectColor(t) {
         this.GetUiNiagara(4).SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(6).SetNiagaraVarLinearColor("Color", t)
@@ -53,24 +53,24 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase {
     SetFullEffectPercent(t) {
         this.GetUiNiagara(3).SetNiagaraVarFloat("Dissolve", t)
     }
-    UpdatePercent(t, s, i = !1) {
+    UpdatePercent(t, i, s = !1) {
         let h = 0;
-        t <= MathUtils_1.MathUtils.SmallNumber ? h = -1 : t >= 1 - MathUtils_1.MathUtils.SmallNumber && s && (h = 1), this.ac !== h && (-1 === h ? (this.GetSprite(0).SetUIActive(!0), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), 1 !== this.ac || i || this.Jdt()) : 1 === h ? (this.GetSprite(0).SetUIActive(!1), this.GetSprite(7).SetUIActive(!1), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!0), this.GetUiNiagara(4).SetUIActive(!0), this.GetUiNiagara(6).SetUIActive(!1), this.zdt()) : (this.GetSprite(0).SetUIActive(!0), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!0), this.GetSprite(1).SetUIActive(!0), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), 1 !== this.ac || i || this.Jdt()), this.ac = h), 0 === h && (this.GetSprite(1).SetFillAmount(t), this.Zdt(t))
+        t <= MathUtils_1.MathUtils.SmallNumber ? h = -1 : t >= 1 - MathUtils_1.MathUtils.SmallNumber && i && (h = 1), this.ac !== h && (-1 === h ? (this.GetSprite(0).SetUIActive(!0), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), 1 !== this.ac || s || this.Jdt()) : 1 === h ? (this.GetSprite(0).SetUIActive(!1), this.GetSprite(7).SetUIActive(!1), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!0), this.GetUiNiagara(4).SetUIActive(!0), this.GetUiNiagara(6).SetUIActive(!1), this.zdt()) : (this.GetSprite(0).SetUIActive(!0), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!0), this.GetSprite(1).SetUIActive(!0), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), 1 !== this.ac || s || this.Jdt()), this.ac = h), 0 === h && (this.GetSprite(1).SetFillAmount(t), this.Zdt(t))
     }
-    UpdatePercentWithVisible(t, s, i, h, e) {
-        s && (this.GetSprite(1).SetFillAmount(t), this.Zdt(t)), h ? (this.GetSprite(0).SetUIActive(s), this.GetSprite(1).SetUIActive(s), this.GetSprite(7).SetUIActive(s), this.GetSprite(8).SetUIActive(s), this.GetUiNiagara(5).SetUIActive(!1), this.GetUiNiagara(6).SetUIActive(!1)) : i && (this.GetSprite(0).SetUIActive(s), this.GetSprite(1).SetUIActive(s), this.GetSprite(7).SetUIActive(s), this.GetSprite(8).SetUIActive(s), s ? this.GetUiNiagara(5).SetUIActive(!1) : (this.GetUiNiagara(5).SetNiagaraVarFloat("Dissolve", t * this.Vdt), this.zdt()), s && 0 === t ? (this.GetUiNiagara(6).SetNiagaraVarFloat("Dissolve", e * this.Vdt), this.Jdt()) : this.GetUiNiagara(6).SetUIActive(!1))
+    UpdatePercentWithVisible(t, i, s, h, e) {
+        i && (this.GetSprite(1).SetFillAmount(t), this.Zdt(t)), h ? (this.GetSprite(0).SetUIActive(i), this.GetSprite(1).SetUIActive(i), this.GetSprite(7).SetUIActive(i), this.GetSprite(8).SetUIActive(i), this.GetUiNiagara(5).SetUIActive(!1), this.GetUiNiagara(6).SetUIActive(!1)) : s && (this.GetSprite(0).SetUIActive(i), this.GetSprite(1).SetUIActive(i), this.GetSprite(7).SetUIActive(i), this.GetSprite(8).SetUIActive(i), i ? this.GetUiNiagara(5).SetUIActive(!1) : (this.GetUiNiagara(5).SetNiagaraVarFloat("Dissolve", t * this.Vdt), this.zdt()), i && 0 === t ? (this.GetUiNiagara(6).SetNiagaraVarFloat("Dissolve", e * this.Vdt), this.Jdt()) : this.GetUiNiagara(6).SetUIActive(!1))
     }
-    UpdatePercentWithFullEffect(t, s, i) {
-        i && (this.GetSprite(1).SetUIActive(!1), this.GetSprite(8).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), this.GetUiNiagara(6).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!0), this.GetUiNiagara(4).SetUIActive(!0)), this.GetUiNiagara(3).SetNiagaraVarFloat("Dissolve", t), this.GetUiNiagara(4).SetNiagaraVarFloat("Dissolve", s), this.GetUiNiagara(3).SetUIActive(0 < t), this.GetUiNiagara(4).SetUIActive(0 < s)
+    UpdatePercentWithFullEffect(t, i, s) {
+        s && (this.GetSprite(1).SetUIActive(!1), this.GetSprite(8).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), this.GetUiNiagara(6).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!0), this.GetUiNiagara(4).SetUIActive(!0)), this.GetUiNiagara(3).SetNiagaraVarFloat("Dissolve", t), this.GetUiNiagara(4).SetNiagaraVarFloat("Dissolve", i), this.GetUiNiagara(3).SetUIActive(0 < t), this.GetUiNiagara(4).SetUIActive(0 < i)
     }
-    UpdatePercentWithFullEffectEnable(t, s, i = !1) {
+    UpdatePercentWithFullEffectEnable(t, i, s = !1) {
         let h = 0;
-        t <= MathUtils_1.MathUtils.SmallNumber ? h = -1 : s && (h = t < 1 - MathUtils_1.MathUtils.SmallNumber ? 1 : 2), this.ac !== h && (-1 === h ? (this.GetSprite(0).SetUIActive(!0), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), 1 !== this.ac || i || this.Jdt()) : 1 === h ? (this.GetSprite(0).SetUIActive(!1), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!0), this.GetUiNiagara(4).SetUIActive(!0), this.GetUiNiagara(6).SetUIActive(!1), this.zdt()) : 2 === h ? (this.GetSprite(0).SetUIActive(!1), this.GetSprite(7).SetUIActive(!1), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!0), this.GetUiNiagara(4).SetUIActive(!0), this.GetUiNiagara(6).SetUIActive(!1), this.zdt()) : (this.GetSprite(0).SetUIActive(!0), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!0), this.GetSprite(1).SetUIActive(!0), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), 1 !== this.ac || i || this.Jdt()), this.ac = h), 0 === h ? (this.GetSprite(1).SetFillAmount(t), this.Zdt(t)) : 1 !== h && 2 !== h || (this.GetUiNiagara(3).SetNiagaraVarFloat("Dissolve", t), this.GetUiNiagara(4).SetNiagaraVarFloat("Dissolve", t))
+        t <= MathUtils_1.MathUtils.SmallNumber ? h = -1 : i && (h = t < 1 - MathUtils_1.MathUtils.SmallNumber ? 1 : 2), this.ac !== h && (-1 === h ? (this.GetSprite(0).SetUIActive(!0), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), 1 !== this.ac || s || this.Jdt()) : 1 === h ? (this.GetSprite(0).SetUIActive(!1), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!0), this.GetUiNiagara(4).SetUIActive(!0), this.GetUiNiagara(6).SetUIActive(!1), this.zdt()) : 2 === h ? (this.GetSprite(0).SetUIActive(!1), this.GetSprite(7).SetUIActive(!1), this.GetSprite(8).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetUiNiagara(3).SetUIActive(!0), this.GetUiNiagara(4).SetUIActive(!0), this.GetUiNiagara(6).SetUIActive(!1), this.zdt()) : (this.GetSprite(0).SetUIActive(!0), this.GetSprite(7).SetUIActive(!0), this.GetSprite(8).SetUIActive(!0), this.GetSprite(1).SetUIActive(!0), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.GetUiNiagara(5).SetUIActive(!1), 1 !== this.ac || s || this.Jdt()), this.ac = h), 0 === h ? (this.GetSprite(1).SetFillAmount(t), this.Zdt(t)) : 1 !== h && 2 !== h || (this.GetUiNiagara(3).SetNiagaraVarFloat("Dissolve", t), this.GetUiNiagara(4).SetNiagaraVarFloat("Dissolve", t))
     }
     Zdt(t) {
         var t = Math.max(0, Math.min(1, t)),
-            s = this.GetSprite(8);
-        s.SetStretchRight(this.Xdt + this.$dt * (1 - t)), s.SetTileX(this.Ydt * t)
+            i = this.GetSprite(8);
+        i.SetStretchRight(this.Xdt + this.$dt * (1 - t)), i.SetTileX(this.Ydt * t)
     }
     PlayUseEffectWithPercent(t) {
         this.GetUiNiagara(6).SetNiagaraVarFloat("Dissolve", t * this.Vdt), this.Jdt()
@@ -82,8 +82,8 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase {
         this.GetUiNiagara(5).SetNiagaraVarFloat("Dissolve", t), this.zdt()
     }
     SetChangeEffectOffsetX(t) {
-        var s = this.GetUiNiagara(5);
-        this.z7_ || (this.z7_ = !0, this.Y7_ = s.GetAnchorOffsetX()), s.SetAnchorOffsetX(t)
+        var i = this.GetUiNiagara(5);
+        this.z7_ || (this.z7_ = !0, this.Y7_ = i.GetAnchorOffsetX()), i.SetAnchorOffsetX(t)
     }
     Jdt() {
         this.GetUiNiagara(6).SetUIActive(!0), this.Fdt = !0, this.Qdt = EFFECT_DURATION + Time_1.Time.Now
@@ -92,12 +92,15 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase {
         this.Fdt && (this.Fdt = !1, 0 < this.Kdt && (this.Kdt <= Time_1.Time.Now ? (this.GetUiNiagara(5).SetUIActive(!1), this.Kdt = 0) : this.Fdt = !0), 0 < this.Qdt) && (this.Qdt <= Time_1.Time.Now ? (this.GetUiNiagara(6).SetUIActive(!1), this.Qdt = 0) : this.Fdt = !0)
     }
     ReplaceFullEffect(t) {
-        var s = this.GetUiNiagara(3);
-        this.PNn || (this.PNn = s.NiagaraSystemReference), s.SetNiagaraSystem(t)
+        var i = this.GetUiNiagara(3);
+        this.PNn || (this.PNn = i.NiagaraSystemReference), i.SetNiagaraSystem(t)
+    }
+    RevertFullEffect() {
+        this.PNn && (this.GetUiNiagara(3).SetNiagaraSystem(this.PNn), this.PNn = void 0)
     }
     SetFullEffectOffsetX(t) {
-        var s = this.GetUiNiagara(3);
-        this.kca || (this.kca = !0, this.Oca = s.GetAnchorOffsetX()), s.SetAnchorOffsetX(t)
+        var i = this.GetUiNiagara(3);
+        this.kca || (this.kca = !0, this.Oca = i.GetAnchorOffsetX()), i.SetAnchorOffsetX(t)
     }
     SetFullEffectVisible(t) {
         this.GetUiNiagara(3).SetUIActive(t)

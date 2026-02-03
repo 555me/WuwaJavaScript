@@ -35,7 +35,7 @@ class CameraCollision {
         t ? (this.Fse.SetDrawDebugTrace(1), this.Fse.DrawTime = 5, this.jse.SetDrawDebugTrace(1), this.jse.DrawTime = 5, this.Hse.SetDrawDebugTrace(1), this.Hse.DrawTime = 5, this.Dae.SetDrawDebugTrace(1), this.Dae.DrawTime = 5, this.Rae.SetDrawDebugTrace(0), this.Rae.DrawTime = 5) : (this.Fse.SetDrawDebugTrace(0), this.Fse.DrawTime = 0, this.jse.SetDrawDebugTrace(0), this.jse.DrawTime = 0, this.Hse.SetDrawDebugTrace(0), this.Hse.DrawTime = 0, this.Dae.SetDrawDebugTrace(0), this.Dae.DrawTime = 0, this.Rae.SetDrawDebugTrace(0), this.Rae.DrawTime = 0)
     }
     SetCharacter(t) {
-        this.Tae = t, this.Fse.ActorsToIgnore.Add(t), this.jse.ActorsToIgnore.Add(t), this.Hse.ActorsToIgnore.Add(t), this.Dae.ActorsToIgnore.Add(t), this.Rae.ActorsToIgnore.Add(t), this.Lae = t?.CharacterActorComponent?.Entity?.GetComponent(80)
+        this.Tae = t, this.Fse.ActorsToIgnore.Add(t), this.jse.ActorsToIgnore.Add(t), this.Hse.ActorsToIgnore.Add(t), this.Dae.ActorsToIgnore.Add(t), this.Rae.ActorsToIgnore.Add(t), this.Lae = t?.CharacterActorComponent?.Entity?.GetComponent(82)
     }
     SetCameraConfig(t, i) {
         this.Wae = t * t * PROBE_RATIO, this._pa = i
@@ -107,7 +107,7 @@ class CameraCollision {
                 this.Pae.DeepCopy(i)
         }
     }
-    static Ttg(t, i) {
+    static sDg(t, i) {
         const s = t.GetEntityNoBlueprint()?.CheckGetComponent(0)?.GetCreatureDataId();
         if (s) {
             t = ModelManager_1.ModelManager.CameraModel.DitherEntityGroups.GetSet(s);
@@ -125,12 +125,12 @@ class CameraCollision {
                 i = this.Dae.HitResult.GetHitCount();
             if (t) {
                 this.ahe(this.Dae.HitResult);
-                for (var [s, h] of this.Qae) this.hhe(s) ? (s.SetDitherEffect(1, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 存在忽略Tag,恢复Npc'${s?.GetName()}'Dither`)) : (h = this.lhe(s, h), s.SetDitherEffect(h, 1), CameraCollision.Ttg(s, h), (h = this.Kae.has(s)) && this.Kae.delete(s), this.Kae.add(s), h || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[NPC Dither] 应用Npc Dither", ["actor?.GetName()", s?.GetName()]))
+                for (var [s, h] of this.Qae) this.hhe(s) ? (s.SetDitherEffect(1, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 存在忽略Tag,恢复Npc'${s?.GetName()}'Dither`)) : (h = this.lhe(s, h), s.SetDitherEffect(h, 1), CameraCollision.sDg(s, h), (h = this.Kae.has(s)) && this.Kae.delete(s), this.Kae.add(s), h || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[NPC Dither] 应用Npc Dither", ["actor?.GetName()", s?.GetName()]))
             }
             var e = this.Kae.values();
             for (let t = 0; t < this.Kae.size - i; t++) {
                 var a = e.next().value;
-                CameraCollision.IsCharacterRenderingType(a) && (a.SetDitherEffect(1, 1), CameraCollision.Ttg(a, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 恢复Npc'${a?.GetName()}'Dither`), this.Kae.delete(a)
+                CameraCollision.IsCharacterRenderingType(a) && (a.SetDitherEffect(1, 1), CameraCollision.sDg(a, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 恢复Npc'${a?.GetName()}'Dither`), this.Kae.delete(a)
             }
         } else 0 < this.Kae.size && (this.Kae.forEach(t => {
             t?.IsValid() && (t.SetDitherEffect(1, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 禁用Npc虚化时恢复Npc'${t?.GetName()}'Dither`)
@@ -160,7 +160,8 @@ class CameraCollision {
         return t.Subtraction(i, this.Lz).SizeSquared() < s * s
     }
     hhe(t) {
-        return !!t.GetEntityNoBlueprint()?.GetComponent(215)?.HasAnyTag([-1151151013, -1636232993])
+        t = t.GetEntityNoBlueprint();
+        return !(!t?.Valid || !t.GetComponent(217)?.HasAnyTag([-1151151013, -1636232993]) && !t.GetComponent(198)?.IsNpcIgnoreCameraHide)
     }
     nhe() {
         var t, i;

@@ -88,10 +88,10 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
         return this.ResetPhotograph(), this.mWi?.ActorsToIgnore?.Empty(), !0
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.$Ct), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.Gre), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck, this.CWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this.gWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemNotAllow, this.pWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpawnPlayer, this.QFa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleTriggerInit, this.Woh), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward, this.vWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight, this.MWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp, this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn, this.G8i)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.$Ct), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.Gre), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck, this.CWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this.gWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemNotAllow, this.pWi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpawnPlayer, this.QFa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleTriggerInit, this.Woh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsMemoryFragmentMainViewRequestScreenshot, this.wCg), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward, this.vWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight, this.MWi), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp, this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn, this.G8i)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck, this.CWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.Gre), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this.gWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemNotAllow, this.pWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpawnPlayer, this.QFa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleTriggerInit, this.Woh), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward, this.vWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight, this.MWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp, this.q8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn, this.G8i), this.m$e()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck, this.CWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.Gre), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this.gWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemNotAllow, this.pWi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpawnPlayer, this.QFa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleTriggerInit, this.Woh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsMemoryFragmentMainViewRequestScreenshot, this.wCg), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward, this.vWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight, this.MWi), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp, this.q8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn, this.G8i), this.m$e()
     }
     static OnTick(t) {
         this.cWi && (this.PMa() && (this.AMa = SpecialItemController_1.SpecialItemController.EquipSpecialItem(exports.ENTITYCAMERA, !0)), this.jFa(ModelManager_1.ModelManager.RouletteModel.IsEquipItemSelectOn && ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId() === exports.ENTITYCAMERA && this.b1n));
@@ -136,10 +136,10 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
     }
     static $ha(t) {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !(!e?.Valid || (ModelManager_1.ModelManager.PlotModel.IsInPlot ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在剧情中"), 1) : 3 !== t && !this.mKa() || (1 !== t || UiManager_1.UiManager.IsViewOpen(UiModel_1.UiModel.MainViewName) ? UiManager_1.UiManager.IsViewOpen("PhotographView") ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:已经在拍照界面"), 1) : ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在声骸编队"), 1) : !e.Entity.GetComponent(186)?.MainAnimInstance && (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:实体状态机找不到"), 1) : (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:不在BattleView中"), 1))))
+        return !(!e?.Valid || (ModelManager_1.ModelManager.PlotModel.IsInPlot ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在剧情中"), 1) : 3 !== t && !this.mKa() || (1 !== t || UiManager_1.UiManager.IsViewOpen(UiModel_1.UiModel.MainViewName) ? UiManager_1.UiManager.IsViewOpen("PhotographView") ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:已经在拍照界面"), 1) : ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在声骸编队"), 1) : !e.Entity.GetComponent(188)?.MainAnimInstance && (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:实体状态机找不到"), 1) : (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:不在BattleView中"), 1))))
     }
     static mKa() {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(215);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(217);
         return !(!t || (t.HasTag(40422668) ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在空中"), 1) : t.HasTag(855966206) ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在水中"), 1) : t.HasTag(504239013) ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在攀爬"), 1) : t.HasTag(1996802261) ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在战斗中"), 1) : t.HasTag(-1371021686) ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在技能中"), 1) : t.HasTag(525255941) && (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotAllowOpenPhotograph"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "无法拍照:在驾驶载具"), 1)))
     }
     static BMa(t, e, o) {
@@ -160,7 +160,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
                 a = ModelManager_1.ModelManager.PhotographModel,
                 s = this.IWi.D_GetTransform();
             let t = void 0;
-            this.CheckIfInTogetherCamera() ? (this.v_m ? (e = new UE.VectorDouble(this.v_m.CameraPos?.X ?? r.X, this.v_m.CameraPos?.Y ?? r.Y, this.v_m.CameraPos?.Z ?? r.Z), (t = a.SpawnPhotographerStructure(e, new UE.Rotator(this.v_m.CameraRot?.Y ?? 0, this.v_m.CameraRot?.Z ?? 0, this.v_m.CameraRot?.X ?? 0).Quaternion(), s.GetScale3D(), s.GetLocation()))?.SetPlayerSourceLocation(e), t?.SetCameraInitializeTransform(new UE.TransformDouble(new UE.Rotator(this.v_m.CameraRot?.Y ?? 0, this.v_m.CameraRot?.Z ?? 0, this.v_m.CameraRot?.X ?? 0).Quaternion(), new UE.VectorDouble(this.v_m.CameraPos?.X ?? r.X, this.v_m.CameraPos?.Y ?? r.Y, this.v_m.CameraPos?.Z ?? r.Z), s.GetScale3D()))) : (t = a.SpawnPhotographerStructure(r, s.GetRotation(), s.GetScale3D(), s.GetLocation()))?.SetCameraInitializeTransform(s), this.TogetherCameraFov && (t.SetCameraInitializeFov(this.TogetherCameraFov), PhotographController.SetFov(this.TogetherCameraFov)), t?.ResetCamera(), ModelManager_1.ModelManager.PhotographModel.PlayerActionSortId && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && (o = (e.Entity.GetComponent(3)?.CreatureData)?.GetRoleId()) && (o = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(o), o = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoMontageConfigByRoleId(o, ModelManager_1.ModelManager.PhotographModel.PlayerActionSortId)) && 0 < o.length && PhotographController.PlayPhotoMontage(e, o[0]?.Id ?? 0)) : ((t = a.SpawnPhotographerStructure(r, s.GetRotation(), s.GetScale3D(), s.GetLocation()))?.SetCameraInitializeTransform(s), t?.SetPlayerSourceLocation(r)), this.CheckIfInFightPhotographCamera() && (this.DPd = !1, this.mBm = !1, t.SetCameraInitializeFov(i.Fov), this.SetTargetActorAndSkeletalMesh(), this.InitFightPhotoTask()), this.TWi.FocusSettings.ManualFocusDistance = PhotographDefine_1.DEFAULT_MANUAL_FOCUS_DISTANCE, UiCameraManager_1.UiCameraManager.Get().Enter(this.CheckIfInTogetherCamera() ? 0 : .5), this.InitializeDefaultPhotographOption()
+            this.CheckIfInTogetherCamera() ? (this.v_m ? (e = new UE.VectorDouble(this.v_m.CameraPos?.X ?? r.X, this.v_m.CameraPos?.Y ?? r.Y, this.v_m.CameraPos?.Z ?? r.Z), (t = a.SpawnPhotographerStructure(e, new UE.Rotator(this.v_m.CameraRot?.Y ?? 0, this.v_m.CameraRot?.Z ?? 0, this.v_m.CameraRot?.X ?? 0).Quaternion(), s.GetScale3D(), s.GetLocation()))?.SetPlayerSourceLocation(e), t?.SetCameraInitializeTransform(new UE.TransformDouble(new UE.Rotator(this.v_m.CameraRot?.Y ?? 0, this.v_m.CameraRot?.Z ?? 0, this.v_m.CameraRot?.X ?? 0).Quaternion(), new UE.VectorDouble(this.v_m.CameraPos?.X ?? r.X, this.v_m.CameraPos?.Y ?? r.Y, this.v_m.CameraPos?.Z ?? r.Z), s.GetScale3D()))) : (t = a.SpawnPhotographerStructure(r, s.GetRotation(), s.GetScale3D(), s.GetLocation()))?.SetCameraInitializeTransform(s), this.TogetherCameraFov && (t.SetCameraInitializeFov(this.TogetherCameraFov), PhotographController.SetFov(this.TogetherCameraFov)), t?.ResetCamera(), ModelManager_1.ModelManager.PhotographModel.PlayerActionSortId && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && (o = (e.Entity.GetComponent(3)?.CreatureData)?.GetRoleId()) && (o = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(o), o = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoMontageConfigByRoleId(o, ModelManager_1.ModelManager.PhotographModel.PlayerActionSortId)) && 0 < o.length && PhotographController.PlayPhotoMontage(e, o[0]?.Id ?? 0)) : ((t = a.SpawnPhotographerStructure(r, s.GetRotation(), s.GetScale3D(), s.GetLocation()))?.SetCameraInitializeTransform(s), t?.SetPlayerSourceLocation(r)), this.CheckIfInFightPhotographCamera() && (this.DPd = !1, this.NBm = !1, t.SetCameraInitializeFov(i.Fov), this.SetTargetActorAndSkeletalMesh(), this.InitFightPhotoTask()), this.TWi.FocusSettings.ManualFocusDistance = PhotographDefine_1.DEFAULT_MANUAL_FOCUS_DISTANCE, UiCameraManager_1.UiCameraManager.Get().Enter(this.CheckIfInTogetherCamera() ? 0 : .5), this.InitializeDefaultPhotographOption()
         }
     }
     static async c7t(t) {
@@ -176,7 +176,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
         this.EWi = this.yWi(), this.EWi && (this.IWi = this.GetFightCameraActor(), this.IWi) && (this.js1(), this.c$e(), ModelManager_1.ModelManager.PhotographModel.IsOpenPhotograph = !0, this.CameraCaptureType = t, this.SetIsLineTraceBlock(!1), 3 === t ? UiManager_1.UiManager.OpenView("FightPhotographView") : UiManager_1.UiManager.OpenView("PhotographView"))
     }
     static js1() {
-        Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(65)?.InterruptAutoMoving("打开拍照界面")
+        Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(67)?.InterruptAutoMoving("打开拍照界面")
     }
     static async OMa() {
         this.XTn = !1, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(11, 3, .5), await this.AsyncLoadIgnoreBp()
@@ -284,7 +284,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
     }
     static RWi(t, e) {
         var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        o?.Valid && o.Entity?.Valid && (o = o.Entity.GetComponent(215).ListenForTagAddOrRemove(t, e), this.AWi.push(o))
+        o?.Valid && o.Entity?.Valid && (o = o.Entity.GetComponent(217).ListenForTagAddOrRemove(t, e), this.AWi.push(o))
     }
     static URe(t) {
         var e;
@@ -344,19 +344,19 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
                     const i = e.Entity;
                     var t = i.GetComponent(29);
                     t.IsSitDown ? (t.PreLeaveSitDownAction(), this.RWi(-2104691392, (t, e) => {
-                        e || (e = i.GetComponent(186).MainAnimInstance, r && e.OnMontageEnded.Add(this.Kue), e.Montage_Play(o))
-                    })) : (t = i.GetComponent(186).MainAnimInstance, r && t.OnMontageEnded.Add(this.Kue), t.Montage_Play(o))
+                        e || (e = i.GetComponent(188).MainAnimInstance, r && e.OnMontageEnded.Add(this.Kue), e.Montage_Play(o))
+                    })) : (t = i.GetComponent(188).MainAnimInstance, r && t.OnMontageEnded.Add(this.Kue), t.Montage_Play(o))
                 }
             }, 100, "Ui.PhotographUi")
         }
     }
     static PWi(t) {
-        ModelManager_1.ModelManager.PhotographModel.GetPhotographerStructure() && t?.Valid && (t.Entity.GetComponent(186).MainAnimInstance?.Montage_Stop(0), ModelManager_1.ModelManager.PhotographModel.MontageId = 0)
+        ModelManager_1.ModelManager.PhotographModel.GetPhotographerStructure() && t?.Valid && (t.Entity.GetComponent(188).MainAnimInstance?.Montage_Stop(0), ModelManager_1.ModelManager.PhotographModel.MontageId = 0)
     }
     static ResetPhotoMontage() {
         var t = ModelManager_1.ModelManager.PhotographModel,
             t = (this.PWi(t.PlayMontageEntity), t.PlayMontageEntity = void 0, t.PlayerActionSortId = void 0, ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id);
-        t && (t = EntitySystem_1.EntitySystem.Get(t))?.Valid && 0 === this.GetRoleMainAnimInstanceType() && t.GetComponent(186).MainAnimInstance.设置头部转向状态(1)
+        t && (t = EntitySystem_1.EntitySystem.Get(t))?.Valid && 0 === this.GetRoleMainAnimInstanceType() && t.GetComponent(188).MainAnimInstance.设置头部转向状态(1)
     }
     static InitializeDefaultPhotographOption() {
         for (const o of ConfigManager_1.ConfigManager.PhotographConfig.GetAllPhotoSetupConfig()) {
@@ -388,7 +388,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
                 r = EntitySystem_1.EntitySystem.Get(a);
                 if (!r?.Valid) return;
                 if (0 !== this.GetRoleMainAnimInstanceType()) return;
-                r.GetComponent(186).MainAnimInstance.设置头部转向状态(1)
+                r.GetComponent(188).MainAnimInstance.设置头部转向状态(1)
         }
     }
     static IsPlayerLookAtCamera() {
@@ -398,7 +398,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
         if (this.PhotoTargets && !(this.PhotoTargets.length <= 0))
             for (const o of this.PhotoTargets) {
                 var e = o;
-                e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(e), (e = EntitySystem_1.EntitySystem.Get(e))?.Valid) && (e = e.GetComponent(197)) && e.SightTarget(t ? CameraController_1.CameraController.WidgetCamera.DisplayComponent.CineCamera : void 0, 6)
+                e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(e), (e = EntitySystem_1.EntitySystem.Get(e))?.Valid) && (e = e.GetComponent(199)) && e.SightTarget(t ? CameraController_1.CameraController.WidgetCamera.DisplayComponent.CineCamera : void 0, 6)
             }
     }
     static IsOpenPhotograph() {
@@ -639,7 +639,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
         var t = this.GetNowBehaviorNodes();
         !t || t.length <= 0 || t.forEach(t => {
             var e;
-            t && ((e = Protocol_1.Aki.Protocol.ng_.create()).d9n = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(t?.TreeIncId), e.C9n = MathUtils_1.MathUtils.BigIntToLong(t?.TreeIncId), e.b5n = t?.NodeId, e.PSs = o, Net_1.Net.Call(15587, e, t => {
+            t && ((e = Protocol_1.Aki.Protocol.ng_.create()).d9n = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(t?.TreeIncId), e.C9n = MathUtils_1.MathUtils.BigIntToLong(t?.TreeIncId), e.b5n = t?.NodeId, e.PSs = o, Net_1.Net.Call(27508, e, t => {
                 !t || t.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? i && i(!1) : i && i(!0)
             }))
         })
@@ -664,7 +664,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
     }
     static GetRoleMainAnimInstanceType() {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return t?.Valid && (t = t.Entity.GetComponent(186)?.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE)) ? 0 : 1
+        return t?.Valid && (t = t.Entity.GetComponent(188)?.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE)) ? 0 : 1
     }
     static SetCameraLUT(t) {
         var e = ModelManager_1.ModelManager.PhotographModel.GetPhotographerStructure();
@@ -701,11 +701,13 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
         return this.FPo ? (e = this.FPo.D_GetTransform(), UE.KismetMathLibrary.D_TransformRotation(e, t)) : t
     }
     static CloseFightPhotographMode() {
-        this.mBm || (this.mBm = !0, this.ResetCamera(), ModelManager_1.ModelManager.PhotographModel.SelectedFightPhotoOptionId = 0, this.DPd = !1, TimerSystem_1.TimerSystem.Delay(() => {
+        this.NBm || (this.NBm = !0, this.ResetCamera(), ModelManager_1.ModelManager.PhotographModel.SelectedFightPhotoOptionId = 0, this.DPd = !1, TimerSystem_1.TimerSystem.Delay(() => {
             var t = new SeamlessTravelDefine_1.SeamlessTravelContext;
-            ControllerHolder_1.ControllerHolder.SeamlessTravelController.EnableSeamlessTravel(t, !0), this.ResetPhotograph(), UiManager_1.UiManager.IsViewOpen("FightPhotoResultView") && UiManager_1.UiManager.CloseView("FightPhotoResultView");
-            UiManager_1.UiManager.CloseView("FightPhotographView", () => {
-                ControllerHolder_1.ControllerHolder.SeamlessTravelController.EndSeamlessTravel(), this.mBm = !1
+            ControllerHolder_1.ControllerHolder.SeamlessTravelController.EnableSeamlessTravel(t, !0).then(t => {
+                this.ResetPhotograph(), UiManager_1.UiManager.IsViewOpen("FightPhotoResultView") && UiManager_1.UiManager.CloseView("FightPhotoResultView");
+                UiManager_1.UiManager.CloseView("FightPhotographView", () => {
+                    ControllerHolder_1.ControllerHolder.SeamlessTravelController.EndSeamlessTravel(), this.NBm = !1
+                })
             })
         }, 200))
     }
@@ -721,12 +723,12 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
                 if (o instanceof TakePicturesWithTimeScaleChildQuestNode_1.TakePicturesWithTimeScaleChildQuestNode) return void(this.CurrentBtNode = o)
     }
     static TrySaveFightPhotoFromBuffer(t, e, o, i) {
-        this.R3m() && ((t = ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(t, e, o, i)) ? (this.xPd.push(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "保存战斗拍照截图成功", ["任务", this.xPd.length]), this.DPd = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish)) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照截图生成texture失败"))
+        this.W4m() && ((t = ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(t, e, o, i)) ? (this.xPd.push(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "保存战斗拍照截图成功", ["任务", this.xPd.length]), this.DPd = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish)) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照截图生成texture失败"))
     }
     static TrySaveFightPhoto(t, e, o) {
-        this.R3m() && ((t = UE.LGUIBPLibrary.CreateTexture2DFromColors(t, e, o)) ? (this.xPd.push(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "保存战斗拍照截图成功", ["任务", this.xPd.length]), this.DPd = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish)) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照截图生成texture失败"))
+        this.W4m() && ((t = UE.LGUIBPLibrary.CreateTexture2DFromColors(t, e, o)) ? (this.xPd.push(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "保存战斗拍照截图成功", ["任务", this.xPd.length]), this.DPd = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish)) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照截图生成texture失败"))
     }
-    static R3m() {
+    static W4m() {
         return !!this.CheckIfInFightPhotographCamera() && !this.DPd && !!this.IsSatisfyAllConditions()
     }
     static IsSatisfyAllConditions() {
@@ -800,7 +802,18 @@ exports.PhotographController = PhotographController, (_a = PhotographController)
 }, PhotographController.Woh = () => {
     var t;
     _a.mWi?.IsValid() && (_a.mWi.ActorsToIgnore.Empty(), (t = ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRolePhysicInteract())?.IsValid()) && _a.mWi.ActorsToIgnore.Add(t)
+}, PhotographController.wCg = (t, e, o, i, r) => {
+    i = ModelManager_1.ModelManager.FragmentMemoryModel.GetTopicDataById(i);
+    PhotographController.ScreenShot({
+        ScreenShot: t,
+        PrepareFullScreenShot: e,
+        IsHiddenBattleView: o,
+        HandBookPhotoData: void 0,
+        GachaData: void 0,
+        FragmentMemory: i?.GetCollectDataList()[r],
+        RoleSkinData: void 0
+    })
 }, PhotographController.Kue = (t, e) => {
-    e || (e = ModelManager_1.ModelManager.PhotographModel.PlayMontageEntity)?.Valid && e.Entity.GetComponent(186).MainAnimInstance.Montage_Play(t)
-}, PhotographController.FPo = void 0, PhotographController.VPo = void 0, PhotographController.mBm = !1, PhotographController.xPd = [], PhotographController.DPd = !1, PhotographController.CurrentBtNode = void 0, PhotographController.IsIgnoreAllCondition = !1;
+    e || (e = ModelManager_1.ModelManager.PhotographModel.PlayMontageEntity)?.Valid && e.Entity.GetComponent(188).MainAnimInstance.Montage_Play(t)
+}, PhotographController.FPo = void 0, PhotographController.VPo = void 0, PhotographController.NBm = !1, PhotographController.xPd = [], PhotographController.DPd = !1, PhotographController.CurrentBtNode = void 0, PhotographController.IsIgnoreAllCondition = !1;
 //# sourceMappingURL=PhotographController.js.map

@@ -17,8 +17,8 @@ class LevelSequencePlayer {
     constructor(e) {
         this.Kxt = new Map, this.Qxt = void 0, this.Xxt = void 0, this.$xt = void 0, this.Yxt = void 0, this.Jxt = void 0, this.zxt = new Map, this.Xxt = e, this.Qxt = e.GetOwner()
     }
-    BindSequenceCloseEvent(e) {
-        this.$xt || (this.$xt = new Array), this.$xt.push(e)
+    BindSequenceCloseEvent(e, t = !1) {
+        t && this.$xt && (this.$xt.length = 0), this.$xt || (this.$xt = new Array), this.$xt.push(e)
     }
     BindSequenceStartEvent(e) {
         this.Yxt || (this.Yxt = new Array), this.Yxt.push(e)
@@ -91,14 +91,14 @@ class LevelSequencePlayer {
     PlayLevelSequenceByName(e, t = !1, i = void 0, s = !1) {
         this.PlaySequencePurely(e, t, void 0, void 0, i, s)
     }
-    async PlaySequenceAsync(e, t, i = !1, s = !1, r = void 0, h = !1) {
-        this.PlaySequencePurely(e, i, s, t, r, h), await t?.Promise
+    async PlaySequenceAsync(e, t, i = !1, s = !1, h = void 0, r = !1) {
+        this.PlaySequencePurely(e, i, s, t, h, r), await t?.Promise
     }
-    PlaySequencePurely(e, t = !1, i = !1, s = void 0, r = void 0, h = !1) {
+    PlaySequencePurely(e, t = !1, i = !1, s = void 0, h = void 0, r = !1) {
         var n = this.GetSequencePlayContext(e),
             o = this.Xxt.displayName,
             t = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "播放的关卡序列", ["播放节点", o], ["关卡序列", e]), this.Jxt = e, new SequenceData(e, t, o, s));
-        this.zxt.set(e, t), LevelSequencePlayer.ewt.add(this), LevelSequencePlayer.iwt ? (this.owt(e), this.vxe(e)) : n ? (n.bReverse = i, void 0 !== r && (n.PlayInfo.PlaySetting.PlayRate = r), n.bJumpToLastFrame = h, n.ExecutePlay(), this.owt(e)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "关卡序列不存在", ["播放节点", o], ["关卡序列", e]), this.vxe(e))
+        this.zxt.set(e, t), LevelSequencePlayer.ewt.add(this), LevelSequencePlayer.iwt ? (this.owt(e), this.vxe(e)) : n ? (n.bReverse = i, void 0 !== h && (n.PlayInfo.PlaySetting.PlayRate = h), n.bJumpToLastFrame = r, n.ExecutePlay(), this.owt(e)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "关卡序列不存在", ["播放节点", o], ["关卡序列", e]), this.vxe(e))
     }
     GetSequencePlayContext(e) {
         let t = this.Kxt.get(e);

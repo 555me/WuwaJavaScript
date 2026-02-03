@@ -19,8 +19,8 @@ class MoveToLocationController {
         this.Y2l = new Queue_1.Queue, this.u6u = void 0, this.c6u = void 0, this.d6u = void 0, this.Jh = void 0, this.Hte = void 0, this.mBe = void 0, this.PushMoveInfo = () => {
             var o = Protocol_1.Aki.Protocol.ecs.create(),
                 t = Protocol_1.Aki.Protocol.Zks.create();
-            t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), t.P5n = this.Hte.ActorLocationProxy, t.g8n = void 0, o.iVn = [t], Net_1.Net.Send(27928, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
-        }, this.Jh = o, this.Hte = o.GetComponent(3), this.mBe = o.GetComponent(109)
+            t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), t.P5n = this.Hte.ActorLocationProxy, t.g8n = void 0, o.iVn = [t], Net_1.Net.Send(27349, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
+        }, this.Jh = o, this.Hte = o.GetComponent(3), this.mBe = o.GetComponent(111)
     }
     get oqn() {
         return this.c6u || (this.c6u = new BaseMoveCharacter_1.BaseMoveCharacter, this.c6u.Init(this.Hte.Entity)), this.c6u

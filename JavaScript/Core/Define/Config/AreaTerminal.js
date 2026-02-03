@@ -43,6 +43,9 @@ class AreaTerminal {
     get AreaForbiddenTips() {
         return this.areaforbiddentips()
     }
+    get AreaMapGroup() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.areamapgroupLength(), this.areamapgroup, this)
+    }
     get UnlockButtonText() {
         return this.unlockbuttontext()
     }
@@ -124,17 +127,32 @@ class AreaTerminal {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    GetAreamapgroupAt(t) {
+        return this.areamapgroup(t)
+    }
+    areamapgroup(t) {
+        var i = this.J7.__offset(this.z7, 28);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    areamapgroupLength() {
+        var t = this.J7.__offset(this.z7, 28);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    areamapgroupArray() {
+        var t = this.J7.__offset(this.z7, 28);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
     unlockbuttontext(t) {
-        var i = this.J7.__offset(this.z7, 28),
+        var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     gameplaytype() {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     gameplayid() {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

@@ -7,22 +7,22 @@ const CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase");
 class MovieModeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.MovieModeHideUiTimeThreshold = 0, this.bUf = new Set
+        super(...arguments), this.MovieModeHideUiTimeThreshold = 0, this.hGf = new Set
     }
     OnInit() {
-        return this.TIf(), !0
+        return this.iRf(), !0
     }
-    TIf() {
+    iRf() {
         this.MovieModeHideUiTimeThreshold = CommonParamById_1.configCommonParamById.GetIntConfig("MovieModeHideUiTimeThreshold") ?? 1, this.MovieModeHideUiTimeThreshold *= CommonDefine_1.MILLIONSECOND_PER_SECOND
     }
     FreezeUi(e) {
-        this.bUf.add(e)
+        this.hGf.add(e)
     }
     UnFreezeUi(e) {
-        this.bUf.delete(e)
+        this.hGf.delete(e)
     }
     get IsFreezingUi() {
-        return 0 < this.bUf.size
+        return 0 < this.hGf.size
     }
     OnClear() {
         return !0

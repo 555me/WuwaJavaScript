@@ -29,9 +29,9 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     ENTER_AREA_CD = 1e4;
 class SubPackageController extends UiControllerBase_1.UiControllerBase {
     static DeleteUnneededResourceOnInit() {
-        this.Zdf || (this.Zdf = !0, LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin) && this.DeleteUnneededResource(!1))
+        this.pgf || (this.pgf = !0, LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin) && this.DeleteUnneededResource(!1))
     }
-    static yGm() {
+    static xFm() {
         if (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId = 0, !ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId) {
             var e = ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.shift();
             if (e)
@@ -47,24 +47,24 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
         }
     }
     static async PushSubPackageDownLoading(e, a) {
-        var o = await this.vZm();
+        var o = await this.nif();
         if (!o) {
             for (const r of e) 5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(r) && 1 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(r) && (ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(r, 3), r !== ModelManager_1.ModelManager.SubPackageDownLoadModel.KeyPackageStateId ? ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.push(r) : ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.unshift(r));
-            ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || this.yGm(), a?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList()
+            ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || this.xFm(), a?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList()
         }
     }
     static async RestartSubPackageDownLoading(e, a) {
-        await this.vZm() || (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.unshift(ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId, 3)), this.yGm(), a?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList())
+        await this.nif() || (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.unshift(ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId, 3)), this.xFm(), a?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList())
     }
     static async PrioritySubPackageDownLoading(a, e) {
-        var o = await this.vZm();
+        var o = await this.nif();
         if (!o) {
             var o = ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId,
                 r = (o && !a.includes(o) && (ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(o, 3), ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.unshift(o)), ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId),
                 n = (r && !a.includes(r) && (this.StopSubPackageDownLoading(r), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(r, 3), ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.unshift(r)), ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList = ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.filter(e => !a.includes(e)), []);
             for (const t of a) 5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(t) && t !== r && n.push(t);
             for (const _ of n) ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(_, 3);
-            ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.unshift(...n), this.yGm(), e?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList()
+            ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.unshift(...n), this.xFm(), e?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList()
         }
     }
     static StopSubPackageDownLoading(e, a) {
@@ -76,7 +76,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
     }
     static CancelSubPackageDownLoading(a) {
         if (5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(a)) {
-            ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList = ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.filter(e => e !== a), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 4), a === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId = 0, this.yGm()), a === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId = 0, this.yGm());
+            ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList = ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.filter(e => e !== a), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 4), a === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId = 0, this.xFm()), a === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId = 0, this.xFm());
             for (const e of ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemUpdater(a) ?? []) e.Stop();
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList()
         }
@@ -87,7 +87,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
         ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList = a;
         for (const r of e)
             if (5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(r)) {
-                ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(r, 4), r === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId = 0, this.yGm()), r === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId = 0, this.yGm());
+                ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(r, 4), r === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId = 0, this.xFm()), r === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId && (ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId = 0, this.xFm());
                 for (const n of ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemUpdater(r) ?? []) n.Stop()
             } EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList()
     }
@@ -96,14 +96,14 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
         var a = ModelManager_1.ModelManager.QuestNewModel.GetFinishQuestList();
         ControllerHolder_1.ControllerHolder.ResourceManagerController.DeleteUnneededResource(a), e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Clear_Tips"), this.ReportSubPackageClearSpaceFinishLogEvent(!e)
     }
-    static async vZm() {
+    static async nif() {
         const e = new CustomPromise_1.CustomPromise,
             a = 0 < (ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0);
         var o;
-        return !(a ? LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData) ?? !1 : this.Geg) && ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.GetNetworkType() === NetworkDefine_1.ENetworkType.Cell ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(398)).FunctionMap.set(1, () => {
+        return !(a ? LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData) ?? !1 : this.FPg) && ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.GetNetworkType() === NetworkDefine_1.ENetworkType.Cell ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(398)).FunctionMap.set(1, () => {
             e?.SetResult(!0), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), a || AppUtil_1.AppUtil.QuitGame("DownloadSubPackageNotAllowedInCellNetwork")
         }), o.FunctionMap.set(2, () => {
-            e?.SetResult(!1), this.Geg = !0, a && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackUseCellData)
+            e?.SetResult(!1), this.FPg = !0, a && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackUseCellData)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(o)) : e?.SetResult(!1), e.Promise
     }
     static ShowDownloadSubPackageNetFailedConfirm(a) {
@@ -119,29 +119,29 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
         this.PrioritySubPackageDownLoading([SubPackageDefine_1.KEY_SUBPACKAGE_ID]), ModelManager_1.ModelManager.PlayerInfoModel.GetId() && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData) ?? !1) && ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.GetNetworkType() === NetworkDefine_1.ENetworkType.Cell && (ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(SubPackageDefine_1.KEY_SUBPACKAGE_ID, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority))
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(19636, this.IGm), Net_1.Net.Register(24355, this.TGm), Net_1.Net.Register(16918, this.bGm), Net_1.Net.Register(21065, this.RGm)
+        Net_1.Net.Register(27146, this.OFm), Net_1.Net.Register(20746, this.GFm), Net_1.Net.Register(22223, this.FFm), Net_1.Net.Register(18294, this.NFm)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(19636), Net_1.Net.UnRegister(24355), Net_1.Net.UnRegister(16918), Net_1.Net.UnRegister(21065)
+        Net_1.Net.UnRegister(27146), Net_1.Net.UnRegister(20746), Net_1.Net.UnRegister(22223), Net_1.Net.UnRegister(18294)
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterAreaNotify, this.HFm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.p5a), ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.NetworkChangeDelegate.Add(this.cso)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterAreaNotify, this.l3m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.p5a), ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.NetworkChangeDelegate.Add(this.cso)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterAreaNotify, this.HFm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.p5a), ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.NetworkChangeDelegate.Clear()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterAreaNotify, this.l3m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.p5a), ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.NetworkChangeDelegate.Clear()
     }
     static SceneBlockChangePush(e, a = []) {
-        e = Protocol_1.Aki.Protocol.rUm.create({
-            _Um: e,
-            uUm: a
+        e = Protocol_1.Aki.Protocol.vDm.create({
+            bDm: e,
+            RDm: a
         });
-        Net_1.Net.Send(24293, e)
+        Net_1.Net.Send(15831, e)
     }
     static SceneBlockSplitClientLoginPush(e) {
-        e = Protocol_1.Aki.Protocol.iUm.create({
-            _Um: e
+        e = Protocol_1.Aki.Protocol.pDm.create({
+            bDm: e
         });
-        Net_1.Net.Send(29799, e)
+        Net_1.Net.Send(18486, e)
     }
     static DownLoadFinish() {
         const a = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
@@ -164,7 +164,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
                 }
                 ModelManager_1.ModelManager.GameModeModel.WorldDone && (o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o.Title), e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Finish_Restart_Tips", o) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Finish_Tips", o))
             }
-            ControllerHolder_1.ControllerHolder.ResourceManagerController.UpdateServerQuestState(), ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId = 0, this.yGm(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList()
+            ControllerHolder_1.ControllerHolder.ResourceManagerController.UpdateServerQuestState(), ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId = 0, this.xFm(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), this.SaveLocalDownLoadList()
         }
     }
     static CheckBlockHaveDownLoad(e) {
@@ -201,12 +201,12 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
         a.b_if_storage_alert = e, a.i_required_space = Number(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCanClearSpace()) / LauncherTextLib_1.NUMBER_MB, a.i_remaining_space = Number(VideoResUpdate_1.VideoResUpdate.GetFreeSpace()) / LauncherTextLib_1.NUMBER_MB, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(a)
     }
 }
-exports.SubPackageController = SubPackageController, (_a = SubPackageController).Zdf = !1, SubPackageController.Geg = !1, SubPackageController.cso = e => {
+exports.SubPackageController = SubPackageController, (_a = SubPackageController).pgf = !1, SubPackageController.FPg = !1, SubPackageController.cso = e => {
     const a = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
-    if (!ModelManager_1.ModelManager.PlayerInfoModel.GetId()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "OnNetworkTypeChange,playerId未设置", ["newType", e], ["downLoadingId", a], ["AgreeUseCell", _a.Geg]), e === NetworkDefine_1.ENetworkType.Cell && a && !_a.Geg ? (_a.StopSubPackageDownLoading(a), (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(398)).FunctionMap.set(1, () => {
+    if (!ModelManager_1.ModelManager.PlayerInfoModel.GetId()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "OnNetworkTypeChange,playerId未设置", ["newType", e], ["downLoadingId", a], ["AgreeUseCell", _a.FPg]), e === NetworkDefine_1.ENetworkType.Cell && a && !_a.FPg ? (_a.StopSubPackageDownLoading(a), (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(398)).FunctionMap.set(1, () => {
         AppUtil_1.AppUtil.QuitGame("DownloadSubPackageNotAllowedInCellNetwork")
     }), o.FunctionMap.set(2, () => {
-        _a.Geg = !0, _a.RestartSubPackageDownLoading(a)
+        _a.FPg = !0, _a.RestartSubPackageDownLoading(a)
     }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(o)) : void(e !== NetworkDefine_1.ENetworkType.Unknown && e !== NetworkDefine_1.ENetworkType.None && e !== NetworkDefine_1.ENetworkType.AirplaneMode || !a || (_a.StopSubPackageDownLoading(a), _a.ShowDownloadSubPackageNetFailedConfirm(a)));
     var o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData) ?? !1;
     Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "OnNetworkTypeChange", ["newType", e], ["downLoadingId", a], ["isAgreeUseCell", o]), e !== NetworkDefine_1.ENetworkType.WiFi && a && !o && (_a.StopSubPackageDownLoading(a), (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(398)).FunctionMap.set(1, () => {
@@ -214,13 +214,13 @@ exports.SubPackageController = SubPackageController, (_a = SubPackageController)
     }), e.FunctionMap.set(2, () => {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackUseCellData), _a.RestartSubPackageDownLoading(a)
     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e))
-}, SubPackageController.IGm = e => {}, SubPackageController.TGm = e => {}, SubPackageController.bGm = e => {}, SubPackageController.RGm = e => {
-    var a = e.dUm;
-    ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(a) ? ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm() : ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirm("SubPackageDownLoad_CommonLock_Confirm", [e.dUm])
-}, SubPackageController.NTf = 0, SubPackageController.HFm = e => {
+}, SubPackageController.OFm = e => {}, SubPackageController.GFm = e => {}, SubPackageController.FFm = e => {}, SubPackageController.NFm = e => {
+    var a = e.LDm;
+    ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(a) ? ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm() : ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirm("SubPackageDownLoad_CommonLock_Confirm", [e.LDm])
+}, SubPackageController.sAf = 0, SubPackageController.l3m = e => {
     if (!ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen()) {
         var a = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetBlockBelongToSubPackage(e);
-        if (1 === ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(a)) return _a.NTf > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? void 0 : (_a.NTf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + ENTER_AREA_CD, void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Downloading"));
+        if (1 === ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(a)) return _a.sAf > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? void 0 : (_a.sAf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + ENTER_AREA_CD, void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SubPackageDownLoad_Downloading"));
         _a.CheckBlockHaveDownLoad(e) || ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirm("SubPackageDownLoad_CommonLock_Confirm", [e], void 0, ENTER_AREA_CD), ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(e) && ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm()
     }
 }, SubPackageController.Ylo = () => {
@@ -231,7 +231,7 @@ exports.SubPackageController = SubPackageController, (_a = SubPackageController)
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadLastDownLoadList);
         if (e && !(e.length <= 0)) {
             for (const a of e) 5 === ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(a) || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.includes(a) || (ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.push(a), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 3));
-            ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || _a.yGm(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), _a.SaveLocalDownLoadList()
+            ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || _a.xFm(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), _a.SaveLocalDownLoadList()
         }
     }
 };

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.dungeonToLoadingViewMap = exports.loadingViewList = void 0, exports.loadingViewList = ["LoadingView", "RacingBetsLoadingView", "DangoAbyssWorldLoadingView", "RoleLoadingView", "PhantomArenaCardBattleLoadingView"], exports.dungeonToLoadingViewMap = new Map([
+}), exports.dungeonToLoadingViewMap = exports.loadingViewList = void 0, exports.loadingViewList = ["LoadingView", "RacingBetsLoadingView", "DangoAbyssWorldLoadingView", "RoleLoadingView", "PhantomArenaCardBattleLoadingView", "Spring26LoadingView"], exports.dungeonToLoadingViewMap = new Map([
     [31, {
         View: "RacingBetsLoadingView"
     }],
@@ -21,6 +21,11 @@ Object.defineProperty(exports, "__esModule", {
     }],
     [48, {
         View: "LordGymLoadingView"
+    }],
+    [12, {
+        WorldSubType: 2,
+        View: "Spring26LoadingView",
+        IgnoreExitLoading: !0
     }]
 ]);
 //# sourceMappingURL=LoadingDefine.js.map

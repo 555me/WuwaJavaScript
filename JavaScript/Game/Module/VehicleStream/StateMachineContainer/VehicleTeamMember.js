@@ -26,15 +26,15 @@ class VehicleTeamMember extends StateMachineContainer_1.StateMachineContainer {
             var M = u.Roadways.Get(t),
                 d = (S.push(M), (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt))),
                 g = l.GetIntersectionId(M.Id),
-                v = (l.GetRoadwaysAtSameIntersection(g, d), (0, puerts_1.$unref)(d)),
-                g = (_.AddIntersection(g, v), l.GetCrossingRoads(M.Id, d), (0, puerts_1.$unref)(d));
+                C = (l.GetRoadwaysAtSameIntersection(g, d), (0, puerts_1.$unref)(d)),
+                g = (_.AddIntersection(g, C), l.GetCrossingRoads(M.Id, d), (0, puerts_1.$unref)(d));
             _.RecordCrossingRoadways(M.Id, g)
         }
-        var C = Vector_1.Vector.Create(),
-            p = (C.DeepCopy(u.RoadStartPoint), Vector_1.Vector.Create());
-        p.DeepCopy(u.RoadEndPoint);
-        var B = ModelManager_1.ModelManager.CreatureModel.GetEntity(i).Entity.GetComponent(338);
-        this.eXt = new VehicleSmBlackBoard_1.VehicleSmBlackBoard(t, e, i, r, a, s, h, S, C, p, n, o, B, c, this.p5r)
+        var v = Vector_1.Vector.Create(),
+            D = (v.DeepCopy(u.RoadStartPoint), Vector_1.Vector.Create());
+        D.DeepCopy(u.RoadEndPoint);
+        var V = ModelManager_1.ModelManager.CreatureModel.GetEntity(i).Entity.GetComponent(340);
+        this.eXt = new VehicleSmBlackBoard_1.VehicleSmBlackBoard(t, e, i, r, a, s, h, S, v, D, n, o, V, c, this.p5r)
     }
     get Type() {
         return 0
@@ -58,7 +58,9 @@ class VehicleTeamMember extends StateMachineContainer_1.StateMachineContainer {
         this.eXt.MeshCenterToHead = this.eXt.VehicleSize.X / 2 + t, this.eXt.MeshCenterToTail = this.eXt.VehicleSize.X / 2 - t, this.eXt.RootCenterToHead = this.eXt.MeshCenterToHead + this.eXt.SkeletalMeshRelativeLocation.X, this.eXt.RootCenterToTail = this.eXt.MeshCenterToTail - this.eXt.SkeletalMeshRelativeLocation.X, this.eXt.InitTrace(), this.eXt.IsLaunch = !0
     }
     Destroy() {
-        this.Lle.Destroy()
+        this.Lle.Destroy();
+        var t = this.eXt.CurrentRoadway;
+        t && ModelManager_1.ModelManager.VehicleStreamModel.ExitRoadway(t.Id, this.eXt.CreatureDataId)
     }
     OnForceTick(e) {
         if (this.eXt.TickNum++, this.eXt.TimeSinceLastTick += e, this.eXt.UpdateSkeletalMeshDistance(), this.eXt.UpdateRtpc(e), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug) {
@@ -68,28 +70,28 @@ class VehicleTeamMember extends StateMachineContainer_1.StateMachineContainer {
             i.Z += this.eXt.VehicleSize.Z, this.eXt.SkeletalMeshComponent && ((t = this.eXt.SkeletalMeshComponent.D_K2_GetComponentToWorld().GetLocation()).Z += this.eXt.VehicleSize.Z);
             var r = new UE.LinearColor(1, 0, 0, 1),
                 i = (UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World, t, i, 2e3, r, .05, 10), this.Lle.GetCurrentState());
-            i && (e = e.GetModelBufferTime().toFixed(2), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t, i.toString() + (`_${e}_` + this.eXt?.WaitingModelBuffer), void 0, r))
+            i && (e = e.GetModelBufferTime().toFixed(2), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t, i.toString() + (`_${e}_${this.eXt?.WaitingModelBuffer}_` + this.eXt.RoadNetworkNavigationComponent.IsModelBufferCompTickEnabled()), void 0, r))
         }
     }
     OnTick(t, e, i) {
-        this.eXt.LastTickNum !== this.eXt.TickNum && (this.eXt.TimeSinceLastTick = 0, this.eXt.UpdateMoved = !1, this.uvf(), this.Lle.Update(e), this.eXt.UpdateMoved && this.AUm(t, e, i), this.eXt.LastTickNum = this.eXt.TickNum)
+        this.eXt.LastTickNum !== this.eXt.TickNum && (this.eXt.TimeSinceLastTick = 0, this.eXt.UpdateMoved = !1, this.yMf(), this.Lle.Update(e), this.eXt.UpdateMoved && this.oxm(t, e, i), this.eXt.LastTickNum = this.eXt.TickNum)
     }
     OnEnterPlayerRange() {
-        this.eXt.EnableAudio = !0, this.eXt.EnableTrace = !0, this.Lle.OnEnterPlayerRange()
+        this.eXt.IsInPlayerRange = !0, this.Lle.OnEnterPlayerRange(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "进入玩家感知范围", ["CreatureDataId", this.eXt.CreatureDataId])
     }
     OnLeavePlayerRange() {
-        this.eXt.EnableAudio = !1, this.eXt.EnableTrace = !1, this.Lle.OnLeavePlayerRange();
+        this.eXt.IsInPlayerRange = !1, this.Lle.OnLeavePlayerRange();
         for (const t of this.eXt.AudioHandleSet) this.eXt.StopAudio(t, !1);
-        this.eXt.AudioHandleSet.clear()
+        this.eXt.AudioHandleSet.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "离开玩家感知范围", ["CreatureDataId", this.eXt.CreatureDataId])
     }
-    uvf() {
+    yMf() {
         var t = this.eXt.RoadNetworkNavigationComponent;
         if (this.eXt.WaitingModelBuffer && t.HasModelBuffer()) return !0;
         this.eXt.WaitingModelBuffer = !1;
         var e = t.WasRecentlyRenderedOnScreen();
         return e && !this.eXt.LastRenderOnScreen && t.HasModelBuffer() && (this.eXt.WaitingModelBuffer = !0), this.eXt.LastRenderOnScreen = e, this.eXt.WaitingModelBuffer
     }
-    AUm(t, e, i) {
+    oxm(t, e, i) {
         this.eXt.RoadNetworkNavigationComponent.SetLocationAndRotation(this.eXt.DesireLocation.ToUeVector(), this.eXt.DesireRotator.ToUeRotator(), t, e, i)
     }
     GetCurrentRootDistance() {

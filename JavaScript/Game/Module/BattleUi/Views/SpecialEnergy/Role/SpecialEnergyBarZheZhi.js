@@ -32,13 +32,13 @@ class SpecialEnergyBarZheZhi extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
     AddEvents() {
         super.AddEvents();
         for (const t of this.wca) {
-            var e = t.Entity?.GetComponent(215);
+            var e = t.Entity?.GetComponent(217);
             e && (e = e.ListenForTagAddOrRemove(-1285044114, this.bca)) && this.TagTaskList.push(e)
         }
     }
     qca() {
         this.Bca = 0;
-        for (const e of this.wca)(e.Entity?.GetComponent(215))?.HasTag(-1285044114) && this.Bca++;
+        for (const e of this.wca)(e.Entity?.GetComponent(217))?.HasTag(-1285044114) && this.Bca++;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】折枝飞鹤数量更新", ["", this.Bca])
     }
     OnStart() {

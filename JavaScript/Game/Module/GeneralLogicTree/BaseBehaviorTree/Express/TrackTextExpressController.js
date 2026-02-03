@@ -28,11 +28,11 @@ class TrackTextExpressController {
         }
     }
     StartTextExpress(e = 0) {
-        this.vXt.set(e, !0), this.Yre.IsOccupied || this.SXt(e)
+        this.vXt.set(e, !0), this.Yre.IsOccupied || this.Yre.IsTrackBoundToParent || this.SXt(e)
     }
     SXt(e) {
         var t;
-        this.EXt || (t = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.Yre.CreateShowData(), e, t), this.EXt = !0)
+        this.Yre?.IsTrackBoundToParent || this.EXt || (t = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.Yre.CreateShowData(), e, t), this.EXt = !0)
     }
     EndTextExpress(e = 0) {
         2 === e ? this.vXt.clear() : this.vXt.delete(e), 0 === this.vXt.size && this.yXt(e)
@@ -62,10 +62,10 @@ class TrackTextExpressController {
     }
     yXt(e) {
         var t;
-        this.EXt && (t = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.Yre.TreeIncId, e, t), GeneralLogicTreeController_1.GeneralLogicTreeController.TryReleaseExpressionOccupation(this.Yre.TreeIncId), this.EXt = !1, TimerSystem_1.TimerSystem.Has(this.aec)) && TimerSystem_1.TimerSystem.Remove(this.aec)
+        this.Yre?.IsTrackBoundToParent || this.EXt && (t = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.Yre.TreeIncId, e, t), GeneralLogicTreeController_1.GeneralLogicTreeController.TryReleaseExpressionOccupation(this.Yre.TreeIncId), this.EXt = !1, TimerSystem_1.TimerSystem.Has(this.aec)) && TimerSystem_1.TimerSystem.Remove(this.aec)
     }
     HJ1(e) {
-        this.EXt && !e && (TimerSystem_1.TimerSystem.Has(this.aec) && TimerSystem_1.TimerSystem.Remove(this.aec), this.aec = this.hec())
+        this.Yre?.IsTrackBoundToParent || this.EXt && !e && (TimerSystem_1.TimerSystem.Has(this.aec) && TimerSystem_1.TimerSystem.Remove(this.aec), this.aec = this.hec())
     }
     hec() {
         return TimerSystem_1.TimerSystem.Delay(() => {

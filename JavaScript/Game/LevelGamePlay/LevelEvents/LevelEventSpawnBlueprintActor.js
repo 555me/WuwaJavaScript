@@ -15,7 +15,7 @@ class LevelEventSpawnBlueprintActor extends LevelGeneralBase_1.LevelEventBase {
         LevelEventSpawnBlueprintActor.ExecuteNewManually(e, t)
     }
     static ExecuteNewManually(e, t) {
-        e instanceof LevelGameplayActionsDefine_1.ActionSpawnBlueprintActor && (void 0 === e.SpawnBlueprintParam ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[LevelEventSpawnBlueprintActor] 无效参数", ["inParams", e], ["context", t]) : 0 === e.SpawnBlueprintParam.Type && LevelEventSpawnBlueprintActor.FMm(e.SpawnBlueprintParam))
+        e instanceof LevelGameplayActionsDefine_1.ActionSpawnBlueprintActor && (void 0 === e.SpawnBlueprintParam ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[LevelEventSpawnBlueprintActor] 无效参数", ["inParams", e], ["context", t]) : 0 === e.SpawnBlueprintParam.Type && LevelEventSpawnBlueprintActor.aMm(e.SpawnBlueprintParam))
     }
     static async tJ(e) {
         const t = new CustomPromise_1.CustomPromise;
@@ -23,7 +23,7 @@ class LevelEventSpawnBlueprintActor extends LevelGeneralBase_1.LevelEventBase {
             t.SetResult()
         }), await t.Promise
     }
-    static NMm(t, r) {
+    static hMm(t, r) {
         if (t?.IsValid()) {
             t.ResetInternalState();
             let e = void 0;
@@ -31,7 +31,7 @@ class LevelEventSpawnBlueprintActor extends LevelGeneralBase_1.LevelEventBase {
             void 0 !== r.RelativeOffset && (a = t.K2_GetComponentLocation(), e = a.op_Addition(r.RelativeOffset)), void 0 !== (e = void 0 !== r.Origin ? r.Origin : e) && (void 0 !== r.Impulse && t.ApplyImpulse(e, r.Impulse), void 0 !== r.Force && t.ApplyForce(e, r.Force), void 0 !== r.Movement) && t.ApplyMovement(e, r.Movement)
         }
     }
-    static async FMm(t) {
+    static async aMm(t) {
         const r = t.TrackTargetWhileRotateBlueprintType ?? "BP_KuroTrackTargetWhileRotate_C",
             a = t.DestructibleStoneBlueprintType ?? "BP_KuroDestructibleActor_Stone_C";
         let o = void 0,
@@ -76,7 +76,7 @@ class LevelEventSpawnBlueprintActor extends LevelGeneralBase_1.LevelEventBase {
                 case 2:
                     e = o.GetComponentByClass(UE.KuroFauxPhysicsConeRotateComponent.StaticClass())
             }
-            this.NMm(e, t.RotateParam), e?.IsValid() && i.K2_AttachToComponent(e, void 0, 2, 2, 2, !1)
+            this.hMm(e, t.RotateParam), e?.IsValid() && i.K2_AttachToComponent(e, void 0, 2, 2, 2, !1)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[LevelEventSpawnBlueprintActor] 没有生成正确的Actor", ["inParams", t], ["trackTargetWhileRotateActor", o], ["destructibleActor", i])
     }
 }

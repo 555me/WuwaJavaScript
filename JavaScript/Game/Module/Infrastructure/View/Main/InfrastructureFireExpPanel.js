@@ -13,12 +13,12 @@ const UE = require("ue"),
     sequenceName = ["FirstDigit", "SecondDigit", "ThirdDigit", "FourthDigit", "FifthDigit"];
 class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.YRf = [], this.Hea = void 0, this.g4m = void 0, this.pNf = void 0, this.fFo = () => {
-            this.g4m?.()
+        super(...arguments), this.aBf = [], this.Hea = void 0, this.B5m = void 0, this.iHf = void 0, this.fFo = () => {
+            this.B5m?.()
         }, this.yct = e => {
-            sequenceName.includes(e) && this.pNf?.()
+            sequenceName.includes(e) && this.iHf?.()
         }, this.Tct = (e, i) => {
-            sequenceName.includes(e) && "On" === i && (i = sequenceName.indexOf(e), e = this.YRf[i], this.GetArtText(numEnum[i]).SetText(e.toString()))
+            sequenceName.includes(e) && "On" === i && (i = sequenceName.indexOf(e), e = this.aBf[i], this.GetArtText(numEnum[i]).SetText(e.toString()))
         }
     }
     OnRegisterComponent() {
@@ -45,24 +45,24 @@ class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(16)), this.Hea.BindSequenceCloseEvent(this.yct), this.GetItem(16).GetOwner().OnSequencePlayEvent.Bind(this.Tct), this.C4m(0, !0)
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(16)), this.Hea.BindSequenceCloseEvent(this.yct), this.GetItem(16).GetOwner().OnSequencePlayEvent.Bind(this.Tct), this.k5m(0, !0)
     }
     UpdateExp() {
-        return this.C4m()
+        return this.k5m()
     }
     RefreshExpBeforeRoadBuilt(e) {
         e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigById(e);
-        this.C4m(e.FireExpReward, !0)
+        this.k5m(e.FireExpReward, !0)
     }
-    C4m(e = 0, i = !1) {
+    k5m(e = 0, i = !1) {
         let t = 10 ** (numEnum.length - 1);
-        var n = this.YRf;
-        this.YRf = [];
+        var n = this.aBf;
+        this.aBf = [];
         let s = ModelManager_1.ModelManager.InfrastructureModel.FireExp - e,
             r = 0;
         for (; r < numEnum.length;) {
             var u = Math.floor(s / t);
-            this.YRf.push(u), s %= t, t /= 10, r++
+            this.aBf.push(u), s %= t, t /= 10, r++
         }
         let a = !1,
             h = !(r = 0);
@@ -70,16 +70,16 @@ class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
             var E = this.GetArtText(numEnum[r]),
                 m = this.GetArtText(preNumEnum[r]),
                 o = this.GetArtText(nextNumEnum[r]),
-                l = this.YRf[r];
+                l = this.aBf[r];
             (h = h && 0 === l && r < numEnum.length - 1) ? E.SetChangeColor(!0, E.changeColor): E.SetChangeColor(!1, E.Color), i && E.SetText(l.toString()), (r < n.length && l !== n[r] || a) && (a = !0, m.SetText(((n[r] + 9) % 10).toString()), o.SetText(((n[r] + 1) % 10).toString()), i || this.Hea.PlayLevelSequenceByName(sequenceName[r])), r++
         }
         return a
     }
     SetOnClickHelpCb(e) {
-        this.g4m = e
+        this.B5m = e
     }
     SetOnDigitSequenceFinishCb(e) {
-        this.pNf = e
+        this.iHf = e
     }
 }
 exports.InfrastructureFireExpPanel = InfrastructureFireExpPanel;

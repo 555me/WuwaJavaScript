@@ -35,7 +35,7 @@ const UE = require("ue"),
     BulletTraceElementPool_1 = require("./BulletTraceElementPool");
 class BulletInitParams {
     constructor(t, e, l, i, o = 0, s = 0, r = 0, n = 0, u = 0, h = void 0, a = !1, _ = 0, B = void 0, d = void 0, v = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource, f = void 0, c = void 0, m = -1, g = void 0, M = 0) {
-        this.Owner = t, this.BulletRowName = e, this.InitialTransform = l, this.InitTargetLocation = i, this.SkillId = o, this.ParentId = s, this.TargetId = r, this.BaseTransformId = n, this.BaseVelocityId = u, this.Size = h, this.FromRemote = a, this.SyncType = _, this.ContextId = B, this.SkillContextId = d, this.Source = v, this.LocationOffset = f, this.BeginRotatorOffset = c, this.DtType = m, this.BattleFlags = g, this.CreateSource = M
+        this.Owner = t, this.BulletRowName = e, this.InitialTransform = l, this.InitTargetLocation = i, this.SkillId = o, this.ParentId = s, this.TargetId = r, this.BaseTransformId = n, this.BaseVelocityId = u, this.Size = h, this.FromRemote = a, this.SyncType = _, this.ContextId = B, this.SkillContextId = d, this.Source = v, this.LocationOffset = f, this.BeginRotatorOffset = c, this.DtType = m, this.BattleContext = g, this.CreateSource = M
     }
 }
 exports.BulletInitParams = BulletInitParams;
@@ -45,7 +45,7 @@ class BulletModel extends ModelBase_1.ModelBase {
             BulletModel.rjo.Start(), ConfigManager_1.ConfigManager.BulletConfig.PreloadCommonBulletData(), BulletActorPool_1.BulletActorPool.Preload(), BulletModel.rjo.Stop()
         }, this.njo = new Map, this.sjo = t => {
             this.njo.set(t.BulletEntityId, !0)
-        }, this.ajo = new Map, this.hjo = new Map, this.ljo = new Map, this.VWf = new Map, this._jo = new Map, this.ujo = new Map, this.SelfAdaptBeHitAnim = void 0, this.HeavyHitAnim = void 0, this.Index2LightHitAnimMap = void 0, this.Index2HeavyHitAnimMap = void 0, this.cjo = new Set, this.mjo = !1, this.djo = t => {
+        }, this.ajo = new Map, this.hjo = new Map, this.ljo = new Map, this.$ng = new Map, this._jo = new Map, this.ujo = new Map, this.SelfAdaptBeHitAnim = void 0, this.HeavyHitAnim = void 0, this.Index2LightHitAnimMap = void 0, this.Index2HeavyHitAnimMap = void 0, this.cjo = new Set, this.mjo = !1, this.djo = t => {
             if ("LevelA" === t.PlotLevel || "LevelB" === t.PlotLevel || "LevelC" === t.PlotLevel) {
                 this.mjo = !0;
                 for (const e of this.cjo) this.DestroyBullet(e, !1, 0);
@@ -105,7 +105,7 @@ class BulletModel extends ModelBase_1.ModelBase {
         return this.Hk_(), !0
     }
     OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.djo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.Cjo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), Info_1.Info.IsBuildDevelopmentOrDebug && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BulletHit, this.sjo), BulletModel.DefaultBulletSceneInteraction = void 0, this.ojo = void 0, BulletActorPool_1.BulletActorPool.Clear(), BulletTraceElementPool_1.BulletTraceElementPool.Clear(), this.ljo.clear(), this.VWf.clear(), this.ejo.length = 0, this.pjo(), this.SceneBulletOwnerId = 0, this.hla(), this.Osm?.clear(), this.Osm = void 0, this.Gsm?.clear(), !(this.Gsm = void 0)
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.djo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.Cjo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), Info_1.Info.IsBuildDevelopmentOrDebug && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BulletHit, this.sjo), BulletModel.DefaultBulletSceneInteraction = void 0, this.ojo = void 0, BulletActorPool_1.BulletActorPool.Clear(), BulletTraceElementPool_1.BulletTraceElementPool.Clear(), this.ljo.clear(), this.$ng.clear(), this.ejo.length = 0, this.pjo(), this.SceneBulletOwnerId = 0, this.hla(), this.Osm?.clear(), this.Osm = void 0, this.Gsm?.clear(), !(this.Gsm = void 0)
     }
     CreateBullet(t, e, l, i, o = 0, s, r = !1, n = 0, u, h, a, _, B = 0, d = void 0, v = void 0, f = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource, c = void 0, m = void 0, g = -1, M = void 0, y = void 0, S = void 0, C = void 0, E = 0) {
         var L = this.vjo(e);
@@ -114,7 +114,7 @@ class BulletModel extends ModelBase_1.ModelBase {
                 _ = _ ?? ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(t, e, !0, g);
                 if (_) {
                     if (!r) {
-                        var I = t.GetComponent(215),
+                        var I = t.GetComponent(217),
                             p = _.Base.BornForbidTagIds;
                         if (p)
                             for (const w of p)
@@ -142,7 +142,7 @@ class BulletModel extends ModelBase_1.ModelBase {
             } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 5, "BulletModel.InitBullet 中止，攻击者已不存在", ["子弹名称:", e])
     }
     rMc(s, r, n) {
-        s = s.GetComponent(220)?.BuffEffectManager;
+        s = s.GetComponent(222)?.BuffEffectManager;
         if (s) {
             let t = 0,
                 e = 0,
@@ -170,7 +170,7 @@ class BulletModel extends ModelBase_1.ModelBase {
         BulletModel.Ejo.Start();
         for (const o of this.ijo) {
             var t, e, l, i = this.ZHo.get(o);
-            i && (l = (t = i.GetBulletInfo()).AttackerId, (e = this.tjo.get(l)) ? (e.delete(i), e.size || (this.tjo.delete(l), this.ejo.push(e))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 5, "BulletModel.DestroyBullet Warn, 获取被销毁子弹所在集合 失败！ ", ["子弹创建者Id:", l], ["子弹:", i]), (e = this.GetBulletHandleById(o)) && ((l = Protocol_1.Aki.Protocol.te_.create()).uVn = e, CombatMessage_1.CombatNet.Send(18449, t.Attacker, l), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "销毁子弹 发送协议", ...BulletLog_1.BulletLog.ToPairs(t)), this.DeregisterBullet(e)), BulletConstant_1.BulletConstant.OpenCreateLog && BulletLog_1.BulletLog.Debug(t.Attacker, "销毁子弹完成", ["BulletId", t.BulletRowName], ["EntityId", t.BulletEntityId]), this.ZHo.delete(o), BulletModel.Sjo.Start(), BulletPool_1.BulletPool.RecycleBulletEntity(i), BulletModel.Sjo.Stop())
+            i && (l = (t = i.GetBulletInfo()).AttackerId, (e = this.tjo.get(l)) ? (e.delete(i), e.size || (this.tjo.delete(l), this.ejo.push(e))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 5, "BulletModel.DestroyBullet Warn, 获取被销毁子弹所在集合 失败！ ", ["子弹创建者Id:", l], ["子弹:", i]), (e = this.GetBulletHandleById(o)) && ((l = Protocol_1.Aki.Protocol.te_.create()).uVn = e, CombatMessage_1.CombatNet.Send(26657, t.Attacker, l), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "销毁子弹 发送协议", ...BulletLog_1.BulletLog.ToPairs(t)), this.DeregisterBullet(e)), BulletConstant_1.BulletConstant.OpenCreateLog && BulletLog_1.BulletLog.Debug(t.Attacker, "销毁子弹完成", ["BulletId", t.BulletRowName], ["EntityId", t.BulletEntityId]), this.ZHo.delete(o), BulletModel.Sjo.Start(), BulletPool_1.BulletPool.RecycleBulletEntity(i), BulletModel.Sjo.Stop())
         }
         this.ijo.clear(), BulletModel.Ejo.Stop()
     }
@@ -246,13 +246,13 @@ class BulletModel extends ModelBase_1.ModelBase {
         this.ljo.set(e, l), l || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "设置自定义目标失败", ["Key", e], ["Entity", l])
     }
     GetCustomBulletAttacker(t) {
-        return this.VWf.get(t)
+        return this.$ng.get(t)
     }
     SetCustomBulletAttacker(t, e) {
-        this.VWf.set(t, e)
+        this.$ng.set(t, e)
     }
     RemoveCustomBulletAttacker(t) {
-        return this.VWf.delete(t)
+        return this.$ng.delete(t)
     }
     ShowBulletCollision(t = 0) {
         return this._jo.has(t) && (this._jo.get(t) ?? !1)

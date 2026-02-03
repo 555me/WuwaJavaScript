@@ -80,8 +80,8 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         CombatDebugController_1.CombatDebugController.RefreshServerDebugInfo()
     }
     static GetBuffComponent(t, e) {
-        t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(220);
-        return t?.GetBuffByHandle(e) ? t : t && (0, RegisterComponent_1.isComponentInstance)(t, 200) && t.GetFormationBuffComp()?.GetBuffByHandle(e) ? t.GetFormationBuffComp() : void 0
+        t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(222);
+        return t?.GetBuffByHandle(e) ? t : t && (0, RegisterComponent_1.isComponentInstance)(t, 202) && t.GetFormationBuffComp()?.GetBuffByHandle(e) ? t.GetFormationBuffComp() : void 0
     }
     static GetServerBuffRemainDuration(t, e) {
         return (CombatDebugBlueprintFunctionLibrary.GetBuffComponent(t, e)?.Entity.GetComponent(22))?.GetServerBuffRemainDuration(e) ?? -1
@@ -90,9 +90,9 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return (CombatDebugBlueprintFunctionLibrary.GetBuffComponent(t, e)?.Entity.GetComponent(22))?.GetServerBuffTotalDuration(e) ?? -1
     }
     static GetDebugBuff(t, e) {
-        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(220),
+        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(222),
             r = t?.GetBuffByHandle(e);
-        return r || (!r && (0, RegisterComponent_1.isComponentInstance)(t, 200) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
+        return r || (!r && (0, RegisterComponent_1.isComponentInstance)(t, 202) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
     }
     static GetBuffRemainDuration(t, e) {
         return CombatDebugBlueprintFunctionLibrary.GetDebugBuff(t, e)?.GetRemainDuration() ?? -1
@@ -102,12 +102,12 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static HasServerBuff(t, e) {
         var r = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(22);
-        return !!r && (t = (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(200))?.GetFormationBuffComp()?.Entity.GetComponent(22), r.HasServerBuff(e) || t?.HasServerBuff(e) || !(r.HasBuffRequest(e) || t?.HasBuffRequest(e)))
+        return !!r && (t = (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(202))?.GetFormationBuffComp()?.Entity.GetComponent(22), r.HasServerBuff(e) || t?.HasServerBuff(e) || !(r.HasBuffRequest(e) || t?.HasBuffRequest(e)))
     }
     static GetAttributeDebugString(t, e = "") {
         var r = new Set([...e.matchAll(/[0-9]+/g)].map(t => Number(t[0] ?? 0))),
             e = EntitySystem_1.EntitySystem.GetComponent(t, 22),
-            n = EntitySystem_1.EntitySystem.GetComponent(t, 182);
+            n = EntitySystem_1.EntitySystem.GetComponent(t, 184);
         if (!e || !n) return "";
         var a = new Set(CharacterAttributeTypes_1.attributeIdsWithMax.values()),
             i = new Set(CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.values()),
@@ -129,7 +129,7 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static GetStateAttributeDebugString(t, e = "") {
         var r = new Set([...e.matchAll(/[0-9]+/g)].map(t => Number(t[0] ?? 0))),
             e = EntitySystem_1.EntitySystem.GetComponent(t, 22),
-            n = EntitySystem_1.EntitySystem.GetComponent(t, 182);
+            n = EntitySystem_1.EntitySystem.GetComponent(t, 184);
         if (!e || !n) return "";
         let a = "";
         const i = e.ServerDebugInfo?.GSs;
@@ -183,7 +183,7 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         if (!e) return "";
         let a = "";
         if (0 < e.GetAllPassiveSkills().length) {
-            var i = EntitySystem_1.EntitySystem.GetComponent(t, 217);
+            var i = EntitySystem_1.EntitySystem.GetComponent(t, 219);
             a += "----- 客户端被动技能 -----\n";
             for (const l of e.GetAllPassiveSkills())
                 if (!(0 < r.length) || r.some(t => String(l.SkillId).startsWith(t))) {
@@ -249,7 +249,7 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetTagsDebugString(t, e = "") {
         const s = e.split(/[,，]/).map(t => t.trim());
-        const o = EntitySystem_1.EntitySystem.GetComponent(t, 215)?.TagContainer;
+        const o = EntitySystem_1.EntitySystem.GetComponent(t, 217)?.TagContainer;
         e = EntitySystem_1.EntitySystem.GetComponent(t, 22);
         if (!e || !o) return "";
         var t = e?.ServerDebugInfo?.bAs,
@@ -294,13 +294,13 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         if (!r) return "";
         let n = "实体Cue:\n";
         var a = [...t.matchAll(/[0-9]+/g)].map(t => t[0] ?? "");
-        for (const i of r.GetAllCurrentCueRef()) 0 < a.length && !a.some(t => String(i.CueConfig.Id).includes(t)) || (n += `CueId: ${i.CueConfig.Id} CueHandleId: ${[...i.CueHandleIds]} BuffId: ${i.BuffId}
+        for (const i of r.GetAllCurrentCueRef()) 0 < a.length && !a.some(t => String(i.CueConfig.Id).includes(t)) || (n += `CueId: ${i.CueConfig.Id} CueHandleId: ${[...i.CueHandleIds]} CueType: ${i.CueConfig.CueType} BuffId: ${i.BuffId}
 `);
         if (ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities().some(t => t.Id === e)) {
             n += "\n编队Cue:\n";
             t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(239);
             if (t)
-                for (const o of t.GetAllCurrentCueRef()) 0 < a.length && !a.some(t => String(o.CueConfig.Id).includes(t)) || (n += `CueId: ${o.CueConfig.Id} CueHandleId: ${[...o.CueHandleIds]} BuffId: ${o.BuffId}
+                for (const o of t.GetAllCurrentCueRef()) 0 < a.length && !a.some(t => String(o.CueConfig.Id).includes(t)) || (n += `CueId: ${o.CueConfig.Id} CueHandleId: ${[...o.CueHandleIds]} CueType: ${o.CueConfig.CueType} BuffId: ${o.BuffId}
 `)
         }
         return n
@@ -309,7 +309,7 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         if (Info_1.Info.IsPlayInEditor) return ResourceSystem_1.ResourceSystem.Load(t, UE.DataTable, "Debug")
     }
     static GetDebugStateMachine(t, e) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 79),
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 81),
             t = (t?.StateMachineGroup?.RequestServerDebugInfo(), t?.StateMachineGroup?.ToString()),
             r = (0, puerts_1.$unref)(e);
         if (t)
@@ -317,14 +317,14 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetSkillDebugString(e) {
         let r = "";
-        var n = EntitySystem_1.EntitySystem.GetComponent(e, 40);
+        var n = EntitySystem_1.EntitySystem.GetComponent(e, 42);
         if (n) {
-            var a = EntitySystem_1.EntitySystem.GetComponent(e, 218);
+            var a = EntitySystem_1.EntitySystem.GetComponent(e, 220);
             let t = !1;
             for (const s of n.GetAllActivatedSkill()) t = !0, r += `#${s.SkillId} ${s.SkillName} | 技能组: ${s.SkillInfo.GroupId} | 打断等级: ${s.InterruptLevel} | CD: ${a?.GetGroupSkillCdInfo(s.SkillId)?.CurRemainingCd?.toFixed(2)??0}s
 `;
             t && (r += "\n");
-            var n = EntitySystem_1.EntitySystem.GetComponent(e, 186),
+            var n = EntitySystem_1.EntitySystem.GetComponent(e, 188),
                 e = n?.MainAnimInstance?.GetMainAnimsDebugText(),
                 i = (r += "" + e, n?.MainAnimInstance?.ActiveAnimNotifyState);
             if (i && 0 < i.Num()) {

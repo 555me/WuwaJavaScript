@@ -9,10 +9,10 @@ const Log_1 = require("../../Core/Common/Log"),
     EventSystem_1 = require("../Common/Event/EventSystem");
 class NetEventDispatcher {
     constructor() {
-        this.CsNetCall = (i, e, v, t) => {
-            Net_1.Net.CsCall(i, e, (e, t, n) => {
-                var r;
-                void 0 === n ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "[C#]Net.Call失败,返回数据为空:", ["requestMessageId", i], ["status", t], ["csRpcId", v]) : (t = n.SeqNo, r = n.MessageId, n = n.MessageBuffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.NotifyCsOnNetReceiveResponse, t, v, r, n))
+        this.CsNetCall = (v, e, E, t) => {
+            Net_1.Net.CsCall(v, e, (e, t, n) => {
+                var r, i;
+                void 0 === n ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "[C#]Net.Call失败,返回数据为空:", ["requestMessageId", v], ["status", t], ["csRpcId", E]) : (t = n.MsgType, r = n.SeqNo, i = n.MessageId, n = n.MessageBuffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.NotifyCsOnNetReceiveResponse, t, r, E, i, n))
             }, t)
         }
     }

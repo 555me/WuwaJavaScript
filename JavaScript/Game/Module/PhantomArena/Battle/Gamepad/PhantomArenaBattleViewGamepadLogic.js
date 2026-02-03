@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhantomArenaBattleViewGamepadLogic = void 0;
-const PhantomArenaDefine_1 = require("../PhantomArenaDefine");
+const ModelManager_1 = require("../../../../Manager/ModelManager"),
+    PhantomArenaDefine_1 = require("../PhantomArenaDefine");
 class PhantomArenaBattleViewGamepadLogic {
     constructor(t) {
         this.Proxy = t, this.SelectedCard = void 0, this.SlotIndex = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.HandIndex = -1, this.u3u = !1, this.OwnBattleShowTipsCard = void 0
@@ -33,17 +34,17 @@ class PhantomArenaBattleViewGamepadLogic {
     async I7c(t) {
         await this.Proxy.OwnArea.MoveFunctionalCardToRecycle(t, t.Data.Index, this.SlotIndex)
     }
-    fKf(t) {
-        t ? (this.OwnBattleShowTipsCard = t).SetSelectedStateByGamepad(!0) : this.gKf()
+    $hg(t) {
+        t ? (this.OwnBattleShowTipsCard = t).SetSelectedStateByGamepad(!0) : this.Whg()
     }
-    gKf() {
+    Whg() {
         this.OwnBattleShowTipsCard && (this.OwnBattleShowTipsCard.SetSelectedStateByGamepad(!1), this.OwnBattleShowTipsCard = void 0)
     }
     CancelSelectedCard() {
         this.SelectedCard && (this.SelectedCard.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX ? this.Proxy.OwnArea.ResetSelectCardToHand(this.SelectedCard, this.SlotIndex) : this.Proxy.OwnArea.ResetSelectCardToFunctional(this.SelectedCard, this.SlotIndex), this.y7c())
     }
     ResetGamepadOperation() {
-        this.CancelSelectedCard(), this.gKf()
+        this.CancelSelectedCard(), this.Whg()
     }
     SwitchCardLayoutHoist() {
         this.Proxy.OwnArea.HandArea.SwitchLayoutHoist()
@@ -53,11 +54,11 @@ class PhantomArenaBattleViewGamepadLogic {
     }
     async SelectHandCard(t) {
         var i;
-        return !this.Proxy.InCantDragState() && !!(i = this.Proxy.OwnArea.HandArea.GetCardProxyByIndex(t)) && (this.HandIndex = t, await this.S7c(i.GetCard(), 0), !0)
+        return !(this.Proxy.InCantDragState() || !(i = this.Proxy.OwnArea.HandArea.GetCardProxyByIndex(t)) || !ModelManager_1.ModelManager.PhantomArenaBattleModel.CanDragCard(i.GetCard().Data.CardId) || (this.HandIndex = t, await this.S7c(i.GetCard(), 0), 0))
     }
     async SelectBattleCard(t) {
         var i;
-        return !this.Proxy.InCantDragState() && !(!(i = this.Proxy.OwnArea.FunctionalArea.GetCardProxyByIndex(t)) || !i.Card || (this.gKf(), await this.M7c(i.Card, t), 0))
+        return !this.Proxy.InCantDragState() && !(!(i = this.Proxy.OwnArea.FunctionalArea.GetCardProxyByIndex(t)) || !i.Card || i.IsInCardTween || (this.Whg(), await this.M7c(i.Card, t), 0))
     }
     async MoveHandCardToFunctional(t) {
         !this.SelectedCard || this.SelectedCard.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX || this.SlotIndex === t || this.u3u || (this.SlotIndex = t, await this.Proxy.OwnArea.HandCardBeginDragByGamepad(this.SelectedCard, this.SlotIndex, !1))
@@ -75,14 +76,14 @@ class PhantomArenaBattleViewGamepadLogic {
     }
     SwitchOwnBattleCardTips(t) {
         var i, t = this.Proxy.OwnArea.FunctionalArea.GetCardProxyByIndex(t);
-        t && t.Card && (i = this.Proxy.SwitchCardTips(t.Card.Data), this.fKf(i ? t.Card : void 0))
+        t && t.Card && (i = this.Proxy.SwitchCardTips(t.Card.Data), this.$hg(i ? t.Card : void 0))
     }
     SwitchOpponentBattleCardTips(t) {
         t = this.Proxy.OpponentArea.FunctionalArea.GetCardProxyByIndex(t);
         t && t.Card && this.Proxy.SwitchCardTips(t.Card.Data)
     }
     HideCardTips() {
-        this.Proxy.HideCardTips(), this.gKf()
+        this.Proxy.HideCardTips(), this.Whg()
     }
     IsInSkillInteractByOpponentIndex(t) {
         t = this.Proxy.OpponentArea.FunctionalArea.GetCardProxyByIndex(t);

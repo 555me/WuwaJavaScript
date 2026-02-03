@@ -60,8 +60,8 @@ class GuideEffectAssistant extends ControllerAssistantBase_1.ControllerAssistant
             t === Protocol_1.Aki.Protocol.hTs.a3_ && this.zoo.has(e) && (this.$oo === e && (this.iro(), this.$oo = void 0), this.zoo.delete(e))
         }, this.$Ct = e => {
             e === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (this.iro(), e = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(), this.$oo = e ? e.Id : void 0)
-        }, this.zAm = -1, this.JAm = void 0, this.ZAm = void 0, this.eDm = () => {
-            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.eDm), -1 !== this.zAm && this.JAm && this.ZAm && Global_1.Global.BaseCharacter && this.tDm(this.zAm, this.JAm, this.ZAm)
+        }, this.sAm = -1, this.aAm = void 0, this.hAm = void 0, this.lAm = () => {
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.lAm), -1 !== this.sAm && this.aAm && this.hAm && Global_1.Global.BaseCharacter && this._Am(this.sAm, this.aAm, this.hAm)
         }
     }
     rro(e, t) {
@@ -141,9 +141,9 @@ class GuideEffectAssistant extends ControllerAssistantBase_1.ControllerAssistant
     }
     lro(e, t) {
         var i, s = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e);
-        s ? (i = (0, IComponent_1.getComponent)(s.ComponentsData, "SplineComponent")) ? (s = Vector_1.Vector.Create(s.Transform?.Pos.X ?? 0, s.Transform?.Pos.Y ?? 0, s.Transform?.Pos.Z ?? 0), i.Option.Type !== IComponent_1.ESplineType.Effect ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] SplineComponent配置类型不是Effect", ["SplineEntityId", e]) : (this.Joo = i.Option.CreateOption.Type, this.Joo === IComponent_1.EEffectSplineCreateMode.EquidistantPoint && (i = i.Option.CreateOption, this._0e = i.Space), Global_1.Global.BaseCharacter ? this.tDm(e, s, t) : (this.zAm = e, this.JAm = s, this.ZAm = t, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.eDm)))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到SplineComponent配置", ["SplineEntityId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到Spline Entity", ["SplineEntityId", e])
+        s ? (i = (0, IComponent_1.getComponent)(s.ComponentsData, "SplineComponent")) ? (s = Vector_1.Vector.Create(s.Transform?.Pos.X ?? 0, s.Transform?.Pos.Y ?? 0, s.Transform?.Pos.Z ?? 0), i.Option.Type !== IComponent_1.ESplineType.Effect ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] SplineComponent配置类型不是Effect", ["SplineEntityId", e]) : (this.Joo = i.Option.CreateOption.Type, this.Joo === IComponent_1.EEffectSplineCreateMode.EquidistantPoint && (i = i.Option.CreateOption, this._0e = i.Space), Global_1.Global.BaseCharacter ? this._Am(e, s, t) : (this.sAm = e, this.aAm = s, this.hAm = t, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.lAm)))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到SplineComponent配置", ["SplineEntityId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到Spline Entity", ["SplineEntityId", e])
     }
-    tDm(e, t, i) {
+    _Am(e, t, i) {
         var s = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(e, Global_1.Global.BaseCharacter.EntityId, 1),
             n = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(e);
         if (ObjectUtils_1.ObjectUtils.IsValid(n)) {

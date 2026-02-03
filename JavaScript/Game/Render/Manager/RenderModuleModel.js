@@ -47,7 +47,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase {
             2 === e ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DisableGlobalGITransition 1") : 2 === t && TimerSystem_1.TimerSystem.Delay(() => {
                 UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DisableGlobalGITransition 0")
             }, 500)
-        }, this.peg = new Set, this.nzf = new Set
+        }, this.ITg = new Set, this.xfg = new Set
     }
     GetCurrentKeyState(e) {
         return e === this.j1r ? this.W1r : 0
@@ -186,9 +186,9 @@ class RenderModuleModel extends ModelBase_1.ModelBase {
         return this.J1r(), this.F1r = [], this.V1r = new Map, this.H1r = new Map, this.j1r = void 0, this.W1r = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "清理BOSS战渲染模块"), RenderDataManager_1.RenderDataManager.Get().Destroy(), DebugDrawManager_1.DebugDrawManager.Destroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.Enl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Inl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.Yyn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSequenceCameraStatus, this.BPr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraModeChanged, this.cdu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGamePaused, this.imc), !0
     }
     OnLeaveLevel() {
-        this.peg.clear();
-        for (const e of this.nzf) this.peg.add(e);
-        return this.nzf.clear(), this.J1r(), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "BOSS战渲染模块离开关卡"), !0
+        this.ITg.clear();
+        for (const e of this.xfg) this.ITg.add(e);
+        return this.xfg.clear(), this.J1r(), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "BOSS战渲染模块离开关卡"), !0
     }
     J1r() {
         this.F1r = [], this.V1r = new Map, this.H1r = new Map, this.j1r = void 0, this.W1r = 0, this.$1r = 0
@@ -211,16 +211,16 @@ class RenderModuleModel extends ModelBase_1.ModelBase {
         ItemMaterialParameterCollectionController_1.ItemMaterialParameterCollectionController.UpdateMaterialParameterCollection(e, RenderDataManager_1.RenderDataManager.Get().GetSceneInteractionMaterialParameterCollection())
     }
     AddDependenciesNotMatchDataLayer(e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "DependenciesNotMatchDataLayerSet添加DataLayer", ["path", e]), this.nzf.add(e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "DependenciesNotMatchDataLayerSet添加DataLayer", ["path", e]), this.xfg.add(e)
     }
     IsDependenciesNotMatchDataLayer(e) {
-        return this.nzf.has(e)
+        return this.xfg.has(e)
     }
     RemoveDependenciesNotMatchDataLayer(e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "DependenciesNotMatchDataLayerSet移除DataLayer", ["path", e]), this.nzf.delete(e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "DependenciesNotMatchDataLayerSet移除DataLayer", ["path", e]), this.xfg.delete(e)
     }
     FlushTempDependenciesNotMatchDataLayers() {
-        for (const e of this.peg) this.nzf.add(e)
+        for (const e of this.ITg) this.xfg.add(e)
     }
 }
 exports.RenderModuleModel = RenderModuleModel;

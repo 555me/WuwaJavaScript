@@ -8,11 +8,13 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     UiManager_1 = require("../../../../Ui/UiManager"),
     ButtonItem_1 = require("../../../Common/Button/ButtonItem"),
+    LogReportDefine_1 = require("../../../LogReport/LogReportDefine"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     BattlePassController_1 = require("../BattlePassController");
 class BattlePassBackgroundPanelParam {
@@ -24,10 +26,13 @@ exports.BattlePassBackgroundPanelParam = BattlePassBackgroundPanelParam;
 class BattlePassBackgroundPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(), this.r2i = void 0, this.n2i = !1, this.s2i = void 0, this.a2i = void 0, this.h2i = () => {
-            UiManager_1.UiManager.OpenView("BattlePassBuyLevelView")
+            UiManager_1.UiManager.OpenView("BattlePassBuyLevelView");
+            var e = new LogReportDefine_1.OnBattlePassOperationLogEvent;
+            e.i_operation_type = 0, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
         }, this.l2i = () => {
-            var e = this.OpenParam;
-            ModelManager_1.ModelManager.BattlePassModel.PayButtonRedDotState = !1, UiManager_1.UiManager.OpenView("BattlePassPayView", e.WeaponObservers)
+            var e = this.OpenParam,
+                e = (ModelManager_1.ModelManager.BattlePassModel.PayButtonRedDotState = !1, UiManager_1.UiManager.OpenView("BattlePassPayView", e.WeaponObservers), new LogReportDefine_1.OnBattlePassOperationLogEvent);
+            e.i_operation_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
         }, this._2i = () => {
             this.n2i ? BattlePassController_1.BattlePassController.RequestTakeAllRewardResponse() : BattlePassController_1.BattlePassController.TryRequestTaskList(ModelManager_1.ModelManager.BattlePassModel.GetAllFinishedTask())
         }, this.ZGe = () => {

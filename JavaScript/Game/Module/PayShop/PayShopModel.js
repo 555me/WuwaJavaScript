@@ -216,6 +216,10 @@ class PayShopModel extends ModelBase_1.ModelBase {
         var o = this.uFi.get(e);
         o.IsLimitGoods() && (o.AddBoughtCount(t), o.IsSoldOut()) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GoodsSoldOut, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoods, e, o.PayShopId, o.GetTabId())
     }
+    UpdateActivityPayShopGoodsCount(e, t) {
+        e = this.uFi.get(e);
+        e.IsLimitGoods() && e.AddBoughtCount(t)
+    }
     GetNeedCheckGoods(e) {
         var t = [];
         for (const o of this.GetPayShopGoodsByTabType(e)) o.IsShowInShop() && (o.InUpdateTime() || o.InUnPermanentSellTime() || o.WillSell()) && t.push(o);
@@ -228,7 +232,7 @@ class PayShopModel extends ModelBase_1.ModelBase {
         return !1
     }
     CheckPayShopHasRedDot(e) {
-        if (1 === e) return ModelManager_1.ModelManager.MonthCardModel.GetPayButtonRedDotState();
+        if (1 === e) return ModelManager_1.ModelManager.MonthCardModel.GetPayButtonRedDotState() || ModelManager_1.ModelManager.WeekCardModel.GetWeekCardRedDotState();
         if (100 === e) return !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopRechargeRedDot, !1) && ModelManager_1.ModelManager.PayItemModel.HasBonusData();
         for (const t of this.GetPayShopTabIdList(e, !1))
             if (this.CheckPayShopTabHasRedDot(e, t) && PayShopDefine_1.payShopViewTabType.includes(e)) return !0;
@@ -246,7 +250,7 @@ class PayShopModel extends ModelBase_1.ModelBase {
         return !1
     }
     Hzl(e, t = 1) {
-        return !!this.GetPayShopTabIdList(e, !1).includes(t) && 1 === this.GetRecommendDataById(t).RecommendType && ModelManager_1.ModelManager.MonthCardModel.GetPayButtonRedDotState()
+        return !!this.GetPayShopTabIdList(e, !1).includes(t) && (1 === (e = this.GetRecommendDataById(t)).RecommendType ? ModelManager_1.ModelManager.MonthCardModel.GetPayButtonRedDotState() : 3 === e.RecommendType && ModelManager_1.ModelManager.WeekCardModel.GetWeekCardRedDotState())
     }
     ReadShopItemCheckFlag(e, t = 1) {
         let o = [],

@@ -11,21 +11,21 @@ const Log_1 = require("../../../Core/Common/Log"),
     LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowSpawnDestructibleActor extends LevelFlowActionBase_1.LevelFlowActionBase {
     constructor() {
-        super(...arguments), this.hHm = [], this.eTm = !1, this.E0 = 0
+        super(...arguments), this.F$m = [], this.cTm = !1, this.E0 = 0
     }
     Init(e, t, o) {
-        return this.hHm = e, this.eTm = t, this.E0 = o, this
+        return this.F$m = e, this.cTm = t, this.E0 = o, this
     }
     OnExecute() {
-        if (this.eTm) {
-            for (const a of this.hHm) LevelFlowResourceManager_1.LevelFlowResourceManager.ReleaseDestructibleActor(a);
+        if (this.cTm) {
+            for (const a of this.F$m) LevelFlowResourceManager_1.LevelFlowResourceManager.ReleaseDestructibleActor(a);
             this.FinishExecute(!0)
         } else {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0);
             if (e) {
                 var t = e.Entity.GetComponent(1);
                 if (t) {
-                    for (const s of this.hHm) {
+                    for (const s of this.F$m) {
                         var o = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(27, s.toString());
                         if (void 0 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "DestructibleId not found in DestructibleTable"), void this.FinishExecute(!1);
                         var i = Global_1.Global.BaseCharacter?.D_GetTransform(),
@@ -57,7 +57,7 @@ class LevelFlowSpawnDestructibleActor extends LevelFlowActionBase_1.LevelFlowAct
         }
     }
     LogExecuteInfo() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["EntityId", this.E0], ["DestructibleIdList", this.hHm.toString()])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["EntityId", this.E0], ["DestructibleIdList", this.F$m.toString()])
     }
 }
 exports.LevelFlowSpawnDestructibleActor = LevelFlowSpawnDestructibleActor;

@@ -30,9 +30,9 @@ class HonamiStorySettleSuccessView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e = this.OpenParam;
-        e && (this.xqe?.RefreshByData(e.DisplayItems, void 0, !0), this.GetText(1).SetText(e.TotalReward.toString()), this.GetItem(2).SetUIActive(e.IsNewRecord), this.c9m())
+        e && (this.xqe?.RefreshByData(e.DisplayItems, void 0, !0), this.GetText(1).SetText(e.TotalReward.toString()), this.GetItem(2).SetUIActive(e.IsNewRecord), this.Qjm())
     }
-    c9m() {
+    Qjm() {
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(2);
         AudioSystem_1.AudioSystem.PostEvent(e.AudioEvent)
     }

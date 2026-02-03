@@ -26,7 +26,7 @@ const UE = require("ue"),
     };
 class GamepadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.kgl = void 0, this.SPe = void 0, this.C$l = void 0, this.K$m = void 0, this.g$l = e => {
+        super(...arguments), this.kgl = void 0, this.SPe = void 0, this.C$l = void 0, this.JOm = void 0, this.g$l = e => {
             e && (this.C$l?.PlayLevelSequenceByName("BtnShow"), this.GetItem(1).SetUIActive(!0))
         }, this.$Wl = () => {
             var e = this.GetItem(3).bIsUIActive || this.GetItem(4).bIsUIActive || this.GetItem(5).bIsUIActive || this.GetItem(6).bIsUIActive || this.GetItem(8).bIsUIActive || this.GetItem(9).bIsUIActive;
@@ -37,7 +37,7 @@ class GamepadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
             10023 === e && t && RedDotController_1.RedDotController.BindRedDot("AdventureBattleButton", this.GetItem(4)), 10130 === e && t && RedDotController_1.RedDotController.BindRedDot("FunctionPhoneMsg", this.GetItem(9))
         }, this.stt = () => {
             ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.OnClickInstanceDungeonExitButton() : UiManager_1.UiManager.OpenView("FunctionView")
-        }, this.Lkf = () => {
+        }, this.E3f = () => {
             this.SPe?.StopSequenceByKey("Phone"), this.SPe?.PlayLevelSequenceByName("Phone")
         }
     }
@@ -61,10 +61,10 @@ class GamepadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
         super.Initialize(e), this.InitChildType(2), this.AddEvents(), this.BindRedDot(), this.kgl = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.C$l = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(0).RootUIComp), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     async InitializeAsync(e) {
-        this.K$m = new GamepadPhoneMessageButton_1.GamepadPhoneMessageButton, await this.K$m.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())
+        this.JOm = new GamepadPhoneMessageButton_1.GamepadPhoneMessageButton, await this.JOm.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())
     }
     Reset() {
-        super.Reset(), this.SPe?.Clear(), this.SPe = void 0, this.K$m?.Destroy(), this.K$m = void 0, this.RemoveEvents(), this.RemoveRedDot()
+        super.Reset(), this.SPe?.Clear(), this.SPe = void 0, this.JOm?.Destroy(), this.JOm = void 0, this.RemoveEvents(), this.RemoveRedDot()
     }
     BindRedDot() {
         ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? this.GetItem(1).SetUIActive(!1) : (RedDotController_1.RedDotController.BindRedDot("BattleViewMenu", this.GetItem(2), this.g$l), RedDotController_1.RedDotController.BindRedDot("ActivityEntrance", this.GetItem(3), this.g$l), ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && RedDotController_1.RedDotController.BindRedDot("AdventureBattleButton", this.GetItem(4), this.g$l), RedDotController_1.RedDotController.BindRedDot("BattleViewGachaButton", this.GetItem(5), this.g$l), RedDotController_1.RedDotController.BindRedDot("BattlePass", this.GetItem(6), this.g$l), RedDotController_1.RedDotController.BindRedDot("ActivityDirectTrainProEntry", this.GetItem(8), this.g$l), ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) && RedDotController_1.RedDotController.BindRedDot("FunctionPhoneMsg", this.GetItem(9), this.g$l))
@@ -73,32 +73,35 @@ class GamepadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
         ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (RedDotController_1.RedDotController.UnBindRedDot("BattleViewMenu"), RedDotController_1.RedDotController.UnBindRedDot("ActivityEntrance"), ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && RedDotController_1.RedDotController.UnBindRedDot("AdventureBattleButton"), RedDotController_1.RedDotController.UnBindRedDot("BattleViewGachaButton"), RedDotController_1.RedDotController.UnBindRedDot("BattlePass"), RedDotController_1.RedDotController.UnBindRedDot("ActivityDirectTrainProEntry"))
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneTipsClose, this.Lkf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneTipsClose, this.E3f)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneTipsClose, this.Lkf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneTipsClose, this.E3f)
     }
     OnShowBattleChildView() {
-        this.$Wl(), this.yQl(), this.XJf(), this.kgl?.PlayLevelSequenceByName("BtnShow")
+        this.$Wl(), this.yQl(), this.zpg(), this.kgl?.PlayLevelSequenceByName("BtnShow")
     }
     OnHideBattleChildView() {
-        this.YJf(), this.kgl?.PlayLevelSequenceByName("BtnHide")
+        this.Jpg(), this.kgl?.PlayLevelSequenceByName("BtnHide")
     }
     yQl() {
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(iconTypeSprite[Info_1.Info.InputControllerType]);
         this.SetTextureByPath(e, this.GetTexture(7))
     }
-    XJf() {
-        ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) && this.K$m?.OnShowGamepadTopPanel()
+    zpg() {
+        var e = !ModelManager_1.ModelManager.PhoneMsgModel.IsAllPhoneMsgRead(),
+            e = ModelManager_1.ModelManager.PhoneMsgModel.IsHasUnReceivedMsg() || e,
+            t = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
+        ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) && e && !t ? this.JOm?.OnShowGamepadTopPanel() : this.GetItem(9).SetUIActive(!1)
     }
-    YJf() {
-        ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) && this.K$m?.OnHideGamepadTopPanel()
+    Jpg() {
+        ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) && this.JOm?.OnHideGamepadTopPanel()
     }
     GetPanelItem(e) {
         if ("PhoneMsgButton" === e) return this.GetItem(9)
     }
     GetPhoneMsgButton() {
-        return this.K$m
+        return this.JOm
     }
 }
 exports.GamepadTopPanel = GamepadTopPanel;

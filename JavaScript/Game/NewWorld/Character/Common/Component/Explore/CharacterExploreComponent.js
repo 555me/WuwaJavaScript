@@ -24,33 +24,34 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     HOOK_SKILL_ID_MAP = new Set([100020, 100021, 100022, 200004, 210130, 100024, 210032]);
 let CharacterExploreComponent = class CharacterExploreComponent extends BaseExploreComponent_1.BaseExploreComponent {
     constructor() {
-        super(...arguments), this.yJl = void 0, this.SJl = void 0, this.p7f = void 0, this.k4r = !1, this.Unu = void 0, this.dpf = !1, this.orn = !0, this.rrn = !1, this.N4r = !1, this.G4r = !1, this.qKf = 0, this.OKf = 0, this.GKf = 0, this.FKf = 0, this.j4r = void 0, this.M6l = t => {
-            t.IsDriver && t.PassengerEntity === this.Entity && (this.dpf = !0, this.HighlightLogic?.HideHighlightExploreSkill(), this.OnExploreComponentDisable("主控角色进入载具"))
+        super(...arguments), this.yJl = void 0, this.SJl = void 0, this.Jeg = void 0, this.k4r = !1, this.Unu = void 0, this.Yyf = !1, this.orn = !0, this.rrn = !1, this.N4r = !1, this.G4r = !1, this.Nlg = 0, this.Vlg = 0, this.Hlg = 0, this.jlg = 0, this.j4r = void 0, this.M6l = t => {
+            t.IsDriver && t.PassengerEntity === this.Entity && (this.Yyf = !0, this.HighlightLogic?.HideHighlightExploreSkill(), this.OnExploreComponentDisable("主控角色进入载具"))
         }, this.E6l = t => {
-            t.IsDriver && t.PassengerEntity === this.Entity && (this.dpf = !1, this.OnExploreComponentEnable("主控角色离开载具"))
+            t.IsDriver && t.PassengerEntity === this.Entity && (this.Yyf = !1, this.OnExploreComponentEnable("主控角色离开载具"))
         }, this.fHe = (t, e) => {
-            this.dpf || (e?.Id === this.Entity.Id ? this.OnExploreComponentDisable("OnRoleGoDown") : t.Id === this.Entity.Id && this.OnExploreComponentEnable("OnRoleGoUp"))
+            this.Yyf || (e?.Id === this.Entity.Id ? this.OnExploreComponentDisable("OnRoleGoDown") : t.Id === this.Entity.Id && this.OnExploreComponentEnable("OnRoleGoUp"))
         }, this.a7r = () => {
-            this.N4r = !1, this.G4r = !1, ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn && (this.UpdateHookIconTag(!0, this.FocusTarget?.GetTagId(), "切换到钩锁技能且NeedAddTag为真时, 添加定点钩索可用标签"), this.UpdateHookIconHighlightTag(!0)) : (this.UpdateHookIconTag(!1, void 0, "切换到非钩锁技能时，删除定点钩索可用标签"), this.UpdateHookIconHighlightTag(!1), this.FocusTarget && (this.FocusTarget.ChangeHookPointState(0), this.FocusTarget = void 0))
-        }, this.S7f = () => {
-            this.FocusTarget && this.NextLegalExceptSkill ? this.FKf !== this.FocusTarget.Entity.Id && (this.FKf = this.FocusTarget.Entity.Id, this.N4r = !0, this.FocusTarget) && this.NeedChangeTargetState && this.FocusTarget.ChangeHookPointState(this.NextLegalExceptSkill ? 1 : 2) : (this.N4r = !1, this.FKf = 0, this.GKf = 0, this.n5r(0))
+            var t;
+            this.N4r = !1, this.G4r = !1, ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn && (this.UpdateHookIconTag(!0, this.FocusTarget?.GetTagId(), "切换到钩锁技能且NeedAddTag为真时, 添加定点钩索可用标签"), this.UpdateHookIconHighlightTag(!0, this.FocusTarget?.GetHighlightTagId())) : (t = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList)[t.length - 1] === GrapplingHookPointDefine_1.HOOK_VISION_ID ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "请求切换钩锁中忽略目标清除") : (this.UpdateHookIconTag(!1, void 0, "切换到非钩锁技能时，删除定点钩索可用标签"), this.UpdateHookIconHighlightTag(!1, void 0), this.FocusTarget && (this.FocusTarget.ChangeHookPointState(0), this.FocusTarget = void 0))
+        }, this.ttg = () => {
+            this.FocusTarget && this.FocusTargetLegalExceptSkill ? this.jlg !== this.FocusTarget.Entity.Id && (this.jlg = this.FocusTarget.Entity.Id, this.N4r = !0) : (this.N4r = !1, this.jlg = 0, this.Hlg = 0, this.n5r(0))
         }, this.s5r = (t, e, i) => {
-            (this.k4r = i) || (t ? (this.G4r = !0, this.j4r = e.GetComponent(1), this.OKf = e.Id) : (this.G4r = !1, this.j4r = void 0, this.OKf = 0, this.qKf = 0, this.n5r(1)))
+            (this.k4r = i) || (t ? (this.G4r = !0, this.j4r = e.GetComponent(1), this.Vlg = e.Id) : (this.G4r = !1, this.j4r = void 0, this.Vlg = 0, this.Nlg = 0, this.n5r(1)))
         }, this.ene = (t, e) => {
             const i = ModelManager_1.ModelManager.ExploreModel;
-            this.Unu.has(e) && (this.FocusTarget && this.NextLegalExceptSkill ? this.m5r(0) : this.G4r ? this.m5r(1) : (i.ResetExplodeSkillId(2, "OnCharSkillEnd"), e = i.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(e, t => {
-                i.AutoResetSkillFinished = !0
-            }, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] OnCharSkillEnd", ["NextTarget", this.FocusTarget], ["NextLegalExceptSkill", this.NextLegalExceptSkill], ["ManipulateFound", this.G4r], ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["TopLayerSkillId", i.GetTopLayerExplodeSkillId()]), this.NeedChangeTargetState = !0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene))
+            this.Unu.has(e) && (this.FocusTarget && this.FocusTargetLegalExceptSkill ? this.m5r(0) : this.G4r ? this.m5r(1) : (i.ResetExplodeSkillId(3, "OnCharSkillEnd"), e = i.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(e, t => {
+                i.AutoResetSkillFinished = !0, this.UpdateHookIconTag(!1, void 0, "(角色)钩锁技能结束且当前选中钩锁点无效, 删除定点钩索可用标签")
+            }, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] OnCharSkillEnd", ["FocusTarget", this.FocusTarget], ["FocusTargetLegalExceptSkill", this.FocusTargetLegalExceptSkill], ["ManipulateFound", this.G4r], ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["TopLayerSkillId", i.GetTopLayerExplodeSkillId()]), this.NeedChangeTargetState = !0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene))
         }
     }
     get NeedChangeTargetState() {
         return this.orn
     }
     set NeedChangeTargetState(t) {
-        (this.orn = t) && this.FocusTarget && this.FocusTarget.ChangeHookPointState(this.NextLegalExceptSkill ? 1 : 2)
+        (this.orn = t) && this.FocusTarget && this.FocusTarget.ChangeHookPointState(this.FocusTargetLegalExceptSkill ? 1 : 2)
     }
     OnStart() {
-        return this.LogKey = "(角色)探索组件", super.OnStart(), this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(68), this.SJl = this.Entity.GetComponent(69), this.p7f = this.Entity.GetComponent(105), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), !0
+        return this.LogKey = "(角色)探索组件", super.OnStart(), this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(70), this.SJl = this.Entity.GetComponent(71), this.Jeg = this.Entity.GetComponent(107), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), !0
     }
     OnEnd() {
         return super.OnEnd(), this.CheckDisableComponent() || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), this.OnExploreComponentDisable("OnEnd")), !0
@@ -68,32 +69,32 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         return this._5r(), !0
     }
     _5r() {
-        void 0 === this.yJl?.CurSelectedEntity && void 0 === this.SJl?.GetCurrentTarget && this.G4r && (this.G4r = !1, this.j4r = void 0, this.OKf = 0, this.qKf = 0), !this.FocusTarget?.Valid && this.N4r && (this.N4r = !1, this.FKf = 0, this.GKf = 0), (this.N4r || this.G4r) && (this.N4r !== this.G4r ? this.u5r() : this.c5r())
+        void 0 === this.yJl?.CurSelectedEntity && void 0 === this.SJl?.GetCurrentTarget && this.G4r && (this.G4r = !1, this.j4r = void 0, this.Vlg = 0, this.Nlg = 0), !this.FocusTarget?.Valid && this.N4r && (this.N4r = !1, this.jlg = 0, this.Hlg = 0), (this.N4r || this.G4r) && (this.N4r !== this.G4r ? this.u5r() : this.c5r())
     }
     u5r() {
-        this.N4r && this.FKf !== this.GKf && this.NextLegalExceptSkill ? (this.m5r(0), this.NeedChangeTargetState = !0) : this.G4r && this.OKf !== this.qKf && (this.m5r(1), this.NeedChangeTargetState = !1)
+        this.N4r && this.jlg !== this.Hlg && this.FocusTargetLegalExceptSkill ? (this.m5r(0), this.NeedChangeTargetState = !0) : this.G4r && this.Vlg !== this.Nlg && (this.m5r(1), this.NeedChangeTargetState = !1)
     }
     c5r() {
         var t, e, i;
-        this.k4r ? this.m5r(1) : (i = this.ActorComponent.ActorLocationProxy, e = this.FocusTarget.HookLocation, t = this.j4r.ActorLocationProxy, e = Vector_1.Vector.DistSquared(i, e), i = Vector_1.Vector.DistSquared(i, t), Math.abs(e - i) < Number.EPSILON || i < e ? (this.OKf !== this.qKf && this.m5r(1), this.NeedChangeTargetState = !1) : (this.FKf !== this.GKf && this.NextLegalExceptSkill && this.m5r(0), this.NeedChangeTargetState = !0))
+        this.k4r ? this.m5r(1) : (i = this.ActorComponent.ActorLocationProxy, e = this.FocusTarget.HookLocation, t = this.j4r.ActorLocationProxy, e = Vector_1.Vector.DistSquared(i, e), i = Vector_1.Vector.DistSquared(i, t), Math.abs(e - i) < Number.EPSILON || i < e ? (this.Vlg !== this.Nlg && this.m5r(1), this.NeedChangeTargetState = !1) : (this.jlg !== this.Hlg && this.FocusTargetLegalExceptSkill && this.m5r(0), this.NeedChangeTargetState = !0))
     }
     SetDataFromOldRole(t) {
-        t = t.Entity.GetComponent(56);
-        this.dpf = t.dpf, t.IsLockingTarget ? this.ForceLockTarget(t.FocusTarget, "上场角色继承下场角色锁定目标") : (this.FocusTarget = t.FocusTarget, this.FocusTargetLegal = t.FocusTargetLegal), this.PendingHighlightSkill = t.PendingHighlightSkill, t.HighlightLogic ? (this.HighlightLogic = t.HighlightLogic, t.HighlightLogic = void 0, this.HighlightLogic?.Init(this)) : this.InitHighlightHandle(), t.CurrentIconTagId && this.UpdateHookIconTag(!0, t.CurrentIconTagId, "上场角色继承下场角色Tag"), t.CurrentIconHighlightTagId && this.UpdateHookIconHighlightTag(!0)
+        t = t.Entity.GetComponent(58);
+        this.Yyf = t.Yyf, t.IsLockingTarget ? this.ForceLockTarget(t.FocusTarget, "上场角色继承下场角色锁定目标") : (this.FocusTarget = t.FocusTarget, this.FocusTargetLegal = t.FocusTargetLegal), this.PendingHighlightSkill = t.PendingHighlightSkill, t.HighlightLogic ? (this.HighlightLogic = t.HighlightLogic, t.HighlightLogic = void 0, this.HighlightLogic?.Init(this)) : this.InitHighlightHandle(), t.CurrentIconTagId && this.UpdateHookIconTag(!0, t.CurrentIconTagId, "上场角色继承下场角色Tag"), t.CurrentIconHighlightTagId && this.UpdateHookIconHighlightTag(!0, t.CurrentIconHighlightTagId)
     }
-    OnDetectedTargetChanged() {
-        this.S7f(), void 0 !== this.FocusTarget && this.NextLegalExceptSkill ? ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId !== GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn = !0 : this.FocusTargetLegal ? (this.UpdateHookIconTag(!0, this.FocusTarget?.GetTagId(), "(角色)当前选中的钩锁点有效"), this.UpdateHookIconHighlightTag(!0)) : (ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前选中的钩锁点无效，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1)) : (this.rrn = !1, ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前未选中点，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1)), this.p7f.OnDetectedTargetChanged()
+    OnDetectedTargetChanged(t, e) {
+        this.FocusTarget === t && e === this.FocusTargetLegal || (t?.Valid && t !== this.FocusTarget && t.ChangeHookPointState(0), this.FocusTarget?.Valid && this.NeedChangeTargetState && this.FocusTarget.ChangeHookPointState(this.FocusTargetLegalExceptSkill ? 1 : 2), this.ttg(), void 0 !== this.FocusTarget && this.FocusTargetLegalExceptSkill ? ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId !== GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn = !0 : this.FocusTargetLegal ? (this.UpdateHookIconTag(!0, this.FocusTarget?.GetTagId(), "(角色)当前选中的钩锁点有效"), this.UpdateHookIconHighlightTag(!0, this.FocusTarget?.GetHighlightTagId())) : (ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前选中的钩锁点无效，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1, void 0)) : (this.rrn = !1, ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前未选中点，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1, void 0)), this.Jeg.OnDetectedTargetChanged())
     }
     m5r(t) {
         let e = 0;
         switch (t) {
             case 0:
-                e = GrapplingHookPointDefine_1.HOOK_VISION_ID, this.GKf = this.FKf;
+                e = GrapplingHookPointDefine_1.HOOK_VISION_ID, this.Hlg = this.jlg;
                 break;
             case 1:
-                e = MANIPULATE_VISION_ID, this.qKf = this.OKf
+                e = MANIPULATE_VISION_ID, this.Nlg = this.Vlg
         }
-        this.d5r(e) && ((t = ModelManager_1.ModelManager.ExploreModel).CheckNeedChangeSkill(e, 2) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] TryChangeSkill", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", e], ["Id", this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest(e, void 0, !0), t.AutoResetSkillFinished = !1), t.SetExploreSkillId(e, 2, "角色探索组件自动切换技能"))
+        this.d5r(e) && ((t = ModelManager_1.ModelManager.ExploreModel).CheckNeedChangeSkill(e, 3) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] TryChangeSkill", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", e], ["Id", this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest(e, void 0, !0), t.AutoResetSkillFinished = !1), t.SetExploreSkillId(e, 3, "角色探索组件自动切换技能"))
     }
     n5r(t) {
         if (this.N4r) this.m5r(0), this.NeedChangeTargetState = !0;
@@ -112,12 +113,13 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
                         EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene)
                     }
                 } else {
-                    e.ResetExplodeSkillId(2, "CheckExit");
+                    e.ResetExplodeSkillId(3, "CheckExit");
                     t = e.GetTopLayerExplodeSkillId();
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] CheckExit", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", t], ["Id", this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest(t, t => {
                         e.AutoResetSkillFinished = !0
                     }, !0), this.NeedChangeTargetState = !0
                 }
+            else e.AutoResetSkillFinished = !0
         }
     }
     d5r(t) {
@@ -128,5 +130,5 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         return !!this.SkillComponent.CurrentSkill && (e = this.SkillComponent.CurrentSkill.SkillId, !(0 !== t || !HOOK_SKILL_ID_MAP.has(e)) || !(1 !== t || !MANIPULATE_SKILL_ID_MAP.has(e)))
     }
 };
-CharacterExploreComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(56)], CharacterExploreComponent), exports.CharacterExploreComponent = CharacterExploreComponent;
+CharacterExploreComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(58)], CharacterExploreComponent), exports.CharacterExploreComponent = CharacterExploreComponent;
 //# sourceMappingURL=CharacterExploreComponent.js.map

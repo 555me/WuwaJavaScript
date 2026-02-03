@@ -29,16 +29,16 @@ class ActivityMapExploreController extends ActivityControllerBase_1.ActivityCont
         return this.Data = new ActivityMapExploreData_1.ActivityMapExploreData, this.Data
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(18377, e => {
+        Net_1.Net.Register(17663, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "stc", ["", e]), this.Data.UpdateTaskState(e.E$s), this.rqc()
         })
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(18377)
+        Net_1.Net.UnRegister(17663)
     }
     async RequestGetReward(e) {
         var t;
-        this.pct || ((t = new Protocol_1.Aki.Protocol.atc).gps = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "atc", ["", t]), this.pct = !0, e = await Net_1.Net.CallAsync(19061, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "htc", ["", e]), e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19061), this.pct = !1)
+        this.pct || ((t = new Protocol_1.Aki.Protocol.atc).gps = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "atc", ["", t]), this.pct = !0, e = await Net_1.Net.CallAsync(23058, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "htc", ["", e]), e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23058), this.pct = !1)
     }
     rqc() {
         this.Data?.Id && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Data.Id)

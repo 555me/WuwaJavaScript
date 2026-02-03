@@ -14,8 +14,7 @@ class RegionalTerminalActivityData extends RegionalTerminalGameplayData_1.Region
         this.b4c && this.GetShowState() ? (this.b4c.CanPreOpen() && !this.b4c.IsUnLock() ? ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.b4c.Id) : ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.b4c), e?.(!0)) : e?.(!1)
     }
     BarFunction() {
-        var e;
-        this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView(this.Id) : (e = this.GetGameplayConfig()).AreaForbiddenTips && !ModelManager_1.ModelManager.RegionalTerminalModel.CheckGameplayAreaAvailable(this.Id) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e.AreaForbiddenTips) : this.TerminalFunction()
+        this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView(this.Id) : this.TerminalFunction()
     }
     GetShowState() {
         return ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(this.GameplayId)

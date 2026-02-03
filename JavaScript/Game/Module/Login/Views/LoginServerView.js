@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.LoginServerView = void 0;
 const UE = require("ue"),
+    LauncherNetworkDetectionController_1 = require("../../../../Launcher/NetworkDetection/LauncherNetworkDetectionController"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
@@ -12,13 +13,13 @@ const UE = require("ue"),
     LoginServerItem_1 = require("./LoginServerItem");
 class LoginServerView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.TSi = void 0, this.LSi = (e, t, i) => {
+        super(...arguments), this.xqe = void 0, this.TSi = void 0, this.LSi = (e, t, r) => {
             return new LoginServerItem_1.LoginServerItem
         }, this.DSi = () => {
             this.CloseMe()
         }, this.RSi = () => {
             var e = ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData;
-            ModelManager_1.ModelManager.LoginServerModel.CurrentSelectServerData = e, ModelManager_1.ModelManager.LoginModel.SetServerName(e.name), ModelManager_1.ModelManager.LoginModel.SetServerIp(e.ip, 3), ModelManager_1.ModelManager.LoginModel.SetServerId(e.id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnConfirmServerItem), this.CloseMe()
+            ModelManager_1.ModelManager.LoginServerModel.CurrentSelectServerData = e, ModelManager_1.ModelManager.LoginModel.SetServerName(e.name), ModelManager_1.ModelManager.LoginModel.SetServerIp(e.ip, 3), ModelManager_1.ModelManager.LoginModel.SetServerId(e.id), LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.LoginNetworkDetectionConfig = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnConfirmServerItem), this.CloseMe()
         }, this.aSi = () => {
             if (this.xqe)
                 for (let e = 0; e < this.xqe.GetScrollItemCount(); e++)(this.xqe?.GetScrollItemFromIndex(e))?.UpdatePlayerInfo()
@@ -54,13 +55,13 @@ class LoginServerView extends UiViewBase_1.UiViewBase {
         this.GetUIDynScrollViewComponent(2).ScrollToItemIndex(e)
     }
     ASi(t) {
-        let i = 0;
-        var r = t.length;
-        for (let e = 0; e < r; e++)
+        let r = 0;
+        var i = t.length;
+        for (let e = 0; e < i; e++)
             if (ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData === t[e]) {
-                i = e;
+                r = e;
                 break
-            } return i
+            } return r
     }
     OnBeforeDestroy() {
         this.xqe.ClearChildren(), this.xqe = void 0

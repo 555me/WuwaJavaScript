@@ -37,6 +37,9 @@ class LordGymEntrance {
     get LordChangeMaterialController() {
         return this.lordchangematerialcontroller()
     }
+    get LordStartMaterialController() {
+        return this.lordstartmaterialcontroller()
+    }
     get LordIdleMaterialController() {
         return this.lordidlematerialcontroller()
     }
@@ -145,27 +148,32 @@ class LordGymEntrance {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    lordidlematerialcontroller(t) {
+    lordstartmaterialcontroller(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    isgroup() {
-        var t = this.J7.__offset(this.z7, 26);
-        return !!t && !!this.J7.readInt8(this.z7 + t)
-    }
-    lorduisceneeffect(t) {
-        var i = this.J7.__offset(this.z7, 28),
+    lordidlematerialcontroller(t) {
+        var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    standanim(t) {
+    isgroup() {
+        var t = this.J7.__offset(this.z7, 28);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    lorduisceneeffect(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    standanim(t) {
+        var i = this.J7.__offset(this.z7, 32),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     isdebug() {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

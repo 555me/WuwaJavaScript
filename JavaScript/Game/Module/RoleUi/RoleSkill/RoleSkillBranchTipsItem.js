@@ -11,14 +11,14 @@ const UE = require("ue"),
     RoleSkillBranchTipsContentItem_1 = require("./RoleSkillBranchTipsContentItem");
 class RoleSkillBranchTipsItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.AZs = void 0, this.SPe = void 0, this.uXf = !1, this.Bqe = () => new RoleSkillBranchTipsContentItem_1.RoleSkillBranchTipsContentItem, this.owt = e => {
+        super(...arguments), this.AZs = void 0, this.SPe = void 0, this.p_g = !1, this.Bqe = () => new RoleSkillBranchTipsContentItem_1.RoleSkillBranchTipsContentItem, this.owt = e => {
             "Start" === e && this.GetRootItem().SetUIActive(!0)
         }, this.yct = e => {
             "Close" === e && this.GetRootItem().SetUIActive(!1)
         }
     }
     get IsTipsVisible() {
-        return this.uXf
+        return this.p_g
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -45,7 +45,7 @@ class RoleSkillBranchTipsItem extends UiPanelBase_1.UiPanelBase {
         this.AZs.RefreshByData(s)
     }
     SetTipsVisible(e, i = !0) {
-        this.uXf = e, i ? (this.SPe.StopCurrentSequence(!1, !0), e ? this.SPe.PlayLevelSequenceByName("Start") : this.SPe.PlayLevelSequenceByName("Close")) : this.GetRootItem().SetUIActive(e)
+        this.p_g = e, i ? (this.SPe.StopCurrentSequence(!1, !0), e ? this.SPe.PlayLevelSequenceByName("Start") : this.SPe.PlayLevelSequenceByName("Close")) : this.GetRootItem().SetUIActive(e)
     }
 }
 exports.RoleSkillBranchTipsItem = RoleSkillBranchTipsItem;

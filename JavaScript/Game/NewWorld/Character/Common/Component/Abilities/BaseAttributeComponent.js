@@ -38,7 +38,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         super(...arguments), this.BaseValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX), this.CurrentValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX), this.ModifierLists = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX), this.BoundsLockerMap = new Map, this.CreatureDataComponent = void 0, this.BuffComponent = void 0, this.CurrentValueListenerMap = new Map, this.AnyCurrentValueListenerSet = new Set
     }
     OnInit() {
-        return super.OnInit(), this.CreatureDataComponent = this.Entity.CheckGetComponent(0), this.BuffComponent = this.Entity.GetComponent(220), !0
+        return super.OnInit(), this.CreatureDataComponent = this.Entity.CheckGetComponent(0), this.BuffComponent = this.Entity.GetComponent(222), !0
     }
     OnCreate() {
         for (let t = 0; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; ++t) this.BaseValues[t] = 0;
@@ -53,7 +53,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         if (CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.has(t) || CharacterAttributeTypes_1.attrsAutoRecoverMaxMap.has(t)) return !0;
         switch (t) {
             case CharacterAttributeTypes_1.EAttributeId.Proto_Tough:
-            case CharacterAttributeTypes_1.EAttributeId.RIm:
+            case CharacterAttributeTypes_1.EAttributeId.jIm:
                 return !0;
             default:
                 return CharacterAttributeTypes_1.specialEnergyIds.includes(t) ? !this.BuffComponent || this.BuffComponent.HasBuffAuthority() : !1
@@ -61,7 +61,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         return !1
     }
     IsLocalAttribute(t) {
-        return t === CharacterAttributeTypes_1.EAttributeId.RIm || !!CharacterAttributeTypes_1.specialEnergyIds.includes(t) && (!this.BuffComponent || this.BuffComponent.HasBuffAuthority())
+        return t === CharacterAttributeTypes_1.EAttributeId.jIm || !!CharacterAttributeTypes_1.specialEnergyIds.includes(t) && (!this.BuffComponent || this.BuffComponent.HasBuffAuthority())
     }
     SetBaseValue(e, r) {
         if (this.IsWritableAttribute(e)) {
@@ -136,7 +136,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
                 case 4:
                 case 9: {
                     let t = n.SnapshotSource;
-                    void 0 === t && (t = AbilityUtils_1.AbilityUtils.GetAttrValue(0 === n.SourceEntity ? this : ModelManager_1.ModelManager.CreatureModel.GetEntity(n.SourceEntity)?.Entity?.GetComponent(182), n.SourceAttributeId, n.SourceCalculationType));
+                    void 0 === t && (t = AbilityUtils_1.AbilityUtils.GetAttrValue(0 === n.SourceEntity ? this : ModelManager_1.ModelManager.CreatureModel.GetEntity(n.SourceEntity)?.Entity?.GetComponent(184), n.SourceAttributeId, n.SourceCalculationType));
                     var o = n.Min;
                     if (o && (t -= o) <= 0) break;
                     o = n.Ratio;
@@ -321,5 +321,5 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         }), s
     }
 };
-BaseAttributeComponent.ModifierHandleGenerator = 100, BaseAttributeComponent.s__ = Stats_1.Stat.Create("BaseAttributeComponent.UpdateCurrentValue", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.a__ = Stats_1.Stat.Create("BaseAttributeComponent.AddModifier", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.h__ = Stats_1.Stat.Create("BaseAttributeComponent.RemoveModifier", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.l__ = Stats_1.Stat.Create("BaseAttributeComponent.EvaluateModifiers", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.___ = Stats_1.Stat.Create("BaseAttributeComponent.AutoRecoverAttr", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.c__ = Stats_1.Stat.Create("BaseAttributeComponent.DispatchCurrentValueEvent", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.pbr = new Map, BaseAttributeComponent.vbr = Stats_1.Stat.Create("AnyCurrentAttr event", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent = BaseAttributeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(181)], BaseAttributeComponent), exports.BaseAttributeComponent = BaseAttributeComponent;
+BaseAttributeComponent.ModifierHandleGenerator = 100, BaseAttributeComponent.s__ = Stats_1.Stat.Create("BaseAttributeComponent.UpdateCurrentValue", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.a__ = Stats_1.Stat.Create("BaseAttributeComponent.AddModifier", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.h__ = Stats_1.Stat.Create("BaseAttributeComponent.RemoveModifier", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.l__ = Stats_1.Stat.Create("BaseAttributeComponent.EvaluateModifiers", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.___ = Stats_1.Stat.Create("BaseAttributeComponent.AutoRecoverAttr", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.c__ = Stats_1.Stat.Create("BaseAttributeComponent.DispatchCurrentValueEvent", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent.pbr = new Map, BaseAttributeComponent.vbr = Stats_1.Stat.Create("AnyCurrentAttr event", StatDefine_1.BATTLESTAT_GROUP), BaseAttributeComponent = BaseAttributeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(183)], BaseAttributeComponent), exports.BaseAttributeComponent = BaseAttributeComponent;
 //# sourceMappingURL=BaseAttributeComponent.js.map

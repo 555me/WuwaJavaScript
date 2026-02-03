@@ -39,22 +39,20 @@ class ConsumeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
                     l.BottomTextId = "VisionLevel", l.BottomTextParameter = [d.GetPhantomLevel()], l.VisionFetterGroupId = d.GetFetterGroupId(), void this.Apply(l)
                 } else if (2 === i) {
                     d = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(n);
-                    if (d) {
-                        const l = {
-                            Type: 4,
-                            Data: e,
-                            ItemConfigId: r,
-                            BottomTextId: "Text_LevelShow_Text",
-                            BottomTextParameter: [d.GetLevel()],
-                            StarLevel: a.QualityId,
-                            Level: d.GetResonanceLevel(),
-                            ReduceButtonInfo: {
-                                IsVisible: !0,
-                                LongPressConfigId: 1
-                            }
-                        };
-                        this.Apply(l)
-                    }
+                    const l = {
+                        Type: 4,
+                        Data: e,
+                        ItemConfigId: r,
+                        BottomTextId: "Text_LevelShow_Text",
+                        BottomTextParameter: [d.GetLevel()],
+                        StarLevel: a.QualityId,
+                        Level: d.GetResonanceLevel(),
+                        ReduceButtonInfo: {
+                            IsVisible: !0,
+                            LongPressConfigId: 1
+                        }
+                    };
+                    void this.Apply(l)
                 } else {
                     const l = {
                         Type: 4,

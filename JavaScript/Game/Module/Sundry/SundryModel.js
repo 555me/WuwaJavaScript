@@ -9,16 +9,16 @@ const Info_1 = require("../../../Core/Common/Info"),
     EventSystem_1 = require("../../Common/Event/EventSystem");
 class SundryModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.AccountGmId = 0, this.SceneCheckOn = !1, this.RoleMoveDebugLogOn = !1, this.RoleFallingDebugLogOn = !1, this.GuideTriggerName = "", this.GmBlueprintGmIsOpen = !1, this.GmBlueprintGmWinDebugIsOpen = !1, this.CurrentGmRunState = !1, this.RunningGmName = "", this.CanOpenGmView = !1, this.IsBlockTips = !1, this.gDm = new Set, this.ModuleDebugLevelMap = new Map, this.TipsActorDataMap = void 0, this.TipsSplineActorDataMap = void 0
+        super(...arguments), this.AccountGmId = 0, this.SceneCheckOn = !1, this.RoleMoveDebugLogOn = !1, this.RoleFallingDebugLogOn = !1, this.GuideTriggerName = "", this.GmBlueprintGmIsOpen = !1, this.GmBlueprintGmWinDebugIsOpen = !1, this.CurrentGmRunState = !1, this.RunningGmName = "", this.CanOpenGmView = !1, this.IsBlockTips = !1, this.ZAm = new Set, this.ModuleDebugLevelMap = new Map, this.TipsActorDataMap = void 0, this.TipsSplineActorDataMap = void 0
     }
     SetBlockTpDungeon(e, t) {
-        e ? this.gDm.add(t) : this.gDm.delete(t)
+        e ? this.ZAm.add(t) : this.ZAm.delete(t)
     }
     ForceSetBlockTpDungeon(e) {
-        e ? this.gDm.add(2) : this.gDm.clear()
+        e ? this.ZAm.add(2) : this.ZAm.clear()
     }
     IsBlockTpDungeon() {
-        return 0 < this.gDm.size
+        return 0 < this.ZAm.size
     }
     ChangeModuleDebugLevel(e, t) {
         0 < t ? this.ModuleDebugLevelMap.set(e, t) : this.ModuleDebugLevelMap.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeModuleDebugLevel, e, t)

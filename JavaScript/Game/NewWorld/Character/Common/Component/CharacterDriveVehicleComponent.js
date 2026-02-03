@@ -54,7 +54,7 @@ const motorHandIkConfigsForRoleTypes = new Map([
 ]);
 let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.MoveComp = void 0, this.UnifiedStateComp = void 0, this.TagComp = void 0, this.BuffComp = void 0, this.UeMovementComp = void 0, this.VehicleInfo = void 0, this.zxf = void 0, this.AttachOffset = Vector_1.Vector.Create(), this.SeatReletiveTrans = Transform_1.Transform.Create(), this.HasWaterEffect = !0, this.PreEnterEffectTime = 0, this.WaitPreEnterEffectHandle = void 0, this.IsLeavingVehicle = !1, this.WasLeavePerformFinish = !1, this.LeavePerformEndPromise = void 0, this.UeMovementCompDisableHandle = 0, this.EntityHandle = void 0, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpTrans = Transform_1.Transform.Create(), this.TmpTrans2 = Transform_1.Transform.Create(), this.TmpTrans3 = Transform_1.Transform.Create(), this.CacheHandIk = [new HoldingHandsUtils_1.IkTarget, new HoldingHandsUtils_1.IkTarget], this.IsAttachToMoveSceneItem = !1, this.aGf = 0, this.OnEnterVehicleWrapper = e => {
+        super(...arguments), this.ActorComp = void 0, this.MoveComp = void 0, this.UnifiedStateComp = void 0, this.TagComp = void 0, this.BuffComp = void 0, this.UeMovementComp = void 0, this.VehicleInfo = void 0, this.NFf = void 0, this.AttachOffset = Vector_1.Vector.Create(), this.SeatReletiveTrans = Transform_1.Transform.Create(), this.HasWaterEffect = !0, this.PreEnterEffectTime = 0, this.WaitPreEnterEffectHandle = void 0, this.IsLeavingVehicle = !1, this.WasLeavePerformFinish = !1, this.LeavePerformEndPromise = void 0, this.UeMovementCompDisableHandle = 0, this.EntityHandle = void 0, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpTrans = Transform_1.Transform.Create(), this.TmpTrans2 = Transform_1.Transform.Create(), this.TmpTrans3 = Transform_1.Transform.Create(), this.CacheHandIk = [new HoldingHandsUtils_1.IkTarget, new HoldingHandsUtils_1.IkTarget], this.IsAttachToMoveSceneItem = !1, this.p6f = 0, this.OnEnterVehicleWrapper = e => {
             this.OnEnterVehicle(e)
         }, this.OnLeaveVehicleWrapper = e => {
             this.OnLeaveVehicle(e)
@@ -67,7 +67,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         }, this.OnMoveRide = e => {
             var t;
             this.MoveComp && this.ActorComp?.Actor.GetAttachRootParentActor()?.IsValid() && (t = this.ActorComp?.Actor.CharacterMovement?.RootMotionParams)?.bHasRootMotion && "Motorcycle" !== this.VehicleInfo?.VehicleType && (this.TmpVector1.FromUeVector(this.MoveComp.CharacterMovement.Velocity), this.TmpVector1.MultiplyEqual(e), this.TmpVector1.ContainsNaN() ? (this.TmpVector2.FromUeVector(t.RootMotionTransform.GetLocation()), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[OnMoveRide] RootMotion计算存在NAN", ["WorldOffset", this.TmpVector1], ["RootMotionOffset", this.TmpVector2])) : (this.ActorComp.SetForbidSettingLocAndRot(!1, 0), this.ActorComp.AddActorWorldOffset(this.TmpVector1.ToUeVector(), "OnMoveRide", this.ShouldMoveSweep()), this.ActorComp.SetForbidSettingLocAndRot(!0, 0), this.ActorComp.ResetAllCachedTime()))
-        }, this.iVf = (e, t) => {
+        }, this.WQf = (e, t) => {
             this.EnableUeMovementComp(t, "OnEnableUeMovementTagChanged")
         }
     }
@@ -105,22 +105,22 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         return !(!this.IsVehicleType("Gongduola") && !this.IsVehicleType("AutoMoveGongduola"))
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(3), this.MoveComp = this.Entity.GetComponent(46), this.UnifiedStateComp = this.Entity.GetComponent(109), this.TagComp = this.Entity.GetComponent(215), this.BuffComp = this.Entity.GetComponent(220), this.UeMovementComp = this.Entity.GetComponent(122), this.EntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRide, this.OnMoveRide), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportChangleLocation), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicleWrapper), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicleWrapper), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged, this.OnRoleGameplayAnimInstChanged), this.CacheHandIk = [new HoldingHandsUtils_1.IkTarget, new HoldingHandsUtils_1.IkTarget], !0
+        return this.ActorComp = this.Entity.GetComponent(3), this.MoveComp = this.Entity.GetComponent(48), this.UnifiedStateComp = this.Entity.GetComponent(111), this.TagComp = this.Entity.GetComponent(217), this.BuffComp = this.Entity.GetComponent(222), this.UeMovementComp = this.Entity.GetComponent(124), this.EntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRide, this.OnMoveRide), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportChangleLocation), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicleWrapper), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicleWrapper), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged, this.OnRoleGameplayAnimInstChanged), this.CacheHandIk = [new HoldingHandsUtils_1.IkTarget, new HoldingHandsUtils_1.IkTarget], !0
     }
     OnPostActivate() {
         ControllerHolder_1.ControllerHolder.VehicleController.OnCharacterEnable(this.Entity)
     }
     OnEnd() {
-        return this.zxf = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRide, this.OnMoveRide), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportChangleLocation), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicleWrapper), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicleWrapper), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged, this.OnRoleGameplayAnimInstChanged), this.VehicleInfo && (this.VehicleInfo.VehicleEntity?.GetComponent(246))?.Leave(this.Entity, 1), !0
+        return this.NFf = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRide, this.OnMoveRide), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportChangleLocation), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicleWrapper), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicleWrapper), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged, this.OnRoleGameplayAnimInstChanged), this.VehicleInfo && (this.VehicleInfo.VehicleEntity?.GetComponent(246))?.Leave(this.Entity, 1), !0
     }
     OnTick(e) {
-        this.VehicleInfo && (this.VehicleEntity?.Active ? this.aGf = 0 : (this.aGf += e, this.aGf > VEHICLE_DISABLE_TIME_LENGTH_THRESHOLD && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "座驾长时间处于非激活状态，脱离乘坐", ["Actor", this.ActorComp?.Actor.GetName()], ["Vehicle", this.VehicleEntity?.GetComponent(247)?.Actor.GetName()]), (e = this.VehicleEntity?.GetComponent(246)) ? e.TryLeaveAtOnce(this.Entity, 0, "EnterDisableVehicle") : this.OnLeaveVehicle(this.VehicleInfo))))
+        this.VehicleInfo && (this.VehicleEntity?.Active ? this.p6f = 0 : (this.p6f += e, this.p6f > VEHICLE_DISABLE_TIME_LENGTH_THRESHOLD && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "座驾长时间处于非激活状态，脱离乘坐", ["Actor", this.ActorComp?.Actor.GetName()], ["Vehicle", this.VehicleEntity?.GetComponent(247)?.Actor.GetName()]), (e = this.VehicleEntity?.GetComponent(246)) ? e.TryLeaveAtOnce(this.Entity, 0, "EnterDisableVehicle") : this.OnLeaveVehicle(this.VehicleInfo))))
     }
     OnEnterVehicle(e) {
-        this.VehicleInfo = e, this.MoveComp.IsSpecialMove = !0, this.MoveComp.NeedRootMotionWhenAttached = !0, gongduolaTypes.has(this.VehicleType) && this.SetWaterEffect(!1), this.EnterVehiclePerform(e), this.ListenAutoLeave(), this.RegisterExtraFollow(e), this.TryDisableUeMovementComp(), "Motorcycle" === e.VehicleType && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsSupportedAFME && GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableAFME("RotationMovingOnMobile"), "Motorcycle" === e.VehicleType && Platform_1.Platform.IsPcOrGamepadPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroDisableToonVelocity 1"), "Gongduola" !== this.VehicleType && "AutoMoveGongduola" !== this.VehicleType || e.IsRolePassenger(!0) && this.ReplaceExploreSkillForGongduola(), "Motorcycle" === e.VehicleType && this.IsDriver ? (e = this.ActorComp.CreatureData.GetRoleConfig()?.RoleBody, this.zxf = e ? motorHandIkConfigsForRoleTypes.get(e) : void 0) : this.zxf = void 0
+        this.VehicleInfo = e, this.MoveComp.IsSpecialMove = !0, this.MoveComp.NeedRootMotionWhenAttached = !0, gongduolaTypes.has(this.VehicleType) && this.SetWaterEffect(!1), this.EnterVehiclePerform(e), this.ListenAutoLeave(), this.RegisterExtraFollow(e), this.TryDisableUeMovementComp(), "Motorcycle" === e.VehicleType && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsSupportedAFME && GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableAFME("RotationMovingOnMobile"), "Motorcycle" === e.VehicleType && Platform_1.Platform.IsPcOrGamepadPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroDisableToonVelocity 1"), "Gongduola" !== this.VehicleType && "AutoMoveGongduola" !== this.VehicleType || e.IsRolePassenger(!0) && this.ReplaceExploreSkillForGongduola(), "Motorcycle" === e.VehicleType && this.IsDriver ? (e = this.ActorComp.CreatureData.GetRoleConfig()?.RoleBody, this.NFf = e ? motorHandIkConfigsForRoleTypes.get(e) : void 0) : this.NFf = void 0
     }
     async OnLeaveVehicle(e) {
-        this.zxf = void 0, this.UnregisterExtraFollow(e), "Gongduola" !== this.VehicleType && "AutoMoveGongduola" !== this.VehicleType || e.IsRolePassenger(!0) && this.ResetExploreSkillForGongduola(), this.LeavePerformEndPromise = new GameModePromise_1.GameModePromise, this.LeaveVehiclePerform(e), this.RemoveListenAutoLeave(), this.WasLeavePerformFinish || (e = this.ActorComp?.CreatureData.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "等待离开载具表现(开始)", ["PbDataId", e]), await this.LeavePerformEndPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "等待离开载具表现(完成)", ["PbDataId", e])), this.WasLeavePerformFinish = !1, this.LeavePerformEndPromise = void 0, this.VehicleInfo = void 0, this.MoveComp.IsSpecialMove = !1, this.IsAttachToMoveSceneItem || (this.MoveComp.NeedRootMotionWhenAttached = !1), gongduolaTypes.has(this.VehicleType) && this.SetWaterEffect(!0), this.TryEnableUeMovementComp(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsSupportedAFME && GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableAFME("RotationMovingOnMobile"), Platform_1.Platform.IsPcOrGamepadPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroDisableToonVelocity 0")
+        this.NFf = void 0, this.UnregisterExtraFollow(e), "Gongduola" !== this.VehicleType && "AutoMoveGongduola" !== this.VehicleType || e.IsRolePassenger(!0) && this.ResetExploreSkillForGongduola(), this.LeavePerformEndPromise = new GameModePromise_1.GameModePromise, this.LeaveVehiclePerform(e), this.RemoveListenAutoLeave(), this.WasLeavePerformFinish || (e = this.ActorComp?.CreatureData.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "等待离开载具表现(开始)", ["PbDataId", e]), await this.LeavePerformEndPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "等待离开载具表现(完成)", ["PbDataId", e])), this.WasLeavePerformFinish = !1, this.LeavePerformEndPromise = void 0, this.VehicleInfo = void 0, this.MoveComp.IsSpecialMove = !1, this.IsAttachToMoveSceneItem || (this.MoveComp.NeedRootMotionWhenAttached = !1), gongduolaTypes.has(this.VehicleType) && this.SetWaterEffect(!0), this.TryEnableUeMovementComp(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsSupportedAFME && GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableAFME("RotationMovingOnMobile"), Platform_1.Platform.IsPcOrGamepadPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroDisableToonVelocity 0")
     }
     EnterVehiclePerform(e) {
         this.PreEnterVehiclePerform(e), 0 < this.PreEnterEffectTime ? this.WaitPreEnterEffectHandle = TimerSystem_1.TimerSystem.Delay(() => {
@@ -128,10 +128,10 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         }, this.PreEnterEffectTime * MathUtils_1.MathUtils.SecondToMillisecond) : (this.ChangeCurrentState(), this.AttachAndSetPassengerTransform(), this.PostEnterVehiclePerform(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAfterAttachVehicle, e))
     }
     LeaveVehiclePerform(e) {
-        this.WaitPreEnterEffectHandle && (TimerSystem_1.TimerSystem.Remove(this.WaitPreEnterEffectHandle), this.WaitPreEnterEffectHandle = void 0, this.AttachAndSetPassengerTransform()), this.TagComp?.HasTag(-648310348) || this.ActorComp.Actor.K2_DetachFromActor(1, 1, 1), this.IsAttachToMoveSceneItem && (e = e.VehicleEntity?.GetComponent(212)?.Owner) && this.ActorComp.Actor.K2_AttachToActor(e, void 0, 1, 1, 1, !0), this.SeatReletiveTrans.Reset(), this.RestoreState(), this.ActorComp.SetForbidSettingLocAndRot(!1, 0), this.WasLeavePerformFinish = !0, this.LeavePerformEndPromise.SetResult(!0)
+        this.WaitPreEnterEffectHandle && (TimerSystem_1.TimerSystem.Remove(this.WaitPreEnterEffectHandle), this.WaitPreEnterEffectHandle = void 0, this.AttachAndSetPassengerTransform()), this.TagComp?.HasTag(-648310348) || this.ActorComp.Actor.K2_DetachFromActor(1, 1, 1), this.IsAttachToMoveSceneItem && (e = e.VehicleEntity?.GetComponent(214)?.Owner) && this.ActorComp.Actor.K2_AttachToActor(e, void 0, 1, 1, 1, !0), this.SeatReletiveTrans.Reset(), this.RestoreState(), this.ActorComp.SetForbidSettingLocAndRot(!1, 0), this.WasLeavePerformFinish = !0, this.LeavePerformEndPromise.SetResult(!0)
     }
     ChangeCurrentState() {
-        this.ActorComp.ClearInput(), this.MoveComp.StopMoveNew(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeAttachVehicle), this.ShouldDisableMoveSync() && this.Entity.GetComponent(70)?.SetEnableMovementSync(!1, "CharDriveVehicleComp.ChangeCurrentState"), this.Entity.GetComponent(186)?.ConsumeRootMotion(), this.ActorComp.Actor.KuroSetMovementMode({
+        this.ActorComp.ClearInput(), this.MoveComp.StopMoveNew(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeAttachVehicle), this.ShouldDisableMoveSync() && this.Entity.GetComponent(72)?.SetEnableMovementSync(!1, "CharDriveVehicleComp.ChangeCurrentState"), this.Entity.GetComponent(188)?.ConsumeRootMotion(), this.ActorComp.Actor.KuroSetMovementMode({
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE,
             Context: "[CharacterDriveVehicleComponent.ClearCurrentState]"
@@ -143,7 +143,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
             switch (this.VehicleInfo.VehicleType) {
                 case "SceneItemAutoMoveVehicle":
                 case "CoBathingEmptyVehicle":
-                    t.GetComponent(212).Owner?.IgnoreActorWhenMoving(this.ActorComp.Actor, e, !0);
+                    t.GetComponent(214).Owner?.IgnoreActorWhenMoving(this.ActorComp.Actor, e, !0);
                     break;
                 case "NpcVehicle":
                     t.GetComponent(3).Actor.IgnoreActorWhenMoving(this.ActorComp.Actor, e, !0);
@@ -155,7 +155,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         }
     }
     RestoreState() {
-        this.ShouldDisableMoveSync() && this.Entity.GetComponent(70)?.SetEnableMovementSync(!0, "CharDriveVehicleComp.RestoreState"), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Ejr), this.ActorComp.Actor.KuroSetMovementMode({
+        this.ShouldDisableMoveSync() && this.Entity.GetComponent(72)?.SetEnableMovementSync(!0, "CharDriveVehicleComp.RestoreState"), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Ejr), this.ActorComp.Actor.KuroSetMovementMode({
             Mode: 3,
             Context: "[CharacterDriveVehicleComponent.RestoreState]"
         }), this.IgnoreVehicleCollision(!1), this.IsLeavingVehicle = !1
@@ -193,7 +193,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
                     break;
                 case "SceneItemAutoMoveVehicle":
                 case "CoBathingEmptyVehicle":
-                    var s = this.VehicleInfo.VehicleEntity.GetComponent(298);
+                    var s = this.VehicleInfo.VehicleEntity.GetComponent(300);
                     if (s && !(e = s?.SkeletonMeshComponent)) {
                         const h = VehicleInfoDefines_1.VehicleInfoDefines.GetSeatSocketName(this.VehicleInfo.Seat);
                         e = s?.GetStaticMeshVehicleSeats(h.toString()), t = !1
@@ -206,7 +206,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
                 const h = t ? VehicleInfoDefines_1.VehicleInfoDefines.GetSeatSocketName(this.VehicleInfo.Seat) : FNameUtil_1.FNameUtil.EMPTY;
                 var o = t ? e.D_GetSocketTransform(h) : e.D_GetRelativeTransform(),
                     r = t ? i.ActorTransform.GetRelativeTransform(o) : e.D_GetRelativeTransform();
-                this.SeatReletiveTrans.FromUeTransform(r), this.TmpVector1.FromUeVector(o.GetLocation()), this.TmpVector1.Equals(Vector_1.Vector.ZeroVectorProxy) && (this.TmpVector1.DeepCopy(i.ActorLocationProxy), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Vehicle", 50, "进入载具设置位置时找不到Socket", ["VehiclePbId", i?.CreatureData.GetPbDataId()], ["PassengerPbId", this.ActorComp?.CreatureData.GetPbDataId()], ["SocketName", h]), this.ActorComp.Actor.K2_AttachToComponent(e, h, 0, 2, 1, !1), this.ActorComp.SetForbidSettingLocAndRot(!1, 0), this.SetRelativeTransform(e, h), this.ActorComp.ResetAllCachedTime(), this.Entity.GetComponent(30)?.MarkDebugRecord("Attach到载具", void 0, !0), this.ActorComp.SetForbidSettingLocAndRot(!0, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "DriverTransformInfo", ["Actor", this.ActorComp?.Actor.GetName()], ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureId", this.ActorComp?.CreatureData.GetCreatureDataId()], ["Transform", this.ActorComp?.ActorTransform], ["RelativeTrans", this.ActorComp?.Actor.RootComponent?.GetRelativeTransform()])
+                this.SeatReletiveTrans.FromUeTransform(r), this.TmpVector1.FromUeVector(o.GetLocation()), this.TmpVector1.Equals(Vector_1.Vector.ZeroVectorProxy) && (this.TmpVector1.DeepCopy(i.ActorLocationProxy), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Vehicle", 50, "进入载具设置位置时找不到Socket", ["VehiclePbId", i?.CreatureData.GetPbDataId()], ["PassengerPbId", this.ActorComp?.CreatureData.GetPbDataId()], ["SocketName", h]), this.ActorComp.Actor.K2_AttachToComponent(e, h, 0, 2, 1, !1), this.ActorComp.SetForbidSettingLocAndRot(!1, 0), this.SetRelativeTransform(e, h), this.ActorComp.ResetAllCachedTime(), this.Entity.GetComponent(31)?.MarkDebugRecord("Attach到载具", void 0, !0), this.ActorComp.SetForbidSettingLocAndRot(!0, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "DriverTransformInfo", ["Actor", this.ActorComp?.Actor.GetName()], ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureId", this.ActorComp?.CreatureData.GetCreatureDataId()], ["Transform", this.ActorComp?.ActorTransform], ["RelativeTrans", this.ActorComp?.Actor.RootComponent?.GetRelativeTransform()])
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "进入载具设置位置时找不到载具的ActorComp或Mesh", ["VehiclePbId", i?.CreatureData.GetPbDataId()], ["VehicleType", this.VehicleInfo.VehicleType])
         }
     }
@@ -217,7 +217,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
     }
     MotorCheckAndResetRelativeTransform() {
         var e, t;
-        return !this.MoveComp?.CharacterMovement || 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE ? !!this.VehicleInfo?.VehicleEntity && !!(e = this.VehicleInfo.VehicleEntity.GetComponent(247)?.Actor?.Mesh) && (t = VehicleInfoDefines_1.VehicleInfoDefines.GetSeatSocketName(this.VehicleInfo.Seat), this.Entity.GetComponent(186)?.CheckAndResetModel(), this.SetRelativeTransform(e, t, !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 6, "Vehicle.MotorCheckAndResetRelativeTransform", ["Passenger", this.ActorComp?.Actor.GetName()], ["Mode", this.MoveComp.CharacterMovement.MovementMode], ["Custom", this.MoveComp.CharacterMovement.CustomMovementMode]), this.ActorComp.Actor.KuroSetMovementMode({
+        return !this.MoveComp?.CharacterMovement || 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE ? !!this.VehicleInfo?.VehicleEntity && !!(e = this.VehicleInfo.VehicleEntity.GetComponent(247)?.Actor?.Mesh) && (t = VehicleInfoDefines_1.VehicleInfoDefines.GetSeatSocketName(this.VehicleInfo.Seat), this.Entity.GetComponent(188)?.CheckAndResetModel(), this.SetRelativeTransform(e, t, !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 6, "Vehicle.MotorCheckAndResetRelativeTransform", ["Passenger", this.ActorComp?.Actor.GetName()], ["Mode", this.MoveComp.CharacterMovement.MovementMode], ["Custom", this.MoveComp.CharacterMovement.CustomMovementMode]), this.ActorComp.Actor.KuroSetMovementMode({
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE,
             Context: "[CharacterDriveVehicleComponent.ClearCurrentState]"
@@ -241,22 +241,22 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         return 3 === this.VehicleInfo?.ExitType || "NpcVehicle" === this.VehicleType
     }
     ReplaceExploreSkillForGongduola() {
-        ModelManager_1.ModelManager.ExploreModel.CheckNeedChangeSkill(1009, 1) && ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(1009, void 0, !0), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(1009, 1, "贡多拉拍照")
+        ModelManager_1.ModelManager.ExploreModel.CheckNeedChangeSkill(1009, 2) && ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(1009, void 0, !0), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(1009, 2, "贡多拉拍照")
     }
     ResetExploreSkillForGongduola() {
-        ModelManager_1.ModelManager.ExploreModel.ResetExplodeSkillId(1, "ResetExploreSkillForGongduola");
+        ModelManager_1.ModelManager.ExploreModel.ResetExplodeSkillId(2, "ResetExploreSkillForGongduola");
         var e = ModelManager_1.ModelManager.ExploreModel.GetTopLayerExplodeSkillId();
         ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(e, void 0, !0)
     }
     GetHandIkTarget() {
         var t = [void 0, void 0];
-        if (this.zxf) {
+        if (this.NFf) {
             var e = this.ActorComp?.Actor.Mesh,
                 i = (this.VehicleEntity?.GetComponent(247))?.Actor.Mesh;
             if (e && i) {
                 this.TmpTrans3.FromUeTransform(e.D_K2_GetComponentToWorld());
                 for (let e = 0; e < 2; ++e) {
-                    var s = this.zxf[e],
+                    var s = this.NFf[e],
                         o = this.CacheHandIk[e];
                     this.TmpTrans.FromUeTransform(i.D_GetSocketTransform(s.MotorBone, 0)), s.HandTrans.ComposeTransforms(this.TmpTrans, this.TmpTrans2), this.TmpTrans2.UnComposeTransform(this.TmpTrans3, this.TmpTrans), o.Location.DeepCopy(this.TmpTrans.GetLocation()), o.Rotation.DeepCopy(this.TmpTrans.GetRotation()), o.Alpha = 1, t[e] = o
                 }
@@ -265,17 +265,17 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         return t
     }
     GetHandIkTargetUe() {
-        return this.zxf ? [this.CacheHandIk[0].ToUeIkTarget(), this.CacheHandIk[1].ToUeIkTarget()] : [void 0, void 0]
+        return this.NFf ? [this.CacheHandIk[0].ToUeIkTarget(), this.CacheHandIk[1].ToUeIkTarget()] : [void 0, void 0]
     }
     TryDisableUeMovementComp() {
         var e;
-        this.UeMovementComp && (this.TagComp?.AddTagAddOrRemoveListener(e = 170413930, this.iVf), this.TagComp?.HasTag(e) || this.EnableUeMovementComp(!1, "OnEnterVehicle"))
+        this.UeMovementComp && (this.TagComp?.AddTagAddOrRemoveListener(e = 170413930, this.WQf), this.TagComp?.HasTag(e) || this.EnableUeMovementComp(!1, "OnEnterVehicle"))
     }
     TryEnableUeMovementComp() {
-        this.UeMovementComp && (this.TagComp?.RemoveTagAddOrRemoveListener(170413930, this.iVf), this.EnableUeMovementComp(!0, "OnLeaveVehicle"))
+        this.UeMovementComp && (this.TagComp?.RemoveTagAddOrRemoveListener(170413930, this.WQf), this.EnableUeMovementComp(!0, "OnLeaveVehicle"))
     }
     EnableUeMovementComp(e, t = "") {
-        this.UeMovementComp && (e && this.UeMovementCompDisableHandle ? (this.UeMovementComp.Enable(this.UeMovementCompDisableHandle, t), this.UeMovementCompDisableHandle = 0, this.Entity.GetComponent(186)?.ConsumeRootMotion(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "开启乘客移动组件", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])) : e || this.UeMovementCompDisableHandle || (this.UeMovementCompDisableHandle = this.UeMovementComp.Disable(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "关闭乘客移动组件", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])))
+        this.UeMovementComp && (e && this.UeMovementCompDisableHandle ? (this.UeMovementComp.Enable(this.UeMovementCompDisableHandle, t), this.UeMovementCompDisableHandle = 0, this.Entity.GetComponent(188)?.ConsumeRootMotion(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "开启乘客移动组件", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])) : e || this.UeMovementCompDisableHandle || (this.UeMovementCompDisableHandle = this.UeMovementComp.Disable(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "关闭乘客移动组件", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])))
     }
     ShouldMoveSweep() {
         switch (this.VehicleType) {

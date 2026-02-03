@@ -42,7 +42,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
         return !0
     }
     OnStart() {
-        if (this.ActorComp = this.Entity.GetComponent(247), this.VehicleMoveComp = this.Entity.GetComponent(249), this.AnimComp = this.Entity.GetComponent(248), this.VehiclePerformComp = this.Entity.GetComponent(246), this.DebugComp = this.Entity.GetComponent(30), this.SkelTickMgr = this.Entity.GetComponent(123), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
+        if (this.ActorComp = this.Entity.GetComponent(247), this.VehicleMoveComp = this.Entity.GetComponent(249), this.AnimComp = this.Entity.GetComponent(248), this.VehiclePerformComp = this.Entity.GetComponent(246), this.DebugComp = this.Entity.GetComponent(31), this.SkelTickMgr = this.Entity.GetComponent(125), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
         this.VehicleMovement.SetKuroOnlyTickOutside(!0), this.VehicleMovement.SetComponentTickEnabled(!1);
         var e = this.ActorComp.Owner.GetComponentByClass(UE.CharacterMovementComponent.StaticClass());
         return !!e && (e.SetKuroOnlyTickOutside(!0), e.SetComponentTickEnabled(!1), this.ForbiddenTickPose = 1 < this.Entity.GetTickInterval(), UeMovementTickManageComponent_1.UeMovementTickController.AddManager(this, 1), !0)
@@ -54,7 +54,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "OnDisableVehicleMove", ["Actor", this.ActorComp?.Actor.GetName()])
     }
     OnEnable() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "OnEnableVehicleMove", ["Actor", this.ActorComp?.Actor.GetName()])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "OnEnableVehicleMove", ["Actor", this.ActorComp?.Actor.GetName()]), this.AnimComp?.ConsumeRootMotion()
     }
     PreProxyTick(e) {
         this.TickMovement(e)
@@ -69,7 +69,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
     TickMovement(e) {
         if (this.VehicleMovement) {
             this.DebugComp && this.DebugComp.MarkDebugRecord("移动组件更新前 ", void 0, !0);
-            for (const r of this.VehiclePerformComp.PassengerInfoMap.values())(r.PassengerEntity?.GetComponent(30))?.MarkDebugRecord("载具移动组件更新前", void 0, !0);
+            for (const r of this.VehiclePerformComp.PassengerInfoMap.values())(r.PassengerEntity?.GetComponent(31))?.MarkDebugRecord("载具移动组件更新前", void 0, !0);
             var t = this.ActorComp.Owner.CustomTimeDilation;
             if (this.VehicleMoveComp.CanMove() && !this.VehicleMoveComp.IsSpecialMove) {
                 var i = 1 < this.Entity.GetTickInterval();
@@ -88,7 +88,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
             }
             this.DebugComp && this.DebugComp.MarkDebugRecord("移动组件更新后", void 0, !0);
             for (const h of this.VehiclePerformComp.PassengerInfoMap.values()) {
-                var o = h.PassengerEntity?.GetComponent(30);
+                var o = h.PassengerEntity?.GetComponent(31);
                 (h.PassengerEntity?.GetComponent(1))?.ResetAllCachedTime(), o?.MarkDebugRecord("载具移动组件更新后", void 0, !0)
             }
         }

@@ -3,6 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhantomArenaAreaFunctionalProxy = void 0;
 const Log_1 = require("../../../../../../Core/Common/Log"),
+    EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     PhantomArenaDefine_1 = require("../../PhantomArenaDefine"),
@@ -20,14 +22,14 @@ class PhantomArenaAreaFunctionalProxy extends PhantomArenaAreaProxyBase_1.Phanto
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "卡牌技能触发信息不存在"), !1;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行卡牌技能", ["卡牌配置id", this.Card.Data.ConfigId]);
         t = await PhantomArenaSkillInteractFactory_1.PhantomArenaSkillInteractFactory.GetSkillInteract(t.InteractType).Execute(this.ParentArea.ParentArea.ViewProxy, this);
-        return 0 === t ? (this.uhu(), !0) : 1 !== t
+        return 0 === t ? (this.uhu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshHandCardState), !0) : 1 !== t
     }
     ResetCardProxy() {
         var t;
         this.Card && (this.Card.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX ? (t = this.ParentArea.ParentArea.HandArea.GetCardProxy(this.Card.Data.CardId), this.Card.SetCardProxy(t)) : (t = this.ParentArea.ParentArea.FunctionalArea.GetCardProxyByIndex(this.Card.Data.Index), this.Card.SetCardProxy(t)), this.SetCard(void 0))
     }
     async OnHandleCardSetting(t) {
-        return this.SetCardResetPosition(t), !!await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestPhantomBattleCardTargetInfo(t.Data.CardId, t.Data.ActiveSkillId, t.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, !1) && (await this.SetCard(t), await this.OnHandleAreaBySetCard() ? (this.ParentArea.ParentArea.ViewProxy.GuideManager.FinishCurrentGuide(), !0) : (this.ResetCardProxy(), !1))
+        return this.SetCardResetPosition(t), !!await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestPhantomBattleCardTargetInfo(t.Data.CardId, t.Data.ActiveSkillId, t.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, !1) && (await this.SetCard(t), await this.OnHandleAreaBySetCard() ? (this.ParentArea.ParentArea.ViewProxy.GuideManager.FinishCurrentGuide(), !0) : (this.ResetCardProxy(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshHandCardState), !1))
     }
     CheckGuideCondition(t) {
         var e;

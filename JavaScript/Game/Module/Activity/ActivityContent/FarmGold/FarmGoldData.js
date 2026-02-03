@@ -11,10 +11,11 @@ const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTex
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     ActivityData_1 = require("../../ActivityData"),
     FarmGoldController_1 = require("./FarmGoldController"),
-    UNLOCKLOCALKEY = 100;
+    UNLOCKLOCALKEY = 100,
+    DIFFICULTYLOCALKEY = 101;
 class FarmGoldLevelData {
     constructor() {
-        this.LOe = 0, this.kwl = 0, this.ae = 0, this.IsOpen = !1, this.Owl = 0, this.Nwl = !1, this.Fwl = 0
+        this.LOe = 0, this.kwl = 0, this.ae = 0, this.IsOpen = !1, this.Owl = 0, this.Nwl = !1, this.Fwl = void 0, this.Xy = 0
     }
     GetInstId() {
         return this.kwl
@@ -49,22 +50,39 @@ class FarmGoldLevelData {
         return this.GetNewOpenState()
     }
     GetSelectDifficultIndex() {
-        var e = ConfigManager_1.ConfigManager.FarmGoldConfig.GetAllFarmGoldActivity();
-        for (let t = 0; t < e.length; t++)
-            if (e[t].Id === this.Fwl) return t;
+        if (void 0 !== this.Fwl) {
+            var e = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldAllDifficult();
+            for (let t = 0; t < e.length; t++)
+                if (e[t].Id === this.Fwl) return t
+        } else if (0 < this.Xy) {
+            var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe).GetLevelDataByIndex(this.Xy - 1);
+            if (t) return t.GetSelectDifficultIndex()
+        }
         return 0
+    }
+    SaveDifficultyState() {
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, this.LOe, DIFFICULTYLOCALKEY, this.kwl, this.Fwl ?? 1)
+    }
+    y7g() {
+        var t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0, this.LOe, DIFFICULTYLOCALKEY, this.kwl);
+        0 !== t && (this.Fwl = t)
     }
     GetInstanceBg() {
         return this.GetInstanceConfig().BannerPath
     }
     GetSelectDifficult() {
-        return 0 === this.Fwl ? 1 : this.Fwl
+        if (void 0 !== this.Fwl) return this.Fwl;
+        if (0 < this.Xy) {
+            var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe).GetLevelDataByIndex(this.Xy - 1);
+            if (t) return t.GetSelectDifficult()
+        }
+        return 1
     }
     GetDifficultConfig() {
         return ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldDifficultById(this.GetSelectDifficult())
     }
     SetDifficult(t) {
-        this.Fwl = t
+        this.Fwl = t, this.SaveDifficultyState()
     }
     GetNewOpenState() {
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0, this.LOe, UNLOCKLOCALKEY, this.kwl) && this.GetIsOpen()
@@ -106,8 +124,8 @@ class FarmGoldLevelData {
     GetMonsterPreviewState() {
         return 0 < this.GetInstanceConfig().MonsterPreview.length
     }
-    Phrase(t, e) {
-        this.LOe = t, this.kwl = e.r6n, this.ae = e.Mps, this.IsOpen = e.Sps, this.Owl = e.Eps, this.Nwl = e.Gwl
+    Phrase(t, e, i) {
+        this.Xy = i, this.LOe = t, this.kwl = e.r6n, this.ae = e.Mps, this.IsOpen = e.Sps, this.Owl = e.Eps, this.Nwl = e.Gwl, this.y7g()
     }
 }
 exports.FarmGoldLevelData = FarmGoldLevelData;
@@ -127,33 +145,56 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData {
         this.$8i = t, this.Vwl = t.bwl.qwl, this.PhraseLevelData(t.bwl.uE_), this.PhraseRewardInfo()
     }
     AddFinishPointId(t) {
-        this.Vwl.includes(t) || (this.$8i?.bwl.qwl.push(t), this.Vwl.push(t))
+        for (const e of t) this.Vwl.includes(e) || (this.$8i?.bwl.qwl.push(e), this.Vwl.push(e))
     }
     FinishLevelReward(t) {
-        var e = this.GetLevelInfoByInstId(t);
-        e && e.FinishLevelReward();
-        for (const i of this.$8i.bwl.uE_) i.r6n === t && (i.Gwl = !0)
+        for (const i of t) {
+            var e = this.GetLevelInfoByInstId(i);
+            e && e.FinishLevelReward();
+            for (const r of this.$8i.bwl.uE_) r.r6n === i && (r.Gwl = !0)
+        }
+    }
+    GetAllCanClaimLevelRewardIds() {
+        var t = [];
+        for (const e of this.Hwl) !e.GetHasGetLevelReward() && e.GetIfPassLevel() && t.push(e.GetInstId());
+        return t
+    }
+    GetAllCanClaimScoreRewardIds() {
+        var t = [],
+            e = this.GetCurrentFullScore();
+        for (const i of ConfigManager_1.ConfigManager.FarmGoldConfig.GetScoreConfigByActivityId(this.Id)) !this.Vwl.includes(i.Id) && e >= i.Score && t.push(i.Id);
+        return t
     }
     GetCurrentFullScore() {
         let t = 0;
         for (const e of this.Hwl) t += e.GetPoint();
         return t
     }
-    PhraseLevelData(t) {
+    PhraseLevelData(e) {
         this.Hwl = [], this.LSn = [];
-        for (const i of t) {
-            var e = new FarmGoldLevelData,
-                e = (e.Phrase(this.Id, i), this.Hwl.push(e), this.bSn(e));
-            this.LSn.push(e)
+        for (let t = 0; t < e.length; t++) {
+            var i = e[t],
+                r = new FarmGoldLevelData,
+                i = (r.Phrase(this.Id, i, t), this.S7g(r, t), this.Hwl.push(r), this.bSn(r));
+            this.LSn.push(i)
+        }
+    }
+    S7g(t, e) {
+        void 0 === t.GetSelectDifficult() && 0 < e && (e = this.GetLevelDataByIndex(e - 1)) && t.SetDifficult(e.GetSelectDifficult())
+    }
+    RestoreDifficultySettings() {
+        for (let t = 0; t < this.Hwl.length; t++) {
+            var e = this.Hwl[t];
+            this.S7g(e, t)
         }
     }
     RefreshLevelData(e) {
-        for (const i of this.$8i.bwl.uE_)
-            if (i.r6n === e.r6n) {
-                i.Eps = e.Eps, i.Gwl = e.Gwl;
+        for (const r of this.$8i.bwl.uE_)
+            if (r.r6n === e.r6n) {
+                r.Eps = e.Eps, r.Gwl = e.Gwl;
                 break
-            } var t = this.Hwl.find(t => t.GetInstId() === e.r6n);
-        t && t.Phrase(this.Id, e), this.PhraseLevelData(this.$8i.bwl.uE_)
+            } var t, i = this.Hwl.find(t => t.GetInstId() === e.r6n);
+        i && (t = this.Hwl.findIndex(t => t.GetInstId() === e.r6n), i.Phrase(this.Id, e, t)), this.PhraseLevelData(this.$8i.bwl.uE_)
     }
     PhraseRewardInfo() {
         this.DSn = [];
@@ -167,14 +208,15 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData {
     bSn(t) {
         var e = t.GetConfig(),
             i = t.GetHasGetLevelReward(),
-            r = t.GetPoint() >= e.PassScore,
-            i = i ? 2 : r ? 1 : 0;
+            t = t.GetPoint() >= e.PassScore,
+            i = i ? 2 : t ? 1 : 0;
         return {
             Id: e.Id,
             NameText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.LevelRewardDesc),
             RewardState: i,
             ClickFunction: () => {
-                FarmGoldController_1.FarmGoldController.RequestFarmGoldLevelPlay(this.Id, t.GetInstId())
+                var t = this.GetAllCanClaimLevelRewardIds();
+                0 < t.length && FarmGoldController_1.FarmGoldController.RequestFarmGoldLevelPlay(this.Id, t)
             },
             RewardList: this.I2e(e.RewardId),
             RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(Number(i)))
@@ -189,7 +231,8 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData {
             NameText: n,
             RewardState: e,
             ClickFunction: () => {
-                FarmGoldController_1.FarmGoldController.RequestFarmGoldPoint(this.Id, t)
+                var t = this.GetAllCanClaimScoreRewardIds();
+                0 < t.length && FarmGoldController_1.FarmGoldController.RequestFarmGoldPoint(this.Id, t)
             },
             RewardList: this.I2e(r.RewardId),
             RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(e))
@@ -220,6 +263,14 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData {
     GetExDataRedPointShowState() {
         return this.GetPreGuideQuestFinishState() && (this.qSn() || this.gu_())
     }
+    GetExDataFinishShowState() {
+        if (!this.$8i) return !1;
+        for (const t of this.DSn)
+            if (2 !== t.RewardState) return !1;
+        for (const e of this.LSn)
+            if (2 !== e.RewardState) return !1;
+        return !0
+    }
     gu_() {
         for (const t of this.Hwl)
             if (t.GetNewOpenState()) return !0;
@@ -240,6 +291,16 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData {
     }
     GetRewardPopUpViewData() {
         return this.RebuildData(), this.GetRewardViewData()
+    }
+    GetAllRewardClaimedAndTotalNum() {
+        let t = 0,
+            e = 0;
+        for (const i of this.LSn) e++, 2 === i.RewardState && t++;
+        for (const r of this.DSn) e++, 2 === r.RewardState && t++;
+        return {
+            ClaimedNum: t,
+            TotalNum: e
+        }
     }
     GetScoreDesc() {
         return this.GetCurrentFullScore().toString()
@@ -345,8 +406,13 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData {
         return !!t && t.GetRedDotState()
     }
     GetLevelDifficultIndexByIndex(t) {
-        t = this.GetLevelDataByIndex(t);
-        return t ? t.GetSelectDifficultIndex() : 1
+        const e = this.GetLevelDataByIndex(t);
+        if (e) return e.GetSelectDifficultIndex();
+        if (0 < t) {
+            const e = this.GetLevelDataByIndex(t - 1);
+            if (e) return e.GetSelectDifficultIndex()
+        }
+        return 1
     }
     GetLevelBgByIndex(t) {
         t = this.GetLevelDataByIndex(t);

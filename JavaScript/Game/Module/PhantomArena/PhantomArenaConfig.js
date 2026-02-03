@@ -30,6 +30,7 @@ const Info_1 = require("../../../Core/Common/Info"),
     PhantomBattleCardSlotSortById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardSlotSortById"),
     PhantomBattleChallengeByActivityGymId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleChallengeByActivityGymId"),
     PhantomBattleChallengeById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleChallengeById"),
+    PhantomBattleChallengeByMapId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleChallengeByMapId"),
     PhantomBattleChallengeByMarkId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleChallengeByMarkId"),
     PhantomBattleDialogById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleDialogById"),
     PhantomBattleEntryById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleEntryById"),
@@ -37,7 +38,9 @@ const Info_1 = require("../../../Core/Common/Info"),
     PhantomBattleFactorById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleFactorById"),
     PhantomBattleFourCTaskByCardId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleFourCTaskByCardId"),
     PhantomBattleGymByActivityId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleGymByActivityId"),
-    PhantomBattleMapParamByMapId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleMapParamByMapId"),
+    PhantomBattleMapParamAll_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleMapParamAll"),
+    PhantomBattleMapParamById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleMapParamById"),
+    PhantomBattleMapParamByMapIdNew_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleMapParamByMapIdNew"),
     PhantomBattleMasterLevelAll_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleMasterLevelAll"),
     PhantomBattleMasterLevelById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleMasterLevelById"),
     PhantomBattleMasterTitleById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleMasterTitleById"),
@@ -179,7 +182,7 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase {
         var a = PhantomBattleChallengeByActivityGymId_1.configPhantomBattleChallengeByActivityGymId.GetConfigList(t, e);
         if (!a || a.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 75, "获取道馆的挑战列表失败，请检查PhantomBattleChallenge表", ["ActivityId", t], ["GymId", e]), [];
         var r = [];
-        for (const o of a) r.push(o.Id);
+        for (const n of a) r.push(n.Id);
         return r
     }
     GetPhantomBattleCardRewardById(t) {
@@ -252,8 +255,17 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase {
     GetPhantomBattleChallengeByMarkId(t) {
         return PhantomBattleChallengeByMarkId_1.configPhantomBattleChallengeByMarkId.GetConfig(t)
     }
+    GetPhantomBattleMapParamById(t) {
+        return PhantomBattleMapParamById_1.configPhantomBattleMapParamById.GetConfig(t)
+    }
+    GetAllPhantomBattleMapParams() {
+        return PhantomBattleMapParamAll_1.configPhantomBattleMapParamAll.GetConfigList()
+    }
     GetPhantomBattleMapParamByMapId(t) {
-        return PhantomBattleMapParamByMapId_1.configPhantomBattleMapParamByMapId.GetConfig(t)
+        return PhantomBattleMapParamByMapIdNew_1.configPhantomBattleMapParamByMapIdNew.GetConfigList(t)
+    }
+    GetPhantomBattleChallengeByMapId(t) {
+        return PhantomBattleChallengeByMapId_1.configPhantomBattleChallengeByMapId.GetConfigList(t)
     }
 }
 exports.PhantomArenaConfig = PhantomArenaConfig;

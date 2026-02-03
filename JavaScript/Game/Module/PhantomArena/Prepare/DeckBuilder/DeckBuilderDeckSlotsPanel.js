@@ -16,7 +16,7 @@ const UE = require("ue"),
     ITEM_LOCATION_TOLERANCE = .1;
 class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.CurCoreSlotData = void 0, this.CurFieldSlotData = void 0, this.CurNormalSlotDataList = [], this.WTu = void 0, this.WQm = void 0, this.NormalSlotScrollLayout = void 0, this.CoreElementLayout = void 0, this.NormalElementLayout = void 0, this.ZX1 = 0, this.keu = 0, this.Oeu = new Map, this.QQm = t => {
+        super(...arguments), this.Data = void 0, this.CurCoreSlotData = void 0, this.CurFieldSlotData = void 0, this.CurNormalSlotDataList = [], this.WTu = void 0, this.dYm = void 0, this.NormalSlotScrollLayout = void 0, this.CoreElementLayout = void 0, this.NormalElementLayout = void 0, this.ZX1 = 0, this.keu = 0, this.Oeu = new Map, this.mYm = t => {
             this.RefreshFieldCardEffectUnlock(t)
         }, this.e61 = () => {
             var t = new DeckBuilderCardSlotItem_1.DeckBuilderCardSlotItem;
@@ -46,9 +46,9 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase {
             }, t.OnPointExitCallback = () => {
                 this.Data?.OnSlotCardPointExitCallback?.()
             }, t
-        }, this.KTu = t => this.Data.CanCoreSlotItemToggleChange(t), this.KQm = () => {
+        }, this.KTu = t => this.Data.CanCoreSlotItemToggleChange(t), this.fYm = () => {
             var t = new DeckBuilderCardSlotItem_1.DeckBuilderCardSlotItem;
-            return t.CanToggleChange = this.XQm, t.ShortClickCallback = t => {
+            return t.CanToggleChange = this.gYm, t.ShortClickCallback = t => {
                 this.Data?.OnCoreSlotItemSortClick?.(t)
             }, t.LongPressCallback = (t, i) => {
                 this.Data?.OnCoreSlotItemLongPress?.(t, i)
@@ -61,7 +61,7 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase {
             }, t.OnPointExitCallback = () => {
                 this.Data?.OnSlotCardPointExitCallback?.()
             }, t
-        }, this.XQm = t => this.Data.CanFieldSlotItemToggleChange(t), this.jli = () => new CardElementItem_1.CardElementItem, this.qeu = t => {
+        }, this.gYm = t => this.Data.CanFieldSlotItemToggleChange(t), this.jli = () => new CardElementItem_1.CardElementItem, this.qeu = t => {
             1 === t && this.SwitchMaskState(2)
         }, this.XTu = t => {
             1 === t && this.SwitchMaskState(1)
@@ -91,7 +91,7 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         this.WTu = this.QTu(), this.NormalSlotScrollLayout = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(13), this.e61, void 0, !1, this.GetVerticalLayout(14)), this.CoreElementLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(4), this.jli), this.NormalElementLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(11), this.jli);
         var t = [],
-            t = (this.GetItem(16) && (this.WQm = new DeckBuilderFieldCardItem_1.DeckBuilderFieldCardItem, this.WQm.FieldSlotItem = this.KQm(), t.push(this.WQm.CreateThenShowByActorAsync(this.GetItem(16).GetOwner()))), t.push(this.WTu.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), await Promise.all(t), this.GetExtendToggle(1)),
+            t = (this.GetItem(16) && (this.dYm = new DeckBuilderFieldCardItem_1.DeckBuilderFieldCardItem, this.dYm.FieldSlotItem = this.fYm(), t.push(this.dYm.CreateThenShowByActorAsync(this.GetItem(16).GetOwner()))), t.push(this.WTu.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), await Promise.all(t), this.GetExtendToggle(1)),
             i = this.GetExtendToggle(8);
         t.SetToggleState(2), this.Oeu.set(1, {
             SlotType: 1,
@@ -106,7 +106,7 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase {
         }), t.OnStateChange.Add(this.XTu), i.OnStateChange.Add(this.qeu)
     }
     RefreshByData(t) {
-        this.Data = t, this.WQm && (this.WQm.OnEffectBtnClickCallback = this.Data.OnFieldCardItemEffectBtnClick, this.WQm.FieldSlotItem.LongPressStartTime = this.Data?.SlotLongPressStartTime ?? 0, this.WQm.FieldSlotItem.LongPressEndTime = this.Data?.SlotLongPressEndTime ?? 0), this.WTu && (this.WTu.LongPressStartTime = this.Data?.SlotLongPressStartTime ?? 0, this.WTu.LongPressEndTime = this.Data?.SlotLongPressEndTime ?? 0), t.IsNeedRequestCheckCardSkillUnlock && PhantomArenaController_1.PhantomArenaController.RequestCheckCardSkillUnlock(t.DeckInfo, this.QQm), this.RefreshCardSlot(), this.RefreshCardSlotElements(), this.RefreshNameText()
+        this.Data = t, this.dYm && (this.dYm.OnEffectBtnClickCallback = this.Data.OnFieldCardItemEffectBtnClick, this.dYm.FieldSlotItem.LongPressStartTime = this.Data?.SlotLongPressStartTime ?? 0, this.dYm.FieldSlotItem.LongPressEndTime = this.Data?.SlotLongPressEndTime ?? 0), this.WTu && (this.WTu.LongPressStartTime = this.Data?.SlotLongPressStartTime ?? 0, this.WTu.LongPressEndTime = this.Data?.SlotLongPressEndTime ?? 0), t.IsNeedRequestCheckCardSkillUnlock && PhantomArenaController_1.PhantomArenaController.RequestCheckCardSkillUnlock(t.DeckInfo, this.mYm), this.RefreshCardSlot(), this.RefreshCardSlotElements(), this.RefreshNameText()
     }
     RefreshCardSlot(t, i = !1) {
         this.RefreshCoreCardSlot(t), this.RefreshFieldCardSlot(t), this.RefreshNormalCardSlot(t, i)
@@ -133,7 +133,7 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase {
     }
     RefreshFieldCardSlot(t) {
         var i;
-        this.Data.IsNeedFieldCard ? (this.WQm?.SetUiActive(!0), i = this.Data.DeckInfo, this.WQm?.RefreshItem(i, t), (i = i.GetFieldCardSlot()) && (i = this.Diu(i), t && t === i.SlotInfo.CardId && (i.NeedPlayAddAnim = !0), this.WQm?.RefreshSlotItem(i))) : this.WQm?.SetUiActive(!1)
+        this.Data.IsNeedFieldCard ? (this.dYm?.SetUiActive(!0), i = this.Data.DeckInfo, this.dYm?.RefreshItem(i, t), (i = i.GetFieldCardSlot()) && (i = this.Diu(i), t && t === i.SlotInfo.CardId && (i.NeedPlayAddAnim = !0), this.dYm?.RefreshSlotItem(i))) : this.dYm?.SetUiActive(!1)
     }
     RefreshNormalCardSlot(t, i = 0, e = 0) {
         var s = this.Data.DeckInfo,
@@ -152,12 +152,12 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase {
     }
     RefreshFieldCardEffectUnlock(t) {
         var i, e = this.Data.DeckInfo.GetFieldCardSlot();
-        e && this.WQm && (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e.CardId), i = t.Vqm >= t.Nqm ? e.FieldConditionDesc : e.FieldUnlockConditionDesc, t = {
-            CurrentProgress: t.Vqm,
-            MaxProgress: t.Nqm,
+        e && this.dYm && (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e.CardId), i = t.cGm >= t.uGm ? e.FieldConditionDesc : e.FieldUnlockConditionDesc, t = {
+            CurrentProgress: t.cGm,
+            MaxProgress: t.uGm,
             Icon: e.FieldConditionIcon,
             ConditionDesc: i
-        }, this.WQm?.RefreshEffectUnlock(t))
+        }, this.dYm?.RefreshEffectUnlock(t))
     }
     RefreshCardSlotElements() {
         this.YTu(), this.y61()
@@ -182,10 +182,10 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase {
     }
     SelectCoreCardSlot() {
         var t = this.Data.DeckInfo.GetCoreCardSlot();
-        return void 0 !== t && (this.NormalSlotScrollLayout?.SelectGridProxy(), this.WQm?.FieldSlotItem?.OnDeselected(!1), this.WTu.OnSelected(!1), this.ZX1 = t.CardId, !0)
+        return void 0 !== t && (this.NormalSlotScrollLayout?.SelectGridProxy(), this.dYm?.FieldSlotItem?.OnDeselected(!1), this.WTu.OnSelected(!1), this.ZX1 = t.CardId, !0)
     }
     SelectNormalCardSlotByIndex(t) {
-        return this.WTu.OnDeselected(!1), this.WQm?.FieldSlotItem?.OnDeselected(!1), this.NormalSlotScrollLayout.SelectGridProxy(t), t < 0 || t >= this.CurNormalSlotDataList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "SelectNormalCardSlotByIndex Error, index out of range"), !1) : (this.ZX1 = this.CurNormalSlotDataList[t].SlotInfo.CardId, !0)
+        return this.WTu.OnDeselected(!1), this.dYm?.FieldSlotItem?.OnDeselected(!1), this.NormalSlotScrollLayout.SelectGridProxy(t), t < 0 || t >= this.CurNormalSlotDataList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "SelectNormalCardSlotByIndex Error, index out of range"), !1) : (this.ZX1 = this.CurNormalSlotDataList[t].SlotInfo.CardId, !0)
     }
     RefreshOutlookByCardId(i) {
         var t = this.Data.ShowOutlook && ModelManager_1.ModelManager.PhantomArenaModel.IsCardOutlookUnlock(i),

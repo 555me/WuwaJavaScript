@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.WORLD_LEVEL_MAX = exports.WORLD_LEVEL_MIN = exports.EDEFAULTCATEGORY = exports.matTypeDes = exports.QuestRewardViewParam = exports.BigWorldID = exports.Monster062DetectConfID = exports.SoundAreaDetectionRecord = exports.SilentAreaDetectionRecord = exports.DungeonDetectionRecord = exports.MonsterDetectionRecord = exports.periodicityChallengeTypeToTarget = exports.AdventureTaskRecord = void 0;
+}), exports.NewSoundDetectTabItemData = exports.WORLD_LEVEL_MAX = exports.WORLD_LEVEL_MIN = exports.EDEFAULTCATEGORY = exports.matTypeDes = exports.QuestRewardViewParam = exports.BigWorldID = exports.Monster062DetectConfID = exports.SoundAreaDetectionRecord = exports.SilentAreaDetectionRecord = exports.DungeonDetectionRecord = exports.MonsterDetectionRecord = exports.periodicityChallengeTypeToTarget = exports.AdventureTaskRecord = void 0;
 const AdventureTask_1 = require("../../../Core/Define/Config/AdventureTask"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ModelManager_1 = require("../../Manager/ModelManager"),
@@ -82,4 +82,10 @@ exports.QuestRewardViewParam = QuestRewardViewParam, exports.matTypeDes = {
     2: "AdventureMatType_Character",
     3: "AdventureMatType_Experience"
 }, exports.EDEFAULTCATEGORY = 16, exports.WORLD_LEVEL_MIN = 1, exports.WORLD_LEVEL_MAX = 8;
+class NewSoundDetectTabItemData {
+    constructor() {
+        this.Area = 0, this.TabTextId = "", this.IconPath = "", this.Dungeon = void 0, this.Sort = 0, this.IsVisible = !0
+    }
+}
+exports.NewSoundDetectTabItemData = NewSoundDetectTabItemData;
 //# sourceMappingURL=AdventureDefine.js.map

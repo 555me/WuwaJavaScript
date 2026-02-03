@@ -92,7 +92,7 @@ let SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = class Scen
         return this.Lo = t, !0
     }
     OnStart() {
-        this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(212), this.Lie = this.Entity.GetComponent(206), this._un = this.Entity.GetComponent(139);
+        this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(214), this.Lie = this.Entity.GetComponent(208), this._un = this.Entity.GetComponent(141);
         var t = this.EIe?.PbGravityFlipDirection;
         return this.SetGravityDirection(t) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] InitGravityDirection Failed", ["Id", this.EIe?.GetPbDataId()], ["index", this.EIe?.PbGravityFlipDirection]), this.CurGravityDirection = 0), this.Rjt = this._un?.IsLocked ?? !1, this.AFc(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.F0n), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Etn), this.Lie?.AddTagAddOrRemoveListener(1586172671, this.RFc), this.Lie?.AddTagAddOrRemoveListener(887665186, this.RFc), this.Lie?.AddTagAddOrRemoveListener(-1670724542, this.RFc), !0
     }
@@ -119,7 +119,7 @@ let SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = class Scen
     }
     Rtn() {
         var t, e, i, s;
-        this.JK_ || (t = this.EIe?.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[SceneItemGravityFlipComponent] CreateInteractOption", ["PbDataId", t]), (e = this.Entity.GetComponent(207)) ? ((e = e.GetInteractController()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", ["EntityId", t]), i = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo).EntityId = this.Entity.Id, i.Conditions?.push(s), (s = new LevelGameplayActionsDefine_1.ActionInteractGravityFlip).EntityId = this.Entity.Id, e.AddClientInteractOption(s, i, "Direct"), this.JK_ = !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", ["pbDataId", t]))
+        this.JK_ || (t = this.EIe?.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[SceneItemGravityFlipComponent] CreateInteractOption", ["PbDataId", t]), (e = this.Entity.GetComponent(209)) ? ((e = e.GetInteractController()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", ["EntityId", t]), i = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo).EntityId = this.Entity.Id, i.Conditions?.push(s), (s = new LevelGameplayActionsDefine_1.ActionInteractGravityFlip).EntityId = this.Entity.Id, e.AddClientInteractOption(s, i, "Direct"), this.JK_ = !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", ["pbDataId", t]))
     }
     ExecuteInteract() {
         ModelManager_1.ModelManager.GravityFlipModel.InitGravityFlipParams(this);
@@ -233,5 +233,5 @@ let SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = class Scen
         this.Lie?.HasTag(t) || this.Lie?.AddTag(t), this.qZ_ = t
     }
 };
-SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(308)], SceneItemGravityFlipComponent), exports.SceneItemGravityFlipComponent = SceneItemGravityFlipComponent;
+SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(310)], SceneItemGravityFlipComponent), exports.SceneItemGravityFlipComponent = SceneItemGravityFlipComponent;
 //# sourceMappingURL=SceneItemGravityFlipComponent.js.map

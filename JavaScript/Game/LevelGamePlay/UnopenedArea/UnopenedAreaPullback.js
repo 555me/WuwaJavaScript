@@ -25,12 +25,12 @@ const Log_1 = require("../../../Core/Common/Log"),
 class UnopenedAreaPullback {
     constructor() {
         this.pLe = "Input Limited Action", this.rBe = TOLERANCE_DISTANCE * DISTANCE_FACOR, this.nBe = !1, this.sBe = !1, this.aBe = !1, this.hBe = !1, this.lBe = void 0, this._Be = Vector_1.Vector.Create(), this.uBe = Vector_1.Vector.Create(), this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Hte = void 0, this.cBe = void 0, this.mBe = void 0, this.dBe = void 0, this.xie = (t, e) => {
-            this.hBe && (this.CBe(t), this.sBe) && (e?.Valid && (e.Entity.GetComponent(187).StopMoveToLocation(), this.gBe(e, !1)), this.gBe(t, !0), this.fBe(t))
+            this.hBe && (this.CBe(t), this.sBe) && (e?.Valid && (e.Entity.GetComponent(189).StopMoveToLocation(), this.gBe(e, !1)), this.gBe(t, !0), this.fBe(t))
         }
     }
     Tick(t) {
         var e, i;
-        this.hBe && this.dBe?.Valid && (ModelManager_1.ModelManager.TeleportModel.IsTeleport || ModelManager_1.ModelManager.PlotModel.IsInPlot ? this.wBm(!0) : (this.wBm(!1), e = Vector_1.Vector.Dist2D(this._Be, this.Hte.ActorLocationProxy), this.aBe && (i = MathUtils_1.MathUtils.SafeDivide(e, this.rBe), i = MathUtils_1.MathUtils.Clamp(i, 0, 1), SceneEffectStateManager_1.default.SetSceneEffectState(0, i)), !this.sBe && e > this.rBe ? (this.pBe(), this.vBe()) : this.sBe && e < END_DISTANCE && this.MBe() && this.EBe()))
+        this.hBe && this.dBe?.Valid && (ModelManager_1.ModelManager.TeleportModel.IsTeleport || ModelManager_1.ModelManager.PlotModel.IsInPlot ? this.t2m(!0) : (this.t2m(!1), e = Vector_1.Vector.Dist2D(this._Be, this.Hte.ActorLocationProxy), this.aBe && (i = MathUtils_1.MathUtils.SafeDivide(e, this.rBe), i = MathUtils_1.MathUtils.Clamp(i, 0, 1), SceneEffectStateManager_1.default.SetSceneEffectState(0, i)), !this.sBe && e > this.rBe ? (this.pBe(), this.vBe()) : this.sBe && e < END_DISTANCE && this.MBe() && this.EBe()))
     }
     MBe() {
         return !!ModelManager_1.ModelManager.MapModel.IsInMapPolygon(this.Hte.ActorLocationProxy) || (this.jye.DeepCopy(this.Hte.ActorLocationProxy), this.jye.Subtraction(this._Be, this.jye), this.jye.Z = 0, this.RTe.DeepCopy(this.uBe), this.RTe.Z = 0, this.RTe.DotProduct(this.jye) < 0)
@@ -58,7 +58,7 @@ class UnopenedAreaPullback {
     }
     fBe(t) {
         this.DBe(t);
-        var t = t.Entity.GetComponent(187),
+        var t = t.Entity.GetComponent(189),
             e = {
                 Index: 0,
                 Position: this._Be
@@ -77,31 +77,31 @@ class UnopenedAreaPullback {
         })
     }
     DBe(t) {
-        (t.Entity?.CheckGetComponent(184))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (t.Entity?.GetComponent(35))?.ClimbPress(!0)
+        (t.Entity?.CheckGetComponent(186))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (t.Entity?.GetComponent(36))?.ClimbPress(!0)
     }
     RBe() {
         ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (this.sBe && this.EBe(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "在未开放区域待太久，开始传送"), this.UBe())
     }
     UBe() {
-        Net_1.Net.Call(16437, Protocol_1.Aki.Protocol.ECs.create(), t => {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26433)
+        Net_1.Net.Call(28285, Protocol_1.Aki.Protocol.ECs.create(), t => {
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21146)
         })
     }
     TBe(t) {
-        var e = t.Entity.GetComponent(187),
-            e = (e.StopMove(!1), e.MoveToLocationEnd(1), t.Entity.GetComponent(65));
+        var e = t.Entity.GetComponent(189),
+            e = (e.StopMove(!1), e.MoveToLocationEnd(1), t.Entity.GetComponent(67));
         e.ClearMoveVectorCache(), e.SetActive(!0), this.gBe(t, !1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
     IBe() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, this.pLe), this.mBe.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.mBe.ExitAimStatus() : this.mBe.SetDirectionState(this.mBe.DirectionState), this.cBe && this.cBe.CurrentSkill && (this.cBe.EndOwnerAndFollowSkills(), this.ABe(0, 0)), this.Hte.ClearInput();
-        var t = this.dBe.Entity.GetComponent(65);
+        var t = this.dBe.Entity.GetComponent(67);
         t.ClearMoveVectorCache(), t.SetActive(!1), this.gBe(this.dBe, !0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
     CBe(t) {
-        t && t.Valid ? this.dBe = t : this.dBe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId), this.Hte = this.dBe.Entity.GetComponent(3), this.cBe = this.dBe.Entity.GetComponent(41), this.mBe = this.dBe.Entity.GetComponent(184)
+        t && t.Valid ? this.dBe = t : this.dBe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId), this.Hte = this.dBe.Entity.GetComponent(3), this.cBe = this.dBe.Entity.GetComponent(43), this.mBe = this.dBe.Entity.GetComponent(186)
     }
     ABe(t, e) {
-        var i = this.Hte.Entity.GetComponent(215);
+        var i = this.Hte.Entity.GetComponent(217);
         0 === t || i?.HasTag(-2100129479) ? this.Hte.Actor.KuroSetMovementMode({
             Mode: 1,
             CustomMode: e,
@@ -123,12 +123,12 @@ class UnopenedAreaPullback {
             this.RBe(), this.lBe = void 0
         }, t ? TELEPORT_DELAY_TIME_GONDOLA : TELEPORT_DELAY_TIME)) : (this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "移除定时器传送"), TimerSystem_1.TimerSystem.Remove(this.lBe)), this.lBe = void 0)
     }
-    wBm(t) {
+    t2m(t) {
         this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (t ? this.lBe.IsPause() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 39, "暂停传送定时器"), this.lBe.Pause()) : this.lBe.IsPause() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 39, "恢复传送定时器"), this.lBe.Resume()))
     }
     gBe(t, e) {
         var i;
-        t && t.Valid && (e && ((i = t.Entity.GetComponent(215))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), e || ((i = t.Entity.GetComponent(215))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
+        t && t.Valid && (e && ((i = t.Entity.GetComponent(217))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), e || ((i = t.Entity.GetComponent(217))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
     }
     get GetInPullback() {
         return this.sBe

@@ -16,7 +16,7 @@ class CooperationController {
                 r = o.GetCurrentTeamItem,
                 a = r?.EntityHandle;
             if (a && r.GetCreatureDataId() !== e) {
-                var a = a.Entity.CheckGetComponent(215),
+                var a = a.Entity.CheckGetComponent(217),
                     n = o.GetTeamItem(e, {
                         ParamType: 3
                     });

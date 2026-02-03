@@ -33,18 +33,18 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction {
         }, this.SetFreeSpaceTipsPopActive = t => {
             this.GetElement(103).SetActive(t), LauncherLog_1.LauncherLog.Info("SetHotFixDownLoadFreeSpaceTipsViewActive", ["value", t])
         }, this.RefreshLoginStateOnLoginSuccess = () => {
-            this.pMf()
+            this.xTf()
         }, this.RefreshLoginStateBeforeLogin = () => {
-            this.vMf()
+            this.BTf()
         }, this.mw1 = () => {
             HotFixManager_1.HotFixManager.ShowNoticeWindowByUser()
         }, this.OnBtnLoginClick = () => {
-            LauncherLog_1.LauncherLog.Info("HotFixView OnBtnLoginClick"), LauncherSdk_1.LauncherSdk.Get().Logout(), HotFixManager_1.HotFixManager.SaveHotFixSdkLoginState(!1), HotFixManager_1.HotFixManager.SdkLogin(() => {
+            LauncherLog_1.LauncherLog.Info("HotFixView OnBtnLoginClick"), HotFixManager_1.HotFixManager.SdkLogin(() => {
                 this.RefreshLoginStateOnLoginSuccess()
             }, !0)
-        }, this.SMf = () => {
+        }, this.qTf = () => {
             LauncherLog_1.LauncherLog.Info("HotFixView OnBtnExitClick"), UE.KuroSDKManager.KuroSDKEvent(5, "")
-        }, this.MMf = () => {
+        }, this.OTf = () => {
             LauncherLog_1.LauncherLog.Warn("HotFixView OnBtnLogOutClick,不应该触发")
         }
     }
@@ -76,7 +76,7 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction {
         })
     }
     OnStart() {
-        this.GetButton(12).OnClickCallBack.Bind(this.mw1), this.GetButton(18).OnClickCallBack.Bind(this.OnBtnLoginClick), this.GetButton(14).OnClickCallBack.Bind(this.SMf), this.GetButton(16).OnClickCallBack.Bind(this.MMf), this.SetLogOutButtonActive(!1), (0, LauncherSdk_1.canUseSdk)() && !Platform_1.Platform.IsCloudGame() || this.SetLoginInButtonActive(!1)
+        this.GetButton(12).OnClickCallBack.Bind(this.mw1), this.GetButton(18).OnClickCallBack.Bind(this.OnBtnLoginClick), this.GetButton(14).OnClickCallBack.Bind(this.qTf), this.GetButton(16).OnClickCallBack.Bind(this.OTf), this.SetLogOutButtonActive(!1), this.SetExitButtonActive(!1), this.SetLoginInButtonActive(!1)
     }
     OnBeforeDestroy() {
         this.Cve && (this.Cve = void 0), this.xvi && (this.xvi.RemoveGamepadChange(), this.xvi = void 0), this.yyr && (this.yyr = void 0), this.Iyr && (this.Iyr = void 0), this.Tyr && (this.Tyr = void 0), this.GetButton(12).OnClickCallBack.Unbind()
@@ -211,10 +211,10 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction {
     Destroy() {
         super.Destroy(), this.UiRoot && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.UiRoot, !0), this.UiRoot = void 0), HotPatchInputManager_1.HotPatchInputManager.Destroy(), HotPatchEventSystem_1.HotPatchEventSystem.Destroy(), this.WorldContext && (this.WorldContext = void 0)
     }
-    vMf() {
+    BTf() {
         LauncherLog_1.LauncherLog.Info("HotFixView ShowSdkLogOutState"), (0, LauncherSdk_1.canUseSdk)() && !Platform_1.Platform.IsCloudGame() && this.SetLoginInButtonActive(!0), this.SetExitButtonActive(!1), this.SetLogOutButtonActive(!1)
     }
-    pMf() {
+    xTf() {
         LauncherLog_1.LauncherLog.Info("HotFixView ShowSdkLogInState"), this.SetProgressActive(!0), this.SetLoginInButtonActive(!1)
     }
 }

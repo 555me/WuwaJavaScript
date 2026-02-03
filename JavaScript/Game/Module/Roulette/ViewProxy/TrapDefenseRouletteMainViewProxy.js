@@ -11,7 +11,7 @@ const Info_1 = require("../../../../Core/Common/Info"),
     RouletteMainViewProxyBase_1 = require("./RouletteMainViewProxyBase");
 class TrapDefenseRouletteMainViewProxy extends RouletteMainViewProxyBase_1.RouletteMainViewProxyBase {
     constructor() {
-        super(...arguments), this.KOm = [
+        super(...arguments), this.hFm = [
             [
                 [1], 4, 0
             ],
@@ -64,7 +64,7 @@ class TrapDefenseRouletteMainViewProxy extends RouletteMainViewProxyBase_1.Roule
         return !1
     }
     OnGetExploreRouletteDataMap() {
-        return this.KOm
+        return this.hFm
     }
     OnGetRouletteGridId(e, t) {
         return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(this.RouletteType).GetRouletteGridId(e, t, !0)

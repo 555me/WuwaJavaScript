@@ -14,17 +14,17 @@ const UE = require("ue"),
     MotorcycleTaskTagItem_1 = require("./MotorcycleTaskTagItem");
 class MotorcycleTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.rcf = 0, this.Uou = 0, this.TDe = void 0, this.It_ = void 0, this.Pe = void 0, this.vjf = () => {
-            this.Pe && 2 === this.Pe.Type && (this.yjf(), this.TDe = TimerSystem_1.TimerSystem.Forever(this.Sjf, TimeUtil_1.TimeUtil.InverseMillisecond))
-        }, this.Sjf = t => {
-            this.Pe.EndTime - TimeUtil_1.TimeUtil.GetServerTime() <= 0 ? (this.It_.SetUiActive(!1), this.yjf()) : (this.It_.SetUiActive(!0), this.It_.Refresh(this.Pe))
-        }, this.ocf = () => {
-            var t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.rcf).TpItemId;
+        super(...arguments), this.emf = 0, this.Uou = 0, this.TDe = void 0, this.It_ = void 0, this.Pe = void 0, this.qig = () => {
+            this.Pe && 2 === this.Pe.Type && (this.Oig(), this.TDe = TimerSystem_1.TimerSystem.Forever(this.Gig, TimeUtil_1.TimeUtil.InverseMillisecond))
+        }, this.Gig = t => {
+            this.Pe.EndTime - TimeUtil_1.TimeUtil.GetServerTime() <= 0 ? (this.It_.SetUiActive(!1), this.Oig()) : (this.It_.SetUiActive(!0), this.It_.Refresh(this.Pe))
+        }, this.tmf = () => {
+            var t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.emf).TpItemId;
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t)
-        }, this.ncf = () => {
-            var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetWaitRewardTaskIds(this.rcf);
+        }, this.imf = () => {
+            var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetWaitRewardTaskIds(this.emf);
             ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechTaskOneKeyReward(t)
-        }, this.scf = () => {
+        }, this.rmf = () => {
             this.Uou <= 0 || SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Uou)
         }
     }
@@ -43,21 +43,21 @@ class MotorcycleTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
             [10, UE.UIItem],
             [11, UE.UIItem]
         ], this.BtnBindInfo = [
-            [4, this.ocf],
-            [6, this.ncf],
-            [5, this.scf]
+            [4, this.tmf],
+            [6, this.imf],
+            [5, this.rmf]
         ]
     }
     async OnBeforeStartAsync() {
         this.It_ = new MotorcycleTaskTagItem_1.MotorcycleTaskTagItem, await this.It_.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTaskTag", this.GetItem(10)), this.It_.SetUiActive(!1)
     }
     OnBeforeDestroy() {
-        this.yjf()
+        this.Oig()
     }
     Refresh(i, t, e) {
-        this.Pe = i, this.rcf = i.TreeType;
+        this.Pe = i, this.emf = i.TreeType;
         var s = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTaskConfig(i.TaskId),
-            r = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.rcf);
+            r = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.emf);
         if (s && r) {
             this.Uou = s.JumpId;
             var h = i.ProcessInfo.Current,
@@ -68,10 +68,10 @@ class MotorcycleTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
                 r = i.RewardInfo.MaxRewardCount;
             0 < h ? (this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetButton(5).RootUIComp.SetUIActive(!1), this.GetButton(6).RootUIComp.SetUIActive(!0)) : (0 < r && r <= a ? (this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!0), this.GetItem(7).SetUIActive(!0), this.GetButton(5).RootUIComp.SetUIActive(!1)) : (h = 0 < s.JumpId, this.GetItem(2).SetUIActive(!h), this.GetItem(3).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetButton(5).RootUIComp.SetUIActive(h)), this.GetButton(6).RootUIComp.SetUIActive(!1));
             let t = !1;
-            3 === i.Type ? t = !0 : 2 === i.Type && (r = TimeUtil_1.TimeUtil.GetServerTime(), t = i.EndTime > r), this.It_.SetUiActive(t), t && this.It_.Refresh(i), this.vjf()
+            3 === i.Type ? t = !0 : 2 === i.Type && (r = TimeUtil_1.TimeUtil.GetServerTime(), t = i.EndTime > r), this.It_.SetUiActive(t), t && this.It_.Refresh(i), this.qig()
         }
     }
-    yjf() {
+    Oig() {
         this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
     GetBtnGet() {

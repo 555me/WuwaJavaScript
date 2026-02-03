@@ -39,7 +39,7 @@ const puerts_1 = require("puerts"),
     HEIGHT_PER_LINE = 60;
 class BirthdayLetterView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.UI1 = void 0, this.xVi = void 0, this.dFe = 0, this.DI1 = 0, this.BI1 = !0, this.kI1 = "", this.OI1 = "", this.x4e = !1, this.Jkt = 0, this.Zge = 0, this.QYt = void 0, this.XYt = void 0, this.GZi = void 0, this.NZi = void 0, this.Y2m = 0, this.A11 = 0, this.wK1 = 0, this.QI1 = void 0, this.JGe = () => new BirthdayRewardItem_1.BirthdayRewardItem, this.Awe = () => {
+        super(...arguments), this.UI1 = void 0, this.xVi = void 0, this.dFe = 0, this.DI1 = 0, this.BI1 = !0, this.kI1 = "", this.OI1 = "", this.x4e = !1, this.Jkt = 0, this.Zge = 0, this.QYt = void 0, this.XYt = void 0, this.GZi = void 0, this.NZi = void 0, this.uqm = 0, this.A11 = 0, this.wK1 = 0, this.QI1 = void 0, this.JGe = () => new BirthdayRewardItem_1.BirthdayRewardItem, this.Awe = () => {
             var e;
             0 !== this.A11 && TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.A11 < this.wK1 || (this.A11 = TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.BI1 ? (UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.kI1), (this.xVi.Model?.CheckGetComponent(16))?.SetState(3), this.PlaySequence("WindowClose"), this.BI1 = !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(ModelManager_1.ModelManager.BirthdayModel.GetLetterExitConfirmId(this.QI1.Year))).FunctionMap.set(2, () => {
                 this.CloseBirthdayLetterView()
@@ -61,7 +61,7 @@ class BirthdayLetterView extends UiTickViewBase_1.UiTickViewBase {
             UiManager_1.UiManager.OpenViewWithLayer("BirthdayRoleSelectView", UiLayerType_1.ELayerType.Pop, new BirthdayDefine_1.BirthdayInfo(2, this.DI1))
         }, this.Do1 = () => {
             this.XYt.Stop(), this.QYt.SetSelectorOffset(0)
-        }, this.z2m = e => {
+        }, this.cqm = e => {
             this.dFe = e;
             let i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe)?.GetRoleSkinId();
             i = i || RoleInfoById_1.configRoleInfoById.GetConfig(this.dFe).SkinId, RoleController_1.RoleController.OnSelectedRoleChangeByConfig(e, i), this.PlaySequence("WindowOpen"), this.OnBeforeShow(), this.GetScrollViewWithScrollbar(12)?.SetScrollValue(Vector2D_1.Vector2D.ZeroVector)
@@ -97,7 +97,7 @@ class BirthdayLetterView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBirthRoleChange, this.z2m);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBirthRoleChange, this.cqm);
         var e = this.OpenParam;
         this.QI1 = e, this.dFe = e.RoleId, this.DI1 = e.Year;
         let i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe)?.GetRoleSkinId();
@@ -121,13 +121,13 @@ class BirthdayLetterView extends UiTickViewBase_1.UiTickViewBase {
         UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.OI1), (this.xVi.Model?.CheckGetComponent(16))?.SetState(7), this.BI1 = !0
     }
     gCt(e) {
-        this.QYt = this.GetText(6).GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.XYt = this.GetText(6).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt?.SetSelectorOffset(1), this.GZi = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.NZi = this.XYt.GetPlayTween().RegisterOnComplete(this.GZi), this.Y2m = e, this.GetText(6).SetUIActive(!1), this.P9e()
+        this.QYt = this.GetText(6).GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.XYt = this.GetText(6).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt?.SetSelectorOffset(1), this.GZi = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.NZi = this.XYt.GetPlayTween().RegisterOnComplete(this.GZi), this.uqm = e, this.GetText(6).SetUIActive(!1), this.P9e()
     }
     P9e() {
-        this.GetText(6).SetUIActive(!0), this.XYt && (this.QYt.SetSelectorOffset(1), this.XYt.GetPlayTween().duration = this.Y2m + ModelManager_1.ModelManager.BirthdayModel.GetPlayTimeOffset(), this.XYt.Play())
+        this.GetText(6).SetUIActive(!0), this.XYt && (this.QYt.SetSelectorOffset(1), this.XYt.GetPlayTween().duration = this.uqm + ModelManager_1.ModelManager.BirthdayModel.GetPlayTimeOffset(), this.XYt.Play())
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBirthRoleChange, this.z2m), this.NZi && (this.XYt?.GetPlayTween()?.UnregisterOnComplete(this.NZi), this.NZi = void 0), (0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.GZi = void 0, this.xVi && (UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.xVi), this.xVi = void 0), AudioSystem_1.AudioSystem.SetState(RoleDefine_1.ROLE_MUTE_NATURE_AUDIO_GROUP, "none")
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBirthRoleChange, this.cqm), this.NZi && (this.XYt?.GetPlayTween()?.UnregisterOnComplete(this.NZi), this.NZi = void 0), (0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.GZi = void 0, this.xVi && (UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.xVi), this.xVi = void 0), AudioSystem_1.AudioSystem.SetState(RoleDefine_1.ROLE_MUTE_NATURE_AUDIO_GROUP, "none")
     }
     CloseBirthdayLetterView() {
         if (this.CloseMe(), 0 !== this.Zge && AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0), this.x4e) {

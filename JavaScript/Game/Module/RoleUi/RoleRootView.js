@@ -75,7 +75,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
             var t = this.TabDataList[e],
                 i = t.ChildViewName,
                 s = this.TabComponent.GetTabItemByIndex(e);
-            this.TabViewComponent.ToggleCallBack(t, i, s, this.d1o), this.I6e = e, this.rmo = i, this.lmo(e, this.nmo), this.U8i = this.P8i(), this.nn_(i), this.RefreshRoleBackgroundMusicSwitchItem(), this.hTd(i)
+            this.rmo && this.d1o.SetPreSelectTabName(this.rmo), this.TabViewComponent.ToggleCallBack(t, i, s, this.d1o), this.d1o.SetCurSelectTabName(i), this.I6e = e, this.rmo = i, this.lmo(e, this.nmo), this.U8i = this.P8i(), this.nn_(i), this.RefreshRoleBackgroundMusicSwitchItem(), this.hTd(i)
         }, this.q8i = e => {
             0 !== e && this.U8i && Info_1.Info.IsInGamepad() && this.A8i.AddPitchInput(-e)
         }, this.G8i = e => {
@@ -182,9 +182,9 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange, this.S9d)
     }
     async OnBeforeStartAsync() {
-        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem, RenderUtil_1.RenderUtil.BeginPSOSyncMode(), this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(), this.d1o), this.RoleBackgroundMusicSwitchItem.CreateByActorAsync(this.GetItem(9).GetOwner()), this.mYf()]), this.InitTabComponent(), this.d1o.RoleViewState = 0, this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui", this.dmo), this.rmo = this.d1o.GetCurSelectTabName(), this.RefreshRoleSystemModeUiParam())
+        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem, RenderUtil_1.RenderUtil.BeginPSOSyncMode(), this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(), this.d1o), this.RoleBackgroundMusicSwitchItem.CreateByActorAsync(this.GetItem(9).GetOwner()), this.Yug()]), this.InitTabComponent(), this.d1o.RoleViewState = 0, this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui", this.dmo), this.rmo = this.d1o.GetCurSelectTabName(), this.RefreshRoleSystemModeUiParam())
     }
-    async mYf() {
+    async Yug() {
         if (1 === this.d1o.GetRoleSystemMode()) {
             var e = [];
             for (const t of this.d1o.GetRoleIdList()) RoleUtils_1.RoleUtils.IsTrialRole(t) && e.push(t);
@@ -210,9 +210,9 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
         }))
     }
     async RefreshRoleListAsync() {
-        await this.oQm(this.d1o.GetCurSelectRoleId())
+        await this.JKm(this.d1o.GetCurSelectRoleId())
     }
-    async oQm(i) {
+    async JKm(i) {
         UiLayer_1.UiLayer.SetShowMaskLayer("RefreshRoleListAsync", !0);
         const s = this.d1o.GetRoleIdList();
         await this.RoleListComponent.UpdateComponent(s).finally(() => {
@@ -267,7 +267,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
         this.TabComponent.SelectToggleByIndex(i)
     }
     async SelectRoleOutside(e) {
-        e && e !== this.d1o.GetCurSelectRoleId() && await this.oQm(e)
+        e && e !== this.d1o.GetCurSelectRoleId() && await this.JKm(e)
     }
     InitTabComponent() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e, this.pqe, this.yqe);

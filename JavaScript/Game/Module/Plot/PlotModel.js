@@ -49,7 +49,7 @@ const puerts_1 = require("puerts"),
     };
 class PlotConfig {
     constructor() {
-        this.DisableInput = !1, this.CanSkip = !1, this.CanSkipDebug = !1, this.CanInteractive = !1, this.CanPause = !1, this.CameraMode = void 0, this.IsAutoPlay = !1, this.IsAutoPlayCache = !1, this.PlotLevel = void 0, this.SubtitleLevel = void 0, this.ShouldSwitchMainRole = !1, this.PauseTime = !1, this.SkipTalkWhenFighting = !1, this.SkipHiddenBlackScreenAtEnd = !1, this.IsGmPlayPlotOnce = !1, this.IsPreStreaming = !1, this.IsSkipConfirmBoxShow = !0
+        this.DisableInput = !1, this.CanSkip = !1, this.CanSkipDebug = !1, this.CanInteractive = !1, this.CanPause = !1, this.CameraMode = void 0, this.IsAutoPlay = !1, this.IsAutoPlayCache = !1, this.PlotLevel = void 0, this.SubtitleLevel = void 0, this.ShouldSwitchMainRole = !1, this.PauseTime = !1, this.SkipTalkWhenFighting = !1, this.SkipHiddenBlackScreenAtEnd = !1, this.IsGmPlayPlotOnce = !1, this.IsPreStreaming = !1, this.IsSkipConfirmBoxShow = !0, this.ActivityGamePlayPlotConfig = void 0
     }
     SetMode(t, e = !1) {
         switch (this.SkipHiddenBlackScreenAtEnd = t.DisableAutoFadeOut, this.IsGmPlayPlotOnce && (this.IsGmPlayPlotOnce = !1, this.SkipHiddenBlackScreenAtEnd = !1), t.Mode) {
@@ -60,7 +60,7 @@ class PlotConfig {
                 this.CameraMode = 0, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !0, this.IsAutoPlay = this.IsAutoPlayCache, this.PlotLevel = "LevelB", this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(!1);
                 break;
             case "LevelC":
-                void 0 === t.UseFlowCamera ? this.CameraMode = 2 : this.CameraMode = t.UseFlowCamera ? 2 : 1, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !e, this.IsAutoPlay = this.IsAutoPlayCache, this.PlotLevel = "LevelC", this.ShouldSwitchMainRole = t.IsSwitchMainRole, this.PauseTime = !e, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(ControllerHolder_1.ControllerHolder.FlowController.CheckViewControlBeginForC()), PlotController_1.PlotController.HideSummonedEntity();
+                void 0 === t.UseFlowCamera ? this.CameraMode = 2 : this.CameraMode = t.UseFlowCamera ? 2 : 1, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !e, this.IsAutoPlay = this.IsAutoPlayCache, this.PlotLevel = "LevelC", this.ShouldSwitchMainRole = t.IsSwitchMainRole, this.PauseTime = !e, this.SkipTalkWhenFighting = !1, this.ActivityGamePlayPlotConfig = t.SystemGameDialogConfigId, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(ControllerHolder_1.ControllerHolder.FlowController.CheckViewControlBeginForC()), PlotController_1.PlotController.HideSummonedEntity();
                 break;
             case "LevelD":
                 this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PlotLevel = "LevelD", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, PlotController_1.PlotController.EnableViewControl(!1);
@@ -74,7 +74,7 @@ class PlotConfig {
 exports.PlotConfig = PlotConfig;
 class PlotModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.IsInPlot = !1, this.IsInInteraction = !1, this.IsBackInteractionAfterFlow = !1, this.CurrentInteractEntity = void 0, this.PlotStartFrame = 0, this.FlowListName = "", this.IsServerNotify = !1, this.IsAsync = !1, this.PlotConfig = new PlotConfig, this.PlotResult = new PlotData_1.PlotResultInfo, this.TmpPlotResult = new PlotData_1.PlotResultInfo, this.qYi = void 0, this.PlotPendingList = new Array, this.GrayOptionMap = new Map, this.CurContext = void 0, this.GYi = !1, this.NYi = void 0, this.jZ = void 0, this.WZ = void 0, this.bmu = void 0, this.OYi = void 0, this.PlotTemplate = new PlotTemplate_1.PlotTemplate, this.KeepBgAudio = !1, this.kYi = !1, this.CenterText = new PlotData_1.PlotCenterText, this.FYi = !1, this.PlotGlobalConfig = new PlotGlobalConfig_1.PlotGlobalConfig, this.PlotTextReplacer = new PlotTextReplacer_1.PlotTextReplacer, this.PlotWeather = new PlotWeather_1.PlotWeather, this.PlotTimeOfDay = new PlotTimeOfDay_1.PlotTimeOfDay, this.PlotCleanRange = new PlotCleanRange_1.PlotCleanRange, this.InteractController = void 0, this.IsGmCanSkip = !1, this.IsMuteAllPlot = !1, this.IsChangeLevelCToLevelB = !1, this.IsFadeIn = !1, this.BlackScreenType = void 0, this.IsShowingHeadIcon = !1, this.PlayFlow = void 0, this.HangViewHud = !1, this.TranslucentHud = !1, this.HasSetRender = !1, this.HasSetGameBudget = !1, this.CurTalkItem = void 0, this.InOptions = !1, this.TimeLimitedOptionTag = !1, this.CurShowTalk = void 0, this.GoBattleMaterial = void 0, this.InSeamlessFormation = !1, this.IsTipsViewShowed = !1, this.OptionEnable = !0, this.InDigitalScreen = !1, this.CanClick = !1, this.CanControlView = !1, this.rHu = !1, this.LastPlotColor = exports.INVALID_NUM, this.LastPlotAspect = exports.INVALID_NUM, this.BlackScreenNowAspect = exports.INVALID_NUM, this.BlackScreenLastAspect = exports.INVALID_NUM, this.MapPlotLevelSort = new Map([
+        super(...arguments), this.IsInPlot = !1, this.IsInInteraction = !1, this.IsBackInteractionAfterFlow = !1, this.CurrentInteractEntity = void 0, this.PlotStartFrame = 0, this.FlowListName = "", this.IsServerNotify = !1, this.IsAsync = !1, this.PlotConfig = new PlotConfig, this.PlotResult = new PlotData_1.PlotResultInfo, this.TmpPlotResult = new PlotData_1.PlotResultInfo, this.qYi = void 0, this.PlotPendingList = new Array, this.GrayOptionMap = new Map, this.CurContext = void 0, this.GYi = !1, this.NYi = void 0, this.jZ = void 0, this.WZ = void 0, this.bmu = void 0, this.OYi = void 0, this.PlotTemplate = new PlotTemplate_1.PlotTemplate, this.KeepBgAudio = !1, this.kYi = !1, this.CenterText = new PlotData_1.PlotCenterText, this.FYi = !1, this.PlotGlobalConfig = new PlotGlobalConfig_1.PlotGlobalConfig, this.PlotTextReplacer = new PlotTextReplacer_1.PlotTextReplacer, this.PlotWeather = new PlotWeather_1.PlotWeather, this.PlotTimeOfDay = new PlotTimeOfDay_1.PlotTimeOfDay, this.PlotCleanRange = new PlotCleanRange_1.PlotCleanRange, this.InteractController = void 0, this.IsGmCanSkip = !1, this.IsMuteAllPlot = !1, this.IsBlendProcessing = !1, this.IsChangeLevelCToLevelB = !1, this.IsFadeIn = !1, this.BlackScreenType = void 0, this.IsShowingHeadIcon = !1, this.PlayFlow = void 0, this.HangViewHud = !1, this.TranslucentHud = !1, this.HasSetRender = !1, this.HasSetGameBudget = !1, this.CurTalkItem = void 0, this.InOptions = !1, this.TimeLimitedOptionTag = !1, this.CurShowTalk = void 0, this.GoBattleMaterial = void 0, this.InSeamlessFormation = !1, this.IsTipsViewShowed = !1, this.OptionEnable = !0, this.InDigitalScreen = !1, this.CanClick = !1, this.CanControlView = !1, this.rHu = !1, this.LastPlotColor = exports.INVALID_NUM, this.LastPlotAspect = exports.INVALID_NUM, this.BlackScreenNowAspect = exports.INVALID_NUM, this.BlackScreenLastAspect = exports.INVALID_NUM, this.MapPlotLevelSort = new Map([
             ["LevelA", 1],
             ["LevelB", 2],
             ["LevelC", 3],
@@ -184,7 +184,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     HYi() {
         var t, e;
-        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(41), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(321)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
+        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(43), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(323)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
     }
     KYi() {
         InputDistributeController_1.InputDistributeController.RefreshInputTag()
@@ -254,7 +254,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     SaveCharacterLockOn() {
         var t;
-        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(215))?.HasTag(-1150819426)) && (this.GYi = !0)
+        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(217))?.HasTag(-1150819426)) && (this.GYi = !0)
     }
     RevertCharacterLockOn() {
         this.GYi && (this.GYi = !1, this.JYi()?.EnterLockDirection())
@@ -262,7 +262,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     JYi() {
         var t = Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint();
         if (t) {
-            t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(33);
+            t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(34);
             if (t?.Valid) return t
         }
     }

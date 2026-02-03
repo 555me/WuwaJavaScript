@@ -20,7 +20,7 @@ const UE = require("ue"),
     BattleChildViewPanel_1 = require("./BattleChildViewPanel");
 class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.ILr = new Map, this.LU_ = new Map, this.wfm = new Map, this.PFc = void 0, this.wU_ = () => !this.GetActive(), this.RU_ = async e => {
+        super(...arguments), this.gvg = !0, this.ILr = new Map, this.LU_ = new Map, this.wfm = new Map, this.PFc = void 0, this.wU_ = () => !this.GetActive(), this.RU_ = async e => {
             var i = e.ShowData,
                 t = e.Reason,
                 s = ModelManager_1.ModelManager.BattleUiModel.CheckMissionViewItem(i, t);
@@ -35,11 +35,12 @@ class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             return !0
         }, this.AU_ = async e => {
             for (var [, i] of this.LU_)
-                if (i.ShowDataId === e.ShowData.Id) return i.OnLogicTreeUpdateShow(e.ProcessId, e.ShowData, e.IsSkipAnim);
+                if (i.ShowDataId === e.ShowData.Id || i.ShowDataId === e.ShowData.ParentId && void 0 !== e.ShowData.ParentId || i.ShowData?.ParentId === e.ShowData.ParentId && void 0 !== e.ShowData.ParentId) return i.OnLogicTreeUpdateShow(e.ProcessId, e.ShowData, e.IsSkipAnim);
             return this.aet(e.ShowData), !0
         }, this.PU_ = async e => {
-            var i = this.LU_.get(0);
-            return e.Id === i.ShowDataId ? i.EndShow(e.ProcessId, e.IsSkipAnim, e.Reason) : !await this.Pfm(1, e) || this.Pfm(2, e)
+            var i = this.LU_.get(0),
+                t = e.Id;
+            return t === i.ShowDataId || t === i.ShowData?.ParentId ? i.EndShow(e.ProcessId, e.IsSkipAnim, e.Reason) : !await this.Pfm(1, e) || this.Pfm(2, e)
         }, this.xU_ = async e => this.UU_(1).ShowQuestUpdateTipsHandle(e), this.$fc = async e => {
             return await this.LU_.get(e.ViewId).ChildStepConditionIndexChange(e.StepId, e.CurConditionTextIndex), !0
         }, this.DU_ = () => {
@@ -64,7 +65,7 @@ class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         ]
     }
     async InitializeAsync() {
-        await this.kU_(), await Promise.all([this.xFc()]), await this.Afm(), this.sY_(), this.RootItem.SetAnchorOffsetX(0), this.GetItem(1)?.SetUIActive(!1), this.GetItem(2).SetUIActive(!0)
+        await this.kU_(), await Promise.all([this.xFc()]), await this.Afm(), this.gvg && this.sY_(), this.RootItem.SetAnchorOffsetX(0), this.GetItem(1)?.SetUIActive(!1), this.GetItem(2).SetUIActive(!0)
     }
     async Afm() {
         var e = this.GetItem(0),
@@ -87,6 +88,9 @@ class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                     case 1:
                         i.FishingEntrustStartShow(t, 0)
                 }
+    }
+    SetRestoreWhenInit(e) {
+        this.gvg = e
     }
     async kU_() {
         var e = new PendingProcessController_1.PendingProcessController(this.wU_, this.RU_, this.PU_, this.AU_, this.xU_, this.$fc),

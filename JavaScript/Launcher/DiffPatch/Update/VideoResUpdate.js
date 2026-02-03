@@ -52,7 +52,7 @@ class VideoResUpdate {
         return this.ZF1
     }
     static ResetNetworkTypeRecord() {
-        this.oyr = !1, this.NetworkListener.NetworkChangeDelegate.Clear(), this.gIm = void 0
+        this.oyr = !1, this.NetworkListener.NetworkChangeDelegate.Clear(), this.DIm = void 0
     }
     static GetIsCellNetworkType() {
         return this.NetworkListener.GetNetworkType() === NetworkDefine_1.ENetworkType.Cell
@@ -61,7 +61,7 @@ class VideoResUpdate {
         return this.oyr
     }
     static SetCallbackOnNetworkTypeChange(e) {
-        this.NetworkListener.NetworkChangeDelegate.Clear(), this.gIm = e, this.NetworkListener.NetworkChangeDelegate.Add(this.gIm)
+        this.NetworkListener.NetworkChangeDelegate.Clear(), this.DIm = e, this.NetworkListener.NetworkChangeDelegate.Add(this.DIm)
     }
     static SetIsAllowCellDownload(e) {
         this.oyr = e
@@ -243,7 +243,7 @@ class VideoResUpdate {
         const o = `${BaseConfigController_1.BaseConfigController.GetResUri()}/${this.KSr.GetPlatform()}/${UE.KuroLauncherLibrary.GetAppVersion()}/Video`;
         return VideoResUpdate.iN1 = ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + "Video/Paks", t.VideoInfos.PakMap.forEach((e, t) => {
             e = new VideoResourceInfo(o, VideoResUpdate.iN1 + "/" + t, e.PakName, e.PakSize, e.PakHash, e.SigName, e.SigSize, e.SigHash), VideoResUpdate.ZF1.set(t, e), e = Number(t.split("_")[0]);
-            isNaN(e) ? LauncherLog_1.LauncherLog.Warn("VideoRes invalid video id", ["res", t]) : VideoResUpdate.MBm.set(e, t)
+            isNaN(e) ? LauncherLog_1.LauncherLog.Warn("VideoRes invalid video id", ["res", t]) : VideoResUpdate.XBm.set(e, t)
         }), !0
     }
     static async RequestPreDownloadVideoCfg() {
@@ -276,16 +276,16 @@ class VideoResUpdate {
         } else LauncherLog_1.LauncherLog.Error("pre download VideoCfg is not exist.")
     }
     static async AnalyzeVideoManifests() {
-        this.ManifestInited = !0;
+        this.ManifestInited = !0, this.VideoDownloadState = 2;
         let e = [],
             t = [];
         var o, i, a, s;
-        return await VideoResUpdate.UpdateVideoSource() ? ([o, i, , , , , a, s] = VideoResUpdate.GetRequireFiles(), e = o, t = i, [e, t, a - s]) : [e, t, 0n]
+        return await VideoResUpdate.UpdateVideoSource() ? ([o, i, , , , , a, s] = VideoResUpdate.GetRequireFiles(), e = o, t = i, a === s && (LauncherLog_1.LauncherLog.Info("VideoResUpdate all video resources are downloaded."), this.VideoDownloadState = 1), [e, t, a - s]) : [e, t, 0n]
     }
     static GetVideoResPakByVideoIds(e) {
         var t, o = new Array;
-        for (const i of e) VideoResUpdate.MBm.has(i) && (t = VideoResUpdate.MBm.get(i), o.includes(t) || o.push(t));
+        for (const i of e) VideoResUpdate.XBm.has(i) && (t = VideoResUpdate.XBm.get(i), o.includes(t) || o.push(t));
         return o
     }
-}(exports.VideoResUpdate = VideoResUpdate).qN1 = void 0, VideoResUpdate.ZF1 = new Map, VideoResUpdate.MBm = new Map, VideoResUpdate.tN1 = new Map, VideoResUpdate.YF1 = new Map, VideoResUpdate.zF1 = new Map, VideoResUpdate.JF1 = new Map, VideoResUpdate.XQ1 = new Map, VideoResUpdate.ON1 = new Map, VideoResUpdate.KSr = void 0, VideoResUpdate.iN1 = "", VideoResUpdate.ba1 = !1, VideoResUpdate.XF1 = !1, VideoResUpdate.oyr = !1, VideoResUpdate.gIm = void 0, VideoResUpdate.kso = void 0, VideoResUpdate.ManifestInited = !1;
+}(exports.VideoResUpdate = VideoResUpdate).qN1 = void 0, VideoResUpdate.ZF1 = new Map, VideoResUpdate.XBm = new Map, VideoResUpdate.tN1 = new Map, VideoResUpdate.YF1 = new Map, VideoResUpdate.zF1 = new Map, VideoResUpdate.JF1 = new Map, VideoResUpdate.XQ1 = new Map, VideoResUpdate.ON1 = new Map, VideoResUpdate.KSr = void 0, VideoResUpdate.iN1 = "", VideoResUpdate.ba1 = !1, VideoResUpdate.XF1 = !1, VideoResUpdate.oyr = !1, VideoResUpdate.DIm = void 0, VideoResUpdate.kso = void 0, VideoResUpdate.ManifestInited = !1, VideoResUpdate.VideoDownloadState = 2;
 //# sourceMappingURL=VideoResUpdate.js.map

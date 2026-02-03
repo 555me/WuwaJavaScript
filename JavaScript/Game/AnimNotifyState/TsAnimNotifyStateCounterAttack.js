@@ -20,9 +20,9 @@ class TsAnimNotifyStateCounterAttack extends UE.KuroAnimNotifyState {
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "CounterAttack Begin", ["Owner", t?.GetName()]), t instanceof TsBaseCharacter_1.default) {
             t = t.CharacterActorComponent?.Entity;
             if (!t?.Valid) return !1;
-            var s = t.GetComponent(220),
-                s = (this.AnMessageId = s?.CreateAnimNotifyContent(i.GetName(), this.exportIndex), t.GetComponent(41)),
-                i = t.GetComponent(64);
+            var s = t.GetComponent(222),
+                s = (this.AnMessageId = s?.CreateAnimNotifyContent(i.GetName(), this.exportIndex), t.GetComponent(43)),
+                i = t.GetComponent(66);
             if (!s?.Valid || !i?.Valid) return !1;
             if (!this.弹反设置) return !1;
             if (i.SetCounterAttackAnsInfo(this.AnMessageId, this.exportIndex), this.弹反摄像机预设 || this.弹反特效预设) return t = new UE.SCounterAttack(this.弹反设置?.弹反部位, this.弹反设置?.无弹反动作效果, this.弹反设置?.有弹反动作效果, this.弹反设置?.削韧倍率, this.弹反设置?.最大触发距离, this.弹反设置?.最大触发夹角, this.弹反设置?.被弹反者应用BuffID, this.弹反设置?.攻击者应用BuffID, this.弹反设置?.受击动画忽略Buff检测, this.弹反设置?.检测Buff列表, this.弹反设置?.ANS期间被弹反者生效的BuffID, this.弹反设置?.结束事件Tag, this.弹反设置?.QTE弹刀忽略角度距离检测), this.弹反摄像机预设 && (t.无弹反动作效果.摄像机设置 = this.弹反摄像机预设.CameraData, t.无弹反动作效果.攻击者顿帧 = this.弹反摄像机预设.AttackerTimeScale, t.无弹反动作效果.被击者顿帧 = this.弹反摄像机预设.VictimTimeScale, t.无弹反动作效果.震屏 = this.弹反摄像机预设.CameraShake, t.有弹反动作效果.摄像机设置 = this.弹反摄像机预设.CameraData, t.有弹反动作效果.攻击者顿帧 = this.弹反摄像机预设.AttackerTimeScale, t.有弹反动作效果.被击者顿帧 = this.弹反摄像机预设.VictimTimeScale, t.有弹反动作效果.震屏 = this.弹反摄像机预设.CameraShake), this.弹反特效预设 && (t.无弹反动作效果.特效DA = this.弹反特效预设.EffectDA, t.无弹反动作效果.特效Offset = this.弹反特效预设.Offset, t.无弹反动作效果.特效Scale = this.弹反特效预设.Scale, t.有弹反动作效果.特效DA = this.弹反特效预设.EffectDA, t.有弹反动作效果.特效Offset = this.弹反特效预设.Offset, t.有弹反动作效果.特效Scale = this.弹反特效预设.Scale), i.SetCounterAttackInfo(t), i.SetCounterAttackEndTime(e), !0;
@@ -35,8 +35,8 @@ class TsAnimNotifyStateCounterAttack extends UE.KuroAnimNotifyState {
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "CounterAttack End", ["Owner", e?.GetName()]), e instanceof TsBaseCharacter_1.default) {
             var s = e.CharacterActorComponent?.Entity;
             if (!s?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "CounterAttack End entity not valid", ["Owner", e?.GetName()]), !1;
-            var r = s.GetComponent(41),
-                s = s.GetComponent(64);
+            var r = s.GetComponent(43),
+                s = s.GetComponent(66);
             if (!r?.Valid || !s?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "CounterAttack End skillComp or hitComp not valid", ["Owner", e?.GetName()], ["SkillComp", r?.Valid], ["HitComp", s?.Valid]), !1;
             r = s.HadTriggerCounterAttack;
             if (s.CounterAttackEnd(), !r) {

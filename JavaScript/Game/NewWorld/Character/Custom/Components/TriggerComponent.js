@@ -32,11 +32,11 @@ let TriggerComponent = TriggerComponent_1 = class TriggerComponent extends Entit
     OnInitData(e) {
         var e = e.GetParam(TriggerComponent_1)[0],
             e = e || void 0,
-            t = this.Entity.GetComponent(130);
+            t = this.Entity.GetComponent(132);
         return t && !t.LogicRange && t.SetLogicRange(300), this.Lo = e, this.EIe = this.Entity.GetComponent(0), this.HYo = this.EIe.GetPbDataId(), !0
     }
     OnStart() {
-        return this.vtn = this.Entity.GetComponent(89), this.vtn ? (this.Lo?.OnlineDisableTip && !RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.HasMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger, this.ful) && RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.RegisterMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger, this.ful), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[TriggerComponent] RangeComp缺失", ["ConfigId", this.HYo]), !1)
+        return this.vtn = this.Entity.GetComponent(91), this.vtn ? (this.Lo?.OnlineDisableTip && !RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.HasMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger, this.ful) && RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.RegisterMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger, this.ful), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[TriggerComponent] RangeComp缺失", ["ConfigId", this.HYo]), !1)
     }
     OnEnd() {
         return this.Lo = void 0, RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.HasMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger, this.ful) && RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.UnRegisterMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger, this.ful), !0
@@ -45,5 +45,5 @@ let TriggerComponent = TriggerComponent_1 = class TriggerComponent extends Entit
         return LevelGeneralContextDefine_1.TriggerContext.Create(this.Entity.Id, e)
     }
 };
-TriggerComponent = TriggerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(90)], TriggerComponent), exports.TriggerComponent = TriggerComponent;
+TriggerComponent = TriggerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(92)], TriggerComponent), exports.TriggerComponent = TriggerComponent;
 //# sourceMappingURL=TriggerComponent.js.map

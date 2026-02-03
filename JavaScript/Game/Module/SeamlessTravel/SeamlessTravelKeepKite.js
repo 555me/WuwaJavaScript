@@ -13,6 +13,7 @@ const UE = require("ue"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     Global_1 = require("../../Global"),
     GlobalData_1 = require("../../GlobalData"),
+    InputDefine_1 = require("../../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputDefine"),
     DEFAULT_KITE_SKELETAL_MESH_PATH = "/Game/Aki/Character/NPC/AlienNPC/Level_C/SC1Fengzheng/Model/SC1Fengzheng.SC1Fengzheng",
     DEFAULT_KITE_ANIM_PATH = "/Game/Aki/Character/NPC/AlienNPC/Level_C/SC1Fengzheng/CommonAnim/SC1Fengzheng_State03_Montage.SC1Fengzheng_State03_Montage",
     KITE_HOOK_BEAM_EFFECT_PATH = "/Game/Aki/Effect/Niagara/NI_Common/NS_Fx_Hook_Beam1.NS_Fx_Hook_Beam1",
@@ -72,14 +73,14 @@ class SeamlessTravelKeepKite {
     }
     AppearEffect(t) {
         var i, s, e;
-        this.IsInit ? this.IsActive ? t?.(!0) : this.u41?.IsValid() && this.Hte?.Actor.IsValid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 显示效果"), this.mQo = !0, this.u41.SetActorHiddenInGame(!1), this.f41?.SetActorHiddenInGame(!1), this.g41?.SetActorHiddenInGame(!1), i = this.Hte.SkeletalMesh, s = this.Hte.Entity.GetComponent(84)?.Hulu, e = this.u41.SkeletalMeshComponent, i?.IsValid() && (this.PWu = i.bCastHiddenShadow, i.bCastHiddenShadow = !0), s?.IsValid() && (this.xWu = s.bCastHiddenShadow, s.bCastHiddenShadow = !0), e?.IsValid() && (e.bCastHiddenShadow = !0), this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !0), this.AWu?.IsValid() && (this.AWu.bCastHiddenShadow = !0), t?.(!0)) : t?.(!1) : t?.(!1)
+        this.IsInit ? this.IsActive ? t?.(!0) : this.u41?.IsValid() && this.Hte?.Actor.IsValid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 显示效果"), this.mQo = !0, (i = this.Hte.Entity.GetComponent(107))?.GetIsHooking() && "KiteHook" === i.GetCurrentTarget()?.GetHookInteractType() && (i.GetCurrentTargetEntity().Entity?.Disable("[无缝传送KeepKite] 隐藏风筝声骸"), i.SetIsHookEndByInterrupt(!0), (this.Hte.Entity?.GetComponent(43))?.EndSkill(InputDefine_1.SKILL_ID_XA_KITE, "[无缝传送KeepKite] 停止勾风筝技能")), this.u41.SetActorHiddenInGame(!1), this.f41?.SetActorHiddenInGame(!1), this.g41?.SetActorHiddenInGame(!1), i = this.Hte.SkeletalMesh, s = this.Hte.Entity.GetComponent(86)?.Hulu, e = this.u41.SkeletalMeshComponent, i?.IsValid() && (this.PWu = i.bCastHiddenShadow, i.bCastHiddenShadow = !0), s?.IsValid() && (this.xWu = s.bCastHiddenShadow, s.bCastHiddenShadow = !0), e?.IsValid() && (e.bCastHiddenShadow = !0), this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !0), this.AWu?.IsValid() && (this.AWu.bCastHiddenShadow = !0), t?.(!0)) : t?.(!1) : t?.(!1)
     }
     DisappearEffect(t) {
         var i, s, e;
-        this.IsInit ? (this.IsActive && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 隐藏效果"), this.mQo = !1, this.u41?.SetActorHiddenInGame(!0), this.f41?.SetActorHiddenInGame(!0), this.g41?.SetActorHiddenInGame(!0), i = this.Hte?.SkeletalMesh, s = this.Hte?.Entity.GetComponent(84)?.Hulu, e = this.u41?.SkeletalMeshComponent, i?.IsValid() && void 0 !== this.PWu && (i.bCastHiddenShadow = this.PWu), s?.IsValid() && void 0 !== this.xWu && (s.bCastHiddenShadow = this.xWu), e?.IsValid() && (e.bCastHiddenShadow = !1), this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !1), this.AWu?.IsValid()) && (this.AWu.bCastHiddenShadow = !1), t?.(!0)) : t?.(!1)
+        this.IsInit ? (this.IsActive && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 隐藏效果"), this.mQo = !1, this.u41?.SetActorHiddenInGame(!0), this.f41?.SetActorHiddenInGame(!0), this.g41?.SetActorHiddenInGame(!0), i = this.Hte?.SkeletalMesh, s = this.Hte?.Entity.GetComponent(86)?.Hulu, e = this.u41?.SkeletalMeshComponent, i?.IsValid() && void 0 !== this.PWu && (i.bCastHiddenShadow = this.PWu), s?.IsValid() && void 0 !== this.xWu && (s.bCastHiddenShadow = this.xWu), e?.IsValid() && (e.bCastHiddenShadow = !1), this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !1), this.AWu?.IsValid()) && (this.AWu.bCastHiddenShadow = !1), t?.(!0)) : t?.(!1)
     }
     SetInitData(t, i) {
-        var t = t.GetComponent(212),
+        var t = t.GetComponent(214),
             s = t.GetActorInSceneInteraction(KITE_ACTOR_REF_NAME),
             t = t.Owner?.D_GetTransform() ?? t.ActorTransform,
             e = s?.D_GetTransform() ?? t,

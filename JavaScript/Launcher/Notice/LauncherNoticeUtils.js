@@ -14,7 +14,7 @@ const ue_1 = require("ue"),
     LauncherNoticeDefine_1 = require("./LauncherNoticeDefine");
 class LauncherNoticeUtils {
     static OpenNotice(e) {
-        LauncherNoticeDefine_1.ENABLE_NOTICE_AUTO_OPEN ? Platform_1.Platform.IsCloudGame() && CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch || this.HasNoticeAutoOpened || (Platform_1.Platform.IsWindowsPlatform() ? LauncherLog_1.LauncherLog.Info("Windows平台不弹出公告") : (e && LauncherLog_1.LauncherLog.Info("热更公告日志: " + e), this.dw1(), this.HasNoticeAutoOpened = !0)) : LauncherLog_1.LauncherLog.Info("公告自动弹出开关未开启")
+        LauncherNoticeDefine_1.ENABLE_NOTICE_AUTO_OPEN ? Platform_1.Platform.IsCloudGame() && CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch || this.HasNoticeAutoOpened || (e && LauncherLog_1.LauncherLog.Info("热更公告日志: " + e), this.dw1(), this.HasNoticeAutoOpened = !0) : LauncherLog_1.LauncherLog.Info("公告自动弹出开关未开启")
     }
     static CloseNotice(e) {
         LauncherSdk_1.LauncherSdk.Get().CloseWebView(e)

@@ -16,12 +16,12 @@ const UE = require("ue"),
     ActivityBubbleComponent_1 = require("./ActivityBubbleComponent");
 class ActivityPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.uFe = void 0, this.kel = void 0, this.U5e = !1, this.t$f = void 0, this.i$f = !1, this.kOe = t => {
-            this.t$f.RefreshBubble(this.Pe)
+        super(...arguments), this.Pe = void 0, this.uFe = void 0, this.kel = void 0, this.U5e = !1, this.yrg = void 0, this.Srg = !1, this.kOe = t => {
+            this.yrg.RefreshBubble(this.Pe)
         }, this.cJs = t => {
-            this.Pe?.Id && this.Pe.Id === t && (this.P5e(), this.u3e(), this.Kbe(), this.AM1(), this.WVm(), this.QVm(), this.RefreshBubbleAndCheckTimer())
+            this.Pe?.Id && this.Pe.Id === t && (this.P5e(), this.u3e(), this.Kbe(), this.AM1(), this.Fkm(), this.Nkm(), this.RefreshBubbleAndCheckTimer())
         }, this.jbe = t => {
-            this.kel?.(this.Pe, t), t && this.r$f()
+            this.kel?.(this.Pe, t), t && this.Mrg()
         }, this.A5e = () => this.uFe?.(this.Pe.Id, 1 === this.GetExtendToggle(0).GetToggleState()) ?? !0
     }
     OnRegisterComponent() {
@@ -44,7 +44,7 @@ class ActivityPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.A5e), this.t$f = new ActivityBubbleComponent_1.ActivityBubbleComponent(this.GetItem(10), this.GetSprite(11), this.GetText(12), (t, e, i) => {
+        this.GetExtendToggle(0).CanExecuteChange.Bind(this.A5e), this.yrg = new ActivityBubbleComponent_1.ActivityBubbleComponent(this.GetItem(10), this.GetSprite(11), this.GetText(12), (t, e, i) => {
             this.SetSpriteByPath(t, e, i)
         })
     }
@@ -61,23 +61,23 @@ class ActivityPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
         this.RemoveEventListener()
     }
     kot() {
-        ControllerHolder_1.ControllerHolder.ActivityController.RegisterRefreshTimerDelegate(this.kOe), this.i$f = !0
+        ControllerHolder_1.ControllerHolder.ActivityController.RegisterRefreshTimerDelegate(this.kOe), this.Srg = !0
     }
     xHe() {
-        ControllerHolder_1.ControllerHolder.ActivityController.UnregisterRefreshTimerDelegate(this.kOe), this.i$f = !1
+        ControllerHolder_1.ControllerHolder.ActivityController.UnregisterRefreshTimerDelegate(this.kOe), this.Srg = !1
     }
-    o$f() {
-        return !this.i$f && (this.kot(), !0)
+    Erg() {
+        return !this.Srg && (this.kot(), !0)
     }
-    n$f() {
-        return !!this.i$f && (this.xHe(), !0)
+    Irg() {
+        return !!this.Srg && (this.xHe(), !0)
     }
     OnBeforeDestroy() {
         this.Ovt(), this.xHe()
     }
     Oqe(t, e = !1) {
         var i = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(i, e), !e && t && this.r$f()
+        this.GetExtendToggle(0).SetToggleState(i, e), !e && t && this.Mrg()
     }
     SetToggleState(t, e = !0) {
         this.Oqe(t, e)
@@ -90,13 +90,13 @@ class ActivityPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t, e, i) {
         try {
-            this.Pe && this.Ovt(), this.Pe = t, this.K8e(t), this.Oqe(e), this.P5e(), this.u3e(), this.Kbe(), this.AM1(), this.WVm(), this.QVm(), this.RefreshBubbleAndCheckTimer()
+            this.Pe && this.Ovt(), this.Pe = t, this.K8e(t), this.Oqe(e), this.P5e(), this.u3e(), this.Kbe(), this.AM1(), this.Fkm(), this.Nkm(), this.RefreshBubbleAndCheckTimer()
         } catch (t) {
             ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Pe?.Id ?? 0, this.Pe?.Type ?? 0), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动页签状态异常", t, ["id", this.Pe?.Id ?? 0], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity] 活动页签状态异常", ["id", this.Pe?.Id ?? 0])
         }
     }
     Clear() {
-        this.n$f()
+        this.Irg()
     }
     P5e() {
         var t = this.Pe.GetTitle();
@@ -123,11 +123,11 @@ class ActivityPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
             i = !!t;
         e.SetUIActive(i), i && this.SetSpriteByPath(t, e, !0)
     }
-    WVm() {
+    Fkm() {
         var t = this.Pe.FinishShowState;
         this.GetSprite(9).SetUIActive(this.Pe.LocalConfig.IsTabEffectNotice && !t)
     }
-    QVm() {
+    Nkm() {
         var t, e, i = this.Pe.LocalConfig.ShowTabTypeId,
             i = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(i);
         i && (i = i.TagIcon, (t = this.GetSprite(8)).SetUIActive(e = !!i), e) && this.SetSpriteByPath(i, t, !0)
@@ -139,10 +139,10 @@ class ActivityPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
         this.U5e && (RedDotController_1.RedDotController.UnBindGivenUi("CommonActivityPage", this.GetItem(2), this.Pe.Id), this.U5e = !1)
     }
     RefreshBubbleAndCheckTimer() {
-        this.t$f.RefreshBubble(this.Pe) ? this.o$f() : this.n$f()
+        this.yrg.RefreshBubble(this.Pe) ? this.Erg() : this.Irg()
     }
-    r$f() {
-        this.t$f.CheckToUpdateBubbleClickState() && this.RefreshBubbleAndCheckTimer()
+    Mrg() {
+        this.yrg.CheckToUpdateBubbleClickState() && this.RefreshBubbleAndCheckTimer()
     }
     GetKey(t, e) {
         return t.Id

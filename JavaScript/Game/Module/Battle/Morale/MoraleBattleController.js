@@ -14,10 +14,10 @@ const Log_1 = require("../../../../Core/Common/Log"),
     EXTRA_TEMP_MORALE_MAX_LEVEL_BUFF_ID = 632400018;
 class MoraleBattleController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(24723, this.pL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseLoadingView, this.jJa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged, this.Myu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips, this.i2u), !0
+        return Net_1.Net.Register(27880, this.pL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseLoadingView, this.jJa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged, this.Myu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips, this.i2u), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(24723), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseLoadingView, this.jJa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged, this.Myu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips, this.i2u), !0
+        return Net_1.Net.UnRegister(27880), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseLoadingView, this.jJa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged, this.Myu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips, this.i2u), !0
     }
     static OnLeaveLevel() {
         return !(this.Eyu = !1)

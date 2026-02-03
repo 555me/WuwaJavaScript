@@ -117,7 +117,7 @@ class FightPhotoSaveView extends UiViewBase_1.UiViewBase {
     dzd(e) {
         this.GetTexture(9)?.SetUIActive(!e), this.GetItem(10)?.SetUIActive(!e), this.GetItem(11)?.SetUIActive(!e)
     }
-    async w3m() {
+    async Q4m() {
         UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Float, !1, "ScreenShot"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Pop, !1, "ScreenShot"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Normal, !1, "ScreenShot"), await this.mXd(), await this.mXd();
         var e = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhotoFromBuffer(0, 0, e.X, e.Y), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport(), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Float, !0, "ScreenShot"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Pop, !0, "ScreenShot"), UiLayer_1.UiLayer.SetLayerRenderable(UiLayerType_1.ELayerType.Normal, !0, "ScreenShot")
@@ -125,7 +125,7 @@ class FightPhotoSaveView extends UiViewBase_1.UiViewBase {
     B4_(e, r) {
         var t = this.gKi();
         const o = this.p5_ && e || !this.p5_ && !e;
-        Info_1.Info.IsPs5Platform() ? (o && this.w3m(), r()) : (e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot("", t[0], t[1], t[2], t[3], !1)) && (e.OnTakeScreenshotCapturedDelegate.Clear(), e.OnTakeScreenshotCapturedDelegate.Add((e, t, i) => {
+        Info_1.Info.IsPs5Platform() ? (o && this.Q4m(), r()) : (e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot("", t[0], t[1], t[2], t[3], !1)) && (e.OnTakeScreenshotCapturedDelegate.Clear(), e.OnTakeScreenshotCapturedDelegate.Add((e, t, i) => {
             o ? (this.LAr = i, this.IAr = e, this.TAr = t, ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhoto(e, t, i), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport()) : (this.C5_ = i, this.f5_ = e, this.g5_ = t), r()
         }), e.TakeScreenshot())
     }
