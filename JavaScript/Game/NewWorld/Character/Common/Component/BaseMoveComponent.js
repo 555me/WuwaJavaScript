@@ -357,9 +357,19 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
             BaseMoveComponent_1.VelocityAdditionTotal.Multiply(t, BaseMoveComponent_1.VelocityAdditionDestination), BaseMoveComponent_1.VelocityAdditionDestination.ContainsNaN() ? Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "VelocityAdditionDestination NaN", ["VelocityAdditionDestination", BaseMoveComponent_1.VelocityAdditionDestination], ["VelocityAdditionTotal", BaseMoveComponent_1.VelocityAdditionTotal], ["deltaTimeSeconds", t]) : i.AdditionEqual(BaseMoveComponent_1.VelocityAdditionDestination)
         }
     }
+    GetHeightAboveGroundAccurate(t = HEIGHT_DETECT) {
+        var t = this.GetHeightAboveGround(t),
+            i = this.SphereTrace.HitResult;
+        return i && i.bStartPenetrating ? 0 < i.PenetrationDepthArray.Get(0) ? this.ActorComp.ScaledRadius - i.PenetrationDepthArray.Get(0) : 0 : t + this.ActorComp.ScaledRadius
+    }
     GetHeightAboveGround(t = HEIGHT_DETECT) {
         var i, e;
         return this.CharHeightAboveGroundDetectHeight >= t || (this.CharHeightAboveGroundDetectHeight = t, i = this.ActorComp.FloorLocation, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.SphereTrace, i), this.TmpVector.DeepCopy(i), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.ActorComp, this.TmpVector, -t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.SphereTrace, this.TmpVector), this.SphereTrace.Radius = this.ActorComp.ScaledRadius, i = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.SphereTrace, PROFILE_KEY), e = this.SphereTrace.HitResult, i && e.bBlockingHit ? this.CharHeightAboveGround = e.TimeArray.Get(0) * t : this.CharHeightAboveGround = t), this.CharHeightAboveGround
+    }
+    GetHeightAboveWaterAccurate(t = HEIGHT_DETECT) {
+        var t = this.GetHeightAboveWater(t),
+            i = this.WaterSphereTrace.HitResult;
+        return i && i.bStartPenetrating ? 0 < i.PenetrationDepthArray.Get(0) ? this.ActorComp.ScaledRadius - i.PenetrationDepthArray.Get(0) : 0 : t + this.ActorComp.ScaledRadius
     }
     GetHeightAboveWater(t = HEIGHT_DETECT) {
         var i, e;

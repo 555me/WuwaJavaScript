@@ -36,12 +36,12 @@ class InputSettingsController extends ControllerBase_1.ControllerBase {
         Net_1.Net.Call(21390, Protocol_1.Aki.Protocol.jf_.create(t), this.Jih)
     }
     static InputSettingUpdateRequest(t) {
-        var e = new Protocol_1.Aki.Protocol.$f_;
-        e.Zih = this.Ttl(t), Net_1.Net.Call(16757, Protocol_1.Aki.Protocol.$f_.create(e), this.erh)
+        var n = new Protocol_1.Aki.Protocol.$f_;
+        n.Zih = this.Ttl(t), Net_1.Net.Call(16757, Protocol_1.Aki.Protocol.$f_.create(n), this.erh)
     }
     static E_f(t) {
-        for (var [e, n] of this.I_f)
-            if (n === t) return e;
+        for (var [n, e] of this.I_f)
+            if (e === t) return n;
         return 0
     }
     static aY1() {
@@ -49,141 +49,141 @@ class InputSettingsController extends ControllerBase_1.ControllerBase {
             var t = u.ConnectedKeySettingIdList;
             if (!(t.length <= 0))
                 for (const p of t) {
-                    var e = KeySettingById_1.configKeySettingById.GetConfig(p),
-                        n = u.ActionOrAxisName,
-                        o = InputSettingsManager_1.InputSettingsManager.GetActionBinding(n),
-                        a = InputSettingsManager_1.InputSettingsManager.TryGetCombinationActionBinding(n),
-                        r = e.ActionOrAxisName,
+                    var n = KeySettingById_1.configKeySettingById.GetConfig(p),
+                        e = u.ActionOrAxisName,
+                        a = InputSettingsManager_1.InputSettingsManager.GetActionBinding(e),
+                        o = InputSettingsManager_1.InputSettingsManager.TryGetCombinationActionBinding(e),
+                        r = n.ActionOrAxisName,
                         i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(r),
                         g = [],
                         s = new Map,
                         _ = InputSettingsManager_1.InputSettingsManager.GetBindTypeByExclusiveType(u.ExclusiveType);
                     switch (u.InputControllerType) {
                         case 1:
-                            o.GetPcKeyNameList(g), i?.SetKeyboardKeys(g, _), a?.GetPcKeyNameMap(s, _), InputSettingsManager_1.InputSettingsManager.SetOrAddCombinationActionKeyboardKeys(r, s, _);
+                            a.GetPcKeyNameList(g), i?.SetKeyboardKeys(g, _), o?.GetPcKeyNameMap(s, _), InputSettingsManager_1.InputSettingsManager.SetOrAddCombinationActionKeyboardKeys(r, s, _);
                             break;
                         case 2:
-                            o.GetGamepadKeyNameList(g), i?.SetGamepadKeys(g, _), a?.GetGamepadKeyNameMapByBindingType(s, _), InputSettingsManager_1.InputSettingsManager.SetOrAddCombinationActionGamepadKeys(r, s, _);
+                            a.GetGamepadKeyNameList(g), i?.SetGamepadKeys(g, _), o?.GetGamepadKeyNameMapByBindingType(s, _), InputSettingsManager_1.InputSettingsManager.SetOrAddCombinationActionGamepadKeys(r, s, _);
                             break;
                         default:
-                            o.GetKeyNameList(g), i?.SetKeys(g, _)
+                            a.GetKeyNameList(g), i?.SetKeys(g, _)
                     }
-                    e = [];
-                    i?.GetKeyNameList(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "处理键位联动问题", ["ActionName", n], ["Type", u.InputControllerType], ["LinkActionName", r], ["KeyNames", g], ["after", e])
+                    n = [];
+                    i?.GetKeyNameList(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "处理键位联动问题", ["ActionName", e], ["Type", u.InputControllerType], ["LinkActionName", r], ["KeyNames", g], ["after", n])
                 }
         }
     }
     static HandleBothActionSyncAllExclusiveKey() {
-        for (const n of KeySettingAll_1.configKeySettingAll.GetConfigList())
-            if (2 === n.BothActionName.length && n.BothActionSyncAllExclusive)
-                for (const o of n.BothActionName) {
-                    var t = InputSettingsManager_1.InputSettingsManager.GetActionBinding(o);
+        for (const e of KeySettingAll_1.configKeySettingAll.GetConfigList())
+            if (2 === e.BothActionName.length && e.BothActionSyncAllExclusive)
+                for (const a of e.BothActionName) {
+                    var t = InputSettingsManager_1.InputSettingsManager.GetActionBinding(a);
                     if (t) {
-                        var e = [];
-                        t.GetKeyNameListByBindingType(e, 0);
-                        for (const a of InputBindingDefine_1.inputBindingTypesArray) 0 !== a && t.SetKeys(e, a)
+                        var n = [];
+                        t.GetKeyNameListByBindingType(n, 0);
+                        for (const o of InputBindingDefine_1.inputBindingTypesArray) 0 !== o && t.SetKeys(n, o)
                     }
                 }
     }
-    static RefreshInputSettingsFromProtoData(n) {
-        if (!n || !n.trh || n.trh.length <= 0) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[RefreshInputSettingsFromProtoData]服务端没有数据，使用本地配置"), this.I1h(), GameSettingsUtils_1.GameSettingsUtils.RefreshViewRevertState(Info_1.Info.InputControllerMainType);
+    static RefreshInputSettingsFromProtoData(e) {
+        if (!e || !e.trh || e.trh.length <= 0) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[RefreshInputSettingsFromProtoData]服务端没有数据，使用本地配置"), this.I1h(), GameSettingsUtils_1.GameSettingsUtils.RefreshViewRevertState(Info_1.Info.InputControllerMainType);
         else {
             ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.AddChangeKeyReason(1);
             let t = "";
-            let e = !1;
-            for (const r of n.trh) {
-                var o = r.irh,
-                    a = (o === Protocol_1.Aki.Protocol.ZR_.Proto_Mouse && (t = InputSettingsManager_1.InputSettingsManager.DeviceLang, InputSettingsManager_1.InputSettingsManager.DeviceLang = r.grh), this.rrh(r.E1f, o)),
-                    a = (e = e || a, this.orh(r.zR_, o)),
-                    a = (e = e || a, this.nrh(r.JR_, o));
-                e = e || a
+            let n = !1;
+            for (const r of e.trh) {
+                var a = r.irh,
+                    o = (a === Protocol_1.Aki.Protocol.ZR_.Proto_Mouse && (t = InputSettingsManager_1.InputSettingsManager.DeviceLang, InputSettingsManager_1.InputSettingsManager.DeviceLang = r.grh), this.rrh(r.E1f, a)),
+                    o = (n = n || o, this.orh(r.zR_, a)),
+                    o = (n = n || o, this.nrh(r.JR_, a));
+                n = n || o
             }
-            this.aY1(), this.HandleBothActionSyncAllExclusiveKey(), Platform_1.Platform.IsPcPlatform() && InputSettingsManager_1.InputSettingsManager.ChangeActionAndAxisPcKeys(t), ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RemoveChangeKeyReason(1), e ? this.InputSettingUpdateRequest(!1) : GameSettingsUtils_1.GameSettingsUtils.RefreshViewRevertState(Info_1.Info.InputControllerMainType)
+            this.aY1(), this.HandleBothActionSyncAllExclusiveKey(), Platform_1.Platform.IsPcPlatform() && InputSettingsManager_1.InputSettingsManager.ChangeActionAndAxisPcKeys(t), ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RemoveChangeKeyReason(1), n ? this.InputSettingUpdateRequest(!1) : GameSettingsUtils_1.GameSettingsUtils.RefreshViewRevertState(Info_1.Info.InputControllerMainType)
         }
     }
-    static orh(t, e) {
+    static orh(t, n) {
         if (!t || 0 === t.length) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，没有输入数据，还原至默认输入按键", ["actionData", t]), InputSettingsManager_1.InputSettingsManager.RefreshAllActionKeys(!0), !1;
-        var n = ConfigManager_1.ConfigManager.InputSettingsConfig;
-        let o = !1;
+        var e = ConfigManager_1.ConfigManager.InputSettingsConfig;
+        let a = !1;
         for (const P of t) {
-            var a = P.urh,
-                r = InputSettingsManager_1.InputSettingsManager.GetActionBinding(a);
+            var o = P.urh,
+                r = InputSettingsManager_1.InputSettingsManager.GetActionBinding(o);
             if (r) {
                 var i = P.K7n,
                     g = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(InputSettingsController.E_f(P.M1f));
-                switch (e) {
+                switch (n) {
                     case Protocol_1.Aki.Protocol.ZR_.Proto_Mouse:
                         var s = r.GetKeyboardVersion(g);
-                        if (o = o || i < s, i < s) {
-                            s = n?.GetActionMappingConfigByActionName(a);
+                        if (a = a || i < s, i < s) {
+                            s = e?.GetActionMappingConfigByActionName(o);
                             if (!s) continue;
                             let t = [];
                             t = InputSettingsManager_1.InputSettingsManager.CheckUseFrenchKeyboard ? s.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(InputSettingsManager_1.InputSettingsManager.CurrentDeviceLang).GetActionPcKeys(s);
                             var _ = InputSettingsController.E_f(P.M1f),
-                                s = (r.SetKeyboardKeys(t, _), InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(a));
+                                s = (r.SetKeyboardKeys(t, _), InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(o));
                             if (s) {
                                 var u, p, l = new Map;
                                 s.GetPcKeyNameMap(l, _);
-                                for ([u, p] of l) InputSettingsManager_1.InputSettingsManager.RemoveCombinationActionKeyMap(a, u, p, _)
+                                for ([u, p] of l) InputSettingsManager_1.InputSettingsManager.RemoveCombinationActionKeyMap(o, u, p, _)
                             }
-                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，键鼠配置版本号大于服务端版本号，键鼠使用默认配置", ["actionName", a], ["keyNameList", t])
+                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，键鼠配置版本号大于服务端版本号，键鼠使用默认配置", ["actionName", o], ["keyNameList", t])
                         } else {
                             s = P.srh, l = InputSettingsController.E_f(P.M1f);
-                            r.SetKeyboardKeys(s, l), r.SetKeyboardVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，更新键鼠输入按键", ["actionName", a], ["keyNameList", s])
+                            r.SetKeyboardKeys(s, l), r.SetKeyboardVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，更新键鼠输入按键", ["actionName", o], ["keyNameList", s])
                         }
                         break;
                     case Protocol_1.Aki.Protocol.ZR_.uVn:
                         s = r.GetGamepadVersion(g);
-                        if (o = o || i < s, i < s) {
-                            var S = n?.GetActionMappingConfigByActionName(a);
+                        if (a = a || i < s, i < s) {
+                            var S = e?.GetActionMappingConfigByActionName(o);
                             if (!S) continue;
                             var S = S.GamepadKeys,
                                 I = InputSettingsController.E_f(P.M1f),
-                                f = (r.SetGamepadKeys(S, I), InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(a));
-                            if (f) {
-                                var c, M, v = new Map;
-                                f.GetGamepadKeyNameMapByBindingType(v, I);
-                                for ([c, M] of v) InputSettingsManager_1.InputSettingsManager.RemoveCombinationActionKeyMap(a, c, M, I)
+                                c = (r.SetGamepadKeys(S, I), InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(o));
+                            if (c) {
+                                var f, M, v = new Map;
+                                c.GetGamepadKeyNameMapByBindingType(v, I);
+                                for ([f, M] of v) InputSettingsManager_1.InputSettingsManager.RemoveCombinationActionKeyMap(o, f, M, I)
                             }
-                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，手柄配置版本号大于服务端手柄版本号，手柄使用默认配置", ["actionName", a], ["keyNameList", S])
+                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，手柄配置版本号大于服务端手柄版本号，手柄使用默认配置", ["actionName", o], ["keyNameList", S])
                         } else {
-                            var f = P.srh,
+                            var c = P.srh,
                                 L = InputSettingsController.E_f(P.M1f);
-                            if (r.SetGamepadKeys(f, L), r.SetGamepadVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，更新手柄输入按键", ["actionName", a], ["keyNameList", f]), 0 < f.length && "Gamepad_Invalid" !== f[0]) {
-                                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "Proto_InputSettingData服务器发现有单键配置,尝试删除本地组合键配置", ["actionName", a], ["keyNameList", f]);
-                                v = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(a);
+                            if (r.SetGamepadKeys(c, L), r.SetGamepadVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，更新手柄输入按键", ["actionName", o], ["keyNameList", c]), 0 < c.length && "Gamepad_Invalid" !== c[0]) {
+                                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "Proto_InputSettingData服务器发现有单键配置,尝试删除本地组合键配置", ["actionName", o], ["keyNameList", c]);
+                                v = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(o);
                                 if (v) {
                                     var m, C, S = new Map;
                                     v.GetGamepadKeyNameMapByBindingType(S, L);
-                                    for ([m, C] of S) InputSettingsManager_1.InputSettingsManager.RemoveCombinationActionKeyMap(a, m, C, L)
+                                    for ([m, C] of S) InputSettingsManager_1.InputSettingsManager.RemoveCombinationActionKeyMap(o, m, C, L)
                                 }
                             }
                         }
                 }
             }
         }
-        return o
+        return a
     }
-    static nrh(t, e) {
+    static nrh(t, n) {
         if (!t || 0 === t.length) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，没有输入数据，还原至默认输入按键", ["axisMap", t]), InputSettingsManager_1.InputSettingsManager.RefreshAllAxisKeys(!0), !1;
-        var n = ConfigManager_1.ConfigManager.InputSettingsConfig;
-        let o = !1;
+        var e = ConfigManager_1.ConfigManager.InputSettingsConfig;
+        let a = !1;
         for (const M of t) {
-            var a = M.crh,
-                r = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(a);
+            var o = M.crh,
+                r = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(o);
             if (r) {
                 var i = M.K7n,
                     g = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(InputSettingsController.E_f(M.M1f));
-                switch (e) {
+                switch (n) {
                     case Protocol_1.Aki.Protocol.ZR_.Proto_Mouse:
                         var s = r.GetKeyboardVersion(g);
-                        if (o = o || i < s, i < s) {
-                            s = n?.GetAxisMappingConfigByAxisName(a);
+                        if (a = a || i < s, i < s) {
+                            s = e?.GetAxisMappingConfigByAxisName(o);
                             if (!s) continue;
                             let t = new Map;
                             t = InputSettingsManager_1.InputSettingsManager.CheckUseFrenchKeyboard ? s.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(InputSettingsManager_1.InputSettingsManager.CurrentDeviceLang).GetAxisPcKeys(s);
                             s = InputSettingsController.E_f(M.M1f);
-                            r.SetKeyboardKeys(t, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Axis输入时，键鼠配置版本号大于服务端版本号，键鼠使用默认配置", ["axisName", a], ["keyboardKeyScaleMap", t])
+                            r.SetKeyboardKeys(t, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Axis输入时，键鼠配置版本号大于服务端版本号，键鼠使用默认配置", ["axisName", o], ["keyboardKeyScaleMap", t])
                         } else {
                             var _ = new Map,
                                 u = M.vL_;
@@ -192,194 +192,207 @@ class InputSettingsController extends ControllerBase_1.ControllerBase {
                                 _.set(v, p / 1e3)
                             }
                             s = InputSettingsController.E_f(M.M1f);
-                            r.SetKeyboardKeys(_, s), r.SetKeyboardVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Axis输入时，更新键鼠输入按键", ["actionName", a], ["keyScaleMap", _])
+                            r.SetKeyboardKeys(_, s), r.SetKeyboardVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Axis输入时，更新键鼠输入按键", ["actionName", o], ["keyScaleMap", _])
                         }
                         break;
                     case Protocol_1.Aki.Protocol.ZR_.uVn:
                         s = r.GetGamepadVersion(g);
-                        if (o = o || i < s, i < s) {
-                            var l = n?.GetAxisMappingConfigByAxisName(a);
+                        if (a = a || i < s, i < s) {
+                            var l = e?.GetAxisMappingConfigByAxisName(o);
                             if (!l) continue;
                             var l = l.GamepadKeys,
                                 S = InputSettingsController.E_f(M.M1f);
-                            r.SetGamepadKeys(l, S), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Axis输入时，手柄配置版本号大于服务端版本号，手柄使用默认配置", ["axisName", a], ["gamepadKeyScaleMap", l])
+                            r.SetGamepadKeys(l, S), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Axis输入时，手柄配置版本号大于服务端版本号，手柄使用默认配置", ["axisName", o], ["gamepadKeyScaleMap", l])
                         } else {
                             var I = new Map,
-                                f = M.vL_;
-                            for (const L of Object.keys(f)) {
-                                var c = f[L];
-                                I.set(L, c / 1e3)
+                                c = M.vL_;
+                            for (const L of Object.keys(c)) {
+                                var f = c[L];
+                                I.set(L, f / 1e3)
                             }
                             S = InputSettingsController.E_f(M.M1f);
-                            r.SetGamepadKeys(I, S), r.SetGamepadVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Axis输入时，更新手柄输入按键", ["actionName", a], ["gamepadKeyScaleMap", I])
+                            r.SetGamepadKeys(I, S), r.SetGamepadVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Axis输入时，更新手柄输入按键", ["actionName", o], ["gamepadKeyScaleMap", I])
                         }
                 }
             }
         }
-        return o
+        return a
     }
-    static rrh(t, e) {
+    static rrh(t, n) {
         if (!t || 0 === t.length) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，没有输入数据，还原至默认输入按键", ["actionData", t]), InputSettingsManager_1.InputSettingsManager.RefreshCombinationActionKeys(!0), !1;
-        let n = !1;
-        var o = ConfigManager_1.ConfigManager.InputSettingsConfig;
-        for (const S of t) {
-            var a = S.urh,
-                r = InputSettingsManager_1.InputSettingsManager.TryGetCombinationActionBinding(a);
+        let e = !1;
+        var a = ConfigManager_1.ConfigManager.InputSettingsConfig;
+        for (const I of t) {
+            var o = I.urh,
+                r = InputSettingsManager_1.InputSettingsManager.TryGetCombinationActionBinding(o);
             if (r) {
-                var i = S.K7n,
-                    g = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(InputSettingsController.E_f(S.M1f));
-                switch (e) {
+                var i = I.K7n,
+                    g = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(InputSettingsController.E_f(I.M1f));
+                switch (n) {
                     case Protocol_1.Aki.Protocol.ZR_.Proto_Mouse:
                         var s = r.GetKeyboardVersion(g);
-                        if (n = n || i < s, i < s) {
-                            s = o?.GetCombinationActionConfigByActionName(a);
+                        if (e = e || i < s, i < s) {
+                            s = a?.GetCombinationActionConfigByActionName(o);
                             if (!s) continue;
                             let t = new Map;
                             t = InputSettingsManager_1.InputSettingsManager.CheckUseFrenchKeyboard ? s.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(InputSettingsManager_1.InputSettingsManager.CurrentDeviceLang).GetCombinationActionPcKeys(s);
-                            s = InputSettingsController.E_f(S.M1f);
-                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionKeyboardKeys(a, t, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新CombinationAction输入时，键鼠配置版本号大于服务端版本号，键鼠使用默认配置", ["actionName", a], ["keyboardKeys", t])
+                            s = InputSettingsController.E_f(I.M1f);
+                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionKeyboardKeys(o, t, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新CombinationAction输入时，键鼠配置版本号大于服务端版本号，键鼠使用默认配置", ["actionName", o], ["keyboardKeys", t])
+                        } else if (InputSettingsManager_1.InputSettingsManager.IsNotInSettingsCombinationAction(o, g, 1)) {
+                            s = a?.GetCombinationActionConfigByActionName(o);
+                            if (!s) continue;
+                            let t = new Map;
+                            t = InputSettingsManager_1.InputSettingsManager.CheckUseFrenchKeyboard ? s.FrancePcKeys : LanguageKeyTransUtils_1.LanguageKeyTransUtils.GetKeyTrans(InputSettingsManager_1.InputSettingsManager.CurrentDeviceLang).GetCombinationActionPcKeys(s);
+                            s = InputSettingsController.E_f(I.M1f);
+                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionKeyboardKeys(o, t, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，原始组合键不在改键设置中，键鼠使用默认配置", ["actionName", o], ["keyboardKeys", t])
                         } else {
                             var _ = new Map;
-                            for (const I of S.yL_) _.set(I.srh[0], I.srh[1]);
-                            s = InputSettingsController.E_f(S.M1f);
-                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionKeyboardKeys(a, _, s), r.SetKeyboardVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，更新键鼠输入按键", ["actionName", a], ["keyNameMap", _])
+                            for (const c of I.yL_) _.set(c.srh[0], c.srh[1]);
+                            s = InputSettingsController.E_f(I.M1f);
+                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionKeyboardKeys(o, _, s), r.SetKeyboardVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，更新键鼠输入按键", ["actionName", o], ["keyNameMap", _])
                         }
                         break;
                     case Protocol_1.Aki.Protocol.ZR_.uVn:
                         s = r.GetGamepadVersion(g);
-                        if (n = n || i < s, i < s) {
-                            var u = o?.GetCombinationActionConfigByActionName(a);
+                        if (e = e || i < s, i < s) {
+                            var u = a?.GetCombinationActionConfigByActionName(o);
                             if (!u) continue;
                             var u = u.GamepadKeys,
-                                p = InputSettingsController.E_f(S.M1f);
-                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionGamepadKeys(a, u, p), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，手柄配置版本号大于服务端手柄版本号，手柄使用默认配置", ["actionName", a], ["gamepadKeys", u])
+                                p = InputSettingsController.E_f(I.M1f);
+                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionGamepadKeys(o, u, p), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，手柄配置版本号大于服务端手柄版本号，手柄使用默认配置", ["actionName", o], ["gamepadKeys", u])
+                        } else if (InputSettingsManager_1.InputSettingsManager.IsNotInSettingsCombinationAction(o, g, 2)) {
+                            p = a?.GetCombinationActionConfigByActionName(o);
+                            if (!p) continue;
+                            var u = p.GamepadKeys,
+                                l = InputSettingsController.E_f(I.M1f);
+                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionGamepadKeys(o, u, l), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，原始组合键不在改键设置中，手柄使用默认配置", ["actionName", o], ["gamepadKeys", u])
                         } else {
-                            var l = new Map;
-                            for (const f of S.yL_) l.set(f.srh[0], f.srh[1]);
-                            p = InputSettingsController.E_f(S.M1f);
-                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionGamepadKeys(a, l, p), r.SetGamepadVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，更新手柄输入按键", ["actionName", a], ["keyNameMap", l])
+                            var S = new Map;
+                            for (const f of I.yL_) S.set(f.srh[0], f.srh[1]);
+                            l = InputSettingsController.E_f(I.M1f);
+                            InputSettingsManager_1.InputSettingsManager.SetCombinationActionGamepadKeys(o, S, l), r.SetGamepadVersion(i, g), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "从Proto_InputSettingData刷新Action输入时，更新手柄输入按键", ["actionName", o], ["keyNameMap", S])
                         }
                 }
             }
         }
-        return n
+        return e
     }
     static Ttl(t) {
-        var e = new Protocol_1.Aki.Protocol.Zih,
-            n = new Protocol_1.Aki.Protocol.eA_,
-            o = new Protocol_1.Aki.Protocol.eA_;
-        return n.irh = Protocol_1.Aki.Protocol.ZR_.Proto_Mouse, n.grh = InputSettingsManager_1.InputSettingsManager.DeviceLang, o.irh = Protocol_1.Aki.Protocol.ZR_.uVn, InputSettingsController.T_f(t, n, o), InputSettingsController.b_f(t, n, o), InputSettingsController.R_f(t, n, o), InputSettingsController.w_f(t, n, o), e.trh = [n, o], e
+        var n = new Protocol_1.Aki.Protocol.Zih,
+            e = new Protocol_1.Aki.Protocol.eA_,
+            a = new Protocol_1.Aki.Protocol.eA_;
+        return e.irh = Protocol_1.Aki.Protocol.ZR_.Proto_Mouse, e.grh = InputSettingsManager_1.InputSettingsManager.DeviceLang, a.irh = Protocol_1.Aki.Protocol.ZR_.uVn, InputSettingsController.T_f(t, e, a), InputSettingsController.b_f(t, e, a), InputSettingsController.R_f(t, e, a), InputSettingsController.w_f(t, e, a), n.trh = [e, a], n
     }
-    static T_f(t, e, n) {
-        var o, a;
-        for ([o, a] of InputSettingsManager_1.InputSettingsManager.GetActionBindingMap()) {
+    static T_f(t, n, e) {
+        var a, o;
+        for ([a, o] of InputSettingsManager_1.InputSettingsManager.GetActionBindingMap()) {
             var r, i, g = new Map;
-            a.GetAllPcKeyNameMap(g);
+            o.GetAllPcKeyNameMap(g);
             for ([r, i] of g) {
                 var s = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(r),
-                    s = t ? 0 : a.GetKeyboardVersion(s);
-                this.arh(o, e, i, s, r)
+                    s = t ? 0 : o.GetKeyboardVersion(s);
+                this.arh(a, n, i, s, r)
             }
             var _, u, g = new Map;
-            a.GetAllGamepadKeyNameMap(g);
+            o.GetAllGamepadKeyNameMap(g);
             for ([_, u] of g) {
                 var p = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(_),
-                    p = t ? 0 : a.GetGamepadVersion(p);
-                this.arh(o, n, u, p, _)
+                    p = t ? 0 : o.GetGamepadVersion(p);
+                this.arh(a, e, u, p, _)
             }
         }
     }
-    static b_f(t, e, n) {
-        var o, a;
-        for ([o, a] of InputSettingsManager_1.InputSettingsManager.GetAxisBindingMap()) {
+    static b_f(t, n, e) {
+        var a, o;
+        for ([a, o] of InputSettingsManager_1.InputSettingsManager.GetAxisBindingMap()) {
             var r, i, g = new Map;
-            a.GetAllPcKeyScaleMap(g);
+            o.GetAllPcKeyScaleMap(g);
             for ([r, i] of g) {
                 var s = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(r),
-                    s = t ? 0 : a.GetKeyboardVersion(s);
-                this.hrh(o, e, i, s, r)
+                    s = t ? 0 : o.GetKeyboardVersion(s);
+                this.hrh(a, n, i, s, r)
             }
             var _, u, g = new Map;
-            a.GetAllGamepadKeyScaleMap(g);
+            o.GetAllGamepadKeyScaleMap(g);
             for ([_, u] of g) {
                 var p = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(_),
-                    p = t ? 0 : a.GetGamepadVersion(p);
-                this.hrh(o, n, u, p, _)
+                    p = t ? 0 : o.GetGamepadVersion(p);
+                this.hrh(a, e, u, p, _)
             }
         }
     }
-    static R_f(t, e, n) {
-        var o, a;
-        for ([o, a] of InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingMap()) {
+    static R_f(t, n, e) {
+        var a, o;
+        for ([a, o] of InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingMap()) {
             var r, i, g = new Map;
-            a.GetAllPcKeyNameMap(g);
+            o.GetAllPcKeyNameMap(g);
             for ([r, i] of g) {
                 var s = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(r),
-                    s = t ? 0 : a.GetKeyboardVersion(s);
-                this.lrh(o, e, i, s, r)
+                    s = t ? 0 : o.GetKeyboardVersion(s);
+                this.lrh(a, n, i, s, r)
             }
             var _, u, g = new Map;
-            a.GetAllGamepadKeyNameMap(g);
+            o.GetAllGamepadKeyNameMap(g);
             for ([_, u] of g) {
                 var p = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(_),
-                    p = t ? 0 : a.GetGamepadVersion(p);
-                this.lrh(o, n, u, p, _)
+                    p = t ? 0 : o.GetGamepadVersion(p);
+                this.lrh(a, e, u, p, _)
             }
         }
     }
-    static w_f(t, e, n) {
-        var o, a;
-        for ([o, a] of InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingMap()) {
+    static w_f(t, n, e) {
+        var a, o;
+        for ([a, o] of InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingMap()) {
             var r, i, g = new Map;
-            a.GetAllPcKeyNameMap(g);
+            o.GetAllPcKeyNameMap(g);
             for ([r, i] of g) {
                 var s = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(r),
-                    s = t ? 0 : a.GetKeyboardVersion(s);
-                this._rh(o, e, i, s, r)
+                    s = t ? 0 : o.GetKeyboardVersion(s);
+                this._rh(a, n, i, s, r)
             }
             var _, u, g = new Map;
-            a.GetAllGamepadKeyNameMap(g);
+            o.GetAllGamepadKeyNameMap(g);
             for ([_, u] of g) {
                 var p = InputSettingsManager_1.InputSettingsManager.GetExclusiveTypeByBindingType(_),
-                    p = t ? 0 : a.GetGamepadVersion(p);
-                this._rh(o, n, u, p, _)
+                    p = t ? 0 : o.GetGamepadVersion(p);
+                this._rh(a, e, u, p, _)
             }
         }
     }
-    static arh(t, e, n, o, a) {
-        var a = InputSettingsController.I_f.get(a),
+    static arh(t, n, e, a, o) {
+        var o = InputSettingsController.I_f.get(o),
             r = new Protocol_1.Aki.Protocol.zR_;
-        r.urh = t, r.K7n = o, r.M1f = a, r.srh = n, e.zR_.push(r)
+        r.urh = t, r.K7n = a, r.M1f = o, r.srh = e, n.zR_.push(r)
     }
-    static hrh(t, e, n, o, a) {
-        var r, i, a = InputSettingsController.I_f.get(a),
+    static hrh(t, n, e, a, o) {
+        var r, i, o = InputSettingsController.I_f.get(o),
             g = new Protocol_1.Aki.Protocol.JR_;
-        g.crh = t, g.K7n = o, g.M1f = a;
-        for ([r, i] of n) {
+        g.crh = t, g.K7n = a, g.M1f = o;
+        for ([r, i] of e) {
             var s = Math.round(1e3 * i);
             g.vL_[r] = s
         }
-        e.JR_.push(g)
+        n.JR_.push(g)
     }
-    static lrh(t, e, n, o, a) {
-        var r, i, a = InputSettingsController.I_f.get(a),
+    static lrh(t, n, e, a, o) {
+        var r, i, o = InputSettingsController.I_f.get(o),
             g = new Protocol_1.Aki.Protocol.EL_;
-        g.urh = t, g.K7n = o, g.M1f = a;
-        for ([r, i] of n) {
+        g.urh = t, g.K7n = a, g.M1f = o;
+        for ([r, i] of e) {
             var s = new Protocol_1.Aki.Protocol.YR_;
             s.srh = [r, i], g.yL_.push(s)
         }
-        e.E1f.push(g)
+        n.E1f.push(g)
     }
-    static _rh(t, e, n, o, a) {
-        var r, i, a = InputSettingsController.I_f.get(a),
+    static _rh(t, n, e, a, o) {
+        var r, i, o = InputSettingsController.I_f.get(o),
             g = new Protocol_1.Aki.Protocol.IL_;
-        g.crh = t, g.K7n = o, g.M1f = a;
-        for ([r, i] of n) {
+        g.crh = t, g.K7n = a, g.M1f = o;
+        for ([r, i] of e) {
             var s = new Protocol_1.Aki.Protocol.YR_;
             s.srh = [r, i], g.yL_.push(s)
         }
-        e.I1f.push(g)
+        n.I1f.push(g)
     }
 }
 exports.InputSettingsController = InputSettingsController, (_a = InputSettingsController).I_f = new Map([

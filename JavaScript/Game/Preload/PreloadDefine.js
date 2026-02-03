@@ -389,7 +389,7 @@ class EntityAssetElement {
     }
     Clear() {
         var t = this.Entity?.GetComponent(0)?.GetCreatureDataId();
-        ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.RemoveEntityAssets(t), this.FightAssetManager.Clear(), this.mar = void 0, this.EntityHandle = void 0, this.CreatureDataComponent = void 0, this.car = !1, this.Callbacks && this.DoCallback(4), this.Callbacks = void 0, this.uar = 0, this.IsDestroy = !0
+        ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.RemoveEntityAssets(t), this.FightAssetManager.Clear(), this.mar = void 0, this.EntityHandle = void 0, this.CreatureDataComponent = void 0, this.car = !1, this.Callbacks && this.DoCallback(4), this.Callbacks = void 0, this.IsDestroy = !0
     }
     PrintDebugInfo() {}
 }
@@ -466,7 +466,7 @@ class ModelAssetElement {
         this.Callbacks = void 0
     }
     Clear() {
-        this.IsDestroy = !0, this.Callbacks && this.DoCallback(4), this.SkillAssetManager.Clear(), this.BulletAssetManager.Clear(), this.Callbacks = void 0, this.uar = 0
+        this.IsDestroy = !0, this.Callbacks && this.DoCallback(4), this.SkillAssetManager.Clear(), this.BulletAssetManager.Clear(), this.Callbacks = void 0
     }
     PrintDebugInfo() {}
 }
@@ -584,7 +584,7 @@ class AssetElementBundleBase {
         this.Callbacks = void 0
     }
     Clear() {
-        this.Callbacks && this.DoCallback(4), this.Callbacks = void 0, this.LoadStateInternal = 0, this.IsDestroy = !0
+        this.Callbacks && this.DoCallback(4), this.Callbacks = void 0, this.IsDestroy = !0
     }
     PrintDebugInfo() {}
 }
@@ -608,7 +608,7 @@ class PbEntityAssetElement extends AssetElementBundleBase {
         return -(this.PbDataId ?? 0)
     }
     Clear() {
-        super.Clear(), ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.RemoveEntityAssets(this.v71), this.FightAssetManager.Clear(), this.mar = void 0, this.car = !1, this.Callbacks && this.DoCallback(4), this.Callbacks = void 0, this.LoadStateInternal = 0, this.IsDestroy = !0
+        super.Clear(), ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.RemoveEntityAssets(this.v71), this.FightAssetManager.Clear(), this.mar = void 0, this.car = !1, this.Callbacks && this.DoCallback(4), this.Callbacks = void 0, this.IsDestroy = !0
     }
 }
 exports.PbEntityAssetElement = PbEntityAssetElement;

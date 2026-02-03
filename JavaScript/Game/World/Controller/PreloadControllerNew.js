@@ -145,7 +145,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
             u = (o && (l = o.CreateChild(`预加载实体, CreatureDataId:${i.GetCreatureDataId()}, PbDataId:` + i.GetPbDataId(), !0), _ = l.CreateChild("预加载实体主要资源", !0), s = l.CreateChild("预加载技能资源", !0), f = l.CreateChild("预加载子弹资源", !0), d = l.CreateChild("预加载实体固有资源", !0)), l?.Start(), r.GetEntityAssetElement(i.GetCreatureDataId()));
         if (u) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 实体重复预加载"), t?.(2), l?.Stop(), n.Stop(), 2;
         (u = new PreloadDefine_1.EntityAssetElement(e)).LoadState = 0, u.Promise = a.Promise, u.AddCallback(t), u.MainAsset.AddObjectCallback = (e, o) => {
-            r.HoldPreloadObject.AddEntityAsset(i.GetCreatureDataId(), e)
+            u && 4 === u.LoadState || r.HoldPreloadObject.AddEntityAsset(i.GetCreatureDataId(), e)
         };
         var o = e.Entity.GetComponent(1),
             c = i.GetModelConfig();

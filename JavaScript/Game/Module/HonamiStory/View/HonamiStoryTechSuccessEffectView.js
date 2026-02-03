@@ -16,7 +16,7 @@ class HonamiStoryTechSuccessEffectView extends UiViewBase_1.UiViewBase {
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
-            [0, UE.UILoopScrollViewComponent],
+            [0, UE.UIScrollViewWithScrollbarComponent],
             [1, UE.UIItem],
             [2, UE.UIText],
             [3, UE.UIText],

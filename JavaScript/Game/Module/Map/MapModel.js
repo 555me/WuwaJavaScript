@@ -419,7 +419,7 @@ class MapModel extends ModelBase_1.ModelBase {
             ShowFlag: Protocol_1.Aki.Protocol.U5s.Proto_ShowNormal
         });
         var t = this.GetMarkTypeByMarkId(e);
-        return void 0 !== t && this.IsMarkForbidGravityTeleport(e, t) && (r.ShowFlag = Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable), r
+        return void 0 !== t && this.IsMarkForbidGravityTeleport(e, t) && (r.ShowFlag = Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable), 201512 === e && (t = this.UDi.get(201513)) && t.IsShow && (r.IsShow = !1, r.ShowFlag = Protocol_1.Aki.Protocol.U5s.Proto_Hide), r
     }
     IsMarkForbidGravityTeleport(e, r) {
         var t = this.GetMarkMapConfigId(e, r);

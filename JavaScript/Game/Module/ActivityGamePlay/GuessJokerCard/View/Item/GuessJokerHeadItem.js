@@ -83,7 +83,12 @@ class GuessJokerHeadItem extends UiPanelBase_1.UiPanelBase {
             let e = -1;
             e = 0 === i ? GuessJokerDefine_1.GUESS_JOKER_PLAYER_SKILL_ID : ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetAiSkillId(), this.wmo = e;
             i = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerSkill(e);
-            i && this.SetSpriteByPath(i.WhiteSkillIconPath, this.GetSprite(12), !1)
+            if (i) {
+                const t = this.GetTexture(12).GetOwner().GetComponentByClass(UE.UITextureTransitionComponent.StaticClass());
+                this.SetTextureByPath(i.WhiteSkillIconPath, this.GetTexture(12), void 0, () => {
+                    t.SetAllStateTexture(this.GetTexture(12).GetTexture())
+                })
+            }
         }
     }
     PlayHeadSequence(e, i) {

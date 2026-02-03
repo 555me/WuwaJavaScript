@@ -84,7 +84,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        e && (this.rmo = e.OpenTabView, this.lIg = e.PartTabIndex ?? 0, this.q6g = e.IsNeedResetMotor ?? !1), this.InitTabComponent(), this.Vyf = new ButtonItem_1.ButtonItem, await Promise.all([this.Vyf.CreateThenShowByActorAsync(this.GetButton(4).RootUIComp.GetOwner()), this.RefreshTabListAsync()]), this.Vyf.SetFunction(this.$yf), this.Vyf.SetUiActive(!1)
+        e && (this.rmo = e.OpenTabView, this.lIg = e.PartTabIndex ?? 0, this.q6g = e.IsNeedResetMotor ?? !1), this.InitTabComponent(), this.Vyf = new ButtonItem_1.ButtonItem, await this.Vyf.CreateThenShowByActorAsync(this.GetButton(4).RootUIComp.GetOwner()), this.Vyf.SetFunction(this.$yf), this.Vyf.SetUiActive(!1)
     }
     OnHandleLoadScene() {
         var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId(),
@@ -99,7 +99,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e;
-        this.G3f(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), this.Tvt && (e = this.Tvt.GetCurrentTabView()) && (e.RefreshItemScrollView(), e.OnTabCameraClick?.(this.hIg)), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.IsMotorCreated() && (e = {
+        this.RefreshTabListAsync(), this.G3f(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), this.Tvt && (e = this.Tvt.GetCurrentTabView()) && (e.RefreshItemScrollView(), e.OnTabCameraClick?.(this.hIg)), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.IsMotorCreated() && (e = {
             FrameId: ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId(),
             StickerIds: ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(!1),
             DecorationIds: ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!1)

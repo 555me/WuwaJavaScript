@@ -37,6 +37,8 @@ class FindSunSpiritController {
             PbDataId: i,
             BlueprintType: r.BlueprintType
         });
+        a = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+        ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(a, 698343876);
         const _ = e.Id;
         ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_FindSunSpiritGlobalConfig_C", () => {
             ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/GamePlay/FindSunSpirit/DA_FindSunSpiritGlobalConfig.DA_FindSunSpiritGlobalConfig", UE.BP_FindSunSpiritGlobalConfig_C, e => {
@@ -82,10 +84,10 @@ class FindSunSpiritController {
                         s = new Array(d),
                         v = l - 1,
                         M = [],
-                        u = r.扩散影响范围,
-                        g = u.Num();
-                    for (let e = 0; e < g; e++) {
-                        var S = u.Get(e);
+                        g = r.扩散影响范围,
+                        u = g.Num();
+                    for (let e = 0; e < u; e++) {
+                        var S = g.Get(e);
                         M.push([S.X, S.Y])
                     }
                     for (let e = 0; e < d; e++) {
@@ -114,12 +116,12 @@ class FindSunSpiritController {
                             if (c.SpreadDevice) {
                                 var h = new FindSunSpiritModel_1.FindSunSpiritModifier,
                                     P = (h.GridIndex = p) % w,
-                                    F = Math.floor(p / w);
-                                h.GridX = P, h.GridY = F;
+                                    C = Math.floor(p / w);
+                                h.GridX = P, h.GridY = C;
                                 for (const q of M) {
-                                    var m, C = P + (q[0] ?? 0),
-                                        I = F + (q[1] ?? 0);
-                                    C < 0 || C >= w || I < 0 || l <= I || (m = I * w + C, h.ModifyIndexSet.add(m))
+                                    var F, m = P + (q[0] ?? 0),
+                                        I = C + (q[1] ?? 0);
+                                    m < 0 || m >= w || I < 0 || l <= I || (F = I * w + m, h.ModifyIndexSet.add(F))
                                 }
                                 i.ModifierList.push(h)
                             }
@@ -171,7 +173,8 @@ class FindSunSpiritController {
     static FinishFindSunSpirit() {
         var e, r, i, o, a = ModelManager_1.ModelManager.FindSunSpiritModel,
             t = a.CurrentCameraActor,
-            t = (t && (cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(t), a.CurrentCameraActor = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelPlay", 48, "虚影找日灵，移除辅助Actor"), a.GameFinishResult);
+            t = (t && (cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(t), a.CurrentCameraActor = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelPlay", 48, "虚影找日灵，移除辅助Actor"), ModelManager_1.ModelManager.CreatureModel.GetPlayerId()),
+            t = (ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, 698343876), a.GameFinishResult);
         t && (e = a.UploadInfo, r = a.LevelPlay, i = a.LevelConfig, e) && r && i && ((o = new LogReportDefine_1.FindSunSpiritFinishLogEvent).i_config_id = e.PbDataId, o.i_id = i.CurrentLevelId, o.s_type_name = e.BlueprintType, o.i_paint_count = r.CurrentStep, o.i_count = a.ResetTimes, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)), ModelManager_1.ModelManager.FindSunSpiritModel.OnFindSunSpiritFinish?.(t), this.vAf(t)
     }
     static vAf(e) {

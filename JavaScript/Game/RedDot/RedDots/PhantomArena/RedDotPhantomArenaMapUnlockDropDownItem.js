@@ -15,6 +15,12 @@ class RedDotPhantomArenaMapUnlockDropDownItem extends RedDotBase_1.RedDotBase {
     OnCheck(e) {
         return ModelManager_1.ModelManager.PhantomArenaModel?.GetMapUnlockRedDotById(e) ?? !1
     }
+    IsMultiple() {
+        return !0
+    }
+    GetParentCheckUid(e) {
+        return ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentPhantomArenaActivityData()?.Id ?? 0
+    }
 }
 exports.RedDotPhantomArenaMapUnlockDropDownItem = RedDotPhantomArenaMapUnlockDropDownItem;
 //# sourceMappingURL=RedDotPhantomArenaMapUnlockDropDownItem.js.map

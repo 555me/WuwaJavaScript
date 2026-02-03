@@ -89,7 +89,7 @@ class HookPointUtils {
 let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneInteractComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.ActorComp = void 0, this._tg = void 0, this.Lie = void 0, this.jWs = Vector_1.Vector.Create(), this.kue = Vector_1.Vector.Create(), this.WWs = Vector_1.Vector.Create(), this.KWs = Vector_1.Vector.Create(), this.QWs = Vector_1.Vector.Create(), this.$Ws = Vector_1.Vector.Create(), this.YWs = Vector_1.Vector.Create(), this.chh = Transform_1.Transform.Create(), this.JWs = Vector_1.Vector.Create(), this.zWs = Vector_1.Vector.Create(), this.ZWs = new Map, this.Gon = !1, this.eKs = new Map, this.Lul = !1, this.Rug = void 0, this.Lug = void 0, this.Jon = void 0, this.SimulateHookTargetEntity = void 0, this.SimulateHookTargetLocation = void 0, this.oKs = new Map, this.$on = new Map, this.tKs = [], this.rKs = -1, this.iKs = [], this.nKs = new Map, this.zon = new Map, this.bsr = void 0, this.Kon = !1, this.Jlh = !1, this.sKs = !1, this.aKs = void 0, this.hKs = [], this.lKs = DEFAULT_MIN_LENGTH, this.Q0f = void 0, this.Yyf = !1, this.Ofg = !1, this.fkg = !1, this.fHe = (t, e) => {
-            this.Yyf || (e?.Id === this.Entity.Id ? this.OnExploreComponentDisable("OnRoleGoDown") : t.Id === this.Entity.Id && this.OnExploreComponentEnable("OnRoleGoUp"))
+            this.Yyf || e !== t && (e?.Id === this.Entity.Id ? this.OnExploreComponentDisable("OnRoleGoDown") : t.Id === this.Entity.Id && this.OnExploreComponentEnable("OnRoleGoUp"))
         }, this.M6l = t => {
             t.IsDriver && t.PassengerEntity === this.Entity && (this.Yyf = !0, this.OnExploreComponentDisable("主控角色进入载具"))
         }, this.E6l = t => {

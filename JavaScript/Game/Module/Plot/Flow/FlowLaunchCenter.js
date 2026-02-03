@@ -29,6 +29,7 @@ class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase
             var e;
             ModelManager_1.ModelManager.PlotModel.IsInPlot || 0 !== ModelManager_1.ModelManager.PlotModel.PlotPendingList.length && (e = ModelManager_1.ModelManager.PlotModel.PlotPendingList[0], this.r$i(e) ? (ModelManager_1.ModelManager.PlotModel.PlotPendingList.shift(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "开始缓存的剧情", ["FlowIncId", e.FlowIncId], ["FlowListName", e.FlowListName], ["FlowId", e.FlowId], ["StateID", e.StateId]), this.n$i(e)) : this.t$i = !0)
         }, this.Uxn = (e, _) => !(ModelManager_1.ModelManager.LoadingModel.IsLoading || !ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed) || (_.FadeBegin && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "Loading期间准备播剧情，提前打开黑幕"), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, 0, _.FadeBegin, !1, !1), _.FadeBegin = void 0), !1), this.o$i = new Set(["PlotView", "PlotSubtitleView"]), this.Rxn = (e, _) => {
+            if (ControllerHolder_1.ControllerHolder.BlackScreenFadeController.GetIsFadeIn() && ControllerHolder_1.ControllerHolder.BlackScreenFadeController.CheckIfInCommon()) return !0;
             if (_.UiParam?.ViewName) {
                 const t = "BattleView" === _.UiParam.ViewName ? UiModel_1.UiModel.MainViewName : _.UiParam.ViewName;
                 return UiManager_1.UiManager.IsViewShow(t) ? !0 : !!_.CanBeAbandoned && (_.IsBreakdown = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情检查条件不通过，且允许被舍弃，丢了", ["incId", _.FlowIncId], ["flowListName", _.FlowListName], ["flowId", _.FlowId], ["stateId", _.StateId]), !0)
@@ -37,7 +38,6 @@ class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase
             if (t) {
                 if (this.o$i.has(t)) return (_ = UiManager_1.UiManager.IsViewShow(t)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "界面未显示", ["viewName", t]), _;
                 if (UiManager_1.UiManager.CheckIfCanShowPlotView()) return !0;
-                if (ControllerHolder_1.ControllerHolder.BlackScreenFadeController.GetIsFadeIn() && ControllerHolder_1.ControllerHolder.BlackScreenFadeController.CheckIfInCommon()) return !0;
                 if (ModelManager_1.ModelManager.ScreenEffectModel?.GetIsGeneralScreenEffectActive()) return !0;
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "有别的界面", ["viewName", t])
             } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "viewName为空");

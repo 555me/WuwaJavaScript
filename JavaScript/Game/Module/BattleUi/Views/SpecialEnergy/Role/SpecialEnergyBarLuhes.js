@@ -43,7 +43,7 @@ class SpecialEnergyBarLuhes extends SpecialEnergyBarBase_1.SpecialEnergyBarBase 
         this.TweenAnimPlayer?.Clear(!0), super.ClearAllTweenAnim()
     }
     tZf() {
-        0 === this._ii ? this.jHf?.SwitchKeyItem(this.wZt[0]) : this.jHf?.SwitchKeyItem(this.wZt[1])
+        0 === this._ii ? (this.jHf?.SwitchKeyItem(this.wZt[0]), this.jHf?.SetBarState(!1)) : (this.jHf?.SwitchKeyItem(this.wZt[1]), this.jHf?.SetBarState(!0))
     }
     _Oe() {
         this._ii = this.TagComponent.HasTag(2130310167) ? 1 : 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "陆赫斯能量条改变状态", ["new", this._ii]), this.tZf()

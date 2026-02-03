@@ -46,7 +46,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
             this.RefreshLinkStatus(t)
         }, this.OnTouch = (t, i) => {
             var s, e;
-            (this.IsLongPress || this.Mqg) && (s = i.TouchType, t = Number(t), e = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(t)?.GetPointerEventData()?.pressComponent) && (this.Mqg ? ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnTouch(i) : 2 === s && e.GetOwner() === this.ait.GetOwner() && ControlScreenController_1.ControlScreenController.ExecuteCameraRotation(t))
+            (this.IsLongPress || this.Mqg) && (s = i.TouchType, t = Number(t), e = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(t)?.GetPointerEventData()?.pressComponent) && e.GetOwner() === this.ait.GetOwner() && (this.Mqg ? ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnTouch(i) : 2 === s && ControlScreenController_1.ControlScreenController.ExecuteCameraRotation(t))
         }, this.Oit = () => {
             this.IsLongPress = !0, this.OnLongPressButton()
         }, this.kit = t => {

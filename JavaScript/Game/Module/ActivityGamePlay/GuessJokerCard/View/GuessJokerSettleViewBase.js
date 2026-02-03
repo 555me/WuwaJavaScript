@@ -7,7 +7,6 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
-    UiManager_1 = require("../../../../Ui/UiManager"),
     UiCameraAnimationController_1 = require("../../../UiCameraAnimation/UiCameraAnimationController"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     GuessJokerDialogLogic_1 = require("../Data/GuessJokerDialogLogic"),
@@ -25,7 +24,9 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.ExitGame();
             let i = !1;
             var r = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetGuessJokerGameData(e).FirstPass;
-            (i = !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && r ? !0 : i) && e === GuessJokerDefine_1.GUESS_JOKER_JINXI_LEVEL_ID ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel?.HideAllGuessJokerNpc(), this.CloseMe()) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowAllGuessJokerNpc(), UiManager_1.UiManager.CloseAndOpenView(this.GetViewName(), "GuessJokerSelectRoleView", e))
+            (i = !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && r ? !0 : i) && e === GuessJokerDefine_1.GUESS_JOKER_JINXI_LEVEL_ID ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel?.HideAllGuessJokerNpc(), this.CloseMe()) : ModelManager_1.ModelManager.GuessJokerGamePlayModel.OpenSelectRoleView().then(() => {
+                this.CloseMe()
+            })
         }
     }
     OnRegisterComponent() {

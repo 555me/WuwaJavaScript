@@ -456,7 +456,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
     }
     static SetNavigationFocusForGuide(i) {
         var t, a;
-        Info_1.Info.IsInGamepad() && i?.IsValid() && ((t = i?.GetOwner()?.GetComponentByClass(TsUiNavigationBehaviorListener_1.default.StaticClass())) ? ((a = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()) && a.HasGamepadControlMouse() && this.JBa(i), StringUtils_1.StringUtils.IsBlank(t.GroupName) || (a = t.GetNavigationGroup()) && 2 !== a.GroupType && (0 === a.GroupType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "引导设置了导航对象", ["名字", i.displayName]), this.SwitchNavigationFocus(t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "引导设置了非导航对象", ["名字", i.displayName]), ModelManager_1.ModelManager.UiNavigationModel.SetGuideFocusListener(t)))) : this.JBa(i))
+        Info_1.Info.IsInGamepad() && i?.IsValid() && ((t = i?.GetOwner()?.GetComponentByClass(TsUiNavigationBehaviorListener_1.default.StaticClass())) ? ((a = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()) && a.HasGamepadControlMouse() && this.JBa(i), StringUtils_1.StringUtils.IsBlank(t.GroupName) || (a = t.GetNavigationGroup()) && 2 !== a.GroupType && (0 === a.GroupType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "引导设置了导航对象", ["名字", i.displayName]), this.SwitchNavigationFocusWithDirtyCheck(t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "引导设置了非导航对象", ["名字", i.displayName]), ModelManager_1.ModelManager.UiNavigationModel.SetGuideFocusListener(t)))) : this.JBa(i))
     }
     static SetNavigationMousePositionForView(i) {
         var t;

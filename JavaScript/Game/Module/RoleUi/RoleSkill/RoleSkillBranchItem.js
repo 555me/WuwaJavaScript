@@ -16,8 +16,7 @@ class RoleSkillBranchItem extends UiPanelBase_1.UiPanelBase {
             e = 0 === e ? 0 : 1, e = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.dFe, e);
             e !== ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchId(this.dFe) && ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.dFe, e)
         }, this.S9f = () => {
-            var e = this.GetButton(6).RootUIComp;
-            this.p9f.IsTipsVisible ? (this.p9f.SetTipsVisible(!1), e.SetUIActive(!1)) : (this.p9f.RefreshView(this.dFe, this.v9f), this.p9f.SetTipsVisible(!0), e.SetUIActive(!0))
+            this.p9f.IsTipsVisible ? this.p9f.SetTipsVisible(!1) : (this.p9f.RefreshView(this.dFe, this.v9f), this.SetSkillBranchTipsVisible(!0))
         }, this.Lke = () => ModelManager_1.ModelManager.RoleModel.CheckCanSwitchRoleBranch(!0) && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(this.dFe), this.xog = () => {
             this.p9f.SetTipsVisible(!1), this.GetButton(6).RootUIComp.SetUIActive(!1)
         }
@@ -49,6 +48,9 @@ class RoleSkillBranchItem extends UiPanelBase_1.UiPanelBase {
         i ? this.h8g.delete(e) : this.h8g.add(e);
         i = this.l8g();
         return this.GetRootItem().SetUIActive(i), i
+    }
+    SetSkillBranchTipsVisible(e) {
+        this.p9f.SetTipsVisible(e), this.GetButton(6).RootUIComp.SetUIActive(e)
     }
     l8g() {
         return 0 === this.h8g.size

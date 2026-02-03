@@ -48,7 +48,11 @@ class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
         }, this.dV1 = () => {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(459);
             e.IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () => {
-                ModelManager_1.ModelManager.GuessJokerGamePlayModel.GuessJokerExitSaveReport(), ModelManager_1.ModelManager.GuessJokerGamePlayModel.ExitGame()
+                ModelManager_1.ModelManager.GuessJokerGamePlayModel.GuessJokerExitSaveReport(), ModelManager_1.ModelManager.GuessJokerGamePlayModel.ExitGame();
+                let e = !1;
+                var i = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId(),
+                    t = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetGuessJokerGameData(i).FirstPass;
+                (e = !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && t ? !0 : e) && i === GuessJokerDefine_1.GUESS_JOKER_JINXI_LEVEL_ID && ModelManager_1.ModelManager.GuessJokerGamePlayModel?.HideAllGuessJokerNpc()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         }, this.LLf = () => {
             var e = [];

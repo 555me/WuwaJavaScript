@@ -6,6 +6,7 @@ const UE = require("ue"),
     MultiTextLang_1 = require("../../../../../../../Core/Define/ConfigQuery/MultiTextLang"),
     EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
+    GameSettingsDeviceRender_1 = require("../../../../../../GameSettings/GameSettingsDeviceRender"),
     ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
@@ -61,6 +62,9 @@ class SpringMonorRewardView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         this.zDn(), this.hpg(), this.wsc(), this.A4c?.Refresh(), this.fDm = this.GetText(7), this.npg = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")
+    }
+    OnBeforeHide() {
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceLimit(this.Info.Name)
     }
     OnTick(e) {
         var t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(ModelManager_1.ModelManager.SpringManorModel.ActivityData.EndShowTime, this.npg);

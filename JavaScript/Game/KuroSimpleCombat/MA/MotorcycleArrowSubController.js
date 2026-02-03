@@ -20,6 +20,7 @@ const puerts_1 = require("puerts"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
+    PreCreateEffect_1 = require("../../Effect/PreCreateEffect"),
     InputController_1 = require("../../Input/InputController"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
@@ -85,9 +86,9 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
                 var n = o.Num();
                 for (let e = 0; e < n; e++) {
                     var i = r.GetSpawnUid(),
-                        _ = o.Get(e),
-                        a = UE.KismetMathLibrary.D_ComposeTransforms(_.EntityTrans, t);
-                    r.SpawnMonsterByMonsterId(i, _.EntityId, a, s)
+                        a = o.Get(e),
+                        _ = UE.KismetMathLibrary.D_ComposeTransforms(a.EntityTrans, t);
+                    r.SpawnMonsterByMonsterId(i, a.EntityId, _, s)
                 }
             } else KscLog_1.KscLog.Error("Skill", 20, KscEnv_1.KscEnv.KscWorld, "curGroup为空")
         }, this.nPg = e => {
@@ -98,7 +99,7 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
                 t.Generate.StopGenerate(), t.IsGameOver = !0;
                 const o = t.KscPlayerCreatureDataId,
                     r = t.MotorcycleCreatureDataId;
-                (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(217)?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("系统.活动.箭箭剑.boss战斗")), KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]关卡结束移除实体");
+                (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(217)?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("系统.活动.箭箭剑.boss战斗")), t.DelayShowCollectionSelectViewTimer?.Valid() && (t.DelayShowCollectionSelectViewTimer.Remove(), t.DelayShowCollectionSelectViewTimer = void 0), UiManager_1.UiManager.IsViewOpen("MotorcycleArrowCollectionSelectView") && UiManager_1.UiManager.CloseView("MotorcycleArrowCollectionSelectView"), KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]关卡结束移除实体");
                 const s = () => {
                     for (const e of t.GetAllEntityIds()) e !== o && e !== r && ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.RemoveEntityByReasonType(e, 0)
                 };
@@ -139,7 +140,7 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
                 t += s?.WaveGroupIds.length ?? 0, r.WaveGroupCount[e + 1] = t
             }
             var n = new UE.DamageConfig;
-            n.PcFontSizeScale = .6, n.MobileFontSizeScale = .9, n.MaxDamagePerFrame = 1, n.AtkDamageId = DAMAGE_TEXT_ID, n.CureDamageId = CURE_DAMAGE_TEXT_ID, n.EnableCompactNumberFormat = !0, n.MergeDurationByDamageId.Add(DAMAGE_TEXT_ID, MERGE_DAMAGE_DURATION), ControllerHolder_1.ControllerHolder.DamageUiController.SetUeDamageConfig(n, !0), this.AddListenEvent(), ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.IncreaseDisableCount()
+            n.PcFontSizeScale = .6, n.MobileFontSizeScale = .9, n.MaxDamagePerFrame = 1, n.AtkDamageId = DAMAGE_TEXT_ID, n.CureDamageId = CURE_DAMAGE_TEXT_ID, n.EnableCompactNumberFormat = !0, n.MergeDurationByDamageId.Add(DAMAGE_TEXT_ID, MERGE_DAMAGE_DURATION), ControllerHolder_1.ControllerHolder.DamageUiController.SetUeDamageConfig(n, !0), this.AddListenEvent(), ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.IncreaseDisableCount(), ModelManager_1.ModelManager.PreloadModel.PreCreateEffect.SetForceLruCapacity(PreCreateEffect_1.FIGHT_EFFECT_LRU_SIZE), ModelManager_1.ModelManager.PreloadModelNew.PreCreateEffect.SetForceLruCapacity(PreCreateEffect_1.FIGHT_EFFECT_LRU_SIZE)
         } else KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]关卡配置为空", ["instanceId", e])
     }
     OnWorldDone() {
@@ -159,8 +160,12 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
     }
     OnWorldReset() {
         ControllerHolder_1.ControllerHolder.BulletController.StopKuroBulletWorld(), this.RemoveListenEvent(), this.RemoveInputHandler(), this.EffectManager.Clear(), this.xem.Clear(), ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.DecreaseDisableCount();
-        var e = this.GetModel();
-        this.PlayMusic(e.LevelConfig.StopMusic)
+        var e = this.GetModel(),
+            t = (this.PlayMusic(e.LevelConfig.StopMusic), ModelManager_1.ModelManager.PreloadModel.PreCreateEffect.SetForceLruCapacity(), ModelManager_1.ModelManager.PreloadModelNew.PreCreateEffect.SetForceLruCapacity(), KscEnv_1.KscEnv.KscWorld?.SceneMovement?.SceneSegments);
+        if (t) {
+            for (let e = 0; e < t.Num(); e++) t.Get(e).K2_DestroyActor();
+            t.Empty()
+        }
     }
     OnTick(e) {
         this.TickBossFight(), this.GetModel().HeadStateManager.Tick();
@@ -267,8 +272,8 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
             var s = o.Generate.GetLastGenerateGroup(),
                 n = o.Generate.CreateGenerateGroup();
             for (const i of e.QRs) this.JOf(n, i.AEs, i.TIs, 1);
-            for (const _ of e.gPf) this.JOf(n, _.AEs, _.CPf, 2);
-            for (const a of e.OZf) this.JOf(n, a.AEs, a.GZf, 3);
+            for (const a of e.gPf) this.JOf(n, a.AEs, a.CPf, 2);
+            for (const _ of e.OZf) this.JOf(n, _.AEs, _.GZf, 3);
             n.GroupStartDistance = s ? s.GroupEndDistance : KscEnv_1.KscEnv.KscWorld.SceneMovement.MoveDistance, n.WaveGroupId = e.fPf, n.WaveGroupIndex = t, n.BossFightTime = r.BossFightTime, n.GroupEndDistance = n.GroupStartDistance + r.GroupLength, n.GenerateList.sort((e, t) => e.BornDistance - t.BornDistance)
         } else KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]波次组配置不存在", ["Id", e.fPf])
     }
@@ -314,7 +319,7 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
     }
     TryAutoDriver() {
         var e, t, o, r, s, n, i = this.GetModel();
-        0 !== i.MotorcycleCreatureDataId && ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady && ((t = (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(i.MotorcycleCreatureDataId)?.Entity)?.GetComponent(246)) ? (o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) ? (r = e.GetComponent(247), s = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorFloorToCenter") ?? 0, (n = MathUtils_1.MathUtils.CommonTempVector).DeepCopy(i.PlayerBornPos), n.Z += s, s = new UE.TransformDouble(i.PlayerBornRot.Quaternion().ToUeQuat(), n.ToUeVector(), Vector_1.Vector.OneVectorDouble), KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]自动上车"), r?.SetActorTransform(s, "SummonAndRideMotorcycle", !1), t?.TryEnterAtOnce(o, 0), (i = e.GetComponent(249)) && (i.IsSpecialMove = !0, i.DisableUeMovementTick("摩托箭箭箭"), i.SetMotorSubState(1), i.VehicleMovement.MoveMotorcycle(Vector_1.Vector.ZeroVectorProxy.ToUeVectorOld(), Quat_1.Quat.Identity, !1)), (n = CommonParamById_1.configCommonParamById.GetStringConfig("MotorArrowEngineAudioEvent")) && (e?.GetComponent(299))?.SetAudioEventOverride("play_sfx_motor_engine", n), this.AddInputHandler()) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]自动上车失败:玩家实体为空") : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]自动上车失败:vehiclePerformComp为空"))
+        0 !== i.MotorcycleCreatureDataId && ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady && ((t = (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(i.MotorcycleCreatureDataId)?.Entity)?.GetComponent(246)) ? (o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) ? (r = e.GetComponent(247), s = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorFloorToCenter") ?? 0, (n = MathUtils_1.MathUtils.CommonTempVector).DeepCopy(i.PlayerBornPos), n.Z += s, i.MotorPosZ = n.Z, s = new UE.TransformDouble(i.PlayerBornRot.Quaternion().ToUeQuat(), n.ToUeVector(), Vector_1.Vector.OneVectorDouble), KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]自动上车"), r?.SetActorTransform(s, "SummonAndRideMotorcycle", !1), t?.TryEnterAtOnce(o, 0), (i = e.GetComponent(249)) && (i.IsSpecialMove = !0, i.DisableUeMovementTick("摩托箭箭箭"), i.SetMotorSubState(1), i.VehicleMovement.MoveMotorcycle(Vector_1.Vector.ZeroVectorProxy.ToUeVectorOld(), Quat_1.Quat.Identity, !1)), (n = CommonParamById_1.configCommonParamById.GetStringConfig("MotorArrowEngineAudioEvent")) && (e?.GetComponent(299))?.SetAudioEventOverride("play_sfx_motor_engine", n), this.AddInputHandler()) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]自动上车失败:玩家实体为空") : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]自动上车失败:vehiclePerformComp为空"))
     }
     AddInputHandler() {
         return this.InputHandler || (this.InputHandler = new MAInputHandler_1.MotorcycleArrowInputHandler), this.BlockHandler || (this.BlockHandler = new MAInputHandler_1.MotorcycleArrowBlockHandler), InputController_1.InputController.AddInputHandler(this.InputHandler), InputController_1.InputController.AddInputHandler(this.BlockHandler), KscLog_1.KscLog.Info("Input", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]添加输入处理"), !1
@@ -335,8 +340,8 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
         0 === i && 0 === e || 0 != (r = e - i) && (s = 0 === e ? n.MotorArrowDecelerateTime : n.MotorArrowAccelerateTime, (0 < i && e < 0 || i < 0 && 0 < e) && (i = 0), o = 0 < s ? o / s * t : Math.abs(r), i = 0 < r ? Math.min(i + o, e) : Math.max(i - o, e), n.MotorArrowCurSpeed = i)
     }
     MoveRight(e, t) {
-        var o, r, s, n, i, _, a = this.GetModel();
-        t *= Time_1.Time.TimeDilation, 0 !== a.MotorcycleCreatureDataId && (o = (s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(a.MotorcycleCreatureDataId)?.Entity).GetComponent(247)) && a.MotorcycleKscEntity && a.MotorcycleKscEntity.IsValid() && (r = a.MotorcycleKscEntity.GetSkillComp()?.AttrSet_?.Attrs_) && (r = r.Get(190) ?? 0, (s = s.GetComponent(249)) && (i = (_ = s.VehicleMovement)?.WheelDisplayInfosObj, n = KscEnv_1.KscEnv.KscWorld.GetWorldAttr(4) * (1 + KscEnv_1.KscEnv.KscWorld.GetWorldAttr(5) * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND), s.SetForceSpeed(Vector_1.Vector.Create(n, e * r, 0)), i && 2 <= i.DisplayInfos.Num() && (i.DisplayInfos.Get(0).WheelSpeed = n, i.DisplayInfos.Get(1).WheelSpeed = n, i.DisplayInfos.Get(0).WheelAccel = 10, i.DisplayInfos.Get(1).WheelAccel = 10), _?.SetMotorInput(new UE.Vector(0, e, 0), 0, 0, new UE.Vector(0, 0, 0))), this.jGg(t, e), MathUtils_1.MathUtils.CommonTempRotator.Set(0, 0, a.MotorRollRot), this.UHg(e, t, r), 0 == (s = t * a.MotorArrowCurSpeed) ? o.SetActorRotation(MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator(), "MotorcycleArrow", !1) : (n = a.MotorHorizontalMoveDistance + s, a.MotorHorizontalMoveDistance = MathUtils_1.MathUtils.Clamp(n, -MotorcycleArrowSubModel_1.MOTOR_HORIZONTAL_MOVE_LIMIT, MotorcycleArrowSubModel_1.MOTOR_HORIZONTAL_MOVE_LIMIT), i = a.MotorHorizontalMoveDistance - n + s, _ = o.ActorLocationProxy, e = MathUtils_1.MathUtils.CommonTempVector, _.Addition(a.PlayerRight.Multiply(i, MathUtils_1.MathUtils.CommonTempVector2), e), this.TemptTransformDouble.SetRotation(MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator().Quaternion()), this.TemptTransformDouble.SetLocation(e.ToUeVector()), o.SetActorTransform(this.TemptTransformDouble, "MotorcycleArrow", !1)))
+        var o, r, s, n, i, a, _ = this.GetModel();
+        t *= Time_1.Time.TimeDilation, 0 !== _.MotorcycleCreatureDataId && (o = (s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(_.MotorcycleCreatureDataId)?.Entity).GetComponent(247)) && _.MotorcycleKscEntity && _.MotorcycleKscEntity.IsValid() && (r = _.MotorcycleKscEntity.GetSkillComp()?.AttrSet_?.Attrs_) && (r = r.Get(190) ?? 0, (s = s.GetComponent(249)) && (i = (a = s.VehicleMovement)?.WheelDisplayInfosObj, n = KscEnv_1.KscEnv.KscWorld.GetWorldAttr(4) * (1 + KscEnv_1.KscEnv.KscWorld.GetWorldAttr(5) * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND), s.SetForceSpeed(Vector_1.Vector.Create(n, e * r, 0)), i && 2 <= i.DisplayInfos.Num() && (i.DisplayInfos.Get(0).WheelSpeed = n, i.DisplayInfos.Get(1).WheelSpeed = n, i.DisplayInfos.Get(0).WheelAccel = 10, i.DisplayInfos.Get(1).WheelAccel = 10), a?.SetMotorInput(new UE.Vector(0, e, 0), 0, 0, new UE.Vector(0, 0, 0))), this.jGg(t, e), MathUtils_1.MathUtils.CommonTempRotator.Set(0, 0, _.MotorRollRot), this.UHg(e, t, r), s = t * _.MotorArrowCurSpeed, n = _.MotorHorizontalMoveDistance + s, _.MotorHorizontalMoveDistance = MathUtils_1.MathUtils.Clamp(n, -MotorcycleArrowSubModel_1.MOTOR_HORIZONTAL_MOVE_LIMIT, MotorcycleArrowSubModel_1.MOTOR_HORIZONTAL_MOVE_LIMIT), i = _.MotorHorizontalMoveDistance - n + s, a = o.ActorLocationProxy, e = MathUtils_1.MathUtils.CommonTempVector, a.Addition(_.PlayerRight.Multiply(i, MathUtils_1.MathUtils.CommonTempVector2), e), e.Z = _.MotorPosZ, this.TemptTransformDouble.SetRotation(MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator().Quaternion()), this.TemptTransformDouble.SetLocation(e.ToUeVector()), o.SetActorTransform(this.TemptTransformDouble, "MotorcycleArrow", !1))
     }
     ExecSkillAction() {
         var e, t = this.GetModel().GetMotorcycleArrowBattleSkillData();
@@ -354,7 +359,8 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
         n ? (r = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightRoleById(o)) ? (s.NId = t, s.gG_ = e, s.Q6n = o, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.dxf = s, ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(n.InstId, [r.TrialRole])) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]副本进入请求异常：角色配置为空", ["roleId", o]) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]副本进入请求异常：关卡配置为空", ["levelId", e])
     }
     OnBossCreate(e, t, o) {
-        this.GetModel().BossCreatureDataId = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowBossCreate, o), KscEnv_1.KscEnv.KscWorld?.SetWorldAttr(6, 0), this.OnBossFightStart(t), (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(217)?.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("系统.活动.箭箭剑.boss战斗"))
+        var r = this.GetModel();
+        r.BossCreatureDataId = e, r.ActiveBossCount++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowBossCreate, o), KscEnv_1.KscEnv.KscWorld?.SetWorldAttr(6, 0), this.OnBossFightStart(t), (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Entity?.GetComponent(217)?.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("系统.活动.箭箭剑.boss战斗"))
     }
     OnBossFightStart(e) {
         var t = this.GetModel();
@@ -366,8 +372,8 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
     }
     OnBossRemove() {
         var e = this.GetModel(),
-            t = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowBossRemove), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowBossStateChange, e.SubLevelIndex, 3), ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity);
-        this.PlayMusic(e.LevelConfig.NormalMusic), t?.Entity?.GetComponent(217)?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("系统.活动.箭箭剑.boss战斗"))
+            t = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowBossRemove), ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity);
+        e.ActiveBossCount--, e.ActiveBossCount <= 0 && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowBossStateChange, e.SubLevelIndex, 3), this.PlayMusic(e.LevelConfig.NormalMusic), t?.Entity?.GetComponent(217)?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName("系统.活动.箭箭剑.boss战斗")))
     }
     t7g() {
         const e = this.GetModel();

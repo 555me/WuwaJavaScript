@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.SpringManorAtmosphereView = void 0;
 const UE = require("ue"),
     MathUtils_1 = require("../../../../../../Core/Utils/MathUtils"),
+    GameSettingsDeviceRender_1 = require("../../../../../GameSettings/GameSettingsDeviceRender"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
@@ -75,6 +76,9 @@ class SpringManorAtmosphereView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         this.WLl(), this.Y5f()
+    }
+    OnBeforeHide() {
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceLimit(this.Info.Name)
     }
     Og() {
         this.z5f(), this.J5f(), this.r7d()

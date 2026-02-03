@@ -85,6 +85,6 @@ class ShipTowerController extends UiControllerBase_1.UiControllerBase {
         60005 === e?.ItemType && (e = ConfigManager_1.ConfigManager.ShipTowerConfig.GetBuffCfgByItemIdList(e.Id)?.filter(e => !ModelManager_1.ModelManager.ShipTowerModel.IsOldSeason(e.Season))[0]) && ModelManager_1.ModelManager.ShipTowerModel.AddShowBuffId(e.Id, 1 === e.Tips)
     }), UiManager_1.UiManager.IsViewOpen("ShipTowerView") && ModelManager_1.ModelManager.ShipTowerModel.CheckShowGetBuff()
 }, ShipTowerController.m7_ = (e, o) => {
-    o && 10081 === e && ModelManager_1.ModelManager.ShipTowerModel.CheckInitProto(!1)
+    o && 10081 === e && ModelManager_1.ModelManager.ShipTowerModel.CheckInitProto(!0)
 };
 //# sourceMappingURL=ShipTowerController.js.map

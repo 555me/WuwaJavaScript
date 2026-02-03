@@ -29,7 +29,7 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         }, this.E6l = t => {
             t.IsDriver && t.PassengerEntity === this.Entity && (this.Yyf = !1, this.OnExploreComponentEnable("主控角色离开载具"))
         }, this.fHe = (t, e) => {
-            this.Yyf || (e?.Id === this.Entity.Id ? this.OnExploreComponentDisable("OnRoleGoDown") : t.Id === this.Entity.Id && this.OnExploreComponentEnable("OnRoleGoUp"))
+            this.Yyf || e !== t && (e?.Id === this.Entity.Id ? this.OnExploreComponentDisable("OnRoleGoDown") : t.Id === this.Entity.Id && this.OnExploreComponentEnable("OnRoleGoUp"))
         }, this.a7r = () => {
             var t;
             this.N4r = !1, this.G4r = !1, ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn && (this.UpdateHookIconTag(!0, this.FocusTarget?.GetTagId(), "切换到钩锁技能且NeedAddTag为真时, 添加定点钩索可用标签"), this.UpdateHookIconHighlightTag(!0, this.FocusTarget?.GetHighlightTagId())) : (t = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList)[t.length - 1] === GrapplingHookPointDefine_1.HOOK_VISION_ID ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "请求切换钩锁中忽略目标清除") : (this.UpdateHookIconTag(!1, void 0, "切换到非钩锁技能时，删除定点钩索可用标签"), this.UpdateHookIconHighlightTag(!1, void 0), this.FocusTarget && (this.FocusTarget.ChangeHookPointState(0), this.FocusTarget = void 0))
@@ -39,9 +39,10 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
             (this.k4r = i) || (t ? (this.G4r = !0, this.j4r = e.GetComponent(1), this.Vlg = e.Id) : (this.G4r = !1, this.j4r = void 0, this.Vlg = 0, this.Nlg = 0, this.n5r(1)))
         }, this.ene = (t, e) => {
             const i = ModelManager_1.ModelManager.ExploreModel;
-            this.Unu.has(e) && (this.FocusTarget && this.FocusTargetLegalExceptSkill ? this.m5r(0) : this.G4r ? this.m5r(1) : (i.ResetExplodeSkillId(3, "OnCharSkillEnd"), e = i.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(e, t => {
-                i.AutoResetSkillFinished = !0, this.UpdateHookIconTag(!1, void 0, "(角色)钩锁技能结束且当前选中钩锁点无效, 删除定点钩索可用标签")
-            }, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] OnCharSkillEnd", ["FocusTarget", this.FocusTarget], ["FocusTargetLegalExceptSkill", this.FocusTargetLegalExceptSkill], ["ManipulateFound", this.G4r], ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["TopLayerSkillId", i.GetTopLayerExplodeSkillId()]), this.NeedChangeTargetState = !0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene))
+            var s;
+            this.Unu.has(e) && (this.FocusTarget && this.FocusTargetLegalExceptSkill ? this.m5r(0) : this.G4r ? this.m5r(1) : (i.ResetExplodeSkillId(3, "OnCharSkillEnd"), s = i.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(s, t => {
+                i.AutoResetSkillFinished = !0, this.FocusTarget && this.FocusTargetLegalExceptSkill || this.UpdateHookIconTag(!1, void 0, "(角色)钩锁技能结束且当前选中钩锁点无效, 删除定点钩索可用标签")
+            }, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] OnCharSkillEnd", ["EndSkillId", e], ["FocusTarget", this.FocusTarget], ["FocusTargetLegalExceptSkill", this.FocusTargetLegalExceptSkill], ["ManipulateFound", this.G4r], ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["TopLayerSkillId", i.GetTopLayerExplodeSkillId()]), this.NeedChangeTargetState = !0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene))
         }
     }
     get NeedChangeTargetState() {
@@ -82,8 +83,8 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         t = t.Entity.GetComponent(58);
         this.Yyf = t.Yyf, t.IsLockingTarget ? this.ForceLockTarget(t.FocusTarget, "上场角色继承下场角色锁定目标") : (this.FocusTarget = t.FocusTarget, this.FocusTargetLegal = t.FocusTargetLegal), this.PendingHighlightSkill = t.PendingHighlightSkill, t.HighlightLogic ? (this.HighlightLogic = t.HighlightLogic, t.HighlightLogic = void 0, this.HighlightLogic?.Init(this)) : this.InitHighlightHandle(), t.CurrentIconTagId && this.UpdateHookIconTag(!0, t.CurrentIconTagId, "上场角色继承下场角色Tag"), t.CurrentIconHighlightTagId && this.UpdateHookIconHighlightTag(!0, t.CurrentIconHighlightTagId)
     }
-    OnDetectedTargetChanged(t, e) {
-        this.FocusTarget === t && e === this.FocusTargetLegal || (t?.Valid && t !== this.FocusTarget && t.ChangeHookPointState(0), this.FocusTarget?.Valid && this.NeedChangeTargetState && this.FocusTarget.ChangeHookPointState(this.FocusTargetLegalExceptSkill ? 1 : 2), this.ttg(), void 0 !== this.FocusTarget && this.FocusTargetLegalExceptSkill ? ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId !== GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn = !0 : this.FocusTargetLegal ? (this.UpdateHookIconTag(!0, this.FocusTarget?.GetTagId(), "(角色)当前选中的钩锁点有效"), this.UpdateHookIconHighlightTag(!0, this.FocusTarget?.GetHighlightTagId())) : (ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前选中的钩锁点无效，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1, void 0)) : (this.rrn = !1, ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前未选中点，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1, void 0)), this.Jeg.OnDetectedTargetChanged())
+    OnDetectedTargetChanged(t) {
+        t?.Valid && t !== this.FocusTarget && t.ChangeHookPointState(0), this.FocusTarget?.Valid && this.NeedChangeTargetState && this.FocusTarget.ChangeHookPointState(this.FocusTargetLegalExceptSkill ? 1 : 2), this.ttg(), void 0 !== this.FocusTarget && this.FocusTargetLegalExceptSkill ? ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId !== GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn = !0 : this.FocusTargetLegal ? (this.UpdateHookIconTag(!0, this.FocusTarget?.GetTagId(), "(角色)当前选中的钩锁点有效"), this.UpdateHookIconHighlightTag(!0, this.FocusTarget?.GetHighlightTagId())) : (ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前选中的钩锁点无效，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1, void 0)) : (this.rrn = !1, ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前未选中点，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1, void 0)), this.Jeg.OnDetectedTargetChanged()
     }
     m5r(t) {
         let e = 0;

@@ -26,6 +26,8 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             var e = this.jwl.EntranceRedDot(),
                 t = this.jwl.GetPreGuideQuestFinishState();
             this.Q6a.SetFunctionRedDotVisible(t && e)
+        }, this.m7s = e => {
+            this.jwl && this.yBg()
         }
     }
     OnRegisterComponent() {
@@ -38,10 +40,10 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this.ActivityBaseData), this.Q6a.SetClickFunc(this.DFe), this.Q6a.SetRewardButtonFunction(this.R2e), await this.Q6a.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Dsc = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.Dsc.SetFunction(this.vBg)
     }
     OnAddEventListener() {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.BNe)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, this.m7s)
     }
     OnRemoveEventListener() {
-        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.BNe)
+        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, this.m7s)
     }
     OnStart() {
         this.jwl = this.ActivityBaseData

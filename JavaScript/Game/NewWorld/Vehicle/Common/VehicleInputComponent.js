@@ -136,10 +136,10 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
         var o = this.GetBestInputCommand(h); - 1 === o?.Index && this.RemoveInputCache(o.Action, o.State), this.ValidateInputCaches(), this.CacheInputs(o), this.InputEvents.length = 0, 3 === o?.State && VehicleInputComponent_1.HoldPressMap.set(o.Action, !0), void 0 !== o && (ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 6, "ReceiveInput", ["BestInputCommand", JSON.stringify(o)]), this.ExecuteInputCommand(o, "PostProcessInput"), this.IsEnableExecuteCommandImmediately()) && 1 < h.length && (-1 < (o = h.indexOf(o)) && h.splice(o, 1), this.ExecuteImmediateInputCommand(h))
     }
     ClearInputAxis(t) {
-        Info_1.Info.AxisInputOptimize && (t || this.AxisValues.clear(), this.NextFrameClear = t)
+        ModelManager_1.ModelManager.InputModel.IsOpenInputAxisLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 6, "VehicleInputLog ClearInputAxis"), Info_1.Info.AxisInputOptimize && (t || this.AxisValues.clear(), this.NextFrameClear = t)
     }
     ClearSingleAxisInput(t, e) {
-        Info_1.Info.AxisInputOptimize && (e ? this.W$a.add(t) : this.AxisValues.has(t) && this.AxisValues.set(t, 0))
+        ModelManager_1.ModelManager.InputModel.IsOpenInputAxisLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 6, "VehicleInputLog ClearSingleAxisInput", ["axis", t]), Info_1.Info.AxisInputOptimize && (e ? this.W$a.add(t) : this.AxisValues.has(t) && this.AxisValues.set(t, 0))
     }
     GetCameraInput() {
         return [this.QueryInputAxis(InputEnums_1.EInputAxis.Turn) ?? 0, this.QueryInputAxis(InputEnums_1.EInputAxis.LookUp) ?? 0]
@@ -365,7 +365,7 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
     }
     QueryCommandPriority(t) {}
     GetMoveVector(t) {
-        t.X = this.QueryInputAxis(InputEnums_1.EInputAxis.MoveForward) ?? 0, this.ForwardInputCurve && (t.X = this.ForwardInputCurve.GetFloatValue(t.X)), t.Y = this.QueryInputAxis(InputEnums_1.EInputAxis.MoveRight) ?? 0, t.Z = 0
+        t.X = this.QueryInputAxis(InputEnums_1.EInputAxis.MoveForward) ?? 0, this.ForwardInputCurve && (t.X = this.ForwardInputCurve.GetFloatValue(t.X)), t.Y = this.QueryInputAxis(InputEnums_1.EInputAxis.MoveRight) ?? 0, t.Z = 0, ModelManager_1.ModelManager.InputModel.IsOpenInputAxisLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 6, "VehicleInputLog GetMoveVector", ["Out", t])
     }
     IsSmallInput(t) {
         return t.IsNearlyZero(MathUtils_1.MathUtils.SmallNumber)

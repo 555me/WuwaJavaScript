@@ -41,14 +41,16 @@ class BeginnerCarnivalController extends ActivityControllerBase_1.ActivityContro
         var e = Protocol_1.Aki.Protocol.G41.create();
         e.w6n = this.ActivityId, e.V41 = i, Net_1.Net.Call(19165, e, e => {
             if (e) {
-                var r, n;
                 e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16777);
-                for ([r, n] of this.GetBeginnerCarnivalData().TaskDataMap)
-                    for (const t of n)
-                        if (t.s5n === i) {
-                            n[n.indexOf(t)].H6n = Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, r);
-                            break
-                        } EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityId)
+                e = this.GetBeginnerCarnivalData();
+                if (e) {
+                    for (var [r, n] of e.TaskDataMap)
+                        for (const t of n)
+                            if (t.s5n === i) {
+                                n[n.indexOf(t)].H6n = Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, r);
+                                break
+                            } EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityId)
+                }
             }
         })
     }
@@ -65,18 +67,20 @@ class BeginnerCarnivalController extends ActivityControllerBase_1.ActivityContro
 exports.BeginnerCarnivalController = BeginnerCarnivalController, (_a = BeginnerCarnivalController).ActivityId = 0, BeginnerCarnivalController.NewbieCarnivalTaskDataUpdateNotify = e => {
     var e = e.L$s.E$s,
         r = _a.GetBeginnerCarnivalData();
-    for (const t of e) {
-        var n = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalTask(t.s5n);
-        if (n) {
-            let e = r.TaskDataMap.get(n.TaskType);
-            for (const i of e = e || [])
-                if (i.s5n === t.s5n) {
-                    e[e.indexOf(i)] = t;
-                    break
-                } r.TaskDataMap.set(n.TaskType, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, n.TaskType)
+    if (r) {
+        for (const t of e) {
+            var n = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalTask(t.s5n);
+            if (n) {
+                let e = r.TaskDataMap.get(n.TaskType);
+                for (const i of e = e || [])
+                    if (i.s5n === t.s5n) {
+                        e[e.indexOf(i)] = t;
+                        break
+                    } r.TaskDataMap.set(n.TaskType, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, n.TaskType)
+            }
         }
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, _a.ActivityId)
     }
-    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, _a.ActivityId)
 }, BeginnerCarnivalController.NewbieCarnivalTaskJumpUpdateNotify = e => {
     var r = _a.GetBeginnerCarnivalData();
     for (const n of e.Ohu) r.JumpTaskMap.set(n.qhu, n.Ghu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, n.qhu)

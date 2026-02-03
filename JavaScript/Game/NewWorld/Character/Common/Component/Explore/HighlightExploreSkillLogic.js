@@ -53,9 +53,8 @@ class HighlightExploreSkillLogic {
         this.Xte && this.Xte.HasTag(this.Flg) && this.Xte.RemoveTag(this.Flg)
     }
     Izo(t) {
-        this.Kng = !0, this._tg.OnLevelEventHighlightSkillUpdate(!0);
-        var e = this.$lg ? 2 : 0;
-        ModelManager_1.ModelManager.ExploreModel.CheckNeedChangeSkill(this.Qng, e) && (3001 === this.Qng ? ControllerHolder_1.ControllerHolder.SpecialItemController.EquipSpecialItem(this.ETt, !0, t, e) : RouletteController_1.RouletteController.ExploreSkillSetRequest(this.Qng), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Qng, e, "触发技能高亮")), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "开始监听高亮事件", ["Id", this.Qng]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.NDc(), this.tGo()
+        var e;
+        this.Kng = !0, this._tg.OnLevelEventHighlightSkillUpdate(!0), ModelManager_1.ModelManager.ExploreModel.CheckNeedChangeSkill(this.Qng, 2) && (e = this.$lg ? 2 : 0, 3001 === this.Qng ? ControllerHolder_1.ControllerHolder.SpecialItemController.EquipSpecialItem(this.ETt, !0, t, e) : RouletteController_1.RouletteController.ExploreSkillSetRequest(this.Qng), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Qng, e, "触发技能高亮")), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "开始监听高亮事件", ["Id", this.Qng]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.NDc(), this.tGo()
     }
     Ezo(e) {
         if (this.Kng = !1, this._tg.OnLevelEventHighlightSkillUpdate(!1), this.VDc(), e) {

@@ -42,8 +42,7 @@ const puerts_1 = require("puerts"),
     CAPTURE_LENGTH_LIMIT_SQUARE = CAPTURE_LENGTH_LIMIT * CAPTURE_LENGTH_LIMIT,
     NORMALIZE = .01,
     PULL_COLLECTION_MOVE_SPEED = 4e3,
-    defaultStateTagId = (exports.PULL_COLLECTION_ACCELERATION = 500, exports.PULL_COLLECTION_MOVE_MAX_SPEED = 6e3, -1152559349),
-    PULL_COLLECTION_MOVE_DURATION = 500,
+    PULL_COLLECTION_MOVE_DURATION = (exports.PULL_COLLECTION_ACCELERATION = 500, exports.PULL_COLLECTION_MOVE_MAX_SPEED = 6e3, 500),
     slashLeftQteTag = 898914517,
     slashRightQteTag = 2102950531,
     tmpRotator = Rotator_1.Rotator.Create(),
@@ -214,7 +213,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
     }
     agf(t) {
         var e;
-        this.ogf && (this.PullCollectionWithProgress ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(3)) && this.ActorComp && (this.Lz.DeepCopy(e.ActorLocationProxy), (e = this.Lz.SubtractionEqual(this.ActorComp.ActorLocationProxy).SizeSquared()) < exports.CAPTURE_LENGTH_SQUARE || e > CAPTURE_LENGTH_LIMIT_SQUARE ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "摩托车拉取采集物被捕获", ["LengthSquared", e], ["超出最大距离被捕获", e > CAPTURE_LENGTH_LIMIT_SQUARE]), this.ogf = !1, this.sgf = !0, this.R4g?.(), this.R4g = void 0, LevelGeneralCommons_1.LevelGeneralCommons.RollbackDestroyState(this.EntityConfigId, defaultStateTagId)) : (this.Lz.Normalize(NORMALIZE), this.mDg = Math.min(this.mDg + exports.PULL_COLLECTION_ACCELERATION, exports.PULL_COLLECTION_MOVE_MAX_SPEED), this.Lz.MultiplyEqual(this.mDg * t * MathUtils_1.MathUtils.MillisecondToSecond).AdditionEqual(this.ActorComp.ActorLocationProxy), this.ActorComp.SetActorLocation(this.Lz.ToUeVector()))) : (this.ngf += t, this.ngf > PULL_COLLECTION_MOVE_DURATION && (this.ogf = !1, this.sgf = !0, this.ngf = 0)))
+        this.ogf && (this.PullCollectionWithProgress ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(3)) && this.ActorComp && (this.Lz.DeepCopy(e.ActorLocationProxy), (e = this.Lz.SubtractionEqual(this.ActorComp.ActorLocationProxy).SizeSquared()) < exports.CAPTURE_LENGTH_SQUARE || e > CAPTURE_LENGTH_LIMIT_SQUARE ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "摩托车拉取采集物被捕获", ["LengthSquared", e], ["超出最大距离被捕获", e > CAPTURE_LENGTH_LIMIT_SQUARE]), this.ogf = !1, this.sgf = !0, this.R4g?.(), this.R4g = void 0, LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(this.EntityConfigId)) : (this.Lz.Normalize(NORMALIZE), this.mDg = Math.min(this.mDg + exports.PULL_COLLECTION_ACCELERATION, exports.PULL_COLLECTION_MOVE_MAX_SPEED), this.Lz.MultiplyEqual(this.mDg * t * MathUtils_1.MathUtils.MillisecondToSecond).AdditionEqual(this.ActorComp.ActorLocationProxy), this.ActorComp.SetActorLocation(this.Lz.ToUeVector()))) : (this.ngf += t, this.ngf > PULL_COLLECTION_MOVE_DURATION && (this.ogf = !1, this.sgf = !0, this.ngf = 0)))
     }
     UpdateHookPointInfoByNotify(t) {
         this.mjl = t.UI_

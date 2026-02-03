@@ -210,13 +210,13 @@ class MingSuModel extends ModelBase_1.ModelBase {
     get MingSuLastLevel() {
         return this.qbi
     }
-    QGf(e) {
-        var t = this.GetDragonPoolInstanceById(e),
-            r = t.GetGoalList(),
-            o = this.GetTargetDragonPoolCoreCountById(e) + this.GetItemCount(t.GetCoreId()),
-            n = this.GetTargetDragonPoolMaxLevelById(e);
+    QGf(t) {
+        var e = this.GetDragonPoolInstanceById(t),
+            r = e.GetGoalList(),
+            o = this.GetTargetDragonPoolCoreCountById(t) + this.GetItemCount(e.GetCoreId()),
+            n = this.GetTargetDragonPoolMaxLevelById(t);
         let i = 0;
-        for (let e = 0; e < n; e++) {
+        for (let e = this.GetTargetDragonPoolLevelById(t); e < n; e++) {
             var a = r[e];
             if (o === (i += a)) return !0
         }

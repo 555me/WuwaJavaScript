@@ -26,7 +26,7 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase {
             var e = new MotorcycleDiyPresetItem_1.MotorcycleDiyPresetItem;
             return e.OnClickToggleBack = this.$kf, e
         }, this.Kkf = () => new MotorcycleDiyPresetStickerItem_1.MotorcycleDiyPresetStickerItem, this.YEg = () => new MotorcycleDiyPresetDecorationItem_1.MotorcycleDiyPresetDecorationItem, this.Nyf = () => {
-            var e = this.XEg === ModelManager_1.ModelManager.MotorcycleDiyModel.GetDefaultFrameId();
+            var e = this.XEg === ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedFrameId();
             ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipFrameLockedByPlayer() && !e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning02") : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(404)).FunctionMap.set(2, () => {
                 ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorOutLookRequest(this.jkf, this.KEg, this.XEg, () => {
                     ModelManager_1.ModelManager.MotorcycleDiyModel.ResetSelectedItemInfo(), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYTips02"), this.CloseMe()

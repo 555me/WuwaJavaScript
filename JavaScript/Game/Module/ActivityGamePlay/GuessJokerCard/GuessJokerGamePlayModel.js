@@ -393,7 +393,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
         this.JFg.delete(e)
     }
     async OpenSelectRoleView(e = 0) {
-        ModelManager_1.ModelManager.SpringManorModel.ActivityData && (this.ShowAllGuessJokerNpc(), await UiManager_1.UiManager.OpenViewAsync("GuessJokerSelectRoleView", 0 === e ? this.yq : e))
+        ModelManager_1.ModelManager.SpringManorModel.ActivityData && (await UiManager_1.UiManager.OpenViewAsync("GuessJokerSelectRoleView", 0 === e ? this.yq : e), this.ShowAllGuessJokerNpc())
     }
     CheckRedDot() {
         var e = ModelManager_1.ModelManager.SpringManorModel.ActivityData;

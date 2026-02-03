@@ -22,7 +22,7 @@ const puerts_1 = require("puerts"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     CharacterAnimationSyncComponent_1 = require("../../Character/Common/Component/CharacterAnimationSyncComponent"),
-    ANIMSYNCUDPSENDINTERVAL = .03,
+    ANIMSYNCUDPSENDINTERVAL = .1,
     COLLISIONANIMSYNCUDPSENDINTERVAL = 1,
     ANIM_SYNC_IMPACT_INTERVAL = .1;
 let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAnimationSyncComponent extends CharacterAnimationSyncComponent_1.CharacterAnimationSyncComponent {

@@ -7,13 +7,14 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiManager_1 = require("../../../../../Ui/UiManager"),
     ButtonItem_1 = require("../../../../Common/Button/ButtonItem"),
+    ScrollingTipsController_1 = require("../../../../ScrollingTips/ScrollingTipsController"),
     ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase"),
     ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class MotorFightActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.s6e = void 0, this.tWt = () => {
             var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MotorFightMainView", this.ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MotorFightMultiTips") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MotorFightMainView", this.ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
         }, this.g6e = () => {
             UiManager_1.UiManager.OpenView("MotorFightRewardView", this.ActivityBaseData)
         }

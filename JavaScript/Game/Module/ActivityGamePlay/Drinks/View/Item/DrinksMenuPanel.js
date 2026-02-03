@@ -46,7 +46,7 @@ class DrinksMenuPanel extends UiPanelBase_1.UiPanelBase {
             this.CurrentSelectedOrnament = e, this.OrnamentScroll?.RefreshByData(this.OrnamentList), ModelManager_1.ModelManager.DrinksModel.UpdateOrnament(this.CurrentSelectedOrnament)
         }, this.iGu = () => {
             var e = ModelManager_1.ModelManager.DrinksModel?.GetCurStep();
-            4 === e ? ModelManager_1.ModelManager.DrinksModel.UpdateOrnament(this.CurrentSelectedOrnament, !0) : 2 === e ? 2 < this.CurrentSelectedBatching.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "Batching Select Size Error", ["set", this.CurrentSelectedBatching]) : (0 < this.CurrentSelectedBatching.size && UiLayer_1.UiLayer.SetShowMaskLayer("DrinksGameplayView", !0), ModelManager_1.ModelManager.DrinksModel.UpdateBatching(this.CurrentSelectedBatching, !0)) : 0 !== this.CurrentSelectedDrinks && ModelManager_1.ModelManager.DrinksModel.UpdateDrinkBase(this.CurrentSelectedDrinks, !0)
+            4 === e ? ModelManager_1.ModelManager.DrinksModel.UpdateOrnament(this.CurrentSelectedOrnament, !0) : 2 === e ? 2 < this.CurrentSelectedBatching.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "Batching Select Size Error", ["set", this.CurrentSelectedBatching]) : (0 < this.CurrentSelectedBatching.size && UiLayer_1.UiLayer.SetShowMaskLayer("DrinksGameplayView", !0), ModelManager_1.ModelManager.DrinksModel.UpdateBatching(this.CurrentSelectedBatching, !0)) : 0 !== this.CurrentSelectedDrinks && (UiLayer_1.UiLayer.SetShowMaskLayer("DrinksGameplayView", !0), ModelManager_1.ModelManager.DrinksModel.UpdateDrinkBase(this.CurrentSelectedDrinks, !0))
         }
     }
     OnRegisterComponent() {
@@ -92,7 +92,7 @@ class DrinksMenuPanel extends UiPanelBase_1.UiPanelBase {
         }
         2 === e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.MenuTitle, this.CurrentSelectedBatching.size), this.BatchingKey = i.MenuTitle) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.MenuTitle);
         t = 4 === e || 2 === e, i = !t && 0 !== this.CurrentSelectedDrinks;
-        this.GetButton(7)?.SetSelfInteractive(t || i), 2 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "MakeDrinkBatchingShow"), 4 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "MakeDrinkClickOrnament")
+        this.GetButton(7)?.SetSelfInteractive(t || i), 2 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "MakeDrinkBatchingShow"), 4 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyGuideBreakFocus)
     }
     RefreshFlavor(e) {
         if (2 === e) {

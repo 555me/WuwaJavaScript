@@ -17,6 +17,7 @@ const UE = require("ue"),
     FilterEntrance_1 = require("../../../Common/FilterSort/Filter/View/FilterEntrance"),
     SortEntrance_1 = require("../../../Common/FilterSort/Sort/View/SortEntrance"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
+    UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence"),
     MeshStreamDefine_1 = require("../../../MeshStream/MeshStreamDefine"),
     MeshStreamTaskContext_1 = require("../../../MeshStream/MeshStreamTaskContext"),
     VisionCameraInputItem_1 = require("../../../Phantom/Vision/View/VisionCameraInputItem"),
@@ -100,6 +101,9 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
             this.Tpt.SetLoadingActive(!1)
         }), this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(2), this.qpt), this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(3), this.qpt), void 0 !== this.ExtraParams && (e = this.ExtraParams, this.Dpt = e.MonsterId, this.l7g = e.OnlyShow ?? !1, this.l7g) && (this.h7g = e.MonsterId), this.Vpt(), this.Ept = new CalabashCollectDetailItem_1.CalabashCollectDetailItem, this.Ept.OnLookOverBtnClick = this.Npt, this.Ept.OnMonsterSkinBtnClickCallBack = this.Opt, await this.Ept.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
+    OnStart() {
+        this.l7g && this.eWg()
+    }
     OnBeforeShow() {
         this.vpt.UpdateData(15, ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardSortData());
         var e = this.vpt.GetUniqueIdByGroupId(15),
@@ -115,7 +119,10 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
     bpt() {
         var e = this.Spt.GetSelectedGridIndex(),
             e = this.ypt[e];
-        this.Ept.Update(e), this.Rpt = e.DevelopRewardData.MonsterId, this.kpt(), this.l7g ? (this.Rpt = this.h7g, this.U$l(!0, !1), this.Fpt(), this.Npt(!0), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "CalabashCollectOnlyShow")) : (this.U$l(!1, !e.UnlockData), e.UnlockData && this.Fpt())
+        this.Ept.Update(e), this.Rpt = e.DevelopRewardData.MonsterId, this.kpt(), this.l7g ? (this.Rpt = this.h7g, this.U$l(!0, !1), this.Fpt(), this.eWg(), this.Npt(!0), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "CalabashCollectOnlyShow")) : (this.U$l(!1, !e.UnlockData), e.UnlockData && this.Fpt())
+    }
+    eWg() {
+        (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer())?.StopPlayingSequence()
     }
     Fpt() {
         if (this.Upt !== ResourceSystem_1.ResourceSystem.InvalidId || void 0 !== UiSceneManager_1.UiSceneManager.GetHandBookVision()) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "声骸模型重复加载");

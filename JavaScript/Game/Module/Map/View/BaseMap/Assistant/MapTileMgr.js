@@ -46,7 +46,7 @@ class FogOpenParams {
 }
 class MapTileMgr {
     constructor(i) {
-        this.qUi = void 0, this.pfc = [], this.J__ = void 0, this.GUi = void 0, this.vKs = void 0, this.r1g = [], this.OUi = void 0, this.wUi = new Map, this.AUi = void 0, this.OpenFogSet = void 0, this.Rbc = -1, this.xUi = void 0, this.Abc = 0, this.kUi = void 0, this.FUi = void 0, this.VUi = void 0, this.HUi = void 0, this.dil = !1, this.jUi = void 0, this.tzs = void 0, this.MKs = void 0, this.SKs = 0, this.PUi = 2, this._Ui = 0, this.z3t = 0, this.WUi = new UE.Color(0, 0, 0, MAX_COLOR), this.ish = new UE.Color(0, 0, 0, 0), this.lPn = new Map, this.DPn = new Map, this.RPn = -1, this.MapOffset = void 0, this.FakeOffset = 0, this.KUi = Number.MAX_SAFE_INTEGER, this.QUi = Number.MAX_SAFE_INTEGER, this.XUi = Number.MAX_SAFE_INTEGER, this.$Ui = Number.MAX_SAFE_INTEGER, this.JUi = void 0, this.zUi = void 0, this.ZUi = void 0, this.eAi = !1, this.L7s = void 0, this.D7s = void 0, this.EKs = void 0, this.Ata = 1, this.yua = void 0, this.Iua = void 0, this.h8l = void 0, this.Yfe = !1, this.Cfc = 1, this.TLc = [], this.vv1 = void 0, this.TotalTileSize = Vector2D_1.Vector2D.Create(), this.U1g = !0, this.tAi = () => {
+        this.qUi = void 0, this.pfc = [], this.J__ = void 0, this.GUi = void 0, this.vKs = void 0, this.r1g = [], this.OUi = void 0, this.wUi = new Map, this.AUi = void 0, this.OpenFogSet = void 0, this.Rbc = -1, this.xUi = void 0, this.Abc = 0, this.kUi = void 0, this.FUi = void 0, this.VUi = void 0, this.HUi = void 0, this.dil = !1, this.jUi = void 0, this.tzs = void 0, this.MKs = void 0, this.SKs = 0, this.PUi = 2, this._Ui = 0, this.z3t = 0, this.WUi = new UE.Color(0, 0, 0, MAX_COLOR), this.ish = new UE.Color(0, 0, 0, 0), this.lPn = new Map, this.DPn = new Map, this.RPn = -1, this.MapOffset = void 0, this.FakeOffset = 0, this.KUi = Number.MAX_SAFE_INTEGER, this.QUi = Number.MAX_SAFE_INTEGER, this.XUi = Number.MAX_SAFE_INTEGER, this.$Ui = Number.MAX_SAFE_INTEGER, this.JUi = void 0, this.zUi = void 0, this.ZUi = void 0, this.eAi = !1, this.L7s = void 0, this.D7s = void 0, this.EKs = void 0, this.Ata = 1, this.yua = void 0, this.Iua = void 0, this.h8l = void 0, this.Yfe = !1, this.Cfc = 1, this.TLc = [], this.vv1 = void 0, this.TotalTileSize = Vector2D_1.Vector2D.Create(), this.U1g = !0, this.J$g = new Map, this.tAi = () => {
             this.r1g.forEach(i => {
                 i.GetOwner()?.K2_DestroyActor()
             }), this.r1g.length = 0, this.LoadMapBorder()
@@ -75,10 +75,21 @@ class MapTileMgr {
         }, this.Ata = i.MapVersion, 2 === this.Ata && (this.yua = ResourceSystem_1.ResourceSystem.Load(DTPATH_AREA_ID_TO_MASK_CODE, UE.DataTable, "Ui.MapUi"), this.Iua = ResourceSystem_1.ResourceSystem.Load(DTPATH_FOG_AREA_ID, UE.DataTable, "Ui.MapUi")), this.kUi = i.MapRootItem, this.L7s = UE.NewArray(UE.UIItem), this.L7s.Add(this.kUi), this.D7s = (0, puerts_1.$ref)(this.L7s), this.FUi = i.TileContainer, this.VUi = i.TileTexture, this.HUi = i.SubMapContainer, this.dil = !1, this.jUi = i.SubMapTexture, this.MKs = i.SubMapContainer?.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.SKs = i.SubMapContainer?.GetOwner().GetComponentByClass(UE.UISprite.StaticClass())?.GetAlpha(), this.tzs = i.SubMapMask, this.tzs?.SetWidth(MapDefine_1.DETAIL_TILE_REALSIZE), this.tzs?.SetHeight(MapDefine_1.DETAIL_TILE_REALSIZE), this.VUi.SetColor(this.WUi), this.PUi = i.MapType, this._Ui = i.MapId, this.z3t = i.InstanceDungeonId, i.PreloadTiles && (this.wUi = i.PreloadTiles), this.Cfc = i.Gravity ?? 1, this.h8l = i
     }
     aAi() {
-        this.qUi = [], this.J__ = [], this.GUi = [], this.vKs = [], this.AUi = [], this.MapOffset = new UE.Vector4(0, 0, 0, 0), this.FakeOffset = 0
+        this.qUi = [], this.J__ = [], this.GUi = [], this.vKs = [], this.AUi = [], this.MapOffset = new UE.Vector4(0, 0, 0, 0), this.FakeOffset = 0, this.z$g()
     }
     Initialize() {
         this.aAi(), this.dde()
+    }
+    z$g() {
+        this.J$g.clear(), (ConfigManager_1.ConfigManager.MapConfig.GetAllSubMapConfig() ?? []).forEach(e => {
+            e.MiniMapTilePath.forEach(i => {
+                var t = e.Area.map(i => {
+                    i = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(i);
+                    return ModelManager_1.ModelManager.AreaModel.GetAreaId(i, 2)
+                });
+                this.J$g.set(i, t)
+            })
+        })
     }
     async OnChangeTilesAsync(i, t, e) {
         return this.z3t !== t || this.Cfc !== e ? (this._Ui = i, this.z3t = t, this.Cfc = e, this.vfc(), this.yfc(), this.aAi(), this.OnMapSetUp(), this.LoadMapBorder()) : (MapLogger_1.MapLogger.Debug(63, "地图系统->切换地图地块失败， 地图参数没有发生变化", ["InstanceDungeonIdInner", this.z3t], ["instanceId", t], ["MapId", i], ["MapGravity", this.Cfc], ["gravity", e]), new Promise(i => {
@@ -624,14 +635,19 @@ class MapTileMgr {
             var s = t.texture.GetName();
             if (s === MAP_TILE_COMMON) t.SetColor(this.ish);
             else {
-                var [s, a] = this.hsh(s);
-                if (2 === this.Ata) {
-                    var a = this._Ui + "_" + a;
-                    const h = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, a);
-                    void 0 !== h && void 0 !== this.OpenFogSet && this.OpenFogSet?.forEach(i => {
-                        h.AreaFogIDs.Contains(i) && t.SetColor(new UE.Color(MAX_COLOR, MAX_COLOR, MAX_COLOR, MAX_COLOR))
-                    })
-                } else s ? (i?.IsValid() && t.SetCustomMaterialTextureParameter(FOG_TEXTURE_NAME, i), a = this.lsh(s), t.SetColor(a)) : t.SetColor(this.ish)
+                var [a, h] = this.hsh(s);
+                if (2 === this.Ata)
+                    if (["T_MapSubTiles_0_9_JH_LAYER1_UI", "T_MapSubTiles_0_10_JH_LAYER1_UI", "T_MapSubTiles_1_9_JH_LAYER1_UI", "T_MapSubTiles_1_10_JH_LAYER1_UI"].includes(s)) this.J$g.has(s) && this.J$g.get(s).some(i => {
+                        return (ConfigManager_1.ConfigManager.MapConfig.GetMapFogByAreaId(i) ?? []).some(i => this.OpenFogSet?.has(i.Fog))
+                    }) && t.SetColor(new UE.Color(MAX_COLOR, MAX_COLOR, MAX_COLOR, MAX_COLOR));
+                    else {
+                        s = this._Ui + "_" + h;
+                        const _ = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, s);
+                        void 0 !== _ && void 0 !== this.OpenFogSet && this.OpenFogSet?.forEach(i => {
+                            _.AreaFogIDs.Contains(i) && t.SetColor(new UE.Color(MAX_COLOR, MAX_COLOR, MAX_COLOR, MAX_COLOR))
+                        })
+                    }
+                else a ? (i?.IsValid() && t.SetCustomMaterialTextureParameter(FOG_TEXTURE_NAME, i), h = this.lsh(a), t.SetColor(h)) : t.SetColor(this.ish)
             }
         }
     }

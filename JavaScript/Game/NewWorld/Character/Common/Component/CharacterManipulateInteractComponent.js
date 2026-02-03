@@ -163,7 +163,7 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         this.jMf(IComponent_1.EExploreSkillInteractType.QuantumDiffusion) && (this.J7r = this.nHr ?? this.Y7r, this.cuf())
     }
     jMf(t) {
-        return this.Y7r?.Type !== t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前选中目标类型不匹配"), !1) : !(!this.Z7r || (this.nHr?.Valid || this.Y7r?.Valid ? this.oHr && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前角色已经在交互中"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前没有选中任何目标"), 1)))
+        return this.Y7r?.Type !== t && this.J7r?.Type !== t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前选中目标类型不匹配"), !1) : !(!this.Z7r || (this.nHr?.Valid || this.Y7r?.Valid ? this.oHr && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前角色已经在交互中"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前没有选中任何目标"), 1)))
     }
     NQt() {
         var t, e = (this.J7r?.Entity.GetComponent(1))?.ActorTransform;

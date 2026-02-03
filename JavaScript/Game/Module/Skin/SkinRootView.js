@@ -88,10 +88,10 @@ class SkinRootView extends UiViewBase_1.UiViewBase {
         this.yil.TsUiSceneRoleActor || (this.yil.NeedLoadRole || this.Gjg ? (await this.Jjd(), this.Gjg = !1) : (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.yil.TsUiSceneRoleActor = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.k9m.TsUiSceneRoleActor = t))
     }
     async Jjd() {
-        var e = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(12),
+        var e = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1),
             t = (this.yil.TsUiSceneRoleActor = e, this.k9m.TsUiSceneRoleActor = e, ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.yil.RoleId)),
             t = (await RoleController_1.RoleController.RefreshUiSceneRoleActorAsync(this.yil.TsUiSceneRoleActor, this.yil.RoleId, t.GetRoleSkinId()), UiSceneManager_1.UiSceneManager.GetActorByTag("RoleCase"));
-        t && e.Model.CheckGetComponent(1)?.SetTransformByTag("RoleCase")
+        t && e.Model.CheckGetComponent(1)?.SetTransformByTag("RoleCase"), this.Gjg && (0 === this.yil.GetModelState() || 1 === this.yil.GetModelState() ? UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor() : UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor())
     }
     OnHandleReleaseScene() {
         UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor(), EffectSystem_1.EffectSystem.IsValid(this.Nlo) && EffectSystem_1.EffectSystem.StopEffectById(this.Nlo, "[RoleRootView.HandleReleaseScene]", !1), this.Gjg = !0, this.m8l()

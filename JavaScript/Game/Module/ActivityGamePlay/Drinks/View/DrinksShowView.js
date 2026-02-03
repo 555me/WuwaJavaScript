@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.DrinksShowView = void 0;
 const UE = require("ue"),
+    TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
@@ -81,7 +82,9 @@ class DrinksShowView extends UiViewBase_1.UiViewBase {
         UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()
     }
     OnBeforeHide() {
-        UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor()
+        this.TZl.IsGamePlay ? TimerSystem_1.TimerSystem.Delay(() => {
+            UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor()
+        }, 1e3) : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor()
     }
     OnBeforeDestroy() {
         this.TZl.IsGamePlay || ModelManager_1.ModelManager.DrinksModel.GetSceneController().ApplyCurrentCupState()

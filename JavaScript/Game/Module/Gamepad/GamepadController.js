@@ -23,6 +23,7 @@ const UE = require("ue"),
     GamepadPsFeedbackData_1 = require("./GamepadPsFeedbackData"),
     GamepadPsFeedbackListenTagModule_1 = require("./GamepadPsFeedbackListenTagModule"),
     GamepadPsFeedbackModule_1 = require("./GamepadPsFeedbackModule"),
+    StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     QTE_GAMEPAD_SHAKE = "Qte_GamepadShake",
     MANIPULATABLE_GAMEPAD_SHAKE = "Manipulatable_GamepadShake",
     LEVELEVENT_GAMEPAD_SHAKE = "LevelEventTriggerGamepadShake";
@@ -167,10 +168,12 @@ class GamepadController extends ControllerBase_1.ControllerBase {
         Global_1.Global.CharacterController?.StopKuroForceFeedback(e, a)
     }
     static async LoadGamepadShakeAsset(e) {
-        const t = new CustomPromise_1.CustomPromise;
-        return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.KuroForceFeedbackEffect, (e, a) => {
-            t.SetResult(e)
-        }), t.Promise
+        if (!StringUtils_1.StringUtils.IsBlank(e)) {
+            const t = new CustomPromise_1.CustomPromise;
+            return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.KuroForceFeedbackEffect, (e, a) => {
+                t.SetResult(e)
+            }), t.Promise
+        }
     }
     static async QCg(e) {
         const t = new CustomPromise_1.CustomPromise;

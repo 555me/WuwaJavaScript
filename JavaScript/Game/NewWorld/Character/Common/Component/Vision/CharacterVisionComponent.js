@@ -43,7 +43,7 @@ const SummonCfgById_1 = require("../../../../../../Core/Define/ConfigQuery/Summo
     });
 let CharacterVisionComponent = class CharacterVisionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.VJm = void 0, this.aen = new Map, this.HJm = [], this.Bhh = void 0, this.YTc = void 0, this.cC = 0, this.bpr = e => {
+        super(...arguments), this.VJm = void 0, this.aen = new Map, this.HJm = [], this.Bhh = void 0, this.YTc = void 0, this.cC = -1, this.bpr = e => {
             for (const t of this.aen.values()) t.TeleportStart();
             e && this.VJm?.forEach(e => {
                 e = e.Z5n, e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e));

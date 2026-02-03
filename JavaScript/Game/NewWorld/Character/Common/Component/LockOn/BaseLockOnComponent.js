@@ -109,8 +109,9 @@ let BaseLockOnComponent = BaseLockOnComponent_1 = class BaseLockOnComponent exte
         return BaseLockOnComponent_1.dBf
     }
     SetCurrentInfo(t) {
+        t?.EntityHandle?.Valid && (this.LastSkillTargetSetTime = Time_1.Time.NowSeconds);
         var e = this.GXr;
-        this.GXr = t, e?.EntityHandle === t?.EntityHandle && e?.SocketName === t?.SocketName || (t?.EntityHandle && (this.LastSkillTargetSetTime = Time_1.Time.NowSeconds), e && e.EntityHandle && EventSystem_1.EventSystem.HasWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.GXr && this.GXr.EntityHandle && !EventSystem_1.EventSystem.HasWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.AddWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe))
+        this.GXr = t, e?.EntityHandle === t?.EntityHandle && e?.SocketName === t?.SocketName || (e && e.EntityHandle && EventSystem_1.EventSystem.HasWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(e.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.GXr && this.GXr.EntityHandle && !EventSystem_1.EventSystem.HasWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.AddWithTarget(this.GXr.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe))
     }
     GetCurrentTarget() {
         return this.GXr?.EntityHandle

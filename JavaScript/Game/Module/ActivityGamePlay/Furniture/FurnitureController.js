@@ -22,10 +22,10 @@ const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLa
     FurnitureDefine_1 = require("./FurnitureDefine");
 class FurnitureController extends UiControllerBase_1.UiControllerBase {
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, this.Rwl)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, this.Rwl)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe)
     }
     static OnRegisterNetEvent() {
         Net_1.Net.Register(26112, this.xcg), Net_1.Net.Register(28416, this.eAg)
@@ -59,6 +59,9 @@ class FurnitureController extends UiControllerBase_1.UiControllerBase {
         e.SetAtmosphere(r);
         r = new FurnitureAreaData_1.FurnitureAreaData;
         r.DeepCopy(e), ModelManager_1.ModelManager.FurnitureModel.FurnitureAreaDataMap.set(e.GetAreaId(), r)
+    }
+    static OnLeaveLevel() {
+        return this.UnloadAllFurnitureSceneItem(), !0
     }
     static Fjg() {
         var e;
@@ -255,30 +258,38 @@ class FurnitureController extends UiControllerBase_1.UiControllerBase {
     static OpenFurnitureAreaSelectView() {
         var r = ModelManager_1.ModelManager.FurnitureModel,
             t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfigList(),
-            a = (ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Id;
+            e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity,
+            a = e?.Id;
         if (a) {
-            let e = 0;
-            for (const s of t) {
-                var n = s.Id;
-                if (r.GetAreaIsUnlock(n)) {
-                    var o = s.RangeEntityList,
-                        i = ModelManager_1.ModelManager.CreatureModel;
-                    for (const u of o) {
-                        var l = i.GetEntityIdByPbDataId(u),
-                            l = i.GetEntityById(l);
-                        if (l) {
-                            l = l.Entity?.GetComponent(91);
-                            if (l)
-                                if (l.IsEntityInRange(a)) {
-                                    e = n;
-                                    break
+            e = e.Entity;
+            if (e) {
+                e = e.CheckGetComponent(29);
+                if (e && e.IsSitDown) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIY_SitDecBanned_Tips");
+                else {
+                    let e = 0;
+                    for (const s of t) {
+                        var n = s.Id;
+                        if (r.GetAreaIsUnlock(n)) {
+                            var o = s.RangeEntityList,
+                                i = ModelManager_1.ModelManager.CreatureModel;
+                            for (const u of o) {
+                                var l = i.GetEntityIdByPbDataId(u),
+                                    l = i.GetEntityById(l);
+                                if (l) {
+                                    l = l.Entity?.GetComponent(91);
+                                    if (l)
+                                        if (l.IsEntityInRange(a)) {
+                                            e = n;
+                                            break
+                                        }
                                 }
+                            }
+                            if (0 < e) break
                         }
                     }
-                    if (0 < e) break
+                    UiManager_1.UiManager.OpenView("FurnitureAreaSelectView", e)
                 }
             }
-            UiManager_1.UiManager.OpenView("FurnitureAreaSelectView", e)
         }
     }
     static async TeleportToAreaAsync(e) {
@@ -360,8 +371,8 @@ exports.FurnitureController = FurnitureController, (_a = FurnitureController).xc
     }
 }, FurnitureController.nye = () => {
     _a.Fjg()
-}, FurnitureController.Rwl = () => {
-    _a.UnloadAllFurnitureSceneItem()
+}, FurnitureController.GUe = (e, r, t) => {
+    _a.CheckInMap() && ModelManager_1.ModelManager.FurnitureModel.FurnitureEntityVisibleManager.TryEnableFurnitureEntity(r)
 }, FurnitureController.FurnitureEntityFilter = e => {
     e = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(e);
     return !!e && 0 < e.EntityId

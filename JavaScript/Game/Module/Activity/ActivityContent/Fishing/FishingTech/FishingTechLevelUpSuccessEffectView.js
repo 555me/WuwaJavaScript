@@ -7,7 +7,7 @@ const UE = require("ue"),
     UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase"),
     GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract"),
     LguiUtil_1 = require("../../../../Util/LguiUtil"),
-    LoopScrollView_1 = require("../../../../Util/ScrollView/LoopScrollView");
+    GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
 class FishingTechLevelUpSuccessEffectView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Pe = void 0, this.Xuo = void 0, this.nqe = () => {
@@ -19,7 +19,7 @@ class FishingTechLevelUpSuccessEffectView extends UiViewBase_1.UiViewBase {
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
-            [0, UE.UILoopScrollViewComponent],
+            [0, UE.UIScrollViewWithScrollbarComponent],
             [1, UE.UIItem],
             [2, UE.UIText],
             [3, UE.UIText],
@@ -35,13 +35,10 @@ class FishingTechLevelUpSuccessEffectView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.GetItem(1);
-        this.Xuo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), e.GetOwner(), this.$uo)
+        this.Xuo = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.$uo, e.GetOwner())
     }
     OnBeforeShow() {
         this.RDt(), this.Yuo(), this.uuo()
-    }
-    OnBeforeDestroy() {
-        this.Xuo && (this.Xuo.ClearGridProxies(), this.Xuo = void 0)
     }
     Dbt() {
         var e = this.Pe.AudioId;
@@ -57,7 +54,7 @@ class FishingTechLevelUpSuccessEffectView extends UiViewBase_1.UiViewBase {
     }
     Yuo() {
         var e;
-        this.Xuo && (void 0 !== (e = this.Pe.TextList) ? this.Xuo.ReloadData(e) : this.GetLoopScrollViewComponent(0).RootUIComp.SetUIActive(!1))
+        this.Xuo && (void 0 !== (e = this.Pe.TextList) ? (this.GetScrollViewWithScrollbar(0).RootUIComp.SetUIActive(!0), this.Xuo.RefreshByData(e)) : this.GetScrollViewWithScrollbar(0).RootUIComp.SetUIActive(!1))
     }
 }
 exports.FishingTechLevelUpSuccessEffectView = FishingTechLevelUpSuccessEffectView;

@@ -114,6 +114,9 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase {
     SetIsFadeIn(e) {
         this.a1e = e
     }
+    GetScreenColorType() {
+        if (this.g0t) return this.g0t.GetColor().op_Equality(ColorUtils_1.ColorUtils.ColorBlack) ? IAction_1.EFadeInScreenShowType.Black : IAction_1.EFadeInScreenShowType.White
+    }
 }
 exports.BlackScreenFadeView = BlackScreenFadeView;
 //# sourceMappingURL=BlackScreenFadeView.js.map

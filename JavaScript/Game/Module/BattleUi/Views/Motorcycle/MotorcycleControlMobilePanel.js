@@ -14,7 +14,7 @@ const UE = require("ue"),
 class MotorcycleControlMobilePanel extends MotorcycleControlPanelBase_1.MotorcycleControlPanelBase {
     constructor() {
         super(...arguments), this.aza = void 0, this.TJe = void 0, this.S8g = !1, this.Mug = e => {
-            2 === e && this.RCd()
+            2 !== e && 3 !== e || this.RCd()
         }, this.C8g = () => {
             this.rxg(), this.RCd()
         }
@@ -49,8 +49,11 @@ class MotorcycleControlMobilePanel extends MotorcycleControlPanelBase_1.Motorcyc
     OnBeforeDestroy() {
         super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.C8g), this.aza?.Destroy(), this.aza = void 0, this.TJe?.Destroy(), this.TJe = void 0, super.Reset()
     }
+    rWg() {
+        TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.CacheTouchUiEditInitData(2, this.aza, "UiItem_MotorcycleMobileKey"), TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.CacheTouchUiEditInitData(3, this.aza, "UiItem_MotorcycleMobileKeyRoundStickEdit")
+    }
     RCd() {
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(3, this.aza, "UiItem_MotorcycleMobileKeyRoundStickEdit") : TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.aza, "UiItem_MotorcycleMobileKey"), TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.TJe, "UiItem_MotorcycleJoystickEdit")
+        this.rWg(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(3, this.aza, "UiItem_MotorcycleMobileKeyRoundStickEdit") : TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.aza, "UiItem_MotorcycleMobileKey"), TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.TJe, "UiItem_MotorcycleJoystickEdit")
     }
     rxg() {
         var e = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;

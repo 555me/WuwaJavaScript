@@ -49,6 +49,10 @@ class FurnitureEntityVisibleManager {
                 }
         }
     }
+    TryEnableFurnitureEntity(r) {
+        var e, t;
+        return !(this.Njg || !(r = r.Entity) || r.Active || !(t = r.GetComponent(0)) || (e = t.FurnitureSlotId, t = t.FurnitureId, e <= 0) || t <= 0 || (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, !0, "FurnitureAddByAoi"), 0))
+    }
     EnableSpareShopNpcEntity() {
         var r = ModelManager_1.ModelManager.FurnitureModel.cVn,
             r = ConfigManager_1.ConfigManager.FurnitureConfig.GetGameplayConfigById(r).SpareShopNpcEntityId,

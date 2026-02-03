@@ -21,6 +21,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     SkillMessageController_1 = require("../../../../../Module/CombatMessage/SkillMessageController"),
     CombatLog_1 = require("../../../../../Utils/CombatLog"),
     BulletController_1 = require("../../../../Bullet/BulletController"),
+    CharacterAttributeTypes_1 = require("./CharacterAttributeTypes"),
     CharacterPassiveSkillCustomAction_1 = require("./CharacterPassiveSkillCustomAction"),
     TriggerType_1 = require("./Trigger/TriggerType"),
     GlobalTriggerWhitelist = (! function(t) {
@@ -170,7 +171,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                     };
                 case ESkillAction.ReduceSkillCd:
                     return {
-                        Action: i, SkillId: s.map(t => Number(t.split("#")?.[0]?.trim())), CdResetType: s.map(t => Number(t.split("#")?.[1]?.trim())), DecreaseRatio: s.map(t => Number(t.split("#")?.[2]?.trim())), DecreaseMagnitude: s.map(t => Number(t.split("#")?.[3]?.trim()))
+                        Action: i, SkillId: s.map(t => Number(t.split("#")?.[0]?.trim())), CdResetType: s.map(t => Number(t.split("#")?.[1]?.trim())), DecreaseRatio: s.map(t => Number(t.split("#")?.[3]?.trim())), DecreaseMagnitude: s.map(t => Number(t.split("#")?.[2]?.trim()))
                     };
                 default:
                     return
@@ -183,23 +184,23 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
             var r = this.bOr.get(t);
             if (void 0 !== r) {
                 this.BOr?.StartPassiveCd(t, i.Id), this.LockMap.add(t);
-                for (const P of r.Actions) switch (P.Action) {
+                for (const b of r.Actions) switch (b.Action) {
                     case ESkillAction.AddBullet:
                         var l = (e?.GetComponent(1))?.ActorTransform;
                         if (l)
-                            for (const b of P.BulletRowNames) BulletController_1.BulletController.CreateBulletCustomTarget(this.Entity, b, l, {}, r.CombatMessageId);
+                            for (const y of b.BulletRowNames) BulletController_1.BulletController.CreateBulletCustomTarget(this.Entity, y, l, {}, r.CombatMessageId);
                         else CombatLog_1.CombatLog.Error("PassiveSkill", this.Entity, "被动技能目标没有ActorTransform", ["skillId", t], ["targetEntity", e?.Id]);
                         break;
                     case ESkillAction.RemoveBullet:
                         var o = ModelManager_1.ModelManager.BulletModel?.GetBulletSetByAttacker(this.Entity.Id);
                         if (void 0 !== o) {
                             var a, n, c = new Array,
-                                h = P.BulletRowNames,
-                                k = P.SummonChild;
-                            for (const y of o) {
-                                var u = y.GetBulletInfo(),
-                                    v = h.indexOf(u.BulletRowName);
-                                0 <= v && (v = k[v], c.push([u.BulletEntityId, v ?? !1]))
+                                h = b.BulletRowNames,
+                                u = b.SummonChild;
+                            for (const P of o) {
+                                var k = P.GetBulletInfo(),
+                                    v = h.indexOf(k.BulletRowName);
+                                0 <= v && (v = u[v], c.push([k.BulletEntityId, v ?? !1]))
                             }
                             for ([a, n] of c) BulletController_1.BulletController.DestroyBullet(a, n, 3)
                         }
@@ -207,7 +208,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                     case ESkillAction.AddBuff:
                         var S = e.GetComponent(185),
                             d = `被动技能${t}添加`;
-                        for (const M of P.BuffId) S?.AddBuff(M, {
+                        for (const p of b.BuffId) S?.AddBuff(p, {
                             InstigatorId: this.wOr.CreatureDataId,
                             PreMessageId: r.CombatMessageId,
                             Reason: d
@@ -216,40 +217,40 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                     case ESkillAction.RemoveBuff:
                         var C = e.GetComponent(185),
                             f = `被动技能${t}移除`;
-                        for (let t = 0; t < P.BuffId.length; t++) {
-                            var g = P.StackCount[t] ?? -1;
-                            C?.RemoveBuff(P.BuffId[t], g, f)
+                        for (let t = 0; t < b.BuffId.length; t++) {
+                            var g = b.StackCount[t] ?? -1;
+                            C?.RemoveBuff(b.BuffId[t], g, f)
                         }
                         break;
                     case ESkillAction.StartSkill:
                         o = e.CheckGetComponent(43);
-                        o && o.BeginSkillAsync(P.SkillId, {
+                        o && o.BeginSkillAsync(b.SkillId, {
                             ContextId: r.CombatMessageId,
                             Reason: "PassiveSkillComponent.ExecuteAction"
                         });
                         break;
                     case ESkillAction.LockOn:
-                        var m = e.CheckGetComponent(34),
-                            _ = e.CheckGetComponent(43);
-                        P.IsHardLock ? m?.EnterLockDirection() : _?.LockOnTargetAndSetShow({
-                            LockOnConfigId: P.LockOnConfigId,
-                            SkillTargetPriority: P.SkillTargetPriority,
-                            ShowTarget: P.ShowTarget,
-                            GlobalTarget: P.GlobalTarget
+                        var _ = e.CheckGetComponent(34),
+                            m = e.CheckGetComponent(43);
+                        b.IsHardLock ? _?.EnterLockDirection() : m?.LockOnTargetAndSetShow({
+                            LockOnConfigId: b.LockOnConfigId,
+                            SkillTargetPriority: b.SkillTargetPriority,
+                            ShowTarget: b.ShowTarget,
+                            GlobalTarget: b.GlobalTarget
                         });
                         break;
                     case ESkillAction.Customize:
-                        this.nx.SkillId = t, P.Formula?.Evaluate(s, this.nx);
+                        this.nx.SkillId = t, b.Formula?.Evaluate(s, this.nx);
                         break;
                     case ESkillAction.ReduceSkillCd:
                         var A = e.CheckGetComponent(220);
                         if (A)
-                            for (let t = 0; t < P.SkillId.length; t++) switch (P.CdResetType[t]) {
+                            for (let t = 0; t < b.SkillId.length; t++) switch (b.CdResetType[t]) {
                                 case 0:
-                                    A.ModifyCdTime([P.SkillId[t]], -P.DecreaseMagnitude[t], -P.DecreaseRatio[t]);
+                                    A.ModifyCdTime([b.SkillId[t]], -b.DecreaseMagnitude[t], -b.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND);
                                     break;
                                 case 1:
-                                    A.ModifyCdTimeBySkillGenres([P.SkillId[t]], -P.DecreaseMagnitude[t], -P.DecreaseRatio[t])
+                                    A.ModifyCdTimeBySkillGenres([b.SkillId[t]], -b.DecreaseMagnitude[t], -b.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)
                             }
                 }
                 this.LockMap.delete(t)

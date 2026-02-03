@@ -27,7 +27,8 @@ class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase {
                 TargetPosition: i.ToUeVector(),
                 TargetRotation: o.Rotator(),
                 TargetGravityDirect: r,
-                TeleportMode: 1
+                TeleportMode: 1,
+                KeepCameraRelativeRotation: !0
             }) : ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer({
                 ClientReason: "LevelEventClientSetPlayerPos",
                 TargetPosition: i.ToUeVector(),

@@ -105,6 +105,20 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         var t, i;
         return e.Season === ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON ? (i = ConfigManager_1.ConfigManager.ShipTowerConfig.GetBuffCfgByItemId(e.ItemId), t = this.CurSeason >= i.StartSeason, i = -1 === i.EndSeason || this.CurSeason <= i.EndSeason, !t || !i) : this.IsOldSeason(e.Season)
     }
+    GetZeroSeasonInstConfig() {
+        var e = ConfigManager_1.ConfigManager.ShipTowerConfig.GetStageCfgBySeason(ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON),
+            t = new Map;
+        for (const s of e) t.get(s.OrderIndex) || t.set(s.OrderIndex, []), t.get(s.OrderIndex).push(s);
+        var i, r = [];
+        for ([, i] of t)
+            if (1 === i.length) r.push(i[0]);
+            else {
+                let e = void 0,
+                    t = 0;
+                for (const a of i) t <= a.SeasonVersion && this.CurSeason >= a.SeasonVersion && (t = a.SeasonVersion, e = a);
+                e && r.push(e)
+            } return r.sort((e, t) => e.OrderIndex - t.OrderIndex), r
+    }
     IsOldSeason(e) {
         return e !== ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON && e !== this.CurSeason
     }
@@ -378,7 +392,7 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
     }
     GetAreaList() {
         var e;
-        return 2 <= this.uA_.length || (e = Math.max(this.CurSeason, 1), this.uA_.push(this.CreateAreaDataById(e)), this.uA_.push(this.CreateAreaDataById(e, !0)), this.CA_()), this.uA_
+        return 2 <= this.uA_.length || (0 === this.uA_.length && this.fA_(), e = Math.max(this.CurSeason, 1), this.uA_.push(this.CreateAreaDataById(e)), this.uA_.push(this.CreateAreaDataById(e, !0)), this.CA_()), this.uA_
     }
     CreateAreaDataById(e, t = !1) {
         var i = this.GetRewardListByAreaId(e, t);
@@ -447,7 +461,7 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         let t = 0,
             i = 0;
         const r = this.IsPassZeroSeason();
-        return this.uA_.filter(e => {
+        return this.GetAreaList().filter(e => {
             e = e.Id === ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON;
             return r ? !e : e
         }).forEach(e => {

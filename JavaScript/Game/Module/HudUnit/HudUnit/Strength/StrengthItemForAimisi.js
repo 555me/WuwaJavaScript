@@ -21,7 +21,11 @@ const UE = require("ue"),
         [18, 13],
         [19, 14],
         [20, 15],
-        [21, 16]
+        [21, 16],
+        [2, 17],
+        [4, 18],
+        [5, 19],
+        [6, 20]
     ]);
 class StrengthItemForAimisi extends StrengthItem_1.StrengthItem {
     GetResourceId() {
@@ -34,7 +38,7 @@ class StrengthItemForAimisi extends StrengthItem_1.StrengthItem {
             [6, UE.UISprite]
         ]);
         this.ComponentRegisterInfos = [];
-        for (let e = 0; e < 17; ++e) this.ComponentRegisterInfos.push([e, t.get(e) ?? UE.UIItem])
+        for (let e = 0; e < 21; ++e) this.ComponentRegisterInfos.push([e, t.get(e) ?? UE.UIItem])
     }
     AMg(e) {
         return childTypeMap.has(e) ? childTypeMap.get(e) : e
@@ -45,15 +49,15 @@ class StrengthItemForAimisi extends StrengthItem_1.StrengthItem {
     GetSprite(e) {
         return UiPanelBase_1.UiPanelBase.prototype.GetSprite.call(this, this.AMg(e))
     }
+    OnBeforeShow() {
+        super.OnBeforeShow(), this.IsEnableStrengthItem && this.OnEnableStrengthItem(this.IsEnableStrengthItem)
+    }
     InitUi() {}
     OnAddEntityEvents() {}
     SetNormal(e) {
         var t, i;
         this.IsNormalState !== e && (this.IsNormalState = e, t = this.GetSprite(1), i = this.GetSprite(0), t.IsUIActiveSelf() === e && t.SetUIActive(!e), t.IsUIActiveSelf() !== e) && i.SetUIActive(e)
     }
-    SetEnable(e) {}
-    SetNone(e) {}
-    SetBuff(e) {}
 }
 exports.StrengthItemForAimisi = StrengthItemForAimisi;
 //# sourceMappingURL=StrengthItemForAimisi.js.map

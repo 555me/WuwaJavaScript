@@ -145,6 +145,9 @@ class RoleSkillTreeItem extends UiPanelBase_1.UiPanelBase {
     SetSkillBranchVisible(e, i) {
         this.B$f?.SetSkillBranchVisible(e, i)
     }
+    SetSkillBranchTipsVisible(e) {
+        this.B$f?.SetSkillBranchTipsVisible(e)
+    }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if ("FirstDoubleTag" === e[0]) {
             let e = void 0;

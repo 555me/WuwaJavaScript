@@ -69,7 +69,7 @@ class DamageView extends UiPanelBase_1.UiPanelBase {
                 StringUtils_1.StringUtils.IsEmpty(E) && (U = l ? "+" + h : h.toString(), this.r7c.push(U));
                 let i = 0,
                     t = 1;
-                for (const S of g) StringUtils_1.StringUtils.IsEmpty(E) && (++t < MERGE_NUM ? this.r7c.push(S.IsCure ? "+" + S.Damage : S.Damage.toString()) : l ? i += S.Damage : i -= S.Damage);
+                for (const S of g) StringUtils_1.StringUtils.IsEmpty(E) && (S.Damage = Math.floor(Math.abs(S.Damage)), ++t < MERGE_NUM ? this.r7c.push(S.IsCure ? "+" + S.Damage : S.Damage.toString()) : l ? i += S.Damage : i -= S.Damage);
                 0 < i ? this.r7c.push("+" + i) : i < 0 && this.r7c.push("" + -i)
             }
             0 < this.r7c.length ? (this.IOm = 0, this.SFt(n, !1, !1), this.yFt(!1), this.IFt(this.r7c[0], !1, !1)) : (this.IOm = -1, _ = (a = !StringUtils_1.StringUtils.IsEmpty(E)) ? E : l ? "+" + h : h.toString(), this.SFt(n, o, a), this.yFt(o), this.IFt(_, o, a)), this.TFt(), this.SetActive(!0), this.dFt.SetAlpha(0), DamageView.MFt.Stop()

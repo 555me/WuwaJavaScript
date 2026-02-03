@@ -36,11 +36,7 @@ class MotorcycleDiyOverviewView extends UiViewBase_1.UiViewBase {
                 this.ebl && this.ebl.SetToggleState(0), this.ebl = r, this.ebl.SetToggleState(1), ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewItem(i) && (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateItemNewUnlocked(i, !1), o.SetUIActive(!1)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate);
                 let e = !1,
                     t = !1;
-                2 === this.rIg ? (ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectStickerInfo(this.iIg, i), e = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSticker(this.iIg), t = 0 === i && !e, 2 !== n && !t || (a = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorStickerRequest(a, () => {
-                    this.kfo(this.iIg, !1)
-                }))) : 3 === this.rIg && (ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectDecorationInfo(this.iIg, i), e = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(this.iIg), t = 0 === i && !e, 2 !== n && !t || (r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorDecorationRequest(r, () => {
-                    this.kfo(this.iIg, !1)
-                })))
+                2 === this.rIg ? (ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectStickerInfo(this.iIg, i), e = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSticker(this.iIg), t = 0 === i && !e, 2 !== n && !t || (a = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorStickerRequest(a))) : 3 === this.rIg && (ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectDecorationInfo(this.iIg, i), e = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(this.iIg), t = 0 === i && !e, 2 !== n && !t || (r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorDecorationRequest(r))), this.kfo(this.iIg, !1)
             }
         }, this.xpt = () => {
             this.CloseMe()

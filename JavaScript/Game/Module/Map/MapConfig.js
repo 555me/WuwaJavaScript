@@ -19,6 +19,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     InstEntityTeleporterById_1 = require("../../../Core/Define/ConfigQuery/InstEntityTeleporterById"),
     LevelEntityConfigByMapIdAndEntityId_1 = require("../../../Core/Define/ConfigQuery/LevelEntityConfigByMapIdAndEntityId"),
     MapBorderAll_1 = require("../../../Core/Define/ConfigQuery/MapBorderAll"),
+    MapFogByAreaId_1 = require("../../../Core/Define/ConfigQuery/MapFogByAreaId"),
     MapMarkAll_1 = require("../../../Core/Define/ConfigQuery/MapMarkAll"),
     MapMarkByEntityConfigId_1 = require("../../../Core/Define/ConfigQuery/MapMarkByEntityConfigId"),
     MapMarkByInstanceDungeonId_1 = require("../../../Core/Define/ConfigQuery/MapMarkByInstanceDungeonId"),
@@ -304,6 +305,9 @@ class MapConfig extends ConfigBase_1.ConfigBase {
     }
     GetMapRoadWaysByMapId(e) {
         return MapRoadWaysByMapId_1.configMapRoadWaysByMapId.GetConfigList(e)
+    }
+    GetMapFogByAreaId(e) {
+        return MapFogByAreaId_1.configMapFogByAreaId.GetConfigList(e)
     }
 }(exports.MapConfig = MapConfig).EnableAsyncMiniMap = !1;
 //# sourceMappingURL=MapConfig.js.map

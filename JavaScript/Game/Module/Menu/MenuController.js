@@ -56,32 +56,41 @@ class MenuController extends UiControllerBase_1.UiControllerBase {
         GameSettingsUtils_1.GameSettingsUtils.ApplyImageDisplayMode(e)
     }
     static HandleFireSaveMenuChange(e, t) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "[HandleFireSaveMenuChange] 处理保存菜单变化", ["menuData", e.FunctionId], ["value", t]);
         var n = e.FunctionId,
             i = this.NeedRedMagicFpsConfirmBox(t);
-        n === GameSettingsDefine_1.EFunction.IMAGEQUALITY ? ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom = !1 : this.aOc.has(n) && (ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom = !0), e.IsDataCache ? ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(n, t) : GameSettingsManager_1.GameSettingsManager.HandleValueChange(n, t, 1), this.fac(e), this.KNa(e), this.pMa(e, t), MenuDefine_1.noticeConfigSet.has(n) && (n === GameSettingsDefine_1.EFunction.HIGHESTFPS ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ConfigLoadChange, !i) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ConfigLoadChange, !0)), ModelManager_1.ModelManager.MenuModel.IsEdited = !0
+        n === GameSettingsDefine_1.EFunction.IMAGEQUALITY ? ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom = !1 : !this.aOc.has(n) || Info_1.Info.IsMobilePlatform() && MenuDefine_1.mobileQualityUnRelativeSet.has(n) || (ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom = !0), e.IsDataCache ? ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(n, t) : GameSettingsManager_1.GameSettingsManager.HandleValueChange(n, t, 1), this.fac(e), this.KNa(e), this.pMa(e, t), MenuDefine_1.noticeConfigSet.has(n) && (n === GameSettingsDefine_1.EFunction.HIGHESTFPS ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ConfigLoadChange, !i) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ConfigLoadChange, !0)), ModelManager_1.ModelManager.MenuModel.IsEdited = !0
     }
     static Y1m(e) {
         GameSettingsManager_1.GameSettingsManager.IsValid(GameSettingsDefine_1.EFunction.RayTracedGI) ? ModelManager_1.ModelManager.MenuModel.AddDataToTempOrSetValue(GameSettingsDefine_1.EFunction.RayTracedGI, 0 < e ? 1 : 0) : GameSettingsManager_1.GameSettingsManager.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedGI, 0 < e ? 1 : 0), GameSettingsManager_1.GameSettingsManager.IsValid(GameSettingsDefine_1.EFunction.RayTracedReflection) ? ModelManager_1.ModelManager.MenuModel.AddDataToTempOrSetValue(GameSettingsDefine_1.EFunction.RayTracedReflection, 0 < e ? 1 : 0) : GameSettingsManager_1.GameSettingsManager.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedReflection, 0 < e ? 1 : 0), GameSettingsManager_1.GameSettingsManager.IsValid(GameSettingsDefine_1.EFunction.RayTracedShadow) ? ModelManager_1.ModelManager.MenuModel.AddDataToTempOrSetValue(GameSettingsDefine_1.EFunction.RayTracedShadow, 0 < e ? 1 : 0) : GameSettingsManager_1.GameSettingsManager.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedShadow, 0 < e ? 1 : 0)
     }
-    static fac(e) {
-        var t, n = ModelManager_1.ModelManager.MenuModel;
-        const i = e.FunctionId;
+    static fac(n) {
+        var e, t = ModelManager_1.ModelManager.MenuModel;
+        const i = n.FunctionId;
         if (i === GameSettingsDefine_1.EFunction.IMAGEQUALITY) {
-            var a = n.GetDataCacheOrCurValue(i);
+            var a = t.GetDataCacheOrCurValue(i);
             if (void 0 === a) return;
-            var r, a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(a);
+            var a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(a);
             if (void 0 !== a)
                 for (const [i, o] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(a))
                     if ((i !== GameSettingsDefine_1.EFunction.MOBILERESOLUTION || Info_1.Info.IsMobilePlatform()) && (i !== GameSettingsDefine_1.EFunction.PCVSYNC || Info_1.Info.IsPcOrGamepadPlatform()) && (i !== GameSettingsDefine_1.EFunction.NPCDENSITY || !UE.KuroStaticLibrary.IsLowMemoryDevice()) && i !== GameSettingsDefine_1.EFunction.RayTracing) {
                         let e = i,
                             t = o;
-                        i === GameSettingsDefine_1.EFunction.SUPERRESOLUTION && Info_1.Info.IsPcPlatform() && (r = i, [r, e, t] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(r, e, o), ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(r, 1)), ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(e, t)
+                        if (i === GameSettingsDefine_1.EFunction.SUPERRESOLUTION && Info_1.Info.IsPcPlatform()) {
+                            var r = i;
+                            [r, e, t] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(r, e, o), ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(r, 1);
+                            const n = ModelManager_1.ModelManager.MenuModel.GetMenuDataByFunctionId(r);
+                            void 0 !== n && this.KNa(n)
+                        }
+                        ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(e, t);
+                        const n = ModelManager_1.ModelManager.MenuModel.GetMenuDataByFunctionId(e);
+                        void 0 !== n && this.KNa(n)
                     }
         }
-        this.aOc.has(i) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.IMAGEQUALITY), i === GameSettingsDefine_1.EFunction.RayTracing && void 0 !== (a = n.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.RayTracing)) && ModelManager_1.ModelManager.MenuModel.NeedRayTracingSubChange && this.Y1m(a), i === GameSettingsDefine_1.EFunction.NVIDIADLSS && void 0 !== (a = n.GetDataCacheOrCurValue(i)) && 0 === a && ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(GameSettingsDefine_1.EFunction.NVIDIADLSSFG, 0), i !== GameSettingsDefine_1.EFunction.JoystickMode && i !== GameSettingsDefine_1.EFunction.MotorMobileButtonLayout || (a = n.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout), t = n.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.JoystickMode), void 0 !== a && 0 === a && void 0 !== t && (GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.MotorIsDynamicJoystick, t, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Menu", 95, "[MobileButtonLayout]摩托车移动端布局为摇杆布局时，动态/静态摇杆跟随常规摇杆模式设置", ["normalJoystickValue", t]));
-        const o = n.GetDataCacheOrCurValue(i);
-        if (void 0 !== o && e.CanAffectedFunction(o))
-            for (var [s, _] of e.AffectedFunction) GameSettingsManager_1.GameSettingsManager.ValidApplyConfigMap.has(s) && ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(s, _)
+        this.aOc.has(i) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.IMAGEQUALITY), i === GameSettingsDefine_1.EFunction.RayTracing && void 0 !== (a = t.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.RayTracing)) && ModelManager_1.ModelManager.MenuModel.NeedRayTracingSubChange && this.Y1m(a), i === GameSettingsDefine_1.EFunction.NVIDIADLSS && void 0 !== (a = t.GetDataCacheOrCurValue(i)) && 0 === a && ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(GameSettingsDefine_1.EFunction.NVIDIADLSSFG, 0), i !== GameSettingsDefine_1.EFunction.JoystickMode && i !== GameSettingsDefine_1.EFunction.MotorMobileButtonLayout || (a = t.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout), e = t.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.JoystickMode), void 0 !== a && 0 === a && void 0 !== e && (GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.MotorIsDynamicJoystick, e, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Menu", 95, "[MobileButtonLayout]摩托车移动端布局为摇杆布局时，动态/静态摇杆跟随常规摇杆模式设置", ["normalJoystickValue", e]));
+        const o = t.GetDataCacheOrCurValue(i);
+        if (void 0 !== o && n.CanAffectedFunction(o))
+            for (var [s, _] of n.AffectedFunction) GameSettingsManager_1.GameSettingsManager.ValidApplyConfigMap.has(s) && ModelManager_1.ModelManager.MenuModel.AddDataToTempCache(s, _)
     }
     static KNa(e) {
         var t = e.FunctionId;

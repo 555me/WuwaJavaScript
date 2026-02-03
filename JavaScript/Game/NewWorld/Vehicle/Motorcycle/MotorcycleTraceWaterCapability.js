@@ -1,9 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.MotorcycleTraceWaterCapability = exports.MOTORCYCLE_WATER_DEBUG_KEY = exports.FIVE_HUNDRED = exports.ONE_HUNDRED = void 0;
+}), exports.MotorcycleTraceWaterCapability = exports.MOTORCYCLE_WATER_DEBUG_KEY = exports.FIVE_HUNDRED = exports.ONE_HUNDRED = exports.waterCollisionProfileName = void 0;
 const UE = require("ue"),
     QueryTypeDefine_1 = require("../../../../Core/Define/QueryTypeDefine"),
+    FNameUtil_1 = require("../../../../Core/Utils/FNameUtil"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     TraceElementCommon_1 = require("../../../../Core/Utils/TraceElementCommon"),
@@ -13,7 +14,7 @@ const UE = require("ue"),
     CharacterSwimComponent_1 = require("../../Character/Common/Component/CharacterSwimComponent"),
     TsBaseVehicle_1 = require("../TsBaseVehicle"),
     PROFILE_DETECT_WATER_DEPTH = "MotorWaterTrace";
-exports.ONE_HUNDRED = 100, exports.FIVE_HUNDRED = 500, exports.MOTORCYCLE_WATER_DEBUG_KEY = "MotorWater";
+exports.waterCollisionProfileName = FNameUtil_1.FNameUtil.GetDynamicFName("水体"), exports.ONE_HUNDRED = 100, exports.FIVE_HUNDRED = 500, exports.MOTORCYCLE_WATER_DEBUG_KEY = "MotorWater";
 class MotorcycleTraceWaterCapability {
     constructor(e) {
         this.Hte = e, this.Mao = void 0, this.ImpactPoint = Vector_1.Vector.Create(), this.ImpactNormal = Vector_1.Vector.Create()
@@ -50,8 +51,8 @@ class MotorcycleTraceWaterCapability {
             var i = t.HitResult,
                 a = i.GetHitCount();
             for (let e = 0; e < a; ++e) {
-                var s = i.Components.Get(e);
-                if (s && s.GetCollisionObjectType() !== QueryTypeDefine_1.KuroCollisionChannel.KuroWater) {
+                var s = UE.KuroCollisionLibrary.GetBodyInstance(i, e);
+                if (s && s.ObjectType !== QueryTypeDefine_1.KuroCollisionChannel.KuroWater) {
                     s = i.Actors.Get(e);
                     if (s?.IsValid() && !(s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default)) return !0
                 }

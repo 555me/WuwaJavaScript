@@ -194,7 +194,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.FUg = new ButtonItem_1.ButtonItem(this.GetItem(9)), this.FUg.SetFunction(this.OCg), this.X6d(), this.Ivt.SelectToggleByIndex(0, !0), this.GetButton(6)?.RootUIComp.SetUIActive(Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad())
+        Platform_1.Platform.IsCloudGame() || Platform_1.Platform.IsPs5Platform() ? this.GetItem(9)?.SetUIActive(!1) : (this.FUg = new ButtonItem_1.ButtonItem(this.GetItem(9)), this.FUg.SetFunction(this.OCg), this.X6d()), this.Ivt.SelectToggleByIndex(0, !0), this.GetButton(6)?.RootUIComp.SetUIActive(Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad())
     }
     OnBeforeDestroy() {
         this.Ivt && (this.Ivt.Destroy(), this.Ivt = void 0), this.Nwi && this.Nwi.Clear(), this.bwi && (this.bwi.length = 0), this.xqe && (this.xqe.ClearChildren(), this.xqe = void 0), this.qwi && (this.qwi = void 0);

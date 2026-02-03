@@ -85,7 +85,7 @@ exports.SkillButtonCustomHandleZanNiUltimate = SkillButtonCustomHandleZanNiUltim
 class SkillButtonCustomHandleAimisiMobileUpDown extends SkillButtonCustomHandleBase {
     Refresh() {
         var t;
-        !this.SkillButtonData || this.TagIds.length < 1 || (Info_1.Info.IsInTouch() && (t = this.SkillButtonData.GameplayTagComponent)?.HasTag(this.TagIds[0]) && t.HasTag(this.TagIds[1]) ? (this.SkillButtonData.CustomSkillTexturePath = this.Params[0], this.SkillButtonData.CustomSkillIconName = this.Params[1], this.SkillButtonData.IsEnableSlideControl = !0) : (this.SkillButtonData.CustomSkillIconName = void 0, this.SkillButtonData.CustomSkillTexturePath = void 0, this.SkillButtonData.IsEnableSlideControl = !1))
+        !this.SkillButtonData || this.TagIds.length < 1 || (Info_1.Info.IsInTouch() && (t = this.SkillButtonData.GameplayTagComponent) && !t.HasTag(this.TagIds[0]) && t.HasTag(this.TagIds[1]) ? (this.SkillButtonData.CustomSkillTexturePath = this.Params[0], this.SkillButtonData.CustomSkillIconName = this.Params[1], this.SkillButtonData.IsEnableSlideControl = !0) : (this.SkillButtonData.CustomSkillIconName = void 0, this.SkillButtonData.CustomSkillTexturePath = void 0, this.SkillButtonData.IsEnableSlideControl = !1))
     }
     RefreshByTagChanged() {
         this.Refresh()

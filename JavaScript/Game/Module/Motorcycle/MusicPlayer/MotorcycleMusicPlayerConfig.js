@@ -23,7 +23,7 @@ class MotorcycleMusicPlayerConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicDragSwapSpeed") ?? 10
     }
     GetDragScrollSpeedRange() {
-        var e = CommonParamById_1.configCommonParamById.GetFloatArrayConfig("MotorMusicDragScrollSpeed");
+        var e = CommonParamById_1.configCommonParamById.GetFloatArrayConfig("MotorMusicSortScrollSpeedRange");
         return e && 2 <= e.length ? [e[0], e[1]] : [.001, .01]
     }
     GetStartDelay() {

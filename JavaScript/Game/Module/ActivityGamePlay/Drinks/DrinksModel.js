@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../../Core/Common/Log"),
     ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
-    Rotator_1 = require("../../../../Core/Utils/Math/Rotator"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     LocalStorage_1 = require("../../../Common/LocalStorage"),
@@ -25,7 +24,7 @@ class DrinksModel extends ModelBase_1.ModelBase {
                 var e, t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.DrinksEntityRemaind);
                 t && t.Valid && t.Entity && (t.Entity.GetComponent(0).GetVisible() || (e = this.GetRoleId(), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !0, "[Drinks] 显示调饮料NPC"), this.FlowSpecialRotationByRoleId(e, !0))), this.GetSceneController().HideNpc()
             }, 500)
-        }, this.fHg = Rotator_1.Rotator.Create()
+        }
     }
     OnInit() {
         return !0
@@ -198,14 +197,14 @@ class DrinksModel extends ModelBase_1.ModelBase {
             if (0 < s.LinkDrinkBase.length) {
                 var a, h, l = new Map;
                 e = !0;
-                for (const _ of s.LinkDrinkBase) l.set(_, l.has(_) ? l.get(_) + 1 : 1);
+                for (const d of s.LinkDrinkBase) l.set(d, l.has(d) ? l.get(d) + 1 : 1);
                 for ([a, h] of l)(n.get(a) ?? 0) < h && (e = !1);
                 e && (t += s.DrinkLikePoint * o)
             }
             var f = new Set;
             if (0 < s.LinkBatching.length && i.Batching && this.GamePlayData.SelectedEndMap.get(2)) {
                 f.clear(), e = !0;
-                for (const d of s.LinkBatching) f.add(d);
+                for (const _ of s.LinkBatching) f.add(_);
                 for (const g of f)
                     if (!i.Batching.includes(g)) {
                         e = !1;
@@ -217,7 +216,7 @@ class DrinksModel extends ModelBase_1.ModelBase {
         return t
     }
     GetMixConfig(e) {
-        if (0 === this.MixMap.size)
+        if (0 === this.SoftDrinkMap.size && this.InitSoftDrink(), 0 === this.MixMap.size)
             for (const o of ConfigManager_1.ConfigManager.DrinksConfig.GetAllMix()) this.MixMap.set(o.Id, o.MixArray);
         var t, r, i = this.SoftDrinkBaseMap.get(e[0]),
             e = this.SoftDrinkBaseMap.get(e[1]),
@@ -310,7 +309,7 @@ class DrinksModel extends ModelBase_1.ModelBase {
     FlowSpecialRotationByRoleId(e, t) {
         this.InitDrinksEntity();
         var r = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfigByRole(e);
-        2 === r.FlowRotation.length && (e = this.DrinksEntity.get(e), (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid) && e.Entity && (e = e.Entity.GetComponent(1), this.fHg.Yaw = t ? r.FlowRotation[0] : r.FlowRotation[1], e.SetActorRotation(this.fHg.ToUeRotator()))
+        2 === r.FlowRotation.length && (e = this.DrinksEntity.get(e), e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e), r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.FlowRotation[1]), e && e.Valid && e.Entity && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, t, "[Drinks] 卡特殊处理"), r) && r.Valid && r.Entity && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, !t, "[Drinks] 卡特殊处理")
     }
 }
 exports.DrinksModel = DrinksModel;

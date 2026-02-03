@@ -15,7 +15,7 @@ const UE = require("ue"),
 class MotorcycleTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.emf = 0, this.Uou = 0, this.TDe = void 0, this.It_ = void 0, this.Pe = void 0, this.qig = () => {
-            this.Pe && 2 === this.Pe.Type && (this.Oig(), this.TDe = TimerSystem_1.TimerSystem.Forever(this.Gig, TimeUtil_1.TimeUtil.InverseMillisecond))
+            this.Oig(), this.Pe && 2 === this.Pe.Type && (this.TDe = TimerSystem_1.TimerSystem.Forever(this.Gig, TimeUtil_1.TimeUtil.InverseMillisecond))
         }, this.Gig = t => {
             this.Pe.EndTime - TimeUtil_1.TimeUtil.GetServerTime() <= 0 ? (this.It_.SetUiActive(!1), this.Oig()) : (this.It_.SetUiActive(!0), this.It_.Refresh(this.Pe))
         }, this.tmf = () => {

@@ -21,7 +21,8 @@ class MotorcycleDiyFrameItem extends GridProxyAbstract_1.GridProxyAbstract {
             [4, UE.UIItem],
             [5, UE.UIItem],
             [6, UE.UIItem],
-            [7, UE.UIItem]
+            [7, UE.UIItem],
+            [8, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.jbe]
         ]
@@ -31,27 +32,29 @@ class MotorcycleDiyFrameItem extends GridProxyAbstract_1.GridProxyAbstract {
         var r = this.GetTexture(1),
             i = this.GetTexture(2),
             a = this.GetTexture(3),
-            o = this.GetItem(4),
-            h = this.GetItem(5),
+            h = this.GetItem(4),
+            o = this.GetItem(5),
             n = this.GetItem(6),
             c = this.GetItem(7),
-            M = (o.SetUIActive(!1), h.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(!1), ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(e.ItemId));
-        switch (M) {
+            M = this.GetItem(8),
+            g = (h.SetUIActive(!1), o.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(!1), M.SetUIActive(!1), ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId()),
+            d = g === e.ItemId;
+        switch (ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(e.ItemId)) {
             case 2:
             case 0:
                 break;
             case 3:
-                h.SetUIActive(!0);
+                o.SetUIActive(!0), M.SetUIActive(d);
                 break;
             case 4:
                 c.SetUIActive(!0);
                 break;
             case 1:
-                o.SetUIActive(!0)
+                h.SetUIActive(!0)
         }
         n.SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewItem(e.ItemId));
-        M = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e.ItemId), n = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(M.QualityId), this.SetTextureByPath(M.ModelIconPath, r), this.SetTextureByPath(n.FramePath, i), this.SetTextureByPath(n.FrameShinePath, a), M = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId(), r = M === e.ItemId ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(r, !1)
+        g = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e.ItemId), n = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(g.QualityId), this.SetTextureByPath(g.ModelIconPath, r), this.SetTextureByPath(n.FramePath, i), this.SetTextureByPath(n.FrameShinePath, a), e = d ? 1 : 0;
+        this.GetExtendToggle(0).SetToggleState(e, !1)
     }
     OnSelected() {
         this.jbe()

@@ -119,9 +119,12 @@ class RedDotBase {
         var s;
         for ([s] of this.Gar.ChildMap) s.Far()
     }
+    q$g(t, e) {
+        return t.IsMultiple() ? 0 <= (t = this.GetParentCheckUid(e)) ? t : e : 0
+    }
     bar(t, e = 0) {
         var i, s = this.Gar.Parent?.Element;
-        s && (e = s.IsMultiple() ? e : 0, s.xar(e), (i = s.ANo(e)).OnChildrenStateChange(t)) && (s.Dar && s.Dar(i.State, e), s.bar(t, e))
+        s && (e = this.q$g(s, e), s.xar(e), (i = s.ANo(e)).OnChildrenStateChange(t)) && (s.Dar && s.Dar(i.State, e), s.bar(t, e))
     }
     ANo(t) {
         return this.NQ.get(t)
@@ -171,6 +174,9 @@ class RedDotBase {
     GetDisActiveEvents() {}
     OnCheck(t = 0) {
         return !1
+    }
+    GetParentCheckUid(t) {
+        return t
     }
     IsMultiple() {
         return !1

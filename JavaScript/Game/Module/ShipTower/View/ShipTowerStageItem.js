@@ -5,15 +5,16 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     ShipTowerDefine_1 = require("../ShipTowerDefine");
 class ShipTowerStageItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ItemData = void 0
+        super(...arguments), this.ItemDataId = void 0
     }
-    async Init(i, e) {
-        this.ItemData = e, await this.CreateThenShowByActorAsync(i.GetOwner())
+    async Init(e, i) {
+        this.ItemDataId = i, await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,16 +32,8 @@ class ShipTowerStageItem extends UiPanelBase_1.UiPanelBase {
         this.UpdateData()
     }
     UpdateData() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "UpdateData", ["", this.ItemData]);
-        var i = this.ItemData.IsUnLocked(),
-            e = this.ItemData.IsPassed(),
-            t = this.ItemData.IsCurrent(),
-            i = (this.GetItem(1).SetUIActive(i), this.GetItem(0).SetUIActive(!i), this.GetItem(2).SetUIActive(e), this.GetText(3).SetText(this.ItemData.OrderIndex.toString()), this.GetText(5).ShowTextNew(this.ItemData.TitleKey), this.GetSprite(6).SetUIActive(t), this.ItemData.GetStageGradeResIdByScore(this.ItemData.CurrentScore)),
-            e = void 0 !== i,
-            t = this.GetTexture(7),
-            i = (t?.SetUIActive(e), e && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), this.SetTextureByPath(e, t)), 0 < this.ItemData.CurrentScore),
-            e = this.GetText(4);
-        e.SetUIActive(i), i && (t = ShipTowerDefine_1.shipTowerTextKey.ScorePoint, LguiUtil_1.LguiUtil.SetLocalTextNew(e, t, this.ItemData.CurrentScore.toString()))
+        var e, i, t, r = ModelManager_1.ModelManager.ShipTowerModel.TowerStageDataMap.get(this.ItemDataId);
+        r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "UpdateData", ["", r]), e = r.IsUnLocked(), i = r.IsPassed(), t = r.IsCurrent(), this.GetItem(1).SetUIActive(e), this.GetItem(0).SetUIActive(!e), this.GetItem(2).SetUIActive(i), this.GetText(3).SetText(r.OrderIndex.toString()), this.GetText(5).ShowTextNew(r.TitleKey), this.GetSprite(6).SetUIActive(t), i = void 0 !== (e = r.GetStageGradeResIdByScore(r.CurrentScore)), (t = this.GetTexture(7))?.SetUIActive(i), i && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(i, t)), e = 0 < r.CurrentScore, (i = this.GetText(4)).SetUIActive(e), e) && (t = ShipTowerDefine_1.shipTowerTextKey.ScorePoint, LguiUtil_1.LguiUtil.SetLocalTextNew(i, t, r.CurrentScore.toString()))
     }
 }
 exports.ShipTowerStageItem = ShipTowerStageItem;

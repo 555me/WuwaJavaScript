@@ -134,7 +134,7 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
         }
     }
     Zin() {
-        Info_1.Info.IsInKeyBoard() ? (this.sng || this.HBr.MarkWalkOrRun(!1, !1) && this.HBr.WalkPress(), this.sng = !0) : (this.sng = !1, Info_1.Info.IsInGamepad() ? this.eon() : Info_1.Info.IsInTouch() && this.ton())
+        this.Gce?.IsMovingToLocation() || (Info_1.Info.IsInKeyBoard() ? (this.sng || this.HBr.MarkWalkOrRun(!1, !1) && this.HBr.WalkPress(), this.sng = !0) : (this.sng = !1, Info_1.Info.IsInGamepad() ? this.eon() : Info_1.Info.IsInTouch() && this.ton()))
     }
     eon() {
         var t = this.Nce.GetMoveVectorCache().SizeSquared();

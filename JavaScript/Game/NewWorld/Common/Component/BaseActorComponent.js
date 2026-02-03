@@ -136,7 +136,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         return this.ActorLocationProxy.ToUeVector()
     }
     get ActorLocationProxy() {
-        return this.IsChangingLocation ? this.CachedDesiredActorLocation : (this.CachedLocationTime < Time_1.Time.Frame && this.ActorInternal?.IsValid() && (this.CachedLocationTime = Time_1.Time.Frame, this.MoveComp?.ResetCharTraceHeight(), this.Krn(!0), this.CachedActorLocation.FromUeVector(this.ActorInternal.D_K2_GetActorLocation()), this.Krn(!1)), this.CachedActorLocation)
+        return this.IsChangingLocation ? this.CachedDesiredActorLocation : (this.CachedLocationTime < Time_1.Time.Frame && this.ActorInternal?.IsValid() && (this.CachedLocationTime = Time_1.Time.Frame, this.Krn(!0), this.CachedActorLocation.FromUeVector(this.ActorInternal.D_K2_GetActorLocation()), this.Krn(!1)), this.CachedActorLocation)
     }
     Krn(t) {
         GlobalData_1.GlobalData.IsPlayInEditor && (Object.defineProperty(this.CachedActorLocation.Tuple, "0", {
@@ -256,10 +256,10 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         this.CheckIsForbidSettingLocAndRot(!1, !0) || (this.ActorInternal.K2_AddActorLocalRotation(t, e, void 0, !1), this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(i + ".AddActorLocalRotation", 1), this.ResetRotationCachedTime())
     }
     ResetTransformCachedTime() {
-        this.CachedTransformTime = 0, this.CachedLocationTime = 0, this.CachedRotationTime = 0, this.CachedUpTime = 0, this.CachedRightTime = 0, this.CachedForwardTime = 0, this.CachedGravityDirectTime = 0
+        this.CachedTransformTime = 0, this.CachedLocationTime = 0, this.CachedRotationTime = 0, this.CachedUpTime = 0, this.CachedRightTime = 0, this.CachedForwardTime = 0, this.CachedGravityDirectTime = 0, this.MoveComp?.ResetCharTraceHeight()
     }
     ResetAllCachedTime() {
-        this.CachedTransformTime = -1, this.CachedLocationTime = -1, this.CachedRotationTime = -1, this.CachedUpTime = -1, this.CachedRightTime = -1, this.CachedForwardTime = -1, this.CachedVelocityTime = -1, this.CachedGravityDirectTime = -1
+        this.CachedTransformTime = -1, this.CachedLocationTime = -1, this.CachedRotationTime = -1, this.CachedUpTime = -1, this.CachedRightTime = -1, this.CachedForwardTime = -1, this.CachedVelocityTime = -1, this.CachedGravityDirectTime = -1, this.MoveComp?.ResetCharTraceHeight()
     }
     ResetCachedVelocityTime() {
         this.CachedVelocityTime = -1

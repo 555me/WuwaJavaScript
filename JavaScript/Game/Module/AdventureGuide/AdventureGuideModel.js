@@ -22,7 +22,6 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     ActivityDoubleRewardController_1 = require("../Activity/ActivityContent/DoubleReward/ActivityDoubleRewardController"),
     MapUtil_1 = require("../Map/MapUtil"),
-    ShipTowerDefine_1 = require("../ShipTower/ShipTowerDefine"),
     AdventureDefine_1 = require("./AdventureDefine"),
     AdventureGuideController_1 = require("./AdventureGuideController"),
     ENERGYCOST_ID = 5,
@@ -143,6 +142,9 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     }
     GetIsMaterialDetect() {
         return this.HAg
+    }
+    SetIsMaterialDetect(e) {
+        this.HAg = e
     }
     GetPendingDungeonConfId() {
         return this.BVe
@@ -766,7 +768,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     }
     GetShipTowerStateListByType(e) {
         var t = [],
-            r = ConfigManager_1.ConfigManager.ShipTowerConfig.GetStageCfgBySeason(ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON);
+            r = ModelManager_1.ModelManager.ShipTowerModel.GetZeroSeasonInstConfig();
         if (5 === e)
             for (const o of r) t.push(o.Id);
         else {

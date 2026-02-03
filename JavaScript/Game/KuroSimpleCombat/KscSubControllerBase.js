@@ -83,7 +83,7 @@ class KscSubControllerBase {
         this.Model.KscInitState = 3, this.OnWorldDone(), this.InitHeadStateManagerRes(), this.AddKscPlayerEntity()
     }
     WorldReset() {
-        this.yYc(), this.RemoveInputLayer(), this.OnWorldReset()
+        this.RemoveInputLayer(), this.OnWorldReset(), this.yYc()
     }
     ClearMap() {
         this.RemoveEvents(), this.ResetEntityFilter(), this.OnClearMap(), this.ClearHeadState(), this.Model.Clear()

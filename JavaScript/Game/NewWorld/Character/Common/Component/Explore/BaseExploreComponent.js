@@ -50,7 +50,7 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
         return [1, 42, 217]
     }
     OnStart() {
-        return this.ActorComponent = this.Entity.GetComponent(1), this.SkillComponent = this.Entity.GetComponent(42), this.TagComponent = this.Entity.GetComponent(217), this.CheckDisableComponent() ? this.Disable("CheckDisableComponent") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "OnExploreComponentStart", ["EntityId", this.Entity.Id], ["PendingHighlightSkill", !!this.PendingHighlightSkill]), this.InitHighlightHandle()), !0
+        return this.ActorComponent = this.Entity.GetComponent(1), this.SkillComponent = this.Entity.GetComponent(42), this.TagComponent = this.Entity.GetComponent(217), this.CheckDisableComponent() ? this.Disable("CheckDisableComponent") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "OnExploreComponentStart", ["ClientEntityId", this.Entity.Id], ["PendingHighlightSkill", !!this.PendingHighlightSkill]), this.InitHighlightHandle()), !0
     }
     CheckDisableComponent() {
         return !1
@@ -68,7 +68,7 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "OnExploreComponentDisable", ["EntityId", this.Entity.Id], ["ExploreComponentEnabled", this.ExploreComponentEnabled], ["Reason", t]), !(!this.ExploreComponentEnabled || (this.SendHookEndRequest(), this.InteractingTarget = void 0, this.CancelLockTarget("OnExploreComponentDisable", !0), ModelManager_1.ModelManager.ExploreModel.UnregisterExploreComponent(this), this.ExploreComponentEnabled = !1))
     }
     OnExploreComponentTick(t) {}
-    OnDetectedTargetChanged(t, e) {}
+    OnDetectedTargetChanged(t) {}
     ForceLockTarget(t, e) {
         return t?.Valid ? t === this.InteractingTarget ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79, this.LogKey + "锁定目标失败, 锁定目标和当前正在交互的目标相同", ["Reason", e]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "锁定目标", ["TargetEntityConfigId", t?.EntityConfigId], ["Reason", e]), this.IsLockingTarget = !0, this.FocusTargetLegalExceptSkill = !0, this.SetFocusTarget(t, !0), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79, this.LogKey + "锁定目标失败, 钩锁点实体不合法", ["EntityConfigId", t?.EntityConfigId], ["Reason", e]), !1)
     }
@@ -76,9 +76,8 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "取消目标锁定", ["Reason", t]), this.IsLockingTarget = !1, e && this.SetFocusTarget(void 0)
     }
     SetFocusTarget(t, e = !0) {
-        var i = this.FocusTarget,
-            o = this.FocusTargetLegal;
-        this.FocusTargetLegal = !!t?.Valid && e, this.FocusTarget = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "设置当前交互目标", ["TargetEntityConfigId", t?.EntityConfigId], ["TargetLegal", !!t?.Valid && e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExploreComponentTargetChanged), this.OnDetectedTargetChanged(i, o)
+        var i = this.FocusTarget;
+        this.FocusTargetLegal = !!t?.Valid && e, this.FocusTarget = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "设置当前交互目标", ["TargetEntityConfigId", t?.EntityConfigId], ["TargetLegal", !!t?.Valid && e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExploreComponentTargetChanged), this.OnDetectedTargetChanged(i)
     }
     GetInteractingTargetLocation() {
         return this.ActorComponent?.IsAutonomousProxy ? this.InteractingTarget?.HookLocation : this.SimulateInteractingTarget?.HookLocation ?? this.SimulateInteractingTargetLocation

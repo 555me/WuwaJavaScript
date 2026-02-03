@@ -185,20 +185,22 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
                     e = s;
                     break
                 } e?.IsValid() && e.IsA(UE.BP_BaseVehicle_Seq_V2_C.StaticClass()) && (r = e, t.GetRotation().GetForwardVector(i), i.MultiplyEqual(r.velocity));
-            var r = new UE.VectorDouble(t.GetLocation().X, t.GetLocation().Y, t.GetLocation().Z);
+            var r = new UE.VectorDouble(t.GetLocation().X, t.GetLocation().Y, t.GetLocation().Z),
+                n = this.Model.SequenceData.bIsForceFinalTrans;
             ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle({
                 ClientReason: "Sequence最终位置同步",
                 TargetPosition: r,
                 TargetRotation: t.GetRotation().Rotator(),
                 TeleportMode: 1,
-                NeedWaitStreaming: !this.Model.SequenceData.bIsForceFinalTrans,
+                NeedWaitStreaming: !n,
+                ConstrainRotatorAxis: !n,
                 TargetSpeed: i
             })
         } else !e.FixBornLocation("Sequence最终位置同步", !0, t.GetLocation(), !1) && this.Model.SequenceData.bIsForceFinalTrans && e.SetActorLocation(t.GetLocation().ToUeVector(), "Sequence最终位置同步", !1), e.SetActorRotation(t.GetRotation().Rotator().ToUeRotator(), "Sequence最终位置同步");
         e.ClearInput(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SaveFinalPos", ["transform", t]), ControllerHolder_1.ControllerHolder.FlowController.RequestPosition(t.GetLocation(), t.GetRotation().Rotator());
-        for (const _ of this.Model.NpcGroupPerform) {
-            var n, l, a = ModelManager_1.ModelManager.SequenceModel.NpcRelationMap.get(_);
-            a ? 1 === a.RelationType && (a = a, n = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a.Leader?.Entity), l = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a.Follower?.Entity), n && l ? HoldingHandsController_1.HoldingHandsController.RequestHoldHands(a.Key, n, l, a.LeaderHandType, !1, !1, "Sequence结束") : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "牵手者获取失败", ["leaderHandle", n], ["followerHandle", l])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Relation获取失败")
+        for (const h of this.Model.NpcGroupPerform) {
+            var l, a, _ = ModelManager_1.ModelManager.SequenceModel.NpcRelationMap.get(h);
+            _ ? 1 === _.RelationType && (_ = _, l = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(_.Leader?.Entity), a = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(_.Follower?.Entity), l && a ? HoldingHandsController_1.HoldingHandsController.RequestHoldHands(_.Key, l, a, _.LeaderHandType, !1, !1, "Sequence结束") : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "牵手者获取失败", ["leaderHandle", l], ["followerHandle", a])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Relation获取失败")
         }
     }
     End() {

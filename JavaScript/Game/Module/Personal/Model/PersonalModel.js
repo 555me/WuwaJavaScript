@@ -23,7 +23,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     PersonalDefine_1 = require("./PersonalDefine");
 class PersonalModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.UiCachePersonalData = void 0, this.p5i = void 0, this.C3l = new Map, this.g3l = new Map, this.Qac = new Map, this.CurrentNewUnLockTitleArray = new Array, this.e6l = (e, t) => {
+        super(...arguments), this.UiCachePersonalData = void 0, this.p5i = void 0, this.C3l = new Map, this._Wg = new Map, this.Qac = new Map, this.CurrentNewUnLockTitleArray = new Array, this.e6l = (e, t) => {
             var r = e.Lock ? 1 : 0,
                 a = t.Lock ? 1 : 0;
             return r != a ? r - a : t.Config.SortIndex !== e.Config.SortIndex ? t.Config.SortIndex - e.Config.SortIndex : t.Config.Id - e.Config.Id
@@ -40,14 +40,14 @@ class PersonalModel extends ModelBase_1.ModelBase {
                 var r = new PlayerHeadData_1.PlayerHeadData(a);
                 this.C3l.set(r.Id, r)
             }
-            this.f3l(), this.UpdatePlayerHeadData(e)
+            this.uWg(), this.UpdatePlayerHeadData(e)
         }
     }
-    f3l() {
-        this.g3l.clear();
+    uWg() {
+        this._Wg.clear();
         for (var [, e] of this.C3l) {
-            var t, r = e.Config.RoleSkinId;
-            r <= 0 || (t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(r)) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t.GetRoleId()) && this.g3l.set(e.Id, r)
+            var t = e.Config.RoleSkinId;
+            t <= 0 || (t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t.GetRoleId()) && this._Wg.set(e.Id, t.GetRoleId())
         }
     }
     UpdatePlayerHeadData(e) {
@@ -206,9 +206,8 @@ class PersonalModel extends ModelBase_1.ModelBase {
     }
     GetPlayerShowHeadDataList() {
         var e, t = [],
-            r = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId(),
-            a = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(r);
-        for ([, e] of this.C3l) this.g3l.has(e.Id) && a !== this.g3l.get(e.Id) || t.push(e);
+            r = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId();
+        for ([, e] of this.C3l) this._Wg.has(e.Id) && r !== this._Wg.get(e.Id) || t.push(e);
         return t.sort(this.e6l), t
     }
     GetUnlockHeadNum() {

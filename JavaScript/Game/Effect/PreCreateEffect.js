@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.PreCreateEffect = void 0;
+}), exports.PreCreateEffect = exports.FIGHT_EFFECT_LRU_SIZE = void 0;
 const UE = require("ue"),
     Log_1 = require("../../Core/Common/Log"),
     Stats_1 = require("../../Core/Common/Stats"),
@@ -17,8 +17,7 @@ const UE = require("ue"),
     EffectContext_1 = require("./EffectContext/EffectContext"),
     EffectSystem_1 = require("./EffectSystem"),
     HIT_EFFECT_COUNT = 3,
-    FIGHT_EFFECT_LRU_SIZE = 600,
-    NORMAL_EFFECT_LRU_SIZE = 100,
+    NORMAL_EFFECT_LRU_SIZE = (exports.FIGHT_EFFECT_LRU_SIZE = 600, 100),
     CHANGE_COUNT_EVERY_TICK = 3,
     LOW_MEMORY_HIT_EFFECT_COUNT = 2,
     LOW_MEMORY_FIGHT_EFFECT_LRU_SIZE = 300,
@@ -32,21 +31,21 @@ class PreCreateEffectData {
 }
 class PreCreateEffect {
     constructor() {
-        this.Hpe = new UE.TransformDouble, this.jpe = new Map, this.Wpe = new Queue_1.Queue, this.Vk_ = new Map, this.Kpe = new Map, this.Qpe = Stats_1.Stat.Create("PreCreateEffect"), this.yW = void 0, this.Xpe = NORMAL_EFFECT_LRU_SIZE, this.$pe = new Set, this.Ype = !0, this.Jpe = (e, t) => {
+        this.Hpe = new UE.TransformDouble, this.jpe = new Map, this.Wpe = new Queue_1.Queue, this.Vk_ = new Map, this.Kpe = new Map, this.Qpe = Stats_1.Stat.Create("PreCreateEffect"), this.yW = void 0, this.Xpe = NORMAL_EFFECT_LRU_SIZE, this.ForceLruCapacity = void 0, this.$pe = new Set, this.Ype = !0, this.Jpe = (e, t) => {
             e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && (this.$pe.add(t.Id), EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.AiHateAddOrRemove, this.AiHateAddOrRemove)), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity, this.zpe)
         }, this.zpe = (e, t) => {
             this.$pe.has(t.Id) && (this.$pe.delete(t.Id), EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.AiHateAddOrRemove, this.AiHateAddOrRemove)), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, t, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.jpe.has(t.Id) && this.jpe.delete(t.Id), this.Vk_.delete(t.Id)
         }, this.AiHateAddOrRemove = (e, t) => {
             if (e) {
                 var e = t.CharActorComp.Entity.Id,
-                    _ = this.jpe.get(e);
-                if (_) {
-                    for (; !_.Empty;) this.Wpe.Push(_.Pop());
+                    r = this.jpe.get(e);
+                if (r) {
+                    for (; !r.Empty;) this.Wpe.Push(r.Pop());
                     this.jpe.delete(e)
                 }
             }
         }, this.Zpe = e => {
-            e ? (this.eve(), e = UE.KuroStaticLibrary.IsLowMemoryDevice() ? LOW_MEMORY_FIGHT_EFFECT_LRU_SIZE : FIGHT_EFFECT_LRU_SIZE, this.Xpe = e) : (e = UE.KuroStaticLibrary.IsLowMemoryDevice() ? LOW_MEMORY_NORMAL_EFFECT_LRU_SIZE : NORMAL_EFFECT_LRU_SIZE, this.Xpe = e)
+            e ? (this.eve(), e = UE.KuroStaticLibrary.IsLowMemoryDevice() ? LOW_MEMORY_FIGHT_EFFECT_LRU_SIZE : exports.FIGHT_EFFECT_LRU_SIZE, this.Xpe = e) : (e = UE.KuroStaticLibrary.IsLowMemoryDevice() ? LOW_MEMORY_NORMAL_EFFECT_LRU_SIZE : NORMAL_EFFECT_LRU_SIZE, this.Xpe = e)
         }, this.ScheduledAfterTick = void 0, this.OnEnabledChange = void 0, this.OnWasRecentlyRenderedOnScreenChange = void 0, this.LocationProxyFunction = void 0
     }
     Init() {
@@ -64,8 +63,12 @@ class PreCreateEffect {
         PreCreateEffect.IsOpenPool && (!this.Wpe.Empty && PreCreateEffect.IsNeedPreCreateEffect() && (this.Qpe.Start(), this.tve(), this.Qpe.Stop()), this.ive())
     }
     ive() {
-        var e = EffectSystem_1.EffectSystem.GetEffectLruCapacity();
-        e !== this.Xpe && (e > this.Xpe ? (e = EffectSystem_1.EffectSystem.GetEffectLruSize() - CHANGE_COUNT_EVERY_TICK, EffectSystem_1.EffectSystem.SetEffectLruCapacity(e > this.Xpe ? e : this.Xpe)) : EffectSystem_1.EffectSystem.SetEffectLruCapacity(FIGHT_EFFECT_LRU_SIZE))
+        var e = EffectSystem_1.EffectSystem.GetEffectLruCapacity(),
+            t = this.ForceLruCapacity ?? this.Xpe;
+        e !== t && (e > this.Xpe ? (e = EffectSystem_1.EffectSystem.GetEffectLruSize() - CHANGE_COUNT_EVERY_TICK, EffectSystem_1.EffectSystem.SetEffectLruCapacity(t < e ? e : t)) : EffectSystem_1.EffectSystem.SetEffectLruCapacity(exports.FIGHT_EFFECT_LRU_SIZE))
+    }
+    SetForceLruCapacity(e) {
+        this.ForceLruCapacity = e
     }
     eve() {
         commonFightEffect.forEach(e => {
@@ -82,9 +85,9 @@ class PreCreateEffect {
     }
     AddPreCreateHitEffect(e, t) {
         if (t) {
-            var _ = new PreCreateEffectData(e, t),
-                r = (UE.KuroStaticLibrary.IsLowMemoryDevice() ? LOW_MEMORY_HIT_EFFECT_COUNT : HIT_EFFECT_COUNT) - EffectSystem_1.EffectSystem.GetEffectLruCount(t) - this.Kpe.get(t);
-            for (let e = 0; e < r; e++) this.ove(_);
+            var r = new PreCreateEffectData(e, t),
+                i = (UE.KuroStaticLibrary.IsLowMemoryDevice() ? LOW_MEMORY_HIT_EFFECT_COUNT : HIT_EFFECT_COUNT) - EffectSystem_1.EffectSystem.GetEffectLruCount(t) - this.Kpe.get(t);
+            for (let e = 0; e < i; e++) this.ove(r);
             this.Ype && (PreCreateEffect.PreCreateEffectSet.add(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 4, "PreCreateEffect_被击特效", ["Path", t])
         }
     }
@@ -101,7 +104,7 @@ class PreCreateEffect {
     UnregisterTick() {
         this.yW && (GameBudgetInterfaceController_1.GameBudgetInterfaceController.UnregisterTick(this), this.yW = void 0)
     }
-    ScheduledTick(e, t, _) {
+    ScheduledTick(e, t, r) {
         this.Tick(e)
     }
 }(exports.PreCreateEffect = PreCreateEffect).PreCreateEffectSet = new Set, PreCreateEffect.IsOpenPool = !0;

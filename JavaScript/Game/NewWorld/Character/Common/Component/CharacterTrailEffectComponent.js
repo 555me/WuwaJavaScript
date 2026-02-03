@@ -31,8 +31,8 @@ let CharacterTrailEffectComponent = class CharacterTrailEffectComponent extends 
         this.TrailComp?.IsValid() && this.TrailComp.KuroTickComponentOutside(t * MathUtils_1.MathUtils.MillisecondToSecond)
     }
     ShouldUseTrailEffect() {
-        var t, e;
-        return !Info_1.Info.IsMobilePlatform() && !!this.ActorComp?.CreatureData && (t = this.ActorComp.CreatureData).GetEntityConfigType() !== Protocol_1.Aki.Protocol.rLs.Proto_Template && t.GetEntityConfigType() !== Protocol_1.Aki.Protocol.rLs.Proto_Character && (t.IsNpc() && 2 === t.GetSubEntityType() ? !!(e = t.ComponentDataMap.get("Gys")?.Gys) && this.CheckIsAreaEnableTrailEffectByPbDataId(e.Ejn) : this.CheckIsAreaEnableTrailEffectByPbDataId(t.GetPbDataId()))
+        var t, e, r;
+        return !Info_1.Info.IsMobilePlatform() && !!this.ActorComp?.CreatureData && (r = (t = this.ActorComp.CreatureData).IsNpc() && 2 === t.GetSubEntityType(), e = (e = t.GetEntityConfigType()) === Protocol_1.Aki.Protocol.rLs.Proto_Template || e === Protocol_1.Aki.Protocol.rLs.Proto_Character, r ? !!(r = t.ComponentDataMap.get("Gys")?.Gys) && this.CheckIsAreaEnableTrailEffectByPbDataId(r.Ejn) : !e && this.CheckIsAreaEnableTrailEffectByPbDataId(t.GetPbDataId()))
     }
     CheckIsAreaEnableTrailEffectByPbDataId(t) {
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(t);

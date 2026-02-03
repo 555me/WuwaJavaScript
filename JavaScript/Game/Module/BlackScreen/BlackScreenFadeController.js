@@ -70,6 +70,9 @@ class BlackScreenFadeController extends UiControllerBase_1.UiControllerBase {
     static GetHierarchyIndex() {
         return this.r0t?.GetRootItem().GetHierarchyIndex() ?? 0
     }
+    static GetScreenColorType() {
+        return this.r0t?.GetScreenColorType()
+    }
 }
 exports.BlackScreenFadeController = BlackScreenFadeController, (_a = BlackScreenFadeController).r0t = void 0, BlackScreenFadeController.NeedInputDis = !1, BlackScreenFadeController.wtd = 24, BlackScreenFadeController.l0t = new Set(["GuideTutorialView", "GuideTutorialPopView"]), BlackScreenFadeController.pu1 = !0, BlackScreenFadeController.n0t = () => {
     _a.r0t || (_a.r0t = new BlackScreenFadeView_1.BlackScreenFadeView, _a.r0t.CreateByResourceIdAsync("UiView_BlackFadeScreen_Prefab", UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.Loading, UiLayerType_1.LOADING_VIEW_NODE_TYPE), !0))

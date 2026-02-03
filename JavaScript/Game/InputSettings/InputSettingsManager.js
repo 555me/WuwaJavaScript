@@ -266,9 +266,11 @@ class InputSettingsManager {
         this.Spm.clear();
         var t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllCombinationActionConfig();
         if (t) {
+            this.oWg.clear();
+            for (const e of t) this.oWg.add(e.ActionName);
             var i = new Set,
                 n = new Set;
-            for (const e of t) InputSettingsManager.KXm(e, i, n, e.ExclusiveType);
+            for (const a of t) InputSettingsManager.KXm(a, i, n, a.ExclusiveType);
             this.Spm.set(1, i), this.Spm.set(2, n)
         }
     }
@@ -371,8 +373,8 @@ class InputSettingsManager {
     }
     static TryGetCombinationActionBinding(t) {
         let i = this.GetCombinationActionBindingByActionName(t);
-        var n;
-        return i || (n = this.C2g.has(t), (i = this.NEe.NewCombinationActionBinding(t, 0, !n)).InitializeBindingType(InputSettingsManager.CurrentBindingType)), i
+        var n, e;
+        return i || (n = this.oWg.has(t), e = this.C2g.has(t), (i = this.NEe.NewCombinationActionBinding(t, 0, n || !e)).InitializeBindingType(InputSettingsManager.CurrentBindingType)), i
     }
     static RemoveCombinationActionKeyMap(t, i, n, e) {
         this.VEe(t, i, n, e);
@@ -464,10 +466,19 @@ class InputSettingsManager {
             }
         }
     }
+    static nWg(t, i, n) {
+        let e = t.get(i);
+        e || (e = new Set, t.set(i, e)), e.add(n)
+    }
+    static sWg(t) {
+        let i = this.aWg.get(t.ExclusiveType);
+        i || (i = new Map, this.aWg.set(t.ExclusiveType, i)), 0 !== t.InputControllerType ? this.nWg(i, t.InputControllerType, t.ActionOrAxisName) : (this.nWg(i, 1, t.ActionOrAxisName), this.nWg(i, 2, t.ActionOrAxisName))
+    }
     static L_f() {
+        this.aWg.clear();
         for (const n of KeySettingAll_1.configKeySettingAll.GetConfigList()) {
             var t, i = n.ActionOrAxisName;
-            StringUtils_1.StringUtils.IsBlank(i) || (1 === n.ActionOrAxis ? ((t = InputSettingsManager.GetCombinationActionBindingByActionName(i)) && InputSettingsManager.k_f(t, n), (t = InputSettingsManager.GetActionBinding(i)) && InputSettingsManager.U_f(t, n)) : ((t = InputSettingsManager.GetCombinationAxisBindingByAxisName(i)) && InputSettingsManager.O_f(t, n), (i = InputSettingsManager.GetAxisBinding(i)) && InputSettingsManager.x_f(i, n)))
+            StringUtils_1.StringUtils.IsBlank(i) || (1 === n.ActionOrAxis ? ((t = InputSettingsManager.GetCombinationActionBindingByActionName(i)) && InputSettingsManager.k_f(t, n), (t = InputSettingsManager.GetActionBinding(i)) && InputSettingsManager.U_f(t, n), this.sWg(n)) : ((t = InputSettingsManager.GetCombinationAxisBindingByAxisName(i)) && InputSettingsManager.O_f(t, n), (i = InputSettingsManager.GetAxisBinding(i)) && InputSettingsManager.x_f(i, n)))
         }
     }
     static GetCombinationActionBindingByKeyName(t, i) {
@@ -553,6 +564,9 @@ class InputSettingsManager {
         i = this.Spm.get(i);
         return !!i && i.has(t)
     }
+    static IsNotInSettingsCombinationAction(t, i, n) {
+        return !(!this.IsOriginalCombinationActionName(t, n) || (i = (i = this.aWg.get(i)) && i.get(n)) && i.has(t))
+    }
     static Ykn() {
         this.Jkn = !0, this.zkn()
     }
@@ -574,7 +588,7 @@ class InputSettingsManager {
 exports.InputSettingsManager = InputSettingsManager, (_a = InputSettingsManager).qEe = void 0, InputSettingsManager.GEe = void 0, InputSettingsManager.NEe = void 0, InputSettingsManager.OEe = void 0, InputSettingsManager.kEe = new Map, InputSettingsManager.Jkn = void 0, InputSettingsManager.eFn = void 0, InputSettingsManager.Spm = new Map, InputSettingsManager.fZa = new Map, InputSettingsManager.pZa = new Map, InputSettingsManager.P_f = new Map([
     [0, 0],
     [2, 1]
-]), InputSettingsManager.frh = "", InputSettingsManager.CurrentDeviceLang = "Default", InputSettingsManager.CurrentBindingType = 0, InputSettingsManager.cgg = Stats_1.Stat.Create("InputSettingsManager.ActionSwitchKeys"), InputSettingsManager.dgg = Stats_1.Stat.Create("InputSettingsManager.AxisSwitchKeys"), InputSettingsManager.mgg = Stats_1.Stat.Create("InputSettingsManager.CombinationActionSwitchKeys"), InputSettingsManager.fgg = Stats_1.Stat.Create("InputSettingsManager.CombinationAxisSwitchKeys"), InputSettingsManager.C2g = new Set, InputSettingsManager.vZa = () => {
+]), InputSettingsManager.frh = "", InputSettingsManager.CurrentDeviceLang = "Default", InputSettingsManager.CurrentBindingType = 0, InputSettingsManager.cgg = Stats_1.Stat.Create("InputSettingsManager.ActionSwitchKeys"), InputSettingsManager.dgg = Stats_1.Stat.Create("InputSettingsManager.AxisSwitchKeys"), InputSettingsManager.mgg = Stats_1.Stat.Create("InputSettingsManager.CombinationActionSwitchKeys"), InputSettingsManager.fgg = Stats_1.Stat.Create("InputSettingsManager.CombinationAxisSwitchKeys"), InputSettingsManager.C2g = new Set, InputSettingsManager.oWg = new Set, InputSettingsManager.aWg = new Map, InputSettingsManager.vZa = () => {
     var t = InputSettings_1.InputSettings.GetKeyboardPrimaryLangId();
     _a.CurrentDeviceLang = t, _a.ChangeActionAndAxisPcKeys(t)
 };

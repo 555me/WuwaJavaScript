@@ -28,7 +28,7 @@ const UE = require("ue"),
 class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayAbilityVisionBase {
     constructor() {
         super(...arguments), this.HasNoNewTag = !0, this.dJf = !1, this.qUf = void 0, this._Ef = void 0, this.fAr = void 0, this.vDr = void 0, this.PCg = void 0, this.FZo = i => {
-            -1140906579 === i.BulletDataMain.Execution.SendGameplayEventTagToAttackerOnEnd.TagId && !this.GameplayTagComponent.HasTag(GameplayAbilityVisionMisc_1.morphTag) && i.AttackerActorComp?.IsAutonomousProxy && 0 < ModelManager_1.ModelManager.PhantomInteractModel.SummonMonsterId && (this.OUf(i.MoveInfo.LastFramePosition), this.Summon(i.MoveInfo.LastFramePosition.ToUeVector()))
+            -1140906579 === i.BulletDataMain.Execution.SendGameplayEventTagToAttackerOnEnd.TagId && i.AttackerActorComp?.IsAutonomousProxy && 0 < ModelManager_1.ModelManager.PhantomInteractModel.SummonMonsterId && (this.GameplayTagComponent.HasTag(GameplayAbilityVisionMisc_1.morphTag) ? this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew") : (this.OUf(i.MoveInfo.LastFramePosition), this.Summon(i.MoveInfo.LastFramePosition.ToUeVector())))
         }, this.mJf = i => {
             void 0 !== this.TQ_ && i.BulletEntityId === this.TQ_ && this.mEf()
         }, this.uEf = void 0, this.kZo = void 0, this.MAr = void 0, this.cEf = i => {
@@ -40,7 +40,7 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
             })), this.kZo = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(43), this.kZo) && this.kZo.Valid && (!this.HasNoNewTag && this.dJf || this.kZo.BeginSkillAsync(GameplayAbilityVisionMisc_1.EXPLORE_SKILL_ID, {
                 Reason: "GameplayAbilityVisionShow.PostSummon"
             }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe))
-        }, this.ota = void 0, this.kQo = 0, this.TQ_ = void 0, this.zpe = (i, t) => {
+        }, this.kQo = 0, this.TQ_ = void 0, this.zpe = (i, t) => {
             t.CreatureDataId === this._Ef && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[GameplayAbilityVisionShowNew.OnRemoveEntity] Vision被移除", ["removeType", i]), this.eer(), this.PlayerTagComp?.RemoveTag(GameplayAbilityVisionMisc_1.newShowVisionTag), this._Ef = void 0, GameplayAbilityVisionShowNew.MZo = void 0, this.uEf = void 0, this.kZo = void 0, this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"), this.dSe())
         }, this.M6l = () => {
             this.PCg = this.UXf, this.GameplayTagComponent.HasTag(-1281364710) && this.PCg?.AddTag(-1281364710), this.GameplayTagComponent.HasTag(508505238) && this.PCg?.AddTag(508505238)
@@ -73,9 +73,9 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
             s = ControllerHolder_1.ControllerHolder.CreatureController.GenUniqueId(),
             o = Protocol_1.Aki.Protocol.s4s.create(),
             i = (o.r5n = InputDefine_1.SKILL_ID_SHOW_VISION, o.rVn = !1, o.l8n = i, Protocol_1.Aki.Protocol.D2s.create()),
-            a = this.ActorComponent.ActorRotationProxy,
-            a = (i.Pitch = 0, i.Yaw = a.Yaw, i.Roll = 0, o._8n = i, o.UKn = t, o.RKn = MathUtils_1.MathUtils.NumberToLong(s), Protocol_1.Aki.Protocol.rSf.create());
-        a.DKn = o, a.AKn = MathUtils_1.MathUtils.NumberToLong(e), GameplayAbilityVisionShowNew.lEf = WaitEntityTask_1.WaitEntityTask.Create("[GameplayAbilityVisionShow.Summon] WaitVisionSummon", s, this.cEf, -1, !1, !0), this.dEf(a, s), this._Ef = s
+            l = this.ActorComponent.ActorRotationProxy,
+            l = (i.Pitch = 0, i.Yaw = l.Yaw, i.Roll = 0, o._8n = i, o.UKn = t, o.RKn = MathUtils_1.MathUtils.NumberToLong(s), Protocol_1.Aki.Protocol.rSf.create());
+        l.DKn = o, l.AKn = MathUtils_1.MathUtils.NumberToLong(e), GameplayAbilityVisionShowNew.lEf = WaitEntityTask_1.WaitEntityTask.Create("[GameplayAbilityVisionShow.Summon] WaitVisionSummon", s, this.cEf, -1, !1, !0), this.dEf(l, s), this._Ef = s
     }
     async dEf(i, t) {
         i = await Net_1.Net.CallAsync(28196, i);
@@ -91,21 +91,22 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
         this.MAr && (this.MAr.EndTask(), this.MAr = void 0)
     }
     NZo() {
-        this.ota = TimerSystem_1.TimerSystem.Delay(() => {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底"), this.iba()
-        }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY), this.fAr?.AddCue(GameplayAbilityVisionMisc_1.SUMMON_PARTICLE_CUE_ID, {
+        let i = void 0;
+        this.fAr?.AddCue(GameplayAbilityVisionMisc_1.SUMMON_PARTICLE_CUE_ID, {
             Sync: !0,
             Instant: !0
         }), this.kQo = this.fAr.AddCue(GameplayAbilityVisionMisc_1.MATERIAL_CUE_ID, {
             EndCallback: () => {
-                TimerSystem_1.TimerSystem.Has(this.ota) && (TimerSystem_1.TimerSystem.Remove(this.ota), this.iba())
+                i && TimerSystem_1.TimerSystem.Has(i) && (TimerSystem_1.TimerSystem.Remove(i), i = void 0, this.iba())
             },
             Sync: !0
-        })
+        }), i = TimerSystem_1.TimerSystem.Delay(() => {
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底"), i = void 0, this.iba()
+        }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY)
     }
     iba() {
         var i;
-        this.ota = void 0, GameplayAbilityVisionShowNew.MZo?.Valid && ((i = BulletController_1.BulletController.CreateBulletCustomTarget(GameplayAbilityVisionShowNew.MZo.Entity, GameplayAbilityVisionMisc_1.VISION_END_BULLET, void 0)) && i.Valid && (this.TQ_ = i.Id, EventSystem_1.EventSystem.OnceWithTarget(GameplayAbilityVisionShowNew.MZo.Entity, EventDefine_1.EEventName.BulletDestroy, this.mJf)), this.SetVisionEnable(!1), this.vDr = TimerSystem_1.TimerSystem.Delay(() => {
+        GameplayAbilityVisionShowNew.MZo?.Valid && ((i = BulletController_1.BulletController.CreateBulletCustomTarget(GameplayAbilityVisionShowNew.MZo.Entity, GameplayAbilityVisionMisc_1.VISION_END_BULLET, void 0)) && i.Valid && (this.TQ_ = i.Id, EventSystem_1.EventSystem.OnceWithTarget(GameplayAbilityVisionShowNew.MZo.Entity, EventDefine_1.EEventName.BulletDestroy, this.mJf)), this.SetVisionEnable(!1), this.vDr = TimerSystem_1.TimerSystem.Delay(() => {
             EventSystem_1.EventSystem.HasWithTarget(GameplayAbilityVisionShowNew.MZo.Entity, EventDefine_1.EEventName.BulletDestroy, this.mJf) && EventSystem_1.EventSystem.RemoveWithTarget(GameplayAbilityVisionShowNew.MZo.Entity, EventDefine_1.EEventName.BulletDestroy, this.mJf), this.mEf()
         }, 5e3), this.fAr?.RemoveCueByHandle(this.kQo))
     }

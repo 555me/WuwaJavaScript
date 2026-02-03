@@ -11,6 +11,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiTickViewBase_1 = require("../../../../Ui/Base/UiTickViewBase"),
     PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem"),
+    UiLayer_1 = require("../../../../Ui/UiLayer"),
     UiManager_1 = require("../../../../Ui/UiManager"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine"),
@@ -34,7 +35,7 @@ class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
             e.IsEscViewTriggerCallBack = !1, e.FunctionMap.set(0, () => {
                 this.StopTickOnClickClose = !1
             }), e.FunctionMap.set(1, () => {
-                this.NeedTickQTE = !1, ModelManager_1.ModelManager.DrinksModel.RestartGame()
+                this.NeedTickQTE = !1, ModelManager_1.ModelManager.DrinksModel.RestartGame(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyGuideBreakFocus)
             }), e.FunctionMap.set(2, () => {
                 var e = ModelManager_1.ModelManager.DrinksModel.GetSceneController();
                 3 === ModelManager_1.ModelManager.DrinksModel.GameplayOpenWay && e.ShowNpc(), e.Destroy(!0), this.NeedShowPlayer = !0, this.CloseMe(), ModelManager_1.ModelManager.DrinksModel.GameplayIsMainQuest && ModelManager_1.ModelManager.DrinksModel.HideMainQuestNpcByEntityId()
@@ -45,7 +46,7 @@ class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
                 ModelManager_1.ModelManager.DrinksModel.BackToPrevStep()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyGuideBreakFocus)
         }, this.ryg = e => {
-            "Qteout" === e && this.QTEPanel.OnFadeSequenceEnd()
+            "RigthUIout" === e ? UiLayer_1.UiLayer.SetShowMaskLayer("DrinksGameplayView", !1) : "Qteout" === e && this.QTEPanel.OnFadeSequenceEnd()
         }, this.W8g = e => {
             "HelpView" === e && (this.StopTickOnClickClose = !1)
         }

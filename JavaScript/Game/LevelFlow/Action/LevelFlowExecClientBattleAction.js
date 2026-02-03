@@ -25,14 +25,14 @@ class LevelFlowExecClientBattleAction extends LevelFlowActionBase_1.LevelFlowAct
                 LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleHookPointSkill(this.pDe.ClientBattleOption, () => {
                     this.FinishExecute(!0)
                 }, () => {
-                    this.FinishExecute(!1)
+                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", ["ActionId", this.ActionId])
                 });
                 break;
             case "TriggerMotorSkill":
                 LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleMotorSkill(this.pDe.ClientBattleOption, () => {
                     this.FinishExecute(!0)
                 }, () => {
-                    this.FinishExecute(!1)
+                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", ["ActionId", this.ActionId])
                 });
                 break;
             case "FollowShooterSkill":

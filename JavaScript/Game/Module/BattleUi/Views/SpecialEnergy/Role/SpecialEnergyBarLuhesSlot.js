@@ -4,8 +4,20 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.SpecialEnergyBarLuhesSlot = void 0;
 const SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 class SpecialEnergyBarLuhesSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot {
-    SwitchKeyItem(e) {
-        e && (this.Config = e, this.AttributeId = e.AttributeId, this.MaxAttributeId = e.MaxAttributeId, this.RemoveEvents(), this.AddEvents(), this.OnAttributeChanged(), this.KeyItem?.SwitchToKeyInfoList(e.KeyInfoList))
+    constructor() {
+        super(...arguments), this.gWg = !1
+    }
+    SwitchKeyItem(t) {
+        t && (this.Config = t, this.KeyItem?.SetConfig(t), this.AttributeId = t.AttributeId, this.MaxAttributeId = t.MaxAttributeId, this.RemoveEvents(), this.AddEvents(), this.OnAttributeChanged(), this.ClearAllTagCountChangedCallback(), this.InitKeyEnableTag(), this.KeyItem?.SwitchToKeyInfoList(t.KeyInfoList), this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), !1))
+    }
+    SetBarState(t = !1) {
+        this.gWg = t, this.RefreshBarPercent()
+    }
+    RefreshBarPercent(t = !1) {
+        var s = this.PercentMachine.GetCurPercent(),
+            e = this.GetKeyEnable();
+        for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].UpdatePercent(s * this.SlotNum - t, this.gWg);
+        this.KeyItem?.RefreshKeyEnable(e, t)
     }
 }
 exports.SpecialEnergyBarLuhesSlot = SpecialEnergyBarLuhesSlot;

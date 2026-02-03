@@ -1612,6 +1612,12 @@
 				"IsWrapper": true,
 				"Properties": [
 					{
+						"PropertyName": "ObjectType",
+						"ObfuscationName": "ObjectType",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "bLockXRotation",
 						"ObfuscationName": "bLockXRotation",
 						"IsWrapper": true,
@@ -4694,6 +4700,24 @@
 					{
 						"PropertyName": "bIsEditorOnlyActor",
 						"ObfuscationName": "bIsEditorOnlyActor",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "bPlatformMobile",
+						"ObfuscationName": "bPlatformMobile",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "bPlatformDeskTop",
+						"ObfuscationName": "bPlatformDeskTop",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "bPlatformMac",
+						"ObfuscationName": "bPlatformMac",
 						"IsWrapper": true,
 						"IsCache": false
 					},
@@ -8230,6 +8254,12 @@
 						"IsReturnCache": false
 					},
 					{
+						"FunctionName": "SetAnimation",
+						"ObfuscationName": "SetAnimation",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "SetAllBodiesBelowSimulatePhysics",
 						"ObfuscationName": "SetAllBodiesBelowSimulatePhysics",
 						"IsWrapper": true,
@@ -10373,7 +10403,14 @@
 						"IsCache": false
 					}
 				],
-				"Functions": []
+				"Functions": [
+					{
+						"FunctionName": "GetPlayLength",
+						"ObfuscationName": "GetPlayLength",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
 			},
 			{
 				"ClassPathName": "/Script/Engine.AnimMontage",
@@ -12746,6 +12783,12 @@
 					{
 						"FunctionName": "Conv_TransformDoubleToTransform",
 						"ObfuscationName": "Conv_TransformDoubleToTransform",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Conv_IntVectorToVector",
+						"ObfuscationName": "Conv_IntVectorToVector",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -20037,6 +20080,30 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorAssetLibrary",
+				"JsName": "EditorAssetLibrary",
+				"ObfuscationName": "EditorAssetLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorDialogLibrary",
+				"JsName": "EditorDialogLibrary",
+				"ObfuscationName": "EditorDialogLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorLevelLibrary",
+				"JsName": "EditorLevelLibrary",
+				"ObfuscationName": "EditorLevelLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroInput.BasePlayerController",
 				"JsName": "BasePlayerController",
 				"ObfuscationName": "BasePlayerController",
@@ -25824,30 +25891,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorAssetLibrary",
-				"JsName": "EditorAssetLibrary",
-				"ObfuscationName": "EditorAssetLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorDialogLibrary",
-				"JsName": "EditorDialogLibrary",
-				"ObfuscationName": "EditorDialogLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorLevelLibrary",
-				"JsName": "EditorLevelLibrary",
-				"ObfuscationName": "EditorLevelLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
 				"ClassPathName": "/Script/KuroAI.BTComposite_Random",
 				"JsName": "BTComposite_Random",
 				"ObfuscationName": "BTComposite_Random",
@@ -27316,6 +27359,12 @@
 					{
 						"FunctionName": "SetGameThreadAffinity",
 						"ObfuscationName": "SetGameThreadAffinity",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetConsoleVariableWithCurrentPriority_Int",
+						"ObfuscationName": "SetConsoleVariableWithCurrentPriority_Int",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -30518,6 +30567,27 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/TapUpdate.TapUpdateStaticLibrary",
+				"JsName": "TapUpdateStaticLibrary",
+				"ObfuscationName": "TapUpdateStaticLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "UpdateGame",
+						"ObfuscationName": "UpdateGame",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Init",
+						"ObfuscationName": "Init",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/KuroGameScreenshot.GameScreenshotTask",
 				"JsName": "GameScreenshotTask",
 				"ObfuscationName": "GameScreenshotTask",
@@ -31139,27 +31209,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/TapUpdate.TapUpdateStaticLibrary",
-				"JsName": "TapUpdateStaticLibrary",
-				"ObfuscationName": "TapUpdateStaticLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "UpdateGame",
-						"ObfuscationName": "UpdateGame",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Init",
-						"ObfuscationName": "Init",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/ExcelTools.WorkBook",
 				"JsName": "WorkBook",
 				"ObfuscationName": "WorkBook",
@@ -31483,45 +31532,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/Sharphereal.CSharpBlueprintFunctionLibrary",
-				"JsName": "CSharpBlueprintFunctionLibrary",
-				"ObfuscationName": "CSharpBlueprintFunctionLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "InitializeMonoEnvironment",
-						"ObfuscationName": "InitializeMonoEnvironment",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "HasSharpherealModuleStartup",
-						"ObfuscationName": "HasSharpherealModuleStartup",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "HasSharpherealModuleGreyBoxHit",
-						"ObfuscationName": "HasSharpherealModuleGreyBoxHit",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "HasCSharpEnvironmentInitialized",
-						"ObfuscationName": "HasCSharpEnvironmentInitialized",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CallCSharpFunction",
-						"ObfuscationName": "CallCSharpFunction",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/SMSystem.SMStateInstance_Base",
 				"JsName": "SMStateInstance_Base",
 				"ObfuscationName": "SMStateInstance_Base",
@@ -31706,6 +31716,201 @@
 					}
 				],
 				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/Sharphereal.CSharpBlueprintFunctionLibrary",
+				"JsName": "CSharpBlueprintFunctionLibrary",
+				"ObfuscationName": "CSharpBlueprintFunctionLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "InitializeMonoEnvironment",
+						"ObfuscationName": "InitializeMonoEnvironment",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "HasSharpherealModuleStartup",
+						"ObfuscationName": "HasSharpherealModuleStartup",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "HasSharpherealModuleGreyBoxHit",
+						"ObfuscationName": "HasSharpherealModuleGreyBoxHit",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "HasCSharpEnvironmentInitialized",
+						"ObfuscationName": "HasCSharpEnvironmentInitialized",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CallCSharpFunction",
+						"ObfuscationName": "CallCSharpFunction",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/ReactUMG.ReactWidget",
+				"JsName": "ReactWidget",
+				"ObfuscationName": "ReactWidget",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveChild",
+						"ObfuscationName": "RemoveChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddChild",
+						"ObfuscationName": "AddChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/ReactUMG.UMGManager",
+				"JsName": "UMGManager",
+				"ObfuscationName": "UMGManager",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SynchronizeWidgetProperties",
+						"ObfuscationName": "SynchronizeWidgetProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SynchronizeSlotProperties",
+						"ObfuscationName": "SynchronizeSlotProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CreateWidget",
+						"ObfuscationName": "CreateWidget",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroPushSdk.KuroPushObject",
+				"JsName": "KuroPushObject",
+				"ObfuscationName": "KuroPushObject",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "PushSdkMessageBluePrintDelegate",
+						"ObfuscationName": "PushSdkMessageBluePrintDelegate",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "AllowedNotificationsDelegate",
+						"ObfuscationName": "AllowedNotificationsDelegate",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/KuroPushSdk.KuroPushSdkStaticLibrary",
+				"JsName": "KuroPushSdkStaticLibrary",
+				"ObfuscationName": "KuroPushSdkStaticLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "TurnOnPush",
+						"ObfuscationName": "TurnOnPush",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "TurnOffPush",
+						"ObfuscationName": "TurnOffPush",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "StartPushSdk",
+						"ObfuscationName": "StartPushSdk",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetTag",
+						"ObfuscationName": "SetTag",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ResetBudge",
+						"ObfuscationName": "ResetBudge",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "RegistRemoteNotification",
+						"ObfuscationName": "RegistRemoteNotification",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "PushLocalNotification",
+						"ObfuscationName": "PushLocalNotification",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "OpenNotification",
+						"ObfuscationName": "OpenNotification",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsPushTurnOn",
+						"ObfuscationName": "IsPushTurnOn",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Init",
+						"ObfuscationName": "Init",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetPushObject",
+						"ObfuscationName": "GetPushObject",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetClientId",
+						"ObfuscationName": "GetClientId",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AreNotificationEnable",
+						"ObfuscationName": "AreNotificationEnable",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
 			},
 			{
 				"ClassPathName": "/Script/KuroEditorThumbnail.KuroThumbnailLibrary",
@@ -32409,162 +32614,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/KuroPushSdk.KuroPushObject",
-				"JsName": "KuroPushObject",
-				"ObfuscationName": "KuroPushObject",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "PushSdkMessageBluePrintDelegate",
-						"ObfuscationName": "PushSdkMessageBluePrintDelegate",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "AllowedNotificationsDelegate",
-						"ObfuscationName": "AllowedNotificationsDelegate",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroPushSdk.KuroPushSdkStaticLibrary",
-				"JsName": "KuroPushSdkStaticLibrary",
-				"ObfuscationName": "KuroPushSdkStaticLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "TurnOnPush",
-						"ObfuscationName": "TurnOnPush",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "TurnOffPush",
-						"ObfuscationName": "TurnOffPush",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "StartPushSdk",
-						"ObfuscationName": "StartPushSdk",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetTag",
-						"ObfuscationName": "SetTag",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ResetBudge",
-						"ObfuscationName": "ResetBudge",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "RegistRemoteNotification",
-						"ObfuscationName": "RegistRemoteNotification",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "PushLocalNotification",
-						"ObfuscationName": "PushLocalNotification",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "OpenNotification",
-						"ObfuscationName": "OpenNotification",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "IsPushTurnOn",
-						"ObfuscationName": "IsPushTurnOn",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Init",
-						"ObfuscationName": "Init",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetPushObject",
-						"ObfuscationName": "GetPushObject",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetClientId",
-						"ObfuscationName": "GetClientId",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AreNotificationEnable",
-						"ObfuscationName": "AreNotificationEnable",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/ReactUMG.ReactWidget",
-				"JsName": "ReactWidget",
-				"ObfuscationName": "ReactWidget",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveChild",
-						"ObfuscationName": "RemoveChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddChild",
-						"ObfuscationName": "AddChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/ReactUMG.UMGManager",
-				"JsName": "UMGManager",
-				"ObfuscationName": "UMGManager",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SynchronizeWidgetProperties",
-						"ObfuscationName": "SynchronizeWidgetProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SynchronizeSlotProperties",
-						"ObfuscationName": "SynchronizeSlotProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CreateWidget",
-						"ObfuscationName": "CreateWidget",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/RawInput.RawInputFunctionLibrary",
 				"JsName": "RawInputFunctionLibrary",
 				"ObfuscationName": "RawInputFunctionLibrary",
@@ -33093,6 +33142,21 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
+				"JsName": "KuroAutomationBlueprintLibrary",
+				"ObfuscationName": "KuroAutomationBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "CallMemoryOverrun",
+						"ObfuscationName": "CallMemoryOverrun",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/LGUIEditor.LGUIEditorBPLibrary",
 				"JsName": "LGUIEditorBPLibrary",
 				"ObfuscationName": "LGUIEditorBPLibrary",
@@ -33144,21 +33208,6 @@
 					{
 						"FunctionName": "AddComponentToActor",
 						"ObfuscationName": "AddComponentToActor",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
-				"JsName": "KuroAutomationBlueprintLibrary",
-				"ObfuscationName": "KuroAutomationBlueprintLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "CallMemoryOverrun",
-						"ObfuscationName": "CallMemoryOverrun",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -33414,6 +33463,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
+				"JsName": "FileSystemOperation",
+				"ObfuscationName": "FileSystemOperation",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroEditorRuntime.CommandService",
@@ -35145,6 +35202,12 @@
 						"ObfuscationName": "MoveDistanceThreshold",
 						"IsWrapper": true,
 						"IsCache": false
+					},
+					{
+						"PropertyName": "SceneSegments",
+						"ObfuscationName": "SceneSegments",
+						"IsWrapper": true,
+						"IsCache": false
 					}
 				],
 				"Functions": [
@@ -35491,14 +35554,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
-				"JsName": "FileSystemOperation",
-				"ObfuscationName": "FileSystemOperation",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/StreamlineDLSSGBlueprint.StreamlineLibraryDLSSG",
@@ -61943,6 +61998,87 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Game/Aki/TypeScript/Game/AnimNotifyState/TsAnimNotifyStateDrinksTalk.TsAnimNotifyStateDrinksTalk_C",
+				"JsName": "TsAnimNotifyStateDrinksTalk",
+				"ObfuscationName": "TsAnimNotifyStateDrinksTalk",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "bIsTick",
+						"ObfuscationName": "bIsTick",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "bUseSocketPosition",
+						"ObfuscationName": "bUseSocketPosition",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "AttachTimeLength",
+						"ObfuscationName": "AttachTimeLength",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "ActorTag",
+						"ObfuscationName": "ActorTag",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "AttachSocketName",
+						"ObfuscationName": "AttachSocketName",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "bIsPlayAnimSeq",
+						"ObfuscationName": "bIsPlayAnimSeq",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "BatchSocketName",
+						"ObfuscationName": "BatchSocketName",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "AnimSeq",
+						"ObfuscationName": "AnimSeq",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "HighCurve",
+						"ObfuscationName": "HighCurve",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "MPCObject",
+						"ObfuscationName": "MPCObject",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "IsAttach",
+						"ObfuscationName": "IsAttach",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "CupActor",
+						"ObfuscationName": "CupActor",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Game/Aki/TypeScript/Game/AnimNotifyState/TsAnimNotifyStateEnableAimIK.TsAnimNotifyStateEnableAimIK_C",
 				"JsName": "TsAnimNotifyStateEnableAimIK",
 				"ObfuscationName": "TsAnimNotifyStateEnableAimIK",
@@ -72349,6 +72485,12 @@
 				"IsWrapper": true,
 				"Properties": [
 					{
+						"PropertyName": "Liquid",
+						"ObfuscationName": "Liquid",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
 						"PropertyName": "MainColorPalette",
 						"ObfuscationName": "MainColorPalette",
 						"IsWrapper": true,
@@ -72573,6 +72715,24 @@
 					{
 						"PropertyName": "DrinkBatchPosOnLiquid02",
 						"ObfuscationName": "DrinkBatchPosOnLiquid02",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "UseLiquidSocketPosition",
+						"ObfuscationName": "UseLiquidSocketPosition",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "IsTick",
+						"ObfuscationName": "IsTick",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "BatchSocketName",
+						"ObfuscationName": "BatchSocketName",
 						"IsWrapper": true,
 						"IsCache": false
 					}

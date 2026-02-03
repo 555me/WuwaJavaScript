@@ -30,7 +30,8 @@ const cpp_1 = require("cpp"),
     PlotSwitchSubLevel_1 = require("./PlotSwitchSubLevel"),
     PlotAspectTransformView_1 = require("./PlotView/PlotAspectTransformView"),
     PlotViewManager_1 = require("./PlotView/PlotViewManager"),
-    SequenceController_1 = require("./Sequence/SequenceController");
+    SequenceController_1 = require("./Sequence/SequenceController"),
+    SKIN_UNIFORM = 2e3;
 class PlotController extends UiControllerBase_1.UiControllerBase {
     static OnInit() {
         return this.EYi = !1, ResourceSystem_1.ResourceSystem.LoadAsync(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotGoBattleMaterialPath, UE.PD_CharacterControllerData_C, e => {
@@ -209,9 +210,9 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
             if (!r) return this.EndInteraction(), !1;
             if (!r.IsPawnInteractive()) return this.EndInteraction(), !1;
             ModelManager_1.ModelManager.PlotModel.CurrentInteractEntity = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "设置当前交互目标", ["EntityId", e]), EventSystem_1.EventSystem.EmitWithTarget(o.Entity, EventDefine_1.EEventName.OnInteractPlotStart);
-            const l = r.GetInteractController();
-            ModelManager_1.ModelManager.PlotModel.InteractController = l, this.OpenPlotView("PlotView", e => {
-                t && e && ModelManager_1.ModelManager.PlotModel.IsInInteraction && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TriggerPlotInteraction, l), e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotInteractViewOpen) : this.EndInteraction()
+            const a = r.GetInteractController();
+            ModelManager_1.ModelManager.PlotModel.InteractController = a, this.OpenPlotView("PlotView", e => {
+                t && e && ModelManager_1.ModelManager.PlotModel.IsInInteraction && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TriggerPlotInteraction, a), e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotInteractViewOpen) : this.EndInteraction()
             })
         } else this.EndInteraction(), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 17, "交互目标为空");
         return !0
@@ -321,19 +322,25 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestChangeRole() {
         let e = -1;
-        for (const o of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0)) {
-            var t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(o.GetConfigId);
+        for (const r of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0)) {
+            var t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r.GetConfigId);
             if (t)
-                if (ModelManager_1.ModelManager.RoleModel.IsMainRole(t))
-                    if (void 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:性别信息丢失", ["id", o.GetCreatureDataId()]);
-                    else if (ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(t)?.Gender !== ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非对应性别主角", ["id", o.GetCreatureDataId()]);
-            else {
-                if (!o.IsDead()) {
-                    e = o.GetCreatureDataId();
-                    break
-                }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角角色已死亡", ["id", o.GetCreatureDataId()])
-            } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非主角角色", ["id", o.GetCreatureDataId()])
+                if (ModelManager_1.ModelManager.RoleModel.IsMainRole(t)) {
+                    var o = ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(r.GetConfigId) ? ModelManager_1.ModelManager.RoleModel.GetRoleRobotData(r.GetConfigId) : ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(r.GetConfigId);
+                    if (o) {
+                        o = o.GetRoleSkinId();
+                        if (ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(o).GetRoleSkinConfig().GroupId === SKIN_UNIFORM) continue
+                    }
+                    if (void 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:性别信息丢失", ["id", r.GetCreatureDataId()]);
+                    else if (ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(t)?.Gender !== ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非对应性别主角", ["id", r.GetCreatureDataId()]);
+                    else {
+                        if (!r.IsDead()) {
+                            e = r.GetCreatureDataId();
+                            break
+                        }
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角角色已死亡", ["id", r.GetCreatureDataId()])
+                    }
+                } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非主角角色", ["id", r.GetCreatureDataId()])
         } - 1 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角ID不存在", ["id", e]) : ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(e, {
             GoBattleInvincible: !0,
             CanUseGoBattleSkill: !1

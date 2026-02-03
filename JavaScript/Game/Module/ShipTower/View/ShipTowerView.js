@@ -226,7 +226,7 @@ class ShipTowerView extends UiViewBase_1.UiViewBase {
         await Promise.all(t.map(async t => {
             var i = this.GetItem(s++),
                 e = new(stageTypeMap.get(t.StageType));
-            await e.Init(i, t), this.OA_.set(t.Id, e), this.hpt.push(e)
+            await e.Init(i, t.Id), this.OA_.set(t.Id, e), this.hpt.push(e)
         }))
     }
     NW_() {

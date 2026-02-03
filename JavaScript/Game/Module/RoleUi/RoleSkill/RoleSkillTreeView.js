@@ -18,7 +18,7 @@ const UE = require("ue"),
 class RoleSkillTreeView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this.d1o = void 0, this.kWd = void 0, this.dFe = 0, this.Z0m = new RoleSkillDefine_1.RoleSkillTreeInfoViewData, this.eCm = -1, this.Kco = e => {
-            this.kWd.PlayItemSequence("ChangeRole"), this.wdo(e)
+            this.kWd.PlayItemSequence("ChangeRole"), this.wdo(e), this.kWd?.SetSkillBranchTipsVisible(!1)
         }, this.Qco = () => {
             this.kWd.PlayItemSequence("MoveLeft"), this.kWd.CancelToggleSelect(), this.Ado(!0), this.eCm = -1
         }, this.Pdo = () => {
@@ -66,7 +66,7 @@ class RoleSkillTreeView extends UiTabViewBase_1.UiTabViewBase {
         this.wdo(e), (UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor().Model?.CheckGetComponent(3))?.SetLoadingOpen(!1)
     }
     OnBeforeHide() {
-        UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && (UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor().Model?.CheckGetComponent(3))?.SetLoadingOpen(!0)
+        UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && (UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor().Model?.CheckGetComponent(3))?.SetLoadingOpen(!0), this.kWd?.SetSkillBranchTipsVisible(!1)
     }
     OnAfterShow() {
         var e = new LogReportDefine_1.RoleSkillTreeLogEvent;

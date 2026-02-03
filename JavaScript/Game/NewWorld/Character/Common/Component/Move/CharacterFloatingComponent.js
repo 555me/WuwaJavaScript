@@ -39,7 +39,8 @@ const ue_1 = require("ue"),
     WATER_TRACE_DEPTH = 550,
     TRACE_ERROR_THRESHOLD = 3,
     DEFAULT_DA_PATH = "/Game/Aki/Character/Role/FemaleZ2/AimisiGD/Data/DA_FloatingMovementConfig.DA_FloatingMovementConfig",
-    emptyArray = [];
+    emptyArray = [],
+    beHitMoveStateList = [CharacterUnifiedStateTypes_1.ECharMoveState.KnockDown, CharacterUnifiedStateTypes_1.ECharMoveState.Parry, CharacterUnifiedStateTypes_1.ECharMoveState.SoftKnock, CharacterUnifiedStateTypes_1.ECharMoveState.HeavyKnock, CharacterUnifiedStateTypes_1.ECharMoveState.KnockUp, CharacterUnifiedStateTypes_1.ECharMoveState.Captured];
 class MovementStateConfig {
     constructor() {
         this.Mode = 0, this.MovementTagList = [], this.BannedMovementTagList = [], this.MoveTagList = [], this.StandTagList = []
@@ -90,7 +91,10 @@ class FloatingBaseState extends StateBase_1.StateBase {
         return !!super.CanChangeFrom(t) && this.CanContiuneState()
     }
     OnEnterInternal() {
-        this.Owner.FloatingMoveType = this.State, this.Owner.StateComp.SetMoveState(this.GetMoveState()), this.AddTagList(), CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换至状态", ["EntityId", this.Owner.Entity.Id], ["State", this.Owner.GetStateName(this.State)])
+        this.Owner.FloatingMoveType = this.State, this.SetMoveState(), this.AddTagList(), CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换至状态", ["EntityId", this.Owner.Entity.Id], ["State", this.Owner.GetStateName(this.State)])
+    }
+    SetMoveState() {
+        this.Owner.StateComp.SetMoveState(this.GetMoveState())
     }
     GetMoveState() {
         return CharacterUnifiedStateTypes_1.ECharMoveState.Other
@@ -151,6 +155,9 @@ class FloatingBaseState extends StateBase_1.StateBase {
 class DefaultState extends FloatingBaseState {
     OnEnterInternal() {
         super.OnEnterInternal(), this.Owner.DetectFloor(), this.Owner.CheckGround()
+    }
+    SetMoveState() {
+        beHitMoveStateList.includes(this.Owner.StateComp.MoveState) || this.Owner.StateComp.SetMoveState(this.GetMoveState())
     }
     GetMoveState() {
         return CharacterUnifiedStateTypes_1.ECharMoveState.Other
@@ -260,7 +267,7 @@ class WalkState extends FloatingBaseState {
         super.OnEnterInternal(), this.Owner.DetectFloor(), this.Owner.CheckGround()
     }
     GetMoveState() {
-        return CharacterUnifiedStateTypes_1.ECharMoveState.Walk
+        return CharacterUnifiedStateTypes_1.ECharMoveState.FloatingGround
     }
     GetInStateConfigTagList() {
         return this.Owner.Config.WalkMoveModeConfig.MovementTagList
@@ -283,7 +290,7 @@ class WalkState extends FloatingBaseState {
 }
 let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterFloatingComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.InFloatingState = !1, this.InLockTargetState = !1, this.SpeedInternal = 0, this.IsSprintMove = !1, this.FloatingMoveMixInternal = 1, this.FloatingSpeedMixInternal = 1, this.FloatingMoveType = 0, this.HadFloatingMoveInput = !1, this.HasFloatingMoveInput = !1, this.IsOnWater = !1, this.WaterDist = 0, this.CurrentFloor = void 0, this.HitFloorNonFloor = !1, this.HitFloorDist = 0, this.IsNearGround = !1, this.NearGroundDist = 0, this.IsOnGround = !1, this.HasGroundTag = !1, this.HasAirTag = !1, this.WasNearGround = !1, this.WasNearGroundDist = 0, this.WasOnGround = !1, this.Config = void 0, this.TagComp = void 0, this.MoveComp = void 0, this.ActorComp = void 0, this.AnimComp = void 0, this.StateComp = void 0, this.TimeScaleComp = void 0, this.Lle = void 0, this.vsg = COMPONENT_DISABLE_KEY, this.MoveDelta = Vector_1.Vector.Create(), this.TempVector = Vector_1.Vector.Create(), this.TempVector2 = Vector_1.Vector.Create(), this.TempVector3 = Vector_1.Vector.Create(), this.TempInputDirection = Vector_1.Vector.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.qPf = () => {
+        super(...arguments), this.InFloatingState = !1, this.InLockTargetState = !1, this.SpeedInternal = 0, this.IsSprintMove = !1, this.FloatingMoveMixInternal = 1, this.FloatingSpeedMixInternal = 1, this.FloatingMoveType = 0, this.HadFloatingMoveInput = !1, this.HasFloatingMoveInput = !1, this.IsOnWater = !1, this.WaterDist = 0, this.CurrentFloor = void 0, this.CurrentBase = void 0, this.HitFloorNonFloor = !1, this.HitFloorDist = 0, this.IsNearGround = !1, this.NearGroundDist = 0, this.IsOnGround = !1, this.HasGroundTag = !1, this.HasAirTag = !1, this.WasNearGround = !1, this.WasNearGroundDist = 0, this.WasOnGround = !1, this.Config = void 0, this.TagComp = void 0, this.MoveComp = void 0, this.ActorComp = void 0, this.AnimComp = void 0, this.StateComp = void 0, this.TimeScaleComp = void 0, this.CreatureDataComp = void 0, this.Lle = void 0, this.vsg = COMPONENT_DISABLE_KEY, this.MoveDelta = Vector_1.Vector.Create(), this.TempVector = Vector_1.Vector.Create(), this.TempVector2 = Vector_1.Vector.Create(), this.TempVector3 = Vector_1.Vector.Create(), this.TempInputDirection = Vector_1.Vector.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.qPf = () => {
             var t;
             this.StateComp?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Floating && this.MoveComp?.ActorComp?.Actor.KuroSetMovementMode({
                 Mode: 6,
@@ -293,10 +300,13 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         }, this.DVr = (t, i) => {
             this.InFloatingState && (i === CharacterUnifiedStateTypes_1.ECharPositionState.Floating ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Floating"], ["Reason", "PositionState进入Floating"], ["oldPositionState", t]), this.UPg()) : t === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "None"], ["Reason", "PositionState离开Floating"], ["newPositionState", i]), this.jUg()), this.ClearCacheInputDirect())
         }, this.P3r = (t, i) => {
-            i !== CharacterUnifiedStateTypes_1.ECharMoveState.Floating && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Rise && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Drop && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "None"], ["Reason", "UnifiedMoveState不是Flotaing/Rise/Drop/Walk"], ["newMoveState", i]), this.jUg())
+            this.InFloatingState && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Floating && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Rise && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Drop && i !== CharacterUnifiedStateTypes_1.ECharMoveState.FloatingGround && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "None"], ["Reason", "UnifiedMoveState不是Flotaing/Rise/Drop/Walk"], ["newMoveState", i]), this.jUg())
         }, this.I3r = t => {
             var i;
-            t?.Valid && (i = t.GetComponent(186))?.Valid && (t = t.GetComponent(39))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["PositionState", i.PositionState], ["Reason", "动作继承"]), this.StateComp.SetPositionState(i.PositionState)) : t.IsNearGround || (this.StateComp.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.Air), this.StateComp.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Other)))
+            t?.Valid && (i = t.GetComponent(186))?.Valid && (t = t.GetComponent(39))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["PositionState", i.PositionState], ["Reason", "动作继承"]), this.StateComp.SetPositionState(i.PositionState)) : t.IsNearGround || this.MoveComp?.ActorComp?.Actor.KuroSetMovementMode({
+                Mode: 3,
+                Context: "[CharacterFloatingComponent.OnStateInherit] Falling"
+            }))
         }, this.j5g = () => {
             this.InFloatingState && (this.DetectFloor(), this.CheckGround())
         }, this.oGr = (t, i) => {
@@ -340,7 +350,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         return !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(3), this.MoveComp = this.Entity.GetComponent(189), this.StateComp = this.Entity.GetComponent(186), this.TagComp = this.Entity.GetComponent(217), this.AnimComp = this.Entity.GetComponent(188), this.TimeScaleComp = this.Entity.GetComponent(190), this.WPf(), this.Lng(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.P3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable, this.j5g), this.vsg = this.Disable("悬浮组件默认禁用"), !0
+        return this.ActorComp = this.Entity.GetComponent(3), this.MoveComp = this.Entity.GetComponent(189), this.StateComp = this.Entity.GetComponent(186), this.TagComp = this.Entity.GetComponent(217), this.AnimComp = this.Entity.GetComponent(188), this.TimeScaleComp = this.Entity.GetComponent(190), this.CreatureDataComp = this.Entity.GetComponent(0), this.CreatureDataComp?.Valid && ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataComp.GetPlayerId() && (this.WPf(), this.Lng(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.P3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable, this.j5g)), this.vsg = this.Disable("悬浮组件默认禁用"), !0
     }
     OnEnable() {
         CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Floating"], ["Reason", "OnEnable"]), this.UPg(!0), this.ClearCacheInputDirect(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.oGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene)
@@ -349,7 +359,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         this.ClearCacheInputDirect(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.oGr) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.oGr), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene)
     }
     OnEnd() {
-        return this.Lle = void 0, this.bng?.EndTask(), this.Rng?.EndTask(), this.jPf?.EndTask(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.P3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable, this.j5g), !0
+        return this.ActorComp?.IsAutonomousProxy && (this.Lle = void 0, this.bng?.EndTask(), this.Rng?.EndTask(), this.jPf?.EndTask(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.P3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable, this.j5g)), !0
     }
     EnableFloating(t) {
         this.InFloatingState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 57, "[悬浮模式]重复进入", ["daPath", t]) : (this.InFloatingState = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[悬浮模式][总开关]进入悬浮模式", ["daPath", t]), this.Vi(t, this.qPf))
@@ -389,7 +399,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
     }
     OPf() {
         var t = this.IsOnGround || this.IsNearGround;
-        this.ReleaseGroundTag(), this.IsOnWater = !1, this.IsOnGround = !1, this.IsNearGround = !1, this.StateComp?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (t ? this.ActorComp?.Actor.KuroSetMovementMode({
+        this.ReleaseGroundTag(), this.IsOnWater = !1, this.IsOnGround = !1, this.IsNearGround = !1, this.CurrentBase = void 0, this.StateComp?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (t ? this.ActorComp?.Actor.KuroSetMovementMode({
             Mode: 1,
             Context: "[CharacterFloatingComponent.Leave] Walking"
         }) : this.MoveComp?.ActorComp?.Actor.KuroSetMovementMode({
@@ -402,7 +412,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         return !!t && ModelManager_1.ModelManager.InputDistributeModel.IsActionInPress(t)
     }
     OnTick(t) {
-        this.HasFloatingMoveInput = !1, this.InFloatingState && this.Config && this.ActorComp && this.MoveComp && this.TagComp && this.AnimComp && this.StateComp && this.TimeScaleComp && this.Lle ? 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_UP_TO_WALK_ON_WATER || this.StateComp.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface ? (this.$in(), this.J6g()) : 3 === this.MoveComp.CharacterMovement.MovementMode ? (this.jUg(), this.J6g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[悬浮模式][总开关]地面状态进入悬浮模式", ["entityId", this.Entity.Id]), this.qPf(), this.J6g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (this.$in(), this.J6g(), this.Lle.Update(t * this.TimeScaleComp.CurrentTimeScale * this.ActorComp.TimeDilation * MathUtils_1.MathUtils.MillisecondToSecond)) : this.J6g()
+        this.HasFloatingMoveInput = !1, this.InFloatingState && this.Config && this.ActorComp && this.MoveComp?.Active && this.TagComp && this.AnimComp && this.StateComp && this.TimeScaleComp && this.CreatureDataComp && this.Lle ? 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_UP_TO_WALK_ON_WATER || this.StateComp.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface ? (this.$in(), this.J6g()) : 3 === this.MoveComp.CharacterMovement.MovementMode ? (this.jUg(), this.J6g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[悬浮模式][总开关]地面状态进入悬浮模式", ["entityId", this.Entity.Id]), this.qPf(), this.J6g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (this.$in(), this.J6g(), this.Lle.Update(t * this.TimeScaleComp.CurrentTimeScale * this.ActorComp.TimeDilation * MathUtils_1.MathUtils.MillisecondToSecond)) : this.J6g()
     }
     UpdateMove(t, i) {
         i.DeepCopy(this.ActorComp.InputDirectProxy), this.TempInputDirection.DeepCopy(i), i.MultiplyEqual(this.SpeedInternal * t)
@@ -412,11 +422,11 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
     }
     CloseToGround(t) {
         var i;
-        this.TagComp.HasAnyTag(this.Config.ForbidCloseToGroundTagList) || (i = Math.min(this.WaterDist, this.HitFloorDist)) > TRACE_ERROR_THRESHOLD && i < this.Config.CloseToGroundHeight && (i = i < this.ActorComp.ScaledRadius ? this.ActorComp.ScaledRadius : i, this.TempVector2.DeepCopy(this.MoveComp.GravityDirect), this.TempVector2.MultiplyEqual(i), this.TempVector2.AdditionEqual(this.ActorComp.ActorLocationProxy), this.TempVector.DeepCopy(this.ActorComp.ActorLocationProxy), MathUtils_1.MathUtils.VectorInterpTo(this.TempVector, this.TempVector2, t, 3, this.TempVector3), this.TempVector3.Subtraction(this.TempVector, this.TempVector2), this.MoveDelta.AdditionEqual(this.TempVector2))
+        this.TagComp.HasAnyTag(this.Config.ForbidCloseToGroundTagList) || (i = this.GetFloorDistance(), (i = Math.min(this.WaterDist, i)) > TRACE_ERROR_THRESHOLD && i < this.Config.CloseToGroundHeight && (this.TempVector2.DeepCopy(this.MoveComp.GravityDirect), this.TempVector2.MultiplyEqual(i), this.TempVector2.AdditionEqual(this.ActorComp.ActorLocationProxy), this.TempVector.DeepCopy(this.ActorComp.ActorLocationProxy), MathUtils_1.MathUtils.VectorInterpTo(this.TempVector, this.TempVector2, t, 3, this.TempVector3), this.TempVector3.Subtraction(this.TempVector, this.TempVector2), this.MoveDelta.AdditionEqual(this.TempVector2)))
     }
     CheckGround() {
         var t = this.GetFloorDistance();
-        this.IsNearGround = t < this.Config.AirCriticalHeight, this.NearGroundDist = this.IsNearGround ? t : -1, this.IsNearGround && !this.TagComp?.HasTag(-1267021124) ? this.TagComp?.AddTag(-1267021124) : !this.IsNearGround && this.TagComp?.HasTag(-1267021124) && this.TagComp?.RemoveTag(-1267021124), this.IsOnWater = this.WaterDist < TRACE_ERROR_THRESHOLD, this.IsOnGround = t < TRACE_ERROR_THRESHOLD, this.IsOnGround ? (this.HasGroundTag && this.TagComp?.HasTag(-1898186757) || (this.TagComp?.AddTag(-1898186757), this.HasGroundTag = !0), this.HasAirTag && this.TagComp?.HasTag(40422668) && (this.TagComp?.RemoveTag(40422668), this.HasAirTag = !1)) : (this.IsOnWater || this.HasAirTag && this.TagComp?.HasTag(40422668) || (this.TagComp?.AddTag(40422668), this.HasAirTag = !0), this.HasGroundTag && this.TagComp?.HasTag(-1898186757) && (this.TagComp?.RemoveTag(-1898186757), this.HasGroundTag = !1)), this.HitFloorDist >= this.Config.CloseToGroundHeight ? this.TagComp.HasTag(1208529032) && this.TagComp.RemoveTag(1208529032) : this.TagComp.HasTag(1208529032) || this.TagComp.AddTag(1208529032)
+        this.IsNearGround = t < this.Config.AirCriticalHeight, this.NearGroundDist = this.IsNearGround ? t : -1, this.IsNearGround && !this.TagComp?.HasTag(-1267021124) ? this.TagComp?.AddTag(-1267021124) : !this.IsNearGround && this.TagComp?.HasTag(-1267021124) && this.TagComp?.RemoveTag(-1267021124), this.IsOnWater = this.WaterDist < TRACE_ERROR_THRESHOLD, this.IsOnGround = t < TRACE_ERROR_THRESHOLD, this.IsOnGround ? (this.HasGroundTag && this.TagComp?.HasTag(-1898186757) || (this.TagComp?.AddTag(-1898186757), this.HasGroundTag = !0), this.HasAirTag && this.TagComp?.HasTag(40422668) && (this.TagComp?.RemoveTag(40422668), this.HasAirTag = !1)) : (this.IsOnWater || this.HasAirTag && this.TagComp?.HasTag(40422668) || (this.TagComp?.AddTag(40422668), this.HasAirTag = !0), this.HasGroundTag && this.TagComp?.HasTag(-1898186757) && (this.TagComp?.RemoveTag(-1898186757), this.HasGroundTag = !1)), t >= this.Config.CloseToGroundHeight ? this.TagComp.HasTag(1208529032) && this.TagComp.RemoveTag(1208529032) : this.TagComp.HasTag(1208529032) || this.TagComp.AddTag(1208529032)
     }
     ReleaseGroundTag() {
         this.IsNearGround && this.TagComp?.HasTag(-1267021124) && this.TagComp?.RemoveTag(-1267021124), this.IsNearGround = !1, this.HasAirTag && this.TagComp?.HasTag(40422668) && this.TagComp?.RemoveTag(40422668), this.HasAirTag = !1, this.HasGroundTag && this.TagComp?.HasTag(-1898186757) && this.TagComp?.RemoveTag(-1898186757), this.HasGroundTag = !1
@@ -431,16 +441,16 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         i.IsNearlyZero() || (e = this.ActorComp.ActorUpProxy, s = this.Config.TurnSpeedDeg, Vector_1.Vector.VectorPlaneProject(this.ActorComp.ActorForwardProxy, this.MoveComp.GravityDirect, this.TempVector), this.TempVector.IsNearlyZero() ? MathUtils_1.MathUtils.LookRotationForwardFirst(i, e, this.TempRotator) : (this.TempVector.Normalize(), i = MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(this.TempVector, i, e), s = s * t * 2, t = MathUtils_1.MathUtils.Clamp(Math.abs(i) / 180, 0, 1), t = MathUtils_1.MathUtils.LerpCubic(0, 1.2, 1, .8, t), t = MathUtils_1.MathUtils.RangeClamp(t, 0, 1, .1, 1), s = Math.min(Math.abs(i), s * t), t = Math.sign(i) * s, this.TempVector.RotateAngleAxis(t, e, this.TempVector), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector, e, this.TempRotator)), this.ActorComp.SetActorRotation(this.TempRotator.ToUeRotator(), "RailSlide.TangentRotator1", !1), this.ActorComp.SetInputFacing(this.ActorComp.ActorForwardProxy))
     }
     DetectFloor() {
-        return this.Kjg(), this.ActorComp.RefreshCurrentFloor(), this.CurrentFloor = this.MoveComp.CharacterMovement.CurrentFloor, this.CurrentFloor && (this.CurrentFloor.HitResult?.Actor)?.IsValid() && !(!this.CurrentFloor.bWalkableFloor || this.CurrentFloor.FloorDist >= TRACE_ERROR_THRESHOLD) || this.UVg()
+        return this.Kjg(), this.ActorComp.RefreshCurrentFloor(), this.CurrentFloor = this.MoveComp.CharacterMovement.CurrentFloor, this.k$g(), this.CurrentFloor && (this.CurrentFloor.HitResult?.Actor)?.IsValid() && !(!this.CurrentFloor.bWalkableFloor || this.CurrentFloor.FloorDist >= TRACE_ERROR_THRESHOLD) || this.UVg()
     }
     Kjg() {
         var t = Math.max(WATER_TRACE_DEPTH, this.Config.CloseToGroundHeight),
-            t = (t = this.MoveComp.GetHeightAboveWater(t)) < this.ActorComp.ScaledRadius ? t : t + this.ActorComp.ScaledRadius;
+            t = this.MoveComp.GetHeightAboveWaterAccurate(t);
         this.WaterDist = t
     }
     UVg() {
         var t = Math.max(this.Config.AirCriticalHeight, this.Config.CloseToGroundHeight),
-            t = (t = this.MoveComp.GetHeightAboveGround(t)) < this.ActorComp.ScaledRadius ? t : t + this.ActorComp.ScaledRadius;
+            t = this.MoveComp.GetHeightAboveGroundAccurate(t);
         return this.HitFloorNonFloor = t < this.Config.AirCriticalHeight, this.HitFloorDist = t, this.HitFloorNonFloor
     }
     GetFloorDistance() {
@@ -452,6 +462,10 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         for (const i of ModelManager_1.ModelManager.WorldModel.ActorsToIgnoreSet) t.ActorsToIgnore.Add(i);
         return TraceElementCommon_1.TraceElementCommon.ShapeTrace(this.ActorComp.Actor.CapsuleComponent, t, PROFILE_KEY, PROFILE_KEY) ? t.HitResult : void 0
     }
+    k$g() {
+        var t = this.CurrentFloor?.HitResult?.Component;
+        this.CurrentBase !== t && (this.CurrentBase = t, ue_1.KuroStaticLibrary.SetBaseAndSaveBaseLocation(this.ActorComp.Actor.CharacterMovement, t))
+    }
     $in() {
         this.MoveComp.CanResponseInput() && (this.Y6g(InputEnums_1.EInputAction.跳跃) ? (this.xPg(), this.HasFloatingMoveInput = !0) : 0 === this.FloatingMoveType && this.MoveComp.HasMoveInput && this.UPg())
     }
@@ -459,7 +473,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         this.HadFloatingMoveInput !== this.HasFloatingMoveInput && (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.HadFloatingMoveInput, this.HasFloatingMoveInput), this.HadFloatingMoveInput = this.HasFloatingMoveInput)
     }
     ExitHitState() {
-        this.Y6g(InputEnums_1.EInputAction.跳跃) ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Rise"], ["Reason", "受击退出响应跳跃"]), this.xPg()) : Info_1.Info.IsInTouch() && this.Y6g(InputEnums_1.EInputAction.下降) && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Drop"], ["Reason", "受击退出响应下降"]), this.BPg())
+        this.Y6g(InputEnums_1.EInputAction.跳跃) ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Rise"], ["Reason", "受击退出响应跳跃"]), this.xPg()) : Info_1.Info.IsInTouch() && this.Y6g(InputEnums_1.EInputAction.下降) ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Drop"], ["Reason", "受击退出响应下降"]), this.BPg()) : beHitMoveStateList.includes(this.StateComp.MoveState) && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Float"], ["Reason", "受击结束切换至悬浮"]), this.UPg())
     }
     ClearCacheInputDirect() {
         this.TempInputDirection.Reset()
@@ -474,11 +488,9 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         })
     }
     Vi(t, i) {
-        this.Config = new FloatingMovementConfig, ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_FloatingMovementConfig_C", () => {
-            ResourceSystem_1.ResourceSystem.LoadAsync(t, ue_1.BP_FloatingMovementConfig_C, t => {
-                this.Config || (this.Config = new FloatingMovementConfig), t?.IsValid() && this.Config.Init(t), i()
-            })
-        })
+        this.Config || (this.Config = new FloatingMovementConfig);
+        t = ResourceSystem_1.ResourceSystem.Load(t, ue_1.BP_FloatingMovementConfig_C);
+        t?.IsValid() && this.Config.Init(t), i()
     }
     Lng() {
         this.Lle = new StateMachine_1.StateMachine(this), this.Lle.AddState(0, DefaultState), this.Lle.AddState(1, FloatingState), this.Lle.AddState(2, RiseState), this.Lle.AddState(3, DropState), this.Lle.AddState(4, WalkState), this.Lle.Start(0)

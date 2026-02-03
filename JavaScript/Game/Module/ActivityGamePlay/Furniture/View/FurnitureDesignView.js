@@ -364,7 +364,7 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
             },
             FurnitureId: this.mKf,
             KeepSubFurniture: !0
-        }, s.PlaceFurnitureAsync(r), 0 === this.cKf ? (this.UKf(), this.vKf?.RefreshByData(this.ngi)) : (s = this.ngi[this.lKf]) && (s.PlacedFurnitureId = this.mKf), (r = this.yKf?.GetGenericLayout()) && (this.qfg(h, r), this.qfg(t, r)), this.RefreshAtmosphereText(!0), this.RefreshSaveBtn(), s = this.fKf.UsePreset ? 3 : 1, h = a?.FurnitureConfig.Id ?? 0, t = i?.FurnitureConfig.Id ?? 0, r = {
+        }, s.PlaceFurnitureAsync(r), 0 === this.cKf ? (this.UKf(), this.vKf?.RefreshByData(this.ngi)) : (s = this.ngi[this.lKf]) && (s.PlacedFurnitureId = this.mKf, this.vKf?.GetScrollItemByIndex(this.lKf)?.RefreshIcon()), (r = this.yKf?.GetGenericLayout()) && (this.qfg(h, r), this.qfg(t, r)), this.RefreshAtmosphereText(!0), this.RefreshSaveBtn(), s = this.fKf.UsePreset ? 3 : 1, h = a?.FurnitureConfig.Id ?? 0, t = i?.FurnitureConfig.Id ?? 0, r = {
             AreaId: this.fKf.GetAreaId(),
             OperationType: s,
             SlotContext: e,

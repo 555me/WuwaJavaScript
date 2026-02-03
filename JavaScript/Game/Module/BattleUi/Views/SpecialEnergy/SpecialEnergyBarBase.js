@@ -34,7 +34,7 @@ class SpecialEnergyBarBase extends UiPanelBase_1.UiPanelBase {
         await this.CreateByActorAsync(t), this.AddEvents(), this.RefreshVisible()
     }
     InitData(t, i, e = !0) {
-        this.NeedInitKeyItem = e, !this.Destroyed && t && (this.RoleData && (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "能量条设置了多次角色的数据"), this.kYe(), this.FYe()), this.RoleData = t, this.Config = i, this.AttributeId = i.AttributeId, this.MaxAttributeId = i.MaxAttributeId, this.AttributeComponent = this.RoleData.AttributeComponent, this.TagComponent = this.RoleData.GameplayTagComponent, this.BuffComponent = this.RoleData.BuffComponent, this.OnInitData(), this.PercentMachine.Init(this.GetTargetAttributePercent()), this.InitKeyEnableTag())
+        this.NeedInitKeyItem = e, !this.Destroyed && t && (this.RoleData && (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "能量条设置了多次角色的数据"), this.kYe(), this.ClearAllTagCountChangedCallback()), this.RoleData = t, this.Config = i, this.AttributeId = i.AttributeId, this.MaxAttributeId = i.MaxAttributeId, this.AttributeComponent = this.RoleData.AttributeComponent, this.TagComponent = this.RoleData.GameplayTagComponent, this.BuffComponent = this.RoleData.BuffComponent, this.OnInitData(), this.PercentMachine.Init(this.GetTargetAttributePercent()), this.InitKeyEnableTag())
     }
     OnInitData() {}
     AddEvents() {
@@ -54,7 +54,7 @@ class SpecialEnergyBarBase extends UiPanelBase_1.UiPanelBase {
         return !(this.Destroyed = !0)
     }
     OnBeforeDestroy() {
-        this.InAsyncLoading() || this.RemoveEvents(), this.ClearAllTweenAnim(), this.kYe(), this.FYe(), this.NeedInitKeyItem && (this.NeedInitKeyItem = !1, this.KeyItem?.Destroy(), this.KeyItem = void 0);
+        this.InAsyncLoading() || this.RemoveEvents(), this.ClearAllTweenAnim(), this.kYe(), this.ClearAllTagCountChangedCallback(), this.NeedInitKeyItem && (this.NeedInitKeyItem = !1, this.KeyItem?.Destroy(), this.KeyItem = void 0);
         for (const t of this.ExtraKeyItemList) t?.Destroy();
         this.ExtraKeyItemList.length = 0, this.NeedInitNumItem && (this.NeedInitNumItem = !1, this.NumItem?.Destroy(), this.NumItem = void 0), this.RoleData = void 0, this.AttributeComponent = void 0, this.TagComponent = void 0, this.BuffComponent = void 0
     }
@@ -90,7 +90,7 @@ class SpecialEnergyBarBase extends UiPanelBase_1.UiPanelBase {
         var e = this.TagComponent;
         e && (e = e.ListenForTagAnyCountChanged(t, i), this.TagTaskList.push(e))
     }
-    FYe() {
+    ClearAllTagCountChangedCallback() {
         if (this.TagTaskList) {
             for (const t of this.TagTaskList) t.EndTask();
             this.TagTaskList.length = 0
@@ -131,6 +131,7 @@ class SpecialEnergyBarBase extends UiPanelBase_1.UiPanelBase {
         0 !== t && (this.HasKeyEnableTag = this.TagComponent?.HasTag(t) ?? !1, this.ListenForTagAddOrRemoveChanged(t, this.OnKeyEnableTagChanged))
     }
     GetTargetAttributePercent() {
+        if (!this.AttributeComponent) return 0;
         var t = this.AttributeComponent.GetCurrentValue(this.AttributeId),
             i = this.AttributeComponent.GetCurrentValue(this.MaxAttributeId);
         let e = 0 < i ? t / i : 0;

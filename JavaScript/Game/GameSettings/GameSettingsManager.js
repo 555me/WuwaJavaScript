@@ -69,13 +69,13 @@ class GameSettingsManager {
             _ = UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn(),
             S = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3Supported(),
             m = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFFXFISupported(),
-            f = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3FallbackToFsr(),
-            c = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting(),
+            c = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3FallbackToFsr(),
+            f = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting(),
             G = 0 < this.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.RayTracing),
-            D = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenGISupported() && c && G,
-            u = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenReflectionsSupported() && c && G,
-            h = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingShadowsSupported() && c && G,
-            d = UE.KismetRenderingLibrary.IsSupportedAFME();
+            D = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenGISupported() && f && G,
+            u = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenReflectionsSupported() && f && G,
+            d = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingShadowsSupported() && f && G,
+            h = UE.KismetRenderingLibrary.IsSupportedAFME();
         switch (e) {
             case GameSettingsDefine_1.EFunction.NVIDIADLSS:
                 return [t, "EFunction.NVIDIADLSS"];
@@ -88,7 +88,7 @@ class GameSettingsManager {
             case GameSettingsDefine_1.EFunction.NVIDIAREFLEX:
                 return [t, "EFunction.NVIDIAREFLEX"];
             case GameSettingsDefine_1.EFunction.FSR:
-                return [i || f, "EFunction.FSR"];
+                return [i || c, "EFunction.FSR"];
             case GameSettingsDefine_1.EFunction.IRX:
                 return [n, "EFunction.IRX"];
             case GameSettingsDefine_1.EFunction.METALFX:
@@ -114,15 +114,15 @@ class GameSettingsManager {
             case GameSettingsDefine_1.EFunction.DOLBYATOMS:
                 return [UE.KuroAudioStatics.IsDolbyAtmosGameSupported(), "EFunction.DOLBYATOMS"];
             case GameSettingsDefine_1.EFunction.RayTracing:
-                return [c, "EFunction.RayTracing"];
+                return [f, "EFunction.RayTracing"];
             case GameSettingsDefine_1.EFunction.RayTracedGI:
                 return [D, "EFunction.RayTracedGI"];
             case GameSettingsDefine_1.EFunction.RayTracedReflection:
                 return [u, "EFunction.RayTracedReflection"];
             case GameSettingsDefine_1.EFunction.RayTracedShadow:
-                return [h, "EFunction.RayTracedShadow"];
+                return [d, "EFunction.RayTracedShadow"];
             case GameSettingsDefine_1.EFunction.AdrenoFME:
-                return [d, "EFunction.AdrenoFME"];
+                return [h, "EFunction.AdrenoFME"];
             case GameSettingsDefine_1.EFunction.Vulkan:
                 return [s, "EFunction.Vulkan"];
             default:
@@ -171,7 +171,7 @@ class GameSettingsManager {
         void 0 !== e && this.$sc.get(t)?.CacheValue(e, i)
     }
     static Ksc() {
-        this.Xsc(), this.Ysc(), this.zsc(), this.Jsc(), this.MGc(), this.Pr1(), this.q5u(), this.zfg()
+        this.Xsc(), this.Ysc(), this.zsc(), this.Jsc(), this.MGc(), this.Pr1(), this.q5u(), this.zfg(), this.hWg()
     }
     static Xsc() {
         LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !1) || (Info_1.Info.IsPcPlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, " [ViewSensitivity]转化Pc视角灵敏度"), this.Wsc(GameSettingsDefine_1.EFunction.HorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.VerticalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.AimHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.AimVerticalViewSensitivity)), Info_1.Info.IsMobilePlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "[ViewSensitivity]转化Mobile视角灵敏度"), this.Wsc(GameSettingsDefine_1.EFunction.MobileHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileVerticalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileAimHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileAimVerticalViewSensitivity)), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !0))
@@ -182,7 +182,7 @@ class GameSettingsManager {
     }
     static zsc() {
         var e;
-        Platform_1.Platform.IsCloudGame() && (void 0 === (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature()) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "云游戏时不能获得渲染Feature预设值") : this.Hsc(e, 0), this.$sc.has(GameSettingsDefine_1.EFunction.NVIDIADLSS) || this.$sc.set(GameSettingsDefine_1.EFunction.NVIDIADLSS, new GameSettingsInitValueSource_1.GameSettingsInitValueSource(GameSettingsDefine_1.EFunction.NVIDIADLSS)), this.$sc.has(GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY) || this.$sc.set(GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY, new GameSettingsInitValueSource_1.GameSettingsInitValueSource(GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY)), this.$sc.get(GameSettingsDefine_1.EFunction.NVIDIADLSS)?.CacheValue(1, 0), this.$sc.get(GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY)?.CacheValue(-1, 0), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) && (0 !== CloudGameManager_1.CloudGameManager.ScreenWidth && ((e = UE.GameUserSettings.GetGameUserSettings()).SetScreenResolution(new UE.IntPoint(CloudGameManager_1.CloudGameManager.ScreenWidth, CloudGameManager_1.CloudGameManager.ScreenHeight)), e.ApplySettings(!0)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("CloudGame", 16, "初始化游戏设置 - 云游戏预启动分辨率设置", ["CloudGameManager.ScreenWidth", CloudGameManager_1.CloudGameManager.ScreenWidth], ["CloudGameManager.ScreenHeight", CloudGameManager_1.CloudGameManager.ScreenHeight])
+        Platform_1.Platform.IsCloudGame() && (void 0 === (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature()) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "云游戏时不能获得渲染Feature预设值") : this.Hsc(e, 0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality -1"), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) && (0 !== CloudGameManager_1.CloudGameManager.ScreenWidth && ((e = UE.GameUserSettings.GetGameUserSettings()).SetScreenResolution(new UE.IntPoint(CloudGameManager_1.CloudGameManager.ScreenWidth, CloudGameManager_1.CloudGameManager.ScreenHeight)), e.ApplySettings(!0)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("CloudGame", 16, "初始化游戏设置 - 云游戏预启动分辨率设置", ["CloudGameManager.ScreenWidth", CloudGameManager_1.CloudGameManager.ScreenWidth], ["CloudGameManager.ScreenHeight", CloudGameManager_1.CloudGameManager.ScreenHeight])
     }
     static ApplyCloudGameResolution() {
         var e;
@@ -221,6 +221,12 @@ class GameSettingsManager {
     static zfg() {
         var e;
         UE.KuroGISystem.CheckWindowsSupportHDR() || void 0 !== (e = this.$sc.get(GameSettingsDefine_1.EFunction.HDR)) && e.CacheValue(0, 1)
+    }
+    static hWg() {
+        var e = this.$sc.get(GameSettingsDefine_1.EFunction.MotorIsDynamicJoystick),
+            t = this.$sc.get(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout),
+            i = this.$sc.get(GameSettingsDefine_1.EFunction.JoystickMode);
+        void 0 !== e && void 0 !== t && void 0 !== i && 1 !== LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.MotorMobileButtonLayout) && void 0 !== (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.JoystickMode)) && e.CacheValue(t, 1)
     }
     static eac() {
         for (var [t, i] of this.$sc) {

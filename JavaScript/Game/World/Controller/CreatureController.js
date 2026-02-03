@@ -243,7 +243,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
                         await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, a?.$xd ?? 0, 0 === a?.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black)
                     } catch (e) {
                         e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("World", 87, "离开场景特殊过渡效果打开黑幕执行异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 87, "离开场景特殊过渡效果打开黑幕执行异常", ["error", e])
-                    } else ControllerHolder_1.ControllerHolder.LevelLoadingController.CheckIsOpen(3) || BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "LeaveScene");
+                    } else ControllerHolder_1.ControllerHolder.LevelLoadingController.CheckIsOpen(3) && ControllerHolder_1.ControllerHolder.BlackScreenFadeController.GetScreenColorType() !== IAction_1.EFadeInScreenShowType.Black || BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "LeaveScene");
                     Net_1.Net.ResumeAllNotifyCallback(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DoLeaveLevel), ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel && SeamlessTravelController_1.SeamlessTravelController.PostLeaveLevel()
                 }
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 3, "不存在场景数据，服务器下发LeaveSceneNotify流程有问题"), Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 16, "[CreatureController.LeaveSceneNotify] 副本Id不存在")

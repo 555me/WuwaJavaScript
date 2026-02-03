@@ -116,7 +116,7 @@ class GuideBaseView extends UiViewBase_1.UiViewBase {
     }
     Izt() {
         var i, e;
-        this.gzt || (this.gzt = !0, (i = this.GuideStepInfo.Config).SuccessCondition && (e = new LevelConditionRegistry_1.ConditionPassCallback(this.OnFinishConditionOk), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(i.SuccessCondition, e)) && (this.fzt = e), i.FailureCondition && (e = new LevelConditionRegistry_1.ConditionPassCallback(this.OnFinishConditionFail), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(i.FailureCondition, e)) && (this.pzt = e))
+        this.gzt || (this.gzt = !0, (i = this.GuideStepInfo.Config).SuccessCondition && (e = new LevelConditionRegistry_1.ConditionPassCallback(this.OnFinishConditionOk), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(i.SuccessCondition, e) && (this.fzt = e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Guide", 95, "[RegisterFinishCondition]成功结束条件注册", ["步骤Id", this.GuideStepInfo.Id], ["成功结束条件id", i.SuccessCondition]), i.FailureCondition && (e = new LevelConditionRegistry_1.ConditionPassCallback(this.OnFinishConditionFail), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(i.FailureCondition, e)) && (this.pzt = e))
     }
     Tzt() {
         var i;

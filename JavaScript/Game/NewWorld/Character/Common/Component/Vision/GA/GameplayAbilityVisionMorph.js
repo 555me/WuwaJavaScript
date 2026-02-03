@@ -22,7 +22,7 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     GameplayAbilityVisionMisc_1 = require("./GameplayAbilityVisionMisc");
 class GameplayAbilityVisionMorph extends GameplayAbilityVisionBase_1.GameplayAbilityVisionBase {
     constructor() {
-        super(...arguments), this.VisionEntity = void 0, this.VisionData = void 0, this.VisionActorComponent = void 0, this.g6c = void 0, this.VisionBuffComponent = void 0, this.fAr = void 0, this.TSa = void 0, this.VisionSkillComponent = void 0, this.XZo = void 0, this.C6c = void 0, this.rta = void 0, this.ota = void 0, this.pAr = !1, this.vAr = !1, this.zZo = !1, this.ZZo = !1
+        super(...arguments), this.VisionEntity = void 0, this.VisionData = void 0, this.VisionActorComponent = void 0, this.g6c = void 0, this.VisionBuffComponent = void 0, this.fAr = void 0, this.TSa = void 0, this.VisionSkillComponent = void 0, this.XZo = void 0, this.C6c = void 0, this.rta = void 0, this.pAr = !1, this.vAr = !1, this.zZo = !1, this.ZZo = !1
     }
     OnCreate() {
         this.C6c = this.GameplayTagComponent.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.stealthTag, (i, t) => {
@@ -98,18 +98,20 @@ class GameplayAbilityVisionMorph extends GameplayAbilityVisionBase_1.GameplayAbi
     }
     NZo() {
         const i = this.VisionEntity,
-            t = this.fAr,
-            s = (t?.AddCue(GameplayAbilityVisionMisc_1.MORPH_PARTICLE_CUE_ID, {
-                Sync: !0,
-                Instant: !0
-            }), t.AddCue(GameplayAbilityVisionMisc_1.MATERIAL_CUE_ID, {
-                EndCallback: () => {
-                    TimerSystem_1.TimerSystem.Has(this.ota) && (TimerSystem_1.TimerSystem.Remove(this.ota), this.iba(s, i, t))
-                },
-                Sync: !0
-            }));
-        this.ota = TimerSystem_1.TimerSystem.Delay(() => {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底"), this.iba(s, i, t)
+            t = this.fAr;
+        let s = void 0;
+        t?.AddCue(GameplayAbilityVisionMisc_1.MORPH_PARTICLE_CUE_ID, {
+            Sync: !0,
+            Instant: !0
+        });
+        const e = t.AddCue(GameplayAbilityVisionMisc_1.MATERIAL_CUE_ID, {
+            EndCallback: () => {
+                s && TimerSystem_1.TimerSystem.Has(s) && (TimerSystem_1.TimerSystem.Remove(s), s = void 0, this.iba(e, i, t))
+            },
+            Sync: !0
+        });
+        s = TimerSystem_1.TimerSystem.Delay(() => {
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底"), s = void 0, this.iba(e, i, t)
         }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1))
     }
     Wxr(i, t) {
@@ -118,7 +120,7 @@ class GameplayAbilityVisionMorph extends GameplayAbilityVisionBase_1.GameplayAbi
         return i && s.HitResult.bBlockingHit
     }
     iba(i, t, s) {
-        this.ota = void 0, this.pAr && this.GameplayTagComponent.RemoveTag(GameplayAbilityVisionMisc_1.invincibleTag), t?.Valid && (BulletController_1.BulletController.CreateBulletCustomTarget(t.Entity, GameplayAbilityVisionMisc_1.VISION_END_BULLET, void 0), s?.RemoveCueByHandle(i), this.SetVisionEnable(!1, t), this.aZo(!0, t))
+        this.pAr && this.GameplayTagComponent.RemoveTag(GameplayAbilityVisionMisc_1.invincibleTag), t?.Valid && (BulletController_1.BulletController.CreateBulletCustomTarget(t.Entity, GameplayAbilityVisionMisc_1.VISION_END_BULLET, void 0), s?.RemoveCueByHandle(i), this.SetVisionEnable(!1, t), this.aZo(!0, t))
     }
     SetVisionEnable(i, t = this.VisionEntity) {
         ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, i, "GameplayAbilityVisionMorph.SetVisionEnable", !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomEnableStateChange, i)
