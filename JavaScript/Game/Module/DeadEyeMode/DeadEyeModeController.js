@@ -53,7 +53,8 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
             r = ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(r),
             r = (r && ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(r, 5, !0), ModelManager_1.ModelManager.DeadEyeModeModel),
             t = (!r.HighlightDataLockedAsset && e.EffectConfig?.TargetLockedMaterialDa && (r.HighlightDataLockedAsset = await this.IIf(e.EffectConfig?.TargetLockedMaterialDa)), !r.HighlightDataNotLockAsset && e.EffectConfig?.TargetIdleMaterialDa && (r.HighlightDataNotLockAsset = await this.IIf(e.EffectConfig?.TargetIdleMaterialDa)), await DeadEyeModeController.jnf(10001017)),
-            t = (this.Wnf = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.OnceWithCondition(EventDefine_1.EEventName.OnDeadEyeModeTrigger, DeadEyeModeController.Qnf, t), await this.Wnf.Promise, e.DefaultLookAt?.TransitionTime ?? .4),
+            t = (this.Wnf = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.OnceWithCondition(EventDefine_1.EEventName.OnDeadEyeModeTrigger, DeadEyeModeController.Qnf, t), await this.Wnf.Promise, 201122),
+            t = (0 === ModelManager_1.ModelManager.AchievementModel.GetAchievementData(t)?.GetFinishState() && ControllerHolder_1.ControllerHolder.AchievementController.RequestAchievementFinish(t), e.DefaultLookAt?.TransitionTime ?? .4),
             a = e.TimeScaleTransitionTime ?? .4;
         let l = e.EnergyConfig?.MaxEnergy ?? 0;
         ModelManager_1.ModelManager.MotorcycleDevelopModel.IsLinkTimeNodeActivated() && (i = MotorEffectById_1.configMotorEffectById.GetConfig(100010)) && (l += Number(i.Param1)), r.StartDeadEyeMode(0, e.EnergyConfig, l, a, o, e.TimeScale ?? .02, e.DefaultLookAt?.SubLensTag, e.EffectConfig, e.FinishSendSelfEvent);
@@ -107,11 +108,11 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
                     if (i) {
                         let o = void 0;
                         a && (o = new Map, r.RevertMaterialComponentsMaps.set(n, o));
-                        var s = n.GetMaterials();
-                        for (let e = 0; e < _; e++) o?.set(e, s.Get(e)), n.SetMaterial(e, i)
+                        var d = n.GetMaterials();
+                        for (let e = 0; e < _; e++) o?.set(e, d.Get(e)), n.SetMaterial(e, i)
                     } else {
-                        var d = r.RevertMaterialComponentsMaps?.get(n);
-                        for (let e = 0; e < _; e++) n.SetMaterial(e, d?.get(e))
+                        var s = r.RevertMaterialComponentsMaps?.get(n);
+                        for (let e = 0; e < _; e++) n.SetMaterial(e, s?.get(e))
                     }
                 }
             }

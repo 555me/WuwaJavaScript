@@ -19,7 +19,7 @@ const AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
 let CharacterAudioComponent = class CharacterAudioComponent extends BaseAudioComponent_1.BaseAudioComponent {
     constructor() {
         super(...arguments), this.SummonerId = 0, this.ActorComp = void 0, this.CurrentPriority = 0, this.Ung = void 0, this.xng = 0, this.Bng = (t, e) => {
-            e && (3 === this.xng || 2 === this.xng ? AudioSystem_1.AudioSystem.PostEvent("play_role_ui_execute_state_full_boss") : 1 === this.xng ? AudioSystem_1.AudioSystem.PostEvent("play_role_ui_execute_state_full_elite", this.ActorComp?.Owner) : BulletStaticFunction_1.HitStaticFunction.PlayHitAudioByActor(this.ActorComp?.Owner, "play_role_ui_execute_state_full_ordinary", this.CurrentPriority))
+            e && (e = this.GetAkComponent(), 3 === this.xng || 2 === this.xng ? AudioSystem_1.AudioSystem.PostEvent("play_role_ui_execute_state_full_boss") : 1 === this.xng ? AudioSystem_1.AudioSystem.PostEvent("play_role_ui_execute_state_full_elite", e) : BulletStaticFunction_1.HitStaticFunction.PlayHitAudioByActor(this.ActorComp?.Owner, "play_role_ui_execute_state_full_ordinary", this.CurrentPriority))
         }
     }
     OnInit() {

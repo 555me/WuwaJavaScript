@@ -153,7 +153,7 @@ class PhotographController extends UiControllerBase_1.UiControllerBase {
     }
     static InitPhotographRelativeContent() {
         if (this.EWi = this.yWi(), this.EWi && (this.IWi = this.GetFightCameraActor(), this.IWi)) {
-            this.TWi = this.LWi();
+            this.TWi = this.LWi(), this.TWi && (this.TWi.CurrentFocalRegion = 0);
             var e, o, i = this.DWi(),
                 r = (i.SetIsDitherEffectEnable(!1), Global_1.Global.BaseCharacter),
                 r = (r?.SetDitherEffect(1, 1), r?.Mesh.D_GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName("CameraPosition"))),

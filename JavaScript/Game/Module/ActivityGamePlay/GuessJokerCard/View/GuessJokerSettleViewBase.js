@@ -11,7 +11,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     GuessJokerDialogLogic_1 = require("../Data/GuessJokerDialogLogic"),
     GuessJokerDefine_1 = require("../GuessJokerDefine"),
-    GuessJokerUtils_1 = require("../GuessJokerUtils");
+    GuessJokerUtils_1 = require("../GuessJokerUtils"),
+    UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.CameraName = void 0, this.pOg = void 0, this.RWf = () => {
@@ -52,7 +53,7 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
         !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && i && (e = !1), this.GetButton(4)?.RootUIComp.SetUIActive(e)
     }
     OnBeforeShow() {
-        this.pOg || (this.pOg = new GuessJokerDialogLogic_1.GuessJokerDialogLogic), this.pOg.InitData({
+        this.PauseTimeDilation(), this.pOg || (this.pOg = new GuessJokerDialogLogic_1.GuessJokerDialogLogic), this.pOg.InitData({
             GetDialogItem: e => this.GetItem(6),
             GetDialogText: e => this.GetText(8)
         }), this.GetItem(6)?.SetUIActive(!1);
@@ -64,7 +65,13 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
         ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(this.pOg), ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetNpcPokerState(this.GetNpcPokerState())
     }
     OnBeforeHide() {
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(void 0), this.pOg?.Clear()
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(void 0), this.pOg?.Clear(), this.ResumeTimeDilation()
+    }
+    PauseTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("GuessJokerSettleViewBase")
+    }
+    ResumeTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("GuessJokerSettleViewBase")
     }
     PushCameraHandle(e, i, r) {
         var a = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetRoleId(),

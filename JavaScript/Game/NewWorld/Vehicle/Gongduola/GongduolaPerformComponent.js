@@ -84,17 +84,17 @@ let GongduolaPerformComponent = class GongduolaPerformComponent extends VehicleP
         var t;
         this.Config instanceof GongduolaConfig_1.GongduolaConfig && (t = this.ActorComp?.Actor.VehicleMovementComponent) && (this.IsSprint ? this.Config.SetSprintStateMoveConfig(t) : this.Config.SetBaseStateMoveConfig(t))
     }
-    EnterConditionCheck(t, i) {
-        var e = t.GetComponent(0);
-        return !(!super.EnterConditionCheck(t, i) || this.IsWaterfallMove && (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 攀瀑期间无法主动进入载具", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", i]), 1))
+    EnterConditionCheck(t, i, e = !0) {
+        var s = t.GetComponent(0);
+        return !(!super.EnterConditionCheck(t, i, e) || this.IsWaterfallMove && (e && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 攀瀑期间无法主动进入载具", ["P_PbDataId", s?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", i]), 1))
     }
-    LeaveConditionCheck(t) {
-        var i = t.GetComponent(0);
-        return !(!super.LeaveConditionCheck(t) || (this.TagComp?.HasTag(653152204) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 冲刺开始动作期间无法触发离开", ["P_PbDataId", i?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()]), 1) : this.IsWaterfallMove && (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 攀瀑期间无法主动离开", ["P_PbDataId", i?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()]), 1)))
+    LeaveConditionCheck(t, i = !0) {
+        var e = t.GetComponent(0);
+        return !(!super.LeaveConditionCheck(t, i) || (this.TagComp?.HasTag(653152204) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 冲刺开始动作期间无法触发离开", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()]), 1) : this.IsWaterfallMove && (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 攀瀑期间无法主动离开", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()]), 1)))
     }
     CheckIfCanLeave() {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
-        return !!t && this.LeaveConditionCheck(t)
+        return !!t && this.LeaveConditionCheck(t, !1)
     }
     CheckIfCanSprint() {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;

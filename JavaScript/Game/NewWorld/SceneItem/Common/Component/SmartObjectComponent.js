@@ -46,10 +46,10 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
             this.Htf = !1, this.RDg()
         }, this.xXf = () => {
             var t, e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(58);
-            e?.HideHighlightExploreSkill(), e?.ShowHighlightExploreSkill(this.hgf ? 6008 : 1007, -1, !1), this.Ntf && (e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, t = this.BXf?.GetComponent(217) ?? this.Q1g?.GetComponent(217)) && (this.hgf ? (t.AddTag(e), t.AddTag(-1221688283), this.Q1g = this.BXf) : (t.RemoveTag(e), t.RemoveTag(-1221688283), this.Q1g = void 0))
+            e?.HideHighlightExploreSkill(), e?.ShowHighlightExploreSkill(this.hgf ? 6008 : 1007, -1, !0, "关卡.新版声骸显像.技能高亮"), this.Ntf && (e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, t = this.BXf?.GetComponent(217) ?? this.Q1g?.GetComponent(217)) && (this.hgf ? (t.AddTag(e), t.AddTag(-1221688283), this.Q1g = this.BXf) : (t.RemoveTag(e), t.RemoveTag(-1221688283), this.Q1g = void 0))
         }, this.Szo = () => {
-            var t, e, i;
-            this.Ntf && (t = this.BXf?.GetComponent(217), e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t && (i = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, 6008 === ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId ? t.HasTag(i) || (t.AddTag(i), t.AddTag(-1221688283)) : (t.RemoveTag(i), t.RemoveTag(-1221688283))), 1007 === ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId ? ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(e, -1221688283) || ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(e, -1221688283) : ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(e, -1221688283))
+            var t, e;
+            this.hgf && this.BXf && this.Ntf && (t = this.BXf.GetComponent(217)) && (e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, 6008 === ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId ? t.HasTag(e) || (t.AddTag(e), t.AddTag(-1221688283)) : (t.RemoveTag(e), t.RemoveTag(-1221688283)))
         }, this.Q1g = void 0, this.W_n = () => {
             var t, e;
             this.V_n && void 0 !== (t = this.k_n.AlertSound) && (e = Global_1.Global.BaseCharacter, AudioController_1.AudioController.PostEvent(t, e))
@@ -129,7 +129,7 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
     }
     Zsf() {
         var t, e, i, s, h, n;
-        this.Ntf && this.CheckOnVisionDisplayType() && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(58), (n = this.VisionDisplayIsCanBeInteract()) ? (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(t, e), ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(t, -1221688283), this.hgf && (this.Q1g = this.BXf, s = this.BXf?.GetComponent(217)) && (s.AddTag(e), s.AddTag(-1221688283)), this.LDg(), i?.ShowHighlightExploreSkill(this.hgf ? 6008 : 1007, -1, !1), this.SNf = !0, s = ModelManager_1.ModelManager.PhantomInteractModel, this.ZRg && s.AddVisionDisplayTargetPoint(this.Entity.Id, this.ZRg), (h = this.GetVisionDisplayType()) && s.AddVisionDisplayHighlightExploreType(h)) : !n && this.SNf && (ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e), ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, -1221688283), this.hgf && (s = this.BXf?.GetComponent(217)) && (s.RemoveTag(e), s.RemoveTag(-1221688283)), i?.HideHighlightExploreSkill(), this.RDg(), this.SNf = !1, h = ModelManager_1.ModelManager.PhantomInteractModel, this.ZRg && h.RemoveVisionDisplayTargetPoint(this.Entity.Id), n = this.GetVisionDisplayType()) && h.RemoveVisionDisplayHighlightExploreType(n))
+        this.Ntf && this.CheckOnVisionDisplayType() && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(58), (n = this.VisionDisplayIsCanBeInteract()) ? (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(t, e), this.hgf && (this.Q1g = this.BXf, s = this.BXf?.GetComponent(217)) && (s.AddTag(e), s.AddTag(-1221688283)), this.LDg(), i?.ShowHighlightExploreSkill(this.hgf ? 6008 : 1007, -1, !0, "关卡.新版声骸显像.技能高亮"), this.SNf = !0, s = ModelManager_1.ModelManager.PhantomInteractModel, this.ZRg && s.AddVisionDisplayTargetPoint(this.Entity.Id, this.ZRg), (h = this.GetVisionDisplayType()) && s.AddVisionDisplayHighlightExploreType(h)) : !n && this.SNf && (ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e), this.hgf && (s = this.BXf?.GetComponent(217)) && (s.RemoveTag(e), s.RemoveTag(-1221688283)), i?.HideHighlightExploreSkill(), this.RDg(), this.SNf = !1, h = ModelManager_1.ModelManager.PhantomInteractModel, this.ZRg && h.RemoveVisionDisplayTargetPoint(this.Entity.Id), n = this.GetVisionDisplayType()) && h.RemoveVisionDisplayHighlightExploreType(n))
     }
     LDg() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.xXf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.xXf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo)
@@ -196,19 +196,19 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
                 n = TimeOfDayModel_1.TodDayTime.ConvertFromHourMinute(i.Points[this.mEl + 1].Hours, i.Points[this.mEl + 1].Minutes),
                 r = (s - e) / (n - e),
                 o = ((r < 0 || 1 < r) && Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "服务器下发的LastPassIndex与当前游戏时间不符", ["PbDataId", this.EIe?.GetPbDataId()]), this.cEl.GetDistanceAlongSplineAtSplineInputKey(this.mEl));
-            const l = this.cEl.GetDistanceAlongSplineAtSplineInputKey(this.mEl + 1);
-            var a = l - o,
-                a = (this.cka = a * r + o, (l - o) / (n - e)),
+            const v = this.cEl.GetDistanceAlongSplineAtSplineInputKey(this.mEl + 1);
+            var a = v - o,
+                a = (this.cka = a * r + o, (v - o) / (n - e)),
                 _ = a * this.dEl / TimeOfDayDefine_1.TOD_RATE_RATIO,
                 r = this.cEl.D_GetLocationAtDistanceAlongSpline(this.cka, 1);
             this.Hte.SetActorLocation(r);
-            const v = [],
+            const l = [],
                 m = [];
             let t = 0;
-            for (; t++ < i.Points.length;) v.push(_), m.push(0);
+            for (; t++ < i.Points.length;) l.push(_), m.push(0);
             TimerSystem_1.TimerSystem.Next(() => {
                 var t;
-                this.cEl?.IsValid() && !this.EIe?.GetRemoveState() && (t = new SceneItemMoveComponent_1.SceneItemSplineMoveAtConstantTimeParam(this.cEl), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseOldConfigToSplineMoveParam(this.cEl, v, m, !1, !1, !0, m[0] ?? 0, t), t.StartDis = this.cka, t.EndDis = l, this.Gce.StartSplineMoveAtConstantTimeImplement(t, () => {
+                this.cEl?.IsValid() && !this.EIe?.GetRemoveState() && (t = new SceneItemMoveComponent_1.SceneItemSplineMoveAtConstantTimeParam(this.cEl), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseOldConfigToSplineMoveParam(this.cEl, l, m, !1, !1, !0, m[0] ?? 0, t), t.StartDis = this.cka, t.EndDis = v, this.Gce.StartSplineMoveAtConstantTimeImplement(t, () => {
                     this.Gce.StopMove(), this.CEl(!0)
                 }))
             })

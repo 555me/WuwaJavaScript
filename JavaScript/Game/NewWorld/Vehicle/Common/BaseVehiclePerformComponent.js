@@ -204,13 +204,13 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
     HandlePendingDestroy() {
         ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
     }
-    EnterConditionCheck(e, t) {
-        var i = e.GetComponent(0);
-        return t < 0 || t >= this.MaxSeatCount ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 座位不合法", ["P_PbDataId", i?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.SeatInfoMap.has(t) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 目标座位已被占用", ["P_PbDataId", i?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.CanBeenManipulated || this.DriverSeat !== t ? !(!(e = e.GetComponent(242)) || e.IsOnVehicle) || (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 没有驾驶组件 或 已经处于载具上", ["P_PbDataId", i?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["HasDriverComp", !!e], ["Seat", t]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 自动驾驶的载具不能乘坐驾驶位", ["P_PbDataId", i?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1)
+    EnterConditionCheck(e, t, i = !0) {
+        var r = e.GetComponent(0);
+        return t < 0 || t >= this.MaxSeatCount ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 座位不合法", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.SeatInfoMap.has(t) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 目标座位已被占用", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.CanBeenManipulated || this.DriverSeat !== t ? !(!(e = e.GetComponent(242)) || e.IsOnVehicle) || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 没有驾驶组件 或 已经处于载具上", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["HasDriverComp", !!e], ["Seat", t]), !1) : (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 自动驾驶的载具不能乘坐驾驶位", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1)
     }
-    LeaveConditionCheck(e) {
-        var t = e.GetComponent(0);
-        return !!this.PassengerInfoMap.has(e.Id) || (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 不在此载具上无法离开", ["P_PbDataId", t?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()]), !1)
+    LeaveConditionCheck(e, t = !0) {
+        var i = e.GetComponent(0);
+        return !!this.PassengerInfoMap.has(e.Id) || (t && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 不在此载具上无法离开", ["P_PbDataId", i?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()]), !1)
     }
     EnterVehiclePerform(e) {}
     LeaveVehiclePerform(e) {}

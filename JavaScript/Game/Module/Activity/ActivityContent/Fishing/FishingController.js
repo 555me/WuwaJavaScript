@@ -245,7 +245,7 @@ class FishingController extends UiControllerBase_1.UiControllerBase {
     }
     static TeleportToPortPosition(e) {
         var o, e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortConfig(e);
-        e && (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortPosition(e.AshorePoint)) && ((ModelManager_1.ModelManager.FishingModel.GetShipData().GetEntityHandle()?.Entity?.GetComponent(246))?.TryLeave(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, 1), o = e.Position, o = Vector_1.Vector.Create(o[0], o[1], o[2]), e = e.Rotation, e = Rotator_1.Rotator.Create(e[1], e[2], e[0]), ControllerHolder_1.ControllerHolder.TeleportController.TeleportToPositionNoLoading(o.ToUeVector(), e.ToUeRotator(), "FishingController"))
+        e && (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortPosition(e.AshorePoint)) && ((ModelManager_1.ModelManager.FishingModel.GetShipData().GetEntityHandle()?.Entity?.GetComponent(246))?.TryLeaveAtOnce(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity, 1, "FishingController.TeleportToPortPosition"), o = e.Position, o = Vector_1.Vector.Create(o[0], o[1], o[2]), e = e.Rotation, e = Rotator_1.Rotator.Create(e[1], e[2], e[0]), ControllerHolder_1.ControllerHolder.TeleportController.TeleportToPositionNoLoading(o.ToUeVector(), e.ToUeRotator(), "FishingController"))
     }
     static RequestFishingHandIn(r) {
         var e = Protocol_1.Aki.Protocol.hy_.create();

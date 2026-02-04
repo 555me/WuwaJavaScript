@@ -192,7 +192,8 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
     }
     OnDisable() {
         if (4 === this.TickMode)
-            for (const t of this.SkeletalComps) t.SetComponentTickEnabled(!1)
+            for (const t of this.SkeletalComps) t.SetComponentTickEnabled(!1);
+        this.mYs?.SetDelayAnimTime(0, MAX_TIME_DELAY_ANIM)
     }
     SetTakeOverTick(t) {
         this.Lsn = t, this.Psn()

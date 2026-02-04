@@ -37,7 +37,7 @@ const UE = require("ue"),
     EXHIBIT_ACTOR_REFERENCE_KEY = "Model";
 let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExhibitComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.CreatureDataComp = void 0, this.StateComponent = void 0, this.ExhibitData = void 0, this.rlg = void 0, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.olg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.wDg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.CharRenderingComponent = void 0, this.SkeletonComponentList = [], this.Lwg = !1, this.nBr = 0, this.hwe = Rotator_1.Rotator.Create(), this.tat = StringUtils_1.EMPTY_STRING, this.j$o = Transform_1.Transform.Create(), this.c2g = -1, this.wAm = () => {
+        super(...arguments), this.ActorComp = void 0, this.CreatureDataComp = void 0, this.StateComponent = void 0, this.ExhibitData = void 0, this.rlg = void 0, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.olg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.wDg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.CharRenderingComponent = void 0, this.SkeletonComponentList = [], this.Lwg = !1, this.nBr = 0, this.hwe = Rotator_1.Rotator.Create(), this.tat = StringUtils_1.EMPTY_STRING, this.j$o = Transform_1.Transform.Create(), this.c2g = 0, this.wAm = () => {
             this.nlg()
         }
     }
@@ -65,7 +65,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return this.Bwr(this.SkeletonComponentList, this.rlg), this.CharRenderingComponent?.K2_DestroyComponent(this.rlg), this.d2g(), !0
     }
     d2g() {
-        this.c2g <= 0 || (EffectSystem_1.EffectSystem.StopEffectById(this.c2g, "SceneItemExhibitComponent", !0), this.c2g = -1)
+        EffectSystem_1.EffectSystem.IsValid(this.c2g) && (EffectSystem_1.EffectSystem.StopEffectById(this.c2g, "SceneItemExhibitComponent", !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent ReleaseEffect EffectHandleId", ["EffectHandleId", this.c2g]), this.c2g = 0)
     }
     RefreshSkeletalMeshComponent(e, t = !1) {
         !this.ExhibitData || this.CreatureDataComp.ExhibitionItemId === e && !t || (this.CharRenderingComponent || (this.CharRenderingComponent = this.Rwr()), this.CreatureDataComp.ExhibitionItemId = e, this.d2g(), "Weapon" === this.ExhibitData.ExhibitConfig.Type ? this.slg(e) : "Phantom" === this.ExhibitData.ExhibitConfig.Type && (this.alg(e), this.SetExhibitShowEffect(!0)))
@@ -205,7 +205,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return Transform_1.Transform.Create(i.Quaternion(), t, e)
     }
     SetExhibitShowEffect(e) {
-        e ? 0 < this.c2g || this.tat && (this.c2g = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Owner, this.j$o.ToUeTransform(), this.tat, "SceneItemExhibitComponent")) : this.d2g()
+        e ? EffectSystem_1.EffectSystem.IsValid(this.c2g) || this.tat && (this.c2g = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Owner, this.j$o.ToUeTransform(), this.tat, "SceneItemExhibitComponent"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent SetExhibitShowEffect EffectHandleId", ["EffectHandleId", this.c2g]) : this.d2g()
     }
     GetExhibitConfig() {
         if (this.ExhibitData) return this.ExhibitData.ExhibitConfig

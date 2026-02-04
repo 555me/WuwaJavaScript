@@ -53,7 +53,9 @@ class SpringManorGameplayEntryView extends UiTickViewBase_1.UiTickViewBase {
     PauseTimeDilation() {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("SpringManorGameplayEntryView")
     }
-    ResumeTimeDilation() {}
+    ResumeTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("SpringManorGameplayEntryView")
+    }
     OnTick(i) {
         if (0 < this.j3) this.j3 -= i;
         else {

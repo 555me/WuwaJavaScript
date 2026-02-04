@@ -25,7 +25,8 @@ const UE = require("ue"),
     GuessJokerHeadItem_1 = require("./Item/GuessJokerHeadItem"),
     GuessJokerPositionPanelBase_1 = require("./Item/GuessJokerPositionPanelBase"),
     GuessJokerSkillActivateItem_1 = require("./Item/GuessJokerSkillActivateItem"),
-    GuessJokerSkillItem_1 = require("./Item/GuessJokerSkillItem");
+    GuessJokerSkillItem_1 = require("./Item/GuessJokerSkillItem"),
+    UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.UUf = 0, this.lqe = void 0, this.CLf = void 0, this.pLf = void 0, this.vLf = void 0, this.yLf = void 0, this.SLf = void 0, this.K$f = void 0, this.X$f = void 0, this.MLf = new Map, this.zuu = new Map, this.Axg = void 0, this.U9g = void 0, this.ILf = void 0, this.TLf = void 0, this.Wvg = 0, this.CDg = void 0, this.pDg = new Map, this.vDg = new Map, this.pOg = void 0, this.t5g = void 0, this.yDg = e => {
@@ -145,13 +146,19 @@ class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
         })
     }
     OnBeforeShow() {
-        this.qLf(), this.OLf(), this.POg(), this.Opa()
+        this.PauseTimeDilation(), this.qLf(), this.OLf(), this.POg(), this.Opa()
     }
     OnAfterShow() {
         ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(this.pOg)
     }
     OnBeforeHide() {
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(void 0), this.pOg?.Clear()
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(void 0), this.pOg?.Clear(), this.ResumeTimeDilation()
+    }
+    PauseTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("GuessJokerGamePlayView")
+    }
+    ResumeTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("GuessJokerGamePlayView")
     }
     PushCameraHandle(e, i, t) {
         var s = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByEntityId(this.UUf);

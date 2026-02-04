@@ -26,7 +26,8 @@ const UE = require("ue"),
     DrinksMenuPanel_1 = require("./Item/DrinksMenuPanel"),
     DrinksQTEPanel_1 = require("./Item/DrinksQTEPanel"),
     DrinksRoleStateItem_1 = require("./Item/DrinksRoleStateItem"),
-    DrinksTopStepPanel_1 = require("./Item/DrinksTopStepPanel");
+    DrinksTopStepPanel_1 = require("./Item/DrinksTopStepPanel"),
+    UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.RoleStatePanel = void 0, this.TopPanel = void 0, this.MenuPanel = void 0, this.CurValuePanel = void 0, this.QTEPanel = void 0, this.BubblePanel = void 0, this.BubbleFlavorPanel = void 0, this.DialogBubble = void 0, this.MaskPanel = void 0, this.NeedTickQTE = !1, this.StopTickOnClickClose = !1, this.QTELevelSequence = void 0, this.NeedShowPlayer = !1, this.CurCameraName = "", this.HasInitCamera = !1, this.lyt = () => {
@@ -86,10 +87,19 @@ class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
         this.QTELevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.QTELevelSequence.BindSequenceCloseEvent(this.ryg), this.OnGameCurrentStepStart()
     }
     OnBeforeShow() {
-        UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()
+        this.PauseTimeDilation(), UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()
+    }
+    OnBeforeHide() {
+        this.ResumeTimeDilation()
     }
     OnBeforeDestroy() {
         this.NeedShowPlayer && 3 === ModelManager_1.ModelManager.DrinksModel.GameplayOpenWay && UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), ModelManager_1.ModelManager.DrinksModel.RegisterProxy(!1)
+    }
+    PauseTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("DrinksGamePlayMainView")
+    }
+    ResumeTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("DrinksGamePlayMainView")
     }
     PushCameraHandle(e, i, t) {
         this.HasInitCamera || (this.CurCameraName = e, this.HasInitCamera = !0, UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(e, i, t))

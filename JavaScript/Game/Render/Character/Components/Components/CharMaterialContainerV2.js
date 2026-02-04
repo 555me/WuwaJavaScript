@@ -26,7 +26,7 @@ class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase {
         if (this.pel)
             for (let t = 0, e = i.Num(); t < e; ++t)
                 for (const s of this.pel) s(i.Get(t));
-        this.d91 && (e = this.gel.GetBodyOpacity(), this.d91.SetOpacity(e, !0)), this.xW?.Stop()
+        this.d91 && (e = this.gel.GetBodyOpacity(), this.d91.SetOpacity(e, 1)), this.xW?.Stop()
     }
     UpdateEffectsOnly() {
         this.pk1?.Start(), this.gel.MarkForceUpdateAllOnce(), this.gel.UpdateEffects(), this.pk1?.Stop()

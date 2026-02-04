@@ -16,12 +16,15 @@ class GameplayCueMotorcyclePullCollection extends GameplayCueBase_1.GameplayCueB
         super(...arguments), this.$$o = void 0, this.uDg = void 0, this.g4g = void 0, this.Wnr = void 0, this.C4g = Vector_1.Vector.Create(0, 0, 0), this.Lz = Vector_1.Vector.Create(0, 0, 0), this.p4g = !1, this.v4g = !1, this.y4g = 0
     }
     OnInit() {}
+    OnDisable() {
+        this.g4g?.RemoveBuff(PULL_COLLECTION_EFFECT_BUFF_ID, 1, "模拟摩托车采集物采集过程结束"), this.v4g = !0
+    }
     OnTick(t) {
         this.$$o && (this.p4g ? this.S4g(t) : this.M4g(t))
     }
     S4g(t) {
         var e;
-        this.v4g ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "模拟摩托车采集物采集过程已经结束") : (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(3))?.Valid && (this.y4g = Math.min(this.y4g + GrapplingHookPointComponent_1.PULL_COLLECTION_ACCELERATION, GrapplingHookPointComponent_1.PULL_COLLECTION_MOVE_MAX_SPEED), this.Lz.DeepCopy(e.ActorLocationProxy), this.Lz.SubtractionEqual(this.C4g).SizeSquared() < GrapplingHookPointComponent_1.CAPTURE_LENGTH_SQUARE ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "模拟摩托车采集物采集过程结束"), this.g4g?.RemoveBuff(PULL_COLLECTION_EFFECT_BUFF_ID, 1, "模拟摩托车采集物采集过程结束"), this.v4g = !0) : (this.Lz.Normalize(NORMALIZE), this.Lz.MultiplyEqual(this.y4g * t).AdditionEqual(this.C4g), this.$$o?.Tick(this.Lz.ToUeVector()), this.C4g.DeepCopy(this.Lz)))
+        this.v4g ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "模拟摩托车采集物采集过程已经结束") : !(e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(3))?.Valid || (this.y4g = Math.min(this.y4g + GrapplingHookPointComponent_1.PULL_COLLECTION_ACCELERATION, GrapplingHookPointComponent_1.PULL_COLLECTION_MOVE_MAX_SPEED), this.Lz.DeepCopy(e.ActorLocationProxy), this.Lz.SubtractionEqual(this.C4g).SizeSquared() < GrapplingHookPointComponent_1.CAPTURE_LENGTH_SQUARE) ? (this.g4g?.RemoveBuff(PULL_COLLECTION_EFFECT_BUFF_ID, 1, "模拟摩托车采集物采集过程结束"), this.v4g = !0) : (this.Lz.Normalize(NORMALIZE), this.Lz.MultiplyEqual(this.y4g * t).AdditionEqual(this.C4g), this.$$o?.Tick(this.Lz.ToUeVector()), this.C4g.DeepCopy(this.Lz))
     }
     M4g(t) {
         var e;

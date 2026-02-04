@@ -115,20 +115,21 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
         }, this.Dca = (i, o, e, s, t) => {
             if (!(i === o || s.ChangeLife <= 0) && this.$te && o.Id === Global_1.Global.BaseCharacter?.EntityId) {
                 var i = this.ActorComp?.Owner,
-                    o = this.Config?.LostHealthEventMap,
-                    n = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n),
-                    _ = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
-                if (i && o && n) {
-                    var a, r, h = _ / n * 100,
-                        m = (_ + s.ChangeLife) / n * 100;
+                    o = this.GetAkComponent(),
+                    n = this.Config?.LostHealthEventMap,
+                    _ = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n),
+                    a = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
+                if (o && n && _) {
+                    var r, h, m = a / _ * 100,
+                        u = (a + s.ChangeLife) / _ * 100;
                     let e = 100,
                         t = "";
-                    for ([a, r] of o) h > a || m < a || e > a && (e = a, t = r);
-                    t && (AudioSystem_1.AudioSystem.PostEvent(t, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent", ["Event", t], ["Owner", i.GetName()], ["Reason", "HealthChanged"])
+                    for ([r, h] of n) m > r || u < r || e > r && (e = r, t = h);
+                    t && (AudioSystem_1.AudioSystem.PostEvent(t, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent", ["Event", t], ["Owner", i?.GetName()], ["Reason", "HealthChanged"])
                 }
             }
         }, this.ero = (e, t) => {
-            var i = this.ActorComp?.Owner,
+            var i = this.GetAkComponent(),
                 t = hookSkillEventMap.get(t);
             i?.IsValid() && t && AudioSystem_1.AudioSystem.PostEvent(t, i)
         }, this.M9s = () => {
@@ -182,8 +183,9 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
         this.Ysl !== e && (this.Ysl = e, AudioSystem_1.AudioSystem.SetState(ROLE_MOVE, e))
     }
     uId() {
-        var e = this.ActorComp?.Owner;
-        this.Entity.GetComponent(15)?.IsDead() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent 角色死亡离场，不发离场事件", ["RoleId", this.ActorComp?.CreatureData.GetPbDataId()]) : e?.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent 角色完全离场语音事件", ["RoleId", this.ActorComp?.CreatureData.GetPbDataId()], ["Event", ROLE_GO_DOWN_FINISH_EVENT], ["Owner", e.GetName()]), AudioSystem_1.AudioSystem.PostEvent(ROLE_GO_DOWN_FINISH_EVENT, e))
+        var e = this.ActorComp?.Owner,
+            t = this.GetAkComponent();
+        this.Entity.GetComponent(15)?.IsDead() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent 角色死亡离场，不发离场事件", ["RoleId", this.ActorComp?.CreatureData.GetPbDataId()]) : t?.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent 角色完全离场语音事件", ["RoleId", this.ActorComp?.CreatureData.GetPbDataId()], ["Event", ROLE_GO_DOWN_FINISH_EVENT], ["Owner", e?.GetName()]), AudioSystem_1.AudioSystem.PostEvent(ROLE_GO_DOWN_FINISH_EVENT, t))
     }
     PostFootstepAudio(e) {
         this.ChangeFootstepTexture(e);

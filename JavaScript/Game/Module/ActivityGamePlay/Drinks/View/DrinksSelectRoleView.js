@@ -22,7 +22,8 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"),
     DrinksDefine_1 = require("../DrinksDefine"),
-    DrinksRoleSelectItem_1 = require("./Item/DrinksRoleSelectItem");
+    DrinksRoleSelectItem_1 = require("./Item/DrinksRoleSelectItem"),
+    UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.CaptionItem = void 0, this.tFe = void 0, this.bOe = void 0, this.wVl = void 0, this.QZt = -1, this.c3f = void 0, this.vZf = !0, this.m8t = void 0, this.u9g = !1, this.Yai = e => {
@@ -112,10 +113,16 @@ class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
         this.c3f = e
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.DrinksModel.GetSceneController().HideNpc(), UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor(), this.MRf(), this.RefreshRoleSelect(!0), ModelManager_1.ModelManager.DrinksModel.EntityShowOnOpenInviteView()
+        this.PauseTimeDilation(), ModelManager_1.ModelManager.DrinksModel.GetSceneController().HideNpc(), UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor(), this.MRf(), this.RefreshRoleSelect(!0), ModelManager_1.ModelManager.DrinksModel.EntityShowOnOpenInviteView()
     }
     OnBeforeHide() {
-        this.u9g ? this.u9g = !1 : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor()
+        this.u9g ? this.u9g = !1 : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.ResumeTimeDilation()
+    }
+    PauseTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("DrinksSelectRoleView")
+    }
+    ResumeTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("DrinksSelectRoleView")
     }
     InitRoleSelect() {
         var e = [];

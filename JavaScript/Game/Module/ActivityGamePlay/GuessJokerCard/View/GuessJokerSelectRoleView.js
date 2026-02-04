@@ -25,7 +25,8 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"),
     GuessJokerUtils_1 = require("../GuessJokerUtils"),
     GuessJokerHeroSkillItem_1 = require("./Item/GuessJokerHeroSkillItem"),
-    GuessJokerSelectRoleItem_1 = require("./Item/GuessJokerSelectRoleItem");
+    GuessJokerSelectRoleItem_1 = require("./Item/GuessJokerSelectRoleItem"),
+    UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class GuessJokerSelectRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.PopupCaption = void 0, this.tFe = void 0, this.bOe = void 0, this.wVl = void 0, this.ROf = void 0, this.c3f = void 0, this.Y$f = void 0, this.xzf = void 0, this.$pt = void 0, this.pDg = new Map, this.u9g = !1, this.uyi = () => {
@@ -109,10 +110,16 @@ class GuessJokerSelectRoleView extends UiViewBase_1.UiViewBase {
             } t = t || e[0], this.BXe(t)
     }
     OnBeforeShow() {
-        UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()
+        this.PauseTimeDilation(), UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()
     }
     OnBeforeHide() {
-        this.u9g ? this.u9g = !1 : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor()
+        this.u9g ? this.u9g = !1 : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.ResumeTimeDilation()
+    }
+    PauseTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("GuessJokerSelectRoleView")
+    }
+    ResumeTimeDilation() {
+        UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("GuessJokerSelectRoleView")
     }
     PushCameraHandle(e, i, t) {
         this.c3f && UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(this.c3f, i, t)

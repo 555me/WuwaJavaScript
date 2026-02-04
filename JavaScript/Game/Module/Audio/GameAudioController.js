@@ -356,8 +356,9 @@ exports.GameAudioController = GameAudioController, (_a = GameAudioController).HW
     }
 }, GameAudioController.Dq1 = new Map, GameAudioController._7_ = (e, t, o) => {
     var i = e.GetComponent(308),
-        a = e.EntityData?.GetActor();
-    a && i ? (t = i.GetMorphData(t)?.ModelId, (i = i.GetMorphData(o)?.ModelId) && _a.Dq1.has(i) && (o = _a.Dq1.get(i), AudioSystem_1.AudioSystem.PostEvent(o.ExitEvent, a), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MorphAudio] 发送旧状态的结束Event", ["EntityId", e.Id], ["OldModelId", i], ["ExitEvent", o.ExitEvent]), t && _a.Dq1.has(t) && (i = _a.Dq1.get(t), AudioSystem_1.AudioSystem.SetSwitch(i.SwitchName.Key, i.SwitchName.Value, a), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MorphAudio] 切换新状态Switch", ["EntityId", e.Id], ["ModelId", t], ["Key", i.SwitchName.Key], ["Value", i.SwitchName.Value])) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[MorphAudio] Actor或MorphComp无效", ["EntityId", e.Id])
+        a = e.EntityData?.GetActor(),
+        n = e.GetComponent(295)?.GetAkComponent();
+    a && i && n ? (t = i.GetMorphData(t)?.ModelId, (i = i.GetMorphData(o)?.ModelId) && _a.Dq1.has(i) && (o = _a.Dq1.get(i), AudioSystem_1.AudioSystem.PostEvent(o.ExitEvent, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MorphAudio] 发送旧状态的结束Event", ["EntityId", e.Id], ["OldModelId", i], ["ExitEvent", o.ExitEvent]), t && _a.Dq1.has(t) && (n = _a.Dq1.get(t), AudioSystem_1.AudioSystem.SetSwitch(n.SwitchName.Key, n.SwitchName.Value, a), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MorphAudio] 切换新状态Switch", ["EntityId", e.Id], ["ModelId", t], ["Key", n.SwitchName.Key], ["Value", n.SwitchName.Value])) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[MorphAudio] Actor或MorphComp无效", ["EntityId", e.Id])
 }, GameAudioController.oWe = new Set, GameAudioController.zwa = e => {
     for (const t of e) _a.lWe(t)
 }, GameAudioController.Jwa = e => {
