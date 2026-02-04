@@ -108,7 +108,7 @@ let UiModelRenderingMaterialComponent = class UiModelRenderingMaterialComponent 
     }
     RemoveRenderingMaterial(e) {
         var t, i = this.tBr.get(e);
-        i && ((t = i.HandleId) && t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t), (t = i.RenderingId) && t !== ResourceSystem_1.ResourceSystem.InvalidId && (i.IsGroup ? this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerDataGroup(t) : this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerData(t)), this.tBr.delete(e))
+        i && ((t = i.HandleId) && t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t), (t = i.RenderingId) && t !== ResourceSystem_1.ResourceSystem.InvalidId ? i.IsGroup ? this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerDataGroup(t) : this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerData(t) : this.oBr.delete(e), this.tBr.delete(e))
     }
     RemoveRenderingMaterialWithEnding(e) {
         var t, i, s = this.tBr.get(e);
