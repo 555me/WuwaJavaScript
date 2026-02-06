@@ -1,11 +1,11 @@
 "use strict";
 var RangeComponent_1, __decorate = this && this.__decorate || function(t, e, i, s) {
-    var h, o = arguments.length,
-        n = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    var o, h = arguments.length,
+        n = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(h = t[a]) && (n = (o < 3 ? h(n) : 3 < o ? h(e, i, n) : h(e, i)) || n);
-    return 3 < o && n && Object.defineProperty(e, i, n), n
+        for (var r = t.length - 1; 0 <= r; r--)(o = t[r]) && (n = (h < 3 ? o(n) : 3 < h ? o(e, i, n) : o(e, i)) || n);
+    return 3 < h && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -35,11 +35,13 @@ const puerts_1 = require("puerts"),
     RoleTriggerController_1 = require("../../Role/RoleTriggerController"),
     RangeComponentConfigHelper_1 = require("../RangeComponentConfigHelper"),
     RangeComponentMessageManager_1 = require("../RangeComponentMessageManager"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     FULL_COLLISION_PRESET = new UE.FName("TriggerComponent"),
     ROLETRIGGER_COLLISION_PRESET = new UE.FName("RangeComp_RoleTriggerOnly"),
     DEBUG_DETAIL_KEY = "RangeComponent",
     CYLINDER_COMMON_PARAM_ID = "BaseCylinderStaticMeshForRange",
-    CONE_COMMON_PARAM_ID = "BaseConeStaticMeshForRange";
+    CONE_COMMON_PARAM_ID = "BaseConeStaticMeshForRange",
+    ENABLE_PLAYER_ACCESS_RANGE_LOG = !0;
 let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.Kua = void 0, this.Xua = void 0, this.Dzl = void 0, this.EIe = void 0, this.Hte = void 0, this.Men = void 0, this.bjo = void 0, this.lzd = void 0, this._zd = void 0, this.Een = void 0, this.aln = void 0, this._P1 = new Array, this.yen = void 0, this.Ien = void 0, this.tOl = void 0, this.Den = !1, this.Ren = !1, this.Uen = 0, this.uP1 = void 0, this.Pen = void 0, this.F0a = void 0, this.xen = !1, this.wen = !1, this.joh = !1, this.bEd = !1, this.jKs = !1, this.Ben = void 0, this.ben = void 0, this.qen = void 0, this.Nen = void 0, this.Oen = void 0, this.ken = void 0, this.eoh = void 0, this.$Tl = void 0, this.Fen = !1, this.Ven = !1, this.Hen = void 0, this.jen = void 0, this.Wen = void 0, this.WKs = !1, this.KKs = !1, this.toh = !1, this.sxr = void 0, this.x7a = !1, this.P7a = void 0, this.w7a = void 0, this.jKl = !1, this.HKl = void 0, this.ioh = Vector_1.Vector.Create(), this.Ken = t => {
@@ -132,47 +134,47 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         var e = (0, IComponent_1.getComponent)(t.ComponentsData, "RangeComponent"),
             i = (0, IComponent_1.getComponent)(t.ComponentsData, "BeamCastComponent"),
             s = (0, IComponent_1.getComponent)(t.ComponentsData, "FanComponent"),
-            h = (0, IComponent_1.getComponent)(t.ComponentsData, "MonitorComponent");
+            o = (0, IComponent_1.getComponent)(t.ComponentsData, "MonitorComponent");
         if (e) this.bjo = e.Shape, this.lzd = e.SetRangeActorCollisionResponseToChannels;
         else if (i)
             if (i.BeamLayout) {
-                var o = {
+                var h = {
                         Type: "Combination",
                         CombinationShapes: []
                     },
                     n = i.BeamLayout.Distance,
-                    a = {
+                    r = {
                         X: i.Range.Radius,
                         Y: i.Range.Radius,
                         Z: .5 * i.Range.Height
                     };
                 for (let t = 0; t < i.BeamLayout.Count; t++) {
-                    var r = {
+                    var a = {
                         ...i.Range.Center
                     };
-                    void 0 !== r.Y ? r.Y += t * n : r.Y = t * n, o.CombinationShapes.push({
+                    void 0 !== a.Y ? a.Y += t * n : a.Y = t * n, h.CombinationShapes.push({
                         Type: "Box",
-                        Center: r,
-                        Size: a
+                        Center: a,
+                        Size: r
                     })
                 }
-                this.bjo = o
+                this.bjo = h
             } else {
-                var _ = {
+                var l = {
                     Type: "Cylinder",
                     ...i.Range
                 };
-                this.bjo = _
+                this.bjo = l
             }
-        else s ? (_ = {
+        else s ? (l = {
             Type: "Box",
             Center: Vector_1.Vector.ZeroVectorProxy,
             Size: Vector_1.Vector.OneVectorProxy
-        }, this.bjo = _) : h && (s = {
+        }, this.bjo = l) : o && (s = {
             Type: "Cone",
-            ...h.Range
+            ...o.Range
         }, this.bjo = s);
-        return !!this.bjo && (void 0 !== e?.ExtraRange ? this.Uen = e.ExtraRange : !(_ = (0, IComponent_1.getComponent)(t.ComponentsData, "TriggerComponent")) || "Box" !== this.bjo.Type && "Cylinder" !== this.bjo.Type && "Sphere" !== this.bjo.Type || (this.Uen = _.ExitConfig?.ExtraRange ?? 0), !0)
+        return !!this.bjo && (void 0 !== e?.ExtraRange ? this.Uen = e.ExtraRange : !(l = (0, IComponent_1.getComponent)(t.ComponentsData, "TriggerComponent")) || "Box" !== this.bjo.Type && "Cylinder" !== this.bjo.Type && "Sphere" !== this.bjo.Type || (this.Uen = l.ExitConfig?.ExtraRange ?? 0), !0)
     }
     YKs(e) {
         if ((0, IComponent_1.getComponent)(e.ComponentsData, "RangeComponent")) {
@@ -222,14 +224,14 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
     static uzd(t, e, i) {
         var s = [];
         if (e && 0 !== e.length) {
-            var h = t.GetComponentByClass(UE.PrimitiveComponent.StaticClass());
-            if (h)
-                for (const a of e) {
-                    var o = a.CollisionChannelType,
-                        n = a.CollisionResponseType;
-                    h.GetCollisionResponseToChannel(o) !== a.CollisionResponseType && (h.SetCollisionResponseToChannel(o, n), i) && s.push({
-                        CollisionChannelType: a.CollisionChannelType,
-                        CollisionResponseType: a.CollisionResponseType
+            var o = t.GetComponentByClass(UE.PrimitiveComponent.StaticClass());
+            if (o)
+                for (const r of e) {
+                    var h = r.CollisionChannelType,
+                        n = r.CollisionResponseType;
+                    o.GetCollisionResponseToChannel(h) !== r.CollisionResponseType && (o.SetCollisionResponseToChannel(h, n), i) && s.push({
+                        CollisionChannelType: r.CollisionChannelType,
+                        CollisionResponseType: r.CollisionResponseType
                     })
                 }
         }
@@ -304,8 +306,8 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         }
         if (this.Uen) {
             this.F0a = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.F0a?.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.uP1 = [];
-            for (const h of t.CombinationShapes) {
-                var i = this.gP1(h);
+            for (const o of t.CombinationShapes) {
+                var i = this.gP1(o);
                 if (!i) return !1;
                 this.uP1.push(i)
             }
@@ -351,31 +353,31 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                 this.tOl?.IsValid() || (this.tOl = this.Entity.GetComponent(1)?.Owner);
                 let t = void 0;
                 e ? (s = this.tOl?.GetComponentByClass(UE.MeshComponent.StaticClass()))?.IsValid() && (t = s.D_GetSocketTransform(e)) : t = this.tOl?.D_GetTransform() ?? this.EIe.D_GetTransform();
-                var s, h = Transform_1.Transform.Create(t),
-                    o = (h.SetScale3D(Vector_1.Vector.OneVectorProxy), Transform_1.Transform.Create()),
+                var s, o = Transform_1.Transform.Create(t),
+                    h = (o.SetScale3D(Vector_1.Vector.OneVectorProxy), Transform_1.Transform.Create()),
                     n = this.Uen && this.F0a?.IsValid() ? Transform_1.Transform.Create() : void 0;
                 switch (i.Type) {
                     case "Combination":
-                        this.IP1(i, h, o, n);
+                        this.IP1(i, o, h, n);
                         break;
                     case "Cylinder":
                     case "HollowCylinder":
                     case "Cone":
-                        this.DO1(i, h, o, n);
+                        this.DO1(i, o, h, n);
                         break;
                     default:
-                        this.bP1(i, h, o, n)
+                        this.bP1(i, o, h, n)
                 }
             }
         }
     }
-    IP1(e, i, s, h) {
+    IP1(e, i, s, o) {
         this.Ien.D_K2_SetActorTransform(i.ToUeTransform(), !1, void 0, !0), this.F0a?.D_K2_SetActorTransform(i.ToUeTransform(), !1, void 0, !0);
         for (let t = 0; t < e.CombinationShapes.length; t++) {
-            var o = e.CombinationShapes[t],
+            var h = e.CombinationShapes[t],
                 n = this._P1[t],
-                a = this.uP1?.[t];
-            this.TP1(o, i, s, h), this.EP1(o, n, a), n?.D_K2_SetWorldTransform(s.ToUeTransform(), !1, void 0, !0), h && a && a?.IsValid() && a.D_K2_SetWorldTransform(h.ToUeTransform(), !1, void 0, !0)
+                r = this.uP1?.[t];
+            this.TP1(h, i, s, o), this.EP1(h, n, r), n?.D_K2_SetWorldTransform(s.ToUeTransform(), !1, void 0, !0), o && r && r?.IsValid() && r.D_K2_SetWorldTransform(o.ToUeTransform(), !1, void 0, !0)
         }
     }
     bP1(t, e, i, s) {
@@ -419,8 +421,8 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         e?.SetSphereRadius(t.Radius, !1), this.Uen && i?.SetSphereRadius(t.Radius + this.Uen, !1)
     }
     vP1(t, e, i) {
-        var s, h;
-        this.yen?.StaticMesh && (h = this.yen.StaticMesh.GetBounds().BoxExtent, s = t.Radius / h.X, h = t.Height / (2 * h.Z), MathUtils_1.MathUtils.CommonTempVector.Set(s, s, h), e.SetScale3D(MathUtils_1.MathUtils.CommonTempVector), this.Uen) && this.Pen?.StaticMesh && (s = this.Pen.StaticMesh.GetBounds().BoxExtent, h = (t.Radius + this.Uen) / s.X, e = (t.Height + this.Uen) / (2 * s.Z), MathUtils_1.MathUtils.CommonTempVector.Set(h, h, e), i?.SetScale3D(MathUtils_1.MathUtils.CommonTempVector))
+        var s, o;
+        this.yen?.StaticMesh && (o = this.yen.StaticMesh.GetBounds().BoxExtent, s = t.Radius / o.X, o = t.Height / (2 * o.Z), MathUtils_1.MathUtils.CommonTempVector.Set(s, s, o), e.SetScale3D(MathUtils_1.MathUtils.CommonTempVector), this.Uen) && this.Pen?.StaticMesh && (s = this.Pen.StaticMesh.GetBounds().BoxExtent, o = (t.Radius + this.Uen) / s.X, e = (t.Height + this.Uen) / (2 * s.Z), MathUtils_1.MathUtils.CommonTempVector.Set(o, o, e), i?.SetScale3D(MathUtils_1.MathUtils.CommonTempVector))
     }
     UO1(t, e) {
         this.Ien.D_K2_SetActorTransform(t.ToUeTransform(), !1, void 0, !0), e && this.F0a.D_K2_SetActorTransform(e.ToUeTransform(), !1, void 0, !0)
@@ -479,11 +481,11 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         this.Ien?.IsValid() && (this.Ien.OnActorBeginOverlap.Remove(this.otn), this.Ien.OnActorEndOverlap.Remove(this.rtn)), this.F0a?.IsValid() && this.F0a.OnActorEndOverlap.Remove(this.rtn), "ActorRefVolume" === t.Type && this.Men && this.Men.RemoveOnPlayerOverlapCallback(this.ltn)
     }
     PP1(t, e, i, s = !0) {
-        var h;
-        this.toh && (h = this.noh(t), this.soh(t, h), e || (this.eoh?.delete(t), i?.Valid && this.$Tl?.delete(i.Id)), h = !(h && e), this.xP1(t, e, i, s && h, h), this.hoh())
+        var o;
+        this.toh && (o = this.noh(t), this.soh(t, o), e || (this.eoh?.delete(t), i?.Valid && this.$Tl?.delete(i.Id)), o = !(o && e), this.xP1(t, e, i, s && o, o), this.hoh())
     }
-    xP1(t, e, i, s, h = !0) {
-        t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger() && (this.Fen = e), this.ptn(t, e, h), i?.Valid && (this.htn(i, e, s, h), this.ntn(t, i, e, s, h))
+    xP1(t, e, i, s, o = !0) {
+        t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger() && (this.Fen = e), this.ptn(t, e, o), i?.Valid && (this.htn(i, e, s, o), this.ntn(t, i, e, s, o))
     }
     DP1(t) {
         var e;
@@ -494,8 +496,8 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
             var s = this.ftn(t);
             if (s?.Valid) {
                 if (this.DP1(s)) return;
-                var h = s.Entity?.GetComponent(214);
-                if (h && !h.IsReadyForOverlap && (t === h?.Owner || t === h.GetMainCollisionActor())) return
+                var o = s.Entity?.GetComponent(214);
+                if (o && !o.IsReadyForOverlap && (t === o?.Owner || t === o.GetMainCollisionActor())) return
             }
             switch (this.bjo?.Type) {
                 case "HollowSphere":
@@ -520,8 +522,8 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                 s = i?.Num() ?? 0;
             if (0 < s)
                 for (let t = 0; t < s; t++) {
-                    var h = i.Get(t);
-                    this.ttn(h, !0, e)
+                    var o = i.Get(t);
+                    this.ttn(o, !0, e)
                 }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 39, "[RangeComponent] ForceCheckOverlapAndCallbackEnter失败 Actor not valid", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()])
     }
@@ -547,8 +549,8 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                 i && t.push(i)
             }
         const v = this.EIe?.GetCreatureDataId(),
-            g = this.EIe?.GetPbDataId(),
-            C = this.EIe?.GetPlayerId();
+            C = this.EIe?.GetPbDataId(),
+            g = this.EIe?.GetPlayerId();
         this.ReqInitRange(t, e, t => {
             if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                 var e = MathUtils_1.MathUtils.LongToNumber(t.zWn),
@@ -557,48 +559,48 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                     this.jKs = !0;
                     var s = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
                     if (s?.Valid)
-                        for (const r of Object.keys(t.dL_._L_)) {
-                            var h = t.dL_._L_[r];
-                            RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, t.dL_.i6n, Number(r), s, h)
+                        for (const a of Object.keys(t.dL_._L_)) {
+                            var o = t.dL_._L_[a];
+                            RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, t.dL_.i6n, Number(a), s, o)
                         }
-                    for (const _ of t.cL_) {
-                        var o = MathUtils_1.MathUtils.LongToNumber(_.g6n),
-                            n = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
+                    for (const l of t.cL_) {
+                        var h = MathUtils_1.MathUtils.LongToNumber(l.g6n),
+                            n = ModelManager_1.ModelManager.CreatureModel.GetEntity(h);
                         if (n?.Valid && n.Entity?.Valid)
-                            for (const l of Object.keys(_._L_)) {
-                                var a = _._L_[l];
-                                RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, _.i6n, Number(l), n.Entity, a)
+                            for (const _ of Object.keys(l._L_)) {
+                                var r = l._L_[_];
+                                RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, l.i6n, Number(_), n.Entity, r)
                             }
                     }
-                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RangeComponent] ReqInitRange服务器返回时，范围实体已销毁", ["CreatureDataId", v], ["PbDataId", g], ["PlayerId", C])
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[RangeComponent] ReqInitRange出错", ["CreatureDataId", v], ["PbDataId", g], ["PlayerId", C], ["ErrorCode", t?.Q4n])
+                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RangeComponent] ReqInitRange服务器返回时，范围实体已销毁", ["CreatureDataId", v], ["PbDataId", C], ["PlayerId", g])
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[RangeComponent] ReqInitRange出错", ["CreatureDataId", v], ["PbDataId", C], ["PlayerId", g], ["ErrorCode", t?.Q4n])
         })
     }
     ftn(t) {
         if (t?.IsValid()) return t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger() ? Global_1.Global.BaseCharacter?.IsValid() ? ModelManager_1.ModelManager.CreatureModel?.GetEntityById(Global_1.Global.BaseCharacter.EntityId) : void 0 : ModelManager_1.ModelManager.CreatureModel?.GetEntityByChildActor(t)
     }
-    htn(e, i, s = !0, h = !0) {
+    htn(e, i, s = !0, o = !0) {
         if (e) {
             let t = e;
             if (Array.isArray(t)) {
                 if (!t.length) return
             } else t = [t];
-            var o = [];
+            var h = [];
             for (const n of t) {
                 let t = !1;
-                i ? n.Entity?.GetComponent(0)?.GetRemoveState() || this.Oen.has(n.Id) || (this.Oen.set(n.Id, n), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, n, EventDefine_1.EEventName.RemoveEntity, this.zpe), t = !0) : this.Oen.has(n.Id) && (this.Oen.delete(n.Id), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, n, EventDefine_1.EEventName.RemoveEntity, this.zpe), t = !0), t && h && (this.Xku(i, n), this.q7a(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, i, n)), t && s && o.push(n)
+                i ? n.Entity?.GetComponent(0)?.GetRemoveState() || this.Oen.has(n.Id) || (this.Oen.set(n.Id, n), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, n, EventDefine_1.EEventName.RemoveEntity, this.zpe), t = !0) : this.Oen.has(n.Id) && (this.Oen.delete(n.Id), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, n, EventDefine_1.EEventName.RemoveEntity, this.zpe), t = !0), t && o && (this.Xku(i, n), this.q7a(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, i, n)), t && s && h.push(n)
             }
-            s && 0 < o.length && this.ReqEntityAccessRange(i, o)
+            s && 0 < h.length && this.ReqEntityAccessRange(i, h)
         }
     }
-    ntn(t, e, i, s = !0, h = !0) {
+    ntn(t, e, i, s = !0, o = !0) {
         if (t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger() && e.Id === Global_1.Global.BaseCharacter?.EntityId) {
             let t = !1;
-            if (i ? this.Ven || (this.Ven = !0, t = !0) : this.Ven && (this.Ven = !1, t = !0), t && h) {
+            if (i ? this.Ven || (this.Ven = !0, t = !0) : this.Ven && (this.Ven = !1, t = !0), t && o) {
                 for (let t = this.ben.length - 1; 0 <= t; t--) {
-                    var o = this.ben[t];
+                    var h = this.ben[t];
                     try {
-                        o?.(i)
+                        h?.(i)
                     } catch {
                         Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[RangeComp] 范围组件回调异常，请检查之前的报错")
                     }
@@ -683,27 +685,45 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         })
     }
     ReqMyPlayerAccessRange(t, e) {
-        var i, s, h;
-        this.KKs && (h = (s = e.Entity?.GetComponent(0))?.GetCreatureDataId()) && (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && (i = e.Entity?.GetComponent(1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 39, "[RangeComp] 本机玩家进出:(发起PlayerAccessRange)", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", s?.GetPbDataId()], ["OtherCreatureId", h], ["OtherLocation", i?.ActorLocationProxy]), (e.Entity?.GetComponent(3))?.ResetLocationCachedTime(), (s = e.Entity?.GetComponent(73))?.GetEnableMovementSync() && s.CollectSampleAndSend(!0), (h = Protocol_1.Aki.Protocol.Ugs.create()).zWn = this.EIe.GetCreatureDataId(), h.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(24468, h, t => {
-            if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
-                var e = MathUtils_1.MathUtils.LongToNumber(t.zWn),
-                    i = ModelManager_1.ModelManager.CreatureModel.GetEntity(e),
-                    s = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
-                if (i?.Valid && i.Entity?.Valid && s?.Valid)
-                    for (const o of Object.keys(t.uL_._L_)) {
-                        var h = t.uL_._L_[o];
-                        RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, t.uL_.i6n, Number(o), s, h)
+        if (this.KKs) {
+            var i = e.Entity?.GetComponent(0),
+                s = i?.GetCreatureDataId();
+            if (s) {
+                (e.Entity?.GetComponent(3))?.ResetLocationCachedTime();
+                var o = e.Entity?.GetComponent(73);
+                if (o?.GetEnableMovementSync() && o.CollectSampleAndSend(!0), ENABLE_PLAYER_ACCESS_RANGE_LOG || ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY)) {
+                    var o = e.Entity?.GetComponent(1),
+                        e = ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTriggerOrUndefined(),
+                        h = ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleCapsuleComponent(),
+                        n = [];
+                    if (0 < this._P1.length)
+                        for (const r of this._P1) r.IsValid() ? n.push(r.D_K2_GetComponentToWorld().ToString()) : n.push("Invalid");
+                    else this.yen?.IsValid() ? n.push(this.yen.D_K2_GetComponentToWorld().ToString()) : n.push("Invalid");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComp] 本机玩家进出:(发起PlayerAccessRange)", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["RangeCompTransformList", n], ["OtherPbDataId", i?.GetPbDataId()], ["OtherCreatureId", s], ["OtherLocation", o?.ActorLocationProxy], ["RoleTriggerTransform", e?.D_GetTransform()], ["RoleTriggerCapsuleHalfHeight", h?.CapsuleHalfHeight], ["RoleTriggerCapsuleRadius", h?.CapsuleRadius], ["RoleTriggerCapsuleCollisionEnabled", h?.GetCollisionEnabled()], ["RoleTriggerCapsuleCollisionProfileName", h?.GetCollisionProfileName().toString()])
+                }
+                i = Protocol_1.Aki.Protocol.Ugs.create();
+                i.zWn = this.EIe.GetCreatureDataId(), i.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(24468, i, t => {
+                    if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
+                        var e = MathUtils_1.MathUtils.LongToNumber(t.zWn),
+                            i = ModelManager_1.ModelManager.CreatureModel.GetEntity(e),
+                            s = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
+                        if (i?.Valid && i.Entity?.Valid && s?.Valid)
+                            for (const h of Object.keys(t.uL_._L_)) {
+                                var o = t.uL_._L_[h];
+                                RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, t.uL_.i6n, Number(h), s, o)
+                            }
                     }
+                })
             }
-        }))
+        }
     }
     ReqEntityAccessRange(t, e) {
         if (this.WKs && e?.length) {
             var i = [];
             for (const n of e) {
-                var s, h = n.Entity?.GetComponent(0),
-                    o = h?.GetCreatureDataId();
-                o && (i.push(o), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && (s = n.Entity?.GetComponent(1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 39, "[RangeComp] 实体进出:(加入EntityAccessRange队列)", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", h?.GetPbDataId()], ["OtherCreatureId", o], ["OtherPos", s?.ActorLocationProxy]), (n.Entity?.GetComponent(1))?.ResetLocationCachedTime(), (h = n.Entity?.GetComponent(72))?.GetEnableMovementSync()) && h.CollectSampleAndSend(!0)
+                var s, o = n.Entity?.GetComponent(0),
+                    h = o?.GetCreatureDataId();
+                h && (i.push(h), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && (s = n.Entity?.GetComponent(1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 39, "[RangeComp] 实体进出:(加入EntityAccessRange队列)", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", o?.GetPbDataId()], ["OtherCreatureId", h], ["OtherPos", s?.ActorLocationProxy]), (n.Entity?.GetComponent(1))?.ResetLocationCachedTime(), (o = n.Entity?.GetComponent(72))?.GetEnableMovementSync()) && o.CollectSampleAndSend(!0)
             }
             e = Protocol_1.Aki.Protocol.Ags.create();
             e.zWn = this.EIe.GetCreatureDataId(), e.HKs = i, e.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(19102, e, t => {
@@ -713,11 +733,11 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                     if (i.Valid && i.Entity?.Valid)
                         for (const n of t.cL_) {
                             var s = MathUtils_1.MathUtils.LongToNumber(n.g6n),
-                                h = ModelManager_1.ModelManager.CreatureModel.GetEntity(s);
-                            if (h?.Valid && h.Entity?.Valid)
-                                for (const a of Object.keys(n._L_)) {
-                                    var o = n._L_[a];
-                                    RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, n.i6n, Number(a), h.Entity, o)
+                                o = ModelManager_1.ModelManager.CreatureModel.GetEntity(s);
+                            if (o?.Valid && o.Entity?.Valid)
+                                for (const r of Object.keys(n._L_)) {
+                                    var h = n._L_[r];
+                                    RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, n.i6n, Number(r), o.Entity, h)
                                 }
                         }
                 }
@@ -752,7 +772,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                 for (const s of this._P1) s.bKuroPassiveCollision && s?.KuroSetPassiveCollision(!1, !1);
             else this.yen?.bKuroPassiveCollision && this.yen?.KuroSetPassiveCollision(!1, !1);
             if (this.uP1 && 0 < this.uP1.length)
-                for (const h of this.uP1) h.bKuroPassiveCollision && h?.KuroSetPassiveCollision(!1, !1);
+                for (const o of this.uP1) o.bKuroPassiveCollision && o?.KuroSetPassiveCollision(!1, !1);
             else this.Pen?.bKuroPassiveCollision && this.Pen?.KuroSetPassiveCollision(!1, !1);
             this.ht_(e, i)
         }
@@ -774,12 +794,12 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         var s = this.Hte.ActorLocationProxy;
         switch (e) {
             case "HollowSphere":
-                var h = Vector_1.Vector.DistSquared(this.ioh, s);
-                i = h < this.bjo.InnerRadius * this.bjo.InnerRadius;
+                var o = Vector_1.Vector.DistSquared(this.ioh, s);
+                i = o < this.bjo.InnerRadius * this.bjo.InnerRadius;
                 break;
             case "HollowCylinder":
-                h = Vector_1.Vector.DistSquared2D(this.ioh, s);
-                i = h < this.bjo.InnerRadius * this.bjo.InnerRadius;
+                o = Vector_1.Vector.DistSquared2D(this.ioh, s);
+                i = o < this.bjo.InnerRadius * this.bjo.InnerRadius;
                 break;
             default:
                 return !1

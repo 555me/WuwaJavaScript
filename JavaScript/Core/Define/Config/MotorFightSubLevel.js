@@ -19,11 +19,17 @@ class MotorFightSubLevel {
     get PreSegmentId() {
         return this.presegmentid()
     }
+    get MobilePreSegmentId() {
+        return this.mobilepresegmentid()
+    }
     get PreSegmentLength() {
         return this.presegmentlength()
     }
     get SegmentId() {
         return this.segmentid()
+    }
+    get MobileSegmentId() {
+        return this.mobilesegmentid()
     }
     get WorldSpeedMultiply() {
         return this.worldspeedmultiply()
@@ -70,39 +76,47 @@ class MotorFightSubLevel {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    presegmentlength() {
+    mobilepresegmentid() {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    segmentid() {
+    presegmentlength() {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    worldspeedmultiply() {
+    segmentid() {
         var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    mobilesegmentid() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    worldspeedmultiply() {
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readFloat32(this.z7 + t) : 1e4
     }
     borndistance() {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readFloat32(this.z7 + t) : 1e4
     }
     distancetonext() {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readFloat32(this.z7 + t) : 1e4
     }
     GetLevelattrrateAt(t) {
         return this.levelattrrate(t)
     }
     levelattrrate(t) {
-        var e = this.J7.__offset(this.z7, 22);
+        var e = this.J7.__offset(this.z7, 26);
         return e ? this.J7.readInt32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
     levelattrrateLength() {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     levelattrrateArray() {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }

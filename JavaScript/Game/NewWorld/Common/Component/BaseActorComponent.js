@@ -362,7 +362,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
     }
     SetupReplacement(t, i) {
         var e;
-        t.特效替换表 && 0 < (e = t.特效替换表.ToAssetPathName()).length && (this.ReplaceEffectMap = i.MainAsset.SetupReplaceEffect(e)), t.蒙太奇替换表 && 0 < (e = t.蒙太奇替换表.ToAssetPathName()).length && (this.ReplaceMontageMap = i.MainAsset.SetupReplaceMontage(e))
+        t?.特效替换表 && 0 < (e = t.特效替换表.ToAssetPathName()).length && (this.ReplaceEffectMap = i.MainAsset.SetupReplaceEffect(e)), t?.蒙太奇替换表 && 0 < (e = t.蒙太奇替换表.ToAssetPathName()).length && (this.ReplaceMontageMap = i.MainAsset.SetupReplaceMontage(e))
     }
 };
 BaseActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(1)], BaseActorComponent), exports.BaseActorComponent = BaseActorComponent;

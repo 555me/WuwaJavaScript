@@ -60,11 +60,11 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
             this.WGf(), i !== this.$Gf && this.Lri()
         }
     }
-    Init(i) {
-        this.kvf = !1, this.Lti = !1, this.cat = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.mat = this.cat.GetChildVisible(childType), this.xvf = ConfigManager_1.ConfigManager.SkillButtonConfig.GetBehaviorCommonButtonConfig(RoleBreakWeaknessComponent_1.BREAK_WEAKNESS_BUTTON_CONFIG_ID), this.K6g = CommonParamById_1.configCommonParamById.GetFloatConfig("WeaknessInteractionShowDelay"), this.Initialize(i)
+    Init(i, t) {
+        this.kvf = !1, this.Lti = !1, this.cat = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.mat = this.cat.GetChildVisible(childType), this.xvf = ConfigManager_1.ConfigManager.SkillButtonConfig.GetBehaviorCommonButtonConfig(RoleBreakWeaknessComponent_1.BREAK_WEAKNESS_BUTTON_CONFIG_ID), this.K6g = CommonParamById_1.configCommonParamById.GetFloatConfig("WeaknessInteractionShowDelay"), this.Initialize(i, t)
     }
-    async Initialize(i) {
-        await this.CreateByResourceIdAsync("UiItem_FightSkillDeathBoss", i, !0), this.Lri()
+    async Initialize(i, t) {
+        t ? await this.CreateByActorAsync(t.GetOwner()) : await this.CreateByResourceIdAsync("UiItem_FightSkillDeathBoss", i, !0), this.Lri()
     }
     OnRegisterComponent() {
         Info_1.Info.IsInTouch() ? (this.ComponentRegisterInfos = [

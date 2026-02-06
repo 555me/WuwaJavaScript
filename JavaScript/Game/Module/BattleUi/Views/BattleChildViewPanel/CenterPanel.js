@@ -41,7 +41,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         }, this.FJe = t => {
             this.GetItem(2).SetUIActive(t), this.GetItem(2).SetRaycastTarget(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 37, "轮盘界面显隐，设置CenterPanel遮罩", ["bVisible", t])
         }, this.VJe = (t, e, i) => {
-            t ? 1 === i ? (this.UJe || (this.UJe = new ExecutionPanel_1.ExecutionPanel, this.UJe.Init(this.RootItem)), this.UJe.ShowByEntity(e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "进入处决范围")) : 3 === i && (this.Pvf || (this.Pvf = new BreakWeaknessPanel_1.BreakWeaknessPanel, Info_1.Info.IsInTouch() ? this.Pvf.Init(this.RootItem) : this.Pvf.Init(UiLayer_1.UiLayer.GetBattleViewUnit(1))), this.Pvf.ShowByEntity(e, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "进入破弱范围") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "离开处决or破弱范围"), this.UJe?.HideByEntity(e), this.Pvf?.HideByEntity(e))
+            t ? 1 === i ? (this.UJe || (this.UJe = new ExecutionPanel_1.ExecutionPanel, this.UJe.Init(this.RootItem)), this.UJe.ShowByEntity(e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "进入处决范围")) : 3 === i && (this.Pvf || (this.Pvf = new BreakWeaknessPanel_1.BreakWeaknessPanel, Info_1.Info.IsInTouch() ? this.Pvf.Init(this.RootItem, this.GetItem(4)) : this.Pvf.Init(UiLayer_1.UiLayer.GetBattleViewUnit(1), void 0)), this.Pvf.ShowByEntity(e, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "进入破弱范围") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "离开处决or破弱范围"), this.UJe?.HideByEntity(e), this.Pvf?.HideByEntity(e))
         }, this.HJe = t => {
             this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(t), this.GetItem(2).SetUIActive(t)
         }, this.fHe = () => {
@@ -67,14 +67,15 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             [0, UE.UIItem],
             [1, UE.UIItem],
             [2, UE.UIItem],
-            [3, UE.UIItem]
+            [3, UE.UIItem],
+            [4, UE.UIItem]
         ])
     }
     InitializeTemp() {
         this.kJe(), this.X9e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity
     }
     async InitializeAsync() {
-        await Promise.all([this.WJe(), this.KJe(), this.QJe(), this.$7m(), this.XJe()]), this.GetItem(2).SetUIActive(!1), this.Blg(), this.Qef()
+        await Promise.all([this.WJe(), this.KJe(), this.QJe(), this.$7m(), this.XJe()]), this.GetItem(2).SetUIActive(!1), Info_1.Info.IsInTouch() && this.GetItem(4).SetUIActive(!1), this.Blg(), this.Qef()
     }
     OnShowBattleChildViewPanel() {
         this.TJe?.ShowBattleVisibleChildView(), this.MJe?.OnShowBattleChildViewPanel(), this.H7m?.OnShowBattleChildViewPanel(), this.$ef?.OnShowBattleChildViewPanel()

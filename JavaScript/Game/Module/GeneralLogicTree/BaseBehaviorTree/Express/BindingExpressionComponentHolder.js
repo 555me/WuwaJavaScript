@@ -53,11 +53,10 @@ class BindingExpressionComponentHolder {
         this.Mhg.delete(t)
     }
     EnableTrack(t, e = 0) {
-        if (this.IsBinding()) {
-            for (var [i, s] of this.Shg) s.EnableTrack(t && i === this.Lhg, e, !0);
-            this.Bhg(t, e), this.khg(t, e);
-            var r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.TreeIncId)?.Expression;
-            r && r.ForceSetAllMapMarksVisible(!this.IsValid())
+        var i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.TreeIncId)?.Expression;
+        if (i && i.ForceSetAllMapMarksVisible(!this.IsValid()), this.IsBinding()) {
+            for (var [s, r] of this.Shg) r.EnableTrack(t && s === this.Lhg, e, !0);
+            this.Bhg(t, e), this.khg(t, e)
         }
     }
     IsValid() {

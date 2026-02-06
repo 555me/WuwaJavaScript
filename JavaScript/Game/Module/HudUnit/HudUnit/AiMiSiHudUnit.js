@@ -236,7 +236,7 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
         this.eUg && (i = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw % this.DGg / this.DGg, Math.abs(this.Ijg - i) < .001 || (this.Ijg = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[AiMiSiHud]NameSliderX", ["", i]), this.wGg.SetCustomMaterialScalarParameter(this.kGg, i), this.PGg.SetCustomMaterialScalarParameter(this.kGg, -i), this.AGg.SetCustomMaterialScalarParameter(this.kGg, i)))
     }
     GGg() {
-        var i = this.vUg % this.UGg / this.UGg;
+        var i = Math.round(this.ejg) % this.UGg / this.UGg;
         Math.abs(this.Tjg - i) < .001 || (this.Tjg = i, this.LGg.SetCustomMaterialScalarParameter(this.qGg, i))
     }
     PlayTweenAnim(i) {

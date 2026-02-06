@@ -86,7 +86,7 @@ class LevelEventExecClientBattleAction extends LevelGeneralBase_1.LevelEventBase
         let n = !1;
         return (n = l && l.CurrentSkill?.SkillId !== e ? l.BeginSkill(e, {
             Reason: "ExecClientBattleAction行为触发"
-        }) : n) || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "LevelEventExecClientBattleAction释放摩托车技能失败", ["SkillId", e]), t.VehicleEntity.GetComponent(59)?.CancelLockTarget("LevelEventExecClientBattleAction.DoUseMotorSkill", !1)), !0
+        }) : n) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "LevelEventExecClientBattleAction释放摩托车技能失败", ["SkillId", e]), t.VehicleEntity.GetComponent(59)?.CancelLockTarget("LevelEventExecClientBattleAction.DoUseMotorSkill", !1)), !0
     }
     static HandleFollowShooterSkill(e, t, l) {
         var e = e.SkillId,

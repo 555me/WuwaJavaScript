@@ -25,6 +25,9 @@ class RoleTriggerController extends ControllerBase_1.ControllerBase {
     static GetMyRoleTriggerOrUndefined() {
         return this.Lir
     }
+    static GetMyRoleCapsuleComponent() {
+        return this.xir
+    }
     static DebugTestWorldDone() {
         this.nye()
     }

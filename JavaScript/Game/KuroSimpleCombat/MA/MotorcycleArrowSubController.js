@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     AudioSystem_1 = require("../../../Core/Audio/AudioSystem"),
+    Info_1 = require("../../../Core/Common/Info"),
     Time_1 = require("../../../Core/Common/Time"),
     CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
@@ -51,7 +52,7 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
             t.ViewModeCollectionSelect.SetMaxRefreshCount(e.OPg), t.Score = e.SMs, t.SubLevelIndex = e.Ysg + 1, this.k8g(), this.EffectManager.AddMonsterBornEffect(e.Qwg), this.EnterFirstSubLevel()
         }, this.OnSceneSegmentFinish = () => {
             var e = this.GetModel();
-            e.InLoopSceneSegment || (e.InLoopSceneSegment = !0, this.SetSceneSegmentId(e.SubLevelConfig.SegmentId, -1))
+            e.InLoopSceneSegment || (e.InLoopSceneSegment = !0, this.SetSceneSegmentId(Info_1.Info.IsMobilePlatform() ? e.SubLevelConfig.MobileSegmentId : e.SubLevelConfig.SegmentId, -1))
         }, this.PFf = e => {
             var t;
             KscEnv_1.KscEnv.KscWorld ? (t = this.GetModel()).IsCountDownEnd ? this.H_g(e) : t.PendingMotorFightRefreshNotify = e : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]不在KSC场景中")
@@ -86,9 +87,9 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
                 var n = o.Num();
                 for (let e = 0; e < n; e++) {
                     var i = r.GetSpawnUid(),
-                        a = o.Get(e),
-                        _ = UE.KismetMathLibrary.D_ComposeTransforms(a.EntityTrans, t);
-                    r.SpawnMonsterByMonsterId(i, a.EntityId, _, s)
+                        _ = o.Get(e),
+                        a = UE.KismetMathLibrary.D_ComposeTransforms(_.EntityTrans, t);
+                    r.SpawnMonsterByMonsterId(i, _.EntityId, a, s)
                 }
             } else KscLog_1.KscLog.Error("Skill", 20, KscEnv_1.KscEnv.KscWorld, "curGroup为空")
         }, this.nPg = e => {
@@ -229,7 +230,7 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
         const o = t.LevelConfig.SubLevels[e];
         KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]进入子关卡", ["currentSubLevelId", o], ["levelIndex", e]);
         var r, s = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetSubLevelByInstId(o);
-        s ? (t.SubLevelIndex = e, t.CurrentGroupWaveIndex = 0, t.EndDistance = 0, t.IsInBossBattle = !1, t.BossCreatureDataId = 0, t.CurrentSubLevelId = o, t.SubLevelConfig = s, t.Generate.Clear(), t.Generate.EndDistance = s.DistanceToNext, this.EffectManager.OnEnterNextSubLevel(), r = t.PlayerDirect.Multiply(s.BornDistance, MathUtils_1.MathUtils.CommonTempVector), t.PlayerBornPos.Addition(r, t.Generate.BornPos), KscEnv_1.KscEnv.KscWorld.SetWorldAttr(4, t.LevelConfig.BaseWorldSpeed * s.WorldSpeedMultiply * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND), (KscEnv_1.KscEnv.KscWorld.SceneMovement.MoveDistance = 0) < s.PreSegmentLength ? (t.InLoopSceneSegment = !1, r = Math.ceil(s.PreSegmentLength / t.LevelConfig.SceneSegmentLength), this.SetSceneSegmentId(s.PreSegmentId, r)) : (t.InLoopSceneSegment = !0, this.SetSceneSegmentId(s.SegmentId, -1)), (r = Protocol_1.Aki.Protocol.aPf.create()).vjf = e, Net_1.Net.Call(24136, r, e => {
+        s ? (t.SubLevelIndex = e, t.CurrentGroupWaveIndex = 0, t.EndDistance = 0, t.IsInBossBattle = !1, t.BossCreatureDataId = 0, t.CurrentSubLevelId = o, t.SubLevelConfig = s, t.Generate.Clear(), t.Generate.EndDistance = s.DistanceToNext, this.EffectManager.OnEnterNextSubLevel(), r = t.PlayerDirect.Multiply(s.BornDistance, MathUtils_1.MathUtils.CommonTempVector), t.PlayerBornPos.Addition(r, t.Generate.BornPos), KscEnv_1.KscEnv.KscWorld.SetWorldAttr(4, t.LevelConfig.BaseWorldSpeed * s.WorldSpeedMultiply * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND), (KscEnv_1.KscEnv.KscWorld.SceneMovement.MoveDistance = 0) < s.PreSegmentLength ? (t.InLoopSceneSegment = !1, r = Math.ceil(s.PreSegmentLength / t.LevelConfig.SceneSegmentLength), this.SetSceneSegmentId(Info_1.Info.IsMobilePlatform() ? s.MobilePreSegmentId : s.PreSegmentId, r)) : (t.InLoopSceneSegment = !0, this.SetSceneSegmentId(Info_1.Info.IsMobilePlatform() ? s.MobileSegmentId : s.SegmentId, -1)), (r = Protocol_1.Aki.Protocol.aPf.create()).vjf = e, Net_1.Net.Call(24136, r, e => {
             e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求进入子关卡失败", ["Id", o], ["ErrCode", e.G9n])
         })) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]子关卡配置为空", ["currentSubLevelId", o])
     }
@@ -272,8 +273,8 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
             var s = o.Generate.GetLastGenerateGroup(),
                 n = o.Generate.CreateGenerateGroup();
             for (const i of e.QRs) this.JOf(n, i.AEs, i.TIs, 1);
-            for (const a of e.gPf) this.JOf(n, a.AEs, a.CPf, 2);
-            for (const _ of e.OZf) this.JOf(n, _.AEs, _.GZf, 3);
+            for (const _ of e.gPf) this.JOf(n, _.AEs, _.CPf, 2);
+            for (const a of e.OZf) this.JOf(n, a.AEs, a.GZf, 3);
             n.GroupStartDistance = s ? s.GroupEndDistance : KscEnv_1.KscEnv.KscWorld.SceneMovement.MoveDistance, n.WaveGroupId = e.fPf, n.WaveGroupIndex = t, n.BossFightTime = r.BossFightTime, n.GroupEndDistance = n.GroupStartDistance + r.GroupLength, n.GenerateList.sort((e, t) => e.BornDistance - t.BornDistance)
         } else KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]波次组配置不存在", ["Id", e.fPf])
     }
@@ -340,8 +341,8 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
         0 === i && 0 === e || 0 != (r = e - i) && (s = 0 === e ? n.MotorArrowDecelerateTime : n.MotorArrowAccelerateTime, (0 < i && e < 0 || i < 0 && 0 < e) && (i = 0), o = 0 < s ? o / s * t : Math.abs(r), i = 0 < r ? Math.min(i + o, e) : Math.max(i - o, e), n.MotorArrowCurSpeed = i)
     }
     MoveRight(e, t) {
-        var o, r, s, n, i, a, _ = this.GetModel();
-        t *= Time_1.Time.TimeDilation, 0 !== _.MotorcycleCreatureDataId && (o = (s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(_.MotorcycleCreatureDataId)?.Entity).GetComponent(247)) && _.MotorcycleKscEntity && _.MotorcycleKscEntity.IsValid() && (r = _.MotorcycleKscEntity.GetSkillComp()?.AttrSet_?.Attrs_) && (r = r.Get(190) ?? 0, (s = s.GetComponent(249)) && (i = (a = s.VehicleMovement)?.WheelDisplayInfosObj, n = KscEnv_1.KscEnv.KscWorld.GetWorldAttr(4) * (1 + KscEnv_1.KscEnv.KscWorld.GetWorldAttr(5) * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND), s.SetForceSpeed(Vector_1.Vector.Create(n, e * r, 0)), i && 2 <= i.DisplayInfos.Num() && (i.DisplayInfos.Get(0).WheelSpeed = n, i.DisplayInfos.Get(1).WheelSpeed = n, i.DisplayInfos.Get(0).WheelAccel = 10, i.DisplayInfos.Get(1).WheelAccel = 10), a?.SetMotorInput(new UE.Vector(0, e, 0), 0, 0, new UE.Vector(0, 0, 0))), this.jGg(t, e), MathUtils_1.MathUtils.CommonTempRotator.Set(0, 0, _.MotorRollRot), this.UHg(e, t, r), s = t * _.MotorArrowCurSpeed, n = _.MotorHorizontalMoveDistance + s, _.MotorHorizontalMoveDistance = MathUtils_1.MathUtils.Clamp(n, -MotorcycleArrowSubModel_1.MOTOR_HORIZONTAL_MOVE_LIMIT, MotorcycleArrowSubModel_1.MOTOR_HORIZONTAL_MOVE_LIMIT), i = _.MotorHorizontalMoveDistance - n + s, a = o.ActorLocationProxy, e = MathUtils_1.MathUtils.CommonTempVector, a.Addition(_.PlayerRight.Multiply(i, MathUtils_1.MathUtils.CommonTempVector2), e), e.Z = _.MotorPosZ, this.TemptTransformDouble.SetRotation(MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator().Quaternion()), this.TemptTransformDouble.SetLocation(e.ToUeVector()), o.SetActorTransform(this.TemptTransformDouble, "MotorcycleArrow", !1))
+        var o, r, s, n, i, _, a = this.GetModel();
+        t *= Time_1.Time.TimeDilation, 0 !== a.MotorcycleCreatureDataId && (o = (s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(a.MotorcycleCreatureDataId)?.Entity).GetComponent(247)) && a.MotorcycleKscEntity && a.MotorcycleKscEntity.IsValid() && (r = a.MotorcycleKscEntity.GetSkillComp()?.AttrSet_?.Attrs_) && (r = r.Get(190) ?? 0, (s = s.GetComponent(249)) && (i = (_ = s.VehicleMovement)?.WheelDisplayInfosObj, n = KscEnv_1.KscEnv.KscWorld.GetWorldAttr(4) * (1 + KscEnv_1.KscEnv.KscWorld.GetWorldAttr(5) * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND), s.SetForceSpeed(Vector_1.Vector.Create(n, e * r, 0)), i && 2 <= i.DisplayInfos.Num() && (i.DisplayInfos.Get(0).WheelSpeed = n, i.DisplayInfos.Get(1).WheelSpeed = n, i.DisplayInfos.Get(0).WheelAccel = 10, i.DisplayInfos.Get(1).WheelAccel = 10), _?.SetMotorInput(new UE.Vector(0, e, 0), 0, 0, new UE.Vector(0, 0, 0))), this.jGg(t, e), MathUtils_1.MathUtils.CommonTempRotator.Set(0, 0, a.MotorRollRot), this.UHg(e, t, r), s = t * a.MotorArrowCurSpeed, n = a.MotorHorizontalMoveDistance + s, a.MotorHorizontalMoveDistance = MathUtils_1.MathUtils.Clamp(n, -MotorcycleArrowSubModel_1.MOTOR_HORIZONTAL_MOVE_LIMIT, MotorcycleArrowSubModel_1.MOTOR_HORIZONTAL_MOVE_LIMIT), i = a.MotorHorizontalMoveDistance - n + s, _ = o.ActorLocationProxy, e = MathUtils_1.MathUtils.CommonTempVector, _.Addition(a.PlayerRight.Multiply(i, MathUtils_1.MathUtils.CommonTempVector2), e), e.Z = a.MotorPosZ, this.TemptTransformDouble.SetRotation(MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator().Quaternion()), this.TemptTransformDouble.SetLocation(e.ToUeVector()), o.SetActorTransform(this.TemptTransformDouble, "MotorcycleArrow", !1))
     }
     ExecSkillAction() {
         var e, t = this.GetModel().GetMotorcycleArrowBattleSkillData();

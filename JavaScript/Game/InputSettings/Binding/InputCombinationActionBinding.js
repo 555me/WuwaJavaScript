@@ -11,22 +11,24 @@ class InputCombinationActionBinding {
         this.hEe = new Map, this.lEe = new Map, this.uEe = new Map, this.cEe = -0, this.ZMe = void 0, this.s_f = new Map, this.a_f = new Map, this.f_f = new Map, this.g_f = new Map, this.C_f = new Map, this.ConfigBindingType = 0, this.CurrentBindingType = 0
     }
     f2g(t) {
-        var i = new Map,
-            e = new Map,
-            s = new Map,
-            a = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t);
-        if (this.ConfigBindingType = a.ExclusiveType, this.CurrentBindingType = a.ExclusiveType, 0 === this.ConfigBindingType)
-            for (const u of InputBindingDefine_1.inputBindingTypesArray) {
-                i.clear(), e.clear(), s.clear();
-                for (var [r, n] of a.PcKeys) i.set(r, n), s.set(r, n);
-                this.g_f.set(u, i);
-                for (var [h, o] of a.GamepadKeys) e.set(h, o), s.set(h, o);
-                this.C_f.set(u, e), this.f_f.set(u, s)
+        var i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t);
+        if (this.ConfigBindingType = i.ExclusiveType, this.CurrentBindingType = i.ExclusiveType, 0 === this.ConfigBindingType)
+            for (const m of InputBindingDefine_1.inputBindingTypesArray) {
+                var e, s, a, n, r = new Map,
+                    h = new Map,
+                    o = new Map;
+                for ([e, s] of i.PcKeys) r.set(e, s), o.set(e, s);
+                this.g_f.set(m, r);
+                for ([a, n] of i.GamepadKeys) h.set(a, n), o.set(a, n);
+                this.C_f.set(m, h), this.f_f.set(m, o)
             } else {
-                for (var [p, f] of a.PcKeys) i.set(p, f), s.set(p, f);
-                this.g_f.set(this.ConfigBindingType, i);
-                for (var [y, M] of a.GamepadKeys) e.set(y, M), s.set(y, M);
-                this.C_f.set(this.ConfigBindingType, e), this.f_f.set(this.ConfigBindingType, s)
+                var p, f, y, M, u = new Map,
+                    d = new Map,
+                    v = new Map;
+                for ([p, f] of i.PcKeys) u.set(p, f), v.set(p, f);
+                this.g_f.set(this.ConfigBindingType, u);
+                for ([y, M] of i.GamepadKeys) d.set(y, M), v.set(y, M);
+                this.C_f.set(this.ConfigBindingType, d), this.f_f.set(this.ConfigBindingType, v)
             }
     }
     g2g(t) {
@@ -49,9 +51,9 @@ class InputCombinationActionBinding {
             e = this.C_f.get(t) ?? this.C_f.get(0),
             s = new Map;
         if (i)
-            for (var [a, r] of i) s.set(a, r);
+            for (var [a, n] of i) s.set(a, n);
         if (e)
-            for (var [n, h] of e) s.set(n, h);
+            for (var [r, h] of e) s.set(r, h);
         if (s) {
             this.CurrentBindingType = t, this.uEe.clear(), this.hEe.clear(), this.lEe.clear();
             for (var [o, p] of s) this.AddKey(o, p, t)
@@ -128,9 +130,9 @@ class InputCombinationActionBinding {
     }
     GetAllPcKeyNameMap(t) {
         for (var [i, e] of this.g_f) {
-            var s, a, r = new Map;
-            for ([s, a] of e) r.set(s, a);
-            t.set(i, r)
+            var s, a, n = new Map;
+            for ([s, a] of e) n.set(s, a);
+            t.set(i, n)
         }
     }
     GetPcKeyNameMap(t, i) {
@@ -145,9 +147,9 @@ class InputCombinationActionBinding {
     }
     GetAllGamepadKeyNameMap(t) {
         for (var [i, e] of this.C_f) {
-            var s, a, r = new Map;
-            for ([s, a] of e) r.set(s, a);
-            t.set(i, r)
+            var s, a, n = new Map;
+            for ([s, a] of e) n.set(s, a);
+            t.set(i, n)
         }
     }
     GetGamepadKeyNameMapByBindingType(t, i) {
@@ -195,9 +197,9 @@ class InputCombinationActionBinding {
     GetCopyKeyMapToBindingTypeMap() {
         var t, i, e = new Map;
         for ([t, i] of this.f_f) {
-            var s, a, r = new Map;
-            for ([s, a] of i) r.set(s, a);
-            e.set(t, r)
+            var s, a, n = new Map;
+            for ([s, a] of i) n.set(s, a);
+            e.set(t, n)
         }
         return e
     }

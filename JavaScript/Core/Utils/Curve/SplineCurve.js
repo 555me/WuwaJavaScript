@@ -220,13 +220,13 @@ class SplineCurve {
             for (let e = 0; e < this.yXs; e++) {
                 var o = e / this.yXs,
                     u = 0 === e ? 0 : this.IXs(t, o);
-                const l = this.ReparamTable[s];
-                l.InVal = u + n, l.OutVal = t + o, s++
+                const h = this.ReparamTable[s];
+                h.InVal = u + n, h.OutVal = t + o, s++
             }
             n += this.IXs(t, 1)
         }
-        const l = this.ReparamTable[s];
-        return l.InVal = n, l.OutVal = i, !0
+        const h = this.ReparamTable[s];
+        return h.InVal = n, h.OutVal = i, !0
     }
     IXs(e, t) {
         var i = this.Position.length,
@@ -241,9 +241,9 @@ class SplineCurve {
         SplineCurve.jye.DeepCopy(e), SplineCurve.fHo.DeepCopy(s), SplineCurve.pHo.DeepCopy(n), SplineCurve.vHo.DeepCopy(i), SplineCurve.jye.Subtraction(SplineCurve.fHo, SplineCurve.CXs), SplineCurve.CXs.MultiplyEqual(2), SplineCurve.CXs.AdditionEqual(SplineCurve.pHo), SplineCurve.CXs.AdditionEqual(SplineCurve.vHo), SplineCurve.CXs.MultiplyEqual(3), SplineCurve.Lz.DeepCopy(n), SplineCurve.Lz.MultiplyEqual(4), SplineCurve.Tz.DeepCopy(i), SplineCurve.Tz.MultiplyEqual(2), SplineCurve.fHo.Subtraction(SplineCurve.jye, SplineCurve.gXs), SplineCurve.gXs.MultiplyEqual(6), SplineCurve.gXs.SubtractionEqual(SplineCurve.Lz), SplineCurve.gXs.SubtractionEqual(SplineCurve.Tz);
         var o = .5 * t;
         let u = -0;
-        for (const h of LegendreGaussCoefficients) {
-            var l = o * (1 + h[0]);
-            SplineCurve.Lz.DeepCopy(SplineCurve.CXs), SplineCurve.Lz.MultiplyEqual(l), SplineCurve.Lz.AdditionEqual(SplineCurve.gXs), SplineCurve.Lz.MultiplyEqual(l), SplineCurve.Lz.AdditionEqual(SplineCurve.pHo), u += SplineCurve.Lz.Size() * h[1]
+        for (const l of LegendreGaussCoefficients) {
+            var h = o * (1 + l[0]);
+            SplineCurve.Lz.DeepCopy(SplineCurve.CXs), SplineCurve.Lz.MultiplyEqual(h), SplineCurve.Lz.AdditionEqual(SplineCurve.gXs), SplineCurve.Lz.MultiplyEqual(h), SplineCurve.Lz.AdditionEqual(SplineCurve.pHo), u += SplineCurve.Lz.Size() * l[1]
         }
         return u *= o
     }
@@ -320,7 +320,8 @@ class SplineCurve {
         this.GetDirectionAtSplineInputKey(r, t, i)
     }
     GetDirectionAtSplineInputKey(e, t, i) {
-        this.xXs(this.Position, e, i), 1 === t && this.SplineTransform.TransformVector(i, i), i.Normalize() || Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 39, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", ["SplineLoc", this.SplineTransform.GetLocation()])
+        var r;
+        this.xXs(this.Position, e, i), 1 === t && this.SplineTransform.TransformVector(i, i), i.Normalize() || (i = Vector_1.Vector.Create(), r = Vector_1.Vector.Create(), 0 < this.vXs.length && (this.SplineTransform.TransformPosition(this.vXs[0].OutVal, i), this.SplineTransform.TransformPosition(this.vXs[this.vXs.length - 1].OutVal, r)), Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 39, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", ["Input", e], ["Type", t], ["SplineLoc", this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r]))
     }
     GetLocationAtSplineInputKey(e, t, i) {
         this.UXs(this.Position, e, i), 1 === t && this.SplineTransform.TransformPosition(i, i)
@@ -415,8 +416,8 @@ class SplineCurve {
         if (1 < t) {
             let [t, i] = this.InterpVectorInaccurateFindNearestOnSegment(n, s, 0), r = 0;
             for (let e = 1; e < u; ++e) {
-                var [l, h] = this.InterpVectorInaccurateFindNearestOnSegment(n, s, e);
-                h < i && (i = h, t = l, r = e)
+                var [h, l] = this.InterpVectorInaccurateFindNearestOnSegment(n, s, e);
+                l < i && (i = l, t = h, r = e)
             }
             return e = i, o = r, [t, e, o]
         }
@@ -429,27 +430,27 @@ class SplineCurve {
         if (s < 0 || t - 1 <= s) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 39, "SplineCurve.InterpVectorInaccurateFindNearestOnSegment检查ptIdx异常"), [0, MathUtils_1.MathUtils.MaxFloat];
         t = r[o].InVal;
         if (2 === r[s].InterpMode) return (i = Vector_1.Vector.DistSquared(r[s].OutVal, n)) < (u = Vector_1.Vector.DistSquared(r[o].OutVal, n)) ? (e = i, [r[s].InVal, e]) : [t, e = u];
-        var i, u, l = t - r[s].InVal;
-        if (0 === r[s].InterpMode) return r[s].OutVal.Subtraction(n, SplineCurve.Lz), r[o].OutVal.Subtraction(r[s].OutVal, SplineCurve.Tz), i = SplineCurve.Lz.DotProduct(SplineCurve.Tz), u = Vector_1.Vector.DistSquared(r[o].OutVal, r[s].OutVal), t = MathUtils_1.MathUtils.Clamp(-i / u, 0, 1), Vector_1.Vector.Lerp(r[s].OutVal, r[o].OutVal, t, SplineCurve.Lz), e = Vector_1.Vector.DistSquared(SplineCurve.Lz, n), [t * l + r[s].InVal, e];
-        var h = [0, .5, 1],
+        var i, u, h = t - r[s].InVal;
+        if (0 === r[s].InterpMode) return r[s].OutVal.Subtraction(n, SplineCurve.Lz), r[o].OutVal.Subtraction(r[s].OutVal, SplineCurve.Tz), i = SplineCurve.Lz.DotProduct(SplineCurve.Tz), u = Vector_1.Vector.DistSquared(r[o].OutVal, r[s].OutVal), t = MathUtils_1.MathUtils.Clamp(-i / u, 0, 1), Vector_1.Vector.Lerp(r[s].OutVal, r[o].OutVal, t, SplineCurve.Lz), e = Vector_1.Vector.DistSquared(SplineCurve.Lz, n), [t * h + r[s].InVal, e];
+        var l = [0, .5, 1],
             v = [r[s].OutVal, SplineCurve.Lz, r[o].OutVal],
             p = SplineCurve.Tz,
-            S = (r[s].LeaveTangent.Multiply(l, p), SplineCurve.fHo),
-            C = (r[o].ArriveTangent.Multiply(l, S), Vector_1.Vector.LerpCubic(r[s].OutVal, p, r[o].OutVal, S, h[1], SplineCurve.Lz), [0, 0, 0]);
+            S = (r[s].LeaveTangent.Multiply(h, p), SplineCurve.fHo),
+            C = (r[o].ArriveTangent.Multiply(h, S), Vector_1.Vector.LerpCubic(r[s].OutVal, p, r[o].OutVal, S, l[1], SplineCurve.Lz), [0, 0, 0]);
         for (let i = 0; i < 3; ++i) {
             var a = SplineCurve.pHo;
             a.DeepCopy(v[i]);
             let t = 1;
             for (let e = 0; e < 3; ++e) {
                 var c = SplineCurve.vHo,
-                    _ = (Vector_1.Vector.LerpCubicDerivative(r[s].OutVal, p, r[o].OutVal, S, h[i], c), SplineCurve.CXs),
+                    _ = (Vector_1.Vector.LerpCubicDerivative(r[s].OutVal, p, r[o].OutVal, S, l[i], c), SplineCurve.CXs),
                     _ = (n.Subtraction(a, _), c.DotProduct(_) / c.SizeSquared()),
                     _ = MathUtils_1.MathUtils.Clamp(_, .75 * -t, .75 * t);
-                h[i] += _, h[i] = MathUtils_1.MathUtils.Clamp(h[i], 0, 1), t = Math.abs(_), Vector_1.Vector.LerpCubic(r[s].OutVal, p, r[o].OutVal, S, h[i], a)
+                l[i] += _, l[i] = MathUtils_1.MathUtils.Clamp(l[i], 0, 1), t = Math.abs(_), Vector_1.Vector.LerpCubic(r[s].OutVal, p, r[o].OutVal, S, l[i], a)
             }
-            C[i] = Vector_1.Vector.DistSquared(a, n), h[i] = h[i] * l + r[s].InVal
+            C[i] = Vector_1.Vector.DistSquared(a, n), l[i] = l[i] * h + r[s].InVal
         }
-        return C[0] <= C[1] && C[0] <= C[2] ? (e = C[0], [h[0], e]) : C[1] <= C[2] ? (e = C[1], [h[1], e]) : (e = C[2], [h[2], e])
+        return C[0] <= C[1] && C[0] <= C[2] ? (e = C[0], [l[0], e]) : C[1] <= C[2] ? (e = C[1], [l[1], e]) : (e = C[2], [l[2], e])
     }
 }(exports.SplineCurve = SplineCurve).jye = Vector_1.Vector.Create(), SplineCurve.RTe = Vector_1.Vector.Create(), SplineCurve.sqn = Vector_1.Vector.Create(), SplineCurve.Lz = Vector_1.Vector.Create(), SplineCurve.Tz = Vector_1.Vector.Create(), SplineCurve.fHo = Vector_1.Vector.Create(), SplineCurve.pHo = Vector_1.Vector.Create(), SplineCurve.vHo = Vector_1.Vector.Create(), SplineCurve.CXs = Vector_1.Vector.Create(), SplineCurve.gXs = Vector_1.Vector.Create(), SplineCurve.jJo = Quat_1.Quat.Create(), SplineCurve.az = Quat_1.Quat.Create(), SplineCurve.KJ = Quat_1.Quat.Create(), SplineCurve.QJ = Quat_1.Quat.Create(), SplineCurve.fXs = Quat_1.Quat.Create(), SplineCurve.pXs = Quat_1.Quat.Create(), SplineCurve.SRm = Quat_1.Quat.Create(), SplineCurve.Gue = Rotator_1.Rotator.Create(), SplineCurve.Z_e = Transform_1.Transform.Create();
 //# sourceMappingURL=SplineCurve.js.map
