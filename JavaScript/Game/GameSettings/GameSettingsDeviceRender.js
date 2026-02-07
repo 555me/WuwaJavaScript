@@ -194,6 +194,10 @@ class GameSettingsDeviceRender {
         var e = this.RNa.match(/\bRTX\s*(50\d{2})\b/i);
         return !!e && (e = parseInt(e[1], 10), "NVIDIA" === this.DNa) && 5060 <= e
     }
+    static IsAMD9000() {
+        var e = this.T$1(this.RNa);
+        return void 0 !== e && MathUtils_1.MathUtils.InRangeArray(e, [9e3, 9999])
+    }
     static Is120FrameGPU() {
         return this.DNa ? ("AMD" === this.DNa || "NVIDIA" === this.DNa || "Intel" === this.DNa) && 1300 < this.DeviceScore || "Intel" === this.DNa && 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameQualitySettingsManager尚未初始化"), !1)
     }

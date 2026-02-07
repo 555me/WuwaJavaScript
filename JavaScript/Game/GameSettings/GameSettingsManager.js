@@ -72,7 +72,7 @@ class GameSettingsManager {
             c = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3FallbackToFsr(),
             f = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting(),
             G = 0 < this.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.RayTracing),
-            D = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenGISupported() && f && G,
+            D = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenGISupported() && f && G && !GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAMD9000(),
             u = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenReflectionsSupported() && f && G,
             d = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingShadowsSupported() && f && G,
             h = UE.KismetRenderingLibrary.IsSupportedAFME();

@@ -907,7 +907,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
                 s = this.GetPhantomArenaActivityData(t).GetPreviewReward(s);
             if (this.IsInLimitTime(t)[0]) {
                 let e = !1;
-                for (const g of s) g[0].ItemId === o && (e = !0, g[1] += i.LimitShopItemNum);
+                for (const d of s) d[0].ItemId === o && (e = !0, d[1] += i.LimitShopItemNum);
                 e || (f = [{
                     IncId: 0,
                     ItemId: o
@@ -1010,7 +1010,11 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
         return this.GetMasterLevelRewardRedDot(e) || this.CheckTaskRedDot(e) || this.CheckShopRedDot(e) || this.GetRoleRewardRedDot(e) || this.GetCardRewardRedDot(e) || this.GetBadgeRewardRedDot(e) || this.GetGymRedDot(e)
     }
     GetPermanentPhantomArenaActivityRedDot(e) {
-        return this.CheckTaskRedDot(e) || this.GetRoleRewardRedDot(e) || this.GetCardRewardRedDot(e) || this.GetChallengeUnlockRedDot(e) || this.GetMapUnlockRedDot()
+        var t = this.CheckTaskRedDot(e),
+            r = this.GetRoleRewardRedDot(e),
+            e = this.GetCardRewardRedDot(e),
+            a = t || r || e;
+        return a && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 87, "常驻BVB活动存在红点", ["hasTaskRedDot", t], ["hasRoleRewardRedDot", r], ["hasCardRewardRedDot", e]), a
     }
     GetChallengeUnlockRedDot(e) {
         if (this.GetActivityUnlock(e)) {

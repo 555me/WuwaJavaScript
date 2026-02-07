@@ -113,7 +113,7 @@ class GuideController extends UiControllerBase_1.UiControllerBase {
 }(exports.GuideController = GuideController).vJt = e => {
     e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "初始化GuideTriggerNotify发来的数据, 服务端监听的打开条件通过，主动发一个引导组下来", ["groupId", e.S9n]), e = e.S9n, GuideController.TryStartGuide(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "服务端发来的GuideTriggerNotify为空")
 }, GuideController.EJt = new Map, GuideController.SJt = e => {
-    GuideController.TryStartGuide(e[0]) || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "")
+    GuideController.TryStartGuide(e[0]) || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerResetEvent)
 }, GuideController.DJt = () => !ModelManager_1.ModelManager.BattleUiModel.IsInBattleSettlement, GuideController.IJt = (t, o) => {
     var e = Protocol_1.Aki.Protocol.los.create();
     e.S9n = t, Net_1.Net.Call(15132, e, e => {

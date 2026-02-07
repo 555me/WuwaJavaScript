@@ -90,20 +90,20 @@ class PhantomArenaBattleServerActionQueue {
             Type: 3
         })
     }
-    PushBattleCallCardAction(n) {
+    PushBattleCallCardAction(i) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "服务器推送召唤卡行为,推送到行为队列中");
         this.AddActionQueue({
             ActionList: [async () => {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行服务器召唤卡行为开始");
                 const o = new CustomPromise_1.CustomPromise;
-                var t = n.fBm,
-                    a = ModelManager_1.ModelManager.PhantomArenaModel.CreateCardDataList(n.mBm);
-                const e = n.gBm;
+                var t = i.fBm,
+                    a = ModelManager_1.ModelManager.PhantomArenaModel.CreateCardDataList(i.mBm);
+                const e = i.gBm;
                 this.Proxy.DiscardPanel.SetDiscardCardData({
                     CardDataList: a,
                     LimitCount: t,
                     ConfirmFunc: async t => {
-                        t = await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestPhantomBattleCallCard(n.dBm, t, e);
+                        t = await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestPhantomBattleCallCard(i.dBm, t, e);
                         this.Proxy.DiscardPanel.SetActive(!1), o.SetResult(t)
                     },
                     TitleTips: "PhantomBattle_1167",
@@ -111,7 +111,7 @@ class PhantomArenaBattleServerActionQueue {
                     GuideType: "BvbSelectCard"
                 }), this.Proxy.DiscardPanel.SetActive(!0);
                 a = await o.Promise;
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行服务器召唤卡行为完成"), this.PushBattleCallCardShowAction(e, a), this.TryFinishGuide(n.cBm)
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行服务器召唤卡行为完成"), this.PushBattleCallCardShowAction(e, a), this.TryFinishGuide(i.cBm)
             }],
             Type: 4
         })
@@ -190,28 +190,37 @@ class PhantomArenaBattleServerActionQueue {
         })
     }
     PushCountSkillEffectAction(t, o) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "服推送卡牌计数表现,推送到行为队列中");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "服务器推送卡牌计数表现,推送到行为队列中");
         var a = async () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行服务器卡牌计数表现行为开始"), await this.Proxy.OwnArea.FunctionalArea.RefreshEffect(t, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行服务器卡牌计数表现行为完成")
         };
-        const e = this.ActionQueue.Get(this.ActionQueue.Size - 1);
-        if (e && 11 === e.Type) {
-            for (const n of e.CardIdList)
-                if (t === n) {
-                    const e = {
-                        ActionList: [a],
-                        Type: 11,
-                        CardIdList: [t]
-                    };
-                    return void this.AddActionQueue(e)
-                } e.ActionList.push(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "服务器卡牌计数表现插入到最尾部已存在的行为列表中")
-        } else {
+        if (this.ActionQueue.Empty) {
             const e = {
                 ActionList: [a],
                 Type: 11,
                 CardIdList: [t]
             };
             void this.AddActionQueue(e)
+        } else {
+            const e = this.ActionQueue.Get(this.ActionQueue.Size - 1);
+            if (e && 11 === e.Type) {
+                for (const i of e.CardIdList)
+                    if (t === i) {
+                        const e = {
+                            ActionList: [a],
+                            Type: 11,
+                            CardIdList: [t]
+                        };
+                        return void this.AddActionQueue(e)
+                    } e.ActionList.push(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "服务器卡牌计数表现插入到最尾部已存在的行为列表中")
+            } else {
+                const e = {
+                    ActionList: [a],
+                    Type: 11,
+                    CardIdList: [t]
+                };
+                void this.AddActionQueue(e)
+            }
         }
     }
     PushBattleResultAction(t) {

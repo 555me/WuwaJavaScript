@@ -219,10 +219,10 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
     }
     K8e() {
         var e = ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentPhantomArenaActivityData();
-        e && (RedDotController_1.RedDotController.BindRedDot("RedDotPhantomArenaCollect", this.GetItem(24), void 0, e.Id), RedDotController_1.RedDotController.BindRedDot("RedDotPhantomArenaRole", this.GetItem(23), void 0, e.Id), this.GetItem(22).SetUIActive(!1), RedDotController_1.RedDotController.BindRedDot("RedDotPhantomArenaTaskReward", this.GetItem(27), void 0, e.Id), RedDotController_1.RedDotController.BindRedDot("RedDotPhantomArenaMapUnlock", this.GetItem(30), void 0, e.Id))
+        e && (RedDotController_1.RedDotController.BindRedDot("RedDotPhantomArenaCollect", this.GetItem(24), void 0, e.Id), RedDotController_1.RedDotController.BindRedDot("RedDotPhantomArenaRole", this.GetItem(23), void 0, e.Id), this.GetItem(22).SetUIActive(!1), RedDotController_1.RedDotController.BindRedDot("RedDotPhantomArenaTaskReward", this.GetItem(27), void 0, e.Id), this.GetItem(30)?.SetUIActive(!1))
     }
     Ovt() {
-        RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaCollect", this.GetItem(24)), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaRole", this.GetItem(23)), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaTaskReward", this.GetItem(27)), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaMapUnlock", this.GetItem(30))
+        RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaCollect", this.GetItem(24)), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaRole", this.GetItem(23)), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaTaskReward", this.GetItem(27))
     }
     OnBeforeDestroy() {
         this.b3o?.OnDestroy(), this.q3o?.OnDestroy(), this.Ovt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapExtraMarkTypeVisibleChange, 45, !1)
@@ -306,16 +306,7 @@ class PhantomArenaMapDropDownItem extends DropDownItemBase_1.DropDownItemBase {
     }
     OnShowDropDownItemBase(e) {
         var t, i, a = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleMapParamById(e);
-        a ? (a = a?.MapName, t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentFinishedChallengeCount(e), i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentAllChallengeCount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), a, t, i), this.SVg(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应mapId的MapParam为空", ["mapId", e])
-    }
-    SVg(e) {
-        RedDotController_1.RedDotController.BindRedDot("RedDotPhantomArenaMapUnlockDropDownItem", this.GetItem(2), void 0, e)
-    }
-    Ovt() {
-        RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaMapUnlockDropDownItem", this.GetItem(2))
-    }
-    OnBeforeDestroy() {
-        this.Ovt()
+        a ? (a = a?.MapName, t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentFinishedChallengeCount(e), i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentAllChallengeCount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), a, t, i), this.GetItem(2)?.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应mapId的MapParam为空", ["mapId", e])
     }
 }
 exports.PhantomArenaMapDropDownItem = PhantomArenaMapDropDownItem;

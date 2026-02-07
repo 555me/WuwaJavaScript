@@ -64,7 +64,7 @@ class LordGymThirdBossSelectView extends LordGymLordEntranceSelectView_1.LordGym
     async InitSelectAsync() {
         let e = 0,
             t = 0;
-        0 < ModelManager_1.ModelManager.LordGymModel.EntranceEntityId && UiSceneManager_1.UiSceneManager.HasLordSkeletalHandle() ? (t = ModelManager_1.ModelManager.LordGymModel.EntranceEntityId, e = this.LordEntranceList.indexOf(t)) : 0 < (t = ModelManager_1.ModelManager.LordGymModel.LastChallengeLordEntranceId) && (e = this.LordEntranceList.indexOf(t)), await this.SelectLordEntranceByIndexAsync(e), this.RefreshLordGymCurrency();
+        0 < ModelManager_1.ModelManager.LordGymModel.EntranceEntityId && UiSceneManager_1.UiSceneManager.HasLordSkeletalHandle() ? (t = ModelManager_1.ModelManager.LordGymModel.EntranceEntityId, e = this.LordEntranceList.indexOf(t)) : 0 < (t = ModelManager_1.ModelManager.LordGymModel.LastChallengeLordEntranceId) && (e = this.LordEntranceList.indexOf(t)), e = e < 0 ? 0 : e, await this.SelectLordEntranceByIndexAsync(e), this.RefreshLordGymCurrency();
         var r = ModelManager_1.ModelManager.LordGymModel;
         for (const n of this.LordEntranceList) r.RecordNewLordGymEntrance(n)
     }

@@ -18,13 +18,14 @@ class RemoveBuff extends ExtraEffectBase_1.BuffEffect {
         this.LXo = (e[0] ?? "0").split("#").map(e => Number(e))
     }
     OnCreated() {
-        for (const e of this.LXo) switch (e) {
-            case 0:
-                EventSystem_1.EventSystem.AddWithTarget(this.InstigatorEntity.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.DXo);
-                break;
-            case 1:
-                EventSystem_1.EventSystem.AddWithTarget(this.InstigatorEntity, EventDefine_1.EEventName.RemoveEntity, this.RXo)
-        }
+        if (this.InstigatorEntity?.Valid)
+            for (const e of this.LXo) switch (e) {
+                case 0:
+                    EventSystem_1.EventSystem.AddWithTarget(this.InstigatorEntity.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.DXo);
+                    break;
+                case 1:
+                    EventSystem_1.EventSystem.AddWithTarget(this.InstigatorEntity, EventDefine_1.EEventName.RemoveEntity, this.RXo)
+            }
     }
     OnRemoved(e) {
         if (this.InstigatorEntity?.Valid)
