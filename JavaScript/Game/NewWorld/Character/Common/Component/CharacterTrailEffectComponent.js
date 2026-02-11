@@ -32,7 +32,7 @@ let CharacterTrailEffectComponent = class CharacterTrailEffectComponent extends 
     }
     ShouldUseTrailEffect() {
         var t, e, r;
-        return !Info_1.Info.IsMobilePlatform() && !!this.ActorComp?.CreatureData && (r = (t = this.ActorComp.CreatureData).IsNpc() && 2 === t.GetSubEntityType(), e = (e = t.GetEntityConfigType()) === Protocol_1.Aki.Protocol.rLs.Proto_Template || e === Protocol_1.Aki.Protocol.rLs.Proto_Character, r ? !!(r = t.ComponentDataMap.get("Gys")?.Gys) && this.CheckIsAreaEnableTrailEffectByPbDataId(r.Ejn) : !e && this.CheckIsAreaEnableTrailEffectByPbDataId(t.GetPbDataId()))
+        return !Info_1.Info.IsMobilePlatform() && !!this.ActorComp?.CreatureData && (r = (t = this.ActorComp.CreatureData).IsNpc() && 2 === t.GetSubEntityType(), e = t.GetEntityConfigType() !== Protocol_1.Aki.Protocol.rLs.F6n, r ? !!(r = t.ComponentDataMap.get("Gys")?.Gys) && this.CheckIsAreaEnableTrailEffectByPbDataId(r.Ejn) : !e && this.CheckIsAreaEnableTrailEffectByPbDataId(t.GetPbDataId()))
     }
     CheckIsAreaEnableTrailEffectByPbDataId(t) {
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(t);

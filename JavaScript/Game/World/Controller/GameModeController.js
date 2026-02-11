@@ -391,13 +391,15 @@ class GameModeController extends ControllerBase_1.ControllerBase {
         }), (o = (e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity).GetComponent(188)) && o.MainAnimInstance?.SyncAnimStates(void 0), e.GetComponent(189)?.StopAllAddMove(), e.GetComponent(186)?.ResetCharState())
     }
     static LoadDataLayers(e) {
-        if (RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState("DatalayerRuntime_HideInLowMemDevice", !UE.KuroStaticLibrary.IsLowMemoryDevice()), e?.bRs) {
-            var o = [...ModelManager_1.ModelManager.GameModeModel.GetAllDataLayers()];
-            for (const t of e.bRs) {
-                var a, r = DataLayerConfigById_1.configDataLayerConfigById.GetConfig(t);
-                r ? (r = r.DataLayer, ModelManager_1.ModelManager.GameModeModel.HasDataLayer(r) ? 0 <= (a = o.indexOf(r)) && o.splice(a, 1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "加载场景:加载DataLayer", ["DataLayer", r]), GameModeController.Afr(r))) : Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 3, "加载场景:加载DataLayer失败,不存在的配置Id", ["DataLayerId:", t])
+        let o = UE.KuroStaticLibrary.IsLowMemoryDevice();
+        var a, r;
+        if (2 === Info_1.Info.PlatformType && (r = (a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.PhysicalGBRam) <= 6, o = o || r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 94, "判断Android低内存", ["PhysicalMemory", r], ["totalMemoryGB", a]), RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState("DatalayerRuntime_HideInLowMemDevice", !o), e?.bRs) {
+            var t = [...ModelManager_1.ModelManager.GameModeModel.GetAllDataLayers()];
+            for (const _ of e.bRs) {
+                var n, l = DataLayerConfigById_1.configDataLayerConfigById.GetConfig(_);
+                l ? (l = l.DataLayer, ModelManager_1.ModelManager.GameModeModel.HasDataLayer(l) ? 0 <= (n = t.indexOf(l)) && t.splice(n, 1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "加载场景:加载DataLayer", ["DataLayer", l]), GameModeController.Afr(l))) : Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 3, "加载场景:加载DataLayer失败,不存在的配置Id", ["DataLayerId:", _])
             }
-            for (const n of o) GameModeController.Ufr(n)
+            for (const i of t) GameModeController.Ufr(i)
         }
     }
     static Afr(e) {

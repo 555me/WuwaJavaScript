@@ -424,7 +424,8 @@ class GameSettingsUtils {
         return UE.KuroRenderingRuntimeBPPluginBPLibrary.SetVulkanPromotion(0 < e), !0
     }
     static ApplyWaterInteract(e) {
-        return ModelManager_1.ModelManager.SceneBattleInteractModel.Open = 0 < e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetEnvironmentInteraction, e), !0
+        var a, t;
+        return 0 === e ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MarchingCubes.EnablePrePass 0") : ((a = new Set).add("Windows_AMD_Graphics"), a.add("Windows_IntelARCB570"), a.add("Windows_IntelARCA770"), a.add("Windows_IntelARCMiddle"), a.add("Windows_Intel"), t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileProfileName(), a.has(t) || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MarchingCubes.EnablePrePass 1")), ModelManager_1.ModelManager.SceneBattleInteractModel.Open = 0 < e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetEnvironmentInteraction, e), !0
     }
     static ApplyVegetationDither(e) {
         var a = new UE.FName("FoliageDitherState");

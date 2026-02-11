@@ -493,17 +493,21 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
                 e = i.滞空时间 + i.到滞空点时间;
             this.R6r(e) ? this.U6r(i, e) : this.A6r(t)
         } else if (!this.OVr(-648310348))
-            if (this.OVr(-1898186757) || this.OVr(-823677393)) {
+            if (this.OVr(-1898186757)) {
                 if (4 === this.BeHitAnim) {
-                    i = t.地面受击滞空, e = i.滞空时间 + i.到滞空点时间;
+                    var i = t.地面受击滞空,
+                        e = i.滞空时间 + i.到滞空点时间;
                     if (this.R6r(e)) return void this.U6r(i, e);
                     if (0 < t.地面受击速度.Z) return void this.P6r(t, !1)
                 }
                 this.A6r(t)
-            } else {
-                i = t.空中受击滞空, e = i.滞空时间 + i.到滞空点时间;
-                this.R6r(e) ? this.U6r(i, e) : this.P6r(t, !0)
-            }
+            } else if (this.OVr(-823677393)) {
+            if (4 === this.BeHitAnim) return e = (i = t.地面受击滞空).滞空时间 + i.到滞空点时间, this.R6r(e) ? void this.U6r(i, e) : void this.P6r(t, !1);
+            this.A6r(t)
+        } else {
+            i = t.空中受击滞空, e = i.滞空时间 + i.到滞空点时间;
+            this.R6r(e) ? this.U6r(i, e) : this.P6r(t, !0)
+        }
     }
     U6r(t, i) {
         var e, s, h, r, o, a = this.Entity.GetComponent(189);

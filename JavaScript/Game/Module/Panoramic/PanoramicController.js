@@ -1,4 +1,5 @@
 "use strict";
+var _a;
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PanoramicController = void 0;
@@ -16,10 +17,10 @@ const Log_1 = require("../../../Core/Common/Log"),
 class PanoramicController extends ControllerBase_1.ControllerBase {
     static Init() {
         var e = super.Init();
-        return this.Y6m = ModelManager_1.ModelManager.PanoramicModel, this.ohf = new InputLayerHelper_1.InputLayerHelper, this.ohf.Init(10), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicActive, this.Ztf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicDisable, this.eif), e
+        return this.Y6m = ModelManager_1.ModelManager.PanoramicModel, this.ohf = new InputLayerHelper_1.InputLayerHelper, this.ohf.Init(10), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicActive, this.Ztf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicDisable, this.eif), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), e
     }
     static Clear() {
-        return this.ohf && (this.ohf.Clear(), this.ohf = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPanoramicActive, this.Ztf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPanoramicDisable, this.eif), super.Clear()
+        return this.ohf && (this.ohf.Clear(), this.ohf = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPanoramicActive, this.Ztf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPanoramicDisable, this.eif), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), super.Clear()
     }
     static OnTick(e) {
         if (!this.Y6m || this.Y6m?.GetPointNum() <= 0) this.Y6m.SetCurrentPanoramic(void 0);
@@ -79,11 +80,14 @@ class PanoramicController extends ControllerBase_1.ControllerBase {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         return e?.Valid && e.Entity?.GetComponent(242)?.IsOnVehicle && "Motorcycle" === e.Entity?.GetComponent(242)?.VehicleType ? e.Entity?.GetComponent(242)?.VehicleEntity : void 0
     }
-}(exports.PanoramicController = PanoramicController).Y6m = void 0, PanoramicController.ohf = void 0, PanoramicController.Ztf = () => {
+}
+exports.PanoramicController = PanoramicController, (_a = PanoramicController).Y6m = void 0, PanoramicController.ohf = void 0, PanoramicController.Ztf = () => {
     var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
     ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && !ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(e, PANORMIC_TAG) && ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(e, PANORMIC_TAG)
 }, PanoramicController.eif = () => {
     var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
     ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(e, PANORMIC_TAG) && ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(e, PANORMIC_TAG)
+}, PanoramicController.M6l = () => {
+    _a.Rff(!1)
 };
 //# sourceMappingURL=PanoramicController.js.map

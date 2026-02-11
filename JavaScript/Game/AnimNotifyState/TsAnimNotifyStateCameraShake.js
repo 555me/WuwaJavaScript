@@ -22,7 +22,7 @@ class TsAnimNotifyStateCameraShake extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(e, r) {
         var t = this.CameraShakeInstanceIdMap.get(e);
-        return t && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(t, !0), this.CameraShakeInstanceIdMap.delete(e)), this.PlayingForceFeedback.has(e) && (ControllerHolder_1.ControllerHolder.CameraController.StopForceFeedbackFromCameraShake(this.震动配置), this.PlayingForceFeedback.delete(e)), !0
+        return void 0 !== t && (ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(t, !0), this.CameraShakeInstanceIdMap.delete(e)), this.PlayingForceFeedback.has(e) && (ControllerHolder_1.ControllerHolder.CameraController.StopForceFeedbackFromCameraShake(this.震动配置), this.PlayingForceFeedback.delete(e)), !0
     }
     GetNotifyName() {
         return "相机震屏ANS"

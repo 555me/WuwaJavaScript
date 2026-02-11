@@ -68,7 +68,7 @@ class MotorcycleArrowSubController extends KscSubControllerBase_1.KscSubControll
             t.Score = e.SMs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorArrowScoreUpdate, t.Score)
         }, this.MotorFightBossDropNotify = e => {
             var t = this.GetModel();
-            t.DelayShowCollectionSelectViewTimer ? t.ViewModeCollectionSelect.PushPendingData(e) : (t.ViewModeCollectionSelect.SetCollectionList(e), this.t7g())
+            t.DelayShowCollectionSelectViewTimer || UiManager_1.UiManager.IsViewOpen("MotorcycleArrowCollectionSelectView") ? t.ViewModeCollectionSelect.PushPendingData(e) : (t.ViewModeCollectionSelect.SetCollectionList(e), this.t7g())
         }, this.MotorFightAddCollectionNotify = e => {
             var t = this.GetModel();
             for (const o of e.AQf) t.ViewModeCollectionSelect.AddItemData(o.DQf)

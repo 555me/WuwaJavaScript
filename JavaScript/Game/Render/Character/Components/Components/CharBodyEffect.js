@@ -20,15 +20,13 @@ class CharBodyEffect extends CharRenderBase_1.CharRenderBase {
         }, this.OnSetActorVisible = (t, e) => {
             if (!this.Entity || t === this.Entity.Id) {
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnSetActorVisible", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", e]);
-                t = this.GetRenderingComponent()?.GetCachedOwner();
-                if (t instanceof TsBaseCharacter_1.default) {
-                    t = t.Mesh?.SkeletalMesh;
-                    if (t && "R2T1AimisiGDMd10011" === t.GetName()) return void(e ? TimerSystem_1.TimerSystem.Next(() => {
+                t = this.GetRenderingComponent()?.GetCachedOwnerEntity()?.GetComponent(0);
+                if (t)
+                    if (1210 === t.GetRoleId()) return void(e ? TimerSystem_1.TimerSystem.Next(() => {
                         this.ehr(!0), this.SetOpacity(1, 2), this.Update()
                     }) : (this.ehr(!0), this.SetOpacity(0, 2), this.Update(), this.ehr(!1), TimerSystem_1.TimerSystem.Next(() => {
                         this.Update()
-                    })))
-                }
+                    })));
                 this.ehr(e)
             }
         }, this.yvi = () => {
@@ -61,7 +59,7 @@ class CharBodyEffect extends CharRenderBase_1.CharRenderBase {
         this.Opacity = 1;
         for (let t = 0; t < 3; ++t) this.PendingOpacityList[t] = 1;
         var t = this.GetRenderingComponent().GetOwner();
-        t instanceof TsBaseCharacter_1.default && t.CharacterActorComponent?.Entity && (this.Entity = t.CharacterActorComponent.Entity, this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), EventSystem_1.EventSystem.AddWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden, this.OnSetActorVisible), 0 !== this.GetRenderingComponent()?.RenderType && 1 !== this.GetRenderingComponent()?.RenderType || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s))), this.OnInitSuccess()
+        t instanceof TsBaseCharacter_1.default && t.CharacterActorComponent?.Entity && (this.Entity = t.CharacterActorComponent.Entity, this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), this.vJ ? EventSystem_1.EventSystem.AddWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden, this.OnSetActorVisible) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect Start 未能找到 EntityHandle", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["EntityId", this.Entity.Id]), 0 !== this.GetRenderingComponent()?.RenderType && 1 !== this.GetRenderingComponent()?.RenderType || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s))), this.OnInitSuccess()
     }
     Update() {
         if (this.NeedUpdate) {

@@ -10,19 +10,19 @@ const UE = require("ue"),
     GameplayCueMagnitude_1 = require("./GameplayCueMagnitude");
 class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     constructor() {
-        super(...arguments), this.rKt = -1, this.aYo = 0, this.Mgc = void 0, this.$rd = !1, this.hYo = t => {
-            t === this.rKt && this.EndCallback && !this.$rd && (this.EAl(), t = this.EndCallback, this.EndCallback = void 0, t())
+        super(...arguments), this.rKt = -1, this.aYo = 0, this.Mgc = void 0, this.$rd = !1, this.hYo = e => {
+            e === this.rKt && this.EndCallback && !this.$rd && (this.EAl(), e = this.EndCallback, this.EndCallback = void 0, e())
         }
     }
     OnInit() {
         super.OnInit(), this.Mgc = void 0
     }
-    OnTick(t) {
-        super.OnTick(t)
+    OnTick(e) {
+        super.OnTick(e)
     }
     OnCreate() {
-        ResourceSystem_1.ResourceSystem.LoadAsync(this.GetPath(), UE.Object, t => {
-            this.IsActive && (this.BeginCallback?.(), this.Mgc = t, this.Wrd(), this.I$o(), super.OnCreate())
+        ResourceSystem_1.ResourceSystem.LoadAsync(this.GetPath(), UE.Object, e => {
+            this.IsActive && (this.BeginCallback?.(), this.Mgc = e, this.Wrd(), this.I$o(), super.OnCreate())
         })
     }
     OnDestroy() {
@@ -30,31 +30,31 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     }
     Qrd() {
         if (!(this.rKt < 0)) {
-            switch (this.ActorInternal.CharRenderingComponent.SetEffectPause(this.rKt, !1), this.aYo) {
+            if (this.ActorInternal.CharRenderingComponent) switch (this.ActorInternal.CharRenderingComponent.SetEffectPause(this.rKt, !1), this.aYo) {
                 case 1:
                     this.ActorInternal.CharRenderingComponent.RemoveMaterialControllerDataWithEnding(this.rKt);
                     break;
                 case 2:
                     this.ActorInternal.CharRenderingComponent.RemoveMaterialControllerDataGroupWithEnding(this.rKt)
-            }
+            } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 67, "RemoveMaterialController CharRenderingComponent为空", ["Id", this.CueConfig.Id]);
             this.rKt = -1
         }
     }
-    OnSetMagnitude(t) {
-        this.ActorInternal.CharRenderingComponent.SetEffectProgress(t, this.rKt)
+    OnSetMagnitude(e) {
+        this.ActorInternal.CharRenderingComponent.SetEffectProgress(e, this.rKt)
     }
-    OnChangeRole(t) {
-        this.$rd = !0, this.Mgc && -1 !== this.rKt && this.Qrd(), this.$rd = !1, super.OnChangeRole(t), this.Wrd()
+    OnChangeRole(e) {
+        this.$rd = !0, this.Mgc && -1 !== this.rKt && this.Qrd(), this.$rd = !1, super.OnChangeRole(e), this.Wrd()
     }
     Wrd() {
         if (this.ActorInternal?.IsValid() && void 0 !== this.Mgc) {
-            var t = this.Mgc;
-            switch (this.lYo(t)) {
+            var e = this.Mgc;
+            switch (this.lYo(e)) {
                 case 1:
-                    this.aYo = 1, this.rKt = this.ActorInternal.CharRenderingComponent.AddMaterialControllerData(t);
+                    this.aYo = 1, this.rKt = this.ActorInternal.CharRenderingComponent.AddMaterialControllerData(e);
                     break;
                 case 2:
-                    this.aYo = 2, this.rKt = this.ActorInternal.CharRenderingComponent.AddMaterialControllerDataGroup(t);
+                    this.aYo = 2, this.rKt = this.ActorInternal.CharRenderingComponent.AddMaterialControllerDataGroup(e);
                     break;
                 case 0:
                     this.aYo = 0, Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "附加材质类型错误:", ["Buff特效Id", this.CueConfig.Id], ["材质路径", this.CueConfig.Path])
@@ -62,8 +62,8 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude {
             0 <= this.rKt && this.UseMagnitude() && this.ActorInternal.CharRenderingComponent.SetEffectPause(this.rKt, !0)
         }
     }
-    lYo(t) {
-        return t instanceof UE.PD_CharacterControllerData_C ? 1 : t instanceof UE.PD_CharacterControllerDataGroup_C ? 2 : 0
+    lYo(e) {
+        return e instanceof UE.PD_CharacterControllerData_C ? 1 : e instanceof UE.PD_CharacterControllerDataGroup_C ? 2 : 0
     }
     I$o() {
         if (this.EndCallback && !this.IsInstant) switch (this.aYo) {

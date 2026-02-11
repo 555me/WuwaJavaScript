@@ -22,6 +22,6 @@ Object.defineProperty(exports, "__esModule", {
         t[t.LockDirection = 0] = "LockDirection", t[t.AimDirection = 1] = "AimDirection", t[t.FaceDirection = 2] = "FaceDirection", t[t.LookAtDirection = 3] = "LookAtDirection", t[t.CameraDirection = 4] = "CameraDirection"
     }(ECharDirectionState = exports.ECharDirectionState || (exports.ECharDirectionState = {})),
     function(t) {
-        t[t.None = 0] = "None", t[t.WaterSurface = 1] = "WaterSurface", t[t.WalkOnAir = 2] = "WalkOnAir"
+        t[t.None = 0] = "None", t[t.WaterSurface = 1] = "WaterSurface", t[t.WalkOnAir = 2] = "WalkOnAir", t[t.FloatingOnAir = 3] = "FloatingOnAir", t[t.FloatingOnGround = 4] = "FloatingOnGround"
     }(ECharPositionSubState = exports.ECharPositionSubState || (exports.ECharPositionSubState = {}));
 //# sourceMappingURL=CharacterUnifiedStateTypes.js.map

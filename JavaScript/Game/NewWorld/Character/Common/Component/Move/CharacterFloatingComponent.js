@@ -4,7 +4,7 @@ var CharacterFloatingComponent_1, __decorate = this && this.__decorate || functi
         n = a < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, i, e, s);
     else
-        for (var o = t.length - 1; 0 <= o; o--)(h = t[o]) && (n = (a < 3 ? h(n) : 3 < a ? h(i, e, n) : h(i, e)) || n);
+        for (var r = t.length - 1; 0 <= r; r--)(h = t[r]) && (n = (a < 3 ? h(n) : 3 < a ? h(i, e, n) : h(i, e)) || n);
     return 3 < a && n && Object.defineProperty(i, e, n), n
 };
 Object.defineProperty(exports, "__esModule", {
@@ -26,6 +26,7 @@ const ue_1 = require("ue"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     Global_1 = require("../../../../../Global"),
     InputEnums_1 = require("../../../../../Input/InputEnums"),
+    ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     GravityUtils_1 = require("../../../../../Utils/GravityUtils"),
     CharacterUnifiedStateTypes_1 = require("../Abilities/CharacterUnifiedStateTypes"),
@@ -408,8 +409,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         })), this.MoveComp?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), this.vsg === COMPONENT_DISABLE_KEY && (this.vsg = this.Disable("[悬浮模式][总开关]关闭悬浮组件Tick功能"))
     }
     Y6g(t) {
-        t = ModelManager_1.ModelManager.InputModel?.GetInputData(0).GetActionNameByInputAction(t);
-        return !!t && ModelManager_1.ModelManager.InputDistributeModel.IsActionInPress(t)
+        return ControllerHolder_1.ControllerHolder.InputController.IsKeyDown(t)
     }
     OnTick(t) {
         this.HasFloatingMoveInput = !1, this.InFloatingState && this.Config && this.ActorComp && this.MoveComp?.Active && this.TagComp && this.AnimComp && this.StateComp && this.TimeScaleComp && this.CreatureDataComp && this.Lle ? 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_UP_TO_WALK_ON_WATER || this.StateComp.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface ? (this.$in(), this.J6g()) : 3 === this.MoveComp.CharacterMovement.MovementMode ? (this.jUg(), this.J6g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[悬浮模式][总开关]地面状态进入悬浮模式", ["entityId", this.Entity.Id]), this.qPf(), this.J6g()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (this.$in(), this.J6g(), this.Lle.Update(t * this.TimeScaleComp.CurrentTimeScale * this.ActorComp.TimeDilation * MathUtils_1.MathUtils.MillisecondToSecond)) : this.J6g()
@@ -426,7 +426,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
     }
     CheckGround() {
         var t = this.GetFloorDistance();
-        this.IsNearGround = t < this.Config.AirCriticalHeight, this.NearGroundDist = this.IsNearGround ? t : -1, this.IsNearGround && !this.TagComp?.HasTag(-1267021124) ? this.TagComp?.AddTag(-1267021124) : !this.IsNearGround && this.TagComp?.HasTag(-1267021124) && this.TagComp?.RemoveTag(-1267021124), this.IsOnWater = this.WaterDist < TRACE_ERROR_THRESHOLD, this.IsOnGround = t < TRACE_ERROR_THRESHOLD, this.IsOnGround ? (this.HasGroundTag && this.TagComp?.HasTag(-1898186757) || (this.TagComp?.AddTag(-1898186757), this.HasGroundTag = !0), this.HasAirTag && this.TagComp?.HasTag(40422668) && (this.TagComp?.RemoveTag(40422668), this.HasAirTag = !1)) : (this.IsOnWater || this.HasAirTag && this.TagComp?.HasTag(40422668) || (this.TagComp?.AddTag(40422668), this.HasAirTag = !0), this.HasGroundTag && this.TagComp?.HasTag(-1898186757) && (this.TagComp?.RemoveTag(-1898186757), this.HasGroundTag = !1)), t >= this.Config.CloseToGroundHeight ? this.TagComp.HasTag(1208529032) && this.TagComp.RemoveTag(1208529032) : this.TagComp.HasTag(1208529032) || this.TagComp.AddTag(1208529032)
+        this.IsNearGround = t < this.Config.AirCriticalHeight, this.NearGroundDist = this.IsNearGround ? t : -1, this.IsNearGround && !this.TagComp?.HasTag(-1267021124) ? this.TagComp?.AddTag(-1267021124) : !this.IsNearGround && this.TagComp?.HasTag(-1267021124) && this.TagComp?.RemoveTag(-1267021124), this.IsOnWater = this.WaterDist < TRACE_ERROR_THRESHOLD, this.IsOnGround = t < TRACE_ERROR_THRESHOLD, this.IsOnGround ? (this.HasGroundTag && this.TagComp?.HasTag(-1898186757) || (this.TagComp?.AddTag(-1898186757), this.HasGroundTag = !0, this.StateComp?.PositionSubState !== CharacterUnifiedStateTypes_1.ECharPositionSubState.FloatingOnGround && this.StateComp?.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.FloatingOnGround)), this.HasAirTag && this.TagComp?.HasTag(40422668) && (this.TagComp?.RemoveTag(40422668), this.HasAirTag = !1, this.StateComp?.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.FloatingOnAir) && this.StateComp?.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None)) : (this.IsOnWater || this.HasAirTag && this.TagComp?.HasTag(40422668) || (this.TagComp?.AddTag(40422668), this.HasAirTag = !0, this.StateComp?.PositionSubState !== CharacterUnifiedStateTypes_1.ECharPositionSubState.FloatingOnAir && this.StateComp?.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.FloatingOnAir)), this.HasGroundTag && this.TagComp?.HasTag(-1898186757) && (this.TagComp?.RemoveTag(-1898186757), this.HasGroundTag = !1, this.StateComp?.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.FloatingOnGround) && this.StateComp?.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None)), t >= this.Config.CloseToGroundHeight ? this.TagComp.HasTag(1208529032) && this.TagComp.RemoveTag(1208529032) : this.TagComp.HasTag(1208529032) || this.TagComp.AddTag(1208529032)
     }
     ReleaseGroundTag() {
         this.IsNearGround && this.TagComp?.HasTag(-1267021124) && this.TagComp?.RemoveTag(-1267021124), this.IsNearGround = !1, this.HasAirTag && this.TagComp?.HasTag(40422668) && this.TagComp?.RemoveTag(40422668), this.HasAirTag = !1, this.HasGroundTag && this.TagComp?.HasTag(-1898186757) && this.TagComp?.RemoveTag(-1898186757), this.HasGroundTag = !1

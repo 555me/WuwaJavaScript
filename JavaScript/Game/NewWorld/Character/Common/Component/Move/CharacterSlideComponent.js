@@ -95,6 +95,8 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
             }), this.SJr = !0))
         }, this.DJr = (t, i) => {
             i || (i = t.GetComponent(37), this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && i.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && i.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki) || (this._Jr = i._Jr, this.SlideForward.DeepCopy(i.SlideForward), this.mJr = i.mJr, this.dJr = i.dJr, this.SlideSwitchThisFrame = i.SlideSwitchThisFrame, this.StandMode = i.StandMode, this.LastAngleOffset = i.LastAngleOffset, this.pJr = i.pJr, this.gJr = i.gJr, this.fJr = i.fJr)
+        }, this.YCu = () => {
+            this.ExitSkiMode()
         }, this.txn = (t, i) => {
             i || (this.CJr && this.Gce.StopAddMove(this.CJr), this.Gce.ResetTurnRate(), this.Lie.RemoveTagAddOrRemoveListener(378770267, this.txn))
         }
@@ -177,10 +179,10 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i, t => {
                 this.Sri(i, t)
             })), this.Lie.HasTag(i) && this.uJr.add(i);
-        return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSlide, this.TJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSki, this.yJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.DJr), !0
+        return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSlide, this.TJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSki, this.yJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.DJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity, this.YCu), !0
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSlide, this.TJr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSki, this.yJr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.DJr);
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSlide, this.TJr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSki, this.yJr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.DJr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity, this.YCu);
         for (const t of this.Cer) t.EndTask();
         return !(this.Cer.length = 0)
     }
