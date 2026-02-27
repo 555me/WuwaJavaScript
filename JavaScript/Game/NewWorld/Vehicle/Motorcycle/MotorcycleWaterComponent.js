@@ -31,9 +31,9 @@ const puerts_1 = require("puerts"),
 let MotorcycleWaterComponent = class MotorcycleWaterComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.TraceWaterCapability = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.TagComp = void 0, this.rka = !1, this.ika = 0, this._3m = 0, this.BKs = Vector_1.Vector.Create(), this.Rne = void 0, this.u3m = !1, this.otg = e => {
-            void 0 !== this.Rne && this.Enable(this.Rne, WATER_COMP_DISABLE_REASON), this.Rne = void 0
+            e.IsDriver && (void 0 !== this.Rne && this.Enable(this.Rne, WATER_COMP_DISABLE_REASON), this.Rne = void 0)
         }, this.E8f = e => {
-            this.InSwimArea = !1, this.Immersion = !1, this.Rne = this.Disable(WATER_COMP_DISABLE_REASON)
+            e.IsDriver && (this.InSwimArea = !1, this.Immersion = !1, this.Rne = this.Disable(WATER_COMP_DISABLE_REASON))
         }
     }
     static get Dependencies() {

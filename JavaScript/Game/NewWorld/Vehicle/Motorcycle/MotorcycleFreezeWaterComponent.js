@@ -1,11 +1,11 @@
 "use strict";
 var MotorcycleFreezeWaterComponent_1, __decorate = this && this.__decorate || function(t, e, i, r) {
     var o, s = arguments.length,
-        a = s < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, r);
+        n = s < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, r);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (a = (s < 3 ? o(a) : 3 < s ? o(e, i, a) : o(e, i)) || a);
-    return 3 < s && a && Object.defineProperty(e, i, a), a
+        for (var a = t.length - 1; 0 <= a; a--)(o = t[a]) && (n = (s < 3 ? o(n) : 3 < s ? o(e, i, n) : o(e, i)) || n);
+    return 3 < s && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -63,10 +63,9 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
         }, this.lHg = t => {
             this._Hg = t
         }, this.E8f = t => {
-            this.VOg(), this._Hg = !1, this.uHg = !1, this.Djg?.EndTask(), this.Djg = void 0, this.Z9g?.TryExitAll()
+            t.IsDriver && (this.VOg(), this._Hg = !1, this.uHg = !1, this.Djg?.EndTask(), this.Djg = void 0, this.Z9g?.TryExitAll())
         }, this.otg = t => {
-            var t = t.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId();
-            t === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.CheckGetComponent(212)) && (this.Djg = t.ListenForTagAddOrRemove(freezeRunningWaterTag, this.cHg))
+            t.IsDriver && (t = t.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.CheckGetComponent(212)) && (this.Djg = t.ListenForTagAddOrRemove(freezeRunningWaterTag, this.cHg))
         }, this.cHg = (t, e) => {
             t === freezeRunningWaterTag && this.IW_() && (e ? this.Z9g?.TryEnter(0, "OnFreezeRunningWaterTagChanged") : (this.Z9g?.TryExit(0, "OnFreezeRunningWaterTagChanged"), this.Z9g?.TryEnter(1, "OnFreezeRunningWaterTagChanged")))
         }, this.Bjg = t => (this.IW_() && this.uHg && this.iHg(!0), this.Ujg = this.iHg, this.xjg = this.rHg, !0), this.kjg = t => (this.iHg(!1), this.Ujg = void 0, !(this.xjg = void 0)), this.qjg = t => (this.IW_() && ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), freezeRunningWaterTag) && this.uHg && this.oHg(!0), this.Ujg = this.oHg, this.xjg = this.nHg, !0), this.Ojg = t => (this.oHg(!1), this.Ujg = void 0, !(this.xjg = void 0))
@@ -185,8 +184,8 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
                 e = this.z9g.get(t);
                 if (e?.length)
                     for (const h of e) {
-                        var a, n = o.get(h.ComponentName);
-                        n?.IsValid() && (a = EffectSystem_1.EffectSystem.SpawnEffect(i.Owner, MathUtils_1.MathUtils.DefaultTransformDouble, h.AssetPath, "[OnMotorcycleWaterDetectedStart]", this.N$g, 0), h.EffectHandleId = a, EffectSystem_1.EffectSystem.GetEffectActor(a)?.K2_AttachToComponent(n, h.Socket, 2, 2, 2, !1))
+                        var n, a = o.get(h.ComponentName);
+                        a?.IsValid() && (n = EffectSystem_1.EffectSystem.SpawnEffect(i.Owner, MathUtils_1.MathUtils.DefaultTransformDouble, h.AssetPath, "[OnMotorcycleWaterDetectedStart]", this.N$g, 0), h.EffectHandleId = n, EffectSystem_1.EffectSystem.GetEffectActor(n)?.K2_AttachToComponent(a, h.Socket, 2, 2, 2, !1))
                     }
             }
         }

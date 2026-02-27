@@ -17,7 +17,7 @@ class ShipTowerMediumItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIte
         this.RefreshCallBack?.(e)
     }
     Z8_(e) {
-        return 1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.Id)
+        return !e.IsBuff
     }
     RefreshRecommend(e) {
         this.Z8_(e) ? this.RefreshRecommendRole(e) : this.RefreshRecommendBuff(e)

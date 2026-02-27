@@ -80,8 +80,16 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
         if (this.fUe?.get(e)) return !1;
         this.fUe.set(e, !0);
         var t = Protocol_1.Aki.Protocol.wms.create(),
-            t = (t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), await Net_1.Net.CallAsync(15722, t));
-        return this.fUe.delete(e), !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27127), !1) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenTreasureBox, e), !0))
+            a = (t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), await Net_1.Net.CallAsync(15722, t));
+        if (this.fUe.delete(e), !a) return !1;
+        switch (a.Q4n) {
+            case Protocol_1.Aki.Protocol.Q4n.KRs:
+            case Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange:
+                break;
+            default:
+                return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 27127), !1
+        }
+        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenTreasureBox, e), !0
     }
     static ElevatorStateChangeRequest(e, t, a, r) {
         var o = Protocol_1.Aki.Protocol.WZn.create();
