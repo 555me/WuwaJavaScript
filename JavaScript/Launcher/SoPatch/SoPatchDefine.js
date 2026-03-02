@@ -24,7 +24,7 @@ class GrayInfo {
 }
 class SoPatchFileInfo {
     constructor() {
-        this.Name = "", this.Size = 0, this.Hash = "", this.Md5 = ""
+        this.Name = "", this.Size = 0, this.Hash = "", this.Md5 = "", this.DestHash = ""
     }
 }
 class CheckConditions {
@@ -52,58 +52,61 @@ class SoPathConfig {
     get CurVerNum() {
         return this.eYd.CurVer
     }
+    get IsValid() {
+        return 0 <= this.eYd.CurVer
+    }
     get UpdateTime() {
         return this.eYd.UpdateTime
     }
-    GetLatestAvailableVer(i, o, e, n) {
-        let r = this.eYd.CurVer;
-        for (; 0 < r; r--) {
-            var s = this.eYd.Versions.get(r);
+    GetLatestAvailableVer(i, o, e, r) {
+        let n = this.eYd.CurVer;
+        for (; 0 < n; n--) {
+            var s = this.eYd.Versions.get(n);
             if (s && s.PatchInfo && s.IsPublished) {
                 let t = !0;
                 if (s.Filters && 0 < s.Filters.length) {
                     for (const a of s.Filters)
                         if (a.OSVersion && !(a.OSVersion.length <= 0) || a.Manufacturer && !(a.Manufacturer.length <= 0) || a.Model && !(a.Model.length <= 0)) {
                             var f = new CheckConditions,
-                                c = 0;
-                            if (checkCondition(a.OSVersion, o, f, c++), checkCondition(a.Manufacturer, e, f, +c), checkCondition(a.Model, n, f, 2), f.Meet()) {
+                                h = 0;
+                            if (checkCondition(a.OSVersion, o, f, h++), checkCondition(a.Manufacturer, e, f, +h), checkCondition(a.Model, r, f, 2), f.Meet()) {
                                 t = !1;
                                 break
                             }
                         } if (!t) continue
                 }
                 if (s.Gray) {
-                    var h = Number(i % BigInt(s.Gray.Divisor));
-                    if (!(t = h >= s.Gray.Down && h <= s.Gray.Up)) continue
+                    var c = Number(i % BigInt(s.Gray.Divisor));
+                    if (!(t = c >= s.Gray.Down && c <= s.Gray.Up)) continue
                 }
-                return [r, s.PatchInfo.Md5]
+                return [n, s.PatchInfo.Md5]
             }
         }
         return [-1, ""]
     }
-    FindVerNum(t, i, o, e, n) {
+    FindVerNum(t, i, o, e, r) {
         if (!(void 0 === t || t.length <= 0))
-            for (var [r, s] of this.eYd.Versions)
+            for (var [n, s] of this.eYd.Versions)
                 if (s && s.PatchInfo && s.PatchInfo.Md5 === t) {
-                    if (!s.IsPublished) return -1;
+                    if (!s.IsPublished) return [-1, ""];
                     let t = !0;
                     if (s.Filters && 0 < s.Filters.length) {
                         for (const a of s.Filters)
                             if (a.OSVersion && !(a.OSVersion.length <= 0) || a.Manufacturer && !(a.Manufacturer.length <= 0) || a.Model && !(a.Model.length <= 0)) {
                                 var f = new CheckConditions,
-                                    c = 0;
-                                if (checkCondition(a.OSVersion, o, f, c++), checkCondition(a.Manufacturer, e, f, +c), checkCondition(a.Model, n, f, 2), f.Meet()) {
+                                    h = 0;
+                                if (checkCondition(a.OSVersion, o, f, h++), checkCondition(a.Manufacturer, e, f, +h), checkCondition(a.Model, r, f, 2), f.Meet()) {
                                     t = !1;
                                     break
                                 }
-                            } if (!t) return -1
+                            } if (!t) return [-1, ""]
                     }
                     if (s.Gray) {
-                        var h = Number(i % BigInt(s.Gray.Divisor));
-                        if (!(t = h >= s.Gray.Down && h <= s.Gray.Up)) return -1
+                        var c = Number(i % BigInt(s.Gray.Divisor));
+                        if (!(t = c >= s.Gray.Down && c <= s.Gray.Up)) return [-1, ""]
                     }
-                    return r
-                } return -1
+                    return [n, s.PatchInfo.DestHash]
+                } return [-1, ""]
     }
     GetFileInfo(t) {
         return !(t <= 0) && (t = this.eYd.Versions.get(t)) && t.PatchInfo ? [t.PatchInfo.Size, t.PatchInfo.Name, t.PatchInfo.Hash] : [-1, "", ""]
@@ -113,17 +116,18 @@ class SoPathConfig {
         if (!("string" != typeof t || t.trim().length <= 0)) {
             var i = JSON.parse(i),
                 e = i.UpdateTime,
-                i = i.Infos[t];
-            if (o.CurVer = void 0 !== i.CurVer && "number" == typeof i.CurVer ? i.CurVer : -1, o.UpdateTime = void 0 !== e && "number" == typeof e ? e : -1, i.Versions)
-                for (var [n, r] of Object.entries(i.Versions)) {
-                    var s, f = new VersionInfo;
-                    if (f.VerNum = void 0 !== r.VerNum && "number" == typeof r.VerNum ? r.VerNum : -1, f.IsPublished = void 0 !== r.IsPublished && "boolean" == typeof r.IsPublished && r.IsPublished, r.Filters)
-                        for (const h of r.Filters) {
-                            var c = new MobileFilter;
-                            c.OSVersion = void 0 !== h.OSVersion && "string" == typeof h.OSVersion ? h.OSVersion : "", c.Manufacturer = void 0 !== h.Manufacturer && "string" == typeof h.Manufacturer ? h.Manufacturer : "", c.Model = void 0 !== h.Model && "string" == typeof h.Model ? h.Model : "", f.Filters.push(c)
-                        }
-                    r.Gray && ((s = new GrayInfo).Divisor = void 0 !== r.Gray.Divisor && "number" == typeof r.Gray.Divisor ? r.Gray.Divisor : 1, s.Down = void 0 !== r.Gray.Down && "number" == typeof r.Gray.Down ? r.Gray.Down : 0, s.Up = void 0 !== r.Gray.Up && "number" == typeof r.Gray.Up ? r.Gray.Up : 0, f.Gray = s), r.PatchInfo && ((s = new SoPatchFileInfo).Name = void 0 !== r.PatchInfo.Name && "string" == typeof r.PatchInfo.Name ? r.PatchInfo.Name : "", s.Size = void 0 !== r.PatchInfo.Size && "number" == typeof r.PatchInfo.Size ? r.PatchInfo.Size : 0, s.Hash = void 0 !== r.PatchInfo.Hash && "string" == typeof r.PatchInfo.Hash ? r.PatchInfo.Hash : "", s.Md5 = void 0 !== r.PatchInfo.Md5 && "string" == typeof r.PatchInfo.Md5 ? r.PatchInfo.Md5 : "", f.PatchInfo = s), o.Versions.set(Number.parseInt(n), f)
-                }
+                e = (o.UpdateTime = void 0 !== e && "number" == typeof e ? e : -1, i.Infos[t]);
+            if (e)
+                if (o.CurVer = void 0 !== e.CurVer && "number" == typeof e.CurVer ? e.CurVer : -1, e.Versions)
+                    for (var [r, n] of Object.entries(e.Versions)) {
+                        var s, f = new VersionInfo;
+                        if (f.VerNum = void 0 !== n.VerNum && "number" == typeof n.VerNum ? n.VerNum : -1, f.IsPublished = void 0 !== n.IsPublished && "boolean" == typeof n.IsPublished && n.IsPublished, n.Filters)
+                            for (const c of n.Filters) {
+                                var h = new MobileFilter;
+                                h.OSVersion = void 0 !== c.OSVersion && "string" == typeof c.OSVersion ? c.OSVersion : "", h.Manufacturer = void 0 !== c.Manufacturer && "string" == typeof c.Manufacturer ? c.Manufacturer : "", h.Model = void 0 !== c.Model && "string" == typeof c.Model ? c.Model : "", f.Filters.push(h)
+                            }
+                        n.Gray && ((s = new GrayInfo).Divisor = void 0 !== n.Gray.Divisor && "number" == typeof n.Gray.Divisor ? n.Gray.Divisor : 1, s.Down = void 0 !== n.Gray.Down && "number" == typeof n.Gray.Down ? n.Gray.Down : 0, s.Up = void 0 !== n.Gray.Up && "number" == typeof n.Gray.Up ? n.Gray.Up : 0, f.Gray = s), n.PatchInfo && ((s = new SoPatchFileInfo).Name = void 0 !== n.PatchInfo.Name && "string" == typeof n.PatchInfo.Name ? n.PatchInfo.Name : "", s.Size = void 0 !== n.PatchInfo.Size && "number" == typeof n.PatchInfo.Size ? n.PatchInfo.Size : 0, s.Hash = void 0 !== n.PatchInfo.Hash && "string" == typeof n.PatchInfo.Hash ? n.PatchInfo.Hash : "", s.Md5 = void 0 !== n.PatchInfo.Md5 && "string" == typeof n.PatchInfo.Md5 ? n.PatchInfo.Md5 : "", f.PatchInfo = s), o.Versions.set(Number.parseInt(r), f)
+                    }
         }
         return new SoPathConfig(o)
     }
