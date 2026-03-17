@@ -210,10 +210,10 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
     }
     static obo(t) {
         if (t.DefaultListener) {
-            var a = t.DefaultListener;
-            if (a.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.kiC(t);
-            let i = this.FindSuitableListenerWithoutLayout(t);
-            if (!(i = i || a).IsScrollOrLayoutActor() && i.IsCanFocus()) return i
+            let i = t.DefaultListener;
+            if (i.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.kiC(t);
+            var a;
+            if (!(i = i.GetNavigationGroup()?.SuitableListenerByNoDynamic && (a = this.FindSuitableListenerWithoutLayout(t)) ? a : i).IsScrollOrLayoutActor() && i.IsCanFocus()) return i
         }
         return this.FindLoopOrDynListener(t)
     }

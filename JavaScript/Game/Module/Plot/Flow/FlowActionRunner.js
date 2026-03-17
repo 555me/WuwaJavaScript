@@ -232,8 +232,8 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
     }
     GetNameAction(t) {
         var i = [];
-        for (const e of this.TXi) e.Name === t && i.push(e);
-        return i
+        for (const e of this.TXi) e.Name === t && i.push(e.Params);
+        return this.nx?.CurShowTalk && i.push(this.nx.CurShowTalk), i
     }
     GetFlowName() {
         return this.nx?.FormatId ?? ""

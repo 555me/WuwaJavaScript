@@ -43,7 +43,7 @@ class FlagChallengeMainView extends UiViewBase_1.UiViewBase {
             e === this.LOe && this.Yqf()
         }, this.FsC = e => {
             var t = this.SUl.GetGenericLayout();
-            t.DeselectCurrentGridProxy(), this.oMg = e, t.SelectGridProxyByKey(e), this.NsC(), this.VsC(!0), this.WLl(), this.HsC(), this.$pt.StopCurrentSequenceByName("Switch", !1, !0), this.$pt.PlayOrReplaySequenceByName("Switch")
+            t.DeselectCurrentGridProxy(), this.oMg = e, t.SelectGridProxyByKey(e), this.NsC(), this.VsC(!0), this.WLl(), this.HsC(), this.$pt.StopCurrentSequenceByName("Switch", !1, !0), this.$pt.PlayOrReplaySequenceByName("Switch", !0)
         }, this.jsC = e => {
             this.lKf = e;
             e = ModelManager_1.ModelManager.FlagChallengeModel.GetAreaRecommendStrongholdId(this.LOe, e);

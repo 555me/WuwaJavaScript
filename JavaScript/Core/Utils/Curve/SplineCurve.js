@@ -321,7 +321,7 @@ class SplineCurve {
     }
     GetDirectionAtSplineInputKey(e, t, i) {
         var r;
-        this.xXs(this.Position, e, i), 1 === t && this.SplineTransform.TransformVector(i, i), i.Normalize() || (i = Vector_1.Vector.Create(), r = Vector_1.Vector.Create(), 0 < this.vXs.length && (this.SplineTransform.TransformPosition(this.vXs[0].OutVal, i), this.SplineTransform.TransformPosition(this.vXs[this.vXs.length - 1].OutVal, r)), Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 39, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", ["Input", e], ["Type", t], ["SplineLoc", this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r]))
+        this.xXs(this.Position, e, i), 1 === t && this.SplineTransform.TransformVector(i, i), i.Normalize() || (i = Vector_1.Vector.Create(), r = Vector_1.Vector.Create(), 0 < this.vXs.length && (this.SplineTransform.TransformPosition(this.vXs[0].OutVal, i), this.SplineTransform.TransformPosition(this.vXs[this.vXs.length - 1].OutVal, r)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 39, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", ["Input", e], ["Type", t], ["SplineLoc", this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r]))
     }
     GetLocationAtSplineInputKey(e, t, i) {
         this.UXs(this.Position, e, i), 1 === t && this.SplineTransform.TransformPosition(i, i)

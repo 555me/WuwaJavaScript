@@ -21,7 +21,7 @@ const UE = require("ue"),
     TerisDefine_1 = require("../TerisDefine"),
     TetrisUtils_1 = require("../TetrisUtils"),
     TetrisLevelDetailGridView_1 = require("./TetrisLevelDetailGridView"),
-    HELP_ID = 541;
+    HELP_ID = 528;
 class TetrisLevelDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.pDe = void 0, this.lqe = void 0, this.DSC = void 0, this.saC = void 0, this.Pbg = void 0, this.KuC = void 0, this.Abg = 0, this.jK1 = void 0, this._Vf = void 0, this.nxg = [], this.tyC = void 0, this.DdC = () => {

@@ -70,7 +70,7 @@ class RhythmShipCalibrationView extends UiTickViewBase_1.UiTickViewBase {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(i.GetOwner()), this.lqe.SetCloseCallBack(this.Jvt), this.Vwt = new LongPressButtonItem_1.LongPressButtonItem(void 0, 1, void 0), this.Vwt.Initialize(this.GetButton(6), void 0, this.SuC, this.MuC, this.MuC), this.Fwt = new LongPressButtonItem_1.LongPressButtonItem(void 0, 1, void 0), this.Fwt.Initialize(this.GetButton(5), void 0, this.IuC, this.TuC, this.TuC)
     }
     OnStart() {
-        this.DZg = ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue ?? 0, this.GetExtendToggle(1).SetToggleState(1, !1), this.GetItem(12).SetAlpha(0), this.GetItem(12).SetUIActive(!0), this.CuC = this.GetItem(3).GetWidth(), this.puC = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(12)), this.puC.BindSequenceCloseEvent(i => {
+        this.VMC = RhythmShipController_1.RhythmShipController.LastLoopAudio, this.DZg = ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue ?? 0, this.GetExtendToggle(1).SetToggleState(1, !1), this.GetItem(12).SetAlpha(0), this.GetItem(12).SetUIActive(!0), this.CuC = this.GetItem(3).GetWidth(), this.puC = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(12)), this.puC.BindSequenceCloseEvent(i => {
             "Click" === i && this.GetItem(12).SetAlpha(0)
         }), this.Og()
     }
@@ -81,7 +81,7 @@ class RhythmShipCalibrationView extends UiTickViewBase_1.UiTickViewBase {
         this.GetText(4).SetText(this.DZg.toString()), this.GetItem(10).SetAnchorOffsetX(this.DZg / RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE * (this.CuC / 2)), this.GetButton(5).SetSelfInteractive(this.DZg > -RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE), this.GetButton(6).SetSelfInteractive(this.DZg < RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE)
     }
     NZg() {
-        this.GetItem(11).SetAnchorOffsetX(0), this.VMC = RhythmShipController_1.RhythmShipController.LastLoopAudio, RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent("play_ui_rhythmship_rhythm_set"), this.kZg = !0
+        this.GetItem(11).SetAnchorOffsetX(0), RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent("play_ui_rhythmship_rhythm_set"), this.kZg = !0
     }
     FZg() {
         this.GetItem(11).SetAlpha(0), this.VZg()
@@ -93,7 +93,7 @@ class RhythmShipCalibrationView extends UiTickViewBase_1.UiTickViewBase {
         if (this.yuC ? (this.vuC > RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_LONG_CLICK_CHANGE_TIME && (this.L8t(), this.vuC = 0), this.vuC += t) : this.EuC && (this.vuC > RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_LONG_CLICK_CHANGE_TIME && (this.OZg(), this.vuC = 0), this.vuC += t), this.kZg) {
             this.J7o += t;
             let i = this.J7o / RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME * this.CuC;
-            i > this.CuC && (i = 0), this.GetItem(11).SetAlpha(this.UZg ? 1 : 0), this.GetItem(11).SetAnchorOffsetX(i), this.J7o >= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME && (this.J7o = 0)
+            i > this.CuC && (i = 0), this.GetItem(11).SetAlpha(this.UZg ? 1 : 0), this.GetItem(11).SetAnchorOffsetX(i), this.J7o >= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME && (this.J7o -= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME)
         }
     }
 }

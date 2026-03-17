@@ -6,6 +6,7 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase"),
     LguiUtil_1 = require("../../../../Util/LguiUtil"),
@@ -15,7 +16,7 @@ class CoopLevelToggleItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.Data = void 0, this.P1f = void 0, this.x1_ = void 0, this.A1f = () => {
             this.P1f && this.P1f(this.Data)
         }, this.Lke = () => !!this.x1_ && this.x1_(this.Data.Level), this.OgC = e => {
-            this.Data?.LevelId === e ? this.fPi() : this.JVd()
+            this.Data?.LevelId === e ? (this.fPi(), ControllerHolder_1.ControllerHolder.UiNavigationNewController?.SetNavigationFocusForView(this.RootItem, !0, !0)) : this.JVd()
         }
     }
     OnRegisterComponent() {

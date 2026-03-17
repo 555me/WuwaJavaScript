@@ -13,7 +13,8 @@ const UE = require("ue"),
     RhythmGameModel_1 = require("./RhythmGameModel"),
     FC_TEXT_KEY = "RhythmStageClear_02",
     FP_TEXT_KEY = "RhythmStageClear_03",
-    FINISH_TEXT_KEY = "RhythmStageClear_01";
+    FINISH_TEXT_KEY = "RhythmStageClear_01",
+    ACCURACY_TEXT_KEY = "PrefabTextItem_1492520868_Text";
 class RhythmShipGameEndTipView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.OpenParam = void 0
@@ -30,7 +31,7 @@ class RhythmShipGameEndTipView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e, i;
-        void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "RhythmShipGameEndTipView OpenParam is undefined") : this.OpenParam.Level < 1 ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "RhythmShipGameEndTipView Level is less than 1") : (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingBgTexture[this.OpenParam.Level]), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingSettlementTexture[this.OpenParam.Level]), this.SetTextureByPath(i, this.GetTexture(3)), this.SetTextureByPath(e, this.GetTexture(4)), this.OpenParam.IsFp ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FP_TEXT_KEY) : this.OpenParam.IsFc ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FC_TEXT_KEY) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FINISH_TEXT_KEY), (i = this.GetText(2)) && i.SetText(`${i.GetText()} ${this.OpenParam.Accuracy}%`))
+        void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "RhythmShipGameEndTipView OpenParam is undefined") : this.OpenParam.Level < 1 ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "RhythmShipGameEndTipView Level is less than 1") : (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingBgTexture[this.OpenParam.Level]), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingSettlementTexture[this.OpenParam.Level]), this.SetTextureByPath(e, this.GetTexture(3)), this.SetTextureByPath(i, this.GetTexture(4)), this.OpenParam.IsFp ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FP_TEXT_KEY) : this.OpenParam.IsFc ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FC_TEXT_KEY) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FINISH_TEXT_KEY), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), ACCURACY_TEXT_KEY, this.OpenParam.Accuracy.toString()))
     }
     OnAfterPlayStartSequence() {
         TimerSystem_1.TimerSystem.Delay(() => {

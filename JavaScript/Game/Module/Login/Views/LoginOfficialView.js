@@ -231,12 +231,12 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
                 }
                 ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.Init) ? (Stats_1.Stat.CreateInstantStat("LoginProcedure.ClickLoginButton"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-点击登录按钮"), e && UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(1), PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(() => {
                     VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() ? PakKeyUpdate_1.PakKeyUpdate.CheckVideoPakKey(() => {
-                        KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1)
+                        KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("character_login", "success", "character_login", ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid, ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString()))
                     }, () => {
                         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33),
                             o = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NoNetwork");
                         e.SetTextArgs(o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-                    }).catch(e => {}) : (KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1))
+                    }).catch(e => {}) : (KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("character_login", "success", "character_login", ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid, ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString())))
                 }, () => {
                     var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33),
                         o = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NoNetwork");

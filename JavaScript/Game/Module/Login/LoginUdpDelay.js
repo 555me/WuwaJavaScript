@@ -12,7 +12,6 @@ const puerts_1 = require("puerts"),
     BaseConfigController_1 = require("../../../Launcher/BaseConfig/BaseConfigController"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     PlatformSdkManagerNew_1 = require("../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
-    cpp_1 = require("cpp"),
     CLIENT_IP_KEY = "clientIp",
     TEST_PORT = 5500,
     REPORT_KEY = "UDP_PROBE";
@@ -57,7 +56,7 @@ async function GetIP(e) {
 }
 class LoginUdpDelay {
     static async Start() {
-        "IOS" !== cpp_1.KuroApplication.IniPlatformNameIncludeEditor() && (this.eFg(), await this.JGg(), await this.ZGg(), LoginUdpDelay.tWr())
+        this.eFg(), await this.JGg(), await this.ZGg(), LoginUdpDelay.tWr()
     }
     static async JGg() {
         return new Promise(i => {

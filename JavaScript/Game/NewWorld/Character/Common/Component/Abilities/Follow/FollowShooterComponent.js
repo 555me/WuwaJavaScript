@@ -222,7 +222,7 @@ let FollowShooterComponent = class FollowShooterComponent extends EntityComponen
                     s = i.State;
                 this.Bhh?.RegisterInputAction([i.Action, s])
             }
-            this.BZm.length = 0, this.kZm.clear(), this.iz_();
+            this.BZm.length = 0, this.kZm.clear(), this.nz_();
             var o = e.AddTagByCheckCurrentRoleTag,
                 r = o.Num();
             for (let t = 0; t < r; t++) {

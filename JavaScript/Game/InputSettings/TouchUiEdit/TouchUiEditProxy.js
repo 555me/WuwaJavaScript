@@ -59,7 +59,7 @@ class TouchUiEditProxy {
                     var s, o = u.ItemIndex,
                         r = u.SubPanelIndex,
                         r = this.ERi.GetItem(h, o, r);
-                    r && (e.add(r), s = this.N$u.GetData(h, o), (r = this.V$u(r, s)).SetData(s), r.Data && (r.Data.IsEdited = !1), (s = this.N$u.GetStorageId(h, o)) && this.j$u.set(s, r), this.p5l.push(r), r.Data?.DefaultSelect && TouchUiEditViewModel_1.TouchUiEditViewModel.SetCurrentSelectedItem(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("TouchUiEdit", 95, "创建初始改键数据", ["configId", s], ["resId", h], ["itemIndex", o])
+                    r && (e.add(r), s = this.N$u.GetData(h, o), (r = this.V$u(r, s)).SetData(s), (s = this.N$u.GetStorageId(h, o)) && this.j$u.set(s, r), this.p5l.push(r), r.Data?.DefaultSelect && TouchUiEditViewModel_1.TouchUiEditViewModel.SetCurrentSelectedItem(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("TouchUiEdit", 95, "创建初始改键数据", ["configId", s], ["resId", h], ["itemIndex", o])
                 }
                 for (const p of this.ERi.GetRegistryItemList(h)) e.has(p) || (t = this.V$u(p, void 0), this.p5l.push(t))
             }
@@ -105,7 +105,7 @@ class TouchUiEditProxy {
     }
     IsEdited() {
         for (const i of this.j$u.values())
-            if (i.Data.IsEdited) return !0;
+            if (i.IsEdited()) return !0;
         return !1
     }
     K$u() {

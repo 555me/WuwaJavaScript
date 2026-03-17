@@ -144,7 +144,7 @@ class NpcPerformSystemUiState extends NpcPerformBaseState_1.NpcPerformBaseState 
     }
     n7f() {
         var t;
-        this.o7f?.EnterMontageInfo && this.uKo && this._Ko && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的动作 EnterMontage", ["EntityId", this.Owner.Id], ["ViewName", this.uKo]), t = (this.Htr === IComponent_1.ENpcUiInteractType.AntiqueShop || this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop) && void 0, this.PlayMontage({
+        MontageInfo.IsPathValid(this.o7f?.EnterMontageInfo?.Path) && this.uKo && this._Ko && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的动作 EnterMontage", ["EntityId", this.Owner.Id], ["ViewName", this.uKo]), t = (this.Htr === IComponent_1.ENpcUiInteractType.AntiqueShop || this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop) && void 0, this.PlayMontage({
             MontagePath: this.o7f.EnterMontageInfo.Path,
             IsLoop: t,
             AnimStateParam: this.o7f.EnterMontageInfo.State,

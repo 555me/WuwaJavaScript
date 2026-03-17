@@ -86,8 +86,8 @@ class SkillMessageController extends ControllerBase_1.ControllerBase {
     static PassiveSkillAddRequest(e, o, t = void 0) {
         CombatLog_1.CombatLog.Info("Skill", e, "添加被动Request", ["被动技能Id", o]);
         var l = Protocol_1.Aki.Protocol.Be_.create(),
-            o = (l.IVn = MathUtils_1.MathUtils.NumberToLong(o), l.TVn = e.GetComponent(0).GetCreatureDataId(), ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
-        return CombatMessage_1.CombatNet.Send(19197, e, Protocol_1.Aki.Protocol.Be_.create(l), t, o), o
+            r = (l.IVn = MathUtils_1.MathUtils.NumberToLong(o), l.TVn = e.GetComponent(0).GetCreatureDataId(), ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
+        return 0n === t && CombatLog_1.CombatLog.Error("Message", e, "请求服务器添加被动技能时，发送的PreMessageId无效", ["entity", e], ["skillId", o], ["preCombatMessageId", t], ["combatMessageId", r]), CombatMessage_1.CombatNet.Send(19197, e, Protocol_1.Aki.Protocol.Be_.create(l), t, r), r
     }
     static PassiveSkillRemoveRequest(e, o, t = void 0, l = void 0) {
         CombatLog_1.CombatLog.Info("Skill", e, "移除被动Request", ["被动技能Id", o]);

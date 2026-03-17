@@ -9,7 +9,6 @@ const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiManager_1 = require("../../../../../Ui/UiManager"),
     ActivityControllerBase_1 = require("../../../ActivityControllerBase"),
-    TetrisUtils_1 = require("../TetrisUtils"),
     ActivityTetrisData_1 = require("./ActivityTetrisData"),
     ActivityTetrisSubView_1 = require("./ActivityTetrisSubView");
 class ActivityTetrisController extends ActivityControllerBase_1.ActivityControllerBase {
@@ -47,12 +46,7 @@ class ActivityTetrisController extends ActivityControllerBase_1.ActivityControll
         return t = e ? e[0] : t
     }
     static GetAllLevelSelectData() {
-        var e = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetAllGroupByActivityId(ActivityTetrisController.ActivityId);
-        const t = ActivityTetrisController.GetTetrisData();
-        return t ? e.filter(e => {
-            e = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(e.ChallengeIds[0]);
-            return !e || !TetrisUtils_1.TetrisUtils.IsEggLevel(e) || t.CheckPreChallengeComplete(e.Id)
-        }) : e
+        return ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetAllGroupByActivityId(ActivityTetrisController.ActivityId)
     }
     OnGetIsOpeningActivityRelativeView() {
         return !1

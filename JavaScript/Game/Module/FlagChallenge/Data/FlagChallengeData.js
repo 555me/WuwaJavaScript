@@ -27,7 +27,12 @@ class FlagChallengeData {
         return this.qoC
     }
     ParseActivityData(e) {
-        this.Fq(), this.znC(e.nAu), this.ZnC(e.rqg), this.esC(e.oqg), this.tsC(e.nqg)
+        this.Fq(), this.znC(e.nAu), this.ZnC(e.rqg), this.esC(e.oqg), this.tsC(e.nqg), this.xTC()
+    }
+    xTC() {
+        this.XnC.forEach(e => {
+            e.sort((e, t) => e.StrongholdConfig.Index - t.StrongholdConfig.Index)
+        })
     }
     Fq() {
         this.IC || (this.IC = !0, this.isC(), this.TJ1(), this.O$1(), this.rsC())
@@ -85,7 +90,7 @@ class FlagChallengeData {
             this.UpdateLevelData(e)
         }), this.GetLevelDataList().forEach((e, t) => {
             e.Index = t + 1
-        })
+        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeUpdateLevelData)
     }
     UpdateLevelData(e) {
         var t = e.s5n;
@@ -175,7 +180,7 @@ class FlagChallengeData {
             a = e.hqg;
         this.PGd.Level = a, this.PGd.Exp = e.lqg, t !== a && (e = this.QMC(t, a)) && 0 < e.length && (this.SetBuffNewlyUnlocked(!0), e.forEach(e => {
             this.SetBuffNewlyUnlockedState(e, !0)
-        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeBuffNewlyUnlock, this.ActivityId))
+        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeBuffNewlyUnlock, this.ActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeBattleBuffNewlyUnlock))
     }
     GetFixedLevel() {
         return this.PGd.Level
@@ -277,7 +282,7 @@ class FlagChallengeData {
     }
     SetBuffNewlyUnlocked(e) {
         var t = ModelManager_1.ModelManager.ServerStorageModel.Get(30);
-        (t.Get() ?? !1) !== e && (t.Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeBuffNewlyUnlock, this.ActivityId))
+        (t.Get() ?? !1) !== e && (t.Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeBuffNewlyUnlock, this.ActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeBattleBuffNewlyUnlock))
     }
     GetNewlyUnlockedBuffIds() {
         return ModelManager_1.ModelManager.ServerStorageModel.Get(34)

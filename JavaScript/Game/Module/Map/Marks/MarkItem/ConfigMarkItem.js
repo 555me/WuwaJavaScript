@@ -3,19 +3,13 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ConfigMarkItem = void 0;
 const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     ConfigMarkItemView_1 = require("../MarkItemView/ConfigMarkItemView"),
     MarkItem_1 = require("./MarkItem");
 class ConfigMarkItem extends MarkItem_1.MarkItem {
-    constructor(t, e, i, r, s, n) {
-        super(i, r, s, n ?? 0 !== e.InstanceDungeonId ? 2 : 1), this.MarkConfig = void 0, this.InnerMarkId = 0, this.IsServerSaveShowState = !1, this.ConditionShouldShow = !0, this.OnSubMapChanged = t => {
-            var e = this.LocateInGround();
-            let i = !1;
-            i = e && 0 === t ? 0 === t : this.GetMultiMapId() === ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId, this.IsSelectThisFloor !== i && (this.IsSelectThisFloor = i, this.UpdateViewIcon())
-        }, this.InnerMarkId = t, this.ShowPriority = e.ShowPriority, this.MarkConfig = e, this.IconPath = this.MarkConfig.LockMarkPic
+    constructor(t, e, i, r, s, h) {
+        super(i, r, s, h ?? (0 !== e.InstanceDungeonId ? 2 : 1)), this.MarkConfig = void 0, this.InnerMarkId = 0, this.IsServerSaveShowState = !1, this.ConditionShouldShow = !0, this.InnerMarkId = t, this.ShowPriority = e.ShowPriority, this.MarkConfig = e, this.IconPath = this.MarkConfig.LockMarkPic
     }
     get IsFogUnlock() {
         return ModelManager_1.ModelManager.MapModel.IsMarkFogUnlock(this.MarkConfigId)
@@ -68,10 +62,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem {
         return this.MarkConfig.RelativeDungeonId
     }
     OnInitialize() {
-        this.MarkConfig.Scale && this.SetConfigScale(this.MarkConfig.Scale), this.MarkConfig.CornerScale && this.SetCornerScale(this.MarkConfig.CornerScale), this.InitShowCondition(), this.InitPosition(), this.InitIcon(), 2 === this.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
-    }
-    OnDestroy() {
-        2 === this.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
+        this.MarkConfig.Scale && this.SetConfigScale(this.MarkConfig.Scale), this.MarkConfig.CornerScale && this.SetCornerScale(this.MarkConfig.CornerScale), this.InitShowCondition(), this.InitPosition(), this.InitIcon()
     }
     InitPosition() {
         this.SetTrackData(ModelManager_1.ModelManager.MapModel.GetConfigMarkTrackTarget(this.MarkId)), this.UpdateVisibleRelativeState()
@@ -158,6 +149,11 @@ class ConfigMarkItem extends MarkItem_1.MarkItem {
     }
     IsVisionSettlementFlag() {
         return 10 === this.MarkConfig.RelativeSubType
+    }
+    ChangeSubMap(t) {
+        var e = this.LocateInGround();
+        let i = !1;
+        i = e && 0 === t ? 0 === t : this.GetMultiMapId() === ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId, this.IsSelectThisFloor !== i && (this.IsSelectThisFloor = i, this.UpdateViewIcon())
     }
     UpdateViewIcon() {
         var t;

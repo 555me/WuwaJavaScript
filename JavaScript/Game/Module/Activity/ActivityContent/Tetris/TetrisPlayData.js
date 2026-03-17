@@ -77,18 +77,21 @@ class TetrisScoreData {
         var r = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("BasicScore").BasicScore;
         if (t > r.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "消除行数没有对应的分数", ["行数", t]), 0;
         let i = r[t - 1];
-        e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear").AllClear), s - this.cZg < 2 ? this.dZg++ : this.dZg = 1, this.dZg > this.PSC && (this.PSC = this.dZg);
-        r = 100 + ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation[this.dZg - 1];
-        return i = Math.floor(i * r / 100), this.cZg = s, this.HFe += i, i
+        e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear").AllClear), s - this.cZg < 2 ? this.dZg++ : this.dZg = 1, this.dZg = Math.min(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation.length, this.dZg), this.dZg > this.PSC && (this.PSC = this.dZg);
+        r = 100 + ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation[this.dZg - 1], i = Math.floor(i * r / 100), this.cZg = s, t = this.HFe;
+        return this.HFe = Math.min(this.HFe + i, TetrisScoreData.xte), this.HFe - t
     }
     GetScore() {
         return this.HFe
     }
     AddScore(t) {
-        this.HFe += t
+        this.HFe = Math.min(this.HFe + t, TetrisScoreData.xte)
     }
     GetComboCount() {
         return this.dZg
+    }
+    SetComboCount(t, e) {
+        this.dZg = t, this.cZg = e, this.dZg > this.PSC && (this.PSC = this.dZg)
     }
     GetMaxComboCount() {
         return this.PSC
@@ -102,10 +105,9 @@ class TetrisScoreData {
         }
     }
     RestoreFromSnapshot(t) {
-        this.HFe = t.CurrentScore, this.cZg = t.LastClearTurn, this.dZg = t.ComboCount, this.PSC = t.MaxComboCount
+        this.HFe = Math.min(t.CurrentScore, TetrisScoreData.xte), this.cZg = t.LastClearTurn, this.dZg = t.ComboCount, this.PSC = t.MaxComboCount
     }
-}
-exports.TetrisScoreData = TetrisScoreData;
+}(exports.TetrisScoreData = TetrisScoreData).xte = 999999;
 class TetrisGemData {
     constructor() {
         this.mZg = new Map, this.fZg = [], this.gZg = new Map

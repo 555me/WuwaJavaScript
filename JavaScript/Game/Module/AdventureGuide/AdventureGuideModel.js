@@ -533,7 +533,8 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return this.HVe || (e = MonsterDetectionFilterAll_1.configMonsterDetectionFilterAll.GetConfigList(), this.HVe = e ? new Set(e.map(e => e.EntityConfigId)) : new Set), this.HVe
     }
     CheckTargetDungeonTypeCanShow(e) {
-        return this.TypeUnLockMap.get(e)
+        var t = AdventureDefine_1.checkDungeonTypeCanShowHandlerMap.get(e);
+        return t ? t.CheckCanShow() : this.TypeUnLockMap.get(e)
     }
     GetAllCanShowDungeonTypeList(e, t = !0) {
         let r = void 0;
@@ -623,7 +624,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return !(!t || e.IsLock || 62 !== t.Secondary && !t.LockCon || this.DetectionRedDotCache?.Has(t.Id) || this.IsDetectionFinished(e))
     }
     CheckRedDotPeriodicityTab() {
-        return !!ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(3, ModelManager_1.ModelManager.TowerModel.CurrentSeason) || !!ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(6, ModelManager_1.ModelManager.ShipTowerModel.CurSeason) || !!ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(7, ModelManager_1.ModelManager.WeeklyRogueModel.CycleId)
+        return !!(ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(3, ModelManager_1.ModelManager.TowerModel.CurrentSeason) || ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(6, ModelManager_1.ModelManager.ShipTowerModel.CurSeason) || ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(7, ModelManager_1.ModelManager.WeeklyRogueModel.CycleId) || ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(9, 0) || ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(8, 0))
     }
     IsDetectionFinished(e) {
         var t = e.Conf.Secondary;
@@ -792,7 +793,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return t
     }
     GetPeriodicityRedDot(e, t) {
-        return this.IsTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(5) && ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickSeason() < t : this.IsShipTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(28) && ((ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data)?.HasNewCycle() ?? !1) : !!this.IsWeeklyRogueType(e) && !!this.CheckTargetDungeonTypeCanShow(29) && !(void 0 === (t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew) || !t.CheckIfInShowTime() || !t.CycleId) && t.HasNewCycle()
+        return this.IsTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(5) && ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickSeason() < t : this.IsShipTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(28) && ((ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data)?.HasNewCycle() ?? !1) : this.IsWeeklyRogueType(e) ? !!this.CheckTargetDungeonTypeCanShow(29) && !(void 0 === (t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew) || !t.CheckIfInShowTime() || !t.CycleId) && t.HasNewCycle() : !!this.IsWheelTowerType(e) && !!this.CheckTargetDungeonTypeCanShow(30) && ModelManager_1.ModelManager.WheelTowerModel.ActivityData.CheckFirstOpenPage()
     }
     SetPeriodicityRedDot(e, t) {
         this.IsTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(17).Set(t), this.IsShipTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(15).Set(t), this.IsWeeklyRogueType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(16).Set(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)

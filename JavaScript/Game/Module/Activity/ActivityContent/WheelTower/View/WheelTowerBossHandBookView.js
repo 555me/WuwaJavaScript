@@ -16,14 +16,14 @@ const UE = require("ue"),
     WheelTowerBossHandBookTitleItem_1 = require("../Component/HandBook/WheelTowerBossHandBookTitleItem");
 class WheelTowerBossHandBookView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.rYg = void 0, this.oYg = void 0, this.RA_ = void 0, this.nYg = void 0, this.sYg = void 0, this.aYg = void 0, this.Xva = void 0, this.cdC = !1, this.PfC = !1, this.UXf = !0, this.TyC = [], this.RyC = [], this.LyC = [], this.wyC = [], this.byC = 0, this.nEC = 0, this.c8e = () => {
+        super(...arguments), this.Qyi = void 0, this.rYg = void 0, this.oYg = void 0, this.RA_ = void 0, this.nYg = void 0, this.sYg = void 0, this.aYg = void 0, this.Xva = void 0, this.cdC = !1, this.PfC = !1, this.UXf = !0, this.TyC = [], this.RyC = [], this.LyC = [], this.wyC = [], this.byC = 0, this.nEC = 0, this.fTC = -1, this.c8e = () => {
             var t = new WheelTowerBossHandBookTitleItem_1.WheelTowerBossHandBookTitleItem;
             return t.OnClickToggleBack = this.hYg, t
         }, this.lYg = () => {
             var t = new WheelTowerBossHandBookModeItem_1.WheelTowerBossHandBookModeItem;
             return t.OnClickToggleBack = this._Yg, t
         }, this.gDo = () => new WheelTowerBossHandBookBuffItem_1.WheelTowerBossHandBookBuffItem, this.hYg = (t, e) => {
-            t && (this.sYg && this.sYg.SetToggleState(0), this.sYg = e, this.sYg.SetToggleState(1), this.byC = t.MonsterId, this.uYg(t), this.PyC(t.MonsterId), this.PfC && !this.UXf || (this.UiViewSequence.StopSequenceByKey("Switch"), this.UiViewSequence.PlaySequence("Switch")), this.PfC = !1, this.UXf = !1)
+            t && (this.sYg && this.sYg.SetToggleState(0), this.sYg = e, this.sYg.SetToggleState(1), this.byC = t.MonsterId, this.uYg(t), this.PyC(t.MonsterId), this.PfC && !this.UXf || (this.UiViewSequence.StopSequenceByKey("Switch"), this.UiViewSequence.PlaySequence("Switch", !0)), this.PfC = !1, this.UXf = !1)
         }, this._Yg = (t, e, i) => {
             this.aYg && this.aYg.SetToggleState(0), this.aYg = e, this.aYg.SetToggleState(1), i && (this.AyC(t), this.GetItem(9)?.SetUIActive(t), this.GetItem(10)?.SetUIActive(!t), this.cdC = t, this.PfC = !0)
         }
@@ -45,7 +45,7 @@ class WheelTowerBossHandBookView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t = this.OpenParam,
-            t = (t && (this.cdC = t.IsEndless, this.byC = t.BossId, this.nEC = t.BossRound), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.rYg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.c8e), this.oYg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.lYg, this.GetItem(6).GetOwner()), this.RA_ = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.gDo, this.GetItem(8).GetOwner()), this.nYg = new WheelTowerBossAttrItem_1.WheelTowerBossAttrItem, await Promise.all([this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.nYg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())]), this.DyC(), this.oYg.RefreshByData([!1, !0], () => {
+            t = (t && (this.cdC = t.IsEndless, this.byC = t.BossId, this.nEC = t.BossRound, this.fTC = t.TeamRound), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.rYg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.c8e), this.oYg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.lYg, this.GetItem(6).GetOwner()), this.RA_ = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.gDo, this.GetItem(8).GetOwner()), this.nYg = new WheelTowerBossAttrItem_1.WheelTowerBossAttrItem, await Promise.all([this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.nYg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())]), this.DyC(), this.oYg.RefreshByData([!1, !0], () => {
                 this.oYg.SelectGridProxy(this.cdC ? 1 : 0, !0)
             }), this.Qyi.SetCloseCallBack(() => {
                 this.CloseMe()
@@ -94,18 +94,20 @@ class WheelTowerBossHandBookView extends UiViewBase_1.UiViewBase {
                 ElementId: t.ElementId,
                 TagIdList: t.TagIdList
             },
-            e = (this.nYg.Refresh(e), ModelManager_1.ModelManager.WheelTowerModel.GetLastBossInfo(this.cdC));
-        const i = e.UJ_;
+            e = (this.nYg.Refresh(e), ModelManager_1.ModelManager.WheelTowerModel),
+            i = e.GetLastChallengeRound(this.cdC),
+            i = -1 !== this.fTC ? this.fTC : i;
+        const s = e.GetBossInfoByRound(i, this.cdC);
         e = t.HandBookBuff;
-        const s = [];
+        const o = [];
         e.forEach((t, e) => {
             t = {
                 Round: e,
                 BuffIdList: t.ArrayInt,
-                IsActivate: i >= e + 1
+                IsActivate: s.UJ_ >= e
             };
-            s.push(t)
-        }), this.RA_.RefreshByData(s, () => {
+            o.push(t)
+        }), this.RA_.RefreshByData(o, () => {
             this.Xva?.Play()
         }), this.SetTextureByPath(t.MonsterPortrait, this.GetTexture(1))
     }

@@ -36,11 +36,11 @@ class TetrisUtils {
         const s = e / t.length,
             a = r / t.length;
         let o = Number.MAX_VALUE,
-            n = t[0];
+            i = t[0];
         return t.forEach(t => {
             var e = Math.pow(t.Row - s, 2) + Math.pow(t.Column - a, 2);
-            e < o && (o = e, n = t)
-        }), n
+            e < o && (o = e, i = t)
+        }), i
     }
     static GetRandomIndices(e, t) {
         var r = [];
@@ -59,6 +59,9 @@ class TetrisUtils {
     }
     static IsHardLevel(t) {
         return 1 === t.Mode
+    }
+    static IsActivityLevel(t) {
+        return 1 === t.Mode || 0 === t.Mode || 2 === t.Mode
     }
     static GenPosKey(t, e) {
         return 100 * t + e

@@ -52,7 +52,8 @@ const puerts_1 = require("puerts"),
     DEFAULT_PATH = "/Game/Aki/UI/UIResources/Common/Image/T_CommonDefault_UI.T_CommonDefault_UI",
     OPTIONHEIGHT_OFFSET = 265,
     PAUSE_REASON_SUBTITLE = "Subtitle",
-    TIPS = "TermClickTip";
+    TIPS = "TermClickTip",
+    PLOT_AUTO_HIDE_MOUSE_DELAY = 3e3;
 class SpineQueueInfo {
     constructor() {
         this.Name = void 0, this.NeedLoop = void 0, this.Freeze = !1, this.MixDuration = 0
@@ -89,7 +90,7 @@ class SubtitleInfo {
 }
 class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.gvo = "", this.OptionKeys = new Array, this.OsList = new Array, this.fvo = "", this.pvo = void 0, this.cZi = void 0, this.mZi = void 0, this.vvo = !1, this.Mvo = new AudioController_1.PlayResult, this.Evo = new AudioController_1.PlayResult, this.Svo = 0, this.r1t = 0, this.yvo = void 0, this.Ivo = void 0, this._eo = void 0, this.qZi = void 0, this.HoverIndex = 0, this.ueo = void 0, this.ceo = void 0, this.meo = !1, this.deo = void 0, this.Fuc = void 0, this.Lrt = !0, this.avC = !0, this.Hnt = void 0, this.neo = void 0, this.B8 = "LevelA", this.xSm = "LevelA", this.CurOption = new Array, this.Reo = 0, this.Aeo = !1, this.Sbn = !1, this.xeo = !1, this.weo = void 0, this.Tvo = !1, this.veo = void 0, this.Meo = void 0, this.Eeo = void 0, this.Seo = void 0, this.Ieo = void 0, this.Teo = void 0, this.Leo = void 0, this.FWs = void 0, this.sCa = void 0, this.SonUiInclude = void 0, this.ibc = void 0, this.QMa = void 0, this.hTl = void 0, this.SVu = void 0, this.Bxm = void 0, this.vxm = 0, this.yxm = 0, this.Sxm = -1, this.Mxm = !1, this.YZt = new PlotTextLogic_1.PlotAudioDelegate, this.Lvo = void 0, this.Qsu = void 0, this.Nra = 0, this.HasChildViewPreloaded = !1, this.Lef = !1, this.TRn = () => {
+        super(...arguments), this.gvo = "", this.OptionKeys = new Array, this.OsList = new Array, this.fvo = "", this.pvo = void 0, this.cZi = void 0, this.mZi = void 0, this.vvo = !1, this.Mvo = new AudioController_1.PlayResult, this.Evo = new AudioController_1.PlayResult, this.Svo = 0, this.r1t = 0, this.yvo = void 0, this.Ivo = void 0, this._eo = void 0, this.qZi = void 0, this.HoverIndex = 0, this.ueo = void 0, this.ceo = void 0, this.meo = !1, this.deo = void 0, this.Fuc = void 0, this.Lrt = !0, this.avC = !0, this.TTC = !1, this.RTC = void 0, this.Hnt = void 0, this.neo = void 0, this.B8 = "LevelA", this.xSm = "LevelA", this.CurOption = new Array, this.Reo = 0, this.Aeo = !1, this.Sbn = !1, this.xeo = !1, this.weo = void 0, this.Tvo = !1, this.veo = void 0, this.Meo = void 0, this.Eeo = void 0, this.Seo = void 0, this.Ieo = void 0, this.Teo = void 0, this.Leo = void 0, this.FWs = void 0, this.sCa = void 0, this.SonUiInclude = void 0, this.ibc = void 0, this.QMa = void 0, this.hTl = void 0, this.SVu = void 0, this.Bxm = void 0, this.vxm = 0, this.yxm = 0, this.Sxm = -1, this.Mxm = !1, this.YZt = new PlotTextLogic_1.PlotAudioDelegate, this.Lvo = void 0, this.Qsu = void 0, this.Nra = 0, this.HasChildViewPreloaded = !1, this.Lef = !1, this.TRn = () => {
             this.meo || (this.ceo.SetActive(!1), this.Bxm.GetRootComponent().SetUIActive(!1))
         }, this.beo = () => {
             var t = new PlotOptionItem_1.PlotOptionItem(this);
@@ -108,7 +109,11 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
         }, this.EI1 = () => {
             this.HQc(!1)
         }, this.hvC = (t, i) => {
-            InputManager_1.InputManager.IsImmersiveMouseModeEnabled() && (i || ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay) && this.avC !== i && (this.avC = i, this.deo && this.deo.UpdateImmersiveInputWakeState(this.avC), this.Fuc && this.Fuc.UpdateImmersiveInputWakeState(this.avC), this.zmC(this.avC))
+            if (InputManager_1.InputManager.IsImmersiveMouseModeEnabled()) {
+                if (i) this.TTC = !1, void 0 !== this.RTC && TimerSystem_1.TimerSystem.Has(this.RTC) && (TimerSystem_1.TimerSystem.Remove(this.RTC), this.RTC = void 0);
+                else if (!this.Lrt) return void(this.TTC = !0);
+                (i || ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay) && this.avC !== i && this.LTC(i)
+            }
         }, this.Dvo = t => {
             this.gto(!1, !1), this.deo?.AddSummary(t.TalkOutline)
         }, this.Rvo = () => {
@@ -191,9 +196,9 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
             var i = this.pvo.Skip;
             this.eMo(), this.kvo(), i ? this.Nvo() : this.vvo && this.Avo()
         }, this.rAt = t => {
-            this.OpenParam?.HideAllUi || !t || this.Lrt || (this.Lrt = !0, this.pha(), this.HQc(!1))
+            this.OpenParam?.HideAllUi || !t || this.Lrt || (this.Lrt = !0, this.pha(), this.HQc(!1), this.wTC())
         }, this.eto = (t, i) => {
-            this.OpenParam?.HideAllUi || 0 !== i.TouchType || this.Lrt || (this.Lrt = !0, this.pha())
+            this.OpenParam?.HideAllUi || 0 !== i.TouchType || this.Lrt || (this.Lrt = !0, this.pha(), this.wTC())
         }, this.Ovo = (t, i) => {
             this.pvo.StartFinish = !0, this.pvo.HasSubtitle() && this.CurrentSubtitle.Id === t && (i ? this.pvo.HasOption ? this.pvo.Skip = !0 : (this.kvo(), this.Nvo()) : this.pvo.ShowOption ? this.Fvo() : this.pvo.HasOption ? (this.Vvo(), this.Fvo()) : "LevelB" === this.B8 && this.pvo.NeedDelay && "CenterText" !== this.pvo.CurrentConfig.Type ? (this.Fvo(), this.Xsu(), this.Qsu = TimerSystem_1.TimerSystem.Delay(this.Ksu, this.pvo.CurrentAutoPlayDelayTime)) : (t = TimeUtil_1.TimeUtil.GetServerTimeStamp(), "LevelB" === this.B8 && (!this.Bvo() || this.Lvo) && this.pvo.EnableSkipTime <= t ? this.Fvo() : (this.bvo(), this.kvo())))
         }, this.Hvo = () => {
@@ -283,7 +288,7 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
         this.OpenParam?.DisableAnim || await this.PlaySequenceAsync("Start01", !0)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !1), this.QMa?.Remove(), this.QMa = void 0, this.GetItem(30).SetUIActive(!1)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !1), this.QMa?.Remove(), this.QMa = void 0, this.GetItem(30).SetUIActive(!1), this.TTC = !1, void 0 !== this.RTC && TimerSystem_1.TimerSystem.Has(this.RTC) && (TimerSystem_1.TimerSystem.Remove(this.RTC), this.RTC = void 0)
     }
     async OnPlayingCloseSequenceAsync() {
         this.OpenParam?.DisableAnim || await this.PlaySequenceAsync("Close01", !0)
@@ -315,6 +320,14 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotConfigChanged, this.Rvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HidePlotUi, this.Qzi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotDoingTextShow, this.Uvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotStartShowTalk, this.Dvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewOpening, this.tu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewClosed, this.EI1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay, this.owt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableInteractPlot, this.Xkm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnImmersiveInputStateChange, this.hvC), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, this.keo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, this.Gvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, this.Ovo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop, this.Hvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio, this.Kvo), this.deo.RemoveEventListener(), InputDistributeController_1.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1, this.eto), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
+    }
+    LTC(t) {
+        this.avC = t, this.deo && this.deo.UpdateImmersiveInputWakeState(this.avC), this.Fuc && this.Fuc.UpdateImmersiveInputWakeState(this.avC), this.zmC(this.avC)
+    }
+    wTC() {
+        this.TTC && (this.TTC = !1, ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay) && (void 0 !== this.RTC && TimerSystem_1.TimerSystem.Has(this.RTC) && TimerSystem_1.TimerSystem.Remove(this.RTC), this.RTC = TimerSystem_1.TimerSystem.Delay(() => {
+            this.RTC = void 0, this.LTC(!1)
+        }, PLOT_AUTO_HIDE_MOUSE_DELAY))
     }
     Est(t) {
         var i = [],

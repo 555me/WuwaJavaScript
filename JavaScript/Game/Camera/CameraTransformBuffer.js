@@ -23,7 +23,7 @@ class MotorCycleTransformBuffer {
         return !!this.Camera && this.Camera.LastFrameAttachToVehicle !== this.Camera.AttachToVehicle
     }
     aXf() {
-        return !(!this.Camera || !this.Camera.VehicleAnimationComponent?.Valid) && this.Camera.LastFrameCameraArmLocationSocketName !== this.Camera.CameraArmLocationSocketName
+        return !(!this.Camera || !this.Camera.VehicleAnimationComponent?.Valid || this.Camera.LastFrameCameraArmLocationSocketName.op_Equality(this.Camera.CameraArmLocationSocketName))
     }
     nXf() {
         return this.RGf || this.IsNeedBufferPlayerLocation()

@@ -30,7 +30,7 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase {
         }, this.AMo = () => {
             ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.OnClickInstanceDungeonExitButton() : this.CloseMe()
         }, this.PQg = () => {
-            UiManager_1.UiManager.OpenView("WheelTowerBossHandBookView")
+            UiManager_1.UiManager.OpenView("WheelTowerBossHandBookView"), ModelManager_1.ModelManager.WheelTowerModel.ActivityData.RecordOpenBossHandBook()
         }, this.LPd = () => {
             UiManager_1.UiManager.OpenView("WheelTowerEnhanceRoleView")
         }, this.ERf = e => {
@@ -71,7 +71,7 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase {
         var e = ModelManager_1.ModelManager.WheelTowerModel,
             i = (this.pIC(), e.GetTowerConfig()),
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.CycleName), e.ActivityData.GetCurrentSeasonId());
-        0 !== i && (e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetSeasonConfig(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "WheelTower_SeasonReward_EndVersion", e.EndVersionId), this.SetTextureByPath(e.VersionIconMain, this.GetTexture(1))), this.TQg?.SetRedDotVisible(!1), this.RQg?.SetRedDotVisible(!1), this.LQg?.Refresh(), this.bQg?.Refresh()
+        0 !== i && (i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetSeasonConfig(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "WheelTower_SeasonReward_EndVersion", i.EndVersionId), this.SetTextureByPath(i.VersionIconMain, this.GetTexture(1))), this.TQg?.SetRedDotVisible(e.ActivityData.HasBossHandBookRedDot()), this.RQg?.SetRedDotVisible(!1), this.LQg?.Refresh(), this.bQg?.Refresh()
     }
     OnTick(e) {
         var i = ModelManager_1.ModelManager.WheelTowerModel.ActivityData,

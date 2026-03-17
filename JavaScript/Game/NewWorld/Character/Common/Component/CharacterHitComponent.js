@@ -350,7 +350,7 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
                 },
                 _ = ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
             for ([o, a] of t) {
-                var l = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, this.oHo.ToUeTransform(), o, "[CharacterHitComponent.ProcessHitEffect]", r, void 0, void 0, 1 === a ? n : void 0);
+                var l = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.oHo.ToUeTransform(), o, "[CharacterHitComponent.ProcessHitEffect]", r, void 0, void 0, 1 === a ? n : void 0);
                 EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, l, _)
             }
             CharacterHitComponent_1.rHo.Stop()

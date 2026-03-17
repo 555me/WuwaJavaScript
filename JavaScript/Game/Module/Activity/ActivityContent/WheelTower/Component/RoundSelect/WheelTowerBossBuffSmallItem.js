@@ -22,7 +22,7 @@ class WheelTowerBossBuffSmallItem extends GridProxyAbstract_1.GridProxyAbstract 
         this.ComponentRegisterInfos = [
             [0, UE.UISprite],
             [1, UE.UIText],
-            [2, UE.UISprite],
+            [2, UE.UITexture],
             [3, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [3, this.Fr]
@@ -30,7 +30,7 @@ class WheelTowerBossBuffSmallItem extends GridProxyAbstract_1.GridProxyAbstract 
     }
     Refresh(e, i, r) {
         this.eHr = e;
-        e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBossBuffConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SkillTitle), this.SetSpriteByPath(e.SmallIcon, this.GetSprite(2), !1), e = UE.Color.FromHex(e.BuffColor);
+        e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBossBuffConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SkillTitle), this.SetTextureByPath(e.SmallIcon, this.GetTexture(2)), e = UE.Color.FromHex(e.BuffColor);
         this.GetSprite(0)?.SetColor(e)
     }
 }

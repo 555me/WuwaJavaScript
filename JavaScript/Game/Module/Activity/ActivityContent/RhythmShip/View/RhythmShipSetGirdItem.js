@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RhythmShipSetItemSlider = exports.RhythmShipSetItemSliderData = exports.RhythmShipSetItemBtn = exports.RhythmShipSetItemBtnData = exports.RhythmShipSetTitle = exports.RhythmShipSetTitleData = void 0;
 const UE = require("ue"),
+    Info_1 = require("../../../../../../Core/Common/Info"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiManager_1 = require("../../../../../Ui/UiManager"),
     SyncGridProxyAbstract_1 = require("../../../../Util/Grid/SyncGridProxyAbstract"),
@@ -54,7 +55,7 @@ class RhythmShipSetItemBtn extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
             [0, UE.UIText],
             [1, UE.UIButtonComponent],
             [2, UE.UIText]
-        ], this.BtnBindInfo = [
+        ], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([7, UE.UIItem]), this.BtnBindInfo = [
             [1, this.YP]
         ]
     }
@@ -63,6 +64,9 @@ class RhythmShipSetItemBtn extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     }
     GetBtnItem() {
         return this.GetButton(1).RootUIComp
+    }
+    GetNavigationItem() {
+        if (!Info_1.Info.IsInTouch()) return this.GetItem(7)
     }
 }
 exports.RhythmShipSetItemBtn = RhythmShipSetItemBtn;

@@ -103,14 +103,14 @@ class PreDownloadView extends UiViewBase_1.UiViewBase {
     async ShowDialog(e, o, r, n, i, t, ...a) {
         if (LauncherLog_1.LauncherLog.Info("PreDownload Get ShowDialog with ", ["contentId", r]), LauncherLog_1.LauncherLog.Info("PreDownload Get ShowDialog with Args", ["contentId", a]), "HotFixUseNetworkDownload" === i) return PreDownloadManager_1.PreDownloadManager.Get().IsDownloading();
         o = ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(o), a = ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(r, ...a);
-        const s = new CustomPromise_1.CustomPromise;
-        var r = "HotFixNotEnoughSpace" === r;
-        return ModelManager_1.ModelManager.PreDownloadModel.PausePreDownload(r ? 4 : 3), t ? ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(274)).SetTitle(o), r.SetTextArgs(a), r.SetBtnText(0, ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(t)), r.FunctionMap.set(1, () => {
+        const s = new CustomPromise_1.CustomPromise,
+            l = "HotFixNotEnoughSpace" === r;
+        return ModelManager_1.ModelManager.PreDownloadModel.PausePreDownload(l ? 4 : 3), t ? ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(274)).SetTitle(o), r.SetTextArgs(a), r.SetBtnText(0, ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(t)), r.FunctionMap.set(1, () => {
             s.SetResult(!0)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)) : ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(275)).SetTitle(o), t.SetTextArgs(a), t.SetBtnText(0, ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(n)), t.SetBtnText(1, ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(i)), t.FunctionMap.set(1, () => {
             s.SetResult(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate)
         }), t.FunctionMap.set(2, () => {
-            s.SetResult(!0), ModelManager_1.ModelManager.PreDownloadModel.ResumePreDownload()
+            l ? s.SetResult(!1) : s.SetResult(!0), ModelManager_1.ModelManager.PreDownloadModel.ResumePreDownload()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)), s.Promise
     }
     QCc() {

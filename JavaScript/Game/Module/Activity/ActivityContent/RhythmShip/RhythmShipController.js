@@ -19,7 +19,9 @@ const AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
     RhythmShipSubView_1 = require("./View/RhythmShipSubView");
 class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.LZg = e => {
+        super(...arguments), this.nye = () => {
+            ModelManager_1.ModelManager.RhythmShipModel.InitLocalCalibrationValue()
+        }, this.LZg = e => {
             var t = ModelManager_1.ModelManager.RhythmShipModel.ActivityData;
             t && t.RoleUnlockList.push(...e.gxf)
         }, this.bZg = e => {
@@ -29,9 +31,9 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
                     if (o.clu === Protocol_1.Aki.Protocol.wzg.Proto_Resident)
                         for (const r of o.vlu) t.TaskInfoMap.set(r.s5n, r);
                     if (o.clu === Protocol_1.Aki.Protocol.wzg.Proto_Limit)
-                        for (const i of o.vlu) t.LimitTaskInfoMap.set(i.s5n, i);
+                        for (const n of o.vlu) t.LimitTaskInfoMap.set(n.s5n, n);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskRefresh);
-                    for (const n of t.TaskTabList) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskTabRefresh, n);
+                    for (const i of t.TaskTabList) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskTabRefresh, i);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.RhythmShipModel.ActivityId)
                 }
         }, this.wZg = e => {
@@ -53,6 +55,12 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
     OnGetIsOpeningActivityRelativeView() {
         return !1
     }
+    OnAddEvents() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye)
+    }
+    OnRemoveEvents() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye)
+    }
     OnRegisterNetEvent() {
         Net_1.Net.Register(19452, this.LZg), Net_1.Net.Register(20749, this.bZg), Net_1.Net.Register(19616, this.wZg), Net_1.Net.Register(28030, this.PZg)
     }
@@ -61,14 +69,14 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
     }
     static RhythmSetRedDotRequest(t, o, r) {
         let e = 0;
-        o ? e = ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelActivityId(o) : t ? e = ModelManager_1.ModelManager.RhythmShipModel.GetPlanetActivityId(t) : r && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData?.Id ?? 0);
-        var i = new Protocol_1.Aki.Protocol.JJg;
-        i.w6n = e, i.qKc = {
-            yzg: t ? [t] : [],
-            Szg: o ? [o] : [],
-            Mzg: r ? [r] : []
-        }, Net_1.Net.Call(24012, i, e => {
-            e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (t && e.RedDotInfo?.yzg.push(t), o && e.RedDotInfo?.Szg.push(o), r && e.RedDotInfo?.Mzg.push(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, t, o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.RhythmShipModel.ActivityId))
+        o ? e = ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelActivityId(o[0]) : t ? e = ModelManager_1.ModelManager.RhythmShipModel.GetPlanetActivityId(t[0]) : r && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData?.Id ?? 0);
+        var n = new Protocol_1.Aki.Protocol.JJg;
+        n.w6n = e, n.qKc = {
+            yzg: t || [],
+            Szg: o || [],
+            Mzg: r || []
+        }, Net_1.Net.Call(24012, n, e => {
+            e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (t && e.RedDotInfo?.yzg.push(...t), o && e.RedDotInfo?.Szg.push(...o), r && e.RedDotInfo?.Mzg.push(...r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, t, o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.RhythmShipModel.ActivityId))
         })
     }
     static RhythmChangePartnerRoleRequest(t) {
@@ -91,17 +99,17 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
             t = (t.w6n = ModelManager_1.ModelManager.RhythmShipModel.ActivityId, await Net_1.Net.CallAsync(19912, t));
         t?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (e.SelfLevelRatingInfoList = t.f91?.fzg)
     }
-    static RhythmSettleRequest(t, o, r, i, e) {
-        const n = r.SMs,
-            a = r.cJ_;
-        e && (r.SMs = 0, r.cJ_ = Protocol_1.Aki.Protocol.bzg.Proto_B);
+    static RhythmSettleRequest(t, o, r, n, e, i = !1) {
+        const a = r.SMs,
+            _ = r.cJ_;
+        e && (r.SMs = 0, r.cJ_ = Protocol_1.Aki.Protocol.bzg.Proto_B, r.gzg = 0);
         e = new Protocol_1.Aki.Protocol.KJg;
         e.dPf = t, e.nzg = o, e.YBs = r, Net_1.Net.Call(22302, e, e => {
-            e?.G9n === Protocol_1.Aki.Protocol.Q4n.KRs && (r.SMs = n, r.cJ_ = a, e = {
+            e?.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs || i || (r.SMs = a, r.cJ_ = _, e = {
                 SubLevelId: t,
                 Reason: o,
                 Payload: r,
-                SettlementItemMap: i
+                SettlementItemMap: n
             }, UiManager_1.UiManager.OpenView("RhythmShipSettlementView", e))
         })
     }

@@ -99,7 +99,7 @@ class PeriodicityChallengeTypeItem extends GridProxyAbstract_1.GridProxyAbstract
             CurrentNum: 0,
             TotalNum: 0,
             IsFinish: t.GetExDataFinishShowState(),
-            RedPoint: t.GetExDataRedPointShowState(),
+            RedPoint: t.CheckFirstOpenPage(),
             SubText: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e) ?? ""
         }
     }

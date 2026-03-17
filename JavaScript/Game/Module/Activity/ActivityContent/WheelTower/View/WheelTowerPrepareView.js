@@ -36,7 +36,9 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
                 this.U0f()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.U0f() : ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(new ConfirmBoxDefine_1.ConfirmBoxDataNew(408)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelBattleTips_NoFatiguevalue")
         }, this.AQg = (e, t) => {
-            this.BossScrollView?.SelectGridProxy(e), this.BossHandBookButtonItem?.SetJumpInfo(t, ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.qQg(t)
+            this.BossScrollView?.SelectGridProxy(e), this.qQg(t);
+            e = ModelManager_1.ModelManager.WheelTowerModel;
+            this.BossHandBookButtonItem?.SetJumpInfo(t, e.SelectedRound, e.EndlessMode)
         }, this.HOf = () => {
             UiManager_1.UiManager.OpenView("WheelTowerTeamSelectView", void 0, (e, t) => {
                 e && this.AddChildViewById(t)
@@ -111,7 +113,8 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         this.BossHandBookButtonItem?.RefreshRedDot(), this.Og(), ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.TryOpenOverridePopupView(() => {
-            this.Og()
+            var e = ModelManager_1.ModelManager.WheelTowerModel;
+            e.UpdateSelectRound(e.SelectedRound, !0), this.Og()
         })
     }
     Og() {

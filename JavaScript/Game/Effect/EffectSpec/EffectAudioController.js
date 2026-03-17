@@ -81,17 +81,26 @@ class EffectAudioController extends ControllerBase_1.ControllerBase {
                 if (0 !== t.EffectUidList.size) {
                     for (const l of t.EffectUidList) {
                         var o = EffectAudioController.MQe.get(l);
-                        if (o && o.EffectActor?.IsValid())
-                            if (o.IsTransform) t.EffectModel.Start || (e = o.EffectActor.GetLocation(), (r = new UE.Vector).Set(e.X, e.Y, e.Z), t.Locations.Add(r));
-                            else {
-                                var e = o.EffectActor;
-                                if (e) {
+                        if (o && o.EffectActor)
+                            if (o.IsTransform) {
+                                if (!t.EffectModel.Start) {
+                                    var e = o.EffectActor;
+                                    if (!e || "function" != typeof e.GetLocation) continue;
+                                    e = e.GetLocation();
+                                    if (!e || "number" != typeof e.X) continue;
+                                    var r = new UE.Vector;
+                                    r.Set(e.X, e.Y, e.Z), t.Locations.Add(r)
+                                }
+                            } else {
+                                e = o.EffectActor;
+                                if ("function" != typeof e.IsValid || "function" != typeof e.D_K2_GetActorLocation) Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] 类型判断失败", ["ActorUid", t.ActorUid], ["GetType", typeof o.EffectActor], ["EffectActor", o.EffectActor]);
+                                else if (e.IsValid()) {
                                     var r = e.D_K2_GetActorLocation(),
                                         f = new UE.Vector;
                                     if (f.Set(r.X, r.Y, r.Z), t.EffectModel instanceof EffectModelAudio_1.default && 0 !== t.EffectModel.LocationOffsets.Num())
                                         for (let o = 0; o < t.EffectModel.LocationOffsets.Num(); o++) t.Locations.Add(f.op_Addition(t.EffectModel.LocationOffsets.Get(o)));
                                     else t.EffectModel instanceof EventModelInfo, t.Locations.Add(f)
-                                } else Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] 类型判断失败", ["ActorUid", t.ActorUid], ["GetType", typeof o.EffectActor], ["EffectActor", o.EffectActor])
+                                }
                             }
                     }
                     t.EffectModel instanceof EventModelInfo && !t.EffectModel.Start && (AudioSystem_1.AudioSystem.SetRtpcValue("effect_count", t.EffectUidList.size, {
@@ -200,31 +209,28 @@ class EffectAudioController extends ControllerBase_1.ControllerBase {
             }
         }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- PostEvent", ["ActorUid", r.ActorUid], ["AudioHandle", r.AudioHandle], ["EffectModel", o?.GetName()], ["EffectActor", r.Actor?.GetName()])
     }
-    static PostAudioEventFromEffectModel(f, i, l) {
-        const d = ++EffectAudioController.b2c;
-        return EffectAudioController.ocC.set(d, {
+    static PostAudioEventFromEffectModel(o, t, e) {
+        const r = ++EffectAudioController.b2c;
+        EffectAudioController.ocC.set(r, {
             AudioHandle: 0,
-            EffectModel: i
-        }), AudioSystem_1.AudioSystem.GetAkComponent(f, {
-            OnCreated: (o, t) => {
-                var e = i.AudioEvent?.GetName();
-                if (e && t) {
-                    void 0 !== l && ControllerHolder_1.ControllerHolder.GameAudioController.SetRolePriority(l, f), t.bEnableOcclusion = i.EnableOcclusion ?? !1;
-                    const r = AudioSystem_1.AudioSystem.PostEvent(e, t, {
-                        StopWhenOwnerDestroyed: !Info_1.Info.IsGameRunning(),
-                        CallbackMask: 1,
-                        CallbackHandler: (o, t) => {
-                            r && 0 === o && EffectAudioController.ncC(d)
-                        }
-                    });
-                    EffectAudioController.ocC.set(d, {
-                        AudioHandle: r,
-                        EffectModel: i,
-                        AkComponent: t
-                    }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- PostEvent FromEffectModel", ["Uid", d], ["AudioHandle", r], ["AudioEvent", e], ["EffectModel", i?.GetName()], ["EffectActor", o?.GetName()])
-                }
+            EffectModel: t
+        });
+        var f = AudioSystem_1.AudioSystem.GetAkComponent(o),
+            i = t.AudioEvent?.GetName();
+        if (!i || !f) return 0;
+        void 0 !== e && ControllerHolder_1.ControllerHolder.GameAudioController.SetRolePriority(e, o), f.bEnableOcclusion = t.EnableOcclusion ?? !1;
+        const l = AudioSystem_1.AudioSystem.PostEvent(i, f, {
+            StopWhenOwnerDestroyed: !Info_1.Info.IsGameRunning(),
+            CallbackMask: 1,
+            CallbackHandler: (o, t) => {
+                l && 0 === o && EffectAudioController.ncC(r)
             }
-        }), d
+        });
+        return EffectAudioController.ocC.set(r, {
+            AudioHandle: l,
+            EffectModel: t,
+            AkComponent: f
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- PostEvent FromEffectModel", ["Uid", r], ["AudioHandle", l], ["AudioEvent", i], ["EffectModel", t?.GetName()], ["EffectActor", o?.GetName()]), r
     }
     static ncC(o) {
         var t, e, r, f, i = EffectAudioController.ocC.get(o);

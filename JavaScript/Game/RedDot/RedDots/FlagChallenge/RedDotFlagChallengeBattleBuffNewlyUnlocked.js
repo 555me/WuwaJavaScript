@@ -8,7 +8,7 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotFlagChallengeBattleBuffNewlyUnlocked extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnFlagChallengeBuffNewlyUnlock]
+        return [EventDefine_1.EEventName.OnFlagChallengeBattleBuffNewlyUnlock]
     }
     OnCheck(e) {
         var l;

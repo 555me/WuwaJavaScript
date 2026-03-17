@@ -283,7 +283,8 @@ const Log_1 = require("../Common/Log"),
         BvbEffectItemData: ["/Game/Aki/UI/Module/ActiveDebug/BvbEffectItemData.BvbEffectItemData", 0],
         SEntityTimeDilation: ["/Game/Aki/Data/Entity/Struct/SEntityTimeDilation.SEntityTimeDilation", 0],
         SGravityHookLockInfo: ["/Game/Aki/Data/Fight/Struct/SGravityHookLockInfo.SGravityHookLockInfo", 0],
-        SMotorRailMoveConfig: ["/Game/Aki/Data/Gameplay/MotorRailMove/SMotorRailMoveConfig.SMotorRailMoveConfig", 0]
+        SMotorRailMoveConfig: ["/Game/Aki/Data/Gameplay/MotorRailMove/SMotorRailMoveConfig.SMotorRailMoveConfig", 0],
+        RhythmGameSpeedLevelConfig: ["/Game/Aki/Data/Gameplay/RhythmGame/RhythmGameSpeedLevelConfig.RhythmGameSpeedLevelConfig", 0]
     },
     enumDefined = {};
 

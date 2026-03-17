@@ -16,7 +16,7 @@ class WheelTowerLoadingBuffInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e, i) {
-        e <= 0 ? this.SetUiActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "WheelTower_RoundSelectTab", i + 1), this.SetUiActive(!0), i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBuffConfigById(e), this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "WheelTower_FixedBuffDesc"))
+        e <= 0 ? this.SetUiActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "WheelTower_TeamSelectTab", i + 1), this.SetUiActive(!0), i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBuffConfigById(e), this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "WheelTower_FixedBuffDesc"))
     }
 }
 exports.WheelTowerLoadingBuffInfoPanel = WheelTowerLoadingBuffInfoPanel;

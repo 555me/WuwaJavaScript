@@ -192,7 +192,7 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
         this.ChangeFootstepTexture(e);
         e = this.GetAkComponent();
         let t = this.Config?.FootstepEvent;
-        5701 !== this.fsl && 5702 !== this.fsl || (t = "play_role_footstep_mech"), e && t && AudioSystem_1.AudioSystem.PostEvent(t, e)
+        5701 === this.fsl || 5702 === this.fsl ? t = "play_role_footstep_mech" : 5049 === this.fsl && (t = "role_footstep_heels"), e && t && AudioSystem_1.AudioSystem.PostEvent(t, e)
     }
     UpdateIsInAudioShrubEvent(e, t) {
         this.IsInAudioShrubOverride = e, this.AudioShrubTagNameOverride = t

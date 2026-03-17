@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     Log_1 = require("../../../../../../Core/Common/Log"),
     Time_1 = require("../../../../../../Core/Common/Time"),
+    CommonDefine_1 = require("../../../../../../Core/Define/CommonDefine"),
     Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     ResourceSystem_1 = require("../../../../../../Core/Resource/ResourceSystem"),
     TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem"),
@@ -438,7 +439,10 @@ class KeepFollowingMoveLogic {
     }
     x7g(t) {
         var i, s;
-        this.Hte && this.H5u?.Leader && (this.D7g && !(this.D7g.SplineId <= 0) && (i = this.LoadSplineAsset(this.D7g.SplineId)) && i.IsValid() ? (s = i.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocationProxy.ToUeVector(), this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT), s = Math.min(i.GetSplineLength() - 1, i.GetDistanceAlongSplineAtSplineInputKey(s)), this.D7g?.SingleLane ? this.lMC = Math.max(s, this.lMC) : this.lMC = s, Math.abs(this.lMC - i.GetSplineLength()) < END_DISTANCE ? this.MoveEnd(1) : (s = this.H5u.Leader, this.H7g(t, i, s, this.U7g), this.H5u.DebugDraw && KeepFollowingMoveLogic.cKr(this.U7g, ColorUtils_1.ColorUtils.LinearYellow), t = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(s, s.ActorLocationProxy, this.U7g)), !this.A7g && t > this.D7g.MaxSplineDistanceRange ? this.A7g = !0 : this.A7g && t < this.D7g.MinSplineDistanceRange && (this.A7g = !1))) : this.A7g = !1)
+        this.Hte && this.H5u?.Leader && (this.D7g && !(this.D7g.SplineId <= 0) && (i = this.LoadSplineAsset(this.D7g.SplineId)) && i.IsValid() ? (s = i.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocationProxy.ToUeVector(), this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT), s = Math.min(i.GetSplineLength() - 1, i.GetDistanceAlongSplineAtSplineInputKey(s)), this.D7g?.SingleLane ? this.lMC = Math.max(s, this.lMC) : this.lMC = s, Math.abs(this.lMC - i.GetSplineLength()) < END_DISTANCE ? (this.nRC(t, i), this.MoveEnd(1)) : (s = this.H5u.Leader, this.H7g(t, i, s, this.U7g), this.H5u.DebugDraw && KeepFollowingMoveLogic.cKr(this.U7g, ColorUtils_1.ColorUtils.LinearYellow), t = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(s, s.ActorLocationProxy, this.U7g)), !this.A7g && t > this.D7g.MaxSplineDistanceRange ? this.A7g = !0 : this.A7g && t < this.D7g.MinSplineDistanceRange && (this.A7g = !1))) : this.A7g = !1)
+    }
+    nRC(t, i) {
+        this.Hte.ClearInput(), this.U7g.FromUeVector(i.D_GetLocationAtDistanceAlongSpline(this.lMC, 1)), this.oRe && 1 < this.Jh.GetTickInterval() ? (i = this.oRe.GetMeshTransform(), this.Hte.FixBornLocation("拉回样条终点修正", !0, this.U7g, !1, !0), this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.Hte.FixBornLocation("拉回样条终点修正", !0, this.U7g, !1, !0)
     }
     SetSplineDistanceParam(t) {
         this.D7g = t

@@ -24,7 +24,7 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
         } else {
             this.dFe = o;
             var r = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(o),
-                a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r),
+                a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o),
                 i = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(o),
                 l = ModelManager_1.ModelManager.WheelTowerModel.GetRoleSlot(o),
                 l = -1 === l ? void 0 : l + 1,

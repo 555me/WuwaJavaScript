@@ -15,7 +15,6 @@ const UE = require("ue"),
     UiManager_1 = require("../../../../Ui/UiManager"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     HelpController_1 = require("../../../Help/HelpController"),
-    ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"),
     DropCatchActivityController_1 = require("./DropCatchActivityController"),
@@ -25,7 +24,7 @@ const UE = require("ue"),
 class DropCatchLevelSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Data = void 0, this.lqe = void 0, this.SUl = void 0, this.QeC = void 0, this.XeC = 0, this.YeC = 0, this.dQa = [], this.iEC = void 0, this.$pt = void 0, this.DKg = void 0, this.JeC = () => {
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Trapdefence_NoOlineTpye") : ControllerHolder_1.ControllerHolder.DropCatchGameplayController.StartGameplay(this.XeC)
+            this.Data?.CheckIfClose() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_ErrCoinCatchNotOpen") : ModelManager_1.ModelManager.GameModeModel.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Trapdefence_NoOlineTpye") : ControllerHolder_1.ControllerHolder.DropCatchGameplayController.StartGameplay(this.XeC)
         }, this.zeC = () => {
             var e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(this.XeC);
             e && (e = {
@@ -43,7 +42,7 @@ class DropCatchLevelSelectView extends UiViewBase_1.UiViewBase {
             var e = this.Data?.GetHelpId();
             HelpController_1.HelpController.OpenHelpById(e)
         }, this.itC = () => {
-            DropCatchActivityController_1.DropCatchActivityController.RequestLevelReward(this.XeC)
+            this.Data?.CheckIfClose() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_ErrCoinCatchNotOpen") : DropCatchActivityController_1.DropCatchActivityController.RequestLevelReward(this.XeC)
         }, this.bPd = (e, t) => {
             this.XeC = e, this.YeC = t, this.SUl?.SelectGridProxy(this.YeC);
             e = this.SUl?.GetItemByIndex(this.YeC);

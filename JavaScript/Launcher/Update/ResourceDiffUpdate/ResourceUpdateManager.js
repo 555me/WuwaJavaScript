@@ -55,18 +55,18 @@ class ResourceDiffUpdaterManager {
                     t = 0n;
                 var f, c, [r, h] = this.CheckCoreBlockAndVideo(),
                     u = (LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList, h), new Set);
-                for (const O of r) {
-                    var _ = this.D2f.GetById(O);
-                    _ ? u.add(_.PackName) : LauncherLog_1.LauncherLog.Warn("Optional package 地块ID不存在: " + O)
+                for (const m of r) {
+                    var _ = this.D2f.GetById(m);
+                    _ ? u.add(_.PackName) : LauncherLog_1.LauncherLog.Warn("Optional package 地块ID不存在: " + m)
                 }
                 for ([f, c] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo) {
                     var [g, , , , , , p, , l] = c.AnalyzeRequireFiles();
                     let e = 0n;
-                    for (const m of g) e += m.Size;
+                    for (const O of g) e += O.Size;
                     (u.has(f) ? (t += e, n) : s).push(c), a += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", f], ["needSize:", Number(e / MB_SIZE) + " MB"], ["needSpace:", Number(p / MB_SIZE) + " MB"], ["space.count", l], ["requires.count", g.length])
                 }
-                const [v, k, S, b, B, P] = await this.CheckOldMp4Packs(h, !1, HotFixManager_1.HotFixManager.LaunchSubPackageHttpData?.Sex ?? -1);
-                LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(B/MB_SIZE)} MB, Min: ${Number(P/MB_SIZE)} MB`), a += B, t += P;
+                const [v, k, S, b, P, B] = await this.CheckOldMp4Packs(h, !1, HotFixManager_1.HotFixManager.LaunchSubPackageHttpData?.Sex ?? -1);
+                LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(P/MB_SIZE)} MB, Min: ${Number(B/MB_SIZE)} MB`), a += P, t += B;
                 var [, , , , r] = e.CalcNeedSizeInfo(), h = (a += r, t += r, this.SetResSize(1, a), this.SetResSize(2, t), Number(a / MB_SIZE)), r = Number(t / MB_SIZE), L = (LauncherLog_1.LauncherLog.Info(`Optional package 全量包大小: ${h.toFixed(2)} MB, 精简包大小: ${r.toFixed(2)} MB`), LauncherTable_1.TableReaderUtil.GetIntFromCommonConfig("DownloadDifference1", 2048)), d = LauncherTable_1.TableReaderUtil.GetIntFromCommonConfig("DownloadDifference2", 2048);
                 switch (h - r < d ? (this.ResUpdateState = 1, LauncherLog_1.LauncherLog.Info(`Optional package 选择下载全量包, 全量包与精简包大小差值小于阈值: ${d} MB`)) : r < L ? (this.ResUpdateState = 2, LauncherLog_1.LauncherLog.Info(`Optional package 选择下载精简包, 精简包大小小于阈值: ${L} MB`)) : (HotFixManager_1.HotFixManager.DownLoadViewChosePromise = new Promise(e => {
                         HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack = e
@@ -98,17 +98,15 @@ class ResourceDiffUpdaterManager {
         }
     }
     static async CheckOldMp4Packs(e, a = !1, t = -1) {
-        if (!VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()) return [
+        var o, r, i, n, s, f;
+        return VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() ? ([o, r, i] = await VideoResUpdate_1.VideoResUpdate.AnalyzeVideoManifests(), VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit() ? ([n, s, f] = this.XIC(this.s9g(), -1), a ? [n, s, [],
+            [], f, f
+        ] : ([a, e, t] = this.XIC(e, t), [n, s, a, e, f, t])) : [o, r, o, r, i, i]) : [
             [],
             [],
             [],
             [], 0n, 0n
-        ];
-        await VideoResUpdate_1.VideoResUpdate.AnalyzeVideoManifests();
-        var [o, r, i] = this.XIC(this.s9g(), -1);
-        return a ? [o, r, [],
-            [], i, i
-        ] : ([a, e, t] = this.XIC(e, t), [o, r, a, e, i, t])
+        ]
     }
     static XIC(e, a) {
         var t = 0n;
@@ -139,7 +137,8 @@ class ResourceDiffUpdaterManager {
         return i
     }
     static IsGrayBoxHit() {
-        if (UE.KuroLauncherLibrary.NeedHotPatch()) {
+        if (Platform_1.Platform.IsCloudGame()) LauncherLog_1.LauncherLog.Info("云游戏不开启分包");
+        else if (UE.KuroLauncherLibrary.NeedHotPatch()) {
             var e = UE.KuroLauncherLibrary.IsEnableOptionalPackage();
             if (LauncherLog_1.LauncherLog.Info(`PlatformType : ${Platform_1.Platform.Type}, EnableOptionalPackage: ` + e), e) return UE.KuroStaticLibrary.IsModuleLoaded("KuroSDK") && BaseConfigController_1.BaseConfigController.GetPublicValue("UseSDK") === BaseDefine_1.USESDK ? BaseConfigController_1.BaseConfigController.CheckGrayBoxHitByDeviceId(OPTIONAL_RESOURCE_DOWNLOAD_GRAY_BOX, UE.KuroSDKManager.GetBasicInfo().DeviceId) : (LauncherLog_1.LauncherLog.Info("Optional package 灰度检查: SDK未启用, 灰度命中"), !0);
             LauncherLog_1.LauncherLog.Info("Optional package not enabled, skipping gray box check")

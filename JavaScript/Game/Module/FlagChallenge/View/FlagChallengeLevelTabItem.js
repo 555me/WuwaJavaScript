@@ -5,6 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
@@ -20,6 +22,9 @@ class FlagChallengeLevelTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         }, this.gke = () => !this.Pe.IsLocked() && (this.xsC?.(this.Pe.Id) ?? !0), this.yMa = () => {
             var e;
             this.Pe.IsLocked() && (this.Pe.IsReachUnlockTime() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Morale_32_Main_TimeLocked_Tips", this.Pe.GetUnlockLevel()) : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(this.Pe.GetRemainTime() * MathUtils_1.MathUtils.MillisecondToSecond).CountDownText, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Morale_32_Main_LvLocked_Tips", e)))
+        }, this.OTC = () => {
+            var e;
+            this.Pe && (e = this.GetExtendToggle(0), this.Og(1 === e.GetToggleState()))
         }
     }
     OnRegisterComponent() {
@@ -42,22 +47,26 @@ class FlagChallengeLevelTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {
         var e = this.GetExtendToggle(0);
-        e.CanExecuteChange.Bind(this.gke), e.OnUndeterminedClicked.Add(this.yMa)
+        e.CanExecuteChange.Bind(this.gke), e.OnUndeterminedClicked.Add(this.yMa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeUpdateLevelData, this.OTC)
     }
     OnBeforeDestroy() {
-        this.CdC && this.Pe && (RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityLevelNewlyUnlocked", this.GetItem(10), this.Pe.Id), this.CdC = !1), this.xHe()
+        this.CdC && this.Pe && (RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityLevelNewlyUnlocked", this.GetItem(10), this.Pe.Id), this.CdC = !1), this.xHe(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeUpdateLevelData, this.OTC)
     }
     Refresh(e, t, i) {
-        this.xHe(), this.Pe = e, this.CdC || (RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityLevelNewlyUnlocked", this.GetItem(10), void 0, this.Pe.Id), this.CdC = !0);
-        var s = this.GetArtText(7),
-            r = this.GetSprite(9),
-            r = (this.Pe.IsHiddenLevel() ? (r.SetUIActive(!0), s.SetUIActive(!1)) : (r.SetUIActive(!1), s.SetUIActive(!0), s.SetText(e.Index.toString().padStart(2, "0"))), this.GetSprite(8).SetUIActive(e.IsCompleted()), this.GetExtendToggle(0)),
-            l = this.Pe.IsLocked(),
-            s = (this.GetItem(11).SetUIActive(l), s.SetChangeColor(l, s.changeColor), l ? (r.SetToggleStateForce(2, !1), s = this.GetSprite(5), l = this.GetText(6), this.Pe.IsReachUnlockTime() ? (this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMorale4"), s, !1), l.SetText(this.Pe.GetUnlockLevel().toString())) : (this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMorale3"), s, !1), r = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(e.GetRemainTime() * MathUtils_1.MathUtils.MillisecondToSecond).CountDownText, l.SetText(r), this.kot())) : this.SetToggleState(t), FlagChallengeDefine_1.flagChallengeStyleRes[e.GetUiStyle()]);
-        this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s.LevelTabItemNormal), this.GetTexture(1)), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s.LevelTabItemHover), this.GetTexture(2)), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s.LevelTabItemSelect), this.GetTexture(4))
+        this.Pe = e, this.Og(t)
     }
     GetKey(e, t) {
         return e.Id
+    }
+    Og(e) {
+        this.xHe(), this.CdC || (RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityLevelNewlyUnlocked", this.GetItem(10), void 0, this.Pe.Id), this.CdC = !0);
+        var t = this.GetArtText(7),
+            i = this.GetSprite(9),
+            i = (this.Pe.IsHiddenLevel() ? (i.SetUIActive(!0), t.SetUIActive(!1)) : (i.SetUIActive(!1), t.SetUIActive(!0), t.SetText(this.Pe.Index.toString().padStart(2, "0"))), this.GetSprite(8).SetUIActive(this.Pe.IsCompleted()), this.GetExtendToggle(0)),
+            s = this.Pe.IsLocked(),
+            i = (this.GetItem(11).SetUIActive(s), t.SetChangeColor(s, t.changeColor), s ? (i.SetToggleStateForce(2, !1), t = this.GetSprite(5), i = this.GetText(6), this.Pe.IsReachUnlockTime() ? (this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMorale4"), t, !1), i.SetText(this.Pe.GetUnlockLevel().toString())) : (this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMorale3"), t, !1), t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(this.Pe.GetRemainTime() * MathUtils_1.MathUtils.MillisecondToSecond).CountDownText, i.SetText(t), this.kot())) : this.SetToggleState(e), this.GetTexture(1)),
+            t = (i.SetUIActive(!s), FlagChallengeDefine_1.flagChallengeStyleRes[this.Pe.GetUiStyle()]);
+        this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.LevelTabItemNormal), i), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.LevelTabItemHover), this.GetTexture(2)), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.LevelTabItemSelect), this.GetTexture(4))
     }
     kot() {
         this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Forever(() => {
@@ -69,7 +78,7 @@ class FlagChallengeLevelTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OfC() {
         var e = this.Pe.GetRemainTime();
-        e > TimeUtil_1.TimeUtil.OneDaySeconds || (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(e * MathUtils_1.MathUtils.MillisecondToSecond).CountDownText, this.GetText(6)?.SetText(e))
+        e <= 0 ? this.Og(!1) : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(e * MathUtils_1.MathUtils.MillisecondToSecond).CountDownText, this.GetText(6)?.SetText(e))
     }
     SetToggleState(e, t = !1) {
         e && (i = this.Pe.Id, s = FlagChallengeUtils_1.FlagChallengeUtils.GetLevelActivityId(i), (s = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(s)).IsLevelNewlyUnlocked(i)) && s.SetLevelNewlyUnlocked(i, !1);

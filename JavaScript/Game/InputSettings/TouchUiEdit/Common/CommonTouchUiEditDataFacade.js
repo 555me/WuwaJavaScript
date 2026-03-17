@@ -26,8 +26,7 @@ class CommonTouchUiEditDataFacade {
                             HierarchyIndex: r.I8n,
                             Editable: t.Editable,
                             DefaultSelect: t.IsDefaultSelected,
-                            ShouldCheckOverlap: t.IsCheckOverlap,
-                            IsEdited: !1
+                            ShouldCheckOverlap: t.IsCheckOverlap
                         };
                     this.NQ.set(o, t), this.GlC.set(o, t)
                 }
@@ -75,8 +74,7 @@ class CommonTouchUiEditDataFacade {
                 HierarchyIndex: o.SourceHierarchyIndex,
                 Editable: o.Editable,
                 DefaultSelect: o.IsDefaultSelected,
-                ShouldCheckOverlap: o.IsCheckOverlap,
-                IsEdited: !1
+                ShouldCheckOverlap: o.IsCheckOverlap
             }
         }
     }

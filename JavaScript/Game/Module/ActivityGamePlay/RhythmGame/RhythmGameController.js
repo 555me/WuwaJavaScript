@@ -36,7 +36,8 @@ const puerts_1 = require("puerts"),
     RhythmGameUtil_1 = require("./RhythmGameUtil"),
     SPLINE_ENTITY_ID = 2298e5,
     RHYTHM_GAME_CONFIG_PATH = "/Game/Aki/Data/Gameplay/RhythmGame/DefaultRhythmGameConfig.DefaultRhythmGameConfig",
-    SYNC_TIME_BEAT_COUNT = 20;
+    SYNC_TIME_BEAT_COUNT = 20,
+    LOCK_INPUT_AFTER_FINISH_TIME = 300;
 class RhythmGameController extends UiControllerBase_1.UiControllerBase {
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye)
@@ -100,7 +101,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
         h.SetLocation(i);
         i = this.zie.GetRotationAtDistanceAlongSpline(e, 1).Quaternion();
         h.SetRotation(i), this.j3g = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, h, RhythmGameModel_1.RHYTHM_GAME_START_EFFECT, "[RhythmGameController] Spawn Start Effect"), this.RhythmGameTimerSystem.Delay(() => {
-            RhythmGameShipController_1.RhythmGameShipController.SpawnStartTrailEffect()
+            RhythmGameShipController_1.RhythmGameShipController.SpawnStartTrailEffect(), this.PlayerCanInput = !0
         }, 1e3 * t.Time), this.RhythmGameTimerSystem.Delay(() => {
             -1 !== this.j3g && (EffectSystem_1.EffectSystem.StopEffectById(this.j3g, "[RhythmGameController] Stop Start Effect", !1), this.j3g = -1)
         }, 1e3 * (t.Time + 2))
@@ -122,7 +123,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
         this.BVg?.StartGame(), this.RhythmGameTimerSystem.Delay(() => {
             AudioSystem_1.AudioSystem.ExecuteAction(this.X0C, 2, {
                 TransitionDuration: 0
-            }), this.RvC = !0, this.PlayerCanInput = !0
+            }), this.RvC = !0
         }, 1e3 * this.z1f)
     }
     static JV() {
@@ -151,7 +152,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
                 t(RhythmGameModel_1.RHYTHM_GAME_LINE_EVENT_NAME);
                 break;
             case 10:
-                0 === this.MEC && AudioSystem_1.AudioSystem.ExecuteAction(this.MEC, 0, {
+                0 !== this.MEC && AudioSystem_1.AudioSystem.ExecuteAction(this.MEC, 0, {
                     TransitionDuration: 0
                 }), this.MEC = t(RhythmGameModel_1.RHYTHM_GAME_LINE_HOLD_EVENT_NAME);
                 break;
@@ -170,7 +171,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
         return 60 / this.BVg.CurrentBPM * 1e3
     }
     static StopRhythmGame() {
-        this.j1C(), 0 !== this.X0C && (AudioSystem_1.AudioSystem.ExecuteAction(this.X0C, 0, {
+        this.OnStopRhythmGame(), 0 !== this.X0C && (AudioSystem_1.AudioSystem.ExecuteAction(this.X0C, 0, {
             TransitionDuration: 0
         }), this.X0C = 0)
     }
@@ -243,80 +244,82 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
     }
 }
 exports.RhythmGameController = RhythmGameController, (_a = RhythmGameController).UVg = void 0, RhythmGameController.Hnr = void 0, RhythmGameController.zie = void 0, RhythmGameController.BVg = void 0, RhythmGameController.kVg = !1, RhythmGameController.qVg = TickSystem_1.TickSystem.InvalidId, RhythmGameController.H1C = void 0, RhythmGameController.Y0C = void 0, RhythmGameController.j3g = -1, RhythmGameController.z1f = 0, RhythmGameController.X2n = !1, RhythmGameController.aSC = !1, RhythmGameController.RvC = !1, RhythmGameController.uMC = [], RhythmGameController.PlayerCanInput = !1, RhythmGameController.IIC = !1, RhythmGameController.X0C = 0, RhythmGameController.dMC = 0, RhythmGameController.MEC = 0, RhythmGameController.EEC = 0, RhythmGameController.TIC = -1, RhythmGameController.tTC = !0, RhythmGameController.iTC = 0, RhythmGameController.oTC = 0, RhythmGameController.rTC = !1, RhythmGameController.nTC = .005, RhythmGameController.nye = () => {
-    53 !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType ? _a.JV() : (_a.JV(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, _a.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, _a.$Ge), _a.LVg())
+    _a.BTC = 0, 53 !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType ? _a.JV() : (_a.JV(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, _a.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, _a.$Ge), ControllerHolder_1.ControllerHolder.GameModeController.AddWorldDoneBlocker(async () => _a.LVg()))
 }, RhythmGameController.cMC = t => {
     switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnGameEvent", ["event", t]), t) {
         case 3:
             _a.dMC < _a.uMC.length ? ControllerHolder_1.ControllerHolder.GuideController.TryStartGuide(_a.uMC[_a.dMC++]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnGameEvent out of range", ["GuideId length", _a.uMC.length], ["CurrentGuideId", _a.dMC]);
             break;
         case 5:
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameFreePhase, !0);
+            RhythmGameShipController_1.RhythmGameShipController.StopLockIconEffect(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameFreePhase, !0), ModelManager_1.ModelManager.RhythmGameModel.OnRoadMode = !1;
             break;
         case 1:
         case 4:
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameFreePhase, !1)
+            RhythmGameShipController_1.RhythmGameShipController.SpawnLockIcon(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameFreePhase, !1), ModelManager_1.ModelManager.RhythmGameModel.OnRoadMode = 1 === t
     }
 }, RhythmGameController.OVg = t => {
     var e;
-    _a.X2n || (_a.rTC && 0 !== _a.oTC && (e = Math.min(Math.abs(_a.oTC), _a.nTC) * Math.sign(_a.oTC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RhythmGame", 31, "TimeOffset accumulating", ["deltaOffset", e], ["remainingOffset", _a.oTC - e]), _a.BVg.GameplayTimeOffset += e, _a.oTC -= e, Math.abs(_a.oTC) < 1e-4) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RhythmGame", 31, "TimeOffset accumulation completed", ["finalCachedOffset", _a.oTC]), _a.oTC = 0, _a.rTC = !1), _a.BVg && _a.BVg.Tick(t), _a.RhythmGameTimerSystem && _a.RhythmGameTimerSystem.Tick(t))
+    _a.X2n || (_a.rTC && 0 !== _a.oTC && _a.BVg?.IsValid() && (e = Math.min(Math.abs(_a.oTC), _a.nTC) * Math.sign(_a.oTC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RhythmGame", 31, "TimeOffset accumulating", ["deltaOffset", e], ["remainingOffset", _a.oTC - e]), _a.BVg.GameplayTimeOffset += e, _a.oTC -= e, Math.abs(_a.oTC) < 1e-4) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RhythmGame", 31, "TimeOffset accumulation completed", ["finalCachedOffset", _a.oTC]), _a.oTC = 0, _a.rTC = !1), _a.BVg?.IsValid() && _a.BVg.Tick(t), _a.RhythmGameTimerSystem && _a.RhythmGameTimerSystem.Tick(t))
 }, RhythmGameController.YlC = (t, e, i, h, a) => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnNoteResult: ", ["noteIndex", t], ["noteType", e], ["result", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameNoteResultUpdate, i, _a.BVg?.Statistics), 4 !== i && (_a._fC(e, h, a), 3 !== e && 4 !== e || RhythmGameShipController_1.RhythmGameShipController.TriggerTunnelTranslationAnim(3 === e), RhythmGameShipController_1.RhythmGameShipController.TriggerHitLockEffect(), _a.SEC(e))
 }, RhythmGameController.yEC = () => {
-    0 !== _a.MEC && AudioSystem_1.AudioSystem.ExecuteAction(_a.MEC, 0)
-}, RhythmGameController.i_C = t => {
+    0 !== _a.MEC && (AudioSystem_1.AudioSystem.ExecuteAction(_a.MEC, 0), _a.MEC = 0)
+}, RhythmGameController.BTC = 0, RhythmGameController.i_C = t => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnFeverStateChanged", ["bFeverActive", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameFeverModeChanged, t), t ? (0 !== _a.EEC && AudioSystem_1.AudioSystem.ExecuteAction(_a.EEC, 0, {
         TransitionDuration: 0
-    }), _a.EEC = AudioSystem_1.AudioSystem.PostEvent(RhythmGameModel_1.RHYTHM_GAME_FEVER_LOOP_EVENT_NAME)) : (0 !== _a.EEC && AudioSystem_1.AudioSystem.ExecuteAction(_a.EEC, 0), AudioSystem_1.AudioSystem.PostEvent(RhythmGameModel_1.RHYTHM_GAME_FEVER_END_EVENT_NAME))
+    }), _a.EEC = AudioSystem_1.AudioSystem.PostEvent(RhythmGameModel_1.RHYTHM_GAME_FEVER_LOOP_EVENT_NAME), _a.BTC++) : (0 !== _a.EEC && AudioSystem_1.AudioSystem.ExecuteAction(_a.EEC, 0), AudioSystem_1.AudioSystem.PostEvent(RhythmGameModel_1.RHYTHM_GAME_FEVER_END_EVENT_NAME))
 }, RhythmGameController.r_C = (t, e) => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnHiddenScoreLevelChanged: ", ["newLevel", t - 1], ["oldLevel", e - 1]), ModelManager_1.ModelManager.RhythmGameModel.CurSpeedLevelConfigIndex = t - 1, e < t ? AudioSystem_1.AudioSystem.PostEvent(RhythmGameModel_1.RHYTHM_GAME_SPEED_UP_EVENT_NAME) : AudioSystem_1.AudioSystem.PostEvent(RhythmGameModel_1.RHYTHM_GAME_SPEED_DOWN_EVENT_NAME)
 }, RhythmGameController.o_C = (t, e) => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnFeverScoreChanged: ", ["newScore", t], ["oldScore", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameFeverScoreChanged, t, e)
 }, RhythmGameController.JpC = () => {
     var t = ModelManager_1.ModelManager.RhythmGameModel.RhythmGameConfig.EndCameraConfig;
-    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameEndPhase, t), _a.PlayerCanInput = !1, .02 < t.Time ? _a.RhythmGameTimerSystem.Delay(() => {
-        _a.j1C()
-    }, 1e3 * t.Time) : _a.j1C()
-}, RhythmGameController.j1C = () => {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnAllNotesFinished");
+    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameEndPhase, t), _a.RhythmGameTimerSystem.Delay(() => {
+        _a.PlayerCanInput = !1
+    }, LOCK_INPUT_AFTER_FINISH_TIME), .02 < t.Time ? _a.RhythmGameTimerSystem.Delay(() => {
+        _a.OnStopRhythmGame()
+    }, 1e3 * t.Time) : _a.OnStopRhythmGame()
+}, RhythmGameController.OnStopRhythmGame = (t = !1) => {
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnAllNotesFinished"), 0 !== _a.EEC && AudioSystem_1.AudioSystem.ExecuteAction(_a.EEC, 0);
     const i = Protocol_1.Aki.Protocol.Rzg.create();
     var h = _a.BVg?.Statistics,
-        t = (i.SMs = h?.TotalScore ?? 0, h?.PerfectCount ?? 0),
-        e = h?.GreatCount ?? 0,
-        a = h?.GoodCount ?? 0,
-        o = h?.BadCount ?? 0,
-        r = h?.MissCount ?? 0,
-        h = (i.Czg = [t, e, a, o, r], i.pzg = h?.MaxCombo ?? 0, ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId),
+        e = (i.SMs = h?.TotalScore ?? 0, h?.PerfectCount ?? 0),
+        a = h?.GreatCount ?? 0,
+        o = h?.GoodCount ?? 0,
+        r = h?.BadCount ?? 0,
+        s = h?.MissCount ?? 0,
+        h = (i.Czg = [e, a, o, r, s], i.pzg = h?.MaxCombo ?? 0, i.n1C = _a.CurrentPlayedTime(), i.s1C = _a.BTC, ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId),
         h = RhythmSubLevelById_1.configRhythmSubLevelById.GetConfig(h)?.RatingJud1;
     if (StringUtils_1.StringUtils.IsBlank(h)) i.cJ_ = Protocol_1.Aki.Protocol.bzg.Proto_SSS;
     else {
-        var s = JSON.parse(h);
+        var m = JSON.parse(h);
         let t = 0,
             e = !1;
-        for (; t < s.length; t++)
-            if (i.SMs >= s[t]) {
+        for (; t < m.length; t++)
+            if (i.SMs >= m[t]) {
                 e = !0;
                 break
             } e ? i.cJ_ = t + 1 : i.cJ_ = Protocol_1.Aki.Protocol.bzg.Proto_B
     }
-    var h = t + e + a + o,
-        m = _a.H1C?.Notes?.Num() ?? 1,
-        n = Math.round(h / m * 1e4);
-    i.gzg = h / m * 100, i.vzg = n;
-    const _ = new Map([
-        [0, r],
-        [1, o],
-        [2, a],
-        [3, e],
-        [4, t]
+    var h = e + a + o + r,
+        n = _a.H1C?.Notes?.Num() ?? 1,
+        _ = Math.round(h / n * 1e4);
+    i.gzg = Math.round(h / n * 1e4), i.vzg = _;
+    const l = new Map([
+        [0, s],
+        [1, r],
+        [2, o],
+        [3, a],
+        [4, e]
     ]);
-    h = t === m, r = i.pzg === m;
-    UiManager_1.UiManager.CloseView("RhythmShipGameView"), UiManager_1.UiManager.OpenView("RhythmShipGameEndTipView", {
+    h = e === n, s = i.pzg === n;
+    t ? RhythmShipController_1.RhythmShipController.RhythmSettleRequest(ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId, Protocol_1.Aki.Protocol.Pzg.eWc, i, l, _a.aSC, t) : UiManager_1.UiManager.OpenView("RhythmShipGameEndTipView", {
         Level: i.cJ_,
         IsFp: h,
-        IsFc: r,
-        Accuracy: n / 100,
+        IsFc: s,
+        Accuracy: _ / 100,
         Callback: () => {
-            RhythmShipController_1.RhythmShipController.RhythmSettleRequest(ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId, Protocol_1.Aki.Protocol.Pzg.Zbs, i, _, _a.aSC)
+            RhythmShipController_1.RhythmShipController.RhythmSettleRequest(ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId, Protocol_1.Aki.Protocol.Pzg.Zbs, i, l, _a.aSC)
         }
     })
 }, RhythmGameController.HcC = t => {
@@ -330,8 +333,9 @@ exports.RhythmGameController = RhythmGameController, (_a = RhythmGameController)
 }, RhythmGameController.jdC = (t, e) => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnHoldScoreUpdated", ["newHoldScore", t], ["oldHoldScore", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameNoteResultUpdate, void 0, _a.BVg?.Statistics)
 }, RhythmGameController._fC = (t, e, i) => {
-    var h = RhythmGameModel_1.rhythmGameHitResultEffect[t],
-        t = RhythmGameModel_1.rhythmGameHitResultExternalEffect[t];
+    let h = RhythmGameModel_1.rhythmGameHitResultEffect[t];
+    ModelManager_1.ModelManager.RhythmGameModel.OnRoadMode || 9 !== t || (h = [RhythmGameModel_1.RHYTHM_GAME_TUNNEL_LINE_HIT_EFFECT]);
+    t = RhythmGameModel_1.rhythmGameHitResultExternalEffect[t];
     if (0 !== h.length || !StringUtils_1.StringUtils.IsBlank(t)) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "PlayHitResultEffect", ["worldPosition", e], ["rotation", i], ["effectPath", h]);
         var a = new UE.TransformDouble;

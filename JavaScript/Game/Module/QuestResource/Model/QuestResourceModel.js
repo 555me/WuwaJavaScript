@@ -147,9 +147,9 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
         this.Ypu = e
     }
     async CheckQuestResource() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后，尝试检查任务数据");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后，尝试检查任务数据"), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency();
         var e = [];
-        this.UserClickPromise = new CustomPromise_1.CustomPromise, this.UserDownloadSucPromise = new CustomPromise_1.CustomPromise, e.push(this.UserDownloadSucPromise.Promise), e.push(this.UserClickPromise.Promise), this.TryCheckQuestResource(), UiManager_1.UiManager.OpenView("ResDownLoadLoadingView"), await Promise.all(e), this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0
+        this.UserClickPromise = new CustomPromise_1.CustomPromise, this.UserDownloadSucPromise = new CustomPromise_1.CustomPromise, e.push(this.UserDownloadSucPromise.Promise), e.push(this.UserClickPromise.Promise), this.TryCheckQuestResource(), UiManager_1.UiManager.OpenView("ResDownLoadLoadingView"), await Promise.all(e), this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0, ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency()
     }
     LIm() {
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络: 打开蜂窝网络下载同意弹窗"), this.wIm?.IsPending()) Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 39, "检查网络: 已存在蜂窝网络下载同意弹窗的Promise, 不重复打开");

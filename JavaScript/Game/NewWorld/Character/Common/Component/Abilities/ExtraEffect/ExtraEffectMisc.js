@@ -423,7 +423,7 @@ class AdditionBulletDuration extends ExtraEffectBase_1.BuffEffect {
         t = t.GetComponent(223);
         for (const r of (t?.BuffEffectManager).FilterById(73)) s += r.GetBulletDuration(e), i = !0;
         if (!i && t?.IsRoleBuffComponent())
-            if (t.HasBuffAuthority())
+            if (t.HasBuffAuthority() && t.GetFormationBuffComp())
                 for (const h of t.GetFormationBuffComp().BuffEffectManager.FilterById(73)) s += h.GetBulletDuration(e);
         return s
     }
@@ -599,7 +599,7 @@ class SpecialEnergyModifier extends ExtraEffectBase_1.BuffEffect {
         for (const f of r.FilterById(87)) f.Check(i, e) && (h += f.Execute(s));
         if (t?.IsRoleBuffComponent()) {
             r = t;
-            if (r.HasBuffAuthority())
+            if (r.HasBuffAuthority() && r.GetFormationBuffComp())
                 for (const o of r.GetFormationBuffComp().BuffEffectManager.FilterById(87)) o.Check(i, e) && (h += o.Execute(s))
         }
         return h

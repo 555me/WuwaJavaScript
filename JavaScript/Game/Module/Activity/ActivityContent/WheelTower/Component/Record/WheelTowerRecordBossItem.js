@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WheelTowerRecordBossItem = void 0;
 const UE = require("ue"),
-    MathUtils_1 = require("../../../../../../../Core/Utils/MathUtils"),
     StringUtils_1 = require("../../../../../../../Core/Utils/StringUtils"),
     ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
@@ -21,13 +20,12 @@ class WheelTowerRecordBossItem extends GridProxyAbstract_1.GridProxyAbstract {
             [6, UE.UIText]
         ]
     }
-    Refresh(e, r, t) {
+    Refresh(e, r, i) {
         var e = e.BossInfo,
-            i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e.WaveConfigId),
-            s = MathUtils_1.MathUtils.GetFloatPointFloor(100 - e.HpPercentage, 2),
-            o = StringUtils_1.StringUtils.Format("R{0}", e.Round.toString()),
-            i = (this.SetTextureByPath(i.Icon, this.GetTexture(0)), this.GetText(1).ShowTextNew(i.Name), this.GetSprite(2).SetFillAmount(s / 100), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTower_Record_Progress", s, e.HpPercentage), this.GetSprite(4).SetUIActive(e.HpPercentage <= 0), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode);
-        this.GetItem(5).SetUIActive(i && 0 < e.Round), this.GetText(6).SetText(o)
+            t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e.WaveConfigId),
+            s = StringUtils_1.StringUtils.Format("R{0}", e.Round.toString()),
+            t = (this.SetTextureByPath(t.Icon, this.GetTexture(0)), this.GetText(1).ShowTextNew(t.Name), this.GetSprite(2).SetFillAmount(e.HpPercentage / 100), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTower_Record_Progress", e.HpPercentage.toString(), e.LoseHpPercentage.toString()), this.GetSprite(4).SetUIActive(e.HpPercentage <= 0), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode);
+        this.GetItem(5).SetUIActive(t && 0 < e.Round), this.GetText(6).SetText(s)
     }
 }
 exports.WheelTowerRecordBossItem = WheelTowerRecordBossItem;

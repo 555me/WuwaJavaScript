@@ -55,7 +55,9 @@ class CoopRoleSelectView extends UiViewBase_1.UiViewBase {
             UiManager_1.UiManager.OpenView("CoopPhotoPreviewView", {
                 ActivityData: this.CNe,
                 RoleId: this.nVi
-            }), ModelManager_1.ModelManager.ServerStorageModel.Get(32).Add(this.nVi), this.TgC(), this.AgC()
+            });
+            var i = ModelManager_1.ModelManager.ServerStorageModel.Get(32);
+            i.Has(this.nVi) || (i.Add(this.nVi), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.CNe.Id)), this.TgC(), this.AgC()
         }, this.Awe = () => {
             this.w2m = void 0, this.T2m = void 0, this.fgC.forEach(i => {
                 i.UnSelected()
@@ -149,7 +151,7 @@ class CoopRoleSelectView extends UiViewBase_1.UiViewBase {
         this.hVi && this.CNe.CoopRoleDataList && await this.hVi.RefreshByDataAsync(this.CNe.CoopRoleDataList);
         var i = this.CNe.CoopRoleDataList?.[this.FfC];
         let t = void 0;
-        0 !== this.w2m && (t = this.CNe.GetCoopLevelData(this.w2m)), i && this.CgC(this.FfC, i), t && this.MgC(t)
+        this.w2m && (t = this.CNe.GetCoopLevelData(this.w2m)), i && this.CgC(this.FfC, i), t && this.MgC(t)
     }
     TgC() {
         this.hVi && this.CNe.CoopRoleDataList && this.hVi.RefreshByData(this.CNe.CoopRoleDataList, () => {
@@ -169,7 +171,7 @@ class CoopRoleSelectView extends UiViewBase_1.UiViewBase {
         this.bgC(!0), this.PgC(!1), this.Hea?.StopSequenceByKey("SwitchC"), this.Hea?.PlayLevelSequenceByName("SwitchC"), this.UgC()
     }
     bgC(i) {
-        this.GetItem(3).SetUIActive(i), this.GetItem(11).SetUIActive(i), this.GetItem(6).SetUIActive(!i), this.GetItem(34).SetUIActive(!i), this.GetText(8).SetUIActive(i), i ? (i = this.CNe.GetRoleCurCoopLevelIdFinalZero(this.nVi), this.GetText(9).SetUIActive(0 < i)) : this.GetText(9).SetUIActive(!1)
+        this.GetItem(3).SetUIActive(i), this.GetItem(11).SetUIActive(i), this.GetItem(6).SetUIActive(!i), this.GetItem(34).SetUIActive(!i), this.GetText(8).SetUIActive(i), i ? (i = void 0 !== (i = this.CNe.GetRoleData(this.nVi)) && i.IsMaxLevel, this.GetButton(7).RootUIComp.SetUIActive(i), i = this.CNe.GetRoleCurCoopLevelIdFinalZero(this.nVi), this.GetText(9).SetUIActive(0 < i)) : (this.GetButton(7).RootUIComp.SetUIActive(!1), this.GetText(9).SetUIActive(!1))
     }
     PgC(t) {
         this.fgC.forEach(i => {
@@ -240,6 +242,9 @@ class CoopRoleSelectView extends UiViewBase_1.UiViewBase {
         if (i.FinishGuideTextCondition2 && i.FinishGuideText2 && ModelManager_1.ModelManager.WorldModel?.GetWorldState(i.FinishGuideTextCondition2) === i.FinishGuideTextConditionValue2) return i.FinishGuideText2;
         if (i.FinishGuideTextCondition3 && i.FinishGuideText3 && ModelManager_1.ModelManager.WorldModel?.GetWorldState(i.FinishGuideTextCondition3) === i.FinishGuideTextConditionValue3) return i.FinishGuideText3;
         return i.FinishGuideText1
+    }
+    GmSetRoleInfoText(i) {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22), i)
     }
 }
 exports.CoopRoleSelectView = CoopRoleSelectView;

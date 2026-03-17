@@ -32,7 +32,9 @@ const BTN_E_CONFIG = 141201,
     locUsedTagB = [237349685, 1007378404, 382975799, 227367423];
 class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.$Hf = void 0, this.wmC = new Array(4).fill(!1), this.PmC = new Array(4).fill(!1), this.kvC = new Array(4).fill(-1), this.AmC = new Array(4).fill(!1), this.DmC = new Array(4).fill(!1), this.qvC = new Array(2).fill(!1), this.UmC = [], this.wZt = [], this.OvC = !1, this.GvC = void 0, this.lEC = (t, i, s) => {
+        super(...arguments), this.$Hf = void 0, this.wmC = new Array(4).fill(!1), this.PmC = new Array(4).fill(!1), this.kvC = new Array(4).fill(-1), this.AmC = new Array(4).fill(!1), this.DmC = new Array(4).fill(!1), this.qvC = new Array(2).fill(!1), this.UmC = [], this.wZt = [], this.OvC = !1, this.GvC = void 0, this.rRC = !1, this.oRC = (t, i) => {
+            i || (this.rRC = !0)
+        }, this.lEC = (t, i, s) => {
             this.OmC(), this.FmC()
         }, this.BmC = (t, i, s) => {
             this.kmC()
@@ -40,7 +42,7 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
             this.OmC(), this.FmC()
         }, this.GmC = () => {
             this.OmC(), this.FmC()
-        }, this.jmC = 0
+        }, this.$TC = 0, this.jmC = 0
     }
     OnRegisterComponent() {
         var i = new Map([
@@ -85,13 +87,13 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     AddEvents() {
         super.AddEvents(), this.QmC(locTagA, this.wmC, this.qmC), this.QmC(locTagB, this.PmC, this.qmC), this.QmC(locUsedTagA, this.AmC, this.GmC), this.QmC(locUsedTagB, this.DmC, this.GmC), this.ListenForAttributeChanged(ENERGY_B_ATTR_ID, this.lEC), this.ListenForAttributeChanged(ENERGY_C_ATTR_ID, this.BmC), this.ListenForAttributeChanged(ENERGY_C_MAX_ATTR_ID, this.BmC), this.ListenForTagAddOrRemoveChanged(-1351112970, (t, i) => {
             this.WmC(), i || this.TweenAnimPlayer?.PlayTweenAnim(23)
-        })
+        }), this.ListenForTagAddOrRemoveChanged(541004825, this.oRC), this.ListenForTagAddOrRemoveChanged(1840708227, this.oRC)
     }
     kmC() {
         var t = this.XmC(),
             i = t <= .5,
-            t = i ? 2 * t : 2 * (t - .5);
-        this.GetSprite(9).SetUIActive(i), this.GetSprite(10).SetUIActive(!i), (i ? this.GetSprite(9) : this.GetSprite(10)).SetFillAmount(t), this.GetSprite(11).SetFillAmount(t)
+            s = i ? 2 * t : 2 * (t - .5);
+        this.GetSprite(10).SetUIActive(!i), (i ? this.GetSprite(9) : (this.GetSprite(9).SetFillAmount(1), this.GetSprite(10))).SetFillAmount(s), (t < .5 && .5 === this.$TC || t < 1 && 1 <= this.$TC) && this.PlayTweenAnim(24), this.$TC = t
     }
     YmC() {
         var t = this.AttributeComponent?.GetCurrentValue(ENERGY_B_ATTR_ID) ?? 0,
@@ -110,12 +112,13 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
             r = this.DmC,
             a = (s[0] || e[0]) && (s[1] || e[1]),
             _ = (s[2] || e[2]) && (s[3] || e[3]);
+        let o = !1;
         for (let i = 0; i < 4; i++) {
-            var o = this.kvC[i];
+            var n, l, T, c = this.kvC[i];
             let t = s[i] ? 0 : e[i] ? 1 : -1;
-            (i <= 1 && a || 1 < i && _) && (t += 2), h[i] ? t = 4 : r[i] && (t = 5), 0 <= t ? (this.UmC[2 * i].SetUIActive(t % 2 == 0), this.UmC[2 * i + 1].SetUIActive(t % 2 == 1), o < 0 && 0 <= t && t < 2 && this.TweenAnimPlayer?.PlayTweenAnim(13 + i), o !== t && 2 <= t && this.TweenAnimPlayer?.PlayTweenAnim(17 + i)) : (this.UmC[2 * i].SetUIActive(!1), this.UmC[2 * i + 1].SetUIActive(!1)), this.kvC[i] = t
+            (i <= 1 && a || 1 < i && _) && (t += 2), h[i] ? t = 4 : r[i] && (t = 5), 0 <= t ? (this.UmC[2 * i].SetUIActive(t % 2 == 0), this.UmC[2 * i + 1].SetUIActive(t % 2 == 1), c < 0 && 0 <= t && t < 2 && this.TweenAnimPlayer?.PlayTweenAnim(13 + i), T = c !== t && (0 === i && !a || 2 === i && !_), n = c !== t && c < 2 && (0 === i && a || 2 === i && _), l = c !== t && i % 2 == 0, c = c !== t && i % 2 == 1, T = T || n || c || o || this.rRC, o = l, T && 2 <= t && t <= 3 && this.TweenAnimPlayer?.PlayTweenAnim(17 + i)) : (this.UmC[2 * i].SetUIActive(!1), this.UmC[2 * i + 1].SetUIActive(!1)), this.kvC[i] = t
         }
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "西格莉卡能量条 图标", ["state", this.kvC], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "西格莉卡能量条 图标", ["state", this.kvC], ["2fx", this.rRC], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r]), this.rRC = !1
     }
     FmC() {
         var i = this.AmC,

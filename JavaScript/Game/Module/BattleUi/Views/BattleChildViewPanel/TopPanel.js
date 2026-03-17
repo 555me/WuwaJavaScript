@@ -522,7 +522,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         var e, i, a;
-        if (t && 0 !== t.length) return "MoraleExp" === (e = t[0]) ? (i = this.NL1?.GetGuideUiItem("0")) ? [i, i] : void 0 : "HonamiStoryPlayerLevel" === e ? (i = this.bqm?.GetGuideUiItem("0")) ? [i, i] : void 0 : "HonamiStoryMapLevel" === e ? (i = this.zom?.GetGuideUiItem("0"), a = this.zom.GetRootItem(), i ? [a, i] : void 0) : "HonamiStoryLeaveBtn" === e ? (a = this.Rim?.GetGuideUiItem("0")) ? [a, a] : void 0 : "FlagChallengeBuff" === e ? (i = this.UnC?.GetRootItem()) ? [i, i] : void 0 : "FlagChallengePause" === e ? (a = this.xnC?.GetRootItem()) ? [a, a] : void 0 : this.pO_?.GetGuideUiItemAndUiItemForShowEx(t)
+        if (t && 0 !== t.length) return "MoraleExp" === (e = t[0]) ? (a = this.NL1?.GetGuideUiItem("0")) ? [a, a] : void 0 : "HonamiStoryPlayerLevel" === e ? (a = this.bqm?.GetGuideUiItem("0")) ? [a, a] : void 0 : "HonamiStoryMapLevel" === e ? (a = this.zom?.GetGuideUiItem("0"), i = this.zom.GetRootItem(), a ? [i, a] : void 0) : "HonamiStoryLeaveBtn" === e ? (i = this.Rim?.GetGuideUiItem("0")) ? [i, i] : void 0 : "FlagChallengeBuff" === e ? (a = this.UnC?.GetRootItem()) ? [a, a] : void 0 : "FlagChallengePause" === e ? (i = this.DnC?.GetRootItem()) ? [i, i] : void 0 : "FlagChallengeMapBar" === e ? (a = this.AnC?.GetLevelBgTextureItem()) ? [a, a] : void 0 : this.pO_?.GetGuideUiItemAndUiItemForShowEx(t)
     }
     async Jom() {
         var t;

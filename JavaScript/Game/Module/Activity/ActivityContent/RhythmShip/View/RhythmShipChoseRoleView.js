@@ -60,9 +60,9 @@ class RhythmShipChoseRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.RoleId = 0, this.DKi = !1, this.neC = !1, this.OnClickToggleCallBack = void 0, this.kqe = t => {
             var i;
-            this.DKi ? (this.OnClickToggleCallBack?.(this.RoleId, this.GetExtendToggle(6)), this.DKi && this.neC && RhythmShipController_1.RhythmShipController.RhythmSetRedDotRequest(void 0, void 0, this.RoleId)) : (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(this.RoleId), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i?.LockTips ?? "RhythmShipRoleLockTips"), this.OnClickToggleCallBack?.(0, this.GetExtendToggle(6)))
+            this.DKi ? (this.OnClickToggleCallBack?.(this.RoleId, this.GetExtendToggle(6)), this.DKi && this.neC && RhythmShipController_1.RhythmShipController.RhythmSetRedDotRequest(void 0, void 0, [this.RoleId])) : (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(this.RoleId), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i?.LockTips ?? "RhythmShipRoleLockTips"), this.OnClickToggleCallBack?.(0, this.GetExtendToggle(6)))
         }, this.ieC = (t, i, e) => {
-            this.RoleId === e && (this.neC = !1, this.GetItem(9).SetUIActive(!1))
+            e?.includes(this.RoleId) && (this.neC = !1, this.GetItem(9).SetUIActive(!1))
         }
     }
     OnRegisterComponent() {

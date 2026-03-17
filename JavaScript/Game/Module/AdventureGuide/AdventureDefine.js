@@ -1,11 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.NewSoundDetectTabItemData = exports.WORLD_LEVEL_MAX = exports.WORLD_LEVEL_MIN = exports.EDEFAULTCATEGORY = exports.matTypeDes = exports.QuestRewardViewParam = exports.BigWorldID = exports.Monster062DetectConfID = exports.SoundAreaDetectionRecord = exports.SilentAreaDetectionRecord = exports.DungeonDetectionRecord = exports.MonsterDetectionRecord = exports.periodicityChallengeTypeToTarget = exports.AdventureTaskRecord = void 0;
+}), exports.checkDungeonTypeCanShowHandlerMap = exports.NewSoundDetectTabItemData = exports.WORLD_LEVEL_MAX = exports.WORLD_LEVEL_MIN = exports.EDEFAULTCATEGORY = exports.matTypeDes = exports.QuestRewardViewParam = exports.BigWorldID = exports.Monster062DetectConfID = exports.SoundAreaDetectionRecord = exports.SilentAreaDetectionRecord = exports.DungeonDetectionRecord = exports.MonsterDetectionRecord = exports.periodicityChallengeTypeToTarget = exports.AdventureTaskRecord = void 0;
 const AdventureTask_1 = require("../../../Core/Define/Config/AdventureTask"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ModelManager_1 = require("../../Manager/ModelManager"),
-    TowerData_1 = require("../TowerDetailUi/TowerData");
+    TowerData_1 = require("../TowerDetailUi/TowerData"),
+    CheckWheelTowerCanShowHandler_1 = require("./CheckDungeonTypeCanShowHandler/CheckWheelTowerCanShowHandler");
 class AdventureTaskRecord {
     constructor(e, t) {
         this.AdventureTaskBase = new AdventureTask_1.AdventureTask, this.Status = Protocol_1.Aki.Protocol.Aks.Proto_UnFinish, this.Progress = 0, this.AdventureTaskBase = e, this.Status = t
@@ -87,5 +88,7 @@ class NewSoundDetectTabItemData {
         this.Area = 0, this.TabTextId = "", this.IconPath = "", this.Dungeon = void 0, this.Sort = 0, this.IsVisible = !0
     }
 }
-exports.NewSoundDetectTabItemData = NewSoundDetectTabItemData;
+exports.NewSoundDetectTabItemData = NewSoundDetectTabItemData, exports.checkDungeonTypeCanShowHandlerMap = new Map([
+    [30, new CheckWheelTowerCanShowHandler_1.CheckWheelTowerCanShowHandler]
+]);
 //# sourceMappingURL=AdventureDefine.js.map

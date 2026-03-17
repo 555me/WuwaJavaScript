@@ -37,15 +37,20 @@ const puerts_1 = require("puerts"),
     ROTATE_RATE_Y = .03,
     ZOOM_RATE = 1.2,
     DEFAULT_PATH = "/Game/Aki/UI/UIResources/Common/Image/T_CommonDefault_UI.T_CommonDefault_UI",
-    CLICK_AUDIO_EVENT = "play_ui_ia_spl_plot_next";
+    CLICK_AUDIO_EVENT = "play_ui_ia_spl_plot_next",
+    PLOT_AUTO_HIDE_MOUSE_DELAY = 3e3;
 class PlotView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.CurOption = new Array, this.seo = void 0, this.qZi = void 0, this.InteractController = void 0, this.aeo = void 0, this.heo = 0, this.leo = !1, this._eo = void 0, this.ueo = void 0, this.deo = void 0, this.Fuc = void 0, this.geo = void 0, this.avC = !0, this.Hnt = void 0, this.Mbn = !1, this.Sbn = !1, this.veo = void 0, this.Meo = void 0, this.Eeo = void 0, this.Seo = void 0, this.yeo = void 0, this.Ieo = void 0, this.Teo = void 0, this.Leo = void 0, this.Deo = void 0, this.Reo = 0, this.Ueo = 0, this.Aeo = !1, this.Peo = !1, this.Lrt = !0, this.xeo = !1, this.weo = void 0, this.Beo = !1, this.x8i = void 0, this.vya = void 0, this.tu1 = () => {
+        super(...arguments), this.CurOption = new Array, this.seo = void 0, this.qZi = void 0, this.InteractController = void 0, this.aeo = void 0, this.heo = 0, this.leo = !1, this._eo = void 0, this.ueo = void 0, this.deo = void 0, this.Fuc = void 0, this.geo = void 0, this.avC = !0, this.TTC = !1, this.RTC = void 0, this.Hnt = void 0, this.Mbn = !1, this.Sbn = !1, this.veo = void 0, this.Meo = void 0, this.Eeo = void 0, this.Seo = void 0, this.yeo = void 0, this.Ieo = void 0, this.Teo = void 0, this.Leo = void 0, this.Deo = void 0, this.Reo = 0, this.Ueo = 0, this.Aeo = !1, this.Peo = !1, this.Lrt = !0, this.xeo = !1, this.weo = void 0, this.Beo = !1, this.x8i = void 0, this.vya = void 0, this.tu1 = () => {
             this.HQc(!0)
         }, this.EI1 = () => {
             this.HQc(!1)
         }, this.hvC = (t, i) => {
-            InputManager_1.InputManager.IsImmersiveMouseModeEnabled() && (i || ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay) && this.avC !== i && (this.avC = i, this.deo && this.deo.UpdateImmersiveInputWakeState(this.avC), this.Fuc && this.Fuc.UpdateImmersiveInputWakeState(this.avC), this.zmC(this.avC))
+            if (InputManager_1.InputManager.IsImmersiveMouseModeEnabled()) {
+                if (i) this.TTC = !1, void 0 !== this.RTC && TimerSystem_1.TimerSystem.Has(this.RTC) && (TimerSystem_1.TimerSystem.Remove(this.RTC), this.RTC = void 0);
+                else if (!this.Lrt) return void(this.TTC = !0);
+                (i || ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay) && this.avC !== i && this.LTC(i)
+            }
         }, this.Dvo = t => {
             this.deo?.AddSummary(t.TalkOutline)
         }, this.K5a = t => {
@@ -109,9 +114,9 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Qzi = t => {
             this.RootItem.SetUIActive(!t)
         }, this.rAt = t => {
-            !t || this.Lrt || (this.Lrt = !0, this.pha(), this.HQc(!0))
+            !t || this.Lrt || (this.Lrt = !0, this.pha(), this.HQc(!0), this.wTC())
         }, this.eto = (t, i) => {
-            0 !== i.TouchType || this.Lrt || (this.Lrt = !0, this.pha())
+            0 !== i.TouchType || this.Lrt || (this.Lrt = !0, this.pha(), this.wTC())
         }, this.tto = async (t, i, s, e) => {
             this.ito(), this.Aeo = t, this.weo = i, t ? i ? await this.FadeInBgPhoto(s, e) : await this.FadeInBgPhotoMiddle(s, e) : (this.weo = !0, await this.FadeOutBgPhoto(), this.weo = !1, await this.FadeOutBgPhotoMiddle(), e && e())
         }, this.oto = async (t, i) => {
@@ -201,7 +206,7 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !0)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !1), ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.xeo = !1, this.Reo = 0, this.Ueo = 0, this.hto(), this.mto(), this.geo.OnBeforeHide(), this.nto(), this.vya?.Remove(), this.vya = void 0, this.GetItem(30).SetUIActive(!1), this.CloseChildView()
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !1), ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.xeo = !1, this.Reo = 0, this.Ueo = 0, this.hto(), this.mto(), this.geo.OnBeforeHide(), this.nto(), this.vya?.Remove(), this.vya = void 0, this.GetItem(30).SetUIActive(!1), this.CloseChildView(), this.TTC = !1, void 0 !== this.RTC && TimerSystem_1.TimerSystem.Has(this.RTC) && (TimerSystem_1.TimerSystem.Remove(this.RTC), this.RTC = void 0)
     }
     OnBeforeDestroy() {
         this.geo.Clear(), this.RemoveScreenEffectPlotRoot(), this.InteractController = void 0, this.Ieo = void 0, this.Teo = void 0, this.deo?.OnClear(), this.deo = void 0, this.Fuc?.OnClear(), this.Fuc = void 0
@@ -216,6 +221,14 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotConfigChanged, this.Neo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle, this.keo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowPlotSubtitleOptions, this.Heo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePortraitVisible, this.Weo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle, this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerPlotInteraction, this.Keo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HidePlotUi, this.Qzi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewBgFadePhoto, this.tto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, this.oto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotStartShowTalk, this.Dvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerPlotForward, this.K5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerPlotRight, this.$5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerPlotZoom, this.X5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewOpening, this.tu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewClosed, this.EI1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnImmersiveInputStateChange, this.hvC), this.deo.RemoveEventListener(), InputDistributeController_1.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1, this.eto);
         var t = this.GetButton(1).RootUIComp.GetOwner().GetComponentByClass(UE.UIDraggableComponent.StaticClass());
         t && (t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), t.OnPointerScrollCallBack.Unbind()), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
+    }
+    LTC(t) {
+        this.avC = t, this.deo && this.deo.UpdateImmersiveInputWakeState(this.avC), this.Fuc && this.Fuc.UpdateImmersiveInputWakeState(this.avC), this.zmC(this.avC)
+    }
+    wTC() {
+        this.TTC && (this.TTC = !1, ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay) && (void 0 !== this.RTC && TimerSystem_1.TimerSystem.Has(this.RTC) && TimerSystem_1.TimerSystem.Remove(this.RTC), this.RTC = TimerSystem_1.TimerSystem.Delay(() => {
+            this.RTC = void 0, this.LTC(!1)
+        }, PLOT_AUTO_HIDE_MOUSE_DELAY))
     }
     Est(t) {
         var i = [],

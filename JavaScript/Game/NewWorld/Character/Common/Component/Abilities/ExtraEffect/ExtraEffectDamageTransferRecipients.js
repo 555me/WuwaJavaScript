@@ -52,7 +52,7 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
             }
         if (!t && s?.IsRoleBuffComponent()) {
             i = s;
-            if (i.HasBuffAuthority())
+            if (i.HasBuffAuthority() && i.GetFormationBuffComp())
                 for (const n of i.GetFormationBuffComp().BuffEffectManager.FilterById(77))
                     if (n.RHg && r.add(e), n.Check({}, s))
                         for (const c of n.Execute()) r.add(c)

@@ -215,10 +215,10 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
     Hrd() {
         ServerStorageUtil_1.ServerStorageUtil.OverrideLocalStringToServerString(LocalStorageDefine_1.ELocalStoragePlayerKey.IntroductionVersion, 18);
         var e = ModelManager_1.ModelManager.ServerStorageModel.Get(18).Get() ?? "";
-        this.jrd && this.jrd.version !== e ? this.IntroductionNoticeState = !0 : this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
+        this.jrd && this.jrd.version.toString() !== e.toString() ? this.IntroductionNoticeState = !0 : this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
     }
     SaveCurrentClickIntroductionVersion() {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(18).Set(this.jrd ? this.jrd.version : ""), this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(18).Set(this.jrd ? this.jrd.version.toString() : ""), this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
     }
     GetNoticePlatformId() {
         return Platform_1.Platform.IsAndroidPlatform() ? 2 : Platform_1.Platform.IsIOSPlatform() ? 3 : Platform_1.Platform.IsPs5Platform() ? 4 : Platform_1.Platform.IsMacPlatform() ? 5 : 1
@@ -299,19 +299,16 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
             r = ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId(),
             i = LanguageSystem_1.LanguageSystem.PackageLanguage,
             a = ControllerHolder_1.ControllerHolder.KuroSdkController.GetDeviceDid(),
-            o = ModelManager_1.ModelManager.PlayerInfoModel;
-        let n = "0";
-        n = 0 === t ? "1000000000" : void 0 === o.GetId() ? "0" : o.GetId().toString();
-        var o = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn",
+            o = ModelManager_1.ModelManager.PlayerInfoModel,
+            n = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn",
             s = PublicUtil_1.PublicUtil.GetGameId(),
             l = ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId(),
             u = this.GetPlatformStr();
-        let _ = "";
-        _ = 1 === t ? "before_login" : ModelManager_1.ModelManager.LoginModel.GetSdkLoginInfo()?.Uid ?? "";
-        var t = ModelManager_1.ModelManager.KuroSdkModel.NoticeSign,
-            d = PublicUtil_1.PublicUtil.GetPublicInfo(),
-            d = UE.KuroStaticLibrary.Base64Encode(d);
-        return `${e}?server_id=${r}&lang=${i}&did=${a}&role_id=${n}&svr_area=${o}&game_id=${s}&channel=${l}&platform=${u}&user_id=${_}&sign=${t}&login_info=` + d
+        let _ = "",
+            d = "0";
+        d = 1 === t ? (_ = "before_login", "1000000000") : (_ = ModelManager_1.ModelManager.LoginModel.GetSdkLoginInfo()?.Uid ?? "", void 0 === o.GetId() ? "0" : o.GetId().toString());
+        t = ModelManager_1.ModelManager.KuroSdkModel.NoticeSign, o = PublicUtil_1.PublicUtil.GetPublicInfo(), o = UE.KuroStaticLibrary.Base64Encode(o);
+        return `${e}?server_id=${r}&lang=${i}&did=${a}&role_id=${d}&svr_area=${n}&game_id=${s}&channel=${l}&platform=${u}&user_id=${_}&sign=${t}&login_info=` + o
     }
     GetIntroductionVersionUrl() {
         let e = "";

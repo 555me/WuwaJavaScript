@@ -86,7 +86,7 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
         this.b1C?.DestroyAll(), this.MCC?.DestroyAll()
     }
     OnBeforeDestroy() {
-        this.NKg(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "none")
+        this.NKg(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "none"), this.MSr.OnGameplayViewDestroyed()
     }
     VKg() {
         this.b1C?.RecycleAll(), this.MCC?.RecycleAll()

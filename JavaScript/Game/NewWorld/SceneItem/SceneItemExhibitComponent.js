@@ -62,7 +62,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.wAm)
     }
     OnEnd() {
-        return this.Bwr(this.SkeletonComponentList, this.olg), this.CharRenderingComponent?.K2_DestroyComponent(this.olg), this.y2g(), !0
+        return this.ulg(), this.Bwr(this.SkeletonComponentList, this.olg), this.CharRenderingComponent?.K2_DestroyComponent(this.olg), this.y2g(), !0
     }
     y2g() {
         EffectSystem_1.EffectSystem.IsValid(this.v2g) && (EffectSystem_1.EffectSystem.StopEffectById(this.v2g, "SceneItemExhibitComponent", !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent ReleaseEffect EffectHandleId", ["EffectHandleId", this.v2g]), this.v2g = 0)

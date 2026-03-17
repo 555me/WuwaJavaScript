@@ -16,7 +16,13 @@ class MediumItemGridTrialRoleRightBottomTag extends MediumItemGridComponent_1.Me
         return "UiItem_TagRoleTrial"
     }
     OnRefresh(e) {
-        e.IsTrialRole && e.TrialRoleId ? (e = RoleUtils_1.RoleUtils.GetTrailRoleLabelIconById(e.TrialRoleId), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetSpriteByPath(e, this.GetSprite(0), !1), this.SetActive(!0)) : this.SetActive(!1)
+        if (e.IsTrialRole && e.TrialRoleId) {
+            e = RoleUtils_1.RoleUtils.GetTrailRoleLabelIconById(e.TrialRoleId), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
+            const i = this.GetSprite(0);
+            i.SetUIActive(!1), this.SetSpriteByPath(e, i, !1, void 0, () => {
+                i?.SetUIActive(!0)
+            }), this.SetActive(!0)
+        } else this.SetActive(!1)
     }
 }
 exports.MediumItemGridTrialRoleRightBottomTag = MediumItemGridTrialRoleRightBottomTag;

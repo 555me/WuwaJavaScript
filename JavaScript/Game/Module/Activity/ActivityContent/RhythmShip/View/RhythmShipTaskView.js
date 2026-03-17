@@ -64,7 +64,9 @@ class RhythmShipTaskView extends UiViewBase_1.UiViewBase {
         }, !0)
     }
     iam() {
-        this.ubf?.RefreshByData(this.xeC.get(this.hT) ?? [], void 0, !0)
+        var e = this.xeC.get(this.hT) ?? [],
+            e = ModelManager_1.ModelManager.RhythmShipModel.SortTaskItem(e);
+        this.ubf?.RefreshByData(e, void 0, !0)
     }
 }
 exports.RhythmShipTaskView = RhythmShipTaskView;

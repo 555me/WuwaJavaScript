@@ -66,7 +66,7 @@ let SceneItemNoRenderPortalComponent = SceneItemNoRenderPortalComponent_1 = clas
             t?.Valid && (r = t.Entity.GetComponent(0)?.GetPbDataId()) && this.TIl === r && (EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity, this._ln) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, t, EventDefine_1.EEventName.RemoveEntity, this._ln), this.RIl())
         }, this.dbm = void 0, this.qrg = (e, t) => {
             if (!e) {
-                let e = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity?.GetComponent(218);
+                let e = ActorUtils_1.ActorUtils.GetEntityByActor(t, !1)?.Entity?.GetComponent(218);
                 if (t !== this.tRg) {
                     if (ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTrigger() !== t) return;
                     if (Global_1.Global.BaseCharacter !== this.tRg) return;
@@ -201,7 +201,7 @@ let SceneItemNoRenderPortalComponent = SceneItemNoRenderPortalComponent_1 = clas
     }
     Fla(i) {
         if (i) {
-            var o = ActorUtils_1.ActorUtils.GetEntityByActor(i);
+            var o = ActorUtils_1.ActorUtils.GetEntityByActor(i, !1);
             let t = void 0,
                 r = !1;
             if (o?.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Npc || o?.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Monster) {
@@ -339,7 +339,7 @@ let SceneItemNoRenderPortalComponent = SceneItemNoRenderPortalComponent_1 = clas
         if (t && 852834667 === t.StateTagId) {
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TIl)?.Entity;
             if (t) {
-                e = ActorUtils_1.ActorUtils.GetEntityByActor(e)?.Entity;
+                e = ActorUtils_1.ActorUtils.GetEntityByActor(e, !1)?.Entity;
                 if (e) {
                     const r = e.GetComponent(218);
                     if (r) {

@@ -31,11 +31,11 @@ class FlagChallengeExpView extends BattleVisibleChildView_1.BattleVisibleChildVi
                         l = this.sye ? this.NEC : i;
                     let t = e - a;
                     0 !== t && (e === this.UQ ? --t : a === this.UQ && (t += 1));
-                    var _ = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
-                        r = ModelManager_1.ModelManager.FlagChallengeModel.GetTargetLevelExpProgress(_, e, s),
-                        n = +t + r - this.xL1,
-                        r = (this.UL1 = n / PROGRESS_ANIM_DURATION, this.iki = e, this.DL1 = r, this.BL1 = 0 <= this.UL1, this.WMt = a < e, this.sye || (this.Wft = h, n = ModelManager_1.ModelManager.FlagChallengeModel.GetTargetLevelUpExp(_, h), this.PL1?.SetText(i + " / " + n), this.VEC = h, this.NEC = i), s - l);
-                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.AL1, "PrefabTextItem_147616326_Text", Math.abs(r)), this.wL1?.SetUIActive(0 !== this.UL1), this.nnC?.SetUiActive(!1)
+                    var r = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
+                        _ = ModelManager_1.ModelManager.FlagChallengeModel.GetTargetLevelExpProgress(r, e, s),
+                        n = +t + _ - this.xL1,
+                        _ = (this.UL1 = n / PROGRESS_ANIM_DURATION, this.iki = e, this.DL1 = _, this.BL1 = 0 <= this.UL1, this.WMt = a < e, this.sye || (this.Wft = h, n = ModelManager_1.ModelManager.FlagChallengeModel.GetTargetLevelUpExp(r, h), this.PL1?.SetText(i + " / " + n), this.VEC = h, this.NEC = i), s - l);
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.AL1, "PrefabTextItem_147616326_Text", Math.abs(_)), this.wL1?.SetUIActive(0 !== this.UL1), this.nnC?.SetUiActive(!1)
                 }
         }, this.Zpe = t => {
             this.snC && (this.enC?.SetUIActive(!t), this.TL1?.SetChangeColor(t, this.TL1.changeColor), this.RL1?.SetChangeColor(t, this.RL1.changeColor), this.RL1?.SetUIActive(!t), this.tnC?.SetChangeColor(t, this.tnC.changeColor), this.inC?.SetChangeColor(t, this.inC.changeColor), this.onC?.SetChangeColor(t, this.onC.changeColor), this.ddC?.SetUIActive(t))
@@ -125,6 +125,9 @@ class FlagChallengeExpView extends BattleVisibleChildView_1.BattleVisibleChildVi
     }
     Reu() {
         this.GetItem(7)?.SetUIActive(this.Wft === this.UQ)
+    }
+    GetLevelBgTextureItem() {
+        return this.GetTexture(11)
     }
 }(exports.FlagChallengeExpView = FlagChallengeExpView).Ult = Stats_1.Stat.Create("[BattleView]FlagChallengeExpView");
 class FlagChallengeAnimItem extends UiPanelBase_1.UiPanelBase {

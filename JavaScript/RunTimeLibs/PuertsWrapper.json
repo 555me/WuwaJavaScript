@@ -33769,6 +33769,78 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/LGUIEditor.LGUIEditorBPLibrary",
+				"JsName": "LGUIEditorBPLibrary",
+				"ObfuscationName": "LGUIEditorBPLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "LoadPrefabV3ForEdit",
+						"ObfuscationName": "LoadPrefabV3ForEdit",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetPrefabAssetByActor",
+						"ObfuscationName": "GetPrefabAssetByActor",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetExactFullPathOfUiItem",
+						"ObfuscationName": "GetExactFullPathOfUiItem",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GenerateTextItemId",
+						"ObfuscationName": "GenerateTextItemId",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CollectModifiedPropertyInTS",
+						"ObfuscationName": "CollectModifiedPropertyInTS",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CheckAndCorrectPrefab",
+						"ObfuscationName": "CheckAndCorrectPrefab",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ApplyPrefabV3",
+						"ObfuscationName": "ApplyPrefabV3",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddComponentToActor",
+						"ObfuscationName": "AddComponentToActor",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
+				"JsName": "KuroAutomationBlueprintLibrary",
+				"ObfuscationName": "KuroAutomationBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "CallMemoryOverrun",
+						"ObfuscationName": "CallMemoryOverrun",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/KuroPakKey.KuroPakKeyLibrary",
 				"JsName": "KuroPakKeyLibrary",
 				"ObfuscationName": "KuroPakKeyLibrary",
@@ -36170,78 +36242,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
-				"JsName": "KuroAutomationBlueprintLibrary",
-				"ObfuscationName": "KuroAutomationBlueprintLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "CallMemoryOverrun",
-						"ObfuscationName": "CallMemoryOverrun",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/LGUIEditor.LGUIEditorBPLibrary",
-				"JsName": "LGUIEditorBPLibrary",
-				"ObfuscationName": "LGUIEditorBPLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "LoadPrefabV3ForEdit",
-						"ObfuscationName": "LoadPrefabV3ForEdit",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetPrefabAssetByActor",
-						"ObfuscationName": "GetPrefabAssetByActor",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetExactFullPathOfUiItem",
-						"ObfuscationName": "GetExactFullPathOfUiItem",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GenerateTextItemId",
-						"ObfuscationName": "GenerateTextItemId",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CollectModifiedPropertyInTS",
-						"ObfuscationName": "CollectModifiedPropertyInTS",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CheckAndCorrectPrefab",
-						"ObfuscationName": "CheckAndCorrectPrefab",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ApplyPrefabV3",
-						"ObfuscationName": "ApplyPrefabV3",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddComponentToActor",
-						"ObfuscationName": "AddComponentToActor",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
 				"JsName": "KuroDataTableFunctionLibrary",
 				"ObfuscationName": "KuroDataTableFunctionLibrary",
@@ -36311,14 +36311,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
-				"JsName": "KuroAiEdLibrary",
-				"ObfuscationName": "KuroAiEdLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroGameplayUI.DamageUiManager",
@@ -36422,6 +36414,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
+				"JsName": "KuroAiEdLibrary",
+				"ObfuscationName": "KuroAiEdLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			}
 		],
 		"ReflectionClassArray": [
@@ -74193,6 +74193,18 @@
 					{
 						"PropertyName": "InterpDuration",
 						"ObfuscationName": "InterpDuration",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "EnterTime",
+						"ObfuscationName": "EnterTime",
+						"IsWrapper": true,
+						"IsCache": true
+					},
+					{
+						"PropertyName": "ExitTime",
+						"ObfuscationName": "ExitTime",
 						"IsWrapper": true,
 						"IsCache": true
 					}

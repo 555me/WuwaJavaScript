@@ -23,7 +23,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         return "UiItem_GeneralPanel_Prefab"
     }
     async OnBeforeShowWorldMapSecondaryUiAsync(e) {
-        void 0 !== e.View && void 0 !== e.View.LoadingPromise && await e.View.LoadingPromise, await this.GJ1(e) || this.rmu(), await this.D_C(e) || this.U_C(), this.UJc(e) || this.BJc();
+        void 0 !== e.View && void 0 !== e.View.LoadingPromise && await e.View.LoadingPromise, await this.GJ1(e) || await this.D_C(e) || this.rmu(), this.UJc(e) || this.BJc();
         var i = e.MarkConfig;
         1 === i.RelativeType && e.IsGameplayHasReward() && await Promise.all([ControllerHolder_1.ControllerHolder.LevelPlayReportController.RequestLevelPlayRewardsAsync(i.RelativeDungeonId, i.RelativeId), this.CreateRewardItemBar()])
     }
@@ -47,7 +47,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         var i = e.IsLowMoraleLv(),
             i = (this.MapMoraleWarnItem.SetActive(i), i && this.MapMoraleWarnItem.UpdateTitle("Morale_title_7"), e.HasBoxCanGet()),
             i = (this.GetItem(25).SetUIActive(i), this.GetText(30).ShowTextNew("Morale_title_9"), e.IsHighDifficultyChallenge());
-        return this.GetItem(45).SetUIActive(i), this.UiBgItem?.ShowMoraleBg(i), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, i), !0
+        return this.GetItem(45).SetUIActive(i), this.UiBgItem?.ShowMoraleBg(i), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, i), await this.CreateRewardItemBar(), !0
     }
     rmu() {
         WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, !1), this.GetItem(45).SetUIActive(!1), this.MapMoraleLvItem?.SetActive(!1), this.MapMoraleWarnItem?.SetActive(!1), this.UiBgItem?.ShowMoraleBg(!1)
@@ -74,10 +74,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         if (!i) return !1;
         this.MapMoraleLvItem ? this.MapMoraleLvItem?.SetActive(!0) : (this.MapMoraleLvItem = new MapMoraleLvItem_1.MapMoraleLvItem, await this.MapMoraleLvItem.Init(this.GetItem(43), "UiItem_MapTipMorale1"), this.MapMoraleWarnItem = new MapMoraleWarnItem_1.MapMoraleWarnItem, await this.MapMoraleWarnItem.Init(this.GetItem(44))), this.MapMoraleLvItem.UpdateData(i.GetMapFlagChallengeLvItemData());
         e = i.IsLowLevel(), this.MapMoraleWarnItem.SetActive(e), e && this.MapMoraleWarnItem.UpdateTitle("Morale_32_MapIcon_LowLv_Tip"), this.GetItem(25).SetUIActive(!1), this.GetText(30).SetUIActive(!1), e = i.IsBossStronghold();
-        return this.GetItem(45).SetUIActive(e), this.UiBgItem?.ShowMoraleBg(e), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, e), !0
-    }
-    U_C() {
-        WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, !1), this.GetItem(45).SetUIActive(!1), this.MapMoraleLvItem?.SetActive(!1), this.MapMoraleWarnItem?.SetActive(!1), this.UiBgItem?.ShowMoraleBg(!1)
+        return this.GetItem(45).SetUIActive(!1), this.UiBgItem?.ShowMoraleBg(e), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, e), !0
     }
     async CreateRewardItemBar() {
         var e;

@@ -29,7 +29,7 @@ class PhantomManagerConfigNewFetterItem extends GridProxyAbstract_1.GridProxyAbs
         this.CurrentId = e.FetterId;
         var s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e.FetterId),
             s = (this.ElementItem?.Refresh(s.FetterElementPath), PublicUtil_1.PublicUtil.GetConfigTextByKey(s.FetterGroupName)),
-            s = (this.GetText(1)?.SetText(`${s}(${e.Count})`), this.IsSelectOnCb && this.Oei(this.IsSelectOnCb(e.FetterId)), ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomConfigData().GetFetterConfigIsOpen(e.FetterId));
+            s = (this.GetText(1)?.SetText(`${s} (${e.Count})`), this.IsSelectOnCb && this.Oei(this.IsSelectOnCb(e.FetterId)), ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomConfigData().GetFetterConfigIsOpen(e.FetterId));
         this.GetSprite(3)?.SetUIActive(s)
     }
     OnSelected(e) {

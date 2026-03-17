@@ -35,7 +35,8 @@ class WheelTowerSmallBossItem extends GridProxyAbstract_1.GridProxyAbstract {
             [16, UE.UISprite],
             [17, UE.UITexture],
             [18, UE.UINiagara],
-            [19, UE.UINiagara]
+            [19, UE.UINiagara],
+            [20, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.Bke]
         ]
@@ -51,7 +52,7 @@ class WheelTowerSmallBossItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = (this.GetItem(1)?.SetUIActive(!0), this.GetItem(4)?.SetUIActive(!1), this.vrf = e.WaveConfigId, ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e.WaveConfigId)),
             i = (this.SetTextureByPath(i.SmallIconInModeView, this.GetTexture(2)), this.IsSmall ? i.SmallIconInModeView : i.BigIconInModeView),
             i = (this.SetTextureByPath(i, this.GetTexture(5)), ModelManager_1.ModelManager.WheelTowerModel.GetCurrentWaveId()),
-            i = (this.GetItem(12)?.SetUIActive(i === this.vrf), e.HpPercentage),
+            i = (this.GetItem(12)?.SetUIActive(i === this.vrf), this.GetItem(20)?.SetUIActive(i === this.vrf), e.HpPercentage),
             i = (this.GetText(9)?.SetText(i + "%"), this.GetSprite(10)?.SetFillAmount(i / 100), e.HpPercentage <= 0),
             i = (this.SetFinished(i), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode);
         this.GetItem(6)?.SetUIActive(i), i && this.GetText(7)?.SetText("R" + e.Round)

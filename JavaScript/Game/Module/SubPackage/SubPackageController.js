@@ -29,7 +29,7 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     ENTER_AREA_CD = 1e4;
 class SubPackageController extends UiControllerBase_1.UiControllerBase {
     static DeleteUnneededResourceOnInit() {
-        this.Ugf || (this.Ugf = !0, LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin) && this.DeleteUnneededResource(!1))
+        this.Ugf || VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit() && (this.Ugf = !0, LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin)) && this.DeleteUnneededResource(!1)
     }
     static xFm() {
         if (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId = 0, !ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId) {
@@ -226,8 +226,7 @@ exports.SubPackageController = SubPackageController, (_a = SubPackageController)
 }, SubPackageController.Ylo = () => {
     ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && ControllerHolder_1.ControllerHolder.ResourceManagerController.UpdateServerQuestState()
 }, SubPackageController.p5a = () => {
-    if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) {
-        _a.DeleteUnneededResourceOnInit();
+    if (_a.DeleteUnneededResourceOnInit(), ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) {
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadLastDownLoadList);
         if (e && !(e.length <= 0)) {
             for (const a of e) 5 === ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(a) || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.includes(a) || (ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.push(a), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 3));

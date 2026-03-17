@@ -54,12 +54,16 @@ class RhythmShipSetView extends UiViewBase_1.UiViewBase {
         })
     }
     OnBeforeShow() {
-        this.YgC ? this.YgC = !1 : this.Esi()
+        this.YgC ? this.YgC = !1 : this.mTC()
     }
     Esi() {
         this.Ecg();
         var e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
         e.ScrollToGridIndex = 0, this.XgC?.RefreshByData(e)
+    }
+    mTC() {
+        var e = this.Scg.findIndex(e => 3 === e.Data.Type);
+        this.XgC?.GetProxyByGridIndex(e)?.Refresh(this.Scg[e].Data)
     }
     Ecg() {
         this.Scg = [], this.NIC("RhythmShipSetTitle_1", 0), this.VIC("RhythmShipSetItem_1", 2, this.FIC), this.NIC("RhythmShipSetTitle_2", 0), this.VIC("RhythmShipSetItem_2", 2, this.GIC), this.HIC("RhythmShipSetItem_3", 3, this.JgC)
@@ -87,7 +91,7 @@ class RhythmShipSetView extends UiViewBase_1.UiViewBase {
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var t, i = e[0];
-        return "Tab" === i ? (t = Number(e[1]), (t = this.TabComponent?.GetTabItemByIndex(t)?.GetRootItem()) ? [t, t] : void 0) : "Btn" === i && (t = Number(e[1]), i = this.XgC.GetProxyByGridIndex(t)) && (e = i.GetBtnItem()) ? [e, e] : void 0
+        return "Tab" === i ? (t = Number(e[1]), (t = this.TabComponent?.GetTabItemByIndex(t)?.GetRootItem()) ? [t, t] : void 0) : i.includes("Btn") && (t = Number(e[1]), e = this.XgC.GetProxyByGridIndex(t)) ? (t = e.GetBtnItem(), "Btn" === i ? t ? [t, t] : void 0 : (i = e.GetNavigationItem(), t && i ? [t, i] : void 0)) : void 0
     }
 }
 exports.RhythmShipSetView = RhythmShipSetView;

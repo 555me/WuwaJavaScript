@@ -21,7 +21,6 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
         }
     }
     OnInit() {
-        this.LocalCalibrationValue = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RhythmShipLocalCalibrationValue, 0) ?? 0;
         for (const r of [...ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetIdListByType(2, 0)])
             for (const t of ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelIdListByPlanet(r)) {
                 var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelIdByLevelId(t) ?? [];
@@ -32,6 +31,9 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     get ActivityData() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId);
         if (e) return e
+    }
+    InitLocalCalibrationValue() {
+        this.LocalCalibrationValue = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RhythmShipLocalCalibrationValue, 0) ?? 0
     }
     InitMainLinePlanetInfo(e) {
         for (const r of e.uzg)
@@ -260,6 +262,13 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     GetCurrentLevelIsMainLine() {
         var e;
         return !!this.RhythmShipLevelId && !!(e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(this.RhythmShipLevelId)) && !!(e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(e.Planet)) && e.ActivityId <= 0
+    }
+    SortTaskItem(e, r = !1) {
+        const t = r ? ModelManager_1.ModelManager.RhythmShipModel.ActivityData.LimitTaskInfoMap : ModelManager_1.ModelManager.RhythmShipModel.ActivityData.TaskInfoMap;
+        return e.sort((e, r) => {
+            e = t.get(e).H6n, r = t.get(r).H6n;
+            return (e === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : e + 1) - (r === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : r + 1)
+        })
     }
 }
 exports.RhythmShipModel = RhythmShipModel;

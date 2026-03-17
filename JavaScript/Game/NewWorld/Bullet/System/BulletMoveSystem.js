@@ -120,9 +120,9 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
         })) && e.EntityHandle?.Valid ? (t.SetTargetById(e.EntityHandle.Id), t.TargetActorComp) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "找不到技能目标的主控角色", ["TeamItem", void 0 === e], ["TeamItemValid", e?.EntityHandle?.Valid])) : t.TargetActorComp
     }
     QWo(t) {
-        var e, l, o, r = t.MoveInfo,
-            a = this.KWo(t);
-        a?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), r.FollowTargetBottom ? (l = (o = a.Entity.GetComponent(189)).ActorComp.ActorLocation, e.Set(l.X, l.Y, l.Z - o.GetHeightAboveGround(Math.min(r.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET)) - o.ActorComp.HalfHeight)) : (l = t.BulletDataMain?.Move.TrackTargetBone, o = BulletUtil_1.BulletUtil.GetTargetLocation(a, FNameUtil_1.FNameUtil.GetDynamicFName(l) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(o)), r.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, r.SpeedFollowTarget, r.LocationFollowTarget), t.SetActorLocation(r.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
+        var e, l, o, r, a, i = t.MoveInfo,
+            _ = this.KWo(t);
+        _?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), i.FollowTargetBottom ? (r = (l = _.Entity.GetComponent(189)).ActorComp.ActorLocation, a = Math.min(i.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET), o = l.GetHeightAboveGroundAccurate(a), e.Set(r.X, r.Y, r.Z - Math.min(a, o) - l.ActorComp.HalfHeight)) : (r = t.BulletDataMain?.Move.TrackTargetBone, a = BulletUtil_1.BulletUtil.GetTargetLocation(_, FNameUtil_1.FNameUtil.GetDynamicFName(r) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(a)), i.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, i.SpeedFollowTarget, i.LocationFollowTarget), t.SetActorLocation(i.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
     }
     VWo(t) {
         var e = this.KWo(t),

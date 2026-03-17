@@ -31,6 +31,7 @@ const puerts_1 = require("puerts"),
     CampUtils_1 = require("../../NewWorld/Character/Common/Blueprint/Utils/CampUtils"),
     FollowUtils_1 = require("../../NewWorld/Character/Common/Component/Abilities/Follow/FollowUtils"),
     IFollow_1 = require("../../NewWorld/Character/Common/Component/Abilities/Follow/IFollow"),
+    RoleTriggerController_1 = require("../../NewWorld/Character/Role/RoleTriggerController"),
     BattleSetting_1 = require("../../NewWorld/Setting/BattleSetting"),
     RenderModuleController_1 = require("../../Render/Manager/RenderModuleController"),
     ActorUtils_1 = require("../../Utils/ActorUtils"),
@@ -706,6 +707,9 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 79, "IsBulletCreateByFollowShooter");
         t = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo()?.Attacker;
         return !!t?.Valid && void 0 !== t.GetComponent(236)
+    }
+    static CheckIsRoleTriggerActor(t) {
+        return t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()
     }
 }(exports.WorldFunctionLibrary = WorldFunctionLibrary).IsChangeFootStep = !1, WorldFunctionLibrary.ChangeFootStepMaterialId = 0, exports.default = WorldFunctionLibrary;
 //# sourceMappingURL=WorldFunctionLibrary.js.map

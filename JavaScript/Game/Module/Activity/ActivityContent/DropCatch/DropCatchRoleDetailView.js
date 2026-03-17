@@ -75,12 +75,12 @@ class DropCatchRoleDetailView extends UiViewBase_1.UiViewBase {
                 var s = i[e];
                 0 === this.nMC && (this.nMC = s.Id), s.Id === this.nMC && (o = e);
                 let t = !1;
-                !a?.IsUnLock() || 0 < e && (h = ConfigManager_1.ConfigManager.DropCatchConfig.GetTargetRoleLevelInfo(a.Id, s.RoleId), !(h = a.GetLastLevelData(h.Id)) || !h.HasAnyStar) || (t = !0);
-                var h = {
-                    BookCfgId: s.Id,
-                    RoleCfgId: s.RoleId,
-                    IsUnlock: t
-                };
+                var h = ConfigManager_1.ConfigManager.DropCatchConfig.GetTargetRoleLevelInfo(a.Id, s.RoleId),
+                    h = (a.GetLevelData(h.Id)?.IsUnlock && (!(0 < e) || (h = a.GetLastLevelData(h.Id)) && h.HasAnyStar) && (t = !0), {
+                        BookCfgId: s.Id,
+                        RoleCfgId: s.RoleId,
+                        IsUnlock: t
+                    });
                 r.push(h)
             }
         }

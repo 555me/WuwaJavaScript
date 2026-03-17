@@ -193,7 +193,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         this.ActorComp.SetInputFacing(this.ActorComp.ActorForwardProxy)
     }
     InputAdjusted(t) {
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() && (this.suC = MotorcycleInputComponent_1.ConvertPolarInput(this.MoveVectorCache, this.TmpVector1, this.c7g, this.d7g, this.suC)), (this.PerformComp?.Driver?.GetComponent(218)?.HasTag(275316259) || this.TagComp?.HasTag(-1203255164)) && (this.TmpVector1.X = Math.max(0, this.TmpVector1.X)), t.DeepCopy(this.TmpVector1)
+        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? this.suC = MotorcycleInputComponent_1.ConvertPolarInput(this.MoveVectorCache, this.TmpVector1, this.c7g, this.d7g, this.suC) : this.TmpVector1.DeepCopy(this.MoveVectorCache), (this.PerformComp?.Driver?.GetComponent(218)?.HasTag(275316259) || this.TagComp?.HasTag(-1203255164)) && (this.TmpVector1.X = Math.max(0, this.TmpVector1.X)), t.DeepCopy(this.TmpVector1)
     }
     ExecuteInputCommand(t, i) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[MotorcycleInputComponent.ExecuteInputCommand]执行指令", ["action", t.Action], ["commandType", t.Command.CommandType], ["commandValue", t.Command.IntValue], ["eventId", t.Id]);

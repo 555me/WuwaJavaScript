@@ -169,7 +169,7 @@ class LauncherSdkBase {
         (0, exports.canUseSdk)() && ue_1.KuroSDKManager.LogMarketingEvent(e.GetReportString())
     }
     AdditionReportForSdk(e, r) {
-        Platform_1.Platform.IsMacPlatform() || (this.ReportMarketingEvent(r), this.x_C && this.ReportChannelEvent(e))
+        Platform_1.Platform.IsMacPlatform() || (this.ReportChannelEvent(e), this.x_C && this.ReportMarketingEvent(r))
     }
 }
 class LauncherSdkCloud extends(exports.LauncherSdkBase = LauncherSdkBase) {

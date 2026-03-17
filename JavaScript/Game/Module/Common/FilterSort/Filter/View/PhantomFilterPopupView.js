@@ -184,17 +184,12 @@ class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
                 Title: i ? "PhantomFilterCancelDiscardConfirmTitle" : "PhantomFilterDiscardConfirmTitle",
                 SubTitle: i ? "PhantomFilterCancelDiscardDisplayTips" : "PhantomFilterDiscardDisplayTips",
                 PhantomUniqueIdList: e.map(t => t.GetUniqueId()),
-                OnCancel: () => {
-                    i || this.UhC(e.map(t => t.GetUniqueId()), !i).then(this.ghC)
+                OnLeft: () => {},
+                OnMiddle: () => {
+                    this.UhC(e.map(t => t.GetUniqueId()), !i).then(this.ghC)
                 },
-                OnConfirm: () => {
-                    var t;
-                    i ? this.UhC(e.map(t => t.GetUniqueId()), !i).then(this.ghC) : (t = e.map(t => t.GetUniqueId()), ControllerHolder_1.ControllerHolder.InventoryController.ShowPhantomDiscardFusionTip(t).then(t => {
-                        t && (this.ghC(), this.CloseMe())
-                    }))
-                },
-                LeftTxtKey: i ? "PhantomFilterButtonText_Cancel" : "PhantomFilterButtonText_Confirm",
-                RightTxtKey: i ? "PhantomFilterButtonText_Confirm" : "PhantomFilterButtonText_Merge"
+                LeftTxtKey: "PhantomFilterButtonText_Cancel",
+                MiddleTxtKey: "PhantomFilterButtonText_Confirm"
             }, UiManager_1.UiManager.OpenView("PhantomBatchConfirmPopupView", t))
         }, this.xhC = () => {
             var t;
@@ -204,11 +199,12 @@ class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
                 Title: i ? "PhantomFilterCancelLockConfirmTitle" : "PhantomFilterLockConfirmTitle",
                 SubTitle: i ? "PhantomFilterCancelLockDisplayTips" : "PhantomFilterLockDisplayTips",
                 PhantomUniqueIdList: e.map(t => t.GetUniqueId()),
-                OnConfirm: () => {
+                OnLeft: () => {},
+                OnMiddle: () => {
                     this.BhC(e.map(t => t.GetUniqueId()), !i).then(this.ghC)
                 },
                 LeftTxtKey: "PhantomFilterButtonText_Cancel",
-                RightTxtKey: "PhantomFilterButtonText_Confirm"
+                MiddleTxtKey: "PhantomFilterButtonText_Confirm"
             }, UiManager_1.UiManager.OpenView("PhantomBatchConfirmPopupView", t))
         }
     }

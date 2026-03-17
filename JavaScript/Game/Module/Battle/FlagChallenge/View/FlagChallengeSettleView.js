@@ -16,7 +16,7 @@ const UE = require("ue"),
     SUCCESS_TEXT_COLOR = "f2efd5";
 class FlagChallengeSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ButtonMap = void 0, this.LevelPanel = void 0, this.$Fe = void 0, this.CnC = () => {
+        super(...arguments), this.ButtonMap = void 0, this.LevelPanel = void 0, this.$Fe = void 0, this.WTC = !1, this.CnC = () => {
             var e = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
                 t = ModelManager_1.ModelManager.FlagChallengeModel.GetRecommendLevel(e, !1);
             t && ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeMainView(e, t)
@@ -38,25 +38,28 @@ class FlagChallengeSettleView extends UiViewBase_1.UiViewBase {
         this.ButtonMap = new Map, await this.ZFe(), await this.pnC(), this.mGe(), this.Fuo()
     }
     OnBeforeShow() {
-        this.HEC()
+        this.HEC(), this.KTC()
     }
     OnBeforeHide() {
         this.o3e()
     }
     OnBeforeDestroy() {
-        this.o3e()
+        this.o3e(), this.WTC = !1
     }
     mGe() {
         var e = this.GetText(1);
         e.SetColor(UE.Color.FromHex("C48B29FF")), e.ShowTextNew("GenericPromptTypes_3_GeneralText");
         var t = e.GetOwner().GetComponentByClass(UE.UIEffectOutline.StaticClass());
-        e.outlineColor = UE.Color.FromHex(SUCCESS_OUTLINE_COLOR), this.GetTexture(2).SetColor(UE.Color.FromHex("8C754D7F")), t.SetOutlineColor(UE.Color.FromHex(SUCCESS_OUTLINE_COLOR)), e.SetColor(UE.Color.FromHex(SUCCESS_TEXT_COLOR)), this.PlaySequence("Success")
+        e.outlineColor = UE.Color.FromHex(SUCCESS_OUTLINE_COLOR), this.GetTexture(2).SetColor(UE.Color.FromHex("8C754D7F")), t.SetOutlineColor(UE.Color.FromHex(SUCCESS_OUTLINE_COLOR)), e.SetColor(UE.Color.FromHex(SUCCESS_TEXT_COLOR))
     }
     HEC() {
         let e = FlagChallengeDefine_1.FLAG_CHALLENGE_SETTLE_AUTO_LEAVE_TIME + 1;
         this.$Fe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
             e <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.dbf()) : this.ButtonMap.get(0).SetFloatText("InstanceDungeonLeftTimeToAutoLeave", (e--).toString())
         }, CommonDefine_1.MILLIONSECOND_PER_SECOND)
+    }
+    KTC() {
+        this.WTC || (this.PlaySequence("Success"), this.WTC = !0)
     }
     Fuo() {
         var e = ModelManager_1.ModelManager.FlagChallengeBattleModel.SettleInfo,

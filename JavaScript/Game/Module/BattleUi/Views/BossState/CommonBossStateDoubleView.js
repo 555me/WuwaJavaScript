@@ -77,7 +77,7 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
         this.YMf = !e || 0 === e.Slot
     }
     OnActivate() {
-        super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget) || EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget);
+        super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget) || (EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget, this.OnCharSetShowTarget));
         var [e, t] = this.JMf();
         e && this.QMf?.Activate(e), t && this.KMf?.Activate(t), this.Dst()
     }
@@ -88,7 +88,7 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
     }
     Reset() {}
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), this.B8f?.Clear(!0), this.B8f = void 0, this.k8f.Clear(), this.k8f = void 0, this.q8f.Clear(), this.q8f = void 0, this.O8f.Reset(), this.O8f = void 0, this.G8f.Reset(), this.G8f = void 0
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget, this.OnCharSetShowTarget), this.B8f?.Clear(!0), this.B8f = void 0, this.k8f.Clear(), this.k8f = void 0, this.q8f.Clear(), this.q8f = void 0, this.O8f.Reset(), this.O8f = void 0, this.G8f.Reset(), this.G8f = void 0
     }
     DestroyOverride() {
         return !1

@@ -78,7 +78,7 @@ class FlagChallengeController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeTaskUpdate, e)
     })
 }, FlagChallengeController.asC = e => {
-    ModelManager_1.ModelManager.FlagChallengeModel.UpdateLevelData(e.sqg)
+    ModelManager_1.ModelManager.FlagChallengeModel.UpdateLevelData(e.sqg), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeUpdateLevelData)
 }, FlagChallengeController.hsC = e => {
     const t = ModelManager_1.ModelManager.FlagChallengeModel;
     var l = [];

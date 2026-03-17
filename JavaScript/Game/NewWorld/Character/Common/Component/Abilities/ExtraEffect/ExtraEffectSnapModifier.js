@@ -195,7 +195,7 @@ class ModifyDamageElement extends ExtraEffectBase_1.BuffEffect {
             for (const i of t.BuffEffectManager.FilterById(63))
                 if (i.DamageIds.has(s)) return i.TargetType;
             if (t?.IsRoleBuffComponent())
-                if (t.HasBuffAuthority())
+                if (t.HasBuffAuthority() && t.GetFormationBuffComp())
                     for (const e of t.GetFormationBuffComp().BuffEffectManager.FilterById(63))
                         if (e.DamageIds.has(s)) return e.TargetType
         }

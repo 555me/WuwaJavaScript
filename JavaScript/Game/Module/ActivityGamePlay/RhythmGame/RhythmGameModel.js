@@ -1,14 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.RHYTHM_GAME_START_EVENT_NAME = exports.RHYTHM_GAME_END_TIP_NORMAL_EVENT_NAME = exports.RHYTHM_GAME_END_TIP_SSS_EVENT_NAME = exports.RHYTHM_GAME_FIREWORKS_EVENT_NAME = exports.RHYTHM_GAME_SPEED_DOWN_EVENT_NAME = exports.RHYTHM_GAME_SPEED_UP_EVENT_NAME = exports.RHYTHM_GAME_FEVER_END_EVENT_NAME = exports.RHYTHM_GAME_FEVER_LOOP_EVENT_NAME = exports.RHYTHM_GAME_FLICK_EVENT_NAME = exports.RHYTHM_GAME_LINE_HIT_EVENT_NAME = exports.RHYTHM_GAME_LINE_HOLD_EVENT_NAME = exports.RHYTHM_GAME_LINE_EVENT_NAME = exports.RHYTHM_GAME_HIT_EVENT_NAME = exports.RHYTHM_GAME_START_TRAIL_EFFECT = exports.RHYTHM_GAME_FIREWORKS_EFFECT = exports.RHYTHM_GAME_SPARKS_LINE_EFFECT = exports.RHYTHM_GAME_START_EFFECT = exports.rhythmGameFeverEffect = exports.rhythmGameHighSpeedEffect = exports.rhythmGameLockIconEffect = exports.rhythmGameHitResultExternalEffect = exports.rhythmGameHitResultEffect = exports.rhythmGameHitResultTexture = exports.RhythmGameModel = void 0;
+}), exports.RHYTHM_GAME_START_EVENT_NAME = exports.RHYTHM_GAME_END_TIP_NORMAL_EVENT_NAME = exports.RHYTHM_GAME_END_TIP_SSS_EVENT_NAME = exports.RHYTHM_GAME_FIREWORKS_EVENT_NAME = exports.RHYTHM_GAME_SPEED_DOWN_EVENT_NAME = exports.RHYTHM_GAME_SPEED_UP_EVENT_NAME = exports.RHYTHM_GAME_FEVER_END_EVENT_NAME = exports.RHYTHM_GAME_FEVER_LOOP_EVENT_NAME = exports.RHYTHM_GAME_FLICK_EVENT_NAME = exports.RHYTHM_GAME_LINE_HIT_EVENT_NAME = exports.RHYTHM_GAME_LINE_HOLD_EVENT_NAME = exports.RHYTHM_GAME_LINE_EVENT_NAME = exports.RHYTHM_GAME_HIT_EVENT_NAME = exports.RHYTHM_GAME_START_TRAIL_EFFECT = exports.RHYTHM_GAME_FIREWORKS_EFFECT = exports.RHYTHM_GAME_SPARKS_LINE_EFFECT = exports.RHYTHM_GAME_START_EFFECT = exports.rhythmGameFeverEffect = exports.rhythmGameHighSpeedEffect = exports.rhythmGameLockIconEffect = exports.rhythmGameHitResultExternalEffect = exports.rhythmGameHitResultEffect = exports.RHYTHM_GAME_TUNNEL_LINE_HIT_EFFECT = exports.rhythmGameHitResultTexture = exports.RhythmGameModel = void 0;
 const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem");
 class RhythmGameModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ForceTargetActor = void 0, this.CurSplineComponent = void 0, this.SplineLocation = Vector_1.Vector.Create(), this.RhythmGameConfig = void 0, this.n_C = 0, this.FeverCeiling = 0, this.s_C = []
+        super(...arguments), this.ForceTargetActor = void 0, this.CurSplineComponent = void 0, this.SplineLocation = Vector_1.Vector.Create(), this.RhythmGameConfig = void 0, this.OnRoadMode = !1, this.n_C = 0, this.FeverCeiling = 0, this.s_C = []
     }
     get CurSpeedLevelConfigIndex() {
         return this.n_C
@@ -46,7 +46,7 @@ exports.RhythmGameModel = RhythmGameModel, exports.rhythmGameHitResultTexture = 
     3: "T_RhythmGameBad",
     4: "T_RhythmGameMiss",
     5: ""
-};
+}, exports.RHYTHM_GAME_TUNNEL_LINE_HIT_EFFECT = "/Game/Aki/Effect/DataAsset/Niagara/Scene/3_2/3_2YinYou/DA_FX_Yinyou_Rectangle_Sparks_02.DA_FX_Yinyou_Rectangle_Sparks_02";
 const rhythmGameHitEffectPath = {
         IconBurstSparks01: "/Game/Aki/Effect/EffectGroup/Scenes/3_2/3_2YinYou/DA_Fx_Group_Yinyou_Icon_Burst_Sparks_01.DA_Fx_Group_Yinyou_Icon_Burst_Sparks_01",
         IconBurstSparks02: "/Game/Aki/Effect/EffectGroup/Scenes/3_2/3_2YinYou/DA_Fx_Group_Yinyou_Icon_Burst_Sparks_02.DA_Fx_Group_Yinyou_Icon_Burst_Sparks_02",

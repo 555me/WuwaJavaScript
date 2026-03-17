@@ -114,31 +114,21 @@ class PhantomManagerConfigData {
         return await ControllerHolder_1.ControllerHolder.InventoryController.RequestPhBaPlanBatchOper(e, r)
     }
     GetPhantomSmartDiscardUserPlan() {
-        var t = [];
-        for (const a of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) {
-            var r, e = a.GetUniqueId(),
-                e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e),
-                o = a.GetFetterGroupConfig().Id;
-            this.IsUsingMap.get(o) && this.$gC(e) && (r = e.GetMainPropShowAttributeList(1)[0].Id, o = {
-                FetterId: o,
-                Cost: e.GetCost(),
-                MainPropId: r,
-                IsEdit: !0
-            }, 2 !== this.GetPropCurrentState(o) || a.GetIsDeprecated() || t.push(a))
-        }
-        return t
+        var t, r, e, o = [];
+        for (const a of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) a.GetIsLock() || (t = a.GetUniqueId(), t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t), e = a.GetFetterGroupConfig().Id, this.IsUsingMap.get(e) && this.$gC(t) && (r = t.GetMainPropShowAttributeList(1)[0].Id, e = {
+            FetterId: e,
+            Cost: t.GetCost(),
+            MainPropId: r,
+            IsEdit: !0
+        }, 2 !== this.GetPropCurrentState(e) || a.GetIsDeprecated() || o.push(a)));
+        return o
     }
     GetPhantomSmartDiscardRecommendPlan() {
-        var t = [];
+        var t, r, e, o = [];
         if (0 === this.RecommendAllDiscardMap.size)
             for (const a of ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomManagerPlanAll()) 0 !== a.DiscardGroup.length && (this.RecommendAllDiscardMap.has(a.FetterId) || this.RecommendAllDiscardMap.set(a.FetterId, new Map), this.RecommendAllDiscardMap.get(a.FetterId).set(a.Cost, new Set(a.DiscardGroup)));
-        for (const i of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) {
-            var r, e = i.GetUniqueId(),
-                e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e),
-                o = i.GetFetterGroupConfig().Id;
-            this.$gC(e) && (r = e.GetCost(), this.RecommendAllDiscardMap.has(o)) && this.RecommendAllDiscardMap.get(o).has(r) && (e = e.GetMainPropShowAttributeList(1)[0].Id, this.RecommendAllDiscardMap.get(o).get(r).has(e)) && t.push(i)
-        }
-        return t
+        for (const i of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) i.GetIsLock() || (e = i.GetUniqueId(), e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e), t = i.GetFetterGroupConfig().Id, this.$gC(e) && (r = e.GetCost(), this.RecommendAllDiscardMap.has(t)) && this.RecommendAllDiscardMap.get(t).has(r) && (e = e.GetMainPropShowAttributeList(1)[0].Id, this.RecommendAllDiscardMap.get(t).get(r).has(e)) && o.push(i));
+        return o
     }
     DoLogReport(t, r = !1) {
         for (const a of t) {
@@ -148,7 +138,7 @@ class PhantomManagerConfigData {
         }
     }
     $gC(t) {
-        return !(this.DownFiveStarSwitch && t.GetQuality() < CalabashDefine_1.VISION_REFINE_FILTER_QUALITY || !t.GetVisionNoCultivated() || t.GetIsDeprecated() || ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(t.GetUniqueId()))
+        return !!t.GetVisionNoCultivated() && !t.GetIsDeprecated() && !ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(t.GetUniqueId())
     }
 }
 exports.PhantomManagerConfigData = PhantomManagerConfigData;

@@ -68,7 +68,7 @@ class RhythmShipChoseLevelView extends UiTickViewBase_1.UiTickViewBase {
         }, this._yC = !1, this.eeC = (t, i, e) => {
             this.BO_ = t, this.Og(i), this.PuC(), ModelManager_1.ModelManager.RhythmShipModel.GetLevelIsUnlock(e) ? (this.xQa(e), this._yC = !0) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(ModelManager_1.ModelManager.RhythmShipModel.GetLevelLockTips(e) ?? "RhythmShipLevelLockTips")
         }, this.teC = () => {
-            this.QZg?.SetUiActive(!1), RhythmShipController_1.RhythmShipController.StopLoopAudioEvent(), this.RuC?.PlayLevelSequenceByName("TipClose"), this.GetButton(15).RootUIComp.SetUIActive(1 === this.BO_), this.$Zg = 0, this.GetItem(18).SetUIActive(!0), this.GetItem(25).SetUIActive(!1)
+            this.QZg?.SetUiActive(!1), this.GTC(), this.RuC?.PlayLevelSequenceByName("TipClose"), this.GetButton(15).RootUIComp.SetUIActive(1 === this.BO_), this.$Zg = 0, this.GetItem(18).SetUIActive(!0), this.GetItem(25).SetUIActive(!1)
         }, this.ieC = (t, i, e) => {
             this.reC()
         }, this.Tct = (t, i) => {
@@ -159,12 +159,22 @@ class RhythmShipChoseLevelView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipJumpLevel, this.eeC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.ieC)
     }
     OnStart() {
+        this.GTC();
         var t = this.OpenParam;
         this.BO_ = t.OpenShowType, 2 === this.BO_ && (this.GetItem(38).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetButton(15).RootUIComp.SetUIActive(!1), this.GetItem(42).SetUIActive(!1), this.LuC.GetRootItem().SetUIActive(!1)), this.HZg = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetIdListByType(this.BO_, ModelManager_1.ModelManager.RhythmShipModel.ActivityId), this.QZg?.SetUiActive(!1), this.Og(t.PlanetId), this.PuC(), this.sSt(), this.reC()
+    }
+    OnBeforeDestroy() {
+        this.FTC()
     }
     OnBeforeShow() {
         this.GetText(12).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol.wzg.Proto_Resident)), this.GetText(9).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol.wzg.Proto_Limit)), RedDotController_1.RedDotController.BindRedDot("RhythmShipTask", this.GetItem(31)), RedDotController_1.RedDotController.BindRedDot("RhythmShipTimeLimitTask", this.GetItem(30));
         for (var [, t] of this.WZg) t.SetToggleSelect(!1)
+    }
+    GTC() {
+        RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent("play_ui_jiezoufeichuan_interface")
+    }
+    FTC() {
+        RhythmShipController_1.RhythmShipController.StopLoopAudioEvent()
     }
     OnAfterPlayStartSequence() {
         var t = this.OpenParam;
@@ -178,7 +188,7 @@ class RhythmShipChoseLevelView extends UiTickViewBase_1.UiTickViewBase {
     }
     sSt() {
         var t, i = ModelManager_1.ModelManager.RhythmShipModel.ActivityData;
-        i && (t = i.CheckIfInLimitTime(), this.GetButton(8).RootUIComp.SetUIActive(t), t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i.EndRewardTime, "{0}"), this.GetText(10).SetText(t ?? ""))
+        i && (t = i.CheckIfInLimitTime(), this.GetItem(39).SetUIActive(t), t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i.EndRewardTime, "{0}"), this.GetText(10).SetText(t ?? ""))
     }
     J1l() {
         var i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelIdListByPlanet(this.HZg[this.jZg]);
@@ -203,7 +213,7 @@ class RhythmShipChoseLevelView extends UiTickViewBase_1.UiTickViewBase {
         t && (this.jZg = this.HZg.indexOf(t));
         var i, t = this.HZg[this.jZg],
             e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(t);
-        e && ((i = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && !i?.RedDotInfo?.yzg.includes(t) && RhythmShipController_1.RhythmShipController.RhythmSetRedDotRequest(t, void 0, void 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Name), i = 3 === this.BO_, this.GetItem(24).SetUIActive(i), this.LuC.RefreshItem(!i), this.GetButton(15).RootUIComp.SetUIActive(1 === this.BO_), this.GetItem(2).SetUIActive(3 !== this.BO_), this.GetText(3).SetUIActive(!i), this.J1l(), this.oeC(), t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipBgById(e.BgId)) && !this.jMC && (this.l8e?.PlayLevelSequenceByName(t.StartLevelSequence), this.jMC = !0)
+        e && ((i = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && !i?.RedDotInfo?.yzg.includes(t) && RhythmShipController_1.RhythmShipController.RhythmSetRedDotRequest([t], void 0, void 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Name), i = 3 === this.BO_, this.GetItem(24).SetUIActive(i), this.LuC.RefreshItem(!i), this.GetButton(15).RootUIComp.SetUIActive(1 === this.BO_), this.GetItem(2).SetUIActive(3 !== this.BO_), this.GetText(3).SetUIActive(!i), this.J1l(), this.oeC(), t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipBgById(e.BgId)) && !this.jMC && (this.l8e?.PlayLevelSequenceByName(t.StartLevelSequence), this.jMC = !0)
     }
     PuC() {
         var t = this.HZg[this.jZg],
@@ -253,7 +263,14 @@ class RhythmShipChoseLevelItem extends UiPanelBase_1.UiPanelBase {
         }, this.kqe = () => {
             this.OnClickToggleCallBack?.(this.yq)
         }, this.ieC = (t, i, e) => {
-            i && this.neC && ModelManager_1.ModelManager.RhythmShipModel.LevelSubLevelInfoMap.get(this.yq)?.includes(i) && this.seC()
+            if (i && this.neC) {
+                var h = ModelManager_1.ModelManager.RhythmShipModel.LevelSubLevelInfoMap.get(this.yq);
+                for (const s of i)
+                    if (h?.includes(s)) {
+                        this.seC();
+                        break
+                    }
+            }
         }, this.n0C = t => {
             "Big" === t || "Small" === t ? this.Rjt || ModelManager_1.ModelManager.RhythmShipModel.GetLocalHavePlayAniByLevelId(this.yq) || (this.GetItem(9).SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("Unlock"), ModelManager_1.ModelManager.RhythmShipModel.SetLocalHavePlayAniLevelId(this.yq)) : this.GetItem(9).SetUIActive(this.Rjt)
         }

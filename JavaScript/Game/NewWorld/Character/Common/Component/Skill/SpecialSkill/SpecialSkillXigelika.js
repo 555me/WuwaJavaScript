@@ -15,6 +15,7 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     AA = 1,
     BB = 2,
     AB = 3,
+    resetTag = -1330261258,
     locTagA = [-1024251437, -1507283505, 2061268015, 1811296088],
     locTagB = [1776983819, 1539739062, -1024386384, 14710215],
     locUsedTagA = [146581603, 1138767107, -28863205, -1327297476],
@@ -23,10 +24,12 @@ class SpecialSkillXigelika extends SpecialSkillBase_1.SpecialSkillBase {
     constructor() {
         super(...arguments), this.ByC = new Queue_1.Queue, this.kyC = !1, this.qyC = !1, this.Jh = void 0, this.Xte = void 0, this.m1t = void 0, this.Jze = () => {
             this.ResetBean()
+        }, this.lne = (i, t) => {
+            t && this.ResetBean()
         }
     }
     OnStart() {
-        this.Jh = this.SpecialSkillComponent.Entity, this.Xte = this.Jh.GetComponent(206), this.m1t = this.Jh.GetComponent(203), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze)
+        this.Jh = this.SpecialSkillComponent.Entity, this.Xte = this.Jh.GetComponent(206), this.m1t = this.Jh.GetComponent(203), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), this.Xte?.ListenForTagAddOrRemove(resetTag, this.lne)
     }
     OnDisable() {}
     AddBean(i) {
@@ -38,7 +41,7 @@ class SpecialSkillXigelika extends SpecialSkillBase_1.SpecialSkillBase {
     }
     GetBeanResultant() {
         let i = 0;
-        return this.qyC || this.ByC.Size < QUEUE_MAX_LENGTH || (i = this.ByC.Get(0) === BEAN_A && this.ByC.Get(1) === BEAN_A ? AA : this.ByC.Get(0) === BEAN_B && this.ByC.Get(1) === BEAN_B ? BB : AB, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]印记组合结果", ["结果", i])), i
+        return i = this.Xte?.HasAllTag([locTagA[0], locTagA[1]]) || this.Xte?.HasAllTag([locTagA[2], locTagA[3]]) ? AA : this.Xte?.HasAllTag([locTagB[0], locTagB[1]]) || this.Xte?.HasAllTag([locTagB[2], locTagB[3]]) ? BB : AB, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]印记组合结果", ["结果", i]), i
     }
     ConsumeBean() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]消耗印记");

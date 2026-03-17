@@ -16,6 +16,7 @@ const puerts_1 = require("puerts"),
     AppUtil_1 = require("../../Update/AppUtil"),
     ResourceUpdateManager_1 = require("../../Update/ResourceDiffUpdate/ResourceUpdateManager"),
     BaseDefine_1 = require("../../BaseConfig/BaseDefine"),
+    Platform_1 = require("../../Platform/Platform"),
     DOWNLOAD_TRY_COUNT = 3,
     CLEAR_VIDEO_RES_GRAY_BOX = "ClearVideoResGrayBox";
 class VideoResourceInfo {
@@ -75,6 +76,7 @@ class VideoResUpdate {
     }
     static IsVideoClearGrayBoxHit() {
         if (!this.ba1) return !1;
+        if (Platform_1.Platform.IsCloudGame()) return LauncherLog_1.LauncherLog.Info("云游戏不开启Mp4分包"), !1;
         if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) LauncherLog_1.LauncherLog.Info("分包开启, 忽略mp4灰度, 直接命中");
         else {
             if (UE.KuroStaticLibrary.IsModuleLoaded("KuroSDK") && BaseConfigController_1.BaseConfigController.GetPublicValue("UseSDK") === BaseDefine_1.USESDK) return BaseConfigController_1.BaseConfigController.CheckGrayBoxHitByDeviceId(CLEAR_VIDEO_RES_GRAY_BOX, UE.KuroSDKManager.GetBasicInfo().DeviceId);
@@ -155,9 +157,9 @@ class VideoResUpdate {
             s = [],
             r = 0n,
             d = 0n;
-        for (const c of VideoResUpdate.ZF1) {
-            var [n, p, R, V] = VideoResUpdate.AnalyzeSingle(c[1]);
-            e = e.concat(n), t = t.concat(p), r += R, d += V, c[0].endsWith("0") ? (i = i.concat(n), o = o.concat(p)) : c[0].endsWith("1") ? (a = a.concat(n), s = s.concat(p)) : c[0].endsWith("2") && (i = i.concat(n), o = o.concat(p), a = a.concat(n), s = s.concat(p))
+        for (const u of VideoResUpdate.ZF1) {
+            var [n, p, R, V] = VideoResUpdate.AnalyzeSingle(u[1]);
+            e = e.concat(n), t = t.concat(p), r += R, d += V, u[0].endsWith("0") ? (i = i.concat(n), o = o.concat(p)) : u[0].endsWith("1") ? (a = a.concat(n), s = s.concat(p)) : u[0].endsWith("2") && (i = i.concat(n), o = o.concat(p), a = a.concat(n), s = s.concat(p))
         }
         return [e, t, i, o, a, s, r, d]
     }
@@ -250,8 +252,18 @@ class VideoResUpdate {
         LauncherLog_1.LauncherLog.Error("VideoCfg is not exist.")
     }
     static async DownloadVideoCfgManifestForConfig(e, t, i) {
-        var o, a, s;
-        return !!e && (o = this.duC(i), UE.BlueprintPathsLibrary.FileExists(o) && UE.KuroLauncherLibrary.CheckFileSha1(o, e.IndexSha1) && LauncherLog_1.LauncherLog.Info("已下载过清单文件", ["manifest", o]), a = UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList(), t = this.muC(t, i), i = new UrlPrefixDownload_1.UrlPrefixDownload, (s = new UrlPrefixDownload_1.RequestFileInfo).HashString = e.IndexSha1, s.Size = 0n, s.bUseDownloadCache = !1, s.Url = t, s.SavePath = o, (e = new Array).push(s), i.RequestFilesWithPrefix(e, a, DOWNLOAD_TRY_COUNT))
+        if (!e) return !1;
+        var o = this.duC(i);
+        if (UE.BlueprintPathsLibrary.FileExists(o)) {
+            if (UE.KuroLauncherLibrary.CheckFileSha1(o, e.IndexSha1)) return LauncherLog_1.LauncherLog.Info("已下载过清单文件", ["manifest", o]), !0;
+            UE.KuroLauncherLibrary.DeleteFile(o)
+        }
+        var a = UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList(),
+            t = this.muC(t, i),
+            i = new UrlPrefixDownload_1.UrlPrefixDownload,
+            s = new UrlPrefixDownload_1.RequestFileInfo,
+            e = (s.HashString = e.IndexSha1, s.Size = 0n, s.bUseDownloadCache = !1, s.Url = t, s.SavePath = o, new Array);
+        return e.push(s), i.RequestFilesWithPrefix(e, a, DOWNLOAD_TRY_COUNT)
     }
     static duC(e) {
         return ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + `Video/${e}/VideoManifest.json`
@@ -300,11 +312,8 @@ class VideoPreDownload {
     static AnalyzePreDownloadRequireFiles() {
         let e = [],
             t = [];
-        var i, o, a = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetFinishedVideos();
-        for ([i, o] of this.ZF1) {
-            var s, r = Number(i.split("_")[0]);
-            a.has(r) || ([r, s] = VideoResUpdate.AnalyzeSingle(o), e = e.concat(r), t = t.concat(s))
-        }
+        var i, o, a, s, r = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetFinishedVideos();
+        for ([i, o] of this.ZF1) VideoResUpdate.VideoMap.has(i) || (a = Number(i.split("_")[0]), r.has(a)) || ([a, s] = VideoResUpdate.AnalyzeSingle(o), e = e.concat(a), t = t.concat(s));
         return [e, t]
     }
 }(exports.VideoPreDownload = VideoPreDownload).qN1 = void 0, VideoPreDownload.ZF1 = new Map, VideoPreDownload.tZ = !1, VideoPreDownload.rwi = "";

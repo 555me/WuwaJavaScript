@@ -49,7 +49,7 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.dTf = new Map, this.rIC = 0
     }
     PhraseEx(t) {
-        t && (t = t.Fzg) && this.OnLevelRewardUpdateNotify(t.Nzg)
+        t && (t = t.Fzg) && (this.rIC = 0, this.OnLevelRewardUpdateNotify(t.Nzg))
     }
     GetLevelData(t) {
         return this.dTf.get(t)
@@ -59,10 +59,10 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
         return (t = t && t.find(t => t.NextGameplayId === e)) ? this.GetLevelData(t.Id) : void 0
     }
     GetLevelStarStatus(t, e) {
-        const r = this.GetLevelData(t);
-        if (r) {
-            const r = this.dTf.get(t);
-            t = r?.RewardStates;
+        const i = this.GetLevelData(t);
+        if (i) {
+            const i = this.dTf.get(t);
+            t = i?.RewardStates;
             if (t && t.length > e) return t[e]
         }
         return 0
@@ -71,19 +71,29 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
         var e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayByActivityId(this.Id);
         if (!e || 0 === e.length) return 0;
         if (0 !== this.rIC) return t = this.rIC, this.rIC = 0, t;
-        var r = e.length,
-            t = e[r - 1].Id;
-        let i = 0,
+        var i = e.length,
+            t = e[i - 1].Id;
+        let r = 0,
             s = 0,
-            a = 0,
-            n = !0,
+            n = 0,
+            a = !0,
             o = !0;
-        for (let t = 0; t < r; t++) {
+        for (let t = 0; t < i; t++) {
             var h = e[t].Id,
                 f = this.GetLevelData(h);
-            f && f.IsUnlock ? (a = h, f.CanReceiveReward && 0 === i && (i = h), f.IsAllStar || (o = !1, 0 === s && (s = h))) : n = !1
+            if (f && f.IsUnlock) {
+                if (0 < t) {
+                    var l = e[t - 1].Id,
+                        l = this.GetLevelData(l);
+                    if (l && 0 === l.GetTargetStarState(0)) {
+                        a = !1;
+                        continue
+                    }
+                }
+                n = h, f.CanReceiveReward && 0 === r && (r = h), f.IsAllStar || (o = !1, 0 === s && (s = h))
+            } else a = !1
         }
-        return 0 !== i ? i : n ? o || 0 === s ? t : s : 0 !== a ? a : e[0].Id
+        return 0 !== r ? r : a ? o || 0 === s ? t : s : 0 !== n ? n : e[0].Id
     }
     SetPreferredOpenLevel(t) {
         this.rIC = t
@@ -105,8 +115,8 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
             for (const e of t) this.UpdateTargetLevelData(e)
     }
     UpdateTargetLevelData(t) {
-        var e, r;
-        t && (e = t.Vzg, r = this.dTf.get(e) ?? new DropCatchLevelData) && (r.ConfigId = e, r.RewardStates = t.WIf, r.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.yzs), r.HighestScore = t.SMs, this.dTf.set(e, r))
+        var e, i;
+        t && (e = t.Vzg, i = this.dTf.get(e) ?? new DropCatchLevelData) && (i.ConfigId = e, i.RewardStates = t.WIf, i.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.yzs), i.HighestScore = t.SMs, this.dTf.set(e, i))
     }
     GetExDataRedPointShowState() {
         return this.GetCanReceive()
@@ -124,19 +134,19 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
     GetLevelUnlockHintText(t) {
         var e = this?.GetLevelData(t);
         if (e) {
-            var r = TimeUtil_1.TimeUtil.GetServerTime(),
+            var i = TimeUtil_1.TimeUtil.GetServerTime(),
                 e = e.UnlockTime;
-            if (r < e) {
-                e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e - r);
+            if (i < e) {
+                e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e - i);
                 if (e.CountDownText) {
-                    r = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("CoinCatch_LevelUnlockTimer_1");
-                    if (r) return StringUtils_1.StringUtils.Format(r, e.CountDownText)
+                    i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("CoinCatch_LevelUnlockTimer_1");
+                    if (i) return StringUtils_1.StringUtils.Format(i, e.CountDownText)
                 }
             } else {
-                r = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(t);
-                if (r) {
+                i = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(t);
+                if (i) {
                     e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("CoinCatch_UnlockLevelCondition_1");
-                    if (e) return StringUtils_1.StringUtils.Format(e, r.OpenDay.toString())
+                    if (e) return StringUtils_1.StringUtils.Format(e, i.OpenDay.toString())
                 }
             }
         }

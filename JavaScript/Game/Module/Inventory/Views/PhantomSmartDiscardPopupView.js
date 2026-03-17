@@ -89,17 +89,17 @@ class PhantomSmartDiscardPopupView extends UiViewBase_1.UiViewBase {
             Title: "PhantomFilterDiscardConfirmTitle",
             SubTitle: "PhantomFilterDiscardDisplayTips",
             PhantomUniqueIdList: e.map(e => e.GetUniqueId()),
-            OnCancel: () => {
+            OnMiddle: () => {
                 t.i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), this.ElC()
             },
-            OnConfirm: () => {
+            OnRight: () => {
                 t.i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
                 var e = this.dlC.map(e => e.GetUniqueId());
                 ControllerHolder_1.ControllerHolder.InventoryController.ShowPhantomDiscardFusionTip(e).then(e => {
                     e && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhantomProject_Warning07"), this.CloseMe())
                 })
             },
-            LeftTxtKey: "PhantomFilterButtonText_Confirm",
+            MiddleTxtKey: "PhantomFilterButtonText_Confirm",
             RightTxtKey: "PhantomFilterButtonText_Merge"
         };
         UiManager_1.UiManager.OpenView("PhantomBatchConfirmPopupView", e)

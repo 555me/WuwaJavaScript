@@ -11,7 +11,7 @@ class CharacterExploreModel extends ModelBase_1.ModelBase {
     }
     GetActiveExploreComponent() {
         if (this.ZIC?.Valid) return this.ZIC;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件", ["EntityId", this.ZIC?.Entity.Id], ["Valid", this.ZIC?.Valid])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件", ["Valid", this.ZIC?.Valid])
     }
     RegisterExploreComponent(e) {
         this.ZIC?.Valid && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] RegisterExploreComponent", ["OldComponentEntityId", this.ZIC?.Entity.Id]), this.ZIC = e

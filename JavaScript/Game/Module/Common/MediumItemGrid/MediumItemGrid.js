@@ -177,8 +177,8 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
     mwt(e) {
         this.SetFrameEffectVisible(e.FrameEffect), this.SetElement(e.ElementId), this.SetSortIndex(e.Index, e.HighlightIndex), this.SetTeamIcon(e.IsInTeam), this.SetRecommendVisible(e.IsRecommendVisible), this.SetUnRecommendVisible(e.IsUnRecommendVisible), this.SetIsDisable(e.IsDisable);
         let i = void 0,
-            t = ((e.IsTrialRoleVisible || e.IsRecommendBottomVisible) && (i = {
-                IsTrialRole: e.IsTrialRoleVisible ?? !1,
+            t = (e.IsRecommendBottomVisible && (i = {
+                IsTrialRole: !1,
                 IsRecommendRole: e.IsRecommendBottomVisible ?? !1
             }), this.SetRoleRightBottomTagVisible(i), void 0);
         e.IsTrialRoleVisible && (t = {

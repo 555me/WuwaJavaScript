@@ -66,7 +66,7 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         this.SetCurrentInfo(t), t?.EntityHandle?.Valid && LockOnDebug_1.LockOnDebug.SetDebugArrow(t), i && this.c$r(this.GetCurrentTarget(), this.GetCurrentTargetSocketName())
     }
     SetShowTarget(t, i = "", s = !1) {
-        t ? (this.TagComponent?.HasTag(2130437044) || this.TagComponent?.AddTag(2130437044), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharSetShowTarget, t.Id, i, s)) : this.TagComponent?.HasTag(2130437044) && (this.TagComponent?.RemoveTag(2130437044), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharSetShowTarget, -1, "", s)), this.ShowTargetSetTime = Time_1.Time.WorldTime;
+        t ? (this.TagComponent?.HasTag(2130437044) || this.TagComponent?.AddTag(2130437044), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharSetShowTarget, t.Id, i, s)) : this.TagComponent?.HasTag(2130437044) && (this.TagComponent?.RemoveTag(2130437044), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharEndShowTarget, -1, "", s)), this.ShowTargetSetTime = Time_1.Time.WorldTime;
         s = t?.Entity?.GetComponent(3);
         if (this.ShowTarget !== t || this.ShowTargetSocket !== i) {
             if (void 0 === t) return this.ShowTargetInternal = void 0, this.ShowTargetSocketInternal = "", GlobalData_1.GlobalData.BpEventManager.小队技能目标改变时.Broadcast(void 0), !1;

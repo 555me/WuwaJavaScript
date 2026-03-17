@@ -3,16 +3,12 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.TemporaryTeleportMarkItem = void 0;
 const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     TemporaryTeleportMarkItemView_1 = require("../MarkItemView/TemporaryTeleportMarkItemView"),
     ServerMarkItem_1 = require("./ServerMarkItem");
 class TemporaryTeleportMarkItem extends ServerMarkItem_1.ServerMarkItem {
     constructor(e, t, r, i) {
-        super(e, t, r, i), this.NDi = !1, this.Zbn = e => {
-            this.uil()
-        }
+        super(e, t, r, i), this.NDi = !1
     }
     get TeleportId() {
         return this.ServerMarkInfo?.TeleportId ?? 0
@@ -24,13 +20,13 @@ class TemporaryTeleportMarkItem extends ServerMarkItem_1.ServerMarkItem {
         return this.NDi
     }
     OnUpdate(e) {
-        super.OnUpdate(e), 1 === this.MapType && this.uil()
+        super.OnUpdate(e), 1 === this.MapType && this.UpdateMultiMapFloorSelectedState()
     }
     _il() {
         var e;
         this.InnerView && !this.IsDestroy && (e = this.InnerView) && e.UpdateIcon()
     }
-    uil() {
+    UpdateMultiMapFloorSelectedState() {
         var e = this.IsSelectThisFloor;
         this.IsSelectThisFloor = this.GetIsSelectThisFloor(), e !== this.IsSelectThisFloor && this._il()
     }
@@ -46,10 +42,7 @@ class TemporaryTeleportMarkItem extends ServerMarkItem_1.ServerMarkItem {
     OnInitialize() {
         super.OnInitialize();
         var e = this.ServerMarkInfo;
-        this.SetTrackData(e.TrackTarget), this.SetConfigId(this.ConfigId), this.UpdateVisibleRelativeState(), 2 === this.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.Zbn), this.uil()
-    }
-    OnDestroy() {
-        super.OnDestroy(), 2 === this.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.Zbn)
+        this.SetTrackData(e.TrackTarget), this.SetConfigId(this.ConfigId), this.UpdateVisibleRelativeState(), this.UpdateMultiMapFloorSelectedState()
     }
     GetMarkItemViewType() {
         return 25

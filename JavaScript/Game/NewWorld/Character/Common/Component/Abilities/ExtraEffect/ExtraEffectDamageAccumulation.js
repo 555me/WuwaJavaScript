@@ -43,7 +43,7 @@ class DamageAccumulation extends ExtraEffectBase_1.BuffEffect {
         for ([r, a] of h.entries()) {
             if (a?.IsRoleBuffComponent()) {
                 var c = a;
-                if (c.HasBuffAuthority()) {
+                if (c.HasBuffAuthority() && c.GetFormationBuffComp()) {
                     var c = c.GetFormationBuffComp(),
                         f = h[1 - r];
                     for (const o of c.BuffEffectManager.FilterById(19)) o.Check(e, f) && o.Execute(r, t)

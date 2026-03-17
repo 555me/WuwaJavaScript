@@ -67,7 +67,7 @@ class FlagChallengeBattleModel extends ModelBase_1.ModelBase {
         }, this.UpdateRoleTempLevelData(0, 0), this.UpdateBoxExp(0)
     }
     OnLeaveInstance() {
-        this.UpdateBoxExp(0), this.VW1.clear(), this.VH1 = void 0, this.OoC = 0, this.qoC = 0, this.GoC = 0, this.SetFlagChallengeBattleActive(!1)
+        this.f_C = 0, this.VW1.clear(), this.VH1 = void 0, this.OoC = 0, this.qoC = 0, this.GoC = 0, this.SetFlagChallengeBattleActive(!1)
     }
     IsFlagChallengeBattleActive() {
         return this.KoC

@@ -18,15 +18,15 @@ class RhythmShipData extends ActivityData_1.ActivityBaseData {
         var o = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetIdListByType(1, this.Id),
             r = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetIdListByType(3, this.Id);
         for (const a of [...o, ...r])
-            for (const s of ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelIdListByPlanet(a)) {
-                var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelIdByLevelId(s) ?? [];
-                ModelManager_1.ModelManager.RhythmShipModel.LevelSubLevelInfoMap.set(s, e)
+            for (const n of ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelIdListByPlanet(a)) {
+                var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelIdByLevelId(n) ?? [];
+                ModelManager_1.ModelManager.RhythmShipModel.LevelSubLevelInfoMap.set(n, e)
             }
-        for (const n of t.rzg?.azg ?? []) {
-            if (n.clu === Protocol_1.Aki.Protocol.wzg.Proto_Resident)
-                for (const h of n.vlu) this.TaskInfoMap.set(h.s5n, h);
-            if (n.clu === Protocol_1.Aki.Protocol.wzg.Proto_Limit)
-                for (const f of n.vlu) this.LimitTaskInfoMap.set(f.s5n, f)
+        for (const s of t.rzg?.azg ?? []) {
+            if (s.clu === Protocol_1.Aki.Protocol.wzg.Proto_Resident)
+                for (const h of s.vlu) this.TaskInfoMap.set(h.s5n, h);
+            if (s.clu === Protocol_1.Aki.Protocol.wzg.Proto_Limit)
+                for (const f of s.vlu) this.LimitTaskInfoMap.set(f.s5n, f)
         }
         this.RoleUnlockList = t.rzg?.gxf ?? [], this.RedDotInfo = t.rzg?.qKc ?? new Protocol_1.Aki.Protocol.Izg, this.YfC()
     }
@@ -49,8 +49,15 @@ class RhythmShipData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     GetGotoRhythmShipBtnRedDotActive() {
-        for (var [t] of this.SubLevelInfoMap)
-            if (ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelRedDotActive(t)) return !0;
+        var t, o;
+        if (this.IsUnLock())
+            for ([t, o] of ModelManager_1.ModelManager.RhythmShipModel.LevelSubLevelInfoMap) {
+                var r = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(t),
+                    r = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(r.Planet);
+                if (2 !== r.Type)
+                    for (const e of o)
+                        if (ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelRedDotActive(e)) return !0
+            }
         return !1
     }
     GetExDataRedPointShowState() {

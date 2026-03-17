@@ -45,8 +45,8 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
     IEg(t) {
         t.Wpf && (this._Eg = [...t.Wpf]), t.Qpf && (this.uEg = [...t.Qpf]), t.Pvg && (this.cEg = [...t.Pvg]), t.wvg && (this.dEg = [...t.wvg])
     }
-    IiC(t) {
-        t.Qpf && this.EEg(2, t.Qpf), t.Pvg && this.EEg(1, t.Pvg), t.wvg && this.EEg(3, t.wvg)
+    IiC(t, e, i) {
+        t && this.EEg(2, t), e && this.EEg(1, e), i && this.EEg(3, i)
     }
     TEg(t) {
         this.mEg = t.$pf;
@@ -93,12 +93,12 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
                 for (const s of t.Lvg) this.IsRegionItemInOpenTime(s) && e.set(s, 1);
             if (t.Rvg)
                 for (const o of t.Rvg) this.IsRegionItemInOpenTime(o) && e.set(o, 1);
-            this.dCg(e)
+            this.dCg(e), this.EiC(), this.IiC(t.Hpf, t.Lvg, t.Rvg)
         }
     }
     UpdateMotorOutlookOwnedChange(t) {
         t = t.Fpf;
-        t && (this.IEg(t), this.IiC(t))
+        t && this.IEg(t)
     }
     UpdateMotorOutlookEquippedChange(t) {
         t = t.Npf;

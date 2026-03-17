@@ -155,7 +155,7 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
         this.Gkf(), this.gUf(), this.GetScrollViewWithScrollbar(4).OnLateUpdate.Unbind()
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.nFf), this.gUf()
+        this.Reset(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.nFf), this.gUf()
     }
     SWf() {
         var t, i = this.GetScrollViewWithScrollbar(4);

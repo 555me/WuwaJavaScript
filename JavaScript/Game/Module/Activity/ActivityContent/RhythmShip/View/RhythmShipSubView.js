@@ -108,12 +108,13 @@ class RhythmShipSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.RefreshItemLayout(i)
     }
     NDn() {
-        var i = this.ActivityBaseData.IsUnLock(),
-            t = {
+        var i = this.ActivityBaseData,
+            t = i.IsUnLock(),
+            e = {
                 UnlockBtnTextId: "LongShanStage_Join01",
                 UnlockBtnFunction: this.dxl
             };
-        i ? (this.uxl.SetGeneralUnlockPerformance(t), this.uxl.SetPanelConditionVisible(!i), this.uxl.FunctionButton.SetUiActive(i)) : this.uxl.RefreshGeneralPerformance(t)
+        t ? (this.uxl.SetGeneralUnlockPerformance(e), this.uxl.SetPanelConditionVisible(!t), this.uxl.FunctionButton.SetUiActive(t), this.uxl.SetFunctionRedDotVisible(i.GetGotoRhythmShipBtnRedDotActive())) : this.uxl.RefreshGeneralPerformance(e)
     }
     Cxl() {
         var i = !this.ActivityBaseData.IsRecommendQuestFinish();

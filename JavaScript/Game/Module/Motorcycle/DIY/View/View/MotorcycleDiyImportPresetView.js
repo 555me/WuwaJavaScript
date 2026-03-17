@@ -70,6 +70,9 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase {
     OnBeforeHide() {
         this.CameraInputComponent.End()
     }
+    OnHandleReleaseScene() {
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()
+    }
     l2f() {
         var t, i = [];
         for (const r of ConfigManager_1.ConfigManager.MotorDiyConfig.GetAllMotorPresetList()) {

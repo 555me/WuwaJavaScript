@@ -16,8 +16,8 @@ const UE = require("ue"),
 class TetrisSelectLevelItemDetailPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.m_i = void 0, this.jFe = !1, this.D4g = !1, this.hyc = void 0, this._Vf = void 0, this.QSa = !1, this.sKe = TickSystem_1.TickSystem.InvalidId, this.RefreshTimeTick = i => {
-            var t = this.jFe;
-            this.jFe = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckChallengeIsOpen(this.m_i.ChallengeIds[0]), t !== this.jFe ? (this.D4g = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckPreChallengeComplete(this.m_i.ChallengeIds[0]), this.QSa = this.BpC(), this.PKt(), this._Ge()) : this.jFe || this.GetText(4).SetText(ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().GetUnlockDesc(this.hyc))
+            var t;
+            ActivityTetrisController_1.ActivityTetrisController.GetTetrisData() && this.m_i && (t = this.jFe, this.jFe = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckChallengeIsOpen(this.m_i.ChallengeIds[0]), t !== this.jFe ? (this.D4g = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckPreChallengeComplete(this.m_i.ChallengeIds[0]), this.QSa = this.BpC(), this.PKt(), this._Ge()) : this.jFe || this.GetText(4).SetText(ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().GetUnlockDesc(this.hyc)))
         }, this.Qbg = () => {
             var i;
             if (this.jFe) return this.D4g ? void UiManager_1.UiManager.OpenView("TetrisLevelDetailView", this.m_i) : (i = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(this.hyc).UnlockId) ? (i = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(i).LevelName, i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i, i), void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Encirle_DifficultyLockTips_Text", i)) : void 0;
@@ -55,7 +55,7 @@ class TetrisSelectLevelItemDetailPanel extends UiPanelBase_1.UiPanelBase {
         this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.sKe)
     }
     Refresh(i) {
-        this.m_i = i, this.hyc = this.m_i.ChallengeIds[0], this.jFe = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckChallengeIsOpen(this.m_i.ChallengeIds[0]), this.D4g = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckPreChallengeComplete(this.m_i.ChallengeIds[0]), this.QSa = this.BpC(), this.PKt(), this._Ge()
+        this.m_i = i, this.hyc = this.m_i.ChallengeIds[0], this.jFe = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckChallengeIsOpen(this.m_i.ChallengeIds[0]), this.D4g = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckPreChallengeComplete(this.m_i.ChallengeIds[0]), this.QSa = this.BpC(), this.PKt(), this._Ge(), this.PlayAnim("Start")
     }
     OnAfterHide() {
         this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Pause(this.sKe)

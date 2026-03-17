@@ -149,21 +149,25 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         let n = void 0,
             s = r[0].Id,
             o = 0;
-        0 < e && (n = this.GetBossInfoByRound(e - 1, t), s = n.Xif, o = 100 - this.GetBossHpPercentage(n));
+        0 < e && (n = this.GetBossInfoByRound(e - 1, t), s = n.Xif, o = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(100 - this.GetBossHpPercentage(n), 2));
         var h = [];
         let a = -1,
             l = -1,
             u = (t && (a = r.find(e => e.Round === WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND).Id, l = r.slice().reverse().find(e => e.Round === WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND).Id), s),
             f = n?.UJ_ ?? r[0].Round;
         for (;;) {
-            let e = 0;
-            u === s && f === n?.UJ_ && (e = o), u === i.Xif && f === i.UJ_ && (e = this.GetBossHpPercentage(i));
-            var d = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(u);
-            if (f = f <= WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND ? d.Round : f, h.push({
+            var c = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(u);
+            f = f <= WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND ? c.Round : f;
+            let e = 0,
+                t = 100;
+            u === s && f === n?.UJ_ && (t = o);
+            c = u === i.Xif && f === i.UJ_;
+            if (c && (e = this.GetBossHpPercentage(i), t = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(100 - e, 2)), h.push({
                     WaveConfigId: u,
                     Round: f,
-                    HpPercentage: e
-                }), u === i.Xif && f === i.UJ_) break; - 1 !== l && u === l ? (u = a, f++) : u++
+                    HpPercentage: e,
+                    LoseHpPercentage: t
+                }), c) break; - 1 !== l && u === l ? (u = a, f++) : u++
         }
         return h
     }

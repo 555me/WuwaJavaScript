@@ -782,7 +782,7 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
         return this.I6i || (this.I6i = new Map, this.I6i.set(8, 10007), this.I6i.set(6, 10002), this.I6i.set(10, 10010), this.I6i.set(12, 8), this.I6i.set(13, 9), this.I6i.set(14, 35), this.I6i.set(15, 21), this.I6i.set(16, 22), this.I6i.set(17, 23), this.I6i.set(18, 24), this.I6i.set(19, 25), this.I6i.set(20, 26), this.I6i.set(21, 27), this.I6i.set(22, 11)), this.I6i
     }
     GetSortMainPercentageAttributeMap() {
-        return this.T6i || (this.T6i = new Map, this.T6i.set(9, 10007), this.T6i.set(7, 10002), this.T6i.set(11, 10010), this.T6i.set(1001, 10007), this.T6i.set(1002, 10007), this.T6i.set(1003, 10007), this.T6i.set(1004, 10002), this.T6i.set(1005, 10002), this.T6i.set(1006, 10002), this.T6i.set(1007, 10010), this.T6i.set(1008, 10010), this.T6i.set(1009, 10010)), this.T6i
+        return this.T6i || (this.T6i = new Map, this.T6i.set(9, 10007), this.T6i.set(7, 10002), this.T6i.set(11, 10010), this.T6i.set(1001, 10002), this.T6i.set(1002, 10002), this.T6i.set(1003, 10002), this.T6i.set(1004, 10007), this.T6i.set(1005, 10007), this.T6i.set(1006, 10007), this.T6i.set(1007, 10010), this.T6i.set(1008, 10010), this.T6i.set(1009, 10010)), this.T6i
     }
     GetSubAttributeKey(t) {
         return this.GetSortSubAttributeMap().has(t) ? this.GetSortSubAttributeMap().get(t) : this.GetSortSubPercentageAttributeMap().has(t) ? this.GetSortSubPercentageAttributeMap().get(t) : 0
@@ -821,10 +821,11 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
         return e.add(3), e.add(4), ModelManager_1.ModelManager.SortModel.SortDataByData(t, 4, e, !1), t
     }
     RecordVisionRefineRedDot(t) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRefineTip, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineStorage)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(39).Set(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineStorage)
     }
     GetVisionRefineRedDot() {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRefineTip) ?? !0;
+        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRefineTip, 39);
+        var t = ModelManager_1.ModelManager.ServerStorageModel.Get(39).Get() ?? !0;
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10083) && t
     }
     GetVisionRefineMaterialCost(t) {

@@ -12,7 +12,7 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     TeleportMarkItemChildIconHandle_1 = require("./Handles/TeleportMarkItemChildIconHandle");
 class TeleportMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
     constructor(e) {
-        super(e), this.Zbn = e => {
+        super(e), this.OnSubMapChanged = e => {
             var t = this.Holder;
             t.IsSelectThisFloor = t.GetMultiMapId() === e, this.OnIconPathChanged(t.IconPath)
         }, this.uRi = e => {
@@ -22,10 +22,10 @@ class TeleportMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
         }
     }
     RegisterEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.OnMarkItemStateChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnlockTeleport, this.uRi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.OnMarkItemStateChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.OnSubMapChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnlockTeleport, this.uRi)
     }
     UnRegisterEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.OnMarkItemStateChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnlockTeleport, this.uRi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.OnMarkItemStateChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.OnSubMapChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnlockTeleport, this.uRi)
     }
     OnViewRefresh() {
         this.bl()

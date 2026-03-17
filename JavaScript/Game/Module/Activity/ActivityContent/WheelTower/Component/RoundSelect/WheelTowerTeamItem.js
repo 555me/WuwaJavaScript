@@ -61,8 +61,8 @@ class RoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         if (this.GetTexture(1)?.SetUIActive(r), this.GetItem(2)?.SetUIActive(r && !this.IsOnlyShowIcon), this.GetText(3)?.SetUIActive(r), this.GetItem(4)?.SetUIActive(r && !this.IsOnlyShowIcon), this.GetItem(5)?.SetUIActive(r), this.GetItem(6)?.SetUIActive(!r && this.CanClick), this.GetItem(7)?.SetUIActive(r && !this.IsOnlyShowIcon), this.GetItem(8)?.SetUIActive(!r && !this.CanClick), r) {
             var r = ModelManager_1.ModelManager.WheelTowerModel,
                 s = r.TryGetRealRoleId(t);
-            let e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(s).SkinId;
-            var a, o = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s),
+            let e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t).SkinId;
+            var a, o = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t),
                 o = (o && (e = o.GetRoleSkinId()), ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e).Card);
             this.SetTextureShowUntilLoaded(o, this.GetTexture(1)), this.IsOnlyShowIcon || (o = r.SelectedEnergyInfo.GetRoleEnergy(s), (a = this.GetText(3))?.SetText(o.toString()), a?.SetChangeColor(o <= 0, TowerData_1.redColor), a = r.IsEnhanceRole(s), this.GetItem(4)?.SetUIActive(a), o = void 0 !== r.CheckConflict(t), this.GetItem(7)?.SetUIActive(o))
         }

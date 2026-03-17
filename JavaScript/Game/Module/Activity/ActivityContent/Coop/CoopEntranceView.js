@@ -5,6 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
+    GameSettingsDeviceRender_1 = require("../../../../GameSettings/GameSettingsDeviceRender"),
+    GlobalData_1 = require("../../../../GlobalData"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -17,7 +19,7 @@ const UE = require("ue"),
     CoopEntryRoleItem_1 = require("./CoopEntryRoleItem");
 class CoopEntranceView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.S2m = void 0, this.CNe = void 0, this.lqe = void 0, this.uuf = void 0, this.M2m = e => {
+        super(...arguments), this.S2m = void 0, this.CNe = void 0, this.lqe = void 0, this.uuf = void 0, this.bTC = 0, this.M2m = e => {
             e = this.CNe.GetRoleIndexByRoleId(e.RoleId); - 1 !== e && UiManager_1.UiManager.OpenView("CoopRoleSelectView", {
                 ActivityData: this.CNe,
                 Index: e,
@@ -93,7 +95,10 @@ class CoopEntranceView extends UiViewBase_1.UiViewBase {
         }
     }
     OnBeforeShow() {
-        this.Ake(), this.Kwn(), this.GetItem(12)?.SetUIActive(!1)
+        this.Ake(), this.Kwn(), this.GetItem(12)?.SetUIActive(!1), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanRHI() && (this.bTC = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.LGUI.CreateMeshSectionOptVis"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.LGUI.CreateMeshSectionOptVis 0"))
+    }
+    OnBeforeHide() {
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.LGUI.CreateMeshSectionOptVis " + this.bTC)
     }
 }
 exports.CoopEntranceView = CoopEntranceView;

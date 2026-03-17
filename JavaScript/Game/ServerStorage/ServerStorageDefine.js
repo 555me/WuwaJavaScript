@@ -44,6 +44,7 @@ exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
     31: ServerStorageSet_1.ServerStorageSet,
     32: ServerStorageSet_1.ServerStorageSet,
     33: ServerStorageSet_1.ServerStorageSet,
-    34: ServerStorageSet_1.ServerStorageSet
+    34: ServerStorageSet_1.ServerStorageSet,
+    39: ServerStorageBoolean_1.ServerStorageBoolean
 };
 //# sourceMappingURL=ServerStorageDefine.js.map

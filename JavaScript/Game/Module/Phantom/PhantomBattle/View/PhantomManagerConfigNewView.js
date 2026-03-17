@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhantomManageConfigNewView = void 0;
 const UE = require("ue"),
+    TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     PublicUtil_1 = require("../../../../Common/PublicUtil"),
@@ -167,12 +168,12 @@ class PhantomManageConfigNewView extends UiTabViewBase_1.UiTabViewBase {
         for (const _ of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) _.GetFetterGroupConfig().Id === this.uU1 && (e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(_.GetUniqueId()).GetCost(), r.set(e, (r.get(e) ?? 0) + 1));
         t = Array.from(s);
         t.sort((t, e) => e - t);
-        for (const g of t) {
+        for (const m of t) {
             var a = {
                 FetterId: this.uU1,
-                Cost: g,
-                Count: r.get(g) ?? 0,
-                ItemId: o.get(g),
+                Cost: m,
+                Count: r.get(m) ?? 0,
+                ItemId: o.get(m),
                 IsEdit: !1
             };
             i.push(a)
@@ -180,8 +181,11 @@ class PhantomManageConfigNewView extends UiTabViewBase_1.UiTabViewBase {
         return this.RaC.set(this.uU1, i), i
     }
     LfC(t, e) {
-        var i = this.GetItem(9).IsUIActiveSelf();
-        !i && t ? (this.LevelSequence.IsPlayingSequence("Off") && this.LevelSequence.StopSequenceByKey("Off"), this.LevelSequence.PlayOrReplaySequenceByName("Press"), e && this.LevelSequence.StopSequenceByKey("Press", !1, !0)) : i && !t && (this.LevelSequence.IsPlayingSequence("Press") && this.LevelSequence.StopSequenceByKey("Press"), this.LevelSequence.PlayOrReplaySequenceByName("Off"), e) && this.LevelSequence.StopSequenceByKey("Off", !1, !0)
+        t ? (this.LevelSequence.IsPlayingSequence("Off") && this.LevelSequence.StopSequenceByKey("Off"), TimerSystem_1.TimerSystem.Next(() => {
+            this.LevelSequence.PlayOrReplaySequenceByName("Press"), e && this.LevelSequence.StopSequenceByKey("Press", !1, !0)
+        })) : (this.LevelSequence.IsPlayingSequence("Press") && this.LevelSequence.StopSequenceByKey("Press"), TimerSystem_1.TimerSystem.Next(() => {
+            e ? (this.LevelSequence.IsPlayingSequence("Off") && this.LevelSequence.StopSequenceByKey("Off", !1, !0), this.GetItem(9).SetUIActive(!1)) : this.LevelSequence.PlayOrReplaySequenceByName("Off")
+        }))
     }
     AaC() {
         ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanSetFiveStarSwitch().then(t => {

@@ -11,6 +11,7 @@ const UE = require("ue"),
     ControllerBase_1 = require("../../Core/Framework/ControllerBase"),
     Macro_1 = require("../../Core/Preprocessor/Macro"),
     TimerSystem_1 = require("../../Core/Timer/TimerSystem"),
+    Platform_1 = require("../../Launcher/Platform/Platform"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
     GlobalData_1 = require("../GlobalData"),
@@ -83,8 +84,7 @@ exports.GameSettingsController = GameSettingsController, (_a = GameSettingsContr
         _ = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetResolutionIndexByList(a.GetScreenResolution());
     n !== _ && GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.RESOLUTION, _, 0), Macro_1.NOT_SHIPPING_ENVIRONMENT && void 0 !== n && void 0 !== r && (e = ["全屏", "窗口全屏", "窗口"], t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetResolutionByList(n), r !== i || n !== _) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 69, "窗口模式和分辨率更新", ["窗口模式(实际)", e[a.GetFullscreenMode()]], ["(转换后)", e[1 + i]], ["(显示)", e[r + 1]], ["分辨率索引(实际)", _], ["(显示)", n], ["实际分辨率", a?.GetScreenResolution().ToString()], ["显示分辨率", t.ToString()])
 }, GameSettingsController.eEC = () => {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 95, "在打开登录界面之前-执行设置逻辑");
-    var e = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.HIGHESTFPS);
-    GameSettingsUtils_1.GameSettingsUtils.ApplyHighestFps(e)
+    var e;
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "在打开登录界面之前-执行预设置逻辑"), Platform_1.Platform.IsCloudGame() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "在云游戏平台下，不执行预设置FPS") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "在非云游戏平台下，执行预设置FPS"), e = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.HIGHESTFPS), GameSettingsUtils_1.GameSettingsUtils.ApplyHighestFps(e))
 };
 //# sourceMappingURL=GameSettingsController.js.map

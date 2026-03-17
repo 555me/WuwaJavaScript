@@ -10,7 +10,7 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class MotorcycleDiyStickerDecoItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.Hea = void 0, this.OnClickToggleBack = void 0, this.jbe = () => {
+        super(...arguments), this.Pe = void 0, this.Hea = void 0, this.G2e = void 0, this.OnClickToggleBack = void 0, this.jbe = () => {
             this.Pe && this.OnClickToggleBack?.(this.Pe.ItemId, this.GetExtendToggle(0), this.GetItem(7))
         }
     }
@@ -32,47 +32,47 @@ class MotorcycleDiyStickerDecoItem extends GridProxyAbstract_1.GridProxyAbstract
     async OnBeforeStartAsync() {
         return this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), Promise.resolve()
     }
-    Refresh(e, r, t) {
+    Refresh(e, t, i) {
         if (e) {
-            this.Pe = e;
-            var i = this.GetSprite(1),
-                o = this.GetItem(2),
+            var r = !this.Pe || this.Pe.ItemId !== e.ItemId,
+                o = (this.Pe = e, this.GetSprite(1)),
+                s = this.GetItem(2),
                 a = this.GetTexture(3),
-                s = this.GetItem(4),
-                n = this.GetItem(5),
+                n = this.GetItem(4),
+                h = this.GetItem(5),
                 c = this.GetItem(6),
-                h = this.GetItem(7),
-                M = this.GetItem(8),
-                h = (i.SetUIActive(!1), o.SetUIActive(!1), a.SetUIActive(!1), s.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(!1), h.SetUIActive(!1), M.SetUIActive(!1), e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerId(e.Part) : ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationId(e.Part)),
-                d = h === e.ItemId;
-            if (this.Hea?.StopCurrentSequence(!1, !0), this.Hea?.PlayOrReplaySequenceByName("Lock"), e.ItemId <= 0) {
-                var h = e.IsSticker ? CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerIcon") : CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyDecorationIcon"),
-                    l = e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSticker(e.Part) : ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(e.Part);
-                o.SetUIActive(!0), this.SetTextureByPath(h, a), c.SetUIActive(l)
+                M = this.GetItem(7),
+                d = this.GetItem(8),
+                M = (o.SetUIActive(!1), s.SetUIActive(!1), a.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(!1), M.SetUIActive(!1), d.SetUIActive(!1), e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerId(e.Part) : ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationId(e.Part)),
+                l = M === e.ItemId;
+            if (e.ItemId <= 0) {
+                var M = e.IsSticker ? CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerIcon") : CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyDecorationIcon"),
+                    g = e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSticker(e.Part) : ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(e.Part);
+                s.SetUIActive(!0), this.SetTextureByPath(M, a), c.SetUIActive(g), h.SetUIActive(!1), this.G2e = void 0
             } else {
-                o = e.IsSticker ? ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.ItemId) : ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e.ItemId);
-                if (!o) return;
-                i.SetUIActive(!0), a.SetUIActive(!0), this.SetTextureByPath(o.Icon, a);
-                h = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(o.QualityId);
-                this.SetSpriteByPath(h.Path, i, !1);
-                const g = e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e.ItemId) : ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(e.ItemId);
-                switch (g) {
+                s = e.IsSticker ? ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.ItemId) : ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e.ItemId);
+                if (!s) return;
+                o.SetUIActive(!0), a.SetUIActive(!0), this.SetTextureByPath(s.Icon, a);
+                M = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(s.QualityId);
+                this.SetSpriteByPath(M.Path, o, !1);
+                const m = e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e.ItemId) : ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(e.ItemId);
+                g = void 0 === this.G2e || this.G2e !== m;
+                switch (this.G2e = m) {
                     case 2:
                     case 0:
                         break;
                     case 3:
-                        n.SetUIActive(!0), M.SetUIActive(d);
+                        d.SetUIActive(l);
                         break;
                     case 4:
-                        s.SetUIActive(!0);
+                        n.SetUIActive(!0);
                         break;
                     case 1:
                         c.SetUIActive(!0)
-                }
-                1 !== g && ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) && (ModelManager_1.ModelManager.MotorcycleDiyModel.RemoveRedDotInViewOpenCache(e.ItemId), n.SetUIActive(!0), this.Hea.PlayOrReplaySequenceByName("Unlock"))
+                }(r || g) && (h.SetUIActive(3 === m), this.Hea?.StopCurrentSequence(!1, !0), this.Hea?.PlayOrReplaySequenceByName("Lock"), 1 !== m) && ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) && (ModelManager_1.ModelManager.MotorcycleDiyModel.RemoveRedDotInViewOpenCache(e.ItemId), h.SetUIActive(!0), this.Hea.PlayOrReplaySequenceByName("Unlock"))
             }
-            const g = d ? 1 : 0;
-            this.GetExtendToggle(0).SetToggleState(g, !1)
+            const m = l ? 1 : 0;
+            this.GetExtendToggle(0).SetToggleState(m, !1)
         }
     }
     OnSelected() {

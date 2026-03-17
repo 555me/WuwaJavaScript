@@ -246,7 +246,7 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
         o.fJg = n;
         o = await Net_1.Net.CallAsync(19643, o);
         if (o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Cvs, 24821), !1;
-        ModelManager_1.ModelManager.PhantomBattleModel.SetSelfPhantomConfigCode(o.mJg), r.PhantomSelfConfigNeedUpdate = !o.GeC, e ? r.UpdateFetterMap([]) : r.DoCacheDataUpdate(!0);
+        ModelManager_1.ModelManager.PhantomBattleModel.SetSelfPhantomConfigCode(o.mJg), r.PhantomSelfConfigNeedUpdate = !o.GeC, e ? (r.UpdateFetterMap([]), r.IsUsingMap.clear()) : r.DoCacheDataUpdate(!0);
         for (const d of t) r.UpdateFetterUsing(d, !0);
         return !0
     }
@@ -265,18 +265,19 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
         var e = new Protocol_1.Aki.Protocol.keC,
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomConfigData(),
             o = t.DownFiveStarSwitch,
-            e = (e.V2_ = !o, await Net_1.Net.CallAsync(24838, e));
-        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16696), !1;
-        t.DownFiveStarSwitch = !o;
-        var r = [];
-        for (const a of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) {
-            var n = a.GetUniqueId(),
-                n = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n);
-            n.GetVisionNoCultivated() && n.GetQuality() !== CalabashDefine_1.VISION_GOLD_QUALITY && r.push(a.GetUniqueId())
-        }
-        if (0 < r.length) {
-            e = Protocol_1.Aki.Protocol.Fxu.Proto_Disuse;
-            if (!await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(r, e)) return !1
+            r = (e.V2_ = !o, await Net_1.Net.CallAsync(24838, e));
+        if (r.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Cvs, 16696), !1;
+        if (t.DownFiveStarSwitch = !o, e.V2_) {
+            var n = [];
+            for (const l of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) {
+                var a = l.GetUniqueId(),
+                    a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(a);
+                a.GetVisionNoCultivated() && a.GetQuality() !== CalabashDefine_1.VISION_GOLD_QUALITY && n.push(l.GetUniqueId())
+            }
+            if (0 < n.length) {
+                r = Protocol_1.Aki.Protocol.Fxu.Proto_Disuse;
+                if (!await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(n, r)) return !1
+            }
         }
         return !0
     }

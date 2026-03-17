@@ -7,21 +7,21 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiManager_1 = require("../../../../Ui/UiManager"),
     ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController"),
     ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase"),
     ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo"),
-    RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel"),
-    ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+    RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
 class DropCatchSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.CommonInfoPanel = void 0, this.cxl = void 0, this.Jk_ = () => {
             var e;
-            this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("DropCatchLevelSelectView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, this.ActivityBaseData.Id)
+            ModelManager_1.ModelManager.GameModeModel?.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CoinCatch_MultiBan_Text") : (this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("DropCatchLevelSelectView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, this.ActivityBaseData.Id))
         }, this.mxl = () => {
-            var e, i;
-            ModelManager_1.ModelManager.GameModeModel?.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CoinCatch_MultiBan_Text") : (e = CommonParamById_1.configCommonParamById.GetIntConfig("DropCatchPreQuestId"), ModelManager_1.ModelManager.QuestNewModel.GetQuest(e) || (i = CommonParamById_1.configCommonParamById.GetStringConfig("DropCatchPreQuestTips"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i)), UiManager_1.UiManager.OpenView("QuestView", e))
+            var e, i = CommonParamById_1.configCommonParamById.GetIntConfig("DropCatchPreQuestId");
+            ModelManager_1.ModelManager.QuestNewModel.GetQuest(i) || (e = CommonParamById_1.configCommonParamById.GetStringConfig("DropCatchPreQuestTips"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(e)), UiManager_1.UiManager.OpenView("QuestView", i)
         }, this.Nqe = () => {
             var e, i, t = this.ActivityBaseData;
             void 0 !== t && (i = t?.GetFinishLevelCount(), e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayByActivityId(t.Id)?.length ?? 0, this.GetText(1)?.SetText(`<color=#81e869>${i}</color>/` + e), i = t?.GetCanReceive(), this.CommonInfoPanel?.GetFunctional()?.FunctionButton?.SetRedDotVisible(i))

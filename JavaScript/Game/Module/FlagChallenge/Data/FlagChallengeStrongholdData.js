@@ -52,9 +52,8 @@ class FlagChallengeStrongholdData {
         }
     }
     IsLowLevel() {
-        var e = ModelManager_1.ModelManager.FlagChallengeModel,
-            a = FlagChallengeUtils_1.FlagChallengeUtils.GetStrongholdActivityId(this.Id);
-        return !e.IsReachTargetLevel(a, this.StrongholdConfig.RecommendLevel) && e.GetTotalLevel(a) < e.GetMaxLevel(a)
+        var e, a;
+        return !this.ssC && (e = ModelManager_1.ModelManager.FlagChallengeModel, a = FlagChallengeUtils_1.FlagChallengeUtils.GetStrongholdActivityId(this.Id), !e.IsReachTargetLevel(a, this.StrongholdConfig.RecommendLevel)) && e.GetTotalLevel(a) < e.GetMaxLevel(a)
     }
     GetMarkId() {
         return this.StrongholdConfig.MarkId

@@ -24,7 +24,8 @@ class ActivityTetrisSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.ComponentRegisterInfos = [
             [0, UE.UIItem],
             [1, UE.UIText],
-            [2, UE.UIItem]
+            [2, UE.UIItem],
+            [3, UE.UIItem]
         ]
     }
     OnAddEventListener() {
@@ -48,8 +49,8 @@ class ActivityTetrisSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.Nqe()
     }
     Nqe() {
-        var e = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData();
-        this.GetText(1)?.SetText(e.GetCompleteChallengeCount().toString() + "/" + e.GetDisplayChallengeCount().toString())
+        var e;
+        this.ActivityBaseData.GetPreGuideQuestFinishState() ? (this.GetItem(3)?.SetUIActive(!0), e = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData(), this.GetText(1)?.SetText(e.GetCompleteChallengeCount().toString() + "/" + e.GetDisplayChallengeCount().toString())) : this.GetItem(3)?.SetUIActive(!1)
     }
 }
 exports.ActivityTetrisSubView = ActivityTetrisSubView;

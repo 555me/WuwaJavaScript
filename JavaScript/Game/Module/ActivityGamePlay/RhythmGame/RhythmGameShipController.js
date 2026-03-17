@@ -19,19 +19,17 @@ const UE = require("ue"),
     HIT_LOCK_EFFECT_DESTROY_TIME = 500;
 class RhythmGameShipController {
     static Initialize(e) {
-        RhythmGameShipController.UVg = e, RhythmGameShipController.$cC = e.SkeletalMesh?.GetAnimInstance(), RhythmGameShipController.WcC(), RhythmGameShipController.LvC(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameSpeedLevelConfigIndexChanged, RhythmGameShipController.wvC)
+        RhythmGameShipController.UVg = e, RhythmGameShipController.$cC = e.SkeletalMesh?.GetAnimInstance(), RhythmGameShipController.WcC(), RhythmGameShipController.SpawnLockIcon(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameSpeedLevelConfigIndexChanged, RhythmGameShipController.wvC)
     }
     static Release() {
-        if (RhythmGameShipController.UVg = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameSpeedLevelConfigIndexChanged, RhythmGameShipController.wvC), -1 !== RhythmGameShipController.gyC && (EffectSystem_1.EffectSystem.StopEffectById(RhythmGameShipController.gyC, "[RhythmGameShipController] Release Fire Effect", !1), RhythmGameShipController.gyC = -1), -1 !== RhythmGameShipController.fyC && this.SyC(), 0 < RhythmGameShipController.XMC.length) {
+        if (RhythmGameShipController.UVg = void 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRhythmGameSpeedLevelConfigIndexChanged, RhythmGameShipController.wvC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameSpeedLevelConfigIndexChanged, RhythmGameShipController.wvC), -1 !== RhythmGameShipController.gyC && (EffectSystem_1.EffectSystem.StopEffectById(RhythmGameShipController.gyC, "[RhythmGameShipController] Release Fire Effect", !1), RhythmGameShipController.gyC = -1), -1 !== RhythmGameShipController.fyC && this.SyC(), 0 < RhythmGameShipController.XMC.length) {
             for (const e of RhythmGameShipController.XMC) EffectSystem_1.EffectSystem.StopEffectById(e, "[RhythmGameShipController] Stop High Speed Effect", !1);
             RhythmGameShipController.XMC.length = 0
         }
         if (0 < RhythmGameShipController.YMC.length) {
             for (const t of RhythmGameShipController.YMC) EffectSystem_1.EffectSystem.StopEffectById(t, "[RhythmGameShipController] Stop Fever Effect", !1);
             RhythmGameShipController.YMC.length = 0
-        } - 1 !== RhythmGameShipController.xvC && (EffectSystem_1.EffectSystem.StopEffectById(RhythmGameShipController.xvC, "[RhythmGameShipController] Release Hit Lock Effect", !1), RhythmGameShipController.xvC = -1), -1 !== RhythmGameShipController.JMC && this.zMC(), RhythmGameShipController.UvC && (TimerSystem_1.TimerSystem.Remove(RhythmGameShipController.UvC), RhythmGameShipController.UvC = void 0);
-        for (const h of RhythmGameShipController.bvC) EffectSystem_1.EffectSystem.IsValid(h) && EffectSystem_1.EffectSystem.StopEffectById(h, "[RhythmGameShipController] Release Lock Icon", !1);
-        RhythmGameShipController.bvC.length = 0
+        } - 1 !== RhythmGameShipController.xvC && (EffectSystem_1.EffectSystem.StopEffectById(RhythmGameShipController.xvC, "[RhythmGameShipController] Release Hit Lock Effect", !1), RhythmGameShipController.xvC = -1), -1 !== RhythmGameShipController.JMC && this.zMC(), RhythmGameShipController.UvC && (TimerSystem_1.TimerSystem.Remove(RhythmGameShipController.UvC), RhythmGameShipController.UvC = void 0), RhythmGameShipController.StopLockIconEffect()
     }
     static FSC(e, t, h, o, r) {
         e = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, e, t), t = EffectSystem_1.EffectSystem.GetEffectActor(e);
@@ -81,9 +79,25 @@ class RhythmGameShipController {
     static zMC() {
         this.D9f(RhythmGameShipController.JMC, "[RhythmGameShipController] Stop Sparks Line Effect"), RhythmGameShipController.JMC = -1
     }
+    static SpawnLockIcon() {
+        if (RhythmGameShipController.UVg) {
+            if (!(0 < RhythmGameShipController.bvC.length))
+                for (let e = 0; e < 2; e++) {
+                    var t = RhythmGameModel_1.rhythmGameLockIconEffect[e];
+                    t ? (t = RhythmGameShipController.FSC(t, "[RhythmGameShipController] Spawn Lock Icon", RhythmGameShipController.UVg.SkeletalMesh, void 0, e => {
+                        var t = RhythmGameShipController.UVg.SkeletalMesh.D_GetRelativeTransform().Inverse();
+                        t.SetRotation(new UE.Rotator(0, 0, 0).Quaternion()), e.D_K2_SetActorRelativeTransform(t, !1, void 0, !1)
+                    }), RhythmGameShipController.bvC.push(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] LockIconEffect is null")
+                }
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+    }
+    static StopLockIconEffect() {
+        for (const e of RhythmGameShipController.bvC) EffectSystem_1.EffectSystem.IsValid(e) && EffectSystem_1.EffectSystem.StopEffectById(e, "[RhythmGameShipController] Release Lock Icon", !1);
+        RhythmGameShipController.bvC.length = 0
+    }
     static TriggerHitLockEffect() {
         var e;
-        RhythmGameShipController.UVg ? (e = RhythmGameModel_1.rhythmGameLockIconEffect[2]) ? (RhythmGameShipController.UvC && (TimerSystem_1.TimerSystem.Remove(RhythmGameShipController.UvC), RhythmGameShipController.UvC = void 0), this.D9f(RhythmGameShipController.xvC, "[RhythmGameShipController] Trigger Hit Lock Effect"), RhythmGameShipController.xvC = -1, RhythmGameShipController.xvC = this.FSC(e, "[RhythmGameShipController] Trigger Hit Lock Effect", RhythmGameShipController.UVg.SkeletalMesh, void 0, e => {
+        RhythmGameShipController.UVg ? 0 === RhythmGameShipController.bvC.length ? Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "[RhythmGameShipController] LockIconEffectHandles is empty, no need to trigger hit lock effect") : (e = RhythmGameModel_1.rhythmGameLockIconEffect[2]) ? (RhythmGameShipController.UvC && (TimerSystem_1.TimerSystem.Remove(RhythmGameShipController.UvC), RhythmGameShipController.UvC = void 0), -1 !== RhythmGameShipController.xvC && (this.D9f(RhythmGameShipController.xvC, "[RhythmGameShipController] Trigger Hit Lock Effect"), RhythmGameShipController.xvC = -1), RhythmGameShipController.xvC = this.FSC(e, "[RhythmGameShipController] Trigger Hit Lock Effect", RhythmGameShipController.UVg.SkeletalMesh, void 0, e => {
             var t = RhythmGameShipController.UVg.SkeletalMesh.D_GetRelativeTransform().Inverse();
             t.SetRotation(new UE.Rotator(0, 0, 0).Quaternion()), e.D_K2_SetActorRelativeTransform(t, !1, void 0, !1)
         }), this.UvC = TimerSystem_1.TimerSystem.Delay(() => {
@@ -131,14 +145,5 @@ class RhythmGameShipController {
     }
 }(exports.RhythmGameShipController = RhythmGameShipController).UVg = void 0, RhythmGameShipController.$cC = void 0, RhythmGameShipController.gyC = -1, RhythmGameShipController.WdC = !0, RhythmGameShipController.bvC = [], RhythmGameShipController.xvC = -1, RhythmGameShipController.UvC = void 0, RhythmGameShipController.XMC = [], RhythmGameShipController.YMC = [], RhythmGameShipController.fyC = -1, RhythmGameShipController.JMC = -1, RhythmGameShipController.wvC = e => {
     RhythmGameShipController.WcC(), 3 <= e ? RhythmGameShipController.PvC() : RhythmGameShipController.DvC(), 4 <= e ? (RhythmGameShipController.pyC(), RhythmGameShipController.yyC(), RhythmGameShipController.ZMC()) : (RhythmGameShipController.vyC(), RhythmGameShipController.SyC(), RhythmGameShipController.zMC())
-}, RhythmGameShipController.LvC = () => {
-    if (RhythmGameShipController.UVg)
-        for (let e = 0; e < 2; e++) {
-            var t = RhythmGameModel_1.rhythmGameLockIconEffect[e];
-            t ? (t = RhythmGameShipController.FSC(t, "[RhythmGameShipController] Spawn Lock Icon", RhythmGameShipController.UVg.SkeletalMesh, void 0, e => {
-                var t = RhythmGameShipController.UVg.SkeletalMesh.D_GetRelativeTransform().Inverse();
-                t.SetRotation(new UE.Rotator(0, 0, 0).Quaternion()), e.D_K2_SetActorRelativeTransform(t, !1, void 0, !1)
-            }), RhythmGameShipController.bvC.push(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] LockIconEffect is null")
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
 };
 //# sourceMappingURL=RhythmGameShipController.js.map

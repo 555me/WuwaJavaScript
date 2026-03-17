@@ -17,13 +17,13 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     TetrisUtils_1 = require("./TetrisUtils");
 class TetrisPlayController {
     constructor() {
-        this.jzg = new TetrisPlayData_1.TetrisBoardData, this.$zg = new TetrisPlayData_1.TetrisScoreData, this.Wzg = new TetrisPlayData_1.TetrisGemData, this.Kzg = [], this.HandShapes = [], this.CurrentLevelConfig = void 0, this.IsGameOver = !1, this.CurrentRoundIndex = 0, this.XGg = 0, this.CurrentDifficulty = 0, this.ydC = 0, this.SdC = void 0, this.SSC = 0, this.MSC = 0, this.ESC = "", this.ISC = "", this.mpC = !1, this.OnDataUpdate = void 0, this.OnCombo = void 0, this.OnRefillHandShapes = void 0, this.OnPlaceAnimation = void 0, this.OnRemoveAnimation = void 0, this.OnCleanAnimation = void 0, this.OnLoseBoardAnimation = void 0
+        this.jzg = new TetrisPlayData_1.TetrisBoardData, this.$zg = new TetrisPlayData_1.TetrisScoreData, this.Wzg = new TetrisPlayData_1.TetrisGemData, this.Kzg = [], this.HandShapes = [], this.CurrentLevelConfig = void 0, this.IsGameOver = !1, this.CurrentRoundIndex = 0, this.XGg = 0, this.CurrentDifficulty = 0, this.ydC = 0, this.SdC = void 0, this.SSC = 0, this.sRC = "", this.MSC = 0, this.ESC = "", this.ISC = "", this.pQu = 0, this.mpC = !1, this.OnDataUpdate = void 0, this.OnCombo = void 0, this.OnRefillHandShapes = void 0, this.OnPlaceAnimation = void 0, this.OnRemoveAnimation = void 0, this.OnCleanAnimation = void 0, this.OnLoseBoardAnimation = void 0
     }
     InitLevel(t) {
-        this.SSC = Date.now(), this.MSC = 0, this.ESC = "", this.ISC = "", this.CurrentRoundIndex = 1, this.gAf(t), this.CVc(t), this.Qzg()
+        this.SSC = Date.now(), this.aRC(), this.MSC = 0, this.ESC = "", this.ISC = "", this.pQu = 1, this.CurrentRoundIndex = 1, this.gAf(t), this.CVc(t), this.Qzg(), this.SendStartLogData()
     }
     ResetLevel(t) {
-        this.SSC = Date.now(), this.MSC = 0, this.ESC = "", this.ISC = "", this.CurrentRoundIndex = 1, this.jzg.Reset(), this.$zg.Reset(), this.Wzg.Reset(), this.HandShapes = [], this.IsGameOver = !1, this.ydC = 0, this.SdC = void 0, this.CVc(t)
+        this.SSC = Date.now(), this.aRC(), this.MSC = 0, this.ESC = "", this.ISC = "", this.pQu = 1, this.CurrentRoundIndex = 1, this.jzg.Reset(), this.$zg.Reset(), this.Wzg.Reset(), this.HandShapes = [], this.IsGameOver = !1, this.ydC = 0, this.SdC = void 0, this.CVc(t), this.SendStartLogData()
     }
     gAf(t) {
         this.CurrentLevelConfig = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(t)
@@ -38,31 +38,31 @@ class TetrisPlayController {
         return this.CurrentLevelConfig.TargetResults[this.CurrentDifficulty].MapIntInt
     }
     GetCurrentTargetRecord() {
-        var t, e, i = {};
-        for ([t, e] of this.GetCurrentTarget()) i[t.toString()] = e;
-        return i
+        var t, i, e = {};
+        for ([t, i] of this.GetCurrentTarget()) e[t.toString()] = i;
+        return e
     }
-    OnPlayerDropShape(t, e, i) {
+    OnPlayerDropShape(t, i, e) {
         var r, s;
-        this.IsGameOver || this.mpC || (r = this.HandShapes[t]) && this.CanPlaceShape(r.Offsets, e, i) && (this.PlaceShape(r, e, i), this.MSC++, s = r.Offsets.length, this.HandShapes[t] = void 0, this.Xzg(s), this.dEC(), this.NotifyUi(), t = r.Offsets.map(t => ({
-            Row: e + t.Row,
-            Column: i + t.Column
+        this.IsGameOver || this.mpC || (r = this.HandShapes[t]) && this.CanPlaceShape(r.Offsets, i, e) && (this.PlaceShape(r, i, e), this.MSC++, s = r.Offsets.length, this.HandShapes[t] = void 0, this.Xzg(s), this.dEC(), this.NotifyUi(), t = r.Offsets.map(t => ({
+            Row: i + t.Row,
+            Column: e + t.Column
         })), this.OnPlaceAnimation?.(t, () => {
-            this.UpdateGameState(), this.SendRoundLogData(), this.CurrentRoundIndex++
+            this.UpdateGameState(), this.CurrentRoundIndex++
         }))
     }
     Xzg(t) {
-        var e = this.CheckAndClear();
-        const i = this.IsBoardEmpty();
-        var r = this.Calculate(e.Lines, i, this.CurrentRoundIndex);
+        var i = this.CheckAndClear(),
+            e = this.IsBoardEmpty(),
+            r = this.Calculate(i.Lines, e, this.CurrentRoundIndex);
         const s = new Map;
-        if (0 < e.CollectedGems.length && e.CollectedGems.forEach(t => {
+        if (0 < i.CollectedGems.length && i.CollectedGems.forEach(t => {
                 this.Wzg.AddGem(t, 1);
-                var e = s.get(t) ?? 0;
-                s.set(t, e + 1)
-            }), 0 < e.Lines && this.OnCombo) {
+                var i = s.get(t) ?? 0;
+                s.set(t, i + 1)
+            }), 0 < i.Lines && this.OnCombo) {
             var o, h, n = this.$zg.GetComboCount(),
-                a = e.ClearedRows.length + e.ClearedCols.length,
+                a = i.ClearedRows.length + i.ClearedCols.length,
                 l = [];
             for ([o, h] of s) l.push({
                 GemId: o,
@@ -70,29 +70,36 @@ class TetrisPlayController {
             });
             a = {
                 ClearedLines: a,
-                IsBoardEmpty: i,
+                IsBoardEmpty: e,
                 ComboCount: n,
                 Score: r,
                 GemList: l,
-                ClearedRows: e.ClearedRows,
-                ClearedCols: e.ClearedCols,
+                ClearedRows: i.ClearedRows,
+                ClearedCols: i.ClearedCols,
                 GameMode: this.GetGameMode()
             };
             this.OnCombo(a)
-        }(0 < e.ClearedPositions.length || 0 < e.SealChangePositions.length) && this.OnRemoveAnimation && (this.mpC = !0, this.OnRemoveAnimation(e.ClearedPositions, e.SealChangePositions, e.ClearedRows, e.ClearedCols, () => {
-            i && this.OnCleanAnimation && this.OnCleanAnimation(), this.mpC = !1
-        }))
+        }
+        if ((0 < i.ClearedPositions.length || 0 < i.SealChangePositions.length) && this.OnRemoveAnimation) {
+            this.mpC = !0;
+            const _ = e && void 0 !== this.OnCleanAnimation;
+            this.OnRemoveAnimation(i.ClearedPositions, i.SealChangePositions, i.ClearedRows, i.ClearedCols, _, () => {
+                _ ? this.OnCleanAnimation?.(() => {
+                    this.mpC = !1
+                }) : this.mpC = !1
+            })
+        }
     }
     UpdateGameState() {
-        this.Jzg() ? (this.IsGameOver = !0, this.OnGameWin(), this.SendResultLogData()) : this.Zzg() && (this.IsGameOver = !0, this.eZg())
+        this.Jzg() ? (this.IsGameOver = !0, this.OnGameWin(), this.SendResultLogData(1)) : this.Zzg() && (this.IsGameOver = !0, this.eZg())
     }
     dEC() {
-        this.HandShapes.every(t => void 0 === t) && (this.RefillHandShapes(), this.OnRefillHandShapes?.())
+        this.HandShapes.every(t => void 0 === t) && (this.pQu++, this.RefillHandShapes(), this.OnRefillHandShapes?.())
     }
     RefillHandShapes() {
         this.HandShapes = this.GenerateBlocks(this.CurrentLevelConfig.BlockNum);
         var t = this.TSC(this.HandShapes);
-        "" === this.ESC && (this.ESC = t), this.ISC = t, this.MdC()
+        "" === this.ESC && (this.ESC = t), this.ISC = t, this.MdC(), this.SendRoundLogData()
     }
     MdC() {
         this.SdC = {
@@ -101,6 +108,7 @@ class TetrisPlayController {
             ScoreSnapshot: this.$zg.CreateSnapshot(),
             GemSnapshot: this.Wzg.CreateSnapshot(),
             CurrentRoundIndex: this.CurrentRoundIndex,
+            CurrentStageIndex: this.pQu,
             PlaceCount: this.MSC
         }
     }
@@ -121,26 +129,26 @@ class TetrisPlayController {
     }
     Jzg() {
         if (this.CurrentLevelConfig) {
-            var t, e, i = this.GetGameMode();
-            if (1 === i) return this.GetCurrentScore() >= this.GetCurrentTarget().get(0);
-            if (2 === i) {
-                for ([t, e] of this.GetCurrentTarget())
-                    if (this.Wzg.GetGem(t) < e) return !1;
+            var t, i, e = this.GetGameMode();
+            if (1 === e) return this.GetCurrentScore() >= this.GetCurrentTarget().get(0);
+            if (2 === e) {
+                for ([t, i] of this.GetCurrentTarget())
+                    if (this.Wzg.GetGem(t) < i) return !1;
                 return !0
             }
         }
         return !1
     }
     Zzg() {
-        for (const i of this.HandShapes)
-            if (void 0 !== i)
-                for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
+        for (const e of this.HandShapes)
+            if (void 0 !== e)
+                for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
                     for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
-                        if (this.CanPlaceShape(i.Offsets, e, t)) return !1;
+                        if (this.CanPlaceShape(e.Offsets, i, t)) return !1;
         return !0
     }
-    NotifyUi(t = !1, e = !1) {
-        this.OnDataUpdate && this.OnDataUpdate(t, e)
+    NotifyUi(t = !1, i = !1) {
+        this.OnDataUpdate && this.OnDataUpdate(t, i)
     }
     GetGridModel() {
         return this.jzg
@@ -154,10 +162,10 @@ class TetrisPlayController {
         }))
     }
     mEC() {
-        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
+        for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) {
-                var i = this.jzg.Cells[e][t];
-                i.Reset(), i.ColorId = 7
+                var e = this.jzg.Cells[i][t];
+                e.Reset(), e.ColorId = 7
             }
     }
     OnLoseReset() {
@@ -170,13 +178,14 @@ class TetrisPlayController {
         this.iIC(this.GenRequestMsgWithTargetResult())
     }
     iIC(t) {
-        const e = this.CurrentLevelConfig.Id,
-            i = TetrisUtils_1.TetrisUtils.IsHardLevel(this.CurrentLevelConfig),
-            r = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(e),
-            s = r ? void 0 : t;
+        const i = this.CurrentLevelConfig.Id,
+            e = TetrisUtils_1.TetrisUtils.IsHardLevel(this.CurrentLevelConfig),
+            r = TetrisUtils_1.TetrisUtils.IsEggLevel(this.CurrentLevelConfig),
+            s = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(i),
+            o = s ? void 0 : t;
         UiManager_1.UiManager.OpenView("TetrisTipsWinView", () => {
-            r ? (UiManager_1.UiManager.CloseView("TetrisPlayView"), i && UiManager_1.UiManager.CloseView("TetrisLevelDetailView")) : ActivityTetrisController_1.ActivityTetrisController.SendCompleteRequest(s, () => {
-                ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.UpdateChallengeState(e, Protocol_1.Aki.Protocol.ihC.Proto_TetrisFinished)
+            s ? ((e || r) && UiManager_1.UiManager.CloseView("TetrisLevelDetailView"), UiManager_1.UiManager.CloseView("TetrisPlayView")) : ActivityTetrisController_1.ActivityTetrisController.SendCompleteRequest(o, () => {
+                ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.UpdateChallengeState(i, Protocol_1.Aki.Protocol.ihC.Proto_TetrisFinished)
             })
         })
     }
@@ -193,7 +202,7 @@ class TetrisPlayController {
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
     }
     DoTakeBack() {
-        this.SdC && (this.ydC++, this.jzg.RestoreFromSnapshot(this.SdC.BoardCells), this.HandShapes = this.LdC(this.SdC.HandShapes), this.$zg.RestoreFromSnapshot(this.SdC.ScoreSnapshot), this.Wzg.RestoreFromSnapshot(this.SdC.GemSnapshot), this.CurrentRoundIndex = this.SdC.CurrentRoundIndex, this.MSC = this.SdC.PlaceCount, this.IsGameOver = !1, this.NotifyUi(!1, !0))
+        this.SdC && (this.ydC++, this.jzg.RestoreFromSnapshot(this.SdC.BoardCells), this.HandShapes = this.LdC(this.SdC.HandShapes), this.$zg.RestoreFromSnapshot(this.SdC.ScoreSnapshot), this.Wzg.RestoreFromSnapshot(this.SdC.GemSnapshot), this.CurrentRoundIndex = this.SdC.CurrentRoundIndex, this.pQu = this.SdC.CurrentStageIndex ?? this.pQu, this.MSC = this.SdC.PlaceCount, this.IsGameOver = !1, this.NotifyUi(!1, !0))
     }
     LdC(t) {
         return t.map(t => {
@@ -219,19 +228,19 @@ class TetrisPlayController {
         })) : this.fpC()
     }
     fpC() {
-        this.ResetLevel(this.CurrentLevelConfig.Id), this.RefillHandShapes(), this.OnRefillHandShapes?.(), this.NotifyUi(!0)
+        this.SendResultLogData(3), this.ResetLevel(this.CurrentLevelConfig.Id), this.RefillHandShapes(), this.OnRefillHandShapes?.(), this.NotifyUi(!0)
     }
     pbg() {
-        let e = !1,
-            i = 0;
+        let i = !1,
+            e = 0;
         for (let t = this.CurrentDifficulty; t < this.CurrentLevelConfig.ReduceDiffCnt.length; t++) {
             var r = this.CurrentLevelConfig.ReduceDiffCnt[t];
-            this.XGg >= r && (i = t + 1, e = !0)
+            this.XGg >= r && (e = t + 1, i = !0)
         }
         var t;
-        return e && ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(471)).FunctionMap.set(1, () => {}), t.FunctionMap.set(2, () => {
-            this.CurrentDifficulty = i, this.DoResetTetris(), UiManager_1.UiManager.OpenView("TetrisTipsTargetView", this.GetCurrentTarget())
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)), e
+        return i && ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(471)).FunctionMap.set(1, () => {}), t.FunctionMap.set(2, () => {
+            this.CurrentDifficulty = e, this.DoResetTetris(), UiManager_1.UiManager.OpenView("TetrisTipsTargetView", this.GetCurrentTarget())
+        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)), i
     }
     GenRequestMsg() {
         var t = Protocol_1.Aki.Protocol.KaC.create();
@@ -254,76 +263,80 @@ class TetrisPlayController {
         }, t
     }
     GenInfiniteRequestMsg() {
-        var t = Protocol_1.Aki.Protocol.s0C.create();
-        return t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), t.F4n = TetrisController_1.TetrisController.GetEntityId(), t.SMs = this.$zg.GetScore(), t
+        var t = Protocol_1.Aki.Protocol.s0C.create(),
+            i = (t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), t.F4n = TetrisController_1.TetrisController.GetEntityId(), this.GetCurrentTarget().get(0));
+        return t.SMs = void 0 !== i ? Math.min(this.$zg.GetScore(), i) : this.$zg.GetScore(), t
     }
     GenResult() {
-        var t = {};
-        for (const e of this.GetCurrentTarget().keys()) 0 === e ? t[e.toString()] = this.$zg.GetScore() : t[e.toString()] = this.Wzg.GetGem(e);
-        return t
+        var t, i, e = {};
+        for ([t, i] of this.GetCurrentTarget()) {
+            var r = 0 === t ? this.$zg.GetScore() : this.Wzg.GetGem(t);
+            e[t.toString()] = Math.min(r, i)
+        }
+        return e
     }
     Qzg() {
         this.Kzg = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetAllShape()
     }
     GenerateBlocks(t) {
-        var i = [],
+        var e = [],
             r = this.GetBoardOccupancy(),
             s = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetBlocksFromConfig(this.CurrentLevelConfig.Id, this.CurrentRoundIndex);
         const o = [];
-        for (let e = 0; e < t; e++) {
+        for (let i = 0; i < t; i++) {
             let t = void 0;
-            (t = s && s[e] ? s[e] : 0 === (h = this.tZg(r)).length ? this.iZg(this.Kzg) : 0 < (n = h.filter(t => !o.includes(t.Id))).length ? this.iZg(n) : this.iZg(h)) && o.push(t.Id);
+            (t = s && s[i] ? s[i] : 0 === (h = this.tZg(r)).length ? this.iZg(this.Kzg) : 0 < (n = h.filter(t => !o.includes(t.Id))).length ? this.iZg(n) : this.iZg(h)) && o.push(t.Id);
             var h, n = TetrisUtils_1.TetrisUtils.CreateInstance(t);
-            this.rZg(r, t), i.push(n)
+            this.rZg(r, t), e.push(n)
         }
-        return this.oZg(i), i
+        return this.oZg(e), e
     }
     tZg(t) {
-        var e = [],
-            i = t.length,
+        var i = [],
+            e = t.length,
             r = t[0].length;
-        for (const s of this.Kzg) this.nZg(t, s, i, r) && e.push(s);
-        return e
+        for (const s of this.Kzg) this.nZg(t, s, e, r) && i.push(s);
+        return i
     }
-    nZg(i, r, t, s) {
-        for (let e = 0; e < t; e++)
+    nZg(e, r, t, s) {
+        for (let i = 0; i < t; i++)
             for (let t = 0; t < s; t++)
-                if (this.sZg(i, r.Matrix, e, t)) return !0;
+                if (this.sZg(e, r.Matrix, i, t)) return !0;
         return !1
     }
-    sZg(i, r, s, o) {
+    sZg(e, r, s, o) {
         var t = r.length;
         if (0 !== t) {
             var h = r[0].length,
-                e = i.length,
-                n = i[0].length;
-            if (e < s + t || n < o + h) return !1;
-            for (let e = 0; e < t; e++)
+                i = e.length,
+                n = e[0].length;
+            if (i < s + t || n < o + h) return !1;
+            for (let i = 0; i < t; i++)
                 for (let t = 0; t < h; t++)
-                    if (1 === r[e][t] && i[s + e][o + t]) return !1
+                    if (1 === r[i][t] && e[s + i][o + t]) return !1
         }
         return !0
     }
     rZg(s, o) {
         var t = s.length,
-            e = s[0].length;
+            i = s[0].length;
         for (let r = 0; r < t; r++)
-            for (let i = 0; i < e; i++)
-                if (this.sZg(s, o.Matrix, r, i)) {
+            for (let e = 0; e < i; e++)
+                if (this.sZg(s, o.Matrix, r, e)) {
                     var h = o.Matrix.length,
                         n = o.Matrix[0].length;
-                    for (let e = 0; e < h; e++)
-                        for (let t = 0; t < n; t++) 1 === o.Matrix[e][t] && (s[r + e][i + t] = !0);
+                    for (let i = 0; i < h; i++)
+                        for (let t = 0; t < n; t++) 1 === o.Matrix[i][t] && (s[r + i][e + t] = !0);
                     return
                 }
     }
     iZg(t) {
         if (!t || 0 === t.length) return this.Kzg[0];
-        var e = t.reduce((t, e) => t + e.Weight, 0);
-        if (e <= 0) return t[Math.floor(Math.random() * t.length)];
-        let i = Math.random() * e;
+        var i = t.reduce((t, i) => t + i.Weight, 0);
+        if (i <= 0) return t[Math.floor(Math.random() * t.length)];
+        let e = Math.random() * i;
         for (const r of t)
-            if ((i -= r.Weight) < 0) return r;
+            if ((e -= r.Weight) < 0) return r;
         return t[t.length - 1]
     }
     oZg(r) {
@@ -331,35 +344,35 @@ class TetrisPlayController {
             const s = this.aZg();
             if (s) {
                 const o = TetrisUtils_1.TetrisUtils.GetRandomIndices(s.length, Math.floor(Math.random() * s.length) + 1);
-                r.forEach((t, e) => {
-                    var i;
-                    o.includes(e) ? (r[e] && (i = this.lZg(s), r[e].GemType = i, r[e].ColorId = i, r[e].GemFill = this._Zg(i)), 1 === r[e].GemFill && (i = Math.floor(Math.random() * r[e].Offsets.length), r[e].GemOffSet = i)) : (t.ColorId = Math.floor(6 * Math.random()) + 1, t.GemType = 0)
+                r.forEach((t, i) => {
+                    var e;
+                    o.includes(i) ? (r[i] && (e = this.lZg(s), r[i].GemType = e, r[i].ColorId = e, r[i].GemFill = this._Zg(e)), 1 === r[i].GemFill && (e = Math.floor(Math.random() * r[i].Offsets.length), r[i].GemOffSet = e)) : (t.ColorId = Math.floor(6 * Math.random()) + 1, t.GemType = 0)
                 })
             }
         } else r.forEach(t => {
             t.ColorId = Math.floor(6 * Math.random()) + 1, t.GemType = 0
         })
     }
-    lZg(e) {
-        if (this.Wzg.CurrentGemBag = this.Wzg.CurrentGemBag.filter(t => e.includes(t)), 0 === this.Wzg.CurrentGemBag.length) {
-            var i = [...e];
-            for (let t = i.length - 1; 0 < t; t--) {
+    lZg(i) {
+        if (this.Wzg.CurrentGemBag = this.Wzg.CurrentGemBag.filter(t => i.includes(t)), 0 === this.Wzg.CurrentGemBag.length) {
+            var e = [...i];
+            for (let t = e.length - 1; 0 < t; t--) {
                 var r = Math.floor(Math.random() * (t + 1));
-                [i[t], i[r]] = [i[r], i[t]]
+                [e[t], e[r]] = [e[r], e[t]]
             }
-            this.Wzg.CurrentGemBag = i
+            this.Wzg.CurrentGemBag = e
         }
         return this.Wzg.CurrentGemBag.pop()
     }
     _Zg(t) {
-        var e = this.Wzg.GetSpawnCount(t);
-        return this.Wzg.SetSpawnCount(t, ++e), e % 5 == 0 ? 2 : 1
+        var i = this.Wzg.GetSpawnCount(t);
+        return this.Wzg.SetSpawnCount(t, ++i), i % 5 == 0 ? 2 : 1
     }
     aZg() {
         var t = this.GetCurrentTarget();
         if (t && 0 !== t.size) {
-            var e, i, r = [];
-            for ([e, i] of t) 0 < i - this.Wzg.GetGem(e) && r.push(e);
+            var i, e, r = [];
+            for ([i, e] of t) 0 < e - this.Wzg.GetGem(i) && r.push(i);
             return r
         }
     }
@@ -372,82 +385,85 @@ class TetrisPlayController {
     GetCurrentScore() {
         return this.$zg.GetScore()
     }
+    SetComboCount(t) {
+        this.$zg.SetComboCount(t, this.CurrentRoundIndex)
+    }
     GetScoreModel() {
         return this.$zg
     }
-    Calculate(t, e, i) {
-        return this.$zg.Calculate(t, e, i)
+    Calculate(t, i, e) {
+        return this.$zg.Calculate(t, i, e)
     }
     CVc(t) {
-        var i = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetTetrisMap(t);
-        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
-            for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) this.jzg.Cells[e][t] = this.uZg(i[e][t])
+        var e = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetTetrisMap(t);
+        for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
+            for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) this.jzg.Cells[i][t] = this.uZg(e[i][t])
     }
     uZg(t) {
-        var e = new TetrisPlayData_1.TetrisCellData;
-        return t.Block ? (e.Type = 2, e.ColorId = 7) : 0 === t.Color ? e.Type = 0 : (e.Type = 1, e.GemType = t.Gem, e.ColorId = t.Color, e.SealState = t.Seal), e
+        var i = new TetrisPlayData_1.TetrisCellData;
+        return t.Block ? (i.Type = 2, i.ColorId = 7) : 0 === t.Color ? i.Type = 0 : (i.Type = 1, i.GemType = t.Gem, i.ColorId = t.Color, i.SealState = t.Seal), i
     }
-    CanPlaceShape(t, e, i) {
+    CanPlaceShape(t, i, e) {
         for (const o of t) {
-            var r = e + o.Row,
-                s = i + o.Column;
+            var r = i + o.Row,
+                s = e + o.Column;
             if (r < 0 || r >= TerisDefine_1.BOARDROWS || s < 0 || s >= TerisDefine_1.BOARDCOLS) return !1;
             if (this.jzg.Cells[r][s].IsOccupied) return !1
         }
         return !0
     }
-    PlaceShape(i, r, s) {
-        return !!this.CanPlaceShape(i.Offsets, r, s) && (i.Offsets.forEach((t, e) => {
+    PlaceShape(e, r, s) {
+        return !!this.CanPlaceShape(e.Offsets, r, s) && (e.Offsets.forEach((t, i) => {
             t = this.jzg.Cells[r + t.Row][s + t.Column];
-            t.Type = 1, t.ColorId = i.ColorId, (2 === i.GemFill || 1 === i.GemFill && e === i.GemOffSet) && (t.GemType = i.GemType)
+            t.Type = 1, t.ColorId = e.ColorId, (2 === e.GemFill || 1 === e.GemFill && i === e.GemOffSet) && (t.GemType = e.GemType)
         }), !0)
     }
     CheckAndClear() {
         var t = [],
             r = [];
-        const i = [],
+        const e = [],
             s = [],
             o = [];
-        for (let i = 0; i < TerisDefine_1.BOARDROWS; i++) {
-            let e = !0;
+        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++) {
+            let i = !0;
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
-                if (!this.jzg.Cells[i][t].IsOccupied) {
-                    e = !1;
+                if (!this.jzg.Cells[e][t].IsOccupied) {
+                    i = !1;
                     break
-                } e && t.push(i)
+                } i && t.push(e)
         }
-        for (let i = 0; i < TerisDefine_1.BOARDCOLS; i++) {
-            let e = !0;
+        for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) {
+            let i = !0;
             for (let t = 0; t < TerisDefine_1.BOARDROWS; t++)
-                if (!this.jzg.Cells[t][i].IsOccupied) {
-                    e = !1;
+                if (!this.jzg.Cells[t][e].IsOccupied) {
+                    i = !1;
                     break
-                } e && r.push(i)
+                } i && r.push(e)
         }
         const h = new Set;
-        return t.forEach(e => {
-            for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) h.add(TetrisUtils_1.TetrisUtils.GenPosKey(e, t))
-        }), r.forEach(e => {
-            for (let t = 0; t < TerisDefine_1.BOARDROWS; t++) h.add(TetrisUtils_1.TetrisUtils.GenPosKey(t, e))
+        return t.forEach(i => {
+            for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) h.add(TetrisUtils_1.TetrisUtils.GenPosKey(i, t))
+        }), r.forEach(i => {
+            for (let t = 0; t < TerisDefine_1.BOARDROWS; t++) h.add(TetrisUtils_1.TetrisUtils.GenPosKey(t, i))
         }), h.forEach(t => {
             var t = TetrisUtils_1.TetrisUtils.ParsePosKey(t),
-                e = this.jzg.Cells[t.Row][t.Column];
-            2 !== e.Type && (2 === e.SealState ? (o.push({
+                i = this.jzg.Cells[t.Row][t.Column];
+            2 !== i.Type && (2 === i.SealState ? (o.push({
                 Row: t.Row,
                 Column: t.Column,
-                ColorId: e.ColorId
-            }), e.SealState = 1) : 1 === e.SealState ? (o.push({
+                ColorId: i.ColorId
+            }), i.SealState = 1) : 1 === i.SealState ? (o.push({
                 Row: t.Row,
                 Column: t.Column,
-                ColorId: e.ColorId
-            }), e.SealState = 0) : (0 !== e.GemType && i.push(e.GemType), s.push({
+                ColorId: i.ColorId
+            }), i.SealState = 0) : (0 !== i.GemType && e.push(i.GemType), s.push({
                 Row: t.Row,
                 Column: t.Column,
-                ColorId: e.ColorId
-            }), e.Reset()))
+                ColorId: i.ColorId
+            }), i.Reset()))
         }), {
             Lines: t.length + r.length,
-            CollectedGems: i,
+            CollectedGems: e,
             ClearedPositions: s,
             SealChangePositions: o,
             ClearedRows: t,
@@ -455,36 +471,36 @@ class TetrisPlayController {
         }
     }
     IsBoardEmpty() {
-        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
+        for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
-                if (1 === this.jzg.Cells[e][t].Type) return !1;
+                if (1 === this.jzg.Cells[i][t].Type) return !1;
         return !0
     }
     GetBoardOccupancy() {
         return this.jzg.GetBoardOccupancy()
     }
     GetClearAbleRowsAndColsIfPlace(t) {
-        var e = this.jzg.GetBoardOccupancy(),
+        var i = this.jzg.GetBoardOccupancy(),
             r = [];
-        for (let t = 0; t < TerisDefine_1.BOARDROWS; t++) r[t] = [...e[t]];
-        for (const i of t) 0 <= i.Row && i.Row < TerisDefine_1.BOARDROWS && 0 <= i.Column && i.Column < TerisDefine_1.BOARDCOLS && (r[i.Row][i.Column] = !0);
+        for (let t = 0; t < TerisDefine_1.BOARDROWS; t++) r[t] = [...i[t]];
+        for (const e of t) 0 <= e.Row && e.Row < TerisDefine_1.BOARDROWS && 0 <= e.Column && e.Column < TerisDefine_1.BOARDCOLS && (r[e.Row][e.Column] = !0);
         var s = [],
             o = [];
-        for (let i = 0; i < TerisDefine_1.BOARDROWS; i++) {
-            let e = !0;
+        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++) {
+            let i = !0;
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
-                if (!r[i][t]) {
-                    e = !1;
+                if (!r[e][t]) {
+                    i = !1;
                     break
-                } e && s.push(i)
+                } i && s.push(e)
         }
-        for (let i = 0; i < TerisDefine_1.BOARDCOLS; i++) {
-            let e = !0;
+        for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) {
+            let i = !0;
             for (let t = 0; t < TerisDefine_1.BOARDROWS; t++)
-                if (!r[t][i]) {
-                    e = !1;
+                if (!r[t][e]) {
+                    i = !1;
                     break
-                } e && o.push(i)
+                } i && o.push(e)
         }
         return {
             Rows: s,
@@ -494,38 +510,51 @@ class TetrisPlayController {
     RSC() {
         var t = [],
             r = this.jzg.Cells;
-        for (let i = 0; i < TerisDefine_1.BOARDROWS; i++) {
-            let e = "";
-            for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) e += r[i][t].IsOccupied ? "1" : "0";
-            t.push(e)
+        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++) {
+            let i = "";
+            for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) i += r[e][t].IsOccupied ? "1" : "0";
+            t.push(i)
         }
         return t
     }
     LSC() {
         return this.SSC <= 0 ? 0 : Math.round((Date.now() - this.SSC) / 1e3)
     }
+    aRC() {
+        var t = ModelManager_1.ModelManager.PlayerInfoModel?.GetId() ?? 0;
+        this.sRC = t + "_" + Date.now()
+    }
+    hRC() {
+        return this.sRC.length <= 0 && this.aRC(), this.sRC
+    }
     TSC(t) {
         return t.filter(t => void 0 !== t).map(t => t.ConfigId).join(",")
     }
     bSC() {
+        if (2 !== this.GetGameMode()) return "-1";
         var t = this.Wzg.GetCurrentGem();
-        const i = [];
-        return t.forEach((t, e) => {
-            0 < t && i.push(e + ":" + t)
-        }), i.join(",")
+        const e = [];
+        return t.forEach((t, i) => {
+            0 < t && e.push(i + ":" + t)
+        }), e.join(",")
     }
-    SendResultLogData() {
-        var t, e, i = new LogReportDefine_1.TetrisResultLogEvent,
-            r = this.CurrentLevelConfig;
-        r && (t = r.Id, e = this.RSC(), i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, i.i_inst_id = t, i.i_type = r.Mode, i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(t) ? 0 : 1, i.s_trace_id = "", i.i_if_back = 0 < this.ydC ? 1 : 0, i.i_inst_diff = this.CurrentDifficulty, i.i_result = this.IsGameOver ? 0 : 1, i.i_display_mode = 2 === this.GetGameMode() ? 2 : 1, i.i_get_score = this.$zg.GetScore(), i.i_combo_max = this.$zg.GetMaxComboCount(), i.o_reward_items_new = this.bSC(), i.i_round = this.CurrentRoundIndex, i.i_count = this.MSC, i.i_cost_time = this.LSC(), i.i_first_tab = this.ESC, i.i_second_tab = this.ISC, i.o_line_end1 = e[0] ?? "", i.o_line_end2 = e[1] ?? "", i.o_line_end3 = e[2] ?? "", i.o_line_end4 = e[3] ?? "", i.o_line_end5 = e[4] ?? "", i.o_line_end6 = e[5] ?? ""), LogReportController_1.LogReportController.LogReport(i)
+    SendStartLogData() {
+        var t, i = new LogReportDefine_1.TetrisStartLogEvent,
+            e = this.CurrentLevelConfig;
+        e && (t = e.Id, i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, i.i_inst_id = t, i.i_type = e.Mode, i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(t) ? 1 : 0, i.s_trace_id = this.hRC()), LogReportController_1.LogReportController.LogReport(i)
     }
-    wSC(t, e) {
-        t.o_line_start1 = e[0] ?? "", t.o_line_start2 = e[1] ?? "", t.o_line_start3 = e[2] ?? "", t.o_line_start4 = e[3] ?? "", t.o_line_start5 = e[4] ?? "", t.o_line_start6 = e[5] ?? "", t.o_line_start7 = e[6] ?? "", t.o_line_start8 = e[7] ?? "", t.o_line_end1 = e[0] ?? "", t.o_line_end2 = e[1] ?? "", t.o_line_end3 = e[2] ?? "", t.o_line_end4 = e[3] ?? "", t.o_line_end5 = e[4] ?? "", t.o_line_end6 = e[5] ?? "", t.o_line_end7 = e[6] ?? "", t.o_line_end8 = e[7] ?? ""
+    SendResultLogData(t) {
+        var i, e, r = new LogReportDefine_1.TetrisResultLogEvent,
+            s = this.CurrentLevelConfig;
+        s && (i = s.Id, e = this.RSC(), r.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, r.i_inst_id = i, r.i_type = s.Mode, r.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(i) ? 1 : 0, r.s_trace_id = this.hRC(), r.i_if_back = 0 < this.ydC ? 1 : 0, r.i_inst_diff = this.CurrentDifficulty, r.i_result = t, r.i_display_mode = 2 === this.GetGameMode() ? 2 : 1, r.i_get_score = this.$zg.GetScore(), r.i_combo_max = this.$zg.GetMaxComboCount(), r.o_reward_items_new = this.bSC(), r.i_round = this.pQu, r.i_count = this.MSC, r.i_cost_time = this.LSC(), r.i_first_tab = this.ESC, r.i_second_tab = this.ISC, r.o_line_end1 = e[0] ?? "", r.o_line_end2 = e[1] ?? "", r.o_line_end3 = e[2] ?? "", r.o_line_end4 = e[3] ?? "", r.o_line_end5 = e[4] ?? "", r.o_line_end6 = e[5] ?? ""), LogReportController_1.LogReportController.LogReport(r)
+    }
+    wSC(t, i) {
+        t.o_line_start1 = i[0] ?? "", t.o_line_start2 = i[1] ?? "", t.o_line_start3 = i[2] ?? "", t.o_line_start4 = i[3] ?? "", t.o_line_start5 = i[4] ?? "", t.o_line_start6 = i[5] ?? "", t.o_line_start7 = i[6] ?? "", t.o_line_start8 = i[7] ?? "", t.o_line_end1 = i[0] ?? "", t.o_line_end2 = i[1] ?? "", t.o_line_end3 = i[2] ?? "", t.o_line_end4 = i[3] ?? "", t.o_line_end5 = i[4] ?? "", t.o_line_end6 = i[5] ?? "", t.o_line_end7 = i[6] ?? "", t.o_line_end8 = i[7] ?? ""
     }
     SendRoundLogData() {
-        var t, e = new LogReportDefine_1.TetrisRoundLogEvent,
-            i = this.CurrentLevelConfig;
-        i && (i = i.Id, t = this.RSC(), e.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, e.i_inst_id = i, e.i_type = this.GetGameMode(), e.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(i) ? 0 : 1, e.s_trace_id = "", e.i_if_back = 0 < this.ydC ? 1 : 0, e.i_inst_diff = this.CurrentDifficulty, e.i_round = this.CurrentRoundIndex, e.i_result = 0, e.i_display_mode = 2 === this.GetGameMode() ? 2 : 1, e.i_get_score = this.$zg.GetScore(), e.if_con_combo = 0 < this.$zg.GetComboCount() ? 1 : 0, e.i_combo_max = this.$zg.GetComboCount(), e.o_reward_items_new = this.bSC(), e.i_first_tab = this.ISC, e.i_count = this.MSC, e.i_cost_time = this.LSC(), this.wSC(e, t)), LogReportController_1.LogReportController.LogReport(e)
+        var t, i = new LogReportDefine_1.TetrisRoundLogEvent,
+            e = this.CurrentLevelConfig;
+        e && (e = e.Id, t = this.RSC(), i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, i.i_inst_id = e, i.i_type = this.GetGameMode(), i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(e) ? 1 : 0, i.s_trace_id = this.hRC(), i.i_if_back = 0 < this.ydC ? 1 : 0, i.i_inst_diff = this.CurrentDifficulty, i.i_round = this.pQu, i.i_result = 0, i.i_display_mode = 2 === this.GetGameMode() ? 2 : 1, i.i_get_score = this.$zg.GetScore(), i.if_con_combo = 0 < this.$zg.GetComboCount() ? 1 : 0, i.i_combo_max = this.$zg.GetComboCount(), i.o_reward_items_new = this.bSC(), i.i_first_tab = this.ISC, i.i_count = this.MSC, i.i_cost_time = this.LSC(), this.wSC(i, t)), LogReportController_1.LogReportController.LogReport(i)
     }
 }
 exports.TetrisPlayController = TetrisPlayController;

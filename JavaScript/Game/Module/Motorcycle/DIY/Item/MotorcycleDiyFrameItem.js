@@ -9,7 +9,7 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class MotorcycleDiyFrameItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.rEg = 0, this.Hea = void 0, this.OnClickToggleBack = void 0, this.jbe = () => {
+        super(...arguments), this.rEg = 0, this.Hea = void 0, this.G2e = void 0, this.OnClickToggleBack = void 0, this.jbe = () => {
             this.rEg && this.OnClickToggleBack?.(this.rEg, this.GetExtendToggle(0), this.GetItem(6))
         }
     }
@@ -31,35 +31,35 @@ class MotorcycleDiyFrameItem extends GridProxyAbstract_1.GridProxyAbstract {
     async OnBeforeStartAsync() {
         return this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), Promise.resolve()
     }
-    Refresh(e, t, r) {
-        this.rEg = e.ItemId;
-        var s = this.GetTexture(1),
-            i = this.GetTexture(2),
-            a = this.GetTexture(3),
+    Refresh(e, t, s) {
+        var i = this.rEg !== e.ItemId,
+            r = (this.rEg = e.ItemId, this.GetTexture(1)),
+            a = this.GetTexture(2),
+            h = this.GetTexture(3),
             o = this.GetItem(4),
-            h = this.GetItem(5),
-            n = this.GetItem(6),
-            c = this.GetItem(7),
-            M = this.GetItem(8),
-            n = (o.SetUIActive(!1), h.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(!1), M.SetUIActive(!1), this.Hea?.StopCurrentSequence(!1, !0), this.Hea?.PlayOrReplaySequenceByName("Lock"), ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId()),
-            l = n === e.ItemId,
-            n = ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(e.ItemId);
-        switch (n) {
+            n = this.GetItem(5),
+            c = this.GetItem(6),
+            M = this.GetItem(7),
+            l = this.GetItem(8),
+            c = (o.SetUIActive(!1), c.SetUIActive(!1), M.SetUIActive(!1), l.SetUIActive(!1), ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId()),
+            d = c === e.ItemId,
+            c = ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(e.ItemId),
+            g = void 0 === this.G2e || this.G2e !== c;
+        switch (this.G2e = c) {
             case 2:
             case 0:
                 break;
             case 3:
-                h.SetUIActive(!0), M.SetUIActive(l);
+                l.SetUIActive(d);
                 break;
             case 4:
-                c.SetUIActive(!0);
+                M.SetUIActive(!0);
                 break;
             case 1:
                 o.SetUIActive(!0)
-        }
-        1 !== n && ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) && (ModelManager_1.ModelManager.MotorcycleDiyModel.RemoveRedDotInViewOpenCache(e.ItemId), h.SetUIActive(!0), this.Hea.PlayOrReplaySequenceByName("Unlock"));
-        n = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e.ItemId), e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(n.QualityId), this.SetTextureByPath(n.ModelIconPath, s), this.SetTextureByPath(e.FramePath, i), this.SetTextureByPath(e.FrameShinePath, a), n = l ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(n, !1)
+        }(i || g) && (n.SetUIActive(3 === c), this.Hea?.StopCurrentSequence(!1, !0), this.Hea?.PlayOrReplaySequenceByName("Lock"), 1 !== c) && ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) && (ModelManager_1.ModelManager.MotorcycleDiyModel.RemoveRedDotInViewOpenCache(e.ItemId), n.SetUIActive(!0), this.Hea.PlayOrReplaySequenceByName("Unlock"));
+        i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e.ItemId), g = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(i.QualityId), this.SetTextureByPath(i.ModelIconPath, r), this.SetTextureByPath(g.FramePath, a), this.SetTextureByPath(g.FrameShinePath, h), c = d ? 1 : 0;
+        this.GetExtendToggle(0).SetToggleState(c, !1)
     }
     OnSelected() {
         this.jbe()

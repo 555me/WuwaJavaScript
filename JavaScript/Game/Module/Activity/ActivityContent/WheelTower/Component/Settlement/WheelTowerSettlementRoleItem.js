@@ -21,14 +21,16 @@ class WheelTowerSettlementRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(r, e, t) {
         var a = 0 < r;
         if (this.GetItem(5).SetUIActive(a), this.GetItem(6).SetUIActive(!a), a) {
-            var a = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(r),
+            var a = ModelManager_1.ModelManager.WheelTowerModel,
+                o = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(r),
+                a = a.TryGetRealRoleId(r),
                 r = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(a),
                 i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a);
             let e = i.Card;
-            r && (e = r.GetRoleSkinConfig().Card);
-            const o = this.GetTexture(1);
-            o.SetUIActive(!1), this.SetRoleIconByRoleIdOrSkinId(e, o, a, i.SkinId, () => {
-                o.SetUIActive(!0)
+            !o && r && (e = r.GetRoleSkinConfig().Card);
+            const s = this.GetTexture(1);
+            s.SetUIActive(!1), this.SetRoleIconByRoleIdOrSkinId(e, s, a, i.SkinId, () => {
+                s.SetUIActive(!0)
             }), this.GetItem(2)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1)
         }
     }

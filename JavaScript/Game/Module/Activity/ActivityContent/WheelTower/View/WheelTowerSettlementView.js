@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WheelTowerSettlementView = void 0;
 const UE = require("ue"),
+    MultiTextLang_1 = require("../../../../../../Core/Define/ConfigQuery/MultiTextLang"),
     FNameUtil_1 = require("../../../../../../Core/Utils/FNameUtil"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
@@ -24,7 +25,7 @@ const UE = require("ue"),
 class WheelTowerSettlementView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.mYg = void 0, this.pYg = void 0, this.vYg = void 0, this.yYg = void 0, this.tFe = void 0, this.SYg = void 0, this.MYg = void 0, this.EYg = void 0, this.Pe = void 0, this.FQc = void 0, this.Qma = void 0, this.Hha = void 0, this.M_c = !1, this.avc = 0, this.DfC = void 0, this.UfC = -1, this.uyi = () => new WheelTowerSettlementRoleItem_1.WheelTowerSettlementRoleItem, this.xfC = () => {
-            this.vYg?.RefreshTotalScore(0), this.DfC.PlayTween(0, this.Pe.TotalScore, WheelTowerDefine_1.WHEEL_TOWER_RESULT_SCORE_TWEEN_DURATION)
+            this.DfC.PlayTween(0, this.Pe.TotalScore, WheelTowerDefine_1.WHEEL_TOWER_RESULT_SCORE_TWEEN_DURATION)
         }, this.IYg = () => {
             var e = this.Pe?.CenterButtonData;
             e && this.sQl(e)
@@ -95,8 +96,16 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase {
         return [t, i]
     }
     RYg() {
-        var e, t, i, s, h, o = this.Pe;
-        o && ([s, h] = this.ZdC(o.BossInfoList), h = 0 != (h = h % o.MaxBossWaveNum) ? h : o.MaxBossWaveNum, e = o.LeftButtonData, t = o.RightButtonData, i = o.CenterButtonData, this.mYg?.Refresh(o.EndlessMode), this.pYg?.RefreshRoundScore(o.CurrentScore), this.vYg?.RefreshRoundWave(o.EndlessMode, s, h, o.MaxBossWaveNum), this.yYg?.Refresh(o.BossInfoList), this.tFe?.RefreshByData(o.RoleList), this.SYg?.SetUiActive(void 0 !== i), this.MYg?.SetUiActive(void 0 !== e), this.EYg?.SetUiActive(void 0 !== t), i && this.SYg?.SetLocalTextNew(i.Name), e && this.MYg?.SetLocalTextNew(e.Name), t && this.EYg?.SetLocalTextNew(t.Name), s = o.FinishedSeasonTaskIds, this.GetItem(11).SetUIActive(0 < s.length), 0 < s.length) && (h = ConfigManager_1.ConfigManager.WheelTowerConfig.GetSeasonTaskRewardConfig(s[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), h.Desc))
+        var e = this.Pe,
+            [t, i] = this.ZdC(e.BossInfoList),
+            i = i % e.MaxBossWaveNum,
+            i = 0 != i ? i : e.MaxBossWaveNum,
+            s = e.LeftButtonData,
+            h = e.RightButtonData,
+            n = e.CenterButtonData,
+            o = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(0),
+            o = (this.mYg?.Refresh(e.EndlessMode), this.pYg?.RefreshRoundScore(e.CurrentScore), this.vYg?.RefreshTotalScore(0), this.vYg?.RefreshScoreLevel(o), this.vYg?.RefreshRoundWave(e.EndlessMode, t, i, e.MaxBossWaveNum), this.yYg?.Refresh(e.BossInfoList), this.tFe?.RefreshByData(e.RoleList), this.SYg?.SetUiActive(void 0 !== n), this.MYg?.SetUiActive(void 0 !== s), this.EYg?.SetUiActive(void 0 !== h), n && this.SYg?.SetLocalTextNew(n.Name), s && this.MYg?.SetLocalTextNew(s.Name), h && this.EYg?.SetLocalTextNew(h.Name), e.FinishedSeasonTaskIds);
+        this.GetItem(11).SetUIActive(0 < o.length), o.length <= 0 || (t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetSeasonTaskRewardConfig(o[0]), 1 < o.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WheelTower_Settlement_SeasonTask", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Desc), o.length) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Desc))
     }
 }
 exports.WheelTowerSettlementView = WheelTowerSettlementView;

@@ -4,6 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.WheelTowerModeDetailView = void 0;
 const UE = require("ue"),
     MathUtils_1 = require("../../../../../../Core/Utils/MathUtils"),
+    EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
@@ -98,10 +100,10 @@ class WheelTowerModeDetailView extends UiViewBase_1.UiViewBase {
             t = (e.push(t.CreateThenShowByActorAsync(this.GetItem(1).GetOwner(), i)), this.wH1 = new ButtonItem_1.ButtonItem, this.wH1.SetFunction(this.xMo), e.push(this.wH1.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), this.BQg()),
             t = (e.push(this.TeamScrollView.RefreshByDataAsync(t, !0)), this.BossHandBookButtonItem = new WheelTowerBossHandBookButtonItem_1.WheelTowerBossHandBookButtonItem, e.push(this.BossHandBookButtonItem.CreateThenShowByActorAsync(this.GetButton(23).RootUIComp.GetOwner())), await Promise.all(e), this._rm(), this.GetItem(24)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.GetItem(25)?.SetUIActive(!ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.GetSprite(7)),
             e = (t?.SetChangeColor(i, t.changeColor), this.GetSprite(26)?.SetUIActive(i), this.GetSprite(27)?.SetUIActive(!i), this.GetTexture(28));
-        e?.SetChangeColor(i, e.changeColor)
+        e?.SetChangeColor(i, e.changeColor), ModelManager_1.ModelManager.WheelTowerModel.ActivityData.ReadRedDot()
     }
     OnBeforeShow() {
-        this.BossHandBookButtonItem?.RefreshRedDot(), this.uof()
+        this.BossHandBookButtonItem?.RefreshRedDot(), this.uof(), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "WheelTowerModeDetailEndless")
     }
     BQg() {
         var e = [...ModelManager_1.ModelManager.WheelTowerModel.GetCurrentLevelRecord().Qif];
@@ -142,9 +144,9 @@ class WheelTowerModeDetailView extends UiViewBase_1.UiViewBase {
                 StartPercent: t.HpPercentage
             })
         });
-        let l = t.findIndex(e => 0 < e.HpPercentage);
-        l < 0 && (l = t.length - 1), this.BossScrollView?.SelectGridProxy(-1), this.BossScrollView?.RefreshByData(a, () => {
-            this.BossScrollView?.SelectGridProxy(l), this.BossHandBookButtonItem?.SetJumpInfo(t[l].WaveConfigId, ModelManager_1.ModelManager.WheelTowerModel.EndlessMode)
+        let n = t.findIndex(e => 0 < e.HpPercentage);
+        n < 0 && (n = t.length - 1), this.BossScrollView?.SelectGridProxy(-1), this.BossScrollView?.RefreshByData(a, () => {
+            this.BossScrollView?.SelectGridProxy(n), this.BossHandBookButtonItem?.SetJumpInfo(t[n].WaveConfigId, ModelManager_1.ModelManager.WheelTowerModel.SelectedRound, ModelManager_1.ModelManager.WheelTowerModel.EndlessMode)
         })
     }
     ZGe(e) {

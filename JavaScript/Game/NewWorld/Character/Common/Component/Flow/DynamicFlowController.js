@@ -68,6 +68,9 @@ class FlowTriggerRange {
             e = t.MaxHeight || exports.DEFAULT_BUBBLE_LEAVE_HEIGHT;
         this.InnerRange && (this.InnerRange.HalfHeight = r / 2, this.InnerRange.Radius = t.MinRadius), this.OuterRange && (this.OuterRange.HalfHeight = e / 2, this.OuterRange.Radius = t.MaxRadius)
     }
+    ClearObject() {
+        return this.InnerRange = void 0, !(this.OuterRange = void 0)
+    }
 }
 exports.FlowTriggerRange = FlowTriggerRange;
 class DynamicFlowController extends ControllerBase_1.ControllerBase {

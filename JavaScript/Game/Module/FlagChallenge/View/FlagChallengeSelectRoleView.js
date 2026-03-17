@@ -115,9 +115,11 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
             e = (this.QsC = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.XsC, t), this.Esi(this.m0o), this.GetItem(4)),
             t = (this.adi = new FilterSortEntrance_1.FilterSortEntrance(e, this.Hlo), this.adi.UpdateData(5, this.m0o), ModelManager_1.ModelManager.FlagChallengeModel.GetFixedLevel(this.LOe)),
             e = (this.GetArtText(11).SetText(t.toString()), ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(this.yq)),
-            t = (this.GetText(7).ShowTextNew(e.Name), ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(this.KsC)),
-            e = (this.GetText(8).ShowTextNew(t.Name), this.GetText(10).ShowTextNew(t.MonsterDesc), ModelManager_1.ModelManager.FlagChallengeModel.GetTotalLevel(this.LOe));
-        this.GetItem(14).SetUIActive(e < t.RecommendLevel)
+            t = (this.GetText(7).ShowTextNew(e.Name), ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(this.KsC));
+        this.GetText(8).ShowTextNew(t.Name), this.GetText(10).ShowTextNew(t.MonsterDesc);
+        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetStrongholdData(this.KsC),
+            i = ModelManager_1.ModelManager.FlagChallengeModel.GetTotalLevel(this.LOe);
+        this.GetItem(14).SetUIActive(!e.IsPass && i < t.RecommendLevel)
     }
     OnBeforeDestroy() {
         ModelManager_1.ModelManager.FlagChallengeModel.SaveFormationInfo(this.LOe, ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet), ModelManager_1.ModelManager.RoleSelectModel.ClearData()

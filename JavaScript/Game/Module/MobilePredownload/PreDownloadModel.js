@@ -115,7 +115,7 @@ class PreDownloadModel extends ModelBase_1.ModelBase {
             r = UE.KuroLauncherLibrary.GameSavedDir(),
             n = (0, puerts_1.$ref)(0n),
             r = (UE.KuroLauncherLibrary.GetTotalAndFreeSpace(r, n), (0, puerts_1.$unref)(n));
-        return e.GetNeedSpace() + 10n * 1024n * 1024n <= r
+        return e.GetDownloadSize() + 10n * 1024n * 1024n <= r
     }
     kCc() {
         var e, r, n = PreDownloadManager_1.PreDownloadManager.Get();

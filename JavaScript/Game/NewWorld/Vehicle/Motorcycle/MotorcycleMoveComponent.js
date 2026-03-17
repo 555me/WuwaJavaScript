@@ -146,7 +146,7 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
             this.Ydl.DeepCopy(this.ActorComp.InputDirectProxy);
             let t = 0,
                 e = this.BackBraking ? 1 : 0;
-            this.TagComponent?.HasTag(-595765206) && (this.Ydl.X = 1), this.Ydl.X < 0 && !this.dhf && (t = -this.Ydl.X, this.Ydl.X = 0), this.TagComponent?.HasTag(1325228559) && (this.Ydl.X = 0, t = 1, e = 1), (.99 <= t && .99 <= e || this.TagComponent?.HasTag(-2030050217)) && (this.Ydl.Y = 0), this.Nce ? (this.TmpVector.DeepCopy(this.Nce.MotorInputCache), Info_1.Info.IsPcInputModel() && !Info_1.Info.IsInGamepad() && (this.TmpVector.X = Math.min(0, this.TmpVector.X) + this.Nce.AirRotateInput), i.SetMotorInput(this.Ydl.ToUeVectorOld(), t, e, this.TmpVector.ToUeVectorOld())) : i.SetMotorInput(this.Ydl.ToUeVectorOld(), t, e, this.Ydl.ToUeVectorOld())
+            this.TagComponent?.HasTag(-595765206) && (this.Ydl.X = 1), this.Ydl.X < 0 && !this.dhf && (t = -this.Ydl.X, this.Ydl.X = 0), this.TagComponent?.HasTag(1325228559) && (this.Ydl.X = 0, t = 1, e = 1), (.99 <= t && .99 <= e || this.TagComponent?.HasTag(-2030050217)) && (this.Ydl.Y = 0), this.Nce ? (this.TmpVector.DeepCopy(this.Nce.MotorInputCache), !Info_1.Info.IsPcInputModel() || Info_1.Info.IsInTouch() || Info_1.Info.IsInGamepad() || (this.TmpVector.X = Math.min(0, this.TmpVector.X) + this.Nce.AirRotateInput), i.SetMotorInput(this.Ydl.ToUeVectorOld(), t, e, this.TmpVector.ToUeVectorOld())) : i.SetMotorInput(this.Ydl.ToUeVectorOld(), t, e, this.Ydl.ToUeVectorOld())
         }
     }
     OnTick(t) {

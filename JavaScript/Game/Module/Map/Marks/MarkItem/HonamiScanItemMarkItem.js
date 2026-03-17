@@ -4,8 +4,6 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.HonamiScanItemMarkItem = void 0;
 const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     MarkDefine_1 = require("../../Mark/MarkDefine"),
@@ -13,18 +11,13 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ServerMarkItem_1 = require("./ServerMarkItem");
 class HonamiScanItemMarkItem extends ServerMarkItem_1.ServerMarkItem {
     constructor() {
-        super(...arguments), this.InnerView = void 0, this.IsDirty = !1, this.kIf = !1, this.OnSubMapChanged = () => {
-            this.OCf()
-        }
+        super(...arguments), this.InnerView = void 0, this.IsDirty = !1, this.kIf = !1
     }
     OnInitialize() {
         super.OnInitialize();
         var e = this.ServerMarkInfo,
             e = (this.SetTrackData(e.TrackTarget), MarkDefine_1.HONAMI_SCAN_MARK_ITEM_ID);
-        this.qIf(), this.SetConfigId(e), this.UpdateVisibleRelativeState(), this.Qvm(), this.yn_(), this.OCf(), 2 === this.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
-    }
-    OnDestroy() {
-        2 === this.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
+        this.qIf(), this.SetConfigId(e), this.UpdateVisibleRelativeState(), this.Qvm(), this.yn_(), this.RefreshSubMapState()
     }
     get InstanceDungeonId() {
         return this.ServerMarkInfo.InstanceDungeonId
@@ -92,7 +85,7 @@ class HonamiScanItemMarkItem extends ServerMarkItem_1.ServerMarkItem {
     PMf() {
         this.IsSelectThisFloor = this.GetIsSelectThisFloor()
     }
-    OCf() {
+    RefreshSubMapState() {
         this.PMf(), this.InnerView?.OnIconPathChanged(this.IconPath)
     }
 }

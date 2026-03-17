@@ -17,6 +17,7 @@ const UE = require("ue"),
 class RhythmShipPauseView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.peC = void 0, this.vwc = void 0, this.weC = 1, this.DSi = () => {
+            ControllerHolder_1.ControllerHolder.RhythmGameController.OnStopRhythmGame(!0);
             var e = ModelManager_1.ModelManager.RhythmShipModel.RhythmShipLevelId,
                 i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(e)?.Planet,
                 i = {

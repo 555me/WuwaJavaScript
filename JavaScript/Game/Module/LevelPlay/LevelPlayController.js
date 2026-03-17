@@ -96,10 +96,10 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
             if (0 === r.size) e.SetTrackBoundLevelPlayId(LevelPlayDefine_1.INVALID_LEVELPLAYID);
             else {
                 let l = e.GetTrackBoundLevelPlayInfo();
-                l && (a = l.Tree?.GetBlackBoard()?.BoundTrackLevelPlayConfig?.TrackSwitchRule ?? "SwitchByLevelPlayRange", (l = l.CanTrack && (l.UpdateDistanceSquared(t), l.IsInTrackRange() || "SwitchByLevelPlayRange" !== a) ? l : void 0)?.Tree?.GetBlackBoard()?.IsTrackBoundToParent || (l = void 0));
+                l && (a = l.Tree?.GetBlackBoard()?.BoundTrackLevelPlayConfig?.TrackSwitchRule ?? "SwitchByLevelPlayTrack", (l = l.CanTrack && (l.UpdateDistanceSquared(t), l.IsInTrackRange() || "SwitchByLevelPlayTrack" !== a) ? l : void 0)?.Tree?.GetBlackBoard()?.IsTrackBoundToParent || (l = void 0));
                 const o = e.GetTrackBoundLevelPlayId();
                 r.forEach((e, r) => {
-                    r !== o && e.CanTrack && e?.Tree?.GetBlackBoard()?.IsTrackBoundToParent && (r = e.Tree?.GetBlackBoard()?.BoundTrackLevelPlayConfig?.TrackSwitchRule ?? "SwitchByLevelPlayRange", l ? e.TrackPriority < l.TrackPriority || (e.TrackPriority > l.TrackPriority ? (e.UpdateDistanceSquared(t), e.IsInTrackRange() && (l = e)) : (e.UpdateDistanceSquared(t), e.IsInTrackRange() && e.CacheDistanceSquared < l.CacheDistanceSquared && (l = e))) : (e.UpdateDistanceSquared(t), !e.IsInTrackRange() && "SwitchByLevelPlayRange" === r || (l = e)))
+                    r !== o && e.CanTrack && e?.Tree?.GetBlackBoard()?.IsTrackBoundToParent && (r = e.Tree?.GetBlackBoard()?.BoundTrackLevelPlayConfig?.TrackSwitchRule ?? "SwitchByLevelPlayTrack", l ? e.TrackPriority < l.TrackPriority || (e.TrackPriority > l.TrackPriority ? (e.UpdateDistanceSquared(t), e.IsInTrackRange() && (l = e)) : (e.UpdateDistanceSquared(t), e.IsInTrackRange() && e.CacheDistanceSquared < l.CacheDistanceSquared && (l = e))) : (e.UpdateDistanceSquared(t), !e.IsInTrackRange() && "SwitchByLevelPlayTrack" === r || (l = e)))
                 });
                 var a = l?.Id ?? LevelPlayDefine_1.INVALID_LEVELPLAYID;
                 e.SetTrackBoundLevelPlayId(a)

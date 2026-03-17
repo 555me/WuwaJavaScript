@@ -27,7 +27,7 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase {
             [2, []],
             [1, []],
             [0, []]
-        ]), this.lRg = void 0, this._Rg = void 0, this.uRg = 0, this.k$g = void 0, this.lqe = void 0, this.OnClickCloseCallBack = void 0, this.OnChangeCallBack = void 0, this.OnChangeMultiCallback = void 0, this.OnCostTabChangeCallback = void 0, this.OnGetMainPropItemIdCallback = void 0, this.sGe = () => {
+        ]), this.lRg = void 0, this._Rg = void 0, this.uRg = 0, this.lqe = void 0, this.OnClickCloseCallBack = void 0, this.OnChangeCallBack = void 0, this.OnChangeMultiCallback = void 0, this.OnCostTabChangeCallback = void 0, this.OnGetMainPropItemIdCallback = void 0, this.sGe = () => {
             var i = new VisionRefineMediumItemGrid_1.VisionRefineMediumItemGrid;
             return i.BindOnExtendToggleStateChanged(this.x1c), i.BindOnCanExecuteChange(this.X8a), i.BindReduceButtonCallback(this._Ag), i.CheckSelectByView = this.vRu, i.CheckWarningByView = this.cRg, i.GetRefineType = () => this.CurrentRefineType, i
         }, this.dRg = () => new VisionRefineTabCostItem_1.VisionRefineTabCostItem, this.mRg = i => {
@@ -244,8 +244,8 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase {
         for (const [e, s] of CalabashDefine_1.visionRefineCostMap) {
             var t = new VisionRefineTabCostItem_1.VisionRefineTabCostItemData;
             t.IsChosen = e === this.CurrentCostType, t.CostType = e, t.TabTextId = s, t.OnClick = () => {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 64, "点击tab", ["type", e]), this.k$g = e, this.uRg = e, this.CRg(e), this.RefreshList(this.sRg), void 0 !== this.OnCostTabChangeCallback && this.OnCostTabChangeCallback()
-            }, t.CanChangeExecute = i => i !== this.k$g, i.push(t)
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 64, "点击tab", ["type", e]), this.uRg = e, this.CRg(e), this.RefreshList(this.sRg), void 0 !== this.OnCostTabChangeCallback && this.OnCostTabChangeCallback()
+            }, i.push(t)
         }
         return i
     }

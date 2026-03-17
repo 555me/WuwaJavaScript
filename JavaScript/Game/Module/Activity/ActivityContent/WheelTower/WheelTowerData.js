@@ -335,7 +335,7 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     CheckFirstOpenPage() {
-        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, this.CycleId, 0)
+        return !this.GetExDataFinishShowState() && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, this.CycleId, 0)
     }
     ReadRedDot() {
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, this.CycleId, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)

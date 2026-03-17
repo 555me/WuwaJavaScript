@@ -87,6 +87,12 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Lla = t => {
             var e = this.Kot.get(3);
             if (e) return e.GetBattleSkillItemByButtonType(Number(t[1]))?.GetGuideItem()
+        }, this.STC = t => {
+            var e = this.Kot.get(3);
+            if (e) return e.GetBattleSkillItemByButtonType(Number(t[1]))?.GetSpriteGuideItem()
+        }, this.MTC = t => {
+            var e = this.Kot.get(3);
+            if (e) return e.GetBattleSkillItemByButtonType(Number(t[1]))?.GetTextureGuideItem()
         }, this.Dla = e => {
             var i = this.Kot.get(Number(e[0]))?.GetUiActorForGuide()?.GetComponentByClass(UE.GuideHookRegistry.StaticClass());
             if (i) {
@@ -149,7 +155,10 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
             ["HonamiStoryLeaveBtn", this.V0m],
             ["MotorMobile", this.NDg],
             ["FlagChallengeBuff", this.mMC],
-            ["FlagChallengePause", this.mMC]
+            ["FlagChallengePause", this.mMC],
+            ["FlagChallengeMapBar", this.mMC],
+            ["SkillSprite", this.STC],
+            ["SkillTexture", this.MTC]
         ]), this.cah = (t, e, i, s) => {
             this.Hot?.RefreshFormationCooldownExternal(t, e, i, s), this.sza?.RefreshFormationCooldownExternal(t, e, i, s)
         }
@@ -301,10 +310,10 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
                     if (s) {
                         var n, a, h, r, i = i.GetPanelItemDataMap();
                         if (i)
-                            for (var [o, _] of i)
-                                if (_.IsInitialized()) {
+                            for (var [o, l] of i)
+                                if (l.IsInitialized()) {
                                     let t = s.GetItem(o);
-                                    (t = -1 === o ? s.GetRootItem() : t) ? (n = _.Size, a = _.Alpha, h = _.OffsetX, r = _.OffsetY, _ = _.HierarchyIndex, this.Xot.X = n, this.Xot.Y = n, this.Xot.Z = n, t.SetUIItemScale(this.Xot), t.SetAnchorOffsetX(h), t.SetAnchorOffsetY(r), t.SetUIItemAlpha(a), t.SetHierarchyIndex(_)) : Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 17, "刷新移动端主界面设置时，找不到对应按钮", ["panelIndex", e], ["panelItemIndex", o])
+                                    (t = -1 === o ? s.GetRootItem() : t) ? (n = l.Size, a = l.Alpha, h = l.OffsetX, r = l.OffsetY, l = l.HierarchyIndex, this.Xot.X = n, this.Xot.Y = n, this.Xot.Z = n, t.SetUIItemScale(this.Xot), t.SetAnchorOffsetX(h), t.SetAnchorOffsetY(r), t.SetUIItemAlpha(a), t.SetHierarchyIndex(l)) : Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 17, "刷新移动端主界面设置时，找不到对应按钮", ["panelIndex", e], ["panelItemIndex", o])
                                 }
                     }
                 }

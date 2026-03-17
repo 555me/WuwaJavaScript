@@ -274,23 +274,31 @@ let CharacterPatrolComponent = class CharacterPatrolComponent extends EntityComp
     }
     GetNearestPatrolPointIndex() {
         if (!this.CurrentSplineInfo?.VirtualSplinePoints?.length) return Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "获取最近点失败", ["PbDataId", this.ActorComp.CreatureData.GetPbDataId()]), 0;
-        var e = this.CurrentSplineInfo.VirtualSplinePoints;
-        let i = 0,
-            s = Number.MAX_VALUE;
-        var r = this.ActorComp.ActorLocationProxy,
-            o = Vector_1.Vector.Create(),
-            h = Vector_1.Vector.Create();
-        for (let t = 0; t < e.length - 1; t++) {
-            o.DeepCopy(e[t].Point), h.DeepCopy(e[t + 1].Point), this.CacheVector.Set(h.X, h.Y, h.Z), this.CacheVector.Subtraction(o, this.CacheVector);
+        var i = this.CurrentSplineInfo.VirtualSplinePoints;
+        let s = 0,
+            r = Number.MAX_VALUE;
+        var o = this.ActorComp.ActorLocationProxy,
+            h = Vector_1.Vector.Create(),
+            t = Vector_1.Vector.Create();
+        for (let e = 0; e < i.length - 1; e++) {
+            h.DeepCopy(i[e].Point), t.DeepCopy(i[e + 1].Point), this.CacheVector.Set(t.X, t.Y, t.Z), this.CacheVector.Subtraction(h, this.CacheVector);
             var n = this.CacheVector.Size();
-            this.CacheVector2.Set(r.X, r.Y, r.Z), this.CacheVector2.Subtraction(h, this.CacheVector2), 0 < this.CacheVector.DotProduct(this.CacheVector2) || (this.CacheVector2.Set(r.X, r.Y, r.Z), this.CacheVector2.Subtraction(o, this.CacheVector2), this.CacheVector.DotProduct(this.CacheVector2) < 0) || this.CacheVector.DotProduct(this.ActorComp.ActorForwardProxy) < 0 || (this.CacheVector.CrossProduct(this.CacheVector2, this.CacheVector), (n = this.CacheVector.Size() / n) < s && (s = n, i = t + 1))
-        }
-        if (s === Number.MAX_VALUE)
-            for (let t = 0; t < e.length; t++) {
-                var a = Vector_1.Vector.DistSquared(r, e[t].Point);
-                a < s && (i = t, s = a)
+            if (this.CacheVector2.Set(o.X, o.Y, o.Z), this.CacheVector2.Subtraction(t, this.CacheVector2), !(0 < this.CacheVector.DotProduct(this.CacheVector2))) {
+                this.CacheVector2.Set(o.X, o.Y, o.Z), this.CacheVector2.Subtraction(h, this.CacheVector2);
+                let t = !1;
+                if (this.CacheVector.DotProduct(this.CacheVector2) < 0) {
+                    if (0 !== e) continue;
+                    t = !0
+                }
+                this.CacheVector.DotProduct(this.ActorComp.ActorForwardProxy) < 0 || (this.CacheVector.CrossProduct(this.CacheVector2, this.CacheVector), (n = this.CacheVector.Size() / n) < r && (r = n, s = t ? e : e + 1))
             }
-        return i
+        }
+        if (r === Number.MAX_VALUE)
+            for (let t = 0; t < i.length; t++) {
+                var e = Vector_1.Vector.DistSquared(o, i[t].Point);
+                e < r && (s = t, r = e)
+            }
+        return s
     }
     GetNearestDistancePointIndex() {
         if (!this.CurrentSplineInfo?.VirtualSplinePoints?.length) return Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "获取最近点失败", ["PbDataId", this.ActorComp.CreatureData.GetPbDataId()]), 0;

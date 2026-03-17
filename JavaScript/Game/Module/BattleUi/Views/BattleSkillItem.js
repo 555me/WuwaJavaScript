@@ -294,6 +294,14 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
             return void 0 === t ? void 0 : ObjectUtils_1.ObjectUtils.IsValid(t) && t.IsUIActiveInHierarchy() || void 0 !== (t = this.GetSprite(3)) ? [this.RootItem, t] : void 0
         }
     }
+    GetSpriteGuideItem() {
+        var t;
+        return !this.IsCreateOrCreating && void 0 !== (t = this.GetSprite(3)) && ObjectUtils_1.ObjectUtils.IsValid(t) && t ? [this.RootItem, t] : void 0
+    }
+    GetTextureGuideItem() {
+        var t;
+        return !this.IsCreateOrCreating && void 0 !== (t = this.GetTexture(4)) && ObjectUtils_1.ObjectUtils.IsValid(t) ? [this.RootItem, t] : void 0
+    }
     RefreshCdCompletedEffect() {
         var t;
         !this.SkillButtonData || this.SkillButtonData.GetCdCompletedEffectId() <= 0 || 0 < this.SkillButtonData.AttributeId || (t = this.SkillButtonData.GetCdCompletedEffectConfig()) && (t = t.NiagaraPath, StringUtils_1.StringUtils.IsEmpty(t) || !StringUtils_1.StringUtils.IsEmpty(this.pit) && this.pit === t || (this.CancelLoadCdCompletedNiagara(), this.Tit = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.NiagaraSystem, t => {

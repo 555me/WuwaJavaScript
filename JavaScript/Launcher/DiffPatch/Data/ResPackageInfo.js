@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ResPackageInfo = void 0;
-const puerts_1 = require("puerts"),
+const cpp_1 = require("cpp"),
+    puerts_1 = require("puerts"),
     UE = require("ue"),
     BaseConfigController_1 = require("../../BaseConfig/BaseConfigController"),
     LauncherEnum_1 = require("../../Define/LauncherEnum"),
@@ -129,7 +130,7 @@ class ResPackageInfo {
         o.sort(([e], [t]) => e < t ? -1 : t < e ? 1 : 0);
         for ([, s] of o) {
             var a = this.HyC.get(s);
-            a && (t += `${s},${a.MountOrder},${a.Pak.GetHash()},${a.Sig.GetHash()},,\n`, a.Pak.IsChunk0or1) && e.set(s, `${a.Pak.GetHash()},${a.Sig.GetHash()},,`)
+            a && (t += `${s},${a.MountOrder},${a.Pak.GetHash()},${a.Sig?a.Sig.GetHash():""},,\n`, a.Pak.IsChunk0or1) && e.set(s, `${a.Pak.GetHash()},${a.Sig?a.Sig.GetHash():""},,`)
         }
         t += "::Del::\n";
         for ([, r] of this.jyC) r.Pak && (t += r.Pak.FilePath + `
@@ -178,7 +179,8 @@ class ResPackageInfo {
     CollectAllFiles() {
         this.HyC.clear(), this.QyC(ResPackageInfo.KSr.GetResFileDir(this.tgc.GetPackageVersion(), LauncherEnum_1.BASE_RES_DIR, this.tgc.GetResType()), LauncherEnum_1.BASE_RES_DIR, this.tgc.GetPackageVersion(), this.sgc.DiffPatch.BaseFiles), this.QyC(ResPackageInfo.KSr.GetResFileDir(this.tgc.GetPackageVersion(), this.tgc.LatestVersion, this.tgc.GetResType()), this.tgc.LatestVersion, this.tgc.LatestVersion, this.sgc.DiffPatch.PatchFiles);
         let e = 0;
-        for (var [t, i] of this.HyC) i.Pak || (LauncherLog_1.LauncherLog.Error("manifest miss pak file info.", ["file", t]), e++), i.Sig || (LauncherLog_1.LauncherLog.Error("manifest miss sig file info.", ["file", t]), e++);
+        var t, i, s = cpp_1.KuroApplication.IniPlatformNameIncludeEditor();
+        for ([t, i] of this.HyC) i.Pak || (LauncherLog_1.LauncherLog.Error("manifest miss pak file info.", ["file", t]), e++), "PS4" === s || "PS5" === s || i.Sig || (LauncherLog_1.LauncherLog.Error("manifest miss sig file info.", ["file", t]), e++);
         if (0 < e) throw new Error("manifest miss file info. count:" + e)
     }
     AnalyzeRequireFiles(e = !1) {
@@ -300,7 +302,7 @@ class ResPackageInfo {
         var l, _ = i + r + e,
             L = i - s + r + e;
         let g = 0n;
-        for ([, l] of this.HyC) g = (g += l.Pak.ExpectSize) + l.Sig.ExpectSize, a += l.Pak.ExpectSize, h += l.Pak.GetLocalSize(), a += l.Sig.ExpectSize, h += l.Sig.GetLocalSize(), f += 2;
+        for ([, l] of this.HyC) g += l.Pak.ExpectSize, a += l.Pak.ExpectSize, h += l.Pak.GetLocalSize(), f++, l.Sig && (g += l.Sig.ExpectSize, a += l.Sig.ExpectSize, h += l.Sig.GetLocalSize(), f++);
         return [t, s, i, L, _, g, a, h, f]
     }
     zyC(e, t, i, s = 0) {
@@ -342,7 +344,7 @@ class ResPackageInfo {
         }
     }
     rSC(e) {
-        e.Pak.GetLocalSize() < e.Pak.ExpectSize && this.VyC.push(e.Pak), e.Sig.GetLocalSize() < e.Sig.ExpectSize && this.VyC.push(e.Sig)
+        e.Pak.GetLocalSize() < e.Pak.ExpectSize && this.VyC.push(e.Pak), e.Sig && e.Sig.GetLocalSize() < e.Sig.ExpectSize && this.VyC.push(e.Sig)
     }
     oSC(e) {
         if (e)

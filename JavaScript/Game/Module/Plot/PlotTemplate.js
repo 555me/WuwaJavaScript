@@ -184,7 +184,7 @@ class PlotTemplate {
         if (0 !== t.length) {
             var e = new Array;
             for (const o of t)
-                for (const s of o.Params.TalkItems)
+                for (const s of o.TalkItems)
                     if (s.ActorMontageArray)
                         for (const r of s.ActorMontageArray)
                             if (r?.MontageId) {

@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WheelTowerEnhanceRoleGridItem = void 0;
-const ModelManager_1 = require("../../../../../../Manager/ModelManager"),
+const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     LoopScrollMediumItemGrid_1 = require("../../../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class WheelTowerEnhanceRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
@@ -20,14 +20,14 @@ class WheelTowerEnhanceRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrol
             this.Apply(s), void this.SetSelected(!1, !0)
         } else {
             this.dFe = e;
-            var o = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
+            var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
             const s = {
                 Type: 2,
                 Data: o,
                 ItemConfigId: e,
-                SkinId: o.GetRoleConfig().SkinId,
-                BottomText: o.GetName(),
-                ElementId: o.GetRoleConfig().ElementId
+                SkinId: o.SkinId,
+                BottomTextId: o.Name,
+                ElementId: o.ElementId
             };
             this.SetUseFixedAsync(!0), this.Apply(s)
         }

@@ -46,7 +46,7 @@ class DamageShare extends ExtraEffectBase_1.BuffEffect {
         for (const n of t) n.Check({}, s) && ([r, i] = n.Execute(e), void 0 !== r) && a.set(r, i + (a.get(r) ?? 0));
         if (s?.IsRoleBuffComponent()) {
             var o, h, t = s;
-            if (t.HasBuffAuthority())
+            if (t.HasBuffAuthority() && t.GetFormationBuffComp())
                 for (const u of t.GetFormationBuffComp().BuffEffectManager.FilterById(18)) u.Check({}, s) && ([o, h] = u.Execute(e), void 0 !== o) && a.set(o, h + (a.get(o) ?? 0))
         }
         return a
