@@ -11,6 +11,7 @@ const ue_1 = require("ue"),
     CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
     CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
     RoleAudioRulesById_1 = require("../../../../Core/Define/ConfigQuery/RoleAudioRulesById"),
+    SkillAudioEventAll_1 = require("../../../../Core/Define/ConfigQuery/SkillAudioEventAll"),
     EntitySystem_1 = require("../../../../Core/Entity/EntitySystem"),
     ControllerBase_1 = require("../../../../Core/Framework/ControllerBase"),
     Net_1 = require("../../../../Core/Net/Net"),
@@ -64,13 +65,13 @@ class RoleAudioCoolDownTime {
         var r = !0,
             n = ModelManager_1.ModelManager.SceneTeamModel?.GetTeamItems();
         if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[CheckAndUpdateCoolDownTime] GetTeamItems失败"), !1;
-        let a = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+        let l = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         for (const s of n)
             if (s.GetConfigId === e) {
-                a = s.GetPlayerId();
+                l = s.GetPlayerId();
                 break
-            } let l = 0;
-        return ModelManager_1.ModelManager.GameModeModel.IsMulti && (l = (ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(a)?.PlayerNumber ?? 1) - 1) < 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[CheckAndUpdateCoolDownTime] GetCurrentTeamListById失败"), !1) : (r = (n = Time_1.Time.Now - this.CurrentTeamTime[l]) >= this.TeamIntervalTime, n < this.TeamIntervalTime && i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[CheckAndUpdateCoolDownTime] PostEvent 队伍CD中，取消触发角色语音", ["RoleId", e], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(this.Type)], ["剩余时间/秒", (this.TeamIntervalTime - n) / CommonDefine_1.MILLIONSECOND_PER_SECOND], ["CD/秒", this.TeamIntervalTime / CommonDefine_1.MILLIONSECOND_PER_SECOND]), (r = r && (ModelManager_1.ModelManager.GameAudioModel?.CheckAudioProbabilityInfo(o, this.Type, this.ProbabilityCooldown, !1, i) ?? !1)) && t && (this.CurrentTeamTime[l] = Time_1.Time.Now, this.RefreshCoolDownTime(o, i)), r)
+            } let a = 0;
+        return ModelManager_1.ModelManager.GameModeModel.IsMulti && (a = (ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(l)?.PlayerNumber ?? 1) - 1) < 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[CheckAndUpdateCoolDownTime] GetCurrentTeamListById失败"), !1) : (r = (n = Time_1.Time.Now - this.CurrentTeamTime[a]) >= this.TeamIntervalTime, n < this.TeamIntervalTime && i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[CheckAndUpdateCoolDownTime] PostEvent 队伍CD中，取消触发角色语音", ["RoleId", e], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(this.Type)], ["剩余时间/秒", (this.TeamIntervalTime - n) / CommonDefine_1.MILLIONSECOND_PER_SECOND], ["CD/秒", this.TeamIntervalTime / CommonDefine_1.MILLIONSECOND_PER_SECOND]), (r = r && (ModelManager_1.ModelManager.GameAudioModel?.CheckAudioProbabilityInfo(o, this.Type, this.ProbabilityCooldown, !1, i) ?? !1)) && t && (this.CurrentTeamTime[a] = Time_1.Time.Now, this.RefreshCoolDownTime(o, i)), r)
     }
 }
 class RoleAudioController extends ControllerBase_1.ControllerBase {
@@ -78,17 +79,19 @@ class RoleAudioController extends ControllerBase_1.ControllerBase {
         for (const o of [0, 1001, 1002, 1003, 1004, 10041, 10042, 1005, 1006, 1007, 2001, 2002, 2004, 2005, 2006, 2007, 2008, 1008]) this.aca.set(o, new RoleAudioCoolDownTime(o));
         var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("FixHookSkillList"),
             e = (e && (this.Ysu = [], this.Ysu.push(...e)), CommonParamById_1.configCommonParamById.GetIntArrayConfig("SuperSprintStartSkillList")),
-            e = (e && (this.zsu = [], this.zsu.push(...e)), CommonParamById_1.configCommonParamById.GetIntArrayConfig("SuperSprintEndSkillList"));
-        e && (this.Jsu = [], this.Jsu.push(...e))
+            e = (e && (this.zsu = [], this.zsu.push(...e)), CommonParamById_1.configCommonParamById.GetIntArrayConfig("SuperSprintEndSkillList")),
+            e = (e && (this.Jsu = [], this.Jsu.push(...e)), SkillAudioEventAll_1.configSkillAudioEventAll.GetConfigList());
+        if (e?.length && 0 < e.length)
+            for (const t of e) this.r8g.add(t.Id)
     }
     static OnInit() {
-        return this.sca(), this.Sir = (CommonParamById_1.configCommonParamById.GetIntConfig("LowEndurancePercent") ?? 0) / 1e4, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenTreasureBox, this.yir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), FormationAttributeController_1.FormationAttributeController.AddValueListener(1, this.Pni), Net_1.Net.Register(17099, this.fIm), !0
+        return this.sca(), this.Sir = (CommonParamById_1.configCommonParamById.GetIntConfig("LowEndurancePercent") ?? 0) / 1e4, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenTreasureBox, this.yir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), FormationAttributeController_1.FormationAttributeController.AddValueListener(1, this.Pni), Net_1.Net.Register(23880, this.fIm), !0
     }
     static OnTick() {
         return this.BKa ? (this.bKa(), this.Pln = Time_1.Time.Now) : Global_1.Global.BaseCharacter && this.n$t && ModelManager_1.ModelManager.GameModeModel.WorldDone && !ModelManager_1.ModelManager.GameModeModel.IsTeleport && (this.n$t?.MoveComp?.IsMoving ? this.Phn = MIN_INTERVAL_TIME : this.Phn = INTERVAL_TIME, Time_1.Time.Now - this.Pln < this.Phn || (this.Pln = Time_1.Time.Now, this.SetUpdateAudioDynamicTrace())), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenTreasureBox, this.yir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(1, this.Pni), Net_1.Net.UnRegister(17099), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenTreasureBox, this.yir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(1, this.Pni), Net_1.Net.UnRegister(23880), !0
     }
     static SetUpdateAudioDynamicTrace(e = !1) {
         this.qKa = e, this.BKa || (this.BKa = !0, this.OKa = !1)
@@ -99,13 +102,13 @@ class RoleAudioController extends ControllerBase_1.ControllerBase {
     }
     static PlayRoleAudio(e, o, t) {
         var i = e?.GetComponent(3),
-            r = e?.GetComponent(201),
+            r = e?.GetComponent(202),
             n = r?.GetAkComponent();
         return e && i && r && n && r.Config ? this.xzs(i.CreatureData.GetPbDataId(), e.Id, n, o, RoleAudioController.GetRoleAudioConfig(r.Config, o), t) : 0
     }
     static xzs(e, o, t, i, r, n) {
-        var a, l = this.aca.get(0);
-        return l?.CheckCoolDownTime(e, o, !1, !1) ? this.n$t?.Entity.GetComponent(48)?.IsInRoll() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PostEvent 特殊移动模式下不触发角色语音", ["RoleId", e], ["Event", r], ["Owner", t.GetOwner()?.GetName()], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(i)]), 0) : (a = this.aca.get(i)) ? a.GroupId & RoleAudioController.gIm ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PlayRoleAudio语音类型当前被禁用", ["RoleId", e], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(i)], ["IgnoreGroup", a.GroupId], ["CurrentIgnoreType", RoleAudioController.gIm]), 0) : !r || r.length < 1 ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 42, "[RoleAudio] event为空 在尝试播放角色未配置的语音", ["RoleId", e], ["Event", r], ["Owner", t.GetOwner()?.GetName()], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(i)]), 0) : a.CheckCoolDownTime(e, o) ? (l?.RefreshCoolDownTime(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PostEvent 触发角色语音", ["RoleId", e], ["Event", r], ["Owner", t.GetOwner()?.GetName()], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(i)]), n ? AudioSystem_1.AudioSystem.PostEvent(r, t, {
+        var l, a = this.aca.get(0);
+        return a?.CheckCoolDownTime(e, o, !1, !1) ? this.n$t?.Entity.GetComponent(48)?.IsInRoll() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PostEvent 特殊移动模式下不触发角色语音", ["RoleId", e], ["Event", r], ["Owner", t.GetOwner()?.GetName()], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(i)]), 0) : (l = this.aca.get(i)) ? l.GroupId & RoleAudioController.gIm ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PlayRoleAudio语音类型当前被禁用", ["RoleId", e], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(i)], ["IgnoreGroup", l.GroupId], ["CurrentIgnoreType", RoleAudioController.gIm]), 0) : !r || r.length < 1 ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 42, "[RoleAudio] event为空 在尝试播放角色未配置的语音", ["RoleId", e], ["Event", r], ["Owner", t.GetOwner()?.GetName()], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(i)]), 0) : l.CheckCoolDownTime(e, o) ? (a?.RefreshCoolDownTime(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PostEvent 触发角色语音", ["RoleId", e], ["Event", r], ["Owner", t.GetOwner()?.GetName()], ["AudioType", RoleAudioController.GetRoleAudioTypeDesc(i)]), n ? AudioSystem_1.AudioSystem.PostEvent(r, t, {
             CallbackMask: 1,
             CallbackHandler: (e, o) => {
                 n(e, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] 语音播放完成回调", ["Event", r])
@@ -141,7 +144,7 @@ class RoleAudioController extends ControllerBase_1.ControllerBase {
     }
     static OnPlayerDies(e) {
         var o = e?.GetComponent(3),
-            t = e?.GetComponent(201),
+            t = e?.GetComponent(202),
             i = t?.GetAkComponent();
         e && o && t && i && t.Config && e.Id === Global_1.Global.BaseCharacter?.EntityId && (AudioSystem_1.AudioSystem.PostEvent(t.Config.DeathEvent, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PostEvent 触发角色语音", ["RoleId", o.CreatureData.GetPbDataId()], ["Event", t.Config.DeathEvent], ["Owner", i.GetOwner()?.GetName()])
     }
@@ -155,6 +158,9 @@ class RoleAudioController extends ControllerBase_1.ControllerBase {
         0 !== this.iau && 0 === this.iau && (t = o.GetComponent(111).PositionState, e !== CharacterUnifiedStateTypes_1.ECharMoveState.Sprint) && (AudioSystem_1.AudioSystem.ExecuteAction(this.iau, 0, {
             TransitionDuration: 1e3
         }), this.iau = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PostEvent 打断角色加速语音", ["RoleId", o?.GetComponent(3)?.CreatureData.GetPbDataId()], ["MoveState", e], ["PositionState", t])
+    }
+    static CheckSkillAudioId(e) {
+        return this.r8g.has(e)
     }
     static GetRoleAudioConfig(e, o) {
         switch (o) {
@@ -230,7 +236,7 @@ class RoleAudioController extends ControllerBase_1.ControllerBase {
         return "未定义"
     }
 }
-exports.RoleAudioController = RoleAudioController, (_a = RoleAudioController).Ysu = void 0, RoleAudioController.zsu = void 0, RoleAudioController.Jsu = void 0, RoleAudioController.n$t = void 0, RoleAudioController.rau = void 0, RoleAudioController.Sir = 0, RoleAudioController.aca = new Map, RoleAudioController.Phn = INTERVAL_TIME, RoleAudioController.Pln = 0, RoleAudioController.OKa = !1, RoleAudioController.BKa = !1, RoleAudioController.qKa = !1, RoleAudioController.gIm = 0, RoleAudioController.fIm = e => {
+exports.RoleAudioController = RoleAudioController, (_a = RoleAudioController).Ysu = void 0, RoleAudioController.zsu = void 0, RoleAudioController.Jsu = void 0, RoleAudioController.n$t = void 0, RoleAudioController.rau = void 0, RoleAudioController.Sir = 0, RoleAudioController.r8g = new Set, RoleAudioController.aca = new Map, RoleAudioController.Phn = INTERVAL_TIME, RoleAudioController.Pln = 0, RoleAudioController.OKa = !1, RoleAudioController.BKa = !1, RoleAudioController.qKa = !1, RoleAudioController.gIm = 0, RoleAudioController.fIm = e => {
     RoleAudioController.gIm = e.cMm, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] OnUpdateAudioIgnoreNotify 变更语音忽略组", ["IgnoreType", RoleAudioController.gIm])
 }, RoleAudioController.ero = (e, o, t) => {
     e = EntitySystem_1.EntitySystem.Get(e);
@@ -238,13 +244,13 @@ exports.RoleAudioController = RoleAudioController, (_a = RoleAudioController).Ys
 }, RoleAudioController.Crl = [], RoleAudioController.grl = [], RoleAudioController.dLe = () => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] 随队伍预加载角色Foley和脚步声音效"), _a.grl.length = 0, _a.grl.push(..._a.Crl), _a.Crl.length = 0;
     for (const o of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()) {
-        var e = o.Entity?.CheckGetComponent(201);
+        var e = o.Entity?.CheckGetComponent(202);
         e?.Config && (_a.Crl.includes(e.Config.FootstepEvent) || _a.Crl.push(e.Config.FootstepEvent), _a.Crl.includes(e.Config.FoleyEvent) || _a.Crl.push(e.Config.FoleyEvent))
     }
     for (const t of _a.grl) _a.Crl.includes(t) || AudioSystem_1.AudioSystem.ReleaseAudioEvent(t);
     for (const i of _a.Crl) _a.grl.includes(i) || AudioSystem_1.AudioSystem.PreloadAudioEvent(i)
 }, RoleAudioController.xie = (e, o) => {
-    _a.n$t = e.Entity?.CheckGetComponent(3), _a.rau = e.Entity?.CheckGetComponent(201), _a.rau?.Config && AudioSystem_1.AudioSystem.SetState("role_name", _a.rau.Config.Name);
+    _a.n$t = e.Entity?.CheckGetComponent(3), _a.rau = e.Entity?.CheckGetComponent(202), _a.rau?.Config && AudioSystem_1.AudioSystem.SetState("role_name", _a.rau.Config.Name);
     e = _a.rau?.GetAkComponent();
     e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PostEvent 角色进场语音事件", ["RoleId", _a.n$t?.CreatureData.GetPbDataId()], ["Event", ROLE_CHANGE_FRONT_EVENT], ["Owner", e.GetOwner()?.GetName()]), AudioSystem_1.AudioSystem.PostEvent(ROLE_CHANGE_FRONT_EVENT, e))
 }, RoleAudioController.yir = () => {
@@ -257,13 +263,13 @@ exports.RoleAudioController = RoleAudioController, (_a = RoleAudioController).Ys
                 r = _a.rau?.Config?.LowStrengthEvent;
             if (_a.n$t && t && r) {
                 var n = _a.aca.get(10041),
-                    a = _a.aca.get(10042);
-                if (n && a) {
-                    var l = _a.n$t.CreatureData.GetPbDataId(),
+                    l = _a.aca.get(10042);
+                if (n && l) {
+                    var a = _a.n$t.CreatureData.GetPbDataId(),
                         s = _a.n$t.Entity.Id;
-                    if (n.CheckCoolDownTime(l, s, !1, !1) && a.CheckCoolDownTime(l, s, !1, !1)) {
+                    if (n.CheckCoolDownTime(a, s, !1, !1) && l.CheckCoolDownTime(a, s, !1, !1)) {
                         let e = !1;
-                        (e = (i / o > _a.Sir ? n : a).CheckCoolDownTime(l, s, !0)) && _a.xzs(_a.n$t.CreatureData.GetPbDataId(), s, t, 1004, r)
+                        (e = (i / o > _a.Sir ? n : l).CheckCoolDownTime(a, s, !0)) && _a.xzs(_a.n$t.CreatureData.GetPbDataId(), s, t, 1004, r)
                     }
                 }
             }

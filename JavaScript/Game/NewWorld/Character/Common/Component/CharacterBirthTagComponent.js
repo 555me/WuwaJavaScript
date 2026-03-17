@@ -30,7 +30,7 @@ let CharacterBirthTagComponent = class CharacterBirthTagComponent extends Entity
         return this.uKa && (this.cKa.length = 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeatherChange, this.dIe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossHour, this.J5l)), !0
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(217);
+        this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(218);
         var t = this.Hte.CreatureData?.GetPbEntityInitData();
         if (t && this.Lie && this.Hte && (this._Ka = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent"), this._Ka)) switch (this._Ka.InitState?.Type) {
             case 0:
@@ -83,5 +83,5 @@ let CharacterBirthTagComponent = class CharacterBirthTagComponent extends Entity
             }
     }
 };
-CharacterBirthTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(281)], CharacterBirthTagComponent), exports.CharacterBirthTagComponent = CharacterBirthTagComponent;
+CharacterBirthTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], CharacterBirthTagComponent), exports.CharacterBirthTagComponent = CharacterBirthTagComponent;
 //# sourceMappingURL=CharacterBirthTagComponent.js.map

@@ -91,7 +91,7 @@ class AimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
             if (s?.Valid) {
                 let t = !1,
                     e = !0;
-                this.VRn ? t = !0 : (i = s.Entity.GetComponent(186), s = s.Entity.GetComponent(217), i = i.DirectionState, !(t = i === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) && this._oi && (t = s.HasTag(aimTagId)), s.HasTag(jmxjTagId) && (e = !1)), this.noi.SetArrowLineVisible(e), this.noi.SetTargetVisible(t, !1)
+                this.VRn ? t = !0 : (i = s.Entity.GetComponent(186), s = s.Entity.GetComponent(218), i = i.DirectionState, !(t = i === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) && this._oi && (t = s.HasTag(aimTagId)), s.HasTag(jmxjTagId) && (e = !1)), this.noi.SetArrowLineVisible(e), this.noi.SetTargetVisible(t, !1)
             } else this.noi.SetTargetVisible(!1, !0)
         }
     }

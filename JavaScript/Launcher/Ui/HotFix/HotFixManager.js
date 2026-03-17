@@ -28,12 +28,12 @@ const puerts_1 = require("puerts"),
     HOTFIX_LOGIN = "hot_fix_login";
 class HotFixManager {
     constructor() {
-        this.cyr = !1, this.WVg = !1, this.RefreshViewLoginStateBeforeLogin = () => {
-            this.WVg = !1, this.WaitFrame(LOGIN_BUTTON_SHOW_TIME).then(() => {
-                this.WVg || (this.dyr.SetProgressActive(!1), this.dyr.RefreshLoginStateBeforeLogin())
+        this.cyr = !1, this.J6g = !1, this.RefreshViewLoginStateBeforeLogin = () => {
+            this.J6g = !1, this.WaitFrame(LOGIN_BUTTON_SHOW_TIME).then(() => {
+                this.J6g || (this.dyr.SetProgressActive(!1), this.dyr.RefreshLoginStateBeforeLogin())
             })
         }, this.RefreshViewLoginStateOnLoginSuccess = () => {
-            this.WVg = !0, this.dyr.RefreshLoginStateOnLoginSuccess()
+            this.J6g = !0, this.dyr.RefreshLoginStateOnLoginSuccess()
         }, this.myr = () => {
             this.dyr.SetConfirmationItemActive(!1)
         }
@@ -47,15 +47,15 @@ class HotFixManager {
     async Init(t) {
         this.dyr = new HotFixUiView_1.HotFixUiView, await this.dyr.InitAsync(t), this.dyr.SetLoginInButtonActive(!1), this.dyr.SetMaskButtonCallBack(() => {
             this.cyr ? this.dyr.SetConfirmationItemActive(!0) : this.dyr?.GetLoginButtonActive() && (LauncherLog_1.LauncherLog.Info("HotFixView-MaskButtonCallBack"), this.dyr?.OnBtnLoginClick())
-        }), HotFixManager.QVg = 0, HotFixManager.bDf = this
+        }), HotFixManager.z6g = 0, HotFixManager.wDf = this
     }
     static async SdkLogin(i, e = !1) {
-        return LauncherLog_1.LauncherLog.Info("HotFixManager-SdkLogin"), this.GetHotFixSdkLoginState() && (LauncherSdk_1.LauncherSdk.Get().Logout(), this.SaveHotFixSdkLoginState(!1)), new Promise(t => {
-            !(0, LauncherSdk_1.canUseSdk)() || Platform_1.Platform.IsCloudGame() ? (LauncherLog_1.LauncherLog.Info("HotFix阶段-SDK登录-SDK未开启-或者云游戏"), t()) : (LauncherLog_1.LauncherLog.Info("尝试HotFix阶段进行Sdk登录"), this.wDf = i, e || (this.UTf = t), LauncherSdk_1.LauncherSdk.Get().Login(this.RefreshLoginStateOnLogin))
-        })
+        return UE.KuroVariableFunctionLibrary.HasStringValue("back_to_game") ? (LauncherLog_1.LauncherLog.Info("HotFixManager-needBackToGame为True，不执行热更登录"), Promise.resolve()) : (LauncherLog_1.LauncherLog.Info("HotFixManager-SdkLogin"), this.GetHotFixSdkLoginState() && (LauncherSdk_1.LauncherSdk.Get().Logout(), this.SaveHotFixSdkLoginState(!1)), new Promise(t => {
+            !(0, LauncherSdk_1.canUseSdk)() || Platform_1.Platform.IsCloudGame() ? (LauncherLog_1.LauncherLog.Info("HotFix阶段-SDK登录-SDK未开启-或者云游戏"), t()) : (LauncherLog_1.LauncherLog.Info("尝试HotFix阶段进行Sdk登录"), this.RDf = i, e || (this.FTf = t), LauncherSdk_1.LauncherSdk.Get().Login(this.RefreshLoginStateOnLogin))
+        }))
     }
     static get LoginData() {
-        return this.hFf
+        return this.rFf
     }
     static SaveHotFixSdkLoginState(t) {
         UE.KuroVariableFunctionLibrary.HasBoolValue(HOTFIX_LOGIN) && UE.KuroVariableFunctionLibrary.RemoveBoolValue(HOTFIX_LOGIN), UE.KuroVariableFunctionLibrary.SetBoolValue(HOTFIX_LOGIN, t)
@@ -64,21 +64,21 @@ class HotFixManager {
         var t;
         return !!UE.KuroVariableFunctionLibrary.HasBoolValue(HOTFIX_LOGIN) && (t = (0, puerts_1.$ref)(!1), UE.KuroVariableFunctionLibrary.GetBoolValue(HOTFIX_LOGIN, t), (0, puerts_1.$unref)(t))
     }
-    static aFf() {
-        this.hFf ? LauncherServer_1.LauncherServer.RequestSuggestServerData(this.hFf.Uid, this.hFf.UserName, this.hFf.Token, t => {
-            LauncherLog_1.LauncherLog.Info("HotFix阶段获取推荐服务器", ["result", t.name]), this.KVg = t, this.L9c = 0, this.XVg()
-        }) : (LauncherLog_1.LauncherLog.Error("HotFix阶段RequestSuggestServerData失败，没有登录数据"), this.LaunchSubPackageHttpData = void 0, this.UTf())
+    static iFf() {
+        this.rFf ? LauncherServer_1.LauncherServer.RequestSuggestServerData(this.rFf.Uid, this.rFf.UserName, this.rFf.Token, t => {
+            LauncherLog_1.LauncherLog.Info("HotFix阶段获取推荐服务器", ["result", t.name]), this.Z6g = t, this.L9c = 0, this.eVg()
+        }) : (LauncherLog_1.LauncherLog.Error("HotFix阶段RequestSuggestServerData失败，没有登录数据"), this.LaunchSubPackageHttpData = void 0, this.FTf())
     }
-    static XVg() {
+    static eVg() {
         var t;
-        this.QVg++, LauncherLog_1.LauncherLog.Info("HotFix阶段GetLoginSubPackageDownLoadHttpData", ["GetLoginSubPackageDownLoadHttpDataTimes", this.QVg]), 3 < this.QVg ? (LauncherLog_1.LauncherLog.Info("HotFix阶段GetLoginSubPackageDownLoadHttp，请求Http次数过多,直接全量下载"), this.LaunchSubPackageHttpData = void 0, this.UTf()) : this.KVg ? !this.KVg.LoginUrl || this.L9c >= this.KVg.LoginUrl.length ? (LauncherLog_1.LauncherLog.Info("HotFix阶段GetLoginSubPackageDownLoadHttp，备用LoginUrl不足,直接全量下载"), this.UTf()) : (this.LaunchSdkLoginServerIp = this.KVg.LoginUrl[this.L9c], this.LaunchSdkLoginServerIp && "" !== this.LaunchSdkLoginServerIp ? (LauncherServer_1.LauncherServer.SaveLoginRegion(this.hFf.Uid, this.KVg.Region), t = this.BuildSubPackageHttp(this.hFf.Uid, this.hFf.UserName, this.hFf.Token), LauncherLog_1.LauncherLog.Debug("HotFix阶段获取分包Http", ["http", t]), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.hFf.Uid, this.hFf.UserName, "start_hotfix_login_http", 0), LauncherHttp_1.LauncherHttp.GetAsync(t, void 0, LOGINURL_TIMEOUT).then(t => {
+        this.z6g++, LauncherLog_1.LauncherLog.Info("HotFix阶段GetLoginSubPackageDownLoadHttpData", ["GetLoginSubPackageDownLoadHttpDataTimes", this.z6g]), 3 < this.z6g ? (LauncherLog_1.LauncherLog.Info("HotFix阶段GetLoginSubPackageDownLoadHttp，请求Http次数过多,直接全量下载"), this.LaunchSubPackageHttpData = void 0, this.FTf()) : this.Z6g ? !this.Z6g.LoginUrl || this.L9c >= this.Z6g.LoginUrl.length ? (LauncherLog_1.LauncherLog.Info("HotFix阶段GetLoginSubPackageDownLoadHttp，备用LoginUrl不足,直接全量下载"), this.FTf()) : (this.LaunchSdkLoginServerIp = this.Z6g.LoginUrl[this.L9c], this.LaunchSdkLoginServerIp && "" !== this.LaunchSdkLoginServerIp ? (LauncherServer_1.LauncherServer.SaveLoginRegion(this.rFf.Uid, this.Z6g.Region), t = this.BuildSubPackageHttp(this.rFf.Uid, this.rFf.UserName, this.rFf.Token), LauncherLog_1.LauncherLog.Debug("HotFix阶段获取分包Http", ["http", t]), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.rFf.Uid, this.rFf.UserName, "start_hotfix_login_http", 0), LauncherHttp_1.LauncherHttp.GetAsync(t, void 0, LOGINURL_TIMEOUT).then(t => {
             var i;
-            LauncherHttp_1.LauncherHttp.IsConnectionInvalid(t) ? (this.RDf(!1), LauncherLog_1.LauncherLog.Error("HotFix阶段获取分包Http-连接服务器失败"), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.hFf.Uid, this.hFf.UserName, "serverFail_hotfix_login_http", t.Code)) : (i = LauncherSerialize_1.LauncherJson.Parse(t.Data)) ? 0 < i.code ? (this.RDf(!1), LauncherLog_1.LauncherLog.Error("HotFix阶段获取分包Http-Result异常"), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.hFf.Uid, this.hFf.UserName, "failCode_hotfix_login_http", t.Code)) : (this.LaunchSubPackageHttpData = new HotFixSubPackageDefine_1.SubPackageHttpData, this.LaunchSubPackageHttpData.UserId = i.userId, this.LaunchSubPackageHttpData.Sex = i.sex, this.LaunchSubPackageHttpData.NeedConfirmQuestIdSet = i.needConfirmQuestIdSet, this.LaunchSubPackageHttpData.FinishQuestIdSet = i.finishQuestIdSet, this.LaunchSubPackageHttpData.CurrentBlockIdSet = i.currentBlockIdSet, this.LaunchSubPackageHttpData.Positions = i.positions, LauncherLog_1.LauncherLog.Info("HotFix阶段获取分包Http-成功", ["LaunchSubPackageHttpData", this.LaunchSubPackageHttpData]), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.hFf.Uid, this.hFf.UserName, "success_hotfix_login_http", t.Code), this.RDf(!0)) : (this.RDf(!1), LauncherLog_1.LauncherLog.Error("HotFix阶段获取分包Http-反序列化失败"), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.hFf.Uid, this.hFf.UserName, "jsonFail_hotfix_login_http", t.Code))
-        })) : (this.RDf(!1), LauncherLog_1.LauncherLog.Error("HotFix阶段获取推荐服务器Ip失败"))) : (LauncherLog_1.LauncherLog.Error("HotFix阶段获取推荐服务器数据为空"), this.UTf())
+            LauncherHttp_1.LauncherHttp.IsConnectionInvalid(t) ? (this.LDf(!1), LauncherLog_1.LauncherLog.Error("HotFix阶段获取分包Http-连接服务器失败"), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.rFf.Uid, this.rFf.UserName, "serverFail_hotfix_login_http", t.Code)) : (i = LauncherSerialize_1.LauncherJson.Parse(t.Data)) ? 0 < i.code ? (this.LDf(!1), LauncherLog_1.LauncherLog.Error("HotFix阶段获取分包Http-Result异常"), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.rFf.Uid, this.rFf.UserName, "failCode_hotfix_login_http", t.Code)) : (this.LaunchSubPackageHttpData = new HotFixSubPackageDefine_1.SubPackageHttpData, this.LaunchSubPackageHttpData.UserId = i.userId, this.LaunchSubPackageHttpData.Sex = i.sex, this.LaunchSubPackageHttpData.NeedConfirmQuestIdSet = i.needConfirmQuestIdSet, this.LaunchSubPackageHttpData.FinishQuestIdSet = i.finishQuestIdSet, this.LaunchSubPackageHttpData.CurrentBlockIdSet = i.currentBlockIdSet, this.LaunchSubPackageHttpData.Positions = i.positions, LauncherLog_1.LauncherLog.Info("HotFix阶段获取分包Http-成功", ["LaunchSubPackageHttpData", this.LaunchSubPackageHttpData]), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.rFf.Uid, this.rFf.UserName, "success_hotfix_login_http", t.Code), this.LDf(!0)) : (this.LDf(!1), LauncherLog_1.LauncherLog.Error("HotFix阶段获取分包Http-反序列化失败"), HotPatchLogReport_1.HotPatchLogReport.ReportLoginProcessLink(LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, this.rFf.Uid, this.rFf.UserName, "jsonFail_hotfix_login_http", t.Code))
+        })) : (this.LDf(!1), LauncherLog_1.LauncherLog.Error("HotFix阶段获取推荐服务器Ip失败"))) : (LauncherLog_1.LauncherLog.Error("HotFix阶段获取推荐服务器数据为空"), this.FTf())
     }
-    static RDf(t) {
-        t ? (LauncherLog_1.LauncherLog.Info("HotFix阶段登录-等待Promise结束", ["Resolve", this.UTf]), this.UTf()) : this.bDf?.ShowDialog(!0, "HotFixTipsTitle", "SubPackageHttp_Fail_Content", "SubPackageHttp_Fail_ButtonText_0", "SubPackageHttp_Fail_ButtonText_1", void 0).then(t => {
-            t ? (LauncherLog_1.LauncherLog.Info("HotFix阶段获取分包资源Http失败，尝试重新获取HTTP"), this.L9c++, this.XVg()) : (LauncherLog_1.LauncherLog.Info("HotFix阶段获取分包资源Http失败，直接全量下载"), this.LaunchSubPackageHttpData = void 0, this.UTf())
+    static LDf(t) {
+        t ? (LauncherLog_1.LauncherLog.Info("HotFix阶段登录-等待Promise结束", ["Resolve", this.FTf]), this.FTf()) : this.wDf?.ShowDialog(!0, "HotFixTipsTitle", "SubPackageHttp_Fail_Content", "SubPackageHttp_Fail_ButtonText_0", "SubPackageHttp_Fail_ButtonText_1", void 0).then(t => {
+            t ? (LauncherLog_1.LauncherLog.Info("HotFix阶段获取分包资源Http失败，尝试重新获取HTTP"), this.L9c++, this.eVg()) : (LauncherLog_1.LauncherLog.Info("HotFix阶段获取分包资源Http失败，直接全量下载"), this.LaunchSubPackageHttpData = void 0, this.FTf())
         })
     }
     static BuildSubPackageHttp(t, i, e) {
@@ -224,7 +224,7 @@ class HotFixManager {
         }).Value.toFixed(2).replace(/\.?0+$/, "") + " " + t.Unit)
     }
 }
-exports.HotFixManager = HotFixManager, (_a = HotFixManager).bDf = void 0, HotFixManager.UTf = void 0, HotFixManager.wDf = void 0, HotFixManager.LaunchSdkLoginServerIp = "", HotFixManager.LaunchSubPackageHttpData = void 0, HotFixManager.hFf = void 0, HotFixManager.RefreshLoginStateOnLogin = t => {
-    _a.UTf ? t.LoginCode >= LOGIN_SUCCESS ? (LauncherLog_1.LauncherLog.Info("HotFix阶段进行Sdk登录成功"), _a.SaveHotFixSdkLoginState(!0), _a.wDf?.(), _a.wDf = void 0, ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? (_a.hFf = t, _a.aFf()) : (LauncherLog_1.LauncherLog.Info("HotFix阶段进行Sdk登录成功后 - 分包灰度未命中"), _a.UTf?.())) : (LauncherLog_1.LauncherLog.Warn("HotFix阶段进行Sdk登录失败 - 直接全量下载资源"), _a.LaunchSubPackageHttpData = void 0, _a.UTf?.()) : LauncherLog_1.LauncherLog.Error("触发HotFix阶段Sdk登录回调时，SdkLoginPromiseResolve为空")
-}, HotFixManager.QVg = 0, HotFixManager.KVg = void 0, HotFixManager.L9c = 0, HotFixManager.DownLoadViewChosePromise = void 0, HotFixManager.DownLoadViewChoseDoneCallBack = void 0, HotFixManager.DownLoadType = 1, HotFixManager.ResDownLoadType = 1, HotFixManager.NeedDownLoadByte = 0;
+exports.HotFixManager = HotFixManager, (_a = HotFixManager).wDf = void 0, HotFixManager.FTf = void 0, HotFixManager.RDf = void 0, HotFixManager.LaunchSdkLoginServerIp = "", HotFixManager.LaunchSubPackageHttpData = void 0, HotFixManager.rFf = void 0, HotFixManager.RefreshLoginStateOnLogin = t => {
+    _a.FTf ? t.LoginCode >= LOGIN_SUCCESS ? (LauncherLog_1.LauncherLog.Info("HotFix阶段进行Sdk登录成功"), _a.SaveHotFixSdkLoginState(!0), _a.RDf?.(), _a.RDf = void 0, _a.rFf = t, ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? _a.iFf() : (LauncherLog_1.LauncherLog.Info("HotFix阶段进行Sdk登录成功后 - 分包灰度未命中"), _a.FTf?.())) : (LauncherLog_1.LauncherLog.Warn("HotFix阶段进行Sdk登录失败 - 直接全量下载资源"), _a.LaunchSubPackageHttpData = void 0, _a.FTf?.()) : LauncherLog_1.LauncherLog.Error("触发HotFix阶段Sdk登录回调时，SdkLoginPromiseResolve为空")
+}, HotFixManager.z6g = 0, HotFixManager.Z6g = void 0, HotFixManager.L9c = 0, HotFixManager.DownLoadViewChosePromise = void 0, HotFixManager.DownLoadViewChoseDoneCallBack = void 0, HotFixManager.DownLoadType = 1, HotFixManager.ResDownLoadType = 1, HotFixManager.NeedDownLoadByte = 0;
 //# sourceMappingURL=HotFixManager.js.map

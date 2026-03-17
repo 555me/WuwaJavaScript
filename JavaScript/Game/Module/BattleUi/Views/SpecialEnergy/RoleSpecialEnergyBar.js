@@ -30,6 +30,7 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
     SpecialEnergyBarWind_1 = require("./Role/SpecialEnergyBarWind"),
     SpecialEnergyBarXiaKong_1 = require("./Role/SpecialEnergyBarXiaKong"),
     SpecialEnergyBarXiangLiYao_1 = require("./Role/SpecialEnergyBarXiangLiYao"),
+    SpecialEnergyBarXigelika_1 = require("./Role/SpecialEnergyBarXigelika"),
     SpecialEnergyBarYouNuo_1 = require("./Role/SpecialEnergyBarYouNuo"),
     SpecialEnergyBarZanni_1 = require("./Role/SpecialEnergyBarZanni"),
     SpecialEnergyBarZheZhi_1 = require("./Role/SpecialEnergyBarZheZhi"),
@@ -64,7 +65,8 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
         [150800, SpecialEnergyBarQianXiao_1.SpecialEnergyBarQianXiao],
         [120900, SpecialEnergyBarMoNing_1.SpecialEnergyBarMoNing],
         [150900, SpecialEnergyBarLinNai_1.SpecialEnergyBarLinNai],
-        [151001, SpecialEnergyBarLuhes_1.SpecialEnergyBarLuhes]
+        [151001, SpecialEnergyBarLuhes_1.SpecialEnergyBarLuhes],
+        [141200, SpecialEnergyBarXigelika_1.SpecialEnergyBarXigelika]
     ]),
     specialEnergyBarClassList = [SpecialEnergyBarPoint_1.SpecialEnergyBarPoint, SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, SpecialEnergyBarPointGraduate_1.SpecialEnergyBarPointGraduate, SpecialEnergyBarMorph_1.SpecialEnergyBarMorph, SpecialEnergyBarMorph_1.SpecialEnergyBarMorph, SpecialEnergyBarMorphCountDown_1.SpecialEnergyBarMorphCountDown, SpecialEnergyBarJianXin_1.SpecialEnergyBarJianXin, SpecialEnergyBarSanHua_1.SpecialEnergyBarSanHua, SpecialEnergyBarChiXia_1.SpecialEnergyBarChiXia, SpecialEnergyBarMorphCountDown_1.SpecialEnergyBarMorphCountDown, SpecialEnergyBarJinXi_1.SpecialEnergyBarMorphJinXi, SpecialEnergyBarXiangLiYao_1.SpecialEnergyBarXiangLiYao, SpecialEnergyBarZheZhi_1.SpecialEnergyBarZheZhi];
 class RoleSpecialEnergyBar {

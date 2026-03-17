@@ -14,7 +14,7 @@ class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase 
         super(...arguments), this.gLe = void 0, this.sDe = void 0, this.zpe = (e, t) => {
             this.sDe === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 26, "实体被移除，PlayRegisteredMontaged保底结束", ["PbDataId", t.PbDataId]), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.FinishExecute(!0))
         }, this.ej_ = () => {
-            EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe), (this.sDe?.Entity?.GetComponent(199))?.ResumeAi(KEY), this.FinishExecute(!0)
+            EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe), (this.sDe?.Entity?.GetComponent(200))?.ResumeAi(KEY), this.FinishExecute(!0)
         }
     }
     ExecuteInGm(e, t) {
@@ -37,7 +37,7 @@ class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase 
                         InitStateName: e?.InitState,
                         EndStateName: e?.EndState
                     };
-                    const v = t.Entity?.GetComponent(199);
+                    const v = t.Entity?.GetComponent(200);
                     v?.PauseAi(KEY), this.IsAsync ? (s.VolatileMontagePlayByLoad(2, i, n, void 0, () => {
                         v?.ResumeAi(KEY)
                     }, this.gLe?.LoopDuration, this.gLe?.RepeatTimes, this.gLe?.KeepMontageAfterFlow), this.FinishExecute(!0)) : (EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity, this.zpe), s.VolatileMontagePlayByLoad(2, i, n, void 0, this.ej_, this.gLe?.LoopDuration, this.gLe?.RepeatTimes, this.gLe?.KeepMontageAfterFlow))

@@ -31,7 +31,7 @@ class ActivitySubViewLoopTower extends ActivitySubViewBase_1.ActivitySubViewBase
             };
             ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e)
         }, this.Ita = () => {
-            LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickShop, !0), this.GetItem(7)?.SetUIActive(!1), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(5, 0)
+            ModelManager_1.ModelManager.TowerModel.SetLoopTowerIsClickShop(!0), this.GetItem(7)?.SetUIActive(!1), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(5, 0)
         }, this.Tta = () => {
             1 === ModelManager_1.ModelManager.TowerModel?.GetDifficultyRewardProgress(TowerData_1.VARIATION_RISK_DIFFICULTY) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("HaveAllReward"), UiManager_1.UiManager.OpenView("TowerRewardView", TowerData_1.VARIATION_RISK_DIFFICULTY, (e, t) => {
                 UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(t)
@@ -63,10 +63,10 @@ class ActivitySubViewLoopTower extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe.CreateThenShowByActorAsync(e.GetOwner()), await ControllerHolder_1.ControllerHolder.TowerController.RefreshTower()
     }
     OnStart() {
-        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.DNe.SetContentByTextId(this.ActivityBaseData.LocalConfig.Desc), this.kNe(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickSeason, ModelManager_1.ModelManager.TowerModel.CurrentSeason), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityBaseData.Id), StringUtils_1.StringUtils.IsEmpty(this.ActivityRemainTimeText) && (this.ActivityRemainTimeText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"))
+        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.DNe.SetContentByTextId(this.ActivityBaseData.LocalConfig.Desc), this.kNe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityBaseData.Id), StringUtils_1.StringUtils.IsEmpty(this.ActivityRemainTimeText) && (this.ActivityRemainTimeText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"))
     }
     OnBeforeShow() {
-        this.OnRefreshView(), this.XJc(), ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties = TowerData_1.VARIATION_RISK_DIFFICULTY, RedDotController_1.RedDotController.BindRedDot("TowerReward", this.GetItem(8)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerReward), this.GetItem(7)?.SetUIActive(!LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickShop))
+        this.OnRefreshView(), this.XJc(), ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties = TowerData_1.VARIATION_RISK_DIFFICULTY, RedDotController_1.RedDotController.BindRedDot("TowerReward", this.GetItem(8)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerReward), this.GetItem(7)?.SetUIActive(!ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickShop())
     }
     OnRefreshView() {
         this.FNe(), this.VNe(), this.Lta()
@@ -83,8 +83,9 @@ class ActivitySubViewLoopTower extends ActivitySubViewBase_1.ActivitySubViewBase
         this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(e)
     }
     VNe() {
-        var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead");
-        this.ANe.FunctionButton.SetText(e), this.ANe.FunctionButton.SetFunction(this.ONe)
+        var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"),
+            e = (this.ANe.FunctionButton.SetText(e), this.ANe.FunctionButton.SetFunction(this.ONe), ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickSeason());
+        this.ANe.SetFunctionRedDotVisible(e < ModelManager_1.ModelManager.TowerModel.CurrentSeason)
     }
     XJc() {
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerSeason) ?? -1,

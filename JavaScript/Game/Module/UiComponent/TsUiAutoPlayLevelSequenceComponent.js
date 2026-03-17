@@ -17,7 +17,7 @@ class TsUiAutoPlayLevelSequenceComponent extends UE.LGUIBehaviour {
     OnUIActiveInHierarchyBP(e) {
         this.PlayState = e ? 1 : 2, 2 === this.PlayState && this.TryRefresh()
     }
-    OnDestroyBP() {
+    OnPreDestroyBP() {
         this.LevelSequencePlayer?.Clear(), this.LevelSequencePlayer = void 0
     }
     UpdateBP(e) {

@@ -197,7 +197,7 @@ class KeySettingViewModel {
                 a = a.concat(n);
             if (!(a.length <= 0)) {
                 n = new KeySettingRowData_1.KeySettingRowData;
-                n.InitializeKeyType(r), this.lxi.push(n), a.sort((t, e) => t.SortId === e.SortId ? t.Id - e.Id : t.SortId - e.SortId);
+                n.InitializeKeyType(r), 3 === e && (n.HelpBtnCallBack = ModelManager_1.ModelManager.RhythmShipModel.OpenKeyHelpView), this.lxi.push(n), a.sort((t, e) => t.SortId === e.SortId ? t.Id - e.Id : t.SortId - e.SortId);
                 for (const o of a) {
                     var s = new KeySettingRowData_1.KeySettingRowData;
                     s.InitializeKeySetting(o), (o.OnlyWorkNotShow ? this.wd1 : (this.lxi.push(s), this.Lkn)).set(o.Id, s)
@@ -215,7 +215,7 @@ class KeySettingViewModel {
                 a = a.concat(n);
             if (!(a.length <= 0)) {
                 n = new KeySettingRowData_1.KeySettingRowData;
-                n.InitializeKeyType(r), this.bAn.push(n), a.sort((t, e) => t.SortId === e.SortId ? t.Id - e.Id : t.SortId - e.SortId);
+                n.InitializeKeyType(r), 3 === e && (n.HelpBtnCallBack = ModelManager_1.ModelManager.RhythmShipModel.OpenKeyHelpView), this.bAn.push(n), a.sort((t, e) => t.SortId === e.SortId ? t.Id - e.Id : t.SortId - e.SortId);
                 for (const o of a) {
                     var s = new KeySettingRowData_1.KeySettingRowData;
                     s.InitializeKeySetting(o), (o.OnlyWorkNotShow ? this.wd1 : (this.bAn.push(s), this.Lkn)).set(o.Id, s)

@@ -37,9 +37,9 @@ class SkillButtonDotIndicator extends UiPanelBase_1.UiPanelBase {
 }
 class BattleSkillDotIndicatorItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.uzu = [], this.dce = !1, this.HPt = 0, this.CreateByResourceIdAsync(this.C5g(), t)
+        super(), this.uzu = [], this.dce = !1, this.HPt = 0, this.CreateByResourceIdAsync(this.m8g(), t)
     }
-    C5g() {
+    m8g() {
         return "UiItem_LuhesSkillPoint"
     }
     OnRegisterComponent() {

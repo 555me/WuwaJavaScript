@@ -18,7 +18,7 @@ class SceneInteractionLevel {
         this.LevelStreamingDynamic = t, this.LevelName = e, this.Location = i, this.Rotation = s, this.HandleId = h, this.CurrentState = o, this.HasTempState = !1, this.t_r = a, this.PbDataId = c, this.LevelStreamingDynamic.bInitiallyLoaded = !0, this.LevelStreamingDynamic.bInitiallyVisible = !0, this.LevelStreamingDynamic.SetShouldBeLoaded(!0), this.LevelStreamingDynamic.SetShouldBeVisible(r), this.LoadingLevelComplete = !1, this.IsDestroyed = !1, this.OnLevelStreamingShowCallback = n, this.OnLevelStreamingLoadedCallback = l, SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 72, "[SceneInteractionLevel.Init]", ["HandleId", h], ["LevelName", e], ["IsInitShow", a], ["afterLoadVisible", r]), this.LevelStreamingDynamic.OnLevelShown.Add(() => {
             this.i_r("Init")
         }), this.LevelStreamingDynamic.OnLevelLoaded.Add(() => {
-            this.sKf("Init")
+            this.aKf("Init")
         })
     }
     ToggleLevelVisible(t, e, i = void 0, s = "") {
@@ -125,7 +125,7 @@ class SceneInteractionLevel {
             }
         }
     }
-    sKf(t) {
+    aKf(t) {
         SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 18, "[SceneInteractionLevel.OnLevelLoaded]", ["HandleId", this.HandleId], ["Reason", t], ["LastWorldOrigin", this.LevelStreamingDynamic?.LoadedLevel?.LastWorldOrigin], ["LevelName", this.LevelName]), this.OnLevelStreamingLoadedCallback?.(), this.OnLevelStreamingLoadedCallback = void 0
     }
     i_r(t) {

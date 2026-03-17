@@ -13,20 +13,22 @@ class WheelTowerExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDun
         return ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon()
     }
     HandleExit(e) {
-        if (UiManager_1.UiManager.IsViewOpen("WheelTowerModeSelectView")) {
-            const r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(406);
-            r.FunctionMap.set(2, () => {
+        var r = UiManager_1.UiManager.IsViewOpen("WheelTowerModeSelectView"),
+            o = UiManager_1.UiManager.IsViewOpen("WheelTowerMainView");
+        if (r || o) {
+            const n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(406);
+            n.FunctionMap.set(2, () => {
                 ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
-            }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
+            }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n)
         } else {
-            const r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(410);
-            r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(1, () => {
+            const n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(410);
+            n.IsEscViewTriggerCallBack = !1, n.FunctionMap.set(1, () => {
                 ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.SetBanTimeStop(!1);
                 var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound;
-                UiManager_1.UiManager.OpenView("WheelTowerRoundSelectView", e)
-            }), r.FunctionMap.set(2, () => {
+                UiManager_1.UiManager.OpenView("WheelTowerPrepareView", e)
+            }), n.FunctionMap.set(2, () => {
                 ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestSelectedRoundChallenge()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n)
         }
     }
 }

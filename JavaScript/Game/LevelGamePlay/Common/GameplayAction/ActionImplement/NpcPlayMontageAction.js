@@ -6,13 +6,13 @@ const TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     GameplayAction_1 = require("../GameplayAction");
 class NpcPlayMontageAction extends GameplayAction_1.GameplayAction {
     constructor() {
-        super(...arguments), this.sDe = void 0, this.V4f = void 0, this._Mg = !0
+        super(...arguments), this.sDe = void 0, this.H4f = void 0, this.uMg = !0
     }
     Init(t, e, i, s = !0) {
-        this.IsLoopInner = i, this.sDe = t, this.V4f = e, this._Mg = s
+        this.IsLoopInner = i, this.sDe = t, this.H4f = e, this.uMg = s
     }
     OnExecuteAction() {
-        var t, e, i = this.V4f;
+        var t, e, i = this.H4f;
         i?.IsValid() && (t = this.sDe)?.IsInit && (t = t.Entity.GetComponent(49)) ? (e = this.IsLoopInner, t.PlayPerformMontage(2, {
             MontageAsset: i,
             IsLoop: e
@@ -24,7 +24,7 @@ class NpcPlayMontageAction extends GameplayAction_1.GameplayAction {
     }
     OnInterruptAction() {
         var t, e;
-        this._Mg && (t = this.V4f)?.IsValid() && (e = this.sDe)?.IsInit && (e = e.Entity.GetComponent(49)) && e.StopPerformMontage(2, {
+        this.uMg && (t = this.H4f)?.IsValid() && (e = this.sDe)?.IsInit && (e = e.Entity.GetComponent(49)) && e.StopPerformMontage(2, {
             Method: 0,
             Montage: t,
             BlendOutTime: .1

@@ -17,12 +17,12 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     SpringManorDefine_1 = require("./SpringManorDefine");
 class SpringManorData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.ekg = new Map, this.A0g = new Set, this.twg = 0, this.D0g = new Map, this.iwg = 0, this.rwg = 0, this.N5f = new Set, this.j5f = new Set, this.tTg = new Map, this.EAg = new Map, this.Tyg = new Map, this.byg = []
+        super(...arguments), this.ekg = new Map, this.D0g = new Set, this.rwg = 0, this.U0g = new Map, this.owg = 0, this.nwg = 0, this.V5f = new Set, this.$5f = new Set, this.iTg = new Map, this.LAg = new Map, this.byg = new Map, this.Ryg = []
     }
     PhraseEx(e) {
         ModelManager_1.ModelManager.SpringManorModel?.SetActivityId(this.Id);
-        var t, e = e.gbf;
-        e && (this.owg(e), this.ParseSkipEntryList(e.IBg), this.B0g(e.amg), this.k0g(e.nAu), this.q0g(e.hmg), this.ParseGuessJokerGameData(e.smg), this.IAg(e.Qlg), t = ConfigManager_1.ConfigManager.SpringManorConfig.GetMapIdByActivityId(this.Id), ControllerHolder_1.ControllerHolder.FurnitureController.UpdateData(this.Id, t, e.Ejf, e.vbf), this.ParseBrochureInfos(e.tug))
+        var t, e = e.tsf;
+        e && (this.swg(e), this.ParseSkipEntryList(e.PBg), this.k0g(e.Cfg), this.q0g(e.nAu), this.O0g(e.pfg), this.ParseGuessJokerGameData(e.gfg), this.wAg(e.Klg), t = ConfigManager_1.ConfigManager.SpringManorConfig.GetMapIdByActivityId(this.Id), ControllerHolder_1.ControllerHolder.FurnitureController.UpdateData(this.Id, t, e.Ijf, e.osf), this.ParseBrochureInfos(e.iug))
     }
     ParseSkipEntryList(e) {
         this.ekg.clear(), e.forEach(e => {
@@ -38,22 +38,22 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
     IsSkipEntryFinish(e) {
         return this.ekg.get(e)?.a3_ ?? !1
     }
-    q0g(e) {
+    O0g(e) {
         e.forEach(e => {
-            this.A0g.add(e)
+            this.D0g.add(e)
         })
     }
     OnScoreRewardClaimed(e) {
         e.forEach(e => {
-            this.A0g.add(e)
+            this.D0g.add(e)
         })
     }
     GetCurrentMilestone() {
         var e;
-        return 0 === this.twg && (e = ModelManager_1.ModelManager.SpringManorModel.GetActivityConfig(), this.twg = e.ScoreItemId ?? 0), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.twg)
+        return 0 === this.rwg && (e = ModelManager_1.ModelManager.SpringManorModel.GetActivityConfig(), this.rwg = e.ScoreItemId ?? 0), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.rwg)
     }
     IsScoreRewardReceived(e) {
-        return this.A0g.has(e)
+        return this.D0g.has(e)
     }
     IsScoreRewardCanReceived(e) {
         return !this.IsScoreRewardReceived(e) && (e = ConfigManager_1.ConfigManager.SpringManorConfig.GetScoreRewardConfigById(e), this.GetCurrentMilestone() >= e.Score)
@@ -66,15 +66,15 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
     HasAnyScoreRewardCanClaim() {
         return 0 < this.GetCanClaimedScoreRewardList().length
     }
-    k0g(e) {
-        this.D0g.clear(), e.forEach(e => {
+    q0g(e) {
+        this.U0g.clear(), e.forEach(e => {
             var t = new ActivitySpringManorTaskData;
-            t.Refresh(e), this.D0g.set(t.Id, t)
+            t.Refresh(e), this.U0g.set(t.Id, t)
         })
     }
     OnTaskUpdateNotify(e) {
         var t = this.GetRewardTaskData(e.s5n);
-        t ? t.Refresh(e) : ((t = new ActivitySpringManorTaskData).Refresh(e), this.D0g.set(t.Id, t))
+        t ? t.Refresh(e) : ((t = new ActivitySpringManorTaskData).Refresh(e), this.U0g.set(t.Id, t))
     }
     OnRewardTaskClaimed(e) {
         for (const r of e) {
@@ -83,10 +83,10 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
         }
     }
     GetRewardTaskData(e) {
-        return this.D0g.get(e)
+        return this.U0g.get(e)
     }
     IsTaskCanClaim(e) {
-        e = this.D0g.get(e);
+        e = this.U0g.get(e);
         return !!e && 0 === e.Status
     }
     GetTabCanClaimableTaskId(e) {
@@ -106,7 +106,7 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
     }
     GetRewardTaskListByTabId(r) {
         const a = [];
-        return this.D0g.forEach(e => {
+        return this.U0g.forEach(e => {
             var t = ConfigManager_1.ConfigManager.SpringManorConfig.GetRewardTaskConfigById(e.Id);
             t && t.TabId === r && a.push(e.Id)
         }), a
@@ -128,26 +128,26 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
         }), t
     }
     GetAtmosphere() {
-        return this.iwg
+        return this.owg
     }
     GetAtmosphereLevel() {
-        return this.rwg
+        return this.nwg
     }
     OnAtmosphereUpdateNotify(e, t) {
-        this.iwg = e, t > this.rwg && (this.rwg = t)
+        this.owg = e, t > this.nwg && (this.nwg = t)
     }
-    owg(e) {
-        e.lmg.forEach(e => {
-            this.N5f.add(e)
-        }), this.rwg = e.YIg, this.iwg = e.ybf
+    swg(e) {
+        e.vfg.forEach(e => {
+            this.V5f.add(e)
+        }), this.nwg = e.tTg, this.owg = e.nsf
     }
     OnAtmosphereLevelRewardUpdateNotify(e) {
         e.forEach(e => {
-            this.N5f.add(e)
+            this.V5f.add(e)
         })
     }
     IsLevelRewardClaimed(e) {
-        return this.N5f.has(e)
+        return this.V5f.has(e)
     }
     IsLevelCanReceive(e) {
         var t;
@@ -159,16 +159,16 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
             if (this.IsLevelCanReceive(e)) return !0;
         return !1
     }
-    B0g(e) {
-        this.j5f.clear(), e.forEach(e => {
-            this.j5f.add(e)
+    k0g(e) {
+        this.$5f.clear(), e.forEach(e => {
+            this.$5f.add(e)
         })
     }
     OnFunctionUpdateNotify(e) {
-        this.j5f.add(e)
+        this.$5f.add(e)
     }
     IsFunctionUnlocked(e) {
-        return 0 === e ? this.HasAnyGameUnlocked() : this.j5f.has(e)
+        return 0 === e ? this.HasAnyGameUnlocked() : this.$5f.has(e)
     }
     HasAnyGameUnlocked() {
         for (const e of SpringManorDefine_1.gameTypeList)
@@ -176,57 +176,57 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     ParseGuessJokerGameData(e) {
-        this.tTg.clear(), e.forEach(e => {
+        this.iTg.clear(), e.forEach(e => {
             var t = {
                 LevelId: e.gG_,
                 Unlock: e.MT_,
                 FirstPass: e.nA_,
-                RewardGet: e.x3g,
-                PlayerWin: e.d6g
+                RewardGet: e.p4g,
+                PlayerWin: e.M9g
             };
-            this.tTg.set(e.gG_, t)
+            this.iTg.set(e.gG_, t)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuessJokerRedDotNotify)
     }
     UpdateGuessJokerGameData(e) {
         let a = !1,
             i = !1;
         e.forEach(e => {
-            var t, r = this.tTg.get(e.gG_);
-            r ? (!r.Unlock && e.MT_ && (a = !0), r.FirstPass || !e.nA_ || e.x3g || (i = !0, (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim) ?? new Set).add(e.gG_), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim, t)), r.Unlock = e.MT_, r.RewardGet = e.x3g, r.FirstPass = e.nA_, r.PlayerWin = e.d6g) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `UpdateGuessJokerGameData.${e.gG_}失败，因为：数据不存在`)
+            var t, r = this.iTg.get(e.gG_);
+            r ? (!r.Unlock && e.MT_ && (a = !0), r.FirstPass || !e.nA_ || e.p4g || (i = !0, (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim) ?? new Set).add(e.gG_), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim, t)), r.Unlock = e.MT_, r.RewardGet = e.p4g, r.FirstPass = e.nA_, r.PlayerWin = e.M9g) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `UpdateGuessJokerGameData.${e.gG_}失败，因为：数据不存在`)
         }), (a || i) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuessJokerRedDotNotify)
     }
     GetGuessJokerGameData(e) {
-        var t = this.tTg.get(e);
+        var t = this.iTg.get(e);
         if (t) return t;
         Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `GetGuessJokerGameData.${e}失败，因为：数据不存在`)
     }
     GetGuessJokerCurrentProgress() {
         let t = 0;
-        return this.tTg.forEach(e => {
+        return this.iTg.forEach(e => {
             e.RewardGet && t++
         }), t
     }
     GetGuessJokerTotalProgress() {
-        return this.tTg.size
+        return this.iTg.size
     }
     UpdateLevelGetReward(e) {
         e = this.GetGuessJokerGameData(e);
         e && (e.RewardGet = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuessJokerRedDotNotify))
     }
-    IAg(e) {
-        e?.Klg.forEach(e => {
+    wAg(e) {
+        e?.Xlg.forEach(e => {
             var t = {
                 RoleId: e.Q6n,
-                FirstPass: e.Xlg,
-                MaxLike: e.Ylg,
-                RewardGet: e.x3g
+                FirstPass: e.Ylg,
+                MaxLike: e.zlg,
+                RewardGet: e.p4g
             };
-            this.EAg.set(e.Q6n, t)
+            this.LAg.set(e.Q6n, t)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify)
     }
     GetDrinksCurrentProgress() {
         let t = 0;
-        return this.EAg.forEach(e => {
+        return this.LAg.forEach(e => {
             e.RewardGet && t++
         }), t
     }
@@ -234,14 +234,14 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
         return ConfigManager_1.ConfigManager.DrinksConfig.GetAllInvite().length
     }
     GetDrinksProgressMap() {
-        return this.EAg
+        return this.LAg
     }
     ParseBrochureInfos(e) {
         if (this.InitTargetTypeBookItemData(0), this.InitTargetTypeBookItemData(1), this.InitTargetTypeBookItemData(2), e) {
             for (const r of e) {
-                var t = r.rug;
-                this.byg?.push(t);
-                for (const a of r.oug) this.Tyg.set(a.nug, a)
+                var t = r.oug;
+                this.Ryg?.push(t);
+                for (const a of r.nug) this.byg.set(a.sug, a)
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBrochureBookItemStateUpdate)
         }
@@ -251,36 +251,36 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
         if (e)
             for (const r of e.BookItemIds) {
                 var t = {
-                    nug: r,
-                    sug: Protocol_1.Aki.Protocol.sug.Proto_BookItemLock
+                    sug: r,
+                    aug: Protocol_1.Aki.Protocol.aug.Proto_BookItemLock
                 };
-                this.Tyg.set(r, t)
+                this.byg.set(r, t)
             }
     }
     AddUnlockBrochureId(e) {
-        this.byg && this.byg?.push(e)
+        this.Ryg && this.Ryg?.push(e)
     }
     SetBookItemDataById(e, t) {
-        t && this.Tyg.set(e, t)
+        t && this.byg.set(e, t)
     }
     GetBookItemDataById(e) {
-        if (this.Tyg.has(e)) return this.Tyg.get(e)
+        if (this.byg.has(e)) return this.byg.get(e)
     }
     SetTargetBookItemState(e, t) {
         e = this.GetBookItemDataById(e);
-        e && (e.sug = t)
+        e && (e.aug = t)
     }
     GetBookItemStateById(e) {
         e = this.GetBookItemDataById(e);
-        return e ? this.SwitchBookItemState(e.sug) : -1
+        return e ? this.SwitchBookItemState(e.aug) : -1
     }
     SwitchBookItemState(e) {
         switch (e) {
-            case Protocol_1.Aki.Protocol.sug.Proto_BookItemLock:
+            case Protocol_1.Aki.Protocol.aug.Proto_BookItemLock:
                 return 0;
-            case Protocol_1.Aki.Protocol.sug.Proto_BookItemUnlock:
+            case Protocol_1.Aki.Protocol.aug.Proto_BookItemUnlock:
                 return 1;
-            case Protocol_1.Aki.Protocol.sug.Proto_BookItemRewarded:
+            case Protocol_1.Aki.Protocol.aug.Proto_BookItemRewarded:
                 return 2
         }
         return -1
@@ -327,10 +327,10 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
             var e = SpringManorGameHandleDefine_1.springManorGameHandleDefine.get(a);
             if (e.GetCurrentProgress() < e.GetTotalProgress()) return !1
         }
-        for (var [, t] of this.D0g)
+        for (var [, t] of this.U0g)
             if (2 !== t.Status) return !1;
         var r;
-        return !(ModelManager_1.ModelManager.SpringManorModel.GetScoreRewardConfigList().length > this.A0g.size || (r = ModelManager_1.ModelManager.SpringManorModel.GetMaxLevel(), this.N5f.size < r))
+        return !(ModelManager_1.ModelManager.SpringManorModel.GetScoreRewardConfigList().length > this.D0g.size || (r = ModelManager_1.ModelManager.SpringManorModel.GetMaxLevel(), this.V5f.size < r))
     }
 }
 exports.SpringManorData = SpringManorData;

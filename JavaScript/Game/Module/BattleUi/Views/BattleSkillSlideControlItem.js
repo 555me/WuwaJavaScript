@@ -14,7 +14,7 @@ const UE = require("ue"),
     CHECK_IN_TOUCH_INTERVAL = 500;
 class BattleSkillSlideControlItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.TargetActive = !1, this.UOt = !0, this.Eqg = void 0, this.aut = 0
+        super(...arguments), this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.TargetActive = !1, this.UOt = !0, this.eOg = void 0, this.aut = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,7 +42,7 @@ class BattleSkillSlideControlItem extends UiPanelBase_1.UiPanelBase {
         this.IsShowOrShowing && (this.gut() ? (t = ModelManager_1.ModelManager.BattleUiModel.SlideControlData.TouchMoveDir, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SlideControl]", ["y", t.Y]), t.Y <= -10 ? this.Srt(InputMappingsDefine_1.actionMappings.跳跃) : 10 < t.Y ? this.Srt(InputMappingsDefine_1.actionMappings.下降) : this.Srt(void 0)) : ModelManager_1.ModelManager.BattleUiModel.SlideControlData.ForceStop())
     }
     Srt(e) {
-        this.Eqg !== e && (this.Eqg ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SlideControl]抬起", ["", this.Eqg]), InputDistributeController_1.InputDistributeController.InputAction(this.Eqg, !1), this.Eqg = void 0) : (e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SlideControl]按下", ["", e]), InputDistributeController_1.InputDistributeController.InputAction(e, !0)), this.Eqg = e))
+        this.eOg !== e && (this.eOg ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SlideControl]抬起", ["", this.eOg]), InputDistributeController_1.InputDistributeController.InputAction(this.eOg, !1), this.eOg = void 0) : (e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SlideControl]按下", ["", e]), InputDistributeController_1.InputDistributeController.InputAction(e, !0)), this.eOg = e))
     }
     gut() {
         if (Time_1.Time.Now < this.aut) return !0;

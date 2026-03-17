@@ -11,7 +11,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class MotorFightDetailAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Lo = void 0, this.SPe = void 0, this.xLg = () => !!this.Lo.Desc, this.OnToggleClick = e => {
+        super(...arguments), this.Lo = void 0, this.SPe = void 0, this.GLg = () => !!this.Lo.Desc, this.OnToggleClick = e => {
             e = 1 === e, this.GetItem(5).SetUIActive(e), e = e ? "Show" : "Hide";
             this.SPe && (this.SPe.StopCurrentSequence(), this.SPe.PlayLevelSequenceByName(e))
         }
@@ -31,7 +31,7 @@ class MotorFightDetailAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {
         var e = this.GetExtendToggle(0);
-        e.CanExecuteChange.Unbind(), e.CanExecuteChange.Bind(this.xLg), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(5).SetUIActive(!1)
+        e.CanExecuteChange.Unbind(), e.CanExecuteChange.Bind(this.GLg), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(5).SetUIActive(!1)
     }
     Refresh(e, t, i) {
         this.Lo = e.Config, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Config.Name), this.GetSprite(4)?.SetUIActive(0 < e.Config.Desc.length), e.Config.Desc && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Config.Desc);

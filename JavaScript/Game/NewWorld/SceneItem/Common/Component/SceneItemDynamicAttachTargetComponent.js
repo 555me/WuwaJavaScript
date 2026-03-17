@@ -72,10 +72,10 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         }
     }
     static get Dependencies() {
-        return [214, 0]
+        return [215, 0]
     }
     OnInitData(t) {
-        return this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(214), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[DynamicAttachComp] Invalid ActorComp", ["PbDataId:", this.EIe?.GetPbDataId()]), !1)
+        return this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(215), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[DynamicAttachComp] Invalid ActorComp", ["PbDataId:", this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate() {
         this.Sln = !0, 0 !== this.yln && this.fln()
@@ -120,7 +120,7 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         } else EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.hln) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.hln)
     }
     Lln(e) {
-        var i = e.Entity?.GetComponent(214);
+        var i = e.Entity?.GetComponent(215);
         if (i)
             if (this.rln && !i?.GetIsSceneInteractionLoadCompleted()) EventSystem_1.EventSystem.HasWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.cln) || EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.cln);
             else {
@@ -140,7 +140,7 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
             t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Tln)
         }
         t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity, this._ln) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, t, EventDefine_1.EEventName.RemoveEntity, this._ln), t?.Entity && EventSystem_1.EventSystem.HasWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.cln) && EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.cln);
-        var e = t?.Entity?.GetComponent(214);
+        var e = t?.Entity?.GetComponent(215);
         let i = void 0;
         i = this.rln && e?.GetIsSceneInteractionLoadCompleted() ? e?.GetActorInSceneInteraction(this.rln) : e?.Owner, this.gln(i)
     }
@@ -210,15 +210,15 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
     }
     RequestAttachRefActor(t, e, i) {
         var s;
-        this.Hte?.Owner?.IsValid() && ((s = Protocol_1.Aki.Protocol.fgs.create()).F4n = this.Hte.CreatureData.GetCreatureDataId(), s.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetActorPath, s.j6n = "_6n", s._6n = t, s.o6n = Protocol_1.Aki.Protocol.Gks.create(), s.o6n.X = e.X, s.o6n.Y = e.Y, s.o6n.Z = e.Z, s.n6n = Protocol_1.Aki.Protocol.D2s.create(), s.n6n.Pitch = i.Pitch, s.n6n.Yaw = i.Yaw, s.n6n.Roll = i.Roll, Net_1.Net.Call(23548, s, () => {}))
+        this.Hte?.Owner?.IsValid() && ((s = Protocol_1.Aki.Protocol.fgs.create()).F4n = this.Hte.CreatureData.GetCreatureDataId(), s.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetActorPath, s.j6n = "_6n", s._6n = t, s.o6n = Protocol_1.Aki.Protocol.Gks.create(), s.o6n.X = e.X, s.o6n.Y = e.Y, s.o6n.Z = e.Z, s.n6n = Protocol_1.Aki.Protocol.D2s.create(), s.n6n.Pitch = i.Pitch, s.n6n.Yaw = i.Yaw, s.n6n.Roll = i.Roll, Net_1.Net.Call(21693, s, () => {}))
     }
     RequestAttachEntity(t, e, i, s) {
         var h;
-        this.Hte?.Owner?.IsValid() && ((h = Protocol_1.Aki.Protocol.fgs.create()).F4n = this.Hte.CreatureData.GetCreatureDataId(), h.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetEntity, h.j6n = "h6n", h.h6n = Protocol_1.Aki.Protocol.sFs.create(), h.h6n.a6n = t, h.h6n.l6n = e ?? "", h.o6n = Protocol_1.Aki.Protocol.Gks.create(), h.o6n.X = i.X, h.o6n.Y = i.Y, h.o6n.Z = i.Z, h.n6n = Protocol_1.Aki.Protocol.D2s.create(), h.n6n.Pitch = s.Pitch, h.n6n.Yaw = s.Yaw, h.n6n.Roll = s.Roll, Net_1.Net.Call(23548, h, () => {}))
+        this.Hte?.Owner?.IsValid() && ((h = Protocol_1.Aki.Protocol.fgs.create()).F4n = this.Hte.CreatureData.GetCreatureDataId(), h.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetEntity, h.j6n = "h6n", h.h6n = Protocol_1.Aki.Protocol.sFs.create(), h.h6n.a6n = t, h.h6n.l6n = e ?? "", h.o6n = Protocol_1.Aki.Protocol.Gks.create(), h.o6n.X = i.X, h.o6n.Y = i.Y, h.o6n.Z = i.Z, h.n6n = Protocol_1.Aki.Protocol.D2s.create(), h.n6n.Pitch = s.Pitch, h.n6n.Yaw = s.Yaw, h.n6n.Roll = s.Roll, Net_1.Net.Call(21693, h, () => {}))
     }
     RequestDetach() {
         var t = Protocol_1.Aki.Protocol.fgs.create();
-        t.F4n = this.Hte.CreatureData.GetCreatureDataId(), t.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetNone, Net_1.Net.Call(23548, t, () => {})
+        t.F4n = this.Hte.CreatureData.GetCreatureDataId(), t.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetNone, Net_1.Net.Call(21693, t, () => {})
     }
 };
 SceneItemDynamicAttachTargetComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(136)], SceneItemDynamicAttachTargetComponent), exports.SceneItemDynamicAttachTargetComponent = SceneItemDynamicAttachTargetComponent;

@@ -17,7 +17,7 @@ const UE = require("ue"),
     RoadBookTaskItem_1 = require("./RoadBookTaskItem");
 class RoadBookVehicleTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Otl = void 0, this.b4c = void 0, this.LevelSequencePlayer = void 0, this.WHm = void 0, this.OOe = void 0, this.fVl = -1, this.QHm = void 0, this.ZNf = () => {
+        super(...arguments), this.Otl = void 0, this.b4c = void 0, this.LevelSequencePlayer = void 0, this.WHm = void 0, this.OOe = void 0, this.fVl = -1, this.QHm = void 0, this.e3f = () => {
             var t = this.b4c.GetAllMotorTabData()[this.fVl];
             this.YHm(), this.Dke(t)
         }, this.KHm = () => {
@@ -62,10 +62,10 @@ class RoadBookVehicleTaskView extends UiViewBase_1.UiViewBase {
         }), await Promise.all(t), await this.YHm(), this.WHm.GetScrollItemByIndex(0)?.SelectFirstTab()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoadBookMotorRefresh, this.ZNf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoadBookMotorRefresh, this.e3f)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoadBookMotorRefresh, this.ZNf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoadBookMotorRefresh, this.e3f)
     }
     async YHm() {
         var t = this.b4c.GetAllMotorTabData(),

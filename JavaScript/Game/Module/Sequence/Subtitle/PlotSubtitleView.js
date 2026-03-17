@@ -28,6 +28,7 @@ const puerts_1 = require("puerts"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     ScreenEffectSystem_1 = require("../../../Render/Effect/ScreenEffectSystem/ScreenEffectSystem"),
     UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase"),
+    InputManager_1 = require("../../../Ui/Input/InputManager"),
     InputDistributeController_1 = require("../../../Ui/InputDistribute/InputDistributeController"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
     UiManager_1 = require("../../../Ui/UiManager"),
@@ -88,7 +89,7 @@ class SubtitleInfo {
 }
 class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.gvo = "", this.OptionKeys = new Array, this.OsList = new Array, this.fvo = "", this.pvo = void 0, this.cZi = void 0, this.mZi = void 0, this.vvo = !1, this.Mvo = new AudioController_1.PlayResult, this.Evo = new AudioController_1.PlayResult, this.Svo = 0, this.r1t = 0, this.yvo = void 0, this.Ivo = void 0, this._eo = void 0, this.qZi = void 0, this.HoverIndex = 0, this.ueo = void 0, this.ceo = void 0, this.meo = !1, this.deo = void 0, this.Fuc = void 0, this.Lrt = !0, this.neo = void 0, this.B8 = "LevelA", this.xSm = "LevelA", this.CurOption = new Array, this.Reo = 0, this.Aeo = !1, this.Sbn = !1, this.xeo = !1, this.weo = void 0, this.Tvo = !1, this.veo = void 0, this.Meo = void 0, this.Eeo = void 0, this.Seo = void 0, this.Ieo = void 0, this.Teo = void 0, this.Leo = void 0, this.FWs = void 0, this.sCa = void 0, this.SonUiInclude = void 0, this.ibc = void 0, this.QMa = void 0, this.hTl = void 0, this.SVu = void 0, this.Bxm = void 0, this.vxm = 0, this.yxm = 0, this.Sxm = -1, this.Mxm = !1, this.YZt = new PlotTextLogic_1.PlotAudioDelegate, this.Lvo = void 0, this.Qsu = void 0, this.Nra = 0, this.HasChildViewPreloaded = !1, this.Lef = !1, this.TRn = () => {
+        super(...arguments), this.gvo = "", this.OptionKeys = new Array, this.OsList = new Array, this.fvo = "", this.pvo = void 0, this.cZi = void 0, this.mZi = void 0, this.vvo = !1, this.Mvo = new AudioController_1.PlayResult, this.Evo = new AudioController_1.PlayResult, this.Svo = 0, this.r1t = 0, this.yvo = void 0, this.Ivo = void 0, this._eo = void 0, this.qZi = void 0, this.HoverIndex = 0, this.ueo = void 0, this.ceo = void 0, this.meo = !1, this.deo = void 0, this.Fuc = void 0, this.Lrt = !0, this.avC = !0, this.Hnt = void 0, this.neo = void 0, this.B8 = "LevelA", this.xSm = "LevelA", this.CurOption = new Array, this.Reo = 0, this.Aeo = !1, this.Sbn = !1, this.xeo = !1, this.weo = void 0, this.Tvo = !1, this.veo = void 0, this.Meo = void 0, this.Eeo = void 0, this.Seo = void 0, this.Ieo = void 0, this.Teo = void 0, this.Leo = void 0, this.FWs = void 0, this.sCa = void 0, this.SonUiInclude = void 0, this.ibc = void 0, this.QMa = void 0, this.hTl = void 0, this.SVu = void 0, this.Bxm = void 0, this.vxm = 0, this.yxm = 0, this.Sxm = -1, this.Mxm = !1, this.YZt = new PlotTextLogic_1.PlotAudioDelegate, this.Lvo = void 0, this.Qsu = void 0, this.Nra = 0, this.HasChildViewPreloaded = !1, this.Lef = !1, this.TRn = () => {
             this.meo || (this.ceo.SetActive(!1), this.Bxm.GetRootComponent().SetUIActive(!1))
         }, this.beo = () => {
             var t = new PlotOptionItem_1.PlotOptionItem(this);
@@ -106,6 +107,8 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
             this.HQc(!0)
         }, this.EI1 = () => {
             this.HQc(!1)
+        }, this.hvC = (t, i) => {
+            InputManager_1.InputManager.IsImmersiveMouseModeEnabled() && (i || ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay) && this.avC !== i && (this.avC = i, this.deo && this.deo.UpdateImmersiveInputWakeState(this.avC), this.Fuc && this.Fuc.UpdateImmersiveInputWakeState(this.avC), this.zmC(this.avC))
         }, this.Dvo = t => {
             this.gto(!1, !1), this.deo?.AddSummary(t.TalkOutline)
         }, this.Rvo = () => {
@@ -138,8 +141,8 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
             this.neo?.SetSelectedDisplay(!1);
             var i = this.ceo.GetDisplayGridEndIndex();
             for (let t = 0; t <= i; t++) {
-                var e = this.ceo.GetLayoutItemByIndex(t);
-                if (e?.GetActive() && !(t < i && e.CheckToggleGray())) return this.neo = e, this.neo?.SetSelectedDisplay(!0), void UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(this.neo.GetToggleItem().GetRootComponent(), !0)
+                var s = this.ceo.GetLayoutItemByIndex(t);
+                if (s?.GetActive() && !(t < i && s.CheckToggleGray())) return this.neo = s, this.neo?.SetSelectedDisplay(!0), void UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(this.neo.GetToggleItem().GetRootComponent(), !0)
             }
         }, this.Qzi = t => {
             this.RootItem.SetUIActive(!t)
@@ -151,26 +154,26 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "自动播放延时定时器结束"), this.Qsu = void 0, this.vvo && this.Avo()
         }, this.Fbn = 0, this.Vbn = 0, this.Hbn = void 0, this.jbn = void 0, this.Wbn = () => {
             this.Kbn();
-            var s = this.GetScrollView(25),
+            var e = this.GetScrollView(25),
                 h = this.GetItem(26);
-            if (s) {
+            if (e) {
                 var o = this.GetText(5),
                     r = o.GetTextRenderSize().Y,
-                    s = s.GetRootComponent();
-                if (r <= this.Nra) s.SetHeight(this.Nra), h?.SetHeight(this.Nra + OPTIONHEIGHT_OFFSET);
+                    e = e.GetRootComponent();
+                if (r <= this.Nra) e.SetHeight(this.Nra), h?.SetHeight(this.Nra + OPTIONHEIGHT_OFFSET);
                 else {
                     var n = o.GetRenderLineNum(),
                         _ = o.GetFontSpaceFinal().Y;
-                    if (n <= 6) s.SetHeight(r + _), h?.SetHeight(r + _ + OPTIONHEIGHT_OFFSET);
+                    if (n <= 6) e.SetHeight(r + _), h?.SetHeight(r + _ + OPTIONHEIGHT_OFFSET);
                     else {
                         let i = 0;
                         for (let t = 1; t <= 6; t++) i += o.GetRenderLineHeight(t) + _;
-                        s.SetHeight(i), h?.SetHeight(i + OPTIONHEIGHT_OFFSET);
+                        e.SetHeight(i), h?.SetHeight(i + OPTIONHEIGHT_OFFSET);
                         r = this.Qbn();
                         let t = CommonParamById_1.configCommonParamById.GetIntConfig("PlotAutoScrollDelayCharNum") ?? 25;
-                        s = o.GetDisplayCharLength(), h = (t = s <= t ? o.GetRenderLineCharNum(0) : t) / r * 1e3, s = s - t;
-                        let e = s;
-                        1 < n && (e = s - o.GetRenderLineCharNum(0)), this.Fbn = e / r * 1e3, this.jbn = TimerSystem_1.TimerSystem.Delay(this.Xbn, h)
+                        e = o.GetDisplayCharLength(), h = (t = e <= t ? o.GetRenderLineCharNum(0) : t) / r * 1e3, e = e - t;
+                        let s = e;
+                        1 < n && (s = e - o.GetRenderLineCharNum(0)), this.Fbn = s / r * 1e3, this.jbn = TimerSystem_1.TimerSystem.Delay(this.Xbn, h)
                     }
                 }
             }
@@ -195,11 +198,11 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
             this.pvo.StartFinish = !0, this.pvo.HasSubtitle() && this.CurrentSubtitle.Id === t && (i ? this.pvo.HasOption ? this.pvo.Skip = !0 : (this.kvo(), this.Nvo()) : this.pvo.ShowOption ? this.Fvo() : this.pvo.HasOption ? (this.Vvo(), this.Fvo()) : "LevelB" === this.B8 && this.pvo.NeedDelay && "CenterText" !== this.pvo.CurrentConfig.Type ? (this.Fvo(), this.Xsu(), this.Qsu = TimerSystem_1.TimerSystem.Delay(this.Ksu, this.pvo.CurrentAutoPlayDelayTime)) : (t = TimeUtil_1.TimeUtil.GetServerTimeStamp(), "LevelB" === this.B8 && (!this.Bvo() || this.Lvo) && this.pvo.EnableSkipTime <= t ? this.Fvo() : (this.bvo(), this.kvo())))
         }, this.Hvo = () => {
             this.pvo.HasSubtitle() && (this.bvo(), this.kvo(), this.jvo(), this.Wvo())
-        }, this.Kvo = (t, i, e) => {
-            var s;
-            t ? (t = PlotAudioById_1.configPlotAudioById.GetConfig(i)) ? (s = ExternalSourceSettingById_1.configExternalSourceSettingById.GetConfig(t.ExternalSourceSetting), t = PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(t), AudioController_1.AudioController.PostEventByExternalSourcesByUi(s.SubtitleEvent, t, s.SubtitleSrc, this.Evo, void 0, 0, void 0)) : ControllerHolder_1.ControllerHolder.FlowController.LogError("读取语音配置为空", ["audioKey", i]) : this.Wvo()
-        }, this.tto = async (t, i, e, s) => {
-            this.ito(), this.Aeo = t, this.weo = i, t ? i ? await this.FadeInBgPhoto(e, s) : await this.FadeInBgPhotoMiddle(e, s) : (this.weo = !0, await this.FadeOutBgPhoto(), this.weo = !1, await this.FadeOutBgPhotoMiddle(), s && s())
+        }, this.Kvo = (t, i, s) => {
+            var e;
+            t ? (t = PlotAudioById_1.configPlotAudioById.GetConfig(i)) ? (e = ExternalSourceSettingById_1.configExternalSourceSettingById.GetConfig(t.ExternalSourceSetting), t = PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(t), AudioController_1.AudioController.PostEventByExternalSourcesByUi(e.SubtitleEvent, t, e.SubtitleSrc, this.Evo, void 0, 0, void 0)) : ControllerHolder_1.ControllerHolder.FlowController.LogError("读取语音配置为空", ["audioKey", i]) : this.Wvo()
+        }, this.tto = async (t, i, s, e) => {
+            this.ito(), this.Aeo = t, this.weo = i, t ? i ? await this.FadeInBgPhoto(s, e) : await this.FadeInBgPhotoMiddle(s, e) : (this.weo = !0, await this.FadeOutBgPhoto(), this.weo = !1, await this.FadeOutBgPhotoMiddle(), e && e())
         }, this.sto = t => {
             this.Reo < 0 && (this.Reo = 0), this.Reo > FADE_TIME && (this.Reo = FADE_TIME), this.Aeo ? (this.Reo += t, this.weo ? 1 < this.ato() && (this.hto(), this.lto()) : 1 < this._to() && (this.hto(), this.lto())) : (this.Reo -= t, this.weo ? this.ato() <= 0 && (this.hto(), this.lto()) : this._to() <= 0 && (this.hto(), this.lto()))
         }, this.lto = () => {
@@ -249,7 +252,13 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
             [29, UE.UIItem],
             [30, UE.UIItem],
             [31, UE.UIButtonComponent],
-            [32, UE.UISliderComponent]
+            [32, UE.UISliderComponent],
+            [34, UE.UIItem],
+            [35, UE.UIItem],
+            [36, UE.UIItem],
+            [37, UE.UIItem],
+            [38, UE.UIItem],
+            [39, UE.UIItem]
         ], this.BtnBindInfo = [
             [1, this.OnBtnSubtitleSkipClick],
             [0, this.OnBtnAutoClick],
@@ -261,7 +270,7 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
         this.GetButton(2).RootUIComp.SetUIActive(!1), this.deo = new PlotSkipComponent_1.PlotSkipComponent(this.GetButton(2), this.t2e, this.zeo, void 0, this.cCa), this.deo.EnableSkipButton(!1), this.GetButton(31).RootUIComp.SetUIActive(!1), this.Fuc = new PlotReviewComponent_1.PlotReviewComponent(this.GetButton(31), this.DZ_), this.Fuc.EnableReviewButton(!1), this.GetSprite(19).SetAlpha(0), this.pvo = new SubtitleInfo, this.ceo = new GenericLayout_1.GenericLayout(this.GetLayoutBase(7), this.beo, this.GetItem(6).GetOwner()), this.ceo.SetActive(!1), this.meo = !1, this.cZi = this.GetItem(8).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.mZi = this.GetItem(8).GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.GetItem(6).SetUIActive(!1), this.GetItem(22).SetUIActive(!1), this.Bxm = this.GetSlider(32), this.Bxm.GetRootComponent().SetUIActive(!1), this.Tvo = !1, this.GetSprite(9).SetUIActive(!1), this._eo = this.GetItem(17);
         this.GetButton(1).RootUIComp.GetOwner().GetComponentByClass(UE.UIDraggableComponent.StaticClass()).SetActive(!1), this.Yeo(!1), this.Cto(!1), this.Neo(), this.vvo = !1, this.AddScreenEffectPlotRoot(), this.Lrt = !0, this.YZt.Init(this.lei), this.UiViewSequence.AddSequenceFinishEvent("ChoiceClose", this.TRn);
         var t = this.GetScrollView(25),
-            t = (t?.SetCanScroll(!1), t?.SetRayCastTargetForScrollView(!1), this.Nra = t?.GetRootComponent()?.GetHeight() ?? 174, this.Reo = 0, this.veo = this.GetTexture(20), this.veo && this.veo.SetAlpha(0), this.Meo = this.GetTexture(21), this.Meo && this.Meo.SetAlpha(0), this.Eeo = this.GetTexture(23), this.Eeo && this.Eeo.SetAlpha(0), this.Seo = this.GetSprite(24), this.Seo && this.Seo.SetUIActive(!1), this.sCa = this.GetItem(29), this.GetItem(30).SetUIActive(!1), this.OpenParam);
+            t = (t?.SetCanScroll(!1), t?.SetRayCastTargetForScrollView(!1), this.Nra = t?.GetRootComponent()?.GetHeight() ?? 174, this.Reo = 0, this.veo = this.GetTexture(20), this.veo && this.veo.SetAlpha(0), this.Meo = this.GetTexture(21), this.Meo && this.Meo.SetAlpha(0), this.Eeo = this.GetTexture(23), this.Eeo && this.Eeo.SetAlpha(0), this.Seo = this.GetSprite(24), this.Seo && this.Seo.SetUIActive(!1), this.sCa = this.GetItem(29), this.GetItem(30).SetUIActive(!1), this.Est(34), this.Est(35), this.Est(36), this.Est(37), this.Est(38), this.Est(39), this.OpenParam);
         t?.HideAllUi && this.Zeo(), this.SVu?.Clear(), this.SVu = new Queue_1.Queue, this.hTl?.Clear(), this.hTl = new Queue_1.Queue
     }
     ResetSubtitle() {
@@ -298,14 +307,35 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
         ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay ? (t.SetToggleState(0), this.GetItem(14).SetUIActive(!0)) : (t.SetToggleState(1), this.GetItem(14).SetUIActive(!1))
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotConfigChanged, this.Rvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HidePlotUi, this.Qzi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotDoingTextShow, this.Uvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotStartShowTalk, this.Dvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewOpening, this.tu1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewClosed, this.EI1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequencePlay, this.owt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableInteractPlot, this.Xkm), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, this.keo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, this.Gvo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, this.Ovo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop, this.Hvo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio, this.Kvo), this.deo.AddEventListener(), InputDistributeController_1.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1, this.eto);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotConfigChanged, this.Rvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HidePlotUi, this.Qzi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotDoingTextShow, this.Uvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotStartShowTalk, this.Dvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewOpening, this.tu1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationViewClosed, this.EI1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequencePlay, this.owt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableInteractPlot, this.Xkm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnImmersiveInputStateChange, this.hvC), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, this.keo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, this.Gvo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, this.Ovo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop, this.Hvo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio, this.Kvo), this.deo.AddEventListener(), InputDistributeController_1.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1, this.eto);
         var t = this.GetItem(3);
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(5), 0, 1, 3, t, () => {
             ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(TIPS)
         })
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotConfigChanged, this.Rvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HidePlotUi, this.Qzi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotDoingTextShow, this.Uvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotStartShowTalk, this.Dvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewOpening, this.tu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewClosed, this.EI1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay, this.owt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableInteractPlot, this.Xkm), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, this.keo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, this.Gvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, this.Ovo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop, this.Hvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio, this.Kvo), this.deo.RemoveEventListener(), InputDistributeController_1.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1, this.eto), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotConfigChanged, this.Rvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HidePlotUi, this.Qzi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotDoingTextShow, this.Uvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotStartShowTalk, this.Dvo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewOpening, this.tu1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationViewClosed, this.EI1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay, this.owt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableInteractPlot, this.Xkm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnImmersiveInputStateChange, this.hvC), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, this.keo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, this.Gvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, this.Ovo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop, this.Hvo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleIndependentSeqAudio, this.Kvo), this.deo.RemoveEventListener(), InputDistributeController_1.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1, this.eto), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
+    }
+    Est(t) {
+        var i = [],
+            s = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+            e = s.Num();
+        for (let t = 0; t < e; t++) i.push(s.Get(t));
+        this.Hnt || (this.Hnt = new Map), this.Hnt.set(t, i)
+    }
+    bnt(t) {
+        t = this.Hnt.get(t);
+        if (t)
+            for (const i of t) i.Play()
+    }
+    StopTweenAnim(t) {
+        t = this.Hnt.get(t);
+        if (t)
+            for (const i of t) i.Stop()
+    }
+    zmC(t) {
+        var i = ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause;
+        t && i ? (this.StopTweenAnim(39), this.bnt(38)) : (this.StopTweenAnim(38), this.bnt(39)), this.deo && (i = this.deo.IsSkipButtonEnabled(), t && i ? (this.StopTweenAnim(35), this.bnt(34)) : (this.StopTweenAnim(34), this.bnt(35))), this.Fuc && (i = this.Fuc.IsReviewButtonEnabled(), t && i ? (this.StopTweenAnim(37), this.bnt(36)) : (this.StopTweenAnim(36), this.bnt(37)))
     }
     HQc(t) {
         t ? (this.Lef = !0, ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay = !1, this.Oeo()) : (this.Lef = !1, (t = ModelManager_1.ModelManager.PlotModel.PlotConfig).IsAutoPlay = t.IsAutoPlayCache, this.Oeo(), t.IsAutoPlay && ModelManager_1.ModelManager.SequenceModel.IsPlaying && ModelManager_1.ModelManager.SequenceModel.IsPaused && (this.pvo.HasSubtitle() && this.pvo.HasOption || this.Avo()))
@@ -344,17 +374,17 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
         }), this.pvo.ShowOption = !0, this.zvo()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "显示选项", ["id", this.CurrentSubtitle?.Id]), ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, this.pvo.ShowOption = !0, this.SetOptionsShow(!0), this.CurOption = this.jeo(this.CurrentSubtitle.Options), this.ceo.RefreshByData(this.CurOption, this.Geo), this.zvo(), this.Rxm()))
     }
     jeo(i) {
-        var e = new Array;
+        var s = new Array;
         for (let t = 0; t < i.length; t++) {
-            var s = i[t],
-                h = ModelManager_1.ModelManager.PlotModel.CheckOptionCondition(s, t, this.CurrentSubtitle);
-            (h || s.OptionLockTip) && (s = {
-                Config: s,
+            var e = i[t],
+                h = ModelManager_1.ModelManager.PlotModel.CheckOptionCondition(e, t, this.CurrentSubtitle);
+            (h || e.OptionLockTip) && (e = {
+                Config: e,
                 ConditionCheck: h,
                 OnClick: this.Txm
-            }, e.push(s))
+            }, s.push(e))
         }
-        return e
+        return s
     }
     Rxm() {
         var t;
@@ -367,7 +397,7 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
     eMo() {
         this.ito()
     }
-    Jvo(t, i, e) {
+    Jvo(t, i, s) {
         StringUtils_1.StringUtils.IsEmpty(t) || (PlotSubtitleView.tMo.Start(), (t = StringUtils_1.StringUtils.IsEmpty(t) ? void 0 : PlotAudioById_1.configPlotAudioById.GetConfig(t)) && (this.Ivo = t, this.Svo = TimeUtil_1.TimeUtil.GetServerTimeStamp() + i, this.iMo()), PlotSubtitleView.tMo.Stop())
     }
     zvo() {
@@ -406,13 +436,13 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
             StringUtils_1.StringUtils.IsEmpty(t) && (ControllerHolder_1.ControllerHolder.FlowController.LogError("字幕为空", ["id", this.gvo]), t = this.gvo), t = this.ParseSubtitle(t), this.GetText(12).SetGameRichText(!0), this.GetText(12).SetText(t), this.GetText(12).SetUIActive(!0), this.GetItem(3).SetAlpha(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "A级", ["字幕：", t])
         } else {
             this.gto(!0);
-            var i, e = this.GetText(4),
-                s = this.GetText(15),
+            var i, s = this.GetText(4),
+                e = this.GetText(15),
                 h = this.GetItem(11),
-                h = ("InnerVoice" === t.Style?.Type ? (e.SetUIActive(!1), s.SetUIActive(!1), h.SetUIActive(!1)) : (i = (t = SpeakerById_1.configSpeakerById.GetConfig(t.WhoId)) ? PublicUtil_1.PublicUtil.GetConfigTextByTable(0, t.Id) : void 0, t = t ? PublicUtil_1.PublicUtil.GetConfigTextByTable(1, t.Id) : void 0, h.SetUIActive(!0), StringUtils_1.StringUtils.IsEmpty(i) ? e.SetUIActive(!1) : (e.SetUIActive(!0), e.SetText(i)), StringUtils_1.StringUtils.IsEmpty(t) ? s.SetUIActive(!1) : (s.SetUIActive(!0), s.SetText(t))), PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.gvo)),
+                h = ("InnerVoice" === t.Style?.Type ? (s.SetUIActive(!1), e.SetUIActive(!1), h.SetUIActive(!1)) : (i = (t = SpeakerById_1.configSpeakerById.GetConfig(t.WhoId)) ? PublicUtil_1.PublicUtil.GetConfigTextByTable(0, t.Id) : void 0, t = t ? PublicUtil_1.PublicUtil.GetConfigTextByTable(1, t.Id) : void 0, h.SetUIActive(!0), StringUtils_1.StringUtils.IsEmpty(i) ? s.SetUIActive(!1) : (s.SetUIActive(!0), s.SetText(i)), StringUtils_1.StringUtils.IsEmpty(t) ? e.SetUIActive(!1) : (e.SetUIActive(!0), e.SetText(t))), PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.gvo)),
                 h = this.ParseSubtitle(h),
-                e = (this.GetText(5).SetGameRichText(!0), this.GetText(5).SetText(h), this.GetText(5).SetUIActive(!0), this.GetText(5).GetDisplayCharLength());
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "B级", ["字幕：", h]), this.cZi && (i = e / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq, this.mZi.SetSelectorOffset(1), this.cZi.GetPlayTween().duration = i, this.cZi.Play()), TimerSystem_1.TimerSystem.Next(this.Wbn)
+                s = (this.GetText(5).SetGameRichText(!0), this.GetText(5).SetText(h), this.GetText(5).SetUIActive(!0), this.GetText(5).GetDisplayCharLength());
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "B级", ["字幕：", h]), this.cZi && (i = s / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq, this.mZi.SetSelectorOffset(1), this.cZi.GetPlayTween().duration = i, this.cZi.Play()), TimerSystem_1.TimerSystem.Next(this.Wbn)
         }
     }
     Qbn() {
@@ -459,8 +489,8 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
         SequenceController_1.SequenceController.ResumeSequence(t), this.vvo = !1, this.kvo()
     }
     MZi(t) {
-        var i, e, s;
-        t && (i = (0, AudioSystem_1.parseAudioEventPath)(t.AkEvent)) && (t.Type === IAction_1.EPostAkEvent.Global ? (AudioSystem_1.AudioSystem.PostEvent(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 26, "[PlotSubtitleView][FlowAudio][Global]", ["AkEvent", t?.AkEvent])) : t.Type === IAction_1.EPostAkEvent.Target && (e = t.EntityId, (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) ? (s = s.Entity.GetComponent(1)?.Owner)?.IsValid() ? (AudioSystem_1.AudioSystem.PostEvent(i, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 26, "[PlotSubtitleView][FlowAudio][Entity]", ["EntityID", e], ["AkEvent", t?.AkEvent])) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "未能获取到该实体对应的有效Actor", ["entityId", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "实体不存在", ["entityId", e])))
+        var i, s, e;
+        t && (i = (0, AudioSystem_1.parseAudioEventPath)(t.AkEvent)) && (t.Type === IAction_1.EPostAkEvent.Global ? (AudioSystem_1.AudioSystem.PostEvent(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 26, "[PlotSubtitleView][FlowAudio][Global]", ["AkEvent", t?.AkEvent])) : t.Type === IAction_1.EPostAkEvent.Target && (s = t.EntityId, (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s)) ? (e = e.Entity.GetComponent(1)?.Owner)?.IsValid() ? (AudioSystem_1.AudioSystem.PostEvent(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 26, "[PlotSubtitleView][FlowAudio][Entity]", ["EntityID", s], ["AkEvent", t?.AkEvent])) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "未能获取到该实体对应的有效Actor", ["entityId", s]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "实体不存在", ["entityId", s])))
     }
     nMo() {
         this.gvo = this.pvo.CurrentConfig.TidTalk
@@ -509,29 +539,29 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
         Info_1.Info.IsBuildShipping || this.pvo.ShowOption && (t = ControllerHolder_1.ControllerHolder.FlowController.GetRecommendedOption(), t = this.GetOptionList()[t]) && t.OptionClick(!0)
     }
     async Cbn(t, i) {
-        var e = t;
-        if (e) {
+        var s = t;
+        if (s) {
             const o = new CustomPromise_1.CustomPromise;
-            var s = () => {
+            var e = () => {
                 i && i(), o.SetResult()
             };
-            switch (this.FWs = e.Type, e.Type) {
+            switch (this.FWs = s.Type, s.Type) {
                 case "Clean":
-                    this.tto(!1, !0, void 0, s);
+                    this.tto(!1, !0, void 0, e);
                     break;
                 case "Image":
-                    var h = e;
-                    this.RemovePhotoAtOnce(), this.tto(!0, !0, h?.ImageAsset, s);
+                    var h = s;
+                    this.RemovePhotoAtOnce(), this.tto(!0, !0, h?.ImageAsset, e);
                     break;
                 case "Icon":
-                    h = e;
-                    this.RemovePhotoAtOnce(), this.tto(!0, !1, h?.ImageAsset, s);
+                    h = s;
+                    this.RemovePhotoAtOnce(), this.tto(!0, !1, h?.ImageAsset, e);
                     break;
                 case "ImageByMcGender":
-                    this.RemovePhotoAtOnce(), 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? this.tto(!0, !0, e.ImageAssetMale, s) : 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && this.tto(!0, !0, e.ImageAssetFemale, s);
+                    this.RemovePhotoAtOnce(), 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? this.tto(!0, !0, s.ImageAssetMale, e) : 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && this.tto(!0, !0, s.ImageAssetFemale, e);
                     break;
                 default:
-                    s()
+                    e()
             }
             await o.Promise
         } else "Clean" === this.FWs && this.RemovePhotoAtOnce(), this.FWs = void 0, i && i()
@@ -585,37 +615,37 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
     async PreloadOpenBackgroundUi(i) {
         if (!this.HasChildViewPreloaded) {
             i.Num() <= 0 && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:Preload数组数量为空"), this.ibc = new Map;
-            var e = [];
+            var s = [];
             for (let t = 0; t < i.Num(); t++) {
-                var s = i.Get(t),
+                var e = i.Get(t),
                     h = new PlotChildView_1.PlotChildView;
-                this.ibc.set(s, h), e.push(h.PreOpenAsync(this.sCa, s))
+                this.ibc.set(e, h), s.push(h.PreOpenAsync(this.sCa, e))
             }
-            await Promise.all(e)
+            await Promise.all(s)
         }
     }
     async PrePreloadOpenBackgroundUi(t) {
         this.HasChildViewPreloaded = !0, t.length <= 0 && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:Preload数组数量为空"), this.ibc = new Map;
         var i = [];
-        for (const s of t) {
-            var e = new PlotChildView_1.PlotChildView;
-            this.ibc.set(s, e), i.push(e.PreOpenAsync(this.sCa, s))
+        for (const e of t) {
+            var s = new PlotChildView_1.PlotChildView;
+            this.ibc.set(e, s), i.push(s.PreOpenAsync(this.sCa, e))
         }
         await Promise.all(i)
     }
-    async OpenBackgroundUi(t, i, e = !0) {
+    async OpenBackgroundUi(t, i, s = !0) {
         if ("" === t) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:尝试打开预览图但uiName为空");
         else {
-            var s = this.rbc(t);
-            if (s) {
-                this.SVu?.Push(s), await s.OpenAsync(this.sCa, t, i, e, !0), this.SonUiInclude = s;
+            var e = this.rbc(t);
+            if (e) {
+                this.SVu?.Push(e), await e.OpenAsync(this.sCa, t, i, s, !0), this.SonUiInclude = e;
                 for (var h = []; this.SVu && 1 < this.SVu?.Size;) {
                     var o = this.SVu.Pop();
                     o && h.push(this.CloseWhichBackgroundUi(o))
                 }
                 await Promise.all(h)
             } else {
-                for (var s = new PlotChildView_1.PlotChildView, r = (this.SVu?.Push(s), await s.OpenAsync(this.sCa, t, i, e), this.SonUiInclude = s, []); this.SVu && 1 < this.SVu?.Size;) {
+                for (var e = new PlotChildView_1.PlotChildView, r = (this.SVu?.Push(e), await e.OpenAsync(this.sCa, t, i, s), this.SonUiInclude = e, []); this.SVu && 1 < this.SVu?.Size;) {
                     var n = this.SVu.Pop();
                     n && r.push(this.CloseWhichBackgroundUi(n))
                 }
@@ -627,16 +657,16 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
     async OpenBackgroundUiForSeekSpine(t, i) {
         if ("" === t) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:尝试打开预览图但uiName为空");
         else {
-            var e = this.rbc(t);
-            if (e) {
-                this.SVu?.Push(e), await e.OpenAsyncInArray(this.sCa, t, i, !0), this.SonUiInclude = e;
-                for (var s = []; this.SVu && 1 < this.SVu?.Size;) {
+            var s = this.rbc(t);
+            if (s) {
+                this.SVu?.Push(s), await s.OpenAsyncInArray(this.sCa, t, i, !0), this.SonUiInclude = s;
+                for (var e = []; this.SVu && 1 < this.SVu?.Size;) {
                     var h = this.SVu.Pop();
-                    h && s.push(this.CloseWhichBackgroundUi(h))
+                    h && e.push(this.CloseWhichBackgroundUi(h))
                 }
-                await Promise.all(s)
+                await Promise.all(e)
             } else {
-                for (var e = new PlotChildView_1.PlotChildView, o = (this.SVu?.Push(e), await e.OpenAsyncInArray(this.sCa, t, i), this.SonUiInclude = e, []); this.SVu && 1 < this.SVu?.Size;) {
+                for (var s = new PlotChildView_1.PlotChildView, o = (this.SVu?.Push(s), await s.OpenAsyncInArray(this.sCa, t, i), this.SonUiInclude = s, []); this.SVu && 1 < this.SVu?.Size;) {
                     var r = this.SVu.Pop();
                     r && o.push(this.CloseWhichBackgroundUi(r))
                 }
@@ -661,8 +691,8 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
     CloseSpineAnimation(t, i = 0) {
         t && (this.SonUiInclude ? this.SonUiInclude.CloseSpineAnimation(t, i) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:不存在的PlotView子界面，关闭失败"))
     }
-    PlaySonUiSpine(t, i = !0, e = !1, s = 0) {
-        t ? this.SonUiInclude ? this.SonUiInclude.PlaySpineAnimation(t, i, e, s) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:不存在的PlotView子界面,已加入队列"), (s = new SpineQueueInfo).Name = t, s.NeedLoop = i, s.Freeze = e, s.MixDuration = 0, this.hTl?.Push(s)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:SpineName为空")
+    PlaySonUiSpine(t, i = !0, s = !1, e = 0) {
+        t ? this.SonUiInclude ? this.SonUiInclude.PlaySpineAnimation(t, i, s, e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:不存在的PlotView子界面,已加入队列"), (e = new SpineQueueInfo).Name = t, e.NeedLoop = i, e.Freeze = s, e.MixDuration = 0, this.hTl?.Push(e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:SpineName为空")
     }
     PlaySonUiSpineInArray(i) {
         if (i.Num() <= 0) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:spineArray为空");
@@ -671,9 +701,9 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
         else {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:不存在的PlotView子界面,已加入队列");
             for (let t = 0; t < i.Num(); t++) {
-                var e = i.Get(t),
-                    s = new SpineQueueInfo;
-                s.Name = e.Name, s.NeedLoop = e.NeedLoop, this.hTl?.Push(s)
+                var s = i.Get(t),
+                    e = new SpineQueueInfo;
+                e.Name = s.Name, e.NeedLoop = s.NeedLoop, this.hTl?.Push(e)
             }
         }
     }
@@ -699,24 +729,24 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:Queue播放", ["name", this.hTl.Front]), this.SonUiInclude.PlaySpineAnimation(this.hTl.Front.Name, this.hTl.Front.NeedLoop, this.hTl.Front.Freeze, this.hTl.Front.MixDuration), this.hTl.Pop()
             }
     }
-    rbc(s) {
+    rbc(e) {
         if (this.ibc) {
-            let e = void 0;
+            let s = void 0;
             return this.ibc.forEach((t, i) => {
-                i === s && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:FindSonViewInMap 找到对应的预制体", ["key", i], ["son", t]), e = t)
-            }), e
+                i === e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:FindSonViewInMap 找到对应的预制体", ["key", i], ["son", t]), s = t)
+            }), s
         }
     }
-    obc(s) {
+    obc(e) {
         if (this.ibc) {
-            let e = void 0;
+            let s = void 0;
             this.ibc.forEach((t, i) => {
-                s === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:DeleteSonViewInMap 找到对应的预制体", ["key", i], ["son", t]), e = i)
-            }), e && this.ibc.delete(e)
+                e === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:DeleteSonViewInMap 找到对应的预制体", ["key", i], ["son", t]), s = i)
+            }), s && this.ibc.delete(s)
         }
     }
-    SetIconBySequence(t, i, e) {
-        t ? (this.yNc = !0, this.SNc = e, this.Eeo?.SetTexture(i), this.Eeo?.SetUIActive(!0), this.Seo?.SetUIActive(!0)) : (this.yNc = !1, this.SNc = void 0, this.SetTextureByPath(DEFAULT_PATH, this.Eeo), this.Eeo?.SetUIActive(!1), this.Seo?.SetUIActive(!1))
+    SetIconBySequence(t, i, s) {
+        t ? (this.yNc = !0, this.SNc = s, this.Eeo?.SetTexture(i), this.Eeo?.SetUIActive(!0), this.Seo?.SetUIActive(!0)) : (this.yNc = !1, this.SNc = void 0, this.SetTextureByPath(DEFAULT_PATH, this.Eeo), this.Eeo?.SetUIActive(!1), this.Seo?.SetUIActive(!1))
     }
 }(exports.PlotSubtitleView = PlotSubtitleView).tMo = Stats_1.Stat.Create("HandleSubtitleAudio");
 //# sourceMappingURL=PlotSubtitleView.js.map

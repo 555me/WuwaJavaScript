@@ -49,10 +49,10 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
         InputDistributeController_1.InputDistributeController.UnBindActions(e, this.bMe), InputDistributeController_1.InputDistributeController.UnBindActions(ModelManager_1.ModelManager.BattleUiModel.FormationPanelData.GetActionNames(), this.gTn), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(0, this.wQe), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(18, this.BQe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(29448, this.Omc), Net_1.Net.Register(26378, this.qmc)
+        Net_1.Net.Register(19287, this.Omc), Net_1.Net.Register(25771, this.qmc)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29448), Net_1.Net.UnRegister(26378)
+        Net_1.Net.UnRegister(19287), Net_1.Net.UnRegister(25771)
     }
     static RefreshWorldFormationInputType() {
         var e = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData;

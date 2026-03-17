@@ -37,7 +37,7 @@ class TsAnimNotifyStateSceneInteract extends UE.KuroAnimNotifyState {
                     if (n.SetDispatchWeaponEventEnable(!0), n.SetUpdateLocationSocket(e, this.SocketName ?? FNameUtil_1.FNameUtil.EMPTY), n.SetEnable(!0, MAX_ENABLE_TIME), n.SetIgnoreCommonWeapon(this.IgnoreCommonWeapon), this.HandleMap.set(e, o), !a || 0 !== (e = s.EntityType) && 1 !== e || (o = r.CharacterActorComponent?.Entity)?.Valid && (1 === e ? (a = o.GetComponent(0)?.GetSummonerId()) && (s = ModelManager_1.ModelManager.CreatureModel.GetEntityId(a), n.BindEntityId(s)) : n.BindEntityId(o.Id)), this.ShieldWaterMoveEffect) {
                         e = r.GetEntityNoBlueprint();
                         if (e?.Valid) {
-                            a = e.GetComponent(217);
+                            a = e.GetComponent(218);
                             if (a) a.TagContainer.UpdateExactTag(4, -1921814084, 1)
                         }
                     }
@@ -56,7 +56,7 @@ class TsAnimNotifyStateSceneInteract extends UE.KuroAnimNotifyState {
                     if (ModelManager_1.ModelManager.SceneBattleInteractModel?.Open && ModelManager_1.ModelManager.SceneBattleInteractModel.DestroySceneBattleInteract(r), this.HandleMap.delete(e), this.ShieldWaterMoveEffect) {
                         r = i.CharacterActorComponent?.Entity;
                         if (r?.Valid) {
-                            e = r.GetComponent(217);
+                            e = r.GetComponent(218);
                             if (e) e.TagContainer.UpdateExactTag(4, -1921814084, -1)
                         }
                     }

@@ -25,7 +25,7 @@ class EntityCooldownProbability {
     }
     CheckPlayAudio(t, o, e = !0, r = !0) {
         if (o.TagProbability && 0 < o.TagProbability.Num()) {
-            this.TagComp || (this.TagComp = EntitySystem_1.EntitySystem.GetComponent(this.EntityId, 217));
+            this.TagComp || (this.TagComp = EntitySystem_1.EntitySystem.GetComponent(this.EntityId, 218));
             for (let i = 0; i < o.TagProbability.Num() && this.TagComp; i++) {
                 var n, s = o.TagProbability.Get(i);
                 if (this.TagComp.HasTag(s.GameplayTag.TagId)) return (n = this.h_l(t, s.Probability, s.CooldownTime, e, r)) && e && r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 通过了配置的概率和CD检查", ["EntityId", this.EntityId], ["ModelId", this.ModelId], ["AudioEvent", t], ["Tag", s.GameplayTag.TagName], ["Probability", s.Probability], ["CooldownTime", s.CooldownTime]), n

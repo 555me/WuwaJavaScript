@@ -30,7 +30,7 @@ class TsUiHotKeyActorComponent extends UE.LGUIBehaviour {
     OnDisableBP() {
         this.HotKeyItem && this.UnRegisterAllHotKeyComponent()
     }
-    OnDestroyBP() {
+    OnPreDestroyBP() {
         this.UnRegisterHotKeyItem(), this.UiHotKeyState = 6
     }
     async RegisterHotKeyItem() {

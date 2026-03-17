@@ -22,7 +22,7 @@ class AiTaunt {
         if (this.Dre && -1 !== this.Dre) {
             let t = !0;
             var i, s = EntitySystem_1.EntitySystem.Get(this.Dre);
-            (t = s?.Active && ((i = s.GetComponent(186))?.Valid && !i.IsInGame && (t = !1), (i = s.GetComponent(217))?.Valid || (t = !1), !i.HasTag(1008164187)) ? t : !1) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 57, "[AiTaunt]嘲讽施加者目前失效或者死亡，导致嘲讽结束：", ["被嘲讽者", this.Bte.CharAiDesignComp.Entity.Id], ["嘲讽者", this.Dre]), this.ClearCurrentTauntAndGe())
+            (t = s?.Active && ((i = s.GetComponent(186))?.Valid && !i.IsInGame && (t = !1), (i = s.GetComponent(218))?.Valid || (t = !1), !i.HasTag(1008164187)) ? t : !1) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 57, "[AiTaunt]嘲讽施加者目前失效或者死亡，导致嘲讽结束：", ["被嘲讽者", this.Bte.CharAiDesignComp.Entity.Id], ["嘲讽者", this.Dre]), this.ClearCurrentTauntAndGe())
         }
     }
     Clear() {

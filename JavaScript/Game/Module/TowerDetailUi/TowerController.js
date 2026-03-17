@@ -39,15 +39,15 @@ class TowerController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(21717, this.wLo), Net_1.Net.Register(27092, this.BLo), Net_1.Net.Register(19984, this.bLo), Net_1.Net.Register(16622, this.qLo)
+        Net_1.Net.Register(21768, this.wLo), Net_1.Net.Register(17768, this.BLo), Net_1.Net.Register(20017, this.bLo), Net_1.Net.Register(26520, this.qLo)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(21717), Net_1.Net.UnRegister(27092), Net_1.Net.UnRegister(19984), Net_1.Net.UnRegister(16622)
+        Net_1.Net.UnRegister(21768), Net_1.Net.UnRegister(17768), Net_1.Net.UnRegister(20017), Net_1.Net.UnRegister(26520)
     }
-    static async RefreshTower() {
-        var e = Protocol_1.Aki.Protocol.JCs.create({}),
-            e = await Net_1.Net.CallAsync(21823, e);
-        e?.wGs && (ModelManager_1.ModelManager.TowerModel.MaxUnlockDifficulty = e.wGs, e.wGs === TowerData_1.OVERLOCK_RISK_DIFFICULTY ? UiManager_1.UiManager.OpenView("TowerOverLockUnlockView", e.wGs) : UiManager_1.UiManager.OpenView("TowerUnlockView", e.wGs)), e.UGs?.EGs && 0 < e.UGs.EGs && (ModelManager_1.ModelManager.TowerModel.SaveHandleData(), ModelManager_1.ModelManager.TowerModel.NeedOpenReviveView = !0, ModelManager_1.ModelManager.TowerModel.DeleteVariationTowerInfo(), ModelManager_1.ModelManager.TowerModel.RefreshTowerInfo(e.UGs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRefreshStars))
+    static async RefreshTower(e = 0) {
+        var o = Protocol_1.Aki.Protocol.JCs.create({}),
+            o = await Net_1.Net.CallAsync(28935, o, e);
+        return !!o && (o?.wGs && (ModelManager_1.ModelManager.TowerModel.MaxUnlockDifficulty = o.wGs, o.wGs === TowerData_1.OVERLOCK_RISK_DIFFICULTY ? UiManager_1.UiManager.OpenView("TowerOverLockUnlockView", o.wGs) : UiManager_1.UiManager.OpenView("TowerUnlockView", o.wGs)), o.UGs?.EGs && 0 < o.UGs.EGs && (ModelManager_1.ModelManager.TowerModel.SaveHandleData(), ModelManager_1.ModelManager.TowerModel.NeedOpenReviveView = !0, ModelManager_1.ModelManager.TowerModel.DeleteVariationTowerInfo(), ModelManager_1.ModelManager.TowerModel.RefreshTowerInfo(o.UGs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRefreshStars)), !0)
     }
     static async TowerStartRequest(e, o, r = !0) {
         var t = new Protocol_1.Aki.Protocol.r0s,
@@ -61,43 +61,43 @@ class TowerController extends ControllerBase_1.ControllerBase {
             n.push(a)
         }
         BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "TowerStartRequest"), t.ajn = n, t.hjn = e;
-        t = await Net_1.Net.CallAsync(15622, t).finally(() => {
+        t = await Net_1.Net.CallAsync(20312, t).finally(() => {
             BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "TowerStartRequest")
         });
-        if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26649);
+        if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27524);
         ModelManager_1.ModelManager.TowerModel.CurrentTowerId = e, ModelManager_1.ModelManager.TowerModel.CurrentTowerFormation = o, ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor = -1, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity()
     }
     static TowerResetRequest(e) {
         var o = new Protocol_1.Aki.Protocol.n0s;
-        o.hjn = e, Net_1.Net.Call(20148, o, e => {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27715);
+        o.hjn = e, Net_1.Net.Call(28370, o, e => {
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17510);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRefresh), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ResetConfirm")
         })
     }
     static TowerRewardRequest(o, e, r) {
         var t = new Protocol_1.Aki.Protocol.t0s;
-        t.ljn = o, t.I9n = e, t.Xhc = r, Net_1.Net.Call(19126, t, e => {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20811);
+        t.ljn = o, t.I9n = e, t.Xhc = r, Net_1.Net.Call(16681, t, e => {
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28416);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRewardReceived), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 5)
         })
     }
     static async TowerFormationRecommendRequest(e) {
         var o = new Protocol_1.Aki.Protocol.ZCs,
-            e = (o.hjn = e, await Net_1.Net.CallAsync(26287, o));
-        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19669);
+            e = (o.hjn = e, await Net_1.Net.CallAsync(16797, o));
+        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25024);
         0 < e.kVn?.length ? ModelManager_1.ModelManager.TowerModel.RecommendFormation = e.kVn : ModelManager_1.ModelManager.TowerModel.RecommendFormation = void 0
     }
     static TowerApplyFloorDataRequest(e) {
         var o = new Protocol_1.Aki.Protocol.a0s;
-        o._jn = e, Net_1.Net.Call(24027, o, e => {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18778);
+        o._jn = e, Net_1.Net.Call(28533, o, e => {
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22129);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRefresh)
         })
     }
     static GLo() {
         var e = Protocol_1.Aki.Protocol.XCs.create({});
-        Net_1.Net.Call(23982, e, e => {
-            ModelManager_1.ModelManager.TowerModel.RefreshTowerInfo(e.UGs)
+        Net_1.Net.Call(24897, e, e => {
+            ModelManager_1.ModelManager.TowerModel.RefreshTowerInfo(e.UGs), ModelManager_1.ModelManager.WorldMapModel.UpdateActivityListItemData()
         })
     }
     static OpenTowerSettlementView(e) {

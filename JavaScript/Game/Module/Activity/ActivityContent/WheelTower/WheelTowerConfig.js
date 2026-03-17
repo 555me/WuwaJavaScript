@@ -2,15 +2,23 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WheelTowerConfig = void 0;
-const NewTowerBuffById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerBuffById"),
+const NewTowerBossBuffById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerBossBuffById"),
+    NewTowerBuffById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerBuffById"),
     NewTowerLevelByCycleId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerLevelByCycleId"),
     NewTowerLevelById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerLevelById"),
     NewTowerParamByCycleId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerParamByCycleId"),
     NewTowerRoleAll_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerRoleAll"),
     NewTowerRoleById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerRoleById"),
+    NewTowerScoreLevelById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerScoreLevelById"),
+    NewTowerScoreLevelByLevel_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerScoreLevelByLevel"),
     NewTowerScoreRewardById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerScoreRewardById"),
     NewTowerScoreRewardByLevelId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerScoreRewardByLevelId"),
+    NewTowerSeasonAwardById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerSeasonAwardById"),
+    NewTowerSeasonById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerSeasonById"),
+    NewTowerSeasonSAwardById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerSeasonSAwardById"),
+    NewTowerSeasonSAwardBySeasonId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerSeasonSAwardBySeasonId"),
     NewTowerTagById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerTagById"),
+    NewTowerTeamFeatureById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerTeamFeatureById"),
     NewTowerWaveById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerWaveById"),
     NewTowerWaveByLevel_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerWaveByLevel"),
     ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
@@ -30,6 +38,9 @@ class WheelTowerConfig extends ConfigBase_1.ConfigBase {
     GetWaveConfigListByLevelId(e) {
         return NewTowerWaveByLevel_1.configNewTowerWaveByLevel.GetConfigList(e)
     }
+    GetBossBuffConfigById(e) {
+        return NewTowerBossBuffById_1.configNewTowerBossBuffById.GetConfig(e)
+    }
     GetBuffConfigById(e) {
         return NewTowerBuffById_1.configNewTowerBuffById.GetConfig(e)
     }
@@ -47,6 +58,30 @@ class WheelTowerConfig extends ConfigBase_1.ConfigBase {
     }
     GetTagConfigByTagId(e) {
         return NewTowerTagById_1.configNewTowerTagById.GetConfig(e)
+    }
+    GetBossBuffConfig(e) {
+        return NewTowerBossBuffById_1.configNewTowerBossBuffById.GetConfig(e)
+    }
+    GetSeasonConfig(e) {
+        return NewTowerSeasonById_1.configNewTowerSeasonById.GetConfig(e)
+    }
+    GetSeasonTaskRewardConfig(e) {
+        return NewTowerSeasonAwardById_1.configNewTowerSeasonAwardById.GetConfig(e)
+    }
+    GetSeasonScoreRewardConfig(e) {
+        return NewTowerSeasonSAwardById_1.configNewTowerSeasonSAwardById.GetConfig(e)
+    }
+    GetSeasonScoreRewardConfigList(e) {
+        return NewTowerSeasonSAwardBySeasonId_1.configNewTowerSeasonSAwardBySeasonId.GetConfigList(e)
+    }
+    GetTeamFeatureConfig(e) {
+        return NewTowerTeamFeatureById_1.configNewTowerTeamFeatureById.GetConfig(e)
+    }
+    GetScoreLevelConfigByLevel(e) {
+        return NewTowerScoreLevelByLevel_1.configNewTowerScoreLevelByLevel.GetConfig(e)
+    }
+    GetScoreLevelConfigById(e) {
+        return NewTowerScoreLevelById_1.configNewTowerScoreLevelById.GetConfig(e)
     }
 }
 exports.WheelTowerConfig = WheelTowerConfig;

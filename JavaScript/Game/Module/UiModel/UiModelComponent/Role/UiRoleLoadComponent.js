@@ -20,7 +20,7 @@ let UiRoleLoadComponent = class UiRoleLoadComponent extends UiModelLoadComponent
         super(...arguments), this.pBr = void 0, this.h51 = void 0
     }
     OnInit() {
-        super.OnInit(), this.pBr = this.Owner.CheckGetComponent(13), this.h51 = this.Owner.GetComponent(15)
+        super.OnInit(), this.pBr = this.Owner.CheckGetComponent(13), this.h51 = this.Owner.GetComponent(17)
     }
     OnEnd() {
         super.OnEnd()
@@ -41,5 +41,5 @@ let UiRoleLoadComponent = class UiRoleLoadComponent extends UiModelLoadComponent
         super.FinishLoad(), this.h51?.PreloadMorphData()
     }
 };
-UiRoleLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(14)], UiRoleLoadComponent), exports.UiRoleLoadComponent = UiRoleLoadComponent;
+UiRoleLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(15)], UiRoleLoadComponent), exports.UiRoleLoadComponent = UiRoleLoadComponent;
 //# sourceMappingURL=UiRoleLoadComponent.js.map

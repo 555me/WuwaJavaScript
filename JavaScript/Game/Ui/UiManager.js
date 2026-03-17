@@ -391,7 +391,7 @@ exports.UiManager = UiManager, (_a = UiManager).Ife = 0, UiManager.IsClear = !1,
 }, UiManager.FCr = () => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "退出队列状态,重置回到主界面"), UiManager.KCr()
 }, UiManager.VCr = () => {
-    UiModel_1.UiModel.IsInMainView = !0, UiManager.bCr.get(UiLayerType_1.ELayerType.Float).ShowFloatTips()
+    UiModel_1.UiModel.IsInMainView = !0, UiManager.bCr.get(UiLayerType_1.ELayerType.Float).ShowFloatTips(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowFloatTips)
 }, UiManager.HCr = () => {
     UiModel_1.UiModel.IsInMainView = !1, UiManager.bCr.get(UiLayerType_1.ELayerType.Float).HideFloatTips()
 }, UiManager.QCr = !1;

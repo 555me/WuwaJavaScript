@@ -17,10 +17,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     GeneralLogicTreeUtil_1 = require("./GeneralLogicTreeUtil");
 class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.dYt = void 0, this.CYt = void 0, this.c$1 = void 0, this.gYt = void 0, this.pKs = void 0, this.Nhg = void 0, this.fYt = void 0, this.IsWakeUp = !1, this.ExpressionOccupationTreeIncId = void 0, this.CountDownViewClosing = !1, this.DisableInput = !1, this.nno = 0, this.HistorySoarScore = 0, this.GuaranteeActionsWhenLogicTreeRemove = void 0, this.LevelPlayTrackBindingMap = void 0
+        super(...arguments), this.dYt = void 0, this.CYt = void 0, this.c$1 = void 0, this.gYt = void 0, this.pKs = void 0, this.Vhg = void 0, this.fYt = void 0, this.IsWakeUp = !1, this.ExpressionOccupationTreeIncId = void 0, this.CountDownViewClosing = !1, this.DisableInput = !1, this.nno = 0, this.HistorySoarScore = 0, this.GuaranteeActionsWhenLogicTreeRemove = void 0, this.LevelPlayTrackBindingMap = void 0
     }
     OnInit() {
-        return this.dYt = BigInt(0), this.CYt = new Map, this.c$1 = new Map, this.gYt = new Map, this.fYt = new Map, this.pKs = new Map, this.GuaranteeActionsWhenLogicTreeRemove = new Map, this.LevelPlayTrackBindingMap = new Map, this.Nhg = new Map, !0
+        return this.dYt = BigInt(0), this.CYt = new Map, this.c$1 = new Map, this.gYt = new Map, this.fYt = new Map, this.pKs = new Map, this.GuaranteeActionsWhenLogicTreeRemove = new Map, this.LevelPlayTrackBindingMap = new Map, this.Vhg = new Map, !0
     }
     OnLeaveLevel() {
         return this.pYt(), !0
@@ -33,7 +33,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
         this.IsWakeUp = !1
     }
     OnClear() {
-        return this.CYt?.clear(), this.CYt = void 0, this.gYt?.clear(), this.gYt = void 0, this.fYt?.clear(), this.fYt = void 0, this.c$1?.clear(), this.c$1 = void 0, this.GuaranteeActionsWhenLogicTreeRemove?.clear(), this.GuaranteeActionsWhenLogicTreeRemove = void 0, this.LevelPlayTrackBindingMap?.clear(), this.LevelPlayTrackBindingMap = void 0, this.Nhg?.clear(), !(this.Nhg = void 0)
+        return this.CYt?.clear(), this.CYt = void 0, this.gYt?.clear(), this.gYt = void 0, this.fYt?.clear(), this.fYt = void 0, this.c$1?.clear(), this.c$1 = void 0, this.GuaranteeActionsWhenLogicTreeRemove?.clear(), this.GuaranteeActionsWhenLogicTreeRemove = void 0, this.LevelPlayTrackBindingMap?.clear(), this.LevelPlayTrackBindingMap = void 0, this.Vhg?.clear(), !(this.Vhg = void 0)
     }
     SetTimerUiOwnerId(e) {
         this.dYt = e
@@ -90,7 +90,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
     }
     RemoveBehaviorTree(e, i = 0) {
         var t = this.CYt.get(e);
-        if (t) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGeneralLogicTreeRemove, e, i), t.Destroy(), this.CYt.delete(e), this.gYt.get(t.BtType)?.delete(e), (i = this.Nhg?.get(t.BtType))?.get(t.TreeConfigId) === t && i.delete(t.TreeConfigId), t
+        if (t) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGeneralLogicTreeRemove, e, i), t.Destroy(), this.CYt.delete(e), this.gYt.get(t.BtType)?.delete(e), (i = this.Vhg?.get(t.BtType))?.get(t.TreeConfigId) === t && i.delete(t.TreeConfigId), t
     }
     AddToPendingDestroy(e, i) {
         this.c$1 && this.c$1.set(e, i)
@@ -109,8 +109,8 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
         return this.CYt
     }
     GetBehaviorTreeByConfigId(e, i) {
-        let t = this.Nhg?.get(e);
-        if (t || (t = new Map, this.Nhg?.set(e, t)), !t.has(i))
+        let t = this.Vhg?.get(e);
+        if (t || (t = new Map, this.Vhg?.set(e, t)), !t.has(i))
             for (var [, r] of this.CYt ?? [])
                 if (r.TreeConfigId === i && r.BtType === e) {
                     t.set(i, r);

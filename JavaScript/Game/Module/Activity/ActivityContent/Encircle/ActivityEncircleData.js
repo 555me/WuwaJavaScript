@@ -13,21 +13,21 @@ const MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     EncircleDefine_1 = require("./EncircleDefine");
 class ActivityEncircleData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.kTg = new Map, this.cPg = new Map
+        super(...arguments), this.qTg = new Map, this.CPg = new Map
     }
     PhraseEx(e) {
-        e = e.eyg?.mps;
+        e = e.tyg?.mps;
         if (e)
-            for (const t of e) this.kTg.set(t.e8n, t)
+            for (const t of e) this.qTg.set(t.e8n, t)
     }
     CheckChallengeNewUnlock(e) {
-        return !0 === this.cPg.get(e)
+        return !0 === this.CPg.get(e)
     }
     MarkChallengeNewUnlock(e, t = !1) {
-        this.cPg.set(e, t)
+        this.CPg.set(e, t)
     }
     CheckChallengeComplete(e) {
-        e = this.kTg.get(e);
+        e = this.qTg.get(e);
         return !!e && e.eE_
     }
     CheckPreChallengeComplete(e) {
@@ -68,17 +68,17 @@ class ActivityEncircleData extends ActivityData_1.ActivityBaseData {
         return e.length
     }
     GetChallengeRecord(e) {
-        return this.kTg.get(e) ? this.kTg.get(e).tyg : 0
+        return this.qTg.get(e) ? this.qTg.get(e).iyg : 0
     }
     UpdateChallengeInfo(e) {
-        this.cPg.get(e.e8n) || this.CheckChallengeComplete(e.e8n) || 0 !== ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(e.e8n).Difficulty || this.cPg.set(e.e8n, !0), this.kTg.set(e.e8n, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EncircleDataUpdate, e)
+        this.CPg.get(e.e8n) || this.CheckChallengeComplete(e.e8n) || 0 !== ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(e.e8n).Difficulty || this.CPg.set(e.e8n, !0), this.qTg.set(e.e8n, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EncircleDataUpdate, e)
     }
     CheckChallengeIsOpen(e) {
         var t = TimeUtil_1.TimeUtil.GetServerTime();
-        return !!this.kTg.get(e) && Number(MathUtils_1.MathUtils.LongToBigInt(this.kTg.get(e).pDs)) <= t
+        return !!this.qTg.get(e) && Number(MathUtils_1.MathUtils.LongToBigInt(this.qTg.get(e).pDs)) <= t
     }
     GetUnlockDesc(e) {
-        var e = Number(MathUtils_1.MathUtils.LongToBigInt(this.kTg.get(e).pDs)),
+        var e = Number(MathUtils_1.MathUtils.LongToBigInt(this.qTg.get(e).pDs)),
             t = TimeUtil_1.TimeUtil.GetServerTime();
         return !(e <= t) && TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e - t).CountDownText || ""
     }

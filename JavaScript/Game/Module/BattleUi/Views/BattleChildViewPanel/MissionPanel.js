@@ -20,7 +20,7 @@ const UE = require("ue"),
     BattleChildViewPanel_1 = require("./BattleChildViewPanel");
 class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.gvg = !0, this.ILr = new Map, this.LU_ = new Map, this.wfm = new Map, this.PFc = void 0, this.wU_ = () => !this.GetActive(), this.RU_ = async e => {
+        super(...arguments), this.Cvg = !0, this.ILr = new Map, this.LU_ = new Map, this.wfm = new Map, this.PFc = void 0, this.wU_ = () => !this.GetActive(), this.RU_ = async e => {
             var i = e.ShowData,
                 t = e.Reason,
                 s = ModelManager_1.ModelManager.BattleUiModel.CheckMissionViewItem(i, t);
@@ -65,7 +65,7 @@ class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         ]
     }
     async InitializeAsync() {
-        await this.kU_(), await Promise.all([this.xFc()]), await this.Afm(), this.gvg && this.sY_(), this.RootItem.SetAnchorOffsetX(0), this.GetItem(1)?.SetUIActive(!1), this.GetItem(2).SetUIActive(!0)
+        await this.kU_(), await Promise.all([this.xFc()]), await this.Afm(), this.Cvg && this.sY_(), this.RootItem.SetAnchorOffsetX(0), this.GetItem(1)?.SetUIActive(!1), this.GetItem(2).SetUIActive(!0)
     }
     async Afm() {
         var e = this.GetItem(0),
@@ -90,7 +90,7 @@ class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                 }
     }
     SetRestoreWhenInit(e) {
-        this.gvg = e
+        this.Cvg = e
     }
     async kU_() {
         var e = new PendingProcessController_1.PendingProcessController(this.wU_, this.RU_, this.PU_, this.AU_, this.xU_, this.$fc),

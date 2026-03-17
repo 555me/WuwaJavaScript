@@ -19,8 +19,8 @@ const puerts_1 = require("puerts"),
 class SceneInteractionManager {
     constructor() {
         this.IsOnMobile = !1, this.UniqueLevelInstanceId = 0, this.AllSceneInteractionInfos = void 0, this.TempCacheIds = new Array, this.ActorMap = void 0, this.MainPlayerConfig = void 0, this.WaterObjects = void 0, this.AirWallObjects = void 0, this.TempVector = void 0, this.B$a = 0, this.TDe = void 0, this.xie = () => {
-            0 === this.B$a && (this.TDe && (this.TDe.Remove(), this.TDe = void 0), this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, this.$5g))
-        }, this.$5g = e => {
+            0 === this.B$a && (this.TDe && (this.TDe.Remove(), this.TDe = void 0), this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, this.H8g))
+        }, this.H8g = e => {
             this.B$a = 0, this.TDe = TimerSystem_1.TimerSystem.Next(() => {
                 this.TDe = void 0, this.Bkn()
             })

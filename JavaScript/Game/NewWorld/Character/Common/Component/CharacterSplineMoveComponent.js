@@ -167,18 +167,21 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
             e = i.InputLimitAngle;
         this.TmpVector.Y < 0 ? h *= 1 - s : e *= 1 - s, this.MinTurnAngle = h, this.MaxTurnAngle = e, t.IsNearlyZero() ? this.SplineQuat.RotateVector(Vector_1.Vector.ForwardVectorProxy, this.TmpVector) : (ModelManager_1.ModelManager.CameraModel.CameraRotator.Quaternion(this.TmpQuat), this.TmpQuat.RotateVector(Vector_1.Vector.ForwardVectorProxy, this.TmpVector), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, this.TmpVector), this.TmpVector.IsNearlyZero() && this.TmpQuat.RotateVector(Vector_1.Vector.UpVectorProxy, this.TmpVector), this.ActorComp.ActorGravityDirectProxy.UnaryNegation(this.TmpVector1), MathUtils_1.MathUtils.LookRotationUpFirst(this.TmpVector, this.TmpVector1, this.TmpQuat), this.TmpQuat.Inverse(this.TmpQuat), this.TmpQuat.RotateVector(t, this.TmpVector), i = this.TmpVector.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg, s = MathUtils_1.MathUtils.Clamp(i, h, e) * MathUtils_1.MathUtils.DegToRad, this.TmpVector.Set(Math.cos(s), Math.sin(s), 0), this.SplineQuat.RotateVector(this.TmpVector, this.TmpVector)), this.isn.SetInputDirect(this.TmpVector), this.isn.SetInputFacing(this.TmpVector, !0)
     }
-    N_c(t) {
-        var i = this.CurrentSplineMoveParamsInternal,
-            s = t.DotProduct(this.SplineDirection);
-        let h = 0;
-        if (i.OnlyForward) {
-            if (t.DotProduct(this.SplineDirection) < MAX_INPUT_COS) return this.isn.ClearInput(!0), void this.tEu(i);
-            h = 1
-        } else {
-            if (Math.abs(s) < MAX_INPUT_COS) return this.isn.ClearInput(!0), void this.tEu(i);
-            h = Math.sign(s)
+    N_c(i) {
+        var s = this.CurrentSplineMoveParamsInternal;
+        if (!i.IsNearlyZero()) {
+            var h = i.DotProduct(this.SplineDirection);
+            let t = 0;
+            if (s.OnlyForward) {
+                if (i.DotProduct(this.SplineDirection) < MAX_INPUT_COS) return this.isn.ClearInput(!0), void this.tEu(s);
+                t = 1
+            } else {
+                if (Math.abs(h) < MAX_INPUT_COS) return this.isn.ClearInput(!0), void this.tEu(s);
+                t = Math.sign(h)
+            }
+            this.SplineDirection.Multiply(t * FORECAST_DIST, this.TmpVector), this.TmpVector.AdditionEqual(this.SplineLocation), this.TmpVector.SubtractionEqual(this.TargetLocation), this.TmpVector.Z = 0, this.TmpVector.Normalize(), this.isn.SetInputDirect(this.TmpVector), this.isn.SetInputFacing(this.TmpVector, !0)
         }
-        this.SplineDirection.Multiply(h * FORECAST_DIST, this.TmpVector), this.TmpVector.AdditionEqual(this.SplineLocation), this.TmpVector.SubtractionEqual(this.TargetLocation), this.TmpVector.Z = 0, this.TmpVector.Normalize(), this.isn.SetInputDirect(this.TmpVector), this.isn.SetInputFacing(this.TmpVector, !0), this.tEu(i)
+        this.tEu(s)
     }
     tEu(t) {
         switch (t.AdjustFacingType) {

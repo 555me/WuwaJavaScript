@@ -13,7 +13,7 @@ class UiCameraTargetTypeUiSceneRole extends UiCameraTargetTypeBase_1.UiCameraTar
     GetTargetBodyKey() {
         var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
         if (e) {
-            var a = e.Model?.GetComponent(15);
+            var a = e.Model?.GetComponent(17);
             if (a) {
                 a = a.GetCurrentMorphData();
                 if (a) return a.RoleBody

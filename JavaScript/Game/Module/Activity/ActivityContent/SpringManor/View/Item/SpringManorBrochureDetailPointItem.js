@@ -12,16 +12,16 @@ class SpringManorBrochureDetailPointItem extends GridProxyAbstract_1.GridProxyAb
         ]
     }
     Refresh(e, t, r) {
-        this.Pyg(t)
+        this.Ayg(t)
     }
-    Pyg(e) {
+    Ayg(e) {
         this.GetSprite(1)?.SetUIActive(e)
     }
     OnSelected(e) {
-        this.Pyg(!0)
+        this.Ayg(!0)
     }
     OnDeselected(e) {
-        this.Pyg(!1)
+        this.Ayg(!1)
     }
 }
 exports.SpringManorBrochureDetailPointItem = SpringManorBrochureDetailPointItem;

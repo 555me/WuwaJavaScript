@@ -24,7 +24,7 @@ let UiModelTagComponent = class UiModelTagComponent extends UiModelComponentBase
         }, this.hBr = (e, t) => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowRoleElementChangePreviewEffect, t)
         }, this.lBr = (e, t) => {
-            var n = this.Owner.CheckGetComponent(20);
+            var n = this.Owner.CheckGetComponent(22);
             t ? n?.PlayLightSequence() : n?.StopLightSequence()
         }
     }

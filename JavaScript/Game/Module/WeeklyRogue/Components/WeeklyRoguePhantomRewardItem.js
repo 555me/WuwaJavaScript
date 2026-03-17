@@ -11,7 +11,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class WeeklyRoguePhantomRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Data = void 0, this.SilentAreaId = 0, this.ElementLayout = void 0, this.InventoryGiftItem = void 0, this.IsSelectOnCb = void 0, this.OnToggleStateChangeFunction = void 0, this.dDf = () => new WeeklyRogueRewardFetterItem, this.Jmi = () => {
+        super(...arguments), this.Data = void 0, this.SilentAreaId = 0, this.ElementLayout = void 0, this.InventoryGiftItem = void 0, this.IsSelectOnCb = void 0, this.OnToggleStateChangeFunction = void 0, this.mDf = () => new WeeklyRogueRewardFetterItem, this.Jmi = () => {
             this.Oei(!1, !0)
         }, this.Yai = t => {
             t = 1 === t;
@@ -32,7 +32,7 @@ class WeeklyRoguePhantomRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     OnStart() {
-        this.InventoryGiftItem = new InventoryGiftCellItem_1.InventoryGiftCellItem, this.InventoryGiftItem.Initialize(this.GetItem(0).GetOwner()), this.GetExtendToggle(3).OnStateChange.Add(this.Yai), this.ElementLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.dDf)
+        this.InventoryGiftItem = new InventoryGiftCellItem_1.InventoryGiftCellItem, this.InventoryGiftItem.Initialize(this.GetItem(0).GetOwner()), this.GetExtendToggle(3).OnStateChange.Add(this.Yai), this.ElementLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.mDf)
     }
     Refresh(t, e, i) {
         this.Data = t;

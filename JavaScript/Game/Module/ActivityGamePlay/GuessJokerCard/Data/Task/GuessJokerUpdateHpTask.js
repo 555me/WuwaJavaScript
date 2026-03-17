@@ -11,7 +11,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     GuessJokerTaskBase_1 = require("./GuessJokerTaskBase");
 class GuessJokerUpdateHpTask extends GuessJokerTaskBase_1.GuessJokerTaskBase {
     constructor(e) {
-        super(), this.PlayerType = 1, this.Hp = 0, this.PlayerType = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.l6n), this.Hp = e.rvf, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, `GuessJoker更新血量任务：${this.PlayerType}，` + this.Hp)
+        super(), this.PlayerType = 1, this.Hp = 0, this.PlayerType = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.l6n), this.Hp = e.pvf, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, `GuessJoker更新血量任务：${this.PlayerType}，` + this.Hp)
     }
     OnExecute() {
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateHp(this.PlayerType, this.Hp);

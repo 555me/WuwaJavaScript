@@ -8,17 +8,24 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemTransitionPopupView extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, i) {
-        if (!TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId)) return !1;
-        var r = this.GetViewName(e);
-        const s = new CustomPromise_1.CustomPromise;
+        var r = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId);
+        if (!r) return !1;
+        r = this.V0C(r);
+        const n = new CustomPromise_1.CustomPromise;
         return UiManager_1.UiManager.OpenViewByPlot(r, {
             BoardId: e.BoardId
         }, e => {
-            s.SetResult(e)
-        }), await s.Promise, !0
+            n.SetResult(e)
+        }), await n.Promise, !0
     }
-    GetViewName(e) {
-        return "TransitionPopupView"
+    GetViewName(e, i) {
+        if (e) {
+            e = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId);
+            if (e) return this.V0C(e)
+        }
+    }
+    V0C(e) {
+        return 2 === e.Style ? "PlotHintView" : "TransitionPopupView"
     }
 }
 exports.OpenSystemTransitionPopupView = OpenSystemTransitionPopupView;

@@ -6,7 +6,7 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class BattleSkillDpadItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.x5e = [], this.ANf = []
+        super(...arguments), this.x5e = [], this.DNf = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,7 +19,7 @@ class BattleSkillDpadItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         this.x5e.push(this.GetItem(1)), this.x5e.push(this.GetItem(2)), this.x5e.push(this.GetItem(3)), this.x5e.push(this.GetItem(4));
-        for (let t = 0; t < 4; t++) this.ANf.push(!0)
+        for (let t = 0; t < 4; t++) this.DNf.push(!0)
     }
     SetVisible(t) {
         t ? this.IsShowOrShowing || this.Show() : this.IsShowOrShowing && this.Hide()
@@ -31,7 +31,7 @@ class BattleSkillDpadItem extends UiPanelBase_1.UiPanelBase {
         this.GetItem(0).SetUIActive(t)
     }
     SetArrowEnable(t, s, e = !1) {
-        this.ANf[t] === s && !e || (s ? this.x5e[t].SetAlpha(1) : this.x5e[t].SetAlpha(.2), this.ANf[t] = s)
+        this.DNf[t] === s && !e || (s ? this.x5e[t].SetAlpha(1) : this.x5e[t].SetAlpha(.2), this.DNf[t] = s)
     }
 }
 exports.BattleSkillDpadItem = BattleSkillDpadItem;

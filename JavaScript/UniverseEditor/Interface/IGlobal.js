@@ -28,6 +28,7 @@ function getGlobalConfig() {
         FlowListDir: "Content/Data/FlowList",
         QuestListDir: "Content/Data/QuestList",
         LevelPlayListDir: "Content/Data/LevelPlayList",
+        TwoDimensionLevelListDir: "Content/Data/TowDimensionLevelList",
         FunctionalTestDir: "Content/Data/FunctionalTest",
         FlowTemplateConfigPath: "Content/Data/Json/FlowTemplate.json",
         FlowTemplateCameraDir: "Content/Data/FlowTemplateCamera",
@@ -71,11 +72,14 @@ function getGlobalConfig() {
         AnsPerformDataPath: "Content/Data/Json/AnsPerformData.json",
         RoadZonePath: "Content/Data/Json/RoadZone.json",
         UltraLeaveRadiusLevelPlayPath: "Content/Data/Json/UltraLeaveRadiusLevelPlay.json",
-        AreaTeleportPath: "Content/Data/Json/AreaTeleportData.json"
+        AreaTeleportPath: "Content/Data/Json/AreaTeleportData.json",
+        TimeSchedulePath: "Content/Data/Json/TimeSchedule.json",
+        AiBehaviorTreePath: "Content/Data/Json/AiBehaviorTree.json"
     } : {
         FlowListDir: "../Config/Raw/Tables/k.可视化编辑/j.剧情",
         QuestListDir: "../Config/Raw/Tables/k.可视化编辑/r.任务",
         LevelPlayListDir: "../Config/Raw/Tables/k.可视化编辑/w.玩法",
+        TwoDimensionLevelListDir: "../Config/Raw/Tables/k.可视化编辑/e.2D关卡配置",
         TextLibraryDir: "../Config/Raw/Tables/w.文本库",
         CsvFileDir: "../Config/Raw/Tables/k.可视化编辑/c.Csv",
         LevelsDir: "../Config/Raw/Tables/k.可视化编辑/d.地图",
@@ -146,7 +150,9 @@ function getGlobalConfig() {
         AnimalStandbyTagPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AnimalStandbyTag.json",
         AnsPerformDataPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AnsPerformData.json",
         RoadZonePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RoadZone.json",
-        AreaTeleportPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AreaTeleportData.json"
+        AreaTeleportPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AreaTeleportData.json",
+        TimeSchedulePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/TimeSchedule.json",
+        AiBehaviorTreePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AiBehaviorTree.json"
     }
 }
 exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global.json" : "../Config/Raw/Tables/k.可视化编辑/Global.json", exports.USE_TEMP_PATH = "../Config/Raw/Tables/k.可视化编辑/__Temp__/UseTemp", exports.BRANCH_EXTENSIONS_DIR = "../Config/Raw/Tables/k.可视化编辑/b.BranchExtensions", exports.globalConfig = getGlobalConfig(), exports.globalConfigTemp = {
@@ -162,6 +168,7 @@ exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global
     FlowListDir: "Content/Aki/UniverseEditorConfig/FlowList",
     QuestListDir: "Content/Aki/UniverseEditorConfig/Quest",
     LevelPlayListDir: "Content/Aki/UniverseEditorConfig/LevelPlay",
+    TwoDimensionLevelListDir: "Content/Aki/UniverseEditorConfig/TowDimensionLevel",
     TextLibraryDir: "Content/Data/Tables",
     CsvFileDir: "../Config/Raw/Tables/k.可视化编辑/c.Csv",
     TemplateDir: "Content/Aki/UniverseEditor/Template",
@@ -219,6 +226,8 @@ exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global
     AnsPerformDataPath: "Content/Aki/UniverseEditorConfig/Json/AnsPerformData.json",
     RoadZonePath: "Content/Aki/UniverseEditorConfig/Json/RoadZone.json",
     UltraLeaveRadiusLevelPlayPath: "Content/Aki/UniverseEditorConfig/Json/UltraLeaveRadiusLevelPlay.json",
-    AreaTeleportPath: "Content/Aki/UniverseEditorConfig/Json/AreaTeleportData.json"
+    AreaTeleportPath: "Content/Aki/UniverseEditorConfig/Json/AreaTeleportData.json",
+    TimeSchedulePath: "Content/Aki/UniverseEditorConfig/Json/TimeSchedule.json",
+    AiBehaviorTreePath: "Content/Aki/UniverseEditorConfig/Json/AiBehaviorTree.json"
 };
 //# sourceMappingURL=IGlobal.js.map

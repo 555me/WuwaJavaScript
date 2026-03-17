@@ -27,7 +27,7 @@ let MonsterFrozenComponent = class MonsterFrozenComponent extends BaseFrozenComp
             this.IsFrozenInternal = e;
             var t = this.Entity.GetComponent(133);
             const n = this.Entity.GetComponent(21);
-            var o = this.Entity.GetComponent(217)?.TagContainer;
+            var o = this.Entity.GetComponent(218)?.TagContainer;
             e ? (this.FrozenHandle = this.FrozenHandle ?? t?.SetTimeScale(1 / 0, 0, void 0, 1 / 0, 6), this.FrozenCueHandle === GameplayCueController_1.INVALID_CUE_HANDLE && (this.FrozenCueHandle = n.AddCue(FROZEN_CUE_ID)), o && (o.AddExactTag(6, -752177221), o.AddExactTag(6, 1447214865))) : (void 0 !== this.FrozenHandle && (t?.RemoveTimeScale(this.FrozenHandle), this.FrozenHandle = void 0), n.RemoveCueByHandle(this.FrozenCueHandle), this.FrozenCueHandle = n.AddCue(CANCEL_FROZEN_CUE_ID, {
                 EndCallback: () => {
                     n.RemoveCueByHandle(this.FrozenCueHandle), this.FrozenCueHandle = GameplayCueController_1.INVALID_CUE_HANDLE

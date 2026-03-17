@@ -16,7 +16,7 @@ const UE = require("ue"),
     RegressTransitionStateMachine_1 = require("./RegressTransitionStateMachine");
 class ActivityRegressStartupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.aZf = !1, this.Lle = void 0, this.H3e = void 0, this.W2e = () => {
+        super(...arguments), this.FJf = !1, this.Lle = void 0, this.H3e = void 0, this.W2e = () => {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return e.ShowReceivedCallBack = () => ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward, e
         }, this.RefreshReward = () => {
@@ -42,7 +42,7 @@ class ActivityRegressStartupView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.RefreshReward)
     }
     OnStart() {
-        this.aZf = this.OpenParam ?? !1, this.Lle = new RegressTransitionStateMachine_1.RegressTransitionStateMachine, this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.W2e);
+        this.FJf = this.OpenParam ?? !1, this.Lle = new RegressTransitionStateMachine_1.RegressTransitionStateMachine, this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.W2e);
         var e = ModelManager_1.ModelManager.ActivityRegressModel.Grade;
         this.H3e.RefreshByData(this.GetRewardList(e), () => {
             for (const e of this.H3e.GetLayoutItemList()) e.SetReceivedVisible(ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward)
@@ -67,7 +67,7 @@ class ActivityRegressStartupView extends UiViewBase_1.UiViewBase {
         ModelManager_1.ModelManager.ActivityRegressModel.SetFirstShowChecked(), this.CloseMe();
         const e = ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward;
         var t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityId;
-        0 === t || this.aZf ? e || ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest() : ActivityController_1.ActivityController.OpenActivityById(t, 4, void 0, () => {
+        0 === t || this.FJf ? e || ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest() : ActivityController_1.ActivityController.OpenActivityById(t, 4, void 0, () => {
             e || ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest()
         })
     }

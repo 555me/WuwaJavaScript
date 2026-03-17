@@ -63,17 +63,20 @@ class UiImageSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule {
     Yym(e, t, i = 9) {
         t.IsValid() && (9 === i ? t.SetAllStateSprite(e) : t.SetStateSprite(i, e))
     }
-    async SetExtendToggleSpriteTransitionByPath(e, i, n = 9, t = "js_undefined") {
-        if (GlobalData_1.GlobalData.World && i && i.IsValid()) {
-            this.CancelResource(i);
-            var s = this.Qym(e);
-            if (s) this.Yym(s, i, n);
-            else {
-                const o = new CustomPromise_1.CustomPromise;
-                s = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LGUISpriteData_BaseObject, (e, t) => {
-                    o.SetResult(), this.DeleteResourceHandle(i), this.Yym(e, i, n)
+    async SetExtendToggleSpriteTransitionByPath(e, n, s, t = "js_undefined") {
+        if (GlobalData_1.GlobalData.World && n && n.IsValid()) {
+            this.CancelResource(n);
+            var i = this.Qym(e);
+            if (i) {
+                if (s)
+                    for (const o of s) this.Yym(i, n, o)
+            } else {
+                const a = new CustomPromise_1.CustomPromise;
+                e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LGUISpriteData_BaseObject, (e, t) => {
+                    if (a.SetResult(), this.DeleteResourceHandle(n), s)
+                        for (const i of s) this.Yym(e, n, i)
                 }, 102, t);
-                this.SetResourceId(i, s), await o.Promise
+                this.SetResourceId(n, e), await a.Promise
             }
         }
     }

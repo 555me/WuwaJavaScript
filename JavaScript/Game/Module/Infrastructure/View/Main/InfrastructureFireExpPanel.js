@@ -13,12 +13,12 @@ const UE = require("ue"),
     sequenceName = ["FirstDigit", "SecondDigit", "ThirdDigit", "FourthDigit", "FifthDigit"];
 class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.aBf = [], this.Hea = void 0, this.B5m = void 0, this.iHf = void 0, this.fFo = () => {
+        super(...arguments), this.hBf = [], this.Hea = void 0, this.B5m = void 0, this.rHf = void 0, this.fFo = () => {
             this.B5m?.()
         }, this.yct = e => {
-            sequenceName.includes(e) && this.iHf?.()
+            sequenceName.includes(e) && this.rHf?.()
         }, this.Tct = (e, i) => {
-            sequenceName.includes(e) && "On" === i && (i = sequenceName.indexOf(e), e = this.aBf[i], this.GetArtText(numEnum[i]).SetText(e.toString()))
+            sequenceName.includes(e) && "On" === i && (i = sequenceName.indexOf(e), e = this.hBf[i], this.GetArtText(numEnum[i]).SetText(e.toString()))
         }
     }
     OnRegisterComponent() {
@@ -56,13 +56,13 @@ class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
     }
     k5m(e = 0, i = !1) {
         let t = 10 ** (numEnum.length - 1);
-        var n = this.aBf;
-        this.aBf = [];
+        var n = this.hBf;
+        this.hBf = [];
         let s = ModelManager_1.ModelManager.InfrastructureModel.FireExp - e,
             r = 0;
         for (; r < numEnum.length;) {
             var u = Math.floor(s / t);
-            this.aBf.push(u), s %= t, t /= 10, r++
+            this.hBf.push(u), s %= t, t /= 10, r++
         }
         let a = !1,
             h = !(r = 0);
@@ -70,7 +70,7 @@ class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
             var E = this.GetArtText(numEnum[r]),
                 m = this.GetArtText(preNumEnum[r]),
                 o = this.GetArtText(nextNumEnum[r]),
-                l = this.aBf[r];
+                l = this.hBf[r];
             (h = h && 0 === l && r < numEnum.length - 1) ? E.SetChangeColor(!0, E.changeColor): E.SetChangeColor(!1, E.Color), i && E.SetText(l.toString()), (r < n.length && l !== n[r] || a) && (a = !0, m.SetText(((n[r] + 9) % 10).toString()), o.SetText(((n[r] + 1) % 10).toString()), i || this.Hea.PlayLevelSequenceByName(sequenceName[r])), r++
         }
         return a
@@ -79,7 +79,7 @@ class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
         this.B5m = e
     }
     SetOnDigitSequenceFinishCb(e) {
-        this.iHf = e
+        this.rHf = e
     }
 }
 exports.InfrastructureFireExpPanel = InfrastructureFireExpPanel;

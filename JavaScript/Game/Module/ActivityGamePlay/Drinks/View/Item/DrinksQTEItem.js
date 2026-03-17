@@ -35,7 +35,7 @@ class DrinksQTEButton extends UiPanelBase_1.UiPanelBase {
 exports.DrinksQTEButton = DrinksQTEButton;
 class DrinksQTESectionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Layout = void 0, this.LevelSequencePlayer = void 0, this.TXf = () => new DrinksQTESectionFlaovr
+        super(...arguments), this.Layout = void 0, this.LevelSequencePlayer = void 0, this.bXf = () => new DrinksQTESectionFlaovr
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -46,7 +46,7 @@ class DrinksQTESectionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.TXf)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.bXf)
     }
     ApplyDrinkData(e) {
         var t, i, s = [];

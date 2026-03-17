@@ -8,7 +8,7 @@ const EntitySystem_1 = require("../../../../Core/Entity/EntitySystem"),
 class FlowActionChangeInteractOptionText extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         var e, t = ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId;
-        t && (t = EntitySystem_1.EntitySystem.Get(t)) && (t = t.GetComponent(209)) && (t = t.GetInteractController()) && (t = t.CurrentInteractOption) && (e = this.ActionInfo.Params, t.TidContent = e.TidContent)
+        t && (t = EntitySystem_1.EntitySystem.Get(t)) && (t = t.GetComponent(210)) && (t = t.GetInteractController()) && (t = t.CurrentInteractOption) && (e = this.ActionInfo.Params, t.TidContent = e.TidContent)
     }
 }
 exports.FlowActionChangeInteractOptionText = FlowActionChangeInteractOptionText;

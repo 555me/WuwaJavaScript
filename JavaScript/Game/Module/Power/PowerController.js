@@ -28,12 +28,12 @@ const Log_1 = require("../../../Core/Common/Log"),
     CHECKPOWERGAP = 500;
 class PowerController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(27254, e => {
+        Net_1.Net.Register(15324, e => {
             ModelManager_1.ModelManager.PowerModel.UpdatePowerData(e._Xs)
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(27254)
+        Net_1.Net.UnRegister(15324)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BackLoginView, this.loo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt)
@@ -130,8 +130,8 @@ exports.PowerController = PowerController, (_a = PowerController).IsTickEvenPaus
 }, PowerController.SendUpdatePowerRequest = e => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("PowerModule", 27, "体力拉取", ["itemList", e]);
     var r = Protocol_1.Aki.Protocol.YZn.create();
-    r.BVn = e, _a.Mea = TimeUtil_1.TimeUtil.GetServerTime(), Net_1.Net.Call(15919, r, e => {
-        e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PowerModel.UpdatePowerData(e.uXs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18612))
+    r.BVn = e, _a.Mea = TimeUtil_1.TimeUtil.GetServerTime(), Net_1.Net.Call(20853, r, e => {
+        e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PowerModel.UpdatePowerData(e.uXs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24240))
     })
 };
 //# sourceMappingURL=PowerController.js.map

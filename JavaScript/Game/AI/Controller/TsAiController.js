@@ -46,7 +46,7 @@ class TsAiController extends UE.KuroAIController {
         return this.BehaviorTree !== t && (this.BehaviorTree = t, this.RunBehaviorTree(t), !0)
     }
     InitAiController(t) {
-        this.CharAiDesignComp = t, this.AiController = t.AiController, this.CharBuffComp = t.Entity.GetComponent(185), this.CharTagComp = t.Entity.GetComponent(217), this.CharStateMachineComp = t.Entity.GetComponent(81)
+        this.CharAiDesignComp = t, this.AiController = t.AiController, this.CharBuffComp = t.Entity.GetComponent(185), this.CharTagComp = t.Entity.GetComponent(218), this.CharStateMachineComp = t.Entity.GetComponent(81)
     }
     DrawDebugLines(t) {
         var e, i, r, o;
@@ -112,7 +112,7 @@ class TsAiController extends UE.KuroAIController {
         })
     }
     AicApplyBuffToTarget(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 222);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 223);
         t && this.CharBuffComp?.Valid && t.AddBuffFromAi(this.AiController.AiCombatMessageId, Number(e), {
             InstigatorId: this.CharBuffComp.CreatureDataId,
             Reason: "AIC蓝图添加buff(AicApplyBuffToTarget)"

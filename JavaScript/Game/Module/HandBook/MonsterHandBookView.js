@@ -79,8 +79,8 @@ class MonsterHandBookView extends UiViewBase_1.UiViewBase {
                 }
             } else Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "重复退出声骸图鉴的内部界面")
         }, this.Cpt = () => {
-            var e, i;
-            this.upt && (this.cpt++, this.cpt >= this.upt.length && (this.cpt = 0), this.Chd = 0 < this.cpt, e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(this.upt[this.cpt]).MonsterId, e = ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigByMonsterId(e), this.ghd = e?.Id ?? 0, 0 === this.cpt ? (i = ModelManager_1.ModelManager.AdventureGuideModel.GetMonsterDetectData(this.ghd), this.Rjt = !e?.DefaultUnlock && (i?.IsLock ?? !0)) : this.Rjt = 0 < this.cpt && !ModelManager_1.ModelManager.PhantomBattleModel.GetSkinIsUnlock(this.upt[this.cpt]), this.kpt(), this.Tpt.SetLoadingActive(!1), this.Rjt || this.Fpt(), this.vhd())
+            var e;
+            this.upt && (this.cpt++, this.cpt >= this.upt.length && (this.cpt = 0), this.Chd = 0 < this.cpt, e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(this.upt[this.cpt]).MonsterId, e = ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigByMonsterId(e), this.ghd = e?.Id ?? 0, 0 === this.cpt ? (e = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(0, e.Id), this.Rjt = void 0 === e) : this.Rjt = 0 < this.cpt && !ModelManager_1.ModelManager.PhantomBattleModel.GetSkinIsUnlock(this.upt[this.cpt]), this.kpt(), this.Tpt.SetLoadingActive(!1), this.Rjt || this.Fpt(), this.vhd())
         }, this.yYd = () => {
             this.wpt()
         }

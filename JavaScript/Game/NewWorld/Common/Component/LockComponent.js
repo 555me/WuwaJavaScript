@@ -18,7 +18,7 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
         super(...arguments), this.inn = void 0, this.u1t = void 0, this.onn = 0
     }
     OnStart() {
-        this.inn = this.Entity.GetComponent(208), this.u1t = this.Entity.GetComponent(0);
+        this.inn = this.Entity.GetComponent(209), this.u1t = this.Entity.GetComponent(0);
         var t = this.u1t.GetEntityEnterComponentState();
         if (void 0 !== t) switch (t) {
             case Protocol_1.Aki.Protocol.U3s.Proto_NotUnlock:

@@ -21,7 +21,7 @@ const cpp_1 = require("cpp"),
     INTERACT_LOGIC_OFFSET = 100;
 let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Can = void 0, this.vhn = !1, this.Mhn = !1, this.Ehn = !1, this.NearbyEnable = !1, this.Shn = !1, this.yhn = void 0, this.rzr = void 0, this.ConfigId = -0, this.Ihn = void 0, this.H3f = new Map, this.iOu = new Map, this.rOu = new Set, this.Thn = void 0, this.Lhn = void 0, this.vzr = () => {
+        super(...arguments), this.Can = void 0, this.vhn = !1, this.Mhn = !1, this.Ehn = !1, this.NearbyEnable = !1, this.Shn = !1, this.yhn = void 0, this.rzr = void 0, this.ConfigId = -0, this.Ihn = void 0, this.j3f = new Map, this.iOu = new Map, this.rOu = new Set, this.Thn = void 0, this.Lhn = void 0, this.vzr = () => {
             this.Shn && (this.Shn = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveNearbyTrackRange, this.Entity))
         }, this.Rhn = t => {
             this.NearbyEnable = t, this.Shn = !1
@@ -47,8 +47,8 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
         }, void 0, void 0, e, i)
     }
     SetInteractRangeWithTags(t, e, i = 0, n = void 0, s = void 0, h = void 0) {
-        if (this.rzr.SetLogicRange(Math.max(e + INTERACT_LOGIC_OFFSET, i) + (n ? n.Size() : 0)), this.H3f.has(t)) {
-            const o = this.H3f.get(t);
+        if (this.rzr.SetLogicRange(Math.max(e + INTERACT_LOGIC_OFFSET, i) + (n ? n.Size() : 0)), this.j3f.has(t)) {
+            const o = this.j3f.get(t);
             void o.UpdateDistance(e, 0 === i ? e : i)
         } else {
             const o = this.rzr.CreatePerceptionEvent(e, this.Entity?.GameBudgetManagedToken, () => {
@@ -56,7 +56,7 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
             }, () => {
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "离开Tag交互范围", ["EntityId", this.Entity.Id], ["TagId", t]), h && h()
             }, void 0, void 0, i, n);
-            this.H3f.set(t, o)
+            this.j3f.set(t, o)
         }
     }
     SetOffsetOptionInteractRange(t, e, i = 0, n = void 0, s = void 0, h = void 0) {
@@ -103,7 +103,7 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
         }, void 0, () => this.NearbyEnable, e), this.rzr.SetLogicRange(t), this.rzr.SetLogicRange(e + DISTANCE_OFFSET)), !0
     }
     OnEnd() {
-        return this.Shn && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveNearbyTrack, this.Entity), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange, this.vzr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnUpdateNearbyEnable, this.Rhn), this.Ihn = void 0, this.Thn = void 0, this.Lhn = void 0, this.H3f.clear(), this.yhn.Empty(), !0
+        return this.Shn && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveNearbyTrack, this.Entity), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange, this.vzr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnUpdateNearbyEnable, this.Rhn), this.Ihn = void 0, this.Thn = void 0, this.Lhn = void 0, this.j3f.clear(), this.yhn.Empty(), !0
     }
     GetDebugString() {
         let t = "";

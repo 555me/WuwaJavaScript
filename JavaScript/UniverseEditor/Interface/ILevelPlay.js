@@ -6,7 +6,7 @@ function isRollBlockWalkableGrid(e) {
 }
 Object.defineProperty(exports, "__esModule", {
         value: !0
-    }), exports.EFindSunSpiritGridState = exports.EFindSunSpiritGridType = exports.ERollBlockHintStepType = exports.ERollBlockLayType = exports.ERollBlockItemType = exports.ERollBlockBlockType = exports.isRollBlockWalkableGrid = exports.ERollBlockGridType = exports.EMonsterSourceType = exports.ETrapDefenseSpawnMonsterCondition = exports.ELevelPlayInfoMappingType = exports.decisionBtTypeNameMap = exports.levelPlayTypeNameMap = exports.ELevelPlayInteractResetTime = exports.ELevelPlayExploratoryCheckTiming = void 0,
+    }), exports.twoDimensionLevelTypeNames = exports.EFindSunSpiritGridState = exports.EFindSunSpiritGridType = exports.ERollBlockHintStepType = exports.ERollBlockLayType = exports.ERollBlockItemType = exports.ERollBlockBlockType = exports.isRollBlockWalkableGrid = exports.ERollBlockGridType = exports.EMonsterSourceType = exports.ETrapDefenseSpawnMonsterCondition = exports.ELevelPlayInfoMappingType = exports.decisionBtTypeNameMap = exports.levelPlayTypeNameMap = exports.ELevelPlayInteractResetTime = exports.ELevelPlayExploratoryCheckTiming = void 0,
     function(e) {
         e[e.OnCompletion = 0] = "OnCompletion"
     }(ELevelPlayExploratoryCheckTiming = exports.ELevelPlayExploratoryCheckTiming || (exports.ELevelPlayExploratoryCheckTiming = {})),
@@ -59,5 +59,7 @@ Object.defineProperty(exports, "__esModule", {
     }(EFindSunSpiritGridType = exports.EFindSunSpiritGridType || (exports.EFindSunSpiritGridType = {})),
     function(e) {
         e[e.Virtual = 0] = "Virtual", e[e.Physical = 1] = "Physical"
-    }(EFindSunSpiritGridState = exports.EFindSunSpiritGridState || (exports.EFindSunSpiritGridState = {}));
+    }(EFindSunSpiritGridState = exports.EFindSunSpiritGridState || (exports.EFindSunSpiritGridState = {})), exports.twoDimensionLevelTypeNames = {
+        marble: "弹珠关卡"
+    };
 //# sourceMappingURL=ILevelPlay.js.map

@@ -30,17 +30,17 @@ class ConcomitantWeaponHelper {
             if (o && 0 !== o.length) {
                 var r = e.GetComponent(86);
                 if (r)
-                    for (const t of o) this.Opg(t, r)
+                    for (const t of o) this.Gpg(t, r)
             }
         }
     }
-    static Opg(e, o) {
+    static Gpg(e, o) {
         var r, t = ModelManager_1.ModelManager.CreatureModel?.GetEntity(e);
-        t?.Valid && t.Entity && (r = t.Entity.GetComponent(3)) && (t = this.GetConcomitantWeaponSubMeshNames(t.Entity)) && (this.qpg(r, o, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 28, "同步武器到伴生物完成", ["concomitantServerId", e])
+        t?.Valid && t.Entity && (r = t.Entity.GetComponent(3)) && (t = this.GetConcomitantWeaponSubMeshNames(t.Entity)) && (this.Opg(r, o, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 28, "同步武器到伴生物完成", ["concomitantServerId", e])
     }
-    static qpg(e, o, r) {
+    static Opg(e, o, r) {
         var t = e.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass()),
-            a = this.Gpg(o),
+            a = this.Fpg(o),
             i = o.GetWeaponMesh();
         for (const s of r)
             if (s && "" !== s) {
@@ -58,11 +58,11 @@ class ConcomitantWeaponHelper {
                         if (i.CharacterWeapons[e].Mesh.GetName() === s) {
                             o = a[e];
                             break
-                        } o && this.Fpg(r, o)
+                        } o && this.Npg(r, o)
                 }
             }
     }
-    static Fpg(a, e) {
+    static Npg(a, e) {
         const i = ModelUtil_1.ModelUtil.GetModelConfig(e);
         i ? ResourceSystem_1.ResourceSystem.LoadAsync(i.网格体.ToAssetPathName(), UE.SkeletalMesh, e => {
             if (e && a) {
@@ -79,7 +79,7 @@ class ConcomitantWeaponHelper {
             }
         }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 28, "武器模型配置不存在", ["modelId", e])
     }
-    static Gpg(e) {
+    static Fpg(e) {
         var o = e.ActorComp?.CreatureData.GetWeaponSkinId() ?? 0;
         return 0 < o ? ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(o).Models : e.WeaponEquipInfo?.WeaponConfig?.Models ?? []
     }

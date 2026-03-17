@@ -36,7 +36,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     TARGET_ITEM_SHOW_TYPE = 41;
 class SceneGameplayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA {
     constructor() {
-        super(...arguments), this.Ymt = void 0, this.u2o = void 0, this.O2o = void 0, this.k2o = void 0, this.F2o = void 0, this.V2o = void 0, this.IRe = void 0, this.U2o = void 0, this.rFo = void 0, this.nFo = !1, this.h1d = !1, this.zpf = void 0, this.mji = () => {
+        super(...arguments), this.Ymt = void 0, this.u2o = void 0, this.O2o = void 0, this.k2o = void 0, this.F2o = void 0, this.V2o = void 0, this.IRe = void 0, this.U2o = void 0, this.rFo = void 0, this.nFo = !1, this.h1d = !1, this.cvf = void 0, this.mji = () => {
             HelpController_1.HelpController.OpenHelpById(HELP_ID)
         }, this.XDu = () => {
             this.jbf() ? HelpController_1.HelpController.OpenHelpById(HELP_ID_VISION_SETTLEMENT) : HelpController_1.HelpController.OpenHelpById(HELP_ID_2)
@@ -60,7 +60,7 @@ class SceneGameplayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryU
         this.U2o = new TipsListView_1.TipsListView, this.U2o.Initialize(this.GetVerticalLayout(5)), super.OnStart()
     }
     OnBeforeDestroy() {
-        this.U2o.Clear(), this.rFo = void 0, this.O2o && (this.AddChild(this.O2o), this.O2o = void 0), this.k2o && (this.AddChild(this.k2o), this.k2o = void 0), this.zpf && (this.AddChild(this.zpf), this.zpf = void 0), this.F2o = void 0, this.V2o = void 0, this.cG(), ModelManager_1.ModelManager.CalabashModel.ClearOnlyShowData(), super.OnBeforeDestroy()
+        this.U2o.Clear(), this.rFo = void 0, this.O2o && (this.AddChild(this.O2o), this.O2o = void 0), this.k2o && (this.AddChild(this.k2o), this.k2o = void 0), this.cvf && (this.AddChild(this.cvf), this.cvf = void 0), this.F2o = void 0, this.V2o = void 0, this.cG(), ModelManager_1.ModelManager.CalabashModel.ClearOnlyShowData(), super.OnBeforeDestroy()
     }
     OnShowWorldMapSecondaryUi(e) {
         e ? (this.u2o = e, this.LayoutContext.MarkItem = e, this.SetSpriteByPath(this.u2o.IconPath, this.GetSprite(0), !1), this.Ymt = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e.MarkConfig.RelativeId), this.Ymt || (this.Ymt = new LevelPlay_1.LevelPlayInfo(e.MarkConfig.RelativeId), this.Ymt.InitConfig()), this.IRe = void 0, this.nFo = 1 === this.u2o?.MarkConfig?.RelativeSubType || 2 === this.u2o?.MarkConfig?.RelativeSubType, this.SHe(), this.l_i(), this.hFo()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 17, "玩法弹窗打开错误，地图标记不存在")
@@ -89,8 +89,8 @@ class SceneGameplayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryU
         this.GetItem(12).SetUIActive(e.IsOccupied), e.IsOccupied && (e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e.QuestId), e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e.TreeConfigId), e = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Quest_Require_Note") ?? "", e.Name), this.GetText(13).SetText(e)), this.GetItem(17).SetUIActive(1 === this.u2o.MarkConfig.RelativeSubType)
     }
     InitRewards() {
-        var [e, i, t, r, a] = MapHelper_1.MapHelper.GetDoubleRestAndMaxTimes(this.u2o), t = (e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), r, i, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(42), a), this.GetText(42).SetUIActive(e)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(42), "Double_reward_tips_02"), this.GetItem(19).SetUIActive(e), this.O2o || (r = this.GetItem(8).GetOwner(), i = this.GetVerticalLayout(7).RootUIComp, this.k2o = new SceneGameplayTipGrid_1.SceneGameplayTipGrid, this.k2o.Initialize(LguiUtil_1.LguiUtil.DuplicateActor(r, i)), this.O2o = new SceneGameplayTipGrid_1.SceneGameplayTipGrid, this.O2o.Initialize(LguiUtil_1.LguiUtil.DuplicateActor(r, i)), this.O2o.OnClickPreviewCall = this.aFo, this.zpf = new SceneGameplayTipGrid_1.SceneGameplayTipGridMonster, this.zpf.Initialize(LguiUtil_1.LguiUtil.DuplicateActor(r, i))), ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel), a = (this.k2o?.SetBtnPreviewVisible(!1), this.O2o.SetBtnPreviewVisible(this.nFo), this.Ymt.IsFirstPass);
-        a ? this.K2o(this.k2o, void 0, 0, "") : this.K2o(this.k2o, this.V2o, t, "FirstReward"), this.K2o(this.O2o, this.F2o, t, "ProbReward", e), this.Jpf()
+        var [e, i, t, r, a] = MapHelper_1.MapHelper.GetDoubleRestAndMaxTimes(this.u2o), t = (e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), r, i, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(42), a), this.GetText(42).SetUIActive(e)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(42), "Double_reward_tips_02"), this.GetItem(19).SetUIActive(e), this.O2o || (r = this.GetItem(8).GetOwner(), i = this.GetVerticalLayout(7).RootUIComp, this.k2o = new SceneGameplayTipGrid_1.SceneGameplayTipGrid, this.k2o.Initialize(LguiUtil_1.LguiUtil.DuplicateActor(r, i)), this.O2o = new SceneGameplayTipGrid_1.SceneGameplayTipGrid, this.O2o.Initialize(LguiUtil_1.LguiUtil.DuplicateActor(r, i)), this.O2o.OnClickPreviewCall = this.aFo, this.cvf = new SceneGameplayTipGrid_1.SceneGameplayTipGridMonster, this.cvf.Initialize(LguiUtil_1.LguiUtil.DuplicateActor(r, i))), ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel), a = (this.k2o?.SetBtnPreviewVisible(!1), this.O2o.SetBtnPreviewVisible(this.nFo), this.Ymt.IsFirstPass);
+        a ? this.K2o(this.k2o, void 0, 0, "") : this.K2o(this.k2o, this.V2o, t, "FirstReward"), this.K2o(this.O2o, this.F2o, t, "ProbReward", e), this.dvf()
     }
     K2o(e, r, a, i, s = !1) {
         if (r) {
@@ -142,9 +142,9 @@ class SceneGameplayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryU
             e = t < TimeUtil_1.TimeUtil.Minute ? "" + Math.floor(t) + ConfigManager_1.ConfigManager.TextConfig.GetTextById("Second") : t < TimeUtil_1.TimeUtil.Hour ? "" + Math.floor(t / TimeUtil_1.TimeUtil.Minute) + ConfigManager_1.ConfigManager.TextConfig.GetTextById("Minute") : "" + Math.floor(t / TimeUtil_1.TimeUtil.Hour) + ConfigManager_1.ConfigManager.TextConfig.GetTextById("Hour"), this.rFo?.SetRightText(e), void 0 === this.IRe && this.tGo()
         }
     }
-    Jpf() {
+    dvf() {
         if (this.jbf()) {
-            this.zpf?.SetUiActive(!0);
+            this.cvf?.SetUiActive(!0);
             var e = this.Ymt?.Children ?? [],
                 i = new Map;
             for (const a of e) {
@@ -166,8 +166,8 @@ class SceneGameplayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryU
                 }
             }
             e = new Map(Array.from(i.entries()).sort((e, i) => i[0].Rarity - e[0].Rarity).map(([e, i]) => [e.ItemId, i]));
-            this.zpf?.Refresh(e, "GuaiWuJuLuo_MonInfo", !0, !1, !1)
-        } else this.zpf?.SetUiActive(!1)
+            this.cvf?.Refresh(e, "GuaiWuJuLuo_MonInfo", !0, !1, !1)
+        } else this.cvf?.SetUiActive(!1)
     }
     tGo() {
         this.rFo?.SetActive(!0), this.IRe = TimerSystem_1.TimerSystem.Forever(() => {

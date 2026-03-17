@@ -29,7 +29,7 @@ let BaseFrozenComponent = class BaseFrozenComponent extends EntityComponent_1.En
         return this.Ibr && (this.Ibr.EndTask(), this.Ibr = void 0), this.Tbr && (this.Tbr.EndTask(), this.Tbr = void 0), !0
     }
     Ubr() {
-        var t = this.Entity.CheckGetComponent(217);
+        var t = this.Entity.CheckGetComponent(218);
         this.Ibr = t.ListenForTagAddOrRemove(2118071836, this.Lbr)
     }
     AddTimeScaleByBuff(t, e, i, s, o) {

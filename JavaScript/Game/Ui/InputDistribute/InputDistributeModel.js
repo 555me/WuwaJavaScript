@@ -45,10 +45,20 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
             if (t.OnRefresh()) return
     }
     udr() {
-        for (var [t, i] of InputDistributeDefine_1.actionTagMap) this.gdr(t, i)
+        var t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllActionMappingConfig();
+        if (t)
+            for (const i of t) this.gdr(i.ActionName, i.InputTag);
+        t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllCombinationActionConfig();
+        if (t)
+            for (const e of t) this.gdr(e.ActionName, e.InputTag)
     }
     cdr() {
-        for (var [t, i] of InputDistributeDefine_1.axisTagMap) this.fdr(t, i)
+        var t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllAxisMappingConfig();
+        if (t)
+            for (const i of t) this.fdr(i.AxisName, i.InputTag);
+        t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllCombinationAxisConfig();
+        if (t)
+            for (const e of t) this.fdr(e.AxisName, e.InputTag)
     }
     mdr() {
         for (var [t, i] of InputDistributeDefine_1.touchTagMap) this.pdr(t, i)
@@ -150,8 +160,8 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
         e ? e.UnBindActionIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "取消绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
     }
     gdr(t, i) {
-        i = new InputActionHandle_1.InputActionHandle(i, t);
-        return this.idr.set(t, i), i
+        var e = this.idr.get(t);
+        return e || (e = new InputActionHandle_1.InputActionHandle(i, t), this.idr.set(t, e)), e
     }
     Mdr(t) {
         return this.idr.get(t)
@@ -197,8 +207,8 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
         for (const e of t) this.UnBindTouch(e, i)
     }
     fdr(t, i) {
-        i = new InputAxisHandle_1.InputAxisHandle(i, t);
-        return this.odr.set(t, i), i
+        var e = this.odr.get(t);
+        return e || (e = new InputAxisHandle_1.InputAxisHandle(i, t), this.odr.set(t, e)), e
     }
     ydr(t) {
         return this.odr.get(t)
@@ -320,8 +330,8 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
             if (i) {
                 var n = [];
                 for (const r of this.Ymr) r.MatchTag(e.TagName) && n.push(r);
-                for (const u of n) {
-                    var s = this.Ymr.indexOf(u);
+                for (const o of n) {
+                    var s = this.Ymr.indexOf(o);
                     s < 0 || this.Ymr.splice(s, 1)
                 }
             } else {
@@ -381,7 +391,12 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
         return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag, this.Ymr)
     }
     GetActionInputDistributeTagName(t) {
-        return InputDistributeDefine_1.actionTagMap.get(t)
+        t = this.Mdr(t);
+        if (t) return t.GetInputDistributeTag()
+    }
+    GetAxisInputDistributeTagName(t) {
+        t = this.ydr(t);
+        if (t) return t.GetInputDistributeTag()
     }
 }
 exports.InputDistributeModel = InputDistributeModel;

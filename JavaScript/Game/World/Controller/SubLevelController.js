@@ -38,10 +38,10 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
         return this.$Er?.Clear(), this.$Er = void 0, e
     }
     static OnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(18686, SubLevelController.b0r), Net_1.Net.Register(29138, SubLevelController.q0r)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(15643, SubLevelController.b0r), Net_1.Net.Register(20485, SubLevelController.q0r)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(18686), Net_1.Net.UnRegister(29138), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(15643), Net_1.Net.UnRegister(20485), super.OnUnRegisterNetEvent()
     }
     static RegisterAssistant() {
         this.AddAssistant(0, new SubLevelVisibleAssistant_1.SubLevelVisibleAssistant)

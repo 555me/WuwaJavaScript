@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WorldMapSecondaryUiLayoutHelper = void 0;
 const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
+    IAction_1 = require("../../../../../UniverseEditor/Interface/IAction"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
@@ -83,12 +84,15 @@ class WorldMapSecondaryUiLayoutHelper {
         t.DownStateIcon.SetUIActive(a), a && t.SetSpriteByPathAction(e, t.DownStateIcon, !1)
     }
     static UpdateAutoPilotState(t) {
-        var e, a, r = t.LayoutContext.MarkItem;
-        r && (a = ControllerHolder_1.ControllerHolder.AutoPilotController.GetAutoPilotAreaId(r.WorldPosition, r.MapId), this.d9m(t, a)) && ((a = 0 !== (e = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotAreaId) && e === a) || (t.LayoutContext.MapTipsActivateTipPanel?.SetUiActive(!0), t.LayoutContext.MapTipsActivateTipPanel?.SetActivatedTip(0 === e ? "AutoPilot_AreaNotSupported" : "AutoPilot_AreaIsolatedTips", !1)), t.UpdateAutoPilotNavBtn(r.IsAutoPilotTracked, a), t.SetDownStateBtnRootActive(!r.IsAutoPilotTracked), t.RefreshAutoPilotTrackBtnGroup(r.IsAutoPilotTracked))
+        var e, a, r, o = t.LayoutContext.MarkItem;
+        o && (a = ControllerHolder_1.ControllerHolder.AutoPilotController.GetAutoPilotAreaId(o.WorldPosition, o.MapId), this.d9m(t, a)) && (a = 0 !== (e = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotAreaId) && e === a, r = ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(IAction_1.EExploreSkillType.MotorcycleCruise), a ? r || (t.LayoutContext.MapTipsActivateTipPanel?.SetUiActive(!0), t.LayoutContext.MapTipsActivateTipPanel?.SetActivatedTip("AutoPilot_NavigationForbidden", !1)) : (t.LayoutContext.MapTipsActivateTipPanel?.SetUiActive(!0), t.LayoutContext.MapTipsActivateTipPanel?.SetActivatedTip(0 === e ? "AutoPilot_AreaNotSupported" : "AutoPilot_AreaIsolatedTips", !1)), t.UpdateAutoPilotNavBtn(o.IsAutoPilotTracked, a && r), t.SetDownStateBtnRootActive(!o.IsAutoPilotTracked), t.RefreshAutoPilotTrackBtnGroup(o.IsAutoPilotTracked))
     }
     static d9m(t, e) {
         let a = !0;
-        return !t.LayoutContext.GetIsConfirmBtnActive() && t.LayoutContext.TrackButtonItem.IsUiActiveInHierarchy() || (a = !1), 0 === e && (a = !1), t.SetAutoPilotNavBtnActive(a), a
+        !t.LayoutContext.GetIsConfirmBtnActive() && t.LayoutContext.TrackButtonItem.IsUiActiveInHierarchy() || (a = !1), 0 === e && (a = !1);
+        e = t.LayoutContext.MarkItem;
+        const r = e.InstanceDungeonId ?? 0;
+        return 0 === r || (ConfigManager_1.ConfigManager.MapConfig.GetMapRoadWaysByMapId(e.MapId) ?? []).some(t => t.ShowDungeonList.includes(r)) || (a = !1), t.SetAutoPilotNavBtnActive(a), a
     }
 }
 exports.WorldMapSecondaryUiLayoutHelper = WorldMapSecondaryUiLayoutHelper;

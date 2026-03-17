@@ -52,7 +52,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
         return !0
     }
     HZo() {
-        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()), this.OZo = this.MZo.Entity.GetComponent(3), this.kZo = this.MZo.Entity.GetComponent(43), this.aer = this.MZo.Entity.GetComponent(217), this.KZo = this.MZo.Entity.GetComponent(185), this.fAr = this.MZo.Entity.GetComponent(21), !0)
+        return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !!this.MZo.IsInit && !this.MZo.Entity.Active && (this.oMt = PhantomUtil_1.PhantomUtil.GetVisionData(this.VisionComponent.GetVisionId()), this.OZo = this.MZo.Entity.GetComponent(3), this.kZo = this.MZo.Entity.GetComponent(43), this.aer = this.MZo.Entity.GetComponent(218), this.KZo = this.MZo.Entity.GetComponent(185), this.fAr = this.MZo.Entity.GetComponent(21), !0)
     }
     her() {
         return this.oMt.空中能否释放 && this.GameplayTagComponent.HasTag(40422668)

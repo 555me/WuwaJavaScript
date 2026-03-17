@@ -229,7 +229,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     OnStart() {
         super.OnStart(), AoiController_1.AoiController.AddMonsterSizeTag(this.Entity);
         var t, e = this.Actor;
-        return this.DebugMovementComp = this.Entity.GetComponent(31), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(217)?.AddTag(t), GlobalData_1.GlobalData.BpFightManager.添加Debug的对象(this.Actor), this.uFr(), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss, this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation, this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
+        return this.DebugMovementComp = this.Entity.GetComponent(31), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(218)?.AddTag(t), GlobalData_1.GlobalData.BpFightManager.添加Debug的对象(this.Actor), this.uFr(), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss, this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation, this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate() {
         var t = this.Entity.GetComponent(0).ActorVisible;
@@ -487,7 +487,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     mFr() {
         var t = this.Entity.GetComponent(0)?.GetEntityType();
         if (Protocol_1.Aki.Protocol.kks.Proto_Monster === t) {
-            var e = this.Entity.GetComponent(217);
+            var e = this.Entity.GetComponent(218);
             if (this.LockOnConfig?.IsOpened) {
                 CharacterLockOnComponent_1.CharacterLockOnComponent.EnhancedEntityIds.add(this.Entity.Id);
                 for (const s of BaseLockOnComponent_1.lockOnEnhancedTags) e?.AddTag(s)
@@ -665,6 +665,9 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
             default:
                 return
         }
+    }
+    get ActorLocationProxy() {
+        return this.IsChangingLocation ? this.CachedDesiredActorLocation : (this.CachedLocationTime < Time_1.Time.Frame && this.ActorInternal?.IsValid() && (this.CachedLocationTime = Time_1.Time.Frame, this.MoveComp?.ResetCharTraceHeight(), this.SetCachedActorLocationWritable(!0), this.CachedActorLocation.FromUeVector(this.ActorInternal.D_GetTransformWithUpdate().GetLocation()), this.SetCachedActorLocationWritable(!1)), this.CachedActorLocation)
     }
 };
 CharacterActorComponent.az = Quat_1.Quat.Create(), CharacterActorComponent.pFr = Stats_1.Stat.Create("OnHitEffectLoaded"), CharacterActorComponent.d6 = void 0, CharacterActorComponent.Lz = Vector_1.Vector.Create(), CharacterActorComponent = CharacterActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(3)], CharacterActorComponent), exports.CharacterActorComponent = CharacterActorComponent;

@@ -13,7 +13,7 @@ class BulletLogicSuiGuang extends BulletLogicController_1.BulletLogicController 
         super(t, l), this.a7o = this.Bullet.GetBulletInfo(), this.h7o = t
     }
     BulletLogicAction(t = void 0) {
-        t instanceof BulletHitActorData_1.BulletHitActorData && (this.h7o.IncludeBullet ? t.Entity instanceof BulletEntity_1.BulletEntity && t.Entity.GetBulletInfo().HasTag(this.h7o.NeedTag) && this.K7o(this.h7o.NewBulletId, t.Entity.Id) : t.Entity?.GetComponent(0)?.IsRole() && t.Entity.GetComponent(217)?.HasTag(this.h7o.NeedTag.TagId) && this.K7o(this.h7o.NewBulletId, t.Entity.Id))
+        t instanceof BulletHitActorData_1.BulletHitActorData && (this.h7o.IncludeBullet ? t.Entity instanceof BulletEntity_1.BulletEntity && t.Entity.GetBulletInfo().HasTag(this.h7o.NeedTag) && this.K7o(this.h7o.NewBulletId, t.Entity.Id) : t.Entity?.GetComponent(0)?.IsRole() && t.Entity.GetComponent(218)?.HasTag(this.h7o.NeedTag.TagId) && this.K7o(this.h7o.NewBulletId, t.Entity.Id))
     }
     K7o(t, l) {
         var e = this.Bullet.GetComponent(180).ActorTransform;

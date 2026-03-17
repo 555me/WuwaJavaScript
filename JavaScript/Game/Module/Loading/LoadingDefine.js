@@ -26,6 +26,10 @@ Object.defineProperty(exports, "__esModule", {
         WorldSubType: 2,
         View: "Spring26LoadingView",
         IgnoreExitLoading: !0
+    }],
+    [47, {
+        View: "WheelTowerLoadingView",
+        IgnoreExitLoading: !0
     }]
 ]);
 //# sourceMappingURL=LoadingDefine.js.map

@@ -20,9 +20,9 @@ class PhantomArenaHandCardProxy {
     }
     PointerEnterCard(t) {}
     PointerDownCard(t, i) {
-        this.WD_ = this.eEg(t), this.WD_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "按下手牌"), this.wi1.RecordLastDragPos(i.pointerPosition))
+        this.WD_ = this.tEg(t), this.WD_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "按下手牌"), this.wi1.RecordLastDragPos(i.pointerPosition))
     }
-    eEg(t) {
+    tEg(t) {
         return !this.IsInCardTween && (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.HasBattleCardByCardId(t) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "场上存在相同卡牌id时不允许操作"), !1) : this.Area.IsCanDragCard(t))
     }
     PointerBeginDrag(t, i) {
@@ -55,7 +55,7 @@ class PhantomArenaHandCardProxy {
     QX1() {
         this.Area.FunctionalArea.CheckSettingCardPosition(this.wi1) && this.wi1.PlayStateSequence("UseToSele")
     }
-    V4g() {
+    T5g() {
         this.wi1.PlayStateSequence("UseClose")
     }
     CheckCardOutHandArea() {
@@ -171,7 +171,7 @@ class PhantomArenaHandCardProxy {
             LocationCurveY: this.Area.RecycleCurve,
             DurationTime: PhantomArenaDefine_1.PLAY_MOVE_DURATION
         };
-        this.wi1.PlayLocationByItem(this.wi1.GetOriginalItem(), t, e), this.wi1.PlaySequenceWithoutStop("DragUpHandtoTable"), this.V4g(), await i.Promise
+        this.wi1.PlayLocationByItem(this.wi1.GetOriginalItem(), t, e), this.wi1.PlaySequenceWithoutStop("DragUpHandtoTable"), this.T5g(), await i.Promise
     }
     SetCardSelectedState(t) {
         t ? (this.XGu = this.AreaItem.GetOriginalItem().GetHierarchyIndex(), this.AreaItem.GetOriginalItem().SetAsLastHierarchy(), this.wi1.SetSelectedState(!0)) : (-1 !== this.XGu && (this.AreaItem.GetOriginalItem().SetHierarchyIndex(this.XGu), this.XGu = -1), this.wi1.SetSelectedState(!1))

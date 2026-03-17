@@ -72,5 +72,5 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
         }
     }
 };
-BatchBulletCasterComponent = BatchBulletCasterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(286)], BatchBulletCasterComponent), exports.BatchBulletCasterComponent = BatchBulletCasterComponent;
+BatchBulletCasterComponent = BatchBulletCasterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], BatchBulletCasterComponent), exports.BatchBulletCasterComponent = BatchBulletCasterComponent;
 //# sourceMappingURL=BatchBulletCasterComponent.js.map

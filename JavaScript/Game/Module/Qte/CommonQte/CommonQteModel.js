@@ -178,7 +178,7 @@ class CommonQteModel extends ModelBase_1.ModelBase {
     }
     LoadQteResource(e) {
         var t, o;
-        return this.Dod?.has(e) ? [] : (t = [], (o = this.GetQteIconPath(e)) && t.push(this.xod(e, o)), (o = this.GetQteScreenEffectPath(e, 1)) && t.push(this.Uod(e, o)), (o = this.GetQteScreenEffectPath(e, 2)) && t.push(this.Bod(e, o)), (o = this.GetQteCameraShakePath(e)) && t.push(this.kod(e, o)), (o = this.GetQteGamepadShakePath(e)) && t.push(this.XCg(e, o)), (o = this.GetQteScaleCurvePath(e)) && t.push(this.s3d(e, o)), t)
+        return this.Dod?.has(e) ? [] : (t = [], (o = this.GetQteIconPath(e)) && t.push(this.xod(e, o)), (o = this.GetQteScreenEffectPath(e, 1)) && t.push(this.Uod(e, o)), (o = this.GetQteScreenEffectPath(e, 2)) && t.push(this.Bod(e, o)), (o = this.GetQteCameraShakePath(e)) && t.push(this.kod(e, o)), (o = this.GetQteGamepadShakePath(e)) && t.push(this.KCg(e, o)), (o = this.GetQteScaleCurvePath(e)) && t.push(this.s3d(e, o)), t)
     }
     GetQteIconPath(t) {
         t = this.GetCommonQteConfig(t);
@@ -233,7 +233,7 @@ class CommonQteModel extends ModelBase_1.ModelBase {
             e ? ((t = this.GetQteResource(o, !0)) && (t.CameraShake = e), r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE震屏效果加载失败", ["path", n]), r.SetResult(!1))
         }, 100), r.Promise
     }
-    async XCg(o, n) {
+    async KCg(o, n) {
         const r = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.KuroForceFeedbackEffect, e => {
             var t;

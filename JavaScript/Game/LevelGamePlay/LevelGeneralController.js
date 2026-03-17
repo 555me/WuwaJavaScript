@@ -64,9 +64,8 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase {
             this.PUe.set(e, s);
             let t = i;
             for (let e = i - 1; - 1 < e; e--) {
-                var l = n[e],
-                    a = EventTempData.Create();
-                a.EventType = l.Name || l.Params.constructor.name, a.EventParamsNew = l.Params, a.IsAsync = l.Async ?? !1, 1 === r.Type && (a.EventEntityId = r.EntityId), a.Context = r, a.ActionIndex = --t, a.ActionId = l.ActionId ?? 0, s.push(a)
+                var l, a = n[e];
+                a.Disabled ? --t : Info_1.Info.IsPlayInEditor && a.EdLocalDisabled ? --t : ((l = EventTempData.Create()).EventType = a.Name || a.Params.constructor.name, l.EventParamsNew = a.Params, l.IsAsync = a.Async ?? !1, 1 === r.Type && (l.EventEntityId = r.EntityId), l.Context = r, l.ActionIndex = --t, l.ActionId = a.ActionId ?? 0, s.push(l))
             }
             this.HandleNextAction(e)
         }
@@ -96,9 +95,9 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase {
             let t = this.PUe.get(v);
             if (t)
                 for (let e = s; e <= l; e++) {
-                    var h = r[e],
-                        _ = EventTempData.Create();
-                    _.EventType = h.Name || h.Params.constructor.name, _.EventParamsNew = h.Params, _.IsAsync = h.Async ?? !1, 1 === i.Type && (_.EventEntityId = i.EntityId), _.Context = i, _.ActionIndex = e, _.ActionId = h.ActionId ?? 0, _.SessionId = o, t[0]?.ActionIndex >= _.ActionIndex || t.unshift(_)
+                    var _ = r[e],
+                        h = EventTempData.Create();
+                    h.EventType = _.Name || _.Params.constructor.name, h.EventParamsNew = _.Params, h.IsAsync = _.Async ?? !1, 1 === i.Type && (h.EventEntityId = i.EntityId), h.Context = i, h.ActionIndex = e, h.ActionId = _.ActionId ?? 0, h.SessionId = o, t[0]?.ActionIndex >= h.ActionIndex || t.unshift(h)
                 } else {
                     t = new Array, this.PUe.set(v, t);
                     for (let e = l; e >= s; e--) {

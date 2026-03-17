@@ -13,19 +13,19 @@ class AndroidDiffPatchProcedure extends MobileDiffPatchProcedure_1.MobileDiffPat
             const c = UE.AndroidPermissionFunctionLibrary.AcquirePermissions(r),
                 n = (r, o) => {
                     c.OnPermissionsGrantedDynamicDelegate.Remove(n);
-                    var t = new Array,
-                        s = r.Num();
-                    for (let e = 0; e < s; e++) {
-                        var i = r.Get(e);
-                        o.Get(e) || t.push(i)
+                    var s = new Array,
+                        i = r.Num();
+                    for (let e = 0; e < i; e++) {
+                        var t = r.Get(e);
+                        o.Get(e) || s.push(t)
                     }
-                    e(t)
+                    e(s)
                 };
             c.OnPermissionsGrantedDynamicDelegate.Add(n)
         })
     }
     async RequestPermission() {
-        throw new Error("not implement")
+        throw new Error("ts android launcher req permission not implement")
     }
 }
 exports.AndroidDiffPatchProcedure = AndroidDiffPatchProcedure;

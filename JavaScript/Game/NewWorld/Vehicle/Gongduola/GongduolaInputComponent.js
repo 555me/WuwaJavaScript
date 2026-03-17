@@ -49,11 +49,11 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
         e >= this.MaxForwardThreshold && (i.X = t), s >= this.MaxRightThreshold && (i.Y = o), Info_1.Info.IsInGamepad() && i.Y * this.LastInput.Y < 0 && (i.Y = 0), this.LastInput.DeepCopy(i)
     }
     ExecuteSprint(t) {
-        this.Entity.GetComponent(260)?.TryEnterSprint()
+        this.Entity.GetComponent(261)?.TryEnterSprint()
     }
     ExecuteSkill(t) {
         t = t.IntValue;
-        210012 === t ? PhotographController_1.PhotographController.PhotographFastScreenShot() : t === SKILL_ID_RIDER_SHARING && (this.Entity.GetComponent(260)?.CheckIfCanRiderSharing() ? this.Entity.GetComponent(249)?.IsMoving ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ShipTogetherViewCanNotOpenWhenMoving") : UiManager_1.UiManager.OpenView("ShipTogetherView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_GongDuoLaCarpoolingForbid_Text"))
+        210012 === t ? PhotographController_1.PhotographController.PhotographFastScreenShot() : t === SKILL_ID_RIDER_SHARING && (this.Entity.GetComponent(261)?.CheckIfCanRiderSharing() ? this.Entity.GetComponent(250)?.IsMoving ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ShipTogetherViewCanNotOpenWhenMoving") : UiManager_1.UiManager.OpenView("ShipTogetherView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_GongDuoLaCarpoolingForbid_Text"))
     }
     AddBlockEvents() {
         super.AddBlockEvents(), this.TagEventSprint = this.AddBlockActionEvent(-1347413397, InputEnums_1.EInputAction.闪避), this.TagEventChangeRoll1 = this.AddBlockActionEvent(-1216591977, InputEnums_1.EInputAction.切换角色1), this.TagEventChangeRoll2 = this.AddBlockActionEvent(-1199814358, InputEnums_1.EInputAction.切换角色2), this.TagEventChangeRoll3 = this.AddBlockActionEvent(-1183036739, InputEnums_1.EInputAction.切换角色3)
@@ -65,5 +65,5 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
         super.InitPassengerInputForbidTagInfo(), this.PassengerInputForbidTagArray.push(-1216591977), this.PassengerInputForbidTagArray.push(-1199814358), this.PassengerInputForbidTagArray.push(-1183036739)
     }
 };
-GongduolaInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(261)], GongduolaInputComponent), exports.GongduolaInputComponent = GongduolaInputComponent;
+GongduolaInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(262)], GongduolaInputComponent), exports.GongduolaInputComponent = GongduolaInputComponent;
 //# sourceMappingURL=GongduolaInputComponent.js.map

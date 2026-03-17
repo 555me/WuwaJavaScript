@@ -191,7 +191,10 @@ Object.defineProperty(exports, "__esModule", {
         SystemModuleDataSyncComponent: void 0,
         ExhibitComponent: void 0,
         SlidePerformComponent: void 0,
-        TimeScheduleComponent: void 0
+        TimeScheduleComponent: void 0,
+        ProjectorComponent: void 0,
+        ProceduralMaterialComponent: void 0,
+        GameplayDataPersistenceComponent: void 0
     }, exports.componentInterfaceMap = exports.componentMap, exports.componentList = Object.keys(exports.componentInterfaceMap).sort(), exports.getComponent = getComponent, exports.getOriginalComponent = getOriginalComponent, exports.DEFAULT_INIT_SPEED = 150,
     function(o) {
         o.Npc = "Npc", o.LeisureInteraction = "LeisureInteraction"
@@ -243,7 +246,7 @@ Object.defineProperty(exports, "__esModule", {
         o.SequentialState = "SequentialState", o.ArbitraryState = "ArbitraryState"
     }(EEntityGroupFailureCondition = exports.EEntityGroupFailureCondition || (exports.EEntityGroupFailureCondition = {})),
     function(o) {
-        o.Normal = "Normal", o.MainStory = "MainStory"
+        o.Normal = "Normal", o.MainStory = "MainStory", o.PlantFlag = "PlantFlag"
     }(EPilotThrowPointVisualType = exports.EPilotThrowPointVisualType || (exports.EPilotThrowPointVisualType = {})),
     function(o) {
         o.LowAngle = "LowAngle", o.HighAngle = "HighAngle"

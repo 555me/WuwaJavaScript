@@ -11,7 +11,6 @@ const UE = require("ue"),
     Rotator_1 = require("../../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D"),
-    MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
@@ -31,7 +30,7 @@ const UE = require("ue"),
     MASK_AREA_MAX_Y = 400;
 class Joystick extends BattleChildView_1.BattleChildView {
     constructor() {
-        super(...arguments), this.H_t = void 0, this.WalkBgItem = void 0, this.RunBgItem = void 0, this.K_t = void 0, this.ITa = void 0, this.TTa = void 0, this.Q_t = Vector2D_1.Vector2D.Create(0, 0), this.CurrentJoystickType = 0, this.$_t = Vector_1.Vector.Create(), this.Y_t = Vector_1.Vector.Create(), this.J_t = Vector_1.Vector.Create(0, 0, 0), this.TargetVector = Vector_1.Vector.Create(0, 0, 0), this.Z_t = Rotator_1.Rotator.Create(), this.IsDynamicJoystick = !1, this.LTa = 0, this.JoystickTouchId = -1, this.eut = !1, this.R$e = void 0, this.tut = !1, this.iut = 500, this.out = 1e3, this.rut = 0, this.nut = Vector_1.Vector.Create(), this.sut = void 0, this.aut = 0, this.DTa = !1, this.JoystickVisible = !1, this.Luc = WALK_TO_RUN_RATE, this.p8g = 90, this.v8g = 145, this.hut = t => {
+        super(...arguments), this.H_t = void 0, this.WalkBgItem = void 0, this.RunBgItem = void 0, this.K_t = void 0, this.ITa = void 0, this.TTa = void 0, this.Q_t = Vector2D_1.Vector2D.Create(0, 0), this.CurrentJoystickType = 0, this.$_t = Vector_1.Vector.Create(), this.Y_t = Vector_1.Vector.Create(), this.J_t = Vector_1.Vector.Create(0, 0, 0), this.TargetVector = Vector_1.Vector.Create(0, 0, 0), this.Z_t = Rotator_1.Rotator.Create(), this.IsDynamicJoystick = !1, this.LTa = 0, this.JoystickTouchId = -1, this.eut = !1, this.R$e = void 0, this.tut = !1, this.iut = 500, this.out = 1e3, this.rut = 0, this.nut = Vector_1.Vector.Create(), this.sut = void 0, this.aut = 0, this.DTa = !1, this.JoystickVisible = !1, this.Luc = WALK_TO_RUN_RATE, this.hut = t => {
             this.lut(t) && this.IsDynamicJoystick && this.tut && InputDistributeController_1.InputDistributeController.IsAllowFightMoveInput() && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "动态摇杆开始拖动立即响应输入", ["Position", this.Y_t]), this._ut(this.Y_t))
         }, this.uut = t => {
             this.lut(t)
@@ -42,13 +41,13 @@ class Joystick extends BattleChildView_1.BattleChildView {
         }, this.mut = () => {
             this.dut()
         }, this.OnDynamicChanged = t => {
-            this.y8g(!0)
+            this.m7g(!0)
         }, this.UTa = () => {
             this.UpdateJoystickVisible()
         }
     }
     Initialize(t) {
-        super.Initialize(t), this.ParentUiItem = t, this.H_t = this.GetRootActor().GetComponentByClass(UE.UIDraggableComponent.StaticClass()), this.Ore(), this.WalkBgItem = this.GetSprite(0), this.RunBgItem = this.GetSprite(1), this.K_t = this.GetSprite(2), this.ITa = this.GetItem(3), this.TTa = this.GetItem(5), this.R$e = Global_1.Global.CharacterController, this.iut = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeMinLength"), this.out = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeJoystickSlideMinTime"), this.y8g(), this.LTa = CommonParamById_1.configCommonParamById.GetFloatConfig("MaskAreaEnableRootX"), this.p8g = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorJoyStickAngle1"), this.v8g = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorJoyStickAngle2")
+        super.Initialize(t), this.ParentUiItem = t, this.H_t = this.GetRootActor().GetComponentByClass(UE.UIDraggableComponent.StaticClass()), this.Ore(), this.WalkBgItem = this.GetSprite(0), this.RunBgItem = this.GetSprite(1), this.K_t = this.GetSprite(2), this.ITa = this.GetItem(3), this.TTa = this.GetItem(5), this.R$e = Global_1.Global.CharacterController, this.iut = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeMinLength"), this.out = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeJoystickSlideMinTime"), this.m7g(), this.LTa = CommonParamById_1.configCommonParamById.GetFloatConfig("MaskAreaEnableRootX")
     }
     ShowBattleVisibleChildView() {
         var t, i;
@@ -129,21 +128,13 @@ class Joystick extends BattleChildView_1.BattleChildView {
         t && (this.WalkBgItem.SetUIRelativeRotation(t), this.RunBgItem.SetUIRelativeRotation(t))
     }
     SetInputAxis(t, i) {
-        this.JoystickVisible && i && !t.Equality(Vector_1.Vector.ZeroVectorProxy) ? ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? this.SetMotorcycleInputAxis(t) : this.SetNormalInputAxis(t) : (i ? this.OnStandInTouch() : this.OnStand(), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "[CharacterInput]摇杆移回原位，开始进行调用InputController输入逻辑"), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 0), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, 0))
+        this.JoystickVisible && i && !t.Equality(Vector_1.Vector.ZeroVectorProxy) ? this.SetNormalInputAxis(t) : (i ? this.OnStandInTouch() : this.OnStand(), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "[CharacterInput]摇杆移回原位，开始进行调用InputController输入逻辑"), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 0), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, 0))
     }
     SetNormalInputAxis(t) {
         this.Q_t.X = t.X / JOYSTICK_RADIU, this.Q_t.Y = t.Y / JOYSTICK_RADIU, 1 < this.Q_t.SizeSquared() && this.Q_t.Normalize();
         var t = this.Q_t.X,
             i = this.Q_t.Y;
         Math.max(Math.abs(t), Math.abs(i)) > this.Luc ? this.OnRun() : this.OnWalk(), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "[CharacterInput]开始进行调用InputController输入逻辑", ["resultX", t], ["resultY", i]), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, t), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, i)
-    }
-    SetMotorcycleInputAxis(t) {
-        this.Q_t.X = t.X / JOYSTICK_RADIU, this.Q_t.Y = t.Y / JOYSTICK_RADIU;
-        let i = 0,
-            s = 0;
-        var t = this.Q_t.Size(),
-            e = Math.acos(MathCommon_1.MathCommon.Clamp(this.Q_t.Y / t, -1, 1)) * MathUtils_1.MathUtils.RadToDeg;
-        s = 1 < t ? 1 : t, e < this.v8g ? i = e < this.p8g ? e / this.p8g : 1 : (i = (180 - e) / (180 - this.v8g), s = -t), this.Q_t.X < 0 && (i = -i), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[摩托车]Joystick输入", ["resultX", i.toFixed(2)], ["resultY", s.toFixed(2)]), this.OnRun(), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, i), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, s)
     }
     OnWalk() {
         2 !== this.CurrentJoystickType && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "控制角色行走"), this.WalkBgItem.SetUIActive(!0), this.RunBgItem.SetUIActive(!1), this.CurrentJoystickType = 2)
@@ -157,7 +148,7 @@ class Joystick extends BattleChildView_1.BattleChildView {
     OnStandInTouch() {
         1 !== this.CurrentJoystickType && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "按下摇杆时控制角色站立"), this.K_t.SetUIActive(!0), 0 !== this.CurrentJoystickType && (this.WalkBgItem.SetUIActive(!1), this.RunBgItem.SetUIActive(!1)), this.CurrentJoystickType = 1)
     }
-    y8g(t = !1) {
+    m7g(t = !1) {
         var i = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
         let s = !1;
         s = (i.IsDriving && i.GetIsRoundJoystick() ? i : ModelManager_1.ModelManager.BattleUiModel).GetIsDynamicJoystick(), this.IsDynamicJoystick !== s && (this.IsDynamicJoystick = s, 0 <= this.JoystickTouchId && this.dut(), t) && !this.IsDynamicJoystick && (this.J_t.Set(0, 0, 0), this.Q_t.Set(this.J_t.X, this.J_t.Y), i = this.Q_t.ToUeVector2D(), this.WalkBgItem.SetAnchorOffset(i), this.RunBgItem.SetAnchorOffset(i), this.K_t.SetAnchorOffset(i))
@@ -169,7 +160,7 @@ class Joystick extends BattleChildView_1.BattleChildView {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(t, 12, i)
     }
     SetEnable(t) {
-        this.SetActive(t), t && this.y8g(!0)
+        this.SetActive(t), t && this.m7g(!0)
     }
     SetForbidMove(t) {}
 }

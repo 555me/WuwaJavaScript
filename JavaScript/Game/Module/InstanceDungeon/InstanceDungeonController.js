@@ -26,6 +26,7 @@ const ue_1 = require("ue"),
     ReconnectDefine_1 = require("../ReConnect/ReconnectDefine"),
     ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController"),
     SeamlessTravelDefine_1 = require("../SeamlessTravel/SeamlessTravelDefine"),
+    InstanceDungeonDefine_1 = require("./Define/InstanceDungeonDefine"),
     InstanceDungeonExitHandlerBase_1 = require("./Define/InstanceDungeonExitHandler/InstanceDungeonExitHandlerBase"),
     InstanceDungeonExitHandlerDefine_1 = require("./Define/InstanceDungeonExitHandler/InstanceDungeonExitHandlerDefine"),
     InstanceDungeonEntranceController_1 = require("./InstanceDungeonEntranceController");
@@ -37,17 +38,17 @@ class InstanceDungeonController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this.ohi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputDistribute, this.rhi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstResultNotify, this.nhi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoadingViewOnAfterShow, this.Hsl)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22326, InstanceDungeonController.shi), Net_1.Net.Register(24891, InstanceDungeonController.nhi), Net_1.Net.Register(26707, InstanceDungeonController.Xoh), Net_1.Net.Register(28971, InstanceDungeonController.pMl), Net_1.Net.Register(18599, InstanceDungeonController.IR1)
+        Net_1.Net.Register(15617, InstanceDungeonController.shi), Net_1.Net.Register(21469, InstanceDungeonController.nhi), Net_1.Net.Register(15878, InstanceDungeonController.Xoh), Net_1.Net.Register(20828, InstanceDungeonController.pMl), Net_1.Net.Register(28292, InstanceDungeonController.IR1)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22326), Net_1.Net.UnRegister(24891), Net_1.Net.UnRegister(26707), Net_1.Net.UnRegister(28971), Net_1.Net.UnRegister(18599)
+        Net_1.Net.UnRegister(15617), Net_1.Net.UnRegister(21469), Net_1.Net.UnRegister(15878), Net_1.Net.UnRegister(20828), Net_1.Net.UnRegister(28292)
     }
     static GetBeInviteOverdueTime(e) {
         return e ? (e.GetLimitTimestamp() - TimeUtil_1.TimeUtil.GetServerTimeStamp()) / WorldGlobal_1.ONE_SECOND_FOR_MILLISECOND : 0
     }
     static GetInstExchangeRewardRequest(e) {
         var n = new Protocol_1.Aki.Protocol.Kos;
-        n.Cal = e, Net_1.Net.Call(19091, n, e => {
+        n.Cal = e, Net_1.Net.Call(28064, n, e => {
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeScrollingTipsView(e.Q4n, []), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "10214" + Protocol_1.Aki.Protocol.Qos.name])
         })
     }
@@ -86,31 +87,31 @@ class InstanceDungeonController extends UiControllerBase_1.UiControllerBase {
         return 19 === n?.InstSubType || 20 === n?.InstSubType || 24 === n?.InstSubType || 21 === n?.InstSubType || 22 === n?.InstSubType || 25 === n?.InstSubType || 33 === n?.InstSubType || 42 === n?.InstSubType
     }
     static async PrewarTeamFightRequest(e, n, r = 0, o = 0, t, l) {
-        if (ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() && !InstanceDungeonController.CanTrialRoleEnterDungeon(r, e)) return ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText(), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit"), !1;
+        if (!InstanceDungeonController.SkipTrailRoleCheckEnterDungeon() && ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() && !InstanceDungeonController.CanTrialRoleEnterDungeon(r, e)) return ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText(), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit"), !1;
         if (ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) return ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip"), !1;
         if (this.IsForbidDungeon(e)) return ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip"), !1;
         InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity();
         var a = [];
         for (const _ of n) 0 !== _ && a.push(_);
         var i = Protocol_1.Aki.Protocol.Oos.create(),
-            e = (i.d5n = e, i.C5n = a, i.L9n = r, i.g5n = o, i.f5n = t, i.Tzs = l ?? [], i.$ah = ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText, i.eUc = ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue, BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "PreWarLeaveScene"), InstanceDungeonController.jsl = !0, await Net_1.Net.CallAsync(20400, i).finally(() => {
+            e = (i.d5n = e, i.C5n = a, i.L9n = r, i.g5n = o, i.f5n = t, i.Tzs = l ?? [], i.$ah = ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText, i.eUc = ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue, BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "PreWarLeaveScene"), InstanceDungeonController.jsl = !0, await Net_1.Net.CallAsync(23249, i).finally(() => {
                 BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "PreWarLeaveScene")
             }));
-        return ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText(), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17458, void 0, !0, InstanceDungeonController.Stc(e.Q4n)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeonFail, e.Q4n), !1) : (ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeon), !0)
+        return ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText(), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26800, void 0, !0, InstanceDungeonController.Stc(e.Q4n)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeonFail, e.Q4n), !1) : (ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeon), !0)
     }
     static async SingleInstReChallengeRequest() {
         if (ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip"), !1;
         InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity();
         var e = Protocol_1.Aki.Protocol.ins.create(),
-            e = (BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "SingleInstReChallengeRequest"), await Net_1.Net.CallAsync(26256, e).finally(() => {
+            e = (BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "SingleInstReChallengeRequest"), await Net_1.Net.CallAsync(23254, e).finally(() => {
                 BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "SingleInstReChallengeRequest")
             }));
-        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18100), !1) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeon), !0)
+        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18328), !1) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeon), !0)
     }
     static TeleportDungeonRequest(e, n = !0) {
         var r = Protocol_1.Aki.Protocol.oC_.create();
-        r.w5n = this.TeleportDungeonActionIncIdHandle, r.ORs = this.TeleportDungeonActionHostIdHandle, r.C5n = e, r.ybs = n, r.eUc = this.TeleportDungeonContinueLastInst, Net_1.Net.Call(26003, r, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17458)
+        r.w5n = this.TeleportDungeonActionIncIdHandle, r.ORs = this.TeleportDungeonActionHostIdHandle, r.C5n = e, r.ybs = n, r.eUc = this.TeleportDungeonContinueLastInst, Net_1.Net.Call(15803, r, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26800)
         }), ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = e, this.TeleportDungeonContinueLastInst = !1, this.TeleportDungeonActionHostIdHandle = 0, this.TeleportDungeonActionIncIdHandle = 0
     }
     static IsForbidDungeon(e) {
@@ -128,6 +129,10 @@ class InstanceDungeonController extends UiControllerBase_1.UiControllerBase {
         var n = ModelManager_1.ModelManager.InstanceDungeonModel.TrialRoleDungeonWhiteList;
         n.length = 0;
         for (const r of e) n.push(r)
+    }
+    static SkipTrailRoleCheckEnterDungeon() {
+        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
+        return !(e <= 0 || (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e), !InstanceDungeonDefine_1.trialRoleSkipCheckInstanceType.includes(e.InstSubType)))
     }
     static CanTrialRoleEnterDungeon(e, n) {
         if (e <= 0 || n <= 0) return !1;

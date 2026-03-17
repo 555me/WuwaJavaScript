@@ -11,7 +11,7 @@ const UE = require("ue"),
     CURVE_PATH = "/Game/Aki/UI/UIResources/UiFight/Curve/EnergyBar/Qianxiao/GearRollbackCurve.GearRollbackCurve";
 class SpecialEnergyBarQianXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.Rdt = void 0, this._ii = 0, this.DGm = !1, this.Nml = !1, this.xOm = .5, this.BOm = -1373839165, this.kOm = -1284882786, this.qOm = 1812379303, this.tSf = new UE.Color(255, 133, 246, 255), this.OOm = (t, i) => {
+        super(...arguments), this.Rdt = void 0, this._ii = 0, this.DGm = !1, this.Nml = !1, this.xOm = .5, this.BOm = -1373839165, this.kOm = -1284882786, this.qOm = 1812379303, this.gSf = new UE.Color(255, 133, 246, 255), this.OOm = (t, i) => {
             this.Owt(i ? 1 : 0, !1)
         }, this.GOm = (t, i) => {
             this.Owt(i ? 2 : 0, !1)
@@ -111,7 +111,7 @@ class SpecialEnergyBarQianXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         super.Tick(t), this.Rdt?.Tick(t), 1 === this._ii && this.PercentMachine.GetCurPercent() < this.xOm ? this.bMc(!0) : this.bMc(!1)
     }
     bMc(t) {
-        this.Nml !== t && ((this.Nml = t) ? this.PlayTweenAnim(19) : (this.StopTweenAnim(19), this.GetTexture(6)?.SetColor(this.tSf), this.GetTexture(24)?.SetAlpha(1)))
+        this.Nml !== t && ((this.Nml = t) ? this.PlayTweenAnim(19) : (this.StopTweenAnim(19), this.GetTexture(6)?.SetColor(this.gSf), this.GetTexture(24)?.SetAlpha(1)))
     }
     async NWr(i) {
         const s = new CustomPromise_1.CustomPromise;

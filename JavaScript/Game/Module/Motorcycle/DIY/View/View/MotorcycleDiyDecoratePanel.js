@@ -11,9 +11,9 @@ const UE = require("ue"),
     MotorcycleDiyDefine_1 = require("../../MotorcycleDiyDefine");
 class MotorcycleDiyDecoratePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Wyf = void 0, this.Qyf = () => {
+        super(...arguments), this.aSf = void 0, this.hSf = () => {
             return new MotorcycleDiyOutlookBoxItem_1.MotorcycleDiyOutlookBoxItem
-        }, this.Byf = () => {
+        }, this.Yyf = () => {
             ModelManager_1.ModelManager.MotorcycleDiyModel.ResetSelectedItemInfo();
             UiManager_1.UiManager.OpenView("MotorcycleDiyRootView", {
                 OpenTabView: "MotorcycleDiyDecorationTabView",
@@ -31,15 +31,15 @@ class MotorcycleDiyDecoratePanel extends UiPanelBase_1.UiPanelBase {
             [4, UE.UIItem],
             [5, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.Byf]
+            [0, this.Yyf]
         ]
     }
     OnStart() {
-        this.Wyf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.Qyf, this.GetItem(4).GetOwner())
+        this.aSf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.hSf, this.GetItem(4).GetOwner())
     }
     Refresh(e) {
         e = e.map((e, o) => new MotorcycleDiyDefine_1.MotorcycleDiyOutlookBoxItemData(3, e, o));
-        this.Wyf.RefreshByData(e), this.GetItem(5).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByAnyPart())
+        this.aSf.RefreshByData(e), this.GetItem(5).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByAnyPart())
     }
 }
 exports.MotorcycleDiyDecoratePanel = MotorcycleDiyDecoratePanel;

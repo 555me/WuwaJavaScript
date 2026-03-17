@@ -10,20 +10,20 @@ const MathCommon_1 = require("../../../../../Core/Utils/Math/MathCommon"),
     EntityBaseMoveAction_1 = require("./EntityBaseMoveAction");
 class EntityJumpFixTimeAction extends EntityBaseMoveAction_1.EntityMoveAction {
     constructor() {
-        super(...arguments), this.N4f = 0, this.BDc = 0, this._ae = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create()
+        super(...arguments), this.V4f = 0, this.BDc = 0, this._ae = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create()
     }
     OnExecuteAction() {
         var t, i = this.GetMoveActorComp();
-        i ? (t = this.Config, this.N4f = 0, this._ae.DeepCopy(i.ActorLocationProxy), i = this.TargetLocation.Z - this._ae.Z, this.BDc = 0 <= i ? MathCommon_1.MathCommon.Clamp(i / t.MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(i / t.MaxFallHeightEdge, -1, 0)) : this.FinishExecute()
+        i ? (t = this.Config, this.V4f = 0, this._ae.DeepCopy(i.ActorLocationProxy), i = this.TargetLocation.Z - this._ae.Z, this.BDc = 0 <= i ? MathCommon_1.MathCommon.Clamp(i / t.MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(i / t.MaxFallHeightEdge, -1, 0)) : this.FinishExecute()
     }
     OnInterruptAction() {}
     TickAction(i) {
         var e = this.GetMoveActorComp();
         if (e) {
             var o = this.Config;
-            if (this.N4f += i, this.N4f >= o.JumpTime) e.SetActorLocationAndRotation(this.TargetLocation.ToUeVector(), this.TargetRotator.ToUeRotator(), "EntityJumpFixTimeAction"), e instanceof CharacterActorComponent_1.CharacterActorComponent && e.SetInputRotator(this.cie), this.FinishExecute();
+            if (this.V4f += i, this.V4f >= o.JumpTime) e.SetActorLocationAndRotation(this.TargetLocation.ToUeVector(), this.TargetRotator.ToUeRotator(), "EntityJumpFixTimeAction"), e instanceof CharacterActorComponent_1.CharacterActorComponent && e.SetInputRotator(this.cie), this.FinishExecute();
             else {
-                var s = MathCommon_1.MathCommon.Clamp(this.N4f / o.JumpTime, 0, 1),
+                var s = MathCommon_1.MathCommon.Clamp(this.V4f / o.JumpTime, 0, 1),
                     h = (Vector_1.Vector.Lerp(this._ae, this.TargetLocation, s, this.cz), this.FDc(s, 2));
                 let t = 0;
                 t = (0 < this.BDc ? o.MoveRiseCurve : o.MoveFallCurve).GetFloatValue(s);

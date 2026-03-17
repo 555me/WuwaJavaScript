@@ -7,13 +7,13 @@ class GameMainViewStorage {
         this.fHu.set(e, t)
     }
     static RegisterMainViewInfoWorldInstance(e, t) {
-        this.cpg.set(e, t)
+        this.dpg.set(e, t)
     }
     static GetMainViewInfo(e, t) {
-        return 12 === e ? this.cpg.get(t) : this.fHu.get(e)
+        return 12 === e ? this.dpg.get(t) : this.fHu.get(e)
     }
     static HasRegisterMainViewInfo(e, t) {
-        return 12 === e ? this.cpg.has(t) : this.fHu.has(e)
+        return 12 === e ? this.dpg.has(t) : this.fHu.has(e)
     }
-}(exports.GameMainViewStorage = GameMainViewStorage).fHu = new Map, GameMainViewStorage.cpg = new Map;
+}(exports.GameMainViewStorage = GameMainViewStorage).fHu = new Map, GameMainViewStorage.dpg = new Map;
 //# sourceMappingURL=GameMainViewStorage.js.map

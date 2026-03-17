@@ -15,7 +15,7 @@ const UE = require("ue"),
     RoleUtils_1 = require("../RoleUtils");
 class RoleListItemData {
     constructor() {
-        this.RoleDataId = 0, this.NeedShowTrial = !0, this.NeedRedDot = !1, this.TeamPositionType = 0
+        this.RoleDataId = 0, this.NeedShowTrial = !0, this.NeedRedDot = !1, this.TeamPositionType = 0, this.Source = 0
     }
 }
 exports.RoleListItemData = RoleListItemData;
@@ -36,7 +36,8 @@ class RoleListItem extends GridProxyAbstract_1.GridProxyAbstract {
             [5, UE.UIItem],
             [6, UE.UIItem],
             [7, UE.UIItem],
-            [8, UE.UISprite]
+            [8, UE.UISprite],
+            [9, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.cFe]
         ]
@@ -89,6 +90,9 @@ class RoleListItem extends GridProxyAbstract_1.GridProxyAbstract {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.DataId);
         this.GetItem(7).SetUIActive(e.GetIsNew())
     }
+    hmC(e) {
+        1 === e.Source ? (e = void 0 !== ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(e.RoleDataId), this.GetItem(9).SetUIActive(e)) : this.GetItem(9).SetUIActive(!1)
+    }
     $H_(e, t = !1) {
         var i = void 0 !== e;
         this.GetItem(2).SetUIActive(i), this.GetItem(5).SetUIActive(i), i && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetSpriteByPath(i, this.GetSprite(3), t))
@@ -103,7 +107,7 @@ class RoleListItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.DataId = e.RoleDataId;
         var o = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.DataId);
-        this.s1o(o, e.NeedShowTrial), this.a1o(e), this.c7c(), e.NeedRedDot ? RedDotController_1.RedDotController.BindRedDot("RoleSystemRoleList", this.GetRedDotItem(), void 0, this.DataId) : this.GetRedDotItem().SetUIActive(!1), t ? this.OnSelected(!1) : this.OnDeselected(!1)
+        this.s1o(o, e.NeedShowTrial), this.a1o(e), this.c7c(), this.hmC(e), e.NeedRedDot ? RedDotController_1.RedDotController.BindRedDot("RoleSystemRoleList", this.GetRedDotItem(), void 0, this.DataId) : this.GetRedDotItem().SetUIActive(!1), t ? this.OnSelected(!1) : this.OnDeselected(!1)
     }
     OnSelected(e) {
         this.SetToggleState(1, !0), this.N1l(this.DataId), this.c7c()

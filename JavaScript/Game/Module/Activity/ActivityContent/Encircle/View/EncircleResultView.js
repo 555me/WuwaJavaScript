@@ -16,9 +16,9 @@ const UE = require("ue"),
     SUCCESS_TEXT_COLOR = "f2efd5";
 class EncircleResultView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ButtonMap = void 0, this.sOe = void 0, this.$bg = void 0, this.$Tt = void 0, this.nbf = () => {
+        super(...arguments), this.ButtonMap = void 0, this.sOe = void 0, this.Wbg = void 0, this.$Tt = void 0, this.cbf = () => {
             UiManager_1.UiManager.CloseView("EncircleResultView"), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ResetEncircle()
-        }, this.sbf = () => {
+        }, this.dbf = () => {
             UiManager_1.UiManager.CloseView("EncircleResultView"), UiManager_1.UiManager.CloseView("EncirclePlayView")
         }
     }
@@ -35,13 +35,13 @@ class EncircleResultView extends UiViewBase_1.UiViewBase {
         this.$Tt = this.OpenParam, this.ButtonMap = new Map;
         var e = [],
             i = (e.push(this.ZFe()), this.GetItem(3));
-        this.sOe = new RewardItemList_1.RewardItemList, this.$bg = new EncircleRecordItem, e.push(this.$bg.CreateThenShowByResourceIdAsync("UiItem_ResultRecordEncircle", i)), e.push(this.sOe.CreateThenShowByResourceIdAsync("Uiitem_TipsItem", i)), await Promise.all(e)
+        this.sOe = new RewardItemList_1.RewardItemList, this.Wbg = new EncircleRecordItem, e.push(this.Wbg.CreateThenShowByResourceIdAsync("UiItem_ResultRecordEncircle", i)), e.push(this.sOe.CreateThenShowByResourceIdAsync("Uiitem_TipsItem", i)), await Promise.all(e)
     }
     OnBeforeShow() {
         this.RefreshTitle(), this.KGt(), this.Dyn()
     }
     Dyn() {
-        this.$Tt && this.$bg?.Refresh(this.$Tt.GetRewardInfo())
+        this.$Tt && this.Wbg?.Refresh(this.$Tt.GetRewardInfo())
     }
     KGt() {
         this.$Tt && this.sOe && (this.$Tt.GetRewardInfo().IsSuccess && this.$Tt.GetRewardInfo().CommonItems ? (this.sOe.SetUiActive(!0), this.sOe.Refresh(this.$Tt.GetRewardInfo().CommonItems)) : this.sOe.SetUiActive(!1))
@@ -56,8 +56,8 @@ class EncircleResultView extends UiViewBase_1.UiViewBase {
     async ZFe() {
         this.GetItem(5)?.SetUIActive(!1);
         var e = [],
-            i = this.i3e(this.GetItem(5), 0, this.sbf),
-            i = (e.push(i), this.$It() || (i = this.i3e(this.GetItem(5), 1, this.nbf), e.push(i)), await Promise.all(e), this.ButtonMap?.get(0)),
+            i = this.i3e(this.GetItem(5), 0, this.dbf),
+            i = (e.push(i), this.$It() || (i = this.i3e(this.GetItem(5), 1, this.cbf), e.push(i)), await Promise.all(e), this.ButtonMap?.get(0)),
             e = this.ButtonMap?.get(1);
         i?.SetBtnText("Leave"), e?.SetBtnText("ChallengeAgain")
     }

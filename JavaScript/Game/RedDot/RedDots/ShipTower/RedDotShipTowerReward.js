@@ -13,7 +13,8 @@ class RedDotShipTowerReward extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RedDotUpdateShipTowerReward]
     }
     OnCheck() {
-        return ModelManager_1.ModelManager.ShipTowerModel.IsCanReceiveAward()
+        var e = ModelManager_1.ModelManager.ShipTowerModel.IsCanReceiveAward();
+        return e ? ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRewardAppear(27) : ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRewardClear(27), e
     }
 }
 exports.RedDotShipTowerReward = RedDotShipTowerReward;

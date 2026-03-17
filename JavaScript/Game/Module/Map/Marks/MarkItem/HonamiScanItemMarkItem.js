@@ -13,15 +13,15 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ServerMarkItem_1 = require("./ServerMarkItem");
 class HonamiScanItemMarkItem extends ServerMarkItem_1.ServerMarkItem {
     constructor() {
-        super(...arguments), this.InnerView = void 0, this.IsDirty = !1, this.yIf = !1, this.OnSubMapChanged = () => {
-            this.ECf()
+        super(...arguments), this.InnerView = void 0, this.IsDirty = !1, this.kIf = !1, this.OnSubMapChanged = () => {
+            this.OCf()
         }
     }
     OnInitialize() {
         super.OnInitialize();
         var e = this.ServerMarkInfo,
             e = (this.SetTrackData(e.TrackTarget), MarkDefine_1.HONAMI_SCAN_MARK_ITEM_ID);
-        this.SIf(), this.SetConfigId(e), this.UpdateVisibleRelativeState(), this.Qvm(), this.yn_(), this.ECf(), 2 === this.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
+        this.qIf(), this.SetConfigId(e), this.UpdateVisibleRelativeState(), this.Qvm(), this.yn_(), this.OCf(), 2 === this.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
     }
     OnDestroy() {
         2 === this.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
@@ -51,11 +51,11 @@ class HonamiScanItemMarkItem extends ServerMarkItem_1.ServerMarkItem {
     OnAfterSetConfigId(e) {
         e && (e.ShowRange && (this.MinShowScale = e.ShowRange[0] ?? 0, this.MaxShowScale = e.ShowRange[1] ?? 0), this.Qvm(), e.ShowPriority && (this.ShowPriority = e.ShowPriority), this.ConfigScale = e.Scale ?? 1, this.CornerScale = e.CornerScale ?? 1)
     }
-    SIf() {
-        void 0 !== this.EntityConfigId && 0 !== this.EntityConfigId && (this.yIf = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiScanItemWhileListIds().includes(this.EntityConfigId))
+    qIf() {
+        void 0 !== this.EntityConfigId && 0 !== this.EntityConfigId && (this.kIf = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiScanItemWhileListIds().includes(this.EntityConfigId))
     }
     OnUpdate(e) {
-        super.OnUpdate(e), 1 === this.MapType && this.fMf()
+        super.OnUpdate(e), 1 === this.MapType && this.PMf()
     }
     Qvm() {
         var e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiMapMarkById(this.GetHonamiMarkCategory());
@@ -67,7 +67,7 @@ class HonamiScanItemMarkItem extends ServerMarkItem_1.ServerMarkItem {
     }
     GetMultiMapId() {
         var e;
-        return void 0 !== this.EntityConfigId && 0 !== this.EntityConfigId && this.yIf && (e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiScanItemWhiteListConfigByEntityConfigId(this.EntityConfigId)) ? e.MultiMapId : 0
+        return void 0 !== this.EntityConfigId && 0 !== this.EntityConfigId && this.kIf && (e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiScanItemWhiteListConfigByEntityConfigId(this.EntityConfigId)) ? e.MultiMapId : 0
     }
     LocateInGround() {
         return 0 === this.GetMultiMapId()
@@ -89,11 +89,11 @@ class HonamiScanItemMarkItem extends ServerMarkItem_1.ServerMarkItem {
         var e = this.ServerMarkInfo;
         this.MarkItemEntity.GamePlay.GamePlayState = e.ServerMarkState === Protocol_1.Aki.Protocol.Tom.Proto_MarkComplete ? 2 : 0
     }
-    fMf() {
+    PMf() {
         this.IsSelectThisFloor = this.GetIsSelectThisFloor()
     }
-    ECf() {
-        this.fMf(), this.InnerView?.OnIconPathChanged(this.IconPath)
+    OCf() {
+        this.PMf(), this.InnerView?.OnIconPathChanged(this.IconPath)
     }
 }
 exports.HonamiScanItemMarkItem = HonamiScanItemMarkItem;

@@ -107,6 +107,7 @@ const Log_1 = require("../Common/Log"),
         BP_SM_ActionStopMontage_C: ["/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_ActionStopMontage.BP_SM_ActionStopMontage_C", 0],
         BP_SM_ActionExitHit_C: ["/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_ActionExitHit.BP_SM_ActionExitHit_C", 0],
         BP_SM_ActionSendGameplayEvent_C: ["/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_ActionSendGameplayEvent.BP_SM_ActionSendGameplayEvent_C", 0],
+        BP_SM_ActionSetRageFullAttribute_C: ["/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_ActionSetRageFullAttribute.BP_SM_ActionSetRageFullAttribute_C", 0],
         BP_SM_TaskSkill_C: ["/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_TaskSkill.BP_SM_TaskSkill_C", 0],
         BP_SM_TaskSkillByName_C: ["/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_TaskSkillByName.BP_SM_TaskSkillByName_C", 0],
         BP_SM_TaskLeaveFight_C: ["/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_TaskLeaveFight.BP_SM_TaskLeaveFight_C", 0],
@@ -247,7 +248,9 @@ const Log_1 = require("../Common/Log"),
         BP_SnowTrailComponent_C: ["/Game/Aki/Render/RuntimeBP/SnowCoverInteraction/BluePrints/BP_SnowTrailComponent.BP_SnowTrailComponent_C", 0],
         MediaPlayForModel_Extra_C: ["/Game/Aki/Render/RuntimeBP/SceneViedoPlay/MediaPlayForModel_Extra.MediaPlayForModel_Extra_C", 1],
         BP_SnowTrailComponent_NPC_C: ["/Game/Aki/Render/RuntimeBP/SnowCoverInteraction/BluePrints/BP_SnowTrailComponent_NPC.BP_SnowTrailComponent_NPC_C", 0],
-        BP_Fx_Scanning_C: ["/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Scanning.BP_Fx_Scanning_C", 0]
+        BP_Fx_Scanning_C: ["/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Scanning.BP_Fx_Scanning_C", 0],
+        BP_Plane_C: ["/Game/Aki/Data/Level/PlaneYinyou/BP/BP_Plane.BP_Plane_C", 1],
+        BP_RhythmGameConfig_C: ["/Game/Aki/Data/Gameplay/RhythmGame/BP_RhythmGameConfig.BP_RhythmGameConfig_C", 0]
     },
     structDefined = {
         SModelConfig: ["/Game/Aki/Data/Entity/Struct/SModelConfig.SModelConfig", 0],

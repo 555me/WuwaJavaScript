@@ -17,19 +17,19 @@ class VisionRecommendController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestRoleVisionRecommendData(o) {
         var e = new Protocol_1.Aki.Protocol.Qv_;
-        e.Q6n = o, Net_1.Net.Call(18289, Protocol_1.Aki.Protocol.Qv_.create(e), e => {
+        e.Q6n = o, Net_1.Net.Call(21684, Protocol_1.Aki.Protocol.Qv_.create(e), e => {
             ModelManager_1.ModelManager.VisionRecommendModel.OnRoleRecommendData(o, e)
         })
     }
     static RequestRoleVisionRecommendAttr(o) {
         var e = new Protocol_1.Aki.Protocol.Xv_;
-        e.Q6n = o, Net_1.Net.Call(25845, Protocol_1.Aki.Protocol.Xv_.create(e), e => {
+        e.Q6n = o, Net_1.Net.Call(18943, Protocol_1.Aki.Protocol.Xv_.create(e), e => {
             ModelManager_1.ModelManager.VisionRecommendModel.OnRoleRecommendAttrData(o, e)
         })
     }
     static RequestRoleVisionMainPhantom(o) {
         var e = new Protocol_1.Aki.Protocol.mam;
-        e.Q6n = o, Net_1.Net.Call(27492, Protocol_1.Aki.Protocol.mam.create(e), e => {
+        e.Q6n = o, Net_1.Net.Call(18231, Protocol_1.Aki.Protocol.mam.create(e), e => {
             ModelManager_1.ModelManager.VisionRecommendModel.OnRoleMainPhantomRecommendData(o, e)
         })
     }

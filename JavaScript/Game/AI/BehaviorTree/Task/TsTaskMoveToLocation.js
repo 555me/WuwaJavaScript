@@ -5,10 +5,12 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../../Core/Common/Log"),
     Time_1 = require("../../../../Core/Common/Time"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
+    Global_1 = require("../../../Global"),
     GlobalData_1 = require("../../../GlobalData"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     TsAiController_1 = require("../../Controller/TsAiController"),
-    TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
+    TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase"),
+    CURRENT_PLAYER = "_currentPlayer";
 class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default {
     constructor() {
         super(...arguments), this.MoveState = 0, this.NavigationOn = !1, this.BlackboardLocation = "", this.EndDistance = 0, this.TurnSpeed = 0, this.OpenDebugNode = !1, this.LimitTime = 0, this.IsFly = !1, this.IsInitTsVariables = !1, this.TsMoveState = 0, this.TsNavigationOn = !1, this.TsBlackboardLocation = "", this.TsOpenDebugNode = !1, this.TsLimitTime = -0, this.TsIsFly = !1, this.EndTime = -0, this.MoveComp = void 0, this.HandleMoveEnd = void 0
@@ -21,14 +23,14 @@ class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default {
     }
     ReceiveExecuteAI(t, i) {
         this.InitTsVariables();
-        var s, e, o = t.AiController;
-        o ? (s = (o = o.CharActorComp).Entity, (e = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s.Id, this.TsBlackboardLocation)) ? (e = Vector_1.Vector.Create(e), this.HandleMoveEnd || (this.HandleMoveEnd = t => {
+        var s, e, o, h = t.AiController;
+        h ? (e = (h = h.CharActorComp).Entity, o = Vector_1.Vector.Create(), this.TsBlackboardLocation === CURRENT_PLAYER ? (s = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && o.DeepCopy(s) : (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(e.Id, this.TsBlackboardLocation)) && o.DeepCopy(s), o.IsNearlyZero() ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "TsTaskMoveToLocation没有获取到目标坐标", ["BehaviorTree", this.TreeAsset.GetName()], ["BlackboardLocation", this.TsBlackboardLocation]), this.Finish(!1)) : (this.HandleMoveEnd || (this.HandleMoveEnd = t => {
             1 === t ? this.Finish(!0) : this.Finish(!1)
-        }), this.MoveComp = s.GetComponent(48), s = {
+        }), this.MoveComp = e.GetComponent(48), s = {
             Index: 0,
-            Position: e,
+            Position: o,
             MoveState: this.TsMoveState
-        }, e = o.ScaledRadius, o = {
+        }, e = h.ScaledRadius, o = {
             Points: [s],
             Navigation: this.TsNavigationOn,
             IsFly: this.TsIsFly,
@@ -37,7 +39,7 @@ class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default {
             Callback: this.HandleMoveEnd,
             ReturnFalseWhenNavigationFailed: !0,
             Distance: this.EndDistance + e
-        }, this.MoveComp.MoveAlongPath(o), -1 < this.TsLimitTime && (this.EndTime = Time_1.Time.WorldTime + this.TsLimitTime)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "TsTaskMoveToLocation没有获取到目标坐标", ["BehaviorTree", this.TreeAsset.GetName()], ["BlackboardLocation", this.TsBlackboardLocation]), this.Finish(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1))
+        }, this.MoveComp.MoveAlongPath(o), -1 < this.TsLimitTime && (this.EndTime = Time_1.Time.WorldTime + this.TsLimitTime))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1))
     }
     ReceiveTickAI(t, i, s) {
         t instanceof TsAiController_1.default ? -1 < this.TsLimitTime && this.EndTime < Time_1.Time.WorldTime && this.Finish(!0) : this.Finish(!1)

@@ -27,7 +27,7 @@ const UE = require("ue"),
     InfrastructureMissionPanel_1 = require("./InfrastructureMissionPanel");
 class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.dqc = new PopupCaptionItem_1.PopupCaptionItem, this.Xut = new InfrastructureMissionPanel_1.InfrastructureMissionPanel, this.zig = new InfrastructureMissionPanel_1.InfrastructureMissionPanel, this.O5m = new InfrastructureFireExpPanel_1.InfrastructureFireExpPanel, this.sQm = new ButtonItem_1.ButtonItem, this.aQm = new ButtonItem_1.ButtonItem, this.hQm = new ButtonItem_1.ButtonItem, this.Jng = !1, this.Zng = !1, this.Hea = void 0, this.wNo = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.G5m = () => {
+        super(...arguments), this.dqc = new PopupCaptionItem_1.PopupCaptionItem, this.Xut = new InfrastructureMissionPanel_1.InfrastructureMissionPanel, this.Jig = new InfrastructureMissionPanel_1.InfrastructureMissionPanel, this.O5m = new InfrastructureFireExpPanel_1.InfrastructureFireExpPanel, this.sQm = new ButtonItem_1.ButtonItem, this.aQm = new ButtonItem_1.ButtonItem, this.hQm = new ButtonItem_1.ButtonItem, this.Zng = !1, this.esg = !1, this.Hea = void 0, this.wNo = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.G5m = () => {
             UiManager_1.UiManager.OpenView("InfrLimitTaskMainView", {
                 OpenSource: 1
             })
@@ -45,12 +45,12 @@ class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
             UiManager_1.UiManager.OpenView("InfrRoadNetworkMainView")
         }, this.yct = e => {
             "Refresh" !== e && "Completed" !== e || UiManager_1.UiManager.OpenView("InfrastructureSettleView", this.OpenParam.SettleInfo)
-        }, this.iQf = () => {
-            this._Qm()
         }, this.rQf = () => {
+            this._Qm()
+        }, this.oQf = () => {
             this.vHm()
-        }, this.Kgg = () => {
-            this.Xgg()
+        }, this.Xgg = () => {
+            this.Ygg()
         }
     }
     OnRegisterComponent() {
@@ -82,13 +82,13 @@ class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InfrastructureFireExpAdd, this.V5m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.iQf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate, this.rQf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged, this.Kgg)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InfrastructureFireExpAdd, this.V5m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.rQf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate, this.oQf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged, this.Xgg)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InfrastructureFireExpAdd, this.V5m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.iQf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate, this.rQf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged, this.Kgg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InfrastructureFireExpAdd, this.V5m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.rQf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate, this.oQf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged, this.Xgg)
     }
     async OnBeforeStartAsync() {
-        this.wNo = new MediaPlayer_1.MediaPlayer(this.GetTexture(21)), await Promise.all([InfrastructureController_1.InfrastructureController.RequestInfrastructureInfoRequest(), this.H5m(), this.Jig(), this.e7a(), this.$5m(), this.oQm(), this.nQm(), this.lQm()]), 2 === Info_1.Info.PlatformType && await this.A_g();
+        this.wNo = new MediaPlayer_1.MediaPlayer(this.GetTexture(21)), await Promise.all([InfrastructureController_1.InfrastructureController.RequestInfrastructureInfoRequest(), this.H5m(), this.Zig(), this.e7a(), this.$5m(), this.oQm(), this.nQm(), this.lQm()]), 2 === Info_1.Info.PlatformType && await this.A_g();
         var e = ModelManager_1.ModelManager.InfrastructureModel.FireLevel,
             e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetLevelConfigById(e);
         await Promise.all([this.cQa(), this.wNo.LoadVideoAndPlay(e.VideoName, e.VideoPath, !0)])
@@ -99,8 +99,8 @@ class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
     async H5m() {
         await this.Xut.CreateByActorAsync(this.GetItem(2).GetOwner())
     }
-    async Jig() {
-        await this.zig.CreateByActorAsync(this.GetItem(20).GetOwner())
+    async Zig() {
+        await this.Jig.CreateByActorAsync(this.GetItem(20).GetOwner())
     }
     async $5m() {
         await this.O5m.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())
@@ -134,9 +134,9 @@ class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
         this.hJ !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.hJ), this.hJ = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     OnStart() {
-        this.esg(), this.hBf(), this.Q5m(), this.K5m(), this.zag()
+        this.tsg(), this.lBf(), this.Q5m(), this.K5m(), this.Jag()
     }
-    Xgg() {
+    Ygg() {
         var e = UiLayer_1.UiLayer.UiRootItem.GetWidth(),
             t = UiLayer_1.UiLayer.UiRootItem.GetHeight(),
             i = CommonParamById_1.configCommonParamById.GetIntArrayConfig("InfMainVideoAspect"),
@@ -145,18 +145,18 @@ class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
         e / t < i ? (r.SetHeight(t), r.SetWidth(t * i)) : (r.SetHeight(e / i), r.SetWidth(e))
     }
     OnBeforeShow() {
-        this.W5m(), this.vHm(), this._Qm(), this.zag(), (ModelManager_1.ModelManager.InfrastructureModel.NeedHighlightTrackedRoad || this.Zng) && (this.Zng = !1, this.zig.PlayFocusSequence(), ModelManager_1.ModelManager.InfrastructureModel.SetNeedHighlightTrackedRoad(!1)), this.Xgg()
+        this.W5m(), this.vHm(), this._Qm(), this.Jag(), (ModelManager_1.ModelManager.InfrastructureModel.NeedHighlightTrackedRoad || this.esg) && (this.esg = !1, this.Jig.PlayFocusSequence(), ModelManager_1.ModelManager.InfrastructureModel.SetNeedHighlightTrackedRoad(!1)), this.Ygg()
     }
     OnAfterShow() {
-        ModelManager_1.ModelManager.InfrastructureModel.CloseLoadingPanel(), this.Jng && (this.Jng = !1, ModelManager_1.ModelManager.InfrastructureModel.FireLevel === ConfigManager_1.ConfigManager.InfrastructureConfig.GetMaxLevel() ? this.Hea.PlayLevelSequenceByName("Completed") : this.Hea.PlayLevelSequenceByName("Refresh"))
+        ModelManager_1.ModelManager.InfrastructureModel.CloseLoadingPanel(), this.Zng && (this.Zng = !1, ModelManager_1.ModelManager.InfrastructureModel.FireLevel === ConfigManager_1.ConfigManager.InfrastructureConfig.GetMaxLevel() ? this.Hea.PlayLevelSequenceByName("Completed") : this.Hea.PlayLevelSequenceByName("Refresh"))
     }
     OnBeforeDestroy() {
         this.wNo?.Clear(), this.wNo = void 0, this.X3i()
     }
-    esg() {
-        this.Jng = this.OpenParam?.NeedPlayBuildSuccessSeq ?? !1, this.Zng = this.OpenParam?.NeedFocusBuildQuest ?? !1
+    tsg() {
+        this.Zng = this.OpenParam?.NeedPlayBuildSuccessSeq ?? !1, this.esg = this.OpenParam?.NeedFocusBuildQuest ?? !1
     }
-    hBf() {
+    lBf() {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(18)), this.Hea.BindSequenceCloseEvent(this.yct)
     }
     W5m() {
@@ -168,9 +168,9 @@ class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
         }), this.Xut.SetUiActive(!0)) : (this.Xut.SetUiActive(!1), i = !1);
         t = CommonParamById_1.configCommonParamById.GetIntConfig("InfrTeachStageEndQuestId"), t = 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t);
         let r = !0;
-        0 === e.TracedRoadId && 0 === e.RecommendRoadId || !t ? (this.zig.SetUiActive(!1), r = !1) : (this.zig.Refresh({
+        0 === e.TracedRoadId && 0 === e.RecommendRoadId || !t ? (this.Jig.SetUiActive(!1), r = !1) : (this.Jig.Refresh({
             Index: 1
-        }), this.zig.SetUiActive(!0)), this.GetItem(22).SetUIActive(i || r)
+        }), this.Jig.SetUiActive(!0)), this.GetItem(22).SetUIActive(i || r)
     }
     Q5m() {
         var e = ModelManager_1.ModelManager.InfrastructureModel.FireLevel,
@@ -188,7 +188,7 @@ class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
             t = e.GetAllShopCurrencyNum();
         this.aQm.SetText(e.MoneyHistorySpent + "/" + t), this.aQm.BindRedDot("InfrShop")
     }
-    zag() {
+    Jag() {
         this.hQm.BindRedDot("InfrArchive")
     }
     K5m() {
@@ -198,7 +198,7 @@ class InfrastructureMainView extends UiTickViewBase_1.UiTickViewBase {
         })
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        return 0 !== e.length && "Mission" === e[0] && (0 === (e = Number(e[1])) || 1 === e) && (e = (0 === e ? this.Xut : this.zig).GetRootItem()) ? [e, e] : void 0
+        return 0 !== e.length && "Mission" === e[0] && (0 === (e = Number(e[1])) || 1 === e) && (e = (0 === e ? this.Xut : this.Jig).GetRootItem()) ? [e, e] : void 0
     }
 }
 exports.InfrastructureMainView = InfrastructureMainView;

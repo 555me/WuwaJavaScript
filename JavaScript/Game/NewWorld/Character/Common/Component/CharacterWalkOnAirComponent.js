@@ -48,7 +48,7 @@ let CharacterWalkOnAirComponent = CharacterWalkOnAirComponent_1 = class Characte
     }
     OnStart() {
         this.Hte = this.Entity.GetComponent(3);
-        var t = this.Entity.GetComponent(217);
+        var t = this.Entity.GetComponent(218);
         return !!t?.Valid && (this.Iz1 = this.Hte.Actor, this.Lie = t, !!this.Entity.GetComponent(189)?.Valid) && (this.k_(), this.mBe = this.Entity.GetComponent(186), !0)
     }
     k_() {

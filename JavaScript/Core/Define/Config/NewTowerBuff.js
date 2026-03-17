@@ -22,6 +22,9 @@ class NewTowerBuff {
     get DescParam() {
         return GameUtils_1.GameUtils.ConvertToArray(this.descparamLength(), this.descparam, this)
     }
+    get SmallIcon() {
+        return this.smallicon()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -58,6 +61,11 @@ class NewTowerBuff {
     descparamLength() {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    smallicon(t) {
+        var s = this.J7.__offset(this.z7, 14),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.NewTowerBuff = NewTowerBuff;

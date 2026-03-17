@@ -9,7 +9,7 @@ const UE = require("ue"),
     ONE_HUNDRED = 100;
 class MotorParkourTimerView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.$Tf = 0
+        super(...arguments), this.JTf = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -17,11 +17,11 @@ class MotorParkourTimerView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.$Tf = this.OpenParam
+        this.JTf = this.OpenParam
     }
     OnTick(i) {
         var e, t, r;
-        0 !== this.$Tf && (r = (TimeUtil_1.TimeUtil.GetServerStopTimeStamp() - this.$Tf) * TimeUtil_1.TimeUtil.Millisecond, 0 !== Time_1.Time.FlowTimeDilation) && (e = ((e = Math.floor(r % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + e, t = ((t = Math.floor(r % TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + t, r = ((r = Math.floor((r - Math.floor(r)) * ONE_HUNDRED)) < 10 ? "0" : "") + r, this.GetText(0)?.SetText(e + `:${t}:` + r))
+        0 !== this.JTf && (r = (TimeUtil_1.TimeUtil.GetServerStopTimeStamp() - this.JTf) * TimeUtil_1.TimeUtil.Millisecond, 0 !== Time_1.Time.FlowTimeDilation) && (e = ((e = Math.floor(r % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + e, t = ((t = Math.floor(r % TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + t, r = ((r = Math.floor((r - Math.floor(r)) * ONE_HUNDRED)) < 10 ? "0" : "") + r, this.GetText(0)?.SetText(e + `:${t}:` + r))
     }
 }
 exports.MotorParkourTimerView = MotorParkourTimerView;

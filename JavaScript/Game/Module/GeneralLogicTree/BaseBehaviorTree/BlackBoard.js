@@ -21,7 +21,7 @@ const UE = require("ue"),
     BehaviorTreeTagComponent_1 = require("./BehaviorTreeTagComponent");
 class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
     constructor() {
-        super(...arguments), this.gQt = 0, this.fQt = 0, this.MarkType = 12, this.TrackSource = 0, this.MapMarkResident = !1, this.UseInnerTrackIconId = !1, this.OnlineType = "", this.ZU_ = 0, this.CurrentDungeonId = 0, this.ChangeCurrentDungeonIdNodeId = 0, this.IsTracking = !1, this.IsSleeping = !1, this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid, this.TreeIncId = BigInt(0), this.TreeConfigId = 0, this.BoundParentTreeId = void 0, this.GDa = [], this.ODa = new Map, this.kDa = new Set, this.fZ = new Map, this.pQt = new Map, this.vQt = new Map, this.G7u = new Map, this.gKs = new Map, this.UiTrackTextInfo = new GeneralLogicTreeDefine_1.TreeTrackTextExpressionInfo, this.SilentAreaShowInfo = [], this.ModifyTrackAreaConfig = [], this.RollbackPoint = 0, this.NoExpression = !1, this.TrackViewModel = "All", this.GetNodeConfig = e => {
+        super(...arguments), this.gQt = 0, this.fQt = 0, this.MarkType = 12, this.TrackSource = 0, this.MapMarkResident = !1, this.UseInnerTrackIconId = !1, this.OnlineType = "", this.ZU_ = 0, this.CurrentDungeonId = 0, this.ChangeCurrentDungeonIdNodeId = 0, this.IsTracking = !1, this.IsSleeping = !1, this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid, this.TreeIncId = BigInt(0), this.TreeConfigId = 0, this.BoundParentTreeId = void 0, this.BoundParentNodeId = void 0, this.GDa = [], this.ODa = new Map, this.kDa = new Set, this.fZ = new Map, this.pQt = new Map, this.vQt = new Map, this.G7u = new Map, this.gKs = new Map, this.UiTrackTextInfo = new GeneralLogicTreeDefine_1.TreeTrackTextExpressionInfo, this.SilentAreaShowInfo = [], this.ModifyTrackAreaConfig = [], this.RollbackPoint = 0, this.NoExpression = !1, this.TrackViewModel = "All", this.GetNodeConfig = e => {
             var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetNodeConfig(this.BtType, this.TreeConfigId, e);
             return t || Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到节点配置", ["行为树类型", GeneralLogicTreeDefine_1.btTypeLogString[this.BtType]], ["行为树Id", this.TreeConfigId], ["节点Id", e]), t
         }
@@ -35,6 +35,15 @@ class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
     }
     get IsTrackBoundToParent() {
         return void 0 !== this.BoundParentTreeId
+    }
+    get BoundTrackLevelPlayConfig() {
+        if (this.IsTrackBoundToParent) {
+            var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.BoundParentTreeId);
+            if (e) {
+                e = e.GetBlackBoard().GetNode(this.BoundParentNodeId);
+                if (e) return e.TrackTarget?.TrackType
+            }
+        }
     }
     get IsBindingLevelPlayTrack() {
         return ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId)?.BindingExpressionHolder?.IsValid() ?? !1

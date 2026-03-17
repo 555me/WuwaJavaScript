@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PilotThrowView = void 0;
 const UE = require("ue"),
+    IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
@@ -69,7 +70,9 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase {
         var t = [];
         for (const r of e) {
             var i = new PilotThrowTargetItem_1.PilotThrowTargetItem(r);
-            i.OnTargetInOutRange = this.Fef, t.push(i.CreateThenShowByResourceIdAsync("UiItem_IronCrossbowPoint", UiLayer_1.UiLayer.WorldSpaceUiRootItem)), this.Kti.push(i)
+            i.OnTargetInOutRange = this.Fef;
+            let e = "UiItem_IronCrossbowPoint";
+            r.VisualType === IComponent_1.EPilotThrowPointVisualType.PlantFlag && (e = "UiItem_IronCrossbowMoralePoint"), t.push(i.CreateThenShowByResourceIdAsync(e, UiLayer_1.UiLayer.WorldSpaceUiRootItem)), this.Kti.push(i)
         }
         await Promise.all(t)
     }

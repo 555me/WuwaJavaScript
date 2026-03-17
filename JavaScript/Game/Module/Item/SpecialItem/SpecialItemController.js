@@ -26,16 +26,16 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
         return this.PauseTick(), !0
     }
     static OnAfterTick(e) {
-        this.PauseTick(), this.Vjg()
+        this.PauseTick(), this.urC()
     }
-    static Hjg(t, r) {
-        this.jjg.some(e => e[0] === t && e[1] === r) || (this.jjg.push([t, r]), this.ResumeTick())
+    static crC(t, r) {
+        this.drC.some(e => e[0] === t && e[1] === r) || (this.drC.push([t, r]), this.ResumeTick())
     }
-    static Vjg() {
-        if (0 !== this.jjg.length) {
-            4 < this.jjg.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Item", 39, "RefreshSpecialItemAllowReqUse单Tick派发次数过多，可能存在性能问题", ["Count", this.jjg.length], ["List", this.jjg]);
-            var e, t, r = this.jjg;
-            this.jjg = [];
+    static urC() {
+        if (0 !== this.drC.length) {
+            4 < this.drC.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Item", 39, "RefreshSpecialItemAllowReqUse单Tick派发次数过多，可能存在性能问题", ["Count", this.drC.length], ["List", this.drC]);
+            var e, t, r = this.drC;
+            this.drC = [];
             for ([e, t] of r) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSpecialItemAllowReqUse, e, t)
         }
     }
@@ -47,7 +47,7 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
         if (!e) return !1;
         if (!e.UseInstance && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return !1;
         if (!e.UseInMultiMode && ModelManager_1.ModelManager.GameModeModel.IsMulti) return !1;
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(217);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(218);
         if (!t) return 0 === e.AllowTags.length;
         for (const o of e.AllowTags) {
             var r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o);
@@ -63,7 +63,7 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
         if (SpecialItemController.IsSpecialItem(e)) {
             var r = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(e);
             if (r) {
-                var l = t?.Entity?.GetComponent(217);
+                var l = t?.Entity?.GetComponent(218);
                 SpecialItemController.StopListenSpecialItemRelatedTags();
                 for (const a of r.AllowTags) {
                     var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
@@ -78,7 +78,7 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
         }
     }
     static StopListenSpecialItemRelatedTags() {
-        var e = ModelManager_1.ModelManager.SpecialItemModel?.TagWatchedEntityHandle?.Entity?.GetComponent(217);
+        var e = ModelManager_1.ModelManager.SpecialItemModel?.TagWatchedEntityHandle?.Entity?.GetComponent(218);
         if (e)
             for (const t of ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds) e.RemoveTagAddOrRemoveListener(t, SpecialItemController.egi);
         if (ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds.clear(), e)
@@ -105,20 +105,20 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
         })
     }
 }
-exports.SpecialItemController = SpecialItemController, (_a = SpecialItemController).jjg = [], SpecialItemController.$di = e => {
+exports.SpecialItemController = SpecialItemController, (_a = SpecialItemController).drC = [], SpecialItemController.$di = e => {
     var t;
     void 0 === e ? SpecialItemController.StopListenSpecialItemRelatedTags() : (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, SpecialItemController.ListenSpecialItemRelatedTags(e, t))
 }, SpecialItemController.xie = (e, t) => {
     var r = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId;
-    r && (SpecialItemController.StopListenSpecialItemRelatedTags(), SpecialItemController.ListenSpecialItemRelatedTags(r, e), _a.Hjg(r, e))
+    r && (SpecialItemController.StopListenSpecialItemRelatedTags(), SpecialItemController.ListenSpecialItemRelatedTags(r, e), _a.crC(r, e))
 }, SpecialItemController.zYe = () => {
     var e = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId,
         t = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle;
-    e && _a.Hjg(e, t)
+    e && _a.crC(e, t)
 }, SpecialItemController.egi = (e, t) => {
     var r = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId,
         l = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle;
-    r && _a.Hjg(r, l)
+    r && _a.crC(r, l)
 }, SpecialItemController.JCi = e => {
     for (const t of e) SpecialItemController.IsSpecialItem(t.s5n) && SpecialItemController.EquipSpecialItem(t.s5n)
 }, SpecialItemController.YCi = (e, t) => {

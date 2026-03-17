@@ -161,40 +161,40 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(16044, this.Gec), Net_1.Net.Register(26994, this.Nec), Net_1.Net.Register(20499, this.Vec), Net_1.Net.Register(16516, this.jec), Net_1.Net.Register(18385, this.Hec), Net_1.Net.Register(20346, this.$ec), Net_1.Net.Register(15080, this.p_c), Net_1.Net.Register(28972, this.mbc)
+        Net_1.Net.Register(26776, this.Gec), Net_1.Net.Register(21590, this.Nec), Net_1.Net.Register(18998, this.Vec), Net_1.Net.Register(19507, this.jec), Net_1.Net.Register(16794, this.Hec), Net_1.Net.Register(26898, this.$ec), Net_1.Net.Register(17088, this.p_c), Net_1.Net.Register(24118, this.mbc)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16044), Net_1.Net.UnRegister(26994), Net_1.Net.UnRegister(20499), Net_1.Net.UnRegister(16516), Net_1.Net.UnRegister(18385), Net_1.Net.UnRegister(20346), Net_1.Net.UnRegister(15080), Net_1.Net.UnRegister(28972)
+        Net_1.Net.UnRegister(26776), Net_1.Net.UnRegister(21590), Net_1.Net.UnRegister(18998), Net_1.Net.UnRegister(19507), Net_1.Net.UnRegister(16794), Net_1.Net.UnRegister(26898), Net_1.Net.UnRegister(17088), Net_1.Net.UnRegister(24118)
     }
     OnAddEvents() {}
     OnRemoveEvents() {}
     static async SelectBabelActivityDeTermRequest(e, t) {
         var r = Protocol_1.Aki.Protocol.BX_.create(),
-            e = (r.eY_ = e, r.GX_ = t, await Net_1.Net.CallAsync(25215, r));
-        return !(!e || e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27203), 1))
+            e = (r.eY_ = e, r.GX_ = t, await Net_1.Net.CallAsync(29164, r));
+        return !(!e || e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25123), 1))
     }
     static BabelTowerTaskRewardRequest(e) {
         var t = Protocol_1.Aki.Protocol.TX_.create();
-        t.gps = e, Net_1.Net.Call(26988, t, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23948)
+        t.gps = e, Net_1.Net.Call(29571, t, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22208)
         })
     }
     static BabelTowerDailyTaskRewardRequest(e) {
         var t = Protocol_1.Aki.Protocol.LX_.create();
-        t.gps = e, Net_1.Net.Call(21957, t, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25636)
+        t.gps = e, Net_1.Net.Call(22707, t, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29685)
         })
     }
     static ResetBabelTowerLevelRequest(e) {
         var t = Protocol_1.Aki.Protocol.RX_.create();
-        t.eY_ = e, Net_1.Net.Call(26893, t, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22148) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelTowerResetLevelTips"))
+        t.eY_ = e, Net_1.Net.Call(17027, t, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17718) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelTowerResetLevelTips"))
         })
     }
     static BabelTowerSettlementRequest() {
         var e = Protocol_1.Aki.Protocol.xX_.create();
-        Net_1.Net.Call(27850, e, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17751)
+        Net_1.Net.Call(17376, e, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16206)
         })
     }
     static ReChallengeBabelTower() {

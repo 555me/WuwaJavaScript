@@ -59,7 +59,7 @@ class WeeklyRogueSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         RedDotController_1.RedDotController.UnBindGivenUi("WeeklyRogueScoreReward", this.GetItem(5))
     }
     OnRefreshView() {
-        this.FNe(), this.BNe(), this._Fe(), this.l3e(), this.pDf()
+        this.FNe(), this.BNe(), this._Fe(), this.l3e(), this.vDf()
     }
     OnTimer(t) {
         this.FNe()
@@ -79,7 +79,7 @@ class WeeklyRogueSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         var t = this.ActivityBaseData?.GetCycleConfig();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "PrefabTextItem_1382682910_Text", this.ActivityBaseData.Score.toString(), t.MaxScore)
     }
-    pDf() {
+    vDf() {
         var t = this.ActivityBaseData?.FreeCount ?? 0,
             i = this.ActivityBaseData?.FreeCountMax ?? 0;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Text_WeeklyRogue_FreeTime"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Text_WeeklyRogue_FreeTime_Num", t, i)

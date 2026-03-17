@@ -100,8 +100,8 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
                 Z: e.Z
             }, m.CWn = o, m.gWn = s, m.fWn = r, m.pWn = 1 === a, m.vWn = 2 === a, m.MWn = n, void 0 !== i.HitEffect),
             e = (m.SWn = u, m.EWn = i.HitPart?.toString() ?? "", m.yWn = l, t.GetBulletInfo()),
-            o = (m.r5n = e.BulletInitParams.SkillId, m.IWn = e.BulletInitParams.Source, m.t8f = e.BulletInitParams.BattleContext?.VisionId ?? 0, void 0 !== h && (m.mVn = h), Protocol_1.Aki.Protocol.P3n.create());
-        o.TWn = m, e.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(e.BulletInitParams.SkillContextId)), this.lra(o), CombatMessage_1.CombatNet.Call(29178, this.Entity, o, t => {
+            o = (m.r5n = e.BulletInitParams.SkillId, m.IWn = e.BulletInitParams.Source, m.iVf = e.BulletInitParams.BattleContext?.VisionId ?? 0, void 0 !== h && (m.mVn = h), Protocol_1.Aki.Protocol.P3n.create());
+        o.TWn = m, e.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(e.BulletInitParams.SkillContextId)), this.lra(o), CombatMessage_1.CombatNet.Call(19394, this.Entity, o, t => {
             _?.(t)
         }, t?.GetBulletInfo().ContextId)
     }
@@ -110,7 +110,7 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
     }
     static HitEndRequest(t) {
         var e = Protocol_1.Aki.Protocol.oe_.create();
-        CombatMessage_1.CombatNet.Send(20202, t, e)
+        CombatMessage_1.CombatNet.Send(20014, t, e)
     }
     static PreHitNotify(t, e) {
         return e.TWn?.SWn && !e.TWn.gWn && (t = t.GetComponent(60)) && !t.PreSwitchRemoteFightState(e.TWn.mVn) && (e.TWn.gWn = !0, e.TWn.mVn = 0), !0

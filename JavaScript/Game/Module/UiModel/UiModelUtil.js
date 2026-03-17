@@ -66,7 +66,7 @@ class UiModelUtil {
         e.CheckGetComponent(1)?.SetTransformByTag("MonsterCase")
     }
     static SelectDangoActor(e, t) {
-        e.Model.CheckGetComponent(30)?.ReplaceSelectMaterial(t)
+        e.Model.CheckGetComponent(32)?.ReplaceSelectMaterial(t)
     }
     static DangoFadeIn(e, t = "RoleFadeInCurve", r) {
         var e = e.Model.CheckGetComponent(8),
@@ -125,7 +125,7 @@ class UiModelUtil {
             for (const r of t) StringUtils_1.StringUtils.IsEmpty(r) || e.push(r)
     }
     static PlayRoleMontage(e, t, r = !1, a = !1, o = !1) {
-        e.CheckGetComponent(16)?.SetState(t, r, a, o)
+        e.CheckGetComponent(18)?.SetState(t, r, a, o)
     }
     static GetSelfAndOwnerComponents(e, t, r = !1) {
         var a = [],

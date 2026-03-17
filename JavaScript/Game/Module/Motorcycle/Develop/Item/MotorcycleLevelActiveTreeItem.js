@@ -10,7 +10,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class MotorcycleLevelActiveTreeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ydf = () => {
+        super(...arguments), this.umf = () => {
             var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType();
             UiManager_1.UiManager.OpenView("MotorcycleTechTreeDetailView", e)
         }
@@ -21,7 +21,7 @@ class MotorcycleLevelActiveTreeItem extends UiPanelBase_1.UiPanelBase {
             [1, UE.UIText],
             [2, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [2, this.Ydf]
+            [2, this.umf]
         ]
     }
     Refresh() {

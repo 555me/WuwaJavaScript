@@ -16,7 +16,7 @@ class FurnitureShopScrollItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.ZHe, this.HOi.GetOwner(), this.sGe)
     }
-    d1g(r, e) {
+    m1g(r, e) {
         r = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(r);
         if (!e) return r;
         var t = e.TagList,
@@ -29,7 +29,7 @@ class FurnitureShopScrollItem extends UiPanelBase_1.UiPanelBase {
     }
     async Refresh(r, e) {
         var t = [];
-        for (const o of this.d1g(r, e)) {
+        for (const o of this.m1g(r, e)) {
             var i = new FurnitureShopGridItemProxy_1.FurnitureShopGridItemProxy;
             i.UpdateFromPayShopGoods(o), t.push(i)
         }

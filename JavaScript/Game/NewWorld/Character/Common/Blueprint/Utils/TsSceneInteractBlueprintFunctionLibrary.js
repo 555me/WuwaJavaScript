@@ -42,7 +42,7 @@ class TsSceneInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrar
         RewardController_1.RewardController.PickUpFightDrop(e.GetCreatureDataId(), e.GetPbDataId())
     }
     static InteractSceneItem(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(e, 209)?.ExecuteInteractFromVision(t)
+        EntitySystem_1.EntitySystem.GetComponent(e, 210)?.ExecuteInteractFromVision(t)
     }
 }
 exports.default = TsSceneInteractBlueprintFunctionLibrary;

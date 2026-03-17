@@ -20,13 +20,13 @@ const LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     CLOSE_LOCKED_ANIM_TIME = 167;
 class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
     constructor() {
-        super(...arguments), this.xMf = void 0, this.BMf = void 0, this.IBf = void 0, this.TBf = void 0, this.xVf = void 0, this.BVf = void 0, this.kVf = void 0, this.qVf = void 0, this.OVf = void 0, this.kMf = !0, this.qMf = !0, this.OMf = !1, this.Ecu = (e, t, i) => {
+        super(...arguments), this.QMf = void 0, this.KMf = void 0, this.TBf = void 0, this.bBf = void 0, this.B8f = void 0, this.k8f = void 0, this.q8f = void 0, this.O8f = void 0, this.G8f = void 0, this.XMf = !0, this.YMf = !0, this.zMf = !1, this.Ecu = (e, t, i) => {
             var s, h = this.GetEntity()?.GetComponent(0);
-            h && t && (t.Id !== h.GetSummonerId() && !h.CustomServerEntityIds.indexOf(t.Id) || ([h, t] = this.GMf(), h && t && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu), (s = this.kMf && this.qMf || !this.kMf && !this.qMf) && t ? (this.BMf?.Activate(t), this.Dst()) : !s && h && (this.xMf?.Activate(h), this.Dst())))
+            h && t && (t.Id !== h.GetSummonerId() && !h.CustomServerEntityIds.indexOf(t.Id) || ([h, t] = this.JMf(), h && t && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu), (s = this.XMf && this.YMf || !this.XMf && !this.YMf) && t ? (this.KMf?.Activate(t), this.Dst()) : !s && h && (this.QMf?.Activate(h), this.Dst())))
         }, this.OnCharSetShowTarget = (e, t, i) => {
-            var s = e === this.xMf?.GetEntityId(),
-                e = e === this.BMf?.GetEntityId() && !s;
-            this.qVf?.SetVisible(s, s ? SHOW_LOCKED_ANIM_TIME : CLOSE_LOCKED_ANIM_TIME), this.OVf?.SetVisible(e, e ? SHOW_LOCKED_ANIM_TIME : CLOSE_LOCKED_ANIM_TIME)
+            var s = e === this.QMf?.GetEntityId(),
+                e = e === this.KMf?.GetEntityId() && !s;
+            this.O8f?.SetVisible(s, s ? SHOW_LOCKED_ANIM_TIME : CLOSE_LOCKED_ANIM_TIME), this.G8f?.SetVisible(e, e ? SHOW_LOCKED_ANIM_TIME : CLOSE_LOCKED_ANIM_TIME)
         }
     }
     OnRegisterComponent() {
@@ -42,25 +42,25 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
     async InitializeAsync(e) {
         let t = this.GetItem(0);
         var i = t.GetOwner();
-        i && (this.xMf = new CommonBossStateView_1.CommonBossStateView, this.xMf.SkipDestroyActor = !0, await this.xMf.NewByRootActorAsync(i), this.xMf?.Initialize(i)), (i = (t = this.GetItem(1)).GetOwner()) && (this.BMf = new CommonBossStateView_1.CommonBossStateView, this.BMf.SkipDestroyActor = !0, await this.BMf.NewByRootActorAsync(i), this.BMf?.Initialize(i)), this.xVf = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.xVf.InitTweenAnim(4, this.GetItem(4), !0), this.xVf.InitTweenAnim(5, this.GetItem(5), !0), this.IBf = this.GetItem(2), this.TBf = this.GetItem(3), this.IBf.SetVisibility(!1), this.TBf.SetVisibility(!1), this.BVf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.kVf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.qVf = new VisibleAnimMachine_1.VisibleAnimMachine, this.qVf.InitCallback(e => {
-            this.xVf.Active(4, e), this.IBf?.SetUIActive(e)
+        i && (this.QMf = new CommonBossStateView_1.CommonBossStateView, this.QMf.SkipDestroyActor = !0, await this.QMf.NewByRootActorAsync(i), this.QMf?.Initialize(i)), (i = (t = this.GetItem(1)).GetOwner()) && (this.KMf = new CommonBossStateView_1.CommonBossStateView, this.KMf.SkipDestroyActor = !0, await this.KMf.NewByRootActorAsync(i), this.KMf?.Initialize(i)), this.B8f = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.B8f.InitTweenAnim(4, this.GetItem(4), !0), this.B8f.InitTweenAnim(5, this.GetItem(5), !0), this.TBf = this.GetItem(2), this.bBf = this.GetItem(3), this.TBf.SetVisibility(!1), this.bBf.SetVisibility(!1), this.k8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.q8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.O8f = new VisibleAnimMachine_1.VisibleAnimMachine, this.O8f.InitCallback(e => {
+            this.B8f.Active(4, e), this.TBf?.SetUIActive(e)
         }, e => {
-            this.BVf.PlaySequencePurely(e ? "SleL" : "UnSleL")
-        }, e => {}), this.OVf = new VisibleAnimMachine_1.VisibleAnimMachine, this.OVf.InitCallback(e => {
-            this.xVf.Active(5, e), this.TBf?.SetUIActive(e)
+            this.k8f.PlaySequencePurely(e ? "SleL" : "UnSleL")
+        }, e => {}), this.G8f = new VisibleAnimMachine_1.VisibleAnimMachine, this.G8f.InitCallback(e => {
+            this.B8f.Active(5, e), this.bBf?.SetUIActive(e)
         }, e => {
-            this.kVf.PlaySequencePurely(e ? "SleR" : "UnSleR")
-        }, e => {}), this.qVf.InitVisible(!1), this.OVf.InitVisible(!1), this.IBf?.SetUIActive(!1), this.TBf?.SetUIActive(!1)
+            this.q8f.PlaySequencePurely(e ? "SleR" : "UnSleR")
+        }, e => {}), this.O8f.InitVisible(!1), this.G8f.InitVisible(!1), this.TBf?.SetUIActive(!1), this.bBf?.SetUIActive(!1)
     }
-    GMf() {
+    JMf() {
         let e = void 0,
             t = void 0;
         var i = this.GetEntity(),
             s = i?.GetComponent(0),
             h = s?.GetSummonerId() ?? 0;
-        if (0 < h) this.kMf = !1, e = ModelManager_1.ModelManager.CreatureModel.GetEntity(h)?.Entity, t = i;
+        if (0 < h) this.XMf = !1, e = ModelManager_1.ModelManager.CreatureModel.GetEntity(h)?.Entity, t = i;
         else {
-            this.kMf = !0, e = i;
+            this.XMf = !0, e = i;
             h = s?.CustomServerEntityIds;
             if (h && 0 < h.length)
                 for (const o of h) {
@@ -71,24 +71,24 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
                     }
                 }
         }
-        return e && t || (this.OMf || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Ecu), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss双血条 不足两怪物", ["id", i?.Id])), this.kMf && this.qMf || !this.kMf && !this.qMf ? [e, t] : [t, e]
+        return e && t || (this.zMf || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Ecu), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss双血条 不足两怪物", ["id", i?.Id])), this.XMf && this.YMf || !this.XMf && !this.YMf ? [e, t] : [t, e]
     }
     UpdateStyle(e) {
-        this.qMf = !e || 0 === e.Slot
+        this.YMf = !e || 0 === e.Slot
     }
     OnActivate() {
         super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget) || EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget);
-        var [e, t] = this.GMf();
-        e && this.xMf?.Activate(e), t && this.BMf?.Activate(t), this.Dst()
+        var [e, t] = this.JMf();
+        e && this.QMf?.Activate(e), t && this.KMf?.Activate(t), this.Dst()
     }
     OnDeactivate() {
-        this.OMf = !0, super.OnDeactivate(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu);
-        var [e, t] = this.GMf();
-        e && this.xMf?.Deactivate(e), t && this.BMf?.Deactivate(t), this.Destroy(), this.OMf = !1
+        this.zMf = !0, super.OnDeactivate(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu);
+        var [e, t] = this.JMf();
+        e && this.QMf?.Deactivate(e), t && this.KMf?.Deactivate(t), this.Destroy(), this.zMf = !1
     }
     Reset() {}
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), this.xVf?.Clear(!0), this.xVf = void 0, this.BVf.Clear(), this.BVf = void 0, this.kVf.Clear(), this.kVf = void 0, this.qVf.Reset(), this.qVf = void 0, this.OVf.Reset(), this.OVf = void 0
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), this.B8f?.Clear(!0), this.B8f = void 0, this.k8f.Clear(), this.k8f = void 0, this.q8f.Clear(), this.q8f = void 0, this.O8f.Reset(), this.O8f = void 0, this.G8f.Reset(), this.G8f = void 0
     }
     DestroyOverride() {
         return !1
@@ -102,18 +102,18 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
             i = e => {
                 return e && e.GetEntity() ? (e = e.GetEntity().GetComponent(0), PublicUtil_1.PublicUtil.GetConfigTextByKey(e.GetEntityTidName()) + ((e = e.GetMonsterComponent()?.BossViewConfig?.TidBossSubTitle) ? PublicUtil_1.PublicUtil.GetConfigTextByKey(e) : "")) : ""
             };
-        let s = t(this.xMf),
-            h = t(this.BMf);
-        s || h || (s = i(this.xMf), h = i(this.BMf)), this.BMf?.SetNameAndLevel(s, h, e)
+        let s = t(this.QMf),
+            h = t(this.KMf);
+        s || h || (s = i(this.QMf), h = i(this.KMf)), this.KMf?.SetNameAndLevel(s, h, e)
     }
     Tick(e) {
-        this.xMf?.Tick(e), this.BMf?.Tick(e), super.Tick(e)
+        this.QMf?.Tick(e), this.KMf?.Tick(e), super.Tick(e)
     }
     ChangeBuff(e, t, i, s = 0) {
-        s === this.xMf?.GetEntityId() ? this.xMf.ChangeBuff(e, t, i) : s === this.BMf?.GetEntityId() && this.BMf.ChangeBuff(e, t, i)
+        s === this.QMf?.GetEntityId() ? this.QMf.ChangeBuff(e, t, i) : s === this.KMf?.GetEntityId() && this.KMf.ChangeBuff(e, t, i)
     }
     HideBossName(e) {
-        this.xMf?.HideBossName(e), this.BMf?.HideBossName(e)
+        this.QMf?.HideBossName(e), this.KMf?.HideBossName(e)
     }
     GetResourceId() {
         return "UiItem_BossStateDouble_Prefab"

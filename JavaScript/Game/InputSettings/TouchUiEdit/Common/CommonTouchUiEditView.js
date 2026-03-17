@@ -5,6 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
+    ConfirmBoxDefine_1 = require("../../../Module/ConfirmBox/ConfirmBoxDefine"),
     UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase"),
     TouchUiEditController_1 = require("../TouchUiEditController"),
     TouchUiEditProxy_1 = require("../TouchUiEditProxy"),
@@ -12,11 +14,19 @@ const UE = require("ue"),
 class CommonTouchUiEditView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.q$u = void 0, this.pgt = void 0, this.vgt = void 0, this.EQu = void 0, this.Ogt = () => {
-            this.q$u.Reset()
+            var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(105);
+            i.FunctionMap.set(2, () => {
+                this.q$u.Reset()
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
         }, this.Fgt = () => {
             this.q$u.Save()
         }, this.Vgt = () => {
-            this.CloseMe()
+            var i;
+            this.q$u.IsEdited() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(104)).FunctionMap.set(1, () => {
+                this.q$u.ResetEditData(), this.CloseMe()
+            }), i.FunctionMap.set(2, () => {
+                this.q$u.Save(!1), this.CloseMe()
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : (this.q$u.ResetEditData(), this.CloseMe())
         }, this.qgt = i => {
             this.q$u.SetScale(i)
         }, this.Ngt = i => {
@@ -130,9 +140,9 @@ class CommonTouchUiEditView extends UiTickViewBase_1.UiTickViewBase {
             o = this.RootItem.GetRenderCanvas().GetOwner().GetUIItem(),
             r = o.Width / 2,
             o = o.Height / 2,
-            d = t.Width * s,
+            n = t.Width * s,
             t = t.Height * s;
-        i.X = MathUtils_1.MathUtils.Clamp(i.X, d * h - r, r - d * (1 - h)), i.Y = MathUtils_1.MathUtils.Clamp(i.Y, t * e - o, o - t * (1 - e))
+        i.X = MathUtils_1.MathUtils.Clamp(i.X, n * h - r, r - n * (1 - h)), i.Y = MathUtils_1.MathUtils.Clamp(i.Y, t * e - o, o - t * (1 - e))
     }
     IQu(i) {
         var t = this.GetItem(11);

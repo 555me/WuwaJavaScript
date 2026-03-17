@@ -18,48 +18,48 @@ const UE = require("ue"),
     PhoneSystemDefine_1 = require("../PhoneSystemDefine");
 class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.hfm = void 0, this.mlf = void 0, this.m8t = void 0, this.flf = [], this.glf = [], this.qAf = 0, this.P7f = -1, this.OAf = 0, this.A7f = -1, this.hEf = void 0, this.XAt = () => {
-            this.hEf.OnNameChange()
-        }, this._Bf = () => {
-            this.Slf(), this.P7e()
-        }, this.vlf = () => {
+        super(...arguments), this.lqe = void 0, this.hfm = void 0, this.Llf = void 0, this.m8t = void 0, this.Plf = [], this.Alf = [], this.OAf = 0, this.S7f = -1, this.GAf = 0, this.M7f = -1, this.MEf = void 0, this.XAt = () => {
+            this.MEf.OnNameChange()
+        }, this.uBf = () => {
+            this.klf(), this.P7e()
+        }, this.xlf = () => {
             0 !== this.hfm && this.dfm(0)
-        }, this.ylf = () => {
+        }, this.Blf = () => {
             1 !== this.hfm && this.dfm(1)
-        }, this.Slf = () => {
+        }, this.klf = () => {
             switch (this.hfm) {
                 case 0:
-                    this.Tlf(), this.flf[0].Data.IsSelected = !0, this.P7f = 0;
-                    var t = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.flf);
-                    this.mlf.RefreshByData(t);
+                    this.Flf(), this.Plf[0].Data.IsSelected = !0, this.S7f = 0;
+                    var t = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Plf);
+                    this.Llf.RefreshByData(t);
                     break;
                 case 1:
-                    this.blf(), this.glf[0].Data.IsSelected = !0, this.A7f = 0;
-                    t = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.glf);
-                    this.mlf.RefreshByData(t)
+                    this.Nlf(), this.Alf[0].Data.IsSelected = !0, this.M7f = 0;
+                    t = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Alf);
+                    this.Llf.RefreshByData(t)
             }
-        }, this.Mlf = (t, i) => {
-            if (0 <= this.P7f) {
-                var e = this.P7f;
-                this.flf[e].Data.IsSelected = !1;
-                const s = this.mlf.GetProxyByGridIndex(e);
+        }, this.qlf = (t, i) => {
+            if (0 <= this.S7f) {
+                var e = this.S7f;
+                this.Plf[e].Data.IsSelected = !1;
+                const s = this.Llf.GetProxyByGridIndex(e);
                 s?.SetToggleState(!1)
             }
-            this.P7f = t, this.qAf = i.DialogId, i.IsSelected = !0;
-            const s = this.mlf.GetProxyByGridIndex(t);
-            s?.SetToggleState(!0), this.P7e(), this.Elf()
-        }, this.Ilf = (t, i) => {
-            if (0 <= this.A7f) {
-                var e = this.A7f;
-                this.glf[e].Data.IsSelected = !1;
-                const s = this.mlf.GetProxyByGridIndex(e);
+            this.S7f = t, this.OAf = i.DialogId, i.IsSelected = !0;
+            const s = this.Llf.GetProxyByGridIndex(t);
+            s?.SetToggleState(!0), this.P7e(), this.Olf()
+        }, this.Glf = (t, i) => {
+            if (0 <= this.M7f) {
+                var e = this.M7f;
+                this.Alf[e].Data.IsSelected = !1;
+                const s = this.Llf.GetProxyByGridIndex(e);
                 s?.SetToggleState(!1)
             }
-            this.A7f = t, this.OAf = i.BgId, i.IsSelected = !0;
-            const s = this.mlf.GetProxyByGridIndex(t);
+            this.M7f = t, this.GAf = i.BgId, i.IsSelected = !0;
+            const s = this.Llf.GetProxyByGridIndex(t);
             s?.SetToggleState(!0), this.P7e(), this.WNe()
         }, this.OnBtnConfirmClick = () => {
-            PhoneMsgController_1.PhoneMsgController.SendChangeChatDialogAndBgRequest(this.qAf, this.OAf)
+            PhoneMsgController_1.PhoneMsgController.SendChangeChatDialogAndBgRequest(this.OAf, this.GAf)
         }, this.Jvt = () => {
             this.CloseMe()
         }
@@ -81,39 +81,39 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
             [12, UE.UIText],
             [13, UE.UIItem]
         ], this.BtnBindInfo = [
-            [2, this.vlf],
-            [3, this.ylf]
+            [2, this.xlf],
+            [3, this.Blf]
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.hEf = new RightChatItem, this.mlf = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4)), this.m8t = new ButtonItem_1.ButtonItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.hEf.CreateThenShowByActorAsync(this.GetItem(13).GetOwner()), this.m8t.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())]), this.m8t.SetFunction(this.OnBtnConfirmClick), this.hEf.InitView(), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.Jvt), this.GetExtendToggle(2).CanExecuteChange.Bind(() => 0 !== this.hfm), this.GetExtendToggle(3).CanExecuteChange.Bind(() => 1 !== this.hfm)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.MEf = new RightChatItem, this.Llf = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4)), this.m8t = new ButtonItem_1.ButtonItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.MEf.CreateThenShowByActorAsync(this.GetItem(13).GetOwner()), this.m8t.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())]), this.m8t.SetFunction(this.OnBtnConfirmClick), this.MEf.InitView(), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.Jvt), this.GetExtendToggle(2).CanExecuteChange.Bind(() => 0 !== this.hfm), this.GetExtendToggle(3).CanExecuteChange.Bind(() => 1 !== this.hfm)
     }
     OnBeforeShow() {
         var t = ModelManager_1.ModelManager.PhoneMsgModel;
-        this.qAf = t.CurrentUsingChatDialogId, this.OAf = t.CurrentUsingChatBgId, this.Tlf(), this.blf(), this.glf[0].Data.IsSelected = !0, this.flf[0].Data.IsSelected = !0, this.P7f = 0, this.A7f = 0, this.Elf(), this.WNe(), this.vlf(), this.GetItem(7).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.P7e()
+        this.OAf = t.CurrentUsingChatDialogId, this.GAf = t.CurrentUsingChatBgId, this.Flf(), this.Nlf(), this.Alf[0].Data.IsSelected = !0, this.Plf[0].Data.IsSelected = !0, this.S7f = 0, this.M7f = 0, this.Olf(), this.WNe(), this.xlf(), this.GetItem(7).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.P7e()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this._Bf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.XAt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.uBf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.XAt)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this._Bf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.XAt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.uBf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.XAt)
     }
     dfm(t) {
         var i = this.GetExtendToggle(2),
             e = this.GetExtendToggle(3);
         switch (t) {
             case 0:
-                var s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.flf);
-                this.mlf.RefreshByData(s), i.SetToggleState(1, !1), this.hfm = 0, e.SetToggleState(0, !1), this.Elf();
+                var s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Plf);
+                this.Llf.RefreshByData(s), i.SetToggleState(1, !1), this.hfm = 0, e.SetToggleState(0, !1), this.Olf();
                 break;
             case 1:
-                s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.glf);
-                this.mlf.RefreshByData(s), e.SetToggleState(1, !1), this.hfm = 1, i.SetToggleState(0, !1), this.WNe()
+                s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Alf);
+                this.Llf.RefreshByData(s), e.SetToggleState(1, !1), this.hfm = 1, i.SetToggleState(0, !1), this.WNe()
         }
         this.P7e()
     }
-    Tlf() {
-        this.flf.length = 0;
+    Flf() {
+        this.Plf.length = 0;
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetAllChatDialogConfigList();
         if (t) {
             var i = [],
@@ -121,13 +121,13 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
             for (const r of t) {
                 var s = new PhoneSystemDefine_1.PhoneMsgDialogItemData,
                     h = (s.DialogId = r.Id, s.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatDialogUnlocked(r.Id), s.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId === r.Id, s.IsSelected = !1, new SettingViewLeftDialogItemData(s));
-                h.OnToggleCallBack = this.Mlf, (s.IsUsing ? this.flf : s.IsUnlocked ? i : e).push(h)
+                h.OnToggleCallBack = this.qlf, (s.IsUsing ? this.Plf : s.IsUnlocked ? i : e).push(h)
             }
-            this.kig(i), this.kig(e), this.flf.push(...i), this.flf.push(...e)
+            this.qig(i), this.qig(e), this.Plf.push(...i), this.Plf.push(...e)
         }
     }
-    blf() {
-        this.glf.length = 0;
+    Nlf() {
+        this.Alf.length = 0;
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetAllChatBgConfigList();
         if (t) {
             var i = [],
@@ -135,23 +135,23 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
             for (const r of t) {
                 var s = new PhoneSystemDefine_1.PhoneMsgBgItemData,
                     h = (s.BgId = r.Id, s.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatBgUnlocked(r.Id), s.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId === r.Id, s.IsSelected = !1, new SettingViewLeftBgItemData(s));
-                h.OnToggleCallBack = this.Ilf, (s.IsUsing ? this.glf : s.IsUnlocked ? i : e).push(h)
+                h.OnToggleCallBack = this.Glf, (s.IsUsing ? this.Alf : s.IsUnlocked ? i : e).push(h)
             }
-            this.kig(i), this.kig(e), this.glf.push(...i), this.glf.push(...e)
+            this.qig(i), this.qig(e), this.Alf.push(...i), this.Alf.push(...e)
         }
     }
-    kig(t) {
+    qig(t) {
         t.sort((t, i) => {
             t = t.Data?.GetConfig?.()?.SortId ?? 0;
             return (i.Data?.GetConfig?.()?.SortId ?? 0) - t
         })
     }
-    Elf() {
-        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(this.qAf);
-        t && (this.hEf.RefreshDialog(this.qAf), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t.GetWay))
+    Olf() {
+        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(this.OAf);
+        t && (this.MEf.RefreshDialog(this.OAf), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t.GetWay))
     }
     WNe() {
-        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.OAf);
+        var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf);
         t && (this.SetTextureByPath(t.BgPath, this.GetTexture(10)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t.GetWay))
     }
     P7e() {
@@ -160,10 +160,10 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.PhoneMsgModel;
         switch (this.hfm) {
             case 0:
-                t = e.IsChatDialogUnlocked(this.qAf) && e.CurrentUsingChatDialogId !== this.qAf, i = e.CurrentUsingChatDialogId === this.qAf;
+                t = e.IsChatDialogUnlocked(this.OAf) && e.CurrentUsingChatDialogId !== this.OAf, i = e.CurrentUsingChatDialogId === this.OAf;
                 break;
             case 1:
-                t = e.IsChatBgUnlocked(this.OAf) && e.CurrentUsingChatBgId !== this.OAf, i = e.CurrentUsingChatBgId === this.OAf
+                t = e.IsChatBgUnlocked(this.GAf) && e.CurrentUsingChatBgId !== this.GAf, i = e.CurrentUsingChatBgId === this.GAf
         }
         this.m8t.SetEnableClick(t);
         var s = i ? "Text_InUse_Text" : "ChatBubble_SettingUse";
@@ -188,11 +188,11 @@ class RightChatItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     InitView() {
-        this.klf();
+        this.zlf();
         var t = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId;
         this.RefreshDialog(t)
     }
-    klf() {
+    zlf() {
         var t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId(),
             t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(t),
             t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t).RoleHeadIconCircle,
@@ -211,8 +211,8 @@ class RightChatItem extends UiPanelBase_1.UiPanelBase {
 exports.RightChatItem = RightChatItem;
 class PhoneMsgDialogItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.wlf = void 0, this.OnToggleCallBack = void 0, this.kqe = () => {
-            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.wlf)
+        super(...arguments), this.Hlf = void 0, this.OnToggleCallBack = void 0, this.kqe = () => {
+            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.Hlf)
         }
     }
     OnRegisterComponent() {
@@ -226,18 +226,18 @@ class PhoneMsgDialogItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     Refresh(t) {
-        t && (this.wlf = t, this.SetSpriteByPath(t.GetConfig().BgPath, this.GetSprite(1), !1), this.GetSprite(2).SetUIActive(t.IsUsing), this.GetItem(3).SetUIActive(!t.IsUnlocked), this.SetToggleState(t.IsSelected, !0))
+        t && (this.Hlf = t, this.SetSpriteByPath(t.GetConfig().BgPath, this.GetSprite(1), !1), this.GetSprite(2).SetUIActive(t.IsUsing), this.GetItem(3).SetUIActive(!t.IsUnlocked), this.SetToggleState(t.IsSelected, !0))
     }
     SetToggleState(t, i = !1) {
-        t = (this.wlf.IsSelected = t) ? 1 : 0;
+        t = (this.Hlf.IsSelected = t) ? 1 : 0;
         this.GetExtendToggle(0).SetToggleState(t, void 0, i, i)
     }
 }
 exports.PhoneMsgDialogItem = PhoneMsgDialogItem;
 class PhoneMsgBgItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.Llf = void 0, this.OnToggleCallBack = void 0, this.kqe = () => {
-            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.Llf)
+        super(...arguments), this.jlf = void 0, this.OnToggleCallBack = void 0, this.kqe = () => {
+            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.jlf)
         }
     }
     OnRegisterComponent() {
@@ -252,10 +252,10 @@ class PhoneMsgBgItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     Refresh(t) {
-        t && (this.Llf = t, this.SetTextureByPath(t.GetConfig().ScrollViewBgPath, this.GetTexture(2)), this.GetSprite(3).SetUIActive(t.IsUsing), this.GetItem(4).SetUIActive(!t.IsUnlocked), this.SetToggleState(t.IsSelected, !0))
+        t && (this.jlf = t, this.SetTextureByPath(t.GetConfig().ScrollViewBgPath, this.GetTexture(2)), this.GetSprite(3).SetUIActive(t.IsUsing), this.GetItem(4).SetUIActive(!t.IsUnlocked), this.SetToggleState(t.IsSelected, !0))
     }
     SetToggleState(t, i = !1) {
-        t = (this.Llf.IsSelected = t) ? 1 : 0;
+        t = (this.jlf.IsSelected = t) ? 1 : 0;
         this.GetExtendToggle(0).SetToggleState(t, void 0, i, i)
     }
     OnSelected() {

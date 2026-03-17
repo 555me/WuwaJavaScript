@@ -24,12 +24,12 @@ const UE = require("ue"),
     WeaponReplaceMediumItemGrid_1 = require("./WeaponReplaceMediumItemGrid");
 class WeaponReplaceView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.SelectedIncId = 0, this.RoleDataId = 0, this.nko = void 0, this.sko = void 0, this.ako = !1, this.SortComponent = void 0, this.LoopScrollView = void 0, this.ItemDataList = void 0, this.yil = void 0, this.lko = e => {
+        super(...arguments), this.SelectedIncId = 0, this.RoleDataId = 0, this.Source = 0, this.nko = void 0, this.sko = void 0, this.ako = !1, this.SortComponent = void 0, this.LoopScrollView = void 0, this.ItemDataList = void 0, this.yil = void 0, this.lko = e => {
             e = this.ItemDataList[e];
             return SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(e)
         }, this._ko = () => {
             var e = new WeaponReplaceMediumItemGrid_1.WeaponReplaceMediumItemGrid;
-            return e.BindOnExtendToggleStateChanged(this.j5e), e.BindOnCanExecuteChange(this.Lke), e
+            return e.Source = this.Source, e.RoleId = this.RoleDataId, e.BindOnExtendToggleStateChanged(this.j5e), e.BindOnCanExecuteChange(this.Lke), e
         }, this.j5e = e => {
             e = e.Data.IncId;
             this.SelectedWeaponHandle(e)
@@ -49,7 +49,7 @@ class WeaponReplaceView extends UiViewBase_1.UiViewBase {
             var t = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(this.RoleDataId),
                 i = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e);
             const r = t.GetRoleId();
-            var o, t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(217);
+            var o, t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(218);
             ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem?.GetConfigId === r && t?.Valid && t.HasTag(202314845) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TagCantSwitchWeapon") : i.HasRole() ? (t = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponName(i.GetWeaponConfig().WeaponName), i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.GetRoleId()).GetName(), (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(22)).SetTextArgs(t, i), o.FunctionMap.set(2, () => {
                 WeaponController_1.WeaponController.SendPbEquipTakeOnRequest(r, WeaponDefine_1.WEAPON_EQUIPTYPE, e)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : WeaponController_1.WeaponController.SendPbEquipTakeOnRequest(r, WeaponDefine_1.WEAPON_EQUIPTYPE, e)
@@ -79,7 +79,7 @@ class WeaponReplaceView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "WeaponReplaceView界面输入为空") : (this.yil = e, this.SelectedIncId = e.WeaponIncId, this.RoleDataId = e.RoleId, this.nko = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.nko.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.sko = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.sko.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), await this.yil?.InitRoleActor())
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "WeaponReplaceView界面输入为空") : (this.yil = e, this.SelectedIncId = e.WeaponIncId, this.RoleDataId = e.RoleId, this.Source = e.Source, this.nko = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.nko.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.sko = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.sko.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), await this.yil?.InitRoleActor())
     }
     OnStart() {
         var e = this.GetItem(6).GetOwner();
@@ -117,7 +117,7 @@ class WeaponReplaceView extends UiViewBase_1.UiViewBase {
                 i = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(t),
                 r = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(t),
                 o = this.yil?.TsUiSceneRoleActor?.Model;
-            o && (e = o.CheckGetComponent(17)) && e.SetWeaponByWeaponData(i, r)
+            o && (e = o.CheckGetComponent(19)) && e.SetWeaponByWeaponData(i, r)
         } catch (e) {
             e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 88, "还原角色武器失败", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 88, "还原角色武器失败", ["error", e])
         }
@@ -147,7 +147,7 @@ class WeaponReplaceView extends UiViewBase_1.UiViewBase {
                     this.LoopScrollView.SelectGridProxy(r, i), this.SelectedIncId = t;
                     r = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(t);
                     let e = WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID;
-                    r.GetRoleId() === this.RoleDataId && (e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(this.RoleDataId)), this.yil.TsUiSceneRoleActor.Model?.CheckGetComponent(17)?.SetWeaponByWeaponData(r, e)
+                    r.GetRoleId() === this.RoleDataId && (e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(this.RoleDataId)), this.yil.TsUiSceneRoleActor.Model?.CheckGetComponent(19)?.SetWeaponByWeaponData(r, e)
                 }
             }
     }

@@ -36,7 +36,7 @@ let SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 
         return this.Lo = e, void 0 !== this.Lo.ResetRadius && (this.EMn = this.Lo.ResetRadius * this.Lo.ResetRadius), this.j6 = TICK_CHECK_INTERVAL, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(214), this.tVr = this.Entity.CheckGetComponent(169), this.Entity.CheckGetComponent(167) ? (this.DMn("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified, this.TMn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", ["PbDataID", this.Hte.CreatureData.GetPbDataId()]), !1)
+        return this.Hte = this.Entity.CheckGetComponent(215), this.tVr = this.Entity.CheckGetComponent(169), this.Entity.CheckGetComponent(167) ? (this.DMn("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified, this.TMn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", ["PbDataID", this.Hte.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate() {
         -1 !== this.EMn && (this.LDe = TimerSystem_1.TimerSystem.Forever(() => {

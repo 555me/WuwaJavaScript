@@ -14,7 +14,7 @@ const UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
     UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.bVi = 0, this.hGg = [], this.FYh = 0, this.lGg = [], this.JGi = 0, this.aTl = 0, this.K7g = ""
+        super(...arguments), this.bVi = 0, this.NGg = [], this.FYh = 0, this.VGg = [], this.JGi = 0, this.aTl = 0, this.N$g = ""
     }
     GetSkinId() {
         return this.bVi
@@ -23,10 +23,10 @@ let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBa
         return this.FYh
     }
     GetStickerIdList() {
-        return this.hGg
+        return this.NGg
     }
     GetDecorateIdList() {
-        return this.lGg
+        return this.VGg
     }
     SetSkinId(t) {
         this.bVi = t
@@ -35,19 +35,19 @@ let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBa
         this.FYh = t
     }
     SetStickerIdList(t) {
-        this.hGg = t
+        this.NGg = t
     }
     SetDecorateIdList(t) {
-        this.lGg = t
+        this.VGg = t
     }
     SetDecorationId(t, e) {
-        this.lGg[t - 1] = e
+        this.VGg[t - 1] = e
     }
     IsSameDecorationId(t, e) {
-        return this.lGg[t - 1] === e
+        return this.VGg[t - 1] === e
     }
     SetRoleData(t, e, o) {
-        this.JGi = t, this.aTl = e, this.K7g = o ?? ""
+        this.JGi = t, this.aTl = e, this.N$g = o ?? ""
     }
     GetRoleId() {
         return this.JGi
@@ -56,8 +56,8 @@ let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBa
         return this.aTl
     }
     GetAnimPath() {
-        return this.K7g
+        return this.N$g
     }
 };
-UiMotorDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(32)], UiMotorDataComponent), exports.UiMotorDataComponent = UiMotorDataComponent;
+UiMotorDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(34)], UiMotorDataComponent), exports.UiMotorDataComponent = UiMotorDataComponent;
 //# sourceMappingURL=UiMotorDataComponent.js.map

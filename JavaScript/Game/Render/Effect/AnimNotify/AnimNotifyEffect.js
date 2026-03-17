@@ -45,7 +45,7 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN {
         if (!f?.length) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "特效路径无效", ["meshComp", t?.GetName()], ["outer", i?.GetName()], ["animation", e?.GetName()]), AnimNotifyEffect.NotifyStat.Stop(), !1;
         if (!Info_1.Info.IsInCg() && i instanceof TsBaseCharacter_1.default && !this.GameplayTagsCheck(i)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 50, "AnimNotifyEffect: 特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer", i?.GetName()], ["animation", e?.GetName()]), AnimNotifyEffect.NotifyStat.Stop(), !1;
         if (this.DisableOnVehicle && i instanceof TsBaseCharacter_1.default) {
-            var o = i.GetEntityNoBlueprint()?.GetComponent(242);
+            var o = i.GetEntityNoBlueprint()?.GetComponent(243);
             if (o?.IsOnVehicle && "Motorcycle" === o.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 50, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", t?.GetName()], ["outer", i?.GetName()], ["animation", e?.GetName()]), AnimNotifyEffect.NotifyStat.Stop(), !1
         }
         EffectSystem_1.EffectSystem.InitializeWithPreview(!1);
@@ -60,7 +60,7 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN {
         e && EffectSystem_1.EffectSystem.IsValid(e) && (AnimNotifyEffect.AttachEffectToSkillStat.Start(), this.AttachEffectToSkill(t, e), AnimNotifyEffect.AttachEffectToSkillStat.Stop(), this.AttachEffectToSelfCentered(t, e), AnimNotifyEffect.SetupTransformStat.Start(), this.SetupTransform(EffectSystem_1.EffectSystem.GetEffectActor(e), t), AnimNotifyEffect.SetupTransformStat.Stop(), EffectSystem_1.EffectSystem.ForceCheckPendingInit(e))
     }
     GameplayTagsCheck(t) {
-        const e = t.CharacterActorComponent?.Entity?.GetComponent(217);
+        const e = t.CharacterActorComponent?.Entity?.GetComponent(218);
         return !e || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag, this.PlayNeedTags, t => e.HasTag(t))
     }
     AttachEffectToSkill(e, i) {
@@ -74,7 +74,7 @@ class AnimNotifyEffect extends UE.KuroEffectMakerAN {
     }
     AttachEffectToSelfCentered(t, e) {
         var i;
-        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(42)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(314))?.Valid && i.AddEffect(e))
+        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(42)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(316))?.Valid && i.AddEffect(e))
     }
     K2_PostChangeProperty(t) {
         if (t.op_Equality(RenderConfig_1.RenderConfig.UseSocketTransform)) this.UseSocketTransform = !1, this.LastSkeletalMesh && (e = this.LastSkeletalMesh.D_GetSocketTransform(this.SocketName, 3), this.Location = e.GetLocation().op_ToVector(), this.Rotation = e.GetRotation().Rotator(), this.Scale = e.GetScale3D().op_ToVector());

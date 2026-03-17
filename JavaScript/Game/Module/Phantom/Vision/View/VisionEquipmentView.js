@@ -31,6 +31,7 @@ const UE = require("ue"),
     RoleVisionDragHeadItem_1 = require("../../../RoleUi/TabView/VisionSubView/RoleVisionDragHeadItem"),
     VisionCommonDragItem_1 = require("../../../RoleUi/TabView/VisionSubView/VisionCommonDragItem"),
     UiSceneManager_1 = require("../../../UiComponent/UiSceneManager"),
+    UiSceneUtils_1 = require("../../../UiComponent/UiSceneUtils"),
     UiModelUtil_1 = require("../../../UiModel/UiModelUtil"),
     LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView"),
     PhantomBattleController_1 = require("../../PhantomBattle/PhantomBattleController"),
@@ -46,7 +47,7 @@ const UE = require("ue"),
     INVALIDINDEX = 999;
 class VisionEquipmentView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Z6i = 10, this.T9i = void 0, this.L9i = TickSystem_1.TickSystem.InvalidId, this.D9i = TickSystem_1.TickSystem.InvalidId, this.R9i = TickSystem_1.TickSystem.InvalidId, this.U9i = TickSystem_1.TickSystem.InvalidId, this.dFe = 0, this.A9i = 0, this.P9i = 0, this.Uqe = 0, this.x9i = new Array, this.lqe = void 0, this.LoopScrollView = void 0, this.w9i = new Array, this.B9i = void 0, this.b9i = 0, this.q9i = void 0, this.G9i = void 0, this.N9i = 0, this.vpt = void 0, this.Mpt = void 0, this.O9i = void 0, this.k9i = INVALIDINDEX, this.rut = 0, this.F9i = 0, this.V9i = !1, this.H9i = !1, this.j9i = 0, this.W9i = 0, this.K9i = TickSystem_1.TickSystem.InvalidId, this.Q9i = void 0, this.VisionEquipmentDragItem = void 0, this.X9i = new Array, this.$9i = void 0, this.xut = 0, this.Y9i = 0, this.J9i = 0, this.z9i = 0, this.Z9i = 0, this.e7i = void 0, this.O5t = 0, this.t7i = new Array, this.h8e = void 0, this.i7i = new Array, this._Zf = new Map, this.Ife = !1, this.H8i = !1, this.o7i = !1, this.r7i = 0, this.n7i = !0, this.s7i = !1, this.Gsa = 0, this.Ko_ = void 0, this.cGd = 0, this.JTt = i => {
+        super(...arguments), this.Z6i = 10, this.T9i = void 0, this.L9i = TickSystem_1.TickSystem.InvalidId, this.D9i = TickSystem_1.TickSystem.InvalidId, this.R9i = TickSystem_1.TickSystem.InvalidId, this.U9i = TickSystem_1.TickSystem.InvalidId, this.dFe = 0, this.A9i = 0, this.P9i = 0, this.Uqe = 0, this.IlC = 0, this.x9i = new Array, this.lqe = void 0, this.LoopScrollView = void 0, this.w9i = new Array, this.B9i = void 0, this.b9i = 0, this.q9i = void 0, this.G9i = void 0, this.N9i = 0, this.vpt = void 0, this.Mpt = void 0, this.O9i = void 0, this.k9i = INVALIDINDEX, this.rut = 0, this.F9i = 0, this.V9i = !1, this.H9i = !1, this.j9i = 0, this.W9i = 0, this.K9i = TickSystem_1.TickSystem.InvalidId, this.Q9i = void 0, this.VisionEquipmentDragItem = void 0, this.X9i = new Array, this.$9i = void 0, this.xut = 0, this.Y9i = 0, this.J9i = 0, this.z9i = 0, this.Z9i = 0, this.e7i = void 0, this.O5t = 0, this.t7i = new Array, this.h8e = void 0, this.i7i = new Array, this.uZf = new Map, this.Ife = !1, this.H8i = !1, this.o7i = !1, this.r7i = 0, this.n7i = !0, this.s7i = !1, this.Gsa = 0, this.Ko_ = void 0, this.cGd = 0, this.JTt = i => {
             "ContrastSwitch" === i && this.GetItem(11).SetUIActive(this.o7i)
         }, this.Vcm = () => {
             this.Z9i = 0, this.vpt?.TryClearData(), this.h8e.GetSelectedIndex() !== this.Z9i && this.h8e.SetSelectedIndex(this.Z9i)
@@ -93,7 +94,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
             1 === this.GetExtendToggle(34).GetToggleState() && (this.GetExtendToggle(34).SetToggleState(0), this.Ko_.Hide()), this.ctc()
         }, this.sGe = () => {
             var i = new VisionMediumItemGrid_1.VisionMediumItemGrid;
-            return i.SetUseFixedAsync(!0), i.SetClickToggleEvent(this.g7i), i.SetOnRefreshEvent(this.f7i), i.SetOnPointDownCallBack(this.p7i), i.SetOnPointUpCallBack(this.v7i), i
+            return i.Source = this.IlC, i.RoleId = this.dFe, i.SetUseFixedAsync(!0), i.SetClickToggleEvent(this.g7i), i.SetOnRefreshEvent(this.f7i), i.SetOnPointDownCallBack(this.p7i), i.SetOnPointUpCallBack(this.v7i), i
         }, this.f7i = i => {
             i.CheckSelectedState(this.B9i) && (this.LoopScrollView.DeselectCurrentGridProxy(), this.LoopScrollView.SelectGridProxy(i.GridIndex, !1))
         }, this.p7i = (i, t) => {
@@ -272,7 +273,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.OpenParam,
-            i = (this.dFe = i.RoleId, this.cGd = i.SelectIndex, this.q9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(10)), await this.q9i.Init(), this.G9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(11)), await this.G9i.Init(), await this.hHi(), this.Ko_ = new VisionEquipmentRecommendItem_1.VisionEquipmentRecommendItem, this.GetItem(33));
+            i = (this.dFe = i.RoleId, this.cGd = i.SelectIndex, i.Source && (this.IlC = i.Source), this.q9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(10)), await this.q9i.Init(), this.G9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(11)), await this.G9i.Init(), await this.hHi(), this.Ko_ = new VisionEquipmentRecommendItem_1.VisionEquipmentRecommendItem, this.GetItem(33));
         await this.Ko_.CreateByActorAsync(i.GetOwner()), this.Ko_.BindOnChangeAttrCallBack(this.$o_), this.Ko_.OnDeselectMainPhantomCallback = this.Vcm, this.h8e = new CommonDropDown_1.CommonDropDown(this.GetItem(22), this.m8e, this.c8e), await this.h8e.Init()
     }
     oHi() {
@@ -280,7 +281,8 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
     }
     async hHi() {
         for (let i = 0; i <= 4; i++) {
-            var t = new RoleVisionDragHeadItem_1.RoleVisionDragHeadItem(this.GetItem(i), 0 + i, void 0);
+            var t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe),
+                t = new RoleVisionDragHeadItem_1.RoleVisionDragHeadItem(this.GetItem(i), 0 + i, t, !1, !1, this.IlC);
             this.x9i.push(t)
         }
         this.VisionEquipmentDragItem = new VisionEquipmentDragItem_1.VisionEquipmentDragItem(this.GetItem(16)), await this.VisionEquipmentDragItem.Init(), this.VisionEquipmentDragItem.SetActive(!1), this.$9i = new VisionCommonDragItem_1.VisionCommonDragItem(this.VisionEquipmentDragItem.GetRootItem(), this.VisionEquipmentDragItem.GetDragComponent(), this.GetItem(15), -1), this.GetItem(16).SetUIActive(!1), await Promise.all([...this.x9i.map(async i => i.Init())]), this.x9i.forEach(i => {
@@ -293,12 +295,12 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
     aHi() {
         const h = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.dFe);
         var i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray();
-        this._Zf.clear(), i.forEach(i => {
-            this.i7i.push(i.Id), this._Zf.set(i.Id, i.SortId)
+        this.uZf.clear(), i.forEach(i => {
+            this.i7i.push(i.Id), this.uZf.set(i.Id, i.SortId)
         }), this.i7i.sort((t, s) => {
             var i = h.find(i => i.GetRecommendFetterGroupId() === t),
                 e = h.find(i => i.GetRecommendFetterGroupId() === s);
-            return i && !e ? -1 : !i && e ? 1 : i && e ? (i = i.GetUsage(), e.GetUsage() - i) : this._Zf.get(s) - this._Zf.get(t)
+            return i && !e ? -1 : !i && e ? 1 : i && e ? (i = i.GetUsage(), e.GetUsage() - i) : this.uZf.get(s) - this.uZf.get(t)
         }), this.i7i.unshift(0), this.h8e.SetOnSelectCall(this.C8e), this.h8e.SetShowType(0), this.h8e.InitScroll(this.i7i, this.g8e, this.Z9i)
     }
     sHi() {
@@ -473,7 +475,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var i;
-        ModelManager_1.ModelManager.PhantomBattleModel?.AddNeedCameraFocusMethodDisableViewCount(), UiSceneManager_1.UiSceneManager.SetSceneFloorReflection(!0, !0), 0 < this.N9i && !UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && (i = this.N9i, this.N9i = 0, this._7i(i, !1)), ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex(), this.U7i(this.B9i), this.C7i(), ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpTag() ? (this.a7i(), ModelManager_1.ModelManager.PhantomBattleModel.ClearVisionLevelUp()) : 0 < ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId ? (this.Z9i = this.i7i.indexOf(ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId), ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId = 0, this.h8e.SetSelectedIndex(this.Z9i)) : this.a7i(), this.K7i(), this.MHi(), this.uHi(), this.P7i(), this.G7i()
+        ModelManager_1.ModelManager.PhantomBattleModel?.AddNeedCameraFocusMethodDisableViewCount(), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !0), 0 < this.N9i && !UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && (i = this.N9i, this.N9i = 0, this._7i(i, !1)), ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex(), this.U7i(this.B9i), this.C7i(), ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpTag() ? (this.a7i(), ModelManager_1.ModelManager.PhantomBattleModel.ClearVisionLevelUp()) : 0 < ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId ? (this.Z9i = this.i7i.indexOf(ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId), ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId = 0, this.h8e.SetSelectedIndex(this.Z9i)) : this.a7i(), this.K7i(), this.MHi(), this.uHi(), this.P7i(), this.G7i()
     }
     K7i() {
         ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter && (ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = void 0)

@@ -9,7 +9,7 @@ class VisionRefineTabCostItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.eZs = void 0, this.DisplayIndex = 0, this.GridIndex = 0, this.ScrollViewDelegate = void 0, this.eTt = () => {
             this.eZs?.OnClick?.()
-        }, this.j7g = () => !this.eZs?.CanChangeExecute || this.eZs.CanChangeExecute(this.eZs.CostType)
+        }, this.q$g = () => !this.eZs?.CanChangeExecute || this.eZs.CanChangeExecute(this.eZs.CostType)
     }
     Clear() {
         this.eZs = void 0, this.DisplayIndex = 0, this.GridIndex = 0
@@ -41,7 +41,7 @@ class VisionRefineTabCostItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0)?.CanExecuteChange.Bind(this.j7g)
+        this.GetExtendToggle(0)?.CanExecuteChange.Bind(this.q$g)
     }
     CheckChosen(i) {
         return i === this.eZs?.CostType

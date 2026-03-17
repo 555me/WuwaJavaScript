@@ -6,10 +6,10 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     LoopScrollMediumItemGrid_1 = require("../../../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class SpringManorWeaponExhibitGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
-        super(...arguments), this.qmg = void 0, this.$8i = void 0
+        super(...arguments), this.Emg = void 0, this.$8i = void 0
     }
     BindOnWeaponSelected(e) {
-        this.qmg = e
+        this.Emg = e
     }
     OnSelected() {
         this.SetSelected(!0, !1)
@@ -29,7 +29,7 @@ class SpringManorWeaponExhibitGrid extends LoopScrollMediumItemGrid_1.LoopScroll
         this.Apply(e), this.SetSelected(i, !1)
     }
     OnExtendToggleStateChanged(e) {
-        this.qmg && this.$8i && this.qmg(this.$8i.ConfigId, this.GridIndex)
+        this.Emg && this.$8i && this.Emg(this.$8i.ConfigId, this.GridIndex)
     }
 }
 exports.SpringManorWeaponExhibitGrid = SpringManorWeaponExhibitGrid;

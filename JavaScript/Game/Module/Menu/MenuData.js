@@ -118,14 +118,14 @@ class MenuData {
         if (this.FunctionId === GameSettingsDefine_1.EFunction.Filter) return 1 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.EyeProtection) return 2 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.HDR) return UE.KuroGISystem.CheckWindowsSupportHDR();
-        if (this.N6g()) return !1;
+        if (this.z9g()) return !1;
         for (var [e, t] of this.gac) {
             e = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(e);
             if (void 0 !== e && t.includes(e)) return !1
         }
         return !0
     }
-    N6g() {
+    z9g() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
             e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
         if (!e) return !1;
@@ -161,6 +161,12 @@ class MenuData {
         var e = this.hHa;
         return !!e && !StringUtils_1.StringUtils.IsBlank(e)
     }
+    GetDetailPopId() {
+        return this.rSl.DetailPop
+    }
+    ShowHelpBtn() {
+        return 0 < this.rSl.DetailPop || this.HasDetailText()
+    }
     GetDetailTextId() {
         return this.hHa
     }
@@ -173,6 +179,11 @@ class MenuData {
     IsRecommendIndex(e) {
         var t;
         return this.FunctionId === GameSettingsDefine_1.EFunction.IMAGEQUALITY && !ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom && void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv()) && this.OptionsValueList.indexOf(t) === e
+    }
+    GetDetailSpritePath() {
+        var e;
+        let t = void 0;
+        return e = 0 < this.GetDetailPopId() ? MenuDefine_1.MENU_DETAIL_SPRITE_POP : MenuDefine_1.MENU_DETAIL_SPRITE_TEXT, t = this.CanClickWhenDisable ? e : MenuDefine_1.MENU_DETAIL_SPRITE_LOCK, [(e ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e) : void 0) ?? "", (t ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(t) : void 0) ?? ""]
     }
 }
 exports.MenuData = MenuData;

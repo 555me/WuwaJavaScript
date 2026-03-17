@@ -77,11 +77,14 @@ class PhantomDataBase {
     GetPhantomLevel() {
         return this.PhantomLevel
     }
+    GetVisionNoCultivated() {
+        return 0 === this.GetPhantomLevel() && 0 === this.GetExp()
+    }
     GetVisionIfCanRecovery(t) {
-        return !(t && this.GetQuality() < CalabashDefine_1.VISION_GOLD_QUALITY || 0 !== this.GetPhantomLevel() || 0 !== this.GetExp() || this.GetIsLock())
+        return !(t && this.GetQuality() < CalabashDefine_1.VISION_GOLD_QUALITY) && this.GetVisionNoCultivated() && !this.GetIsLock()
     }
     GetVisionIfCanRefine(t) {
-        return !(this.GetQuality() < CalabashDefine_1.VISION_REFINE_FILTER_QUALITY) && (0 === t ? 0 === this.GetPhantomLevel() && 0 === this.GetExp() : 1 === t && this.GetMaxSubPropCount() === this.PhantomSubProp.length)
+        return !(this.GetQuality() < CalabashDefine_1.VISION_REFINE_FILTER_QUALITY) && (0 === t ? this.GetVisionNoCultivated() : 1 === t && this.GetMaxSubPropCount() === this.PhantomSubProp.length)
     }
     IsMax() {
         return this.PhantomLevel >= ControllerHolder_1.ControllerHolder.PhantomBattleController.GetMaxLevel(this.BVi)
@@ -112,7 +115,7 @@ class PhantomDataBase {
         return this.PhantomExp
     }
     UpdateData(t) {
-        this.BVi = t.b9n ?? 0, this.FuncValue = t.Vws ?? 0, this.PhantomLevel = t.$ws ?? 0, this.PhantomExp = t.Hws ?? 0, this.PhantomMainProp = t.jws ?? [], this.PhantomSubProp = t.Wws ?? [], this.FetterGroupId = t.Kws ?? 0, this.bVi = t.Z7n ?? 0, this.UnAckSubProp = t.DFg ?? [], this.LockSubPropIndices = t.bSg ?? []
+        this.BVi = t.b9n ?? 0, this.FuncValue = t.Vws ?? 0, this.PhantomLevel = t.$ws ?? 0, this.PhantomExp = t.Hws ?? 0, this.PhantomMainProp = t.jws ?? [], this.PhantomSubProp = t.Wws ?? [], this.FetterGroupId = t.Kws ?? 0, this.bVi = t.Z7n ?? 0, this.UnAckSubProp = t.uNg ?? [], this.LockSubPropIndices = t.LSg ?? []
     }
     SetMainProp(t) {
         this.PhantomMainProp = t

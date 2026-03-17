@@ -24,6 +24,9 @@ class AppUtil {
     static IsPioneerApp() {
         return BaseConfigController_1.BaseConfigController.GetPublicValue("AppTag") === PIONEER_APP_TAG
     }
+    static GetAppVersion() {
+        return UE.KuroLauncherLibrary.GetAppVersion()
+    }
 }
 exports.AppUtil = AppUtil;
 //# sourceMappingURL=AppUtil.js.map

@@ -112,7 +112,7 @@ let SceneItemMovementSyncComponent = class SceneItemMovementSyncComponent extend
         this.nLl(e, t, !1, o);
         var r = Protocol_1.Aki.Protocol.Cp_.create(),
             n = (r.F4n = this.CreatureDataComp?.GetCreatureDataId() ?? INVALID_ID, Protocol_1.Aki.Protocol.Fw_.create());
-        return (n.Z4n = e) !== ESceneItemParamKey.Proto_SceneItemBBKey_ManipulatableState ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 19, "[ModifyState] 未知的黑板值字段", ["creatureId", this.CreatureDataComp?.GetCreatureDataId()], ["entityId", this.Entity.Id], ["pbDataId", this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reason", o]), !1) : (n.V8n = t, n.e5n = "V8n", r.C6n = [n], Net_1.Net.Call(16728, r, () => {}), this.CollectSampleAndSend(!0), !0)
+        return (n.Z4n = e) !== ESceneItemParamKey.Proto_SceneItemBBKey_ManipulatableState ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 19, "[ModifyState] 未知的黑板值字段", ["creatureId", this.CreatureDataComp?.GetCreatureDataId()], ["entityId", this.Entity.Id], ["pbDataId", this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reason", o]), !1) : (n.V8n = t, n.e5n = "V8n", r.C6n = [n], Net_1.Net.Call(23510, r, () => {}), this.CollectSampleAndSend(!0), !0)
     }
 };
 SceneItemMovementSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(169)], SceneItemMovementSyncComponent), exports.SceneItemMovementSyncComponent = SceneItemMovementSyncComponent;

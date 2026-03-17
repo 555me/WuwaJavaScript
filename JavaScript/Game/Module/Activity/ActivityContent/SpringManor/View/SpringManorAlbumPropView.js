@@ -31,7 +31,7 @@ class SpringManorAlbumPropView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnBeforeDestroy() {
-        this.Ayg()
+        this.Dyg()
     }
     OnBeforeShow() {
         this.Og(), this.C5t = TimerSystem_1.TimerSystem.Delay(this.vOm, DEFAULT_AUTO_CLOSE_TIME)
@@ -42,7 +42,7 @@ class SpringManorAlbumPropView extends UiViewBase_1.UiViewBase {
             r = (r && (0 === (r = r.Type) ? (this.GetText(2)?.ShowTextNew("PrefabTextItem_1493464652_Text"), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_AlbumPropIcon01"), this.SetTextureByPath(e, this.GetTexture(1))) : 1 === r && (this.GetText(2)?.ShowTextNew("PrefabTextItem_3103733560_Text"), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_AlbumPropIcon00"), this.SetTextureByPath(e, this.GetTexture(1)))), ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(i.ConfigId));
         r && this.GetText(3)?.ShowTextNew(r?.DescriptionTitle)
     }
-    Ayg() {
+    Dyg() {
         this.C5t?.Valid() && (TimerSystem_1.TimerSystem.Remove(this.C5t), this.C5t = void 0)
     }
 }

@@ -23,21 +23,21 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     AutoPilotStateView_1 = require("./AutoPilotStateView");
 class AutoPilotView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ZZf = void 0, this.sKe = TickSystem_1.TickSystem.InvalidId, this.i7m = void 0, this.vKt = void 0, this.o7m = void 0, this.s7m = void 0, this.a7m = void 0, this.PhotoBtn = void 0, this.IsMovieModeHideUi = !1, this.UiItemOffsetConfig = [], this.Yxf = !1, this.zxf = 0, this.Jxf = 0, this.Zxf = 0, this.eBf = 0, this.kkf = !1, this.Ogf = !1, this.J_ = e => {
-            ModelManager_1.ModelManager.AutoPilotModel?.GetIsCanShowSkipBtn() && this.qkf(), this.Okf(), this.sBf(e)
+        super(...arguments), this.eeg = void 0, this.sKe = TickSystem_1.TickSystem.InvalidId, this.i7m = void 0, this.vKt = void 0, this.o7m = void 0, this.s7m = void 0, this.a7m = void 0, this.PhotoBtn = void 0, this.IsMovieModeHideUi = !1, this.UiItemOffsetConfig = [], this.zxf = !1, this.Jxf = 0, this.Zxf = 0, this.eBf = 0, this.tBf = 0, this.Xkf = !1, this.Zgf = !1, this.J_ = e => {
+            ModelManager_1.ModelManager.AutoPilotModel?.GetIsCanShowSkipBtn() && this.Ykf(), this.zkf(), this.aBf(e)
         }, this.$Ht = () => {
             this.HandleClickSkipBtn()
         }, this.DSi = () => {
-            this.ekf()
+            this.tkf()
         }, this.p7m = () => {
             this.EnterMovieMode()
         }, this.v7m = () => {
             ModelManager_1.ModelManager.AutoPilotModel?.GetIsInMovieMode() || this.ExitMovieMode()
-        }, this.iBf = () => {
-            this.Yxf = !0
         }, this.rBf = () => {
-            this.Yxf = !1
-        }, this.eHf = async () => {
+            this.zxf = !0
+        }, this.oBf = () => {
+            this.zxf = !1
+        }, this.tHf = async () => {
             ModelManager_1.ModelManager.ShipTogetherModel?.RiderSharingState && (ModelManager_1.ModelManager.AutoPilotModel.ExitMovieModeWithRideShareQuitPromise = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeRequest, !1, !1), await ModelManager_1.ModelManager.AutoPilotModel.ExitMovieModeWithRideShareQuitPromise.Promise) && await TimerSystem_1.GameplayTimerSystem.Wait(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingRideBlackScreenQuit * MathUtils_1.MathUtils.SecondToMillisecond)
         }, this.OnClickPhotoBtn = () => {
             ControllerHolder_1.ControllerHolder.PhotographController.ScreenShot({
@@ -51,11 +51,11 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
             })
         }, this.E7m = (e, t) => !!ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode() || e !== InputMappingsDefine_1.actionMappings.地图, this.I7m = (e, t) => {
             0 !== t && ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("ExitAutoPilotByInput")
-        }, this.jgf = e => {
-            ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode() || (this.oBf(e.Progress), this.RootItem?.SetAlpha(1 - e.Progress), ModelManager_1.ModelManager.BattleUiModel.SetBattleUiAlpha(1 - e.Progress))
-        }, this.Wgf = e => {
-            this.Qgf(e)
-        }, this.r0f = (t, i) => {
+        }, this.n0f = e => {
+            ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode() || (this.nBf(e.Progress), this.RootItem?.SetAlpha(1 - e.Progress), ModelManager_1.ModelManager.BattleUiModel.SetBattleUiAlpha(1 - e.Progress))
+        }, this.a0f = e => {
+            this.h0f(e)
+        }, this.p0f = (t, i) => {
             this.UiItemOffsetConfig.forEach(e => {
                 MovieModeUtil_1.MovieModeUtil.ApplyAspectOffsetToUi(e, t, i)
             }), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "AutoPilotView:ApplyAspectOffset", ["isApply", t])
@@ -64,44 +64,44 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
         }
     }
     set B7m(e) {
-        this.kkf !== e && (this.kkf = e, this.k7m(), e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "ShowAutoPilotMovieBtn")
+        this.Xkf !== e && (this.Xkf = e, this.k7m(), e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "ShowAutoPilotMovieBtn")
     }
     get B7m() {
-        return this.kkf
+        return this.Xkf
     }
-    set kgf(e) {
-        this.Ogf !== e && (this.Ogf = e, this.Gkf())
+    set zgf(e) {
+        this.Zgf !== e && (this.Zgf = e, this.Jkf())
     }
-    get kgf() {
-        return this.Ogf
+    get zgf() {
+        return this.Zgf
     }
     async OnBeforeStartAsync() {
-        this.ZZf = new AutoPilotStateView_1.AutoPilotStateView, await this.ZZf.CreateByResourceIdAsync("UiItem_MotorAutoCruise", this.RootItem), this.AddChild(this.ZZf)
+        this.eeg = new AutoPilotStateView_1.AutoPilotStateView, await this.eeg.CreateByResourceIdAsync("UiItem_MotorAutoCruise", this.RootItem), this.AddChild(this.eeg)
     }
     OnStart() {
         this.v0t(), this.InitUi(), this.InitUiItemAspectOffsetConfig(), this.RefreshUiVisible(), this.Ore()
     }
     InitUiItemAspectOffsetConfig() {}
     InitUi() {
-        this.Kgf(), this.A7m(), this.D7m(), this.U7m(), this.x7m()
+        this.l0f(), this.A7m(), this.D7m(), this.U7m(), this.x7m(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, !0)
     }
     Ore() {
-        InputManager_1.InputManager.RegisterLockShortcutKeyReason("AutoPilotView", this.E7m), ModelManager_1.ModelManager.AutoPilotModel.IsAllowExitByMove && (ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.MotorMoveForward, this.I7m), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.MotorMoveRight, this.I7m)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate, this.jgf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeHideUiChange, this.Wgf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetApply, this.r0f), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.RegisterExtraRefreshData("AutoPilotView", this)
+        InputManager_1.InputManager.RegisterLockShortcutKeyReason("AutoPilotView", this.E7m), ModelManager_1.ModelManager.AutoPilotModel.IsAllowExitByMove && (ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.MotorMoveForward, this.I7m), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.MotorMoveRight, this.I7m)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate, this.n0f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeHideUiChange, this.a0f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetApply, this.p0f), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.RegisterExtraRefreshData("AutoPilotView", this)
     }
     kre() {
-        InputManager_1.InputManager.RemoveLockShortcutKeyReason("AutoPilotView"), ModelManager_1.ModelManager.AutoPilotModel.IsAllowExitByMove && (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.MotorMoveForward, this.I7m), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.MotorMoveRight, this.I7m)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate, this.jgf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeHideUiChange, this.Wgf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetApply, this.r0f), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData("AutoPilotView")
+        InputManager_1.InputManager.RemoveLockShortcutKeyReason("AutoPilotView"), ModelManager_1.ModelManager.AutoPilotModel.IsAllowExitByMove && (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.MotorMoveForward, this.I7m), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.MotorMoveRight, this.I7m)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetUpdate, this.n0f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeHideUiChange, this.a0f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetApply, this.p0f), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData("AutoPilotView")
     }
-    Kgf() {
+    l0f() {
         this.vKt = this.GetButton(this.GetSkipBtnCompId()), this.vKt && (ModelManager_1.ModelManager.AutoPilotModel.GetIsCanShowSkipBtn() ? this.vKt.OnClickCallBack.Bind(this.$Ht) : this.vKt.RootUIComp.SetUIActive(!1))
     }
     U7m() {
-        this.s7m = this.GetButton(this.GetRideShareBtnCompId()), this.s7m?.OnPointDownCallBack.Bind(this.iBf), this.s7m?.OnPointUpCallBack.Bind(this.rBf), this.s7m?.OnPointExitCallBack.Bind(this.rBf), this.Jxf = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotMovieModeRideShareLongPressTime") ?? 1, this.Jxf *= CommonDefine_1.MILLIONSECOND_PER_SECOND
+        this.s7m = this.GetButton(this.GetRideShareBtnCompId()), this.s7m?.OnPointDownCallBack.Bind(this.rBf), this.s7m?.OnPointUpCallBack.Bind(this.oBf), this.s7m?.OnPointExitCallBack.Bind(this.oBf), this.Zxf = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotMovieModeRideShareLongPressTime") ?? 1, this.Zxf *= CommonDefine_1.MILLIONSECOND_PER_SECOND
     }
     A7m() {
         this.a7m = this.GetButton(this.GetExitBtnCompId()), this.a7m && this.a7m.OnClickCallBack.Bind(this.DSi)
     }
     D7m() {
-        this.o7m = this.GetButton(this.GetMovieBtnCompId()), this.o7m?.OnPointDownCallBack.Bind(this.p7m), this.o7m?.OnPointUpCallBack.Bind(this.v7m), this.o7m?.OnPointExitCallBack.Bind(this.v7m), this.i7m = this.GetTexture(this.GetMovieBtnProgressCompId()), this.oBf(0), this.Zxf = CommonParamById_1.configCommonParamById.GetIntConfig("EnterMovieModeTimeThreshold") ?? 1, this.eBf = CommonParamById_1.configCommonParamById.GetIntConfig("ExitMovieModeTimeThreshold") ?? 1
+        this.o7m = this.GetButton(this.GetMovieBtnCompId()), this.o7m?.OnPointDownCallBack.Bind(this.p7m), this.o7m?.OnPointUpCallBack.Bind(this.v7m), this.o7m?.OnPointExitCallBack.Bind(this.v7m), this.i7m = this.GetTexture(this.GetMovieBtnProgressCompId()), this.nBf(0), this.eBf = CommonParamById_1.configCommonParamById.GetIntConfig("EnterMovieModeTimeThreshold") ?? 1, this.tBf = CommonParamById_1.configCommonParamById.GetIntConfig("ExitMovieModeTimeThreshold") ?? 1
     }
     x7m() {
         this.PhotoBtn = this.GetButton(this.GetPhotoBtnCompId()), this.PhotoBtn?.OnClickCallBack.Bind(this.OnClickPhotoBtn)
@@ -115,27 +115,27 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
     OnAfterHide() {
         this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Pause(this.sKe)
     }
-    async ekf() {
+    async tkf() {
         ModelManager_1.ModelManager.AutoPilotModel?.GetIsInMovieMode() ? await this.ExitMovieMode() : ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("OnClickExitBtn")
     }
-    Hgf() {
-        ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!0), ModelManager_1.ModelManager.MovieModeModel?.FreezeUi("EnterRideShareMode"), ModelManager_1.ModelManager.ShipTogetherModel.IsInMovieRideSharingMode ? this.Ygf() : this.zgf()
+    o0f() {
+        ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!0), ModelManager_1.ModelManager.MovieModeModel?.FreezeUi("EnterRideShareMode"), ModelManager_1.ModelManager.ShipTogetherModel.IsInMovieRideSharingMode ? this.u0f() : this.c0f()
     }
-    async zgf() {
-        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, ModelManager_1.ModelManager.ShipTogetherModel?.MotorSharingRideBlackScreenLoad), await this.Zgf(), await this.Jgf(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(0), this.L_g()
+    async c0f() {
+        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, ModelManager_1.ModelManager.ShipTogetherModel?.MotorSharingRideBlackScreenLoad), await this.m0f(), await this.d0f(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(0), this.L_g()
     }
-    async Ygf() {
-        ControllerHolder_1.ControllerHolder.MovieModeController.IsPlayingSpecialMovieCamera(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingMovieCameraConfig) || (await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, ModelManager_1.ModelManager.ShipTogetherModel?.MotorSharingRideBlackScreenLoad), await this.Jgf(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(0)), this.L_g()
+    async u0f() {
+        ControllerHolder_1.ControllerHolder.MovieModeController.IsPlayingSpecialMovieCamera(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingMovieCameraConfig) || (await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, ModelManager_1.ModelManager.ShipTogetherModel?.MotorSharingRideBlackScreenLoad), await this.d0f(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(0)), this.L_g()
     }
     L_g() {
         UiManager_1.UiManager.OpenView("MotorcycleTogetherView", void 0, e => {
             e || (ModelManager_1.ModelManager.MovieModeModel?.UnFreezeUi("EnterRideShareMode"), this.UpdateRideShareProgress(0))
         })
     }
-    async Jgf() {
+    async d0f() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "播放共乘镜头（开始）"), await ControllerHolder_1.ControllerHolder.MovieModeController.PlaySpecialMovieCamera(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingMovieCameraConfig), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "播放共乘镜头（结束）")
     }
-    async Zgf() {
+    async m0f() {
         ModelManager_1.ModelManager.ShipTogetherModel?.RiderSharingState && (ModelManager_1.ModelManager.AutoPilotModel.EnterRideSharePromise = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeRequest, !0, !1), await ModelManager_1.ModelManager.AutoPilotModel.EnterRideSharePromise.Promise) && await TimerSystem_1.GameplayTimerSystem.Wait(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingRideBlackScreenQuit * MathUtils_1.MathUtils.SecondToMillisecond)
     }
     EnterMovieMode() {
@@ -145,26 +145,26 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
                 SpecElementIndex: ModelManager_1.ModelManager.AutoPilotModel?.AutoPilotMovieCameraInitialIndex
             },
             e = {
-                BlendTime: this.Zxf,
+                BlendTime: this.eBf,
                 MovieCameraConfig: {
                     MovieCameraType: e
                 },
                 Parent: this
             };
         ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e, e => {
-            e && (ModelManager_1.ModelManager.BattleUiModel?.SetBattleUiAlpha(1), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(15, [4, 17, 40], !1), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!0), this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
+            e && (ModelManager_1.ModelManager.BattleUiModel?.SetBattleUiAlpha(1), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(15, [4, 40], !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, !1), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!0), this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
         })
     }
     async ExitMovieMode(e) {
         e = {
-            BlendTime: e ?? this.eBf,
-            BlackFadeInTime: this.eBf
+            BlendTime: e ?? this.tBf,
+            BlackFadeInTime: this.tBf
         };
-        e.AfterBlackFadeInCallbackAsync = this.eHf, await ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(e, e => {
-            e && (this.oBf(0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(15, [4, 17, 37, 40], !0), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!1), this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
+        e.AfterBlackFadeInCallbackAsync = this.tHf, await ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(e, e => {
+            e && (this.nBf(0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(15, [4, 37, 40], !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, !0), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!1), this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
         })
     }
-    Okf() {
+    zkf() {
         if (ModelManager_1.ModelManager.AutoPilotModel.GetAutoPilotTime() < ModelManager_1.ModelManager.AutoPilotModel.GetEnterMovieModeTimeThreshold()) this.B7m = !1;
         else {
             var e = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
@@ -175,17 +175,17 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
             this.B7m = !0
         }
     }
-    qkf() {
-        ModelManager_1.ModelManager.AutoPilotModel.GetAutoPilotTime() < ModelManager_1.ModelManager.AutoPilotModel.GetCanSkipTimeThreshold() && (this.kgf = !1);
+    Ykf() {
+        ModelManager_1.ModelManager.AutoPilotModel.GetAutoPilotTime() < ModelManager_1.ModelManager.AutoPilotModel.GetCanSkipTimeThreshold() && (this.zgf = !1);
         var e, t = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
-        t && (e = ModelManager_1.ModelManager.AutoPilotModel.GetCanSkipDistanceThreshold(), t.GetDistSquaredPlayerToEndPoint() < e) && (this.kgf = !1), this.kgf = !0
+        t && (e = ModelManager_1.ModelManager.AutoPilotModel.GetCanSkipDistanceThreshold(), t.GetDistSquaredPlayerToEndPoint() < e) && (this.zgf = !1), this.zgf = !0
     }
     k7m() {
         var e = ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode();
         this.o7m?.RootUIComp?.SetUIActive(this.B7m && !e)
     }
-    Gkf() {
-        this.vKt?.RootUIComp?.SetUIActive(!this.IsMovieModeHideUi && this.kgf)
+    Jkf() {
+        this.vKt?.RootUIComp?.SetUIActive(!this.IsMovieModeHideUi && this.zgf)
     }
     G7m() {
         this.a7m?.RootUIComp?.SetUIActive(!this.IsMovieModeHideUi)
@@ -193,44 +193,44 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
     RefreshPhotoBtnVisible() {
         this.PhotoBtn?.RootUIComp?.SetUIActive(!this.IsMovieModeHideUi)
     }
-    t0f() {
+    g0f() {
         var e = ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode() && !this.IsMovieModeHideUi;
         this.s7m?.RootUIComp?.SetUIActive(e)
     }
-    eeg() {
+    teg() {
         var e = ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode();
-        this.ZZf?.SetUiActive(!e)
+        this.eeg?.SetUiActive(!e)
     }
     RefreshUiVisible() {
-        this.t0f(), this.k7m(), this.Gkf(), this.G7m(), this.RefreshPhotoBtnVisible()
+        this.g0f(), this.k7m(), this.Jkf(), this.G7m(), this.RefreshPhotoBtnVisible()
     }
     RefreshUiByIsMovieModeHideUi() {
-        this.Gkf(), this.G7m(), this.RefreshPhotoBtnVisible(), this.t0f()
+        this.Jkf(), this.G7m(), this.RefreshPhotoBtnVisible(), this.g0f()
     }
     RefreshUiByIsInMovieMode() {
-        this.k7m(), this.t0f(), this.eeg()
+        this.k7m(), this.g0f(), this.teg()
     }
-    async Qgf(e) {
+    async h0f(e) {
         var t;
         this.IsMovieModeHideUi === e && ModelManager_1.ModelManager.AutoPilotModel?.GetIsInMovieMode() || (this.IsMovieModeHideUi = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(15, [37], !e), t = this.RootItem?.GetAlpha() ?? 0, e ? (0 < t && (this.RootItem?.PlayUIItemAlphaTween(1, 0, AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME), await TimerSystem_1.GameplayTimerSystem.Wait(AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME * MathUtils_1.MathUtils.SecondToMillisecond)), this.RefreshUiByIsMovieModeHideUi()) : (this.RefreshUiByIsMovieModeHideUi(), this.RootItem?.PlayUIItemAlphaTween(0, 1, AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME)))
     }
-    sBf(e) {
+    aBf(e) {
         if (ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode() && !this.IsMovieModeHideUi)
-            if (this.zxf >= this.Jxf) ModelManager_1.ModelManager.ShipTogetherModel.CanEnterMotorcycleMovieRideSharingMode(!0) && this.Hgf(), this.zxf = 0, this.Yxf = !1, this.UpdateRideShareProgress(0);
+            if (this.Jxf >= this.Zxf) ModelManager_1.ModelManager.ShipTogetherModel.CanEnterMotorcycleMovieRideSharingMode(!0) && this.o0f(), this.Jxf = 0, this.zxf = !1, this.UpdateRideShareProgress(0);
             else {
-                if (this.Yxf) this.zxf = Math.min(this.zxf + e, this.Jxf);
+                if (this.zxf) this.Jxf = Math.min(this.Jxf + e, this.Zxf);
                 else {
-                    if (!(0 < this.zxf)) return;
-                    this.zxf = Math.max(this.zxf - e, 0)
+                    if (!(0 < this.Jxf)) return;
+                    this.Jxf = Math.max(this.Jxf - e, 0)
                 }
-                e = this.zxf / this.Jxf;
+                e = this.Jxf / this.Zxf;
                 this.UpdateRideShareProgress(e)
             }
     }
     UpdateRideShareProgress(e) {
         ModelManager_1.ModelManager.AutoPilotModel.RideShareBtnProgress = e
     }
-    oBf(e) {
+    nBf(e) {
         this.i7m?.SetFillAmount(e)
     }
     IsShowCursor() {

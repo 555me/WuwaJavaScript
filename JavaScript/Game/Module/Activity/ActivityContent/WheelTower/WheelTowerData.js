@@ -3,7 +3,10 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WheelTowerData = exports.EnergyInfo = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
+    Time_1 = require("../../../../../Core/Common/Time"),
     CommonDefine_1 = require("../../../../../Core/Define/CommonDefine"),
+    CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
@@ -20,38 +23,49 @@ class EnergyInfo {
         e = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e);
         return this.RoleEnergyMap.get(e) ?? CommonDefine_1.INVALID_VALUE
     }
+    IsRoleEnergyEnough(e) {
+        return 0 < this.GetRoleEnergy(e)
+    }
     GetWeaponCanUse(e, t) {
         e = this.WeaponEnergyMap.get(e);
-        return !e || t === e && 0 < this.GetRoleEnergy(t)
+        return !e || t === e
+    }
+    GetWeaponOccupyRoleId(e, t) {
+        e = this.WeaponEnergyMap.get(e);
+        return e && t !== e ? e : -1
     }
     GetPhantomCanUse(e, t) {
         e = this.PhantomEnergyMap.get(e);
-        return !e || t === e && 0 < this.GetRoleEnergy(t)
+        return !e || t === e
+    }
+    GetPhantomOccupyRoleId(e, t) {
+        e = this.PhantomEnergyMap.get(e);
+        return e && t !== e ? e : -1
     }
 }
 exports.EnergyInfo = EnergyInfo;
 class WheelTowerData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.CycleId = -1, this.CycleBeginTime = -1, this.CycleEndTime = -1, this.v0f = new Map, this.y0f = new Map, this.QY = new Map
+        super(...arguments), this.CycleId = -1, this.CycleBeginTime = -1, this.CycleEndTime = -1, this.x0f = new Map, this.B0f = new Map, this.QY = new Map, this.Y5c = 1, this.Z_C = 0, this.UG_ = 0, this.euC = new Map, this.tuC = [], this.UlC = new Map, this.IsRequestedRecommendLineUp = !1
     }
     PhraseEx(e) {
         ModelManager_1.ModelManager.WheelTowerModel.SetActivityId(this.Id);
-        e = e.Gif;
-        this.J3g(e), this.S0f(e.Fif), this.M0f(e.Fif), this.E0f(e)
+        e = e.Vif;
+        this.x4g(e), this.k0f(e.Hif), this.q0f(e.Hif), this.O0f(e), this.ParseSeasonInfo(e)
     }
-    J3g(e) {
-        -1 !== this.CycleId && this.CycleId !== e.bN_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WheelTowerCycleChange), this.CycleId = e.bN_, this.CycleBeginTime = MathUtils_1.MathUtils.LongToNumber(e.RN_), this.CycleEndTime = MathUtils_1.MathUtils.LongToNumber(e.qDg)
+    x4g(e) {
+        -1 !== this.CycleId && this.CycleId !== e.bN_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WheelTowerCycleChange), this.CycleId = e.bN_, this.CycleBeginTime = MathUtils_1.MathUtils.LongToNumber(e.RN_), this.CycleEndTime = MathUtils_1.MathUtils.LongToNumber(e.HDg)
     }
-    S0f(e) {
-        this.v0f.clear(), e?.forEach(e => {
+    k0f(e) {
+        this.x0f.clear(), e?.forEach(e => {
             var t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e.gG_).Diff;
-            this.v0f.set(0 !== t, e), this.Hng()
+            this.x0f.set(0 !== t, e), this.jng()
         })
     }
-    Hng() {
-        this.v0f.forEach(e => {
-            e.jif.forEach(e => {
-                e.Xif.forEach(e => {
+    jng() {
+        this.x0f.forEach(e => {
+            e.Qif.forEach(e => {
+                e.Jif.forEach(e => {
                     var t = this.CheckMainCharacterCorrect(e.Q6n);
                     e.Q6n = t
                 })
@@ -65,24 +79,33 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         var e = TimeUtil_1.TimeUtil.GetServerTime();
         return e >= this.CycleBeginTime && e <= this.CycleEndTime
     }
+    GetCycleRemainTime() {
+        return this.EndShowTime - Time_1.Time.ServerTimeStamp / CommonDefine_1.MILLIONSECOND_PER_SECOND
+    }
+    GetCycleCountDownData() {
+        let e = this.GetCycleRemainTime();
+        var t = (e = e <= 1 ? 1 : e) >= CommonDefine_1.SECOND_PER_DAY ? 3 : e >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
+            r = e >= CommonDefine_1.SECOND_PER_DAY ? 2 : e >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
+        return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, t, r)
+    }
     IsTowerUnlocked() {
         if (this.IsUnLock())
-            for (var [, e] of this.v0f)
+            for (var [, e] of this.x0f)
                 if (e.K6n) return !0;
         return !1
     }
     GetLevelRecord(e) {
-        return this.v0f.get(e)
+        return this.x0f.get(e)
     }
     IsLevelUnlocked(e) {
-        e = this.v0f.get(e);
+        e = this.x0f.get(e);
         return void 0 !== e && e.K6n
     }
     GetHistoryBestScore(e) {
-        return this.GetLevelRecord(e).Adf
+        return this.GetLevelRecord(e).zdf
     }
     GetRoundScore(e, t) {
-        return this.GetLevelRecord(e).jif[t]?.Ddf ?? 0
+        return this.GetLevelRecord(e).Qif[t]?.Jdf ?? 0
     }
     GetRoundTotalScore(t, r) {
         let i = 0;
@@ -90,43 +113,43 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         return i
     }
     GetTotalScore(e) {
-        var t = this.GetLevelRecord(e).jif.length - 1;
+        var t = this.GetLevelRecord(e).Qif.length - 1;
         return this.GetRoundTotalScore(e, t)
     }
-    M0f(e) {
-        this.y0f.clear(), e?.forEach(e => {
+    q0f(e) {
+        this.B0f.clear(), e?.forEach(e => {
             var t = 0 !== ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e.gG_).Diff,
                 r = new Map;
-            for (const s of Object.keys(e.$if)) {
-                var i = e.$if[s],
+            for (const s of Object.keys(e.Kif)) {
+                var i = e.Kif[s],
                     n = this.CheckMainCharacterCorrect(Number(s));
                 r.set(n, i)
             }
-            this.y0f.set(t, this.I0f(r, e.jif))
+            this.B0f.set(t, this.G0f(r, e.Qif))
         })
     }
     GetRoundEnergyInfo(e, t) {
         var r = this.GetLevelRecord(e);
         const i = new Map;
-        this.y0f.get(e).RoleEnergyMap.forEach((e, t) => {
+        this.B0f.get(e).RoleEnergyMap.forEach((e, t) => {
             i.set(t, e)
         });
-        for (let e = t; e < r.jif.length; e++) r.jif[e].Xif.forEach(e => {
+        for (let e = t; e < r.Qif.length; e++) r.Qif[e].Jif.forEach(e => {
             var e = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e.Q6n),
                 t = ModelManager_1.ModelManager.WheelTowerModel.GetRoleCost(e),
                 r = i.get(e);
             i.set(e, r + t)
         });
-        return this.I0f(i, r.jif.slice(0, t))
+        return this.G0f(i, r.Qif.slice(0, t))
     }
-    I0f(e, t) {
+    G0f(e, t) {
         const r = new EnergyInfo;
         return e.forEach((e, t) => {
             r.RoleEnergyMap.set(t, e)
         }), t.forEach(e => {
-            e.Xif.forEach(e => {
+            e.Jif.forEach(e => {
                 const t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e.Q6n);
-                0 !== e.Qtm && r.WeaponEnergyMap.set(e.Qtm, t), e.Kif.forEach(e => {
+                0 !== e.Qtm && r.WeaponEnergyMap.set(e.Qtm, t), e.zif.forEach(e => {
                     0 !== e && r.PhantomEnergyMap.set(e, t)
                 })
             })
@@ -138,9 +161,9 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
             i = t.TryGetRealRoleId(e);
         return r.IsMainRole(i) ? (i = r.GetCurSelectMainRoleId() ?? 0, t.IsTemplateRole(e) ? t.GetTemplateRoleId(i) : i) : e
     }
-    E0f(e) {
+    O0f(e) {
         const r = new Map;
-        e.Fif?.forEach(e => {
+        e.Hif?.forEach(e => {
             const t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e.gG_).Diff;
             ConfigManager_1.ConfigManager.WheelTowerConfig.GetRewardConfigListByLevelId(e.gG_)?.forEach(e => {
                 r.set(e.Id, t)
@@ -193,34 +216,109 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         e = this.GetFilterTaskList(e);
         return e ? e.length : 0
     }
+    ParseSeasonInfo(e) {
+        this.Y5c = e.UHn, this.Z_C = MathUtils_1.MathUtils.LongToNumber(e.loC), this.UG_ = MathUtils_1.MathUtils.LongToNumber(e._oC), this.tuC = e.jif;
+        e = e.uoC;
+        this.UpdateSeasonTaskList(e)
+    }
+    UpdateSeasonTaskList(e) {
+        e.forEach(e => {
+            this.iuC(e)
+        })
+    }
+    RemoveSeasonTaskList(e) {
+        e.forEach(e => {
+            this.euC.delete(e)
+        })
+    }
+    iuC(e) {
+        let t = this.euC.get(e.s5n);
+        switch ((t = t || new ActivityCommonDefine_1.ActivityTaskData).Id = e.s5n, t.Current = e.lMs, t.Target = e.j6n, e.H6n) {
+            case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning:
+                t.Status = 1;
+                break;
+            case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish:
+                t.Status = 0;
+                break;
+            case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken:
+                t.Status = 2
+        }
+        this.euC.set(e.s5n, t)
+    }
+    OnSeasonTaskClaim(e) {
+        e.forEach(e => {
+            e = this.euC.get(e);
+            e && (e.Status = 2)
+        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+    }
+    OnSeasonScoreClaim(e) {
+        e.forEach(e => {
+            this.tuC.includes(e) || this.tuC.push(e)
+        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+    }
+    GetCurrentSeasonId() {
+        return this.Y5c
+    }
+    GetSeasonBeginTime() {
+        return this.Z_C
+    }
+    GetSeasonEndTime() {
+        return this.UG_
+    }
+    GetSeasonTaskList() {
+        return [...this.euC.values()]
+    }
+    GetSeasonRewardIdsByState(e) {
+        var t = [];
+        for (const r of this.euC.values()) r.Status === e && t.push(r.Id);
+        return t
+    }
+    GetCanReceiveSeasonRewardIds() {
+        return this.GetSeasonRewardIdsByState(0)
+    }
+    GetReceivedSeasonRewardIds() {
+        return this.GetSeasonRewardIdsByState(2)
+    }
+    GetCanReceiveSeasonScoreRewardIds() {
+        var e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetSeasonScoreRewardConfigList(this.Y5c);
+        if (void 0 === e) return [];
+        var t = CommonParamById_1.configCommonParamById.GetIntConfig("NewTowerScoreItem") ?? 0,
+            r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t),
+            i = [];
+        for (const n of e) !this.tuC.includes(n.Id) && r >= n.Score && i.push(n.Id);
+        return i
+    }
+    IsSeasonScoreRewardReceived(e) {
+        return this.tuC.includes(e)
+    }
     OnAddNewRecord(e) {
         var t = e.gG_,
             t = 0 !== ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(t).Diff,
             r = this.GetLevelRecord(t);
-        r.jif.push(e.zif), r.Hif = e.zif.Yif;
-        const n = this.y0f.get(t);
-        (e.zif?.Xif)?.forEach(e => {
+        r.Qif.push(e.erf), r.Wif = e.erf.Zif;
+        const n = this.B0f.get(t);
+        (e.erf?.Jif)?.forEach(e => {
             const t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e.Q6n);
             var r = ModelManager_1.ModelManager.WheelTowerModel.GetRoleCost(t),
                 i = n.RoleEnergyMap.get(t);
-            n.RoleEnergyMap.set(t, i - r), 0 !== e.Qtm && n.WeaponEnergyMap.set(e.Qtm, t), e.Kif.forEach(e => {
+            n.RoleEnergyMap.set(t, i - r), 0 !== e.Qtm && n.WeaponEnergyMap.set(e.Qtm, t), e.zif.forEach(e => {
                 0 !== e && n.PhantomEnergyMap.set(e, t)
             })
-        }), r.SMs = e.xdf, r.Adf < e.xdf && (r.Adf = e.xdf)
+        }), r.SMs = e.emf, r.zdf < e.emf && (r.zdf = e.emf)
     }
     OnLevelRecordUpdateNotify(e) {
-        this.S0f([e]), this.M0f([e])
+        this.k0f([e]), this.q0f([e])
     }
     OnRoleEnergyUpdateNotify(e) {
-        this.Hng(), e.forEach(e => {
+        this.jng(), e.forEach(e => {
             var t = 0 !== ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e.gG_).Diff,
                 r = new Map;
-            for (const s of Object.keys(e.$if)) {
-                var i = e.$if[s];
+            for (const s of Object.keys(e.Kif)) {
+                var i = e.Kif[s];
                 r.set(Number(s), i)
             }
-            var n = this.I0f(r, this.v0f.get(t).jif);
-            this.y0f.set(t, n)
+            var n = this.G0f(r, this.x0f.get(t).Qif);
+            this.B0f.set(t, n)
         })
     }
     OnTaskClaim(e) {
@@ -236,37 +334,69 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
+    CheckFirstOpenPage() {
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, this.CycleId, 0)
+    }
     ReadRedDot() {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, this.CycleId, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+    }
+    ShouldShowSeasonRewardRedDot() {
+        return !!this.eTC() || this.HasAnySeasonRewardCanReceive()
+    }
+    eTC() {
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 2, this.Y5c, 0)
+    }
+    RecordReadSeasonReward() {
+        ModelManager_1.ModelManager.ActivityModel?.SaveActivityData(this.Id, 2, this.Y5c, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     ShouldShowRewardRedDot() {
-        return !!this.kBg() || this.HasAnyRewardCanReceive()
+        return !!this.VBg() || this.HasAnyRewardCanReceive()
     }
-    kBg() {
-        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 2, this.CycleId, 0)
+    VBg() {
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 3, this.CycleId, 0)
     }
     RecordReadReward() {
-        ModelManager_1.ModelManager.ActivityModel?.SaveActivityData(this.Id, 2, this.CycleId, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel?.SaveActivityData(this.Id, 3, this.CycleId, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     HasAnyLevelRedDot() {
         return this.HasLevelRedDot(!1) || this.HasLevelRedDot(!0)
     }
     HasLevelRedDot(e) {
-        e = this.v0f.get(e);
-        return !(!e || !e.K6n) && this.qBg(e.gG_)
+        e = this.x0f.get(e);
+        return !(!e || !e.K6n) && this.HBg(e.gG_)
     }
-    qBg(e) {
+    HBg(e) {
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 1, this.CycleId, e)
     }
     RecordEnterLevel(e) {
-        e = this.v0f.get(e)?.gG_ ?? 0;
+        e = this.x0f.get(e)?.gG_ ?? 0;
         ModelManager_1.ModelManager.ActivityModel?.SaveActivityData(this.Id, 1, this.CycleId, e, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
+    HasBossHandBookRedDot() {
+        return !!this.emC()
+    }
+    emC() {
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 4, this.CycleId, 0)
+    }
+    RecordOpenBossHandBook() {
+        ModelManager_1.ModelManager.ActivityModel?.SaveActivityData(this.Id, 4, this.CycleId, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+    }
+    HasAnySeasonRewardCanReceive() {
+        return 0 < this.GetCanReceiveSeasonRewardIds().length || 0 < this.GetCanReceiveSeasonScoreRewardIds().length
+    }
     GetExDataRedPointShowState() {
-        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, 0, 0) || !!this.IsInCycle() && (!!this.ShouldShowRewardRedDot() || this.HasAnyLevelRedDot())
+        return !!this.IsInCycle() && (this.CheckFirstOpenPage() || this.ShouldShowSeasonRewardRedDot() || this.ShouldShowRewardRedDot())
     }
     GetExDataFinishShowState() {
-        return !!this.IsInCycle() && this.GetCurrentRewardProgress() >= this.GetTotalRewardProgress()
+        var e, t;
+        return !!this.IsInCycle() && (e = this.GetReceivedSeasonRewardIds().length >= this.GetSeasonTaskList().length, t = this.GetCurrentRewardProgress() >= this.GetTotalRewardProgress(), e) && t
+    }
+    UpdateRecommendLineUp(e) {
+        for (const t of e) this.UlC.has(t.gG_) || this.UlC.set(t.gG_, new Map), this.UlC.get(t.gG_).set(t.Nkd, t.goC);
+        this.IsRequestedRecommendLineUp = !0
+    }
+    GetLevelRecommendTeam(e, t) {
+        return this.UlC.get(e)?.get(t) ?? []
     }
 }
 exports.WheelTowerData = WheelTowerData;

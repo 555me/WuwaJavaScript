@@ -26,7 +26,7 @@ class MotorFightLevelDetailView extends UiViewBase_1.UiViewBase {
             return i.ShowReceivedCallBack = () => this.m_i.IsFinished, i
         }, this.AMo = () => {
             this.CloseMe()
-        }, this.Ecg = () => {
+        }, this.Icg = () => {
             UiManager_1.UiManager.OpenView("MotorFightRoleSelectView", this.yil)
         }, this.dxl = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.EnterMotorFightDungeonDirectly(this.m_i.Id, this.yil.SelectedRoleId)
@@ -56,7 +56,7 @@ class MotorFightLevelDetailView extends UiViewBase_1.UiViewBase {
             [1, UE.UIText],
             [20, UE.UIItem]
         ], this.BtnBindInfo = [
-            [3, this.Ecg],
+            [3, this.Icg],
             [18, this.dxl]
         ]
     }

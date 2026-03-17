@@ -63,14 +63,14 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
         return 0 === this.MTd.length
     }
     static get Dependencies() {
-        return [214, 208]
+        return [215, 209]
     }
     OnInitData(e) {
         e = e.GetParam(SceneItemReferenceComponent_1)[0];
         return this.Lo = e, this.mBe = this.Entity.CheckGetComponent(144), this.BWa = this.mBe.StateTagId, !0
     }
     OnStart() {
-        this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), this.Hte = this.Entity.GetComponent(214), this.Xte = this.Entity.GetComponent(208), this.EIe = this.Entity.GetComponent(0), this.wWa = this.mBe.StateTagId === this.BWa, this.VQc();
+        this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), this.Hte = this.Entity.GetComponent(215), this.Xte = this.Entity.GetComponent(209), this.EIe = this.Entity.GetComponent(0), this.wWa = this.mBe.StateTagId === this.BWa, this.VQc();
         for (var [, e] of this.ILr) e.OnStart();
         return this._Mn(), this.uMn(), this.aln.OnAddToSubsystem.Add(this.hMn), this.aln.OnRemoveFromSubsystem.Add(this.lMn), this.aln.RecordEntityModifiedActor(this.EIe.GetPbDataId()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, this.Je_), !0
     }

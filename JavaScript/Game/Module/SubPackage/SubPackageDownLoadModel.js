@@ -26,7 +26,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
         super(...arguments), this.VFm = new Map, this.jFm = new Map, this.HFm = new Map, this.XXm = new Map, this.$Fm = new Map, this.KeyPackageState = 4, this.KeyPackageStateId = 1, this.DownLoadingSubPackageId = 0, this.PauseSubPackageId = 0, this.SubPackageDownLoadList = [], this.KeyIncludeSubPackageList = [], this.HaveTipsOutOfSpaceList = [], this.QFm = !1, this.OnDownloadFinish = (e, r) => {
             var a, o = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SubPackage-OnDownloadFinish", ["state", e], ["updater", r.Name], ["downLoadingId", o]), o && (4 !== e ? (r.CalculateSizeInfo(), (a = r.ViewInfo?.NotEnoughSpace) && !UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadFreeSpaceTipsView") && UiManager_1.UiManager.OpenView("SubPackageDownLoadFreeSpaceTipsView", o), 2 !== e && ControllerHolder_1.ControllerHolder.SubPackageController.StopSubPackageDownLoading(o), a || ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || !UiManager_1.UiManager.IsViewOpen("LoginView") || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "在登录界面下载资源失败，原因不为空间不足，且没有打开其他确认框，打开保底确认框"), ControllerHolder_1.ControllerHolder.SubPackageController.ShowDownloadSubPackageNetFailedConfirm(o))) : (ControllerHolder_1.ControllerHolder.SubPackageController.ReportSubPackageDownLoadLogEvent(o, 2, r), o === SubPackageDefine_1.KEY_SUBPACKAGE_ID && ControllerHolder_1.ControllerHolder.SubPackageController.ReportSubPackageKeySubPackageLogEvent(r.SpendTime, 2), ControllerHolder_1.ControllerHolder.SubPackageController.DownLoadFinish()))
-        }, this.kso = void 0, this.iSf = 0
+        }, this.kso = void 0, this.CSf = 0
     }
     OnInit() {
         this.KeyIncludeSubPackageList = [], this.HaveTipsOutOfSpaceList = [];
@@ -45,7 +45,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
     }
     async InitSubPackageDownLoadItemUpdater() {
         if (!this.QFm && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) {
-            this.DTf(), this.QFm = !0;
+            this.GTf(), this.QFm = !0;
             var n = [];
             let o = [],
                 t = [];
@@ -92,7 +92,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
             ControllerHolder_1.ControllerHolder.SubPackageController.SceneBlockSplitClientLoginPush(n)
         }
     }
-    DTf() {
+    GTf() {
         this.KeyIncludeSubPackageList = [], this.jFm.clear()
     }
     async InitGameCoreUpdater() {
@@ -248,10 +248,10 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
     }
     OpenSubPackageDownLoadConfirm(e, n, i, s) {
         var r;
-        s && 0 < s && this.iSf > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "分包下载确认框CD时间未到") : (this.iSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399)).FunctionMap.set(1, () => {
-            this.iSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
+        s && 0 < s && this.CSf > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "分包下载确认框CD时间未到") : (this.CSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(399)).FunctionMap.set(1, () => {
+            this.CSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
         }), r.FunctionMap.set(2, () => {
-            this.iSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0);
+            this.CSf = TimeUtil_1.TimeUtil.GetServerTimeStamp() + (s ?? 0);
             var e, r = [];
             if (i)
                 for (var [a, o] of this.VFm) 5 !== o && ((o = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(a)) && 2 === o.Type) && r.push(a);

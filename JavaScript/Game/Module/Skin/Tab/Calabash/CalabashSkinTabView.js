@@ -127,7 +127,7 @@ class CalabashSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         ControllerHolder_1.ControllerHolder.CalabashSkinController.SelectedCalabashSkinChange(i, this.L9m.RoleId, this.HuluObserver?.Model)
     }
     RefreshMainRoleHulu() {
-        var i = this.TsUiSceneRoleActor.Model?.GetComponent(18);
+        var i = this.TsUiSceneRoleActor.Model?.GetComponent(20);
         i && i.Refresh()
     }
     j9m() {

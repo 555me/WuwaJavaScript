@@ -17,7 +17,7 @@ const UE = require("ue"),
     HURT_EVENT_NAME = "play_ui_moto_battle_hurt_start";
 class MotorcycleArrowHpPlayerItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.HpText = void 0, this.VNd = void 0, this.$pt = void 0, this.zna = -1, this.Lpi = !0, this.Aqg = new DigitScroll_1.DigitScroll, this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.NZf = () => {
+        super(...arguments), this.HpText = void 0, this.VNd = void 0, this.$pt = void 0, this.zna = -1, this.Lpi = !0, this.hOg = new DigitScroll_1.DigitScroll, this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.VZf = () => {
             this.InitPlayerData()
         }, this.IHd = () => {
             this.RefreshHpInfo()
@@ -33,7 +33,7 @@ class MotorcycleArrowHpPlayerItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.HpText = this.GetArtText(1), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Eah.InitTweenAnim(2, this.GetItem(2)), this.Eah.InitTweenAnim(3, this.GetItem(3)), this.Eah.InitTweenAnim(4, this.GetItem(4)), this.Eah.InitTweenAnim(5, this.GetItem(5)), this.Aqg.Init(0, 0, SCROLL_DURATION)
+        this.HpText = this.GetArtText(1), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Eah.InitTweenAnim(2, this.GetItem(2)), this.Eah.InitTweenAnim(3, this.GetItem(3)), this.Eah.InitTweenAnim(4, this.GetItem(4)), this.Eah.InitTweenAnim(5, this.GetItem(5)), this.hOg.Init(0, 0, SCROLL_DURATION)
     }
     OnBeforeShow() {
         this.OnAddEventListener(), this.InitPlayerData(), this.$pt.PlaySequencePurely("Start")
@@ -42,10 +42,10 @@ class MotorcycleArrowHpPlayerItem extends UiPanelBase_1.UiPanelBase {
         this.OnRemoveEventListener()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerHpChanged, this.IHd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerCreate, this.NZf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerHpChanged, this.IHd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerCreate, this.VZf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerHpChanged, this.IHd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerCreate, this.NZf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerHpChanged, this.IHd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerCreate, this.VZf)
     }
     InitPlayerData() {
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity;
@@ -53,10 +53,10 @@ class MotorcycleArrowHpPlayerItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshHpInfo() {
         let e = 0;
-        this.VNd && (e = this.VNd.Get(3) ?? 0), this.zna !== e && (this.Lpi ? (this.Aqg.Reset(e), this.HpText?.SetText(MotorcycleUtil_1.MotorcycleUtil.CompactNumberFormat(e))) : (this.Aqg.SetTarget(e), this.$pt.StopPlayingSequence(), e > this.zna ? (this.Eah.PlayTweenAnim(5), this.Eah.PlayTweenAnim(3)) : (this.Eah.PlayTweenAnim(4), this.Eah.PlayTweenAnim(2), AudioSystem_1.AudioSystem.PostEvent(HURT_EVENT_NAME))), this.Lpi = !1, this.zna = e)
+        this.VNd && (e = this.VNd.Get(3) ?? 0), this.zna !== e && (this.Lpi ? (this.hOg.Reset(e), this.HpText?.SetText(MotorcycleUtil_1.MotorcycleUtil.CompactNumberFormat(e))) : (this.hOg.SetTarget(e), this.$pt.StopPlayingSequence(), e > this.zna ? (this.Eah.PlayTweenAnim(5), this.Eah.PlayTweenAnim(3)) : (this.Eah.PlayTweenAnim(4), this.Eah.PlayTweenAnim(2), AudioSystem_1.AudioSystem.PostEvent(HURT_EVENT_NAME))), this.Lpi = !1, this.zna = e)
     }
     OnTick(e) {
-        this.Aqg.IsFinished() || (e = this.Aqg.Tick(e), this.HpText?.SetText(MotorcycleUtil_1.MotorcycleUtil.CompactNumberFormat(Math.floor(e))))
+        this.hOg.IsFinished() || (e = this.hOg.Tick(e), this.HpText?.SetText(MotorcycleUtil_1.MotorcycleUtil.CompactNumberFormat(Math.floor(e))))
     }
 }
 exports.MotorcycleArrowHpPlayerItem = MotorcycleArrowHpPlayerItem;

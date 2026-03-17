@@ -7,7 +7,7 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCompareNpcPerformState extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, r) {
         if (e) {
-            var a = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.EntityId))?.Entity?.GetComponent(199);
+            var a = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.EntityId))?.Entity?.GetComponent(200);
             if (a?.PerformGroupController) {
                 var t = a.PerformGroupController.IsPerformStateEnabled(e.State);
                 switch (e.Compare) {

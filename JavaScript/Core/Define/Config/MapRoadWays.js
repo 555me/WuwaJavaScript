@@ -13,6 +13,9 @@ class MapRoadWays {
     get MapId() {
         return this.mapid()
     }
+    get ShowDungeonList() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.showdungeonlistLength(), this.showdungeonlist, this)
+    }
     get RoadBuildId() {
         return this.roadbuildid()
     }
@@ -42,31 +45,46 @@ class MapRoadWays {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roadbuildid() {
+    GetShowdungeonlistAt(t) {
+        return this.showdungeonlist(t)
+    }
+    showdungeonlist(t) {
+        var i = this.J7.__offset(this.z7, 8);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    showdungeonlistLength() {
         var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    showdungeonlistArray() {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    roadbuildid() {
+        var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetUipositionAt(t) {
         return this.uiposition(t)
     }
     uiposition(t) {
-        var i = this.J7.__offset(this.z7, 10);
+        var i = this.J7.__offset(this.z7, 12);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     uipositionLength() {
-        var t = this.J7.__offset(this.z7, 10);
+        var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     uipositionArray() {
-        var t = this.J7.__offset(this.z7, 10);
+        var t = this.J7.__offset(this.z7, 12);
         return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     uiscale() {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
     resourcepath(t) {
-        var i = this.J7.__offset(this.z7, 14),
+        var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -74,15 +92,15 @@ class MapRoadWays {
         return this.fogidarray(t)
     }
     fogidarray(t) {
-        var i = this.J7.__offset(this.z7, 16);
+        var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     fogidarrayLength() {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     fogidarrayArray() {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }

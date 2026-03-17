@@ -74,28 +74,28 @@ class LevelEventSceneItemMove extends LevelGeneralBase_1.LevelEventBase {
                         this.aIn(this.OPt, t);
                         break;
                     case IAction_1.EMoveSceneItemType.MoveToEntity:
-                        this.Bhf(this.OPt, t)
+                        this.Yhf(this.OPt, t)
                 }
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "实体不合法", ["entityId", e]), this.FinishExecute(!1)
         }
     }
     sIn(e, t) {
         var i = e.MoveConfig;
-        i && this.khf(e, i.Point, i.MoveMotion, t)
+        i && this.zhf(e, i.Point, i.MoveMotion, t)
     }
     k4l(e, t) {
         var i, s, n = e.MoveConfig;
-        n && ((s = ModelManager_1.ModelManager.CreatureModel?.GetEntityData(e.EntityId)?.Transform) ? (i = Transform_1.Transform.Create(), MathUtils_1.MathUtils.CommonTempVector.Set(s.Pos.X ?? 0, s.Pos.Y ?? 0, s.Pos.Z ?? 0), i.SetLocation(MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempRotator.Set(s.Rot?.Y ?? 0, s.Rot?.Z ?? 0, s.Rot?.X ?? 0), i.SetRotation(MathUtils_1.MathUtils.CommonTempRotator.Quaternion()), MathUtils_1.MathUtils.CommonTempVector.Set(s.Scale?.X ?? 1, s.Scale?.Y ?? 1, s.Scale?.Z ?? 1), i.SetScale3D(MathUtils_1.MathUtils.CommonTempVector), s = Vector_1.Vector.Create(), MathUtils_1.MathUtils.CommonTempVector.Set(n.Point.X ?? 0, n.Point.Y ?? 0, n.Point.Z ?? 0), i.TransformPositionNoScale(MathUtils_1.MathUtils.CommonTempVector, s), this.khf(e, s, n.MoveMotion, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 39, "Entity找不到EntityData配置的Transform", ["PbDataId", e.EntityId]), this.FinishExecute(!1)))
+        n && ((s = ModelManager_1.ModelManager.CreatureModel?.GetEntityData(e.EntityId)?.Transform) ? (i = Transform_1.Transform.Create(), MathUtils_1.MathUtils.CommonTempVector.Set(s.Pos.X ?? 0, s.Pos.Y ?? 0, s.Pos.Z ?? 0), i.SetLocation(MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempRotator.Set(s.Rot?.Y ?? 0, s.Rot?.Z ?? 0, s.Rot?.X ?? 0), i.SetRotation(MathUtils_1.MathUtils.CommonTempRotator.Quaternion()), MathUtils_1.MathUtils.CommonTempVector.Set(s.Scale?.X ?? 1, s.Scale?.Y ?? 1, s.Scale?.Z ?? 1), i.SetScale3D(MathUtils_1.MathUtils.CommonTempVector), s = Vector_1.Vector.Create(), MathUtils_1.MathUtils.CommonTempVector.Set(n.Point.X ?? 0, n.Point.Y ?? 0, n.Point.Z ?? 0), i.TransformPositionNoScale(MathUtils_1.MathUtils.CommonTempVector, s), this.zhf(e, s, n.MoveMotion, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 39, "Entity找不到EntityData配置的Transform", ["PbDataId", e.EntityId]), this.FinishExecute(!1)))
     }
     aIn(e, t) {
         var i = e.MoveConfig;
         i && (this.CRe?.Valid ? (e.StopBeforeMove && this.CRe.StopMove(), ControllerHolder_1.ControllerHolder.SceneItemMoveController.AddSceneItemMove(t.Entity, i.Points, i.IsLoop ?? !1, i.MoveMotion, i.StopTime), this.IsAsync ? this.FinishExecute(!0) : (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneItemMoveBroken, this.nIn), this.CRe.ClearStopMoveCallbacksWithEntity(), this.CRe.AddStopMoveCallbackWithEntity(this.nIn))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "Entity找不到SceneItemMoveComponent", ["entityId", e.EntityId]), this.FinishExecute(!1)))
     }
-    Bhf(e, t) {
+    Yhf(e, t) {
         var i, s, n = e.MoveConfig;
-        n && (i = n.EntityId, (s = ModelManager_1.ModelManager.CreatureModel.GetEntityData(i)?.Transform) ? this.khf(e, s.Pos, n.MoveMotion, t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 48, "找不到EntityData配置的Transform", ["PbDataId", i]), this.FinishExecute(!1)))
+        n && (i = n.EntityId, (s = ModelManager_1.ModelManager.CreatureModel.GetEntityData(i)?.Transform) ? this.zhf(e, s.Pos, n.MoveMotion, t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 48, "找不到EntityData配置的Transform", ["PbDataId", i]), this.FinishExecute(!1)))
     }
-    khf(e, t, i, s) {
+    zhf(e, t, i, s) {
         this.CRe?.Valid ? (e.StopBeforeMove && this.CRe.StopMove(), t = [Vector_1.Vector.Create(s.Entity.GetComponent(1).ActorLocationProxy), t], i = i ?? {
             Type: IAction_1.EMoveMotion.UniformMotion,
             Time: 0

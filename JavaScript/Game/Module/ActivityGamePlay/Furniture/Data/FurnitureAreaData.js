@@ -54,28 +54,28 @@ class FurnitureAreaData {
     }
     SetSlotPlacedData(t, e, r) {
         t = this.SceneSlotDataMap.get(t);
-        t && (-1 === e ? this.VFg(t, r) : this.HFg(t, e, r))
+        t && (-1 === e ? this.SNg(t, r) : this.MNg(t, e, r))
     }
     ClearSlotPlacedData() {
         this.FurnitureUseCountMap.clear();
         for (const t of this.SceneSlotDataMap.values()) t.UnPlaceFurniture();
         this.Atmosphere = 0
     }
-    VFg(e, t) {
+    SNg(e, t) {
         for (let t = 0; t < e.GetSubSlotDataListLength(); t++) {
             var r = e.GetSubSlotData(t);
             r && this.ReduceFurnitureCount(r.GetPlacedFurnitureConfigId())
         }
-        this.jFg(e), 0 < t && this.$Fg(e, t)
+        this.ENg(e), 0 < t && this.INg(e, t)
     }
-    HFg(t, e, r) {
+    MNg(t, e, r) {
         t = t.GetSubSlotData(e);
-        t && (this.jFg(t), 0 < r) && this.$Fg(t, r)
+        t && (this.ENg(t), 0 < r) && this.INg(t, r)
     }
-    $Fg(t, e) {
+    INg(t, e) {
         t.PlaceFurniture(e), this.AddFurnitureCount(e)
     }
-    jFg(t) {
+    ENg(t) {
         this.ReduceFurnitureCount(t.GetPlacedFurnitureConfigId()), t.UnPlaceFurniture()
     }
     AddFurnitureCount(t) {

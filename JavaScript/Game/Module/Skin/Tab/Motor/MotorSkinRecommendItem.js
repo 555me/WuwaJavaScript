@@ -17,7 +17,7 @@ const UE = require("ue"),
     SkinRewardItemGrid_1 = require("../../SkinRewardItemGrid");
 class MotorSkinItemContent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.zkg = void 0
+        super(...arguments), this.n2g = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,16 +26,16 @@ class MotorSkinItemContent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.zkg = new MotorSkinRecommendItem, await this.zkg.CreateByActorAsync(this.GetItem(0).GetOwner()), this.zkg.GetOriginalItem()?.SetUIParent(this.RootItem)
+        await super.OnBeforeStartAsync(), this.n2g = new MotorSkinRecommendItem, await this.n2g.CreateByActorAsync(this.GetItem(0).GetOwner()), this.n2g.GetOriginalItem()?.SetUIParent(this.RootItem)
     }
     Refresh(t) {
-        this.zkg?.Refresh(t), this.zkg?.SetActive(!0), this.GetSpine(1).SetAnimation(0, "idle", !0)
+        this.n2g?.Refresh(t), this.n2g?.SetActive(!0), this.GetSpine(1).SetAnimation(0, "idle", !0)
     }
 }
 exports.MotorSkinItemContent = MotorSkinItemContent;
 class MotorSkinRecommendItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Kyl = void 0, this.A6i = void 0, this.s4e = void 0, this.DNg = void 0, this.zSl = () => {
+        super(...arguments), this.Kyl = void 0, this.A6i = void 0, this.s4e = void 0, this.m3g = void 0, this.zSl = () => {
             var t = MotorSkinBuyDetailViewData_1.MotorSkinBuyDetailViewData.Create([this.Kyl]),
                 t = (t.SetIndex(0), t.SetPreviewTitle("MotorSkinShopTitle_Text"), UiManager_1.UiManager.OpenView("MotorSkinBuyDetailView", t), new LogReportDefine_1.OnClickRecommendSkinButtonLogEvent);
             t.i_operation_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
@@ -70,7 +70,7 @@ class MotorSkinRecommendItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.DNg = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.DNg.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(15))
+        this.m3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.m3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(15))
     }
     OnStart() {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.W2e)
@@ -78,7 +78,7 @@ class MotorSkinRecommendItem extends UiPanelBase_1.UiPanelBase {
     Refresh(t) {
         this.A6i = ModelManager_1.ModelManager.PayShopModel.GetRecommendDataById(t);
         var e = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(this.A6i.RecommendId);
-        e ? (this.Kyl = ShopMotorSkinData_1.ShopMotorSkinData.Create(e), this.DNg?.RefreshByGoodsId(e.GetGoodsId())) : Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 5, "PayShopData is null", ["id", t]), this.Og()
+        e ? (this.Kyl = ShopMotorSkinData_1.ShopMotorSkinData.Create(e), this.m3g?.RefreshByGoodsId(e.GetGoodsId())) : Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 5, "PayShopData is null", ["id", t]), this.Og()
     }
     Og() {
         this.sSt(this.Kyl), this.$yl(this.Kyl), this.jyl(this.Kyl), this.syl(this.Kyl), this.ryl(this.Kyl), this.iyl(this.Kyl), this.Oyl(this.Kyl), this.Ywn(this.Kyl), this.v4e(this.Kyl), this.MK1(this.Kyl)

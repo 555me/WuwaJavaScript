@@ -41,7 +41,7 @@ class BirthdayLetterView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.UI1 = void 0, this.xVi = void 0, this.dFe = 0, this.DI1 = 0, this.BI1 = !0, this.kI1 = "", this.OI1 = "", this.x4e = !1, this.Jkt = 0, this.Zge = 0, this.QYt = void 0, this.XYt = void 0, this.GZi = void 0, this.NZi = void 0, this.uqm = 0, this.A11 = 0, this.wK1 = 0, this.QI1 = void 0, this.JGe = () => new BirthdayRewardItem_1.BirthdayRewardItem, this.Awe = () => {
             var e;
-            0 !== this.A11 && TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.A11 < this.wK1 || (this.A11 = TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.BI1 ? (UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.kI1), (this.xVi.Model?.CheckGetComponent(16))?.SetState(3), this.PlaySequence("WindowClose"), this.BI1 = !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(ModelManager_1.ModelManager.BirthdayModel.GetLetterExitConfirmId(this.QI1.Year))).FunctionMap.set(2, () => {
+            0 !== this.A11 && TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.A11 < this.wK1 || (this.A11 = TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.BI1 ? (UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.kI1), (this.xVi.Model?.CheckGetComponent(18))?.SetState(3), this.PlaySequence("WindowClose"), this.BI1 = !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(ModelManager_1.ModelManager.BirthdayModel.GetLetterExitConfirmId(this.QI1.Year))).FunctionMap.set(2, () => {
                 this.CloseBirthdayLetterView()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)))
         }, this.GI1 = () => {
@@ -118,7 +118,7 @@ class BirthdayLetterView extends UiTickViewBase_1.UiTickViewBase {
         (this.xVi.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase")
     }
     FI1() {
-        UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.OI1), (this.xVi.Model?.CheckGetComponent(16))?.SetState(7), this.BI1 = !0
+        UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.OI1), (this.xVi.Model?.CheckGetComponent(18))?.SetState(7), this.BI1 = !0
     }
     gCt(e) {
         this.QYt = this.GetText(6).GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.XYt = this.GetText(6).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt?.SetSelectorOffset(1), this.GZi = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.NZi = this.XYt.GetPlayTween().RegisterOnComplete(this.GZi), this.uqm = e, this.GetText(6).SetUIActive(!1), this.P9e()

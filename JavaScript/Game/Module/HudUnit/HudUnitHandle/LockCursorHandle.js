@@ -24,7 +24,7 @@ const UE = require("ue"),
 class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     constructor() {
         super(...arguments), this.jma = new Vector2D_1.Vector2D, this.Poi = void 0, this.v$e = !1, this.xoi = !1, this.woi = !1, this.Boi = 0, this.vG_ = void 0, this.yG_ = void 0, this.SG_ = void 0, this.MG_ = !1, this.boi = (t, i) => {
-            Info_1.Info.IsInGamepad() && (0 === i ? this.woi = void 0 !== this.Poi : this.xoi = !0), this.Poi && !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(217))?.HasTag(-2140742267) && (0 === i ? this.qoi() : this.Goi())
+            Info_1.Info.IsInGamepad() && (0 === i ? this.woi = void 0 !== this.Poi : this.xoi = !0), this.Poi && !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(218))?.HasTag(-2140742267) && (0 === i ? this.qoi() : this.Goi())
         }, this.Noi = (t, i) => {
             102 === i && (t ? this.qoi() : this.Goi())
         }, this.VJe = (t, i) => {
@@ -69,12 +69,12 @@ class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
             const e = t.Entity.CheckGetComponent(34).GetTargetInfo();
             if (e.ShowTarget?.Valid) this.vG_ = e.ShowTarget, this.yG_ = e.SocketName, this.SG_ = t, this.MG_ = !0;
             else {
-                var i = t.Entity.GetComponent(243)?.VehicleEntity?.GetComponent(33);
+                var i = t.Entity.GetComponent(244)?.VehicleEntity?.GetComponent(33);
                 if (i) {
                     const e = i.GetTargetInfo();
                     if (e.ShowTarget?.Valid) return this.vG_ = e.ShowTarget, void(this.yG_ = e.SocketName)
                 }
-                t.Entity.GetComponent(217)?.HasTag(-2100129479) && (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision))?.Valid && (t = i.Entity.CheckGetComponent(34)) && (t = t.GetTargetInfo()).ShowTarget?.Valid && (this.vG_ = t.ShowTarget, this.yG_ = t.SocketName, this.SG_ = i)
+                t.Entity.GetComponent(218)?.HasTag(-2100129479) && (i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision))?.Valid && (t = i.Entity.CheckGetComponent(34)) && (t = t.GetTargetInfo()).ShowTarget?.Valid && (this.vG_ = t.ShowTarget, this.yG_ = t.SocketName, this.SG_ = i)
             }
         }
     }

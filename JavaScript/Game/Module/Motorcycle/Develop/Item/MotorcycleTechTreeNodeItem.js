@@ -11,7 +11,7 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Node = void 0, this.GLl = void 0, this.Hea = void 0, this.F5g = !1, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.omf = () => {
+        super(...arguments), this.Node = void 0, this.GLl = void 0, this.Hea = void 0, this.O8g = !1, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
             this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
         }
     }
@@ -27,7 +27,7 @@ class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
             [7, UE.UIItem],
             [8, UE.UIHorizontalLayout]
         ], this.BtnBindInfo = [
-            [0, this.omf]
+            [0, this.vmf]
         ]
     }
     OnStart() {
@@ -37,7 +37,7 @@ class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
         void 0 !== this.Node && (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"))
     }
     PlayNodeSequence() {
-        this.F5g || (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"), this.F5g = !0)
+        this.O8g || (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"), this.O8g = !0)
     }
     RefreshNodeData(e) {
         if (e) {
@@ -70,7 +70,7 @@ class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.RefreshNodeData(e)
     }
     SelectNode() {
-        this.omf()
+        this.vmf()
     }
 }
 exports.MotorcycleTechTreeNodeItem = MotorcycleTechTreeNodeItem;

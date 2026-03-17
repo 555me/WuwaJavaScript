@@ -62,7 +62,7 @@ class MoveStateInfo {
 exports.MoveStateInfo = MoveStateInfo;
 class VehiclePathMoveTask {
     constructor(t, e, i) {
-        this.VehicleEntity = void 0, this.ActorComp = void 0, this.PerformComp = void 0, this.AnimComp = void 0, this.AudioComp = void 0, this.CurveInfo = void 0, this.StateInfo = void 0, this.SimulateRotation = !0, this.NeedSync = !0, this.KeepForward = !1, this.DynamicGravity = !1, this.OnMoveEndHandle = void 0, this.MoveOffset = Vector_1.Vector.Create(), this.VehicleEntity = t, this.CurveInfo = e, this.StateInfo = i, this.ActorComp = this.VehicleEntity.GetComponent(247), this.PerformComp = this.VehicleEntity.GetComponent(250), this.AnimComp = this.VehicleEntity.GetComponent(248), this.AudioComp = this.VehicleEntity.GetComponent(255)
+        this.VehicleEntity = void 0, this.ActorComp = void 0, this.PerformComp = void 0, this.AnimComp = void 0, this.AudioComp = void 0, this.CurveInfo = void 0, this.StateInfo = void 0, this.SimulateRotation = !0, this.NeedSync = !0, this.KeepForward = !1, this.DynamicGravity = !1, this.OnMoveEndHandle = void 0, this.MoveOffset = Vector_1.Vector.Create(), this.VehicleEntity = t, this.CurveInfo = e, this.StateInfo = i, this.ActorComp = this.VehicleEntity.GetComponent(248), this.PerformComp = this.VehicleEntity.GetComponent(251), this.AnimComp = this.VehicleEntity.GetComponent(249), this.AudioComp = this.VehicleEntity.GetComponent(256)
     }
     IsValid() {
         return !!this.CurveInfo?.IsValid() && !!this.VehicleEntity?.Valid
@@ -97,19 +97,19 @@ class VehiclePathMoveTask {
         this.CurveInfo && this.StateInfo && (t < 0 || 1 < t ? Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "不合法的目标路径进度", ["EntityId", this.VehicleEntity?.Id], ["SplineId", this.CurveInfo.SplineId], ["TargetPathRatio", t]) : (this.StateInfo.TimeRatio = this.CurveInfo.GetTimeRatioByPathRatio(t), this.StateInfo.ElapsedTime = this.CurveInfo.GetTimeRatioByPathRatio(this.StateInfo.TimeRatio) * this.CurveInfo.TotalTime, this.StateInfo.PathRatio = this.CurveInfo.GetPathRatioByTimeRatio(this.StateInfo.TimeRatio), this.StateInfo.IsFinish = 1 <= this.StateInfo.TimeRatio))
     }
     CalcOffsetBeforeMove() {
-        var t = this.VehicleEntity?.GetComponent(246);
+        var t = this.VehicleEntity?.GetComponent(247);
         if (t) switch (t.VehicleType) {
             case "Gongduola":
             case "AutoMoveGongduola":
-                this.VehicleEntity.GetComponent(260)?.GetNormalizedBuoyancyBalanceOffset(this.MoveOffset), this.MoveOffset.X = 0, this.MoveOffset.Y = 0
+                this.VehicleEntity.GetComponent(261)?.GetNormalizedBuoyancyBalanceOffset(this.MoveOffset), this.MoveOffset.X = 0, this.MoveOffset.Y = 0
         }
     }
     AdjustMoveOffsetForGravity(t) {
-        var e = this.VehicleEntity?.GetComponent(246);
+        var e = this.VehicleEntity?.GetComponent(247);
         if (e) switch (e.VehicleType) {
             case "Gongduola":
             case "AutoMoveGongduola":
-                this.VehicleEntity.GetComponent(247)?.ActorGravityDirectProxy.Multiply(-this.MoveOffset.Z, t)
+                this.VehicleEntity.GetComponent(248)?.ActorGravityDirectProxy.Multiply(-this.MoveOffset.Z, t)
         }
     }
     EnableDynamicGravity(t) {
@@ -167,15 +167,15 @@ class VehiclePathMoveController extends ControllerBase_1.ControllerBase {
     }
     static RemoveSplineMoveTask(t) {
         var e;
-        t.GetComponent(247) && (e = this.SplineMoveTaskMap.get(t)) && (this.SplineMoveTaskMap.delete(t), this.PendingEndTaskSet.delete(e), this.PostRemoveMoveTask(e), e.OnMoveEndHandle) && e.OnMoveEndHandle(e.StateInfo.IsFinish)
+        t.GetComponent(248) && (e = this.SplineMoveTaskMap.get(t)) && (this.SplineMoveTaskMap.delete(t), this.PendingEndTaskSet.delete(e), this.PostRemoveMoveTask(e), e.OnMoveEndHandle) && e.OnMoveEndHandle(e.StateInfo.IsFinish)
     }
     static PreAddMoveTask(t) {
         var e, t = t.VehicleEntity;
-        t && !this.VehicleMoveDisableHandleMap.has(t) && (e = t.GetComponent(259).Disable("VehiclePathMoveController.PreAddMoveTask"), this.VehicleMoveDisableHandleMap.set(t, e), e = t.GetComponent(249)) && (e.IsMovePath = !0)
+        t && !this.VehicleMoveDisableHandleMap.has(t) && (e = t.GetComponent(260).Disable("VehiclePathMoveController.PreAddMoveTask"), this.VehicleMoveDisableHandleMap.set(t, e), e = t.GetComponent(250)) && (e.IsMovePath = !0)
     }
     static PostRemoveMoveTask(t) {
         var e = t.VehicleEntity;
-        e && (t.ActorComp.SimulatedVelocity.Reset(), t = this.VehicleMoveDisableHandleMap.get(e), e.GetComponent(259).Enable(t, "VehiclePathMoveController.PostRemoveMoveTask"), this.VehicleMoveDisableHandleMap.delete(e), t = e.GetComponent(249)) && (t.IsMovePath = !1)
+        e && (t.ActorComp.SimulatedVelocity.Reset(), t = this.VehicleMoveDisableHandleMap.get(e), e.GetComponent(260).Enable(t, "VehiclePathMoveController.PostRemoveMoveTask"), this.VehicleMoveDisableHandleMap.delete(e), t = e.GetComponent(250)) && (t.IsMovePath = !1)
     }
     static PreUpdateTask(t, e) {
         e.ActorComp?.LastActorLocation.DeepCopy(e.ActorComp.ActorLocationProxy), e.ActorComp?.LastActorRotation.DeepCopy(e.ActorComp.ActorRotationProxy)
@@ -197,10 +197,10 @@ class VehiclePathMoveController extends ControllerBase_1.ControllerBase {
             var e = s.StateInfo.PathRatio,
                 h = (s.JumpToTargetPathRatio(i), s.GetUpdateTransform(this.TmpTrans), MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.TmpTrans.GetLocation()), MathUtils_1.MathUtils.CommonTempVector.SubtractionEqual(s.ActorComp.ActorLocationProxy), MathUtils_1.MathUtils.CommonTempVector.Size() / s.ActorComp.SimulatedVelocity.Size());
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "同步服务器样条进度", ["PbDataId", s.ActorComp.CreatureData.GetPbDataId()], ["CreatureId", s.ActorComp.CreatureData.GetCreatureDataId()], ["SplineId", s.CurveInfo.SplineId], ["CurPathRatio", e], ["OtherPathRatio", i], ["ModelBufferTime", h]), s.AnimComp.SetLocationAndRotatorWithKeepingModelBuffer(this.TmpTrans.GetLocation().ToUeVector(), this.TmpTrans.GetRotation().Rotator().ToUeRotator(), h * MathUtils_1.MathUtils.SecondToMillisecond, "SyncEntityPathRatio")
-        } else e = t.GetComponent(247), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 50, "样条移动同步失败,当前Entity无样条移动任务", ["PbDataId", e?.CreatureData.GetPbDataId()], ["CreatureId", e?.CreatureData.GetCreatureDataId()])
+        } else e = t.GetComponent(248), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 50, "样条移动同步失败,当前Entity无样条移动任务", ["PbDataId", e?.CreatureData.GetPbDataId()], ["CreatureId", e?.CreatureData.GetCreatureDataId()])
     }
     static AddLoopTask(t) {
-        var e = t.VehicleEntity?.GetComponent(249);
+        var e = t.VehicleEntity?.GetComponent(250);
         t.CurveInfo?.IsCircle && e?.MoveAlongPath({
             SplineId: t.CurveInfo.SplineId
         })
@@ -216,11 +216,11 @@ class VehiclePathMoveController extends ControllerBase_1.ControllerBase {
     }
     static MoveToTaskPositionAdjusted(t, e, i) {
         var s = t.GetComponent(1),
-            t = t.GetComponent(248);
+            t = t.GetComponent(249);
         s && t && (i.Subtraction(e, this.TmpVector1), i = GravityUtils_1.GravityUtils.GetZnInGravityForActor(s, this.TmpVector1), Math.abs(i) < MOVE_TO_TASK_POSITION_ADJUSTED_DIST && GravityUtils_1.GravityUtils.AddZnInGravityForActor(s, e, i), t.SetLocationAndRotatorWithKeepingModelBuffer(s.ActorLocation, s.ActorRotation, MOVE_TO_TASK_POSITION_ADJUSTED_TIME, "CreateMoveToTask"))
     }
     static CreateMoveToTask(t, e, i) {
-        var s = t.GetComponent(247);
+        var s = t.GetComponent(248);
         if (s && i) {
             var h, o = Vector_1.Vector.Create(),
                 r = (o.DeepCopy(s.ActorForwardProxy), Vector_1.Vector.Create()),
@@ -242,7 +242,7 @@ class VehiclePathMoveController extends ControllerBase_1.ControllerBase {
         }
     }
     static CreateMotorcycleMoveToTask(t, e, i) {
-        var s = t.GetComponent(247);
+        var s = t.GetComponent(248);
         if (s && i) {
             var h, o, r = Vector_1.Vector.Create(),
                 a = (r.DeepCopy(s.ActorForwardProxy), Vector_1.Vector.Create()),

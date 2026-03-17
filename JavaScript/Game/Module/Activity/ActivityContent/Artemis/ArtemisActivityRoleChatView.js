@@ -24,9 +24,9 @@ const UE = require("ue"),
     ArtemisDialogueBoxPanel_1 = require("./ArtemisDialogueBoxPanel");
 class ArtemisActivityRoleChatView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ArtemisData = void 0, this.lqe = void 0, this.oef = void 0, this.nef = void 0, this.cIf = !1, this.sef = () => {
+        super(...arguments), this.ArtemisData = void 0, this.lqe = void 0, this.oef = void 0, this.nef = void 0, this.bIf = !1, this.sef = () => {
             this.aef(ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex), this.hef()
-        }, this.CIf = (i, e) => {
+        }, this.AIf = (i, e) => {
             "Dele_M" === e && UiLayer_1.UiLayer.SetShowMaskLayer("ArtemisActivityRoleChatView", !1)
         }, this.lef = () => {
             var i = new ArtemisDaysItem_1.ArtemisDaysItem;
@@ -34,28 +34,28 @@ class ArtemisActivityRoleChatView extends UiViewBase_1.UiViewBase {
         }, this.uef = () => {
             this.hef()
         }, this._ef = i => {
-            this.Whf(i) && (ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex !== i && (ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex = i, this.aef(i), this.Rkf(i + 1)), this.hef())
-        }, this.i8f = () => {
+            this.olf(i) && (ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex !== i && (ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex = i, this.aef(i), this.Fkf(i + 1)), this.hef())
+        }, this.rVf = () => {
             var i = ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex,
                 i = {
                     GamePlayId: (ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisByActivityIdAndDay(this.ArtemisData.GetCacheActivityId, i)).QteId,
                     Index: i,
-                    CallBack: this.dIf
+                    CallBack: this.wIf
                 };
             UiManager_1.UiManager.OpenView("ArtemisQteView", i, () => {
                 UiManager_1.UiManager.CloseView("ArtemisActivityCertificationView")
             })
-        }, this.dIf = () => {
+        }, this.wIf = () => {
             var i = {
-                CallBack: this.JWf,
+                CallBack: this.ZWf,
                 IsPlayFixedDone: !0
             };
             UiManager_1.UiManager.OpenView("ArtemisActivityCertificationView", i)
-        }, this.JWf = () => {
+        }, this.ZWf = () => {
             var i = ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex,
                 e = this.oef?.GetScrollItemByIndex(i);
             e && e?.LoadMaterial(!1), ArtemisActivityController_1.ArtemisActivityController.RequestArtemisStatus(this.ArtemisData, i + 1, i => {
-                this.cIf = !1, i && this.CloseMe()
+                this.bIf = !1, i && this.CloseMe()
             })
         }, this.v6e = () => {
             this.PlaySequence("Fix_Done"), this.nef?.PlayFixDoneSequence(), UiLayer_1.UiLayer.SetShowMaskLayer("ArtemisActivityRoleChatView", !0)
@@ -80,13 +80,13 @@ class ArtemisActivityRoleChatView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnArtemisStateRefresh, this.sef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseRewardView, this.v6e)
     }
     async OnBeforeStartAsync() {
-        this.RootActor?.OnSequencePlayEvent.Bind(this.CIf);
+        this.RootActor?.OnSequencePlayEvent.Bind(this.AIf);
         var i = this.OpenParam,
             i = (ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex = i.DefaultIndex, this.ArtemisData = i.Data, this.zDn(), this.cef(), this.GetText(7)?.ShowTextNew("Activity_ArtemisChatRewardTips"), await super.OnBeforeStartAsync(), this.nef = new ArtemisDialogueBoxPanel_1.ArtemisDialogueBoxPanel, this.GetItem(5).GetOwner());
         await this.nef.CreateThenShowByActorAsync(i)
     }
     OnBeforeShow() {
-        this.uef(), this.aef(ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex), this.Rkf(ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex + 1)
+        this.uef(), this.aef(ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex), this.Fkf(ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex + 1)
     }
     OnBeforeDestroy() {
         this.RootActor?.OnSequencePlayEvent.Unbind()
@@ -117,11 +117,11 @@ class ArtemisActivityRoleChatView extends UiViewBase_1.UiViewBase {
             })
         }
     }
-    Rkf(i) {
+    Fkf(i) {
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_ChatBallBg_" + i);
         this.TrySetTextureByPath(i, this.GetTexture(6))
     }
-    Whf(i) {
+    olf(i) {
         if (0 !== this.ArtemisData?.GetArtemisStatus(i)) return !0;
         var e = this.ArtemisData?.GetUnlockIndex;
         if (this.ArtemisData?.GetRewardedIndex < i && i < e) {
@@ -134,15 +134,15 @@ class ArtemisActivityRoleChatView extends UiViewBase_1.UiViewBase {
         return !1
     }
     aef(i) {
-        this.oef?.SelectGridProxy(i), this.mef(i), this.IAf()
+        this.oef?.SelectGridProxy(i), this.mef(i), this.TAf()
     }
     mef(i) {
-        if (!(i < 0)) switch (this.xaf(), this.ArtemisData?.GetArtemisStatus(i)) {
+        if (!(i < 0)) switch (this.Xaf(), this.ArtemisData?.GetArtemisStatus(i)) {
             case 1:
-                this.nef?.SetShowRewardItems(!1), this.nef?.ScrollToTop(!0), this.fef(!0, !0, this.ArtemisData?.GetCacheActivityId, i), this.cIf || (this.cIf = !0, e = CommonParamById_1.configCommonParamById.GetIntConfig("ArtemisWaitFixedTime") ?? 1, UiManager_1.UiManager.IsViewOpen("ArtemisActivityCertificationView")) || (UiLayer_1.UiLayer.SetShowMaskLayer("ArtemisActivityRoleChatView", !0), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.nef?.SetShowRewardItems(!1), this.nef?.ScrollToTop(!0), this.fef(!0, !0, this.ArtemisData?.GetCacheActivityId, i), this.bIf || (this.bIf = !0, e = CommonParamById_1.configCommonParamById.GetIntConfig("ArtemisWaitFixedTime") ?? 1, UiManager_1.UiManager.IsViewOpen("ArtemisActivityCertificationView")) || (UiLayer_1.UiLayer.SetShowMaskLayer("ArtemisActivityRoleChatView", !0), TimerSystem_1.GameplayTimerSystem.Delay(() => {
                     UiLayer_1.UiLayer.SetShowMaskLayer("ArtemisActivityRoleChatView", !1);
                     var i = {
-                        CallBack: this.i8f,
+                        CallBack: this.rVf,
                         IsPlayFixedDone: !1
                     };
                     UiManager_1.UiManager.OpenView("ArtemisActivityCertificationView", i)
@@ -155,7 +155,7 @@ class ArtemisActivityRoleChatView extends UiViewBase_1.UiViewBase {
                 this.nef?.SetRewardItems(e, !0), this.nef?.ScrollToTop(!1), this.fef(!1, !1, this.ArtemisData?.GetCacheActivityId, i)
         }
     }
-    xaf() {
+    Xaf() {
         this.GetArtText(1)?.SetText("0" + (ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex + 1));
         var i = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisGroupByActivityId(this.ArtemisData.GetCacheActivityId);
         this.GetArtText(2)?.SetText("/0" + i?.length)
@@ -183,7 +183,7 @@ class ArtemisActivityRoleChatView extends UiViewBase_1.UiViewBase {
         t = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisByActivityIdAndDay(t, r);
         this.nef?.ShowDialogue(t ? t.ChatIds : [], i, e)
     }
-    IAf() {
+    TAf() {
         var i = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisByActivityIdAndDay(this.ArtemisData.GetCacheActivityId, ArtemisActivityController_1.ArtemisActivityController.CurrentDayIndex);
         if (i) {
             var e = this.ArtemisData.GetCacheActivityId,

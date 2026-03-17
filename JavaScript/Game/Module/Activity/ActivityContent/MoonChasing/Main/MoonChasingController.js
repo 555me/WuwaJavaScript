@@ -73,51 +73,51 @@ class MoonChasingController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ConditionUnlockRole, MoonChasingController.fRn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, MoonChasingController.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, MoonChasingController.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, MoonChasingController.Mfa)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(18167, MoonChasingController.pRn), Net_1.Net.Register(15022, MoonChasingController.hOn), Net_1.Net.Register(28593, MoonChasingController.T7s), Net_1.Net.Register(22540, MoonChasingController.Wva), Net_1.Net.Register(19971, MoonChasingController.$Aa)
+        Net_1.Net.Register(26558, MoonChasingController.pRn), Net_1.Net.Register(23253, MoonChasingController.hOn), Net_1.Net.Register(22150, MoonChasingController.T7s), Net_1.Net.Register(23270, MoonChasingController.Wva), Net_1.Net.Register(15826, MoonChasingController.$Aa)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(18167), Net_1.Net.UnRegister(15022), Net_1.Net.UnRegister(28593), Net_1.Net.UnRegister(22540), Net_1.Net.UnRegister(19971)
+        Net_1.Net.UnRegister(26558), Net_1.Net.UnRegister(23253), Net_1.Net.UnRegister(22150), Net_1.Net.UnRegister(23270), Net_1.Net.UnRegister(15826)
     }
     static async TrackMoonAllDataRequest() {
         await Promise.all([MoonChasingController.h2e(), MoonChasingController.l2e(), MoonChasingController._2e()])
     }
     static async l2e() {
         var e = Protocol_1.Aki.Protocol.ifs.create(),
-            e = await Net_1.Net.CallAsync(28172, e);
+            e = await Net_1.Net.CallAsync(22349, e);
         e && ModelManager_1.ModelManager.MoonChasingBusinessModel.SetAllDelegationData(e.ZGs)
     }
     static async h2e() {
         var e = Protocol_1.Aki.Protocol.hfs.create(),
-            e = await Net_1.Net.CallAsync(28012, e);
+            e = await Net_1.Net.CallAsync(29417, e);
         e && ModelManager_1.ModelManager.MoonChasingBuildingModel.SetAllBuildingData(e.tOs)
     }
     static async _2e() {
         var e = Protocol_1.Aki.Protocol.ofs.create(),
-            e = await Net_1.Net.CallAsync(21481, e);
+            e = await Net_1.Net.CallAsync(16663, e);
         e && ModelManager_1.ModelManager.MoonChasingBusinessModel.SetAllEditTeamData(e.eOs)
     }
     static BuildingLevelUpRequest(o) {
         var e = Protocol_1.Aki.Protocol.Qgs.create();
         e.W6n = o;
         const n = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue();
-        Net_1.Net.Call(25629, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24297) : (ModelManager_1.ModelManager.MoonChasingBuildingModel.LevelUpBuildingData(e.HGs, n, e.XL_), MoonChasingController.OpenBuildingLevelUpView(!0, o)))
+        Net_1.Net.Call(25374, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17061) : (ModelManager_1.ModelManager.MoonChasingBuildingModel.LevelUpBuildingData(e.HGs, n, e.XL_), MoonChasingController.OpenBuildingLevelUpView(!0, o)))
         })
     }
     static BuildingUnLockRequest(o) {
         var e = Protocol_1.Aki.Protocol._fs.create();
         e.W6n = o;
         const n = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue();
-        Net_1.Net.Call(26087, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19269) : (ModelManager_1.ModelManager.MoonChasingBuildingModel.UnlockBuildingData(o, n, e.XL_), MoonChasingController.OpenBuildingLevelUpView(!1, o)))
+        Net_1.Net.Call(27193, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21670) : (ModelManager_1.ModelManager.MoonChasingBuildingModel.UnlockBuildingData(o, n, e.XL_), MoonChasingController.OpenBuildingLevelUpView(!1, o)))
         })
     }
     static BuildingBuildFlowRequest(e, n) {
         var o = Protocol_1.Aki.Protocol.pm_.create();
-        o.W6n = e, Net_1.Net.Call(25639, o, o => {
+        o.W6n = e, Net_1.Net.Call(19900, o, o => {
             if (o) {
                 let e = !0;
-                o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 19269), e = !1), n(e)
+                o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 21670), e = !1), n(e)
             }
         })
     }
@@ -131,9 +131,9 @@ class MoonChasingController extends UiControllerBase_1.UiControllerBase {
             var o = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetEditTeamDataById(n);
             t.push(o.Level)
         }
-        Net_1.Net.Call(20421, e, e => {
+        Net_1.Net.Call(21806, e, e => {
             var o, n;
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26673), ModelManager_1.ModelManager.MoonChasingBusinessModel.SetIsInDelegate(!1)) : (n = (o = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetDelegationData(a)).BestEvaluateLevel, o.SetBestEvaluateLevel(e.WGs), (o = new DelegationResultData_1.DelegationResultData(a)).IsTriggerEvent = e.jGs, o.TriggerEventRoleId = e.zGs, o.BaseGold = e.XGs, o.BaseWish = e.YGs, o.Gold = e.XGs, o.Wish = e.YGs, o.LastPopularity = r, o.IsBest = n < e.WGs, o.SetEvaluationLevel(e.WGs), o.SetRoleResultData(e.QGs, e.KGs), o.SetRoleIdList(i), ModelManager_1.ModelManager.MoonChasingBusinessModel.SetResultData(o), n = {
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17378), ModelManager_1.ModelManager.MoonChasingBusinessModel.SetIsInDelegate(!1)) : (n = (o = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetDelegationData(a)).BestEvaluateLevel, o.SetBestEvaluateLevel(e.WGs), (o = new DelegationResultData_1.DelegationResultData(a)).IsTriggerEvent = e.jGs, o.TriggerEventRoleId = e.zGs, o.BaseGold = e.XGs, o.BaseWish = e.YGs, o.Gold = e.XGs, o.Wish = e.YGs, o.LastPopularity = r, o.IsBest = n < e.WGs, o.SetEvaluationLevel(e.WGs), o.SetRoleResultData(e.QGs, e.KGs), o.SetRoleIdList(i), ModelManager_1.ModelManager.MoonChasingBusinessModel.SetResultData(o), n = {
                 RoleList: i,
                 LastLevelList: t,
                 DelegateId: a
@@ -144,10 +144,10 @@ class MoonChasingController extends UiControllerBase_1.UiControllerBase {
         var e = Protocol_1.Aki.Protocol.efs.create(),
             o = (e.X6n = a, e.$6n = i, ConfigManager_1.ConfigManager.BusinessConfig.GetCoinItemId());
         const s = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(o);
-        Net_1.Net.Call(22902, e, e => {
+        Net_1.Net.Call(19479, e, e => {
             if (e)
-                if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTrackMoonTrigger) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23169), ModelManager_1.ModelManager.MoonChasingBusinessModel.SetIsInDelegate(!1), UiManager_1.UiManager.CloseView("BusinessTipsResultView"), UiManager_1.UiManager.NormalResetToView("MoonChasingMainView");
-                else if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23169);
+                if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTrackMoonTrigger) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21332), ModelManager_1.ModelManager.MoonChasingBusinessModel.SetIsInDelegate(!1), UiManager_1.UiManager.CloseView("BusinessTipsResultView"), UiManager_1.UiManager.NormalResetToView("MoonChasingMainView");
+                else if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21332);
             else if (0 === i) {
                 const n = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData();
                 n.Ratio = r, void MoonChasingController.OpenTipsFinishView()
@@ -163,8 +163,8 @@ class MoonChasingController extends UiControllerBase_1.UiControllerBase {
         var e = Protocol_1.Aki.Protocol.Ygs.create(),
             a = (e.Q6n = o, e.Y6n = n, ModelManager_1.ModelManager.MoonChasingBusinessModel.GetEditTeamDataById(o));
         const i = ModelManager_1.ModelManager.MoonChasingBusinessModel.DeepCopyEditTeamData(a);
-        Net_1.Net.Call(24984, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17982) : (e = {
+        Net_1.Net.Call(19106, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18759) : (e = {
                 RoleId: o,
                 IsMoreSuccessful: e._ca,
                 TrainType: n,
@@ -180,7 +180,7 @@ class MoonChasingController extends UiControllerBase_1.UiControllerBase {
     }
     static TrackMoonHandbookRewardRequest(e) {
         var o = Protocol_1.Aki.Protocol.q7s.create();
-        o.BVn = e, Net_1.Net.Call(18194, o, e => {
+        o.BVn = e, Net_1.Net.Call(15411, o, e => {
             if (e) {
                 for (const n of e.BVn) {
                     var o = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookRewardDataById(n);
@@ -192,8 +192,8 @@ class MoonChasingController extends UiControllerBase_1.UiControllerBase {
     }
     static async TrackMoonMemoryInfoRequest() {
         var e = Protocol_1.Aki.Protocol.b7s.create(),
-            e = await Net_1.Net.CallAsync(27152, e);
-        return e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22209), []) : ModelManager_1.ModelManager.MoonChasingModel.GetMemoryInfo(e) : []
+            e = await Net_1.Net.CallAsync(19766, e);
+        return e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24709), []) : ModelManager_1.ModelManager.MoonChasingModel.GetMemoryInfo(e) : []
     }
 }(exports.MoonChasingController = MoonChasingController).fRn = () => {
     ModelManager_1.ModelManager.MoonChasingBusinessModel.IsInDelegate || ModelManager_1.ModelManager.MoonChasingBusinessModel.IsUnlockRoleIdEmpty() || UiManager_1.UiManager.OpenView("MoonChasingUnlockRoleView")
@@ -220,8 +220,8 @@ class MoonChasingController extends UiControllerBase_1.UiControllerBase {
     ModelManager_1.ModelManager.MoonChasingRewardModel.TargetGetCount = e.YL_
 }, MoonChasingController.TrackMoonTargetRewardRequest = o => {
     var e = Protocol_1.Aki.Protocol.Wfs.create();
-    e.s5n = o, Net_1.Net.Call(23712, e, e => {
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17982) : ModelManager_1.ModelManager.MoonChasingRewardModel.TakenRewardTargetData(o))
+    e.s5n = o, Net_1.Net.Call(18532, e, e => {
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18759) : ModelManager_1.ModelManager.MoonChasingRewardModel.TakenRewardTargetData(o))
     })
 };
 //# sourceMappingURL=MoonChasingController.js.map

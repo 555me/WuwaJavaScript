@@ -143,12 +143,12 @@ class TreeExpressAssistant extends ControllerAssistantBase_1.ControllerAssistant
                         n = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
                         n && (l = Vector_1.Vector.Create(o.Pos.X ?? 0, o.Pos.Y ?? 0, o.Pos.Z ?? 0), c = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Meter"), n = Math.round(.01 * Vector_1.Vector.Dist2D(n, l)), l = StringUtils_1.StringUtils.Format(c, n.toString()), i += l)
                 }
-                for (const h of s ?? []) i = i.replace(`{${h.PlaceHolderName}}`, this.TCf(h.BindingProgressType))
+                for (const h of s ?? []) i = i.replace(`{${h.PlaceHolderName}}`, this.XCf(h.BindingProgressType))
             }
         }
         return i
     }
-    static TCf(e) {
+    static XCf(e) {
         return e.Type !== IQuest_1.EBindingProgressType.PlayerHavingItemCount ? "" : (e = e.ItemId, ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e).toString())
     }
     static rr1(e, t, r, a) {

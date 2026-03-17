@@ -11,7 +11,7 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
     constructor() {
-        super(...arguments), this.Y$o = !1, this.J$o = void 0, this.$te = void 0, this.Xte = void 0, this.m1t = void 0, this.z$o = void 0, this.one = 0, this.rne = 0, this.Value = 0, this.Z$o = 0, this.ajc = !1, this.$Tf = 0, this.w3f = !1, this._yo = (t, i, s) => {
+        super(...arguments), this.Y$o = !1, this.J$o = void 0, this.$te = void 0, this.Xte = void 0, this.m1t = void 0, this.z$o = void 0, this.one = 0, this.rne = 0, this.Value = 0, this.Z$o = 0, this.ajc = !1, this.JTf = 0, this.P3f = !1, this._yo = (t, i, s) => {
             t === this.z$o ? this.rne = i : this.Value = i, this.eYo(this.Value)
         }, this.tYo = t => {
             this.eYo(t)
@@ -21,7 +21,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
         this.one = this.CueConfig.Min, this.rne = this.CueConfig.Max
     }
     OnTick(t) {
-        super.OnTick(t), this.Z$o ? (t = this.iYo(), this.eYo(t, !1), t || (this.Z$o = 0)) : this.ajc ? MathUtils_1.MathUtils.IsNearlyEqual(this.Value, CameraController_1.CameraController.CameraRotator.Pitch) || this.eYo(CameraController_1.CameraController.CameraRotator.Pitch, !1) : this.w3f && this.eYo(Time_1.Time.FlowTime - this.$Tf, !1)
+        super.OnTick(t), this.Z$o ? (t = this.iYo(), this.eYo(t, !1), t || (this.Z$o = 0)) : this.ajc ? MathUtils_1.MathUtils.IsNearlyEqual(this.Value, CameraController_1.CameraController.CameraRotator.Pitch) || this.eYo(CameraController_1.CameraController.CameraRotator.Pitch, !1) : this.P3f && this.eYo(Time_1.Time.FlowTime - this.JTf, !1)
     }
     OnCreate() {
         this.iqi(), this.Y$o = this.oYo()
@@ -62,7 +62,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
                 this.ajc = this.CueConfig.bListenAttr, t = CameraController_1.CameraController.CameraRotator.Pitch;
                 break;
             case 6:
-                this.$Tf = Time_1.Time.FlowTime, this.w3f = !0, t = 0;
+                this.JTf = Time_1.Time.FlowTime, this.P3f = !0, t = 0;
                 break;
             default:
                 return !1
@@ -86,7 +86,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
                 this.ajc = !1;
                 break;
             case 6:
-                this.w3f = !1
+                this.P3f = !1
         }
     }
     eYo(t, i = !0) {
@@ -110,7 +110,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
         return 0 < i ? t / i : 0
     }
     iqi() {
-        this.$te = this.EntityHandle.Entity.GetComponent(183), this.m1t = this.EntityHandle.Entity.GetComponent(222), this.Xte = this.EntityHandle.Entity.GetComponent(217)
+        this.$te = this.EntityHandle.Entity.GetComponent(183), this.m1t = this.EntityHandle.Entity.GetComponent(223), this.Xte = this.EntityHandle.Entity.GetComponent(218)
     }
     SyncMagnitude(t) {}
 }

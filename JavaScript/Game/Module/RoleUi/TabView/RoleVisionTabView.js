@@ -53,7 +53,7 @@ class RoleVisionTabView extends UiTabViewBase_1.UiTabViewBase {
             this.fCo() && this.I7i()
         }, this.OnClickVision = i => {
             var t;
-            this.fCo() && (this.I7i(), (t = this.d1o.GetCurSelectRoleData()).IsTrialRole() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("RolePhantomTrialTips") : (this.b9i = i, ModelManager_1.ModelManager.PhantomBattleModel.CurrentEquipmentSelectIndex = i, i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipByIndex(t.GetRoleId(), i), ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectUniqueId = i, this.pCo(!0), this.uHi(), this.I7i(), AudioSystem_1.AudioSystem.PostEvent("ui_vision_item_click"), PhantomUtil_1.PhantomUtil.OpenVisionEquipmentView(t.GetRoleId()), this.UiViewSequence.PlaySequencePurely("HideView")))
+            this.fCo() && (this.I7i(), (t = this.d1o.GetCurSelectRoleData()).IsTrialRole() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("RolePhantomTrialTips") : (this.b9i = i, ModelManager_1.ModelManager.PhantomBattleModel.CurrentEquipmentSelectIndex = i, i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipByIndex(t.GetRoleId(), i), ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectUniqueId = i, this.pCo(!0), this.uHi(), this.I7i(), AudioSystem_1.AudioSystem.PostEvent("ui_vision_item_click"), PhantomUtil_1.PhantomUtil.OpenVisionEquipmentView(t.GetRoleId(), -1, this.d1o.Source), this.UiViewSequence.PlaySequencePurely("HideView")))
         }, this.OnPointerDownCallBack = i => {
             if (this.fCo()) {
                 this.GetItem(7).SetRaycastTarget(!0);
@@ -119,7 +119,10 @@ class RoleVisionTabView extends UiTabViewBase_1.UiTabViewBase {
     }
     async vCo() {
         var t = this.d1o?.GetCurSelectRoleData();
-        for (let i = 0; i <= 4; i++) this.x9i.push(new RoleVisionDragHeadItem_1.RoleVisionDragHeadItem(this.GetItem(i), 0 + i, t, !0));
+        for (let i = 0; i <= 4; i++) {
+            var e = new RoleVisionDragHeadItem_1.RoleVisionDragHeadItem(this.GetItem(i), 0 + i, t, !0, !0, this.d1o.Source);
+            this.x9i.push(e)
+        }
         await Promise.all([...this.x9i.map(async i => i.Init())]), this.x9i.forEach(i => {
             var t = new VisionCommonDragItem_1.VisionCommonDragItem(i.GetRootItem(), i.GetDragComponent(), this.GetItem(7), i.GetCurrentIndex());
             this.X9i.push(t), t.SetOnDragAnimationStartFunction(i.OnDragItemDragBegin), t.SetOnDragAnimationEndFunction(i.OnDragItemDragEnd), t.SetOnOverlayCallBack(i.OnOverlay), t.SetOnUnOverlayCallBack(i.OnUnOverlay)

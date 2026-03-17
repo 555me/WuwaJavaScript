@@ -29,7 +29,7 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this.kIl = void 0, this.ObtainLayout = void 0, this.L9m = void 0, this.yil = void 0, this.OIl = void 0, this.NIl = 0, this.gbl = 0, this.pbl = 0, this.SQl = !0, this.m3c = !1, this.fTu = i => {
             0 !== i && 1 !== i || (i = this.OIl[this.NIl], this.Hqe(i))
-        }, this.w3g = i => {
+        }, this.c4g = i => {
             0 === i && this.IsShowOrShowing && this.oTl()
         }, this.VIl = i => {
             var e = new RoleSkinItem_1.RoleSkinItem;
@@ -51,7 +51,7 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
             var i = 1 === i,
                 e = (this.yil.SetIsWearWeaponSkin(i), this.OIl[this.NIl]),
                 t = e.GetRoleSkinConfig().SuitWeaponSkinId;
-            ModelManager_1.ModelManager.RoleSkinModel.CheckSuitWeaponFirstWear(t) && (this.GetUiNiagara(16).SetUIActive(!1), ModelManager_1.ModelManager.RoleSkinModel.RecordSuitWeaponFirstWear(t, !1)), i && (t = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e.GetRoleSkinConfig().SuitWeaponSkinId), this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(17)?.ReplaceWeaponModel(t.Models)), this.ubc(e, i), this.XIl(e, i), this.YIl(i)
+            ModelManager_1.ModelManager.RoleSkinModel.CheckSuitWeaponFirstWear(t) && (this.GetUiNiagara(16).SetUIActive(!1), ModelManager_1.ModelManager.RoleSkinModel.RecordSuitWeaponFirstWear(t, !1)), i && (t = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e.GetRoleSkinConfig().SuitWeaponSkinId), this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(t.Models)), this.ubc(e, i), this.XIl(e, i), this.YIl(i)
         }, this.gke = () => this.fbl(), this.zIl = () => {
             var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(231);
             ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(i)
@@ -93,7 +93,7 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.L9m = this.ExtraParams, this.L9m.Bind(this.w3g), this.yil = new RoleSkinViewModel_1.RoleSkinViewModel, this.yil.Init(this.L9m.ViewData), this.yil.Bind(this.fTu);
+        this.L9m = this.ExtraParams, this.L9m.Bind(this.c4g), this.yil = new RoleSkinViewModel_1.RoleSkinViewModel, this.yil.Init(this.L9m.ViewData), this.yil.Bind(this.fTu);
         var i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.yil.GetSelectRoleSkinId()).IsWearWeaponSkin();
         this.yil.SetIsWearWeaponSkin(i, !0), this.gbl = CommonParamById_1.configCommonParamById.GetIntConfig("SkinDetailButtonGap"), await this.Ykl(), this.kIl = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(0).GetOwner()), this.GetItem(1).SetUIActive(!1), this.kIl.CreateItems(this.GetItem(1).GetOwner(), -50, this.VIl), this.ObtainLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(12), this.qil, this.GetItem(13).GetOwner()), this.GetExtendToggle(2).SetToggleState(1), this.GetExtendToggle(10).CanExecuteChange.Bind(this.gke), this.eTl()
     }
@@ -140,12 +140,12 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         return !(i.IsLocked() || i.IsWear() && ((t = i.GetRoleSkinConfig().SuitWeaponSkinId) <= 0 || (i = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(i.GetRoleId()) === t) && e || !i && !e))
     }
     iTl(i) {
-        0 < i.GetRoleSkinConfig().SuitWeaponSkinId ? (i = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i.GetRoleSkinConfig().SuitWeaponSkinId), this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(17)?.ReplaceWeaponModel(i.Models)) : this.WQl()
+        0 < i.GetRoleSkinConfig().SuitWeaponSkinId ? (i = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i.GetRoleSkinConfig().SuitWeaponSkinId), this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(i.Models)) : this.WQl()
     }
     WQl() {
         var i, e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(this.L9m.RoleId),
             t = this.L9m.TsUiSceneRoleActor;
-        e === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? (i = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.L9m.WeaponIncId).GetWeaponConfig(), t?.Model?.CheckGetComponent(17)?.ReplaceWeaponModel(i.Models)) : (i = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e), t?.Model?.CheckGetComponent(17)?.ReplaceWeaponModel(i.Models))
+        e === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? (i = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.L9m.WeaponIncId).GetWeaponConfig(), t?.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(i.Models)) : (i = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e), t?.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(i.Models))
     }
     YIl(i) {
         i ? RoleController_1.RoleController.PlayRoleMontage(6, !1) : RoleController_1.RoleController.PlayRoleMontage(3, !1)
@@ -163,7 +163,7 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.rTl(), this.D11()
     }
     OnBeforeDestroy() {
-        this.L9m.UnBind(this.w3g), this.yil.UnBind(this.fTu)
+        this.L9m.UnBind(this.c4g), this.yil.UnBind(this.fTu)
     }
     rTl() {
         this.WQl()

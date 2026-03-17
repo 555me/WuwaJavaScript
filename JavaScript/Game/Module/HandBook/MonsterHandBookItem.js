@@ -95,20 +95,18 @@ class MonsterHandBookMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMe
             e = ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigById(this.HandBookId);
             if (e?.DefaultUnlock) {
                 this.Rjt = !1;
-                const o = {
+                const n = {
                     Type: 3,
                     Data: this.HandBookId,
                     MonsterId: t.Id,
                     BottomTextId: t.Name
                 };
-                void this.Apply(o)
+                void this.Apply(n)
             } else {
                 var s = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(0, this.HandBookId),
-                    n = 0 < e.OriginalFormInfoId ? e.OriginalFormInfoId : this.HandBookId,
-                    n = ModelManager_1.ModelManager.AdventureGuideModel.GetMonsterDetectData(n),
                     e = !(0 < e.OriginalFormInfoId || s?.IsRead);
-                this.Rjt = n?.IsLock ?? !0;
-                const o = {
+                this.Rjt = void 0 === s;
+                const n = {
                     Type: 3,
                     Data: this.HandBookId,
                     MonsterId: this.Rjt ? void 0 : t.Id,
@@ -116,7 +114,7 @@ class MonsterHandBookMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMe
                     IsPhantomLock: this.Rjt,
                     BottomTextId: this.Rjt ? "Text_UnDiscovered_Text" : t.Name
                 };
-                this.Apply(o)
+                this.Apply(n)
             }
         }
     }

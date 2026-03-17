@@ -17,14 +17,14 @@ const UE = require("ue"),
     MotorLinkageBackgroundItem_1 = require("./Component/MotorLinkageBackgroundItem");
 class ActivityMotorLinkageRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.iDm = void 0, this.rDm = -1, this.K3f = new Map, this.nJa = (t, e) => {
-            "Switch" === t && "Switch" === e && (t = this.K3f.get(this.rDm)) && t.RefreshTexture()
+        super(...arguments), this.Qyi = void 0, this.iDm = void 0, this.rDm = -1, this.X3f = new Map, this.nJa = (t, e) => {
+            "Switch" === t && "Switch" === e && (t = this.X3f.get(this.rDm)) && t.RefreshTexture()
         }, this.PWa = t => {
             t === ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController?.ActivityId && this.oDm(this.rDm, !0)
         }, this.qLn = () => {
-            this.oDm(this.X3f())
-        }, this.GLn = () => {
             this.oDm(this.Y3f())
+        }, this.GLn = () => {
+            this.oDm(this.z3f())
         }, this.sDm = () => new MotorQuestItem
     }
     OnRegisterComponent() {
@@ -49,19 +49,19 @@ class ActivityMotorLinkageRewardView extends UiViewBase_1.UiViewBase {
         this.nDm().forEach(t => {
             var e = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(t),
                 i = new MotorLinkageBackgroundItem_1.MotorLinkageBackgroundItem;
-            i.SetIpId(t), this.K3f.set(t, i), r.push(i.CreateByResourceIdAsync(e.BackgroundPath, this.GetItem(6)))
+            i.SetIpId(t), this.X3f.set(t, i), r.push(i.CreateByResourceIdAsync(e.BackgroundPath, this.GetItem(6)))
         }), await Promise.all(r)
     }
     OnStart() {
         this.Qyi?.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.K3f.forEach(t => {
+        }), this.X3f.forEach(t => {
             t = t.GetRootActor();
             t && t.OnSequencePlayEvent.Bind(this.nJa)
         })
     }
     OnBeforeShow() {
-        let t = this.rDm; - 1 === t && (t = this.OpenParam ?? this.z3f(0)), this.oDm(t)
+        let t = this.rDm; - 1 === t && (t = this.OpenParam ?? this.J3f(0)), this.oDm(t)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa)
@@ -70,23 +70,23 @@ class ActivityMotorLinkageRewardView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa)
     }
     oDm(t, e = !1) {
-        this.zW1(t, e), this.rDm = t, this.hDm(t), this.lDm(t, !e), this.J3f(), this.mGe()
+        this.zW1(t, e), this.rDm = t, this.hDm(t), this.lDm(t, !e), this.Z3f(), this.mGe()
     }
     mGe() {
         var t = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this.rDm);
         this.Qyi?.SetTitleLocalText(t.IpName)
     }
-    J3f() {
+    Z3f() {
         var t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData,
-            e = this.X3f(),
+            e = this.Y3f(),
             e = t.IpHasAnyRewardCanReceive(e),
-            e = (this.GetItem(8)?.SetUIActive(e), this.Y3f()),
+            e = (this.GetItem(8)?.SetUIActive(e), this.z3f()),
             t = t.IpHasAnyRewardCanReceive(e);
         this.GetItem(7)?.SetUIActive(t)
     }
     zW1(t, e = !1) {
-        var i = this.K3f.get(this.rDm);
-        t === this.rDm ? i?.Refresh(e) : (i && i.Hide(), this.K3f.get(t)?.Show())
+        var i = this.X3f.get(this.rDm);
+        t === this.rDm ? i?.Refresh(e) : (i && i.Hide(), this.X3f.get(t)?.Show())
     }
     hDm(t) {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData,
@@ -98,22 +98,22 @@ class ActivityMotorLinkageRewardView extends UiViewBase_1.UiViewBase {
         t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData.GetSortedQuestList(t);
         this.iDm?.RefreshByData(t, () => {}, e)
     }
-    X3f() {
-        var t = this.Z3f(this.rDm),
+    Y3f() {
+        var t = this.e4f(this.rDm),
             e = this.nDm().length;
         let i = t - 1;
-        return i < 0 && (i += e), this.z3f(i)
+        return i < 0 && (i += e), this.J3f(i)
     }
-    Y3f() {
-        var t = this.Z3f(this.rDm),
+    z3f() {
+        var t = this.e4f(this.rDm),
             e = this.nDm().length;
         let i = t + 1;
-        return i >= e && (i -= e), this.z3f(i)
+        return i >= e && (i -= e), this.J3f(i)
     }
-    Z3f(e) {
+    e4f(e) {
         return this.nDm().findIndex(t => t === e)
     }
-    z3f(t) {
+    J3f(t) {
         return this.nDm()[t]
     }
     nDm() {

@@ -116,10 +116,10 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
         this.Lri(), await super.OnShowAsyncImplementImplement()
     }
     OnAfterShow() {
-        this.lci(), this.hi_(), this.Oei(0)
+        this.lci(), this.hi_(), this.Oei(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractViewVisibleChanged, !0)
     }
     OnAfterHide() {
-        this.Hui = void 0
+        this.Hui = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractViewVisibleChanged, !1)
     }
     oci() {
         this.Gui = !0, this.wui = !0, this.kui = this.Pui.length, this.Nui = 0, this.Oui = 0;

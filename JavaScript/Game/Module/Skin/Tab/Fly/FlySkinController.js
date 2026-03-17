@@ -15,42 +15,42 @@ class FlySkinController extends UiControllerBase_1.UiControllerBase {
     static OnAddEvents() {}
     static OnRemoveEvents() {}
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(21387, this.Bkc), Net_1.Net.Register(18807, this.kkc), Net_1.Net.Register(15e3, this.mGc)
+        Net_1.Net.Register(20228, this.Bkc), Net_1.Net.Register(28628, this.kkc), Net_1.Net.Register(23591, this.mGc)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(21387), Net_1.Net.UnRegister(18807), Net_1.Net.UnRegister(15e3)
+        Net_1.Net.UnRegister(20228), Net_1.Net.UnRegister(28628), Net_1.Net.UnRegister(23591)
     }
     static FlySkinWearRequest(t, o) {
         var e;
-        ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && ((e = Protocol_1.Aki.Protocol.HDc.create()).Q6n = t, e.Z7n = o, Net_1.Net.Call(26153, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.FlySkinModel.EquipFlySkin(t, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlySkinEquipResponse, t, o), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FlySkinReplaceTip")) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18737))
+        ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && ((e = Protocol_1.Aki.Protocol.HDc.create()).Q6n = t, e.Z7n = o, Net_1.Net.Call(15243, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.FlySkinModel.EquipFlySkin(t, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlySkinEquipResponse, t, o), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FlySkinReplaceTip")) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19437))
         }))
     }
     static FlySkinWearAllRoleRequest(e) {
         var t;
-        ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && ((t = Protocol_1.Aki.Protocol.WDc.create()).Z7n = e, Net_1.Net.Call(21510, t, e => {
+        ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && ((t = Protocol_1.Aki.Protocol.WDc.create()).Z7n = e, Net_1.Net.Call(27869, t, e => {
             if (e)
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                     var t = e.zDc;
                     for (const o of t) ModelManager_1.ModelManager.FlySkinModel.EquipFlySkin(o.Q6n, o.Z7n);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlySkinEquipToAllRoleResponse, t)
-                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21925)
+                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15566)
         }))
     }
     static FlySkinUnLoadRequest(t, o) {
         var e;
-        ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && ((e = Protocol_1.Aki.Protocol.KDc.create()).Q6n = t, e.Z7n = o, Net_1.Net.Call(18799, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.FlySkinModel.UnLoadRoleFlySkinBySkinId(t, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlySkinUnLoadResponse, t, o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20770))
+        ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && ((e = Protocol_1.Aki.Protocol.KDc.create()).Q6n = t, e.Z7n = o, Net_1.Net.Call(18542, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.FlySkinModel.UnLoadRoleFlySkinBySkinId(t, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlySkinUnLoadResponse, t, o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24736))
         }))
     }
     static FlySkinAllUnLoadRequest(o) {
         var e;
-        ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && ((e = Protocol_1.Aki.Protocol.DNc.create())._Gc = o, Net_1.Net.Call(28612, e, e => {
+        ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && ((e = Protocol_1.Aki.Protocol.DNc.create())._Gc = o, Net_1.Net.Call(22127, e, e => {
             if (e)
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                     for (const t of e.FNc) ModelManager_1.ModelManager.FlySkinModel.UnLoadRoleFlySkinBySkinType(t, o);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlySkinAllUnLoadResponse, o)
-                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20770)
+                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24736)
         }))
     }
     static UpdateAllRoleSkinRedDot() {

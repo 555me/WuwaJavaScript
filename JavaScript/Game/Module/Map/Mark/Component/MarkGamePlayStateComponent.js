@@ -48,7 +48,8 @@ class MarkGamePlayStateComponent extends MapComponent_1.MapComponent {
                     case 2:
                         e = 1
                 }
-                this.ParentEntity.GetComponent(10).GamePlayState = e
+                var t = this.ParentEntity.GetComponent(10);
+                t.GamePlayState !== e && (t.GamePlayState = e, t = this.ParentEntity.GetComponent(15)?.Config?.MarkId) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, t)
             }
         }
     }

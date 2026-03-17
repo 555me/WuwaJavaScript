@@ -9,7 +9,7 @@ const Log_1 = require("../../../Core/Common/Log"),
 class BattleSetting {
     static RequestSetModuleNetworkState(t, e) {
         var o = Protocol_1.Aki.Protocol.pis.create();
-        o.zjn = t, o.Jjn = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "[BattleModule] Request module network mode", ["ModuleName", Protocol_1.Aki.Protocol.B4s[t]], ["ClientControl", e]), Net_1.Net.Call(18647, o, e => {
+        o.zjn = t, o.Jjn = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "[BattleModule] Request module network mode", ["ModuleName", Protocol_1.Aki.Protocol.B4s[t]], ["ClientControl", e]), Net_1.Net.Call(21156, o, e => {
             BattleSetting.ReceiveSetModuleNetworkState(t, e.Jjn)
         })
     }

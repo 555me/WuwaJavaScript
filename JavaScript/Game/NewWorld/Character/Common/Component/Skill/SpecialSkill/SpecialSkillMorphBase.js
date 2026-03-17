@@ -39,7 +39,7 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase {
     }
     OnStart() {
         var e = this.SpecialSkillComponent.Entity;
-        this.ActorComp = e.GetComponent(3), this.AnimComp = e.GetComponent(47), this.MorphComp = e.GetComponent(308), this.SkillComp = e.GetComponent(42), this.MontageComp = e.GetComponent(25), this.BuffComp = e.GetComponent(222), this.CueComp = e.GetComponent(238), this.TagComp = e.GetComponent(217), this.RoleQteComp = e.GetComponent(106), this.RegisterMorphEvents()
+        this.ActorComp = e.GetComponent(3), this.AnimComp = e.GetComponent(47), this.MorphComp = e.GetComponent(310), this.SkillComp = e.GetComponent(42), this.MontageComp = e.GetComponent(25), this.BuffComp = e.GetComponent(223), this.CueComp = e.GetComponent(239), this.TagComp = e.GetComponent(218), this.RoleQteComp = e.GetComponent(106), this.RegisterMorphEvents()
     }
     OnEnd() {
         this.UnregisterMorphEvents(), this.GlideStateListener?.EndTask(), this.GlideStateListener = void 0
@@ -58,9 +58,9 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase {
     }
     ResetMorph(e = !0) {
         if (this.MorphComp?.IsMorphing()) {
-            for (const i of SpecialSkillMorphBase.pfg(this.MorphBuffsConfigKey)) this.BuffComp?.HasBuff(i) && this.BuffComp.RemoveBuff(i, -1, this.LogPrefix + ".ResetMorph");
+            for (const i of SpecialSkillMorphBase.ofg(this.MorphBuffsConfigKey)) this.BuffComp?.HasBuff(i) && this.BuffComp.RemoveBuff(i, -1, this.LogPrefix + ".ResetMorph");
             if (e)
-                for (const t of SpecialSkillMorphBase.vfg(this.MorphCueIdConfigKey)) 0 < t && this.CueComp?.AddCue(t, {
+                for (const t of SpecialSkillMorphBase.nfg(this.MorphCueIdConfigKey)) 0 < t && this.CueComp?.AddCue(t, {
                     Instant: !0
                 })
         }
@@ -70,7 +70,7 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase {
             var i = this.ActorComp?.Actor;
             if (i && this.AnimComp) {
                 SpecialSkillMorphBase.eNu.clear();
-                var t = 0 === e ? SpecialSkillMorphBase.ong(this.Morph1SubMeshConfigKey) : SpecialSkillMorphBase.ong(this.Morph0SubMeshConfigKey);
+                var t = 0 === e ? SpecialSkillMorphBase.nng(this.Morph1SubMeshConfigKey) : SpecialSkillMorphBase.nng(this.Morph0SubMeshConfigKey);
                 if (0 < t.length) {
                     var s = i.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
                     for (let e = 0; e < s.Num(); e++) {
@@ -91,7 +91,7 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase {
         var i = this.SkillComp.GetSkillInfo(e);
         if (!i) return !1;
         let t = !1;
-        SpecialSkillMorphBase.zog(e, this.ResetMorphSkillsConfigKey, SpecialSkillMorphBase.Jog) ? t = !0 : SpecialSkillMorphBase.zog(e, this.NotResetMorphSkillsConfigKey, SpecialSkillMorphBase.Zog) || i.GroupId !== BaseSkillComponent_1.SKILL_GROUP_MAIN ? t = !1 : 10 === i.SkillGenre && (t = !0);
+        SpecialSkillMorphBase.Jog(e, this.ResetMorphSkillsConfigKey, SpecialSkillMorphBase.Zog) ? t = !0 : SpecialSkillMorphBase.Jog(e, this.NotResetMorphSkillsConfigKey, SpecialSkillMorphBase.tng) || i.GroupId !== BaseSkillComponent_1.SKILL_GROUP_MAIN ? t = !1 : 10 === i.SkillGenre && (t = !0);
         var s = Boolean(this.MorphComp?.IsMorphing()) && !t,
             h = this.SkillComp.GetSkill(e);
         this.SkillComp.Entity;
@@ -110,9 +110,9 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase {
         if (e.Entity?.Id === this.SpecialSkillComponent.Entity.Id && this.MorphComp?.IsMorphing()) {
             e = i?.Entity?.GetComponent(186)?.PositionState;
             if (e !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground) {
-                e = SpecialSkillMorphBase.yfg(SpecialSkillMorphBase.rng, this.ChangeRoleResetMorphTagsConfigKey);
+                e = SpecialSkillMorphBase.sfg(SpecialSkillMorphBase.ong, this.ChangeRoleResetMorphTagsConfigKey);
                 if (0 < e.length) {
-                    var t = i?.Entity?.GetComponent(217);
+                    var t = i?.Entity?.GetComponent(218);
                     for (const s of e)
                         if (t?.HasTag(s)) return s
                 }
@@ -139,13 +139,13 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase {
             }
         }
     }
-    static tng(e, i) {
+    static ing(e, i) {
         return i ? (e.has(i) || e.set(i, [...CommonParamById_1.configCommonParamById.GetIntArrayConfig(i) ?? []]), e.get(i)) : []
     }
-    static zog(e, i, t) {
-        return !!i && this.tng(t, i).includes(e)
+    static Jog(e, i, t) {
+        return !!i && this.ing(t, i).includes(e)
     }
-    static yfg(e, i) {
+    static sfg(e, i) {
         if (!i) return [];
         if (!e.has(i)) {
             var t = CommonParamById_1.configCommonParamById.GetStringArrayConfig(i),
@@ -156,15 +156,15 @@ class SpecialSkillMorphBase extends SpecialSkillBase_1.SpecialSkillBase {
         }
         return e.get(i)
     }
-    static ong(e) {
+    static nng(e) {
         var i;
-        return e ? (this.nng.has(e) || (i = CommonParamById_1.configCommonParamById.GetStringArrayConfig(e), this.nng.set(e, i ? [...i] : [])), this.nng.get(e)) : []
+        return e ? (this.sng.has(e) || (i = CommonParamById_1.configCommonParamById.GetStringArrayConfig(e), this.sng.set(e, i ? [...i] : [])), this.sng.get(e)) : []
     }
-    static pfg(e) {
-        return e ? (this.Sfg.has(e) || this.Sfg.set(e, [...CommonParamById_1.configCommonParamById.GetIntArrayConfig(e) ?? []]), this.Sfg.get(e)) : []
+    static ofg(e) {
+        return e ? (this.afg.has(e) || this.afg.set(e, [...CommonParamById_1.configCommonParamById.GetLong54ArrayConfig(e) ?? []]), this.afg.get(e)) : []
     }
-    static vfg(e) {
-        return e ? (this.Mfg.has(e) || this.Mfg.set(e, [...CommonParamById_1.configCommonParamById.GetIntArrayConfig(e) ?? []]), this.Mfg.get(e)) : []
+    static nfg(e) {
+        return e ? (this.hfg.has(e) || this.hfg.set(e, [...CommonParamById_1.configCommonParamById.GetLong54ArrayConfig(e) ?? []]), this.hfg.get(e)) : []
     }
-}(exports.SpecialSkillMorphBase = SpecialSkillMorphBase).Jog = new Map, SpecialSkillMorphBase.Zog = new Map, SpecialSkillMorphBase.rng = new Map, SpecialSkillMorphBase.nng = new Map, SpecialSkillMorphBase.Sfg = new Map, SpecialSkillMorphBase.Mfg = new Map, SpecialSkillMorphBase.eNu = new Set;
+}(exports.SpecialSkillMorphBase = SpecialSkillMorphBase).Zog = new Map, SpecialSkillMorphBase.tng = new Map, SpecialSkillMorphBase.ong = new Map, SpecialSkillMorphBase.sng = new Map, SpecialSkillMorphBase.afg = new Map, SpecialSkillMorphBase.hfg = new Map, SpecialSkillMorphBase.eNu = new Set;
 //# sourceMappingURL=SpecialSkillMorphBase.js.map

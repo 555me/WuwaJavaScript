@@ -28,7 +28,7 @@ class TsAnimNotifyStateAudioEvent extends UE.KuroAnimNotifyState {
         o = e.GetOuter();
         if (Info_1.Info.IsGameRunning()) {
             if (o instanceof TsBaseCharacter_1.default) {
-                if ((o.GetEntityNoBlueprint()?.GetComponent(217))?.HasTag(1654452863)) return !1;
+                if ((o.GetEntityNoBlueprint()?.GetComponent(218))?.HasTag(1654452863)) return !1;
                 o = o.CharacterActorComponent?.GetReplaceEffect(t);
                 t = o ?? t
             }

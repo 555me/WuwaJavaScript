@@ -18,12 +18,12 @@ const UE = require("ue"),
     TRANSLUCENT_ALPHA = .6;
 class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.geo = void 0, this.xOi = void 0, this._9_ = !1, this.wxm = !1, this.vto = !1, this.YCf = !1, this.zCf = !1, this.CZi = () => {
+        super(...arguments), this.geo = void 0, this.xOi = void 0, this._9_ = !1, this.wxm = !1, this.vto = !1, this.ZCf = !1, this.epf = !1, this.CZi = () => {
             this.$eo()
         }, this.Jeo = () => {
             this.Feo(), this._9_ = !1, ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.geo.CurrentContent)
         }, this.lqt = () => {
-            (this.YCf || this.zCf) && (this.Lxm(!1), this.Lxm(!0))
+            (this.ZCf || this.epf) && (this.Lxm(!1), this.Lxm(!0))
         }, this.Heo = () => {
             this.wxm = !0, this.geo.ShowOptions(), this.oXi()
         }, this.Mto = t => {
@@ -131,7 +131,7 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
         ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(14), this.Lxm(!1)
     }
     Lxm(t) {
-        t ? Info_1.Info.IsInGamepad() ? this.YCf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.xxm), this.YCf = !0) : this.zCf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.xxm), this.zCf = !0) : (this.YCf && (this.YCf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.xxm)), this.zCf && (this.zCf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.xxm)))
+        t ? Info_1.Info.IsInGamepad() ? this.ZCf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.xxm), this.ZCf = !0) : this.epf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.xxm), this.epf = !0) : (this.ZCf && (this.ZCf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.xxm)), this.epf && (this.epf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.xxm)))
     }
     Uxm(e) {
         var t;

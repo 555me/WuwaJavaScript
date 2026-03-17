@@ -6,37 +6,37 @@ const GameplayCueController_1 = require("./Controller/GameplayCueController"),
     GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueReference extends GameplayCueBase_1.GameplayCueBase {
     constructor() {
-        super(...arguments), this.BDf = -1, this.kDf = [], this.qDf = [], this.Ang = void 0
+        super(...arguments), this.kDf = -1, this.qDf = [], this.ODf = [], this.Dng = void 0
     }
     OnInit() {
         var e = this.CueConfig.Parameters;
-        if (0 < e.length && (this.BDf = Number(e[0])), 1 < e.length)
-            for (const t of e[1].split("#")) this.kDf.push(Number(t))
+        if (0 < e.length && (this.kDf = Number(e[0])), 1 < e.length)
+            for (const t of e[1].split("#")) this.qDf.push(Number(t))
     }
     OnCreate() {
-        if (0 < this.kDf.length) {
-            var e = this.ODf();
+        if (0 < this.qDf.length) {
+            var e = this.GDf();
             if (e) {
-                this.Ang = new WeakRef(e);
-                for (const s of this.kDf) {
+                this.Dng = new WeakRef(e);
+                for (const s of this.qDf) {
                     var t = e.AddCue(s, {
                         Instant: this.IsInstant
                     });
-                    t !== GameplayCueController_1.INVALID_CUE_HANDLE && t !== GameplayCueController_1.INSTANT_CUE_HANDLE && this.qDf.push(t)
+                    t !== GameplayCueController_1.INVALID_CUE_HANDLE && t !== GameplayCueController_1.INSTANT_CUE_HANDLE && this.ODf.push(t)
                 }
             }
         }
     }
     OnDestroy() {
-        if (0 < this.qDf.length) {
-            var e = this.Ang?.deref();
+        if (0 < this.ODf.length) {
+            var e = this.Dng?.deref();
             if (e)
-                for (const t of this.qDf) e.RemoveCueByHandle(t)
+                for (const t of this.ODf) e.RemoveCueByHandle(t)
         }
-        this.kDf.length = 0, this.qDf.length = 0, this.Ang = void 0
+        this.qDf.length = 0, this.ODf.length = 0, this.Dng = void 0
     }
-    ODf() {
-        if (0 === this.BDf) return this.EntityHandle.Entity?.GetComponent(242)?.VehicleEntity?.GetComponent(238)
+    GDf() {
+        if (0 === this.kDf) return this.EntityHandle.Entity?.GetComponent(243)?.VehicleEntity?.GetComponent(239)
     }
 }
 exports.GameplayCueReference = GameplayCueReference;

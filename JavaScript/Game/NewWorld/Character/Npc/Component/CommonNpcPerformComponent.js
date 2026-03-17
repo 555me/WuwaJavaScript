@@ -90,7 +90,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         if (!t) return !(this.oin = !1);
         this.oin = !0, this.IsBaseRoleNpc = t.SpecialNpcPerformConfig?.Type === IComponent_1.ESpecialNpcType.BaseRoleNpc;
         var e = this.Entity.GetComponent(0);
-        return this.Mne = e.GetPbDataId(), this.Y8e = this.Entity.GetComponent(129), this.Lie = this.Entity.GetComponent(208), this.Lo = t, !0
+        return this.Mne = e.GetPbDataId(), this.Y8e = this.Entity.GetComponent(129), this.Lie = this.Entity.GetComponent(209), this.Lo = t, !0
     }
     OnStart() {
         var t;
@@ -100,7 +100,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         super.OnActivate(), this.HandleEntryPerform(), this.PerformGroupController.Init(), this.ExpressionController.Init(), this.InterestEventController.Init(), this.SightController.Init(), this.oin && (this.InitAiControllerType(), this.Cin(), this.StateMachine.Start(0), this.gin())
     }
     OnEnd() {
-        return this.TurnActionController?.Dispose(), this.ExpressionController?.Dispose(), super.OnEnd(), this.Lqf(), this.oin && (this.fin(), this.kre()), !0
+        return this.TurnActionController?.Dispose(), this.ExpressionController?.Dispose(), super.OnEnd(), this.wqf(), this.oin && (this.fin(), this.kre()), !0
     }
     OnClear() {
         return this.TurnActionController = void 0, this.oin && (this.StateMachine?.Destroy(), this.pin()), !0
@@ -118,7 +118,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
     kre() {
         this.$Br && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree, this.OnNpcInAiControl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.StartMoveWithSpline, this.OnStartMoveWithSpline), this.$Br = !1)
     }
-    Lqf() {
+    wqf() {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole)
     }
     Cin() {
@@ -202,7 +202,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
                     var s = ModelManager_1.ModelManager.CreatureModel;
                     for (const r of i) {
                         var h = s.GetEntityByPbDataId(r);
-                        h?.Valid && (h = h.Entity.GetComponent(199))?.Valid && h.SetUiOpenPerformance(t, e)
+                        h?.Valid && (h = h.Entity.GetComponent(200))?.Valid && h.SetUiOpenPerformance(t, e)
                     }
                 }
             }
@@ -219,7 +219,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         this.Lie && (t && !this.Lie.HasTag(-2044964178) && this.Lie.AddTag(-2044964178), !t) && this.Lie.HasTag(-2044964178) && this.Lie.RemoveTag(-2044964178)
     }
     nin() {
-        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(217);
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(218);
         return !!t && (t.HasTag(1408042260) || t.HasTag(64219164) || t.HasTag(1733479717))
     }
     Ein() {
@@ -304,5 +304,5 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         this.xwm !== t && ((this.xwm = t) ? (this.SightTarget(Global_1.Global.BaseCharacter.CharacterActorComponent, 1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole)) : (this.SightTarget(void 0, 1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole)))
     }
 };
-CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], CommonNpcPerformComponent), exports.CommonNpcPerformComponent = CommonNpcPerformComponent;
+CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(200)], CommonNpcPerformComponent), exports.CommonNpcPerformComponent = CommonNpcPerformComponent;
 //# sourceMappingURL=CommonNpcPerformComponent.js.map

@@ -13,7 +13,7 @@ const UE = require("ue"),
     PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ButtonItem_1 = require("../../Common/Button/ButtonItem"),
-    FilterSortEntrance_1 = require("../../Common/FilterSort/FilterSortEntrance"),
+    FilterEntrance_1 = require("../../Common/FilterSort/Filter/View/FilterEntrance"),
     ItemTipsUtilTool_1 = require("../../Common/ItemTips/ItemTipsUtilTool"),
     ItemTipsWithButton_1 = require("../../Common/ItemTips/ItemTipsWithButton"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
@@ -24,14 +24,14 @@ const UE = require("ue"),
     EMPTY_SELECT_TIPS_TEXT_ID = "PhantomManage_Tips01";
 class PhantomManageView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Urd = 0, this.r_u = 0, this.z3u = void 0, this.w1c = [], this.yil = void 0, this.A1c = void 0, this.adi = void 0, this.lqe = void 0, this.vxt = void 0, this.J3u = void 0, this.Z3u = void 0, this.fTu = t => {
+        super(...arguments), this.Urd = 0, this.r_u = 0, this.z3u = void 0, this.w1c = [], this.yil = void 0, this.A1c = void 0, this.vpt = void 0, this.lqe = void 0, this.vxt = void 0, this.J3u = void 0, this.Z3u = void 0, this.K1C = !1, this.fTu = t => {
             0 === t && this.zao()
         }, this.SortViewDataSelectOn = (t, i) => {
             t = this.vRu(t) ? 1 : 0;
             return (this.vRu(i) ? 1 : 0) - t
         }, this.FNt = (t, i, e) => {
             var r = this.yil.GetSelectSet();
-            void 0 !== r && 0 < r.size && t.sort(this.SortViewDataSelectOn), this.w1c = t, this.A1c.RefreshByData(t), this.vxt.SetVisible(0 < this.w1c.length), this.GetItem(16).SetUIActive(this.w1c.length <= 0), this.w1c.length <= 0 || (0 < this.Urd ? this.Brd() : (r = this.w1c[0], this.e4u(r.GetUniqueId()), this.C4e(r)))
+            void 0 !== r && 0 < r.size && t.sort(this.SortViewDataSelectOn), this.w1c = t, this.A1c.RefreshByData(t), this.vxt.SetVisible(0 < this.w1c.length), this.GetItem(16).SetUIActive(this.w1c.length <= 0), this.w1c.length <= 0 || 0 < this.Urd && this.Brd() || (r = this.w1c[0], this.e4u(r.GetUniqueId()), this.C4e(r))
         }, this.I3a = i => {
             this.zao();
             for (let t = 0; t < this.w1c.length; t++)
@@ -75,6 +75,15 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
             UiManager_1.UiManager.IsViewOpen("PhantomManageConfigView") || UiManager_1.UiManager.IsViewHide("PhantomManageConfigView") ? UiManager_1.UiManager.CloseView("PhantomManageConfigView", this.$Gu) : this.$Gu(!0)
         }, this.$Gu = t => {
             t && ControllerHolder_1.ControllerHolder.InventoryController.OpenManageConfigView()
+        }, this.llC = () => {
+            ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
+        }, this._lC = () => {
+            UiManager_1.UiManager.OpenView("PhantomSmartDiscardPopupView", void 0, (t, i) => {
+                let e = void 0;
+                UiManager_1.UiManager.IsViewOpen("PhantomManageView") ? e = UiManager_1.UiManager.GetViewByName("PhantomManageView") : UiManager_1.UiManager.IsViewOpen("InventoryView") && (e = UiManager_1.UiManager.GetViewByName("InventoryView")), e && e.AddChildViewById(i)
+            })
+        }, this.Q1C = t => {
+            this.K1C = 1 === t, this.d4e(), this.zao()
         }
     }
     OnRegisterComponent() {
@@ -95,12 +104,18 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
             [13, UE.UIButtonComponent],
             [14, UE.UIItem],
             [15, UE.UIItem],
-            [16, UE.UIItem]
+            [16, UE.UIItem],
+            [17, UE.UIButtonComponent],
+            [18, UE.UIButtonComponent],
+            [19, UE.UIExtendToggle]
         ], this.BtnBindInfo = [
             [9, this.LGu],
             [12, this.FGu],
             [13, this.NGu],
-            [11, this.mGu]
+            [11, this.mGu],
+            [17, this._lC],
+            [18, this.llC],
+            [19, this.Q1C]
         ]
     }
     async OnBeforeStartAsync() {
@@ -108,12 +123,19 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
         this.J3u = new ButtonItem_1.ButtonItem, this.Z3u = new ButtonItem_1.ButtonItem, this.J3u.SetFunction(this.HGu), this.Z3u.SetFunction(this.VGu), t.push(this.J3u.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())), t.push(this.Z3u.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())), this.vxt = new ItemTipsWithButton_1.ItemTipsWithButtonComponent, t.push(this.vxt.CreateByActorAsync(this.GetItem(7).GetOwner())), await Promise.all(t)
     }
     OnStart() {
-        this.yil = new PhantomManageViewModel_1.PhantomManageViewModel, this.yil.Bind(this.fTu), this.A1c = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4), this.GetItem(5).GetOwner(), this.sGe), PhantomManageMediumItemGrid_1.PhantomManageMediumItemGrid.CallbackCheckTips = this.t4u, PhantomManageMediumItemGrid_1.PhantomManageMediumItemGrid.CallbackCheckSelect = this.vRu, PhantomManageMediumItemGrid_1.PhantomManageMediumItemGrid.CallbackListenerFocus = this.VJu, this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(8), this.FNt), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(1)), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseBtnShowState(!1)
+        this.yil = new PhantomManageViewModel_1.PhantomManageViewModel, this.yil.Bind(this.fTu), this.A1c = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4), this.GetItem(5).GetOwner(), this.sGe), PhantomManageMediumItemGrid_1.PhantomManageMediumItemGrid.CallbackCheckTips = this.t4u, PhantomManageMediumItemGrid_1.PhantomManageMediumItemGrid.CallbackCheckSelect = this.vRu, PhantomManageMediumItemGrid_1.PhantomManageMediumItemGrid.CallbackListenerFocus = this.VJu, this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(8), this.FNt), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(1)), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseBtnShowState(!1)
     }
     OnBeforeShow() {
         this.Urd = this.OpenParam ?? 0;
         var t = 0 < this.Urd ? ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(this.Urd) : void 0;
-        this.r_u = t ? this.Urd : 0, this.SetButtonUiActive(11, !1), this.SCi(), this.d4e(), this.zao()
+        this.r_u = t ? this.Urd : 0, this.SetButtonUiActive(11, !1), this.SCi(), this.udC(), this.d4e(), this.zao()
+    }
+    udC() {
+        for (const t of Array.from(this.yil.GetSelectSet()))
+            if (!ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(t)) {
+                this.yil.GetSelectSet().clear();
+                break
+            }
     }
     OnBeforeDestroy() {
         this.yil.UnBind(this.fTu), this.yil.ClearSelectSet(), this.jJu()
@@ -128,7 +150,11 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
     }
     d4e() {
         var t = ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByMainType(3);
-        this.adi.UpdateDataWithConfig(43, 4, Array.from(t))
+        let i = Array.from(t);
+        this.K1C || (i = i.filter(t => {
+            t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t.GetUniqueId());
+            return !!t && t.GetVisionNoCultivated()
+        })), this.vpt.UpdateDataWithConfig(43, 4, i)
     }
     sbi(t) {
         this.C4e(t), this.BNe(t), this.bGt(t), this.Gxc(t)
@@ -160,14 +186,12 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
         this.Z3u.SetLocalTextNew(t)
     }
     Brd() {
-        for (let t = 0; t < this.w1c.length; t++) {
-            var i = this.w1c[t];
-            if (i.GetUniqueId() === this.Urd) {
-                this.A1c.RefreshGridProxy(t), this.sbi(i), this.A1c.ScrollToGridIndex(t);
-                break
-            }
+        var i = this.Urd;
+        for (let t = this.Urd = 0; t < this.w1c.length; t++) {
+            var e = this.w1c[t];
+            if (e.GetUniqueId() === i) return this.A1c.RefreshGridProxy(t), this.sbi(e), this.A1c.ScrollToGridIndex(t), !0
         }
-        this.Urd = 0
+        return !1
     }
     e4u(t) {
         var i = this.r_u;

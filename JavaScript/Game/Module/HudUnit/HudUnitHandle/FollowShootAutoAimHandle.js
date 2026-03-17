@@ -45,7 +45,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         this.iKa(t)
     }
     iKa(t) {
-        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t, this.n$t = this.sDe.Entity?.GetComponent(1), this.BPl = this.sDe.Entity?.GetComponent(235), this.c$e(), this.HGa()) : (this.sDe = void 0, this.n$t = void 0, this.BPl = void 0))
+        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t, this.n$t = this.sDe.Entity?.GetComponent(1), this.BPl = this.sDe.Entity?.GetComponent(236), this.c$e(), this.HGa()) : (this.sDe = void 0, this.n$t = void 0, this.BPl = void 0))
     }
     HGa() {}
     OnDestroyed() {

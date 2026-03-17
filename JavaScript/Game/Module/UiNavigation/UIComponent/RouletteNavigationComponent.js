@@ -9,12 +9,12 @@ class RouletteNavigationComponent extends HotKeyComponent_1.HotKeyComponent {
         super(...arguments), this.Nxo = void 0, this.Rqo = !1
     }
     OnPress() {
-        this.Nxo = UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener(), this.Rqo = UiNavigationNewController_1.UiNavigationNewController.Interact(!0)
+        this.Nxo = UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener(), this.Rqo = UiNavigationNewController_1.UiNavigationNewController.Interact(!0, this.GetHotKeyConfig().Id)
     }
     OnRelease(e) {
         var o = UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener(),
-            t = UiNavigationNewController_1.UiNavigationNewController.Interact(!1);
-        this.Nxo === o && this.Rqo && t && UiNavigationNewController_1.UiNavigationNewController.JumpNavigationGroup(5)
+            e = UiNavigationNewController_1.UiNavigationNewController.Interact(!1, e.Id);
+        this.Nxo === o && this.Rqo && e && UiNavigationNewController_1.UiNavigationNewController.JumpNavigationGroup(5)
     }
     OnRefreshSelfHotKeyState(e) {
         e = e.GetFocusListener();

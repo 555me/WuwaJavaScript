@@ -38,7 +38,7 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase {
     }
     rim() {
         var t = this.EntityHandle.Entity.GetComponent(107);
-        return t || this.EntityHandle.Entity.GetComponent(250)?.Driver?.GetComponent(107)
+        return t || this.EntityHandle.Entity.GetComponent(251)?.Driver?.GetComponent(107)
     }
 }
 exports.GameplayCueFixHook = GameplayCueFixHook;

@@ -405,10 +405,10 @@ class SplineCurve {
     }
     FindInputKeyClosestToWorldLocation(e) {
         this.SplineTransform.InverseTransformPosition(e, SplineCurve.jye);
-        var [e] = this.t1g(this.Position, SplineCurve.jye);
+        var [e] = this.i1g(this.Position, SplineCurve.jye);
         return e
     }
-    t1g(n, s) {
+    i1g(n, s) {
         let e = 0,
             o = 0;
         var t = n.length,

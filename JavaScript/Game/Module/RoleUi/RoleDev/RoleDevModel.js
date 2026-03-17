@@ -6,18 +6,18 @@ const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     ConfigManager_1 = require("../../../Manager/ConfigManager");
 class RoleDevModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.byd = [], this.G7d = 0, this.yTg = ""
+        super(...arguments), this.byd = [], this.G7d = 0, this.STg = ""
     }
     get Version() {
-        return this.yTg
+        return this.STg
     }
     set Version(e) {
-        this.yTg = e
+        this.STg = e
     }
     UpdateRoleDevConfig(e) {
         var t = e.omd,
-            t = (t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevProsListConfig(t), e.RFd && this.UpdateDevTargetRoleId(e.RFd), e.TIg);
-        t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevPropsProjectConfig(t), e.K7n && (this.yTg = e.K7n)
+            t = (t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevProsListConfig(t), e.RFd && this.UpdateDevTargetRoleId(e.RFd), e.bIg);
+        t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevPropsProjectConfig(t), e.K7n && (this.STg = e.K7n)
     }
     UpdateDevTargetRoleId(e) {
         this.G7d = e

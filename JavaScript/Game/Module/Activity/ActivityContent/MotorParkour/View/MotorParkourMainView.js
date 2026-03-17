@@ -19,10 +19,10 @@ const UE = require("ue"),
     MotorParkourRankItem_1 = require("./Item/MotorParkourRankItem");
 class MotorParkourMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.ibf = void 0, this.rbf = void 0, this.ZTf = void 0, this.lqe = void 0, this.Og = i => {
-            this.ibf = i, this.rbf.SelectGridProxy(this.rbf.GetScrollItemByKey(i.Id)?.GridIndex);
+        super(...arguments), this.CNe = void 0, this.lbf = void 0, this._bf = void 0, this.sbf = void 0, this.lqe = void 0, this.Og = i => {
+            this.lbf = i, this._bf.SelectGridProxy(this._bf.GetScrollItemByKey(i.Id)?.GridIndex);
             var e = this.GetTexture(8),
-                e = (this.SetTextureByPath(i.RaceTrackTexture, e), e?.SetUIRelativeRotation(new UE.Rotator(0, i.RouteTextureRotation, 0)), this.ZTf.RefreshByData(i.HistoryRankList, void 0, !0), this.GetItem(14)?.SetUIActive(0 !== i.BestRecordTime), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat5(i.BestRecordTime * TimeUtil_1.TimeUtil.Millisecond));
+                e = (this.SetTextureByPath(i.RaceTrackTexture, e), e?.SetUIRelativeRotation(new UE.Rotator(0, i.RouteTextureRotation, 0)), this.sbf.RefreshByData(i.HistoryRankList, void 0, !0), this.GetItem(14)?.SetUIActive(0 !== i.BestRecordTime), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat5(i.BestRecordTime * TimeUtil_1.TimeUtil.Millisecond));
             this.GetText(12)?.SetText(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i.RouteName)
         }, this.GZt = i => {
             var e;
@@ -41,7 +41,7 @@ class MotorParkourMainView extends UiTickViewBase_1.UiTickViewBase {
                 };
             UiManager_1.UiManager.OpenView("MotorParkourRewardView", i)
         }, this.dxl = () => {
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController.EnterMotorParkourDungeonDirectly(this.ibf.Id)
+            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController.EnterMotorParkourDungeonDirectly(this.lbf.Id)
         }, this.AMo = () => {
             this.CloseMe()
         }
@@ -70,15 +70,15 @@ class MotorParkourMainView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController.IsNeedShowMotorParkourMainView = !1, this.CNe = this.OpenParam, this.rbf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.c71, void 0, !0), this.ZTf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(10), this.Nn1);
+        ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController.IsNeedShowMotorParkourMainView = !1, this.CNe = this.OpenParam, this._bf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.c71, void 0, !0), this.sbf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(10), this.Nn1);
         var i = [],
             e = this.GetItem(1),
             e = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(this.AMo), i.push(this.lqe.CreateThenShowByActorAsync(e.GetOwner())), this.CNe.GetLevelDataList());
-        i.push(this.rbf.RefreshByDataAsync(e, !0)), await Promise.all(i), this.ibf = this.CNe.GetSelectedLevelData()
+        i.push(this._bf.RefreshByDataAsync(e, !0)), await Promise.all(i), this.lbf = this.CNe.GetSelectedLevelData()
     }
     OnBeforeShow() {
-        this.rbf.RefreshByData(this.CNe.GetLevelDataList(), () => {
-            this.Og(this.ibf), this.rbf.LateScrollTo(this.rbf.GetItemByKey(this.ibf.Id))
+        this._bf.RefreshByData(this.CNe.GetLevelDataList(), () => {
+            this.Og(this.lbf), this._bf.LateScrollTo(this._bf.GetItemByKey(this.lbf.Id))
         }, !0);
         var i = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
             e = i ? "T_LevelSelectBgFemale" : "T_LevelSelectBgMale",

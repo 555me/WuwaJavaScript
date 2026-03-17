@@ -33,7 +33,7 @@ const FormationDataController_1 = require("../../Abilities/FormationDataControll
     LEVE_UP_TIME = 5e3;
 class FormationItem extends BattleChildView_1.BattleChildView {
     constructor() {
-        super(...arguments), this.Hnt = void 0, this.PrefabIndex = 0, this.PlayerId = 0, this.IsMyRole = !1, this.RoleConfigId = 0, this.RoleSkinId = 0, this.RoleData = void 0, this.EntityId = void 0, this.RoleConfig = void 0, this.RoleSkinConfig = void 0, this.i$e = [], this.b1f = 0, this.vat = 0, this.Sat = 0, this.yat = void 0, this.Iat = void 0, this.Tat = void 0, this.Lat = "", this.Dat = !1, this.Rat = void 0, this.Uat = 0, this.Qtt = void 0, this.Aat = void 0, this.Pat = void 0, this.xat = void 0, this.wat = !1, this.Bat = !1, this.bat = !1, this.yoh = !1, this.rxl = !1, this.Znh = !1, this.Aqf = void 0, this.qat = t => {
+        super(...arguments), this.Hnt = void 0, this.PrefabIndex = 0, this.PlayerId = 0, this.IsMyRole = !1, this.RoleConfigId = 0, this.RoleSkinId = 0, this.RoleData = void 0, this.EntityId = void 0, this.RoleConfig = void 0, this.RoleSkinConfig = void 0, this.i$e = [], this.V1f = 0, this.vat = 0, this.Sat = 0, this.yat = void 0, this.Iat = void 0, this.Tat = void 0, this.Lat = "", this.Dat = !1, this.Rat = void 0, this.Uat = 0, this.Qtt = void 0, this.Aat = void 0, this.Pat = void 0, this.xat = void 0, this.wat = !1, this.Bat = !1, this.bat = !1, this.yoh = !1, this.rxl = !1, this.Znh = !1, this.Aqf = void 0, this.qat = t => {
             2 === Info_1.Info.OperationType && (t = t * TimeUtil_1.TimeUtil.InverseMillisecond, this.Gat(t, t))
         }, this.u$e = () => {
             this.RoleData && this.RefreshRoleHealthPercent()
@@ -63,7 +63,7 @@ class FormationItem extends BattleChildView_1.BattleChildView {
         }, this.Eoh = t => {
             var i;
             ModelManager_1.ModelManager.WeeklyRogueModel?.CheckIsInWeeklyRogue() || (i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && i.Id === this.EntityId && 4 !== t ? this.RefreshLinkActive(!1) : 2 === t ? this.RefreshLinkActive(!0) : 3 === t ? this.EntityId ? (i = !ModelManager_1.ModelManager.BattleLinkModel.HasLinkEntityId(this.EntityId), this.RefreshLinkActive(i)) : this.RefreshLinkActive(!1) : 4 === t ? this.RefreshLinkActive(!0, !0) : this.RefreshLinkActive(!1)
-        }, this.$Bg = void 0
+        }, this.JBg = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -98,9 +98,9 @@ class FormationItem extends BattleChildView_1.BattleChildView {
     }
     async InitializeAsync(t) {
         var i;
-        Info_1.Info.IsInTouch() || (this.Est(18), this.Est(19), i = this.GetItem(24), this.Qtt = new CombineKeyItem_1.CombineKeyItem, await this.Qtt.CreateByActorAsync(i.GetOwner())), await this.A$f()
+        Info_1.Info.IsInTouch() || (this.Est(18), this.Est(19), i = this.GetItem(24), this.Qtt = new CombineKeyItem_1.CombineKeyItem, await this.Qtt.CreateByActorAsync(i.GetOwner())), await this.D$f()
     }
-    async A$f() {
+    async D$f() {
         this.Pat = new FormationTrialItem_1.FormationTrialItem, await this.Pat.CreateThenShowByResourceIdAsync("UiItem_FigthRoleHeadTest", this.RootItem)
     }
     ResetItem() {
@@ -123,7 +123,7 @@ class FormationItem extends BattleChildView_1.BattleChildView {
     }
     c$e(t) {
         var i;
-        EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged, this.qat), this.IsMyRole ? (i = t.GetComponent(217), this.d$e(i, 1414093614, this.jat), this.d$e(i, -2107968822, this.f51)) : (i = t.GetComponent(217), this.d$e(i, 166024319, this.Vat))
+        EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged, this.qat), this.IsMyRole ? (i = t.GetComponent(218), this.d$e(i, 1414093614, this.jat), this.d$e(i, -2107968822, this.f51)) : (i = t.GetComponent(218), this.d$e(i, 166024319, this.Vat))
     }
     d$e(t, i, e) {
         t = t.ListenForTagAddOrRemove(i, e);
@@ -138,11 +138,11 @@ class FormationItem extends BattleChildView_1.BattleChildView {
         this.rht(!1)
     }
     Reset() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "FormationItem Reset"), this.Qtt = void 0, this.kre(), this.vat = 0, this.nht(), this.Yat(), TimerSystem_1.TimerSystem.Has(this.yat) && TimerSystem_1.TimerSystem.Remove(this.yat), this.Pat && (this.Pat.Destroy(), this.Pat = void 0), this.Aat && (this.Aat.Destroy(), this.Aat = void 0), this.xat && (this.xat.Destroy(), this.xat = void 0), TimerSystem_1.TimerSystem.Has(this.$Bg) && (TimerSystem_1.TimerSystem.Remove(this.$Bg), this.$Bg = void 0), super.Reset()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "FormationItem Reset"), this.Qtt = void 0, this.kre(), this.vat = 0, this.nht(), this.Yat(), TimerSystem_1.TimerSystem.Has(this.yat) && TimerSystem_1.TimerSystem.Remove(this.yat), this.Pat && (this.Pat.Destroy(), this.Pat = void 0), this.Aat && (this.Aat.Destroy(), this.Aat = void 0), this.xat && (this.xat.Destroy(), this.xat = void 0), TimerSystem_1.TimerSystem.Has(this.JBg) && (TimerSystem_1.TimerSystem.Remove(this.JBg), this.JBg = void 0), super.Reset()
     }
     OnTick(t) {
         var i;
-        0 < this.vat && ((i = this.b1f - Time_1.Time.PlayerWorldTime) <= 0 ? (this.vat = 0, this.nht()) : (Math.abs(this.Sat - i) > BattleUiDefine_1.CHANGE_COOLDOWN_INTERVAL && (this.Sat -= REFRESH_COOLDOWN_INTERVAL, this.sht()), this.aht(i)))
+        0 < this.vat && ((i = this.V1f - Time_1.Time.PlayerWorldTime) <= 0 ? (this.vat = 0, this.nht()) : (Math.abs(this.Sat - i) > BattleUiDefine_1.CHANGE_COOLDOWN_INTERVAL && (this.Sat -= REFRESH_COOLDOWN_INTERVAL, this.sht()), this.aht(i)))
     }
     zPl() {
         let t = void 0;
@@ -248,7 +248,7 @@ class FormationItem extends BattleChildView_1.BattleChildView {
         this.RoleData && (this.tht(), this.Wat())
     }
     Gat(t, i) {
-        t <= 0 ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 17, "播放换人冷却CD时，CD时间小于0，不会播放换人冷却CD表现", ["coolDownTime", t]), this.nht()) : (this.b1f = Time_1.Time.PlayerWorldTime + i, this.vat = t, this.Sat = i, this.sht(), this.aht(i), this.rht(!0))
+        t <= 0 ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 17, "播放换人冷却CD时，CD时间小于0，不会播放换人冷却CD表现", ["coolDownTime", t]), this.nht()) : (this.V1f = Time_1.Time.PlayerWorldTime + i, this.vat = t, this.Sat = i, this.sht(), this.aht(i), this.rht(!0))
     }
     aht(t) {
         this.Znh || t <= 0 || (t = t / this.vat, this.GetTexture(2).SetFillAmount(t))
@@ -275,7 +275,7 @@ class FormationItem extends BattleChildView_1.BattleChildView {
     }
     RefreshSelectedRole() {
         var t;
-        this.RoleData?.AttributeComponent && (!this.IsMyRole || (this.WBg(), this.RoleData.AttributeComponent.GetCurrentValue(EAttributeId.Proto_Life) <= 0) ? this.SetRoleSelected(!1) : (t = this.zPl(), this.SetRoleSelected(t), this.RefreshElementVisible()))
+        this.RoleData?.AttributeComponent && (!this.IsMyRole || (this.zBg(), this.RoleData.AttributeComponent.GetCurrentValue(EAttributeId.Proto_Life) <= 0) ? this.SetRoleSelected(!1) : (t = this.zPl(), this.SetRoleSelected(t), this.RefreshElementVisible()))
     }
     ActivateConcertoChangeEffect(t, i) {
         this.GetText(8).SetUIActive(!1);
@@ -386,11 +386,11 @@ class FormationItem extends BattleChildView_1.BattleChildView {
         this.yoh === t && this.rxl || (this.yoh = t, this.rxl = !0, (e = this.GetItem(20)) && e.SetUIActive(t), e = this.GetUiNiagara(21), s = this.GetUiNiagara(22), i = i && t, t = t && !i, e && (t ? e.ActivateSystem(!0) : e.Deactivate(), e.SetUIActive(t)), s && (i ? s.ActivateSystem(!0) : s.Deactivate(), s.SetUIActive(i)))
     }
     SetInvisibleByKeyList(t) {
-        this.Aqf = t, this.WBg()
+        this.Aqf = t, this.zBg()
     }
-    WBg() {
-        this.$Bg || (this.$Bg = TimerSystem_1.TimerSystem.Next(() => {
-            this.eht(), this.$Bg = void 0
+    zBg() {
+        this.JBg || (this.JBg = TimerSystem_1.TimerSystem.Next(() => {
+            this.eht(), this.JBg = void 0
         }))
     }
 }

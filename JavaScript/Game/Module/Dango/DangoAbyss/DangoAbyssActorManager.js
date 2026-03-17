@@ -25,7 +25,7 @@ class DangoAbyssActorManager {
                 g.StopAnimation();
                 t = a.DangoPointCase;
                 i.SetTransformByTag(t);
-                const l = o.CheckGetComponent(28);
+                const l = o.CheckGetComponent(30);
                 g.SetAnimationMode(1);
                 t = a.StandAnimationName;
                 ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimationAsset, r => {

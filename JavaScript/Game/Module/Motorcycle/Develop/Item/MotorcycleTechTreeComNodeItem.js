@@ -10,7 +10,7 @@ const UE = require("ue"),
     MotorcycleTechTreeLevelItem_1 = require("./MotorcycleTechTreeLevelItem");
 class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.omf = () => {
+        super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
             this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
         }
     }
@@ -28,7 +28,7 @@ class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
             [8, UE.UIItem],
             [10, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.omf]
+            [0, this.vmf]
         ]
     }
     OnStart() {
@@ -65,7 +65,7 @@ class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     SelectNode() {
-        this.omf()
+        this.vmf()
     }
 }
 exports.MotorcycleTechTreeComNodeItem = MotorcycleTechTreeComNodeItem;

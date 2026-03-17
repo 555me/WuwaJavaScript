@@ -1,5 +1,5 @@
 "use strict";
-var EConditionLogicType, EAiStateType, ELevelPlayState, ESkillReadyType, ECheckJigsawInfoType, EFormationRoleInfoType, ERoleLevelType, EWeaponLevelType, EHasEquippedVisionType, EHasUpgradableVisionType, ETargetType, EPlayerAttributeType, EPlayerCheckType, ECheckPlayerCanJoinActivityType, ERogueThemeType, ECheckSystemStateType, EShopType, EInfrastructureStage, ETeleControlState, ECheckTargetType, ESubLevelState, ETargetBuffContainer, EVectorSpace;
+var EConditionLogicType, EAiStateType, ELevelPlayState, ESkillReadyType, ECheckJigsawInfoType, EFormationRoleInfoType, ERoleLevelType, EWeaponLevelType, EHasEquippedVisionType, EHasUpgradableVisionType, ETargetType, EPlayerAttributeType, EPlayerCheckType, ECheckPlayerCanJoinActivityType, ERogueThemeType, ECheckSystemStateType, EShopType, EInfrastructureStage, ERhythmSpaceshipLevelRank, ERogueStateType, ETeleControlState, ECheckTargetType, ESubLevelState, ETargetBuffContainer, EVectorSpace;
 
 function getExploreLevel(e) {
     if (e && e.Conditions) {
@@ -23,7 +23,7 @@ function getPreChildQuests(e) {
 }
 Object.defineProperty(exports, "__esModule", {
         value: !0
-    }), exports.EVectorSpace = exports.ETargetBuffContainer = exports.ESubLevelState = exports.ECheckTargetType = exports.ETeleControlState = exports.EInfrastructureStage = exports.EShopType = exports.ECheckSystemStateType = exports.ERogueThemeType = exports.ECheckPlayerCanJoinActivityType = exports.EPlayerCheckType = exports.EPlayerAttributeType = exports.ETargetType = exports.EHasUpgradableVisionType = exports.EHasEquippedVisionType = exports.EWeaponLevelType = exports.ERoleLevelType = exports.EFormationRoleInfoType = exports.ECheckJigsawInfoType = exports.ESkillReadyType = exports.ELevelPlayState = exports.EAiStateType = exports.getPreChildQuests = exports.getPreQuests = exports.getExploreLevel = exports.countNameMap = exports.EConditionLogicType = void 0,
+    }), exports.EVectorSpace = exports.ETargetBuffContainer = exports.ESubLevelState = exports.ECheckTargetType = exports.ETeleControlState = exports.ERogueStateType = exports.ERhythmSpaceshipLevelRank = exports.EInfrastructureStage = exports.EShopType = exports.ECheckSystemStateType = exports.ERogueThemeType = exports.ECheckPlayerCanJoinActivityType = exports.EPlayerCheckType = exports.EPlayerAttributeType = exports.ETargetType = exports.EHasUpgradableVisionType = exports.EHasEquippedVisionType = exports.EWeaponLevelType = exports.ERoleLevelType = exports.EFormationRoleInfoType = exports.ECheckJigsawInfoType = exports.ESkillReadyType = exports.ELevelPlayState = exports.EAiStateType = exports.getPreChildQuests = exports.getPreQuests = exports.getExploreLevel = exports.countNameMap = exports.EConditionLogicType = void 0,
     function(e) {
         e.BaseAccessQuest = "BaseAccessQuest", e.Condition2 = "Condition2"
     }(EConditionLogicType = exports.EConditionLogicType || (exports.EConditionLogicType = {})), exports.countNameMap = {
@@ -56,11 +56,17 @@ Object.defineProperty(exports, "__esModule", {
         e.AnyRole = "AnyRole", e.Team = "Team"
     }(EPlayerCheckType = exports.EPlayerCheckType || (exports.EPlayerCheckType = {})), (ECheckPlayerCanJoinActivityType = exports.ECheckPlayerCanJoinActivityType || (exports.ECheckPlayerCanJoinActivityType = {})).Rogue = "Rogue", (ERogueThemeType = exports.ERogueThemeType || (exports.ERogueThemeType = {})).ZhongQu = "ZhongQu",
     function(e) {
-        e.TrackMoonBuilding = "TrackMoonBuilding", e.CollectionShopFull = "CollectionShopFull", e.TrackMoonPopularity = "TrackMoonPopularity", e.InfrastructureStage = "InfrastructureStage", e.RoadBuildState = "RoadBuildState", e.InfrActivityExp = "InfrActivityExp", e.EncircleLevelComplete = "EncircleLevelComplete", e.CoopRoleCoopLevel = "CoopRoleCoopLevel", e.SpringFestivalAtmosphereLevel = "SpringFestivalAtmosphereLevel", e.SpringFestivalGuessJokerFirstComplete = "SpringFestivalGuessJokerFirstComplete", e.SunSpiritDeliveryLevel = "SunSpiritDeliveryLevel"
+        e.TrackMoonBuilding = "TrackMoonBuilding", e.CollectionShopFull = "CollectionShopFull", e.TrackMoonPopularity = "TrackMoonPopularity", e.InfrastructureStage = "InfrastructureStage", e.RoadBuildState = "RoadBuildState", e.InfrActivityExp = "InfrActivityExp", e.EncircleLevelComplete = "EncircleLevelComplete", e.CoopRoleCoopLevel = "CoopRoleCoopLevel", e.SpringFestivalAtmosphereLevel = "SpringFestivalAtmosphereLevel", e.SpringFestivalGuessJokerFirstComplete = "SpringFestivalGuessJokerFirstComplete", e.SunSpiritDeliveryLevel = "SunSpiritDeliveryLevel", e.RhythmSpaceshipReachLevelRank = "RhythmSpaceshipReachLevelRank", e.DropCatchGameplayCompleteLevel = "DropCatchGameplayCompleteLevel", e.CheckRogueState = "CheckRogueState"
     }(ECheckSystemStateType = exports.ECheckSystemStateType || (exports.ECheckSystemStateType = {})), (EShopType = exports.EShopType || (exports.EShopType = {})).ChengXiaoShan = "ChengXiaoShan",
     function(e) {
         e[e.StageOne = 1] = "StageOne", e[e.StageTwo = 2] = "StageTwo", e[e.StageThree = 3] = "StageThree", e[e.StageFour = 4] = "StageFour"
     }(EInfrastructureStage = exports.EInfrastructureStage || (exports.EInfrastructureStage = {})),
+    function(e) {
+        e[e.SSS = 1] = "SSS", e[e.SS = 2] = "SS", e[e.S = 3] = "S", e[e.A = 4] = "A", e[e.B = 5] = "B"
+    }(ERhythmSpaceshipLevelRank = exports.ERhythmSpaceshipLevelRank || (exports.ERhythmSpaceshipLevelRank = {})),
+    function(e) {
+        e.Talent = "Talent", e.MiracleCreation = "MiracleCreation"
+    }(ERogueStateType = exports.ERogueStateType || (exports.ERogueStateType = {})),
     function(e) {
         e.Hold = "Hold", e.LetGo = "LetGo", e.Throwing = "Throwing", e.FreeThrowing = "FreeThrowing", e.LockBaseThrowing = "LockBaseThrowing", e.LockEntityThrowing = "LockEntityThrowing"
     }(ETeleControlState = exports.ETeleControlState || (exports.ETeleControlState = {})), (ECheckTargetType = exports.ECheckTargetType || (exports.ECheckTargetType = {})).AllPlayer = "AllPlayer",

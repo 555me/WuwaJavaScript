@@ -8,9 +8,9 @@ const UE = require("ue"),
     GeneralLogicTreeController_1 = require("../../GeneralLogicTree/GeneralLogicTreeController");
 class MotorRaceSettlementView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Nvr = 0, this._Xe = -1, this.nbf = () => {
+        super(...arguments), this.Nvr = 0, this._Xe = -1, this.cbf = () => {
             this.Nvr = 1, this.CloseMe()
-        }, this.sbf = () => {
+        }, this.dbf = () => {
             this.Nvr = 0, this.CloseMe()
         }
     }
@@ -31,8 +31,8 @@ class MotorRaceSettlementView extends UiViewBase_1.UiViewBase {
             [12, UE.UIText],
             [13, UE.UIText]
         ], this.BtnBindInfo = [
-            [3, this.nbf],
-            [4, this.sbf]
+            [3, this.cbf],
+            [4, this.dbf]
         ]
     }
     OnBeforeShow() {

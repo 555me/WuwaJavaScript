@@ -32,23 +32,26 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
         return void 0 !== this.l3o && TimerSystem_1.GameplayTimerSystem.Has(this.l3o) && TimerSystem_1.GameplayTimerSystem.Remove(this.l3o), !0
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this._3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.u3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOpenWorldMapView, this.YNf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this._3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.u3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOpenWorldMapView, this.zNf)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this._3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.u3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsOpenWorldMapView, this.YNf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this._3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.u3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsOpenWorldMapView, this.zNf)
     }
     static TryTeleport(e, r) {
         var o;
-        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? void 0 === (o = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(e)) ? MapLogger_1.MapLogger.Error(63, "[地图系统]传送失败,找不到传送配置", ["teleportId", e]) : (o = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(o.TeleportEntityConfigId, o.MapId), QuestController_1.QuestNewController.IsTrackPositionOutFailRange(o) ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(220)).FunctionMap.set(2, () => {
+        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? ModelManager_1.ModelManager.MapModel.IsInstanceTeleportUnlock(e) ? this.TryEntityTeleport(e, r) : void 0 === (o = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(e)) ? MapLogger_1.MapLogger.Error(63, "[地图系统]传送失败,找不到传送配置", ["teleportId", e]) : (o = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(o.TeleportEntityConfigId, o.MapId), QuestController_1.QuestNewController.IsTrackPositionOutFailRange(o) ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(220)).FunctionMap.set(2, () => {
             TeleportMisc_1.TeleportMisc.SendTeleportTransferRequest(e), r?.()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequest(e), r?.())) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
     }
+    static TryEntityTeleport(e, r) {
+        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? ModelManager_1.ModelManager.MapModel.IsInstanceTeleportUnlock(e) && (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequestByEntityId(e), r?.()) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
+    }
     static TryTeleportByEntityId(e, r) {
-        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? void 0 === ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e) ? MapLogger_1.MapLogger.Error(86, "[地图系统]传送失败,找不到传送配置", ["InstEntityTeleportId", e]) : (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequestByEntityId(e), r?.()) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
+        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) ? void 0 !== ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e) && (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequestByEntityId(e), r?.()) : MapLogger_1.MapLogger.Error(86, "[地图系统]传送失败,找不到传送配置", ["InstEntityTeleportId", e]) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
     }
     static MapOpenPush(e) {
         var r = new Protocol_1.Aki.Protocol.fas;
-        r.vjn = e, Net_1.Net.Send(15468, r)
+        r.vjn = e, Net_1.Net.Send(18762, r)
     }
     static OpenView(o, e, r, t) {
         void 0 !== ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, this.Uct) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, this.Uct), ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId = void 0), ModelManager_1.ModelManager.WorldMapModel.IsBattleViewOpen = e;
@@ -101,8 +104,8 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
     }
     static Mdl(r) {
         var e = Protocol_1.Aki.Protocol.wg_.create();
-        Net_1.Net.Call(25401, e, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 22868);
+        Net_1.Net.Call(20044, e, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29863);
             e = {
                 InstanceDungeonId: r,
                 Position: Vector_1.Vector.Create(e.D7n, e.A7n, e.L7n)
@@ -130,8 +133,8 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
             X: r.X,
             Y: r.Y,
             Z: r.Z
-        }, t.w7n = o, Net_1.Net.Call(23141, t, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19331)
+        }, t.w7n = o, Net_1.Net.Call(19386, t, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25598)
         })
     }
     static EnableWorldNavigationDebug(e) {
@@ -187,7 +190,7 @@ exports.WorldMapController = WorldMapController, (_a = WorldMapController).l3o =
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapOpenedForQuestMapFocus, r)
         }))
     }
-}, WorldMapController.YNf = (e, r, o) => {
+}, WorldMapController.zNf = (e, r, o) => {
     e = {
         MarkType: e,
         MarkId: r,

@@ -14,7 +14,7 @@ class GenericLayoutNew {
         return this.bxo
     }
     RGo() {
-        for (const t of this.AQ.values()) t instanceof UiComponentsAction_1.UiComponentsAction && t?.Destroy();
+        for (const t of this.AQ.values()) t instanceof UiComponentsAction_1.UiComponentsAction && UE.LGUIBPLibrary.DestroyActorWithHierarchy(t.GetRootActor(), !0);
         this.AQ.clear(), this.x5e = []
     }
     DGo(i) {
@@ -53,11 +53,11 @@ class GenericLayoutNew {
     ht() {
         for (let t = 0, i = this.yGo.length; t < i; ++t) {
             var e = this.yGo[t].GetOwner();
-            e?.IsValid() && e.K2_DestroyActor()
+            e?.IsValid() && UE.LGUIBPLibrary.DestroyActorWithHierarchy(e, !0)
         }
         for (let t = 0, i = this.SGo.length; t < i; ++t) {
             var s = this.SGo[t].GetOwner();
-            s?.IsValid() && s.K2_DestroyActor()
+            s?.IsValid() && UE.LGUIBPLibrary.DestroyActorWithHierarchy(s, !0)
         }
         this.yGo.length = 0, this.SGo.length = 0, this.ClearGridController()
     }

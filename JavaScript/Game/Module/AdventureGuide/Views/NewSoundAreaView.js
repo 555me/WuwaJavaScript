@@ -39,7 +39,7 @@ const UE = require("ue"),
     NewSoundTypeItem_1 = require("./NewSoundTypeItem");
 class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.$8i = void 0, this.r8e = void 0, this.n8e = void 0, this.hY1 = void 0, this.ycg = [], this.s8e = [], this.a8e = 4, this.H6e = void 0, this.ODu = void 0, this.qDu = void 0, this.GDu = 0, this.l8e = void 0, this._8e = void 0, this.u8e = 0, this.t5e = 0, this.i7i = new Array, this.Anl = !1, this.P$f = void 0, this.si_ = i => {
+        super(...arguments), this.$8i = void 0, this.r8e = void 0, this.n8e = void 0, this.hY1 = void 0, this.Scg = [], this.s8e = [], this.a8e = 4, this.H6e = void 0, this.ODu = void 0, this.qDu = void 0, this.GDu = 0, this.l8e = void 0, this._8e = void 0, this.u8e = 0, this.t5e = 0, this.i7i = new Array, this.Anl = !1, this.A$f = void 0, this.si_ = i => {
             if (this.s8e)
                 for (let e = 0; e < this.s8e.length; e++) this.s8e[e] === i && this.r8e?.UnsafeGetGridProxy(e)?.RefreshRedDotState()
         }, this.FDu = e => new OneTextTitleItem_1.OneTextTitleItem(e), this.NDu = e => new OneTextDropDownItem_1.OneTextDropDownItem(e), this.VDu = e => new NewSoundSuitDropDownTitle_1.NewSoundSuitDropDownTitle(e), this.jDu = e => {
@@ -59,9 +59,9 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase {
             return new LguiUtil_1.TableTextArgNew(i, e)
         }, this.WDu = e => {
             return Number(e)
-        }, this.n7g = (e, i) => {
+        }, this.mjg = (e, i) => {
             var t = [];
-            for (const o of this.ycg) {
+            for (const o of this.Scg) {
                 var r = o.Data;
                 r.Area !== e ? !r.IsVisible && "" === r.TabTextId || t.push(o) : !(r.IsVisible = i) && "" === r.TabTextId || t.push(o)
             }
@@ -120,7 +120,7 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [],
-            i = (this.ODu = new CommonDropDown_1.CommonDropDown(this.GetItem(17), this.NDu, this.FDu), e.push(this.ODu.Init()), this.qDu = new CommonDropDown_1.CommonDropDown(this.GetItem(29), this.jDu, this.VDu), e.push(this.qDu.Init()), this.P$f = new RegressPanel, e.push(this.P$f.CreateByActorAsync(this.GetItem(31).GetOwner())), AdventureGuideController_1.AdventureGuideController.GetPlayerType());
+            i = (this.ODu = new CommonDropDown_1.CommonDropDown(this.GetItem(17), this.NDu, this.FDu), e.push(this.ODu.Init()), this.qDu = new CommonDropDown_1.CommonDropDown(this.GetItem(29), this.jDu, this.VDu), e.push(this.qDu.Init()), this.A$f = new RegressPanel, e.push(this.A$f.CreateByActorAsync(this.GetItem(31).GetOwner())), AdventureGuideController_1.AdventureGuideController.GetPlayerType());
         (i.includes(2) || i.includes(1)) && e.push(ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.NewTrialRoleGetNightmarePhantomInstInfoRequest()), await Promise.all(e)
     }
     OnStart() {
@@ -133,7 +133,7 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase {
                 }
                 this.a8e = e;
                 var s, o, r = AdventureGuideController_1.AdventureGuideController.GetPlayerType(),
-                    r = (this.P$f?.SetUiActive((r.includes(2) || r.includes(1)) && 22 === this.a8e), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(e)),
+                    r = (this.A$f?.SetUiActive((r.includes(2) || r.includes(1)) && 22 === this.a8e), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(e)),
                     i = (this.GDu = r?.DropDownTypeId ?? 0, this.QDu(), this.H6e?.SetToggleState(0, !1), this.H6e = i, this.s8e.indexOf(e)),
                     e = (0 <= i && this.r8e.SelectGridProxy(i, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, r.HelpGroupId), this.t5e = r.HelpGroupId, this.RefreshDungeonType(), 2 !== this.GDu && this.p8e(), 1 === this.GDu ? this.Wid(ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel) : 2 === this.GDu && (ModelManager_1.ModelManager.AdventureGuideModel.HandleShowNightMareParam && (ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex = 0, this.qDu?.SetSelectedIndex(0)), this.Qid(ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex)), this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch"), ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this.a8e));
                 e ? (this.GetItem(18).SetUIActive(!0), i = e.GetNumTxtAndParam(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(25), 0 < i[1] ? "Reward_doubling_tips" : "Reward_doubling_end_tips", i[1], i[2]), this.GetText(19).SetUIActive(!1)) : ([r, e, i, s, o] = ModelManager_1.ModelManager.ActivityRegressModel.GetDetectionDoubleDropTuple(this.a8e), r && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(19), s, e, i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(25), o), this.GetText(19).SetUIActive(!0)), this.GetItem(18).SetUIActive(r))
@@ -198,7 +198,7 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase {
                     if (!o) continue;
                     var n = new AdventureDefine_1.NewSoundDetectTabItemData,
                         o = (n.Area = s, n.TabTextId = o.Text, n.IconPath = o.Icon, n.Sort = o.Order, n.IsVisible = !0, new NewSoundDetectTabItem_1.NewSoundDetectTabItemTitleData(n));
-                    o.OnClickCallBack = this.n7g, i.set(s, o)
+                    o.OnClickCallBack = this.mjg, i.set(s, o)
                 }
                 var n = i.get(s).Data.Sort,
                     o = new NewSoundDetectItem_1.NewSoundDetectItemData,
@@ -207,8 +207,8 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase {
                 i.set(h.Conf.Id, s)
             }
         }
-        this.ycg = Array.from(i.values()).sort((e, i) => i.Data.Sort - e.Data.Sort);
-        e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.ycg);
+        this.Scg = Array.from(i.values()).sort((e, i) => i.Data.Sort - e.Data.Sort);
+        e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
         e.ScrollToGridIndex = 0, this.hY1?.RefreshByData(e)
     }
     OnBeforeShow() {

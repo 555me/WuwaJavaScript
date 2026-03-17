@@ -10,15 +10,15 @@ const Log_1 = require("../../../Core/Common/Log"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventTriggerGamepadShake extends LevelGeneralBase_1.LevelEventBase {
     constructor() {
-        super(...arguments), this.WCg = {}
+        super(...arguments), this.$Cg = {}
     }
     ExecuteNew(e, r, t) {
-        !e || StringUtils_1.StringUtils.IsBlank(e.KuroForceFeedbackEffect) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，参数错误") : ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeEvent(e, this.WCg)
+        !e || StringUtils_1.StringUtils.IsBlank(e.KuroForceFeedbackEffect) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，参数错误") : ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeEvent(e, this.$Cg)
     }
     OnUpdateGuarantee() {
         var e = {
             Name: "StopGamepadShake",
-            Params: this.WCg
+            Params: this.$Cg
         };
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, this.Type, this.BaseContext, e)
     }

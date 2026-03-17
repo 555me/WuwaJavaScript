@@ -47,6 +47,10 @@ const clavicleNames = {
     ringFingerNames = {
         [0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LFinger3"),
         1: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001RFinger3")
+    },
+    ringFingerNamesMs = {
+        [0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LFinger31"),
+        1: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001RFinger31")
     };
 class HandRuntime {
     constructor() {
@@ -59,7 +63,7 @@ class HandRuntime {
 exports.HandRuntime = HandRuntime;
 class IkTarget {
     constructor(t, i, s) {
-        this.Location = Vector_1.Vector.Create(), this.Rotation = Quat_1.Quat.Create(), this.Alpha = 0, this.kFf = new UE.IKTarget, this.Location = t ?? Vector_1.Vector.Create(0, 0, 0), this.Rotation = i ?? Quat_1.Quat.Create(0, 0, 0, 1), this.Alpha = s ?? 0
+        this.Location = Vector_1.Vector.Create(), this.Rotation = Quat_1.Quat.Create(), this.Alpha = 0, this.qFf = new UE.IKTarget, this.Location = t ?? Vector_1.Vector.Create(0, 0, 0), this.Rotation = i ?? Quat_1.Quat.Create(0, 0, 0, 1), this.Alpha = s ?? 0
     }
     Equals(t) {
         return t ? this.Location.Equals(t.Location) && this.Rotation.Equals(t.Rotation) && this.Alpha === t.Alpha : 0 === this.Alpha
@@ -68,7 +72,7 @@ class IkTarget {
         t ? (this.Location.DeepCopy(t.Location), this.Rotation.DeepCopy(t.Rotation), this.Alpha = t.Alpha) : this.Alpha = 0
     }
     ToUeIkTarget() {
-        var t = this.kFf;
+        var t = this.qFf;
         return t.Location = this.Location.ToUeVectorOld(), t.Rotation = this.Rotation.ToUeQuat(), t.Alpha = this.Alpha, t
     }
 }
@@ -96,15 +100,17 @@ class HoldingHandsUtils {
     static eZc(t) {
         var i = t.LeaderRuntime,
             s = t.FollowerRuntime,
-            e = this.BX1(i, t.Leader.AnimInstance, t.Leader.SkelMesh, t.Leader.Params, !0);
-        if (!(e &&= this.BX1(s, t.Follower.AnimInstance, t.Follower.SkelMesh, t.Follower.Params, !1))) return !1;
+            e = 5 === t.Follower.ActorComp.CreatureData.GetModelConfig().体型类型,
+            a = this.BX1(i, t.Leader.AnimInstance, t.Leader.SkelMesh, t.Leader.Params, !0, !1);
+        if (!(a &&= this.BX1(s, t.Follower.AnimInstance, t.Follower.SkelMesh, t.Follower.Params, !1, e))) return !1;
         t.Down = GravityUtils_1.GravityUtils.GetGravityDirectForActor(t.Leader.ActorComp), s.Shoulder.GetLocation().Subtraction(i.Shoulder.GetLocation(), t.ShoulderDelta);
         e = t.ShoulderDelta.Size();
         return t.ShoulderDelta.Division(e, t.ShoulderDeltaUnit), i.AnimBindPos.Subtraction(s.Shoulder.GetLocation(), t.FoShoulderToLeAnimBindPos), t.Updated || (i.BendLength = i.AnimBendLength, s.BendLength = s.AnimBendLength), t.Updated = !0
     }
-    static BX1(t, i, s, e, a) {
-        var r, h, o = t.HandType;
-        return 0 === t.MaxBendLength && (r = UE.KuroAnimLibrary.GetDefaultBoneComponentPoseByName(s, shoulderNames[o]), h = UE.KuroAnimLibrary.GetDefaultBoneComponentPoseByName(s, ringFingerNames[o]), t.MaxBendLength = h.GetLocation().op_Subtraction(r.GetLocation()).Size()), t.CachedClavicle = i.CachedBones.Get(clavicleNames[o]), t.CachedShoulder = i.CachedBones.Get(shoulderNames[o]), t.CachedHand = i.CachedBones.Get(handNames[o]), t.CachedRingFinger = i.CachedBones.Get(ringFingerNames[o]), t.CachedClavicle && t.CachedShoulder && t.CachedHand && t.CachedRingFinger ? (t.RootAfterIk.FromUeTransform(s.GetSocketTransform(FNameUtil_1.FNameUtil.GetDynamicFName("Root"))), t.Clavicle.FromUeTransform(t.CachedClavicle), t.Clavicle.ComposeTransforms(t.RootAfterIk, t.Clavicle), t.Shoulder.FromUeTransform(t.CachedShoulder), t.Shoulder.ComposeTransforms(t.RootAfterIk, t.Shoulder), t.Hand.FromUeTransform(t.CachedHand), t.Hand.ComposeTransforms(t.RootAfterIk, t.Hand), t.RingFinger.FromUeTransform(t.CachedRingFinger), t.RingFinger.ComposeTransforms(t.RootAfterIk, t.RingFinger), t.Hand.InverseTransformPosition(t.RingFinger.GetLocation(), t.FingerLocalPos), t.Hand.InverseTransformRotation(t.RingFinger.GetRotation(), t.FingerLocalRot), t.FingerLocalPos.Y = t.FingerLocalPos.Z = 0, t.FingerLocalPos.X *= a ? e.LeaderBindPosScale : e.FollowerBindPosScale, t.FingerOffsetSize = t.FingerLocalPos.X, t.Hand.TransformPosition(t.FingerLocalPos, t.AnimBindPos), t.AnimBindPos.Subtraction(t.Shoulder.GetLocation(), t.AnimBindVec), t.AnimBendLength = Math.min(t.AnimBindVec.Size(), t.MaxBendLength), t.Hand.TransformVector(Vector_1.Vector.RightVectorProxy, t.AnimHandNormal), t.RingFinger.TransformVector(Vector_1.Vector.RightVectorProxy, t.AnimFingerNormal), t.Clavicle.TransformVector(Vector_1.Vector.RightVectorProxy, t.ClavicleDir), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[HoldingHandsUtils.PrepareRuntimeData] KuroCacheBones未正确配置BoneName", ["AnimInstance", i.GetName()]), !1)
+    static BX1(t, i, s, e, a, r) {
+        var h, o, _ = t.HandType,
+            r = (r ? ringFingerNamesMs : ringFingerNames)[_];
+        return 0 === t.MaxBendLength && (h = UE.KuroAnimLibrary.GetDefaultBoneComponentPoseByName(s, shoulderNames[_]), o = UE.KuroAnimLibrary.GetDefaultBoneComponentPoseByName(s, r), t.MaxBendLength = o.GetLocation().op_Subtraction(h.GetLocation()).Size()), t.CachedClavicle = i.CachedBones.Get(clavicleNames[_]), t.CachedShoulder = i.CachedBones.Get(shoulderNames[_]), t.CachedHand = i.CachedBones.Get(handNames[_]), t.CachedRingFinger = i.CachedBones.Get(r), t.CachedClavicle && t.CachedShoulder && t.CachedHand && t.CachedRingFinger ? (t.RootAfterIk.FromUeTransform(s.GetSocketTransform(FNameUtil_1.FNameUtil.GetDynamicFName("Root"))), t.Clavicle.FromUeTransform(t.CachedClavicle), t.Clavicle.ComposeTransforms(t.RootAfterIk, t.Clavicle), t.Shoulder.FromUeTransform(t.CachedShoulder), t.Shoulder.ComposeTransforms(t.RootAfterIk, t.Shoulder), t.Hand.FromUeTransform(t.CachedHand), t.Hand.ComposeTransforms(t.RootAfterIk, t.Hand), t.RingFinger.FromUeTransform(t.CachedRingFinger), t.RingFinger.ComposeTransforms(t.RootAfterIk, t.RingFinger), t.Hand.InverseTransformPosition(t.RingFinger.GetLocation(), t.FingerLocalPos), t.Hand.InverseTransformRotation(t.RingFinger.GetRotation(), t.FingerLocalRot), t.FingerLocalPos.Y = t.FingerLocalPos.Z = 0, t.FingerLocalPos.X *= a ? e.LeaderBindPosScale : e.FollowerBindPosScale, t.FingerOffsetSize = t.FingerLocalPos.X, t.Hand.TransformPosition(t.FingerLocalPos, t.AnimBindPos), t.AnimBindPos.Subtraction(t.Shoulder.GetLocation(), t.AnimBindVec), t.AnimBendLength = Math.min(t.AnimBindVec.Size(), t.MaxBendLength), t.Hand.TransformVector(Vector_1.Vector.RightVectorProxy, t.AnimHandNormal), t.RingFinger.TransformVector(Vector_1.Vector.RightVectorProxy, t.AnimFingerNormal), t.Clavicle.TransformVector(Vector_1.Vector.RightVectorProxy, t.ClavicleDir), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[HoldingHandsUtils.PrepareRuntimeData] KuroCacheBones未正确配置BoneName", ["AnimInstance", i.GetName()]), !1)
     }
     static tZc(t, i) {
         var s = t.LeaderRuntime,

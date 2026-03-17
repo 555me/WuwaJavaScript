@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RoleResonanceData = void 0;
 const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
+    ResonanceDataInfo_1 = require("./DataInfo/ResonanceDataInfo"),
     RoleModuleDataBase_1 = require("./RoleModuleDataBase");
 class RoleResonanceData extends RoleModuleDataBase_1.RoleModuleDataBase {
     constructor() {
@@ -58,6 +59,15 @@ class RoleResonanceData extends RoleModuleDataBase_1.RoleModuleDataBase {
         for (const n of ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceList(e))
             if (!this.GetResonance(n.Id)?.IsOpen) return !1;
         return !0
+    }
+    CopyFrom(e) {
+        this.ResonantChainGroupIndex = e.ResonantChainGroupIndex, this.ResonanceInfoMap.clear();
+        for (var [n, t] of e.ResonanceInfoMap) this.ResonanceInfoMap.set(n, new ResonanceDataInfo_1.ResonanceDataInfo(t.ResonId, t.IsOpen, t.Increase));
+        this.ResonanceLockSet.clear();
+        for (const o of e.ResonanceLockSet) this.ResonanceLockSet.add(o)
+    }
+    Clear() {
+        this.ResonantChainGroupIndex = 0, this.ResonanceInfoMap.clear(), this.ResonanceLockSet.clear()
     }
 }
 exports.RoleResonanceData = RoleResonanceData;

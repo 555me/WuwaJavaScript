@@ -1,0 +1,184 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.WheelTowerPrepareView = void 0;
+const UE = require("ue"),
+    TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem"),
+    EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
+    ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
+    ModelManager_1 = require("../../../../../Manager/ModelManager"),
+    UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase"),
+    PopupCaptionItem_1 = require("../../../../../Ui/Common/PopupCaptionItem"),
+    UiManager_1 = require("../../../../../Ui/UiManager"),
+    ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine"),
+    GenericLayout_1 = require("../../../../Util/Layout/GenericLayout"),
+    LguiUtil_1 = require("../../../../Util/LguiUtil"),
+    GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew"),
+    ActivityControllerHolder_1 = require("../../../ActivityControllerHolder"),
+    WheelTowerBossAttrItem_1 = require("../Component/HandBook/WheelTowerBossAttrItem"),
+    WheelTowerBossHandBookButtonItem_1 = require("../Component/HandBook/WheelTowerBossHandBookButtonItem"),
+    WheelTowerBossBuffSmallItem_1 = require("../Component/RoundSelect/WheelTowerBossBuffSmallItem"),
+    WheelTowerSmallBossItem_1 = require("../Component/RoundSelect/WheelTowerSmallBossItem"),
+    WheelTowerTeamFeatureItem_1 = require("../Component/RoundSelect/WheelTowerTeamFeatureItem"),
+    WheelTowerTeamInfoPanel_1 = require("../Component/RoundSelect/WheelTowerTeamInfoPanel"),
+    WheelTowerTitleItem_1 = require("../Component/WheelTowerTitleItem"),
+    NORMAL_TEAM_BG_LIGHT_PATH = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/MowingTower/LevelMode/Normal/T_LevelModeNormalTeamBgLight.T_LevelModeNormalTeamBgLight",
+    ENDLESS_TEAM_BG_LIGHT_PATH = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/MowingTower/LevelMode/Endless/T_LevelModeEndlessTeamBgLight.T_LevelModeEndlessTeamBgLight";
+class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
+    constructor() {
+        super(...arguments), this.lqe = void 0, this.nYg = void 0, this.nV_ = void 0, this.BossScrollView = void 0, this.BossHandBookButtonItem = void 0, this.BossBuffLayout = void 0, this.TeamFeatureLayout = void 0, this.AMo = () => {
+            ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !UiManager_1.UiManager.IsViewHide("WheelTowerModeDetailView") ? UiManager_1.UiManager.CloseAndOpenView(this.Info.Name, "WheelTowerModeDetailView") : this.CloseMe()
+        }, this.tPu = () => {
+            var e = ModelManager_1.ModelManager.WheelTowerModel;
+            e.CheckSelectedRoleEnergyEnough() ? e.CheckBuffIsSelected() ? e.CheckSelectedIsConflict() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(420)).FunctionMap.set(2, () => {
+                this.U0f()
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.U0f() : ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(new ConfirmBoxDefine_1.ConfirmBoxDataNew(408)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelBattleTips_NoFatiguevalue")
+        }, this.AQg = (e, t) => {
+            this.BossScrollView?.SelectGridProxy(e), this.BossHandBookButtonItem?.SetJumpInfo(t, ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.qQg(t)
+        }, this.HOf = () => {
+            UiManager_1.UiManager.OpenView("WheelTowerTeamSelectView", void 0, (e, t) => {
+                e && this.AddChildViewById(t)
+            })
+        }, this.$Ge = e => {
+            "WheelTowerTeamSelectView" !== e && "WheelTowerRecommendView" !== e || this.lof()
+        }, this.oof = () => {
+            var e = new WheelTowerSmallBossItem_1.WheelTowerSmallBossItem;
+            return e.SetClickCallback(this.AQg), e
+        }
+    }
+    OnRegisterComponent() {
+        this.ComponentRegisterInfos = [
+            [0, UE.UIItem],
+            [1, UE.UITexture],
+            [2, UE.UIItem],
+            [3, UE.UITexture],
+            [4, UE.UIText],
+            [5, UE.UIText],
+            [6, UE.UIText],
+            [7, UE.UIText],
+            [8, UE.UIScrollViewWithScrollbarComponent],
+            [9, UE.UIItem],
+            [10, UE.UILayoutBase],
+            [11, UE.UIVerticalLayout],
+            [12, UE.UIItem],
+            [13, UE.UIButtonComponent],
+            [14, UE.UIButtonComponent],
+            [15, UE.UITexture],
+            [16, UE.UITexture],
+            [17, UE.UITexture],
+            [18, UE.UITexture],
+            [19, UE.UITexture],
+            [20, UE.UIItem],
+            [21, UE.UIItem],
+            [22, UE.UIText],
+            [23, UE.UITexture],
+            [24, UE.UITexture],
+            [25, UE.UISprite],
+            [26, UE.UIItem]
+        ], this.BtnBindInfo = [
+            [13, this.tPu]
+        ]
+    }
+    OnAddEventListener() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge)
+    }
+    OnRemoveEventListener() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge)
+    }
+    async OnBeforeStartAsync() {
+        var e = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode,
+            t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.BossScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.oof), this.BossScrollView.BindLateUpdate(e => {
+                TimerSystem_1.GameplayTimerSystem.Next(() => {
+                    this.GetItem(26) && this.GetItem(26).SetWidth(this.BossScrollView.ContentItem.Width)
+                }), this.BossScrollView?.UnBindLateUpdate()
+            }), this.BossBuffLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(10), () => new WheelTowerBossBuffSmallItem_1.WheelTowerBossBuffSmallItem), this.TeamFeatureLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11), () => new WheelTowerTeamFeatureItem_1.WheelTowerTeamFeatureItem), []),
+            i = new WheelTowerTitleItem_1.WheelTowerTitleItem,
+            i = (t.push(i.CreateThenShowByActorAsync(this.GetItem(2).GetOwner(), e)), this.nYg = new WheelTowerBossAttrItem_1.WheelTowerBossAttrItem, t.push(this.nYg.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.nV_ = new WheelTowerTeamInfoPanel_1.WheelTowerTeamInfoPanel, this.nV_.ClickCallback = this.HOf, t.push(this.nV_.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.BossHandBookButtonItem = new WheelTowerBossHandBookButtonItem_1.WheelTowerBossHandBookButtonItem, t.push(this.BossHandBookButtonItem.CreateThenShowByActorAsync(this.GetButton(14).RootUIComp.GetOwner())), ModelManager_1.ModelManager.WheelTowerModel.SelectedRound),
+            r = ModelManager_1.ModelManager.WheelTowerModel.GetRoundBossInfo(i);
+        const o = ModelManager_1.ModelManager.WheelTowerModel.GetPrevRoundBossInfo(i),
+            s = [];
+        r.forEach((e, t) => {
+            t = o[t];
+            s.push({
+                BossInfo: e,
+                StartPercent: t.HpPercentage
+            })
+        }), t.push(this.BossScrollView.RefreshByDataAsync(s, !0)), await Promise.all(t), this._rm(), this.GetItem(20)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.GetItem(21)?.SetUIActive(!ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.GetTexture(23)?.SetChangeColor(e, this.GetTexture(23)?.changeColor);
+        i = e ? ENDLESS_TEAM_BG_LIGHT_PATH : NORMAL_TEAM_BG_LIGHT_PATH;
+        this.SetTextureByPath(i, this.GetTexture(24)), this.GetSprite(25)?.SetChangeColor(e, this.GetSprite(25)?.changeColor)
+    }
+    OnBeforeShow() {
+        this.BossHandBookButtonItem?.RefreshRedDot(), this.Og(), ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.TryOpenOverridePopupView(() => {
+            this.Og()
+        })
+    }
+    Og() {
+        var e = ModelManager_1.ModelManager.WheelTowerModel,
+            t = e.GetTotalScore(),
+            t = (this.GetText(4)?.SetText(t.toString()), e.GetTotalScoreLevel(t)),
+            t = (this.lfC(t), e.SelectedRound),
+            i = e.GetRoundScore(t),
+            i = (this.GetText(5)?.SetText(i.toString()), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode),
+            r = (this.GetText(6)?.SetUIActive(i), e.GetRoundBossRound(t)),
+            [e, t] = e.GetBossProgress(t),
+            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "WheelTower_Endless_CurProgress", r, e, t), i ? "WheelTower_BossListTitle_Endless" : "WheelTower_BossListTitle_Normal");
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), r), this.lof(), this.cof()
+    }
+    lfC(e) {
+        var t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(e),
+            e = (this.SetTextureByPath(t.Icon, this.GetTexture(3)), this.GetTexture(15)?.SetColor(UE.Color.FromHex(t.CircleColor)), this.GetTexture(16)?.SetColor(UE.Color.FromHex(t.CircleColor)), this.GetTexture(17)?.SetColor(UE.Color.FromHex(t.BgColor)), this.GetTexture(18)?.SetColor(UE.Color.FromHex(t.BgLightColor)), 7 === e);
+        this.GetTexture(18)?.SetUIActive(!e), this.GetTexture(19)?.SetUIActive(e), this.GetText(4)?.SetColor(UE.Color.FromHex(t.TextColor))
+    }
+    lof() {
+        var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList;
+        const i = [];
+        for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) i.push(0);
+        e.forEach((e, t) => {
+            i[t] = e
+        }), this.nV_?.RefreshRoleList(i), this.nV_?.RefreshBuff(ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff);
+        var t = ModelManager_1.ModelManager.WheelTowerModel.CheckSelectTeamIsFull(),
+            r = ModelManager_1.ModelManager.WheelTowerModel.CheckSelectedIsConflict(),
+            t = (this.GetButton(13)?.SetSelfInteractive(t && !r), ModelManager_1.ModelManager.WheelTowerModel.GetRoleCost(e[0]));
+        this.GetText(22)?.SetText(t.toString())
+    }
+    cof() {
+        var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound;
+        const t = ModelManager_1.ModelManager.WheelTowerModel.GetRoundBossInfo(e),
+            i = ModelManager_1.ModelManager.WheelTowerModel.GetPrevRoundBossInfo(e),
+            r = [];
+        t.forEach((e, t) => {
+            t = i[t];
+            r.push({
+                BossInfo: e,
+                StartPercent: t.HpPercentage
+            })
+        });
+        let o = t.findIndex(e => 0 < e.HpPercentage);
+        o < 0 && (o = t.length - 1), this.BossScrollView?.SelectGridProxy(-1), this.BossScrollView?.RefreshByData(r, () => {
+            this.AQg(o, t[o].WaveConfigId)
+        })
+    }
+    qQg(e) {
+        ModelManager_1.ModelManager.WheelTowerModel.SelectedBossId = e;
+        var e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e),
+            t = (this.SetTextureShowUntilLoaded(e.MonsterPortrait, this.GetTexture(1)), {
+                AttrName: e.Name,
+                AttrLevel: e.MonsterLevel,
+                ElementId: e.ElementId,
+                TagIdList: e.TagIdList
+            });
+        this.nYg.Refresh(t), this.BossBuffLayout?.RefreshByData(e.ShowBuffIds), this.TeamFeatureLayout?.RefreshByData(e.RecommendTeamFeature)
+    }
+    U0f() {
+        ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestSelectedRoundChallenge()
+    }
+    _rm() {
+        this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () => {
+            ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
+        })
+    }
+}
+exports.WheelTowerPrepareView = WheelTowerPrepareView;
+//# sourceMappingURL=WheelTowerPrepareView.js.map

@@ -59,6 +59,9 @@ class SummonCfg {
     get ShowWeaponSubMesh() {
         return GameUtils_1.GameUtils.ConvertToArray(this.showweaponsubmeshLength(), this.showweaponsubmesh, this)
     }
+    get ApplyTriggerRoles() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.applytriggerrolesLength(), this.applytriggerroles, this)
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -184,6 +187,21 @@ class SummonCfg {
     showweaponsubmeshLength() {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetApplytriggerrolesAt(t) {
+        return this.applytriggerroles(t)
+    }
+    applytriggerroles(t) {
+        var i = this.J7.__offset(this.z7, 34);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    applytriggerrolesLength() {
+        var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    applytriggerrolesArray() {
+        var t = this.J7.__offset(this.z7, 34);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.SummonCfg = SummonCfg;

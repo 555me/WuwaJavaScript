@@ -6,6 +6,7 @@ const UIDecorationLoadComponent_1 = require("../UiModelComponent/Common/UIDecora
     UiModelActorComponent_1 = require("../UiModelComponent/Common/UiModelActorComponent"),
     UiModelAnimationComponent_1 = require("../UiModelComponent/Common/UiModelAnimationComponent"),
     UiModelAnsControllerComponent_1 = require("../UiModelComponent/Common/UiModelAns/UiModelAnsControllerComponent"),
+    UiModelBuffComponent_1 = require("../UiModelComponent/Common/UiModelBuffComponent"),
     UiModelDataComponent_1 = require("../UiModelComponent/Common/UiModelDataComponent"),
     UiModelEffectComponent_1 = require("../UiModelComponent/Common/UiModelEffectComponent"),
     UiModelFadeComponent_1 = require("../UiModelComponent/Common/UiModelFadeComponent"),
@@ -27,6 +28,8 @@ const UIDecorationLoadComponent_1 = require("../UiModelComponent/Common/UIDecora
     UiMotorLoadComponent_1 = require("../UiModelComponent/Motor/UiMotorLoadComponent"),
     UiMotorRoleComponent_1 = require("../UiModelComponent/Motor/UiMotorRoleComponent"),
     UiMotorStickerComponent_1 = require("../UiModelComponent/Motor/UiMotorStickerComponent"),
+    UiFormationRoleDataComponent_1 = require("../UiModelComponent/Role/UiFormationRoleDataComponent"),
+    UiFormationRoleLoadComponent_1 = require("../UiModelComponent/Role/UiFormationRoleLoadComponent"),
     UiRoleBuffComponent_1 = require("../UiModelComponent/Role/UiRoleBuffComponent"),
     UiRoleBuffPreviewComponent_1 = require("../UiModelComponent/Role/UiRoleBuffPreviewComponent"),
     UiRoleDataComponent_1 = require("../UiModelComponent/Role/UiRoleDataComponent"),
@@ -39,8 +42,7 @@ const UIDecorationLoadComponent_1 = require("../UiModelComponent/Common/UIDecora
     UiRoleWeaponComponent_1 = require("../UiModelComponent/Role/UiRoleWeaponComponent"),
     UiWeaponBreachDaComponent_1 = require("../UiModelComponent/Weapon/UiWeaponBreachDaComponent"),
     UiWeaponDataComponent_1 = require("../UiModelComponent/Weapon/UiWeaponDataComponent"),
-    UiModelCreateData_1 = require("../UiModelCreateData/UiModelCreateData"),
-    UiModelBuffComponent_1 = require("../UiModelComponent/Common/UiModelBuffComponent");
+    UiModelCreateData_1 = require("../UiModelCreateData/UiModelCreateData");
 let uiModelCreateDataPreDefine = void 0;
 const getUiModelCreateDataPreDefine = () => uiModelCreateDataPreDefine = uiModelCreateDataPreDefine || {
     [0]: new UiModelCreateData_1.UiModelCreateData(0, 0, 0, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiRoleDataComponent_1.UiRoleDataComponent, UiRoleHuluComponent_1.UiRoleHuluComponent, UiRoleLoadComponent_1.UiRoleLoadComponent, UiRoleStateMachineComponent_1.UiRoleStateMachineComponent, UiModelTagComponent_1.UiModelTagComponent]),
@@ -65,7 +67,8 @@ const getUiModelCreateDataPreDefine = () => uiModelCreateDataPreDefine = uiModel
     19: new UiModelCreateData_1.UiModelCreateData(7, 1, 19, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UIDecorationLoadComponent_1.UiDecorationLoadComponent, UiModelLoadingIconComponent_1.UiModelLoadingIconComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent]),
     20: new UiModelCreateData_1.UiModelCreateData(6, 1, 20, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelLoadComponent_1.UiModelLoadComponent, UiModelLoadingIconComponent_1.UiModelLoadingIconComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelAnimationComponent_1.UiModelAnimationComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelRotateComponent_1.UiModelRotateComponent, UiModelBuffComponent_1.UiModelBuffComponent, UiMotorDataComponent_1.UiMotorDataComponent, UiMotorLoadComponent_1.UiMotorLoadComponent, UiMotorStickerComponent_1.UiMotorStickerComponent, UiMotorDecorationComponent_1.UiMotorDecorationComponent, UiMotorRoleComponent_1.UiMotorRoleComponent]),
     21: new UiModelCreateData_1.UiModelCreateData(0, 0, 21, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelLoadingIconComponent_1.UiModelLoadingIconComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelAnimationComponent_1.UiModelAnimationComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiRoleLoadComponent_1.UiRoleLoadComponent, UiRoleDataComponent_1.UiRoleDataComponent, UiModelTagComponent_1.UiModelTagComponent]),
-    22: new UiModelCreateData_1.UiModelCreateData(0, 0, 22, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelLoadComponent_1.UiModelLoadComponent, UiModelAnimationComponent_1.UiModelAnimationComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiModelRotateComponent_1.UiModelRotateComponent, UiRoleWeaponComponent_1.UiRoleWeaponComponent, UiRoleDataComponent_1.UiRoleDataComponent, UiRoleStateMachineComponent_1.UiRoleStateMachineComponent, UiRoleLoadComponent_1.UiRoleLoadComponent, UiModelFadeComponent_1.UiModelFadeComponent, UiRoleBuffPreviewComponent_1.UiRoleBuffPreviewComponent, UiModelTagComponent_1.UiModelTagComponent])
+    22: new UiModelCreateData_1.UiModelCreateData(0, 0, 22, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelLoadComponent_1.UiModelLoadComponent, UiModelAnimationComponent_1.UiModelAnimationComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiModelRotateComponent_1.UiModelRotateComponent, UiRoleWeaponComponent_1.UiRoleWeaponComponent, UiRoleDataComponent_1.UiRoleDataComponent, UiRoleStateMachineComponent_1.UiRoleStateMachineComponent, UiRoleLoadComponent_1.UiRoleLoadComponent, UiModelFadeComponent_1.UiModelFadeComponent, UiRoleBuffPreviewComponent_1.UiRoleBuffPreviewComponent, UiModelTagComponent_1.UiModelTagComponent]),
+    23: new UiModelCreateData_1.UiModelCreateData(0, 0, 23, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiFormationRoleLoadComponent_1.UiFormationRoleLoadComponent, UiModelAnimationComponent_1.UiModelAnimationComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiFormationRoleDataComponent_1.UiFormationRoleDataComponent, UiRoleWeaponComponent_1.UiRoleWeaponComponent, UiModelFadeComponent_1.UiModelFadeComponent])
 };
 exports.getUiModelCreateDataPreDefine = getUiModelCreateDataPreDefine;
 //# sourceMappingURL=UiModelDefine.js.map

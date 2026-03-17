@@ -192,14 +192,14 @@ class MarkItemUtil {
     static IsTrackPointedMarkInCurrentDungeon(e, r = !1) {
         switch (e.TrackSource) {
             case 1:
-                return this.mhf(e, r);
+                return this.Lhf(e, r);
             case 2:
-                return this.fhf(e);
+                return this.Phf(e);
             default:
                 return !0
         }
     }
-    static mhf(e, r = !1) {
+    static Lhf(e, r = !1) {
         var a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId;
         if (e.Id <= 0) {
             const t = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id);
@@ -208,7 +208,7 @@ class MarkItemUtil {
         const t = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id);
         return t && t.MapId ? 12 === t.MarkType || a === t.MapId : (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.Id)) && e.MapId ? a === e.MapId : r
     }
-    static fhf(e) {
+    static Phf(e) {
         var r, a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id;
         return !a || !e.TrackInstanceId || !(!(r = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id)) || !r.InstanceDungeonId || 12 !== r.MarkType) || a === e.TrackInstanceId
     }

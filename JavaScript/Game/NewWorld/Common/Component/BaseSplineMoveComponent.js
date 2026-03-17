@@ -63,7 +63,7 @@ class SplineMoveParams {
                 }
                 break;
             case "AirPassage":
-                var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(288);
+                var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(290);
                 e?.SplineData ? (this.MaxSoarSplineSpeed = e.SplineData.SpeedLimit, this.MaxOffsetDist = e.SplineData.MovableRadius, this.SoarFriction = e.SplineData.Resistance, this.SoarSprintLimit = e.SplineData.SprintSpeedLimit) : (this.MaxSoarSplineSpeed = 3e3, this.SoarFriction = .5, this.SoarSprintLimit = 0), this.NeedLimitSoarTransform = !!i.Limit, i.Limit && (this.InputLimitAngle = i.Limit.DirectionAngleLimit, this.EdgeLimitCurve = new PowerCurve3_1.PowerCurve3(i.Limit.EdgeLimitCurveFactor));
                 break;
             case "MotorcycleTrack":
@@ -105,7 +105,7 @@ class SplineMoveParams {
 exports.SplineMoveParams = SplineMoveParams;
 let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.TagComp = void 0, this.DisableKey = void 0, this.SplineMoveParamsMap = new Map, this.SplineStack = new Array, this.CurrentSplineMoveParamsInternal = void 0, this.IsPositiveMoving = !0, this.SplineTimeKey = 0, this.SplineDirection = Vector_1.Vector.Create(), this.SplineLocation = Vector_1.Vector.Create(), this.SplineQuat = Quat_1.Quat.Create(), this.LastTimeKey = exports.INVALID_TIME_KEY, this.LastSplineLocation = Vector_1.Vector.Create(), this.LastSplineDirection = Vector_1.Vector.Create(), this.AllowInherit = !1, this.InheritThisFrame = !1, this.LastLocation = Vector_1.Vector.Create(), this.TargetLocation = Vector_1.Vector.Create(), this.OffsetVector = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create(), this.TmpVector1 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat1 = Quat_1.Quat.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.OnTeleportWrapper = () => {
+        super(...arguments), this.ActorComp = void 0, this.TagComp = void 0, this.DisableKey = void 0, this.SplineMoveParamsMap = new Map, this.SplineStack = new Array, this.CurrentSplineMoveParamsInternal = void 0, this._Qg = !0, this.SplineTimeKey = 0, this.SplineDirection = Vector_1.Vector.Create(), this.SplineLocation = Vector_1.Vector.Create(), this.SplineQuat = Quat_1.Quat.Create(), this.LastTimeKey = exports.INVALID_TIME_KEY, this.LastSplineLocation = Vector_1.Vector.Create(), this.LastSplineDirection = Vector_1.Vector.Create(), this.AllowInherit = !1, this.InheritThisFrame = !1, this.LastLocation = Vector_1.Vector.Create(), this.TargetLocation = Vector_1.Vector.Create(), this.OffsetVector = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create(), this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat1 = Quat_1.Quat.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.OnTeleportWrapper = () => {
             (this.SplineMoveParamsMap.size || this.SplineStack.length) && this.OnTeleportChangeLocation()
         }
     }
@@ -115,8 +115,15 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
     get CurrentSplineMoveParams() {
         return this.CurrentSplineMoveParamsInternal
     }
+    get IsPositiveMoving() {
+        return this._Qg
+    }
+    set IsPositiveMoving(t) {
+        this._Qg !== t && (this._Qg = t, this.OnPositiveMovingChanged())
+    }
+    OnPositiveMovingChanged() {}
     OnStart() {
-        return this.DisableKey = this.Disable("[SplineMoveComponent.OnStart] 默认Disable"), this.ActorComp = this.Entity.GetComponent(1), this.TagComp = this.Entity.GetComponent(217), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportWrapper), !0
+        return this.DisableKey = this.Disable("[SplineMoveComponent.OnStart] 默认Disable"), this.ActorComp = this.Entity.GetComponent(1), this.TagComp = this.Entity.GetComponent(218), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportWrapper), !0
     }
     OnTick(t) {
         var i = this.CurrentSplineMoveParams;

@@ -47,7 +47,7 @@ let SceneItemTreasureBoxComponent = SceneItemTreasureBoxComponent_1 = class Scen
     }
     ccn() {
         var e = this.Entity.CheckGetComponent(144),
-            t = this.Entity.CheckGetComponent(208);
+            t = this.Entity.CheckGetComponent(209);
         let n = void 0,
             r = void 0;
         switch (e.State) {
@@ -63,7 +63,7 @@ let SceneItemTreasureBoxComponent = SceneItemTreasureBoxComponent_1 = class Scen
         ModelManager_1.ModelManager.PlayerInfoModel.GetId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() && LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.Qsn) && LevelGamePlayController_1.LevelGamePlayController.GetRewardTreasureBoxRequest(this.Entity.Id)
     }
     CloseAllCollisions() {
-        var e = this.Entity.GetComponent(214),
+        var e = this.Entity.GetComponent(215),
             n = (SceneItemTreasureBoxComponent_1.gcn(e.Owner), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(e.GetSceneInteractionLevelHandleId()));
         if (n)
             for (let e = 0, t = n.Num(); e < t; e++) {

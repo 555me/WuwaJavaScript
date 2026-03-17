@@ -128,12 +128,12 @@ class WeaponSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         })
     }
     RecoverySceneRoleActor() {
-        this.yil.GetIsInShowWeapon() && this.L9m.SetModelState(0), this.dmo.Model?.CheckGetComponent(17)?.Refresh()
+        this.yil.GetIsInShowWeapon() && this.L9m.SetModelState(0), this.dmo.Model?.CheckGetComponent(19)?.Refresh()
     }
     RecoverySceneRoleActorBySkin(e, i) {
         this.yil.GetIsInShowWeapon() && this.L9m.SetModelState(0);
         e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e);
-        this.dmo.Model?.CheckGetComponent(17)?.SetWeaponByWeaponData(e, i)
+        this.dmo.Model?.CheckGetComponent(19)?.SetWeaponByWeaponData(e, i)
     }
     SelectedGrid(e) {
         this.GridLayout.DeselectCurrentGridProxy(), this.GridLayout.SelectGridProxy(e, !0)
@@ -158,7 +158,7 @@ class WeaponSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.GetItem(0)?.SetUIActive(!0), this.GetExtendToggle(4)?.RootUIComp.SetUIActive(!0)
     }
     SwitchRoleWeaponShow(e) {
-        e === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? this.dmo.Model?.CheckGetComponent(17)?.Refresh() : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e), this.dmo.Model?.CheckGetComponent(17)?.ReplaceWeaponModel(e.Models)), this.L9m.SetModelState(0), this.LKt();
+        e === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? this.dmo.Model?.CheckGetComponent(19)?.Refresh() : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e), this.dmo.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(e.Models)), this.L9m.SetModelState(0), this.LKt();
         e = UiCameraHandleData_1.UiCameraHandleData.NewByView("WeaponSkinTabView");
         UiLayer_1.UiLayer.SetShowMaskLayer("WeaponSkinCamera", !0), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(e, !0, !0, "1001", !0, () => {
             UiLayer_1.UiLayer.SetShowMaskLayer("WeaponSkinCamera", !1)
@@ -172,17 +172,17 @@ class WeaponSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     kil(e) {
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e),
             i = (this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(), this.N2i.Model);
-        i.CheckGetComponent(22)?.SetWeaponData(e), i.CheckGetComponent(0)?.SetLoadingIconFollowState(!1)
+        i.CheckGetComponent(24)?.SetWeaponData(e), i.CheckGetComponent(0)?.SetLoadingIconFollowState(!1)
     }
     Nil(e) {
         e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e);
-        this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver(), this.O2i.Model.CheckGetComponent(22).SetWeaponData(e)
+        this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver(), this.O2i.Model.CheckGetComponent(24).SetWeaponData(e)
     }
     InitWeaponModel(e, i) {
         this.kil(e), this.Nil(e), this.dmo = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()
     }
     SwitchWeaponSkinModel(e, i, t) {
-        t ? WeaponController_1.WeaponController.SelectedWeaponSkinChange(e, i, this.N2i, this.O2i) : i === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? (t = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e).GetWeaponConfig(), this.dmo.Model?.CheckGetComponent(17)?.ReplaceWeaponModel(t.Models)) : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i), this.dmo.Model?.CheckGetComponent(17)?.ReplaceWeaponModel(e.Models))
+        t ? WeaponController_1.WeaponController.SelectedWeaponSkinChange(e, i, this.N2i, this.O2i) : i === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? (t = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e).GetWeaponConfig(), this.dmo.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(t.Models)) : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i), this.dmo.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(e.Models))
     }
     ShowEquipTips() {
         ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("WeaponSkinReplaceTip")

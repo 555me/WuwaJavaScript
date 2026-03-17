@@ -23,7 +23,7 @@ class CharacterUtils {
         if (r?.Valid) {
             var t = r.Entity.GetComponent(0),
                 n = r.Entity.GetComponent(43),
-                M = r.Entity.GetComponent(217);
+                M = r.Entity.GetComponent(218);
             let e = void 0;
             r = t.GetMonsterComponent()?.FightConfigId, r = (r && (e = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(r)), t.GetRoleId()), t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r);
             if (e = t ? MonsterBattleConfByRoleId_1.configMonsterBattleConfByRoleId.GetConfig(t) : e) {
@@ -39,9 +39,6 @@ class CharacterUtils {
             }
         }
         return !1
-    }
-    static SetActorHiddenInGame(e, r, t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 67, "CharacterUtils.SetActorHiddenInGame", ["Actor", e.GetName()], ["IsHidden", r], ["Reason", t]), e.SetActorHiddenInGame(r)
     }
     static GetHuluModelId(e) {
         var r = CalabashMeshById_1.configCalabashMeshById.GetConfig(e);

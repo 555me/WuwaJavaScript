@@ -32,7 +32,7 @@ class AiStateMachineTaskSkill extends AiStateMachineTask_1.AiStateMachineTask {
             Reason: "AiStateMachineTaskSkill.OnTick"
         }).then(t => {
             this.Done = t
-        }) : (CombatLog_1.CombatLog.Info("StateMachineNew", this.Node.Entity, `状态机技能释放失败 节点[${this.Node.Name}]，技能名[${this.SkillName}]`), (s = Protocol_1.Aki.Protocol.we_.create()).r5n = this.SkillId, CombatMessage_1.CombatNet.Send(16350, this.Node.Entity, s, i), this.Node.TaskFinished = !0, this.Done = !0))
+        }) : (CombatLog_1.CombatLog.Info("StateMachineNew", this.Node.Entity, `状态机技能释放失败 节点[${this.Node.Name}]，技能名[${this.SkillName}]`), (s = Protocol_1.Aki.Protocol.we_.create()).r5n = this.SkillId, CombatMessage_1.CombatNet.Send(28377, this.Node.Entity, s, i), this.Node.TaskFinished = !0, this.Done = !0))
     }
     ToString(t, i = 0) {
         (0, AiStateMachine_1.appendDepthSpace)(t, i)

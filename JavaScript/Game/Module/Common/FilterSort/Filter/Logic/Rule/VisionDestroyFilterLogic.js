@@ -6,7 +6,8 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     CalabashDefine_1 = require("../../../../../Calabash/CalabashDefine"),
     PhantomBattleConfig_1 = require("../../../../../Phantom/PhantomBattle/PhantomBattleConfig"),
-    SUBATTRIBUTEID = 23;
+    SUBATTRIBUTEID = 23,
+    COSTATTRIBUTEID = 1e3;
 class VisionDestroyFilterLogic {
     static oDt(r, a, i = !1) {
         var o = r.length;
@@ -27,18 +28,27 @@ class VisionDestroyFilterLogic {
     e = ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(e.GetUniqueId());
     return e ? e.GetFetterGroupId() : 0
 }, VisionDestroyFilterLogic.GetVisionDestroyAttribute = (e, r) => {
-    var a, i, o, r = Array.from(r.keys()),
-        t = ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(e.GetUniqueId());
+    var a, i, r = Array.from(r.keys()),
+        o = ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(e.GetUniqueId());
     let n = !1;
-    for (const s of r) {
+    for (const M of r) {
         let e = 0;
-        if (0 < (e = s >= SUBATTRIBUTEID ? (a = t?.GetSubPropArray(), o = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionSubPercentageAttributeSortArray().includes(s), i = ModelManager_1.ModelManager.PhantomBattleModel.GetSubAttributeKey(s), VisionDestroyFilterLogic.oDt(a, i, o)) : (a = t?.GetMainPropArray(), i = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionMainPercentageAttributeSortArray().includes(s), o = ModelManager_1.ModelManager.PhantomBattleModel.GetMainAttributeKey(s), VisionDestroyFilterLogic.oDt(a, o, i)))) {
+        if (M >= COSTATTRIBUTEID) {
+            var t = o?.GetMainPropArray(),
+                l = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionMainPercentageAttributeSortArray().includes(M),
+                s = ModelManager_1.ModelManager.PhantomBattleModel.GetMainAttributeKey(M),
+                g = ModelManager_1.ModelManager.PhantomBattleModel.GetMainAttributeCost(M);
+            if (o.GetCost() !== g) continue;
+            e = VisionDestroyFilterLogic.oDt(t, s, l)
+        } else e = M >= SUBATTRIBUTEID ? (g = o?.GetSubPropArray(), t = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionSubPercentageAttributeSortArray().includes(M), s = ModelManager_1.ModelManager.PhantomBattleModel.GetSubAttributeKey(M), VisionDestroyFilterLogic.oDt(g, s, t)) : (l = o?.GetMainPropArray(), a = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionMainPercentageAttributeSortArray().includes(M), i = ModelManager_1.ModelManager.PhantomBattleModel.GetMainAttributeKey(M), VisionDestroyFilterLogic.oDt(l, i, a));
+        if (0 < e) {
             n = !0;
             break
         }
     }
     return n ? r : [0]
 }, VisionDestroyFilterLogic.GetPhantomDeprecate = e => {
-    return (ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(e.GetUniqueId()))?.GetIsDeprecated() ? CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE : CalabashDefine_1.VISION_RECOVERT_FILTER_UNDEPERCATE
+    e = ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(e.GetUniqueId());
+    return e?.GetIsLock() ? CalabashDefine_1.VISION_RECOVERT_FILTER_LOCK : e?.GetIsDeprecated() ? CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE : CalabashDefine_1.VISION_RECOVERT_FILTER_UNDEPERCATE
 };
 //# sourceMappingURL=VisionDestroyFilterLogic.js.map

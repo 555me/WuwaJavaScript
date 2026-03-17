@@ -8,8 +8,8 @@ const UE = require("ue"),
     InfoDisplayController_1 = require("../../../InfoDisplay/InfoDisplayController");
 class ArtemisChatRightItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Qhf = void 0, this.Khf = () => {
-            this.Qhf && (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(this.Qhf), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView())
+        super(...arguments), this.nlf = void 0, this.slf = () => {
+            this.nlf && (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(this.nlf), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView())
         }
     }
     OnRegisterComponent() {
@@ -25,7 +25,7 @@ class ArtemisChatRightItem extends UiPanelBase_1.UiPanelBase {
             [8, UE.UIButtonComponent],
             [9, UE.UITexture]
         ], this.BtnBindInfo = [
-            [8, this.Khf]
+            [8, this.slf]
         ]
     }
     OnStart() {
@@ -33,7 +33,7 @@ class ArtemisChatRightItem extends UiPanelBase_1.UiPanelBase {
     }
     SetContent(e) {
         var t;
-        e && (this.Cef(), this.GetUiSizeControlByOther(3).GetRootComponent().SetUIActive(0 < e.Content?.length), e.Content && 0 < e.Content?.length && this.GetText(4)?.ShowTextNew(e.Content), t = !!(e.PicturePath && 0 < e.PicturePath?.length), this.Qhf = e.PicturePath, this.GetButton(8)?.RootUIComp.SetUIActive(t), t = e.PicturePath && 0 === e.PicturePath?.length ? e.PicturePath : void 0, this.TrySetTextureByPath(t, this.GetTexture(9)))
+        e && (this.Cef(), this.GetUiSizeControlByOther(3).GetRootComponent().SetUIActive(0 < e.Content?.length), e.Content && 0 < e.Content?.length && this.GetText(4)?.ShowTextNew(e.Content), t = !!(e.PicturePath && 0 < e.PicturePath?.length), this.nlf = e.PicturePath, this.GetButton(8)?.RootUIComp.SetUIActive(t), t = e.PicturePath && 0 === e.PicturePath?.length ? e.PicturePath : void 0, this.TrySetTextureByPath(t, this.GetTexture(9)))
     }
     Cef() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4),

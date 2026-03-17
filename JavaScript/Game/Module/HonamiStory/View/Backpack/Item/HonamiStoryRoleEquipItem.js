@@ -21,7 +21,7 @@ const UE = require("ue"),
     HonamiStoryEquipGridItem_1 = require("./HonamiStoryEquipGridItem");
 class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.xfd = e, this.OnEnterGridCb = void 0, this.OnExitGridCb = void 0, this.OnDownGridCb = void 0, this.OnClickedGridCb = void 0, this.OnMoreClickedCb = void 0, this.Xmt = void 0, this.Ufd = [], this.fcl = void 0, this.arf = !1, this.zmm = e => {
+        super(), this.xfd = e, this.OnEnterGridCb = void 0, this.OnExitGridCb = void 0, this.OnDownGridCb = void 0, this.OnClickedGridCb = void 0, this.OnMoreClickedCb = void 0, this.Xmt = void 0, this.Ufd = [], this.fcl = void 0, this.Lif = !1, this.zmm = e => {
             this.OnEnterGridCb && this.OnEnterGridCb(e)
         }, this.Jmm = () => {
             this.OnExitGridCb && this.OnExitGridCb()
@@ -35,7 +35,7 @@ class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase {
         }, this.jYd = () => {
             var e = this.mQm(),
                 t = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon();
-            ModelManager_1.ModelManager.HonamiStoryModel.AddLevel = [90, 90], t || !e ? this.qdf() : this.Odf()
+            ModelManager_1.ModelManager.HonamiStoryModel.AddLevel = [90, 90], t || !e ? this.jdf() : this.$df()
         }, this.osa = e => {
             ModelManager_1.ModelManager.HonamiStoryModel.AddLevel = [-1, -1];
             var t, i, r, o = ModelManager_1.ModelManager.HonamiStoryModel.GetAllRoleIdList(),
@@ -107,7 +107,7 @@ class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryBackpackClickWeapon, this.Jof)
     }
     OnBeforeShow() {
-        this.g0o(), this.a8l(), this.hrf()
+        this.g0o(), this.a8l(), this.Pif()
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryBackpackClickWeapon, this.Jof)
@@ -129,7 +129,7 @@ class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase {
         t.GetRootItem().SetWidth(i.GetCellWidth()), t.GetRootItem().SetHeight(i.GetCellHeight()), t.RegisterPanel(this.Xmt), t.SetPosition(this.xfd.GetHonamiStoryPluginPosition(e)), this.Ufd.push(t)
     }
     async RefreshUiAsync(e) {
-        this.xfd = e, await this.Gfd(), this.g0o(), this.a8l(), this.hrf()
+        this.xfd = e, await this.Gfd(), this.g0o(), this.a8l(), this.Pif()
     }
     async Gfd() {
         var t = this.xfd.GetPluginList();
@@ -157,14 +157,14 @@ class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase {
         return this.Ufd
     }
     SetRoleTipOpenState(e) {
-        var t = this.lrf();
-        this.arf = e, this.GetButton(5)?.RootUIComp.SetUIActive(t && !e)
+        var t = this.Aif();
+        this.Lif = e, this.GetButton(5)?.RootUIComp.SetUIActive(t && !e)
     }
-    hrf() {
-        var e = this.lrf();
-        this.GetButton(5)?.RootUIComp.SetUIActive(e && !this.arf)
+    Pif() {
+        var e = this.Aif();
+        this.GetButton(5)?.RootUIComp.SetUIActive(e && !this.Lif)
     }
-    lrf() {
+    Aif() {
         var e, t;
         return !(!ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic().IsBackpackView() && HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() || (e = this.xfd.GetWeaponId() <= 0, t = 0 === this.xfd.GetEquipItemDataList().length, e && t))
     }
@@ -183,7 +183,7 @@ class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase {
     mQm() {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10111)
     }
-    qdf() {
+    jdf() {
         const t = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon();
         var e = this.xfd.GetRoleId(),
             i = this.xfd.GetPosition(),
@@ -196,7 +196,7 @@ class HonamiStoryRoleEquipItem extends UiPanelBase_1.UiPanelBase {
         e = new TeamRoleSelectView_1.TeamRoleSelectViewData(5, e, o, void 0, void 0, i + 1);
         e.FormationRoleList = r, e.IsNeedRevive = this.E4t, e.BackCallBack = this.HYd, e.ForFunction = 1, e.ShowLockPanel = e => !0, e.GetLockTextCallBack = e => t ? "HonamiStory_UnableSwitch1" : "HonamiStory_UnableSwitch2", RoleController_1.RoleController.OpenTeamRoleSelectView(e), AudioSystem_1.AudioSystem.PostEvent("play_ui_honamistory_roleselect_page_start")
     }
-    Odf() {
+    $df() {
         var e = this.xfd.GetRoleId(),
             t = this.xfd.GetPosition(),
             i = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(!1);

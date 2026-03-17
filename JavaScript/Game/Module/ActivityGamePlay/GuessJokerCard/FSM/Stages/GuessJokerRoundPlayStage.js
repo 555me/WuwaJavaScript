@@ -22,23 +22,23 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     GuessJokerStageBase_1 = require("../GuessJokerStageBase");
 class GuessJokerRoundPlayStage extends GuessJokerStageBase_1.GuessJokerStageBase {
     constructor() {
-        super(...arguments), this.TaskList = [], this.CurrentTask = void 0, this.uLf = () => {
+        super(...arguments), this.TaskList = [], this.CurrentTask = void 0, this.cLf = () => {
             this.coc(), this.g_u()
         }
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuessJokerCardUpdateTaskData, this.uLf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuessJokerCardUpdateTaskData, this.cLf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuessJokerCardUpdateTaskData, this.uLf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuessJokerCardUpdateTaskData, this.cLf)
     }
     OnEnter() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "RoundPlay Stage OnEnter"), this.cLf(), this.g_u()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "RoundPlay Stage OnEnter"), this.dLf(), this.g_u()
     }
     OnTick(e) {
         this.CurrentTask && (this.CurrentTask.Tick(e), this.CurrentTask.IsFinished()) && (this.TaskList.shift(), this.CurrentTask = void 0, this.g_u())
     }
-    cLf() {
+    dLf() {
         this.coc(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "RoundPlay Stage InitTaskList: " + this.TaskList.length)
     }
     coc() {
@@ -54,43 +54,43 @@ class GuessJokerRoundPlayStage extends GuessJokerStageBase_1.GuessJokerStageBase
     CreateTaskData(e) {
         let s = void 0;
         switch (e.nKn) {
-            case Protocol_1.Aki.Protocol.cvf.Proto_EnterNewRound:
-                s = new GuessJokerRoundStartTask_1.GuessJokerRoundStartTask(e.avf);
+            case Protocol_1.Aki.Protocol.Rvf.Proto_EnterNewRound:
+                s = new GuessJokerRoundStartTask_1.GuessJokerRoundStartTask(e.Mvf);
                 break;
-            case Protocol_1.Aki.Protocol.cvf.ivf:
-                s = this.dLf(e.nvf);
+            case Protocol_1.Aki.Protocol.Rvf.Cvf:
+                s = this.mLf(e.yvf);
                 break;
-            case Protocol_1.Aki.Protocol.cvf.OXm:
-                s = this.mLf(e.svf);
+            case Protocol_1.Aki.Protocol.Rvf.OXm:
+                s = this.fLf(e.Svf);
                 break;
-            case Protocol_1.Aki.Protocol.cvf.Proto_TriggerSkill:
-                s = this.fLf(e.hvf);
+            case Protocol_1.Aki.Protocol.Rvf.Proto_TriggerSkill:
+                s = this.gLf(e.Evf);
                 break;
-            case Protocol_1.Aki.Protocol.cvf.Proto_ExecSkill:
-                s = new GuessJokerSkillExecuteTask_1.GuessJokerSkillExecuteTask(e.lvf);
+            case Protocol_1.Aki.Protocol.Rvf.Proto_ExecSkill:
+                s = new GuessJokerSkillExecuteTask_1.GuessJokerSkillExecuteTask(e.Ivf);
                 break;
-            case Protocol_1.Aki.Protocol.cvf.Proto_HealthHpRefresh:
-                s = new GuessJokerUpdateHpTask_1.GuessJokerUpdateHpTask(e._vf);
+            case Protocol_1.Aki.Protocol.Rvf.Proto_HealthHpRefresh:
+                s = new GuessJokerUpdateHpTask_1.GuessJokerUpdateHpTask(e.Tvf);
                 break;
-            case Protocol_1.Aki.Protocol.cvf.Proto_SettleResult:
+            case Protocol_1.Aki.Protocol.Rvf.Proto_SettleResult:
                 s = new GuessJokerSettleTask_1.GuessJokerSettleTask(e.qI_);
                 break;
-            case Protocol_1.Aki.Protocol.cvf.Proto_DisPlayCard:
-                s = new GuessJokerAiCheckCardTask_1.GuessJokerAiCheckCardTask(e.zrg)
+            case Protocol_1.Aki.Protocol.Rvf.Proto_DisPlayCard:
+                s = new GuessJokerAiCheckCardTask_1.GuessJokerAiCheckCardTask(e.Jrg)
         }
         return s
     }
-    dLf(e) {
-        let s = void 0;
-        var r = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.tvf);
-        return s = 0 === r ? new GuessJokerPlayerDrawCardTask_1.GuessJokerPlayerDrawCardTask : new GuessJokerAiDrawCardTask_1.GuessJokerAiDrawCardTask(e)
-    }
     mLf(e) {
         let s = void 0;
-        var r = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.evf);
-        return s = 0 === r ? new GuessJokerPlayerPlayCardTask_1.GuessJokerPlayerPlayCardTask : new GuessJokerAiPlayCardTask_1.GuessJokerAiPlayCardTask(e)
+        var r = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.gvf);
+        return s = 0 === r ? new GuessJokerPlayerDrawCardTask_1.GuessJokerPlayerDrawCardTask : new GuessJokerAiDrawCardTask_1.GuessJokerAiDrawCardTask(e)
     }
     fLf(e) {
+        let s = void 0;
+        var r = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.fvf);
+        return s = 0 === r ? new GuessJokerPlayerPlayCardTask_1.GuessJokerPlayerPlayCardTask : new GuessJokerAiPlayCardTask_1.GuessJokerAiPlayCardTask(e)
+    }
+    gLf(e) {
         let s = void 0;
         var r = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.PXm);
         return s = new(0 === r ? GuessJokerPlayerSkillTriggerTask_1.GuessJokerPlayerSkillTriggerTask : GuessJokerAiSkillTriggerTask_1.GuessJokerAiSkillTriggerTask)(e)

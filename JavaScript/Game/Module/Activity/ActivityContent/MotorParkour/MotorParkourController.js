@@ -23,20 +23,20 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     MotorParkourActivitySubView_1 = require("./View/MotorParkourActivitySubView");
 class MotorParkourController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.$Tf = 0, this.IsNeedShowMotorParkourMainView = !1, this.WTf = new BehaviorTreeUpdateDelegateProxy_1.BehaviorTreeUpdateDelegateProxy, this.QTf = e => {
-            for (const r of this.wja()) r.UpdateMotorParkourLevelList(e.MTf)
-        }, this.KTf = e => {
-            this.CheckInMotorParkourDungeon() && (this.XTf(e.i9u), this.WTf.AddTreeVarUpdateDelegate(ICommon_1.EMotorParkourSystemVarType.CurLap, this.YTf)), this.$Tf = MathUtils_1.MathUtils.LongToNumber(e.QL_), UiManager_1.UiManager.OpenView("MotorParkourTimerView", this.$Tf)
-        }, this.YTf = (e, r) => {
+        super(...arguments), this.JTf = 0, this.IsNeedShowMotorParkourMainView = !1, this.ZTf = new BehaviorTreeUpdateDelegateProxy_1.BehaviorTreeUpdateDelegateProxy, this.ebf = e => {
+            for (const r of this.wja()) r.UpdateMotorParkourLevelList(e.jIf)
+        }, this.tbf = e => {
+            this.CheckInMotorParkourDungeon() && (this.ibf(e.i9u), this.ZTf.AddTreeVarUpdateDelegate(ICommon_1.EMotorParkourSystemVarType.CurLap, this.rbf)), this.JTf = MathUtils_1.MathUtils.LongToNumber(e.QL_), UiManager_1.UiManager.OpenView("MotorParkourTimerView", this.JTf)
+        }, this.rbf = (e, r) => {
             var t, r = MathUtils_1.MathUtils.LongToNumber(r.oTs);
-            0 !== this.$Tf && (t = TimeUtil_1.TimeUtil.GetServerStopTimeStamp() - this.$Tf, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorParkourFinishLap, r, t))
-        }, this.zTf = e => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorParkour", 71, "摩托跑酷结算通知", ["isWin", e.Mws], ["levelId", e.ETf], ["time", e.wTf]), this.$Tf = 0, UiManager_1.UiManager.IsViewOpen("MotorParkourTimerView") && UiManager_1.UiManager.CloseView("MotorParkourTimerView");
+            0 !== this.JTf && (t = TimeUtil_1.TimeUtil.GetServerStopTimeStamp() - this.JTf, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorParkourFinishLap, r, t))
+        }, this.obf = e => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorParkour", 71, "摩托跑酷结算通知", ["isWin", e.Mws], ["levelId", e.$If], ["time", e.XIf]), this.JTf = 0, UiManager_1.UiManager.IsViewOpen("MotorParkourTimerView") && UiManager_1.UiManager.CloseView("MotorParkourTimerView");
             var r, t = this.CheckInMotorParkourDungeon();
-            t && this.WTf.RemoveTreeVarUpdateDelegate(ICommon_1.EMotorParkourSystemVarType.CurLap, this.YTf), e.Mws && (t ? (t = ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelById(e.ETf).ActivityId, r = (t = this.wPu(t)).UpdateMotorParkourLevelBestRecordTime(e.ETf, MathUtils_1.MathUtils.LongToNumber(e.wTf)), t = {
-                LevelData: t.GetLevelDataById(e.ETf),
+            t && this.ZTf.RemoveTreeVarUpdateDelegate(ICommon_1.EMotorParkourSystemVarType.CurLap, this.rbf), e.Mws && (t ? (t = ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelById(e.$If).ActivityId, r = (t = this.wPu(t)).UpdateMotorParkourLevelBestRecordTime(e.$If, MathUtils_1.MathUtils.LongToNumber(e.XIf)), t = {
+                LevelData: t.GetLevelDataById(e.$If),
                 IsNewRecord: r,
-                MyScoreTime: MathUtils_1.MathUtils.LongToNumber(e.wTf)
+                MyScoreTime: MathUtils_1.MathUtils.LongToNumber(e.XIf)
             }, UiManager_1.UiManager.IsViewOpen("MotorParkourBattleView") && UiManager_1.UiManager.CloseView("MotorParkourBattleView"), UiManager_1.UiManager.OpenView("MotorParkourSettleView", t)) : GenericPromptController_1.GenericPromptController.ShowPromptByItsType(5))
         }, this.nye = () => {
             var e, r;
@@ -44,10 +44,10 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(22872, this.QTf), Net_1.Net.Register(24739, this.zTf), Net_1.Net.Register(27650, this.KTf)
+        Net_1.Net.Register(28596, this.ebf), Net_1.Net.Register(16909, this.obf), Net_1.Net.Register(27412, this.tbf)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22872), Net_1.Net.UnRegister(24739), Net_1.Net.UnRegister(27650)
+        Net_1.Net.UnRegister(28596), Net_1.Net.UnRegister(16909), Net_1.Net.UnRegister(27412)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye)
@@ -82,24 +82,24 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
         var r = this.wja();
         return 0 === r.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托跑酷活动数据不存在"), Promise.resolve(!1)) : (r = r[0]) && "MotorParkourMainView" === e ? !!await UiManager_1.UiManager.OpenViewAsync("MotorParkourMainView", r) : Promise.resolve(!1)
     }
-    XTf(e) {
+    ibf(e) {
         var r, t, o = new Map;
         for ([r, t] of Object.entries(e)) o.set(r, t);
-        this.WTf.SetBehaviorTreeVarRelation(o)
+        this.ZTf.SetBehaviorTreeVarRelation(o)
     }
     RequestTaskReward(e) {
         var r = ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelById(e).ActivityId,
             r = this.wPu(r).GetLevelDataById(e).GetCanReceiveRewardIndex(),
-            t = new Protocol_1.Aki.Protocol.gTf;
-        t.ETf = e, t.bTf = r, Net_1.Net.Call(29747, t, e => {
-            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 18184)
+            t = new Protocol_1.Aki.Protocol.OIf;
+        t.$If = e, t.KIf = r, Net_1.Net.Call(23086, t, e => {
+            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 19756)
         })
     }
     EnterMotorParkourDungeonDirectly(e) {
         e = {
-            ETf: e
+            $If: e
         };
-        ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.RTf = e, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(0, [], 0, 0)
+        ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.YIf = e, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(0, [], 0, 0)
     }
     CheckInMotorParkourDungeon() {
         var e;

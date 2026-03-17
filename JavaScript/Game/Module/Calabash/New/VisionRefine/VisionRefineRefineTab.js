@@ -9,12 +9,12 @@ class VisionRefineRefineTab extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.eZs = void 0, this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.eTt = () => {
             this.eZs?.OnClick?.()
-        }, this.j7g = () => !this.eZs?.CanChangeExecute || this.eZs.CanChangeExecute(this.eZs.RefineType)
+        }, this.q$g = () => !this.eZs?.CanChangeExecute || this.eZs.CanChangeExecute(this.eZs.RefineType)
     }
     Refresh(i, e, s) {
         void 0 !== (this.eZs = i).TabTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.TabTextId);
         var t = this.GetExtendToggle(0);
-        void 0 !== t && (t.CanExecuteChange.IsBound() || t.CanExecuteChange.Bind(this.j7g), t.SetToggleStateForce(i.IsChosen ? 1 : 0, !1))
+        void 0 !== t && (t.CanExecuteChange.IsBound() || t.CanExecuteChange.Bind(this.q$g), t.SetToggleStateForce(i.IsChosen ? 1 : 0, !1))
     }
     Clear() {
         this.eZs = void 0, this.DisplayIndex = 0, this.GridIndex = 0

@@ -8,9 +8,9 @@ const UE = require("ue"),
     CommonTabItemBase_1 = require("../../../Common/TabComponent/TabItem/CommonTabItemBase");
 class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
     constructor() {
-        super(...arguments), this.l4e = void 0, this.wEg = 0, this.PEg = void 0, this.AEg = 0, this.kqe = t => {
+        super(...arguments), this.l4e = void 0, this.PEg = 0, this.AEg = void 0, this.DEg = 0, this.kqe = t => {
             var e = 1 === t;
-            this.v6f(1 === t), e && this.SelectedCallBack?.(this.GridIndex)
+            this.y6f(1 === t), e && this.SelectedCallBack?.(this.GridIndex)
         }
     }
     OnRegisterComponent() {
@@ -33,12 +33,12 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
     }
     OnUpdateTabIcon(t) {}
     OnSetToggleState(t, e) {
-        this.GetExtendToggle(1).SetToggleStateForce(t, e), this.v6f(1 === t)
+        this.GetExtendToggle(1).SetToggleStateForce(t, e), this.y6f(1 === t)
     }
     GetTabToggle() {
         return this.GetExtendToggle(1)
     }
-    v6f(t) {
+    y6f(t) {
         var e = this.CurrentData,
             i = e.OutlookType,
             e = e.PartId;
@@ -48,18 +48,18 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
     BindRedDot(t, e) {
         this.UnBindRedDot();
         var i = this.GetItem(3);
-        this.l4e = t, this.wEg = e, RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
+        this.l4e = t, this.PEg = e, RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(3), this.wEg), this.l4e = void 0, this.wEg = 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(3), this.PEg), this.l4e = void 0, this.PEg = 0)
     }
     BindPreviewRedDot(t, e) {
         this.UnBindPreviewRedDot();
         var i = this.GetItem(5);
-        this.PEg = t, this.AEg = e, RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
+        this.AEg = t, this.DEg = e, RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
     }
     UnBindPreviewRedDot() {
-        this.PEg && (RedDotController_1.RedDotController.UnBindGivenUi(this.PEg, this.GetItem(5), this.AEg), this.PEg = void 0, this.AEg = 0)
+        this.AEg && (RedDotController_1.RedDotController.UnBindGivenUi(this.AEg, this.GetItem(5), this.DEg), this.AEg = void 0, this.DEg = 0)
     }
 }
 exports.MotorcycleDiyPartTabItem = MotorcycleDiyPartTabItem;

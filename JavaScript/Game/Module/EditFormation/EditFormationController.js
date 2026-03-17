@@ -23,10 +23,10 @@ class EditFormationController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(15822, EditFormationController.i5t)
+        Net_1.Net.Register(27348, EditFormationController.i5t)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15822)
+        Net_1.Net.UnRegister(27348)
     }
     static OnAddOpenViewCheckFunction() {
         UiManager_1.UiManager.AddOpenViewCheckFunction("EditFormationView", EditFormationController.CanOpenView, EditFormationController.name)
@@ -40,7 +40,7 @@ class EditFormationController extends UiControllerBase_1.UiControllerBase {
     static GetFormationDataRequest() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "请求所有编队数据");
         var o = new Protocol_1.Aki.Protocol.Wis;
-        Net_1.Net.Call(19275, o, o => {})
+        Net_1.Net.Call(23476, o, o => {})
     }
     static async EditFormationRequest(o) {
         var r, t, e = new Array,
@@ -77,13 +77,13 @@ class EditFormationController extends UiControllerBase_1.UiControllerBase {
             }
         }
         var _ = new Protocol_1.Aki.Protocol.Nis,
-            _ = (_.kVn = e, ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新单机编队", ["formations", e]), await Net_1.Net.CallAsync(19789, _));
-        return EditFormationController.hCg(), _?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrFormationRoleNotActive && (n.IsFormationHasSpecialTrialRole() || n.IsEditingFormationHasSpecialTrialRole()) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Error_Trial_Role_Expired"), _?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs
+            _ = (_.kVn = e, ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新单机编队", ["formations", e]), await Net_1.Net.CallAsync(25055, _));
+        return EditFormationController.lCg(), _?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrFormationRoleNotActive && (n.IsFormationHasSpecialTrialRole() || n.IsEditingFormationHasSpecialTrialRole()) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Error_Trial_Role_Expired"), _?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs
     }
     static async UpdateFormationRequest(o, r, t, e) {
         var n = new Protocol_1.Aki.Protocol.M6s,
             o = (n.GVn = o, n.OVn = r, n.C5n = t, n.NVn = e, new Protocol_1.Aki.Protocol.Nis),
-            r = (o.kVn = [n], ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新单机编队", ["formation", n]), await Net_1.Net.CallAsync(19789, o));
+            r = (o.kVn = [n], ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新单机编队", ["formation", n]), await Net_1.Net.CallAsync(25055, o));
         return r?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs
     }
     static async UpdateFightRoleRequest() {
@@ -100,14 +100,14 @@ class EditFormationController extends UiControllerBase_1.UiControllerBase {
                 } if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "更新联机编队，找不到当前角色"), !1;
         var n = [];
         for (const a of r) n.push(a);
-        t = new Protocol_1.Aki.Protocol.$is, t.FVn = e, t.C5n = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新联机编队", ["massage", t]), ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), r = await Net_1.Net.CallAsync(16071, t);
+        t = new Protocol_1.Aki.Protocol.$is, t.FVn = e, t.C5n = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新联机编队", ["massage", t]), ModelManager_1.ModelManager.SceneTeamModel.RefreshLastTransform(), r = await Net_1.Net.CallAsync(23941, t);
         return r?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs
     }
-    static wAg() {
+    static BAg() {
         if (ModelManager_1.ModelManager.EditFormationModel.IsFormationHasSpecialTrialRole())
             for (const o of ModelManager_1.ModelManager.EditFormationModel.GetFormationAllSpecialTrialRole()) ModelManager_1.ModelManager.TrialRoleModel.SetTrialRoleVisibility(o, !0)
     }
-    static hCg() {
+    static lCg() {
         var o = ModelManager_1.ModelManager.EditFormationModel.IsCurFormationHasSpecialTrialRole();
         ModelManager_1.ModelManager.OnlineModel.DisableOnline(2, o)
     }
@@ -121,11 +121,11 @@ exports.EditFormationController = EditFormationController, (_a = EditFormationCo
     if (!t?.Valid) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 5, "打开编队按钮时，当前实体不存在"), !1;
     var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
     if (2 === r.GetCurrentGroupLivingState(e)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "打开编队按钮时，当前编队已死亡"), !1;
-    e = t.Entity.GetComponent(217);
+    e = t.Entity.GetComponent(218);
     if (!e?.Valid) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 5, "打开编队按钮时，当前实体的 TagComponent 不存在"), !1;
     var n = t.Entity.GetComponent(185);
     if (!n?.Valid) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 5, "打开编队按钮时，当前实体的 CharacterBuffComponent 不存在"), !1;
-    if (t.Entity.GetComponent(243)?.IsOnVehicle) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色在载具上"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
+    if (t.Entity.GetComponent(244)?.IsOnVehicle) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色在载具上"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
     if (RoleController_1.RoleController.IsInRoleTrial()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，有试用角色无法打开"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTeamLimit"), !1;
     if (e.HasTag(855966206)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色正在水中"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
     if (e.HasTag(191377386)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色正在播放溺水"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
@@ -135,7 +135,7 @@ exports.EditFormationController = EditFormationController, (_a = EditFormationCo
     if (e.HasTag(-1697149502)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 7, "打开编队按钮时，当前角色不能切人"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
     if (e.HasTag(-2100129479)) {
         var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision);
-        if (e && e.Entity.GetComponent(217)?.HasTag(40422668)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色为声骸变身状态且处于空中"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1
+        if (e && e.Entity.GetComponent(218)?.HasTag(40422668)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色为声骸变身状态且处于空中"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1
     }
     return 0 < n.GetBuffTotalStackById(90003001) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 35, "打开编队按钮时，当前角色在电梯中"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1) : (e = t.Entity.GetComponent(84)) && 0 < e.WalkOnWaterStage ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 36, "打开编队按钮时，当前角色在水面上行走"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1) : 1 === r.CurrentGroupType || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "打开编队按钮时，在非战斗编队中无法打开"), !1)
 }, EditFormationController.OpenEditFormationView = (o = void 0) => {
@@ -149,6 +149,6 @@ exports.EditFormationController = EditFormationController, (_a = EditFormationCo
     "EditFormationView" === o && EditFormationController.r5t && (o = EditFormationController.r5t.gUs, ModelManager_1.ModelManager.EditFormationModel.UpdatePlayerFormations(o), EditFormationController.r5t = void 0)
 }, EditFormationController.i5t = o => {
     var r = o.gUs;
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新背包编队", ["formations", r]), ModelManager_1.ModelManager.OnlineModel.RefreshWorldTeamRoleInfo(r), ModelManager_1.ModelManager.GameModeModel.IsMulti && UiManager_1.UiManager.IsViewOpen("EditFormationView") ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新背包编队时联机打开界面中，进行缓存"), _a.r5t = o) : (ModelManager_1.ModelManager.EditFormationModel.UpdatePlayerFormations(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshOnlineTeamList), EditFormationController.hCg(), EditFormationController.wAg())
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新背包编队", ["formations", r]), ModelManager_1.ModelManager.OnlineModel.RefreshWorldTeamRoleInfo(r), ModelManager_1.ModelManager.GameModeModel.IsMulti && UiManager_1.UiManager.IsViewOpen("EditFormationView") ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "更新背包编队时联机打开界面中，进行缓存"), _a.r5t = o) : (ModelManager_1.ModelManager.EditFormationModel.UpdatePlayerFormations(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshOnlineTeamList), EditFormationController.lCg(), EditFormationController.BAg())
 };
 //# sourceMappingURL=EditFormationController.js.map

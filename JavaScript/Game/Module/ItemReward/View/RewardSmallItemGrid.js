@@ -62,7 +62,8 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
                 const d = {
                     Data: e,
                     Type: 3,
-                    ItemConfigId: o,
+                    ItemConfigId: s.GetConfigId(!0),
+                    QualityId: s.GetQuality(),
                     TopRightTextId: a,
                     TopRightTextBgColor: r,
                     TopRightTextColor: i,

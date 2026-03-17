@@ -16,7 +16,7 @@ class LevelEventMoveJigsawItem extends LevelGeneralBase_1.LevelEventBase {
     ExecuteWhenEntitiesReady() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.ItemEntityId),
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.FoundationEntityId),
-            s = e.Entity.GetComponent(214);
+            s = e.Entity.GetComponent(215);
         if (s)
             if (e && t) {
                 var n = e.Entity.GetComponent(149),

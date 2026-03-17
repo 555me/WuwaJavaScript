@@ -2,11 +2,21 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FilterConfig = void 0;
-const FilterById_1 = require("../../../../../../Core/Define/ConfigQuery/FilterById"),
+const CommonParamById_1 = require("../../../../../../Core/Define/ConfigCommon/CommonParamById"),
+    FilterById_1 = require("../../../../../../Core/Define/ConfigQuery/FilterById"),
     FilterRuleById_1 = require("../../../../../../Core/Define/ConfigQuery/FilterRuleById"),
     FilterSortGroupById_1 = require("../../../../../../Core/Define/ConfigQuery/FilterSortGroupById"),
-    ConfigBase_1 = require("../../../../../../Core/Framework/ConfigBase");
+    ConfigBase_1 = require("../../../../../../Core/Framework/ConfigBase"),
+    COST_4C = 4,
+    COST_3C = 3,
+    COST_1C = 1;
 class FilterConfig extends ConfigBase_1.ConfigBase {
+    constructor() {
+        super(...arguments), this.DuC = [], this.UuC = [], this.xuC = []
+    }
+    OnInit() {
+        return this.DuC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom4CMainProperty") ?? [], this.UuC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom3CMainProperty") ?? [], this.xuC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom1CMainProperty") ?? [], !0
+    }
     GetFilterConfig(e) {
         return FilterById_1.configFilterById.GetConfig(e)
     }
@@ -15,6 +25,22 @@ class FilterConfig extends ConfigBase_1.ConfigBase {
     }
     GetFilterId(e) {
         return FilterSortGroupById_1.configFilterSortGroupById.GetConfig(e).FilterId
+    }
+    GetCostByMainMainProp(e) {
+        var r = [];
+        return this.DuC.includes(e) && r.push(COST_4C), this.UuC.includes(e) && r.push(COST_3C), this.xuC.includes(e) && r.push(COST_1C), r
+    }
+    GetMainPropIdsByCost(e) {
+        switch (e) {
+            case COST_4C:
+                return this.DuC;
+            case COST_3C:
+                return this.UuC;
+            case COST_1C:
+                return this.xuC;
+            default:
+                return []
+        }
     }
 }
 exports.FilterConfig = FilterConfig;

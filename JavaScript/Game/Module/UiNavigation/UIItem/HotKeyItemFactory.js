@@ -64,6 +64,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RewardTakeComponent_1 = require("../UIComponent/RewardTakeComponent"),
     RoleInteractComponent_1 = require("../UIComponent/RoleInteractComponent"),
     RouletteNavigationComponent_1 = require("../UIComponent/RouletteNavigationComponent"),
+    RouletteSwitchToggleComponent_1 = require("../UIComponent/RouletteSwitchToggleComponent"),
     ScrollBarComponent_1 = require("../UIComponent/ScrollBarComponent"),
     ScrollBarInsideComponent_1 = require("../UIComponent/ScrollBarInsideComponent"),
     ScrollSwitchComponent_1 = require("../UIComponent/ScrollSwitchComponent"),
@@ -73,14 +74,14 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ShowOnlyComponent_1 = require("../UIComponent/ShowOnlyComponent"),
     SliderComponent_1 = require("../UIComponent/SliderComponent"),
     SliderInsideComponent_1 = require("../UIComponent/SliderInsideComponent"),
+    StaticJoyStickComponent_1 = require("../UIComponent/StaticJoyStickComponent"),
     TeachScrollMoveComponent_1 = require("../UIComponent/TeachScrollMoveComponent"),
     TermExplanationComponent_1 = require("../UIComponent/TermExplanationComponent"),
     TextInputComponent_1 = require("../UIComponent/TextInputComponent"),
     TextInputInsideComponent_1 = require("../UIComponent/TextInputInsideComponent"),
     WorldMapShowOnlyComponent_1 = require("../UIComponent/WorldMapShowOnlyComponent"),
     MultipleHotKeyItem_1 = require("./MultipleHotKeyItem"),
-    SingleHotKeyItem_1 = require("./SingleHotKeyItem"),
-    RouletteSwitchToggleComponent_1 = require("../UIComponent/RouletteSwitchToggleComponent");
+    SingleHotKeyItem_1 = require("./SingleHotKeyItem");
 class HotKeyItemFactory {
     static async CreateHotKeyItem(o, e, n) {
         switch (e) {
@@ -147,6 +148,8 @@ class HotKeyItemFactory {
     ["DraggableNext", DraggableComponent_1.DraggableNextComponent],
     ["DraggablePrevInside", DraggableInsideComponent_1.DraggablePrevInsideComponent],
     ["DraggableNextInside", DraggableInsideComponent_1.DraggableNextInsideComponent],
+    ["StaticJoyStickLeft", StaticJoyStickComponent_1.StaticJoyStickLeftComponent],
+    ["StaticJoyStickRight", StaticJoyStickComponent_1.StaticJoyStickRightComponent],
     ["Mask", MaskComponent_1.MaskComponent],
     ["ShowOnly", ShowOnlyComponent_1.ShowOnlyComponent],
     ["WorldMapShowOnly", WorldMapShowOnlyComponent_1.WorldMapShowOnlyComponent],

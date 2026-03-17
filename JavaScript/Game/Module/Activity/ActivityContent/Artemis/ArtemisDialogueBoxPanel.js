@@ -10,12 +10,12 @@ const UE = require("ue"),
     ArtemisDialogueParentItem_1 = require("./ArtemisDialogueParentItem");
 class ArtemisDialogueBoxPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.pef = void 0, this.s4e = void 0, this.vef = !1, this.Y_c = void 0, this.zYf = !1, this.UiScrollView = void 0, this.W2e = () => {
+        super(...arguments), this.pef = void 0, this.s4e = void 0, this.vef = !1, this.Y_c = void 0, this.JYf = !1, this.UiScrollView = void 0, this.W2e = () => {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return e.ShowReceivedCallBack = () => this.vef, e
         }, this.DelayScrollToBotttom = () => {
             this.Y_c = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                var e = this.zYf ? this.pef?.GetFirstItem() : this.pef?.GetLastItem();
+                var e = this.JYf ? this.pef?.GetFirstItem() : this.pef?.GetLastItem();
                 e && (this.UiScrollView?.StopMovement(), this.UiScrollView.ScrollTo(e))
             }, 100)
         }
@@ -52,7 +52,7 @@ class ArtemisDialogueBoxPanel extends UiPanelBase_1.UiPanelBase {
         this.pef?.RefreshChatUiItem(e, t, i)
     }
     ScrollToTop(e) {
-        this.zYf = e
+        this.JYf = e
     }
     PlayFixDoneSequence() {
         this.pef?.LeftPlayFixDoneLevelSequence()

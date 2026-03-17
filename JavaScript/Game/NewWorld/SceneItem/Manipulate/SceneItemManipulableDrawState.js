@@ -16,7 +16,7 @@ const UE = require("ue"),
     SceneItemManipulableBaseState_1 = require("./SceneItemManipulableBaseState");
 class SceneItemManipulableDrawState extends SceneItemManipulableBaseState_1.SceneItemManipulableBaseState {
     constructor(t, e, i, s) {
-        super(t), this.pYi = void 0, this.e0g = void 0, this.esr = void 0, this.tsr = void 0, this.Znr = void 0, this.bga = !1, this.pYi = e, this.e0g = i, this.Znr = s
+        super(t), this.pYi = void 0, this.ZCg = void 0, this.esr = void 0, this.tsr = void 0, this.Znr = void 0, this.bga = !1, this.pYi = e, this.ZCg = i, this.Znr = s
     }
     SetEnterCallback(t) {
         this.EnterCallback = t
@@ -27,13 +27,13 @@ class SceneItemManipulableDrawState extends SceneItemManipulableBaseState_1.Scen
         }, !0)), void 0 === this.SceneItem.MatchSequence && this.isr(), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.吸取状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.吸取状态碰撞预设)
     }
     isr() {
-        this.SceneItem.ActivatedOutlet?.Valid && this.SceneItem.ClearAttachOutletInfo(), this.StartCameraShake(this.pYi), this.StartGamepadShake(this.e0g), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddSubCameraTag, this.Znr), this.SceneItem.ActorComp.PhysicsMode = 0, this.Timer = 0, this.esr = this.SceneItem.GetDrawStartLocation().ToUeVector(), this.tsr = this.SceneItem.ActorComp.ActorRotation, this.bga = !1, this.EnterCallback && this.EnterCallback()
+        this.SceneItem.ActivatedOutlet?.Valid && this.SceneItem.ClearAttachOutletInfo(), this.StartCameraShake(this.pYi), this.StartGamepadShake(this.ZCg), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddSubCameraTag, this.Znr), this.SceneItem.ActorComp.PhysicsMode = 0, this.Timer = 0, this.esr = this.SceneItem.GetDrawStartLocation().ToUeVector(), this.tsr = this.SceneItem.ActorComp.ActorRotation, this.bga = !1, this.EnterCallback && this.EnterCallback()
     }
     OnTick(t) {
         return this.SceneItem.PlayingMatchSequence || (this.Timer += t, t = this.osr(), this.SceneItem.ActorComp.SetActorLocationAndRotation(t.Loc, t.Rot, "[ManipulableDrawState.Tick]", !0)), !0
     }
     OnExit() {
-        this.StopCameraShake(), this.StopGamepadShake(this.e0g), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveSubCameraTag, this.Znr)
+        this.StopCameraShake(), this.StopGamepadShake(this.ZCg), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveSubCameraTag, this.Znr)
     }
     osr() {
         var t = this.SceneItem.ManipulateBaseConfig;

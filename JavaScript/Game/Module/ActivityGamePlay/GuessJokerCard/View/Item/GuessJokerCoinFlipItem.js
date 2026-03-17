@@ -10,8 +10,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class GuessJokerCoinFlipItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.NTt = () => {}, this.ZFg = !1, this.QJu = () => {
-            this.ZFg && this.NTt()
+        super(...arguments), this.NTt = () => {}, this.BNg = !1, this.QJu = () => {
+            this.BNg && this.NTt()
         }
     }
     OnRegisterComponent() {
@@ -35,7 +35,7 @@ class GuessJokerCoinFlipItem extends UiPanelBase_1.UiPanelBase {
         this.NTt = e
     }
     SetClickEnable(e) {
-        this.ZFg = e
+        this.BNg = e
     }
 }
 exports.GuessJokerCoinFlipItem = GuessJokerCoinFlipItem;

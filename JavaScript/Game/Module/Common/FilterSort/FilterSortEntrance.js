@@ -36,6 +36,9 @@ class FilterSortEntrance extends UiPanelBase_1.UiPanelBase {
         var e = this.vpt.GetUniqueIdByGroupId(t);
         ModelManager_1.ModelManager.FilterModel.ClearData(e), this.Mpt.DeleteUniqueIdByGroupId(t)
     }
+    GetFilterToggleItem() {
+        return this.vpt.GetFilterToggleItem()
+    }
 }
 exports.FilterSortEntrance = FilterSortEntrance;
 //# sourceMappingURL=FilterSortEntrance.js.map

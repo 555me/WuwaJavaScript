@@ -29,7 +29,7 @@ class GameplayCueGhost extends GameplayCueBase_1.GameplayCueBase {
     }
     D9u() {
         var t;
-        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(222))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
+        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(223))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
     }
 }
 exports.GameplayCueGhost = GameplayCueGhost;

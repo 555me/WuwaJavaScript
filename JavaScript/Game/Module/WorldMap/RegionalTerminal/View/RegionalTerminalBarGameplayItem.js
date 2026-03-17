@@ -28,12 +28,12 @@ class RegionalTerminalBarGameplayItem extends GridProxyAbstract_1.GridProxyAbstr
         this.Pe = t;
         var r = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalByGameplayId(this.Pe.Id),
             s = this.GetTexture(1);
-        s.SetChangeColor(t.GetLockState(), s.changeColor), this.SetTextureShowUntilLoaded(r.Icon, s), this.K8e(), this.e_f()
+        s.SetChangeColor(t.GetLockState(), s.changeColor), this.SetTextureShowUntilLoaded(r.Icon, s), this.K8e(), this.f_f()
     }
     OnBeforeDestroy() {
         this.Ovt()
     }
-    e_f() {
+    f_f() {
         this.GetItem(3)?.SetUIActive(ModelManager_1.ModelManager.RegionalTerminalModel.IsGameplayPin(this.Pe.Id)), this.GetItem(2)?.SetUIActive(this.Pe.GetLockState())
     }
     K8e() {

@@ -16,7 +16,7 @@ class LevelFlowFloaterUseSkillAction extends LevelFlowActionBase_1.LevelFlowActi
     }
     OnExecute() {
         var e, o, l = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity,
-            t = l.GetComponent(242);
+            t = l.GetComponent(243);
         t && t.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())) && e.Entity ? (o = e.Entity.GetComponent(42)) ? (o.BeginSkillAsync(this.wmo, {
             Reason: "LevelFlowUseSkillAction"
         }), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${e.Id} not found BaseSkillComponent`), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${t.VehicleEntity.Id} not found FollowerEntity`), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowFloaterUseSkillAction OnExecute entityId: ${l.Id} not found CharacterDriveVehicleComponent`), this.FinishExecute(!1))

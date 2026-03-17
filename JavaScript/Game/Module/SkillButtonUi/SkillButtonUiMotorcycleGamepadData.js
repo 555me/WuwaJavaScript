@@ -42,7 +42,7 @@ const Info_1 = require("../../../Core/Common/Info"),
     musicActionNames = [InputMappingsDefine_1.actionMappings.载具音乐上一首, InputMappingsDefine_1.actionMappings.载具音乐下一首, InputMappingsDefine_1.actionMappings.载具音乐播放暂停];
 class SkillButtonUiMotorcycleGamepadData extends SkillButtonUiGamepadDataBase_1.SkillButtonUiGamepadDataBase {
     constructor() {
-        super(...arguments), this.Byo = [], this.AllowChangeKeyReasonSet = new Set, this._oh = new Set, this.qyo = new Map, this.Gyo = new Map, this.xhf = new Map, this.jyo = !1, this.IsShowCombineButton = !1, this.Qyo = !1, this.Xyo = !1, this.ShootEnable = !1, this.CurStateTagId = 0, this.StateButtonTypeList = void 0, this.Iqa = new Map, this.MusicSubKeyList = []
+        super(...arguments), this.Byo = [], this.AllowChangeKeyReasonSet = new Set, this._oh = new Set, this.qyo = new Map, this.Gyo = new Map, this.Xhf = new Map, this.jyo = !1, this.IsShowCombineButton = !1, this.Qyo = !1, this.Xyo = !1, this.ShootEnable = !1, this.CurStateTagId = 0, this.StateButtonTypeList = void 0, this.Iqa = new Map, this.MusicSubKeyList = []
     }
     Init() {
         this.GamepadDataType = 1, this.jyo = !1, this.$yo(), this.Yyo(), this.SwitchInteractData.Init(1, InputMappingsDefine_1.actionMappings.载具探索工具), this.RefreshBaseConfigByUserSetting(), this.RefreshSwitchInteractOpen(!0), this.RefreshButtonData()
@@ -86,13 +86,13 @@ class SkillButtonUiMotorcycleGamepadData extends SkillButtonUiGamepadDataBase_1.
                 for ([n, a] of o) n === this.CombineButtonKey && this.ButtonKeyList.includes(a) && this.Gyo.set(a, l)
             }
         }
-        this.xhf.clear();
+        this.Xhf.clear();
         for (const m of initAxisNames) {
             var h = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(m);
             if (h)
                 for (let t = 0; t < 2; t++) {
                     var r, p = h.GetGamepadKeyByIndex(t);
-                    p && (r = axisToActionKey.get(p.KeyName) ?? p.KeyName) && this.ButtonKeyList.includes(r) && this.xhf.set(r, {
+                    p && (r = axisToActionKey.get(p.KeyName) ?? p.KeyName) && this.ButtonKeyList.includes(r) && this.Xhf.set(r, {
                         AxisName: m,
                         KeyName: r,
                         Scale: p.Scale
@@ -146,7 +146,7 @@ class SkillButtonUiMotorcycleGamepadData extends SkillButtonUiGamepadDataBase_1.
         t = this.ButtonKeyList[t];
         if (i = (e ? this.Gyo : this.qyo).get(t)) return actionNameToButtonTypeMap.get(i) || 0;
         if (!e) {
-            e = this.xhf.get(t);
+            e = this.Xhf.get(t);
             if (e) {
                 t = axisNameToButtonTypeMap.get(e.AxisName);
                 if (t) return 1 === e.Scale ? t[0] : t[1]
@@ -201,7 +201,7 @@ class SkillButtonUiMotorcycleGamepadData extends SkillButtonUiGamepadDataBase_1.
     rIo() {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (t?.Valid) {
-            var e = t.Entity.CheckGetComponent(217),
+            var e = t.Entity.CheckGetComponent(218),
                 t = (this.ShootEnable = e.HasTag(-1785184580), this.CurStateTagId = 0, this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData?.ButtonIndexConfig?.GamepadButtonTypeMap);
             if (t)
                 for (var [i, s] of t)

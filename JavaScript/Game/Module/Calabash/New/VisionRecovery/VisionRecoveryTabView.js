@@ -31,7 +31,7 @@ const UE = require("ue"),
     VisionRecoveryTabItem_1 = require("./VisionRecoveryTabItem");
 class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.cMt = [], this.mMt = [], this.dMt = [], this.CMt = void 0, this.Xvt = void 0, this.KSg = void 0, this.B7t = void 0, this.H3e = void 0, this.C3a = void 0, this.gMt = !1, this.fMt = !1, this.g3a = 1, this.p3a = CalabashDefine_1.VISION_RECOVERY_SLOT_MAX_NUM, this.f3a = 0, this.BO_ = 0, this.ebl = void 0, this.pMt = () => {
+        super(...arguments), this.cMt = [], this.mMt = [], this.dMt = [], this.CMt = void 0, this.Xvt = void 0, this.QSg = void 0, this.B7t = void 0, this.H3e = void 0, this.C3a = void 0, this.gMt = !1, this.fMt = !1, this.g3a = 1, this.p3a = CalabashDefine_1.VISION_RECOVERY_SLOT_MAX_NUM, this.f3a = 0, this.BO_ = 0, this.ebl = void 0, this.pMt = () => {
             this.CMt.SetActive(!1), this.CMt.UiViewSequence.RemoveSequenceFinishEvent("SwitchB", this.pMt)
         }, this.Rrh = e => {
             "Start" !== e && "ShowView" !== e && "Sle" !== e || UiLayer_1.UiLayer.SetShowMaskLayer("VisionRecoveryTabView", !0)
@@ -55,13 +55,13 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
                         this.M3a();
                         break;
                     case 1:
-                        this.XSg()
+                        this.KSg()
                 }
         }, this.RMt = e => {
             ModelManager_1.ModelManager.CalabashModel.HideVisionRecoveryConfirmBox = e
         }, this.M3a = () => {
-            this.g3a = 1, this.cMt = [], this.fMt ? this.SMt(this.mMt, this.cMt) : this.MMt(this.g3a), this.Zvt(this.cMt), this.S3a(this.cMt), this.u7a(), this.EMt(), this.YSg(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "VisionRecoveryTabView_Btn_RandomModel")
-        }, this.XSg = () => {
+            this.g3a = 1, this.cMt = [], this.fMt ? this.SMt(this.mMt, this.cMt) : this.MMt(this.g3a), this.Zvt(this.cMt), this.S3a(this.cMt), this.u7a(), this.EMt(), this.XSg(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "VisionRecoveryTabView_Btn_RandomModel"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "VisionRecoveryBatchStart")
+        }, this.KSg = () => {
             ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime <= 0 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomRecycle_Tips02") : UiManager_1.UiManager.IsViewOpen("VisionDirectionalFusionSelectTargetView") || UiManager_1.UiManager.OpenView("VisionDirectionalFusionSelectTargetView")
         }, this.E3a = () => {
             if (this.gMt)
@@ -81,15 +81,15 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
                         this.M3a();
                         break;
                     case 1:
-                        this.XSg()
+                        this.KSg()
                 }
         }, this.UMt = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
-        }, this.zSg = () => {
+        }, this.YSg = () => {
             var e = new VisionRecoveryTabItem_1.VisionRecoveryTabItem;
-            return e.OnClickToggleCallBack = this.JSg, e
-        }, this.JSg = (e, i) => {
-            this.ebl?.SetToggleStateForce(0, !1), this.ebl = i, this.BO_ = e, this.cMt = [], 0 === e ? (this.f3a = ConfigManager_1.ConfigManager.CalabashConfig.GetVisionBatchRecoveryMaxCount(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "VisionRecoveryTabView_Out_Btn_RandomModel"), this.GetItem(14).SetUIActive(!1)) : (i = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime, this.f3a = i * this.p3a, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "VisionRecoveryTabView_Out_Btn_AimModel"), this.GetItem(14).SetUIActive(!0)), this.Zvt(this.cMt), this.YSg(), this.UiViewSequence?.PlaySequence("Change")
+            return e.OnClickToggleCallBack = this.zSg, e
+        }, this.zSg = (e, i) => {
+            this.ebl?.SetToggleStateForce(0, !1), this.ebl = i, this.BO_ = e, this.cMt = [], 0 === e ? (this.f3a = ConfigManager_1.ConfigManager.CalabashConfig.GetVisionBatchRecoveryMaxCount(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "VisionRecoveryTabView_Out_Btn_RandomModel"), this.GetItem(14).SetUIActive(!1)) : (i = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime, this.f3a = i * this.p3a, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "VisionRecoveryTabView_Out_Btn_AimModel"), this.GetItem(14).SetUIActive(!0)), this.Zvt(this.cMt), this.XSg(), this.UiViewSequence?.PlaySequence("Change")
         }, this.AMt = e => {
             this.cMt = e, this.S3a(this.cMt)
         }, this.PMt = () => {
@@ -100,15 +100,15 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
             })
         }, this.y3a = e => {
             var i;
-            1 === this.BO_ && (i = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime, this.f3a = i * this.p3a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashQuitInternalView), UiManager_1.UiManager.OpenView("VisionRecoveryBatchResultView", e, () => {
-                this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList(), this.TMt(), this.Zvt(this.cMt), this.c7a(), this.xMt()
+            1 === this.BO_ && (i = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime, this.f3a = i * this.p3a), UiManager_1.UiManager.OpenView("VisionRecoveryBatchResultView", e, () => {
+                this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList(), this.TMt(), this.Zvt(this.cMt)
             })
         }, this.I3a = i => {
             var e, t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(i);
             void 0 !== t && (0 <= (e = this.cMt.findIndex(e => e.IncId === i)) && t.GetIsLock() && (this.cMt.splice(e, 1), this.S3a(this.cMt)), 0 <= (t = this.dMt.findIndex(e => e.GetUniqueId() === i))) && this.CMt.UpdatePartByIndex(t)
+        }, this.JSg = () => {
+            this.QSg?.RefreshItem(), this.XSg(), this.Wxg()
         }, this.ZSg = () => {
-            this.KSg?.RefreshItem(), this.YSg(), this.rBg()
-        }, this.eMg = () => {
             UiManager_1.UiManager.CloseView("CalabashRootView")
         }, this.BMt = e => {
             void 0 !== e && (this.dMt = e)
@@ -143,7 +143,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
     async OnBeforeStartAsync() {
         this.Xvt = new VisionRecoverySlotPanel_1.VisionRecoverySlotPanel(this.vMt, !0), await this.Xvt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.UMt), this.C3a = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.UMt), this.bMt(), this.CMt = new VisionRecoveryChoosePanel_1.VisionRecoveryChoosePanel, this.CMt.BindClickCloseCallBack(this.PMt), this.CMt.BindFilterSortRefresh(this.BMt), this.CMt.BindClickSelectAllToggleCallback(this.T3a);
         var e = this.GetItem(1);
-        await this.CMt.CreateByResourceIdAsync("UiItem_VisionRecoveryList", e), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11), this.zSg), this.KSg = new VisionRecoveryDirectionalFusionItem_1.VisionRecoveryDirectionalFusionItem, await this.KSg.CreateByActorAsync(this.GetItem(13).GetOwner())
+        await this.CMt.CreateByResourceIdAsync("UiItem_VisionRecoveryList", e), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11), this.YSg), this.QSg = new VisionRecoveryDirectionalFusionItem_1.VisionRecoveryDirectionalFusionItem, await this.QSg.CreateByActorAsync(this.GetItem(13).GetOwner())
     }
     OnStart() {
         ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup = 0, this.Zvt(this.cMt);
@@ -155,7 +155,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
         }), this.B7t?.GetRootUiItem()?.SetUIActive(i), ModelManager_1.ModelManager.PhantomBattleModel.RecordVisionRecoveryRedDot(!1), ModelManager_1.ModelManager.PhantomBattleModel.RecordVisionRecoveryAimRedDot(!1)
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRecoveryResult, this.wMt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRecoveryBatchResult, this.y3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectDirectionalFusionTarget, this.ZSg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomDirectRefiningWeeklyReset, this.eMg)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRecoveryResult, this.wMt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRecoveryBatchResult, this.y3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectDirectionalFusionTarget, this.JSg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomDirectRefiningWeeklyReset, this.ZSg)
     }
     OnBeforeShow() {
         this.gMt && this.SMt(this.mMt, this.cMt)
@@ -199,10 +199,10 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
         this.gMt || (this.gMt = !0, this.CMt.SetActive(!0), this.UiViewSequence.PlaySequence("SwitchA"), this.CMt.UiViewSequence.PlaySequence("SwitchA"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshCalabashTabShowState, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashEnterInternalView))
     }
     xMt() {
-        this.gMt && (this.gMt = !1, this.UiViewSequence.PlaySequence("SwitchB"), this.CMt.UiViewSequence.PlaySequence("SwitchB"), this.CMt.UiViewSequence.AddSequenceFinishEvent("SwitchB", this.pMt), this.KSg?.SetUiActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshCalabashTabShowState, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashQuitInternalView))
+        this.gMt && (this.gMt = !1, this.UiViewSequence.PlaySequence("SwitchB"), this.CMt.UiViewSequence.PlaySequence("SwitchB"), this.CMt.UiViewSequence.AddSequenceFinishEvent("SwitchB", this.pMt), this.QSg?.SetUiActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshCalabashTabShowState, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashQuitInternalView))
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRecoveryResult, this.wMt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRecoveryBatchResult, this.y3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectDirectionalFusionTarget, this.ZSg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomDirectRefiningWeeklyReset, this.eMg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRecoveryResult, this.wMt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRecoveryBatchResult, this.y3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectDirectionalFusionTarget, this.JSg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomDirectRefiningWeeklyReset, this.ZSg)
     }
     u7a() {
         this.UiViewSequence.StopPrevSequence(!1), this.GetItem(5).SetUIActive(!0), this.UiViewSequence.PlaySequence("BatchIn"), this.GetHorizontalLayout(11).RootUIComp.SetUIActive(!1)
@@ -216,7 +216,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
         if (void 0 !== this.ExtraParams) {
             switch (this.ExtraParams) {
                 case 2:
-                    this.XSg();
+                    this.KSg();
                     break;
                 case 1:
                     this.M3a()
@@ -283,12 +283,15 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
             s ? ((a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(s)).SetTextArgs(...r), a.FunctionMap.set(2, h), a.HasToggle = !0, a.ToggleText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemRecycleConfirmToggle_text"), a.SetToggleFunction(this.RMt), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a)) : h()
         }
     }
-    rBg() {
-        this.g3a = 2, this.cMt = [], this.fMt ? this.SMt(this.mMt, this.cMt) : this.MMt(this.g3a), this.Zvt(this.cMt), this.S3a(this.cMt), this.u7a(), this.EMt(), this.KSg?.SetUiActive(!0), this.KSg?.RefreshItem(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "VisionRecoveryTabView_Btn_AimModel")
+    Wxg() {
+        this.g3a = 2, this.cMt = [], this.fMt ? this.SMt(this.mMt, this.cMt) : this.MMt(this.g3a), this.Zvt(this.cMt), this.S3a(this.cMt), this.u7a(), this.EMt(), this.QSg?.SetUiActive(!0), this.QSg?.RefreshItem(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "VisionRecoveryTabView_Btn_AimModel"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "VisionRecoveryBatchStart")
     }
-    YSg() {
+    XSg() {
         for (const e of this.H3e?.GetLayoutItemList() ?? []) e.SetDirectionalFusionComponent(1 === this.BO_ ? -1 : 0);
         for (const i of this.C3a?.GetLayoutItemList() ?? []) i.SetDirectionalFusionComponent(1 === this.BO_ ? ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup : 0)
+    }
+    GetGuideUiItemAndUiItemForShowEx(e) {
+        return "Filter" === e[0] && (e = this.CMt.GetFilterToggleItem()) ? [e, e] : void 0
     }
 }
 exports.VisionRecoveryTabView = VisionRecoveryTabView;

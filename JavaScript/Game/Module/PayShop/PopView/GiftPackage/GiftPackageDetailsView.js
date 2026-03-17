@@ -115,7 +115,7 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
         this.xe && (i = this.GetItem(1), this.l4i === ItemDefines_1.EItemFunctionType.AutoOpenMonthCard ? this._4i = new GiftPackageMonthlyCardItem_1.GiftPackageMonthlyCardItem(this.xe, i) : this.l4i !== ItemDefines_1.EItemFunctionType.AutoOpenGift && this.l4i !== ItemDefines_1.EItemFunctionType.ManualOpenGift || (this._4i = new GiftPackageSupplyPackItem_1.GiftPackageSupplyPackItem(this.xe, i, this.Goods)), this._yl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this.uyl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this._yl?.SetActive(!0), this.uyl?.SetActive(!0))
     }
     OnBeforeShow() {
-        this._yl?.HidePackageViewElement(), this.myl(), this._yl?.Refresh(this.Goods, !1, 0), this.uyl?.Refresh(this.Goods, !1, 0), this.SetInteractionGroup(), this.P3i(), this.ITt(), this.kV_(), this.pK1(), this.qxg()
+        this._yl?.HidePackageViewElement(), this.myl(), this._yl?.Refresh(this.Goods, !1, 0), this.uyl?.Refresh(this.Goods, !1, 0), this.SetInteractionGroup(), this.P3i(), this.ITt(), this.kV_(), this.pK1(), this.EBg()
     }
     myl() {
         var i = ConfigManager_1.ConfigManager.PayShopConfig.GetMonthCardShopId();
@@ -137,7 +137,7 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
             r = this.Goods.GetAvailableCouponItem();
         !r || this.Goods.IsDirect() || !this.Goods.GetPriceData().Enough || this.Goods.GetIfNeedExtraLimitText() ? t.SetUIActive(!1) : (t.SetUIActive(!0), t = this.Goods.GetAvailableCouponDiscount(), i = this.Goods.GetPriceData().CurrencyId, i = `<texture=${ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(i)?.IconSmall??""},0.6/>`, LguiUtil_1.LguiUtil.SetLocalTextNew(s, "ItemInfo_50020_Tip", t, i), this.SetTextureByPath(r.GetConfig().IconSmall, e))
     }
-    qxg() {
+    EBg() {
         var i, t = this.GetItem(15),
             e = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetSingleActivityData();
         !e || (i = e.GoodsScoreMap?.get(this.GoodsData.Id) ?? 0) <= 0 ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.GetText(16).SetText(i.toString()), i = this.GetTexture(17), (e = e.ViewConfig?.ScoreIcon) && this.SetTextureByPath(e, i))

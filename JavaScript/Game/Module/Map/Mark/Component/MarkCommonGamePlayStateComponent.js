@@ -42,13 +42,14 @@ class MarkCommonGamePlayStateComponent extends MapComponent_1.MapComponent {
                 let e = ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayComplete(a, n);
                 a = this.ParentEntity.GetComponent(15)?.MapMarkConfig;
                 if (a && 29 === a.ObjectType)
-                    for (const i of a.AssociatedGameplayMarks) {
-                        var r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i);
-                        if (void 0 !== r && (e = e || ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayComplete(r.RelativeDungeonId, r.RelativeId))) break
+                    for (const r of a.AssociatedGameplayMarks) {
+                        var i = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r);
+                        if (void 0 !== i && (e = e || ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayComplete(i.RelativeDungeonId, i.RelativeId))) break
                     }
                 e && (t = 2)
             }
-            this.ParentEntity.GetComponent(10).GamePlayState = t
+            n = this.ParentEntity.GetComponent(10);
+            n.GamePlayState !== t && (n.GamePlayState = t, a = this.ParentEntity.GetComponent(15)?.Config?.MarkId) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, a)
         }
     }
     GetRelativeId() {

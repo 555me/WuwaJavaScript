@@ -4,44 +4,76 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ConvertShieldAttribute = void 0;
 const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../../../../../Manager/ModelManager"),
+    CombatLog_1 = require("../../../../../../Utils/CombatLog"),
     AbilityUtils_1 = require("../AbilityUtils"),
+    BaseBuffComponent_1 = require("../BaseBuffComponent"),
     CharacterAttributeTypes_1 = require("../CharacterAttributeTypes"),
     ExtraEffectBase_1 = require("./ExtraEffectBase");
 class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.UXo = void 0, this.AXo = 0, this.ine = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.PXo = 0, this.xXo = 0, this.wXo = 0, this.BXo = 0, this.bXo = 0, this.OQo = void 0, this.u$e = t => {
-            this.qXo(), this.GXo()
+        super(...arguments), this.UXo = void 0, this.AXo = 0, this.ine = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.PXo = 0, this.xXo = 0, this.wXo = 0, this.BXo = 0, this.bXo = 0, this.LHg = new Map, this.wHg = new Map, this.u$e = (t, e) => {
+            this.qXo(t), this.GXo(t)
+        }, this.yvi = () => {
+            var t = Array.from(this.wHg.keys()).map(t => t.Id);
+            for (const r of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !0)) {
+                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r)?.Entity;
+                e && this.PHg(e)
+            }
+            for (const h of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !1)) {
+                var i, s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(h)?.Entity;
+                s && ((i = this.wHg.get(s)) && EventSystem_1.EventSystem.RemoveWithTarget(s, EventDefine_1.EEventName.CharShieldChange, i), this.qXo(s), this.wHg.delete(s))
+            }
         }
     }
     InitParameters(t) {
-        var i = t.ExtraEffectParameters;
-        this.UXo = Number(i[0]), this.AXo = Number(i[1]), this.ine = Number(i[2]), this.PXo = Number(i[3]), this.xXo = Number(i[4]), this.wXo = Number(i[5]), this.BXo = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0), this.bXo = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2, this.Level, 0)
+        var e = t.ExtraEffectParameters;
+        this.UXo = Number(e[0]), this.AXo = Number(e[1]), this.ine = Number(e[2]), this.PXo = Number(e[3]), this.xXo = Number(e[4]), this.wXo = Number(e[5]), this.BXo = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0), this.bXo = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2, this.Level, 0)
     }
     OnExecute() {}
     OnCreated() {
-        EventSystem_1.EventSystem.AddWithTarget(this.OwnerEntity, EventDefine_1.EEventName.CharShieldChange, this.u$e), this.GXo()
+        var t = this.ExactOwnerEntity.CheckGetComponent(223);
+        for (const e of t?.GetTargetComponents(80) ?? []) this.PHg(e.Entity);
+        t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
     }
-    GXo() {
-        var e = this.UXo ? this.InstigatorEntity?.Entity : this.OwnerEntity;
-        if (e) {
-            var s, e = e.CheckGetComponent(80),
-                h = this.OwnerEntity?.CheckGetComponent(184),
-                e = e?.GetShieldValue(this.AXo) ?? 0;
-            let t = e >= this.xXo,
-                i = e;
-            0 < this.wXo && (i = Math.min(i, this.wXo));
-            e = (i = 0 < this.PXo && (s = h?.GetCurrentValue(this.PXo) ?? 0, t = e >= s * this.xXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 0 < this.wXo) ? Math.min(e, s * this.wXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) : i) * this.bXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + this.BXo;
-            t && 0 !== e && (this.OQo = h?.AddModifier(this.ine ?? 0, {
+    PHg(e) {
+        var t = t => {
+            this.u$e(e, t)
+        };
+        EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharShieldChange, t), this.wHg.set(e, t), this.GXo(e)
+    }
+    GXo(i) {
+        var s = this.UXo ? this.InstigatorEntity?.Entity : i;
+        if (s) {
+            var s = s.CheckGetComponent(80),
+                r = i?.CheckGetComponent(184),
+                s = s?.GetShieldValue(this.AXo) ?? 0;
+            let t = s >= this.xXo,
+                e = s;
+            0 < this.wXo && (e = Math.min(e, this.wXo));
+            var h, s = (e = 0 < this.PXo && (h = r?.GetCurrentValue(this.PXo) ?? 0, t = s >= h * this.xXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 0 < this.wXo) ? Math.min(s, h * this.wXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) : e) * this.bXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + this.BXo;
+            t && 0 !== s && (h = r?.AddModifier(this.ine ?? 0, {
                 Type: 0,
-                Value1: e
-            }))
+                Value1: s
+            }) ?? 0, this.LHg.set(i, h))
         }
     }
-    qXo() {
-        this.OQo && (this.UXo ? this.InstigatorEntity?.Entity : this.OwnerEntity) && ((this.OwnerEntity?.CheckGetComponent(184))?.RemoveModifier(this.ine ?? 0, this.OQo), this.OQo = void 0)
+    qXo(t) {
+        var e = this.LHg.get(t);
+        e && t && (t.CheckGetComponent(184)?.RemoveModifier(this.ine ?? 0, e), this.LHg.delete(t))
     }
     OnRemoved() {
-        this.OwnerEntity && EventSystem_1.EventSystem.RemoveWithTarget(this.OwnerEntity, EventDefine_1.EEventName.CharShieldChange, this.u$e), this.qXo()
+        var t = this.ExactOwnerEntity.CheckGetComponent(223);
+        for (const h of t?.GetTargetComponents(80) ?? []) {
+            var e = h.Entity,
+                i = this.wHg.get(e);
+            i && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharShieldChange, i), this.qXo(e), this.wHg.delete(e)
+        }
+        if (0 < this.wHg.size) {
+            CombatLog_1.CombatLog.Error("Buff", t?.Entity, "额外效果ConvertShieldAttribute有遗留的监听未释放");
+            for (var [s, r] of this.wHg) r && EventSystem_1.EventSystem.RemoveWithTarget(s, EventDefine_1.EEventName.CharShieldChange, r)
+        }
+        this.wHg.clear(), this.LHg.clear(), t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
     }
 }
 exports.ConvertShieldAttribute = ConvertShieldAttribute;

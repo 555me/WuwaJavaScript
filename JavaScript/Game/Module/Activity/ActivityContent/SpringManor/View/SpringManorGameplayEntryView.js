@@ -17,7 +17,7 @@ const UE = require("ue"),
     TICK_INTERVAL = 500;
 class SpringManorGameplayEntryView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.oVf = [], this.Qyi = void 0, this.j3 = 0, this.I5t = () => {
+        super(...arguments), this.n8f = [], this.Qyi = void 0, this.j3 = 0, this.I5t = () => {
             this.CloseMe()
         }
     }
@@ -36,10 +36,10 @@ class SpringManorGameplayEntryView extends UiTickViewBase_1.UiTickViewBase {
     async OnBeforeStartAsync() {
         var i = [],
             e = new FunctionItem(1),
-            e = (this.oVf.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), new FunctionItem(2)),
-            e = (this.oVf.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), new FunctionItem(7)),
-            e = (this.oVf.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new FunctionItem(8));
-        this.oVf.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(i)
+            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), new FunctionItem(2)),
+            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), new FunctionItem(7)),
+            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new FunctionItem(8));
+        this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(i)
     }
     OnBeforeShow() {
         this.PauseTimeDilation()
@@ -60,7 +60,7 @@ class SpringManorGameplayEntryView extends UiTickViewBase_1.UiTickViewBase {
         if (0 < this.j3) this.j3 -= i;
         else {
             this.j3 = TICK_INTERVAL;
-            for (const e of this.oVf) e.Refresh()
+            for (const e of this.n8f) e.Refresh()
         }
     }
 }
@@ -109,16 +109,16 @@ class FunctionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Refresh(), this._Bg()
+        this.Refresh(), this.Zxg()
     }
     OnBeforeDestroy() {
-        this.uBg()
+        this.eBg()
     }
-    _Bg() {
+    Zxg() {
         var i = ModelManager_1.ModelManager.SpringManorModel.GetGameplayData(this.w7t);
         this.l4e = i.GetRedDotName(), this.l4e ? RedDotController_1.RedDotController.BindRedDot(this.l4e, this.GetItem(9)) : this.GetItem(9)?.SetUIActive(!1)
     }
-    uBg() {
+    eBg() {
         this.l4e && RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(9))
     }
     Refresh() {

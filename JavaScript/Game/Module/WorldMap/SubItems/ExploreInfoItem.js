@@ -21,7 +21,7 @@ const UE = require("ue"),
     ExploreItem_1 = require("./ExploreItem");
 class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ExploreItem = new ExploreItem_1.ExploreItem, this.x3o = [], this.e2l = [], this.WorldMapUiEntity = void 0, this.ShowMode = 1, this.qfc = !1, this.P3o = !1, this.yzi = void 0, this.VAd = void 0, this.B4o = (t, e) => e.MapNoteConfig.Rank - t.MapNoteConfig.Rank, this.b4o = t => {
+        super(...arguments), this.ExploreItem = new ExploreItem_1.ExploreItem, this.x3o = [], this.e2l = [], this.WorldMapUiEntity = void 0, this.ShowMode = 0, this.qfc = !1, this.P3o = !1, this.yzi = void 0, this.VAd = void 0, this.B4o = (t, e) => e.MapNoteConfig.Rank - t.MapNoteConfig.Rank, this.b4o = t => {
             this.WorldMapUiEntity.QuickNavigateComponent.NavigateTo(t, 0, !0)
         }, this.jAd = () => {
             var t = MapNoteById_1.configMapNoteById.GetConfig(9);
@@ -55,7 +55,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
                         MapMarkId: ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew?.GetCycleConfig()?.MapMark
                     }
             }
-        }, this.yKa = () => this.e9f(10, MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID), this.WAd = () => this.e9f(2, MingSuDefine_1.MING_SU_POOL_CONFIG_ID), this.QAd = () => this.e9f(12, MingSuDefine_1.PUPU_VILLAGE_POOL_CONFIG_ID), this.yhm = () => this.e9f(15, MingSuDefine_1.PUPU_VILLAGE_QIQIU_POOL_CONFIG_ID), this.t9f = () => this.e9f(16, MingSuDefine_1.LAHAILUOSHENGXIA_POOL_CONFIG_ID), this.i9f = () => this.e9f(17, MingSuDefine_1.RILINGCOLLECT_POOL_CONFIG_ID), this.e9f = (t, e) => {
+        }, this.yKa = () => this.t9f(10, MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID), this.WAd = () => this.t9f(2, MingSuDefine_1.MING_SU_POOL_CONFIG_ID), this.QAd = () => this.t9f(12, MingSuDefine_1.PUPU_VILLAGE_POOL_CONFIG_ID), this.yhm = () => this.t9f(15, MingSuDefine_1.PUPU_VILLAGE_QIQIU_POOL_CONFIG_ID), this.i9f = () => this.t9f(16, MingSuDefine_1.LAHAILUOSHENGXIA_POOL_CONFIG_ID), this.r9f = () => this.t9f(17, MingSuDefine_1.RILINGCOLLECT_POOL_CONFIG_ID), this.t9f = (t, e) => {
             var i = MapNoteById_1.configMapNoteById.GetConfig(t);
             if (i && this.YYa(i)) {
                 var a, r = ModelManager_1.ModelManager.MingSuModel,
@@ -214,7 +214,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
         this.qfc !== t && (this.qfc = t, this.GetItem(5).SetUIActive(t))
     }
     A2l() {
-        return [this.WAd, this.KAd, this.XAd, this.N4o, this.O4o, this.uql, this.jAd, this.HAd, this.$Ad, this.yKa, this.QAd, this.yhm, this.t9f, this.i9f]
+        return [this.WAd, this.KAd, this.XAd, this.N4o, this.O4o, this.uql, this.jAd, this.HAd, this.$Ad, this.yKa, this.QAd, this.yhm, this.i9f, this.r9f]
     }
     D2l(t) {
         return !t.Disable && (0 === (t = t.ConditionId) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0))
@@ -301,7 +301,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
         t ? (this.XSm(), this.ExploreItem.SetActive(!0), this.ExploreItem.Update(t)) : this.ExploreItem.SetActive(!1)
     }
     XSm() {
-        this.SetUiActive(1 === this.ShowMode)
+        this.SetUiActive(0 === this.ShowMode)
     }
 }
 exports.ExploreInfoItem = ExploreInfoItem;

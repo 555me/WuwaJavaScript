@@ -23,7 +23,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         return "UiItem_GeneralPanel_Prefab"
     }
     async OnBeforeShowWorldMapSecondaryUiAsync(e) {
-        void 0 !== e.View && void 0 !== e.View.LoadingPromise && await e.View.LoadingPromise, await this.GJ1(e) || this.rmu(), this.UJc(e) || this.BJc();
+        void 0 !== e.View && void 0 !== e.View.LoadingPromise && await e.View.LoadingPromise, await this.GJ1(e) || this.rmu(), await this.D_C(e) || this.U_C(), this.UJc(e) || this.BJc();
         var i = e.MarkConfig;
         1 === i.RelativeType && e.IsGameplayHasReward() && await Promise.all([ControllerHolder_1.ControllerHolder.LevelPlayReportController.RequestLevelPlayRewardsAsync(i.RelativeDungeonId, i.RelativeId), this.CreateRewardItemBar()])
     }
@@ -34,7 +34,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         this.GetVerticalLayout(7).RootUIComp.SetUIActive(e)
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.LayoutContext.MarkItem = e, this.UpdateEnableFastMoveLayout(), this.UpdateMultiMap(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDownStateIcon(this.LayoutContext), this.UpdateTopRightIconActive(), this.UpdateDeliveryPropLayout() || this.UpdateMoraleFlagReward(e), 1 === e.MarkConfig.RelativeType && this.R3f(e)
+        this.LayoutContext.MarkItem = e, this.UpdateEnableFastMoveLayout(), this.UpdateMultiMap(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDownStateIcon(this.LayoutContext), this.UpdateTopRightIconActive(), this.UpdateDeliveryPropLayout() || this.UpdateMoraleFlagReward(e), 1 === e.MarkConfig.RelativeType && this.L3f(e)
     }
     UpdateMoraleFlagReward(e) {
         !e.IsMoraleFlag() || !(e = ModelManager_1.ModelManager.MoraleModel?.GetFlagDataByMarkId(e.MarkId)) || (e = e.Config.BoxRewardId) <= 0 || (this.hDu(!0), this.GetItem(8).SetUIActive(!0), this.RewardsView?.RebuildRewardsByData(this.GetItemListByDropId(e)), this.RewardsView?.SetTitleNewTxt("Morale_title_18"))
@@ -47,7 +47,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         var i = e.IsLowMoraleLv(),
             i = (this.MapMoraleWarnItem.SetActive(i), i && this.MapMoraleWarnItem.UpdateTitle("Morale_title_7"), e.HasBoxCanGet()),
             i = (this.GetItem(25).SetUIActive(i), this.GetText(30).ShowTextNew("Morale_title_9"), e.IsHighDifficultyChallenge());
-        return this.GetItem(45).SetUIActive(i), this.UiBgItem?.ShowMoraleBg(i), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, i), await this.CreateRewardItemBar(), !0
+        return this.GetItem(45).SetUIActive(i), this.UiBgItem?.ShowMoraleBg(i), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, i), !0
     }
     rmu() {
         WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, !1), this.GetItem(45).SetUIActive(!1), this.MapMoraleLvItem?.SetActive(!1), this.MapMoraleWarnItem?.SetActive(!1), this.UiBgItem?.ShowMoraleBg(!1)
@@ -66,11 +66,24 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         var r;
         i ? ((r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetNightMareShowReward(i.RewardIdCalabash)) ? (e.Refresh(r, t, !1, !1, a), e.SetUiActive(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 5, "读取不到奖励配置", ["兑换奖励ID", i.Id]), e.SetUiActive(!1)), this.hDu(!0)) : e.SetUiActive(!1)
     }
+    async D_C(e) {
+        if (!e.IsFlagChallengeFlag()) return !1;
+        var i = ModelManager_1.ModelManager.FlagChallengeModel?.GetFlagChallengeData(ModelManager_1.ModelManager.FlagChallengeBattleModel?.ActivityId ?? 0);
+        if (!i) return !1;
+        i = i.GetStrongholdDataByMarkId(e.MarkId);
+        if (!i) return !1;
+        this.MapMoraleLvItem ? this.MapMoraleLvItem?.SetActive(!0) : (this.MapMoraleLvItem = new MapMoraleLvItem_1.MapMoraleLvItem, await this.MapMoraleLvItem.Init(this.GetItem(43), "UiItem_MapTipMorale1"), this.MapMoraleWarnItem = new MapMoraleWarnItem_1.MapMoraleWarnItem, await this.MapMoraleWarnItem.Init(this.GetItem(44))), this.MapMoraleLvItem.UpdateData(i.GetMapFlagChallengeLvItemData());
+        e = i.IsLowLevel(), this.MapMoraleWarnItem.SetActive(e), e && this.MapMoraleWarnItem.UpdateTitle("Morale_32_MapIcon_LowLv_Tip"), this.GetItem(25).SetUIActive(!1), this.GetText(30).SetUIActive(!1), e = i.IsBossStronghold();
+        return this.GetItem(45).SetUIActive(e), this.UiBgItem?.ShowMoraleBg(e), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, e), !0
+    }
+    U_C() {
+        WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.SetTitleUseChangeColor(this.LayoutContext, !1), this.GetItem(45).SetUIActive(!1), this.MapMoraleLvItem?.SetActive(!1), this.MapMoraleWarnItem?.SetActive(!1), this.UiBgItem?.ShowMoraleBg(!1)
+    }
     async CreateRewardItemBar() {
         var e;
         this.RewardsView || (this.RewardsView = new RewardItemBar_1.RewardItemBar, e = this.GetItem(8).GetOwner(), await this.RewardsView.CreateThenShowByActorAsync(e))
     }
-    R3f(i) {
+    L3f(i) {
         var t = i.MarkConfig.RelativeId;
         if (ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(t)) {
             t = i.MarkItemEntity.GamePlay.GameplayDropPreviewItemList;

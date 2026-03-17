@@ -90,7 +90,7 @@ class HeadStateViewBase extends BattleVisibleChildView_1.BattleVisibleChildView 
     }
     async OnBeforeShowAsyncImplement() {
         var t = this.HeadStateData;
-        t && t.IsNormalMonster() && await this.LoadExtraItem((0, StateExtraFunction_1.getExtraItemParamsByCreatureData)(t.CreatureDataComponent))
+        t && t.IsNormalMonsterBar() && await this.LoadExtraItem((0, StateExtraFunction_1.getExtraItemParamsByCreatureData)(t.CreatureDataComponent))
     }
     OnBeforeShow() {
         !this.HeadStateData || this.IsActivated || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[HeadState] ActiveBeforeShow", ["EntityId", this.HeadStateData?.GetEntityId()], ["ComponentId", this.ComponentId]), this.ActiveBattleHeadState(this.HeadStateData), this.gka.RegisterTick(this), this.IsActivated = !0)

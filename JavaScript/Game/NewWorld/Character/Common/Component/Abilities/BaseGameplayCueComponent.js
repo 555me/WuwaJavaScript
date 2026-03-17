@@ -152,7 +152,7 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
     xJs(e) {
         var a = Protocol_1.Aki.Protocol.he_.create();
-        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(27122, this.GetEntityHandle().Entity, a)
+        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(25775, this.GetEntityHandle().Entity, a)
     }
     static GameplayCueNotify(e, a) {
         e = e?.GetComponent(21), a = MathUtils_1.MathUtils.LongToNumber(a.TJs);
@@ -209,5 +209,5 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
         e && 0 < e.CueConfig.Group && this.Eau.delete(e.CueConfig.Group)
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null), BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(238)], BaseGameplayCueComponent), exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null), BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(239)], BaseGameplayCueComponent), exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
 //# sourceMappingURL=BaseGameplayCueComponent.js.map

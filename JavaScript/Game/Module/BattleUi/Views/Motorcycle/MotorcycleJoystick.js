@@ -25,7 +25,7 @@ const UE = require("ue"),
     YAW_MAX = 30;
 class MotorcycleJoystick extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.H_t = void 0, this.ITa = void 0, this.TTa = void 0, this.Q_t = Vector2D_1.Vector2D.Create(0, 0), this.X_t = 0, this.Y_t = Vector_1.Vector.Create(), this.J_t = Vector_1.Vector.Create(0, 0, 0), this.TargetVector = Vector_1.Vector.Create(0, 0, 0), this.Z_t = Rotator_1.Rotator.Create(), this.IsDynamicJoystick = !1, this.LTa = 0, this.Atf = .5, this.Dtf = 200, this.JoystickTouchId = -1, this.eut = !1, this.R$e = void 0, this.tut = !1, this.aut = 0, this.DTa = !1, this.JoystickVisible = !1, this.fSg = 0, this.hut = t => {
+        super(...arguments), this.SPe = void 0, this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.H_t = void 0, this.ITa = void 0, this.TTa = void 0, this.Q_t = Vector2D_1.Vector2D.Create(0, 0), this.X_t = 0, this.Y_t = Vector_1.Vector.Create(), this.J_t = Vector_1.Vector.Create(0, 0, 0), this.TargetVector = Vector_1.Vector.Create(0, 0, 0), this.Z_t = Rotator_1.Rotator.Create(), this.IsDynamicJoystick = !1, this.LTa = 0, this.Atf = .5, this.Dtf = 200, this.JoystickTouchId = -1, this.eut = !1, this.R$e = void 0, this.tut = !1, this.aut = 0, this.DTa = !1, this.JoystickVisible = !1, this.gSg = 0, this.hut = t => {
             this.lut(t) && this.IsDynamicJoystick && this.tut && InputDistributeController_1.InputDistributeController.IsAllowFightMoveInput() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[摩托车]动态摇杆开始拖动立即响应输入", ["Position", this.Y_t]), this._ut(this.Y_t))
         }, this.uut = t => {
             this.lut(t)
@@ -113,10 +113,10 @@ class MotorcycleJoystick extends UiPanelBase_1.UiPanelBase {
     }
     xtf(t) {
         var i;
-        this.X_t !== t && (i = this.X_t, this.X_t = t, 1 === this.X_t ? this.gSg(7) : 2 === this.X_t ? this.gSg(5) : 1 === i ? this.gSg(8) : 2 === i && this.gSg(6))
+        this.X_t !== t && (i = this.X_t, this.X_t = t, 1 === this.X_t ? this.CSg(7) : 2 === this.X_t ? this.CSg(5) : 1 === i ? this.CSg(8) : 2 === i && this.CSg(6))
     }
-    gSg(t) {
-        0 < this.fSg && this.Eah.StopTweenAnim(this.fSg), this.fSg = t, this.Eah.PlayTweenAnim(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]摇杆播放Tween动画", ["", t])
+    CSg(t) {
+        0 < this.gSg && this.Eah.StopTweenAnim(this.gSg), this.gSg = t, this.Eah.PlayTweenAnim(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]摇杆播放Tween动画", ["", t])
     }
     Utf() {
         this.tut ? this.RootItem.SetAlpha(1) : this.IsDynamicJoystick ? this.RootItem.SetAlpha(0) : this.RootItem.SetAlpha(.5)

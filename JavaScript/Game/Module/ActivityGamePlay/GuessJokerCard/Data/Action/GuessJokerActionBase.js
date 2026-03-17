@@ -7,13 +7,13 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     GuessJokerUtils_1 = require("../../GuessJokerUtils");
 class GuessJokerActionBase {
     constructor() {
-        this.ActionId = 0, this.Done = !1, this.JRf = 0, this.Duration = 0, this.ActionId = GuessJokerActionBase.f_r++
+        this.ActionId = 0, this.Done = !1, this.ZRf = 0, this.Duration = 0, this.ActionId = GuessJokerActionBase.f_r++
     }
     Start() {
-        this.Done = !1, this.JRf = 0, this.OnAddEventListener(), this.OnStart(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerActionBase：Start", ["ActionType", this.constructor.name], ["ActionId", this.ActionId])
+        this.Done = !1, this.ZRf = 0, this.OnAddEventListener(), this.OnStart(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerActionBase：Start", ["ActionType", this.constructor.name], ["ActionId", this.ActionId])
     }
     Tick(s) {
-        this.Done || (this.OnTick(s), this.Duration <= 0) || (this.JRf += s, this.JRf >= this.Duration && (this.Done = !0))
+        this.Done || (this.OnTick(s), this.Duration <= 0) || (this.ZRf += s, this.ZRf >= this.Duration && (this.Done = !0))
     }
     Finish() {
         this.OnFinish(), this.OnRemoveEventListener(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerActionBase：Finish", ["ActionType", this.constructor.name], ["ActionId", this.ActionId])

@@ -7,14 +7,22 @@ const Log_1 = require("../../../Core/Common/Log"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
     LocalStorage_1 = require("../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
+    LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
+    ModelManager_1 = require("../../Manager/ModelManager"),
+    localToServerStorageKey = {
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot]: 8,
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot]: 7,
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSkin]: 2,
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot]: 12,
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot]: 6
+    };
 class NewFlagModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.DGi = new Map, this.RGi = new Array, this.xta = new Map, this.LoadNewFlagConfig = () => {
-            for (const t of [LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, LocalStorageDefine_1.ELocalStoragePlayerKey.CookerLevelKey, LocalStorageDefine_1.ELocalStoragePlayerKey.ForgingLevelKey, LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItem, LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItem, LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemUnlock, LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemChecked, LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingRoleUnlock, LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingQuestUnlock, LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem, LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem, LocalStorageDefine_1.ELocalStoragePlayerKey.RouletteAssemblyItemRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSkin, LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.DockyardListItemRead, LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, LocalStorageDefine_1.ELocalStoragePlayerKey.FishingHandBookItemRecord, LocalStorageDefine_1.ELocalStoragePlayerKey.FishingShipSkinRecord, LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot]) {
-                var e = LocalStorage_1.LocalStorage.GetPlayer(t),
+            for (const o of [LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, LocalStorageDefine_1.ELocalStoragePlayerKey.CookerLevelKey, LocalStorageDefine_1.ELocalStoragePlayerKey.ForgingLevelKey, LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItem, LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItem, LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemUnlock, LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemChecked, LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingRoleUnlock, LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingQuestUnlock, LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem, LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem, LocalStorageDefine_1.ELocalStoragePlayerKey.RouletteAssemblyItemRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSkin, LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot, LocalStorageDefine_1.ELocalStoragePlayerKey.DockyardListItemRead, LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, LocalStorageDefine_1.ELocalStoragePlayerKey.FishingHandBookItemRecord, LocalStorageDefine_1.ELocalStoragePlayerKey.FishingShipSkinRecord, LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot]) {
+                var e = LocalStorage_1.LocalStorage.GetPlayer(o),
                     e = new Set(e || void 0);
-                this.DGi.set(t, e), this.xta.set(t, !1)
+                this.DGi.set(o, e), this.xta.set(o, !1)
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLoadedNewFlagConfig)
         }, this.ClearNewFlag = () => {
@@ -34,25 +42,26 @@ class NewFlagModel extends ModelBase_1.ModelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo, this.LoadNewFlagConfig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LogOut, this.ClearNewFlag)
     }
     SaveNewFlagConfig(e) {
-        var t = this.DGi.get(e);
-        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有需要保存的New标签", ["System", e]), !1;
+        var o = this.DGi.get(e);
+        if (!o) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有需要保存的New标签", ["System", e]), !1;
+        if (localToServerStorageKey[e]) return !0;
         if (!this.xta.get(e)) return !1;
-        this.RGi.length = t.size;
-        let o = 0;
-        for (const a of t) this.RGi[o++] = a;
+        this.RGi.length = o.size;
+        let t = 0;
+        for (const a of o) this.RGi[t++] = a;
         return this.xta.set(e, !1), LocalStorage_1.LocalStorage.SetPlayer(e, this.RGi)
     }
-    AddNewFlag(e, t) {
-        var o = this.DGi.get(e);
-        return o ? (o.add(t), this.xta.set(e, !0), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法添加, 请检查是否初始化", ["System", e]), !1)
+    AddNewFlag(e, o) {
+        var t, a = this.DGi.get(e);
+        return a ? ((t = localToServerStorageKey[e]) ? ModelManager_1.ModelManager.ServerStorageModel.Get(t).Add(o) : (a.add(o), this.xta.set(e, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法添加, 请检查是否初始化", ["System", e]), !1)
     }
-    RemoveNewFlag(e, t) {
-        var o = this.DGi.get(e);
-        return o ? (o = o.delete(t), t = this.xta.get(e), this.xta.set(e, o || t), o) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法删除, 请检查是否初始化", ["System", e]), !1)
+    RemoveNewFlag(e, o) {
+        var t, a = this.DGi.get(e);
+        return a ? (t = localToServerStorageKey[e]) ? (ModelManager_1.ModelManager.ServerStorageModel.Get(t).Remove(o), !0) : (t = a.delete(o), a = this.xta.get(e), this.xta.set(e, t || a), t) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法删除, 请检查是否初始化", ["System", e]), !1)
     }
-    HasNewFlag(e, t) {
-        e = this.DGi.get(e);
-        return !!e && e.has(t)
+    HasNewFlag(e, o) {
+        var t = localToServerStorageKey[e];
+        return t ? ModelManager_1.ModelManager.ServerStorageModel.Get(t).Has(o) : !!(t = this.DGi.get(e)) && t.has(o)
     }
     GetNewFlagSet(e) {
         return this.DGi.get(e)

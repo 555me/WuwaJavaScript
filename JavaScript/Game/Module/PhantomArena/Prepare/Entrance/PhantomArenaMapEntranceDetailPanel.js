@@ -22,15 +22,15 @@ const UE = require("ue"),
     CardElementItem_1 = require("../../Common/CardItem/Item/CardElementItem");
 class PhantomArenaMapEntranceDetailPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Mli = void 0, this.H3e = void 0, this.Wpm = void 0, this.hyc = 0, this.$pt = void 0, this.fsf = 0, this.BaseCloseCallBack = void 0, this.gsf = void 0, this.K3t = e => {
+        super(...arguments), this.Mli = void 0, this.H3e = void 0, this.Wpm = void 0, this.hyc = 0, this.$pt = void 0, this.Psf = 0, this.BaseCloseCallBack = void 0, this.Asf = void 0, this.K3t = e => {
             "Close" === e && this.Gh_()
         }, this.Close = (e, t = !0) => {
-            this.gsf = e, this.fsf = 1, t ? this.$pt?.PlaySequence("Close") : this.Gh_()
+            this.Asf = e, this.Psf = 1, t ? this.$pt?.PlaySequence("Close") : this.Gh_()
         }, this.Awe = () => {
             this.Close()
         }, this.g5m = () => {
             var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc);
-            e ? 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc) ? this.MPf(e.TeleporterId, e.ReChallengeQuestId) : this.Bwf(e.TeleporterId, e.QuestId) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntranceDetailPanel:获取挑战信息失败", ["ChallengeId", this.hyc])
+            e ? 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc) ? this.EPf(e.TeleporterId, e.ReChallengeQuestId) : this.kwf(e.TeleporterId, e.QuestId) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntranceDetailPanel:获取挑战信息失败", ["ChallengeId", this.hyc])
         }, this.YCu = () => {
             UiManager_1.UiManager.ResetToBattleView()
         }, this.ru_ = () => {
@@ -93,19 +93,19 @@ class PhantomArenaMapEntranceDetailPanel extends UiPanelBase_1.UiPanelBase {
         }), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem()), this.$pt.BindOnEndSequenceEvent(this.K3t)
     }
     ShowPanel(e) {
-        this.SetActive(!0), this.$pt?.ReplaySequence("Start"), this.Refresh(e), this.fsf = 0, this.$pt?.IsSequenceInPlaying("Start") ? this.$pt?.ReplaySequence("Start") : this.$pt?.PlaySequence("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetWorldMapCursorButtonVisible, !1)
+        this.SetActive(!0), this.$pt?.ReplaySequence("Start"), this.Refresh(e), this.Psf = 0, this.$pt?.IsSequenceInPlaying("Start") ? this.$pt?.ReplaySequence("Start") : this.$pt?.PlaySequence("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetWorldMapCursorButtonVisible, !1)
     }
     Gh_() {
         this.SetActive(!1), this.m2e()
     }
     m2e() {
-        this.fsf = 2, this.BaseCloseCallBack?.(), this.gsf?.(), this.gsf = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetWorldMapCursorButtonVisible, !0)
+        this.Psf = 2, this.BaseCloseCallBack?.(), this.Asf?.(), this.Asf = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetWorldMapCursorButtonVisible, !0)
     }
-    Bwf(e, t) {
+    kwf(e, t) {
         var i = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
         1 !== i && 2 !== i || (ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(t, !0, 2), i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, i.Tree.BtType, i.Tree.TreeIncId)), ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(e, this.YCu)
     }
-    MPf(e, t) {
+    EPf(e, t) {
         var t = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
         1 === t || 2 === t ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(423)).FunctionMap.set(2, () => {
             ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(e, this.YCu)
@@ -114,17 +114,17 @@ class PhantomArenaMapEntranceDetailPanel extends UiPanelBase_1.UiPanelBase {
     Refresh(e) {
         this.hyc = e;
         var t, i, n = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e);
-        n ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), n.ChallengeName), this.GetText(2)?.SetText(n.NpcLevel.toString()), i = (t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(e)?.VCf ?? !0) ? n.NpcName : "PhantomBattle_1164", LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), i), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), n.NpcTitle), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(7), n.FieldInfoDesc), i = t ? n.NpcDesc : "PhantomBattle_1165", LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), i), t = n.Elements, this.Mli?.RefreshByData(t), 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(e) ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(13), "PhantomBattle_1155") : LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(13), "PhantomBattle_1154"), i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentRewardListByChallengeId(e), this.H3e?.RefreshByData(i), this.Kpm()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战信息失败", ["ChallengeId", e])
+        n ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), n.ChallengeName), this.GetText(2)?.SetText(n.NpcLevel.toString()), i = (t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(e)?.lpf ?? !0) ? n.NpcName : "PhantomBattle_1164", LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), i), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), n.NpcTitle), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(7), n.FieldInfoDesc), i = t ? n.NpcDesc : "PhantomBattle_1165", LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), i), t = n.Elements, this.Mli?.RefreshByData(t), 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(e) ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(13), "PhantomBattle_1155") : LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(13), "PhantomBattle_1154"), i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentRewardListByChallengeId(e), this.H3e?.RefreshByData(i), this.Kpm()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战信息失败", ["ChallengeId", e])
     }
     Kpm() {
         var e;
-        ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc) ? (e = 0 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc), this.Wpm?.SetUiActive(!1), this.GetButton(11)?.RootUIComp.SetUIActive(!0), e && this.Csf()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战配置失败", ["ChallengeId", this.hyc])
+        ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc) ? (e = 0 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc), this.Wpm?.SetUiActive(!1), this.GetButton(11)?.RootUIComp.SetUIActive(!0), e && this.Dsf()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战配置失败", ["ChallengeId", this.hyc])
     }
-    Csf() {
+    Dsf() {
         var e, t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc);
-        t ? (e = ConfigManager_1.ConfigManager.ConditionConfig?.GetGroupConditionIds(t.OpenConditionGroupId)) ? ((e = this.vsf(e)) && this.Wpm?.SetTextByTextId(e), this.Wpm?.SetUiActive(!0), this.Wpm?.SetButtonVisible(!0), this.GetButton(11)?.RootUIComp.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取条件组失败", ["OpenConditionGroupId", t.OpenConditionGroupId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战配置失败", ["ChallengeId", this.hyc])
+        t ? (e = ConfigManager_1.ConfigManager.ConditionConfig?.GetGroupConditionIds(t.OpenConditionGroupId)) ? ((e = this.xsf(e)) && this.Wpm?.SetTextByTextId(e), this.Wpm?.SetUiActive(!0), this.Wpm?.SetButtonVisible(!0), this.GetButton(11)?.RootUIComp.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取条件组失败", ["OpenConditionGroupId", t.OpenConditionGroupId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战配置失败", ["ChallengeId", this.hyc])
     }
-    vsf(e) {
+    xsf(e) {
         var t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(this.hyc);
         for (const i of e)
             if (!t?.qS_.includes(i)) return (ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionConfig(i))?.Description
@@ -133,13 +133,13 @@ class PhantomArenaMapEntranceDetailPanel extends UiPanelBase_1.UiPanelBase {
         this.Wpm = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, this.Wpm.ButtonCallBack = this.ru_, await this.Wpm.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())
     }
     get IsUiOpen() {
-        return 0 === this.fsf
+        return 0 === this.Psf
     }
     get IsUiCloseComplete() {
-        return 2 === this.fsf
+        return 2 === this.Psf
     }
     get IsUiClose() {
-        return 1 === this.fsf
+        return 1 === this.Psf
     }
 }
 exports.PhantomArenaMapEntranceDetailPanel = PhantomArenaMapEntranceDetailPanel;

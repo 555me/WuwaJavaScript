@@ -10,7 +10,7 @@ const UE = require("ue"),
     WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
 class WheelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnRoleSelect = void 0, this.Urf = void 0, this.adi = void 0, this.syf = 0, this.xrf = () => {
+        super(...arguments), this.OnRoleSelect = void 0, this.Urf = void 0, this.adi = void 0, this.Syf = 0, this.xrf = () => {
             var e = new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem;
             return e.SetToggleClickCallback(this.N8e), e
         }, this.N8e = e => {
@@ -27,7 +27,7 @@ class WheelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase {
             for (const a of e) t.includes(a.GetRoleId()) || (s = l.GetRoleEnergy(a.GetRoleId())) < 0 || (0 === s ? n : t).push(a.GetRoleId());
             t.push(...n);
             e = 0 < t.length;
-            this.Urf?.ContentItem?.SetUIActive(e), e && (this.syf = t[0], this.Urf.RefreshByData(t))
+            this.Urf?.ContentItem?.SetUIActive(e), e && (this.Syf = t[0], this.Urf.RefreshByData(t))
         }
     }
     OnRegisterComponent() {
@@ -46,7 +46,7 @@ class WheelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase {
         this.adi?.UpdateData(5, e)
     }
     GetFirstRoleId() {
-        return this.syf
+        return this.Syf
     }
     OnBeforeDestroy() {
         this.adi?.Destroy(), this.adi = void 0

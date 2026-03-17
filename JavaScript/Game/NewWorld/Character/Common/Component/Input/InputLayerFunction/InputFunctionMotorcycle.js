@@ -15,9 +15,9 @@ const Info_1 = require("../../../../../../../Core/Common/Info"),
 function visionSkill1Function(n, e = !1) {
     var o = Global_1.Global.BaseCharacter;
     if (o) {
-        o = ((o.CharacterActorComponent?.Entity)?.GetComponent(242))?.VehicleEntity;
+        o = ((o.CharacterActorComponent?.Entity)?.GetComponent(243))?.VehicleEntity;
         if (o) {
-            var l = o.GetComponent(217);
+            var l = o.GetComponent(218);
             if (l) {
                 var r = (0, InputFunctionCommon_1.createInputCommandFromDataTable)(o.Id, 7, 1);
                 if (r) return r;

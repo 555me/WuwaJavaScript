@@ -118,5 +118,5 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
         }, EACH_WAIT_ENTITY_OVER_TIME * t.length, !1)
     }
 };
-GodKingFrequencyControllerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(316)], GodKingFrequencyControllerComponent), exports.GodKingFrequencyControllerComponent = GodKingFrequencyControllerComponent;
+GodKingFrequencyControllerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(318)], GodKingFrequencyControllerComponent), exports.GodKingFrequencyControllerComponent = GodKingFrequencyControllerComponent;
 //# sourceMappingURL=GodKingFrequencyControllerComponent.js.map

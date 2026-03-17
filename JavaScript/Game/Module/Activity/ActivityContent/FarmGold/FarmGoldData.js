@@ -63,7 +63,7 @@ class FarmGoldLevelData {
     SaveDifficultyState() {
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, this.LOe, DIFFICULTYLOCALKEY, this.kwl, this.Fwl ?? 1)
     }
-    y7g() {
+    wjg() {
         var t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0, this.LOe, DIFFICULTYLOCALKEY, this.kwl);
         0 !== t && (this.Fwl = t)
     }
@@ -125,7 +125,7 @@ class FarmGoldLevelData {
         return 0 < this.GetInstanceConfig().MonsterPreview.length
     }
     Phrase(t, e, i) {
-        this.Xy = i, this.LOe = t, this.kwl = e.r6n, this.ae = e.Mps, this.IsOpen = e.Sps, this.Owl = e.Eps, this.Nwl = e.Gwl, this.y7g()
+        this.Xy = i, this.LOe = t, this.kwl = e.r6n, this.ae = e.Mps, this.IsOpen = e.Sps, this.Owl = e.Eps, this.Nwl = e.Gwl, this.wjg()
     }
 }
 exports.FarmGoldLevelData = FarmGoldLevelData;
@@ -175,17 +175,17 @@ class FarmGoldData extends ActivityData_1.ActivityBaseData {
         for (let t = 0; t < e.length; t++) {
             var i = e[t],
                 r = new FarmGoldLevelData,
-                i = (r.Phrase(this.Id, i, t), this.S7g(r, t), this.Hwl.push(r), this.bSn(r));
+                i = (r.Phrase(this.Id, i, t), this.Pjg(r, t), this.Hwl.push(r), this.bSn(r));
             this.LSn.push(i)
         }
     }
-    S7g(t, e) {
+    Pjg(t, e) {
         void 0 === t.GetSelectDifficult() && 0 < e && (e = this.GetLevelDataByIndex(e - 1)) && t.SetDifficult(e.GetSelectDifficult())
     }
     RestoreDifficultySettings() {
         for (let t = 0; t < this.Hwl.length; t++) {
             var e = this.Hwl[t];
-            this.S7g(e, t)
+            this.Pjg(e, t)
         }
     }
     RefreshLevelData(e) {

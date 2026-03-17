@@ -26,21 +26,21 @@ const UE = require("ue"),
     UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CaptionItem = void 0, this.tFe = void 0, this.bOe = void 0, this.wVl = void 0, this.QZt = -1, this.c3f = void 0, this.vZf = !0, this.m8t = void 0, this.u9g = !1, this.Yai = e => {
+        super(...arguments), this.CaptionItem = void 0, this.tFe = void 0, this.bOe = void 0, this.wVl = void 0, this.QZt = -1, this.d3f = void 0, this.yZf = !0, this.m8t = void 0, this.SQg = !1, this.Yai = e => {
             this.QZt = e, this.tFe.RefreshWithoutDataSync(), this.RefreshRoleSelect()
-        }, this.fDf = e => this.QZt === e, this.JGe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.uyi = () => {
+        }, this.gDf = e => this.QZt === e, this.JGe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.uyi = () => {
             var e = new DrinksRoleSelectItem_1.DrinksRoleSelectItem;
-            return e.IsSelectOnCb = this.fDf, e.OnToggleStateChangeFunction = this.Yai, e
+            return e.IsSelectOnCb = this.gDf, e.OnToggleStateChangeFunction = this.Yai, e
         }, this.J2i = () => {
             ModelManager_1.ModelManager.DrinksModel.GetSceneController().ShowNpc(), ModelManager_1.ModelManager.DrinksModel.EntityHideOnCloseInviteView(), UiManager_1.UiManager.ResetToBattleView()
         }, this.iGu = () => {
-            this.vZf = !1, UiLayer_1.UiLayer.SetShowMaskLayer("DrinksSelectRoleView", !0);
+            this.yZf = !1, UiLayer_1.UiLayer.SetShowMaskLayer("DrinksSelectRoleView", !0);
             var e = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(this.QZt),
                 i = this.OpenParam;
             ControllerHolder_1.ControllerHolder.DrinksController.SelectRoleAndPlaySeq(e.RoleId, i).then(e => {
-                this.u9g = e
+                this.SQg = e
             })
-        }, this.Azf = () => {
+        }, this.Dzf = () => {
             var e = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(this.QZt),
                 i = ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkMix(e.DrinksFavor),
                 t = ModelManager_1.ModelManager.DrinksModel.GetDrinksConfigById(i.MixArray[0]),
@@ -56,14 +56,14 @@ class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
                     IsGamePlay: !1
                 };
             UiManager_1.UiManager.OpenView("DrinksShowView", t)
-        }, this.W3g = () => {
+        }, this.w4g = () => {
             var e = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(this.QZt);
             ControllerHolder_1.ControllerHolder.DrinksController.RequestMixDrinkRoleReward(this.QZt, e.RoleId).then(e => {
                 e && this.jqe()
             })
         }, this.djo = () => {
             EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.djo), UiLayer_1.UiLayer.SetShowMaskLayer("DrinksSelectRoleView", !1)
-        }, this.MRf = () => {
+        }, this.ERf = () => {
             var e = [];
             for (const i of ConfigManager_1.ConfigManager.DrinksConfig.GetAllInvite()) e.push(i.Id);
             this.tFe.RefreshByData(e)
@@ -92,15 +92,15 @@ class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
             [18, UE.UIButtonComponent],
             [19, UE.UIItem]
         ], this.BtnBindInfo = [
-            [16, this.Azf],
-            [18, this.W3g]
+            [16, this.Dzf],
+            [18, this.w4g]
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotViewChange, this.djo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify, this.MRf), this.vZf = !0
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotViewChange, this.djo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify, this.ERf), this.yZf = !0
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify, this.MRf), this.vZf && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.djo)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify, this.ERf), this.yZf && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.djo)
     }
     async OnBeforeStartAsync() {
         this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.wVl.CreateThenShowByActorAsync(this.GetItem(15).GetOwner()), this.wVl.SetButtonVisible(!1), this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpBtnActive(!0), this.CaptionItem.SetHelpCallBack(() => {
@@ -110,13 +110,13 @@ class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
     OnStart() {
         this.m8t = new ButtonItem_1.ButtonItem(this.GetItem(14)), this.m8t.SetFunction(this.iGu), this.InitRoleSelect();
         var e = ModelManager_1.ModelManager.DrinksModel.GetCameraNameByLevelId(this.QZt);
-        this.c3f = e
+        this.d3f = e
     }
     OnBeforeShow() {
-        this.PauseTimeDilation(), ModelManager_1.ModelManager.DrinksModel.GetSceneController().HideNpc(), UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor(), this.MRf(), this.RefreshRoleSelect(!0), ModelManager_1.ModelManager.DrinksModel.EntityShowOnOpenInviteView()
+        this.PauseTimeDilation(), ModelManager_1.ModelManager.DrinksModel.GetSceneController().HideNpc(), UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor(), this.ERf(), this.RefreshRoleSelect(!0), ModelManager_1.ModelManager.DrinksModel.EntityShowOnOpenInviteView()
     }
     OnBeforeHide() {
-        this.u9g ? this.u9g = !1 : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.ResumeTimeDilation()
+        this.SQg ? this.SQg = !1 : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.ResumeTimeDilation()
     }
     PauseTimeDilation() {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("DrinksSelectRoleView")
@@ -132,11 +132,11 @@ class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
         var i = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(this.QZt),
             t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i.RoleId),
             n = ModelManager_1.ModelManager.DrinksModel.GetCameraNameByLevelId(this.QZt),
-            n = (this.c3f = n, e || this.m3f(), this.GetText(3).ShowTextNew(t.Name), ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkMix(i.DrinksFavor)),
+            n = (this.d3f = n, e || this.f3f(), this.GetText(3).ShowTextNew(t.Name), ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkMix(i.DrinksFavor)),
             e = ModelManager_1.ModelManager.DrinksModel.CheckLevelIsUnlock(this.QZt);
         let r = !1;
         var t = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetDrinksProgressMap(),
-            a = (e ? (a = t.get(i.RoleId), r = a?.MaxLike ?? !1, this.cBg()) : this.wVl.SetTextByTextId(i.LockTxt), this.GetText(6).changeColor),
+            a = (e ? (a = t.get(i.RoleId), r = a?.MaxLike ?? !1, this.tBg()) : this.wVl.SetTextByTextId(i.LockTxt), this.GetText(6).changeColor),
             a = (this.GetText(6)?.SetChangeColor(r, a), this.GetItem(8)?.SetUIActive(!r), this.GetTexture(9)?.SetUIActive(r), this.GetSprite(4)?.SetUIActive(!r), this.GetItem(5)?.SetUIActive(r), this.GetButton(16)?.RootUIComp.SetUIActive(r), this.m8t.SetUiActive(e), t.has(i.RoleId) ? "Drinks_Button_Next" : "Drinks_Button_First");
         this.m8t.SetLocalTextNew(a), this.wVl.SetUiActive(!e), r ? (this.SetTextureByPath(n.Icon, this.GetTexture(9)), this.GetText(6).ShowTextNew(n.Name), this.GetText(7).ShowTextNew(i.DrinksUnlock)) : (this.GetText(6).SetText("???"), this.GetText(7).ShowTextNew(i.DrinksLock)), this.jqe()
     }
@@ -145,7 +145,7 @@ class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
             i = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(this.QZt);
         let t = !1,
             n = !1;
-        e && (e = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetDrinksProgressMap().get(i.RoleId), t = e?.FirstPass ?? !1, n = e?.RewardGet ?? !1, this.cBg());
+        e && (e = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetDrinksProgressMap().get(i.RoleId), t = e?.FirstPass ?? !1, n = e?.RewardGet ?? !1, this.tBg());
         e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(i.FirstAward);
         this.GetSprite(12)?.SetUIActive(!t), this.GetItem(19)?.SetUIActive(t && !n), this.GetButton(18)?.RootUIComp.SetUIActive(t && !n), this.GetSprite(13)?.SetUIActive(n), this.bOe.RefreshByData(e, () => {
             this.bOe.GetScrollItemList().forEach(e => {
@@ -154,15 +154,15 @@ class DrinksSelectRoleView extends UiViewBase_1.UiViewBase {
         })
     }
     PushCameraHandle(e, i, t) {
-        this.c3f && UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(this.c3f, i, t)
+        this.d3f && UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(this.d3f, i, t)
     }
     PopCameraHandle(e, i, t, n) {
-        this.c3f && UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(this.c3f, i, t, n)
+        this.d3f && UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(this.d3f, i, t, n)
     }
-    m3f() {
-        this.c3f && UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(this.c3f)
+    f3f() {
+        this.d3f && UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(this.d3f)
     }
-    cBg() {
+    tBg() {
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DrinksUnlockLevelClicked);
         let i = !1;
         if (e && e.has(this.QZt) || (i = !0), e) {

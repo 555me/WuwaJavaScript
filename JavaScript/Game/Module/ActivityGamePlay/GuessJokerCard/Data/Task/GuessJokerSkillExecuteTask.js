@@ -29,16 +29,16 @@ class GuessJokerSkillExecuteTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
                         break
                     }
             }
-            this.Pe.xXm && this.Pe.xXm.Yru && ModelManager_1.ModelManager.GuessJokerGamePlayModel?.UpdateCardBelongPlayerType(this.Pe.xXm.Yru, 1), this.IsUseSkill ? this.D8g(e) : this.U8g()
+            this.Pe.xXm && this.Pe.xXm.Yru && ModelManager_1.ModelManager.GuessJokerGamePlayModel?.UpdateCardBelongPlayerType(this.Pe.xXm.Yru, 1), this.IsUseSkill ? this.R7g(e) : this.b7g()
         }
     }
-    D8g(e) {
+    R7g(e) {
         var s, t = ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView();
         t && (t.UpdateSkill(this.PlayerType), ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShouldPlaySkillEffect(this.SkillId) ? ((s = []).push(new GuessJokerPlotAction_1.GuessJokerPlotAction(this.PlayerType, 9, this.SkillId)), s.push(new GuessJokerPlotAction_1.GuessJokerPlotAction(GuessJokerUtils_1.GuessJokerUtils.GetOtherPlayerType(this.PlayerType), 9, this.SkillId)), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushPlotActions(s), t.PlaySkillEffect(this.SkillId, () => {
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "GuessJokerJokerReturn"), this.FinishTask()
         })) : (e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "GuessJokerJokerReturn"), this.FinishTask()))
     }
-    U8g() {
+    b7g() {
         var e;
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowPlayGiveUpSkillTip(this.SkillId) && (e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerSkill(this.SkillId)?.SkillName) && (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? e, GuessJokerController_1.GuessJokerController.OpenGuessJokerFloatTipsView("GuessJoker_NotUseSkill", [e])), this.FinishTask()
     }

@@ -88,7 +88,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         return this.CachedActorForward.Set(1, 0, 0), this.CachedActorRight.Set(0, 1, 0), this.CachedActorUp.Set(0, 0, 1), !0
     }
     OnStart() {
-        return this.MoveComp = this.Entity.GetComponent(48), this.VehicleMoveComp = this.Entity.GetComponent(249), this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), !0
+        return this.MoveComp = this.Entity.GetComponent(48), this.VehicleMoveComp = this.Entity.GetComponent(250), this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), !0
     }
     OnActivate() {
         this.ActorInternal.Kuro_SetRole(this.Orn ? 2 : 1), this.LastActorLocation.DeepCopy(this.ActorLocationProxy), this.ActorInternal.SetActorHiddenInGame(!this.DisableActorHandle.Empty), this.ActorInternal.SetActorEnableCollision(this.DisableCollisionHandle.Empty)
@@ -136,9 +136,9 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         return this.ActorLocationProxy.ToUeVector()
     }
     get ActorLocationProxy() {
-        return this.IsChangingLocation ? this.CachedDesiredActorLocation : (this.CachedLocationTime < Time_1.Time.Frame && this.ActorInternal?.IsValid() && (this.CachedLocationTime = Time_1.Time.Frame, this.Krn(!0), this.CachedActorLocation.FromUeVector(this.ActorInternal.D_K2_GetActorLocation()), this.Krn(!1)), this.CachedActorLocation)
+        return this.IsChangingLocation ? this.CachedDesiredActorLocation : (this.CachedLocationTime < Time_1.Time.Frame && this.ActorInternal?.IsValid() && (this.CachedLocationTime = Time_1.Time.Frame, this.SetCachedActorLocationWritable(!0), this.CachedActorLocation.FromUeVector(this.ActorInternal.D_K2_GetActorLocation()), this.SetCachedActorLocationWritable(!1)), this.CachedActorLocation)
     }
-    Krn(t) {
+    SetCachedActorLocationWritable(t) {
         GlobalData_1.GlobalData.IsPlayInEditor && (Object.defineProperty(this.CachedActorLocation.Tuple, "0", {
             writable: t
         }), Object.defineProperty(this.CachedActorLocation.Tuple, "1", {
@@ -343,7 +343,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         t ? this.Vrn && (this.Entity.GetComponent(122)?.EnableTickWithLog(this.Vrn, i), this.Vrn = void 0) : this.Vrn || (this.Vrn = this.Entity.GetComponent(122)?.DisableTickWithLog(i))
     }
     OnClear() {
-        return this.Krn(!0), this.CreatureDataInternal && (this.CreatureDataInternal.Reset(), this.CreatureDataInternal = void 0), this.DisableActorHandle.Clear(), this.DisableCollisionHandle.Clear(), this.ResetAllCachedTime(), !0
+        return this.SetCachedActorLocationWritable(!0), this.CreatureDataInternal && (this.CreatureDataInternal.Reset(), this.CreatureDataInternal = void 0), this.DisableActorHandle.Clear(), this.DisableCollisionHandle.Clear(), this.ResetAllCachedTime(), !0
     }
     GetSocketTransform(t) {
         return this.ActorTransform

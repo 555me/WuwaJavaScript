@@ -11,13 +11,13 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class VisionDirectionalFusionSelectTargetView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qc_ = void 0, this.jSg = 0, this.ebl = void 0, this.$Sg = () => {
+        super(...arguments), this.Qc_ = void 0, this.HSg = 0, this.ebl = void 0, this.jSg = () => {
             var e = new SelectTargetItem;
-            return e.OnClickToggleCallBack = this.WSg, e
+            return e.OnClickToggleCallBack = this.$Sg, e
         }, this.Pwe = () => {
-            ModelManager_1.ModelManager.CalabashModel.SetDirectionalFusionTargetFetter(this.jSg), this.CloseMe()
-        }, this.WSg = (e, i) => {
-            e <= 0 ? (this.jSg = e, this.ZGe()) : this.jSg !== e && (this.ebl?.SetToggleStateForce(0), this.ebl = i, this.jSg = e, this.ZGe())
+            ModelManager_1.ModelManager.CalabashModel.SetDirectionalFusionTargetFetter(this.HSg), this.CloseMe()
+        }, this.$Sg = (e, i) => {
+            e <= 0 ? (this.HSg = e, this.ZGe()) : this.HSg !== e && (this.ebl?.SetToggleStateForce(0), this.ebl = i, this.HSg = e, this.ZGe())
         }
     }
     OnRegisterComponent() {
@@ -29,7 +29,7 @@ class VisionDirectionalFusionSelectTargetView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.Qc_ = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.$Sg);
+        this.Qc_ = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.jSg);
         var e = [];
         for (const i of ConfigManager_1.ConfigManager.CalabashConfig.GetPhantomDirectRefiningAll() ?? []) e.push(i.FetterGroup);
         e.sort((e, i) => {
@@ -43,14 +43,14 @@ class VisionDirectionalFusionSelectTargetView extends UiViewBase_1.UiViewBase {
         })
     }
     ZGe() {
-        this.GetButton(1).SetSelfInteractive(0 < this.jSg)
+        this.GetButton(1).SetSelfInteractive(0 < this.HSg)
     }
 }
 exports.VisionDirectionalFusionSelectTargetView = VisionDirectionalFusionSelectTargetView;
 class SelectTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.QSg = 0, this.OnClickToggleCallBack = void 0, this.kqe = e => {
-            1 === e ? this.OnClickToggleCallBack?.(this.QSg, this.GetExtendToggle(1)) : this.OnClickToggleCallBack?.(0, this.GetExtendToggle(1))
+        super(...arguments), this.WSg = 0, this.OnClickToggleCallBack = void 0, this.kqe = e => {
+            1 === e ? this.OnClickToggleCallBack?.(this.WSg, this.GetExtendToggle(1)) : this.OnClickToggleCallBack?.(0, this.GetExtendToggle(1))
         }
     }
     OnRegisterComponent() {
@@ -63,11 +63,11 @@ class SelectTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, i, t) {
-        this.QSg = e;
-        var e = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(this.QSg),
+        this.WSg = e;
+        var e = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(this.WSg),
             e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArrayWithoutCost4(e),
-            s = this.QSg === ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup,
-            e = (e <= 0 ? this.GetExtendToggle(1).SetToggleState(2) : this.GetExtendToggle(1).SetToggleState(s ? 1 : 0, !0), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.QSg));
+            s = this.WSg === ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup,
+            e = (e <= 0 ? this.GetExtendToggle(1).SetToggleState(2) : this.GetExtendToggle(1).SetToggleState(s ? 1 : 0, !0), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.WSg));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.FetterGroupName), this.SetTextureByPath(e.FetterElementPath, this.GetTexture(2))
     }
 }

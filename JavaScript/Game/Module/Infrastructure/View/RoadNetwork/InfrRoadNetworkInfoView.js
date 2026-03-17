@@ -9,8 +9,8 @@ const UE = require("ue"),
     InfrMaterialsDeliveryInfoPanel_1 = require("../MaterialsDelivery/InfrMaterialsDeliveryInfoPanel");
 class InfrRoadNetworkInfoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LSc = new InfrMaterialsDeliveryInfoPanel_1.InfrMaterialsDeliveryInfoPanel, this.rEf = void 0, this.i6m = e => {
-            this.ePf(e)
+        super(...arguments), this.LSc = new InfrMaterialsDeliveryInfoPanel_1.InfrMaterialsDeliveryInfoPanel, this.CEf = void 0, this.i6m = e => {
+            this.tPf(e)
         }
     }
     OnRegisterComponent() {
@@ -31,15 +31,15 @@ class InfrRoadNetworkInfoView extends UiViewBase_1.UiViewBase {
         await this.LSc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner(), this.OpenParam.InfoParam)
     }
     OnStart() {
-        this.ePf(this.OpenParam)
+        this.tPf(this.OpenParam)
     }
-    ePf(e) {
-        this.rEf = e.CloseCb, this.LSc.SetClickBtnBuildCb(e.BuildCb), this.LSc.SetClickCaptionCloseBtnCb(() => {
-            this.oEf()
+    tPf(e) {
+        this.CEf = e.CloseCb, this.LSc.SetClickBtnBuildCb(e.BuildCb), this.LSc.SetClickCaptionCloseBtnCb(() => {
+            this.pEf()
         }), this.LSc.Refresh(e.InfoParam)
     }
-    async oEf() {
-        await this.CloseMeAsync(), this.rEf?.()
+    async pEf() {
+        await this.CloseMeAsync(), this.CEf?.()
     }
 }
 exports.InfrRoadNetworkInfoView = InfrRoadNetworkInfoView;

@@ -52,11 +52,17 @@ class SceneTeamItem {
         return !t || !(t = t.GetComponent(15)) || t.IsDead()
     }
     CanGoBattle() {
-        var t;
-        return this.EntityHandle ? this.IsDead() ? 4 : (t = this.EntityHandle.Entity.CheckGetComponent(217)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
+        var t, e = this.EntityHandle?.Entity;
+        return e ? e.GetComponent(0)?.GetRemoveState() ? 5 : !(t = e.GetComponent(15)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(218)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
     }
-    CanControl() {
-        return !this.IsDead() && !this.IsAutoRole()
+    CanControl(t = !1) {
+        var e = this.EntityHandle?.Entity;
+        if (!e) return !1;
+        if (!t) {
+            t = e.GetComponent(15);
+            if (!t || t.IsDead()) return !1
+        }
+        return !this.zZa
     }
     SetRemoteIsControl(t) {
         this.Qpo = t

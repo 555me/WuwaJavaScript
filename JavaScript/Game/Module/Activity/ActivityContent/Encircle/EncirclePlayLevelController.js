@@ -16,25 +16,25 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     EncircleUtils_1 = require("./EncircleUtils");
 class EncirclePlayLevelController {
     constructor() {
-        this.JUg = new EncirclePlayDataManager_1.EncirclePlayDataManager, this.abg = {
+        this.rxg = new EncirclePlayDataManager_1.EncirclePlayDataManager, this.hbg = {
             [0]: 1,
             1: 2,
             2: 3,
             3: 0
-        }, this.hbg = {
+        }, this.lbg = {
             [0]: () => {
-                this.lbg()
-            },
-            1: () => {
                 this._bg()
             },
-            2: () => {
+            1: () => {
                 this.ubg()
             },
-            3: () => {
+            2: () => {
                 this.cbg()
+            },
+            3: () => {
+                this.dbg()
             }
-        }, this.G2e = 0, this.KDo = 0, this.CGg = 0, this.jv1 = 0, this._Dt = 0, this.hyc = 0, this.zUg = 0, this.F2g = -1, this.v7g = !1
+        }, this.G2e = 0, this.KDo = 0, this.XGg = 0, this.jv1 = 0, this._Dt = 0, this.hyc = 0, this.oxg = 0, this.gqg = -1, this.Ljg = !1
     }
     static GetInstance() {
         return this.Me || (this.Me = new EncirclePlayLevelController), this.Me
@@ -46,40 +46,40 @@ class EncirclePlayLevelController {
         return this.jv1
     }
     GetGmLog() {
-        return this.v7g
+        return this.Ljg
     }
     GetTotalRound() {
-        return this.jv1 + this.zUg
+        return this.jv1 + this.oxg
     }
     SetGmLog(e) {
-        this.v7g = e
+        this.Ljg = e
     }
-    mbg() {
-        var e = this.abg[this.G2e];
-        return void 0 !== e && (this.G2e = e, this.fbg(), !0)
+    fbg() {
+        var e = this.hbg[this.G2e];
+        return void 0 !== e && (this.G2e = e, this.gbg(), !0)
     }
-    gbg(e, t) {
-        return !!this.JUg.CheckCanAddObstacle(e, t) && (this.JUg.AddObstacle(e, t), !0)
+    Cbg(e, t) {
+        return !!this.rxg.CheckCanAddObstacle(e, t) && (this.rxg.AddObstacle(e, t), !0)
     }
     ClickMapItem(e, t) {
-        return 0 === this.G2e && !!this.gbg(e, t) && (this.IncreaseRound(), this.mbg(), !0)
+        return 0 === this.G2e && !!this.Cbg(e, t) && (this.IncreaseRound(), this.fbg(), !0)
     }
-    Cbg() {
+    pbg() {
         var e, t = ConfigManager_1.ConfigManager.ActivityEncircleConfig?.GetEncircleGroup(this._Dt);
         if (!t.ReduceDiffCnt) return !1;
         let i = !1,
             r = 0;
         for (let e = this.KDo; e < t.ReduceDiffCnt.length; e++) {
             var s = t.ReduceDiffCnt[e];
-            this.CGg >= s && (r = e + 1, i = !0)
+            this.XGg >= s && (r = e + 1, i = !0)
         }
         return i && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(437)).FunctionMap.set(1, () => {
-            this.pbg()
+            this.vbg()
         }), e.FunctionMap.set(2, () => {
             this.KDo = r;
-            var e = Protocol_1.Aki.Protocol.Xvg.create();
+            var e = Protocol_1.Aki.Protocol.Yvg.create();
             e.e8n = this.hyc, ActivityEncircleController_1.ActivityEncircleController.SendEnterRequest(e, () => {
-                this.pbg()
+                this.vbg()
             })
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)), i
     }
@@ -87,10 +87,10 @@ class EncirclePlayLevelController {
         return this.hyc
     }
     GetLimitWallByPosKey(e) {
-        return this.JUg.GetLimitWall(e)
+        return this.rxg.GetLimitWall(e)
     }
     EnterPlay(e, t) {
-        var i = Protocol_1.Aki.Protocol.Xvg.create();
+        var i = Protocol_1.Aki.Protocol.Yvg.create();
         i.e8n = t, ActivityEncircleController_1.ActivityEncircleController.SendEnterRequest(i, () => {
             this.x3t(e, t)
         })
@@ -98,26 +98,26 @@ class EncirclePlayLevelController {
     x3t(e, t) {
         this._Dt = e, this.hyc = t, this.KDo = 0, this.ClearMap();
         e = {
-            Hexes: this.JUg.InitHexMap(t),
-            Height: this.JUg.GetMapHeight(),
-            Width: this.JUg.GetMapWidth()
+            Hexes: this.rxg.InitHexMap(t),
+            Height: this.rxg.GetMapHeight(),
+            Width: this.rxg.GetMapWidth()
         };
         UiManager_1.UiManager.OpenView("EncirclePlayView", e, () => {
             this.TryShowMonsterMoveEffect()
         })
     }
     ClearMap() {
-        this.G2e = 0, this.jv1 = 0, this.CGg = 0, this.zUg = 0, this.F2g = TimeUtil_1.TimeUtil.GetServerTime(), this.JUg.Clear()
+        this.G2e = 0, this.jv1 = 0, this.XGg = 0, this.oxg = 0, this.gqg = TimeUtil_1.TimeUtil.GetServerTime(), this.rxg.Clear()
     }
-    fbg() {
-        var e = this.hbg[this.G2e];
+    gbg() {
+        var e = this.lbg[this.G2e];
         e && e()
     }
-    lbg() {
+    _bg() {
         this.TryShowMonsterMoveEffect()
     }
     TryShowMonsterMoveEffect() {
-        this.JUg.TryShowMonsterMoveEffect()
+        this.rxg.TryShowMonsterMoveEffect()
     }
     ShowItemMoveEffect(e, t) {
         var i = UiManager_1.UiManager.GetViewByName("EncirclePlayView");
@@ -129,97 +129,97 @@ class EncirclePlayLevelController {
         e && e.SetCurrentStepText(this.jv1)
     }
     IncreaseDifficultyRound() {
-        this.zUg += 1;
+        this.oxg += 1;
         var e = UiManager_1.UiManager.GetViewByName("EncirclePlayView");
-        e && e.SetDifficultyStepTxt(this.zUg)
+        e && e.SetDifficultyStepTxt(this.oxg)
     }
     ExecuteWin() {
-        this.Sbg()
+        this.Mbg()
     }
-    Mbg() {
+    Ebg() {
         const e = new RewardData_1.RewardData;
         var t = {
             ViewName: "EncircleResultView",
             IsSuccess: !1,
             Type: 1,
-            Score: this.jv1 + this.zUg
+            Score: this.jv1 + this.oxg
         };
-        e.SetRewardInfo(t), ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.N2g(0), () => {
+        e.SetRewardInfo(t), ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.Cqg(0), () => {
             UiManager_1.UiManager.OpenView("EncircleResultView", e)
         })
     }
-    dPg() {
+    pPg() {
         var e = new RewardData_1.RewardData,
             t = {
                 ViewName: "EncircleResultView",
                 IsSuccess: !0,
                 Type: 1,
-                Score: this.jv1 + this.zUg,
+                Score: this.jv1 + this.oxg,
                 RecordScore: ActivityEncircleController_1.ActivityEncircleController.GetEncircleData().GetChallengeRecord(this.hyc)
             };
         e.SetRewardInfo(t), UiManager_1.UiManager.OpenView("EncircleResultView", e)
     }
-    Sbg() {
+    Mbg() {
         var e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        e && e.CheckChallengeComplete(this.hyc) && this.dPg(), ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.N2g(1), () => {
+        e && e.CheckChallengeComplete(this.hyc) && this.pPg(), ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.Cqg(1), () => {
             this.ClearMap()
         })
     }
     SetAllMonsterDead() {
         var e = UiManager_1.UiManager.GetViewByName("EncirclePlayView");
-        e && e.SetAllMonsterDead(this.JUg.GetAllMonsterId())
+        e && e.SetAllMonsterDead(this.rxg.GetAllMonsterId())
     }
     CloseEncircle() {
-        ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.N2g(2), () => {
+        ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.Cqg(2), () => {
             UiManager_1.UiManager.CloseView("EncirclePlayView")
         })
     }
     ResetEncircle() {
-        var e = Protocol_1.Aki.Protocol.Xvg.create();
+        var e = Protocol_1.Aki.Protocol.Yvg.create();
         e.e8n = this.hyc, ActivityEncircleController_1.ActivityEncircleController.SendEnterRequest(e, () => {
-            this.CGg += 1, this.Cbg() || this.pbg()
+            this.XGg += 1, this.pbg() || this.vbg()
         })
     }
-    pbg() {
-        this.G2e = 0, this.jv1 = 0, this.zUg = 0, this.F2g = TimeUtil_1.TimeUtil.GetServerTime(), this.JUg.Clear();
-        var e = this.JUg.InitHexMap(this.hyc);
+    vbg() {
+        this.G2e = 0, this.jv1 = 0, this.oxg = 0, this.gqg = TimeUtil_1.TimeUtil.GetServerTime(), this.rxg.Clear();
+        var e = this.rxg.InitHexMap(this.hyc);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EncircleReset, e), this.TryShowMonsterMoveEffect()
     }
     ChangeViewMapType(e, t, i) {
         var r = UiManager_1.UiManager.GetViewByName("EncirclePlayView");
         r && r.ChangeEncircleMap(e, t, i)
     }
-    _bg() {
-        this.JUg.TryMoveMonster() || this.SetAllMonsterDead()
-    }
     ubg() {
-        this.Ebg(), this.Ibg() ? this.Mbg() : this.mbg()
+        this.rxg.TryMoveMonster() || this.SetAllMonsterDead()
+    }
+    cbg() {
+        this.Ibg(), this.Tbg() ? this.Ebg() : this.fbg()
     }
     TryPushMoveToNextState() {
-        1 === this.G2e && this.mbg()
+        1 === this.G2e && this.fbg()
     }
     SetMonsterDead(e) {
         var t = UiManager_1.UiManager.GetViewByName("EncirclePlayView");
         t && t.SetMonsterDead(e)
     }
-    cbg() {
-        this.mbg()
+    dbg() {
+        this.fbg()
     }
-    Ibg() {
-        return this.JUg.CheckMonsterEscape()
+    Tbg() {
+        return this.rxg.CheckMonsterEscape()
     }
     GetNextState() {
-        return this.abg[this.G2e]
+        return this.hbg[this.G2e]
     }
-    Ebg() {
-        this.JUg.PushWallLimit()
+    Ibg() {
+        this.rxg.PushWallLimit()
     }
     CheckIsBoundary(e) {
-        return this.JUg.CheckIsBoundary(e)
+        return this.rxg.CheckIsBoundary(e)
     }
-    N2g(e) {
-        var t = Protocol_1.Aki.Protocol.zvg.create();
-        return t.e8n = this.hyc, t.sT_ = this.jv1 + this.zUg, t.j7n = e, t.Hkg = 0 < this.KDo, t.jkg = TimeUtil_1.TimeUtil.GetServerTime() - this.F2g, t
+    Cqg(e) {
+        var t = Protocol_1.Aki.Protocol.Jvg.create();
+        return t.e8n = this.hyc, t.sT_ = this.jv1 + this.oxg, t.j7n = e, t.Ykg = 0 < this.KDo, t.Jkg = TimeUtil_1.TimeUtil.GetServerTime() - this.gqg, t
     }
 }
 exports.EncirclePlayLevelController = EncirclePlayLevelController;

@@ -17,8 +17,8 @@ const UE = require("ue"),
     PayShopTagItem_1 = require("./PayShopTagItem");
 class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.d3i = !1, this.C3i = !1, this.Pe = void 0, this.g3i = void 0, this.f3i = !1, this.p3i = 0, this.v3i = !1, this.M3i = "", this.E3i = 0, this.S3i = !1, this.y3i = !1, this.I3i = !1, this.T3i = !1, this.L3i = !1, this.D3i = !0, this.K71 = !1, this.RMa = void 0, this.WIf = void 0, this.jbe = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击商品", ["Id", this.Pe.GetGoodsData().Id]), ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe, this.WIf), this.RMa && this.RMa(this, this.Pe)
+        super(...arguments), this.d3i = !1, this.C3i = !1, this.Pe = void 0, this.g3i = void 0, this.f3i = !1, this.p3i = 0, this.v3i = !1, this.M3i = "", this.E3i = 0, this.S3i = !1, this.y3i = !1, this.I3i = !1, this.T3i = !1, this.L3i = !1, this.D3i = !0, this.K71 = !1, this.RMa = void 0, this.ETf = void 0, this.jbe = () => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击商品", ["Id", this.Pe.GetGoodsData().Id]), ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe, this.ETf), this.RMa && this.RMa(this, this.Pe)
         }, this.R3i = () => {
             if (this.Pe && this.IsUiActiveInHierarchy()) {
                 let t = !1;
@@ -179,7 +179,7 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetItem(17).SetUIActive(t)
     }
     SetExchangeExtraData(t) {
-        this.WIf = t
+        this.ETf = t
     }
     SetExtraFunction(t) {
         this.RMa = t

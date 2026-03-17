@@ -11,7 +11,7 @@ class TsAnimNotifyVehicleBounce extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, s) {
         var e = e.GetOwner();
-        return e instanceof TsBaseVehicle_1.default && !!(e = e.VehicleActorComponent?.Entity?.GetComponent(275)) && (e.StartBounce({
+        return e instanceof TsBaseVehicle_1.default && !!(e = e.VehicleActorComponent?.Entity?.GetComponent(277)) && (e.StartBounce({
             Time: this.Time,
             Height: this.Height,
             CurvePath: this.MotionCurve?.ToAssetPathName() ?? ""

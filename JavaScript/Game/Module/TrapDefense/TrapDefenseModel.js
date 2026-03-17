@@ -157,7 +157,11 @@ class TrapDefenseModel extends ModelBase_1.ModelBase {
         this.ViewModelMonster.SetSelectLevelData(e), this.ViewModelMonster.SetJumpTabType(t), this.ViewModelMonster.SetIsInstance(i), UiManager_1.UiManager.OpenView("TrapDefenseMonsterView")
     }
     OpenViewKeySetting() {
-        Info_1.Info.IsInTouch() ? ControllerHolder_1.ControllerHolder.TouchUiEditController.OpenCommonTouchUiEditView(1) : UiManager_1.UiManager.OpenView("CommonKeySettingView", 1)
+        var e;
+        Info_1.Info.IsInTouch() ? ControllerHolder_1.ControllerHolder.TouchUiEditController.OpenCommonTouchUiEditView(1) : (e = {
+            Type: 1,
+            BgSourceId: "T_FightEditBg"
+        }, UiManager_1.UiManager.OpenView("CommonKeySettingView", e))
     }
     OpenViewLimitReward() {
         UiManager_1.UiManager.OpenView("TrapDefenseRewardView")

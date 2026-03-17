@@ -3,8 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhotographTab = void 0;
 const UE = require("ue"),
-    LocalStorage_1 = require("../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class PhotographTab extends UiPanelBase_1.UiPanelBase {
     OnRegisterComponent() {
@@ -16,8 +15,8 @@ class PhotographTab extends UiPanelBase_1.UiPanelBase {
         this.RefreshRedDot()
     }
     RefreshRedDot() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterRedPoint, !0);
-        this.GetItem(1)?.SetUIActive(e)
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(21);
+        this.GetItem(1)?.SetUIActive(e.Get() ?? !0)
     }
 }
 exports.PhotographTab = PhotographTab;

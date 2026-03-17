@@ -30,19 +30,19 @@ class StickerParams {
 }
 class DecorationItem {
     constructor(t, o) {
-        this.ParentMesh = t, this.Index = o, this.yen = void 0, this.d4g = 0, this.yen = t.GetOwner().AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, new UE.Transform, !1, new UE.FName("Dec" + o.toString())), this.yen.SetComponentTickEnabled(!1), this.yen.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)
+        this.ParentMesh = t, this.Index = o, this.yen = void 0, this.Y4g = 0, this.yen = t.GetOwner().AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, new UE.Transform, !1, new UE.FName("Dec" + o.toString())), this.yen.SetComponentTickEnabled(!1), this.yen.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)
     }
     SetDecorationId(o) {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "Equip Decoration", ["Index", this.Index], ["From", this.d4g], ["To", o]), this.d4g !== o) {
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "Equip Decoration", ["Index", this.Index], ["From", this.Y4g], ["To", o]), this.Y4g !== o) {
             if (!this.yen) return !1;
-            if (0 === (this.d4g = o)) this.yen.SetSkeletalMesh(void 0), this.yen.SetComponentTickEnabled(!1);
+            if (0 === (this.Y4g = o)) this.yen.SetSkeletalMesh(void 0), this.yen.SetComponentTickEnabled(!1);
             else {
                 var t = MotorDecorationsById_1.configMotorDecorationsById.GetConfig(o);
                 if (!t?.ModelId) return Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 6, "Equip Decoration Error. 缺失Excel配置", ["Id", o]), this.yen.SetSkeletalMesh(void 0), this.yen.SetComponentTickEnabled(!1), !1;
                 const e = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(29, t.ModelId.toString());
                 if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 6, "Equip Decoration Error. 缺失DT配置", ["Id", o], ["DecConfigId", t.ModelId]), this.yen.SetSkeletalMesh(void 0), this.yen.SetComponentTickEnabled(!1), !1;
                 ResourceSystem_1.ResourceSystem.LoadAsync(e.SkeletalMesh.ToAssetPathName(), UE.SkeletalMesh, t => {
-                    this.d4g === o && (this.yen.SetSkeletalMesh(t), this.yen.SetComponentTickEnabled(!0), e.SetMasterFollow && (this.yen.SetMasterPoseComponent(this.ParentMesh, !0), this.yen.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)), this.yen.SetMasterPoseComponent(void 0, !1), e.AnimBlueprint && ResourceSystem_1.ResourceSystem.LoadAsync(e.AnimBlueprint.ToAssetPathName(), UE.Class, t => {
+                    this.Y4g === o && (this.yen.SetSkeletalMesh(t), this.yen.SetComponentTickEnabled(!0), e.SetMasterFollow && (this.yen.SetMasterPoseComponent(this.ParentMesh, !0), this.yen.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)), this.yen.SetMasterPoseComponent(void 0, !1), e.AnimBlueprint && ResourceSystem_1.ResourceSystem.LoadAsync(e.AnimBlueprint.ToAssetPathName(), UE.Class, t => {
                         this.yen.SetAnimClass(t)
                     }), 0 < e.AttachSocket.Num() ? this.yen.K2_AttachToComponent(this.ParentMesh, e.AttachSocket.Get(0), 0, 0, 0, !1) : this.yen.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1), 0 < e.AttachTrans.Num() ? tmpTrans.FromUeTransform(e.AttachTrans.Get(0)) : (tmpTrans.SetLocation(Vector_1.Vector.ZeroVectorProxy), tmpTrans.SetRotation(Quat_1.Quat.IdentityProxy), tmpTrans.SetLocation(Vector_1.Vector.OneVectorProxy)), this.yen.D_K2_SetRelativeTransform(tmpTrans.ToUeTransform(), !1, void 0, !1))
                 })
@@ -56,11 +56,11 @@ let MotorcycleOutlookComponent = class MotorcycleOutlookComponent extends Entity
         super(...arguments), this.SkelMeshComp = void 0, this.CurrentDecoration = new Array, this.CurrentStickers = new Array, this.CharRenderComp = void 0
     }
     OnStart() {
-        var t = this.Entity.GetComponent(247);
+        var t = this.Entity.GetComponent(248);
         return t && (this.SkelMeshComp = t.Actor.Mesh, this.CharRenderComp = t.Actor.CharRenderingComponent, Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "EquipMotor OnStart"), this.EquipMotor(t.CreatureData.MotorOutlookInfo)), !0
     }
     EquipMotor(t) {
-        return this.EquipDecoration(t?.Evg), this.EquipMotorSticker(t?.Ipf)
+        return this.EquipDecoration(t?.Tvg), this.EquipMotorSticker(t?.Gpf)
     }
     EquipDecoration(t) {
         var o = t ?? [];
@@ -86,5 +86,5 @@ let MotorcycleOutlookComponent = class MotorcycleOutlookComponent extends Entity
         return !0
     }
 };
-MotorcycleOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(270)], MotorcycleOutlookComponent), exports.MotorcycleOutlookComponent = MotorcycleOutlookComponent;
+MotorcycleOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(271)], MotorcycleOutlookComponent), exports.MotorcycleOutlookComponent = MotorcycleOutlookComponent;
 //# sourceMappingURL=MotorcycleOutlookComponent.js.map

@@ -51,7 +51,7 @@ class BattleEntityChildView extends BattleChildView_1.BattleChildView {
             for (var [i, s] of this.GYe) e.RemoveListener(i, s)
     }
     ListenForTagCountChanged(e, i, s) {
-        e = e.GetComponent(217);
+        e = e.GetComponent(218);
         if (e) {
             let t = void 0;
             "number" == typeof i ? t = i : "string" == typeof i && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i));
@@ -66,7 +66,7 @@ class BattleEntityChildView extends BattleChildView_1.BattleChildView {
         }
     }
     ListenForTagSignificantChanged(t, e, i) {
-        var t = t.GetComponent(217);
+        var t = t.GetComponent(218);
         t && (t = t.ListenForTagAddOrRemove(e, i), this.i$e.push(t))
     }
     ListenForTagAddNewOrRemovedWithTag(t, e, i, s) {

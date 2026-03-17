@@ -6,10 +6,12 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
     HeadIconEnergyBarCommon_1 = require("./HeadIconEnergyBarCommon"),
     HeadIconEnergyBarFuLuoLuo_1 = require("./HeadIconEnergyBarFuLuoLuo"),
     HeadIconEnergyBarJiaBeiLiNa_1 = require("./HeadIconEnergyBarJiaBeiLiNa"),
+    HeadIconEnergyBarXigelika_1 = require("./HeadIconEnergyBarXigelika"),
     energyBarClassMap = new Map([
         [0, HeadIconEnergyBarCommon_1.HeadIconEnergyBarCommon],
         [1, HeadIconEnergyBarFuLuoLuo_1.HeadIconEnergyBarFuLuoLuo],
-        [2, HeadIconEnergyBarJiaBeiLiNa_1.HeadIconEnergyBarJiaBeiLiNa]
+        [2, HeadIconEnergyBarJiaBeiLiNa_1.HeadIconEnergyBarJiaBeiLiNa],
+        [3, HeadIconEnergyBarXigelika_1.HeadIconEnergyBarXigelika]
     ]);
 class FormationHeadIconEnergyBar {
     constructor() {
@@ -22,9 +24,9 @@ class FormationHeadIconEnergyBar {
         var a = this.hdt.get(e);
         a ? (this.hdt.delete(e), a.Destroy()) : this.Qn1.delete(e)
     }
-    InitData(e, a, r, o) {
-        var n, i = r?.EntityHandle?.Id;
-        i && !this.Qn1.has(i) && (this.hdt.has(i) ? this.RefreshVisible(i, r.IsCurEntity, o) : (n = r.HeadIconEnergyBarConfig) && (a = a.PlayerId === ModelManager_1.ModelManager.PlayerInfoModel.GetId(), n.FormationVisible || a) ? (a = 0 <= o ? this.Wn1[o] : this.Wn1[0], this.cdt(a, r, i, n), this.RefreshVisible(i, r.IsCurEntity)) : this.Qn1.add(i))
+    InitData(e, a, r, n) {
+        var i, o = r?.EntityHandle?.Id;
+        o && !this.Qn1.has(o) && (this.hdt.has(o) ? this.RefreshVisible(o, r.IsCurEntity, n) : (i = r.HeadIconEnergyBarConfig) && (a = a.PlayerId === ModelManager_1.ModelManager.PlayerInfoModel.GetId(), i.FormationVisible || a) ? (a = 0 <= n ? this.Wn1[n] : this.Wn1[0], this.cdt(a, r, o, i), this.RefreshVisible(o, r.IsCurEntity)) : this.Qn1.add(o))
     }
     RefreshVisible(e, a, r = -1) {
         e && (e = this.hdt.get(e)) && (a ? e.SetVisible(!1, 1) : (e.SetVisible(!0, 1), 0 <= r && (a = this.Wn1[r]) && e.ChangeParent(a)))
@@ -36,9 +38,9 @@ class FormationHeadIconEnergyBar {
     Tick(e) {
         for (const a of this.hdt.values()) a.Tick(e)
     }
-    cdt(e, a, r, o) {
-        var n = new(energyBarClassMap.get(o.Type) ?? HeadIconEnergyBarCommon_1.HeadIconEnergyBarCommon);
-        n.InitData(a, o), this.hdt.set(r, n), n.InitByPath(e, o.PrefabPath), n.SetVisible(!0, 0)
+    cdt(e, a, r, n) {
+        var i = new(energyBarClassMap.get(n.Type) ?? HeadIconEnergyBarCommon_1.HeadIconEnergyBarCommon);
+        i.InitData(a, n), this.hdt.set(r, i), i.InitByPath(e, n.PrefabPath), i.SetVisible(!0, 0)
     }
 }
 exports.FormationHeadIconEnergyBar = FormationHeadIconEnergyBar;

@@ -49,7 +49,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase {
         e?.Valid && e.Entity ? this.ExecuteEntityLivingStatus(e.Entity, t) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 19, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", ["CreatureDataId", t.s5n])
     }
     static d0r(t) {
-        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(203)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
+        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(204)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
     }
     static _0r(t) {
         t = t.Entity.GetComponent(1)?.Owner;

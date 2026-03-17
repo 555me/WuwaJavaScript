@@ -24,15 +24,15 @@ class LevelEventSendAiEvent extends LevelGeneralBase_1.LevelEventBase {
     }
     fRe(e) {
         var t, n, e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
-        e?.Valid ? e.Entity.GetComponent(50) ? (t = (e = e.Entity.GetComponent(217))?.HasTag(393622611), n = e?.HasTag(276015887), this.vRe(e), !t && n ? e?.AddTag(379545977) : e?.AddTag(1900394806), e?.AddTag(351576188)) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "Entity不合法，缺少CharacterAiComponent") : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "对象Entity不合法")
+        e?.Valid ? e.Entity.GetComponent(50) ? (t = (e = e.Entity.GetComponent(218))?.HasTag(393622611), n = e?.HasTag(276015887), this.vRe(e), !t && n ? e?.AddTag(379545977) : e?.AddTag(1900394806), e?.AddTag(351576188)) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "Entity不合法，缺少CharacterAiComponent") : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "对象Entity不合法")
     }
     pRe(e) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
-        e?.Valid ? e.Entity.GetComponent(50) ? (e = e.Entity.GetComponent(217), this.vRe(e), Math.random() < .5 ? e?.AddTag(393622611) : e?.AddTag(276015887), e?.AddTag(351576188)) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "Entity不合法，缺少CharacterAiComponent") : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "对象Entity不合法")
+        e?.Valid ? e.Entity.GetComponent(50) ? (e = e.Entity.GetComponent(218), this.vRe(e), Math.random() < .5 ? e?.AddTag(393622611) : e?.AddTag(276015887), e?.AddTag(351576188)) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "Entity不合法，缺少CharacterAiComponent") : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "对象Entity不合法")
     }
     gRe(e) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
-        e?.Valid ? e.Entity.GetComponent(50) ? (e = e.Entity.GetComponent(217), this.vRe(e), e?.AddTag(502364103), e?.AddTag(351576188)) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "Entity不合法，缺少CharacterAiComponent") : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "对象Entity不合法")
+        e?.Valid ? e.Entity.GetComponent(50) ? (e = e.Entity.GetComponent(218), this.vRe(e), e?.AddTag(502364103), e?.AddTag(351576188)) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "Entity不合法，缺少CharacterAiComponent") : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "对象Entity不合法")
     }
     vRe(e) {
         e?.Valid && (e.RemoveTag(502364103), e.RemoveTag(393622611), e.RemoveTag(276015887), e.RemoveTag(1900394806), e.RemoveTag(379545977))

@@ -9,7 +9,7 @@ const UE = require("ue"),
     GRID_COUNT = 8;
 class PhantomInteractRouletteTipsPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Iwf = []
+        super(...arguments), this.Twf = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,15 +26,15 @@ class PhantomInteractRouletteTipsPanel extends UiPanelBase_1.UiPanelBase {
             var i = new PhantomGridItem,
                 r = LguiUtil_1.LguiUtil.CopyItem(t, s),
                 r = i.CreateByActorAsync(r.GetOwner());
-            a.push(r), this.Iwf.push(i)
+            a.push(r), this.Twf.push(i)
         }
         await Promise.all(a);
-        for (const e of this.Iwf) e.SetUiActive(!0)
+        for (const e of this.Twf) e.SetUiActive(!0)
     }
     Refresh() {
         var t = ModelManager_1.ModelManager.PhantomInteractModel;
-        for (let e = 0; e < this.Iwf.length; e++) {
-            var s = this.Iwf[e],
+        for (let e = 0; e < this.Twf.length; e++) {
+            var s = this.Twf[e],
                 a = t.InteractInfoData.EquippedVisionData[e],
                 a = t.InteractInfoData.GridItemDataMap.get(a.MonsterId);
             s.SetIcon(a?.IconPath)

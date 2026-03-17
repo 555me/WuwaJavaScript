@@ -9,7 +9,7 @@ const UE = require("ue"),
 class CombineMeshTool {
     static LoadDaConfig(t, i, e, s) {
         var o;
-        t && e && s && (o = UE.KuroMaterialControllerComponent.AddOrGetMaterialControllerComponentFromActor(t)) && (this.PKo(e, s), this.xKo(t, i, e, s.Skel_Hair, s, o), this.wKo(t, i, e, s.Skel_Face, s, o), 1 === s.NpcSetupType ? (this.BKo(t, i, e, s.Skel_BodyUp, s, o), this.bKo(t, i, e, s.Skel_BodyDown, s, o)) : this.qKo(t, i, e, s.Skel_Body, s, o), this.GKo(t, e, s.Hook_Arm, s.Hook_Arm_Socket, s, o), this.GKo(t, e, s.Hook_Back, s.Hook_Back_Socket, s, o), this.GKo(t, e, s.Hook_Leg, s.Hook_Leg_Socket, s, o), this.GKo(t, e, s.Hook_Waist, s.Hook_Waist_Socket, s, o), this.GKo(t, e, s.Hook_Weapon, s.Hook_Weapon_Socket, s, o), this.GKo(t, e, s.Hook_Head, s.Hook_Head_Socket, s, o), o.UpdateEffects())
+        t && e && s && (o = UE.KuroMaterialControllerComponent.AddOrGetMaterialControllerComponentFromActor(t)) && (this.PKo(e, s), this.xKo(t, i, e, s.Skel_Hair, s, o), this.wKo(t, i, e, s.Skel_Face, s, o), 1 === s.NpcSetupType ? (this.BKo(t, i, e, s.Skel_BodyUp, s, o), this.bKo(t, i, e, s.Skel_BodyDown, s, o)) : this.qKo(t, i, e, s.Skel_Body, s, o), this.GKo(t, e, s.Hook_Arm, s.Hook_Arm_Socket, s, o), this.GKo(t, e, s.Hook_Back, s.Hook_Back_Socket, s, o), this.GKo(t, e, s.Hook_Leg, s.Hook_Leg_Socket, s, o), this.GKo(t, e, s.Hook_Waist, s.Hook_Waist_Socket, s, o), this.GKo(t, e, s.Hook_Weapon, s.Hook_Weapon_Socket, s, o), this.GKo(t, e, s.Hook_Head, s.Hook_Head_Socket, s, o), this.NdC(t, e, i, s.ChildParts, s, o), this.VdC(e, s.HideParentBoneNames), o.UpdateEffects())
     }
     static PKo(t, i) {
         t.SetSkeletalMesh(void 0), t.SetVisibility(!0, !1), t.bRenderInMainPass = !1, t.CastShadow = !0, ObjectUtils_1.ObjectUtils.IsValid(i.Skel_Main) && t.SetSkeletalMesh(i.Skel_Main, !0)
@@ -110,11 +110,34 @@ class CombineMeshTool {
                     if (l && (this.qKm(l, c), a.AddSkeletalMeshComponent(l, h), U) && 0 < U.Num())
                         for (let t = 0; t < U.Num(); t++) {
                             var v = U.Get(t),
-                                E = v.SlotID,
+                                f = v.SlotID,
                                 v = v.Material;
-                            v && v.IsValid() && a.SetBaseMaterialByIndex(v, h, E)
+                            v && v.IsValid() && a.SetBaseMaterialByIndex(v, h, f)
                         }
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "目标不存在挂点", ["Actor", e.GetName()], ["Socket", h])
+    }
+    static NdC(e, s, o, h, r, a) {
+        if (h && 0 !== h.Num())
+            for (let t = 0, i = h.Num(); t < i; t++) {
+                var l = h.Get(t),
+                    n = l.Mesh,
+                    _ = l.MaterialInfos,
+                    l = this.NKo(r, e, o, s, n, this.HdC, !1, t);
+                if (l) {
+                    l.bAllowBoneVisibilityStatesDifferentWithMaster = !0, s.bRequireHiddenBonesCalculation = !0, a.AddSkeletalMeshComponent(l, void 0);
+                    var c = a.GetSkeletalMeshComponentBodyName(l);
+                    if (_ && 0 < _.Num())
+                        for (let t = 0; t < _.Num(); t++) {
+                            var U = _.Get(t),
+                                v = U.SlotID,
+                                U = U.Material;
+                            U && U.IsValid() && a.SetBaseMaterialByIndex(U, c, v)
+                        }
+                }
+            }
+    }
+    static VdC(i, e) {
+        for (let t = 0; t < e.Num(); ++t) i.HideBoneByName(e.Get(t), 0)
     }
     static SetFace(t, i) {
         var e = UE.KuroMaterialControllerComponent.AddOrGetMaterialControllerComponentFromActor(t);
@@ -125,5 +148,5 @@ class CombineMeshTool {
         let e = t.toString();
         return i < 10 && (e += "0"), new UE.FName(e + i.toString())
     }
-}(exports.CombineMeshTool = CombineMeshTool).OKo = new UE.FName("PartMeshComp"), CombineMeshTool.KKo = new UE.FName("5BaseColorTint"), CombineMeshTool.QKo = new UE.FName("1BaseColorTint"), CombineMeshTool.XKo = new UE.FName("2BaseColorTint"), CombineMeshTool.VKo = new UE.FName("Face"), CombineMeshTool.kKo = new UE.FName("Hair"), CombineMeshTool.WKo = new UE.FName("Body"), CombineMeshTool.HKo = new UE.FName("BodyUp"), CombineMeshTool.jKo = new UE.FName("BodyDown");
+}(exports.CombineMeshTool = CombineMeshTool).OKo = new UE.FName("PartMeshComp"), CombineMeshTool.KKo = new UE.FName("5BaseColorTint"), CombineMeshTool.QKo = new UE.FName("1BaseColorTint"), CombineMeshTool.XKo = new UE.FName("2BaseColorTint"), CombineMeshTool.VKo = new UE.FName("Face"), CombineMeshTool.kKo = new UE.FName("Hair"), CombineMeshTool.WKo = new UE.FName("Body"), CombineMeshTool.HKo = new UE.FName("BodyUp"), CombineMeshTool.jKo = new UE.FName("BodyDown"), CombineMeshTool.HdC = new UE.FName("ChildPart");
 //# sourceMappingURL=CombineMeshTool.js.map

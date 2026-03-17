@@ -63,7 +63,7 @@ class FollowShootAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         this.iKa(t), this.HWl = (0, puerts_1.toManualReleaseDelegate)(this.WWl)
     }
     iKa(t) {
-        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t, this.Xte = this.sDe.Entity?.GetComponent(217), this.c$e(), this.xFa = this.Xte?.HasTag(this.UFa) ?? !1, this.HGa()) : this.sDe = void 0)
+        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t, this.Xte = this.sDe.Entity?.GetComponent(218), this.c$e(), this.xFa = this.Xte?.HasTag(this.UFa) ?? !1, this.HGa()) : this.sDe = void 0)
     }
     HGa() {
         this.noi && this.noi.RefreshState(this.xFa)

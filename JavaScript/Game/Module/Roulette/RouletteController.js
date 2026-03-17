@@ -24,13 +24,13 @@ class RouletteController extends UiControllerBase_1.UiControllerBase {
         return InputManager_1.InputManager.RegisterOpenViewFunc("PhantomExploreSetView", RouletteController.YHt), !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(23974, e => {
+        Net_1.Net.Register(29824, e => {
             e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "推送探索技能设置更新信息"), e = e.$Ps, ModelManager_1.ModelManager.ExploreModel.SetDefaultExploreSkillId(e), ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId = e)
-        }), Net_1.Net.Register(20637, e => {
+        }), Net_1.Net.Register(17750, e => {
             e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "推送当前轮盘保存的数据"), ModelManager_1.ModelManager.RouletteModel.UpdateRouletteData(e.HPs))
-        }), Net_1.Net.Register(21782, e => {
+        }), Net_1.Net.Register(23028, e => {
             e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "推送探索技能解锁", ["Id", e.r5n]), ModelManager_1.ModelManager.RouletteModel.UnlockExploreSkill(e.r5n))
-        }), Net_1.Net.Register(20748, e => {
+        }), Net_1.Net.Register(29812, e => {
             if (e) {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "推送所有已解锁的探索技能及当前装备的探索技能"), ModelManager_1.ModelManager.RouletteModel.CreateAllUnlockExploreSkill(e.VPs), ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId = e.$Ps;
                 e = e.Sna;
@@ -40,7 +40,7 @@ class RouletteController extends UiControllerBase_1.UiControllerBase {
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(23974), Net_1.Net.UnRegister(20637), Net_1.Net.UnRegister(21782), Net_1.Net.UnRegister(20748)
+        Net_1.Net.UnRegister(29824), Net_1.Net.UnRegister(17750), Net_1.Net.UnRegister(23028), Net_1.Net.UnRegister(29812)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.T0o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse, this.L0o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem, this.L0o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMapExploreToolPlaceNumUpdated, this.D0o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshTempFishingPointNum, this.p8_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi)
@@ -52,16 +52,16 @@ class RouletteController extends UiControllerBase_1.UiControllerBase {
         if (this.CheckCanExploreSkillEquip(e)) {
             const r = ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData();
             var n;
-            !r.IsExploreSkillIdAllowEquip(e) || void 0 === (n = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.at(-1)) && ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === e || n === e ? t?.(!1) : (ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.push(e), (n = new Protocol_1.Aki.Protocol.Cts).r5n = e, n.T0a = o, n.o6s = RouletteDefine_1.rouletteTypeDefine[r.RouletteType], Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "请求设置探索技能", ["skillId", e], ["RouletteType", r.RouletteType]), Net_1.Net.Call(27244, Protocol_1.Aki.Protocol.Cts.create(n), e => {
-                ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.shift(), e ? e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId = e.r5n, r.EquipExploreSkillIdServer = e.r5n, t?.(!0)) : (t?.(!1), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 15254)) : t?.(!1)
+            !r.IsExploreSkillIdAllowEquip(e) || void 0 === (n = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.at(-1)) && ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === e || n === e ? t?.(!1) : (ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.push(e), (n = new Protocol_1.Aki.Protocol.Cts).r5n = e, n.T0a = o, n.o6s = RouletteDefine_1.rouletteTypeDefine[r.RouletteType], Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "请求设置探索技能", ["skillId", e], ["RouletteType", r.RouletteType]), Net_1.Net.Call(28264, Protocol_1.Aki.Protocol.Cts.create(n), e => {
+                ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.shift(), e ? e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId = e.r5n, r.EquipExploreSkillIdServer = e.r5n, t?.(!0)) : (t?.(!1), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17046)) : t?.(!1)
             }))
         } else t?.(!1)
     }
     static SaveRouletteDataRequest(e, t) {
         var o = Protocol_1.Aki.Protocol.vts.create(),
             n = new Protocol_1.Aki.Protocol.s6s;
-        n.KHn = e.RouletteIdList, n.QHn = e.ExtraItemId, n.$Ps = e.EquipExploreSkillId, o.TGm = n, o.o6s = RouletteDefine_1.rouletteTypeDefine[e.RouletteType], Net_1.Net.Call(16935, o, e => {
-            e ? e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (e.TGm && ModelManager_1.ModelManager.RouletteModel.UpdateRouletteDataByType(e.o6s, e.TGm), t?.(!0)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 15988), t?.(!1)) : t?.(!1)
+        n.KHn = e.RouletteIdList, n.QHn = e.ExtraItemId, n.$Ps = e.EquipExploreSkillId, o.TGm = n, o.o6s = RouletteDefine_1.rouletteTypeDefine[e.RouletteType], Net_1.Net.Call(19516, o, e => {
+            e ? e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (e.TGm && ModelManager_1.ModelManager.RouletteModel.UpdateRouletteDataByType(e.o6s, e.TGm), t?.(!0)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20647), t?.(!1)) : t?.(!1)
         })
     }
     static SaveExploreRouletteExtraItemId(e, t) {

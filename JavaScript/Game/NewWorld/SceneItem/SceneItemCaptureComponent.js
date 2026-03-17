@@ -52,43 +52,43 @@ const UE = require("ue"),
 exports.ABSORB_PAWN_NAME_KEY = "Absorb";
 class SceneItemCaptureUtility {
     static AU() {
-        this.IC || (this.IC = !0, this.qaf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureCommonInteractoinRadius") ?? this.qaf, this.Oaf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureCommonActionId") ?? this.Oaf, this.kgg = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureCommonActionIdForMotor") ?? this.kgg, this.Gaf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureCommonAbsorbRadius") ?? this.Gaf, this.Faf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureSpecialActionId") ?? this.Faf, this.qgg = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureSpecialActionIdForMotor") ?? this.qgg, this.Naf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureSpecialAbsorbRadius") ?? this.Naf, this.Vaf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureHuluDistanceMin") ?? this.Vaf, this.Haf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureHuluDistanceMax") ?? this.Haf, this.jaf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureHuluAltitude") ?? this.jaf, this.ICf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureHuluOffsetOnHit") ?? this.ICf)
+        this.IC || (this.IC = !0, this.Jaf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureCommonInteractoinRadius") ?? this.Jaf, this.Zaf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureCommonActionId") ?? this.Zaf, this.qgg = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureCommonActionIdForMotor") ?? this.qgg, this.ehf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureCommonAbsorbRadius") ?? this.ehf, this.thf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureSpecialActionId") ?? this.thf, this.Ogg = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureSpecialActionIdForMotor") ?? this.Ogg, this.ihf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureSpecialAbsorbRadius") ?? this.ihf, this.rhf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureHuluDistanceMin") ?? this.rhf, this.ohf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureHuluDistanceMax") ?? this.ohf, this.nhf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureHuluAltitude") ?? this.nhf, this.GCf = CommonParamById_1.configCommonParamById.GetIntConfig("VisionCaptureHuluOffsetOnHit") ?? this.GCf)
     }
     static get HuluDistanceMin() {
-        return this.AU(), this.Vaf
+        return this.AU(), this.rhf
     }
     static get HuluDistanceMax() {
-        return this.AU(), this.Haf
+        return this.AU(), this.ohf
     }
     static get HuluAltitude() {
-        return this.AU(), this.jaf
+        return this.AU(), this.nhf
     }
     static get HuluOffsetOnHit() {
-        return this.AU(), this.ICf
+        return this.AU(), this.GCf
     }
     static PlayerHasTagId(t) {
         var e;
-        return !!Global_1.Global.BaseCharacter.IsValid() && !!(e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(217)) && e.HasTag(t)
+        return !!Global_1.Global.BaseCharacter.IsValid() && !!(e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(218)) && e.HasTag(t)
     }
     static IsUsageSpecialCapture() {
         return !!exports.VISION_CAPTURE_WITH_RANGE && this.PlayerHasTagId(exports.SPECIAL_CAPTURE_CHECK_TAG)
     }
     static GetCaptureInteractionRadius() {
-        return this.AU(), this.qaf
+        return this.AU(), this.Jaf
     }
     static GetAbsorbRadius() {
-        return this.AU(), this.IsUsageSpecialCapture() ? this.Naf : this.Gaf
+        return this.AU(), this.IsUsageSpecialCapture() ? this.ihf : this.ehf
     }
     static GetAbsorbRadiusByBool(t) {
-        return this.AU(), t ? this.Naf : this.Gaf
+        return this.AU(), t ? this.ihf : this.ehf
     }
     static IsMotorDriving() {
-        return !!Global_1.Global.BaseCharacter && (Global_1.Global.BaseCharacter.GetEntityNoBlueprint()?.GetComponent(217)?.HasAllTag(this.Ogg) ?? !1)
+        return !!Global_1.Global.BaseCharacter && (Global_1.Global.BaseCharacter.GetEntityNoBlueprint()?.GetComponent(218)?.HasAllTag(this.Ggg) ?? !1)
     }
     static GetActionId() {
-        return this.AU(), this.IsMotorDriving() ? this.IsUsageSpecialCapture() ? this.qgg : this.kgg : this.IsUsageSpecialCapture() ? this.Faf : this.Oaf
+        return this.AU(), this.IsMotorDriving() ? this.IsUsageSpecialCapture() ? this.Ogg : this.qgg : this.IsUsageSpecialCapture() ? this.thf : this.Zaf
     }
-}(exports.SceneItemCaptureUtility = SceneItemCaptureUtility).qaf = 200, SceneItemCaptureUtility.Oaf = 220004, SceneItemCaptureUtility.kgg = 220006, SceneItemCaptureUtility.Gaf = 800, SceneItemCaptureUtility.Faf = 220005, SceneItemCaptureUtility.qgg = 220007, SceneItemCaptureUtility.Naf = 5e3, SceneItemCaptureUtility.Vaf = 350, SceneItemCaptureUtility.Haf = 750, SceneItemCaptureUtility.jaf = 300, SceneItemCaptureUtility.ICf = 50, SceneItemCaptureUtility.IC = !1, SceneItemCaptureUtility.Ogg = [1325052483, 346080557];
+}(exports.SceneItemCaptureUtility = SceneItemCaptureUtility).Jaf = 200, SceneItemCaptureUtility.Zaf = 220004, SceneItemCaptureUtility.qgg = 220006, SceneItemCaptureUtility.ehf = 800, SceneItemCaptureUtility.thf = 220005, SceneItemCaptureUtility.Ogg = 220007, SceneItemCaptureUtility.ihf = 5e3, SceneItemCaptureUtility.rhf = 350, SceneItemCaptureUtility.ohf = 750, SceneItemCaptureUtility.nhf = 300, SceneItemCaptureUtility.GCf = 50, SceneItemCaptureUtility.IC = !1, SceneItemCaptureUtility.Ggg = [1325052483, 346080557];
 let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.ydn = 3e3, this.Idn = 500, this.rvi = 0, this.Lz = Vector_1.Vector.Create(), this.az = Quat_1.Quat.Create(), this.Gue = Rotator_1.Rotator.Create(), this.l9e = void 0, this._9e = 0, this.Tdn = "", this.Ldn = 0, this.vzi = void 0, this.Mao = void 0, this.vao = void 0, this.Ddn = Vector_1.Vector.Create(), this.Rdn = Vector_1.Vector.Create(), this.i4o = void 0, this.Ora = !1, this.Ad_ = !1, this.OBu = () => {
@@ -101,7 +101,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     OnActivate() {
         var t;
-        this.i4o = this.Entity.GetComponent(209), this.i4o && (this.vzi = this.i4o.GetInteractController(), this.vzi) && (t = this.Entity.GetComponent(128)) && (t.SetPawnNameKey(exports.ABSORB_PAWN_NAME_KEY), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "开始生成抓取幻象Item", ["EntityId", this.Entity.Id]), this.Cmn())
+        this.i4o = this.Entity.GetComponent(210), this.i4o && (this.vzi = this.i4o.GetInteractController(), this.vzi) && (t = this.Entity.GetComponent(128)) && (t.SetPawnNameKey(exports.ABSORB_PAWN_NAME_KEY), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "开始生成抓取幻象Item", ["EntityId", this.Entity.Id]), this.Cmn())
     }
     OnDisable(t) {
         this.Ora || EffectSystem_1.EffectSystem.SetEffectHidden(this.rvi, !0)
@@ -120,7 +120,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     Cmn() {
         let e = 0;
-        const i = this.Entity.GetComponent(214);
+        const i = this.Entity.GetComponent(215);
         let t = SceneItemCaptureUtility.GetCaptureInteractionRadius();
         var o = i.CreatureData.GetPbEntityInitData();
         if ((0, IComponent_1.getComponent)(o.ComponentsData, "VisionItemComponent")) {
@@ -151,7 +151,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     Ifr() {
         this.Mao && this.vao || this.koe();
-        var t = this.Entity.GetComponent(214),
+        var t = this.Entity.GetComponent(215),
             e = t.ActorLocation,
             i = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Mao, e), this.Lz.DeepCopy(e), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, this.Lz, -CHECK_WATER_OFFSET_Z), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Mao, this.Lz), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Mao, CHECK_WATER_PROFILE_KEY)),
             e = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.vao, e), this.Lz.DeepCopy(e), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, this.Lz, -CHECK_GROUND_OFFSET_Z), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.vao, this.Lz), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.vao, CHECK_GROUND_PROFILE_KEY));
@@ -176,14 +176,14 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
         }
     }
     xdn(t) {
-        this.Entity.Valid && (t ? (this._9e = this.l9e.AddMaterialControllerDataGroup(t), t = t.DataMap.GetKey(0), this.GOu = t.LoopTime.Start, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "开始倒计时关闭Rendering.Tick", ["EntityId", this.Entity.Id], ["Delay", this.GOu]), this.qBu = TimerSystem_1.TimerSystem.Delay(this.OBu, 1e3 * this.GOu, void 0, "SceneItemCapture Disable Tick"), this.Ad_ ? (this.Entity.GetComponent(214).SkeletalMesh.SetHiddenInGame(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId", this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.Ldn, this.Entity.Id)) : ResourceSystem_1.ResourceSystem.LoadAsync(this.Tdn, UE.AnimationAsset, t => {
+        this.Entity.Valid && (t ? (this._9e = this.l9e.AddMaterialControllerDataGroup(t), t = t.DataMap.GetKey(0), this.GOu = t.LoopTime.Start, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "开始倒计时关闭Rendering.Tick", ["EntityId", this.Entity.Id], ["Delay", this.GOu]), this.qBu = TimerSystem_1.TimerSystem.Delay(this.OBu, 1e3 * this.GOu, void 0, "SceneItemCapture Disable Tick"), this.Ad_ ? (this.Entity.GetComponent(215).SkeletalMesh.SetHiddenInGame(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId", this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.Ldn, this.Entity.Id)) : ResourceSystem_1.ResourceSystem.LoadAsync(this.Tdn, UE.AnimationAsset, t => {
             this.wdn(t)
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "无法找到收服材质效果", ["AbsorbedStateEffectPath", AbsorbedStateEffectPath]))
     }
     wdn(t) {
         if (this.Entity.Valid)
             if (t) {
-                const e = this.Entity.GetComponent(214).SkeletalMesh;
+                const e = this.Entity.GetComponent(215).SkeletalMesh;
                 e.PlayAnimation(t, !1), e.SetPosition(0), e.SetPlayRate(0), e.SetHiddenInGame(!1), TimerSystem_1.TimerSystem.Next(() => {
                     e.SetComponentTickEnabled(!1)
                 }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId", this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.Ldn, this.Entity.Id)
@@ -191,7 +191,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     ExecuteCapture(t, e) {
         let i = e;
-        i || (s = this.Entity.GetComponent(214), i = s.ActorLocationProxy);
+        i || (s = this.Entity.GetComponent(215), i = s.ActorLocationProxy);
         var o, s = Global_1.Global.BaseCharacter.CharacterActorComponent;
         SceneItemCaptureUtility.IsMotorDriving() || ((o = Vector_1.Vector.Create(i)).SubtractionEqual(s.ActorLocationProxy), MathUtils_1.MathUtils.LookRotationUpFirst(o, s.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy, this.az), this.az.Rotator(this.Gue), s.Entity.GetComponent(48)?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), s.SetActorRotation(this.Gue.ToUeRotator(), this.constructor.name, !1)), this.Ldn !== SpecialDropEntityConfigId && ((o = s.Entity.GetComponent(43)) && o.BeginSkillAsync(SceneItemCaptureUtility.GetActionId(), {
             Target: this.Entity,

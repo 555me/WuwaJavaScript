@@ -20,6 +20,7 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     UiManager_1 = require("../../Ui/UiManager"),
     UiModel_1 = require("../../Ui/UiModel"),
     ActivityShipTowerController_1 = require("../Activity/ActivityContent/ShipTower/ActivityShipTowerController"),
+    ActivityControllerHolder_1 = require("../Activity/ActivityControllerHolder"),
     ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine"),
     EditFormationData_1 = require("../EditFormation/EditFormationData"),
     EditFormationDefine_1 = require("../EditFormation/EditFormationDefine"),
@@ -29,7 +30,7 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     ShipTowerStageData_1 = require("./ShipTowerStageData");
 class ShipTowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Z7_ = !1, this.Zn_ = [], this.es_ = new Map, this.DebugParallaxSub = !1, this.ts_ = [], this.is_ = new Map, this.rs_ = new Map, this.os_ = [], this.ns_ = new Map, this.xG_ = new Map, this.cA_ = 0, this.UG_ = 0, this.DG_ = !1, this.BG_ = !1, this.uA_ = [], this.dA_ = new Set, this.mA_ = 0, this.RecordList = [], this.rq_ = 0, this.oq_ = 0, this.ChallengeStageData = void 0, this.ChallengeBuffIdList = [], this.ReviewList = [], this.ReviewProgressList = [], this.kG_ = [], this.ShowBuffIdList = [], this.qV_ = void 0, this.QH_ = void 0, this.KH_ = void 0, this.CurSelectBuffData = void 0, this.PlayerGetBuffSet = new Set, this.IsShowLeftTeamPanel = !1, this.IsOpenedSeasonUpdate = !1, this.AddNormalStackChildView = (e, t) => {
+        super(...arguments), this.Z7_ = !1, this.Zn_ = [], this.es_ = new Map, this.DebugParallaxSub = !1, this.ts_ = [], this.is_ = new Map, this.rs_ = new Map, this.os_ = [], this.ns_ = new Map, this.xG_ = new Map, this.cA_ = 0, this.UG_ = 0, this.DG_ = !1, this.BG_ = !1, this.uA_ = [], this.dA_ = new Set, this.mA_ = 0, this.RecordList = [], this.rq_ = 0, this.oq_ = 0, this.ChallengeStageData = void 0, this.ChallengeBuffIdList = [], this.ReviewList = [], this.ReviewProgressList = [], this.kG_ = [], this.ShowBuffIdList = [], this.qV_ = void 0, this.QH_ = void 0, this.KH_ = void 0, this.CurSelectBuffData = void 0, this.PlayerGetBuffSet = new Set, this.IsShowLeftTeamPanel = !1, this.IsOpenedSeasonUpdate = !1, this.IsOpenedViewByWorld = !1, this.AddNormalStackChildView = (e, t) => {
             e && UiModel_1.UiModel.NormalStack.Peek()?.AddChildViewById(t)
         }, this.CheckCanOpen = () => {
             var e, t;
@@ -308,21 +309,21 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         }), this.CA_()
     }
     SlashAndTowerInfoResponse(e) {
-        this.ls_(e, 20873, !1) || (this.es_.clear(), this.Zn_.length = 0, e?.BL_.forEach(e => {
+        this.ls_(e, 16075, !1) || (this.es_.clear(), this.Zn_.length = 0, e?.BL_.forEach(e => {
             this.as_(e.s5n)
         }), this.cA_ = this.Zn_[this.Zn_.length - 1]?.BelongToSeason ?? 1, this.l5_(), this.UG_ = MathUtils_1.MathUtils.LongToNumber(e.dG_), this.DG_ = !!e.fG_, this.BG_ = !!e.mG_, this.CheckOldSeasonBuffQualityList(), this._5_(this.CurSeason), e?.BL_.forEach(e => {
             this.GetStageDataById(e.s5n)?.ProtoNotifyInitData(e)
         }), this.dA_.clear(), e?.kL_.forEach(e => {
             this.dA_.add(e)
-        }), this.Pac(e?.Mac ?? []))
+        }), this.Pac(e?.Mac ?? []), (ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data)?.RedPointShowState && ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRedAppear(27))
     }
     SlashAndTowerScoreRewardResponse(e) {
-        this.ls_(e, 26796) || (e.cOl.forEach(e => {
+        this.ls_(e, 20852) || (e.cOl.forEach(e => {
             this.dA_.add(e)
         }), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerRewardReceive, this.mA_))
     }
     EndLessHistoryResponse(e) {
-        this.ls_(e, 27511) || (this.RecordList.length = 0, this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_), this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
+        this.ls_(e, 26175) || (this.RecordList.length = 0, this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_), this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
     }
     nq_(e, t) {
         if (t && 0 !== t?.s5n) {
@@ -356,16 +357,16 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         }
     }
     SlashAndTowerSaveRecordResponse(e, t) {
-        this.ls_(t, 15066) || (this.GetStageDataById(e)?.CoverChallenge(), this.CA_(), this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
+        this.ls_(t, 29430) || (this.GetStageDataById(e)?.CoverChallenge(), this.CA_(), this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
     }
     SlashAndTowerResetResponse(e, t) {
-        this.ls_(t, 29777) || (this.GetStageDataById(e)?.ResetStage(), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
+        this.ls_(t, 19233) || (this.GetStageDataById(e)?.ResetStage(), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
     }
     SlashAndTowerRecommendResponse(e, t) {
-        this.ls_(t, 19490) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
+        this.ls_(t, 15403) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
     }
     SlashAndTowerReviewResponse(e) {
-        this.ls_(e, 21545) || (this.ReviewList.length = 0, e?.CG_.forEach(e => {
+        this.ls_(e, 29663) || (this.ReviewList.length = 0, e?.CG_.forEach(e => {
             var t = e.gG_,
                 i = e.SMs;
             this.ReviewList.push({
@@ -712,6 +713,23 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
     }
     GetCurrentStageTeamData() {
         return this.GetCurrentStage()?.GetCurrentTeamData()
+    }
+    GetRewardIdsByDifficulties(r) {
+        if (!(this.rq_ <= 0)) {
+            const o = [];
+            return this.uA_.forEach(i => {
+                i.RewardList.forEach(e => {
+                    const s = i.Id,
+                        a = i.IsEndless;
+                    var t = this.TowerStageDataList.reduce((e, t) => {
+                        var i = t.BelongToSeason === s,
+                            r = t.IsEndLess === a;
+                        return e + (i && r ? t.CurrentScore : 0)
+                    }, 0);
+                    r ? !this.dA_.has(e.Id) && t >= e.TotalScore && o.push(e.Id) : this.dA_.has(e.Id) && o.push(e.Id)
+                })
+            }), o
+        }
     }
 }
 exports.ShipTowerModel = ShipTowerModel;

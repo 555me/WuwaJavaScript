@@ -46,7 +46,7 @@ class LordGymThirdDifficultySelectView extends LordGymDifficultySelectView_1.Lor
         e && await ModelManager_1.ModelManager.LordGymModel.EnterLordGymThirdBossScene(!1)
     }
     async OnHandlePreReleaseSceneAsync(e) {
-        return e && ModelManager_1.ModelManager.LordGymModel.ExitLordGymThirdBossScene(), Promise.resolve()
+        return e && (ModelManager_1.ModelManager.LordGymModel.ExitLordGymThirdBossScene(), ModelManager_1.ModelManager.LordGymModel.DestroyLordGymThirdBossSequenceActor()), Promise.resolve()
     }
     OnHandleLoadScene() {
         UiSceneManager_1.UiSceneManager.InitLordSkeletalHandle(), ControllerHolder_1.ControllerHolder.LordGymController.CreateLordModelByEntranceId(), ControllerHolder_1.ControllerHolder.LordGymController.LoadLordModelByEntranceId(this.LordEntranceId, !0, !0)

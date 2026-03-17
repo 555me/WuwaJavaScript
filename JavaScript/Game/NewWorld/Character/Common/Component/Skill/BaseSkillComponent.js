@@ -178,7 +178,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return this.wZr(), this.BZr(), this.sZr = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnEndPlay, this.CZr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd, this.Oul), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetFightDtTypeForDebug, this.h3m), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.gZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, this.OnSwitchControl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateTargetChanged, this.MZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), !0
     }
     OnInit() {
-        return this.Bzr = this.Entity.CheckGetComponent(183), this.TagComp = this.Entity.CheckGetComponent(217), this.AbilityComp = this.Entity.CheckGetComponent(17), this.BuffComp = this.Entity.GetComponent(185), this.uZr = this.Entity.GetComponent(16), this.LockOnComp = this.Entity.GetComponent(33), this.bre = this.Entity.GetComponent(50), this.mZr = this.Entity.GetComponent(103), this.vHr = this.Entity.GetComponent(133), this.dZr = this.Entity.GetComponent(220), this.FightStateComp = this.Entity.GetComponent(60), this.StateMachineComp = this.Entity.GetComponent(81), this.MontageComp = this.Entity.GetComponent(24), this.qk_ = this.Entity.GetComponent(232), !0
+        return this.Bzr = this.Entity.CheckGetComponent(183), this.TagComp = this.Entity.CheckGetComponent(218), this.AbilityComp = this.Entity.CheckGetComponent(17), this.BuffComp = this.Entity.GetComponent(185), this.uZr = this.Entity.GetComponent(16), this.LockOnComp = this.Entity.GetComponent(33), this.bre = this.Entity.GetComponent(50), this.mZr = this.Entity.GetComponent(103), this.vHr = this.Entity.GetComponent(133), this.dZr = this.Entity.GetComponent(221), this.FightStateComp = this.Entity.GetComponent(60), this.StateMachineComp = this.Entity.GetComponent(81), this.MontageComp = this.Entity.GetComponent(24), this.qk_ = this.Entity.GetComponent(233), !0
     }
     OnDisable(t) {
         this.StopGroup1Skill(t)
@@ -357,8 +357,8 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
     async qj1(t) {
         if (!this.LoadedSkills.has(t) && PreloadDefine_1.PreloadSetting.UseNewPreload || this.a3m) {
             var i = await this.qk_.LoadSkillAsync(t, 105);
-            if (3 !== i && (CombatLog_1.CombatLog.Error("Skill", this.Entity, "没有预加载数据", ["技能Id", t]), !Info_1.Info.IsPlayInEditor)) return;
             if (!this.Valid) return;
+            if (3 !== i && (CombatLog_1.CombatLog.Error("Skill", this.Entity, "没有预加载数据", ["技能Id", t]), !Info_1.Info.IsPlayInEditor)) return;
             i = this.GetSkillInfo(t);
             if (!i) return;
             this.OZr(t, i), SkillUtils_1.SkillUtils.Log(0, 0, this.Entity, "BaseSkillComponent.TryGetSkillAsync", ["技能Id", t], ["技能名", i.SkillName.toString()])
@@ -390,7 +390,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
             n = this.WZr(l, e);
         if (n) return SkillUtils_1.SkillUtils.Log(0, 0, this.Entity, "BaseSkillComponent.CheckSkillCanBegin条件不满足", ["技能Id", i], ["技能名", l.SkillName], ["当前技能", this.CurrentSkill?.SkillId], ["当前技能名", this.CurrentSkill?.SkillName], ["原因", n]), BaseSkillComponent_1.kzr.Stop(), !1;
         BaseSkillComponent_1.kzr.Stop(), BaseSkillComponent_1.Fzr.Start(), this.jh_(i, !0), e.forEach(t => {
-            EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget, i, t.SkillId), t.EndSkillInfo.Reason = Protocol_1.Aki.Protocol.rR_.Proto_EEndSkillReason_BeginOtherSkill, this.FZr(t, "开始新技能")
+            t.EndSkillInfo.Reason = Protocol_1.Aki.Protocol.rR_.Proto_EEndSkillReason_BeginOtherSkill, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget, i, t.SkillId), this.FZr(t, "开始新技能")
         }), this.jh_(i, !1), BaseSkillComponent_1.Fzr.Stop(), BaseSkillComponent_1.Vzr.Start();
         n = this.ActorComp?.IsAutonomousProxy ?? !1, e = this.StateMachineComp?.StateMachineGroup?.IsCurrentTaskSkill(i);
         if (this.FightStateComp && s.GroupId === exports.SKILL_GROUP_MAIN && !e) {
@@ -398,7 +398,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
             if (!e) return CombatLog_1.CombatLog.Info("Skill", this.Entity, "技能释放失败，状态不满足", ["技能Id", i], ["技能名", l.SkillName]), BaseSkillComponent_1.Vzr.Stop(), !1;
             l.FightStateHandle = e
         } else l.FightStateHandle = 0;
-        switch (BaseSkillComponent_1.Vzr.Stop(), BaseSkillComponent_1.Hzr.Start(), this.QZr(t.Target, t.SocketName, s.SkillTarget, s.IsLockOn), l.PreContextId = t.ContextId, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, i, n), BaseSkillComponent_1.Hzr.Stop(), BaseSkillComponent_1.jzr.Start(), s.SkillMode) {
+        switch (BaseSkillComponent_1.Vzr.Stop(), BaseSkillComponent_1.Hzr.Start(), this.QZr(t.Target, t.SocketName, s.SkillTarget, s.IsLockOn), l.PreContextId = t.ContextId, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, i, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharBeforeSkill, this.Entity.Id, i, n), BaseSkillComponent_1.Hzr.Stop(), BaseSkillComponent_1.jzr.Start(), s.SkillMode) {
             case 1:
                 if (this.lZr = l, this.AbilityComp.TryActivateAbilityByClass(l.AbilityClass, !0)) break;
                 return SkillUtils_1.SkillUtils.Log(3, 0, this.Entity, "BaseSkillComponent.执行GA失败!", ["技能Id", l.SkillId], ["技能名", l.SkillName], ["GaClass", l.AbilityClass?.GetName()]), this.lZr = void 0, this.SkillTarget = void 0, this.SkillTargetSocket = "", this.FightStateComp?.ExitState(l.FightStateHandle), BaseSkillComponent_1.jzr.Stop(), !1;

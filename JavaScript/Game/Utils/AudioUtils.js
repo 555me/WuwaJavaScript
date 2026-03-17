@@ -34,7 +34,7 @@ class AudioUtils {
                 var u = _.StaticMesh.Tags.Get(e).toString();
                 u.startsWith(AUDIO_TAG_PREFIX) && (r.AudioShrubTag = new UE.FName(u.substring(AUDIO_TAG_PREFIX.length)))
             }
-        return o?.GetComponent(201)?.UpdateIsInAudioShrubEvent(r.IsAudioShrub, r.AudioShrubTag), r
+        return o?.GetComponent(202)?.UpdateIsInAudioShrubEvent(r.IsAudioShrub, r.AudioShrubTag), r
     }
 }
 exports.AudioUtils = AudioUtils;

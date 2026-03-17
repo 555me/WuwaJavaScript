@@ -12,7 +12,7 @@ const StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
     RegionalTerminalGameplayData_1 = require("./RegionalTerminalGameplayData");
 class RegionalTerminalFunctionData extends RegionalTerminalGameplayData_1.RegionalTerminalGameplayData {
     constructor() {
-        super(...arguments), this.GNf = () => {
+        super(...arguments), this.FNf = () => {
             var a = [];
             const n = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(this.GameplayId).OpenConditionId;
             var e = ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(n);
@@ -63,7 +63,7 @@ class RegionalTerminalFunctionData extends RegionalTerminalGameplayData_1.Region
         return {
             ShowLockPanel: a,
             ShowButton: !a,
-            LockClickFunc: this.GNf,
+            LockClickFunc: this.FNf,
             LockTxtId: 0 < e.OpenConditionId ? LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e.OpenConditionId) ?? "" : "",
             ButtonTxtId: this.GetGameplayConfig().UnlockButtonText
         }

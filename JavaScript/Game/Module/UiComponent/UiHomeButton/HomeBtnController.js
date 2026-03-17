@@ -46,13 +46,13 @@ class HomeBtnController extends ControllerBase_1.ControllerBase {
     }
     static CreateHomeBtnFromUiItem(e, r, a) {
         var t, o;
-        ModelManager_1.ModelManager.HomeBtnModel.GetShowHomeBtn(r) ? (t = e.GetOwner()?.GetComponentByClass(UE.TsUiHomeHelper_C.StaticClass())) ? (o = this.FFf(r), t.CreateHomeBtn(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 87, "父节点没有TsUiHomeHelper", ["displayName", e.GetDisplayName()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 87, "传入的viewName不支持配置Home键或Home键功能被关闭", ["viewName", r], ["tag", a])
+        ModelManager_1.ModelManager.HomeBtnModel.GetShowHomeBtn(r) ? (t = e.GetOwner()?.GetComponentByClass(UE.TsUiHomeHelper_C.StaticClass())) ? (o = this.NFf(r), t.CreateHomeBtn(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 87, "父节点没有TsUiHomeHelper", ["displayName", e.GetDisplayName()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 87, "传入的viewName不支持配置Home键或Home键功能被关闭", ["viewName", r], ["tag", a])
     }
     static CreateHomeBtnFromView(e) {
         var r, a;
-        e.Info && (r = e.Info.Name, ModelManager_1.ModelManager.HomeBtnModel.GetShowHomeBtn(r)) && (e.Info?.Type === UiLayerType_1.ELayerType.Normal || e.Info?.Type === UiLayerType_1.ELayerType.Pop) && ModelManager_1.ModelManager.HomeBtnModel.GetNeedFindComponent(r) && (e = e.GetRootActor(), (e = UE.LGUIBPLibrary.GetComponentInChildren(e, UE.TsUiHomeHelper_C.StaticClass(), !1)) ? (a = this.FFf(r), e.CreateHomeBtn(a)) : ModelManager_1.ModelManager.HomeBtnModel.AddViewNameToNoFindComponent(r))
+        e.Info && (r = e.Info.Name, ModelManager_1.ModelManager.HomeBtnModel.GetShowHomeBtn(r)) && (e.Info?.Type === UiLayerType_1.ELayerType.Normal || e.Info?.Type === UiLayerType_1.ELayerType.Pop) && ModelManager_1.ModelManager.HomeBtnModel.GetNeedFindComponent(r) && (e = e.GetRootActor(), (e = UE.LGUIBPLibrary.GetComponentInChildren(e, UE.TsUiHomeHelper_C.StaticClass(), !1)) ? (a = this.NFf(r), e.CreateHomeBtn(a)) : ModelManager_1.ModelManager.HomeBtnModel.AddViewNameToNoFindComponent(r))
     }
-    static FFf(e) {
+    static NFf(e) {
         return ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(e)?.HomeBtnStyle ?? 1
     }
 }(exports.HomeBtnController = HomeBtnController).urm = new Map;

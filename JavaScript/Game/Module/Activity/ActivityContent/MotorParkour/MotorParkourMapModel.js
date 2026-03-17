@@ -14,10 +14,10 @@ const UE = require("ue"),
     MotorParkourDefine_1 = require("./MotorParkourDefine");
 class MotorParkourMapModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Vnr = void 0, this.kG = 1, this.Qzu = Vector2D_1.Vector2D.Create(), this.aGf = 0, this.Q8m = Vector2D_1.Vector2D.Create(), this.CTn = Vector2D_1.Vector2D.Create(), this.EndPointOffset = Vector2D_1.Vector2D.Create(), this.EndPointRotator = new UE.Rotator, this.SplinePoints = UE.NewArray(UE.Vector2D), this.PathTakenSplinePoints = UE.NewArray(UE.Vector2D)
+        super(...arguments), this.Vnr = void 0, this.kG = 1, this.Qzu = Vector2D_1.Vector2D.Create(), this.hGf = 0, this.Q8m = Vector2D_1.Vector2D.Create(), this.CTn = Vector2D_1.Vector2D.Create(), this.EndPointOffset = Vector2D_1.Vector2D.Create(), this.EndPointRotator = new UE.Rotator, this.SplinePoints = UE.NewArray(UE.Vector2D), this.PathTakenSplinePoints = UE.NewArray(UE.Vector2D)
     }
     InitSplinePoints(t, e, i, r, o) {
-        this.kG = e, this.Qzu = i, Global_1.Global.BaseCharacter ? (this.Vnr = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t, Global_1.Global.BaseCharacter.EntityId, 1), this.Vnr ? (this.aGf = this.Vnr.GetDistanceAlongSplineAtSplinePoint(0), this.aGf = this.Vnr.GetDistanceAlongSplineAtSplinePoint(r), e = this.Vnr.GetDistanceAlongSplineAtSplinePoint(o), this.GetSplinePoints(e, this.SplinePoints, this.aGf === e), i = this.SplinePoints.Get(this.SplinePoints.Num() - 1), this.EndPointOffset.Set(i.X, i.Y), r = this.Vnr.D_GetArriveTangentAtSplinePoint(o, 1), this.EndPointRotator.Yaw = -(Math.atan2(r.Y, r.X) * MathUtils_1.MathUtils.RadToDeg + MotorParkourDefine_1.MOTORPARKOUR_WORLD_TO_UI_ROTATION_REVISE_ANGLE)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托车跑酷spline获取失败", ["SplineId", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "当前角色实体不存在，样条线组件无法绑定角色实体")
+        this.kG = e, this.Qzu = i, Global_1.Global.BaseCharacter ? (this.Vnr = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t, Global_1.Global.BaseCharacter.EntityId, 1), this.Vnr ? (this.hGf = this.Vnr.GetDistanceAlongSplineAtSplinePoint(0), this.hGf = this.Vnr.GetDistanceAlongSplineAtSplinePoint(r), e = this.Vnr.GetDistanceAlongSplineAtSplinePoint(o), this.GetSplinePoints(e, this.SplinePoints, this.hGf === e), i = this.SplinePoints.Get(this.SplinePoints.Num() - 1), this.EndPointOffset.Set(i.X, i.Y), r = this.Vnr.D_GetArriveTangentAtSplinePoint(o, 1), this.EndPointRotator.Yaw = -(Math.atan2(r.Y, r.X) * MathUtils_1.MathUtils.RadToDeg + MotorParkourDefine_1.MOTORPARKOUR_WORLD_TO_UI_ROTATION_REVISE_ANGLE)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托车跑酷spline获取失败", ["SplineId", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "当前角色实体不存在，样条线组件无法绑定角色实体")
     }
     GetPathTakenSplinePoints() {
         var t;
@@ -25,7 +25,7 @@ class MotorParkourMapModel extends ModelBase_1.ModelBase {
     }
     GetSplinePoints(t, e, i = !1) {
         var r, o;
-        this.Vnr ? (e.Empty(), r = this.Vnr.GetSplineLength(), o = t < this.aGf, i || o ? (this.AddPoints(this.aGf, r, e), this.AddPoints(0, t, e)) : this.AddPoints(this.aGf, t, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "样条线组件不存在")
+        this.Vnr ? (e.Empty(), r = this.Vnr.GetSplineLength(), o = t < this.hGf, i || o ? (this.AddPoints(this.hGf, r, e), this.AddPoints(0, t, e)) : this.AddPoints(this.hGf, t, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "样条线组件不存在")
     }
     AddPoints(e, i, r) {
         if (this.Vnr) {

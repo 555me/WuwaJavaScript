@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.WeeklyRogueModel = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
+    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     StateRef_1 = require("../../../Core/Utils/Audio/StateRef"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
@@ -15,7 +16,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     WeeklyRogueData_1 = require("./WeeklyRogueData");
 class WeeklyRogueModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.BuffList = [], this.I2u = new Map, this.ModifierIdInForce = 0, this.OptionMap = new Map, this.CurrentLayer = 0, this.MaxLayer = 0, this.CurrentBindId = 0, this.CurrentRoomTypeId = "", this.CurrentRoomId = 0, this.CurrentRoomType = 0, this.DescMode = 0, this.SelectRoleIdList = [], this.SelectEntry = void 0, this.CurrentActivityId = 0, this.lec = new StateRef_1.StateRef("game_rogue_room_type", "none")
+        super(...arguments), this.BuffList = [], this.I2u = new Map, this.ModifierIdInForce = 0, this.OptionMap = new Map, this.CurrentLayer = 0, this.MaxLayer = 0, this.CurrentBindId = 0, this.CurrentRoomTypeId = "", this.CurrentRoomId = 0, this.CurrentRoomType = 0, this.DescMode = 0, this.SelectRoleIdList = [], this.SelectEntry = void 0, this.CurrentActivityId = 0, this.IsOpenedViewByWorld = !1, this.lec = new StateRef_1.StateRef("game_rogue_room_type", "none")
     }
     get CycleId() {
         return this.ActivityDataNew?.CycleId ?? 0
@@ -59,7 +60,7 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase {
             }
         }
         this.OptionMap.clear();
-        for (const a of Object.keys(e.xN_)) this.OptionMap.set(Number(a), e.xN_[a])
+        for (const o of Object.keys(e.xN_)) this.OptionMap.set(Number(o), e.xN_[o])
     }
     GetBuffIdListByType(e) {
         e = this.I2u.get(e);
@@ -79,14 +80,14 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase {
     }
     GetRogueWeeklyBuffDescParam(t) {
         var r = [],
-            a = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(t);
-        if (a)
+            o = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(t);
+        if (o)
             if (t === this.GetArtifactBuffId()) {
-                let e = a.BuffTriggerTagId;
+                let e = o.BuffTriggerTagId;
                 0 !== this.ModifierIdInForce && (t = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(this.ModifierIdInForce), e = t.BuffTriggerTagId);
                 t = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeekTagConfig(e);
                 r.push(t.Name)
-            } else r.push(...a.BuffDescParam);
+            } else r.push(...o.BuffDescParam);
         return r
     }
     CheckIsInWeeklyRogue() {
@@ -105,18 +106,18 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase {
         return e ? e.RecommendedRole : []
     }
     GetScoreRewardData() {
-        const o = [];
+        const a = [];
         var e = {
                 TabName: MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_WeeklyRogue_ScoreReward_Title"),
-                DataList: o
+                DataList: a
             },
             e = (this.ActivityDataNew?.AwardsInfoList?.forEach(e => {
-                var t, r, a = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyRewardConfig(e.v9n);
-                a && (t = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(a.TargetReward, this.ActivityData.WorldLevel), r = this.ActivityData.GetScoreRewardStateById(e.v9n), a = {
+                var t, r, o = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyRewardConfig(e.v9n);
+                o && (t = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(o.TargetReward, this.ActivityData.WorldLevel), r = this.ActivityData.GetScoreRewardStateById(e.v9n), o = {
                     Id: e = e.v9n,
                     NameText: "",
                     NameTextId: "Text_WeeklyRogue_ScoreReward_ItemName",
-                    NameTextArgs: [a.Score.toString()],
+                    NameTextArgs: [o.Score.toString()],
                     RewardList: t,
                     RewardState: this.ActivityData.GetScoreRewardStateById(e),
                     RewardButtonText: this.Vea(r),
@@ -124,7 +125,7 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase {
                     ClickFunction: () => {
                         WeeklyRogueController_1.WeeklyRogueController.Instance?.MultiRogueWeeklyRewardRequest()
                     }
-                }, o.push(a))
+                }, a.push(o))
             }), {
                 DataPageList: [e],
                 Source: "WeeklyRogue"
@@ -145,6 +146,14 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase {
     GetMapNoteShowState() {
         var e = this.ActivityDataNew;
         return !!e && !!e.IsUnLock() && !e.IsScoreRewardAllDone()
+    }
+    GetRewardIdsByDifficulties(t) {
+        if (this.ActivityDataNew?.AwardsInfoList) {
+            const r = [];
+            return this.ActivityDataNew?.AwardsInfoList.forEach(e => {
+                e.zps === (t ? Protocol_1.Aki.Protocol.zps.CMs : Protocol_1.Aki.Protocol.zps.ovs) && r.push(e.v9n)
+            }), r
+        }
     }
 }
 exports.WeeklyRogueModel = WeeklyRogueModel;

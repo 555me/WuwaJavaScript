@@ -21,6 +21,12 @@ class MotionConfig extends ConfigBase_1.ConfigBase {
     GetRoleMotionByType(o, e) {
         return MotionByRoleIdAndType_1.configMotionByRoleIdAndType.GetConfigList(o, e)
     }
+    GetPerformanceMotionConfigByPosition(o, e) {
+        o = MotionByRoleIdAndType_1.configMotionByRoleIdAndType.GetConfigList(o, 2);
+        if (o)
+            for (const t of o)
+                if (t.Sort === e) return t
+    }
     GetMotionTitle(o) {
         o = this.GetMotionConfig(o);
         if (o) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o?.Title)

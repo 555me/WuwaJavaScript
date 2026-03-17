@@ -9,30 +9,30 @@ const Info_1 = require("../../../Core/Common/Info"),
     InputBindingDefine_1 = require("./InputBindingDefine");
 class InputAxisBinding {
     constructor() {
-        this.sEe = void 0, this.Lo = void 0, this.aEe = 0, this.tEe = [], this.iEe = [], this.rEe = [], this.s_f = new Map, this.a_f = new Map, this.h_f = new Map, this.l_f = new Map, this.__f = new Map, this.UWf = 0, this.d_f = 0
+        this.sEe = void 0, this.Lo = void 0, this.aEe = 0, this.tEe = [], this.iEe = [], this.rEe = [], this.S_f = new Map, this.M_f = new Map, this.E_f = new Map, this.I_f = new Map, this.T_f = new Map, this.xWf = 0, this.w_f = 0
     }
     Initialize(t) {
-        this.sEe = t.AxisName, this.Lo = t, this.aEe = this.Lo.AxisType, this.d_f = t.ExclusiveType, this.UWf = t.ExclusiveType;
-        for (var [e, i] of t.KeyboardVersionMap) this.s_f.set(e, i);
-        for (var [s, n] of t.GamepadVersionMap) this.a_f.set(s, n)
+        this.sEe = t.AxisName, this.Lo = t, this.aEe = this.Lo.AxisType, this.w_f = t.ExclusiveType, this.xWf = t.ExclusiveType;
+        for (var [e, i] of t.KeyboardVersionMap) this.S_f.set(e, i);
+        for (var [s, n] of t.GamepadVersionMap) this.M_f.set(s, n)
     }
     Clear() {
-        this.sEe = void 0, this.aEe = 0, this.Lo = void 0, this.l_f.clear(), this.__f.clear()
+        this.sEe = void 0, this.aEe = 0, this.Lo = void 0, this.I_f.clear(), this.T_f.clear()
     }
     GetAxisName() {
         return this.sEe
     }
     SetKeyboardVersion(t, e) {
-        this.s_f.set(e, t)
+        this.S_f.set(e, t)
     }
     GetKeyboardVersion(t) {
-        return this.s_f.get(t) ?? 0
+        return this.S_f.get(t) ?? 0
     }
     SetGamepadVersion(t, e) {
-        this.a_f.set(e, t)
+        this.M_f.set(e, t)
     }
     GetGamepadVersion(t) {
-        return this.a_f.get(t) ?? 0
+        return this.M_f.get(t) ?? 0
     }
     GetAllInputAxisKeyMap() {
         return InputSettings_1.InputSettings.GetInputAxisKeyMapByBindingType(this.sEe)
@@ -50,45 +50,45 @@ class InputAxisBinding {
         return Info_1.Info.IsInKeyBoard() ? this.GetPcKeyByIndex(t) : Info_1.Info.IsInGamepad() ? this.GetGamepadKeyByIndex(t) : void 0
     }
     GetPcKeyByIndex(t) {
-        if (!(t >= this.tEe.length)) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, this.tEe[t], this.d_f)
+        if (!(t >= this.tEe.length)) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, this.tEe[t], this.w_f)
     }
     GetPcKey() {
-        for (const t of this.tEe) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, t, this.d_f)
+        for (const t of this.tEe) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, t, this.w_f)
     }
     GetGamepadKeyByIndex(t) {
-        if (!(t >= this.iEe.length)) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, this.iEe[t], this.d_f)
+        if (!(t >= this.iEe.length)) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, this.iEe[t], this.w_f)
     }
     GetGamepadKey() {
-        for (const t of this.iEe) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, t, this.d_f)
+        for (const t of this.iEe) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, t, this.w_f)
     }
     GetPcKeyNameList(t) {
         for (const e of this.tEe) t.push(e)
     }
     GetPcKeyNameMapByBindingType(t, e) {
         var i, s;
-        for ([i, s] of this.l_f.get(e) ?? new Map) t.set(i, s)
+        for ([i, s] of this.I_f.get(e) ?? new Map) t.set(i, s)
     }
     GetGamepadKeyNameList(t) {
         for (const e of this.iEe) t.push(e)
     }
     GetGamepadKeyNameMapByBindingType(t, e) {
         var i, s;
-        for ([i, s] of this.__f.get(e) ?? new Map) t.set(i, s)
+        for ([i, s] of this.T_f.get(e) ?? new Map) t.set(i, s)
     }
     GetAllPcKeyScaleMap(t) {
-        for (var [e, i] of this.l_f) t.set(e, i)
+        for (var [e, i] of this.I_f) t.set(e, i)
     }
     GetPcKeyScaleMap(t, e) {
         var i, s;
-        for ([i, s] of this.l_f.get(e) ?? new Map) t.set(i, s);
+        for ([i, s] of this.I_f.get(e) ?? new Map) t.set(i, s);
         return t
     }
     GetAllGamepadKeyScaleMap(t) {
-        for (var [e, i] of this.__f) t.set(e, i)
+        for (var [e, i] of this.T_f) t.set(e, i)
     }
     GetGamepadKeyScaleMap(t, e) {
         var i, s;
-        for ([i, s] of this.__f.get(e) ?? new Map) t.set(i, s);
+        for ([i, s] of this.T_f.get(e) ?? new Map) t.set(i, s);
         return t
     }
     GetKeyNameList(t) {
@@ -96,10 +96,10 @@ class InputAxisBinding {
     }
     GetKeyNameListByBindingType(t, e) {
         var i;
-        for ([i] of this.h_f.get(e) ?? new Map) t.push(i)
+        for ([i] of this.E_f.get(e) ?? new Map) t.push(i)
     }
     HasKey(t) {
-        return InputSettings_1.InputSettings.GetInputAxisKeyMap(this.sEe, this.d_f).has(t)
+        return InputSettings_1.InputSettings.GetInputAxisKeyMap(this.sEe, this.w_f).has(t)
     }
     HasAnyKey() {
         return 0 < this.rEe.length
@@ -110,20 +110,20 @@ class InputAxisBinding {
         return i
     }
     SwitchKeysByBindingType(t) {
-        var e = this.l_f.get(t) ?? this.l_f.get(0),
-            i = this.__f.get(t) ?? this.__f.get(0),
+        var e = this.I_f.get(t) ?? this.I_f.get(0),
+            i = this.T_f.get(t) ?? this.T_f.get(0),
             s = new Map;
         if (e)
             for (var [n, r] of e) s.set(n, r);
         if (i)
             for (var [h, a] of i) s.set(h, a);
-        s && (this.d_f = t, this.SetKeys(s, t), this.UWf = this.d_f)
+        s && (this.w_f = t, this.SetKeys(s, t), this.xWf = this.w_f)
     }
     SetKeys(t, e) {
-        this.h_f.set(e, t), this.d_f === e ? (InputSettings_1.InputSettings.SetAxisMapping(this.sEe, t, this.UWf, e), this.rEe = Array.from(t.keys()), this.nEe()) : (InputSettings_1.InputSettings.SetAxisMappingWithoutInputSettings(this.sEe, t, e), this.u_f(e))
+        this.E_f.set(e, t), this.w_f === e ? (InputSettings_1.InputSettings.SetAxisMapping(this.sEe, t, this.xWf, e), this.rEe = Array.from(t.keys()), this.nEe()) : (InputSettings_1.InputSettings.SetAxisMappingWithoutInputSettings(this.sEe, t, e), this.b_f(e))
     }
     SetAllKeys(t) {
-        for (const e of this.h_f.keys()) this.SetKeys(t, e)
+        for (const e of this.E_f.keys()) this.SetKeys(t, e)
     }
     SetKeyboardKeys(t, e) {
         var i, s, n = new Map;
@@ -139,17 +139,17 @@ class InputAxisBinding {
         this.GetPcKeyScaleMap(n, e), this.SetKeys(n, e)
     }
     SetGamepadKeysWithoutOriginal(t) {
-        for (const e of this.l_f.keys()) 0 !== e && this.SetGamepadKeys(t, e)
+        for (const e of this.I_f.keys()) 0 !== e && this.SetGamepadKeys(t, e)
     }
     RefreshKeys(e, t) {
-        var i = this.m_f(t);
+        var i = this.L_f(t);
         i.clear();
         for (let t = e.Num() - 1; 0 <= t; t--) {
             var s = e.Get(t),
                 n = s.Key.KeyName.toString();
             i.set(n, s.Scale)
         }
-        this.d_f === t ? (this.rEe = Array.from(i.keys()), this.nEe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAxisKeyChanged, this.sEe)) : this.u_f(t)
+        this.w_f === t ? (this.rEe = Array.from(i.keys()), this.nEe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAxisKeyChanged, this.sEe)) : this.b_f(t)
     }
     ClearAllKeys() {
         this.tEe && (this.tEe.length = 0), this.iEe && (this.iEe.length = 0), this.rEe && (this.rEe.length = 0), InputSettings_1.InputSettings.ClearAxisMapping(this.sEe)
@@ -161,37 +161,37 @@ class InputAxisBinding {
         return this.aEe
     }
     GetKeyNameListToBindingTypeMap() {
-        return this.h_f
+        return this.E_f
     }
     GetCopyKeyNameListToBindingTypeMap() {
-        return new Map(this.h_f)
+        return new Map(this.E_f)
     }
-    u_f(t) {
+    b_f(t) {
         let e = new Map,
             i = new Map;
-        var s = this.h_f.get(t) ?? new Map;
+        var s = this.E_f.get(t) ?? new Map;
         if (s) {
             for (var [n, r] of s) {
                 var h = InputSettings_1.InputSettings.GetKey(n);
                 h && (h.IsKeyboardKey || h.IsMouseButton ? e.set(n, r) : (h.IsGamepadKey || h.IsPcPsTouchPadKey) && i.set(n, r))
             }
-            this.l_f.has(t) || 0 !== e.size || (e = this.l_f.get(0) ?? new Map);
-            s = this.__f.has(t);
-            if (s || 0 !== i.size || (i = this.__f.get(0) ?? new Map), this.d_f === t) {
+            this.I_f.has(t) || 0 !== e.size || (e = this.I_f.get(0) ?? new Map);
+            s = this.T_f.has(t);
+            if (s || 0 !== i.size || (i = this.T_f.get(0) ?? new Map), this.w_f === t) {
                 this.tEe.length = 0;
                 for (var [a] of e) this.tEe.push(a);
                 this.iEe.length = 0;
                 for (var [o] of i) this.iEe.push(o)
             }
-            this.l_f.set(t, e), this.__f.set(t, i)
+            this.I_f.set(t, e), this.T_f.set(t, i)
         }
     }
     nEe() {
-        this.u_f(this.d_f)
+        this.b_f(this.w_f)
     }
-    m_f(t) {
-        let e = this.h_f.get(t);
-        return e || (e = new Map, this.h_f.set(t, e)), e
+    L_f(t) {
+        let e = this.E_f.get(t);
+        return e || (e = new Map, this.E_f.set(t, e)), e
     }
 }
 exports.InputAxisBinding = InputAxisBinding;

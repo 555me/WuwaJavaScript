@@ -37,8 +37,8 @@ class LoopScrollView {
                 IS_DEBUG && Log_1.Log.CheckInfo() && Log_1.Log.Info("LoopScrollView", 16, "更新格子", ["起始Index", t], ["终止Index", s], ["展示中数量", this.IGo])
             }
         }, this.pGo = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LoopScrollView", 24, "LoopScrollView.OnDestroy"), this.cNo.OnDestroyCallBack.Unbind(), this.cNo.OnGridsUpdate.Unbind(), this.cNo.OnGridCreate.Unbind(), this.cGo && this.cGo.Clear(), this.uGo.Destroy()
-        }, this.BZi = -1, t ? (t.GetUIItem().SetUIActive(!1), i.SetTickableWhenPaused(!0), i.OnDestroyCallBack.Bind(this.pGo), e ? i.OnGridCreate.Bind(this.vNo) : i.OnGridCreate.Bind(this.pNo), i.OnGridsUpdate.Bind(this.MNo), this.cNo = i, this.fGo = t, this.uGo = new ScrollViewDelegate_1.ScrollViewDelegate(s), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController()) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "设置格子模板错误，grid为空!")
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LoopScrollView", 24, "LoopScrollView.OnDestroy"), this.cNo.GetOwner().OnPreDestroyed.Remove(this.pGo), this.cNo.OnGridsUpdate.Unbind(), this.cNo.OnGridCreate.Unbind(), this.cGo && this.cGo.Clear(), this.uGo.Destroy()
+        }, this.BZi = -1, t ? (t.GetUIItem().SetUIActive(!1), i.SetTickableWhenPaused(!0), i.GetOwner().OnPreDestroyed.Add(this.pGo), e ? i.OnGridCreate.Bind(this.vNo) : i.OnGridCreate.Bind(this.pNo), i.OnGridsUpdate.Bind(this.MNo), this.cNo = i, this.fGo = t, this.uGo = new ScrollViewDelegate_1.ScrollViewDelegate(s), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController()) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "设置格子模板错误，grid为空!")
     }
     get IGo() {
         return this.CN ? 0 : this.NCi - this.Iei + 1

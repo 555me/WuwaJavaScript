@@ -14,7 +14,7 @@ class CommonH5Data extends ActivityData_1.ActivityBaseData {
     }
     PhraseEx(t) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 27, "解析通用H5活动数据", ["ActivityData", t]);
-        t = t.u4f;
+        t = t.f4f;
         void 0 !== t && this.ChangeServerRedDotState(t.qKc)
     }
     GetBgPrefabPath() {

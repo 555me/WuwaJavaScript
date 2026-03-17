@@ -52,7 +52,7 @@ class ItemTipsView extends UiViewBase_1.UiViewBase {
                     await this.bhm(i);
                     break;
                 case "FurnitureTipsItem":
-                    await this.Fcg(i)
+                    await this.Ncg(i)
             }
         }
     }
@@ -76,7 +76,7 @@ class ItemTipsView extends UiViewBase_1.UiViewBase {
         var i = new PersonalPlayerTitlePreviewComponent_1.PersonalPlayerTitlePreviewComponent;
         await i.CreateByResourceIdAsync("UiItem_TitlesPreview", this.GetItem(1)), (this.TipsProxy = i).Refresh(e)
     }
-    async Fcg(e) {
+    async Ncg(e) {
         var i = new FurnitureDetailTipItem_1.FurnitureDetailTipItem;
         await i.CreateByResourceIdAsync("UiItem_FurnitureTips", this.GetItem(1)), i.GetRootItem().SetAnchorOffsetX(0), i.TipViewCloseDelegate = () => {
             this.CloseMe()

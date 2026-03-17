@@ -217,7 +217,7 @@ class CameraController extends ControllerBase_1.ControllerBase {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, CameraController.SMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, CameraController.yMe), super.OnClear()
     }
 }(exports.CameraController = CameraController).IsInCameraModeBlending = !1, CameraController.xie = (e, t) => {
-    t?.Valid && (t = t.Entity.GetComponent(217))?.Valid && t.RemoveTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), e?.Valid && (t = e.Entity.GetComponent(217))?.Valid && (t.AddTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), CameraController.uml(t.HasTag(constrainAspectRatioGameplayTag)))
+    t?.Valid && (t = t.Entity.GetComponent(218))?.Valid && t.RemoveTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), e?.Valid && (t = e.Entity.GetComponent(218))?.Valid && (t.AddTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), CameraController.uml(t.HasTag(constrainAspectRatioGameplayTag)))
 }, CameraController.cml = (e, t) => {
     CameraController.uml(t)
 }, CameraController.SMe = () => {

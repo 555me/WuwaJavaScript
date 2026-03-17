@@ -75,7 +75,7 @@ class SceneItemUtility {
     static HandleBeamReceiveActionByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleBeamReceiveActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(225)) && (t = t.GetBeamReceiveActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(226)) && (t = t.GetBeamReceiveActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleSceneItemStateChangeConditionActionByServerNotify(r, n, o, a) {

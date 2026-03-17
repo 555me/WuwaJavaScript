@@ -34,10 +34,10 @@ class ActivityDailyAdventureController extends ActivityControllerBase_1.Activity
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, ActivityDailyAdventureController.qdi)
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(15459, ActivityDailyAdventureController.KNe)
+        Net_1.Net.Register(27551, ActivityDailyAdventureController.KNe)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15459)
+        Net_1.Net.UnRegister(27551)
     }
     static GetDailyAdventureData() {
         return ModelManager_1.ModelManager.ActivityModel?.GetActivityById(ActivityDailyAdventureController.CurrentActivityId)
@@ -48,14 +48,14 @@ class ActivityDailyAdventureController extends ActivityControllerBase_1.Activity
     }
     static RequestTaskReward(t) {
         var e = new Protocol_1.Aki.Protocol.xZn;
-        e.s5n = t, Net_1.Net.Call(24793, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26872) : (e = this.GetDailyAdventureData()) && (e.SetTaskInfo(t, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id)))
+        e.s5n = t, Net_1.Net.Call(24740, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17007) : (e = this.GetDailyAdventureData()) && (e.SetTaskInfo(t, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id)))
         })
     }
     static RequestPointReward(t) {
         var e = new Protocol_1.Aki.Protocol.UZn;
-        e.s5n = t, Net_1.Net.Call(19725, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26824) : (e = this.GetDailyAdventureData()) && (e.SetPointReward(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id)))
+        e.s5n = t, Net_1.Net.Call(16222, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29951) : (e = this.GetDailyAdventureData()) && (e.SetPointReward(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id)))
         })
     }
 }

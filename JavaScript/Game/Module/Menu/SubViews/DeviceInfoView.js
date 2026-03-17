@@ -38,7 +38,7 @@ class DeviceInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
 exports.DeviceInfoItem = DeviceInfoItem;
 class DeviceInfoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.lqe = void 0, this.Jfg = () => new DeviceInfoItem
+        super(...arguments), this.xqe = void 0, this.lqe = void 0, this.Vfg = () => new DeviceInfoItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -56,7 +56,7 @@ class DeviceInfoView extends UiViewBase_1.UiViewBase {
         })
     }
     Jfo() {
-        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Jfg)
+        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Vfg)
     }
     OnStart() {
         this.iXi()
@@ -64,7 +64,7 @@ class DeviceInfoView extends UiViewBase_1.UiViewBase {
     iXi() {
         var e = DeviceInfoAll_1.configDeviceInfoAll.GetConfigList();
         if (e) {
-            var i = this.Zfg(),
+            var i = this.Hfg(),
                 t = [];
             for (const r of e) {
                 var s = i.get(r.Id);
@@ -73,7 +73,7 @@ class DeviceInfoView extends UiViewBase_1.UiViewBase {
             this.xqe?.RefreshByData(t, void 0, !0)
         }
     }
-    Zfg() {
+    Hfg() {
         var e = new Map;
         return e.set(1, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetCPUInformation()), e.set(3, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGPUInformation()), e.set(5, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGraphicDriverVersion()), e.set(7, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGraphicAPI()), e.set(2, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetMemoryInformation()), e.set(4, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetVideoMemoryInformation()), e.set(6, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGameInstallPath()), e.set(8, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetWindowsVersion()), e
     }

@@ -28,23 +28,24 @@ const puerts_1 = require("puerts"),
     UiModelUtil_1 = require("../UiModel/UiModelUtil"),
     TsUiSceneDangoActor_1 = require("./TsUiSceneDangoActor"),
     UiSceneDangoActorManager_1 = require("./UiSceneDangoActorManager"),
-    UiSceneRoleActorManager_1 = require("./UiSceneRoleActorManager");
+    UiSceneRoleActorManager_1 = require("./UiSceneRoleActorManager"),
+    UiSceneUtils_1 = require("./UiSceneUtils");
 class UiSceneManager {
     static Initialize() {
         GlobalData_1.GlobalData.SetUiState(0), UiSceneManager.CurUiSceneName = "", EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetModuleAfterResetToBattleView, UiSceneManager.fWi)
     }
-    static OpenUiScene(e, a, n) {
+    static OpenUiScene(e, a, r) {
         if (1 === UiSceneManager.GetUiSceneLoadingState()) return !1;
         if (!GlobalData_1.GlobalData.World) return !1;
-        if (UiSceneManager.CurUiSceneName === e) n?.();
+        if (UiSceneManager.CurUiSceneName === e) r?.();
         else {
             if ("" !== UiSceneManager.CurUiSceneName && UiSceneManager.ForceCloseUiScene(), UiSceneManager.CurUiSceneName = e, UiSceneManager.CurSubUiSceneNameList = a ?? [], RenderModuleController_1.RenderModuleController.DebugNewUiSceneWorkflow) {
-                var r = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld()),
+                var n = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld()),
                     t = RenderModuleController_1.RenderModuleController.GetKuroUiSceneLoadOffset();
-                0 === r.GetUiSceneLoadingState(e) ? (r.PreloadUiScene(e, t.op_ToVector()), RenderModuleController_1.RenderModuleController.UiSceneOffsetTransform.SetLocation(t), RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset = t, RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 10, "进入3d ui 失败");
-                for (const i of a ?? []) 0 === r.GetUiSceneLoadingState(i) ? r.PreloadUiScene(i, t.op_ToVector()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 86, "进入3d ui 失败（子场景）");
-                this.LoadSuccessFunction = n, GlobalData_1.GlobalData.SetUiState(1)
-            } else UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld()).Start3DUISceneRendering(e) || Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 10, "进入3d ui 失败"), this.LoadSuccessFunction = n, GlobalData_1.GlobalData.SetUiState(UiSceneManager.GetUiSceneLoadingState());
+                0 === n.GetUiSceneLoadingState(e) ? (n.PreloadUiScene(e, t.op_ToVector()), RenderModuleController_1.RenderModuleController.UiSceneOffsetTransform.SetLocation(t), RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset = t, RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 10, "进入3d ui 失败");
+                for (const i of a ?? []) 0 === n.GetUiSceneLoadingState(i) ? n.PreloadUiScene(i, t.op_ToVector()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 86, "进入3d ui 失败（子场景）");
+                this.LoadSuccessFunction = r, GlobalData_1.GlobalData.SetUiState(1)
+            } else UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld()).Start3DUISceneRendering(e) || Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 10, "进入3d ui 失败"), this.LoadSuccessFunction = r, GlobalData_1.GlobalData.SetUiState(UiSceneManager.GetUiSceneLoadingState());
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneStartLoad)
         }
         return !0
@@ -64,7 +65,7 @@ class UiSceneManager {
                 if (GlobalData_1.GlobalData.World) {
                     RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !1;
                     var e = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld());
-                    for (const n of UiSceneManager.CurSubUiSceneNameList ?? []) e.UnloadUiScene(n) || Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 86, "退出3d ui 失败（子场景）");
+                    for (const r of UiSceneManager.CurSubUiSceneNameList ?? []) e.UnloadUiScene(r) || Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 86, "退出3d ui 失败（子场景）");
                     UiSceneManager.CurSubUiSceneNameList.length = 0;
                     var a = e.GetCurrentUiSceneRenderingSceneName();
                     e.UnloadUiScene(a) || Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 10, "退出3d ui 失败"), GlobalData_1.GlobalData.SetUiState(0)
@@ -80,16 +81,16 @@ class UiSceneManager {
         if (GlobalData_1.GlobalData.IsUiSceneLoading)
             if (RenderModuleController_1.RenderModuleController.DebugNewUiSceneWorkflow) {
                 var a = UE.KuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData_1.GlobalData.World.GetWorld()),
-                    n = UiSceneManager.CurUiSceneName;
+                    r = UiSceneManager.CurUiSceneName;
                 let e = !0;
                 for (const o of UiSceneManager.CurSubUiSceneNameList) {
-                    var r, t = a.GetUiSceneLoadingState(o);
-                    if (2 === t && (r = a.AllStreamingLevelInfo.Get(o)) && r.SetLevelVisible(!0), 3 !== t) {
+                    var n, t = a.GetUiSceneLoadingState(o);
+                    if (2 === t && (n = a.AllStreamingLevelInfo.Get(o)) && n.SetLevelVisible(!0), 3 !== t) {
                         e = !1;
                         break
                     }
                 }
-                e ? 2 !== (i = a.GetUiSceneLoadingState(n)) || RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering ? 3 === i ? (GlobalData_1.GlobalData.SetUiState(2), this.LoadSuccessFunction && (this.LoadSuccessFunction(), Info_1.Info.IsPcOrGamepadPlatform() || (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.Sharpness 1.0"), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformLow() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 80") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 100"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiSceneManager", 16, "进入UI场景时，将r.ScreenPercentage设置为100"))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLoaded), RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !1) : GlobalData_1.GlobalData.SetUiState(1) : (a.StartUiSceneRendering(n), RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !0) : GlobalData_1.GlobalData.SetUiState(1)
+                e ? 2 !== (i = a.GetUiSceneLoadingState(r)) || RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering ? 3 === i ? (GlobalData_1.GlobalData.SetUiState(2), this.LoadSuccessFunction && (this.LoadSuccessFunction(), Info_1.Info.IsPcOrGamepadPlatform() || (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.Sharpness 1.0"), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformLowest() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 80") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 100"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiSceneManager", 16, "进入UI场景时，将r.ScreenPercentage设置为100"))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLoaded), RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !1) : GlobalData_1.GlobalData.SetUiState(1) : (a.StartUiSceneRendering(r), RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !0) : GlobalData_1.GlobalData.SetUiState(1)
             } else {
                 var i = UiSceneManager.GetUiSceneLoadingState();
                 2 === i ? (GlobalData_1.GlobalData.SetUiState(2), this.LoadSuccessFunction && this.LoadSuccessFunction(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLoaded)) : GlobalData_1.GlobalData.SetUiState(i)
@@ -185,8 +186,8 @@ class UiSceneManager {
     }
     static DestroyRoleSystemRoleActor(e) {
         let a = !1,
-            n = !1;
-        if (this.Sxo.Empty || (n = this.Sxo.Peek() === e, UiSceneManager.Sxo.Delete(e), e = e.GetRoleActorIndex(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 58, "DestroyRoleSystemRoleActor", ["ActorIndex", e]), a = UiSceneRoleActorManager_1.UiSceneRoleActorManager.DestroyUiSceneRoleActor(e)), !this.Sxo.Empty && n) {
+            r = !1;
+        if (this.Sxo.Empty || (r = this.Sxo.Peek() === e, UiSceneManager.Sxo.Delete(e), e = e.GetRoleActorIndex(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 58, "DestroyRoleSystemRoleActor", ["ActorIndex", e]), a = UiSceneRoleActorManager_1.UiSceneRoleActorManager.DestroyUiSceneRoleActor(e)), !this.Sxo.Empty && r) {
             const e = UiSceneManager.Sxo.Peek();
             Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 58, "DestroyRoleSystemRoleActor MoveInActor", ["ActorIndex", e.GetRoleActorIndex()]), e.SetMoveInActor()
         }
@@ -197,6 +198,30 @@ class UiSceneManager {
             var e = this.Sxo.Pop().GetRoleActorIndex();
             UiSceneRoleActorManager_1.UiSceneRoleActorManager.DestroyUiSceneRoleActor(e)
         }
+    }
+    static InitRoleFormationActor(e) {
+        var a = UiSceneRoleActorManager_1.UiSceneRoleActorManager.CreateUiSceneRoleActor(e);
+        return this.GdC.push(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 58, "InitRoleFormationRoleActor", ["ActorIndex", a.GetRoleActorIndex()], ["UseWay", e]), a
+    }
+    static DestroyRoleFormationActor(e) {
+        var a = this.GdC.indexOf(e);
+        return -1 !== a && this.GdC.splice(a, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 58, "DestroyRoleFormationRoleActor", ["ActorIndex", a]), UiSceneRoleActorManager_1.UiSceneRoleActorManager.DestroyUiSceneRoleActor(e.GetRoleActorIndex())
+    }
+    static GetCurrentSelectFormationRoleActor() {
+        if (-1 !== this.SelectFormationPosition) return this.GetRoleFormationActor(this.SelectFormationPosition)
+    }
+    static GetRoleFormationActor(a) {
+        for (let e = this.GdC.length - 1; 0 <= e; e--) {
+            var r = this.GdC[e];
+            if (r.Model.CheckGetComponent(14).Position === a) return r
+        }
+    }
+    static FdC() {
+        for (const a of this.GdC) {
+            var e = a.GetRoleActorIndex();
+            UiSceneRoleActorManager_1.UiSceneRoleActorManager.DestroyUiSceneRoleActor(e)
+        }
+        this.GdC.length = 0
     }
     static InitGachaItemObserver() {
         void 0 !== UiSceneManager.MKt ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 16, "[GachaItemObserver]重复初始化") : UiSceneManager.MKt = UiSceneManager.fxo(3)
@@ -236,12 +261,12 @@ class UiSceneManager {
     static CreateHandBookVision(e) {
         var e = ActorSystem_1.ActorSystem.Get(e, new UE.TransformDouble, void 0),
             a = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("MonsterCase"), 1),
-            n = e?.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
-        if (n)
-            for (let e = 0; e < n.Num(); e++) n.Get(e).SetTickableWhenPaused(!0);
-        var r = e?.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
+            r = e?.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
         if (r)
             for (let e = 0; e < r.Num(); e++) r.Get(e).SetTickableWhenPaused(!0);
+        var n = e?.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
+        if (n)
+            for (let e = 0; e < n.Num(); e++) n.Get(e).SetTickableWhenPaused(!0);
         var t = a.D_K2_GetActorLocation(),
             a = a.K2_GetActorRotation();
         e.D_K2_SetActorLocationAndRotation(t, a, !1, void 0, !1), this.yxo && this.DestroyHandBookVision(), this.yxo = e
@@ -303,36 +328,36 @@ class UiSceneManager {
     static RayTraceDangoActor(e) {
         var a = Global_1.Global.CharacterController;
         if (a) {
-            var n = (0, puerts_1.$ref)(this.QTc),
-                r = (0, puerts_1.$ref)(this.KTc),
-                e = (this.AYe.Set(e.X, e.Y), UE.GameplayStatics.DeprojectScreenToWorld(a, this.AYe, n, r));
+            var r = (0, puerts_1.$ref)(this.QTc),
+                n = (0, puerts_1.$ref)(this.KTc),
+                e = (this.AYe.Set(e.X, e.Y), UE.GameplayStatics.DeprojectScreenToWorld(a, this.AYe, r, n));
             if (e) {
-                var e = (0, puerts_1.$unref)(n),
-                    n = (0, puerts_1.$unref)(r),
-                    r = (this.PBa.DeepCopy(a.GetViewTarget().K2_GetActorLocation()), ControllerHolder_1.ControllerHolder.CameraController.CameraLocation.Subtraction(this.PBa, this.PBa), ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation),
-                    a = (r.DeepCopy(e), r.Addition(this.PBa, r), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation),
-                    e = (a.DeepCopy(e.op_Addition(n.op_Multiply(5e3))), a.Addition(this.PBa, a), ModelManager_1.ModelManager.TraceElementModel.GetLineTrace()),
-                    n = (e.WorldContextObject = GlobalData_1.GlobalData.World, e.ActorsToIgnore.Empty(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, r), TraceElementCommon_1.TraceElementCommon.SetEndLocation(e, a), TraceElementCommon_1.TraceElementCommon.LineTrace(e, "RayTraceDangoActor"));
-                if (n) return (r = e.HitResult.Actors.Get(0)) instanceof TsUiSceneDangoActor_1.default ? r : void 0;
+                var e = (0, puerts_1.$unref)(r),
+                    r = (0, puerts_1.$unref)(n),
+                    n = (this.PBa.DeepCopy(a.GetViewTarget().K2_GetActorLocation()), ControllerHolder_1.ControllerHolder.CameraController.CameraLocation.Subtraction(this.PBa, this.PBa), ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation),
+                    a = (n.DeepCopy(e), n.Addition(this.PBa, n), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation),
+                    e = (a.DeepCopy(e.op_Addition(r.op_Multiply(5e3))), a.Addition(this.PBa, a), ModelManager_1.ModelManager.TraceElementModel.GetLineTrace()),
+                    r = (e.WorldContextObject = GlobalData_1.GlobalData.World, e.ActorsToIgnore.Empty(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, n), TraceElementCommon_1.TraceElementCommon.SetEndLocation(e, a), TraceElementCommon_1.TraceElementCommon.LineTrace(e, "RayTraceDangoActor"));
+                if (r) return (n = e.HitResult.Actors.Get(0)) instanceof TsUiSceneDangoActor_1.default ? n : void 0;
                 e.ClearCacheData()
             }
         }
     }
     static async LoadDangoActorList(e, a) {
         if (e.length <= 0) return [];
-        var n = [];
-        const r = new CustomPromise_1.CustomPromise,
+        var r = [];
+        const n = new CustomPromise_1.CustomPromise,
             t = [];
         t.length = e.length;
-        for (const c of e) {
-            var i = UiSceneManager.InitDangoActor(c.UiModelUseWay),
-                o = (n.push(i), i.Model.CheckGetComponent(1)),
-                l = i.Model.CheckGetComponent(24);
-            o?.SetTransformByTag(c.DangoPointCase), l?.LoadModelByDangoId(c.DangoId, !0, () => {
-                t.length--, t.length <= 0 && r.SetResult(void 0)
+        for (const l of e) {
+            var i = UiSceneManager.InitDangoActor(l.UiModelUseWay),
+                o = (r.push(i), i.Model.CheckGetComponent(1)),
+                c = i.Model.CheckGetComponent(26);
+            o?.SetTransformByTag(l.DangoPointCase), c?.LoadModelByDangoId(l.DangoId, !0, () => {
+                t.length--, t.length <= 0 && n.SetResult(void 0)
             }), a?.(i)
         }
-        return await r.Promise, n
+        return await n.Promise, r
     }
     static InitGliderSkeletalHandle() {
         void 0 !== UiSceneManager.Jkc ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiSceneManager", 43, "[GliderSkeletalHandle]重复初始化") : UiSceneManager.Jkc = UiSceneManager.fxo(17)
@@ -360,27 +385,24 @@ class UiSceneManager {
         UiSceneManager.HWm && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 43, "DestroyMotorSkeletalHandle"), SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(UiSceneManager.HWm), UiSceneManager.HWm = void 0)
     }
     static AddUiShowRoomShowActor(e, a) {
-        var n = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BP_UIShowRoom"), 1);
-        n ? (e = (0, puerts_1.$ref)(e), n.AddShowActor(e, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 10, "当前场景找不到反射地板蓝图类BP_UIShowRoom")
+        var r = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BP_UIShowRoom"), 1);
+        r ? (e = (0, puerts_1.$ref)(e), r.AddShowActor(e, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 10, "当前场景找不到反射地板蓝图类BP_UIShowRoom")
     }
-    static async LoadScene(e, a, n) {
+    static async LoadScene(e, a, r) {
         await ControllerHolder_1.ControllerHolder.WorldController.StartWorldOriginInUiMode();
-        const r = new CustomPromise_1.CustomPromise;
+        const n = new CustomPromise_1.CustomPromise;
         UiSceneManager.OpenUiScene(e, a, () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "3D UI场景加载成功！"), this.Ixo(), n(), r.SetResult(void 0)
-        }) || (n(), r.SetResult(void 0)), await r.Promise, UiSceneManager.KUg(), this.SetSceneFloorReflection(!0, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilClear 1"), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInLoadScene)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "3D UI场景加载成功！"), this.Ixo(), r(), n.SetResult(void 0)
+        }) || (r(), n.SetResult(void 0)), await n.Promise, UiSceneManager.exg(), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilClear 1"), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInLoadScene)
     }
     static async ExitScene() {
-        await ControllerHolder_1.ControllerHolder.WorldController.EndWorldOriginInUiMode(), UiSceneManager.XUg(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilClear 0"), this.SetSceneFloorReflection(!1, !1), UiSceneManager.CloseUiScene(), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInExitScene)
+        await ControllerHolder_1.ControllerHolder.WorldController.EndWorldOriginInUiMode(), UiSceneManager.txg(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.EnableKuroTranslucentPrePassStencilClear 0"), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!1, !1), UiSceneManager.CloseUiScene(), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneLastStepInExitScene)
     }
-    static SetSceneFloorReflection(e, a) {
-        GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsQualcommGpu() && Info_1.Info.IsPcPlatform() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.EnablePlanarReflection 0") : this.Jeh === e && !a || ((this.Jeh = e) ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.EnablePlanarReflection 1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.EnablePlanarReflection 0"))
+    static exg() {
+        this.jwg = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.HideLandscape"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.HideLandscape 0")
     }
-    static KUg() {
-        this.Gwg = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.HideLandscape"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.HideLandscape 0")
-    }
-    static XUg() {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.HideLandscape " + this.Gwg)
+    static txg() {
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.HideLandscape " + this.jwg)
     }
     static Ixo() {
         GlobalData_1.GlobalData.World && (ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, 0, 2, 0), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(2, 0, 2, 0))
@@ -403,19 +425,19 @@ class UiSceneManager {
     static HideObserver(e, a) {
         e && (e = e.Model, UiModelUtil_1.UiModelUtil.SetVisible(e, !1)) && UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(e, a)
     }
-    static HideObserverWithCallback(e, a, n) {
-        var r;
-        e && (r = e.Model, UiModelUtil_1.UiModelUtil.SetVisible(r, !1)) && UiModelUtil_1.UiModelUtil.PlayEffectOnRootWithCallback(r, a, () => {
-            n(e)
+    static HideObserverWithCallback(e, a, r) {
+        var n;
+        e && (n = e.Model, UiModelUtil_1.UiModelUtil.SetVisible(n, !1)) && UiModelUtil_1.UiModelUtil.PlayEffectOnRootWithCallback(n, a, () => {
+            r(e)
         })
     }
     static GetActorByTag(e) {
         return UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e), 1)
     }
     static Clear() {
-        SkeletalObserverManager_1.SkeletalObserverManager.ClearAllSkeletalObserver(), UiSceneRoleActorManager_1.UiSceneRoleActorManager.ClearAllUiSceneRoleActor(), UiSceneDangoActorManager_1.UiSceneDangoActorManager.ClearAllUiSceneDangoActor(), DangoAbyssActorManager_1.DangoAbyssActorManager.ClearAllDangoSkeletalObserverHandle(), UiSceneManager.DestroyGachaItemObserver(), UiSceneManager.DestroyHandBookObserver(), UiSceneManager.DestroyHandBookVision(), UiSceneManager.DestroyPhantomObserver(), UiSceneManager.DestroyAllRoleSystemRoleActor(), UiSceneManager.DestroyAllWeaponObserver(), UiSceneManager.DestroyAllWeaponScabbardObserver(), UiSceneManager.DestroyHuluObserver()
+        SkeletalObserverManager_1.SkeletalObserverManager.ClearAllSkeletalObserver(), UiSceneRoleActorManager_1.UiSceneRoleActorManager.ClearAllUiSceneRoleActor(), UiSceneDangoActorManager_1.UiSceneDangoActorManager.ClearAllUiSceneDangoActor(), DangoAbyssActorManager_1.DangoAbyssActorManager.ClearAllDangoSkeletalObserverHandle(), UiSceneManager.DestroyGachaItemObserver(), UiSceneManager.DestroyHandBookObserver(), UiSceneManager.DestroyHandBookVision(), UiSceneManager.DestroyPhantomObserver(), UiSceneManager.DestroyAllRoleSystemRoleActor(), UiSceneManager.FdC(), UiSceneManager.DestroyAllWeaponObserver(), UiSceneManager.DestroyAllWeaponScabbardObserver(), UiSceneManager.DestroyHuluObserver()
     }
 }(exports.UiSceneManager = UiSceneManager).CurUiSceneName = "", UiSceneManager.CurSubUiSceneNameList = [], UiSceneManager.LoadSuccessFunction = void 0, UiSceneManager.fWi = () => {
     UiSceneManager.ForceCloseUiSceneImmediately()
-}, UiSceneManager.pxo = new Stack_1.Stack, UiSceneManager.vxo = new Stack_1.Stack, UiSceneManager.Mxo = void 0, UiSceneManager.VBd = void 0, UiSceneManager.Exo = void 0, UiSceneManager.Sxo = new Stack_1.Stack, UiSceneManager.MKt = void 0, UiSceneManager.deh = void 0, UiSceneManager.Hil = [], UiSceneManager.yxo = void 0, UiSceneManager.tHi = void 0, UiSceneManager.xwc = void 0, UiSceneManager.oPl = void 0, UiSceneManager.QTc = new UE.Vector, UiSceneManager.KTc = new UE.Vector, UiSceneManager.PBa = Vector_1.Vector.Create(), UiSceneManager.AYe = new UE.Vector2D, UiSceneManager.Jkc = void 0, UiSceneManager.HWm = void 0, UiSceneManager.Jeh = !0, UiSceneManager.Gwg = 0, UiSceneManager.Txo = 0, UiSceneManager.Lxo = 0;
+}, UiSceneManager.pxo = new Stack_1.Stack, UiSceneManager.vxo = new Stack_1.Stack, UiSceneManager.Mxo = void 0, UiSceneManager.VBd = void 0, UiSceneManager.Exo = void 0, UiSceneManager.Sxo = new Stack_1.Stack, UiSceneManager.SelectFormationPosition = -1, UiSceneManager.GdC = [], UiSceneManager.MKt = void 0, UiSceneManager.deh = void 0, UiSceneManager.Hil = [], UiSceneManager.yxo = void 0, UiSceneManager.tHi = void 0, UiSceneManager.xwc = void 0, UiSceneManager.oPl = void 0, UiSceneManager.QTc = new UE.Vector, UiSceneManager.KTc = new UE.Vector, UiSceneManager.PBa = Vector_1.Vector.Create(), UiSceneManager.AYe = new UE.Vector2D, UiSceneManager.Jkc = void 0, UiSceneManager.HWm = void 0, UiSceneManager.jwg = 0, UiSceneManager.Txo = 0, UiSceneManager.Lxo = 0;
 //# sourceMappingURL=UiSceneManager.js.map

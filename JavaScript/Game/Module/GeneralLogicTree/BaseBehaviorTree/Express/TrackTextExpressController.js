@@ -42,6 +42,9 @@ class TrackTextExpressController {
         e = this.RQt(e, t, i);
         this.HJ1(e)
     }
+    UpdateTextDataOnly() {
+        this.TXt()
+    }
     OnBtApplyExpressionOccupation(e) {
         e || this.yXt(3)
     }

@@ -43,7 +43,7 @@ class CharacterSwimUtils {}
 CharacterSwimUtils.AfterTransformLocationOffset = new UE.Vector(EIGHTY, 0, 0), CharacterSwimUtils.DebugColor1 = new UE.LinearColor(MAX_BYTE, MAX_BYTE, 0, 1), CharacterSwimUtils.DebugColor2 = new UE.LinearColor(0, MAX_BYTE, 0, 1), CharacterSwimUtils.DebugColor3 = new UE.LinearColor(MAX_BYTE, 0, 0, 1), CharacterSwimUtils.DebugColor4 = new UE.LinearColor(0, MAX_BYTE, MAX_BYTE, 1);
 let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.IsDebug = !1, this.Pq1 = void 0, this.vao = void 0, this.Mao = void 0, this.pKr = void 0, this.Hte = void 0, this.Lie = void 0, this.Gce = void 0, this.mBe = void 0, this.H5g = void 0, this.vKr = void 0, this.IsActive = !1, this.vWr = 0, this.cz = void 0, this.fz = void 0, this.UWr = void 0, this.AWr = void 0, this.MKr = 0, this.EKr = 0, this.SKr = void 0, this.yKr = void 0, this.WalkOnWaterStage = 0, this.WaterDepthType = 0, this.IKr = void 0, this.Iwu = !1, this.Twu = void 0, this.wDu = 0, this.d6a = new Set, this.sxr = 0, this.XOr = (t, i) => {
+        super(...arguments), this.IsDebug = !1, this.Pq1 = void 0, this.vao = void 0, this.Mao = void 0, this.pKr = void 0, this.Hte = void 0, this.Lie = void 0, this.Gce = void 0, this.mBe = void 0, this.N8g = void 0, this.vKr = void 0, this.IsActive = !1, this.vWr = 0, this.cz = void 0, this.fz = void 0, this.UWr = void 0, this.AWr = void 0, this.MKr = 0, this.EKr = 0, this.SKr = void 0, this.yKr = void 0, this.WalkOnWaterStage = 0, this.WaterDepthType = 0, this.IKr = void 0, this.Iwu = !1, this.Twu = void 0, this.wDu = 0, this.d6a = new Set, this.sxr = 0, this.XOr = (t, i) => {
             1 === this.WalkOnWaterStage && 0 < this.TKr(i) && (this.Gce.CharacterMovement.MaxCustomMovementSpeed = this.TKr(i))
         }, this.LKr = t => {
             this.Gce.CharacterMovement.KuroFlying(t, 0, 0, 0, this.Gce.CurrentMovementSettings.Acceleration, this.TKr(this.mBe.MoveState), 1)
@@ -61,11 +61,11 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     }
     OnStart() {
         this.Hte = this.Entity.GetComponent(3);
-        var t = this.Entity.GetComponent(217);
+        var t = this.Entity.GetComponent(218);
         if (!t?.Valid) return !1;
         this.Lie = t;
         t = this.Entity.GetComponent(189);
-        return !!t?.Valid && (this.WalkOnWaterStage = 0, this.Gce = t, this.mBe = this.Entity.GetComponent(186), this.H5g = this.Entity.GetComponent(39), this.vWr = this.Hte.HalfHeight + WALK_ON_WATER_HALF_HEIGHT_OFFSET, this.qWr(), this.k_(), this.ewr(), this.IKr = this.Hte.Actor.CapsuleComponent.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater), !0)
+        return !!t?.Valid && (this.WalkOnWaterStage = 0, this.Gce = t, this.mBe = this.Entity.GetComponent(186), this.N8g = this.Entity.GetComponent(39), this.vWr = this.Hte.HalfHeight + WALK_ON_WATER_HALF_HEIGHT_OFFSET, this.qWr(), this.k_(), this.ewr(), this.IKr = this.Hte.Actor.CapsuleComponent.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater), !0)
     }
     OnEnd() {
         return this.BKr(), this.$Wr(), !0
@@ -86,7 +86,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
         this.cz = void 0, this.fz = void 0, this.SKr = void 0, this.UWr = void 0, this.AWr = void 0, this.yKr = void 0
     }
     static get Dependencies() {
-        return [3, 189, 217]
+        return [3, 189, 218]
     }
     ewr() {
         this.Mao = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.Mao.WorldContextObject = this.Hte.Actor, this.Mao.Radius = 3, this.Mao.bIgnoreSelf = !0, this.Mao.bIsSingle = !0, this.Mao.SetDrawDebugTrace(this.IsDebug ? 1 : 0), this.Mao.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.Mao, CharacterSwimUtils.DebugColor3), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.Mao, CharacterSwimUtils.DebugColor4), this.pKr = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.pKr.WorldContextObject = this.Hte.Actor, this.pKr.Radius = this.Hte.Radius + WALK_ON_WATER_RADIUS_OFFSET, this.pKr.bIgnoreSelf = !0, this.pKr.bIsSingle = !0, this.pKr.SetDrawDebugTrace(this.IsDebug ? 1 : 0), this.pKr.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.pKr, CharacterSwimUtils.DebugColor1), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.pKr, CharacterSwimUtils.DebugColor2), this.Pq1 = UE.NewObject(UE.TraceLineElement.StaticClass()), this.Pq1.WorldContextObject = this.Hte.Actor, this.Pq1.bIgnoreSelf = !0, this.Pq1.bIsSingle = !0, this.Pq1.SetDrawDebugTrace(this.IsDebug ? 1 : 0), this.Pq1.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.Pq1, CharacterSwimUtils.DebugColor3), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.Pq1, CharacterSwimUtils.DebugColor4), this.vao = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.vao.WorldContextObject = this.Hte.Actor, this.vao.Radius = 3, this.vao.bIgnoreSelf = !0, this.vao.bIsSingle = !1, this.vao.SetDrawDebugTrace(this.IsDebug ? 1 : 0), this.vao.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.vao, CharacterSwimUtils.DebugColor1), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.vao, CharacterSwimUtils.DebugColor2)
@@ -198,7 +198,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
                 this.OKr();
                 break;
             case 0:
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] EnterNone"), this.ADu(0), 5 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_LEISURE || this.Hte?.Actor.OnMovementModeChanged || this.H5g?.IsFloating || this.Hte?.Actor.KuroSetMovementMode({
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] EnterNone"), this.ADu(0), 5 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_LEISURE || this.Hte?.Actor.OnMovementModeChanged || this.N8g?.IsFloating || this.Hte?.Actor.KuroSetMovementMode({
                     Mode: 3,
                     Context: "[CharacterWalkOnWaterComponent.EnterStage]"
                 })

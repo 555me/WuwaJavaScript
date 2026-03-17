@@ -26,7 +26,7 @@ class DrinksData {
             Ornament: 0
         };
         for (var [e] of this.SelectedEndMap) this.SelectedEndMap.set(e, !1);
-        this.FlavorValue = [0, 0, 0], i ? this.RequireId = i : (i = ConfigManager_1.ConfigManager.DrinksConfig.GetRequireListByRole(t), t = MathUtils_1.MathUtils.GetRandomItem([...i]), this.RequireId = t.Id), this.Data.RequireId = this.RequireId, this.hNg()
+        this.FlavorValue = [0, 0, 0], i ? this.RequireId = i : (i = ConfigManager_1.ConfigManager.DrinksConfig.GetRequireListByRole(t), t = MathUtils_1.MathUtils.GetRandomItem([...i]), this.RequireId = t.Id), this.Data.RequireId = this.RequireId, this.jNg()
     }
     GetCurData() {
         return this.Data
@@ -110,20 +110,20 @@ class DrinksData {
                 if (this.CurStep <= 1) {
                     var n, o, f = ModelManager_1.ModelManager.DrinksModel.GetDrinksByBaseId(t).Id;
                     for (const _ of h.LinkDrinkBase)
-                        if (f === _) return n = h.LikeStatus ? BUBBLE_DRINK_LIKE : BUBBLE_DRINK_DISLIKE, o = this.Pzf(), i.ConfigId = StringUtils_1.StringUtils.Format(n, String(this.RoleId), o), i.IsLike = h.LikeStatus, i
+                        if (f === _) return n = h.LikeStatus ? BUBBLE_DRINK_LIKE : BUBBLE_DRINK_DISLIKE, o = this.Azf(), i.ConfigId = StringUtils_1.StringUtils.Format(n, String(this.RoleId), o), i.IsLike = h.LikeStatus, i
                 } else if (2 === this.CurStep) {
                     for (const l of h.LinkBatching)
-                        if (l === t) return e = h.LikeStatus ? BUBBLE_DRINK_LIKE : BUBBLE_DRINK_DISLIKE, r = this.Pzf(), i.ConfigId = StringUtils_1.StringUtils.Format(e, String(this.RoleId), r), i.IsLike = h.LikeStatus, i
+                        if (l === t) return e = h.LikeStatus ? BUBBLE_DRINK_LIKE : BUBBLE_DRINK_DISLIKE, r = this.Azf(), i.ConfigId = StringUtils_1.StringUtils.Format(e, String(this.RoleId), r), i.IsLike = h.LikeStatus, i
                 } else
                     for (const M of h.LinkOrnament)
-                        if (M === t) return s = h.LikeStatus ? BUBBLE_DRINK_LIKE : BUBBLE_DRINK_DISLIKE, a = this.Pzf(), i.ConfigId = StringUtils_1.StringUtils.Format(s, String(this.RoleId), a), i.IsLike = h.LikeStatus, i
+                        if (M === t) return s = h.LikeStatus ? BUBBLE_DRINK_LIKE : BUBBLE_DRINK_DISLIKE, a = this.Azf(), i.ConfigId = StringUtils_1.StringUtils.Format(s, String(this.RoleId), a), i.IsLike = h.LikeStatus, i
             }
         }
     }
     GetDialogHintBubbleInfo() {
-        if (4 === this.CurStep) return this.ODg()
+        if (4 === this.CurStep) return this.jDg()
     }
-    ODg() {
+    jDg() {
         let t = "";
         for (const e of ConfigManager_1.ConfigManager.DrinksConfig.GetRequireList(this.RequireId).RoleLikeSetting) {
             var i = ConfigManager_1.ConfigManager.DrinksConfig.GetRoleLikeDrink(e);
@@ -137,11 +137,11 @@ class DrinksData {
     UpdateStepEnd(t, i) {
         this.SelectedEndMap.set(t, i)
     }
-    hNg() {
+    jNg() {
         this.RandomSort.length = 0, this.RandomSort = MathUtils_1.MathUtils.Shuffle([1, 2, 3])
     }
-    Pzf() {
-        0 === this.RandomSort.length && this.hNg();
+    Azf() {
+        0 === this.RandomSort.length && this.jNg();
         var t = this.RandomSort.shift();
         return String(t)
     }

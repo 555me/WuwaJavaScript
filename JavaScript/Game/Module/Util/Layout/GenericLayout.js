@@ -16,7 +16,7 @@ class GenericLayout {
     constructor(t, i, s = void 0, e = !1, r = !0) {
         this.eGe = void 0, this.uGo = void 0, this.cGo = void 0, this.AnimControllerComponent = void 0, this.mGo = [], this.dGo = [], this.CGo = [], this.gGo = new Map, this.fGo = void 0, this.gWt = new Queue_1.Queue, this.pjt = !1, this.IsRefreshAsync = !1, this.IsGridShowWhenCreate = !0, this.pGo = () => {
             this.UnBindLateUpdate()
-        }, this.IsRefreshAsync = e, this.IsGridShowWhenCreate = r, this.eGe = t, this.eGe.GetOwner().OnDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)?.GetOwner(), this.fGo && (this.fGo.GetUIItem().SetUIActive(!1), this.uGo = new ScrollViewDelegate_1.ScrollViewDelegate(i), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController())
+        }, this.IsRefreshAsync = e, this.IsGridShowWhenCreate = r, this.eGe = t, this.eGe.GetOwner().OnPreDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)?.GetOwner(), this.fGo && (this.fGo.GetUIItem().SetUIActive(!1), this.uGo = new ScrollViewDelegate_1.ScrollViewDelegate(i), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController())
     }
     get IsLock() {
         return this.pjt
@@ -49,7 +49,7 @@ class GenericLayout {
     ClearChildren() {
         for (const i of this.mGo) {
             var t = i.GetOwner();
-            t?.IsValid() && t.K2_DestroyActor()
+            t?.IsValid() && UE.LGUIBPLibrary.DestroyActorWithHierarchy(t, !0)
         }
         this.mGo.length = 0, this.dGo.length = 0, this.CGo.length = 0, this.gGo.clear()
     }

@@ -34,8 +34,8 @@ class CharDecalShadow extends CharRenderBase_1.CharRenderBase {
         var t = this.thr.K2_GetComponentsByClass(UE.PrimitiveComponent.StaticClass()),
             i = t.Num();
         for (let e = 0; e < i; e++) {
-            var a = t.Get(e);
-            a.CastShadow && this.ihr.set(a.GetName(), a)
+            var h = t.Get(e);
+            h.CastShadow && this.ihr.set(h.GetName(), h)
         }
     }
     AddPrimitiveComponent(e, t) {
@@ -87,7 +87,7 @@ class CharDecalShadow extends CharRenderBase_1.CharRenderBase {
         e !== this.Grm && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25, "CharDecalShadow SetShouldCastShadow", ["castShadow", e], ["name", this.GetRenderingComponent()?.GetCachedOwnerName()]), (this.Grm = e) ? (this.UpdateDecalShadow(this.Frm), this.UpdateRealTimeShadow(this.Nrm)) : (this.UpdateDecalShadow(!1), this.UpdateRealTimeShadow(!1)))
     }
     SetDecalShadowOpacity(e) {
-        this.shr = e, this.Frm && this.Grm && (e < MathUtils_1.MathUtils.KindaSmallNumber ? this.rhr.SetVisibility(!1) : (this.rhr.SetVisibility(!0), this.nhr.SetScalarParameterValue(materialParameterNameOpacity, e)))
+        this.shr = e, this.rhr && this.Frm && this.Grm && (e < MathUtils_1.MathUtils.KindaSmallNumber ? this.rhr.SetVisibility(!1) : (this.rhr.SetVisibility(!0), this.nhr.SetScalarParameterValue(materialParameterNameOpacity, e)))
     }
     SetRealTimeShadowOpacity(e) {
         if (this.shr = e, this.Nrm && 3 === this.GetRenderingComponent().RenderType && this.Grm) {
@@ -96,10 +96,8 @@ class CharDecalShadow extends CharRenderBase_1.CharRenderBase {
         }
     }
     uhr(e, t, i) {
-        this.rhr.ZFadingFactor = e.ZDistanceFadeFactor, this.rhr.ZFadingPower = e.ZDistanceFadePower, this.nhr = UE.KismetMaterialLibrary.CreateDynamicMaterialInstance(this.rhr, e.DecalShadowMaterial), this.rhr.SetDecalMaterial(this.nhr);
-        var a = 25 * e.DecalBoxScaleHori,
-            i = i * e.DecalBoxScaleVerti;
-        this.rhr.D_SetWorldScale3D(new UE.VectorDouble(i, a, a))
+        var h;
+        this.rhr && (this.rhr.ZFadingFactor = e.ZDistanceFadeFactor, this.rhr.ZFadingPower = e.ZDistanceFadePower, this.nhr = UE.KismetMaterialLibrary.CreateDynamicMaterialInstance(this.rhr, e.DecalShadowMaterial), this.rhr.SetDecalMaterial(this.nhr), h = 25 * e.DecalBoxScaleHori, i = i * e.DecalBoxScaleVerti, this.rhr.D_SetWorldScale3D(new UE.VectorDouble(i, h, h)))
     }
     GetStatName() {
         return "CharDecalShadow"

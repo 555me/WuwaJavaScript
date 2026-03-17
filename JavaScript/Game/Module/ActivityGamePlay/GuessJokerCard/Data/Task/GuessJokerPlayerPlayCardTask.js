@@ -32,7 +32,7 @@ class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
                 const n = ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber;
                 0 === n && !ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowInitialNoPairTip || GuessJokerController_1.GuessJokerController.OpenGuessJokerFloatTipsView("GuessJoker_Player_NoPlayCard"), void ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions([new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(0, 3), new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
                     this.SetRequestFinished(!0), ControllerHolder_1.ControllerHolder.GuessJokerController.RequestJokerGuessPlayCard([], () => {
-                        this.ROg()
+                        this.aGg()
                     })
                 })])
             } else {
@@ -46,7 +46,7 @@ class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
                                 e(), this.FinishTask()
                             })
                         })) : (o.push(new GuessJokerRemoveMiddleCardsAction_1.GuessJokerRemoveMiddleCardsAction), o.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
-                            s.SetPositionPanelCardsDark(3, !1), ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateNpcIdleState(), s.SetPlayerCardClickCallback(void 0), this.ROg()
+                            s.SetPositionPanelCardsDark(3, !1), ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateNpcIdleState(), s.SetPlayerCardClickCallback(void 0), this.aGg()
                         }))), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(o)
                     })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "出牌请求进行中，忽略重复点击")
                 });
@@ -60,7 +60,7 @@ class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
             }
         } else this.FinishTask()
     }
-    ROg() {
+    aGg() {
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.HasPlayerNewCardInHand() ? ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions([new GuessJokerShuffleCardsAction_1.GuessJokerShuffleCardsAction(3), new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearPlayerDrawnCard(), this.FinishTask()
         })]) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearPlayerDrawnCard(), this.FinishTask())

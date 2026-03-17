@@ -12,11 +12,11 @@ const UE = require("ue"),
     DragSortScrollView_1 = require("./DragSortScrollView");
 class MotorcycleMusicSortView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.G6e = void 0, this.dGf = () => {
+        super(...arguments), this.xqe = void 0, this.G6e = void 0, this.mGf = () => {
             this.xqe?.IsDragging() ? this.xqe.CancelDrag() : this.CloseMe()
-        }, this.mGf = () => {
-            this.GetItem(0)?.SetUIActive(!1)
         }, this.fGf = () => {
+            this.GetItem(0)?.SetUIActive(!1)
+        }, this.gGf = () => {
             this.GetItem(0)?.SetUIActive(!0)
         }, this.Bqe = () => {
             return new MotorcycleMusicSortItem
@@ -32,15 +32,15 @@ class MotorcycleMusicSortView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.dGf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.mGf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.dGf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.mGf)
     }
     async OnBeforeStartAsync() {
         new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.CloseMe.bind(this)), this.xqe = new DragSortScrollView_1.DragSortScrollView(this.GetScrollViewWithScrollbar(2), this.Bqe);
         var e = this.OpenParam;
-        this.G6e = e.OnCallback, await this.xqe.RefreshByDataAsync(e.MusicList), this.xqe && (this.xqe.OnItemPointerDownCallback = this.mGf, this.xqe.OnItemPointerUpCallback = this.fGf)
+        this.G6e = e.OnCallback, await this.xqe.RefreshByDataAsync(e.MusicList), this.xqe && (this.xqe.OnItemPointerDownCallback = this.fGf, this.xqe.OnItemPointerUpCallback = this.gGf)
     }
     OnBeforeShowImplementImplement() {
         UiManager_1.UiManager.AddTickView(this)

@@ -14,7 +14,7 @@ const UE = require("ue"),
     RoleSkillOuterPassiveSkillItem_1 = require("./RoleSkillOuterPassiveSkillItem");
 class RoleSkillTreeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this.vdo = void 0, this.Mdo = void 0, this.Edo = void 0, this.Sdo = void 0, this.$pt = void 0, this.aIm = void 0, this.B$f = void 0, this.v9f = !1, this.ydo = () => {
+        super(...arguments), this.dFe = 0, this.vdo = void 0, this.Mdo = void 0, this.Edo = void 0, this.Sdo = void 0, this.$pt = void 0, this.aIm = void 0, this.k$f = void 0, this.y9f = !1, this.ydo = () => {
             var e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe);
             UiManager_1.UiManager.OpenView("RoleSkillInputView", e)
         }, this.UpdateRole = e => {
@@ -40,17 +40,17 @@ class RoleSkillTreeItem extends UiPanelBase_1.UiPanelBase {
         await this.XWd(), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     async XWd() {
-        this.vdo = new RoleSkillInnerPassiveSkillAndOuterPassiveSkillItem_1.RoleSkillInnerPassiveSkillAndOuterPassiveSkillItem, this.vdo.SetSkillBranchEnable(this.v9f);
+        this.vdo = new RoleSkillInnerPassiveSkillAndOuterPassiveSkillItem_1.RoleSkillInnerPassiveSkillAndOuterPassiveSkillItem, this.vdo.SetSkillBranchEnable(this.y9f);
         var e = this.vdo.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()),
-            i = (this.Edo = new RoleSkillOuterPassiveSkillItem_1.RoleSkillOuterPassiveSkillItem, this.Edo.SetSkillBranchEnable(this.v9f), this.Edo.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())),
-            t = (this.aIm = new RoleSkillOuterPassiveSkillItem_1.RoleSkillOuterPassiveSkillItem, this.aIm.SetSkillBranchEnable(this.v9f), this.aIm.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())),
+            i = (this.Edo = new RoleSkillOuterPassiveSkillItem_1.RoleSkillOuterPassiveSkillItem, this.Edo.SetSkillBranchEnable(this.y9f), this.Edo.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())),
+            t = (this.aIm = new RoleSkillOuterPassiveSkillItem_1.RoleSkillOuterPassiveSkillItem, this.aIm.SetSkillBranchEnable(this.y9f), this.aIm.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())),
             s = this.Bdo(),
-            l = this.k$f();
+            l = this.q$f();
         await Promise.all([e, i, t, s, l])
     }
     Refresh() {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe);
-        this.RefreshRole(e.GetRoleSkillTreeConfig()), this.g9f()
+        this.RefreshRole(e.GetRoleSkillTreeConfig()), this.C9f()
     }
     async Bdo() {
         var i = [1, 2, 3, 4],
@@ -58,13 +58,13 @@ class RoleSkillTreeItem extends UiPanelBase_1.UiPanelBase {
         for (let e = 0; e < i.length; e++) {
             var s = i[e],
                 l = new RoleSkillInnerSkillAndOuterAttributeItem_1.RoleSkillInnerSkillAndOuterAttributeItem,
-                s = (l.SetSkillBranchEnable(this.v9f), l.CreateThenShowByActorAsync(this.GetItem(s).GetOwner()));
+                s = (l.SetSkillBranchEnable(this.y9f), l.CreateThenShowByActorAsync(this.GetItem(s).GetOwner()));
             this.Mdo[e] = l, t.push(s)
         }
         await Promise.all(t)
     }
-    async k$f() {
-        this.B$f = new RoleSkillBranchItem_1.RoleSkillBranchItem, await this.B$f.CreateByActorAsync(this.GetItem(8).GetOwner())
+    async q$f() {
+        this.k$f = new RoleSkillBranchItem_1.RoleSkillBranchItem, await this.k$f.CreateByActorAsync(this.GetItem(8).GetOwner())
     }
     SelectSkillItem(e, i = !1) {
         e === this.Sdo ? this.Sdo.SetToggleState(1) : (this.Sdo?.SetToggleState(0), this.Sdo = e, this.Sdo.SetToggleState(1, i))
@@ -132,21 +132,21 @@ class RoleSkillTreeItem extends UiPanelBase_1.UiPanelBase {
     GetCurrentSelectedSkillItem() {
         return this.Sdo
     }
-    g9f() {
-        this.B$f.Refresh(this.dFe, this.v9f)
+    C9f() {
+        this.k$f.Refresh(this.dFe, this.y9f)
     }
     OnRoleSkillBranchChanged() {
-        if (this.g9f(), this.vdo?.OnSkillBranchChanged(), this.Edo?.OnSkillBranchChanged(), this.aIm?.OnSkillBranchChanged(), this.Mdo)
+        if (this.C9f(), this.vdo?.OnSkillBranchChanged(), this.Edo?.OnSkillBranchChanged(), this.aIm?.OnSkillBranchChanged(), this.Mdo)
             for (const e of this.Mdo) e.OnSkillBranchChanged()
     }
     SetEnableSwitchBranch(e) {
-        this.v9f = e
+        this.y9f = e
     }
     SetSkillBranchVisible(e, i) {
-        this.B$f?.SetSkillBranchVisible(e, i)
+        this.k$f?.SetSkillBranchVisible(e, i)
     }
     SetSkillBranchTipsVisible(e) {
-        this.B$f?.SetSkillBranchTipsVisible(e)
+        this.k$f?.SetSkillBranchTipsVisible(e)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if ("FirstDoubleTag" === e[0]) {

@@ -36,7 +36,7 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
         }
     }
     OnInit() {
-        return this.Xte = this.Entity.CheckGetComponent(217), !0
+        return this.Xte = this.Entity.CheckGetComponent(218), !0
     }
     OnStart() {
         var e, t;

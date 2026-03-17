@@ -15,6 +15,7 @@ const puerts_1 = require("puerts"),
     EntityGravityConfigAll_1 = require("../../../Core/Define/ConfigQuery/EntityGravityConfigAll"),
     ExploreProgressById_1 = require("../../../Core/Define/ConfigQuery/ExploreProgressById"),
     InstanceDungeonAll_1 = require("../../../Core/Define/ConfigQuery/InstanceDungeonAll"),
+    MapFogByAreaId_1 = require("../../../Core/Define/ConfigQuery/MapFogByAreaId"),
     MapFogByFog_1 = require("../../../Core/Define/ConfigQuery/MapFogByFog"),
     MapNoteById_1 = require("../../../Core/Define/ConfigQuery/MapNoteById"),
     MapRangeByMapId_1 = require("../../../Core/Define/ConfigQuery/MapRangeByMapId"),
@@ -64,8 +65,8 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
         return r ? r.TeleportEntityConfigId : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "传送表找不到配置", ["Id", e]), 0)
     }
     GetAkiMapConfig(e, r = !0) {
-        var i = this.KYa.get(e);
-        return !i && r && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "AkiMap表找不到配置", ["MapId", e]), i
+        var o = this.KYa.get(e);
+        return !o && r && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "AkiMap表找不到配置", ["MapId", e]), o
     }
     GetAkiMapSourceConfig(e) {
         var r = AkiMapSourceByMapId_1.configAkiMapSourceByMapId.GetConfig(e);
@@ -93,6 +94,9 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
     GetMapFogConfig(e) {
         return MapFogByFog_1.configMapFogByFog.GetConfig(e)
     }
+    GetMapFogByAreaId(e) {
+        return MapFogByAreaId_1.configMapFogByAreaId.GetConfigList(e) ?? []
+    }
     GetAllMapRangeConfigByMapId(e) {
         return MapRangeByMapId_1.configMapRangeByMapId.GetConfigList(e)
     }
@@ -112,12 +116,12 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
             this.Bu1.clear();
             e = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectDir()), e = UE.KismetSystemLibrary.ConvertToAbsolutePath("" + e + IGlobal_1.globalConfigTemp.GravityAbnormalEntityListPath);
             if (UE.BlueprintPathsLibrary.FileExists(e)) {
-                var i = (0, puerts_1.$ref)(""),
-                    i = (UE.KuroStaticLibrary.LoadFileToString(i, e), i = (0, puerts_1.$unref)(i), JSON.parse(i));
-                for (const n of i.AllConfig)
+                var o = (0, puerts_1.$ref)(""),
+                    o = (UE.KuroStaticLibrary.LoadFileToString(o, e), o = (0, puerts_1.$unref)(o), JSON.parse(o));
+                for (const n of o.AllConfig)
                     for (const a of n.EntityDirectionConfig) {
-                        var o = this.Bu1.get(n.LevelId) ?? new Map;
-                        this.Bu1.set(n.LevelId, o), o.set(a.EntityId, a)
+                        var i = this.Bu1.get(n.LevelId) ?? new Map;
+                        this.Bu1.set(n.LevelId, i), i.set(a.EntityId, a)
                     }
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Editor", 63, "文件不存在", ["Path", e])
         }
@@ -130,11 +134,11 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
     }
     GetEntityGravityDirection(e, r) {
         if (PublicUtil_1.PublicUtil.UseDbConfig()) {
-            var i = this.GetEntityGravityConfig(e, r);
-            if (i && 3 <= i.GravityDirection.length) return MapUtil_1.MapUtil.IsStandardGravity(i.GravityDirection[2]) ? 1 : 2
+            var o = this.GetEntityGravityConfig(e, r);
+            if (o && 3 <= o.GravityDirection.length) return MapUtil_1.MapUtil.IsStandardGravity(o.GravityDirection[2]) ? 1 : 2
         } else {
-            i = this.GetEditorEntityGravityConfig(e, r);
-            if (i && void 0 !== i.GravityDirection?.Z) return MapUtil_1.MapUtil.IsStandardGravity(i.GravityDirection?.Z) ? 1 : 2
+            o = this.GetEditorEntityGravityConfig(e, r);
+            if (o && void 0 !== o.GravityDirection?.Z) return MapUtil_1.MapUtil.IsStandardGravity(o.GravityDirection?.Z) ? 1 : 2
         }
         return 0
     }

@@ -51,7 +51,7 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Config Invalid", ["CreatureGenID:", t.GetOwnerId()], ["PbDataId:", t.GetPbDataId()]), !1;
         this.Mne = t.GetPbDataId();
         t = t.GetBaseInfo();
-        if (this.Qsn = t.OnlineInteractType ?? 0, this.wsn = this.Entity.GetComponent(208), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:", this.Mne]), !1;
+        if (this.Qsn = t.OnlineInteractType ?? 0, this.wsn = this.Entity.GetComponent(209), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:", this.Mne]), !1;
         this.wsn.HasTag(-662723379) && (this.Rjt = !0);
         t = (this.Ksn = 0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
         return t && (this.Ksn = t.Range * t.Range), this.fgt = Vector_1.Vector.Create(), this.Fsn = Vector_1.Vector.Create(), this.LHo = Vector_1.Vector.Create(), this.Vsn = Vector_1.Vector.Create(), this.Hsn = 0, !(this.jsn = 0)
@@ -64,7 +64,7 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
             i = (t.iVn = new Array, Protocol_1.Aki.Protocol.o4s.create()),
             e = (i.P5n = Protocol_1.Aki.Protocol.Gks.create(), i.g8n = Protocol_1.Aki.Protocol.D2s.create(), this.Hte.ActorLocationProxy),
             s = this.Hte.ActorRotationProxy;
-        i.P5n.X = e.X, i.P5n.Y = e.Y, i.P5n.Z = e.Z, i.g8n.Pitch = s.Pitch, i.g8n.Roll = s.Roll, i.g8n.Yaw = s.Yaw, i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i), CombatMessage_1.CombatNet.Send(15098, this.Entity, t)
+        i.P5n.X = e.X, i.P5n.Y = e.Y, i.P5n.Z = e.Z, i.g8n.Pitch = s.Pitch, i.g8n.Roll = s.Roll, i.g8n.Yaw = s.Yaw, i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i), CombatMessage_1.CombatNet.Send(19508, this.Entity, t)
     }
     OnEnd() {
         return this.kre(), !0

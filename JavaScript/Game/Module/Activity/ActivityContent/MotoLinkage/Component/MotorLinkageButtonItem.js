@@ -8,12 +8,12 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class MotorLinkageButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this._Dm = 0, this.NTt = void 0, this.U6f = void 0, this.Y9f = void 0, this.Fr = () => {
+        super(...arguments), this._Dm = 0, this.NTt = void 0, this.x6f = void 0, this.Z9f = void 0, this.Fr = () => {
             this.NTt?.(this._Dm)
-        }, this.A6f = () => {
-            this.U6f?.(this._Dm)
-        }, this.Q9f = () => {
-            this.Y9f?.()
+        }, this.D6f = () => {
+            this.x6f?.(this._Dm)
+        }, this.Y9f = () => {
+            this.Z9f?.()
         }
     }
     OnRegisterComponent() {
@@ -28,7 +28,7 @@ class MotorLinkageButton extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var t = this.GetButton(0);
-        t && (t.OnPointEnterCallBack.Bind(this.A6f), t.OnPointExitCallBack.Bind(this.Q9f))
+        t && (t.OnPointEnterCallBack.Bind(this.D6f), t.OnPointExitCallBack.Bind(this.Y9f))
     }
     OnBeforeShow() {
         this.Refresh()
@@ -44,10 +44,10 @@ class MotorLinkageButton extends UiPanelBase_1.UiPanelBase {
         this.NTt = t
     }
     SetEnterCallback(t) {
-        this.U6f = t
+        this.x6f = t
     }
     SetExitCallback(t) {
-        this.Y9f = t
+        this.Z9f = t
     }
 }
 exports.MotorLinkageButton = MotorLinkageButton;

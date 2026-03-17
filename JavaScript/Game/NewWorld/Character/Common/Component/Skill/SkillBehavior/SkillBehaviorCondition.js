@@ -76,7 +76,7 @@ class SkillBehaviorCondition {
         return i.SkillComponent.SkillTarget && (a = (r = i.Entity.GetComponent(1)).ActorLocation, i = i.SkillComponent.GetTargetTransform().GetLocation().op_Subtraction(a), t.IgnoreZ && (i.Z = 0), i.Normalize(MathCommon_1.MathCommon.SmallNumber), a = t.Sign ? MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(r.ActorForwardProxy, i, Vector_1.Vector.UpVectorDouble) : MathUtils_1.MathUtils.GetAngleByVectorDot(r.ActorForwardProxy, i), e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, a, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
     }
     static dZo(t, i) {
-        i = i.Entity.GetComponent(217), i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
+        i = i.Entity.GetComponent(218), i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
         return t.Reverse ? !i : i
     }
     static CZo(t, i) {

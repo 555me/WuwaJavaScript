@@ -38,14 +38,14 @@ class MotorcycleRootView extends UiViewBase_1.UiViewBase {
         }, this.yqe = e => {
             e = this.TabDataList[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
-        }, this.Umf = e => {
+        }, this.Kmf = e => {
             if (e.Currency && this.TabComponent.SetCurrencyItemList(e.Currency), void 0 !== e.IsObserving) {
                 const t = e.IsObserving;
                 t ? this.PlaySequence("UiOut", () => {
                     this.TabComponent.SetUiActive(!t)
                 }, !0) : (this.TabComponent.SetUiActive(!t), this.PlaySequence("UiIn", () => {}, !0))
             }
-        }, this.BNf = t => {
+        }, this.kNf = t => {
             var e = this.TabDataList.findIndex(e => e.ChildViewName === t);
             this.TabComponent.SelectToggleByIndex(e)
         }, this.CloseClick = () => {
@@ -78,10 +78,10 @@ class MotorcycleRootView extends UiViewBase_1.UiViewBase {
         this.TabComponent && (this.TabComponent.Destroy(), this.TabComponent = void 0), this.TabViewComponent && (this.TabViewComponent.DestroyTabViewComponent(), this.TabViewComponent = void 0), ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateSelectedTreeType(0)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopRootUpdate, this.Umf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectMotorDevelopTab, this.BNf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopRootUpdate, this.Kmf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectMotorDevelopTab, this.kNf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDevelopRootUpdate, this.Umf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectMotorDevelopTab, this.BNf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDevelopRootUpdate, this.Kmf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectMotorDevelopTab, this.kNf)
     }
     InitTabComponent() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e, this.pqe, this.yqe);

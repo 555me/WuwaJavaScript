@@ -43,7 +43,7 @@ class CameraRecorderObject {
 }
 class CharacterRecorderObject {
     constructor(r, e, t, i, n, o, c, u) {
-        this.Tae = r, this.GQu = e, this.ae = t, this.n8 = i, this.E0 = 0, this.Recorder = void 0, this.k7g = new Map, this.q7g = new Map, this.far = new Map, this.tfe = void 0, this.FQu = r => {}, this.par = (r, e, t) => {
+        this.Tae = r, this.GQu = e, this.ae = t, this.n8 = i, this.E0 = 0, this.Recorder = void 0, this.A$g = new Map, this.D$g = new Map, this.far = new Map, this.tfe = void 0, this.FQu = r => {}, this.par = (r, e, t) => {
             this.far.set(t, new MaterialControllerParam(r, e, RecorderBlueprintFunctionLibrary.RecordingTimeNoBlueprint()))
         }, this.var = r => {
             var e, t = this.far.get(r);
@@ -56,7 +56,7 @@ class CharacterRecorderObject {
         }, this.E0 = r.GetEntityIdNoBlueprint(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "Start Character Recorder", ["Actor", r.GetName()], ["EntityId", this.E0], ["Time", t]);
         e = r => {
             var e;
-            this.tfe = this.Tae.Mesh?.SkeletalMesh, this.Recorder = UE.NewObject(UE.KuroCharacterRecorder.StaticClass()), this.k7g.set(this.tfe, this.Recorder), this.Recorder.bRecordSkeletalMeshAnimSeq = o, this.Recorder.bActorPossessable = c, this.Recorder.bComponentPossessable = u, this.Recorder.bUseClone = !CharacterRecorderObject.NotUseCloneType.has(this.Tae.GetEntityNoBlueprint().GetComponent(1).CreatureData.GetEntityType()), this.Recorder.bUseClone || (e = (0, puerts_1.$ref)(void 0), UE.KuroAnimEdLibrary.CreateNewBlueprint(this.n8 + this.Tae.GetName(), this.Tae, e, void 0), this.Recorder.BaseBlueprint = (0, puerts_1.$unref)(e)), this.Recorder.SetRecordActor(this.Tae, n, exports.RECORDER_MAX_SPEED), this.Recorder.StartRecorder(this.GQu, r), this.Recorder.SetNotifiesRecordConfigs(RecorderBlueprintFunctionLibrary.RecordNotifies, RecorderBlueprintFunctionLibrary.ReplaceNotifies)
+            this.tfe = this.Tae.Mesh?.SkeletalMesh, this.Recorder = UE.NewObject(UE.KuroCharacterRecorder.StaticClass()), this.A$g.set(this.tfe, this.Recorder), this.Recorder.bRecordSkeletalMeshAnimSeq = o, this.Recorder.bActorPossessable = c, this.Recorder.bComponentPossessable = u, this.Recorder.bUseClone = !CharacterRecorderObject.NotUseCloneType.has(this.Tae.GetEntityNoBlueprint().GetComponent(1).CreatureData.GetEntityType()), this.Recorder.bUseClone || (e = (0, puerts_1.$ref)(void 0), UE.KuroAnimEdLibrary.CreateNewBlueprint(this.n8 + this.Tae.GetName(), this.Tae, e, void 0), this.Recorder.BaseBlueprint = (0, puerts_1.$unref)(e)), this.Recorder.SetRecordActor(this.Tae, n, exports.RECORDER_MAX_SPEED), this.Recorder.StartRecorder(this.GQu, r), this.Recorder.SetNotifiesRecordConfigs(RecorderBlueprintFunctionLibrary.RecordNotifies, RecorderBlueprintFunctionLibrary.ReplaceNotifies)
         };
         e(t), this.FQu = e, EventSystem_1.EventSystem.AddWithTarget(r.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, this.par), EventSystem_1.EventSystem.AddWithTarget(r.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, this.var), EventSystem_1.EventSystem.AddWithTarget(r.GetEntityNoBlueprint(), EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged, this.G5u)
     }
@@ -65,14 +65,14 @@ class CharacterRecorderObject {
     }
     TickRecorder(r) {
         var e, t, i;
-        this.tfe !== this.Tae.Mesh?.SkeletalMesh ? (e = RecorderBlueprintFunctionLibrary.RecordingTimeNoBlueprint(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "Change Character Mesh Recorder", ["Actor", this.Tae?.GetName()], ["EntityId", this.E0], ["Time", e]), (t = this.Recorder.AddNotify(UE.TsAnimNotifyStateAddCharRendering_C.StaticClass(), FNameUtil_1.FNameUtil.EMPTY, this.ae, e - this.ae)) && (t.RenderType = this.Tae.RenderType), this.Recorder.PauseRecorder(), this.q7g.set(this.tfe, e), t = this.Recorder.GetMainGuid(), this.tfe = this.Tae.Mesh?.SkeletalMesh, this.Recorder = this.k7g.get(this.tfe), this.Recorder ? this.Recorder.ContinueRecorder(e - this.q7g.get(this.tfe)) : this.FQu(e), i = this.Recorder.GetMainGuid(), UE.KuroRecorderLibrary.ChangeAttachTrack(this.GQu, t, i, e)) : this.Recorder.TickRecorder(r)
+        this.tfe !== this.Tae.Mesh?.SkeletalMesh ? (e = RecorderBlueprintFunctionLibrary.RecordingTimeNoBlueprint(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "Change Character Mesh Recorder", ["Actor", this.Tae?.GetName()], ["EntityId", this.E0], ["Time", e]), (t = this.Recorder.AddNotify(UE.TsAnimNotifyStateAddCharRendering_C.StaticClass(), FNameUtil_1.FNameUtil.EMPTY, this.ae, e - this.ae)) && (t.RenderType = this.Tae.RenderType), this.Recorder.PauseRecorder(), this.D$g.set(this.tfe, e), t = this.Recorder.GetMainGuid(), this.tfe = this.Tae.Mesh?.SkeletalMesh, this.Recorder = this.A$g.get(this.tfe), this.Recorder ? this.Recorder.ContinueRecorder(e - this.D$g.get(this.tfe)) : this.FQu(e), i = this.Recorder.GetMainGuid(), UE.KuroRecorderLibrary.ChangeAttachTrack(this.GQu, t, i, e)) : this.Recorder.TickRecorder(r)
     }
     StopRecorder() {
         var r, e, t = RecorderBlueprintFunctionLibrary.RecordingTimeNoBlueprint(),
             t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "Stop Character Recorder", ["Actor", this.Tae?.GetName()], ["EntityId", this.E0], ["Time", t]), this.Recorder.AddNotify(UE.TsAnimNotifyStateAddCharRendering_C.StaticClass(), FNameUtil_1.FNameUtil.EMPTY, this.ae, RecorderBlueprintFunctionLibrary.RecordingTimeNoBlueprint() - this.ae));
         t && (t.RenderType = this.Tae.RenderType), EntitySystem_1.EntitySystem.Get(this.E0) && (EventSystem_1.EventSystem.RemoveWithTarget(this.Tae.CharRenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, this.par), EventSystem_1.EventSystem.RemoveWithTarget(this.Tae.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController, this.var), EventSystem_1.EventSystem.RemoveWithTarget(this.Tae.GetEntityNoBlueprint(), EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged, this.G5u));
         for ([r] of this.far) this.var(r);
-        for ([, e] of this.k7g) e.StopRecorder()
+        for ([, e] of this.A$g) e.StopRecorder()
     }
 }
 CharacterRecorderObject.gAr = void 0;
@@ -279,7 +279,7 @@ class RecorderBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
                         }
                     }
                 } if (RecorderBlueprintFunctionLibrary.EnableSceneItemRecord)
-            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.Valid && a.Entity && (t = a.Entity).Active && !RecorderBlueprintFunctionLibrary.SceneItemRecorders.has(a.Entity.Id) && (i = t.GetComponent(0)) && RecorderBlueprintFunctionLibrary.SceneItemTypes.has(i.GetEntityType()) && (!(i = t.GetComponent(214)).GetIsSceneInteractionLoadCompleted() || Vector_1.Vector.DistSquared(i.ActorLocationProxy, r) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new SceneItemRecorderObject(i, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.SceneItemRecorders.set(t.Id, i), e = !0));
+            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a.Valid && a.Entity && (t = a.Entity).Active && !RecorderBlueprintFunctionLibrary.SceneItemRecorders.has(a.Entity.Id) && (i = t.GetComponent(0)) && RecorderBlueprintFunctionLibrary.SceneItemTypes.has(i.GetEntityType()) && (!(i = t.GetComponent(215)).GetIsSceneInteractionLoadCompleted() || Vector_1.Vector.DistSquared(i.ActorLocationProxy, r) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new SceneItemRecorderObject(i, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.RecordInterval), RecorderBlueprintFunctionLibrary.SceneItemRecorders.set(t.Id, i), e = !0));
         return e
     }
     static StartEffectRecorders(r) {
@@ -319,7 +319,7 @@ RecorderBlueprintFunctionLibrary.CharacterTypesInternal = void 0, RecorderBluepr
 }, RecorderBlueprintFunctionLibrary.RecorderPlayerInitialized = !1, RecorderBlueprintFunctionLibrary.OnCreateEntity = (r, e) => {
     var t, i;
     RecorderBlueprintFunctionLibrary.CharacterRecorders.has(e.Id) || (i = e.Entity.GetComponent(3))?.Valid && (t = RecorderBlueprintFunctionLibrary.FindCenterLocation(), Vector_1.Vector.DistSquared(i.ActorLocationProxyNoUpdate, t) > RecorderBlueprintFunctionLibrary.RecordDistSquared || (i = new CharacterRecorderObject(e.Entity.GetComponent(3).Actor, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.OutPath, RecorderBlueprintFunctionLibrary.RecordInterval, RecorderBlueprintFunctionLibrary.RecordSkeletalMeshAnimSeq, RecorderBlueprintFunctionLibrary.ActorPossessable, RecorderBlueprintFunctionLibrary.ComponentPossessable), RecorderBlueprintFunctionLibrary.CharacterRecorders.set(e.Id, i)))
-}, RecorderBlueprintFunctionLibrary.OnPlayCameraLevelSequence = (r, e, t, i) => {
+}, RecorderBlueprintFunctionLibrary.OnPlayCameraLevelSequence = (r, e, t, i, n, o) => {
     e = RecorderBlueprintFunctionLibrary.FindCharacterRecorder(e), e && RecorderBlueprintFunctionLibrary.OverrideAttached.Set(new UE.FName("Role"), e.GetMainGuid()), RecorderBlueprintFunctionLibrary.EnableCameraRecord && RecorderBlueprintFunctionLibrary.SequenceCameraRecorder?.Recorder && RecorderBlueprintFunctionLibrary.OverrideAttached.Set(new UE.FName("SequenceCamera"), RecorderBlueprintFunctionLibrary.SequenceCameraRecorder.Recorder.GetMainGuid()), e = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(i);
     UE.KuroRecorderLibrary.CopyLevelSequence(r, RecorderBlueprintFunctionLibrary.OutputSequence, RecorderBlueprintFunctionLibrary.RecordingTimeInternal, RecorderBlueprintFunctionLibrary.OverrideAttached, RecorderBlueprintFunctionLibrary.IgnoreClasses, e)
 }, exports.default = RecorderBlueprintFunctionLibrary;

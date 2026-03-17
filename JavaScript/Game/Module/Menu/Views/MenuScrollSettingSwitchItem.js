@@ -83,11 +83,10 @@ class MenuScrollSettingSwitchItem extends MenuScrollSettingBaseItem_1.MenuScroll
         this.Data && this.Data.HasDetailText() && (t = this.GetText(5), i = this.Data.GetDetailTextId(), LguiUtil_1.LguiUtil.SetLocalTextNew(t, i))
     }
     cHa() {
-        this.Data && this.GetSprite(6)?.SetUIActive(this.Data.HasDetailText())
+        this.Data && this.GetSprite(6)?.SetUIActive(this.Data.ShowHelpBtn())
     }
     async RefreshDetailSprite() {
-        var t;
-        this.Data && (t = this.Data.CanClickWhenDisable ? MenuDefine_1.DETAIL_SPRITE_PATH : MenuDefine_1.LOCK_SPRITE_PATH, await Promise.all([this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(8), 6), this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(8), 7), this.SetExtendToggleSpriteTransitionByPath(t, this.GetUiExtendToggleSpriteTransition(8), 8)]))
+        this.Data && await this.SetToggleSprite(...this.Data.GetDetailSpritePath(), 8, 6)
     }
 }
 exports.MenuScrollSettingSwitchItem = MenuScrollSettingSwitchItem;

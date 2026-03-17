@@ -23,6 +23,8 @@ const Info_1 = require("../../../../Core/Common/Info"),
     PhantomMainPropertyById_1 = require("../../../../Core/Define/ConfigQuery/PhantomMainPropertyById"),
     PhantomMainPropertyByRandGroupId_1 = require("../../../../Core/Define/ConfigQuery/PhantomMainPropertyByRandGroupId"),
     PhantomMainPropItemById_1 = require("../../../../Core/Define/ConfigQuery/PhantomMainPropItemById"),
+    PhantomManagePlanV2All_1 = require("../../../../Core/Define/ConfigQuery/PhantomManagePlanV2All"),
+    PhantomManagePlanV2ByFetterId_1 = require("../../../../Core/Define/ConfigQuery/PhantomManagePlanV2ByFetterId"),
     PhantomQualityByQuality_1 = require("../../../../Core/Define/ConfigQuery/PhantomQualityByQuality"),
     PhantomRarityAll_1 = require("../../../../Core/Define/ConfigQuery/PhantomRarityAll"),
     PhantomRarityByRare_1 = require("../../../../Core/Define/ConfigQuery/PhantomRarityByRare"),
@@ -221,6 +223,18 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     GetFetterNameByFetterNameId(e) {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
     }
+    GetPhantomManagerPlanByFetterId(e) {
+        return PhantomManagePlanV2ByFetterId_1.configPhantomManagePlanV2ByFetterId.GetConfigList(e) ?? []
+    }
+    GetPhantomManagerPlanAll() {
+        return PhantomManagePlanV2All_1.configPhantomManagePlanV2All.GetConfigList() ?? []
+    }
+    GetPhantomManagerShareCodeMax() {
+        return CommonParamById_1.configCommonParamById.GetIntConfig("PhBaPlanCodeMaxCount") ?? 30
+    }
+    GetPhantomManagerShareCodeMin() {
+        return CommonParamById_1.configCommonParamById.GetIntConfig("PhBaPlanCodeMinCount") ?? 20
+    }
     GetTrialPhantomPropConfig(e) {
         return TrailPhantomPropById_1.configTrailPhantomPropById.GetConfig(e)
     }
@@ -361,6 +375,9 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhantomVicePolishCostByLockCount(e) {
         return PhantomVicePolishConfigByPropCount_1.configPhantomVicePolishConfigByPropCount.GetConfig(e)
+    }
+    GetPhantomSharedCodeCd() {
+        return CommonParamById_1.configCommonParamById.GetIntConfig("PhBaPlanCodeShareCheckCD") ?? 30
     }
     OnClear() {
         return this.jVi.clear(), !0

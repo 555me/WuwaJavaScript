@@ -41,7 +41,7 @@ let HackManagementComponent = HackManagementComponent_1 = class HackManagementCo
                     t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
                 t && t.Entity?.Valid && this.D2_.push(t.Entity)
             }
-        this.Lie = this.Entity.GetComponent(217), this.Lie?.AddTag(NUM_TAG_ID);
+        this.Lie = this.Entity.GetComponent(218), this.Lie?.AddTag(NUM_TAG_ID);
         var e = this.GetRemainingHackNumber();
         return 1 < e && this.Lie?.TagContainer.UpdateExactTag(1, NUM_TAG_ID, e - 1), this.Lie?.AddTagAddOrRemoveListener(NUM_IS_EMPTY_TAG_ID, (t, e) => {
             TimerSystem_1.TimerSystem.Delay(() => {
@@ -62,5 +62,5 @@ let HackManagementComponent = HackManagementComponent_1 = class HackManagementCo
         return Math.max(0, this.U2_ - this.D2_.length)
     }
 };
-HackManagementComponent = HackManagementComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(306)], HackManagementComponent), exports.HackManagementComponent = HackManagementComponent;
+HackManagementComponent = HackManagementComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(308)], HackManagementComponent), exports.HackManagementComponent = HackManagementComponent;
 //# sourceMappingURL=HackManagementComponent.js.map

@@ -5,6 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../Core/Common/Log"),
     GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
     IAction_1 = require("../../../UniverseEditor/Interface/IAction"),
+    EventDefine_1 = require("../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../Common/Event/EventSystem"),
     InputEnums_1 = require("../../Input/InputEnums"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
@@ -30,10 +32,10 @@ class OperationRestrictUtils {
         }
     }
     static SetOperationRestrictEnableAll() {
-        this.SetInputUnlock(), this.ClearInputLimitView(), this.SetBattleUiEnableAll(!1), this.SetInputBlockRestrict(!1), this.SetMoveEnableAll(), this.SetInteractEnable(!1), this.SetSkillEnableAll(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.LevelGamePlayModel.LevelRestrictOperationBlockAll = !1
+        this.SetInputUnlock(), this.ClearInputLimitView(), this.SetBattleUiEnableAll(!1), this.SetInputBlockRestrict(!1), this.SetMoveEnableAll(), this.SetInteractEnable(!1), this.SetSkillEnableAll(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.LevelGamePlayModel.LevelRestrictOperationBlockAll = !1, ControllerHolder_1.ControllerHolder.PhoneMsgController.IsPhoneMsgTipEnable = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNewPhoneMsgNeedShowTips)
     }
     static SetOperationRestrictByDisableOption(t) {
-        this.SetInputDisableAll(), this.ClearInputLimitView(), t.DisplayMode === IAction_1.EDisplayModeInPlayerOp.HideUi ? this.SetBattleUiDisableAll(!0) : this.SetBattleUiEnableAll(!1), UiManager_1.UiManager.IsViewShow("BattleView") ? this.SetInputBlockRestrict(!0) : this.SetInputBlockRestrict(!1), this.SetMoveDisableAll(), this.SetInteractDisable(!0), this.SetSkillDisableAll(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.LevelGamePlayModel.LevelRestrictOperationBlockAll = !0
+        this.SetInputDisableAll(), this.ClearInputLimitView(), t.DisplayMode === IAction_1.EDisplayModeInPlayerOp.HideUi ? this.SetBattleUiDisableAll(!0) : this.SetBattleUiEnableAll(!1), UiManager_1.UiManager.IsViewShow("BattleView") ? this.SetInputBlockRestrict(!0) : this.SetInputBlockRestrict(!1), this.SetMoveDisableAll(), this.SetInteractDisable(!0), this.SetSkillDisableAll(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.LevelGamePlayModel.LevelRestrictOperationBlockAll = !0, ControllerHolder_1.ControllerHolder.PhoneMsgController.IsPhoneMsgTipEnable = !1
     }
     static SetOperationRestrictByDisableSectionalOption(t) {
         this.SetInputEnableAll(), this.SetBattleUiEnableAll(!1), this.ClearInputLimitView(), this.SetBattleUiRestrictByUiOption(t.UiOption), this.SetInputBlockRestrict(!1), this.SetMoveRestrictByMoveOption(t.MoveOption), this.SetCameraRestrictByCameraOption(t.CameraOption), this.SetInteractRestrictByInteractOption(t.SceneInteractionOption), this.SetSkillRestrictBySkillOption(t.SkillOption), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.LevelGamePlayModel.LevelRestrictOperationBlockAll = !1
@@ -171,13 +173,13 @@ class OperationRestrictUtils {
         t && t?.Type !== IAction_1.ESkillOperationType.Enable ? t?.Type === IAction_1.ESkillOperationType.DisableSection ? this.SetSkillRestrictByDisableSectionalSkillOption(t) : t?.Type === IAction_1.ESkillOperationType.Disable && this.SetSkillRestrictByDisableSkillOption(t) : this.SetSkillEnableAll()
     }
     static SetSkillEnableAll() {
-        ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !0), ModelManager_1.ModelManager.ExploreSkillFlagModel.EnableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !0), this.SetBattleUiRestrictByUiChildType(this.lvg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0)
+        ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !0), ModelManager_1.ModelManager.ExploreSkillFlagModel.EnableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !0), this.SetBattleUiRestrictByUiChildType(this._vg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0)
     }
     static SetSkillDisableAll() {
-        this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, !1), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !1), ModelManager_1.ModelManager.ExploreSkillFlagModel.DisableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !1), this.SetBattleUiRestrictByUiChildType(void 0, this.lvg), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)
+        this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, !1), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !1), ModelManager_1.ModelManager.ExploreSkillFlagModel.DisableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !1), this.SetBattleUiRestrictByUiChildType(void 0, this._vg), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)
     }
     static SetSkillRestrictByDisableSkillOption(t) {
-        this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, !1), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !t.DisableSkillWheel), ModelManager_1.ModelManager.ExploreSkillFlagModel.DisableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !1), t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Hide ? (this.SetBattleUiRestrictByUiChildType(void 0, this.lvg), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)) : t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Ashen ? (this.SetBattleUiRestrictByUiChildType(this.lvg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)) : void 0 === t.DisplayMode ? (this.SetBattleUiRestrictByUiChildType(this.lvg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[OperationRestrictUtils.SetSkillRestrictByDisableSkillOption] 配置出错", ["SkillOption", t])
+        this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, !1), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !t.DisableSkillWheel), ModelManager_1.ModelManager.ExploreSkillFlagModel.DisableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !1), t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Hide ? (this.SetBattleUiRestrictByUiChildType(void 0, this._vg), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)) : t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Ashen ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)) : void 0 === t.DisplayMode ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[OperationRestrictUtils.SetSkillRestrictByDisableSkillOption] 配置出错", ["SkillOption", t])
     }
     static SetSkillRestrictByDisableSectionalSkillOption(t) {
         ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !t.DisableSkillWheel);
@@ -192,7 +194,7 @@ class OperationRestrictUtils {
             a = i ? n : !n;
         ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, a);
         var o = new Set;
-        t.DisableBattleSkill?.IsDisableCharacterSkill && OperationRestrictUtils.pUf({
+        t.DisableBattleSkill?.IsDisableCharacterSkill && OperationRestrictUtils.vUf({
             DisableJump: !0,
             DisableShowClimb: !0,
             DisableAttack: !0,
@@ -204,12 +206,12 @@ class OperationRestrictUtils {
             DisableSwitchRole3: !0,
             DisableLock: !0,
             DisableAim: !0
-        }, o), t.DisableBattleSkill?.IsDisablePhantomSkill && o.add(InputEnums_1.EInputAction.幻象2), t.DisableBattleSkill?.IsDisableCharacterSectionalSkill && OperationRestrictUtils.pUf(t.DisableBattleSkill.IsDisableCharacterSectionalSkill, o), void 0 === t.DisplayMode || t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Disable ? (this.SetBattleUiRestrictByUiChildType(this.lvg, void 0), o.size <= 0 ? ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0) : ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnableWithIgnoreSet(!0, o, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[OperationRestrictUtils.SetSkillRestrictByDisableSectionalSkillOption] 配置出错", ["SkillOption", t])
+        }, o), t.DisableBattleSkill?.IsDisablePhantomSkill && o.add(InputEnums_1.EInputAction.幻象2), t.DisableBattleSkill?.IsDisableCharacterSectionalSkill && OperationRestrictUtils.vUf(t.DisableBattleSkill.IsDisableCharacterSectionalSkill, o), void 0 === t.DisplayMode || t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Disable ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), o.size <= 0 ? ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0) : ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnableWithIgnoreSet(!0, o, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[OperationRestrictUtils.SetSkillRestrictByDisableSectionalSkillOption] 配置出错", ["SkillOption", t])
     }
-    static pUf(t, e) {
-        for (const i of this.vUf) t[i.OptionKey] && e.add(i.InputAction)
+    static vUf(t, e) {
+        for (const i of this.yUf) t[i.OptionKey] && e.add(i.InputAction)
     }
-}(exports.OperationRestrictUtils = OperationRestrictUtils).lvg = [9, 10, 38], OperationRestrictUtils.aYc = void 0, OperationRestrictUtils.vUf = [{
+}(exports.OperationRestrictUtils = OperationRestrictUtils)._vg = [9, 10, 38], OperationRestrictUtils.aYc = void 0, OperationRestrictUtils.yUf = [{
     OptionKey: "DisableJump",
     InputAction: InputEnums_1.EInputAction.跳跃
 }, {

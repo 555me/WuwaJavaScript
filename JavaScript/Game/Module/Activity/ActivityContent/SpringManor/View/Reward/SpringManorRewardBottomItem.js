@@ -14,10 +14,10 @@ const UE = require("ue"),
     REWARD_ITEM_WIDTH = 130;
 class SpringManorRewardBottomItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.$0g = void 0, this.Afl = 0, this.W0g = () => {
+        super(...arguments), this.W0g = void 0, this.Afl = 0, this.Q0g = () => {
             var e = new GiftItem;
-            return e.ReceiveCallback = this.awg, e
-        }, this.awg = () => {
+            return e.ReceiveCallback = this.lwg, e
+        }, this.lwg = () => {
             this.Refresh()
         }
     }
@@ -31,7 +31,7 @@ class SpringManorRewardBottomItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$0g = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.W0g), this.Afl = this.GetSprite(4).GetWidth()
+        this.W0g = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.Q0g), this.Afl = this.GetSprite(4).GetWidth()
     }
     Refresh() {
         var e = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetCurrentMilestone(),
@@ -57,13 +57,13 @@ class SpringManorRewardBottomItem extends UiPanelBase_1.UiPanelBase {
             }
             o = n.Score
         }
-        this.GetSprite(4).SetFillAmount(i + s), await this.$0g?.RefreshByDataAsync(r)
+        this.GetSprite(4).SetFillAmount(i + s), await this.W0g?.RefreshByDataAsync(r)
     }
 }
 exports.SpringManorRewardBottomItem = SpringManorRewardBottomItem;
 class GiftItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Mne = 0, this.Q0g = void 0, this.sft = void 0, this.ReceiveCallback = void 0, this.hJs = () => {
+        super(...arguments), this.Mne = 0, this.K0g = void 0, this.sft = void 0, this.ReceiveCallback = void 0, this.hJs = () => {
             var e = ConfigManager_1.ConfigManager.SpringManorConfig.GetScoreRewardConfigById(this.Mne);
             ModelManager_1.ModelManager.SpringManorModel.ActivityData.IsScoreRewardCanReceived(e.Id) ? ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.RequestScoreRewardReceive(this.ReceiveCallback) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.sft[0].ItemId)
         }
@@ -76,7 +76,7 @@ class GiftItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.Q0g = new SmallItemGrid_1.SmallItemGrid, this.Q0g.Initialize(this.GetItem(2).GetOwner()), this.Q0g.BindOnCanExecuteChange(() => !1), this.Q0g.BindOnExtendToggleClicked(this.hJs)
+        this.K0g = new SmallItemGrid_1.SmallItemGrid, this.K0g.Initialize(this.GetItem(2).GetOwner()), this.K0g.BindOnCanExecuteChange(() => !1), this.K0g.BindOnExtendToggleClicked(this.hJs)
     }
     Refresh(e, t, r) {
         this.Mne = e;
@@ -100,7 +100,7 @@ class GiftItem extends GridProxyAbstract_1.GridProxyAbstract {
                 IsReceivedVisible: t,
                 IsRedDotVisible: r
             };
-        this.Q0g.Apply(e), this.Q0g.SetLockBlackVisible(i)
+        this.K0g.Apply(e), this.K0g.SetLockBlackVisible(i)
     }
 }
 //# sourceMappingURL=SpringManorRewardBottomItem.js.map

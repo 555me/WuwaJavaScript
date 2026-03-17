@@ -66,7 +66,8 @@ class VisionRecoverySlotItem extends UiPanelBase_1.UiPanelBase {
         var s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(i.GetQuality()),
             s = (this.SetSpriteByPath(s, t, !1, void 0, () => {
                 t.SetUIActive(!0)
-            }), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.GetConfigId())),
+            }), ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i.GetUniqueId())),
+            s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(s.GetConfigId(!0)),
             s = (this.SetTextureByPath(s.IconMiddle, e, void 0, () => {
                 e.SetUIActive(!0), this.GetItem(1).SetUIActive(!1), this.GetButton(5).RootUIComp.SetUIActive(this.nMt);
                 var t = i.GetFetterGroupConfig();

@@ -51,7 +51,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
     }
     OnEnd() {
         this.MaterialController?.Dispose(), this.DestroyVisibleDitherEvent();
-        var t = this.Entity.GetComponent(238);
+        var t = this.Entity.GetComponent(239);
         for (const e of this.CueHandles) t?.RemoveCueByHandle(e);
         return this.CueHandles.clear(), super.OnEnd(), !0
     }
@@ -138,7 +138,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
                     IsNoTransition: !0,
                     Context: "默认出生动画状态"
                 }), e?.DefaultPerform?.BuffEffectIds) {
-                var i = this.Entity.GetComponent(238);
+                var i = this.Entity.GetComponent(239);
                 for (const r of e.DefaultPerform.BuffEffectIds) this.CueHandles.add(i.AddCue(r))
             }
             if (e?.NpcSpecialMarks)
@@ -146,5 +146,5 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
         }
     }
 };
-NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(198)], NpcPerformComponent), exports.NpcPerformComponent = NpcPerformComponent;
+NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], NpcPerformComponent), exports.NpcPerformComponent = NpcPerformComponent;
 //# sourceMappingURL=NpcPerformComponent.js.map

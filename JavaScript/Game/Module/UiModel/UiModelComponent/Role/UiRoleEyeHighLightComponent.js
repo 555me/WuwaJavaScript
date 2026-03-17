@@ -43,5 +43,5 @@ let UiRoleEyeHighLightComponent = class UiRoleEyeHighLightComponent extends UiMo
         }
     }
 };
-UiRoleEyeHighLightComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(19)], UiRoleEyeHighLightComponent), exports.UiRoleEyeHighLightComponent = UiRoleEyeHighLightComponent;
+UiRoleEyeHighLightComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(21)], UiRoleEyeHighLightComponent), exports.UiRoleEyeHighLightComponent = UiRoleEyeHighLightComponent;
 //# sourceMappingURL=UiRoleEyeHighLightComponent.js.map

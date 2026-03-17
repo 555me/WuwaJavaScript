@@ -130,7 +130,7 @@ class LevelFlowResourceManager {
                             if (s !== Protocol_1.Aki.Protocol.kks.Proto_Player && s !== Protocol_1.Aki.Protocol.kks.HI_) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity不是Character或Vehicle", ["EntityId", t]);
                             else {
                                 let e = void 0;
-                                e = s === Protocol_1.Aki.Protocol.kks.HI_ ? (s = i.Entity.GetComponent(247), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)) : (s = i.Entity.GetComponent(3), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)), this.v1m.set(t, e), this.y1m.set(t, r)
+                                e = s === Protocol_1.Aki.Protocol.kks.HI_ ? (s = i.Entity.GetComponent(248), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)) : (s = i.Entity.GetComponent(3), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)), this.v1m.set(t, e), this.y1m.set(t, r)
                             }
                         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity没有ActorComponent", ["EntityId", t])
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity加载超时或已被移除", ["EntityId", t])

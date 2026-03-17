@@ -65,7 +65,7 @@ class WeaponEquipInfo {
 }
 let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.oRe = void 0, this.Lie = void 0, this.y5r = void 0, this.I5r = void 0, this.Hulu = void 0, this.WKr = 0, this.Mba = !1, this.HuluHideEffect = 0, this.jWf = !1, this.Paragliding = void 0, this.ParaglidingIsOpen = !1, this.ParaglidingIsHover = !1, this.ParaglidingIsAscent = !1, this.SoarWing = void 0, this.SoarWingConfig = void 0, this.KKr = -1, this.QKr = void 0, this.XKr = 0, this.$Kr = 0, this.YKr = void 0, this.JKr = void 0, this.Xjt = !1, this.zKr = !1, this.ZKr = new Array, this.AiItemMarkId = 0, this.AiWeaponConfigId = 0, this.CacheAiSocketItem = void 0, this.eQr = void 0, this.tQr = void 0, this.iQr = 0, this.oQr = 0, this.rQr = void 0, this.nQr = void 0, this.sQr = void 0, this.aQr = void 0, this.hQr = 0, this.lQr = void 0, this._Qr = void 0, this.uQr = void 0, this.cQr = void 0, this.mQr = Vector_1.Vector.Create(), this.dQr = void 0, this.Jsh = !1, this.CQr = 10, this.gQr = !0, this.WeaponEquipInfo = void 0, this.fQr = (t, i) => {
+        super(...arguments), this.ActorComp = void 0, this.oRe = void 0, this.Lie = void 0, this.y5r = void 0, this.I5r = void 0, this.Hulu = void 0, this.WKr = 0, this.Mba = !1, this.HuluHideEffect = 0, this.$Wf = !1, this.Paragliding = void 0, this.ParaglidingIsOpen = !1, this.ParaglidingIsHover = !1, this.ParaglidingIsAscent = !1, this.SoarWing = void 0, this.SoarWingConfig = void 0, this.KKr = -1, this.QKr = void 0, this.XKr = 0, this.$Kr = 0, this.YKr = void 0, this.JKr = void 0, this.Xjt = !1, this.zKr = !1, this.ZKr = new Array, this.AiItemMarkId = 0, this.AiWeaponConfigId = 0, this.CacheAiSocketItem = void 0, this.eQr = void 0, this.tQr = void 0, this.iQr = 0, this.oQr = 0, this.rQr = void 0, this.nQr = void 0, this.sQr = void 0, this.aQr = void 0, this.hQr = 0, this.lQr = void 0, this._Qr = void 0, this.uQr = void 0, this.cQr = void 0, this.mQr = Vector_1.Vector.Create(), this.dQr = void 0, this.Jsh = !1, this.CQr = 10, this.gQr = !0, this.WeaponEquipInfo = void 0, this.fQr = (t, i) => {
             this.SetWeaponVisibleByTag(i, t, !0)
         }, this.pQr = (t, i) => {
             this.SetWeaponVisibleByTag(i, t, !1)
@@ -73,7 +73,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
             for (const t of this.QKr.CharacterWeapons) t.UpdateHideEffectStateInSelfCentered()
         }, this.I3r = (t, i) => {
             var e, s;
-            t?.Valid ? (e = t.GetComponent(86), this.vQr(), this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0), t = (i = t.GetComponent(217)).HasTag(this.oQr), s = this.Lie.HasTag(this.oQr), this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr), this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1), this.SoarWing && e.SoarWing && (this.$gl(), this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
+            t?.Valid ? (e = t.GetComponent(86), this.vQr(), this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0), t = (i = t.GetComponent(218)).HasTag(this.oQr), s = this.Lie.HasTag(this.oQr), this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr), this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1), this.SoarWing && e.SoarWing && (this.$gl(), this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
         }, this.EQr = (t, i) => {
             !i || this.ParaglidingIsOpen || this.Entity.GetComponent(186).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
         }, this.SQr = (t, i) => {
@@ -91,7 +91,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
         }, this.IQr = (t, i) => {
             i ? EffectSystem_1.EffectSystem.IsValid(this.HuluHideEffect) || (i = ModelUtil_1.ModelUtil.GetModelConfig(this.WKr), this.MQr(0), this.HuluHideEffect = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Actor, this.ActorComp.Actor.Mesh.D_GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.HULU_EFFECT_SOCKET_NAME, 1), i.DA.AssetPathName?.toString(), "[CharacterWeaponComponent.OnHuluHandEffectShowChanged]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(this.HuluHideEffect) && (i = EffectSystem_1.EffectSystem.GetEffectActor(this.HuluHideEffect)) && i.IsValid() && i.K2_AttachToComponent(this.ActorComp.Actor.Mesh, CharacterNameDefines_1.CharacterNameDefines.HULU_EFFECT_SOCKET_NAME, 2, 2, 2, !1)) : (EffectSystem_1.EffectSystem.IsValid(this.HuluHideEffect) && (EffectSystem_1.EffectSystem.StopEffectById(this.HuluHideEffect, "[CharacterWeaponComponent.OnHuluHandEffectShowChanged]", !0), this.HuluHideEffect = 0), this.Lie.HasTag(-1775045118) || this.SetHuluHidden(!1))
         }, this.TQr = (t, i) => {
-            i ? (this.MQr(1), this.SetHuluHidden(this.jWf, !1)) : (this.MQr(0), this.SetHuluHidden(!1))
+            i ? (this.MQr(1), this.SetHuluHidden(this.$Wf, !1)) : (this.MQr(0), this.SetHuluHidden(!1))
         }, this.LQr = (t, i) => {
             switch (this.hQr) {
                 case 0:
@@ -136,7 +136,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
         }), ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.SyncWeaponToConcomitants(this.Entity), !0
     }
     OnStart() {
-        if (this.ActorComp = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(188), this.Lie = this.Entity.GetComponent(217), this.y5r = this.Entity.GetComponent(54), this.I5r = this.Entity.GetComponent(186), this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player, this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity), this.iQr = 0, this.AiItemMarkId = 0, !this.ActorComp) return !1;
+        if (this.ActorComp = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(188), this.Lie = this.Entity.GetComponent(218), this.y5r = this.Entity.GetComponent(54), this.I5r = this.Entity.GetComponent(186), this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player, this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity), this.iQr = 0, this.AiItemMarkId = 0, !this.ActorComp) return !1;
         this.Sba(), this.PQr(), this.xQr();
         var t = this.ActorComp.CreatureData.GetParaglidingSkinId(),
             t = (0 < t ? (t = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(t), this.wQr(t.ModelId)) : (t = ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinModelId(1), this.wQr(t)), this.ActorComp.CreatureData.GetSoarWingSkinId());
@@ -253,7 +253,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
     }
     jQr(i) {
         if (this.WKr !== i) {
-            this.jWf = !1, this.Hulu ? this.ActorComp.Actor.CharRenderingComponent.RemoveComponentByCase(6) : ((t = this.ActorComp.Actor.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, CharacterNameDefines_1.CharacterNameDefines.HULU_MESH_COMP_NAME)).K2_AttachToComponent(this.ActorComp.Actor.Mesh, CharacterNameDefines_1.CharacterNameDefines.HULU_SOCKET_NAME, 0, 0, 0, !0), t.SetAnimationMode(2), this.Hulu = t, this.MQr(0));
+            this.$Wf = !1, this.Hulu ? this.ActorComp.Actor.CharRenderingComponent.RemoveComponentByCase(6) : ((t = this.ActorComp.Actor.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, CharacterNameDefines_1.CharacterNameDefines.HULU_MESH_COMP_NAME)).K2_AttachToComponent(this.ActorComp.Actor.Mesh, CharacterNameDefines_1.CharacterNameDefines.HULU_SOCKET_NAME, 0, 0, 0, !0), t.SetAnimationMode(2), this.Hulu = t, this.MQr(0));
             var t = ModelUtil_1.ModelUtil.GetModelConfig(i);
             if (t) {
                 this.WKr = i;
@@ -261,7 +261,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
                 e?.OldEffects.forEach((t, i) => {
                     i = e.NewEffects[i];
                     this.ActorComp.ReplaceEffectMap.set(t, i)
-                }), this.jWf = !!e && 0 < e.HideParaglider, ResourceSystem_1.ResourceSystem.LoadAsync(t.网格体.ToAssetPathName(), UE.SkeletalMesh, t => {
+                }), this.$Wf = !!e && 0 < e.HideParaglider, ResourceSystem_1.ResourceSystem.LoadAsync(t.网格体.ToAssetPathName(), UE.SkeletalMesh, t => {
                     t ? (this.Hulu.SetSkeletalMesh(t), this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(6, this.Hulu), this.SetHuluHidden(!1, !0, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "该葫芦Id没有配置网格体", ["Id", i])
                 })
             } else t = this.Entity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "该葫芦Id没有配置Config", ["Id", i], ["roleId", t?.GetRoleId()])

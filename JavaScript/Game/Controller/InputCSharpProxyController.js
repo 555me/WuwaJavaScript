@@ -156,7 +156,7 @@ class InputCSharpProxyController extends ControllerBase_1.ControllerBase {
         e.OnNotifyNotInteractiveBP()
     }
     static mum(e) {
-        e.OnDestroyBP()
+        e.OnPreDestroyBP()
     }
     static fum(e, t) {
         e = e.OnCheckCanSetNavigationBP();
@@ -179,7 +179,7 @@ class InputCSharpProxyController extends ControllerBase_1.ControllerBase {
         e.OnDisableBP()
     }
     static Mum(e) {
-        e.OnDestroyBP()
+        e.OnPreDestroyBP()
     }
     static Eum(e, t) {
         e.SetEnableUiBlur(t)
@@ -197,7 +197,7 @@ class InputCSharpProxyController extends ControllerBase_1.ControllerBase {
         e.OnDisableBP()
     }
     static wum(e) {
-        e.OnDestroyBP()
+        e.OnPreDestroyBP()
     }
     static Lum(e) {
         e.AwakeBP()
@@ -245,7 +245,7 @@ class InputCSharpProxyController extends ControllerBase_1.ControllerBase {
         e.AwakeBP()
     }
     static Hum(e) {
-        e.OnDestroyBP()
+        e.OnPreDestroyBP()
     }
 }
 exports.InputCSharpProxyController = InputCSharpProxyController;

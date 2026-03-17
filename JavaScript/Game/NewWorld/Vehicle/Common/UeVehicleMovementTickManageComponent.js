@@ -30,7 +30,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
         super(...arguments), this.ActorComp = void 0, this.VehicleMovement = void 0, this.AnimComp = void 0, this.VehiclePerformComp = void 0, this.VehicleMoveComp = void 0, this.DebugComp = void 0, this.SkelTickMgr = void 0, this.CacheActorLocation = Vector_1.Vector.Create(), this.CacheActorRotator = Rotator_1.Rotator.Create(), this.ForbiddenTickPoseInternal = !1, this.Frozen = !1, this.OnEntityBudgetTickEnableChange = e => {}
     }
     static get Dependencies() {
-        return [247]
+        return [248]
     }
     get ForbiddenTickPose() {
         return this.ForbiddenTickPoseInternal
@@ -42,7 +42,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
         return !0
     }
     OnStart() {
-        if (this.ActorComp = this.Entity.GetComponent(247), this.VehicleMoveComp = this.Entity.GetComponent(249), this.AnimComp = this.Entity.GetComponent(248), this.VehiclePerformComp = this.Entity.GetComponent(246), this.DebugComp = this.Entity.GetComponent(31), this.SkelTickMgr = this.Entity.GetComponent(125), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
+        if (this.ActorComp = this.Entity.GetComponent(248), this.VehicleMoveComp = this.Entity.GetComponent(250), this.AnimComp = this.Entity.GetComponent(249), this.VehiclePerformComp = this.Entity.GetComponent(247), this.DebugComp = this.Entity.GetComponent(31), this.SkelTickMgr = this.Entity.GetComponent(125), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
         this.VehicleMovement.SetKuroOnlyTickOutside(!0), this.VehicleMovement.SetComponentTickEnabled(!1);
         var e = this.ActorComp.Owner.GetComponentByClass(UE.CharacterMovementComponent.StaticClass());
         return !!e && (e.SetKuroOnlyTickOutside(!0), e.SetComponentTickEnabled(!1), this.ForbiddenTickPose = 1 < this.Entity.GetTickInterval(), UeMovementTickManageComponent_1.UeMovementTickController.AddManager(this, 1), !0)
@@ -103,7 +103,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
                 }
             if (!this.CacheActorLocation.Equals(this.ActorComp.ActorLocationProxy)) {
                 var e = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace(),
-                    o = (e.WorldContextObject = this.ActorComp.Actor, e.Radius = 15, TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, this.CacheActorLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(e, this.ActorComp.ActorLocationProxy), e.ActorsToIgnore.Empty(), TraceElementCommon_1.TraceElementCommon.ShapeTrace(this.ActorComp.Actor.CapsuleComponent, e, PROFILE_KEY, PROFILE_KEY));
+                    o = (e.WorldContextObject = this.ActorComp.Actor, e.Radius = 5, TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, this.CacheActorLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(e, this.ActorComp.ActorLocationProxy), e.ActorsToIgnore.Empty(), TraceElementCommon_1.TraceElementCommon.ShapeTrace(this.ActorComp.Actor.CapsuleComponent, e, PROFILE_KEY, PROFILE_KEY));
                 if (o) {
                     var r = e.HitResult;
                     if (r.bBlockingHit)
@@ -117,5 +117,5 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
         return !0
     }
 };
-UeVehicleMovementTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], UeVehicleMovementTickManageComponent), exports.UeVehicleMovementTickManageComponent = UeVehicleMovementTickManageComponent;
+UeVehicleMovementTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(260)], UeVehicleMovementTickManageComponent), exports.UeVehicleMovementTickManageComponent = UeVehicleMovementTickManageComponent;
 //# sourceMappingURL=UeVehicleMovementTickManageComponent.js.map

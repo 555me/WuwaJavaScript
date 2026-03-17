@@ -115,7 +115,7 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Ixi = () => {
             PhotographController_1.PhotographController.ResetCamera(), this.SetCameraFov()
         }, this.KQi = () => {
-            UiManager_1.UiManager.IsViewOpen("PhotographSetupView") && UiManager_1.UiManager.CloseView("PhotographSetupView"), Net_1.Net.Send(23186, Protocol_1.Aki.Protocol._Zn.create()), PhotographController_1.PhotographController.ScreenShot({
+            UiManager_1.UiManager.IsViewOpen("PhotographSetupView") && UiManager_1.UiManager.CloseView("PhotographSetupView"), Net_1.Net.Send(15652, Protocol_1.Aki.Protocol._Zn.create()), PhotographController_1.PhotographController.ScreenShot({
                 ScreenShot: !0,
                 PrepareFullScreenShot: !0,
                 IsHiddenBattleView: !1,

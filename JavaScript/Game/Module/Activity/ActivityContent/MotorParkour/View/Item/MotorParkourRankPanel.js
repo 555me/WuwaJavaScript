@@ -10,7 +10,7 @@ const UE = require("ue"),
     MotorParkourGameRankItem_1 = require("./MotorParkourGameRankItem");
 class MotorParkourRankPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ZTf = void 0, this.Zed = 0, this.Nn1 = () => {
+        super(...arguments), this.sbf = void 0, this.Zed = 0, this.Nn1 = () => {
             return new MotorParkourGameRankItem_1.MotorParkourGameRankItem
         }
     }
@@ -22,10 +22,10 @@ class MotorParkourRankPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ZTf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Nn1), this.Zed = CommonParamById_1.configCommonParamById.GetIntConfig("MotorRacingRoundTime") ?? 3e3
+        this.sbf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Nn1), this.Zed = CommonParamById_1.configCommonParamById.GetIntConfig("MotorRacingRoundTime") ?? 3e3
     }
     RefreshRankList(e) {
-        this.ZTf.RefreshByData(e, () => {
+        this.sbf.RefreshByData(e, () => {
             this.SetActive(!0), TimerSystem_1.GameplayTimerSystem.Delay(() => {
                 this.SetActive(!1)
             }, this.Zed)

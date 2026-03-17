@@ -11,10 +11,10 @@ const UE = require("ue"),
     FindSunSpiritController_1 = require("./FindSunSpiritController");
 class FindSunSpiritView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.yRn = !1, this.lqe = void 0, this.$Cg = () => {
-            this.C4f()
-        }, this.bdf = () => {
-            this.yRn || this.f5g()
+        super(...arguments), this.yRn = !1, this.lqe = void 0, this.jCg = () => {
+            this.p4f()
+        }, this.Ndf = () => {
+            this.yRn || this.c8g()
         }, this.dV1 = () => {
             this.yRn || (FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit(), this.CloseMe())
         }, this.OW1 = () => {
@@ -32,8 +32,8 @@ class FindSunSpiritView extends UiViewBase_1.UiViewBase {
             [4, UE.UIButtonComponent],
             [5, UE.UIText]
         ], this.BtnBindInfo = [
-            [3, this.$Cg],
-            [4, this.bdf],
+            [3, this.jCg],
+            [4, this.Ndf],
             [1, this.OW1],
             [2, this.qW1]
         ]
@@ -42,28 +42,28 @@ class FindSunSpiritView extends UiViewBase_1.UiViewBase {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetHelpBtnActive(!0), this.lqe.SetCloseCallBack(this.dV1)
     }
     OnBeforeShow() {
-        this.WWf()
+        this.QWf()
     }
     OnBeforeDestroy() {
         ModelManager_1.ModelManager.FindSunSpiritModel.Config && FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit()
     }
-    async C4f() {
+    async p4f() {
         if (!this.yRn && !FindSunSpiritController_1.FindSunSpiritController.IsTriggerCooldown()) {
             this.yRn = !0;
             var i, e = ModelManager_1.ModelManager.FindSunSpiritModel,
                 r = FindSunSpiritController_1.FindSunSpiritController.TriggerModifierAndFindPaths();
-            if (FindSunSpiritController_1.FindSunSpiritController.StartTriggerCooldown(), this.WWf(), e.IsGameFinish && !e.GameFinishResult) return ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("LevelPlay_ShootTimesRunOutTip"), (i = e.FailResetDelayTime) <= 0 ? void this.f5g() : void TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.f5g()
+            if (FindSunSpiritController_1.FindSunSpiritController.StartTriggerCooldown(), this.QWf(), e.IsGameFinish && !e.GameFinishResult) return ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("LevelPlay_ShootTimesRunOutTip"), (i = e.FailResetDelayTime) <= 0 ? void this.c8g() : void TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.c8g()
             }, i);
             e.GameFinishResult ? (await FindSunSpiritController_1.FindSunSpiritController.PlaySunSpiritPerformAsync(r), FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit(), this.CloseMe()) : (FindSunSpiritController_1.FindSunSpiritController.PlaySunSpiritPerformAsync(r), this.yRn = !1)
         }
     }
-    f5g() {
+    c8g() {
         FindSunSpiritController_1.FindSunSpiritController.ResetFindSunSpirit(() => {
-            this.yRn = !1, this.WWf()
+            this.yRn = !1, this.QWf()
         })
     }
-    WWf() {
+    QWf() {
         var i = ModelManager_1.ModelManager.FindSunSpiritModel,
             e = i.LevelConfig,
             i = i.LevelPlay,

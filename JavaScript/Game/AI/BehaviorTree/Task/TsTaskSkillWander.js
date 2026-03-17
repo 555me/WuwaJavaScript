@@ -84,7 +84,7 @@ class TsTaskSkillWander extends TsTaskAbortImmediatelyBase_1.default {
     }
     FindArea(t, i, s, e, h) {
         var r = t.CharAiDesignComp.Entity.CheckGetComponent(43),
-            o = r.Entity.GetComponent(217);
+            o = r.Entity.GetComponent(218);
         this.TmpForward.DeepCopy(h), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(t.CharActorComp, this.TmpForward), this.TmpForward.Normalize(), this.TmpForward.UnaryNegation(this.TmpBackward);
         let a = MathUtils_1.MathUtils.MaxFloat,
             _ = MathUtils_1.MathUtils.MaxFloat,

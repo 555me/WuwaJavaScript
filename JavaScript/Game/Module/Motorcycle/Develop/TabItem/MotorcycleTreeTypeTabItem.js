@@ -11,7 +11,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
 class MotorcycleTreeTypeTabItem extends CommonTabItemBase_1.CommonTabItemBase {
     constructor() {
-        super(...arguments), this.l4e = void 0, this.N5g = void 0, this.emf = 0, this.V5g = 0, this.Hea = void 0, this.kqe = e => {
+        super(...arguments), this.l4e = void 0, this.G8g = void 0, this.fmf = 0, this.F8g = 0, this.Hea = void 0, this.kqe = e => {
             1 === e && (this.SelectedCallBack?.(this.GridIndex), this.GetItem(6).SetUIActive(!1))
         }
     }
@@ -48,18 +48,18 @@ class MotorcycleTreeTypeTabItem extends CommonTabItemBase_1.CommonTabItemBase {
     BindRedDot(e, t) {
         this.UnBindRedDot();
         var o = this.GetItem(4);
-        this.l4e = e, this.emf = t, RedDotController_1.RedDotController.BindRedDot(e, o, void 0, t)
+        this.l4e = e, this.fmf = t, RedDotController_1.RedDotController.BindRedDot(e, o, void 0, t)
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(4), this.emf), this.l4e = void 0, this.emf = 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(4), this.fmf), this.l4e = void 0, this.fmf = 0)
     }
     BindNewRedDot(e, t) {
         this.UnBindNewRedDot();
         var o = this.GetItem(5);
-        this.N5g = e, this.V5g = t, RedDotController_1.RedDotController.BindRedDot(e, o, void 0, t)
+        this.G8g = e, this.F8g = t, RedDotController_1.RedDotController.BindRedDot(e, o, void 0, t)
     }
     UnBindNewRedDot() {
-        this.N5g && (RedDotController_1.RedDotController.UnBindGivenUi(this.N5g, this.GetItem(5), this.V5g), this.N5g = void 0, this.V5g = 0)
+        this.G8g && (RedDotController_1.RedDotController.UnBindGivenUi(this.G8g, this.GetItem(5), this.F8g), this.G8g = void 0, this.F8g = 0)
     }
 }
 exports.MotorcycleTreeTypeTabItem = MotorcycleTreeTypeTabItem;

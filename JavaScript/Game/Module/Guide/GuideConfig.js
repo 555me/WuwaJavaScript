@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     GuideDungeonSetDefineByStrId_1 = require("../../../Core/Define/ConfigQuery/GuideDungeonSetDefineByStrId"),
+    GuideDungeonTypeSetById_1 = require("../../../Core/Define/ConfigQuery/GuideDungeonTypeSetById"),
     GuideFocusNewByGuideId_1 = require("../../../Core/Define/ConfigQuery/GuideFocusNewByGuideId"),
     GuideGroupAll_1 = require("../../../Core/Define/ConfigQuery/GuideGroupAll"),
     GuideGroupById_1 = require("../../../Core/Define/ConfigQuery/GuideGroupById"),
@@ -58,6 +59,9 @@ class GuideConfig extends ConfigBase_1.ConfigBase {
     GetGuideDungeonSet(e) {
         return GuideDungeonSetDefineByStrId_1.configGuideDungeonSetDefineByStrId.GetConfig(e)
     }
+    GetGuideDungeonTypeSet(e) {
+        return GuideDungeonTypeSetById_1.configGuideDungeonTypeSetById.GetConfig(e)
+    }
     GetGuideTopMiddleOffset() {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("guide_top_middle_offset")
     }
@@ -74,6 +78,10 @@ class GuideConfig extends ConfigBase_1.ConfigBase {
         return void 0 !== i && e?.Step.forEach(e => {
             "T" === this.GetStep(e).Controller[i] && u.push(e)
         }), u
+    }
+    GetBreakExcludeStepIdSetOfGroup(e) {
+        e = this.GetGroup(e);
+        return 0 < (e?.PriorityBreakExclude?.length ?? 0) ? new Set(e.PriorityBreakExclude) : void 0
     }
     GetMultiPlatformStepIdMapOfStep(e) {
         var e = MultiPlatformGuideStepById_1.configMultiPlatformGuideStepById.GetConfig(e),

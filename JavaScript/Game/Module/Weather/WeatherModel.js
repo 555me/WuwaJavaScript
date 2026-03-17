@@ -18,7 +18,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     WeatherActor_1 = require("./WeatherActor");
 class WeatherModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Oto = 0, this.hdf = new Set, this.YPf = void 0, this.ftg = void 0, this.Zag = void 0, this.LastSwitchTime = 0, this.TimeSwitchConfirmNeedShow = !0, this.gUf = void 0, this.gtg = void 0
+        super(...arguments), this.Oto = 0, this.Edf = new Set, this.zPf = void 0, this.gtg = void 0, this.ehg = void 0, this.LastSwitchTime = 0, this.TimeSwitchConfirmNeedShow = !0, this.WDf = void 0, this.Ctg = void 0
     }
     get CurrentWeatherId() {
         return this.Oto
@@ -32,21 +32,21 @@ class WeatherModel extends ModelBase_1.ModelBase {
     static GetWorldWeatherActor() {
         return this.$ko
     }
-    get zPf() {
-        if (void 0 === this.YPf) {
-            this.YPf = new Set;
-            for (const e of LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.WeatherCentralClicked) ?? []) this.YPf.add(e)
+    get JPf() {
+        if (void 0 === this.zPf) {
+            this.zPf = new Set;
+            for (const e of LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.WeatherCentralClicked) ?? []) this.zPf.add(e)
         }
-        return this.YPf
+        return this.zPf
     }
     GetSwitchConfigIdByWeatherId(e) {
-        if (void 0 === this.ftg) {
-            this.ftg = new Map;
+        if (void 0 === this.gtg) {
+            this.gtg = new Map;
             for (const t of ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfigAll()) t.Weather.forEach(e => {
-                this.ftg.set(e, t.Id)
+                this.gtg.set(e, t.Id)
             })
         }
-        return this.ftg.get(e) ?? 0
+        return this.gtg.get(e) ?? 0
     }
     GetCurrentWeatherSwitchConfigId() {
         var e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(),
@@ -54,11 +54,11 @@ class WeatherModel extends ModelBase_1.ModelBase {
         return this.IsInValidArea(e) ? this.GetSwitchConfigIdByWeatherId(this.CurrentWeatherId) : 0
     }
     IsInValidArea(e) {
-        if (void 0 === this.Zag) {
-            this.Zag = new Set;
-            for (const t of ObservatoryAll_1.configObservatoryAll.GetConfigList()) this.Zag.add(t.AreaId)
+        if (void 0 === this.ehg) {
+            this.ehg = new Set;
+            for (const t of ObservatoryAll_1.configObservatoryAll.GetConfigList()) this.ehg.add(t.AreaId)
         }
-        return this.Zag.has(e)
+        return this.ehg.has(e)
     }
     IsWeatherBanArea(e, t) {
         e = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(e);
@@ -77,25 +77,25 @@ class WeatherModel extends ModelBase_1.ModelBase {
         return r < 0 && (r += CommonDefine_1.HOUR_PER_DAY), Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 90, "当前小时:" + t + " 目标小时:" + e + " 相差小时数:" + r), r * CommonDefine_1.SECOND_PER_HOUR
     }
     SetUnlockedWeatherSwitchConfigIdList(e) {
-        this.hdf.clear();
-        for (const t of e) this.hdf.add(t);
+        this.Edf.clear();
+        for (const t of e) this.Edf.add(t);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWeatherCentralRedDotUpdate)
     }
     AddUnlockedWeatherSwitchConfigId(e) {
-        this.hdf.add(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWeatherCentralRedDotUpdate)
+        this.Edf.add(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWeatherCentralRedDotUpdate)
     }
     IsWeatherSwitchConfigUnlocked(e) {
-        return this.hdf.has(e)
+        return this.Edf.has(e)
     }
     HasAnyNewWeather() {
-        var e = this.hdf?.size ?? 0;
-        return this.zPf.size < e
+        var e = this.Edf?.size ?? 0;
+        return this.JPf.size < e
     }
     IsWeatherClicked(e) {
-        return this.zPf.has(e)
+        return this.JPf.has(e)
     }
     RecordWeatherClicked(e) {
-        this.zPf.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.WeatherCentralClicked, [...this.zPf.values()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWeatherCentralRedDotUpdate)
+        this.JPf.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.WeatherCentralClicked, [...this.JPf.values()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWeatherCentralRedDotUpdate)
     }
     RecordSwitchTime() {
         this.LastSwitchTime = Time_1.Time.WorldTime
@@ -109,14 +109,14 @@ class WeatherModel extends ModelBase_1.ModelBase {
         return this.GetRemainCoolDownTime() <= 0
     }
     get ObservatoryModule() {
-        return void 0 === this.gUf && (this.gUf = new ObservatoryModule_1.ObservatoryModule), this.gUf
+        return void 0 === this.WDf && (this.WDf = new ObservatoryModule_1.ObservatoryModule), this.WDf
     }
     get TargetWeatherSwitchConfigId() {
         var e;
-        if (void 0 !== this.gtg) return e = this.gtg, this.gtg = void 0, e
+        if (void 0 !== this.Ctg) return e = this.Ctg, this.Ctg = void 0, e
     }
     SetTargetWeatherSwitchConfigId(e) {
-        this.gtg = e
+        this.Ctg = e
     }
 }(exports.WeatherModel = WeatherModel).$ko = new WeatherActor_1.WeatherActor;
 //# sourceMappingURL=WeatherModel.js.map

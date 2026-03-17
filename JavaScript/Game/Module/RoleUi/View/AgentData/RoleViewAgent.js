@@ -8,10 +8,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     RoleUtils_1 = require("../../RoleUtils");
 class RoleViewAgent {
     constructor() {
-        this.RoleIdList = [], this.CurSelectTabName = void 0, this.CurSelectRoleId = 0, this.RoleViewStateInternal = 0, this.TeamPositionType = void 0, this.PreSelectTabName = void 0
+        this.RoleIdList = [], this.CurSelectTabName = void 0, this.CurSelectRoleId = 0, this.RoleViewStateInternal = 0, this.TeamPositionType = void 0, this.PreSelectTabName = void 0, this.Source = 0
     }
-    Init(e, t, r) {
-        this.RoleIdList = e, this.CurSelectRoleId = t, this.CurSelectTabName = r
+    Init(e, t, r, i = 0) {
+        this.RoleIdList = e, this.CurSelectRoleId = t, this.CurSelectTabName = r, this.Source = i
     }
     GetRoleIdList() {
         return this.RoleIdList.length <= 0 ? ModelManager_1.ModelManager.RoleModel.GetRoleSystemRoleList(!0) : this.RoleIdList

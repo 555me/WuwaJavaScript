@@ -66,7 +66,7 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView {
         this.RefreshHardnessAttributeId(), this.OnBossStateChange()
     }
     RefreshHardnessAttributeId() {
-        this.GetEntity().GetComponent(217).HasTag(-1838149281) ? (this.HardnessAttributeId = EAttributeId.Proto_Rage, this.MaxHardnessAttributeId = EAttributeId.Proto_RageMax) : (this.HardnessAttributeId = EAttributeId.Proto_Hardness, this.MaxHardnessAttributeId = EAttributeId.Proto_HardnessMax)
+        this.GetEntity().GetComponent(218).HasTag(-1838149281) ? (this.HardnessAttributeId = EAttributeId.Proto_Rage, this.MaxHardnessAttributeId = EAttributeId.Proto_RageMax) : (this.HardnessAttributeId = EAttributeId.Proto_Hardness, this.MaxHardnessAttributeId = EAttributeId.Proto_HardnessMax)
     }
     OnBossStateChange() {}
     OnBossShieldChanged(t) {}
@@ -76,7 +76,7 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView {
     OnBossHardnessChanged(t) {}
     OnBossLanguageChange() {}
     RefreshHiddenTagState() {
-        var t = this.GetEntity()?.GetComponent(217);
+        var t = this.GetEntity()?.GetComponent(218);
         this.HasHiddenTag = t?.HasTag(-13489149), this.HasFallDownTag = t?.HasTag(1922078392), this.HasFightTag = t?.HasTag(1996802261) ?? !1
     }
     RefreshHidden() {

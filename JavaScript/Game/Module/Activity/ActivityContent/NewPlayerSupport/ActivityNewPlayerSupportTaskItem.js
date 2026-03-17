@@ -18,7 +18,7 @@ class ActivityNewPlayerSupportTaskItem extends GridProxyAbstract_1.GridProxyAbst
         super(...arguments), this.Pe = void 0, this.H3e = void 0, this.T2o = () => {
             var t;
             ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) ? FunctionController_1.FunctionController.OpenFunctionRelateView(10023) : (t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData?.GetFirstUnFinishMainQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
-        }, this.Zqf = () => {
+        }, this.eOf = () => {
             var t = this.Pe.TaskData;
             t.CanReceiveReward() && ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.RequestRewardTask(t.Id, !0)
         }, this.sa_ = () => {
@@ -50,7 +50,7 @@ class ActivityNewPlayerSupportTaskItem extends GridProxyAbstract_1.GridProxyAbst
             [17, UE.UIItem]
         ], this.BtnBindInfo = [
             [9, this.T2o],
-            [8, this.Zqf],
+            [8, this.eOf],
             [11, this.sa_]
         ]
     }
@@ -58,7 +58,7 @@ class ActivityNewPlayerSupportTaskItem extends GridProxyAbstract_1.GridProxyAbst
         this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6), this.I_1)
     }
     Refresh(t, e, i) {
-        this.Pe = t, this.j6a(), this.eOf()
+        this.Pe = t, this.j6a(), this.tOf()
     }
     j6a() {
         var t = this.Pe.TaskData;
@@ -69,7 +69,7 @@ class ActivityNewPlayerSupportTaskItem extends GridProxyAbstract_1.GridProxyAbst
             for (const t of this.H3e.GetLayoutItemList()) t.SetReceivedVisible(e)
         })
     }
-    eOf() {
+    tOf() {
         var t = this.Pe.TaskData,
             e = t.IsTaskReceived(),
             i = t.CanReceiveReward(),

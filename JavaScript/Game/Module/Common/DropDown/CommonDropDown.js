@@ -12,7 +12,8 @@ const UE = require("ue"),
     UiLayerType_1 = require("../../../Ui/Define/UiLayerType"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
     DynamicMaskButton_1 = require("../../DynamicMask/DynamicMaskButton"),
-    GenericLayoutNew_1 = require("../../Util/Layout/GenericLayoutNew");
+    GenericLayoutNew_1 = require("../../Util/Layout/GenericLayoutNew"),
+    BOTTOM_OFFSET = 7.5;
 class CommonDropDown extends UiPanelBase_1.UiPanelBase {
     constructor(t, i, s) {
         super(), this.SourceItem = t, this.CreateDropDownItem = i, this.CreateTitleItem = s, this.eGe = void 0, this.ypt = void 0, this.hLt = CommonDefine_1.INVALID_VALUE, this.lLt = void 0, this._Lt = void 0, this.Swu = void 0, this.uLt = 2, this.cLt = !1, this.mLt = Transform_1.Transform.Create(), this.dLt = Vector_1.Vector.Create(), this.CLt = void 0, this.gLt = void 0, this.rPr = void 0, this.ije = () => {
@@ -31,7 +32,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase {
             this.GetItem(1).SetUIActive(!1), this.TLt()
         }, this.RLt = () => {
             var t, i, s;
-            this.rPr && this.cLt && (0 !== this.uLt && (1 === this.uLt || (t = (s = this.GetButton(0).RootUIComp).GetRootCanvas(), i = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop), i = Transform_1.Transform.Create(i.D_K2_GetComponentToWorld().Inverse()), this.mLt.FromUeTransform(this.rPr), this.mLt.ComposeTransforms(i, this.mLt), i = s.GetLocalSpaceBottom() - this.eGe.GetRootUiItem().GetHeight(), this.mLt.TransformPosition(Vector_1.Vector.Create(0, i, 0), this.dLt), s = t.GetClipRectMin(), this.dLt.Y < s.Y)) ? this.ULt() : this.ALt(), this.cLt = !1)
+            this.rPr && this.cLt && (t = (s = this.GetButton(0).RootUIComp).GetRootCanvas(), i = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop), i = Transform_1.Transform.Create(i.D_K2_GetComponentToWorld().Inverse()), this.mLt.FromUeTransform(this.rPr), this.mLt.ComposeTransforms(i, this.mLt), s = (i = s.GetLocalSpaceBottom()) - this.eGe.GetRootUiItem().GetHeight(), this.mLt.TransformPosition(Vector_1.Vector.Create(0, s, 0), this.dLt), s = t.GetClipRectMin(), 0 === this.uLt ? (this.ALt(), this.dLt.Y < s.Y + BOTTOM_OFFSET && this.RfC(i, s.Y)) : 1 === this.uLt || this.dLt.Y < s.Y ? this.ULt() : this.ALt(), this.cLt = !1)
         }
     }
     async Init() {
@@ -83,6 +84,10 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase {
     ULt() {
         var t = this.GetItem(1);
         t.SetAnchorVAlign(1), t.SetPivot(new UE.Vector2D(.5, 0)), t.SetAnchorOffsetX(0), t.SetAnchorOffsetY(0)
+    }
+    RfC(t, i) {
+        var s = this.GetItem(1);
+        s.GetOwner().GetComponentByClass(UE.UISizeControlByOther.StaticClass()).ControlHeight || (t = t - i - BOTTOM_OFFSET, s.SetHeight(t))
     }
     SetSelectedIndex(t) {
         this.eGe.GetLayoutItemByKey(t).SetToggle(!0)

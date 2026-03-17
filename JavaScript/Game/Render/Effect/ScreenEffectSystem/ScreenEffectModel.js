@@ -21,11 +21,11 @@ exports.ScreenEffectHandle = ScreenEffectHandle;
 class ScreenEffectModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.HandleIdGenerator = 1, this.HandleMap = new Map, this.PathToHandleMap = new Map, this.HandlePool = [], this.FightRootInited = !1, this.GeneralRootInited = !1, this.CoverLoadingRootInited = !1, this.nye = () => {
-            this.$xu(), this.d7g()
+            this.$xu(), this.Mjg()
         }, this.Wxu = void 0, this.Qxu = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "ScreenEffectUiRoot被销毁"), this.Wxu?.K2_DetachFromActor(), this.SetGeneralRootInited(!1)
-        }, this.m7g = void 0, this.f7g = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "CoverLoadingUiRoot被销毁"), this.m7g?.K2_DetachFromActor(), this.SetCoverLoadingRootInited(!1)
+        }, this.Ejg = void 0, this.Ijg = () => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "CoverLoadingUiRoot被销毁"), this.Ejg?.K2_DetachFromActor(), this.SetCoverLoadingRootInited(!1)
         }
     }
     OnInit() {
@@ -100,18 +100,18 @@ class ScreenEffectModel extends ModelBase_1.ModelBase {
         var e = (0, puerts_1.$ref)(void 0),
             t = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance(),
             i = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.ScreenEffect);
-        t?.IsValid() && i && (t.GetScreenEffectGeneralRoot(e), (e = (0, puerts_1.$unref)(e)) ? e !== this.Wxu && (this.Wxu?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "ScreenEffectUiRoot被替换"), this.Wxu.OnDestroyed.Remove(this.Qxu), this.Wxu?.K2_DetachFromActor(), this.SetGeneralRootInited(!1)), this.Wxu = e, this.Wxu.OnDestroyed.Add(this.Qxu), this.Wxu.K2_AttachRootComponentTo(i), UE.KuroStaticLibrary.SetActorPermanent(t, !0, !1), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !1), this.SetGeneralRootInited(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 39, "ScreenEffectUiRoot获取失败"))
+        t?.IsValid() && i && (t.GetScreenEffectGeneralRoot(e), (e = (0, puerts_1.$unref)(e)) ? e !== this.Wxu && (this.Wxu?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "ScreenEffectUiRoot被替换"), this.Wxu.OnPreDestroyed.Remove(this.Qxu), this.Wxu?.K2_DetachFromActor(), this.SetGeneralRootInited(!1)), this.Wxu = e, this.Wxu.OnPreDestroyed.Add(this.Qxu), this.Wxu.K2_AttachRootComponentTo(i), UE.KuroStaticLibrary.SetActorPermanent(t, !0, !1), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !1), this.SetGeneralRootInited(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 39, "ScreenEffectUiRoot获取失败"))
     }
     GetIsGeneralScreenEffectActive() {
         for (var [, e] of this.PathToHandleMap)
             if (2 === e.RootType) return !0;
         return !1
     }
-    d7g() {
+    Mjg() {
         var e = (0, puerts_1.$ref)(void 0),
             t = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance(),
             i = UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.Loading, UiLayerType_1.SE_COVER_LOADING_VIEW_NODE_TYPE);
-        t?.IsValid() && i && (t.GetScreenEffectCoverLoadingRoot(e), (e = (0, puerts_1.$unref)(e)) ? e !== this.m7g && (this.m7g?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "ScreenEffectUiRoot被替换"), this.m7g.OnDestroyed.Remove(this.f7g), this.m7g?.K2_DetachFromActor(), this.SetCoverLoadingRootInited(!1)), this.m7g = e, this.m7g.OnDestroyed.Add(this.f7g), this.m7g.K2_AttachRootComponentTo(i), UE.KuroStaticLibrary.SetActorPermanent(t, !0, !1), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !1), this.SetCoverLoadingRootInited(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 39, "CoverLoadingUiRoot获取失败"))
+        t?.IsValid() && i && (t.GetScreenEffectCoverLoadingRoot(e), (e = (0, puerts_1.$unref)(e)) ? e !== this.Ejg && (this.Ejg?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "ScreenEffectUiRoot被替换"), this.Ejg.OnDestroyed.Remove(this.Ijg), this.Ejg?.K2_DetachFromActor(), this.SetCoverLoadingRootInited(!1)), this.Ejg = e, this.Ejg.OnDestroyed.Add(this.Ijg), this.Ejg.K2_AttachRootComponentTo(i), UE.KuroStaticLibrary.SetActorPermanent(t, !0, !1), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !1), this.SetCoverLoadingRootInited(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 39, "CoverLoadingUiRoot获取失败"))
     }
 }
 exports.ScreenEffectModel = ScreenEffectModel;

@@ -101,7 +101,7 @@ class PublicUtil {
                     return t + `?${r}&channelId=` + ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId();
                 case 1:
                 case 3:
-                    return this.J4f(t);
+                    return this.Z4f(t);
                 case 2:
                     var i = PublicUtil.OverridePackageId ?? ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId(),
                         o = ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId(),
@@ -113,7 +113,7 @@ class PublicUtil {
             }
         }
     }
-    static J4f(t) {
+    static Z4f(t) {
         var e = this.GetPublicInfo(),
             r = PublicUtil.OverridePackageId ?? ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId(),
             i = ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId(),

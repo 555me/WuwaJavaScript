@@ -20,13 +20,13 @@ const Log_1 = require("../../../../Core/Common/Log"),
     TimeUtil_1 = require("../../../Common/TimeUtil");
 class RoleDevConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.Ewg = new Map, this.vTg = new Map
+        super(...arguments), this.Mwg = new Map, this.yTg = new Map
     }
     UpdateDevProsListConfig(e) {
-        this.Ewg.clear();
+        this.Mwg.clear();
         for (const t of e) {
             var o = [];
-            for (const i of t.YRg) o.push({
+            for (const i of t.tLg) o.push({
                 TypeId: i.tTs,
                 GachaId: i.t9n
             });
@@ -39,28 +39,28 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
                 SpecialGachaId: o,
                 SortId: t.XBc
             };
-            this.Ewg.set(t.s5n, r)
+            this.Mwg.set(t.s5n, r)
         }
     }
     UpdateDevPropsProjectConfig(e) {
-        this.vTg.clear(), e.forEach(e => {
+        this.yTg.clear(), e.forEach(e => {
             var o = {
                 Id: e.s5n,
                 ElementId: e.o5c,
-                RoleName: e.bIg,
-                RoleExperience: e.RIg,
-                RoleGoalLevel: e.LIg,
-                WeaponGoalLevel: e.wIg,
-                WeaponExperience: e.PIg,
-                RoleItemGroup: e.AIg,
-                WeaponBreachItemGroup: e.DIg,
-                WeaponType: e.UIg,
-                SkillItemGroup: e.xIg,
-                PrefectSkillLevel: e.BIg,
-                RoleHeadIcon: e.kIg,
-                RoleHeadIconSmall: e.qIg
+                RoleName: e.RIg,
+                RoleExperience: e.LIg,
+                RoleGoalLevel: e.wIg,
+                WeaponGoalLevel: e.PIg,
+                WeaponExperience: e.AIg,
+                RoleItemGroup: e.DIg,
+                WeaponBreachItemGroup: e.UIg,
+                WeaponType: e.xIg,
+                SkillItemGroup: e.BIg,
+                PrefectSkillLevel: e.kIg,
+                RoleHeadIcon: e.qIg,
+                RoleHeadIconSmall: e.OIg
             };
-            this.vTg.set(e.s5n, o)
+            this.yTg.set(e.s5n, o)
         })
     }
     GetRoleDevProjectConfig(e) {
@@ -107,15 +107,15 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
         Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponJumpGroup表无效weaponId", ["weaponId", e])
     }
     GetRoleDevProsListConfig(e) {
-        var o = this.Ewg.get(e);
+        var o = this.Mwg.get(e);
         if (void 0 !== o) return o;
         Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "服务器Proto_DevPropsList无效roleId", ["roleId", e])
     }
     GetAllRoleDevProsListConfig() {
-        return Array.from(this.Ewg.values())
+        return Array.from(this.Mwg.values())
     }
     GetRoleDevProsProjectConfig(e) {
-        var o = this.vTg.get(e);
+        var o = this.yTg.get(e);
         if (void 0 !== o) return o;
         Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "服务器Proto_DevPropsProjectList无效roleId", ["roleId", e])
     }

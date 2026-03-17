@@ -12,12 +12,12 @@ class PhantomArenaBuffEffectData {
     }
     k31(t, e) {
         t = this.NewBuffEffectData(t, e);
-        this.VPg(t)
+        this.QPg(t)
     }
-    VPg(t) {
-        this.B31.push(t), this.HPg(t)
+    QPg(t) {
+        this.B31.push(t), this.KPg(t)
     }
-    HPg(t) {
+    KPg(t) {
         t.Effect?.Xof && (t = t.Effect.Xof).nys === Protocol_1.Aki.Protocol.pBm.Proto_GamerFighterPlayer && ModelManager_1.ModelManager.PhantomArenaBattleModel.AddWaitReconstructCardIdList(t.$g1)
     }
     PushBuffEffectDataBySkillList(t, e) {
@@ -35,7 +35,7 @@ class PhantomArenaBuffEffectData {
             Effect: t.lC1,
             NotifyId: e
         };
-        this.VPg(t)
+        this.QPg(t)
     }
     PushBuffEffectDataByEffectList(t, e) {
         for (const f of t) this.wBm(f, e);
@@ -49,7 +49,7 @@ class PhantomArenaBuffEffectData {
             Effect: e.lC1,
             NotifyId: f
         };
-        this.VPg(t), i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaTriggerSkillEffect)
+        this.QPg(t), i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaTriggerSkillEffect)
     }
     PopBuffEffectData() {
         return this.B31.shift()

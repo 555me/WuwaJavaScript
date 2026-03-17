@@ -86,6 +86,9 @@ class Info {
             case "PS5":
                 this.sXi = 8;
                 break;
+            case "XSX":
+                this.sXi = 9;
+                break;
             default:
                 this.sXi = 0
         }

@@ -25,6 +25,9 @@ class InputKeyUtils {
     static GetLastGamepadEnum() {
         return Info_1.Info.IsPs5Platform() ? 4 : LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LastGamepadEnum) ?? 2
     }
+    static ConvertKeyToActionOrAxis(e, a) {
+        return a && "Gamepad_LeftTriggerAxis" === e ? "Gamepad_LeftTrigger" : a && "Gamepad_RightTriggerAxis" === e ? "Gamepad_RightTrigger" : a || "Gamepad_LeftTrigger" !== e ? a || "Gamepad_RightTrigger" !== e ? e : "Gamepad_RightTriggerAxis" : "Gamepad_LeftTriggerAxis"
+    }
 }
 exports.InputKeyUtils = InputKeyUtils;
 //# sourceMappingURL=InputKeyUtils.js.map

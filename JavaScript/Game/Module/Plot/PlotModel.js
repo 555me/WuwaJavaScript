@@ -46,10 +46,14 @@ const puerts_1 = require("puerts"),
         LevelC: "level_c",
         LevelD: "level_d",
         Prompt: "level_d"
+    },
+    skinMap = {
+        Default: 1e3,
+        Uniform: 2e3
     };
 class PlotConfig {
     constructor() {
-        this.DisableInput = !1, this.CanSkip = !1, this.CanSkipDebug = !1, this.CanInteractive = !1, this.CanPause = !1, this.CameraMode = void 0, this.IsAutoPlay = !1, this.IsAutoPlayCache = !1, this.PlotLevel = void 0, this.SubtitleLevel = void 0, this.ShouldSwitchMainRole = !1, this.PauseTime = !1, this.SkipTalkWhenFighting = !1, this.SkipHiddenBlackScreenAtEnd = !1, this.IsGmPlayPlotOnce = !1, this.IsPreStreaming = !1, this.IsSkipConfirmBoxShow = !0, this.ActivityGamePlayPlotConfig = void 0
+        this.DisableInput = !1, this.CanSkip = !1, this.CanSkipDebug = !1, this.CanInteractive = !1, this.CanPause = !1, this.CameraMode = void 0, this.IsAutoPlay = !1, this.IsAutoPlayCache = !1, this.PlotLevel = void 0, this.SubtitleLevel = void 0, this.ShouldSwitchMainRole = !1, this.PauseTime = !1, this.SkipTalkWhenFighting = !1, this.SkipHiddenBlackScreenAtEnd = !1, this.IsGmPlayPlotOnce = !1, this.IsPreStreaming = !1, this.IsSkipConfirmBoxShow = !0, this.ActivityGamePlayPlotConfig = void 0, this.PlayerSkinId = exports.INVALID_NUM
     }
     SetMode(t, e = !1) {
         switch (this.SkipHiddenBlackScreenAtEnd = t.DisableAutoFadeOut, this.IsGmPlayPlotOnce && (this.IsGmPlayPlotOnce = !1, this.SkipHiddenBlackScreenAtEnd = !1), t.Mode) {
@@ -68,7 +72,7 @@ class PlotConfig {
             case "Prompt":
                 this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = this.IsAutoPlayCache, this.PlotLevel = "Prompt", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, PlotController_1.PlotController.EnableViewControl(!1)
         }
-        t.SubtitleStyle ? t.SubtitleStyle.Type === IAction_1.ESubtitleStyle.LevelA && (this.SubtitleLevel = "LevelA") : this.SubtitleLevel = this.PlotLevel
+        t.SubtitleStyle ? t.SubtitleStyle.Type === IAction_1.ESubtitleStyle.LevelA && (this.SubtitleLevel = "LevelA") : this.SubtitleLevel = this.PlotLevel, this.PlayerSkinId = skinMap[t.MainCharacterSkin ?? "Default"]
     }
 }
 exports.PlotConfig = PlotConfig;
@@ -184,7 +188,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     HYi() {
         var t, e;
-        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(43), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(323)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
+        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(43), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(325)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
     }
     KYi() {
         InputDistributeController_1.InputDistributeController.RefreshInputTag()
@@ -254,7 +258,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     SaveCharacterLockOn() {
         var t;
-        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(217))?.HasTag(-1150819426)) && (this.GYi = !0)
+        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(218))?.HasTag(-1150819426)) && (this.GYi = !0)
     }
     RevertCharacterLockOn() {
         this.GYi && (this.GYi = !1, this.JYi()?.EnterLockDirection())

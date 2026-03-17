@@ -9,14 +9,14 @@ const UE = require("ue"),
     RewardSmallItemGrid_1 = require("./RewardSmallItemGrid");
 class RewardItemLoopList extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Uwf = void 0, this.OFt = void 0, this.pSg = void 0, this.sGe = () => {
+        super(...arguments), this.xwf = void 0, this.OFt = void 0, this.vSg = void 0, this.sGe = () => {
             return this.Pfi()
         }, this.wYt = e => {
             this.OFt?.SetSelected(!1, !0), this.OFt = e.MediumItemGrid;
             var e = e.Data,
                 r = e.ConfigId,
                 e = e.UniqueId;
-            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, r, this.pSg) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r, this.pSg)
+            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, r, this.vSg) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r, this.vSg)
         }
     }
     OnRegisterComponent() {
@@ -26,17 +26,17 @@ class RewardItemLoopList extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     OnStart() {
-        this.Uwf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.sGe)
+        this.xwf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.sGe)
     }
     OnBeforeDestroy() {
-        this.Uwf = void 0, this.OFt = void 0
+        this.xwf = void 0, this.OFt = void 0
     }
     Refresh(e, r = !0) {
         e.sort((e, r) => {
             var t = e.GetDropItemType(),
                 i = r.GetDropItemType();
             return t !== i ? i - t : (i = e.GetTypeSortIndex()) !== (t = r.GetTypeSortIndex()) ? t - i : (t = e.GetQualityId()) !== (i = r.GetQualityId()) ? i - t : e.ConfigId - r.ConfigId
-        }), this.Uwf.RefreshByData(e), this.pSg = r
+        }), this.xwf.RefreshByData(e), this.vSg = r
     }
     Pfi() {
         var e = new RewardSmallItemGrid_1.RewardSmallItemGrid;

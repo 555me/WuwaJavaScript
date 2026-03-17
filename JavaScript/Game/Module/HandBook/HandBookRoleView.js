@@ -15,6 +15,7 @@ const UE = require("ue"),
     RoleDefine_1 = require("../RoleUi/RoleDefine"),
     UiCameraAnimationManager_1 = require("../UiCameraAnimation/UiCameraAnimationManager"),
     UiSceneManager_1 = require("../UiComponent/UiSceneManager"),
+    UiSceneUtils_1 = require("../UiComponent/UiSceneUtils"),
     LguiUtil_1 = require("../Util/LguiUtil"),
     LoopScrollView_1 = require("../Util/ScrollView/LoopScrollView"),
     HandBookRoleMediumItemGird_1 = require("./HandBookRoleMediumItemGird");
@@ -72,7 +73,7 @@ class HandBookRoleView extends UiViewBase_1.UiViewBase {
         this.InitRole()
     }
     OnBeforeShow() {
-        UiSceneManager_1.UiSceneManager.SetSceneFloorReflection(!0, !1)
+        UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !1)
     }
     InitRole() {
         (UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor().Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase")

@@ -16,10 +16,10 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
         }, this.uZe = () => {
             this.etf()
         }, this.gZe = (e, t) => {
-            this.rdg(e)
+            this.odg(e)
         }, this.TZe = e => {
-            this.rdg(e)
-        }, this.jMg = () => {
+            this.odg(e)
+        }, this.$Mg = () => {
             this.SetVisible(1, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(9))
         }
     }
@@ -43,15 +43,15 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
         return await i.CreateByActorAsync(e), this.dJs.push(i), i
     }
     etf() {
-        this.odg(), this.zef(), this.ndg()
+        this.ndg(), this.zef(), this.sdg()
     }
-    odg() {
+    ndg() {
         this.eht(0, 1, InputMappingsDefine_1.actionMappings.载具漂移, "HotKeyText_MotorDrift_Name")
     }
     zef() {
         this.eht(1, 6, InputMappingsDefine_1.actionMappings.载具子弹跳, void 0, InputMappingsDefine_1.actionMappings.载具子弹跳1, "HotKeyText_MotorJump_Name")
     }
-    ndg() {
+    sdg() {
         this.eht(2, 8, InputMappingsDefine_1.actionMappings.载具退场技和下车, "HotKeyText_MotorOff_Name")
     }
     eht(e, t, i, n, s, r) {
@@ -67,7 +67,7 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
                 Index: 0
             } : void 0,
             LinkString: "/"
-        }), this.sdg(t, e)
+        }), this.adg(t, e)
     }
     OnBeforeDestroy() {
         super.OnBeforeDestroy();
@@ -75,15 +75,15 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
         this.dJs.length = 0, this.kre()
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleBulletJumpChanged, this.Yef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonPanelVisibleChange, this.jMg)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleBulletJumpChanged, this.Yef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonPanelVisibleChange, this.$Mg)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleBulletJumpChanged, this.Yef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonPanelVisibleChange, this.jMg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleBulletJumpChanged, this.Yef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonPanelVisibleChange, this.$Mg)
     }
-    rdg(e) {
-        1 === e ? this.sdg(e, 0) : 6 === e ? this.sdg(e, 1) : 8 === e && this.sdg(e, 2)
+    odg(e) {
+        1 === e ? this.adg(e, 0) : 6 === e ? this.adg(e, 1) : 8 === e && this.adg(e, 2)
     }
-    sdg(e, t) {
+    adg(e, t) {
         let i = !0;
         i = !!ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsShowBulletJumpLeftClick && (ModelManager_1.ModelManager.SkillButtonUiModel.GetSkillButtonDataByButton(e)?.IsEnable() ?? !1), this.dJs[t].SetActive(i)
     }

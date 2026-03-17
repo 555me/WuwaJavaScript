@@ -63,14 +63,14 @@ class BulletConfig extends ConfigBase_1.ConfigBase {
             for (const d of g)
                 if (B = DataTableUtil_1.DataTableUtil.GetDataTableRow(d, e)) break;
         if (B) {
-            const s = new BulletDataMain_1.BulletDataMain(B, e, BulletConfig.rag(n, e));
+            const s = new BulletDataMain_1.BulletDataMain(B, e, BulletConfig.oag(n, e));
             return s.CheckValid() ? (GlobalData_1.GlobalData.IsPlayInEditor || (u || ((u = new BulletDataCacheInfo).DataTable = C, u.DataTableExtraList = g, u.EntityCount = 0, BulletConfig.O9o.set(n, u)), u.BulletDataMap.set(e, s), r) || (BulletConfig.N9o.set(i, n), u.EntityCount++), s) : void CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", e])
         }
         if (s = this.V9o(o, e, n)) return s;
         l && (f = t.CheckGetComponent(1).Owner, Log_1.Log.CheckError()) && Log_1.Log.Error("Bullet", 17, "子弹数据未找到!", ["角色:", f?.GetName()], ["子弹名称:", e], ["dtType", o])
     }
-    static rag(t, e) {
-        return t === BulletConfig.oag && BulletConfig.nag.has(e)
+    static oag(t, e) {
+        return t === BulletConfig.nag && BulletConfig.sag.has(e)
     }
     F9o(t, e) {
         if (-1 === t)
@@ -90,12 +90,12 @@ class BulletConfig extends ConfigBase_1.ConfigBase {
             for (const a of BulletConfig.k9o.values()) {
                 const i = DataTableUtil_1.DataTableUtil.GetDataTableRow(a.DataTable, e);
                 var o;
-                if (i) return (o = new BulletDataMain_1.BulletDataMain(i, e, BulletConfig.rag(l, e))).CheckValid() ? (GlobalData_1.GlobalData.IsPlayInEditor || a.BulletDataMap.set(e, o), o) : void CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", e])
+                if (i) return (o = new BulletDataMain_1.BulletDataMain(i, e, BulletConfig.oag(l, e))).CheckValid() ? (GlobalData_1.GlobalData.IsPlayInEditor || a.BulletDataMap.set(e, o), o) : void CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", e])
             } else {
                 const a = BulletConfig.k9o.get(t);
                 if (a) {
                     const i = DataTableUtil_1.DataTableUtil.GetDataTableRow(a.DataTable, e);
-                    return i ? (t = new BulletDataMain_1.BulletDataMain(i, e, BulletConfig.rag(l, e))).CheckValid() ? (GlobalData_1.GlobalData.IsPlayInEditor || a.BulletDataMap.set(e, t), t) : void CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", e]) : void 0
+                    return i ? (t = new BulletDataMain_1.BulletDataMain(i, e, BulletConfig.oag(l, e))).CheckValid() ? (GlobalData_1.GlobalData.IsPlayInEditor || a.BulletDataMap.set(e, t), t) : void CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", e]) : void 0
                 }
             }
     }
@@ -153,11 +153,11 @@ class BulletConfig extends ConfigBase_1.ConfigBase {
             }
             BulletConfig.K9o.Start();
             var t, e, l = BulletConfig.O9o.get(this.G9o.ModelId);
-            l ? (t = this.G9o.RowNames[this.G9o.CurIndex], (e = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.G9o.DataTable, t)) ? (e = new BulletDataMain_1.BulletDataMain(e, t, BulletConfig.rag(this.G9o.ModelId, t))).CheckValid() ? (e.Preload(), l.BulletDataMap.set(t, e)) : CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹配置为空", ["rowName", t], ["modelId", this.G9o?.ModelId], ["index", this.G9o?.CurIndex]), this.G9o.CurIndex++) : this.G9o.CurIndex = this.G9o.RowNames.length, BulletConfig.K9o.Stop()
+            l ? (t = this.G9o.RowNames[this.G9o.CurIndex], (e = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.G9o.DataTable, t)) ? (e = new BulletDataMain_1.BulletDataMain(e, t, BulletConfig.oag(this.G9o.ModelId, t))).CheckValid() ? (e.Preload(), l.BulletDataMap.set(t, e)) : CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹配置为空", ["rowName", t], ["modelId", this.G9o?.ModelId], ["index", this.G9o?.CurIndex]), this.G9o.CurIndex++) : this.G9o.CurIndex = this.G9o.RowNames.length, BulletConfig.K9o.Stop()
         }
     }
     ClearPreload() {
         this.G9o = void 0, this.q9o.length = 0
     }
-}(exports.BulletConfig = BulletConfig).j9o = Stats_1.Stat.Create("BulletConfigPreload"), BulletConfig.K9o = Stats_1.Stat.Create("BulletConfigTickPreload"), BulletConfig.O9o = new Map, BulletConfig.k9o = new Map, BulletConfig.N9o = new Map, BulletConfig.oag = 391336, BulletConfig.nag = new Set(["80037001002", "80037103005", "80037103006", "80037103007", "80037103008", "80037103009", "80037103010", "80037103011", "80037103012", "80037103013", "80037103014", "80037103015", "80037103016", "80037103017", "80037103018", "80037103019", "80037103020", "80037103021", "80037103022", "80037103023", "80037103024", "80037103025", "80037103026", "80037103027", "80037103028", "80037103029", "80037103030", "80037103031", "80037103032", "80037103033", "80037103034", "80037103035", "80037103036", "80037103037", "80037103038", "80037103039", "80037103040", "80037103041", "80037103042", "80037103043", "80037103044", "80037001001", "80037001103"]);
+}(exports.BulletConfig = BulletConfig).j9o = Stats_1.Stat.Create("BulletConfigPreload"), BulletConfig.K9o = Stats_1.Stat.Create("BulletConfigTickPreload"), BulletConfig.O9o = new Map, BulletConfig.k9o = new Map, BulletConfig.N9o = new Map, BulletConfig.nag = 391336, BulletConfig.sag = new Set(["80037001002", "80037103005", "80037103006", "80037103007", "80037103008", "80037103009", "80037103010", "80037103011", "80037103012", "80037103013", "80037103014", "80037103015", "80037103016", "80037103017", "80037103018", "80037103019", "80037103020", "80037103021", "80037103022", "80037103023", "80037103024", "80037103025", "80037103026", "80037103027", "80037103028", "80037103029", "80037103030", "80037103031", "80037103032", "80037103033", "80037103034", "80037103035", "80037103036", "80037103037", "80037103038", "80037103039", "80037103040", "80037103041", "80037103042", "80037103043", "80037103044", "80037001001", "80037001103"]);
 //# sourceMappingURL=BulletConfig.js.map

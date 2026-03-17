@@ -25,15 +25,15 @@ const UE = require("ue"),
     MOTOR_FIXED_FRAME_ID = 89400001;
 class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.C0t = void 0, this.Tu_ = 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.x01 = void 0, this.lqe = void 0, this.Iu_ = !1, this.U01 = !1, this.c3a = void 0, this.F7f = void 0, this.Gyf = !1, this.DNg = void 0, this.xNg = 0, this.W2e = () => {
+        super(...arguments), this.C0t = void 0, this.Tu_ = 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.x01 = void 0, this.lqe = void 0, this.Iu_ = !1, this.U01 = !1, this.c3a = void 0, this.N7f = void 0, this.eSf = !1, this.m3g = void 0, this.g3g = 0, this.W2e = () => {
             return new SkinRewardItemGrid_1.SkinRewardItemGrid
         }, this.$Ge = () => {
             this.CloseMe()
-        }, this.N7f = () => {
+        }, this.V7f = () => {
             ControllerHolder_1.ControllerHolder.PayShopController.OpenBuySkinDetailView(this.C0t.GetCurrentGoodsData().GetCurrentGoodsData())
         }, this.Lyl = () => {
-            this.Gyf = !this.Gyf;
-            const t = this.Gyf;
+            this.eSf = !this.eSf;
+            const t = this.eSf;
             t ? this.PlaySequence("UiOut", () => {
                 this.IsDestroyOrDestroying || this.GetItem(3).SetUIActive(!t)
             }, !0) : (this.GetItem(3).SetUIActive(!t), this.PlaySequence("UiIn", () => {}, !0))
@@ -73,7 +73,7 @@ class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
             [18, UE.UIItem]
         ], this.BtnBindInfo = [
             [1, this.Lyl],
-            [13, this.N7f]
+            [13, this.V7f]
         ]
     }
     OnAddEventListener() {
@@ -83,18 +83,18 @@ class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPayItemSuccess, this.USe)
     }
     async OnBeforeStartAsync() {
-        this.DNg = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.DNg.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(18))
+        this.m3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.m3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(18))
     }
     OnStart() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(2)), this.lqe.SetCloseCallBack(this.$Ge), this.C0t = this.OpenParam, this.lqe.SetHelpBtnActive(!0), this.lqe.SetHelpCallBack(this.dtt), this.GetExtendToggle(1)?.RootUIComp.SetUIActive(!0), this.c3a = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.W2e), this.F7f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.W2e), this.xNg = this.C0t.GetCurrentGoodsData()?.GetCurrentGoodsData()?.GetGoodsId() ?? 0, this.DNg?.RefreshByGoodsId(this.xNg)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(2)), this.lqe.SetCloseCallBack(this.$Ge), this.C0t = this.OpenParam, this.lqe.SetHelpBtnActive(!0), this.lqe.SetHelpCallBack(this.dtt), this.GetExtendToggle(1)?.RootUIComp.SetUIActive(!0), this.c3a = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.W2e), this.N7f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.W2e), this.g3g = this.C0t.GetCurrentGoodsData()?.GetCurrentGoodsData()?.GetGoodsId() ?? 0, this.m3g?.RefreshByGoodsId(this.g3g)
     }
     OnHandleLoadScene() {
-        this.V7f(), this.G3f()
+        this.H7f(), this.F3f()
     }
-    V7f() {
-        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor(), this.J5g()
+    H7f() {
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor(), this.i6g()
     }
-    G3f() {
+    F3f() {
         var t = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(MOTORCYCLE_SHOP_ROOT_VIEW_CAMERA_CONFIG_ID),
             i = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase"), 1).D_K2_GetActorLocation(),
             t = {
@@ -104,7 +104,7 @@ class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
             };
         this.CameraInputComponent.InitData(t)
     }
-    J5g() {
+    i6g() {
         var t = this.OpenParam.GetCurrentGoodsData()?.GetMainReward() ?? [];
         let i = 0,
             e = MOTOR_FIXED_FRAME_ID;
@@ -123,15 +123,15 @@ class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
         }, MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(t))
     }
     OnBeforeShow() {
-        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), this.J5g(), this.Og()
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), this.i6g(), this.Og()
     }
     Og() {
         var t, i = this.C0t,
             e = i?.GetCurrentGoodsData(),
             s = e?.GetMotorSkinData();
-        i && e && s && (s = s.GetMotorSkinShow()) && (e.GetCurrentGoodsData().SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), e = e.GetIfCanBuy(), this.GetText(15).SetUIActive(e), this.GetButton(13).RootUIComp.SetUIActive(e), this.GetItem(17).SetUIActive(!e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), s.TypeDescription), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), s.Desc ?? ""), s = i.GetDiscountText(), this.GetText(16).SetUIActive("" !== s), this.GetText(16).SetText(s), this.mZf(i), s = i.GetIfDirect(), t = i.GetPriceData(), s ? this.GetText(15).SetText(i.GetDirectPriceText()) : t && this.GetText(15).SetText(t.NowPrice.toString()), (s = t?.OriginalPrice) && this.GetText(15).SetText(`<s>${s.toString()}</s>`), this.eMt(this.C0t), this.KWt(this.C0t), e ? this.DNg?.RefreshByGoodsId(this.xNg) : this.DNg?.SetUiActive(!1))
+        i && e && s && (s = s.GetMotorSkinShow()) && (e.GetCurrentGoodsData().SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), e = e.GetIfCanBuy(), this.GetText(15).SetUIActive(e), this.GetButton(13).RootUIComp.SetUIActive(e), this.GetItem(17).SetUIActive(!e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), s.TypeDescription), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), s.Desc ?? ""), s = i.GetDiscountText(), this.GetText(16).SetUIActive("" !== s), this.GetText(16).SetText(s), this.fZf(i), s = i.GetIfDirect(), t = i.GetPriceData(), s ? this.GetText(15).SetText(i.GetDirectPriceText()) : t && this.GetText(15).SetText(t.NowPrice.toString()), (s = t?.OriginalPrice) && this.GetText(15).SetText(`<s>${s.toString()}</s>`), this.eMt(this.C0t), this.KWt(this.C0t), e ? this.m3g?.RefreshByGoodsId(this.g3g) : this.m3g?.SetUiActive(!1))
     }
-    mZf(t) {
+    fZf(t) {
         var t = t.GetCurrentGoodsData()?.GetCurrentGoodsData().GetCountDownData();
         t && (0 === t[2] ? this.GetItem(6).SetUIActive(!1) : (t = t[1], this.GetItem(6).SetUIActive(!0), "string" == typeof t ? this.GetText(7)?.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(7), t.TextId, t.TimeValue)))
     }
@@ -145,7 +145,7 @@ class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
     }
     KWt(t) {
         var i, e = t.GetCurrentGoodsData().GetOtherReward();
-        e && ((i = new SkinRewardItemGrid_1.SkinRewardData).ItemData = e, i.FinishState = !t.GetCurrentGoodsData().GetIfCanBuy(), this.F7f?.RefreshByData([i]))
+        e && ((i = new SkinRewardItemGrid_1.SkinRewardData).ItemData = e, i.FinishState = !t.GetCurrentGoodsData().GetIfCanBuy(), this.N7f?.RefreshByData([i]))
     }
     OnAfterShow() {
         this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate()

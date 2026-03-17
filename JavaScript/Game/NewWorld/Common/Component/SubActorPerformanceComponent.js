@@ -16,9 +16,11 @@ const puerts_1 = require("puerts"),
     EntityComponent_1 = require("../../../../Core/Entity/EntityComponent"),
     RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent"),
     FNameUtil_1 = require("../../../../Core/Utils/FNameUtil"),
+    MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class OrientActorData {
     constructor(t, e) {
@@ -28,14 +30,14 @@ class OrientActorData {
 let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubActorPerformanceComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.Lo = void 0, this.Hte = void 0, this.EIe = void 0, this.y0l = [], this.E0l = new Set, this.I0l = new Set, this.Rnn = () => {
-            var t, e = this.Hte?.GetInteractionMainActor();
-            if (e) {
+            var t = this.Hte?.GetInteractionMainActor();
+            if (t) {
                 if (this.Lo?.TowardEntity && 0 < this.Lo.TowardEntity.length)
-                    for (const n of this.Lo.TowardEntity) {
-                        var i, r = e.ReferenceActors?.Get(n.ReferenceActorKey);
-                        r && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(n.TargetEntityId)) ? (i = i?.Entity?.GetComponent(1)) && (this.y0l.push(new OrientActorData(r, i)), this.T0l(r), this.L0l(n.TargetEntityId)) : this.R0l(n.TargetEntityId))
+                    for (const r of this.Lo.TowardEntity) {
+                        var e, i = t.ReferenceActors?.Get(r.ReferenceActorKey);
+                        i && ((e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.TargetEntityId)) ? (e = e?.Entity?.GetComponent(1)) && (this.y0l.push(new OrientActorData(i, e)), this.T0l(i), this.L0l(r.TargetEntityId)) : this.R0l(r.TargetEntityId))
                     }
-                this.Lo?.PrefabParams && (t = this.ZHf(this.Lo.PrefabParams)) && (t = this.EIe?.GetEntityVar(t)) && (this.ejf(this.Lo.PrefabParams.ReferenceActorKey, t), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate, this.tjf))
+                this.MpC()
             }
         }, this.GUe = (t, e, i) => {
             const r = e.PbDataId;
@@ -46,9 +48,9 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
         }, this.zpe = (t, e) => {
             var i;
             this.I0l.has(e.PbDataId) && (this.I0l.delete(e.PbDataId), i = this.y0l.find(t => t.TargetActor.CreatureData.GetPbDataId() === e.PbDataId && (this.U0l(t.OriginActor), !0)), this.y0l.splice(this.y0l.indexOf(i), 1), this.R0l(e.PbDataId))
-        }, this.tjf = (t, e) => {
-            var i = this.Lo?.PrefabParams;
-            i && this.ZHf(i) === t && this.ejf(i.ReferenceActorKey, e)
+        }, this.ijf = (t, e) => {
+            var i, r, n = this.Lo?.PrefabParams;
+            n && (i = this.EpC(n), r = this.IpC(n), i !== t && r !== t || (i === t ? this.tjf(n.ReferenceActorKey, e) : r === t && this.TpC(n.ReferenceActorKey, e)))
         }
     }
     OnInitData(t) {
@@ -56,13 +58,17 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
         return this.Lo = t, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(214), this.EIe = this.Entity.GetComponent(0), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), !0
+        return this.Hte = this.Entity.GetComponent(215), this.EIe = this.Entity.GetComponent(0), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), !0
     }
     OnTick(t) {
         this.D0l()
     }
     OnEnd() {
-        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.GUe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.EntityVarUpdate, this.tjf) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EntityVarUpdate, this.tjf), !0
+        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.GUe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.EntityVarUpdate, this.ijf) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EntityVarUpdate, this.ijf), !0
+    }
+    MpC() {
+        var t;
+        this.Lo?.PrefabParams && ((t = this.EpC(this.Lo.PrefabParams)) && (t = this.EIe?.GetEntityVar(t)) && (this.tjf(this.Lo.PrefabParams.ReferenceActorKey, t), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate, this.ijf)), t = this.IpC(this.Lo.PrefabParams)) && (t = this.EIe?.GetEntityVar(t)) && (this.TpC(this.Lo.PrefabParams.ReferenceActorKey, t), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate, this.ijf))
     }
     D0l() {
         this.y0l && 0 < this.y0l.length && this.y0l.forEach(t => {
@@ -94,16 +100,26 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
     L0l(t) {
         this.I0l.add(t), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity, this.zpe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe)
     }
-    ZHf(t) {
+    EpC(t) {
         if ("TimeDisplayMaterial" === t.Params.Type) {
             t = t.Params.TimeDisplayParams;
             if ("Var" === t.Type && "Self" === t.Var.Source) return t.Var.Name
         }
     }
-    ejf(t, e) {
+    IpC(t) {
+        if ("ScoreDisplayMaterial" === t.Params.Type) {
+            t = t.Params.ScoreDisplayParams;
+            if ("Var" === t.Type && "Self" === t.Var.Source) return t.Var.Name
+        }
+    }
+    tjf(t, e) {
         var i, r, n, e = e.nTs;
         e && !StringUtils_1.StringUtils.IsBlank(e) && (i = this.Hte?.GetInteractionMainActor()) && (i = i.ReferenceActors?.Get(t)) && (r = i.GetComponentByClass(UE.MeshComponent.StaticClass())) && (n = e.split(":")) && !(n.length < 3) && (r.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("01"), Number(n[0][0])), r.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("02"), Number(n[0][1])), r.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("03"), Number(n[1][0])), r.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("04"), Number(n[1][1])), r.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("05"), Number(n[2][0])), r.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("06"), Number(n[2][1])))
     }
+    TpC(t, e) {
+        var i, e = e.oTs;
+        e && (i = this.Hte?.GetInteractionMainActor()) && (i = i.ReferenceActors?.Get(t)) && (t = i.GetComponentByClass(UE.MeshComponent.StaticClass())) && (i = Math.min(MathUtils_1.MathUtils.LongToNumber(e), 999999), ControllerHolder_1.ControllerHolder.TetrisController.SetHighestScore(i), ControllerHolder_1.ControllerHolder.TetrisController.SetEntityId(this.Hte.CreatureData.GetCreatureDataId()), e = i.toString().padStart(6, "0"), t.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("01"), Number(e[0])), t.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("02"), Number(e[1])), t.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("03"), Number(e[2])), t.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("04"), Number(e[3])), t.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("05"), Number(e[4])), t.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName("06"), Number(e[5])))
+    }
 };
-SubActorPerformanceComponent = SubActorPerformanceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(293)], SubActorPerformanceComponent), exports.SubActorPerformanceComponent = SubActorPerformanceComponent;
+SubActorPerformanceComponent = SubActorPerformanceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(295)], SubActorPerformanceComponent), exports.SubActorPerformanceComponent = SubActorPerformanceComponent;
 //# sourceMappingURL=SubActorPerformanceComponent.js.map

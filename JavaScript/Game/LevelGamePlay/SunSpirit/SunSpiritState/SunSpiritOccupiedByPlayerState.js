@@ -17,22 +17,22 @@ class SunSpiritOccupiedByPlayerState extends SunSpiritBaseState_1.SunSpiritBaseS
     }
     OnEnter() {
         var r = this.SunSpiritData.GetSunSpiritPerform();
-        return r instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? (r.UpdateCtrlByCrowdAi(!0), r.UpdateForceSpawn(!1)) : (r = Transform_1.Transform.Create(), this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritCrowdPerform_1.SunSpiritCrowdPerform(this.SunSpiritData, this.geg(r) ? r : void 0, !0, !1))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged), !0
+        return r instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? (r.UpdateCtrlByCrowdAi(!0), r.UpdateForceSpawn(!1)) : (r = Transform_1.Transform.Create(), this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritCrowdPerform_1.SunSpiritCrowdPerform(this.SunSpiritData, this.Ceg(r) ? r : void 0, !0, !1))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged), !0
     }
     OnExit() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged)
     }
-    Ceg(r) {
+    peg(r) {
         var e, t = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
         return !!t && !(!r || r.GetLocation().IsZero() || !Global_1.Global.BaseCharacter?.CharacterActorComponent || !(e = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem) || e.QueryUsablePositionForBoid(r.GetLocation().ToUeVectorOld(), 0, t.AroundPlayerPosQueryBoidRadius, t.AroundPlayerPosQueryMaxTryCount).IsZero())
     }
-    geg(e) {
+    Ceg(e) {
         var t = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
         if (!t) return !1;
         var i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (!i) return !1;
         var n = this.SunSpiritData.Transform;
-        if (n && this.Ceg(n)) e.Set(n.GetLocation(), n.GetRotation(), n.GetScale3D());
+        if (n && this.peg(n)) e.Set(n.GetLocation(), n.GetRotation(), n.GetScale3D());
         else {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 当前位置不合法，重新查询角色附近的可用位置", ["SpiritConfigId", this.SunSpiritData.ConfigId]);
             let r = !1;

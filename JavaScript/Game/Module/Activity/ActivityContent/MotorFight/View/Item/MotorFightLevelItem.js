@@ -59,9 +59,9 @@ class MotorFightLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightLevelType(i),
             i = (this.SetTextureByPath(i.Hold, this.GetTexture(1)), this.SetTextureByPath(i.Mask, this.GetTexture(2)), this.SetTextureByPath(i.Light, this.GetTexture(3)), this.SetTextureByPath(i.Bg, this.GetTexture(4)), this.SetTextureByPath(i.Title, this.GetTexture(6)), e.IsUnLock ? e.LevelTexture : MOTOR_FIGHT_LOCK_LEVEL_TEXTURE_PATH),
             i = (this.SetTextureByPath(i, this.GetTexture(5)), 2 === e.Type);
-        this.GetArtText(7)?.SetUIActive(!i), this.GetArtText(7)?.SetText(e.Number), this.GetSprite(8)?.SetUIActive(i), this.GetItem(9)?.SetUIActive(!e.IsUnLock), this.GetItem(10)?.SetUIActive(e.HasLevelRedDot), this.GetItem(11)?.SetUIActive(!i && e.IsFinished), this.GetTexture(12)?.SetUIActive(!1), this.GetTexture(14)?.SetUIActive(!1), this.GetTexture(13)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(i && e.IsUnLock), this.lwr(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "MotorFightGame_LevelBestScore", e.BestScore), this.$qg(), e.PreMotorFightLevelData && (i = e.Row - e.PreMotorFightLevelData.Row, e = this.vah(i), this.GetTexture(e)?.SetUIActive(!0)), this.m_i && !this.m_i.IsUnLock ? this.kot() : this.xHe()
+        this.GetArtText(7)?.SetUIActive(!i), this.GetArtText(7)?.SetText(e.Number), this.GetSprite(8)?.SetUIActive(i), this.GetItem(9)?.SetUIActive(!e.IsUnLock), this.GetItem(10)?.SetUIActive(e.HasLevelRedDot), this.GetItem(11)?.SetUIActive(!i && e.IsFinished), this.GetTexture(12)?.SetUIActive(!1), this.GetTexture(14)?.SetUIActive(!1), this.GetTexture(13)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(i && e.IsUnLock), this.lwr(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "MotorFightGame_LevelBestScore", e.BestScore), this.MOg(), e.PreMotorFightLevelData && (i = e.Row - e.PreMotorFightLevelData.Row, e = this.vah(i), this.GetTexture(e)?.SetUIActive(!0)), this.m_i && !this.m_i.IsUnLock ? this.kot() : this.xHe()
     }
-    $qg() {
+    MOg() {
         var e;
         this.m_i.IsUnLock || (this.m_i.IsReachUnlockTime() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "MotorFightGame_LevelCondition_01") : (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorFightGame_LevelCondition_02"), e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.m_i.UnlockTime, e), this.GetText(15)?.SetText(e)))
     }
@@ -77,7 +77,7 @@ class MotorFightLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     kot() {
         this.xHe(), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            this.$qg(), this.hmd()
+            this.MOg(), this.hmd()
         }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     xHe() {

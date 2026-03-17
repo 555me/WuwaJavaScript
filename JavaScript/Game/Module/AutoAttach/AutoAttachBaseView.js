@@ -17,7 +17,7 @@ const UE = require("ue"),
     DEFALTAUDIO = "ui_common_picker_tick";
 class AutoAttachBaseView {
     constructor(t, i = !1) {
-        this.SourceActor = void 0, this.SourceItem = void 0, this.SourceItemHeight = 0, this.SourceItemWidth = 0, this.ControllerActor = void 0, this.ControllerItem = void 0, this.ControllerHeight = 0, this.ControllerWidth = 0, this.Gap = 0, this.ShowItemNum = 0, this.DataLength = 0, this.MoveBoundary = 0, this.InertiaState = !1, this.jWe = !1, this.DragState = !1, this.VelocityMoveState = !1, this.WWe = void 0, this.KWe = void 0, this.QWe = !0, this.XWe = 0, this.CurrentVelocityRunningTime = 0, this.$We = void 0, this.YWe = void 0, this.BoundaryCurve = void 0, this.JWe = 0, this.zWe = 0, this.ZWe = 0, this.eKe = 0, this.tKe = 0, this.iKe = new Map, this.Items = new Array, this.jD_ = void 0, this.AttachDirection = void 0, this.CurrentSelectState = !1, this.CurrentSelectItemIndex = 0, this.CurrentRunningElasticTime = 0, this.nKe = 1, this.sKe = TickSystem_1.TickSystem.InvalidId, this.aKe = MOVEMULFACTOR, this.uR1 = !1, this.hKe = DEFALTAUDIO, this.lKe = void 0, this.CreateItemFunction = (t, i, s) => {}, this._Ke = !1, this.cW1 = !1, this.uKe = void 0, this.cCf = void 0, this.v9e = () => {
+        this.SourceActor = void 0, this.SourceItem = void 0, this.SourceItemHeight = 0, this.SourceItemWidth = 0, this.ControllerActor = void 0, this.ControllerItem = void 0, this.ControllerHeight = 0, this.ControllerWidth = 0, this.Gap = 0, this.ShowItemNum = 0, this.DataLength = 0, this.MoveBoundary = 0, this.InertiaState = !1, this.jWe = !1, this.DragState = !1, this.VelocityMoveState = !1, this.WWe = void 0, this.KWe = void 0, this.QWe = !0, this.XWe = 0, this.CurrentVelocityRunningTime = 0, this.$We = void 0, this.YWe = void 0, this.BoundaryCurve = void 0, this.JWe = 0, this.zWe = 0, this.ZWe = 0, this.eKe = 0, this.tKe = 0, this.iKe = new Map, this.Items = new Array, this.jD_ = void 0, this.AttachDirection = void 0, this.CurrentSelectState = !1, this.CurrentSelectItemIndex = 0, this.CurrentRunningElasticTime = 0, this.nKe = 1, this.sKe = TickSystem_1.TickSystem.InvalidId, this.aKe = MOVEMULFACTOR, this.uR1 = !1, this.hKe = DEFALTAUDIO, this.lKe = void 0, this.CreateItemFunction = (t, i, s) => {}, this._Ke = !1, this.cW1 = !1, this.uKe = void 0, this.RCf = void 0, this.v9e = () => {
             this.Clear()
         }, this.Tick = t => {
             var i = UE.LGUIManagerActor.GetSequencerManager(GlobalData_1.GlobalData.World),
@@ -56,7 +56,7 @@ class AutoAttachBaseView {
                 i = this.FindAutoAttachItem();
                 this.AttachToIndex(i.GetCurrentShowItemIndex())
             }
-        }, this.ControllerActor = t, this.ControllerItem = t.GetComponentByClass(UE.UIItem.StaticClass()), this.ControllerHeight = this.ControllerItem.Height, this.ControllerWidth = this.ControllerItem.Width, this.iKe.set(0, 0), this.iKe.set(1, 0), this.sKe = TickSystem_1.TickSystem.Add(this.Tick, "AutoAttachBaseView", 0, !0, void 0, !0).Id, this.$We = ResourceSystem_1.ResourceSystem.GetLoadedAsset(AutoAttachDefine_1.VELOCITY_CURVE_PATH, UE.CurveFloat), this.YWe = ResourceSystem_1.ResourceSystem.GetLoadedAsset(AutoAttachDefine_1.INERTIA_CURVE_PATH, UE.CurveFloat), this.BoundaryCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(AutoAttachDefine_1.BOUNDARY_CURVE_PATH, UE.CurveFloat), this.JWe = ConfigManager_1.ConfigManager.CommonConfig.GetAutoAttachVelocityTime(), this.zWe = ConfigManager_1.ConfigManager.CommonConfig.GetAutoAttachInertiaTime(), this._Ke = !1, this.ControllerItem.GetOwner()?.OnDestroyed.Add(this.v9e), this.cW1 = i
+        }, this.ControllerActor = t, this.ControllerItem = t.GetComponentByClass(UE.UIItem.StaticClass()), this.ControllerHeight = this.ControllerItem.Height, this.ControllerWidth = this.ControllerItem.Width, this.iKe.set(0, 0), this.iKe.set(1, 0), this.sKe = TickSystem_1.TickSystem.Add(this.Tick, "AutoAttachBaseView", 0, !0, void 0, !0).Id, this.$We = ResourceSystem_1.ResourceSystem.GetLoadedAsset(AutoAttachDefine_1.VELOCITY_CURVE_PATH, UE.CurveFloat), this.YWe = ResourceSystem_1.ResourceSystem.GetLoadedAsset(AutoAttachDefine_1.INERTIA_CURVE_PATH, UE.CurveFloat), this.BoundaryCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(AutoAttachDefine_1.BOUNDARY_CURVE_PATH, UE.CurveFloat), this.JWe = ConfigManager_1.ConfigManager.CommonConfig.GetAutoAttachVelocityTime(), this.zWe = ConfigManager_1.ConfigManager.CommonConfig.GetAutoAttachInertiaTime(), this._Ke = !1, this.ControllerItem.GetOwner().OnPreDestroyed.Add(this.v9e), this.cW1 = i
     }
     GetTrueBoundary() {
         return 0
@@ -74,7 +74,7 @@ class AutoAttachBaseView {
         this.uKe = t
     }
     SetMoveItemsCallback(t) {
-        this.cCf = t
+        this.RCf = t
     }
     SetAudioEvent(t) {
         this.hKe = t
@@ -274,7 +274,7 @@ class AutoAttachBaseView {
                 a = Math.abs(a - DISTANCETOMIDDLE);
             a < h && (h = a, e = o.GetItemIndex())
         }
-        this.lKe !== e && (this.lKe = e, s || AudioSystem_1.AudioSystem.PostEvent(this.hKe)), this.cCf?.()
+        this.lKe !== e && (this.lKe = e, s || AudioSystem_1.AudioSystem.PostEvent(this.hKe)), this.RCf?.()
     }
     Clear() {
         this.Items.forEach(t => {

@@ -11,19 +11,19 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiControllerBase_1 = require("../../Ui/Base/UiControllerBase");
 class ExploreLevelController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(26622, ExploreLevelController.lVt)
+        Net_1.Net.Register(20649, ExploreLevelController.lVt)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(26622)
+        Net_1.Net.UnRegister(20649)
     }
     static MultiExploreScoreRewardRequest(e) {
         var o = new Protocol_1.Aki.Protocol.v8u;
-        o.nBs = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 63, "客户端请求请求探索进度评分奖励 ExploreScoreRewardRequest", ["request", o]), Net_1.Net.Call(21186, o, this.G8u)
+        o.nBs = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 63, "客户端请求请求探索进度评分奖励 ExploreScoreRewardRequest", ["request", o]), Net_1.Net.Call(17421, o, this.G8u)
     }
     static CountryExploreScoreInfoRequest(l, s) {
         var e = new Protocol_1.Aki.Protocol.lts;
         e.jVn = l, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 63, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", ["request", e]);
-        Net_1.Net.Call(28912, e, e => {
+        Net_1.Net.Call(22621, e, e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 63, "服务端返回国家探索评分信息 CountryExploreScoreInfoResponse", ["response", e]), s && s();
             var o = ModelManager_1.ModelManager.ExploreLevelModel;
             for (const t of e.kPs) {
@@ -35,7 +35,7 @@ class ExploreLevelController extends UiControllerBase_1.UiControllerBase {
     }
     static async CountryExploreScoreInfoAsyncRequest(e) {
         var o = new Protocol_1.Aki.Protocol.lts,
-            o = (o.jVn = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 63, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", ["request", o]), await Net_1.Net.CallAsync(28912, o));
+            o = (o.jVn = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 63, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", ["request", o]), await Net_1.Net.CallAsync(22621, o));
         if (o) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreLevel", 63, "服务端返回国家探索评分信息 CountryExploreScoreInfoResponse", ["response", o]);
             var r = ModelManager_1.ModelManager.ExploreLevelModel;

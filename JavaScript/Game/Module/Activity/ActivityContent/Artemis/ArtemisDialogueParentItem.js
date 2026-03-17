@@ -10,7 +10,7 @@ const UE = require("ue"),
     ArtemisChatRightItem_1 = require("./ArtemisChatRightItem");
 class ArtemisDialogueParentItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.yef = 0, this.Sef = 0, this.Mef = [], this.Eef = [], this.JYf = [], this.WaitCallback = () => {}
+        super(...arguments), this.yef = 0, this.Sef = 0, this.Mef = [], this.Eef = [], this.ZYf = [], this.WaitCallback = () => {}
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,7 +25,7 @@ class ArtemisDialogueParentItem extends UiPanelBase_1.UiPanelBase {
         this.RefreshChatUiItemAsync(t, i, e)
     }
     async RefreshChatUiItemAsync(t, i, e) {
-        this.yef = 0, this.Sef = 0, this.JYf.length = 0, this.Ief();
+        this.yef = 0, this.Sef = 0, this.ZYf.length = 0, this.Ief();
         var s, h, a, r = [];
         for (const n of t) 0 < n && (s = ConfigManager_1.ConfigManager.ArtemisActivityConfig.GetArtemisChatConfigById(n)) && (h = i ? s.LockChatContent : s.ChatContent, a = i ? s.LockChatTexture : s.ChatTexture, r.push(this.AddDialogueItem(s.IsLeft, {
             Content: h,
@@ -45,18 +45,18 @@ class ArtemisDialogueParentItem extends UiPanelBase_1.UiPanelBase {
             for (const i of this.Eef) i?.SetUiActive(!1)
     }
     GetFirstItem() {
-        if (0 < this.JYf?.length) return this.JYf[0]
+        if (0 < this.ZYf?.length) return this.ZYf[0]
     }
     GetLastItem() {
-        if (0 < this.JYf?.length) return this.JYf[this.JYf?.length - 1]
+        if (0 < this.ZYf?.length) return this.ZYf[this.ZYf?.length - 1]
     }
     async Tef(t) {
         var i, e;
-        t && (this.yef >= this.Mef?.length ? (e = this.GetItem(0)) && (i = new ArtemisChatLeftItem_1.ArtemisChatLeftItem, e = LguiUtil_1.LguiUtil.CopyItem(e, this.RootItem), this.Mef.push(i), this.JYf.push(e), await i.CreateThenShowByActorAsync(e.GetOwner()), i.SetContent(t)) : ((e = this.Mef[this.yef])?.SetUiActive(!0), e?.SetContent(t), this.JYf?.push(e?.GetRootItem())))
+        t && (this.yef >= this.Mef?.length ? (e = this.GetItem(0)) && (i = new ArtemisChatLeftItem_1.ArtemisChatLeftItem, e = LguiUtil_1.LguiUtil.CopyItem(e, this.RootItem), this.Mef.push(i), this.ZYf.push(e), await i.CreateThenShowByActorAsync(e.GetOwner()), i.SetContent(t)) : ((e = this.Mef[this.yef])?.SetUiActive(!0), e?.SetContent(t), this.ZYf?.push(e?.GetRootItem())))
     }
     async bef(t) {
         var i, e;
-        this.Sef >= this.Eef?.length ? (e = this.GetItem(1)) && (i = new ArtemisChatRightItem_1.ArtemisChatRightItem, e = LguiUtil_1.LguiUtil.CopyItem(e, this.RootItem), this.Eef.push(i), this.JYf.push(e), await i.CreateThenShowByActorAsync(e.GetOwner()), i.SetContent(t)) : ((e = this.Eef[this.Sef])?.SetUiActive(!0), e?.SetContent(t), this.JYf?.push(e?.GetRootItem()))
+        this.Sef >= this.Eef?.length ? (e = this.GetItem(1)) && (i = new ArtemisChatRightItem_1.ArtemisChatRightItem, e = LguiUtil_1.LguiUtil.CopyItem(e, this.RootItem), this.Eef.push(i), this.ZYf.push(e), await i.CreateThenShowByActorAsync(e.GetOwner()), i.SetContent(t)) : ((e = this.Eef[this.Sef])?.SetUiActive(!0), e?.SetContent(t), this.ZYf?.push(e?.GetRootItem()))
     }
     LeftPlayFixDoneLevelSequence() {
         if (0 < this.Mef?.length)

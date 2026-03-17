@@ -26,7 +26,7 @@ class SpecialSkillLuPa extends SpecialSkillBase_1.SpecialSkillBase {
     }
     OnStart() {
         this.Hte = this.SpecialSkillComponent.Entity.GetComponent(3), this.EIe = this.SpecialSkillComponent.Entity.GetComponent(0), this.cBe = this.SpecialSkillComponent.Entity.GetComponent(43);
-        var i = this.SpecialSkillComponent.Entity.GetComponent(217);
+        var i = this.SpecialSkillComponent.Entity.GetComponent(218);
         this.hBa = this.cBe?.GetSkill(SPECIAL_SKILL_ID), this.Hte?.IsAutonomousProxy && (this.rqo = i.ListenForTagAddOrRemove(-307383857, (i, t) => {
             this.qpu(), this.eMc = t, this.HFt = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SpecialSkillLuPaSwitchLockTarget, void 0)
         })), 0 === this.jk1 && (i = this.hBa?.SkillInfo?.SpecialBuffInCode)?.Num() && (this.jk1 = Number(i.Get(0)))

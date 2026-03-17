@@ -3,12 +3,21 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ConfigMarkItemView = void 0;
 const UE = require("ue"),
+    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../../Manager/ModelManager"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     MarkItemView_1 = require("./MarkItemView");
 class ConfigMarkItemView extends MarkItemView_1.MarkItemView {
     constructor(e) {
-        super(e), this.dRi = void 0, this.CRi = void 0
+        super(e), this.dRi = void 0, this.CRi = void 0, this.den = () => {
+            this.Holder.UpdateIconPath(), this.UpdateIcon()
+        }, this.XEC = () => {
+            this.Holder && this.OnIconPathChanged(this.Holder.IconPath)
+        }, this.YEC = e => {
+            e === this.MarkConfig.MarkId && this.UpdateIcon()
+        }
     }
     get MarkConfig() {
         return this.Holder.MarkConfig
@@ -16,14 +25,31 @@ class ConfigMarkItemView extends MarkItemView_1.MarkItemView {
     OnDataInitialized(e) {
         this.CRi && (this.CRi = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem))
     }
+    RegisterEvents() {
+        var e = this.tvC();
+        e && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData, this.XEC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.YEC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.YEC)
+    }
+    UnRegisterEvents() {
+        var e = this.tvC();
+        e && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData, this.XEC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.YEC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.YEC)
+    }
+    tvC() {
+        if (ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(this.MarkConfig.MarkId)) {
+            var e = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(this.MarkConfig.MarkId);
+            if (void 0 !== e) {
+                e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityConfigId);
+                if (e) return e.Entity
+            }
+        }
+    }
     OnViewInitialize() {
-        this.OnIconPathChanged(this.Holder.IconPath)
+        this.Holder.UpdateIconPath(), this.OnIconPathChanged(this.Holder.IconPath)
     }
     async PlayUnlockSequence() {
         if (await this.LoadingPromise, !this.dRi) {
-            var i = await this.LoadPrefabAsync(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_Mark_Prefab_Effect"), this.RootItem);
-            this.dRi = i.GetComponentByClass(UE.UIItem.StaticClass());
-            let e = i.GetComponentByClass(UE.UINiagara.StaticClass());
+            var t = await this.LoadPrefabAsync(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_Mark_Prefab_Effect"), this.RootItem);
+            this.dRi = t.GetComponentByClass(UE.UIItem.StaticClass());
+            let e = t.GetComponentByClass(UE.UINiagara.StaticClass());
             (e = e || this.dRi.GetAttachUIChild(0)?.GetOwner()?.GetComponentByClass(UE.UINiagara.StaticClass())) && (2 === this.Holder?.MapType ? e.bAdaptPosAndSizeChanged = !1 : e.bAdaptPosAndSizeChanged = !0)
         }
         this.CRi?.PlayLevelSequenceByName("Start")
@@ -32,8 +58,8 @@ class ConfigMarkItemView extends MarkItemView_1.MarkItemView {
         this.dRi && UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.dRi.GetOwner(), !0), super.OnBeforeDestroy()
     }
     OnIconPathChanged(e) {
-        var i;
-        this.IsViewReady && (i = this.GetSprite(1), this.LoadIcon(i, e), this.MarkItemChildIconHandle.Update(), this.MarkItemChildIconHandle.ApplyModified())
+        var t;
+        this.IsViewReady && (t = this.GetSprite(1), this.LoadIcon(t, e), this.MarkItemChildIconHandle.Update(), this.MarkItemChildIconHandle.ApplyModified(), this.MarkItemTopRightIconHandle.Update(), this.MarkItemTopRightIconHandle.ApplyModified())
     }
     UpdateIcon() {
         var e = this.Holder.IconPath;

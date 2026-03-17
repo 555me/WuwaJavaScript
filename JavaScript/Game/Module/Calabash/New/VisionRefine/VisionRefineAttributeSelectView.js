@@ -11,7 +11,7 @@ const UE = require("ue"),
     AttributeSelectPanel_1 = require("./AttributeSelectPanel");
 class VisionRefineAttributeSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this._Xe = -1, this.gh1 = void 0, this.b1c = [], this.nvt = void 0, this.L1c = void 0, this.oAg = void 0, this.p5t = () => {
+        super(...arguments), this._Xe = -1, this.gh1 = void 0, this.b1c = [], this.nvt = void 0, this.L1c = void 0, this.lAg = void 0, this.p5t = () => {
             this.L1c && this.L1c(this.gh1), this.CloseMe()
         }, this.j_1 = i => {
             this.gh1 = i, this.Tke(), this.C4e()
@@ -36,7 +36,7 @@ class VisionRefineAttributeSelectView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var i, e, t = this.OpenParam,
-            s = (this._Xe = t.IncId, this.L1c = t.Callback, this.oAg = t.GetSelectedPropItemIdList, this.gh1 = t.SelectAttribute, ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(this._Xe)),
+            s = (this._Xe = t.IncId, this.L1c = t.Callback, this.lAg = t.GetSelectedPropItemIdList, this.gh1 = t.SelectAttribute, ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(this._Xe)),
             r = s.GetMainPropShowAttributeList(1)[0],
             h = ModelManager_1.ModelManager.CalabashModel.GetVisionRefineRecommendAttributes(s.GetCost(), s.GetFetterGroupId()),
             s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomMainPropItemRefineAvailableIdList(s.GetConfigId()),
@@ -61,8 +61,8 @@ class VisionRefineAttributeSelectView extends UiViewBase_1.UiViewBase {
         this.gh1 ? this.GetButton(1).SetSelfInteractive(!0) : this.GetButton(1).SetSelfInteractive(!1)
     }
     C4e() {
-        if (this.oAg) {
-            var e = this.oAg(),
+        if (this.lAg) {
+            var e = this.lAg(),
                 t = this.gh1?.PropItemId;
             if (void 0 !== t && 0 < e.length) {
                 let i = 0;

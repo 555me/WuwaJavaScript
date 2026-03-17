@@ -22,10 +22,10 @@ const UE = require("ue"),
     MenuScrollSettingTitleItem_1 = require("./MenuScrollSettingTitleItem");
 class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Type = void 0, this.Pe = void 0, this.MenuScrollItemData = void 0, this.IGe = void 0, this.YBi = void 0, this.SPe = void 0, this.mHa = void 0, this.yMa = () => {
+        super(...arguments), this.Type = void 0, this.Pe = void 0, this.MenuScrollItemData = void 0, this.IGe = void 0, this.YBi = void 0, this.SPe = void 0, this.mHa = void 0, this.krC = void 0, this.yMa = () => {
             this.Pe && this.Pe.CanClickWhenDisable && !this.Pe.GetEnable() && (this.Pe.GetIsDetailTextVisible() ? this.SetDetailVisible(!1) : this.SetDetailVisible(!0))
         }, this.Yai = e => {
-            this.Pe && (1 === e && this.dHa(), this.mHa) && this.mHa(this, e)
+            this.Pe && (0 < this.Pe.GetDetailPopId() ? (this.krC?.(this), this.GetExtendToggle(0).SetToggleState(0, !1)) : (1 === e && this.dHa(), this.mHa && this.mHa(this, e)))
         }, this.JBi = e => {
             void 0 !== this.Pe && this.Pe.FunctionId === e && this.bNe()
         }, this.tbi = e => {
@@ -63,6 +63,9 @@ class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase {
     }
     BindOnToggleStateChangedCallback(e) {
         this.mHa = e
+    }
+    BindOnDetailPopOpenCallback(e) {
+        this.krC = e
     }
     dHa() {
         if (this.Pe) {
@@ -110,7 +113,7 @@ class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase {
     }
     sbi(e, t) {
         var i;
-        e && (i = t.Data, e.SetActive(!0), e.ExecuteUpdate(i, !1), 0 !== t.Type ? this.ZBi(i.GetEnable()) : this.ZBi(!1), i.HasDetailText()) && i.GetEnable() && this.GetExtendToggle(0)?.SetToggleState(i?.GetIsDetailTextVisible() ? 1 : 0)
+        e && (i = t.Data, e.SetActive(!0), e.ExecuteUpdate(i, !1), 0 !== t.Type ? this.ZBi(i.GetEnable()) : this.ZBi(!1), i.HasDetailText() || 0 < i.GetDetailPopId()) && i.GetEnable() && this.GetExtendToggle(0)?.SetToggleState(i?.GetIsDetailTextVisible() ? 1 : 0)
     }
     nbi(e) {
         if (0 === e.Type) return this.abi(1, MenuScrollSettingTitleItem_1.MenuScrollSettingTitleItem);

@@ -24,9 +24,9 @@ class GreatSwordController extends UiControllerBase_1.UiControllerBase {
     static OnUnRegisterNetEvent() {}
     static RequestGreatSwordInfoAndOpenView(a, n) {
         var e;
-        !a || a <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "未能加载大剑挑战数据，UI 不显示", ["ChallengeId", a]) : ((e = new Protocol_1.Aki.Protocol.N$c).e8n = a, Net_1.Net.Call(25938, Protocol_1.Aki.Protocol.N$c.create(e), e => {
+        !a || a <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "未能加载大剑挑战数据，UI 不显示", ["ChallengeId", a]) : ((e = new Protocol_1.Aki.Protocol.N$c).e8n = a, Net_1.Net.Call(18570, Protocol_1.Aki.Protocol.N$c.create(e), e => {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25938);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18570);
                 else {
                     var r = [];
                     for (const l of e.rXu) {
@@ -46,9 +46,9 @@ class GreatSwordController extends UiControllerBase_1.UiControllerBase {
         }))
     }
     static async RequestGreatSwordChallengeMarkItemPanelInfo(a) {
-        return !a || a <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "[WMQ] RequestGreatSwordChallengeMarkItemPanelInfo called with challengeId", ["challengeId", a]), Promise.resolve(void 0)) : Net_1.Net.CallAsync(27410, ((e = new Protocol_1.Aki.Protocol.S7d).e8n = a, e)).then(e => {
+        return !a || a <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "[WMQ] RequestGreatSwordChallengeMarkItemPanelInfo called with challengeId", ["challengeId", a]), Promise.resolve(void 0)) : Net_1.Net.CallAsync(15943, ((e = new Protocol_1.Aki.Protocol.S7d).e8n = a, e)).then(e => {
             if (e) {
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25938);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18570);
                 var r = [];
                 for (const l of e.rXu) {
                     var o = BlackSwordGameplayById_1.configBlackSwordGameplayById.GetConfig(l._ps);
@@ -69,8 +69,8 @@ class GreatSwordController extends UiControllerBase_1.UiControllerBase {
     }
 }(exports.GreatSwordController = GreatSwordController).RequestGreatSwordLevelSelected = (r, o) => {
     var e = new Protocol_1.Aki.Protocol.eXu;
-    e.r6n = r, e._ps = o, Net_1.Net.Call(24673, Protocol_1.Aki.Protocol.eXu.create(e), e => {
-        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GreatSwordChallengeModel.SetIsStartChallenge(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GreatSwordLevelSelectedComplete, r, o)) : (ModelManager_1.ModelManager.GreatSwordChallengeModel.SetIsStartChallenge(!1), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24673)))
+    e.r6n = r, e._ps = o, Net_1.Net.Call(24517, Protocol_1.Aki.Protocol.eXu.create(e), e => {
+        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GreatSwordChallengeModel.SetIsStartChallenge(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GreatSwordLevelSelectedComplete, r, o)) : (ModelManager_1.ModelManager.GreatSwordChallengeModel.SetIsStartChallenge(!1), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24517)))
     })
 }, GreatSwordController.fJc = (r, e, o) => {
     var l, a = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(r);

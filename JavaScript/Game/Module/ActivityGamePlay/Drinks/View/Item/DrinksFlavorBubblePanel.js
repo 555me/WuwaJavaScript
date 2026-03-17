@@ -42,10 +42,10 @@ class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase {
             for ([a, h] of ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(i.DrinkBase[s]).Flavor) r[a] = h
         }
         let n = 0;
-        for (let e = 0; e < 3; e++) 0 < r[e] && (n < this.BubbleList.length && this.vXf(n, e, r[e]), n++);
+        for (let e = 0; e < 3; e++) 0 < r[e] && (n < this.BubbleList.length && this.yXf(n, e, r[e]), n++);
         for (let e = n; e < this.BubbleList.length; e++) this.BubbleList[e].SetUiActive(!1)
     }
-    vXf(e, t, s) {
+    yXf(e, t, s) {
         var i = this.RootItem.GetUIWorldPosition(),
             r = i.X + this.RootItem.GetWidth() / 2 * (e < 1 ? -1 : 1),
             a = i.Z + this.RootItem.GetHeight() / 2,

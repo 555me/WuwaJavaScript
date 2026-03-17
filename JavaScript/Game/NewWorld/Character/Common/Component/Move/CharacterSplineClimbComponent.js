@@ -64,7 +64,7 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         return CharacterSplineClimbComponent_1.k2u || (CharacterSplineClimbComponent_1.k2u = CharacterSplineClimbComponent_1.wX1()), CharacterSplineClimbComponent_1.k2u
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.RWr = this.Entity.CheckGetComponent(36), this.oRe = this.Entity.CheckGetComponent(188), this.Lie = this.Entity.CheckGetComponent(217), this.Gce = this.Entity.CheckGetComponent(189), this.rRe = this.oRe?.MainAnimInstance, !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.RWr = this.Entity.CheckGetComponent(36), this.oRe = this.Entity.CheckGetComponent(188), this.Lie = this.Entity.CheckGetComponent(218), this.Gce = this.Entity.CheckGetComponent(189), this.rRe = this.oRe?.MainAnimInstance, !0
     }
     OnEnd() {
         return this.kre(), !0
@@ -199,5 +199,5 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         return void 0 !== this.Lie && this.Lie.HasTag(-869438579)
     }
 };
-CharacterSplineClimbComponent.k2u = void 0, CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(328)], CharacterSplineClimbComponent), exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
+CharacterSplineClimbComponent.k2u = void 0, CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(330)], CharacterSplineClimbComponent), exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
 //# sourceMappingURL=CharacterSplineClimbComponent.js.map

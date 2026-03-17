@@ -380,7 +380,7 @@ class BaseBehaviorTree {
                         "ChildQuest" === l.Type && (e = l.StuckCheck[t.IId.c5n].Actions);
                         break;
                     case Protocol_1.Aki.Protocol.TOs.Proto_RollBlockGamePlayActionCtx:
-                        "ChildQuest" === l.Type && l.Condition.Type === IQuest_1.EChildQuest.FinishRollBlock && (t.WMf?.h5n === Protocol_1.Aki.Protocol.QMf.Proto_RbEnter ? e = l.Condition.EnterActions : t.WMf?.h5n === Protocol_1.Aki.Protocol.QMf.Proto_RbMidWayExit ? e = l.Condition.ExitActions : t.WMf?.h5n === Protocol_1.Aki.Protocol.QMf.Proto_RbPass && (e = l.Condition.CompleteActions))
+                        "ChildQuest" === l.Type && l.Condition.Type === IQuest_1.EChildQuest.FinishRollBlock && (t.sEf?.h5n === Protocol_1.Aki.Protocol.aEf.Proto_RbEnter ? e = l.Condition.EnterActions : t.sEf?.h5n === Protocol_1.Aki.Protocol.aEf.Proto_RbMidWayExit ? e = l.Condition.ExitActions : t.sEf?.h5n === Protocol_1.Aki.Protocol.aEf.Proto_RbPass && (e = l.Condition.CompleteActions))
                 }
                 e && 0 !== e.length ? (this.BlackBoard.AddCurrentExecuteActions(s), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(this.BtType, this.TreeIncId, this.TreeConfigId, i, t.fvs), r, s, o, n, h, () => {
                     this.BlackBoard.RemoveCurrentExecuteActions(s)

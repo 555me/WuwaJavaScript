@@ -86,7 +86,7 @@ class CombatMessageBuffer {
 const COUNT_CONTEXT_REMOVE_DELAY = 500;
 class CombatMessageModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.MoveSyncUdpMode = !0, this.MoveSyncUdpSendInterval = .03, this.MoveSyncUdpFullSampling = !1, this.CombatMessageSendPackMode = !0, this.CombatMessageSendInterval = .04, this.CombatMessageSendIntervalMulti = .03, this.CombatMessageSendPendingTime = 0, this.zoh = 1, this.LIt = 0n, this.CombatMessageBufferMap = new Map, this.CombatMessageBufferMapByEntity = new Map, this.NeedPushMove = !1, this.MoveSyncSet = new Set, this.AnyEntityInFight = !1, this.AnyHateChange = !1, this.MessagePack = Protocol_1.Aki.Protocol.CombatMessage.sZn.create(), this.Gul = !1, this.go_ = new Map, this.po_ = new Map, this.fo_ = new Map, this.vo_ = new Map, this.SkillDirtySet = new Set, this.yo_ = new Map, this.So_ = new Map
+        super(...arguments), this.MoveSyncUdpMode = !0, this.MoveSyncUdpSendInterval = .03, this.MoveSyncUdpFullSampling = !1, this.CombatMessageSendPackMode = !0, this.CombatMessageSendInterval = .04, this.CombatMessageSendIntervalMulti = .03, this.CombatMessageSendLastTime = 0, this.zoh = 1, this.LIt = 0n, this.CombatMessageBufferMap = new Map, this.CombatMessageBufferMapByEntity = new Map, this.NeedPushMove = !1, this.MoveSyncSet = new Set, this.AnyEntityInFight = !1, this.AnyHateChange = !1, this.MessagePack = Protocol_1.Aki.Protocol.CombatMessage.sZn.create(), this.Gul = !1, this.go_ = new Map, this.po_ = new Map, this.fo_ = new Map, this.vo_ = new Map, this.SkillDirtySet = new Set, this.yo_ = new Map, this.So_ = new Map
     }
     OnLeaveLevel() {
         return !(this.AnyEntityInFight = !1)

@@ -10,7 +10,7 @@ const Info_1 = require("../../../../Core/Common/Info"),
     Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     HudUnitUtils_1 = require("../../HudUnit/Utils/HudUnitUtils"),
-    UiSceneManager_1 = require("../../UiComponent/UiSceneManager"),
+    UiSceneUtils_1 = require("../../UiComponent/UiSceneUtils"),
     WorldMapUtil_1 = require("../../WorldMap/WorldMapUtil"),
     UiCameraComponent_1 = require("./UiCameraComponent"),
     UiCameraPostEffectComponent_1 = require("./UiCameraPostEffectComponent");
@@ -35,10 +35,10 @@ class UiCameraControlRotationComponent extends UiCameraComponent_1.UiCameraCompo
     InitDataByConfig(t) {
         this.InitData(t.倍化手柄输入倍率, t.移动端旋转输入倍率, t.移动端缩放输入倍率, t.镜头Yaw灵敏度系数, t.镜头Pitch灵敏度系数, t.镜头缩放灵敏度系数, t.最小臂长, t.最大臂长, t.Pitch限制Min, t.Pitch限制Max, t.Yaw限制Min, t.Yaw限制Max, t.相机相对角色的最低高度, t.最大臂长时的光圈, t.最小臂长时的光圈)
     }
-    InitData(t, i, s, h, e, a, o, r, n, _, U, l, m, C, M) {
+    InitData(t, i, s, h, e, a, o, r, n, _, U, l, m, C, p) {
         this.eUo = t, this.tUo = i, this.iUo = s, this.oUo = h, this.rUo = e, this.nUo = a, this.sUo = m;
         t = this.DesiredCamera;
-        t.MinArmLength = o, t.MaxArmLength = r, t.PitchLimitMin = n, t.PitchLimitMax = _, t.YawLimitMin = U, t.YawLimitMax = l, this.uUo = C, this.cUo = M
+        t.MinArmLength = o, t.MaxArmLength = r, t.PitchLimitMin = n, t.PitchLimitMax = _, t.YawLimitMin = U, t.YawLimitMax = l, this.uUo = C, this.cUo = p
     }
     UpdateData(t, i, s, h, e) {
         var a, o, r = this.GetCameraStructure();
@@ -95,7 +95,7 @@ class UiCameraControlRotationComponent extends UiCameraComponent_1.UiCameraCompo
             this.TempSourceLocation.Addition(this.Xeh, this.Yeh);
             var i = this.Yeh.ToUeVector();
             let t = HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i, this.$eh);
-            t && (i = WorldMapUtil_1.WorldMapUtil.GetViewportSizeByPool(), t = Math.abs(this.$eh.X) <= i.X / 2 && Math.abs(this.$eh.Y) <= i.Y / 2), UiSceneManager_1.UiSceneManager.SetSceneFloorReflection(t, !1)
+            t && (i = WorldMapUtil_1.WorldMapUtil.GetViewportSizeByPool(), t = Math.abs(this.$eh.X) <= i.X / 2 && Math.abs(this.$eh.Y) <= i.Y / 2), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(t, !1)
         }
     }
     SetNeedFloorReflection(t) {

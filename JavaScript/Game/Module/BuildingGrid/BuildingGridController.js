@@ -11,10 +11,10 @@ const puerts_1 = require("puerts"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class BuildingGridController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(15574, BuildingGridController.HKu), !0
+        return Net_1.Net.Register(23522, BuildingGridController.HKu), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(15574), !0
+        return Net_1.Net.UnRegister(23522), !0
     }
     static Kod(e, r, t, o, l) {
         UE.KuroBuildingGridSubsystem.K2_ForEachIntersectingCell(GlobalData_1.GlobalData.World, e.ToUeVector(), r, t, o, (0, puerts_1.toManualReleaseDelegate)(l)), (0, puerts_1.releaseManualReleaseDelegate)(l)

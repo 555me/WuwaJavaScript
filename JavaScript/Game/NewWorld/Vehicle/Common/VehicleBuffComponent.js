@@ -19,7 +19,7 @@ let VehicleBuffComponent = class VehicleBuffComponent extends CharacterBuffCompo
         super(...arguments), this.VehiclePerformComp = void 0, this.MotorContextId = 0n
     }
     OnStart() {
-        return this.VehiclePerformComp = this.Entity.GetComponent(246), this.MotorContextId = this.Entity.GetComponent(0)?.MotorContextId ?? 0n, super.OnStart()
+        return this.VehiclePerformComp = this.Entity.GetComponent(247), this.MotorContextId = this.Entity.GetComponent(0)?.MotorContextId ?? 0n, super.OnStart()
     }
     HasBuffAuthority() {
         var e = this.CreatureDataComponent?.GetPlayerId();
@@ -32,5 +32,5 @@ let VehicleBuffComponent = class VehicleBuffComponent extends CharacterBuffCompo
         t.PreMessageId || 0n === this.MotorContextId || (t.PreMessageId = this.MotorContextId), super.AddBuff(e, t)
     }
 };
-VehicleBuffComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], VehicleBuffComponent), exports.VehicleBuffComponent = VehicleBuffComponent;
+VehicleBuffComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(258)], VehicleBuffComponent), exports.VehicleBuffComponent = VehicleBuffComponent;
 //# sourceMappingURL=VehicleBuffComponent.js.map

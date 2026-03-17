@@ -15,7 +15,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class DragSortScrollView {
     constructor(t, i, s = void 0) {
-        this.cNo = void 0, this.HDm = 0, this.Ugo = void 0, this.Dui = 0, this.$Dm = ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetDragSwapSpeed(), this.WDm = 100, this.QDm = ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetDragScrollSpeedRange()[0], this.KDm = ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetDragScrollSpeedRange()[1], this.yGo = [], this.SGo = [], this.XDm = new Map, this.YDm = [], this.zDm = void 0, this.a4e = void 0, this.ypt = [], this.uGf = 0, this.OnItemPointerDownCallback = void 0, this.OnItemPointerUpCallback = void 0, this.pGo = () => {
+        this.cNo = void 0, this.HDm = 0, this.Ugo = void 0, this.Dui = 0, this.$Dm = ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetDragSwapSpeed(), this.WDm = 100, this.QDm = ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetDragScrollSpeedRange()[0], this.KDm = ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetDragScrollSpeedRange()[1], this.yGo = [], this.SGo = [], this.XDm = new Map, this.YDm = [], this.zDm = void 0, this.a4e = void 0, this.ypt = [], this.cGf = 0, this.OnItemPointerDownCallback = void 0, this.OnItemPointerUpCallback = void 0, this.pGo = () => {
             for (let t = 0, i = this.yGo.length; t < i; ++t) this.yGo[t].Destroy();
             this.yGo = [];
             for (let t = 0, i = this.SGo.length; t < i; ++t) this.SGo[t].Destroy();
@@ -23,19 +23,19 @@ class DragSortScrollView {
         }, this.Ga_ = () => {
             this.Ugo && (this.Ugo.RefreshDragPosition(), this.JDm()), this.Xqe()
         }, this.ZDm = t => {
-            t.DragData.IsTweenMoving || (this.Ugo = t, this.uGf = t.DragData.Index, t.GetRootItem().SetHierarchyIndex(this.SGo.length))
+            t.DragData.IsTweenMoving || (this.Ugo = t, this.cGf = t.DragData.Index, t.GetRootItem().SetHierarchyIndex(this.SGo.length))
         }, this.eUm = t => {
             var i, s, h;
             t === this.Ugo && ((i = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0)).Y < this.WDm && (s = this.cNo.VerticalScrollbarComp).SetValue(s.Value - MathUtils_1.MathUtils.RangeClamp(i.Y, this.WDm, 0, this.QDm, this.KDm)), s = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World).Y, i.Y > s - this.WDm && (h = this.cNo.VerticalScrollbarComp).SetValue(h.Value + MathUtils_1.MathUtils.RangeClamp(s - i.Y, this.WDm, 0, this.QDm, this.KDm)), t.RefreshDragPosition(), this.JDm())
         }, this.tUm = t => {
             this.Ugo && (this.SetGridIndex(this.Ugo, this.Ugo.DragData.Index), this.Ugo = void 0)
-        }, this.x6f = t => {
-            t.DragData.IsTweenMoving || ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!0), this.OnItemPointerDownCallback?.(t)
         }, this.B6f = t => {
+            t.DragData.IsTweenMoving || ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!0), this.OnItemPointerDownCallback?.(t)
+        }, this.k6f = t => {
             this.OnItemPointerUpCallback?.(t), ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!1)
         }, this.cNo = t;
         var h = this.cNo.GetContent().GetComponentByClass(UE.UIVerticalLayout.StaticClass());
-        h.GetOwner().OnDestroyed.Add(this.pGo), h.SetEnable(!1);
+        h.GetOwner().OnPreDestroyed.Add(this.pGo), h.SetEnable(!1);
         let r = s;
         (r = s ? r : h.RootUIComp.GetAttachUIChild(0)?.GetOwner()) && (this.zDm = r.GetUIItem(), this.zDm.SetUIActive(!1), this.HDm = h.Spacing, this.Dui = r.GetUIItem().Height, this.a4e = i, t.OnScrollValueChange.Bind(this.Ga_))
     }
@@ -70,18 +70,18 @@ class DragSortScrollView {
         if (this.Ugo) {
             let t = !0;
             var i = this.Ugo.DragData.Index;
-            if (i > this.uGf) {
+            if (i > this.cGf) {
                 t = !0;
-                for (const h of this.YDm) h.Index >= this.uGf && h.Index < i && (h.Index += 1), h.TargetOffsetY = this.CalcGridOffsetY(h.Index), h.IsTweenMoving = !0
+                for (const h of this.YDm) h.Index >= this.cGf && h.Index < i && (h.Index += 1), h.TargetOffsetY = this.CalcGridOffsetY(h.Index), h.IsTweenMoving = !0
             } else {
-                if (!(i < this.uGf)) return this.Ugo.DragData.Index = this.uGf, void this.tUm(this.Ugo);
+                if (!(i < this.cGf)) return this.Ugo.DragData.Index = this.cGf, void this.tUm(this.Ugo);
                 t = !1;
-                for (const r of this.YDm) r.Index <= this.uGf && r.Index > i && --r.Index, r.TargetOffsetY = this.CalcGridOffsetY(r.Index), r.IsTweenMoving = !0
+                for (const r of this.YDm) r.Index <= this.cGf && r.Index > i && --r.Index, r.TargetOffsetY = this.CalcGridOffsetY(r.Index), r.IsTweenMoving = !0
             }
-            this.Ugo.DragData.Index = this.uGf, this.tUm(this.Ugo), this.Xqe();
+            this.Ugo.DragData.Index = this.cGf, this.tUm(this.Ugo), this.Xqe();
             for (const e of this.SGo) {
                 var s = e.DragData;
-                s.Index <= i && t && s.Index > this.uGf ? (e.GetRootItem().SetAnchorOffsetY(this.CalcGridOffsetY(s.Index - 1)), s.IsTweenMoving = !0) : s.Index >= i && !t && s.Index < this.uGf && (e.GetRootItem().SetAnchorOffsetY(this.CalcGridOffsetY(s.Index + 1)), s.IsTweenMoving = !0)
+                s.Index <= i && t && s.Index > this.cGf ? (e.GetRootItem().SetAnchorOffsetY(this.CalcGridOffsetY(s.Index - 1)), s.IsTweenMoving = !0) : s.Index >= i && !t && s.Index < this.cGf && (e.GetRootItem().SetAnchorOffsetY(this.CalcGridOffsetY(s.Index + 1)), s.IsTweenMoving = !0)
             }
         }
     }
@@ -114,7 +114,7 @@ class DragSortScrollView {
     AGo(t) {
         var i = LguiUtil_1.LguiUtil.CopyItem(this.zDm, this.ContentItem),
             s = this.a4e();
-        return s.OnDragBeginCallback = this.ZDm, s.OnDragCallback = this.eUm, s.OnDragEndCallback = this.tUm, s.OnPointerDownCallback = this.x6f, s.OnPointerUpCallback = this.B6f, s.CreateThenShowByActor(i.GetOwner()), s
+        return s.OnDragBeginCallback = this.ZDm, s.OnDragCallback = this.eUm, s.OnDragEndCallback = this.tUm, s.OnPointerDownCallback = this.B6f, s.OnPointerUpCallback = this.k6f, s.CreateThenShowByActor(i.GetOwner()), s
     }
     rUm(t) {
         let i = this.yGo.pop();

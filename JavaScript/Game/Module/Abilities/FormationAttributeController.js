@@ -15,18 +15,18 @@ const Log_1 = require("../../../Core/Common/Log"),
     CharacterAttributeTypes_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes");
 class FormationAttributeController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return this.ConfigList = FormationPropertyAll_1.configFormationPropertyAll.GetConfigList(), Net_1.Net.Register(17741, FormationAttributeController.FormationAttrNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), !0
+        return this.ConfigList = FormationPropertyAll_1.configFormationPropertyAll.GetConfigList(), Net_1.Net.Register(29853, FormationAttributeController.FormationAttrNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), !0
     }
     static OnTick(t) {
         if (this.ConfigList)
             for (const e of this.ConfigList.values()) this.OBe(e.Id)
     }
     static OnClear() {
-        return this.kBe(), Net_1.Net.UnRegister(17741), !0
+        return this.kBe(), Net_1.Net.UnRegister(29853), !0
     }
     static OnFormationAttrChanged(t) {
         var e, r, i = this.Model?.GetData(t);
-        i && (e = Protocol_1.Aki.Protocol.t1s.create(), r = Protocol_1.Aki.Protocol.q4s.create(), e.M6n = [r], e.S6n = i.Timestamp, r.E6n = t, r.y6n = i.Value, r.I6n = i.Max, r.T6n = i.BaseMax, r.L6n = i.Speed, Net_1.Net.Call(23459, e, () => {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 19, "发送队伍属性变化push", ["clientTime", i.Timestamp], ["data", JSON.stringify(r)])
+        i && (e = Protocol_1.Aki.Protocol.t1s.create(), r = Protocol_1.Aki.Protocol.q4s.create(), e.M6n = [r], e.S6n = i.Timestamp, r.E6n = t, r.y6n = i.Value, r.I6n = i.Max, r.T6n = i.BaseMax, r.L6n = i.Speed, Net_1.Net.Call(15127, e, () => {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 19, "发送队伍属性变化push", ["clientTime", i.Timestamp], ["data", JSON.stringify(r)])
     }
     static SetValue(t, e) {
         var r;
@@ -95,7 +95,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase {
     static QBe(r) {
         let t = this.XBe.get(r);
         return t || (t = () => {
-            var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.CheckGetComponent(217),
+            var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.CheckGetComponent(218),
                 e = this.Model.GetConfig(r);
             e && t && (t.HasAnyTag(e.ForbidIncreaseTags) ? this.AddSpeedModifier("TagForbidIncrease", r, 1, -1 / 0) : this.RemoveSpeedModifier("TagForbidIncrease", r), t.HasAnyTag(e.ForbidDecreaseTags) ? this.AddSpeedModifier("TagForbidDecrease", r, 2, -1 / 0) : this.RemoveSpeedModifier("TagForbidDecrease", r))
         }, this.XBe.set(r, t)), t
@@ -242,7 +242,7 @@ exports.FormationAttributeController = FormationAttributeController, (_a = Forma
     if (_a.ConfigList)
         for (const n of _a.ConfigList.values()) {
             var r = n.Id,
-                i = t.Entity.CheckGetComponent(217);
+                i = t.Entity.CheckGetComponent(218);
             if (i) {
                 var o = _a.Model.GetConfig(r);
                 for (const h of o?.ForbidIncreaseTags) {

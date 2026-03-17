@@ -162,7 +162,7 @@ class FishingModel extends ModelBase_1.ModelBase {
     }
     Qn_(e, t) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        e?.Valid && e.Entity.GetComponent(302)?.RefreshFishingPoint(t)
+        e?.Valid && e.Entity.GetComponent(304)?.RefreshFishingPoint(t)
     }
     GetFishingPointDataById(e) {
         e = this.jn_.get(e);
@@ -379,7 +379,7 @@ class FishingModel extends ModelBase_1.ModelBase {
         return ConfigManager_1.ConfigManager.FishingConfig.GetFishingTagConfig(e).Name
     }
     IsOnShipVehicle() {
-        var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.GetComponent(242);
+        var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.GetComponent(243);
         return (e && e.IsOnVehicle) ?? !1
     }
     SetHandBookData(e) {

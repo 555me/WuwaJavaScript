@@ -69,8 +69,9 @@ class WeeklyRogueActivityView extends UiViewBase_1.UiViewBase {
         }))
     }
     OnStart() {
-        var e = this.ActivityBaseData.GetCycleConfig();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.BuffDesc, ...e.BuffDescParam), this.ActivityBaseData.SaveFirstCheckRedDotState()
+        var e = this.ActivityBaseData.GetCycleConfig(),
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.BuffDesc, ...e.BuffDescParam), this.ActivityBaseData.SaveFirstCheckRedDotState(), this.ActivityBaseData.RedPointShowState ?? !1);
+        ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRedClear(29, e)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeeklyRogueCycleRefresh, this.oEc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeeklyRogueRefreshScoreRedDot, this.JZd)
@@ -82,7 +83,7 @@ class WeeklyRogueActivityView extends UiViewBase_1.UiViewBase {
         ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(), this.eHu !== this.ActivityBaseData.CycleId && this.oEc(), this.u3e(), this.tGo(), this.ZGe()
     }
     OnBeforeHide() {
-        this.cG()
+        this.cG(), ModelManager_1.ModelManager.WeeklyRogueModel.IsOpenedViewByWorld = !1
     }
     u3e() {
         var e = this.ActivityBaseData.GetCycleCountDownData();

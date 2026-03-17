@@ -68,9 +68,9 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
             this.A8i?.PauseTick()
         }, this.mmo = i => {
             this.Tyl()
-        }, this.B1g = i => {
-            1 === i && this.C0t && (this.C0t.SwitchToNextSkinData(), this.Uyl(), this.Og(), this.Iyl())
         }, this.k1g = i => {
+            1 === i && this.C0t && (this.C0t.SwitchToNextSkinData(), this.Uyl(), this.Og(), this.Iyl())
+        }, this.q1g = i => {
             1 === i && this.C0t && (this.C0t.SwitchToNextSkinData(), this.Uyl(), this.Og(), this.Iyl())
         }, this.Lyl = () => {
             const i = this.GetItem(28).bIsUIActive;
@@ -153,8 +153,8 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
             [8, this.D5l],
             [31, this.U5l],
             [1, this.Lyl],
-            [48, this.B1g],
-            [49, this.k1g]
+            [48, this.k1g],
+            [49, this.q1g]
         ]
     }
     OnAddEventListener() {
@@ -214,12 +214,12 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
     }
     Eyl() {
         var i = 0 === this.Syl ? 3 : 6;
-        (this.dmo?.Model?.CheckGetComponent(16))?.SetState(i, !1, !1, !1)
+        (this.dmo?.Model?.CheckGetComponent(18))?.SetState(i, !1, !1, !1)
     }
     Pyl() {
         var i = this.C0t?.GetCurrentSkinData().GetSuitWeaponSkinConfig();
         if (i) {
-            const t = this.dmo?.Model?.CheckGetComponent(17);
+            const t = this.dmo?.Model?.CheckGetComponent(19);
             t?.ReplaceWeaponModel(i.Models, () => {
                 t?.RefreshWeaponCase(), t?.AttachWeaponToRole()
             })
@@ -244,7 +244,7 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
         this.Syl = 0
     }
     Og() {
-        this.C0t?.GetCurrentGoodsData()?.GetCurrentGoodsData().SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), this.wyl(this.C0t), this.Byl(this.C0t), this.q1g(this.C0t), this.Nft(this.C0t), this.Myl(this.C0t), this.Iwn(this.C0t), this.byl(this.C0t), this.Zke(this.C0t), this.ZSl(this.C0t), this.qyl(this.C0t), this.Gyl(this.C0t), this.nyl(this.C0t), this.c3i(this.C0t), this.syl(this.C0t), this.iyl(this.C0t), this.ryl(this.C0t), this.kyl(this.C0t), this.Oyl(this.C0t), this.Ywn(this.C0t), this.Nyl(this.C0t), this.KWt(this.C0t), this.Fyl(), this.Eyl(), this.xyl(), this.jQl(this.C0t), this.f7l(this.C0t), this.SK1(this.C0t)
+        this.C0t?.GetCurrentGoodsData()?.GetCurrentGoodsData().SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), this.wyl(this.C0t), this.Byl(this.C0t), this.O1g(this.C0t), this.Nft(this.C0t), this.Myl(this.C0t), this.Iwn(this.C0t), this.byl(this.C0t), this.Zke(this.C0t), this.ZSl(this.C0t), this.qyl(this.C0t), this.Gyl(this.C0t), this.nyl(this.C0t), this.c3i(this.C0t), this.syl(this.C0t), this.iyl(this.C0t), this.ryl(this.C0t), this.kyl(this.C0t), this.Oyl(this.C0t), this.Ywn(this.C0t), this.Nyl(this.C0t), this.KWt(this.C0t), this.Fyl(), this.Eyl(), this.xyl(), this.jQl(this.C0t), this.f7l(this.C0t), this.SK1(this.C0t)
     }
     Fyl() {
         this.GetExtendToggle(8).SetToggleState(0 === this.Syl ? 1 : 0, !1), this.GetExtendToggle(31).SetToggleState(1 === this.Syl ? 1 : 0, !1), this.Eyl()
@@ -340,7 +340,7 @@ class SkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
         var t, e, s, h;
         i && i.GetCurrentGoodsData() && (i.GetIfDirect() || (t = i.GetCurrentGoodsData().GetCurrentGoodsData().GetAvailableCouponItem()) && (s = (e = i.GetPriceData()).OriginalPrice ?? 0, i = i.GetCurrentGoodsData().GetCurrentGoodsData().GetAvailableCouponDiscount(), h = e.NowPrice, this.GetText(40).SetText("-" + i), this.GetText(42).SetText(`<s>${s}</s>`), this.GetText(44).SetText(h.toString()), this.SetItemIcon(this.GetTexture(41), t.GetConfigId()), this.SetItemIcon(this.GetTexture(43), e.CurrencyId)))
     }
-    q1g(i) {
+    O1g(i) {
         var t;
         i ? (t = i.GetIsActivityReward(), this.GetItem(47)?.SetUIActive(t), this.lqe.SetHelpBtnActive(!t), this.GetExtendToggle(48)?.SetToggleState(0 === i.GetIndex() ? 1 : 0), this.GetExtendToggle(49)?.SetToggleStateForce(1 === i.GetIndex() ? 1 : 0)) : this.GetItem(47)?.SetUIActive(!1)
     }

@@ -20,7 +20,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return EntitySystem_1.EntitySystem.GetComponent(t, 188)?.MainAnimInstance
     }
     static MainAnimInstanceForVehicle(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 248)?.MainAnimInstance
+        return EntitySystem_1.EntitySystem.GetComponent(t, 249)?.MainAnimInstance
     }
     static GetSightDirect(t) {
         return EntitySystem_1.EntitySystem.GetComponent(t, 47)?.GetSightDirect()
@@ -42,7 +42,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetTransformWithModelBuffer(t, e, i) {
         var n = EntitySystem_1.EntitySystem.GetComponent(t, 188);
-        (n = n || EntitySystem_1.EntitySystem.GetComponent(t, 248)) && n.SetTransformWithModelBuffer(e, i)
+        (n = n || EntitySystem_1.EntitySystem.GetComponent(t, 249)) && n.SetTransformWithModelBuffer(e, i)
     }
     static SetSightDirectEnable(t, e) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 47);
@@ -104,7 +104,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static UpdateAnimInfoHoldingHandsRoleNpc(t, e) {
         var i, n = EntitySystem_1.EntitySystem.GetComponent(t, 188);
-        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 323)) && (e = e, n = n.AnimLogicParamsSetter, (i = t.GetHandIkTarget(0)) && !n.LeftHandIkTarget.Equals(i) && (n.LeftHandIkTarget.DeepCopy(i), i = t.GetHandIkTargetUe(0)) && (e.LeftHandIKTargetCS = i), (i = t.GetHandIkTarget(1)) && !n.RightHandIkTarget.Equals(i) && (n.RightHandIkTarget.DeepCopy(i), i = t.GetHandIkTargetUe(1)) && (e.RightHandIKTargetCS = i), (i = t.GetIsHoldingHands()) !== n.IsHoldingHands && (n.IsHoldingHands = i, e.IsHoldingHands = i), (i = t.GetIsBeHoldingHands()) !== n.IsBeHoldingHands && (n.IsBeHoldingHands = i, e.IsBeHoldingHands = i), (i = t.GetHandReachable(0) || t.GetHandReachable(1)) !== n.IsHoldingHandsReachable && (n.IsHoldingHandsReachable = i, e.IsHoldingHandsReachable = i), (i = t.GetIsAcceptingInvitation()) !== n.IsAcceptingInvitation) && (n.IsAcceptingInvitation = i, e.IsAcceptingInvitation = i)
+        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 325)) && (e = e, n = n.AnimLogicParamsSetter, (i = t.GetHandIkTarget(0)) && !n.LeftHandIkTarget.Equals(i) && (n.LeftHandIkTarget.DeepCopy(i), i = t.GetHandIkTargetUe(0)) && (e.LeftHandIKTargetCS = i), (i = t.GetHandIkTarget(1)) && !n.RightHandIkTarget.Equals(i) && (n.RightHandIkTarget.DeepCopy(i), i = t.GetHandIkTargetUe(1)) && (e.RightHandIKTargetCS = i), (i = t.GetIsHoldingHands()) !== n.IsHoldingHands && (n.IsHoldingHands = i, e.IsHoldingHands = i), (i = t.GetIsBeHoldingHands()) !== n.IsBeHoldingHands && (n.IsBeHoldingHands = i, e.IsBeHoldingHands = i), (i = t.GetHandReachable(0) || t.GetHandReachable(1)) !== n.IsHoldingHandsReachable && (n.IsHoldingHandsReachable = i, e.IsHoldingHandsReachable = i), (i = t.GetIsAcceptingInvitation()) !== n.IsAcceptingInvitation) && (n.IsAcceptingInvitation = i, e.IsAcceptingInvitation = i)
     }
     static UpdateFootstepAudioEvent(t, i, n) {
         var r = n.碰撞信息;

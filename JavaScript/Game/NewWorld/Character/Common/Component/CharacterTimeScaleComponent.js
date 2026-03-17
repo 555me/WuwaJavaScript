@@ -21,7 +21,7 @@ const AudioDefine_1 = require("../../../../../Core/Audio/AudioDefine"),
     PawnTimeScaleComponent_1 = require("../../../Pawn/Component/PawnTimeScaleComponent");
 let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends PawnTimeScaleComponent_1.PawnTimeScaleComponent {
     constructor() {
-        super(...arguments), this.dKr = 1, this.CKr = 1, this.gKr = 1, this.TimeStopEntitySet = new Set, this.J81 = !1, this.Ix1 = -1
+        super(...arguments), this.LastAkTimeScale = 1, this.LastAkCompTimeScale = 1, this.gKr = 1, this.TimeStopEntitySet = new Set, this.J81 = !1, this.Ix1 = -1
     }
     OnStart() {
         return !!super.OnStart() && (this.J81 = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckInSpecialInstanceDungeon(), !0)
@@ -47,7 +47,7 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
             var o = this.TimeScaleList.Top;
             if (!o) break;
             if (this.IsTimescaleValid(o)) {
-                t = o.CalculateTimeScale(), i = o.SourceType, r = o.EndTime - o.StartTime >= AudioDefine_1.ENTITY_TIMESCALE_ENABLE_THRESHOLD ? t : this.CKr;
+                t = o.CalculateTimeScale(), i = o.SourceType, r = o.EndTime - o.StartTime >= AudioDefine_1.ENTITY_TIMESCALE_ENABLE_THRESHOLD ? t : this.LastAkCompTimeScale;
                 break
             }
             this.TimeScaleMap.delete(o.Id), this.TimeScaleList.Pop()
@@ -55,9 +55,9 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
         var s, n = this.Entity.GetComponent(15),
             n = (!this.ActorComp || this.ActorComp.IsMoveAutonomousProxy || n && n.IsDead() || (t = this.gKr, r = this.gKr), 0 <= this.Ix1 && (t = this.Ix1, r = this.Ix1), this.FreezeTimeScaleInternal = t, this.GetTopForeverTimeScale()),
             n = (t *= n, r * this.Entity.TimeDilation * ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * n);
-        n !== this.dKr && (s = this.ActorComp?.Owner) && (this.J81 || AudioSystem_1.AudioSystem.SetRtpcValue("entity_time_scale_combat", n, {
+        n !== this.LastAkTimeScale && (s = this.ActorComp?.Owner) && (this.J81 || AudioSystem_1.AudioSystem.SetRtpcValue("entity_time_scale_combat", n, {
             Actor: s
-        }), n < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.dKr >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", s) : n >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.dKr < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", s)), this.dKr = n, this.CKr = r, t !== this.TimeScaleInternal && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 19, "实体流速变化", ["entityId", this.Entity.Id], ["newScale", t], ["oldScale", this.TimeScaleInternal], ["sourceType", i]), this.TimeScaleInternal = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, t, i), this.Entity.SetTimeDilation(this.TimeDilation))
+        }), n < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", s) : n >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", s)), this.LastAkTimeScale = n, this.LastAkCompTimeScale = r, t !== this.TimeScaleInternal && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 19, "实体流速变化", ["entityId", this.Entity.Id], ["newScale", t], ["oldScale", this.TimeScaleInternal], ["sourceType", i]), this.TimeScaleInternal = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, t, i), this.Entity.SetTimeDilation(this.TimeDilation))
     }
     SetMoveSyncTimeScale(e) {
         this.gKr = e

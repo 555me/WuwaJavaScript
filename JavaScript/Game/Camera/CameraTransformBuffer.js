@@ -11,64 +11,64 @@ const Log_1 = require("../../Core/Common/Log"),
     lerpTimeTagList = [1878618325];
 class MotorCycleTransformBuffer {
     constructor() {
-        this.Camera = void 0, this.DGf = !1, this.UGf = 0, this.ZKf = 0, this.BGf = Vector_1.Vector.Create(), this.eXf = Vector_1.Vector.Create(), this.tXf = FNameUtil_1.FNameUtil.EMPTY, this.iXf = FNameUtil_1.FNameUtil.EMPTY, this.rXf = !1, this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create()
+        this.Camera = void 0, this.RGf = !1, this.LGf = 0, this.eXf = 0, this.PGf = Vector_1.Vector.Create(), this.tXf = Vector_1.Vector.Create(), this.iXf = FNameUtil_1.FNameUtil.EMPTY, this.rXf = FNameUtil_1.FNameUtil.EMPTY, this.oXf = !1, this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create()
     }
     Init(t) {
         this.Camera = t
     }
     IsValid() {
-        return !!this.Camera?.BaseVehiclePerformComponent?.Valid && "Motorcycle" === this.Camera.BaseVehiclePerformComponent.VehicleType || this.oXf() || this.nXf()
+        return !!this.Camera?.BaseVehiclePerformComponent?.Valid && "Motorcycle" === this.Camera.BaseVehiclePerformComponent.VehicleType || this.nXf() || this.sXf()
     }
     IsNeedBufferPlayerLocation() {
         return !!this.Camera && this.Camera.LastFrameAttachToVehicle !== this.Camera.AttachToVehicle
     }
-    sXf() {
+    aXf() {
         return !(!this.Camera || !this.Camera.VehicleAnimationComponent?.Valid) && this.Camera.LastFrameCameraArmLocationSocketName !== this.Camera.CameraArmLocationSocketName
     }
-    oXf() {
-        return this.DGf || this.IsNeedBufferPlayerLocation()
-    }
     nXf() {
-        return this.rXf || this.sXf()
+        return this.RGf || this.IsNeedBufferPlayerLocation()
+    }
+    sXf() {
+        return this.oXf || this.aXf()
     }
     BufferPlayerLocation(t, i) {
-        this.oXf() && this.aXf(t, i) || this.nXf() && this.hXf(t, i)
-    }
-    aXf(t, i) {
-        return !!this.Camera && (this.Camera.AttachToVehicle || (this.IsNeedBufferPlayerLocation() && (this.DGf = !0, this.UGf = 0, this.BGf.DeepCopy(this.Camera.LastFramePlayerLocation), this.Camera.VehicleAnimationComponent?.Valid ? this.Camera.VehicleAnimationComponent.GetCameraPosition(this.pz, VehicleAnimationComponent_1.VehicleAnimationComponent.SeatProp01) : this.pz.DeepCopy(this.Camera.PlayerLocation), this.Camera.GetPlayerLocation(this.fz), this.pz.Subtraction(this.fz, this.eXf), this.ZKf = this.eXf.Size(), this.eXf.Normalize()), this.UGf += t, t = 0 < (t = this.W1g()) ? MathUtils_1.MathUtils.Clamp(this.UGf / t, 0, 1) : 1, this.DGf = t < 1, this.cz.DeepCopy(this.eXf), this.cz.MultiplyEqual(this.ZKf * (1 - t)), i.AdditionEqual(this.cz)), !0)
+        this.nXf() && this.hXf(t, i) || this.sXf() && this.lXf(t, i)
     }
     hXf(t, i) {
+        return !!this.Camera && (this.Camera.AttachToVehicle || (this.IsNeedBufferPlayerLocation() && (this.RGf = !0, this.LGf = 0, this.PGf.DeepCopy(this.Camera.LastFramePlayerLocation), this.Camera.VehicleAnimationComponent?.Valid ? this.Camera.VehicleAnimationComponent.GetCameraPosition(this.pz, VehicleAnimationComponent_1.VehicleAnimationComponent.SeatProp01) : this.pz.DeepCopy(this.Camera.PlayerLocation), this.Camera.GetPlayerLocation(this.fz), this.pz.Subtraction(this.fz, this.tXf), this.eXf = this.tXf.Size(), this.tXf.Normalize()), this.LGf += t, t = 0 < (t = this.Q1g()) ? MathUtils_1.MathUtils.Clamp(this.LGf / t, 0, 1) : 1, this.RGf = t < 1, this.cz.DeepCopy(this.tXf), this.cz.MultiplyEqual(this.eXf * (1 - t)), i.AdditionEqual(this.cz)), !0)
+    }
+    lXf(t, i) {
         if (!this.Camera || !this.Camera.VehicleAnimationComponent?.Valid) return !1;
-        var s = this.sXf();
-        if (!this.sXf() && !this.rXf) return !1;
-        s && (this.rXf = !0, this.UGf = 0, this.tXf = this.Camera.LastFrameCameraArmLocationSocketName, this.iXf = this.Camera.CameraArmLocationSocketName), this.Camera.VehicleAnimationComponent.GetCameraPosition(this.cz, this.tXf), this.Camera.VehicleAnimationComponent.GetCameraPosition(this.fz, this.iXf), this.UGf += t;
-        s = MathUtils_1.MathUtils.Clamp(this.UGf / Math.max(.5), 0, 1);
-        return this.rXf = s < 1, Vector_1.Vector.Lerp(this.cz, this.fz, s, i), !0
+        var s = this.aXf();
+        if (!this.aXf() && !this.oXf) return !1;
+        s && (this.oXf = !0, this.LGf = 0, this.iXf = this.Camera.LastFrameCameraArmLocationSocketName, this.rXf = this.Camera.CameraArmLocationSocketName), this.Camera.VehicleAnimationComponent.GetCameraPosition(this.cz, this.iXf), this.Camera.VehicleAnimationComponent.GetCameraPosition(this.fz, this.rXf), this.LGf += t;
+        s = MathUtils_1.MathUtils.Clamp(this.LGf / Math.max(.5), 0, 1);
+        return this.oXf = s < 1, Vector_1.Vector.Lerp(this.cz, this.fz, s, i), !0
     }
     StopBufferPlayerLocation() {
-        this.DGf = !1
+        this.RGf = !1
     }
-    W1g() {
+    Q1g() {
         return this.Camera.ContainsAnyTag(lerpTimeTagList) && this.Camera.Fading ? this.Camera.FadeDuration : MOTORCYCLE_BUFFER_OUT_TIME
     }
 }
 exports.MotorCycleTransformBuffer = MotorCycleTransformBuffer;
 class CameraTransformBuffer {
     constructor() {
-        this.Hh = void 0, this.lXf = new Map
+        this.Hh = void 0, this._Xf = new Map
     }
     Init(t) {
         this.Hh = t;
         var i = new MotorCycleTransformBuffer;
-        i.Init(t), this.lXf.set(1, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraTransformBuffer] Init")
+        i.Init(t), this._Xf.set(1, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraTransformBuffer] Init")
     }
     BufferPlayerLocation(t, i) {
         if (this.Hh)
-            for (var [, s] of this.lXf)
+            for (var [, s] of this._Xf)
                 if (s.IsValid()) return void s.BufferPlayerLocation(t, i)
     }
     StopBufferPlayerLocation() {
-        for (var [, t] of this.lXf) t.StopBufferPlayerLocation()
+        for (var [, t] of this._Xf) t.StopBufferPlayerLocation()
     }
     Clear() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraTransformBuffer] Clear"), this.Hh = void 0

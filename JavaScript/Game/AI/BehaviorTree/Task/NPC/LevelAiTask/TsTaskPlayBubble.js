@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../../../../Core/Common/Log"),
     GlobalData_1 = require("../../../../../GlobalData"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
-    CharacterFlowComponent_1 = require("../../../../../NewWorld/Character/Common/Component/Flow/CharacterFlowComponent"),
     DynamicFlowController_1 = require("../../../../../NewWorld/Character/Common/Component/Flow/DynamicFlowController"),
     TsAiController_1 = require("../../../../Controller/TsAiController"),
     TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
@@ -31,8 +30,6 @@ class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default {
         var t = new DynamicFlowController_1.CharacterDynamicFlowData,
             o = {
                 EntityIds: [],
-                EnterRadius: CharacterFlowComponent_1.DEFAULT_BUBBLE_ENTER_RANGE,
-                LeaveRadius: CharacterFlowComponent_1.DEFAULT_BUBBLE_LEAVE_RANGE,
                 Flow: o,
                 WaitTime: 0,
                 RedDot: !1

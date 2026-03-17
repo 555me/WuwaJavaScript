@@ -70,25 +70,25 @@ class ItemConfig {
                 this.N6m(i);
                 break;
             case 25:
-                this.X8g(i);
+                this.l9g(i);
                 break;
             case 21:
-                this.v3f(i);
+                this.y3f(i);
                 break;
             case 26:
-                this.Y8g(i);
+                this._9g(i);
                 break;
             case 27:
-                this.J8g(i);
+                this.u9g(i);
                 break;
             case 22:
-                this.KXf(i);
-                break;
-            case 23:
                 this.XXf(i);
                 break;
+            case 23:
+                this.YXf(i);
+                break;
             case 24:
-                this.M1g(i)
+                this.E1g(i)
         }
     }
     Cmi(i) {
@@ -159,25 +159,25 @@ class ItemConfig {
         var s = i.ShowTypes[0];
         s ? (s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemShowTypeConfig(s)) && (this.TypeDescription = s.Name) : this.TypeDescription = void 0, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = void 0
     }
-    X8g(i) {
+    l9g(i) {
         this.ItemDataType = 25, this.ItemType = 32, this.MainTypeId = 1, this.Name = i.Title, this.TypeDescription = i.TypeDescription, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.Mesh = void 0
     }
-    v3f(i) {
+    y3f(i) {
         this.ItemDataType = 21, this.ItemType = 30, this.MainTypeId = 1, this.Name = i.Title, this.TypeDescription = i.TypeDescription, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.Mesh = void 0
     }
-    Y8g(i) {
+    _9g(i) {
         this.ItemDataType = 26, this.ItemType = 31, this.MainTypeId = 1, this.Name = i.Title, this.TypeDescription = i.TypeDescription, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.Mesh = void 0
     }
-    J8g(i) {
+    u9g(i) {
         this.ItemDataType = 27, this.ItemType = 33, this.MainTypeId = 1, this.Name = i.Name, this.TypeDescription = i.TypeDescription, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.Mesh = void 0
     }
-    KXf(i) {
+    XXf(i) {
         this.ItemDataType = 22, this.ItemType = 60017, this.MainTypeId = 1, this.Name = i.Name, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.TypeDescription = i.TypeDescription, this.AttributesDescription = i.AttributesDescription, this.BgDescription = i.BgDescription, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = 0, this.RedDotDisableRule = 0, this.ShowInBag = !0, this.ObtainedShowDescription = ""
     }
-    XXf(i) {
+    YXf(i) {
         this.ItemDataType = 23, this.ItemType = 60018, this.MainTypeId = 1, this.Name = i.Name, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.TypeDescription = i.TypeDescription, this.AttributesDescription = i.AttributesDescription, this.BgDescription = i.BgDescription, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = 0, this.RedDotDisableRule = 0, this.ShowInBag = !0, this.ObtainedShowDescription = ""
     }
-    M1g(i) {
+    E1g(i) {
         this.ItemDataType = 24, this.ItemType = 60019, this.MainTypeId = 1, this.Name = i.Name, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.Icon, this.Mesh = void 0, this.Parameters.clear(), this.SortIndex = 0, this.ItemBuffType = 0, this.ShowInBag = !1
     }
 }

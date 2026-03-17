@@ -27,10 +27,10 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
         super(...arguments), this.SSa = Stats_1.Stat.Create("VehicleLockOnComponent.StatTickMoveDir"), this.ESa = Stats_1.Stat.Create("VehicleLockOnComponent.StatTickCurrentInfo"), this.ySa = Stats_1.Stat.Create("VehicleLockOnComponent.StatCheck"), this.Hte = void 0, this.Nce = void 0, this.Gce = void 0, this._$r = Vector_1.Vector.Create()
     }
     static get Dependencies() {
-        return [247]
+        return [248]
     }
     OnStart() {
-        return super.OnStart(), this.IsLookAt = !1, this.Hte = this.Entity.GetComponent(247), this.CreatureComp = this.Entity.GetComponent(0), this.Nce = this.Entity.GetComponent(253), this.Gce = this.Entity.GetComponent(249), this.SetLockOnConfig(VEHICLE_SKILLTARGET_LOCKON_ID, 0), !0
+        return super.OnStart(), this.IsLookAt = !1, this.Hte = this.Entity.GetComponent(248), this.CreatureComp = this.Entity.GetComponent(0), this.Nce = this.Entity.GetComponent(254), this.Gce = this.Entity.GetComponent(250), this.SetLockOnConfig(VEHICLE_SKILLTARGET_LOCKON_ID, 0), !0
     }
     OnTick(t) {
         this.SSa.Start(), this.m$r(), this.SSa.Stop(), this.ESa.Start(), this.sra(), this.ESa.Stop(), this.ySa.Start(), this.Check(t), this.ySa.Stop(), super.OnTick(t)
@@ -47,7 +47,7 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
     }
     GetSelfCamp() {
         if (this.Hte.Owner) {
-            var t = this.Entity.GetComponent(246);
+            var t = this.Entity.GetComponent(247);
             if (t?.Driver) {
                 t = t.Driver.GetComponent(1)?.Owner;
                 if (t) return t.Camp ?? -1
@@ -65,5 +65,5 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
         return this.ShowTarget === t && this.ShowTargetSocket === e || (this.ShowTargetSetTime = Time_1.Time.WorldTime, this.ShowTargetInternal = t, this.ShowTargetSocketInternal = e), !0
     }
 };
-VehicleLockOnComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(258)], VehicleLockOnComponent), exports.VehicleLockOnComponent = VehicleLockOnComponent;
+VehicleLockOnComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], VehicleLockOnComponent), exports.VehicleLockOnComponent = VehicleLockOnComponent;
 //# sourceMappingURL=VehicleLockOnComponent.js.map

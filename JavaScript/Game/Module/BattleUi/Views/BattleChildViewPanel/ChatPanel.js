@@ -25,17 +25,17 @@ const UE = require("ue"),
     BattleChildViewPanel_1 = require("./BattleChildViewPanel");
 class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.rze = void 0, this.nze = 0, this.sze = void 0, this.aze = !1, this.hze = void 0, this.Mah = void 0, this.SPe = void 0, this.SOd = void 0, this.MOd = void 0, this.uwg = [], this.NPn = (e, t, i) => {
+        super(...arguments), this.rze = void 0, this.nze = 0, this.sze = void 0, this.aze = !1, this.hze = void 0, this.Mah = void 0, this.SPe = void 0, this.SOd = void 0, this.MOd = void 0, this.kwg = [], this.NPn = (e, t, i) => {
             return new ChatRowItem_1.ChatRowDynamicItem
         }, this.FGn = e => {
-            2 === this.GetOperationType() && (this.gze(), this.dwg(e))
+            2 === this.GetOperationType() && (this.gze(), this.Owg(e))
         }, this.XBo = () => {
             this.dze()
         }, this.Eze = () => {
             Info_1.Info.IsInTouch() || (this.Sze(), this.yze())
         }, this.RZe = e => {
             this.Sah()
-        }, this.GBf = e => {
+        }, this.FBf = e => {
             this.Sah()
         }, this.Ize = () => {
             UiManager_1.UiManager.IsViewShow("ChatView") || UiManager_1.UiManager.OpenView("ChatView")
@@ -70,12 +70,12 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                         this.Qpu()
                 }
             } else e === InputMappingsDefine_1.actionMappings.组合主键 && this.Rze(t)
-        }, this.mwg = () => {
-            !(this.uwg.length <= 0) && ModelManager_1.ModelManager.ChatModel.HasOfflineMassage() ? (this.uze(), this.DelayScroll(ChatDefine_1.CHAT_SCROLL_DELAY)) : this.fwg(!1)
-        }, this.dwg = e => {
-            this.uwg.length <= 0 ? this.fwg(!1) : (this.DelayScroll(ChatDefine_1.CHAT_SCROLL_DELAY), e && !ModelManager_1.ModelManager.ChatModel.HasOfflineMassage() || this.uze())
+        }, this.Gwg = () => {
+            !(this.kwg.length <= 0) && ModelManager_1.ModelManager.ChatModel.HasOfflineMassage() ? (this.uze(), this.DelayScroll(ChatDefine_1.CHAT_SCROLL_DELAY)) : this.Fwg(!1)
+        }, this.Owg = e => {
+            this.kwg.length <= 0 ? this.Fwg(!1) : (this.DelayScroll(ChatDefine_1.CHAT_SCROLL_DELAY), e && !ModelManager_1.ModelManager.ChatModel.HasOfflineMassage() || this.uze())
         }, this.Uze = () => {
-            this.uwg.length <= 0 || this.SOd?.ScrollToItemIndex(this.uwg.length - 1)
+            this.kwg.length <= 0 || this.SOd?.ScrollToItemIndex(this.kwg.length - 1)
         }, this.Aze = () => {
             this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Close")
         }
@@ -108,7 +108,7 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.nze = CommonParamById_1.configCommonParamById.GetIntConfig("ChatViewTimeDown");
         var e = this.GetOperationType();
         2 === e && (this.gze(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(3))), 1 === e && (RedDotController_1.RedDotController.BindRedDot("ChatView", this.GetItem(1)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(2))), this.SPe?.BindSequenceCloseEvent(e => {
-            "Close" === e && this.fwg(!1)
+            "Close" === e && this.Fwg(!1)
         })
     }
     async InitializeAsync() {
@@ -130,7 +130,7 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     OnShowBattleChildViewPanel() {
         var e;
-        2 === Info_1.Info.OperationType && (this.gze(), this.mwg(), (e = ModelManager_1.ModelManager.BattleUiModel.EnvironmentKeyData).SetEnvironmentKeyVisible(2, this.Bze()), e.SetEnvironmentKeyVisible(4, this.bze()), e.SetEnvironmentKeyVisible(7, this.QW1()), e.SetEnvironmentKeyVisible(9, this.Kpu()), this.hze?.RefreshAction(InputMappingsDefine_1.actionMappings.功能菜单), this.yze(), this.dze(), this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start"))
+        2 === Info_1.Info.OperationType && (this.gze(), this.Gwg(), (e = ModelManager_1.ModelManager.BattleUiModel.EnvironmentKeyData).SetEnvironmentKeyVisible(2, this.Bze()), e.SetEnvironmentKeyVisible(4, this.bze()), e.SetEnvironmentKeyVisible(7, this.QW1()), e.SetEnvironmentKeyVisible(9, this.Kpu()), this.hze?.RefreshAction(InputMappingsDefine_1.actionMappings.功能菜单), this.yze(), this.dze(), this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start"))
     }
     dze() {
         var e = Info_1.Info.IsInGamepad();
@@ -149,10 +149,10 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.Mah?.RefreshVisible()
     }
     AddEvents() {
-        2 === this.GetOperationType() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshChatRowData, this.FGn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnvironmentKeyChanged, this.Eze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPressCombineButtonChanged, this.RZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.GBf), InputDistributeController_1.InputDistributeController.BindActions([InputMappingsDefine_1.actionMappings.环境特性, InputMappingsDefine_1.actionMappings.组合主键], this.bMe))
+        2 === this.GetOperationType() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshChatRowData, this.FGn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnvironmentKeyChanged, this.Eze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPressCombineButtonChanged, this.RZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.FBf), InputDistributeController_1.InputDistributeController.BindActions([InputMappingsDefine_1.actionMappings.环境特性, InputMappingsDefine_1.actionMappings.组合主键], this.bMe))
     }
     RemoveEvents() {
-        2 === this.GetOperationType() && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRefreshChatRowData, this.FGn) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshChatRowData, this.FGn), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.InputControllerChange, this.XBo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiEnvironmentKeyChanged, this.Eze) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnvironmentKeyChanged, this.Eze), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiPressCombineButtonChanged, this.RZe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressCombineButtonChanged, this.RZe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.GBf) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.GBf), InputDistributeController_1.InputDistributeController.UnBindActions([InputMappingsDefine_1.actionMappings.环境特性, InputMappingsDefine_1.actionMappings.组合主键], this.bMe))
+        2 === this.GetOperationType() && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRefreshChatRowData, this.FGn) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshChatRowData, this.FGn), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.InputControllerChange, this.XBo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiEnvironmentKeyChanged, this.Eze) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnvironmentKeyChanged, this.Eze), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiPressCombineButtonChanged, this.RZe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressCombineButtonChanged, this.RZe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.FBf) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.FBf), InputDistributeController_1.InputDistributeController.UnBindActions([InputMappingsDefine_1.actionMappings.环境特性, InputMappingsDefine_1.actionMappings.组合主键], this.bMe))
     }
     Rze(e) {
         this.aze = 0 === e, this.Sze()
@@ -198,11 +198,11 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         ModelManager_1.ModelManager.MoraleModel?.IsInitData && ModelManager_1.ModelManager.MoraleBattleModel?.IsMoraleActive() && UiManager_1.UiManager.OpenView("MoraleAreaSumView")
     }
     gze() {
-        this.uwg.length = 0, this.gwg(), this.SOd?.RefreshByData(this.uwg, !0, !0), this.SOd?.BindLateUpdate(() => {
-            this.SOd?.ScrollToItemIndex(this.uwg.length - 1), this.SOd?.UnBindLateUpdate()
+        this.kwg.length = 0, this.Nwg(), this.SOd?.RefreshByData(this.kwg, !0, !0), this.SOd?.BindLateUpdate(() => {
+            this.SOd?.ScrollToItemIndex(this.kwg.length - 1), this.SOd?.UnBindLateUpdate()
         })
     }
-    gwg() {
+    Nwg() {
         for (const n of ModelManager_1.ModelManager.ChatModel.GetChatRowDataList()) {
             if (1 === n.ContentChatRoomType) {
                 var e = n.TargetPlayerId;
@@ -212,7 +212,7 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                 if (!i) continue;
                 if (t.HasBlockedPlayer(e) || i.GetBlockBySdk()) continue
             }
-            this.uwg.push(n)
+            this.kwg.push(n)
         }
     }
     DelayScroll(e) {
@@ -225,9 +225,9 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         TimerSystem_1.GameplayTimerSystem.Has(this.rze) && TimerSystem_1.GameplayTimerSystem.Remove(this.rze), this.rze = void 0
     }
     uze() {
-        this.wze(), this.GetItem(3)?.bIsUIActive || (this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start")), this.fwg(!0), this.rze = TimerSystem_1.GameplayTimerSystem.Delay(this.Aze, this.nze)
+        this.wze(), this.GetItem(3)?.bIsUIActive || (this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start")), this.Fwg(!0), this.rze = TimerSystem_1.GameplayTimerSystem.Delay(this.Aze, this.nze)
     }
-    fwg(e) {
+    Fwg(e) {
         this.GetItem(3)?.SetUIActive(e), ModelManager_1.ModelManager.BattleUiModel.ChatScrollViewVisible = e
     }
 }

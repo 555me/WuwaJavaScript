@@ -19,8 +19,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
     DrinksSoftDrinkData_1 = require("./DrinksSoftDrinkData");
 class DrinksModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.GamePlayData = new DrinksData_1.DrinksData, this.SoftDrinkBaseMap = new Map, this.SoftDrinkMap = new Map, this.MixMap = new Map, this.DrinksProxy = void 0, this.SceneController = new DrinksSceneController_1.DrinksSceneController, this.GameplayOpenWay = 1, this.GameplayStamp = 0, this.GameplayFirstInvite = !0, this.GameplayIsMainQuest = !1, this.DrinksEntity = new Map, this.DrinksEntityRemaind = 0, this.mjg = () => {
-            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode, this.mjg), TimerSystem_1.TimerSystem.Delay(() => {
+        super(...arguments), this.GamePlayData = new DrinksData_1.DrinksData, this.SoftDrinkBaseMap = new Map, this.SoftDrinkMap = new Map, this.MixMap = new Map, this.DrinksProxy = void 0, this.SceneController = new DrinksSceneController_1.DrinksSceneController, this.GameplayOpenWay = 1, this.GameplayStamp = 0, this.GameplayFirstInvite = !0, this.GameplayIsMainQuest = !1, this.DrinksEntity = new Map, this.DrinksEntityRemaind = 0, this.diC = () => {
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode, this.diC), TimerSystem_1.TimerSystem.Delay(() => {
                 var e, t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.DrinksEntityRemaind);
                 t && t.Valid && t.Entity && (t.Entity.GetComponent(0).GetVisible() || (e = this.GetRoleId(), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !0, "[Drinks] 显示调饮料NPC"), this.FlowSpecialRotationByRoleId(e, !0))), this.GetSceneController().HideNpc()
             }, 500)
@@ -146,9 +146,9 @@ class DrinksModel extends ModelBase_1.ModelBase {
     GetRoleState() {
         var e = this.GamePlayData.GetRequireConfig(),
             t = this.GamePlayData.GetCurData();
-        let r = this.fXf(e.RoleLikeSetting);
+        let r = this.gXf(e.RoleLikeSetting);
         var i, n = this.GamePlayData.GetRequireId(),
-            [s, o] = this.gXf(),
+            [s, o] = this.CXf(),
             s = (r += s, this.GetCurStep(), new Set);
         return this.GamePlayData.SelectedEndMap.get(0) && 0 !== t.DrinkBase[0] && s.add(this.SoftDrinkBaseMap.get(t.DrinkBase[0])), this.GamePlayData.SelectedEndMap.get(1) && 0 !== t.DrinkBase[1] && s.add(this.SoftDrinkBaseMap.get(t.DrinkBase[1])), 0 !== e.DrinkNeedV2 && (i = {
             RequireId: n,
@@ -164,7 +164,7 @@ class DrinksModel extends ModelBase_1.ModelBase {
             Completed: !1
         }, t.Ornament === e.OrnamentNeedV2 && (r += e.OrnaLike, i.Completed = !0), o.push(i)), [r, o]
     }
-    gXf() {
+    CXf() {
         let e = 0;
         var t = [],
             r = this.GamePlayData.GetRequireConfig(),
@@ -185,7 +185,7 @@ class DrinksModel extends ModelBase_1.ModelBase {
         }
         return [e, t]
     }
-    fXf(e) {
+    gXf(e) {
         let t = 0;
         var r, i = this.GamePlayData.GetCurData(),
             n = new Map;
@@ -294,7 +294,7 @@ class DrinksModel extends ModelBase_1.ModelBase {
         }
     }
     DoLogicOnInvitePlotFadeIn() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode, this.mjg)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode, this.diC)
     }
     EntityShowOnOpenInviteView() {
         this.InitDrinksEntity();

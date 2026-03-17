@@ -69,5 +69,5 @@ let BaseAudioComponent = class BaseAudioComponent extends EntityComponent_1.Enti
         }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "实体类型设置音量控制: SOLO此类型, 静音其他类型", ["actor", e.GetName()], ["entityType", n])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 55, "实体类型设置音量控制: 无法获取角色Actor")
     }
 };
-BaseAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(295)], BaseAudioComponent), exports.BaseAudioComponent = BaseAudioComponent;
+BaseAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(297)], BaseAudioComponent), exports.BaseAudioComponent = BaseAudioComponent;
 //# sourceMappingURL=BaseAudioComponent.js.map

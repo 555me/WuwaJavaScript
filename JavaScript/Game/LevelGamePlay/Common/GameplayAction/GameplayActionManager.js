@@ -10,31 +10,31 @@ class ActionGroupQueue {
 }
 class GameplayActionManager {
     constructor() {
-        this.q4f = 0, this.O4f = new Map, this.G4f = void 0, this.k4f = t => {
-            var s = this.O4f.get(t);
-            s && ((s = s.Queue).Pop(), 0 < s.Size ? s.Front.ExecuteActionGroup(this.G4f, this.k4f) : (this.O4f.get(t)?.OnFinish?.(), this.O4f.delete(t)))
+        this.O4f = 0, this.G4f = new Map, this.F4f = void 0, this.q4f = t => {
+            var s = this.G4f.get(t);
+            s && ((s = s.Queue).Pop(), 0 < s.Size ? s.Front.ExecuteActionGroup(this.F4f, this.q4f) : (this.G4f.get(t)?.OnFinish?.(), this.G4f.delete(t)))
         }
     }
     Init(t) {
-        this.G4f = t
+        this.F4f = t
     }
     Clear() {
-        this.Interrupt(), this.G4f = void 0
+        this.Interrupt(), this.F4f = void 0
     }
     Interrupt() {
-        this.G4f?.Clear();
-        for (const s of this.O4f.values())
+        this.F4f?.Clear();
+        for (const s of this.G4f.values())
             for (var t = s.Queue; 0 < t.Size;) t.Pop().InterruptActionGroup();
-        this.O4f.clear()
+        this.G4f.clear()
     }
     ExecuteActionGroups(t, s) {
         if (t.length <= 0) s?.();
         else {
-            var e = ++this.q4f,
+            var e = ++this.O4f,
                 i = new ActionGroupQueue;
-            i.OnFinish = s, this.O4f.set(e, i);
+            i.OnFinish = s, this.G4f.set(e, i);
             for (const o of t) o.OwnerId = e, i.Queue.Push(o);
-            i.Queue.Front.ExecuteActionGroup(this.G4f, this.k4f)
+            i.Queue.Front.ExecuteActionGroup(this.F4f, this.q4f)
         }
     }
 }

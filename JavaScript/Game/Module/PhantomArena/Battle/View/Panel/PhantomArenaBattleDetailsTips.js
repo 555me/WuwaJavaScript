@@ -199,9 +199,9 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
     VKm(t) {
         this.ShowType = t.ShowType, 0 === t.PositionType ? (this.GetItem(0).SetHierarchyIndex(0), this.SetPivotAndResetOffset(0, 1)) : 1 === t.PositionType ? (this.GetItem(1).SetHierarchyIndex(0), this.SetPivotAndResetOffset(1, 1)) : 2 === t.PositionType ? (this.GetItem(0).SetHierarchyIndex(0), this.SetPivotAndResetOffset(0, 0)) : (this.GetItem(1).SetHierarchyIndex(0), this.SetPivotAndResetOffset(1, 0))
     }
-    b6f() {
+    R6f() {
         this.FBd(), this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            this.ygf()
+            this.Bgf()
         }, 100)
     }
     FBd() {
@@ -213,7 +213,7 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
     dbu() {
         this.FBd(), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence("Close"), this.ShowType = 0
     }
-    ygf() {
+    Bgf() {
         this.RootItem ? LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0, !0).enterComponentStack.Contains(this.RootItem) || this.dbu() : this.FBd()
     }
     RefreshByCardData(t) {
@@ -227,7 +227,7 @@ class PhantomArenaBattleDetailsTips extends UiPanelBase_1.UiPanelBase {
     }
     SetTipsActive(t) {
         var i = 2 === t || 3 === t;
-        this.IsInActive !== i && (this.IsInActive = i, i = this.ShowTipsType, this.ShowTipsType = t, this.IsInActive ? this.jt_() : 2 === i ? this.dbu() : 3 === i && this.b6f())
+        this.IsInActive !== i && (this.IsInActive = i, i = this.ShowTipsType, this.ShowTipsType = t, this.IsInActive ? this.jt_() : 2 === i ? this.dbu() : 3 === i && this.R6f())
     }
     SetPivotAndResetOffset(t, i) {
         this.GetOriginalItem()?.SetPivot(new UE.Vector2D(t, i)), this.GetOriginalItem()?.SetAnchorOffset(new UE.Vector2D(0, 0))

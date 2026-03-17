@@ -20,7 +20,7 @@ const UE = require("ue"),
     CollectRewardPopup_1 = require("./CollectRewardPopup");
 class PhantomArenaCollectCardTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.ActivityId = 0, this.CardScrollView = void 0, this.H3e = void 0, this.Mli = void 0, this.S2t = void 0, this.MPu = void 0, this.Bvg = -1, this.hoc = (e, t) => {
+        super(...arguments), this.ActivityId = 0, this.CardScrollView = void 0, this.H3e = void 0, this.Mli = void 0, this.S2t = void 0, this.MPu = void 0, this.kvg = -1, this.hoc = (e, t) => {
             2 === ModelManager_1.ModelManager.PhantomArenaModel.GetCardRewardStateById(e) ? this.hOe() : (e = {
                 RewardLists: ModelManager_1.ModelManager.PhantomArenaModel.GetCardRewardPopupTupleData(e),
                 MountItem: t,
@@ -45,9 +45,9 @@ class PhantomArenaCollectCardTabView extends UiTabViewBase_1.UiTabViewBase {
             return e.RewardType = 1, e.CallbackClickReward = this.hoc, e
         }, this.jli = () => {
             var e = new CardElementCountItem_1.CardElementCountItem;
-            return e.SelectCallBack = this.kvg, e
-        }, this.kvg = e => {
-            this.Bvg = e, this.cHt(!1)
+            return e.SelectCallBack = this.qvg, e
+        }, this.qvg = e => {
+            this.kvg = e, this.cHt(!1)
         }
     }
     OnRegisterComponent() {
@@ -81,13 +81,13 @@ class PhantomArenaCollectCardTabView extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardRewardUpdate, this.Nnu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardUnlock, this.Hgu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardOutlookUnlock, this.Hgu)
     }
     cHt(e) {
-        var t = ModelManager_1.ModelManager.PhantomArenaModel.GetCollectCardDataList(this.ActivityId, this.Bvg);
+        var t = ModelManager_1.ModelManager.PhantomArenaModel.GetCollectCardDataList(this.ActivityId, this.kvg);
         this.CardScrollView.RefreshByData(t, e)
     }
     Hxt() {
         var e, t, i = ModelManager_1.ModelManager.PhantomArenaModel.GetCollectCardElementDataList(this.ActivityId);
         this.Mli.RefreshByData(i, () => {
-            this.Mli?.SelectGridProxyByKey(this.Bvg, !1)
+            this.Mli?.SelectGridProxyByKey(this.kvg, !1)
         }), ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId) ? this.GetText(7)?.SetUIActive(!1) : (this.GetText(7)?.SetUIActive(!0), i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(PhantomArenaDefine_1.COLLECT_ELEMENT_PHYSICAL_NAME, ""), e = (t = ModelManager_1.ModelManager.PhantomArenaModel.GetCollectCardElementCount(this.ActivityId).get(0))?.[0] ?? 0, t = t?.[1] ?? 0, this.GetText(7).SetText(StringUtils_1.StringUtils.Format("{0} {1}/{2}", i, e.toString(), t.toString())))
     }
     jqe() {

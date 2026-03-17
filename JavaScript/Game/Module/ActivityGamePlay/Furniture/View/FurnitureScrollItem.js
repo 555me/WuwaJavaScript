@@ -11,7 +11,7 @@ class FurnitureScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
             1 === t ? this.OnItemSelectedDelegate?.(this.GridIndex) : this.OnItemUnSelectedDelegate?.(this.GridIndex)
         }, this.MUt = () => !this.CanToggleChangedDelegate || this.CanToggleChangedDelegate(this.GridIndex), this.fKc = () => {
             this.OnPointUpCallBackDelegate?.(this.GridIndex)
-        }, this.z2g = () => {
+        }, this.Rqg = () => {
             this.OnPointerEnterDelegate?.(this.GridIndex)
         }
     }
@@ -36,7 +36,7 @@ class FurnitureScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {
         var t = this.GetExtendToggle(0);
-        t.CanExecuteChange.Bind(this.MUt), t.OnPointUpCallBack.Bind(this.fKc), t.OnPointEnterCallBack.Bind(this.z2g)
+        t.CanExecuteChange.Bind(this.MUt), t.OnPointUpCallBack.Bind(this.fKc), t.OnPointEnterCallBack.Bind(this.Rqg)
     }
     Refresh(t, s, i) {
         this.Pe = t, this.RefreshItemToggle(!0), this.RefreshCheckItem(), this.RefreshFurnitureIcon(), this.RefreshCount(), this.RefreshAtmosphere(), this.RefreshLock(), this.RefreshBan(), this.RefreshRoleIcon(), this.RefreshRedDot(), this.RefreshQuality()

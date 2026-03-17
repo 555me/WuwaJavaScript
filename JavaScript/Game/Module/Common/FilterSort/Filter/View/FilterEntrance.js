@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FilterEntrance = void 0;
 const UE = require("ue"),
+    Vector2D_1 = require("../../../../../../Core/Utils/Math/Vector2D"),
     StringUtils_1 = require("../../../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
@@ -14,13 +15,20 @@ const UE = require("ue"),
     FilterViewData_1 = require("../Model/FilterViewData");
 class FilterEntrance extends UiPanelBase_1.UiPanelBase {
     constructor(t, i) {
-        super(), this.UpdateDataListFunction = i, this.kCm = new Map, this.rRt = FilterSortDefine_1.FILTER_SORT_UNVALUE_UNIQUE_ID, this.hDt = void 0, this.ypt = [], this.lDt = [], this._Dt = void 0, this.Mne = 0, this.$Fa = void 0, this._7c = "", this.OnBtnClearClickCallback = void 0, this.uDt = () => {
+        super(), this.UpdateDataListFunction = i, this.kCm = new Map, this.rRt = FilterSortDefine_1.FILTER_SORT_UNVALUE_UNIQUE_ID, this.hDt = void 0, this.ypt = [], this.lDt = [], this._Dt = void 0, this.Mne = 0, this.$Fa = void 0, this._7c = "", this.OnBtnClearClickCallback = void 0, this.S1a = void 0, this.uDt = () => {
             var t = new FilterViewData_1.FilterViewData(this.hDt.UniqueId, this.vTt);
             FilterSortController_1.FilterSortController.OpenFilterView(t)
+        }, this.nhC = () => {
+            var t = this.hDt.GetSelectRuleData();
+            return ModelManager_1.ModelManager.FilterModel.GetFilterList(this.ypt, this.Mne, t)
+        }, this.shC = () => {
+            this.S1a?.SetToggleState(0)
         }, this.vTt = () => {
             this.XFa(), this.P5e(), this.qpt(!1)
         }, this.Ncm = () => {
             this.OnBtnClearClickCallback?.(), this.gPe()
+        }, this.Yai = t => {
+            this.ahC() && 1 === t && (t = new FilterViewData_1.PhantomFilterViewData(this.hDt.UniqueId, this._Dt, this.vTt, this.nhC, this.shC), FilterSortController_1.FilterSortController.OpenPhantomFilterView(t))
         }, this.gPe = () => {
             ModelManager_1.ModelManager.FilterModel.ClearData(this.hDt.UniqueId), this.GetItem(1).SetUIActive(!1), this.XFa(), this.qpt(!1)
         }, this.cDt = t => {
@@ -47,7 +55,7 @@ class FilterEntrance extends UiPanelBase_1.UiPanelBase {
     }
     OnBeforeDestroy() {
         for (const t of this.kCm.values()) ModelManager_1.ModelManager.FilterModel.DeleteFilterResultData(t);
-        this.kCm.clear(), this.RemoveEventListener()
+        this.kCm.clear(), this.RemoveEventListener(), this.S1a?.Destroy(), this.S1a = void 0
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFilterDataUpdate, this.cDt)
@@ -92,12 +100,19 @@ class FilterEntrance extends UiPanelBase_1.UiPanelBase {
     CDt() {
         this.SetActive(0 < this.Mne)
     }
-    UpdateData(t, i, ...e) {
-        this.mDt(t), this.CDt(), this.Mne <= 0 || (this.ypt = i, this.lDt = e, this.dDt(), this.P5e(), 0 === ConfigManager_1.ConfigManager.SortConfig.GetSortId(this._Dt) && this.qpt(!0))
+    ahC() {
+        var t;
+        return 0 !== this.Mne && (12 === (t = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(this.Mne).DataType) || 13 === t)
     }
-    UpdateDataWithConfig(t, i, e, s = "", ...r) {
-        var h = ConfigManager_1.ConfigManager.SortConfig.GetSortFilterConfig(i);
-        1 === h.SaveMode || 3 === h.SaveMode ? this.UpdateData(t, e, ...r) : (this.XFa(), this.mDt(t, i, s), this.CDt(), this.Mne <= 0 || (this.ypt = e, this.lDt = r, h = ModelManager_1.ModelManager.FilterModel.GetFilterConfigData(i, this._Dt, s), this.dDt(h), this.P5e(), 0 === ConfigManager_1.ConfigManager.SortConfig.GetSortId(this._Dt) && this.qpt(!0)))
+    async hhC() {
+        this.ahC() ? (this.S1a || (this.S1a = new FilterToggleItem, await this.S1a.CreateByResourceIdAsync("UiItem_TogFilter", this.RootItem), this.S1a.GetRootItem().SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector), this.S1a.SetFunction(this.Yai)), this.S1a.SetUiActive(!0), this.GetButton(0).RootUIComp.SetUIActive(!1)) : (this.S1a?.SetUiActive(!1), this.GetButton(0).RootUIComp.SetUIActive(!0))
+    }
+    UpdateData(t, i, ...e) {
+        this.mDt(t), this.CDt(), this.Mne <= 0 || (this.ypt = i, this.lDt = e, this.dDt(), this.P5e(), 0 === ConfigManager_1.ConfigManager.SortConfig.GetSortId(this._Dt) && this.qpt(!0), this.hhC())
+    }
+    UpdateDataWithConfig(t, i, e, s = "", ...h) {
+        var r = ConfigManager_1.ConfigManager.SortConfig.GetSortFilterConfig(i);
+        1 === r.SaveMode || 3 === r.SaveMode ? this.UpdateData(t, e, ...h) : (this.XFa(), this.mDt(t, i, s), this.CDt(), this.Mne <= 0 || (this.ypt = e, this.lDt = h, r = ModelManager_1.ModelManager.FilterModel.GetFilterConfigData(i, this._Dt, s), this.dDt(r), this.P5e(), 0 === ConfigManager_1.ConfigManager.SortConfig.GetSortId(this._Dt) && this.qpt(!0), this.hhC()))
     }
     SelectSingleById(i) {
         this.hDt?.ClearSelectRuleData();
@@ -114,6 +129,36 @@ class FilterEntrance extends UiPanelBase_1.UiPanelBase {
     SetSortUniqueId(t) {
         this.rRt = t
     }
+    GetFilterToggleItem() {
+        return this.S1a?.GetToggleItem()
+    }
 }
 exports.FilterEntrance = FilterEntrance;
+class FilterToggleItem extends UiPanelBase_1.UiPanelBase {
+    constructor() {
+        super(...arguments), this.H5e = void 0, this.j5e = void 0, this.Yai = t => {
+            this.j5e?.(t)
+        }
+    }
+    OnRegisterComponent() {
+        this.ComponentRegisterInfos = [
+            [0, UE.UIExtendToggle]
+        ]
+    }
+    OnStart() {
+        this.H5e = this.GetExtendToggle(0), this.H5e?.OnStateChange.Add(this.Yai)
+    }
+    OnBeforeDestroy() {
+        this.H5e?.OnStateChange.Remove(this.Yai), this.H5e = void 0, this.j5e = void 0
+    }
+    SetFunction(t) {
+        this.j5e = t
+    }
+    SetToggleState(t) {
+        this.H5e?.SetToggleStateForce(t)
+    }
+    GetToggleItem() {
+        return this.H5e?.RootUIComp
+    }
+}
 //# sourceMappingURL=FilterEntrance.js.map

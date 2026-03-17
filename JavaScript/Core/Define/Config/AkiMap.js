@@ -55,6 +55,12 @@ class AkiMap {
     get SafeAreaOffset() {
         return GameUtils_1.GameUtils.ConvertToArray(this.safeareaoffsetLength(), this.safeareaoffset, this)
     }
+    get ShowMode() {
+        return this.showmode()
+    }
+    get FogFullUnlockDungeonList() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.fogfullunlockdungeonlistLength(), this.fogfullunlockdungeonlist, this)
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -139,6 +145,25 @@ class AkiMap {
     }
     safeareaoffsetArray() {
         var t = this.J7.__offset(this.z7, 34);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    showmode() {
+        var t = this.J7.__offset(this.z7, 36);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetFogfullunlockdungeonlistAt(t) {
+        return this.fogfullunlockdungeonlist(t)
+    }
+    fogfullunlockdungeonlist(t) {
+        var i = this.J7.__offset(this.z7, 38);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    fogfullunlockdungeonlistLength() {
+        var t = this.J7.__offset(this.z7, 38);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    fogfullunlockdungeonlistArray() {
+        var t = this.J7.__offset(this.z7, 38);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }

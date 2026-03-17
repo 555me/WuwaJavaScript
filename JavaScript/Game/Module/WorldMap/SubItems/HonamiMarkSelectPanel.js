@@ -9,7 +9,7 @@ const UE = require("ue"),
     HonamiMarkSelectItem_1 = require("./HonamiMarkSelectItem");
 class HonamiMarkSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ShowMode = 1, this.xqe = void 0
+        super(...arguments), this.ShowMode = 0, this.xqe = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

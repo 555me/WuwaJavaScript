@@ -19,10 +19,10 @@ let VehicleActionComponent = class VehicleActionComponent extends EntityComponen
         super(...arguments), this.VehicleCatapultComponent = void 0, this.VehicleSkillComponent = void 0, this.VehicleActorComponent = void 0
     }
     static get Dependencies() {
-        return [329, 44, 247]
+        return [331, 44, 248]
     }
     OnStart() {
-        return this.VehicleCatapultComponent = this.Entity.CheckGetComponent(329), this.VehicleSkillComponent = this.Entity.CheckGetComponent(44), this.VehicleActorComponent = this.Entity.CheckGetComponent(247), !0
+        return this.VehicleCatapultComponent = this.Entity.CheckGetComponent(331), this.VehicleSkillComponent = this.Entity.CheckGetComponent(44), this.VehicleActorComponent = this.Entity.CheckGetComponent(248), !0
     }
     async StartBounce(t) {
         if (!this.VehicleSkillComponent?.Valid || !this.VehicleActorComponent?.Valid || !this.VehicleCatapultComponent?.Valid) return !1;
@@ -34,5 +34,5 @@ let VehicleActionComponent = class VehicleActionComponent extends EntityComponen
         return !0
     }
 };
-VehicleActionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(275)], VehicleActionComponent), exports.VehicleActionComponent = VehicleActionComponent;
+VehicleActionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(277)], VehicleActionComponent), exports.VehicleActionComponent = VehicleActionComponent;
 //# sourceMappingURL=VehicleActionComponent.js.map

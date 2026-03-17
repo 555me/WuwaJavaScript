@@ -57,22 +57,22 @@ class UiLoginSceneManager {
     static hxo(i, a) {
         const r = UiLoginSceneManager.GetRoleObserver(i),
             o = r.Model;
-        var e = o.CheckGetComponent(14);
+        var e = o.CheckGetComponent(15);
         const g = () => {
-            o.CheckGetComponent(18).SetActive(!0)
+            o.CheckGetComponent(20).SetActive(!0)
         };
         e?.LoadModelByRoleConfigId(i, -1, !1, () => {
-            var e = o.CheckGetComponent(18).GetHuluHandle().Model.CheckGetComponent(2).GetModelAllMesh(),
+            var e = o.CheckGetComponent(20).GetHuluHandle().Model.CheckGetComponent(2).GetModelAllMesh(),
                 n = new MeshStreamTaskContext_1.MeshStreamTaskContext,
                 e = (n.SkeletalMeshes = e, n.OnTaskFinish = g, ControllerHolder_1.ControllerHolder.MeshStreamController.AddMeshStreamTask(n));
             this.bwa.push(e), UiModelUtil_1.UiModelUtil.SetVisible(o, !0);
-            o.CheckGetComponent(16)?.SetState(11);
+            o.CheckGetComponent(18)?.SetState(11);
             n = r.Model?.CheckGetComponent(1);
             n?.SetTransformByTag(a), n.MainMeshComponent.KuroLodMask = 1, n.MainMeshComponent.KuroAnimInstanceLod = 1, UiLoginSceneManager.txo.push(i), 2 <= UiLoginSceneManager.txo.length && (UiLoginSceneManager.nxo(), UiLoginSceneManager.VO_?.(), UiLoginSceneManager.VO_ = void 0)
         })
     }
     static PlayRoleMontage(e, n) {
-        (UiLoginSceneManager.GetRoleObserver(e).Model?.CheckGetComponent(16))?.SetState(n)
+        (UiLoginSceneManager.GetRoleObserver(e).Model?.CheckGetComponent(18))?.SetState(n)
     }
     static SetRoleRenderingMaterial(e, n) {
         e = UiLoginSceneManager.GetRoleObserver(e);
@@ -86,11 +86,11 @@ class UiLoginSceneManager {
         (UiLoginSceneManager.GetRoleObserver(e).Model?.CheckGetComponent(5))?.RemoveRenderingMaterialWithEnding(n)
     }
     static SetHuluRenderingMaterial(e, n) {
-        e = UiLoginSceneManager.GetRoleObserver(e).Model.CheckGetComponent(18).GetHuluHandle();
+        e = UiLoginSceneManager.GetRoleObserver(e).Model.CheckGetComponent(20).GetHuluHandle();
         return UiModelUtil_1.UiModelUtil.SetRenderingMaterial(e.Model, n)
     }
     static RemoveHuluRenderingMaterialWithEnding(e, n) {
-        UiLoginSceneManager.GetRoleObserver(e).Model.CheckGetComponent(18).GetHuluHandle().Model.CheckGetComponent(5).RemoveRenderingMaterialWithEnding(n)
+        UiLoginSceneManager.GetRoleObserver(e).Model.CheckGetComponent(20).GetHuluHandle().Model.CheckGetComponent(5).RemoveRenderingMaterialWithEnding(n)
     }
     static SetBurstEyeMaterialId(e) {
         this.lxo = e

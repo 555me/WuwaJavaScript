@@ -9,7 +9,7 @@ class UiNavigationScrollProxy {
     constructor() {
         this.ScrollView = void 0, this.RootUiComp = void 0
     }
-    wUf(t) {
+    RUf(t) {
         var i, r = this.RootUiComp.RelativeScale3D;
         let s = 2 * MathUtils_1.MathUtils.KindaSmallNumber;
         return t && 1 < r.Y ? (i = r.Y - 1, s += i * this.RootUiComp.Height / 2) : !t && 1 < r.X && (i = r.X - 1, s += i * this.RootUiComp.Width / 2), s
@@ -61,7 +61,7 @@ class UiNavigationScrollProxy {
         var i = this.ScrollView,
             r = (0, puerts_1.$ref)(3),
             s = (0, puerts_1.$ref)(3),
-            e = this.wUf(i.Vertical);
+            e = this.RUf(i.Vertical);
         let o = void 0;
         return o = t ? t.GetUIItem() : this.RootUiComp, i.GetOutOfBottomBoundsType(o, r, s, e), i.Vertical ? 0 === (0, puerts_1.$unref)(r) : 0 === (0, puerts_1.$unref)(s)
     }
@@ -69,7 +69,7 @@ class UiNavigationScrollProxy {
         if (!this.ScrollView) return !0;
         var i = (0, puerts_1.$ref)(3),
             r = (0, puerts_1.$ref)(3),
-            s = this.wUf(this.ScrollView.Vertical);
+            s = this.RUf(this.ScrollView.Vertical);
         let e = void 0;
         return e = t ? t.GetUIItem() : this.RootUiComp, this.ScrollView.GetOutOfBottomBoundsType(e, i, r, s), this.ScrollView.Vertical ? 0 === (0, puerts_1.$unref)(i) : 0 === (0, puerts_1.$unref)(r)
     }
@@ -98,7 +98,7 @@ class UiNavigationScrollProxy {
         var i = this.ScrollView,
             r = (0, puerts_1.$ref)(3),
             s = (0, puerts_1.$ref)(3),
-            e = this.wUf(i.Vertical);
+            e = this.RUf(i.Vertical);
         let o = void 0;
         return o = t ? t.GetUIItem() : this.RootUiComp, i.GetOutOfBottomBoundsType(o, r, s, e), i.Vertical ? 0 === (0, puerts_1.$unref)(r) : 0 === (0, puerts_1.$unref)(s)
     }

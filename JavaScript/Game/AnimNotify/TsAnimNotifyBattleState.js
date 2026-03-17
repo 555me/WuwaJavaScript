@@ -11,7 +11,7 @@ class TsAnimNotifyBattleState extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(t, e) {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (t = (t?.CharacterActorComponent?.Entity).GetComponent(217), this.取消无敌) && t && t.RemoveTag(501201e3), !0
+        return t instanceof TsBaseCharacter_1.default && (t = (t?.CharacterActorComponent?.Entity).GetComponent(218), this.取消无敌) && t && t.RemoveTag(501201e3), !0
     }
     GetNotifyName() {
         return "设置战斗状态"

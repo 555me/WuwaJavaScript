@@ -37,23 +37,23 @@ class FurnitureModel extends ModelBase_1.ModelBase {
         for (const f of t) {
             var i = f.p6n;
             let e = n.get(i);
-            e || (e = new FurnitureAreaData_1.FurnitureAreaData, n.set(i, e)), e.SetAreaId(i), e.SetMapId(r), e.SetAtmosphere(f.ybf);
+            e || (e = new FurnitureAreaData_1.FurnitureAreaData, n.set(i, e)), e.SetAreaId(i), e.SetMapId(r), e.SetAtmosphere(f.nsf);
             var o = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(i);
             if (o) {
                 e.SetMaxAtmosphere(o.MaxAtmosphere);
                 for (const h of o.SlotEntityIds) e.CreateSceneSlotData(h)
             }
-            for (const l of f.Mbf) {
-                var u = l.Ebf,
-                    a = l.Ibf,
-                    s = l.Tbf;
+            for (const l of f.asf) {
+                var u = l.hsf,
+                    a = l.lsf,
+                    s = l._sf;
                 e.SetSlotPlacedData(u, -1, a);
                 for (let t = 0; t < s.length; t++) e.SetSlotPlacedData(u, t, s[t])
             }
-            this.a9g(i), this.FurnitureAreaDataMap.set(i, e)
+            this.hQg(i), this.FurnitureAreaDataMap.set(i, e)
         }
     }
-    a9g(t) {
+    hQg(t) {
         for (const e of ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfigListBySourceTypeAndGetWayId(0, t)) this.UnlockFurnitureIdSet.add(e.Id)
     }
     GetAreaData(t) {

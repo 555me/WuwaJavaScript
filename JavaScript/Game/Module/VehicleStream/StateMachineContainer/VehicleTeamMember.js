@@ -33,7 +33,7 @@ class VehicleTeamMember extends StateMachineContainer_1.StateMachineContainer {
         var v = Vector_1.Vector.Create(),
             D = (v.DeepCopy(u.RoadStartPoint), Vector_1.Vector.Create());
         D.DeepCopy(u.RoadEndPoint);
-        var V = ModelManager_1.ModelManager.CreatureModel.GetEntity(i).Entity.GetComponent(340);
+        var V = ModelManager_1.ModelManager.CreatureModel.GetEntity(i).Entity.GetComponent(342);
         this.eXt = new VehicleSmBlackBoard_1.VehicleSmBlackBoard(t, e, i, r, a, s, h, S, v, D, n, o, V, c, this.p5r)
     }
     get Type() {
@@ -74,7 +74,7 @@ class VehicleTeamMember extends StateMachineContainer_1.StateMachineContainer {
         }
     }
     OnTick(t, e, i) {
-        this.eXt.LastTickNum !== this.eXt.TickNum && (this.eXt.TimeSinceLastTick = 0, this.eXt.UpdateMoved = !1, this.yMf(), this.Lle.Update(e), this.eXt.UpdateMoved && this.oxm(t, e, i), this.eXt.LastTickNum = this.eXt.TickNum)
+        this.eXt.LastTickNum !== this.eXt.TickNum && (this.eXt.TimeSinceLastTick = 0, this.eXt.UpdateMoved = !1, this.BMf(), this.Lle.Update(e), this.eXt.UpdateMoved && this.oxm(t, e, i), this.eXt.LastTickNum = this.eXt.TickNum)
     }
     OnEnterPlayerRange() {
         this.eXt.IsInPlayerRange = !0, this.Lle.OnEnterPlayerRange(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "进入玩家感知范围", ["CreatureDataId", this.eXt.CreatureDataId])
@@ -84,7 +84,7 @@ class VehicleTeamMember extends StateMachineContainer_1.StateMachineContainer {
         for (const t of this.eXt.AudioHandleSet) this.eXt.StopAudio(t, !1);
         this.eXt.AudioHandleSet.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "离开玩家感知范围", ["CreatureDataId", this.eXt.CreatureDataId])
     }
-    yMf() {
+    BMf() {
         var t = this.eXt.RoadNetworkNavigationComponent;
         if (this.eXt.WaitingModelBuffer && t.HasModelBuffer()) return !0;
         this.eXt.WaitingModelBuffer = !1;

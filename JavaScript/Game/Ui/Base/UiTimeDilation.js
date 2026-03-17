@@ -63,7 +63,7 @@ class UiTimeDilation {
         UiTimeDilation.ajs = 1 !== e ? i : void 0, UiTimeDilation.Aur(e, i.Reason), UiTimeDilation.wur ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "界面时停被更高级别时停影响，实际未生效") : UiTimeDilation.GmSwitch ? ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(e * UiTimeDilation.djs) : e < MathUtils_1.MathUtils.KindaSmallNumber ? ControllerHolder_1.ControllerHolder.GameModeController.SetGamePaused(!0, "UiTimeDilation") : ControllerHolder_1.ControllerHolder.GameModeController.SetGamePaused(!1, "UiTimeDilation", e * UiTimeDilation.djs)
     }
     static SetGameTimeDilation(i) {
-        return Net_1.Net.IsServerConnected() || UiTimeDilation.AddWaitSetTimeDilationTag("ServerConnect"), UiTimeDilation.KWf() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "指定Plot层级,有需要等待设置时停的tag,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId], ["Tag", UiTimeDilation.vur]), UiTimeDilation.XWf(i), !1) : UiTimeDilation.Gur() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "有需要等待设置时停的tag,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId], ["Tag", UiTimeDilation.vur]), UiTimeDilation.cjs(i), !1) : UiTimeDilation.mjs(i)
+        return Net_1.Net.IsServerConnected() || UiTimeDilation.AddWaitSetTimeDilationTag("ServerConnect"), UiTimeDilation.XWf() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "指定Plot层级,有需要等待设置时停的tag,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId], ["Tag", UiTimeDilation.vur]), UiTimeDilation.YWf(i), !1) : UiTimeDilation.Gur() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "有需要等待设置时停的tag,不允许设置界面时停", ["触发界面", i.DebugName], ["界面Id", i.ViewId], ["Tag", UiTimeDilation.vur]), UiTimeDilation.cjs(i), !1) : UiTimeDilation.mjs(i)
     }
     static qur() {
         return ModelManager_1.ModelManager.GameModeModel.IsMulti
@@ -135,10 +135,10 @@ class UiTimeDilation {
     static RestoreSaveData() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "[CloseView]指定Plot层级关闭界面,还原数据快照,设置时停表现"), UiTimeDilation.fF_(), UiTimeDilation.ajs && UiTimeDilation.SetGameTimeDilation(UiTimeDilation.ajs)
     }
-    static KWf() {
+    static XWf() {
         return !!UiTimeDilation.mF_ && 0 < UiTimeDilation.mF_.WaitSetTimeDilationTagSet.size
     }
-    static XWf(i) {
+    static YWf(i) {
         !UiTimeDilation.mF_ || UiTimeDilation.mF_.CacheTimeDilationData && 1 !== UiTimeDilation.mF_.CacheTimeDilationData.TimeDilation || (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTimeDilation", 10, "指定Plot层级,缓存数据添加", ["触发界面", i.DebugName], ["界面Id", i.ViewId]), UiTimeDilation.Nur = i)
     }
 }(exports.UiTimeDilation = UiTimeDilation).Enable = !0, UiTimeDilation.sjs = !1, UiTimeDilation.kur = void 0, UiTimeDilation.wur = !1, UiTimeDilation.Nur = void 0, UiTimeDilation.ajs = void 0, UiTimeDilation.Sur = (i, e) => {

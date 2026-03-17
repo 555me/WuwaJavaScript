@@ -24,7 +24,7 @@ const Json_1 = require("../../../Core/Common/Json"),
     MapLogger_1 = require("./Misc/MapLogger");
 class MapModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.MDi = 0, this.EDi = void 0, this.SDi = void 0, this.yDi = void 0, this.IDi = void 0, this.TDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.Kpc = void 0, this.UDi = void 0, this.ADi = void 0, this.SSl = void 0, this.PDi = void 0, this.K4u = [], this.UnlockMapBlockIds = [], this.LastSafeLocation = Vector_1.Vector.Create(), this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, this.HonamiScanMarkInfo = new Map, this.Wcl = void 0, this.Qcl = void 0, this.MapLifeEventListenerTriggerMap = void 0, this.Qcc = [], this.Tj1 = new Set, this.of1 = new Map, this.rQd = void 0, this.LastHighLevelAreaInner = void 0, this.rAg = void 0, this.yW1 = new Map, this.SW1 = new TrimLru_1.TrimLru(3)
+        super(...arguments), this.MDi = 0, this.EDi = void 0, this.SDi = void 0, this.yDi = void 0, this.IDi = void 0, this.TDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.Kpc = void 0, this.UDi = void 0, this.ADi = void 0, this.SSl = void 0, this.PDi = void 0, this.K4u = [], this.UnlockMapBlockIds = [], this.LastSafeLocation = Vector_1.Vector.Create(), this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, this.HonamiScanMarkInfo = new Map, this.Wcl = void 0, this.Qcl = void 0, this.MapLifeEventListenerTriggerMap = void 0, this.Qcc = [], this.Tj1 = new Set, this.of1 = new Map, this.rQd = void 0, this.LastHighLevelAreaInner = void 0, this.hAg = void 0, this.yW1 = new Map, this.SW1 = new TrimLru_1.TrimLru(3)
     }
     get LastHighLevelArea() {
         return this.LastHighLevelAreaInner
@@ -33,13 +33,13 @@ class MapModel extends ModelBase_1.ModelBase {
         this.LastHighLevelAreaInner = e
     }
     OnInit() {
-        return this.EDi = new Map, this.LDi = new Map, this.Nhl = new Map, this.DDi = new Map, this.ADi = new Map, this.SSl = new Set, this.UDi = new Map, this.TDi = new Map, this.SDi = new Map, this.yDi = new Map, this.IDi = new Map, this.PDi = new Map, this.MapLifeEventListenerTriggerMap = new Map, this.Wcl = new Map, this.Qcl = new Map, this.UnlockMapBlockIds = [], this.of1 = new Map, this.rQd = new Map, this.rAg = new Map, this.rAg.set(1, new Set), this.rAg.set(2, new Set), this.InitTeleportMarkQueryCache(), !0
+        return this.EDi = new Map, this.LDi = new Map, this.Nhl = new Map, this.DDi = new Map, this.ADi = new Map, this.SSl = new Set, this.UDi = new Map, this.TDi = new Map, this.SDi = new Map, this.yDi = new Map, this.IDi = new Map, this.PDi = new Map, this.MapLifeEventListenerTriggerMap = new Map, this.Wcl = new Map, this.Qcl = new Map, this.UnlockMapBlockIds = [], this.of1 = new Map, this.rQd = new Map, this.hAg = new Map, this.hAg.set(1, new Set), this.hAg.set(2, new Set), this.InitTeleportMarkQueryCache(), !0
     }
     OnChangeMode() {
         return ModelManager_1.ModelManager.TrackModel.ClearTrackData(), ModelManager_1.ModelManager.MapModel.SetCurTrackMark(void 0), !0
     }
     OnClear() {
-        return this.EDi.clear(), this.LDi.clear(), this.Nhl.clear(), this.DDi.clear(), this.ADi.clear(), this.SSl.clear(), this.SDi.clear(), this.yDi.clear(), this.IDi.clear(), this.PDi.clear(), this.Wcl.clear(), this.Qcl.clear(), this.of1.clear(), this.rQd.clear(), this.rAg.clear(), this.EDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.ADi = void 0, this.SSl = void 0, this.Kpc = void 0, this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, !(this.rAg = void 0)
+        return this.EDi.clear(), this.LDi.clear(), this.Nhl.clear(), this.DDi.clear(), this.ADi.clear(), this.SSl.clear(), this.SDi.clear(), this.yDi.clear(), this.IDi.clear(), this.PDi.clear(), this.Wcl.clear(), this.Qcl.clear(), this.of1.clear(), this.rQd.clear(), this.hAg.clear(), this.EDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.ADi = void 0, this.SSl = void 0, this.Kpc = void 0, this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, !(this.hAg = void 0)
     }
     GetUnlockedTeleportMap() {
         return this.LDi
@@ -182,20 +182,20 @@ class MapModel extends ModelBase_1.ModelBase {
         this.UDi.clear(), this.PDi.clear();
         var e = this.EDi.get(12),
             r = this.EDi.get(7),
-            t = this._Cf();
-        this.EDi?.clear(), this.TDi?.clear(), this.Vlh(12, e), this.Vlh(7, r), this.uCf(t)
+            t = this.TCf();
+        this.EDi?.clear(), this.TDi?.clear(), this.Vlh(12, e), this.Vlh(7, r), this.bCf(t)
     }
     Vlh(e, r) {
         r && (this.EDi?.set(e, r), r.forEach(e => {
             this.TDi?.set(e.MarkId, e)
         }))
     }
-    uCf(e) {
+    bCf(e) {
         for (var [r, t] of e) this.EDi?.set(r, t), t.forEach(e => {
             this.TDi?.set(e.MarkId, e)
         })
     }
-    _Cf() {
+    TCf() {
         var e = new Map,
             r = this.EDi?.get(36);
         return r && e.set(36, r), (r = this.EDi?.get(37)) && e.set(37, r), (r = this.EDi?.get(38)) && e.set(38, r), e
@@ -258,7 +258,7 @@ class MapModel extends ModelBase_1.ModelBase {
     bDi(e) {
         var r = e.ShowCondition,
             e = e.MarkId;
-        return r < 0 ? this.GetMarkExtraShowState(e).IsShow : 0 === r || this.IsMarkUnlockedByServer(e)
+        return r < 0 ? this.GetMarkExtraShowState(e).ShowFlag !== Protocol_1.Aki.Protocol.U5s.Proto_Hide : 0 === r || this.IsMarkUnlockedByServer(e)
     }
     RemoveMapMark(e, r) {
         var t;
@@ -311,10 +311,15 @@ class MapModel extends ModelBase_1.ModelBase {
         }
     }
     CheckTeleportUnlocked(e) {
-        return this.LDi.get(e)
+        var r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
+        return r && 0 !== r.InstanceDungeonId ? this.IsInstanceTeleportUnlock(e) : this.LDi.get(e)
     }
     IsTeleportLocked(e) {
         return ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(e).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable || !ModelManager_1.ModelManager.MapModel.CheckTeleportUnlocked(e)
+    }
+    IsInstanceTeleportUnlock(e) {
+        var r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
+        return !(!r || 0 === r.InstanceDungeonId || !ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) || void 0 === (r = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e)) || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.EntityConfigId)) || -3775711 !== e.Entity?.GetComponent(144)?.StateTagId)
     }
     GetAllUnlockedFogs() {
         return this.Nhl
@@ -340,12 +345,12 @@ class MapModel extends ModelBase_1.ModelBase {
     CheckAreasUnlocked(e, r = !0) {
         return !(0 !== e || !r) || (this.DDi.get(e) ?? !1)
     }
-    CheckFogUnlocked(e) {
-        return 0 === e || (this.Nhl.get(e) ?? !1)
+    CheckFogUnlocked(e, r) {
+        return 0 === e || (r && !ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(r) ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(r)?.IsFogFullUnlock ?? !1 : this.Nhl.get(e) ?? !1)
     }
     IsMarkFogUnlock(e) {
         e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-        return void 0 !== e && (1 === e.FogShow || ModelManager_1.ModelManager.MapModel.CheckFogUnlocked(e?.FogHide))
+        return void 0 !== e && (1 === e.FogShow || this.CheckFogUnlocked(e?.FogHide, e.RelativeDungeonId))
     }
     SetUnlockMultiMapIds(e) {
         this.K4u = e
@@ -402,24 +407,22 @@ class MapModel extends ModelBase_1.ModelBase {
     IsInUnopenedAreaPullback() {
         return !!ModelManager_1.ModelManager.GameModeModel.WorldDone && !ModelManager_1.ModelManager.GameModeModel.IsTeleport && !!ModelManager_1.ModelManager.MapModel.CurrentInWorld && UnopenedAreaController_1.UnopenedAreaController.CheckInPullback()
     }
-    SetMarkExtraShowState(e, r, t, i) {
+    SetMarkExtraShowState(e, r, t) {
         return this.UDi.set(e, {
             Id: e,
-            IsShow: r,
-            NeedFocus: t,
-            ShowFlag: i
-        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemShowStateChange, e), t
+            NeedFocus: r,
+            ShowFlag: t
+        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemShowStateChange, e), r
     }
     GetMarkExtraShowState(e) {
         let r = this.UDi.get(e);
         void 0 === r && (r = {
             Id: e,
-            IsShow: !1,
             NeedFocus: !1,
-            ShowFlag: Protocol_1.Aki.Protocol.U5s.Proto_ShowNormal
+            ShowFlag: Protocol_1.Aki.Protocol.U5s.Proto_Hide
         });
         var t = this.GetMarkTypeByMarkId(e);
-        return void 0 !== t && this.IsMarkForbidGravityTeleport(e, t) && (r.ShowFlag = Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable), 201512 === e && (t = this.UDi.get(201513)) && t.IsShow && (r.IsShow = !1, r.ShowFlag = Protocol_1.Aki.Protocol.U5s.Proto_Hide), r
+        return void 0 !== t && this.IsMarkForbidGravityTeleport(e, t) && (r.ShowFlag = Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable), r
     }
     IsMarkForbidGravityTeleport(e, r) {
         var t = this.GetMarkMapConfigId(e, r);
@@ -740,17 +743,17 @@ class MapModel extends ModelBase_1.ModelBase {
         this.HonamiScanMarkInfo.clear()
     }
     UpdateExtraUiMarkTypeVisible(e, r, t) {
-        t ? this.rAg?.get(e)?.add(r) : this.rAg?.get(e)?.delete(r)
+        t ? this.hAg?.get(e)?.add(r) : this.hAg?.get(e)?.delete(r)
     }
     HasExtraUiMarkType(e) {
-        e = this.rAg?.get(e);
+        e = this.hAg?.get(e);
         return !!e && 0 < e.size
     }
     IsExtraUiMarkTypeVisible(e, r) {
-        return this.rAg?.get(e)?.has(r) ?? !1
+        return this.hAg?.get(e)?.has(r) ?? !1
     }
     ClearExtraUiMarkType(e) {
-        this.rAg?.get(e)?.clear()
+        this.hAg?.get(e)?.clear()
     }
 }
 exports.MapModel = MapModel;

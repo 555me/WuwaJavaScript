@@ -47,7 +47,7 @@ class DrinksShowView extends UiViewBase_1.UiViewBase {
             EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.djo), UiLayer_1.UiLayer.SetShowMaskLayer("DrinksShowView", !1);
             const r = ModelManager_1.ModelManager.DrinksModel.GetSceneController();
             r.OnEndingPlotBegin(), this.CloseMe()
-        }, this.pXf = () => new DrinksShowTasteItem, this.lyt = () => {
+        }, this.vXf = () => new DrinksShowTasteItem, this.lyt = () => {
             this.CloseMe()
         }
     }
@@ -76,7 +76,7 @@ class DrinksShowView extends UiViewBase_1.UiViewBase {
         this.NeedRemove && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.djo)
     }
     OnStart() {
-        this.TZl = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(9)), this.lqe.SetCloseBtnActive(!this.TZl.IsGamePlay), this.lqe.SetCloseCallBack(this.lyt), this.GetItem(11)?.SetUIActive(this.TZl.IsGamePlay), this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.pXf), this.Refresh()
+        this.TZl = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(9)), this.lqe.SetCloseBtnActive(!this.TZl.IsGamePlay), this.lqe.SetCloseCallBack(this.lyt), this.GetItem(11)?.SetUIActive(this.TZl.IsGamePlay), this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.vXf), this.Refresh()
     }
     OnBeforeShow() {
         UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()

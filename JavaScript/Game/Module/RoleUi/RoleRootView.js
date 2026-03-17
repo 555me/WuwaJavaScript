@@ -45,6 +45,7 @@ const puerts_1 = require("puerts"),
     UiCameraManager_1 = require("../UiCamera/UiCameraManager"),
     UiCameraAnimationManager_1 = require("../UiCameraAnimation/UiCameraAnimationManager"),
     UiSceneManager_1 = require("../UiComponent/UiSceneManager"),
+    UiSceneUtils_1 = require("../UiComponent/UiSceneUtils"),
     RoleBackgroundMusicSwitchItem_1 = require("./Component/RoleBackgroundMusicSwitchItem"),
     RoleListComponent_1 = require("./Component/RoleListComponent"),
     RoleDefine_1 = require("./RoleDefine"),
@@ -68,8 +69,17 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
             })
         }, this.CanToggleChange = (e, t) => {
             return !!t || (this.Ckd(e) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_RoleInformalTrialTips_Text"), !1) : !!Info_1.Info.IsInGamepad() || (t = CommonParamById_1.configCommonParamById.GetIntConfig("panel_interval_time"), !this.L6e) || Time_1.Time.Now - this.L6e >= t)
+        }, this.lmC = e => {
+            if (1 === this.d1o.Source) {
+                var t = this.d1o.GetCurSelectRoleId(),
+                    t = ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(t);
+                if (!t) return !1;
+                if (t.WeaponConflict && 4 === this.TabDataList[e].Id || t.PhantomConflict && 5 === this.TabDataList[e].Id) return !0
+            }
+            return !1
         }, this.R6e = (e, t) => {
-            return new RoleTabItem_1.RoleTabItem
+            var i = new RoleTabItem_1.RoleTabItem;
+            return i.IsConflict = this.lmC, i
         }, this.pqe = e => {
             this.nmo++, this.L6e = Time_1.Time.Now;
             var t = this.TabDataList[e],
@@ -91,7 +101,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
             e = this.TabDataList[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         }, this.CloseClick = () => {
-            this.CloseMe()
+            1 === this.d1o.Source && this.RIC(), this.CloseMe()
         }, this.OnInternalViewQuit = () => {
             this.d1o.RoleViewState = 0, this._Vi(), this.TabComponent.ShowItem()
         }, this.OnInternalViewEnter = () => {
@@ -117,7 +127,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
         }, this.mmo = e => {
             var t;
             this.Z0l(e.ViewName) && (e = UiCameraManager_1.UiCameraManager.Get(), this.A8i = e.AddUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent, !1), e = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetDefaultRoleCameraConfig(), this.A8i.InitDataByConfig(e), this.A8i.SetNeedFloorReflection(!0), this.U8i = this.P8i(), this.U8i ? (t = (e = this.dmo).D_K2_GetActorLocation(), e = (e.Model?.CheckGetComponent(13)).RoleConfigId, e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).RoleBody, e = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraOffsetConfig(e), this.A8i.UpdateData(t, e.镜头浮动最大高度, e.镜头浮动最低高度, e.镜头浮动最长臂长, e.镜头浮动最短臂长), this.A8i.Activate(), this.A8i.ResumeTick()) : TimerSystem_1.TimerSystem.Next(() => {
-                UiSceneManager_1.UiSceneManager.SetSceneFloorReflection(!1, !1)
+                UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!1, !1)
             }))
         }, this.Cmo = e => {
             this.GetItem(2).SetUIActive(e)
@@ -182,17 +192,30 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange, this.S9d)
     }
     async OnBeforeStartAsync() {
-        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem, RenderUtil_1.RenderUtil.BeginPSOSyncMode(), this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(), this.d1o), this.RoleBackgroundMusicSwitchItem.CreateByActorAsync(this.GetItem(9).GetOwner()), this.Yug()]), this.InitTabComponent(), this.d1o.RoleViewState = 0, this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui", this.dmo), this.rmo = this.d1o.GetCurSelectTabName(), this.RefreshRoleSystemModeUiParam())
+        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem, RenderUtil_1.RenderUtil.BeginPSOSyncMode(), this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(), this.d1o), this.RoleBackgroundMusicSwitchItem.CreateByActorAsync(this.GetItem(9).GetOwner()), this.zug()]), this.InitTabComponent(), this.d1o.RoleViewState = 0, this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui", this.dmo), this.rmo = this.d1o.GetCurSelectTabName(), this.RefreshRoleSystemModeUiParam())
     }
-    async Yug() {
-        if (1 === this.d1o.GetRoleSystemMode()) {
-            var e = [];
-            for (const t of this.d1o.GetRoleIdList()) RoleUtils_1.RoleUtils.IsTrialRole(t) && e.push(t);
-            0 < e.length && await ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(e)
+    async zug() {
+        var e = [];
+        for (const t of this.d1o.GetRoleIdList()) RoleUtils_1.RoleUtils.IsTrialRole(t) && e.push(t);
+        0 < e.length && await ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(e), 1 === this.d1o.Source && this.LIC(e)
+    }
+    LIC(e) {
+        for (const s of e) {
+            var t, i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s);
+            i ? (t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(s).ParentId, t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), i.GetResonanceData().CopyFrom(t.GetResonanceData())) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 71, "角色数据不存在", ["角色Id", s])
+        }
+    }
+    RIC() {
+        var e = [];
+        for (const i of this.d1o.GetRoleIdList()) RoleUtils_1.RoleUtils.IsTrialRole(i) && e.push(i);
+        for (const s of e) {
+            var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s);
+            t ? t.GetResonanceData().Clear() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 71, "角色数据不存在", ["角色Id", s])
         }
     }
     ADn() {
-        this.RDn && (this.RDn = !1, this.dmo || (this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1)), this.LoadFloorEffect(), (this.dmo.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase"))
+        var e;
+        this.RDn ? (this.RDn = !1, this.dmo || (this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1)), this.LoadFloorEffect(), (this.dmo.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase")) : (e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()) && (this.dmo = e)
     }
     OnHandleLoadScene() {
         this.ADn()

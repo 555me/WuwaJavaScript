@@ -13,6 +13,7 @@ const AiStateMachineAction_1 = require("./Action/AiStateMachineAction"),
     AiStateMachineActionResetPart_1 = require("./Action/AiStateMachineActionResetPart"),
     AiStateMachineActionResetStatus_1 = require("./Action/AiStateMachineActionResetStatus"),
     AiStateMachineActionSendGameplayEvent_1 = require("./Action/AiStateMachineActionSendGameplayEvent"),
+    AiStateMachineActionSetRageFullAttribute_1 = require("./Action/AiStateMachineActionSetRageFullAttribute"),
     AiStateMachineActionStopMontage_1 = require("./Action/AiStateMachineActionStopMontage"),
     AiStateMachineCondition_1 = require("./Condition/AiStateMachineCondition"),
     AiStateMachineConditionAnd_1 = require("./Condition/AiStateMachineConditionAnd"),
@@ -191,6 +192,9 @@ error:` + t)
                     break;
                 case 104:
                     t = new AiStateMachineActionSendGameplayEvent_1.AiStateMachineActionSendGameplayEvent(i, e);
+                    break;
+                case 19:
+                    t = new AiStateMachineActionSetRageFullAttribute_1.AiStateMachineActionSetRageFullAttribute(i, e);
                     break;
                 default:
                     t = new AiStateMachineAction_1.AiStateMachineAction(i, e)

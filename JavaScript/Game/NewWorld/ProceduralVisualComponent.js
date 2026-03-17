@@ -22,20 +22,20 @@ const EntityComponent_1 = require("../../Core/Entity/EntityComponent"),
     DEFAULT_ROTATION_LERP_SPEED = .1;
 let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVisualComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Lo = void 0, this.Hte = void 0, this.CUf = Vector_1.Vector.Create(1, 0, 0)
+        super(...arguments), this.Lo = void 0, this.Hte = void 0, this.pUf = Vector_1.Vector.Create(1, 0, 0)
     }
     OnInitData(t) {
         t = t.GetParam(ProceduralVisualComponent_1)[0];
         return this.Lo = t, !!this.Lo
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(214), !!this.Hte && (this.CUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
+        return this.Hte = this.Entity.GetComponent(215), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
     }
     OnTick(t) {
         if (this.Lo)
-            for (const e of this.Lo.Configs) e.Type === IComponent_1.EProceduralVisualType.LookAt && this.$af(t, e)
+            for (const e of this.Lo.Configs) e.Type === IComponent_1.EProceduralVisualType.LookAt && this.shf(t, e)
     }
-    $af(r, i) {
+    shf(r, i) {
         if (this.Hte && i) {
             var n = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition, this.Hte?.Owner),
                 s = i.RotateNode;
@@ -46,7 +46,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                 s = Rotator_1.Rotator.Create();
                 if (!n) {
                     n = Rotator_1.Rotator.Create();
-                    this.CUf.Rotation(n), o !== this.Hte.Owner && this.CUf.DeepCopy(this.Hte.ActorForwardProxy);
+                    this.pUf.Rotation(n), o !== this.Hte.Owner && this.pUf.DeepCopy(this.Hte.ActorForwardProxy);
                     const l = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
                     return l.Equals2(n) ? void 0 : (MathUtils_1.MathUtils.RotatorInterpConstantTo(l, n, r, t, s), void o.K2_SetActorRotation(s.ToUeRotator(), !0))
                 }
@@ -69,5 +69,5 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
         }
     }
 };
-ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(343)], ProceduralVisualComponent), exports.ProceduralVisualComponent = ProceduralVisualComponent;
+ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(345)], ProceduralVisualComponent), exports.ProceduralVisualComponent = ProceduralVisualComponent;
 //# sourceMappingURL=ProceduralVisualComponent.js.map

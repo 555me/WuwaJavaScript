@@ -9,6 +9,7 @@ const UE = require("ue"),
     BirthDayByItemId_1 = require("../../../../Core/Define/ConfigQuery/BirthDayByItemId"),
     PhoneMessageAttachmentById_1 = require("../../../../Core/Define/ConfigQuery/PhoneMessageAttachmentById"),
     ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
+    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -40,22 +41,22 @@ class SelfChatGridData {
 exports.SelfChatGridData = SelfChatGridData;
 class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.cWf = [], this.dWf = [], this.Klf = void 0, this.Qlf = void 0, this.ung = 0, this.cng = 0, this.dng = 0, this.mng = 0, this.OnOptionItemClickDelegate = void 0, this.RefreshChatDialogShow = () => {
+        super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.dWf = [], this.mWf = [], this.l1f = void 0, this.h1f = void 0, this.cng = 0, this.dng = 0, this.mng = 0, this.fng = 0, this.OnOptionItemClickDelegate = void 0, this.RefreshChatDialogShow = () => {
             var t = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId,
                 t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(t);
             t && (t = t.BgPath, this.SetSpriteByPath(t, this.GetSprite(10), !1))
-        }, this.MTg = () => {
+        }, this.ETg = () => {
             var t = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
             t && (this.PhoneMsgChatData.SpeakerName = t, this.GetText(2).SetText(t))
-        }, this.mWf = () => {
+        }, this.fWf = () => {
             var t = new PhoneMsgEmojiItem_1.PhoneMsgEmojiItem;
-            return t.OnClickDelegate = this.fWf, t
-        }, this.gWf = () => {
+            return t.OnClickDelegate = this.gWf, t
+        }, this.CWf = () => {
             var t = new PhoneMsgPhraseItem_1.PhoneMsgPhraseItem;
-            return t.OnClickDelegate = this.fWf, t
-        }, this.fWf = t => {
+            return t.OnClickDelegate = this.gWf, t
+        }, this.gWf = t => {
             this.OnOptionItemClickDelegate?.(this.GridIndex, t)
-        }, this.Blf = () => {
+        }, this.Ylf = () => {
             var t = this.PhoneMsgChatData?.ContentNum ?? 0;
             t <= 0 || ControllerHolder_1.ControllerHolder.PhoneMsgController.OpenAttachmentImgView(t)
         }
@@ -83,19 +84,19 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
             [18, UE.UIItem],
             [19, UE.UIItem]
         ], this.BtnBindInfo = [
-            [8, this.Blf]
+            [8, this.Ylf]
         ]
     }
     OnStart() {
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var t = this.GetText(4),
             e = this.GetText(2),
-            t = (t.bGameRichText = !0, t.richText = !0, e.bGameRichText = !0, e.richText = !0, this.Qlf = new GenericLayout_1.GenericLayout(this.GetLayoutBase(17), this.mWf), this.Klf = new GenericLayout_1.GenericLayout(this.GetLayoutBase(13), this.gWf), this.GetItem(19)),
-            e = (this.ung = t.Alpha, this.cng = t.GetAnchorOffsetY(), this.GetItem(15));
-        this.dng = e.Alpha, this.mng = e.GetStretchBottom(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.RefreshChatDialogShow), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.MTg)
+            t = (t.bGameRichText = !0, t.richText = !0, e.bGameRichText = !0, e.richText = !0, this.h1f = new GenericLayout_1.GenericLayout(this.GetLayoutBase(17), this.fWf), this.l1f = new GenericLayout_1.GenericLayout(this.GetLayoutBase(13), this.CWf), this.GetItem(19)),
+            e = (this.cng = t.Alpha, this.dng = t.GetAnchorOffsetY(), this.GetItem(15));
+        this.mng = e.Alpha, this.fng = e.GetStretchBottom(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.RefreshChatDialogShow), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.ETg)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.RefreshChatDialogShow), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.MTg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.RefreshChatDialogShow), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.ETg)
     }
     Refresh(t) {
         this.PhoneMsgChatData = t, this.UpdateOptionData(), this.RefreshDisplayItem(), this.ResetTextOptionAnimItem(), this.ResetEmojiOptionAnimItem(), this.RefreshTimeText(), this.RefreshSpeakerInfo(), this.RefreshChatContent(), this.RefreshChatDialogShow()
@@ -103,8 +104,8 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     UpdateOptionData() {
         var t = this.PhoneMsgChatData.TalkItem.Options;
         if (t && 0 !== t.length) {
-            this.cWf.length = 0, this.dWf.length = 0;
-            for (const e of t) e.TypeParams ? "PhoneMessageEmoji" === e.TypeParams.Type && this.dWf.push(e.TypeParams.EmojiId ?? 0) : this.cWf.push(PublicUtil_1.PublicUtil.GetFlowConfigLocalText(e.TidTalkOption) ?? "")
+            this.dWf.length = 0, this.mWf.length = 0;
+            for (const e of t) e.TypeParams ? "PhoneMessageEmoji" === e.TypeParams.Type && this.mWf.push(e.TypeParams.EmojiId ?? 0) : this.dWf.push(PublicUtil_1.PublicUtil.GetFlowConfigLocalText(e.TidTalkOption) ?? "")
         }
     }
     RefreshTimeText() {
@@ -131,10 +132,10 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
                 this.SetTextureByPath(t.Thumbnail, this.GetTexture(9));
                 break;
             case 8:
-                this.Klf.RefreshByData(this.cWf);
+                this.l1f.RefreshByData(this.dWf);
                 break;
             case 9:
-                this.Qlf.RefreshByData(this.dWf)
+                this.h1f.RefreshByData(this.mWf)
         }
     }
     RefreshDisplayItem() {
@@ -160,11 +161,11 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     async PlayChatContentAnimationAsync(t = !1) {
         this.GetItem(5).SetUIActive(!1);
         var e = new CustomPromise_1.CustomPromise;
-        await this.LevelSequencePlayer.PlaySequenceAsync(this.GetChatContentSequenceName(t), e), await this.PlayRedDotAnimationAsync(), Info_1.Info.IsInGamepad() && !t && this.Xug()
+        await this.LevelSequencePlayer.PlaySequenceAsync(this.GetChatContentSequenceName(t), e), await this.PlayRedDotAnimationAsync(), Info_1.Info.IsInGamepad() && !t && this.Yug()
     }
-    Xug() {
+    Yug() {
         var t, e = this.PhoneMsgChatData.ContentType;
-        8 === e ? (t = this.Klf.GetLayoutItemList()[0]) && (t = t.GetRootItem(), t = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetNoneTagNavigateItemByUiItem(t)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0) : 9 === e && (t = this.Qlf.GetLayoutItemList()[0]) && (e = t.GetRootItem(), t = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetNoneTagNavigateItemByUiItem(e)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0)
+        8 === e ? (t = this.l1f.GetLayoutItemList()[0]) && (t = t.GetRootItem(), t = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetNoneTagNavigateItemByUiItem(t)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0) : 9 === e && (t = this.h1f.GetLayoutItemList()[0]) && (e = t.GetRootItem(), t = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetNoneTagNavigateItemByUiItem(e)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0)
     }
     StopChatContentAnimation(t = !1) {
         t = this.GetChatContentSequenceName(t);
@@ -199,11 +200,11 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     }
     ResetTextOptionAnimItem() {
         var t = this.GetItem(19);
-        t.SetAlpha(this.ung), t.SetAnchorOffsetY(this.cng)
+        t.SetAlpha(this.cng), t.SetAnchorOffsetY(this.dng)
     }
     ResetEmojiOptionAnimItem() {
         var t = this.GetItem(15);
-        t.SetAlpha(this.dng), t.SetStretchBottom(this.mng)
+        t.SetAlpha(this.mng), t.SetStretchBottom(this.fng)
     }
 }
 exports.PhoneMsgSelfChatItem = PhoneMsgSelfChatItem;
@@ -215,7 +216,7 @@ class OtherChatGridData {
 exports.OtherChatGridData = OtherChatGridData;
 class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.Blf = () => {
+        super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.Ylf = () => {
             var t = this.PhoneMsgChatData?.ContentNum ?? 0;
             t <= 0 || ControllerHolder_1.ControllerHolder.PhoneMsgController.OpenAttachmentImgView(t)
         }
@@ -234,7 +235,7 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
             [9, UE.UITexture],
             [10, UE.UISprite]
         ], this.BtnBindInfo = [
-            [8, this.Blf]
+            [8, this.Ylf]
         ]
     }
     OnStart() {
@@ -245,6 +246,18 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
     }
     Refresh(t) {
         this.PhoneMsgChatData = t, this.RefreshDisplayItem(), this.RefreshTimeText(), this.RefreshSpeakerInfo(), this.RefreshChatContent()
+    }
+    GetChatContent() {
+        return this.PhoneMsgChatData.ContentStr
+    }
+    GetChatContentNum() {
+        return this.PhoneMsgChatData.ContentStr.length
+    }
+    GetScrollWaitTimeType() {
+        return this.PhoneMsgChatData.ScrollWaitTimeType
+    }
+    GetScrollWaitTime() {
+        return this.PhoneMsgChatData.ScrollWaitTime
     }
     RefreshDisplayItem() {
         var t = this.PhoneMsgChatData.ContentType;
@@ -282,8 +295,14 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
     async PlayInputtingAnimationAsync() {
         this.GetItem(7).SetUIActive(!0), this.HideAllItemsExceptInputtingItem(), await this.LevelSequencePlayer.PlaySequenceAsync("Send_Text_1", new CustomPromise_1.CustomPromise)
     }
+    async PlayInputtingAnimationAsyncNew(t) {
+        this.GetItem(7).SetUIActive(!0), this.HideAllItemsExceptInputtingItem(), this.LevelSequencePlayer.PlaySequencePurely("Send_Text_1"), await TimerSystem_1.GameplayTimerSystem.Wait(t)
+    }
     StopInputtingAnimation() {
         this.LevelSequencePlayer.StopSequenceByKey("Send_Text_1", !1, !0)
+    }
+    StopInputtingAnimationNew() {
+        this.LevelSequencePlayer.StopSequenceByKey("Dot_Loop", !1, !0)
     }
     GetChatContentSequenceName() {
         switch (this.PhoneMsgChatData.ContentType) {
@@ -323,7 +342,7 @@ class TipsChatGridData {
 exports.TipsChatGridData = TipsChatGridData;
 class TipsChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.xlf = void 0, this.SPe = void 0
+        super(...arguments), this.Xlf = void 0, this.SPe = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -339,8 +358,8 @@ class TipsChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         t.bGameRichText = !0, t.richText = !0, e.bGameRichText = !0, e.richText = !0
     }
     Refresh(t) {
-        this.xlf = t;
-        this.GetItem(0).SetUIActive(!0), this.GetText(1).SetUIActive(!0), this.GetText(2).SetUIActive(!1), this.GetText(1).SetText(this.xlf.ContentStr)
+        this.Xlf = t;
+        this.GetItem(0).SetUIActive(!0), this.GetText(1).SetUIActive(!0), this.GetText(2).SetUIActive(!1), this.GetText(1).SetText(this.Xlf.ContentStr)
     }
     async PlayTipsAnimationAsync() {
         var t = new CustomPromise_1.CustomPromise;
@@ -359,9 +378,9 @@ class TaskChatGridData {
 exports.TaskChatGridData = TaskChatGridData;
 class TaskChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.xlf = void 0, this.qlf = void 0, this.SPe = void 0, this.Olf = () => {
+        super(...arguments), this.Xlf = void 0, this.Jlf = void 0, this.SPe = void 0, this.Zlf = () => {
             var t, e;
-            this.qlf && this.xlf && (UiManager_1.UiManager.OpenView("QuestView", this.qlf.Id), t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.xlf.ShortMessageId), (e = new LogReportDefine_1.OnJumpInShortMessageLogEvent).i_id = this.qlf.Id, e.i_type = this.xlf.IsGroupChat ? 1 : 2, e.i_role_id = t.WhichChat, e.l_received_time = this.xlf.UnLockTime.low ?? 0, e.i_trigger_type = 1, e.i_config_id = this.qlf.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
+            this.Jlf && this.Xlf && (UiManager_1.UiManager.OpenView("QuestView", this.Jlf.Id), t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.Xlf.ShortMessageId), (e = new LogReportDefine_1.OnJumpInShortMessageLogEvent).i_id = this.Jlf.Id, e.i_type = this.Xlf.IsGroupChat ? 1 : 2, e.i_role_id = t.WhichChat, e.l_received_time = this.Xlf.UnLockTime.low ?? 0, e.i_trigger_type = 1, e.i_config_id = this.Jlf.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
         }
     }
     OnRegisterComponent() {
@@ -373,7 +392,7 @@ class TaskChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             [4, UE.UIButtonComponent],
             [5, UE.UISprite]
         ], this.BtnBindInfo = [
-            [4, this.Olf]
+            [4, this.Zlf]
         ]
     }
     OnStart() {
@@ -381,11 +400,11 @@ class TaskChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     }
     Refresh(t) {
         var e;
-        this.xlf = t, this.qlf = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(t.QuestId), this.qlf && (this.Glf(), e = 3 === (t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t.QuestId)), t = 2 === t, this.GetButton(4).SetSelfInteractive(t), this.GetSprite(5).SetUIActive(e), e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Message_QuestCompleted") : t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Message_QuestAccepted") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Message_QuestNotAccepted"))
+        this.Xlf = t, this.Jlf = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(t.QuestId), this.Jlf && (this.e1f(), e = 3 === (t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t.QuestId)), t = 2 === t, this.GetButton(4).SetSelfInteractive(t), this.GetSprite(5).SetUIActive(e), e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Message_QuestCompleted") : t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Message_QuestAccepted") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Message_QuestNotAccepted"))
     }
-    Glf() {
+    e1f() {
         var t;
-        this.qlf && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.qlf.TidName), t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(this.qlf.Type)) && (t = QuestUtil_1.QuestUtil.GetQuestMarkId(t.MainId, this.qlf.Id) ?? 0, t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(t), this.SetSpriteByPath(t, this.GetSprite(1), !1))
+        this.Jlf && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Jlf.TidName), t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(this.Jlf.Type)) && (t = QuestUtil_1.QuestUtil.GetQuestMarkId(t.MainId, this.Jlf.Id) ?? 0, t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(t), this.SetSpriteByPath(t, this.GetSprite(1), !1))
     }
     async PlayTaskAnimationAsync() {
         var t = new CustomPromise_1.CustomPromise;
@@ -404,9 +423,9 @@ class BirthdayChatGridData {
 exports.BirthdayChatGridData = BirthdayChatGridData;
 class BirthdayChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.xlf = void 0, this.SPe = void 0, this.oxg = new Map, this.Olf = () => {
-            var t, e = this.xlf.BirthdayCardItemId;
-            e && (ControllerHolder_1.ControllerHolder.BirthdayController.UseBirthdayItem(e), e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.xlf.ShortMessageId), (t = new LogReportDefine_1.OnJumpInShortMessageLogEvent).i_id = this.xlf.ShortMessageId, t.i_type = this.xlf.IsGroupChat ? 1 : 2, t.i_role_id = e.WhichChat, t.l_received_time = ModelManager_1.ModelManager.PhoneMsgModel.GetPhoneMsgShortMsgDataByShortMsgId(this.xlf.ShortMessageId)?.UnLockTime.low ?? 0, t.i_trigger_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
+        super(...arguments), this.Xlf = void 0, this.SPe = void 0, this._xg = new Map, this.Zlf = () => {
+            var t, e = this.Xlf.BirthdayCardItemId;
+            e && (ControllerHolder_1.ControllerHolder.BirthdayController.UseBirthdayItem(e), e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.Xlf.ShortMessageId), (t = new LogReportDefine_1.OnJumpInShortMessageLogEvent).i_id = this.Xlf.ShortMessageId, t.i_type = this.Xlf.IsGroupChat ? 1 : 2, t.i_role_id = e.WhichChat, t.l_received_time = ModelManager_1.ModelManager.PhoneMsgModel.GetPhoneMsgShortMsgDataByShortMsgId(this.Xlf.ShortMessageId)?.UnLockTime.low ?? 0, t.i_trigger_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
         }
     }
     OnRegisterComponent() {
@@ -420,7 +439,7 @@ class BirthdayChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             [6, UE.UITextureTransitionComponent],
             [7, UE.UITextureTransitionComponent]
         ], this.BtnBindInfo = [
-            [3, this.Olf]
+            [3, this.Zlf]
         ]
     }
     OnStart() {
@@ -428,11 +447,11 @@ class BirthdayChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     }
     Refresh(t) {
         var e;
-        this.xlf = t, BirthDayByItemId_1.configBirthDayByItemId.GetConfig(t.BirthdayCardItemId) && (e = new UiAsyncTask_1.UiAsyncTask("BirthdayChatItem.UpdateBirthdayItemAs", async () => {
-            await this.nxg(t)
+        this.Xlf = t, BirthDayByItemId_1.configBirthDayByItemId.GetConfig(t.BirthdayCardItemId) && (e = new UiAsyncTask_1.UiAsyncTask("BirthdayChatItem.UpdateBirthdayItemAs", async () => {
+            await this.uxg(t)
         }), this.RunAsyncTask(e))
     }
-    async nxg(t) {
+    async uxg(t) {
         t = BirthDayByItemId_1.configBirthDayByItemId.GetConfig(t.BirthdayCardItemId);
         if (t) {
             var e = this.GetUiTextureTransitionComponent(6),
@@ -441,7 +460,7 @@ class BirthdayChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             s.add(t.PhoneMsgCakeBg), s.add(t.PhoneMsgHighLightCakeBg), s.add(t.PhoneMsgCakeIcon);
             const h = new Map;
             var s = Array.from(s).map(async t => {
-                    var e = await this.sxg(t);
+                    var e = await this.cxg(t);
                     e && h.set(t, e)
                 }),
                 s = (await Promise.all(s), h.get(t.PhoneMsgCakeBg)),
@@ -450,13 +469,13 @@ class BirthdayChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             s && e.IsValid() && (e.SetStateTexture(0, s), e.SetStateTexture(2, s), e.SetStateTexture(3, s)), r && e.IsValid() && e.SetStateTexture(1, r), t && i.IsValid() && (i.SetStateTexture(0, t), i.SetStateTexture(2, t), i.SetStateTexture(3, t), i.SetStateTexture(1, t)), s && this.GetTexture(5).SetTexture(s), t && this.GetTexture(0).SetTexture(t)
         }
     }
-    async sxg(s) {
+    async cxg(s) {
         var t;
-        if (GlobalData_1.GlobalData.World) return void 0 !== (t = this.oxg.get(s)) && t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t), new Promise(i => {
+        if (GlobalData_1.GlobalData.World) return void 0 !== (t = this._xg.get(s)) && t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t), new Promise(i => {
             var t = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.Texture, (t, e) => {
-                this.oxg.delete(s), t && t.IsValid() ? i(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 78, "加载Texture失败", ["图片路径", e]), i(void 0))
+                this._xg.delete(s), t && t.IsValid() ? i(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 78, "加载Texture失败", ["图片路径", e]), i(void 0))
             }, 102);
-            t !== ResourceSystem_1.ResourceSystem.InvalidId ? this.oxg.set(s, t) : i(void 0)
+            t !== ResourceSystem_1.ResourceSystem.InvalidId ? this._xg.set(s, t) : i(void 0)
         })
     }
     async PlayBirthdayAnimationAsync() {
@@ -467,8 +486,8 @@ class BirthdayChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         this.SPe.StopSequenceByKey("In", !1, !0)
     }
     OnBeforeDestroy() {
-        for (const t of this.oxg.values()) t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
-        this.oxg.clear()
+        for (const t of this._xg.values()) t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
+        this._xg.clear()
     }
 }
 exports.BirthdayChatItem = BirthdayChatItem;
@@ -485,7 +504,7 @@ class RewardChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
         super(...arguments), this.OnRewardClick = void 0, this.T8e = void 0, this.SPe = void 0, this.W2e = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
-        }, this.Nlf = () => {
+        }, this.i1f = () => {
             this.OnRewardClick?.()
         }
     }
@@ -497,7 +516,7 @@ class RewardChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             [3, UE.UIItem],
             [4, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.Nlf]
+            [0, this.i1f]
         ]
     }
     OnStart() {

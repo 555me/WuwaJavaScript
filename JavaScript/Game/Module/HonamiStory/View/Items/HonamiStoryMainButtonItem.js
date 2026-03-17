@@ -10,7 +10,7 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class HonamiStoryMainButtonItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.awi = 0, this.rMt = void 0, this.QDg = void 0, this.MAm = void 0, this.aJd = void 0, this.SpecialParamName = void 0, this.SpecialSequenceName = void 0, this.SPe = void 0, this.eje = () => {
+        super(...arguments), this.awi = 0, this.rMt = void 0, this.zDg = void 0, this.MAm = void 0, this.aJd = void 0, this.SpecialParamName = void 0, this.SpecialSequenceName = void 0, this.SPe = void 0, this.eje = () => {
             this.rMt && this.rMt()
         }
     }
@@ -27,7 +27,7 @@ class HonamiStoryMainButtonItem extends UiPanelBase_1.UiPanelBase {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     SetConfigData(t) {
-        t.FunctionId && (this.awi = t.FunctionId), t.SetTextCallback && (this.MAm = t.SetTextCallback), t.ShowRedDot && (this.aJd = t.ShowRedDot), t.ShowCallback && (this.QDg = t.ShowCallback), t.SpecialParamName && (this.SpecialParamName = t.SpecialParamName), t.SpecialSequenceName && (this.SpecialSequenceName = t.SpecialSequenceName)
+        t.FunctionId && (this.awi = t.FunctionId), t.SetTextCallback && (this.MAm = t.SetTextCallback), t.ShowRedDot && (this.aJd = t.ShowRedDot), t.ShowCallback && (this.zDg = t.ShowCallback), t.SpecialParamName && (this.SpecialParamName = t.SpecialParamName), t.SpecialSequenceName && (this.SpecialSequenceName = t.SpecialSequenceName)
     }
     SetClickCallback(t) {
         this.rMt = t
@@ -37,7 +37,7 @@ class HonamiStoryMainButtonItem extends UiPanelBase_1.UiPanelBase {
     }
     SetButtonState() {
         var t = ModelManager_1.ModelManager.FunctionModel.IsOpen(this.awi),
-            e = !this.QDg || this.QDg();
+            e = !this.zDg || this.zDg();
         t && e ? (this.SetUiActive(!0), (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStoryMainButtonUnlockSet) ?? new Set).has(this.awi) || (this.SPe.PlaySequencePurely("Start"), t.add(this.awi), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStoryMainButtonUnlockSet, t))) : this.SetUiActive(!1)
     }
     SetText() {
@@ -47,7 +47,7 @@ class HonamiStoryMainButtonItem extends UiPanelBase_1.UiPanelBase {
         this.aJd ? this.GetItem(2).SetUIActive(this.aJd()) : this.GetItem(2).SetUIActive(!1)
     }
     Clear() {
-        this.rMt = void 0, this.MAm = void 0, this.aJd = void 0, this.QDg = void 0, this.SpecialParamName = void 0, this.SpecialSequenceName = void 0
+        this.rMt = void 0, this.MAm = void 0, this.aJd = void 0, this.zDg = void 0, this.SpecialParamName = void 0, this.SpecialSequenceName = void 0
     }
 }
 exports.HonamiStoryMainButtonItem = HonamiStoryMainButtonItem;

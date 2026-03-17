@@ -17,6 +17,7 @@ const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    ServerStorageUtil_1 = require("../../../ServerStorage/ServerStorageUtil"),
     AttributeDefine_1 = require("../../Attribute/AttributeDefine"),
     CommonComponentDefine_1 = require("../../Common/CommonComponentDefine"),
     RoleLevelUpSuccessController_1 = require("../../RoleUi/RoleLevel/RoleLevelUpSuccessController"),
@@ -24,6 +25,7 @@ const UE = require("ue"),
     UiCameraPostEffectComponent_1 = require("../../UiCamera/UiCameraComponent/UiCameraPostEffectComponent"),
     UiCameraManager_1 = require("../../UiCamera/UiCameraManager"),
     PhantomDataBase_1 = require("./Data/PhantomDataBase"),
+    PhantomManagerConfigData_1 = require("./Data/PhantomManagerConfigData"),
     PhantomRoleEquipmentData_1 = require("./Data/PhantomRoleEquipmentData"),
     PhantomBattleData_1 = require("./PhantomBattleData"),
     PhantomBattleInstance_1 = require("./PhantomBattleInstance");
@@ -35,34 +37,34 @@ class LevelUpPastVisionData {
 exports.LevelUpPastVisionData = LevelUpPastVisionData;
 class PhantomBattleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.o6i = new Map, this.r6i = new Map, this.n6i = new Map, this.s6i = new Map, this.a6i = new Map, this.h6i = new Array, this.l6i = !1, this._6i = void 0, this.CurrentSelectData = void 0, this.CurrentEquipmentSelectIndex = 0, this.CurrentSelectUniqueId = 0, this.u6i = void 0, this.LevelUpConfirmTipsNotShow = !1, this.c6i = new UE.Vector, this.m6i = new UE.Vector, this.d6i = new UE.Rotator, this.C6i = new Map, this.g6i = [], this.f6i = void 0, this.p6i = !1, this.v6i = 999, this.M6i = 0, this.E6i = [], this.S6i = new Map, this.y6i = new Map, this.I6i = void 0, this.T6i = void 0, this.L6i = void 0, this.D6i = void 0, this._1l = 0, this.u1l = 0, this.YDu = 0, this.nye = () => {
+        super(...arguments), this.o6i = new Map, this.r6i = new Map, this.n6i = new Map, this.s6i = new Map, this.a6i = new Map, this.h6i = new Array, this.l6i = !1, this._6i = void 0, this.CurrentSelectData = void 0, this.CurrentEquipmentSelectIndex = 0, this.CurrentSelectUniqueId = 0, this.u6i = void 0, this.LevelUpConfirmTipsNotShow = !1, this.c6i = new UE.Vector, this.m6i = new UE.Vector, this.d6i = new UE.Rotator, this.C6i = new Map, this.g6i = [], this.f6i = void 0, this.p6i = !1, this.v6i = 999, this.M6i = 0, this.E6i = [], this.S6i = new Map, this.y6i = new Map, this.I6i = void 0, this.GfC = void 0, this.T6i = void 0, this.L6i = void 0, this.D6i = void 0, this._1l = 0, this.u1l = 0, this.YDu = 0, this.nye = () => {
             this._1l = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpMaterialPutInMode) ?? 0, this.u1l = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpMaterialUseType) ?? 0, this.YDu = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpIdentify) ?? 0
-        }, this.SortAttrList = (e, t) => {
-            var r = 0 !== e.Priority,
-                a = 0 !== t.Priority;
-            return r && a ? e.Priority - t.Priority : r ? -1 : a ? 1 : e.Id - t.Id
-        }, this.U6i = void 0, this.CurrentSelectFetterGroupId = 0, this.A6i = void 0, this.N6i = (e, t) => {
+        }, this.SortAttrList = (t, e) => {
+            var r = 0 !== t.Priority,
+                a = 0 !== e.Priority;
+            return r && a ? t.Priority - e.Priority : r ? -1 : a ? 1 : t.Id - e.Id
+        }, this.U6i = void 0, this.CurrentSelectFetterGroupId = 0, this.A6i = void 0, this.N6i = (t, e) => {
             var r, a;
-            return e.GetType() !== t.GetType() ? e.GetType() - t.GetType() : e.GetQuality() !== t.GetQuality() ? e.GetQuality() - t.GetQuality() : (r = this.GetPhantomBattleData(e.GetUniqueId()), a = this.GetPhantomBattleData(e.GetUniqueId()), r && a && r.GetPhantomLevel() !== a.GetPhantomLevel() ? r.GetPhantomLevel() - a.GetPhantomLevel() : t.GetUniqueId() - e.GetUniqueId())
-        }, this.O6i = new Array, this.VH_ = 0
+            return t.GetType() !== e.GetType() ? t.GetType() - e.GetType() : t.GetQuality() !== e.GetQuality() ? t.GetQuality() - e.GetQuality() : (r = this.GetPhantomBattleData(t.GetUniqueId()), a = this.GetPhantomBattleData(t.GetUniqueId()), r && a && r.GetPhantomLevel() !== a.GetPhantomLevel() ? r.GetPhantomLevel() - a.GetPhantomLevel() : e.GetUniqueId() - t.GetUniqueId())
+        }, this.O6i = new Array, this.VH_ = 0, this.PhantomConfigData = new PhantomManagerConfigData_1.PhantomManagerConfigData
     }
-    SetCurrentDragIndex(e) {
-        this.v6i = e
+    SetCurrentDragIndex(t) {
+        this.v6i = t
     }
     ClearCurrentDragIndex() {
         this.v6i = 999
     }
-    CheckIfCurrentDragIndex(e) {
-        return this.v6i === e
+    CheckIfCurrentDragIndex(t) {
+        return this.v6i === t
     }
     CheckIfCanDrag() {
         return 999 === this.v6i
     }
     OnInit() {
         for (const a of ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemList()) {
-            var t, r = 0 !== a.ParentMonsterId ? a.ParentMonsterId : a.MonsterId;
-            let e = this.S6i.get(r);
-            e = e || [], 0 !== a.ParentMonsterId ? (e.push(a.ItemId), this.S6i.set(r, e)) : 1 === a.PhantomType && 2 === a.QualityId && ((t = []).push(a.ItemId), e = t.concat(e), this.S6i.set(r, e)), 0 !== a.ParentMonsterId && this.y6i.set(a.MonsterId, a.ParentMonsterId)
+            var e, r = 0 !== a.ParentMonsterId ? a.ParentMonsterId : a.MonsterId;
+            let t = this.S6i.get(r);
+            t = t || [], 0 !== a.ParentMonsterId ? (t.push(a.ItemId), this.S6i.set(r, t)) : 1 === a.PhantomType && 2 === a.QualityId && ((e = []).push(a.ItemId), t = e.concat(t), this.S6i.set(r, t)), 0 !== a.ParentMonsterId && this.y6i.set(a.MonsterId, a.ParentMonsterId)
         }
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), !0
     }
@@ -70,109 +72,109 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), !0
     }
     async GetDragCurve() {
-        return this.u6i || (this.u6i = new CustomPromise_1.CustomPromise, ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionDragCurve(), UE.CurveFloat, e => {
-            this.u6i.SetResult(e)
+        return this.u6i || (this.u6i = new CustomPromise_1.CustomPromise, ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionDragCurve(), UE.CurveFloat, t => {
+            this.u6i.SetResult(t)
         }, 100, "Ui.PhantomUi")), await this.u6i.Promise, this.u6i.Promise
     }
-    SetDefaultSkin(e, t) {
-        for (var [, r] of this.a6i) e === r.GetConfig()?.MonsterId && r.SetSkinId(t)
+    SetDefaultSkin(t, e) {
+        for (var [, r] of this.a6i) t === r.GetConfig()?.MonsterId && r.SetSkinId(e)
     }
-    SetUnlockSkinList(e) {
-        this.E6i = e
+    SetUnlockSkinList(t) {
+        this.E6i = t
     }
-    ConcatUnlockSkinList(e) {
-        this.E6i = this.E6i.concat(e)
+    ConcatUnlockSkinList(t) {
+        this.E6i = this.E6i.concat(t)
     }
-    GetSkinIsUnlock(e) {
-        return this.E6i.includes(e)
+    GetSkinIsUnlock(t) {
+        return this.E6i.includes(t)
     }
-    GetMonsterSkinListByMonsterId(e) {
-        return this.S6i.get(e)
+    GetMonsterSkinListByMonsterId(t) {
+        return this.S6i.get(t)
     }
-    GetMonsterSkinListHasNew(e) {
-        e = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemById(e);
-        if (e) {
-            e = 0 !== e.ParentMonsterId ? e.ParentMonsterId : e.MonsterId, e = this.S6i.get(e);
-            if (e)
-                for (const t of e)
-                    if (ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSkin, t)) return !0
+    GetMonsterSkinListHasNew(t) {
+        t = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemById(t);
+        if (t) {
+            t = 0 !== t.ParentMonsterId ? t.ParentMonsterId : t.MonsterId, t = this.S6i.get(t);
+            if (t)
+                for (const e of t)
+                    if (ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSkin, e)) return !0
         }
         return !1
     }
-    GetMonsterSkinMonsterIdMapByMonsterId(e) {
-        return this.y6i.get(e)
+    GetMonsterSkinMonsterIdMapByMonsterId(t) {
+        return this.y6i.get(t)
     }
-    SetMaxCost(e) {
-        this.M6i = e
+    SetMaxCost(t) {
+        this.M6i = t
     }
     GetMaxCost() {
         return this.M6i
     }
-    SetRobotPhantomData(e, t) {
-        this.o6i.set(e, t)
+    SetRobotPhantomData(t, e) {
+        this.o6i.set(t, e)
     }
-    NewPhantomBattleData(e) {
-        var t = new PhantomBattleData_1.PhantomBattleData;
-        return t.SetData(e), this.a6i.set(e.b9n, t), this.l6i = !0, t
+    NewPhantomBattleData(t) {
+        var e = new PhantomBattleData_1.PhantomBattleData;
+        return e.SetData(t), this.a6i.set(t.b9n, e), this.l6i = !0, e
     }
-    UpdatePhantomBattleData(e) {
-        this.RemovePhantomBattleData(e.b9n);
-        var t = new PhantomBattleData_1.PhantomBattleData;
-        return t.SetData(e), this.a6i.set(e.b9n, t), this.l6i = !0, t
+    UpdatePhantomBattleData(t) {
+        this.RemovePhantomBattleData(t.b9n);
+        var e = new PhantomBattleData_1.PhantomBattleData;
+        return e.SetData(t), this.a6i.set(t.b9n, e), this.l6i = !0, e
     }
-    RemovePhantomBattleData(e) {
-        this.a6i.delete(e), this.l6i = !0
+    RemovePhantomBattleData(t) {
+        this.a6i.delete(t), this.l6i = !0
     }
-    GetPhantomDataBase(e) {
-        return this.GetPhantomBattleData(e)
+    GetPhantomDataBase(t) {
+        return this.GetPhantomBattleData(t)
     }
-    GetPhantomBattleData(e) {
-        return (e < 0 ? this.o6i : this.a6i).get(e)
+    GetPhantomBattleData(t) {
+        return (t < 0 ? this.o6i : this.a6i).get(t)
     }
-    GetPhantomInstanceByItemId(e) {
-        let t = this.s6i.get(e);
+    GetPhantomInstanceByItemId(t) {
+        let e = this.s6i.get(t);
         var r;
-        return t || (r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e), t = new PhantomBattleInstance_1.PhantomBattleInstance(r), this.s6i.set(e, t)), t
+        return e || (r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t), e = new PhantomBattleInstance_1.PhantomBattleInstance(r), this.s6i.set(t, e)), e
     }
-    CreatePhantomLevelCacheData(e) {
-        var t = new LevelUpPastVisionData;
-        return t.Level = this.GetPhantomBattleData(e).GetPhantomLevel(), t.AttrListScrollData = this.GetPhantomBattleData(e).GetMainPropShowAttributeList(1), t.SlotData = this.GetPhantomBattleData(e).GetCurrentSlotData(), t.UniqueId = e, t.SubProp = this.GetPhantomBattleData(e).GetPhantomSubProp(), t
+    CreatePhantomLevelCacheData(t) {
+        var e = new LevelUpPastVisionData;
+        return e.Level = this.GetPhantomBattleData(t).GetPhantomLevel(), e.AttrListScrollData = this.GetPhantomBattleData(t).GetMainPropShowAttributeList(1), e.SlotData = this.GetPhantomBattleData(t).GetCurrentSlotData(), e.UniqueId = t, e.SubProp = this.GetPhantomBattleData(t).GetPhantomSubProp(), e
     }
-    CachePhantomLevelUpData(e) {
-        this.f6i = e
+    CachePhantomLevelUpData(t) {
+        this.f6i = t
     }
     GetCachePhantomLevelUpData() {
         return this.f6i
     }
-    GetLevelUpSuccessData(e) {
-        let t = void 0;
+    GetLevelUpSuccessData(t) {
+        let e = void 0;
         var r = ModelManager_1.ModelManager.PhantomBattleModel.GetCachePhantomLevelUpData();
         const a = new Array;
-        var i = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIfLevelMax(e),
-            e = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(e);
-        r.Level !== e.GetPhantomLevel() && (this.k6i(r, e).forEach(e => {
-            a.push(RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.ConvertsAttrListScrollDataToAttributeInfo(e))
-        }), t = {
+        var i = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIfLevelMax(t),
+            t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(t);
+        r.Level !== t.GetPhantomLevel() && (this.k6i(r, t).forEach(t => {
+            a.push(RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.ConvertsAttrListScrollDataToAttributeInfo(t))
+        }), e = {
             PreUpgradeLv: r.Level,
-            UpgradeLv: e.GetPhantomLevel(),
+            UpgradeLv: t.GetPhantomLevel(),
             FormatStringId: "VisionLevel",
             IsMaxLevel: i
         });
         let n = void 0;
         var i = r.SubProp.length,
-            o = e.GetPhantomSubProp().length,
-            s = e.GetSubPropShowAttributeList(1),
+            o = t.GetPhantomSubProp().length,
+            s = t.GetSubPropShowAttributeList(1),
             h = new Array;
-        for (let e = i; e < o; e++) s[e].AddValue = s[e].BaseValue, s[e].BaseValue = 0, h.push(s[e]);
-        var i = e.GetLevelUnlockSubPropSlotCount(r.Level),
-            l = e.GetLevelUnlockSubPropSlotCount(e.GetPhantomLevel()) - i - h.length;
+        for (let t = i; t < o; t++) s[t].AddValue = s[t].BaseValue, s[t].BaseValue = 0, h.push(s[t]);
+        var i = t.GetLevelUnlockSubPropSlotCount(r.Level),
+            l = t.GetLevelUnlockSubPropSlotCount(t.GetPhantomLevel()) - i - h.length;
         if ((0 < h.length || 0 < l) && a.push({
                 IsLine: !0
-            }), h.forEach(e => {
-                e = RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.ConvertsAttrListScrollDataToAttributeInfo(e);
-                e.ShowArrow = !1, e.PreText = void 0, a.push(e)
+            }), h.forEach(t => {
+                t = RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.ConvertsAttrListScrollDataToAttributeInfo(t);
+                t.ShowArrow = !1, t.PreText = void 0, a.push(t)
             }), 0 < h.length && (n = "IdentifySuccess"), 0 < l)
-            for (let e = 0; e < l; e++) {
+            for (let t = 0; t < l; t++) {
                 var u = {
                     Name: "UnlockSlot",
                     ShowArrow: !1,
@@ -182,42 +184,42 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
             }
         return {
             Title: n,
-            LevelInfo: t,
+            LevelInfo: e,
             WiderScrollView: !1,
             AttributeInfo: a
         }
     }
-    k6i(e, t) {
-        var a = e.AttrListScrollData,
-            i = t.GetMainPropShowAttributeList(1),
+    k6i(t, e) {
+        var a = t.AttrListScrollData,
+            i = e.GetMainPropShowAttributeList(1),
             n = i.length,
             o = a.length,
             s = new Array;
         for (let r = 0; r < n; r++) {
             var h = i[r];
-            let t = void 0;
-            for (let e = 0; e < o; e++)
-                if (a[e].Id === h.Id && r === e) {
-                    t = a[e];
+            let e = void 0;
+            for (let t = 0; t < o; t++)
+                if (a[t].Id === h.Id && r === t) {
+                    e = a[t];
                     break
                 } var l = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(h.Id);
-            s.push(new AttrListScrollData_1.AttrListScrollData(h.Id, t.BaseValue, h.BaseValue, l.Priority, t.IsRatio, 2))
+            s.push(new AttrListScrollData_1.AttrListScrollData(h.Id, e.BaseValue, h.BaseValue, l.Priority, e.IsRatio, 2))
         }
         return s
     }
-    PhantomLevelUpReceiveItem(e) {
-        var t = [];
-        for (const a of Object.keys(e)) {
+    PhantomLevelUpReceiveItem(t) {
+        var e = [];
+        for (const a of Object.keys(t)) {
             var r = [{
                 IncId: 0,
                 ItemId: Number.parseInt(a)
-            }, e[a]];
-            t.push(r)
+            }, t[a]];
+            e.push(r)
         }
-        this.g6i = t.sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e[0].ItemId);
-            return ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t[0].ItemId).QualityId - e.QualityId
-        }), this.p6i = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomLevelUpReceiveItem, t)
+        this.g6i = e.sort((t, e) => {
+            t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t[0].ItemId);
+            return ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e[0].ItemId).QualityId - t.QualityId
+        }), this.p6i = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomLevelUpReceiveItem, e)
     }
     GetVisionLevelUpTag() {
         return this.p6i
@@ -234,12 +236,12 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
     ClearTempSaveItemList() {
         this.g6i = []
     }
-    GetVisionSortUseDataList(e = 0, t = 0) {
+    GetVisionSortUseDataList(t = 0, e = 0) {
         var r = new Array,
             a = ModelManager_1.ModelManager.InventoryModel;
         for (const s of ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleDataMap().values()) {
             var i, n, o = s.GetUniqueId();
-            0 < e && s.GetFetterGroupId() !== e || 0 < t && s.GetCost() !== t || s.CheckIfHaveSelectRecommendSubAttr() && s.CheckIfHaveSelectRecommendMainAttr() && s.CheckIfHaveSelectMainPhantomType() && (i = a.GetPhantomItemData(o), n = s.GetConfig(), o = {
+            0 < t && s.GetFetterGroupId() !== t || 0 < e && s.GetCost() !== e || s.CheckIfHaveSelectRecommendSubAttr() && s.CheckIfHaveSelectRecommendMainAttr() && s.CheckIfHaveSelectMainPhantomType() && (i = a.GetPhantomItemData(o), n = s.GetConfig(), o = {
                 IsPhantomData: !0,
                 Id: s.GetUniqueId(),
                 Quality: n.QualityId,
@@ -262,346 +264,346 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
         return this.a6i
     }
     GetUnEquipVisionArray() {
-        return this.l6i && (this.h6i = [], this.l6i = !1, this.GetPhantomBattleDataMap().forEach((e, t) => {
-            this.CheckPhantomIsEquip(t) || this.h6i.push(e)
+        return this.l6i && (this.h6i = [], this.l6i = !1, this.GetPhantomBattleDataMap().forEach((t, e) => {
+            this.CheckPhantomIsEquip(e) || this.h6i.push(t)
         })), this.h6i
     }
     UpdateRoleEquipmentData(r) {
-        var e = this.GetBattleDataById(r.Q6n);
-        e.GetIncrIdList().forEach(e => {
-            this.n6i.delete(e)
-        }), r.eHn.forEach(e => {
-            var t = this.GetPhantomEquipOnRoleId(e);
-            0 < t && this.GetBattleDataById(t).RemoveIncrIdLocal(e), this.n6i.set(e, r.Q6n)
-        }), this.l6i = !0, e.Phrase(r)
+        var t = this.GetBattleDataById(r.Q6n);
+        t.GetIncrIdList().forEach(t => {
+            this.n6i.delete(t)
+        }), r.eHn.forEach(t => {
+            var e = this.GetPhantomEquipOnRoleId(t);
+            0 < e && this.GetBattleDataById(e).RemoveIncrIdLocal(t), this.n6i.set(t, r.Q6n)
+        }), this.l6i = !0, t.Phrase(r)
     }
-    UpdateRoleEquipmentPropData(e) {
-        this.GetBattleDataById(e.Q6n).Phrase(e)
+    UpdateRoleEquipmentPropData(t) {
+        this.GetBattleDataById(t.Q6n).Phrase(t)
     }
-    DeleteBattleData(e) {
-        var t = this.r6i.get(e);
-        t && (t.GetIncrIdList().forEach(e => {
-            this.n6i.delete(e)
-        }), this.l6i = !0, this.r6i.delete(e))
+    DeleteBattleData(t) {
+        var e = this.r6i.get(t);
+        e && (e.GetIncrIdList().forEach(t => {
+            this.n6i.delete(t)
+        }), this.l6i = !0, this.r6i.delete(t))
     }
-    GetBattleDataById(e) {
-        let t = this.r6i.get(e);
-        return t = t || new PhantomRoleEquipmentData_1.PhantomRoleEquipmentData, this.r6i.set(e, t), t
+    GetBattleDataById(t) {
+        let e = this.r6i.get(t);
+        return e = e || new PhantomRoleEquipmentData_1.PhantomRoleEquipmentData, this.r6i.set(t, e), e
     }
-    CheckPhantomIsEquip(e) {
-        return e < 0 || 0 !== e && this.n6i.has(e)
+    CheckPhantomIsEquip(t) {
+        return t < 0 || 0 !== t && this.n6i.has(t)
     }
-    CheckPhantomIsMain(e) {
-        var t;
-        return e < 0 ? this.GetPhantomDataBase(e).GetIfMain() : !!this.CheckPhantomIsEquip(e) && (t = this.n6i.get(e), this.GetBattleDataById(t).CheckPhantomIsMain(e))
+    CheckPhantomIsMain(t) {
+        var e;
+        return t < 0 ? this.GetPhantomDataBase(t).GetIfMain() : !!this.CheckPhantomIsEquip(t) && (e = this.n6i.get(t), this.GetBattleDataById(e).CheckPhantomIsMain(t))
     }
-    CheckPhantomIsSub(e) {
-        var t;
-        return !!this.CheckPhantomIsEquip(e) && (t = this.n6i.get(e), this.GetBattleDataById(t).CheckPhantomIsSub(e))
+    CheckPhantomIsSub(t) {
+        var e;
+        return !!this.CheckPhantomIsEquip(t) && (e = this.n6i.get(t), this.GetBattleDataById(e).CheckPhantomIsSub(t))
     }
-    GetPhantomEquipOnRoleId(e) {
-        if (this.CheckPhantomIsEquip(e)) return this.n6i.get(e)
+    GetPhantomEquipOnRoleId(t) {
+        if (this.CheckPhantomIsEquip(t)) return this.n6i.get(t)
     }
-    CheckPhantomIndexIsEquipOnRole(e, t) {
-        return -1 !== this.GetBattleDataById(e).GetIndexPhantomId(t)
+    CheckPhantomIndexIsEquipOnRole(t, e) {
+        return -1 !== this.GetBattleDataById(t).GetIndexPhantomId(e)
     }
-    GetPhantomSumLevelByRoleId(e) {
-        return this.GetBattleDataById(e).GetSumEquipLevel()
+    GetPhantomSumLevelByRoleId(t) {
+        return this.GetBattleDataById(t).GetSumEquipLevel()
     }
-    GetPhantomIsUnlock(e) {
-        for (const t of ModelManager_1.ModelManager.CalabashModel.GetUnlockCalabashDevelopRewards().keys())
-            if (e === t) return !0;
+    GetPhantomIsUnlock(t) {
+        for (const e of ModelManager_1.ModelManager.CalabashModel.GetUnlockCalabashDevelopRewards().keys())
+            if (t === e) return !0;
         return !1
     }
-    GetIfHasMonsterInInventory(e) {
-        e = this.GetPhantomItemIdArrayByMonsterId(e);
-        if (!e || 0 === e.length) return !1;
-        let t = !1;
-        for (const r of e)
+    GetIfHasMonsterInInventory(t) {
+        t = this.GetPhantomItemIdArrayByMonsterId(t);
+        if (!t || 0 === t.length) return !1;
+        let e = !1;
+        for (const r of t)
             if (0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r)) {
-                t = !0;
+                e = !0;
                 break
-            } return t
+            } return e
     }
-    CheckPhantomIfLevelMax(e) {
-        e = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(e);
-        return e.GetPhantomLevel() === ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityByItemQuality(e.GetQuality()).LevelLimit
+    CheckPhantomIfLevelMax(t) {
+        t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(t);
+        return t.GetPhantomLevel() === ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityByItemQuality(t.GetQuality()).LevelLimit
     }
-    CheckMonsterIsEquipOnRole(e, t) {
-        return this.GetBattleDataById(e).CheckMonsterIsEquip(t)
+    CheckMonsterIsEquipOnRole(t, e) {
+        return this.GetBattleDataById(t).CheckMonsterIsEquip(e)
     }
-    GetVisionIndexOnRole(e, t) {
-        return this.GetBattleDataById(t).GetIndexPhantomId(e)
-    }
-    GetRoleIfEquipVision(e) {
-        var t = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetIncrIdList(),
-            r = t.length;
-        for (let e = 0; e < r; e++)
-            if (0 !== t[e]) return !0;
-        return !1
-    }
-    GetRoleIndexPhantomId(e, t) {
+    GetVisionIndexOnRole(t, e) {
         return this.GetBattleDataById(e).GetIndexPhantomId(t)
     }
-    GetPhantomIndexOfRole(e, t) {
-        var r = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetIncrIdList(),
+    GetRoleIfEquipVision(t) {
+        var e = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(t).GetIncrIdList(),
+            r = e.length;
+        for (let t = 0; t < r; t++)
+            if (0 !== e[t]) return !0;
+        return !1
+    }
+    GetRoleIndexPhantomId(t, e) {
+        return this.GetBattleDataById(t).GetIndexPhantomId(e)
+    }
+    GetPhantomIndexOfRole(t, e) {
+        var r = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(t).GetIncrIdList(),
             a = r.length;
-        for (let e = 0; e < a; e++)
-            if (r[e] === t) return e;
+        for (let t = 0; t < a; t++)
+            if (r[t] === e) return t;
         return -1
     }
-    GetRolePhantomEquipState(e, t, r) {
-        return this.CheckPhantomIsEquip(r) ? this.GetBattleDataById(e).GetPhantomOperationState(t, r) : 1
+    GetRolePhantomEquipState(t, e, r) {
+        return this.CheckPhantomIsEquip(r) ? this.GetBattleDataById(t).GetPhantomOperationState(e, r) : 1
     }
-    GetPhantomMaxLevel(e) {
-        e = this.GetPhantomBattleData(e);
-        return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityByItemQuality(e.GetQuality()).LevelLimit
+    GetPhantomMaxLevel(t) {
+        t = this.GetPhantomBattleData(t);
+        return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityByItemQuality(t.GetQuality()).LevelLimit
     }
-    GetFetterListByRoleId(e) {
-        e = this.GetTargetRoleFetterList(e);
-        if (0 === e.length) return [];
-        var t = new Array;
-        for (const r of e) t.push(ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(r));
-        return t
+    GetFetterListByRoleId(t) {
+        t = this.GetTargetRoleFetterList(t);
+        if (0 === t.length) return [];
+        var e = new Array;
+        for (const r of t) e.push(ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(r));
+        return e
     }
-    UpdateFetterList(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "刷新当前羁绊列表", ["roleId", e]);
-        const t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e).GetPhantomData();
-        var e = t.GetDataMap(),
+    UpdateFetterList(t) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "刷新当前羁绊列表", ["roleId", t]);
+        const e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t).GetPhantomData();
+        var t = e.GetDataMap(),
             r = [];
-        for (const t of e.values()) t && r.push(t.GetIncrId());
-        t.ClearPhantomFettersList(), this.F6i(r, t.GetPhantomFettersList())
+        for (const e of t.values()) e && r.push(e.GetIncrId());
+        e.ClearPhantomFettersList(), this.F6i(r, e.GetPhantomFettersList())
     }
-    F6i(e, t) {
+    F6i(t, e) {
         const r = new Map;
-        e.forEach(e => {
-            var t, e = this.GetPhantomDataBase(e);
-            e && (t = (r.get(e.GetFetterGroupId()) ?? 0) + 1, r.set(e.GetFetterGroupId(), t))
-        }), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterResultBySuitMap(r).forEach(e => {
-            t.push(e)
+        t.forEach(t => {
+            var e, t = this.GetPhantomDataBase(t);
+            t && (e = (r.get(t.GetFetterGroupId()) ?? 0) + 1, r.set(t.GetFetterGroupId(), e))
+        }), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterResultBySuitMap(r).forEach(t => {
+            e.push(t)
         })
     }
-    GetPreviewFetterAdd(e, t, r) {
+    GetPreviewFetterAdd(t, e, r) {
         var a = this.GetBattleDataById(r).GetIncrIdList(),
             i = new Array,
             n = a.length;
-        for (let e = 0; e < n; e++) this.GetPhantomBattleData(a[e]) && e !== t && i.push(a[e]);
+        for (let t = 0; t < n; t++) this.GetPhantomBattleData(a[t]) && t !== e && i.push(a[t]);
         var o = new Array,
             s = this.GetTargetRoleFetterList(r),
             h = new Array;
-        i.push(e.GetIncrId()), this.F6i(i, o);
+        i.push(t.GetIncrId()), this.F6i(i, o);
         for (const l of o) s.includes(l) || h.push(l);
         return h
     }
-    GetPreviewFettersDel(e, t, r) {
+    GetPreviewFettersDel(t, e, r) {
         var a = this.GetBattleDataById(r).GetIncrIdList(),
             i = new Array,
             n = a.length;
-        for (let e = 0; e < n; e++) this.GetPhantomBattleData(a[e]) && e !== t && i.push(a[e]);
+        for (let t = 0; t < n; t++) this.GetPhantomBattleData(a[t]) && t !== e && i.push(a[t]);
         var o = new Array,
             r = this.GetTargetRoleFetterList(r),
             s = new Array;
-        i.push(e.GetIncrId()), this.F6i(i, o);
+        i.push(t.GetIncrId()), this.F6i(i, o);
         for (const h of r) o.includes(h) || s.push(h);
         return s
     }
-    CheckFetterActiveState(e, t) {
-        e = this.GetFetterListByRoleId(e);
-        if (e && 0 !== e.length)
-            for (const r of e)
-                if (r.Id === t) return !0;
+    CheckFetterActiveState(t, e) {
+        t = this.GetFetterListByRoleId(t);
+        if (t && 0 !== t.length)
+            for (const r of t)
+                if (r.Id === e) return !0;
         return !1
     }
-    GetTargetCanActiveFettersList(e) {
-        var t = new Map,
-            e = this.GetPhantomDataBase(e);
+    GetTargetCanActiveFettersList(t) {
+        var e = new Map,
+            t = this.GetPhantomDataBase(t);
         const i = new Array;
-        return e && t.set(e.GetFetterGroupId(), 999), t.forEach((r, e) => {
-            e = PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(e).FetterMap;
+        return t && e.set(t.GetFetterGroupId(), 999), e.forEach((r, t) => {
+            t = PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(t).FetterMap;
             let a;
-            e.forEach((e, t) => {
-                t <= r && (a = e, i.push(a))
+            t.forEach((t, e) => {
+                e <= r && (a = t, i.push(a))
             })
         }), i
     }
-    GetRoleFetterData(e) {
+    GetRoleFetterData(t) {
         const a = new Array;
-        var t = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetIncrIdList(),
-            r = t.length,
+        var e = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(t).GetIncrIdList(),
+            r = e.length,
             i = new Array;
-        for (let e = 0; e < r; e++) {
-            var n = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t[e]);
+        for (let t = 0; t < r; t++) {
+            var n = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e[t]);
             n && i.push(n)
         }
         const o = PhantomDataBase_1.PhantomDataBase.CalculateFetterByPhantomBattleData(i);
-        for (let e = 0; e < r; e++) {
-            const s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t[e]);
-            s && ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupFetterDataById(s.GetFetterGroupId()).forEach((e, t) => {
+        for (let t = 0; t < r; t++) {
+            const s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e[t]);
+            s && ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupFetterDataById(s.GetFetterGroupId()).forEach((t, e) => {
                 var r = new PhantomDataBase_1.VisionFetterData;
-                r.FetterId = e, r.FetterGroupId = s.GetFetterGroupId(), r.ActiveFetterGroupNum = o.get(s.GetFetterGroupId()) ?? 0, r.ActiveState = o.get(s.GetFetterGroupId()) >= t, a.push(r)
+                r.FetterId = t, r.FetterGroupId = s.GetFetterGroupId(), r.ActiveFetterGroupNum = o.get(s.GetFetterGroupId()) ?? 0, r.ActiveState = o.get(s.GetFetterGroupId()) >= e, a.push(r)
             })
         }
         return a
     }
-    GetTargetRoleFetterList(e) {
-        return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e).GetPhantomData().GetPhantomFettersList()
+    GetTargetRoleFetterList(t) {
+        return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t).GetPhantomData().GetPhantomFettersList()
     }
-    GetMeshTransform(e) {
-        return new UE.Transform(this.V6i(e), this.H6i(e), this.j6i(e))
+    GetMeshTransform(t) {
+        return new UE.Transform(this.V6i(t), this.H6i(t), this.j6i(t))
     }
-    j6i(e) {
-        e = this.GetPhantomInstanceByItemId(e).GetModelZoom();
-        if (e && 0 < e.length) return this.c6i.X = e[0], this.c6i.Y = e[1], this.c6i.Z = e[2], this.c6i
+    j6i(t) {
+        t = this.GetPhantomInstanceByItemId(t).GetModelZoom();
+        if (t && 0 < t.length) return this.c6i.X = t[0], this.c6i.Y = t[1], this.c6i.Z = t[2], this.c6i
     }
-    H6i(e) {
-        e = this.GetPhantomInstanceByItemId(e).GetModelLocation();
-        if (e && 0 < e.length) return this.m6i.X = e[0], this.m6i.Y = e[1], this.m6i.Z = e[2], this.m6i
+    H6i(t) {
+        t = this.GetPhantomInstanceByItemId(t).GetModelLocation();
+        if (t && 0 < t.length) return this.m6i.X = t[0], this.m6i.Y = t[1], this.m6i.Z = t[2], this.m6i
     }
-    V6i(e) {
-        e = this.GetPhantomInstanceByItemId(e).GetModelRotator();
-        if (e && 0 < e.length) return this.d6i.Roll = e[0], this.d6i.Pitch = e[1], this.d6i.Yaw = e[2], this.d6i
+    V6i(t) {
+        t = this.GetPhantomInstanceByItemId(t).GetModelRotator();
+        if (t && 0 < t.length) return this.d6i.Roll = t[0], this.d6i.Pitch = t[1], this.d6i.Yaw = t[2], this.d6i
     }
-    GetStandAnim(e) {
-        return this.GetPhantomInstanceByItemId(e).GetStandAnim()
+    GetStandAnim(t) {
+        return this.GetPhantomInstanceByItemId(t).GetStandAnim()
     }
-    GetPhantomLevelUpItemSortList(e) {
-        var t = [],
+    GetPhantomLevelUpItemSortList(t) {
+        var e = [],
             r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList();
         if (r)
             for (const i of r) {
                 var a = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(i.ItemId);
-                a && t.push(a)
+                a && e.push(a)
             }
-        return t
+        return e
     }
-    CheckPhantomIfNewQuality(e) {
-        var t, r, a = this.GetPhantomDataBase(e);
+    CheckPhantomIfNewQuality(t) {
+        var e, r, a = this.GetPhantomDataBase(t);
         let i = !1;
-        for ([t, r] of this.a6i)
-            if (r.GetMonsterId() === a?.GetMonsterId() && t !== e && r.GetQuality() === a.GetQuality()) {
+        for ([e, r] of this.a6i)
+            if (r.GetMonsterId() === a?.GetMonsterId() && e !== t && r.GetQuality() === a.GetQuality()) {
                 i = !0;
                 break
             } return !i
     }
-    GetEquipRoleName(e) {
-        var e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomEquipOnRoleId(e);
-        return 0 < e ? (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name)) : ""
+    GetEquipRoleName(t) {
+        var t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomEquipOnRoleId(t);
+        return 0 < t ? (t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t), ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(t.Name)) : ""
     }
-    GetRoleCurrentPhantomCost(e) {
-        var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
+    GetRoleCurrentPhantomCost(t) {
+        var e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t);
         let r = 0;
-        if (t?.IsTrialRole()) {
-            var a = t.GetPhantomData().GetDataMap();
-            for (let e = 0; e < 5; ++e) {
-                var i = a.get(e);
+        if (e?.IsTrialRole()) {
+            var a = e.GetPhantomData().GetDataMap();
+            for (let t = 0; t < 5; ++t) {
+                var i = a.get(t);
                 i && (r += i.GetCost())
             }
-        } else this.GetBattleDataById(e).GetIncrIdList().forEach(e => {
-            e = this.GetPhantomBattleData(e);
-            e && (r += e.GetCost())
+        } else this.GetBattleDataById(t).GetIncrIdList().forEach(t => {
+            t = this.GetPhantomBattleData(t);
+            t && (r += t.GetCost())
         });
         return r
     }
-    GetLevelUpNeedCost(e) {
-        return Math.floor(e * ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomLevelUpCostRatio())
+    GetLevelUpNeedCost(t) {
+        return Math.floor(t * ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomLevelUpCostRatio())
     }
     ResetLevelUpItemData() {
         this.C6i.clear()
     }
-    GetPhantomItemIdArrayByMonsterId(e) {
-        e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(e);
-        const t = new Array;
-        return e.forEach(e => {
-            t.push(e.ItemId)
-        }), t
+    GetPhantomItemIdArrayByMonsterId(t) {
+        t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t);
+        const e = new Array;
+        return t.forEach(t => {
+            e.push(t.ItemId)
+        }), e
     }
-    GetMonsterRarity(e) {
-        return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(e)[0].Rarity
+    GetMonsterRarity(t) {
+        return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t)[0].Rarity
     }
-    GetShowAttrList(e) {
-        e = this.GetBattleDataById(e).GetPropShowAttributeList();
-        return e.sort(this.SortAttrList), e
+    GetShowAttrList(t) {
+        t = this.GetBattleDataById(t).GetPropShowAttributeList();
+        return t.sort(this.SortAttrList), t
     }
-    GetExtraAttrList(e) {
-        e = this.GetBattleDataById(e).GetPropDetailAttributeList();
-        return e.sort(this.SortAttrList), e
+    GetExtraAttrList(t) {
+        t = this.GetBattleDataById(t).GetPropDetailAttributeList();
+        return t.sort(this.SortAttrList), t
     }
-    GetFetterGroupMonsterIdArray(e) {
-        return this.GetFetterGroupMonsterMap().get(e)
+    GetFetterGroupMonsterIdArray(t) {
+        return this.GetFetterGroupMonsterMap().get(t)
     }
-    GetMonsterFindCountByMonsterIdArray(e) {
-        let t = 0;
-        for (const r of e) ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1, r) && t++;
-        return t
+    GetMonsterFindCountByMonsterIdArray(t) {
+        let e = 0;
+        for (const r of t) ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1, r) && e++;
+        return e
     }
-    GetMonsterFindCountByMonsterIdArrayWithoutCost4(e) {
-        let t = 0;
-        for (const a of e) {
+    GetMonsterFindCountByMonsterIdArrayWithoutCost4(t) {
+        let e = 0;
+        for (const a of t) {
             var r;
-            ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1, a) && (r = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByMonsterId(a)) && 0 !== r.length && (r = r[0].Rarity, 4 !== (ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomRareConfig(r)).Cost) && t++
+            ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1, a) && (r = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByMonsterId(a)) && 0 !== r.length && (r = r[0].Rarity, 4 !== (ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomRareConfig(r)).Cost) && e++
         }
-        return t
+        return e
     }
     GetFetterGroupMonsterMap() {
-        return this._6i || (this._6i = new Map, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray().forEach(e => {
-            var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupSourceMonster(e.Id);
+        return this._6i || (this._6i = new Map, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray().forEach(t => {
+            var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupSourceMonster(t.Id);
             const r = new Array;
-            t.forEach(e => {
-                r.includes(e) || r.push(e)
-            }), this._6i.set(e.Id, r)
+            e.forEach(t => {
+                r.includes(t) || r.push(t)
+            }), this._6i.set(t.Id, r)
         })), this._6i
     }
-    GetTrialRoleDetailAttrList(e) {
-        var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionMainViewExtraAttribute");
-        const r = this.GetTrialRoleAttrList(e),
+    GetTrialRoleDetailAttrList(t) {
+        var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionMainViewExtraAttribute");
+        const r = this.GetTrialRoleAttrList(t),
             a = r.length,
             i = [];
         let n = !1;
-        return t.forEach(t => {
-            var e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t);
+        return e.forEach(e => {
+            var t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e);
             n = !1;
-            for (let e = 0; e < a; e++)
-                if (r[e].Id === t) {
-                    i.push(r[e]), n = !0;
+            for (let t = 0; t < a; t++)
+                if (r[t].Id === e) {
+                    i.push(r[t]), n = !0;
                     break
-                } n || i.push(new AttrListScrollData_1.AttrListScrollData(t, 0, 0, e.Priority, !1, 1))
+                } n || i.push(new AttrListScrollData_1.AttrListScrollData(e, 0, 0, t.Priority, !1, 1))
         }), i
     }
-    GetTrialRoleAttrList(e) {
-        var t, r, a = new Array,
-            i = ModelManager_1.ModelManager.RoleModel.GetRoleRobotData(e),
+    GetTrialRoleAttrList(t) {
+        var e, r, a = new Array,
+            i = ModelManager_1.ModelManager.RoleModel.GetRoleRobotData(t),
             n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexList(),
             o = new Map;
         const s = [];
-        i.GetPhantomData().GetDataMap().forEach(e => {
-            for (const t of e.GetMainTrailProp().values()) s.push(t);
-            for (const r of e.GetSubTrailPropMap().values()) s.push(r)
-        }), this.W6i(s, o, e);
-        for (const h of n) h.IsShow && (t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(h.Id), r = void 0 !== (r = o.get(h.Id)) ? r : 0, a.push(new AttrListScrollData_1.AttrListScrollData(h.Id, 0, r, t.Priority, !1, 1)));
+        i.GetPhantomData().GetDataMap().forEach(t => {
+            for (const e of t.GetMainTrailProp().values()) s.push(e);
+            for (const r of t.GetSubTrailPropMap().values()) s.push(r)
+        }), this.W6i(s, o, t);
+        for (const h of n) h.IsShow && (e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(h.Id), r = void 0 !== (r = o.get(h.Id)) ? r : 0, a.push(new AttrListScrollData_1.AttrListScrollData(h.Id, 0, r, e.Priority, !1, 1)));
         return a.sort(this.SortAttrList), a
     }
-    W6i(e, r, t) {
-        var a, i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t);
-        for (const n of e) {
-            let e = 0,
-                t = n.AttributeId;
-            n.AttributeId > AttributeDefine_1.GREEN_ATTRIBUTE_INTERNAL && (t -= AttributeDefine_1.GREEN_ATTRIBUTE_INTERNAL), e = n.IsRatio ? (i.GetBaseAttributeValueById(t) ?? 0) * (n.AttributeValue / AttributeDefine_1.TEN_THOUSANDTH_RATIO) : n.AttributeValue, r.has(t) ? (a = r.get(t), r.set(t, a + e)) : r.set(t, e)
+    W6i(t, r, e) {
+        var a, i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
+        for (const n of t) {
+            let t = 0,
+                e = n.AttributeId;
+            n.AttributeId > AttributeDefine_1.GREEN_ATTRIBUTE_INTERNAL && (e -= AttributeDefine_1.GREEN_ATTRIBUTE_INTERNAL), t = n.IsRatio ? (i.GetBaseAttributeValueById(e) ?? 0) * (n.AttributeValue / AttributeDefine_1.TEN_THOUSANDTH_RATIO) : n.AttributeValue, r.has(e) ? (a = r.get(e), r.set(e, a + t)) : r.set(e, t)
         }
     }
-    set CurrentSelectedFetter(e) {
-        this.U6i = e
+    set CurrentSelectedFetter(t) {
+        this.U6i = t
     }
     get CurrentSelectedFetter() {
         return this.U6i
     }
-    GetFettersObtainDataList(e) {
-        var t = new Array;
-        for (const i of e) {
+    GetFettersObtainDataList(t) {
+        var e = new Array;
+        for (const i of t) {
             var r = this.GetPhantomItemIdArrayByMonsterId(i);
             if (r && 0 !== r.length) {
-                let e = 0;
+                let t = 0;
                 for (const n of r)
-                    if (0 < (e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n))) break;
+                    if (0 < (t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n))) break;
                 var r = this.GetPhantomInstanceByItemId(r[0]),
                     a = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(i),
                     a = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(a.MonsterInfoId),
@@ -609,93 +611,93 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
                         Id: i,
                         Name: r.PhantomItem.MonsterName,
                         Icon: a,
-                        IsGet: 0 !== e
+                        IsGet: 0 !== t
                     };
-                t.push(r)
+                e.push(r)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "该怪物没有对应道具，请检查幻象道具表是否正确", ["monsterId", i])
         }
-        return t
+        return e
     }
-    SetPhantomRecommendData(e) {
-        this.A6i = new RecommendData, this.A6i.RoleId = e.Q6n, this.A6i.MonsterIdList = e.wBs, this.A6i.MainPropId = e.xBs, this.A6i.FetterGroupId = e.Kws
+    SetPhantomRecommendData(t) {
+        this.A6i = new RecommendData, this.A6i.RoleId = t.Q6n, this.A6i.MonsterIdList = t.wBs, this.A6i.MainPropId = t.xBs, this.A6i.FetterGroupId = t.Kws
     }
     get PhantomRecommendData() {
         return this.A6i
     }
-    CheckIfHasPhantomSatisfiedLevelCondition(e, t) {
+    CheckIfHasPhantomSatisfiedLevelCondition(t, e) {
         let r = [];
-        if (0 !== (r = 0 !== e ? ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByPhantomItemId(e) : ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()).length)
+        if (0 !== (r = 0 !== t ? ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByPhantomItemId(t) : ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()).length)
             for (const i of r) {
                 var a = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(i.GetUniqueId());
-                if (a && a.GetPhantomLevel() >= t) return !0
+                if (a && a.GetPhantomLevel() >= e) return !0
             }
         return !1
     }
     CheckIfHasPhantomLevelMax() {
-        for (const e of this.GetPhantomBattleDataMap().values())
-            if (this.GetPhantomMaxLevel(e.GetUniqueId()) === e.GetPhantomLevel()) return !0;
+        for (const t of this.GetPhantomBattleDataMap().values())
+            if (this.GetPhantomMaxLevel(t.GetUniqueId()) === t.GetPhantomLevel()) return !0;
         return !1
     }
-    CheckIfExistPhantomCanEquipInItemList(e) {
-        for (const r of e) {
-            var t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByPhantomItemId(r);
-            if (0 === t.length) return !1;
-            for (const a of t)
+    CheckIfExistPhantomCanEquipInItemList(t) {
+        for (const r of t) {
+            var e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByPhantomItemId(r);
+            if (0 === e.length) return !1;
+            for (const a of e)
                 if (!this.CheckPhantomIsEquip(a.GetUniqueId())) return !0
         }
         return !1
     }
-    GetPhantomItemNumByItemId(e) {
-        var t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList();
-        if (0 === t.length) return 0;
+    GetPhantomItemNumByItemId(t) {
+        var e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList();
+        if (0 === e.length) return 0;
         let r = 0;
-        for (const a of t) a.GetConfigId() === e && r++;
+        for (const a of e) a.GetConfigId() === t && r++;
         return r
     }
-    static FilterShowAttribute(e) {
-        const t = new Array,
+    static FilterShowAttribute(t) {
+        const e = new Array,
             r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionMainViewShowAttribute");
-        return e.forEach(e => {
-            r.includes(e.Id) && t.push(e)
-        }), t
+        return t.forEach(t => {
+            r.includes(t.Id) && e.push(t)
+        }), e
     }
-    GetCurrentViewShowPhantomList(e) {
-        var t = e.IsTrialRole(),
+    GetCurrentViewShowPhantomList(t) {
+        var e = t.IsTrialRole(),
             r = new Array;
-        if (t) {
-            var a = e.GetPhantomData().GetDataMap();
-            for (let e = 0; e < 5; ++e) {
-                var i = a.get(e);
+        if (e) {
+            var a = t.GetPhantomData().GetDataMap();
+            for (let t = 0; t < 5; ++t) {
+                var i = a.get(t);
                 r.push(i)
             }
         } else {
-            var n = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e.GetRoleId()).GetIncrIdList(),
+            var n = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(t.GetRoleId()).GetIncrIdList(),
                 o = n.length;
-            for (let e = 0; e < o; e++) {
-                var s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n[e]);
+            for (let t = 0; t < o; t++) {
+                var s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n[t]);
                 r.push(s)
             }
         }
         return r
     }
-    GetSortedExpMaterialList(e, t, r) {
-        return this.GetExpMaterialList(e, t, !0, r).sort(this.N6i)
+    GetSortedExpMaterialList(t, e, r) {
+        return this.GetExpMaterialList(t, e, !0, r).sort(this.N6i)
     }
-    GetExpMaterialList(e, i = 0, t = !1, r = !1) {
-        var a = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetLevelUpItemList(e);
+    GetExpMaterialList(t, i = 0, e = !1, r = !1) {
+        var a = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetLevelUpItemList(t);
         const n = [];
-        if (a.forEach(e => {
-                var t = ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByConfigId(e.Id),
-                    r = t.length;
-                for (let e = 0; e < r; e++) {
-                    var a = t[e];
+        if (a.forEach(t => {
+                var e = ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByConfigId(t.Id),
+                    r = e.length;
+                for (let t = 0; t < r; t++) {
+                    var a = e[t];
                     0 < i && a.GetQuality() > i || n.push(a)
                 }
             }), !r)
             for (const s of ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByMainType(3)) {
                 if (9 === s.GetType()) {
-                    if (s.GetUniqueId() === e) continue;
-                    if (t && s.GetIsLock()) continue;
+                    if (s.GetUniqueId() === t) continue;
+                    if (e && s.GetIsLock()) continue;
                     if (0 < i && s.GetQuality() > i) continue;
                     var o = this.GetPhantomBattleData(s.GetUniqueId());
                     if (0 === o.GetPhantomLevel() && 0 === o.GetExp()) continue;
@@ -705,85 +707,91 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
             }
         return n
     }
-    GetIfSimpleState(e) {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsSimpleDetail);
-        return !!t && !!t.has(e) && t.get(e)
+    GetIfSimpleState(t) {
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsSimpleDetail);
+        return !!e && !!e.has(t) && e.get(t)
     }
-    SaveIfSimpleState(e, t) {
+    SaveIfSimpleState(t, e) {
         let r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsSimpleDetail);
-        (r = r || new Map).set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsSimpleDetail, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeVisionSimplyState)
+        (r = r || new Map).set(t, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsSimpleDetail, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeVisionSimplyState)
     }
-    SaveVisionSkillState(e, t) {
+    SaveVisionSkillState(t, e) {
         let r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSpecialSkillShowMap);
-        (r = r || new Map).set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSpecialSkillShowMap, r)
+        (r = r || new Map).set(t, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSpecialSkillShowMap, r)
     }
-    GetIfVisionSkillState(e) {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSpecialSkillShowMap);
-        return !!t && !!t.has(e) && t.get(e)
+    GetIfVisionSkillState(t) {
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSpecialSkillShowMap);
+        return !!e && !!e.has(t) && e.get(t)
     }
-    CalculateExpBackItem(e) {
-        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList(),
-            r = t.length;
-        let a = e;
+    CalculateExpBackItem(t) {
+        var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemList(),
+            r = e.length;
+        let a = t;
         var i = new Map;
-        for (let e = r - 1; 0 <= e; e--) {
-            var n = Math.floor(a / t[e].Exp);
-            a %= t[e].Exp, 0 < n && i.set(t[e].ItemId, n)
+        for (let t = r - 1; 0 <= t; t--) {
+            var n = Math.floor(a / e[t].Exp);
+            a %= e[t].Exp, 0 < n && i.set(e[t].ItemId, n)
         }
         return i
     }
-    CheckVisionIdentifyRedDot(e) {
-        var t, e = this.GetPhantomDataBase(e);
-        return !!e && (t = e.GetIfHaveUnIdentifySubProp(), e = e.GetIfHaveEnoughIdentifyConsumeItem(1), t) && e
+    CheckVisionIdentifyRedDot(t) {
+        var e, t = this.GetPhantomDataBase(t);
+        return !!t && (e = t.GetIfHaveUnIdentifySubProp(), t = t.GetIfHaveEnoughIdentifyConsumeItem(1), e) && t
     }
     CheckVisionLevelUpSettingRedDot() {
         return !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpSettingRedDot, !1) && LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpIdentifyRedDot, !1))
     }
-    IsVisionHighQuality(e) {
-        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionLevelUpQualityLimit();
-        return e.GetConfig().QualityId > t
+    IsVisionHighQuality(t) {
+        var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionLevelUpQualityLimit();
+        return t.GetConfig().QualityId > e
     }
-    IsVisionHighLevel(e) {
-        return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionLevelUpLevelLimit() < e.GetPhantomLevel()
+    IsVisionHighLevel(t) {
+        return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionLevelUpLevelLimit() < t.GetPhantomLevel()
     }
-    IsVisionHighRare(e) {
-        return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionLevelUpRareLimit() < e.GetRareConfig().Rare
+    IsVisionHighRare(t) {
+        return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionLevelUpRareLimit() < t.GetRareConfig().Rare
     }
     get QualityUnlockTipsList() {
         return this.O6i
     }
-    CacheNewSkinData(e) {
-        var t = new VisionUnlockQualityData,
-            e = (t.SkinId = e, t.MonsterItemId = e, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e).QualityId);
-        t.UnlockQuality = e, ModelManager_1.ModelManager.PhantomBattleModel.QualityUnlockTipsList.push(t)
+    CacheNewSkinData(t) {
+        var e = new VisionUnlockQualityData,
+            t = (e.SkinId = t, e.MonsterItemId = t, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).QualityId);
+        e.UnlockQuality = t, ModelManager_1.ModelManager.PhantomBattleModel.QualityUnlockTipsList.push(e)
     }
-    CacheNewQualityData(e) {
-        e.BBs.forEach(e => {
-            var t = new VisionUnlockQualityData,
-                r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e).QualityId;
-            t.MonsterItemId = e, t.UnlockQuality = r, ModelManager_1.ModelManager.PhantomBattleModel.QualityUnlockTipsList.push(t)
+    CacheNewQualityData(t) {
+        t.BBs.forEach(t => {
+            var e = new VisionUnlockQualityData,
+                r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).QualityId;
+            e.MonsterItemId = t, e.UnlockQuality = r, ModelManager_1.ModelManager.PhantomBattleModel.QualityUnlockTipsList.push(e)
         })
     }
-    GetMainAttributeKey(e) {
-        return this.GetSortMainAttributeMap().has(e) ? this.GetSortMainAttributeMap().get(e) : this.GetSortMainPercentageAttributeMap().has(e) ? this.GetSortMainPercentageAttributeMap().get(e) : 0
+    GetMainAttributeKey(t) {
+        return this.GetSortMainAttributeMap().has(t) ? this.GetSortMainAttributeMap().get(t) : this.GetSortMainPercentageAttributeMap().has(t) ? this.GetSortMainPercentageAttributeMap().get(t) : 0
     }
-    GetSortRuleIdByPropIndex(e, t) {
+    GetMainAttributeCost(t) {
+        return this.GetSortMainAttributeCostMap().has(t) ? this.GetSortMainAttributeCostMap().get(t) : 0
+    }
+    GetSortRuleIdByPropIndex(t, e) {
         var r, a;
-        for ([r, a] of t === CommonComponentDefine_1.RATIO ? this.GetSortMainPercentageAttributeMap() : this.GetSortMainAttributeMap())
-            if (e === a) return r;
+        for ([r, a] of e === CommonComponentDefine_1.RATIO ? this.GetSortMainPercentageAttributeMap() : this.GetSortMainAttributeMap())
+            if (t === a) return r;
         return 0
     }
     GetSortMainAttributeMap() {
         return this.I6i || (this.I6i = new Map, this.I6i.set(8, 10007), this.I6i.set(6, 10002), this.I6i.set(10, 10010), this.I6i.set(12, 8), this.I6i.set(13, 9), this.I6i.set(14, 35), this.I6i.set(15, 21), this.I6i.set(16, 22), this.I6i.set(17, 23), this.I6i.set(18, 24), this.I6i.set(19, 25), this.I6i.set(20, 26), this.I6i.set(21, 27), this.I6i.set(22, 11)), this.I6i
     }
     GetSortMainPercentageAttributeMap() {
-        return this.T6i || (this.T6i = new Map, this.T6i.set(9, 10007), this.T6i.set(7, 10002), this.T6i.set(11, 10010)), this.T6i
+        return this.T6i || (this.T6i = new Map, this.T6i.set(9, 10007), this.T6i.set(7, 10002), this.T6i.set(11, 10010), this.T6i.set(1001, 10007), this.T6i.set(1002, 10007), this.T6i.set(1003, 10007), this.T6i.set(1004, 10002), this.T6i.set(1005, 10002), this.T6i.set(1006, 10002), this.T6i.set(1007, 10010), this.T6i.set(1008, 10010), this.T6i.set(1009, 10010)), this.T6i
     }
-    GetSubAttributeKey(e) {
-        return this.GetSortSubAttributeMap().has(e) ? this.GetSortSubAttributeMap().get(e) : this.GetSortSubPercentageAttributeMap().has(e) ? this.GetSortSubPercentageAttributeMap().get(e) : 0
+    GetSubAttributeKey(t) {
+        return this.GetSortSubAttributeMap().has(t) ? this.GetSortSubAttributeMap().get(t) : this.GetSortSubPercentageAttributeMap().has(t) ? this.GetSortSubPercentageAttributeMap().get(t) : 0
     }
     GetSortSubAttributeMap() {
         return this.L6i || (this.L6i = new Map, this.L6i.set(25, 2), this.L6i.set(23, 1), this.L6i.set(27, 3), this.L6i.set(29, 11), this.L6i.set(30, 12), this.L6i.set(36, 11), this.L6i.set(37, 12), this.L6i.set(38, 13), this.L6i.set(39, 13), this.L6i.set(47, 7), this.L6i.set(48, 8), this.L6i.set(49, 9), this.L6i.set(50, 10)), this.L6i
+    }
+    GetSortMainAttributeCostMap() {
+        return this.GfC || (this.GfC = new Map, this.GfC.set(1001, 4), this.GfC.set(1002, 3), this.GfC.set(1003, 1), this.GfC.set(1004, 4), this.GfC.set(1005, 3), this.GfC.set(1006, 1), this.GfC.set(1007, 4), this.GfC.set(1008, 3), this.GfC.set(1009, 1)), this.GfC
     }
     GetSortSubPercentageAttributeMap() {
         return this.D6i || (this.D6i = new Map, this.D6i.set(26, 5), this.D6i.set(24, 4), this.D6i.set(28, 6)), this.D6i
@@ -791,99 +799,101 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
     GmClearData() {
         this.O6i.length = 0
     }
-    RecordVisionRecoveryRedDot(e) {
-        ModelManager_1.ModelManager.FunctionModel.IsOpen(10024001) && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRecoveryBatchTip, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryStorage))
+    RecordVisionRecoveryRedDot(t) {
+        ModelManager_1.ModelManager.FunctionModel.IsOpen(10024001) && (ModelManager_1.ModelManager.ServerStorageModel.Get(22).Set(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryStorage))
     }
     GetVisionRecoveryBatchRedDot() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRecoveryBatchTip) ?? !0;
-        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10024001) && e
+        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRecoveryBatchTip, 22);
+        var t = ModelManager_1.ModelManager.ServerStorageModel.Get(22).Get() ?? !0;
+        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10024001) && t
     }
-    RecordVisionRecoveryAimRedDot(e) {
-        ModelManager_1.ModelManager.FunctionModel.IsOpen(10100) && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRecoveryBatchAimTip, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryStorage))
+    RecordVisionRecoveryAimRedDot(t) {
+        ModelManager_1.ModelManager.FunctionModel.IsOpen(10100) && (ModelManager_1.ModelManager.ServerStorageModel.Get(23).Set(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRecoveryStorage))
     }
     GetVisionRecoveryBatchAimRedDot() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRecoveryBatchAimTip) ?? !0;
-        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10100) && e
+        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRecoveryBatchAimTip, 23);
+        var t = ModelManager_1.ModelManager.ServerStorageModel.Get(23).Get() ?? !0;
+        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10100) && t
     }
-    GetVisionRecoverySortPhantomItemList(e) {
-        var e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByAddCountItemInfo(e),
-            t = new Set;
-        return t.add(3), t.add(4), ModelManager_1.ModelManager.SortModel.SortDataByData(e, 4, t, !1), e
+    GetVisionRecoverySortPhantomItemList(t) {
+        var t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByAddCountItemInfo(t),
+            e = new Set;
+        return e.add(3), e.add(4), ModelManager_1.ModelManager.SortModel.SortDataByData(t, 4, e, !1), t
     }
-    RecordVisionRefineRedDot(e) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRefineTip, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineStorage)
+    RecordVisionRefineRedDot(t) {
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRefineTip, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineStorage)
     }
     GetVisionRefineRedDot() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRefineTip) ?? !0;
-        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10083) && e
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionRefineTip) ?? !0;
+        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10083) && t
     }
-    GetVisionRefineMaterialCost(e) {
-        e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(e);
-        if (e) return e.GetRareConfig().PolishCost
+    GetVisionRefineMaterialCost(t) {
+        t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(t);
+        if (t) return t.GetRareConfig().PolishCost
     }
-    GetVisionListRefineMainMaterialCost(e) {
-        var t = new Map;
-        for (const n of e) {
+    GetVisionListRefineMainMaterialCost(t) {
+        var e = new Map;
+        for (const n of t) {
             var r = this.GetVisionRefineMaterialCost(n);
             if (void 0 !== r)
-                for (var [a, i] of r) t.has(a) ? t.set(a, t.get(a) + i) : t.set(a, i)
+                for (var [a, i] of r) e.has(a) ? e.set(a, e.get(a) + i) : e.set(a, i)
         }
-        if (0 !== t.size) return t
+        if (0 !== e.size) return e
     }
-    GetVisionRefineSubMaterialCost(e) {
-        if (!(5 <= e)) {
-            e = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomVicePolishCostByLockCount(e);
-            if (void 0 !== e) return e.Cost
+    GetVisionRefineSubMaterialCost(t) {
+        if (!(5 <= t)) {
+            t = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomVicePolishCostByLockCount(t);
+            if (void 0 !== t) return t.Cost
         }
     }
     GetVisionRefineMaterialDefaultCost() {
-        var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfigAll();
-        if (e) return e[0].PolishCost
+        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfigAll();
+        if (t) return t[0].PolishCost
     }
     GetVisionRefineSubMaterialDefaultCost() {
-        var e, t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomVicePolishConfigAll();
-        if (t)
-            for ([e] of t[0].Cost) return new Map([
-                [e, 0]
+        var t, e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomVicePolishConfigAll();
+        if (e)
+            for ([t] of e[0].Cost) return new Map([
+                [t, 0]
             ])
     }
-    IsVisionRefineMainMaterialEnough(e) {
-        var t, r;
-        for ([t, r] of this.GetVisionRefineMaterialCost(e)) {
+    IsVisionRefineMainMaterialEnough(t) {
+        var e, r;
+        for ([e, r] of this.GetVisionRefineMaterialCost(t)) {
             var a = r;
-            if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) < a) return !1
+            if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) < a) return !1
         }
         return !0
     }
-    IsVisionListRefineMainMaterialEnough(e) {
-        var t, r, a = new Map;
-        for (const h of e) {
+    IsVisionListRefineMainMaterialEnough(t) {
+        var e, r, a = new Map;
+        for (const h of t) {
             var i = this.GetVisionRefineMaterialCost(h);
             if (void 0 !== i)
                 for (var [n, o] of i) a.has(n) ? a.set(n, a.get(n) + o) : a.set(n, o)
         }
-        for ([t, r] of a) {
+        for ([e, r] of a) {
             var s = r;
-            if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) < s) return !1
+            if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) < s) return !1
         }
         return !0
     }
-    IsVisionRefineSubMaterialEnough(e) {
-        e = this.GetVisionRefineSubMaterialCost(e);
-        if (void 0 !== e)
-            for (var [t, r] of e) return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) >= r;
+    IsVisionRefineSubMaterialEnough(t) {
+        t = this.GetVisionRefineSubMaterialCost(t);
+        if (void 0 !== t)
+            for (var [e, r] of t) return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) >= r;
         return !1
     }
-    GetPhantomMainRandGroupId(e) {
-        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e).MainProp.RandGroupId;
-        return t || (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象主属性组配置失败, 请检查配置表", ["id", e]), -1)
+    GetPhantomMainRandGroupId(t) {
+        var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).MainProp.RandGroupId;
+        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象主属性组配置失败, 请检查配置表", ["id", t]), -1)
     }
-    GetPhantomMainPropItemRefineAvailableIdList(e) {
-        var t = this.GetPhantomMainRandGroupId(e),
-            t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyByRandGroupId(t);
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象主属性池失败, 请检查配置表", ["id", e]), [];
+    GetPhantomMainPropItemRefineAvailableIdList(t) {
+        var e = this.GetPhantomMainRandGroupId(t),
+            e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyByRandGroupId(e);
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象主属性池失败, 请检查配置表", ["id", t]), [];
         var r = [];
-        for (const i of t) {
+        for (const i of e) {
             var a = i.PropGroup;
             r.push(a[0])
         }
@@ -892,24 +902,24 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
     GetVisionLevelUpMaterialPutInMode() {
         return this._1l
     }
-    SetVisionLevelUpMaterialPutInMode(e) {
-        this._1l !== e && (this._1l = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpMaterialPutInMode, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionLevelUpMaterialPutInModeChange))
+    SetVisionLevelUpMaterialPutInMode(t) {
+        this._1l !== t && (this._1l = t, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpMaterialPutInMode, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionLevelUpMaterialPutInModeChange))
     }
     GetVisionLevelUpMaterialUseType() {
         return this.u1l
     }
-    SetVisionLevelUpMaterialUseType(e) {
-        this.u1l !== e && (this.u1l = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpMaterialUseType, e))
+    SetVisionLevelUpMaterialUseType(t) {
+        this.u1l !== t && (this.u1l = t, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpMaterialUseType, t))
     }
     GetVisionLevelUpIdentify() {
         return this.YDu
     }
-    SetVisionLevelUpIdentify(e) {
-        this.YDu !== e && (this.YDu = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpIdentify, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionLevelUpIdentifyChange))
+    SetVisionLevelUpIdentify(t) {
+        this.YDu !== t && (this.YDu = t, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpIdentify, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionLevelUpIdentifyChange))
     }
-    GetPhantomBattleDataByPhantomItem(e) {
-        var t = new PhantomBattleData_1.PhantomBattleData;
-        return t.SetData(e), t
+    GetPhantomBattleDataByPhantomItem(t) {
+        var e = new PhantomBattleData_1.PhantomBattleData;
+        return e.SetData(t), e
     }
     AddNeedCameraFocusMethodDisableViewCount() {
         this.VH_++, this.UpdateCameraFocusMethod()
@@ -918,8 +928,23 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
         this.VH_--, this.UpdateCameraFocusMethod()
     }
     UpdateCameraFocusMethod() {
-        var e = 0 < this.VH_ ? 3 : 1;
-        UiCameraManager_1.UiCameraManager.Get().GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent).SetCameraFocusMethod(e)
+        var t = 0 < this.VH_ ? 3 : 1;
+        UiCameraManager_1.UiCameraManager.Get().GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent).SetCameraFocusMethod(t)
+    }
+    SetSelfPhantomConfigCode(t) {
+        this.PhantomConfigData.SelfPhantomConfigCode = t
+    }
+    GetPhantomConfigData() {
+        return this.PhantomConfigData
+    }
+    GetSelfPhantomConfigCode() {
+        return this.PhantomConfigData.SelfPhantomConfigCode
+    }
+    UpdatePhantomConfigData(t) {
+        this.PhantomConfigData.UpdateFetterMap(t.dJg)
+    }
+    CacheShareConfigData(t) {
+        this.PhantomConfigData.CacheShareFetterMap(t.dJg)
     }
 }
 exports.PhantomBattleModel = PhantomBattleModel;

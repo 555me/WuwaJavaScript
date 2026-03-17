@@ -6,7 +6,7 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 class SpringManorAlbumTabItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ryg = 0
+        super(...arguments), this.Lyg = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,10 +20,10 @@ class SpringManorAlbumTabItem extends UiPanelBase_1.UiPanelBase {
         this.GetText(1)?.ShowTextNew(e)
     }
     InitProgress(e, t) {
-        this.Ryg = t, this.SetCurProgress(e)
+        this.Lyg = t, this.SetCurProgress(e)
     }
     SetCurProgress(e) {
-        this.GetText(2)?.SetText(e + "/" + this.Ryg)
+        this.GetText(2)?.SetText(e + "/" + this.Lyg)
     }
     SetSelected(e) {
         this.GetExtendToggle(0)?.SetToggleState(e ? 1 : 0)

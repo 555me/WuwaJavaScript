@@ -10,6 +10,9 @@ class FilterSortController extends UiControllerBase_1.UiControllerBase {
         var r = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(e.UniqueId);
         2 === r.ConfigId || 4 === r.ConfigId ? UiManager_1.UiManager.OpenView("VisionFilterView", e) : UiManager_1.UiManager.OpenView("FilterView", e)
     }
+    static OpenPhantomFilterView(e) {
+        UiManager_1.UiManager.OpenView("PhantomFilterPopupView", e)
+    }
     static OpenSortView(e) {
         UiManager_1.UiManager.OpenView("SortView", e)
     }

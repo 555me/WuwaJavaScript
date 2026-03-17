@@ -25,14 +25,14 @@ const UE = require("ue"),
     POINTER_DOWN_DELAY = 500;
 class HonamiStoryGridItemBase extends UiPanelBase_1.UiPanelBase {
     constructor(t, i = void 0, s = void 0) {
-        super(), this.Pco = t, this.OnEnterGridCb = void 0, this.OnExitGridCb = void 0, this.OnDownGridCb = void 0, this.OnClickedGridCb = void 0, this.Panel = void 0, this.Data = void 0, this.qqm = void 0, this.Dfd = !1, this.jdm = 0, this.QOm = void 0, this.BKs = Vector_1.Vector.Create(0, 0, 0), this.n5t = Vector_1.Vector.Create(0, 0, 0), this.pBf = Vector_1.Vector.Create(0, 0, 0), this.vBf = Vector_1.Vector.Create(0, 0, 0), this.Hdm = 0, this.$dm = 0, this.Wdm = DARG_MOVE_DISTANCE, this.mmm = 0, this.ipf = !1, this.bzt = !1, this.rpf = !1, this.hSf = !1, this.Lnm = !1, this.Kdm = 0, this.Ikm = 0, this.ItemGridItem = void 0, this.SpriteBg = void 0, this.SweepItem = void 0, this.uhm = () => {
+        super(), this.Pco = t, this.OnEnterGridCb = void 0, this.OnExitGridCb = void 0, this.OnDownGridCb = void 0, this.OnClickedGridCb = void 0, this.Panel = void 0, this.Data = void 0, this.qqm = void 0, this.Dfd = !1, this.jdm = 0, this.QOm = void 0, this.BKs = Vector_1.Vector.Create(0, 0, 0), this.n5t = Vector_1.Vector.Create(0, 0, 0), this.vBf = Vector_1.Vector.Create(0, 0, 0), this.yBf = Vector_1.Vector.Create(0, 0, 0), this.Hdm = 0, this.$dm = 0, this.Wdm = DARG_MOVE_DISTANCE, this.mmm = 0, this.Cpf = !1, this.bzt = !1, this.ppf = !1, this.ESf = !1, this.Lnm = !1, this.Kdm = 0, this.Ikm = 0, this.ItemGridItem = void 0, this.SpriteBg = void 0, this.SweepItem = void 0, this.uhm = () => {
             this.DoClickedGridButton()
         }, this.OnBtnPointDown = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogicState();
             2 !== t && 1 !== t || ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic().CloseTips()
-        }, this.ySf = () => {
+        }, this.BSf = () => {
             ModelManager_1.ModelManager.HonamiStoryModel.GetInteractController().OnHoverItem(!0, this.GetButton(2).RootUIComp)
-        }, this.SSf = () => {
+        }, this.kSf = () => {
             ModelManager_1.ModelManager.HonamiStoryModel.GetInteractController().OnUnHover()
         }, this.OnPointerEnter = () => {
             ModelManager_1.ModelManager.HonamiStoryModel.GetInteractController().IsSellDragging && this.ItemGridItem.DoSellLogic(), !this.bzt && this.OnEnterGridCb && (this.OnEnterGridCb(this.ItemGridItem), ModelManager_1.ModelManager.HonamiStoryModel.GetInteractController().OnHoverItem(!1, this.ItemGridItem.GetPanelForHover()))
@@ -44,23 +44,23 @@ class HonamiStoryGridItemBase extends UiPanelBase_1.UiPanelBase {
             if (0 !== t) {
                 if (4 === t) {
                     const i = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0);
-                    i && this.pBf.DeepCopy(i.pointerPosition)
+                    i && this.vBf.DeepCopy(i.pointerPosition)
                 }
             } else {
                 this.ItemGridItem.SetCanOpenTips(!0);
                 const i = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0);
                 i && (this.Hdm = 0, this.$dm = 0, this.BKs.DeepCopy(i.pointerPosition), this.Dfd = !0, this.jdm = Time_1.Time.Now, this.QOm = TimerSystem_1.TimerSystem.Delay(() => {
                     AudioSystem_1.AudioSystem.PostEvent("play_ui_honamistory_backpack_drag")
-                }, POINTER_DOWN_DELAY)), this.rpf = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging(), this.rpf && ((t = ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic()) && t.PickUp(this), this.opf(), this.Panel.OnDragBegin(i, this), this.Panel.OnDrag(i, this))
+                }, POINTER_DOWN_DELAY)), this.ppf = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging(), this.ppf && ((t = ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic()) && t.PickUp(this), this.vpf(), this.Panel.OnDragBegin(i, this), this.Panel.OnDrag(i, this))
             }
         }, this.OnPointerCancel = () => {
-            this.ipf || this.OnPointerUp()
+            this.Cpf || this.OnPointerUp()
         }, this.OnPointerUp = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogicState();
-            this.gGm(), this.ItemGridItem.SetCanOpenTips(5 !== t && 6 !== t), this.rpf && ((t = ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic()) && t.PutDown(this), t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.Panel.OnDragEnd(t, this), this.rpf = !1, ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0))
+            this.gGm(), this.ItemGridItem.SetCanOpenTips(5 !== t && 6 !== t), this.ppf && ((t = ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic()) && t.PutDown(this), t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.Panel.OnDragEnd(t, this), this.ppf = !1, ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0))
         }, this.OnDragBegin = t => {
-            if (this.ipf = !0, this.vIf(!0, t)) return !1;
-            if (this.rpf) return !1;
+            if (this.Cpf = !0, this.BIf(!0, t)) return !1;
+            if (this.ppf) return !1;
             if (!this.lkm(!0)) return !1;
             this.n5t.DeepCopy(t.pointerPosition);
             var i = Time_1.Time.Now - this.jdm;
@@ -76,8 +76,8 @@ class HonamiStoryGridItemBase extends UiPanelBase_1.UiPanelBase {
             this.n5t.DeepCopy(t.pointerPosition);
             var i = this.n5t.X - this.BKs.X,
                 i = (this.Hdm += i, this.n5t.Y - this.BKs.Y);
-            return this.$dm += i, this.BKs.DeepCopy(this.n5t), !this.bzt && Math.abs(this.Hdm) + Math.abs(this.$dm) > this.Wdm ? (this.rpf || (this.opf(), this.Panel.OnDragBegin(t, this)), !(this.bzt = !0)) : !this.bzt || (this.Panel.OnDrag(t, this), !1)
-        }, this.OnDragEnd = t => (this.vIf(!1, void 0), this.ipf = !1, this.lkm(!1) ? (this.Panel.OnDragEnd(t, this), AudioSystem_1.AudioSystem.PostEvent("play_ui_honamistory_backpack_equip"), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0), this.bzt = !1, this.rpf = !1, this.hSf = !1) : !0), this.OnClickedItem = () => {
+            return this.$dm += i, this.BKs.DeepCopy(this.n5t), !this.bzt && Math.abs(this.Hdm) + Math.abs(this.$dm) > this.Wdm ? (this.ppf || (this.vpf(), this.Panel.OnDragBegin(t, this)), !(this.bzt = !0)) : !this.bzt || (this.Panel.OnDrag(t, this), !1)
+        }, this.OnDragEnd = t => (this.BIf(!1, void 0), this.Cpf = !1, this.lkm(!1) ? (this.Panel.OnDragEnd(t, this), AudioSystem_1.AudioSystem.PostEvent("play_ui_honamistory_backpack_equip"), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0), this.bzt = !1, this.ppf = !1, this.ESf = !1) : !0), this.OnClickedItem = () => {
             var t, i;
             !this.bzt && this.OnClickedGridCb && (t = this.RootItem.GetUIWorldPosition(), t = new Vector2D_1.Vector2D(t.X, t.Z), i = new Vector2D_1.Vector2D(this.RootItem.Width, this.RootItem.Height), this.OnClickedGridCb(this.ItemGridItem, t, i))
         }, i && (this.Panel = i), s && (this.Data = s)
@@ -97,7 +97,7 @@ class HonamiStoryGridItemBase extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         var t = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World),
             i = UE.WidgetLayoutLibrary.GetViewportScale(GlobalData_1.GlobalData.World);
-        this.mmm = t.Y / i, this.Wdm = i * DARG_MOVE_DISTANCE, this.Kdm = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDragThresholdSpeed(), this.SpriteBg = this.GetSprite(1), this.GetButton(2)?.OnPointDownCallBack.Bind(this.OnBtnPointDown), this.GetButton(2)?.OnPointEnterCallBack.Bind(this.ySf), this.GetButton(2)?.OnPointExitCallBack.Bind(this.SSf)
+        this.mmm = t.Y / i, this.Wdm = i * DARG_MOVE_DISTANCE, this.Kdm = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDragThresholdSpeed(), this.SpriteBg = this.GetSprite(1), this.GetButton(2)?.OnPointDownCallBack.Bind(this.OnBtnPointDown), this.GetButton(2)?.OnPointEnterCallBack.Bind(this.BSf), this.GetButton(2)?.OnPointExitCallBack.Bind(this.kSf)
     }
     OnBeforeDestroy() {
         this.GetButton(2)?.OnPointDownCallBack.Unbind(), this.GetButton(2)?.OnPointEnterCallBack.Unbind(), this.GetButton(2)?.OnPointExitCallBack.Unbind()
@@ -178,13 +178,13 @@ class HonamiStoryGridItemBase extends UiPanelBase_1.UiPanelBase {
         var i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogicState();
         return t ? void 0 !== this.fGt && (0 === i || 1 === i || 2 === i) : this.Dfd && (0 === i || 6 === i || 5 === i)
     }
-    vIf(t, i) {
+    BIf(t, i) {
         if (4 !== ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogicState()) return !1;
         var s = ModelManager_1.ModelManager.HonamiStoryModel.GetInteractController();
         if (!t) return !(s.IsSellDragging = !1);
-        if (this.rpf) return s.IsSellDragging = !0, this.ItemGridItem.DoSellLogic(), !0;
-        this.vBf.DeepCopy(i.pointerPosition);
-        t = MathUtils_1.MathUtils.GetAngleByVector2D(this.vBf.SubtractionEqual(this.pBf));
+        if (this.ppf) return s.IsSellDragging = !0, this.ItemGridItem.DoSellLogic(), !0;
+        this.yBf.DeepCopy(i.pointerPosition);
+        t = MathUtils_1.MathUtils.GetAngleByVector2D(this.yBf.SubtractionEqual(this.vBf));
         return (Math.abs(t) < DRAG_MIN_ANGLE || Math.abs(t) > DRAG_MAX_ANGLE) && (s.IsSellDragging = !0, this.ItemGridItem.DoSellLogic(), !0)
     }
     _km() {
@@ -198,10 +198,10 @@ class HonamiStoryGridItemBase extends UiPanelBase_1.UiPanelBase {
         this.QOm && this.QOm.Valid() && TimerSystem_1.TimerSystem.Remove(this.QOm), this.QOm = void 0
     }
     MarkUseCancel() {
-        this.hSf = !0
+        this.ESf = !0
     }
     GetIsUseCancel() {
-        return this.hSf
+        return this.ESf
     }
     TriggerOnEnterGridCb() {
         Info_1.Info.IsInGamepad() && this.OnEnterGridCb?.(this.ItemGridItem)
@@ -210,7 +210,7 @@ class HonamiStoryGridItemBase extends UiPanelBase_1.UiPanelBase {
         var t = this.ItemGridItem.DraggableComponent;
         t.OnPointEnterCallBack.Bind(this.OnPointerEnter), t.OnPointExitCallBack.Bind(this.OnPointerExit), t.OnPointDownCallBack.Bind(this.OnPointerDown), t.OnPointCancelCallBack.Bind(this.OnPointerCancel), t.OnPointUpCallBack.Bind(this.OnPointerUp), t.OnPointerBeginDragCallBack.Bind(this.OnDragBegin), t.OnPointerDragCallBack.Bind(this.OnDrag), t.OnPointerEndDragCallBack.Bind(this.OnDragEnd)
     }
-    opf() {
+    vpf() {
         1 === this.GetData().GetItemType() ? ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(6) : ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(5)
     }
     GetBtnItem() {

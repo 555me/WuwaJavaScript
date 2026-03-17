@@ -44,8 +44,8 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase {
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "Entity找不到SceneItemMoveComponent", ["entityId", v])
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "实体不合法", ["entityId", v])
             }
-            Net_1.Net.Call(20752, t, e => {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29945)
+            Net_1.Net.Call(27734, t, e => {
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23760)
             });
             for (const M of o) {
                 var _ = M.Entity.GetComponent(139),

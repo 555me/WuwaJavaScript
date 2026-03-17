@@ -37,14 +37,14 @@ const puerts_1 = require("puerts"),
 exports.DEFAULT_CAMERA_HEIGHT_RATE = .5;
 let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnimationComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Actor = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.PerformComp = void 0, this.Mesh = void 0, this.AnimationComp = void 0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.AnimLogicParamsSetter = void 0, this.d3r = -1, this.Wnr = Vector_1.Vector.Create(), this.MovementNormal = Vector_1.Vector.Create(), this.BufferModelTransform = Transform_1.Transform.Create(), this.BufferOriginTransform = Transform_1.Transform.Create(), this.BufferShowTransform = Transform_1.Transform.Create(), this.BufferNowTime = 0, this.BufferTimeLength = 0, this.LastRemainBufferFrame = 0, this.RemainBufferTime = 0, this.MeshLocationOffset = Vector_1.Vector.Create(), this.BufferLocation = !1, this.Handle = void 0, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.TemporaryHiddenHandle = 0, this.HiddenCount = -1, this.CameraPositionType = 2, this.CameraPositionOffset = Vector_1.Vector.Create(), this.TmpTransform = Transform_1.Transform.Create(), this.TmpTransform2 = Transform_1.Transform.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.TmpDirect = Vector_1.Vector.Create(), this.TmpDirect2 = Vector_1.Vector.Create(), this.TmpDirect3 = Vector_1.Vector.Create(), this.ri_ = 0, this.zsf = (t, i) => {
+        super(...arguments), this.Actor = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.PerformComp = void 0, this.Mesh = void 0, this.AnimationComp = void 0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.AnimLogicParamsSetter = void 0, this.d3r = -1, this.Wnr = Vector_1.Vector.Create(), this.MovementNormal = Vector_1.Vector.Create(), this.BufferModelTransform = Transform_1.Transform.Create(), this.BufferOriginTransform = Transform_1.Transform.Create(), this.BufferShowTransform = Transform_1.Transform.Create(), this.BufferNowTime = 0, this.BufferTimeLength = 0, this.LastRemainBufferFrame = 0, this.RemainBufferTime = 0, this.MeshLocationOffset = Vector_1.Vector.Create(), this.BufferLocation = !1, this.Handle = void 0, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.TemporaryHiddenHandle = 0, this.HiddenCount = -1, this.CameraPositionType = 2, this.CameraPositionOffset = Vector_1.Vector.Create(), this.TmpTransform = Transform_1.Transform.Create(), this.TmpTransform2 = Transform_1.Transform.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.TmpDirect = Vector_1.Vector.Create(), this.TmpDirect2 = Vector_1.Vector.Create(), this.TmpDirect3 = Vector_1.Vector.Create(), this.ri_ = 0, this.daf = (t, i) => {
             t === this.Entity.Id && i && (this.StartForceDisableAnimOptimization(1), this.ri_ = 2)
         }, this.OnRequestClearMeshRotationBuffer = () => {
             this.StopModelBuffer()
         }
     }
     static get Dependencies() {
-        return [247, 0]
+        return [248, 0]
     }
     get MainAnimInstance() {
         return this.MainAnimInstanceInternal
@@ -59,7 +59,7 @@ let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnima
         return !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.CheckGetComponent(247), this.ActorComp.Actor?.Mesh ? (this.Actor = this.ActorComp.Actor, this.Mesh = this.Actor.Mesh, this.MoveComp = this.Entity.GetComponent(249), this.PerformComp = this.Entity.GetComponent(250), Info_1.Info.EnableForceTick || (this.AnimationComp = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()), this.AnimationComp?.IsValid() || (this.AnimationComp = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)), this.AnimationComp.SetComponentTickEnabled(!0)), this.GetAnimInstanceFromMesh(), !!this.MainAnimInstanceInternal && (this.IsPlayer = !1, this.DefaultVisibilityBasedAnimTickOption = 3, this.Grn(), this.pie(), this.AddEvents(), this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.CameraPosition) ? (this.CameraPositionType = 0, this.CameraPositionOffset.FromUeVector(this.Mesh.D_GetSocketTransform(VehicleAnimationComponent_1.CameraPosition, 1).GetLocation())) : this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.SeatProp01) ? (this.CameraPositionType = 1, this.CameraPositionOffset.FromUeVector(this.Mesh.D_GetSocketTransform(VehicleAnimationComponent_1.SeatProp01, 1).GetLocation())) : this.CameraPositionType = 2, !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型仍未初始化", ["Entity", this.Entity.Id]), !1)
+        return this.ActorComp = this.Entity.CheckGetComponent(248), this.ActorComp.Actor?.Mesh ? (this.Actor = this.ActorComp.Actor, this.Mesh = this.Actor.Mesh, this.MoveComp = this.Entity.GetComponent(250), this.PerformComp = this.Entity.GetComponent(251), Info_1.Info.EnableForceTick || (this.AnimationComp = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()), this.AnimationComp?.IsValid() || (this.AnimationComp = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)), this.AnimationComp.SetComponentTickEnabled(!0)), this.GetAnimInstanceFromMesh(), !!this.MainAnimInstanceInternal && (this.IsPlayer = !1, this.DefaultVisibilityBasedAnimTickOption = 3, this.Grn(), this.pie(), this.AddEvents(), this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.CameraPosition) ? (this.CameraPositionType = 0, this.CameraPositionOffset.FromUeVector(this.Mesh.D_GetSocketTransform(VehicleAnimationComponent_1.CameraPosition, 1).GetLocation())) : this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.SeatProp01) ? (this.CameraPositionType = 1, this.CameraPositionOffset.FromUeVector(this.Mesh.D_GetSocketTransform(VehicleAnimationComponent_1.SeatProp01, 1).GetLocation())) : this.CameraPositionType = 2, !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型仍未初始化", ["Entity", this.Entity.Id]), !1)
     }
     pie() {
         this.BufferOriginTransform.FromUeTransform(this.Mesh.D_GetRelativeTransform()), this.BufferShowTransform.FromUeTransform(this.Mesh.D_GetRelativeTransform())
@@ -252,10 +252,10 @@ let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnima
         return this.Actor.Mesh.D_K2_GetComponentToWorld()
     }
     AddEvents() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer, this.OnRequestClearMeshRotationBuffer), EventSystem_1.EventSystem.AddWithTarget(this.Handle, EventDefine_1.EEventName.OnPreSetActorHidden, this.zsf)
+        EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer, this.OnRequestClearMeshRotationBuffer), EventSystem_1.EventSystem.AddWithTarget(this.Handle, EventDefine_1.EEventName.OnPreSetActorHidden, this.daf)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer, this.OnRequestClearMeshRotationBuffer), EventSystem_1.EventSystem.RemoveWithTarget(this.Handle, EventDefine_1.EEventName.OnPreSetActorHidden, this.zsf)
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer, this.OnRequestClearMeshRotationBuffer), EventSystem_1.EventSystem.RemoveWithTarget(this.Handle, EventDefine_1.EEventName.OnPreSetActorHidden, this.daf)
     }
     ConsumeRootMotion() {
         this.Mesh?.GetAnimInstance()?.ConsumeExtractedRootMotion(1);
@@ -278,5 +278,5 @@ let VehicleAnimationComponent = VehicleAnimationComponent_1 = class VehicleAnima
         } else t.DeepCopy(this.Mesh.D_GetSocketLocation(i))
     }
 };
-VehicleAnimationComponent.CameraPosition = new UE.FName("CameraPosition"), VehicleAnimationComponent.SeatProp01 = new UE.FName("SeatProp01"), VehicleAnimationComponent = VehicleAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(248)], VehicleAnimationComponent), exports.VehicleAnimationComponent = VehicleAnimationComponent;
+VehicleAnimationComponent.CameraPosition = new UE.FName("CameraPosition"), VehicleAnimationComponent.SeatProp01 = new UE.FName("SeatProp01"), VehicleAnimationComponent = VehicleAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(249)], VehicleAnimationComponent), exports.VehicleAnimationComponent = VehicleAnimationComponent;
 //# sourceMappingURL=VehicleAnimationComponent.js.map

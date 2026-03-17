@@ -15,7 +15,7 @@ const UE = require("ue"),
     BAR_ANIM_TIME = 750;
 class SpringManorAtmosphereLevelUpView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.PAt = 0, this.UQa = 0, this.YVg = 0, this.zVl = 0, this.JVg = 0, this.zVg = 0, this.ZVg = 0, this.e8g = 0, this.t8g = 0, this.i8g = 0, this.nJa = (t, i) => {
+        super(...arguments), this.PAt = 0, this.UQa = 0, this.fVg = 0, this.zVl = 0, this.gVg = 0, this.CVg = 0, this.pVg = 0, this.vVg = 0, this.yVg = 0, this.SVg = 0, this.nJa = (t, i) => {
             "Max" === i ? this.GetText(2)?.ShowTextNew(SpringManorDefine_1.TEXT_ID_ATMOSPHERER_MAX) : "LevelChange" === i && this.GetText(0)?.SetText(this.zVl.toString())
         }, this.$An = t => {
             "TipsChange" === t && this.o4l()
@@ -32,10 +32,10 @@ class SpringManorAtmosphereLevelUpView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var t = this.OpenParam,
-            t = (this.UQa = t.OldLevel, this.zVl = t.NewLevel, this.YVg = t.OldAtmosphere, this.JVg = t.NewAtmosphere, this.zVg = t.MaxAtmosphere, ConfigManager_1.ConfigManager.SpringManorConfig),
+            t = (this.UQa = t.OldLevel, this.zVl = t.NewLevel, this.fVg = t.OldAtmosphere, this.gVg = t.NewAtmosphere, this.CVg = t.MaxAtmosphere, ConfigManager_1.ConfigManager.SpringManorConfig),
             i = t.GetLevelConfigById(this.UQa),
-            i = (this.ZVg = i.AtmosphereNeed, this.e8g = i.AtmosphereNext, t.GetLevelConfigById(this.zVl)),
-            t = (this.t8g = i.AtmosphereNeed, this.i8g = i.AtmosphereNext, this.zVl > this.UQa);
+            i = (this.pVg = i.AtmosphereNeed, this.vVg = i.AtmosphereNext, t.GetLevelConfigById(this.zVl)),
+            t = (this.yVg = i.AtmosphereNeed, this.SVg = i.AtmosphereNext, this.zVl > this.UQa);
         this.PAt = t ? 1 : 0, (this.GetText(0)?.GetOwner()).OnSequencePlayEvent.Bind(this.nJa), (this.GetText(2)?.GetOwner()).OnSequencePlayEvent.Bind(this.nJa)
     }
     OnAddEventListener() {
@@ -45,10 +45,10 @@ class SpringManorAtmosphereLevelUpView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
     }
     OnBeforeShow() {
-        switch (this.TickHandle = TimerSystem_1.GameplayTimerSystem.Forever(this.Refresh, TimerSystem_1.MIN_TIME), this.n4l(0, 1), this.eCo(this.UQa), this.a4l(this.JVg, this.zVg), this.PAt) {
+        switch (this.TickHandle = TimerSystem_1.GameplayTimerSystem.Forever(this.Refresh, TimerSystem_1.MIN_TIME), this.n4l(0, 1), this.eCo(this.UQa), this.a4l(this.gVg, this.CVg), this.PAt) {
             case 1:
             case 0:
-                this.n4l(this.YVg - this.ZVg, this.e8g)
+                this.n4l(this.fVg - this.pVg, this.vVg)
         }
     }
     OnAfterShow() {
@@ -64,11 +64,11 @@ class SpringManorAtmosphereLevelUpView extends UiViewBase_1.UiViewBase {
         this.S0t()
     }
     async _4l() {
-        var t = this.JVg >= this.zVg;
-        await this.c4l(this.YVg - this.t8g, this.JVg - this.t8g, this.i8g), t && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise), this.CloseMe()
+        var t = this.gVg >= this.CVg;
+        await this.c4l(this.fVg - this.yVg, this.gVg - this.yVg, this.SVg), t && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise), this.CloseMe()
     }
     async l4l() {
-        await this.c4l(this.YVg - this.ZVg, this.e8g, this.e8g), this.UiViewSequence.PlaySequence("LevelUp"), this.n4l(0, this.i8g), await this.c4l(0, this.JVg - this.t8g, this.i8g), this.JVg >= this.zVg && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise), this.CloseMe()
+        await this.c4l(this.fVg - this.pVg, this.vVg, this.vVg), this.UiViewSequence.PlaySequence("LevelUp"), this.n4l(0, this.SVg), await this.c4l(0, this.gVg - this.yVg, this.SVg), this.gVg >= this.CVg && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise), this.CloseMe()
     }
     async c4l(t, i, s) {
         this.StartValue = t, this.TargetValue = Math.min(i, s), this.EndValue = s, this.RunBarAnim = !0, this.RunBarAnimTime = 0, this.BarAnimPromise.SetResult(), this.BarAnimPromise = new CustomPromise_1.CustomPromise, await this.BarAnimPromise.Promise

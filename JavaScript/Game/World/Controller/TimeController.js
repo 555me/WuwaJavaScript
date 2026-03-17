@@ -94,20 +94,20 @@ class TimeController extends ControllerBase_1.ControllerBase {
         this.Zll.delete(e), (e.Entity?.GetComponent(133))?.RemovePauseLock("ANS AbsoluteTimeStop monster"), (e.Entity?.GetComponent(48))?.RemovePauseLock("ANS AbsoluteTimeStop monster"), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(e.Id)
     }
     static AddTimeStopRequestLock(e) {
-        return this.VXf.has(e) ? (CombatLog_1.CombatLog.Error("Skill", e, "同一实体重复添加副本时停请求，将不被处理"), !1) : (this.VXf.add(e), 1 === this.VXf.size && this.HXf(), !0)
+        return this.HXf.has(e) ? (CombatLog_1.CombatLog.Error("Skill", e, "同一实体重复添加副本时停请求，将不被处理"), !1) : (this.HXf.add(e), 1 === this.HXf.size && this.jXf(), !0)
     }
     static RemoveTimeStopRequestLock(e) {
-        return !!this.VXf.delete(e) && (0 === this.VXf.size && this.jXf(), !0)
-    }
-    static HXf() {
-        Time_1.Time.SetFlowTimeDilation(0);
-        for (const e of ModelManager_1.ModelManager.CreatureModel?.GetAllEntities() ?? []) e.IsInit && ((e.Entity?.GetComponent(185))?.AddPauseLock("ANS AbsoluteTimeStop"), this.$Xf.add(e));
-        FormationAttributeController_1.FormationAttributeController.AddPauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !0)
+        return !!this.HXf.delete(e) && (0 === this.HXf.size && this.$Xf(), !0)
     }
     static jXf() {
+        Time_1.Time.SetFlowTimeDilation(0);
+        for (const e of ModelManager_1.ModelManager.CreatureModel?.GetAllEntities() ?? []) e.IsInit && ((e.Entity?.GetComponent(185))?.AddPauseLock("ANS AbsoluteTimeStop"), this.WXf.add(e));
+        FormationAttributeController_1.FormationAttributeController.AddPauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !0)
+    }
+    static $Xf() {
         Time_1.Time.SetFlowTimeDilation(ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation);
-        for (const e of this.$Xf)(e.Entity?.GetComponent(185))?.RemovePauseLock("ANS AbsoluteTimeStop");
-        this.$Xf.clear(), FormationAttributeController_1.FormationAttributeController.RemovePauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !1)
+        for (const e of this.WXf)(e.Entity?.GetComponent(185))?.RemovePauseLock("ANS AbsoluteTimeStop");
+        this.WXf.clear(), FormationAttributeController_1.FormationAttributeController.RemovePauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !1)
     }
 }
 exports.TimeController = TimeController, (_a = TimeController).vP_ = 0, TimeController.VBe = 0, TimeController.FBe = void 0, TimeController.nye = () => {
@@ -125,11 +125,11 @@ exports.TimeController = TimeController, (_a = TimeController).vP_ = 0, TimeCont
     _a.TimeCheck(t, r, i, o, e)
 }, TimeController.TimeCheckRequest = () => {
     var e;
-    Net_1.Net.IsServerConnected() && ((e = Protocol_1.Aki.Protocol.WCs.create()).D6n = Time_1.Time.WorldTime, Info_1.Info.IsBuildDevelopmentOrDebug ? e.A6n = Time_1.Time.TimeDilation * UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.World) : e.A6n = Time_1.Time.TimeDilation, e.U6n = Time_1.Time.FlowTimeDilation, Net_1.Net.Call(20186, e, e => {
+    Net_1.Net.IsServerConnected() && ((e = Protocol_1.Aki.Protocol.WCs.create()).D6n = Time_1.Time.WorldTime, Info_1.Info.IsBuildDevelopmentOrDebug ? e.A6n = Time_1.Time.TimeDilation * UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.World) : e.A6n = Time_1.Time.TimeDilation, e.U6n = Time_1.Time.FlowTimeDilation, Net_1.Net.Call(26415, e, e => {
         var t, r, i, o;
         e && (t = MathUtils_1.MathUtils.LongToNumber(e.D6n), r = MathUtils_1.MathUtils.LongToNumber(e.pGs), i = MathUtils_1.MathUtils.LongToNumber(e.SGs), o = MathUtils_1.MathUtils.LongToNumber(e.QL_), e = MathUtils_1.MathUtils.LongToNumber(e.MGs), _a.TimeCheck(t, r, i, o, e))
     }))
 }, TimeController.Qhh = new Map, TimeController.Zll = new Set, TimeController.$hh = !1, TimeController.NYs = e => {
     _a.$hh && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e))?.Valid && _a.Jhh(e, !0)
-}, TimeController.$Xf = new Set, TimeController.VXf = new Set;
+}, TimeController.WXf = new Set, TimeController.HXf = new Set;
 //# sourceMappingURL=TimeController.js.map

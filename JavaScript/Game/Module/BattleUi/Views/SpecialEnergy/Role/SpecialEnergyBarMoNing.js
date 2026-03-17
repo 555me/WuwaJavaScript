@@ -11,7 +11,7 @@ const UE = require("ue"),
     DOMAIN_CONFIG = 120901;
 class SpecialEnergyBarMoNing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.Rtg = void 0, this.Ltg = void 0, this._ii = 0, this.rdt = -1, this.UWi = (t, i) => {
+        super(...arguments), this.Ltg = void 0, this.wtg = void 0, this._ii = 0, this.rdt = -1, this.UWi = (t, i) => {
             this.Owt(i ? 1 : 0, !1)
         }
     }
@@ -27,12 +27,12 @@ class SpecialEnergyBarMoNing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         t.push(this.InitBarItem1()), t.push(this.InitBarItem2()), await Promise.all(t)
     }
     async InitBarItem1() {
-        this.Rtg = new SpecialEnergyBarMoNingSlot_1.SpecialEnergyBarMoNingSlot, this.Rtg.InitData(this.RoleData, this.Config), this.Rtg.ForceHideBottomLine = !0, await this.Rtg.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.Ltg = new SpecialEnergyBarMoNingSlot_1.SpecialEnergyBarMoNingSlot, this.Ltg.InitData(this.RoleData, this.Config), this.Ltg.ForceHideBottomLine = !0, await this.Ltg.InitByActorAsync(this.GetItem(0).GetOwner())
     }
     async InitBarItem2() {
-        this.Ltg = new SpecialEnergyBarMoNingSlot_1.SpecialEnergyBarMoNingSlot;
+        this.wtg = new SpecialEnergyBarMoNingSlot_1.SpecialEnergyBarMoNingSlot;
         var t = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(DOMAIN_CONFIG);
-        this.Ltg.InitData(this.RoleData, t), this.Ltg.ForceHideBottomLine = !0, await this.Ltg.InitByActorAsync(this.GetItem(11).GetOwner())
+        this.wtg.InitData(this.RoleData, t), this.wtg.ForceHideBottomLine = !0, await this.wtg.InitByActorAsync(this.GetItem(11).GetOwner())
     }
     OnStart() {
         this.InitTweenAnim(5), this.InitTweenAnim(8), this.InitTweenAnim(10), this.InitTweenAnim(9), this.InitTweenAnim(6), this.InitTweenAnim(7), this._Oe(!0), this.OnBarPercentChanged()
@@ -63,7 +63,7 @@ class SpecialEnergyBarMoNing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         }
     }
     Tick(t) {
-        super.Tick(t), this.Rtg?.Tick(t), this.Ltg?.Tick(t)
+        super.Tick(t), this.Ltg?.Tick(t), this.wtg?.Tick(t)
     }
 }
 exports.SpecialEnergyBarMoNing = SpecialEnergyBarMoNing;

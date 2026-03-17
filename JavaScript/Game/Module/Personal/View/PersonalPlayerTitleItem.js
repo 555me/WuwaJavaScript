@@ -22,7 +22,9 @@ class PersonalPlayerTitleItem extends GridProxyAbstract_1.GridProxyAbstract {
             [1, UE.UIExtendToggle],
             [2, UE.UIItem],
             [3, UE.UIItem],
-            [4, UE.UIItem]
+            [4, UE.UIItem],
+            [5, UE.UIItem],
+            [6, UE.UIText]
         ], this.BtnBindInfo = [
             [1, this.kqe]
         ]
@@ -54,8 +56,11 @@ class PersonalPlayerTitleItem extends GridProxyAbstract_1.GridProxyAbstract {
     RefreshState(e) {
         var t = this.GetItem(3),
             i = this.GetItem(2),
-            t = (t?.SetUIActive(!e.IsUnLock), ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData());
-        i?.SetUIActive(e.PlayerTitleId === t?.CurPlayerTitleId)
+            t = (t?.SetUIActive(!e.IsEffective()), ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData()),
+            i = (i?.SetUIActive(e.PlayerTitleId === t?.CurPlayerTitleId), e.IsTimeLimitTitle()),
+            t = this.GetItem(5),
+            r = this.GetText(6);
+        t?.SetUIActive(i && !e.IsExpired()), i && !e.IsExpired() && r && (t = e.GetRemainingDays(), r.SetText("" + t))
     }
 }
 exports.PersonalPlayerTitleItem = PersonalPlayerTitleItem;

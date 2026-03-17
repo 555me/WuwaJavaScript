@@ -1032,7 +1032,7 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
                         s && (this.RangeOtherActorVelocityProxy = s.ActorVelocityProxy);
                         break;
                     case 1:
-                        s = e.Entity?.GetComponent(247);
+                        s = e.Entity?.GetComponent(248);
                         s && (this.RangeOtherActorVelocityProxy = s.ActorVelocityProxy)
                 } else {
                     t = i.GetComponentByClass(UE.CharacterMovementComponent.StaticClass());

@@ -59,7 +59,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return !!t && t.GetPbDataId() === e
     }
     static ActorHasSceneItemTag(t, e) {
-        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(208).HasTag(e)
+        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(209).HasTag(e)
     }
     static GetControlVisionEntityId(t) {
         var e = EntitySystem_1.EntitySystem.Get(t);
@@ -459,7 +459,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static TestSpawnTemplateEntityPush(t, e, r, o, a) {
         var l = Protocol_1.Aki.Protocol.hes.create();
-        l.s5n = MathUtils_1.MathUtils.NumberToLong(Number(t)), l.F6n = r, l.v9n = e, l.l8n = WorldGlobal_1.WorldGlobal.ToTsVector(o.GetLocation()), l._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(o.GetRotation().Rotator()), l.mKn = a, Net_1.Net.Send(18793, l)
+        l.s5n = MathUtils_1.MathUtils.NumberToLong(Number(t)), l.F6n = r, l.v9n = e, l.l8n = WorldGlobal_1.WorldGlobal.ToTsVector(o.GetLocation()), l._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(o.GetRotation().Rotator()), l.mKn = a, Net_1.Net.Send(23592, l)
     }
     static GetTestSpawnTemplateEntityString() {
         var t = UE.NewArray(UE.BuiltinString);
@@ -603,7 +603,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static SetTimeDilation(t) {
         UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance, ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * t);
         var e = Protocol_1.Aki.Protocol.GCs.create();
-        e.dKn = t, Net_1.Net.Send(29253, e)
+        e.dKn = t, Net_1.Net.Send(27656, e)
     }
     static GetTimeDilation() {
         return GlobalData_1.GlobalData.GameInstance ? UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance) : 1
@@ -643,14 +643,14 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetPlayerFollowerCustomEntityId(t, e) {
         var r = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(237)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(238)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
     }
     static RemovePlayerFollowerCustomEntityId(t) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(237)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(238)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
     }
     static GetFollowerShooterConfig(t) {
-        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(235)?.FollowShooterConfig
+        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(236)?.FollowShooterConfig
     }
     static GetPlayerFollowerMotor() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
@@ -701,6 +701,11 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static ShowTipsByTextId(t) {
         ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(t)
+    }
+    static IsBulletCreateByFollowShooter(t) {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 79, "IsBulletCreateByFollowShooter");
+        t = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo()?.Attacker;
+        return !!t?.Valid && void 0 !== t.GetComponent(236)
     }
 }(exports.WorldFunctionLibrary = WorldFunctionLibrary).IsChangeFootStep = !1, WorldFunctionLibrary.ChangeFootStepMaterialId = 0, exports.default = WorldFunctionLibrary;
 //# sourceMappingURL=WorldFunctionLibrary.js.map

@@ -22,13 +22,13 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
         super(...arguments), this.ActorComp = void 0, this.MoveComp = void 0, this.RunTime = -0, this.CatapultUnit = void 0, this.DisableKey = void 0
     }
     static get Dependencies() {
-        return [247, 249]
+        return [248, 250]
     }
     OnInitData() {
         return this.CatapultUnit = new BigJumpUnit_1.BigJumpUnit, !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(247), this.MoveComp = this.Entity.GetComponent(249), this.DisableKey = this.Disable("[VehicleCatapult.OnStart] 默认Disable"), !0
+        return this.ActorComp = this.Entity.GetComponent(248), this.MoveComp = this.Entity.GetComponent(250), this.DisableKey = this.Disable("[VehicleCatapult.OnStart] 默认Disable"), !0
     }
     OnEnd() {
         return !0
@@ -46,5 +46,5 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
         return this.CatapultUnit
     }
 };
-VehicleCatapultComponent.TmpVector = Vector_1.Vector.Create(), VehicleCatapultComponent = VehicleCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], VehicleCatapultComponent), exports.VehicleCatapultComponent = VehicleCatapultComponent;
+VehicleCatapultComponent.TmpVector = Vector_1.Vector.Create(), VehicleCatapultComponent = VehicleCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(331)], VehicleCatapultComponent), exports.VehicleCatapultComponent = VehicleCatapultComponent;
 //# sourceMappingURL=VehicleCatapultComponent.js.map

@@ -49,7 +49,7 @@ const UE = require("ue"),
 resetBtnTextMap[1] = [], resetBtnTextMap[2] = [], resetBtnTextMap[1][0] = "KeyPositionReset_PC_Walk", resetBtnTextMap[1][2] = "KeyPositionReset_PC_Drive", resetBtnTextMap[2][0] = "KeyPositionReset_Handle_Walk", resetBtnTextMap[2][2] = "KeyPositionReset_Handle_Drive";
 class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.axi = void 0, this.hxi = void 0, this.vcf = [], this.Lkn = new Map, this.wd1 = new Map, this.oxi = 0, this.cxi = void 0, this.mxi = void 0, this.dxi = void 0, this.Cxi = new Map, this.gxi = 0, this.fxi = [], this.pxi = void 0, this.vxi = void 0, this.GamepadItem = void 0, this.Mxi = void 0, this.m2n = void 0, this.ycf = void 0, this.Scf = 0, this.Mcf = 0, this.Ecf = void 0, this.Exi = () => {
+        super(...arguments), this.axi = void 0, this.hxi = void 0, this.xcf = [], this.Lkn = new Map, this.wd1 = new Map, this.oxi = 0, this.cxi = void 0, this.mxi = void 0, this.dxi = void 0, this.Cxi = new Map, this.gxi = 0, this.fxi = [], this.pxi = void 0, this.vxi = void 0, this.GamepadItem = void 0, this.Mxi = void 0, this.m2n = void 0, this.Bcf = void 0, this.kcf = 0, this.qcf = 0, this.Ocf = void 0, this.Exi = () => {
             let t = this.oxi;
             t = 1 === this.gxi ? this.Sxi(2) : this.Sxi(1), this.Refresh(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, MenuDefine_1.STOP_GUIDE_TAG)
         }, this.yxi = () => {
@@ -57,18 +57,18 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
             t = 1 === this.gxi ? this.Sxi(2) : this.Sxi(1), this.Refresh(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, MenuDefine_1.STOP_GUIDE_TAG)
         }, this.Ixi = () => {
             var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(446),
-                e = resetBtnTextMap?.at(this.oxi)?.at(this.Scf);
+                e = resetBtnTextMap?.at(this.oxi)?.at(this.kcf);
             e && (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e), t.SetTextArgs(e)), t.FunctionMap.set(2, () => {
                 keySettingRowDataHiddenTypeList.forEach(i => {
                     keySettingRowDataControllerTypeList.forEach(t => {
-                        for (const e of this.Icf(t, this.Scf, i)) e.ResetKey(t)
+                        for (const e of this.Gcf(t, this.kcf, i)) e.ResetKey(t)
                     })
                 }), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), this.Refresh(this.oxi)
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(t)
         }, this.Prh = () => {
             UiManager_1.UiManager.OpenView("OperationPreferencesView")
-        }, this.Tcf = () => new KeySettingExclusiveTypeTabItem_1.KeySettingExclusiveTypeTabItem, this.bcf = t => {
-            this.Rcf(t)
+        }, this.Fcf = () => new KeySettingExclusiveTypeTabItem_1.KeySettingExclusiveTypeTabItem, this.Ncf = t => {
+            this.Vcf(t)
         }, this.Txi = (t, e, i) => {
             this.axi?.SelectKeySettingRow(i);
             var i = t.OpenViewType;
@@ -126,8 +126,8 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
                         if (!this.cxi.IsAllowKey(this.fxi[0])) return Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]改键失败，原因：不在允许设置的组合按键范围配置里内", ["ActionOrAxisName", this.cxi.GetActionOrAxisName()], ["this.EditKeyNameList[0]", this.fxi[0]]), GenericPromptController_1.GenericPromptController.ShowPromptByCode("ErrorKey"), void this.wxi();
                         if (!MenuController_1.MenuController.IsInputControllerTypeIncludeKey(this.oxi, this.fxi[0])) return GenericPromptController_1.GenericPromptController.ShowPromptByCode("ErrorKey"), void this.wxi()
                     }
-                    let t = this.Icf(2, this.Scf, 0);
-                    (InputSettings_1.InputSettings.IsKeyboardKey(i) || InputSettings_1.InputSettings.IsMouseButton(i)) && (t = this.Icf(1, this.Scf, 0));
+                    let t = this.Gcf(2, this.kcf, 0);
+                    (InputSettings_1.InputSettings.IsKeyboardKey(i) || InputSettings_1.InputSettings.IsMouseButton(i)) && (t = this.Gcf(1, this.kcf, 0));
                     const o = this.Bxi(t, this.fxi, this.cxi);
                     if (o && o.IsCheckSameKey) {
                         s = this.cxi.GetCurrentKeyName(this.oxi);
@@ -186,20 +186,20 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
             e = (this.hxi = new KeySettingPanel_1.KeySettingPanel, this.hxi.BindOnWaitInput(this.Pxi), this.hxi.BindOnHover(this.Uxi), this.hxi.BindOnUnHover(this.Axi), this.hxi.CreateByActorAsync(this.GetItem(5).GetOwner())),
             i = (this.pxi = new XboxGamepadItem_1.XboxGamepadItem, this.pxi.CreateByResourceIdAsync("UiItem_HandleSetXBox", this.GetItem(10))),
             s = (this.vxi = new PsGamepadItem_1.PsGamepadItem, this.vxi.CreateByResourceIdAsync("UiItem_HandleSetPs", this.GetItem(10))),
-            n = (this.m2n = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(7)), this.Ecf = new KeySettingPanelResetButton_1.KeySettingPanelResetButton, this.Ecf.CreateByActorAsync(this.GetButton(9).GetOwner())),
-            r = this.wcf();
+            n = (this.m2n = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(7)), this.Ocf = new KeySettingPanelResetButton_1.KeySettingPanelResetButton, this.Ocf.CreateByActorAsync(this.GetButton(9).GetOwner())),
+            r = this.Hcf();
         await Promise.all([t, e, i, s, n, r])
     }
-    async wcf() {
+    async Hcf() {
         var t = [],
-            e = (this.ycf = new TabComponent_1.TabComponent(this.GetItem(17), this.Tcf, this.bcf, void 0), this.Lcf());
-        t.push(this.ycf.RefreshTabItemAsync(e)), await Promise.all(t)
+            e = (this.Bcf = new TabComponent_1.TabComponent(this.GetItem(17), this.Fcf, this.Ncf, void 0), this.jcf());
+        t.push(this.Bcf.RefreshTabItemAsync(e)), await Promise.all(t)
     }
-    Rcf(t) {
+    Vcf(t) {
         var e = KeySettingDefine_1.menuKeySettingExclusiveTypeList[t];
-        e !== this.Scf && (this.Scf = e, this.Mcf = t, this.Refresh(this.oxi), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Menu", 95, "[KeySetting] 切换独占类型页签", ["index", t])
+        e !== this.kcf && (this.kcf = e, this.qcf = t, this.Refresh(this.oxi), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Menu", 95, "[KeySetting] 切换独占类型页签", ["index", t])
     }
-    Lcf() {
+    jcf() {
         var t = [];
         for (const s of KeySettingDefine_1.menuKeySettingExclusiveTypeList) {
             var e, i = ConfigManager_1.ConfigManager.MenuBaseConfig.GetExclusiveTypeConfigById(s);
@@ -207,28 +207,28 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
         }
         return t
     }
-    Pcf(t) {
-        t ? (this.ycf.GetTabItemMap().forEach(t => {
+    $cf(t) {
+        t ? (this.Bcf.GetTabItemMap().forEach(t => {
             t.SetForceSwitch(0, !1)
-        }), this.ycf.SelectToggleByIndex(this.Mcf, !0, !0)) : (this.ycf.ResetSelectIndex(), this.ycf.GetTabItemMap().forEach(t => {
+        }), this.Bcf.SelectToggleByIndex(this.qcf, !0, !0)) : (this.Bcf.ResetSelectIndex(), this.Bcf.GetTabItemMap().forEach(t => {
             t.SetForceSwitch(2, !1)
         }))
     }
-    rWf() {
+    oWf() {
         let t = void 0;
         return ModelManager_1.ModelManager.BattleUiModel?.MotorcycleData?.IsDriving && (t = 2), KeySettingDefine_1.menuKeySettingExclusiveTypeList.indexOf(t ?? 0)
     }
-    Acf(t) {
+    Wcf(t) {
         for (const s of keySettingRowDataControllerTypeList)
             for (const n of KeySettingDefine_1.menuKeySettingExclusiveTypeList) {
-                var e = this.Icf(s, n, 0),
-                    i = this.Icf(s, n, 1);
-                this.Dcf(e, i, t, s, n)
+                var e = this.Gcf(s, n, 0),
+                    i = this.Gcf(s, n, 1);
+                this.Qcf(e, i, t, s, n)
             }
     }
     OnStart() {
         var t = ConfigManager_1.ConfigManager.MenuBaseConfig.GetAllKeyTypeConfig();
-        t && (this.Lkn.clear(), this.wd1.clear(), this.Gxi(), this.Acf(t), this.Rka(), this.Fxi(), this.Ore(), t = this.rWf(), this.ycf.SelectToggleByIndex(t, !0))
+        t && (this.Lkn.clear(), this.wd1.clear(), this.Gxi(), this.Wcf(t), this.Rka(), this.Fxi(), this.Ore(), t = this.oWf(), this.Bcf.SelectToggleByIndex(t, !0))
     }
     OnBeforeDestroy() {
         this.kre(), this.Vxi(), this.m2n?.Clear(), this.m2n = void 0, this.axi = void 0, this.hxi = void 0, this.cxi = void 0, this.mxi = void 0, this.pxi = void 0, this.vxi = void 0, this.GamepadItem = void 0, this.Mxi = void 0
@@ -263,13 +263,13 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
             NameTextId: "Text_Handle_Text"
         })
     }
-    Icf(t, e, i) {
-        let s = this.vcf[t],
-            n = (s || (s = [], this.vcf[t] = s), s[e]),
+    Gcf(t, e, i) {
+        let s = this.xcf[t],
+            n = (s || (s = [], this.xcf[t] = s), s[e]),
             r = (n || (n = [], s[e] = n), n[i]);
         return r || (r = [], n[i] = r), r
     }
-    Dcf(e, i, t, s, n) {
+    Qcf(e, i, t, s, n) {
         e.length = 0, i.length = 0;
         var r = ConfigManager_1.ConfigManager.MenuBaseConfig;
         for (const _ of t) {
@@ -302,7 +302,7 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
     Refresh(t) {
         this.oxi = t;
         var e = this.Hxi(t);
-        this.jxi(e), this.Wxi(t, this.Scf), this.Kxi(t), this.Ucf(t)
+        this.jxi(e), this.Wxi(t, this.kcf), this.Kxi(t), this.Kcf(t)
     }
     jxi(t) {
         this.gxi = t;
@@ -310,10 +310,10 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
         t && (t = t.NameTextId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t), 1 === this.gxi ? (this.GetButton(0)?.SetSelfInteractive(!1), this.GetButton(1)?.SetSelfInteractive(!0)) : (this.GetButton(0)?.SetSelfInteractive(!0), this.GetButton(1)?.SetSelfInteractive(!1)))
     }
     Pn1(t, e) {
-        this.axi?.Refresh(this.Icf(1, e, 0), t), this.axi?.SetActive(!0), this.hxi?.SetActive(!1), this.GetItem(4)?.SetUIActive(!0), this.GetItem(3)?.SetUIActive(!1), this.cGu(t)
+        this.axi?.Refresh(this.Gcf(1, e, 0), t), this.axi?.SetActive(!0), this.hxi?.SetActive(!1), this.GetItem(4)?.SetUIActive(!0), this.GetItem(3)?.SetUIActive(!1), this.cGu(t)
     }
     xn1(t, e) {
-        this.hxi?.Refresh(this.Icf(2, e, 0), t), this.hxi?.SetActive(!0), this.axi?.SetActive(!1), this.GetItem(4)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!0), this.cGu(t)
+        this.hxi?.Refresh(this.Gcf(2, e, 0), t), this.hxi?.SetActive(!0), this.axi?.SetActive(!1), this.GetItem(4)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!0), this.cGu(t)
     }
     cGu(t) {
         var e;
@@ -331,8 +331,8 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
     Kxi(t) {
         (2 === t ? (t = InputKeyUtils_1.InputKeyUtils.GetLastGamepadEnum(), Info_1.Info.CheckIsPsGamepad(t) ? (this.GamepadItem = this.vxi, this.vxi?.SetActive(!0), this.pxi) : (this.GamepadItem = this.pxi, this.pxi?.SetActive(!0), this.vxi)) : (this.GamepadItem = void 0, this.vxi?.SetActive(!1), this.pxi))?.SetActive(!1)
     }
-    Ucf(t) {
-        1 === t ? this.Ecf?.SetConfirmText("PlayerController_ResetButton") : 2 === t && this.Ecf?.SetConfirmText("PlayerController_ResetButton_Controller")
+    Kcf(t) {
+        1 === t ? this.Ocf?.SetConfirmText("PlayerController_ResetButton") : 2 === t && this.Ocf?.SetConfirmText("PlayerController_ResetButton_Controller")
     }
     Hxi(t) {
         switch (t) {
@@ -352,14 +352,14 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
                 if (s !== i && s.HasKey(e, this.oxi)) return s
     }
     Rxi() {
-        this.axi?.StopScroll(), this.hxi?.StopScroll(), this.Pcf(!1), this.GetButton(9)?.RootUIComp.SetUIActive(!1), this.dxi = TimerSystem_1.GameplayTimerSystem.Next(() => {
+        this.axi?.StopScroll(), this.hxi?.StopScroll(), this.$cf(!1), this.GetButton(9)?.RootUIComp.SetUIActive(!1), this.dxi = TimerSystem_1.GameplayTimerSystem.Next(() => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]当等待键盘输入改键时26"), this.GamepadItem?.SetAllKeyDisable(), this.Mxi = void 0, this.Vxi(), this.qxi(!0), this.Fxi("EditKey_Text")
-        }), this.ycf.GetTabItemMap().forEach(t => {
+        }), this.Bcf.GetTabItemMap().forEach(t => {
             t.SetForceSwitch(2, !1)
         })
     }
     Lxi() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]当输入改键结束时"), this.qxi(!1), this.Vxi(), this.Fxi(), this.bxi()?.SelectKeySettingRow(void 0), UiLayer_1.UiLayer.SetShowMaskLayer("KeySettingMask", !1), this.Pcf(!0), this.cGu(this.oxi)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]当输入改键结束时"), this.qxi(!1), this.Vxi(), this.Fxi(), this.bxi()?.SelectKeySettingRow(void 0), UiLayer_1.UiLayer.SetShowMaskLayer("KeySettingMask", !1), this.$cf(!0), this.cGu(this.oxi)
     }
     xxi(t) {
         this.fxi.push(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[KeySetting]记录要设置的按键", ["EditKeyNameList", this.fxi])

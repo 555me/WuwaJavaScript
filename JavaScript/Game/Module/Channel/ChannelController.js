@@ -18,10 +18,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     LogReportDefine_1 = require("../LogReport/LogReportDefine");
 class ChannelController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(29170, this.dEt)
+        Net_1.Net.Register(27034, this.dEt)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29170)
+        Net_1.Net.UnRegister(27034)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShareResult, this.CEt)
@@ -56,7 +56,7 @@ class ChannelController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestFirstShareReward(r) {
         var e = new Protocol_1.Aki.Protocol.BCs;
-        e.x8n = r, Net_1.Net.Call(19038, e, e => {
+        e.x8n = r, Net_1.Net.Call(23587, e, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.ChannelModel.MarkActionShared(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFirstShare))
         })
     }

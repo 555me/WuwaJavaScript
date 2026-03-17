@@ -10,9 +10,9 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class RewardItemBar extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.H3e = void 0, this.oKf = !1, this.JGe = () => {
+        super(...arguments), this.H3e = void 0, this.nKf = !1, this.JGe = () => {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = e => this.oKf, e
+            return e.ShowReceivedCallBack = e => this.nKf, e
         }
     }
     OnRegisterComponent() {
@@ -29,7 +29,7 @@ class RewardItemBar extends UiPanelBase_1.UiPanelBase {
         this.H3e.RefreshByData(e ?? [])
     }
     RebuildRewardsByLevelRewardData(e) {
-        this.oKf = e.FinishRecord, this.H3e.RefreshByData(e.ItemList)
+        this.nKf = e.FinishRecord, this.H3e.RefreshByData(e.ItemList)
     }
     SetTitleNewTxt(e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)

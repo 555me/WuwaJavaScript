@@ -44,5 +44,5 @@ let UiRoleStateMachineComponent = class UiRoleStateMachineComponent extends UiMo
         e?.SetPerformDelay(t)
     }
 };
-UiRoleStateMachineComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(16)], UiRoleStateMachineComponent), exports.UiRoleStateMachineComponent = UiRoleStateMachineComponent;
+UiRoleStateMachineComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(18)], UiRoleStateMachineComponent), exports.UiRoleStateMachineComponent = UiRoleStateMachineComponent;
 //# sourceMappingURL=UiRoleStateMachineComponent.js.map

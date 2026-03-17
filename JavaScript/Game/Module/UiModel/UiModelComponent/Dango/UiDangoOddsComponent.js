@@ -51,5 +51,5 @@ let UiDangoOddsComponent = class UiDangoOddsComponent extends UiModelComponentBa
         this.UiOddsItem.SetVisible(e)
     }
 };
-UiDangoOddsComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(26)], UiDangoOddsComponent), exports.UiDangoOddsComponent = UiDangoOddsComponent;
+UiDangoOddsComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(28)], UiDangoOddsComponent), exports.UiDangoOddsComponent = UiDangoOddsComponent;
 //# sourceMappingURL=UiDangoOddsComponent.js.map

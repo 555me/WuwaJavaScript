@@ -58,7 +58,7 @@ class GameplayAbilityVisionBase {
         return this.Entity.GetComponent(184)
     }
     get GameplayTagComponent() {
-        return this.Entity.GetComponent(217)
+        return this.Entity.GetComponent(218)
     }
     get SkillComponent() {
         return this.Entity.GetComponent(43)

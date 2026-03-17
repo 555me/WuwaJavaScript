@@ -21,27 +21,27 @@ class MotorcycleDiyController extends ControllerBase_1.ControllerBase {
         return this.OnUnRegisterNetEvent(), !0
     }
     static OnRegisterNetEvent() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), Net_1.Net.Register(25363, MotorcycleDiyController.fyf), Net_1.Net.Register(22012, MotorcycleDiyController.gyf), Net_1.Net.Register(21421, MotorcycleDiyController.Cyf), Net_1.Net.Register(23617, MotorcycleDiyController.pyf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), Net_1.Net.Register(15248, MotorcycleDiyController.Pyf), Net_1.Net.Register(17011, MotorcycleDiyController.Ayf), Net_1.Net.Register(28266, MotorcycleDiyController.Dyf), Net_1.Net.Register(16102, MotorcycleDiyController.Uyf)
     }
     static OnUnRegisterNetEvent() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), Net_1.Net.UnRegister(25363), Net_1.Net.UnRegister(22012), Net_1.Net.UnRegister(21421), Net_1.Net.UnRegister(23617)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), Net_1.Net.UnRegister(15248), Net_1.Net.UnRegister(17011), Net_1.Net.UnRegister(28266), Net_1.Net.UnRegister(16102)
     }
     static MotorDiyInfoRequest() {
-        var e = Protocol_1.Aki.Protocol.ypf.create();
-        Net_1.Net.Call(23904, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorOutlookInfo(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24292))
+        var e = Protocol_1.Aki.Protocol.Bpf.create();
+        Net_1.Net.Call(24816, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorOutlookInfo(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18550))
         })
     }
     static EquipMotorSkinRequest(e) {
-        var o = Protocol_1.Aki.Protocol.gpf.create();
-        o.Z7n = e, Net_1.Net.Call(16e3, o, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21118)
+        var o = Protocol_1.Aki.Protocol.Apf.create();
+        o.Z7n = e, Net_1.Net.Call(28750, o, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28180)
         })
     }
     static EquipMotorOutLookRequest(e, o, r, t) {
-        var a = Protocol_1.Aki.Protocol.upf.create();
-        a.Ipf = e, a.Evg = o, a.Ivg = r, Net_1.Net.Call(18683, a, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? t && t() : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15521))
+        var a = Protocol_1.Aki.Protocol.bpf.create();
+        a.Gpf = e, a.Tvg = o, a.bvg = r, Net_1.Net.Call(29862, a, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? t && t() : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19564))
         })
     }
     static EquipMotorStickerRequest(e, o) {
@@ -113,13 +113,13 @@ exports.MotorcycleDiyController = MotorcycleDiyController, (_a = MotorcycleDiyCo
     o && 10098 === e && _a.MotorDiyInfoRequest()
 }, MotorcycleDiyController.RQe = (e, o) => {
     o && 10098 === e && _a.MotorDiyInfoRequest()
-}, MotorcycleDiyController.fyf = e => {
+}, MotorcycleDiyController.Pyf = e => {
     e && ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorCanUseOutlookInfo(e)
-}, MotorcycleDiyController.gyf = e => {
+}, MotorcycleDiyController.Ayf = e => {
     e && (ModelManager_1.ModelManager.MotorcycleDiyModel.AddMotorOutlookInfo(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoUpdate))
-}, MotorcycleDiyController.Cyf = e => {
+}, MotorcycleDiyController.Dyf = e => {
     e && (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorOutlookOwnedChange(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoUpdate))
-}, MotorcycleDiyController.pyf = e => {
+}, MotorcycleDiyController.Uyf = e => {
     e && (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorOutlookEquippedChange(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoUpdate))
 };
 //# sourceMappingURL=MotorcycleDiyController.js.map

@@ -10,7 +10,7 @@ const UE = require("ue"),
     VehicleStateBase_1 = require("./VehicleStateBase");
 class BrakingState extends VehicleStateBase_1.VehicleStateBase {
     constructor() {
-        super(...arguments), this.d2f = 0
+        super(...arguments), this.m2f = 0
     }
     OnEnter(e, t) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "BrakingState.OnEnter", ["CreatureDataId", this.BlackBoard.CreatureDataId], ["CurrentRunDistance", this.BlackBoard.CurrentRootDistance], ["CurrentMeshDistance", this.BlackBoard.CurrentMeshCenterDistance], ["brakingReason", t])
@@ -21,7 +21,7 @@ class BrakingState extends VehicleStateBase_1.VehicleStateBase {
     }
     CheckGetNextState() {
         var e = this.CheckObstruction(this.BlackBoard.CurrentRootDistance, "VehicleStream.braking");
-        if ("None" !== e) return this.BlackBoard.BlockTarget = this.ObstructionCheckInfo.HitEntityType, "TraceBlock" !== e && "CheckPlayerBlock" !== e || this.BlackBoard.HornAudio && TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.d2f >= VehicleStreamDefine_1.HORN_AUDIO_PLAY_INTERVAL_TIME && (this.BlackBoard.OpenAudio(this.BlackBoard.HornAudio, !1), this.d2f = TimeUtil_1.TimeUtil.GetServerTimeStamp()), 0;
+        if ("None" !== e) return this.BlackBoard.BlockTarget = this.ObstructionCheckInfo.HitEntityType, "TraceBlock" !== e && "CheckPlayerBlock" !== e || this.BlackBoard.HornAudio && TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.m2f >= VehicleStreamDefine_1.HORN_AUDIO_PLAY_INTERVAL_TIME && (this.BlackBoard.OpenAudio(this.BlackBoard.HornAudio, !1), this.m2f = TimeUtil_1.TimeUtil.GetServerTimeStamp()), 0;
         this.BlackBoard.BlockTarget = void 0;
         e = this.BlackBoard.NextRoadway;
         if (e && e instanceof UE.KuroRoadwayIntersection) {

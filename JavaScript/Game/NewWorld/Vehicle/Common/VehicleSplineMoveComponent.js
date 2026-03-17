@@ -25,7 +25,7 @@ let VehicleSplineMoveComponent = class VehicleSplineMoveComponent extends BaseSp
         }
     }
     OnStart() {
-        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 247) && (this.CharActorComp = this.ActorComp), this.PerformComp = this.Entity.GetComponent(250), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle), this.PerformComp?.Driver || (this.DisableKeyOfVehicle = this.Disable("没有驾驶员")), !0
+        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 248) && (this.CharActorComp = this.ActorComp), this.PerformComp = this.Entity.GetComponent(251), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle), this.PerformComp?.Driver || (this.DisableKeyOfVehicle = this.Disable("没有驾驶员")), !0
     }
     OnEnd() {
         return this.OnSplineMoveDisable(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle), super.OnEnd()
@@ -64,7 +64,7 @@ let VehicleSplineMoveComponent = class VehicleSplineMoveComponent extends BaseSp
     }
     UpdateSplineGravity(e = !1) {
         var t;
-        this.CurrentSplineMoveParams?.UseSplineGravity && (t = this.Entity.GetComponent(268), e ? t?.SetVehicleGravityDirect(Vector_1.Vector.DownVectorProxy, !0) : (this.TmpVector.DeepCopy(this.CurrentSplineMoveParams.Spline.GetUpVectorAtSplineInputKey(this.SplineTimeKey, 1)), this.TmpVector.UnaryNegation(this.TmpVector), t?.SetVehicleGravityDirect(this.TmpVector, !0)))
+        this.CurrentSplineMoveParams?.UseSplineGravity && (t = this.Entity.GetComponent(269), e ? t?.SetVehicleGravityDirect(Vector_1.Vector.DownVectorProxy, !0) : (this.TmpVector.DeepCopy(this.CurrentSplineMoveParams.Spline.GetUpVectorAtSplineInputKey(this.SplineTimeKey, 1)), this.TmpVector.UnaryNegation(this.TmpVector), t?.SetVehicleGravityDirect(this.TmpVector, !0)))
     }
 };
 VehicleSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(119)], VehicleSplineMoveComponent), exports.VehicleSplineMoveComponent = VehicleSplineMoveComponent;

@@ -50,7 +50,7 @@ let SceneItemPropertyComponent = class SceneItemPropertyComponent extends Entity
     }
     OnStart() {
         var t = this.Entity?.GetComponent(0);
-        return this.Xte = this.Entity?.GetComponent(208), this.cen = this.Entity?.GetComponent(144), t && (t = t.GetPbEntityInitData()) && (t = (0, IComponent_1.getComponent)(t.ComponentsData, "EntityStateComponent"), this.A1n = t?.LockConfig, this.A1n) && (this.Xrh || (this.Xrh = this.Xte?.ListenForTagAddOrRemove(-662723379, this.zrh)), this.sb1 || (this.sb1 = this.Xte?.ListenForTagAddOrRemove(-1584109024, this.ab1)), this.B1n(), this.Jrh()), !0
+        return this.Xte = this.Entity?.GetComponent(209), this.cen = this.Entity?.GetComponent(144), t && (t = t.GetPbEntityInitData()) && (t = (0, IComponent_1.getComponent)(t.ComponentsData, "EntityStateComponent"), this.A1n = t?.LockConfig, this.A1n) && (this.Xrh || (this.Xrh = this.Xte?.ListenForTagAddOrRemove(-662723379, this.zrh)), this.sb1 || (this.sb1 = this.Xte?.ListenForTagAddOrRemove(-1584109024, this.ab1)), this.B1n(), this.Jrh()), !0
     }
     OnEnd() {
         return this.Xrh && (this.Xrh.EndTask(), this.Xrh = void 0), this.sb1 && (this.sb1.EndTask(), this.sb1 = void 0), this.AttributeIdSet = void 0, this.Xte.HasTag(-1584109024) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEntityBeSlashAim, this.Entity, !1), !0

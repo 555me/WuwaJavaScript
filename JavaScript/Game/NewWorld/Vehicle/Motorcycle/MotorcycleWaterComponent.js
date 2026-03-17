@@ -24,20 +24,21 @@ const puerts_1 = require("puerts"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     MotorcycleTraceWaterCapability_1 = require("./MotorcycleTraceWaterCapability"),
     waterAreaDetectExtent = new UE.VectorDouble(MotorcycleTraceWaterCapability_1.FIVE_HUNDRED, MotorcycleTraceWaterCapability_1.FIVE_HUNDRED, 5e3),
+    WATER_BOTTOM_TOLERANCE = 50,
     IMMERSION_DEPTH = -5,
     LEAVE_MOTOR_DEPTH = IMMERSION_DEPTH + 90,
     SEND_LEAVE_PERIOD = 1e3,
     WATER_COMP_DISABLE_REASON = "OnVehicleBeenEntered";
 let MotorcycleWaterComponent = class MotorcycleWaterComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.TraceWaterCapability = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.TagComp = void 0, this.rka = !1, this.ika = 0, this._3m = 0, this.BKs = Vector_1.Vector.Create(), this.Rne = void 0, this.u3m = !1, this.otg = e => {
+        super(...arguments), this.TraceWaterCapability = void 0, this.ActorComp = void 0, this.MoveComp = void 0, this.TagComp = void 0, this.rka = !1, this.ika = 0, this._3m = 0, this.BKs = Vector_1.Vector.Create(), this.Rne = void 0, this.u3m = !1, this.ntg = e => {
             e.IsDriver && (void 0 !== this.Rne && this.Enable(this.Rne, WATER_COMP_DISABLE_REASON), this.Rne = void 0)
-        }, this.E8f = e => {
+        }, this.IVf = e => {
             e.IsDriver && (this.InSwimArea = !1, this.Immersion = !1, this.Rne = this.Disable(WATER_COMP_DISABLE_REASON))
         }
     }
     static get Dependencies() {
-        return [247, 249]
+        return [248, 250]
     }
     get Immersion() {
         return this.u3m
@@ -53,18 +54,18 @@ let MotorcycleWaterComponent = class MotorcycleWaterComponent extends EntityComp
     }
     oka() {
         var e;
-        this.MoveComp && !this.MoveComp.IsStandardGravity ? (this.InSwimArea = !0, this.ika = MotorcycleTraceWaterCapability_1.FIVE_HUNDRED) : (e = (0, puerts_1.$ref)(0), this.InSwimArea = UE.NavigationSystemV1.D_NavigationGetWaterSurface(this.ActorComp.Owner, this.ActorComp.ActorLocation, waterAreaDetectExtent, e, this.ActorComp.Owner, void 0), this.InSwimArea ? (e = (0, puerts_1.$unref)(e), this.ika = e - this.ActorComp.ActorLocationProxy.Z + MotorcycleTraceWaterCapability_1.ONE_HUNDRED) : this.ika = 0)
+        this.MoveComp && !this.MoveComp.IsStandardGravity ? (this.InSwimArea = !0, this.ika = MotorcycleTraceWaterCapability_1.FIVE_HUNDRED) : (e = (0, puerts_1.$ref)(0), this.InSwimArea = UE.NavigationSystemV1.D_NavigationGetWaterSurface(this.ActorComp.Owner, this.ActorComp.ActorLocation, waterAreaDetectExtent, e, this.ActorComp.Owner, void 0, this.ActorComp.VehicleOwner.CapsuleComponent.CapsuleHalfHeight + WATER_BOTTOM_TOLERANCE), this.InSwimArea ? (e = (0, puerts_1.$unref)(e), this.ika = e - this.ActorComp.ActorLocationProxy.Z + MotorcycleTraceWaterCapability_1.ONE_HUNDRED) : this.ika = 0)
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(247), this.MoveComp = this.Entity.GetComponent(249), this.TagComp = this.Entity.GetComponent(217), this.TraceWaterCapability = new MotorcycleTraceWaterCapability_1.MotorcycleTraceWaterCapability(this.ActorComp), this.TraceWaterCapability.Activate(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.otg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.E8f), !0
+        return this.ActorComp = this.Entity.GetComponent(248), this.MoveComp = this.Entity.GetComponent(250), this.TagComp = this.Entity.GetComponent(218), this.TraceWaterCapability = new MotorcycleTraceWaterCapability_1.MotorcycleTraceWaterCapability(this.ActorComp), this.TraceWaterCapability.Activate(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), !0
     }
     OnEnd() {
-        return this.ActorComp = void 0, this.MoveComp = void 0, this.TagComp = void 0, this.TraceWaterCapability?.Deactivate(), this.TraceWaterCapability = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.otg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.E8f), !0
+        return this.ActorComp = void 0, this.MoveComp = void 0, this.TagComp = void 0, this.TraceWaterCapability?.Deactivate(), this.TraceWaterCapability = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), !0
     }
     OnTick(e) {
         var t, i = this.ActorComp;
-        this.BKs.Equals(i.ActorLocationProxy, 1) || (this.BKs.DeepCopy(i.ActorLocationProxy), this.oka(), !this.InSwimArea || !this.TraceWaterCapability || 2 === this.MoveComp?.VehicleMovement?.UpdatedPrimitive?.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater) || !(i = this.TraceWaterCapability.TraceWater(this.ika, IMMERSION_DEPTH)).FoundWater || this.TraceWaterCapability.CeilingCheck(i.MinWaterHeight) ? this.Immersion = !1 : i.MinWaterHeight > LEAVE_MOTOR_DEPTH ? this._3m <= Time_1.Time.Now && (this._3m = Time_1.Time.Now + SEND_LEAVE_PERIOD, (t = this.Entity.GetComponent(246)) && t.TryLeaveAllAtOnce(1, MotorcycleTraceWaterCapability_1.MOTORCYCLE_WATER_DEBUG_KEY), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.Entity, !1, MotorcycleTraceWaterCapability_1.MOTORCYCLE_WATER_DEBUG_KEY, !0), this.Immersion = !1) : i.MinWaterHeight > IMMERSION_DEPTH ? this.Immersion = !0 : this.Immersion = !1)
+        this.BKs.Equals(i.ActorLocationProxy, 1) || (this.BKs.DeepCopy(i.ActorLocationProxy), this.oka(), !this.InSwimArea || !this.TraceWaterCapability || 2 === this.MoveComp?.VehicleMovement?.UpdatedPrimitive?.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater) || !(i = this.TraceWaterCapability.TraceWater(this.ika, IMMERSION_DEPTH)).FoundWater || this.TraceWaterCapability.CeilingCheck(i.MinWaterHeight) ? this.Immersion = !1 : i.MinWaterHeight > LEAVE_MOTOR_DEPTH ? this._3m <= Time_1.Time.Now && (this._3m = Time_1.Time.Now + SEND_LEAVE_PERIOD, (t = this.Entity.GetComponent(247)) && t.TryLeaveAllAtOnce(1, MotorcycleTraceWaterCapability_1.MOTORCYCLE_WATER_DEBUG_KEY), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.Entity, !1, MotorcycleTraceWaterCapability_1.MOTORCYCLE_WATER_DEBUG_KEY, !0), this.Immersion = !1) : i.MinWaterHeight > IMMERSION_DEPTH ? this.Immersion = !0 : this.Immersion = !1)
     }
 };
-MotorcycleWaterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(266)], MotorcycleWaterComponent), exports.MotorcycleWaterComponent = MotorcycleWaterComponent;
+MotorcycleWaterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(267)], MotorcycleWaterComponent), exports.MotorcycleWaterComponent = MotorcycleWaterComponent;
 //# sourceMappingURL=MotorcycleWaterComponent.js.map

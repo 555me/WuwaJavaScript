@@ -10,7 +10,8 @@ class RedDotWeeklyRogueScoreReward extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, EventDefine_1.EEventName.WeeklyRogueRefreshScoreRedDot]
     }
     OnCheck() {
-        return ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityDataNew?.HasScoreRewardEnable() ?? !1
+        var e = ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityDataNew?.HasScoreRewardEnable() ?? !1;
+        return e ? ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRewardAppear(29) : ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRewardClear(29), e
     }
 }
 exports.RedDotWeeklyRogueScoreReward = RedDotWeeklyRogueScoreReward;

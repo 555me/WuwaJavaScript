@@ -12,7 +12,7 @@ const UE = require("ue"),
     EncircleSelectLevelItemGrid_1 = require("./EncircleSelectLevelItemGrid");
 class EncircleSelectLevelView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Kbg = [], this.Vgt = () => {
+        super(...arguments), this.lqe = void 0, this.Xbg = [], this.Vgt = () => {
             this.CloseMe()
         }, this.pcr = () => {
             var e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
@@ -39,7 +39,7 @@ class EncircleSelectLevelView extends UiViewBase_1.UiViewBase {
         for (let e = 2; e <= 8; e++) {
             var t = new EncircleSelectLevelItemGrid_1.EncircleSelectLevelItemGrid,
                 o = (t.SetIndex(r), this.GetItem(e));
-            i.push(t.CreateThenShowByActorAsync(o.GetOwner())), r++, this.Kbg.push(t)
+            i.push(t.CreateThenShowByActorAsync(o.GetOwner())), r++, this.Xbg.push(t)
         }
         await Promise.all(i), this.FNu()
     }
@@ -56,8 +56,8 @@ class EncircleSelectLevelView extends UiViewBase_1.UiViewBase {
             i.push(r)
         }
         var t = i.length,
-            o = this.Kbg.length;
-        for (let e = 0; e < o; e++) e < t ? (this.Kbg[e].RefreshView(i[e]), this.Kbg[e].SetUiActive(!0)) : this.Kbg[e].SetUiActive(!1)
+            o = this.Xbg.length;
+        for (let e = 0; e < o; e++) e < t ? (this.Xbg[e].RefreshView(i[e]), this.Xbg[e].SetUiActive(!0)) : this.Xbg[e].SetUiActive(!1)
     }
     FNu() {
         var e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();

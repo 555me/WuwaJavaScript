@@ -7,8 +7,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class FurnitureAreaLockTipItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Teg = void 0, this.beg = () => {
-            this.Teg?.()
+        super(...arguments), this.beg = void 0, this.Leg = () => {
+            this.beg?.()
         }
     }
     OnRegisterComponent() {
@@ -17,11 +17,11 @@ class FurnitureAreaLockTipItem extends UiPanelBase_1.UiPanelBase {
             [1, UE.UIText],
             [2, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [2, this.beg]
+            [2, this.Leg]
         ]
     }
     Refresh(e, i) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.Teg = i
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.beg = i
     }
 }
 exports.FurnitureAreaLockTipItem = FurnitureAreaLockTipItem;

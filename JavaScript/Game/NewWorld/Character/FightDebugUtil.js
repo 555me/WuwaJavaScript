@@ -25,9 +25,9 @@ class FightDebugUtil {
     static async LoadCharacterFightDtNewPreload(e) {
         var o = e.GetComponent(0),
             r = e.GetComponent(43),
-            t = e.GetComponent(220),
+            t = e.GetComponent(221),
             a = e.GetComponent(1),
-            i = e.GetComponent(221),
+            i = e.GetComponent(222),
             n = ModelManager_1.ModelManager.PreloadModelNew.GetEntityAssetElement(o.GetCreatureDataId());
         if (n) {
             var e = UE.KismetSystemLibrary.Conv_ClassToSoftClassReference(a.Actor.GetClass()),
@@ -67,7 +67,7 @@ class FightDebugUtil {
     }
     static SetFightDtTypeForDebug(e = 0) {
         var o;
-        e !== this.DtSkillTypeForDebug && (this.DtSkillTypeForDebug = e, (o = new Protocol_1.Aki.Protocol.Gzn).VVn = 0, o.P8n = "@ChangeInstFightInfoDtType " + e, Net_1.Net.Call(20381, Protocol_1.Aki.Protocol.Gzn.create(o), () => {}), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetFightDtTypeForDebug))
+        e !== this.DtSkillTypeForDebug && (this.DtSkillTypeForDebug = e, (o = new Protocol_1.Aki.Protocol.Gzn).VVn = 0, o.P8n = "@ChangeInstFightInfoDtType " + e, Net_1.Net.Call(24325, Protocol_1.Aki.Protocol.Gzn.create(o), () => {}), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetFightDtTypeForDebug))
     }
 }(exports.FightDebugUtil = FightDebugUtil).DtSkillTypeForDebug = 0;
 //# sourceMappingURL=FightDebugUtil.js.map

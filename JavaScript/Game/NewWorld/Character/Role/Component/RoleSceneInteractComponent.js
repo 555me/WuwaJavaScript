@@ -88,26 +88,26 @@ class HookPointUtils {
 }
 let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneInteractComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this._tg = void 0, this.Lie = void 0, this.jWs = Vector_1.Vector.Create(), this.kue = Vector_1.Vector.Create(), this.WWs = Vector_1.Vector.Create(), this.KWs = Vector_1.Vector.Create(), this.QWs = Vector_1.Vector.Create(), this.$Ws = Vector_1.Vector.Create(), this.YWs = Vector_1.Vector.Create(), this.chh = Transform_1.Transform.Create(), this.JWs = Vector_1.Vector.Create(), this.zWs = Vector_1.Vector.Create(), this.ZWs = new Map, this.Gon = !1, this.eKs = new Map, this.Lul = !1, this.Rug = void 0, this.Lug = void 0, this.Jon = void 0, this.SimulateHookTargetEntity = void 0, this.SimulateHookTargetLocation = void 0, this.oKs = new Map, this.$on = new Map, this.tKs = [], this.rKs = -1, this.iKs = [], this.nKs = new Map, this.zon = new Map, this.bsr = void 0, this.Kon = !1, this.Jlh = !1, this.sKs = !1, this.aKs = void 0, this.hKs = [], this.lKs = DEFAULT_MIN_LENGTH, this.Q0f = void 0, this.Yyf = !1, this.Ofg = !1, this.fkg = !1, this.fHe = (t, e) => {
-            this.Yyf || e !== t && (e?.Id === this.Entity.Id ? this.OnExploreComponentDisable("OnRoleGoDown") : t.Id === this.Entity.Id && this.OnExploreComponentEnable("OnRoleGoUp"))
+        super(...arguments), this.ActorComp = void 0, this.utg = void 0, this.Lie = void 0, this.jWs = Vector_1.Vector.Create(), this.kue = Vector_1.Vector.Create(), this.WWs = Vector_1.Vector.Create(), this.KWs = Vector_1.Vector.Create(), this.QWs = Vector_1.Vector.Create(), this.$Ws = Vector_1.Vector.Create(), this.YWs = Vector_1.Vector.Create(), this.chh = Transform_1.Transform.Create(), this.JWs = Vector_1.Vector.Create(), this.zWs = Vector_1.Vector.Create(), this.ZWs = new Map, this.Gon = !1, this.eKs = new Map, this.Lul = !1, this.Lug = void 0, this.wug = void 0, this.Jon = void 0, this.SimulateHookTargetEntity = void 0, this.SimulateHookTargetLocation = void 0, this.oKs = new Map, this.$on = new Map, this.tKs = [], this.rKs = -1, this.iKs = [], this.nKs = new Map, this.zon = new Map, this.bsr = void 0, this.Kon = !1, this.Jlh = !1, this.sKs = !1, this.aKs = void 0, this.hKs = [], this.lKs = DEFAULT_MIN_LENGTH, this.hCf = void 0, this.uSf = !1, this.Gfg = !1, this.Skg = !1, this.fHe = (t, e) => {
+            this.uSf || e !== t && (e?.Id === this.Entity.Id ? this.OnExploreComponentDisable("OnRoleGoDown") : t.Id === this.Entity.Id && this.OnExploreComponentEnable("OnRoleGoUp"))
         }, this.M6l = t => {
-            t.IsDriver && t.PassengerEntity === this.Entity && (this.Yyf = !0, this.OnExploreComponentDisable("主控角色进入载具"))
+            t.IsDriver && t.PassengerEntity === this.Entity && (this.uSf = !0, this.OnExploreComponentDisable("主控角色进入载具"))
         }, this.E6l = t => {
-            t.IsDriver && t.PassengerEntity === this.Entity && (this.Yyf = !1, this.OnExploreComponentEnable("主控角色离开载具"))
+            t.IsDriver && t.PassengerEntity === this.Entity && (this.uSf = !1, this.OnExploreComponentEnable("主控角色离开载具"))
         }, this.OnFixHookSkill = t => {
             var e, i;
-            this.ActorComp?.IsAutonomousProxy && GrapplingHookPointDefine_1.updateTargetSkillIds.has(t) && (void 0 === this.Hon || void 0 === this.Hon.Point ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 31, "使用技能时，没有选中的钩锁点，请检查技能Id配置", ["SkillId", t]) : (e = this.Hon, this.dtg = e, this._tg.InteractingTarget = e.Point, "FlyingFeather" === e.Point.GetHookInteractType() && e.Point.ChangeHookPointState(3), this.SimulateHookTargetEntity = void 0, this.SimulateHookTargetLocation = void 0, this.tKs.length = 0, i = this.tKs, this.tKs = this.iKs, this.iKs = i, this.rKs = 0, this.Lul = !!e?.Point.GazeNextPointAfterInteract, this.SetIsHookEndByInterrupt(!1), e.Point.BeHooked(t), this.gkg(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 79, "SendHookTargetRequest", ["SyncEnabled", this.t2g], ["SkillId", t]), !notSendHookLockPointSkillIds.has(t) && this.t2g && this.Won(), CameraController_1.CameraController.FightCamera.LogicComponent.ExitCameraHook(), this.Kon = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.Fm)))
+            this.ActorComp?.IsAutonomousProxy && GrapplingHookPointDefine_1.updateTargetSkillIds.has(t) && (void 0 === this.Hon || void 0 === this.Hon.Point ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 31, "使用技能时，没有选中的钩锁点，请检查技能Id配置", ["SkillId", t]) : (e = this.Hon, this.mtg = e, this.utg.InteractingTarget = e.Point, "FlyingFeather" === e.Point.GetHookInteractType() && e.Point.ChangeHookPointState(3), this.SimulateHookTargetEntity = void 0, this.SimulateHookTargetLocation = void 0, this.tKs.length = 0, i = this.tKs, this.tKs = this.iKs, this.iKs = i, this.rKs = 0, this.Lul = !!e?.Point.GazeNextPointAfterInteract, this.SetIsHookEndByInterrupt(!1), e.Point.BeHooked(t), this.Mkg(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 79, "SendHookTargetRequest", ["SyncEnabled", this.h2g], ["SkillId", t]), !notSendHookLockPointSkillIds.has(t) && this.h2g && this.Won(), CameraController_1.CameraController.FightCamera.LogicComponent.ExitCameraHook(), this.Kon = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.Fm)))
         }, this.OnFixHookSkillEnd = (t, e) => {
             var i;
-            this.ActorComp?.IsAutonomousProxy && GrapplingHookPointDefine_1.updateTargetSkillIds.has(e) && (void 0 === (i = this.dtg) || void 0 === i.Point ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 31, "使用技能时，没有选中的钩锁点，请检查技能Id配置", ["SkillId", e]) : (HookPointUtils.HookPointSetForEach(this.oKs, (t, e, i) => {
+            this.ActorComp?.IsAutonomousProxy && GrapplingHookPointDefine_1.updateTargetSkillIds.has(e) && (void 0 === (i = this.mtg) || void 0 === i.Point ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 31, "使用技能时，没有选中的钩锁点，请检查技能Id配置", ["SkillId", e]) : (HookPointUtils.HookPointSetForEach(this.oKs, (t, e, i) => {
                 HookPointUtils.HookPointSetAdd(this.eKs, t, e, i)
             }), HookPointUtils.HookPointSetForEach(this.$on, (t, e, i) => {
                 HookPointUtils.HookPointSetAdd(this.eKs, t, e, i)
-            }), i?.Point?.Valid && (HookPointUtils.HookPointSetAdd(this.eKs, i.Point, i.PortalPairId, i.PortalA2B), i.Point.OnFixHookSkillEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 79, "SendHookEndRequest", ["SyncEnabled", this.t2g], ["SkillId", e]), this.t2g && this.zlh(), this.t2g = !0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity, this.Fm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.Fm), this.dtg = void 0, this.tKs.length = 0, this.rKs = -1, this.Jon = void 0, this.SimulateHookTargetEntity = void 0, this.SimulateHookTargetLocation = void 0, this.zon.clear(), this.Kon = !1, this.Lul = !1, this._tg.CancelLockTarget("OnFixHookSkillEnd", !1)))
+            }), i?.Point?.Valid && (HookPointUtils.HookPointSetAdd(this.eKs, i.Point, i.PortalPairId, i.PortalA2B), i.Point.OnFixHookSkillEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 79, "SendHookEndRequest", ["SyncEnabled", this.h2g], ["SkillId", e]), this.h2g && this.zlh(), this.h2g = !0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity, this.Fm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.Fm), this.mtg = void 0, this.tKs.length = 0, this.rKs = -1, this.Jon = void 0, this.SimulateHookTargetEntity = void 0, this.SimulateHookTargetLocation = void 0, this.zon.clear(), this.Kon = !1, this.Lul = !1, this.utg.CancelLockTarget("OnFixHookSkillEnd", !1)))
         }, this.vgl = (t, e) => {
             t === this.Entity.Id && GrapplingHookPointDefine_1.updateTargetSkillIds.has(e) && this.SetIsHookEndByInterrupt(!0)
         }, this.Fm = (t, e) => {
-            if (e.Id === this.dtg?.Point.Entity.Id) {
+            if (e.Id === this.mtg?.Point.Entity.Id) {
                 var i = this.Entity.GetComponent(43);
                 this.SetIsHookEndByInterrupt(!0);
                 for (const o of GrapplingHookPointDefine_1.updateTargetSkillIds) i.EndSkill(o, "CurrentTarget is Remove");
@@ -120,60 +120,60 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
     static get Dependencies() {
         return [3, 18]
     }
-    get dtg() {
-        var t = this._tg.InteractingTarget;
-        if (t) return this.Rug ? this.Rug.Point = t : this.Rug = new HookPointInfo(t), this.Rug
-    }
-    set dtg(t) {
-        this._tg.InteractingTarget = t?.Point
-    }
-    get Zon() {
-        return this._tg.FocusTargetLegal
-    }
-    set Zon(t) {
-        this._tg.FocusTargetLegal = t
-    }
-    get ern() {
-        return this._tg.FocusTargetLegalExceptSkill
-    }
-    set ern(t) {
-        this._tg.FocusTargetLegalExceptSkill = t
-    }
-    get t2g() {
-        return this._tg.SyncEnabled
-    }
-    set t2g(t) {
-        this._tg.SyncEnabled = t
-    }
-    get Hon() {
-        var t = this._tg.FocusTarget;
+    get mtg() {
+        var t = this.utg.InteractingTarget;
         if (t) return this.Lug ? this.Lug.Point = t : this.Lug = new HookPointInfo(t), this.Lug
     }
+    set mtg(t) {
+        this.utg.InteractingTarget = t?.Point
+    }
+    get Zon() {
+        return this.utg.FocusTargetLegal
+    }
+    set Zon(t) {
+        this.utg.FocusTargetLegal = t
+    }
+    get ern() {
+        return this.utg.FocusTargetLegalExceptSkill
+    }
+    set ern(t) {
+        this.utg.FocusTargetLegalExceptSkill = t
+    }
+    get h2g() {
+        return this.utg.SyncEnabled
+    }
+    set h2g(t) {
+        this.utg.SyncEnabled = t
+    }
+    get Hon() {
+        var t = this.utg.FocusTarget;
+        if (t) return this.wug ? this.wug.Point = t : this.wug = new HookPointInfo(t), this.wug
+    }
     set Hon(t) {
-        this._tg.SetFocusTarget(t?.Point)
+        this.utg.SetFocusTarget(t?.Point)
     }
     GetIsHooking() {
         return this.Kon
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(3), this._tg = this.Entity.GetComponent(58), this.Lie = this.Entity.GetComponent(217), this.Lie.ListenForTagAddOrRemove(283451623, (t, e) => {
+        return this.ActorComp = this.Entity.GetComponent(3), this.utg = this.Entity.GetComponent(58), this.Lie = this.Entity.GetComponent(218), this.Lie.ListenForTagAddOrRemove(283451623, (t, e) => {
             e && (this.Hon = void 0, this.hKs.length = 0)
-        }), this.fkg = this.ActorComp.IsRoleAndCtrlByMe, this.fkg ? (this.koe(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)) : this.Disable("[RoleSceneInteractComponent.OnStart] 模拟端"), !0
+        }), this.Skg = this.ActorComp.IsRoleAndCtrlByMe, this.Skg ? (this.koe(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)) : this.Disable("[RoleSceneInteractComponent.OnStart] 模拟端"), !0
     }
     OnEnd() {
-        return this.fkg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), this.OnExploreComponentDisable("OnEnd")), !0
+        return this.Skg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), this.OnExploreComponentDisable("OnEnd")), !0
     }
     OnExploreComponentEnable(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.OnExploreComponentEnable", ["EntityId", this.Entity.Id], ["ExploreComponentEnabled", this.Ofg], ["Reason", t]), this.Ofg || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.a7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInterruptSkill, this.vgl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.OnFixHookSkill), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.OnFixHookSkillEnd), this.Ofg = !0)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.OnExploreComponentEnable", ["EntityId", this.Entity.Id], ["ExploreComponentEnabled", this.Gfg], ["Reason", t]), this.Gfg || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.a7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInterruptSkill, this.vgl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.OnFixHookSkill), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.OnFixHookSkillEnd), this.Gfg = !0)
     }
     OnExploreComponentDisable(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.OnExploreComponentDisable", ["EntityId", this.Entity.Id], ["ExploreComponentEnabled", this.Ofg], ["Reason", t]), this.Ofg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.a7r), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInterruptSkill, this.vgl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.OnFixHookSkill), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.OnFixHookSkillEnd), this.Ofg = !1)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.OnExploreComponentDisable", ["EntityId", this.Entity.Id], ["ExploreComponentEnabled", this.Gfg], ["Reason", t]), this.Gfg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.a7r), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInterruptSkill, this.vgl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.OnFixHookSkill), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.OnFixHookSkillEnd), this.Gfg = !1)
     }
     OnTick(t) {
-        if (this.Ofg && Global_1.Global.BaseCharacter === this.ActorComp.Actor)
+        if (this.Gfg && Global_1.Global.BaseCharacter === this.ActorComp.Actor)
             if (RoleSceneInteractComponent_1.f7r) {
                 if (ModelManager_1.ModelManager.CameraModel && !this.Lie.HasTag(283451623)) {
-                    this._tg.IsLockingTarget || (this.bsr.SetDrawDebugTrace(RoleSceneInteractComponent_1.TraceDebug ? 1 : 0), this._rn(), this.hrn(), this.Rul());
+                    this.utg.IsLockingTarget || (this.bsr.SetDrawDebugTrace(RoleSceneInteractComponent_1.TraceDebug ? 1 : 0), this._rn(), this.hrn(), this.Rul());
                     for (var [e] of this.eKs) e?.Valid || HookPointUtils.HookPointSetDelete(this.eKs, e)
                 }
             } else ModelManager_1.ModelManager.RouletteModel.UnlockExploreSkillDataMap.has(HOOK_VISION_ID) && (RoleSceneInteractComponent_1.f7r = !0)
@@ -192,7 +192,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
             i = !1;
         e = this.sKs, o = this.aKs, this.iKs.length = 0;
         var o, n = this.iKs;
-        this.iKs = this.hKs, this.hKs = n, e && (n = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId, e = n === HOOK_VISION_ID, i = !0), !t && this.Zon === e && this.Hon?.Point === o?.Point && this.ern === i || (this.ern = i, this._tg.SetFocusTarget(o?.Point, e)), this.crn(), this.K0f()
+        this.iKs = this.hKs, this.hKs = n, e && (n = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId, e = n === HOOK_VISION_ID, i = !0), !t && this.Zon === e && this.Hon?.Point === o?.Point && this.ern === i || (this.ern = i, this.utg.SetFocusTarget(o?.Point, e)), this.crn(), this.lCf()
     }
     IsInInteractArea(t) {
         return HookPointUtils.HookPointSetHas(this.ZWs, t)
@@ -226,7 +226,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
         let a = [!1, void 0],
             _ = !0;
         for (const v of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
-            if (!v.Entity.GetComponent(0)?.GetRemoveState() && v.CheckCondition() && v.WasRecentlyRenderOnScreen() && this.x1h(v.MatchRoleOption) && !v.IsInCd && !v.Entity.GetComponent(144)?.IsInState(3) && !(v.IsHookDisabled || v === this.dtg?.Point && 0 === this.dtg.PortalPairId && this.dtg.PortalA2B)) {
+            if (!v.Entity.GetComponent(0)?.GetRemoveState() && v.CheckCondition() && v.WasRecentlyRenderOnScreen() && this.x1h(v.MatchRoleOption) && !v.IsInCd && !v.Entity.GetComponent(144)?.IsInState(3) && !(v.IsHookDisabled || v === this.mtg?.Point && 0 === this.mtg.PortalPairId && this.mtg.PortalA2B)) {
                 if (v.UseRangeComponent) {
                     if (!v.Entity.GetComponent(91)?.IsOverlappingPlayer()) {
                         HookPointUtils.HookPointSetDelete(this.eKs, v);
@@ -261,9 +261,9 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
         if (!t) return [!1, void 0];
         var o = ModelManager_1.ModelManager.PortalModel.GetPortal(t);
         if (!o || !o.Portal1Enable || !o.Portal2Enable) return [!1, void 0];
-        var n = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(228);
+        var n = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t)?.Entity?.GetComponent(229);
         if (!n) return [!1, void 0];
-        var s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(n.GetPairCreatureDataId())?.Entity?.GetComponent(228);
+        var s = ModelManager_1.ModelManager.CreatureModel?.GetEntity(n.GetPairCreatureDataId())?.Entity?.GetComponent(229);
         if (!s) return [!1, void 0];
         this.chh.FromUeTransform(e ? o.PortalWorldTransform1 : o.PortalWorldTransform2);
         var r = this.chh,
@@ -284,7 +284,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
             u = Math.tan(n * i.AspectRatio);
         let I = [!1, void 0];
         for (const M of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
-            if (!M.Entity.GetComponent(0)?.GetRemoveState() && M.CheckCondition() && M.WasRecentlyRenderOnScreen() && this.x1h(M.MatchRoleOption) && !M.IsInCd && !(M.Entity.GetComponent(144)?.IsInState(3) || "FixedPointHook" !== M.GetHookInteractType() || M.IsHookDisabled || M === this.dtg?.Point && t === this.dtg.PortalPairId && e === this.dtg.PortalA2B)) {
+            if (!M.Entity.GetComponent(0)?.GetRemoveState() && M.CheckCondition() && M.WasRecentlyRenderOnScreen() && this.x1h(M.MatchRoleOption) && !M.IsInCd && !(M.Entity.GetComponent(144)?.IsInState(3) || "FixedPointHook" !== M.GetHookInteractType() || M.IsHookDisabled || M === this.mtg?.Point && t === this.mtg.PortalPairId && e === this.mtg.PortalA2B)) {
                 var d = Vector_1.Vector.DistSquared(M.HookLocation, l);
                 if (d > M.NormalHookMaxRadiusSquared) HookPointUtils.HookPointSetDelete(this.eKs, M, t, e);
                 else if (HookPointUtils.HookPointSetAdd(this.$on, M, t, e), d < MIN_DIST_SQUARED) HookPointUtils.HookPointSetDelete(this.zon, M, t, e);
@@ -325,21 +325,21 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
                 HookPointUtils.HookPointSetAdd(this.zon, t, e, i)
             }), this.nKs.clear(), this.Jon && (t.FightCamera.LogicComponent.CameraGuideController.IsBlending || HookPointUtils.HookPointSetDelete(this.zon, this.Jon), HookPointUtils.HookPointSetHas(this.zon, this.Jon) || (this.Jon = void 0)), !(this.Jon ?? 0 === this.zon.size)) {
             let n = -1;
-            const s = void 0 !== this.dtg;
+            const s = void 0 !== this.mtg;
             HookPointUtils.HookPointSetForEach(this.zon, (t, e, i) => {
                 var o = t.CameraGaze.GazeInHook;
                 0 === e && (o && !s ? HookPointUtils.HookPointSetDelete(this.zon, t, e, i) : t.CameraGaze.LockPriority > n && (this.Jon = new HookPointInfo(t, e, i), n = t.CameraGaze.LockPriority))
             }), this.Jon && CameraController_1.CameraController.FightCamera.LogicComponent.ApplyCameraHook(this.Jon.Point)
         }
     }
-    K0f() {
-        var t = this.Q0f,
-            e = this.X0f();
-        e !== t && (this.Q0f = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, t, e))
+    lCf() {
+        var t = this.hCf,
+            e = this._Cf();
+        e !== t && (this.hCf = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, t, e))
     }
-    X0f() {
+    _Cf() {
         if (ModelManager_1.ModelManager.SunSpiritModel?.GetIsSunSpiritEnable()) {
-            if (this.Zon && this.Hon) return (o = this.Hon.Point.Entity.GetComponent(337))?.Valid && o.GetCanBeWatchSelect() ? o : void 0;
+            if (this.Zon && this.Hon) return (o = this.Hon.Point.Entity.GetComponent(339))?.Valid && o.GetCanBeWatchSelect() ? o : void 0;
             if (this.bsr) {
                 var o = ModelManager_1.ModelManager.CameraModel?.CurrentCameraActor;
                 if (o?.IsValid()) {
@@ -356,7 +356,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
                         i = void 0;
                     for (const f of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
                         if ("SunSpiritLauncher" === f.GetHookInteractType() && !f.Entity.GetComponent(0)?.GetRemoveState()) {
-                            var c = f.Entity.GetComponent(337);
+                            var c = f.Entity.GetComponent(339);
                             if (c?.Valid && c.GetCanBeWatchSelect() && f.WasRecentlyRenderOnScreen() && this.x1h(f.MatchRoleOption) && !f.Entity.GetComponent(144)?.IsInState(3) && !f.IsHookDisabled) {
                                 if (f.UseRangeComponent) {
                                     if (!f.Entity.GetComponent(91)?.IsOverlappingPlayer()) continue
@@ -371,20 +371,20 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
         }
     }
     CanActivateFixHook() {
-        return this.Zon && void 0 !== this.Hon && this.dtg !== this.Hon
+        return this.Zon && void 0 !== this.Hon && this.mtg !== this.Hon
     }
     GetCurrentTargetEntity() {
-        return this.ActorComp?.IsAutonomousProxy ? this.dtg ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.dtg.Point.Entity.Id) : void 0 : this.SimulateHookTargetEntity
+        return this.ActorComp?.IsAutonomousProxy ? this.mtg ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.mtg.Point.Entity.Id) : void 0 : this.SimulateHookTargetEntity
     }
     GetCurrentTargetLocation() {
         let t = void 0;
-        return (t = this.ActorComp?.IsAutonomousProxy ? this.dtg?.Point.HookLocation : this.SimulateHookTargetEntity?.Entity?.GetComponent(90)?.HookLocation ?? this.SimulateHookTargetLocation) ?? this.ActorComp.ActorLocationProxy
+        return (t = this.ActorComp?.IsAutonomousProxy ? this.mtg?.Point.HookLocation : this.SimulateHookTargetEntity?.Entity?.GetComponent(90)?.HookLocation ?? this.SimulateHookTargetLocation) ?? this.ActorComp.ActorLocationProxy
     }
     OnRoleBeforeTeleportThroughPortal() {
         if (this.Lie?.HasTag(-1009010563) && !(0 <= this.rKs && this.rKs + 1 < this.tKs.length)) {
             var t = this.Entity.GetComponent(43);
             for (const e of GrapplingHookPointDefine_1.updateTargetSkillIds) t.EndSkill(e, "Portal Stop skill (fix hook without portal)");
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 39, "没有透过传送门勾取钩锁点，但勾的过程中穿过传送门，请检查钩锁点是否离传送门过近", ["PbDataId", this.dtg?.Point.Entity.GetComponent(0)?.GetPbDataId()])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 39, "没有透过传送门勾取钩锁点，但勾的过程中穿过传送门，请检查钩锁点是否离传送门过近", ["PbDataId", this.mtg?.Point.Entity.GetComponent(0)?.GetPbDataId()])
         }
     }
     OnRoleTeleportThroughPortal() {
@@ -395,30 +395,30 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
     }
     GetCurrentPathwayEndLocation() {
         let t = void 0;
-        return (t = this.ActorComp?.IsAutonomousProxy && 0 <= this.rKs && this.rKs < this.tKs.length ? this.tKs[this.rKs][1] : t) ?? this.dtg?.Point.HookLocation ?? this.ActorComp.ActorLocationProxy
+        return (t = this.ActorComp?.IsAutonomousProxy && 0 <= this.rKs && this.rKs < this.tKs.length ? this.tKs[this.rKs][1] : t) ?? this.mtg?.Point.HookLocation ?? this.ActorComp.ActorLocationProxy
     }
     GetCurrentPathways() {
         return this.tKs
     }
     GetCurrentTargetEnterPortalCapture() {
-        var t = this.dtg;
+        var t = this.mtg;
         if (t?.Point && t.PortalPairId) {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(228);
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(229);
             if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
         }
     }
     GetCurrentTargetExitPortalCapture() {
-        var t = this.dtg;
+        var t = this.mtg;
         if (t?.Point && t.PortalPairId) {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(228);
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(229);
             if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
         }
     }
     GetCurrentTarget() {
-        return this.dtg?.Point
+        return this.mtg?.Point
     }
     GetCurrentTargetActor() {
-        return this.dtg?.Point.Entity.GetComponent(1)?.Owner
+        return this.mtg?.Point.Entity.GetComponent(1)?.Owner
     }
     GetNextTargetLocation() {
         return this.Hon.Point.HookLocation.ToUeVector()
@@ -427,23 +427,23 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
         return this.Hon.Point.HookLocation
     }
     GetInheritSpeed() {
-        return this.dtg.Point.InheritSpeed
+        return this.mtg.Point.InheritSpeed
     }
     GetIsClimb() {
-        return this.dtg.Point.IsClimb
+        return this.mtg.Point.IsClimb
     }
     GetCurrentTargetForward() {
-        var t = this.dtg.Point.Entity.GetComponent(0);
+        var t = this.mtg.Point.Entity.GetComponent(0);
         return t?.Valid ? t.GetRotation().RotateVectorDouble(Vector_1.Vector.ForwardVectorDouble) : this.ActorComp.ActorForward
     }
     GetTargetIsSuiGuangType() {
-        var t = this.dtg?.Point?.GetHookInteractType();
+        var t = this.mtg?.Point?.GetHookInteractType();
         return !!t && "SuiGuangHook" === t
     }
     GetTargetType() {
-        var t = this.dtg?.Point?.GetHookInteractType();
+        var t = this.mtg?.Point?.GetHookInteractType();
         if (!t) return 0;
-        if ("SlashHook" === t) switch (this.dtg?.Point.GetSlashHitType()) {
+        if ("SlashHook" === t) switch (this.mtg?.Point.GetSlashHitType()) {
             case "HeavySlash":
                 return 6;
             case "LightSlash":
@@ -455,15 +455,15 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
         this.Jlh = t
     }
     GetSunSpiritLauncherUiTarget() {
-        return this.Q0f
+        return this.hCf
     }
-    gkg() {
-        this.ActorComp.IsAutonomousProxy && RoleSceneInteractController_1.RoleSceneInteractController.SendHookMovePush(this.Entity, this.dtg.Point)
+    Mkg() {
+        this.ActorComp.IsAutonomousProxy && RoleSceneInteractController_1.RoleSceneInteractController.SendHookMovePush(this.Entity, this.mtg.Point)
     }
     Won() {
-        const o = this.dtg?.Point;
+        const o = this.mtg?.Point;
         var t;
-        o?.Valid && this.ActorComp.IsAutonomousProxy && (t = Protocol_1.Aki.Protocol.dms.create(), o?.Valid ? (t.F4n = MathUtils_1.MathUtils.NumberToLong(o.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.SendHookTargetRequest", ["EntityConfigId", o.EntityConfigId]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, o), Net_1.Net.Call(23844, t, t => {
+        o?.Valid && this.ActorComp.IsAutonomousProxy && (t = Protocol_1.Aki.Protocol.dms.create(), o?.Valid ? (t.F4n = MathUtils_1.MathUtils.NumberToLong(o.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.SendHookTargetRequest", ["EntityConfigId", o.EntityConfigId]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, o), Net_1.Net.Call(27091, t, t => {
             switch (t.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_HookLockPointLocked:
@@ -484,20 +484,20 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "RoleSceneInteractComponent.SendHookTargetRequest Failed, interactingTarget is invalid.", ["EntityConfigId", o?.EntityConfigId]))
     }
     zlh() {
-        var t = this.dtg?.Point;
+        var t = this.mtg?.Point;
         if (t?.Valid && this.ActorComp.IsAutonomousProxy) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.SendHookEndRequest", ["EntityConfigId", t.EntityConfigId]);
             var e = t.Entity.GetComponent(0).GetCreatureDataId();
             const i = Protocol_1.Aki.Protocol.DC_.create();
-            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e), i.Zlh = this.Jlh ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.Jlh ? 1 : 2, t), Net_1.Net.Call(16335, i, t => {}), t?.WillBeDestroyedAfterHook) {
+            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e), i.Zlh = this.Jlh ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.Jlh ? 1 : 2, t), Net_1.Net.Call(17725, i, t => {}), t?.WillBeDestroyedAfterHook) {
                 const i = Protocol_1.Aki.Protocol.Wgs.create();
-                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(23757, i, t => {})
+                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(21511, i, t => {})
             } else t?.WillBeHideAfterHook && (e = t.Entity, ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "RoleSceneInteractComponent.SendHookDestroyRequest", !0))
         }
     }
     Rul() {
         if (this.Lul && ModelManager_1.ModelManager.CameraModel) {
-            var t = this.dtg;
+            var t = this.mtg;
             if (t) {
                 var e = t.Point.GazeNextPointAfterInteract;
                 if (e && !(Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy, t.Point.HookLocation) > MathUtils_1.MathUtils.Square(e?.GazeCondition?.GazeInDistance || DEFAULT_GAZE_IN_DIST))) {
@@ -523,7 +523,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
             l = n * n;
         let c = !0;
         for (const C of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
-            if (!C.Entity.GetComponent(0)?.GetRemoveState() && C.CheckHookEnableCondition() && C.WasRecentlyRenderOnScreen() && !C.IsInCd && !C.Entity.GetComponent(144)?.IsInState(3) && (C !== this.dtg?.Point || 0 !== this.dtg.PortalPairId || !this.dtg.PortalA2B)) {
+            if (!C.Entity.GetComponent(0)?.GetRemoveState() && C.CheckHookEnableCondition() && C.WasRecentlyRenderOnScreen() && !C.IsInCd && !C.Entity.GetComponent(144)?.IsInState(3) && (C !== this.mtg?.Point || 0 !== this.mtg.PortalPairId || !this.mtg.PortalA2B)) {
                 var E = this.$Ws;
                 if (C.HookLocation.Subtraction(t, E), e.RotateVector(E, E), !(E.X <= 0 || E.X > i)) {
                     var v = E.Y / E.X,
@@ -541,7 +541,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
     }
     rAl(t, e, n) {
         if (t) {
-            var s = e.Entity.GetComponent(214)?.Owner;
+            var s = e.Entity.GetComponent(215)?.Owner;
             if (!s) return !0;
             var r = e.IsIgnorePlayerCollision;
             for (let o = 0; o < n.Actors.Num(); o++) {
@@ -569,14 +569,14 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
     }
     SetDataFromOldRole(t) {
         t = t.Entity.GetComponent(107);
-        this.Yyf = t.Yyf
+        this.uSf = t.uSf
     }
     CheckNextTargetCanInteract() {
-        var t = this._tg.FocusTarget;
+        var t = this.utg.FocusTarget;
         return !(!t?.Valid || !this.Zon) && t.OnlineTypeCanInteract
     }
     GetNextTargetIsIgnorePlayerCollision() {
-        var t = this._tg.FocusTarget;
+        var t = this.utg.FocusTarget;
         return !!t?.Valid && t.IsIgnorePlayerCollision
     }
 };

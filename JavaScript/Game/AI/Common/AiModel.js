@@ -121,17 +121,17 @@ class AiModel extends ModelBase_1.ModelBase {
     }
     Pud(e, t) {
         var i, o, r, a;
-        t && !this.wud.has(e) && e === (o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Id && (i = o?.Entity?.GetComponent(199), r = o?.Entity?.GetComponent(188), o?.Valid) && i && r && (t.OverlapMontageId && t.OverlapMontageId && (o = new PlayMontageUtils_1.PlayMontageConfig(t.OverlapMontageConfig?.OverlapMontageRepeatTimes ?? -1, t.OverlapMontageConfig?.OverlapMontageLoopDuration ?? -1), r = PlayMontageUtils_1.PlayMontageUtils.LoadAndPlayMontageByOverlapId(r, t.OverlapMontageId, o)) && this.wud.set(e, r), t.FaceExpressionId) && (a = i?.ExpressionController?.ChangeFaceForExpressionFromAnimNotify(t.FaceExpressionId)) && this.Lud.set(e, a)
+        t && !this.wud.has(e) && e === (o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Id && (i = o?.Entity?.GetComponent(200), r = o?.Entity?.GetComponent(188), o?.Valid) && i && r && (t.OverlapMontageId && t.OverlapMontageId && (o = new PlayMontageUtils_1.PlayMontageConfig(t.OverlapMontageConfig?.OverlapMontageRepeatTimes ?? -1, t.OverlapMontageConfig?.OverlapMontageLoopDuration ?? -1), r = PlayMontageUtils_1.PlayMontageUtils.LoadAndPlayMontageByOverlapId(r, t.OverlapMontageId, o)) && this.wud.set(e, r), t.FaceExpressionId) && (a = i?.ExpressionController?.ChangeFaceForExpressionFromAnimNotify(t.FaceExpressionId)) && this.Lud.set(e, a)
     }
     Aud(e) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e),
-            i = t?.Entity?.GetComponent(199),
+            i = t?.Entity?.GetComponent(200),
             o = t?.Entity?.GetComponent(188);
         t?.Valid && i && o && (this.Lud.has(e) && (t = this.Lud.get(e), i?.ExpressionController?.ResetFaceForExpressionFromAnimNotify(t)), this.wud.has(e)) && (o = this.wud.get(e), PlayMontageUtils_1.PlayMontageUtils.ClearAndEndMontage(o, !0)), this.wud.delete(e), this.Lud.delete(e)
     }
     JZc(e, t, i, o) {
         var r, a;
-        e.Entity?.Valid && (r = e.Entity.GetComponent(188), a = e.Entity.GetComponent(199), i && t?.Entity && r ? (o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] 设置实体看向", ["Key", e?.Id], ["Target", t?.Id]), r.SetBlendSpaceLookAt(!0), r.SetSightLimit([-40, 40], [-18, 31])), i = t.Entity.GetComponent(1), a ? a.SightTarget(i, 2) : r.SetSightTargetItem(i)) : (o && (r?.ResetSightLimit(), r?.SetBlendSpaceLookAt(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] 清空实体看向", ["Key", e?.Id]), a ? a.SightTarget(void 0, 2) : r?.SetSightTargetItem(void 0)))
+        e.Entity?.Valid && (r = e.Entity.GetComponent(188), a = e.Entity.GetComponent(200), i && t?.Entity && r ? (o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] 设置实体看向", ["Key", e?.Id], ["Target", t?.Id]), r.SetBlendSpaceLookAt(!0), r.SetSightLimit([-40, 40], [-18, 31])), i = t.Entity.GetComponent(1), a ? a.SightTarget(i, 2) : r.SetSightTargetItem(i)) : (o && (r?.ResetSightLimit(), r?.SetBlendSpaceLookAt(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] 清空实体看向", ["Key", e?.Id]), a ? a.SightTarget(void 0, 2) : r?.SetSightTargetItem(void 0)))
     }
     ZZc(e, t, i) {
         return !!(t.Entity?.GetComponent(32))?.IsPlayingFlow() && (this.QZc.set(e, {

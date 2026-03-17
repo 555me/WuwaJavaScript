@@ -31,9 +31,9 @@ class FurnitureAtmosphereLevelItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        this.Pe = e, this.jeg(), this.Nqe(), this.RefreshBg(this.Pe.Level)
+        this.Pe = e, this.$eg(), this.Nqe(), this.RefreshBg(this.Pe.Level)
     }
-    jeg() {
+    $eg() {
         this.Pe && this.GetArtText(3).SetText(this.Pe.Level.toString())
     }
     Nqe() {

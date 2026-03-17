@@ -45,7 +45,7 @@ class LevelFlowVehicleMoveWithPathLine extends LevelFlowActionBase_1.LevelFlowAc
         }
     }
     guc() {
-        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(242)?.VehicleEntity;
+        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(243)?.VehicleEntity;
         Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取玩家载具失败，找不到全局玩家角色")
     }
     Cuc() {

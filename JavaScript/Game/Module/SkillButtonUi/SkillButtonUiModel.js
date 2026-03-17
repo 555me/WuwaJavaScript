@@ -23,12 +23,12 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase {
         super(...arguments), this.SkillPriorityButtonConfigMap = new Map, this._Io = new Map, this.uIo = void 0, this.SkillButtonFormationData = void 0, this.Gxa = void 0, this.m3_ = void 0, this.DefaultSkillButtonIndexData = void 0, this.OtherSkillButtonIndexData = void 0, this.CurSkillButtonIndexData = void 0, this.SkillButtonRotationRate = 0, this.Feh = void 0, this.GamepadDataMap = new Map, this.mIo = void 0, this.gU = !1
     }
     get GamepadData() {
-        return this.Feh || this.gU && !Info_1.Info.IsInTouch() && this.Uhf(), this.Feh
+        return this.Feh || this.gU && !Info_1.Info.IsInTouch() && this.Khf(), this.Feh
     }
     OnInit() {
         this.SkillButtonRotationRate = CommonParamById_1.configCommonParamById.GetFloatConfig("SkillButtonRotationRate"), this.SkillButtonFormationData = new SkillButtonFormationData_1.SkillButtonFormationData, this.SkillButtonFormationData.Init(), this.SkillPriorityButtonConfigMap.clear();
         for (const e of ConfigManager_1.ConfigManager.SkillButtonConfig.GetAllSkillPriorityButtonConfig()) this.SkillPriorityButtonConfigMap.set(e.ButtonType, e);
-        Info_1.Info.IsInTouch() || this.Uhf();
+        Info_1.Info.IsInTouch() || this.Khf();
         var t = 2 === Info_1.Info.OperationType,
             i = ConfigManager_1.ConfigManager.SkillButtonConfig.GetSkillIndexConfig(0);
         return this.DefaultSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData, this.DefaultSkillButtonIndexData.UpdateSkillButtonIndexConfig(i, t), this.DefaultSkillButtonIndexData.InitMotorPadSkillButtonIndexConfig(), this.OtherSkillButtonIndexData = new SkillButtonIndexData_1.SkillButtonIndexData, this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData, this.gU = !0
@@ -39,7 +39,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase {
     OnLeaveLevel() {
         return !0
     }
-    Uhf() {
+    Khf() {
         this.ChangeGamepadData(0, !1)
     }
     ChangeGamepadData(t, i = 0) {

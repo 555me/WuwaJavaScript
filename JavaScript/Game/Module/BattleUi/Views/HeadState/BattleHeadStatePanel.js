@@ -116,7 +116,7 @@ class BattleHeadStatePanel {
     InitializeEntityList() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (t) {
-            for (const e of t) e.IsInit && this.Llt(e.Entity) && this.Dlt(e.Entity);
+            for (const e of t) e.IsInit && this.PrC(e.Entity) && this.Dlt(e.Entity);
             this.RefreshAllHeadState(0)
         }
     }
@@ -175,12 +175,12 @@ class BattleHeadStatePanel {
         this.nlt = t?.Id ?? 0
     }
     OnCreateEntity(t) {
-        this.Llt(t) && this.Dlt(t)
+        this.PrC(t) && this.Dlt(t)
     }
     OnRemoveEntity(t) {
         this.Flh(t) ? TimerSystem_1.TimerSystem.Delay(() => {
             this.Slt(t)
-        }, 500) : (this.Llt(t) || this.vlt(t)) && this.Slt(t)
+        }, 500) : (this.PrC(t) || this.vlt(t)) && this.Slt(t)
     }
     Dlt(t, e) {
         if (ObjectSystem_1.ObjectSystem.IsValid(t)) {
@@ -221,7 +221,7 @@ class BattleHeadStatePanel {
     }
     wlt(t) {
         var e = t.GetEntityId();
-        if (e !== this.nlt && (t.IsNormalMonster() || t.IsSceneItem())) return this.Glt(t)
+        if (e !== this.nlt && (t.IsNormalMonsterBar() || t.IsSceneItem())) return this.Glt(t)
     }
     Blt(t, e = !1) {
         BattleHeadStatePanel.Nlt.Start();
@@ -232,9 +232,8 @@ class BattleHeadStatePanel {
         var a;
         t?.Valid ? (a = t.Id, this.Blt(a, e)) : e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]休眠头顶状态条时，实体不可用", ["EntityId", t.Id])
     }
-    Llt(t) {
-        t = t.GetComponent(3);
-        return !!t?.Valid && t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && !t.IsBoss
+    PrC(t) {
+        return HeadStateData_1.HeadStateData.CheckIsNormalMonsterBar(t.GetComponent(3))
     }
     vlt(t) {
         t = t.GetComponent(1);

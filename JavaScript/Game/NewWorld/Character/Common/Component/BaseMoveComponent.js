@@ -101,7 +101,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
             var t = this.UnifiedStateComponent?.DirectionState,
                 t = (this.ResetMovementSetting(t), this.UnifiedStateComponent?.MoveState);
             this.ResetMaxSpeed(t), this.ResetCharacterMovementInfo(t)
-        }, this.JumpDelayTimer = void 0, this.GroundedTimeUe = 0, this.VelocityAdditionIncId = 1, this.VelocityAdditionMap = new Map, this.VelocityAdditionMapByMesh = new Map, this.AddMoveOffset = void 0, this.AddMoveRotation = Rotator_1.Rotator.Create(), this.CurrentGravityScale = void 0, this.PauseLocks = new Map, this.MaxMoveDegree = 0, this.InputScale = 1
+        }, this.JumpDelayTimer = void 0, this.GroundedTimeUe = 0, this.VelocityAdditionIncId = 1, this.VelocityAdditionMap = new Map, this.VelocityAdditionMapByMesh = new Map, this.AddMoveOffset = void 0, this.AddMoveRotation = Rotator_1.Rotator.Create(), this.CurrentGravityScale = void 0, this.LYg = !1, this.PauseLocks = new Map, this.MaxMoveDegree = 0, this.InputScale = 1
     }
     SetForceSpeed(t) {
         t.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "SetForceSpeed Contains NaN", ["speed", t]), this.ForceSpeed.DeepCopy(t), this.ActorComp && (this.ActorComp.SetActorVelocity(this.ForceSpeed), this.ActorComp.ResetCachedVelocityTime())
@@ -405,7 +405,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     }
     UpdateGroundedRotation() {
         var t = GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.ActorComp);
-        this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, this.b2r.GetSpeed(t), this.DeltaTimeSeconds, !1, "Movement.UpdateGroundedRotation.ROTATION_MEDIUM")
+        this.UnifiedStateComponent?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && !this.LYg || this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, this.b2r.GetSpeed(t), this.DeltaTimeSeconds, !1, "Movement.UpdateGroundedRotation.ROTATION_MEDIUM"), this.LYg = 1 < t
     }
     UpdateInAirRotation() {
         !this.UnifiedStateComponent || this.UnifiedStateComponent.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide && this.UnifiedStateComponent.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide || this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, TsBaseRoleConfig_1.tsBaseRoleConfig.SmoothCharacterRotationSpeed, this.DeltaTimeSeconds, !1, "Movement.UpdateInAirRotation")

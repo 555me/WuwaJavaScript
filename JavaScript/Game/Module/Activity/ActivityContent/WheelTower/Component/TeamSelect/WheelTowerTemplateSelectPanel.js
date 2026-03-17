@@ -10,7 +10,7 @@ const UE = require("ue"),
     WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
 class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnTemplateSelect = void 0, this.xqe = void 0, this.adi = void 0, this.syf = 0, this.xrf = () => {
+        super(...arguments), this.OnTemplateSelect = void 0, this.xqe = void 0, this.adi = void 0, this.Syf = 0, this.xrf = () => {
             var e = new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem;
             return e.SetToggleClickCallback(this.N8e), e
         }, this.N8e = e => {
@@ -30,7 +30,7 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
             }
             t.push(...s);
             e = 0 < t.length;
-            this.xqe?.ContentItem?.SetUIActive(e), e && (this.syf = t[0], this.xqe.RefreshByData(t))
+            this.xqe?.ContentItem?.SetUIActive(e), e && (this.Syf = t[0], this.xqe.RefreshByData(t))
         }
     }
     OnRegisterComponent() {
@@ -49,7 +49,7 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
         this.adi?.UpdateData(5, e)
     }
     GetFirstRoleId() {
-        return this.syf
+        return this.Syf
     }
     OnlyRefreshScroll() {
         this.xqe.GetGenericLayout()?.RefreshWithoutDataSync()

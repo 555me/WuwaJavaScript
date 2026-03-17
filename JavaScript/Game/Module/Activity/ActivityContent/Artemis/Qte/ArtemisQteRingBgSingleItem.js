@@ -10,7 +10,7 @@ const UE = require("ue"),
     ArtemisQteRingSingleAreaItem_1 = require("./ArtemisQteRingSingleAreaItem");
 class ArtemisQteRingBgSingleItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, i, t) {
-        super(), this.StartIndex = e, this.EndIndex = i, this.IsWholeRing = t, this.JZ = void 0, this.s8f = void 0, this.a8f = void 0
+        super(), this.StartIndex = e, this.EndIndex = i, this.IsWholeRing = t, this.JZ = void 0, this.aVf = void 0, this.hVf = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,8 +24,8 @@ class ArtemisQteRingBgSingleItem extends UiPanelBase_1.UiPanelBase {
         var e = [],
             i = this.GetItem(1),
             i = (i.SetAlpha(1), this.JZ = new ArtemisQteRingSingleAreaItem_1.ArtemisQteRingSingleAreaItem, e.push(this.JZ.CreateThenShowByActorAsync(i.GetOwner())), this.GetItem(2)),
-            i = (i.SetAlpha(1), this.s8f = new ArtemisQteRingSingleAreaItem_1.ArtemisQteRingSingleAreaItem, e.push(this.s8f.CreateThenShowByActorAsync(i.GetOwner())), this.GetItem(3));
-        i.SetAlpha(1), this.a8f = new ArtemisQteRingSingleAreaItem_1.ArtemisQteRingSingleAreaItem, e.push(this.a8f.CreateThenShowByActorAsync(i.GetOwner())), await Promise.all(e)
+            i = (i.SetAlpha(1), this.aVf = new ArtemisQteRingSingleAreaItem_1.ArtemisQteRingSingleAreaItem, e.push(this.aVf.CreateThenShowByActorAsync(i.GetOwner())), this.GetItem(3));
+        i.SetAlpha(1), this.hVf = new ArtemisQteRingSingleAreaItem_1.ArtemisQteRingSingleAreaItem, e.push(this.hVf.CreateThenShowByActorAsync(i.GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.AU()
@@ -36,7 +36,7 @@ class ArtemisQteRingBgSingleItem extends UiPanelBase_1.UiPanelBase {
             t = Math.max(this.StartIndex - 1, 0) * FishingQteDefine_1.FISHINGQTE_SINGLECELL_ANGLE,
             t = Rotator_1.Rotator.Create(0, -t, 0).ToUeRotator(),
             e = (e.SetUIRelativeRotation(t), i.SetUIRelativeRotation(t), (0, ArtemisQteDefine_1.calculateCellSize)(this.StartIndex, this.EndIndex) / FishingQteDefine_1.FISHINGQTE_RINGCELLCOUNT);
-        this.JZ.SetFillAmount(e), this.s8f.SetFillAmount(e)
+        this.JZ.SetFillAmount(e), this.aVf.SetFillAmount(e)
     }
     SetType(e) {
         switch (e) {

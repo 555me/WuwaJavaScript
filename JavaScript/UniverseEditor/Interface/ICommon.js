@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0, exports.npcPerformStateConfig = {
+}), exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0, exports.npcPerformStateConfig = {
     "幽灵态": ["常态", "幽灵"],
     "禁锢态": ["常态", "禁锢"],
     "库洛洛异色态": ["常态", "异色"]
@@ -29,7 +29,15 @@ function getNpcPerformStatesByType(e) {
     return e ? Array.from(e.keys()) : []
 }
 var EMotorParkourSystemVarType, ENightmareSettlementSystemVarType, EEntityLogic;
-exports.getNpcPerformStateTypes = getNpcPerformStateTypes, exports.getNpcPerformStatesByType = getNpcPerformStatesByType,
+exports.getNpcPerformStateTypes = getNpcPerformStateTypes, exports.getNpcPerformStatesByType = getNpcPerformStatesByType, exports.vehicleTypeCnMap = {
+        Gongduola: "通用贡多拉",
+        AutoMoveGongduola: "玩家不可控贡多拉",
+        NpcVehicle: "通用NPC载具",
+        FishingBoat: "捕鱼船",
+        SceneItemAutoMoveVehicle: "通用不可控场景物件载具",
+        Motorcycle: "摩托(3.0)",
+        CoBathingEmptyVehicle: "共浴用不可控空场景物件载具 "
+    },
     function(e) {
         e.CurLap = "CurLap", e.TotalTime = "TotalTime", e.ParkourFinished = "ParkourFinished", e.BestTime = "BestTime", e.CurCostTime = "CurCostTime"
     }(EMotorParkourSystemVarType = exports.EMotorParkourSystemVarType || (exports.EMotorParkourSystemVarType = {})),

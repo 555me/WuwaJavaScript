@@ -66,7 +66,7 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase {
                         SpineId: a.Pxd?.xxd?.kxd,
                         BgPath: a.Pxd?.Bxd?.Oxd,
                         CustomShowUi: i,
-                        AkEvent: a.AWf
+                        AkEvent: a.DWf
                     },
                     FlowParams: {
                         FadeInEffect: e,

@@ -25,13 +25,13 @@ let DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = class Dyna
             return this.jla.includes(t)
         }, this.Kla = t => {
             var e = Protocol_1.Aki.Protocol.Jha.create();
-            e.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.Mjn = t.BulletId, e.ila = !0, Net_1.Net.Call(24828, e, t => {
+            e.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.Mjn = t.BulletId, e.ila = !0, Net_1.Net.Call(29241, e, t => {
                 switch (t?.Q4n) {
                     case Protocol_1.Aki.Protocol.Q4n.KRs:
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrPortalCreatorActive:
                         break;
                     default:
-                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19659)
+                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19534)
                 }
             })
         }
@@ -59,5 +59,5 @@ let DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = class Dyna
         void 0 !== this.Xln && (this.Xln.RemoveComponentHitCondition(this, this.Qla), EventSystem_1.EventSystem.HasWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Kla)) && EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Kla)
     }
 };
-DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], DynamicPortalCreatorComponent), exports.DynamicPortalCreatorComponent = DynamicPortalCreatorComponent;
+DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(242)], DynamicPortalCreatorComponent), exports.DynamicPortalCreatorComponent = DynamicPortalCreatorComponent;
 //# sourceMappingURL=DynamicPortalCreatorComponent.js.map

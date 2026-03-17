@@ -28,13 +28,13 @@ class PanelQteResultHandler {
                 i = l.Num();
             for (let e = 0; e < i; e++) {
                 var n = l.Get(e);
-                (r = r ?? o.GetComponent(217)).AddTag(n.TagId)
+                (r = r ?? o.GetComponent(218)).AddTag(n.TagId)
             }
             var s = e.RemoveTags,
                 _ = s.Num();
             for (let e = 0; e < _; e++) {
                 var d = s.Get(e);
-                (r = r ?? o.GetComponent(217)).RemoveTag(d.TagId)
+                (r = r ?? o.GetComponent(218)).RemoveTag(d.TagId)
             }
             var v = e.AddBuffs,
                 u = v.Num();
@@ -94,7 +94,7 @@ class PanelQteResultHandler {
     }
     DOi() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem;
-        if (!e?.EntityHandle?.Entity?.GetComponent(217)?.HasTag(-1697149502)) {
+        if (!e?.EntityHandle?.Entity?.GetComponent(218)?.HasTag(-1697149502)) {
             var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(),
                 t = a.length,
                 o = a.indexOf(e);

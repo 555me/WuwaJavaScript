@@ -15,29 +15,29 @@ const UE = require("ue"),
     CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById");
 class MotorcycleTechTreeSwitchView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.PDd = void 0, this.Ywg = void 0, this.ebl = void 0, this.zwg = 0, this.Jwg = 0, this.sGe = () => {
+        super(...arguments), this.lqe = void 0, this.PDd = void 0, this.tPg = void 0, this.ebl = void 0, this.iPg = 0, this.rPg = 0, this.sGe = () => {
             var e = new MotorcycleTechTreeSwitchItem_1.MotorcycleTechTreeSwitchItem;
             return e.OnClickToggleBack = this.jbe, e
         }, this.jbe = (e, t) => {
-            this.ebl && this.ebl.SetToggleState(0), this.ebl = t, this.ebl.SetToggleState(1), this.zwg = e;
-            t = this.zwg !== this.Jwg;
+            this.ebl && this.ebl.SetToggleState(0), this.ebl = t, this.ebl.SetToggleState(1), this.iPg = e;
+            t = this.iPg !== this.rPg;
             this.PDd.SetEnableClick(t)
         }, this.xpt = () => {
             this.CloseMe()
-        }, this.zmf = () => {
+        }, this.mff = () => {
             var e;
-            this.kAg ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorBike_TechTree_ChangeFail_Time") : this.BAg || (e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType(), this.zwg === e ? this.CloseMe() : ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechTreeSwitch(this.zwg, () => {
+            this.VAg ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorBike_TechTree_ChangeFail_Time") : this.NAg || (e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType(), this.iPg === e ? this.CloseMe() : ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechTreeSwitch(this.iPg, () => {
                 var e = CommonParamById_1.configCommonParamById.GetIntConfig("SwitchMotorTechTreeCD"),
-                    e = (e && ModelManager_1.ModelManager.MotorcycleDevelopModel.StartSwitchTechTreeLockTimer(e), ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.zwg)),
+                    e = (e && ModelManager_1.ModelManager.MotorcycleDevelopModel.StartSwitchTechTreeLockTimer(e), ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.iPg)),
                     e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name);
                 ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorBike_TechTree_ChangeSuccess", e), this.CloseMe()
             }))
         }
     }
-    get kAg() {
+    get VAg() {
         return ModelManager_1.ModelManager.MotorcycleDevelopModel.IsSwitchTechTreeTimeLocked()
     }
-    get BAg() {
+    get NAg() {
         return ModelManager_1.ModelManager.MotorcycleDevelopModel.IsSwitchTechTreePlayerLocked()
     }
     OnRegisterComponent() {
@@ -50,9 +50,9 @@ class MotorcycleTechTreeSwitchView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = CommonParamById_1.configCommonParamById.GetStringConfig("MotorTechTreeSwitchIcon"),
-            e = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.xpt), this.lqe.SetHelpBtnActive(!1), e && this.lqe.SetTitleIcon(e), this.PDd = new ButtonItem_1.ButtonItem, await this.PDd.CreateThenShowByActorAsync(this.GetButton(3).GetOwner()), this.PDd.SetFunction(this.zmf), this.Ywg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.sGe), ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()),
+            e = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.xpt), this.lqe.SetHelpBtnActive(!1), e && this.lqe.SetTitleIcon(e), this.PDd = new ButtonItem_1.ButtonItem, await this.PDd.CreateThenShowByActorAsync(this.GetButton(3).GetOwner()), this.PDd.SetFunction(this.mff), this.tPg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.sGe), ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()),
             t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetActivatedTreeTypeList();
-        this.Jwg = e, await this.Ywg.RefreshByDataAsync(t), this.Ywg.SelectGridProxy(t.indexOf(e))
+        this.rPg = e, await this.tPg.RefreshByDataAsync(t), this.tPg.SelectGridProxy(t.indexOf(e))
     }
     OnBeforeShow() {
         this.GetHorizontalLayout(1).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play()

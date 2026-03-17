@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     ActorSystem_1 = require("../../../../../Core/Actor/ActorSystem"),
+    Info_1 = require("../../../../../Core/Common/Info"),
     Log_1 = require("../../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
@@ -95,12 +96,12 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         var i = e.MovieScene.MasterTracks,
             r = i?.Num() || 0;
         for (let e = 0; e < r; e++) {
-            var s = i.Get(e);
-            if (s instanceof UE.MovieSceneSubTrack) {
-                var o = s.Sections,
-                    a = o?.Num() || 0;
+            var o = i.Get(e);
+            if (o instanceof UE.MovieSceneSubTrack) {
+                var s = o.Sections,
+                    a = s?.Num() || 0;
                 for (let e = 0; e < a; e++) {
-                    var n = o.Get(e);
+                    var n = s.Get(e);
                     n instanceof UE.MovieSceneSubSection && (UE.KuroSequenceRuntimeFunctionLibrary.SearchAttachAndReattach(n.SubSequence, t, SequenceDefine_1.FREEATTACH_TAG), UE.KuroSequenceRuntimeFunctionLibrary.ResetMovieSceneCompiledData(n.SubSequence))
                 }
             }
@@ -123,12 +124,12 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         var i = e.MovieScene.MasterTracks,
             r = i?.Num() || 0;
         for (let e = 0; e < r; e++) {
-            var s = i.Get(e);
-            if (s instanceof UE.MovieSceneSubTrack) {
-                var o = s.Sections,
-                    a = o?.Num() || 0;
+            var o = i.Get(e);
+            if (o instanceof UE.MovieSceneSubTrack) {
+                var s = o.Sections,
+                    a = s?.Num() || 0;
                 for (let e = 0; e < a; e++) {
-                    var n = o.Get(e);
+                    var n = s.Get(e);
                     n instanceof UE.MovieSceneSubSection && UE.KuroSequenceRuntimeFunctionLibrary.ResetMovieSceneCompiledData(n.SubSequence)
                 }
             }
@@ -157,17 +158,17 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
                     e = CameraController_1.CameraController.SequenceCamera.GetComponent(9).CineCamera.D_GetTransform();
                     break;
                 default:
-                    for (var [r, s] of this.Model.BindingEntityMap)
-                        if (s.Valid && r.toString() === this.Model.SequenceData.绑定起始点标签) {
-                            e = s.Entity.GetComponent(1).ActorTransform;
+                    for (var [r, o] of this.Model.BindingEntityMap)
+                        if (o.Valid && r.toString() === this.Model.SequenceData.绑定起始点标签) {
+                            e = o.Entity.GetComponent(1).ActorTransform;
                             break
                         }
             }!e || e.GetLocation().IsZero() ? ControllerHolder_1.ControllerHolder.FlowController.LogError("需要绑定起始点的Sequence读不到坐标", ["UseTransform", this.Model.SequenceData.IsTransformOverride], ["UseTag", this.Model.SequenceData.绑定起始点标签]) : t = e
         }
         i = this.Model.GetCurrentSequence();
         let e = new UE.VectorDouble(0);
-        var o = (0, puerts_1.$ref)(e);
-        if (i.D_GetCenterOffset(o)) e = (0, puerts_1.$unref)(o);
+        var s = (0, puerts_1.$ref)(e);
+        if (i.D_GetCenterOffset(s)) e = (0, puerts_1.$unref)(s);
         else {
             if (!t) return;
             e.Set(0, 0, 0)
@@ -188,14 +189,14 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
             i = t.Num();
         for (let e = 0; e < i; e++) this.Model.CurSubtitleStartFrames.push(t.Get(e));
         var r = e.SubtitleEndFrames,
-            s = r.Num();
-        for (let e = 0; e < s; e++) this.Model.CurSubtitleEndFrames.push(r.Get(e));
-        var o = e.ShotStartFrames,
-            a = o.Num();
-        for (let e = 0; e < a; e++) this.Model.CurShotStartFrames.push(o.Get(e));
+            o = r.Num();
+        for (let e = 0; e < o; e++) this.Model.CurSubtitleEndFrames.push(r.Get(e));
+        var s = e.ShotStartFrames,
+            a = s.Num();
+        for (let e = 0; e < a; e++) this.Model.CurShotStartFrames.push(s.Get(e));
         var n = e.ShotEndFrames,
-            h = n.Num();
-        for (let e = 0; e < h; e++) this.Model.CurShotEndFrames.push(n.Get(e))
+            l = n.Num();
+        for (let e = 0; e < l; e++) this.Model.CurShotEndFrames.push(n.Get(e))
     }
     Eio() {
         this.Model.IsFadeEnd.length = 0;
@@ -207,19 +208,19 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
             e = this.GetFadeAmountAt(a, n);
             a = UE.KuroSequenceRuntimeFunctionLibrary.FindMasterTracksByType(a, UE.MovieSceneCinematicShotTrack.StaticClass()), a = a && 0 < a.Num() ? a.Get(0) : void 0;
             if (ObjectUtils_1.ObjectUtils.IsValid(a)) {
-                var h = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(a);
-                if (0 < h.Num()) {
+                var l = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(a);
+                if (0 < l.Num()) {
                     let i = void 0,
                         r = 0,
-                        s = 0,
-                        o = 0;
-                    for (let t = h.Num() - 1; 0 <= t; t--) {
-                        var l = h.Get(t);
-                        let e = UE.KuroSequenceRuntimeFunctionLibrary.GetEndFrame(l);
-                        (e = e > n ? n : e) > r && (i = l, o = i.Parameters.StartFrameOffset.Value, s = UE.KuroSequenceRuntimeFunctionLibrary.GetStartFrame(i), r = e)
+                        o = 0,
+                        s = 0;
+                    for (let t = l.Num() - 1; 0 <= t; t--) {
+                        var h = l.Get(t);
+                        let e = UE.KuroSequenceRuntimeFunctionLibrary.GetEndFrame(h);
+                        (e = e > n ? n : e) > r && (i = h, s = i.Parameters.StartFrameOffset.Value, o = UE.KuroSequenceRuntimeFunctionLibrary.GetStartFrame(i), r = e)
                     }
                     var _, a = i?.GetSequence();
-                    ObjectUtils_1.ObjectUtils.IsValid(a) && (_ = UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(a), _ = n - s + o + _, 0 <= (a = this.GetFadeAmountAt(a, _))) && (e = a)
+                    ObjectUtils_1.ObjectUtils.IsValid(a) && (_ = UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(a), _ = n - o + s + _, 0 <= (a = this.GetFadeAmountAt(a, _))) && (e = a)
                 }
             }
             this.Model.IsFadeEnd.push(.9 < e)
@@ -230,20 +231,20 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         if (!i || i.Num() <= 0) return -1;
         var r = [];
         for (let e = 0; e < i.Num(); e++) {
-            var s = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(i.Get(e));
-            for (let e = 0; e < s.Num(); e++) r.push(s.Get(e))
+            var o = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(i.Get(e));
+            for (let e = 0; e < o.Num(); e++) r.push(o.Get(e))
         }
         if (0 === r.length) return -1;
-        let o = 0;
+        let s = 0;
         var a = new UE.FrameTime(new UE.FrameNumber(t), 0);
-        for (const h of r) {
-            var n = h;
+        for (const l of r) {
+            var n = l;
             if (UE.KuroSequenceRuntimeFunctionLibrary.SectionContains(n, a)) {
-                o = 0 !== n.FloatCurve.Times.Num() || n.FloatCurve.bHasDefaultValue ? UE.KuroSequenceRuntimeFunctionLibrary.GetFadeAmountAt(n, a) : -1;
+                s = 0 !== n.FloatCurve.Times.Num() || n.FloatCurve.bHasDefaultValue ? UE.KuroSequenceRuntimeFunctionLibrary.GetFadeAmountAt(n, a) : -1;
                 break
             }
         }
-        return o
+        return s
     }
     Sio() {
         if (this.Model.SequenceData.GeneratedData)
@@ -256,9 +257,9 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
                 i = t.Num();
             for (let e = 0; e < i; e++) {
                 var r = t.Get(e),
-                    s = Rotator_1.Rotator.Create(r.Rotator()),
+                    o = Rotator_1.Rotator.Create(r.Rotator()),
                     r = Vector_1.Vector.Create(r.GetLocation());
-                0 !== this.Model.GetType() && 2 !== this.Model.GetType() || (s.Yaw += 90), this.Model.AddFinalPos(Transform_1.Transform.Create(s.Quaternion(), r, Vector_1.Vector.OneVectorProxy))
+                0 !== this.Model.GetType() && 2 !== this.Model.GetType() || (o.Yaw += 90), this.Model.AddFinalPos(Transform_1.Transform.Create(o.Quaternion(), r, Vector_1.Vector.OneVectorProxy))
             }
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 38, "使用了最终位置，但是没有后处理位置。")
     }
@@ -266,26 +267,26 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         if (this.Model.IsPaused) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "JumpSequence Cache"), this.Model.NeedJumpWhenResume = !0;
         else {
             this.Model.NeedJumpWhenResume = !1;
-            const s = this.Model.CurLevelSeqActor.SequencePlayer,
-                o = s.GetCurrentTime().Time.FrameNumber.Value;
+            const o = this.Model.CurLevelSeqActor.SequencePlayer,
+                s = o.GetCurrentTime().Time.FrameNumber.Value;
             let e = MAX_FRAME;
             for (const a of this.Model.CurSubtitleStartFrames) {
-                if (a === o) return;
-                if (a > o) {
+                if (a === s) return;
+                if (a > s) {
                     e = a;
                     break
                 }
             }
             let t = MAX_FRAME;
             for (const n of this.Model.CurShotStartFrames)
-                if (n > o) {
+                if (n > s) {
                     t = n;
                     break
                 } let i = 0;
             var r = this.Model.GetType();
-            0 === (i = 1 === r ? e : Math.min(e, t)) || i === MAX_FRAME || i >= this.Model.CurEndFrame ? (i = this.Model.CurEndFrame, this.Model.WillFinish() ? (this.Model.CurEndFrame - o) / this.Model.CurFrameRate > this.Model.EndLeastTime && (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, void 0, this.Model.EndLeastTime), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), this.gio = TimerSystem_1.TimerSystem.Delay(() => {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "Sequence最后一句话淡出跳至结束", ["curFrame", o], ["targetFrame", i]), this.gio = void 0, s.GoToEndAndStop(0)
-            }, this.Model.EndLeastTime * TimeUtil_1.TimeUtil.InverseMillisecond)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "Sequence跳至结束", ["curFrame", o], ["targetFrame", i]), s.OnStop.Clear(), s.GoToEndAndStop(0), this.vio && (SequenceController_1.SequenceController.FlushDialogueState(), this.Model.TwiceAnimFlag = !0, this.vio(), this.Model.TwiceAnimFlag = !1))) : i > o && i < this.Model.CurEndFrame && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SequenceAssistant:Sequence跳至下一句", ["curFrame", o], ["targetFrame", i]), this.xio(i))
+            0 === (i = 1 === r ? e : Math.min(e, t)) || i === MAX_FRAME || i >= this.Model.CurEndFrame ? (i = this.Model.CurEndFrame, this.Model.WillFinish() ? (this.Model.CurEndFrame - s) / this.Model.CurFrameRate > this.Model.EndLeastTime && (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, void 0, this.Model.EndLeastTime), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), this.gio = TimerSystem_1.TimerSystem.Delay(() => {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "Sequence最后一句话淡出跳至结束", ["curFrame", s], ["targetFrame", i]), this.gio = void 0, o.GoToEndAndStop(0)
+            }, this.Model.EndLeastTime * TimeUtil_1.TimeUtil.InverseMillisecond)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "Sequence跳至结束", ["curFrame", s], ["targetFrame", i]), o.OnStop.Clear(), o.GoToEndAndStop(0), this.vio && (SequenceController_1.SequenceController.FlushDialogueState(), this.Model.TwiceAnimFlag = !0, this.vio(), this.Model.TwiceAnimFlag = !1))) : i > s && i < this.Model.CurEndFrame && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SequenceAssistant:Sequence跳至下一句", ["curFrame", s], ["targetFrame", i]), this.xio(i))
         }
     }
     xio(e, t = 0) {
@@ -302,55 +303,55 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
             t = e.MovieScene.MasterTracks,
             i = t?.Num() || 0,
             r = e.MovieScene.TickResolution,
-            s = e.MovieScene.DisplayRate,
-            o = s.Denominator * r.Numerator / (s.Numerator * r.Denominator);
+            o = e.MovieScene.DisplayRate,
+            s = o.Denominator * r.Numerator / (o.Numerator * r.Denominator);
         for (let e = 0; e < i; e++) {
             var a = t.Get(e);
             if (!a.bIsEvalDisabled)
                 if (a instanceof UE.MovieSceneDialogueTrack) {
                     var n = a.Sections,
-                        h = n?.Num() || 0;
-                    for (let e = 0; e < h; e++) {
-                        var l = n.Get(e);
-                        l instanceof UE.MovieSceneDialogueSection && (this.Model.CurSubtitleStartFrames.push(l.GetStartFrame().Value.Value / o), this.Model.CurSubtitleEndFrames.push(l.GetEndFrame().Value.Value / o))
+                        l = n?.Num() || 0;
+                    for (let e = 0; e < l; e++) {
+                        var h = n.Get(e);
+                        h instanceof UE.MovieSceneDialogueSection && (this.Model.CurSubtitleStartFrames.push(h.GetStartFrame().Value.Value / s), this.Model.CurSubtitleEndFrames.push(h.GetEndFrame().Value.Value / s))
                     }
                 } else if (a instanceof UE.MovieSceneDialogueStateTrack) {
                 if (!a.bIsEvalDisabled) {
                     var _ = a.Sections,
-                        u = _?.Num() || 0;
-                    for (let e = 0; e < u; e++) {
-                        var c = _.Get(e);
-                        c instanceof UE.MovieSceneDialogueStateSection && 0 === c.SectionData.State && (this.Model.CurSubtitleStartFrames.push(c.GetStartFrame().Value.Value / o), this.Model.CurSubtitleEndFrames.push(c.GetEndFrame().Value.Value / o))
+                        f = _?.Num() || 0;
+                    for (let e = 0; e < f; e++) {
+                        var u = _.Get(e);
+                        u instanceof UE.MovieSceneDialogueStateSection && 0 === u.SectionData.State && (this.Model.CurSubtitleStartFrames.push(u.GetStartFrame().Value.Value / s), this.Model.CurSubtitleEndFrames.push(u.GetEndFrame().Value.Value / s))
                     }
                 }
             } else if (a instanceof UE.MovieSceneSubTrack) {
-                var f = a.Sections,
-                    v = f?.Num() || 0;
+                var c = a.Sections,
+                    v = c?.Num() || 0;
                 for (let e = 0; e < v; e++) {
-                    var S = f.Get(e);
-                    S instanceof UE.MovieSceneSubSection && (this.Model.CurShotStartFrames.push(S.GetStartFrame().Value.Value / o), this.Model.CurShotEndFrames.push(S.GetEndFrame().Value.Value / o))
+                    var S = c.Get(e);
+                    S instanceof UE.MovieSceneSubSection && (this.Model.CurShotStartFrames.push(S.GetStartFrame().Value.Value / s), this.Model.CurShotEndFrames.push(S.GetEndFrame().Value.Value / s))
                 }
             } else if (a instanceof UE.MovieSceneQteTrack) {
                 var g = a.Sections,
                     U = g.Num();
                 for (let e = 0; e < U; e++) {
-                    var E = g.Get(e);
-                    if (E)
-                        if (E instanceof UE.MovieSceneQteSection) this.Model.QteKeyFrames.push(E.GetStartFrame().Value.Value / o);
-                        else if (E instanceof UE.MovieSceneQteTriggerSection) {
-                        var d = E.DataChannel.KeyTimes,
-                            m = d.Num();
+                    var d = g.Get(e);
+                    if (d)
+                        if (d instanceof UE.MovieSceneQteSection) this.Model.QteKeyFrames.push(d.GetStartFrame().Value.Value / s);
+                        else if (d instanceof UE.MovieSceneQteTriggerSection) {
+                        var E = d.DataChannel.KeyTimes,
+                            m = E.Num();
                         for (let e = 0; e < m; e++) {
-                            var q = d.Get(e);
-                            this.Model.QteKeyFrames.push(q.Value / o)
+                            var q = E.Get(e);
+                            this.Model.QteKeyFrames.push(q.Value / s)
                         }
                     }
                 }
             }
         }
-        1 === this.Model.GetType() && (this.Model.CurShotStartFrames.length = 0, this.Model.CurShotEndFrames.length = 0, s = this.wio(e), this.Model.CurShotStartFrames.push(0), s?.forEach(e => {
+        1 === this.Model.GetType() && (this.Model.CurShotStartFrames.length = 0, this.Model.CurShotEndFrames.length = 0, o = this.wio(e), this.Model.CurShotStartFrames.push(0), o?.forEach(e => {
             this.Model.CurShotStartFrames.push(e)
-        }), this.Model.CurShotStartFrames.pop(), s?.forEach(e => {
+        }), this.Model.CurShotStartFrames.pop(), o?.forEach(e => {
             this.Model.CurShotEndFrames.push(e)
         })), this.Model.CurSubtitleStartFrames.sort((e, t) => e - t), this.Model.CurSubtitleEndFrames.sort((e, t) => e - t), this.Model.CurShotStartFrames.sort((e, t) => e - t), this.Model.CurShotEndFrames.sort((e, t) => e - t), this.Model.QteKeyFrames.sort((e, t) => e - t)
     }
@@ -358,39 +359,53 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         var i = new Array;
         if (ObjectUtils_1.ObjectUtils.IsValid(e)) {
             let t = void 0;
-            const f = UE.KuroSequenceRuntimeFunctionLibrary.GetMasterTracks(e);
-            for (let e = 0; e < f.Num(); e++) {
-                var r = f.Get(e);
+            const g = UE.KuroSequenceRuntimeFunctionLibrary.GetMasterTracks(e);
+            for (let e = 0; e < g.Num(); e++) {
+                var r = g.Get(e);
                 if (r instanceof UE.MovieSceneSubTrack) {
                     t = r;
                     break
                 }
             }
             if (t) {
-                const v = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(t);
-                for (let e = 0; e < v.Num(); e++) {
-                    var s = v.Get(e),
-                        o = s.GetSequence(),
-                        a = s.GetStartFrame().Value.Value,
-                        n = s.GetEndFrame().Value.Value,
-                        h = s.Parameters.StartFrameOffset.Value,
-                        l = UE.KuroSequenceRuntimeFunctionLibrary.GetSpawnables(o);
-                    for (let e = 0; e < l.Num(); e++) {
-                        var _ = l.Get(e);
-                        if (UE.KuroSequenceRuntimeFunctionLibrary.GetObjectTemplate(_).GetClass() === UE.CineCameraActor.StaticClass()) {
-                            const f = UE.KuroSequenceRuntimeFunctionLibrary.GetTracks(_);
-                            for (let e = 0; e < f.Num(); e++) {
-                                var u = f.Get(e);
-                                if (u.GetClass() === UE.MovieScene3DTransformTrack.StaticClass()) {
-                                    const v = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(u);
-                                    for (let e = 0; e < v.Num(); e++) {
-                                        var c = v.Get(e).GetEndFrame().Value.Value - h + a - UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(o);
-                                        a < c && c <= n ? i.push(c) : n < c && i.push(n)
+                const U = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(t);
+                for (let e = 0; e < U.Num(); e++) {
+                    var o = U.Get(e),
+                        s = o.GetSequence(),
+                        a = o.GetStartFrame().Value.Value,
+                        n = o.GetEndFrame().Value.Value,
+                        l = o.Parameters.StartFrameOffset.Value,
+                        h = UE.KuroSequenceRuntimeFunctionLibrary.GetSpawnables(s);
+                    for (let e = 0; e < h.Num(); e++) {
+                        var _ = h.Get(e),
+                            f = UE.KuroSequenceRuntimeFunctionLibrary.GetObjectTemplate(_);
+                        if (f) {
+                            if (f.GetClass() === UE.CineCameraActor.StaticClass()) {
+                                const g = UE.KuroSequenceRuntimeFunctionLibrary.GetTracks(_);
+                                for (let e = 0; e < g.Num(); e++) {
+                                    var u = g.Get(e);
+                                    if (u.GetClass() === UE.MovieScene3DTransformTrack.StaticClass()) {
+                                        const U = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(u);
+                                        for (let e = 0; e < U.Num(); e++) {
+                                            var c = U.Get(e).GetEndFrame().Value.Value - l + a - UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(s);
+                                            a < c && c <= n ? i.push(c) : n < c && i.push(n)
+                                        }
+                                        break
                                     }
+                                }
+                                break
+                            }
+                        } else {
+                            let t = void 0;
+                            var v = s.MovieScene.Spawnables;
+                            for (let e = 0; e < v.Num(); e++) {
+                                var S = v.Get(e);
+                                if (S.Guid.ToString() === _.BindingID.ToString()) {
+                                    t = S.Name;
                                     break
                                 }
                             }
-                            break
+                            FlowController_1.FlowController.LogError("Seq内存在IsEditorOnly", ["Id", _.BindingID], ["Name", t]), Info_1.Info.IsBuildShipping || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText("当前Seq内存在IsEditorOnly组件")
                         }
                     }
                 }
@@ -401,67 +416,67 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     yio() {
         var i = this.Model.SequenceData;
         for (let t = 0; t < i.剧情资源.Num(); t++) {
-            var r, s, o = i.剧情资源.Get(t);
+            var r, o, s = i.剧情资源.Get(t);
             let e = void 0;
-            (e = i.GeneratedData?.IsCustomizedFinalPos ? this.GetFinalPosition(o, SequenceDefine_1.FINAL_POS_TAG) : this.GetFinalPosition(o, FNameUtil_1.FNameUtil.IsNothing(i.GeneratedData?.BlendOutTag) ? SequenceDefine_1.HERO_TAG : i.GeneratedData.BlendOutTag)) ? (r = Rotator_1.Rotator.Create(e.Rotator()), s = Vector_1.Vector.Create(e.GetLocation()), o = (0 !== i.类型 && 2 !== i.类型 || (r.Yaw += 90), s.IsNearlyZero() && FlowController_1.FlowController.LogError("Seq最终位置提取到0点坐标", ["name", o.GetName()]), Transform_1.Transform.Create(r.Quaternion(), s, Vector_1.Vector.OneVectorProxy)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "提取到坐标点", ["index", t], ["result", o]), this.Model.AddFinalPos(o)) : (this.Model.CurFinalPos.push(void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "提取不到坐标点", ["index", t]))
+            (e = i.GeneratedData?.IsCustomizedFinalPos ? this.GetFinalPosition(s, SequenceDefine_1.FINAL_POS_TAG) : this.GetFinalPosition(s, FNameUtil_1.FNameUtil.IsNothing(i.GeneratedData?.BlendOutTag) ? SequenceDefine_1.HERO_TAG : i.GeneratedData.BlendOutTag)) ? (r = Rotator_1.Rotator.Create(e.Rotator()), o = Vector_1.Vector.Create(e.GetLocation()), s = (0 !== i.类型 && 2 !== i.类型 || (r.Yaw += 90), o.IsNearlyZero() && FlowController_1.FlowController.LogError("Seq最终位置提取到0点坐标", ["name", s.GetName()]), Transform_1.Transform.Create(r.Quaternion(), o, Vector_1.Vector.OneVectorProxy)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "提取到坐标点", ["index", t], ["result", s]), this.Model.AddFinalPos(s)) : (this.Model.CurFinalPos.push(void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "提取不到坐标点", ["index", t]))
         }
     }
     GetFinalPosition(t, i) {
         var r = new UE.FrameTime(new UE.FrameNumber(UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(t)), 0),
-            s = new UE.FrameTime(new UE.FrameNumber(UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackEnd(t) - 1), 0),
+            o = new UE.FrameTime(new UE.FrameNumber(UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackEnd(t) - 1), 0),
             e = Transform_1.Transform.Create();
-        const o = this.GetSequenceLastTransform(t, i, r, s, e);
-        if (o) return e.ToUeTransformOld();
+        const s = this.GetSequenceLastTransform(t, i, r, o, e);
+        if (s) return e.ToUeTransformOld();
         t = UE.KuroSequenceRuntimeFunctionLibrary.FindMasterTracksByType(t, UE.MovieSceneCinematicShotTrack.StaticClass()), t = 0 < t.Num() ? t.Get(0) : void 0;
         if (ObjectUtils_1.ObjectUtils.IsValid(t)) {
             var a = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(t),
                 n = a.Num(),
-                h = new Array;
+                l = new Array;
             for (let e = 0; e < n; e++) {
-                var l, _, u = a.Get(e);
-                const t = u.GetSequence();
-                ObjectUtils_1.ObjectUtils.IsValid(t) && t.FindBindingByTag(i).Guid.IsValid && (l = u.GetStartFrame().Value.Value, _ = u.GetEndFrame().Value.Value, l > s.FrameNumber.Value || _ <= r.FrameNumber.Value || h.push(u))
+                var h, _, f = a.Get(e);
+                const t = f.GetSequence();
+                ObjectUtils_1.ObjectUtils.IsValid(t) && t.FindBindingByTag(i).Guid.IsValid && (h = f.GetStartFrame().Value.Value, _ = f.GetEndFrame().Value.Value, h > o.FrameNumber.Value || _ <= r.FrameNumber.Value || l.push(f))
             }
-            h.sort((e, t) => t.GetEndFrame().Value.Value - e.GetEndFrame().Value.Value);
-            var c = new UE.FrameTime,
-                f = new UE.FrameTime;
-            for (const g of h) {
+            l.sort((e, t) => t.GetEndFrame().Value.Value - e.GetEndFrame().Value.Value);
+            var u = new UE.FrameTime,
+                c = new UE.FrameTime;
+            for (const g of l) {
                 const t = g.GetSequence();
                 var v = UE.KuroSequenceRuntimeFunctionLibrary.GetStartFrame(g) < r.FrameNumber.Value ? r.FrameNumber.Value - UE.KuroSequenceRuntimeFunctionLibrary.GetStartFrame(g) : 0,
                     v = g.Parameters.StartFrameOffset.Value + UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(t) + v,
-                    S = UE.KuroSequenceRuntimeFunctionLibrary.GetEndFrame(g) - 1 > s.FrameNumber.Value ? s.FrameNumber.Value - UE.KuroSequenceRuntimeFunctionLibrary.GetStartFrame(g) : UE.KuroSequenceRuntimeFunctionLibrary.GetEndFrame(g) - UE.KuroSequenceRuntimeFunctionLibrary.GetStartFrame(g) - 1,
+                    S = UE.KuroSequenceRuntimeFunctionLibrary.GetEndFrame(g) - 1 > o.FrameNumber.Value ? o.FrameNumber.Value - UE.KuroSequenceRuntimeFunctionLibrary.GetStartFrame(g) : UE.KuroSequenceRuntimeFunctionLibrary.GetEndFrame(g) - UE.KuroSequenceRuntimeFunctionLibrary.GetStartFrame(g) - 1,
                     S = g.Parameters.StartFrameOffset.Value + UE.KuroSequenceRuntimeFunctionLibrary.GetPlaybackStart(t) + S;
-                c.FrameNumber.Value = v, f.FrameNumber.Value = S;
-                const o = this.GetSequenceLastTransform(t, i, c, f, e);
-                if (o) return e.ToUeTransformOld()
+                u.FrameNumber.Value = v, c.FrameNumber.Value = S;
+                const s = this.GetSequenceLastTransform(t, i, u, c, e);
+                if (s) return e.ToUeTransformOld()
             }
         }
     }
-    GetSequenceLastTransform(t, e, i, r, s) {
-        var o = t.FindBindingsByTag(e);
+    GetSequenceLastTransform(t, e, i, r, o) {
+        var s = t.FindBindingsByTag(e);
         let a = void 0;
-        for (let e = 0; e < o.Num(); e++) {
-            var n = o.Get(e);
+        for (let e = 0; e < s.Num(); e++) {
+            var n = s.Get(e);
             if ((a = UE.KuroSequenceRuntimeFunctionLibrary.FindBindingById(t, n.Guid)).BindingID.IsValid()) break;
             a = void 0
         }
         if (!a) return !1;
         e = UE.KuroSequenceRuntimeFunctionLibrary.FindTracksByType(a, UE.MovieScene3DTransformTrack.StaticClass());
         if (1 !== e.Num()) return !1;
-        let h = void 0;
+        let l = void 0;
         var e = e.Get(0),
-            l = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(e);
-        for (let e = 0; e < l.Num(); e++) {
-            var _ = l.Get(e);
+            h = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(e);
+        for (let e = 0; e < h.Num(); e++) {
+            var _ = h.Get(e);
             if (UE.KuroSequenceRuntimeFunctionLibrary.SectionContains(_, r)) {
-                h = r;
+                l = r;
                 break
             }
-            var u = _.GetEndFrame(),
+            var f = _.GetEndFrame(),
                 _ = _.GetStartFrame();
-            2 === u.Type || u.Value.Value <= i.FrameNumber.Value || _.Value.Value > r.FrameNumber.Value || (h ? u.Value.Value - 1 > h.FrameNumber.Value && (h.FrameNumber.Value = u.Value.Value - 1) : h = new UE.FrameTime(new UE.FrameNumber(u.Value.Value - 1), 0))
+            2 === f.Type || f.Value.Value <= i.FrameNumber.Value || _.Value.Value > r.FrameNumber.Value || (l ? f.Value.Value - 1 > l.FrameNumber.Value && (l.FrameNumber.Value = f.Value.Value - 1) : l = new UE.FrameTime(new UE.FrameNumber(f.Value.Value - 1), 0))
         }
-        return !!h && (e = UE.KuroSequenceRuntimeFunctionLibrary.GetFrameTransform(e, h), s.FromUeTransform(e), !0)
+        return !!l && (e = UE.KuroSequenceRuntimeFunctionLibrary.GetFrameTransform(e, l), o.FromUeTransform(e), !0)
     }
     egl(e) {
         if (!e) return !1;
@@ -470,34 +485,34 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         if (!ObjectUtils_1.ObjectUtils.IsValid(t)) return !1;
         var i = UE.KuroSequenceRuntimeFunctionLibrary.GetSections(t),
             r = i.Num(),
-            s = new Array;
+            o = new Array;
         for (let e = 0; e < r; e++) {
-            var o = i.Get(e);
-            s.push(o)
+            var s = i.Get(e);
+            o.push(s)
         }
         let a = void 0;
-        for (const c of s) a = c.GetSequence();
+        for (const u of o) a = u.GetSequence();
         if (!a) return !1;
         e = this.tgl(a, SequenceDefine_1.CAMERA_TAG);
         if (!e) return !1;
         let n = !1;
-        var h = e.Tracks;
-        for (let e = 0; e < h.Num(); e++) {
-            const t = h.Get(e);
+        var l = e.Tracks;
+        for (let e = 0; e < l.Num(); e++) {
+            const t = l.Get(e);
             if (t instanceof UE.MovieSceneBoolTrack) {
-                var l = t;
-                if (l) {
+                var h = t;
+                if (h) {
                     n = !1;
-                    for (let e = 0; e < l.Sections.Num(); e++) {
-                        var _ = l.Sections.Get(e);
+                    for (let e = 0; e < h.Sections.Num(); e++) {
+                        var _ = h.Sections.Get(e);
                         if (_) {
-                            var u = _;
-                            if (u)
-                                if (u.BoolCurve?.bHasDefaultValue) n = u.BoolCurve?.DefaultValue;
+                            var f = _;
+                            if (f)
+                                if (f.BoolCurve?.bHasDefaultValue) n = f.BoolCurve?.DefaultValue;
                                 else {
                                     n = !0;
-                                    for (let e = 0; e < u.BoolCurve?.Values.Num(); e++)
-                                        if (!u.BoolCurve?.Values.Get(e)) {
+                                    for (let e = 0; e < f.BoolCurve?.Values.Num(); e++)
+                                        if (!f.BoolCurve?.Values.Get(e)) {
                                             n = !1;
                                             break
                                         }
@@ -512,12 +527,12 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     }
     tgl(e, t) {
         var r = e.MovieScene.Spawnables,
-            s = r.Num() ?? 0,
-            o = this.igl(e, t);
-        if (o && !(o.length <= 0)) {
+            o = r.Num() ?? 0,
+            s = this.igl(e, t);
+        if (s && !(s.length <= 0)) {
             let i = void 0;
-            for (let e = 0; e < s; e++)
-                if (this.rgl(r.Get(e)?.Guid, o.at(0).ObjectGuid)) {
+            for (let e = 0; e < o; e++)
+                if (this.rgl(r.Get(e)?.Guid, s.at(0).ObjectGuid)) {
                     i = r.Get(e);
                     break
                 } if (i) {
@@ -538,9 +553,9 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         var i = e.MovieScene.ObjectBindings;
         let r = void 0;
         for (let e = 0; e < i.Num(); e++) {
-            var s = i.Get(e);
-            if (this.rgl(t, s.ObjectGuid)) {
-                r = s;
+            var o = i.Get(e);
+            if (this.rgl(t, o.ObjectGuid)) {
+                r = o;
                 break
             }
         }
@@ -551,14 +566,14 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
             i = [];
         if (e) {
             var r = e.IDs,
-                s = r?.Num() || 0;
-            for (let e = 0; e < s; e++) {
-                var o = r.Get(e),
+                o = r?.Num() || 0;
+            for (let e = 0; e < o; e++) {
+                var s = r.Get(e),
                     a = t.MovieScene.ObjectBindings,
                     n = a.Num();
                 for (let e = 0; e < n; e++) {
-                    var h = a.Get(e);
-                    this.rgl(h.ObjectGuid, o.Guid) && i.push(h)
+                    var l = a.Get(e);
+                    this.rgl(l.ObjectGuid, s.Guid) && i.push(l)
                 }
             }
         }
@@ -597,14 +612,14 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         var i = t.MovieScene.MasterTracks,
             r = i?.Num() || 0;
         for (let e = 0; e < r; e++) {
-            var s = i.Get(e);
-            if (s instanceof UE.MovieSceneSubTrack) {
-                var o = s.Sections,
-                    a = o?.Num() || 0,
+            var o = i.Get(e);
+            if (o instanceof UE.MovieSceneSubTrack) {
+                var s = o.Sections,
+                    a = s?.Num() || 0,
                     n = new SubSeqInfo;
                 for (let e = 0; e < a; e++) {
-                    var h, l = o.Get(e);
-                    l instanceof UE.MovieSceneSubSection && l && (l.SubSequence ? (h = !!l.SubSequence.FindBindingByTag(SequenceDefine_1.HERO_TAG).Guid.IsValid(), n.havePlayerArray.push(h), n.endFrameArray.push(l.GetEndFrame().Value.Value)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "失效的SubSequence", ["name", l.GetName()]))
+                    var l, h = s.Get(e);
+                    h instanceof UE.MovieSceneSubSection && h && (h.SubSequence ? (l = !!h.SubSequence.FindBindingByTag(SequenceDefine_1.HERO_TAG).Guid.IsValid(), n.havePlayerArray.push(l), n.endFrameArray.push(h.GetEndFrame().Value.Value)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "失效的SubSequence", ["name", h.GetName()]))
                 }
                 this.hzl.set(t, n)
             }

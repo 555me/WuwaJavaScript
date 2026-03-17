@@ -200,7 +200,8 @@ class RoleAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
             i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleElementTransferFunctionId(),
             i = ModelManager_1.ModelManager.FunctionModel.IsOpen(i),
             o = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance(),
-            e = e && i && !o && !t;
+            r = 1 === this.RoleViewAgent.Source,
+            e = e && i && !o && !t && !r;
         this.GetButton(16).RootUIComp.SetUIActive(e), this.GetItem(23)?.SetUIActive(e && !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DirectTrainMakeRoleChange))
     }
     bIl() {
@@ -212,7 +213,7 @@ class RoleAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
     }
     zdo() {
         var e, t = this.RoleInstance.IsTrialRole();
-        this.GetItem(13).SetUIActive(t), t && (t = this.RoleInstance.GetTrialRoleId(), e = RoleUtils_1.RoleUtils.GetTrailRoleLabelIconById(t), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetSpriteByPath(e, this.GetSprite(24), !1), e = RoleUtils_1.RoleUtils.GetTrialRoleType(t), t = RoleDefine_1.trialRoleHexColor[e] ?? RoleDefine_1.trialRoleHexColor[1], e = UE.Color.FromHex(t), this.GetText(25)?.SetColor(e))
+        this.GetItem(13).SetUIActive(t), t && (t = this.RoleInstance.GetTrialRoleId(), e = RoleUtils_1.RoleUtils.GetTrailRoleLabelIconById(t), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetSpriteByPath(e, this.GetSprite(24), !1), e = RoleUtils_1.RoleUtils.GetTrialRoleType(t), t = RoleDefine_1.trialRoleHexColor[e] ?? RoleDefine_1.trialRoleHexColor[1], e = UE.Color.FromHex(t), this.GetText(25)?.SetColor(e), 1 === this.RoleViewAgent.Source) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(25), "WheelTower_Template_Role")
     }
     UpdateButtonState() {
         if (this.RoleInstance.IsTrialRole()) this.Odo.SetActive(!1), this.kdo.SetActive(!1);

@@ -54,5 +54,5 @@ let UiRoleHuluLightSequenceComponent = class UiRoleHuluLightSequenceComponent ex
         e || this.StopLightSequence()
     }
 };
-UiRoleHuluLightSequenceComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(20)], UiRoleHuluLightSequenceComponent), exports.UiRoleHuluLightSequenceComponent = UiRoleHuluLightSequenceComponent;
+UiRoleHuluLightSequenceComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(22)], UiRoleHuluLightSequenceComponent), exports.UiRoleHuluLightSequenceComponent = UiRoleHuluLightSequenceComponent;
 //# sourceMappingURL=UiRoleHuluLightSequenceComponent.js.map

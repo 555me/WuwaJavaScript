@@ -69,26 +69,36 @@ class InputController extends ControllerBase_1.ControllerBase {
     static UnBindInputMoveAxes(t) {
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxes(t, this.BMe)
     }
-    static HZm() {
-        InputController.egg.Start();
-        var t, e, n, r = InputController.Model.GetCurrentInputData();
-        r && (t = r.GetActionNameList(), e = r.GetMoveAxisList(), n = r.GetCameraAxisList(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActions(t, this.bMe), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxes(e, this.BMe), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxes(n, this.wMe), InputManager_1.InputManager.RemoveViewHotKeyActionByType(r.Type), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Input", 10, "InstanceChange解除绑定", ["输入数据类型", r.Type], ["actionNameList", t], ["moveAxisNameList", e], ["cameraAxisNameList", n]), InputController.egg.Stop()
+    static vQg(t) {
+        t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 17, "强制清理所有轴输入", ["Reason", t]);
+        var e, n, r = this.Model.GetAxisValues(),
+            o = this.Model.GetHandlers();
+        for ([e, n] of r)
+            if (0 !== n) {
+                r.set(e, 0);
+                for (const a of o) a.ClearSingleAxisInput(e, !1)
+            }
     }
-    static n_f(t) {
-        InputController.tgg.Start(), InputController.Model.SetCurrentInputDataType(t);
+    static HZm() {
+        InputController.jfg.Start();
+        var t, e, n, r = InputController.Model.GetCurrentInputData();
+        r && (t = r.GetActionNameList(), e = r.GetMoveAxisList(), n = r.GetCameraAxisList(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActions(t, this.bMe), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxes(e, this.BMe), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxes(n, this.wMe), InputManager_1.InputManager.RemoveViewHotKeyActionByType(r.Type), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Input", 10, "InstanceChange解除绑定", ["输入数据类型", r.Type], ["actionNameList", t], ["moveAxisNameList", e], ["cameraAxisNameList", n]), InputController.jfg.Stop()
+    }
+    static y_f(t) {
+        InputController.$fg.Start(), InputController.Model.SetCurrentInputDataType(t);
         var e, n, r, t = InputController.Model.GetCurrentInputData();
-        t && (e = t.GetActionNameList(), n = t.GetMoveAxisList(), r = t.GetCameraAxisList(), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActions(e, this.bMe), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxes(n, this.BMe), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxes(r, this.wMe), InputController.igg.Start(), InputManager_1.InputManager.AddViewHotKeyActionByType(t.Type), InputController.igg.Stop(), InputController.rgg.Start(), InputSettingsManager_1.InputSettingsManager.SwitchKeysByBindingType(t.KeyBindingType), InputController.rgg.Stop(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Input", 10, "InstanceChange绑定输入", ["输入数据类型", t.Type], ["actionNameList", e], ["moveAxisNameList", n], ["cameraAxisNameList", r]), InputController.tgg.Stop()
+        t && (e = t.GetActionNameList(), n = t.GetMoveAxisList(), r = t.GetCameraAxisList(), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActions(e, this.bMe), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxes(n, this.BMe), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxes(r, this.wMe), InputController.Wfg.Start(), InputManager_1.InputManager.AddViewHotKeyActionByType(t.Type), InputController.Wfg.Stop(), InputController.Qfg.Start(), InputSettingsManager_1.InputSettingsManager.SwitchKeysByBindingType(t.KeyBindingType), InputController.Qfg.Stop(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Input", 10, "InstanceChange绑定输入", ["输入数据类型", t.Type], ["actionNameList", e], ["moveAxisNameList", n], ["cameraAxisNameList", r]), InputController.$fg.Stop()
     }
     static jZm(t) {
-        InputController.ogg.Start();
+        InputController.Kfg.Start();
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
-        t && (t = InputDataTypeCreatorFactory_1.InputDataTypeCreatorFactory.GetInputDataCreator(t.InstSubType, t.WorldDungeonSubType).GetInputDataType(), InputController.n_f(t), InputController.ogg.Stop())
+        t && (t = InputDataTypeCreatorFactory_1.InputDataTypeCreatorFactory.GetInputDataCreator(t.InstSubType, t.WorldDungeonSubType).GetInputDataType(), InputController.y_f(t), InputController.Kfg.Stop())
     }
     static $Zm(t) {
         InputController.HZm(), InputController.jZm(t)
     }
     static GmSwitchBattleInputData(t) {
-        InputController.HZm(), InputController.n_f(t)
+        InputController.HZm(), InputController.y_f(t)
     }
     static AddInputHandler(t) {
         this.Model.AddInputHandler(t)
@@ -261,7 +271,7 @@ class InputController extends ControllerBase_1.ControllerBase {
         return this.Model.GetInputLayers(t)
     }
 }
-exports.InputController = InputController, (_a = InputController).HMe = Stats_1.Stat.Create("InputController.PostProcessInput"), InputController.FMe = Stats_1.Stat.Create("InputController.HandleInputAxis"), InputController.VMe = Stats_1.Stat.Create("InputController.HandleHold"), InputController.egg = Stats_1.Stat.Create("InputController.UnBindInputData"), InputController.tgg = Stats_1.Stat.Create("InputController.HandleBindInputData"), InputController.ogg = Stats_1.Stat.Create("InputController.BindInputData"), InputController.igg = Stats_1.Stat.Create("InputController.AddViewHotKeyActionByType"), InputController.rgg = Stats_1.Stat.Create("InputController.SwitchKeysByBindingType"), InputController.GMe = !0, InputController.NMe = !0, InputController.OMe = !0, InputController.kMe = !0, InputController.wMe = (t, e, n) => {
+exports.InputController = InputController, (_a = InputController).HMe = Stats_1.Stat.Create("InputController.PostProcessInput"), InputController.FMe = Stats_1.Stat.Create("InputController.HandleInputAxis"), InputController.VMe = Stats_1.Stat.Create("InputController.HandleHold"), InputController.jfg = Stats_1.Stat.Create("InputController.UnBindInputData"), InputController.$fg = Stats_1.Stat.Create("InputController.HandleBindInputData"), InputController.Kfg = Stats_1.Stat.Create("InputController.BindInputData"), InputController.Wfg = Stats_1.Stat.Create("InputController.AddViewHotKeyActionByType"), InputController.Qfg = Stats_1.Stat.Create("InputController.SwitchKeysByBindingType"), InputController.GMe = !0, InputController.NMe = !0, InputController.OMe = !0, InputController.kMe = !0, InputController.wMe = (t, e, n) => {
     var r = InputController.Model.GetCurrentInputData(),
         n = n.GetInputAxis(r),
         r = (InputController.InputAxis(n, e, !1), Global_1.Global.CharacterController);
@@ -297,6 +307,7 @@ exports.InputController = InputController, (_a = InputController).HMe = Stats_1.
 }, InputController.jUc = (t, e) => {
     InputController.$Zm(e)
 }, InputController.VZm = t => {
+    InputController.PMe("OnRefreshInputData"), InputController.vQg("OnRefreshInputData");
     var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
     Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "刷新当前绑定输入", ["原因", t], ["当前副本id", e]), InputController.$Zm(e)
 }, InputController.xMe = t => {

@@ -9,34 +9,34 @@ const CustomPromise_1 = require("../../../../../Core/Common/CustomPromise"),
     SceneInteractionManager_1 = require("../../../../Render/Scene/Interaction/SceneInteractionManager");
 class FindSunSpiritLevelModifier {
     constructor() {
-        this.tKf = "", this.iKf = 0, this.UAe = Vector_1.Vector.Create(), this.mC = Rotator_1.Rotator.Create(), this.G2e = 0, this.U4f = void 0, this.rKf = void 0
+        this.iKf = "", this.rKf = 0, this.UAe = Vector_1.Vector.Create(), this.mC = Rotator_1.Rotator.Create(), this.G2e = 0, this.x4f = void 0, this.oKf = void 0
     }
     async RefreshAsync(t, e, i, s) {
-        if (this.tKf = t, this.UAe.DeepCopy(i), this.mC.DeepCopy(s), this.G2e = e ? 1 : 0, this.rKf?.Remove(), this.rKf = void 0, 0 < this.iKf)(t = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(this.iKf))?.IsValid() && t.D_K2_SetActorLocationAndRotation(this.UAe.ToUeVector(), this.mC.ToUeRotator(), !1, void 0, !0);
+        if (this.iKf = t, this.UAe.DeepCopy(i), this.mC.DeepCopy(s), this.G2e = e ? 1 : 0, this.oKf?.Remove(), this.oKf = void 0, 0 < this.rKf)(t = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(this.rKf))?.IsValid() && t.D_K2_SetActorLocationAndRotation(this.UAe.ToUeVector(), this.mC.ToUeRotator(), !1, void 0, !0);
         else {
             const r = new CustomPromise_1.CustomPromise;
-            this.iKf = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(this.tKf, 0, this.UAe.ToUeVector(), this.mC.ToUeRotator(), () => {
-                r.SetResult(), SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(this.iKf, this.Ksm(this.G2e), !1, !1)
+            this.rKf = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(this.iKf, 0, this.UAe.ToUeVector(), this.mC.ToUeRotator(), () => {
+                r.SetResult(), SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(this.rKf, this.Ksm(this.G2e), !1, !1)
             }, !0, !1), await r.Promise
         }
     }
     Clear() {
-        this.rKf?.Remove(), this.rKf = void 0, SceneInteractionManager_1.SceneInteractionManager.Get().DestroySceneInteraction(this.iKf)
+        this.oKf?.Remove(), this.oKf = void 0, SceneInteractionManager_1.SceneInteractionManager.Get().DestroySceneInteraction(this.rKf)
     }
     ResetState(t) {
-        this.rKf?.Remove(), this.rKf = void 0, this.Usi(t ? 1 : 0)
+        this.oKf?.Remove(), this.oKf = void 0, this.Usi(t ? 1 : 0)
     }
     UpdateSelect(t) {
         t = t ? 1 : 0;
-        2 === this.G2e ? this.U4f = t : this.Usi(t)
+        2 === this.G2e ? this.x4f = t : this.Usi(t)
     }
     Trigger(t) {
-        2 !== this.G2e && (this.Usi(2), this.rKf = TimerSystem_1.TimerSystem.Delay(() => {
-            (this.rKf = void 0) !== this.U4f ? (this.Usi(this.U4f), this.U4f = void 0) : this.Usi(1)
+        2 !== this.G2e && (this.Usi(2), this.oKf = TimerSystem_1.TimerSystem.Delay(() => {
+            (this.oKf = void 0) !== this.x4f ? (this.Usi(this.x4f), this.x4f = void 0) : this.Usi(1)
         }, t))
     }
     Usi(t) {
-        this.G2e = t, SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(this.iKf, this.Ksm(t), !1, !1)
+        this.G2e = t, SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(this.rKf, this.Ksm(t), !1, !1)
     }
     Ksm(t) {
         switch (t) {

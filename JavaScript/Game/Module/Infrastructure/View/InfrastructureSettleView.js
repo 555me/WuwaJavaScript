@@ -18,7 +18,7 @@ class InfrastructureSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Button = new InfrastructureSettleViewButton, this.zFe = () => {
             UiManager_1.UiManager.ResetToBattleView()
-        }, this.eQf = () => {
+        }, this.tQf = () => {
             this.CloseMe()
         }
     }
@@ -49,14 +49,14 @@ class InfrastructureSettleView extends UiViewBase_1.UiViewBase {
         await this.Button.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
     }
     ZGe() {
-        this.GetItem(5).SetUIActive(!0), this.Button.SetUiActive(!0), this.Button.SetBtnText("Leave"), this.Button.HideFloatText(), this.Button.SetOnClickEvent(this.zFe), this.Button.SetOnClickLeftEvent(this.eQf)
+        this.GetItem(5).SetUIActive(!0), this.Button.SetUiActive(!0), this.Button.SetBtnText("Leave"), this.Button.HideFloatText(), this.Button.SetOnClickEvent(this.zFe), this.Button.SetOnClickLeftEvent(this.tQf)
     }
 }
 exports.InfrastructureSettleView = InfrastructureSettleView;
 class InfrastructureSettleViewButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RFe = void 0, this.tQf = void 0, this.q9a = new ButtonItem_1.ButtonItem, this.EVt = () => {
-            this.tQf?.()
+        super(...arguments), this.RFe = void 0, this.iQf = void 0, this.q9a = new ButtonItem_1.ButtonItem, this.EVt = () => {
+            this.iQf?.()
         }, this.UFe = () => {
             this.RFe?.()
         }
@@ -88,7 +88,7 @@ class InfrastructureSettleViewButton extends UiPanelBase_1.UiPanelBase {
         this.RFe = t
     }
     SetOnClickLeftEvent(t) {
-        this.tQf = t
+        this.iQf = t
     }
 }
 exports.InfrastructureSettleViewButton = InfrastructureSettleViewButton;

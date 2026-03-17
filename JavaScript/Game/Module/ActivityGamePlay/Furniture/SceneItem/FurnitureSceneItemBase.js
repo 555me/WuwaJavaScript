@@ -16,7 +16,7 @@ class FurnitureLevelContext {
 exports.FurnitureLevelContext = FurnitureLevelContext;
 class FurnitureSceneItemBase {
     constructor(t) {
-        this.FurnitureConfigId = 0, this.SceneItemType = 0, this.Sjl = void 0, this.ac = 0, this.RootTransform = void 0, this.Nwg = !1, this.FurnitureConfigId = t
+        this.FurnitureConfigId = 0, this.SceneItemType = 0, this.Sjl = void 0, this.ac = 0, this.RootTransform = void 0, this.Wwg = !1, this.FurnitureConfigId = t
     }
     async LoadAndShowAsync(t) {
         return !!await this.LoadAsync(t) && this.Show()
@@ -61,10 +61,10 @@ class FurnitureSceneItemBase {
         0 !== this.ac && 5 !== this.ac && (this.UnloadImplement(), 1 === this.ac && this.Sjl?.SetResult(!1), this.ac = 5)
     }
     MarkAsNeedUnload() {
-        this.Nwg = !0
+        this.Wwg = !0
     }
     IsNeedUnload() {
-        return this.Nwg
+        return this.Wwg
     }
     IsLoaded() {
         return 2 === this.ac

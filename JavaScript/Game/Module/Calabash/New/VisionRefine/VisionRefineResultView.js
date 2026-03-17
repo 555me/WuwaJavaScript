@@ -57,8 +57,8 @@ class VisionRefineResultView extends UiViewBase_1.UiViewBase {
             o = i.ResponseBatch;
         let t = !1;
         if (void 0 !== e && void 0 !== e.xPs) this.qGe.push(ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataByPhantomItem(e.xPs)), t = !0;
-        else if (void 0 !== o && 0 !== o.TSg.length) {
-            for (const r of o.TSg) this.qGe.push(ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataByPhantomItem(r));
+        else if (void 0 !== o && 0 !== o.RSg.length) {
+            for (const r of o.RSg) this.qGe.push(ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataByPhantomItem(r));
             t = !0
         }
         t ? (this.c3a = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.m3a, this.GetItem(0).GetOwner()), await this.c3a.RefreshByDataAsync(this.qGe), void 0 !== i.PropIndexId ? (this.GetItem(8)?.SetUIActive(!0), e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(i.PropIndexId), this.GetText(10).ShowTextNew(e.Name), this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(9))) : this.GetItem(8)?.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "Proto_UpdateInfo为空")
@@ -70,9 +70,9 @@ class VisionRefineResultView extends UiViewBase_1.UiViewBase {
                 o = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(e);
             void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "Proto_PhantomPolishResponse.Proto_UpdateInfo为空") : o.CanLock() && !o.GetIsLock() && i.push(e)
         }
-        0 < i.length && this.c5g(i)
+        0 < i.length && this.X5g(i)
     }
-    async c5g(i) {
+    async X5g(i) {
         await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(i, Protocol_1.Aki.Protocol.Fxu.Z6n) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemLockSuccess") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoAbandonToLock"), await this.c3a.RefreshByDataAsync(this.qGe)
     }
     ZEd(i) {

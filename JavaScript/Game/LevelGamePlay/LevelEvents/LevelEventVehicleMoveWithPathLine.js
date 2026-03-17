@@ -4,23 +4,31 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.LevelEventVehicleMoveWithPathLine = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     EntitySystem_1 = require("../../../Core/Entity/EntitySystem"),
+    TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     Global_1 = require("../../Global"),
     ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
+    LevelGeneralBase_1 = require("../LevelGeneralBase"),
+    CHECK_BASE_CHARACTER_INTERVAL = 500;
 class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBase {
     constructor() {
-        super(...arguments), this.Jh = void 0, this.OPt = void 0
+        super(...arguments), this.Jh = void 0, this.OPt = void 0, this.dea = void 0, this.Cea = new Array, this.gea = () => {
+            if (Global_1.Global.BaseCharacter?.IsValid()) {
+                TimerSystem_1.GameplayTimerSystem.Remove(this.dea), this.dea = void 0;
+                for (var [e, t] of this.Cea) this.ExecuteNew(e, t);
+                this.Cea.length = 0
+            }
+        }
     }
     ExecuteNew(e, t) {
         if (this.OPt = e, this.OPt) switch (this.OPt.TargetVehicle.Type) {
             case "Current":
-                this.Jh = this.guc(), this.Jh || "ExitPathMoving" !== this.OPt.ControlType.Type ? this.Cuc() : this.FinishExecute(!0);
+                Global_1.Global.BaseCharacter?.IsValid() ? (this.Jh = this.guc(), this.Jh || "ExitPathMoving" !== this.OPt.ControlType.Type ? this.Cuc() : this.FinishExecute(!0)) : (this.Cea.push([e, t]), this.dea || (this.dea = TimerSystem_1.GameplayTimerSystem.Forever(this.gea, CHECK_BASE_CHARACTER_INTERVAL)));
                 break;
             case "Appointed":
                 this.CreateWaitEntityTask(this.OPt.TargetVehicle.VehicleId);
                 break;
             case "Triggered":
-                this.Jh = this.B$g(t), this.Cuc();
+                this.Jh = this.N1C(t), this.Cuc();
                 break;
             default:
                 Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type", this.OPt.TargetVehicle.Type]), this.FinishExecute(!1)
@@ -43,12 +51,12 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
     }
     guc() {
         if (Global_1.Global.BaseCharacter) {
-            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(242)?.VehicleEntity;
+            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(243)?.VehicleEntity;
             if (e) return e;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 50, "获取玩家载具失败，玩家当前表现上并未乘坐载具")
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取玩家载具失败，找不到全局玩家角色")
     }
-    B$g(e) {
+    N1C(e) {
         if (5 !== e.Type) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取载具失败，尝试从非触发器获取触发实体对象", ["Type", e.Type], ["SubType", e.SubType]);
         else {
             var t;

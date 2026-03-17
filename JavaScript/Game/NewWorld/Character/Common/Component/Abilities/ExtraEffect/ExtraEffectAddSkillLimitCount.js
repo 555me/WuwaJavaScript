@@ -2,37 +2,56 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ExtraEffectAddSkillLimitCount = void 0;
-const CombatLog_1 = require("../../../../../../Utils/CombatLog"),
+const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../../../../../Manager/ModelManager"),
+    BaseBuffComponent_1 = require("../BaseBuffComponent"),
     ExtraEffectBase_1 = require("./ExtraEffectBase");
 class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.NXo = void 0, this.OXo = void 0, this.kXo = 0
+        super(...arguments), this.NXo = void 0, this.OXo = void 0, this.kXo = 0, this.WQo = [], this.yvi = () => {
+            for (const e of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !0)) {
+                var t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e)?.Entity?.CheckGetComponent(221);
+                for (let e = 0; e < this.NXo.length; e++) {
+                    var s = Number(this.NXo[e]);
+                    t?.AddLimitCount(s, this.OXo[e])
+                }
+            }
+            for (const o of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !1)) {
+                var r = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(221);
+                for (let e = 0; e < this.NXo.length; e++) {
+                    var i = Number(this.NXo[e]);
+                    r?.AddLimitCount(i, -this.OXo[e])
+                }
+            }
+            this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds()
+        }
     }
-    InitParameters(t) {
-        t = t.ExtraEffectParameters;
-        this.NXo = t[0].split("#"), this.OXo = t[1].split("#").map(t => Number(t)), 0 === Number(t[2] ?? 0) ? this.kXo = 0 : this.kXo = 1
+    InitParameters(e) {
+        e = e.ExtraEffectParameters;
+        this.NXo = e[0].split("#"), this.OXo = e[1].split("#").map(e => Number(e)), 0 === Number(e[2] ?? 0) ? this.kXo = 0 : this.kXo = 1
     }
     OnCreated() {
-        var t = this.FXo(),
-            e = t.CheckGetComponent(220);
-        if (e)
-            for (let t = 0; t < this.NXo.length; t++) {
-                var s = Number(this.NXo[t]);
-                e.AddLimitCount(s, this.OXo[t])
-            } else CombatLog_1.CombatLog.Error("Buff", t, "buff修改技能次数，但是该实体没有技能CD组件", ["", this.BuffId])
+        var e = this.FXo().CheckGetComponent(223);
+        for (const s of e?.GetTargetComponents(221) ?? [])
+            for (let e = 0; e < this.NXo.length; e++) {
+                var t = Number(this.NXo[e]);
+                s.AddLimitCount(t, this.OXo[e])
+            }
+        e?.IsTeamBuffComponent() && (this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi))
     }
     OnRemoved() {
-        var t = this.FXo(),
-            e = t.CheckGetComponent(220);
-        if (e)
-            for (let t = 0; t < this.NXo.length; t++) {
-                var s = Number(this.NXo[t]);
-                e.AddLimitCount(s, -this.OXo[t])
-            } else CombatLog_1.CombatLog.Error("Buff", t, "移除buff修改技能次数效果，但是该实体没有技能CD组件", ["", this.BuffId])
+        var e = this.FXo().CheckGetComponent(223);
+        for (const s of e?.GetTargetComponents(221) ?? [])
+            for (let e = 0; e < this.NXo.length; e++) {
+                var t = Number(this.NXo[e]);
+                s.AddLimitCount(t, -this.OXo[e])
+            }
+        e?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
     }
     OnExecute() {}
     FXo() {
-        return 0 !== this.kXo ? this.InstigatorEntity.Entity : this.OwnerEntity
+        return 0 !== this.kXo ? this.InstigatorEntity.Entity : this.ExactOwnerEntity
     }
 }
 exports.ExtraEffectAddSkillLimitCount = ExtraEffectAddSkillLimitCount;

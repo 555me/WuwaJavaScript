@@ -83,10 +83,11 @@ class PhantomUtil {
             e = e.GetComponent(46);
         n && e && (e = e.GetCurrentPosition(), n = n.VisionServerEntityIds[e]) && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(n)) && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, t, r, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomEnableStateChange, t))
     }
-    static OpenVisionEquipmentView(e, t = -1) {
+    static OpenVisionEquipmentView(e, t = -1, r) {
         e = {
             RoleId: e,
-            SelectIndex: t
+            SelectIndex: t,
+            Source: r
         };
         UiManager_1.UiManager.OpenView("VisionEquipmentView", e)
     }
@@ -98,7 +99,7 @@ class PhantomUtil {
         UiManager_1.UiManager.CloseAndOpenView(e, "VisionEquipmentView", t)
     }
     static IsInVisionSkill() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(217);
+        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(218);
         return !!e && (e.HasTag(-2100129479) || e.HasTag(-1369542279))
     }
     static BeforeVisionSkillExecute(e, t) {

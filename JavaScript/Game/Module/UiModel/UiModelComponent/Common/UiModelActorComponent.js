@@ -105,6 +105,9 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             for (const r of i) this.bwr(r);
         this.Awr()
     }
+    ChangeRoleMainMeshAnimation(e) {
+        this.MainMeshComponent?.SetAnimation(e), this.MainMeshComponent?.SetAnimationMode(1)
+    }
     QN1(e, t, i = 0) {
         e.SetSkeletalMesh(t), e.SetForcedLOD(i)
     }
@@ -115,12 +118,15 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             var r = this.MainMeshComponent;
             let t = void 0;
             r && 0 === r.GetAnimationMode() && (t = this.GetAnimInstanceFromSkeletalMesh(r)) && UE.KuroAnimLibrary.EndAnimNotifyStates(t);
-            var n = this.Uwr(),
-                i = (this.QN1(n, i, h), n?.SetAnimClass(e), this.GetAnimInstanceFromSkeletalMesh(n));
-            if (t) {
-                let e = !1;
-                h = t.StateInternal;
-                (e = h && (13 <= h && h <= 15 || 7 === h) ? !0 : e) && i && i.SyncAnimInstance(t)
+            var n = this.Uwr();
+            if (this.QN1(n, i, h), e) {
+                n?.SetAnimClass(e);
+                i = this.GetAnimInstanceFromSkeletalMesh(n);
+                if (t) {
+                    let e = !1;
+                    h = t.StateInternal;
+                    (e = h && (13 <= h && h <= 15 || 7 === h) ? !0 : e) && i && i.SyncAnimInstance(t)
+                }
             }
             if (this.MainMeshComponent = n, r && this.Bwr(r), s && 0 < s.length)
                 for (const a of s) this.bwr(a);

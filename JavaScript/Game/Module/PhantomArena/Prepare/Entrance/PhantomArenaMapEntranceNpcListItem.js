@@ -11,7 +11,7 @@ const UE = require("ue"),
     PhantomArenaDefine_1 = require("../../PhantomArenaDefine");
 class PhantomArenaMapEntranceNpcListItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.hyc = 0, this.Ssf = void 0, this.SelectCallBack = void 0, this.jbe = t => {
+        super(...arguments), this.hyc = 0, this.ksf = void 0, this.SelectCallBack = void 0, this.jbe = t => {
             0 !== t && (this.SelectCallBack?.(this.hyc), this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1))
         }
     }
@@ -38,19 +38,19 @@ class PhantomArenaMapEntranceNpcListItem extends GridProxyAbstract_1.GridProxyAb
         var s = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(t),
             r = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeConfig(t);
         if (r) {
-            var a = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(t)?.VCf ?? !0,
+            var a = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(t)?.lpf ?? !0,
                 n = a ? r.NpcName : "PhantomBattle_1164";
-            switch (this.Ssf?.SetUIActive(!1), this.GetText(4)?.SetText(r.NpcNumber), s) {
+            switch (this.ksf?.SetUIActive(!1), this.GetText(4)?.SetText(r.NpcNumber), s) {
                 case 0:
-                    this.Ssf = this.GetItem(7), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), n);
+                    this.ksf = this.GetItem(7), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), n);
                     break;
                 case 1:
-                    this.Ssf = this.GetItem(2), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), n);
+                    this.ksf = this.GetItem(2), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), n);
                     break;
                 case 2:
-                    this.Ssf = this.GetItem(5), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), n)
+                    this.ksf = this.GetItem(5), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), n)
             }
-            this.Ssf?.SetUIActive(!0), a ? this.TrySetTextureByPath(r.NpcMapHead, this.GetTexture(1)) : (s = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(PhantomArenaDefine_1.MYSTERY_NPC_HEAD), this.TrySetTextureByPath(s, this.GetTexture(1)))
+            this.ksf?.SetUIActive(!0), a ? this.TrySetTextureByPath(r.NpcMapHead, this.GetTexture(1)) : (s = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(PhantomArenaDefine_1.MYSTERY_NPC_HEAD), this.TrySetTextureByPath(s, this.GetTexture(1)))
         } else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntranceNpcListItem获取挑战配置失败", ["ChallengeId", t])
     }
     OnSelected(t) {

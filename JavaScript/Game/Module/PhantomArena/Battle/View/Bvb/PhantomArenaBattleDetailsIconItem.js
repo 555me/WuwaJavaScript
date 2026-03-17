@@ -128,7 +128,7 @@ class PhantomArenaBattleDetailsMonsterItem extends GridProxyAbstract_1.GridProxy
     }
     Lcu() {
         if (!(this.CurShowTime + FACTOR_INTERVAL > Time_1.Time.Now)) {
-            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Entity?.GetComponent(217);
+            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Entity?.GetComponent(218);
             if (t) {
                 var i = [];
                 for (const s of ModelManager_1.ModelManager.PhantomArenaBattleModel.GetPhantomTagMap()) !t.HasTag(s[0]) || this.HadPlayFactor.has(s[1]) || i.push(s[1]);

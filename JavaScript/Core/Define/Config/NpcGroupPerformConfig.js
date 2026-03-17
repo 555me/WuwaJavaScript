@@ -40,6 +40,9 @@ class NpcGroupPerformConfig {
     get RelativeOffset() {
         return GameUtils_1.GameUtils.ConvertToArray(this.relativeoffsetLength(), this.relativeoffset, this)
     }
+    get RelativeZRotation() {
+        return this.relativezrotation()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -106,6 +109,10 @@ class NpcGroupPerformConfig {
     relativeoffsetArray() {
         var t = this.J7.__offset(this.z7, 24);
         return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    relativezrotation() {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.readFloat32(this.z7 + t) : 180
     }
 }
 exports.NpcGroupPerformConfig = NpcGroupPerformConfig;

@@ -38,7 +38,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         super(...arguments), this.BaseValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX), this.CurrentValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX), this.ModifierLists = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX), this.BoundsLockerMap = new Map, this.CreatureDataComponent = void 0, this.BuffComponent = void 0, this.CurrentValueListenerMap = new Map, this.AnyCurrentValueListenerSet = new Set
     }
     OnInit() {
-        return super.OnInit(), this.CreatureDataComponent = this.Entity.CheckGetComponent(0), this.BuffComponent = this.Entity.GetComponent(222), !0
+        return super.OnInit(), this.CreatureDataComponent = this.Entity.CheckGetComponent(0), this.BuffComponent = this.Entity.GetComponent(223), !0
     }
     OnCreate() {
         for (let t = 0; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; ++t) this.BaseValues[t] = 0;

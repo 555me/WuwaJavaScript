@@ -15,14 +15,14 @@ class ArtemisActivityController extends ActivityControllerBase_1.ActivityControl
     constructor() {
         super(...arguments), this.tef = e => {
             var t;
-            e && ((t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e.w6n))?.SetUnlockIndex(e.TMf), t?.SetRewardedIndex(e.bMf), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.w6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArtemisStateRefresh))
+            e && ((t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e.w6n))?.SetUnlockIndex(e.CIf), t?.SetRewardedIndex(e.pIf), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.w6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArtemisStateRefresh))
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(29927, this.tef)
+        Net_1.Net.Register(21259, this.tef)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29927)
+        Net_1.Net.UnRegister(21259)
     }
     OnOpenView(e) {}
     OnGetActivityResource(e) {
@@ -39,8 +39,8 @@ class ArtemisActivityController extends ActivityControllerBase_1.ActivityControl
     }
     static RequestArtemisStatus(t, r, i) {
         var e = Protocol_1.Aki.Protocol.XEm.create();
-        e.w6n = t.GetCacheActivityId, e.c5n = r, Net_1.Net.Call(19528, e, e => {
-            i && i(void 0 === e || e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs), e && (e.fMs === Protocol_1.Aki.Protocol.Q4n.KRs ? (t?.SetRewardedIndex(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.GetCacheActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArtemisStateRefresh)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 19661))
+        e.w6n = t.GetCacheActivityId, e.c5n = r, Net_1.Net.Call(23321, e, e => {
+            i && i(void 0 === e || e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs), e && (e.fMs === Protocol_1.Aki.Protocol.Q4n.KRs ? (t?.SetRewardedIndex(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.GetCacheActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArtemisStateRefresh)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 25339))
         })
     }
 }(exports.ArtemisActivityController = ArtemisActivityController).CurrentDayIndex = 0;

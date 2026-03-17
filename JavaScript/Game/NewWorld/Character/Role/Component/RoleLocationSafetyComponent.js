@@ -99,7 +99,7 @@ let RoleLocationSafetyComponent = class RoleLocationSafetyComponent extends Enti
     }
     OnStart() {
         this.Hte = this.Entity.GetComponent(3), this.rJo = this.Entity.GetComponent(186), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged, this.mon), this.son = 0;
-        var t = this.Entity.GetComponent(217);
+        var t = this.Entity.GetComponent(218);
         if (t)
             for (const e of disableTag) t.HasTag(e) && ++this.son, this.vri.push(t.ListenForTagAddOrRemove(e, this.don));
         return MathUtils_1.MathUtils.IsValidVector(this.Hte.ActorLocationProxy) ? this.Qia.DeepCopy(this.Hte.ActorLocationProxy) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Safety Init: InValid Location", ["Character", this.Hte?.Actor.GetName()], ["ErrorLocation", this.Hte?.ActorLocationProxy]), this.Qia.Set(0, 0, 0)), MathUtils_1.MathUtils.IsValidRotator(this.Hte.ActorRotationProxy) ? this.Kia.DeepCopy(this.Hte.ActorRotationProxy) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Safety Init: InValid Rotator", ["Character", this.Hte?.Actor.GetName()], ["ErrorRotator", this.Hte?.ActorRotationProxy]), this.Kia.Set(0, 0, 0)), !0

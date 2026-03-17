@@ -48,7 +48,7 @@ class RoleListComponent extends UiPanelBase_1.UiPanelBase {
         var t = [];
         for (const o of e) {
             var i = new RoleListItem_1.RoleListItemData;
-            i.RoleDataId = o, i.NeedShowTrial = this.RoleSystemUiParams?.RoleListNeedTrial ?? !0, i.NeedRedDot = this.RoleSystemUiParams?.RoleListRedDot ?? !1, i.TeamPositionType = this.RoleViewAgent?.TeamPositionType ?? 0, t.push(i)
+            i.RoleDataId = o, i.NeedShowTrial = this.RoleSystemUiParams?.RoleListNeedTrial ?? !0, i.NeedRedDot = this.RoleSystemUiParams?.RoleListRedDot ?? !1, i.TeamPositionType = this.RoleViewAgent?.TeamPositionType ?? 0, i.Source = this.RoleViewAgent?.Source ?? 0, t.push(i)
         }
         this.DataList = t, await this.ScrollView.RefreshByDataAsync(t)
     }

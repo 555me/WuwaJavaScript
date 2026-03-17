@@ -59,9 +59,9 @@ class PhantomArenaAreaMonsterProxy extends PhantomArenaAreaProxyBase_1.PhantomAr
     }
     PointerEnterCard() {}
     PointerDownCard(t, e) {
-        this.WD_ = this.eEg(t), this.WD_ && this.Card?.RecordLastDragPos(e.pointerPosition)
+        this.WD_ = this.tEg(t), this.WD_ && this.Card?.RecordLastDragPos(e.pointerPosition)
     }
-    eEg(t) {
+    tEg(t) {
         return !this.IsInCardTween && !ModelManager_1.ModelManager.PhantomArenaBattleModel.InWaitReconstructCardIdList(t) && this.ParentArea.ParentArea.IsCanDragCard(t)
     }
     PointerBeginDrag(t, e) {

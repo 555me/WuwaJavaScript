@@ -19,13 +19,13 @@ const EntityComponent_1 = require("../../../Core/Entity/EntityComponent"),
     ModelManager_1 = require("../../Manager/ModelManager");
 let SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 = class SceneItemSunSpiritLauncherComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.tCf = void 0, this.Hte = void 0
+        super(...arguments), this.gCf = void 0, this.Hte = void 0
     }
     OnInitData(e) {
-        return this.tCf = e.GetParam(SceneItemSunSpiritLauncherComponent_1)[0], !0
+        return this.gCf = e.GetParam(SceneItemSunSpiritLauncherComponent_1)[0], !0
     }
     OnInit() {
-        return this.Hte = this.Entity.GetComponent(214), !0
+        return this.Hte = this.Entity.GetComponent(215), !0
     }
     GetHintViewLocation(e) {
         var t;
@@ -35,32 +35,32 @@ let SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 
         return !(this.Hte && !this.Hte?.GetIsSceneInteractionLoadCompleted() || !this.GetTargetGear())
     }
     GetNumOfNeededSunSpirit() {
-        return this.tCf?.NeedsCount ?? 0
+        return this.gCf?.NeedsCount ?? 0
     }
     GetTargetGear() {
-        if (this.tCf?.SunSpiritGearId) {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.tCf.SunSpiritGearId);
-            if (e?.Valid) return e.Entity?.GetComponent(336)
+        if (this.gCf?.SunSpiritGearId) {
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.gCf.SunSpiritGearId);
+            if (e?.Valid) return e.Entity?.GetComponent(338)
         }
     }
     CheckIsSunSpiritOccupiedByTargetGear(e) {
         e = e.GetSunSpiritState();
-        return e instanceof SunSpiritOccupiedByGearState_1.SunSpiritOccupiedByGearState && e.GearConfigId === this.tCf?.SunSpiritGearId
+        return e instanceof SunSpiritOccupiedByGearState_1.SunSpiritOccupiedByGearState && e.GearConfigId === this.gCf?.SunSpiritGearId
     }
     CheckIsSunSpiritFlyingFromPlayerToTargetGear(e) {
         e = e.GetSunSpiritState();
-        return e instanceof SunSpiritFlyingToGearState_1.SunSpiritFlyingToGearState && e.GearConfigId === this.tCf?.SunSpiritGearId
+        return e instanceof SunSpiritFlyingToGearState_1.SunSpiritFlyingToGearState && e.GearConfigId === this.gCf?.SunSpiritGearId
     }
     CheckIsSunSpiritOccupiedByPlayer(e) {
         return e.GetSunSpiritState() instanceof SunSpiritOccupiedByPlayerState_1.SunSpiritOccupiedByPlayerState
     }
     CheckIsSunSpiritFlyingFromTargetGearToPlayer(e) {
         e = e.GetSunSpiritState();
-        return e instanceof SunSpiritFlyingToPlayerState_1.SunSpiritFlyingToPlayerState && e.GearConfigId === this.tCf?.SunSpiritGearId
+        return e instanceof SunSpiritFlyingToPlayerState_1.SunSpiritFlyingToPlayerState && e.GearConfigId === this.gCf?.SunSpiritGearId
     }
     GetNumOfSunSpiritRelatedToLauncher(t, i, n, r) {
-        return ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritNumByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), this.tCf?.AreaId, !0, e => t && this.CheckIsSunSpiritOccupiedByTargetGear(e) || i && this.CheckIsSunSpiritOccupiedByPlayer(e) || n && this.CheckIsSunSpiritFlyingFromPlayerToTargetGear(e) || r && this.CheckIsSunSpiritFlyingFromTargetGearToPlayer(e)) ?? 0
+        return ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritNumByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), this.gCf?.AreaId, !0, e => t && this.CheckIsSunSpiritOccupiedByTargetGear(e) || i && this.CheckIsSunSpiritOccupiedByPlayer(e) || n && this.CheckIsSunSpiritFlyingFromPlayerToTargetGear(e) || r && this.CheckIsSunSpiritFlyingFromTargetGearToPlayer(e)) ?? 0
     }
 };
-SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(337)], SceneItemSunSpiritLauncherComponent), exports.SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent;
+SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(339)], SceneItemSunSpiritLauncherComponent), exports.SceneItemSunSpiritLauncherComponent = SceneItemSunSpiritLauncherComponent;
 //# sourceMappingURL=SceneItemSunSpiritLauncherComponent.js.map

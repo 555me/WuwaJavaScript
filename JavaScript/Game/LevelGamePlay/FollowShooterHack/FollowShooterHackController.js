@@ -8,7 +8,7 @@ const ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
 class FollowShooterHackController extends ControllerBase_1.ControllerBase {
     static AddRelationship(e, o) {
         var r;
-        this.TW_.has(e) || this.TW_.set(e, new Set), this.TW_.get(e).has(o) || (r = ModelManager_1.ModelManager.CreatureModel.GetEntity(o)) && r.Entity?.Valid && (r = r.Entity.GetComponent(238)) && (r = r.AddCue(GAMEPLAY_CUE_ID), this.bW_.set(o, r), this.TW_.get(e).add(o))
+        this.TW_.has(e) || this.TW_.set(e, new Set), this.TW_.get(e).has(o) || (r = ModelManager_1.ModelManager.CreatureModel.GetEntity(o)) && r.Entity?.Valid && (r = r.Entity.GetComponent(239)) && (r = r.AddCue(GAMEPLAY_CUE_ID), this.bW_.set(o, r), this.TW_.get(e).add(o))
     }
     static RemoveRelationship(e, o) {
         if (this.TW_.has(e) && this.TW_.get(e).has(o)) {
@@ -17,7 +17,7 @@ class FollowShooterHackController extends ControllerBase_1.ControllerBase {
                 if (this.bW_.delete(o), r) {
                     var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
                     if (!t || !t.Entity?.Valid) return;
-                    t = t.Entity.GetComponent(238);
+                    t = t.Entity.GetComponent(239);
                     if (!t) return;
                     t.RemoveCueByHandle(r)
                 }

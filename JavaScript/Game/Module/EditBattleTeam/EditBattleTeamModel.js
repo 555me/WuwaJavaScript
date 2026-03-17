@@ -19,7 +19,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     LIMIT_COUNT_MAX_LENGTH = 3;
 class EditBattleTeamModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Y3t = new Map, this.J3t = void 0, this.z3t = void 0, this.Z3t = void 0, this.e4t = new Map, this.t4t = void 0, this.i4t = !0, this.iJf = !1, this.IsFormTeleportAction = !1, this.o4t = !1
+        super(...arguments), this.Y3t = new Map, this.J3t = void 0, this.z3t = void 0, this.Z3t = void 0, this.e4t = new Map, this.t4t = void 0, this.i4t = !0, this.rJf = !1, this.IsFormTeleportAction = !1, this.o4t = !1
     }
     get NeedEntrance() {
         return this.i4t
@@ -34,10 +34,10 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
         this.o4t = e
     }
     get CanUseSpecialTrialRole() {
-        return this.iJf
+        return this.rJf
     }
     set CanUseSpecialTrialRole(e) {
-        this.iJf = e
+        this.rJf = e
     }
     SetInstanceDungeonId(e) {
         this.z3t = e

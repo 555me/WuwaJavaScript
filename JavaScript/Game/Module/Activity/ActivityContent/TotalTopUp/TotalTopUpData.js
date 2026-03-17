@@ -15,20 +15,20 @@ class TotalTopUpData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.RewardDataList = [], this.RewardDataMap = new Map, this.ProgressData = new TotalTopUpProgressData, this.GoodsScoreMap = new Map, this.RechargeItemMap = new Map, this.PageViewModel = new TotalTopUpViewModel_1.TotalTopUpPageViewModel, this.ViewConfig = void 0, this.HasRequestedScoreInfo = !1
     }
     PhraseEx(t) {
-        t = t?.dRf;
-        t && (TotalTopUpDefine_1.TotalTopUpUtil.Debug("活动数据Phrase", ["Score", t.SMs], ["Json", JSON.stringify(t)]), this.ProgressData.SetScore(t.SMs ?? 0), this.UpdateReward(t.CRf ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
+        t = t?.mRf;
+        t && (TotalTopUpDefine_1.TotalTopUpUtil.Debug("活动数据Phrase", ["Score", t.SMs], ["Json", JSON.stringify(t)]), this.ProgressData.SetScore(t.SMs ?? 0), this.UpdateReward(t.pRf ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
     }
     InitData(t, e) {
-        var a = t?.CRf ?? [];
+        var a = t?.pRf ?? [];
         this.ProgressData.Reset(), this.RewardDataMap.clear(), this.RewardDataList.length = a.length;
         for (let t = 0; t < a.length; t++) {
             var o = a[t],
                 i = this.RewardDataList[t] ?? new TotalTopUpRewardData,
                 s = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRewardConfigById(o.s5n),
-                r = (i.Id = o.s5n, i.Score = o.SMs, i.State = o.H6n, Object.keys(o.fRf || {}));
+                r = (i.Id = o.s5n, i.Score = o.SMs, i.State = o.H6n, Object.keys(o.gRf || {}));
             for (const f of r) {
                 var n = Number(f),
-                    p = o.fRf ? o.fRf[f] : 0;
+                    p = o.gRf ? o.gRf[f] : 0;
                 0 === i.FirstItemId && (i.FirstItemId = n, i.FirstItemCount = p), i.ItemIdList.push(n), i.ItemMap.set(n, p)
             }
             switch (s?.PreviewFunction ?? 0) {
@@ -60,7 +60,7 @@ class TotalTopUpData extends ActivityData_1.ActivityBaseData {
     }
     UpdateGoodsScore(t) {
         this.GoodsScoreMap.clear(), this.RechargeItemMap.clear();
-        for (const e of t)(0 === e.h5n ? this.RechargeItemMap : this.GoodsScoreMap).set(e.mRf, e.SMs);
+        for (const e of t)(0 === e.h5n ? this.RechargeItemMap : this.GoodsScoreMap).set(e.fRf, e.SMs);
         TotalTopUpDefine_1.TotalTopUpUtil.Debug("更新GoodsScoreMap", ["Content", [...this.GoodsScoreMap.keys()].map(t => `[${t}:${this.GoodsScoreMap.get(t)}]`).join(",")]), TotalTopUpDefine_1.TotalTopUpUtil.Debug("更新RechargeItemMap", ["Content", [...this.RechargeItemMap.keys()].map(t => `[${t}:${this.RechargeItemMap.get(t)}]`).join(",")])
     }
     get RedPointShowState() {
@@ -78,7 +78,7 @@ class TotalTopUpRewardData {
 exports.TotalTopUpRewardData = TotalTopUpRewardData;
 class TotalTopUpProgressData {
     constructor() {
-        this.Score = 0, this.Level = [], this.Sxg = 0
+        this.Score = 0, this.Level = [], this.lBg = 0
     }
     Reset() {
         this.Score = 0, this.Level.length = 0
@@ -87,13 +87,13 @@ class TotalTopUpProgressData {
         this.Level.push(t)
     }
     SortLevel() {
-        this.Level.sort((t, e) => t - e), 0 < this.Level.length && (this.Sxg = this.Level[this.Level.length - 1])
+        this.Level.sort((t, e) => t - e), 0 < this.Level.length && (this.lBg = this.Level[this.Level.length - 1])
     }
     SetScore(t) {
         this.Score = t
     }
     get CurrentScore() {
-        return Math.min(this.Score, this.Sxg)
+        return Math.min(this.Score, this.lBg)
     }
     get NextScore() {
         for (const t of this.Level)
@@ -114,12 +114,12 @@ class TotalTopUpRolePackageData {
                 if (e && e.Type === GiftType_1.GiftType.TotalTopUpRole) {
                     var o, i, s, r = new TotalTopUpRolePackageData;
                     for ([o, i] of e.Content) 1 === (ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(o))?.ItemDataType ? (s = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(o), r.RoleList.push(s ? o : 0)) : 0 < r.ItemId ? TotalTopUpDefine_1.TotalTopUpUtil.Error("TotalTopUpRolePackageData解析错误，包含多个非角色道具", ["GiftBagId", a]) : (r.ItemId = o, r.ItemCount = i);
-                    return r.GiftBagItemId = t, r.RoleTrialIdList = r.RoleList.map(t => this.okg(t)), TotalTopUpDefine_1.TotalTopUpUtil.Debug("TotalTopUpRolePackageData解析成功"), r
+                    return r.GiftBagItemId = t, r.RoleTrialIdList = r.RoleList.map(t => this._kg(t)), TotalTopUpDefine_1.TotalTopUpUtil.Debug("TotalTopUpRolePackageData解析成功"), r
                 }
             }
         }
     }
-    static okg(t) {
+    static _kg(t) {
         return (ConfigManager_1.ConfigManager.GachaConfig?.GetGachaTextureInfo(t))?.TrialId ?? 0
     }
 }

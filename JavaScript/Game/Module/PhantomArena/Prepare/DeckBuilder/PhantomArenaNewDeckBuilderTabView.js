@@ -32,7 +32,7 @@ const UE = require("ue"),
     DeckBuilderSortFilterEntrance_1 = require("./DeckBuilderSortFilterEntrance");
 class PhantomArenaNewDeckBuilderTabView extends PhantomArenaChildViewBase_1.PhantomArenaChildViewBase {
     constructor() {
-        super(...arguments), this.LibraryCardDataMap = new Map, this.LibraryCardDataList = [], this.AllPageCardDataList = [], this.CurPageCardDataList = [], this.CurSelectedCardIndex = -1, this.CurPage = 0, this.MinPage = 0, this.MaxPage = 0, this.MaxCardCountPerPage = PhantomArenaDefine_1.CARD_COUNT_PER_PAGE, this.TabDataList = [], this.CurSelectedElementTabIndex = -1, this.CurCostFilter = 1, this.IncludeLockedCard = !1, this.CurSlotSortType = 1, this.IsAscending = !0, this.DeckInfo = void 0, this.NV1 = void 0, this.CardLayout = void 0, this.ShowLockedSwitchItem = void 0, this.CardFilterEntrance = void 0, this.DeckSlotsPanel = void 0, this.Sgf = void 0, this.jV1 = e => {
+        super(...arguments), this.LibraryCardDataMap = new Map, this.LibraryCardDataList = [], this.AllPageCardDataList = [], this.CurPageCardDataList = [], this.CurSelectedCardIndex = -1, this.CurPage = 0, this.MinPage = 0, this.MaxPage = 0, this.MaxCardCountPerPage = PhantomArenaDefine_1.CARD_COUNT_PER_PAGE, this.TabDataList = [], this.CurSelectedElementTabIndex = -1, this.CurCostFilter = 1, this.IncludeLockedCard = !1, this.CurSlotSortType = 1, this.IsAscending = !0, this.DeckInfo = void 0, this.NV1 = void 0, this.CardLayout = void 0, this.ShowLockedSwitchItem = void 0, this.CardFilterEntrance = void 0, this.DeckSlotsPanel = void 0, this.kgf = void 0, this.jV1 = e => {
             var t = {
                 CurCardId: e,
                 CardList: this.AllPageCardDataList,
@@ -140,11 +140,11 @@ class PhantomArenaNewDeckBuilderTabView extends PhantomArenaChildViewBase_1.Phan
                 var e = this.DeckInfo?.GetDeckServerId() ?? -1;
                 return e < 0 ? (this.DeckInfo?.SetDeckName(t), this.DeckSlotsPanel.RefreshNameText(), Protocol_1.Aki.Protocol.Q4n.KRs) : ((e = await PhantomArenaController_1.PhantomArenaController.CardGroupNameRequest(t, e, this.ActivityId)) === Protocol_1.Aki.Protocol.Q4n.KRs && (this.DeckInfo?.SetDeckName(t), this.DeckSlotsPanel.RefreshNameText()), e)
             }, this.DeckInfo?.GetName() ?? "")
-        }, this.Mgf = t => {
-            this.Sgf && (this.Sgf.IsMouseInSlotItem = !0, this.Sgf.RefreshCard(t, this.DeckInfo), this.Sgf.SetUiActive(!0))
-        }, this.Egf = () => {
-            this.Sgf && (this.Sgf.IsMouseInSlotItem = !1, TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.Sgf && this.Sgf.AddTimer()
+        }, this.qgf = t => {
+            this.kgf && (this.kgf.IsMouseInSlotItem = !0, this.kgf.RefreshCard(t, this.DeckInfo), this.kgf.SetUiActive(!0))
+        }, this.Ogf = () => {
+            this.kgf && (this.kgf.IsMouseInSlotItem = !1, TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.kgf && this.kgf.AddTimer()
             }, 500))
         }, this.RK1 = () => {
             var t = {
@@ -192,7 +192,7 @@ class PhantomArenaNewDeckBuilderTabView extends PhantomArenaChildViewBase_1.Phan
         ]
     }
     async OnBeforeStartAsync() {
-        this.CurSelectedElementTabIndex = 0, this.IncludeLockedCard = !1, this.TabDataList = this.c61(), this.NV1 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.ZV1), this.CardLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2), this.Y5i, void 0, !0, !1), this.CardFilterEntrance = new DeckBuilderSortFilterEntrance_1.DeckBuilderSortFilterEntrance(!0), this.DeckSlotsPanel = new DeckBuilderDeckSlotsPanel_1.DeckBuilderDeckSlotsPanel, this.Sgf = new DeckBuilderCardDetailTip_1.DeckBuilderCardDetailTip, await Promise.all([this.NV1.RefreshByDataAsync(this.TabDataList), this.CardFilterEntrance.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.DeckSlotsPanel.CreateThenShowByActorAsync(this.GetItem(11).GetOwner()), this.Sgf.CreateByResourceIdAsync("NewPnlCardTips", this.GetItem(18))]), this.CardFilterEntrance.OnResultCallBack = this._61
+        this.CurSelectedElementTabIndex = 0, this.IncludeLockedCard = !1, this.TabDataList = this.c61(), this.NV1 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.ZV1), this.CardLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2), this.Y5i, void 0, !0, !1), this.CardFilterEntrance = new DeckBuilderSortFilterEntrance_1.DeckBuilderSortFilterEntrance(!0), this.DeckSlotsPanel = new DeckBuilderDeckSlotsPanel_1.DeckBuilderDeckSlotsPanel, this.kgf = new DeckBuilderCardDetailTip_1.DeckBuilderCardDetailTip, await Promise.all([this.NV1.RefreshByDataAsync(this.TabDataList), this.CardFilterEntrance.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.DeckSlotsPanel.CreateThenShowByActorAsync(this.GetItem(11).GetOwner()), this.kgf.CreateByResourceIdAsync("NewPnlCardTips", this.GetItem(18))]), this.CardFilterEntrance.OnResultCallBack = this._61
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaCardUnlock, this.PV1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaCardOutlookUnlock, this.xiu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GamepadTriggerCardInfo, this.YOu)
@@ -323,8 +323,8 @@ class PhantomArenaNewDeckBuilderTabView extends PhantomArenaChildViewBase_1.Phan
             CanFieldSlotItemToggleChange: this.gYm,
             OnFieldCardItemEffectBtnClick: this.TYm,
             OnSlotItemLongPressEnd: this.Hzm,
-            OnSlotCardPointEnterCallback: this.Mgf,
-            OnSlotCardPointExitCallback: this.Egf,
+            OnSlotCardPointEnterCallback: this.qgf,
+            OnSlotCardPointExitCallback: this.Ogf,
             SortContext: {
                 SortType: this.CurSlotSortType,
                 IsAscending: this.IsAscending

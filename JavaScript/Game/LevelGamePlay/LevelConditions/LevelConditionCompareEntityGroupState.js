@@ -14,7 +14,7 @@ class LevelConditionCompareEntityGroupState extends LevelGeneralBase_1.LevelCond
             var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId);
             let t = !0;
             if (void 0 !== e.State) {
-                var a = r?.Entity?.GetComponent(208);
+                var a = r?.Entity?.GetComponent(209);
                 if (!a) return;
                 a = a.ContainsTagByName(e.State);
                 t = "Eq" === o ? a : !a

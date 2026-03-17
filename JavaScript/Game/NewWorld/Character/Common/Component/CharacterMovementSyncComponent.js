@@ -82,7 +82,7 @@ let CharacterMovementSyncComponent = class CharacterMovementSyncComponent extend
         this.isn?.IsActorMoveInfoCache ? (this.XHr.IsInit || (this.XHr.IsInit = !0, this.XHr.Location = this.isn?.ActorLocationProxy, this.XHr.Rotation = this.isn?.ActorRotationProxy, this.XHr.LinearVelocity = this.isn?.ActorVelocityProxy), this.XHr.MovementMode = this.MoveComp.CharacterMovement.MovementMode, this.$Hr = this.XHr) : (Cpp.FFastMoveReplaySample.UpdateFastMoveSampleBase(this.QHr, this.QHr.Location, this.QHr.Rotation, this.QHr.LinearVelocity, this.isn.Actor, this.MoveComp.CharacterMovement), this.$Hr = this.QHr)
     }
     OnStart() {
-        return !!super.OnStart() && (this.Nce = this.Entity.GetComponent(67), this.MHr = this.Entity.GetComponent(37), this.rJo = this.Entity.GetComponent(111), this.uwl = this.Entity.GetComponent(242), this.ez1 = this.Entity.GetComponent(50), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene), !0)
+        return !!super.OnStart() && (this.Nce = this.Entity.GetComponent(67), this.MHr = this.Entity.GetComponent(37), this.rJo = this.Entity.GetComponent(111), this.uwl = this.Entity.GetComponent(243), this.ez1 = this.Entity.GetComponent(50), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene), !0)
     }
     OnEnd() {
         return !!super.OnEnd() && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene), !0)

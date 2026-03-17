@@ -33,7 +33,7 @@ class HudEntityData {
         return this.Jh.Id
     }
     ListenForTagCountChanged(t, e) {
-        var r = this.GetComponent(217);
+        var r = this.GetComponent(218);
         r && (this.eoi = e, e = r.ListenForTagAddOrRemove(t, this.toi), this.NYe.push(e))
     }
     ClearAllTagCountChangedCallback() {
@@ -43,7 +43,7 @@ class HudEntityData {
         }
     }
     ContainsTagById(t) {
-        return this.GetComponent(217).HasTag(t)
+        return this.GetComponent(218).HasTag(t)
     }
     GetLocationProxy() {
         return this.GetComponent(1).ActorLocationProxy

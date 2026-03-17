@@ -71,7 +71,7 @@ class RogueBattleTeamEditView extends UiTickViewBase_1.UiTickViewBase {
                 for (let e = t; e < this.xLu.length; e++) this.xLu[e].UpdateRoleInfo(0, i);
                 this.Og()
             }
-        }, this.VLg = (i, o, a, r) => {
+        }, this.QLg = (i, o, a, r) => {
             const e = this.Ivt.GetSelectedIndex();
             var n = [],
                 s = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(e).Q6n;
@@ -111,7 +111,7 @@ class RogueBattleTeamEditView extends UiTickViewBase_1.UiTickViewBase {
         var e = new CommonTabComponentData_1.CommonTabComponentData(() => new RogueBattleTeamEditTab_1.RogueBattleTeamEditTab, this.l6c, this.yqe),
             e = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(5), e, () => {}), this.tM1 = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(9)), this.PLu = new RogueBattleLinkItem_1.RogueBattleLinkItem, this.PLu.OnClickCallBack = this.kT1, this.Ivu = new MapRoguePanelFetter_1.MapRoguePanelFetter, this.Ivu.CheckCanOpenMenu = this.pxu, new FormationRoleDragItem_1.FormationRoleDragItem),
             t = (await Promise.all([this.xLu[0].CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.xLu[1].CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.xLu[2].CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.PLu.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.Ivu.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.Ivt.RefreshTabItemByLengthAsync(MAX_FORMATION_NUM), e.CreateByActorAsync(this.GetItem(12).GetOwner())]), new FormationDragController_1.FormationDragData);
-        t.DragRoleItem = e, t.FormationRoleViewList = this.xLu, t.ExchangeRoleCallBack = this.VLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(t), this.Ivt.SetCloseBtnShowState(!1), this.Ivt.SelectToggleByIndex(0, !0)
+        t.DragRoleItem = e, t.FormationRoleViewList = this.xLu, t.ExchangeRoleCallBack = this.QLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(t), this.Ivt.SetCloseBtnShowState(!1), this.Ivt.SelectToggleByIndex(0, !0)
     }
     OnBeforeDestroy() {
         this.tM1?.StopPlayingSequence(), this.tM1?.Clear(), this.tM1 = void 0, ControllerHolder_1.ControllerHolder.FormationDragController.ClearDragData()

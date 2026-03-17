@@ -9,7 +9,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     MotorcycleArrowCollectionItemData_1 = require("./MotorcycleArrowCollectionItemData");
 class MotorcycleArrowCollectionSelectViewModel {
     constructor() {
-        this.Model = void 0, this.CollectionList = [], this.CurSelectCollectionItem = void 0, this.SubLevelIndex = 0, this.WaveGroupIndex = 0, this.BossId = 0, this.MaxRefreshCount = 0, this.RemainRefreshCount = 0, this.ShowingViewProcess = !1, this.PendingData = [], this.dgt = new Map, this.Zug = new Map
+        this.Model = void 0, this.CollectionList = [], this.CurSelectCollectionItem = void 0, this.SubLevelIndex = 0, this.WaveGroupIndex = 0, this.BossId = 0, this.MaxRefreshCount = 0, this.RemainRefreshCount = 0, this.ShowingViewProcess = !1, this.PendingData = [], this.dgt = new Map, this.ecg = new Map
     }
     static Create(t) {
         var e = new MotorcycleArrowCollectionSelectViewModel;
@@ -19,13 +19,13 @@ class MotorcycleArrowCollectionSelectViewModel {
         this.PendingData.push(t)
     }
     SetCollectionList(t) {
-        return this.SubLevelIndex = t.vjf, this.WaveGroupIndex = t.pjf, this.BossId = t.CPf, this.UpdateDrop(t.UQf), this.SetSelectCollectionId(void 0), this.RemainRefreshCount = this.MaxRefreshCount, !0
+        return this.SubLevelIndex = t.yjf, this.WaveGroupIndex = t.vjf, this.BossId = t.pPf, this.UpdateDrop(t.xQf), this.SetSelectCollectionId(void 0), this.RemainRefreshCount = this.MaxRefreshCount, !0
     }
     UpdateDrop(t) {
         this.CollectionList.length = 0;
         for (const o of t) {
-            var e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetCollectionItemConfigById(o.DQf);
-            e ? (e = MotorcycleArrowCollectionItemData_1.MotorcycleArrowCollectionItemData.Create(e, o.l8n), this.CollectionList.push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 85, "[摩托战斗]不存在的藏品配置", ["Id", o.DQf])
+            var e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetCollectionItemConfigById(o.UQf);
+            e ? (e = MotorcycleArrowCollectionItemData_1.MotorcycleArrowCollectionItemData.Create(e, o.l8n), this.CollectionList.push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 85, "[摩托战斗]不存在的藏品配置", ["Id", o.UQf])
         }
     }
     SetSelectCollectionId(e) {
@@ -63,16 +63,16 @@ class MotorcycleArrowCollectionSelectViewModel {
         var e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetCollectionItemConfigById(t);
         if (e) {
             var o = this.dgt.get(e.Id);
-            if (o) this.Zug.get(e.Type).AddItemData(o, !1);
+            if (o) this.ecg.get(e.Type).AddItemData(o, !1);
             else {
                 o = MotorcycleArrowCollectionItemData_1.MotorcycleArrowCollectionItemData.Create(e, 0), e = (this.dgt.set(e.Id, o), e.Type);
-                let t = this.Zug.get(e);
-                t || (t = new MotorcycleArrowCollectionItemData_1.MotorcycleArrowCollectionTypeItemData(e), this.Zug.set(e, t)), t.AddItemData(o, !0)
+                let t = this.ecg.get(e);
+                t || (t = new MotorcycleArrowCollectionItemData_1.MotorcycleArrowCollectionTypeItemData(e), this.ecg.set(e, t)), t.AddItemData(o, !0)
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 85, "[摩托战斗]不存在的藏品配置", ["Id", t])
     }
     GetSortedMotorFightItemTypeList() {
-        var t = [...this.Zug.values()];
+        var t = [...this.ecg.values()];
         return t.sort((e, o) => {
             if (e.TotalCount !== o.TotalCount) return o.TotalCount - e.TotalCount;
             for (let t = MotorcycleArrowCollectionItemData_1.MAX_QUALITY; 1 <= t; t--)
@@ -81,7 +81,7 @@ class MotorcycleArrowCollectionSelectViewModel {
         }), t.map(t => t.Type)
     }
     GetMotorFightItemDataListByType(t) {
-        t = this.Zug.get(t)?.ItemList;
+        t = this.ecg.get(t)?.ItemList;
         if (t) return t.sort((t, e) => t.Config.Quality !== e.Config.Quality ? e.Config.Quality - t.Config.Quality : t.Num !== e.Num ? e.Num - t.Num : e.Id - t.Id)
     }
     GetAllMotorFightItemData() {
@@ -91,7 +91,7 @@ class MotorcycleArrowCollectionSelectViewModel {
         return this.dgt.size <= 0
     }
     Clear() {
-        this.dgt.clear(), this.Zug.clear(), this.PendingData.length = 0
+        this.dgt.clear(), this.ecg.clear(), this.PendingData.length = 0
     }
 }
 exports.MotorcycleArrowCollectionSelectViewModel = MotorcycleArrowCollectionSelectViewModel;

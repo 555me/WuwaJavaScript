@@ -16,15 +16,15 @@ const UE = require("ue"),
     MOBILE_INDEX_EXPLORE_ITEM = 3;
 class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.lZe = [], this.Tet = new Map, this.Let = Stats_1.Stat.Create("[SkillButton]RefreshAllBattleSkillItem"), this.Gvg = !1, this.Fvg = 1, this.YDg = !1, this.Ret = t => {
+        super(...arguments), this.lZe = [], this.Tet = new Map, this.Let = Stats_1.Stat.Create("[SkillButton]RefreshAllBattleSkillItem"), this.Fvg = !1, this.Nvg = 1, this.tUg = !1, this.Ret = t => {
             if (t)
                 for (const e of this.lZe) e.RefreshEnable(!0)
         }, this.uZe = t => {
-            4 !== t && 3 !== t && (this.YDg = !0)
+            4 !== t && 3 !== t && (this.tUg = !0)
         }, this.mZe = () => {
             this.dZe()
         }, this.CZe = () => {
-            ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && (this.YDg = !0)
+            ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && (this.tUg = !0)
         }, this.gZe = (t, e) => {
             t = this.GetBattleSkillItemByButtonType(t);
             t && t.GetSkillButtonData() && t.RefreshEnable()
@@ -34,7 +34,7 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
         }, this.vZe = t => {
             t = this.GetBattleSkillItemByButtonType(t);
             t && t.GetSkillButtonData() && t.RefreshDynamicEffect()
-        }, this.g5g = (t, e = -1) => {
+        }, this.d8g = (t, e = -1) => {
             t = this.GetBattleSkillItemByButtonType(t);
             t?.GetSkillButtonData() && t.RefreshCustomHdData(e)
         }, this.EZe = t => {
@@ -76,7 +76,7 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
             for (const t of this.lZe) t.RefreshTimeDilation()
         }, this.Uqf = () => {
             var t = this.GetVisible();
-            this.Gvg = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(38), this.nJe(t)
+            this.Fvg = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(38), this.nJe(t)
         }
     }
     OnRegisterComponent() {
@@ -94,7 +94,7 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.NewAllBattleSkillItems(), this.Oet()]), this.Gvg = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(38), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(38, this.Uqf), this.cZe(), this.wet()
+        await Promise.all([this.NewAllBattleSkillItems(), this.Oet()]), this.Fvg = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(38), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(38, this.Uqf), this.cZe(), this.wet()
     }
     OnBeforeDestroy() {
         this.lZe.length = 0, this.Tet.clear(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(38, this.Uqf)
@@ -103,7 +103,7 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
         this.AddEvents();
         for (const t of this.lZe) t.RefreshEnable(!0);
         for (const e of this.Tet.values()) e.UpdateAlpha();
-        this.YDg = !0
+        this.tUg = !0
     }
     OnBeforeHide() {
         this.RemoveEvents();
@@ -114,7 +114,7 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
     }
     Tick(t) {
         if (this.IsShowOrShowing) {
-            this.YDg && (this.YDg = !1, this.cZe(), this.wet());
+            this.tUg && (this.tUg = !1, this.cZe(), this.wet());
             for (const e of this.lZe) e.Tick(t)
         }
     }
@@ -173,10 +173,10 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
         return this.Tet.get(t)
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiScreenRootVisibleChange, this.Ret), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataClear, this.mZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorPadSkillButtonIndexRefresh, this.CZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh, this.pZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, this.vZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, this.g5g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh, this.IZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, this.lvl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh, this.$Xd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonEnableRefresh, this.nKm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonVisibleRefresh, this.DZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonSkillIdRefresh, this.sKm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonIconPathRefresh, this.aKm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonDynamicEffectRefresh, this.hKm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharSkillCdPauseStateChanged, this.zze)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiScreenRootVisibleChange, this.Ret), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataClear, this.mZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorPadSkillButtonIndexRefresh, this.CZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh, this.pZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, this.vZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, this.d8g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh, this.IZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, this.lvl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh, this.$Xd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonEnableRefresh, this.nKm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonVisibleRefresh, this.DZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonSkillIdRefresh, this.sKm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonIconPathRefresh, this.aKm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBehaviorButtonDynamicEffectRefresh, this.hKm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharSkillCdPauseStateChanged, this.zze)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiScreenRootVisibleChange, this.Ret), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataClear, this.mZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorPadSkillButtonIndexRefresh, this.CZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh, this.pZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, this.vZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, this.g5g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh, this.IZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, this.lvl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh, this.$Xd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonEnableRefresh, this.nKm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonVisibleRefresh, this.DZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonSkillIdRefresh, this.sKm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonIconPathRefresh, this.aKm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonDynamicEffectRefresh, this.hKm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharSkillCdPauseStateChanged, this.zze)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiScreenRootVisibleChange, this.Ret), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataClear, this.mZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorPadSkillButtonIndexRefresh, this.CZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh, this.pZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, this.vZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, this.d8g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh, this.IZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, this.lvl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh, this.$Xd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonEnableRefresh, this.nKm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonVisibleRefresh, this.DZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonSkillIdRefresh, this.sKm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonIconPathRefresh, this.aKm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBehaviorButtonDynamicEffectRefresh, this.hKm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharSkillCdPauseStateChanged, this.zze)
     }
     SetActive(t) {
         this.GetVisible() !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "战斗子界面不要直接调用SetActive, 请调用SetVisible") : super.SetActive(t)
@@ -186,10 +186,10 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
         this.rJe(t, e), this.nJe(i)
     }
     rJe(t, e) {
-        this.Fvg = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.Fvg, e, t)
+        this.Nvg = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.Nvg, e, t)
     }
     GetVisible() {
-        return this.Gvg && 0 === this.Fvg
+        return this.Fvg && 0 === this.Nvg
     }
     nJe(t) {
         var e = this.GetVisible();

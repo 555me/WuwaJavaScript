@@ -7,7 +7,7 @@ class HotFixLayout {
     constructor(t, i, s) {
         this.eGe = void 0, this.fGo = void 0, this.mGo = [], this.x5e = [], this.ypt = [], this.trc = void 0, this.pGo = () => {
             this.eGe = void 0, this.fGo = void 0
-        }, this.eGe = t, this.eGe.GetOwner().OnDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)?.GetOwner(), this.fGo && (this.trc = i, this.fGo.GetUIItem().SetUIActive(!1))
+        }, this.eGe = t, this.eGe.GetOwner().OnPreDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)?.GetOwner(), this.fGo && (this.trc = i, this.fGo.GetUIItem().SetUIActive(!1))
     }
     LoadGrid(i) {
         for (let t = this.mGo.length; t < i; t++) {

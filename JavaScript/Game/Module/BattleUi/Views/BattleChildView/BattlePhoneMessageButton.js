@@ -7,36 +7,36 @@ const UE = require("ue"),
     BattleEntranceButton_1 = require("./BattleEntranceButton");
 class BattlePhoneMessageButton extends BattleEntranceButton_1.BattleEntranceButton {
     constructor() {
-        super(...arguments), this.Nug = void 0
+        super(...arguments), this.Vug = void 0
     }
     OnRegisterComponent() {
         super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, UE.UISprite], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UIItem], [7, UE.UINiagara])
     }
     OnStart() {
-        super.OnStart(), this.Nug = new PhoneMessageButtonHelper_1.PhoneMessageButtonHelper(this.RootItem, this.RootActor, this.GetItem(1), this.GetSprite(2), this.GetItem(4), this.GetTexture(5), this.GetItem(6), this.GetUiNiagara(7), (e, t) => {
+        super.OnStart(), this.Vug = new PhoneMessageButtonHelper_1.PhoneMessageButtonHelper(this.RootItem, this.RootActor, this.GetItem(1), this.GetSprite(2), this.GetItem(4), this.GetTexture(5), this.GetItem(6), this.GetUiNiagara(7), (e, t) => {
             this.SetTextureByPath(e, t)
-        }), this.Nug.Init()
+        }), this.Vug.Init()
     }
     Initialize(e) {
         super.Initialize(e)
     }
     OnShowBattleChildView() {
-        super.OnShowBattleChildView(), this.Nug?.OnShowBattleChildView()
+        super.OnShowBattleChildView(), this.Vug?.OnShowBattleChildView()
     }
     OnHideBattleChildView() {
-        super.OnHideBattleChildView(), this.Nug?.OnHideBattleChildView()
+        super.OnHideBattleChildView(), this.Vug?.OnHideBattleChildView()
     }
     Reset() {
-        super.Reset(), this.Nug?.Clear()
+        super.Reset(), this.Vug?.Clear()
     }
     CheckAndPlayPhoneSequence() {
-        this.Nug?.CheckAndPlayPhoneSequence()
+        this.Vug?.CheckAndPlayPhoneSequence()
     }
     PopShowHeadIcon() {
-        this.Nug?.PopShowHeadIcon()
+        this.Vug?.PopShowHeadIcon()
     }
     HideHeadIcon() {
-        this.Nug?.HideHeadIcon()
+        this.Vug?.HideHeadIcon()
     }
 }
 exports.BattlePhoneMessageButton = BattlePhoneMessageButton;

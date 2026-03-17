@@ -38,12 +38,9 @@ class DreamLinkRunTaskData {
         return e
     }
     JumpDelegate() {
-        ModelManager_1.ModelManager.MapModel.CreateTempMapMark(this.MarkId);
-        var e = {
-            MarkId: this.MarkId,
-            MarkType: 27
-        };
-        ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(1, !1, e)
+        ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(1, !1, void 0, (e, t) => {
+            e && (ModelManager_1.ModelManager.MapModel.CreateTempMapMark(this.MarkId), ControllerHolder_1.ControllerHolder.WorldMapController.FocalMarkItem(27, this.MarkId))
+        })
     }
     ReceiveDelegate() {
         DreamLinkController_1.DreamLinkController.RunTaskRewardRequest(this.Id)

@@ -15,14 +15,14 @@ const UE = require("ue"),
     EncircleDefine_1 = require("../EncircleDefine");
 class EncircleLevelDetailGridView extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.hyc = 0, this.r$t = !1, this.Tbg = !1, this.bbg = void 0, this.GTg = e => {
+        super(...arguments), this.hyc = 0, this.r$t = !1, this.bbg = !1, this.Rbg = void 0, this.FTg = e => {
             this.Og(this.hyc)
         }, this.J9_ = () => {
-            var e = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(this.bbg.PreId).LevelTitle,
+            var e = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(this.Rbg.PreId).LevelTitle,
                 e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e);
             ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Encirle_DifficultyLockTips_Text", e)
-        }, this.Rbg = e => {
-            this.bbg && this.Tbg && (UiManager_1.UiManager.GetViewByName("EncircleLevelDetailView").ChangeDifficultyIndex(this.bbg.Difficulty), 1 === e) && this.SetClickRedDotState()
+        }, this.Lbg = e => {
+            this.Rbg && this.bbg && (UiManager_1.UiManager.GetViewByName("EncircleLevelDetailView").ChangeDifficultyIndex(this.Rbg.Difficulty), 1 === e) && this.SetClickRedDotState()
         }
     }
     OnRegisterComponent() {
@@ -36,39 +36,39 @@ class EncircleLevelDetailGridView extends GridProxyAbstract_1.GridProxyAbstract 
             [6, UE.UIText],
             [7, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.Rbg]
+            [0, this.Lbg]
         ]
     }
     OnStart() {
         this.AddEventListener(), this.GetExtendToggle(0)?.OnUndeterminedClicked.Add(this.J9_)
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EncircleDataUpdate, this.GTg)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EncircleDataUpdate, this.FTg)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EncircleDataUpdate, this.GTg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EncircleDataUpdate, this.FTg)
     }
     Refresh(e, i, t) {
         this.Og(e), this.Pqe()
     }
     GetChallengeDifficulty() {
-        if (this.bbg) return this.bbg.Difficulty
+        if (this.Rbg) return this.Rbg.Difficulty
     }
     Pqe() {
         let e = "EncircleLevelType_Single";
         1 === this.GetChallengeDifficulty() && (e = "EncircleLevelType_Couple"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e)
     }
     Og(e) {
-        this.hyc = e, this.bbg = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(this.hyc);
+        this.hyc = e, this.Rbg = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(this.hyc);
         e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        this.r$t = e.CheckChallengeComplete(this.hyc), this.Tbg = 0 === this.bbg.PreId || e.CheckChallengeComplete(this.bbg.PreId), this.Tbg && this.SetToggleActive(), this.Lbg(), this.Dyn()
+        this.r$t = e.CheckChallengeComplete(this.hyc), this.bbg = 0 === this.Rbg.PreId || e.CheckChallengeComplete(this.Rbg.PreId), this.bbg && this.SetToggleActive(), this.wbg(), this.Dyn()
     }
     Dyn() {
         var e;
         this.r$t ? (e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData(), this.GetText(4)?.SetUIActive(!0), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), "Encircle_FewestSteps", e.GetChallengeRecord(this.hyc))) : this.GetText(4)?.SetUIActive(!1)
     }
-    Lbg() {
-        this.GetItem(3)?.SetUIActive(this.r$t), this.GetItem(1)?.SetUIActive(this.Tbg), this.GetItem(5)?.SetUIActive(!this.Tbg), this.GetExtendToggle(0)?.SetToggleState(this.Tbg ? 1 : 2)
+    wbg() {
+        this.GetItem(3)?.SetUIActive(this.r$t), this.GetItem(1)?.SetUIActive(this.bbg), this.GetItem(5)?.SetUIActive(!this.bbg), this.GetExtendToggle(0)?.SetToggleState(this.bbg ? 1 : 2)
     }
     SetToggleActive() {
         this.GetExtendToggle(0)?.SetToggleState(1), this.SetClickRedDotState()

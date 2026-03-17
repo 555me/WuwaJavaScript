@@ -34,9 +34,9 @@ const UE = require("ue"),
     FormationRoleView_1 = require("./FormationRoleView");
 class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.l5t = [], this.Ivt = void 0, this.u4t = [10, 11, 12], this._5t = 0, this.u5t = 0, this.c5t = -1, this.m5t = !1, this.d5t = void 0, this.C5t = void 0, this.Dad = !0, this.AOf = !0, this.iPg = !0, this.g5t = e => {
+        super(...arguments), this.l5t = [], this.Ivt = void 0, this.u4t = [10, 11, 12], this._5t = 0, this.u5t = 0, this.c5t = -1, this.m5t = !1, this.d5t = void 0, this.C5t = void 0, this.Dad = !0, this.DOf = !0, this.aPg = !0, this.g5t = e => {
             this.IsDestroyOrDestroying || (this.M3e(), this.f5t(this._5t, e))
-        }, this.VLg = (e, i, t, o) => {
+        }, this.QLg = (e, i, t, o) => {
             var r = ModelManager_1.ModelManager.EditFormationModel;
             r.SetEditingRoleId(this._5t, e, t), r.SetEditingRoleId(this._5t, i, o), this.g5t([e, i])
         }, this.oZe = (e, i) => {
@@ -50,8 +50,8 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
                     e = e.GetEditingRoleIdList(this._5t);
                 if (e)
                     for (const t of e) i.push(t);
-                e = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(this.iPg), e = new QuickRoleSelectView_1.QuickRoleSelectViewData(5, i, e);
-                e.CanConfirm = this.S5t, e.OnConfirm = this.N4t, e.OnBack = this.y5t, e.OnHideFinish = this.Szf, e.CanSelectRole = this.oJf, e.CanUseSpecialTrialRole = this.AOf, UiManager_1.UiManager.OpenView("QuickRoleSelectView", e, (e, i) => {
+                e = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(this.aPg), e = new QuickRoleSelectView_1.QuickRoleSelectViewData(5, i, e);
+                e.CanConfirm = this.S5t, e.OnConfirm = this.N4t, e.OnBack = this.y5t, e.OnHideFinish = this.Mzf, e.CanSelectRole = this.nJf, e.CanUseSpecialTrialRole = this.DOf, UiManager_1.UiManager.OpenView("QuickRoleSelectView", e, (e, i) => {
                     e && this.AddChildViewById(i)
                 }), this.k4t(!1)
             }
@@ -65,7 +65,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
                     t = !1;
                     break
                 } return !t || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditFormationAllDead"), !1)
-        }, this.oJf = (e, i) => RoleUtils_1.RoleUtils.HasMultiTrialRole(e, i) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamMultiTrialRole"), !1) : !RoleUtils_1.RoleUtils.HasSameRole(e, i) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamSameRole"), !1), this.N4t = i => {
+        }, this.nJf = (e, i) => RoleUtils_1.RoleUtils.HasMultiTrialRole(e, i) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamMultiTrialRole"), !1) : !RoleUtils_1.RoleUtils.HasSameRole(e, i) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamSameRole"), !1), this.N4t = i => {
             this.k4t(!0);
             var t = ModelManager_1.ModelManager.EditFormationModel;
             for (let e = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
@@ -97,7 +97,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
                 o = t.GetEditingRolePosition(this._5t, e),
                 r = this.u5t;
             t.IsInEditingFormation(this._5t, e) ? t.GetEditingRoleId(this._5t, r) ? o === r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "编队角色位置相同，换下", ["位置", r]), t.SetEditingRoleId(this._5t, r)) : (i = t.GetEditingRoleId(this._5t, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "编队角色更换"), t.SetEditingRoleId(this._5t, r, e), t.SetEditingRoleId(this._5t, o, i)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "编队角色换下", ["位置", o]), t.SetEditingRoleId(this._5t, o)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "编队角色加入", ["位置", r], ["roleId", e]), t.SetEditingRoleId(this._5t, this.u5t, e), this.T5t(e))
-        }, this.Szf = () => {
+        }, this.Mzf = () => {
             this.g5t(), this.k4t(!0)
         }, this.v4t = e => !ModelManager_1.ModelManager.EditFormationModel.IsInEditingFormation(this._5t, e), this.M4t = e => this.E4t(e), this.W4t = e => {
             var i = ModelManager_1.ModelManager.EditFormationModel,
@@ -151,7 +151,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
     async OnBeforeStartAsync() {
         this.Dad = this.OpenParam ?? !0;
         var i = 0 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState(),
-            i = (this.iPg = ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole(), this.AOf = this.iPg && !i, ModelManager_1.ModelManager.EditFormationModel),
+            i = (this.aPg = ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole(), this.DOf = this.aPg && !i, ModelManager_1.ModelManager.EditFormationModel),
             t = i.GetCurrentFormationId;
         if (void 0 === t) Log_1.Log.CheckError() && Log_1.Log.Error("Formation", 48, "打开大世界编队界面时，当前编队为空");
         else {
@@ -162,7 +162,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
                 var r = new FormationRoleView_1.FormationRoleView(e);
                 r.BindOnSelectRole(this.L5t), r.OnPointDown = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewPointDown, r.OnGamePadDown = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewGamePadDown, r.OnDragStart = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewStartDrag, r.OnDragMove = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewMoveDrag, r.OnDragEnd = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewEndDrag, o.push(r.CreateThenShowByActorAsync(a.GetOwner())), this.l5t.push(r), e++
             }
-            t = new FormationRoleDragItem_1.FormationRoleDragItem, i = (o.push(t.CreateByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(o), new FormationDragController_1.FormationDragData), t = (i.DragRoleItem = t, i.FormationRoleViewList = this.l5t, i.ExchangeRoleCallBack = this.VLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(i), this.M3e(), ModelManager_1.ModelManager.GameModeModel.IsMulti);
+            t = new FormationRoleDragItem_1.FormationRoleDragItem, i = (o.push(t.CreateByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(o), new FormationDragController_1.FormationDragData), t = (i.DragRoleItem = t, i.FormationRoleViewList = this.l5t, i.ExchangeRoleCallBack = this.QLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(i), this.M3e(), ModelManager_1.ModelManager.GameModeModel.IsMulti);
             this.GetButton(6).RootUIComp.SetUIActive(!t), this.GetButton(9).RootUIComp.SetUIActive(!t), this.GetItem(13).SetUIActive(!1), this.k4t(!0)
         }
     }
@@ -213,10 +213,10 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
     }
     D5t() {
         var e = ModelManager_1.ModelManager.EditFormationModel,
-            i = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(this.iPg),
+            i = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(this.aPg),
             t = e.GetEditingRoleId(this._5t, this.u5t),
             t = new TeamRoleSelectView_1.TeamRoleSelectViewData(5, t, i, this.X4t, this.y5t, this.u5t),
-            i = (t.SetGetConfirmButtonEnableFunction(this.W4t), t.SetGetConfirmButtonTextFunction(this.Q4t), t.SetHideFinishCallBack(this.g5t), t.SetConfirmCheckFunction(this.S4t), t.IsNeedRevive = this.M4t, t.CanJoinTeam = this.v4t, t.CanUseSpecialTrialRole = this.AOf, e.GetEditingRoleIdList(this._5t));
+            i = (t.SetGetConfirmButtonEnableFunction(this.W4t), t.SetGetConfirmButtonTextFunction(this.Q4t), t.SetHideFinishCallBack(this.g5t), t.SetConfirmCheckFunction(this.S4t), t.IsNeedRevive = this.M4t, t.CanJoinTeam = this.v4t, t.CanUseSpecialTrialRole = this.DOf, e.GetEditingRoleIdList(this._5t));
         return t.FormationRoleList = i, t
     }
     T5t(e) {
@@ -236,7 +236,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti) {
             var t, o = this._5t !== ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationId;
             let e = o,
-                i = (e && !this.AOf && (t = ModelManager_1.ModelManager.EditFormationModel.GetEditingRoleIdList(this._5t), e = !t.some(e => RoleUtils_1.RoleUtils.IsSpecialTrialRole(e))), this.GetButton(6).SetSelfInteractive(e), void 0);
+                i = (e && !this.DOf && (t = ModelManager_1.ModelManager.EditFormationModel.GetEditingRoleIdList(this._5t), e = !t.some(e => RoleUtils_1.RoleUtils.IsSpecialTrialRole(e))), this.GetButton(6).SetSelfInteractive(e), void 0);
             i = o ? "EditBattleTeamFight" : "EditBattleTeamFighting", LguiUtil_1.LguiUtil.SetLocalText(this.GetText(7), i)
         }
     }
@@ -267,7 +267,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
             e = this.GetUiSpriteTransition(this.u4t[e]);
         let h = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_TeamRoleSkillNone");
         if (i) {
-            l.Refresh(i, t, o, r, a, n, s, this.AOf);
+            l.Refresh(i, t, o, r, a, n, s, this.DOf);
             t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i)?.SkillId;
             if (t)
                 for (const _ of ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(t))
@@ -287,7 +287,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
             if (!e.IsRoleDead(o)) {
                 t = !1;
                 break
-            } return t ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditFormationAllDead"), !1) : !(!this.AOf && i.some(e => RoleUtils_1.RoleUtils.IsSpecialTrialRole(e)))
+            } return t ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditFormationAllDead"), !1) : !(!this.DOf && i.some(e => RoleUtils_1.RoleUtils.IsSpecialTrialRole(e)))
     }
     E4t(e) {
         var i, t;

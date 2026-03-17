@@ -39,11 +39,11 @@ class AiHateList {
             if (0 === r.CalculateType) {
                 r = s.Damage;
                 if (!this.Lie?.Valid || !this.Lie.HasTag(-893996770)) {
-                    var s = e.GetComponent(217);
+                    var s = e.GetComponent(218);
                     if (!s?.Valid || !s.HasTag(-1566015933)) {
                         let t = e.GetComponent(3);
                         if (!t) {
-                            s = e.GetComponent(246);
+                            s = e.GetComponent(247);
                             if (!(t = s?.GetCurrentOrLastDriver()?.GetComponent(3))) return
                         }
                         2 === CampUtils_1.CampUtils.GetCampRelationship(this.Bte.CharActorComp.Actor.Camp, t.Actor.Camp) && ((s = this.Aie.get(e.Id)) ? s.HatredValue += Math.max(MIN_HATE, s.InDecreasing ? -r * this.vie.IncreaseRateWhenDecreasing : -r) : this.Pie(e.Id, Math.max(MIN_HATE, -r), 0, "Damage"))
@@ -77,7 +77,7 @@ class AiHateList {
         }
     }
     RefreshAbilityComp() {
-        this.Lie = this.Bte.CharAiDesignComp?.Entity?.GetComponent(217)
+        this.Lie = this.Bte.CharAiDesignComp?.Entity?.GetComponent(218)
     }
     GetHatredMap() {
         return this.Aie
@@ -226,7 +226,7 @@ class AiHateList {
         if (!t?.Active) return 0;
         var i = t.GetComponent(186);
         if (i?.Valid && !i.IsInGame) return 0;
-        i = t.GetComponent(217);
+        i = t.GetComponent(218);
         if (i) {
             if (this.Mie && i.HasTag(this.Mie)) return 1;
             if (i.HasTag(1008164187)) return 2;

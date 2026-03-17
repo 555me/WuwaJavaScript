@@ -15,7 +15,7 @@ class MotorcycleArrowSkillPanel extends BattleChildViewPanel_1.BattleChildViewPa
             this.SkillData.SetVisible(1 === e.LevelConfig?.SkillEnable), this.ActiveSkillItem.RefreshVisible()
         }, this.yZe = e => {
             e === this.SkillData?.GetButtonType() && (e = this.ActiveSkillItem?.GetSkillButtonInteractive(), this.ActiveSkillItem?.RefreshAttribute(!0), e !== (e = this.ActiveSkillItem?.GetSkillButtonInteractive())) && e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "OnMotorFightChargeFull")
-        }, this.NZf = () => {
+        }, this.VZf = () => {
             var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel,
                 t = e.KscPlayerEntity;
             this.SkillData = e.GetMotorcycleArrowBattleSkillData(), this.SkillData.InitAttrData(t), this.qUd()
@@ -43,10 +43,10 @@ class MotorcycleArrowSkillPanel extends BattleChildViewPanel_1.BattleChildViewPa
         this.Visible && this.ActiveSkillItem.Tick(e)
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerCreate, this.NZf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd, this.Z4l)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerCreate, this.VZf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd, this.Z4l)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerCreate, this.NZf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd, this.Z4l)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerCreate, this.VZf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd, this.Z4l)
     }
     qUd() {
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel;

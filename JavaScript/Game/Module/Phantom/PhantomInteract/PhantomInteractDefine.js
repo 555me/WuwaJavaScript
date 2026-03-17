@@ -33,10 +33,10 @@ class PhantomInteractGridData {
     LoadData(t) {
         var a = t.TIs;
         let i = a;
-        0 < t.jpf && (i = t.jpf);
+        0 < t.nvf && (i = t.nvf);
         var s = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(i),
             h = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByMonsterId(a);
-        !h || h.length <= 0 || (h = h[0], this.IsUnlocked = !0, this.HasSkin = PhantomInteractGridData.$Df(t.TIs), this.MonsterId = a, this.SkinIds = [0, ...t.bBs], this.GetWayConfigId = s?.ItemAccess ?? 0, this.SortId = s?.SortId ?? 0, this.LoadSkinId(t.jpf), this.IsSpecial = s.IsWorldInteractable, this.InteractAreaId = s.InteractAreaId, a = h.Rarity, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(a).Cost)
+        !h || h.length <= 0 || (h = h[0], this.IsUnlocked = !0, this.HasSkin = PhantomInteractGridData.QDf(t.TIs), this.MonsterId = a, this.SkinIds = [0, ...t.bBs], this.GetWayConfigId = s?.ItemAccess ?? 0, this.SortId = s?.SortId ?? 0, this.LoadSkinId(t.nvf), this.IsSpecial = s.IsWorldInteractable, this.InteractAreaId = s.InteractAreaId, a = h.Rarity, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(a).Cost)
     }
     LoadLockData(t) {
         var a = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(t),
@@ -45,7 +45,7 @@ class PhantomInteractGridData {
             h = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByMonsterId(t);
         !h || h.length <= 0 || (h = h[0], this.IsUnlocked = !1, this.MonsterInfoId = i, this.MonsterId = t, this.SkinIds = [], this.LoadSkinId(0), this.EquippedSkin = 0, this.IsSpecial = a.IsWorldInteractable, this.GetWayConfigId = a?.ItemAccess ?? 0, this.SortId = a?.SortId ?? 0, this.Name = s.Name, i = h.Rarity, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(i).Cost, this.InteractAreaId = a.InteractAreaId, this.HasSkin = !1)
     }
-    static $Df(t) {
+    static QDf(t) {
         t = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByParentMonsterId(t);
         return !(!t || t.length <= 0)
     }
@@ -53,16 +53,16 @@ class PhantomInteractGridData {
 exports.PhantomInteractGridData = PhantomInteractGridData;
 class PhantomInteractInfoData {
     constructor() {
-        this.EquippedMonsterIdMap = new Map, this.EquippedVisionData = [], this.GridItemDataList = [], this.GridItemDataMap = new Map, this.Oug = (t, a) => t.SortId - a.SortId
+        this.EquippedMonsterIdMap = new Map, this.EquippedVisionData = [], this.GridItemDataList = [], this.GridItemDataMap = new Map, this.Gug = (t, a) => t.SortId - a.SortId
     }
     LoadFromProto(t) {
         this.EquippedMonsterIdMap.clear(), this.GridItemDataMap.clear(), this.EquippedVisionData.length = 0;
         let a = void(this.GridItemDataList.length = 0);
-        for (const r of a = !(a = t.Qpf) || a.length <= 0 ? [0, 0, 0, 0, 0, 0, 0, 0] : a) {
+        for (const r of a = !(a = t.hvf) || a.length <= 0 ? [0, 0, 0, 0, 0, 0, 0, 0] : a) {
             var i, s;
             r <= 0 ? ((i = new PhantomInteractItemData).LoadEmpty(this.EquippedVisionData.length), this.EquippedVisionData.push(i)) : (i = new PhantomInteractItemData, s = this.EquippedVisionData.length, i.LoadData(s, r), this.EquippedVisionData.push(i), this.EquippedMonsterIdMap.set(r, s))
         }
-        for (const e of t.Wpf) {
+        for (const e of t.avf) {
             var h = new PhantomInteractGridData,
                 o = e.TIs,
                 n = this.EquippedMonsterIdMap.get(o) ?? -1;
@@ -70,8 +70,8 @@ class PhantomInteractInfoData {
         }
     }
     UpdateFromProto(t) {
-        var a, i, t = t.Kpf;
-        !t || (a = t.TIs, i = this.GridItemDataMap.get(a)) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "新解锁声骸交互数据", ["MonsterId", a]), (i = new PhantomInteractGridData).LoadData(t), this.GridItemDataMap.set(a, i), this.GridItemDataList.push(i), this.GridItemDataList.sort(this.Oug))
+        var a, i, t = t.lvf;
+        !t || (a = t.TIs, i = this.GridItemDataMap.get(a)) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "新解锁声骸交互数据", ["MonsterId", a]), (i = new PhantomInteractGridData).LoadData(t), this.GridItemDataMap.set(a, i), this.GridItemDataList.push(i), this.GridItemDataList.sort(this.Gug))
     }
 }
 exports.PhantomInteractInfoData = PhantomInteractInfoData;

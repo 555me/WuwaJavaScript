@@ -10,12 +10,17 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    InputManager_1 = require("../../../Ui/Input/InputManager"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 class PlotSkipComponent {
-    constructor(i, t, e, s, o) {
-        this.dce = !1, this.Zzi = void 0, this.eZi = StringUtils_1.EMPTY_STRING, this.tZi = !0, this.iZi = void 0, this.uCa = void 0, this.ro_ = !1, this.qPm = !1, this.EnableSkipButton = i => {
-            i && !ModelManager_1.ModelManager.PlotModel.PlotConfig.CanSkip || this.dce === i || (this.dce = i, this.oZi.SetUIActive(this.dce), this.dce) || (this.ro_ ? (this.ro_ = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), this.rsa?.()) : this.qPm && (this.qPm = !1, UiManager_1.UiManager.CloseView("SummaryPopView"), this.rsa?.()))
+    constructor(i, t, e, s, r) {
+        this.dce = !1, this.Zzi = void 0, this.eZi = StringUtils_1.EMPTY_STRING, this.tZi = !0, this.iZi = void 0, this.uCa = void 0, this.ro_ = !1, this.qPm = !1, this.avC = !0, this.EnableSkipButton = t => {
+            if ((!t || ModelManager_1.ModelManager.PlotModel.PlotConfig.CanSkip) && this.dce !== t) {
+                this.dce = t;
+                let i = this.dce;
+                i && InputManager_1.InputManager.IsImmersiveMouseModeEnabled() && (i = this.avC), this.oZi.SetUIActive(i), this.dce || (this.ro_ ? (this.ro_ = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), this.rsa?.()) : this.qPm && (this.qPm = !1, UiManager_1.UiManager.CloseView("SummaryPopView"), this.rsa?.()))
+            }
         }, this.rZi = () => {
             var i;
             this.dce && (this.NTt?.(), StringUtils_1.StringUtils.IsEmpty(this.uCa) ? ModelManager_1.ModelManager.PlotModel.PlotConfig.IsSkipConfirmBoxShow ? (this.tZi = !0, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(180)).HasToggle = !0, i.ToggleText = this.eZi, i.SetToggleFunction(this.Cke), i.AttachView = this.iZi, i.FunctionMap.set(1, () => {
@@ -33,7 +38,7 @@ class PlotSkipComponent {
             }, this.qPm = !0, UiManager_1.UiManager.OpenView("SummaryPopView", i)))
         }, this.Cke = i => {
             this?.dce && (this.tZi = !i)
-        }, this.Zzi = i, this.oZi = i.RootUIComp, this.nZi = t, this.NTt = e, this.rsa = o, this.iZi = s, this.dce = !1, this.uCa = void 0, this.Zzi.OnClickCallBack.Bind(this.rZi), this.eZi = ConfigManager_1.ConfigManager.TextConfig?.GetTextById("PlotSkipConfirmToggle"), StringUtils_1.StringUtils.IsEmpty(this.eZi) && (ControllerHolder_1.ControllerHolder.FlowController.LogError('剧情跳过二次确认框读不到Toggle文本 "PlotSkipConfirmToggle"'), this.eZi = "")
+        }, this.Zzi = i, this.oZi = i.RootUIComp, this.nZi = t, this.NTt = e, this.rsa = r, this.iZi = s, this.dce = !1, this.uCa = void 0, this.Zzi.OnClickCallBack.Bind(this.rZi), this.eZi = ConfigManager_1.ConfigManager.TextConfig?.GetTextById("PlotSkipConfirmToggle"), StringUtils_1.StringUtils.IsEmpty(this.eZi) && (ControllerHolder_1.ControllerHolder.FlowController.LogError('剧情跳过二次确认框读不到Toggle文本 "PlotSkipConfirmToggle"'), this.eZi = "")
     }
     OnClear() {
         this.dce = !1, this.Zzi?.OnClickCallBack.Unbind(), this.Zzi = void 0, this.oZi = void 0, this.iZi = void 0, this.uCa = void 0, this.nZi = void 0, this.NTt = void 0, this.rsa = void 0, this.ro_ && (this.ro_ = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView())
@@ -46,6 +51,12 @@ class PlotSkipComponent {
     }
     AddSummary(i) {
         i && !StringUtils_1.StringUtils.IsEmpty(i.TidOutline) && (i = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(i.TidOutline), this.uCa = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(i))
+    }
+    IsSkipButtonEnabled() {
+        return this.dce
+    }
+    UpdateImmersiveInputWakeState(i) {
+        this.avC = i
     }
 }
 exports.PlotSkipComponent = PlotSkipComponent;

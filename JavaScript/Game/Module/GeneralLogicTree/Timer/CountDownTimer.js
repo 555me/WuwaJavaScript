@@ -79,7 +79,7 @@ class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
                 this.HWc(e);
                 break;
             case 5:
-                this.Kff(e)
+                this.lgf(e)
         }
     }
     bqa(e) {
@@ -104,7 +104,7 @@ class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
         var i;
         UiManager_1.UiManager.GetViewByName("GreatSwordCountDownView") && !ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing || (i = new GeneralLogicTreeDefine_1.ChallengeCountDownViewParams(this.MYt, this.wqa), UiManager_1.UiManager.OpenView("GreatSwordCountDownView", i)), this.LYt(e)
     }
-    Kff(e) {
+    lgf(e) {
         UiManager_1.UiManager.GetViewByName("MotorcycleCountDownView") && !ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing || UiManager_1.UiManager.OpenView("MotorcycleCountDownView"), this.LYt(e)
     }
     GetRemainTime() {

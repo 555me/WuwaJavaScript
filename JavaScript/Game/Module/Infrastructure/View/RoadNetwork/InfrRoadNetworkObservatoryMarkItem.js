@@ -9,10 +9,10 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class InfrRoadNetworkObservatoryMarkItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Hea = void 0, this.euf = !1, this.b6m = void 0, this.iuf = void 0, this.R6m = () => {
+        super(...arguments), this.Hea = void 0, this.fuf = !1, this.b6m = void 0, this.Cuf = void 0, this.R6m = () => {
             this.b6m?.()
         }, this.yct = e => {
-            "Finish" === e && (this.iuf?.(), this.iuf = void 0)
+            "Finish" === e && (this.Cuf?.(), this.Cuf = void 0)
         }
     }
     OnRegisterComponent() {
@@ -29,7 +29,7 @@ class InfrRoadNetworkObservatoryMarkItem extends UiPanelBase_1.UiPanelBase {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea.BindSequenceCloseEvent(this.yct), this.Refresh()
     }
     OnAfterShow() {
-        this.euf || this.Hea?.PlayLevelSequenceByName("Start")
+        this.fuf || this.Hea?.PlayLevelSequenceByName("Start")
     }
     Refresh() {
         this.Kbe(), this.L6m()
@@ -45,13 +45,13 @@ class InfrRoadNetworkObservatoryMarkItem extends UiPanelBase_1.UiPanelBase {
         this.b6m = e
     }
     SetNeedPlayFinishSeq(e) {
-        this.euf = e
+        this.fuf = e
     }
     SetSelected(e) {
         this.GetExtendToggle(0).SetToggleState(e ? 1 : 0), e && this.b6m?.()
     }
     ShowMarkFinish(e) {
-        this.Hea?.PlayLevelSequenceByName("Finish"), this.iuf = e
+        this.Hea?.PlayLevelSequenceByName("Finish"), this.Cuf = e
     }
     ShowLevelUpSeq() {
         this.Hea?.PlayLevelSequenceByName("LevelUp")

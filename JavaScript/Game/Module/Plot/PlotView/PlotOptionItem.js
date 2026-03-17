@@ -154,12 +154,12 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
                 break
             }
             case 1:
-                e = this.Llg();
+                e = this.wlg();
                 e && (i = e)
         }
         return i ?? ""
     }
-    Llg() {
+    wlg() {
         if (this.Option) {
             let t = !1;
             let i = 1;

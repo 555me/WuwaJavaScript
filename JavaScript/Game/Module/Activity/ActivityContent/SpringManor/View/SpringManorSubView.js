@@ -60,7 +60,7 @@ class SpringManorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.OnRefreshView()
     }
     OnRefreshView() {
-        this._pg(), this.jqe(), this.nOe()
+        this.upg(), this.jqe(), this.nOe()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa)
@@ -71,16 +71,16 @@ class SpringManorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     nOe() {
         let e = "";
         var i = this.ActivityBaseData.GetPreGuideQuestFinishState();
-        e = i ? "Spring26_Entrance_Button" : "JumpToQuestText", this.xKt?.SetBtnText(e), this.sVg()
+        e = i ? "Spring26_Entrance_Button" : "JumpToQuestText", this.xKt?.SetBtnText(e), this.u6g()
     }
-    _pg() {
+    upg() {
         var e, i, t, r = this.ActivityBaseData?.IsUnLock() ?? !1;
-        this.GetItem(1)?.SetUIActive(r), r && (e = (r = ModelManager_1.ModelManager.SpringManorModel).GetAtmosphereLevel(), i = r.ActivityData.GetAtmosphere(), t = r.GetNextLevel(), r = r.GetLevelNeedExp(t), this.tOg(e, i, r), (t = ConfigManager_1.ConfigManager.SpringManorConfig?.GetLevelConfigById(e)) ? (r = MathUtils_1.MathUtils.Clamp((i - t.AtmosphereNeed) / t.AtmosphereNext, 0, 1), this.GetSprite(7)?.SetFillAmount(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, "获取不到等级配置！" + e))
+        this.GetItem(1)?.SetUIActive(r), r && (e = (r = ModelManager_1.ModelManager.SpringManorModel).GetAtmosphereLevel(), i = r.ActivityData.GetAtmosphere(), t = r.GetNextLevel(), r = r.GetLevelNeedExp(t), this.DOg(e, i, r), (t = ConfigManager_1.ConfigManager.SpringManorConfig?.GetLevelConfigById(e)) ? (r = MathUtils_1.MathUtils.Clamp((i - t.AtmosphereNeed) / t.AtmosphereNext, 0, 1), this.GetSprite(7)?.SetFillAmount(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, "获取不到等级配置！" + e))
     }
-    tOg(e, i, t) {
+    DOg(e, i, t) {
         this.GetArtText(4)?.SetText(e.toString()), this.GetText(3)?.SetText(i.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Spring26_Atmosphere_TargetProgress", t.toString())
     }
-    sVg() {
+    u6g() {
         this.ActivityBaseData?.IsUnLock() && this.xKt?.SetFunctionRedDotVisible(this.ActivityBaseData?.HasActivityRedDot() ?? !1)
     }
     jqe() {

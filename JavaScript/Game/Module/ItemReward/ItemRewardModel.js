@@ -61,6 +61,7 @@ class ItemRewardModel extends ModelBase_1.ModelBase {
         if (e) return t = {
             Type: 2,
             ViewName: "CompositeRewardView",
+            Id: e.Id,
             AudioId: e.AudioId,
             IsSuccess: t,
             Title: e.Title,

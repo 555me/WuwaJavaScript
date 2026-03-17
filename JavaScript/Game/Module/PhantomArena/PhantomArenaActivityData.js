@@ -17,10 +17,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     OPENTIPKEY = 1;
 class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.C81 = new Map, this.mV1 = [], this.fV1 = [], this.p81 = new Map, this.MA1 = [], this.Jeu = new Map, this.Zeu = new Map, this.Kj1 = void 0, this.EA1 = new Map, this.Gdo = new Map, this.etu = new Map, this.IA1 = 0, this.$Tu = 0, this.sYm = 0, this.aYm = 0, this.CV1 = 0, this.pV1 = 0, this.vV1 = 0, this.Sbu = new Map, this.QY = new Map, this.Aou = new Map, this.fqt = 0, this.mMo = 0, this.CSu = 0, this._Ig = new Map, this.uIg = [], this.SPf = new Set, this.W7g = new Set, this.hYm = 0
+        super(...arguments), this.C81 = new Map, this.mV1 = [], this.fV1 = [], this.p81 = new Map, this.MA1 = [], this.Jeu = new Map, this.Zeu = new Map, this.Kj1 = void 0, this.EA1 = new Map, this.Gdo = new Map, this.etu = new Map, this.IA1 = 0, this.$Tu = 0, this.sYm = 0, this.aYm = 0, this.CV1 = 0, this.pV1 = 0, this.vV1 = 0, this.Sbu = new Map, this.QY = new Map, this.Aou = new Map, this.fqt = 0, this.mMo = 0, this.CSu = 0, this.uIg = new Map, this.cIg = [], this.MPf = new Set, this.G$g = new Set, this.hYm = 0
     }
     PhraseEx(t) {
-        this.mV1.length = 0, this.fV1.length = 0, this.p81.clear(), this.MA1.length = 0, this.C81.clear(), this.EA1.clear(), this.Jeu.clear(), this.etu.clear(), this.Zeu.clear(), this.Gdo.clear(), this._Ig.clear(), this.W7g.clear(), this.uIg.length = 0;
+        this.mV1.length = 0, this.fV1.length = 0, this.p81.clear(), this.MA1.length = 0, this.C81.clear(), this.EA1.clear(), this.Jeu.clear(), this.etu.clear(), this.Zeu.clear(), this.Gdo.clear(), this.uIg.clear(), this.G$g.clear(), this.cIg.length = 0;
         var e, i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleActivityConfig(this.Id),
             i = (this.$Tu = i.FourCostCardCount, this.sYm = i.AreaCardCount, this.aYm = i.ItemCardMaxCount, this.CV1 = i.NormalCardCount, this.IA1 = this.$Tu + this.CV1 + this.sYm, this.pV1 = i.DeckLimit, this.vV1 = i.ElementMax, this.Sbu = i.CardMaxLimit, this.fqt = i.ShopItemId, this.mMo = i.ShopId, t.h5n === Protocol_1.Aki.Protocol.uks.Proto_PhantomBattle ? t.cg1 : t.xNm);
         i && (t.h5n === Protocol_1.Aki.Protocol.uks.Proto_PhantomBattleRecord && this.SetIfFirstOpen(!1), this.CSu = MathUtils_1.MathUtils.LongToNumber(i.rSu ?? 0) * TimeUtil_1.TimeUtil.Millisecond, (t = i.ug1) && this.UpdateChallengeInfoList(t), (t = i.gg1) && this.UpdateCardList(t), e = i.Cg1, t && this.UpdateCardReward(e), (e = i.mg1) && this.UpdateBadgeList(e), e = i.fg1, t && this.UpdateBadgeReward(e), (t = i.vg1) && this.UpdateProtocolDeckInfoList(t), (e = i.dg1) && this.UpdateMasterInfo(e), (t = i.pg1) && this.UpdateRoleInfo(t), (e = i.E$s) && this.UpdateTaskInfo(e), this.ZVu())
@@ -30,17 +30,17 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateChallengeInfoById(t, e, i, s) {
         var n = this.C81.get(t);
-        n ? (n.K6n !== e && e && (this.SPf.add(t), this.W7g.add(ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t).MapId)), n.K6n = e, n.Sg1 = i, n.VCf = s, ModelManager_1.ModelManager.PhantomArenaModel.SaveChallengeUnlockRedDotById(t, e), ModelManager_1.ModelManager.PhantomArenaModel.SaveMapUnlockRedDotById(ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t).MapId, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaChallengeUpdate)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 75, "挑战进度更新失败，此挑战未初始化", ["ChallengeId", t])
+        n ? (n.K6n !== e && e && (this.MPf.add(t), this.G$g.add(ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t).MapId)), n.K6n = e, n.Sg1 = i, n.lpf = s, ModelManager_1.ModelManager.PhantomArenaModel.SaveChallengeUnlockRedDotById(t, e), ModelManager_1.ModelManager.PhantomArenaModel.SaveMapUnlockRedDotById(ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t).MapId, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaChallengeUpdate)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 75, "挑战进度更新失败，此挑战未初始化", ["ChallengeId", t])
     }
     UpdateChallengeInfoList(t) {
-        this.C81.clear(), this._Ig.clear(), this.uIg.length = 0;
+        this.C81.clear(), this.uIg.clear(), this.cIg.length = 0;
         for (const n of t) {
             var i = n.yg1,
                 s = (this.C81.set(i, n), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(i));
             if (s.IsShowEntrance) {
-                let t = this._Ig.get(s.MapId),
-                    e = (t || (t = new Map, this._Ig.set(s.MapId, t)), t.get(s.Difficult));
-                e || (e = [], t.set(s.Difficult, e)), e.push(i), this.uIg.push(i), ModelManager_1.ModelManager.PhantomArenaModel.SaveChallengeUnlockRedDotById(i, n.K6n), ModelManager_1.ModelManager.PhantomArenaModel.SaveMapUnlockRedDotById(s.MapId, n.K6n), n.K6n && this.W7g.add(s.MapId)
+                let t = this.uIg.get(s.MapId),
+                    e = (t || (t = new Map, this.uIg.set(s.MapId, t)), t.get(s.Difficult));
+                e || (e = [], t.set(s.Difficult, e)), e.push(i), this.cIg.push(i), ModelManager_1.ModelManager.PhantomArenaModel.SaveChallengeUnlockRedDotById(i, n.K6n), ModelManager_1.ModelManager.PhantomArenaModel.SaveMapUnlockRedDotById(s.MapId, n.K6n), n.K6n && this.G$g.add(s.MapId)
             }
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaChallengeUpdate)
@@ -198,10 +198,10 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData {
         return this.C81.get(t)
     }
     GetDifficultChallengeIdsMap(t) {
-        return this._Ig.get(t)
+        return this.uIg.get(t)
     }
     GetAllChallengeIds() {
-        return this.uIg
+        return this.cIg
     }
     GetFinishedChallengeCount() {
         let t = 0;
@@ -213,7 +213,7 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData {
         return e < TimeUtil_1.TimeUtil.GetServerTime() ? [!1, ""] : [!0, ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e, t ?? "{0}") ?? ""]
     }
     GetCurrentUnlockChallengeIds() {
-        return this.SPf
+        return this.MPf
     }
     UpdateRoleInfo(t) {
         for (const e of t) this.Gdo.set(e.xg1, e);

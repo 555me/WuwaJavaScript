@@ -26,10 +26,10 @@ class AchievementController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, AchievementController.obe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleViewActiveSequenceFinish, this.rbe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(16481, AchievementController.nbe), Net_1.Net.Register(20674, AchievementController.sbe), Net_1.Net.Register(17865, AchievementController.abe), Net_1.Net.Register(26859, AchievementController.yth)
+        Net_1.Net.Register(22811, AchievementController.nbe), Net_1.Net.Register(29819, AchievementController.sbe), Net_1.Net.Register(22959, AchievementController.abe), Net_1.Net.Register(29056, AchievementController.yth)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16481), Net_1.Net.UnRegister(20674), Net_1.Net.UnRegister(17865), Net_1.Net.UnRegister(26859)
+        Net_1.Net.UnRegister(22811), Net_1.Net.UnRegister(29819), Net_1.Net.UnRegister(22959), Net_1.Net.UnRegister(29056)
     }
     static OpenAchievementMainView() {
         UiManager_1.UiManager.OpenView("AchievementMainView")
@@ -43,25 +43,25 @@ class AchievementController extends ControllerBase_1.ControllerBase {
     }
     static async RequestUpdateAchievementInfo() {
         var e = new Protocol_1.Aki.Protocol.kg_,
-            e = await Net_1.Net.CallAsync(18057, e);
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17052) : ModelManager_1.ModelManager.AchievementModel.PhraseUpdateData(e)
+            e = await Net_1.Net.CallAsync(16039, e);
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29714) : ModelManager_1.ModelManager.AchievementModel.PhraseUpdateData(e)
     }
     static RequestGetAchievementReward(e, t) {
         var r = new Protocol_1.Aki.Protocol.o$n;
-        r.s5n = t, r.x6n = e, Net_1.Net.Call(27185, r, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23432)
+        r.s5n = t, r.x6n = e, Net_1.Net.Call(22842, r, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20289)
         })
     }
     static RequestGetMultiAchievementReward(e, t) {
         var r = new Protocol_1.Aki.Protocol.a8u;
-        r.T8u = e, r.b8u = t, Net_1.Net.Call(27304, r, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16526)
+        r.T8u = e, r.b8u = t, Net_1.Net.Call(23072, r, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28442)
         })
     }
     static RequestAchievementFinish(e) {
         var t = new Protocol_1.Aki.Protocol.l$n;
-        t.s5n = e, Net_1.Net.Call(21586, t, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20190)
+        t.s5n = e, Net_1.Net.Call(26756, t, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29261)
         })
     }
     static hbe(e) {
@@ -80,7 +80,7 @@ class AchievementController extends ControllerBase_1.ControllerBase {
 }
 exports.AchievementController = AchievementController, (_a = AchievementController).Wq_ = !0, AchievementController.obe = async () => {
     var e = new Protocol_1.Aki.Protocol.i$n,
-        e = await Net_1.Net.CallAsync(26501, e);
+        e = await Net_1.Net.CallAsync(18303, e);
     ModelManager_1.ModelManager.AchievementModel.PhraseBaseData(e), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncAchievementFinish, ModelManager_1.ModelManager.AchievementModel.GetCategoryIdList(), ModelManager_1.ModelManager.AchievementModel.GetGroupDataList(), ModelManager_1.ModelManager.AchievementModel.GetAchievementDataList(), e.oS_, e.nS_)
 }, AchievementController.nbe = e => {
     AchievementController.hbe(e.uvs)

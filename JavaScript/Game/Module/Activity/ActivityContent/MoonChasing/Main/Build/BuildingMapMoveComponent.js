@@ -23,7 +23,7 @@ const puerts_1 = require("puerts"),
     DRAG_TWEEN_TIME = .8;
 class BuildingMapMoveComponent {
     constructor(t, i = !0, s = !0, h = !1) {
-        this.xFo = 0, this.IsDragging = !1, this.IsTweening = !1, this.TCa = void 0, this.uGo = void 0, this.KMf = void 0, this.XMf = void 0, this.YMf = Vector2D_1.Vector2D.Create(), this.zMf = Vector_1.Vector.Create(), this.JMf = Vector_1.Vector.Create(), this.LCa = Vector2D_1.Vector2D.Create(), this.DCa = Vector2D_1.Vector2D.Create(), this.ScaleStep = .05, this.MapScaleSafeArea = {
+        this.xFo = 0, this.IsDragging = !1, this.IsTweening = !1, this.TCa = void 0, this.uGo = void 0, this.hEf = void 0, this.lEf = void 0, this._Ef = Vector2D_1.Vector2D.Create(), this.uEf = Vector_1.Vector.Create(), this.cEf = Vector_1.Vector.Create(), this.LCa = Vector2D_1.Vector2D.Create(), this.DCa = Vector2D_1.Vector2D.Create(), this.ScaleStep = .05, this.MapScaleSafeArea = {
             Min: 0,
             Max: 0
         }, this.HCa = 1, this.PYe = Vector2D_1.Vector2D.Create(), this.ACa = Vector2D_1.Vector2D.Create(), this.RCa = {
@@ -51,8 +51,8 @@ class BuildingMapMoveComponent {
             0 !== t && (this.Yjs.Reset(), this.Yjs.AdditionEqual(this.Zjs()), t = t * this.ScaleStep, this.SetScale(this.HCa + t, 0))
         }, this.YFo = t => {
             this.Jjs.SetAnchorOffset(t)
-        }, this.ZMf = t => {
-            this.YMf.Set(t.Y, t.Z), this.SetScale(t.X, 4, this.YMf)
+        }, this.dEf = t => {
+            this._Ef.Set(t.Y, t.Z), this.SetScale(t.X, 4, this._Ef)
         }, this.dUa = (t, i) => {
             this.Q_t.FromUeVector2D(this.Jjs.GetAnchorOffset()), this.Q_t.X = this.Q_t.X - t, this.Q_t.Y = this.Q_t.Y - i, this.wCa(this.Q_t, 1)
         }, this.eWs = Vector2D_1.Vector2D.Create(), this.wFo = new Map, this.Eqt = (t, i) => {
@@ -74,13 +74,13 @@ class BuildingMapMoveComponent {
         return this.IsDragging
     }
     Fq() {
-        this.bCa(), this.eEf(), this.oRn(), this.nRn(), this.qCa(), this.rRn()
+        this.bCa(), this.mEf(), this.oRn(), this.nRn(), this.qCa(), this.rRn()
     }
     bCa() {
         this.uGo = (0, puerts_1.toManualReleaseDelegate)(this.YFo)
     }
-    eEf() {
-        this.XMf = (0, puerts_1.toManualReleaseDelegate)(this.ZMf)
+    mEf() {
+        this.lEf = (0, puerts_1.toManualReleaseDelegate)(this.dEf)
     }
     oRn() {
         this.PYe.X = UiLayer_1.UiLayer.UiRootItem.GetWidth(), this.PYe.Y = UiLayer_1.UiLayer.UiRootItem.GetHeight();
@@ -154,7 +154,7 @@ class BuildingMapMoveComponent {
         this.TCa && (this.TCa.Kill(), this.TCa = void 0)
     }
     VCa() {
-        this.KMf && (this.KMf.Kill(), this.KMf = void 0)
+        this.hEf && (this.hEf.Kill(), this.hEf = void 0)
     }
     OCa(t, i = 0, s = TWEEN_TIME) {
         this.sRn(t), this.IsTweening = !0, this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.uGo, this.Jjs.GetAnchorOffset(), t.ToUeVector2D(!0), s, 0, i), this.TCa.OnCompleteCallBack.Bind(() => {
@@ -169,12 +169,12 @@ class BuildingMapMoveComponent {
     }
     ScaleToTarget(t, i, s = 0, h = TWEEN_TIME, e = 0, r) {
         let o = t;
-        1 === e ? o = this.MapScale > t ? this.MapScale : t : 2 === e && (o = this.MapScale < t ? this.MapScale : t), 0 !== h ? this.tEf(o, i, s, h) : (this.YMf.Set(i[0], i[1]), this.SetScale(t, 4, this.YMf)), r?.()
+        1 === e ? o = this.MapScale > t ? this.MapScale : t : 2 === e && (o = this.MapScale < t ? this.MapScale : t), 0 !== h ? this.fEf(o, i, s, h) : (this._Ef.Set(i[0], i[1]), this.SetScale(t, 4, this._Ef)), r?.()
     }
-    tEf(t, i, s = 0, h = TWEEN_TIME) {
+    fEf(t, i, s = 0, h = TWEEN_TIME) {
         this.IsTweening = !0, this.VCa();
         var e = this.Jjs.GetAnchorOffset();
-        this.zMf.Set(this.HCa, -e.X / this.HCa, -e.Y / this.HCa), this.JMf.Set(t, i[0], i[1]), this.KMf = UE.LTweenBPLibrary.Vector3To(GlobalData_1.GlobalData.World, this.XMf, this.zMf.ToUeVectorOld(), this.JMf.ToUeVectorOld(), h, 0, s), this.KMf.OnCompleteCallBack.Bind(() => {
+        this.uEf.Set(this.HCa, -e.X / this.HCa, -e.Y / this.HCa), this.cEf.Set(t, i[0], i[1]), this.hEf = UE.LTweenBPLibrary.Vector3To(GlobalData_1.GlobalData.World, this.lEf, this.uEf.ToUeVectorOld(), this.cEf.ToUeVectorOld(), h, 0, s), this.hEf.OnCompleteCallBack.Bind(() => {
             this.IsTweening = !1
         })
     }
@@ -198,7 +198,7 @@ class BuildingMapMoveComponent {
         this.ACa.X = t, this.ACa.Y = i
     }
     Destroy() {
-        this.xCa(), this.VCa(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo), (0, puerts_1.releaseManualReleaseDelegate)(this.ZMf)
+        this.xCa(), this.VCa(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo), (0, puerts_1.releaseManualReleaseDelegate)(this.dEf)
     }
     AddGamepadEvent() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GamepadMoveOverScreen, this.dUa)

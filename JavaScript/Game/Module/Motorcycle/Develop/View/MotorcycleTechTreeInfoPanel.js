@@ -25,7 +25,7 @@ const UE = require("ue"),
     TAG_BG_ALPHA = .3;
 class MotorcycleTechTreeInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PRr = void 0, this.ucc = void 0, this.uVd = void 0, this.wNo = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.Hea = void 0, this.UDf = () => {
+        super(...arguments), this.PRr = void 0, this.ucc = void 0, this.uVd = void 0, this.wNo = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.Hea = void 0, this.xDf = () => {
             if (this.PRr) {
                 var t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(this.PRr.NodeId);
                 if (t) {
@@ -43,12 +43,12 @@ class MotorcycleTechTreeInfoPanel extends UiPanelBase_1.UiPanelBase {
                 }
             }
         }, this.tWt = () => {
-            this.PRr && (ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(this.PRr) ? this.BAg || ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechLevelUp(this.PRr.NodeId) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectMotorDevelopTab, "MotorcycleTaskTabView"))
+            this.PRr && (ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(this.PRr) ? this.NAg || ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.RequestMotorTechLevelUp(this.PRr.NodeId) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectMotorDevelopTab, "MotorcycleTaskTabView"))
         }, this.dpt = () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MotorcycleDevelopDefine_1.MOTORCYCLE_DEVELOP_HELP_TECHTREE)
         }
     }
-    get BAg() {
+    get NAg() {
         return ModelManager_1.ModelManager.MotorcycleDevelopModel.IsSwitchTechTreePlayerLocked()
     }
     OnRegisterComponent() {
@@ -69,7 +69,7 @@ class MotorcycleTechTreeInfoPanel extends UiPanelBase_1.UiPanelBase {
             [13, UE.UIItem],
             [14, UE.UIExtendToggle]
         ], this.BtnBindInfo = [
-            [14, this.UDf]
+            [14, this.xDf]
         ]
     }
     async OnBeforeStartAsync() {

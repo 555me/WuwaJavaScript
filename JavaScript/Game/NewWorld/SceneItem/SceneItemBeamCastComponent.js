@@ -55,7 +55,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
             i && i.Id === this.Entity.Id || (t ? (this.Tmn.add(e), i && e === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTrigger() && this.m$m(i)) : this.Tmn.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[BeamCastComp] OnActorOverlapCallback", ["isEnter", t], ["actor", e.GetName()]), this.Gmn(), 1 === this.n$m && this.W4a())
         }, this.f$m = () => {
             var t, e = ActorSystem_1.ActorSystem.Get(UE.BP_BasePathLine_C.StaticClass(), this.Hte.Owner.D_GetTransform());
-            e?.IsValid() ? (((t = this.a$m[this.h$m]).BeamSplineActor = e).K2_AttachToActor(this.Hte.Owner, void 0, 2, 2, 2, !1), e.D_K2_SetActorRelativeLocation(t.BeamStartPosRel.ToUeVector(), !1, void 0, !1), (e = e.GetComponentByClass(UE.SplineComponent.StaticClass())).ClearSplinePoints(), e.D_SetSplinePoints(this.bmn, 0, !0), t.BeamSplineComp = e, this.jDg(this.h$m), this.h$m++, this.h$m >= this.n$m && this.l$m && (TimerSystem_1.TimerSystem.Remove(this.l$m), this.l$m = void 0, this.c$m) && this.g$m()) : this.C$m("[BeamCastComp] BeamSplineActor创建失败")
+            e?.IsValid() ? (((t = this.a$m[this.h$m]).BeamSplineActor = e).K2_AttachToActor(this.Hte.Owner, void 0, 2, 2, 2, !1), e.D_K2_SetActorRelativeLocation(t.BeamStartPosRel.ToUeVector(), !1, void 0, !1), (e = e.GetComponentByClass(UE.SplineComponent.StaticClass())).ClearSplinePoints(), e.D_SetSplinePoints(this.bmn, 0, !0), t.BeamSplineComp = e, this.YDg(this.h$m), this.h$m++, this.h$m >= this.n$m && this.l$m && (TimerSystem_1.TimerSystem.Remove(this.l$m), this.l$m = void 0, this.c$m) && this.g$m()) : this.C$m("[BeamCastComp] BeamSplineActor创建失败")
         }, this.u$l = (t, e, i, s) => {
             this.d$m?.has(s) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[BeamCastComp] TraceHitResultHandle 处理异步Trace结果", ["frame", i], ["index", s], ["hitResult", e.HitResult], ["isHit", t]), i = this.d$m.get(s)[0], this.Kmn(e, i), e.ClearCacheData(), this.d$m?.delete(s))
         }
@@ -81,7 +81,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         return this.bmn = UE.NewArray(UE.VectorDouble), this.bmn.Add(e.ToUeVector()), this.bmn.Add(i.ToUeVector()), this.c$l = (0, puerts_1.toManualReleaseDelegate)(this.u$l), this.d$m = new Map, !0
     }
     OnStart() {
-        return this.vtn = this.Entity.GetComponent(91), this.mBe = this.Entity.GetComponent(144), this.Hte = this.Entity.GetComponent(214), this.Lie = this.Entity.GetComponent(208), this.vtn && this.mBe && this.Hte && this.Lie ? (this.Tmn = new Set, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] 组件缺失", ["PbDataId", this.EIe?.GetPbDataId()], ["RangeComponent", !!this.vtn], ["SceneItemStateComponent", !!this.mBe], ["SceneItemActorComponent", !!this.Hte], ["EntityCommonTagComponent", !!this.Lie]), !1)
+        return this.vtn = this.Entity.GetComponent(91), this.mBe = this.Entity.GetComponent(144), this.Hte = this.Entity.GetComponent(215), this.Lie = this.Entity.GetComponent(209), this.vtn && this.mBe && this.Hte && this.Lie ? (this.Tmn = new Set, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] 组件缺失", ["PbDataId", this.EIe?.GetPbDataId()], ["RangeComponent", !!this.vtn], ["SceneItemStateComponent", !!this.mBe], ["SceneItemActorComponent", !!this.Hte], ["EntityCommonTagComponent", !!this.Lie]), !1)
     }
     OnActivate() {
         this.Omn("[BeamCastComp] 初始停止Tick");
@@ -176,7 +176,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         let e = 0;
         for (const i of this.a$m) this.Kmn(void 0, e, t ? i.BeamLen : 0, !0), i.BeamEffectHandle && EffectSystem_1.EffectSystem.IsValid(i.BeamEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(i.BeamEffectHandle, "[BeamCastComp.StopBeam]", !t), i.StartEffectHandle && EffectSystem_1.EffectSystem.IsValid(i.StartEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(i.StartEffectHandle, "[BeamCastComp.StopBeam]", !t), i.StartEffectHandle = void 0, i.BeamEffectHandle = void 0, e++
     }
-    jDg(t) {
+    YDg(t) {
         var e, i, s, h;
         !this.Hte?.Owner || !(e = this.Lo.StartEffectPath) || (t = this.a$m[t]).StartEffectHandle && EffectSystem_1.EffectSystem.IsValid(t.StartEffectHandle) || (h = (i = this.Hte.ActorTransform).TransformPosition(t.TraceStartRel.ToUeVector()), s = i.TransformPosition(t.TraceEndRel.ToUeVector()), s = Vector_1.Vector.Create(s.op_Subtraction(h)), s = MathUtils_1.MathUtils.GetAngleByVectorDot(Vector_1.Vector.LeftVectorProxy, s), s = new UE.Rotator(0, s, 0), s = new UE.TransformDouble(s, h, i.GetScale3D()), h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, s, e, "[BeamCastComp.UpdateHitEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(h) ? (EffectSystem_1.EffectSystem.SetTimeScale(h, this.nxe), EffectSystem_1.EffectSystem.GetEffectActor(h).K2_AttachToActor(this.Hte.Owner, void 0, 1, 1, 1, !1), t.StartEffectHandle = h) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] HitEffect创建失败", ["PbDataId", this.EIe?.GetPbDataId()]))
     }
@@ -238,7 +238,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
     }
     m$m(t) {
         var e;
-        this.Lo?.TriggerActions?.length && Global_1.Global.BaseCharacter?.EntityId === t.Id && ((e = Protocol_1.Aki.Protocol.l2m.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "玩家接触光线，发送触发行为请求", ["实体Id", this.Entity.Id], ["进入光线角色实体Id", t.Id], ["实体CreatureDataId", this.EIe.GetCreatureDataId()]), Net_1.Net.Call(16435, e, t => {
+        this.Lo?.TriggerActions?.length && Global_1.Global.BaseCharacter?.EntityId === t.Id && ((e = Protocol_1.Aki.Protocol.l2m.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "玩家接触光线，发送触发行为请求", ["实体Id", this.Entity.Id], ["进入光线角色实体Id", t.Id], ["实体CreatureDataId", this.EIe.GetCreatureDataId()]), Net_1.Net.Call(24e3, e, t => {
             t && (t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "玩家接触光线，收到触发行为请求的答复，请求失败", ["实体Id", this.Entity.Id], ["错误码", t.Cvs]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "玩家接触光线，收到触发行为请求的答复，请求成功", ["实体Id", this.Entity.Id]))
         }))
     }
@@ -249,5 +249,5 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         this.Tmn && this.Tmn.clear(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn)
     }
 };
-SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(227)], SceneItemBeamCastComponent), exports.SceneItemBeamCastComponent = SceneItemBeamCastComponent;
+SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(228)], SceneItemBeamCastComponent), exports.SceneItemBeamCastComponent = SceneItemBeamCastComponent;
 //# sourceMappingURL=SceneItemBeamCastComponent.js.map

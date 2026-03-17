@@ -15,13 +15,13 @@ const UE = require("ue"),
     TrackDefine_1 = require("../../Track/TrackDefine");
 class DeadEyeTargetItem extends CommonMarkItem_1.CommonMarkItem {
     constructor(e, t, i) {
-        super(e), this.AimRange = t, this.TargetEntity = i, this.cie = Rotator_1.Rotator.Create(), this.szm = !1, this.Ocm = !1, this.MQf = void 0, this.EQf = void 0, this.lzm = void 0
+        super(e), this.AimRange = t, this.TargetEntity = i, this.cie = Rotator_1.Rotator.Create(), this.szm = !1, this.Ocm = !1, this.EQf = void 0, this.IQf = void 0, this.lzm = void 0
     }
     get IsLocked() {
         return this.Ocm
     }
     set IsLocked(e) {
-        this.Ocm = e, this.Yhf(e)
+        this.Ocm = e, this.ulf(e)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,8 +36,8 @@ class DeadEyeTargetItem extends CommonMarkItem_1.CommonMarkItem {
     }
     OnStart() {
         var e = this.GetItem(1),
-            e = (this.EQf = new LevelSequencePlayer_1.LevelSequencePlayer(e), this.GetItem(2)),
-            e = (this.MQf = new LevelSequencePlayer_1.LevelSequencePlayer(e), this.GetItem(4));
+            e = (this.IQf = new LevelSequencePlayer_1.LevelSequencePlayer(e), this.GetItem(2)),
+            e = (this.EQf = new LevelSequencePlayer_1.LevelSequencePlayer(e), this.GetItem(4));
         this.lzm = new LevelSequencePlayer_1.LevelSequencePlayer(e), this.UpdatePositionAndRotation(), this.IsLocked = !1
     }
     OnAfterShow() {
@@ -45,7 +45,7 @@ class DeadEyeTargetItem extends CommonMarkItem_1.CommonMarkItem {
     }
     async OnBeforeHideAsync() {
         var e = new CustomPromise_1.CustomPromise;
-        this.IsLocked ? await this.MQf?.PlaySequenceAsync("Close", e) : await this.EQf?.PlaySequenceAsync("Close", e)
+        this.IsLocked ? await this.EQf?.PlaySequenceAsync("Close", e) : await this.IQf?.PlaySequenceAsync("Close", e)
     }
     OnBeforeDestroy() {}
     OnTick(e) {
@@ -53,7 +53,7 @@ class DeadEyeTargetItem extends CommonMarkItem_1.CommonMarkItem {
     }
     async PlayClickSequence() {
         var e = new CustomPromise_1.CustomPromise;
-        await this.MQf?.PlaySequenceAsync("Click", e)
+        await this.EQf?.PlaySequenceAsync("Click", e)
     }
     OnScreenPositionChanged(e) {
         var t = this.GetItem(4);
@@ -62,7 +62,7 @@ class DeadEyeTargetItem extends CommonMarkItem_1.CommonMarkItem {
     InRangeStateChanged(e, t = !1) {
         var i = this.GetItem(3),
             s = this.GetItem(4);
-        i?.SetUIActive(e), s?.SetUIActive(!e && !this.IsLocked), this.GetActive() && !this.IsHideOrHiding && (e ? (this.IsLocked ? this.MQf?.PlayLevelSequenceByName(t ? "Start" : "ShowView") : this.EQf?.PlayLevelSequenceByName("Start"), this.lzm?.PlayLevelSequenceByName("Close")) : ((this.IsLocked ? this.MQf : this.EQf)?.PlayLevelSequenceByName("Close"), this.lzm?.PlayLevelSequenceByName("Start")))
+        i?.SetUIActive(e), s?.SetUIActive(!e && !this.IsLocked), this.GetActive() && !this.IsHideOrHiding && (e ? (this.IsLocked ? this.EQf?.PlayLevelSequenceByName(t ? "Start" : "ShowView") : this.IQf?.PlayLevelSequenceByName("Start"), this.lzm?.PlayLevelSequenceByName("Close")) : ((this.IsLocked ? this.EQf : this.IQf)?.PlayLevelSequenceByName("Close"), this.lzm?.PlayLevelSequenceByName("Start")))
     }
     Czm(e) {
         this.szm = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeadEyeModeTargetPointCanLockStateChange, this.szm), this.m7c()
@@ -73,9 +73,9 @@ class DeadEyeTargetItem extends CommonMarkItem_1.CommonMarkItem {
         return e.X >= -t && e.X <= t && e.Y >= -i && e.Y <= i
     }
     m7c() {
-        this.IsLocked || (ModelManager_1.ModelManager.DeadEyeModeModel.CheckEnergyEnoughLockTarget() ? (this.IsLocked = !0, this.TargetEntity && ModelManager_1.ModelManager.DeadEyeModeModel.RecordLockedTarget(this.TargetEntity), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 18, "死眼跳台目标被锁定"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked), this.MQf?.PlayLevelSequenceByName("Start")) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 18, "当前能量不足以再射一发子弹"))
+        this.IsLocked || (ModelManager_1.ModelManager.DeadEyeModeModel.CheckEnergyEnoughLockTarget() ? (this.IsLocked = !0, this.TargetEntity && ModelManager_1.ModelManager.DeadEyeModeModel.RecordLockedTarget(this.TargetEntity), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 18, "死眼跳台目标被锁定"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked), this.EQf?.PlayLevelSequenceByName("Start")) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 18, "当前能量不足以再射一发子弹"))
     }
-    Yhf(e) {
+    ulf(e) {
         this.GetItem(1)?.SetUIActive(!e), this.GetItem(2)?.SetUIActive(e), this.GetItem(6)?.SetUIActive(e), this.GetItem(5)?.SetUIActive(!e), e && this.TargetEntity && ControllerHolder_1.ControllerHolder.DeadEyeModeController.EnableSingleEntityHighlight(this.TargetEntity, 2)
     }
 }

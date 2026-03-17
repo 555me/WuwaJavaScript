@@ -8,7 +8,7 @@ const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager");
 class InputLayerHelper {
     constructor() {
-        this.Bhh = void 0, this.nhf = 0, this.vq = !1, this.xie = () => {
+        this.Bhh = void 0, this.yhf = 0, this.vq = !1, this.xie = () => {
             this._rl()
         }, this.M6l = e => {
             this._rl()
@@ -36,9 +36,9 @@ class InputLayerHelper {
             if (this.vq) {
                 var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
                 let e = t?.Id;
-                t = t?.Entity?.CheckGetComponent(242);
-                (e = (e = t && t.VehicleEntity?.Valid ? t.VehicleEntity?.Id : e) ?? 0) !== this.nhf && (this.nhf = e, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh), e) && ControllerHolder_1.ControllerHolder.InputController.AddInputLayer(e, this.Bhh)
-            } else 0 !== this.nhf && (this.nhf = 0, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh))
+                t = t?.Entity?.CheckGetComponent(243);
+                (e = (e = t && t.VehicleEntity?.Valid ? t.VehicleEntity?.Id : e) ?? 0) !== this.yhf && (this.yhf = e, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh), e) && ControllerHolder_1.ControllerHolder.InputController.AddInputLayer(e, this.Bhh)
+            } else 0 !== this.yhf && (this.yhf = 0, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh))
     }
 }
 exports.InputLayerHelper = InputLayerHelper;

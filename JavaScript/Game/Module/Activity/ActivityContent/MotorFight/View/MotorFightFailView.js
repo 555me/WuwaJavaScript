@@ -11,9 +11,9 @@ const UE = require("ue"),
     FAIL_TEXT_COLOR = "F08086FF";
 class MotorFightFailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ButtonMap = void 0, this.nbf = () => {
+        super(...arguments), this.ButtonMap = void 0, this.cbf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.ReChallengeMotorFightDungeon()
-        }, this.sbf = () => {
+        }, this.dbf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.LeaveInstanceDungeon()
         }
     }
@@ -36,8 +36,8 @@ class MotorFightFailView extends UiViewBase_1.UiViewBase {
     }
     async ZFe() {
         this.GetItem(5)?.SetUIActive(!1);
-        var i = this.i3e(this.GetItem(5), 0, this.sbf),
-            t = this.i3e(this.GetItem(5), 1, this.nbf),
+        var i = this.i3e(this.GetItem(5), 0, this.dbf),
+            t = this.i3e(this.GetItem(5), 1, this.cbf),
             i = (await Promise.all([i, t]), this.ButtonMap.get(0)),
             t = this.ButtonMap.get(1);
         i.SetBtnText("Leave"), t.SetBtnText("ChallengeAgain")

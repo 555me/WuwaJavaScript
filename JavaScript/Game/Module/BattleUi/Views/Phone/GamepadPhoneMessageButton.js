@@ -8,7 +8,7 @@ const UE = require("ue"),
     PhoneMessageButtonHelper_1 = require("../../../PhoneMessage/View/PhoneMessageButtonHelper");
 class GamepadPhoneMessageButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Nug = void 0, this.Fr = () => {
+        super(...arguments), this.Vug = void 0, this.Fr = () => {
             PhoneMsgController_1.PhoneMsgController.OpenAndJumpShowTipShortMessage(1, 1)
         }
     }
@@ -27,27 +27,27 @@ class GamepadPhoneMessageButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(1).SetUIActive(!1), this.Nug = new PhoneMessageButtonHelper_1.PhoneMessageButtonHelper(this.RootItem, this.RootActor, this.GetItem(1), this.GetSprite(2), this.GetItem(4), this.GetTexture(5), this.GetItem(6), this.GetUiNiagara(7), (e, s) => {
+        this.GetItem(1).SetUIActive(!1), this.Vug = new PhoneMessageButtonHelper_1.PhoneMessageButtonHelper(this.RootItem, this.RootActor, this.GetItem(1), this.GetSprite(2), this.GetItem(4), this.GetTexture(5), this.GetItem(6), this.GetUiNiagara(7), (e, s) => {
             this.SetTextureByPath(e, s)
-        }), this.Nug.Init()
+        }), this.Vug.Init()
     }
     OnShowGamepadTopPanel() {
-        this.Nug?.OnShowBattleChildView()
+        this.Vug?.OnShowBattleChildView()
     }
     OnHideGamepadTopPanel() {
-        this.Nug?.OnHideBattleChildView()
+        this.Vug?.OnHideBattleChildView()
     }
     OnBeforeDestroy() {
-        super.OnBeforeDestroy(), this.Nug?.Clear()
+        super.OnBeforeDestroy(), this.Vug?.Clear()
     }
     CheckAndPlayPhoneSequence() {
-        this.Nug?.CheckAndPlayPhoneSequence()
+        this.Vug?.CheckAndPlayPhoneSequence()
     }
     PopShowHeadIcon() {
-        this.Nug?.PopShowHeadIcon()
+        this.Vug?.PopShowHeadIcon()
     }
     HideHeadIcon() {
-        this.Nug?.HideHeadIcon()
+        this.Vug?.HideHeadIcon()
     }
 }
 exports.GamepadPhoneMessageButton = GamepadPhoneMessageButton;

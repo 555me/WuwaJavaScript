@@ -56,7 +56,7 @@ class GamepadController extends ControllerBase_1.ControllerBase {
             return a && t ? 2 : a ? 0 : t ? 1 : void 0
         }
     }
-    static tMg(e) {
+    static eMg(e) {
         var r = InputSettings_1.InputSettings.GetAxisMappings(e);
         if (!(r.Num() <= 0)) {
             let a = !1,
@@ -69,12 +69,12 @@ class GamepadController extends ControllerBase_1.ControllerBase {
             return a && t ? 2 : a ? 0 : t ? 1 : void 0
         }
     }
-    static iMg(e, a) {
-        if (Info_1.Info.IsInGamepad()) return a ? this.tMg(e) : this.z_d(e)
+    static tMg(e, a) {
+        if (Info_1.Info.IsInGamepad()) return a ? this.eMg(e) : this.z_d(e)
     }
     static TryAddFeedbackReason(e, a) {
         var t, a = ConfigManager_1.ConfigManager.GamepadConfig?.GetPsFeedbackReason(a);
-        a && (void 0 === (t = this.iMg(a.ActionName, a.IsAxis)) ? this.RemoveFeedbackReason(e) : this.J_d(e, t, a.FeedbackPath))
+        a && (void 0 === (t = this.tMg(a.ActionName, a.IsAxis)) ? this.RemoveFeedbackReason(e) : this.J_d(e, t, a.FeedbackPath))
     }
     static J_d(e, a, t) {
         this.Y_d.AddFeedbackReason(e, a, t), this.X_d()
@@ -108,38 +108,29 @@ class GamepadController extends ControllerBase_1.ControllerBase {
                 case "Attenuated":
                     s.Tag = FNameUtil_1.FNameUtil.GetDynamicFName(LEVELEVENT_GAMEPAD_SHAKE);
                     var t = e.GamepadShakeConfig.CenterEntity,
-                        r = await this.QCg(e.GamepadShakeConfig.ForceFeedbackAttenuation);
-                    if (r)
-                        if (e.GamepadShakeConfig.IsFollowEntityMovement) {
-                            var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-                            if (!o || !o.Valid || !o.Entity?.Valid) {
-                                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到想要跟随的实体", ["pbDataId", t]);
-                                break
-                            }
+                        r = await this.WCg(e.GamepadShakeConfig.ForceFeedbackAttenuation);
+                    if (r) {
+                        var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
+                        if (o && o.Valid && o.Entity?.Valid) {
                             o = o.Entity.GetComponent(1);
-                            if (!o || !o.Owner) {
-                                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到Attach的Actor", ["pbDataId", t]);
-                                break
-                            }
-                            s.FeedbackComponent = UE.GameplayStatics.D_SpawnForceFeedbackAttached(s.GamepadShakeAsset, o.Owner.RootComponent, FNameUtil_1.FNameUtil.NONE, o.ActorLocation, o.ActorRotation, 1, !0, e.GamepadShakeConfig.IsLoop, 1, 0, r, !0), TimerSystem_1.TimerSystem.Delay(() => {
+                            o && o.Owner ? (s.FeedbackComponent = UE.GameplayStatics.D_SpawnForceFeedbackAttached(s.GamepadShakeAsset, o.Owner.RootComponent, FNameUtil_1.FNameUtil.NONE, o.ActorLocation, o.ActorRotation, 1, !0, e.GamepadShakeConfig.IsLoop, 1, 0, r, !0), TimerSystem_1.TimerSystem.Delay(() => {
                                 s.FeedbackComponent?.Stop()
-                            }, 1e3 * e.GamepadShakeConfig.Duration)
-                        } else {
+                            }, 1e3 * e.GamepadShakeConfig.Duration)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到Attach的Actor", ["pbDataId", t])
+                        } else if (e.GamepadShakeConfig.IsFollowEntityMovement) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到想要跟随的实体", ["pbDataId", t]);
+                        else {
                             o = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(t);
-                            if (!o || !o.Transform) {
-                                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到实体配置", ["pbDataId", t]);
-                                break
-                            }
-                            if (s.FeedbackComponent = UE.GameplayStatics.D_SpawnForceFeedbackAtLocation(GlobalData_1.GlobalData.World, s.GamepadShakeAsset, Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, e.GamepadShakeConfig.IsLoop, 1, 0, r, !0), !s.FeedbackComponent?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake，创建FeedbackComponent失败", ["pbDataId", t]));
-                            var i, r = new UE.TransformDouble(new UE.VectorDouble(o.Transform.Pos.X ?? 0, o.Transform.Pos.Y ?? 0, o.Transform.Pos.Z ?? 0));
-                            o.Transform.Rot && ((i = Rotator_1.Rotator.Create()).Set(o.Transform.Rot?.Y ?? 0, o.Transform.Rot?.Z ?? 0, o.Transform.Rot?.X ?? 0), r.SetRotation(new UE.Quat(i.ToUeRotator())));
-                            const _ = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), r);
-                            if (!_) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake，创建Actor失败", ["pbDataId", t]));
-                            _.GetComponentByClass(UE.SceneComponent.StaticClass()) || _.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), _.D_K2_SetActorTransform(r, !1, void 0, !0), s.FeedbackComponent.K2_AttachToComponent(_.RootComponent, FNameUtil_1.FNameUtil.NONE, 2, 2, 2, !0), GlobalData_1.GlobalData.IsPlayInEditor && _.SetActorLabel("GamepadShakeAttenuatedActor_" + ++GamepadController.Fkg), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake，触发了不跟随实体移动的距离衰减震动", ["pbDataId", t], ["ActorName", _.GetActorLabel()], ["ComponentRelativeLocation", s.FeedbackComponent.RelativeLocation]), TimerSystem_1.TimerSystem.Delay(() => {
-                                s.FeedbackComponent?.Stop(), ActorSystem_1.ActorSystem.Put("GamepadController.TriggerGamepadShakeEvent", _)
-                            }, 1e3 * e.GamepadShakeConfig.Duration)
+                            if (o && o.Transform)
+                                if (s.FeedbackComponent = UE.GameplayStatics.D_SpawnForceFeedbackAtLocation(GlobalData_1.GlobalData.World, s.GamepadShakeAsset, Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, e.GamepadShakeConfig.IsLoop, 1, 0, r, !0), s.FeedbackComponent?.IsValid()) {
+                                    var i, r = new UE.TransformDouble(new UE.VectorDouble(o.Transform.Pos.X ?? 0, o.Transform.Pos.Y ?? 0, o.Transform.Pos.Z ?? 0));
+                                    o.Transform.Rot && ((i = Rotator_1.Rotator.Create()).Set(o.Transform.Rot?.Y ?? 0, o.Transform.Rot?.Z ?? 0, o.Transform.Rot?.X ?? 0), r.SetRotation(new UE.Quat(i.ToUeRotator())));
+                                    const _ = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), r);
+                                    _ ? (_.GetComponentByClass(UE.SceneComponent.StaticClass()) || _.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), _.D_K2_SetActorTransform(r, !1, void 0, !0), s.FeedbackComponent.K2_AttachToComponent(_.RootComponent, FNameUtil_1.FNameUtil.NONE, 2, 2, 2, !0), GlobalData_1.GlobalData.IsPlayInEditor && _.SetActorLabel("GamepadShakeAttenuatedActor_" + ++GamepadController.Qkg), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake，触发了不跟随实体移动的距离衰减震动", ["pbDataId", t], ["ActorName", _.GetActorLabel()], ["ComponentRelativeLocation", s.FeedbackComponent.RelativeLocation]), TimerSystem_1.TimerSystem.Delay(() => {
+                                        s.FeedbackComponent?.Stop(), ActorSystem_1.ActorSystem.Put("GamepadController.TriggerGamepadShakeEvent", _)
+                                    }, 1e3 * e.GamepadShakeConfig.Duration)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake，创建Actor失败", ["pbDataId", t])
+                                } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake，创建FeedbackComponent失败", ["pbDataId", t]);
+                            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到实体配置", ["pbDataId", t])
                         }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到FeedbackAttenuationAsset", ["path", e.GamepadShakeConfig.ForceFeedbackAttenuation])
+                    } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到FeedbackAttenuationAsset", ["path", e.GamepadShakeConfig.ForceFeedbackAttenuation])
             } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，加载手柄震动资产失败")
         }
     }
@@ -175,11 +166,11 @@ class GamepadController extends ControllerBase_1.ControllerBase {
             }), t.Promise
         }
     }
-    static async QCg(e) {
+    static async WCg(e) {
         const t = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.ForceFeedbackAttenuation, (e, a) => {
             t.SetResult(e)
         }), t.Promise
     }
-}(exports.GamepadController = GamepadController).XKt = [], GamepadController.$Kt = [], GamepadController.Y_d = new GamepadPsFeedbackData_1.GamepadPsFeedbackData, GamepadController.K_d = new GamepadPsFeedbackModule_1.GamepadPsFeedbackModule, GamepadController.cWm = new GamepadPsFeedbackListenTagModule_1.GamepadPsFeedbackListenTagModule, GamepadController.Fkg = 0;
+}(exports.GamepadController = GamepadController).XKt = [], GamepadController.$Kt = [], GamepadController.Y_d = new GamepadPsFeedbackData_1.GamepadPsFeedbackData, GamepadController.K_d = new GamepadPsFeedbackModule_1.GamepadPsFeedbackModule, GamepadController.cWm = new GamepadPsFeedbackListenTagModule_1.GamepadPsFeedbackListenTagModule, GamepadController.Qkg = 0;
 //# sourceMappingURL=GamepadController.js.map

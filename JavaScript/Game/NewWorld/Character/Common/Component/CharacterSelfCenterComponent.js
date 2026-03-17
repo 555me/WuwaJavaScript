@@ -27,7 +27,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.EIe = void 0, this.Hte = void 0, this.vHr = void 0, this.uZr = void 0, this.H8c = void 0, this.hed = void 0, this.led = void 0, this._ed = void 0, this.Cs1 = 1, this.$8c = !1, this.TDe = void 0, this.gdu = 0, this.Cdu = 0, this.tZ = !1, this.W8c = t => {
-            var t = EntitySystem_1.EntitySystem.GetComponent(t, 314);
+            var t = EntitySystem_1.EntitySystem.GetComponent(t, 316);
             t?.$8c && (t = t.vHr?.GetForeverTimeScale(t.gdu) ?? 1, this.SetSelfCenterTimeDilation(t))
         }, this.lSl = () => {
             this.cTa()
@@ -54,10 +54,10 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         if (this.Cs1 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "SetSelfCenterTimeDilation", ["Char", this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.gdu && this.vHr?.RemoveForeverTimeScale(this.gdu), this.gdu = this.vHr?.SetForeverTimeScale(14, t, 0, !0) ?? 0, e) {
             var i = this.H8c?.AttributeSharerIds;
             if (i)
-                for (const s of i) EntitySystem_1.EntitySystem.GetComponent(s, 314)?.SetSelfCenterTimeDilation(t, e);
+                for (const s of i) EntitySystem_1.EntitySystem.GetComponent(s, 316)?.SetSelfCenterTimeDilation(t, e);
             i = this.EIe.CustomServerEntityIds;
             if (0 < i.length)
-                for (const h of i) EntitySystem_1.EntitySystem.GetComponent(ModelManager_1.ModelManager.CreatureModel.GetEntityId(h), 314)?.SetSelfCenterTimeDilation(t, e)
+                for (const h of i) EntitySystem_1.EntitySystem.GetComponent(ModelManager_1.ModelManager.CreatureModel.GetEntityId(h), 316)?.SetSelfCenterTimeDilation(t, e)
         }
         this.$8c = 1 !== t && e
     }
@@ -94,5 +94,5 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         return this.tZ
     }
 };
-CharacterSelfCenterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(314)], CharacterSelfCenterComponent), exports.CharacterSelfCenterComponent = CharacterSelfCenterComponent;
+CharacterSelfCenterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(316)], CharacterSelfCenterComponent), exports.CharacterSelfCenterComponent = CharacterSelfCenterComponent;
 //# sourceMappingURL=CharacterSelfCenterComponent.js.map

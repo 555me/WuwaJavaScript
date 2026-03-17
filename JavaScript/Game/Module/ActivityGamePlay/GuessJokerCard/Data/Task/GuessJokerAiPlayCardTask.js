@@ -21,7 +21,7 @@ class GuessJokerAiPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase {
     }
     OnExecute() {
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber;
-        if (0 === this.CardIdList.length) 0 === e && !ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowInitialNoPairTip || GuessJokerController_1.GuessJokerController.OpenGuessJokerFloatTipsView("GuessJoker_Ai_NoPlayCard"), this.ROg();
+        if (0 === this.CardIdList.length) 0 === e && !ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowInitialNoPairTip || GuessJokerController_1.GuessJokerController.OpenGuessJokerFloatTipsView("GuessJoker_Ai_NoPlayCard"), this.aGg();
         else {
             const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
             Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "Ai出牌：" + this.CardIdList.toString());
@@ -37,11 +37,11 @@ class GuessJokerAiPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase {
             })) : (o.push(new GuessJokerRemoveMiddleCardsAction_1.GuessJokerRemoveMiddleCardsAction), o.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
                 s.SetPositionPanelCardsDark(3, !1)
             })), o.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
-                ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateNpcIdleState(), this.ROg()
+                ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateNpcIdleState(), this.aGg()
             }))), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(o)
         }
     }
-    ROg() {
+    aGg() {
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.HasAiNewCardInHand() ? ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions([new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(1, 2), new GuessJokerShuffleCardsAction_1.GuessJokerShuffleCardsAction(2), new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearAiDrawnCard(), this.FinishTask()
         })]) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearAiDrawnCard(), this.FinishTask())

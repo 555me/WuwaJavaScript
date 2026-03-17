@@ -20,7 +20,7 @@ class ResDownLoadModel extends ModelBase_1.ModelBase {
         }
     }
     OnInit() {
-        return VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).SetDownLoadStateChangeCallBack(this.OnDownLoadStateChange), VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).SetDownLoadStateChangeCallBack(this.OnDownLoadStateChange), VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).SetDownLoadFailedCallBack(this.OnDownLoadFailed), VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).SetDownLoadFailedCallBack(this.OnDownLoadFailed), !0
+        return VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5).SetDownLoadStateChangeCallBack(this.OnDownLoadStateChange), VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5).SetDownLoadFailedCallBack(this.OnDownLoadFailed), !0
     }
     OnClear() {
         return !(this.Vau = void 0)

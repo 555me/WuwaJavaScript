@@ -29,13 +29,13 @@ class ActivityController extends ControllerBase_1.ControllerBase {
         void 0 === this.GOe && (this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.o3i, t, void 0, void 0))
     }
     static DisableRefreshTimer() {
-        void 0 !== this.GOe && (this.crg.clear(), TimerSystem_1.GameplayTimerSystem.Remove(this.GOe), this.GOe = void 0)
+        void 0 !== this.GOe && (this.drg.clear(), TimerSystem_1.GameplayTimerSystem.Remove(this.GOe), this.GOe = void 0)
     }
     static RegisterRefreshTimerDelegate(t) {
-        this.crg.add(t)
+        this.drg.add(t)
     }
     static UnregisterRefreshTimerDelegate(t) {
-        this.crg.delete(t)
+        this.drg.delete(t)
     }
     static OnAddOpenViewCheckFunction() {
         UiManager_1.UiManager.AddOpenViewCheckFunction("CommonActivityView", ActivityController.CheckCanOpen, "ActivityController.CheckCanOpen")
@@ -65,10 +65,10 @@ class ActivityController extends ControllerBase_1.ControllerBase {
     }
     static InitActivity(t) {}
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(23133, ActivityController.T4e), Net_1.Net.Register(16812, ActivityController.L4e)
+        Net_1.Net.Register(22043, ActivityController.T4e), Net_1.Net.Register(18588, ActivityController.L4e)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(23133), Net_1.Net.UnRegister(16812)
+        Net_1.Net.UnRegister(22043), Net_1.Net.UnRegister(18588)
     }
     static R6t() {
         void 0 !== this.zaa && (TimerSystem_1.GameplayTimerSystem.Remove(this.zaa), this.zaa = void 0)
@@ -87,14 +87,14 @@ class ActivityController extends ControllerBase_1.ControllerBase {
     }
     static RequestReadActivity(e) {
         var t;
-        e?.GetIfFirstOpen() && ((t = new Protocol_1.Aki.Protocol.M$n).w6n = e.Id, Net_1.Net.Call(26023, t, t => {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18812), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
+        e?.GetIfFirstOpen() && ((t = new Protocol_1.Aki.Protocol.M$n).w6n = e.Id, Net_1.Net.Call(20003, t, t => {
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21925), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
         })), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
     }
     static RequestPreOpenActivity(e, i) {
         var t;
-        e?.CanPreOpen() && ((t = new Protocol_1.Aki.Protocol.ak_).w6n = e.Id, Net_1.Net.Call(20115, t, t => {
-            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22155), i?.(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityPreOpen, e.Id), i?.(!0)) : i?.(!1)
+        e?.CanPreOpen() && ((t = new Protocol_1.Aki.Protocol.ak_).w6n = e.Id, Net_1.Net.Call(16697, t, t => {
+            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22466), i?.(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityPreOpen, e.Id), i?.(!0)) : i?.(!1)
         }))
     }
     static CreateActivityData(t) {
@@ -114,9 +114,9 @@ class ActivityController extends ControllerBase_1.ControllerBase {
                 if (i.CheckIfClose()) return void ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()
     }
 }
-exports.ActivityController = ActivityController, (_a = ActivityController).zaa = void 0, ActivityController.A1h = !1, ActivityController.GOe = void 0, ActivityController.crg = new Set, ActivityController.o3i = t => {
-    if (0 !== _a.crg.size)
-        for (const e of _a.crg) e(t)
+exports.ActivityController = ActivityController, (_a = ActivityController).zaa = void 0, ActivityController.A1h = !1, ActivityController.GOe = void 0, ActivityController.drg = new Set, ActivityController.o3i = t => {
+    if (0 !== _a.drg.size)
+        for (const e of _a.drg) e(t)
 }, ActivityController.y4e = () => {
     ActivityController.OpenActivityById(0, 3)
 }, ActivityController.CheckCanOpen = () => {
@@ -145,8 +145,8 @@ exports.ActivityController = ActivityController, (_a = ActivityController).zaa =
 }, ActivityController.RequestActivityData = async () => {
     return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) && new Promise(e => {
         var t = new Protocol_1.Aki.Protocol.v$n;
-        Net_1.Net.Call(24392, t, t => {
-            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25508), e(!1)) : (ModelManager_1.ModelManager.ActivityModel.OnReceiveMessageData(t.Yps), ModelManager_1.ModelManager.ActivityModel.InitCache(), e(!0)) : e(!1)
+        Net_1.Net.Call(22193, t, t => {
+            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18753), e(!1)) : (ModelManager_1.ModelManager.ActivityModel.OnReceiveMessageData(t.Yps), ModelManager_1.ModelManager.ActivityModel.InitCache(), e(!0)) : e(!1)
         })
     })
 }, ActivityController.T4e = t => {

@@ -26,38 +26,42 @@ const canUseSdk = () => !PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn &
 exports.canUseSdk = canUseSdk;
 class LauncherSdk {
     static Get() {
-        return LauncherSdk.sff || ((0, exports.canUseSdk)() ? Platform_1.Platform.IsAndroidPlatform() ? LauncherSdk.sff = new LauncherSdkAndroid : Platform_1.Platform.IsIOSPlatform() ? LauncherSdk.sff = new LauncherSdkIosGlobal : Platform_1.Platform.IsWindowsPlatform() ? "Android" === Platform_1.Platform.CloudGamePlatform || "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform || "Windows" === Platform_1.Platform.CloudGamePlatform ? LauncherSdk.sff = new LauncherSdkCloud : LauncherSdk.sff = new(this.KZs() ? LauncherSdkWindowsGlobal : LauncherSdkWindows) : Platform_1.Platform.IsMacPlatform() && (LauncherSdk.sff = new LauncherSdkMacGlobal) : LauncherSdk.sff = new LauncherSdkBase, LauncherSdk.sff) || (LauncherLog_1.LauncherLog.Error("LauncherSdkInstance is undefined"), LauncherSdk.sff = new LauncherSdkBase), LauncherSdk.sff
+        return LauncherSdk.Sff || ((0, exports.canUseSdk)() ? Platform_1.Platform.IsAndroidPlatform() ? LauncherSdk.Sff = new LauncherSdkAndroid : Platform_1.Platform.IsIOSPlatform() ? LauncherSdk.Sff = new LauncherSdkIosGlobal : Platform_1.Platform.IsWindowsPlatform() ? "Android" === Platform_1.Platform.CloudGamePlatform || "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform || "Windows" === Platform_1.Platform.CloudGamePlatform ? LauncherSdk.Sff = new LauncherSdkCloud : LauncherSdk.Sff = new(this.IsGlobalSdk() ? LauncherSdkWindowsGlobal : LauncherSdkWindows) : Platform_1.Platform.IsMacPlatform() && (LauncherSdk.Sff = new LauncherSdkMacGlobal) : LauncherSdk.Sff = new LauncherSdkBase, LauncherSdk.Sff) || (LauncherLog_1.LauncherLog.Error("LauncherSdkInstance is undefined"), LauncherSdk.Sff = new LauncherSdkBase), LauncherSdk.Sff
     }
     static Init() {
         LauncherSdk.Get().Init()
     }
-    static KZs() {
+    static IsGlobalSdk() {
         return "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea") || PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && PlatformSdkConfig_1.PlatformSdkConfig.IsGlobal
     }
-}(exports.LauncherSdk = LauncherSdk).sff = void 0;
+}(exports.LauncherSdk = LauncherSdk).Sff = void 0;
 class LauncherSdkBase {
     constructor() {
-        this.ZPf = !1, this.CacheLoginData = void 0, this.aff = void 0, this.LauncherTraceId = ""
+        this.eAf = !1, this.CacheLoginData = void 0, this.Mff = void 0, this.LauncherTraceId = "", this.x_C = !1
     }
     Init() {
-        LauncherLog_1.LauncherLog.Info("LauncherSdkBase Init"), (0, exports.canUseSdk)() && (this.hff(), this.eAf(), this.f7f(), this.k_g(), this.jpg())
+        LauncherLog_1.LauncherLog.Info("LauncherSdkBase Init"), (0, exports.canUseSdk)() && (this.Eff(), this.tAf(), this.g7f(), this.k_g(), this.$pg()), this.x_C = LauncherSdk.IsGlobalSdk()
+    }
+    umr() {
+        var e = UE.BlueprintPathsLibrary.ProjectContentDir() + "/Aki/Cursor/CursorNor.png";
+        this.SetCursor(e)
     }
     GetSdkFocusState() {
-        return this.ZPf
+        return this.eAf
     }
-    eAf() {
+    tAf() {
         ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Clear(), ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Add(e => {
             e = JSON.parse(e);
             let r = !1;
-            e && "0" === e.status && (r = !0), this.ZPf = r, LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkFocusCallback", ["sdkGetFocus", r])
+            e && "0" === e.status && (r = !0), this.eAf = r, LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkFocusCallback", ["sdkGetFocus", r])
         })
     }
-    f7f() {
+    g7f() {
         ue_1.KuroSDKManager.Get().ExitDelegate.Clear(), ue_1.KuroSDKManager.Get().ExitDelegate.Add(() => {
             LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkExitCallback"), cpp_1.KuroApplication.ExitWithReason(!1, "SDK")
         })
     }
-    jpg() {
+    $pg() {
         ue_1.KuroSDKManager.Get().KickDelegate.Clear(), ue_1.KuroSDKManager.Get().KickDelegate.Add(() => {
             LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkKickCallback"), this.ClearCacheLoginData()
         })
@@ -67,13 +71,16 @@ class LauncherSdkBase {
             LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkLogoutCallback"), this.ClearCacheLoginData()
         })
     }
-    hff() {
+    Eff() {
         ue_1.KuroSDKManager.Get().LoginDelegate.Clear(), ue_1.KuroSDKManager.Get().LoginDelegate.Add(e => {
-            e && (LauncherLog_1.LauncherLog.Info("收到登录回调", ["state", e.LoginCode], ["name", e.UserName], ["uid", e.Uid]), this.CacheLoginData = e, this.aff?.(e))
+            e && (LauncherLog_1.LauncherLog.Info("收到登录回调", ["state", e.LoginCode], ["name", e.UserName], ["uid", e.Uid]), this.CacheLoginData = e, this.Mff?.(e))
         })
     }
     Login(e) {
-        this.LauncherTraceId = UE.KismetGuidLibrary.NewGuid().ToString(), this.aff = e, (0, exports.canUseSdk)() && (this.SetFont(), ue_1.KuroSDKManager.KuroSDKEvent(0, ""))
+        this.umr(), this.LauncherTraceId = UE.KismetGuidLibrary.NewGuid().ToString(), this.Mff = e, (0, exports.canUseSdk)() && (this.SetFont(), ue_1.KuroSDKManager.KuroSDKEvent(0, ""))
+    }
+    SetCursor(e) {
+        ue_1.KuroSDKManager.SetCursor(e)
     }
     Logout() {
         (0, exports.canUseSdk)() && (LauncherLog_1.LauncherLog.Info("HotFixView SDKLogOut"), this.ClearCacheLoginData(), ue_1.KuroSDKManager.KuroSDKEvent(6, ""))
@@ -84,7 +91,7 @@ class LauncherSdkBase {
     GetChannelId() {
         return ""
     }
-    OpenUrl(e, r, a, t, n, o = 0) {
+    OpenUrl(e, r, t, a, n, o = 0) {
         (0, exports.canUseSdk)() && (e = this.GetSdkOpenUrlWndInfo(e, r), ue_1.KuroSDKManager.KuroSDKEvent(9, e ?? ""))
     }
     GetPlatformFontStr() {
@@ -155,34 +162,43 @@ class LauncherSdkBase {
             return LauncherLog_1.LauncherLog.Warn("待解析的字符串不合法", ["", e]), !1
         }
     }
+    ReportChannelEvent(e) {
+        (0, exports.canUseSdk)() && ue_1.KuroSDKManager.UpdateChannelEvent(JSON.stringify(e))
+    }
+    ReportMarketingEvent(e) {
+        (0, exports.canUseSdk)() && ue_1.KuroSDKManager.LogMarketingEvent(e.GetReportString())
+    }
+    AdditionReportForSdk(e, r) {
+        Platform_1.Platform.IsMacPlatform() || (this.ReportMarketingEvent(r), this.x_C && this.ReportChannelEvent(e))
+    }
 }
 class LauncherSdkCloud extends(exports.LauncherSdkBase = LauncherSdkBase) {
-    OpenUrl(e, r, a, t, n, o = "Default") {
+    OpenUrl(e, r, t, a, n, o = "Default") {
         e = JSON.stringify({
             title: e,
             url: r,
-            transparent: t,
+            transparent: a,
             webAccelerated: n,
-            isLandscape: a,
+            isLandscape: t,
             identifier: o
         });
         ue_1.KuroCloudGameWrapper.SendDataToPipeBinaryWithKey("OpenWebView", e)
     }
 }
 class LauncherSdkAndroid extends LauncherSdkBase {
-    OpenUrl(e, r, a, t, n, o = "Default") {
+    OpenUrl(e, r, t, a, n, o = "Default") {
         var s = JSON.stringify({
             title: e,
             url: r,
-            transparent: t,
+            transparent: a,
             webAccelerated: n,
-            isLandscape: a,
+            isLandscape: t,
             identifier: o,
             refreshButtonShowed: !0,
             transparentCloseButtonAlwaysShowed: !1,
             showInDialog: !0
         });
-        ue_1.KuroSDKManager.OpenWebView(r, e, a, t, n, o, s)
+        ue_1.KuroSDKManager.OpenWebView(r, e, t, a, n, o, s)
     }
     GetPlatformFontStr() {
         var e = this.GetDeviceFontAsset();
@@ -200,8 +216,8 @@ class LauncherSdkAndroid extends LauncherSdkBase {
     }
 }
 class LauncherSdkIosGlobal extends LauncherSdkBase {
-    OpenUrl(e, r, a, t, n, o = "Default") {
-        ue_1.KuroSDKManager.OpenWebView(e, r, a, t, n, o, "")
+    OpenUrl(e, r, t, a, n, o = "Default") {
+        ue_1.KuroSDKManager.OpenWebView(e, r, t, a, n, o, "")
     }
     GetPlatformFontStr() {
         return this.GetDeviceFontAsset()
@@ -212,8 +228,8 @@ class LauncherSdkIosGlobal extends LauncherSdkBase {
     }
 }
 class LauncherSdkMacGlobal extends LauncherSdkBase {
-    OpenUrl(e, r, a, t, n, o = "Default") {
-        ue_1.KuroSDKManager.OpenWebView(e, r, a, t, n, o, "")
+    OpenUrl(e, r, t, a, n, o = "Default") {
+        ue_1.KuroSDKManager.OpenWebView(e, r, t, a, n, o, "")
     }
     GetPlatformFontStr() {
         return this.GetDeviceFontAsset()
@@ -224,16 +240,16 @@ class LauncherSdkMacGlobal extends LauncherSdkBase {
     }
 }
 class LauncherSdkWindows extends LauncherSdkBase {
-    OpenUrl(e, r, a, t, n, o = "Default") {
+    OpenUrl(e, r, t, a, n, o = "Default") {
         var s = JSON.stringify({
             title: e,
             url: r,
-            transparent: t,
+            transparent: a,
             webAccelerated: n,
             innerbrowser: !0,
             identifier: o
         });
-        ue_1.KuroSDKManager.OpenWebView(r, e, a, t, n, o, s)
+        ue_1.KuroSDKManager.OpenWebView(r, e, t, a, n, o, s)
     }
     GetPlatformFontStr() {
         var e = this.GetCurrentFontName(),
@@ -250,19 +266,19 @@ class LauncherSdkWindows extends LauncherSdkBase {
     }
 }
 class LauncherSdkWindowsGlobal extends LauncherSdkBase {
-    OpenUrl(e, r, a, t, n, o = "Default") {
+    OpenUrl(e, r, t, a, n, o = "Default") {
         let s = !1;
         var u = {
                 title: e,
                 url: r,
-                transparent: t,
-                titleBar: s = t ? !0 : s,
+                transparent: a,
+                titleBar: s = a ? !0 : s,
                 webAccelerated: n,
                 identifier: o,
                 innerbrowser: !0
             },
             u = JSON.stringify(u);
-        ue_1.KuroSDKManager.OpenWebView(r, e, a, t, n, o, u)
+        ue_1.KuroSDKManager.OpenWebView(r, e, t, a, n, o, u)
     }
     GetPlatformFontStr() {
         var e = this.GetCurrentFontName(),

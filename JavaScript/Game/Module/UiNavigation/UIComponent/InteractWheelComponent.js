@@ -16,7 +16,7 @@ class InteractWheelComponent extends HotKeyComponent_1.HotKeyComponent {
         this.IsPress !== e && (this.IsPress = e, 0 < i ? UiNavigationNewController_1.UiNavigationNewController.FindTarget(6) : i < 0 && UiNavigationNewController_1.UiNavigationNewController.FindTarget(5))
     }
     OnRefreshMode() {
-        this.IsAction = !1, super.OnRefreshMode()
+        this.CurComponent.SetNeedRefreshKeyName(!1), super.OnRefreshMode()
     }
     UpdateIndex(t) {
         var i = this.V_i;

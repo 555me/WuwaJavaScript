@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SceneTeamGroup = exports.SceneTeamPlayer = exports.SceneTeamRole = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
+    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    WaitEntityTask_1 = require("../../World/Define/WaitEntityTask");
+    ModelManager_1 = require("../../Manager/ModelManager");
 class SceneTeamRole {
     constructor() {
         this.CreatureDataId = 0, this.RoleId = 0, this.OnStageWithoutControl = !1
@@ -15,7 +15,7 @@ class SceneTeamRole {
 exports.SceneTeamRole = SceneTeamRole;
 class SceneTeamPlayer {
     constructor() {
-        this.j8 = 0, this.hTn = void 0, this.Npo = new Map, this.Vpo = void 0
+        this.j8 = 0, this.hTn = void 0, this.Npo = new Map
     }
     static Create(t) {
         var e = new SceneTeamPlayer;
@@ -24,7 +24,7 @@ class SceneTeamPlayer {
     Clear() {
         this.hTn = void 0;
         for (const t of this.Npo.values()) t.Clear();
-        this.Npo.clear(), this.Vpo?.Cancel(), this.Vpo = void 0
+        this.Npo.clear()
     }
     GetCurrentGroupType() {
         return this.hTn
@@ -43,39 +43,34 @@ class SceneTeamPlayer {
     SwitchGroup(t) {
         this.hTn = t
     }
-    UpdateGroup(t, e, r, s, i) {
-        let o = this.Npo.get(t);
-        o || (o = SceneTeamGroup.Create(this.j8, t), this.Npo.set(t, o)), o.Update(e, r, s, i)
+    UpdateGroup(t, e, r, o, s) {
+        let i = this.Npo.get(t);
+        i || (i = SceneTeamGroup.Create(this.j8, t), this.Npo.set(t, i)), i.Update(e, r, o, s)
     }
     RefreshEntityEnable() {
-        this.Vpo?.Cancel(), this.Vpo = void 0;
-        const c = new Set,
-            f = new Set;
-        for (const s of this.Npo.values()) {
-            for (const i of s.GetRoleList()) {
-                var t = i.CreatureDataId;
-                0 < t && f.add(t)
+        var t = new Set,
+            e = new Set;
+        for (const d of this.Npo.values()) {
+            for (const S of d.GetRoleList()) {
+                var r = S.CreatureDataId;
+                0 < r && e.add(r)
             }
-            var e = s.GetCurrentRole();
-            s.GetGroupType() !== this.hTn && e && e.OnStageWithoutControl && c.add(e.CreatureDataId)
+            var o = d.GetCurrentRole();
+            d.GetGroupType() !== this.hTn && o && o.OnStageWithoutControl && t.add(o.CreatureDataId)
         }
-        if (!(f.size <= 0)) {
-            var r = [];
-            for (const o of f) r.push(o);
-            this.Vpo = WaitEntityTask_1.WaitEntityTask.Create("SceneTeamPlayer.RefreshEntityEnable", r, () => {
-                this.Vpo = void 0;
-                let t = !1;
-                ModelManager_1.ModelManager.PlotModel.InSeamlessFormation && (t = !0);
-                var e = this.j8 === ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
-                    r = ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(this.j8)?.IsRemoteSceneLoading() ?? !0,
-                    s = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentTeamItem?.GetCreatureDataId() ?? 0,
-                    i = this.GetCurrentGroup(),
-                    o = i?.GetCurrentRole()?.CreatureDataId ?? 0;
-                for (const u of f) {
-                    var n, a, h = ModelManager_1.ModelManager.CreatureModel.GetEntity(u)?.Entity;
-                    h ? t || !(n = h.GetComponent(15)) || n.IsDead() ? this.wvl(h, !1) : e ? (n = h.GetComponent(0)) && n.IsAutoRole() ? (n = i?.HasRole(u) ?? !1, this.wvl(h, n)) : (n = c.has(u), a = u === s || u === o || n, this.wvl(h, a), n && h.GetComponent(101)?.OutOfControl()) : (a = u === o && !r, this.wvl(h, a)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "更新编队实体显隐时无法获取", ["CreatureDataId", u])
-                }
-            })
+        if (!(e.size <= 0)) {
+            var s = ModelManager_1.ModelManager.PlotModel.InSeamlessFormation,
+                i = this.j8 === ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
+                n = ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(this.j8)?.IsRemoteSceneLoading() ?? !0,
+                a = ModelManager_1.ModelManager.SceneTeamModel,
+                h = a.IsSeamlessUpdateTeam,
+                u = a.GetCurrentTeamItem?.GetCreatureDataId() ?? 0,
+                c = this.GetCurrentGroup(),
+                l = c?.GetCurrentRole()?.CreatureDataId ?? 0;
+            for (const _ of e) {
+                var f, v, p = ModelManager_1.ModelManager.CreatureModel.GetEntity(_);
+                p?.Valid ? (p = p.Entity, s || (f = p.GetComponent(0), v = p.GetComponent(15), p.IsInit ? v.IsDead() : f.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead) ? this.wvl(p, !1) : i ? f.IsAutoRole() ? (v = c?.HasRole(_) ?? !1, this.wvl(p, v)) : (f = t.has(_), v = _ === u || _ === l && !h || f, this.wvl(p, v), f && p.GetComponent(101)?.OutOfControl()) : (v = _ === l && !n, this.wvl(p, v))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "更新编队实体时无法获取", ["CreatureDataId", _])
+            }
         }
     }
     IsRoleOnStageWithoutControl(t) {
@@ -127,10 +122,10 @@ class SceneTeamGroup {
         var e, r = this.o$s;
         r !== (this.o$s = t) && (e = this.j8 === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTeamLivingStateChange, e, this.Opo, t, r))
     }
-    Update(t, e, r, s) {
+    Update(t, e, r, o) {
         if (this.Vlo.splice(0, this.Vlo.length), this.kpo = void 0, this.UpdateLivingState(r), !(t.length <= 0)) {
-            this.IsFixedLocation = s;
-            for (const i of t) this.Vlo.push(i), i.RoleId === e && (this.kpo = i)
+            this.IsFixedLocation = o;
+            for (const s of t) this.Vlo.push(s), s.RoleId === e && (this.kpo = s)
         }
     }
     AddRoleList(t) {

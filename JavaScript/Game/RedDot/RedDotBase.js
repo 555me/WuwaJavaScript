@@ -119,12 +119,12 @@ class RedDotBase {
         var s;
         for ([s] of this.Gar.ChildMap) s.Far()
     }
-    q$g(t, e) {
+    X1C(t, e) {
         return t.IsMultiple() ? 0 <= (t = this.GetParentCheckUid(e)) ? t : e : 0
     }
     bar(t, e = 0) {
         var i, s = this.Gar.Parent?.Element;
-        s && (e = this.q$g(s, e), s.xar(e), (i = s.ANo(e)).OnChildrenStateChange(t)) && (s.Dar && s.Dar(i.State, e), s.bar(t, e))
+        s && (e = this.X1C(s, e), s.xar(e), (i = s.ANo(e)).OnChildrenStateChange(t)) && (s.Dar && s.Dar(i.State, e), s.bar(t, e))
     }
     ANo(t) {
         return this.NQ.get(t)

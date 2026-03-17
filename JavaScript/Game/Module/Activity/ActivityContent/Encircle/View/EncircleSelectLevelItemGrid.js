@@ -16,16 +16,16 @@ const UE = require("ue"),
     LOCK_COLOR = "C2D1DD";
 class EncircleSelectLevelItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.m_i = void 0, this.Xy = 0, this.jFe = !1, this.X3g = !1, this.sKe = TickSystem_1.TickSystem.InvalidId, this.jVg = void 0, this.GTg = i => {
+        super(...arguments), this.m_i = void 0, this.Xy = 0, this.jFe = !1, this.D4g = !1, this.sKe = TickSystem_1.TickSystem.InvalidId, this.X6g = void 0, this.FTg = i => {
             this.m_i && this.RefreshView(this.m_i)
-        }, this.Wbg = () => {
+        }, this.Qbg = () => {
             var i;
-            if (this.jFe) return this.X3g ? (i = {
+            if (this.jFe) return this.D4g ? (i = {
                 GroupId: this.m_i.GroupId
-            }, void UiManager_1.UiManager.OpenView("EncircleLevelDetailView", i)) : (i = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(this.jVg.Challenges[0]), (i = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(i.PreId)) ? (i = i.LevelTitle, i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i, i), void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Encirle_DifficultyLockTips_Text", i)) : void 0);
+            }, void UiManager_1.UiManager.OpenView("EncircleLevelDetailView", i)) : (i = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(this.X6g.Challenges[0]), (i = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(i.PreId)) ? (i = i.LevelTitle, i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i, i), void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Encirle_DifficultyLockTips_Text", i)) : void 0);
             ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Encirle_LevelLockTips_Text")
         }, this.RefreshTimeTick = i => {
-            this.Qbg()
+            this.Kbg()
         }
     }
     OnRegisterComponent() {
@@ -43,7 +43,7 @@ class EncircleSelectLevelItemGrid extends GridProxyAbstract_1.GridProxyAbstract 
             [10, UE.UIItem],
             [11, UE.UISprite]
         ], this.BtnBindInfo = [
-            [0, this.Wbg]
+            [0, this.Qbg]
         ]
     }
     J$l() {
@@ -53,31 +53,31 @@ class EncircleSelectLevelItemGrid extends GridProxyAbstract_1.GridProxyAbstract 
         this.J$l(), this.AddEventListener()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EncircleDataUpdate, this.GTg)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EncircleDataUpdate, this.FTg)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EncircleDataUpdate, this.GTg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EncircleDataUpdate, this.FTg)
     }
     OnBeforeShow() {
         this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.sKe)
     }
     RefreshView(i) {
-        this.m_i = i, this.jVg = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleGroup(this.m_i.GroupId), this.Qbg(), this.Pqe(), this.Lbg(), this._Ge()
+        this.m_i = i, this.X6g = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleGroup(this.m_i.GroupId), this.Kbg(), this.Pqe(), this.wbg(), this._Ge()
     }
-    Qbg() {
+    Kbg() {
         var i = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        i && (this.jFe = i.CheckChallengeIsOpen(this.jVg.Challenges[0]), this.X3g = i.CheckPreChallengeComplete(this.jVg.Challenges[0]), this.GetItem(1)?.SetUIActive(this.jFe && this.X3g), this.GetItem(2)?.SetUIActive(!this.jFe || !this.X3g), this.GetItem(5)?.SetUIActive(!this.jFe), this.GetSprite(11)?.SetUIActive(this.jFe), this.jFe || this.GetText(6)?.SetText(i.GetUnlockDesc(this.jVg.Challenges[0])), this.jFe && this.X3g ? (this.GetText(4)?.SetColor(UE.Color.FromHex(NORMAL_COLOR)), this.GetSprite(11)?.SetColor(UE.Color.FromHex(NORMAL_COLOR))) : (this.GetText(4)?.SetColor(UE.Color.FromHex(LOCK_COLOR)), this.GetSprite(11)?.SetColor(UE.Color.FromHex(LOCK_COLOR))))
+        i && (this.jFe = i.CheckChallengeIsOpen(this.X6g.Challenges[0]), this.D4g = i.CheckPreChallengeComplete(this.X6g.Challenges[0]), this.GetItem(1)?.SetUIActive(this.jFe && this.D4g), this.GetItem(2)?.SetUIActive(!this.jFe || !this.D4g), this.GetItem(5)?.SetUIActive(!this.jFe), this.GetSprite(11)?.SetUIActive(this.jFe), this.jFe || this.GetText(6)?.SetText(i.GetUnlockDesc(this.X6g.Challenges[0])), this.jFe && this.D4g ? (this.GetText(4)?.SetColor(UE.Color.FromHex(NORMAL_COLOR)), this.GetSprite(11)?.SetColor(UE.Color.FromHex(NORMAL_COLOR))) : (this.GetText(4)?.SetColor(UE.Color.FromHex(LOCK_COLOR)), this.GetSprite(11)?.SetColor(UE.Color.FromHex(LOCK_COLOR))))
     }
     _Ge() {
         var i = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        i && (i = i.CheckGroupRedPointShow(this.jVg.Id), this.GetItem(10)?.SetUIActive(i))
+        i && (i = i.CheckGroupRedPointShow(this.X6g.Id), this.GetItem(10)?.SetUIActive(i))
     }
     Pqe() {
-        this.GetArtText(3)?.SetText((this.Xy + 1).toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.jVg.LevelTitle)
+        this.GetArtText(3)?.SetText((this.Xy + 1).toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.X6g.LevelTitle)
     }
-    Lbg() {
+    wbg() {
         var i, t = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        t && (i = t.CheckChallengeComplete(this.jVg.Challenges[0]), this.GetItem(7)?.SetUIActive(i), i = t.CheckChallengeComplete(this.jVg.Challenges[1]), this.GetItem(8)?.SetUIActive(i), this.GetItem(9)?.SetUIActive(i))
+        t && (i = t.CheckChallengeComplete(this.X6g.Challenges[0]), this.GetItem(7)?.SetUIActive(i), i = t.CheckChallengeComplete(this.X6g.Challenges[1]), this.GetItem(8)?.SetUIActive(i), this.GetItem(9)?.SetUIActive(i))
     }
     SetIndex(i) {
         this.Xy = i

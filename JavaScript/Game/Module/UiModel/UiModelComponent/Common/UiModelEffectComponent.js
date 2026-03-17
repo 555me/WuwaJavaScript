@@ -107,7 +107,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
         })
     }
     StopEffect(t, e = !0) {
-        EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), this.led.delete(t))
+        (!EffectSystem_1.EffectSystem.IsValid(t) || (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), e)) && this.led.delete(t)
     }
     EBd(t) {
         var e = t.EffectContext.AnsSlotName;

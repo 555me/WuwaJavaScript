@@ -17,13 +17,13 @@ class GuessJokerTaskBase {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerTaskBase：Execute", ["TaskType", this.constructor.name], ["TaskId", this.TaskId]), this.c_u = !0, this.OnAddEventListener(), this.OnExecute()
     }
     Tick(s) {
-        !this.c_u || this.IsWaitingForPlayerInput && 0 === this.FinishTime || (0 < this.FinishTime && (this.zZt += s, this.zZt >= this.FinishTime) ? this._Lf() : this.OnTick(s))
+        !this.c_u || this.IsWaitingForPlayerInput && 0 === this.FinishTime || (0 < this.FinishTime && (this.zZt += s, this.zZt >= this.FinishTime) ? this.uLf() : this.OnTick(s))
     }
-    _Lf() {
+    uLf() {
         this.c_u && (this.OnRemoveEventListener(), this.OnComplete(), this.jqc = !0)
     }
     FinishTask() {
-        this._Lf(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerTaskBase：FinishTask", ["TaskType", this.constructor.name], ["TaskId", this.TaskId])
+        this.uLf(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerTaskBase：FinishTask", ["TaskType", this.constructor.name], ["TaskId", this.TaskId])
     }
     IsFinished() {
         return this.jqc

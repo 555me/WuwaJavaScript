@@ -17,7 +17,7 @@ class TsAnimNotifySummonGongduolaSetLocAndRot extends UE.KuroAnimNotify {
         o = ModelManager_1.ModelManager.GongduolaSummonModel?.SummonGravityDir;
         if (r instanceof TsBaseVehicle_1.default && n && l && o) {
             const m = r.VehicleActorComponent.Entity;
-            var t = m.GetComponent(249);
+            var t = m.GetComponent(250);
             if (!t?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 31, "[TsAnimNotifySummonGongduolaSetLocAndRot] moveComp is invalid", ["EntityId", m?.Id]), !1;
             ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(m, !1, "GongduolaSummonController.AfterPlayCancelSummonAnim", !1), ControllerHolder_1.ControllerHolder.GongduolaSummonController.StopCancelSummonAnim(m), o.IsZero() || t.SetGravityDirect(o), TimerSystem_1.TimerSystem.Delay(() => {
                 r.VehicleActorComponent.SetActorLocationAndRotation(n.ToUeVector(), l.ToUeRotator(), "TsAnimNotifySummonGongduolaSetLocAndRot"), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.VehicleActorComponent.Entity, !0, "GongduolaSummonController.BeforePlaySummonAnim", !1), ModelManager_1.ModelManager.GongduolaSummonModel.SummonLocation = void 0, ModelManager_1.ModelManager.GongduolaSummonModel.SummonRotation = void 0, ControllerHolder_1.ControllerHolder.GongduolaSummonController.PlaySummonAnim(m), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[ChTest]TsAnimNotifySummonGongduolaSetLocAndRot")

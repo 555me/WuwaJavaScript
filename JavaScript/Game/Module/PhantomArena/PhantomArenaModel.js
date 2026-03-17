@@ -21,10 +21,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     DeckInfo_1 = require("./Prepare/DeckBuilder/DeckInfo");
 class PhantomArenaModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.RoleUnlockQueue = [], this.BadgeUnlockQueue = [], this.CardUnlockQueue = [], this.CardOutlookUnlockQueue = [], this.EntranceOpenQueue = !1, this.msf = void 0, this.itu = (e, t) => {
+        super(...arguments), this.RoleUnlockQueue = [], this.BadgeUnlockQueue = [], this.CardUnlockQueue = [], this.CardOutlookUnlockQueue = [], this.EntranceOpenQueue = !1, this.Lsf = void 0, this.itu = (e, t) => {
             e = e.ElementId, t = t.ElementId;
             return 0 === e && 0 !== t ? 1 : 0 === t && 0 !== e ? -1 : e - t
-        }, this.xvg = (e, t) => {
+        }, this.Bvg = (e, t) => {
             var r = e.Element,
                 a = t.Element;
             return 0 === r && 0 !== a ? 1 : 0 === a && 0 !== r ? -1 : r === a ? t.Cost - e.Cost : r - a
@@ -34,12 +34,12 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
         }
     }
     GetPermanentPhantomArenaActivityData() {
-        if (!this.msf)
+        if (!this.Lsf)
             for (const e of ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap().values())
                 if (e.Type === Protocol_1.Aki.Protocol.uks.Proto_PhantomBattleRecord) {
-                    this.msf = ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomArenaActivityData(e.Id);
+                    this.Lsf = ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomArenaActivityData(e.Id);
                     break
-                } return this.msf
+                } return this.Lsf
     }
     GetPhantomArenaActivityData(e) {
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)
@@ -453,13 +453,13 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
         return !0
     }
     GetPermanentDefaultChallengeIdAndMarkId(t) {
-        if (void 0 !== t) return this.rPg(t);
+        if (void 0 !== t) return this.hPg(t);
         t = ModelManager_1.ModelManager.WorldMapModel?.WorldMapId;
         if (t) {
             t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleMapParamByMapId(t);
             if (t)
                 for (const e of t) {
-                    const a = this.rPg(e.Id);
+                    const a = this.hPg(e.Id);
                     if (a) return a
                 }
         }
@@ -477,7 +477,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
             return e
         }
     }
-    rPg(e) {
+    hPg(e) {
         let t = void 0;
         e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMapId(e);
         if (e) {
@@ -560,7 +560,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase {
             OutlookUnlocked: n,
             CardType: s.Type
         }, i.push(o));
-        return i.sort(this.xvg), i
+        return i.sort(this.Bvg), i
     }
     GetCollectCardElementCount(e) {
         var e = this.GetCollectCardDataList(e),

@@ -15,7 +15,7 @@ class TsAnimNotifyChangeRoleQte extends UE.KuroAnimNotify {
     K2_Notify(r, t) {
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti) {
             var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem;
-            if (o?.EntityHandle?.Entity?.GetComponent(217)?.HasTag(-1697149502)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 17, "当前角色不能下场，不触发换人QTE");
+            if (o?.EntityHandle?.Entity?.GetComponent(218)?.HasTag(-1697149502)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 17, "当前角色不能下场，不触发换人QTE");
             else {
                 if (0 < this.QteDistance) {
                     var a = r.GetOwner()?.D_K2_GetActorLocation(),
@@ -25,7 +25,7 @@ class TsAnimNotifyChangeRoleQte extends UE.KuroAnimNotify {
                 }
                 let e = void 0;
                 a = r.GetOwner();
-                a instanceof TsBaseCharacter_1.default && (n = a?.CharacterActorComponent?.Entity, e = n?.GetComponent(222).CreateAnimNotifyContent(t.GetName(), this.exportIndex));
+                a instanceof TsBaseCharacter_1.default && (n = a?.CharacterActorComponent?.Entity, e = n?.GetComponent(223).CreateAnimNotifyContent(t.GetName(), this.exportIndex));
                 for (const s of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems())
                     if (s.GetCreatureDataId() !== o?.GetCreatureDataId() && 0 === s.CanGoBattle()) return PanelQteController_1.PanelQteController.StartAnimNotifyQte(this.QteId, r, e), !0;
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 17, "没有后台角色能上场，不触发换人QTE")

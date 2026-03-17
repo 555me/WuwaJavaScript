@@ -19,13 +19,13 @@ const UE = require("ue"),
     PersonalDefine_1 = require("./PersonalDefine");
 class PersonalOptionController extends UiControllerBase_1.UiControllerBase {
     static InitOptionMap() {
-        this.v5i.set(1, this.M5i), this.v5i.set(2, this.M5i), this.v5i.set(3, this.E5i), this.v5i.set(4, this.qHe), this.v5i.set(5, this.S5i), this.v5i.set(11, this.z7t), this.v5i.set(6, this.y5i), this.v5i.set(7, this.I5i), this.v5i.set(8, this.W0), this.v5i.set(9, this.T5i), this.v5i.set(10, this.L5i), this.v5i.set(12, this.D5i), this.v5i.set(13, this.R5i), this.v5i.set(14, this.Kac), this.v5i.set(15, this.BEd), this.v5i.set(16, this.p0g)
+        this.v5i.set(1, this.M5i), this.v5i.set(2, this.M5i), this.v5i.set(3, this.E5i), this.v5i.set(4, this.qHe), this.v5i.set(5, this.S5i), this.v5i.set(11, this.z7t), this.v5i.set(6, this.y5i), this.v5i.set(7, this.I5i), this.v5i.set(8, this.W0), this.v5i.set(9, this.T5i), this.v5i.set(10, this.L5i), this.v5i.set(12, this.D5i), this.v5i.set(13, this.R5i), this.v5i.set(14, this.Kac), this.v5i.set(15, this.BEd), this.v5i.set(16, this.v0g)
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController.Vbf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.Hbf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.yug)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController.Vbf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.Hbf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.cug)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController.Vbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.Hbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.yug)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController.Vbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.Hbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.cug)
     }
     static GetOptionFunc(e) {
         return 0 === this.v5i.size && this.InitOptionMap(), this.v5i.get(e)
@@ -66,7 +66,7 @@ exports.PersonalOptionController = PersonalOptionController, (_a = PersonalOptio
     UiManager_1.UiManager.OpenView("PersonalEditView", 2)
 }, PersonalOptionController.BEd = () => {
     UiManager_1.UiManager.OpenView("PersonalRootView", ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData()), UiManager_1.UiManager.CloseView("PersonalOptionView")
-}, PersonalOptionController.p0g = () => {
+}, PersonalOptionController.v0g = () => {
     UiManager_1.UiManager.OpenView("FeedbackRewardMainView"), UiManager_1.UiManager.CloseView("PersonalOptionView")
 }, PersonalOptionController.W0 = () => {
     CommonInputViewController_1.CommonInputViewController.OpenSetRoleNameInputView()
@@ -87,7 +87,7 @@ exports.PersonalOptionController = PersonalOptionController, (_a = PersonalOptio
     _a.D5i()
 }, PersonalOptionController.Hbf = e => {
     _a.S5i()
-}, PersonalOptionController.yug = e => {
+}, PersonalOptionController.cug = e => {
     ModelManager_1.ModelManager.FriendModel.SetCurrentOperationPlayerId(e), _a.R5i()
 };
 //# sourceMappingURL=PersonalOptionController.js.map

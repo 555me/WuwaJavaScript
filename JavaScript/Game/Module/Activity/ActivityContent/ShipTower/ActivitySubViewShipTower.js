@@ -5,8 +5,6 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    LocalStorage_1 = require("../../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
@@ -20,7 +18,7 @@ class ActivitySubViewShipTower extends ActivitySubViewBase_1.ActivitySubViewBase
             this.PlaySubViewSequence("HideInfo"), ModelManager_1.ModelManager.ShipTowerModel.OpenViewReward()
         }, this.Jk_ = () => {
             var e;
-            ModelManager_1.ModelManager.ShipTowerModel.CheckCanOpen() && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShipTowerSeason, ModelManager_1.ModelManager.ShipTowerModel.CurSeason), this.PlaySubViewSequence("HideView"), e = ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStage(), ModelManager_1.ModelManager.ShipTowerModel.OpenViewMain({
+            ModelManager_1.ModelManager.ShipTowerModel.CheckCanOpen() && (this.PlaySubViewSequence("HideView"), e = ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStage(), ModelManager_1.ModelManager.ShipTowerModel.OpenViewMain({
                 StageId: e?.Id
             }))
         }, this.$Ge = e => {

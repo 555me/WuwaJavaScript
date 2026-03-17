@@ -10,11 +10,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class MotorMusicNewMusicTips extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.gCf = [], this._at = void 0, this.CCf = () => {
+        super(...arguments), this.ACf = [], this._at = void 0, this.DCf = () => {
             this.CloseMe(), this._at = void 0
         }, this.eTt = () => {
             this.CloseMe(), UiManager_1.UiManager.OpenView("PhonographNewMusicView", {
-                UnlockMusicList: this.gCf
+                UnlockMusicList: this.ACf
             })
         }
     }
@@ -27,7 +27,7 @@ class MotorMusicNewMusicTips extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.gCf = this.OpenParam, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "MotorMusicTips07", this.gCf.length), this._at = TimerSystem_1.TimerSystem.Delay(this.CCf, ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetMusicUnlockTipTime())
+        this.ACf = this.OpenParam, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "MotorMusicTips07", this.ACf.length), this._at = TimerSystem_1.TimerSystem.Delay(this.DCf, ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetMusicUnlockTipTime())
     }
     OnBeforeDestroy() {
         this.jm()

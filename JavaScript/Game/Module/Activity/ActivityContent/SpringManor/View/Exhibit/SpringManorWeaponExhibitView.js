@@ -20,35 +20,35 @@ const UE = require("ue"),
     MIN_DISPLAY_WEAPON_QUALITY = 4;
 class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Omg = [], this.Gmg = void 0, this.Fmg = [], this.Nmg = new Map, this.gmg = void 0, this.Vmg = [], this.Hmg = -1, this.udf = void 0, this.jmg = void 0, this.$mg = [], this.Hqd = () => {
+        super(...arguments), this.Img = [], this.Tmg = void 0, this.bmg = [], this.Rmg = new Map, this.img = void 0, this.Lmg = [], this.wmg = -1, this.bdf = void 0, this.Pmg = void 0, this.Amg = [], this.Hqd = () => {
             var i = new SpringManorWeaponExhibitGrid_1.SpringManorWeaponExhibitGrid;
-            return i.BindOnWeaponSelected(this.Wmg), i
+            return i.BindOnWeaponSelected(this.Dmg), i
         }, this.FNt = (i, t, e) => {
-            i = (i ?? []).map(i => this.Nmg.get(i));
-            this.Qmg(i)
-        }, this.Wmg = (i, t) => {
-            this.udf = i, this.Gmg.DeselectCurrentGridProxy(), this.Gmg.SelectGridProxy(t, !1), this.Ymg()
-        }, this.Ymg = () => {
-            if (!(this.Hmg < 0) && this.udf && !(this.Hmg >= this.Omg.length)) {
-                const e = this.udf;
-                var i, t = this.Vmg.findIndex(i => i === e),
-                    t = (0 <= t && t !== this.Hmg && (i = this.jmg?.[t], this.Vmg[t] = 0, this.Omg[t]?.SetWeaponItemId(0), void 0 !== i) && this.wmg(i, 0), this.Vmg[this.Hmg] = e, this.Omg[this.Hmg]?.SetWeaponItemId(e), this.zmg(), this.Gmg.RefreshAllGridProxies(), this.jmg?.[this.Hmg]);
-                void 0 !== t && this.wmg(t, this.udf), this.Img()
+            i = (i ?? []).map(i => this.Rmg.get(i));
+            this.Umg(i)
+        }, this.Dmg = (i, t) => {
+            this.bdf = i, this.Tmg.DeselectCurrentGridProxy(), this.Tmg.SelectGridProxy(t, !1), this.kmg()
+        }, this.kmg = () => {
+            if (!(this.wmg < 0) && this.bdf && !(this.wmg >= this.Img.length)) {
+                const e = this.bdf;
+                var i, t = this.Lmg.findIndex(i => i === e),
+                    t = (0 <= t && t !== this.wmg && (i = this.Pmg?.[t], this.Lmg[t] = 0, this.Img[t]?.SetWeaponItemId(0), void 0 !== i) && this.fmg(i, 0), this.Lmg[this.wmg] = e, this.Img[this.wmg]?.SetWeaponItemId(e), this.qmg(), this.Tmg.RefreshAllGridProxies(), this.Pmg?.[this.wmg]);
+                void 0 !== t && this.fmg(t, this.bdf), this._mg()
             }
-        }, this.Pmg = () => {
+        }, this.gmg = () => {
             var i;
-            this.Hmg < 0 || this.Hmg >= this.Omg.length || 0 !== this.Vmg[this.Hmg] && (this.Vmg[this.Hmg] = 0, this.Omg[this.Hmg]?.SetWeaponItemId(0), void 0 !== (i = this.jmg?.[this.Hmg]) && this.wmg(i, 0), this.zmg(), this.Gmg.RefreshAllGridProxies(), this.Img())
+            this.wmg < 0 || this.wmg >= this.Img.length || 0 !== this.Lmg[this.wmg] && (this.Lmg[this.wmg] = 0, this.Img[this.wmg]?.SetWeaponItemId(0), void 0 !== (i = this.Pmg?.[this.wmg]) && this.fmg(i, 0), this.qmg(), this.Tmg.RefreshAllGridProxies(), this._mg())
         }, this.Jvt = () => {
             var i;
-            this.Jmg() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(435)).FunctionMap.set(1, () => {
-                this.Tmg(), this.CloseMe()
+            this.Omg() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(435)).FunctionMap.set(1, () => {
+                this.umg(), this.CloseMe()
             }), i.FunctionMap.set(2, () => {
-                var i = this.Zmg();
+                var i = this.Gmg();
                 ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.RequestExhibitionSave(i), this.CloseMe()
             }), i.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : this.CloseMe()
-        }, this.Kmg = i => {
-            var t = this.Hmg;
-            t === i ? this.SBg(i) : (this.lTg(i), this.MBg(t, i))
+        }, this.xmg = i => {
+            var t = this.wmg;
+            t === i ? this.RBg(i) : (this._Tg(i), this.LBg(t, i))
         }
     }
     OnRegisterComponent() {
@@ -66,73 +66,73 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
             [12, UE.UIButtonComponent],
             [13, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [13, this.Pmg]
+            [13, this.gmg]
         ]
     }
     async OnBeforeStartAsync() {
         UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor();
         var i, t = this.OpenParam;
-        if (this.jmg = t.TargetWeaponExhibitEntities, this.$mg = [], this.jmg)
-            for (const e of this.jmg) void 0 === e ? this.$mg.push(0) : (i = this.Amg(e)?.GetItemId() ?? 0, this.$mg.push(i));
-        await Promise.all([this.Dmg(), this.efg()]), this.GetButton(12)?.RootUIComp.SetUIActive(!1), this.GetButton(13)?.RootUIComp.SetUIActive(!0), this.tfg(), this.Bmg(), this.ifg(), this.rfg()
+        if (this.Pmg = t.TargetWeaponExhibitEntities, this.Amg = [], this.Pmg)
+            for (const e of this.Pmg) void 0 === e ? this.Amg.push(0) : (i = this.Cmg(e)?.GetItemId() ?? 0, this.Amg.push(i));
+        await Promise.all([this.pmg(), this.Fmg()]), this.GetButton(12)?.RootUIComp.SetUIActive(!1), this.GetButton(13)?.RootUIComp.SetUIActive(!0), this.Nmg(), this.Smg(), this.Vmg(), this.Hmg()
     }
     OnBeforeShow() {
-        this.ifg()
+        this.Vmg()
     }
     OnBeforeDestroy() {
-        UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.gmg?.ClearData(50), this.EBg()
+        UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.img?.ClearData(50), this.wBg()
     }
-    rfg() {
-        if (0 < this.Omg.length) {
-            let i = this.Vmg.findIndex(i => 0 === i);
-            (i < 0 || i >= this.Omg.length) && (i = 0), this.Kmg(i)
-        } else this.Hmg = -1;
-        this.Img()
+    Hmg() {
+        if (0 < this.Img.length) {
+            let i = this.Lmg.findIndex(i => 0 === i);
+            (i < 0 || i >= this.Img.length) && (i = 0), this.xmg(i)
+        } else this.wmg = -1;
+        this._mg()
     }
-    async efg() {
+    async Fmg() {
         var i = [1, 2, 3, 4, 5].map(async i => {
                 var t, i = this.GetItem(i);
                 if (i) return await (t = new SpringManorWeaponSlotToggle_1.SpringManorWeaponSlotToggle).CreateThenShowByActorAsync(i.GetOwner()), t
             }),
             i = await Promise.all(i);
-        this.Omg = i.filter(i => void 0 !== i), this.Vmg = Array.from(this.$mg), this.Omg.forEach((i, t) => {
-            i.Setup(t, this.Kmg), i.SetWeaponItemId(this.$mg[t])
+        this.Img = i.filter(i => void 0 !== i), this.Lmg = Array.from(this.Amg), this.Img.forEach((i, t) => {
+            i.Setup(t, this.xmg), i.SetWeaponItemId(this.Amg[t])
         })
     }
-    tfg() {
+    Nmg() {
         var i = this.GetLoopScrollViewComponent(6),
             t = this.GetItem(7)?.GetOwner();
-        i && t && (this.Gmg = new LoopScrollView_1.LoopScrollView(i, t, this.Hqd))
+        i && t && (this.Tmg = new LoopScrollView_1.LoopScrollView(i, t, this.Hqd))
     }
-    Bmg() {
+    Smg() {
         var i = this.GetItem(9);
-        i && (this.gmg = new FilterSortEntrance_1.FilterSortEntrance(i, this.FNt))
+        i && (this.img = new FilterSortEntrance_1.FilterSortEntrance(i, this.FNt))
     }
-    async Dmg() {
+    async pmg() {
         var i, t = this.GetItem(0);
         t && (await (i = new PopupCaptionItem_1.PopupCaptionItem).CreateThenShowByActorAsync(t.GetOwner()), i.SetCloseCallBack(this.Jvt), i.SetHelpCallBack(() => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(SpringManorDefine_1.WEAPON_EXHIBIT_HELP_ID)
         }))
     }
-    ofg(i) {
+    jmg(i) {
         const e = [],
-            s = (this.Nmg.clear(), new Set);
+            s = (this.Rmg.clear(), new Set);
         return i.forEach(i => {
             var t = i.GetConfigId();
-            s.has(t) || i.GetQuality() < MIN_DISPLAY_WEAPON_QUALITY || (s.add(t), this.Nmg.set(t, {
+            s.has(t) || i.GetQuality() < MIN_DISPLAY_WEAPON_QUALITY || (s.add(t), this.Rmg.set(t, {
                 ConfigId: t,
                 IsSelected: !1
             }), e.push(t))
         }), e
     }
-    ifg() {
+    Vmg() {
         var i = ModelManager_1.ModelManager.InventoryModel.GetWeaponItemDataList(),
-            i = this.ofg(i);
-        this.gmg.UpdateData(50, i)
+            i = this.jmg(i);
+        this.img.UpdateData(50, i)
     }
-    _Tg(i) {
+    uTg(i) {
         const e = new Map;
-        if (this.Vmg.forEach((i, t) => {
+        if (this.Lmg.forEach((i, t) => {
                 0 !== i && e.set(i, t)
             }), 0 === e.size) return i;
         var t = [],
@@ -142,90 +142,90 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
             return e.get(i.ConfigId) - e.get(t.ConfigId)
         }), [...t, ...s]
     }
-    Qmg(i) {
-        this.Fmg = this._Tg(i);
-        i = 0 < this.Fmg.length;
-        this.GetItem(8)?.SetUIActive(!i), this.nfg()
+    Umg(i) {
+        this.bmg = this.uTg(i);
+        i = 0 < this.bmg.length;
+        this.GetItem(8)?.SetUIActive(!i), this.$mg()
     }
-    SBg(i) {
-        if (0 === this.Omg.length) this.Hmg = -1;
+    RBg(i) {
+        if (0 === this.Img.length) this.wmg = -1;
         else {
             let e = i;
-            (e < 0 || e >= this.Omg.length) && (e = 0), this.Hmg = e, this.Omg.forEach((i, t) => {
+            (e < 0 || e >= this.Img.length) && (e = 0), this.wmg = e, this.Img.forEach((i, t) => {
                 i.SetSelected(t === e)
             })
         }
     }
-    Img() {
-        var i = 0 <= this.Hmg && this.Hmg < this.Omg.length;
-        i && this.GetButton(13)?.SetSelfInteractive(i && this.udf === this.Vmg[this.Hmg])
+    _mg() {
+        var i = 0 <= this.wmg && this.wmg < this.Img.length;
+        i && this.GetButton(13)?.SetSelfInteractive(i && this.bdf === this.Lmg[this.wmg])
     }
-    Xmg(t) {
-        var i = this.Fmg.findIndex(i => i.ConfigId === t);
-        i < 0 || (this.udf = this.Fmg[i].ConfigId, this.Gmg.ScrollToGridIndex(i, !1), this.Gmg.SelectGridProxy(i, !1), this.Wmg(this.udf, i))
+    Bmg(t) {
+        var i = this.bmg.findIndex(i => i.ConfigId === t);
+        i < 0 || (this.bdf = this.bmg[i].ConfigId, this.Tmg.ScrollToGridIndex(i, !1), this.Tmg.SelectGridProxy(i, !1), this.Dmg(this.bdf, i))
     }
-    nfg() {
-        this.zmg(), this.Gmg.RefreshByData(this.Fmg, void 0, void 0, !0);
-        var i = 0 < this.Fmg.length;
-        void 0 === this.udf ? this.Gmg.DeselectCurrentGridProxy() : i && (0 !== (i = this.Vmg[this.Hmg]) ? this.Xmg(i) : this.Xmg(this.udf))
+    $mg() {
+        this.qmg(), this.Tmg.RefreshByData(this.bmg, void 0, void 0, !0);
+        var i = 0 < this.bmg.length;
+        void 0 === this.bdf ? this.Tmg.DeselectCurrentGridProxy() : i && (0 !== (i = this.Lmg[this.wmg]) ? this.Bmg(i) : this.Bmg(this.bdf))
     }
-    zmg() {
-        var i = new Set(this.Vmg.filter(i => 0 !== i));
-        for (const e of this.Fmg) {
+    qmg() {
+        var i = new Set(this.Lmg.filter(i => 0 !== i));
+        for (const e of this.bmg) {
             var t = i.has(e.ConfigId);
             e.IsSelected = t
         }
     }
-    Amg(i) {
+    Cmg(i) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
         if (t) {
-            t = t.Entity.GetComponent(344);
+            t = t.Entity.GetComponent(346);
             if (t) return t;
             Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, `刷新场景物品展示模型失败，PbDataId: ${i}，Entity没有ActorComponent`)
         }
     }
-    wmg(i, t) {
-        i = this.Amg(i);
+    fmg(i, t) {
+        i = this.Cmg(i);
         return !!i && (0 === t ? i.HideSkeletalMeshComponent() : i.RefreshSkeletalMeshComponent(t), !0)
     }
-    Tmg() {
-        if (this.jmg)
-            for (let i = 0; i < this.jmg.length; i++) {
-                var t, e = this.jmg[i];
-                void 0 !== e && (t = this.$mg[i], this.wmg(e, t))
+    umg() {
+        if (this.Pmg)
+            for (let i = 0; i < this.Pmg.length; i++) {
+                var t, e = this.Pmg[i];
+                void 0 !== e && (t = this.Amg[i], this.fmg(e, t))
             }
     }
-    MBg(i, t) {
-        this.jmg && (void 0 !== i && 0 <= i && i < this.jmg.length && void 0 !== (i = this.jmg[i]) && this.Amg(i)?.SetExhibitShowEffect(!1), 0 <= t) && t < this.jmg.length && void 0 !== (i = this.jmg[t]) && this.Amg(i)?.SetExhibitShowEffect(!0)
+    LBg(i, t) {
+        this.Pmg && (void 0 !== i && 0 <= i && i < this.Pmg.length && void 0 !== (i = this.Pmg[i]) && this.Cmg(i)?.SetExhibitShowEffect(!1), 0 <= t) && t < this.Pmg.length && void 0 !== (i = this.Pmg[t]) && this.Cmg(i)?.SetExhibitShowEffect(!0)
     }
-    EBg() {
-        if (this.jmg)
-            for (const i of this.jmg) void 0 !== i && this.Amg(i)?.SetExhibitShowEffect(!1)
+    wBg() {
+        if (this.Pmg)
+            for (const i of this.Pmg) void 0 !== i && this.Cmg(i)?.SetExhibitShowEffect(!1)
     }
-    Jmg() {
-        if (this.jmg)
-            for (let i = 0; i < this.jmg.length; i++) {
-                var t = this.$mg[i];
-                if (this.Vmg[i] !== t) return !0
+    Omg() {
+        if (this.Pmg)
+            for (let i = 0; i < this.Pmg.length; i++) {
+                var t = this.Amg[i];
+                if (this.Lmg[i] !== t) return !0
             }
         return !1
     }
-    Zmg() {
+    Gmg() {
         var t = [];
-        if (this.jmg)
-            for (let i = 0; i < this.jmg.length; i++) {
-                var e, s = this.jmg[i];
-                void 0 !== s && ((s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s)) && (e = this.Vmg[i]) !== this.$mg[i]) && (s = {
+        if (this.Pmg)
+            for (let i = 0; i < this.Pmg.length; i++) {
+                var e, s = this.Pmg[i];
+                void 0 !== s && ((s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s)) && (e = this.Lmg[i]) !== this.Amg[i]) && (s = {
                     F4n: MathUtils_1.MathUtils.NumberToLong(s.CreatureDataId),
                     L8n: e
                 }, t.push(s))
             }
         return t
     }
-    lTg(i) {
-        this.SBg(i);
-        i = this.Vmg[i];
-        0 !== i ? this.Xmg(i) : (this.Gmg?.DeselectCurrentGridProxy(), this.udf = void 0), this.Img()
+    _Tg(i) {
+        this.RBg(i);
+        i = this.Lmg[i];
+        0 !== i ? this.Bmg(i) : (this.Tmg?.DeselectCurrentGridProxy(), this.bdf = void 0), this._mg()
     }
 }
 exports.SpringManorWeaponExhibitView = SpringManorWeaponExhibitView;

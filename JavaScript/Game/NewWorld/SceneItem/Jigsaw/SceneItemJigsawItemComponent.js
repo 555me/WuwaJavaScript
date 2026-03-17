@@ -73,7 +73,7 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
         return !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(214), this.CreatureDataComp = this.Entity.GetComponent(0), this.fcn = this.Entity.GetComponent(170), this.Lie = this.Entity.GetComponent(208), this.Lie?.AddTagAddOrRemoveListener(793256493, this.gIe), this.Lie?.AddTagAddOrRemoveListener(741712776, this.gIe), this.Lie?.AddTagAddOrRemoveListener(1488947861, this.gIe), !0
+        return this.Hte = this.Entity.GetComponent(215), this.CreatureDataComp = this.Entity.GetComponent(0), this.fcn = this.Entity.GetComponent(170), this.Lie = this.Entity.GetComponent(209), this.Lie?.AddTagAddOrRemoveListener(793256493, this.gIe), this.Lie?.AddTagAddOrRemoveListener(741712776, this.gIe), this.Lie?.AddTagAddOrRemoveListener(1488947861, this.gIe), !0
     }
     OnEnd() {
         return this.Lie?.RemoveTagAddOrRemoveListener(793256493, this.gIe), this.Lie?.RemoveTagAddOrRemoveListener(741712776, this.gIe), this.Lie?.RemoveTagAddOrRemoveListener(1488947861, this.gIe), !0

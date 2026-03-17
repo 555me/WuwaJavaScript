@@ -32,13 +32,13 @@ exports.RouletteExploreSkillController = RouletteExploreSkillController, (_a = R
     ControllerHolder_1.ControllerHolder.PhotographController.TryOpenPhotograph(3)
 }, RouletteExploreSkillController.Z7m = () => {
     ControllerHolder_1.ControllerHolder.AutoPilotController.EnterAutoPilot()
-}, RouletteExploreSkillController.uBf = () => {
+}, RouletteExploreSkillController.cBf = () => {
     ControllerHolder_1.ControllerHolder.AutoPilotController.SummonMotorAndEnterAutoPilot()
 }, RouletteExploreSkillController.oWm = () => {
     ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.OpenMusicPlayerView()
-}, RouletteExploreSkillController.EGf = (l, e) => {
+}, RouletteExploreSkillController.IGf = (l, e) => {
     PhantomInteractController_1.PhantomInteractController.OpenPhantomVisionSummonView(l, e)
-}, RouletteExploreSkillController.tPg = () => {
+}, RouletteExploreSkillController.sPg = () => {
     ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.OpenMotorTechTreeSwitchView()
 }, RouletteExploreSkillController.XGm = new Map([
     [210013, _a.YGm],
@@ -51,9 +51,9 @@ exports.RouletteExploreSkillController = RouletteExploreSkillController, (_a = R
     [700103, _a.tFm],
     [10001007, _a.Z7m],
     [10001008, _a.oWm],
-    [800003, _a.uBf],
-    [2100081, _a.EGf],
-    [10001012, _a.EGf],
-    [10001100, _a.tPg]
+    [800003, _a.cBf],
+    [2100081, _a.IGf],
+    [10001012, _a.IGf],
+    [10001100, _a.sPg]
 ]);
 //# sourceMappingURL=RouletteExploreSkillController.js.map

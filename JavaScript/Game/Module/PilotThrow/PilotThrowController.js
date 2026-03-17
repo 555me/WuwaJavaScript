@@ -38,7 +38,7 @@ class PilotThrowController extends ControllerBase_1.ControllerBase {
                         e = Vector_1.Vector.Create(e.GetComponent(1)?.ActorLocationProxy),
                         i = o?.FlySpeed ?? ModelManager_1.ModelManager.PilotThrowModel.Setting.初速度,
                         l = o?.Gravity ?? ModelManager_1.ModelManager.PilotThrowModel.Setting.重力加速度,
-                        t = this.LFf(e, r, l, i, t);
+                        t = this.wFf(e, r, l, i, t);
                     if (t) {
                         ModelManager_1.ModelManager.PilotThrowModel.LaunchDirection.DeepCopy(t), ModelManager_1.ModelManager.PilotThrowModel.LaunchSpeed = i, ModelManager_1.ModelManager.PilotThrowModel.LaunchGravity = l, ModelManager_1.ModelManager.PilotThrowModel.NeedMotorRide = o.IsAutoRide ?? !1, ModelManager_1.ModelManager.PilotThrowModel.DisableInterrupt = o.DisableInterrupt ?? !1;
                         t = Vector_1.Vector.Create(), i = (t.DeepCopy(r), t.SubtractionEqual(e), t.Normalize(), ModelManager_1.ModelManager.PilotThrowModel.ForceLookDir = t, ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity);
@@ -78,18 +78,20 @@ class PilotThrowController extends ControllerBase_1.ControllerBase {
                         if (o) {
                             var r = o.Gravity ?? t.重力加速度,
                                 o = o.FlySpeed ?? t.初速度,
-                                i = Vector_1.Vector.Create(e.ActorLocationProxy),
+                                i = Vector_1.Vector.Create(ControllerHolder_1.ControllerHolder.CameraController.CameraLocation),
                                 l = Vector_1.Vector.Create(),
-                                l = (l.FromUeVector(e.ActorTransform.TransformVector(t.抛物线起点偏移)), i.AdditionEqual(l), this.PKm.Set(0, 0, 0), this.AKm.DeepCopy(ControllerHolder_1.ControllerHolder.CameraController.CameraRotator), this.DKm || (this.DKm = Rotator_1.Rotator.Create(t.初速度仰角, 0, 0)), MathUtils_1.MathUtils.ComposeRotator(this.DKm, this.AKm, MathUtils_1.MathUtils.CommonTempRotator), MathUtils_1.MathUtils.CommonTempRotator.Vector(this.PKm), this.PKm.Normalize(), ModelManager_1.ModelManager.PilotThrowModel.LaunchDirection.DeepCopy(this.PKm), this.PKm.MultiplyEqual(o), this.UKm || (this.UKm = UE.NewArray(UE.BuiltinByte), this.UKm.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.UKm.Add(QueryTypeDefine_1.KuroObjectTypeQuery.Destructible), this.UKm.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet)), this.xKm || (this.xKm = new UE.PredictProjectilePathParams), UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, i.ToUeVector())),
-                                o = (this.xKm.StartLocation = l, this.xKm.LaunchVelocity = this.PKm.ToUeVectorOld(), this.xKm.bTraceWithCollision = !0, this.xKm.ProjectileRadius = t.射线检测半径, this.xKm.ObjectTypes = this.UKm, this.xKm.bTraceComplex = !1, this.xKm.DrawDebugType = t.DebugMode ? 2 : 0, this.xKm.DrawDebugTime = .1, this.xKm.MaxSimTime = 40, this.xKm.SimFrequency = 3, this.xKm.OverrideGravityZ = r, UE.NewArray(UE.Actor)),
-                                r = (o.Add(e.Owner), this.xKm.ActorsToIgnore = o, this.BKm || (this.BKm = (0, puerts_1.$ref)(new UE.PredictProjectilePathResult)), UE.GameplayStatics.Blueprint_PredictProjectilePath_Advanced(GlobalData_1.GlobalData.World, this.xKm, this.BKm)),
-                                a = (0, puerts_1.$unref)(this.BKm).PathData,
-                                n = (this.hsr ? this.hsr.Empty() : this.hsr = UE.NewArray(UE.VectorDouble), new UE.VectorDouble(l));
-                            for (let e = 0; e < a.Num(); e++) {
-                                let t = new UE.VectorDouble(a.Get(e).Location);
-                                t = t.op_Subtraction(n), this.hsr.Add(t)
+                                a = Rotator_1.Rotator.Create(ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Pitch, ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw, 0),
+                                n = new UE.TransformDouble,
+                                a = (n.SetLocation(i.ToUeVector()), n.SetRotation(a.ToUeRotator().Quaternion()), l.FromUeVector(n.TransformVector(t.抛物线起点偏移)), i.AdditionEqual(l), this.PKm.Set(0, 0, 0), this.AKm.DeepCopy(ControllerHolder_1.ControllerHolder.CameraController.CameraRotator), this.DKm || (this.DKm = Rotator_1.Rotator.Create(t.初速度仰角, 0, 0)), MathUtils_1.MathUtils.ComposeRotator(this.DKm, this.AKm, MathUtils_1.MathUtils.CommonTempRotator), MathUtils_1.MathUtils.CommonTempRotator.Vector(this.PKm), this.PKm.Normalize(), ModelManager_1.ModelManager.PilotThrowModel.LaunchDirection.DeepCopy(this.PKm), this.PKm.MultiplyEqual(o), this.UKm || (this.UKm = UE.NewArray(UE.BuiltinByte), this.UKm.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.UKm.Add(QueryTypeDefine_1.KuroObjectTypeQuery.Destructible), this.UKm.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet)), this.xKm || (this.xKm = new UE.PredictProjectilePathParams), UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, i.ToUeVector())),
+                                n = (this.xKm.StartLocation = a, this.xKm.LaunchVelocity = this.PKm.ToUeVectorOld(), this.xKm.bTraceWithCollision = !0, this.xKm.ProjectileRadius = t.射线检测半径, this.xKm.ObjectTypes = this.UKm, this.xKm.bTraceComplex = !1, this.xKm.DrawDebugType = t.DebugMode ? 2 : 0, this.xKm.DrawDebugTime = .1, this.xKm.MaxSimTime = 40, this.xKm.SimFrequency = 3, this.xKm.OverrideGravityZ = r, UE.NewArray(UE.Actor)),
+                                l = (n.Add(e.Owner), this.xKm.ActorsToIgnore = n, this.BKm || (this.BKm = (0, puerts_1.$ref)(new UE.PredictProjectilePathResult)), UE.GameplayStatics.Blueprint_PredictProjectilePath_Advanced(GlobalData_1.GlobalData.World, this.xKm, this.BKm)),
+                                s = (0, puerts_1.$unref)(this.BKm).PathData,
+                                h = (this.hsr ? this.hsr.Empty() : this.hsr = UE.NewArray(UE.VectorDouble), new UE.VectorDouble(a));
+                            for (let e = 0; e < s.Num(); e++) {
+                                let t = new UE.VectorDouble(s.Get(e).Location);
+                                t = t.op_Subtraction(h), this.hsr.Add(t)
                             }
-                            this.msr.D_SetSplinePoints(this.hsr, 0, !0), this.csr.D_K2_SetActorLocation(i.ToUeVector(), !1, void 0, !0), MathUtils_1.MathUtils.CommonTempVector.FromUeVector(this.hsr.Get(this.hsr.Num() - 1)), MathUtils_1.MathUtils.CommonTempVector.AdditionEqual(i), ModelManager_1.ModelManager.PilotThrowModel.ProjectileSplineLastPoint.DeepCopy(MathUtils_1.MathUtils.CommonTempVector), r ? this.dsr && EffectSystem_1.EffectSystem.IsValid(this.dsr) ? EffectSystem_1.EffectSystem.GetEffectActor(this.dsr)?.D_K2_SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), !1, void 0, !0) : (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.dsr = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t.终点特效.ToAssetPathName(), "[PilotThrowController] FinalDestinationEffectHandle", new EffectContext_1.EffectContext(e.Entity.Id))) : this.dsr && EffectSystem_1.EffectSystem.IsValid(this.dsr) && (EffectSystem_1.EffectSystem.StopEffectById(this.dsr, "[PortalController] ClearProjectilePoints", !0), this.dsr = void 0)
+                            this.msr.D_SetSplinePoints(this.hsr, 0, !0), this.csr.D_K2_SetActorLocation(i.ToUeVector(), !1, void 0, !0), MathUtils_1.MathUtils.CommonTempVector.FromUeVector(this.hsr.Get(this.hsr.Num() - 1)), MathUtils_1.MathUtils.CommonTempVector.AdditionEqual(i), ModelManager_1.ModelManager.PilotThrowModel.ProjectileSplineLastPoint.DeepCopy(MathUtils_1.MathUtils.CommonTempVector), l ? this.dsr && EffectSystem_1.EffectSystem.IsValid(this.dsr) ? EffectSystem_1.EffectSystem.GetEffectActor(this.dsr)?.D_K2_SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), !1, void 0, !0) : (o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.dsr = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t.终点特效.ToAssetPathName(), "[PilotThrowController] FinalDestinationEffectHandle", new EffectContext_1.EffectContext(o.Entity.Id))) : this.dsr && EffectSystem_1.EffectSystem.IsValid(this.dsr) && (EffectSystem_1.EffectSystem.StopEffectById(this.dsr, "[PortalController] ClearProjectilePoints", !0), this.dsr = void 0)
                         } else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] UpdateProjectileSpline hookPointConfig is null")
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] UpdateProjectileSpline actorComp is null")
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] UpdateProjectileSpline curEntity is null")
@@ -102,7 +104,7 @@ class PilotThrowController extends ControllerBase_1.ControllerBase {
     static OnInit() {
         return this.PauseTick(), !0
     }
-    static LFf(t, e, o, r, i) {
+    static wFf(t, e, o, r, i) {
         var l, a, n = Vector_1.Vector.Create(),
             e = (n.DeepCopy(e), n.SubtractionEqual(t), Math.sqrt(n.X * n.X + n.Y * n.Y)),
             t = n.Z;
@@ -110,7 +112,7 @@ class PilotThrowController extends ControllerBase_1.ControllerBase {
     }
     static RequestChangePilotState(t) {
         var e = Protocol_1.Aki.Protocol.cif.create();
-        e.nKn = t ? Protocol_1.Aki.Protocol.mif.Proto_PTOThrow : Protocol_1.Aki.Protocol.mif.Proto_PTOCancel, Net_1.Net.Call(25999, e, () => {})
+        e.nKn = t ? Protocol_1.Aki.Protocol.mif.Proto_PTOThrow : Protocol_1.Aki.Protocol.mif.Proto_PTOCancel, Net_1.Net.Call(17208, e, () => {})
     }
 }(exports.PilotThrowController = PilotThrowController).NeedKeepCameraAndUi = !0, PilotThrowController.hsr = void 0, PilotThrowController.usr = void 0, PilotThrowController.csr = void 0, PilotThrowController.msr = void 0, PilotThrowController.dsr = void 0, PilotThrowController.UKm = void 0, PilotThrowController.xKm = void 0, PilotThrowController.BKm = void 0, PilotThrowController.PKm = Vector_1.Vector.Create(), PilotThrowController.AKm = Rotator_1.Rotator.Create(), PilotThrowController.DKm = void 0;
 //# sourceMappingURL=PilotThrowController.js.map

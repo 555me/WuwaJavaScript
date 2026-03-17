@@ -9,6 +9,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     CharacterAttributeTypes_1 = require("../../../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes"),
+    FlagChallengeTempExpView_1 = require("../../../Battle/FlagChallenge/View/FlagChallengeTempExpView"),
     MoraleTempExpView_1 = require("../../../Battle/Morale/View/MoraleTempExpView"),
     HonamiStoryUtil_1 = require("../../../HonamiStory/HonamiStoryUtil"),
     ConcertoResponseItem_1 = require("../ConcertoResponseItem"),
@@ -22,7 +23,7 @@ const UE = require("ue"),
     BattleChildViewPanel_1 = require("./BattleChildViewPanel");
 class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.lJe = void 0, this._Je = void 0, this.uJe = void 0, this.cJe = void 0, this.m4u = void 0, this.DF_ = void 0, this.n$1 = void 0, this.oQd = void 0, this.Pdm = void 0, this.s$1 = !1, this.hWd = () => {
+        super(...arguments), this.lJe = void 0, this._Je = void 0, this.uJe = void 0, this.cJe = void 0, this.m4u = void 0, this.DF_ = void 0, this.n$1 = void 0, this.RnC = void 0, this.oQd = void 0, this.Pdm = void 0, this.s$1 = !1, this.LnC = !1, this.hWd = () => {
             var e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
             this.f4u(e)
         }, this.mJe = e => {
@@ -44,9 +45,13 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         }, this.Gd_ = e => {
             this.BF_(2, !e), this.kF_(e)
         }, this.Zpe = e => {
-            ModelManager_1.ModelManager.MoraleBattleModel?.IsMoraleActive() && this.a$1(e)
+            ModelManager_1.ModelManager.MoraleBattleModel?.IsMoraleActive() && this.a$1(e);
+            var t = ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsFlagChallengeBattleActive();
+            t && this.bnC(e)
         }, this.h$1 = e => {
             e ? ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.a$1(!0) : this.a$1(!1)
+        }, this.wnC = e => {
+            e ? ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.bnC(!0) : this.bnC(!1)
         }
     }
     OnRegisterComponent() {
@@ -103,10 +108,10 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() && (e = this.GetItem(6), this.oQd = await this.NewDynamicChildViewByResourceId(e, "UiItem_HonamiStoryMainBar", HonamiStoryView_1.HonamiStoryView), this.oQd.ShowBattleVisibleChildView(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10105) || (this.Pdm = await this.NewDynamicChildViewByResourceId(e, "UiItem_HonamiStoryMainQuestBar", HonamiStoryMainQuestView_1.HonamiStoryMainQuestView), this.Pdm.ShowBattleVisibleChildView()))
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnergyBarVisible, this.klu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRemoveRoleData, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnServerAttributeChange, this.dJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConcertoResponseOpen, this.mJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SeamlessTravelUIRefresh, this.hWd)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnergyBarVisible, this.klu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRemoveRoleData, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnServerAttributeChange, this.dJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConcertoResponseOpen, this.mJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, this.wnC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SeamlessTravelUIRefresh, this.hWd)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnergyBarVisible, this.klu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRemoveRoleData, this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnServerAttributeChange, this.dJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConcertoResponseOpen, this.mJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SeamlessTravelUIRefresh, this.hWd)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnergyBarVisible, this.klu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRemoveRoleData, this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnServerAttributeChange, this.dJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConcertoResponseOpen, this.mJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, this.wnC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SeamlessTravelUIRefresh, this.hWd)
     }
     BF_(e, t) {
         this.lJe?.SetVisible(e, t), this.uJe?.SetVisible(e, t), this._Je?.SetVisible(e, t), this.cJe?.SetVisible(e, t), this.m4u?.SetVisible(e, t)
@@ -125,6 +130,15 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         return e && !(e.length <= 0) && "MoraleTempExp" === e[0] && (e = this.n$1?.GetRootItem()) ? [e, e] : void 0
+    }
+    async PnC() {
+        var e;
+        this.RnC || this.LnC || (e = this.GetItem(6), this.LnC = !0, this.RnC = await this.NewDynamicChildViewByResourceId(e, "UiItem_FlagChallengeFightBar", FlagChallengeTempExpView_1.FlagChallengeTempExpView), this.LnC = !1)
+    }
+    bnC(e) {
+        e ? this.RnC ? this.RnC?.ShowBattleVisibleChildView() : this.PnC().then(() => {
+            ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsFlagChallengeBattleActive() && ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.RnC?.ShowBattleVisibleChildView()
+        }) : this.RnC?.HideBattleVisibleChildView()
     }
 }(exports.BottomPanel = BottomPanel).vJe = Stats_1.Stat.Create("[BattleView]BottomPanelTick"), BottomPanel.kQe = Stats_1.Stat.Create("[ChangeRole]BottomPanel");
 //# sourceMappingURL=BottomPanel.js.map

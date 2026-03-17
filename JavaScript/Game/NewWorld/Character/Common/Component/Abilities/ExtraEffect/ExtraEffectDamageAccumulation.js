@@ -33,13 +33,24 @@ class DamageAccumulation extends ExtraEffectBase_1.BuffEffect {
         t < e && this._Xo(3)
     }
     OnExecute(t, e) {
-        t === this.nXo && (this.rXo += e.Damage, this._Xo(0))
+        t !== this.nXo || 0 <= e.Damage || (this.rXo += -e.Damage, this._Xo(0))
+    }
+    CheckExecutable() {
+        return !!this.OwnerBuffComponent?.HasBuffAuthority()
     }
     static ApplyEffects(t, e, s, i) {
-        var r, a, h = [s.OwnerBuffComponent, i.OwnerBuffComponent];
+        var r, a, h = [i.OwnerBuffComponent, s.OwnerBuffComponent];
         for ([r, a] of h.entries()) {
-            var c = h[1 - r];
-            for (const f of a.BuffEffectManager.FilterById(19)) f.Check(e, c) && f.Execute(r, t)
+            if (a?.IsRoleBuffComponent()) {
+                var c = a;
+                if (c.HasBuffAuthority()) {
+                    var c = c.GetFormationBuffComp(),
+                        f = h[1 - r];
+                    for (const o of c.BuffEffectManager.FilterById(19)) o.Check(e, f) && o.Execute(r, t)
+                }
+            }
+            var u = h[1 - r];
+            for (const l of a.BuffEffectManager.FilterById(19)) l.Check(e, u) && l.Execute(r, t)
         }
     }
     static GetAccumulation(t) {
@@ -73,8 +84,10 @@ class DamageAccumulation extends ExtraEffectBase_1.BuffEffect {
     }
     CXo() {
         var t = this.OwnerBuffComponent.GetBuffByHandle(this.ActiveHandleId);
-        if (t?.IsValid())
-            for (const e of this.aXo) this.OwnerBuffComponent.AddIterativeBuff(e, t, void 0, !0, `因为其它buff额外效果而移除（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`)
+        if (t?.IsValid()) {
+            var e = this.OwnerBuffComponent.GetEntity()?.CheckGetComponent(223);
+            for (const s of this.aXo) e.AddIterativeBuff(s, t, void 0, !0, `因为其它buff额外效果而移除（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`)
+        }
     }
     dXo() {
         var e = this.OwnerEntity.GetComponent(3)?.ActorTransform,

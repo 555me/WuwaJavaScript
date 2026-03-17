@@ -9,7 +9,7 @@ const UE = require("ue"),
     MotorFightItemSmallGrid_1 = require("./View/Item/MotorFightItemSmallGrid");
 class MotorFightRankDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.kcg = void 0, this.Bqe = () => {
+        super(...arguments), this.lqe = void 0, this.qcg = void 0, this.Bqe = () => {
             return new MotorFightItemSmallGrid_1.MotorFightItemSmallGrid
         }, this.AMo = () => {
             this.CloseMe()
@@ -33,7 +33,7 @@ class MotorFightRankDetailView extends UiViewBase_1.UiViewBase {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo);
         var i = this.OpenParam,
             t = [];
-        t.push(this.SetTextureAsync(i.TexturePath, this.GetTexture(2))), this.GetText(3)?.SetText(i.Name), this.GetText(4)?.SetText(i.Score.toString()), this.GetText(5)?.SetText(i.WaveNum.toString()), this.GetText(6)?.SetText(i.KillNum.toString()), this.GetText(7)?.SetText(i.BuffGateNum.toString()), this.kcg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(8), this.GetItem(9).GetOwner(), this.Bqe), t.push(this.kcg.RefreshByDataAsync(i.ItemList)), await Promise.all(t), this.GetItem(10)?.SetUIActive(0 === i.ItemList.length)
+        t.push(this.SetTextureAsync(i.TexturePath, this.GetTexture(2))), this.GetText(3)?.SetText(i.Name), this.GetText(4)?.SetText(i.Score.toString()), this.GetText(5)?.SetText(i.WaveNum.toString()), this.GetText(6)?.SetText(i.KillNum.toString()), this.GetText(7)?.SetText(i.BuffGateNum.toString()), this.qcg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(8), this.GetItem(9).GetOwner(), this.Bqe), t.push(this.qcg.RefreshByDataAsync(i.ItemList)), await Promise.all(t), this.GetItem(10)?.SetUIActive(0 === i.ItemList.length)
     }
 }
 exports.MotorFightRankDetailView = MotorFightRankDetailView;

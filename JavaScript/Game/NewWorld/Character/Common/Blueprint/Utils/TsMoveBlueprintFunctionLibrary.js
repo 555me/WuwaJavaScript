@@ -145,7 +145,7 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetForceSpeed(t, e) {
         var i = EntitySystem_1.EntitySystem.GetComponent(t, 48);
-        i ? i.SetForceSpeed(e) : EntitySystem_1.EntitySystem.GetComponent(t, 249)?.SetForceSpeed(e)
+        i ? i.SetForceSpeed(e) : EntitySystem_1.EntitySystem.GetComponent(t, 250)?.SetForceSpeed(e)
     }
     static SetAddMove(t, e, i, n, r) {
         EntitySystem_1.EntitySystem.GetComponent(t, 48)?.SetAddMoveWithMesh(e, i, n, r)
@@ -341,7 +341,7 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static UpdateAnimInfoMoveRoleNpc(t, e) {
         var i, n, r = EntitySystem_1.EntitySystem.GetComponent(t, 188);
-        r?.Valid && (e = e, r = r.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (i = i.InputDirectProxy, r.InputDirect.Equals(i) || (r.InputDirect.DeepCopy(i), e.InputDirectRef = i.ToUeVectorOld())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 48))?.Valid && (n = i.Acceleration, r.Acceleration.Equals(n) || (r.Acceleration.DeepCopy(n), e.AccelerationRef = n.ToUeVectorOld()), n = i.IsMoving, r.IsMoving !== n && (r.IsMoving = n, e.IsMovingRef = n), n = i.HasMoveInput, r.HasMoveInput !== n && (r.HasMoveInput = n, e.HasMoveInputRef = n), n = i.Speed, r.Speed !== n && (r.Speed = n, e.SpeedRef = n), n = i.IsRegionMoveMode, r.IsRegionMoveMode !== n) && (r.IsRegionMoveMode = n, e.IsRegionMoveModeRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 242))?.Valid) && (n = i.IsOnVehicle, r.IsOnVehicle !== n && (r.IsOnVehicle = n, e.IsOnVehicle = n), t = i.VehicleTypeInt, r.VehicleType !== t) && (r.VehicleType = t, e.VehicleType = t)
+        r?.Valid && (e = e, r = r.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (i = i.InputDirectProxy, r.InputDirect.Equals(i) || (r.InputDirect.DeepCopy(i), e.InputDirectRef = i.ToUeVectorOld())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 48))?.Valid && (n = i.Acceleration, r.Acceleration.Equals(n) || (r.Acceleration.DeepCopy(n), e.AccelerationRef = n.ToUeVectorOld()), n = i.IsMoving, r.IsMoving !== n && (r.IsMoving = n, e.IsMovingRef = n), n = i.HasMoveInput, r.HasMoveInput !== n && (r.HasMoveInput = n, e.HasMoveInputRef = n), n = i.Speed, r.Speed !== n && (r.Speed = n, e.SpeedRef = n), n = i.IsRegionMoveMode, r.IsRegionMoveMode !== n) && (r.IsRegionMoveMode = n, e.IsRegionMoveModeRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 243))?.Valid) && (n = i.IsOnVehicle, r.IsOnVehicle !== n && (r.IsOnVehicle = n, e.IsOnVehicle = n), t = i.VehicleTypeInt, r.VehicleType !== t) && (r.VehicleType = t, e.VehicleType = t)
     }
     static TurnOnAutomaticFlightMode(t, e) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
@@ -422,13 +422,13 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return !0
     }
     static LeftStartSwing(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 327)?.LeftStartSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 329)?.LeftStartSwing()
     }
     static LeftLoopSwing(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 327)?.LeftLoopSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 329)?.LeftLoopSwing()
     }
     static LeftEndSwing(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 327)?.LeftEndSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 329)?.LeftEndSwing()
     }
     static ResetClimbConfig(t, e) {
         EntitySystem_1.EntitySystem.GetComponent(t, 36)?.ResetClimbObjectConfig(e)

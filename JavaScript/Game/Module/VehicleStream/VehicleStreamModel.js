@@ -9,10 +9,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     Vector_1 = require("../../../Core/Utils/Math/Vector");
 class VehicleStreamModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.EnableDebug = !1, this.EnableInteractionSinglePass = !1, this.EnableRotationOptimize = !0, this.TransportSystemInitDone = !1, this.SplineLocation = Vector_1.Vector.Create(), this.SplineRotation = Rotator_1.Rotator.Create(), this.BasisForwardVector = Vector_1.Vector.Create(), this.BasisUpVector = Vector_1.Vector.Create(), this.BasisRightVector = Vector_1.Vector.Create(), this.CacheVector = Vector_1.Vector.Create(), this.lxm = new Map, this._xm = new Map, this.uxm = new Map, this.eNf = new Map, this.cxm = new Map, this.dxm = new Map, this.MMf = new Map
+        super(...arguments), this.EnableDebug = !1, this.EnableInteractionSinglePass = !1, this.EnableRotationOptimize = !0, this.TransportSystemInitDone = !1, this.SplineLocation = Vector_1.Vector.Create(), this.SplineRotation = Rotator_1.Rotator.Create(), this.BasisForwardVector = Vector_1.Vector.Create(), this.BasisUpVector = Vector_1.Vector.Create(), this.BasisRightVector = Vector_1.Vector.Create(), this.CacheVector = Vector_1.Vector.Create(), this.lxm = new Map, this._xm = new Map, this.uxm = new Map, this.tNf = new Map, this.cxm = new Map, this.dxm = new Map, this.qMf = new Map
     }
     OnLeaveLevel() {
-        return this.TransportSystemInitDone = !1, this.uxm.clear(), this.eNf.clear(), this.cxm.clear(), this.dxm.clear(), this.MMf.clear(), !0
+        return this.TransportSystemInitDone = !1, this.uxm.clear(), this.tNf.clear(), this.cxm.clear(), this.dxm.clear(), this.qMf.clear(), !0
     }
     GetAllVehicleTeam() {
         return this.lxm
@@ -41,7 +41,7 @@ class VehicleStreamModel extends ModelBase_1.ModelBase {
         var i = [];
         for (let e = 0; e < r.Num(); e++) {
             var a = r.Get(e);
-            this.eNf.set(a, t), i.push(a)
+            this.tNf.set(a, t), i.push(a)
         }
         return this.uxm.set(t, i), !0
     }
@@ -82,13 +82,13 @@ class VehicleStreamModel extends ModelBase_1.ModelBase {
         return !1
     }
     AddWaitTransportInitVehicle(e, t) {
-        this.MMf.set(e, t)
+        this.qMf.set(e, t)
     }
     GetWaitTransportInitVehicles() {
-        return this.MMf
+        return this.qMf
     }
     GetIntersectionId(e) {
-        return this.eNf.get(e) ?? 0
+        return this.tNf.get(e) ?? 0
     }
 }
 exports.VehicleStreamModel = VehicleStreamModel;

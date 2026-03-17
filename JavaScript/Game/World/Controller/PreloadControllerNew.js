@@ -158,7 +158,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         o = new GameModePromise_1.GameModePromise, ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主要资源", ["CreatureDataId", u?.CreatureDataComponent?.GetCreatureDataId()], ["EntityId", e.Entity?.Id], ["ModelId", i?.GetModelId()], ["Dis", c?.描述], ["BP", c?.蓝图.ToAssetPathName()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o), t = await o.Promise;
         if (_?.Stop(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载主要资源失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()]), u.DoCallback(2), l?.Stop(), n.Stop(), 2;
         if (!e?.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        var c = e.Entity.GetComponent(232),
+        var c = e.Entity.GetComponent(233),
             C = (c && (c.InitPreload(u), await c.InitMorph()), new Array);
         switch (d?.Start(), i.GetEntityConfigType()) {
             case Protocol_1.Aki.Protocol.rLs.F6n:
@@ -236,7 +236,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         o = new GameModePromise_1.GameModePromise;
         this.LoadAssetAsync(t, 101, !1, o);
         let r = await o.Promise;
-        return r && (this.QUg(e, t), o = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(t, 101, !1, o), r = await o.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 结束", ["id", e], ["result", r]), r ? 3 : 2
+        return r && (this.zUg(e, t), o = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(t, 101, !1, o), r = await o.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 结束", ["id", e], ["result", r]), r ? 3 : 2
     }
     static hI1(e, o) {
         var t = ModelManager_1.ModelManager.PreloadModelNew;
@@ -259,7 +259,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
             }
         } else "PlaySequenceData" === l.Name && (n = l.Params.Path) && t.PlotAssetManager.AddPath(o, n)
     }
-    static QUg(e, o) {
+    static zUg(e, o) {
         var t, r = ModelManager_1.ModelManager.PreloadModelNew;
         for (const a of r.PlotAssetManager.GetAllLoadedAssets(e)) a.IsA(UE.BP_SequenceData_C.StaticClass()) && (t = a).NeedSwitchMainCharacter && t.GeneratedData && (1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? (r.PlotAssetManager.AddPath(o, t.GeneratedData.MalePlayerBP.ToAssetPathName()), r.PlotAssetManager.AddPath(o, t.GeneratedData.MaleMesh.ToAssetPathName())) : 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() && (r.PlotAssetManager.AddPath(o, t.GeneratedData.FemalePlayerBP.ToAssetPathName()), r.PlotAssetManager.AddPath(o, t.GeneratedData.FemaleMesh.ToAssetPathName())))
     }

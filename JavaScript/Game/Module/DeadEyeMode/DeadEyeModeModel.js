@@ -7,10 +7,10 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     EventSystem_1 = require("../../Common/Event/EventSystem");
 class DeadEyeModeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.SQf = 0, this.bcm = void 0, this.Rcm = [], this.eYm = [], this.$Ym = [], this.RevertMaterialComponentsMaps = new Map, this.CharRenderingComponents = new Map, this.wcm = 0, this.WYm = .02, this.eig = 0, this.Lcm = 0, this.CurrentEnergy = 0, this.TimeScaleTransitionTime = 0, this.TriggerEntityCreatureDataId = 0, this.FilterEffectPath = void 0, this.TargerNotLockDaPath = void 0, this.TargerLockedDaPath = void 0, this.FinishEvent = void 0, this.HideFollowShooterWhenFinish = !0, this.LerpElapsedTime = 0, this.ViewStartSequenceFinish = !1, this.DeadEyeFollowShooterConfig = void 0, this.HighlightDataLockedAsset = void 0, this.HighlightDataNotLockAsset = void 0
+        super(...arguments), this.MQf = 0, this.bcm = void 0, this.Rcm = [], this.eYm = [], this.$Ym = [], this.RevertMaterialComponentsMaps = new Map, this.CharRenderingComponents = new Map, this.wcm = 0, this.WYm = .02, this.tig = 0, this.Lcm = 0, this.CurrentEnergy = 0, this.TimeScaleTransitionTime = 0, this.TriggerEntityCreatureDataId = 0, this.FilterEffectPath = void 0, this.TargerNotLockDaPath = void 0, this.TargerLockedDaPath = void 0, this.FinishEvent = void 0, this.HideFollowShooterWhenFinish = !0, this.LerpElapsedTime = 0, this.ViewStartSequenceFinish = !1, this.DeadEyeFollowShooterConfig = void 0, this.HighlightDataLockedAsset = void 0, this.HighlightDataNotLockAsset = void 0
     }
     get Type() {
-        return this.SQf
+        return this.MQf
     }
     get CurDeadEyeModeStage() {
         return this.wcm
@@ -19,7 +19,7 @@ class DeadEyeModeModel extends ModelBase_1.ModelBase {
         return 1 === this.CurDeadEyeModeStage || 2 === this.CurDeadEyeModeStage
     }
     get MaxEnergy() {
-        return this.eig
+        return this.tig
     }
     get BulletConsumption() {
         return this.bcm.BulletConsumption
@@ -37,7 +37,7 @@ class DeadEyeModeModel extends ModelBase_1.ModelBase {
         return !(this.HighlightDataLockedAsset = void 0)
     }
     StartDeadEyeMode(t, e, i, s, h, r, o, n, d) {
-        this.SQf = t, this.bcm = e, this.WYm = r, this.Lcm = o ?? 0, this.eig = i, this.CurrentEnergy = this.MaxEnergy, this.TimeScaleTransitionTime = s, this.TriggerEntityCreatureDataId = h, this.FilterEffectPath = n?.FilterEffect, this.TargerNotLockDaPath = n?.TargetIdleMaterialDa, this.TargerLockedDaPath = n?.TargetLockedMaterialDa, this.FinishEvent = d, this.LerpElapsedTime = 0, this.ViewStartSequenceFinish = !1, this.RevertMaterialComponentsMaps.clear(), this.CharRenderingComponents.clear()
+        this.MQf = t, this.bcm = e, this.WYm = r, this.Lcm = o ?? 0, this.tig = i, this.CurrentEnergy = this.MaxEnergy, this.TimeScaleTransitionTime = s, this.TriggerEntityCreatureDataId = h, this.FilterEffectPath = n?.FilterEffect, this.TargerNotLockDaPath = n?.TargetIdleMaterialDa, this.TargerLockedDaPath = n?.TargetLockedMaterialDa, this.FinishEvent = d, this.LerpElapsedTime = 0, this.ViewStartSequenceFinish = !1, this.RevertMaterialComponentsMaps.clear(), this.CharRenderingComponents.clear()
     }
     EnterNextStage() {
         this.wcm++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeadEyeModeStageChange)

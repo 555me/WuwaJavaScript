@@ -26,9 +26,9 @@ class PeriodicityChallengeView extends UiTabViewBase_1.UiTabViewBase {
         }, this.Qam = (e, i) => {
             this.a8e = e, this.H6e?.SetToggleState(0, !1), this.H6e = i;
             e = this.s8e.indexOf(this.a8e), 0 <= e && this.r8e.SelectGridProxy(e, !1), i = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(this.a8e);
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, i.HelpGroupId), this.sLg(), this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch")
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, i.HelpGroupId), this.uLg(), this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch")
         }, this.Kam = e => this.a8e !== e, this.GOe = void 0, this.kOe = e => {
-            this.aLg(), this.sLg()
+            this.cLg(), this.uLg()
         }
     }
     OnRegisterComponent() {
@@ -41,21 +41,21 @@ class PeriodicityChallengeView extends UiTabViewBase_1.UiTabViewBase {
             [5, UE.UIItem]
         ]
     }
-    sLg() {
+    uLg() {
         var e = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(this.a8e)[1];
         this.$am?.RefreshByData(this.e1m(e))
     }
-    aLg() {
+    cLg() {
         this.$8i = this.ExtraParams;
         var e = this.$8i,
             e = "PeriodicityChallengeView" === e?.OpenTabViewName ? Number(e?.OpenParam) : this.a8e,
-            i = this.TDg();
+            i = this.ADg();
         let t = 0;
         void 0 !== e && ((e = this.s8e.indexOf(Number(e))) < i.length ? t = e : this.a8e = this.s8e[0]), this.r8e.RefreshByData(i, void 0, () => {
             this.r8e.UnsafeGetGridProxy(t)?.OnlySetSelectToggle(1)
         })
     }
-    TDg() {
+    ADg() {
         var i = this.s8e.length,
             t = new Array;
         for (let e = 0; e < i; e++) {
@@ -97,7 +97,7 @@ class PeriodicityChallengeView extends UiTabViewBase_1.UiTabViewBase {
     OnStart() {
         this.$am = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.Xam), this.r8e = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(2).GetOwner(), this.Wam);
         var e = ModelManager_1.ModelManager.AdventureGuideModel.GetAllCanShowDungeonTypeList("PeriodicityChallengeView");
-        this.s8e = e, this.l8e = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this._8e = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Erg()
+        this.s8e = e, this.l8e = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this._8e = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Irg()
     }
     OnBeforeShow() {
         this.$8i = this.ExtraParams;
@@ -105,18 +105,18 @@ class PeriodicityChallengeView extends UiTabViewBase_1.UiTabViewBase {
             e = "PeriodicityChallengeView" === e?.OpenTabViewName ? Number(e?.OpenParam) : this.a8e;
         let i = 0;
         void 0 !== e && 0 <= (e = this.s8e.indexOf(Number(e))) && (i = e);
-        e = this.TDg();
+        e = this.ADg();
         this.r8e.RefreshByData(e, void 0, () => {
             this.r8e.SelectGridProxy(i, !1), this.r8e.ScrollToGridIndex(i), this.r8e.UnsafeGetGridProxy(i)?.SetSelectToggle()
         }), this.l8e?.PlayLevelSequenceByName("Start")
     }
     OnBeforeDestroy() {
-        this.l8e?.Clear(), this.l8e = void 0, this._8e?.Clear(), this._8e = void 0, this.Irg()
-    }
-    Erg() {
-        return !this.GOe && (this.kot(), !0)
+        this.l8e?.Clear(), this.l8e = void 0, this._8e?.Clear(), this._8e = void 0, this.Trg()
     }
     Irg() {
+        return !this.GOe && (this.kot(), !0)
+    }
+    Trg() {
         return !!this.GOe && (this.xHe(), !0)
     }
     kot() {

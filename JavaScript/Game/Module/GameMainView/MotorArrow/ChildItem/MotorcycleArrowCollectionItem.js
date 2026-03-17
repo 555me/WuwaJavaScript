@@ -34,14 +34,14 @@ class MotorcycleArrowCollectionItem extends UiPanelBase_1.UiPanelBase {
         this.$pt.PlaySequencePurely("Start")
     }
     UpdateData(i, t) {
-        this.CollectionData = i, this.i8u(), this.Zhg(), t && this.$pt.PlaySequencePurely("Start")
+        this.CollectionData = i, this.i8u(), this.elg(), t && this.$pt.PlaySequencePurely("Start")
     }
     i8u() {
         var i = this.CollectionData.Config.Quality,
             i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightQuality(i);
         this.SetTextureByPath(i.DetailCardBg, this.TextureQualityBg)
     }
-    Zhg() {
+    elg() {
         var i = this.CollectionData.Config,
             t = (this.GetText(2).ShowTextNew(i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.TextCollectionDesc, i.Desc, ...i.DescParam), ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetCollectionTypeConfigById(i.Type));
         this.TextCollectionType.ShowTextNew(t.Name), this.SetSpriteByPath(t.Icon, this.SpriteTypeIcon, !1), this.SetTextureByPath(i.IconBig, this.TextureIcon)

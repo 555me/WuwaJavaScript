@@ -60,7 +60,7 @@ let SceneItemTurntableControllerComponent = SceneItemTurntableControllerComponen
         return !0
     }
     OnStart() {
-        return this.Xte = this.Entity.GetComponent(208), this.Xte ? (this.p_n && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "稷廷开门机关组件初始化错误，找不到LevelTagComponent"), !1)
+        return this.Xte = this.Entity.GetComponent(209), this.Xte ? (this.p_n && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "稷廷开门机关组件初始化错误，找不到LevelTagComponent"), !1)
     }
     OnActivate() {
         this.SetAllowRotate(!1), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "SceneItemTurntableControllerComponent.OnActivate，重复添加事件", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n)
@@ -72,7 +72,7 @@ let SceneItemTurntableControllerComponent = SceneItemTurntableControllerComponen
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0
     }
     E_n() {
-        var t = this.Entity?.GetComponent(214);
+        var t = this.Entity?.GetComponent(215);
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "稷廷开门机关组件初始化错误，SceneItemActorComponent组件获取失败"), !1;
         for (const s of this.v_n) {
             var e = "Ring" + s.Index,
@@ -274,7 +274,7 @@ let SceneItemTurntableControllerComponent = SceneItemTurntableControllerComponen
     }
     y_n() {
         var t;
-        this.u1t && ((t = Protocol_1.Aki.Protocol.f0s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()), Net_1.Net.Call(25223, t, t => {
+        this.u1t && ((t = Protocol_1.Aki.Protocol.f0s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()), Net_1.Net.Call(18076, t, t => {
             t?.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && t?.G9n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrStateEntityStateNoChange && (this.M_n && this.GetRotateAllowed() && this.IsBusyRotating() && this.TriggerStopAllRingsRotate(), this.TriggerResetAllRingsToInitAngle(!0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnTurntableControllerBusyStateChange, !1, !1))
         }))
     }

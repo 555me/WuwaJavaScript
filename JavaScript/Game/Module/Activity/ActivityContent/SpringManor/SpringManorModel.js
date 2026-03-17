@@ -31,7 +31,7 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         }, this.zpe = (e, r) => {
             r = r.Entity.GetComponent(0).GetPbDataId();
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetAllGuessJokerNpcIds().includes(r) && ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearHideJokerNpcRecord(r)
-        }, this.O0g = !1, this.G0g = 0, this.jxg = 0, this.qkg = void 0, this.tkg = 0, this.Okg = void 0, this.Jqg = void 0, this.Vvg = () => {
+        }, this.G0g = !1, this.F0g = 0, this.Uxg = 0, this.jkg = void 0, this.tkg = 0, this.$kg = void 0, this.wOg = void 0, this.Hvg = () => {
             var e = this.GetAtmosphereLevel(),
                 r = this.ActivityData.GetAtmosphere(),
                 t = this.GetNextLevel();
@@ -40,27 +40,27 @@ class SpringManorModel extends ModelBase_1.ModelBase {
                 CurLevelAtmosphere: r,
                 CurLevelMaxAtmosphere: this.GetLevelNeedExp(t)
             }
-        }, this.V2g = (e, r, t, i, n) => {
+        }, this.pqg = (e, r, t, i, n) => {
             ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, r, t, i, n)
-        }, this.H2g = (e, r, t, i, n) => ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, r, t, i, n), this.j2g = () => {
+        }, this.vqg = (e, r, t, i, n) => ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, r, t, i, n), this.yqg = () => {
             var e = this.ActivityData;
             return e && e.IsFunctionUnlocked(3)
-        }, this.$2g = () => {
+        }, this.Sqg = () => {
             var e = this.ActivityData;
             return e && e.IsFunctionUnlocked(4)
-        }, this.W2g = () => {
+        }, this.Mqg = () => {
             var e = this.ActivityData;
             return e && e.IsFunctionUnlocked(6)
-        }, this.Q2g = () => {
+        }, this.Eqg = () => {
             var e = this.ActivityData;
             return e && e.IsFunctionUnlocked(5)
         }
     }
     OnInit() {
-        return this.K2g(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), !0
+        return this.Iqg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), !0
     }
     OnClear() {
-        return this.X2g(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), !0
+        return this.Tqg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), !0
     }
     SetActivityId(e) {
         this.LOe = e
@@ -79,10 +79,10 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         return ConfigManager_1.ConfigManager.SpringManorConfig.GetScoreRewardConfigListByActivityId(this.LOe)
     }
     CheckMainQuestIsFinished() {
-        if (this.O0g) return this.O0g;
+        if (this.G0g) return this.G0g;
         for (const e of ConfigManager_1.ConfigManager.SpringManorConfig.GetAllMainTaskConfig())
             if (!ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e.QuestId)) return !1;
-        return this.O0g = !0
+        return this.G0g = !0
     }
     GetFirstUnFinishedMainQuestConfig() {
         for (const e of ConfigManager_1.ConfigManager.SpringManorConfig.GetAllMainTaskConfig())
@@ -92,10 +92,10 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         e = ConfigManager_1.ConfigManager.SpringManorConfig.GetMainTaskConfigByQuestId(e);
         if (void 0 !== e) {
             var t, i = this.ActivityData;
-            if (i) return i = i.BeginOpenTime, t = TimeUtil_1.TimeUtil.GetServerTime(), (i = i + e.OpenDay * TimeUtil_1.TimeUtil.OneDaySeconds - t) <= 0 ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.LockDesc) : (t = this.F0g(i), void 0 !== r && void 0 !== t ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), StringUtils_1.StringUtils.Format(e, t)) : t)
+            if (i) return i = i.BeginOpenTime, t = TimeUtil_1.TimeUtil.GetServerTime(), (i = i + e.OpenDay * TimeUtil_1.TimeUtil.OneDaySeconds - t) <= 0 ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.LockDesc) : (t = this.N0g(i), void 0 !== r && void 0 !== t ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), StringUtils_1.StringUtils.Format(e, t)) : t)
         }
     }
-    F0g(e) {
+    N0g(e) {
         var r = (e = e <= 1 ? 1 : e) >= CommonDefine_1.SECOND_PER_DAY ? 3 : e >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
             t = e >= CommonDefine_1.SECOND_PER_DAY ? 2 : e >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
         return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, r, t).CountDownText
@@ -136,46 +136,46 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         return this.IsMainQuest(e) || this.IsSubQuest(e)
     }
     GetTrackingSubQuestId() {
-        return this.G0g
+        return this.F0g
     }
     CheckTrackingSubQuest() {
-        return 0 !== this.G0g
+        return 0 !== this.F0g
     }
     IsTrackingSubQuest(e) {
-        return 0 !== e && 0 !== this.G0g && this.G0g === e
+        return 0 !== e && 0 !== this.F0g && this.F0g === e
     }
     SetTrackingSubQuestId(e) {
-        this.G0g = e
+        this.F0g = e
     }
     ClearTrackingSubQuest() {
-        this.G0g = 0
+        this.F0g = 0
     }
     GetCurrentTrackRewardId() {
-        return this.jxg
+        return this.Uxg
     }
     GetCurrentTrackRewardPosition() {
-        return this.qkg
+        return this.jkg
     }
     SetCurrentTrackRewardId(e, r) {
-        this.jxg = e, this.qkg = r
+        this.Uxg = e, this.jkg = r
     }
     ClearCurrentTrackRewardId() {
-        this.jxg = 0, this.qkg = void 0
+        this.Uxg = 0, this.jkg = void 0
     }
     GetCurrentTrackGetWayId() {
         return this.tkg
     }
     GetCurrentTrackGetWayPosition() {
-        return this.Okg
+        return this.$kg
     }
     SetCurrentTrackGetWayId(e, r) {
-        this.tkg = e, this.Okg = r
+        this.tkg = e, this.$kg = r
     }
     ClearCurrentTrackGetWayId() {
-        this.tkg = 0, this.Okg = void 0
+        this.tkg = 0, this.$kg = void 0
     }
     HasAnyCanAutoEndTrack() {
-        return 0 !== this.jxg || 0 !== this.tkg
+        return 0 !== this.Uxg || 0 !== this.tkg
     }
     CheckPositionIsInAutoEndRange(e) {
         var r = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
@@ -249,11 +249,11 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         return r
     }
     SetAtmosphereStageUpParam(e) {
-        this.Jqg = e
+        this.wOg = e
     }
     GetAtmosphereStageUpParam() {
         var e;
-        if (this.Jqg) return e = this.Jqg, this.Jqg = void 0, e
+        if (this.wOg) return e = this.wOg, this.wOg = void 0, e
     }
     GetActivityConfig() {
         return ConfigManager_1.ConfigManager.SpringManorConfig.GetActivityConfigByActivityId(this.LOe)
@@ -338,7 +338,7 @@ class SpringManorModel extends ModelBase_1.ModelBase {
                 var r = r.BeginOpenTime,
                     t = TimeUtil_1.TimeUtil.GetServerTime(),
                     r = r + e.OpenDay * TimeUtil_1.TimeUtil.OneDaySeconds;
-                if (!(r < t)) return this.F0g(r - t)
+                if (!(r < t)) return this.N0g(r - t)
             }
         }
     }
@@ -346,11 +346,11 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
         return !e || e.GetAttributeData().GetAttrValueById(HEALTH_ID) <= 0
     }
-    K2g() {
+    Iqg() {
         var e = ModelManager_1.ModelManager.FurnitureModel;
-        e.GetAtmosphereLevelDataDelegate = this.Vvg, e.SaveLocalDataDelegate = this.V2g, e.GetLocalDataDelegate = this.H2g, e.GetFurnitureFunctionIsUnlockedDelegate = this.j2g, e.GetShopFunctionUnlockedDelegate = this.$2g, e.GetHandBookFunctionUnlockedDelegate = this.W2g, e.GetPresetFunctionUnlockedDelegate = this.Q2g
+        e.GetAtmosphereLevelDataDelegate = this.Hvg, e.SaveLocalDataDelegate = this.pqg, e.GetLocalDataDelegate = this.vqg, e.GetFurnitureFunctionIsUnlockedDelegate = this.yqg, e.GetShopFunctionUnlockedDelegate = this.Sqg, e.GetHandBookFunctionUnlockedDelegate = this.Mqg, e.GetPresetFunctionUnlockedDelegate = this.Eqg
     }
-    X2g() {
+    Tqg() {
         var e = ModelManager_1.ModelManager.FurnitureModel;
         e.GetAtmosphereLevelDataDelegate = void 0, e.SaveLocalDataDelegate = void 0, e.GetLocalDataDelegate = void 0, e.GetFurnitureFunctionIsUnlockedDelegate = void 0, e.GetShopFunctionUnlockedDelegate = void 0, e.GetHandBookFunctionUnlockedDelegate = void 0, e.GetPresetFunctionUnlockedDelegate = void 0
     }

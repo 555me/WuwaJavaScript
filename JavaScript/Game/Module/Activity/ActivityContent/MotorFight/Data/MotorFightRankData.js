@@ -37,16 +37,16 @@ class MotorFightRankData {
         this.ItemList.sort(this.UMc), this.HasData = !0
     }
     SetDataByServerInfo(t) {
-        if (t && 0 !== t.Ffg.Yma) {
-            this.Name = t.H8n, this.Score = t.Ffg.Yma, this.KillNum = t.Ffg.vDd, this.WaveNum = t.Ffg.jfg, this.BuffGateNum = t.Ffg.s3g, this.ItemList = [];
-            for (const r of t.Ffg.bMs) {
+        if (t && 0 !== t.bgg.Yma) {
+            this.Name = t.H8n, this.Score = t.bgg.Yma, this.KillNum = t.bgg.vDd, this.WaveNum = t.bgg.Pgg, this.BuffGateNum = t.bgg.V3g, this.ItemList = [];
+            for (const r of t.bgg.bMs) {
                 var i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemConfig(r.L8n),
                     e = new MotorFightItemData_1.MotorFightItemData(i, r.m9n),
                     e = (this.ItemList.push(e), this.ItemNumMap.get(i.Type) ?? new Map);
                 e.set(i.Quality, (e.get(i.Type) ?? 0) + r.m9n), this.ItemNumMap.set(i.Type, e)
             }
             this.ItemList.sort(this.UMc);
-            t = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightRoleConfig(t.Ffg.Q6n);
+            t = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightRoleConfig(t.bgg.Q6n);
             if (t) {
                 const o = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t.TrialRole),
                     a = this.FUu(o.ParentId);

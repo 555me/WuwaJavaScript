@@ -95,7 +95,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
         }, this.NH_ = t => {
             this.N9r?.SetComponentTickEnabled(!t)
         }, this.C7r = t => {
-            var e = this.b9r?.GetComponent(208);
+            var e = this.b9r?.GetComponent(209);
             e && (t ? e.AddTag(230094484) : e.RemoveTag(230094484))
         }, this.gIe = (t, e) => {
             ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === MANIPULATE_SKILL_ID && this.AddOrRemoveManipulateAirTag(e)
@@ -119,7 +119,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
         return this.ac = 0, this.x9r = this.Entity.GetComponent(1).Owner, !0
     }
     OnStart() {
-        return this.n$t = this.Entity.GetComponent(3), this.o4o = this.Entity.GetComponent(189), this.w9r = void 0, this.B9r = void 0, this.b9r = void 0, this.q9r = void 0, this.G9r = void 0, this.Ela = 0, this.V9r = new UE.TransformDouble, this.H9r = DRAW_SPHERE_DEBUG, this.W9r = ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange, this.Xte = this.Entity.GetComponent(217), this.s7r = this.Xte.ListenForTagAddOrRemove(40422668, this.gIe), this.Ore(), !0
+        return this.n$t = this.Entity.GetComponent(3), this.o4o = this.Entity.GetComponent(189), this.w9r = void 0, this.B9r = void 0, this.b9r = void 0, this.q9r = void 0, this.G9r = void 0, this.Ela = 0, this.V9r = new UE.TransformDouble, this.H9r = DRAW_SPHERE_DEBUG, this.W9r = ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange, this.Xte = this.Entity.GetComponent(218), this.s7r = this.Xte.ListenForTagAddOrRemove(40422668, this.gIe), this.Ore(), !0
     }
     Ore() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddSubCameraTag, this._7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveSubCameraTag, this.u7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddExtraHoldingTags, this.c7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveExtraHoldingTags, this.m7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.a7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish, this.d7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManipulateShowLandTips, this.C7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.d7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWorldOriginInUiMode, this.NH_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.d7r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive, this.g7r)
@@ -184,7 +184,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
     y7r(i) {
         const s = this.w9r.GetComponent(0)?.GetCreatureDataId(),
             a = Protocol_1.Aki.Protocol.Tds.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(s), a.xWn = !0, this.Q9r = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[CharacterManipulateComp] RequestChant(req)", ["Id", this.Entity.Id], ["PbdataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["F4n", s]), Net_1.Net.Call(27320, a, t => {
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(s), a.xWn = !0, this.Q9r = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[CharacterManipulateComp] RequestChant(req)", ["Id", this.Entity.Id], ["PbdataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["F4n", s]), Net_1.Net.Call(18879, a, t => {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[CharacterManipulateComp] RequestChant(resp)", ["Id", this.Entity.Id], ["PbdataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["F4n", s]), this.Q9r) {
                 switch (t.Q4n) {
                     case Protocol_1.Aki.Protocol.Q4n.KRs:
@@ -193,17 +193,17 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBeControlledEntityNotExist:
                         return this.Q9r = !1, void this.StopManipulate();
                     default:
-                        return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29931), this.Q9r = !1, void this.StopManipulate()
+                        return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29756), this.Q9r = !1, void this.StopManipulate()
                 }
                 var e;
-                this.B9r?.Valid ? (this.B9r.TryDisableTick("Chant"), this.I7r(i)) : ((e = Protocol_1.Aki.Protocol.Tds.create()).F4n = a.F4n, e.xWn = !1, Net_1.Net.Call(27320, e, t => {})), this.Q9r = !1
+                this.B9r?.Valid ? (this.B9r.TryDisableTick("Chant"), this.I7r(i)) : ((e = Protocol_1.Aki.Protocol.Tds.create()).F4n = a.F4n, e.xWn = !1, Net_1.Net.Call(18879, e, t => {})), this.Q9r = !1
             }
         })
     }
     I7r(t) {
         if (!this.Q9r) return !1;
         this.Entity.GetComponent(48)?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy);
-        var e = this.w9r?.GetComponent(214);
+        var e = this.w9r?.GetComponent(215);
         if (!e) return this.T7r(), this.StopManipulate(), !1;
         var i = this.o4o.CharacterMovement.CurrentFloor;
         if (i && i.HitResult.Actor === e.Owner) return this.T7r(), this.StopManipulate(), !1;
@@ -212,7 +212,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
         return i?.TryRemoveTagById(793256493), i?.TryRemoveSpecLockTag(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 31, "[CharacterManipulateComp] Draw", ["PbDataId", e.CreatureData.GetPbDataId()]), this.Draw(), t.Callback.Broadcast(!0), this.n7r = 2, !0
     }
     Draw() {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 22, "[Manipulate] Draw", ["State", this.ac]), !!this.w9r?.Valid && (this.b9r = this.w9r, this.q9r = this.b9r.GetComponent(214), this.G9r = this.b9r.GetComponent(167), this.w9r = void 0, this.B9r = void 0, this.k9r = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 31, "[CharacterManipulateComp] 对应控物进入Draw状态", ["PbDataId", this.q9r?.CreatureData.GetPbDataId()]), this.G9r?.SetState(3, "CharacterManipulateComponent.Draw"), this.Xte?.Valid && (this.Xte.RemoveTag(135557294), this.Xte.AddTag(2078326536)), this.l7r(1193763416), this.ac = 3, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateCompleteChanting), !0)
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 22, "[Manipulate] Draw", ["State", this.ac]), !!this.w9r?.Valid && (this.b9r = this.w9r, this.q9r = this.b9r.GetComponent(215), this.G9r = this.b9r.GetComponent(167), this.w9r = void 0, this.B9r = void 0, this.k9r = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 31, "[CharacterManipulateComp] 对应控物进入Draw状态", ["PbDataId", this.q9r?.CreatureData.GetPbDataId()]), this.G9r?.SetState(3, "CharacterManipulateComponent.Draw"), this.Xte?.Valid && (this.Xte.RemoveTag(135557294), this.Xte.AddTag(2078326536)), this.l7r(1193763416), this.ac = 3, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateCompleteChanting), !0)
     }
     Cast() {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 22, "[Manipulate] Cast", ["State", this.ac]), 5 !== this.ac) return !1;
@@ -244,7 +244,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
     Reset() {
         var t = this.b9r ?? this.w9r;
         if (t) {
-            var i = Vector_1.Vector.Create(t.GetComponent(214).ActorLocationProxy),
+            var i = Vector_1.Vector.Create(t.GetComponent(215).ActorLocationProxy),
                 s = Vector_1.Vector.Create(i);
             i.Set(i.X, i.Y, i.Z + 500), s.Set(s.X, s.Y, s.Z - 1e3);
             let e = void 0;
@@ -256,13 +256,13 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
                         break
                     }
                 }
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 31, "[CharacterManipulateComp] StopManipualte", ["Location", t.GetComponent(214).ActorLocationProxy], ["FloorName", e], ["id", this.Entity.Id])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 31, "[CharacterManipulateComp] StopManipualte", ["Location", t.GetComponent(215).ActorLocationProxy], ["FloorName", e], ["id", this.Entity.Id])
         }
         0 !== this.ac && this.Drop(), this.Sbo()
     }
     R7r() {
         var t;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 22, "[Manipulate] Hold", ["State", this.ac]), this.b9r?.Valid && (ModelManager_1.ModelManager.ManipulaterModel.NeedShowLandTips() && (this.b9r?.GetComponent(208))?.AddTag(230094484), this.N9r || (this.N9r = this.x9r.GetComponentByClass(UE.PhysicsHandleComponent.StaticClass()), this.N9r) || (this.N9r = this.x9r.AddComponentByClass(UE.PhysicsHandleComponent.StaticClass(), !1, new UE.Transform, !1)), this.G9r?.SetState(4, "CharacterManipulateComponent hold"), t = this.G9r.ManipulateBaseConfig, this.N9r.SetLinearStiffness(t.线性刚度), this.N9r.SetLinearDamping(t.线性阻尼), this.N9r.SetAngularStiffness(t.角刚度), this.N9r.SetAngularDamping(t.角度阻尼), this.G9r.ManipulateBaseConfig.控物保持使用物理 && (t = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.q9r.ActorLocation), this.N9r.GrabComponentAtLocationWithRotation(this.q9r.GetPrimitiveComponent(), FNameUtil_1.FNameUtil.EMPTY, t, this.q9r.ActorRotation)), this.Xte?.Valid && (this.Xte.RemoveTag(2078326536), this.Xte.AddTag(-624589333), this.G9r?.CannotCastWithoutTarget) && this.Xte.AddTag(-972568039), this.yol(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateStartChanting, this.G9r.ManipulateBaseConfig.读条时间, this.G9r.ManipulateBaseConfig.控物准星资源ID), this.ActiveHandFX(this.b9r), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestActiveOrDeactiveManipulateFx(this.b9r.Id, !0), this.ac = 4)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 22, "[Manipulate] Hold", ["State", this.ac]), this.b9r?.Valid && (ModelManager_1.ModelManager.ManipulaterModel.NeedShowLandTips() && (this.b9r?.GetComponent(209))?.AddTag(230094484), this.N9r || (this.N9r = this.x9r.GetComponentByClass(UE.PhysicsHandleComponent.StaticClass()), this.N9r) || (this.N9r = this.x9r.AddComponentByClass(UE.PhysicsHandleComponent.StaticClass(), !1, new UE.Transform, !1)), this.G9r?.SetState(4, "CharacterManipulateComponent hold"), t = this.G9r.ManipulateBaseConfig, this.N9r.SetLinearStiffness(t.线性刚度), this.N9r.SetLinearDamping(t.线性阻尼), this.N9r.SetAngularStiffness(t.角刚度), this.N9r.SetAngularDamping(t.角度阻尼), this.G9r.ManipulateBaseConfig.控物保持使用物理 && (t = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.q9r.ActorLocation), this.N9r.GrabComponentAtLocationWithRotation(this.q9r.GetPrimitiveComponent(), FNameUtil_1.FNameUtil.EMPTY, t, this.q9r.ActorRotation)), this.Xte?.Valid && (this.Xte.RemoveTag(2078326536), this.Xte.AddTag(-624589333), this.G9r?.CannotCastWithoutTarget) && this.Xte.AddTag(-972568039), this.yol(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateStartChanting, this.G9r.ManipulateBaseConfig.读条时间, this.G9r.ManipulateBaseConfig.控物准星资源ID), this.ActiveHandFX(this.b9r), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestActiveOrDeactiveManipulateFx(this.b9r.Id, !0), this.ac = 4)
     }
     Precast(t) {
         return 4 === this.ac && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HideJigsawBaseHint), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateSwitchToNewTarget, !1, this.w9r, !1), ModelManager_1.ModelManager.ManipulaterModel.ExitHoldingStateCameraLocation = Vector_1.Vector.Create(CameraController_1.CameraController.CameraLocation), this.F9r = 0, this.G9r.PrecastState.SetDirection(t), this.G9r?.SetState(5, "CharacterManipulateComponent precast"), this.ac = 5, !0)
@@ -270,7 +270,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
     Sbo() {
         this.Xte?.Valid && (this.Xte.RemoveTag(135557294), this.Xte.RemoveTag(2078326536), this.Xte.RemoveTag(-624589333), this.Xte.RemoveTag(-284509534), this.Xte.RemoveTag(-972568039)), this.l7r(1193763416), this.Eol(), this.Q9r && (this.T7r(), this.Q9r = !1, this.StopManipulate()), this.z9r && (LevelAimLineController_1.LevelAimLineController.StopEffect(), this.z9r = !1), this.Fdl && (EffectSystem_1.EffectSystem.StopEffectById(this.Fdl, "[CharacterManipulateComponent.AfterFindTarget]", !1), this.Fdl = void 0), this.SGl && (this.G9r?.TryRemoveTagById(this.SGl), this.SGl = void 0), ModelManager_1.ModelManager.ManipulaterModel.SetTargetPartLocation(Vector_1.Vector.ZeroVectorProxy), this.$9r = void 0;
         var t = this.b9r ?? this.w9r;
-        (t?.GetComponent(208))?.RemoveTag(230094484), this.J9r && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestActiveOrDeactiveManipulateFx(t.Id, !1), this.b9r = void 0, this.q9r = void 0, this.G9r = void 0, this.w9r = void 0, this.B9r = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HiddenManipulateUI), this.DeactiveHandFx(), this.ac = 0, this.n7r = 2, this.Y9r = void 0
+        (t?.GetComponent(209))?.RemoveTag(230094484), this.J9r && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestActiveOrDeactiveManipulateFx(t.Id, !1), this.b9r = void 0, this.q9r = void 0, this.G9r = void 0, this.w9r = void 0, this.B9r = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HiddenManipulateUI), this.DeactiveHandFx(), this.ac = 0, this.n7r = 2, this.Y9r = void 0
     }
     KWo(t) {
         var e = this.o4o.CharacterMovement.CurrentFloor.HitResult.Actor;
@@ -317,18 +317,18 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
     B0a(t, e, i) {
         if (!t?.Valid) return !1;
         if (t.GetComponent(0)?.IsConcealed) return !1;
-        var s = t.GetComponent(214);
+        var s = t.GetComponent(215);
         if (s && e === s.Owner) return !1;
         if (!i && !t.GetComponent(167)?.Valid) return !1;
         e = t.GetComponent(148), s = t.GetComponent(149);
-        return !(!(e?.Valid ?? s?.Valid) && !t.GetComponent(214)?.GetIsSceneInteractionLoadCompleted())
+        return !(!(e?.Valid ?? s?.Valid) && !t.GetComponent(215)?.GetIsSceneInteractionLoadCompleted())
     }
     q0a(e, i, s, a, h) {
         if (e) {
             var r = ModelManager_1.ModelManager.PortalModel.GetPortal(e);
             if (r && r.Portal1Enable && r.Portal2Enable) {
                 let t = void 0;
-                var n = (t = (t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e)?.Entity) || EntitySystem_1.EntitySystem.Get(e))?.GetComponent(228),
+                var n = (t = (t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e)?.Entity) || EntitySystem_1.EntitySystem.Get(e))?.GetComponent(229),
                     o = (0, puerts_1.$ref)(void 0),
                     o = (n?.PortalCapture?.GetPair(o), (0, puerts_1.$unref)(o));
                 if (i ? n?.GetPbDataId() : o?.PbdataId) {
@@ -337,7 +337,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
                         ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(l, n, 7, this.DKo);
                         for (const M of this.DKo) {
                             var c, C, m = M.Entity;
-                            this.B0a(m, a, h) && (C = Vector_1.Vector.Create(m.GetComponent(214).ActorLocationProxy), c = Vector_1.Vector.Distance(C, l), (C = C.SubtractionEqual(l)).Z = 0, C.Normalize(), .5 < (C = Vector_1.Vector.DotProduct(_, C))) && this.o7r.push(new FindedEntityWithPortalParam(m, i ? 1 : 2, c + v, C, e))
+                            this.B0a(m, a, h) && (C = Vector_1.Vector.Create(m.GetComponent(215).ActorLocationProxy), c = Vector_1.Vector.Distance(C, l), (C = C.SubtractionEqual(l)).Z = 0, C.Normalize(), .5 < (C = Vector_1.Vector.DotProduct(_, C))) && this.o7r.push(new FindedEntityWithPortalParam(m, i ? 1 : 2, c + v, C, e))
                         }
                         if (h) {
                             ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(l, n, 248, this.DKo);
@@ -357,7 +357,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
             for (; i < MAX_CALC_WEIGTH_NUMBER_PER_FRAME;) {
                 if (this.o7r.length <= 0) return void(this.n7r = 1);
                 var s, a = this.o7r.shift();
-                a.Entity?.Valid && ((s = a.Entity.GetComponent(214)) && t === s.Owner || (this.i7r = void 0, (s = this.w7r(a, e)) > this.e7r && (this.e7r = s, this.t7r = a, this.$9r = this.i7r), i++))
+                a.Entity?.Valid && ((s = a.Entity.GetComponent(215)) && t === s.Owner || (this.i7r = void 0, (s = this.w7r(a, e)) > this.e7r && (this.e7r = s, this.t7r = a, this.$9r = this.i7r), i++))
             }
     }
     x7r(t, e) {
@@ -372,7 +372,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
             s = e.Entity,
             a = s.GetComponent(1);
         if (!this.q7r(s, t, a)) return i;
-        var h = s.GetComponent(208),
+        var h = s.GetComponent(209),
             r = s.GetComponent(167);
         if (r?.Valid && void 0 === r?.ManipulateBaseConfig) return i;
         if (r && !r?.IsMatchRoleGravityDirect(this.n$t)) return i;
@@ -657,7 +657,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
         this.Xte.HasTag(t) && this.Xte.RemoveTag(t)
     }
     ActiveHandFX(t, e = 0) {
-        var i = t.GetComponent(208);
+        var i = t.GetComponent(209);
         i ? (i.AddTag(1408918695), this.Z9r = i, this.J9r = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "被控物目标找不到TagComp", ["Entity", t])
     }
     DeactiveHandFx() {
@@ -665,7 +665,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
     }
     T7r() {
         var t, e = this.w9r ?? this.b9r;
-        e?.Valid && (e = e.GetComponent(0)?.GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), t.xWn = !1, Net_1.Net.Call(27320, t, t => {}))
+        e?.Valid && (e = e.GetComponent(0)?.GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), t.xWn = !1, Net_1.Net.Call(18879, t, t => {}))
     }
     AddOrRemoveManipulateAirTag(t) {
         var e = 4 === this.ac;

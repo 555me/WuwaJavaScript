@@ -31,7 +31,7 @@ class TsTaskAiGetItemInfo extends TsTaskAbortImmediatelyBase_1.default {
             if (o)
                 if (void 0 === s || o.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_SceneItem) this.FinishExecute(!1);
                 else {
-                    o = s.GetComponent(214).ActorLocation, s = (void 0 === this.VectorArray && (this.VectorArray = new Array), r.D_K2_GetActorLocation());
+                    o = s.GetComponent(215).ActorLocation, s = (void 0 === this.VectorArray && (this.VectorArray = new Array), r.D_K2_GetActorLocation());
                     let t = 0;
                     t = this.TsUseNavigation ? (AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, s, o, this.VectorArray), AiContollerLibrary_1.AiControllerLibrary.GetPathLength(s, this.VectorArray)) : (r = Vector_1.Vector.Create(o), s = Vector_1.Vector.Create(s), r.SubtractionEqual(s).Size()), ControllerHolder_1.ControllerHolder.BlackboardController.SetFloatValueByEntity(i.Entity.Id, this.TsItemDistanceBlackboardKey, t), ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(i.Entity.Id, this.TsItemLocationBlackboardKey, o.X, o.Y, o.Z), this.FinishExecute(!0)
                 }

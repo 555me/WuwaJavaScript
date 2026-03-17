@@ -80,8 +80,8 @@ class InventoryConfig extends ConfigBase_1.ConfigBase {
                 n = this.GetPhantomItemConfig(e);
                 break;
             case 4:
-                var i = this.GetPhantomCustomizeItemConfig(e);
-                i && (n = 0 < i.SkinItemId ? this.GetPhantomItemConfig(i.SkinItemId) : this.GetPhantomItemConfig(i.PhantomId));
+                var t = this.GetPhantomCustomizeItemConfig(e);
+                t && (n = 0 < t.SkinItemId ? this.GetPhantomItemConfig(t.SkinItemId) : this.GetPhantomItemConfig(t.PhantomId));
                 break;
             case 0:
             case 5:
@@ -202,6 +202,12 @@ class InventoryConfig extends ConfigBase_1.ConfigBase {
         var n = e.QualityId,
             e = e.ItemType;
         return 28 === e ? ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryQuality(n) : 60006 === e ? ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(n) : ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(n)
+    }
+    GetPhantomFusionThreshold() {
+        return CommonParamById_1.configCommonParamById.GetIntConfig("PhantomFusionThreshold") ?? 1e3
+    }
+    GetPhantomDiscardThreshold() {
+        return CommonParamById_1.configCommonParamById.GetIntConfig("PhantomDiscardThreshold") ?? 2500
     }
     OnClear() {
         return this.Eci.clear(), this.Sci.clear(), this.yci.clear(), this.G9.Clear(), !0

@@ -11,10 +11,10 @@ class HonamiScanMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
         super(e, t, i, r, a, s), this.InnerView = void 0, this.IsDirty = !1, this.Kvm = ""
     }
     OnInitialize() {
-        super.OnInitialize(), this.yn_(), this.ECf()
+        super.OnInitialize(), this.yn_(), this.OCf()
     }
     OnUpdate(e) {
-        super.OnUpdate(e), 1 === this.MapType && this.ECf()
+        super.OnUpdate(e), 1 === this.MapType && this.OCf()
     }
     InitIcon() {
         this.UpdateIcon()
@@ -43,7 +43,7 @@ class HonamiScanMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     yn_() {
         this.MarkItemEntity.GamePlay.GamePlayState = this.GamePlayIsFinish() ? 2 : 0
     }
-    ECf() {
+    OCf() {
         this.IsSelectThisFloor = this.GetIsSelectThisFloor()
     }
 }

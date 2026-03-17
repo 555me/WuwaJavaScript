@@ -5,11 +5,13 @@ Object.defineProperty(exports, "__esModule", {
 const BattleBabelTowerExitHandler_1 = require("./BattleBabelTowerExitHandler"),
     BattleShipTowerExitHandler_1 = require("./BattleShipTowerExitHandler"),
     FightPhotoExitHandler_1 = require("./FightPhotoExitHandler"),
+    FlagChallengeExitHandler_1 = require("./FlagChallengeExitHandler"),
     HonamiStoryExitHandler_1 = require("./HonamiStoryExitHandler"),
     LordGymExitHanlder_1 = require("./LordGymExitHanlder"),
     LordInInstanceExitHandler_1 = require("./LordInInstanceExitHandler"),
     MapRogueExitHandler_1 = require("./MapRogueExitHandler"),
     MotorFightExitHandler_1 = require("./MotorFightExitHandler"),
+    RhythmShipExitHandler_1 = require("./RhythmShipExitHandler"),
     RoguelikeExitHandler_1 = require("./RoguelikeExitHandler"),
     RoleTrialExitHandler_1 = require("./RoleTrialExitHandler"),
     TowerDefenseExitHandler_1 = require("./TowerDefenseExitHandler"),
@@ -31,6 +33,8 @@ exports.dungeonExitHandlerMap = new Map([
     [4, new LordInInstanceExitHandler_1.LordInInstanceExitHandler],
     [48, new LordGymExitHanlder_1.LordGymExitHandler],
     [47, new WheelTowerExitHandler_1.WheelTowerExitHandler],
-    [44, new MotorFightExitHandler_1.MotorFightExitHandler]
+    [44, new MotorFightExitHandler_1.MotorFightExitHandler],
+    [53, new RhythmShipExitHandler_1.RhythmShipExitHandler],
+    [52, new FlagChallengeExitHandler_1.FlagChallengeExitHandler]
 ]);
 //# sourceMappingURL=InstanceDungeonExitHandlerDefine.js.map

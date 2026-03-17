@@ -19,6 +19,7 @@ const cpp_1 = require("cpp"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     Http_1 = require("../../../Core/Http/Http"),
     Net_1 = require("../../../Core/Net/Net"),
+    NetHostInfo_1 = require("../../../Core/Net/NetHostInfo"),
     NetInfo_1 = require("../../../Core/Net/NetInfo"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
@@ -96,7 +97,7 @@ const cpp_1 = require("cpp"),
     LOGINURL_POLLING_COUNT = 3;
 class HttpResult extends Json_1.JsonObjBase {
     constructor() {
-        super(...arguments), this.code = 0, this.token = "", this.host = "", this.hosts = void 0, this.port = 0, this.tcpPort = 0, this.tcpRatio = 0, this.userData = 0, this.errMessage = "", this.sex = 0, this.banTimeStamp = 0, this.banReason = 0, this.clientWaitingMode = 0, this.clientWaitingTime = 0, this.clientAutoInInterval = 0
+        super(...arguments), this.code = 0, this.token = "", this.udpHosts = [], this.tcpHosts = [], this.tcpRatio = 0, this.userData = 0, this.errMessage = "", this.sex = 0, this.banTimeStamp = 0, this.banReason = 0, this.clientWaitingMode = 0, this.clientWaitingTime = 0, this.clientAutoInInterval = 0
     }
 }
 class RptInfo extends Json_1.JsonObjBase {
@@ -129,7 +130,7 @@ const PSN_TICK_INTERVAL = 1e3,
 class LoginController extends UiControllerBase_1.UiControllerBase {
     static OnInit() {
         var e = new Array;
-        return e.push(111), e.push(103), e.push(1650), e.push(101), e.push(105), e.push(107), e.push(24619), Net_1.Net.InitCanTimerOutMessage(e), AudioSystem_1.AudioSystem.SetState("platform", cpp_1.KuroApplication.IniPlatformName()), AudioSystem_1.AudioSystem.SetRtpcValue("time_local", TimeUtil_1.TimeUtil.GetHoursFloat()), this.vMi(), LogAnalyzer_1.LogAnalyzer.SetP4Version(LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchP4Version)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 3, "ConfigVersion", ["PublicJsonVersion", ModelManager_1.ModelManager.LoginModel.PublicJsonVersion], ["PublicMiscVersion", ModelManager_1.ModelManager.LoginModel.PublicMiscVersion], ["PublicUniverseEditorVersion", ModelManager_1.ModelManager.LoginModel.PublicUniverseEditorVersion]), !0
+        return e.push(111), e.push(103), e.push(1650), e.push(101), e.push(105), e.push(107), e.push(17603), e.push(24105), e.push(25229), e.push(19535), e.push(28935), e.push(20251), e.push(26843), e.push(21784), e.push(28559), Net_1.Net.InitCanTimerOutMessage(e), AudioSystem_1.AudioSystem.SetState("platform", cpp_1.KuroApplication.IniPlatformName()), AudioSystem_1.AudioSystem.SetRtpcValue("time_local", TimeUtil_1.TimeUtil.GetHoursFloat()), this.vMi(), LogAnalyzer_1.LogAnalyzer.SetP4Version(LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchP4Version)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 3, "ConfigVersion", ["PublicJsonVersion", ModelManager_1.ModelManager.LoginModel.PublicJsonVersion], ["PublicMiscVersion", ModelManager_1.ModelManager.LoginModel.PublicMiscVersion], ["PublicUniverseEditorVersion", ModelManager_1.ModelManager.LoginModel.PublicUniverseEditorVersion]), !0
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, LoginController.MMi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExitGamePush, LoginController.EMi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo, LoginController.Wvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, LoginController.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkLoginResult, LoginController.k5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkRefreshAccessToken, LoginController.bnl), Platform_1.Platform.IsPs5Platform() && (this.Vza = TimerSystem_1.GameplayTimerSystem.Forever(LoginController.Hza, PSN_TICK_INTERVAL)), this.rhh = TimerSystem_1.GameplayTimerSystem.Forever(LoginController.ohh, HEALTH_TIP_INTERVAL), this.QLc = TimerSystem_1.GameplayTimerSystem.Forever(LoginController.Ibc, RPT_INTERVAL, 1, void 0, void 0, !1)
@@ -138,10 +139,10 @@ class LoginController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, LoginController.MMi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ExitGamePush, LoginController.EMi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo, LoginController.Wvi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, LoginController.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkLoginResult, LoginController.k5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkRefreshAccessToken, LoginController.bnl), this.coa(), Platform_1.Platform.IsPs5Platform() && this.Vza && (TimerSystem_1.GameplayTimerSystem.Remove(this.Vza), this.Vza = void 0), this.rhh && (TimerSystem_1.GameplayTimerSystem.Remove(this.rhh), this.rhh = void 0), this.QLc && (TimerSystem_1.GameplayTimerSystem.Remove(this.QLc), this.QLc = void 0)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(110, LoginController.SMi), Net_1.Net.Register(115, LoginController.pla), Net_1.Net.Register(24509, LoginController.Y3a), Net_1.Net.Register(24972, LoginController.Ta1)
+        Net_1.Net.Register(110, LoginController.SMi), Net_1.Net.Register(115, LoginController.pla), Net_1.Net.Register(20901, LoginController.Y3a), Net_1.Net.Register(25318, LoginController.Ta1), Net_1.Net.Register(21592, LoginController.o9g)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(110), Net_1.Net.UnRegister(115), Net_1.Net.UnRegister(24509), Net_1.Net.UnRegister(24972)
+        Net_1.Net.UnRegister(110), Net_1.Net.UnRegister(115), Net_1.Net.UnRegister(20901), Net_1.Net.UnRegister(25318)
     }
     static yMi(o) {
         if (Heartbeat_1.Heartbeat.StopHeartBeat(HeartbeatDefine_1.EStopHeartbeat.LogoutNotify), Net_1.Net.Disconnect(0), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.Init), o.Cvs === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSexChangeLogout) ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.LogoutNotify);
@@ -175,7 +176,7 @@ class LoginController extends UiControllerBase_1.UiControllerBase {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-OpenLoginView-加载进入登录的镜头"), UiLoginSceneManager_1.UiLoginSceneManager.LoadSequenceAsync("LevelSequence_Back", () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-OpenLoginView-播放镜头结束，显示登录UI"), Stats_1.Stat.CreateInstantStat("LoginProcedure_LoginView_CameraAnim_Zoom_Out:End"), LoginController.IMi(), RenderUtil_1.RenderUtil.EndPSOSyncMode()
         }, !1, () => {
-            CameraController_1.CameraController.EnterCameraMode(2, .1), RenderUtil_1.RenderUtil.BeginPSOSyncMode(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-OpenLoginView-播放进入登录的镜头(拉远)"), Stats_1.Stat.CreateInstantStat("LoginProcedure_LoginView_CameraAnim_Zoom_Out:Start"), this.Jag(), LoginController.OpenSdkLoginView(), LoginServerController_1.LoginServerController.PingAllRegion()
+            CameraController_1.CameraController.EnterCameraMode(2, .1), RenderUtil_1.RenderUtil.BeginPSOSyncMode(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-OpenLoginView-播放进入登录的镜头(拉远)"), Stats_1.Stat.CreateInstantStat("LoginProcedure_LoginView_CameraAnim_Zoom_Out:Start"), this.Zag(), LoginController.OpenSdkLoginView(), LoginServerController_1.LoginServerController.PingAllRegion()
         })
     }
     static OpenLoginView() {
@@ -184,7 +185,7 @@ class LoginController extends UiControllerBase_1.UiControllerBase {
             o = e.D_K2_GetActorLocation(),
             r = e.K2_GetActorRotation(),
             n = e.CameraComponent.FieldOfView;
-        void 0 !== e && void 0 !== n && void 0 !== (e = CameraController_1.CameraController.WidgetCamera.DisplayComponent.CineCamera) && (e.CameraComponent.SetFieldOfView(n), e.D_K2_SetActorLocationAndRotation(o, r, !1, void 0, !0), e.GetCineCameraComponent().SetFilmbackPresetByName("16:9 DSLR")), UE.GameplayStatics.GetGameMode(GlobalData_1.GlobalData.World).ChangePlayerController(UE.BP_StartupPlayerController_C.StaticClass()), CursorController_1.CursorController.InitMouseByMousePos(), HotFixSceneManager_1.HotFixSceneManager.SetViewTarget(GlobalData_1.GlobalData.World), UiLoginSceneManager_1.UiLoginSceneManager.InitCinematicTick(), UiLoginSceneManager_1.UiLoginSceneManager.InitRoleObservers(() => {
+        void 0 !== e && void 0 !== n && void 0 !== (e = CameraController_1.CameraController.WidgetCamera.DisplayComponent.CineCamera) && (e.CameraComponent.SetFieldOfView(n), e.D_K2_SetActorLocationAndRotation(o, r, !1, void 0, !0), e.GetCineCameraComponent().SetFilmbackPresetByName("16:9 DSLR")), UE.GameplayStatics.GetGameMode(GlobalData_1.GlobalData.World).ChangePlayerController(UE.BP_StartupPlayerController_C.StaticClass()), CursorController_1.CursorController.InitMouseByMousePos(), HotFixSceneManager_1.HotFixSceneManager.SetViewTarget(GlobalData_1.GlobalData.World), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBeforeOpenLoginView), UiLoginSceneManager_1.UiLoginSceneManager.InitCinematicTick(), UiLoginSceneManager_1.UiLoginSceneManager.InitRoleObservers(() => {
             LoginController.qO_()
         })
     }
@@ -285,14 +286,13 @@ class LoginController extends UiControllerBase_1.UiControllerBase {
             var o = ModelManager_1.ModelManager.LoginModel.CleanRpcHttp(t.userData),
                 i = UE.KuroStaticLibrary.HashStringWithSHA1(t.token),
                 a = new Array;
-            if (t.hosts)
-                for (const _ of t.hosts) void 0 !== _ && "" !== _ && 0 < _.length && a.push(_);
-            else a.push(t.host);
+            if (t.udpHosts)
+                for (const _ of t.udpHosts) void 0 !== _ && "" !== _.host && 0 < _.host.length && a.push(_.host);
             LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.SetGateWayCheckInfo({
                 Hosts: a
-            }, ModelManager_1.ModelManager.LoginModel?.GetSdkLoginConfig()?.Uid ?? ""), o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-Http-登录http请求返回", ["Token", i], ["Hosts", a.join()], ["Port", t.port], ["TCPPort", t.tcpPort], ["TCPRatio", t.tcpRatio], ["Code", t.code], ["rpcId", t.userData], ["errMessage", t.errMessage], ["hasRpc", o], ["httpCode", e]), LoginController.RMi(t) ? (n.Success = !0, UiManager_1.UiManager.IsViewOpen("LoginQueueTipsView") && await UiManager_1.UiManager.CloseViewAsync("LoginQueueTipsView"), void 0 !== t.sex && ModelManager_1.ModelManager.LoginModel.SetPlayerSex(t.sex), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.LoginHttpRet), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginHttpRet), NetInfo_1.NetInfo.TcpPort = t.tcpPort, NetInfo_1.NetInfo.UdpPort = t.port, NetInfo_1.NetInfo.Token = t.token, NetInfo_1.NetInfo.TcpRatio = t.tcpRatio, NetInfo_1.NetInfo.DeviceId = KuroPushController_1.KuroPushController.GetClientId(), LoginController.UMi(t.token, a, t.port, r).then(e => {
+            }, ModelManager_1.ModelManager.LoginModel?.GetSdkLoginConfig()?.Uid ?? ""), o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-Http-登录http请求返回", ["Token", i], ["Hosts", a.join()], ["UDPHosts", (0, NetHostInfo_1.formatNetHostInfos)(t.udpHosts)], ["TCPHosts", (0, NetHostInfo_1.formatNetHostInfos)(t.tcpHosts)], ["TCPRatio", t.tcpRatio], ["Code", t.code], ["rpcId", t.userData], ["errMessage", t.errMessage], ["hasRpc", o], ["httpCode", e]), LoginController.RMi(t) ? (n.Success = !0, UiManager_1.UiManager.IsViewOpen("LoginQueueTipsView") && await UiManager_1.UiManager.CloseViewAsync("LoginQueueTipsView"), void 0 !== t.sex && ModelManager_1.ModelManager.LoginModel.SetPlayerSex(t.sex), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.LoginHttpRet), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginHttpRet), NetInfo_1.NetInfo.UdpHosts = t.udpHosts, NetInfo_1.NetInfo.TcpHosts = t.tcpHosts, NetInfo_1.NetInfo.Token = t.token, NetInfo_1.NetInfo.TcpRatio = t.tcpRatio, NetInfo_1.NetInfo.DeviceId = KuroPushController_1.KuroPushController.GetClientId(), LoginController.UMi(t.token, t.udpHosts, r).then(e => {
                 LoginController.DisConnect(e), this.vla(e), e && LoginController.moa()
-            }, LoginController.AMi)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 16, "http请求返回状态错误", ["Token", i], ["Hosts", a.join()], ["Port", t.port], ["TCPPort", t.tcpPort], ["TCPRatio", t.tcpRatio], ["Code", t.code], ["rpcId", t.userData], ["errMessage", t.errMessage], ["hasRpc", o], ["httpCode", e]), Log_1.Log.CheckError() && Log_1.Log.Error("Login", 16, "http请求返回状态错误", ["Token", i], ["Hosts", a.join()], ["Port", t.port], ["TCPPort", t.tcpPort], ["TCPRatio", t.tcpRatio], ["Code", t.code], ["rpcId", t.userData], ["errMessage", t.errMessage], ["hasRpc", o], ["httpCode", e]), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.Init), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginHttpRet, t.code), this.vla(!1), n.Success = !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 8, "LoginProcedure-Http-http请求返回超时", ["Token", i], ["Hosts", a.join()], ["Port", t.port], ["TCPPort", t.tcpPort], ["TCPRatio", t.tcpRatio], ["Code", t.code], ["rpcId", t.userData], ["errMessage", t.errMessage], ["httpCode", e]), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginHttpRet, Protocol_1.Aki.Protocol.Q4n.Proto_HttpTimeout), this.vla(!1), n.Success = !1)
+            }, LoginController.AMi)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 16, "http请求返回状态错误", ["Token", i], ["Hosts", a.join()], ["UDPHosts", (0, NetHostInfo_1.formatNetHostInfos)(t.udpHosts)], ["TCPHosts", (0, NetHostInfo_1.formatNetHostInfos)(t.tcpHosts)], ["TCPRatio", t.tcpRatio], ["Code", t.code], ["rpcId", t.userData], ["errMessage", t.errMessage], ["hasRpc", o], ["httpCode", e]), Log_1.Log.CheckError() && Log_1.Log.Error("Login", 16, "http请求返回状态错误", ["Token", i], ["Hosts", a.join()], ["UDPHosts", (0, NetHostInfo_1.formatNetHostInfos)(t.udpHosts)], ["TCPHosts", (0, NetHostInfo_1.formatNetHostInfos)(t.tcpHosts)], ["TCPRatio", t.tcpRatio], ["Code", t.code], ["rpcId", t.userData], ["errMessage", t.errMessage], ["hasRpc", o], ["httpCode", e]), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.Init), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginHttpRet, t.code), this.vla(!1), n.Success = !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 8, "LoginProcedure-Http-http请求返回超时", ["Token", i], ["Hosts", a.join()], ["UDPHosts", (0, NetHostInfo_1.formatNetHostInfos)(t.udpHosts)], ["TCPHosts", (0, NetHostInfo_1.formatNetHostInfos)(t.tcpHosts)], ["TCPRatio", t.tcpRatio], ["Code", t.code], ["rpcId", t.userData], ["errMessage", t.errMessage], ["httpCode", e]), LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginHttpRet, Protocol_1.Aki.Protocol.Q4n.Proto_HttpTimeout), this.vla(!1), n.Success = !1)
         }
         return n
     }
@@ -309,25 +309,27 @@ class LoginController extends UiControllerBase_1.UiControllerBase {
             t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(n);
         e === Protocol_1.Aki.Protocol.Q4n.Proto_ErrLoginIpBan ? t.SetTextArgs(o.CountDownText ?? "") : (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.BanDescribe), t.SetTextArgs(e, o.CountDownText ?? "")), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
     }
-    static async UMi(n, t, i, e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-连接网关", ["token", n], ["host", t.join()], ["port", i], ["isSmokeTest", e], ["LoginTraceId", NetInfo_1.NetInfo.LoginTraceId]);
-        let a = !1,
-            _ = void 0;
+    static async UMi(n, t, e) {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-连接网关", ["token", n], ["udpHosts", (0, NetHostInfo_1.formatNetHostInfos)(t)], ["isSmokeTest", e], ["LoginTraceId", NetInfo_1.NetInfo.LoginTraceId]);
+        let i = !1;
+        var a;
+        let _ = void 0;
         e: for (let r = 0; r < 3; ++r)
             for (let o = 0; o < t.length; ++o) {
+                a = t[o];
                 let e = !1;
-                (_ = t[o]).startsWith(HTTP_PREFIX_STRING) && (e = !0, _ = _.substring(HTTP_PREFIX_STRING.length)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-连接网关", ["index", o], ["host", _], ["hasHttp", e]);
+                (_ = a.host).startsWith(HTTP_PREFIX_STRING) && (e = !0, _ = _.substring(HTTP_PREFIX_STRING.length)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-连接网关", ["index", o], ["host", _], ["port", a.port], ["hasHttp", e]);
                 var g = 2 === r && o === t.length - 1;
-                if (a = await LoginController.PMi(n, _, i, g)) break e
+                if (i = await LoginController.PMi(n, _, a.port, g)) break e
             }
-        if (!a) return a;
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-请求密钥"), !(a = await LoginController.xMi())) return a;
-        if (ModelManager_1.ModelManager.QuestResourceModel.IsSeparateVideo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "清理任务数据"), ModelManager_1.ModelManager.QuestResourceModel.ClearCheckQuests()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-LoginRequest"), !(a = await LoginController.wMi(n))) return a;
+        if (!i) return i;
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-请求密钥"), !(i = await LoginController.xMi())) return i;
+        if (ModelManager_1.ModelManager.QuestResourceModel.IsSeparateVideo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "清理任务数据"), ModelManager_1.ModelManager.QuestResourceModel.ClearCheckQuests()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-LoginRequest"), !(i = await LoginController.wMi(n))) return i;
         if (ModelManager_1.ModelManager.LoginModel.GetHasCharacter()) {
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-已有角色, 跳过创角"), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.EnterGameReq), !(a = await LoginController.HandleLoginGame(e, !0))) return a
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-已有角色, 跳过创角"), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.EnterGameReq), !(i = await LoginController.HandleLoginGame(e, !0))) return i
         } else if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-请求创角"), e) {
             var o = await LoginController.CreateCharacterRequest();
-            if (!(a = await LoginController.HandleLoginGame(e, o === Protocol_1.Aki.Protocol.Q4n.KRs))) return a
+            if (!(i = await LoginController.HandleLoginGame(e, o === Protocol_1.Aki.Protocol.Q4n.KRs))) return i
         } else LoginController.IsLoginViewOpen() && LoginController.ExitLoginView(), UiManager_1.UiManager.OpenView("CreateCharacterView"), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 16, "CloudGame 请求创角"), GameSettingsManager_1.GameSettingsManager.ApplyCloudGameResolution(), UE.KuroCloudGameWrapper.SendDataToPipeBinary("HotPatchEnterGame"));
         return !0
     }
@@ -354,7 +356,7 @@ class LoginController extends UiControllerBase_1.UiControllerBase {
         Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginRequest:Start"), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.LoginReq);
         var o = new Protocol_1.Aki.Protocol.fss,
             r = (o.X9n = ModelManager_1.ModelManager.LoginModel.GetLoginUid(), o.$9n = e, this.vMi(), o.Y9n = UE.KuroLauncherLibrary.GetAppVersion(), o.J9n = ModelManager_1.ModelManager.LoginModel.LauncherVersion, o.z9n = ModelManager_1.ModelManager.LoginModel.ResourceVersion, o.Z9n = PlatformController_1.PlatformController.PackageClientBasicInfo(), o.e7n = new Protocol_1.Aki.Protocol.e7n, o.e7n.t7n = NetDefine_1.CONFIG_MD5_VALUE, o.e7n.i7n = NetDefine_1.CONFIG_VERSION, o.e7n.r7n = NetDefine_1.PROTO_MD5_VALUE, o.e7n.o7n = NetDefine_1.PROTO_SEED_MD5_VALUE, o.e7n.n7n = NetDefine_1.PROTO_VERSION, BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("Stream"));
-        o.e7n.s7n = r, o.n$s = await KuroPushController_1.KuroPushController.GetPushNotiPermissionEnableState(), o.lea = KuroPushController_1.KuroPushController.GetClientId(), o.a7n = ModelManager_1.ModelManager.LoginModel.LoginTraceId ?? "", o.h7n = new Protocol_1.Aki.Protocol.h7n, o.pQ_ = Number(BaseConfigController_1.BaseConfigController.GetConfigVersion("FsmVersion")), o.l31 = 1, ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? (r = UE.KuroLauncherLibrary.IsSeparateVideo(), o.l31 = r ? VideoResUpdate_1.VideoResUpdate.VideoDownloadState : 1, ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsAllOptionalResourceDownloaded() ? o.TDm = Protocol_1.Aki.Protocol.ADm.Proto_BStateComplete : o.TDm = Protocol_1.Aki.Protocol.ADm.Proto_BStateSimple, 1 === o.l31 && o.TDm === Protocol_1.Aki.Protocol.ADm.Proto_BStateComplete || (r = 2, r = 1 === (i = HotFixManager_1.HotFixManager.LaunchSubPackageHttpData?.Sex) ? 1 : 0 === i ? 0 : 2, o.UVf = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetDownloadedQuestListBeforeLogin(r))) : (o.l31 = 1, o.TDm = Protocol_1.Aki.Protocol.ADm.Proto_BStateAll);
+        o.e7n.s7n = r, o.n$s = await KuroPushController_1.KuroPushController.GetPushNotiPermissionEnableState(), o.lea = KuroPushController_1.KuroPushController.GetClientId(), o.a7n = ModelManager_1.ModelManager.LoginModel.LoginTraceId ?? "", o.h7n = new Protocol_1.Aki.Protocol.h7n, o.pQ_ = Number(BaseConfigController_1.BaseConfigController.GetConfigVersion("FsmVersion")), o.l31 = 1, ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? (r = UE.KuroLauncherLibrary.IsSeparateVideo(), o.l31 = r ? VideoResUpdate_1.VideoResUpdate.VideoDownloadState : 1, ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsAllOptionalResourceDownloaded() ? o.TDm = Protocol_1.Aki.Protocol.ADm.Proto_BStateComplete : o.TDm = Protocol_1.Aki.Protocol.ADm.Proto_BStateSimple, 1 === o.l31 && o.TDm === Protocol_1.Aki.Protocol.ADm.Proto_BStateComplete || (r = 2, r = 1 === (i = HotFixManager_1.HotFixManager.LaunchSubPackageHttpData?.Sex) ? 1 : 0 === i ? 0 : 2, o.x8f = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetDownloadedQuestListBeforeLogin(r))) : (o.l31 = 1, o.TDm = Protocol_1.Aki.Protocol.ADm.Proto_BStateAll);
         let n = !1,
             t = !1;
         2 === Info_1.Info.PlatformType ? (n = UE.KuroStaticAndroidLibrary.GetDeviceIsRooted(), t = UE.KuroStaticAndroidLibrary.GetDeviceIsEmulator()) : 1 === Info_1.Info.PlatformType && (n = UE.KuroStaticiOSLibrary.GetDeviceJailbroken()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "获取ACE信息", ["ifRoot", n], ["ifSimulator", t]), o.h7n.l7n = n, o.h7n._7n = t;
@@ -521,7 +523,7 @@ class LoginController extends UiControllerBase_1.UiControllerBase {
     static N5a() {
         var e = ModelManager_1.ModelManager.LoginModel.GetBackToGameData(),
             o = e?.BackToGameLoginData;
-        void 0 === e || void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("Login", 27, "RecoverSdkLoginData", ["cacheSaveData", e]) : (ModelManager_1.ModelManager.LoginModel.SetSdkLoginConfig(o.Uid, o.UserName, o.Token), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "RecoverSdkLoginData", ["loginData", o]), ControllerHolder_1.ControllerHolder.KuroSdkController.RecoverSdkData())
+        void 0 === e || void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("Login", 27, "RecoverSdkLoginData", ["cacheSaveData", e]) : (ModelManager_1.ModelManager.LoginModel.SetSdkLoginConfig(o.Uid, o.UserName, o.Token), ModelManager_1.ModelManager.LoginModel.SetSdkLoginState(1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "RecoverSdkLoginData", ["loginData", o]), ControllerHolder_1.ControllerHolder.KuroSdkController.RecoverSdkData())
     }
     static KMi() {
         var e, o, r;
@@ -533,7 +535,7 @@ class LoginController extends UiControllerBase_1.UiControllerBase {
     static ExitLoginView() {
         UiManager_1.UiManager.IsViewShow("LoginDebugView") && UiManager_1.UiManager.CloseView("LoginDebugView"), UiManager_1.UiManager.IsViewShow("LoginView") && UiManager_1.UiManager.CloseView("LoginView")
     }
-    static Jag() {
+    static Zag() {
         CloudGameManager_1.CloudGameManager.IsCloudGame ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏设置LoginTraceId", ["trace", CloudGameManager_1.CloudGameManager.CloudGameTraceId]), ModelManager_1.ModelManager.LoginModel.LoginTraceId = CloudGameManager_1.CloudGameManager.CloudGameTraceId) : void 0 !== LauncherSdk_1.LauncherSdk.Get().LauncherTraceId && "" !== LauncherSdk_1.LauncherSdk.Get().LauncherTraceId ? (ModelManager_1.ModelManager.LoginModel.LoginTraceId = LauncherSdk_1.LauncherSdk.Get().LauncherTraceId, LauncherSdk_1.LauncherSdk.Get().LauncherTraceId = "") : ModelManager_1.ModelManager.LoginModel.LoginTraceId = UE.KismetGuidLibrary.NewGuid().ToString()
     }
     static LogLoginProcessLink(e, o = Protocol_1.Aki.Protocol.Q4n.KRs) {
@@ -708,6 +710,8 @@ exports.LoginController = LoginController, (_a = LoginController).Vza = void 0, 
     CombatLog_1.CombatLog.Error("Buff", 0, "客户端和服务端战斗配置不一致，请更到对应服务器ChangeList", ["ChangeList", e.AUs])
 }, LoginController.Ta1 = e => {
     ModelManager_1.ModelManager.QuestResourceModel.IsSeparateVideo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "添加资源检查"), ModelManager_1.ModelManager.QuestResourceModel.FillCheckQuests(e.a2s)), ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && ModelManager_1.ModelManager.ResourceManagerModel.FillLoginInfo(e.a2s, e.$Rs)
+}, LoginController.o9g = e => {
+    ModelManager_1.ModelManager.QuestResourceModel.IsSeparateVideo ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "视频分包: 添加已完成任务信息"), ModelManager_1.ModelManager.QuestResourceModel.FillFinishedQuests(e.a2s)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "视频分包: 功能未开启")
 }, LoginController.Wvi = () => {
     ControllerHolder_1.ControllerHolder.KuroSdkController.PostKuroSdkEvent(2)
 }, LoginController.Hza = () => {
@@ -725,7 +729,7 @@ exports.LoginController = LoginController, (_a = LoginController).Vza = void 0, 
 }, LoginController.GetHttpAsync = async (e = !1, o = !0) => {
     if (ModelManager_1.ModelManager.LoginModel.FixLoginFailInfo(), !ModelManager_1.ModelManager.LoginModel.IsThisTimeCanLogin()) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("LoginFailTooManyTimes"), !1;
     if (!ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.Init)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Login", 8, "正在登录中, 请勿重复操作！"), !1;
-    Heartbeat_1.Heartbeat.StopHeartBeat(HeartbeatDefine_1.EStopHeartbeat.BeforeGetToken), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.LoginHttp), o && _a.Jag();
+    Heartbeat_1.Heartbeat.StopHeartBeat(HeartbeatDefine_1.EStopHeartbeat.BeforeGetToken), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.LoginHttp), o && _a.Zag();
     let r = "";
     try {
         r = _a.IsGlobalSdkLoginMode() ? LoginController.DMi() : LoginController.TMi()

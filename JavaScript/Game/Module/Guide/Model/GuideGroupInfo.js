@@ -19,7 +19,7 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     stateDesc = ["Init", "Opening", "Executing", "Pending", "Finishing"];
 class InitState extends StateBase_1.StateBase {
     OnStart() {
-        this.Owner.StepInfoList.length = 0;
+        this.Owner.BreakExcludeStepIdSet = ConfigManager_1.ConfigManager.GuideConfig.GetBreakExcludeStepIdSetOfGroup(this.Owner.Id), this.Owner.StepInfoList.length = 0;
         for (const e of ConfigManager_1.ConfigManager.GuideConfig.GetOrderedStepIdsOfGroup(this.Owner.Id, Info_1.Info.InputControllerMainType)) this.Owner.StepInfoList.push(new GuideStepInfo_1.GuideStepInfo(e, this.Owner));
         this.Owner.CurrentStepIndex = -1, this.Owner.IsFake = !1, this.Owner.FinishPromise && (this.Owner.FinishPromise.SetResult(), this.Owner.FinishPromise = void 0)
     }
@@ -68,7 +68,7 @@ class FinishingState extends StateBase_1.StateBase {
 }
 class GuideGroupInfo {
     constructor(e) {
-        this.Id = 0, this.StateMachine = void 0, this.StepInfoList = [], this.IsFake = !1, this.CurrentStepIndex = -1, this.FinishPromise = void 0, this.Id = e, this.StateMachine = new StateMachine_1.StateMachine(this), this.StateMachine.AddState(0, InitState), this.StateMachine.AddState(1, OpeningState), this.StateMachine.AddState(2, ExecutingState), this.StateMachine.AddState(3, PendingState), this.StateMachine.AddState(4, FinishingState), this.StateMachine.Start(0)
+        this.Id = 0, this.StateMachine = void 0, this.StepInfoList = [], this.IsFake = !1, this.CurrentStepIndex = -1, this.FinishPromise = void 0, this.BreakExcludeStepIdSet = void 0, this.Id = e, this.StateMachine = new StateMachine_1.StateMachine(this), this.StateMachine.AddState(0, InitState), this.StateMachine.AddState(1, OpeningState), this.StateMachine.AddState(2, ExecutingState), this.StateMachine.AddState(3, PendingState), this.StateMachine.AddState(4, FinishingState), this.StateMachine.Start(0)
     }
     get CurrentGuideStep() {
         if (!(this.CurrentStepIndex >= this.StepInfoList.length)) return this.StepInfoList[this.CurrentStepIndex]

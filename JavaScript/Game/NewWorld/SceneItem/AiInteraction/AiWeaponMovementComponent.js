@@ -39,7 +39,7 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
         return t?.WeaponId && (t = ModelManager_1.ModelManager.AiWeaponModel.GetStaticWeaponConfig(t.WeaponId), this.Whn = t.Mass), this.EnableMovement = !0, !(this.jhn = 0)
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(214), !0
+        return this.Hte = this.Entity.GetComponent(215), !0
     }
     OnTick(t) {
         this.EnableMovement && this.UpdateMovement(t)

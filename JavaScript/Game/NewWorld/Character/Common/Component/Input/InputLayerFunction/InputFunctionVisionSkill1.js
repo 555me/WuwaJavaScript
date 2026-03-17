@@ -62,23 +62,23 @@ class PositionStateDisableHandler extends DisableHandler {
 }
 class TagDisableHandler extends DisableHandler {
     ShouldStop(e) {
-        var n = e.Entity.GetComponent(217);
+        var n = e.Entity.GetComponent(218);
         if (n) switch (e.SkillId) {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
-                return n.HasAnyTag(TagDisableHandler.Upg);
+                return n.HasAnyTag(TagDisableHandler.xpg);
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE_AUTOPILOT:
                 return n.HasTag(1996802261);
             case InputDefine_1.SKILL_ID_SUMMON_PARK_MOTOCYCLE:
-                return n.HasAnyTag(TagDisableHandler.Akg)
+                return n.HasAnyTag(TagDisableHandler.Okg)
         }
         return !1
     }
 }
-TagDisableHandler.Upg = [1996802261, 229891237], TagDisableHandler.Akg = [...TagDisableHandler.Upg, -1178928415, 283451623, -2112257652, 1950824539, 1949638808];
+TagDisableHandler.xpg = [1996802261, 229891237], TagDisableHandler.Okg = [...TagDisableHandler.xpg, -1178928415, 283451623, -2112257652, 1950824539, 1949638808];
 class EntityDisableHandler extends DisableHandler {
     ShouldStop(e) {
         var n = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
-            i = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(n, "Motorcycle")?.Entity?.GetComponent(265);
+            i = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(n, "Motorcycle")?.Entity?.GetComponent(266);
         switch (e.SkillId) {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE_AUTOPILOT:
@@ -116,7 +116,7 @@ function visionSkill1Function(e) {
     if (n) {
         var i = n.CharacterActorComponent?.Entity;
         if (i) {
-            var r = i.GetComponent(217);
+            var r = i.GetComponent(218);
             if (r && r.Valid && i.GetComponent(48)?.CanResponseInput() && !r.HasTag(-2100129479)) {
                 var t = (0, InputFunctionCommon_1.createInputCommandFromDataTable)(i.Id, 7, 1);
                 if (t) return t;

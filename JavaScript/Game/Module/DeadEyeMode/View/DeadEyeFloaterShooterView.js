@@ -14,10 +14,10 @@ const UE = require("ue"),
     END_AUDIO_NAME = "play_sfx_motorcycle_dead_eye_slow_motion_end";
 class DeadEyeFloaterShooterView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.UZd = void 0, this.Kti = [], this.QYm = 0, this.wIf = 0, this.qYf = void 0, this.m_g = 0, this.KYm = () => {
+        super(...arguments), this.UZd = void 0, this.Kti = [], this.QYm = 0, this.oTf = 0, this.OYf = void 0, this.f_g = 0, this.KYm = () => {
             this.QYm >= this.Kti.length || this.XYm().then(this.KYm)
-        }, this.RIf = () => {
-            0 !== ModelManager_1.ModelManager.DeadEyeModeModel.CurrentEnergy && 0 === this.wIf || 3 !== ModelManager_1.ModelManager.DeadEyeModeModel.CurDeadEyeModeStage && this.OYf().then(() => {
+        }, this.nTf = () => {
+            0 !== ModelManager_1.ModelManager.DeadEyeModeModel.CurrentEnergy && 0 === this.oTf || 3 !== ModelManager_1.ModelManager.DeadEyeModeModel.CurDeadEyeModeStage && this.GYf().then(() => {
                 this.CloseMe()
             })
         }
@@ -28,12 +28,12 @@ class DeadEyeFloaterShooterView extends UiTickViewBase_1.UiTickViewBase {
             [1, UE.UIItem],
             [2, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [2, this.RIf]
+            [2, this.nTf]
         ]
     }
     async OnBeforeStartAsync() {
         var e = this.GetButton(2),
-            e = (this.qYf = new LevelSequencePlayer_1.LevelSequencePlayer(e.RootUIComp), ModelManager_1.ModelManager.DeadEyeModeModel),
+            e = (this.OYf = new LevelSequencePlayer_1.LevelSequencePlayer(e.RootUIComp), ModelManager_1.ModelManager.DeadEyeModeModel),
             t = e.GetFocusEntities(),
             e = e.GetTargetLocations();
         await this.$Zd(), await this.WZd(t, e)
@@ -42,10 +42,10 @@ class DeadEyeFloaterShooterView extends UiTickViewBase_1.UiTickViewBase {
         this.UZd?.ShowAsync()
     }
     OnTick(e) {
-        this.wIf = 0, this.m_g += e;
-        for (const i of this.Kti) i.OnTick(e), i.IsLocked && this.wIf++;
-        var t = this.wIf === this.Kti.length;
-        this.GetButton(2)?.RootUIComp.SetUIActive(t), this.m_g * TimeUtil_1.TimeUtil.Millisecond * ModelManager_1.ModelManager.DeadEyeModeModel.TimeConsumption >= ModelManager_1.ModelManager.DeadEyeModeModel.MaxEnergy && this.RIf()
+        this.oTf = 0, this.f_g += e;
+        for (const i of this.Kti) i.OnTick(e), i.IsLocked && this.oTf++;
+        var t = this.oTf === this.Kti.length;
+        this.GetButton(2)?.RootUIComp.SetUIActive(t), this.f_g * TimeUtil_1.TimeUtil.Millisecond * ModelManager_1.ModelManager.DeadEyeModeModel.TimeConsumption >= ModelManager_1.ModelManager.DeadEyeModeModel.MaxEnergy && this.nTf()
     }
     async $Zd() {
         this.UZd = new DeadEyeAimItem_1.DeadEyeAimItem, await this.UZd.CreateByActorAsync(this.GetItem(0).GetOwner())
@@ -67,10 +67,10 @@ class DeadEyeFloaterShooterView extends UiTickViewBase_1.UiTickViewBase {
     OnAfterDestroy() {
         AudioSystem_1.AudioSystem.PostEvent(END_AUDIO_NAME), ModelManager_1.ModelManager.DeadEyeModeModel.EnterNextStage()
     }
-    async OYf() {
+    async GYf() {
         var e = [];
         for (const t of this.Kti) t.IsLocked || e.push(t.PlayClickSequence());
-        e.push(this.UZd?.HideAsync()), this.qYf?.PlayLevelSequenceByName("Close"), ModelManager_1.ModelManager.DeadEyeModeModel.EnterNextStage(), await Promise.all(e)
+        e.push(this.UZd?.HideAsync()), this.OYf?.PlayLevelSequenceByName("Close"), ModelManager_1.ModelManager.DeadEyeModeModel.EnterNextStage(), await Promise.all(e)
     }
 }
 exports.DeadEyeFloaterShooterView = DeadEyeFloaterShooterView;

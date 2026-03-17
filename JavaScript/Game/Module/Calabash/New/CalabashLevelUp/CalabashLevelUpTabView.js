@@ -323,7 +323,7 @@ class CalabashLevelUpTabView extends UiTabViewBase_1.UiTabViewBase {
         var t = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "PrefabTextItem_HuluCurrentLv_Text", t), ModelManager_1.ModelManager.CalabashModel.GetCalabashAllSchedule()),
             i = ModelManager_1.ModelManager.CalabashModel.GetCalabashOwnSchedule();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Phanton_CollectNum", i, e), this.Phf(t)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Phanton_CollectNum", i, e), this.$hf(t)
     }
     jqe() {
         var t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(this.lvt).RewardId;
@@ -422,7 +422,7 @@ class CalabashLevelUpTabView extends UiTabViewBase_1.UiTabViewBase {
         else
             for (const e of this.ovt.GetItems()) e.SetData(this.rvt), e.RefreshItem()
     }
-    Phf(t) {
+    $hf(t) {
         var e;
         ModelManager_1.ModelManager.CalabashModel.GetCalabashMaxLevel() <= t ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), "DataBankLevelTips_Max") : (e = ModelManager_1.ModelManager.CalabashModel.GetCurrentExp(), t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(t)?.LevelUpExp, this.GetText(3)?.SetText(e + "/" + t))
     }

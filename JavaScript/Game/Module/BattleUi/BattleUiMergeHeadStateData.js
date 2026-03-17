@@ -33,7 +33,7 @@ class MergeHeadStateMonsterInfo {
     }
     AddListener() {
         (this.FightTagListenTask || this.AttributeComponent) && (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[合并怪物血条]重复添加进战监听", ["entityId", this.EntityHandle.Id]), this.RemoveListener());
-        var t = this.EntityHandle.Entity.GetComponent(217);
+        var t = this.EntityHandle.Entity.GetComponent(218);
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[合并怪物血条]监听的实体不存在tagComponent", ["entityId", this.EntityHandle.Id]), !1;
         if (this.AttributeComponent = this.EntityHandle.Entity.GetComponent(184), !this.AttributeComponent) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[合并怪物血条]监听的实体不存在AttributeComponent", ["entityId", this.EntityHandle.Id]), !1;
         this.FightTagListenTask = t.ListenForTagAddOrRemove(1996802261, this.aXe), this.HasFightTag = t.HasTag(1996802261);

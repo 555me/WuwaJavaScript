@@ -33,7 +33,7 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
         return this.Kvn.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(214), this.Lie = this.Entity.GetComponent(208), this.Ovn = Vector_1.Vector.Create(), this.kvn = Vector_1.Vector.Create(), this.u9r = Vector_1.Vector.Create(), this.m9r = Vector_1.Vector.Create(), this.Fvn = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), !0
+        return this.Hte = this.Entity.GetComponent(215), this.Lie = this.Entity.GetComponent(209), this.Ovn = Vector_1.Vector.Create(), this.kvn = Vector_1.Vector.Create(), this.u9r = Vector_1.Vector.Create(), this.m9r = Vector_1.Vector.Create(), this.Fvn = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), !0
     }
     OnActivate() {
         this.p9r()
@@ -42,7 +42,7 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
         return this.Hte = void 0, this.Ovn = void 0, this.kvn = void 0, this.u9r = void 0, this.m9r = void 0, this.Fvn = void 0, this.cz = void 0, this.l9r = void 0, this.cie = void 0, !(this.e7o = void 0)
     }
     p9r() {
-        this.l9r || (this.l9r = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.l9r.bIsSingle = !1, this.l9r.bIgnoreSelf = !0, this.l9r.Radius = 75, this.l9r.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible)), this.l9r.WorldContextObject = this.Entity.GetComponent(214)?.Owner
+        this.l9r || (this.l9r = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.l9r.bIsSingle = !1, this.l9r.bIgnoreSelf = !0, this.l9r.Radius = 75, this.l9r.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible)), this.l9r.WorldContextObject = this.Entity.GetComponent(215)?.Owner
     }
     CalculateReflectDir(t, e, i = void 0, s = !0) {
         if (((i ? (this.cie.DeepCopy(i.K2_GetActorRotation()), this.cie) : this.Hte.ActorRotationProxy).Vector(this.Fvn), Vector_1.Vector.ZeroVectorProxy.Subtraction(t, t), s) && t.DotProduct(this.Fvn) < 0) return !1;

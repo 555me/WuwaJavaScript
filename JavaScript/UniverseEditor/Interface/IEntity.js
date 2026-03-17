@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.ENTITY_LEVEL_PLAY_CENTER_BY_TYPE = exports.ENTITY_RESETPOINT_BP_TYPE = exports.ENTITY_RESETAREA_BP_TYPE = exports.EHideGroupObjectType = exports.EMonsterDeathEffectEndRule = exports.EEffectConfigType = exports.EExploratoryBelongType = exports.decompressEntityData = exports.EDevelopmentStatus = exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = exports.editorBpTypes = exports.getRewardTypeConfig = exports.entityDescriptionConfig = exports.monsterEntityTypes = exports.isValidEntityType = exports.entityTypeConfig = exports.entityTypesAki = exports.entityTypesUe5 = exports.componentsByEntityAki = exports.componentsByEntityUe5 = exports.entityDetails = exports.entityDetailsAki = exports.entityDetailsUe5 = exports.npcEntityType = void 0;
+}), exports.ENTITY_LEVELPLAY_CENTER_BP_TYPE = exports.ENTITY_RESETPOINT_BP_TYPE = exports.ENTITY_RESETAREA_BP_TYPE = exports.EHideGroupObjectType = exports.EMonsterDeathEffectEndRule = exports.EEffectConfigType = exports.EExploratoryBelongType = exports.decompressEntityData = exports.EDevelopmentStatus = exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = exports.editorBpTypes = exports.getRewardTypeConfig = exports.entityDescriptionConfig = exports.monsterEntityTypes = exports.isValidEntityType = exports.entityTypeConfig = exports.entityTypesAki = exports.entityTypesUe5 = exports.componentsByEntityAki = exports.componentsByEntityUe5 = exports.entityDetails = exports.entityDetailsAki = exports.entityDetailsUe5 = exports.npcEntityType = void 0;
 const IComponent_1 = require("./IComponent"),
     IUtil_1 = require("./IUtil"),
     monsterComponents = (exports.npcEntityType = new Set(["Npc", "Npc2", "NpcMonster", "PasserbyNpc", "RewardNpc", "SimpleNPc", "TuanziNpc", "VehicleNpc"]), exports.entityDetailsUe5 = {
@@ -650,7 +650,8 @@ exports.entityDetailsAki = {
         Description: "带钩锁组件的宝箱",
         EntityLogic: "Item",
         EntityType: "带钩锁物资箱(HookTreasureBox)",
-        Components: ["BaseInfoComponent", "ModelComponent", "RewardComponent", "TreasureBoxComponent", "InteractComponent", "EntityStateComponent", "HookLockPoint", "TargetGearComponent", "NearbyTrackingComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "RewardComponent", "TreasureBoxComponent", "InteractComponent", "EntityStateComponent", "HookLockPoint", "TargetGearComponent", "NearbyTrackingComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent", "CollectComponent"],
+        DefaultDisabledComponents: ["CollectComponent"]
     },
     VisionTreasureBox: {
         Category: "幻象宝箱专用",
@@ -1180,6 +1181,15 @@ exports.entityDetailsAki = {
         EntityType: "交互机关带触发器(InteractGearTrigger)",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "InteractGearComponent", "SceneItemMovementComponent", "AttachTargetComponent", "VarComponent", "SceneItemEventListenerComponent", "RangeComponent", "TriggerComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
     },
+    GameplayInteractGear: {
+        Category: "机关玩法类",
+        Owner: 7,
+        Status: "可使用",
+        Description: "含有玩法数据持久化组件和机关预制体表现组件，可保存界面玩法等类型玩法的数据，并在机关预制体上表现",
+        EntityType: "玩法交互机关(GameplayInteractGear)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "InteractGearComponent", "SceneItemLifeCycleComponent", "GameplayDataPersistenceComponent", "VarComponent", "LevelPrefabPerformComponent"]
+    },
     Lift: {
         Category: "机关玩法类",
         Owner: 2,
@@ -1542,7 +1552,8 @@ exports.entityDetailsAki = {
 该类型的实体是椅子，可以交互坐上去。`,
         EntityType: "椅子(Chair)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "ProceduralMaterialComponent"],
+        DefaultDisabledComponents: ["ProceduralMaterialComponent"]
     },
     Chair2: {
         Category: "场景交互物类",
@@ -1978,6 +1989,15 @@ exports.entityDetailsAki = {
         EntityLogic: "Item",
         EntityType: "光线机关水晶(BeamCrystal)",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "TeleControl2", "InteractAudioComponent", "ResetSelfPosComponent", "NearbyTrackingComponent", "BeamCastComponent", "BeamReceiveComponent"]
+    },
+    Mirror: {
+        Category: "机关玩法类",
+        Owner: 11,
+        Status: "开发中",
+        Description: "",
+        EntityLogic: "Item",
+        EntityType: "镜子(Mirror)",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "TargetGearComponent", "BeamCastComponent", "BeamReceiveComponent", "SceneItemMovementComponent", "RotatorComponent2", "AttachTargetComponent", "FightInteractComponent", "SceneItemAttributeComponent"]
     },
     TimeStop: {
         Category: "机关玩法类",
@@ -2696,6 +2716,24 @@ exports.entityDetailsAki = {
         EntityLogic: "Custom",
         EntityType: "日程表管理器实体(TimeScheduleManagerEntity)",
         Components: ["BaseInfoComponent", "TimeScheduleComponent"]
+    },
+    Projector: {
+        Category: "机关玩法类",
+        Owner: 17,
+        Status: "开发中",
+        Description: "3.3投影仪玩法的启动机关，会射出聚光来投影其携带的投影物件",
+        EntityType: "投影仪(Projector)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ProjectorComponent", "InteractComponent", "ConditionListenerComponent"]
+    },
+    OrientationUnlockStatue: {
+        Category: "机关玩法类",
+        Owner: 17,
+        Status: "开发中",
+        Description: "3.3解冻玩法的雕像机关，根据镜像旋转的朝向解冻",
+        EntityType: "解冻玩法雕像(OrientationUnlockStatue)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ProceduralVisualComponent", "ClientConditionListenerComponent", "SceneItemLifeCycleComponent"]
     }
 }, exports.entityDetails = {
     ...exports.entityDetailsUe5,
@@ -2753,5 +2791,5 @@ exports.getRewardTypeConfig = getRewardTypeConfig, exports.editorBpTypes = new S
     }(EMonsterDeathEffectEndRule = exports.EMonsterDeathEffectEndRule || (exports.EMonsterDeathEffectEndRule = {})),
     function(t) {
         t.Entity = "Entity", t.LevelPlay = "LevelPlay"
-    }(EHideGroupObjectType = exports.EHideGroupObjectType || (exports.EHideGroupObjectType = {})), exports.ENTITY_RESETAREA_BP_TYPE = "Gameplay331", exports.ENTITY_RESETPOINT_BP_TYPE = "Gameplay330", exports.ENTITY_LEVEL_PLAY_CENTER_BY_TYPE = "branch2.8_34_Gameplay103";
+    }(EHideGroupObjectType = exports.EHideGroupObjectType || (exports.EHideGroupObjectType = {})), exports.ENTITY_RESETAREA_BP_TYPE = "Gameplay331", exports.ENTITY_RESETPOINT_BP_TYPE = "Gameplay330", exports.ENTITY_LEVELPLAY_CENTER_BP_TYPE = "Gameplay99";
 //# sourceMappingURL=IEntity.js.map

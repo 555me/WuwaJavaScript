@@ -53,7 +53,7 @@ let PasserbyGeneratorComponent = class PasserbyGeneratorComponent extends Entity
     }
     Uin(t, e) {
         var o = Protocol_1.Aki.Protocol.rts.create();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), o.eKn = t, o.tKn = e, Net_1.Net.Call(19716, o, e => {
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), o.eKn = t, o.tKn = e, Net_1.Net.Call(29042, o, e => {
             e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "请求行人生成器生成NPC失败", ["CreatureId", this.Hte?.CreatureData.GetCreatureDataId()], ["SplineId", t], ["ErrorCode", e.Q4n])
         })
     }
@@ -75,5 +75,5 @@ let PasserbyGeneratorComponent = class PasserbyGeneratorComponent extends Entity
         }
     }
 };
-PasserbyGeneratorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(224)], PasserbyGeneratorComponent), exports.PasserbyGeneratorComponent = PasserbyGeneratorComponent;
+PasserbyGeneratorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(225)], PasserbyGeneratorComponent), exports.PasserbyGeneratorComponent = PasserbyGeneratorComponent;
 //# sourceMappingURL=PasserbyGeneratorComponent.js.map

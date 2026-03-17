@@ -136,7 +136,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         ModelManager_1.ModelManager.GravityFlipModel.GravityFlipComp?.RemoveInteractTag()
     }
     static TriggerTagToInteractingGravityMachine(e) {
-        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(217),
+        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(218),
             e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.TagName);
         t?.HasTag(e) && t?.RemoveTag(e), t?.AddTag(e)
     }

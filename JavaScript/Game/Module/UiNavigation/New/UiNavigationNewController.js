@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
+    Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -23,6 +24,7 @@ const UE = require("ue"),
     TsUiNavigationPanelConfig_1 = require("./TsUiNavigationPanelConfig"),
     UiNavigationDefine_1 = require("./UiNavigationDefine"),
     UiNavigationGlobalData_1 = require("./UiNavigationGlobalData"),
+    UiNavigationInputEventData_1 = require("./UiNavigationInputEventData"),
     UiNavigationLogic_1 = require("./UiNavigationLogic"),
     UiNavigationViewManager_1 = require("./UiNavigationViewManager");
 class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
@@ -75,8 +77,8 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         i && this.Dje(i)
     }
     static SimulateClickItem(i, t) {
-        var a = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor;
-        return !!a && a.SimulateClickButton(UiNavigationDefine_1.GAMEPAD_POINT_ID, i, t)
+        var a, e = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor;
+        return !!e && (a = UiNavigationInputEventData_1.UiNavigationInputEventData.ActivateInputEventDataOnce(), e.SimulateClickButton(a, i, t))
     }
     static Dje(i) {
         this.yMd() || (this.SimulateClickItem(i.GetBehaviorComponent().RootUIComp, i.ClickPivot) ? (UiNavigationLogic_1.UiNavigationLogic.ExecuteInterfaceMethod(i.GetNavigationComponent(), "InteractClickHandle"), ModelManager_1.ModelManager.UiNavigationModel?.RepeatMove()) : UiNavigationLogic_1.UiNavigationLogic.ExecuteInterfaceMethod(i.GetNavigationComponent(), "InteractClickFailHandle"))
@@ -88,9 +90,9 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
             (i = i || a.GetChildListenerByTag(t)) ? this.Dje(i): Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[ClickButtonInside]查找不到对应的热键按钮", ["Tag", t])
         }
     }
-    static Interact(i) {
-        var t = this.GetCurrentNavigationFocusListener();
-        return !!t && (i ? this.zBo(t.GetSelectableComponent(), !0) : this.zBo(t.GetSelectableComponent(), !1))
+    static Interact(i, t) {
+        var a = this.GetCurrentNavigationFocusListener();
+        return !!a && (i ? this.zBo(a, !0, t, this.DefaultPivot) : this.zBo(a, !1, t, this.DefaultPivot))
     }
     static InteractClick() {
         var i = this.GetCurrentNavigationFocusListener();
@@ -206,13 +208,14 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "[GetActiveListenerInGroup]找不到导航组")
     }
-    static obo(i) {
-        if (i.DefaultListener) {
-            var t = i.DefaultListener;
-            if (t.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.Mjg(i);
-            if (!t.IsScrollOrLayoutActor() && t.IsCanFocus()) return t
+    static obo(t) {
+        if (t.DefaultListener) {
+            var a = t.DefaultListener;
+            if (a.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.kiC(t);
+            let i = this.FindSuitableListenerWithoutLayout(t);
+            if (!(i = i || a).IsScrollOrLayoutActor() && i.IsCanFocus()) return i
         }
-        return this.FindLoopOrDynListener(i)
+        return this.FindLoopOrDynListener(t)
     }
     static FindLoopOrDynListener(i) {
         var t = i.DefaultListener;
@@ -220,9 +223,9 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
             t = this.nbo(i, t);
             if (t) return t
         }
-        return this.Mjg(i)
+        return this.kiC(i)
     }
-    static uFf(a, i) {
+    static sFf(a, i) {
         let e = void 0;
         var n = (i.ScrollProxy?.ScrollView).DisplayItemArray;
         for (let i = 0, t = n.Num(); i < t; ++i) {
@@ -236,7 +239,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
         return e
     }
-    static Ejg(i, t) {
+    static qiC(i, t) {
         let a = void 0;
         var e = t.GetScrollOrLayoutActor(),
             n = i.MultiTemplateScrollSortListenerList;
@@ -247,9 +250,9 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         return a
     }
     static rbo(i, t) {
-        return t.HasDynamicScrollView() ? UiNavigationNewController.uFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.Ejg(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
+        return t.HasDynamicScrollView() ? UiNavigationNewController.sFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.qiC(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
     }
-    static Mjg(a) {
+    static kiC(a) {
         let e = void 0;
         for (let i = 0, t = a.ListenerList.length; i < t; ++i) {
             var n = a.ListenerList[i],
@@ -259,7 +262,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         return e
     }
     static nbo(i, t) {
-        return t.HasDynamicScrollView() ? UiNavigationNewController.AWs(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.PUf(i, t) : UiNavigationNewController.UWs(i, t)
+        return t.HasDynamicScrollView() ? UiNavigationNewController.AWs(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.AUf(i, t) : UiNavigationNewController.UWs(i, t)
     }
     static hBd(i, t) {
         var a = UE.LGUIBPLibrary.GetComponentsInChildren(i, UE.TsUiNavigationBehaviorListener_C.StaticClass(), !0),
@@ -294,7 +297,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
         return a
     }
-    static PUf(i, t) {
+    static AUf(i, t) {
         let a = void 0;
         var e = t.GetScrollOrLayoutActor(),
             n = i.MultiTemplateScrollSortListenerList;
@@ -340,29 +343,46 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         var i, t = this.QBo();
         t && (i = this.GetCurrentNavigationFocusListener(), (i = this.GetCanFocusInsideListener(i)) ? this.SwitchNavigationFocus(i) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[JumpInsideNavigationGroup]查找不到内部有可导航对象", ["InsideGroupName", Array.from(t.InsideGroupNameSet)]))
     }
-    static SimulationPointUp(i) {
-        var i = this.GetCurrentNavigationActiveListenerByTag(i, !0);
-        i ? this.zBo(i.GetSelectableComponent(), !1) : (i = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor) && i.ResetNowIsTriggerPressed(UiNavigationDefine_1.GAMEPAD_POINT_ID)
+    static SimulationPointUp(i, t, a = this.DefaultPivot) {
+        i = this.GetCurrentNavigationActiveListenerByTag(i, !0);
+        if (i) this.zBo(i, !1, t, a);
+        else {
+            var e = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor;
+            if (e) {
+                var n = UiNavigationInputEventData_1.UiNavigationInputEventData.TryClearUnValidData();
+                for (let i = 0, t = n.length; i < t; ++i) {
+                    var r = n[i];
+                    e.ResetNowIsTriggerPressed(r)
+                }
+            }
+        }
     }
-    static SimulationPointUpInside(i) {
-        var t = this.GetCurrentNavigationFocusListener();
-        t && ((t = t.GetChildListenerByTag(i)) ? this.zBo(t.GetSelectableComponent(), !1) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointUpInside]查找不到对应的热键按钮", ["Tag", i]))
+    static SimulationPointUpInside(i, t) {
+        var a = this.GetCurrentNavigationFocusListener();
+        a && ((a = a.GetChildListenerByTag(i)) ? this.zBo(a, !1, t, this.DefaultPivot) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointUpInside]查找不到对应的热键按钮", ["Tag", i]))
     }
-    static zBo(i, t) {
-        var a;
-        return !this.yMd() && !!(a = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor) && a.SimulationPointerDownUp(UiNavigationDefine_1.GAMEPAD_POINT_ID, i.RootUIComp, t)
+    static zBo(i, t, a, e) {
+        if (this.yMd()) return !1;
+        var n = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor;
+        if (!n) return !1;
+        if (t) {
+            const r = UiNavigationInputEventData_1.UiNavigationInputEventData.CreateInputEventData(a, i);
+            return n.SimulationPointerDownUp(r, i.RootUIComp, !0, e.ToUeVector2D())
+        }
+        const r = UiNavigationInputEventData_1.UiNavigationInputEventData.RecycleInputEventData(a, i);
+        return n.SimulationPointerDownUp(r, i.RootUIComp, !1, e.ToUeVector2D())
     }
     static GamepadInteractSimulationPointer(i, t) {
         var a;
-        return !!i && !!(a = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor) && a.SimulationPointerDownUp(0, i.RootUIComp, t)
+        return !!i && !!(a = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor) && a.SimulationPointerDownUp(0, i.RootUIComp, t, this.DefaultPivot.ToUeVector2D())
     }
-    static SimulationPointDown(i) {
+    static SimulationPointDown(i, t, a = this.DefaultPivot) {
         i = this.GetCurrentNavigationActiveListenerByTag(i, !0);
-        i && this.zBo(i.GetSelectableComponent(), !0)
+        i && this.zBo(i, !0, t, a)
     }
-    static SimulationPointDownInside(i) {
-        var t = this.GetCurrentNavigationFocusListener();
-        t && ((t = t.GetChildListenerByTag(i)) ? this.zBo(t.GetSelectableComponent(), !0) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointDownInside]查找不到对应的热键按钮", ["Tag", i]))
+    static SimulationPointDownInside(i, t) {
+        var a = this.GetCurrentNavigationFocusListener();
+        a && ((a = a.GetChildListenerByTag(i)) ? this.zBo(a, !0, t, this.DefaultPivot) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointDownInside]查找不到对应的热键按钮", ["Tag", i]))
     }
     static FindTarget(i) {
         var t = this.GetCurrentNavigationFocusListener();
@@ -572,7 +592,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
     }
 }
-exports.UiNavigationNewController = UiNavigationNewController, (_a = UiNavigationNewController).IsTickEvenPausedInternal = !0, UiNavigationNewController.aGe = () => {
+exports.UiNavigationNewController = UiNavigationNewController, (_a = UiNavigationNewController).IsTickEvenPausedInternal = !0, UiNavigationNewController.DefaultPivot = Vector2D_1.Vector2D.Create(.5, .5), UiNavigationNewController.aGe = () => {
     var i = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystem;
     i && (UiNavigationLogic_1.UiNavigationLogic.InitNavigationDelegate(LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystem), i.HighlightWhenMouseMoveOut = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHighlightWhenMouseMoveOut(), UE.UISelectableComponent.SetShieldMobileHighlight(ConfigManager_1.ConfigManager.UiNavigationConfig.GetMobileHighlight()), UE.UISelectableComponent.SetShieldPCPress(ConfigManager_1.ConfigManager.UiNavigationConfig.GetPcPress()), ModelManager_1.ModelManager.InputDistributeModel?.AddInputDistributeTagChangedListener(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag, UiNavigationNewController.jk_))
 }, UiNavigationNewController.Yfe = () => (UiNavigationLogic_1.UiNavigationLogic.ClearNavigationDelegate(LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystem), ModelManager_1.ModelManager.InputDistributeModel?.RemoveInputDistributeTagChangedListener(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag, UiNavigationNewController.jk_), !0), UiNavigationNewController.jk_ = (i, t) => {

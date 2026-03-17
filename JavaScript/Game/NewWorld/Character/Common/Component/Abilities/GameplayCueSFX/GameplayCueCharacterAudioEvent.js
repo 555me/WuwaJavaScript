@@ -8,11 +8,11 @@ const AudioSystem_1 = require("../../../../../../../Core/Audio/AudioSystem"),
     GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueCharacterAudioEvent extends GameplayCueBase_1.GameplayCueBase {
     constructor() {
-        super(...arguments), this.Crm = !1, this.prm = !1
+        super(...arguments), this.Crm = !1, this.zjg = !1, this.prm = !1
     }
     OnCreate() {
         var e;
-        "1" === this.CueConfig.Parameters[0] ? (e = this.EntityHandle.Entity.GetComponent(0), this.prm = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() !== e.GetPlayerId()) : this.prm = !1, this.prm || (this.EntityHandle.Entity?.Active ? (this.XZi(1), this.Crm = !0) : this.XZi(2))
+        this.zjg = "1" === this.CueConfig.Parameters[0], this.zjg ? (e = this.EntityHandle.Entity.GetComponent(0), this.prm = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() !== e.GetPlayerId()) : this.prm = !1, this.prm || (this.EntityHandle.Entity?.Active ? (this.XZi(1), this.Crm = !0) : this.XZi(2))
     }
     OnEnable() {
         this.prm || !this.Crm && (this.Crm = !0, this.XZi(7)) || this.XZi(5)
@@ -24,8 +24,8 @@ class GameplayCueCharacterAudioEvent extends GameplayCueBase_1.GameplayCueBase {
         this.prm || (this.EntityHandle.Entity?.Active ? this.XZi(3) : this.XZi(4))
     }
     XZi(e) {
-        e = this.CueConfig.Parameters[e];
-        return !!e && !!this.EntityHandle.Entity?.GetComponent(54) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 17, "GameplayCueCharacterAudioEvent PlayAudio", ["", e]), AudioSystem_1.AudioSystem.PostEvent(e), !0)
+        var t, e = this.CueConfig.Parameters[e];
+        return !!e && !!(t = this.EntityHandle.Entity?.GetComponent(54)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 17, "GameplayCueCharacterAudioEvent PlayAudio", ["", e]), this.zjg ? AudioSystem_1.AudioSystem.PostEvent(e, t.GetAkComponent()) : AudioSystem_1.AudioSystem.PostEvent(e), !0)
     }
 }
 exports.GameplayCueCharacterAudioEvent = GameplayCueCharacterAudioEvent;

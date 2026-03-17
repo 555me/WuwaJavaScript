@@ -50,7 +50,7 @@ class BuffEffectBase {
         return this.OwnerBuffComponent?.HasBuffAuthority() ?? !1
     }
     IsPlayerBuff() {
-        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 211)
+        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 212)
     }
     InitParameters(e) {}
     OnBuffStackOverflow(e, t, r, s) {
@@ -121,7 +121,7 @@ class BuffEffectBase {
                 r = this.eXo(e.RequireTargetType);
                 return (r && r.GetBuffTotalStackById(e.BuffId) >= e.MinStack && r.GetBuffTotalStackById(e.BuffId) <= e.MaxStack) ?? !1;
             case 15:
-                return (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.eXo(e.RequireTargetType).GetEntity(), e.SummonType, e.SummonIndex)?.Entity?.CheckGetComponent(217))?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
+                return (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.eXo(e.RequireTargetType).GetEntity(), e.SummonType, e.SummonIndex)?.Entity?.CheckGetComponent(218))?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
             case 16:
                 return e.CalculationTypes.includes(t.CalculateType ?? -1);
             case 18:

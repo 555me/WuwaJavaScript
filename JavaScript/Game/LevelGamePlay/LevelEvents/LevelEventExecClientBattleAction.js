@@ -68,17 +68,17 @@ class LevelEventExecClientBattleAction extends LevelGeneralBase_1.LevelEventBase
     static HandleHookPointSkill(e, t, l) {
         var n, e = e.HookEntityId,
             o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity?.GetComponent(90);
-        o ? (n = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent()) ? n.ForceLockTarget(o, "LevelEventExecClientBattleAction") ? (this.zNf && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.zNf), ModelManager_1.ModelManager.ExploreModel.IsPlayerDrivingMotorcycle ? this.zXm(t, l) : ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId !== HOOK_VISION_ID ? (this.zNf = () => {
+        o ? (n = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent()) ? n.ForceLockTarget(o, "LevelEventExecClientBattleAction") ? (this.JNf && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.JNf), ModelManager_1.ModelManager.ExploreModel.IsPlayerDrivingMotorcycle ? this.zXm(t, l) : ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId !== HOOK_VISION_ID ? (this.JNf = () => {
             this.mQ1(t, l)
-        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.zNf)) : this.mQ1(t, l)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 与当前目标相同", ["PbDataId", e]), l?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 未找到已经激活的探索组件"), l?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 行为传入的实体未找到钩锁组件", ["PbDataId", e]), l?.())
+        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.JNf)) : this.mQ1(t, l)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 与当前目标相同", ["PbDataId", e]), l?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 未找到已经激活的探索组件"), l?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 行为传入的实体未找到钩锁组件", ["PbDataId", e]), l?.())
     }
     static HandleMotorSkill(e, t, l, n) {
-        (this.JNf(e.MotorSkillId) ? (e.MotorSkillId === MOTORCYCLE_LOG_REPORT_SKILL_ID && (e = ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, n))) && ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(e, 1, !0, 2), t) : l)?.()
+        (this.ZNf(e.MotorSkillId) ? (e.MotorSkillId === MOTORCYCLE_LOG_REPORT_SKILL_ID && (e = ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, n))) && ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(e, 1, !0, 2), t) : l)?.()
     }
-    static JNf(e) {
+    static ZNf(e) {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色未找到CharacterActorComponent"), !1;
-        t = t.Entity.GetComponent(242);
+        t = t.Entity.GetComponent(243);
         if (!t || !t.VehicleEntity?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "LevelEventExecClientBattleAction释放摩托车技能失败, 未找到载具实体"), !1;
         if ("Motorcycle" !== t.VehicleType) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `LevelEventExecClientBattleAction释放摩托车技能失败, EVehicleType${t.VehicleType}不是Motorcycle`), !1;
         var l = t.VehicleEntity.GetComponent(42);
@@ -97,8 +97,8 @@ class LevelEventExecClientBattleAction extends LevelGeneralBase_1.LevelEventBase
         }) ? t : l)?.()
     }
 }
-exports.LevelEventExecClientBattleAction = LevelEventExecClientBattleAction, (_a = LevelEventExecClientBattleAction).zNf = void 0, LevelEventExecClientBattleAction.mQ1 = (n, e) => {
-    _a.zNf && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeSelectedExploreId, _a.zNf) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, _a.zNf), _a.zNf = void 0);
+exports.LevelEventExecClientBattleAction = LevelEventExecClientBattleAction, (_a = LevelEventExecClientBattleAction).JNf = void 0, LevelEventExecClientBattleAction.mQ1 = (n, e) => {
+    _a.JNf && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeSelectedExploreId, _a.JNf) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, _a.JNf), _a.JNf = void 0);
     const o = (0, InputFunctionVisionSkill1_1.getVisionSkill1SkillId)();
     void 0 !== o && TimerSystem_1.GameplayTimerSystem.Next(() => {
         var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity,
@@ -109,10 +109,10 @@ exports.LevelEventExecClientBattleAction = LevelEventExecClientBattleAction, (_a
         }) : l) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 31, "[LevelEventExecClientBattleAction.UseHookSkill] 技能释放失败", ["SkillId", o]), e?.CheckGetComponent(58)?.CancelLockTarget("LevelEventExecClientBattleAction.UseHookSkill", !1)), n?.()
     })
 }, LevelEventExecClientBattleAction.zXm = (e, t) => {
-    _a.zNf && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeSelectedExploreId, _a.zNf) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, _a.zNf), _a.zNf = void 0);
+    _a.JNf && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeSelectedExploreId, _a.JNf) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, _a.JNf), _a.JNf = void 0);
     const l = (0, InputFunctionMotorcycle_1.getVisionSkill1SkillId)(!0);
     void 0 !== l && TimerSystem_1.GameplayTimerSystem.Next(() => {
-        (_a.JNf(l) ? e : t)?.()
+        (_a.ZNf(l) ? e : t)?.()
     })
 };
 //# sourceMappingURL=LevelEventExecClientBattleAction.js.map

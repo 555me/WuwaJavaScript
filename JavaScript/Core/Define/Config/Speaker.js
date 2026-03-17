@@ -13,11 +13,11 @@ class Speaker {
     get NameStringKey() {
         return this.namestringkey()
     }
-    get Name() {
-        return this.name()
-    }
     get TitleStringKey() {
         return this.titlestringkey()
+    }
+    get Name() {
+        return this.name()
     }
     get CameraBindTag() {
         return this.camerabindtag()
@@ -37,6 +37,9 @@ class Speaker {
     get TimberId() {
         return this.timberid()
     }
+    get AvgTalkerConfig() {
+        return this.avgtalkerconfig()
+    }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
@@ -51,11 +54,11 @@ class Speaker {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name() {
+    titlestringkey() {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    titlestringkey() {
+    name() {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
@@ -85,6 +88,10 @@ class Speaker {
     }
     timberid() {
         var t = this.J7.__offset(this.z7, 22);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    avgtalkerconfig() {
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

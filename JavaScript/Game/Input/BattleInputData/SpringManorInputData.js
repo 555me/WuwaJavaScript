@@ -22,7 +22,7 @@ class SpringManorInputData extends BattleInputData_1.BattleInputData {
             [InputMappingsDefine_1.axisMappings.MoveRight, InputEnums_1.EInputAxis.MoveRight],
             [InputMappingsDefine_1.axisMappings.Zoom, InputEnums_1.EInputAxis.Zoom],
             [InputMappingsDefine_1.axisMappings.WheelAxis, InputEnums_1.EInputAxis.WheelAxis]
-        ]), this.m5g = new Set([InputMappingsDefine_1.actionMappings.任务追踪, InputMappingsDefine_1.actionMappings.切换交互, InputMappingsDefine_1.actionMappings.任务, InputMappingsDefine_1.actionMappings.玩法放弃, InputMappingsDefine_1.actionMappings.幻象探索选择界面, InputMappingsDefine_1.actionMappings.轮盘2, InputMappingsDefine_1.actionMappings.切换角色1, InputMappingsDefine_1.actionMappings.切换角色2, InputMappingsDefine_1.actionMappings.切换角色3]), this._Qc = [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag]
+        ]), this.u8g = new Set([InputMappingsDefine_1.actionMappings.任务追踪, InputMappingsDefine_1.actionMappings.切换交互, InputMappingsDefine_1.actionMappings.任务, InputMappingsDefine_1.actionMappings.玩法放弃, InputMappingsDefine_1.actionMappings.幻象探索选择界面, InputMappingsDefine_1.actionMappings.轮盘2, InputMappingsDefine_1.actionMappings.切换角色1, InputMappingsDefine_1.actionMappings.切换角色2, InputMappingsDefine_1.actionMappings.切换角色3]), this._Qc = [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag]
     }
     OnGetActionMap() {
         return this.dYu
@@ -31,7 +31,7 @@ class SpringManorInputData extends BattleInputData_1.BattleInputData {
         return this.mYu
     }
     OnCheckActionInAllowFightActionNameList(n, e) {
-        return !(!this.dYu.has(n) && (e = e.GetInputDistributeTag()) && ModelManager_1.ModelManager.InputDistributeModel.IsTagMatchInputDistributeTags(e, this._Qc, !0) && !this.m5g.has(n))
+        return !(!this.dYu.has(n) && (e = e.GetInputDistributeTag()) && ModelManager_1.ModelManager.InputDistributeModel.IsTagMatchInputDistributeTags(e, this._Qc, !0) && !this.u8g.has(n))
     }
     OnCheckAxisInAllowFightAxisNameList(n, e) {
         return !!this.mYu.has(n) || !(n = e.GetInputDistributeTag()) || !ModelManager_1.ModelManager.InputDistributeModel.IsTagMatchInputDistributeTags(n, this._Qc, !0)

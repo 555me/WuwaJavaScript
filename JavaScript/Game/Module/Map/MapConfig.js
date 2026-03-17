@@ -16,6 +16,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     FogBlockByBlockAndMapId_1 = require("../../../Core/Define/ConfigQuery/FogBlockByBlockAndMapId"),
     FogTextureConfigAll_1 = require("../../../Core/Define/ConfigQuery/FogTextureConfigAll"),
     FogTextureConfigByMapId_1 = require("../../../Core/Define/ConfigQuery/FogTextureConfigByMapId"),
+    InstEntityTeleporterAll_1 = require("../../../Core/Define/ConfigQuery/InstEntityTeleporterAll"),
     InstEntityTeleporterById_1 = require("../../../Core/Define/ConfigQuery/InstEntityTeleporterById"),
     LevelEntityConfigByMapIdAndEntityId_1 = require("../../../Core/Define/ConfigQuery/LevelEntityConfigByMapIdAndEntityId"),
     MapBorderAll_1 = require("../../../Core/Define/ConfigQuery/MapBorderAll"),
@@ -49,7 +50,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     MapLogger_1 = require("./Misc/MapLogger");
 class MapConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.Yt1 = new Map, this.pDi = void 0, this.vDi = void 0, this.aVa = void 0, this.vSl = void 0, this.MSl = void 0, this.rO_ = void 0, this.vYa = void 0, this.MYa = void 0, this.dfc = [], this.mlh = new Map, this.Qy1 = new Map, this.o41 = new Map, this.n41 = []
+        super(...arguments), this.Yt1 = new Map, this.pDi = void 0, this.vDi = void 0, this.aVa = void 0, this.vSl = void 0, this.MSl = void 0, this.rO_ = void 0, this.vYa = void 0, this.MYa = void 0, this.dfc = [], this.mlh = new Map, this.Qy1 = new Map, this.o41 = new Map, this.n41 = [], this.JCC = new Set
     }
     OnInit() {
         this.pDi = new Map, this.vDi = new Map;
@@ -79,10 +80,10 @@ class MapConfig extends ConfigBase_1.ConfigBase {
             this.MSl = new Map;
             for (const n of e) this.MSl.set(n.MarkId, n)
         }
-        return this.SYa(), this.zt1(), this.Ky1(), this.s41(), !0
+        return this.SYa(), this.zt1(), this.Ky1(), this.s41(), this.zCC(), !0
     }
     OnClear() {
-        return this.pDi?.clear(), this.vDi?.clear(), this.aVa?.clear(), this.vSl?.clear(), this.MSl?.clear(), this.WorldMapNavigateAreaMap?.clear(), this.WorldMapNavigateCountryMap?.clear(), this.rO_?.clear(), this.mlh.clear(), this.Yt1?.clear(), this.pDi = void 0, this.vDi = void 0, this.Qy1.clear(), this.o41.clear(), !(this.n41.length = 0)
+        return this.pDi?.clear(), this.vDi?.clear(), this.aVa?.clear(), this.vSl?.clear(), this.MSl?.clear(), this.WorldMapNavigateAreaMap?.clear(), this.WorldMapNavigateCountryMap?.clear(), this.rO_?.clear(), this.mlh.clear(), this.Yt1?.clear(), this.pDi = void 0, this.vDi = void 0, this.Qy1.clear(), this.o41.clear(), this.n41.length = 0, this.JCC.clear(), !0
     }
     SYa() {
         this.vYa = new Map, this.MYa = new Map;
@@ -109,6 +110,9 @@ class MapConfig extends ConfigBase_1.ConfigBase {
         var e = MultiMapAll_1.configMultiMapAll.GetConfigList();
         if (e)
             for (const r of e) this.o41.set(r.Id, r), this.n41.push(r)
+    }
+    zCC() {
+        for (const e of InstEntityTeleporterAll_1.configInstEntityTeleporterAll.GetConfigList() ?? []) this.JCC.add(e.Id)
     }
     yYa(e) {
         e.forEach(e => {
@@ -193,6 +197,9 @@ class MapConfig extends ConfigBase_1.ConfigBase {
     GetInstEntityTeleportConfigById(e) {
         var r = InstEntityTeleporterById_1.configInstEntityTeleporterById.GetConfig(e);
         return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 86, "找不到InstEntityTeleporter表的配置,EntityId = ", ["InstEntityTeleportId", e]), r
+    }
+    GetIsInstanceTeleporterExist(e) {
+        return this.JCC.has(e)
     }
     GetTemporaryTeleportMarkConfigById(e) {
         var r = TemporaryTeleportMarkByMarkId_1.configTemporaryTeleportMarkByMarkId.GetConfig(e);

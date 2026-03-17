@@ -12,16 +12,16 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ActivityRoleSkinRewardSubView_1 = require("./ActivityRoleSkinRewardSubView");
 class ActivityRoleSkinRewardController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.I1g = e => {
+        super(...arguments), this.T1g = e => {
             e.ob_ && (ActivityRoleSkinRewardController.GetSkinRewardData().UpdateSkinRewardState(e.ob_.v9n, e.ob_.Y4n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, ActivityRoleSkinRewardController.ActivityId))
         }
     }
     OnOpenView(e) {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(19069, this.I1g)
+        Net_1.Net.Register(26233, this.T1g)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(19069)
+        Net_1.Net.UnRegister(26233)
     }
     OnGetActivityResource(e) {
         return "UiItem_ActivityRoverSkinMain"

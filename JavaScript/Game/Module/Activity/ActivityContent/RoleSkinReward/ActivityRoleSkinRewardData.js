@@ -8,32 +8,32 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ActivityRoleSkinRewardController_1 = require("./ActivityRoleSkinRewardController");
 class ActivityRoleSkinRewardData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.T1g = new Map
+        super(...arguments), this.b1g = new Map
     }
     PhraseEx(t) {
-        for (const e of t.jag?.W0c) this.T1g.set(e.v9n, e.Y4n)
+        for (const e of t.Qag?.W0c) this.b1g.set(e.v9n, e.Y4n)
     }
     UpdateSkinRewardState(t, e) {
-        this.T1g.set(t, e)
+        this.b1g.set(t, e)
     }
     GetSkinRewardState(t) {
-        return this.T1g.get(t)
+        return this.b1g.get(t)
     }
     CheckTransitionCondition(t) {
-        return this.T1g.get(t) === Protocol_1.Aki.Protocol.Wag.Proto_InitState
+        return this.b1g.get(t) === Protocol_1.Aki.Protocol.Xag.Proto_InitState
     }
     CheckRewarded(t) {
-        return this.T1g.get(t) === Protocol_1.Aki.Protocol.Wag.Proto_TaskRewarded
+        return this.b1g.get(t) === Protocol_1.Aki.Protocol.Xag.Proto_TaskRewarded
     }
     GetExDataFinishShowState() {
         var t = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.ActivityId,
             t = ConfigManager_1.ConfigManager.ActivityRoleSkinRewardConfig.GetActivityConfig(t);
-        return this.T1g.get(t.Id) === Protocol_1.Aki.Protocol.Wag.Proto_TaskRewarded
+        return this.b1g.get(t.Id) === Protocol_1.Aki.Protocol.Xag.Proto_TaskRewarded
     }
     GetExDataRedPointShowState() {
         var t = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.ActivityId,
             t = ConfigManager_1.ConfigManager.ActivityRoleSkinRewardConfig.GetActivityConfig(t);
-        return this.T1g.get(t.Id) === Protocol_1.Aki.Protocol.Wag.Proto_TaskComplete
+        return this.b1g.get(t.Id) === Protocol_1.Aki.Protocol.Xag.Proto_TaskComplete
     }
 }
 exports.ActivityRoleSkinRewardData = ActivityRoleSkinRewardData;

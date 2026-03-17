@@ -64,7 +64,7 @@ let SceneItemBuffProducerComponent = SceneItemBuffProducerComponent_1 = class Sc
         return this.JUn = MathUtils_1.MathUtils.LongToBigInt(t?.Qys?._Vn), !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(214), this.Hte ? (this.Mne = this.Hte.CreatureData.GetPbDataId(), this.wsn = this.Entity.GetComponent(208), this.wsn ? (this.mBe = this.Entity.GetComponent(144), this.mBe ? (this.b1n = !0, this._Mr = !0, ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() ? !(this._Mr = !1) : (this.vtn = this.Entity.GetComponent(91), this.vtn && (this.b1n = !1, this.vtn.AddOnPlayerOverlapCallback(this.gdn)), this.Cdn = this.mBe.State, this.Ore(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 39, "[BuffProducerComp] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Mne], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[BuffProducerComp] 组件初始化失败 实体缺少LevelTagComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Mne], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[BuffProducerComp] 组件初始化失败 Actor Component Undefined"), !1)
+        return this.Hte = this.Entity.GetComponent(215), this.Hte ? (this.Mne = this.Hte.CreatureData.GetPbDataId(), this.wsn = this.Entity.GetComponent(209), this.wsn ? (this.mBe = this.Entity.GetComponent(144), this.mBe ? (this.b1n = !0, this._Mr = !0, ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() ? !(this._Mr = !1) : (this.vtn = this.Entity.GetComponent(91), this.vtn && (this.b1n = !1, this.vtn.AddOnPlayerOverlapCallback(this.gdn)), this.Cdn = this.mBe.State, this.Ore(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 39, "[BuffProducerComp] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Mne], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[BuffProducerComp] 组件初始化失败 实体缺少LevelTagComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Mne], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[BuffProducerComp] 组件初始化失败 Actor Component Undefined"), !1)
     }
     OnActivate() {
         this.mBe.IsInState(0) || this.g_n()
@@ -103,7 +103,7 @@ let SceneItemBuffProducerComponent = SceneItemBuffProducerComponent_1 = class Sc
             e = t.CheckGetComponent(185);
         if (!e) return !1;
         let i = 0 < e.GetBuffTotalStackById(this.eHr);
-        e = t.CheckGetComponent(202);
+        e = t.CheckGetComponent(203);
         return e && (i ||= 0 < (e.GetFormationBuffComp()?.GetBuffTotalStackById(this.eHr) ?? 0)), i
     }
     fdn() {

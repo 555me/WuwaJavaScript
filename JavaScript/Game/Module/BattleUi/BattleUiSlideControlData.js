@@ -7,16 +7,16 @@ const Vector2D_1 = require("../../../Core/Utils/Math/Vector2D"),
     EventSystem_1 = require("../../Common/Event/EventSystem");
 class BattleUiSlideControlData {
     constructor() {
-        this.yne = !1, this.Position = Vector2D_1.Vector2D.Create(0, 0), this.ckm = void 0, this.Cqg = Vector2D_1.Vector2D.Create(0, 0), this.TouchMoveDir = Vector2D_1.Vector2D.Create(0, 0), this.TouchId = -1
+        this.yne = !1, this.Position = Vector2D_1.Vector2D.Create(0, 0), this.ckm = void 0, this.Kqg = Vector2D_1.Vector2D.Create(0, 0), this.TouchMoveDir = Vector2D_1.Vector2D.Create(0, 0), this.TouchId = -1
     }
     OnPress(t, e, i) {
-        this.ckm = t, this.Position.Set(e, i), this.SetVisible(!0), this.Cqg.Set(0, 0), this.TouchMoveDir.Set(0, 0)
+        this.ckm = t, this.Position.Set(e, i), this.SetVisible(!0), this.Kqg.Set(0, 0), this.TouchMoveDir.Set(0, 0)
     }
     OnRelease(t) {
-        this.ckm === t && (this.ckm = void 0, this.SetVisible(!1), this.Cqg.Set(0, 0), this.TouchMoveDir.Set(0, 0))
+        this.ckm === t && (this.ckm = void 0, this.SetVisible(!1), this.Kqg.Set(0, 0), this.TouchMoveDir.Set(0, 0))
     }
     OnTouch(t) {
-        0 === t.TouchType ? (this.Cqg.Set(t.TouchPosition.X, t.TouchPosition.Y), this.TouchMoveDir.Set(0, 0), this.TouchId = t.TouchId) : 2 === t.TouchType && this.TouchMoveDir.Set(t.TouchPosition.X - this.Cqg.X, t.TouchPosition.Y - this.Cqg.Y)
+        0 === t.TouchType ? (this.Kqg.Set(t.TouchPosition.X, t.TouchPosition.Y), this.TouchMoveDir.Set(0, 0), this.TouchId = t.TouchId) : 2 === t.TouchType && this.TouchMoveDir.Set(t.TouchPosition.X - this.Kqg.X, t.TouchPosition.Y - this.Kqg.Y)
     }
     Preload() {}
     ForceStop() {

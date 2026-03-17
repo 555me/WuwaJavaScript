@@ -10,8 +10,8 @@ const EffectContext_1 = require("../../../../Effect/EffectContext/EffectContext"
     UiModelUtil_1 = require("../../../UiModel/UiModelUtil"),
     RoleController_1 = require("../../RoleController");
 class RoleViewViewModel {
-    constructor(e, t) {
-        this.RoleId = 0, this.WeaponIncId = 0, this.IsNeedLoadRole = !1, this.TsUiSceneRoleActor = void 0, this.RoleStatePlayContextOnShow = void 0, this.RoleStatePlayContextOnHide = void 0, this.NeedShowOnViewPlayingStartSequence = !1, this.NeedHideOnViewPlayingCloseSequence = !1, this.hHd = !1, this.Nlo = 0, this.FadeInCurveId = "None", this.FadeOutCurveId = "None", this.RoleId = e, this.IsNeedLoadRole = t
+    constructor(e, t, i = 0) {
+        this.RoleId = 0, this.WeaponIncId = 0, this.IsNeedLoadRole = !1, this.Source = 0, this.TsUiSceneRoleActor = void 0, this.RoleStatePlayContextOnShow = void 0, this.RoleStatePlayContextOnHide = void 0, this.NeedShowOnViewPlayingStartSequence = !1, this.NeedHideOnViewPlayingCloseSequence = !1, this.hHd = !1, this.Nlo = 0, this.FadeInCurveId = "None", this.FadeOutCurveId = "None", this.RoleId = e, this.IsNeedLoadRole = t, this.Source = i
     }
     async InitRoleActor() {
         var e, t, i, o;

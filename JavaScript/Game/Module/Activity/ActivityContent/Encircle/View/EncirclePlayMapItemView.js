@@ -12,8 +12,8 @@ const UE = require("ue"),
     EncirclePlayLevelController_1 = require("../EncirclePlayLevelController");
 class EncirclePlayMapItemView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Dbg = void 0, this.Ubg = void 0, this.l8f = void 0, this.E9 = void 0, this.OTg = e => {
-            EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ClickMapItem(this.Dbg, this.Ubg) || this.SetTabToggle(0)
+        super(...arguments), this.Ubg = void 0, this.xbg = void 0, this._Vf = void 0, this.E9 = void 0, this.GTg = e => {
+            EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ClickMapItem(this.Ubg, this.xbg) || this.SetTabToggle(0)
         }
     }
     OnRegisterComponent() {
@@ -25,17 +25,17 @@ class EncirclePlayMapItemView extends UiPanelBase_1.UiPanelBase {
             [4, UE.UITexture],
             [5, UE.UISprite]
         ], this.BtnBindInfo = [
-            [0, this.OTg]
+            [0, this.GTg]
         ]
     }
     OnStart() {
-        this.E9 = void 0, this.l8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.E9 = void 0, this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow() {
         this.GetItem(2)?.SetUIActive(!1)
     }
     SetPos(e, i) {
-        this.Dbg = e, this.Ubg = i
+        this.Ubg = e, this.xbg = i
     }
     GetType() {
         return this.E9
@@ -49,36 +49,36 @@ class EncirclePlayMapItemView extends UiPanelBase_1.UiPanelBase {
             l = this.E9,
             n = ConfigManager_1.ConfigManager.ActivityEncircleConfig?.GetMapItemType(e);
         e = (this.E9 = n) === EncircleHexType_1.EncircleHexType.Plain, this.GetExtendToggle(0)?.SetToggleState(e ? 0 : 2), e = () => {
-            this.PVg();
-            var e, i, t = this.z7g(n, l);
-            this.Z7g(n, l), this.e9g(n, l), this.t9g(n, l), n === EncircleHexType_1.EncircleHexType.LimitWall && r ? (e = EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentRound(), i = EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetLimitWallByPosKey(r).LimitRound, i = this.AVg(i - e), this.UTt(i)) : t || this.UTt(s)
+            this.B6g();
+            var e, i, t = this.ZKg(n, l);
+            this.eQg(n, l), this.tQg(n, l), this.iQg(n, l), n === EncircleHexType_1.EncircleHexType.LimitWall && r ? (e = EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentRound(), i = EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetLimitWallByPosKey(r).LimitRound, i = this.k6g(i - e), this.UTt(i)) : t || this.UTt(s)
         };
         n === EncircleHexType_1.EncircleHexType.Monster && l === EncircleHexType_1.EncircleHexType.Trap ? TimerSystem_1.GameplayTimerSystem.Delay(e, 500) : e()
     }
-    z7g(e, i) {
+    ZKg(e, i) {
         let t = !1;
-        return e === EncircleHexType_1.EncircleHexType.Plain && i === EncircleHexType_1.EncircleHexType.LimitWall && (this.GetSprite(3)?.SetAlpha(0), this.GetItem(3)?.SetUIActive(!0), this.l8f.PlayLevelSequenceByName("Ice"), t = !0), t
+        return e === EncircleHexType_1.EncircleHexType.Plain && i === EncircleHexType_1.EncircleHexType.LimitWall && (this.GetSprite(3)?.SetAlpha(0), this.GetItem(3)?.SetUIActive(!0), this._Vf.PlayLevelSequenceByName("Ice"), t = !0), t
     }
-    Z7g(e, i) {
-        e === EncircleHexType_1.EncircleHexType.Wall && (this.GetItem(3)?.SetUIActive(!0), this.l8f.PlayLevelSequenceByName("Start"))
+    eQg(e, i) {
+        e === EncircleHexType_1.EncircleHexType.Wall && (this.GetItem(3)?.SetUIActive(!0), this._Vf.PlayLevelSequenceByName("Start"))
     }
-    e9g(e, i) {
+    tQg(e, i) {
         e === EncircleHexType_1.EncircleHexType.Trap && this.GetItem(3)?.SetUIActive(!0)
     }
-    t9g(e, i) {
+    iQg(e, i) {
         e === EncircleHexType_1.EncircleHexType.DifficultyWall && (this.GetSprite(5)?.SetAlpha(1), this.GetItem(3)?.SetUIActive(!0), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().IncreaseDifficultyRound())
     }
-    PVg() {
-        this.GetSprite(5)?.SetAlpha(0), this.GetTexture(4)?.SetAlpha(0), this.GetSprite(1)?.SetAlpha(1), this.GetItem(3)?.SetUIActive(!1), this.l8f?.StopSequenceByKey("Next", !0, !0)
+    B6g() {
+        this.GetSprite(5)?.SetAlpha(0), this.GetTexture(4)?.SetAlpha(0), this.GetSprite(1)?.SetAlpha(1), this.GetItem(3)?.SetUIActive(!1), this._Vf?.StopSequenceByKey("Next", !0, !0)
     }
     ShowMonsterMoveEffect(e) {
-        e ? this.l8f?.PlayOrReplaySequenceByName("Next") : this.l8f?.StopSequenceByKey("Next", !0, !0)
+        e ? this._Vf?.PlayOrReplaySequenceByName("Next") : this._Vf?.StopSequenceByKey("Next", !0, !0)
     }
-    AVg(e) {
+    k6g(e) {
         return 1 === e ? EncircleDefine_1.LIMIT_WALL_ROUND1 : 2 === e ? EncircleDefine_1.LIMIT_WALL_ROUND2 : void 0
     }
     OnBeforeDestroy() {
-        this.l8f?.Clear(), this.l8f = void 0
+        this._Vf?.Clear(), this._Vf = void 0
     }
     ShowSuccess() {
         this.E9 && this.E9 === EncircleHexType_1.EncircleHexType.Wall && this.GetItem(2)?.SetUIActive(!0)

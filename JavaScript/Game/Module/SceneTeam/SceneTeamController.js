@@ -32,10 +32,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     SceneTeamEvent_1 = require("./SceneTeamEvent");
 class SceneTeamController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return this.Tpo = Stats_1.Stat.Create("SceneTeamController.SwitchRoleRequestStat", "", StatDefine_1.BATTLESTAT_GROUP), this.Lpo = Stats_1.Stat.Create("SceneTeamController.SwitchRoleRefreshPosStat", "", StatDefine_1.BATTLESTAT_GROUP), this.Dpo = Stats_1.Stat.Create("SceneTeamController.SwitchRoleChangeRoleQTEStat", "", StatDefine_1.BATTLESTAT_GROUP), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, SceneTeamController.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, SceneTeamController.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, SceneTeamController.Upo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PanelQteEnd, SceneTeamController.VOi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelEnvChange, SceneTeamController.PCl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartFlow, SceneTeamController.$an), Net_1.Net.Register(22087, SceneTeamController.Apo), Net_1.Net.Register(19976, SceneTeamController.Ppo), Net_1.Net.Register(18298, SceneTeamController.xpo), Net_1.Net.Register(27279, SceneTeamController.r$s), Net_1.Net.Register(17309, SceneTeamController.Phl), Net_1.Net.Register(22798, SceneTeamController.K6u), !0
+        return this.Tpo = Stats_1.Stat.Create("SceneTeamController.SwitchRoleRequestStat", "", StatDefine_1.BATTLESTAT_GROUP), this.Lpo = Stats_1.Stat.Create("SceneTeamController.SwitchRoleRefreshPosStat", "", StatDefine_1.BATTLESTAT_GROUP), this.Dpo = Stats_1.Stat.Create("SceneTeamController.SwitchRoleChangeRoleQTEStat", "", StatDefine_1.BATTLESTAT_GROUP), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, SceneTeamController.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, SceneTeamController.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, SceneTeamController.Upo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PanelQteEnd, SceneTeamController.VOi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelEnvChange, SceneTeamController.PCl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartFlow, SceneTeamController.$an), Net_1.Net.Register(18947, SceneTeamController.Apo), Net_1.Net.Register(26413, SceneTeamController.Ppo), Net_1.Net.Register(23666, SceneTeamController.xpo), Net_1.Net.Register(20104, SceneTeamController.r$s), Net_1.Net.Register(20163, SceneTeamController.Phl), Net_1.Net.Register(17580, SceneTeamController.K6u), Net_1.Net.Register(16807, SceneTeamController.ptC), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, SceneTeamController.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, SceneTeamController.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, SceneTeamController.Upo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PanelQteEnd, SceneTeamController.VOi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelEnvChange, SceneTeamController.PCl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartFlow, SceneTeamController.$an), Net_1.Net.UnRegister(22087), Net_1.Net.UnRegister(19976), Net_1.Net.UnRegister(18298), Net_1.Net.UnRegister(27279), Net_1.Net.UnRegister(17309), Net_1.Net.UnRegister(22798), this.wpo && (TimerSystem_1.TimerSystem.Remove(this.wpo), this.wpo = void 0), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, SceneTeamController.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, SceneTeamController.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, SceneTeamController.Upo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PanelQteEnd, SceneTeamController.VOi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelEnvChange, SceneTeamController.PCl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartFlow, SceneTeamController.$an), Net_1.Net.UnRegister(18947), Net_1.Net.UnRegister(26413), Net_1.Net.UnRegister(23666), Net_1.Net.UnRegister(20104), Net_1.Net.UnRegister(20163), Net_1.Net.UnRegister(17580), this.wpo && (TimerSystem_1.TimerSystem.Remove(this.wpo), this.wpo = void 0), !0
     }
     static ShowControlledRole(e) {
         for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(e)) {
@@ -56,30 +56,30 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
         var n = o?.GoBattleInvincible ?? !1;
         const l = o?.CanUseGoBattleSkill ?? !0,
             _ = ModelManager_1.ModelManager.SceneTeamModel;
-        var i, c, m, s, S, v, o = _.GetCurrentTeamItem,
-            g = _.GetTeamItem(e, {
+        var i, c, m, s, S, g, o = _.GetCurrentTeamItem,
+            v = _.GetTeamItem(e, {
                 ParamType: 3
             });
-        !g || t && o?.GetCreatureDataId() === e || (t = g.EntityHandle?.Entity) && ((v = SceneTeamController.Bpo()) !== Protocol_1.Aki.Protocol.f6s.Proto_SignleWorld || GlobalData_1.GlobalData.Networking() ? g.CanControl() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "请求切换当前角色", ["CreatureDataId", e]), _.ChangingRole = !0, this.Tpo.Start(), this.Cel(e, a, r, l), this.Tpo.Stop(), i = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(), (c = new Protocol_1.Aki.Protocol.qis).Q6n = g.GetConfigId, c.$Hn = v, ModelManager_1.ModelManager.GameModeModel.IsMulti && (g = 1 === o?.EntityHandle?.Entity?.GetComponent(101)?.GetTeamState(), c.O3u = g, _.GetCurrentTeamItem?.GetCreatureDataId() === e) && t.GetComponent(101)?.NeedSyncTransform() && (v = t.GetComponent(3)) && (g = new Protocol_1.Aki.Protocol.wn1, m = new Protocol_1.Aki.Protocol.Gks, s = new Protocol_1.Aki.Protocol.D2s, S = v.ActorLocationProxy, v = v.ActorRotationProxy, m.X = S.X, m.Y = S.Y, m.Z = S.Z, s.Pitch = v.Pitch, s.Yaw = v.Yaw, s.Roll = v.Roll, g.l8n = m, g._8n = s, c.wn1 = g), CombatMessage_1.CombatNet.Call(23961, t, c, e => {
+        !v || t && o?.GetCreatureDataId() === e || (t = v.EntityHandle?.Entity) && ((g = SceneTeamController.Bpo()) !== Protocol_1.Aki.Protocol.f6s.Proto_SignleWorld || GlobalData_1.GlobalData.Networking() ? v.CanControl() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "请求切换当前角色", ["CreatureDataId", e]), _.ChangingRole = !0, this.Tpo.Start(), this.Cel(e, a, r, l), this.Tpo.Stop(), i = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(), (c = new Protocol_1.Aki.Protocol.qis).Q6n = v.GetConfigId, c.$Hn = g, ModelManager_1.ModelManager.GameModeModel.IsMulti && (v = 1 === o?.EntityHandle?.Entity?.GetComponent(101)?.GetTeamState(), c.O3u = v, _.GetCurrentTeamItem?.GetCreatureDataId() === e) && t.GetComponent(101)?.NeedSyncTransform() && (g = t.GetComponent(3)) && (v = new Protocol_1.Aki.Protocol.wn1, m = new Protocol_1.Aki.Protocol.Gks, s = new Protocol_1.Aki.Protocol.D2s, S = g.ActorLocationProxy, g = g.ActorRotationProxy, m.X = S.X, m.Y = S.Y, m.Z = S.Z, s.Pitch = g.Pitch, s.Yaw = g.Yaw, s.Roll = g.Roll, v.l8n = m, v._8n = s, c.wn1 = v), CombatMessage_1.CombatNet.Call(18388, t, c, e => {
             var o;
             _.ChangingRole = !1, e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "切换当前角色响应"), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ((e = e.Q6n) && 0 !== e ? (o = _.GetTeamItem(e, {
                 ParamType: 0,
                 OnlyMyRole: !0
             })?.GetCreatureDataId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "请求换人失败，已更换正确角色", ["角色Id", e]), this.Tpo.Start(), this.Cel(o, a, r, l), this.Tpo.Stop()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 48, "请求换人失败，在队伍中未找到角色", ["角色Id", e]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "请求换人失败，全角色已死亡", ["角色Id", e]))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 48, "切换当前角色响应为空，前后端当前角色可能不一致")
-        }, void 0, i), n && _.GetCurrentTeamItem?.GetCreatureDataId() === e && t.GetComponent(222)?.AddBuff(CharacterBuffIds_1.buffId.GoBattleInvincible, {
+        }, void 0, i), n && _.GetCurrentTeamItem?.GetCreatureDataId() === e && t.GetComponent(223)?.AddBuff(CharacterBuffIds_1.buffId.GoBattleInvincible, {
             InstigatorId: e,
             PreMessageId: i,
             Reason: "角色上场短暂无敌"
-        })) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色不允许请求切换", ["CreatureDataId", e]) : (S = (o?.EntityHandle?.Entity?.GetComponent(106))?.IsInQte ?? !1, v = ModelManager_1.ModelManager.SceneTeamModel.GetChangeRoleCooldown(), _.ChangeRole(e, {
+        })) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色不允许请求切换", ["CreatureDataId", e]) : (S = (o?.EntityHandle?.Entity?.GetComponent(106))?.IsInQte ?? !1, g = ModelManager_1.ModelManager.SceneTeamModel.GetChangeRoleCooldown(), _.ChangeRole(e, {
             UseGoBattleSkill: l && !S,
-            CoolDown: v,
+            CoolDown: g,
             GoDownWaitSkillEnd: a,
             ForceInheritTransform: r
         })))
     }
     static SendSwitchRole(e) {
         var o, t, a, r = e.EntityHandle?.Entity;
-        r && (o = SceneTeamController.Bpo(), t = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(), (a = new Protocol_1.Aki.Protocol.qis).Q6n = e.GetConfigId, a.$Hn = o, CombatMessage_1.CombatNet.Call(23961, r, a, () => {}, void 0, t))
+        r && (o = SceneTeamController.Bpo(), t = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(), (a = new Protocol_1.Aki.Protocol.qis).Q6n = e.GetConfigId, a.$Hn = o, CombatMessage_1.CombatNet.Call(18388, r, a, () => {}, void 0, t))
     }
     static Bpo() {
         return ModelManager_1.ModelManager.EditBattleTeamModel.IsInInstanceDungeon ? Protocol_1.Aki.Protocol.f6s.Proto_FbInstance : ModelManager_1.ModelManager.GameModeModel.IsMulti ? Protocol_1.Aki.Protocol.f6s.Proto_MultiWorld : Protocol_1.Aki.Protocol.f6s.Proto_SignleWorld
@@ -99,7 +99,7 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
     }
     static RoleGoDownPush(e) {
         var o = Protocol_1.Aki.Protocol.k3u.create();
-        CombatMessage_1.CombatNet.Send(23797, e, o)
+        CombatMessage_1.CombatNet.Send(19767, e, o)
     }
     static GetLivingSate(e) {
         switch (e) {
@@ -129,23 +129,23 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
                 if (1 === e && 2 === m.GetLivingState()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "玩家战斗编队组已死亡，不允许改变"), !1;
                 if (!t && l + m.GetRoleList().length > SceneTeamDefine_1.SCENE_TEAM_MAX_NUM) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 48, "角色列表人数总和超过编队设计上限"), !1
             }
-            for (const C of o) {
-                var s = ModelManager_1.ModelManager.SceneTeamModel.GetPreloadEntityData(C);
-                if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "请求更新编队组时，未找到预加载角色", ["RoleId", C]), !1;
-                var S, v, g = s[0],
+            for (const d of o) {
+                var s = ModelManager_1.ModelManager.SceneTeamModel.GetPreloadEntityData(d);
+                if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "请求更新编队组时，未找到预加载角色", ["RoleId", d]), !1;
+                var S, g, v = s[0],
                     s = s[1]?.Entity;
-                if (!s?.Valid || !s.IsInit) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "请求更新编队组时，角色实体无效", ["RoleId", C]), !1;
-                m && m.HasRole(g) || (S = s.GetComponent(0).GetRoleId(), (v = new SceneTeamData_1.SceneTeamRole).CreatureDataId = g, v.RoleId = S, i.push(v), c.push(g), s.GetComponent(15)?.IsDead() ?? !0) || (_ = !1)
+                if (!s?.Valid || !s.IsInit) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "请求更新编队组时，角色实体无效", ["RoleId", d]), !1;
+                m && m.HasRole(v) || (S = s.GetComponent(0).GetRoleId(), (g = new SceneTeamData_1.SceneTeamRole).CreatureDataId = v, g.RoleId = S, i.push(g), c.push(v), s.GetComponent(15)?.IsDead() ?? !0) || (_ = !1)
             }
         }
         var l = SceneTeamController.Dvl(e),
             o = r,
-            M = [];
+            T = [];
         if (c)
-            for (const d of c) M.push(MathUtils_1.MathUtils.NumberToLong(d));
+            for (const C of c) T.push(MathUtils_1.MathUtils.NumberToLong(C));
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "请求更新编队组数据", ["GroupType", e], ["CreatureDataIdList", c], ["ReplaceAll", t], ["NeedReserve", o]);
-        var T = new Protocol_1.Aki.Protocol.Hg_;
-        return T.Avl = t, T.xvl = l, T.Pvl = o, T.X41 = a, 0 < M.length && (T.PSs = M, l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem, !r && l ? (o = MathUtils_1.MathUtils.NumberToLong(l.GetCreatureDataId()), T.Bhl = o) : T.Bhl = M[0]), Net_1.Net.Call(15576, T, e => {
+        var M = new Protocol_1.Aki.Protocol.Hg_;
+        return M.Avl = t, M.xvl = l, M.Pvl = o, M.X41 = a, 0 < T.length && (M.PSs = T, l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem, !r && l ? (o = MathUtils_1.MathUtils.NumberToLong(l.GetCreatureDataId()), M.Bhl = o) : M.Bhl = T[0]), Net_1.Net.Call(16895, M, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "请求角色入队失败")
         }), i.length <= 0 ? ModelManager_1.ModelManager.SceneTeamModel.SwitchGroup(n, e, !1, !0) : !m || t ? (a = i[0].RoleId, r = _ ? 2 : 1, ModelManager_1.ModelManager.SceneTeamModel.UpdateGroupDataAndSwitchGroup(n, {
             GroupType: e,
@@ -182,10 +182,10 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
                 l = t.ActorLocationProxy,
                 _ = t.ActorForwardProxy,
                 i = o.GetCreatureDataId();
-            for (const v of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0)) {
-                var c = v.GetCreatureDataId();
-                if (v.IsAutoRole() && c !== i && e.includes(c)) {
-                    var m = v.EntityHandle?.Entity?.GetComponent(3);
+            for (const g of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0)) {
+                var c = g.GetCreatureDataId();
+                if (g.IsAutoRole() && c !== i && e.includes(c)) {
+                    var m = g.EntityHandle?.Entity?.GetComponent(3);
                     if (m) {
                         var s = 2 * m.ScaledRadius + 10;
                         s *= s;
@@ -223,7 +223,7 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
                 t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
                 let e = void 0;
                 if (o && t) {
-                    var r = t.GetComponent(217);
+                    var r = t.GetComponent(218);
                     for (const l of o)
                         if (r.HasTag(l.TagId)) {
                             e = l;
@@ -245,7 +245,7 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
     static TryUseMultiQte(e) {
         var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem,
             t = o.EntityHandle.Entity.GetComponent(106);
-        return t.IsQteReady(e) ? (e.Entity.GetComponent(106).UseExitSkill(o.EntityHandle), t.ExecuteMultiQte(e), !0) : (e.Entity.GetComponent(217).HasTag(166024319) || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TeammateQteDisable"), !1)
+        return t.IsQteReady(e) ? (e.Entity.GetComponent(106).UseExitSkill(o.EntityHandle), t.ExecuteMultiQte(e), !0) : (e.Entity.GetComponent(218).HasTag(166024319) || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TeammateQteDisable"), !1)
     }
     static IsMatchRoleOption(e) {
         var o = ModelManager_1.ModelManager.SceneTeamModel,
@@ -273,6 +273,16 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
         e && (AbilityEvent_1.AbilityEvent.Emit(e, o, t, ...a), (r = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e.Id, {
             ParamType: 1
         })) && (r.IsMyRole() && AbilityEvent_1.AbilityEvent.Emit(SceneTeamEvent_1.SceneTeam.Local, o, t, ...a), AbilityEvent_1.AbilityEvent.Emit(SceneTeamEvent_1.SceneTeam.All, o, t, ...a)), FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.Id === e.Id) && (AbilityEvent_1.AbilityEvent.Emit(SceneTeamEvent_1.SceneTeam.Local, o, t, ...a), AbilityEvent_1.AbilityEvent.Emit(SceneTeamEvent_1.SceneTeam.All, o, t, ...a))
+    }
+    static StartSeamlessUpdateTeam(e) {
+        const o = ModelManager_1.ModelManager.SceneTeamModel;
+        o.IsSeamlessUpdateTeam ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "编队切换无缝表现重复开启", ["Reason", e]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "开启编队切换无缝表现", ["Reason", e]), o.IsSeamlessUpdateTeam = !0, o.SeamlessUpdateTeamStartTime = Date.now(), o.SeamlessWaitUpdateTeamTimer = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "编队切换无缝表现超时未执行，自动关闭"), o.SeamlessWaitUpdateTeamTimer = void 0, o.FinishSeamlessUpdateTeam()
+        }, SceneTeamDefine_1.SEAMLESS_UPDATE_TEAM_TIMEOUT))
+    }
+    static TrySeamlessDelayRemoveEntity(e) {
+        var o, t, a = ModelManager_1.ModelManager.SceneTeamModel;
+        return !!a.IsSeamlessUpdateTeam && !!e.IsInit && (o = e.Id) === a.GetCurrentEntity?.Id && ((t = a.SeamlessDelayRemoveEntityHandle) && t.Id !== e.Id && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "编队切换无缝表现重复延迟删除实体"), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(t)), a.IsSeamlessUpdateTeamBlockInput = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), a.SeamlessDelayRemoveEntityHandle = e, (t = ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.GetComponent(10))?.GetIsInCinematic() && t.GetCharacter()?.GetEntityIdNoBlueprint() === o && t.StopSequence(), e.Entity.GetComponent(42).StopAllSkills("SeamlessDelayRemoveEntity"), !0)
     }
 }
 exports.SceneTeamController = SceneTeamController, (_a = SceneTeamController).Tpo = void 0, SceneTeamController.Lpo = void 0, SceneTeamController.Dpo = void 0, SceneTeamController.wpo = void 0, SceneTeamController.RQe = (e, o) => {
@@ -365,6 +375,8 @@ exports.SceneTeamController = SceneTeamController, (_a = SceneTeamController).Tp
     e === ModelManager_1.ModelManager.SceneTeamModel.PanelQteHandleId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "角色入队界面QTE交互完成，开始执行"), e = ModelManager_1.ModelManager.SceneTeamModel.PanelQteShowTrialRoleTips, o = ModelManager_1.ModelManager.SceneTeamModel.PanelQteRoleIdSet, SceneTeamController.Uvl(1, o, !1, e), o.clear(), ModelManager_1.ModelManager.SceneTeamModel.PanelQteHandleId = 0, ModelManager_1.ModelManager.SceneTeamModel.PanelQteShowTrialRoleTips = !1)
 }, SceneTeamController.qpo = () => {
     var e, o, t, a;
-    Net_1.Net.IsServerConnected() && (e = (t = ModelManager_1.ModelManager.SceneTeamModel).GetCurrentTeamItem, o = t.GetCurrentEntity?.Entity, e && o ? (t = t.CurrentGroupType) && -1 !== t ? ((a = new Protocol_1.Aki.Protocol.Xe_).W5n = e.GetPlayerId(), a.YHn = e.GetConfigId, a.JHn = e.GetCreatureDataId(), CombatMessage_1.CombatNet.Send(23214, o, a)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "检查当前角色，控制特殊角色中", ["groupType", t]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "检查当前角色，无法获取队伍实例或实体"))
+    Net_1.Net.IsServerConnected() && (e = (t = ModelManager_1.ModelManager.SceneTeamModel).GetCurrentTeamItem, o = t.GetCurrentEntity?.Entity, e && o ? (t = t.CurrentGroupType) && -1 !== t ? ((a = new Protocol_1.Aki.Protocol.Xe_).W5n = e.GetPlayerId(), a.YHn = e.GetConfigId, a.JHn = e.GetCreatureDataId(), CombatMessage_1.CombatNet.Send(25748, o, a)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "检查当前角色，控制特殊角色中", ["groupType", t]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "检查当前角色，无法获取队伍实例或实体"))
+}, SceneTeamController.ptC = e => {
+    _a.StartSeamlessUpdateTeam("WillSwitchSceneGroup")
 };
 //# sourceMappingURL=SceneTeamController.js.map

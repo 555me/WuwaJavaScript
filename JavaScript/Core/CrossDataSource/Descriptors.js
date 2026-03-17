@@ -137,16 +137,16 @@ let TestDataSingle = class TestDataSingle {
     },
     TestData = (__decorate([CSharpField("TestDoubleField")], TestDataSingle.prototype, "testDouble", void 0), __decorate([CSharpField("TestDoubleField1")], TestDataSingle.prototype, "testDouble1", void 0), TestDataSingle = __decorate([CSharpDataSingletonProxy("UnrealEngine.PuertsProxy.CrossDataCenter", "TestDataSingle", !1)], TestDataSingle), exports.TestDataSingle = TestDataSingle, TestData_1 = class TestData {
         constructor(t, e) {
-            this.inTestString = t, this.inTestInt = e, this.uid = 0, this.testBool = !1, this.testInt = 0, this.jNf = "", this.testString = t, this.testInt = e, this.testBool = !0, this.uid = 11e3
+            this.inTestString = t, this.inTestInt = e, this.uid = 0, this.testBool = !1, this.testInt = 0, this.$Nf = "", this.testString = t, this.testInt = e, this.testBool = !0, this.uid = 11e3
         }
         get testString() {
             return "123456"
         }
         set testString(t) {
-            this.jNf = t
+            this.$Nf = t
         }
         LogInfo() {
-            return `${this.jNf} - ${this.testInt} - ` + this.testBool
+            return `${this.$Nf} - ${this.testInt} - ` + this.testBool
         }
         static Test() {
             InternalLog(new TestData_1("WLJ", 2077).LogInfo())

@@ -15,15 +15,15 @@ const UE = require("ue"),
     DeadEyeTargetItem_1 = require("./DeadEyeTargetItem");
 class DeadEyeModeView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.UZd = void 0, this.Acm = void 0, this.Kti = [], this.QYm = 0, this.wIf = 0, this.qYf = void 0, this.m2n = void 0, this.Rdg = () => {
-            this.wIf = 0;
-            for (const t of this.Kti) t.IsLocked && this.wIf++;
-            var e = this.wIf === this.Kti.length;
-            this.GetButton(5)?.SetEnable(0 < this.wIf), e && 2 === ModelManager_1.ModelManager.DeadEyeModeModel.CurDeadEyeModeStage && (this.GetItem(4)?.SetUIActive(!0), this.m2n?.PlayLevelSequenceByName("Start"))
+        super(...arguments), this.UZd = void 0, this.Acm = void 0, this.Kti = [], this.QYm = 0, this.oTf = 0, this.OYf = void 0, this.m2n = void 0, this.Ldg = () => {
+            this.oTf = 0;
+            for (const t of this.Kti) t.IsLocked && this.oTf++;
+            var e = this.oTf === this.Kti.length;
+            this.GetButton(5)?.SetEnable(0 < this.oTf), e && 2 === ModelManager_1.ModelManager.DeadEyeModeModel.CurDeadEyeModeStage && (this.GetItem(4)?.SetUIActive(!0), this.m2n?.PlayLevelSequenceByName("Start"))
         }, this.KYm = () => {
             this.QYm >= this.Kti.length || this.XYm().then(this.KYm)
-        }, this.RIf = () => {
-            0 !== ModelManager_1.ModelManager.DeadEyeModeModel.CurrentEnergy && 0 === this.wIf || 3 !== ModelManager_1.ModelManager.DeadEyeModeModel.CurDeadEyeModeStage && this.OYf().then(() => {
+        }, this.nTf = () => {
+            0 !== ModelManager_1.ModelManager.DeadEyeModeModel.CurrentEnergy && 0 === this.oTf || 3 !== ModelManager_1.ModelManager.DeadEyeModeModel.CurDeadEyeModeStage && this.GYf().then(() => {
                 this.CloseMe()
             })
         }
@@ -37,26 +37,26 @@ class DeadEyeModeView extends UiTickViewBase_1.UiTickViewBase {
             [4, UE.UIItem],
             [5, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [5, this.RIf]
+            [5, this.nTf]
         ]
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(4),
             e = (this.m2n = new LevelSequencePlayer_1.LevelSequencePlayer(e), e?.SetUIActive(!1), this.GetButton(5)),
-            e = (this.qYf = new LevelSequencePlayer_1.LevelSequencePlayer(e.RootUIComp), ModelManager_1.ModelManager.DeadEyeModeModel),
+            e = (this.OYf = new LevelSequencePlayer_1.LevelSequencePlayer(e.RootUIComp), ModelManager_1.ModelManager.DeadEyeModeModel),
             t = e.GetFocusEntities(),
             e = e.GetTargetLocations();
-        await this.$Zd(), await this.yfl(), await this.WZd(t, e), this.wIf = 0, this.GetButton(5)?.SetEnable(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked, this.Rdg)
+        await this.$Zd(), await this.yfl(), await this.WZd(t, e), this.oTf = 0, this.GetButton(5)?.SetEnable(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked, this.Ldg)
     }
     OnAfterShow() {
         this.YYm(), this.Acm?.Show(), this.UZd?.ShowAsync()
     }
     OnAfterDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked, this.Rdg), ModelManager_1.ModelManager.DeadEyeModeModel.EnterNextStage()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked, this.Ldg), ModelManager_1.ModelManager.DeadEyeModeModel.EnterNextStage()
     }
     OnTick(e) {
         for (const t of this.Kti) t.OnTick(e);
-        this.Acm?.OnTick(e), 0 === ModelManager_1.ModelManager.DeadEyeModeModel.CurrentEnergy && this.RIf()
+        this.Acm?.OnTick(e), 0 === ModelManager_1.ModelManager.DeadEyeModeModel.CurrentEnergy && this.nTf()
     }
     async $Zd() {
         this.UZd = new DeadEyeAimItem_1.DeadEyeAimItem, await this.UZd.CreateByActorAsync(this.GetItem(0).GetOwner())
@@ -86,10 +86,10 @@ class DeadEyeModeView extends UiTickViewBase_1.UiTickViewBase {
     async XYm() {
         this.Kti[this.QYm].ShowAsync(), await TimerSystem_1.GameplayTimerSystem.Wait(200), this.QYm++
     }
-    async OYf() {
+    async GYf() {
         var e = [];
         for (const i of this.Kti) i.IsLocked ? e.push(i.PlayClickSequence()) : e.push(i.HideAsync());
-        e.push(this.UZd?.HideAsync()), e.push(this.Acm?.HideAsync()), this.qYf?.PlayLevelSequenceByName("Close");
+        e.push(this.UZd?.HideAsync()), e.push(this.Acm?.HideAsync()), this.OYf?.PlayLevelSequenceByName("Close");
         var t = new CustomPromise_1.CustomPromise;
         this.m2n?.PlaySequenceAsync("Close", t), e.push(t), ModelManager_1.ModelManager.DeadEyeModeModel.EnterNextStage(), await Promise.all(e)
     }

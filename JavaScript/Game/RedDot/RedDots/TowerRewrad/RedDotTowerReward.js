@@ -10,7 +10,7 @@ class RedDotTowerReward extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.OnTowerRewardReceived, EventDefine_1.EEventName.RedDotTowerReward]
     }
     OnCheck() {
-        return ModelManager_1.ModelManager.TowerModel.CanGetReward()
+        return ModelManager_1.ModelManager.TowerModel.CanGetReward() ? ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRewardAppear(9) : ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRewardClear(9), ModelManager_1.ModelManager.TowerModel.CanGetReward()
     }
 }
 exports.RedDotTowerReward = RedDotTowerReward;

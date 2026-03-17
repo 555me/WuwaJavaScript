@@ -36,16 +36,16 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase {
         return this.qKl = CommonParamById_1.configCommonParamById.GetIntConfig("FlyStrengthItemId"), !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(28204, this.mMa)
+        Net_1.Net.Register(19778, this.mMa)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(28204)
+        Net_1.Net.UnRegister(19778)
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemRewardNotify, this.b0i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExploreRewardShowEnd, this.F8u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsSyncItemTipsData, this.Fdf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemRewardNotify, this.b0i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExploreRewardShowEnd, this.F8u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsSyncItemTipsData, this.Qdf)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemRewardNotify, this.b0i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExploreRewardShowEnd, this.F8u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncItemTipsData, this.Fdf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemRewardNotify, this.b0i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExploreRewardShowEnd, this.F8u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncItemTipsData, this.Qdf)
     }
     static GetRewardViewReasonArray() {
         if (!this.RewardViewReasonArray) {
@@ -70,8 +70,8 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase {
         e = ModelManager_1.ModelManager.ItemRewardModel.RefreshCompositeRewardDataFromConfig(e, r, t, o);
         e && this.Open(e)
     }
-    static OpenExploreRewardView(e, r = !0, t, o, a, n, i, l, d, _, s, C, m, w, g, f, I) {
-        e = ModelManager_1.ModelManager.ItemRewardModel.RefreshExploreRewardDataFromConfig(e, r, t, o, a, n, i, l, d, _, C, m, w, g, f, I);
+    static OpenExploreRewardView(e, r = !0, t, o, a, n, i, l, d, _, s, m, w, C, g, f, I) {
+        e = ModelManager_1.ModelManager.ItemRewardModel.RefreshExploreRewardDataFromConfig(e, r, t, o, a, n, i, l, d, _, m, w, C, g, f, I);
         return !!e && (this.Open(e, s), !0)
     }
     static OpenExploreRewardViewNew(e) {
@@ -220,9 +220,9 @@ exports.ItemRewardController = ItemRewardController, (_a = ItemRewardController)
                 if (_ && 0 !== _.length) {
                     var s = Number(R);
                     for (const v of _) {
-                        var C = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(v.L8n),
-                            m = new RewardItemData_1.RewardItemData(v.L8n, v.m9n, v.b9n, s);
-                        v.L8n === _a.qKl && (e += v.m9n), (11 === C ? l : 14 === C && FlySkinConfigById_1.configFlySkinConfigById.GetConfig(v.L8n).IsSpecialViewAfterObtain ? d : i).push(m)
+                        var m = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(v.L8n),
+                            w = new RewardItemData_1.RewardItemData(v.L8n, v.m9n, v.b9n, s);
+                        v.L8n === _a.qKl && (e += v.m9n), (11 === m ? l : 14 === m && FlySkinConfigById_1.configFlySkinConfigById.GetConfig(v.L8n).IsSpecialViewAfterObtain ? d : i).push(w)
                     }
                 }
             }
@@ -249,8 +249,8 @@ exports.ItemRewardController = ItemRewardController, (_a = ItemRewardController)
                         e = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetDungeonUpActivityFullTip([3], !1);
                         break;
                     case Protocol_1.Aki.Protocol.Z1m.Proto_FromRegress:
-                        var w, g, f, I, M = ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId;
-                        0 !== M && (ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, [M, w, g, f, I] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(M), M) && (M = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(I), I = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(f, w, g), e = "" + M + I)
+                        var C, g, f, I, M = ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId;
+                        0 !== M && (ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, [M, C, g, f, I] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(M), M) && (M = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(I), I = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(f, C, g), e = "" + M + I)
                 }
                 void ItemRewardController.OpenExploreRewardView(ItemRewardDefine_1.BLACK_STONE_CONFIG, !0, i, void 0, void 0, o, void 0, void 0, void 0, e, void 0, void 0, void 0, void 0, !0)
             } else {
@@ -270,11 +270,11 @@ exports.ItemRewardController = ItemRewardController, (_a = ItemRewardController)
             n = [],
             i = [],
             l = [];
-        const m = [];
+        const w = [];
         let e = 0;
-        for (const w of o) {
-            var d, _ = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(w.wb_.s5n);
-            1 === _ ? m.push(w) : 11 === _ ? (d = new RewardItemData_1.RewardItemData(w.wb_.s5n, w.wb_.m9n, w.wb_.b9n), n.push(d)) : 14 === _ ? (d = new RewardItemData_1.RewardItemData(w.wb_.s5n, w.wb_.m9n, w.wb_.b9n), (FlySkinConfigById_1.configFlySkinConfigById.GetConfig(w.wb_.s5n).IsSpecialViewAfterObtain ? i : a).push(d)) : 25 === _ || 21 === _ || 26 === _ || 27 === _ ? (_ = new RewardItemData_1.RewardItemData(w.wb_.s5n, w.wb_.m9n, w.wb_.b9n), l.push(_), a.push(_)) : (_ = new RewardItemData_1.RewardItemData(w.wb_.s5n, w.wb_.m9n, w.wb_.b9n), w.wb_.s5n === _a.qKl && (e += w.wb_.m9n), a.push(_))
+        for (const C of o) {
+            var d, _ = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(C.wb_.s5n);
+            1 === _ ? w.push(C) : 11 === _ ? (d = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), n.push(d)) : 14 === _ ? (d = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), (FlySkinConfigById_1.configFlySkinConfigById.GetConfig(C.wb_.s5n).IsSpecialViewAfterObtain ? i : a).push(d)) : 25 === _ || 21 === _ || 26 === _ || 27 === _ ? (_ = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), l.push(_), a.push(_)) : (_ = new RewardItemData_1.RewardItemData(C.wb_.s5n, C.wb_.m9n, C.wb_.b9n), C.wb_.s5n === _a.qKl && (e += C.wb_.m9n), a.push(_))
         }
         var o = ModelManager_1.ModelManager.ItemRewardModel,
             s = r.x9n;
@@ -282,22 +282,26 @@ exports.ItemRewardController = ItemRewardController, (_a = ItemRewardController)
             o.CurrentReasonId !== s && o.ClearCurrentRewardData(), o.CurrentReasonId = s;
             o = _a.GetRewardViewReasonArray().includes(s) ? ConfigManager_1.ConfigManager.ItemRewardConfig.GetRewardViewFromSourceConfig(s) : void 0;
             if (o) {
-                var C = o.RewardViewId,
+                var m = o.RewardViewId,
                     o = o.RewardSourceId;
                 if (o !== ItemRewardDefine_1.ITEM_EXCHANGE_RESON || ItemExchangeController_1.ItemExchangeController.NeedPop)
-                    if (o === ItemRewardDefine_1.QUEST_SPECIAL_REWARD) ItemRewardController.OpenQuestRewardView(C, a, t);
+                    if (o === ItemRewardDefine_1.QUEST_SPECIAL_REWARD) ItemRewardController.OpenQuestRewardView(m, a, t);
                     else if (o === ItemRewardDefine_1.FISHING_ITEM_AUTO_CONVERT) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Fishing_AutoMaterial");
-                else if (0 < e) ItemRewardController.OpenCommonRewardView(C, a, () => {
+                else if (0 < e) ItemRewardController.OpenCommonRewardView(m, a, () => {
                     _a.OpenSoarStrengthUpView(e)
                 });
                 else if (o !== ItemRewardDefine_1.BATTLE_PASS_REWARD_REASON && o !== ItemRewardDefine_1.BATTLE_PASS_REWARD_REASON1 && o !== ItemRewardDefine_1.BATTLE_PASS_REWARD_REASON2 || !ControllerHolder_1.ControllerHolder.BattlePassController.IsNeedExtraRewardView())
                     if (o === ItemRewardDefine_1.REGRESS_BP_REASON && !ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsPayRewardUnlock() && ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.IsNeedExtraRewardView()) ItemRewardController.OpenRegressBpRewardView(a);
-                    else if (0 < l.length && s === ItemRewardDefine_1.PAY_REASON) ItemRewardController.OpenMotorItemRewardView(C, a, l);
-                else if (0 === m.length && 0 === n.length && 0 === i.length) ItemRewardController.OpenCommonRewardView(C, a, t);
-                else if (0 === a.length && 0 < m.length)
-                    for (const g of m) GachaController_1.GachaController.CommonShowRoleResult(g, !0, !1);
-                else 0 < n.length ? ControllerHolder_1.ControllerHolder.SkinController.OpenObtainSkinView(n, a) : 0 < i.length ? ControllerHolder_1.ControllerHolder.SkinController.OpenObtainFlySkinView(i, a) : ItemRewardController.OpenCommonRewardView(C, a, () => {
-                    for (const e of m) GachaController_1.GachaController.CommonShowRoleResult(e, !0, !1);
+                    else if (s === ItemRewardDefine_1.TETRIS_REWARD_REASON) ItemRewardController.OpenCommonRewardView(m, a, () => {
+                    var e = UiManager_1.UiManager.GetViewByName("TetrisPlayView");
+                    e && e.TetrisRewardClose()
+                });
+                else if (0 < l.length && s === ItemRewardDefine_1.PAY_REASON) ItemRewardController.OpenMotorItemRewardView(m, a, l);
+                else if (0 === w.length && 0 === n.length && 0 === i.length) ItemRewardController.OpenCommonRewardView(m, a, t);
+                else if (0 === a.length && 0 < w.length)
+                    for (const g of w) GachaController_1.GachaController.CommonShowRoleResult(g, !0, !1);
+                else 0 < n.length ? ControllerHolder_1.ControllerHolder.SkinController.OpenObtainSkinView(n, a) : 0 < i.length ? ControllerHolder_1.ControllerHolder.SkinController.OpenObtainFlySkinView(i, a) : ItemRewardController.OpenCommonRewardView(m, a, () => {
+                    for (const e of w) GachaController_1.GachaController.CommonShowRoleResult(e, !0, !1);
                     t?.()
                 });
                 else ItemRewardController.OpenBattlePassExtraRewardView(a)
@@ -306,7 +310,7 @@ exports.ItemRewardController = ItemRewardController, (_a = ItemRewardController)
     }
 }, ItemRewardController.F8u = () => {
     _a.N8u.Pop(), _a.V8u()
-}, ItemRewardController.Fdf = (e, r) => {
+}, ItemRewardController.Qdf = (e, r) => {
     var t = new ItemDefine_1.ItemTipsParam;
     t.ItemId = e, t.CanSkip = r, ModelManager_1.ModelManager.ItemTipsModel.SharpTempOpenParam = t
 }, ItemRewardController.V8u = () => {

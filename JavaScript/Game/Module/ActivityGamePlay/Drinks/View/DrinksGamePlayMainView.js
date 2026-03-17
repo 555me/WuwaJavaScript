@@ -41,14 +41,14 @@ class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
                 var e = ModelManager_1.ModelManager.DrinksModel.GetSceneController();
                 3 === ModelManager_1.ModelManager.DrinksModel.GameplayOpenWay && e.ShowNpc(), e.Destroy(!0), this.NeedShowPlayer = !0, this.CloseMe(), ModelManager_1.ModelManager.DrinksModel.GameplayIsMainQuest && ModelManager_1.ModelManager.DrinksModel.HideMainQuestNpcByEntityId()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-        }, this.CXf = () => {
+        }, this.pXf = () => {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(430);
             e.FunctionMap.set(2, () => {
                 ModelManager_1.ModelManager.DrinksModel.BackToPrevStep()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyGuideBreakFocus)
-        }, this.ryg = e => {
+        }, this.oyg = e => {
             "RigthUIout" === e ? UiLayer_1.UiLayer.SetShowMaskLayer("DrinksGameplayView", !1) : "Qteout" === e && this.QTEPanel.OnFadeSequenceEnd()
-        }, this.W8g = e => {
+        }, this.i9g = e => {
             "HelpView" === e && (this.StopTickOnClickClose = !1)
         }
     }
@@ -66,7 +66,7 @@ class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
             [9, UE.UIItem],
             [10, UE.UIItem]
         ], this.BtnBindInfo = [
-            [4, this.CXf]
+            [4, this.pXf]
         ]
     }
     async OnBeforeStartAsync() {
@@ -78,13 +78,13 @@ class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
         e.push(i.InitOnGameStart()), await Promise.all(e), this.DialogBubble.SetUiActive(!1), this.MaskPanel.SetUiActive(!1)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.W8g)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.i9g)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.W8g)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.i9g)
     }
     OnStart() {
-        this.QTELevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.QTELevelSequence.BindSequenceCloseEvent(this.ryg), this.OnGameCurrentStepStart()
+        this.QTELevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.QTELevelSequence.BindSequenceCloseEvent(this.oyg), this.OnGameCurrentStepStart()
     }
     OnBeforeShow() {
         this.PauseTimeDilation(), UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()

@@ -28,7 +28,7 @@ class FormationPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                 this.Fze.length = 0, FormationPanel.kQe.Stop()
             }
         }, this.mWe = () => {
-            this.Kze(), this.jmc(), this.Fze.length = 0
+            ModelManager_1.ModelManager.SceneTeamModel.IsSeamlessUpdateTeam || (this.Kze(), this.jmc(), this.Fze.length = 0)
         }, this.Xze = (t, e) => {
             e = this.$ze(e);
             e && e.ActivateConcertoChangeEffect(0, 0)

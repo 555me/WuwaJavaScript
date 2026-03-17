@@ -14,7 +14,7 @@ class AiLibrary {
     }
     static SelectSkillWithTarget(e, o, r, t, l = !1) {
         var i = e.CharActorComp,
-            a = i.Entity.GetComponent(217),
+            a = i.Entity.GetComponent(218),
             _ = Vector_1.Vector.Create(),
             g = (MathUtils_1.MathUtils.InverseTransformPositionNoScale(r.FloorLocation, r.ActorRotationProxy, i.FloorLocation, _), Vector_1.Vector.GetAngleByVector2D(_)),
             s = (MathUtils_1.MathUtils.InverseTransformPositionNoScale(i.FloorLocation, i.ActorRotationProxy, r.FloorLocation, _), _.Z),
@@ -33,7 +33,7 @@ class AiLibrary {
     }
     static SelectSkillWithoutTarget(a, _, g) {
         var e = a.CharActorComp;
-        const s = e.Entity.GetComponent(217);
+        const s = e.Entity.GetComponent(218);
         let n = 0,
             L = 0,
             c = 0;

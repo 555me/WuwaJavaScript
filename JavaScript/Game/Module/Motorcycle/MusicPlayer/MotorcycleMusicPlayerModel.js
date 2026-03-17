@@ -7,25 +7,33 @@ const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
+    ModelManager_1 = require("../../../Manager/ModelManager"),
+    VisibleStateUtil_1 = require("../../BattleUi/VisibleStateUtil");
 class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ODm = [], this.GDm = -1, this.FDm = -1, this.UnlockMusicIds = new Set, this.e8f = 0, this.X2n = !1, this.NDm = -1, this.x$f = void 0, this.CurrentPlayMusicTotalTime = 0, this.jDm = [], this.zyf = new Map, this.vW = 0, this.NSg = !0
+        super(...arguments), this.ODm = [], this.GDm = -1, this.FDm = -1, this.UnlockMusicIds = new Set, this.tVf = 0, this.X2n = !1, this.NDm = -1, this.B$f = void 0, this.CurrentPlayMusicTotalTime = 0, this.jDm = [], this.cSf = new Map, this.vW = 0, this.qo1 = 0
     }
     get IsEnable() {
-        return 0 === this.vW && this.NSg
+        return VisibleStateUtil_1.VisibleStateUtil.GetVisible(this.qo1)
     }
     IncreaseDisableCount() {
-        this.vW++
+        this.vW++, this.EHg()
     }
     DecreaseDisableCount() {
-        this.vW = this.vW - 1
+        this.vW = this.vW - 1, this.EHg()
     }
     SetFunctionEnable(e) {
-        this.NSg = e
+        this.qo1 = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.qo1, e, 0)
+    }
+    SetFightMusicEnable(e) {
+        this.qo1 = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.qo1, e, 2)
+    }
+    EHg() {
+        var e = 0 === this.vW;
+        this.qo1 = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.qo1, e, 1)
     }
     LoadLocalStorageData() {
-        return this.x$f = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcycleMusicRedDot) ?? new Set, this.e8f = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcyclePlayMode) ?? 0, !0
+        return this.B$f = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcycleMusicRedDot) ?? new Set, this.tVf = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcyclePlayMode) ?? 0, !0
     }
     IsMusicFavorite(e) {
         return this.ODm.includes(e)
@@ -56,7 +64,7 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase {
     }
     GetMusicByAlbum(t) {
         var e;
-        return t === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() ? this.ODm.map(e => ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(e)) : this.zyf.has(t) ? this.zyf.get(t) : (e = (ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicList() ?? []).filter(e => e.Album.includes(t)), this.zyf.set(t, e), e)
+        return t === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() ? this.ODm.map(e => ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(e)) : this.cSf.has(t) ? this.cSf.get(t) : (e = (ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicList() ?? []).filter(e => e.Album.includes(t)), this.cSf.set(t, e), e)
     }
     GetUnlockMusicByAlbum(e) {
         var t = this.GetMusicByAlbum(e);
@@ -87,30 +95,30 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase {
         this.X2n = e
     }
     GetPlayMode() {
-        return this.e8f
+        return this.tVf
     }
     SetCurPlayMode(e) {
-        this.e8f = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcyclePlayMode, e)
+        this.tVf = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcyclePlayMode, e)
     }
     IsMusicNew(e) {
-        return void 0 === this.x$f && (this.x$f = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcycleMusicRedDot)), this.IsMusicUnlock(e) && (this.x$f?.has(e) ?? !1)
+        return void 0 === this.B$f && (this.B$f = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcycleMusicRedDot)), this.IsMusicUnlock(e) && (this.B$f?.has(e) ?? !1)
     }
     AddMusicListToNew(e) {
-        void 0 === this.x$f && (this.x$f = new Set);
-        for (const t of e) this.x$f.has(t) || this.x$f.add(t);
+        void 0 === this.B$f && (this.B$f = new Set);
+        for (const t of e) this.B$f.has(t) || this.B$f.add(t);
         this.SaveCacheMusicNewData()
     }
     ClearMusicNew(e) {
-        void 0 !== this.x$f && this.x$f.has(e) && (this.x$f.delete(e), this.SaveCacheMusicNewData())
+        void 0 !== this.B$f && this.B$f.has(e) && (this.B$f.delete(e), this.SaveCacheMusicNewData())
     }
     SaveCacheMusicNewData() {
-        this.x$f && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcycleMusicRedDot, this.x$f)
+        this.B$f && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorcycleMusicRedDot, this.B$f)
     }
     CheckAlbumHasNewMusic(e) {
         return this.GetMusicByAlbum(e).some(e => this.IsMusicNew(e.Id))
     }
     ClearAlbum2MusicCache() {
-        this.zyf.clear()
+        this.cSf.clear()
     }
 }
 exports.MotorcycleMusicPlayerModel = MotorcycleMusicPlayerModel;

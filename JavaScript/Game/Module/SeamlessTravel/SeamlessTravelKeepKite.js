@@ -80,7 +80,7 @@ class SeamlessTravelKeepKite {
         this.IsInit ? (this.IsActive && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 隐藏效果"), this.mQo = !1, this.u41?.SetActorHiddenInGame(!0), this.f41?.SetActorHiddenInGame(!0), this.g41?.SetActorHiddenInGame(!0), i = this.Hte?.SkeletalMesh, s = this.Hte?.Entity.GetComponent(86)?.Hulu, e = this.u41?.SkeletalMeshComponent, i?.IsValid() && void 0 !== this.PWu && (i.bCastHiddenShadow = this.PWu), s?.IsValid() && void 0 !== this.xWu && (s.bCastHiddenShadow = this.xWu), e?.IsValid() && (e.bCastHiddenShadow = !1), this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !1), this.AWu?.IsValid()) && (this.AWu.bCastHiddenShadow = !1), t?.(!0)) : t?.(!1)
     }
     SetInitData(t, i) {
-        var t = t.GetComponent(214),
+        var t = t.GetComponent(215),
             s = t.GetActorInSceneInteraction(KITE_ACTOR_REF_NAME),
             t = t.Owner?.D_GetTransform() ?? t.ActorTransform,
             e = s?.D_GetTransform() ?? t,

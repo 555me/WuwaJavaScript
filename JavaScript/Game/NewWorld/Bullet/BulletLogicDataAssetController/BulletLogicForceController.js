@@ -38,10 +38,10 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
         var t, i, e = GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(this.LogicController.WorkHaveTag);
         if (this.g7o) {
             this.p7o || (t = this.v7o, this.v7o = this.M7o, this.M7o = t, this.v7o.clear());
-            for ([i] of this.a7o.CollisionInfo.CharacterEntityMap) !i || this.T7o && !i.GetComponent(217).HasAnyTag(e) || this.R7o(i)
+            for ([i] of this.a7o.CollisionInfo.CharacterEntityMap) !i || this.T7o && !i.GetComponent(218).HasAnyTag(e) || this.R7o(i)
         } else
             for (var [s] of this.a7o.CollisionInfo.CharacterEntityMap) {
-                var o = s.GetComponent(217);
+                var o = s.GetComponent(218);
                 !s || this.T7o && !o.HasAnyTag(e) || o.HasTag(1077681329) || this.U7o(s)
             }
     }

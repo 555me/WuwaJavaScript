@@ -28,7 +28,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     noAimGameplayTag = -1036349300;
 class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase {
     constructor() {
-        super(...arguments), this.yLe = void 0, this.$Jd = new SceneCameraDisplayComponent_1.CameraAberrationView, this.cz = Vector_1.Vector.Create(), this.OPt = void 0, this.H6m = void 0, this.$6m = void 0, this.Jsg = void 0, this.N4l = () => {
+        super(...arguments), this.yLe = void 0, this.$Jd = new SceneCameraDisplayComponent_1.CameraAberrationView, this.cz = Vector_1.Vector.Create(), this.OPt = void 0, this.H6m = void 0, this.$6m = void 0, this.Zsg = void 0, this.N4l = () => {
             this.FinishExecute(!0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AdjustCameraSync, this.N4l) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AdjustCameraSync, this.N4l)
         }, this.W6m = () => {
             if (ControllerHolder_1.ControllerHolder.CameraController.SceneCamera?.PlayerComponent?.IsDefaultSubCameraValid())
@@ -127,10 +127,10 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase {
             Name: "RestorePlayerCameraAdjustment"
         }, !0)
     }
-    Zsg(e, t, r, o, i, l, s, a = !1, n = !1, _ = 0, v = !1, d, h = !1) {
-        ControllerHolder_1.ControllerHolder.PanoramicController.CheckCanEnterCameraGuide() ? (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraGuide(e, t, r, o, i, l, s, a, n, _, v, d, h), this.Jsg && (TickSystem_1.TickSystem.Remove(this.Jsg.Id), this.Jsg = void 0), this.Jsg = TickSystem_1.TickSystem.Add(e => {
+    eag(e, t, r, o, i, l, s, a = !1, n = !1, _ = 0, v = !1, d, h = !1) {
+        ControllerHolder_1.ControllerHolder.PanoramicController.CheckCanEnterCameraGuide() ? (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraGuide(e, t, r, o, i, l, s, a, n, _, v, d, h), this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id), this.Zsg = void 0), this.Zsg = TickSystem_1.TickSystem.Add(e => {
             var t = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent;
-            t && t.CameraCollision?.GetIsMiddleCollision() && (t.ExitCameraGuideAtOnce(), d?.(), this.Jsg && (TickSystem_1.TickSystem.Remove(this.Jsg.Id), this.Jsg = void 0), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Panoramic", 74, "[环视]检测到相机碰撞, 退出CameraGuide")
+            t && t.CameraCollision?.GetIsMiddleCollision() && (t.ExitCameraGuideAtOnce(), d?.(), this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id), this.Zsg = void 0), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Panoramic", 74, "[环视]检测到相机碰撞, 退出CameraGuide")
         }, "LevelEventAdjustPlayerCamera_TryEnterCameraGuide")) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 74, "[环视]TryEnterCameraGuide 当前无法进入CameraGuide, 直接跳过"), d?.())
     }
     X6m() {
@@ -145,12 +145,12 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase {
         if (!i) return !1;
         var l, s, a = Vector_1.Vector.Create();
         let n = 0;
-        return "Cylinder" === i?.Shape?.Type && (i = i?.Shape, !(!(r = r.Transform?.Pos) || (l = i.Height, n = i.Radius, a.FromConfigVector(r), a.Z += l / 2, a.IsNearlyZero()) || (i = Vector_1.Vector.Create(), !(r = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.PlayerLocation)) || ((l = Vector_1.Vector.Create()).X = r.X, l.Y = r.Y, l.Z = a.Z, s = Vector_1.Vector.Create(), a.Subtraction(l, s), s.Normalize(), s.MultiplyEqual(-n), a.Addition(s, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 45, "[环视]FixedLookAt", ["normalVector", s], ["cameraFinalVector", i], ["cameraLocation", r]), ControllerHolder_1.ControllerHolder.PanoramicController.EnterPanoramic(!0, e.PlayerMoveTag), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitSequenceDialogue(), this.Ytf(this.OPt), o ? (FlowController_1.FlowController.StartFlowForCallback(o.FlowListName, o.FlowId, o.StateId, this.W6m), this.Zsg(a, t?.FadeInTime ?? 1, 1, t?.FadeOutTime ?? 1, !0, i, 75, !1, !0, 1, !1, () => {
+        return "Cylinder" === i?.Shape?.Type && (i = i?.Shape, !(!(r = r.Transform?.Pos) || (l = i.Height, n = i.Radius, a.FromConfigVector(r), a.Z += l / 2, a.IsNearlyZero()) || (i = Vector_1.Vector.Create(), !(r = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.PlayerLocation)) || ((l = Vector_1.Vector.Create()).X = r.X, l.Y = r.Y, l.Z = a.Z, s = Vector_1.Vector.Create(), a.Subtraction(l, s), s.Normalize(), s.MultiplyEqual(-n), a.Addition(s, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 45, "[环视]FixedLookAt", ["normalVector", s], ["cameraFinalVector", i], ["cameraLocation", r]), ControllerHolder_1.ControllerHolder.PanoramicController.EnterPanoramic(!0, e.PlayerMoveTag), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitSequenceDialogue(), this.Ytf(this.OPt), o ? (FlowController_1.FlowController.StartFlowForCallback(o.FlowListName, o.FlowId, o.StateId, this.W6m), this.eag(a, t?.FadeInTime ?? 1, 1, t?.FadeOutTime ?? 1, !0, i, 75, !1, !0, 1, !1, () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 45, "[环视]ApplyCameraGuide 等待StartFlowForCallback")
-        }, !0)) : this.Zsg(a, t?.FadeInTime ?? 1, (t?.AfterFadeInStayTime ?? .02) < .02 ? .02 : t?.AfterFadeInStayTime ?? .02, t?.FadeOutTime ?? 1, !0, i, 75, !1, !0, 1, !1, this.W6m, !0), 0)))
+        }, !0)) : this.eag(a, t?.FadeInTime ?? 1, (t?.AfterFadeInStayTime ?? .02) < .02 ? .02 : t?.AfterFadeInStayTime ?? .02, t?.FadeOutTime ?? 1, !0, i, 75, !1, !0, 1, !1, this.W6m, !0), 0)))
     }
     OnReset() {
-        this.OPt = void 0, this.H6m && this.H6m.Valid() && this.H6m.Remove(), this.H6m = void 0, this.$6m && this.$6m.Valid() && this.$6m.Remove(), this.$6m = void 0, this.Jsg && (TickSystem_1.TickSystem.Remove(this.Jsg.Id), this.Jsg = void 0)
+        this.OPt = void 0, this.H6m && this.H6m.Valid() && this.H6m.Remove(), this.H6m = void 0, this.$6m && this.$6m.Valid() && this.$6m.Remove(), this.$6m = void 0, this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id), this.Zsg = void 0)
     }
     K6m() {
         return !this.OPt?.Option?.Type || this.OPt.Option.Type !== IAction_1.EAdjustPlayerCamera.FixedLookAt

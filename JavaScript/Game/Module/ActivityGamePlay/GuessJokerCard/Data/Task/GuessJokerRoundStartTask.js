@@ -10,14 +10,14 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     GuessJokerTaskBase_1 = require("./GuessJokerTaskBase");
 class GuessJokerRoundStartTask extends GuessJokerTaskBase_1.GuessJokerTaskBase {
     constructor(e) {
-        super(), this.aLf = 0, this.hLf = 0, this.aLf = e.Zg1, this.hLf = e.LXm
+        super(), this.hLf = 0, this.lLf = 0, this.hLf = e.Zg1, this.lLf = e.LXm
     }
     OnExecute() {
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView();
         if (s) {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `回合开始：${this.aLf} 白板变化：` + this.hLf);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `回合开始：${this.hLf} 白板变化：` + this.lLf);
             const o = void 0 !== ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetBlankCardData();
-            ModelManager_1.ModelManager.GuessJokerGamePlayModel.NextRound(), 0 < this.hLf && o && (e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetBlankCardData()) && e.ChangeBlankValue(this.hLf);
+            ModelManager_1.ModelManager.GuessJokerGamePlayModel.NextRound(), 0 < this.lLf && o && (e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetBlankCardData()) && e.ChangeBlankValue(this.lLf);
             var e = [];
             1 === ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber && (e.push(new GuessJokerCallbackWithCompleteAction_1.GuessJokerCallbackWithCompleteAction(e => {
                 s.ShowInitialRoundTip(!1, e)

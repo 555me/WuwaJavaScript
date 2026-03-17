@@ -30,10 +30,10 @@ class BuffHandle {
 }
 let UiModelBuffComponent = class UiModelBuffComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.n$t = void 0, this.D_r = void 0, this.dGg = void 0, this.BuffToHandlesMap = new Map, this.CacheEffectContext = new UiModelEffectComponent_1.UiModelEffectPlayContext, this.CacheLocation = Vector_1.Vector.Create(), this.CacheRotator = Rotator_1.Rotator.Create(), this.CacheScale = Vector_1.Vector.Create(), this.CacheTransform = Transform_1.Transform.Create()
+        super(...arguments), this.n$t = void 0, this.D_r = void 0, this.WGg = void 0, this.BuffToHandlesMap = new Map, this.CacheEffectContext = new UiModelEffectComponent_1.UiModelEffectPlayContext, this.CacheLocation = Vector_1.Vector.Create(), this.CacheRotator = Rotator_1.Rotator.Create(), this.CacheScale = Vector_1.Vector.Create(), this.CacheTransform = Transform_1.Transform.Create()
     }
     OnInit() {
-        this.n$t = this.Owner.CheckGetComponent(1), this.D_r = this.Owner.CheckGetComponent(4), this.dGg = this.Owner.CheckGetComponent(5)
+        this.n$t = this.Owner.CheckGetComponent(1), this.D_r = this.Owner.CheckGetComponent(4), this.WGg = this.Owner.CheckGetComponent(5)
     }
     OnEnd() {
         this.RemoveAllBuffId()
@@ -47,14 +47,14 @@ let UiModelBuffComponent = class UiModelBuffComponent extends UiModelComponentBa
                     var o = new BuffHandle;
                     for (const r of i) {
                         var s = GameplayCueById_1.configGameplayCueById.GetConfig(r);
-                        s && this.z5g(t, s, o)
+                        s && this.r6g(t, s, o)
                     }
                     this.BuffToHandlesMap.set(e, o)
                 }
             }
         }
     }
-    z5g(e, t, i) {
+    r6g(e, t, i) {
         var o;
         switch (t.CueType) {
             case 0:
@@ -66,7 +66,7 @@ let UiModelBuffComponent = class UiModelBuffComponent extends UiModelComponentBa
     }
     AddMaterialControllerByCueConfig(e) {
         e = e.Path;
-        return StringUtils_1.StringUtils.IsBlank(e) ? 0 : this.dGg.AddRenderingMaterialByPath(e)
+        return StringUtils_1.StringUtils.IsBlank(e) ? 0 : this.WGg.AddRenderingMaterialByPath(e)
     }
     PlayEffectByConfig(e, i) {
         let o = 0;
@@ -102,7 +102,7 @@ let UiModelBuffComponent = class UiModelBuffComponent extends UiModelComponentBa
         if (t) {
             for (const i of t.EffectHandleSet) this.D_r.StopEffect(i);
             t.EffectHandleSet.clear();
-            for (const o of t.MaterialHandleSet) this.dGg.RemoveRenderingMaterial(o);
+            for (const o of t.MaterialHandleSet) this.WGg.RemoveRenderingMaterial(o);
             t.MaterialHandleSet.clear(), this.BuffToHandlesMap.delete(e)
         }
     }

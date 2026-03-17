@@ -34,7 +34,7 @@ class SpecialSkillFuLuoLuo extends SpecialSkillBase_1.SpecialSkillBase {
         }
     }
     OnStart() {
-        this.Jh = this.SpecialSkillComponent.Entity, this.$te = this.Jh.GetComponent(183), this.Xte = this.Jh.GetComponent(205), this.n$t = this.Jh.CheckGetComponent(3);
+        this.Jh = this.SpecialSkillComponent.Entity, this.$te = this.Jh.GetComponent(183), this.Xte = this.Jh.GetComponent(206), this.n$t = this.Jh.CheckGetComponent(3);
         this.Jh.GetComponent(100)?.SetEnableRefreshStarScarByEnergy(!1);
         var t = this.Jh.GetComponent(0);
         this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId(), this.fwu(), this.RefreshStarScarMaterial(), this.aO1 ? (EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharUseSkill, this.Zre), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillEnd, this.ene), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam, this.uF1), this.$te && (this.$te.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1, this._yo), this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2, this.Qin))) : this.$te && this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2, this.Qin)

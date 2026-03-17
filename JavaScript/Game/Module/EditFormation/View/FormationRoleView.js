@@ -30,21 +30,21 @@ const UE = require("ue"),
     HEALTH_ID = 3;
 class FormationRoleView extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.b5t = void 0, this.OnPointDown = void 0, this.OnGamePadDown = void 0, this.OnDragStart = void 0, this.OnDragMove = void 0, this.OnDragEnd = void 0, this.cC = 0, this.q5t = void 0, this.Mne = void 0, this.BIl = void 0, this.G5t = void 0, this.N5t = void 0, this.O5t = void 0, this.k5t = void 0, this.Nzs = void 0, this.PSc = void 0, this.VRc = void 0, this.SPe = void 0, this.S6g = void 0, this.M6g = void 0, this.F5t = void 0, this.V5t = void 0, this.G2e = void 0, this.H5t = !1, this.j5t = !1, this.DOf = void 0, this.jLg = void 0, this.W5t = () => {
+        super(), this.b5t = void 0, this.OnPointDown = void 0, this.OnGamePadDown = void 0, this.OnDragStart = void 0, this.OnDragMove = void 0, this.OnDragEnd = void 0, this.cC = 0, this.q5t = void 0, this.Mne = void 0, this.BIl = void 0, this.G5t = void 0, this.N5t = void 0, this.O5t = void 0, this.k5t = void 0, this.Nzs = void 0, this.PSc = void 0, this.VRc = void 0, this.SPe = void 0, this.P9g = void 0, this.A9g = void 0, this.F5t = void 0, this.V5t = void 0, this.G2e = void 0, this.H5t = !1, this.j5t = !1, this.UOf = void 0, this.XLg = void 0, this.W5t = () => {
             ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex || this.b5t && this.b5t(this.cC)
-        }, this.x3_ = void 0, this._fe = !1, this.vlm = !1, this.WLg = 0, this.GFo = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-OnPointerUp"), ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.cC && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.QLg())
+        }, this.x3_ = void 0, this._fe = !1, this.vlm = !1, this.JLg = 0, this.GFo = t => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-OnPointerUp"), ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.cC && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.zLg())
         }, this.Ngo = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-OnPointerDown"), this.Mne && this.q5t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "FormationRoleView-CanDragStart-false") : (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = this.cC, this._fe = !0, this.WLg = 0, this.OnPointDown?.(t, this.Mne ?? 0, this.BIl ?? 0, this.cC)))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-OnPointerDown"), this.Mne && this.q5t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "FormationRoleView-CanDragStart-false") : (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = this.cC, this._fe = !0, this.JLg = 0, this.OnPointDown?.(t, this.Mne ?? 0, this.BIl ?? 0, this.cC)))
         }, this.GamePadPress = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadPress"), this.Mne && this.q5t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this._fe = !0, this.WLg = 0, this.OnGamePadDown?.(this.RootItem, this.Mne ?? 0, this.BIl ?? 0, this.cC))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadPress"), this.Mne && this.q5t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this._fe = !0, this.JLg = 0, this.OnGamePadDown?.(this.RootItem, this.Mne ?? 0, this.BIl ?? 0, this.cC))
         }, this.GamePadRelease = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadRelease"), this.vlm ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePad-DragLogic") : (this.b5t && this.b5t(this.cC), this.GamePadUp())
         }, this.GamePadUp = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadUp"), this.Mne && (this._fe = !1, this.EndShowDragItem(), this.QLg(t))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadUp"), this.Mne && (this._fe = !1, this.EndShowDragItem(), this.zLg(t))
         }, this.vKe = t => {
             t && this.vlm && this.OnDragMove?.(t)
-        }, this.w$g = !1, this.E6g = !1, this.kzs = () => {
+        }, this.A1C = !1, this.D9g = !1, this.kzs = () => {
             this.Fzs()
         }, this.Cwc = t => {
             var i = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
@@ -113,33 +113,33 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        t.push(super.OnBeforeStartAsync()), t.push(this.Vzs()), t.push(this.xSc()), t.push(this.UOf()), this.jLg = new FormationRoleDragStateItem_1.FormationRoleDragStateItem, t.push(this.jLg.CreateThenShowByActorAsync(this.GetItem(38).GetOwner())), await Promise.all(t)
+        t.push(super.OnBeforeStartAsync()), t.push(this.Vzs()), t.push(this.xSc()), t.push(this.xOf()), this.XLg = new FormationRoleDragStateItem_1.FormationRoleDragStateItem, t.push(this.XLg.CreateThenShowByActorAsync(this.GetItem(38).GetOwner())), await Promise.all(t)
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.F5t = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.V5t = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.S6g = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.M6g = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(7).SetAlpha(0);
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.F5t = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.V5t = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.P9g = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.A9g = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(7).SetAlpha(0);
         var t = this.GetDraggable(37);
         t.OnPointerCancelCallBack.Bind(this.GFo), t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerDownCallBack.Bind(this.Ngo), t.OnPointerDragCallBack.Bind(this.vKe), this.x3_ = this.GetItem(5)
     }
     MouseCancelDrag() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-MouseCancelDrag"), this.Mne && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.QLg(!0))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-MouseCancelDrag"), this.Mne && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.zLg(!0))
     }
     OnTick(t) {
-        this._fe && (this.WLg += t, this.WLg > EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME ? this.KLg() : this.WLg > EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME && this.XLg())
+        this._fe && (this.JLg += t, this.JLg > EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME ? this.ZLg() : this.JLg > EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME && this.ewg())
     }
-    XLg() {
-        this.E6g && (this.S6g?.StopCurrentSequence(), this.M6g?.PlaySequencePurely("CircleOut"), this.E6g = !1), this.w$g || (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!1), this.w$g = !0), this.GetItem(40).SetUIActive(!1), this.jLg?.SetBarFill((this.WLg - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME) / (EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME))
+    ewg() {
+        this.D9g && (this.P9g?.StopCurrentSequence(), this.A9g?.PlaySequencePurely("CircleOut"), this.D9g = !1), this.A1C || (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!1), this.A1C = !0), this.GetItem(40).SetUIActive(!1), this.XLg?.SetBarFill((this.JLg - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME) / (EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME))
     }
     EndShowDragItem() {
-        this.E6g && (this.S6g?.StopCurrentSequence(), this.M6g?.PlaySequencePurely("CircleOut"), this.E6g = !1), this.w$g && (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!0), this.w$g = !1), this.GetItem(40).SetUIActive(!1), this.jLg?.SetBarFill(0)
+        this.D9g && (this.P9g?.StopCurrentSequence(), this.A9g?.PlaySequencePurely("CircleOut"), this.D9g = !1), this.A1C && (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!0), this.A1C = !1), this.GetItem(40).SetUIActive(!1), this.XLg?.SetBarFill(0)
     }
-    KLg() {
+    ZLg() {
         this.vlm || (this.vlm = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-StartMove"), this.EndShowDragItem(), this.OnDragStart?.(), this.x3_.SetUIActive(!1), this.GetItem(1).SetUIActive(!0), this.GetItem(1).SetAlpha(1), this.GetItem(3).SetUIActive(!1))
     }
-    QLg(t) {
+    zLg(t) {
         this.Mne && this.vlm && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-StopMove"), this.vlm = !1, this.x3_.SetUIActive(!0), this.GetItem(1).SetAlpha(0), this.GetItem(3).SetUIActive(!0), this.OnDragEnd?.(t))
     }
     ShowOtherItemUpState() {
-        (ModelManager_1.ModelManager.PlayerInfoModel.GetId() === this.q5t ? (this.E6g || this.vlm || (this.S6g?.PlaySequencePurely("CircleIn"), this.E6g = !0), this.GetItem(40)) : this.GetItem(39)).SetUIActive(!0)
+        (ModelManager_1.ModelManager.PlayerInfoModel.GetId() === this.q5t ? (this.D9g || this.vlm || (this.P9g?.PlaySequencePurely("CircleIn"), this.D9g = !0), this.GetItem(40)) : this.GetItem(39)).SetUIActive(!0)
     }
     RefreshLockItemState(t) {
         t ? (t = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), ((this.Mne ?? 0) <= 0 || t !== this.q5t) && (this.GetItem(39).SetUIActive(!0), this.GetItem(3).SetUIActive(!1))) : (this.GetItem(39).SetUIActive(!1), this.GetItem(3).SetUIActive(!0))
@@ -180,7 +180,7 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
             });
             n = this.GetText(9), e = (n && LguiUtil_1.LguiUtil.SetLocalText(n, "LevelShow", s), this.GetItem(25).SetUIActive(!1), !ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon && ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i).IsTrialRole());
             let t = !0;
-            (ModelManager_1.ModelManager.GameModeModel.IsMulti || ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon) && (t = h === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), this.j5t = !1, !t || e || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || (this.j5t = ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(i), this.j5t && (o = (ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID) ?? 0, this.j5t = o <= 0)), this.GetItem(24).SetUIActive(this.j5t), this.xOf(i), this.CZf(i, r)
+            (ModelManager_1.ModelManager.GameModeModel.IsMulti || ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon) && (t = h === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), this.j5t = !1, !t || e || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || (this.j5t = ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(i), this.j5t && (o = (ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID) ?? 0, this.j5t = o <= 0)), this.GetItem(24).SetUIActive(this.j5t), this.BOf(i), this.pZf(i, r)
         }
     }
     wyt(i, e) {
@@ -289,13 +289,13 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
         var t, i, e;
         this.Nzs && (t = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), i = void 0 !== this.q5t && this.q5t <= 0 ? t : this.q5t, e = this.Mne, this.Nzs.PlayerId = i, this.Nzs.RoleCfgId = e, e = TowerDefenceController_1.TowerDefenseController.BuildTeamPhantomIconData(i, e), this.Nzs.SetIcon(e, TowerDefenceController_1.TowerDefenseController.CheckIsSelf(i)), this.Nzs.SetRedDotActive(t === i && !e))
     }
-    async UOf() {
-        this.DOf = new RoleTrialLabelItem_1.RoleTrialLabelItem, await this.DOf.CreateThenShowByActorAsync(this.GetItem(35).GetOwner()), this.DOf.SetActive(!1)
+    async xOf() {
+        this.UOf = new RoleTrialLabelItem_1.RoleTrialLabelItem, await this.UOf.CreateThenShowByActorAsync(this.GetItem(35).GetOwner()), this.UOf.SetActive(!1)
     }
-    xOf(t) {
-        !RoleUtils_1.RoleUtils.IsTrialRole(t) || 0 === RoleUtils_1.RoleUtils.GetTrialRoleType(t) ? this.DOf?.SetUiActive(!1) : (this.DOf?.SetUiActive(!0), this.DOf?.Refresh(t))
+    BOf(t) {
+        !RoleUtils_1.RoleUtils.IsTrialRole(t) || 0 === RoleUtils_1.RoleUtils.GetTrialRoleType(t) ? this.UOf?.SetUiActive(!1) : (this.UOf?.SetUiActive(!0), this.UOf?.Refresh(t))
     }
-    CZf(t, i) {
+    pZf(t, i) {
         var e = this.GetItem(36);
         RoleUtils_1.RoleUtils.IsSpecialTrialRole(t) ? i ? (e.SetUIActive(!1), (i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t, {
             ParamType: 0,

@@ -30,7 +30,7 @@ class InfrMaterialsDeliveryInfoPanel extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.z5m = 0, this.J5m = 0, this.Z5m = Protocol_1.Aki.Protocol.a4m.Proto_Road, this.pji = void 0, this.eVm = void 0, this.tVm = new ButtonItem_1.ButtonItem, this.iVm = new ButtonItem_1.ButtonItem, this.rVm = new ButtonItem_1.ButtonItem, this.oVm = new ButtonItem_1.ButtonItem, this.BZa = new InfrMaterialsDeliveryLockItem_1.InfrMaterialsDeliveryLockItem, this.nVm = new InfrMaterialsDeliveryLockItem_1.InfrMaterialsDeliveryLockItem, this.sVm = new InfrMaterialsDeliveryLockItem_1.InfrMaterialsDeliveryDoneItem, this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.aVm = !1, this.hVm = void 0, this.TZm = void 0, this.cVm = () => {
             this.yHm()
         }, this.dVm = () => {
-            this.T3f()
+            this.b3f()
         }, this.mVm = () => {
             var t;
             this.Z5m === Protocol_1.Aki.Protocol.a4m.Proto_Road && (this.RVm().Status === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusLock ? (t = CommonParamById_1.configCommonParamById.GetIntConfig("InfrTeachStageEndQuestId"), UiManager_1.UiManager.OpenView("QuestView", t)) : UiManager_1.UiManager.OpenView("QuestView", this.yVm()?.BuildQuest))
@@ -186,9 +186,9 @@ class InfrMaterialsDeliveryInfoPanel extends UiPanelBase_1.UiPanelBase {
         this.GetText(3).ShowTextNew(this.IVm()), this.GetText(6).ShowTextNew(this.IVm()), this.GetText(8).ShowTextNew(this.IVm()), this.GetText(8).GetRealSize(), this.GetText(8).GetRenderLineNum() > InfrastructureDefine_1.MAX_INFR_MARK_INFO_LINE_NUM ? (this.GetItem(2).SetUIActive(this.aVm), this.GetItem(5).SetUIActive(!1), this.GetItem(7).SetUIActive(!this.aVm)) : (this.GetItem(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!0), this.GetItem(7).SetUIActive(!1))
     }
     GVm() {
-        this.Z5m === Protocol_1.Aki.Protocol.a4m.Proto_Road ? this.SVf() : this.MVf()
+        this.Z5m === Protocol_1.Aki.Protocol.a4m.Proto_Road ? this.M8f() : this.E8f()
     }
-    SVf() {
+    M8f() {
         this.GetItem(9).SetUIActive(!0);
         var t = this.yVm(),
             i = this.RVm(),
@@ -197,7 +197,7 @@ class InfrMaterialsDeliveryInfoPanel extends UiPanelBase_1.UiPanelBase {
             r = (this.SetSpriteByPath(r, this.GetSprite(12), !0), this.GetSprite(12).SetUIActive(1 <= t.Difficulty), this.GetSprite(13).SetUIActive(!1), this.GetSprite(14).SetUIActive(!1), new Date((i?.CompleteTime ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond));
         this.GetText(15).SetText(TimeUtil_1.TimeUtil.DateFormat3(r)), e === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? this.GetText(10).ShowTextNew("Build_CompleteTime") : this.GetText(10).ShowTextNew("Build_BuildingDiff")
     }
-    MVf() {
+    E8f() {
         var t;
         ModelManager_1.ModelManager.InfrastructureModel.FireLevel < ConfigManager_1.ConfigManager.InfrastructureConfig.GetMaxLevel() ? this.GetItem(9).SetUIActive(!1) : (this.GetText(10).ShowTextNew("Build_CompleteTime"), t = new Date(ModelManager_1.ModelManager.InfrastructureModel.FireLevelReachTime * TimeUtil_1.TimeUtil.InverseMillisecond), this.GetItem(11).SetUIActive(!1), this.GetText(15).SetUIActive(!0), this.GetText(15).SetText(TimeUtil_1.TimeUtil.DateFormat3(t)))
     }
@@ -251,7 +251,7 @@ class InfrMaterialsDeliveryInfoPanel extends UiPanelBase_1.UiPanelBase {
             NeedPlayBuildSuccessSeq: !1
         })))
     }
-    async T3f() {
+    async b3f() {
         var t, i;
         this.Z5m !== Protocol_1.Aki.Protocol.a4m.Proto_Road || this.RVm().Status !== Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusProgress || ModelManager_1.ModelManager.InfrastructureModel.TracedRoadId === this.J5m || this.yVm().DisableMark || await InfrastructureController_1.InfrastructureController.RequestInfrastructureManualSwitchTraceRoad(this.J5m), this.Z5m === Protocol_1.Aki.Protocol.a4m.Proto_Road ? (t = this.yVm(), 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t.BuildConditionQuestId) ? (i = {
             MarkType: 43,

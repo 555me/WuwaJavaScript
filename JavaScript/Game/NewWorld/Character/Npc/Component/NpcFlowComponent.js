@@ -4,7 +4,7 @@ var __decorate = this && this.__decorate || function(t, e, o, i) {
         s = r < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, o, i);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (s = (r < 3 ? n(s) : 3 < r ? n(e, o, s) : n(e, o)) || s);
+        for (var l = t.length - 1; 0 <= l; l--)(n = t[l]) && (s = (r < 3 ? n(s) : 3 < r ? n(e, o, s) : n(e, o)) || s);
     return 3 < r && s && Object.defineProperty(e, o, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -13,6 +13,7 @@ Object.defineProperty(exports, "__esModule", {
 const RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     CharacterFlowComponent_1 = require("../../Common/Component/Flow/CharacterFlowComponent"),
+    DynamicFlowController_1 = require("../../Common/Component/Flow/DynamicFlowController"),
     NpcFlowLogic_1 = require("../Logics/NpcFlowLogic"),
     STOP_MONTAGE_BLEND_OUT_TIME = .3;
 let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.CharacterFlowComponent {
@@ -23,10 +24,10 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
         return this.Stn = this.Entity.GetComponent(132), super.OnStart(), !0
     }
     InitFlowLogic(t) {
-        t && (this.FlowLogic = new NpcFlowLogic_1.NpcFlowLogic(this.ActorComp, t), this.InitFlowLogicRange(this.FlowData?.EnterRange, this.FlowData?.LeaveRange), this.IsEnter = !1, this.IsInit = !0)
+        t && (this.FlowLogic = new NpcFlowLogic_1.NpcFlowLogic(this.ActorComp, t), this.FlowRange.Init(this.ActorComp.ActorTransform), this.InitFlowLogicRange(this.FlowData?.EnterRange, this.FlowData?.LeaveRange, this.FlowData?.TriggerCylinderConfig), this.IsEnter = !1, this.IsInit = !0)
     }
-    InitFlowLogicRange(t, e) {
-        return !!super.InitFlowLogicRange(t, e) && (this.Stn?.SetLogicRange(e ?? CharacterFlowComponent_1.DEFAULT_BUBBLE_LEAVE_RANGE), !0)
+    InitFlowLogicRange(t, e, o) {
+        return !!super.InitFlowLogicRange(t, e, o) && (this.Stn?.SetLogicRange(e ?? DynamicFlowController_1.DEFAULT_BUBBLE_LEAVE_RANGE), !0)
     }
     CheckCondition() {
         return !!super.CheckCondition() && !!this.Stn && (this.Stn.IsInLogicRange && ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId !== this.Entity.Id || (this.ForceStopFlow(), !1))

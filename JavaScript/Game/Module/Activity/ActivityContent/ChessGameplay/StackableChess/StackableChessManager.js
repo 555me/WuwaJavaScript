@@ -14,7 +14,7 @@ class StackableChessManager {
     GetChessAgent(e, s) {
         if (0 === e) {
             e = s?.Entity;
-            if (e?.Valid) return e.GetComponent(311)
+            if (e?.Valid) return e.GetComponent(313)
         }
     }
 }

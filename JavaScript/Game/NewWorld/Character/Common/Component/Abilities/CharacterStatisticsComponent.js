@@ -356,11 +356,11 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
         if (this.jOr.clear(), this.KOr.clear(), this.WOr.clear(), this.Entity.GetComponent(0).IsRole()) {
             CharacterStatisticsComponent_1.Skr.push(this.Entity.Id), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.zOr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ZOr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.XOr);
             var t, i = this.Entity.GetComponent(186),
-                e = (i?.Valid && (i = i.MoveState, this.JOr(i)), this.Entity.CheckGetComponent(217));
+                e = (i?.Valid && (i = i.MoveState, this.JOr(i)), this.Entity.CheckGetComponent(218));
             e?.Valid && this.QOr.push(e.ListenForTagAddOrRemove(-2044964178, this.UWi));
             for ([t] of CharacterStatisticsComponent_1.ykr) e.HasTag(t) && this.WOr.set(t, Time_1.Time.NowSeconds)
         } else {
-            var a = this.Entity.CheckGetComponent(217);
+            var a = this.Entity.CheckGetComponent(218);
             if (a?.Valid) {
                 CharacterStatisticsComponent_1.Skr.push(this.Entity.Id), this.QOr.push(a.ListenForTagAddOrRemove(-1112841587, this.UWi)), this.QOr.push(a.ListenForTagAddOrRemove(-1109506297, this.UWi)), this.QOr.push(a.ListenForTagAddOrRemove(-1838149281, this.UWi)), this.QOr.push(a.ListenForTagAddOrRemove(1922078392, this.UWi));
                 for (var [s] of CharacterStatisticsComponent_1.Ikr) a.HasTag(s) && this.WOr.set(s, Time_1.Time.NowSeconds)
@@ -391,7 +391,7 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
     }
     akr() {
         if (CharacterStatisticsComponent_1.$Or) {
-            var t = this.Entity.GetComponent(217);
+            var t = this.Entity.GetComponent(218);
             if (t) {
                 var i = this.Entity.GetComponent(0).GetEntityType(),
                     i = CharacterStatisticsComponent_1.StageInfo(i);

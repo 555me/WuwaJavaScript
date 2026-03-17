@@ -30,7 +30,7 @@ class LevelEventOpenQte extends LevelGeneralBase_1.LevelEventBase {
         return "PanelQte" === e.Config.Type && (PanelQteController_1.PanelQteController.StartLevelEventQte(e.Config.Id), !0)
     }
     Axl(e, t) {
-        return "LevelQte" === e.Config.Type && ((e = this.Dxl(e.Config.LevelQteEntity, t))?.Valid ? (t = e.GetComponent(294)) ? t.StartQte() : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventOpenQte] 实体缺少LevelQte组件"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventOpenQte] 找不到对应的QTE实体"), !1))
+        return "LevelQte" === e.Config.Type && ((e = this.Dxl(e.Config.LevelQteEntity, t))?.Valid ? (t = e.GetComponent(296)) ? t.StartQte() : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventOpenQte] 实体缺少LevelQte组件"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventOpenQte] 找不到对应的QTE实体"), !1))
     }
     Dxl(e, t) {
         let l = void 0;

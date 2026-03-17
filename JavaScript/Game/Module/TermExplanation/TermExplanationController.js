@@ -40,7 +40,7 @@ class TermTextRegistryHandle {
         this.f8o = t
     }
     Clear() {
-        this.UiText?.GetOwner()?.OnDestroyed?.Clear(), this.UiText?.IsValid() && this.UiText.OnHyperLinkClickCallBack.Unbind(), this.SetEnable(!0), this.SetUiText(void 0), this.SetType(0), this.OnDisableClick = void 0, this.ViewId = 0, this.AttachDir = 0, this.AttachItem = void 0, this.Offset = [0, 0], this.NeedHighlight = !0, this.Group = 0, this.Priority = 0, this.IsEnableStateDirty = !1, this.Style = 1, this.ReportType = void 0, this.Id = 0
+        this.UiText?.GetOwner().OnPreDestroyed.Clear(), this.UiText?.IsValid() && this.UiText.OnHyperLinkClickCallBack.Unbind(), this.SetEnable(!0), this.SetUiText(void 0), this.SetType(0), this.OnDisableClick = void 0, this.ViewId = 0, this.AttachDir = 0, this.AttachItem = void 0, this.Offset = [0, 0], this.NeedHighlight = !0, this.Group = 0, this.Priority = 0, this.IsEnableStateDirty = !1, this.Style = 1, this.ReportType = void 0, this.Id = 0
     }
 }
 class TermExplanationController extends ControllerBase_1.ControllerBase {
@@ -65,7 +65,7 @@ class TermExplanationController extends ControllerBase_1.ControllerBase {
         this.lW1(s), this.cj1 !== s && this._W1(s);
         const l = this.Ur1.Get() ?? this.Ur1.Create();
         l.SetUiText(t), l.SetType(e), l.OnDisableClick = o, l.AttachDir = r, l.AttachItem = n ?? t, l.Group = s, l.Priority = h, l.Style = _, l.ReportType = i, a && (l.Offset = a), this.Dr1.set(++this.Br1, l), l.Id = this.Br1;
-        return t.OnHyperLinkClickCallBack.Bind(t => this.Or1(l, t)), t.SetRichText(!0), t.SetEnableHyperLinksHighlight(!0), t.HyperLinksHoverColor = UE.Color.FromHex(TermExplanationDefine_1.DEFAULT_HYPERLINK_HOVER_COLOR_HEX), t.bFilterHyperLinks = !1, t.GetOwner().OnDestroyed.Add(() => {
+        return t.OnHyperLinkClickCallBack.Bind(t => this.Or1(l, t)), t.SetRichText(!0), t.SetEnableHyperLinksHighlight(!0), t.HyperLinksHoverColor = UE.Color.FromHex(TermExplanationDefine_1.DEFAULT_HYPERLINK_HOVER_COLOR_HEX), t.bFilterHyperLinks = !1, t.GetOwner().OnPreDestroyed.Add(() => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("TermExplanation", 74, "存在文本控件销毁前未解注册!"), this.UnRegisterTextHyperlink(t)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTermExplanationRegisteredTextContentChange, [l.Id]), this.Br1
     }

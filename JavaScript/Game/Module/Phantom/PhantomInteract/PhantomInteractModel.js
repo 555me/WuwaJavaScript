@@ -24,60 +24,60 @@ const UE = require("ue"),
     REOPEN_AUTO_EXPOSURE_DELAY = 2e3;
 class PhantomInteractModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.InteractInfoData = new PhantomInteractDefine_1.PhantomInteractInfoData, this.EditViewModel = new PhantomInteractViewModel_1.PhantomInteractEditViewModel, this.$Sf = 0, this.gGf = 0, this.CGf = 0, this.zRg = new Map, this.uxg = new Set, this.TDe = void 0, this.z3g = !1, this.WSf = e => {
+        super(...arguments), this.InteractInfoData = new PhantomInteractDefine_1.PhantomInteractInfoData, this.EditViewModel = new PhantomInteractViewModel_1.PhantomInteractEditViewModel, this.sMf = 0, this.CGf = 0, this.pGf = 0, this.rLg = new Map, this.Cxg = new Set, this.TDe = void 0, this.B4g = !1, this.aMf = e => {
             var t = e.SelectedGridData;
             let o = 0;
             var n = e.SelectedItemData?.MonsterId ?? 0,
                 t = (o = t && t.MonsterId !== n ? t.MonsterId : o) <= 0 ? -1 : this.InteractInfoData.EquippedVisionData.findIndex(e => e.MonsterId === o);
             0 < n && 0 <= t && this.SetEquippedPhantom(t, n), this.SetEquippedPhantom(e.SelectedItemIndex, o), e.SelectItem(e.SelectedItemIndex), PhantomInteractController_1.PhantomInteractController.UpdateEquippedPhantom()
-        }, this.Qbf = e => {
+        }, this.Kbf = e => {
             const t = e.GetFilteredRecommendedIdList();
             var o;
             0 !== t.length && ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(424)).FunctionMap.set(2, () => {
                 this.FullReplaceEquippedPhantoms(t), e.SelectItem(0), e.EquipRecommendCallback(), PhantomInteractController_1.PhantomInteractController.UpdateEquippedPhantom()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o))
-        }, this.Kbf = e => {
+        }, this.Xbf = e => {
             var t;
             e.SelectedGridData && (1 < (e.SelectedGridData?.SkinIds.length ?? 0) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceChanged"), [e, t] = this.GridMoveToNextSkin(e.SelectedGridData.MonsterId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸皮肤切换", ["MonsterId", e], ["NewSkinId", t]), e < 0 || t < 0 || PhantomInteractController_1.PhantomInteractController.UpdateEquippedPhantomSkin(e, t)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceLocked"))
         }
     }
     get SummonMonsterId() {
-        return this.$Sf
+        return this.sMf
     }
     get OpenSkillInfo() {
-        return [this.CGf, this.gGf]
+        return [this.pGf, this.CGf]
     }
     SetSummonMonsterId(e) {
-        this.$Sf = e
+        this.sMf = e
     }
     InitEditViewModel(e) {
-        this.EditViewModel = new PhantomInteractViewModel_1.PhantomInteractEditViewModel, this.EditViewModel.InitData(this.InteractInfoData, e), this.EditViewModel.SetConfirmEquipHandler(this.WSf), this.EditViewModel.SetEquipRecommendHandler(this.Qbf), this.EditViewModel.SetMoveNextSkinHandler(this.Kbf)
+        this.EditViewModel = new PhantomInteractViewModel_1.PhantomInteractEditViewModel, this.EditViewModel.InitData(this.InteractInfoData, e), this.EditViewModel.SetConfirmEquipHandler(this.aMf), this.EditViewModel.SetEquipRecommendHandler(this.Kbf), this.EditViewModel.SetMoveNextSkinHandler(this.Xbf)
     }
     CacheOpenSkillInfo(e, t) {
-        this.CGf = e, this.gGf = t
+        this.pGf = e, this.CGf = t
     }
     DisableAutoExposureOnViewOpen() {
-        this._1o(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAutoExposureOn() && (this.z3g = !0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 0"))
+        this._1o(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAutoExposureOn() && (this.B4g = !0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 0"))
     }
     ReEnableAutoExposureOnViewClose() {
-        this.z3g && (this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 1"), this.TDe = void 0, this.z3g = !1
+        this.B4g && (this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 1"), this.TDe = void 0, this.B4g = !1
         }, REOPEN_AUTO_EXPOSURE_DELAY))
     }
-    Xbf(e) {
+    Ybf(e) {
         var t = this.InteractInfoData.EquippedVisionData[e],
             o = t.MonsterId,
             n = (this.InteractInfoData.EquippedMonsterIdMap.delete(o), this.InteractInfoData.GridItemDataMap.get(o));
         n && (n.InSlotIndex = -1), this.InteractInfoData.EquippedMonsterIdMap.delete(o), t.LoadEmpty(e)
     }
-    Ybf(e, t) {
+    zbf(e, t) {
         var o = this.InteractInfoData.EquippedVisionData[e],
             n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t);
         n && n[0] && (o.LoadData(e, t), this.InteractInfoData.EquippedMonsterIdMap.set(t, e), n = this.InteractInfoData.GridItemDataMap.get(t)) && (n.InSlotIndex = e)
     }
     SetEquippedPhantom(e, t) {
         var o = this.InteractInfoData.EquippedVisionData[e];
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸装配编辑", ["位置", e], ["原有怪物ID", o.MonsterId], ["新怪物ID", t]), o && t !== o.MonsterId && (0 <= (o = this.InteractInfoData.EquippedVisionData.findIndex(e => e.MonsterId === t)) && this.Xbf(o), this.Xbf(e), t <= 0 || this.Ybf(e, t))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸装配编辑", ["位置", e], ["原有怪物ID", o.MonsterId], ["新怪物ID", t]), o && t !== o.MonsterId && (0 <= (o = this.InteractInfoData.EquippedVisionData.findIndex(e => e.MonsterId === t)) && this.Ybf(o), this.Ybf(e), t <= 0 || this.zbf(e, t))
     }
     FullReplaceEquippedPhantoms(o) {
         let n = 0;
@@ -120,29 +120,29 @@ class PhantomInteractModel extends ModelBase_1.ModelBase {
         return this._1o(), !0
     }
     AddVisionDisplayTargetPoint(e, t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "增加挂点记录", ["entityId", e], ["pointLocation", t]), this.zRg.set(e, t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "增加挂点记录", ["entityId", e], ["pointLocation", t]), this.rLg.set(e, t)
     }
     RemoveVisionDisplayTargetPoint(e) {
-        this.zRg.has(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "移除挂点记录", ["entityId", e]), this.zRg.delete(e))
+        this.rLg.has(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "移除挂点记录", ["entityId", e]), this.rLg.delete(e))
     }
     GetClosetVisionDisplayTargetPoint() {
         var e = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy;
         let t = void 0,
             o = 0;
-        for (const i of this.zRg.values()) {
+        for (const i of this.rLg.values()) {
             var n = MathUtils_1.MathUtils.VectorDistance(e, i);
             (void 0 === t || n < o) && (t = i, o = n)
         }
         return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "获取最近挂点", ["playerLocation", e], ["point", t], ["distance", o]), t
     }
     AddVisionDisplayHighlightExploreType(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "记录高亮声骸显像类型", ["type", e]), this.uxg.add(e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "记录高亮声骸显像类型", ["type", e]), this.Cxg.add(e)
     }
     RemoveVisionDisplayHighlightExploreType(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "移除高亮声骸显像类型", ["type", e]), this.uxg.delete(e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "移除高亮声骸显像类型", ["type", e]), this.Cxg.delete(e)
     }
     GetVisionDisplayHighlightExploreTypes() {
-        return Array.from(this.uxg)
+        return Array.from(this.Cxg)
     }
 }
 exports.PhantomInteractModel = PhantomInteractModel;

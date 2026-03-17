@@ -7,10 +7,10 @@ const StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     HotKeyComponent_1 = require("./HotKeyComponent");
 class LongPressInsideComponent extends HotKeyComponent_1.HotKeyComponent {
     OnRelease(e) {
-        UiNavigationNewController_1.UiNavigationNewController.SimulationPointUpInside(e.BindButtonTag)
+        UiNavigationNewController_1.UiNavigationNewController.SimulationPointUpInside(e.BindButtonTag, e.Id)
     }
     OnPress(e) {
-        UiNavigationNewController_1.UiNavigationNewController.SimulationPointDownInside(e.BindButtonTag)
+        UiNavigationNewController_1.UiNavigationNewController.SimulationPointDownInside(e.BindButtonTag, e.Id)
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();

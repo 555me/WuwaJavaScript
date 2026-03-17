@@ -16,7 +16,9 @@ const UE = require("ue"),
 class CompositeRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.$Tt = void 0, this.sOe = void 0, this.H0i = void 0, this.dSt = () => {
-            UiManager_1.UiManager.CloseView("CompositeRewardView")
+            UiManager_1.UiManager.CloseView("CompositeRewardView");
+            var e = this.$Tt.GetRewardInfo();
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseCompositeRewardView, e.Id)
         }, this.BYt = e => {
             this.bYt() && this.qYt()
         }, this.j0i = () => {

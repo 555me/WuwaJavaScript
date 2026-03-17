@@ -10,9 +10,18 @@ class FragmentMemoryActivityData extends ActivityData_1.ActivityBaseData {
         return this.EntranceRedDot()
     }
     GetExDataFinishShowState() {
-        var e = ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryActivityById(this.Id).TopicId,
-            e = ModelManager_1.ModelManager.FragmentMemoryModel.GetTopicDataById(e);
-        return !(!e || !e.GetCollectRewardDoneState())
+        var e = ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetAllPhotoMemoryTopic();
+        if (!e) return !1;
+        let t = !0;
+        for (const r of e) {
+            var a = r.Id,
+                a = ModelManager_1.ModelManager.FragmentMemoryModel.GetTopicDataById(a);
+            if (!a || !a.GetCollectRewardDoneState()) {
+                t = !1;
+                break
+            }
+        }
+        return t
     }
     EntranceRedDot() {
         return ModelManager_1.ModelManager.FragmentMemoryModel.GetRedDotState()

@@ -26,7 +26,7 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
     }
     AddMontage(e, t, o) {
         if (this.$Rc) {
-            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(308);
+            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(310);
             var r = this.MorphComponent;
             if (r) {
                 var n = r.GetMontagePathMorphType(o);

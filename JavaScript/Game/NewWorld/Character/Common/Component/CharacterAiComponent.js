@@ -39,7 +39,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
     constructor() {
         super(...arguments), this.vFr = void 0, this.MFr = void 0, this.sxr = void 0, this.DisableAiHandle = void 0, this.EFr = new Map, this.Hte = void 0, this.SFr = void 0, this.yFr = "", this.sW1 = new Map, this.aW1 = !0, this.IFr = !1, this.TFr = void 0, this.LFr = new Array, this.DFr = new Set, this.dbd = new Map, this.jht = !1, this.RFr = !1, this.Mne = 0, this.mRa = !1, this.bJe = () => {
             this.MFr?.OnSkillEnd()
-        }, this.r$u = void 0, this.UFr = void 0, this.Nza = (t, e) => {
+        }, this.CurrentAiBehaviorTree = void 0, this.UFr = void 0, this.Nza = (t, e) => {
             if (this.Fza(t, e)) switch ((0, IVar_1.getVarTypeByIndex)(e.iTs)) {
                 case "Boolean":
                     BlackboardController_1.BlackboardController.SetBooleanValueByEntity(this.Entity.Id, t, e.rTs);
@@ -101,7 +101,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
         let t = 0;
         var e, i = this.Hte.CreatureData,
             o = i.GetPbEntityInitData();
-        i.IsAutoRole() ? (e = i.GetAutoRoleConfig(), t = e ? e.AiId : 0) : o?.ComponentsData && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "AiComponent"))?.AiId && !e.Disabled && (t = e.AiId, e.InitBlackBoard) && i.SetBlackboardsByConfig(e.InitBlackBoard), t ? this.LoadAiConfigs(t) : BehaviorTreeDefines_1.BehaviorTreeDefines.CanUseLevelAiBehaviorTree(this.Entity) ? (this.Ica(), this.qFr()) : this.DisableAi("Ai Config")
+        i.IsAutoRole() ? (e = i.GetAutoRoleConfig(), t = e ? e.AiId : 0) : o?.ComponentsData && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "AiComponent"))?.AiId && !e.Disabled && (t = e.AiId, e.InitBlackBoard) && i.SetBlackboardsByConfig(e.InitBlackBoard), t ? this.LoadAiConfigs(t) : BehaviorTreeDefines_1.BehaviorTreeDefines.CanUseLevelAiBehaviorTree(this.Entity) ? (o = BehaviorTreeDefines_1.BehaviorTreeDefines.GetLevelAiBehaviorTreeAssetPath(this.Entity), this.Ica(), this.ChangeAiBehaviorTree(o), this.TrySetLevelAiController()) : this.DisableAi("Ai Config")
     }
     OnTick(t) {
         if (!this.Hte.CreatureData.GetRemoveState() && this.vFr && this.jht && !this.IFr) {
@@ -150,8 +150,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
         } else CombatLog_1.CombatLog.Info("Ai", this.Entity, "CharacterAiComponent.SetUeController，controller is not TsAiController", ["reason", e])
     }
     BFr() {
-        var t;
-        CombatLog_1.CombatLog.Info("Ai", this.Entity, "CharacterAiComponent.StartUeController"), this.r$u ? this.ChangeAiBehaviorTree(this.r$u) : (t = BehaviorTreeDefines_1.BehaviorTreeDefines.GetLevelAiBehaviorTreeAssetPath(this.Entity)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "开始加载LevelAi行为树", ["PbDataId", this.Mne], ["CreatureId", this.Hte?.CreatureData?.GetCreatureDataId()]), this.ChangeAiBehaviorTree(t)) : this.MFr.AiBase && this.ChangeAiBehaviorTree(this.MFr.AiBase.BehaviorTree), CharacterAiComponent_1.kFr.Start(), this.vFr.OnStart(), ModelManager_1.ModelManager.GameModeModel.IsMulti ? this.UFr && this.FFr(this.UFr) : this.vFr.获取控制权时(), this.LFr.length = 0, CharacterAiComponent_1.kFr.Stop()
+        CombatLog_1.CombatLog.Info("Ai", this.Entity, "CharacterAiComponent.StartUeController"), this.CurrentAiBehaviorTree ? this.ChangeAiBehaviorTree(this.CurrentAiBehaviorTree) : this.MFr.AiBase && this.ChangeAiBehaviorTree(this.MFr.AiBase.BehaviorTree), CharacterAiComponent_1.kFr.Start(), this.vFr.OnStart(), ModelManager_1.ModelManager.GameModeModel.IsMulti ? this.UFr && this.FFr(this.UFr) : this.vFr.获取控制权时(), this.LFr.length = 0, CharacterAiComponent_1.kFr.Stop()
     }
     RestartBehaviorTree() {
         var t;
@@ -163,7 +162,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
     }
     DisableAi(t) {
         var e;
-        this.EFr.has(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 29, "[CharacterAiComponent] 重复使用关闭Ai的Key", ["entity", this.Entity.constructor.name], ["PbDataId", this.Mne], ["Key", t]) : (e = this.DisableAiHandle.Disable(t, this.constructor.name), this.EFr.set(t, e), this.IsEnabled() && (this.IsAiDriver && (e = this.TsAiController.BrainComponent) && (e.StopLogic("PauseAI"), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnAiDisable)), CombatLog_1.CombatLog.Info("Ai", this.Entity, "CharacterAiComponent.SetEnable", ["enabled", !1], ["key", t]), this.sxr = this.Disable("[CharacterAiComponent.DisableAi]"), this.MFr?.SetEnable(!1)))
+        this.EFr.has(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 29, "[CharacterAiComponent] 重复使用关闭Ai的Key", ["entity", this.Entity.constructor.name], ["PbDataId", this.Mne], ["Key", t]) : (e = this.DisableAiHandle.Disable(t, this.constructor.name), this.EFr.set(t, e), this.IsEnabled() && (this.IsAiDriver && (e = this.TsAiController.BrainComponent) && (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeAiDisable), e.StopLogic("PauseAI"), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnAiDisable)), CombatLog_1.CombatLog.Info("Ai", this.Entity, "CharacterAiComponent.SetEnable", ["enabled", !1], ["key", t]), this.sxr = this.Disable("[CharacterAiComponent.DisableAi]"), this.MFr?.SetEnable(!1)))
     }
     AddOrRemoveAiScene(t, e) {
         this.sW1.set(t, e), this.vFr && this.vFr.AiController.AiPerception.AddOrRemoveAiSense(t, e)
@@ -178,7 +177,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
         return this.DisableAiHandle.DumpDisableInfo()
     }
     get IsAiDriver() {
-        return !(!this.TsAiController || !BehaviorTreeDefines_1.BehaviorTreeDefines.CanUseLevelAiBehaviorTree(this.Entity) && !this.MFr?.AiBase)
+        return !(!this.TsAiController || !BehaviorTreeDefines_1.BehaviorTreeDefines.CanUseLevelAiBehaviorTree(this.Entity) && !ControllerHolder_1.ControllerHolder.NpcTimetableController.IsInTimeSchedule(this.Entity) && !this.MFr?.AiBase)
     }
     get HasBrain() {
         return this.IsAiDriver && void 0 !== this.TFr
@@ -198,7 +197,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
     OFr(i) {
         i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 29, "准备加载行为树AI", ["Id", this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", i]), ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.BehaviorTree, t => {
             var e;
-            this.vFr && (t?.IsValid() ? (this.vFr.SetupBehaviorTree(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 29, "开始运行行为树AI", ["Id", this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["TreeName", t.GetName()]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree), this.TFr = this.vFr.BrainComponent, this.TFr?.SetComponentTickEnabled(!1), GlobalData_1.GlobalData.IsPlayInEditor && (e = this.MFr.CharActorComp.Actor.TsCharacterDebugComponent) && (e.BehaviorTree = t), this.jht) && this.wFr(), this.dbd.clear()) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "加载行为树AI资源失败", ["PbDataId", this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]))
+            this.vFr && (t?.IsValid() ? (this.vFr.SetupBehaviorTree(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 29, "开始运行行为树AI", ["Id", this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["TreeName", t.GetName()]), this.TFr = this.vFr.BrainComponent, this.TFr?.SetComponentTickEnabled(!1), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree), GlobalData_1.GlobalData.IsPlayInEditor && (e = this.MFr.CharActorComp.Actor.TsCharacterDebugComponent) && (e.BehaviorTree = t), this.jht) && this.wFr(), this.dbd.clear()) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "加载行为树AI资源失败", ["PbDataId", this.MFr.CharActorComp.CreatureData.GetPbDataId()], ["Path", i]))
         }))
     }
     wFr() {
@@ -235,7 +234,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
             o && i.ChangeHatred(o.Id, 0, r.Z8n)
         }
     }
-    qFr() {
+    TrySetLevelAiController() {
         const i = this.Hte.Actor.GetController();
         ResourceSystem_1.ResourceSystem.LoadAsync(DEFAULT_LEVELAI_AIC_PATH, UE.Class, t => {
             if (t?.IsValid())
@@ -245,7 +244,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
                     var t = ActorSystem_1.ActorSystem.Get(t, this.Hte.ActorTransform, void 0),
                         e = (t.SetActorTickEnabled(!1), t.K2_GetComponentsByClass(UE.ActorComponent.StaticClass()));
                     for (let t = 0; t < e.Num(); t++) e.Get(t).SetComponentTickEnabled(!1);
-                    ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(t, this.Hte.Owner, 2, "CharacterAiComponent.LoadAndRunLevelAiBehaviorTree", void 0, 2, 2, 2, !1), this.PFr(t, "加载LevelAi行为树"), this.EFr.has("Ai Config") && this.EnableAi("Ai Config")
+                    ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(t, this.Hte.Owner, 2, "CharacterAiComponent.TrySetLevelAiController", void 0, 2, 2, 2, !1), this.PFr(t, "加载LevelAi控制器"), this.EFr.has("Ai Config") && this.EnableAi("Ai Config")
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 29, "配置的AI控制器不是TsAiController", ["Path", DEFAULT_LEVELAI_AIC_PATH])
         })
     }
@@ -288,10 +287,10 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
         return !1
     }
     ChangeAiBehaviorTree(t) {
-        t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "切换AI行为树", ["Id", this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", t]), this.r$u = t, this.TsAiController) && this.OFr(t)
+        t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "切换AI行为树", ["Id", this.MFr?.CharActorComp?.CreatureData.GetPbDataId()], ["Path", t]), this.CurrentAiBehaviorTree = t, this.TsAiController) && this.OFr(t)
     }
     ResetAiBehaviorTree() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "重置AI行为树", ["Id", this.MFr?.CharActorComp?.CreatureData.GetPbDataId()]), this.r$u = void 0, this.TsAiController && this.BFr()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "重置AI行为树", ["Id", this.MFr?.CharActorComp?.CreatureData.GetPbDataId()]), this.CurrentAiBehaviorTree = void 0, this.TsAiController && this.BFr()
     }
     ResetRandomNodes(e, i) {
         var o = this.TFr;

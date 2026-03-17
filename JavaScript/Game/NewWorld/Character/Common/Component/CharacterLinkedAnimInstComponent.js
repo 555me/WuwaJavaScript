@@ -21,7 +21,7 @@ let CharacterLinkedAnimInstComponent = class CharacterLinkedAnimInstComponent ex
         super(...arguments), this.ActorComp = void 0, this.AnimComp = void 0, this.CurrentActivate = 0
     }
     static get Dependencies() {
-        return [3, 217, 188]
+        return [3, 218, 188]
     }
     OnStart() {
         return this.ActorComp = this.Entity.GetComponent(3), this.AnimComp = this.Entity.GetComponent(188), !0

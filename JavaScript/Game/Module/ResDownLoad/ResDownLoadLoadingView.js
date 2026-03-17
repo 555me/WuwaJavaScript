@@ -38,7 +38,7 @@ class ResDownLoadLoadingView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResDownLoadStateRefresh, this.AF1)
     }
     OnStart() {
-        this.Og(), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+        ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency(), this.Og(), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
             this.Og()
         }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
@@ -51,17 +51,15 @@ class ResDownLoadLoadingView extends UiViewBase_1.UiViewBase {
         this.GetText(2).SetText(i + t + e)
     }
     Og() {
-        var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-        let i = void 0;
-        i = (1 === e ? VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4) : VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3)).GetDownLoadProgress(), this.U51 = i[2], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "DownLoadText_Downing");
-        var e = Number(i[1]) / Number(i[2]),
-            t = HotFixManager_1.HotFixManager.ByteConverter(i[3]) + "/s ",
-            r = "(" + HotFixManager_1.HotFixManager.ByteConverter(i[1]) + "/" + HotFixManager_1.HotFixManager.ByteConverter(i[2]) + ") ",
-            e = (this.GetTexture(0).SetFillAmount(e), (100 * e).toFixed(2).replace(/\.?0+$/, "") + "%");
-        this.GetText(2).SetText(t + r + e)
+        var e = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5).GetDownLoadProgress(),
+            i = (this.U51 = e[2], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "DownLoadText_Downing"), Number(e[1]) / Number(e[2])),
+            t = HotFixManager_1.HotFixManager.ByteConverter(e[3]) + "/s ",
+            e = "(" + HotFixManager_1.HotFixManager.ByteConverter(e[1]) + "/" + HotFixManager_1.HotFixManager.ByteConverter(e[2]) + ") ",
+            i = (this.GetTexture(0).SetFillAmount(i), (100 * i).toFixed(2).replace(/\.?0+$/, "") + "%");
+        this.GetText(2).SetText(t + e + i)
     }
     OnBeforeDestroy() {
-        this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
+        this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0), ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency()
     }
 }
 exports.ResDownLoadLoadingView = ResDownLoadLoadingView;

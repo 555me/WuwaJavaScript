@@ -38,7 +38,7 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
     }
     CheckCondition(t) {
         var e = this.h7o,
-            l = t?.GetComponent(208);
+            l = t?.GetComponent(209);
         if (!l) return !1;
         var r = e.ExistTagsCondition.GameplayTags,
             i = r.Num();

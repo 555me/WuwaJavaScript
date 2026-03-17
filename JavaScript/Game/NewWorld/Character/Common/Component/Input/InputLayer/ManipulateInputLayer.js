@@ -16,7 +16,7 @@ class ManipulateInputLayer extends InputLayer_1.InputLayer {
     }
     Init(t) {
         t = t.Entity;
-        this.Lie = t.GetComponent(205), this.cBe = t.GetComponent(43)
+        this.Lie = t.GetComponent(206), this.cBe = t.GetComponent(43)
     }
     Clear() {
         this.Lie = void 0, this.cBe = void 0

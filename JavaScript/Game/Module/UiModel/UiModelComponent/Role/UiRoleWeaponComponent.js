@@ -67,7 +67,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
         }
         for (let e = 0; e < this.TBr; e++) {
             var s = this.IBr[e].Model;
-            s.CheckGetComponent(22)?.SetWeaponData(this.yBr), s.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, () => {
+            s.CheckGetComponent(24)?.SetWeaponData(this.yBr), s.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, () => {
                 this.Apm(e)
             })
         }
@@ -107,7 +107,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     }
     RefreshWeaponDa() {
         var e = this.yBr.GetBreachLevel();
-        for (const t of this.IBr)(t.Model?.CheckGetComponent(23))?.RefreshWeaponBreachDa(e, this.yBr.GetRoleId())
+        for (const t of this.IBr)(t.Model?.CheckGetComponent(25))?.RefreshWeaponBreachDa(e, this.yBr.GetRoleId())
     }
     AttachWeaponToRole() {
         if (2 === this.ywr.GetModelLoadState()) {
@@ -154,5 +154,5 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
         return this.TBr
     }
 };
-UiRoleWeaponComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(17)], UiRoleWeaponComponent), exports.UiRoleWeaponComponent = UiRoleWeaponComponent;
+UiRoleWeaponComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(19)], UiRoleWeaponComponent), exports.UiRoleWeaponComponent = UiRoleWeaponComponent;
 //# sourceMappingURL=UiRoleWeaponComponent.js.map

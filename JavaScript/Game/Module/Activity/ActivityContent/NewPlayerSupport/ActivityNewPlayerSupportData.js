@@ -14,13 +14,13 @@ const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTex
     ActivityNewPlayerSupportTaskData_1 = require("./ActivityNewPlayerSupportTaskData");
 class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.qkt = [], this.UOt = !1, this.Yig = !1, this.HaveFinishCarnivalRole = 0, this.lVl = (e, t) => e.Id - t.Id
+        super(...arguments), this.qkt = [], this.UOt = !1, this.zig = !1, this.HaveFinishCarnivalRole = 0, this.lVl = (e, t) => e.Id - t.Id
     }
     get AlreadyStartView() {
-        return this.Yig
+        return this.zig
     }
     set AlreadyStartView(e) {
-        this.Yig = e
+        this.zig = e
     }
     get IsActivityFirstShow() {
         return this.UOt
@@ -35,21 +35,21 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
         this.UOt = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityNewPlayerSupportFirstShow) ?? !1
     }
     PhraseEx(e) {
-        e = e.NCf;
-        e && (this.Hqf(e.YLf), this.jqf(e.nAu), this.$qf(e.nRf, e.h_g), this.HaveFinishCarnivalRole = e.aVg, this.eJf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportInfoUpdate))
+        e = e.hpf;
+        e && (this.jqf(e.zLf), this.$qf(e.nAu), this.Wqf(e.sRf, e.l_g), this.HaveFinishCarnivalRole = e.c6g, this.tJf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportInfoUpdate))
     }
-    $qf(e, t) {
+    Wqf(e, t) {
         RoleUtils_1.RoleUtils.IsTrialRole(e) && ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(e, t)
     }
-    Hqf(e) {
+    jqf(e) {
         var t, r, a = [],
             i = new Set;
         for (const n of e) {
             a.push({
-                TrialRoleId: n.HCf,
+                TrialRoleId: n._pf,
                 IsUnlocked: !0
             });
-            var o = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(n.HCf);
+            var o = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(n._pf);
             i.add(o)
         }
         for ([t, r] of ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleAllConfigByType(2)) i.has(t) || a.push({
@@ -58,10 +58,10 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
         });
         ModelManager_1.ModelManager.TrialRoleModel.AddTrialRoles(a)
     }
-    jqf(e) {
+    $qf(e) {
         this.qkt = [], this.UpdateTaskData(e)
     }
-    Wqf(e) {
+    Qqf(e) {
         let t = this.GetTaskData(e);
         return t || (t = new ActivityNewPlayerSupportTaskData_1.ActivityNewPlayerSupportTaskData(e), this.qkt.push(t)), t
     }
@@ -88,7 +88,7 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
     }
     UpdateTaskData(e) {
         for (const t of e) {
-            const e = this.Wqf(t.s5n);
+            const e = this.Qqf(t.s5n);
             e.Refresh(t)
         }
     }
@@ -128,7 +128,7 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
     SaveTrailRoleEntranceRedDot(e) {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.NewPlayerSupportTrialRoleEntranceRedDot, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportEntranceRedDotUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
-    eJf() {
+    tJf() {
         void 0 === LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityNewPlayerSupportFirstShow) && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityNewPlayerSupportFirstShow, !0)
     }
     RecordActivityFirstShow() {

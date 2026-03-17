@@ -44,7 +44,7 @@ const UE = require("ue"),
     WATER_TRACE_HEIGHT = 200;
 let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Wpo = 0, this.j8 = 0, this.Ehh = 0, this.dFe = 0, this.fie = Protocol_1.Aki.Protocol.kks.Proto_Monster, this.QQr = 0, this.XQr = Protocol_1.Aki.Protocol.rLs.Proto_OldEntity, this.E0 = 0, this.$Qr = void 0, this.zZa = !1, this.JZa = void 0, this.irl = void 0, this.rrl = void 0, this.nGl = 0, this.BIl = 0, this.mNc = 0, this.fNc = 0, this.YQr = 0, this.JQr = 0, this.zQr = 0, this.ZQr = 0, this.eXr = void 0, this.Yre = void 0, this.tXr = new Array, this.mQt = new Set, this.yne = !1, this.n8g = !1, this.ActorVisible = !1, this.iXr = !1, this.LivingStatus = void 0, this.oXr = 0, this.EntityCommonTags = new Set, this.RelationId = 0, this.PbRelationMatchCfgIndex = -1, this.ControllerId = 0, this.PbDynAttachEntityConfigId = 0, this.PbDynAttachEntityActorKey = "", this.PbDynAttachRefActorKey = "", this.PbDynAttachRelPos = Vector_1.Vector.Create(), this.PbDynAttachRelRot = Rotator_1.Rotator.Create(), this.IsShowingHandFx = !1, this.AutonomousId = 0, this.nxl = 0, this.OccupiedGridInfo = new Map, this.DynamicGridInfo = [], this.BoardCanMove = !0, this.rXr = 0, this.nXr = void 0, this.sXr = "", this.aXr = 0, this.qne = void 0, this.hXr = void 0, this.lXr = 0, this.PIl = void 0, this._Xr = void 0, this.ou = !1, this.uXr = void 0, this.PbInRangeEntityCreatureDataIds = void 0, this.PbInRangePlayerIds = void 0, this.PbSceneItemAttributeIds = void 0, this.PbPullingFoundationEntityId = void 0, this.PbSceneAiEnabled = !1, this.PbPatrolInfoPb = void 0, this.PbAnimalInitialPartIds = void 0, this.PbCombinePartInfoList = void 0, this.PbCombineTargetServerId = void 0, this.PbHookLockPointDisabled = !1, this.PbHackingEntities = [], this.PbHackedByEntities = void 0, this.PbGravityFlipDirection = void 0, this.PbMoveSplineId = 0, this.PbMoveSplineConfig = void 0, this.PbMoveSplineSceneItemRuntimeData = void 0, this.PbMoveToPointConfig = void 0, this.ZS1 = 1, this.eM1 = 0, this.SpawnedEntityInfos = [], this.TemplateSpawnerType = Protocol_1.Aki.Protocol.TS1.Proto_TemplateDefault, this.HoldHandTargetEntityId = 0, this.HoldHandType = 0, this.HoldHandIsFollow = !1, this.HonamiStoryItemInfo = void 0, this.HonamiStoryLevel = 0, this.RbBlockInfo = void 0, this.RbFloorInfo = void 0, this.RbItemInfo = void 0, this.PlayerFollowersInfo = void 0, this.FollowerInfo = void 0, this.MotorOutlookInfo = void 0, this.ExhibitionItemId = 0, this.FurnitureSlotId = 0, this.FurnitureId = 0, this.HuluSkinId = 0, this.wDe = 0, this.vH = 0, this.mXr = !1, this.dXr = void 0, this.d7a = void 0, this.CXr = !1, this.gXr = "", this.ger = void 0, this.AUf = 0n, this.fXr = 0, this.pXr = void 0, this.vXr = !1, this.MXr = void 0, this.EXr = void 0, this.SXr = void 0, this.t4r = void 0, this.ComponentDataMap = new Map, this.GIc = [], this.yXr = !1, this.Dne = !1, this.IXr = void 0, this.IsConcealed = !1, this.IsPreAwakeEntity = !1, this.SummonType = Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeDefault, this.SummonCfgId = 0, this.TXr = void 0, this.sd1 = !1, this.LXr = 0, this.NJm = new Array, this.RXr = new Array, this.ehm = 0, this.UXr = new Array, this.xRn = new Map, this.ComponentsKey = 0n, this.xm1 = void 0, this.Um1 = void 0, this.Dm1 = void 0, this.TrapAuxiliaryConfigIds = void 0, this.ad1 = () => {
+        super(...arguments), this.Wpo = 0, this.j8 = 0, this.Ehh = 0, this.dFe = 0, this.fie = Protocol_1.Aki.Protocol.kks.Proto_Monster, this.QQr = 0, this.XQr = Protocol_1.Aki.Protocol.rLs.Proto_OldEntity, this.E0 = 0, this.$Qr = void 0, this.zZa = !1, this.JZa = void 0, this.irl = void 0, this.rrl = void 0, this.nGl = 0, this.BIl = 0, this.mNc = 0, this.fNc = 0, this.YQr = 0, this.JQr = 0, this.zQr = 0, this.ZQr = 0, this.eXr = void 0, this.Yre = void 0, this.tXr = new Array, this.mQt = new Set, this.yne = !1, this.IVg = !1, this.ActorVisible = !1, this.iXr = !1, this.LivingStatus = void 0, this.oXr = 0, this.EntityCommonTags = new Set, this.RelationId = 0, this.PbRelationMatchCfgIndex = -1, this.ControllerId = 0, this.PbDynAttachEntityConfigId = 0, this.PbDynAttachEntityActorKey = "", this.PbDynAttachRefActorKey = "", this.PbDynAttachRelPos = Vector_1.Vector.Create(), this.PbDynAttachRelRot = Rotator_1.Rotator.Create(), this.IsShowingHandFx = !1, this.AutonomousId = 0, this.nxl = 0, this.OccupiedGridInfo = new Map, this.DynamicGridInfo = [], this.BoardCanMove = !0, this.rXr = 0, this.nXr = void 0, this.sXr = "", this.aXr = 0, this.qne = void 0, this.hXr = void 0, this.lXr = 0, this.PIl = void 0, this._Xr = void 0, this.ou = !1, this.uXr = void 0, this.PbInRangeEntityCreatureDataIds = void 0, this.PbInRangePlayerIds = void 0, this.PbSceneItemAttributeIds = void 0, this.PbPullingFoundationEntityId = void 0, this.PbSceneAiEnabled = !1, this.PbPatrolInfoPb = void 0, this.PbAnimalInitialPartIds = void 0, this.PbCombinePartInfoList = void 0, this.PbCombineTargetServerId = void 0, this.PbHookLockPointDisabled = !1, this.PbHackingEntities = [], this.PbHackedByEntities = void 0, this.PbGravityFlipDirection = void 0, this.PbMoveSplineId = 0, this.PbMoveSplineConfig = void 0, this.PbMoveSplineSceneItemRuntimeData = void 0, this.PbMoveToPointConfig = void 0, this.ZS1 = 1, this.eM1 = 0, this.SpawnedEntityInfos = [], this.TemplateSpawnerType = Protocol_1.Aki.Protocol.TS1.Proto_TemplateDefault, this.HoldHandTargetEntityId = 0, this.HoldHandType = 0, this.HoldHandIsFollow = !1, this.HonamiStoryItemInfo = void 0, this.HonamiStoryLevel = 0, this.RbBlockInfo = void 0, this.RbFloorInfo = void 0, this.RbItemInfo = void 0, this.PlayerFollowersInfo = void 0, this.FollowerInfo = void 0, this.MotorOutlookInfo = void 0, this.ExhibitionItemId = 0, this.FurnitureSlotId = 0, this.FurnitureId = 0, this.HuluSkinId = 0, this.wDe = 0, this.vH = 0, this.mXr = !1, this.dXr = void 0, this.d7a = void 0, this.CXr = !1, this.gXr = "", this.ger = void 0, this.DUf = 0n, this.fXr = 0, this.pXr = void 0, this.vXr = !1, this.MXr = void 0, this.EXr = void 0, this.SXr = void 0, this.t4r = void 0, this.ComponentDataMap = new Map, this.GIc = [], this.yXr = !1, this.Dne = !1, this.IXr = void 0, this.IsConcealed = !1, this.IsPreAwakeEntity = !1, this.SummonType = Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeDefault, this.SummonCfgId = 0, this.TXr = void 0, this.sd1 = !1, this.LXr = 0, this.NJm = new Array, this.RXr = new Array, this.ehm = 0, this.UXr = new Array, this.xRn = new Map, this.ComponentsKey = 0n, this.xm1 = void 0, this.Um1 = void 0, this.Dm1 = void 0, this.TrapAuxiliaryConfigIds = void 0, this.ad1 = () => {
             var t = ModelManager_1.ModelManager.TraceElementModel.GetTraceTypeElement(UE.TraceSphereElement.StaticClass(), QueryTypeDefine_1.KuroTraceTypeQuery.IkGround, GlobalData_1.GlobalData.World),
                 i = (t.Radius = IK_GROUND_TRACE_RADIUS, this.GetPbLocation());
             if (ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation.DeepCopy(i), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.DeepCopy(i), MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.PIl), MathUtils_1.MathUtils.CommonTempVector.Normalize(), MathUtils_1.MathUtils.CommonTempVector.MultiplyEqual(IK_GROUND_TRACE_HEIGHT), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.AdditionEqual(MathUtils_1.MathUtils.CommonTempVector), TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t, ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation), TraceElementCommon_1.TraceElementCommon.SphereTrace(t, PROFILE_IK_GROUND_TRACE)) {
@@ -88,7 +88,7 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
         return this.gXr
     }
     get MotorContextId() {
-        return this.AUf
+        return this.DUf
     }
     get LiftFloor() {
         return this.fXr
@@ -408,10 +408,10 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
         return (!this.pXr || !this.vXr) && this.yne
     }
     SetVisible(t) {
-        (this.yne = t) && (this.n8g = !1)
+        (this.yne = t) && (this.IVg = !1)
     }
     IsDisableByServer() {
-        return this.n8g
+        return this.IVg
     }
     GetComponentKey() {
         return this.AXr
@@ -559,13 +559,13 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
             if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[CreatureData.SetPbDataByProtocol] 实体的BaseInfoComponent空。", ["EntityConfigType", this.XQr], ["PbDataId", this.wDe]), !1;
             e.Category?.EntityPlotBindingType && this.AddPublicTags(e.Category.EntityPlotBindingType)
         }
-        this.SetEntityType(i.zHn), this.SetSubEntityType(i.oys), this.SetPlayerId(i.W5n), this.yne = i.rVn, this.n8g = i.MVg, this.LivingStatus = i.JEs, this.PIl = i.ZE_;
+        this.SetEntityType(i.zHn), this.SetSubEntityType(i.oys), this.SetPlayerId(i.W5n), this.yne = i.rVn, this.IVg = i.b6g, this.LivingStatus = i.JEs, this.PIl = i.ZE_;
         e = i.l8n;
-        return this.SetLocation(e), this.sd1 = i.gu1, this.SetRotation(i._8n), this.SetDurabilityValue(i.ZEs), this.qne = t.YEs, this.hXr = t.tys, this.lXr = t.eys, "number" == typeof t.nys && (this._Xr = t.nys), this.wXr(i.zEs), this.dNg(i), 0 < i.rCc && (this.mNc = i.rCc), 0 < i.iCc && (this.fNc = i.iCc), this.ActorVisible = i.oVn, !0
+        return this.SetLocation(e), this.sd1 = i.gu1, this.SetRotation(i._8n), this.SetDurabilityValue(i.ZEs), this.qne = t.YEs, this.hXr = t.tys, this.lXr = t.eys, "number" == typeof t.nys && (this._Xr = t.nys), this.wXr(i.zEs), this.QNg(i), 0 < i.rCc && (this.mNc = i.rCc), 0 < i.iCc && (this.fNc = i.iCc), this.ActorVisible = i.oVn, !0
     }
-    dNg(t) {
+    QNg(t) {
         var i;
-        0 < t.eI_ ? (i = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinData(t.eI_), this.nGl = i?.GetRoleMeshId() ?? 0, this.BIl = t.eI_) : this.GetEntityType() === Protocol_1.Aki.Protocol.kks.HI_ ? "Motorcycle" === this.GetBaseInfo()?.Category.VehicleType && this.MotorOutlookInfo?.Ivg && (i = MotorFrameById_1.configMotorFrameById.GetConfig(this.MotorOutlookInfo.Ivg), this.nGl = i?.ModelId ?? 0, this.BIl = this.MotorOutlookInfo.Ivg, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 6, "Motor Outlook Frame Equipped", ["SkinId", this.BIl], ["SkinModelId", this.nGl]) : (this.nGl = 0, this.BIl = 0)
+        0 < t.eI_ ? (i = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinData(t.eI_), this.nGl = i?.GetRoleMeshId() ?? 0, this.BIl = t.eI_) : this.GetEntityType() === Protocol_1.Aki.Protocol.kks.HI_ ? "Motorcycle" === this.GetBaseInfo()?.Category.VehicleType && this.MotorOutlookInfo?.bvg && (i = MotorFrameById_1.configMotorFrameById.GetConfig(this.MotorOutlookInfo.bvg), this.nGl = i?.ModelId ?? 0, this.BIl = this.MotorOutlookInfo.bvg, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 6, "Motor Outlook Frame Equipped", ["SkinId", this.BIl], ["SkinModelId", this.nGl]) : (this.nGl = 0, this.BIl = 0)
     }
     wXr(t) {
         this.ComponentDataMap.clear();
@@ -714,22 +714,22 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
                 case "o8m":
                     this.FollowerInfo = C.o8m;
                     break;
-                case "mAf":
-                    u = C.mAf;
-                    this.AUf = u ? MathUtils_1.MathUtils.LongToBigInt(u.fAf) : 0n;
+                case "SAf":
+                    u = C.SAf;
+                    this.DUf = u ? MathUtils_1.MathUtils.LongToBigInt(u.MAf) : 0n;
                     break;
-                case "Mpf":
-                    this.MotorOutlookInfo = C.Mpf;
+                case "qpf":
+                    this.MotorOutlookInfo = C.qpf;
                     break;
-                case "t_g":
-                    this.ExhibitionItemId = C.t_g.L8n;
+                case "o_g":
+                    this.ExhibitionItemId = C.o_g.L8n;
                     break;
                 case "tI_":
                     this.SummonCfgId = C.tI_.UKn;
                     break;
-                case "hPg":
-                    var d = C.hPg;
-                    d && (this.FurnitureId = d.lPg, this.FurnitureSlotId = d.T4d)
+                case "mPg":
+                    var d = C.mPg;
+                    d && (this.FurnitureId = d.fPg, this.FurnitureSlotId = d.T4d)
             }
         }
     }
@@ -813,7 +813,7 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
     RequestPosAbnormal() {
         this.mXr = !0;
         var t = Protocol_1.Aki.Protocol.kes.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Wpo), t.JWn = !0, Net_1.Net.Call(27581, t, () => {})
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Wpo), t.JWn = !0, Net_1.Net.Call(19108, t, () => {})
     }
     IsRealMonster() {
         var t = this.fie === Protocol_1.Aki.Protocol.kks.Proto_Monster,

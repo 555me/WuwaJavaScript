@@ -57,10 +57,10 @@ const cpp_1 = require("cpp"),
 class WorldController extends ControllerBase_1.ControllerBase {
     static OnInit() {
         var e;
-        return ModelManager_1.ModelManager.WorldModel.CurrentSchedulerDelta = MAX_DELTA, GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetMaximumFrameRate(e)), PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged, this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode, this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), Net_1.Net.Register(28651, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1"), this.qpr = TimerSystem_1.GameplayTimerSystem.Forever(this.Gpr, 18e5, 1, void 0, "WorldController.OnInit.MemoryGcCheck", !1), this.LTl = TimerSystem_1.GameplayTimerSystem.Forever(this.RTl, 5e3), !0
+        return ModelManager_1.ModelManager.WorldModel.CurrentSchedulerDelta = MAX_DELTA, GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetMaximumFrameRate(e)), PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged, this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode, this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), Net_1.Net.Register(20476, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1"), this.qpr = TimerSystem_1.GameplayTimerSystem.Forever(this.Gpr, 18e5, 1, void 0, "WorldController.OnInit.MemoryGcCheck", !1), this.LTl = TimerSystem_1.GameplayTimerSystem.Forever(this.RTl, 5e3), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged, this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode, this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), Net_1.Net.UnRegister(28651), ModelManager_1.ModelManager.WorldModel.ControlPlayerLastLocation = void 0, this.LTl && (TimerSystem_1.GameplayTimerSystem.Remove(this.LTl), this.LTl = void 0), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged, this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode, this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), Net_1.Net.UnRegister(20476), ModelManager_1.ModelManager.WorldModel.ControlPlayerLastLocation = void 0, this.LTl && (TimerSystem_1.GameplayTimerSystem.Remove(this.LTl), this.LTl = void 0), !0
     }
     static moh() {
         LoadModeManager_1.LoadModeManager.IsLoadModeInGameOrForceInGame() && (this.Kpr ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.MaxLoadingStreamingCells 1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.MaxLoadingStreamingCells 4"))
@@ -143,10 +143,10 @@ class WorldController extends ControllerBase_1.ControllerBase {
     static Fpr(e) {
         var t = e.Entity,
             r = e.GetEntityType();
-        (r !== Protocol_1.Aki.Protocol.kks.Proto_Monster && r !== Protocol_1.Aki.Protocol.kks.HI_ || t.GetComponent(235)) && (e = e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() || r === Protocol_1.Aki.Protocol.kks.Proto_Npc, r = (r = t.GetComponent(169)) ? r.HasMoveAuthority() : e, t.GetComponent(1).SetAutonomous(e, r))
+        (r !== Protocol_1.Aki.Protocol.kks.Proto_Monster && r !== Protocol_1.Aki.Protocol.kks.HI_ || t.GetComponent(236)) && (e = e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() || r === Protocol_1.Aki.Protocol.kks.Proto_Npc, r = (r = t.GetComponent(169)) ? r.HasMoveAuthority() : e, t.GetComponent(1).SetAutonomous(e, r))
     }
     static SetActorGravityDirection(e, t) {
-        t && (e = e.GetInitGravityDirection()) && (t = (t = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity)?.GetComponent(48) ?? t?.GetComponent(249)) && t.SetGravityDirect(e)
+        t && (e = e.GetInitGravityDirection()) && (t = (t = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity)?.GetComponent(48) ?? t?.GetComponent(250)) && t.SetGravityDirect(e)
     }
     static SetActorLocationAndRotation(e, t) {
         var r;
@@ -241,8 +241,8 @@ class WorldController extends ControllerBase_1.ControllerBase {
         }
     }
     static RequestToNearestTeleport() {
-        Net_1.Net.Call(28285, Protocol_1.Aki.Protocol.ECs.create(), e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21146)
+        Net_1.Net.Call(23274, Protocol_1.Aki.Protocol.ECs.create(), e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21136)
         })
     }
     static GetEntitiesInRangeWithLocation(t, r, o, i, e) {
@@ -329,16 +329,16 @@ class WorldController extends ControllerBase_1.ControllerBase {
         return !this.C8l && !this.g8l
     }
     static Fbl(e) {
-        return this.p8l++, !(this.p8l < this.CheckRateMax || (this.p8l = 0, Math.abs(e.X - this.Gbl.X) < this.OriginNeedChangeMax && Math.abs(e.Y - this.Gbl.Y) < this.OriginNeedChangeMax && Math.abs(e.Z - this.Gbl.Z) < this.OriginNeedChangeMax) || this.mTl === Time_1.Time.Frame || ModelManager_1.ModelManager.PlotModel?.IsInPlot || !UiManager_1.UiManager.IsViewOpen("BattleView") || FormationDataController_1.FormationDataController.GlobalIsInFight || (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(217))) || e.HasTag(-1371021686) || e.HasTag(1491611589) || e.HasTag(504239013))
+        return this.p8l++, !(this.p8l < this.CheckRateMax || (this.p8l = 0, Math.abs(e.X - this.Gbl.X) < this.OriginNeedChangeMax && Math.abs(e.Y - this.Gbl.Y) < this.OriginNeedChangeMax && Math.abs(e.Z - this.Gbl.Z) < this.OriginNeedChangeMax) || this.mTl === Time_1.Time.Frame || ModelManager_1.ModelManager.PlotModel?.IsInPlot || !UiManager_1.UiManager.IsViewOpen("BattleView") || FormationDataController_1.FormationDataController.GlobalIsInFight || (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(218))) || e.HasTag(-1371021686) || e.HasTag(1491611589) || e.HasTag(504239013))
     }
     static SetEnableZAxisOffset(e, t) {
         var r;
-        this.H6g !== e && (r = Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()) && (this.H6g = e, this.kbl(t, r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 61, "SetEnableZAxisOffset", ["enable", e], ["reason", t])
+        this.hHg !== e && (r = Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()) && (this.hHg = e, this.kbl(t, r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 61, "SetEnableZAxisOffset", ["enable", e], ["reason", t])
     }
     static kbl(e, t) {
         this.mTl !== Time_1.Time.Frame && (this.Obl.DeepCopy(this.Gbl), this.mTl = Time_1.Time.Frame);
         var r = new UE.VectorDouble;
-        r.X = Math.trunc(t.X), r.Y = Math.trunc(t.Y), r.Z = this.H6g ? Math.trunc(t.Z) : 0, this.Gbl.X = r.X, this.Gbl.Y = r.Y, this.Gbl.Z = r.Z, this.EnableWorldOrigin ? (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldOrigin(GlobalData_1.GlobalData.World, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "SetWorldOrigin", ["Origin", r], ["reason", e]), TimerSystem_1.GameplayTimerSystem.Next(() => {
+        r.X = Math.trunc(t.X), r.Y = Math.trunc(t.Y), r.Z = this.hHg ? Math.trunc(t.Z) : 0, this.Gbl.X = r.X, this.Gbl.Y = r.Y, this.Gbl.Z = r.Z, this.EnableWorldOrigin ? (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldOrigin(GlobalData_1.GlobalData.World, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "SetWorldOrigin", ["Origin", r], ["reason", e]), TimerSystem_1.GameplayTimerSystem.Next(() => {
             UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1")
         })) : Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "SetWorldOriginIgnore")
     }
@@ -379,5 +379,5 @@ exports.WorldController = WorldController, (_a = WorldController).Kpr = !1, Worl
             t.IsMyRole() || (e = t.EntityHandle?.Entity?.GetComponent(3)?.Actor) && cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(e)
         }
     }
-}, WorldController.Gbl = Vector_1.Vector.Create(0, 0, 0), WorldController.Obl = Vector_1.Vector.Create(0, 0, 0), WorldController.mTl = 0, WorldController.EnableWorldOrigin = !0, WorldController.EnableWorldOriginLoadingCheck = !0, WorldController.EnableWorldOriginTickCheck = !0, WorldController.OriginNeedChangeMax = 25e4, WorldController.CheckRateMax = 30, WorldController.p8l = 0, WorldController.C8l = !1, WorldController.g8l = !1, WorldController.qbl = Vector_1.Vector.Create(0, 0, 0), WorldController.Y5_ = void 0, WorldController.X5_ = 0, WorldController.J5_ = 10, WorldController.H6g = !0;
+}, WorldController.Gbl = Vector_1.Vector.Create(0, 0, 0), WorldController.Obl = Vector_1.Vector.Create(0, 0, 0), WorldController.mTl = 0, WorldController.EnableWorldOrigin = !0, WorldController.EnableWorldOriginLoadingCheck = !0, WorldController.EnableWorldOriginTickCheck = !0, WorldController.OriginNeedChangeMax = 25e4, WorldController.CheckRateMax = 30, WorldController.p8l = 0, WorldController.C8l = !1, WorldController.g8l = !1, WorldController.qbl = Vector_1.Vector.Create(0, 0, 0), WorldController.Y5_ = void 0, WorldController.X5_ = 0, WorldController.J5_ = 10, WorldController.hHg = !0;
 //# sourceMappingURL=WorldController.js.map

@@ -9,24 +9,24 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     GuessJokerActionBase_1 = require("./GuessJokerActionBase");
 class GuessJokerPlotAction extends GuessJokerActionBase_1.GuessJokerActionBase {
     constructor(e, t, i) {
-        super(), this.vZ1 = void 0, this.gDg = void 0, this.vMg = void 0, this.sZh = void 0, this.H2f = void 0, this.yMg = !1, this.SMg = 0, this.sZh = t, this.H2f = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerPlotAction constructor", ["timing", t], ["playerType", e]);
+        super(), this.vZ1 = void 0, this.MDg = void 0, this.yMg = void 0, this.sZh = void 0, this.j2f = void 0, this.SMg = !1, this.MMg = 0, this.sZh = t, this.j2f = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerPlotAction constructor", ["timing", t], ["playerType", e]);
         var s = GuessJokerUtils_1.GuessJokerUtils.GetPlotConfig(e, t, i);
         if (s) {
             var o = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiPlotConfig(e, t, i);
             if (o) {
                 let e = void 0;
                 var r = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(s.FlowListName, s.FlowId, s.StateId);
-                (e = r && (r = r.find(e => "ShowTalk" === e.Name)) && "Talk" === (r = r.Params.TalkItems[0]).Type ? r : e) ? (this.vZ1 = e, this.gDg = s, this.vMg = o) : this.Done = !0
+                (e = r && (r = r.find(e => "ShowTalk" === e.Name)) && "Talk" === (r = r.Params.TalkItems[0]).Type ? r : e) ? (this.vZ1 = e, this.MDg = s, this.yMg = o) : this.Done = !0
             } else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerPlotAction Fail：AiPlotConfig is undefined", ["playerType", e], ["timing", t]), this.Done = !0
         } else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerPlotAction Fail：PlotConfig is undefined", ["playerType", e], ["timing", t], ["extraParam", i]), this.Done = !0
     }
     OnStart() {
-        this.vZ1 ? 0 < this.DelayTime ? (this.yMg = !0, this.SMg = 0) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetLastUsedPlotId(this.AiPlotId, this.PlotId), this.MMg()) : this.Done = !0
+        this.vZ1 ? 0 < this.DelayTime ? (this.SMg = !0, this.MMg = 0) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetLastUsedPlotId(this.AiPlotId, this.PlotId), this.EMg()) : this.Done = !0
     }
     OnTick(e) {
-        this.yMg && (this.SMg += e, this.SMg >= this.DelayTime) && (this.yMg = !1, this.SMg = 0, ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetLastUsedPlotId(this.AiPlotId, this.PlotId), this.MMg())
+        this.SMg && (this.MMg += e, this.MMg >= this.DelayTime) && (this.SMg = !1, this.MMg = 0, ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetLastUsedPlotId(this.AiPlotId, this.PlotId), this.EMg())
     }
-    MMg() {
+    EMg() {
         var e;
         this.vZ1 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - GuessJokerPlotAction：开始播放对话", ["AiPlotConfig.Id", this.AiPlotId], ["PlotConfig.Id", this.PlotId]), (e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetActiveDialogLogic()) ? e.PlayDialog(this.vZ1, () => {
             this.Done = !0
@@ -36,32 +36,32 @@ class GuessJokerPlotAction extends GuessJokerActionBase_1.GuessJokerActionBase {
         return this.sZh
     }
     get PlayerType() {
-        return this.H2f
+        return this.j2f
     }
     get AiPlotId() {
-        return this.vMg?.Id ?? 0
+        return this.yMg?.Id ?? 0
     }
     get PlotId() {
-        return this.gDg?.Id ?? 0
+        return this.MDg?.Id ?? 0
     }
     get DelayTime() {
-        return this.vMg?.DelayTime ?? 0
+        return this.yMg?.DelayTime ?? 0
     }
     get CanHardCut() {
-        return this.vMg?.CanHardCut ?? !1
+        return this.yMg?.CanHardCut ?? !1
     }
     get WaitDeleteTime() {
-        return this.vMg?.WaitDeleteTime ?? 0
+        return this.yMg?.WaitDeleteTime ?? 0
     }
     get Cd() {
-        return this.vMg?.Cd ?? 0
+        return this.yMg?.Cd ?? 0
     }
     get IsInDelay() {
-        return this.yMg
+        return this.SMg
     }
     OnFinish() {
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetActiveDialogLogic();
-        e && e.Clear(), this.yMg = !1, this.SMg = 0, this.gDg = void 0, this.vZ1 = void 0, this.vMg = void 0
+        e && e.Clear(), this.SMg = !1, this.MMg = 0, this.MDg = void 0, this.vZ1 = void 0, this.yMg = void 0
     }
 }
 exports.GuessJokerPlotAction = GuessJokerPlotAction;

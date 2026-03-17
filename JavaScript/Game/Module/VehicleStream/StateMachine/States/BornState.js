@@ -18,7 +18,7 @@ class BornState extends VehicleStateBase_1.VehicleStateBase {
         i && (0 !== (e = this.JNm(this.BlackBoard.CurrentRootDistance))?.length && Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "载具启动时与其他载具重叠", ["selfCreatureDataId", this.BlackBoard.CreatureDataId], ["重叠载具", e]), this.BlackBoard.SwitchState(i))
     }
     OnExit(t) {
-        this.c2f()
+        this.d2f()
     }
     CheckGetNextState() {
         return this.BlackBoard.IsLaunch ? 2 : 0
@@ -54,7 +54,7 @@ class BornState extends VehicleStateBase_1.VehicleStateBase {
         var t, e = this.BlackBoard.EndRoadway;
         e?.RoadSpline && (t = e.RoadSpline.D_FindInputKeyClosestToWorldLocation(this.BlackBoard.EndLocationInRoad.ToUeVector()), this.BlackBoard.EndPointInSplineDistance = e.RoadSpline.GetDistanceAlongSplineAtSplineInputKey(t))
     }
-    c2f() {
+    d2f() {
         var t = this.BlackBoard.RoadNetworkNavigationComponent.Entity;
         t && t.Valid && (t = t.GetComponent(143)) && (t = t.GetAudioControlConfig()) && "Traffic" === t.Type && (this.BlackBoard.HornAudio = (0, AudioSystem_1.parseAudioEventPath)(t.HornAudio), this.BlackBoard.BrakingAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingAudio), this.BlackBoard.BrakingShortAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingShortAudio), this.BlackBoard.EngineAudio = (0, AudioSystem_1.parseAudioEventPath)(t.EngineAudio))
     }

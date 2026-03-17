@@ -14,7 +14,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     HonamiStoryGamepadInteractController_1 = require("../View/Backpack/HonamiStoryGamepadInteractController");
 class HonamiStoryGamepadLogicController {
     constructor() {
-        this.ckm = void 0, this.sSf = void 0, this.epf = -1, this.vzi = void 0, this.mkm = 1, this.wKs = -1, this.Zof = -1, this.Wee = new Map, this.U5c = new Map, this.fkm = new Map, this.MYl = Vector2D_1.Vector2D.Create()
+        this.ckm = void 0, this.SSf = void 0, this.fpf = -1, this.vzi = void 0, this.mkm = 1, this.wKs = -1, this.Zof = -1, this.Wee = new Map, this.U5c = new Map, this.fkm = new Map, this.MYl = Vector2D_1.Vector2D.Create()
     }
     InitInteract(t) {
         this.vzi || (this.vzi = new HonamiStoryGamepadInteractController_1.HonamiStoryGamepadInteractController)
@@ -29,7 +29,7 @@ class HonamiStoryGamepadLogicController {
         this.fkm.set(t, e)
     }
     SetCurItem(t) {
-        this.ckm = t, this.epf = t?.GetData()?.GetIncId() ?? -1
+        this.ckm = t, this.fpf = t?.GetData()?.GetIncId() ?? -1
     }
     SetScrollingPosition(t) {
         this.Zof = t
@@ -61,7 +61,7 @@ class HonamiStoryGamepadLogicController {
     IsInGame() {
         return HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon()
     }
-    tpf() {
+    gpf() {
         var i = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetMouseViewportPosition();
         if (!i) return [-1, !1];
         let r = -1,
@@ -76,14 +76,14 @@ class HonamiStoryGamepadLogicController {
         return [r, o]
     }
     JumpToPrevPanelNew() {
-        var [t, e] = this.tpf();
+        var [t, e] = this.gpf();
         let i = -1;
         i = e ? t - 1 < 0 ? this.vzi.PanelBaseList.length - 1 : t - 1 : t < 0 ? this.vzi.PanelBaseList.length - 1 : t;
         e = this.vzi.PanelBaseList[i];
         e && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(e.GetRootItem())
     }
     JumpToNextPanelNew() {
-        var [t] = this.tpf(), t = t + 1 > this.vzi.PanelBaseList.length - 1 ? 0 : t + 1, t = this.vzi.PanelBaseList[t];
+        var [t] = this.gpf(), t = t + 1 > this.vzi.PanelBaseList.length - 1 ? 0 : t + 1, t = this.vzi.PanelBaseList[t];
         t && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(t.GetRootItem())
     }
     SetPanelIndexByGridItem(t) {
@@ -92,7 +92,7 @@ class HonamiStoryGamepadLogicController {
         this.wKs = e ? e.GetPosition() : t.GetEmptyPosition(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 78, "当前导航到的Panel Index", ["panelIndex", this.mkm]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 78, "当前导航到的Position", ["position", this.wKs])
     }
     SetFocusByGridItem(t) {
-        t.Data && t.Data.GetIncId() === this.epf && (t = t.GetBtnItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(t)
+        t.Data && t.Data.GetIncId() === this.fpf && (t = t.GetBtnItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(t)
     }
     gkm(t) {
         let e = t[0];
@@ -108,10 +108,10 @@ class HonamiStoryGamepadLogicController {
         e ? this.SetFocusByGridItem(e) : (e = this.vzi.GetGridItemListByBackpackType(t), (t = this.gkm(e)) && this.SetFocusByGridItem(t))
     }
     PickUp(t) {
-        this.sSf = t.GetItemGridItem(), this.vzi.OnPickUp(t)
+        this.SSf = t.GetItemGridItem(), this.vzi.OnPickUp(t)
     }
     PutDown(t) {
-        this.vzi.OnPutDown(t), this.sSf = void 0
+        this.vzi.OnPutDown(t), this.SSf = void 0
     }
     Ckm() {
         var t = UiManager_1.UiManager.GetViewByName("HonamiStoryBackpackView"),
@@ -130,18 +130,18 @@ class HonamiStoryGamepadLogicController {
     }
     CancelOperationByGamepad() {
         var t;
-        this.sSf && (t = this.GetGridItemByAnyItem(this.sSf.GetRootItem())) && t.MarkUseCancel(), this.Cancel()
+        this.SSf && (t = this.GetGridItemByAnyItem(this.SSf.GetRootItem())) && t.MarkUseCancel(), this.Cancel()
     }
     SetDefaultFocus(t = !1) {
         this.mkm = t ? 3 : 2, this.SetFocusByCurPanelIndex()
     }
-    aSf() {
+    MSf() {
         var t;
         return !!this.ckm && !(!(t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)) || !HonamiStoryUtil_1.HonamiStoryUtil.CheckEventDataInItemViewport(t, this.ckm.GetRootItem(), !0))
     }
     Cancel() {
         var t;
-        this.sSf && (t = this.GetGridItemByAnyItem(this.sSf.GetRootItem())) && this.SetPanelIndexByGridItem(t), this.Ckm(), this.vzi.Reset(), this.aSf() ? this.TriggerCurItemEnterGrid() : (this.ckm = void 0, this.epf = -1), this.sSf = void 0
+        this.SSf && (t = this.GetGridItemByAnyItem(this.SSf.GetRootItem())) && this.SetPanelIndexByGridItem(t), this.Ckm(), this.vzi.Reset(), this.MSf() ? this.TriggerCurItemEnterGrid() : (this.ckm = void 0, this.fpf = -1), this.SSf = void 0
     }
     Discard() {
         var t, e;

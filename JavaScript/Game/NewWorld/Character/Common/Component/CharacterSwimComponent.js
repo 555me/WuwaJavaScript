@@ -52,6 +52,7 @@ const puerts_1 = require("puerts"),
     COS_EIGHTY = .173,
     MIN_DEPTH = -Number.MAX_SAFE_INTEGER,
     waterAreaDetectExtent = new UE.VectorDouble(500, 500, 5e3),
+    WATER_BOTTOM_TOLERANCE = 50,
     VEHICLE_ADDITIONAL_HEIGHT = 600,
     VEHICLE_ADDITIONAL_DEPTH = 250;
 class CharacterSwimUtils {}(exports.CharacterSwimUtils = CharacterSwimUtils).AfterTransformLocationOffset = new UE.Vector(EIGHTY, 0, 0), CharacterSwimUtils.DebugColor1 = new UE.LinearColor(MAX_BYTE, MAX_BYTE, 0, 1), CharacterSwimUtils.DebugColor2 = new UE.LinearColor(0, MAX_BYTE, 0, 1), CharacterSwimUtils.DebugColor3 = new UE.LinearColor(MAX_BYTE, 0, 0, 1), CharacterSwimUtils.DebugColor4 = new UE.LinearColor(0, MAX_BYTE, MAX_BYTE, 1);
@@ -76,7 +77,7 @@ let CharacterSwimComponent = CharacterSwimComponent_1 = class CharacterSwimCompo
         }
     }
     static get Dependencies() {
-        return [3, 189, 217]
+        return [3, 189, 218]
     }
     get BuffIndex() {
         return this.wWr
@@ -115,7 +116,7 @@ let CharacterSwimComponent = CharacterSwimComponent_1 = class CharacterSwimCompo
         else {
             var i, s = (0, puerts_1.$ref)(0);
             let t = !1;
-            t = this.Hte.IsRoleAndCtrlByMe && this.I5r?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air ? (this.Hte.ActorVelocityProxy.Multiply(this.mie, this.cz), i = Math.min(0, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.cz)), this.cz.DeepCopy(waterAreaDetectExtent), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, this.cz, i), UE.NavigationSystemV1.D_NavigationGetWaterSurface(this.Hte.Actor, this.Hte.ActorLocation, this.cz?.ToUeVector(), s, this.Hte.Actor, void 0)) : UE.NavigationSystemV1.D_NavigationGetWaterSurface(this.Hte.Actor, this.Hte.ActorLocation, waterAreaDetectExtent, s, this.Hte.Actor, void 0), (this.rka = t) ? (i = (0, puerts_1.$unref)(s), this.WaterHeightAboveMe = i - this.Hte.FloorLocation.Z, this.ika = i - this.Hte.ActorLocationProxy.Z + ONE_HUNDRED_TO_FIND_SURFACE) : this.Lie?.HasTag(1532769488) ? (this.ika = FIVE_HUNDRED_TO_FIND_SURFACE, this.rka = !0) : this.ika = 0
+            t = this.Hte.IsRoleAndCtrlByMe && this.I5r?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air ? (this.Hte.ActorVelocityProxy.Multiply(this.mie, this.cz), i = Math.min(0, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.cz)), this.cz.DeepCopy(waterAreaDetectExtent), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, this.cz, i), UE.NavigationSystemV1.D_NavigationGetWaterSurface(this.Hte.Actor, this.Hte.ActorLocation, this.cz?.ToUeVector(), s, this.Hte.Actor, void 0, this.Hte.Actor.CapsuleComponent.CapsuleHalfHeight + WATER_BOTTOM_TOLERANCE)) : UE.NavigationSystemV1.D_NavigationGetWaterSurface(this.Hte.Actor, this.Hte.ActorLocation, waterAreaDetectExtent, s, this.Hte.Actor, void 0, this.Hte.Actor.CapsuleComponent.CapsuleHalfHeight + WATER_BOTTOM_TOLERANCE), (this.rka = t) ? (i = (0, puerts_1.$unref)(s), this.WaterHeightAboveMe = i - this.Hte.FloorLocation.Z, this.ika = i - this.Hte.ActorLocationProxy.Z + ONE_HUNDRED_TO_FIND_SURFACE) : this.Lie?.HasTag(1532769488) ? (this.ika = FIVE_HUNDRED_TO_FIND_SURFACE, this.rka = !0) : this.ika = 0
         }
     }
     uDn() {
@@ -143,7 +144,7 @@ let CharacterSwimComponent = CharacterSwimComponent_1 = class CharacterSwimCompo
     GWr() {
         this.Hte = this.Entity.GetComponent(3);
         var t = this.Hte.ActorLocationProxy,
-            t = (Vector_1.Vector.VectorCopy(t, this.fWr), this.Entity.GetComponent(217));
+            t = (Vector_1.Vector.VectorCopy(t, this.fWr), this.Entity.GetComponent(218));
         if (!t?.Valid) return !1;
         this.Lie = t, this.I5r = this.Entity.GetComponent(186), this.oRe = this.Entity.GetComponent(188), this.cBe = this.Entity.GetComponent(43), this.RWr = this.Entity.GetComponent(36);
         t = this.Entity.GetComponent(189);

@@ -17,7 +17,7 @@ const UE = require("ue"),
     LOW_HP_PERCENT = .2;
 class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.Wst = void 0, this.E0 = void 0, this.$te = void 0, this.l1t = void 0, this.cmt = void 0, this.snt = -1, this.j1t = 0, this.W1t = 0, this.K1t = -1, this.Xrt = 0, this.mmt = void 0, this.dmt = new UE.Margin, this.Cmt = 0, this.gmt = void 0, this.fmt = !1, this.oKu = 0, this.jhf = void 0, this.u$e = t => {
+        super(...arguments), this.Wst = void 0, this.E0 = void 0, this.$te = void 0, this.l1t = void 0, this.cmt = void 0, this.snt = -1, this.j1t = 0, this.W1t = 0, this.K1t = -1, this.Xrt = 0, this.mmt = void 0, this.dmt = new UE.Margin, this.Cmt = 0, this.gmt = void 0, this.fmt = !1, this.oKu = 0, this.hlf = void 0, this.u$e = t => {
             t === this.E0 && this.RefreshHpAndShield(!0)
         }, this.hXe = t => {
             t === this.E0 && (this.RefreshHpAndShield(!0), this.SetNiagaraActive(!0))
@@ -26,11 +26,11 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         }, this.vmt = () => {
             this.pmt(), this.RefreshHpAndShield()
         }, this.Wef = () => {
-            this.$hf()
+            this.llf()
         }, this.pmt = () => {
             var t, i;
             this.IsValid() && (t = this.GetText(2), 2 !== this.Wst.RoleConfig?.RoleType && (i = this.$te) ? (i = i.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "LevelShowNew", i)) : t.SetText(""))
-        }, this.EIf = () => {
+        }, this.eTf = () => {
             this.gst(this.oKu)
         }
     }
@@ -52,7 +52,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         super.Initialize(t), this.InitChildType(43), this.Xrt = CommonParamById_1.configCommonParamById.GetIntConfig("PlayerHPAttenuateBufferSpeed"), this.mmt = this.GetItem(8).GetOwner().GetComponentByClass(UE.LGUICanvas.StaticClass()), this.Cmt = this.GetText(1).GetWidth(), this.gmt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetSprite(5)), this.Ore()
     }
     OnBeforeDestroy() {
-        this.Refresh(void 0), this.jhf && (this.jhf.ExistShieldChanged = void 0, this.jhf.Destroy(), this.jhf = void 0)
+        this.Refresh(void 0), this.hlf && (this.hlf.ExistShieldChanged = void 0, this.hlf.Destroy(), this.hlf = void 0)
     }
     Reset() {
         this.kre(), super.Reset()
@@ -73,7 +73,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiHealthChanged, this.hXe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiShieldChanged, this.u$e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiLevelChanged, this.m2), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, this.vmt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef)
     }
     Tick(t) {
-        this.nmt(t), this.jhf?.Tick(t)
+        this.nmt(t), this.hlf?.Tick(t)
     }
     Mmt() {
         TimerSystem_1.TimerSystem.Has(this.cmt) && TimerSystem_1.TimerSystem.Remove(this.cmt), this.ist(), this.cmt = void 0, this.SetVisible(1, !1)
@@ -86,7 +86,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         i.SetUIActive(t), t ? (i.SetNiagaraVarFloat("Dissolve", this.snt), i.ActivateSystem(!0)) : i.DeactivateSystem()
     }
     RefreshRoleState() {
-        this.IsValid() && (this.ist(), this.RefreshHpAndShield(), this.pmt(), this.$hf(), this.SetVisible(1, !0))
+        this.IsValid() && (this.ist(), this.RefreshHpAndShield(), this.pmt(), this.llf(), this.SetVisible(1, !0))
     }
     RefreshHpAndShield(t = !1) {
         var i, e, s, h;
@@ -118,10 +118,10 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         this.oKu = t;
         var i = this.GetSprite(5);
         let e = !1;
-        e = !this.jhf?.ExistShield && 0 < t, i.SetUIActive(e), this.fmt !== e && (this.fmt = e) && this.gmt.PlayLevelSequenceByName("Start"), e && i.SetFillAmount(t)
+        e = !this.hlf?.ExistShield && 0 < t, i.SetUIActive(e), this.fmt !== e && (this.fmt = e) && this.gmt.PlayLevelSequenceByName("Start"), e && i.SetFillAmount(t)
     }
-    $hf() {
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? this.jhf || (this.jhf = new MotorcycleShieldItem_1.MotorcycleShieldItem, this.jhf.ExistShieldChanged = this.EIf, this.jhf.CreateThenShowByResourceIdAsync("UiItem_MotorcycleShieldBar", this.GetRootItem())) : this.jhf && (this.jhf.ExistShieldChanged = void 0, this.jhf.Destroy(), this.jhf = void 0, this.EIf())
+    llf() {
+        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? this.hlf || (this.hlf = new MotorcycleShieldItem_1.MotorcycleShieldItem, this.hlf.ExistShieldChanged = this.eTf, this.hlf.CreateThenShowByResourceIdAsync("UiItem_MotorcycleShieldBar", this.GetRootItem())) : this.hlf && (this.hlf.ExistShieldChanged = void 0, this.hlf.Destroy(), this.hlf = void 0, this.eTf())
     }
 }
 exports.RoleStateView = RoleStateView;

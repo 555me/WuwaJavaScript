@@ -78,13 +78,13 @@ class AiInteractionItemQueryManager {
     }
     snr(t, e) {
         var r = this.cz,
-            t = (r.FromUeVector(t), e.GetComponent(214).ActorLocation),
+            t = (r.FromUeVector(t), e.GetComponent(215).ActorLocation),
             e = (r.Subtraction(Vector_1.Vector.Create(t), r), r.SizeSquared());
         return e
     }
     anr(t, e, r) {
         var i = new Array,
-            e = e.GetComponent(214).ActorLocation;
+            e = e.GetComponent(215).ActorLocation;
         return AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(r, t, e, i) ? [AiContollerLibrary_1.AiControllerLibrary.GetPathLength(t, i), !0] : [-1, !1]
     }
     nnr(e, r) {

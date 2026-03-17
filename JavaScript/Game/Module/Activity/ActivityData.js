@@ -16,7 +16,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ACTIVITYFORCECLOSETIME = -1;
 class ActivityBaseData {
     constructor() {
-        this.FFe = 0, this.R4e = void 0, this.Bel = 0, this.Yud = 0, this.U4e = -0, this.EndShowTimeInternal = -0, this.WFe = -0, this.EndOpenTimeInternal = -0, this.BeginLimitTimeInternal = -0, this.EndLimitTimeInternal = -0, this.BeginRewardTimeInternal = -0, this.EndRewardTimeInternal = -0, this.dTg = 0, this.mTg = "", this.P4e = !1, this.Dk_ = !1, this.x4e = !1, this.B4e = new Array, this.b4e = 0, this.Bk_ = 0, this._8a = [], this.fTg = !1, this.q4e = "", this.gTg = 0, this.LocalConfig = void 0
+        this.FFe = 0, this.R4e = void 0, this.Bel = 0, this.Yud = 0, this.U4e = -0, this.EndShowTimeInternal = -0, this.WFe = -0, this.EndOpenTimeInternal = -0, this.BeginLimitTimeInternal = -0, this.EndLimitTimeInternal = -0, this.BeginRewardTimeInternal = -0, this.EndRewardTimeInternal = -0, this.mTg = 0, this.fTg = "", this.P4e = !1, this.Dk_ = !1, this.x4e = !1, this.B4e = new Array, this.b4e = 0, this.Bk_ = 0, this._8a = [], this.gTg = !1, this.q4e = "", this.CTg = 0, this.LocalConfig = void 0
     }
     get Id() {
         return this.FFe
@@ -87,20 +87,20 @@ class ActivityBaseData {
         return !1
     }
     get BubbleEndShowTime() {
-        return 0 < this.gTg ? this.gTg : 0 < this.EndOpenTimeInternal ? this.EndOpenTimeInternal : this.EndShowTimeInternal
+        return 0 < this.CTg ? this.CTg : 0 < this.EndOpenTimeInternal ? this.EndOpenTimeInternal : this.EndShowTimeInternal
     }
     get BubbleEndShowTimeText() {
-        return this.mTg
+        return this.fTg
     }
     get BubbleType() {
-        return this.dTg
+        return this.mTg
     }
     UpdateImportantBubble() {
         var t, i, e;
-        !this.FinishShowState && this.CheckIfInOpenTime() && ([i, t, e] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this), this.gTg = e, this.mTg = t, i) && !(e <= 0) && (t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTimeShow(this.LocalConfig.TimeShowId)) ? (i = TimeUtil_1.TimeUtil.GetServerTime(), e = Math.max(e - i, 1), i = TimeUtil_1.TimeUtil.CalculateRemainingTime(e, 3)?.TimeValue ?? 0, e = ModelManager_1.ModelManager.ActivityModel.GetBubbleTypeByTimeInterval(t, i), this.dTg = e, this.fTg = 3 === e) : this.fTg = !1
+        !this.FinishShowState && this.CheckIfInOpenTime() && ([i, t, e] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this), this.CTg = e, this.fTg = t, i) && !(e <= 0) && (t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTimeShow(this.LocalConfig.TimeShowId)) ? (i = TimeUtil_1.TimeUtil.GetServerTime(), e = Math.max(e - i, 1), i = TimeUtil_1.TimeUtil.CalculateRemainingTime(e, 3)?.TimeValue ?? 0, e = ModelManager_1.ModelManager.ActivityModel.GetBubbleTypeByTimeInterval(t, i), this.mTg = e, this.gTg = 3 === e) : this.gTg = !1
     }
     get IsShowImportantBubble() {
-        return this.fTg
+        return this.gTg
     }
     GetExternalButtonRedPointName() {}
     GetExternalButtonRedPointId() {

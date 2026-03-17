@@ -29,11 +29,11 @@ class TsAnimNotifyStateShowUiCalabashEffect extends UE.KuroEffectMakerANS {
             var f = t.GetOwner();
             if (f instanceof TsUiSceneRoleActor_1.default) {
                 if (!f.Model) return !1;
-                var s = f.Model.CheckGetComponent(18);
+                var s = f.Model.CheckGetComponent(20);
                 if (!s) return !1;
                 s = s.GetHuluHandle().Model;
                 if (!s) return !1;
-                s = s.CheckGetComponent(31);
+                s = s.CheckGetComponent(33);
                 if (!s) return !1;
                 f = f.Model?.CheckGetComponent(6);
                 if (!f) return !1;

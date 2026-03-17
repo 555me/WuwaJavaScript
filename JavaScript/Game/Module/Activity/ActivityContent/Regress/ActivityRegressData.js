@@ -18,25 +18,25 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     RegressDefine_1 = require("./Base/RegressDefine");
 class ActivityRegressData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.zl1 = void 0, this.tda = new Map, this.ida = new Map, this.yfa = 0, this.CurrentUseTrialRole = 0, this.DisposableReward = !1, this.Drg = 0, this.Urg = void 0, this.lp1 = [RegressDefine_1.ERegressQuestionnaireType.Type1, RegressDefine_1.ERegressQuestionnaireType.Type2], this.Jl1 = new Map
+        super(...arguments), this.zl1 = void 0, this.tda = new Map, this.ida = new Map, this.yfa = 0, this.CurrentUseTrialRole = 0, this.DisposableReward = !1, this.Urg = 0, this.xrg = void 0, this.lp1 = [RegressDefine_1.ERegressQuestionnaireType.Type1, RegressDefine_1.ERegressQuestionnaireType.Type2], this.Jl1 = new Map
     }
     get PrevBpExp() {
-        return this.Drg
+        return this.Urg
     }
     PhraseEx(e) {
-        this.zl1 = e.Zh1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["收到回流活动数据, data::", this.zl1]), this.zl1 ? (this.zl1.$ca || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有签到数据, data:", this.zl1.$ca]), this.zl1.E$s || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有任务数据, data:", this.zl1.E$s]), this.zl1.Hca || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有已经领取的积分奖励, data:", this.zl1.Hca]), this.DisposableReward = this.zl1.eTf, this.CurrentUseTrialRole = this.zl1.nRf, this.Hqf(this.zl1.J6n), ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(this.CurrentUseTrialRole, this.zl1.h_g), this.EndOpenTimeInternal = MathUtils_1.MathUtils.LongToNumber(this.zl1.dps), this.EndShowTimeInternal = this.EndOpenTimeInternal, 0 === this.EndOpenTimeInternal && this.ForceClose(), this.yfa = MathUtils_1.MathUtils.LongToNumber(this.zl1.yDs), this.tda.clear(), this.zl1.E$s.forEach(e => {
+        this.zl1 = e.Zh1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["收到回流活动数据, data::", this.zl1]), this.zl1 ? (this.zl1.$ca || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有签到数据, data:", this.zl1.$ca]), this.zl1.E$s || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有任务数据, data:", this.zl1.E$s]), this.zl1.Hca || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有已经领取的积分奖励, data:", this.zl1.Hca]), this.DisposableReward = this.zl1.bbf, this.CurrentUseTrialRole = this.zl1.sRf, this.jqf(this.zl1.J6n), ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(this.CurrentUseTrialRole, this.zl1.l_g), this.EndOpenTimeInternal = MathUtils_1.MathUtils.LongToNumber(this.zl1.dps), this.EndShowTimeInternal = this.EndOpenTimeInternal, 0 === this.EndOpenTimeInternal && this.ForceClose(), this.yfa = MathUtils_1.MathUtils.LongToNumber(this.zl1.yDs), this.tda.clear(), this.zl1.E$s.forEach(e => {
             this.tda.set(e.s5n, e)
         }), this.oda(), this.RefreshRegressTaskMapping(), this.RefreshPrevBpExp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["开启状态, IsOpen:", this.IsActivityOpen()], ["leftTime, 剩余开启时间:", this.GetActivityOpenTimeLeft()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.ActivityRegressModel.ActivityId)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的活动数据没有回流活动相关的, data:", this.zl1])
     }
-    Hqf(e) {
+    jqf(e) {
         var t, r, i = [],
             o = new Set;
         for (const s of e) {
             i.push({
-                TrialRoleId: s.HCf,
+                TrialRoleId: s._pf,
                 IsUnlocked: !0
             });
-            var a = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(s.HCf);
+            var a = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(s._pf);
             o.add(a)
         }
         for ([t, r] of ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleAllConfigByType(3)) o.has(t) || i.push({
@@ -258,14 +258,14 @@ class ActivityRegressData extends ActivityData_1.ActivityBaseData {
     hda(e) {
         return this.zl1.Hca.includes(e)
     }
-    MNf(e) {
-        return this.zl1.ZIf.includes(e)
+    ENf(e) {
+        return this.zl1.Tbf.includes(e)
     }
     GetRegressTaskScoreRewardState(e) {
         return this.hda(e.Id) ? 2 : this.GetRegressTaskScore() >= e.NeedScore ? 1 : 0
     }
     GetRegressTaskPayScoreRewardState(e) {
-        return this.MNf(e.Id) ? 2 : this.zl1.wqf && this.GetRegressTaskScore() >= e.NeedScore ? 1 : 0
+        return this.ENf(e.Id) ? 2 : this.zl1.Bqf && this.GetRegressTaskScore() >= e.NeedScore ? 1 : 0
     }
     CheckRegressScoreRewardReached() {
         for (const r of ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressBonusRewardConfigList(this.Grade) ?? []) {
@@ -276,7 +276,7 @@ class ActivityRegressData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     SetRegressScoreRewardReached(e) {
-        this.zl1.Hca = this.zl1.Hca.concat(e), this.zl1.wqf && (this.zl1.ZIf = this.zl1.ZIf.concat(e))
+        this.zl1.Hca = this.zl1.Hca.concat(e), this.zl1.Bqf && (this.zl1.Tbf = this.zl1.Tbf.concat(e))
     }
     GetRegressTaskProgressTuple() {
         var e = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(20);
@@ -358,13 +358,13 @@ class ActivityRegressData extends ActivityData_1.ActivityBaseData {
         }
     }
     IsPayRewardUnlock() {
-        return this.zl1?.wqf ?? !1
+        return this.zl1?.Bqf ?? !1
     }
     GetMaxLevel() {
         return this.GetSortedRegressBonusRewardConfigList().length
     }
     SetPayRewardUnlock(e) {
-        this.zl1.wqf = e
+        this.zl1.Bqf = e
     }
     ResetBpPayButtonRedDot() {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityRegressBpPayButtonRedDotCheckedInPeriod, !1)
@@ -376,11 +376,11 @@ class ActivityRegressData extends ActivityData_1.ActivityBaseData {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityRegressBpPayButtonRedDotCheckedInPeriod, !0)
     }
     RefreshPrevBpExp() {
-        this.Drg = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(20)
+        this.Urg = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(20)
     }
     GetSortedRegressBonusRewardConfigList() {
         var e;
-        return void 0 !== this.Urg && 0 !== this.Urg.length || (e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressBonusRewardConfigList(this.Grade) ?? [], this.Urg = [...e].sort((e, t) => e.NeedScore - t.NeedScore)), this.Urg
+        return void 0 !== this.xrg && 0 !== this.xrg.length || (e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressBonusRewardConfigList(this.Grade) ?? [], this.xrg = [...e].sort((e, t) => e.NeedScore - t.NeedScore)), this.xrg
     }
 }
 exports.ActivityRegressData = ActivityRegressData;

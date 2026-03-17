@@ -9,7 +9,7 @@ var CharacterInputComponent_1, __decorate = this && this.__decorate || function(
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.CharacterInputComponent = exports.InputCache = exports.InputCommand = exports.InputEvent = void 0;
+}), exports.CharacterInputComponent = exports.MoveInputSimButtonLogic = exports.InputCache = exports.InputCommand = exports.InputEvent = void 0;
 const UE = require("ue"),
     Info_1 = require("../../../../../Core/Common/Info"),
     Log_1 = require("../../../../../Core/Common/Log"),
@@ -20,6 +20,7 @@ const UE = require("ue"),
     RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
     GameplayTagUtils_1 = require("../../../../../Core/Utils/GameplayTagUtils"),
+    MathCommon_1 = require("../../../../../Core/Utils/Math/MathCommon"),
     Quat_1 = require("../../../../../Core/Utils/Math/Quat"),
     Rotator_1 = require("../../../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
@@ -47,6 +48,7 @@ const UE = require("ue"),
     RoleGaitStatic_1 = require("../../Role/Component/Define/RoleGaitStatic"),
     RoleAudioController_1 = require("../../Role/RoleAudioController"),
     CharacterUnifiedStateTypes_1 = require("./Abilities/CharacterUnifiedStateTypes"),
+    InputActiveCondition_1 = require("./Input/InputActive/InputActiveCondition"),
     CustomMovementDefine_1 = require("./Move/CustomMovementDefine"),
     ZERO_TIME = 0,
     NULL_CONFIG_TIME = -1,
@@ -58,11 +60,13 @@ const UE = require("ue"),
     FIRST_FORWARD_ANGLE = 50,
     FLYING_FEATHER_CONFIG_PATH = "/Game/Aki/Character/Role/Common/Data/DA/DA_FirstPersonConfig.DA_FirstPersonConfig",
     LOW_STRENGTH_EXIT_VALUE = 2200,
+    STAND_INPUT_DELAY = 200,
+    STAND_INPUT_TURN_THRESHOLD = Math.cos(60 * MathUtils_1.MathUtils.DegToRad),
     interruptAutoMoving = [0, 1, 2, 3, 4, 5, 7, 8, 9],
     useDelayCacheModeRoleIds = [1409, 1306, 1410];
 class InputEvent {
-    constructor(t, i, e, s = -1) {
-        this.Action = t, this.State = i, this.Time = e, this.Id = s
+    constructor(t, i, e, s = -1, h = 0) {
+        this.Action = t, this.State = i, this.Time = e, this.Id = s, this.Param = h
     }
 }
 exports.InputEvent = InputEvent;
@@ -73,8 +77,8 @@ class InputCommand {
 }
 exports.InputCommand = InputCommand;
 class InputCache {
-    constructor(t, i, e, s, h, n = -1) {
-        this.Action = t, this.State = i, this.Time = e, this.WorldTime = s, this.AccumulateTime = h, this.Id = n
+    constructor(t, i, e, s, h, n = -1, r = 0) {
+        this.Action = t, this.State = i, this.Time = e, this.WorldTime = s, this.AccumulateTime = h, this.Id = n, this.Param = r
     }
 }
 exports.InputCache = InputCache;
@@ -144,6 +148,46 @@ class InputContinuously {
         t && !this.Lie?.HasTag(-69562997) && this.Lie?.AddTag(-69562997), !t && this.Lie?.HasTag(-69562997) && this.Lie?.RemoveTag(-69562997)
     }
 }
+class MoveInputSimButtonLogic {
+    constructor() {
+        this.tVg = .8, this.iVg = .1, this.rVg = 22.5, this.Z9g = 50, this.eHg = 0, this.oVg = 0, this.tHg = 0, this.nVg = void 0, this.rut = -1, this.sVg = !0, this.tZ = !1, this.GHg = !0, this.aVg = !1
+    }
+    Init(t) {
+        this.tZ || (t ? (this.nVg = t, this.tZ = !0, this.tVg = CommonParamById_1.configCommonParamById.GetFloatConfig("MoveInputSimButtonEvent_CheckAxis") ?? this.tVg, this.iVg = CommonParamById_1.configCommonParamById.GetFloatConfig("MoveInputSimButtonEvent_CheckHold") ?? this.iVg, this.rVg = CommonParamById_1.configCommonParamById.GetFloatConfig("MoveInputSimButtonEvent_CheckYaw") ?? this.rVg, this.Z9g = CommonParamById_1.configCommonParamById.GetFloatConfig("MoveInputSimButtonEvent_CheckYawForKeyboard") ?? this.Z9g) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "[MoveInputSimButtonLogic.Init] 缺少初始化参数"))
+    }
+    IsInited() {
+        return this.tZ
+    }
+    Reset() {
+        this.GHg = !0, this.rut = -1, this.sVg = !0, this.aVg = !1
+    }
+    ClearObject() {
+        return this.tZ = !1, !(this.nVg = void 0)
+    }
+    hVg(t, i, e) {
+        if (this.tZ) {
+            if (-1 === this.rut) {
+                if (t > this.tVg && this.sVg) {
+                    if (Info_1.Info.IsInKeyBoard() && this.GHg) return void(this.GHg = !1);
+                    this.sVg = !1, this.rut = e, this.oVg = i, this.tHg = i, this.eHg = Info_1.Info.IsInKeyBoard() ? this.Z9g : this.rVg, this.nVg.push(new InputEvent(InputEnums_1.EInputAction.移动输入按键事件, 1, e, -1, i))
+                }
+            } else this.GHg = !0, Math.abs(i - this.oVg) > this.eHg || t <= this.tVg ? (this.rut = -1, this.nVg.push(new InputEvent(InputEnums_1.EInputAction.移动输入按键事件, 2, e, -1, this.tHg))) : e - this.rut > this.iVg && (this.tHg = i, this.nVg.push(new InputEvent(InputEnums_1.EInputAction.移动输入按键事件, 3, e, -1, i)));
+            this.sVg || (this.sVg = t <= this.tVg)
+        }
+    }
+    TestEmitWithAxis(t) {
+        var i = t.get(InputEnums_1.EInputAxis.MoveForward) ?? 0,
+            t = t.get(InputEnums_1.EInputAxis.MoveRight) ?? 0;
+        if (0 === i && 0 === t) {
+            if (this.aVg) return;
+            this.aVg = !0
+        } else this.aVg = !1;
+        var e = Math.min(Math.sqrt(i * i + t * t), 1),
+            t = Math.atan2(t, i) * MathCommon_1.MathCommon.RadToDeg;
+        this.hVg(e, t, Time_1.Time.WorldTimeSeconds)
+    }
+}
+exports.MoveInputSimButtonLogic = MoveInputSimButtonLogic;
 class AutomaticFlightData {
     constructor(t) {
         this.MinFlySpeed = void 0, this.NormalFlySpeed = void 0, this.MaxFlySpeed = void 0, this.SpeedTransitionCurve = void 0, this.ForwardAxisResponseValue = void 0, this.BackwardAxisResponseValue = void 0, this.ForwardSkill = void 0, this.BackwardSkill = void 0, this.CurrentSkill = void 0, this.FlySpeed = void 0, this.LastFlySpeed = void 0, this.TargetFlySpeed = void 0, this.LastState = 0, this.CurrentState = 0, this.MinFlySpeed = t.低飞行速度, this.NormalFlySpeed = t.标准飞行速度, this.MaxFlySpeed = t.高飞行速度, this.SpeedTransitionCurve = t.速度过渡曲线, this.ForwardAxisResponseValue = t.前向轴输入响应比例, this.BackwardAxisResponseValue = 0 < t.后向轴输入响应比例 ? -t.后向轴输入响应比例 : t.后向轴输入响应比例, this.ForwardSkill = t.前向轴输入响应技能, this.BackwardSkill = t.后向轴输入响应技能
@@ -167,7 +211,7 @@ class FirstPersonConfig {
 }
 let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.k6r = Quat_1.Quat.Create(), this.Hte = void 0, this.pZo = void 0, this.Lie = void 0, this.mBe = void 0, this.tRr = void 0, this.Gce = void 0, this.rJo = void 0, this.F6r = void 0, this.V6r = void 0, this.Bhh = void 0, this.Gjd = void 0, this.H6r = new Array, this.j6r = new Array, this.QMe = new Map, this.XMe = void 0, this.W6r = Vector_1.Vector.Create(), this.K6r = Vector_1.Vector.Create(), this.Q6r = Vector_1.Vector.Create(), this.t6c = !1, this.awd = !1, this.X6r = INVALID_INPUT_TIME, this.uu1 = new Map, this.t6d = !1, this.Rne = void 0, this.Y6r = !1, this.J6r = void 0, this.z6r = 0, this.Ukl = !1, this.Akl = void 0, this.Dkl = !1, this.Rkl = !1, this.Pkl = 0, this.Z6r = 0, this.e8r = 0, this.t8r = 0, this.s0m = 1, this.BJe = (t, i, e) => {
+        super(...arguments), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.k6r = Quat_1.Quat.Create(), this.Hte = void 0, this.pZo = void 0, this.Lie = void 0, this.mBe = void 0, this.tRr = void 0, this.Gce = void 0, this.rJo = void 0, this.F6r = void 0, this.V6r = void 0, this.Bhh = void 0, this.Gjd = void 0, this.H6r = new Array, this.j6r = new Array, this.QMe = new Map, this.XMe = void 0, this.W6r = Vector_1.Vector.Create(), this.K6r = Vector_1.Vector.Create(), this.Q6r = Vector_1.Vector.Create(), this.t6c = !1, this.awd = !1, this.X6r = INVALID_INPUT_TIME, this.uu1 = new Map, this.t6d = !1, this.Rne = void 0, this.Y6r = !1, this.J6r = void 0, this.z6r = 0, this.Ukl = !1, this.Akl = void 0, this.Dkl = !1, this.Rkl = !1, this.Pkl = 0, this.Z6r = 0, this.e8r = 0, this.t8r = 0, this.s0m = 1, this.bYg = 0, this.wYg = Vector_1.Vector.Create(), this.BJe = (t, i, e) => {
             i = this.tRr?.GetSkillInfo(i);
             i && interruptAutoMoving.includes(i.SkillGenre) && this.InterruptAutoMoving("技能类型属于0/1/2/3/4/5/7/8/9")
         }, this.PPr = (t, i) => {
@@ -179,10 +223,12 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         }, this.o8r = t => {
             this.r8r("CharOnRoleDrownInjure")
         }, this._7_ = (t, i) => {
-            this.Bhh && (0 !== i ? (i = t.GetComponent(308)?.GetMorphBpInputComp(), this.Bhh.SetBpInputComp(i), this.Gjd?.SetEnable(!1)) : (this.Bhh.ResetBpInputComp(), this.Gjd?.SetEnable(!0)))
+            this.Bhh && (0 !== i ? (i = t.GetComponent(310)?.GetMorphBpInputComp(), this.Bhh.SetBpInputComp(i), this.Gjd?.SetEnable(!1)) : (this.Bhh.ResetBpInputComp(), this.Gjd?.SetEnable(!0)))
         }, this.n8r = this.s8r.bind(this), this.fPa = !1, this.W$a = new Set, this.ZQa = !1, this.fZt = t => {
             this.ZQa !== t && (this.ZQa = t) && this.QMe.clear()
-        }, this.a8r = [], this.h8r = Quat_1.Quat.Create(), this.l8r = void 0, this._8r = void 0, this.u8r = void 0, this.c8r = void 0, this.m8r = void 0, this.d8r = void 0, this.C8r = void 0, this.g8r = void 0, this.f8r = void 0, this.p8r = void 0, this.v8r = void 0, this.M8r = void 0, this.E8r = void 0, this.S8r = void 0, this.y8r = new Map, this.I8r = new Map, this.Wvm = !1, this.s5u = void 0, this.oFd = !1, this.Exd = !1, this.IWd = void 0, this.olc = void 0, this.Jze = () => {
+        }, this.a8r = [], this.h8r = Quat_1.Quat.Create(), this.l8r = void 0, this._8r = void 0, this.u8r = void 0, this.c8r = void 0, this.m8r = void 0, this.d8r = void 0, this.C8r = void 0, this.g8r = void 0, this.f8r = void 0, this.p8r = void 0, this.v8r = void 0, this.M8r = void 0, this.E8r = void 0, this.S8r = void 0, this.QVg = !1, this.KVg = new MoveInputSimButtonLogic, this.XVg = void 0, this.OnEnableMoveAxisToButton = t => {
+            this.QVg = t
+        }, this.y8r = new Map, this.I8r = new Map, this.Wvm = !1, this.s5u = void 0, this.oFd = !1, this.Exd = !1, this.IWd = void 0, this.olc = void 0, this.Jze = () => {
             this.InterruptAutoMoving("角色死亡", !0)
         }, this.AMe = t => {
             "LevelA" !== t.PlotLevel && "LevelB" !== t.PlotLevel && "LevelC" !== t.PlotLevel || this.InterruptAutoMoving("进入剧情", !0)
@@ -244,7 +290,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         } else this.QMe.clear()
     }
     PostProcessInput(s, t) {
-        this.L8r();
+        this.L8r(), this.YVg();
         var i = this.t6d ? [...this.j6r, ...this.H6r] : this.H6r;
         const h = this.t6d ? this.j6r.length : 0,
             n = (this.t6d = !1, CharacterInputComponent_1.x0l.Start(), new Array);
@@ -269,14 +315,14 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         let e = void 0;
         switch (i.State) {
             case 1:
-                this.x8r(i.Action, i.Time), e = this.w8r(i.Action, i.Time);
+                this.x8r(i.Action, i.Time, i.Param), e = this.w8r(i.Action, i.Time, i.Param);
                 break;
             case 2:
-                this.B8r(i.Action, i.Time), e = this.b8r(i.Action, i.Time);
+                this.B8r(i.Action, i.Time, i.Param), e = this.b8r(i.Action, i.Time, i.Param);
                 break;
             case 3:
                 if (!this.q8r(i.Action, i.Time, t)) return void(i.Action = InputEnums_1.EInputAction.None);
-                e = this.G8r(i.Action, i.Time)
+                e = this.G8r(i.Action, i.Time, i.Param)
         }
         return e
     }
@@ -284,7 +330,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         const e = this.N8r(),
             s = t ? t.Index : -1;
         this.H6r.forEach((t, i) => {
-            i !== s && t.Action !== InputEnums_1.EInputAction.None && this.O8r(t.Action, t.State) !== ZERO_TIME && this.j6r.push(new InputCache(t.Action, t.State, t.Time, e, 0))
+            i !== s && t.Action !== InputEnums_1.EInputAction.None && this.O8r(t.Action, t.State) !== ZERO_TIME && this.j6r.push(new InputCache(t.Action, t.State, t.Time, e, 0, -1, t.Param))
         })
     }
     SetMoveVectorCache(t, i) {
@@ -356,13 +402,13 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     OnStart() {
         this.Hte = this.Entity.GetComponent(3);
         var t = this.Hte.Actor;
-        return this.SetCharacter(t), this.V6r && InputController_1.InputController.AddInputHandler(this), this.pZo = this.Entity.GetComponent(18), this.Lie = this.Entity.GetComponent(217), this.mBe = this.Entity.GetComponent(186), this.tRr = this.Entity.GetComponent(43), this.Gce = this.Entity.GetComponent(189), this.rJo = this.Entity.GetComponent(186), this.bhh(), this.Fjd(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharAnimBreakPoint, this.n8r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed, this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed, this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged, this.cdu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.YC1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.AMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AutoMovingSettingChanged, this.Duc), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), this.a5u(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure, this.o8r), Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor, this.fZt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), this.F8r(), ModelManager_1.ModelManager.InputModel?.InitInputCommandTransformMap(), this.a0m(), !0
+        return this.SetCharacter(t), this.V6r && InputController_1.InputController.AddInputHandler(this), this.pZo = this.Entity.GetComponent(18), this.Lie = this.Entity.GetComponent(218), this.mBe = this.Entity.GetComponent(186), this.tRr = this.Entity.GetComponent(43), this.Gce = this.Entity.GetComponent(189), this.rJo = this.Entity.GetComponent(186), this.bhh(), this.Fjd(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharAnimBreakPoint, this.n8r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed, this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed, this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged, this.cdu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.YC1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.AMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AutoMovingSettingChanged, this.Duc), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), this.a5u(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure, this.o8r), Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor, this.fZt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), this.F8r(), ModelManager_1.ModelManager.InputModel?.InitInputCommandTransformMap(), this.a0m(), !0
     }
     OnEnd() {
-        return this.qhh(), this.Njd(), InputController_1.InputController.RemoveInputHandler(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharAnimBreakPoint, this.n8r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.BJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed, this.PPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed, this.xPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraModeChanged, this.cdu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.YC1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.AMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AutoMovingSettingChanged, this.Duc), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), this.h5u(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure, this.o8r), Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor, this.fZt), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), this.X6r = INVALID_INPUT_TIME, this.H6r.length = 0, this.j6r.length = 0, this.t6d = !1, this.QMe.clear(), this.V8r(), !0
+        return this.qhh(), this.Njd(), InputController_1.InputController.RemoveInputHandler(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharAnimBreakPoint, this.n8r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.BJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed, this.PPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed, this.xPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraModeChanged, this.cdu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.YC1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.AMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AutoMovingSettingChanged, this.Duc), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), this.h5u(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure, this.o8r), Info_1.Info.AxisInputOptimize && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor, this.fZt), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), this.X6r = INVALID_INPUT_TIME, this.H6r.length = 0, this.j6r.length = 0, this.t6d = !1, this.QMe.clear(), this.V8r(), this.zVg(), !0
     }
     OnTick(t) {
-        this.Mqu(t), this.t6c = !1, this.Y6r ? this.H8r(t) : (this.i8r(t), this.Ukl && this.xkl(t))
+        this.Mqu(t), this.t6c = !1, this.Y6r ? (this.H8r(t), this.bYg = 0, this.wYg.Reset()) : (this.i8r(t), this.Ukl && this.xkl(t))
     }
     Mqu(t) {
         if (0 !== this.j6r.length) {
@@ -391,23 +437,27 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     i8r(t) {
         let i = Vector_1.Vector.ZeroVectorProxy;
-        var e;
         if (this.Lie?.Valid && this.mBe.Valid)
             if (this.Lie.HasTag(1996624497))(i = this.GetWorldMoveDirectionCache()).IsNearlyZero() && (this.Lie.HasTag(1336868783) || this.nlc.GetAutoMovingState()) && (i = this.Hte.InputDirectProxy).IsNearlyZero() && (i = this.Hte.ActorForwardProxy), this.Hte.SetInputDirect(i, !0), this.K8r() ? this.Hte.SetInputFacing(this.Hte.ActorForwardProxy) : this.Q8r();
-            else if (this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.t6c = !0, i = this.GetMoveDirectionCache(), this._Cc(i, t), this.nlc.GetAutoMovingState() && (i = Vector_1.Vector.ForwardVectorProxy)) : this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar ? (this.t6c = !0, this.cz.DeepCopy(this.GetMoveVectorCache()), 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlyControlMode) && (this.cz.X = -this.cz.X), 1 < (e = i.SizeSquared()) && this.cz.DivisionEqual(Math.sqrt(e)), i = this.cz, this.InterruptAutoMoving("翱翔状态")) : (i = this.GetWorldMoveDirectionCache(), this._Cc(i, t), e = this.nlc.GetAutoMovingState(), i.IsNearlyZero() && (this.Lie.HasTag(1336868783) || e) && ((i = this.Hte.InputDirectProxy).IsNearlyZero() && (i = this.Hte.ActorForwardProxy), e) && (this.zC1(this.fz), this.fz.IsNearlyZero() || (this.fz.Normalize(), i.DeepCopy(this.fz))), i.IsNearlyZero() || (FormationDataController_1.FormationDataController.GlobalIsInFight || !e && !ModelManager_1.ModelManager.BattleUiModel?.FormationData?.AutoSprintSettingEnable) && !this.CheckAutoSprintTag() ? this.jT1 = 0 : this.JC1(e, t)), this.Hte.SetInputDirect(i, !this.t6c), this.Hte.UseControllerRotation) this.Hte.SetInputFacing(this.Hte.Actor.Controller.GetActorForwardVector(), !0);
-        else switch (this.mBe.PositionState) {
-            case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
-                this.X8r();
-                break;
-            case CharacterUnifiedStateTypes_1.ECharPositionState.Air:
-                this.mBe.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.WalkOnAir ? this.X8r() : this.Q8r();
-                break;
-            case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
-                this.Q8r();
-                break;
-            case CharacterUnifiedStateTypes_1.ECharPositionState.Floating:
-                this.X8r()
-        } else i = this.GetWorldMoveDirectionCache(), this.Hte.SetInputDirect(i, !0), this.Q8r()
+            else {
+                var e;
+                this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (this.t6c = !0, i = this.GetMoveDirectionCache(), this._Cc(i, t), this.nlc.GetAutoMovingState() && (i = Vector_1.Vector.ForwardVectorProxy)) : this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar ? (this.t6c = !0, this.cz.DeepCopy(this.GetMoveVectorCache()), 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlyControlMode) && (this.cz.X = -this.cz.X), 1 < (e = i.SizeSquared()) && this.cz.DivisionEqual(Math.sqrt(e)), i = this.cz, this.InterruptAutoMoving("翱翔状态")) : (i = this.GetWorldMoveDirectionCache(), this._Cc(i, t), e = this.nlc.GetAutoMovingState(), i.IsNearlyZero() && (this.Lie.HasTag(1336868783) || e) && ((i = this.Hte.InputDirectProxy).IsNearlyZero() && (i = this.Hte.ActorForwardProxy), e) && (this.zC1(this.fz), this.fz.IsNearlyZero() || (this.fz.Normalize(), i.DeepCopy(this.fz))), i.IsNearlyZero() || (FormationDataController_1.FormationDataController.GlobalIsInFight || !e && !ModelManager_1.ModelManager.BattleUiModel?.FormationData?.AutoSprintSettingEnable) && !this.CheckAutoSprintTag() ? this.jT1 = 0 : this.JC1(e, t));
+                if (this.wYg.Reset(), this.Hte.SetInputDirect(i, !this.t6c), this.Hte.UseControllerRotation) this.Hte.SetInputFacing(this.Hte.Actor.Controller.GetActorForwardVector(), !0);
+                else switch (this.mBe.PositionState) {
+                    case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
+                        this.X8r();
+                        break;
+                    case CharacterUnifiedStateTypes_1.ECharPositionState.Air:
+                        this.mBe.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.WalkOnAir ? this.X8r() : this.Q8r();
+                        break;
+                    case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
+                        this.Q8r();
+                        break;
+                    case CharacterUnifiedStateTypes_1.ECharPositionState.Floating:
+                        this.X8r()
+                }
+            }
+        else i = this.GetWorldMoveDirectionCache(), this.Hte.SetInputDirect(i, !0), this.Q8r()
     }
     CheckAutoSprintTag() {
         return this.Lie?.HasTag(-1752974e3) ?? !1
@@ -440,6 +490,19 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     L8r() {
         this.GetMoveVector(this.W6r), this.Y8r(this.W6r) ? Time_1.Time.SystemNow - this.X6r > MOVE_VECTOR_CACHE_TIME && (this.K6r.DeepCopy(this.W6r), this.K6r.Normalize(), this.X6r = INVALID_INPUT_TIME) : (this.K6r.DeepCopy(this.W6r), this.K6r.Normalize(), this.X6r = Time_1.Time.SystemNow)
     }
+    OnBpInputCompChanged() {
+        this.JVg()
+    }
+    JVg() {
+        var t = this.GetBpInputComp();
+        t ? (this.KVg.IsInited() || this.KVg.Init(this.H6r), this.XVg || (this.XVg = new InputActiveCondition_1.InputActiveCondition(this.Lie, this.Entity.GetComponent(183), this.OnEnableMoveAxisToButton)), 0 < t.激活移动输入映射按键事件?.InputActiveConditionGroup?.Num() ? this.XVg.SetActiveCondition(t.激活移动输入映射按键事件) : (this.XVg.SetActiveCondition(void 0), this.QVg = !1)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "[InitMoveAxisToButton] 缺少输入蓝图")
+    }
+    zVg() {
+        this.XVg && (this.XVg.Clear(), this.XVg = void 0)
+    }
+    YVg() {
+        this.QVg && this.KVg.TestEmitWithAxis(this.QMe)
+    }
     GetNewQuatInLockMode(t, i, e) {
         CameraUtility_1.CameraUtility.GetSocketLocation(void 0, i, this.cz, t), this.cz.SubtractionEqual(this.Hte.ActorLocationProxy);
         var i = GravityUtils_1.GravityUtils.GetPlanarSizeSquared2dForActor(this.Hte, this.cz);
@@ -466,13 +529,13 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
             let e = void 0;
             switch (t.State) {
                 case 1:
-                    e = this.w8r(t.Action, t.Time);
+                    e = this.w8r(t.Action, t.Time, t.Param);
                     break;
                 case 2:
-                    e = this.b8r(t.Action, t.Time);
+                    e = this.b8r(t.Action, t.Time, t.Param);
                     break;
                 case 3:
-                    e = this.G8r(t.Action, t.Time)
+                    e = this.G8r(t.Action, t.Time, t.Param)
             }
             e && 0 !== e.CommandType && s.push(new InputCommand(t.Action, t.State, t.Time, e, i))
         });
@@ -548,7 +611,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
                 this.rja(e);
                 break;
             case 12:
-                this.LPf(e)
+                this.PPf(e)
         }
         CharacterInputComponent_1.P0l.Stop()
     }
@@ -574,7 +637,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     rja(t) {
         this.Entity.CheckGetComponent(64)?.SetSoarBoostOn(0 < t.IntValue)
     }
-    LPf(t) {
+    PPf(t) {
         this.Gce && (1 === t.IntValue ? this.Gce.OnDropPress() : this.Gce.OnDropRelease())
     }
     s9r(t) {}
@@ -587,67 +650,67 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
         return UE.GameplayStatics.GetTimeSeconds(GlobalData_1.GlobalData.World)
     }
     SetActive(t) {
-        t ? this.Rne && (super.Enable(this.Rne, "[CharacterInputComponent.SetActive] this.DisableHandle=true"), this.Rne = void 0) : this.Rne || (this.Rne = super.Disable("[CharacterInputComponent.SetActive] this.DisableHandle=false"))
+        t ? this.Rne && (super.Enable(this.Rne, "[CharacterInputComponent.SetActive] this.DisableHandle=true"), this.Rne = void 0) : this.Rne || (this.Rne = super.Disable("[CharacterInputComponent.SetActive] this.DisableHandle=false")), this.KVg.Reset()
     }
-    x8r(t, i) {
+    x8r(t, i, e = 0) {
         if (this.Hte) {
-            var e = InputController_1.InputController.GetInputLayers(this.Entity.Id);
-            if (e) {
+            var s = InputController_1.InputController.GetInputLayers(this.Entity.Id);
+            if (s) {
                 CharacterInputComponent_1.w0l.Start();
-                for (const s of e) {
-                    if (s.CheckBlockDispatchEvent(t)) {
-                        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 45, "[CharacterInputComponent.DispatchPressEvent]输入的事件被LayerMap屏蔽", ["entityId", this.Entity.Id], ["layer", s.GetLayerType()], ["action", t]);
+                for (const h of s) {
+                    if (h.CheckBlockDispatchEvent(t)) {
+                        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 45, "[CharacterInputComponent.DispatchPressEvent]输入的事件被LayerMap屏蔽", ["entityId", this.Entity.Id], ["layer", h.GetLayerType()], ["action", t]);
                         break
                     }
-                    s.DispatchPressEvent(t, i)
+                    h.DispatchPressEventEx(t, i, e)
                 }
                 CharacterInputComponent_1.w0l.Stop()
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[CharacterInputComponent.DispatchPressEvent]输入层级为空", ["entityId", this.Entity.Id])
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
     }
-    B8r(t, i) {
+    B8r(t, i, e = 0) {
         if (this.Hte) {
-            var e = InputController_1.InputController.GetInputLayers(this.Entity.Id);
-            if (e) {
+            var s = InputController_1.InputController.GetInputLayers(this.Entity.Id);
+            if (s) {
                 CharacterInputComponent_1.B0l.Start();
-                for (const s of e) s.CheckBlockDispatchEvent(t) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 45, "[CharacterInputComponent.DispatchReleaseEvent]输入的事件被LayerMap屏蔽", ["entityId", this.Entity.Id], ["layer", s.GetLayerType()], ["action", t]) : s.DispatchReleaseEvent(t, i);
+                for (const h of s) h.CheckBlockDispatchEvent(t) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 45, "[CharacterInputComponent.DispatchReleaseEvent]输入的事件被LayerMap屏蔽", ["entityId", this.Entity.Id], ["layer", h.GetLayerType()], ["action", t]) : h.DispatchReleaseEventEx(t, i, e);
                 CharacterInputComponent_1.B0l.Stop()
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[CharacterInputComponent.DispatchReleaseEvent]输入层级为空", ["entityId", this.Entity.Id])
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
     }
-    w8r(t, i) {
+    w8r(t, i, e = 0) {
         if (this.Hte) {
-            var e = InputController_1.InputController.GetInputLayers(this.Entity.Id);
-            if (e) {
+            var s = InputController_1.InputController.GetInputLayers(this.Entity.Id);
+            if (s) {
                 CharacterInputComponent_1.b0l.Start();
-                for (const h of e) {
-                    var s = h.HandlePress(t, i);
-                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[CharacterInputComponent.HandlePress]输入层级处理指令", ["layerType", h.GetLayerType()], ["action", t], ["commandType", s.CommandType], ["commandValue", s.IntValue]), CharacterInputComponent_1.b0l.Stop(), s
+                for (const n of s) {
+                    var h = n.HandlePressEx(t, i, e);
+                    if (h && 0 !== h.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[CharacterInputComponent.HandlePress]输入层级处理指令", ["layerType", n.GetLayerType()], ["action", t], ["commandType", h.CommandType], ["commandValue", h.IntValue]), CharacterInputComponent_1.b0l.Stop(), h
                 }
                 CharacterInputComponent_1.b0l.Stop()
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[CharacterInputComponent.HandlePress]输入层级为空", ["entityId", this.Entity.Id])
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
     }
-    b8r(t, i) {
+    b8r(t, i, e = 0) {
         if (this.Hte) {
-            var e = InputController_1.InputController.GetInputLayers(this.Entity.Id);
-            if (e) {
+            var s = InputController_1.InputController.GetInputLayers(this.Entity.Id);
+            if (s) {
                 CharacterInputComponent_1.q0l.Start();
-                for (const h of e) {
-                    var s = h.HandleRelease(t, i);
-                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[CharacterInputComponent.HandleRelease]输入层级处理指令", ["layerType", h.GetLayerType()], ["action", t], ["commandType", s.CommandType], ["commandValue", s.IntValue]), CharacterInputComponent_1.q0l.Stop(), s
+                for (const n of s) {
+                    var h = n.HandleReleaseEx(t, i, e);
+                    if (h && 0 !== h.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[CharacterInputComponent.HandleRelease]输入层级处理指令", ["layerType", n.GetLayerType()], ["action", t], ["commandType", h.CommandType], ["commandValue", h.IntValue]), CharacterInputComponent_1.q0l.Stop(), h
                 }
                 CharacterInputComponent_1.q0l.Stop()
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[CharacterInputComponent.HandleRelease]输入层级为空", ["entityId", this.Entity.Id])
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
     }
-    G8r(t, i) {
+    G8r(t, i, e = 0) {
         if (this.Hte) {
-            var e = InputController_1.InputController.GetInputLayers(this.Entity.Id);
-            if (e)
-                for (const h of e) {
-                    var s = h.HandleHold(t, i);
-                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[CharacterInputComponent.HandleHold]输入层级处理指令", ["layerType", h.GetLayerType()], ["action", t], ["commandType", s.CommandType], ["commandValue", s.IntValue]), s
+            var s = InputController_1.InputController.GetInputLayers(this.Entity.Id);
+            if (s)
+                for (const n of s) {
+                    var h = n.HandleHoldEx(t, i, e);
+                    if (h && 0 !== h.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[CharacterInputComponent.HandleHold]输入层级处理指令", ["layerType", n.GetLayerType()], ["action", t], ["commandType", h.CommandType], ["commandValue", h.IntValue]), h
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[CharacterInputComponent.HandleHold]输入层级为空", ["entityId", this.Entity.Id])
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
     }
@@ -773,7 +836,7 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     }
     get nlc() {
         var t, i;
-        return this.olc || (t = this.Entity.GetComponent(217), i = this.Entity.GetComponent(222), this.olc = new InputContinuously(t, i), this.olc.InitConfig()), this.olc
+        return this.olc || (t = this.Entity.GetComponent(218), i = this.Entity.GetComponent(223), this.olc = new InputContinuously(t, i), this.olc.InitConfig()), this.olc
     }
     _Cc(t, i) {
         if (ModelManager_1.ModelManager.BattleUiModel.FormationData.AutoMovingSettingEnable) {

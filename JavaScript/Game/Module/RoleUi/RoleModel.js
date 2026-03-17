@@ -37,7 +37,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     RoleViewAgent_1 = require("./View/AgentData/RoleViewAgent");
 class RoleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.dco = new Map, this.Cco = new Map, this.BOf = new Map, this.kOf = new Map, this.gco = new Set, this.P9l = new Set, this.fco = new Map, this.pco = !1, this.vco = void 0, this.Mco = !1, this.RoleTrialIdList = new Set, this.u9f = new Map, this.qOf = !0, this.OOf = (t, r) => {
+        super(...arguments), this.dco = new Map, this.Cco = new Map, this.kOf = new Map, this.qOf = new Map, this.gco = new Set, this.P9l = new Set, this.fco = new Map, this.pco = !1, this.vco = void 0, this.Mco = !1, this.RoleTrialIdList = new Set, this.c9f = new Map, this.OOf = !0, this.GOf = (t, r) => {
             let o = -1,
                 n = -1;
             var i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0);
@@ -53,7 +53,7 @@ class RoleModel extends ModelBase_1.ModelBase {
                 o = t.GetLevelData();
             return r.GetLevel() !== o.GetLevel() ? o.GetLevel() - r.GetLevel() : e.GetRoleConfig().QualityId !== t.GetRoleConfig().QualityId ? t.GetRoleConfig().QualityId - e.GetRoleConfig().QualityId : e.GetRoleConfig().Priority !== t.GetRoleConfig().Priority ? t.GetRoleConfig().Priority - e.GetRoleConfig().Priority : -1
         }, this.yco = void 0, this.Ico = [], this.zyn = !1, this.xie = (e, t) => {
-            t && (t.Entity?.GetComponent(205)).RemoveTagAddOrRemoveListener(1733479717, this.Zyn), e && ((t = e.Entity?.GetComponent(205)).AddTagAddOrRemoveListener(1733479717, this.Zyn), this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.zyn))
+            t && (t.Entity?.GetComponent(206)).RemoveTagAddOrRemoveListener(1733479717, this.Zyn), e && ((t = e.Entity?.GetComponent(206)).AddTagAddOrRemoveListener(1733479717, this.Zyn), this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.zyn))
         }, this.Zyn = (e, t) => {
             1733479717 === e && (this.zyn = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, t))
         }
@@ -65,10 +65,10 @@ class RoleModel extends ModelBase_1.ModelBase {
         return this.Mco
     }
     SetCanUseSpecialTrialRole(e) {
-        this.qOf = e
+        this.OOf = e
     }
     CanUseSpecialTrialRole(e = void 0) {
-        return !(ModelManager_1.ModelManager.GameModeModel?.IsMulti || (e = e ?? ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id) && !this.IsDungeonCanUseSpecialTrialRole(e)) && this.qOf
+        return !(ModelManager_1.ModelManager.GameModeModel?.IsMulti || (e = e ?? ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id) && !this.IsDungeonCanUseSpecialTrialRole(e)) && this.OOf
     }
     IsDungeonCanUseSpecialTrialRole(e) {
         var t, e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
@@ -78,7 +78,7 @@ class RoleModel extends ModelBase_1.ModelBase {
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), !0
     }
     OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem), this.IsInRoleTrial = !1, this.dco.clear(), this.Cco.clear(), this.BOf.clear(), this.kOf.clear(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem), this.IsInRoleTrial = !1, this.dco.clear(), this.Cco.clear(), this.kOf.clear(), this.qOf.clear(), !0
     }
     UpdateRoleInfoByServerData(e) {
         for (const t of e) this.UpdateRoleInfo(t);
@@ -171,11 +171,11 @@ class RoleModel extends ModelBase_1.ModelBase {
             1 === r.GetRoleConfig().RoleType && t.push(r)
         }
         if (e)
-            for (const i of Array.from(this.kOf.keys())) {
-                var o = this.kOf.get(i);
+            for (const i of Array.from(this.qOf.keys())) {
+                var o = this.qOf.get(i);
                 o?.IsVisibleInFormation() && t.push(o)
             }
-        return t.sort((e, t) => this.OOf(e.GetDataId(), t.GetDataId())), t
+        return t.sort((e, t) => this.GOf(e.GetDataId(), t.GetDataId())), t
     }
     GetRoleListWithoutMainRole() {
         var e = Array.from(this.dco.keys()),
@@ -193,23 +193,23 @@ class RoleModel extends ModelBase_1.ModelBase {
         var t = this.GetRoleMap();
         if (!e) return t;
         var r, o, n = new Map(t);
-        for ([r, o] of this.kOf) o?.IsVisibleInFormation() && n.set(r, o);
+        for ([r, o] of this.qOf) o?.IsVisibleInFormation() && n.set(r, o);
         return n
     }
     GetRoleRobotMap() {
         return this.Cco
     }
     GetCommonRoleRobotMap() {
-        return this.BOf
+        return this.kOf
     }
     GetRoleFormationRobotMap() {
-        return this.kOf
+        return this.qOf
     }
     GetBattleTeamFirstRoleId() {
         return ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem?.GetConfigId
     }
     rVi(e) {
-        e.sort(this.OOf)
+        e.sort(this.GOf)
     }
     GetRoleDataById(e, t = !0) {
         let r = void 0;
@@ -225,7 +225,7 @@ class RoleModel extends ModelBase_1.ModelBase {
     }
     GetRoleRobotData(e) {
         let t = this.Cco.get(e);
-        return t || ((RoleUtils_1.RoleUtils.IsSpecialTrialRole(e) ? (t = new RoleSpecialRobotData_1.RoleSpecialRobotData(e), this.kOf) : (t = new RoleRobotData_1.RoleRobotData(e), this.BOf)).set(e, t), this.Cco.set(e, t)), t
+        return t || ((RoleUtils_1.RoleUtils.IsSpecialTrialRole(e) ? (t = new RoleSpecialRobotData_1.RoleSpecialRobotData(e), this.qOf) : (t = new RoleRobotData_1.RoleRobotData(e), this.kOf)).set(e, t), this.Cco.set(e, t)), t
     }
     HasAnyTrialRole() {
         for (const e of this.GetRoleSystemRoleList())
@@ -526,13 +526,13 @@ class RoleModel extends ModelBase_1.ModelBase {
         if (0 < t.length) {
             const i = Array.from(this.dco.keys());
             for (const l of t) i.push(l);
-            return e && this.dog(i), this.rVi(i), i
+            return e && this.cog(i), this.rVi(i), i
         }
         const i = this.GetRoleIdList();
-        return e && (this.dog(i), this.rVi(i)), i
+        return e && (this.cog(i), this.rVi(i)), i
     }
-    dog(e) {
-        for (const r of this.kOf.values()) {
+    cog(e) {
+        for (const r of this.qOf.values()) {
             var t;
             r.IsVisibleInRoleSystem() && (t = r.GetDataId(), 0 <= e.indexOf(t) || e.push(t))
         }
@@ -597,6 +597,10 @@ class RoleModel extends ModelBase_1.ModelBase {
                     if (ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(n.Id).ElementId === o.ElementId) return n;
             return t
         }
+    }
+    IsHasRole(e) {
+        var t;
+        return this.IsMainRole(e) ? (t = this.GetCurSelectMainRoleId(), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)?.ElementId === ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t).ElementId) : void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)
     }
     GetRoleLevelUpExp(e, t) {
         e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLevelConsume(e.LevelConsumeId, t);
@@ -789,7 +793,7 @@ class RoleModel extends ModelBase_1.ModelBase {
         return this.dco.has(e)
     }
     SetRoleBranch(e, t) {
-        this.u9f.set(e, t)
+        this.c9f.set(e, t)
     }
     IsRoleHasBranch(e) {
         e = this.GetRoleBranchIdList(e);
@@ -799,7 +803,7 @@ class RoleModel extends ModelBase_1.ModelBase {
         return ConfigManager_1.ConfigManager.RoleConfig.GetRoleBranchIds(e)
     }
     GetRoleCurrentBranchId(e) {
-        let t = this.u9f.get(e);
+        let t = this.c9f.get(e);
         return t = t || this.GetRoleDefaultBranchId(e)
     }
     GetRoleOppositeBranchId(e) {
@@ -824,7 +828,7 @@ class RoleModel extends ModelBase_1.ModelBase {
     }
     CheckCanSwitchRoleBranch(e = !1) {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !!t?.Valid && !(!(t = t.Entity.GetComponent(217))?.Valid || t.HasTag(1996802261) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ForbiddenActionInFight"), 1))
+        return !!t?.Valid && !(!(t = t.Entity.GetComponent(218))?.Valid || t.HasTag(1996802261) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ForbiddenActionInFight"), 1))
     }
     IsSkillNodeHasBranch(e) {
         e = this.GetSkillNodeBranchIdList(e);

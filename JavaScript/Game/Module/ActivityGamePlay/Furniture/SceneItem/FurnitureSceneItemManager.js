@@ -9,10 +9,10 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
     FurnitureSingleLevelItem_1 = require("./FurnitureSingleLevelItem");
 class FurnitureSceneItemManager {
     constructor() {
-        this.aKf = new Map, this.Vwg = []
+        this.hKf = new Map, this.Qwg = []
     }
     GetSceneSlotItemInfo(e) {
-        return this.aKf.get(e)
+        return this.hKf.get(e)
     }
     GetOrCreateSceneSlotItemInfo(e) {
         let t = this.GetSceneSlotItemInfo(e);
@@ -20,12 +20,12 @@ class FurnitureSceneItemManager {
             SlotEntityId: e,
             RootFurnitureSceneItem: void 0,
             SubFurnitureSceneItemMap: new Map
-        }, this.aKf.set(e, t)), t
+        }, this.hKf.set(e, t)), t
     }
     GetSceneSlotItemInfoMap() {
-        return this.aKf
+        return this.hKf
     }
-    wag(e) {
+    Pag(e) {
         switch (ModelManager_1.ModelManager.FurnitureModel.GetFurnitureSceneItemType(e)) {
             case 0:
                 return new FurnitureSingleLevelItem_1.FurnitureSingleLevelItem(e);
@@ -43,18 +43,18 @@ class FurnitureSceneItemManager {
         return this.GetSceneSlotItemInfo(e)?.SubFurnitureSceneItemMap.has(t) ?? !1
     }
     async LoadRootFurnitureSceneItemAsync(e, t, r, n) {
-        return !(t <= 0 || (e = this.GetOrCreateSceneSlotItemInfo(e)).RootFurnitureSceneItem) && (t = this.wag(t), e.RootFurnitureSceneItem = t, n ? t.LoadAndShowAsync(r) : t.LoadAsync(r))
+        return !(t <= 0 || (e = this.GetOrCreateSceneSlotItemInfo(e)).RootFurnitureSceneItem) && (t = this.Pag(t), e.RootFurnitureSceneItem = t, n ? t.LoadAndShowAsync(r) : t.LoadAsync(r))
     }
     UnloadRootFurnitureSceneItem(e) {
         e = this.GetSceneSlotItemInfo(e);
-        e && this.rFg(e)
+        e && this.kFg(e)
     }
-    rFg(e) {
+    kFg(e) {
         var t = e.RootFurnitureSceneItem;
         t && (t.Unload(), e.RootFurnitureSceneItem = void 0)
     }
     async LoadSubFurnitureSceneItemAsync(e, t, r, n, i) {
-        return !(t <= 0 || (e = this.GetOrCreateSceneSlotItemInfo(e)).SubFurnitureSceneItemMap.has(r)) && (t = this.wag(t), e.SubFurnitureSceneItemMap.set(r, t), i ? t.LoadAndShowAsync(n) : t.LoadAsync(n))
+        return !(t <= 0 || (e = this.GetOrCreateSceneSlotItemInfo(e)).SubFurnitureSceneItemMap.has(r)) && (t = this.Pag(t), e.SubFurnitureSceneItemMap.set(r, t), i ? t.LoadAndShowAsync(n) : t.LoadAsync(n))
     }
     ShowRootFurnitureSceneItem(e) {
         e = this.GetSceneSlotItemInfo(e);
@@ -66,9 +66,9 @@ class FurnitureSceneItemManager {
     }
     UnloadSubFurnitureSceneItem(e, t) {
         e = this.GetSceneSlotItemInfo(e);
-        e && this.oFg(e, t)
+        e && this.qFg(e, t)
     }
-    oFg(e, t) {
+    qFg(e, t) {
         e = e.SubFurnitureSceneItemMap;
         e.has(t) && (e.get(t)?.Unload(), e.delete(t))
     }
@@ -81,25 +81,25 @@ class FurnitureSceneItemManager {
         }
     }
     UnloadAllFurnitureSceneItem() {
-        if (0 !== this.aKf.size) {
-            for (const e of this.aKf.values()) {
+        if (0 !== this.hKf.size) {
+            for (const e of this.hKf.values()) {
                 e.RootFurnitureSceneItem?.Unload();
                 for (const t of e.SubFurnitureSceneItemMap.values()) t.Unload()
             }
-            this.DoUnloadNeedUnloadedSceneItem(), this.aKf.clear(), this.Vwg.length = 0
+            this.DoUnloadNeedUnloadedSceneItem(), this.hKf.clear(), this.Qwg.length = 0
         }
     }
     MarkFurnitureSceneItemAsNeedUnload(e, t) {
         e = this.GetOrCreateSceneSlotItemInfo(e);
-        t === FurnitureDefine_1.FURNITURE_SCENE_SLOT_SUB_SLOT_INDEX ? e.RootFurnitureSceneItem && (this.Hwg(e.RootFurnitureSceneItem), e.RootFurnitureSceneItem = void 0) : e.SubFurnitureSceneItemMap.has(t) && (this.Hwg(e.SubFurnitureSceneItemMap.get(t)), e.SubFurnitureSceneItemMap.delete(t))
+        t === FurnitureDefine_1.FURNITURE_SCENE_SLOT_SUB_SLOT_INDEX ? e.RootFurnitureSceneItem && (this.Kwg(e.RootFurnitureSceneItem), e.RootFurnitureSceneItem = void 0) : e.SubFurnitureSceneItemMap.has(t) && (this.Kwg(e.SubFurnitureSceneItemMap.get(t)), e.SubFurnitureSceneItemMap.delete(t))
     }
-    Hwg(e) {
-        e && !this.Vwg.includes(e) && (e.MarkAsNeedUnload(), this.Vwg.push(e))
+    Kwg(e) {
+        e && !this.Qwg.includes(e) && (e.MarkAsNeedUnload(), this.Qwg.push(e))
     }
     DoUnloadNeedUnloadedSceneItem() {
-        if (0 !== this.Vwg.length) {
-            for (const e of this.Vwg) e.Unload();
-            this.Vwg.length = 0
+        if (0 !== this.Qwg.length) {
+            for (const e of this.Qwg) e.Unload();
+            this.Qwg.length = 0
         }
     }
 }

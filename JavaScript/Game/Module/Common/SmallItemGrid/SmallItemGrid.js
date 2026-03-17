@@ -38,6 +38,7 @@ const UE = require("ue"),
     SmallItemGridVisionFetterComponent_1 = require("./SmallItemGridComponent/SmallItemGridVisionFetterComponent"),
     SmallItemGridVisionRoleHeadComponent_1 = require("./SmallItemGridComponent/SmallItemGridVisionRoleHeadComponent"),
     SmallItemTopRightTagComponent_1 = require("./SmallItemGridComponent/SmallItemTopRightTagComponent"),
+    SmallItemGridLockBlackBigComponent_1 = require("./SmallItemGridComponent/SmallItemGridLockBlackBigComponent"),
     TRIAL_ROLE_ID = 1e4;
 class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
     constructor() {
@@ -127,7 +128,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
         var e = t.ItemConfigId,
             i = (this.Data = t.Data, this.GetTexture(1)),
             o = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(t.ItemConfigId);
-        t.IsIconHide ? i?.SetUIActive(!1) : t.IconPath ? this.SetTextureByPath(t.IconPath, i) : 13 === o ? this.eV1(e) : 17 === o ? this.Ehm(e) : 21 === o ? this.sCg(e) : this.UTt(e), this.SetItemQuality(t), this.dal(t), this.RefreshTopRightText(t), this.SetExtendToggleEnable(!0), this.RefreshSkin(t, e)
+        t.IsIconHide ? i?.SetUIActive(!1) : t.IconPath ? this.SetTextureByPath(t.IconPath, i) : 13 === o ? this.eV1(e) : 17 === o ? this.Ehm(e) : 21 === o ? this.aCg(e) : this.UTt(e), this.SetItemQuality(t), this.dal(t), this.RefreshTopRightText(t), this.SetExtendToggleEnable(!0), this.RefreshSkin(t, e)
     }
     SetElement(t) {
         this.RefreshComponent(SmallItemGridElementComponent_1.SmallItemGridElementComponent, void 0 !== t, t)
@@ -139,18 +140,15 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
         var e = t.ItemConfigId,
             i = t.MonsterId,
             o = t.PhantomId,
-            m = t.QualityIconResourceId,
-            l = t.IsQualityHidden,
-            n = t.IconHidden,
-            n = (this.Data = t.Data, n ? this.GetTexture(1)?.SetUIActive(!1) : i ? this.pwt(i) : o ? this.Gzs(o) : this.UTt(e), this.GetSprite(0));
-        l ? n.SetUIActive(!1) : void 0 !== m ? (this.vwt(m), this.nwt = t.ItemConfigId || 0) : this.SetQuality(e), this.dal(t), this.RefreshTopRightText(t), this.SetExtendToggleEnable(!0)
+            m = t.IconHidden;
+        this.Data = t.Data, m ? this.GetTexture(1)?.SetUIActive(!1) : i ? this.pwt(i) : o ? this.Gzs(o) : this.UTt(e), this.Wtd(t.IsQualityHidden, t.QualityId, e, t.QualityIcon, t.QualityType), this.dal(t), this.RefreshTopRightText(t), this.SetExtendToggleEnable(!0)
     }
     Sbt(t) {
         let e = t.ItemConfigId;
         this.Data = t.Data;
         var i, o = this.GetTexture(1),
             m = (e > TRIAL_ROLE_ID && (m = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(e), e = m.ParentId), t.SkinId);
-        m ? (i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(m).RoleHeadIconLarge, this.SetRoleSkinIcon(i, o, m)) : (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).RoleHeadIconBig, this.SetRoleIcon(i, o, e)), o.SetUIActive(!0), this.Wtd(t.IsQualityHidden, t.QualityId, e, t.QualityType), this.dal(t), this.RefreshTopRightText(t), this.SetExtendToggleEnable(!0)
+        m ? (i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(m).RoleHeadIconLarge, this.SetRoleSkinIcon(i, o, m)) : (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).RoleHeadIconBig, this.SetRoleIcon(i, o, e)), o.SetUIActive(!0), this.Wtd(t.IsQualityHidden, t.QualityId, e, t.QualityIcon, t.QualityType), this.dal(t), this.RefreshTopRightText(t), this.SetExtendToggleEnable(!0)
     }
     Kzd(t) {
         this.Data = t.Data;
@@ -172,6 +170,9 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
     }
     SetLockBlackVisible(t) {
         this.RefreshComponent(SmallItemGridLockBlackComponent_1.SmallItemGridLockBlackComponent, t, t)
+    }
+    SetLockBlackBigVisible(t) {
+        this.RefreshComponent(SmallItemGridLockBlackBigComponent_1.SmallItemGridLockBlackBigComponent, t, t)
     }
     SetCurrentEquipmentVisible(t) {
         this.RefreshComponent(SmallItemGridCurrentEquipmentComponent_1.SmallItemGridCurrentEquipmentComponent, t, t)
@@ -221,7 +222,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
             t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(t);
         t ? (this.SetTextureByPath(t.IconMiddle, e), e.SetUIActive(!0)) : e.SetUIActive(!1)
     }
-    sCg(t) {
+    aCg(t) {
         var e = this.GetTexture(1);
         void 0 !== t && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(t)?.Icon) ? (this.SetTextureByPath(t, e), e.SetUIActive(!0)) : e.SetUIActive(!1)
     }
@@ -256,11 +257,11 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
     }
     jpl(t) {
         var e = this.GetSprite(0);
-        t ? this.Wtd(t.IsQualityHidden, t.QualityId, t.ItemConfigId, t.QualityType) : e.SetUIActive(!1)
+        t ? this.Wtd(t.IsQualityHidden, t.QualityId, t.ItemConfigId, t.QualityIcon, t.QualityType) : e.SetUIActive(!1)
     }
-    Wtd(t, e, i, o) {
-        var m = this.GetSprite(0);
-        t ? m.SetUIActive(!1) : 0 < e ? (this.SetQualityIconById(m, e, void 0, o), m.SetUIActive(!0), this.nwt = i || 0) : 0 === e ? (t = ModelManager_1.ModelManager.SmallItemGridModel.DefaultQualitySpritePath, this.SetSpriteByPath(t, m, !1), m.SetUIActive(!0), this.nwt = i || 0) : this.SetQuality(i)
+    Wtd(t, e, i, o, m) {
+        var l = this.GetSprite(0);
+        t ? l.SetUIActive(!1) : StringUtils_1.StringUtils.IsEmpty(o) ? void 0 !== e && 0 < e ? (this.SetQualityIconById(l, e, void 0, m), l.SetUIActive(!0), this.nwt = i || 0) : 0 === e ? (t = ModelManager_1.ModelManager.SmallItemGridModel.DefaultQualitySpritePath, this.SetSpriteByPath(t, l, !1), l.SetUIActive(!0), this.nwt = i || 0) : this.SetQuality(i) : (this.vwt(o), this.nwt = i || 0)
     }
     Hpl(t) {
         var e, i = this.GetSprite(8);

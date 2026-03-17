@@ -179,6 +179,9 @@ class Buff {
     get DeadRemove() {
         return this.deadremove()
     }
+    get bOnlyLocalAdd() {
+        return this.bonlylocaladd()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -716,6 +719,10 @@ class Buff {
     deadremove() {
         var t = this.J7.__offset(this.z7, 116);
         return !t || !!this.J7.readInt8(this.z7 + t)
+    }
+    bonlylocaladd() {
+        var t = this.J7.__offset(this.z7, 118);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.Buff = Buff;

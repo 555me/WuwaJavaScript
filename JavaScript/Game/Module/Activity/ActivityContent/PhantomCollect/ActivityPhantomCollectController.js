@@ -21,10 +21,10 @@ class ActivityPhantomCollectController extends ActivityControllerBase_1.Activity
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(19635, this.OnPhantomCollectUpdateNotify)
+        Net_1.Net.Register(17215, this.OnPhantomCollectUpdateNotify)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(19635)
+        Net_1.Net.UnRegister(17215)
     }
     OnGetActivityResource(t) {
         return "UiItem_ActivityPhantomCollect"
@@ -45,9 +45,9 @@ class ActivityPhantomCollectController extends ActivityControllerBase_1.Activity
     }
     static async PhantomCollectRewardReceiveRequest(t) {
         var e = new Protocol_1.Aki.Protocol.k$n,
-            e = (e.h5n = t, e.w6n = ActivityPhantomCollectController.ActivityId, await Net_1.Net.CallAsync(25478, e));
+            e = (e.h5n = t, e.w6n = ActivityPhantomCollectController.ActivityId, await Net_1.Net.CallAsync(16185, e));
         if (e)
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25478);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16185);
             else {
                 e = ActivityPhantomCollectController.GetCurrentActivityDataById();
                 if (e) {

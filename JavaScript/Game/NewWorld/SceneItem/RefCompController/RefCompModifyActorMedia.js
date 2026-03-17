@@ -12,9 +12,9 @@ class RefCompModifyActorMedia extends RefCompControllerBase_1.RefCompControllerB
         super(...arguments), this.Type = 3
     }
     HandleActorMedia(e) {
-        "ChangeMediaPlayDA" === e.Config.Type && this.Ztg(e.Config)
+        "ChangeMediaPlayDA" === e.Config.Type && this.eig(e.Config)
     }
-    Ztg(s) {
+    eig(s) {
         const a = s.MediaPlayDa;
         if (a && "None" !== a) ResourceSystem_1.ResourceSystem.LoadAsync(a, UE.PDA_MediaPlayDataAsset_C, e => {
             if (e?.IsValid())

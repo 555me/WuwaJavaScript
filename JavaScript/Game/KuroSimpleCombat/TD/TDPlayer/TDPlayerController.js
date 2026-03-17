@@ -90,11 +90,11 @@ class TowerDefensePlayerController {
     }
     static ced() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(217)?.AddTag(-1383501816)
+        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(218)?.AddTag(-1383501816)
     }
     static ded() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(217)?.RemoveTag(-1383501816)
+        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(218)?.RemoveTag(-1383501816)
     }
     static TogglePlayerFollower() {
         var t = this.IsPlayerFollowerEnabled();
@@ -207,7 +207,7 @@ class TowerDefensePlayerController {
     static BeginMontageSkillFollower(e) {
         var t = e.SkillId,
             s = this.Model.PossessedFollowerEntity?.GetComponent(42);
-        const i = this.Model.PossessedFollowerEntity?.GetComponent(220);
+        const i = this.Model.PossessedFollowerEntity?.GetComponent(221);
         s && i && !i.IsSkillInCd(t) && s.Active && s.BeginSkillAsync(t, {
             Reason: "TDPlayerController.BeginSkillFollower"
         }).then(t => {
@@ -360,7 +360,7 @@ class TowerDefensePlayerController {
         var t = this.Model.PossessedFollowerKscEntity?.GetSkillComp();
         if (t) {
             var e = t.GetSkillCollDown(),
-                s = this.Model.PossessedFollowerEntity?.GetComponent(220);
+                s = this.Model.PossessedFollowerEntity?.GetComponent(221);
             if (s) {
                 t = this.Model.SkillId2SkillData;
                 if (t)
@@ -390,7 +390,7 @@ class TowerDefensePlayerController {
     }
     static Mad(t, e) {
         var s, i, o = this.GetFollowListenSkillData(t);
-        return o ? (i = this.Model.PossessedFollowerKscEntity) ? 1 === o.SkillType ? void 0 === (s = (this.Model.PossessedFollowerEntity?.GetComponent(220))?.GetGroupSkillCdInfo(o.SkillId)) ? 0 : e ? s.CurRemainingCd : s.CurMaxCd : (i = (s = i.GetSkillComp()?.Skills_)?.Num(), o = o.SkillId, !i || i <= o ? (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机CDSkill不合法", ["proxyId", t]), 0) : (i = s.Get(o)) && i.IsValid() ? e ? i.GetSkillCoolDownRemain() : i.GetSkillCoolDownMax() : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机技能不合法", ["proxyId", t]), 0)) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防监听辅助机实体不存在", ["proxyId", t]), 0) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机没有CD技能", ["proxyId", t]), 0)
+        return o ? (i = this.Model.PossessedFollowerKscEntity) ? 1 === o.SkillType ? void 0 === (s = (this.Model.PossessedFollowerEntity?.GetComponent(221))?.GetGroupSkillCdInfo(o.SkillId)) ? 0 : e ? s.CurRemainingCd : s.CurMaxCd : (i = (s = i.GetSkillComp()?.Skills_)?.Num(), o = o.SkillId, !i || i <= o ? (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机CDSkill不合法", ["proxyId", t]), 0) : (i = s.Get(o)) && i.IsValid() ? e ? i.GetSkillCoolDownRemain() : i.GetSkillCoolDownMax() : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机技能不合法", ["proxyId", t]), 0)) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防监听辅助机实体不存在", ["proxyId", t]), 0) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机没有CD技能", ["proxyId", t]), 0)
     }
     static GMd(t, e) {
         var s;

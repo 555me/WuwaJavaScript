@@ -47,10 +47,11 @@ class LevelEventSportsState extends LevelGeneralBase_1.LevelEventBase {
         switch (t.Type) {
             case 1:
             case 6:
+            case 3:
             case 5:
                 break;
             default:
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "LevelEventSportsState Ski: 类型必须对应GeneralLogicTreeContext | Entity | Trigger", ["ContextType", t.Type]))
+                return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "LevelEventSportsState Ski: 类型必须对应GeneralLogicTreeContext | Entity | LevelPlay | Trigger", ["ContextType", t.Type]))
         }
         let r = void 0;
         var o = this.thh(t);
@@ -68,6 +69,9 @@ class LevelEventSportsState extends LevelGeneralBase_1.LevelEventBase {
                 break;
             case 6:
                 t = e.TreeConfigId + "/" + e.NodeId;
+                break;
+            case 3:
+                t = "LevelPlay:" + e.LevelPlayId.toString();
                 break;
             case 5:
                 r = EntitySystem_1.EntitySystem.GetComponent(e.TriggerEntityId, 0);

@@ -93,5 +93,5 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
         this.MeshStreamTaskId !== MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID && (ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(this.MeshStreamTaskId), this.MeshStreamTaskId = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID)
     }
 };
-UiDecorationLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(38)], UiDecorationLoadComponent), exports.UiDecorationLoadComponent = UiDecorationLoadComponent;
+UiDecorationLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(40)], UiDecorationLoadComponent), exports.UiDecorationLoadComponent = UiDecorationLoadComponent;
 //# sourceMappingURL=UIDecorationLoadComponent.js.map

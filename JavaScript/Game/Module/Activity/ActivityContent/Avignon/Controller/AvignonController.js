@@ -16,10 +16,10 @@ class AvignonController extends ActivityControllerBase_1.ActivityControllerBase 
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(28143, this.kSc)
+        Net_1.Net.Register(16306, this.kSc)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(28143)
+        Net_1.Net.UnRegister(16306)
     }
     OnGetIsOpeningActivityRelativeView() {
         for (const e of ["AvignonActivityMainView", "AvignonStageTaskView"])
@@ -42,8 +42,8 @@ class AvignonController extends ActivityControllerBase_1.ActivityControllerBase 
     static RequestTaskReward(t) {
         var e = new Protocol_1.Aki.Protocol.ofc,
             r = (e.gps = t, ModelManager_1.ModelManager.AvignonModel.GetAvignonActivityId());
-        e.w6n = r, Net_1.Net.Call(24289, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21826) : ModelManager_1.ModelManager.AvignonModel.UpdateTaskRewardStatus(t))
+        e.w6n = r, Net_1.Net.Call(17393, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20404) : ModelManager_1.ModelManager.AvignonModel.UpdateTaskRewardStatus(t))
         })
     }
 }

@@ -60,7 +60,7 @@ class GravityFlipModel extends ModelBase_1.ModelBase {
         return this.xY_(this.CurrentGravityDirection)
     }
     get TargetDirection() {
-        var e = this.GravityFlipEntity?.GetComponent(217);
+        var e = this.GravityFlipEntity?.GetComponent(218);
         return !e || 1 !== e.GetTagCount(-1377409745) ? -1 : e.HasTag(1937741205) ? 180 : e.HasTag(590629922) ? 0 : e.HasTag(-231334097) ? 90 : e.HasTag(-584695776) ? 270 : -1
     }
     OnChangeMode() {

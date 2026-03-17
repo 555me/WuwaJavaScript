@@ -22,7 +22,7 @@ let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent exte
         super(...arguments), this.IsSearchByAi = void 0, this.SearchEntity = void 0, this.IsUsingByAi = void 0, this.LastUsedTime = -AI_USED_COLD_DOWN, this.EnableHandler = void 0, this.MoveComp = void 0, this.OnEntityDeadEvent = void 0
     }
     static get Dependencies() {
-        return [214]
+        return [215]
     }
     OnStart() {
         this.LastUsedTime = -AI_USED_COLD_DOWN, this.IsUsingByAi = !1, this.Emn(), this.OnEntityDeadEvent = () => {

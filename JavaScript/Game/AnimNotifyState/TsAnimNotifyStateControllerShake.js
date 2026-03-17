@@ -11,24 +11,25 @@ const UE = require("ue"),
     CharacterUtils_1 = require("../NewWorld/Character/CharacterUtils");
 class TsAnimNotifyStateControllerShake extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.Effect = void 0, this.Name = void 0, this.IsLooping = !1, this.IsIgnoreTimeDilation = !1, this.IsPlayWhilePaused = !1
+        super(...arguments), this.Effect = void 0, this.Name = void 0, this.IsLooping = !1, this.IsIgnoreTimeDilation = !1, this.IsPlayWhilePaused = !1, this.ActiveSet = new Set
     }
-    Constructor() {}
+    Constructor() {
+        this.ActiveSet = new Set
+    }
     K2_NotifyBegin(e, r) {
         if (Info_1.Info.IsInGamepad()) {
-            e = e.GetOwner();
-            if (e instanceof TsBaseCharacter_1.default && e.CharacterActorComponent?.IsAutonomousProxy && Global_1.Global.CharacterController) {
-                e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.GetEntityIdNoBlueprint());
-                if (!e?.Valid) return !1;
-                if (!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(e)) return !1;
-                ControllerHolder_1.ControllerHolder.GamepadController.PlayKuroForceFeedback(this.Effect, this.Name, this.IsLooping, this.IsIgnoreTimeDilation, this.IsPlayWhilePaused, "TsAnimNotifyStateControllerShake")
+            var t = e.GetOwner();
+            if (t instanceof TsBaseCharacter_1.default && t.CharacterActorComponent?.IsAutonomousProxy && Global_1.Global.CharacterController) {
+                t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.GetEntityIdNoBlueprint());
+                if (!t?.Valid) return !1;
+                if (!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(t)) return !1;
+                ControllerHolder_1.ControllerHolder.GamepadController.PlayKuroForceFeedback(this.Effect, this.Name, this.IsLooping, this.IsIgnoreTimeDilation, this.IsPlayWhilePaused, "TsAnimNotifyStateControllerShake"), this.ActiveSet || (this.ActiveSet = new Set), this.ActiveSet.add(e)
             }
         }
         return !0
     }
     K2_NotifyEnd(e, r) {
-        e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && e.CharacterActorComponent?.IsAutonomousProxy && Global_1.Global.CharacterController && ControllerHolder_1.ControllerHolder.GamepadController.StopKuroForceFeedback(this.Effect, this.Name), !0
+        return this.ActiveSet.delete(e) && ControllerHolder_1.ControllerHolder.GamepadController.StopKuroForceFeedback(this.Effect, this.Name), !0
     }
     GetNotifyName() {
         return "手柄震动"

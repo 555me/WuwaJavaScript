@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.UiActorPool = exports.UiPoolActor = void 0;
-const ActorSystem_1 = require("../../Core/Actor/ActorSystem"),
+const UE = require("ue"),
     CustomPromise_1 = require("../../Core/Common/CustomPromise"),
     Log_1 = require("../../Core/Common/Log"),
     Stats_1 = require("../../Core/Common/Stats"),
@@ -107,7 +107,7 @@ class UiPoolActor {
         this.$dr = o
     }
     Clear() {
-        this.IsValid && (ActorSystem_1.ActorSystem.Put("UiPoolActor.Clear", this.OCe), this.OCe = void 0)
+        this.IsValid && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.OCe, !0), this.OCe = void 0)
     }
 }
 exports.UiPoolActor = UiPoolActor;

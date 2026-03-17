@@ -43,7 +43,7 @@ class SkillButtonData {
         for ([o, n] of this.Config.DynamicEffectTagMap) this.DynamicEffectTagIdMap.set(o, n);
         this.SkillIconTagIds = [];
         for (const d of this.Config.SkillIconTags) this.SkillIconTagIds.push(d);
-        this.ConfigRole && (this.kY_(this.ConfigRole), this.WXd(this.ConfigRole), this.DefaultHidden = 0 < this.ConfigRole.VisibleTags.length), this.ConfigFollower && (this.kY_(this.ConfigFollower), this.DefaultHidden = !this.ConfigFollower.IsVisible), this.ConfigVehicle && this.kY_(this.ConfigVehicle), this.vSo = i.IsLongPressControlCamera, this.TSo = t.GetComponent(42), this.LSo = t.GetComponent(220), this.GameplayTagComponent = t.GetComponent(217), this.BuffComponent = t.GetComponent(222), this.u1t = t.GetComponent(0), this.RSo = t.GetComponent(67), this.$te = t.GetComponent(184), this.USo = t.GetComponent(46), this.Cvl = t.GetComponent(242), this.pWu = t.GetComponent(323), this.InitCustomHandle(), this.InitVehicleHandle(), this.qSo(), this.RefreshIsExploreAsFight(), this.RefreshSkillId(), this.RefreshAttributeId(), this.RefreshFormationAttributeId(), this.SetExploreSkillChange(!1), this.pmi(), this.RefreshDynamicEffect(), this.RefreshIsEnable(), this.RefreshIsVisible(), this.RefreshSkillTexturePath(), (this.ConfigRole || this.ConfigFollower) && (this.RefreshFrameSpriteColor(), this.NSo(), this.OSo()), this.RefreshLongPressTime(), this.RefreshIsShowLongPress(), this.RefreshIsEnableLongPress(), this.RefreshConfigIsShowLongPress(), this.RefreshIsOccupy()
+        this.ConfigRole && (this.kY_(this.ConfigRole), this.WXd(this.ConfigRole), this.DefaultHidden = 0 < this.ConfigRole.VisibleTags.length), this.ConfigFollower && (this.kY_(this.ConfigFollower), this.DefaultHidden = !this.ConfigFollower.IsVisible), this.ConfigVehicle && this.kY_(this.ConfigVehicle), this.vSo = i.IsLongPressControlCamera, this.TSo = t.GetComponent(42), this.LSo = t.GetComponent(221), this.GameplayTagComponent = t.GetComponent(218), this.BuffComponent = t.GetComponent(223), this.u1t = t.GetComponent(0), this.RSo = t.GetComponent(67), this.$te = t.GetComponent(184), this.USo = t.GetComponent(46), this.Cvl = t.GetComponent(243), this.pWu = t.GetComponent(325), this.InitCustomHandle(), this.InitVehicleHandle(), this.qSo(), this.RefreshIsExploreAsFight(), this.RefreshSkillId(), this.RefreshAttributeId(), this.RefreshFormationAttributeId(), this.SetExploreSkillChange(!1), this.pmi(), this.RefreshDynamicEffect(), this.RefreshIsEnable(), this.RefreshIsVisible(), this.RefreshSkillTexturePath(), (this.ConfigRole || this.ConfigFollower) && (this.RefreshFrameSpriteColor(), this.NSo(), this.OSo()), this.RefreshLongPressTime(), this.RefreshIsShowLongPress(), this.RefreshIsEnableLongPress(), this.RefreshConfigIsShowLongPress(), this.RefreshIsOccupy()
     }
     Reset() {
         this.qxa = 0, this.sDe = void 0, this.Config = void 0, this.ConfigRole = void 0, this.ConfigFollower = void 0, this.DefaultSkillId = void 0, this.SkillIdTagMap = void 0, this.E9_ = 0, this.RO = InputEnums_1.EInputAction.None, this.ZMe = void 0, this.FormationData = void 0, this.AttributeIdTagMap = void 0, this.AttributeEnableTagIds = void 0, this.AttributeId = 0, this.MaxAttributeId = 0, this.IsEnableWhenAttributeNoEnough = !1, this.FormationAttributeIdTagMap.clear(), this.FormationAttributeId = 0, this.XMc = !1, this.vSo = void 0, this.TSo = void 0, this.LSo = void 0, this.GameplayTagComponent = void 0, this.BuffComponent = void 0, this.u1t = void 0, this.RSo = void 0, this.$te = void 0, this.Cvl = void 0, this.RoleConfig = void 0, this.ESo = void 0, this.SSo = void 0, this.ySo = void 0, this.ISo = void 0, this.npo = !1, this.BSo = !0, this.CustomHandle = void 0, this.IsLimitCountCustom = !1, this.RemainingCountCustom = 0, this.TotalCoolDownCustom = 0, this.HideCoolDownTextCustom = !1, this.gvl = !0, this.pvl = !1, this.fvl = 0, this.IsExploreAsFight = !1, this.I9_ = 0
@@ -471,12 +471,12 @@ class SkillButtonData {
         return [0, 0]
     }
     IsVehicleSkillInCd() {
-        if (this.Cvl?.IsOnVehicle && (this.Cvl.IsVehicleType("Gongduola") && (this.Cvl.VehicleEntity?.GetComponent(260))?.IsSprintSkillInCd())) return !0;
+        if (this.Cvl?.IsOnVehicle && (this.Cvl.IsVehicleType("Gongduola") && (this.Cvl.VehicleEntity?.GetComponent(261))?.IsSprintSkillInCd())) return !0;
         return !1
     }
     GetVehicleSkillCd() {
         if (this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola")) {
-            var t = this.Cvl.VehicleEntity?.GetComponent(260)?.GetSprintSkillRemainingCd();
+            var t = this.Cvl.VehicleEntity?.GetComponent(261)?.GetSprintSkillRemainingCd();
             if (t) return t
         }
         return [0, 0]
@@ -496,7 +496,7 @@ class SkillButtonData {
     }
     InitVehicleHandle() {
         var t;
-        this.IsLimitCountVehicleSkill = !1, this.RemainingCountVehicleSkill = 0, 5 === this.CSo && this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola") && (this.IsLimitCountVehicleSkill = !0, t = this.Cvl.VehicleEntity?.GetComponent(260)) && (this.RemainingCountVehicleSkill = t.GetSprintSkillUsableCount())
+        this.IsLimitCountVehicleSkill = !1, this.RemainingCountVehicleSkill = 0, 5 === this.CSo && this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola") && (this.IsLimitCountVehicleSkill = !0, t = this.Cvl.VehicleEntity?.GetComponent(261)) && (this.RemainingCountVehicleSkill = t.GetSprintSkillUsableCount())
     }
     IsEnableLongPress() {
         return this.gvl
@@ -522,7 +522,7 @@ class SkillButtonData {
     RefreshLongPressDuration() {
         let t = void 0;
         var i;
-        this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && this.Cvl?.IsEnableLongPressLeave() && (t = this.Cvl?.VehicleEntity), t && (i = t?.GetComponent(253)?.GetHoldConfig(this.RO), this.fvl = i ? i[1] : 0), this.pWu && 0 < (i = this.pWu.GetLongPressDuration(this.RO)) && (this.fvl = i)
+        this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && this.Cvl?.IsEnableLongPressLeave() && (t = this.Cvl?.VehicleEntity), t && (i = t?.GetComponent(254)?.GetHoldConfig(this.RO), this.fvl = i ? i[1] : 0), this.pWu && 0 < (i = this.pWu.GetLongPressDuration(this.RO)) && (this.fvl = i)
     }
     GetLongPressDuration() {
         return this.fvl
@@ -541,7 +541,7 @@ class SkillButtonData {
     GetIsLongPressing() {
         let t = void 0;
         this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && (t = this.Cvl?.VehicleEntity);
-        var i = !!t?.GetComponent(253)?.IsHoldingAction(this.RO),
+        var i = !!t?.GetComponent(254)?.IsHoldingAction(this.RO),
             s = !!this.pWu?.IsHoldingAction(this.RO);
         return i || s
     }

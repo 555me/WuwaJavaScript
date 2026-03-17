@@ -22,11 +22,13 @@ class PersonalPlayerTitleComponent extends UiPanelBase_1.UiPanelBase {
         }, this.ehc = () => {
             var e = new PersonalPlayerTitleItem_1.PersonalPlayerTitleItem;
             return e.SetToggleCallBack(this.thc), e
-        }, this.thc = (e, t) => {
-            this.Jac = t, this.RefreshPlayerTitleInfo(), this.xqe.SelectGridProxy(e)
+        }, this.thc = (e, i) => {
+            this.Jac = i, this.RefreshPlayerTitleInfo(), this.xqe.SelectGridProxy(e)
         }, this.OnClickConfirm = () => {
-            let e = this.Jac.PlayerTitleId;
-            this.p5i.CurPlayerTitleId === e && (e = 0), PersonalController_1.PersonalController.SendChangePlayerTitleRequest(e)
+            if (!this.Jac.IsExpired()) {
+                let e = this.Jac.PlayerTitleId;
+                this.p5i.CurPlayerTitleId === e && (e = 0), PersonalController_1.PersonalController.SendChangePlayerTitleRequest(e)
+            }
         }, this.yVd = () => {
             ControllerHolder_1.ControllerHolder.ItemController.OpenTitleTipsByItemId(this.Jac.PlayerTitleId)
         }
@@ -43,7 +45,8 @@ class PersonalPlayerTitleComponent extends UiPanelBase_1.UiPanelBase {
             [7, UE.UIItem],
             [8, UE.UIItem],
             [9, UE.UIItem],
-            [10, UE.UIButtonComponent]
+            [10, UE.UIButtonComponent],
+            [11, UE.UIText]
         ], this.BtnBindInfo = [
             [10, this.yVd]
         ]
@@ -52,8 +55,10 @@ class PersonalPlayerTitleComponent extends UiPanelBase_1.UiPanelBase {
         this.ZKd = new PersonalPlayerTitleMiniPreView_1.PersonalPlayerTitleMiniPreView, await this.ZKd.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.ehc, !0), this.AddEventListener()
     }
     async OnBeforeShowAsyncImplement() {
-        var e = this.fwd();
-        await this.xqe.RefreshByDataAsync(e);
+        var e = this.fwd(),
+            i = (await this.xqe.RefreshByDataAsync(e), this.p5i.CurPlayerTitleId ?? 0),
+            i = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleData(i);
+        i && i.IsExpired() && PersonalController_1.PersonalController.SendChangePlayerTitleRequest(0);
         this.Jac = e[0], this.xqe.SelectGridProxy(0), this.xqe.ScrollToGridIndex(0), this.RefreshPlayerTitleInfo()
     }
     OnBeforeDestroy() {
@@ -72,29 +77,31 @@ class PersonalPlayerTitleComponent extends UiPanelBase_1.UiPanelBase {
         this.P7e = e
     }
     RefreshPlayerTitleInfo() {
-        var e, t, i, r;
-        this.GetItem(7)?.SetActive(void 0 !== this.Jac), this.Jac && (e = PlayerTitleById_1.configPlayerTitleById.GetConfig(this.Jac.PlayerTitleId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TitleName), t = this.GetText(3), this.Jac.IsUnLock ? (t.SetUIActive(!0), r = e.Id, i = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleStarLevel(r), r = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleInfoString(r, i, !0), t.SetText(r)) : t.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Description), e.IsShowProgress ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.ItemAccess, this.Jac.CurProgress, this.Jac.TargetProgress) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.ItemAccess), i = this.Jac.UnlockTime, r = this.GetItem(8), i ? (r.SetUIActive(!0), this.GetText(6).SetText(TimeUtil_1.TimeUtil.DateFormat4String(i / 1e3))) : r.SetUIActive(!1), this.RefreshConfirmBtnState(), this.ZKd.RefreshView(this.Jac))
+        var e, i, t, s;
+        this.GetItem(7)?.SetActive(void 0 !== this.Jac), this.Jac && (t = PlayerTitleById_1.configPlayerTitleById.GetConfig(this.Jac.PlayerTitleId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.TitleName), i = this.GetText(3), this.Jac.IsEffective() ? (i.SetUIActive(!0), e = t.Id, s = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleStarLevel(e), e = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleInfoString(e, s, !0), i.SetText(e)) : i.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.Description), t.IsShowProgress ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.ItemAccess, this.Jac.CurProgress, this.Jac.TargetProgress) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.ItemAccess), s = this.Jac.UnlockTime, e = this.GetItem(8), s && !this.Jac.IsExpired() ? (e.SetUIActive(!0), this.GetText(6).SetText(TimeUtil_1.TimeUtil.DateFormat4String(s / 1e3))) : e.SetUIActive(!1), i = this.Jac.IsTimeLimitTitle(), (t = this.GetText(11)) && (t.SetUIActive(i && !this.Jac.IsExpired()), i) && !this.Jac.IsExpired() && (s = this.Jac.GetRemainingDays(), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "LimitTimeTitle", s)), this.RefreshConfirmBtnState(), this.ZKd.RefreshView(this.Jac))
     }
     RefreshScrollView() {
         var e = this.fwd();
         this.xqe.RefreshByData(e);
-        let t = 0;
-        t = (t = -1 !== this.eXd && this.p5i.CurPlayerTitleId <= 0 ? e.findIndex(e => e.PlayerTitleId === this.eXd) : t) < 0 ? 0 : t, this.xqe.SelectGridProxy(t), this.xqe.ScrollToGridIndex(t), this.eXd = this.p5i.CurPlayerTitleId, ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(this.xqe.GetGrid(t), !0)
+        let i = 0;
+        i = (i = -1 !== this.eXd && this.p5i.CurPlayerTitleId <= 0 ? e.findIndex(e => e.PlayerTitleId === this.eXd) : i) < 0 ? 0 : i, this.xqe.SelectGridProxy(i), this.xqe.ScrollToGridIndex(i), this.eXd = this.p5i.CurPlayerTitleId, ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(this.xqe.GetGrid(i), !0)
     }
     RefreshConfirmBtnState() {
-        var e = this.p5i.CurPlayerTitleId,
-            t = this.Jac.IsUnLock;
-        this.P7e && this.P7e(t, e === this.Jac.PlayerTitleId)
+        var e = this.p5i.CurPlayerTitleId;
+        this.P7e && this.P7e(this.Jac.IsEffective(), e === this.Jac.PlayerTitleId)
     }
     fwd() {
-        var t = [...ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleList()],
-            i = t.findIndex(e => e.PlayerTitleId === this.p5i.CurPlayerTitleId);
-        if (!(i <= 0 || t.length <= i)) {
-            var e = t[i];
-            for (let e = i; 0 < e; e--) t[e] = t[e - 1];
-            t[0] = e
+        var i = [...ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleList()],
+            t = i.findIndex(e => e.PlayerTitleId === this.p5i.CurPlayerTitleId);
+        if (!(t <= 0 || i.length <= t)) {
+            var e = i[t];
+            if (!e.IsExpired()) {
+                e = i[t];
+                for (let e = t; 0 < e; e--) i[e] = i[e - 1];
+                i[0] = e
+            }
         }
-        return t
+        return i
     }
 }
 exports.PersonalPlayerTitleComponent = PersonalPlayerTitleComponent;

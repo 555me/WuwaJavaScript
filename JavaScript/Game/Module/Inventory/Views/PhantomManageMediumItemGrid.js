@@ -33,7 +33,6 @@ class PhantomManageMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
             d = {
                 Type: 4,
                 Data: e,
-                ItemConfigId: e.GetConfigId(),
                 StarLevel: t,
                 IsNewVisible: i.IsNewAttributeItem(r),
                 IsLockVisible: e.GetIsLock(),
@@ -43,19 +42,19 @@ class PhantomManageMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
             },
             e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r),
             i = e.GetCurrentSlotData();
-        if (d.Level = e.GetCost(), d.IsLevelTextUseChangeColor = !0, d.BottomText = "+" + e.GetPhantomLevel().toString(), d.IsOmitBottomText = !0, 0 < i.length) {
-            var n = i[0]?.SlotState ?? 0,
-                s = i[1]?.SlotState ?? 0,
+        if (d.ItemConfigId = e.GetConfigId(!0), d.QualityId = t, d.Level = e.GetCost(), d.IsLevelTextUseChangeColor = !0, d.BottomText = "+" + e.GetPhantomLevel().toString(), d.IsOmitBottomText = !0, 0 < i.length) {
+            var s = i[0]?.SlotState ?? 0,
+                n = i[1]?.SlotState ?? 0,
                 m = i[2]?.SlotState ?? 0;
             switch (t) {
                 case 3:
-                    d.VisionSlotStateList = [n];
+                    d.VisionSlotStateList = [s];
                     break;
                 case 4:
-                    d.VisionSlotStateList = [n, s];
+                    d.VisionSlotStateList = [s, n];
                     break;
                 case 5:
-                    d.VisionSlotStateList = [n, s, m]
+                    d.VisionSlotStateList = [s, n, m]
             }
         }!a && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(r) && (i = e.GetUniqueId(), t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(i), r = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(i), d.VisionRoleHeadInfo = {
             RoleConfigId: t,

@@ -34,7 +34,7 @@ class BattleQteContext {
     }
     jUe(a, t) {
         if (this.MessageId) {
-            var r = a.GetComponent(217);
+            var r = a.GetComponent(218);
             let e = !0,
                 o = void 0;
             if (r) {

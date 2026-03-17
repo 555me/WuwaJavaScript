@@ -12,7 +12,7 @@ const UE = require("ue"),
     InputKeyItem_1 = require("./InputKeyItem");
 class InputMultiKeyItem extends UiPanelBase_1.UiPanelBase {
     constructor(e = !0, s = !0, t) {
-        super(), this._At = void 0, this.uAt = void 0, this.cAt = void 0, this.mAt = void 0, this.xNf = !1, this.vq = !1, this.dAt = !0, this.CAt = !0, this.wTt = void 0, this.ktf = 0, this.XBo = () => {
+        super(), this._At = void 0, this.uAt = void 0, this.cAt = void 0, this.mAt = void 0, this.BNf = !1, this.vq = !1, this.dAt = !0, this.CAt = !0, this.wTt = void 0, this.ktf = 0, this.XBo = () => {
             this.mAt && this.gAt(this.mAt)
         }, this.Dut = e => {
             this.mAt && this.mAt.ActionOrAxisName === e && this.gAt(this.mAt)
@@ -56,14 +56,14 @@ class InputMultiKeyItem extends UiPanelBase_1.UiPanelBase {
         this._At?.Refresh(e), this.GetText(0)?.SetUIActive(!1), this.uAt?.SetActive(!1), this.ktf = 1
     }
     RefreshByActionOrAxis(e, s = !1) {
-        this.mAt = e, this.xNf = s, this.gAt(e, s)
+        this.mAt = e, this.BNf = s, this.gAt(e, s)
     }
     gAt(s, e = 0) {
         if (this.cAt) {
             var t, i = s.ActionOrAxisName;
             this.cAt.Reset();
             let e = InputSettingsManager_1.InputSettingsManager.GetActionKeyDisplayData(this.cAt, i);
-            !(e = e || InputSettingsManager_1.InputSettingsManager.GetAxisKeyDisplayData(this.cAt, i)) || (i = s.Index ?? 0, !(i = this.cAt.GetDisplayKeyNameList(i))) || i.length <= 0 || this.xNf && 1 === i.length ? (this._At?.SetActive(!1), this.uAt?.SetActive(!1), this.GetText(0)?.SetUIActive(!1), this.ktf = 0) : (1 === i.length && (this.ktf = 1, t = {
+            !(e = e || InputSettingsManager_1.InputSettingsManager.GetAxisKeyDisplayData(this.cAt, i)) || (i = s.Index ?? 0, !(i = this.cAt.GetDisplayKeyNameList(i))) || i.length <= 0 || this.BNf && 1 === i.length ? (this._At?.SetActive(!1), this.uAt?.SetActive(!1), this.GetText(0)?.SetUIActive(!1), this.ktf = 0) : (1 === i.length && (this.ktf = 1, t = {
                 KeyName: i[0],
                 IsLongPressDisable: s.IsLongPressDisable,
                 LongPressTime: s.LongPressTime,
@@ -91,7 +91,7 @@ class InputMultiKeyItem extends UiPanelBase_1.UiPanelBase {
                 IsShowTextArrowWhenPress: s.IsShowTextArrowWhenPress,
                 IsShowTextArrowWhenRelease: s.IsShowTextArrowWhenRelease,
                 DescriptionId: s.DescriptionId
-            }, this.xNf ? this.fAt(i) : this.fAt(t, i, s.LinkString)))
+            }, this.BNf ? this.fAt(i) : this.fAt(t, i, s.LinkString)))
         }
     }
     SetEnable(e, s = !1) {

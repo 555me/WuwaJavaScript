@@ -32,7 +32,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.zJa = void 0, this.S9_ = void 0, this.dLm = void 0, this.cIm = void 0, this.$5d = new Map, this.W5d = [], this.TDe = void 0, this.$hm = "", this.Whm = 0, this._Om = !1, this.uOm = !1, this.$An = t => {
             for (const i of this.$5d.values()) i.SpecialParamName === t && (i.SetText(), i.SetRedDot())
-        }, this.FTf = () => {
+        }, this.QTf = () => {
             this.dOm(!0)
         }, this.l7i = t => {
             "HonamiStoryMainView" === t.ViewName && this.Qhm(!1)
@@ -56,7 +56,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             UiManager_1.UiManager.OpenView("HonamiStoryPermanentTaskView")
         }, this.Z5d = () => {
             UiManager_1.UiManager.OpenView("HonamiStoryLimitTaskView")
-        }, this.WDg = () => {
+        }, this.JDg = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
             return !!t && t.CheckIfInLimitTime()
         }, this._eh = async () => {
@@ -76,7 +76,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
         }, this.UEm = () => {
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
             return !!t && t.IsItemCollectionHasRedDot()
-        }, this.dIm = () => ModelManager_1.ModelManager.HonamiStoryModel.CheckIsNewInInventory(), this.XCf = () => ModelManager_1.ModelManager.HonamiStoryModel.IsShopHasRedDot(), this.xEm = () => ModelManager_1.ModelManager.HonamiStoryModel.IsTechHasRedDot(), this.xom = t => {
+        }, this.dIm = () => ModelManager_1.ModelManager.HonamiStoryModel.CheckIsNewInInventory(), this.JCf = () => ModelManager_1.ModelManager.HonamiStoryModel.IsShopHasRedDot(), this.xEm = () => ModelManager_1.ModelManager.HonamiStoryModel.IsTechHasRedDot(), this.xom = t => {
             var i = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
             i && (i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i.EndRewardTime, "{0}") ?? "", t?.SetText(i))
         }, this.Bom = t => {
@@ -120,10 +120,10 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
         }), await this.cIm.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.rif(), this.HVd(), await this.$Vd()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished, this.l7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySetVisible, this.FTf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished, this.l7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStorySetVisible, this.QTf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished, this.l7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySetVisible, this.FTf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished, this.l7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStorySetVisible, this.QTf)
     }
     OnBeforeShow() {
         UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor(), HonamiStoryUtil_1.HonamiStoryUtil.CheckInMainQuest() || (this.sSt(), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
@@ -221,7 +221,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             ComponentId: 7,
             FunctionId: 10117,
             OnClickCallback: this.X5d,
-            ShowRedDot: this.XCf
+            ShowRedDot: this.JCf
         }, {
             Type: 4,
             ComponentId: 8,
@@ -244,7 +244,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase {
             Type: 7,
             ComponentId: 11,
             OnClickCallback: this.Z5d,
-            ShowCallback: this.WDg,
+            ShowCallback: this.JDg,
             SetTextCallback: this.xom,
             ShowRedDot: this.Uom
         }])

@@ -18,8 +18,8 @@ class DamageFilter extends ExtraEffectBase_1.BuffEffect {
         return !this.lNe
     }
     static ApplyEffects(e, r, t, a, s, f, i) {
-        var E = e.GetComponent(222),
-            r = r.GetComponent(222);
+        var E = e.GetComponent(223),
+            r = r.GetComponent(223);
         if (E && r) {
             var c = e.GetComponent(42),
                 o = new ExtraEffectBaseTypes_1.RequirementPayload,

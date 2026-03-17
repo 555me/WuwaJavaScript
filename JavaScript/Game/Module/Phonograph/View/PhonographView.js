@@ -20,7 +20,7 @@ const UE = require("ue"),
     PhonographMusicPlayItem_1 = require("../Component/PhonographMusicPlayItem");
 class PhonographView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.AlbumGenericLayout = void 0, this.MusicGenericLayout = void 0, this.MusicMap = new Map, this.CaptionComponent = void 0, this.SequencePlayer = void 0, this.Hzd = 0, this.wsg = 0, this.OnCreateAlbumItem = () => {
+        super(...arguments), this.AlbumGenericLayout = void 0, this.MusicGenericLayout = void 0, this.MusicMap = new Map, this.CaptionComponent = void 0, this.SequencePlayer = void 0, this.Hzd = 0, this.bsg = 0, this.OnCreateAlbumItem = () => {
             var e = new PhonographAlbumItem_1.PhonographAlbumItem;
             return e.OnClickAlbumItem = this.OnClickAlbumItem, e
         }, this.OnCreateMusicItem = () => {
@@ -28,7 +28,7 @@ class PhonographView extends UiTickViewBase_1.UiTickViewBase {
             return e.OnClickMusicItem = this.OnClickMusicItem, e
         }, this.OnClickAlbumItem = (e, r) => {
             var o;
-            this.wsg = e, this.AlbumGenericLayout.SelectGridProxy(r);
+            this.bsg = e, this.AlbumGenericLayout.SelectGridProxy(r);
             const i = (this.MusicMap.get(e) ?? []).sort((e, r) => {
                 var o = ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId === e,
                     i = ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId === r;
@@ -52,7 +52,7 @@ class PhonographView extends UiTickViewBase_1.UiTickViewBase {
             this.RunAsyncTask(r), this.SequencePlayer?.PlaySequencePurely("Album"), this.RefreshAlbumInfo(e)
         }, this.OnClickMusicItem = (e, r) => {
             var o;
-            ModelManager_1.ModelManager.PhonographModel.CurrentSelectMusicId = e, ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(e) ? (this.MusicGenericLayout.SelectGridProxy(r), this.Hzd = ControllerHolder_1.ControllerHolder.PhonographController.PlayMusic(e, ModelManager_1.ModelManager.PhonographModel.IsGlobal), ModelManager_1.ModelManager.PhonographModel?.RemoveNewMusic(e), this.RefreshMusicInfo(e), this.SequencePlayer?.PlaySequencePurely("Single"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhonographRemoveNewTag), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhonographSwitchMusic), (o = new LogReportDefine_1.PhonographPlayLogEvent).i_item_id = e, o.i_album_id = this.wsg, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)) : (this.RefreshMusicInfo(e), this.MusicGenericLayout.SelectGridProxy(r))
+            ModelManager_1.ModelManager.PhonographModel.CurrentSelectMusicId = e, ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(e) ? (this.MusicGenericLayout.SelectGridProxy(r), this.Hzd = ControllerHolder_1.ControllerHolder.PhonographController.PlayMusic(e, ModelManager_1.ModelManager.PhonographModel.IsGlobal), ModelManager_1.ModelManager.PhonographModel?.RemoveNewMusic(e), this.RefreshMusicInfo(e), this.SequencePlayer?.PlaySequencePurely("Single"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhonographRemoveNewTag), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhonographSwitchMusic), (o = new LogReportDefine_1.PhonographPlayLogEvent).i_item_id = e, o.i_album_id = this.bsg, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)) : (this.RefreshMusicInfo(e), this.MusicGenericLayout.SelectGridProxy(r))
         }, this.OnClickSetBgMusic = () => {
             var e, r = ModelManager_1.ModelManager.PhonographModel.CurrentSelectMusicId,
                 o = ModelManager_1.ModelManager.PhonographModel.RecordMusicId === r ? 0 : r;

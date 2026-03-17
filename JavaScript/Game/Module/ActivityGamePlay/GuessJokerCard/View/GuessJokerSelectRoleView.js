@@ -29,20 +29,20 @@ const UE = require("ue"),
     UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class GuessJokerSelectRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.PopupCaption = void 0, this.tFe = void 0, this.bOe = void 0, this.wVl = void 0, this.ROf = void 0, this.c3f = void 0, this.Y$f = void 0, this.xzf = void 0, this.$pt = void 0, this.pDg = new Map, this.u9g = !1, this.uyi = () => {
+        super(...arguments), this.PopupCaption = void 0, this.tFe = void 0, this.bOe = void 0, this.wVl = void 0, this.LOf = void 0, this.d3f = void 0, this.z$f = void 0, this.Bzf = void 0, this.$pt = void 0, this.IDg = new Map, this.SQg = !1, this.uyi = () => {
             var e = new GuessJokerSelectRoleItem_1.GuessJokerSelectRoleItem;
-            return e.BindClickCallBack(this.d3f), e
-        }, this.rOe = () => new ActivitySmallItemGrid_1.ActivitySmallItemGrid, this.fjg = e => {
-            var i = this.pDg.get(e);
-            i && (i(), this.pDg.delete(e))
-        }, this.d3f = e => {
-            this.BXe(e), this.gjg("Switch"), this.m3f()
-        }, this.Z$f = () => {
-            this.xzf?.CloseDetail()
+            return e.BindClickCallBack(this.m3f), e
+        }, this.rOe = () => new ActivitySmallItemGrid_1.ActivitySmallItemGrid, this.miC = e => {
+            var i = this.IDg.get(e);
+            i && (i(), this.IDg.delete(e))
+        }, this.m3f = e => {
+            this.BXe(e), this.fiC("Switch"), this.f3f()
+        }, this.eWf = () => {
+            this.Bzf?.CloseDetail()
         }, this.p5t = () => {
             var e, i;
-            this.ROf && (e = this.ROf.Level, e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(e), (i = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByRoleId(e.AiRole)) && ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowOnlyGuessJokerNpc(i.NpcId), 3 === (i = e.FirstEnterFlow).length && ControllerHolder_1.ControllerHolder.FlowController.StartFlow(i[0], parseInt(i[1]), parseInt(i[2])), this.u9g = !0, this.CloseMe())
-        }, this.vOg = e => {
+            this.LOf && (e = this.LOf.Level, e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(e), (i = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByRoleId(e.AiRole)) && ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowOnlyGuessJokerNpc(i.NpcId), 3 === (i = e.FirstEnterFlow).length && ControllerHolder_1.ControllerHolder.FlowController.StartFlow(i[0], parseInt(i[1]), parseInt(i[2])), this.SQg = !0, this.CloseMe())
+        }, this.JOg = e => {
             e = 1 !== e;
             this.GetItem(19).SetUIActive(e), this.GetItem(22).SetUIActive(e), this.GetButton(23).RootUIComp.SetUIActive(e), this.GetButton(24).RootUIComp.SetUIActive(e)
         }, this._5e = () => {
@@ -55,10 +55,10 @@ class GuessJokerSelectRoleView extends UiViewBase_1.UiViewBase {
             } else ModelManager_1.ModelManager.GuessJokerGamePlayModel.HideAllGuessJokerNpc();
             UiManager_1.UiManager.ResetToBattleView()
         }, this.j5c = () => {
-            if (this.ROf) {
-                const e = this.ROf.Level;
+            if (this.LOf) {
+                const e = this.LOf.Level;
                 ControllerHolder_1.ControllerHolder.GuessJokerController.JokerGuessRewardRequest(e, () => {
-                    this.Q8i(e), this.ROf?.RefreshRedDot()
+                    this.Q8i(e), this.LOf?.RefreshRedDot()
                 })
             }
         }
@@ -92,14 +92,14 @@ class GuessJokerSelectRoleView extends UiViewBase_1.UiViewBase {
             [24, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [14, this.p5t],
-            [17, this.Z$f],
-            [20, this.vOg],
+            [17, this.eWf],
+            [20, this.JOg],
             [21, this.j5c]
         ]
     }
     async OnBeforeStartAsync() {
         var e = [],
-            e = (this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.PopupCaption.SetCloseCallBack(this._5e), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.$pt.BindSequenceCloseEvent(this.fjg), this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.uyi), this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), this.rOe), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, e.push(this.wVl.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())), this.xzf = new GuessJokerHeroSkillItem_1.GuessJokerHeroSkillItem, e.push(this.xzf.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(e), ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelIdList()),
+            e = (this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.PopupCaption.SetCloseCallBack(this._5e), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.$pt.BindSequenceCloseEvent(this.miC), this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.uyi), this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), this.rOe), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, e.push(this.wVl.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())), this.Bzf = new GuessJokerHeroSkillItem_1.GuessJokerHeroSkillItem, e.push(this.Bzf.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(e), ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelIdList()),
             i = (await this.tFe.RefreshByDataAsync(e), this.OpenParam),
             e = this.tFe.GetLayoutItemList();
         let t = void 0;
@@ -113,7 +113,7 @@ class GuessJokerSelectRoleView extends UiViewBase_1.UiViewBase {
         this.PauseTimeDilation(), UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()
     }
     OnBeforeHide() {
-        this.u9g ? this.u9g = !1 : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.ResumeTimeDilation()
+        this.SQg ? this.SQg = !1 : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.ResumeTimeDilation()
     }
     PauseTimeDilation() {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("GuessJokerSelectRoleView")
@@ -122,21 +122,21 @@ class GuessJokerSelectRoleView extends UiViewBase_1.UiViewBase {
         UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("GuessJokerSelectRoleView")
     }
     PushCameraHandle(e, i, t) {
-        this.c3f && UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(this.c3f, i, t)
+        this.d3f && UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(this.d3f, i, t)
     }
     PopCameraHandle(e, i, t, r) {
-        this.c3f && UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(this.c3f, i, t, r)
+        this.d3f && UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(this.d3f, i, t, r)
     }
     BXe(e) {
         var i, t, r;
-        this.ROf !== e && (this.ROf && this.ROf.OnDeselected(), e.OnSelected(), this.ROf = e, r = this.ROf.Level, void 0 !== (t = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(r))) && (t = t.AiRole, void 0 !== (i = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByRoleId(t))) && (this.Z3g(r), e.RefreshRedDot(), t = i.SelectRoleCameraId, r = GuessJokerUtils_1.GuessJokerUtils.GetCameraNameByCameraId(t), this.c3f = r, this.Y$f = GuessJokerUtils_1.GuessJokerUtils.GetCameraSettingNameByCameraId(t), this.Q8i(e.Level))
+        this.LOf !== e && (this.LOf && this.LOf.OnDeselected(), e.OnSelected(), this.LOf = e, r = this.LOf.Level, void 0 !== (t = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(r))) && (t = t.AiRole, void 0 !== (i = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByRoleId(t))) && (this.k4g(r), e.RefreshRedDot(), t = i.SelectRoleCameraId, r = GuessJokerUtils_1.GuessJokerUtils.GetCameraNameByCameraId(t), this.d3f = r, this.z$f = GuessJokerUtils_1.GuessJokerUtils.GetCameraSettingNameByCameraId(t), this.Q8i(e.Level))
     }
-    Z3g(e) {
+    k4g(e) {
         var i = ModelManager_1.ModelManager.SpringManorModel.ActivityData;
         i && (i = i.GetGuessJokerGameData(e)) && i.Unlock && !i.FirstPass && !(i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerUnlockLevelClicked) ?? new Set).has(e) && (i.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerUnlockLevelClicked, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuessJokerRedDotNotify))
     }
-    m3f() {
-        this.Y$f && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "【action】Push Camera：" + this.Y$f), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.Y$f, !0, !0, "1001"))
+    f3f() {
+        this.z$f && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "【action】Push Camera：" + this.z$f), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.z$f, !0, !0, "1001"))
     }
     Q8i(e) {
         var i = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(e),
@@ -155,14 +155,14 @@ class GuessJokerSelectRoleView extends UiViewBase_1.UiViewBase {
                     s = (this.GetText(6).ShowTextNew(n ? r.SkillName : "GuessJoker_SkillNameLockText"), this.GetText(7).ShowTextNew(n ? r.SkillDesc : "GuessJoker_SkillDescLockText"), n ? "GuessJoker_RematchConfirmText" : "GuessJoker_ConfirmText"),
                     s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), s, t), this.SetTextureByPath(r.SkillIconPath, this.GetTexture(9)), i.PassReward),
                     t = (this.SVl(s, o), this.GetButton(14).RootUIComp.SetUIActive(a), a || this.wVl.SetTextByTextId(i.LockText), this.wVl.SetUiActive(!a), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim) ?? new Set);
-                t.has(e) ? (this.gjg("Unlock", () => {
+                t.has(e) ? (this.fiC("Unlock", () => {
                     this.GetTexture(9).SetUIActive(n), this.GetSprite(8).SetUIActive(!n)
                 }), t.delete(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim, t)) : (this.GetTexture(9).SetUIActive(n), this.GetSprite(8).SetUIActive(!n))
             }
         }
     }
-    gjg(e, i) {
-        this.$pt?.PlaySequencePurely(e), i && this.pDg.set(e, i)
+    fiC(e, i) {
+        this.$pt?.PlaySequencePurely(e), i && this.IDg.set(e, i)
     }
     SVl(e, i) {
         if (0 === e) this.bOe.SetActive(!1);

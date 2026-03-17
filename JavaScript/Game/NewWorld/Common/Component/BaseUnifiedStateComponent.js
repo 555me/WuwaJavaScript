@@ -65,7 +65,7 @@ let BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = class BaseUnifiedS
         }, this.IsInGameInternal = void 0
     }
     OnStart() {
-        return this.ActorComponent = this.Entity.GetComponent(1), this.TagComponent = this.Entity.GetComponent(217), this.IsInGameInternal = !1, this.InitCharState(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Xrn), !0
+        return this.ActorComponent = this.Entity.GetComponent(1), this.TagComponent = this.Entity.GetComponent(218), this.IsInGameInternal = !1, this.InitCharState(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Xrn), !0
     }
     OnActivate() {
         this.SetIsInGame(this.Entity.Active)
@@ -90,7 +90,7 @@ let BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = class BaseUnifiedS
     }
     static Load() {
         if (this.BaseNeedLoad) {
-            this.PositionTagIdList = [-1898186757, 504239013, 40422668, 855966206, 485336017], this.MoveTagIdList = [-1867662364, 248240472, 498191540, -1625986130, 874657114, 316338736, 1781274524, -1756660346, 1453491643, -1515012024, -846247571, -1989694637, -1654460638, 2060652336, 2111364199, 756800494, 262865373, 31862857, -1973127492, -1504358738, -652371212, -648310348, 457513750, -1220068999, 84868970, 1785019708, 1502279607, 389944200, -2027866845, -959917199, 1552667325, 427266238, -1013665181, -158175522, -778097560, 1247739683], this.DirectionTagIdList = [-1150819426, 428837378, -1462404775, 1260125908], this.PositionEnumToTagId = new Map, this.PositionEnumToTagIdInverse = new Map;
+            this.PositionTagIdList = [-1898186757, 504239013, 40422668, 855966206, 1888918118, 485336017, 696962771, 1198017570], this.MoveTagIdList = [-1867662364, 248240472, 498191540, -1625986130, 874657114, 316338736, 1781274524, -1756660346, 1453491643, -1515012024, -846247571, -1989694637, -1654460638, 2060652336, 2111364199, 756800494, 262865373, 31862857, -1973127492, -1504358738, -652371212, -648310348, 457513750, -1220068999, 84868970, 1785019708, 1502279607, 389944200, -2027866845, -959917199, 1552667325, 427266238, -1013665181, -158175522, -778097560, 1247739683, -351765627, 1592489318, 928922346], this.DirectionTagIdList = [-1150819426, 428837378, -1462404775, 1260125908, -1572157546], this.PositionEnumToTagId = new Map, this.PositionEnumToTagIdInverse = new Map;
             for (const e of BaseUnifiedStateComponent_1.PositionEnumKeys) this.PositionEnumToTagId.set(e, this.PositionTagIdList[e]), this.PositionEnumToTagIdInverse.set(this.PositionTagIdList[e], e);
             this.MoveEnumToTagId = new Map, this.MoveEnumToTagIdInverse = new Map;
             for (const t of BaseUnifiedStateComponent_1.MoveEnumKeys) this.MoveEnumToTagId.set(t, this.MoveTagIdList[t]), this.MoveEnumToTagIdInverse.set(this.MoveTagIdList[t], t);

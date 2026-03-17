@@ -43,10 +43,10 @@ class CloseLoadingProcess extends PendingProcess {
 }
 class LevelLoadingController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return LevelLoadingController.CameraFade = new CameraFadeLoading_1.CameraFadeLoading, LevelLoadingController.UYt = [], Net_1.Net.Register(16602, this.fyu), !0
+        return LevelLoadingController.CameraFade = new CameraFadeLoading_1.CameraFadeLoading, LevelLoadingController.UYt = [], Net_1.Net.Register(23398, this.fyu), !0
     }
     static OnClear() {
-        return LevelLoadingController.CameraFade = void 0, LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(16602), !0
+        return LevelLoadingController.CameraFade = void 0, LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(23398), !0
     }
     static OnTick(e) {
         if (LevelLoadingController.UYt && 0 !== LevelLoadingController.UYt.length && !LevelLoadingController.QZe) switch (LevelLoadingController.QZe = LevelLoadingController.UYt[0], LevelLoadingController.QZe.ProcessType) {
@@ -247,7 +247,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
             w5n: r,
             h5n: a
         });
-        Net_1.Net.Call(20211, e, e => {
+        Net_1.Net.Call(21600, e, e => {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "[黑幕]Proto_ActionOperationScreenSuccessRequest 超时", ["playerId:", o], ["incId:", r], ["type:", 0 === a ? "关闭" : "开启"], ["response!.Proto_Code:", e.Cvs])
         })
     }

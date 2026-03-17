@@ -19,7 +19,7 @@ class MoveToLocationController {
         this.Y2l = new Queue_1.Queue, this.u6u = void 0, this.c6u = void 0, this.d6u = void 0, this.Jh = void 0, this.Hte = void 0, this.mBe = void 0, this.PushMoveInfo = () => {
             var o = Protocol_1.Aki.Protocol.ecs.create(),
                 t = Protocol_1.Aki.Protocol.Zks.create();
-            t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), t.P5n = this.Hte.ActorLocationProxy, t.g8n = void 0, o.iVn = [t], Net_1.Net.Send(27349, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
+            t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), t.P5n = this.Hte.ActorLocationProxy, t.g8n = void 0, o.iVn = [t], Net_1.Net.Send(24289, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
         }, this.Jh = o, this.Hte = o.GetComponent(3), this.mBe = o.GetComponent(111)
     }
     get oqn() {
@@ -57,6 +57,9 @@ class MoveToLocationController {
     }
     StartKeepFollowingWithDataAssetPath(o, t, i, e = !1, r, s = void 0) {
         this.m6u.StartKeepFollowingWithDataAssetPath(o, t, i, e, r, s)
+    }
+    StartSplineKeepFollowingWithDataAssetPath(o, t, i, e) {
+        this.m6u.StartKeepFollowingWithDataAssetPath(o, t, void 0, void 0, e), this.m6u.SetSplineDistanceParam(i)
     }
     StopKeepHoldingHands() {
         this.m6u.StopMove()

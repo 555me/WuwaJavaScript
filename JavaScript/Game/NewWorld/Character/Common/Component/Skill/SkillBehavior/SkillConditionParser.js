@@ -80,6 +80,9 @@ class ConditionArray {
     constructor(t, s) {
         this.Qte = t, this.jOn = s
     }
+    EvaluateByConditions(t) {
+        return this.Qte = t, this.Evaluate()
+    }
     Evaluate() {
         return this.WOn(this.jOn)
     }

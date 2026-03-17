@@ -72,7 +72,7 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
         return this.Entity.Id
     }
     get HasQuestOption() {
-        var t = this.Entity.GetComponent(209);
+        var t = this.Entity.GetComponent(210);
         return !!t && !!(t = t.GetInteractController()) && t.HasDynamicOption
     }
     uan() {

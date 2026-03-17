@@ -62,7 +62,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
         }, this.A5e = (i, t) => !0, this.Bke = (i, t) => {
             t && this.Gel(i, !0)
         }, this.jY_ = i => {
-            this.BNe(i), this.HY_(), this.drg(i)
+            this.BNe(i), this.HY_(), this.mrg(i)
         }, this.$Y_ = () => {
             var i, t = this.FY_;
             t[0] && t[1] ? (i = this.i5e.IsItemInViewport(t[0], ActivityCommonDefine_1.REDDOT_TOLERANCE), t = this.i5e.IsItemInViewport(t[1], ActivityCommonDefine_1.REDDOT_TOLERANCE), this.XY_[0].SetUIActive(1 === i), this.XY_[1].SetUIActive(2 === t)) : (this.XY_[0].SetUIActive(!1), this.XY_[1].SetUIActive(!1))
@@ -179,7 +179,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
             if (!i.CheckIfInShowTime()) return void ControllerHolder_1.ControllerHolder.ActivityController.RequestActivityData().finally(() => {
                 this.OnActivityUpdate()
             });
-        this.BNe(), this.HY_(), this.Dvt || this.Dog(), this.i5e.BindScrollValueChange(this.$Y_), this.s5e?.RefreshView(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CommonActivityView"), this.Dvt = !1
+        this.BNe(), this.HY_(), this.Dvt || this.Uog(), this.i5e.BindScrollValueChange(this.$Y_), this.s5e?.RefreshView(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CommonActivityView"), this.Dvt = !1
     }
     async OnBeforeHideAsync() {
         await this.s5e?.BeforeHideSelfAsync(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CommonActivityView")
@@ -230,11 +230,11 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
             this.FY_ = t.length <= 0 ? [void 0, void 0] : [this.i5e.GetItemByIndex(t[0]), this.i5e.GetItemByIndex(t[t.length - 1])]
         }
     }
-    drg(i) {
+    mrg(i) {
         i = this.i5e.GetGenericLayout()?.GetLayoutItemByKey(i);
         i && i.RefreshBubbleAndCheckTimer()
     }
-    Dog() {
+    Uog() {
         var i = this.i5e.GetGenericLayout()?.GetLayoutItemList();
         if (i)
             for (const t of i) t.RefreshBubbleAndCheckTimer()

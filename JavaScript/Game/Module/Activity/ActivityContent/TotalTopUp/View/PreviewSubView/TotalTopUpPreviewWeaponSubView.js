@@ -9,9 +9,9 @@ const UE = require("ue"),
     TotalTopUpPreviewSubViewBase_1 = require("./TotalTopUpPreviewSubViewBase");
 class TotalTopUpPreviewWeaponSubView extends TotalTopUpPreviewSubViewBase_1.TotalTopUpPreviewSubViewBase {
     constructor() {
-        super(...arguments), this.hkg = [], this._nd = () => {
+        super(...arguments), this.mkg = [], this._nd = () => {
             var e = [];
-            for (const o of this.hkg) {
+            for (const o of this.mkg) {
                 var a = new WeaponTrialData_1.WeaponTrialData;
                 a.SetTrialId(o), e.push(a), TotalTopUpDefine_1.TotalTopUpUtil.Debug("预览武器试用ID", ["TrialId", o])
             }
@@ -30,7 +30,7 @@ class TotalTopUpPreviewWeaponSubView extends TotalTopUpPreviewSubViewBase_1.Tota
         ]
     }
     ShowPreview(e) {
-        e && e.RewardData?.TotalTopUpWeaponPackageData && (this.hkg = [...e.RewardData.TotalTopUpWeaponPackageData.WeaponTrialIdList])
+        e && e.RewardData?.TotalTopUpWeaponPackageData && (this.mkg = [...e.RewardData.TotalTopUpWeaponPackageData.WeaponTrialIdList])
     }
 }
 exports.TotalTopUpPreviewWeaponSubView = TotalTopUpPreviewWeaponSubView;

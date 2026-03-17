@@ -26,7 +26,8 @@ const puerts_1 = require("puerts"),
     ItemInspectRangeChecker_1 = require("./ItemInspectRangeChecker"),
     ItemInspectPointManagerCreator_1 = require("./Point/ItemInspectPointManagerCreator"),
     PROFILE_KEY = "ItemInspectCheckVisible",
-    ITEM_ROTATION_TOLERANCE = .1;
+    ITEM_ROTATION_TOLERANCE = .1,
+    FOCUS_ROTATION_TOLERANCE = .1;
 class ItemInspectController extends ControllerBase_1.ControllerBase {
     static BindItemInspectActor(e) {
         e.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "绑定物品检视Actor", ["Actor", e.GetName()]), ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
@@ -153,7 +154,7 @@ class ItemInspectController extends ControllerBase_1.ControllerBase {
     }
     static UpdateItemInspect(e) {
         var a;
-        !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e), this.sQu(a)) : this.aQu(a, e) && this.sQu(a))
+        !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating ? (this.PCC(a, e), this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e), this.sQu(a)) : this.aQu(a, e) && this.sQu(a))
     }
     static RSd() {
         ModelManager_1.ModelManager.ItemInspectModel.GetRangeChecker()?.DebugDraw()
@@ -181,6 +182,29 @@ class ItemInspectController extends ControllerBase_1.ControllerBase {
         var r, t, e = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(e),
             o = ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor;
         e?.IsValid() && o?.IsValid() ? ((r = ModelManager_1.ModelManager.ItemInspectModel.TempRotator).FromUeRotator(e.K2_GetActorRotation()), (t = ModelManager_1.ModelManager.ItemInspectModel.TempRotator2).FromUeRotator(o.K2_GetActorRotation()), r.Equals(t, ITEM_ROTATION_TOLERANCE) ? (e.K2_SetActorRotation(t.ToUeRotator(), !1), ModelManager_1.ModelManager.ItemInspectModel.ResettingItem = !1, ModelManager_1.ModelManager.ItemInspectModel.OnResetItemRotationFinish?.(), t.Quaternion(ModelManager_1.ModelManager.ItemInspectModel.TargetQuat)) : (MathUtils_1.MathUtils.RotatorInterpTo(r, t, a * MathUtils_1.MathUtils.MillisecondToSecond, ModelManager_1.ModelManager.ItemInspectModel.GetResetItemRotationSpeed(), t), e.K2_SetActorRotation(t.ToUeRotator(), !1))) : (ModelManager_1.ModelManager.ItemInspectModel.ResettingItem = !1, ModelManager_1.ModelManager.ItemInspectModel.OnResetItemRotationFinish?.())
+    }
+    static ExecuteFocusRotation(e, a, r) {
+        if (e) {
+            const t = ModelManager_1.ModelManager.ItemInspectModel.TempRotator2;
+            t.Set(e.Y ?? 0, e.Z ?? 0, e.X ?? 0), t.Quaternion(ModelManager_1.ModelManager.ItemInspectModel.FocusTargetQuat), ModelManager_1.ModelManager.ItemInspectModel.FocusRotationElapsedTime = 0, ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeed = 5, ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeedCurve = void 0, ModelManager_1.ModelManager.ItemInspectModel.OnFocusRotationFinish = r, a ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，加载聚焦旋转速度曲线", ["曲线路径", a]), ResourceSystem_1.ResourceSystem.LoadAsync(a, UE.CurveFloat, e => {
+                e?.IsValid() ? (ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeedCurve = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，速度曲线加载成功，开始聚焦旋转", ["目标角度", t.ToString()])) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，速度曲线加载失败，使用默认速度"), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating = !0
+            })) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，开始聚焦旋转（使用默认速度）", ["目标角度", t.ToString()]), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating = !0)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，聚焦旋转配置无效"), r()
+    }
+    static PCC(a, r) {
+        a = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(a);
+        if (a?.IsValid()) {
+            var t = ModelManager_1.ModelManager.ItemInspectModel.TempRotator,
+                o = (t.FromUeRotator(a.K2_GetActorRotation()), ModelManager_1.ModelManager.ItemInspectModel.TempRotator2);
+            if (ModelManager_1.ModelManager.ItemInspectModel.FocusTargetQuat.Rotator(o), t.Equals(o, FOCUS_ROTATION_TOLERANCE)) ModelManager_1.ModelManager.ItemInspectModel.FocusTargetQuat.Rotator(o), a.K2_SetActorRotation(o.ToUeRotator(), !1), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating = !1, o.Quaternion(ModelManager_1.ModelManager.ItemInspectModel.TargetQuat), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，聚焦旋转完成"), ModelManager_1.ModelManager.ItemInspectModel.FocusRotationElapsedTime = 0, ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeedCurve = void 0, n = ModelManager_1.ModelManager.ItemInspectModel.OnFocusRotationFinish, ModelManager_1.ModelManager.ItemInspectModel.OnFocusRotationFinish = void 0, n?.();
+            else {
+                var n = r * MathUtils_1.MathUtils.MillisecondToSecond;
+                ModelManager_1.ModelManager.ItemInspectModel.FocusRotationElapsedTime += n;
+                let e = ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeed;
+                r = ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeedCurve;
+                r?.IsValid() && (e = r.GetFloatValue(ModelManager_1.ModelManager.ItemInspectModel.FocusRotationElapsedTime)) < .1 && (e = .5), MathUtils_1.MathUtils.RotatorInterpTo(t, o, n, e, o), a.K2_SetActorRotation(o.ToUeRotator(), !1)
+            }
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，聚焦旋转失败：主Actor无效"), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating = !1, ModelManager_1.ModelManager.ItemInspectModel.OnFocusRotationFinish?.(), ModelManager_1.ModelManager.ItemInspectModel.OnFocusRotationFinish = void 0
     }
     static sQu(a) {
         var r = SceneInteractionManager_1.SceneInteractionManager.Get().GetPartCollisionActorsNum(a) ?? 0;

@@ -12,7 +12,7 @@ const InputEnums_1 = require("../../../Input/InputEnums"),
     MOTORARROW_BLOCK_PRIORITY = 99;
 class MotorcycleArrowInputHandler {
     constructor() {
-        this.InputGroup = void 0, this.AxisValues = new Map, this.H6r = new Array, this.Cyg = 0
+        this.InputGroup = void 0, this.AxisValues = new Map, this.H6r = new Array, this.pyg = 0
     }
     Init() {
         this.InputGroup = new InputFilter_1.InputFilter(InputFilterManager_1.InputFilterManager.CharacterActions, void 0, InputFilterManager_1.InputFilterManager.CharacterAxes, void 0)
@@ -24,7 +24,7 @@ class MotorcycleArrowInputHandler {
         return this.InputGroup || this.Init(), this.InputGroup
     }
     HandlePressEvent(e, t) {
-        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(e) && this.H6r.push(new CharacterInputComponent_1.InputEvent(e, 1, t, this.Cyg++))
+        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(e) && this.H6r.push(new CharacterInputComponent_1.InputEvent(e, 1, t, this.pyg++))
     }
     HandleReleaseEvent(e, t) {}
     HandleHoldEvent(e, t) {}

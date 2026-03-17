@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", {
     Area: "场地",
     SilentArea: "无音区",
     ScreenResource: "屏幕资源",
-    Time: "时间"
+    Time: "时间",
+    ClosedSegment: "封闭流程"
 };
 //# sourceMappingURL=IOccupation.js.map

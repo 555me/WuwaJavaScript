@@ -68,10 +68,10 @@ class PhantomCardData {
         return this.aOm
     }
     InitData(t) {
-        this.CardId = t.$g1, this.ConfigId = t.Wg1, this.CanUse = t.Dg1, this.EvolveNum = 0, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.FightId = PhantomArenaDefine_1.UNVALID_FIGHT_ID, this.IsUnLimitEvolve = !1, this.IsCopy = !1, this.ruf(), this.QWm(), this.kU1(), this.RGt(), this.yqm()
+        this.CardId = t.$g1, this.ConfigId = t.Wg1, this.CanUse = t.Dg1, this.EvolveNum = 0, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.FightId = PhantomArenaDefine_1.UNVALID_FIGHT_ID, this.IsUnLimitEvolve = !1, this.IsCopy = !1, this.puf(), this.QWm(), this.kU1(), this.RGt(), this.yqm()
     }
     InitDataByNpc(t, i) {
-        this.CardId = t, this.ConfigId = i, this.CanUse = !0, this.EvolveNum = 0, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.FightId = t, this.IsCopy = !1, this.ruf(), this.QWm(), this.kU1(), this.RGt(), this.yqm()
+        this.CardId = t, this.ConfigId = i, this.CanUse = !0, this.EvolveNum = 0, this.Index = PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX, this.FightId = t, this.IsCopy = !1, this.puf(), this.QWm(), this.kU1(), this.RGt(), this.yqm()
     }
     QWm() {
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.ConfigId);
@@ -102,7 +102,7 @@ class PhantomCardData {
     }
     RefreshFightData(t) {
         var i = t.Gg1;
-        this.RefreshFightAttr(i.Kg1), this.CardId = i.$g1, this.ConfigId = i.Wg1, this.Index = i.Qg1, this.FightId = t.kg1, this.IsCopy = i.Xxm, this.ouf(i.YM1, i.y1f), this.QWm(), this.CanUse = !0, this.EvolveNum = i.XM1, this.IsUnLimitEvolve = i.__u, this.RGt(), this.yqm(), this.SkillData.RefreshData(i._Gm)
+        this.RefreshFightAttr(i.Kg1), this.CardId = i.$g1, this.ConfigId = i.Wg1, this.Index = i.Qg1, this.FightId = t.kg1, this.IsCopy = i.Xxm, this.vuf(i.YM1, i.B1f), this.QWm(), this.CanUse = !0, this.EvolveNum = i.XM1, this.IsUnLimitEvolve = i.__u, this.RGt(), this.yqm(), this.SkillData.RefreshData(i._Gm)
     }
     RefreshFightAttr(t) {
         this.LastEffectCount = this.CurEffectCount, this.AttrMap.clear();
@@ -112,12 +112,12 @@ class PhantomCardData {
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaCardAttrRefresh, this.CardId)
     }
-    ruf() {
+    puf() {
         this.ExtraFactors = [];
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.ConfigId);
         this.UnActiveFactors = [...t.CardFactorId], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaCardFactorsRefresh, this.CardId)
     }
-    ouf(t, i) {
+    vuf(t, i) {
         this.ExtraFactors = [], this.UnActiveFactors = [];
         for (const e of t) this.ExtraFactors.push(e);
         for (const s of i) this.UnActiveFactors.push(s);

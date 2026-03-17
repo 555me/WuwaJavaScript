@@ -16,11 +16,11 @@ class GuessJokerAiCheckCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase 
     }
     OnExecute() {
         var e, r, s;
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView() ? (e = this.Aag(), r = this.nY1, (s = []).push(new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(0, 6)), s.push(new GuessJokerNpcPerformAction_1.GuessJokerNpcPerformAction(3, r)), s.push(new GuessJokerCheckCardAction_1.GuessJokerCheckCardAction(e)), s.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView() ? (e = this.Dag(), r = this.nY1, (s = []).push(new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(0, 6)), s.push(new GuessJokerNpcPerformAction_1.GuessJokerNpcPerformAction(3, r)), s.push(new GuessJokerCheckCardAction_1.GuessJokerCheckCardAction(e)), s.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
             this.FinishTask()
         })), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(s)) : this.FinishTask()
     }
-    Aag() {
+    Dag() {
         var r = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetHandCardsByPlayer(0);
         const s = this.nY1;
         var o = r.findIndex(e => e.Id === s);

@@ -32,5 +32,5 @@ let UiRoleBuffPreviewComponent = class UiRoleBuffPreviewComponent extends UiMode
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.r6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.X8c), super.OnEnd()
     }
 };
-UiRoleBuffPreviewComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(35)], UiRoleBuffPreviewComponent), exports.UiRoleBuffPreviewComponent = UiRoleBuffPreviewComponent;
+UiRoleBuffPreviewComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(37)], UiRoleBuffPreviewComponent), exports.UiRoleBuffPreviewComponent = UiRoleBuffPreviewComponent;
 //# sourceMappingURL=UiRoleBuffPreviewComponent.js.map

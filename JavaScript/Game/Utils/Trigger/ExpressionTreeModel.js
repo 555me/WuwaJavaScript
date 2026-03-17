@@ -6,7 +6,7 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     DAMAGE_EXPRESSION_CACHE = 100,
     builtinFunc = {
         EntityTagContainer: (e, t) => {
-            var a = t?.GetComponent(217);
+            var a = t?.GetComponent(218);
             if (a) return a.TagContainer;
             e.ErrorMsg?.push("获取实体TagContainer失败 实体ID" + t?.Id)
         },

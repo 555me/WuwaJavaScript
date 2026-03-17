@@ -25,14 +25,14 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     MotorFightTaskData_1 = require("./MotorFightTaskData");
 class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.uPd = new Map, this.rMg = [], this.UCg = void 0, this.q6c = new Map, this.dPd = new Map, this.lVl = (t, e) => t.Status !== e.Status ? t.Status - e.Status : t.Id - e.Id, this.Jug = [], this.dgt = new Map, this.Zug = new Map, this.ecg = [], this.tcg = new Map, this.icg = [], this.rcg = [], this.TalentTreeItemId = 0, this.iFg = 0, this.Avc = new Map, this.Vlo = [], this.UFg = [], this.xFg = [], this.MyRankData = new MotorFightRankData_1.MotorFightRankData(!0)
+        super(...arguments), this.uPd = new Map, this.iMg = [], this.TCg = void 0, this.q6c = new Map, this.dPd = new Map, this.lVl = (t, e) => t.Status !== e.Status ? t.Status - e.Status : t.Id - e.Id, this.Zug = [], this.dgt = new Map, this.ecg = new Map, this.tcg = [], this.icg = new Map, this.rcg = [], this.ocg = [], this.TalentTreeItemId = 0, this.BFg = 0, this.Avc = new Map, this.Vlo = [], this.cNg = [], this.dNg = [], this.MyRankData = new MotorFightRankData_1.MotorFightRankData(!0)
     }
     OnInit(t) {
-        t.txf ? (this.TalentTreeItemId = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightActivityConfig(this.Id).TalentTreeItemId, this.ocg(), this.gPd(), this.ncg(), this.scg(), this.acg()) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗活动数据不存在")
+        t.sxf ? (this.TalentTreeItemId = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightActivityConfig(this.Id).TalentTreeItemId, this.ncg(), this.gPd(), this.scg(), this.acg(), this.hcg()) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗活动数据不存在")
     }
     PhraseEx(t) {
-        t = t.txf;
-        t ? (this.UpdateLevelDataList(t.ixf), this.UpdateTaskData(t.vlu), this.UpdateMotorFightItemDataList(t.oxf), t.rxf && this.UpdateMotorFightTalentDataList(t.rxf.nxf), this.UpdateRoleData(t.uxf)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗活动数据不存在")
+        t = t.sxf;
+        t ? (this.UpdateLevelDataList(t.axf), this.UpdateTaskData(t.vlu), this.UpdateMotorFightItemDataList(t.lxf), t.hxf && this.UpdateMotorFightTalentDataList(t.hxf._xf), this.UpdateRoleData(t.gxf)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗活动数据不存在")
     }
     GetExDataRedPointShowState() {
         return !!this.IsUnLock() && (this.IsLevelHasRedDot() || this.IsTaskHasRedDot() || this.IsTalentTreeHasRedDot() || this.IsHandBookHasRedDot())
@@ -44,12 +44,12 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
             if (!e.IsFinished) return !1;
         return !0
     }
-    ocg() {
+    ncg() {
         for (const e of MotorFightLevelByActivityId_1.configMotorFightLevelByActivityId.GetConfigList(this.Id)) {
             var t = new MotorFightLevelData_1.MotorFightLevelData(e);
-            this.uPd.set(e.Id, t), this.rMg[t.Column] || (this.rMg[t.Column] = []), this.rMg[t.Column].push(t)
+            this.uPd.set(e.Id, t), this.iMg[t.Column] || (this.iMg[t.Column] = []), this.iMg[t.Column].push(t)
         }
-        for (const i of this.rMg) i.sort((t, e) => t.Row - e.Row);
+        for (const i of this.iMg) i.sort((t, e) => t.Row - e.Row);
         for (const o of this.uPd.values()) 0 < o.PreLevelIds.length && (o.PreMotorFightLevelData = this.GetLevelDataById(o.PreLevelIds[0]))
     }
     GetLevelDataById(t) {
@@ -60,7 +60,7 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
     UpdateLevelDataList(t, e = !1) {
         for (const o of t) {
             var i = this.GetLevelDataById(o.gG_);
-            i && (i.UnlockTime = MathUtils_1.MathUtils.LongToNumber(o.pDs), i.BestScore = o.axf, i.IsFinished = o.sxf, i.RoleId = o.cPs)
+            i && (i.UnlockTime = MathUtils_1.MathUtils.LongToNumber(o.pDs), i.BestScore = o.cxf, i.IsFinished = o.uxf, i.RoleId = o.cPs)
         }
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
@@ -75,16 +75,16 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     GetLevelTreeList() {
-        return this.rMg
+        return this.iMg
     }
     SetLastSavedLevelData(t) {
-        this.UCg = t
+        this.TCg = t
     }
     GetLastSavedLevelData() {
-        return this.UCg
+        return this.TCg
     }
     HasLastSavedLevelData() {
-        return void 0 !== this.UCg
+        return void 0 !== this.TCg
     }
     gPd() {
         for (const e of MotorFightTaskByActivityId_1.configMotorFightTaskByActivityId.GetConfigList(this.Id)) {
@@ -92,14 +92,14 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
             this.q6c.set(e.Id, t), this.dPd.set(e.PageType, [...this.dPd.get(e.PageType) ?? [], t])
         }
     }
-    hcg(t) {
+    lcg(t) {
         var e = this.q6c.get(t);
         if (void 0 !== e) return e;
         Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗任务配置不存在", ["taskId", t])
     }
     UpdateTaskData(t, e = !1) {
         for (const o of t) {
-            var i = this.hcg(o.s5n);
+            var i = this.lcg(o.s5n);
             i.Status = ActivityCommonDefine_1.taskStateResolver[o.H6n], i.Current = o.lMs, i.Target = o.j6n
         }
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
@@ -110,11 +110,11 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
         ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.RequestTaskReward(e)
     }
     UpdateTaskRewardStatus(t, e = !1) {
-        for (const i of t) this.hcg(i.s5n).Status = ActivityCommonDefine_1.taskStateResolver[i.H6n];
+        for (const i of t) this.lcg(i.s5n).Status = ActivityCommonDefine_1.taskStateResolver[i.H6n];
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     GetTaskReward(t) {
-        for (const e of t) this.hcg(e).Status = 2;
+        for (const e of t) this.lcg(e).Status = 2;
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     IsTaskHasRedDot() {
@@ -140,11 +140,11 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetMotorFightTaskTabList() {
         var t;
-        return 0 === this.Jug.length && (t = MotorFightTaskTabByActivityId_1.configMotorFightTaskTabByActivityId.GetConfigList(this.Id), this.Jug = [...t]), this.Jug
+        return 0 === this.Zug.length && (t = MotorFightTaskTabByActivityId_1.configMotorFightTaskTabByActivityId.GetConfigList(this.Id), this.Zug = [...t]), this.Zug
     }
-    ncg() {
+    scg() {
         var t, e;
-        for (const i of MotorFightItemByActivityId_1.configMotorFightItemByActivityId.GetConfigList(this.Id)) i.IsShowInHandBook && (t = new MotorFightItemData_1.MotorFightItemData(i), this.dgt.set(i.Id, t), e = i.Type, this.Zug.has(e) || this.Zug.set(e, []), this.Zug.get(e).push(t))
+        for (const i of MotorFightItemByActivityId_1.configMotorFightItemByActivityId.GetConfigList(this.Id)) i.IsShowInHandBook && (t = new MotorFightItemData_1.MotorFightItemData(i), this.dgt.set(i.Id, t), e = i.Type, this.ecg.has(e) || this.ecg.set(e, []), this.ecg.get(e).push(t))
     }
     UpdateMotorFightItemDataList(t, e = !1) {
         for (const i of t) this.UpdateMotorFightItemData(i);
@@ -162,7 +162,7 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetItemUnlockNum(t) {
         let e = 0;
-        t = this.Zug.get(t);
+        t = this.ecg.get(t);
         if (!t) return [0, 0];
         for (const i of t) i.IsUnLock && e++;
         return [e, t.length]
@@ -173,7 +173,7 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
         return [t, this.dgt.size]
     }
     GetMotorFightItemDataListByType(t) {
-        var e = this.Zug.get(t);
+        var e = this.ecg.get(t);
         if (e) return e.sort((t, e) => t.IsUnLock !== e.IsUnLock ? t.IsUnLock ? -1 : 1 : t.Quality !== e.Quality ? e.Quality - t.Quality : t.Id - e.Id);
         Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "通过类型获取MotorFightItemDataList失败", ["TypeId", t])
     }
@@ -188,20 +188,20 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetMotorFightItemTypeList() {
         var t;
-        return 0 === this.ecg.length && (t = MotorFightItemTypeAll_1.configMotorFightItemTypeAll.GetConfigList(), this.ecg = [...t]), this.ecg
+        return 0 === this.tcg.length && (t = MotorFightItemTypeAll_1.configMotorFightItemTypeAll.GetConfigList(), this.tcg = [...t]), this.tcg
     }
-    scg() {
+    acg() {
         for (const e of MotorFightTalentByActivityId_1.configMotorFightTalentByActivityId.GetConfigList(this.Id)) {
             var t = new MotorFightTalentData_1.MotorFightTalentData(e);
-            this.tcg.set(e.Id, t), this.icg.push(t), this.rcg[t.Column] || (this.rcg[t.Column] = []), this.rcg[t.Column].push(t)
+            this.icg.set(e.Id, t), this.rcg.push(t), this.ocg[t.Column] || (this.ocg[t.Column] = []), this.ocg[t.Column].push(t)
         }
-        for (const i of this.rcg) i?.sort((t, e) => t.Row - e.Row);
-        this.icg.sort((t, e) => t.Id - e.Id)
+        for (const i of this.ocg) i?.sort((t, e) => t.Row - e.Row);
+        this.rcg.sort((t, e) => t.Id - e.Id)
     }
     UpdateMotorFightTalentDataList(t, e = !1) {
         for (const o of t) {
             var i = this.GetMotorFightTalentData(o.s5n);
-            void 0 !== i && (i.IsFinishPreCondition = o.CMs, i.IsUnLock = o.hxf)
+            void 0 !== i && (i.IsFinishPreCondition = o.CMs, i.IsUnLock = o.dxf)
         }
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
@@ -210,17 +210,17 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
         void 0 !== t && (t.IsUnLock = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
     }
     GetMotorFightTalentData(t) {
-        var e = this.tcg.get(t);
+        var e = this.icg.get(t);
         if (void 0 !== e) return e;
         Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "获取MotorFightTalentData失败", ["Id", t])
     }
     GetTalentTreeList() {
-        return this.rcg
+        return this.ocg
     }
     GetTalentProgress() {
-        var t = this.tcg.size;
+        var t = this.icg.size;
         let e = 0;
-        for (const i of this.tcg.values()) i.IsUnLock && (e += 1);
+        for (const i of this.icg.values()) i.IsUnLock && (e += 1);
         return e + "/" + t
     }
     GetTalentCoinNum() {
@@ -236,31 +236,31 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     IsTalentTreeHasRedDot() {
-        for (const t of this.tcg.values())
+        for (const t of this.icg.values())
             if (this.IsTalentCanUnlock(t)) return !0;
         return !1
     }
     GetNextCanUnlockTalentId() {
         let t = -1;
-        for (const e of this.icg)
+        for (const e of this.rcg)
             if (-1 !== t || e.IsUnLock || (t = e.Id), this.IsTalentCanUnlock(e)) return e.Id;
-        return -1 === t ? this.icg.at(-1).Id : t
+        return -1 === t ? this.rcg.at(-1).Id : t
     }
     get SelectedTalentNodeId() {
-        return 0 === this.iFg && (this.iFg = this.GetNextCanUnlockTalentId()), this.iFg
+        return 0 === this.BFg && (this.BFg = this.GetNextCanUnlockTalentId()), this.BFg
     }
     set SelectedTalentNodeId(t) {
-        this.iFg = t
+        this.BFg = t
     }
-    acg() {
+    hcg() {
         var t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         for (const i of ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightRoleList(this.Id)) {
             var e = new MotorFightRoleData_1.MotorFightRoleData(i);
-            this.Avc.set(i.Id, e), this.lcg(i.Type, t) && this.Vlo.push(e)
+            this.Avc.set(i.Id, e), this._cg(i.Type, t) && this.Vlo.push(e)
         }
         this.Vlo.sort((t, e) => t.Id - e.Id)
     }
-    lcg(t, e) {
+    _cg(t, e) {
         return 0 === t || 1 === t && 1 === e || 2 === t && 0 === e
     }
     GetMotorFightRoleData(t) {
@@ -289,27 +289,27 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     UpdateFriendsRankList(t) {
-        this.UFg = [];
+        this.cNg = [];
         for (const i of t) {
             var e = new MotorFightRankData_1.MotorFightRankData;
-            e.SetDataByServerInfo(i), this.UFg.push(e)
+            e.SetDataByServerInfo(i), this.cNg.push(e)
         }
     }
     UpdateMyRank(t) {
         this.MyRankData.SetDataByServerInfo(t)
     }
-    BFg() {
-        if (0 === this.xFg.length)
+    mNg() {
+        if (0 === this.dNg.length)
             for (const e of ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightRobotRankList()) {
                 var t = new MotorFightRankData_1.MotorFightRankData;
-                t.SetDataByConfig(e), this.xFg.push(t)
+                t.SetDataByConfig(e), this.dNg.push(t)
             }
-        return this.xFg
+        return this.dNg
     }
     GetRankList() {
-        var t = [...this.UFg],
+        var t = [...this.cNg],
             e = (this.MyRankData.HasData && t.push(this.MyRankData), t.length);
-        for (const i of this.BFg()) e < i.DisplayThreshold && t.push(i);
+        for (const i of this.mNg()) e < i.DisplayThreshold && t.push(i);
         return t.sort((t, e) => e.Score - t.Score), t
     }
 }

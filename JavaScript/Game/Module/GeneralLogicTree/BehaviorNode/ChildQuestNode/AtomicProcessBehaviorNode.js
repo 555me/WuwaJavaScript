@@ -25,9 +25,9 @@ class AtomicProcessBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase 
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelFlowFinished, this.DOm), ControllerHolder_1.ControllerHolder.LevelFlowController.InitTaskTreeInfo(this.TreeIncId, this.NodeId), ControllerHolder_1.ControllerHolder.LevelFlowController.StartLevelFlow()
     }
     OnEnd(e) {
-        e ? EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelFlowFinished, this.DOm) : this.Nvg()
+        e ? EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelFlowFinished, this.DOm) : this.Vvg()
     }
-    Nvg() {
+    Vvg() {
         var e;
         ModelManager_1.ModelManager.LevelFlowModel.IsEnd || (e = new AsyncTask_1.AsyncTask("LevelFlowPrepareRollback", async () => {
             const r = new CustomPromise_1.CustomPromise;

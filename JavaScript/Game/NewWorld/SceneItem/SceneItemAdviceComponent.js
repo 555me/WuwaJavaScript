@@ -24,7 +24,7 @@ let SceneItemAdviceComponent = class SceneItemAdviceComponent extends EntityComp
         }
     }
     OnActivate() {
-        var t = this.Entity.GetComponent(209);
+        var t = this.Entity.GetComponent(210);
         if (t && t.GetInteractController()) {
             t = this.Entity.GetComponent(0);
             if (t) {
@@ -32,7 +32,7 @@ let SceneItemAdviceComponent = class SceneItemAdviceComponent extends EntityComp
                 if (t) {
                     var i = this.Entity.GetComponent(128);
                     if (i) {
-                        this.Xte = this.Entity.GetComponent(208);
+                        this.Xte = this.Entity.GetComponent(209);
                         let e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceInteractText();
                         e = e.replace("{PlayerName}", t.GetPlayerName()), i.PawnName = e
                     }

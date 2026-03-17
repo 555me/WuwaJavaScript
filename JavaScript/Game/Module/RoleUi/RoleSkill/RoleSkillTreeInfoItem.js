@@ -29,18 +29,18 @@ const UE = require("ue"),
     RoleSkillTreeInfoItemData_1 = require("./RoleSkillTreeInfoItemData");
 class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.GWd = new RoleSkillTreeInfoItemData_1.RoleSkillTreeInfoItemData, this.Bmo = void 0, this.bmo = void 0, this.wmo = 0, this.B9l = 0, this.G9l = 0, this.ESo = void 0, this.O9l = void 0, this.qmo = void 0, this.Gmo = void 0, this.lqe = void 0, this.p9t = void 0, this.Nmo = void 0, this.RoleBackgroundMusicSwitchItem = void 0, this.vmo = !1, this.Omo = !1, this.kmo = 1, this.Fmo = [], this.Vmo = [], this.SPe = void 0, this.OnBackBtnCallBack = void 0, this.Dcl = 0, this.Rif = void 0, this.f9f = !1, this.q$f = !1, this.yzi = void 0, this.OnCommonItemCountAnyChange = () => {
+        super(...arguments), this.GWd = new RoleSkillTreeInfoItemData_1.RoleSkillTreeInfoItemData, this.Bmo = void 0, this.bmo = void 0, this.wmo = 0, this.B9l = 0, this.G9l = 0, this.ESo = void 0, this.O9l = void 0, this.qmo = void 0, this.Gmo = void 0, this.lqe = void 0, this.p9t = void 0, this.Nmo = void 0, this.RoleBackgroundMusicSwitchItem = void 0, this.vmo = !1, this.Omo = !1, this.kmo = 1, this.Fmo = [], this.Vmo = [], this.SPe = void 0, this.OnBackBtnCallBack = void 0, this.Dcl = 0, this.Rif = void 0, this.g9f = !1, this.O$f = !1, this.yzi = void 0, this.OnCommonItemCountAnyChange = () => {
             this.Refresh()
         }, this.pFe = () => {
             this.OnBackBtnCallBack?.()
         }, this.Wmo = t => {
-            (this.Omo = t) ? (this.kmo = 2, this.ShowLeftPanelByTabType(this.kmo)) : this.Kmo(this.kmo, t), this.Qmo(t)
+            this.Omo = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible, this.Omo), t ? (this.kmo = 2, this.ShowLeftPanelByTabType(this.kmo)) : this.Kmo(this.kmo, t), this.Qmo(t)
         }, this.Pcl = t => {
             1 === this.Dcl ? ModelManager_1.ModelManager.RoleModel.IsShowMultiSkillDesc = t : ModelManager_1.ModelManager.RoleModel.IsShowSkillResume = t, this.Update(this.GWd)
         }, this.Xmo = () => {
-            this.Omo = !1, this.GetExtendToggle(19).SetToggleState(0), this.$mo(), this.Qmo(!1)
+            this.Omo = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible, this.Omo), this.GetExtendToggle(19).SetToggleState(0), this.$mo(), this.Qmo(!1)
         }, this.Ymo = () => {
-            this.Omo = !1, this.GetExtendToggle(19).SetToggleState(0), this.Jmo(), this.Qmo(!1)
+            this.Omo = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible, this.Omo), this.GetExtendToggle(19).SetToggleState(0), this.Jmo(), this.Qmo(!1)
         }, this.zmo = () => {
             this.kmo = 1, this.ShowLeftPanelByTabType(this.kmo)
         }, this.Zmo = () => {
@@ -81,7 +81,7 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
                 Value: i
             }
         }, this.OnRoleSkillBranchChanged = () => {
-            this.g9f(), this.Refresh()
+            this.C9f(), this.Refresh()
         }
     }
     OnRegisterComponent() {
@@ -162,7 +162,7 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
     Update(t) {
         this.GWd = t, this.bmo = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(this.GWd.SkillNodeId), this.wmo = this.bmo.SkillId, this.B9l = ModelManager_1.ModelManager.RoleModel.GetUpgradeSkillIdIfUpgraded(this.wmo, this.GWd.RoleId), this.G9l = 0 < this.B9l ? this.B9l : this.wmo, this.ESo = 0 < this.wmo ? ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(this.wmo) : void 0, this.O9l = 0 < this.G9l ? ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(this.G9l) : void 0;
         let i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.GWd.RoleId);
-        i = i || ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.GWd.RoleId), this.Bmo = i.GetSkillData(), this.Nmo?.Refresh(i.GetRoleId(), i.IsTrialRole(), !0), this.Refresh(), i.IsTrialRole() && this.rdo(), this.g9f()
+        i = i || ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.GWd.RoleId), this.Bmo = i.GetSkillData(), this.Nmo?.Refresh(i.GetRoleId(), i.IsTrialRole(), !0), this.Refresh(), i.IsTrialRole() && this.rdo(), this.C9f()
     }
     Refresh() {
         switch (ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(this.GWd.SkillNodeId).NodeType) {
@@ -272,13 +272,13 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
         1 === t ? this.odo() : this.Cdo()
     }
     odo(t = 0) {
-        this.GetExtendToggle(4).SetToggleState(1), this.GetExtendToggle(5).SetToggleState(0), this.GetItem(7).SetUIActive(!0), this.GetScrollViewWithScrollbar(8).GetRootComponent().SetUIActive(!1), this.$mo(), this.Kmo(this.kmo, this.Omo), this.C9f(!0)
+        this.GetExtendToggle(4).SetToggleState(1), this.GetExtendToggle(5).SetToggleState(0), this.GetItem(7).SetUIActive(!0), this.GetScrollViewWithScrollbar(8).GetRootComponent().SetUIActive(!1), this.$mo(), this.Kmo(this.kmo, this.Omo), this.p9f(!0)
     }
     Cdo() {
-        this.GetExtendToggle(4).SetToggleState(0), this.GetExtendToggle(5).SetToggleState(1), this.GetItem(7).SetUIActive(!1), this.GetScrollViewWithScrollbar(8).GetRootComponent().SetUIActive(!0), this.Jmo(), this.Kmo(this.kmo, this.Omo), this.C9f(!1)
+        this.GetExtendToggle(4).SetToggleState(0), this.GetExtendToggle(5).SetToggleState(1), this.GetItem(7).SetUIActive(!1), this.GetScrollViewWithScrollbar(8).GetRootComponent().SetUIActive(!0), this.Jmo(), this.Kmo(this.kmo, this.Omo), this.p9f(!1)
     }
     Kmo(t, i) {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible, i), 2 === this.kmo ? i ? this.gdo() : this.$mo() : i ? this.fdo() : this.Jmo()
+        2 === this.kmo ? i ? this.gdo() : this.$mo() : i ? this.fdo() : this.Jmo()
     }
     fdo() {
         this.GetItem(27).SetUIActive(!0)
@@ -295,7 +295,7 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
         for (const t of this.Gmo.GetScrollItemList()) t.SetNextLevelItem(!1)
     }
     Qmo(t) {
-        t ? this.SPe.PlayOrReplaySequenceByName("ViewShow") : this.SPe.PlayOrReplaySequenceByName("ViewHide")
+        this.SPe.StopCurrentSequence(), t ? this.SPe.PlayOrReplaySequenceByName("ViewShow") : this.SPe.PlayOrReplaySequenceByName("ViewHide")
     }
     PlayItemSequence(t) {
         this.SPe.PlayOrReplaySequenceByName(t)
@@ -313,15 +313,15 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
     GetCurSkillTabShowType() {
         return this.kmo
     }
-    g9f() {
+    C9f() {
         var t, i = this.GWd.SkillNodeId;
-        ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(i) ? (this.f9f = !0, t = this.GWd.RoleId, t = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(t, i), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(t), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchActivatedDescKey(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(36), i, t)) : this.f9f = !1
+        ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(i) ? (this.g9f = !0, t = this.GWd.RoleId, t = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(t, i), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(t), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchActivatedDescKey(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(36), i, t)) : this.g9f = !1
     }
-    C9f(t) {
-        this.GetItem(35).SetUIActive(this.q$f && this.f9f && t)
+    p9f(t) {
+        this.GetItem(35).SetUIActive(this.O$f && this.g9f && t)
     }
     SetSkillBranchEnable(t) {
-        this.q$f = t
+        this.O$f = t
     }
     SetParentView(t) {
         this.yzi = t

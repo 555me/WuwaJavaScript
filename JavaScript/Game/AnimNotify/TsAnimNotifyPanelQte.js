@@ -20,7 +20,7 @@ class TsAnimNotifyPanelQte extends UE.KuroAnimNotify {
             if (!o?.Valid) return !1;
             if (!o.IsAutonomousProxy) return !1
         }
-        o = (t?.CharacterActorComponent?.Entity)?.GetComponent(222).CreateAnimNotifyContent(r.GetName(), this.exportIndex);
+        o = (t?.CharacterActorComponent?.Entity)?.GetComponent(223).CreateAnimNotifyContent(r.GetName(), this.exportIndex);
         return PanelQteController_1.PanelQteController.StartAnimNotifyQte(this.QteId, e, o), !0
     }
     GetNotifyName() {

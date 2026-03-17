@@ -62,7 +62,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     }
     OnStart() {
         var e = this.Entity.GetComponent(0).ComponentDataMap.get("uys")?.uys?.CIs,
-            e = (this.VJm || (this.VJm = e ? [...e] : []), this.jJm(), this.Entity.GetComponent(217));
+            e = (this.VJm || (this.VJm = e ? [...e] : []), this.jJm(), this.Entity.GetComponent(218));
         e && (this.YTc = e.ListenForTagAnyCountChanged(exports.visionTriggerTag, (e, t, i, o) => {
             o < e && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, i)
         }));
@@ -137,7 +137,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
             }
             this.HJm = this.VJm.map(e => e.r5n)
         } else this.HJm = [];
-        t ? (this.SetCurrentPosition(i), this.Entity.GetComponent(220)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(t.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(t.r5n))) : this.SetCurrentPosition(-1)
+        t ? (this.SetCurrentPosition(i), this.Entity.GetComponent(221)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(t.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(t.r5n))) : this.SetCurrentPosition(-1)
     }
     Fhh() {
         var e;
@@ -148,7 +148,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     }
     fmm(e) {
         var t = Protocol_1.Aki.Protocol.Ddm.create();
-        t.Udm = e, CombatMessage_1.CombatNet.Send(19848, this.Entity, t)
+        t.Udm = e, CombatMessage_1.CombatNet.Send(18933, this.Entity, t)
     }
     static VisionTriggerNotify(e, t) {
         e && (t = MathUtils_1.MathUtils.LongToNumber(t.Udm), SceneTeamController_1.SceneTeamController.EmitEvent(e, EventDefine_1.EEventName.ActivateAbilityVision, t))

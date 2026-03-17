@@ -20,10 +20,10 @@ const Log_1 = require("../../../../Core/Common/Log"),
     MotorcycleDevelopDefine_1 = require("./MotorcycleDevelopDefine");
 class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.qbi = -1, this.qFf = -1, this.OGf = 0, this.GGf = 0, this.FGf = !1, this.zVl = 1, this.AWm = 0, this.gmf = 0, this.OFf = void 0, this.OQo = "MotorLevel", this.DWm = 0, this.Fmf = 0, this.Cmf = [], this.TechNodeMap = new Map, this.DamgeIdToSkillLevel = new Map, this.pmf = new Map, this.UWm = new Map, this.xAg = void 0
+        super(...arguments), this.qbi = -1, this.OFf = -1, this.UGf = 0, this.xGf = 0, this.BGf = !1, this.zVl = 1, this.AWm = 0, this.Amf = 0, this.GFf = void 0, this.OQo = "MotorLevel", this.DWm = 0, this.tff = 0, this.Dmf = [], this.TechNodeMap = new Map, this.DamgeIdToSkillLevel = new Map, this.Umf = new Map, this.UWm = new Map, this.FAg = void 0
     }
     UpdateMotorInfo(e) {
-        this.zVl = e.ncf, this.AWm = e.scf, this.gmf = e.icf, this.OGf = e.WFf, this.GGf = e.QFf, this.DWm = e.tcf, this.FGf = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopIsFirstDailyExpLimit) ?? !1, -1 === this.qbi && (this.qbi = this.zVl), -1 === this.qFf && (this.qFf = this.AWm), this.UpdateTechTree(e.acf), this.UpdateAllTreeTask(e.rcf), this.UpdateMotorLevelEffect()
+        this.zVl = e.ycf, this.AWm = e.Scf, this.Amf = e.Ccf, this.UGf = e.QFf, this.xGf = e.KFf, this.DWm = e.gcf, this.BGf = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopIsFirstDailyExpLimit) ?? !1, -1 === this.qbi && (this.qbi = this.zVl), -1 === this.OFf && (this.OFf = this.AWm), this.UpdateTechTree(e.Mcf), this.UpdateAllTreeTask(e.pcf), this.UpdateMotorLevelEffect()
     }
     OnClear() {
         return this.RemoveSwitchTechTreeLockTimer(), !0
@@ -42,7 +42,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return this.qbi
     }
     GetLastExp() {
-        return this.qFf
+        return this.OFf
     }
     GetCurLevel() {
         return this.zVl
@@ -51,7 +51,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return this.AWm
     }
     GetCurRewardedMaxLv() {
-        return this.gmf
+        return this.Amf
     }
     GetAttrValueByType(e, t) {
         let r = 0;
@@ -163,16 +163,16 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return t
     }
     IsDailyExpToLimit() {
-        return 0 < this.GGf && this.OGf >= this.GGf
+        return 0 < this.xGf && this.UGf >= this.xGf
     }
     UpdateMotorExpAndLevel(e) {
-        this.AWm = e.ILs, this.zVl = e.TLs, this.OGf = e.WFf, this.GGf = e.QFf, this.UpdateMotorLevelEffect()
+        this.AWm = e.ILs, this.zVl = e.TLs, this.UGf = e.QFf, this.xGf = e.KFf, this.UpdateMotorLevelEffect()
     }
     UpdateMotorRewardedMaxLevel(e) {
-        this.gmf = e.icf
+        this.Amf = e.Ccf
     }
     CheckMotorExpChange() {
-        this.qbi < this.zVl && (this.SetLevelUp(this.qbi, this.zVl, this.AWm, this.qFf), this.qbi = this.zVl), this.qFf = this.AWm, 0 === this.OGf && (this.FGf = !1, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopIsFirstDailyExpLimit, !1)), this.IsDailyExpToLimit() && !this.FGf && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorBike_ExpLimit_Tips"), this.FGf = !0, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopIsFirstDailyExpLimit, !0))
+        this.qbi < this.zVl && (this.SetLevelUp(this.qbi, this.zVl, this.AWm, this.OFf), this.qbi = this.zVl), this.OFf = this.AWm, 0 === this.UGf && (this.BGf = !1, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopIsFirstDailyExpLimit, !1)), this.IsDailyExpToLimit() && !this.BGf && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorBike_ExpLimit_Tips"), this.BGf = !0, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopIsFirstDailyExpLimit, !0))
     }
     SetExpChange(e, t, r, i, o) {
         this.ovi({
@@ -193,23 +193,23 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         })
     }
     ONn(e) {
-        this.OFf && (e.AddExp && (this.OFf.AddExp = e.AddExp), e.PreLevel < this.OFf.PreLevel ? (this.OFf.PreLevel = e.PreLevel, this.OFf.PreExp = e.PreExp) : e.PreLevel === this.OFf.PreLevel && e.PreExp <= this.OFf.PreExp && (this.OFf.PreExp = e.PreExp), e.CurLevel > this.OFf.CurLevel ? (this.OFf.CurLevel = e.CurLevel, this.OFf.CurExp = e.CurExp) : e.CurLevel === this.OFf.CurLevel && e.CurExp >= this.OFf.CurExp && (this.OFf.CurExp = e.CurExp))
+        this.GFf && (e.AddExp && (this.GFf.AddExp = e.AddExp), e.PreLevel < this.GFf.PreLevel ? (this.GFf.PreLevel = e.PreLevel, this.GFf.PreExp = e.PreExp) : e.PreLevel === this.GFf.PreLevel && e.PreExp <= this.GFf.PreExp && (this.GFf.PreExp = e.PreExp), e.CurLevel > this.GFf.CurLevel ? (this.GFf.CurLevel = e.CurLevel, this.GFf.CurExp = e.CurExp) : e.CurLevel === this.GFf.CurLevel && e.CurExp >= this.GFf.CurExp && (this.GFf.CurExp = e.CurExp))
     }
     ovi(e) {
-        UiManager_1.UiManager.IsViewOpen("MotorcycleLevelUpView") && this.OFf ? this.ONn(e) : (this.OFf = e, UiManager_1.UiManager.GetViewByName("MotorcycleLevelUpView") || UiManager_1.UiManager.OpenView("MotorcycleLevelUpView", this.OFf))
+        UiManager_1.UiManager.IsViewOpen("MotorcycleLevelUpView") && this.GFf ? this.ONn(e) : (this.GFf = e, UiManager_1.UiManager.GetViewByName("MotorcycleLevelUpView") || UiManager_1.UiManager.OpenView("MotorcycleLevelUpView", this.GFf))
     }
     GetCacheData() {
-        return this.OFf
+        return this.GFf
     }
     ClearCacheData() {
-        this.OFf = void 0
+        this.GFf = void 0
     }
     UpdateMotorLevelEffect() {
         var e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorLevelConfig(this.zVl);
         e ? FormationAttributeController_1.FormationAttributeController.AddSpeedModifier(this.OQo, 14, 0, e.NitrogenRecoverRate, 0) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 85, "无效的等级", ["Level", this.zVl])
     }
     RedDotHasLevelUpReward() {
-        return this.gmf < this.zVl
+        return this.Amf < this.zVl
     }
     xWm() {
         if (!(0 < this.TechNodeMap.size))
@@ -223,7 +223,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         this.DWm = e
     }
     UpdateSelectedTreeType(e) {
-        this.Fmf = e
+        this.tff = e
     }
     UpdateDamgeIdToSkillLevel(e, t, r) {
         if (t !== r) {
@@ -246,7 +246,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         }
     }
     UpdateOneTechTree(e) {
-        e = e.ocf;
+        e = e.vcf;
         this.xWm();
         for (const r of e) {
             var t = this.TechNodeMap.get(r.s5n);
@@ -254,17 +254,17 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         }
     }
     UpdateTechTree(e) {
-        for (const t of e) this.UnlockTechTree(t.ecf), this.UpdateOneTechTree(t)
+        for (const t of e) this.UnlockTechTree(t.fcf), this.UpdateOneTechTree(t)
     }
     UpdateTechTreeNewUnlocked(e, t) {
-        let r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopNewUnlockTree);
-        !1 !== (r = r || new Map).get(e) && r.set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopNewUnlockTree, r)
+        var r = ModelManager_1.ModelManager.ServerStorageModel.Get(25);
+        t ? r.Add(e) : r.Remove(e)
     }
     UnlockTechNode(e) {
         for (const t of e) this.RefreshTechTreeNode(t, 0)
     }
     UnlockTechTree(e) {
-        this.Cmf.includes(e) || (this.Cmf.push(e), this.UpdateTechTreeNewUnlocked(e, !0)), this.Cmf.sort((e, t) => {
+        this.Dmf.includes(e) || this.Dmf.push(e), this.Dmf.sort((e, t) => {
             e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(e), t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(t);
             return (e ? e.Order : 0) - (t ? t.Order : 0)
         })
@@ -295,10 +295,10 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return this.DWm
     }
     GetSelectedTreeType() {
-        return this.Fmf
+        return this.tff
     }
     GetActivatedTreeTypeList() {
-        return this.Cmf
+        return this.Dmf
     }
     GetTechNodeById(e) {
         return this.TechNodeMap.get(e)
@@ -308,15 +308,15 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
             i = [];
         for (const d of ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfigList(e)) 1 === d.Type && (t = d.ExclusiveNodeSortOrder, i.push(t));
         var o, a, s = new Map;
-        for (const _ of i) {
-            var n, h = _[0],
-                l = _[1];
+        for (const M of i) {
+            var n, h = M[0],
+                l = M[1];
             0 < h && ((n = s.get(h) ?? []).includes(l) || n.push(l), n.sort((e, t) => e - t), s.set(h, n))
         }
         for ([o, a] of s) {
             var c = [],
                 f = [];
-            for (const M of a) 0 < M ? c.push(this.FindTechNodeIdByCoord([o, M], e)) : M < 0 && f.push(this.FindTechNodeIdByCoord([o, M], e));
+            for (const _ of a) 0 < _ ? c.push(this.FindTechNodeIdByCoord([o, _], e)) : _ < 0 && f.push(this.FindTechNodeIdByCoord([o, _], e));
             var g = this.FindTechNodeIdByCoord([o, 0], e);
             r.push({
                 TopIds: c,
@@ -371,13 +371,12 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return !!i && !(!(t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(e.NodeId)) || (e = e.NodeLevel === t.TechLv.length ? e.NodeLevel : e.NodeLevel + 1, t = t.TechLv[e - 1], !(r = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechLvConfig(t))) || !r.Consume) && 0 <= ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i.TpItemId) - r.Consume
     }
     RedDotHasAnyNewTechTree() {
-        for (const e of this.Cmf)
+        for (const e of this.Dmf)
             if (this.RedDotHasNewTechTree(e)) return !0;
         return !1
     }
     RedDotHasNewTechTree(e) {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorDevelopNewUnlockTree);
-        return !!t && (t.get(e) ?? !1)
+        return ModelManager_1.ModelManager.ServerStorageModel.Get(25).Has(e)
     }
     RedDotHasUpgradableTechNode(e) {
         for (const o of this.TechNodeMap.values()) {
@@ -394,16 +393,16 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         t || (r = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTaskConfig(e.s5n), (t = new MotorcycleDevelopDefine_1.MotorTechTaskNode).TaskId = r.Id, t.TreeType = r.TreeType, this.UWm.set(e.s5n, t)), t.StartTime = MathUtils_1.MathUtils.LongToNumber(e.Mps), t.EndTime = MathUtils_1.MathUtils.LongToNumber(e.dps), t.ProcessInfo.Current = e.$m1.lMs, t.ProcessInfo.Target = e.$m1.j6n, t.RewardInfo.WaitRewardCount = e.DS_.jm1, t.RewardInfo.RewardedCount = e.DS_.mLs, t.RewardInfo.MaxRewardCount = e.DS_.Hm1;
         var r = e.h5n;
         switch (r) {
-            case Protocol_1.Aki.Protocol.lcf.Proto_Unknown:
+            case Protocol_1.Aki.Protocol.Icf.Proto_Unknown:
                 t.Type = 0;
                 break;
-            case Protocol_1.Aki.Protocol.lcf.Proto_Single:
+            case Protocol_1.Aki.Protocol.Icf.Proto_Single:
                 t.Type = 1;
                 break;
-            case Protocol_1.Aki.Protocol.lcf.Proto_Cycle:
+            case Protocol_1.Aki.Protocol.Icf.Proto_Cycle:
                 t.Type = 3;
                 break;
-            case Protocol_1.Aki.Protocol.lcf.Proto_Limited:
+            case Protocol_1.Aki.Protocol.Icf.Proto_Limited:
                 t.Type = 2
         }
     }
@@ -411,7 +410,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         for (const t of e) this.UpdateOneTask(t)
     }
     UpdateAllTreeTask(e) {
-        for (const t of e) this.pmf.set(t.ecf, t.hcf), this.UpdateOneTreeTask(t.cMs)
+        for (const t of e) this.Umf.set(t.fcf, t.Ecf), this.UpdateOneTreeTask(t.cMs)
     }
     GetTaskNodeInfo(e) {
         return this.UWm.get(e)
@@ -471,18 +470,18 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return !1
     }
     StartSwitchTechTreeLockTimer(e) {
-        this.RemoveSwitchTechTreeLockTimer(), this.xAg = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+        this.RemoveSwitchTechTreeLockTimer(), this.FAg = TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this.RemoveSwitchTechTreeLockTimer()
         }, 1e3 * e)
     }
     RemoveSwitchTechTreeLockTimer() {
-        this.xAg && (TimerSystem_1.GameplayTimerSystem.Remove(this.xAg), this.xAg = void 0)
+        this.FAg && (TimerSystem_1.GameplayTimerSystem.Remove(this.FAg), this.FAg = void 0)
     }
     IsSwitchTechTreeTimeLocked() {
-        return void 0 !== this.xAg
+        return void 0 !== this.FAg
     }
     IsSwitchTechTreePlayerLocked() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(217);
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(218);
         return e.HasTag(-1371021686) || e.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInFight_Text"), !0) : !!(e.HasTag(40422668) || e.HasTag(-1330336472) || e.HasTag(1566606455)) && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionMidair_Text"), !0)
     }
 }

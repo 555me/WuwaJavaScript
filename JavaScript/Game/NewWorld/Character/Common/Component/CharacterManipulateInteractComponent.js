@@ -58,7 +58,7 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         return this.Y7r
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(217), this.$zo = this.Entity.GetComponent(185), this.EIe = this.Entity.GetComponent(0), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5), this.tat = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateInteractEffectPath"), this.Bbn = ModelManager_1.ModelManager.ManipulateInteractModel, this.InitTraceInfo(), this.dde(), !0
+        return this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(218), this.$zo = this.Entity.GetComponent(185), this.EIe = this.Entity.GetComponent(0), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5), this.tat = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateInteractEffectPath"), this.Bbn = ModelManager_1.ModelManager.ManipulateInteractModel, this.InitTraceInfo(), this.dde(), !0
     }
     OnEnable() {
         this.hHr?.Type !== IComponent_1.EExploreSkillInteractType.RagDollCrushingRock && (this.cHr(), void 0 === this.hHr) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateSwitchToNewTarget, !1, void 0, !1)
@@ -123,7 +123,7 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         return this.Hte = void 0, this.Lie = void 0, this.Cde(), !0
     }
     StartPullGiantInteract() {
-        if (!this.jMf(IComponent_1.EExploreSkillInteractType.PullGiant)) return !1;
+        if (!this.rEf(IComponent_1.EExploreSkillInteractType.PullGiant)) return !1;
         this.J7r = this.nHr ?? this.Y7r, this.oHr = !0, this.Lie.AddTag(-1408007765), this.J7r?.TryChangeManipulateInteractPointState(3);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
         return this.iHr = "MaleXL" === t ? CharacterBuffIds_1.buffId.ManipulateInteractBuffIdMaleX : CharacterBuffIds_1.buffId.ManipulateInteractBuffId, this.$zo.AddBuff(this.iHr, {
@@ -135,10 +135,10 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
     EndPullGiantInteract() {
         this.oHr = !1, this.Lie.RemoveTag(-1408007765), this.NQt(), this.iHr && TimerSystem_1.TimerSystem.Delay(() => {
             this.$zo && this.iHr && (this.$zo.RemoveBuff(this.iHr, -1, "[CharacterManipulateInteractComponent]"), this.iHr = void 0)
-        }, 200), this.J7r?.TryChangeManipulateInteractPointState(0), this.cuf()
+        }, 200), this.J7r?.TryChangeManipulateInteractPointState(0), this.wuf()
     }
     StartStatueInteract() {
-        if (this.J7r = this.nHr ?? this.Y7r, !this.jMf(IComponent_1.EExploreSkillInteractType.StatueInteractPoint)) return !1;
+        if (this.J7r = this.nHr ?? this.Y7r, !this.rEf(IComponent_1.EExploreSkillInteractType.StatueInteractPoint)) return !1;
         this.oHr = !0, this.J7r?.TryChangeManipulateInteractPointState(3);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
         return this.iHr = "MaleXL" === t ? CharacterBuffIds_1.buffId.ManipulateInteractBuffIdMaleX : CharacterBuffIds_1.buffId.ManipulateInteractBuffId, this.$zo.AddBuff(this.iHr, {
@@ -154,25 +154,25 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         }, 200), t?.TryChangeManipulateInteractPointState(0), t?.MoveToOutlet(), this.J7r = void 0
     }
     StartCustomInteract() {
-        return !!this.jMf(IComponent_1.EExploreSkillInteractType.Custom) && (this.J7r = this.nHr ?? this.Y7r, this.oHr = !0, this.J7r?.TryChangeManipulateInteractPointState(3), !0)
+        return !!this.rEf(IComponent_1.EExploreSkillInteractType.Custom) && (this.J7r = this.nHr ?? this.Y7r, this.oHr = !0, this.J7r?.TryChangeManipulateInteractPointState(3), !0)
     }
     EndCustomInteract() {
-        this.oHr = !1, this.J7r?.TryChangeManipulateInteractPointState(0), this.cuf()
+        this.oHr = !1, this.J7r?.TryChangeManipulateInteractPointState(0), this.wuf()
     }
     QuantumDiffusionInteract() {
-        this.jMf(IComponent_1.EExploreSkillInteractType.QuantumDiffusion) && (this.J7r = this.nHr ?? this.Y7r, this.cuf())
+        this.rEf(IComponent_1.EExploreSkillInteractType.QuantumDiffusion) && (this.J7r = this.nHr ?? this.Y7r, this.wuf())
     }
-    jMf(t) {
+    rEf(t) {
         return this.Y7r?.Type !== t && this.J7r?.Type !== t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前选中目标类型不匹配"), !1) : !(!this.Z7r || (this.nHr?.Valid || this.Y7r?.Valid ? this.oHr && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前角色已经在交互中"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前没有选中任何目标"), 1)))
     }
     NQt() {
         var t, e = (this.J7r?.Entity.GetComponent(1))?.ActorTransform;
         e && (t = this.Hte?.ActorLocation) && (e.SetRotation(new UE.Quat(UE.KismetMathLibrary.D_FindLookAtRotation(t, e.GetLocation()))), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, this.tat, "[CharacterManipulateInteractComponent.SpawnEffect]", new EffectContext_1.EffectContext(this.Entity.Id)))
     }
-    cuf() {
+    wuf() {
         var t, e = this.J7r?.CreatureDataId;
-        void 0 !== e && (!(t = this.J7r?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId", this.J7r?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Ghf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(23031, t, t => {
-            this.J7r = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 28872)
+        void 0 !== e && (!(t = this.J7r?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId", this.J7r?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19856, t, t => {
+            this.J7r = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 23156)
         })))
     }
     GetTargetLocation() {

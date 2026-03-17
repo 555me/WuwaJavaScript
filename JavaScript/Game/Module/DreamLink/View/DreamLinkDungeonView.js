@@ -220,7 +220,7 @@ class DreamLinkDungeonView extends UiTickViewBase_1.UiTickViewBase {
             e && e.SetVisible(!1)
         }), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.AnimationAsset, t => {
             var e;
-            !t || r && r.RoleConfigId === i || (e = this.teh.Model?.CheckGetComponent(14)) && e.LoadModelByRoleConfigId(i, -1, !0, () => {
+            !t || r && r.RoleConfigId === i || (e = this.teh.Model?.CheckGetComponent(15)) && e.LoadModelByRoleConfigId(i, -1, !0, () => {
                 var e = this.teh.Model?.CheckGetComponent(10),
                     e = (e && e.PlayAnimation(t, !0), this.teh.Model?.CheckGetComponent(1)),
                     e = (e && (e.SetTransformByTag("RoleCase"), e.MainMeshComponent?.IsValid()) && (e.MainMeshComponent.ForcedLodModel = 1), this.teh.Model?.CheckGetComponent(5)),

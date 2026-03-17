@@ -28,30 +28,30 @@ class FurnitureController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(26112, this.xcg), Net_1.Net.Register(28416, this.eAg)
+        Net_1.Net.Register(23678, this.Bcg), Net_1.Net.Register(28865, this.nAg)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(26112), Net_1.Net.UnRegister(28416)
+        Net_1.Net.UnRegister(23678), Net_1.Net.UnRegister(28865)
     }
     static UpdateData(e, r, t, a) {
-        ModelManager_1.ModelManager.FurnitureModel.UpdateFurnitureInfo(e, r, t, a), this.Fjg(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFurnitureEntranceRedDot)
+        ModelManager_1.ModelManager.FurnitureModel.UpdateFurnitureInfo(e, r, t, a), this.lrC(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFurnitureEntranceRedDot)
     }
     static async FurnitureSaveRequestAsync(e) {
-        var r, t, a = new Protocol_1.Aki.Protocol.dbf;
-        a.w6n = ModelManager_1.ModelManager.FurnitureModel.cVn, a.p6n = e.GetAreaId(), a.Mbf = [], a.o4g = e.UsePreset;
+        var r, t, a = new Protocol_1.Aki.Protocol.Jnf;
+        a.w6n = ModelManager_1.ModelManager.FurnitureModel.cVn, a.p6n = e.GetAreaId(), a.asf = [], a.N4g = e.UsePreset;
         for ([r, t] of e.GetSceneSlotDataMap()) {
-            var n = new Protocol_1.Aki.Protocol.Rbf;
-            n.Ebf = r, n.Ibf = t.GetPlacedFurnitureConfigId(), n.Tbf = [];
+            var n = new Protocol_1.Aki.Protocol.csf;
+            n.hsf = r, n.lsf = t.GetPlacedFurnitureConfigId(), n._sf = [];
             for (let e = 0; e < t.GetSubSlotDataListLength(); e++) {
                 var o = t.GetSubSlotData(e);
-                n.Tbf.push(o.GetPlacedFurnitureConfigId())
+                n._sf.push(o.GetPlacedFurnitureConfigId())
             }
-            a.Mbf.push(n)
+            a.asf.push(n)
         }
-        var i = await Net_1.Net.CallAsync(15202, a);
+        var i = await Net_1.Net.CallAsync(25871, a);
         if (i) {
-            if (i.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return FurnitureController.OnFurnitureSaveResponse(e, i.ybf), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIY_SaveSuccess_Tip"), !0;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 26608)
+            if (i.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return FurnitureController.OnFurnitureSaveResponse(e, i.nsf), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIY_SaveSuccess_Tip"), !0;
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 27957)
         }
         return !1
     }
@@ -63,7 +63,7 @@ class FurnitureController extends UiControllerBase_1.UiControllerBase {
     static OnLeaveLevel() {
         return this.UnloadAllFurnitureSceneItem(), !0
     }
-    static Fjg() {
+    static lrC() {
         var e;
         this.CheckInMap() && ((e = ModelManager_1.ModelManager.FurnitureModel).FurnitureEntityVisibleManager.EnableAllFurnitureEntity(), this.LoadAllFurnitureSceneItemByMapIdAsync(e.MapId, this.NonServerFurnitureEntityFilter))
     }
@@ -348,29 +348,29 @@ class FurnitureController extends UiControllerBase_1.UiControllerBase {
         return n
     }
 }
-exports.FurnitureController = FurnitureController, (_a = FurnitureController).xcg = e => {
+exports.FurnitureController = FurnitureController, (_a = FurnitureController).Bcg = e => {
     if (e) {
         var r = ModelManager_1.ModelManager.FurnitureModel,
             t = r.cVn;
         if (t === e.w6n) {
-            if (e.iug && r.ClearCurrentAreaData(), r.AddUnlockAreaData(e.Ejf), _a.CheckInMap()) {
+            if (e.rug && r.ClearCurrentAreaData(), r.AddUnlockAreaData(e.Ijf), _a.CheckInMap()) {
                 r.FurnitureEntityVisibleManager.EnableAllFurnitureEntity();
-                for (const n of e.Ejf) {
+                for (const n of e.Ijf) {
                     var a = r.GetAreaData(n.p6n);
                     a && _a.LoadAllFurnitureSceneItemByAreaDataAsync(a, _a.NonServerFurnitureEntityFilter)
                 }
             }
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFurnitureAreaUnlockNotify, t, e.Ejf)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFurnitureAreaUnlockNotify, t, e.Ijf)
         }
     }
-}, FurnitureController.eAg = e => {
+}, FurnitureController.nAg = e => {
     if (e) {
         var r = ModelManager_1.ModelManager.FurnitureModel;
-        for (const t of e.aPg) r.UnlockFurnitureIdSet.add(t);
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFurnitureUnlockNotify, r.cVn, e.aPg)
+        for (const t of e.dPg) r.UnlockFurnitureIdSet.add(t);
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFurnitureUnlockNotify, r.cVn, e.dPg)
     }
 }, FurnitureController.nye = () => {
-    _a.Fjg()
+    _a.lrC()
 }, FurnitureController.GUe = (e, r, t) => {
     _a.CheckInMap() && ModelManager_1.ModelManager.FurnitureModel.FurnitureEntityVisibleManager.TryEnableFurnitureEntity(r)
 }, FurnitureController.FurnitureEntityFilter = e => {

@@ -19,7 +19,7 @@ const UE = require("ue"),
     ICON_LOCK = "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityMowingTower/MowingTower30/Main/SP_IconLock.SP_IconLock";
 class WheelTowerModeSelectView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.Wrf = void 0, this.Qrf = void 0, this.eel = void 0, this.Hea = void 0, this.MRf = () => {
+        super(...arguments), this.Qyi = void 0, this.Wrf = void 0, this.Qrf = void 0, this.eel = void 0, this.Hea = void 0, this.ERf = () => {
             this.Og(!0), this.GetItem(25)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.ActivityData.ShouldShowRewardRedDot())
         }, this.zrf = () => {
             UiManager_1.UiManager.OpenView("WheelTowerRewardView", void 0, (e, t) => {
@@ -69,19 +69,19 @@ class WheelTowerModeSelectView extends UiTickViewBase_1.UiTickViewBase {
             t = (this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Wrf = new ModeToggleItem, e.push(this.Wrf.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.Qrf = new ModeToggleItem, e.push(this.Qrf.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), ModelManager_1.ModelManager.WheelTowerModel.ActivityData),
             i = t.IsLevelUnlocked(!1),
             t = t.IsLevelUnlocked(!0);
-        (i || t) && e.push(ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestRoleEnergyUpdate()), e.push(this.NVf()), await Promise.all(e)
+        (i || t) && e.push(ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestRoleEnergyUpdate()), e.push(this.V8f()), await Promise.all(e)
     }
     OnStart() {
         this.Qyi?.SetCloseCallBack(this.lPe), this.Wrf?.SetToggleClickCallback(() => {
             this.Aqd(!1), this.Og()
         }), this.Qrf?.SetToggleClickCallback(() => {
             this.Aqd(!0), this.Og()
-        }), this.eel = new WheelTowerScoreItem_1.WheelTowerScoreItem(this, this.GetItem(10)), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.lyf(), this.lpf(), this._rm()
+        }), this.eel = new WheelTowerScoreItem_1.WheelTowerScoreItem(this, this.GetItem(10)), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Iyf(), this.Ipf(), this._rm()
     }
     OnBeforeDestroy() {
         this.Hea?.Clear()
     }
-    lpf() {
+    Ipf() {
         var e = ModelManager_1.ModelManager.WheelTowerModel;
         this.R3a();
         let t = e.EndlessMode;
@@ -92,21 +92,21 @@ class WheelTowerModeSelectView extends UiTickViewBase_1.UiTickViewBase {
         s?.SetUIActive(t), t && s?.SetText(i)
     }
     OnBeforeShow() {
-        this.OnTick(0), this.MRf()
+        this.OnTick(0), this.ERf()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.MRf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ERf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.MRf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ERf)
     }
     async OnBeforeShowAsyncImplementImplement() {
-        await this.NVf()
+        await this.V8f()
     }
     Aqd(e) {
         ModelManager_1.ModelManager.WheelTowerModel.SetEndlessMode(e)
     }
-    lyf() {
+    Iyf() {
         this.GetItem(1)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!0), this.GetItem(23)?.SetUIActive(!0), this.GetItem(24)?.SetUIActive(!0)
     }
     Og(e = !1) {
@@ -116,7 +116,7 @@ class WheelTowerModeSelectView extends UiTickViewBase_1.UiTickViewBase {
             i = e.GetMaxChallengeRound() + 1,
             t = (this.GetText(9)?.SetText(i.toString()), e.GetTotalScore()),
             i = (this.GetText(11)?.SetText(t.toString()), e.GetTotalScoreLevel(t)),
-            t = (this.eel?.Refresh(i), ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e.GetCurrentLevelRecord().Hif.Wif)),
+            t = (this.eel?.Refresh(i), ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e.GetCurrentLevelRecord().Wif.Xif)),
             i = (this.SetTextureShowUntilLoaded(t.SmallIcon, this.GetTexture(6)), e.ActivityData.GetCurrentRewardProgress(0)),
             t = e.ActivityData.GetTotalRewardProgress(0);
         this.GetText(13)?.SetText(i.toString()), this.GetText(14)?.SetText(t.toString())
@@ -124,10 +124,10 @@ class WheelTowerModeSelectView extends UiTickViewBase_1.UiTickViewBase {
     R3a() {
         this.Wrf?.Refresh(!1), this.Qrf?.Refresh(!0)
     }
-    async NVf() {
+    async V8f() {
         var e, t = ModelManager_1.ModelManager.WheelTowerModel,
             i = [];
-        t.ActivityData.IsLevelUnlocked(!1) && (e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(t.ActivityData.GetLevelRecord(!1).Hif.Wif), i.push(this.SetTextureAsync(e.BigIcon[0], this.GetTexture(3))), i.push(this.SetTextureAsync(e.BigIcon[1], this.GetTexture(4))), i.push(this.SetTextureAsync(e.BigIcon[0], this.GetTexture(17))), i.push(this.SetTextureAsync(e.BigIcon[1], this.GetTexture(18)))), t.ActivityData.IsLevelUnlocked(!0) && (e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(t.ActivityData.GetLevelRecord(!0).Hif.Wif), i.push(this.SetTextureAsync(e.BigIcon[0], this.GetTexture(19))), i.push(this.SetTextureAsync(e.BigIcon[1], this.GetTexture(21))), i.push(this.SetTextureAsync(e.BigIcon[0], this.GetTexture(20))), i.push(this.SetTextureAsync(e.BigIcon[1], this.GetTexture(22)))), await Promise.all(i)
+        t.ActivityData.IsLevelUnlocked(!1) && (e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(t.ActivityData.GetLevelRecord(!1).Wif.Xif), i.push(this.SetTextureAsync(e.BigIcon[0], this.GetTexture(3))), i.push(this.SetTextureAsync(e.BigIcon[1], this.GetTexture(4))), i.push(this.SetTextureAsync(e.BigIcon[0], this.GetTexture(17))), i.push(this.SetTextureAsync(e.BigIcon[1], this.GetTexture(18)))), t.ActivityData.IsLevelUnlocked(!0) && (e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(t.ActivityData.GetLevelRecord(!0).Wif.Xif), i.push(this.SetTextureAsync(e.BigIcon[0], this.GetTexture(19))), i.push(this.SetTextureAsync(e.BigIcon[1], this.GetTexture(21))), i.push(this.SetTextureAsync(e.BigIcon[0], this.GetTexture(20))), i.push(this.SetTextureAsync(e.BigIcon[1], this.GetTexture(22)))), await Promise.all(i)
     }
     _rm() {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () => {

@@ -40,7 +40,9 @@ class UnopenedAreaPullback {
         t && !UiManager_1.UiManager.IsViewOpen(t) && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(TIPS_NAME)
     }
     vBe() {
-        this.sBe = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "开始执行拉回移动操作,禁用玩家输入"), this.SBe(!0), this.yBe(!1), this.IBe(), this.fBe(this.dBe)
+        this.sBe = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "开始执行拉回移动操作,禁用玩家输入");
+        var t = this.dBe?.Entity?.GetComponent(244)?.IsOnVehicle ?? !1;
+        this.SBe(!0, t), this.yBe(!1), this.IBe(), t || this.fBe(this.dBe)
     }
     EBe() {
         this.sBe = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "退出拉回移动操作,恢复玩家控制"), this.SBe(!1), this.yBe(!0), this.TBe(this.dBe)
@@ -83,8 +85,8 @@ class UnopenedAreaPullback {
         ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (this.sBe && this.EBe(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "在未开放区域待太久，开始传送"), this.UBe())
     }
     UBe() {
-        Net_1.Net.Call(28285, Protocol_1.Aki.Protocol.ECs.create(), t => {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21146)
+        Net_1.Net.Call(23274, Protocol_1.Aki.Protocol.ECs.create(), t => {
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21136)
         })
     }
     TBe(t) {
@@ -101,7 +103,7 @@ class UnopenedAreaPullback {
         t && t.Valid ? this.dBe = t : this.dBe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId), this.Hte = this.dBe.Entity.GetComponent(3), this.cBe = this.dBe.Entity.GetComponent(43), this.mBe = this.dBe.Entity.GetComponent(186)
     }
     ABe(t, e) {
-        var i = this.Hte.Entity.GetComponent(217);
+        var i = this.Hte.Entity.GetComponent(218);
         0 === t || i?.HasTag(-2100129479) ? this.Hte.Actor.KuroSetMovementMode({
             Mode: 1,
             CustomMode: e,
@@ -118,17 +120,17 @@ class UnopenedAreaPullback {
     LBe(t) {
         (this.aBe = t) || SceneEffectStateManager_1.default.SetSceneEffectState(0, 0)
     }
-    SBe(t) {
-        t ? this.lBe || (t = this.dBe?.Entity?.GetComponent(243)?.IsOnVehicle ?? !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "开启定时器传送", ["Time", TELEPORT_DELAY_TIME]), this.lBe = TimerSystem_1.TimerSystem.Delay(() => {
+    SBe(t, e = !1) {
+        t ? this.lBe || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "开启定时器传送", ["Time", TELEPORT_DELAY_TIME]), this.lBe = TimerSystem_1.TimerSystem.Delay(() => {
             this.RBe(), this.lBe = void 0
-        }, t ? TELEPORT_DELAY_TIME_GONDOLA : TELEPORT_DELAY_TIME)) : (this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "移除定时器传送"), TimerSystem_1.TimerSystem.Remove(this.lBe)), this.lBe = void 0)
+        }, e ? TELEPORT_DELAY_TIME_GONDOLA : TELEPORT_DELAY_TIME)) : (this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "移除定时器传送"), TimerSystem_1.TimerSystem.Remove(this.lBe)), this.lBe = void 0)
     }
     t2m(t) {
         this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (t ? this.lBe.IsPause() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 39, "暂停传送定时器"), this.lBe.Pause()) : this.lBe.IsPause() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 39, "恢复传送定时器"), this.lBe.Resume()))
     }
     gBe(t, e) {
         var i;
-        t && t.Valid && (e && ((i = t.Entity.GetComponent(217))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), e || ((i = t.Entity.GetComponent(217))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
+        t && t.Valid && (e && ((i = t.Entity.GetComponent(218))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), e || ((i = t.Entity.GetComponent(218))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
     }
     get GetInPullback() {
         return this.sBe

@@ -72,7 +72,10 @@ class SilentAreaShowInfo {
 exports.SilentAreaShowInfo = SilentAreaShowInfo;
 class ModifyTrackAreaConfig {
     constructor(t, o) {
-        this.SourceOfAdd = t, this.TrackConfig = o, this.ModifyTrackAreaText = "", this.ModifyTrackAreaText = PublicUtil_1.PublicUtil.GetConfigTextByKey(this.TrackConfig.Tid)
+        this.SourceOfAdd = t, this.TrackConfig = o
+    }
+    get ModifyTrackAreaText() {
+        return PublicUtil_1.PublicUtil.GetConfigTextByKey(this.TrackConfig.Tid)
     }
 }
 exports.ModifyTrackAreaConfig = ModifyTrackAreaConfig;
@@ -83,14 +86,14 @@ class ChallengeCountDownViewParams {
 }
 exports.ChallengeCountDownViewParams = ChallengeCountDownViewParams;
 class FlySettlementViewParams {
-    constructor(t, o, s, e, r, i) {
-        this.Score = t, this.RankS = o, this.RankA = s, this.RankB = e, this.BestRecordScore = r, this.IncId = i
+    constructor(t, o, e, s, r, i) {
+        this.Score = t, this.RankS = o, this.RankA = e, this.RankB = s, this.BestRecordScore = r, this.IncId = i
     }
 }
 exports.FlySettlementViewParams = FlySettlementViewParams;
 class MotorSettlementViewParams {
-    constructor(t, o, s, e, r) {
-        this.Score = t, this.RankS = o, this.RankA = s, this.RankB = e, this.IncId = r
+    constructor(t, o, e, s, r) {
+        this.Score = t, this.RankS = o, this.RankA = e, this.RankB = s, this.IncId = r
     }
 }
 exports.MotorSettlementViewParams = MotorSettlementViewParams;

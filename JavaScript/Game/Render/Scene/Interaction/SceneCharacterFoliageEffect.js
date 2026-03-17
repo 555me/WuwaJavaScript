@@ -16,7 +16,7 @@ const UE = require("ue"),
     PLAYER_MOTORCYCLE_SPAWN_PARAM = 100;
 class SceneCharacterFoliageEffect {
     constructor() {
-        this.Owner = void 0, this.ActorComponent = void 0, this.IsReady = !1, this.Timer = 0, this.WeaponSpeed = 0, this.WeaponVelocity = void 0, this.PlayerVelocity = void 0, this.PlayerSpeed = 0, this.WeaponSpawn = 0, this.PlayerSpawn = 0, this.PlayerMoveTypeParam = .1, this.PlayerMotorcycleSpawnOffset = void 0, this.OnMotorcycle = !1, this.WeaponPosition = void 0, this.SpawnCount = 0, this.PreWeaponPosition = void 0, this.PrePlayerPosition = void 0, this.NDCAsset = void 0, this.MPCAsset = void 0, this.ConfigMap = new Map, this.WeightSpawnArray = new Array, this.kuroEnviInteractionSystem = void 0, this.foliageNameArray = void 0, this.TempColor = void 0, this.abf = (t, i, e) => {
+        this.Owner = void 0, this.ActorComponent = void 0, this.IsReady = !1, this.Timer = 0, this.WeaponSpeed = 0, this.WeaponVelocity = void 0, this.PlayerVelocity = void 0, this.PlayerSpeed = 0, this.WeaponSpawn = 0, this.PlayerSpawn = 0, this.PlayerMoveTypeParam = .1, this.PlayerMotorcycleSpawnOffset = void 0, this.OnMotorcycle = !1, this.WeaponPosition = void 0, this.SpawnCount = 0, this.PreWeaponPosition = void 0, this.PrePlayerPosition = void 0, this.NDCAsset = void 0, this.MPCAsset = void 0, this.ConfigMap = new Map, this.WeightSpawnArray = new Array, this.kuroEnviInteractionSystem = void 0, this.foliageNameArray = void 0, this.TempColor = void 0, this.mbf = (t, i, e) => {
             this.WeaponPosition = t
         }, this.IsEnabled = !1
     }
@@ -34,23 +34,23 @@ class SceneCharacterFoliageEffect {
         }
     }
     Enable() {
-        this.IsReady && (this.IsEnabled = !0, GlobalData_1.GlobalData.BpEventManager.武器交互场景时.Remove(this.abf), GlobalData_1.GlobalData.BpEventManager.武器交互场景时.Add(this.abf), this.ActorComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(3))
+        this.IsReady && (this.IsEnabled = !0, GlobalData_1.GlobalData.BpEventManager.武器交互场景时.Remove(this.mbf), GlobalData_1.GlobalData.BpEventManager.武器交互场景时.Add(this.mbf), this.ActorComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(3))
     }
     Disable() {
-        this.IsEnabled && (this.IsEnabled = !1, GlobalData_1.GlobalData.BpEventManager.武器交互场景时.Remove(this.abf))
+        this.IsEnabled && (this.IsEnabled = !1, GlobalData_1.GlobalData.BpEventManager.武器交互场景时.Remove(this.mbf))
     }
     Tick(t) {
-        this.IsEnabled && this.Owner && this.ActorComponent?.IsAutonomousProxy && (this.Timer += 1, 3 <= this.Timer) && (this.kuroEnviInteractionSystem = UE.KuroInteractionEffectSystem.GetKuroInteractionEffectSystem(this.Owner.GetWorld()), this.kuroEnviInteractionSystem && (this.SDf(), this.lbf(), this._bf(), this.SpawnCount = this.ubf(), this.hbf()), this.Timer = 0)
+        this.IsEnabled && this.Owner && this.ActorComponent?.IsAutonomousProxy && (this.Timer += 1, 3 <= this.Timer) && (this.kuroEnviInteractionSystem = UE.KuroInteractionEffectSystem.GetKuroInteractionEffectSystem(this.Owner.GetWorld()), this.kuroEnviInteractionSystem && (this.MDf(), this.gbf(), this.Cbf(), this.SpawnCount = this.pbf(), this.fbf()), this.Timer = 0)
     }
-    hbf() {
+    fbf() {
         var t;
-        this.IsReady && this.Owner && this.NDCAsset && ((t = this.Owner.CharacterActorComponent?.Entity?.GetComponent(217))?.HasTag(1566606455) || t?.HasTag(40422668) || 0 < this.SpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(), this.NDCAsset, SceneCharacterFoliageEffect.NDCSearchParam, this.SpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC"))
+        this.IsReady && this.Owner && this.NDCAsset && ((t = this.Owner.CharacterActorComponent?.Entity?.GetComponent(218))?.HasTag(1566606455) || t?.HasTag(40422668) || 0 < this.SpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(), this.NDCAsset, SceneCharacterFoliageEffect.NDCSearchParam, this.SpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC"))
     }
-    lbf() {
+    gbf() {
         var t;
-        this.IsReady && (this.WeaponSpeed = 0, this.WeaponPosition && (this.WeaponSpeed = this.PreWeaponPosition ? MathUtils_1.MathUtils.VectorDistance(this.WeaponPosition, this.PreWeaponPosition) : WEAPON_SPAWN_PARAM, this.PreWeaponPosition) && (this.WeaponVelocity = this.WeaponPosition.op_Subtraction(this.PreWeaponPosition).op_ToVector()), this.PreWeaponPosition = this.WeaponPosition, t = this.OnMotorcycle ? PLAYER_MOTORCYCLE_SPAWN_PARAM : PLAYER_SPAWN_PARAM, this.PlayerSpeed = this.PrePlayerPosition ? MathUtils_1.MathUtils.VectorDistance(this.Owner.D_K2_GetActorLocation(), this.PrePlayerPosition) : t, this.PrePlayerPosition && (this.PlayerVelocity = this.Owner.D_K2_GetActorLocation().op_Subtraction(this.PrePlayerPosition).op_ToVector()), this.PrePlayerPosition = this.Owner.D_K2_GetActorLocation(), this.WeaponSpawn = this.MDf(), this.PlayerSpawn = this.EDf())
+        this.IsReady && (this.WeaponSpeed = 0, this.WeaponPosition && (this.WeaponSpeed = this.PreWeaponPosition ? MathUtils_1.MathUtils.VectorDistance(this.WeaponPosition, this.PreWeaponPosition) : WEAPON_SPAWN_PARAM, this.PreWeaponPosition) && (this.WeaponVelocity = this.WeaponPosition.op_Subtraction(this.PreWeaponPosition).op_ToVector()), this.PreWeaponPosition = this.WeaponPosition, t = this.OnMotorcycle ? PLAYER_MOTORCYCLE_SPAWN_PARAM : PLAYER_SPAWN_PARAM, this.PlayerSpeed = this.PrePlayerPosition ? MathUtils_1.MathUtils.VectorDistance(this.Owner.D_K2_GetActorLocation(), this.PrePlayerPosition) : t, this.PrePlayerPosition && (this.PlayerVelocity = this.Owner.D_K2_GetActorLocation().op_Subtraction(this.PrePlayerPosition).op_ToVector()), this.PrePlayerPosition = this.Owner.D_K2_GetActorLocation(), this.WeaponSpawn = this.EDf(), this.PlayerSpawn = this.IDf())
     }
-    _bf() {
+    Cbf() {
         if (this.Owner && this.kuroEnviInteractionSystem && this.foliageNameArray) {
             this.WeightSpawnArray.length = 0;
             var i = this.kuroEnviInteractionSystem.SearchInteractionFoliageArray(this.foliageNameArray),
@@ -62,10 +62,10 @@ class SceneCharacterFoliageEffect {
             this.WeightSpawnArray.sort((t, i) => i[0] * i[1].Weight - t[0] * t[1].Weight)
         }
     }
-    cbf(t) {
+    vbf(t) {
         return !!this.IsReady && !!(this.Owner && this.WeaponPosition && this.WeaponPosition.Z - this.Owner.D_K2_GetActorLocation().Z <= t)
     }
-    ubf() {
+    pbf() {
         if (!this.MPCAsset) return 0;
         var i = Math.min(4, this.WeightSpawnArray.length);
         let e = 0;
@@ -78,10 +78,10 @@ class SceneCharacterFoliageEffect {
             r = this.WeightSpawnArray[Math.min(1, i - 1)][1].TypeIndex,
             c = this.WeightSpawnArray[Math.min(2, i - 1)][1].TypeIndex,
             l = this.WeightSpawnArray[Math.min(3, i - 1)][1].TypeIndex,
-            a = (this.WeaponPosition && (this.Jlr(this.WeaponPosition.X, this.WeaponPosition.Y, this.WeaponPosition.Z, 0), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_LeaveSpawnPosition, this.TempColor)), this.Jlr(a, 0, r, t), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_SpawnParam0, this.TempColor), this.Jlr(c, h, l, s), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_SpawnParam1, this.TempColor), this.cbf(this.WeightSpawnArray[0][1].HeightClamp) ? Math.round(10 * MathUtils_1.MathUtils.Clamp((this.PlayerSpawn + .001) / (this.WeaponSpawn + this.PlayerSpawn + .001), 0, 1)) : 10),
-            r = this.cbf(this.WeightSpawnArray[Math.min(1, i - 1)][1].HeightClamp) ? Math.round(10 * MathUtils_1.MathUtils.Clamp((this.PlayerSpawn + .001) / (this.WeaponSpawn + this.PlayerSpawn + .001), 0, 1)) : 10,
-            t = this.cbf(this.WeightSpawnArray[Math.min(2, i - 1)][1].HeightClamp) ? Math.round(10 * MathUtils_1.MathUtils.Clamp((this.PlayerSpawn + .001) / (this.WeaponSpawn + this.PlayerSpawn + .001), 0, 1)) : 10,
-            c = this.cbf(this.WeightSpawnArray[Math.min(3, i - 1)][1].HeightClamp) ? Math.round(10 * MathUtils_1.MathUtils.Clamp((this.PlayerSpawn + .001) / (this.WeaponSpawn + this.PlayerSpawn + .001), 0, 1)) : 10;
+            a = (this.WeaponPosition && (this.Jlr(this.WeaponPosition.X, this.WeaponPosition.Y, this.WeaponPosition.Z, 0), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_LeaveSpawnPosition, this.TempColor)), this.Jlr(a, 0, r, t), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_SpawnParam0, this.TempColor), this.Jlr(c, h, l, s), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_SpawnParam1, this.TempColor), this.vbf(this.WeightSpawnArray[0][1].HeightClamp) ? Math.round(10 * MathUtils_1.MathUtils.Clamp((this.PlayerSpawn + .001) / (this.WeaponSpawn + this.PlayerSpawn + .001), 0, 1)) : 10),
+            r = this.vbf(this.WeightSpawnArray[Math.min(1, i - 1)][1].HeightClamp) ? Math.round(10 * MathUtils_1.MathUtils.Clamp((this.PlayerSpawn + .001) / (this.WeaponSpawn + this.PlayerSpawn + .001), 0, 1)) : 10,
+            t = this.vbf(this.WeightSpawnArray[Math.min(2, i - 1)][1].HeightClamp) ? Math.round(10 * MathUtils_1.MathUtils.Clamp((this.PlayerSpawn + .001) / (this.WeaponSpawn + this.PlayerSpawn + .001), 0, 1)) : 10,
+            c = this.vbf(this.WeightSpawnArray[Math.min(3, i - 1)][1].HeightClamp) ? Math.round(10 * MathUtils_1.MathUtils.Clamp((this.PlayerSpawn + .001) / (this.WeaponSpawn + this.PlayerSpawn + .001), 0, 1)) : 10;
         if (this.Owner) {
             if (UE.KismetMaterialLibrary.SetScalarParameterValue(this.Owner.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_SpawnNum, e), UE.KismetMaterialLibrary.SetScalarParameterValue(this.Owner.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_OnMotorcycle, this.OnMotorcycle ? 1 : 0), UE.KismetMaterialLibrary.SetScalarParameterValue(this.Owner.GetWorld(), this.MPCAsset, SceneCharacterFoliageEffect.MPC_PlayerSpeed, this.PlayerSpeed), this.PrePlayerPosition) {
                 let t = this.PrePlayerPosition.X,
@@ -93,17 +93,17 @@ class SceneCharacterFoliageEffect {
         }
         return MathUtils_1.MathUtils.GetFloatPointCeil(e * (this.WeaponSpawn + this.PlayerSpawn))
     }
-    MDf() {
+    EDf() {
         var t = MathUtils_1.MathUtils.Clamp(this.WeaponSpeed, 0, WEAPON_SPAWN_PARAM) / WEAPON_SPAWN_PARAM;
         return t * t * .5
     }
-    EDf() {
+    IDf() {
         var t = this.OnMotorcycle ? PLAYER_MOTORCYCLE_SPAWN_PARAM : PLAYER_SPAWN_PARAM;
         return MathUtils_1.MathUtils.Clamp(this.PlayerSpeed, 0, t) / t * this.PlayerMoveTypeParam
     }
-    SDf() {
+    MDf() {
         var t, i;
-        this.IsReady && (t = this.Owner.CharacterActorComponent?.ActorForward, (i = this.Owner.CharacterActorComponent?.Entity?.GetComponent(217))?.HasTag(346080557) ? (this.PlayerMoveTypeParam = 1, this.OnMotorcycle = !0, i?.HasTag(232903598) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.5 * this.PlayerSpeed).op_ToVector() : i?.HasTag(-1260861532) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(-100).op_ToVector() : this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.2 * this.PlayerSpeed).op_ToVector()) : (i?.HasTag(498191540) || i?.HasTag(-1625986130) || i?.HasTag(248240472) ? this.PlayerMoveTypeParam = 0 : this.PlayerMoveTypeParam = .1, this.OnMotorcycle = !1))
+        this.IsReady && (t = this.Owner.CharacterActorComponent?.ActorForward, (i = this.Owner.CharacterActorComponent?.Entity?.GetComponent(218))?.HasTag(346080557) ? (this.PlayerMoveTypeParam = 1, this.OnMotorcycle = !0, i?.HasTag(232903598) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.5 * this.PlayerSpeed).op_ToVector() : i?.HasTag(-1260861532) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(-100).op_ToVector() : this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.2 * this.PlayerSpeed).op_ToVector()) : (i?.HasTag(498191540) || i?.HasTag(-1625986130) || i?.HasTag(248240472) ? this.PlayerMoveTypeParam = 0 : this.PlayerMoveTypeParam = .1, this.OnMotorcycle = !1))
     }
     Jlr(t, i, e, h) {
         this.TempColor.R = t, this.TempColor.G = i, this.TempColor.B = e, this.TempColor.A = h

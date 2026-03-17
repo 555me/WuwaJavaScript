@@ -15,7 +15,7 @@ class TrapDefenseBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBa
     }
     OnInitData() {
         var t;
-        this.Config = this.GetSkillDataConfig(this.GetActionName()), this.EntityHandle = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.EntityHandle && (t = this.EntityHandle.Entity, this.GameplayTagComponent = t.GetComponent(217), this.CharacterSkillCdComponent = t.GetComponent(220)), this.Config && this.InitSkill()
+        this.Config = this.GetSkillDataConfig(this.GetActionName()), this.EntityHandle = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.EntityHandle && (t = this.EntityHandle.Entity, this.GameplayTagComponent = t.GetComponent(218), this.CharacterSkillCdComponent = t.GetComponent(221)), this.Config && this.InitSkill()
     }
     InitSkill() {
         this.RefreshSkillTexturePath()

@@ -7,43 +7,43 @@ const ConfigCommon_1 = require("../../../Core/Config/ConfigCommon"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class TrialRoleGroupData {
     constructor(t) {
-        this.mNf = void 0, this.fNf = void 0, this.h0i = 0, this.oOf = void 0, this.gNf = void 0, this.mNf = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t);
-        t = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfigsByGroupId(this.mNf.GroupId);
-        this.oOf = ConfigCommon_1.ConfigCommon.ToList(t), this.oOf?.sort((t, e) => t.WorldLevel - e.WorldLevel)
+        this.uNf = void 0, this.cNf = void 0, this.h0i = 0, this.nOf = void 0, this.dNf = void 0, this.uNf = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t);
+        t = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfigsByGroupId(this.uNf.GroupId);
+        this.nOf = ConfigCommon_1.ConfigCommon.ToList(t), this.nOf?.sort((t, e) => t.WorldLevel - e.WorldLevel)
     }
     get RealRoleId() {
-        return this.mNf?.ParentId ?? 0
+        return this.uNf?.ParentId ?? 0
     }
     get TrialRoleId() {
-        return this.mNf?.Id ?? 0
+        return this.uNf?.Id ?? 0
     }
     get TrialRoleGroupId() {
-        return this.mNf?.GroupId ?? 0
+        return this.uNf?.GroupId ?? 0
     }
     get Status() {
         return this.h0i
     }
     get TrialRoleConfig() {
-        return this.mNf
+        return this.uNf
     }
     get TrialRoleData() {
-        return this.fNf
+        return this.cNf
     }
     get TrialRoleType() {
-        return this.mNf.Type
+        return this.uNf.Type
     }
     SetIsUnlocked(t) {
-        this.h0i = t ? 1 : 0, t && !this.fNf && (this.fNf = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(this.TrialRoleId), this.fNf.SetIsVisibleInFormation(!1), this.fNf.SetIsVisibleInRoleSystem(!1)), this.fNf?.SetIsUnlock(t), void 0 !== this.gNf && (this.fNf?.SetIsVisibleInFormation(this.gNf), this.gNf = void 0)
+        this.h0i = t ? 1 : 0, t && !this.cNf && (this.cNf = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(this.TrialRoleId), this.cNf.SetIsVisibleInFormation(!1), this.cNf.SetIsVisibleInRoleSystem(!1)), this.cNf?.SetIsUnlock(t), void 0 !== this.dNf && (this.cNf?.SetIsVisibleInFormation(this.dNf), this.dNf = void 0)
     }
     SetIsVisibleInFormation(t) {
-        this.fNf ? this.fNf.SetIsVisibleInFormation(t) : this.gNf = t
+        this.cNf ? this.cNf.SetIsVisibleInFormation(t) : this.dNf = t
     }
     SetIsVisibleInRoleSystem(t) {
-        this.fNf?.SetIsVisibleInRoleSystem(t)
+        this.cNf?.SetIsVisibleInRoleSystem(t)
     }
     SetActivatedTrialRoleId(t) {
-        var e = this.fNf;
-        this.mNf = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t), this.fNf = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(t), e && e !== this.fNf && (e.SetIsVisibleInFormation(!1), e.SetIsVisibleInRoleSystem(!1))
+        var e = this.cNf;
+        this.uNf = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t), this.cNf = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(t), e && e !== this.cNf && (e.SetIsVisibleInFormation(!1), e.SetIsVisibleInRoleSystem(!1))
     }
     IsLocked() {
         return 0 === this.h0i
@@ -55,12 +55,12 @@ class TrialRoleGroupData {
         return !!this.IsUnlocked() && this.IsReachUpgradeCondition()
     }
     GetCurWorldLevel() {
-        return this.mNf?.WorldLevel ?? 0
+        return this.uNf?.WorldLevel ?? 0
     }
     GetNextWorldLevel() {
-        if (!this.oOf) return -1;
-        let t = this.oOf.findIndex(t => t.Id === this.TrialRoleId) ?? -1;
-        return 0 <= t && t + 1 < this.oOf.length ? t = this.oOf[t + 1].WorldLevel : -1
+        if (!this.nOf) return -1;
+        let t = this.nOf.findIndex(t => t.Id === this.TrialRoleId) ?? -1;
+        return 0 <= t && t + 1 < this.nOf.length ? t = this.nOf[t + 1].WorldLevel : -1
     }
     IsMaxLevel() {
         return this.GetNextWorldLevel() < 0
@@ -73,15 +73,15 @@ class TrialRoleGroupData {
         if (this.IsUnlocked()) return this.TrialRoleId;
         var t = ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel;
         let e = this.TrialRoleId;
-        for (const i of this.oOf) {
+        for (const i of this.nOf) {
             if (i.WorldLevel > t) break;
             e = i.Id
         }
         return e
     }
     SetActivatedRoleAttr(t, e) {
-        if (this.fNf) {
-            var i = this.fNf.GetAttributeData();
+        if (this.cNf) {
+            var i = this.cNf.GetAttributeData();
             i.ClearRoleBaseAttr();
             for (const r of t) i.SetRoleBaseAttr(r.Z4n, r.e5n);
             i.ClearRoleAddAttr();

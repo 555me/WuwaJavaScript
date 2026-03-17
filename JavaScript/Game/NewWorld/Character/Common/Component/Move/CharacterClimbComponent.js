@@ -128,8 +128,8 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
             t ? this.yYr || (this.yYr = this.Disable("[CharacterClimbComponent.OnForbiddenClimbChanged] 禁用攀爬"), this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && this.TYr()) : this.yYr && (this.Enable(this.yYr, "[CharacterClimbComponent.OnForbiddenClimbChanged] 启用攀爬"), this.yYr = void 0)
         }, this.LYr = t => {
             t && this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && this.TYr()
-        }, this.CVg = !1, this.pVg = (t, i) => {
-            this.CVg = i
+        }, this.M6g = !1, this.E6g = (t, i) => {
+            this.M6g = i
         }, this.DYr = Vector_1.Vector.Create(), this.RYr = Stats_1.Stat.Create("OnTick1"), this.UYr = Stats_1.Stat.Create("OnTick2"), this.AYr = Stats_1.Stat.Create("OnTick3"), this.PYr = Stats_1.Stat.Create("DetectClimb1"), this.xYr = Stats_1.Stat.Create("DetectClimb2"), this.wYr = Stats_1.Stat.Create("DetectClimb3"), this.BYr = Stats_1.Stat.Create("DetectUpArriveBothVaultAndOnTop1"), this.bYr = Stats_1.Stat.Create("DetectUpArriveBothVaultAndOnTop2"), this.qYr = Stats_1.Stat.Create("DetectClimbWalking1"), this.GYr = Rotator_1.Rotator.Create(0, 180, 0), this.NYr = Stats_1.Stat.Create("DetectEnterClimb1"), this.OYr = Stats_1.Stat.Create("DetectEnterClimb2"), this.kYr = void 0, this.FYr = new Set([2, 7, 9, 8]), this.AwakeClimbInput = t => {
             this.k$r = t
         }, this.VYr = Stats_1.Stat.Create("ClimbingExitPositionFix1"), this.HYr = Stats_1.Stat.Create("ClimbingExitPositionFix2"), this.jYr = Stats_1.Stat.Create("ClimbingExitPositionFix3")
@@ -151,12 +151,12 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
         return this.F$r = new UE.Transform(Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.ZeroVector, Vector_1.Vector.OneVector), this.nYr = new UE.Transform(Quat_1.Quat.Identity, Vector_1.Vector.ZeroVector, Vector_1.Vector.OneVector), this.uYr = (0, puerts_1.$ref)(void 0), this.cYr = (0, puerts_1.$ref)(void 0), !0
     }
     OnInit() {
-        return this.Xte = this.Entity.GetComponent(217), !0
+        return this.Xte = this.Entity.GetComponent(218), !0
     }
     OnStart() {
         this.Hte = this.Entity.CheckGetComponent(3), this.Gce = this.Entity.CheckGetComponent(189), this.oRe = this.Entity.GetComponent(188), this.HBr = this.Entity.CheckGetComponent(186), this.k$r = !0, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveClimb, this.b$r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.ero);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
-        return !!this.jWm(t) && (this.hYr = !0, this.WYr(), this.Xte?.Valid && (this.Xte.HasTag(1448371427) && (this.yYr = this.Disable("[CharacterClimbComponent.OnStart] 包含了禁止攀爬Tag")), this.Xte.ListenForTagAnyCountChanged(1448371427, this.IYr), this.Xte.ListenForTagAnyCountChanged(-866600078, this.LYr), this.Xte.ListenForTagAddOrRemove(1401984924, this.pVg)), this.y5a.DeepCopy(this.Hte.ActorLocationProxy), !0)
+        return !!this.jWm(t) && (this.hYr = !0, this.WYr(), this.Xte?.Valid && (this.Xte.HasTag(1448371427) && (this.yYr = this.Disable("[CharacterClimbComponent.OnStart] 包含了禁止攀爬Tag")), this.Xte.ListenForTagAnyCountChanged(1448371427, this.IYr), this.Xte.ListenForTagAnyCountChanged(-866600078, this.LYr), this.Xte.ListenForTagAddOrRemove(1401984924, this.E6g)), this.y5a.DeepCopy(this.Hte.ActorLocationProxy), !0)
     }
     WYr() {
         this.mWi = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.mWi.WorldContextObject = this.Hte.Owner, this.mWi.bIgnoreSelf = !0, this.mWi.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible), this.mWi.SetDrawDebugTrace(this.pYr), this.mWi.DrawTime = FIVE_SECONDS, this.mWi.Radius = this.X$r.ClimbRadius * KINDA_LESS_THAN_ONE, TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.mWi, traceColor), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.mWi, traceSuccessColor)
@@ -165,7 +165,7 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
         this.aYr = this.Hte.ScaledHalfHeight, this.UpdateClimbDebug()
     }
     OnEnd() {
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveClimb, this.b$r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.ero), this.Xte?.RemoveTagAddOrRemoveListener(1401984924, this.pVg), !0
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveClimb, this.b$r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.ero), this.Xte?.RemoveTagAddOrRemoveListener(1401984924, this.E6g), !0
     }
     OnTick(i) {
         if (this.HBr?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ride) {
@@ -173,7 +173,7 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
             var s = this.Hte.InputDirectProxy;
             0 !== this.H$r ? (s.ContainsNaN() ? (this.G$r.Reset(), Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Climb Input Nan.", ["Input", s])) : (this.G$r.X = s.X, this.G$r.Y = s.Y), this._Yr && (this.N$r.IsNearlyZero() ? this.N$r.DeepCopy(this.G$r) : this.N$r.Equals(this.G$r) || (this._Yr = 0))) : (this.G$r.Reset(), this.N$r.Reset()), this.RYr.Stop(), this.UYr.Start();
             let t = this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb;
-            t ? 3 !== this.H$r && this.y5a.FromUeVector(this.Q$r.D_GetSafetyLocation()) : this.y5a.DeepCopy(this.Hte.ActorLocationProxy), t ? 0 < this.K$r && (this.K$r -= i, this.K$r <= 0) && (this.OnExitClimb(), t = !1) : this.K$r = 0, t || this.O$r || !this.Gce.HasMoveInput && this.HBr?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Soar || !(this.Xte.HasTag(-1462404775) || MathUtils_1.MathUtils.DotProduct(s, this.Hte.ActorForwardProxy) > THREADHOLD_ENTER_CLIMB_FORWARD_NEED) || (this.SetClimbState(0), this.KYr(i)), this.UYr.Stop(), this.AYr.Start(), t && FormationAttributeController_1.FormationAttributeController.GetValue(1) <= 0 && 3 !== this.H$r && !this.Xte.HasTag(-976785652) && this.TYr(), this.O$r = t, this.AYr.Stop(), CharacterClimbComponent_1.DebugLogController && t && this.foc(), t && this.CVg && this.HBr?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.NormalClimb && this.HBr?.SwitchFastClimb(!0)
+            t ? 3 !== this.H$r && this.y5a.FromUeVector(this.Q$r.D_GetSafetyLocation()) : this.y5a.DeepCopy(this.Hte.ActorLocationProxy), t ? 0 < this.K$r && (this.K$r -= i, this.K$r <= 0) && (this.OnExitClimb(), t = !1) : this.K$r = 0, t || this.O$r || !this.Gce.HasMoveInput && this.HBr?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Soar || !(this.Xte.HasTag(-1462404775) || MathUtils_1.MathUtils.DotProduct(s, this.Hte.ActorForwardProxy) > THREADHOLD_ENTER_CLIMB_FORWARD_NEED) || (this.SetClimbState(0), this.KYr(i)), this.UYr.Stop(), this.AYr.Start(), t && FormationAttributeController_1.FormationAttributeController.GetValue(1) <= 0 && 3 !== this.H$r && !this.Xte.HasTag(-976785652) && this.TYr(), this.O$r = t, this.AYr.Stop(), CharacterClimbComponent_1.DebugLogController && t && this.foc(), t && this.M6g && this.HBr?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.NormalClimb && this.HBr?.SwitchFastClimb(!0)
         }
     }
     GetExitClimbType() {

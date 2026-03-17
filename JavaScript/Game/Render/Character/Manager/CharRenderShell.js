@@ -24,10 +24,10 @@ const cpp_1 = require("cpp"),
     RenderModuleConfig_1 = require("../../Manager/RenderModuleConfig");
 class CharRenderShell {
     constructor() {
-        this.RenderingComponent = void 0, this.veh = !1, this.hen = 0, this.sva = void 0, this.ohg = !1, this.M6l = e => {
-            CharRenderShell.CharRenderShellGameBudgetOptimize && "Motorcycle" === e.VehicleType && e.IsRolePassenger(!0) && this.nhg(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig)
+        this.RenderingComponent = void 0, this.veh = !1, this.hen = 0, this.sva = void 0, this.nhg = !1, this.M6l = e => {
+            CharRenderShell.CharRenderShellGameBudgetOptimize && "Motorcycle" === e.VehicleType && e.IsRolePassenger(!0) && this.shg(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig)
         }, this.E6l = e => {
-            CharRenderShell.CharRenderShellGameBudgetOptimize && this.RenderingComponent && "Motorcycle" === e.VehicleType && e.IsRolePassenger(!0) && this.nhg(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig)
+            CharRenderShell.CharRenderShellGameBudgetOptimize && this.RenderingComponent && "Motorcycle" === e.VehicleType && e.IsRolePassenger(!0) && this.shg(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig)
         }, this.tXd = e => {
             var t, i;
             0 === this.hen && ((t = (i = this.RenderingComponent?.GetCachedOwnerEntity())?.GetComponent(61)?.GetAttributeHolder()) !== i && (i = t?.CheckGetComponent(46)) && (this.hen = i.GetVisionId()), 0 === this.hen) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndVisionSkill, this.tXd), this.hen === e && this.RenderingComponent?.CleanOriginEffect()
@@ -73,15 +73,15 @@ class CharRenderShell {
             }
             var e = this.RenderingComponent.GetCachedOwnerEntity(),
                 o = e?.GetComponent(0);
-            o?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndVisionSkill, this.tXd) : o?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && Info_1.Info.IsPcOrGamepadPlatform() && 1 === o.GetMonsterMatchType() && (this.ohg = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), this.sva = e?.GetComponent(198), this.A4i()
+            o?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Vision ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndVisionSkill, this.tXd) : o?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && Info_1.Info.IsPcOrGamepadPlatform() && 1 === o.GetMonsterMatchType() && (this.nhg = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), this.sva = e?.GetComponent(199), this.A4i()
         }
     }
-    nhg(e) {
+    shg(e) {
         this.RenderingComponent && (this.yW && (GameBudgetInterfaceController_1.GameBudgetInterfaceController.UnregisterTick(this), this.yW = void 0), this.Mq_ = !1, this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(e.GroupName, e.SignificanceGroup, this, this.RenderingComponent.GetCachedOwner()))
     }
     Clear() {
         var e;
-        this.veh || this.o3a(), this.Xjt && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.RoleEntity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.lSl), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharExecuteQte, this.OnExecuteQte) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharExecuteQte, this.OnExecuteQte), this.RoleEntity = void 0), this.j4_ && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOtherChangeRole, this.rZe), (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.OtherRoleEntityId)?.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnOtherRoleGoDownFinish, this.z6u), this.OtherRoleEntityId = 0), this.ohg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.EndVisionSkill, this.tXd) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndVisionSkill, this.tXd)
+        this.veh || this.o3a(), this.Xjt && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.RoleEntity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.lSl), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharExecuteQte, this.OnExecuteQte) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharExecuteQte, this.OnExecuteQte), this.RoleEntity = void 0), this.j4_ && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOtherChangeRole, this.rZe), (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.OtherRoleEntityId)?.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnOtherRoleGoDownFinish, this.z6u), this.OtherRoleEntityId = 0), this.nhg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.EndVisionSkill, this.tXd) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndVisionSkill, this.tXd)
     }
     A4i() {
         if (CharRenderShell.CharRenderShellGameBudgetOptimize && this.RenderingComponent && (!this.Mq_ || (this.Mq_ = !1, !this.yW))) {
@@ -90,7 +90,7 @@ class CharRenderShell {
             var i = this.RenderingComponent.GetCachedOwnerEntity()?.GetComponent(0);
             i?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Npc || 0 !== (i = i.GetSubEntityType()) && 1 !== i && 2 !== i || (e = !0), this.r3a = Time_1.Time.WorldTimeSeconds;
             let t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig;
-            this.ohg ? "Motorcycle" === Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(242)?.VehicleType && (t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig) : t = e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNpcRenderConfig : this.Xjt ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig, this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(t.GroupName, t.SignificanceGroup, this, this.RenderingComponent.GetCachedOwner());
+            this.nhg ? "Motorcycle" === Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(243)?.VehicleType && (t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig) : t = e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNpcRenderConfig : this.Xjt ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig, this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(t.GroupName, t.SignificanceGroup, this, this.RenderingComponent.GetCachedOwner());
             i = this.RenderingComponent.GetOwner();
             i && (this.s6a = i, EventSystem_1.EventSystem.AddWithTarget(this.s6a, EventDefine_1.EEventName.OnMarkActorInFighting, this.a6a)), this.P1h || (this.P1h = !0, EventSystem_1.EventSystem.AddWithTarget(this.RenderingComponent, EventDefine_1.EEventName.OnAddMaterialController, this.par)), i instanceof UE.BP_MaterialControllerRenderActor_C && i.RefActor && (cpp_1.FKuroGameBudgetAllocatorInterface.UpdatePerformanceActor(t.GroupName, this.yW, i.RefActor), this.i3a = i.RefActor.WasRecentlyRendered())
         }

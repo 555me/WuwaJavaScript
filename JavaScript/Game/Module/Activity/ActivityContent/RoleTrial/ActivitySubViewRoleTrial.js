@@ -31,7 +31,7 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
         }, this.W2e = () => {
             return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
         }, this.nFe = () => {
-            var i = new RoleItem;
+            var i = new RoleItem(this.ActivityBaseData);
             return i.ToggleCallBack = this.pqe, i
         }, this.pqe = (i, t) => {
             var e = this.ActivityBaseData.RoleIdList.indexOf(this.CurrentRoleId);
@@ -44,7 +44,7 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
                 this.ActivityBaseData.SetRoleTrialState(2)
             })
         }, this.aFe = () => {
-            ActivityRoleTrialController_1.ActivityRoleTrialController.RequestRoleInstanceReward(this.CurrentRoleId)
+            ActivityRoleTrialController_1.ActivityRoleTrialController.RequestRoleInstanceReward(this.CurrentRoleId, this.ActivityBaseData.Id)
         }, this.hFe = () => {
             var i;
             RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : void 0 !== (i = this.ActivityBaseData.GetInstanceIdByRoleId(this.CurrentRoleId)) && (this.ActivityBaseData.SetRoleTrialState(3), ActivityRoleTrialController_1.ActivityRoleTrialController.EnterRoleTrialDungeonDirectly(i, this.ActivityBaseData.Id, this.CurrentRoleId).then(i => {
@@ -182,10 +182,10 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
 }
 exports.ActivitySubViewRoleTrial = ActivitySubViewRoleTrial;
 class RoleItem extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.RoleId = 0, this.Toggle = void 0, this.CanToggleExecuteChange = void 0, this.ToggleCallBack = void 0, this.uFe = () => !this.CanToggleExecuteChange || this.CanToggleExecuteChange(this.RoleId), this.cFe = () => {
+    constructor(i) {
+        super(), this.RoleId = 0, this.Toggle = void 0, this.CanToggleExecuteChange = void 0, this.ToggleCallBack = void 0, this.CNe = void 0, this.uFe = () => !this.CanToggleExecuteChange || this.CanToggleExecuteChange(this.RoleId), this.cFe = () => {
             this.ToggleCallBack && this.ToggleCallBack(this.RoleId, 1 === this.Toggle.GetToggleState())
-        }
+        }, this.CNe = i
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -194,7 +194,8 @@ class RoleItem extends GridProxyAbstract_1.GridProxyAbstract {
             [2, UE.UISprite],
             [3, UE.UITexture],
             [4, UE.UIItem],
-            [5, UE.UITexture]
+            [5, UE.UITexture],
+            [6, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.cFe]
         ]
@@ -204,17 +205,19 @@ class RoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(i) {
         this.RoleId = i;
-        var t, e, i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ActivityRoleTrialController_1.ActivityRoleTrialController.CurrentActivityId);
-        i && (e = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(this.RoleId), t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.TrialRoleId), (e = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialRoleConfigByRoleId(e.RoleId)).RoleIcon && (this.SetTextureShowUntilLoaded(e.RoleIcon, this.GetTexture(3)), this.SetTextureShowUntilLoaded(e.RoleIcon, this.GetTexture(5))), this.mFe(t.GetRoleConfig().QualityId), this.BNe(i))
+        var i = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(this.RoleId),
+            t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.TrialRoleId),
+            i = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialRoleConfigByRoleId(i.RoleId);
+        i.RoleIcon && (this.SetTextureShowUntilLoaded(i.RoleIcon, this.GetTexture(3)), this.SetTextureShowUntilLoaded(i.RoleIcon, this.GetTexture(5))), this.mFe(t.GetRoleConfig().QualityId), this.BNe()
     }
     mFe(i) {
         var t = this.GetSprite(1),
             i = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i);
         t.SetColor(UE.Color.FromHex(i?.RoleTrialQualityColor ?? ""))
     }
-    BNe(i) {
-        i = i.GetRewardStateByRoleId(this.RoleId);
-        this.GetItem(4).SetUIActive(1 === i)
+    BNe() {
+        var i = this.CNe.GetRewardStateByRoleId(this.RoleId);
+        this.GetItem(4).SetUIActive(1 === i), this.GetItem(6).SetUIActive(2 === i)
     }
     SetToggleState(i, t = !1) {
         this.Toggle?.SetToggleState(i ? 1 : 0, t)

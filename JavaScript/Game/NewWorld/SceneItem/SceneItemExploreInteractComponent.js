@@ -142,7 +142,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         return t.Type === IComponent_1.EExploreSkillInteractType.QuantumDiffusion && t.NeedFollowShooter && (this.Ybm = (0, CustomConditionDefine_1.createConditionListener)(0, this.Jbm)), !0
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(214), this.EIe = this.Entity.GetComponent(0), this.Oln = this.Entity.GetComponent(141), this.Lie = this.Entity.GetComponent(208), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.Lo.Option.Type !== IComponent_1.EExploreSkillInteractType.PullStatue && this.Disable("非拉取雕像类型不用tick"), this.Lrl();
+        this.Hte = this.Entity.GetComponent(215), this.EIe = this.Entity.GetComponent(0), this.Oln = this.Entity.GetComponent(141), this.Lie = this.Entity.GetComponent(209), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.Lo.Option.Type !== IComponent_1.EExploreSkillInteractType.PullStatue && this.Disable("非拉取雕像类型不用tick"), this.Lrl();
         var t = this.EIe?.GetBaseInfo();
         switch (this.Hfn = t?.OnlineInteractType, this.Lo.Option.Type) {
             case IComponent_1.EExploreSkillInteractType.PullGiant:
@@ -347,7 +347,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
                 var n = this.Bi_.HitResult.Actors.Get(t);
                 if (void 0 !== n) {
                     let t = void 0;
-                    n = (t = (UE.KuroStaticLibrary.IsImplementInterface(n.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(n))?.Entity?.GetComponent(292);
+                    n = (t = (UE.KuroStaticLibrary.IsImplementInterface(n.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(n))?.Entity?.GetComponent(294);
                     if (!t || !n) return !0
                 }
             }
@@ -373,9 +373,9 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         if (this.Lie?.HasTag(-709838471)) return !1;
         var t = this.AttachParent.Entity.GetComponent(141);
         if (void 0 === t || t.IsLocked) return !1;
-        t = this.AttachParent.Entity.GetComponent(208);
+        t = this.AttachParent.Entity.GetComponent(209);
         if (void 0 === t || t.HasTag(-709838471)) return !1;
-        t = this.AttachParent.Entity.GetComponent(214);
+        t = this.AttachParent.Entity.GetComponent(215);
         if (void 0 === t) return !1;
         var e = this.AttachParent.MatchRoleOption;
         if (e && 0 < e?.length && !SceneTeamController_1.SceneTeamController.IsMatchRoleOption(e)) return !1;
@@ -389,9 +389,9 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         n.SubtractionEqual(i), n.Z = 0, n.Normalize();
         let o = MathUtils_1.MathUtils.MaxFloat;
         for (const _ of this.DKo) {
-            var r = _.Entity?.GetComponent(292);
+            var r = _.Entity?.GetComponent(294);
             if (void 0 !== r && (!r.EntityInSocket && r.TryMatch(this.AttachParent.Entity))) {
-                var s = _.Entity?.GetComponent(214);
+                var s = _.Entity?.GetComponent(215);
                 if (void 0 !== s) {
                     var a = Vector_1.Vector.Create(s.ActorLocationProxy),
                         a = (a.SubtractionEqual(i), a.Z = 0, a.Normalize(), Vector_1.Vector.DotProduct(n, a)),

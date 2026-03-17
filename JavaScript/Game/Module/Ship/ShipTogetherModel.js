@@ -26,35 +26,35 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
             this.RiderSharingState = !0, this.MY1(e)
         }, this.JBl = e => {
             this.EY1(e), this.RiderSharingState = !1, this.RiderSharingRoleId = 0
-        }, this.esf = e => {
+        }, this.fsf = e => {
             var t = e.SDs;
             e.Uof === Protocol_1.Aki.Protocol.Bof.Proto_ShareRideMode_MovieMotor && this.OnMovieRideSharingModeChangeForMotorcycle(t)
         }, this.IY1 = e => {
-            var t = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(217);
+            var t = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(218);
             this.Dnu(e), e ? t?.AddTag(-844934933) : t?.RemoveTag(-844934933)
         }, this.Bnu = () => {
             var e = Protocol_1.Aki.Protocol.xZ1.create();
-            Net_1.Net.Call(26088, e, () => {})
-        }, this.IsInMovieRideSharingMode = !1, this.c0f = !1, this.vMf = void 0, this.cZf = 0, this.dZf = 0, this.jYf = void 0, this.osf = .5, this.MotorSharingRideBlackScreenLoad = .5, this.MotorSharingRideBlackScreenQuit = .5, this.MotorSharingMovieCameraConfig = "", this.CheckCanOpenMotorcycleTogetherView = (e, t) => !!this.IsInMovieRideSharingMode, this.RequestMovieRideSharingModeChangeForMotorcycle = async (e, t) => {
-            const i = this.jYf;
-            this.jYf = (async () => {
-                await i, this.PreMovieRideSharingModeChangeForMotorcycle(e, t), await this.vMf?.Promise
-            })(), await this.jYf
+            Net_1.Net.Call(28613, e, () => {})
+        }, this.IsInMovieRideSharingMode = !1, this.R0f = !1, this.xMf = void 0, this.dZf = 0, this.mZf = 0, this.$Yf = void 0, this.vsf = .5, this.MotorSharingRideBlackScreenLoad = .5, this.MotorSharingRideBlackScreenQuit = .5, this.MotorSharingMovieCameraConfig = "", this.CheckCanOpenMotorcycleTogetherView = (e, t) => !!this.IsInMovieRideSharingMode, this.RequestMovieRideSharingModeChangeForMotorcycle = async (e, t) => {
+            const i = this.$Yf;
+            this.$Yf = (async () => {
+                await i, this.PreMovieRideSharingModeChangeForMotorcycle(e, t), await this.xMf?.Promise
+            })(), await this.$Yf
         }
     }
     OnInit() {
-        return this.SHo(), this.teg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRideSharingPassengerResponse, this.XBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveRideSharingPassengerResponse, this.YBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicleRideSharing, this.zBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicleRideSharing, this.JBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialVehicleShareNotify, this.esf), !0
+        return this.SHo(), this.ieg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRideSharingPassengerResponse, this.XBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveRideSharingPassengerResponse, this.YBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicleRideSharing, this.zBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicleRideSharing, this.JBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialVehicleShareNotify, this.fsf), !0
     }
     OnClear() {
-        return this.ieg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRideSharingPassengerResponse, this.XBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveRideSharingPassengerResponse, this.YBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicleRideSharing, this.zBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicleRideSharing, this.JBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialVehicleShareNotify, this.esf), !0
+        return this.oeg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRideSharingPassengerResponse, this.XBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveRideSharingPassengerResponse, this.YBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicleRideSharing, this.zBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicleRideSharing, this.JBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialVehicleShareNotify, this.fsf), !0
     }
     SHo() {
-        this.osf = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorSharingRideRequestDelay") ?? .5, this.MotorSharingRideBlackScreenLoad = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorSharingRideBlackScreenLoad") ?? .5, this.MotorSharingRideBlackScreenQuit = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorSharingRideBlackScreenQuit") ?? .5, this.MotorSharingMovieCameraConfig = CommonParamById_1.configCommonParamById.GetStringConfig("MotorSharingRideCamera") ?? "SharingRideCamera"
-    }
-    teg() {
-        UiManager_1.UiManager.AddOpenViewCheckFunction("MotorcycleTogetherView", this.CheckCanOpenMotorcycleTogetherView, "ShipTogetherModel.CheckCanOpenMotorcycleTogetherView")
+        this.vsf = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorSharingRideRequestDelay") ?? .5, this.MotorSharingRideBlackScreenLoad = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorSharingRideBlackScreenLoad") ?? .5, this.MotorSharingRideBlackScreenQuit = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorSharingRideBlackScreenQuit") ?? .5, this.MotorSharingMovieCameraConfig = CommonParamById_1.configCommonParamById.GetStringConfig("MotorSharingRideCamera") ?? "SharingRideCamera"
     }
     ieg() {
+        UiManager_1.UiManager.AddOpenViewCheckFunction("MotorcycleTogetherView", this.CheckCanOpenMotorcycleTogetherView, "ShipTogetherModel.CheckCanOpenMotorcycleTogetherView")
+    }
+    oeg() {
         UiManager_1.UiManager.RemoveOpenViewCheckFunction("MotorcycleTogetherView", this.CheckCanOpenMotorcycleTogetherView)
     }
     MY1(e) {
@@ -66,7 +66,7 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
                 this.bY1(e);
                 break;
             case "Motorcycle":
-                this.asf(e)
+                this.Msf(e)
         }
     }
     EY1(e) {
@@ -78,66 +78,66 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
                 this.LY1(e);
                 break;
             case "Motorcycle":
-                this.hsf(e)
+                this.Esf(e)
         }
     }
     TY1(e) {
         var t = e?.PassengerEntity;
-        (t?.GetComponent(217))?.AddTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(254))?.AddTagForPassenger(t, 1, 1937468570)
+        (t?.GetComponent(218))?.AddTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(255))?.AddTagForPassenger(t, 1, 1937468570)
     }
     RY1(e) {
         var t = e?.PassengerEntity;
-        (t?.GetComponent(217))?.RemoveTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(254))?.RemoveTagForPassenger(t, 1, 1937468570)
+        (t?.GetComponent(218))?.RemoveTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(255))?.RemoveTagForPassenger(t, 1, 1937468570)
     }
     bY1(e) {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView, this.IY1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnScreenShotDone, this.Bnu)
     }
     LY1(e) {
-        ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(217))?.RemoveTag(-844934933), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView, this.IY1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnScreenShotDone, this.Bnu), ModelManager_1.ModelManager.ShowerModel.ExitAndClear()
+        ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(218))?.RemoveTag(-844934933), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView, this.IY1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnScreenShotDone, this.Bnu), ModelManager_1.ModelManager.ShowerModel.ExitAndClear()
     }
     Dnu(e) {
         var t = Protocol_1.Aki.Protocol.AZ1.create();
-        t.BZ1 = e ? Protocol_1.Aki.Protocol.kZ1.j4n : Protocol_1.Aki.Protocol.kZ1.Proto_Third, Net_1.Net.Call(15007, t, () => {})
+        t.BZ1 = e ? Protocol_1.Aki.Protocol.kZ1.j4n : Protocol_1.Aki.Protocol.kZ1.Proto_Third, Net_1.Net.Call(23578, t, () => {})
     }
     CanEnterMotorcycleMovieRideSharingMode(e) {
         return !ModelManager_1.ModelManager.GameModeModel.IsMulti || (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorSharingRide_Tips03"), !1)
     }
-    asf(e) {
+    Msf(e) {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeRequest, this.RequestMovieRideSharingModeChangeForMotorcycle)
     }
-    hsf(e) {
+    Esf(e) {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeRequest, this.RequestMovieRideSharingModeChangeForMotorcycle)
     }
     async PreMovieRideSharingModeChangeForMotorcycle(e, t) {
-        this.IsInMovieRideSharingMode === e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, e, !1) : (this.vMf = new CustomPromise_1.CustomPromise, this.c0f = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘：流程开始", ["Active", e], ["blackScreen", t]), this.c0f && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待开启黑幕(开始)"), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(22, 3, this.MotorSharingRideBlackScreenLoad, ModelManager_1.ModelManager.GameModeModel.BlackScreenColor, !1, !1, void 0, !0), await TimerSystem_1.TimerSystem.Wait(this.osf * MathUtils_1.MathUtils.SecondToMillisecond), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待开启黑幕(完成)"), this.SendMovieModeRideSharingRequest(e))
+        this.IsInMovieRideSharingMode === e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, e, !1) : (this.xMf = new CustomPromise_1.CustomPromise, this.R0f = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘：流程开始", ["Active", e], ["blackScreen", t]), this.R0f && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待开启黑幕(开始)"), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(22, 3, this.MotorSharingRideBlackScreenLoad, ModelManager_1.ModelManager.GameModeModel.BlackScreenColor, !1, !1, void 0, !0), await TimerSystem_1.TimerSystem.Wait(this.vsf * MathUtils_1.MathUtils.SecondToMillisecond), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待开启黑幕(完成)"), this.SendMovieModeRideSharingRequest(e))
     }
     SendMovieModeRideSharingRequest(t) {
         var e = Protocol_1.Aki.Protocol.Pof.create();
-        e.SDs = t, e.Uof = Protocol_1.Aki.Protocol.Bof.Proto_ShareRideMode_MovieMotor, Net_1.Net.Call(25712, e, e => {
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29971), this.PostMovieRideSharingModeChangeForMotorcycle(t, !1))
+        e.SDs = t, e.Uof = Protocol_1.Aki.Protocol.Bof.Proto_ShareRideMode_MovieMotor, Net_1.Net.Call(21865, e, e => {
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17042), this.PostMovieRideSharingModeChangeForMotorcycle(t, !1))
         })
     }
     async OnMovieRideSharingModeChangeForMotorcycle(e) {
-        this.IsInMovieRideSharingMode = e, this.cZf ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待编队加载(中断)", ["Handle", this.cZf]) : this.dZf && (this.c0f = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待关闭黑幕(中断)", ["Handle", this.dZf]), this.dZf++), await this.WaitMotorTeamUpdateComplete() && await this.PostMovieRideSharingModeChangeForMotorcycle(e, !0)
+        this.IsInMovieRideSharingMode = e, this.dZf ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待编队加载(中断)", ["Handle", this.dZf]) : this.mZf && (this.R0f = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待关闭黑幕(中断)", ["Handle", this.mZf]), this.mZf++), await this.WaitMotorTeamUpdateComplete() && await this.PostMovieRideSharingModeChangeForMotorcycle(e, !0)
     }
     async PostMovieRideSharingModeChangeForMotorcycle(e, t) {
-        return !(this.c0f && !await this.WaitExitBlackScreen() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘：流程结束", ["Active", e], ["BlackScreen", this.c0f], ["success", t]), this.vMf?.SetResult(), this.vMf = void 0, this.c0f = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, e, t), 0))
+        return !(this.R0f && !await this.WaitExitBlackScreen() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘：流程结束", ["Active", e], ["BlackScreen", this.R0f], ["success", t]), this.xMf?.SetResult(), this.xMf = void 0, this.R0f = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, e, t), 0))
     }
     async WaitMotorTeamUpdateComplete() {
-        var e = ++this.cZf,
-            t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待编队加载(开始)", ["Handle", e]), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, this.cZf === e);
-        return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待编队加载(完成)", ["Handle", e]), this.cZf = 0, t
+        var e = ++this.dZf,
+            t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待编队加载(开始)", ["Handle", e]), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, this.dZf === e);
+        return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待编队加载(完成)", ["Handle", e]), this.dZf = 0, t
     }
     async WaitExitBlackScreen() {
-        var e = ++this.dZf,
-            t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待关闭黑幕(开始)", ["Handle", e]), await TimerSystem_1.TimerSystem.Wait(this.MotorSharingRideBlackScreenQuit * MathUtils_1.MathUtils.SecondToMillisecond), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(22), this.dZf === e);
-        return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待关闭黑幕(完成)", ["Handle", e]), this.dZf = 0, t
+        var e = ++this.mZf,
+            t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待关闭黑幕(开始)", ["Handle", e]), await TimerSystem_1.TimerSystem.Wait(this.MotorSharingRideBlackScreenQuit * MathUtils_1.MathUtils.SecondToMillisecond), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(22), this.mZf === e);
+        return t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "摩托共乘: 等待关闭黑幕(完成)", ["Handle", e]), this.mZf = 0, t
     }
     $bl() {
         var e = ModelManager_1.ModelManager.VehicleModel?.RideSharingInfoMap.values().next().value,
             t = e?.RoleId ?? 0,
             i = e?.RoleCreatureId ?? 0;
-        if (i && t) switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(242)?.VehicleType) {
+        if (i && t) switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(243)?.VehicleType) {
             case "Gongduola":
                 ModelManager_1.ModelManager.GameAudioModel.RegisterDriveAudioEvent(t, i);
                 break;
@@ -146,7 +146,7 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
         }
     }
     zbl() {
-        switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(242)?.VehicleType) {
+        switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(243)?.VehicleType) {
             case "Gongduola":
                 ModelManager_1.ModelManager.GameAudioModel.RemoveDriveAudioEvent();
                 break;

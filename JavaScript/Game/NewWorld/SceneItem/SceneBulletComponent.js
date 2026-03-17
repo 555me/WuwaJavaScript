@@ -30,18 +30,18 @@ class BulletData {
 }
 let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.M_n = !1, this.Qcn = !1, this.G2e = 0, this.Xcn = void 0, this.$cn = void 0, this.Ycn = void 0, this.vtn = void 0, this.Hte = void 0, this.YQf = void 0, this.JUn = void 0, this.V4l = !1, this.Jcn = !1, this.nye = () => {
-            this.zQf(this.G2e)
+        super(...arguments), this.M_n = !1, this.Qcn = !1, this.G2e = 0, this.Xcn = void 0, this.$cn = void 0, this.Ycn = void 0, this.vtn = void 0, this.Hte = void 0, this.zQf = void 0, this.JUn = void 0, this.V4l = !1, this.Jcn = !1, this.nye = () => {
+            this.JQf(this.G2e)
         }, this.zcn = (t, e) => {
             e = e.Entity;
             if (this.M_n && e && (e.GetComponent(66) || e.GetComponent(165)))
-                if (this.Qcn = t) this.zQf(this.G2e);
+                if (this.Qcn = t) this.JQf(this.G2e);
                 else
-                    for (const i of this.Ycn.keys()) this.JQf(i)
+                    for (const i of this.Ycn.keys()) this.ZQf(i)
         }, this.m1n = (t, e) => {
             if (this.G2e = t, this.M_n && e) {
-                (this.Qcn || this.Jcn) && this.zQf(this.G2e);
-                for (const i of this.Ycn.keys()) i !== this.G2e && this.JQf(i)
+                (this.Qcn || this.Jcn) && this.JQf(this.G2e);
+                for (const i of this.Ycn.keys()) i !== this.G2e && this.ZQf(i)
             }
         }
     }
@@ -53,11 +53,11 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
             this.Ycn.has(e) || this.Ycn.set(e, []), this.Ycn.get(e).push(new BulletData(s, Transform_1.Transform.Create()))
         }
         var i = this.Entity.GetComponent(0)?.ComponentDataMap.get("Kys");
-        return this.JUn = MathUtils_1.MathUtils.LongToBigInt(i?.Kys?._Vn), this.V4l = t.DisableGenerateByRange ?? !1, this.YQf = this.Entity.GetComponent(340), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n), !0
+        return this.JUn = MathUtils_1.MathUtils.LongToBigInt(i?.Kys?._Vn), this.V4l = t.DisableGenerateByRange ?? !1, this.zQf = this.Entity.GetComponent(342), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n), !0
     }
     OnStart() {
         var t = this.Entity.GetComponent(91),
-            e = (!this.V4l && t ? (this.vtn = t, this.vtn.AddOnEntityOverlapCallback(this.zcn)) : this.Jcn = !0, this.Entity.GetComponent(208));
+            e = (!this.V4l && t ? (this.vtn = t, this.vtn.AddOnEntityOverlapCallback(this.zcn)) : this.Jcn = !0, this.Entity.GetComponent(209));
         for (const i of this.Ycn.keys())
             if (e.HasTag(i)) {
                 this.G2e = i;
@@ -65,33 +65,33 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
             } return !0
     }
     OnActivate() {
-        return this.Hte = this.Entity.GetComponent(1), this.M_n = !0, void 0 !== Global_1.Global.BaseCharacter?.CharacterActorComponent && ModelManager_1.ModelManager.GameModeModel.WorldDone ? this.Jcn && this.zQf(this.G2e) : this.Jcn && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), !0
+        return this.Hte = this.Entity.GetComponent(1), this.M_n = !0, void 0 !== Global_1.Global.BaseCharacter?.CharacterActorComponent && ModelManager_1.ModelManager.GameModeModel.WorldDone ? this.Jcn && this.JQf(this.G2e) : this.Jcn && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), !0
     }
     OnTick(t) {
-        this.ZQf()
+        this.eKf()
     }
-    ZQf() {
-        if (ModelManager_1.ModelManager.GameModeModel.WorldDone && this.Ycn && this.YQf) {
-            var t = this.YQf.GetVehicleTeamMember();
+    eKf() {
+        if (ModelManager_1.ModelManager.GameModeModel.WorldDone && this.Ycn && this.zQf) {
+            var t = this.zQf.GetVehicleTeamMember();
             if (t) {
                 var e = this.Ycn.get(this.G2e);
                 if (e && e.length)
                     for (const n of e) {
                         var i, s = n.BulletGroup?.CustomBulletLogic;
-                        s && "TrafficBullet" === s.Type && (s = t.GetSpeed() >= s.MinSpeed, i = this.YQf.IsInPerceptionRange(), s && i ? n.BulletEntityId || this.oZo(n) : this.HVo(n))
+                        s && "TrafficBullet" === s.Type && (s = t.GetSpeed() >= s.MinSpeed, i = this.zQf.IsInPerceptionRange(), s && i ? n.BulletEntityId || this.oZo(n) : this.HVo(n))
                     }
             }
         }
     }
-    zQf(t) {
+    JQf(t) {
         if (this.Ycn) {
             t = this.Ycn.get(t);
             if (t && t.length)
                 for (const i of t)
                     if (!i.BulletEntityId) {
                         if ("TrafficBullet" === i.BulletGroup?.CustomBulletLogic?.Type) {
-                            if (!this.YQf) continue;
-                            var e = this.YQf.GetVehicleTeamMember();
+                            if (!this.zQf) continue;
+                            var e = this.zQf.GetVehicleTeamMember();
                             if (!e) continue;
                             if (e.GetSpeed() < i.BulletGroup.CustomBulletLogic.MinSpeed) continue
                         }
@@ -111,7 +111,7 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
         var n = BulletController_1.BulletController.GetSceneBulletOwner();
         return n?.IsInit ? (((n = BulletController_1.BulletController.CreateBulletCustomTarget(n.Entity, e.BulletId.toString(), i.ToUeTransform(), s, this.JUn))?.GetComponent(180)?.Owner)?.IsValid() && ((i = BulletController_1.BulletController.GetActionCenter().CreateBulletActionInfo(14)).IsParentActor = !0, i.Actor = this.Hte.Owner, i.LocationRule = 1, i.RotationRule = 1, i.ScaleRule = 1, i.WeldSimulatedBodies = !1, BulletController_1.BulletController.GetActionRunner().AddAction(n.GetBulletInfo(), i)), t.BulletEntityId = n?.Id, n || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "Bullet生成错误", ["BulletID", e.BulletId], ["当前Bullet的EntityState", e.EntityState], ["EntityID", this.Entity.Id]), n?.Valid) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 17, "Bullet生成错误, 找不到场景子弹owner", ["EntityID", this.Entity.Id]), !1)
     }
-    JQf(t) {
+    ZQf(t) {
         if (this.Ycn.has(t) && 0 !== this.Ycn.get(t).length)
             for (const e of this.Ycn.get(t)) this.HVo(e)
     }
@@ -124,7 +124,7 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
     }
     OnEnd() {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), this.vtn?.RemoveOnEntityOverlapCallback(this.zcn);
-        for (const t of this.Ycn.keys()) this.JQf(t);
+        for (const t of this.Ycn.keys()) this.ZQf(t);
         return this.Ycn.clear(), this.M_n = !1, !(this.Qcn = !1)
     }
     OnClear() {

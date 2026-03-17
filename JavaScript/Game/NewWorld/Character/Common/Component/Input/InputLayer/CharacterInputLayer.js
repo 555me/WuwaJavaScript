@@ -11,13 +11,14 @@ const UE = require("ue"),
     InputLayer_1 = require("../../../../../../Input/InputLayer");
 class CharacterInputLayer extends InputLayer_1.InputLayer {
     constructor() {
-        super(...arguments), this.Aia = void 0, this.xBu = void 0
+        super(...arguments), this.Aia = void 0, this.xBu = void 0, this.Zjg = void 0
     }
     Init(s) {
-        const t = s.Entity.GetComponent(3).Actor;
-        this.ResetBpInputComp(), this.Aia || ((s = t.InputComponentClass?.AssetPathName.toString() ?? "") ? ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.Class, s => {
-            this.Aia = t.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = t, this.xBu = this.Aia
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[CharacterInputLayer]加载BpInput失败", ["Role", t.GetName()]))
+        var s = s.Entity;
+        const t = s.GetComponent(3).Actor;
+        this.Zjg = s.GetComponent(67), this.ResetBpInputComp(), this.Aia ? this.e$g() : (s = t.InputComponentClass?.AssetPathName.toString() ?? "") ? ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.Class, s => {
+            this.Aia = t.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = t, this.xBu = this.Aia, this.e$g()
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[CharacterInputLayer]加载BpInput失败", ["Role", t.GetName()])
     }
     Clear() {
         this.Aia = void 0, this.xBu = void 0
@@ -258,14 +259,32 @@ class CharacterInputLayer extends InputLayer_1.InputLayer {
                 this.Aia.下降抬起事件(t)
         }
     }
+    HandlePressEx(s, t, e = 0) {
+        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (CharacterInputLayer.dVg.Start(), e = this.Aia.移动输入按下(t, e), CharacterInputLayer.dVg.Stop(), e) : this.HandlePress(s, t)
+    }
+    HandleReleaseEx(s, t, e = 0) {
+        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (CharacterInputLayer.mVg.Start(), e = this.Aia.移动输入抬起(t, e), CharacterInputLayer.mVg.Stop(), e) : this.HandleRelease(s, t)
+    }
+    HandleHoldEx(s, t, e = 0) {
+        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入长按(t, e) : this.HandleHold(s, t)
+    }
+    DispatchPressEventEx(s, t, e = 0) {
+        this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入按下事件(t, e) : this.DispatchPressEvent(s, t))
+    }
+    DispatchReleaseEventEx(s, t, e = 0) {
+        this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入抬起事件(t, e) : this.DispatchReleaseEvent(s, t))
+    }
     GetBpInputComp() {
         return this.Aia
     }
     SetBpInputComp(s) {
-        this.Aia = s
+        this.Aia = s, this.e$g()
     }
     ResetBpInputComp() {
-        this.Aia = this.xBu
+        this.Aia = this.xBu, this.e$g()
     }
-}(exports.CharacterInputLayer = CharacterInputLayer).b0l = Stats_1.Stat.Create("CharacterInputLayer.HandlePress"), CharacterInputLayer.q0l = Stats_1.Stat.Create("CharacterInputLayer.HandleRelease");
+    e$g() {
+        this.Zjg?.OnBpInputCompChanged()
+    }
+}(exports.CharacterInputLayer = CharacterInputLayer).b0l = Stats_1.Stat.Create("CharacterInputLayer.HandlePress"), CharacterInputLayer.q0l = Stats_1.Stat.Create("CharacterInputLayer.HandleRelease"), CharacterInputLayer.dVg = Stats_1.Stat.Create("CharacterInputLayer.HandlePressEx"), CharacterInputLayer.mVg = Stats_1.Stat.Create("CharacterInputLayer.HandleReleaseEx");
 //# sourceMappingURL=CharacterInputLayer.js.map

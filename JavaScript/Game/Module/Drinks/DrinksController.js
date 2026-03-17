@@ -32,20 +32,20 @@ class DrinksController extends UiControllerBase_1.UiControllerBase {
     static async RequestMixDrinkSettle() {
         var e = ModelManager_1.ModelManager.DrinksModel,
             r = e.GetCurrentPlayData(),
-            o = Protocol_1.Aki.Protocol.y7f.create(),
-            [a] = (o.I7f = r.RequireId, o.T7f = r.DrinkBase, o.R7f = r.Ornament, e.GetRoleState()),
-            o = (o.L7f = a, r.Batching && (o.b7f = r.Batching), await Net_1.Net.CallAsync(21057, o));
-        return !!o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 23090), Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "Error LikenessScore", ["data", r], ["like", a]), !1) : (o = e.GetRoleId(), r = e.GetLikenessMax(), this.ReportDrinksGameplayResult(), e.SetUnlockConfig(o, 0 < a, r <= a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify), !0))
+            o = Protocol_1.Aki.Protocol.w7f.create(),
+            [a] = (o.E7f = r.RequireId, o.I7f = r.DrinkBase, o.b7f = r.Ornament, e.GetRoleState()),
+            o = (o.R7f = a, r.Batching && (o.T7f = r.Batching), await Net_1.Net.CallAsync(21707, o));
+        return !!o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 22798), Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "Error LikenessScore", ["data", r], ["like", a]), !1) : (o = e.GetRoleId(), r = e.GetLikenessMax(), this.ReportDrinksGameplayResult(), e.SetUnlockConfig(o, 0 < a, r <= a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify), !0))
     }
     static async RequestMixDrinkRoleInvite(e) {
-        var r = Protocol_1.Aki.Protocol.OOg.create(),
-            r = (r.Q6n = e, await Net_1.Net.CallAsync(18150, r));
-        return !!r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 26541), !1) : (ModelManager_1.ModelManager.DrinksModel.GameplayStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.ReportDrinksGameplayInvite(), ModelManager_1.ModelManager.DrinksModel.SetUnlockConfig(e, void 0, void 0), !0))
+        var r = Protocol_1.Aki.Protocol.vGg.create(),
+            r = (r.Q6n = e, await Net_1.Net.CallAsync(25255, r));
+        return !!r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 20033), !1) : (ModelManager_1.ModelManager.DrinksModel.GameplayStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.ReportDrinksGameplayInvite(), ModelManager_1.ModelManager.DrinksModel.SetUnlockConfig(e, void 0, void 0), !0))
     }
     static async RequestMixDrinkRoleReward(e, r) {
-        var o = Protocol_1.Aki.Protocol.P3g.create(),
-            e = (o.B3g = e, await Net_1.Net.CallAsync(22549, o));
-        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28567), !1) : (ModelManager_1.ModelManager.DrinksModel.SetRewardReceived(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify), !0))
+        var o = Protocol_1.Aki.Protocol.m4g.create(),
+            e = (o.v4g = e, await Net_1.Net.CallAsync(18446, o));
+        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15315), !1) : (ModelManager_1.ModelManager.DrinksModel.SetRewardReceived(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify), !0))
     }
     static async GmTestScoreCheck() {
         var o = [...ConfigManager_1.ConfigManager.DrinksConfig.GetRequireListByRole(1207), ...ConfigManager_1.ConfigManager.DrinksConfig.GetRequireListByRole(1409), ...ConfigManager_1.ConfigManager.DrinksConfig.GetRequireListByRole(1209)],

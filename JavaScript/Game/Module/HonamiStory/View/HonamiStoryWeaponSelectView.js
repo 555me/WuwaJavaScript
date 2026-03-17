@@ -43,9 +43,9 @@ class HonamiStoryWeaponSelectView extends UiViewBase_1.UiViewBase {
             }
             var t = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponEquipState(e) ?? this.ram?.GetEquipData();
             t && 0 !== t.GetRoleId() && this.$Yd?.GetRoleId() !== t.GetRoleId() ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(421)).FunctionMap.set(2, () => {
-                this.xwf(e, this.$Yd.GetPosition())
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.xwf(e, this.$Yd.GetPosition())
-        }, this.xwf = (t, e) => {
+                this.Bwf(e, this.$Yd.GetPosition())
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.Bwf(e, this.$Yd.GetPosition())
+        }, this.Bwf = (t, e) => {
             HonamiStoryController_1.HonamiStoryController.SendHonamiStoryWeaponDressRequest(t, e, () => {
                 this.ZYd();
                 for (const t of this.oam) t && (t.RefreshItem(), t.RefreshCurSelectLightSprite(this.$Yd))

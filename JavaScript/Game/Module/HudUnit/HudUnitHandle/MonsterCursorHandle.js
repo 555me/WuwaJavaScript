@@ -34,7 +34,7 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     OnInitialize() {
         var t;
-        this.InitCursorAxis(), this.bri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxCount"), this.qri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorRefreshInterval"), this.Hri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxDistance"), this.PVs = Math.pow(this.Hri, 2), this.Ori = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScale"), this.kri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScale"), this.Fri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScaleDistance"), this.Vri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScaleDistance"), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5), this.CurrentEntity = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.CurrentEntity?.Valid && (this.dri = this.CurrentEntity.Entity.GetComponent(1), t = this.CurrentEntity.Entity.GetComponent(217), this.p7e = t.HasTag(1996802261), this.NewHudEntitySet(), this.rni(), this.nni(), this.O7e(this.CurrentEntity), this.Kri() || this.$ri())
+        this.InitCursorAxis(), this.bri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxCount"), this.qri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorRefreshInterval"), this.Hri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxDistance"), this.PVs = Math.pow(this.Hri, 2), this.Ori = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScale"), this.kri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScale"), this.Fri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScaleDistance"), this.Vri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScaleDistance"), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5), this.CurrentEntity = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.CurrentEntity?.Valid && (this.dri = this.CurrentEntity.Entity.GetComponent(1), t = this.CurrentEntity.Entity.GetComponent(218), this.p7e = t.HasTag(1996802261), this.NewHudEntitySet(), this.rni(), this.nni(), this.O7e(this.CurrentEntity), this.Kri() || this.$ri())
     }
     OnDestroyed() {
         this.CurrentEntity = void 0, this.dri = void 0, this.wri.clear(), this.Bri.clear(), this.N7e(), this.$ri(), this.sni()
@@ -76,7 +76,7 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     Wri(t) {
         var t = this.HudEntitySet.Add(t),
-            s = (t.SetComponent(0), t.SetComponent(1), t.SetComponent(217), t.ListenForTagCountChanged(-1371021686, this.Yri), t.GetMonsterMatchType());
+            s = (t.SetComponent(0), t.SetComponent(1), t.SetComponent(218), t.ListenForTagCountChanged(-1371021686, this.Yri), t.GetMonsterMatchType());
         let e = this.Bri.get(s);
         e || (e = new Set, this.Bri.set(s, e)), e.add(t)
     }
@@ -86,7 +86,7 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     O7e(t) {
         this.N7e();
-        t = t.Entity.GetComponent(217);
+        t = t.Entity.GetComponent(218);
         this.f7e = t.ListenForTagAddOrRemove(1996802261, this.v7e, MonsterCursorHandle.SYe)
     }
     N7e() {

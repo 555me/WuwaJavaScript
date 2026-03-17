@@ -40,14 +40,14 @@ class PlatformController extends ControllerBase_1.ControllerBase {
     static SendClientBasicInfo() {
         var e = new Protocol_1.Aki.Protocol.fYn,
             r = PlatformController.PackageClientBasicInfo();
-        e.Z9n = r, Net_1.Net.Call(29607, e, () => {}), r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 27, "客户端上报一些设备基础信息", ["CPU", r.rHn], ["DeviceId", r.oHn], ["Model", r.nHn], ["NetStatus", r.sHn], ["Platform", r.f7n])
+        e.Z9n = r, Net_1.Net.Call(22982, e, () => {}), r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 27, "客户端上报一些设备基础信息", ["CPU", r.rHn], ["DeviceId", r.oHn], ["Model", r.nHn], ["NetStatus", r.sHn], ["Platform", r.f7n])
     }
     static PackageClientBasicInfo() {
         var e = new Protocol_1.Aki.Protocol.Z9n,
             r = (e.sHn = ModelManager_1.ModelManager.PlatformModel.GetNetStatus(), e.f7n = cpp_1.KuroApplication.IniPlatformName(), ModelManager_1.ModelManager.KuroSdkModel.GetBasicInfo()),
             r = (e.rHn = r?.CPUModelName ?? "", e.oHn = r?.DeviceId ?? "", e.nHn = r?.ModelName ?? "", e.aHn = UE.ThinkingAnalytics.GetDeviceId(), e.r9n = LanguageSystem_1.LanguageSystem.GetLanguageDefineByCode(LanguageSystem_1.LanguageSystem.PackageLanguage).LanguageType, e.kll = ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId() ?? "", CloudGameManager_1.CloudGameManager.IsCloudGame && (e.Yu_ = CloudGameManagerLauncher_1.CloudGameManagerLauncher.ServerTag), UE.KuroStaticLibrary.GetMacAddress()),
             r = (StringUtils_1.StringUtils.IsEmpty(r) || (e.hHn = r), ModelManager_1.ModelManager.LogReportModel.GetPresetProperties());
-        return e.ojf = r.system_language, e.Kvg = r.os_version, e.sjf = r.device_id, e.ajf = Number(r.screen_height), e.hjf = Number(r.screen_width), e.ljf = ModelManager_1.ModelManager.LoginModel.DeviceInfo(), e._jf = ModelManager_1.ModelManager.LoginModel.DriverDate(), e.ujf = BaseConfigController_1.BaseConfigController.GetVersionString(), e
+        return e.njf = r.system_language, e.Xvg = r.os_version, e.ajf = r.device_id, e.hjf = Number(r.screen_height), e.ljf = Number(r.screen_width), e._jf = ModelManager_1.ModelManager.LoginModel.DeviceInfo(), e.ujf = ModelManager_1.ModelManager.LoginModel.DriverDate(), e.cjf = BaseConfigController_1.BaseConfigController.GetVersionString(), e
     }
 }(exports.PlatformController = PlatformController).nXi = (e, r) => {
     0 === r || Info_1.Info.IsInKeyBoard() || CloudGameManager_1.CloudGameManager.IsCloudGame || Info_1.Info.SwitchInputControllerType(1, "MouseAxisInput")

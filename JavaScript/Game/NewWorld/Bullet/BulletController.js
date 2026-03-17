@@ -105,8 +105,8 @@ class BulletController extends ControllerBase_1.ControllerBase {
         BeginRotatorOffset: c,
         DtType: C = -1,
         CreateOnAuthority: d = !0,
-        BattleContext: g = void 0,
-        ParentIds: M = void 0
+        BattleContext: M = void 0,
+        ParentIds: g = void 0
     } = {}, h = void 0, m = 0) {
         if (ModelManager_1.ModelManager.GameModeModel.WorldDone) {
             if (BulletController.x7c(e), t || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "创建子弹时Owner为空", ["rowName", e]), h || (0, CharacterBuffIds_1.checkBulletInSpecialList)(e)) {
@@ -134,8 +134,8 @@ class BulletController extends ControllerBase_1.ControllerBase {
                         LocationOffset: B,
                         BeginRotatorOffset: c,
                         DtType: C,
-                        BattleContext: g,
-                        ParentIds: M
+                        BattleContext: M,
+                        ParentIds: g
                     }, h, m), BulletController.U7c(e), a;
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 17, "等待远端创建同步子弹", ["bulletRowName", e], ["skillId", r])
                 }
@@ -174,7 +174,7 @@ class BulletController extends ControllerBase_1.ControllerBase {
         var t = t.GetEntityNoBlueprint()?.Id ?? 0,
             t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t),
             l = new Protocol_1.Aki.Protocol.Gzn;
-        return l.VVn = 0, l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(20381, Protocol_1.Aki.Protocol.Gzn.create(l), () => {}), 0
+        return l.VVn = 0, l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(24325, Protocol_1.Aki.Protocol.Gzn.create(l), () => {}), 0
     }
     static Y9o(t, e, l, r, o) {
         var i = e.Move.TrackTarget;
@@ -241,14 +241,14 @@ class BulletController extends ControllerBase_1.ControllerBase {
         Source: c = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource,
         LocationOffset: C,
         BeginRotatorOffset: d,
-        DtType: g = -1,
-        RandomPosOffset: M = void 0,
+        DtType: M = -1,
+        RandomPosOffset: g = void 0,
         RandomInitSpeedOffset: h = void 0,
         BattleContext: m = void 0,
         ParentIds: S = void 0
     } = {}, v = void 0, y = 0) {
         var I = 2 === i,
-            t = ModelManager_1.ModelManager.BulletModel.CreateBullet(t, e, l, B, r, a, I, s, u, _, f, n, i, v, o, c, C, d, g, M, h, m, S, y);
+            t = ModelManager_1.ModelManager.BulletModel.CreateBullet(t, e, l, B, r, a, I, s, u, _, f, n, i, v, o, c, C, d, M, g, h, m, S, y);
         if (t?.Valid) return t
     }
     static DestroyBullet(t, e, l = 0, r = !1) {
@@ -391,6 +391,12 @@ class BulletController extends ControllerBase_1.ControllerBase {
     }
     static StopKuroBulletWorld() {
         this.KuroBulletWorld && (this.KuroBulletWorld.OnBulletModifyBuff.Clear(), UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroBulletSubsystem.StaticClass()).DestroyWorld(), this.KuroBulletWorld = void 0)
+    }
+    static SpawnPattern(t, e) {
+        return ModelManager_1.ModelManager.BulletModel.SpawnPattern(t, e)
+    }
+    static DestroyPatternById(t) {
+        ModelManager_1.ModelManager.BulletModel.DestroyPatternById(t)
     }
 }
 BulletController.X9o = [], BulletController.Q9o = void 0, BulletController.i7o = new Map, BulletController.o7o = new Map, BulletController.r7o = new Map, BulletController.n7o = new Map, BulletController.s7o = new Map, BulletController.bJe = (t, e) => {

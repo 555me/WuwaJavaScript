@@ -32,7 +32,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
         super(...arguments), this.xOr = void 0, this.wOr = void 0, this.BOr = void 0, this.H1m = void 0, this.bOr = new Map, this.nx = void 0, this.LockMap = new Set
     }
     OnInit() {
-        return this.xOr = this.Entity.CheckGetComponent(28), this.wOr = this.Entity.CheckGetComponent(185), this.BOr = this.Entity.GetComponent(219), this.H1m = this.Entity.GetComponent(3), this.nx = {
+        return this.xOr = this.Entity.CheckGetComponent(28), this.wOr = this.Entity.CheckGetComponent(185), this.BOr = this.Entity.GetComponent(220), this.H1m = this.Entity.GetComponent(3), this.nx = {
             SkillId: 0,
             Owner: this.Entity,
             BuffComp: this.wOr,
@@ -81,7 +81,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
         const r = PassiveSkillById_1.configPassiveSkillById.GetConfig(s);
         if (!r) return CombatLog_1.CombatLog.Error("PassiveSkill", this.Entity, "被动技能配置不存在", ["skillId", s]), !1;
         if (this.HasSkill(s) || !this.CheckAddSkillHasAuthority(r)) return !1;
-        if (1 === r.ActionExecuteFlag) SkillMessageController_1.SkillMessageController.PassiveSkillAddRequest(this.Entity, s, t.PreMessageId);
+        if (1 === r.ActionExecuteFlag) t.NeedBroadcast && SkillMessageController_1.SkillMessageController.PassiveSkillAddRequest(this.Entity, s, t.PreMessageId);
         else {
             var e = TriggerType_1.ETriggerEvent[r.TriggerType];
             if (!r.TriggerType || void 0 === e) return CombatLog_1.CombatLog.Error("PassiveSkill", this.Entity, "被动技能配置错误，缺少触发类型", ["skillId", s]), !1;
@@ -243,7 +243,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                         this.nx.SkillId = t, b.Formula?.Evaluate(s, this.nx);
                         break;
                     case ESkillAction.ReduceSkillCd:
-                        var A = e.CheckGetComponent(220);
+                        var A = e.CheckGetComponent(221);
                         if (A)
                             for (let t = 0; t < b.SkillId.length; t++) switch (b.CdResetType[t]) {
                                 case 0:

@@ -18,8 +18,8 @@ class NewSoundDetectTabItemTitleData {
 exports.NewSoundDetectTabItemTitleData = NewSoundDetectTabItemTitleData;
 class NewSoundDetectTabItemTitleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.s7g = 0, this.Lrt = !1, this.OnClickCallBack = void 0, this.Yai = t => {
-            this.OnClickCallBack?.(this.s7g, !this.Lrt)
+        super(...arguments), this.fjg = 0, this.Lrt = !1, this.OnClickCallBack = void 0, this.Yai = t => {
+            this.OnClickCallBack?.(this.fjg, !this.Lrt)
         }
     }
     OnRegisterComponent() {
@@ -35,7 +35,7 @@ class NewSoundDetectTabItemTitleItem extends SyncGridProxyAbstract_1.SyncGridPro
     }
     OnStart() {}
     Refresh(t) {
-        this.s7g = t.Area, this.Lrt = t.IsVisible;
+        this.fjg = t.Area, this.Lrt = t.IsVisible;
         var e = t.IsVisible ? 1 : 0;
         this.GetExtendToggle(0)?.SetToggleState(e, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TabTextId), t.IconPath && this.SetSpriteByPath(t.IconPath, this.GetSprite(2), !1), this.GetSprite(2)?.SetUIActive(void 0 !== t.IconPath && !StringUtils_1.StringUtils.IsBlank(t.IconPath)), this.GetItem(3)?.SetUIActive(void 0 !== t.IconPath && !StringUtils_1.StringUtils.IsBlank(t.IconPath)), this.GetItem(4)?.SetUIActive(void 0 === t.IconPath || StringUtils_1.StringUtils.IsBlank(t.IconPath))
     }
@@ -51,13 +51,13 @@ class NewSoundDetectTabItemDungeonData {
 exports.NewSoundDetectTabItemDungeonData = NewSoundDetectTabItemDungeonData;
 class NewSoundDetectTabItemDungeonItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.a7g = void 0
+        super(...arguments), this.gjg = void 0
     }
     OnStart() {
-        this.a7g = new NewSoundDetectItem_1.NewSoundDetectItem, this.a7g.CreateThenShowByActor(this.RootItem.GetOwner()), this.a7g.SyncStart()
+        this.gjg = new NewSoundDetectItem_1.NewSoundDetectItem, this.gjg.CreateThenShowByActor(this.RootItem.GetOwner()), this.gjg.SyncStart()
     }
     Refresh(t) {
-        t.Dungeon && this.a7g?.Refresh(t.Dungeon, !1, 0)
+        t.Dungeon && this.gjg?.Refresh(t.Dungeon, !1, 0)
     }
 }
 exports.NewSoundDetectTabItemDungeonItem = NewSoundDetectTabItemDungeonItem;

@@ -17,26 +17,26 @@ const EntityComponent_1 = require("../../../../Core/Entity/EntityComponent"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 let MotorcycleUiComponent = class MotorcycleUiComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Lie = void 0, this.ldt = [], this.LIf = (e, t) => {
+        super(...arguments), this.Lie = void 0, this.ldt = [], this.sTf = (e, t) => {
             this.ZRm(74855599, t)
-        }, this.PIf = (e, t) => {
+        }, this.aTf = (e, t) => {
             this.TPm(-731604710, t), this.TPm(1217792559, t)
         }
     }
     OnStart() {
-        return this.Lie = this.Entity.GetComponent(254), !0
+        return this.Lie = this.Entity.GetComponent(255), !0
     }
     OnActivate() {
-        this.mdt(1506180277, this.LIf), this.mdt(-1330336472, this.PIf)
+        this.mdt(1506180277, this.sTf), this.mdt(-1330336472, this.aTf)
     }
     OnEnd() {
-        return this.AIf(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
+        return this.hTf(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
     }
     mdt(e, t) {
         var o;
         this.Lie && (o = this.Lie.ListenForTagAddOrRemove(e, t), this.ldt.push(o), this.Lie.HasTag(e)) && t(e, !0)
     }
-    AIf() {
+    hTf() {
         if (this.ldt) {
             for (const e of this.ldt) e.EndTask();
             this.ldt.length = 0
@@ -51,5 +51,5 @@ let MotorcycleUiComponent = class MotorcycleUiComponent extends EntityComponent_
         this.Lie && (o = this.Lie.HasTag(e), t && !o ? this.Lie.AddTag(e) : !t && o && this.Lie.RemoveTag(e))
     }
 };
-MotorcycleUiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(271)], MotorcycleUiComponent), exports.MotorcycleUiComponent = MotorcycleUiComponent;
+MotorcycleUiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(272)], MotorcycleUiComponent), exports.MotorcycleUiComponent = MotorcycleUiComponent;
 //# sourceMappingURL=MotorcycleUiComponent.js.map

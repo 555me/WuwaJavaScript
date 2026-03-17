@@ -13,9 +13,122 @@ const puerts_1 = require("puerts"),
     IComponent_1 = require("../../../UniverseEditor/Interface/IComponent"),
     GlobalData_1 = require("../../GlobalData"),
     ModelManager_1 = require("../../Manager/ModelManager");
-class SRange {
+class SRangeContainer {
     constructor() {
-        this.Radius = -0, this.TargetPosition = void 0, this.RangeComponentShape = void 0, this.VecLB = Vector_1.Vector.Create(0, 0, 0), this.VecRB = Vector_1.Vector.Create(0, 0, 0), this.VecLF = Vector_1.Vector.Create(0, 0, 0), this.VecRF = Vector_1.Vector.Create(0, 0, 0), this.High = 0, this.Low = 0, this.CylinderRadius = 0, this.CylinderHeight = 0, this.VolumeKey = void 0, this.Radius = 0, this.TargetPosition = Vector_1.Vector.Create(0, 0, 0), this.RangeComponentShape = void 0
+        this.RangeComponentShape = void 0, this.uWs = [], this.RangeComponentShape = void 0
+    }
+    Clear() {
+        this.uWs.length = 0
+    }
+    CheckPositionReached(e) {
+        for (const t of this.uWs)
+            if (t.CheckPositionReached(e)) return !0;
+        return !1
+    }
+    MakeRange(e) {
+        var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e);
+        if (t) {
+            var r = (0, IComponent_1.getComponent)(t.ComponentsData, "RangeComponent");
+            if (r) switch (this.RangeComponentShape = r.Shape, r.Shape.Type) {
+                case "Sphere":
+                    var i = new SSphereRange;
+                    return this.JSC(i, t, r.Shape);
+                case "Box":
+                    i = new SBoxRange;
+                    return this.JSC(i, t, r.Shape);
+                case "Cylinder":
+                    i = new SCylinderRange;
+                    return this.JSC(i, t, r.Shape);
+                case "Volume":
+                    i = new SVolumeRange;
+                    return this.JSC(i, t, r.Shape);
+                case "Combination": {
+                    let e = !0;
+                    for (const s of r.Shape.CombinationShapes) switch (s.Type) {
+                        case "Sphere":
+                            var o = new SSphereRange;
+                            e = e && this.JSC(o, t, s);
+                            break;
+                        case "Box":
+                            o = new SBoxRange;
+                            e = e && this.JSC(o, t, s)
+                    }
+                    return e
+                }
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, `[RangeCheck] MakeRange 但是 entityPbId:${e}, 没有RangeComponent`)
+        }
+        return !1
+    }
+    JSC(e, t, r) {
+        return !(!e || !e.MakeRange(t, r) || (this.uWs.push(e), 0))
+    }
+}
+class SRange {
+    CheckPositionReached(e) {
+        return !1
+    }
+    MakeRange(e, t) {
+        return !1
+    }
+}
+class SBoxRange extends SRange {
+    constructor() {
+        super(...arguments), this.zSC = Vector_1.Vector.Create(0, 0, 0), this.ZSC = Vector_1.Vector.Create(0, 0, 0), this.eMC = Vector_1.Vector.Create(0, 0, 0), this.tMC = Vector_1.Vector.Create(0, 0, 0), this.iMC = 0, this.rMC = 0
+    }
+    CheckPositionReached(e) {
+        var t, r, i, o;
+        return !!e && !(this.iMC < e.Z || this.rMC > e.Z) && (t = this.zSC, r = this.ZSC, i = this.eMC, o = this.tMC, !!(t && r && i && o)) && 0 <= this.KGo(e, t, r) * this.KGo(e, o, i) && 0 <= this.KGo(e, r, o) * this.KGo(e, i, t)
+    }
+    MakeRange(e, t) {
+        var r, i, o;
+        return "Box" === t.Type && (r = e.Transform.Pos, e = e.Transform.Rot, i = t.Center, o = t.Size, t = t.Rotator, e = Rotator_1.Rotator.Create(e?.Y ?? 0 + (t?.Y ?? 0), e?.Z ?? 0 + (t?.Z ?? 0), e?.X ?? 0 + (t?.X ?? 0)).Quaternion(), t = Vector_1.Vector.Create(r.X + (i?.X ?? 0), r.Y + (i?.Y ?? 0), r.Z + (i?.Z ?? 0)), r = Transform_1.Transform.Create(e, t, Vector_1.Vector.OneVector), i = Vector_1.Vector.Create(), e = Vector_1.Vector.Create(o.X, -o.Y, -o.Z), r.TransformPosition(e, i), this.zSC.Set(i.X, i.Y, i.Z), e.Set(-o.X, -o.Y, -o.Z), r.TransformPosition(e, i), this.ZSC.Set(i.X, i.Y, i.Z), e.Set(o.X, o.Y, -o.Z), r.TransformPosition(e, i), this.eMC.Set(i.X, i.Y, i.Z), e.Set(-o.X, o.Y, -o.Z), r.TransformPosition(e, i), this.tMC.Set(i.X, i.Y, i.Z), e.Set(-o.X, o.Y, o.Z), r.TransformPosition(e, i), t = i.Z, e.Set(-o.X, o.Y, -o.Z), r.TransformPosition(e, i), o = i.Z, this.iMC = t, this.rMC = o, !0)
+    }
+    KGo(e, t, r) {
+        return (r.X - t.X) * (e.Y - t.Y) - (e.X - t.X) * (r.Y - t.Y)
+    }
+}
+class SSphereRange {
+    constructor() {
+        this.Znl = -0, this.l$t = void 0, this.Znl = 0, this.l$t = Vector_1.Vector.Create(0, 0, 0)
+    }
+    CheckPositionReached(e) {
+        return !!this.l$t && Vector_1.Vector.Distance(e, this.l$t) < this.Znl
+    }
+    MakeRange(e, t) {
+        var r;
+        return "Sphere" === t.Type && (r = t.Center, e = e.Transform.Pos, this.l$t = Vector_1.Vector.Create(e.X + (r?.X ?? 0), e.Y + (r?.Y ?? 0), e.Z + (r?.Z ?? 0)), this.Znl = t.Radius, !0)
+    }
+}
+class SCylinderRange {
+    constructor() {
+        this.p$t = 0, this.v$t = 0, this.l$t = void 0
+    }
+    CheckPositionReached(e) {
+        return !!this.l$t && !(Vector_1.Vector.Dist2D(e, this.l$t) > this.p$t) && (e = e.Z - this.l$t.Z) <= this.v$t / 2 && e >= -this.v$t / 2
+    }
+    MakeRange(e, t) {
+        var r;
+        return "Cylinder" === t.Type && (r = t.Center, e = e.Transform.Pos, this.l$t = Vector_1.Vector.Create(e.X + (r?.X ?? 0), e.Y + (r?.Y ?? 0), e.Z + (r?.Z ?? 0)), this.p$t = t.Radius, this.v$t = t.Height, !0)
+    }
+}
+class SVolumeRange {
+    constructor() {
+        this.VolumeKey = void 0, this.oMC = 0
+    }
+    CheckPositionReached(e) {
+        if (!this.VolumeKey) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是 entityPbId:${this.oMC} 没有配置VolumeKey`), !1;
+        var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTriggerVolumeManager.StaticClass());
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, "[RangeCheck] CheckReachedPosition Volume 但是KuroTriggerVolumeManager无效"), !1;
+        t = t.GetKuroTriggerVolume(FNameUtil_1.FNameUtil.GetDynamicFName(this.VolumeKey));
+        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是${this.oMC}:${this.VolumeKey}不存在`), !1;
+        e = ActorSystem_1.ActorSystem.Get(UE.TriggerSphere.StaticClass(), new UE.TransformDouble(e.ToUeVector()));
+        if (!e) return !1;
+        let r = !1;
+        var i = (0, puerts_1.$ref)(void 0);
+        return t.GetOverlappingActors(i), -1 !== (0, puerts_1.$unref)(i).FindIndex(e) && (r = !0), ActorSystem_1.ActorSystem.Put("CheckReachedPosition Volume", e), r
+    }
+    MakeRange(e, t) {
+        return "Volume" === t.Type && (this.VolumeKey = t.VolumeKey, this.oMC = e.Id, !0)
     }
 }
 class RangeCheck {
@@ -26,6 +139,7 @@ class RangeCheck {
         return !0
     }
     OnClear() {
+        for (var [, e] of this.RangeMap) e.Clear();
         return this.RangeMap.clear(), !(this.RangeMap = void 0)
     }
     GetOrAdd(e) {
@@ -34,40 +148,8 @@ class RangeCheck {
         return this.RangeMap.get(e)
     }
     MakeRange(e) {
-        var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e);
-        if (!t) return !1;
-        var r = (0, IComponent_1.getComponent)(t.ComponentsData, "RangeComponent");
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, `[RangeCheck] MakeRange 但是 entityPbId:${e}, 没有RangeComponent`), !1;
-        var o = new SRange;
-        switch (o.RangeComponentShape = r.Shape, this.RangeMap || (this.RangeMap = new Map), r.Shape.Type) {
-            case "Sphere":
-                var i = r.Shape.Center,
-                    a = t.Transform.Pos;
-                o.TargetPosition = Vector_1.Vector.Create(a.X + (i?.X ?? 0), a.Y + (i?.Y ?? 0), a.Z + (i?.Z ?? 0)), o.Radius = r.Shape.Radius;
-                break;
-            case "Box":
-                var a = t.Transform.Pos,
-                    i = t.Transform.Rot,
-                    s = r.Shape.Center,
-                    n = r.Shape.Size,
-                    h = r.Shape.Rotator,
-                    i = Rotator_1.Rotator.Create(i?.Y ?? 0 + (h?.Y ?? 0), i?.Z ?? 0 + (h?.Z ?? 0), i?.X ?? 0 + (h?.X ?? 0)).Quaternion(),
-                    h = Vector_1.Vector.Create(a.X + (s?.X ?? 0), a.Y + (s?.Y ?? 0), a.Z + (s?.Z ?? 0)),
-                    a = Transform_1.Transform.Create(i, h, Vector_1.Vector.OneVector),
-                    s = Vector_1.Vector.Create(),
-                    i = Vector_1.Vector.Create(n.X, -n.Y, -n.Z),
-                    h = (a.TransformPosition(i, s), o.VecLB.Set(s.X, s.Y, s.Z), i.Set(-n.X, -n.Y, -n.Z), a.TransformPosition(i, s), o.VecRB.Set(s.X, s.Y, s.Z), i.Set(n.X, n.Y, -n.Z), a.TransformPosition(i, s), o.VecLF.Set(s.X, s.Y, s.Z), i.Set(-n.X, n.Y, -n.Z), a.TransformPosition(i, s), o.VecRF.Set(s.X, s.Y, s.Z), i.Set(-n.X, n.Y, n.Z), a.TransformPosition(i, s), s.Z),
-                    n = (i.Set(-n.X, n.Y, -n.Z), a.TransformPosition(i, s), s.Z);
-                o.High = h, o.Low = n;
-                break;
-            case "Cylinder":
-                a = r.Shape.Center, i = t.Transform.Pos;
-                o.TargetPosition = Vector_1.Vector.Create(i.X + (a?.X ?? 0), i.Y + (a?.Y ?? 0), i.Z + (a?.Z ?? 0)), o.CylinderRadius = r.Shape.Radius, o.CylinderHeight = r.Shape.Height;
-                break;
-            case "Volume":
-                o.VolumeKey = r.Shape.VolumeKey
-        }
-        return this.RangeMap.set(e, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Controller", 45, "EntityRange创建成功", ["entityData", t]), !0
+        var t = new SRangeContainer;
+        return t.MakeRange(e), this.RangeMap.set(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Controller", 45, "EntityRange创建成功", ["entityId", e]), !0
     }
     MapCheckReached() {
         const r = new Array;
@@ -77,59 +159,19 @@ class RangeCheck {
     }
     CheckReached(e) {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        if (!t || !e) return !1;
-        if (this.PlayerPosition = t.Entity.GetComponent(1)?.ActorLocationProxy, !this.PlayerPosition) return !1;
-        var r = this.RangeMap.get(e);
-        if (!r) return !1;
-        let o = !1;
-        switch (r.RangeComponentShape.Type) {
-            case "Sphere":
-                r.TargetPosition && (o = Vector_1.Vector.Distance(this.PlayerPosition, r.TargetPosition) < r.Radius);
-                break;
-            case "Box":
-                o = this.WGo(r)
-        }
-        return o
-    }
-    WGo(e) {
-        var t, r, o, i;
-        return !!e && !!(t = this.PlayerPosition) && !(e.High < t.Z || e.Low > t.Z) && (r = e.VecLB, o = e.VecRB, i = e.VecLF, e = e.VecRF, !!(r && o && i && e)) && 0 <= this.KGo(t, r, o) * this.KGo(t, e, i) && 0 <= this.KGo(t, o, e) * this.KGo(t, i, r)
-    }
-    KGo(e, t, r) {
-        return (r.X - t.X) * (e.Y - t.Y) - (e.X - t.X) * (r.Y - t.Y)
+        return !!(t && e && (this.PlayerPosition = t.Entity.GetComponent(1)?.ActorLocationProxy, this.PlayerPosition) && (t = this.RangeMap.get(e))) && t.CheckPositionReached(this.PlayerPosition)
     }
     Remove(e) {
         this.RangeMap && this.RangeMap.get(e) && this.RangeMap.delete(e)
     }
     MapCheckReachedPosition(r) {
-        let o = void 0;
+        let i = void 0;
         return this.RangeMap?.forEach((e, t) => {
-            this.CheckReachedPosition(t, r) && (o = t)
-        }), o
+            this.CheckReachedPosition(t, r) && (i = t)
+        }), i
     }
     CheckReachedPosition(e, t) {
-        if (!e) return !1;
-        var r, o, i, a = this.RangeMap.get(e);
-        if (!a) return !1;
-        let s = !1;
-        switch (a.RangeComponentShape.Type) {
-            case "Sphere":
-                a.TargetPosition && (s = Vector_1.Vector.Distance(t, a.TargetPosition) < a.Radius);
-                break;
-            case "Box":
-                s = this.Fka(a, t);
-                break;
-            case "Cylinder":
-                !a.TargetPosition || Vector_1.Vector.Dist2D(t, a.TargetPosition) > a.CylinderRadius || (r = t.Z - a.TargetPosition.Z, s = r <= a.CylinderHeight / 2 && r >= -a.CylinderHeight / 2);
-                break;
-            case "Volume":
-                a.VolumeKey ? (r = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTriggerVolumeManager.StaticClass())) ? (r = r.GetKuroTriggerVolume(FNameUtil_1.FNameUtil.GetDynamicFName(a.VolumeKey))) ? (o = ActorSystem_1.ActorSystem.Get(UE.TriggerSphere.StaticClass(), new UE.TransformDouble(t.ToUeVector()))) && (i = (0, puerts_1.$ref)(void 0), r.GetOverlappingActors(i), -1 !== (0, puerts_1.$unref)(i).FindIndex(o) && (s = !0), ActorSystem_1.ActorSystem.Put("CheckReachedPosition Volume", o)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是${e}:${a.VolumeKey}不存在`) : Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, "[RangeCheck] CheckReachedPosition Volume 但是KuroTriggerVolumeManager无效") : Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是 entityPbId:${e} 没有配置VolumeKey`)
-        }
-        return s
-    }
-    Fka(e, t) {
-        var r, o, i;
-        return !!e && !!t && !(e.High < t.Z || e.Low > t.Z) && (r = e.VecLB, o = e.VecRB, i = e.VecLF, e = e.VecRF, !!(r && o && i && e)) && 0 <= this.KGo(t, r, o) * this.KGo(t, e, i) && 0 <= this.KGo(t, o, e) * this.KGo(t, i, r)
+        return !!e && !!(e = this.RangeMap.get(e)) && e.CheckPositionReached(t)
     }
 }
 exports.RangeCheck = RangeCheck;

@@ -167,17 +167,17 @@ class NpcIconComponent {
         var e = ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconHeadInfoNameLimitDistance();
         return t <= e * e
     }
-    xOg(t) {
+    mGg(t) {
         var e = ConfigManager_1.ConfigManager.NpcIconConfig.GetPlayerInfoNameLimitDistance();
         return t <= e * e
     }
-    BOg(t) {
+    fGg(t) {
         var e = ConfigManager_1.ConfigManager.NpcIconConfig.GetPlayerInfoIconLimitDistance();
         return t < e * e
     }
     kqi(t) {
         var e, i;
-        this.Pe.IsShowPlayerInfo() ? (i = this.xOg(t), e = this.BOg(t), this.SetNameTextState(i), this.SetPlayerInfoIconState(e), this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t), this.SetHeadInfoNameState(i))
+        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t), e = this.fGg(t), this.SetNameTextState(i), this.SetPlayerInfoIconState(e), this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t), this.SetHeadInfoNameState(i))
     }
     Fqi(t) {
         return 0 === this.MaxShowQuestDisSquared || t <= this.MaxShowQuestDisSquared * this.MaxShowQuestDisSquared

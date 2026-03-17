@@ -23,7 +23,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     PersonalDefine_1 = require("./PersonalDefine");
 class PersonalModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.UiCachePersonalData = void 0, this.p5i = void 0, this.C3l = new Map, this._Wg = new Map, this.Qac = new Map, this.CurrentNewUnLockTitleArray = new Array, this.e6l = (e, t) => {
+        super(...arguments), this.UiCachePersonalData = void 0, this.p5i = void 0, this.C3l = new Map, this.bfC = new Map, this.Qac = new Map, this.CurrentNewUnLockTitleArray = new Array, this.e6l = (e, t) => {
             var r = e.Lock ? 1 : 0,
                 a = t.Lock ? 1 : 0;
             return r != a ? r - a : t.Config.SortIndex !== e.Config.SortIndex ? t.Config.SortIndex - e.Config.SortIndex : t.Config.Id - e.Config.Id
@@ -40,14 +40,14 @@ class PersonalModel extends ModelBase_1.ModelBase {
                 var r = new PlayerHeadData_1.PlayerHeadData(a);
                 this.C3l.set(r.Id, r)
             }
-            this.uWg(), this.UpdatePlayerHeadData(e)
+            this.wfC(), this.UpdatePlayerHeadData(e)
         }
     }
-    uWg() {
-        this._Wg.clear();
+    wfC() {
+        this.bfC.clear();
         for (var [, e] of this.C3l) {
             var t = e.Config.RoleSkinId;
-            t <= 0 || (t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t.GetRoleId()) && this._Wg.set(e.Id, t.GetRoleId())
+            t <= 0 || (t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t.GetRoleId()) && this.bfC.set(e.Id, t.GetRoleId())
         }
     }
     UpdatePlayerHeadData(e) {
@@ -207,7 +207,7 @@ class PersonalModel extends ModelBase_1.ModelBase {
     GetPlayerShowHeadDataList() {
         var e, t = [],
             r = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId();
-        for ([, e] of this.C3l) this._Wg.has(e.Id) && r !== this._Wg.get(e.Id) || t.push(e);
+        for ([, e] of this.C3l) this.bfC.has(e.Id) && r !== this.bfC.get(e.Id) || t.push(e);
         return t.sort(this.e6l), t
     }
     GetUnlockHeadNum() {
@@ -221,18 +221,23 @@ class PersonalModel extends ModelBase_1.ModelBase {
     GetSex() {
         return this.p5i.Sex
     }
-    InitPlayerTitleData(e) {
+    InitPlayerTitleData(e, t) {
         this.Qac.clear();
-        for (const a of e) {
-            var t, r = new PersonalDefine_1.PersonalPlayerTitleData(a.tnc, a.K6n);
-            a.Dwu && (a.Dwu.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? r.SetUnLockProgress(a.Dwu.j6n, a.Dwu.j6n) : r.SetUnLockProgress(a.Dwu.lMs, a.Dwu.j6n)), 0 !== a.GNs && r.SetStarLevel(a.GNs), 0 !== a.yzs && (t = MathUtils_1.MathUtils.LongToNumber(a.yzs), r.SetUnlockTime(t)), this.Qac.set(a.tnc, r)
+        for (const s of e) {
+            var r, a = new PersonalDefine_1.PersonalPlayerTitleData(s.tnc, s.K6n);
+            s.Dwu && (s.Dwu.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? a.SetUnLockProgress(s.Dwu.j6n, s.Dwu.j6n) : a.SetUnLockProgress(s.Dwu.lMs, s.Dwu.j6n)), 0 !== s.GNs && a.SetStarLevel(s.GNs), 0 !== s.yzs && (r = MathUtils_1.MathUtils.LongToNumber(s.yzs), a.SetUnlockTime(r)), this.Qac.set(s.tnc, a)
         }
+        if (t)
+            for (const l of t) {
+                var i, n, o = this.Qac.get(l.tnc);
+                o && 0 !== l.cps && 0 !== l.dps && (i = MathUtils_1.MathUtils.LongToNumber(l.cps), n = MathUtils_1.MathUtils.LongToNumber(l.dps), o.SetTimeLimit(i, n))
+            }
         this.p5i.PlayerTitleDataList = Array.from(this.Qac.values()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot)
     }
     SetDressedPlayerTitle(e, t = void 0) {
         this.p5i.CurPlayerTitleId = e, this.p5i.CurPlayerTitleLevel = t;
         var r = this.Qac.get(e);
-        r && t && (r.StarLevel = t), ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(15, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleChange)
+        r && t && (r.StarLevel = t), 0 < e && r && r.IsExpired() ? (this.p5i.CurPlayerTitleId = 0, this.p5i.CurPlayerTitleLevel = 0, ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(15, 0)) : ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(15, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleChange)
     }
     UpdateUnDressedPlayerTitleList(e) {
         for (const a of e) {
@@ -246,7 +251,8 @@ class PersonalModel extends ModelBase_1.ModelBase {
         return this.p5i.CurPlayerTitleId && 0 < this.p5i.CurPlayerTitleId && (e = this.p5i.CurPlayerTitleId), this.Qac.get(e)
     }
     GetDressedPlayerTitleId() {
-        return this.p5i.CurPlayerTitleId && 0 < this.p5i.CurPlayerTitleId ? this.p5i.CurPlayerTitleId : 0
+        var e;
+        return !(this.p5i.CurPlayerTitleId && 0 < this.p5i.CurPlayerTitleId) || (e = this.Qac.get(this.p5i.CurPlayerTitleId)) && e.IsExpired() ? 0 : this.p5i.CurPlayerTitleId
     }
     GetDressedPlayerTitleLevel() {
         return this.p5i.CurPlayerTitleLevel && 0 < this.p5i.CurPlayerTitleLevel ? this.p5i.CurPlayerTitleLevel : 0
@@ -261,14 +267,15 @@ class PersonalModel extends ModelBase_1.ModelBase {
     GetPlayerTitleList() {
         var e = Array.from(this.Qac.values());
         return e.sort((e, t) => {
-            var r, a;
-            return e.IsUnLock !== t.IsUnLock ? Number(t.IsUnLock) - Number(e.IsUnLock) : (r = PlayerTitleById_1.configPlayerTitleById.GetConfig(e.PlayerTitleId), a = PlayerTitleById_1.configPlayerTitleById.GetConfig(t.PlayerTitleId), r.SortIndex !== a.SortIndex ? a.SortIndex - r.SortIndex : t.PlayerTitleId - e.PlayerTitleId)
+            var r = e.IsEffective(),
+                a = t.IsEffective();
+            return r !== a ? Number(a) - Number(r) : (a = PlayerTitleById_1.configPlayerTitleById.GetConfig(e.PlayerTitleId), r = PlayerTitleById_1.configPlayerTitleById.GetConfig(t.PlayerTitleId), a && r && a.SortIndex !== r.SortIndex ? r.SortIndex - a.SortIndex : t.PlayerTitleId - e.PlayerTitleId)
         }), e
     }
     GetUnlockTitleDataCount() {
         let t = 0;
         return this.GetPlayerTitleList().forEach(e => {
-            e.IsUnLock && t++
+            e.IsEffective() && t++
         }), t
     }
     GetPlayerTitleInfoString(e, t, r = !1) {

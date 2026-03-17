@@ -25,7 +25,7 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.LoadingConfig = void 0, this.InstId = 0, this.ReplaceCardData = void 0, this.OwnData = void 0, this.OpponentData = void 0, this.BattleData = void 0, this.BuffEffectData = void 0, this.SelectCardData = void 0, this.IsNeedShowTimeEndConfirm = !0, this.usu = 0, this.Nhu = 0, this.Vhu = ConfigManager_1.ConfigManager.CommonConfig.GetPhantomArenaBattleSpeed(), this.jhu = !1, this.Scu = !1, this.HD1 = void 0, this.Mcu = void 0, this.L8u = !1, this.A8u = new Map, this.vqm = 0, this.IsOldBvb = !1, this.IsBattleLoading = !1, this.CurrentLoading = 0, this.OnClickExitButtonConfirm = () => {
             this.SetIsInBattle(!1), AudioSystem_1.AudioSystem.ExecuteAction("play_music_arena_battle", 0)
-        }, this.YPg = new Map, this.JPg = new Map
+        }, this.tAg = new Map, this.iAg = new Map
     }
     get Round() {
         return this.usu
@@ -130,41 +130,41 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase {
     AddWaitCallCardIdList(t) {
         for (const a of t) {
             var e = this.OwnData.GetBattleCardByCardId(a);
-            this.YPg.set(a, e.Index)
+            this.tAg.set(a, e.Index)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "添加等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap", this.YPg.size])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "添加等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap", this.tAg.size])
     }
     RemoveWaitCallCardIdList(t) {
-        for (const e of t) this.YPg.delete(e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap", this.YPg.size])
+        for (const e of t) this.tAg.delete(e);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap", this.tAg.size])
     }
     InWaitCallCardIdList(t) {
-        return this.YPg.has(t)
+        return this.tAg.has(t)
     }
-    zPg() {
-        this.YPg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待召唤卡牌ID列表")
+    rAg() {
+        this.tAg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待召唤卡牌ID列表")
     }
     AddWaitReconstructCardIdList(t) {
         for (const a of t) {
             var e = this.OwnData.GetBattleCardByCardId(a);
-            this.JPg.set(a, e.Index)
+            this.iAg.set(a, e.Index)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "添加等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdSet", this.JPg.size])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "添加等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdSet", this.iAg.size])
     }
     RemoveWaitReconstructCardIdList(t) {
-        for (const e of t) this.JPg.delete(e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdMap", this.JPg.size])
+        for (const e of t) this.iAg.delete(e);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdMap", this.iAg.size])
     }
     InWaitReconstructCardIdList(t) {
-        return this.JPg.has(t)
+        return this.iAg.has(t)
     }
-    ZPg() {
-        this.JPg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待重构卡牌ID列表")
+    oAg() {
+        this.iAg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待重构卡牌ID列表")
     }
     CanSetSlotIndex(t) {
-        for (const e of this.YPg.values())
+        for (const e of this.tAg.values())
             if (e === t) return !1;
-        for (const a of this.JPg.values())
+        for (const a of this.iAg.values())
             if (a === t) return !1;
         return !0
     }
@@ -172,7 +172,7 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase {
         return !this.InWaitCallCardIdList(t) && !this.InWaitReconstructCardIdList(t)
     }
     ClearWaitBattleData() {
-        this.zPg(), this.ZPg()
+        this.rAg(), this.oAg()
     }
 }
 exports.PhantomArenaBattleModel = PhantomArenaBattleModel;

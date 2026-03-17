@@ -4,13 +4,13 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.GameplayAction = void 0;
 class GameplayAction {
     constructor() {
-        this.IsLoopInner = !1, this.NeedTickInner = !1, this.B4f = !1, this.wj_ = void 0
+        this.IsLoopInner = !1, this.NeedTickInner = !1, this.k4f = !1, this.wj_ = void 0
     }
     ExecuteAction(t) {
         this.wj_ = t, this.OnExecuteAction()
     }
     IsFinish() {
-        return this.B4f
+        return this.k4f
     }
     IsLoop() {
         return this.IsLoopInner
@@ -20,10 +20,10 @@ class GameplayAction {
     }
     TickAction(t) {}
     InterruptAction() {
-        this.OnInterruptAction(), this.B4f = !0
+        this.OnInterruptAction(), this.k4f = !0
     }
     FinishExecute() {
-        this.B4f = !0, this.wj_?.()
+        this.k4f = !0, this.wj_?.()
     }
 }
 exports.GameplayAction = GameplayAction;

@@ -78,8 +78,24 @@ class FragmentMemoryModel extends ModelBase_1.ModelBase {
         if (e && e.GetUnlockState()) return e
     }
     GetRedDotState() {
-        var e = this.GetAllFragmentTopic();
-        return 0 !== e.length && (e = e[e.length - 1].Id, this.hwn.get(e)?.GetRedDotState() ?? !1)
+        var t = this.GetAllFragmentTopic(),
+            e = t.length;
+        if (0 !== e) {
+            let e = -1;
+            for (const n of ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_PhotoMemoryActivity)) {
+                var o = n;
+                e = o.GetCurrentTopicId()
+            }
+            for (const a of t) {
+                var r = a.Id,
+                    r = this.hwn.get(r);
+                if (r)
+                    if (r.GetId() === e) {
+                        if (r.GetRedDotState()) return !0
+                    } else if (r.GetCollectRedDotState()) return !0
+            }
+        }
+        return !1
     }
     GetTopicFirstOpenRedDotState(e) {
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FragmentMemoryOpened, void 0);

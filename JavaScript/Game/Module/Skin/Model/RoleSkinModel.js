@@ -13,31 +13,31 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RoleSkinData_1 = require("../Data/RoleSkinData");
 class RoleSkinModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.tMl = new Map
+        super(...arguments), this.tMl = new Map, this.Vjg = !1
     }
     UpdateUnlockRoleSkin(e) {
-        for (const a of e) {
-            var o = this.GetRoleSkinData(a);
-            void 0 !== o && o.UnlockSkin()
-        }
-    }
-    UpdateUnlockRoleSkinDataFull(e) {
-        for (const a of this.tMl.values()) a.LockSkin();
         for (const r of e) {
             var o = this.GetRoleSkinData(r);
             void 0 !== o && o.UnlockSkin()
         }
     }
-    UpdateWeaponSkinFirstWearRecord(e) {
+    UpdateUnlockRoleSkinDataFull(e) {
+        for (const r of this.tMl.values()) r.LockSkin();
         for (const a of e) {
             var o = this.GetRoleSkinData(a);
+            void 0 !== o && o.UnlockSkin()
+        }
+    }
+    UpdateWeaponSkinFirstWearRecord(e) {
+        for (const r of e) {
+            var o = this.GetRoleSkinData(r);
             void 0 !== o && 0 < (o = o.GetRoleSkinConfig().SuitWeaponSkinId) && this.RecordSuitWeaponFirstWear(o, !0)
         }
     }
     AddRoleSkinNewFlag(e) {
-        for (const a of e) {
-            var o = this.GetRoleSkinData(a);
-            void 0 === o || o.IsOriginalSkin() || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot, a), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSkinRedDotRefresh, o.GetRoleId()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MainViewRoleButtonRefreshByRoleSkin))
+        for (const r of e) {
+            var o = this.GetRoleSkinData(r);
+            void 0 === o || o.IsOriginalSkin() || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot, r), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSkinRedDotRefresh, o.GetRoleId()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MainViewRoleButtonRefreshByRoleSkin))
         }
     }
     GetRoleSkinData(e) {
@@ -69,12 +69,12 @@ class RoleSkinModel extends ModelBase_1.ModelBase {
         return void 0 === e ? -1 : e.GetItemCount()
     }
     GetSkinTabList(o) {
-        var a = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("SkinRootView"),
-            r = a.length,
+        var r = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("SkinRootView"),
+            a = r.length,
             t = [];
-        for (let e = 0; e < r; e++) {
-            var n = a[e];
-            !ModelManager_1.ModelManager.FunctionModel.IsOpen(n.FunctionId) || "CalabashSkinTabView" === n.ChildViewName && !o || t.push(n)
+        for (let e = 0; e < a; e++) {
+            var i = r[e];
+            !ModelManager_1.ModelManager.FunctionModel.IsOpen(i.FunctionId) || "CalabashSkinTabView" === i.ChildViewName && !o || t.push(i)
         }
         return t
     }
@@ -82,28 +82,39 @@ class RoleSkinModel extends ModelBase_1.ModelBase {
         e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfigList(e);
         if (void 0 === e) return [];
         var o = [];
-        for (const r of e) {
-            var a = this.GetRoleSkinData(r.Id);
-            void 0 !== a && o.push(a)
+        for (const a of e) {
+            var r = this.GetRoleSkinData(a.Id);
+            void 0 !== r && o.push(r)
         }
         return o.sort((e, o) => {
             return e.GetRoleSkinConfig().SortIndex - o.GetRoleSkinConfig().SortIndex
         }), o
     }
-    CheckSuitWeaponFirstWear(e) {
-        var o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord);
-        return !(!o || !o.has(e)) && o.get(e)
-    }
     HasRoleSkinRedDotByRoleId(e) {
-        for (const a of this.GetRoleSkinDataList(e)) {
-            var o = this.GetRoleSkinData(a.GetItemId());
-            if (void 0 !== o && !o.IsLocked() && ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot, a.GetItemId())) return !0
+        for (const r of this.GetRoleSkinDataList(e)) {
+            var o = this.GetRoleSkinData(r.GetItemId());
+            if (void 0 !== o && !o.IsLocked() && ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot, r.GetItemId())) return !0
         }
         return !1
     }
+    CheckSuitWeaponFirstWear(e) {
+        return this.Hjg(), ModelManager_1.ModelManager.ServerStorageModel.Get(11).Has(e)
+    }
+    Hjg() {
+        if (!this.Vjg) {
+            this.Vjg = !0;
+            var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord);
+            if (e) {
+                var o, r, a = ModelManager_1.ModelManager.ServerStorageModel.Get(11);
+                for ([o, r] of e) r && a.Add(o)
+            }
+        }
+    }
     RecordSuitWeaponFirstWear(e, o) {
-        var a = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord) ?? new Map;
-        a.set(e, o), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord, a)
+        this.Hjg();
+        var r = ModelManager_1.ModelManager.ServerStorageModel.Get(11),
+            r = (o ? r.Add(e) : r.Remove(e), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord) ?? new Map);
+        r.set(e, o), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord, r)
     }
 }
 exports.RoleSkinModel = RoleSkinModel;

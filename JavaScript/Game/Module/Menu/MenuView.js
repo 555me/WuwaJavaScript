@@ -70,7 +70,7 @@ class MenuViewData {
 exports.MenuViewData = MenuViewData;
 class MenuView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Bwi = [], this.bwi = [], this.qwi = void 0, this.Gwi = new MenuViewData, this.Xpt = void 0, this.lHa = void 0, this.feh = void 0, this.Jum = void 0, this.kQ_ = !1, this.FUg = void 0, this.Ivt = void 0, this.xqe = void 0, this.Nwi = void 0, this.Owi = void 0, this.a7 = () => new MenuScrollItemData, this.kwi = () => {
+        super(...arguments), this.Bwi = [], this.bwi = [], this.qwi = void 0, this.Gwi = new MenuViewData, this.Xpt = void 0, this.lHa = void 0, this.feh = void 0, this.Jum = void 0, this.kQ_ = !1, this.$Ug = void 0, this.Ivt = void 0, this.xqe = void 0, this.Nwi = void 0, this.Owi = void 0, this.a7 = () => new MenuScrollItemData, this.kwi = () => {
             this.Fwi()
         }, this.JBi = e => {
             e === GameSettingsDefine_1.EFunction.IMAGEQUALITY && this.X6d()
@@ -81,7 +81,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
             (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) && (80 < (n = (i = (t = ModelManager_1.ModelManager.MenuModel).GetGameQualityLoadInfo()).Percentage) && e && (!t.IsOpenedImageOverloadConfirmBox || t.QualityInfoPercentage < 80) && (Platform_1.Platform.IsIOSPlatform() ? MenuController_1.MenuController.OpenImageQualityOverloadConfirmBox() : MenuController_1.MenuController.OpenImageOverloadConfirmBox(), t.IsOpenedImageOverloadConfirmBox = !0), t.QualityInfoPercentage = n, this.Hwi(i.Percentage, i.BarColor), this.jwi(i.Desc))
         }, this.uWa = () => {
             Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad() && MobileSwitchInputController_1.MobileSwitchInputController.SwitchToTouch()
-        }, this.OCg = () => {
+        }, this.PCg = () => {
             const e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
             var t;
             void 0 !== e && ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(436)).FunctionMap.set(2, () => {
@@ -89,7 +89,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
         }, this.X6d = () => {
             var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
-            void 0 === e || ModelManager_1.ModelManager.MenuModel.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY) !== e || ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom ? this.NUg(!0) : this.NUg(!1)
+            void 0 === e || ModelManager_1.ModelManager.MenuModel.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY) !== e || ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom ? this.WUg(!0) : this.WUg(!1)
         }, this.Rla = t => {
             if (t.length < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "引导配置MenuView时参数不足", ["ForTabType应有2个参数，但是实际只有", t.length]);
             else {
@@ -130,12 +130,15 @@ class MenuView extends UiViewBase_1.UiViewBase {
             ["MenuConfig", this.IYa]
         ]), this.Wwi = (e, t, i) => {
             var n = new MenuScrollSettingContainerItem_1.MenuScrollSettingContainerItem;
-            return n.BindOnToggleStateChangedCallback(this._Ha), n
+            return n.BindOnToggleStateChangedCallback(this._Ha), n.BindOnDetailPopOpenCallback(this.krC), n
         }, this._Ha = (e, t) => {
             var i;
             0 !== e.Type && (i = e.GetMenuData()) && (0 === t ? this.uHa(e) : (this.peh(), this.Xpt?.GetMenuData()?.GetEnable() && this.Xpt?.SetSelected(!1), this.Xpt?.SetDetailVisible(!1), e.SetDetailVisible(!i.GetIsDetailTextVisible()), e.SetSelected(!0), this.Xpt = e, this.lHa = i, t = e.MenuScrollItemData, i.HasDetailText() && t && this.bwi.indexOf(t) >= this.bwi.length - 1 && (this.feh = TimerSystem_1.GameplayTimerSystem.Next(() => {
                 this.xqe.ScrollToBottom(e.GetRootItem())
             }))))
+        }, this.krC = e => {
+            var e = e.GetMenuData();
+            e && 0 < (e = e.GetDetailPopId()) && UiManager_1.UiManager.OpenView("MenuDetailPopView", e)
         }, this.R6e = (e, t) => {
             return new CommonTabItem_1.CommonTabItem
         }, this.zKd = () => {
@@ -153,7 +156,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
                 r = this.GetItem(4);
             if (i) {
                 let e = i.TabPanelType;
-                switch (Platform_1.Platform.IsPcPlatform() ? CloudGameManager_1.CloudGameManager.IsCloudGame ? Info_1.Info.IsInGamepad() ? e = i.PsTabPanelType : Info_1.Info.IsMobileInputModel() ? e = i.TabPanelType : Info_1.Info.IsPcInputModel() && (e = i.PcTabPanelType) : e = i.PcTabPanelType : (Platform_1.Platform.IsPs5Platform() || Platform_1.Platform.IsMobilePlatform() && Info_1.Info.IsInGamepad()) && (e = i.PsTabPanelType), 2 === t ? this.FUg?.SetUiActive(!0) : this.FUg?.SetUiActive(!1), e) {
+                switch (Platform_1.Platform.IsPcPlatform() ? CloudGameManager_1.CloudGameManager.IsCloudGame ? Info_1.Info.IsInGamepad() ? e = i.PsTabPanelType : Info_1.Info.IsMobileInputModel() ? e = i.TabPanelType : Info_1.Info.IsPcInputModel() && (e = i.PcTabPanelType) : e = i.PcTabPanelType : (Platform_1.Platform.IsPs5Platform() || Platform_1.Platform.IsMobilePlatform() && Info_1.Info.IsInGamepad()) && (e = i.PsTabPanelType), 2 === t ? this.$Ug?.SetUiActive(!0) : this.$Ug?.SetUiActive(!1), e) {
                     case 1:
                         this.Qwi(), n.SetUIActive(!0), r.SetUIActive(!1);
                         break;
@@ -194,7 +197,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        Platform_1.Platform.IsCloudGame() || Platform_1.Platform.IsPs5Platform() ? this.GetItem(9)?.SetUIActive(!1) : (this.FUg = new ButtonItem_1.ButtonItem(this.GetItem(9)), this.FUg.SetFunction(this.OCg), this.X6d()), this.Ivt.SelectToggleByIndex(0, !0), this.GetButton(6)?.RootUIComp.SetUIActive(Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad())
+        Platform_1.Platform.IsCloudGame() || Platform_1.Platform.IsPs5Platform() ? this.GetItem(9)?.SetUIActive(!1) : (this.$Ug = new ButtonItem_1.ButtonItem(this.GetItem(9)), this.$Ug.SetFunction(this.PCg), this.X6d()), this.Ivt.SelectToggleByIndex(0, !0), this.GetButton(6)?.RootUIComp.SetUIActive(Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad())
     }
     OnBeforeDestroy() {
         this.Ivt && (this.Ivt.Destroy(), this.Ivt = void 0), this.Nwi && this.Nwi.Clear(), this.bwi && (this.bwi.length = 0), this.xqe && (this.xqe.ClearChildren(), this.xqe = void 0), this.qwi && (this.qwi = void 0);
@@ -211,8 +214,8 @@ class MenuView extends UiViewBase_1.UiViewBase {
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDropDownListVisibleChanged, this.Lja), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, this.kwi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshMenuSetting, this.JBi), (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ConfigLoadChange, this.Vwi), UE.GameUserSettings.GetGameUserSettings()?.OnGameUserSettingsUINeedsUpdate.Remove(GameSettingsController_1.GameSettingsController.OnGameUserSettingsUINeedsUpdate)
     }
-    NUg(e) {
-        this.FUg && (this.FUg.SetEnableClick(e), this.FUg.SetLocalTextNew(e ? "ImageSetting_ApplyRec" : "ImageSetting_AppledRec"))
+    WUg(e) {
+        this.$Ug && (this.$Ug.SetEnableClick(e), this.$Ug.SetLocalTextNew(e ? "ImageSetting_ApplyRec" : "ImageSetting_AppledRec"))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var t;

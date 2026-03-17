@@ -8,7 +8,7 @@ const UE = require("ue"),
     UiManager_1 = require("../../../../../../Ui/UiManager");
 class SpringManorUnlockView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.kQ_ = !1, this._at = 0, this.tEt = CommonParamById_1.configCommonParamById.GetIntConfig("SpringManorLevelDisplayTime"), this.hwg = void 0, this.nqe = () => {
+        super(...arguments), this.kQ_ = !1, this._at = 0, this.tEt = CommonParamById_1.configCommonParamById.GetIntConfig("SpringManorLevelDisplayTime"), this._wg = void 0, this.nqe = () => {
             UiManager_1.UiManager.OpenView("Spring26AtmosphereLevelView")
         }
     }
@@ -23,10 +23,10 @@ class SpringManorUnlockView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this._at = this.tEt, this.hwg = this.GetSprite(1)
+        this._at = this.tEt, this._wg = this.GetSprite(1)
     }
     OnTick(i) {
-        this.hwg?.SetFillAmount(this._at / this.tEt), this._at <= 0 ? this.kQ_ || (this.CloseMe(), this.kQ_ = !0) : this._at -= i
+        this._wg?.SetFillAmount(this._at / this.tEt), this._at <= 0 ? this.kQ_ || (this.CloseMe(), this.kQ_ = !0) : this._at -= i
     }
 }
 exports.SpringManorUnlockView = SpringManorUnlockView;

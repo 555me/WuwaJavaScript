@@ -27,9 +27,9 @@ class MotorFightSummaryAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), MotorFightDefine_1.motorFightAttrShowTypeToName[e]);
         let o = void 0;
         var i, l, s;
-        0 === e ? o = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity : 1 === e && (s = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel, o = s.MotorcycleKscEntity), o ? (s = o.GetSkillComp()?.AttrSet_?.Attrs_) ? (this.BLg(s), 0 === e ? (l = s.Get(220) ?? 1, i = s.Get(221) ?? 0, l = Math.ceil(l * (1 + i * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND)), this.GetText(2)?.SetText(l.toString())) : (i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightAttrShowById(WINGMAN_ATTACK_SPEED_ID), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Name), l = (s.Get(i.AttriId) ?? 0) * i.Ratio * RoleDefine_1.MUL_RATIO, s = i.IsNeedPercentSign ? "%" : "", this.GetText(2)?.SetText(l + s))) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "实体属性不存在", ["type", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "实体不存在", ["type", e])
+        0 === e ? o = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity : 1 === e && (s = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel, o = s.MotorcycleKscEntity), o ? (s = o.GetSkillComp()?.AttrSet_?.Attrs_) ? (this.FLg(s), 0 === e ? (l = s.Get(220) ?? 1, i = s.Get(221) ?? 0, l = Math.ceil(l * (1 + i * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND)), this.GetText(2)?.SetText(l.toString())) : (i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightAttrShowById(WINGMAN_ATTACK_SPEED_ID), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Name), l = (s.Get(i.AttriId) ?? 0) * i.Ratio * RoleDefine_1.MUL_RATIO, s = i.IsNeedPercentSign ? "%" : "", this.GetText(2)?.SetText(l + s))) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "实体属性不存在", ["type", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "实体不存在", ["type", e])
     }
-    BLg(e) {
+    FLg(e) {
         var r = e.Get(7) ?? 1,
             t = e.Get(11) ?? 0,
             r = Math.ceil(r * (1 + t * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND)),

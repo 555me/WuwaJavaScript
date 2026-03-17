@@ -13,7 +13,7 @@ const UE = require("ue"),
     roundBgDefine = ["/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityMowingTower/MowingTower30/SP_RoundNumBg.SP_RoundNumBg", "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityMowingTower/MowingTower30/SP_RoundNumBgYellow.SP_RoundNumBgYellow", "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityMowingTower/MowingTower30/SP_RoundNumBgRed.SP_RoundNumBgRed"];
 class WheelTowerBossItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.vrf = 0, this.WYl = void 0, this.yRf = void 0, this.It_ = void 0, this.ije = () => {
+        super(...arguments), this.vrf = 0, this.WYl = void 0, this.SRf = void 0, this.It_ = void 0, this.ije = () => {
             this.WYl?.(this.GridIndex, this.vrf)
         }
     }
@@ -44,7 +44,7 @@ class WheelTowerBossItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetItem(3)?.SetUIActive(!1)
     }
     OnBeforeDestroy() {
-        this.SRf()
+        this.MRf()
     }
     Refresh(e, i, t) {
         if (this.nOe(e, t), void 0 !== e.StartPercent) {
@@ -53,28 +53,28 @@ class WheelTowerBossItem extends GridProxyAbstract_1.GridProxyAbstract {
                 o = e.BossInfo.HpPercentage / 100;
             s.SetFillAmount(r);
             let i = 0;
-            this.SRf(), this.yRf = TimerSystem_1.GameplayTimerSystem.Forever(e => {
-                i = MathUtils_1.MathUtils.Clamp(i + e * HP_BAR_ANIMATION_SPEED_MULTIPLE / MS_PER_SEC, 0, 1), s.SetFillAmount(MathUtils_1.MathUtils.Lerp(r, o, i)), 1 <= i && this.SRf()
+            this.MRf(), this.SRf = TimerSystem_1.GameplayTimerSystem.Forever(e => {
+                i = MathUtils_1.MathUtils.Clamp(i + e * HP_BAR_ANIMATION_SPEED_MULTIPLE / MS_PER_SEC, 0, 1), s.SetFillAmount(MathUtils_1.MathUtils.Lerp(r, o, i)), 1 <= i && this.MRf()
             }, TimerSystem_1.MIN_TIME)
         }
     }
-    SRf() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.yRf) && TimerSystem_1.GameplayTimerSystem.Remove(this.yRf)
+    MRf() {
+        TimerSystem_1.GameplayTimerSystem.Has(this.SRf) && TimerSystem_1.GameplayTimerSystem.Remove(this.SRf)
     }
     nOe(e, i) {
         var e = e.BossInfo,
             t = (this.vrf = e.WaveConfigId, ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e.WaveConfigId)),
-            i = (this.GetText(2)?.ShowTextNew(t.Name), this.PMf(i + 1), this.SetTextureShowUntilLoaded(t.Icon, this.GetTexture(7)), e.HpPercentage),
+            i = (this.GetText(2)?.ShowTextNew(t.Name), this.HMf(i + 1), this.SetTextureShowUntilLoaded(t.Icon, this.GetTexture(7)), e.HpPercentage),
             i = (this.GetText(5)?.SetText(i + "%"), this.GetSprite(4)?.SetFillAmount(i / 100), e.HpPercentage <= 0),
             i = (this.SetFinished(i), this.GetItem(8)?.SetUIActive(!1), this.It_?.Refresh(t.TagIdList[0]), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode);
-        this.GetItem(10)?.SetUIActive(i), i && (this.GetText(12)?.SetText("R" + e.Round), this.Z9f(e.Round))
+        this.GetItem(10)?.SetUIActive(i), i && (this.GetText(12)?.SetText("R" + e.Round), this.eHf(e.Round))
     }
-    Z9f(e) {
+    eHf(e) {
         e -= 1;
         let i = void 0;
         i = e < roundBgDefine.length ? roundBgDefine[e] : roundBgDefine[roundBgDefine.length - 1], this.SetSpriteByPath(i, this.GetSprite(11), !1)
     }
-    PMf(e) {
+    HMf(e) {
         this.GetText(1)?.SetText(e.toString())
     }
     SetFinished(e) {

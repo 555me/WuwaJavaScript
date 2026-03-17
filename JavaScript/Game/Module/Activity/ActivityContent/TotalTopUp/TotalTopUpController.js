@@ -18,28 +18,28 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     TotalTopUpView_1 = require("./View/TotalTopUpView");
 class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.M9g = e => {
+        super(...arguments), this.nXg = e => {
             "PayShopRootView" === e && (e = this.GetSingleActivityData()) && (e.HasRequestedScoreInfo = !1, TotalTopUpDefine_1.TotalTopUpUtil.Debug("商店界面关闭，重置积分信息请求状态"))
-        }, this.vxg = e => {
+        }, this.aBg = e => {
             var t;
-            TotalTopUpDefine_1.TotalTopUpUtil.Debug("收到Activity Info Notify"), e.dRf && (t = this.GetSingleActivityData()) && (t.InitData(e.dRf, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, t.Id ?? 0))
-        }, this.yxg = e => {
-            TotalTopUpDefine_1.TotalTopUpUtil.Debug("收到奖励通知", ["RewardId", e.pRf.map(e => e.s5n).join(",")]);
+            TotalTopUpDefine_1.TotalTopUpUtil.Debug("收到Activity Info Notify"), e.mRf && (t = this.GetSingleActivityData()) && (t.InitData(e.mRf, t.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, t.Id ?? 0))
+        }, this.hBg = e => {
+            TotalTopUpDefine_1.TotalTopUpUtil.Debug("收到奖励通知", ["RewardId", e.vRf.map(e => e.s5n).join(",")]);
             var t = this.GetSingleActivityData();
-            t && (t.UpdateReward(e.pRf), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, t.Id ?? 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id ?? 0))
+            t && (t.UpdateReward(e.vRf), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, t.Id ?? 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id ?? 0))
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(25169, this.vxg), Net_1.Net.Register(27806, this.yxg)
+        Net_1.Net.Register(25852, this.aBg), Net_1.Net.Register(19670, this.hBg)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(25169), Net_1.Net.UnRegister(27806)
+        Net_1.Net.UnRegister(25852), Net_1.Net.UnRegister(19670)
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnViewDone, this.M9g)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnViewDone, this.nXg)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnViewDone, this.M9g)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnViewDone, this.nXg)
     }
     GetSingleActivityData() {
         var e = Protocol_1.Aki.Protocol.uks.Proto_TotalTopUp,
@@ -60,21 +60,28 @@ class TotalTopUpController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnCreateActivityData(e) {
         var t = new TotalTopUpData_1.TotalTopUpData;
-        return e.dRf && t.InitData(e.dRf, e.s5n), t
+        return e.mRf && t.InitData(e.mRf, e.s5n), t
     }
     OnGetIsOpeningActivityRelativeView() {
         return !1
     }
     RequestClaim(t, e) {
         TotalTopUpDefine_1.TotalTopUpUtil.Debug("发送请求领取奖励");
-        var o = new Protocol_1.Aki.Protocol.uRf;
-        o.gRf = t, void 0 !== e && (o.N9n = [e]), Net_1.Net.Call(25196, o, e => {
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (TotalTopUpDefine_1.TotalTopUpUtil.Error("领取奖励失败", ["RewardId", t], ["ErrorCode", e?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 25196, []))
+        var o = new Protocol_1.Aki.Protocol.cRf;
+        o.CRf = t, void 0 !== e && (o.N9n = [e]), Net_1.Net.Call(21516, o, e => {
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (TotalTopUpDefine_1.TotalTopUpUtil.Error("领取奖励失败", ["RewardId", t], ["ErrorCode", e?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 21516, []))
         })
     }
-    async RequestScoreInfoAsync() {
-        var e, t, o = this.GetSingleActivityData();
-        o && !o.HasRequestedScoreInfo && (e = o.Id, TotalTopUpDefine_1.TotalTopUpUtil.Debug("发送请求更新积分信息"), (t = new Protocol_1.Aki.Protocol.aRf).w6n = e, (t = await Net_1.Net.CallAsync(24207, t)) && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? o.UpdateGoodsScore(t.OUs ?? []) : (TotalTopUpDefine_1.TotalTopUpUtil.Error("请求积分信息失败", ["ActivityId", e], ["ErrorCode", t?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(t?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 24207, [])))
+    async RequestScoreInfoAsync(e = 0) {
+        var t = this.GetSingleActivityData();
+        if (t && !t.HasRequestedScoreInfo) {
+            var o = t.Id,
+                r = (TotalTopUpDefine_1.TotalTopUpUtil.Debug("发送请求更新积分信息"), new Protocol_1.Aki.Protocol.hRf),
+                r = (r.w6n = o, await Net_1.Net.CallAsync(21784, r, e));
+            if (!r || r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return TotalTopUpDefine_1.TotalTopUpUtil.Error("请求积分信息失败", ["ActivityId", o], ["ErrorCode", r?.Q4n]), ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r?.Q4n ?? Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError, 21784, []), !1;
+            t.UpdateGoodsScore(r.OUs ?? [])
+        }
+        return !0
     }
     GetGoodsScore(e) {
         var t = this.GetSingleActivityData();

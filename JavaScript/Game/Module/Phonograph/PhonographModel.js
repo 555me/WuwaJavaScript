@@ -9,11 +9,11 @@ const AudioSystem_1 = require("../../../Core/Audio/AudioSystem"),
     CommonDefine_1 = require("../../../Core/Define/CommonDefine");
 class PhonographModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CurrentPlayMusicId = 0, this.CurrentSelectMusicId = 0, this.CurrentPlayActorEntityId = 0, this.IsGlobal = !1, this.CurrentPlayMusicTime = 0, this.CurrentPlayMusicTotalTime = 0, this.UnlockMusicIds = [], this.NewMusicIds = [], this.GlobalMusicId = 0, this.CurrentMusicHandleId = 0, this.RecordMusicIdMap = new Map, this.Gn_ = new Map, this.QQf = new Set
+        super(...arguments), this.CurrentPlayMusicId = 0, this.CurrentSelectMusicId = 0, this.CurrentPlayActorEntityId = 0, this.IsGlobal = !1, this.CurrentPlayMusicTime = 0, this.CurrentPlayMusicTotalTime = 0, this.UnlockMusicIds = [], this.NewMusicIds = [], this.GlobalMusicId = 0, this.CurrentMusicHandleId = 0, this.RecordMusicIdMap = new Map, this.Gn_ = new Map, this.KQf = new Set
     }
     OnInit() {
         var e = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicList();
-        return e && e.forEach(e => this.QQf.add(e.ItemId)), !0
+        return e && e.forEach(e => this.KQf.add(e.ItemId)), !0
     }
     set RecordMusicId(e) {
         this.RecordMusicIdMap.set(this.CurrentPlayActorEntityId, e)
@@ -74,7 +74,7 @@ class PhonographModel extends ModelBase_1.ModelBase {
         const t = [];
         var e = ModelManager_1.ModelManager.InventoryModel.GetCommonItemByItemType(60004);
         return e ? (e.forEach(e => {
-            this.QQf.has(e.GetConfigId()) && t.push(e.GetConfigId())
+            this.KQf.has(e.GetConfigId()) && t.push(e.GetConfigId())
         }), t) : []
     }
 }

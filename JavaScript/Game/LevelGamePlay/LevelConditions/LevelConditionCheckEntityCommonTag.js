@@ -16,7 +16,7 @@ class LevelConditionCheckEntityCommonTag extends LevelGeneralBase_1.LevelConditi
         for (const i of e) {
             var o = i.Entity.GetComponent(0);
             if (o.GetPbDataId() === n)
-                if (!i.Entity.GetComponent(208)?.ContainsTagByName(a)) return !1
+                if (!i.Entity.GetComponent(209)?.ContainsTagByName(a)) return !1
         }
         return !0
     }
@@ -24,7 +24,7 @@ class LevelConditionCheckEntityCommonTag extends LevelGeneralBase_1.LevelConditi
         if (!e) return !1;
         let t = !1;
         var n = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e.EntityId);
-        return n && (n = EntitySystem_1.EntitySystem.GetComponent(n.Id, 208)) && (t = n.HasTag(e.TagId)), e.IsContain ? t : !t
+        return n && (n = EntitySystem_1.EntitySystem.GetComponent(n.Id, 209)) && (t = n.HasTag(e.TagId)), e.IsContain ? t : !t
     }
 }
 exports.LevelConditionCheckEntityCommonTag = LevelConditionCheckEntityCommonTag;

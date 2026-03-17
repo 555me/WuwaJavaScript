@@ -39,12 +39,12 @@ class BindBuffToTeam extends ExtraEffectBase_1.BuffEffect {
             if (this.PendingBuff) {
                 var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(this.mXu);
                 for (const r of e) {
-                    var t = r.Entity?.GetComponent(222);
+                    var t = r.Entity?.GetComponent(223);
                     if (t && !this.WQo.includes(r.Id))
                         for (const f of this.jQo) t.AddIterativeBuff(f, this.PendingBuff, void 0, !1, this.aFl)
                 }
                 for (const n of this.WQo) {
-                    var s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(n)?.Entity?.GetComponent(222);
+                    var s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(n)?.Entity?.GetComponent(223);
                     if (s && !e.some(e => e.Id === n))
                         for (const h of this.jQo) {
                             var i = CharacterBuffController_1.default.GetBuffDefinition(h)?.DefaultStackCount ?? -1;
@@ -66,7 +66,7 @@ class BindBuffToTeam extends ExtraEffectBase_1.BuffEffect {
         if (this.OwnerBuffComponent?.HasBuffAuthority()) {
             EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi);
             for (const s of this.WQo) {
-                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)?.Entity?.GetComponent(222);
+                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)?.Entity?.GetComponent(223);
                 if (e)
                     for (const i of this.jQo) {
                         var t = CharacterBuffController_1.default.GetBuffDefinition(i)?.DefaultStackCount ?? -1;

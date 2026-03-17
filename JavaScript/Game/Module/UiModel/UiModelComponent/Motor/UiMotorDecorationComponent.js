@@ -16,40 +16,40 @@ const SkeletalObserverManager_1 = require("../../../SkeletalObserver/SkeletalObs
     UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiMotorDecorationComponent = class UiMotorDecorationComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this._Gg = new Map
+        super(...arguments), this.HGg = new Map
     }
     OnEnd() {
         this.RemoveAllDecorationHandle()
     }
     GetDecorationHandle(e, o) {
-        e = this._Gg.get(e);
+        e = this.HGg.get(e);
         if (e) return e.get(o)
     }
     RemoveAllDecorationHandle() {
-        for (const e of this._Gg.values())
+        for (const e of this.HGg.values())
             for (const o of e.values()) SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(o);
-        this._Gg.clear()
+        this.HGg.clear()
     }
     RemoveDecorationHandle(e, o) {
-        var t = this._Gg.get(e);
+        var t = this.HGg.get(e);
         if (t)
             if (void 0 !== o) {
                 var r = t.get(o);
                 void 0 !== r && SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(r), t.delete(o)
             } else {
                 for (const n of t.values()) SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(n);
-                this._Gg.delete(e)
+                this.HGg.delete(e)
             }
     }
     AddDecorationHandle(e, o) {
         var t = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(19);
-        let r = this._Gg.get(e);
-        return (r = r || new Map).set(o, t), this._Gg.set(e, r), t
+        let r = this.HGg.get(e);
+        return (r = r || new Map).set(o, t), this.HGg.set(e, r), t
     }
     ShowAllDecoration(e) {
-        for (const o of this._Gg.values())
+        for (const o of this.HGg.values())
             for (const t of o.values()) t && t.Model && UiModelUtil_1.UiModelUtil.SetVisible(t.Model, e)
     }
 };
-UiMotorDecorationComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(37)], UiMotorDecorationComponent), exports.UiMotorDecorationComponent = UiMotorDecorationComponent;
+UiMotorDecorationComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(39)], UiMotorDecorationComponent), exports.UiMotorDecorationComponent = UiMotorDecorationComponent;
 //# sourceMappingURL=UiMotorDecorationComponent.js.map

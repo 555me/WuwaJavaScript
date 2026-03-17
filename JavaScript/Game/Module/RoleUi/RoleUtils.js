@@ -40,7 +40,7 @@ class RoleUtils {
     static HasMultiTrialRole(t, e, l = void 0) {
         var i = e.findIndex(e => e === t);
         if (-1 === i) {
-            i = RoleUtils.pZf(t, e, l);
+            i = RoleUtils.vZf(t, e, l);
             if (RoleUtils.IsSpecialTrialRole(t))
                 for (const r of i)
                     if (r !== t && RoleUtils.IsSpecialTrialRole(r)) return !0
@@ -50,11 +50,11 @@ class RoleUtils {
     static HasSameRole(t, e, l = void 0) {
         var i = e.findIndex(e => e === t);
         if (-1 === i)
-            for (const r of RoleUtils.pZf(t, e, l))
+            for (const r of RoleUtils.vZf(t, e, l))
                 if (t !== r && RoleUtils.GetRoleRealId(t) === RoleUtils.GetRoleRealId(r)) return !0;
         return !1
     }
-    static pZf(e, t, l) {
+    static vZf(e, t, l) {
         return void 0 === l || l < 0 || l >= t.length || ((t = [...t])[l] = e), t
     }
 }

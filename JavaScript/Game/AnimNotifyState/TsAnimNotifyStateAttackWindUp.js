@@ -21,7 +21,7 @@ class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState {
         if (!s?.Valid) return !1;
         var a = s.Entity,
             n = a.GetComponent(66),
-            c = a.GetComponent(222);
+            c = a.GetComponent(223);
         if (!n?.Valid) return !1;
         c = c?.CreateAnimNotifyContent(i.GetName(), this.exportIndex), n.SetWindupAttackInfo(this.Info, c ?? 0n), n.SetCounterAttackEndTime(f), i = this.Info.Effect;
         if (ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(i)) {

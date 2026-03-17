@@ -19,15 +19,15 @@ const puerts_1 = require("puerts"),
     MAX_POS_OFFSET = 500;
 class SunSpiritLauncherHintView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.G0f = void 0, this.F0f = void 0, this.$pt = void 0, this.U0f = () => {
-            this.N0f(this.q0f())
+        super(...arguments), this.eCf = void 0, this.tCf = void 0, this.$pt = void 0, this.K0f = () => {
+            this.iCf(this.J0f())
         }, this.vK1 = t => {
-            "Start" === t ? this.aDg(!0) : "Close" === t && this.SetUiActive(!1)
-        }, this.V0f = () => {
-            this.D0f()
-        }, this.P0f = () => {
-            this.D0f()
-        }, this.k0f = (0, puerts_1.$ref)(void 0), this.peg = Vector2D_1.Vector2D.Create(), this.Hzu = Vector2D_1.Vector2D.Create(), this.Lz = Vector_1.Vector.Create()
+            "Start" === t ? this.dDg(!0) : "Close" === t && this.SetUiActive(!1)
+        }, this.rCf = () => {
+            this.Q0f()
+        }, this.$0f = () => {
+            this.Q0f()
+        }, this.z0f = (0, puerts_1.$ref)(void 0), this.veg = Vector2D_1.Vector2D.Create(), this.Hzu = Vector2D_1.Vector2D.Create(), this.Lz = Vector_1.Vector.Create()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,58 +43,58 @@ class SunSpiritLauncherHintView extends UiPanelBase_1.UiPanelBase {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.BindOnEndSequenceEvent(this.vK1), this.GetText(0)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!1), this.GetText(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1), this.GetText(5)?.SetUIActive(!1), this.SetUiActive(!1), this.Ore()
     }
     OnBeforeDestroy() {
-        this.H0f(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.kre()
+        this.oCf(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.kre()
     }
     Ore() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, this.U0f) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, this.U0f), this.N0f(this.q0f())
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, this.K0f) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, this.K0f), this.iCf(this.J0f())
     }
     kre() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, this.U0f) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, this.U0f)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, this.K0f) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSunSpiritLauncherWatchSelectedChanged, this.K0f)
     }
     Tick(t) {
-        this.x0f(), this.Swr(t)
+        this.X0f(), this.Swr(t)
     }
-    hDg() {
+    mDg() {
         this.SetUiActive(!0), this.$pt ? this.$pt.IsSequenceFinish("Start") && this.$pt.PlaySequence("Start") : this.vK1("Start")
     }
-    lDg() {
-        this.$pt ? this.$pt.IsSequenceFinish("Close") && (this.aDg(!1), this.$pt.PlaySequence("Close")) : this.vK1("Close")
+    fDg() {
+        this.$pt ? this.$pt.IsSequenceFinish("Close") && (this.dDg(!1), this.$pt.PlaySequence("Close")) : this.vK1("Close")
     }
-    aDg(t) {
+    dDg(t) {
         this.$pt && (this.$pt.IsSequenceFinish("Loop") ? t && this.$pt.PlaySequence("Loop") : t || this.$pt.StopSequenceByKey("Loop"))
     }
-    q0f() {
+    J0f() {
         var t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
         if (t?.Valid) return t?.GetComponent(107)?.GetSunSpiritLauncherUiTarget()
     }
-    N0f(t) {
-        t !== this.G0f && (this.H0f(), t && this.j0f(t), this.x0f(), this.D0f())
+    iCf(t) {
+        t !== this.eCf && (this.oCf(), t && this.nCf(t), this.X0f(), this.Q0f())
     }
-    H0f() {
-        this.F0f && EventSystem_1.EventSystem.HasWithTarget(this.F0f.Entity, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged, this.V0f) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, this.F0f.Entity, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged, this.V0f), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged, this.P0f) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged, this.P0f), this.G0f = void 0, this.F0f = void 0
+    oCf() {
+        this.tCf && EventSystem_1.EventSystem.HasWithTarget(this.tCf.Entity, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged, this.rCf) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, this.tCf.Entity, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged, this.rCf), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged, this.$0f) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged, this.$0f), this.eCf = void 0, this.tCf = void 0
     }
-    j0f(t) {
-        t && t.GetTargetGear() && (this.G0f = t, this.F0f = t.GetTargetGear(), EventSystem_1.EventSystem.HasWithTarget(this.F0f.Entity, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged, this.V0f) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.F0f.Entity, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged, this.V0f), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged, this.P0f) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged, this.P0f))
+    nCf(t) {
+        t && t.GetTargetGear() && (this.eCf = t, this.tCf = t.GetTargetGear(), EventSystem_1.EventSystem.HasWithTarget(this.tCf.Entity, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged, this.rCf) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.tCf.Entity, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged, this.rCf), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged, this.$0f) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged, this.$0f))
     }
-    x0f() {
-        this.G0f ? this.RootItem && !this.RootItem.IsUIActiveSelf() && (this.hDg(), this.D0f()) : this.RootItem?.IsUIActiveSelf() && this.lDg()
+    X0f() {
+        this.eCf ? this.RootItem && !this.RootItem.IsUIActiveSelf() && (this.mDg(), this.Q0f()) : this.RootItem?.IsUIActiveSelf() && this.fDg()
     }
-    $0f() {
+    sCf() {
         this.GetItem(2)?.SetUIActive(!1), this.GetText(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!0), this.GetText(5)?.SetUIActive(!0)
     }
-    W0f() {
+    aCf() {
         this.GetItem(4)?.SetUIActive(!1), this.GetText(5)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!0), this.GetText(3)?.SetUIActive(!0)
     }
-    D0f() {
+    Q0f() {
         var t;
-        this.G0f && (t = this.G0f.GetNumOfNeededSunSpirit(), this.G0f.GetNumOfSunSpiritRelatedToLauncher(!0, !0, !0, !0) < t ? this.W0f() : this.$0f(), this.O0f(t), this.Swr(0))
+        this.eCf && (t = this.eCf.GetNumOfNeededSunSpirit(), this.eCf.GetNumOfSunSpiritRelatedToLauncher(!0, !0, !0, !0) < t ? this.aCf() : this.sCf(), this.Z0f(t), this.Swr(0))
     }
-    O0f(t) {
+    Z0f(t) {
         this.GetText(5)?.SetText(t.toString(), !0), this.GetText(3)?.SetText(t.toString(), !0)
     }
     Swr(t) {
         var e, i, s, h;
-        this.G0f?.GetHintViewLocation(this.Lz) && (e = this.Lz, h = Global_1.Global.CharacterController) && (s = ModelManager_1.ModelManager.BattleUiModel) && (i = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig()) && UE.GameplayStatics.D_ProjectWorldToScreen(h, e.ToUeVector(), this.k0f) && (this.peg.FromUeVector2D((0, puerts_1.$unref)(this.k0f)), this.peg.MultiplyEqual(s.ScreenPositionScale).AdditionEqual(s.ScreenPositionOffset), this.peg.Y *= -1, this.peg.AdditionEqual(i.LauncherHintUiAnchorOffset), this.RootItem) && (this.Hzu.FromUeVector2D(this.RootItem.GetAnchorOffset()), h = this.peg.X - this.Hzu.X, e = this.peg.Y - this.Hzu.Y, Math.abs(h) < MIN_DELTA_OFFSET && Math.abs(e) < MIN_DELTA_OFFSET || (t && !i.LauncherHintUiPosLerpSpeed.IsNearlyZero() && Math.abs(h) <= MAX_POS_OFFSET && Math.abs(e) <= MAX_POS_OFFSET ? (s = i.LauncherHintUiPosLerpSpeed.X * CommonDefine_1.MILLIONSECOND_PER_SECOND, i = i.LauncherHintUiPosLerpSpeed.Y * CommonDefine_1.MILLIONSECOND_PER_SECOND, t = t > MAX_DELTA_TIME ? MAX_DELTA_TIME : t, s = MathUtils_1.MathUtils.Clamp(Math.abs(s * t / h), 0, 1), h = MathUtils_1.MathUtils.Clamp(Math.abs(i * t / e), 0, 1), this.Hzu.X = MathUtils_1.MathUtils.Lerp(this.Hzu.X, this.peg.X, s), this.Hzu.Y = MathUtils_1.MathUtils.Lerp(this.Hzu.Y, this.peg.Y, h)) : this.Hzu.DeepCopy(this.peg), this.RootItem?.SetAnchorOffset(this.Hzu.ToUeVector2D())))
+        this.eCf?.GetHintViewLocation(this.Lz) && (e = this.Lz, h = Global_1.Global.CharacterController) && (s = ModelManager_1.ModelManager.BattleUiModel) && (i = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig()) && UE.GameplayStatics.D_ProjectWorldToScreen(h, e.ToUeVector(), this.z0f) && (this.veg.FromUeVector2D((0, puerts_1.$unref)(this.z0f)), this.veg.MultiplyEqual(s.ScreenPositionScale).AdditionEqual(s.ScreenPositionOffset), this.veg.Y *= -1, this.veg.AdditionEqual(i.LauncherHintUiAnchorOffset), this.RootItem) && (this.Hzu.FromUeVector2D(this.RootItem.GetAnchorOffset()), h = this.veg.X - this.Hzu.X, e = this.veg.Y - this.Hzu.Y, Math.abs(h) < MIN_DELTA_OFFSET && Math.abs(e) < MIN_DELTA_OFFSET || (t && !i.LauncherHintUiPosLerpSpeed.IsNearlyZero() && Math.abs(h) <= MAX_POS_OFFSET && Math.abs(e) <= MAX_POS_OFFSET ? (s = i.LauncherHintUiPosLerpSpeed.X * CommonDefine_1.MILLIONSECOND_PER_SECOND, i = i.LauncherHintUiPosLerpSpeed.Y * CommonDefine_1.MILLIONSECOND_PER_SECOND, t = t > MAX_DELTA_TIME ? MAX_DELTA_TIME : t, s = MathUtils_1.MathUtils.Clamp(Math.abs(s * t / h), 0, 1), h = MathUtils_1.MathUtils.Clamp(Math.abs(i * t / e), 0, 1), this.Hzu.X = MathUtils_1.MathUtils.Lerp(this.Hzu.X, this.veg.X, s), this.Hzu.Y = MathUtils_1.MathUtils.Lerp(this.Hzu.Y, this.veg.Y, h)) : this.Hzu.DeepCopy(this.veg), this.RootItem?.SetAnchorOffset(this.Hzu.ToUeVector2D())))
     }
 }
 exports.SunSpiritLauncherHintView = SunSpiritLauncherHintView;

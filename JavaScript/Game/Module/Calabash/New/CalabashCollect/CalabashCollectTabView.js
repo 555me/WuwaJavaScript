@@ -31,10 +31,10 @@ const UE = require("ue"),
     CalabashCollectGridItem_1 = require("./CalabashCollectGridItem");
 class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.vpt = void 0, this.Mpt = void 0, this.Ept = void 0, this.Spt = void 0, this.ypt = void 0, this.Ipt = void 0, this.Tpt = void 0, this.Dpt = 0, this.Rpt = 0, this.Upt = ResourceSystem_1.ResourceSystem.InvalidId, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.Apt = !1, this.SPe = void 0, this.h7g = 0, this.l7g = !1, this.Ppt = () => {
+        super(...arguments), this.vpt = void 0, this.Mpt = void 0, this.Ept = void 0, this.Spt = void 0, this.ypt = void 0, this.Ipt = void 0, this.Tpt = void 0, this.Dpt = 0, this.Rpt = 0, this.Upt = ResourceSystem_1.ResourceSystem.InvalidId, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.Apt = !1, this.SPe = void 0, this.Cjg = 0, this.pjg = !1, this.Ppt = () => {
             ModelManager_1.ModelManager.CalabashModel.GetIfSimpleState() ? this.Ept.PlayDetailShowSequence() : this.Ept.PlayDetailHideSequence()
         }, this.xpt = () => {
-            this.l7g ? UiManager_1.UiManager.CloseView("CalabashRootView") : this.wpt()
+            this.pjg ? UiManager_1.UiManager.CloseView("CalabashRootView") : this.wpt()
         }, this.w7 = () => {
             var e = new CalabashCollectGridItem_1.CalabashCollectGridItem;
             return e.OnToggleClick = this.N8e, e.CanToggleChange = this.Bpt, e
@@ -99,10 +99,10 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
         var e;
         this.Apt = !1, this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.Ipt = new VisionCameraInputItem_1.VisionCameraInputItem, await this.Ipt.OnlyCreateByActorAsync(this.GetItem(7).GetOwner()), this.AddChild(this.Ipt), this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.w7, !0), this.Tpt = new RoleModelLoadingItem_1.RoleModelLoadingItem, await this.Tpt.CreateThenShowByResourceIdAsync("UiItem_Loading_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop)).finally(() => {
             this.Tpt.SetLoadingActive(!1)
-        }), this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(2), this.qpt), this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(3), this.qpt), void 0 !== this.ExtraParams && (e = this.ExtraParams, this.Dpt = e.MonsterId, this.l7g = e.OnlyShow ?? !1, this.l7g) && (this.h7g = e.MonsterId), this.Vpt(), this.Ept = new CalabashCollectDetailItem_1.CalabashCollectDetailItem, this.Ept.OnLookOverBtnClick = this.Npt, this.Ept.OnMonsterSkinBtnClickCallBack = this.Opt, await this.Ept.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
+        }), this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(2), this.qpt), this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(3), this.qpt), void 0 !== this.ExtraParams && (e = this.ExtraParams, this.Dpt = e.MonsterId, this.pjg = e.OnlyShow ?? !1, this.pjg) && (this.Cjg = e.MonsterId), this.Vpt(), this.Ept = new CalabashCollectDetailItem_1.CalabashCollectDetailItem, this.Ept.OnLookOverBtnClick = this.Npt, this.Ept.OnMonsterSkinBtnClickCallBack = this.Opt, await this.Ept.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
     OnStart() {
-        this.l7g && this.eWg()
+        this.pjg && this.QdC()
     }
     OnBeforeShow() {
         this.vpt.UpdateData(15, ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardSortData());
@@ -119,9 +119,9 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
     bpt() {
         var e = this.Spt.GetSelectedGridIndex(),
             e = this.ypt[e];
-        this.Ept.Update(e), this.Rpt = e.DevelopRewardData.MonsterId, this.kpt(), this.l7g ? (this.Rpt = this.h7g, this.U$l(!0, !1), this.Fpt(), this.eWg(), this.Npt(!0), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "CalabashCollectOnlyShow")) : (this.U$l(!1, !e.UnlockData), e.UnlockData && this.Fpt())
+        this.Ept.Update(e), this.Rpt = e.DevelopRewardData.MonsterId, this.kpt(), this.pjg ? (this.Rpt = this.Cjg, this.U$l(!0, !1), this.Fpt(), this.QdC(), this.Npt(!0), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "CalabashCollectOnlyShow")) : (this.U$l(!1, !e.UnlockData), e.UnlockData && this.Fpt())
     }
-    eWg() {
+    QdC() {
         (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer())?.StopPlayingSequence()
     }
     Fpt() {

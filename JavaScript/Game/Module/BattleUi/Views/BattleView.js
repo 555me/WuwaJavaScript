@@ -38,7 +38,7 @@ const UE = require("ue"),
     CHECK_DESTROY_TIME = 5e3;
 class BattleView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Vot = void 0, this.sza = void 0, this.aza = void 0, this.Hot = void 0, this.jot = void 0, this.gp1 = void 0, this.hza = !1, this.Wot = !1, this.Kot = new Map, this.Qot = [], this.Xot = new UE.Vector, this.Yot = void 0, this.Jot = !1, this.EEl = !1, this.iNu = void 0, this.Proxy = new BattleViewProxy_1.BattleViewProxy, this.zot = void 0, this.Zot = () => {
+        super(...arguments), this.Vot = void 0, this.vrC = void 0, this.sza = void 0, this.aza = void 0, this.Hot = void 0, this.jot = void 0, this.gp1 = void 0, this.hza = !1, this.Wot = !1, this.Kot = new Map, this.Qot = [], this.Xot = new UE.Vector, this.Yot = void 0, this.Jot = !1, this.EEl = !1, this.iNu = void 0, this.Proxy = new BattleViewProxy_1.BattleViewProxy, this.zot = void 0, this.Zot = () => {
             this.Proxy.HeadStatePanel.RefreshCurrentRole()
         }, this.ert = () => {
             var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
@@ -50,7 +50,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
         }, this.irt = () => {
             this.IsShow && this.SetActive(!0)
         }, this.Jpe = (t, e, i) => {
-            e?.Valid && (this.Proxy.HeadStatePanel.OnCreateEntity(e.Entity), this.Vot.OnCreateEntity(e.Entity))
+            e?.Valid && (this.Proxy.HeadStatePanel.OnCreateEntity(e.Entity), this.Vot.OnCreateEntity(e.Entity), this.vrC?.OnCreateEntity(e))
         }, this.zpe = (t, e) => {
             e?.Valid && (this.Proxy.HeadStatePanel.OnRemoveEntity(e.Entity), this.Vot.DestroyPartStateFromRole(e.Entity))
         }, this.FJe = t => {
@@ -126,8 +126,10 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
             return this.ort(5)?.GetGuideUiItemAndUiItemForShowEx(t)
         }, this.V0m = t => {
             return this.ort(5)?.GetGuideUiItemAndUiItemForShowEx(t)
-        }, this.BDg = t => {
+        }, this.NDg = t => {
             return this.ort(6)?.GetGuideUiItemAndUiItemForShowEx(t)
+        }, this.mMC = t => {
+            return this.ort(5)?.GetGuideUiItemAndUiItemForShowEx(t)
         }, this.Ula = new Map([
             ["Execution", this.Tla],
             ["Skill", this.Lla],
@@ -145,7 +147,9 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
             ["HonamiStoryPlayerLevel", this.F0m],
             ["HonamiStoryMapLevel", this.N0m],
             ["HonamiStoryLeaveBtn", this.V0m],
-            ["MotorMobile", this.BDg]
+            ["MotorMobile", this.NDg],
+            ["FlagChallengeBuff", this.mMC],
+            ["FlagChallengePause", this.mMC]
         ]), this.cah = (t, e, i, s) => {
             this.Hot?.RefreshFormationCooldownExternal(t, e, i, s), this.sza?.RefreshFormationCooldownExternal(t, e, i, s)
         }
@@ -172,7 +176,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.OpenParam = this.Proxy, this.Proxy.RegisterBattleView(this), await Promise.all([this.uza(), this.art(), this.hrt(0, BossStatePanel_1.BossStatePanel, !0, 13), this.hrt(5, TopPanel_1.TopPanel, !0, 43), this.hrt(4, BottomPanel_1.BottomPanel, !0, 11), this.hrt(1, MissionPanel_1.MissionPanel, !0, 5), this.hrt(6, CenterPanel_1.CenterPanel, !0, 43), this.hrt(7, ChatPanel_1.ChatPanel, !1, 6), this.hrt(8, FullScreenPanel_1.FullScreenPanel, !0, 23), this.hrt(9, PositionPanel_1.PositionPanel, !0, 43), this.hrt(11, ScorePanel_1.ScorePanel, !0, 24), this.xFc(), this.rNu(), this.qId()]), this.lrt(), this._rt(), this.iNu.Init(this.sza, this.Hot), this.Ore(), this.UiViewSequence.AddSequenceStartEvent("ShowView", this.irt), ModelManager_1.ModelManager.BattleUiModel.UpdateViewPortSize(), this.LEl()
+        this.OpenParam = this.Proxy, this.Proxy.RegisterBattleView(this), await Promise.all([this.uza(), this.art(), this.hrt(0, BossStatePanel_1.BossStatePanel, !0, 13), this.hrt(5, TopPanel_1.TopPanel, !0, 43), this.hrt(4, BottomPanel_1.BottomPanel, !0, 11), this.hrt(1, MissionPanel_1.MissionPanel, !0, 5), this.hrt(6, CenterPanel_1.CenterPanel, !0, 43), this.hrt(7, ChatPanel_1.ChatPanel, !1, 6), this.hrt(8, FullScreenPanel_1.FullScreenPanel, !0, 23), this.hrt(9, PositionPanel_1.PositionPanel, !0, 43), this.hrt(11, ScorePanel_1.ScorePanel, !0, 24), this.xFc(), this.rNu(), this.qId()]), this.lrt(), this._rt(), this.vrC = this.Kot.get(0), this.iNu.Init(this.sza, this.Hot), this.Ore(), this.UiViewSequence.AddSequenceStartEvent("ShowView", this.irt), ModelManager_1.ModelManager.BattleUiModel.UpdateViewPortSize(), this.LEl()
     }
     async xFc() {
         var t, e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();

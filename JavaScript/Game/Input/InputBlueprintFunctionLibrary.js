@@ -37,10 +37,10 @@ class InputBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(t)
     }
     static GetActionInputDistributeTag(t) {
-        return InputDistributeDefine_1.actionTagMap.get(t)
+        return ModelManager_1.ModelManager.InputDistributeModel?.GetActionInputDistributeTagName(t)
     }
     static GetAxisInputDistributeTag(t) {
-        return InputDistributeDefine_1.axisTagMap.get(t)
+        return ModelManager_1.ModelManager.InputDistributeModel?.GetAxisInputDistributeTagName(t)
     }
     static GetAllInputDistributeTag() {
         var t = UE.NewArray(UE.BuiltinString);

@@ -8,7 +8,7 @@ const IComponent_1 = require("../../../../../../../UniverseEditor/Interface/ICom
     IFollow_1 = require("./IFollow");
 class FollowUtils {
     static GetPlayerFollowHandler(o, l) {
-        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(237)?.GetOrCreateHandler(l)
+        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(238)?.GetOrCreateHandler(l)
     }
     static GetPlayerFollowShooter(o) {
         return FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.FollowShooter)?.GetFollowShooter()
@@ -32,7 +32,17 @@ class FollowUtils {
             } return !1
     }
     static IsFollowShooter(o) {
-        return o.Entity ? !!o.Entity?.GetComponent(235) : !!(o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o.PbDataId)) && !!(0, IComponent_1.getComponent)(o.ComponentsData, "FollowShooterComponent")
+        return o.Entity ? !!o.Entity?.GetComponent(236) : !!(o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o.PbDataId)) && !!(0, IComponent_1.getComponent)(o.ComponentsData, "FollowShooterComponent")
+    }
+    static IsFollowShooterByEntity(o) {
+        return !!o.GetComponent(236)
+    }
+    static ShouldForwardToFrontChar(o) {
+        o = o.GetComponent(236);
+        if (o.IsAutonomousProxy) {
+            var l, e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem?.EntityHandle?.Entity;
+            if (e) return l = e.GetComponent(0).GetRoleId(), o.GetApplyTriggerRoles().includes(l) ? e : void 0
+        }
     }
 }
 exports.FollowUtils = FollowUtils;

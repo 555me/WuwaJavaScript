@@ -21,7 +21,7 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
         super(...arguments), this.Lo = void 0, this.EIe = void 0, this.oln = void 0, this.rln = void 0, this.nln = void 0, this.Iln = void 0, this.zOc = void 0
     }
     static get Dependencies() {
-        return [214, 0]
+        return [215, 0]
     }
     OnInitData(t) {
         t = t.GetParam(SceneItemAttachTargetComponent_1)[0];

@@ -37,7 +37,7 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
                 Type: 2,
                 Data: a,
                 ItemConfigId: r,
-                SkinId: a.GetRoleConfig().SkinId,
+                SkinId: a.GetRoleSkinId(),
                 BottomTextId: "Text_LevelShow_Text",
                 BottomTextParameter: [e],
                 ElementId: a.GetRoleConfig().ElementId,

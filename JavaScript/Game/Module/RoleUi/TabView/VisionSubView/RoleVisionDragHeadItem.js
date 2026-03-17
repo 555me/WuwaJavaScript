@@ -4,13 +4,15 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RoleVisionDragHeadItem = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../../Manager/ModelManager"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
+    CommonWarningItem_1 = require("../../../Common/CommonWarningItem"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     VisionFetterSuitItem_1 = require("../../../Phantom/Vision/View/VisionFetterSuitItem"),
     RoleVisionCommonItem_1 = require("./RoleVisionCommonItem");
 class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem {
     constructor() {
-        super(...arguments), this.ClickFunction = void 0, this.bxt = void 0, this.wCo = !1, this.BCo = 0, this.SPe = void 0, this.bCo = "", this.qCo = void 0, this.nZ_ = void 0, this.Yl_ = !0, this.Lke = () => !1
+        super(...arguments), this.ClickFunction = void 0, this.bxt = void 0, this.wYe = void 0, this.wCo = !1, this.BCo = 0, this.SPe = void 0, this.bCo = "", this.qCo = void 0, this.nZ_ = void 0, this.Yl_ = !0, this.Lke = () => !1
     }
     GetPlusItem() {
         return this.GetItem(6)
@@ -50,13 +52,16 @@ class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem
             [12, UE.UIItem],
             [13, UE.UIItem],
             [14, UE.UIItem],
-            [15, UE.UIText]
+            [15, UE.UIText],
+            [16, UE.UIItem],
+            [17, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.OnClickVision]
         ]
     }
     async OnBeforeStartAsync() {
-        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(7)), await this.bxt.Init()
+        var t = [];
+        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(7)), t.push(this.bxt.Init()), this.wYe = new CommonWarningItem_1.CommonWarningItem, t.push(this.wYe.CreateByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(t)
     }
     SetAniLightState(t) {
         this.GetItem(11).SetUIActive(t)
@@ -76,7 +81,7 @@ class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem
     }
     OnUpdateItem(t) {
         var i;
-        t && (this.GetText(5).SetText(t.GetCost().toString()), i = t.GetFetterGroupConfig(), this.bxt.Update(i)), this.NCo(), this.OCo(t), this.kCo(t), this.Ovt(), this.K8e(t), this.GCo(void 0 === t), this.Olt(t), this.GetItem(12)?.SetUIActive(!1)
+        t && (this.GetText(5).SetText(t.GetCost().toString()), i = t.GetFetterGroupConfig(), this.bxt.Update(i)), this.NCo(), this.OCo(t), this.kCo(t), this.Ovt(), this.K8e(t), this.GCo(void 0 === t), this.Olt(t), this.GetItem(12)?.SetUIActive(!1), this.cmC(t)
     }
     Olt(t) {
         t && this.Yl_ && (t = t.GetPhantomLevel(), this.GetItem(14)?.SetUIActive(!0), this.GetText(15)?.SetText("+" + t.toString()))
@@ -117,6 +122,11 @@ class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem
     }
     OCo(t) {
         void 0 !== t ? (t = t.GetQuality(), t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(t), this.SetSpriteByPath(t, this.GetSprite(3), !1)) : (t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(0), this.SetSpriteByPath(t, this.GetSprite(3), !1))
+    }
+    cmC(t) {
+        var i, e, s = this.RoleData?.GetRoleId();
+        if (t && s && 1 === this.Source) return t = t.GetIncrId(), (i = !(e = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo).GetPhantomCanUse(t, s)) && (e = e.GetPhantomOccupyRoleId(t, s), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), this.wYe?.SetWarningIcon(t.Card), this.wYe?.SetLocalTextNew("WheelTower_Occupy_Tip")), this.wYe?.SetUiActive(i && this.NeedShowOccupyDetail), void this.GetItem(17)?.SetUIActive(i && !this.NeedShowOccupyDetail);
+        this.wYe?.SetUiActive(!1), this.GetItem(17)?.SetUIActive(!1)
     }
     OnResetPosition() {
         this.GetDragComponent()?.RootUIComp.SetAsLastHierarchy(), "HighLight" === this.bCo ? (this.PlaySequence("Normal"), this.SPe.StopCurrentSequence(!1, !0)) : this.bCo = "Normal", this.AnimationState = !1, this.NCo()

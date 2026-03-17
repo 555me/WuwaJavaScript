@@ -28,14 +28,14 @@ const UE = require("ue"),
     AudioUtils_1 = require("../../../../Utils/AudioUtils");
 let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneItemStateAudioComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.EIe = void 0, this.cen = void 0, this.Men = void 0, this.b1n = !1, this.q1n = void 0, this.G1n = IComponent_1.EAudioRangeType.AOI, this.N1n = void 0, this.O1n = void 0, this.k1n = void 0, this.fd1 = void 0, this.Lvf = void 0, this.V1n = void 0, this.H1n = void 0, this.j1n = void 0, this.W1n = 0, this.K1n = 0, this.Q1n = t => {
+        super(...arguments), this.EIe = void 0, this.cen = void 0, this.Men = void 0, this.b1n = !1, this.q1n = void 0, this.G1n = IComponent_1.EAudioRangeType.AOI, this.N1n = void 0, this.O1n = void 0, this.k1n = void 0, this.fd1 = void 0, this.jvf = void 0, this.V1n = void 0, this.H1n = void 0, this.j1n = void 0, this.W1n = 0, this.K1n = 0, this.Q1n = t => {
             if (!this.b1n && t) {
                 var i = this.O1n.get(this.W1n);
-                i && this.X1n(i, 0), this.Lvf.get(this.W1n) && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PushAreaDisableCount()
+                i && this.X1n(i, 0), this.jvf.get(this.W1n) && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PushAreaDisableCount()
             } else if (this.b1n && !t) {
                 let t = !1;
                 i = this.k1n.get(this.W1n), i = (i && (t = !0, this.X1n(i, 1)), this.N1n.Type !== IComponent_1.EAkEventType.Box || t || this.X1n(void 0, 1), this.fd1.get(this.W1n));
-                i && this.$1n(i), this.Lvf.get(this.W1n) && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PopAreaDisableCount()
+                i && this.$1n(i), this.jvf.get(this.W1n) && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PopAreaDisableCount()
             }
             this.b1n = t
         }, this.Usi = (t, i) => {
@@ -68,7 +68,7 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
         }
     }
     static get Dependencies() {
-        return [214, 0]
+        return [215, 0]
     }
     OnInitData(t) {
         var t = t.GetParam(SceneItemStateAudioComponent_1)[0];
@@ -107,10 +107,10 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
         return !0
     }
     z1n() {
-        this.O1n = new Map, this.k1n = new Map, this.fd1 = new Map, this.Lvf = new Map;
+        this.O1n = new Map, this.k1n = new Map, this.fd1 = new Map, this.jvf = new Map;
         for (const i of this.q1n.Config ?? []) {
             var t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i.State);
-            t && (i.AkEvent && this.O1n.set(t, i.AkEvent), i.LeaveAkEvent && this.k1n.set(t, i.LeaveAkEvent), i.AudioFade && this.fd1.set(t, i.AudioFade), this.Lvf.set(t, !!i.IsBanVehicleRadio))
+            t && (i.AkEvent && this.O1n.set(t, i.AkEvent), i.LeaveAkEvent && this.k1n.set(t, i.LeaveAkEvent), i.AudioFade && this.fd1.set(t, i.AudioFade), this.jvf.set(t, !!i.IsBanVehicleRadio))
         }
     }
     e_n() {
@@ -133,7 +133,7 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
     }
     o_n(t, i) {
         var e;
-        this.N1n.Type === IComponent_1.EAkEventType.Default && t ? (e = this.Entity?.GetComponent(214)?.Owner)?.IsValid() ? (t = (0, AudioSystem_1.parseAudioEventPath)(t), t = AudioSystem_1.AudioSystem.PostEvent(t, e), 1 !== i && (this.K1n = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]未能获取到该实体对应的有效Actor", ["PbDataId", this.EIe?.GetPbDataId()]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]Path为空", ["PbDataId", this.EIe?.GetPbDataId()])
+        this.N1n.Type === IComponent_1.EAkEventType.Default && t ? (e = this.Entity?.GetComponent(215)?.Owner)?.IsValid() ? (t = (0, AudioSystem_1.parseAudioEventPath)(t), t = AudioSystem_1.AudioSystem.PostEvent(t, e), 1 !== i && (this.K1n = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]未能获取到该实体对应的有效Actor", ["PbDataId", this.EIe?.GetPbDataId()]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]Path为空", ["PbDataId", this.EIe?.GetPbDataId()])
     }
     i_n(t, i) {
         var e = this.N1n;
@@ -178,11 +178,11 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
     Z1n(i) {
         if (i) {
             i = this.O1n.get(this.W1n);
-            i && this.X1n(i, 0), this.Lvf.get(this.W1n) && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PushAreaDisableCount()
+            i && this.X1n(i, 0), this.jvf.get(this.W1n) && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PushAreaDisableCount()
         } else {
             let t = !1;
             i = this.k1n.get(this.W1n), i = (i && (t = !0, this.X1n(i, 1)), this.N1n.Type !== IComponent_1.EAkEventType.Box || t || this.X1n(void 0, 1), this.fd1.get(this.W1n));
-            i && this.$1n(i), this.Lvf.get(this.W1n) && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PopAreaDisableCount()
+            i && this.$1n(i), this.jvf.get(this.W1n) && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PopAreaDisableCount()
         }
     }
     $1n(t) {

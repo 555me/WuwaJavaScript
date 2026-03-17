@@ -104,7 +104,7 @@ class CheckTagAddCondition extends BaseCheckCondition {
     Check(t) {
         if (this.SuccessParamsArray) {
             var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
-                i = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(217);
+                i = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(218);
             if (i)
                 for (const o of this.SuccessParamsArray) {
                     var s = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o[0]);
@@ -144,14 +144,14 @@ class CheckTagNotHaveCondition extends BaseCheckCondition {
     }
     CheckFail(t) {
         var e;
-        return !!this.ParamsArray && (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(EntitySystem_1.EntitySystem.Get(e)?.GetComponent(217))?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ParamsArray[0])))
+        return !!this.ParamsArray && (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(EntitySystem_1.EntitySystem.Get(e)?.GetComponent(218))?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ParamsArray[0])))
     }
     CheckSuccess(t) {
         if (this.SuccessParamsArray) {
             var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
                 e = EntitySystem_1.EntitySystem.Get(e);
             if (e) {
-                var i = e?.GetComponent(217);
+                var i = e?.GetComponent(218);
                 if (i)
                     for (const s of this.SuccessParamsArray)
                         if (!i.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s[0]))) return !0
@@ -197,7 +197,7 @@ class CheckNotInSkillCondition extends BaseCheckCondition {
     }
     Check(t) {
         var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint();
-        return !(EntitySystem_1.EntitySystem.Get(e)?.GetComponent(217))?.HasTag(-1371021686)
+        return !(EntitySystem_1.EntitySystem.Get(e)?.GetComponent(218))?.HasTag(-1371021686)
     }
 }
 exports.CheckNotInSkillCondition = CheckNotInSkillCondition;
@@ -207,7 +207,7 @@ class CheckIsInJumpCondition extends BaseCheckCondition {
     }
     Check(t) {
         var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
-            e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(217),
+            e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(218),
             i = 0 < ModelManager_1.ModelManager.ComboTeachingModel.BeforeJumpTime,
             e = e?.HasTag(-1898186757);
         return !i && (e ?? !1)

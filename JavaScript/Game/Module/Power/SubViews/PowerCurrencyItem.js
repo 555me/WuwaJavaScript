@@ -10,13 +10,13 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     ItemDefines_1 = require("../../Item/Data/ItemDefines");
 class PowerCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem {
     constructor() {
-        super(...arguments), this.ShowMode = 1, this.JXs = 0, this.zXs = e => {
+        super(...arguments), this.ShowMode = 0, this.JXs = 0, this.zXs = e => {
             var t, r, s;
             this.JXs === e && (t = (e = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(e)).GetCurrentPower(), r = e.GetPowerLimit(), s = e.GetPowerCurrencyShowTextId(), this.SetCountTextNew(s, t, r), s = e.IfNeedShowMax() && r <= t, this.RefreshMaxItem(s))
         }, this.SetWorldMapSelfShow = e => {
             this.ShowMode = e
         }, this.RefreshWorldMapSelfShow = e => {
-            this.SetUiActive(1 === e)
+            this.SetUiActive(0 === e)
         }
     }
     OnStart() {

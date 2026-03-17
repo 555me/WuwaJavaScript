@@ -65,9 +65,8 @@ class CrowdAiController extends ControllerBase_1.ControllerBase {
         if (!this.CrowdAiSubsystem?.IsValid()) return !1;
         if (!t.GpuNpcDa?.IsValid()) return !1;
         this.TmpVector1.Set(DEFAULT_ACTOR_SYSTEM_BOUNDS, DEFAULT_ACTOR_SYSTEM_BOUNDS, DEFAULT_ACTOR_SYSTEM_BOUNDS);
-        var i = this.DelayRemovedItemSet.size,
-            s = this.GetNewActorSystem();
-        return this.DelayRemovedItemSet.size !== i || (s.SetActorTickEnabled(!1), s.BakedBoneMeshComp?.SetComponentTickEnabled(!1), s.BakedBoneMeshComp?.SetCustomBounds(new UE.BoxSphereBounds(this.BoundsOrigin.ToUeVectorOld(), this.TmpVector1.ToUeVectorOld(), DEFAULT_ACTOR_SYSTEM_BOUNDS)), this.InitBoidActorSystem(s, t)) ? (this.BoidActorSystemPool.push(s), !0) : (ActorSystem_1.ActorSystem.Put("CreateBoidActorSystemFromConfig初始化错误", s), !1)
+        var i = ActorSystem_1.ActorSystem.Get(UE.BP_CrowdAiBoidActorSystemBase_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble);
+        return i.SetActorTickEnabled(!1), i.BakedBoneMeshComp?.SetComponentTickEnabled(!1), i.BakedBoneMeshComp?.SetCustomBounds(new UE.BoxSphereBounds(this.BoundsOrigin.ToUeVectorOld(), this.TmpVector1.ToUeVectorOld(), DEFAULT_ACTOR_SYSTEM_BOUNDS)), this.InitBoidActorSystem(i, t) ? (this.BoidActorSystemPool.push(i), !0) : (ActorSystem_1.ActorSystem.Put("CreateBoidActorSystemFromConfig初始化错误", i), !1)
     }
     static InitCrowdAiSubsystem(t) {
         this.CrowdAiSubsystem?.IsValid() && (this.CrowdAiSubsystem.GroupNavigationInterval = t.组寻路间隔, this.CrowdAiSubsystem.GroupSplitRadius = t.分组最大距离, this.CrowdAiSubsystem.PauseSeekMinDist = t.停驻最小目标距离, this.CrowdAiSubsystem.PauseSeekMaxTime = t.停驻计时时间, this.CrowdAiSubsystem.PauseSeekMaxSpeed = t.停驻最大速度, this.CrowdAiSubsystem.bEnableTeleport = t.启用传送, this.CrowdAiSubsystem.TeleportMinPlanarDist = t.触发传送最小水平距离, this.CrowdAiSubsystem.TeleportMinVerticalDist = t.触发传送最小垂直距离, this.CrowdAiSubsystem.PauseTeleportMaxPlanarSpeed = t.暂停传送最大水平速度, this.CrowdAiSubsystem.TeleportMinTime = t.传送最小计数时间, this.CrowdAiSubsystem.TeleportMaxTime = t.传送最大计数时间, this.CrowdAiSubsystem.TeleportTargetMaxRadius = t.传送目标最大半径, this.CrowdAiSubsystem.TeleportTargetMinRadius = t.传送目标最小半径, this.CrowdAiSubsystem.TeleportTryCount = t.最大尝试寻点次数, this.CrowdAiSubsystem.bEnableFollowLimitation = t.启用跟随区域限制, this.CrowdAiSubsystem.FanWingEdgesAngle = t.跟随扇形区域夹角, this.CrowdAiSubsystem.FanWingEdgesLen = t.跟随扇形区域两边长度, this.CrowdAiSubsystem.FanBottomEdgeHalfLen = t.跟随扇形区域底边半长, this.CrowdAiSubsystem.FanBottomEdgeDistToWatchingBoid = t.跟随扇形区域底边距离, this.CrowdAiSubsystem.bStickToGround = t.启用Navmesh贴地修正, this.CrowdAiSubsystem.BornDelayMaxTime = t.出生最大随机延迟时间, this.CrowdAiSubsystem.DestroyDelayMaxTime = t.销毁最大随机延迟时间, this.ProxyActor = this.GetNewProxyActor(), this.ProxyActor.SetActorTickEnabled(!1), this.ProxyActor.SetEnableParallelUpdate(CrowdAiController.UseParallelUpdate))
@@ -101,7 +100,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase {
         }
     }
     static SpawnCrowdAiBoid(t, i, s = !0) {
-        return this.IsCrowdAiEnable && !(t >= this.BoidActorSystemPool.length) && (t = this.BoidActorSystemPool[t].SpawnBoidActor(i.ToUeTransformOld(), s) ?? 0) ? (this.CrowdAiBoidIdSet.add(t), Global_1.Global.BaseCharacter?.IsValid() && (s = (((i = Global_1.Global.BaseCharacter.CharacterActorComponent)?.Entity.GetComponent(335))?.BoidComponent)?.BoidId ?? 0) && (this.CurPlayerEntityId = i.Entity.Id, this.CrowdAiSubsystem?.SetWatchingBoidAndJoinGroup(t, s)), t) : 0
+        return this.IsCrowdAiEnable && !(t >= this.BoidActorSystemPool.length) && (t = this.BoidActorSystemPool[t].SpawnBoidActor(i.ToUeTransformOld(), s) ?? 0) ? (this.CrowdAiBoidIdSet.add(t), Global_1.Global.BaseCharacter?.IsValid() && (s = (((i = Global_1.Global.BaseCharacter.CharacterActorComponent)?.Entity.GetComponent(337))?.BoidComponent)?.BoidId ?? 0) && (this.CurPlayerEntityId = i.Entity.Id, this.CrowdAiSubsystem?.SetWatchingBoidAndJoinGroup(t, s)), t) : 0
     }
     static GetRandomExistBoidId() {
         var t;
@@ -163,7 +162,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase {
 }
 exports.CrowdAiController = CrowdAiController, (_a = CrowdAiController).CrowdAiSubsystem = void 0, CrowdAiController.UseParallelUpdate = !1, CrowdAiController.ProxyActor = void 0, CrowdAiController.BoidActorSystemPool = new Array, CrowdAiController.CrowdAiBoidIdSet = new Set, CrowdAiController.CrowdAiSwitch = !1, CrowdAiController.RoleParams = void 0, CrowdAiController.CurPlayerEntityId = 0, CrowdAiController.BoundsUpdateCounter = 0, CrowdAiController.BoundsOrigin = Vector_1.Vector.Create(), CrowdAiController.DelayRemovedProxyActorInfo = void 0, CrowdAiController.DelayRemovedItemSet = new Set, CrowdAiController.TmpVector1 = Vector_1.Vector.Create(), CrowdAiController.OnChangeRole = (t, i) => {
     if (_a.IsCrowdAiEnable && _a.CrowdAiBoidIdSet.size) {
-        var s = (t.Entity?.GetComponent(335))?.BoidComponent;
+        var s = (t.Entity?.GetComponent(337))?.BoidComponent;
         if (s) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 切换玩家实体，更换跟随对象", ["oldEntityId", i?.Id], ["newEntityId", t.Id]), _a.CurPlayerEntityId = t.Id;
             var e = s.BoidId,

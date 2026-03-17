@@ -14,17 +14,17 @@ const UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
     UiModelLoadComponent_1 = require("../Common/UiModelLoadComponent");
 let UiMotorLoadComponent = class UiMotorLoadComponent extends UiModelLoadComponent_1.UiModelLoadComponent {
     constructor() {
-        super(...arguments), this.eSf = void 0
+        super(...arguments), this.fSf = void 0
     }
     OnInit() {
-        super.OnInit(), this.eSf = this.Owner.CheckGetComponent(32)
+        super.OnInit(), this.fSf = this.Owner.CheckGetComponent(34)
     }
     OnEnd() {
-        super.OnEnd(), this.eSf = void 0
+        super.OnEnd(), this.fSf = void 0
     }
     LoadModelBySkinId(o, e, t, n, i) {
-        this.eSf.SetSkinId(o), this.UiModelDataComponent.ModelConfigId = o, this.LoadFinishCallBack = t, n && i && this.eSf.SetRoleData(n, i), this.LoadModel(e, void 0, 1)
+        this.fSf.SetSkinId(o), this.UiModelDataComponent.ModelConfigId = o, this.LoadFinishCallBack = t, n && i && this.fSf.SetRoleData(n, i), this.LoadModel(e, void 0, 1)
     }
 };
-UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(33)], UiMotorLoadComponent), exports.UiMotorLoadComponent = UiMotorLoadComponent;
+UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(35)], UiMotorLoadComponent), exports.UiMotorLoadComponent = UiMotorLoadComponent;
 //# sourceMappingURL=UiMotorLoadComponent.js.map

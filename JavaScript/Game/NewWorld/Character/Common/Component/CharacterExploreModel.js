@@ -7,21 +7,14 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     Global_1 = require("../../../../Global");
 class CharacterExploreModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Cvg = new Set, this.AutoResetSkillFinishedInternal = !0, this.FAc = new Array(4).fill(0), this.NAc = 1001, this.VAc = 0
+        super(...arguments), this.ZIC = void 0, this.AutoResetSkillFinishedInternal = !0, this.FAc = new Array(4).fill(0), this.NAc = 1001, this.VAc = 0
     }
     GetActiveExploreComponent() {
-        if (0 === this.Cvg.size) Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件");
-        else {
-            1 < this.Cvg.size && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 同时存在多个激活的探索组件,", ["数量", this.Cvg.size]);
-            for (const e of this.Cvg)
-                if (e.Valid) return e
-        }
+        if (this.ZIC?.Valid) return this.ZIC;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件", ["EntityId", this.ZIC?.Entity.Id], ["Valid", this.ZIC?.Valid])
     }
     RegisterExploreComponent(e) {
-        this.Cvg.add(e)
-    }
-    UnregisterExploreComponent(e) {
-        e.Valid || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "[CharacterExploreModel] 注销探索组件时组件已失效", ["EntityId", e.Entity.Id]), this.Cvg.delete(e)
+        this.ZIC?.Valid && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] RegisterExploreComponent", ["OldComponentEntityId", this.ZIC?.Entity.Id]), this.ZIC = e
     }
     get AutoResetSkillFinished() {
         return this.AutoResetSkillFinishedInternal
@@ -31,7 +24,7 @@ class CharacterExploreModel extends ModelBase_1.ModelBase {
     }
     get IsPlayerDrivingMotorcycle() {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !!e && !!(e = e.Entity.CheckGetComponent(242)) && "Motorcycle" === e.VehicleType
+        return !!e && !!(e = e.Entity.CheckGetComponent(243)) && "Motorcycle" === e.VehicleType
     }
     jAc(e) {
         if (void 0 !== e) this.VAc = 0 === e ? this.NAc : e;

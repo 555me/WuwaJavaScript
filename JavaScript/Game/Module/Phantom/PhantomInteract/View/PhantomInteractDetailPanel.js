@@ -11,7 +11,7 @@ const UE = require("ue"),
     PhantomInteractListItem_1 = require("./PhantomInteractListItem");
 class PhantomInteractDetailPanel extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.nQf = t, this.YSf = void 0, this.QDf = void 0, this.Ami = 0, this.sQf = void 0, this.Czf = void 0, this.Hea = void 0
+        super(), this.sQf = t, this.uMf = void 0, this.XDf = void 0, this.Ami = 0, this.aQf = void 0, this.pzf = void 0, this.Hea = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,10 +24,10 @@ class PhantomInteractDetailPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var t = [],
-            i = (this.nQf ? (e = (i = new PhantomInteractDetailSpecialContent_1.PhantomInteractDetailSpecialContent).CreateByResourceIdAsync("UiItem_VisionEditTipSpecial", this.GetItem(2)), this.sQf = i, t.push(e)) : (e = (i = new PhantomInteractDetailNormalContent_1.PhantomInteractDetailNormalContent).CreateByResourceIdAsync("UiItem_VisionEditTipNor", this.GetItem(2)), this.sQf = i, t.push(e)), this.YSf = new PhantomInteractListItem_1.PhantomInteractListItem, this.YSf.CreateByActorAsync(this.GetItem(0).GetOwner())),
-            e = (t.push(i), this.QDf = new GetWayPanel, this.QDf.CreateByActorAsync(this.GetItem(3).GetOwner())),
-            i = (t.push(e), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.Czf = new ActivePanel, this.Czf.CreateByActorAsync(this.GetItem(4).GetOwner()));
-        t.push(i), await Promise.all(t), this.YSf.SetUiActive(!0), this.YSf.DisableToggle(), this.QDf?.SetUiActive(!1), this.sQf?.SetUiActive(!0), this.GetItem(4)?.SetUIActive(!1), this.Czf.SetText("PhantomDisplay_AreaNotSupported")
+            i = (this.sQf ? (e = (i = new PhantomInteractDetailSpecialContent_1.PhantomInteractDetailSpecialContent).CreateByResourceIdAsync("UiItem_VisionEditTipSpecial", this.GetItem(2)), this.aQf = i, t.push(e)) : (e = (i = new PhantomInteractDetailNormalContent_1.PhantomInteractDetailNormalContent).CreateByResourceIdAsync("UiItem_VisionEditTipNor", this.GetItem(2)), this.aQf = i, t.push(e)), this.uMf = new PhantomInteractListItem_1.PhantomInteractListItem, this.uMf.CreateByActorAsync(this.GetItem(0).GetOwner())),
+            e = (t.push(i), this.XDf = new GetWayPanel, this.XDf.CreateByActorAsync(this.GetItem(3).GetOwner())),
+            i = (t.push(e), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.pzf = new ActivePanel, this.pzf.CreateByActorAsync(this.GetItem(4).GetOwner()));
+        t.push(i), await Promise.all(t), this.uMf.SetUiActive(!0), this.uMf.DisableToggle(), this.XDf?.SetUiActive(!1), this.aQf?.SetUiActive(!0), this.GetItem(4)?.SetUIActive(!1), this.pzf.SetText("PhantomDisplay_AreaNotSupported")
     }
     async Refresh(t) {
         var i = {
@@ -35,12 +35,12 @@ class PhantomInteractDetailPanel extends UiPanelBase_1.UiPanelBase {
                 MonsterId: t.MonsterId
             },
             e = this.GetText(1);
-        if (LguiUtil_1.LguiUtil.SetLocalTextNew(e, t.Name), await this.YSf.Refresh(i, !1, !1), this.sQf?.Refresh(t), this.GetItem(4)?.SetUIActive(t.IsSpecial && !t.IsInArea), this.QDf?.SetUiActive(t.NeedGetWay), t.NeedGetWay && this.Ami !== t.GetWayItemData?.Id) {
+        if (LguiUtil_1.LguiUtil.SetLocalTextNew(e, t.Name), await this.uMf.Refresh(i, !1, !1), this.aQf?.Refresh(t), this.GetItem(4)?.SetUIActive(t.IsSpecial && !t.IsInArea), this.XDf?.SetUiActive(t.NeedGetWay), t.NeedGetWay && this.Ami !== t.GetWayItemData?.Id) {
             this.Ami = t.GetWayItemData?.Id ?? 0;
             const s = t.GetWayItemData;
-            this.QDf?.SetButtonFunction(() => {
+            this.XDf?.SetButtonFunction(() => {
                 s?.Function?.()
-            }), this.QDf?.SetText(s?.Text ?? "")
+            }), this.XDf?.SetText(s?.Text ?? "")
         }
     }
     PlaySwitchAnimation() {
@@ -73,18 +73,18 @@ class GetWayPanel extends UiPanelBase_1.UiPanelBase {
 }
 class PhantomInteractDetailPanelGroup {
     constructor() {
-        this.aQf = void 0, this.hQf = void 0, this.V1i = 0, this.xig = !1
+        this.hQf = void 0, this.lQf = void 0, this.V1i = 0, this.kig = !1
     }
     async CreateWithParent(t) {
-        this.aQf = new PhantomInteractDetailPanel(!0), this.hQf = new PhantomInteractDetailPanel(!1), await Promise.all([this.aQf.CreateByResourceIdAsync("UiItem_VisionEditTip", t), this.hQf.CreateByResourceIdAsync("UiItem_VisionEditTip", t)])
+        this.hQf = new PhantomInteractDetailPanel(!0), this.lQf = new PhantomInteractDetailPanel(!1), await Promise.all([this.hQf.CreateByResourceIdAsync("UiItem_VisionEditTip", t), this.lQf.CreateByResourceIdAsync("UiItem_VisionEditTip", t)])
     }
     RefreshDetailPanel(t, i) {
-        t ? i && this.lQf(i) : (this.aQf?.SetUiActive(!1), this.hQf?.SetUiActive(!1), this.V1i = 0)
+        t ? i && this._Qf(i) : (this.hQf?.SetUiActive(!1), this.lQf?.SetUiActive(!1), this.V1i = 0)
     }
-    async lQf(t) {
+    async _Qf(t) {
         var i = t.IsSpecial,
-            e = i ? this.aQf : this.hQf;
-        this.aQf?.SetUiActive(!1), this.hQf?.SetUiActive(!1), this.xig = i, this.V1i !== t.MonsterId ? (this.V1i = t.MonsterId, e?.PlaySwitchAnimation(), await e?.Refresh(t)) : e?.Refresh(t), this.aQf?.SetUiActive(this.xig), this.hQf?.SetUiActive(!this.xig)
+            e = i ? this.hQf : this.lQf;
+        this.hQf?.SetUiActive(!1), this.lQf?.SetUiActive(!1), this.kig = i, this.V1i !== t.MonsterId ? (this.V1i = t.MonsterId, e?.PlaySwitchAnimation(), await e?.Refresh(t)) : e?.Refresh(t), this.hQf?.SetUiActive(this.kig), this.lQf?.SetUiActive(!this.kig)
     }
 }
 exports.PhantomInteractDetailPanelGroup = PhantomInteractDetailPanelGroup;

@@ -6,7 +6,7 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class SkinBuyDetailViewData {
     constructor() {
-        this.fyl = [], this.vyl = [], this.NOe = 0, this.vUl = "", this.x1g = !1
+        this.fyl = [], this.vyl = [], this.NOe = 0, this.vUl = "", this.B1g = !1
     }
     static Create(t) {
         var e = new SkinBuyDetailViewData;
@@ -23,10 +23,10 @@ class SkinBuyDetailViewData {
         return this.vUl
     }
     SetIsActivityReward(t) {
-        this.x1g = t
+        this.B1g = t
     }
     GetIsActivityReward() {
-        return this.x1g
+        return this.B1g
     }
     SetIndex(t) {
         this.NOe = t

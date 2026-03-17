@@ -20,7 +20,7 @@ class TsAnimNotifyStateCounterAttack extends UE.KuroAnimNotifyState {
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "CounterAttack Begin", ["Owner", t?.GetName()]), t instanceof TsBaseCharacter_1.default) {
             t = t.CharacterActorComponent?.Entity;
             if (!t?.Valid) return !1;
-            var s = t.GetComponent(222),
+            var s = t.GetComponent(223),
                 s = (this.AnMessageId = s?.CreateAnimNotifyContent(i.GetName(), this.exportIndex), t.GetComponent(43)),
                 i = t.GetComponent(66);
             if (!s?.Valid || !i?.Valid) return !1;

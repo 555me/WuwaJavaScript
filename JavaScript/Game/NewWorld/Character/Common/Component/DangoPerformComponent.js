@@ -122,5 +122,5 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
         s?.IsValid() && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, t.ToUeVector(), Vector_1.Vector.OneVectorDouble), e, "[DangoPerformComponent.SpawnEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), FNameUtil_1.FNameUtil.IsNothing(i) || EffectSystem_1.EffectSystem.GetEffectActor(t)?.K2_AttachToComponent(s, i, 2, 2, 2, !1))
     }
 };
-DangoPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(312)], DangoPerformComponent), exports.DangoPerformComponent = DangoPerformComponent;
+DangoPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(314)], DangoPerformComponent), exports.DangoPerformComponent = DangoPerformComponent;
 //# sourceMappingURL=DangoPerformComponent.js.map

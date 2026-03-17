@@ -58,7 +58,7 @@ class PlayerInputHandle {
         this.mq1.IsActionEnable(t) && (o = n.KeyName.toString(), this.c$a(o)) && this.iCe(o) && (this.IsRecording && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInputAction, t, e, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 89, "Record:" + t + e), this.m$a(t) ? ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(t, e) : this.yF_(t, e))
     }
     InputAxis(t, e, n = !1) {
-        Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInTouch() || (this.tCe.CheckCombinationAxis(t) && this.eCe.CheckCombinationActionByAxisName(t) ? Info_1.Info.AxisInputOptimize ? n ? this.wDa.set(t, e) : (this.JQa.set(t, e), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e)) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e) : this.QWf(t, e, n))
+        Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInTouch() || (this.tCe.CheckCombinationAxis(t) && this.eCe.CheckCombinationActionByAxisName(t) ? Info_1.Info.AxisInputOptimize ? n ? this.wDa.set(t, e) : (this.JQa.set(t, e), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e)) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, e) : this.KWf(t, e, n))
     }
     TouchBegin(t, e) {
         var t = Number(t),
@@ -117,7 +117,7 @@ class PlayerInputHandle {
     yF_(t, e) {
         e || ModelManager_1.ModelManager.InputDistributeModel.IsActionInPress(t) && ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(t, !1)
     }
-    QWf(t, e, n) {
+    KWf(t, e, n) {
         0 !== e && ModelManager_1.ModelManager.InputDistributeModel.IsAxisInPress(t) && (Info_1.Info.AxisInputOptimize ? n ? this.wDa.set(t, 0) : (this.JQa.set(t, 0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, 0)) : ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, 0))
     }
     rCe(t) {

@@ -17,16 +17,16 @@ const UE = require("ue"),
     DrinksMenuOrnamentItem_1 = require("./DrinksMenuOrnamentItem");
 class DrinksMenuPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.FlavorScroll = void 0, this.CurrentSelectedDrinks = 0, this.OrnamentScroll = void 0, this.CurrentSelectedBatching = new Set, this.CurrentSelectedOrnament = 0, this.OrnamentList = [], this.DrinksList = [], this.BatchingList = [], this.BatchingKey = "", this.MXf = () => {
+        super(...arguments), this.FlavorScroll = void 0, this.CurrentSelectedDrinks = 0, this.OrnamentScroll = void 0, this.CurrentSelectedBatching = new Set, this.CurrentSelectedOrnament = 0, this.OrnamentList = [], this.DrinksList = [], this.BatchingList = [], this.BatchingKey = "", this.EXf = () => {
             var e = new DrinksMenuFlavorItem_1.DrinksMenuFlavorItem;
-            return e.IsSelectOnCb = this.fDf, e.IsEnableCb = this.JLg, e.OnToggleStateChangeFunction = this.Yai, e
-        }, this.EXf = () => {
+            return e.IsSelectOnCb = this.gDf, e.IsEnableCb = this.dwg, e.OnToggleStateChangeFunction = this.Yai, e
+        }, this.IXf = () => {
             var e = new DrinksMenuOrnamentItem_1.DrinksMenuOrnamentItem;
-            return e.IsSelectOnCb = this.fDf, e.OnToggleStateChangeFunction = this.IXf, e
-        }, this.fDf = e => {
+            return e.IsSelectOnCb = this.gDf, e.OnToggleStateChangeFunction = this.TXf, e
+        }, this.gDf = e => {
             var i = ModelManager_1.ModelManager.DrinksModel.GetCurStep();
             return 0 === i || 1 === i ? this.CurrentSelectedDrinks === e : 4 === i ? this.CurrentSelectedOrnament === e : this.CurrentSelectedBatching.has(e)
-        }, this.JLg = e => {
+        }, this.dwg = e => {
             return 2 !== ModelManager_1.ModelManager.DrinksModel.GetCurStep() || this.CurrentSelectedBatching.size < 2 || this.CurrentSelectedBatching.has(e)
         }, this.Yai = (e, i, t, s) => {
             var r = ModelManager_1.ModelManager.DrinksModel.GetCurStep();
@@ -42,7 +42,7 @@ class DrinksMenuPanel extends UiPanelBase_1.UiPanelBase {
                 }
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.BatchingKey, this.CurrentSelectedBatching.size), this.FlavorScroll.RefreshByData(this.BatchingList), ModelManager_1.ModelManager.DrinksModel.UpdateBatching(this.CurrentSelectedBatching)
             }
-        }, this.IXf = e => {
+        }, this.TXf = e => {
             this.CurrentSelectedOrnament = e, this.OrnamentScroll?.RefreshByData(this.OrnamentList), ModelManager_1.ModelManager.DrinksModel.UpdateOrnament(this.CurrentSelectedOrnament)
         }, this.iGu = () => {
             var e = ModelManager_1.ModelManager.DrinksModel?.GetCurStep();
@@ -65,7 +65,7 @@ class DrinksMenuPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.FlavorScroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.MXf), this.OrnamentScroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.EXf), this.OrnamentList.length = 0;
+        this.FlavorScroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.EXf), this.OrnamentScroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.IXf), this.OrnamentList.length = 0;
         for (const e of ConfigManager_1.ConfigManager.DrinksConfig.GetAllOrnament()) this.OrnamentList.push(e.Id);
         this.OrnamentList.sort((e, i) => e - i), this.OrnamentScroll.RefreshByData(this.OrnamentList)
     }

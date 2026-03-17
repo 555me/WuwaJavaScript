@@ -13,7 +13,7 @@ class NpcPerformBaseState extends StateBase_1.StateBase {
         return this.PerformComp?.TurnActionController
     }
     OnCreate(t) {
-        this.CreatureDataComp = this.Owner.Entity.GetComponent(0), this.ActorComp = this.Owner.Entity.GetComponent(2), this.PerformComp = this.Owner.Entity.GetComponent(199), this.ConfigId = this.CreatureDataComp.GetPbDataId(), this.AnimComp = this.Owner.Entity.GetComponent(47)
+        this.CreatureDataComp = this.Owner.Entity.GetComponent(0), this.ActorComp = this.Owner.Entity.GetComponent(2), this.PerformComp = this.Owner.Entity.GetComponent(200), this.ConfigId = this.CreatureDataComp.GetPbDataId(), this.AnimComp = this.Owner.Entity.GetComponent(47)
     }
     OnPlayerInteractTurnActionStart() {}
     OnPlayerInteractTurnActionEnd() {}

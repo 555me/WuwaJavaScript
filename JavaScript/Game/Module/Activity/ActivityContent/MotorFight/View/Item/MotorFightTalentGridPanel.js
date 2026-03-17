@@ -7,7 +7,7 @@ const UE = require("ue"),
     MotorFightTalentNodeItem_1 = require("./MotorFightTalentNodeItem");
 class MotorFightTalentGridPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.vcg = [], this.ScrollViewDelegate = void 0, this.OnSelectTalentNode = e => {}, this.GridIndex = 0, this.DisplayIndex = 0
+        super(...arguments), this.ycg = [], this.ScrollViewDelegate = void 0, this.OnSelectTalentNode = e => {}, this.GridIndex = 0, this.DisplayIndex = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,13 +20,13 @@ class MotorFightTalentGridPanel extends UiPanelBase_1.UiPanelBase {
         var i = [];
         for (const n of e) {
             var o = this.GetItem(0 + n.Row),
-                r = this.vcg[n.Row];
+                r = this.ycg[n.Row];
             if (r) r.Refresh();
             else {
                 const a = new MotorFightTalentNodeItem_1.MotorFightTalentNodeItem(o, n, this.RootItem);
                 i.push(a.CreateThenShowByResourceIdAsync("UiItem_MotorFightSkillTog", o).then(() => {
                     a.OnClickCallback = this.OnSelectTalentNode, a.Refresh()
-                })), this.vcg[n.Row] = a
+                })), this.ycg[n.Row] = a
             }
         }
         await Promise.all(i)

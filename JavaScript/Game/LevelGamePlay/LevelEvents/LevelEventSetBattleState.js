@@ -36,7 +36,7 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase {
                     for (const a of this.aDe.SetTags) {
                         i.push(a.EntityId);
                         var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId);
-                        a.BeforeHide && o?.Entity?.GetComponent(217)?.AddTag(447365096)
+                        a.BeforeHide && o?.Entity?.GetComponent(218)?.AddTag(447365096)
                     }
                     this.CreateWaitEntityTask(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState CreateWaitEntityTask", ["EntityIds", i])
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "LevelEventSetBattleState 未配置具体操作对象"), this.FinishExecute(!1);
@@ -82,12 +82,12 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase {
     }
     URe(t, e, i) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState AddTag", ["EntityId", t], ["TagName", i]);
-        e = e.Entity.GetComponent(217);
+        e = e.Entity.GetComponent(218);
         e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState AddTagByName", ["EntityId", t], ["TagName", i]), e.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)), this.SRe += 1, this.SRe >= this.ERe && this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     ARe(t, e, i) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState RemoveTag", ["EntityId", t], ["TagName", i]);
-        e = e.Entity.GetComponent(217);
+        e = e.Entity.GetComponent(218);
         e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState RemoveTagByName", ["EntityId", t], ["TagName", i]), e.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)), this.SRe += 1, this.SRe >= this.ERe && this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     TRe(t) {
@@ -131,7 +131,7 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase {
                 if (e && -1 !== e.GetLastPointRawIndex()) {
                     var i = Math.floor(MathUtils_1.MathUtils.GetRandomFloatNumber(0, t.StandbyTags.length));
                     const a = Protocol_1.Aki.Protocol.Mgs.create();
-                    a.F4n = MathUtils_1.MathUtils.NumberToLong(o.CreatureData.GetCreatureDataId()), a.u5n = e.GetCurrentPatrolSplineId(), a.c5n = e.GetLastPointRawIndex(), a.m5n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.StandbyTags[i]), Net_1.Net.Call(19217, a, t => {
+                    a.F4n = MathUtils_1.MathUtils.NumberToLong(o.CreatureData.GetCreatureDataId()), a.u5n = e.GetCurrentPatrolSplineId(), a.c5n = e.GetLastPointRawIndex(), a.m5n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.StandbyTags[i]), Net_1.Net.Call(25435, a, t => {
                         t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "请求状态机切换生态表演失败", ["CreatureId", a.F4n], ["PbDataId", o.CreatureData.GetPbDataId()], ["SplineId", a.u5n], ["Index", a.c5n], ["Tag", a.m5n])
                     })
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 获取不到巡逻组件，无法通知怪物切换表演状态")

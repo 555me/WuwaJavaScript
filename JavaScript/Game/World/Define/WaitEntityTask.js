@@ -24,7 +24,7 @@ class WaitEntityTask {
             this.$vr = !0, this.Qvr.size || this.Bto(!1)
         }
     }
-    qtg(i, t, s, e, a) {
+    Otg(i, t, s, e, a) {
         if (Array.isArray(i))
             for (const o of i) this.Yvr(o), this.Qvr.add(o);
         else this.Yvr(i), this.Qvr.add(i);
@@ -60,7 +60,7 @@ class WaitEntityTask {
     static Create(t, i, s, e = WAIT_TIME, a = !0, o = !1) {
         if (t) {
             var r;
-            if (!(t.length < REASON_LENGTH_LIMIT)) return (r = new WaitEntityTask).WaitType = "CreatureDataId", r.Reason = t, r.BOe = WaitEntityTaskController_1.WaitEntityTaskController.AddTask(r), r.qtg(i, s, e, a, o), r;
+            if (!(t.length < REASON_LENGTH_LIMIT)) return (r = new WaitEntityTask).WaitType = "CreatureDataId", r.Reason = t, r.BOe = WaitEntityTaskController_1.WaitEntityTaskController.AddTask(r), r.Otg(i, s, e, a, o), r;
             Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "WaitEntityTask的Reason字符串长度必须大于等于限制字符数量", ["Reason", t], ["限制的字符数量", REASON_LENGTH_LIMIT])
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "WaitEntityTask的Reason不能使用undefined")
     }

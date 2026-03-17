@@ -65,7 +65,7 @@ let SequenceCameraPlayerComponent = class SequenceCameraPlayerComponent extends 
         }
         this.ZPr.CineCamera.GetAttachParentActor() && this.ZPr.CineCamera.K2_DetachFromActor(), this.Fxr = n, a ? this.kxr.FromUeVector(a) : this.kxr.Set(RELATIVE_LENGTH, RELATIVE_LENGTH, RELATIVE_LENGTH), this.Vxr = o, this.bxr = this.Tae, this.Tae = s, this.Nxr = r, this.g1t = h, FNameUtil_1.FNameUtil.IsEmpty(this.g1t) || (this.Oxr?.IsValid() || (this.Oxr = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.Oxr.K2_GetRootComponent()) || this.Oxr.D_AddComponentByClass(UE.SceneComponent.StaticClass(), !1, this.Oxr.D_GetTransform(), !1), this.Oxr.K2_AttachToComponent(this.Tae.Mesh, this.g1t, 2, 2, 2, !1)), this.zxr(t, l, m, c);
         n = this.S9e(C, _);
-        return this.Bxr = e, this.wxr = i, n && (this.GQe(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSequenceCameraStatus, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DelaySetNearClipPlane 1"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 38, "进入Sequence相机，最小近裁面"), E) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayCameraLevelSequence, t.CameraSequence, s, this.exr, CameraUtility_1.CameraUtility.GetRootTransform(s)), n
+        return this.Bxr = e, this.wxr = i, n && (this.GQe(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSequenceCameraStatus, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DelaySetNearClipPlane 1"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 38, "进入Sequence相机，最小近裁面"), E) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayCameraLevelSequence, t.CameraSequence, s, this.exr, CameraUtility_1.CameraUtility.GetRootTransform(s), n, t.IsStopModify), n
     }
     StopSequence() {
         this.Zxr()
@@ -78,6 +78,9 @@ let SequenceCameraPlayerComponent = class SequenceCameraPlayerComponent extends 
     }
     GetIsInCinematic() {
         return this.Dxr
+    }
+    GetCharacter() {
+        return this.Tae
     }
     ResetCameraRatioSetting() {
         var t, e = this.ZPr?.CineCamera?.GetCineCameraComponent();

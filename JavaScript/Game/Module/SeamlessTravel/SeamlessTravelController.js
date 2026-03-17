@@ -204,7 +204,7 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase {
         return !1
     }
     static SeamlessTravelingRefreshData(e) {
-        e.GetComponent(184)?.SeamlessTravelingRefresh(), e.GetComponent(222)?.SeamlessTravelingRefresh()
+        e.GetComponent(184)?.SeamlessTravelingRefresh(), e.GetComponent(223)?.SeamlessTravelingRefresh()
     }
 }(exports.SeamlessTravelController = SeamlessTravelController).qea = () => {
     var e = ModelManager_1.ModelManager.SeamlessTravelModel;

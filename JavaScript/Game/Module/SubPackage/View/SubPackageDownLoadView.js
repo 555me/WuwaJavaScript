@@ -30,9 +30,9 @@ const UE = require("ue"),
     closeTag = new UE.FName("Close");
 class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.lNm = void 0, this._Nm = void 0, this.bhd = void 0, this.Lhd = void 0, this.uNm = void 0, this.cNm = [], this.i$m = 0, this.r$m = [], this.o$m = [], this.TDe = void 0, this.kaf = !1, this.JCf = void 0, this.NPn = () => {
+        super(...arguments), this.lqe = void 0, this.lNm = void 0, this._Nm = void 0, this.bhd = void 0, this.Lhd = void 0, this.uNm = void 0, this.cNm = [], this.i$m = 0, this.r$m = [], this.o$m = [], this.TDe = void 0, this.zaf = !1, this.tpf = void 0, this.NPn = () => {
             var e = new SubPackageDownLoadItem_1.SubPackageDownLoadItem;
-            return e.OnClickCallBack = this.mNm, e.OnClickHelpBtnCallBack = this.fNm, e.OnClickBtnCallBack = this.ZCf, this.cNm.push(e), e
+            return e.OnClickCallBack = this.mNm, e.OnClickHelpBtnCallBack = this.fNm, e.OnClickBtnCallBack = this.ipf, this.cNm.push(e), e
         }, this.C5e = () => {
             var e = new SubPackageTab;
             return e.OnClickCallBack = this.Dhd, e
@@ -75,12 +75,12 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
                 } 0 === this.i$m ? (this.r$m = e, this.lNm?.RefreshByData(this.r$m, !0, !0)) : (this.o$m = e, this.lNm?.RefreshByData(this.o$m, !0, !0)), this.lNm?.BindLateUpdate(() => {
                 for (const i of this.cNm) {
                     var e = i.GetData();
-                    if (e?.VersionId && e.VersionId === this.JCf?.VersionId || e?.SubPackageId && e.SubPackageId === this.JCf?.SubPackageId) {
+                    if (e?.VersionId && e.VersionId === this.tpf?.VersionId || e?.SubPackageId && e.SubPackageId === this.tpf?.SubPackageId) {
                         ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i.GetInteractItem(), !0, !0);
                         break
                     }
                 }
-                this.JCf = void 0, this.lNm?.UnBindLateUpdate()
+                this.tpf = void 0, this.lNm?.UnBindLateUpdate()
             }), this.nWm()
         }, this.sif = () => {
             this.GetExtendToggle(3).SetToggleState(1, !0)
@@ -110,8 +110,8 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
             }), e.FunctionMap.set(2, () => {
                 this.sif(), ControllerHolder_1.ControllerHolder.SubPackageController.RestartSubPackageDownLoading(i)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e))
-        }, this.ZCf = e => {
-            this.JCf = e
+        }, this.ipf = e => {
+            this.tpf = e
         }
     }
     OnRegisterComponent() {
@@ -139,7 +139,7 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState, this.hNm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackUseCellData, this.sif)
     }
     async OnBeforeStartAsync() {
-        this.kaf = LevelSequencePlayer_1.LevelSequencePlayer.GetBanned(), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!1);
+        this.zaf = LevelSequencePlayer_1.LevelSequencePlayer.GetBanned(), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!1);
         var e = [],
             i = this.GetItem(0);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(i.GetOwner())), this.lqe.SetCloseCallBack(() => {
@@ -176,7 +176,7 @@ class SubPackageDownLoadView extends UiViewBase_1.UiViewBase {
         this.AniPlay(closeTag)
     }
     OnBeforeDestroy() {
-        LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(this.kaf), ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency(), this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
+        LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(this.zaf), ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency(), this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
     vNm(e) {
         0 === e ? (this.r$m.length <= 0 && (this.r$m = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeySubPackageData()), this.lNm?.RefreshByData(this.r$m, !0, !0)) : 1 === e && (this.o$m.length <= 0 && (this.o$m = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetExpendSubPackageData()), this.lNm?.RefreshByData(this.o$m, !0, !0))

@@ -20,21 +20,21 @@ exports.RouletteFunctionOpenController = RouletteFunctionOpenController, (_a = R
     ControllerHolder_1.ControllerHolder.MapRogueController.CheckInMapRogueInstance() && UiManager_1.UiManager.OpenView("RogueBattleSummary")
 }, RouletteFunctionOpenController.BKd = () => {
     ControllerHolder_1.ControllerHolder.SurvivorsRogueController.CheckInSurvivorsRogueInstance() && UiManager_1.UiManager.OpenView("SurvivorsTabMainView")
-}, RouletteFunctionOpenController.Igf = () => {
+}, RouletteFunctionOpenController.Ggf = () => {
     HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryAreaDungeon() && UiManager_1.UiManager.OpenView("HonamiStoryQuestView")
-}, RouletteFunctionOpenController.s5g = () => {
+}, RouletteFunctionOpenController.H5g = () => {
     ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() && UiManager_1.UiManager.OpenView("Spring26AtmosphereLevelView")
-}, RouletteFunctionOpenController.a5g = () => {
+}, RouletteFunctionOpenController.j5g = () => {
     ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() && UiManager_1.UiManager.OpenView("Spring26QuestView")
-}, RouletteFunctionOpenController.h5g = () => {
+}, RouletteFunctionOpenController.$5g = () => {
     ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() && UiManager_1.UiManager.OpenView("Spring26RoleSelectView")
 }, RouletteFunctionOpenController.Ucc = new Map([
     [20001, _a.Dcc],
     [20002, _a.Hw1],
     [20004, _a.BKd],
-    [20007, _a.Igf],
-    [20008, _a.s5g],
-    [20009, _a.a5g],
-    [20011, _a.h5g]
+    [20007, _a.Ggf],
+    [20008, _a.H5g],
+    [20009, _a.j5g],
+    [20011, _a.$5g]
 ]);
 //# sourceMappingURL=RouletteFunctionOpenController.js.map

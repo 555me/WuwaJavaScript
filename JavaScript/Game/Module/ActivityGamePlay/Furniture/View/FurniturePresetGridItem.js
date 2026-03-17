@@ -17,9 +17,9 @@ class FurniturePresetGridItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        this.Pe = t, this.$eg(), this.RefreshDetail()
+        this.Pe = t, this.Weg(), this.RefreshDetail()
     }
-    $eg() {
+    Weg() {
         var t = this.Pe?.IsLock ?? !1,
             e = this.Pe?.IsFinished ?? !1;
         this.GetItem(1)?.SetUIActive(t), this.GetItem(2)?.SetUIActive(e)

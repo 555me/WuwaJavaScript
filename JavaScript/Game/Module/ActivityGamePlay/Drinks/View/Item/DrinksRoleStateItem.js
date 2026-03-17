@@ -15,7 +15,7 @@ const puerts_1 = require("puerts"),
     DrinksRoleRequireItem_1 = require("./DrinksRoleRequireItem");
 class DrinksRoleStateItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Tweener = void 0, this.Delegate = void 0, this.Layout = void 0, this.LevelSequence = void 0, this.CurLikeness = 0, this.EndLikeness = 0, this.CurLikenessState = 1, this.MaxScore = 0, this.Curve = void 0, this.RXf = () => new DrinksRoleRequireItem_1.DrinksRoleRequireItem, this.cEo = i => {
+        super(...arguments), this.Tweener = void 0, this.Delegate = void 0, this.Layout = void 0, this.LevelSequence = void 0, this.CurLikeness = 0, this.EndLikeness = 0, this.CurLikenessState = 1, this.MaxScore = 0, this.Curve = void 0, this.LXf = () => new DrinksRoleRequireItem_1.DrinksRoleRequireItem, this.cEo = i => {
             this.RefreshLikeTxt(i, !1), this.GetItem(10)?.SetUIActive(i >= this.MaxScore), 0 <= i ? (this.GetSprite(6)?.SetFillAmount(0), this.GetSprite(7)?.SetFillAmount(i / this.MaxScore)) : (this.GetSprite(6)?.SetFillAmount(-i / this.MaxScore), this.GetSprite(7)?.SetFillAmount(0)), this.CurLikeness = i
         }, this.Mmu = () => {
             this.CurLikeness = this.EndLikeness, this.Tweener && (this.Tweener = void 0)
@@ -42,7 +42,7 @@ class DrinksRoleStateItem extends UiPanelBase_1.UiPanelBase {
         this.Curve = await i.Promise
     }
     OnStart() {
-        this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(4)), this.Layout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.RXf), this.GetSprite(6)?.SetFillAmount(0), this.GetSprite(7)?.SetFillAmount(0);
+        this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(4)), this.Layout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.LXf), this.GetSprite(6)?.SetFillAmount(0), this.GetSprite(7)?.SetFillAmount(0);
         var i = ModelManager_1.ModelManager.DrinksModel.GetRoleId();
         this.SetRoleIcon("", this.GetTexture(0), i), this.MaxScore = ModelManager_1.ModelManager.DrinksModel.GetLikenessMax(), this.InitCurState(), this.Delegate = (0, puerts_1.toManualReleaseDelegate)(this.cEo)
     }

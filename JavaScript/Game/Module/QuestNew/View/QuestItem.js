@@ -145,7 +145,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     kfa(e) {
         var t = this.GetItem(11);
         if (t)
-            if (this.b_g(this.QuestId)) {
+            if (this.R_g(this.QuestId)) {
                 const i = QuestTagById_1.configQuestTagById.GetConfig(ONLINE_LIMIT_TAG_ID),
                     r = this.GetSprite(12),
                     a = (r && (this.SetSpriteByPath(i.BgSpritePath, r, !1), r.SetUIActive(!0)), this.GetText(13));
@@ -159,7 +159,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId])
         } else t.SetUIActive(!1)
     }
-    b_g(e) {
+    R_g(e) {
         var t = ModelManager_1.ModelManager.OnlineModel.GetOnlineDisabledSource();
         if (t)
             for (var [i] of t)

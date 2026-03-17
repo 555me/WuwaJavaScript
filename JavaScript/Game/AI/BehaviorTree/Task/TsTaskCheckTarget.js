@@ -77,7 +77,7 @@ class TsTaskCheckTarget extends TsTaskAbortImmediatelyBase_1.default {
         if (this.CheckTagsCopy.length) {
             TsTaskCheckTarget.SwapAndClearTmpTargets();
             for (const h of TsTaskCheckTarget.TmpTargets2) {
-                var i = h.Entity.GetComponent(217);
+                var i = h.Entity.GetComponent(218);
                 if (i?.Valid) {
                     let s = !0;
                     for (var [r, a] of this.CheckTagsCopy)

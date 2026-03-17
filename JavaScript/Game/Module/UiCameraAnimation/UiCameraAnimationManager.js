@@ -31,6 +31,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiCameraTargetTypeSailDock_1 = require("./UiCameraTargetType/UiCameraTargetTypeSailDock"),
     UiCameraTargetTypeUiGlider_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiGlider"),
     UiCameraTargetTypeUiSceneActor_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneActor"),
+    UiCameraTargetTypeUiSceneFormationRole_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneFormationRole"),
     UiCameraTargetTypeUiSceneHulu_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneHulu"),
     UiCameraTargetTypeUiSceneInfr_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneInfr"),
     UiCameraTargetTypeUiSceneRole_1 = require("./UiCameraTargetType/UiCameraTargetTypeUiSceneRole"),
@@ -54,7 +55,7 @@ class UiCameraAnimationManager {
         }
     }
     static Sxd() {
-        this.Mxd.set(1, new UiCameraTargetTypePlayer_1.UiCameraTargetTypePlayer), this.Mxd.set(2, new UiCameraTargetTypeNpc_1.UiCameraTargetTypeNpc), this.Mxd.set(3, new UiCameraTargetTypeUiSceneRole_1.UiCameraTargetTypeUiSceneRole), this.Mxd.set(4, new UiCameraTargetTypeUiSceneSkeletal_1.UiCameraTargetTypeUiSceneSkeletal), this.Mxd.set(5, new UiCameraTargetTypeUiVisionHandBook_1.UiCameraTargetTypeUiVisionHandBook), this.Mxd.set(6, new UiCameraTargetTypeUiGlider_1.UiCameraTargetTypeUiGlider), this.Mxd.set(7, new UiCameraTargetTypeSailDock_1.UiCameraTargetTypeSailDock), this.Mxd.set(8, new UiCameraTargetTypeUiSceneHulu_1.UiCameraTargetTypeUiSceneHulu), this.Mxd.set(9, new UiCameraTargetTypeUiSceneInfr_1.UiCameraTargetTypeUiSceneInfr), this.Mxd.set(10, new UiCameraTargetTypeUiSceneActor_1.UiCameraTargetTypeUiSceneActor)
+        this.Mxd.set(1, new UiCameraTargetTypePlayer_1.UiCameraTargetTypePlayer), this.Mxd.set(2, new UiCameraTargetTypeNpc_1.UiCameraTargetTypeNpc), this.Mxd.set(3, new UiCameraTargetTypeUiSceneRole_1.UiCameraTargetTypeUiSceneRole), this.Mxd.set(4, new UiCameraTargetTypeUiSceneSkeletal_1.UiCameraTargetTypeUiSceneSkeletal), this.Mxd.set(5, new UiCameraTargetTypeUiVisionHandBook_1.UiCameraTargetTypeUiVisionHandBook), this.Mxd.set(6, new UiCameraTargetTypeUiGlider_1.UiCameraTargetTypeUiGlider), this.Mxd.set(7, new UiCameraTargetTypeSailDock_1.UiCameraTargetTypeSailDock), this.Mxd.set(8, new UiCameraTargetTypeUiSceneHulu_1.UiCameraTargetTypeUiSceneHulu), this.Mxd.set(9, new UiCameraTargetTypeUiSceneInfr_1.UiCameraTargetTypeUiSceneInfr), this.Mxd.set(10, new UiCameraTargetTypeUiSceneActor_1.UiCameraTargetTypeUiSceneActor), this.Mxd.set(11, new UiCameraTargetTypeUiSceneFormationRole_1.UiCameraTargetTypeUiSceneFormationRole)
     }
     static SetDynamicDisablePushCamera(a, e) {
         e ? this.SAl.has(a) || this.SAl.add(a) : this.SAl.has(a) && this.SAl.delete(a)
@@ -146,7 +147,7 @@ class UiCameraAnimationManager {
     }
     static n__(a) {
         var e, i;
-        a && (e = a.ViewName, StringUtils_1.StringUtils.IsEmpty(e) || (i = (e = UiCameraAnimationManager.GetCameraMappingData(e))?.GetUiCameraMappingConfig(), e && 0 !== i?.BodyTargetType && (a.HandleName = e.GetSourceHandleName(), a.Refresh())))
+        a && (e = a.ViewName, StringUtils_1.StringUtils.IsEmpty(e) || (i = (e = UiCameraAnimationManager.GetCameraMappingData(e))?.GetUiCameraMappingConfig(), e && 0 !== i?.BodyTargetType && (e.GetTargetBodyKey() && (a.HandleName = e.GetSourceHandleName()), a.Refresh())))
     }
     static vPo(a) {
         var e;
@@ -174,7 +175,7 @@ class UiCameraAnimationManager {
     }
     static ReactivateCameraHandle(a = !1, e = !1) {
         var i, t;
-        this.CurrentCameraHandle && !this.CurrentCameraHandle.GetIsPendingRevert() && (i = this.CurrentCameraHandle.GetHandleData()) && (t = i.ViewName, StringUtils_1.StringUtils.IsEmpty(t) || (t = UiCameraAnimationManager.GetCameraMappingData(t)) && (i.HandleName = t.GetSourceHandleName(), i.Refresh()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "重新激活镜头状态", ["handleData", i.ToString()]), this.CurrentCameraHandle.Activate(i, a, e))
+        this.CurrentCameraHandle && !this.CurrentCameraHandle.GetIsPendingRevert() && (i = this.CurrentCameraHandle.GetHandleData()) && (t = i.ViewName, StringUtils_1.StringUtils.IsEmpty(t) || (t = UiCameraAnimationManager.GetCameraMappingData(t)) && (t.GetTargetBodyKey() && (i.HandleName = t.GetSourceHandleName()), i.Refresh()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "重新激活镜头状态", ["handleData", i.ToString()]), this.CurrentCameraHandle.Activate(i, a, e))
     }
     static DeactivateCurrentCameraHandle() {
         this.CurrentCameraHandle && this.CurrentCameraHandle.Deactivate()

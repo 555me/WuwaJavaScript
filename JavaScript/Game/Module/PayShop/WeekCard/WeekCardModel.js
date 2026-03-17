@@ -10,28 +10,28 @@ const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class WeekCardModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.dLg = 0, this.mLg = 0, this.fLg = 0, this.gLg = 0, this.CLg = []
+        super(...arguments), this.pLg = 0, this.vLg = 0, this.yLg = 0, this.SLg = 0, this.MLg = []
     }
     get WeekCardId() {
-        return this.dLg
+        return this.pLg
     }
     get Days() {
-        return this.mLg
+        return this.vLg
     }
     get BuyTimeStamp() {
-        return this.fLg
+        return this.yLg
     }
     get EndTimeStamp() {
-        return this.gLg
+        return this.SLg
     }
     GetWeekCardContentInfo(e) {
-        return this.CLg[e]
+        return this.MLg[e]
     }
     GetAllWeekCardContentInfos() {
-        return this.CLg
+        return this.MLg
     }
     SetWeekCardInfo(e) {
-        this.dLg = e._kf, this.mLg = e.Pbs, this.fLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.ukf)), this.gLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.EndTimeStamp)), this.CLg = e.ckf, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveWeekCardDataEvent)
+        this.pLg = e.ukf, this.vLg = e.Pbs, this.yLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.ckf)), this.SLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.EndTimeStamp)), this.MLg = e.dkf, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveWeekCardDataEvent)
     }
     GetIsWeekCardBuyOpen() {
         var e = TimeUtil_1.TimeUtil.GetServerTime();
@@ -50,10 +50,10 @@ class WeekCardModel extends ModelBase_1.ModelBase {
         return e ? e.BeginTime : 0
     }
     GetHasBuyWeekCard() {
-        return 0 < this.gLg
+        return 0 < this.SLg
     }
     HasRewardUnReceive() {
-        return this.GetIsWeekCardInRewardStage() && this.CLg.some(e => 1 === e.H6n)
+        return this.GetIsWeekCardInRewardStage() && this.MLg.some(e => 1 === e.H6n)
     }
     GetWeekCardRedDotState() {
         return this.HasRewardUnReceive() || (this.GetWeekCardGiftData()?.GetPayShopGoods()?.GetIfNeedRemind() ?? !1)

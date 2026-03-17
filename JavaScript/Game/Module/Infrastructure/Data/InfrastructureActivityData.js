@@ -17,11 +17,11 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
     }
     OnInit(t) {
         t = t.G3m;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityData初始化 无效activityInfo") : this.uig(t.L$s)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityData初始化 无效activityInfo") : this.cig(t.L$s)
     }
     PhraseEx(t) {
         t = t.G3m;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityDataPhrase 无效activityInfo") : this.uig(t.L$s)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityDataPhrase 无效activityInfo") : this.cig(t.L$s)
     }
     GetExDataRedPointShowState() {
         return this.CheckRedDot()
@@ -49,7 +49,7 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
             r = t >= CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
         return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e, r)
     }
-    uig(t) {
+    cig(t) {
         this.K4m.clear();
         for (const r of t?.E$s ?? []) {
             var e = new InfrastructureLimitTaskData_1.InfrastructureLimitTaskData(r.s5n);

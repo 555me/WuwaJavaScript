@@ -42,19 +42,19 @@ class ActivityInviteNewbieController extends ActivityControllerBase_1.ActivityCo
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(18375, this.g5c)
+        Net_1.Net.Register(19891, this.g5c)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(18375)
+        Net_1.Net.UnRegister(19891)
     }
-    uuf() {
-        var e = new Protocol_1.Aki.Protocol.p1f;
-        Net_1.Net.Call(22129, e, e => {})
+    yuf() {
+        var e = new Protocol_1.Aki.Protocol.U1f;
+        Net_1.Net.Call(26385, e, e => {})
     }
     mIi() {
         let e = void 0;
         var t = ModelManager_1.ModelManager.InviteNewbieModel.RootUrl;
-        StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("InviteNewbie", 64, "无法获取根链接") : (e = PublicUtil_1.PublicUtil.GetExternalUrl(t, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("InviteNewbie", 64, "打开外部链接", ["url", e]), void 0 !== e && (ModelManager_1.ModelManager.InviteNewbieModel.SaveClickState(), this.uuf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InviteNewbieEntered), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.InviteNewbieModel.CurrentActivityId), ModelManager_1.ModelManager.InviteNewbieModel.IsInternalBrowser ? ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (e = PublicUtil_1.PublicUtil.GetExtendExternalUrl(e, !0), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenWebView("", e, !0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 64, "打开外部链接【带sdk，内部】", ["url", e])) : (e = PublicUtil_1.PublicUtil.GetExtendExternalUrl(e, !1), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenExternalUrl(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 64, "打开外部链接【不带sdk，外部】", ["url", e])) : (e = PublicUtil_1.PublicUtil.GetExtendExternalUrl(e, !1), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenExternalUrl(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 64, "打开外部链接【走配置，外部】", ["url", e]))))
+        StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("InviteNewbie", 64, "无法获取根链接") : (e = PublicUtil_1.PublicUtil.GetExternalUrl(t, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("InviteNewbie", 64, "打开外部链接", ["url", e]), void 0 !== e && (ModelManager_1.ModelManager.InviteNewbieModel.SaveClickState(), this.yuf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InviteNewbieEntered), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.InviteNewbieModel.CurrentActivityId), ModelManager_1.ModelManager.InviteNewbieModel.IsInternalBrowser ? ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (e = PublicUtil_1.PublicUtil.GetExtendExternalUrl(e, !0), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenWebView("", e, !0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 64, "打开外部链接【带sdk，内部】", ["url", e])) : (e = PublicUtil_1.PublicUtil.GetExtendExternalUrl(e, !1), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenExternalUrl(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 64, "打开外部链接【不带sdk，外部】", ["url", e])) : (e = PublicUtil_1.PublicUtil.GetExtendExternalUrl(e, !1), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenExternalUrl(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 64, "打开外部链接【走配置，外部】", ["url", e]))))
     }
 }
 exports.ActivityInviteNewbieController = ActivityInviteNewbieController;

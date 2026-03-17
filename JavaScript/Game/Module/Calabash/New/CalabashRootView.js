@@ -10,6 +10,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
+    UiManager_1 = require("../../../Ui/UiManager"),
     CommonTabComponentData_1 = require("../../Common/TabComponent/CommonTabComponentData"),
     CommonTabData_1 = require("../../Common/TabComponent/CommonTabData"),
     CommonTabTitleData_1 = require("../../Common/TabComponent/CommonTabTitleData"),
@@ -27,7 +28,7 @@ const UE = require("ue"),
         ["CalabashLevelUpTabView", CALABASH_LEVEL_UP_HELP_ID],
         ["CalabashCollectTabView", CALABASH_COLLECT_HELP_ID],
         ["VisionRecoveryTabView", VISION_RECOVERY_HELP_ID],
-        ["PhantomManageConfigView", InventoryDefine_1.MANAGE_CONFIG_HELP_ID],
+        ["PhantomManageConfigNewView", InventoryDefine_1.MANAGE_CONFIG_HELP_ID],
         ["VisionRefineTabView", VISION_REFINE_HELP_ID]
     ]);
 class CalabashRootView extends UiViewBase_1.UiViewBase {
@@ -55,13 +56,15 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
             var t = this.yvt[e],
                 i = t.ChildViewName,
                 e = this.Ivt.GetTabItemByIndex(e),
-                n = i === this.Lvt?.TabViewName ? this.Lvt?.Param : void 0;
-            this.Tvt.ToggleCallBack(t, i, e, n), this.Lvt && (this.Lvt.Param = void 0), this.t5e = viewHelpId.get(i) ?? -1, this.Ivt.SetHelpButtonShowState(0 < this.t5e), this.GetItem(3)?.SetUIActive("CalabashCollectTabView" === i)
+                a = i === this.Lvt?.TabViewName ? this.Lvt?.Param : void 0;
+            this.Tvt.ToggleCallBack(t, i, e, a), this.Lvt && (this.Lvt.Param = void 0), this.t5e = viewHelpId.get(i) ?? -1, this.Ivt.SetHelpButtonShowState(0 < this.t5e), this.maC(i)
         }, this.yqe = e => {
             e = this.yvt[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         }, this.Bvt = e => {
             ModelManager_1.ModelManager.CalabashModel.SaveIfSimpleState(!e)
+        }, this.faC = () => {
+            UiManager_1.UiManager.OpenView("PhantomManagerConfigSharePopItem")
         }, this.Pvt = () => {
             this.Ivt?.HideItem()
         }, this.xvt = () => {
@@ -75,9 +78,12 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
             [0, UE.UIItem],
             [1, UE.UIItem],
             [2, UE.UIExtendToggle],
-            [3, UE.UIItem]
+            [3, UE.UIItem],
+            [4, UE.UIButtonComponent],
+            [5, UE.UIText]
         ], this.BtnBindInfo = [
-            [2, this.Bvt]
+            [2, this.Bvt],
+            [4, this.faC]
         ]
     }
     OnAddEventListener() {
@@ -100,6 +106,10 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
     bvt() {
         this.yvt = ModelManager_1.ModelManager.CalabashModel?.GetViewTabList()
     }
+    maC(e) {
+        var t = "CalabashCollectTabView" === e || "PhantomManageConfigNewView" === e;
+        this.GetItem(3)?.SetUIActive(t), t && (this.GetExtendToggle(2)?.RootUIComp.SetUIActive("CalabashCollectTabView" === e), this.GetText(5)?.SetUIActive("CalabashCollectTabView" === e), this.GetButton(4)?.RootUIComp.SetUIActive("PhantomManageConfigNewView" === e))
+    }
     async qvt() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.fqe, this.pqe, this.yqe),
             e = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e, this.Rvt), this.Ivt.SetHelpButtonCallBack(this.dpt), this.yvt.length);
@@ -118,8 +128,8 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
         this.p1c("CalabashLevelUpTabView", "CalabashTab", !0), this.p1c("VisionRecoveryTabView", "VisionRecovery", !0), this.p1c("VisionRefineTabView", "VisionRefine", !0)
     }
     p1c(t, e, i) {
-        var n = this.yvt.findIndex(e => e.ChildViewName === t);
-        0 <= n && (n = this.Ivt.GetTabItemByIndex(n), i ? n?.BindRedDot(e) : n?.UnBindRedDot())
+        var a = this.yvt.findIndex(e => e.ChildViewName === t);
+        0 <= a && (a = this.Ivt.GetTabItemByIndex(a), i ? a?.BindRedDot(e) : a?.UnBindRedDot())
     }
     OnBeforeShow() {
         this.Dvt ? this.Nvt() : this.Tvt.SetCurrentTabViewState(!0), this.Dvt = !1, this.K8e()
@@ -138,6 +148,7 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
         this.Ivt.Destroy(), this.Tvt.DestroyTabViewComponent()
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
+        if ("Tab" === e[0]) return this.Tvt.GetCurrentTabView()?.GetGuideUiItemAndUiItemForShowEx(e.slice(1));
         const t = Number(e[0]);
         var i = this.Ivt.GetTabItemByIndex(this.yvt.findIndex(e => e.Id === t))?.GetRootItem();
         if (i) return [i, i];

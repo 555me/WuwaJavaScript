@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.PawnPerceptionComponent = exports.PawnInteractNewComponent = exports.PawnInfoManageComponent = exports.PawnAdsorbComponent = exports.UeSkeletalTickManageComponent = exports.UeMovementTickManageComponent = exports.UeComponentTickManageComponent = exports.UeActorTickManageComponent = exports.PostProcessBridgeComponent = exports.PerformanceComponent = exports.LevelTagComponent = exports.InteractItemComponent = exports.DurabilityComponent = exports.BaseUnifiedStateComponent = exports.BaseTagComponent = exports.CharacterSplineMoveComponent = exports.CharacterManipulateComponent = exports.CharacterLogicStateSyncComponent = exports.CharacterLevelShootComponent = exports.CharacterInputComponent = exports.CharacterHitComponent = exports.CharacterGlideComponent = exports.CharacterGaitComponent = exports.CharacterFootEffectComponent = exports.CharacterFollowComponent = exports.CharacterFightStateComponent = exports.CharacterExploreComponent = exports.CharacterCombatMessageComponent = exports.CharacterCaughtNewComponent = exports.CharacterAudioComponent = exports.CharacterAnimationSyncComponent = exports.CharacterAnimationComponent = exports.CharacterAiComponent = exports.CharacterActorComponent = exports.CharacterActionComponent = exports.VisionBuffComponent = exports.CharacterUnifiedStateComponent = exports.CharacterTriggerComponent = exports.CharacterStatisticsComponent = exports.CharacterPassiveSkillComponent = exports.CharacterMontageComponent = exports.CharacterGasDebugComponent = exports.CharacterGameplayCueComponent = exports.CharacterDamageComponent = exports.CharacterBuffComponent = exports.CharacterAttributeComponent = exports.CharacterAbilityComponent = exports.AnimalStateMachineComponent = exports.AnimalPerformComponent = exports.AnimalDeathSyncComponent = void 0, exports.SceneItemResetPositionComponent = exports.SceneItemReferenceComponent = exports.SceneItemReboundComponent = exports.SceneItemOutletComponent = exports.SceneItemNearbyTrackingComponent = exports.SceneItemMultiInteractionActorComponent = exports.SceneItemMovementSyncComponent = exports.SceneItemMonsterGachaItemComponent = exports.SceneItemManipulatableComponent = exports.SceneItemLevitateMagnetComponent = exports.SceneItemHitComponent = exports.SceneItemGuidePathComponent = exports.SceneItemGravityComponent = exports.SceneItemFanComponent = exports.SceneItemExploreInteractComponent = exports.SceneItemDropItemComponent = exports.SceneItemDamageComponent = exports.SceneItemConveyorBeltComponent = exports.SceneItemCaptureComponent = exports.SceneItemBuffProducerComponent = exports.SceneItemBuffConsumerComponent = exports.SceneItemBeamReceiveComponent = exports.SceneItemBeamCastComponent = exports.SceneItemAiInteractionComponent = exports.SceneItemAdviceComponent = exports.SceneItemActorComponent = exports.SceneBulletComponent = exports.SceneItemJigsawItemComponent = exports.SceneItemJigsawBaseComponent = exports.SceneItemTreasureBoxComponent = exports.GamePlayHitGearComponent = exports.GamePlayElevatorComponent = exports.SmartObjectComponent = exports.SceneItemTurntableControllerComponent = exports.SceneItemTimeTrackControlComponent = exports.SceneItemStateComponent = exports.SceneItemStateAudioComponent = exports.SceneItemPropertyComponent = exports.SceneItemProgressControlComponent = exports.SceneItemPortalComponent = exports.SceneItemPhysicalAttachComponent = exports.SceneItemMoveComponent = exports.SceneItemInteractAudioComponent = exports.SceneItemDynamicAttachTargetComponent = exports.SceneItemDebugComponent = exports.SceneItemAttachTargetComponent = exports.EffectAreaComponent = exports.AiWeaponMovementComponent = exports.PawnSensoryInfoComponent = exports.PawnSensoryComponent = void 0, exports.SceneItemTrackGuideComponent = exports.SceneItemTimeStopMachineComponent = exports.SceneItemTimeScaleComponent = exports.SceneItemRotatorComponent = exports.SceneItemResetSelfPositionComponent = void 0;
+}), exports.PawnPerceptionComponent = exports.PawnInteractNewComponent = exports.PawnInfoManageComponent = exports.PawnAdsorbComponent = exports.UeSkeletalTickManageComponent = exports.UeMovementTickManageComponent = exports.UeComponentTickManageComponent = exports.UeActorTickManageComponent = exports.PostProcessBridgeComponent = exports.PerformanceComponent = exports.LevelTagComponent = exports.InteractItemComponent = exports.DurabilityComponent = exports.BaseUnifiedStateComponent = exports.BaseTagComponent = exports.CharacterExploreComponent = exports.CharacterSplineMoveComponent = exports.CharacterManipulateComponent = exports.CharacterLogicStateSyncComponent = exports.CharacterLevelShootComponent = exports.CharacterInputComponent = exports.CharacterHitComponent = exports.CharacterGlideComponent = exports.CharacterGaitComponent = exports.CharacterFootEffectComponent = exports.CharacterFollowComponent = exports.CharacterFightStateComponent = exports.CharacterCombatMessageComponent = exports.CharacterCaughtNewComponent = exports.CharacterAudioComponent = exports.CharacterAnimationSyncComponent = exports.CharacterAnimationComponent = exports.CharacterAiComponent = exports.CharacterActorComponent = exports.CharacterActionComponent = exports.VisionBuffComponent = exports.CharacterUnifiedStateComponent = exports.CharacterTriggerComponent = exports.CharacterStatisticsComponent = exports.CharacterPassiveSkillComponent = exports.CharacterMontageComponent = exports.CharacterGasDebugComponent = exports.CharacterGameplayCueComponent = exports.CharacterDamageComponent = exports.CharacterBuffComponent = exports.CharacterAttributeComponent = exports.CharacterAbilityComponent = exports.AnimalStateMachineComponent = exports.AnimalPerformComponent = exports.AnimalDeathSyncComponent = void 0, exports.SceneItemReferenceComponent = exports.SceneItemReboundComponent = exports.SceneItemProceduralMaterialComponent = exports.SceneItemOutletComponent = exports.SceneItemNearbyTrackingComponent = exports.SceneItemMultiInteractionActorComponent = exports.SceneItemMovementSyncComponent = exports.SceneItemMonsterGachaItemComponent = exports.SceneItemManipulatableComponent = exports.SceneItemLevitateMagnetComponent = exports.SceneItemHitComponent = exports.SceneItemGuidePathComponent = exports.SceneItemGravityComponent = exports.SceneItemFanComponent = exports.SceneItemExploreInteractComponent = exports.SceneItemDropItemComponent = exports.SceneItemDamageComponent = exports.SceneItemConveyorBeltComponent = exports.SceneItemCaptureComponent = exports.SceneItemBuffProducerComponent = exports.SceneItemBuffConsumerComponent = exports.SceneItemBeamReceiveComponent = exports.SceneItemBeamCastComponent = exports.SceneItemAiInteractionComponent = exports.SceneItemAdviceComponent = exports.SceneItemActorComponent = exports.SceneBulletComponent = exports.SceneItemJigsawItemComponent = exports.SceneItemJigsawBaseComponent = exports.SceneItemTreasureBoxComponent = exports.GamePlayHitGearComponent = exports.GamePlayElevatorComponent = exports.SmartObjectComponent = exports.SceneItemTurntableControllerComponent = exports.SceneItemTimeTrackControlComponent = exports.SceneItemStateComponent = exports.SceneItemStateAudioComponent = exports.SceneItemPropertyComponent = exports.SceneItemProgressControlComponent = exports.SceneItemPortalComponent = exports.SceneItemPhysicalAttachComponent = exports.SceneItemMoveComponent = exports.SceneItemInteractAudioComponent = exports.SceneItemDynamicAttachTargetComponent = exports.SceneItemDebugComponent = exports.SceneItemAttachTargetComponent = exports.EffectAreaComponent = exports.AiWeaponMovementComponent = exports.PawnSensoryInfoComponent = exports.PawnSensoryComponent = void 0, exports.SceneItemTrackGuideComponent = exports.SceneItemTimeStopMachineComponent = exports.SceneItemTimeScaleComponent = exports.SceneItemRotatorComponent = exports.SceneItemResetSelfPositionComponent = exports.SceneItemResetPositionComponent = void 0;
 var AnimalDeathSyncComponent_1 = require("../NewWorld/Character/Animal/Component/AnimalDeathSyncComponent"),
     AnimalPerformComponent_1 = (Object.defineProperty(exports, "AnimalDeathSyncComponent", {
         enumerable: !0,
@@ -135,16 +135,10 @@ var AnimalDeathSyncComponent_1 = require("../NewWorld/Character/Animal/Component
             return CharacterCaughtNewComponent_1.CharacterCaughtNewComponent
         }
     }), require("../NewWorld/Character/Common/Component/CharacterCombatMessageComponent")),
-    CharacterExploreComponent_1 = (Object.defineProperty(exports, "CharacterCombatMessageComponent", {
+    CharacterFightStateComponent_1 = (Object.defineProperty(exports, "CharacterCombatMessageComponent", {
         enumerable: !0,
         get: function() {
             return CharacterCombatMessageComponent_1.CharacterCombatMessageComponent
-        }
-    }), require("../NewWorld/Character/Common/Component/Explore/CharacterExploreComponent")),
-    CharacterFightStateComponent_1 = (Object.defineProperty(exports, "CharacterExploreComponent", {
-        enumerable: !0,
-        get: function() {
-            return CharacterExploreComponent_1.CharacterExploreComponent
         }
     }), require("../NewWorld/Character/Common/Component/CharacterFightStateComponent")),
     CharacterFollowComponent_1 = (Object.defineProperty(exports, "CharacterFightStateComponent", {
@@ -207,10 +201,16 @@ var AnimalDeathSyncComponent_1 = require("../NewWorld/Character/Animal/Component
             return CharacterManipulateComponent_1.CharacterManipulateComponent
         }
     }), require("../NewWorld/Character/Common/Component/CharacterSplineMoveComponent")),
-    BaseTagComponent_1 = (Object.defineProperty(exports, "CharacterSplineMoveComponent", {
+    CharacterExploreComponent_1 = (Object.defineProperty(exports, "CharacterSplineMoveComponent", {
         enumerable: !0,
         get: function() {
             return CharacterSplineMoveComponent_1.CharacterSplineMoveComponent
+        }
+    }), require("../NewWorld/Character/Common/Component/Explore/CharacterExploreComponent")),
+    BaseTagComponent_1 = (Object.defineProperty(exports, "CharacterExploreComponent", {
+        enumerable: !0,
+        get: function() {
+            return CharacterExploreComponent_1.CharacterExploreComponent
         }
     }), require("../NewWorld/Common/Component/BaseTagComponent")),
     BaseUnifiedStateComponent_1 = (Object.defineProperty(exports, "BaseTagComponent", {
@@ -579,10 +579,16 @@ var AnimalDeathSyncComponent_1 = require("../NewWorld/Character/Animal/Component
             return SceneItemNearbyTrackingComponent_1.SceneItemNearbyTrackingComponent
         }
     }), require("../NewWorld/SceneItem/SceneItemOutletComponent")),
-    SceneItemReboundComponent_1 = (Object.defineProperty(exports, "SceneItemOutletComponent", {
+    SceneItemProceduralMaterialComponent_1 = (Object.defineProperty(exports, "SceneItemOutletComponent", {
         enumerable: !0,
         get: function() {
             return SceneItemOutletComponent_1.SceneItemOutletComponent
+        }
+    }), require("../NewWorld/SceneItem/SceneItemProceduralMaterialComponent")),
+    SceneItemReboundComponent_1 = (Object.defineProperty(exports, "SceneItemProceduralMaterialComponent", {
+        enumerable: !0,
+        get: function() {
+            return SceneItemProceduralMaterialComponent_1.SceneItemProceduralMaterialComponent
         }
     }), require("../NewWorld/SceneItem/SceneItemReboundComponent")),
     SceneItemReferenceComponent_1 = (Object.defineProperty(exports, "SceneItemReboundComponent", {

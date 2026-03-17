@@ -7,6 +7,7 @@ const ChatBgAll_1 = require("../../../Core/Define/ConfigQuery/ChatBgAll"),
     ChatDialogAll_1 = require("../../../Core/Define/ConfigQuery/ChatDialogAll"),
     ChatDialogById_1 = require("../../../Core/Define/ConfigQuery/ChatDialogById"),
     ChatPartnerById_1 = require("../../../Core/Define/ConfigQuery/ChatPartnerById"),
+    PhoneInputTimeById_1 = require("../../../Core/Define/ConfigQuery/PhoneInputTimeById"),
     ShortMessageByAll_1 = require("../../../Core/Define/ConfigQuery/ShortMessageByAll"),
     ShortMessageById_1 = require("../../../Core/Define/ConfigQuery/ShortMessageById"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
@@ -34,9 +35,12 @@ class PhoneMsgConfig extends ConfigBase_1.ConfigBase {
             t = e.FlowId,
             o = e.StateId;
         for (const i of ShortMessageByAll_1.configShortMessageByAll.GetConfigList()) {
-            var a = i.FlowParam;
-            if (3 === a.length && (a[0] === r && parseInt(a[1]) === t && parseInt(a[2]) === o)) return i
+            var n = i.FlowParam;
+            if (3 === n.length && (n[0] === r && parseInt(n[1]) === t && parseInt(n[2]) === o)) return i
         }
+    }
+    GetPhoneInputTimeConfig(e) {
+        return PhoneInputTimeById_1.configPhoneInputTimeById.GetConfig(e)
     }
 }
 exports.PhoneMsgConfig = PhoneMsgConfig;

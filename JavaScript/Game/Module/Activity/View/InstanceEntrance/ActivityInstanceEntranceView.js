@@ -9,6 +9,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiTickViewBase_1 = require("../../../../Ui/Base/UiTickViewBase"),
     PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem"),
+    UiManager_1 = require("../../../../Ui/UiManager"),
     HelpController_1 = require("../../../Help/HelpController"),
     InstanceDungeonDefine_1 = require("../../../InstanceDungeon/Define/InstanceDungeonDefine"),
     DynScrollView_1 = require("../../../Util/ScrollView/DynScrollView"),
@@ -20,6 +21,8 @@ class ActivityInstanceEntranceView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.C0t = void 0, this.OBl = void 0, this.wth = void 0, this.NBl = void 0, this.FBl = 0, this.mli = void 0, this.Cli = void 0, this.Lli = (t, e, i) => {
             return new ActivityInstanceEntranceScrollItem_1.ActivityInstanceEntranceScrollItem
+        }, this.yli = () => {
+            UiManager_1.UiManager.CloseView(this.Info.Name)
         }, this.vMl = () => {
             this.OBl?.RefreshDropDownItem(this.C0t), this.OBl?.RefreshRecommendLevelItem(this.C0t)
         }, this.VBl = t => {
@@ -29,7 +32,7 @@ class ActivityInstanceEntranceView extends UiTickViewBase_1.UiTickViewBase {
         }, this.kUc = () => {
             HelpController_1.HelpController.OpenHelpById(InstanceDungeonDefine_1.DUNGEON_ARCHIVE_HELP_ID)
         }, this.xli = () => {
-            this.CloseMe()
+            this.UiViewSequence.PlaySequencePurely("Close01", !0)
         }
     }
     OnRegisterComponent() {
@@ -49,6 +52,9 @@ class ActivityInstanceEntranceView extends UiTickViewBase_1.UiTickViewBase {
         this.C0t = this.OpenParam, this.wth = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(6)), await this.wth.CreateCaptionStateItem(this.kUc), this.OUc(this.C0t.GetActivityEntranceSelectItemData()?.GetCurrentSelectData()), this.WBl(this.C0t.GetActivityEntranceCaptionItemData());
         var t = [];
         this.OBl = new ActivityInstanceEntranceInfoItem_1.ActivityInstanceEntranceInfoItem, t.push(this.OBl.CreateThenShowByResourceIdAsync("UiItem_InstanceDungeon_RightInfo", this.GetItem(5))), this.mli = new ActivityInstanceEntranceDynItem_1.ActivityInstanceEntranceDynItem, this.Cli = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(0), this.GetItem(1), this.mli, this.Lli), t.push(this.Cli.Init()), this.C0t.GetActivityEntrancePointData() && (this.NBl = new ActivityInstanceEntranceScoreItem_1.ActivityInstanceEntranceScoreItem, t.push(this.NBl.CreateThenShowByResourceIdAsync("UiItem_CheckpointsLScoreB", this.GetItem(8)))), await Promise.all(t), this.OBl.RefreshView(this.C0t), this.QBl(this.C0t.GetActivityEntrancePointData()), this.Fth(this.C0t)
+    }
+    OnStart() {
+        this.UiViewSequence.AddSequenceFinishEvent("Close01", this.yli)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshActivityEntranceScroller, this.jBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshActivityEntranceItemContent, this.VBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshInstancedRecommendLevel, this.vMl)

@@ -44,7 +44,7 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
         return e ? (this.Lo = e, this.Ymn = this.Lo.Duration * BattleUiDefine_1.SECOND_TO_MILLISECOND, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamReceiveComp] 组件配置缺失", ["PbDataId", this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate() {
-        this.Hte = this.Entity.GetComponent(214), this.Lie = this.Entity.GetComponent(208), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn)
+        this.Hte = this.Entity.GetComponent(215), this.Lie = this.Entity.GetComponent(209), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn)
     }
     OnEnd() {
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn), !0
@@ -66,7 +66,7 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
     }
     edn(t) {
         var e = Protocol_1.Aki.Protocol.Cgs.create();
-        e.F4n = this.EIe.GetCreatureDataId(), e.c6n = t, Net_1.Net.Call(16599, e, e => {
+        e.F4n = this.EIe.GetCreatureDataId(), e.c6n = t, Net_1.Net.Call(24158, e, e => {
             e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[BeamReceiveComp] 请求执行光线接收行为出错", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["EntityBeamReceiveType", t], ["Response", e])
         })
     }
@@ -83,5 +83,5 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
         }
     }
 };
-SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(225)], SceneItemBeamReceiveComponent), exports.SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent;
+SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(226)], SceneItemBeamReceiveComponent), exports.SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent;
 //# sourceMappingURL=SceneItemBeamReceiveComponent.js.map

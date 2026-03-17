@@ -27,23 +27,23 @@ class FragmentMemoryController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateViewInstance, this.AHe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(15812, this.ewn), Net_1.Net.Register(22335, this.twn)
+        Net_1.Net.Register(15714, this.ewn), Net_1.Net.Register(27992, this.twn)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15812), Net_1.Net.UnRegister(22335)
+        Net_1.Net.UnRegister(15714), Net_1.Net.UnRegister(27992)
     }
     static t6i() {
         0 !== ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId && !UiManager_1.UiManager.IsViewShow("ObtainFragmentView") && UiManager_1.UiManager.IsViewShow("BattleView") && (ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId === ModelManager_1.ModelManager.FragmentMemoryModel.CurrentTrackFragmentId && ModelManager_1.ModelManager.FragmentMemoryModel.TryRemoveCurrentTrackEntity(), UiManager_1.UiManager.OpenView("ObtainFragmentView", ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId))
     }
     static RequestPhotoMemory() {
-        Net_1.Net.Call(20171, Protocol_1.Aki.Protocol.Afs.create(), e => {
+        Net_1.Net.Call(22857, Protocol_1.Aki.Protocol.Afs.create(), e => {
             ModelManager_1.ModelManager.FragmentMemoryModel.OnPhotoMemoryResponse(e)
         })
     }
     static RequestMemoryReward(e) {
         var t = Protocol_1.Aki.Protocol.xfs.create();
-        t.QVn = e, Net_1.Net.Call(20498, t, e => {
-            e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 17900)
+        t.QVn = e, Net_1.Net.Call(28246, t, e => {
+            e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 29010)
         })
     }
     static OpenFragmentMemoryView() {

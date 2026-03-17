@@ -84,8 +84,8 @@ class TsLguiEventSystemActor extends UE.LGUIEventSystemActor {
     SimulateClickButton(t, e, i = new UE.Vector2D(.5, .5)) {
         return this.StandaloneInputModule.SimulationLineTrace(t, e, i)
     }
-    SimulationPointerDownUp(t, e, i) {
-        return this.StandaloneInputModule.SimulationPointerDownUp(t, e, i)
+    SimulationPointerDownUp(t, e, i, s) {
+        return this.StandaloneInputModule.SimulationPointerDownUp(t, e, i, s)
     }
     SimulationPointerTrigger(t, e) {
         this.StandaloneInputModule.SimulationPointerTrigger(t, e)

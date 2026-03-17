@@ -11,7 +11,7 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     UseBuffItemRoleData_1 = require("./UseBuffItemRoleData");
 class BuffItemModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.F0t = new Map, this.lnt = new Map, this.K4l = new Map, this.dqm = new Map, this.V0t = 0, this.H0t = void 0, this.j0t = void 0, this.W0t = 0, this.zqg = [], this.K0t = e => {
+        super(...arguments), this.F0t = new Map, this.lnt = new Map, this.K4l = new Map, this.dqm = new Map, this.V0t = 0, this.H0t = void 0, this.j0t = void 0, this.W0t = 0, this.LOg = [], this.K0t = e => {
             this.GetBuffItemRemainCdTime(this.W0t) <= 0 && (this.j0t && this.j0t(), this.Q0t())
         }
     }
@@ -109,17 +109,17 @@ class BuffItemModel extends ModelBase_1.ModelBase {
         return t
     }
     SetCurrentPreviewItemData(e, t) {
-        this.zqg = [];
+        this.LOg = [];
         e = ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemByItemId(e);
         if (0 !== (e?.length ?? 0))
             for (const i of e)
                 if (i.RoleId === t) {
-                    TotalTopUpDefine_1.TotalTopUpUtil.Debug("填充Buff", ["RoleId", i.RoleId], ["Buffs", i.Buffs]), this.zqg = [...i.Buffs];
+                    TotalTopUpDefine_1.TotalTopUpUtil.Debug("填充Buff", ["RoleId", i.RoleId], ["Buffs", i.Buffs]), this.LOg = [...i.Buffs];
                     break
                 }
     }
     GetCurrentPreviewItemBuffList() {
-        return this.zqg
+        return this.LOg
     }
 }
 exports.BuffItemModel = BuffItemModel;

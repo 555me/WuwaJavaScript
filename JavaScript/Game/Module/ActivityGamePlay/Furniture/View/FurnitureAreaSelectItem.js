@@ -7,7 +7,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class FurnitureAreaSelectItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.Leg = t => {
+        super(...arguments), this.Pe = void 0, this.weg = t => {
             1 === t && this.Pe && this.Pe.OnSelected(this.Pe.AreaId)
         }
     }
@@ -23,7 +23,7 @@ class FurnitureAreaSelectItem extends UiPanelBase_1.UiPanelBase {
             [7, UE.UIText],
             [8, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.Leg]
+            [0, this.weg]
         ]
     }
     Refresh(t) {

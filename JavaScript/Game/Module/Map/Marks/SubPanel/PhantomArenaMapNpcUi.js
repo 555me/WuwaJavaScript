@@ -11,8 +11,8 @@ const UE = require("ue"),
     PhantomArenaDefine_1 = require("../../../PhantomArena/PhantomArenaDefine");
 class PhantomArenaMapNpcUi extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.sHf = !1, this.MCt = 0, this.A4_ = e => {
-            "Start" === e && this.sHf && (this.SPe?.PlaySequence("Unlock"), this.sHf = !1)
+        super(...arguments), this.SPe = void 0, this.aHf = !1, this.MCt = 0, this.A4_ = e => {
+            "Start" === e && this.aHf && (this.SPe?.PlaySequence("Unlock"), this.aHf = !1)
         }
     }
     OnRegisterComponent() {
@@ -33,7 +33,7 @@ class PhantomArenaMapNpcUi extends UiPanelBase_1.UiPanelBase {
     }
     SetData(e) {
         var a, r;
-        this.MCt !== e && (this.MCt = e, (a = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(e)) ? (r = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(a.Id), this.GetTexture(6)?.SetUIActive(2 === r), this.GetItem(4)?.SetUIActive(2 === r), this.GetItem(3)?.SetUIActive(0 === r), r = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(a.Id)?.VCf ?? !0 ? a.NpcMapHead : ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(PhantomArenaDefine_1.MYSTERY_NPC_HEAD), this.TrySetTextureByPath(r, this.GetTexture(2)), this.GetText(1)?.SetText(a.NpcNumber), (r = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentPhantomArenaActivityData()?.GetCurrentUnlockChallengeIds())?.has(a.Id) && (this.sHf = !0, r.delete(a.Id))) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapNpcUi找不到对应的挑战数据", ["markId", e]))
+        this.MCt !== e && (this.MCt = e, (a = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(e)) ? (r = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(a.Id), this.GetTexture(6)?.SetUIActive(2 === r), this.GetItem(4)?.SetUIActive(2 === r), this.GetItem(3)?.SetUIActive(0 === r), r = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(a.Id)?.lpf ?? !0 ? a.NpcMapHead : ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(PhantomArenaDefine_1.MYSTERY_NPC_HEAD), this.TrySetTextureByPath(r, this.GetTexture(2)), this.GetText(1)?.SetText(a.NpcNumber), (r = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentPhantomArenaActivityData()?.GetCurrentUnlockChallengeIds())?.has(a.Id) && (this.aHf = !0, r.delete(a.Id))) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapNpcUi找不到对应的挑战数据", ["markId", e]))
     }
     OnBeforeDestroy() {
         this.SPe?.Clear()

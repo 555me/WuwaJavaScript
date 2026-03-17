@@ -27,7 +27,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
 let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.ytn = void 0, this.Itn = void 0, this.vzi = void 0, this.Ttn = void 0, this.Ltn = (e, t) => {
-            var o = this.Entity.GetComponent(209);
+            var o = this.Entity.GetComponent(210);
             o ? (this.vzi = o.GetInteractController(), this.vzi ? t ? this.Dtn() ? this.Rtn() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "队伍内没有符合处决条件的角色") : this.Itn && (this.vzi.RemoveClientInteractOption(this.Itn), this.Itn = void 0) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find interactController")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find PawnInteractNewComponent")
         }
     }
@@ -35,7 +35,7 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         return !0
     }
     OnActivate() {
-        var e = this.Entity.GetComponent(217),
+        var e = this.Entity.GetComponent(218),
             t = this.Entity.GetComponent(0),
             o = t.GetMonsterComponent().FightConfigId;
         this.Ttn = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(o), this.ytn = e.ListenForTagAddOrRemove(-121513115, this.Ltn), this.ytn = e.ListenForTagAddOrRemove(-450292135, (e, t) => {

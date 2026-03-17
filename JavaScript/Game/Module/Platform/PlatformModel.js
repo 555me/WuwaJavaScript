@@ -43,7 +43,7 @@ class PlatformModel extends ModelBase_1.ModelBase {
         let e = 0;
         Info_1.Info.IsInKeyBoard() ? e = 1 : Info_1.Info.IsInGamepad() ? e = 2 : Info_1.Info.IsInTouch() && (e = 3);
         var t = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor;
-        t?.IsValid() && t.SetCurrentInputKeyType(e), UE.BasePlayerController.SetUseSonyGamepadState(Info_1.Info.IsPsGamepad())
+        t?.IsValid() && t.SetCurrentInputKeyType(e), UE.BasePlayerController.SetUseSonyGamepadState(Info_1.Info.IsPsGamepad()), UE.BasePlayerController.SetUseGamepadState(Info_1.Info.IsInGamepad())
     }
     cWa() {
         var t = UE.RawInputFunctionLibrary.GetRegisteredDevices();

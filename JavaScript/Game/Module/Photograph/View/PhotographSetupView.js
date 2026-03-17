@@ -9,8 +9,6 @@ const puerts_1 = require("puerts"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    LocalStorage_1 = require("../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
@@ -34,7 +32,8 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase {
         }, this.jKi = () => {
             this.VKi(2)
         }, this.T1_ = () => {
-            LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterRedPoint, !0) && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterRedPoint, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotFilter), this.c4_?.RefreshRedDot()), this.VKi(3)
+            var t = ModelManager_1.ModelManager.ServerStorageModel.Get(21);
+            (t.Get() ?? !0) && (t.Set(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotFilter), this.c4_?.RefreshRedDot()), this.VKi(3)
         }, this.moc = i => {
             this.UiScrollView.OnLateUpdate.Bind(t => {
                 TimerSystem_1.GameplayTimerSystem.Next(() => {

@@ -13,7 +13,7 @@ class TsAnimNotifyEndSkill extends UE.KuroAnimNotify {
         if (e instanceof TsBaseCharacter_1.default) {
             e = e.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
-            var t = e.GetComponent(217),
+            var t = e.GetComponent(218),
                 a = e.GetComponent(43),
                 i = e.GetComponent(185);
             if (!t?.Valid || !a?.Valid || !i?.Valid || a.IsSkillMontageInvalid(r.GetName())) return !1;

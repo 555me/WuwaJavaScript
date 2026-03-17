@@ -13,7 +13,7 @@ const puerts_1 = require("puerts"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class DeadEyeFloaterShooterTargetItem extends CommonMarkItem_1.CommonMarkItem {
     constructor(e, t, s) {
-        super(e), this.AimRange = t, this.TargetEntity = s, this.Ocm = !1, this.MQf = void 0
+        super(e), this.AimRange = t, this.TargetEntity = s, this.Ocm = !1, this.EQf = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,11 +21,11 @@ class DeadEyeFloaterShooterTargetItem extends CommonMarkItem_1.CommonMarkItem {
         ]
     }
     OnStart() {
-        this.MQf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.UpdatePositionAndRotation(), this.GetItem(0).SetUIActive(!1), this.Ocm = !1
+        this.EQf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.UpdatePositionAndRotation(), this.GetItem(0).SetUIActive(!1), this.Ocm = !1
     }
     async OnBeforeHideAsync() {
         var e;
-        this.IsLocked && (e = new CustomPromise_1.CustomPromise, await this.MQf?.PlaySequenceAsync("Close", e))
+        this.IsLocked && (e = new CustomPromise_1.CustomPromise, await this.EQf?.PlaySequenceAsync("Close", e))
     }
     OnTick(e) {
         var t;
@@ -33,7 +33,7 @@ class DeadEyeFloaterShooterTargetItem extends CommonMarkItem_1.CommonMarkItem {
     }
     async PlayClickSequence() {
         var e = new CustomPromise_1.CustomPromise;
-        await this.MQf?.PlaySequenceAsync("Click", e)
+        await this.EQf?.PlaySequenceAsync("Click", e)
     }
     gzm(e) {
         var t = .5 * this.AimRange.X,
@@ -41,7 +41,7 @@ class DeadEyeFloaterShooterTargetItem extends CommonMarkItem_1.CommonMarkItem {
         return e.X >= -t && e.X <= t && e.Y >= -s && e.Y <= s
     }
     m7c() {
-        this.IsLocked || (this.TargetEntity && ModelManager_1.ModelManager.DeadEyeModeModel.RecordLockedTarget(this.TargetEntity), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked), this.MQf?.PlayLevelSequenceByName("Start"))
+        this.IsLocked || (this.TargetEntity && ModelManager_1.ModelManager.DeadEyeModeModel.RecordLockedTarget(this.TargetEntity), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked), this.EQf?.PlayLevelSequenceByName("Start"))
     }
     get IsLocked() {
         return this.Ocm

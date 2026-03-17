@@ -20,17 +20,17 @@ class WorldMapSecondaryUiLayoutB extends WorldMapSecondaryUi_1.WorldMapSecondary
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.OLf(), this.MapTipsActivateTipPanel = new MapTipsActivateTipPanel_1.MapTipsActivateTipPanel, this.lGf();
+        await super.OnBeforeStartAsync(), this.GLf(), this.MapTipsActivateTipPanel = new MapTipsActivateTipPanel_1.MapTipsActivateTipPanel, this._Gf();
         var t = [];
-        t.push(this._Gf(this.LayoutContext)), t.push(this.MapTipsActivateTipPanel.CreateByActorAsync(this.GetItem(13).GetOwner())), await Promise.all(t)
+        t.push(this.uGf(this.LayoutContext)), t.push(this.MapTipsActivateTipPanel.CreateByActorAsync(this.GetItem(13).GetOwner())), await Promise.all(t)
     }
-    OLf() {
+    GLf() {
         this.LeftConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(7)), this.LeftConfirmBtn.SetFunction(this.OnLeftConfirmBtnClick), this.RightConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(8)), this.RightConfirmBtn.SetFunction(this.OnRightConfirmBtnClick), this.MiddleCenterBtn = new ButtonItem_1.ButtonItem(this.GetButton(12).RootUIComp), this.MiddleCenterBtn.SetFunction(this.OnMiddleCenterBtnClick)
     }
-    lGf() {
+    _Gf() {
         this.LayoutContext = new WorldMapSecondaryUiContext_1.WorldMapSecondaryUiContext, this.LayoutContext.TrackButtonItem = this.LeftConfirmBtn, this.LayoutContext.MapTipsActivateTipPanel = this.MapTipsActivateTipPanel
     }
-    async _Gf(t) {
+    async uGf(t) {
         this.AutoPilotContext = new WorldMapSecondaryUiAutoPilotContext_1.WorldMapSecondaryUiAutoPilotContext(t), this.AutoPilotContext.SetCloseSecondaryUiFunction(this.Close), this.AutoPilotContext.SetDownStateBtnRoot(this.GetItem(15)), this.AutoPilotContext.SetUiParent(this.GetItem(14)), this.AutoPilotContext.RefreshPanelCallback = this.PKt, await this.AutoPilotContext.InitAutoPilotUi()
     }
     OnStart() {

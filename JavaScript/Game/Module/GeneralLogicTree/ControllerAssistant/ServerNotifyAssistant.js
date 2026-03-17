@@ -115,7 +115,7 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                         InfrastructureController_1.InfrastructureController.OpenMaterialDelivery(o.h5n, o.s5n, t.w5n, 1);
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_MotorRaceChallenge:
-                        o = t.nAf;
+                        o = t.sAf;
                         if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 71, "ActionOpenSystemBoardNotify:打开摩托模拟赛结算时，服务端下发参数为空"));
                         o = new GeneralLogicTreeDefine_1.MotorSettlementViewParams(o.SMs, o.aS_, o.hS_, o.lS_, t.w5n);
                         UiManager_1.UiManager.OpenView("MotorRaceSettlementView", o)
@@ -125,10 +125,10 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
     }
     OnDestroy() {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(21837, this.X$t), Net_1.Net.Register(29706, this.$$t), Net_1.Net.Register(29050, this.Y$t), Net_1.Net.Register(16463, this.J$t), Net_1.Net.Register(19340, this.z$t), Net_1.Net.Register(28444, this.Z$t), Net_1.Net.Register(29984, this.eYt), Net_1.Net.Register(26956, this.iYt), Net_1.Net.Register(25726, this.oYt), Net_1.Net.Register(26353, this.rYt), Net_1.Net.Register(28790, this.nYt), Net_1.Net.Register(26781, this.sYt), Net_1.Net.Register(18925, this.uMa), Net_1.Net.Register(20130, this.Ahl)
+        Net_1.Net.Register(15582, this.X$t), Net_1.Net.Register(16899, this.$$t), Net_1.Net.Register(19876, this.Y$t), Net_1.Net.Register(16853, this.J$t), Net_1.Net.Register(27198, this.z$t), Net_1.Net.Register(26107, this.Z$t), Net_1.Net.Register(22761, this.eYt), Net_1.Net.Register(16820, this.iYt), Net_1.Net.Register(22515, this.oYt), Net_1.Net.Register(29401, this.rYt), Net_1.Net.Register(24196, this.nYt), Net_1.Net.Register(22508, this.sYt), Net_1.Net.Register(29058, this.uMa), Net_1.Net.Register(26988, this.Ahl)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(21837), Net_1.Net.UnRegister(29706), Net_1.Net.UnRegister(29050), Net_1.Net.UnRegister(16463), Net_1.Net.UnRegister(28444), Net_1.Net.UnRegister(29984), Net_1.Net.UnRegister(26956), Net_1.Net.UnRegister(25726), Net_1.Net.UnRegister(26353), Net_1.Net.UnRegister(28790), Net_1.Net.UnRegister(26781), Net_1.Net.UnRegister(18925), Net_1.Net.UnRegister(20130)
+        Net_1.Net.UnRegister(15582), Net_1.Net.UnRegister(16899), Net_1.Net.UnRegister(19876), Net_1.Net.UnRegister(16853), Net_1.Net.UnRegister(26107), Net_1.Net.UnRegister(22761), Net_1.Net.UnRegister(16820), Net_1.Net.UnRegister(22515), Net_1.Net.UnRegister(29401), Net_1.Net.UnRegister(24196), Net_1.Net.UnRegister(22508), Net_1.Net.UnRegister(29058), Net_1.Net.UnRegister(26988)
     }
     OpenSystemBoardResultRequest(e, r) {
         var o = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
@@ -137,8 +137,8 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                 j7n: e,
                 w5n: r
             });
-        Net_1.Net.Call(27834, o, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17323, void 0, !1)
+        Net_1.Net.Call(24916, o, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26867, void 0, !1)
         })
     }
 }

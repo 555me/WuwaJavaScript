@@ -51,7 +51,7 @@ class TsUiNavigationBehaviorListener extends UE.UINavigationBehaviour {
     OnNotifyNotInteractiveBP() {
         GlobalData_1.GlobalData.GameInstance && (this.GetNavigationComponent().SetIsInteractive(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "导航对象不可交互", ["name", this.RootUIComp.displayName]), UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKey(), this.DisActiveHandle())
     }
-    OnDestroyBP() {
+    OnPreDestroyBP() {
         GlobalData_1.GlobalData.GameInstance && (this.DisActiveHandle(), this.UnBindLoopScrollView(), this.UnRegisterListenerToPanel(), this.NavigationComponent?.Clear(), this.PanelConfig = void 0, this.LayoutBase = void 0)
     }
     AwakeInit() {

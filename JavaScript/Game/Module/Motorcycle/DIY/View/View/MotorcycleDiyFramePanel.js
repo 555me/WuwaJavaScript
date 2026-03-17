@@ -9,7 +9,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../../Manager/ModelManager");
 class MotorcycleDiyFramePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Byf = () => {
+        super(...arguments), this.Yyf = () => {
             ModelManager_1.ModelManager.MotorcycleDiyModel.ResetSelectedItemInfo();
             UiManager_1.UiManager.OpenView("MotorcycleDiyRootView", {
                 OpenTabView: "MotorcycleDiyFrameTabView",
@@ -26,7 +26,7 @@ class MotorcycleDiyFramePanel extends UiPanelBase_1.UiPanelBase {
             [3, UE.UITexture],
             [4, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.Byf]
+            [0, this.Yyf]
         ]
     }
     Refresh(e) {

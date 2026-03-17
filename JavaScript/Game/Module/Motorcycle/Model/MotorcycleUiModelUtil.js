@@ -15,11 +15,11 @@ class MotorcycleUiModelUtil {
     static DestroyMotor() {
         UiSceneManager_1.UiSceneManager.DestroyMotorSkeletalHandle()
     }
-    static oGg() {
+    static OGg() {
         var t = UiSceneManager_1.UiSceneManager.GetMotorSkeletalHandle();
         return t && t.Model
     }
-    static uNg() {
+    static KNg() {
         return {
             FrameId: ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedFrameId(),
             StickerIds: ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerIdList(),
@@ -27,22 +27,22 @@ class MotorcycleUiModelUtil {
         }
     }
     static IsMotorCreated() {
-        return void 0 !== this.oGg()
+        return void 0 !== this.OGg()
     }
     static ShowMotor(t) {
-        var e = this.oGg();
-        e && (UiModelUtil_1.UiModelUtil.SetVisible(e, t), e.CheckGetComponent(37).ShowAllDecoration(t))
+        var e = this.OGg();
+        e && (UiModelUtil_1.UiModelUtil.SetVisible(e, t), e.CheckGetComponent(39).ShowAllDecoration(t))
     }
     static ShowMotorLoadingIcon(t) {
-        var e = this.oGg();
+        var e = this.OGg();
         e && (e = e.CheckGetComponent(3)) && e.SetLoadingActive(t)
     }
     static LoadEquippedMotor(t) {
         var e;
-        ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSkin() ? (e = this.uNg(), this.LoadMotorByParam(e, t)) : (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId(), this.LoadMotorBySkinId(e, t))
+        ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSkin() ? (e = this.KNg(), this.LoadMotorByParam(e, t)) : (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId(), this.LoadMotorBySkinId(e, t))
     }
     static LoadEquippedMotorAndRole(t, e, i) {
-        this.oGg().CheckGetComponent(32).SetRoleData(t, e, i), ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSkin() ? (t = this.uNg(), this.LoadMotorByParam(t)) : (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId(), this.LoadMotorBySkinId(e))
+        this.OGg().CheckGetComponent(34).SetRoleData(t, e, i), ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSkin() ? (t = this.KNg(), this.LoadMotorByParam(t)) : (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId(), this.LoadMotorBySkinId(e))
     }
     static LoadMotorBySkinId(t, e) {
         var t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(t);
@@ -53,15 +53,15 @@ class MotorcycleUiModelUtil {
         }, this.LoadMotorByParam(t, e))
     }
     static LoadMotorByParam(i, a) {
-        const r = this.oGg();
+        const r = this.OGg();
         if (r) {
             var o = r.CheckGetComponent(2),
                 s = r.CheckGetComponent(1);
-            const _ = r.CheckGetComponent(32),
+            const _ = r.CheckGetComponent(34),
                 d = i.FrameId,
                 g = i.StickerIds ?? [];
             var n = i.DecorationIds ?? [];
-            if (_.GetFrameId() === d) this.aGg(g), this.NFg(n), a?.(r);
+            if (_.GetFrameId() === d) this.FGg(g), this.yNg(n), a?.(r);
             else {
                 this.ShowMotor(!1);
                 var c, M = [],
@@ -76,24 +76,24 @@ class MotorcycleUiModelUtil {
                 s.SetTransformByTag("RoleCase");
                 let t = 0;
                 const f = () => {
-                    ++t >= e && (this.Y5g(h), this.TGg(v), this.aGg(g), this.ShowMotor(!0), a?.(r))
+                    ++t >= e && (this.t6g(h), this.oFg(v), this.FGg(g), this.ShowMotor(!0), a?.(r))
                 };
                 o.LoadModelByModelId(i.ModelId, !0, () => {
                     _.SetFrameId(d), _.SetStickerIdList(g), f()
-                }, M), this.NFg(n, f)
+                }, M), this.yNg(n, f)
             }
         }
     }
     static SetEmptySticker(t) {
         var e;
-        t <= 0 || (e = this.oGg()) && (e = e.CheckGetComponent(36)) && e.RemoveStickerMaterial(t)
+        t <= 0 || (e = this.OGg()) && (e = e.CheckGetComponent(38)) && e.RemoveStickerMaterial(t)
     }
     static AddMaterialByStickerId(t) {
         var e;
-        t <= 0 || (e = this.oGg()) && (e = e.CheckGetComponent(36)) && e.AddStickerMaterial(t)
+        t <= 0 || (e = this.OGg()) && (e = e.CheckGetComponent(38)) && e.AddStickerMaterial(t)
     }
-    static Y5g(t) {
-        var e = this.oGg();
+    static t6g(t) {
+        var e = this.OGg();
         if (e) {
             var i = e.CheckGetComponent(11);
             if (i) {
@@ -102,18 +102,18 @@ class MotorcycleUiModelUtil {
             }
         }
     }
-    static TGg(t) {
+    static oFg(t) {
         var e, i;
-        StringUtils_1.StringUtils.IsBlank(t) || (e = this.oGg()) && (i = e.CheckGetComponent(2), e = e.CheckGetComponent(10)) && i && (i = i.GetLoadedResource(t), e.PlayAnimation(i, !1))
+        StringUtils_1.StringUtils.IsBlank(t) || (e = this.OGg()) && (i = e.CheckGetComponent(2), e = e.CheckGetComponent(10)) && i && (i = i.GetLoadedResource(t), e.PlayAnimation(i, !1))
     }
-    static aGg(e) {
+    static FGg(e) {
         var i = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART;
         for (let t = 0; t < i.length; t++) {
             var a = e[t];
             a ? this.AddMaterialByStickerId(a) : this.SetEmptySticker(i[t])
         }
     }
-    static NFg(e, i) {
+    static yNg(e, i) {
         var a = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART;
         for (let t = 0; t < a.length; t++) {
             var r = e[t];
@@ -121,9 +121,9 @@ class MotorcycleUiModelUtil {
         }
     }
     static SetEmptyDecoration(t) {
-        var e = this.oGg(),
-            i = e.CheckGetComponent(32),
-            e = e.CheckGetComponent(37);
+        var e = this.OGg(),
+            i = e.CheckGetComponent(34),
+            e = e.CheckGetComponent(39);
         i.SetDecorationId(t, 0), e.RemoveDecorationHandle(t)
     }
     static AddDecoration(e, i) {
@@ -131,14 +131,14 @@ class MotorcycleUiModelUtil {
         const r = a.PartId;
         var a = a.ModelId,
             o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(r),
-            s = this.oGg(),
+            s = this.OGg(),
             n = s.CheckGetComponent(1);
-        const c = s.CheckGetComponent(32);
+        const c = s.CheckGetComponent(34);
         if (c.IsSameDecorationId(r, e)) i?.();
         else {
-            o = o.HangPoints[0], s = s.CheckGetComponent(37);
+            o = o.HangPoints[0], s = s.CheckGetComponent(39);
             let t = s.GetDecorationHandle(r, o);
-            s = (t = t || s.AddDecorationHandle(r, o)).Model.CheckGetComponent(38), o = r - 1;
+            s = (t = t || s.AddDecorationHandle(r, o)).Model.CheckGetComponent(40), o = r - 1;
             s.SetAttachActorComponent(n), s.LoadModelByModelId(a, o, !0, () => {
                 c.SetDecorationId(r, e), i?.()
             })
@@ -146,7 +146,7 @@ class MotorcycleUiModelUtil {
     }
     static RefreshRoleInMotor(t, e, i) {
         var a, r = UiSceneManager_1.UiSceneManager.GetMotorSkeletalHandle();
-        r && (r = r.Model) && (a = r.CheckGetComponent(34), r = r.CheckGetComponent(32), a) && r && (r.SetRoleData(t, e, i), a.Refresh())
+        r && (r = r.Model) && (a = r.CheckGetComponent(36), r = r.CheckGetComponent(34), a) && r && (r.SetRoleData(t, e, i), a.Refresh())
     }
 }
 exports.MotorcycleUiModelUtil = MotorcycleUiModelUtil;

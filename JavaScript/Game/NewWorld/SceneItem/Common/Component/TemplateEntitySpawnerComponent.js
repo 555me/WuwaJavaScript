@@ -40,7 +40,7 @@ let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = class Te
             } else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 31, "[TemplateEntitySpawner] 生成实体失败或者等待超时")
         }, this.MQ1 = () => {
             for (const t of this.vQ1) {
-                const e = t.GetComponent(217);
+                const e = t.GetComponent(218);
                 e && TimerSystem_1.TimerSystem.Next(() => {
                     e.RemoveTag(1090344258)
                 })
@@ -69,9 +69,9 @@ let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = class Te
     }
     SQ1() {
         for (const n of this.vQ1) {
-            var t = n.GetComponent(214);
+            var t = n.GetComponent(215);
             if (t) {
-                var e = n.GetComponent(217);
+                var e = n.GetComponent(218);
                 if (e) {
                     if (e.AddTag(1090344258), !t.GetIsSceneInteractionLoadCompleted()) {
                         this.yQ1.add(n);
@@ -88,5 +88,5 @@ let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = class Te
         }
     }
 };
-TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(321)], TemplateEntitySpawnerComponent), exports.TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent;
+TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(323)], TemplateEntitySpawnerComponent), exports.TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent;
 //# sourceMappingURL=TemplateEntitySpawnerComponent.js.map

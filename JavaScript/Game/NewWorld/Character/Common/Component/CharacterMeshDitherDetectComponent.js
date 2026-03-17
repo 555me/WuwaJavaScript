@@ -38,7 +38,7 @@ class MeshDitherDetectConfig {
 }
 let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = class CharacterMeshDitherDetectComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.MeshDitherDetectConfig = void 0, this.BNg = 0, this.kNg = new Map, this.qNg = new PriorityQueue_1.PriorityQueue(CharacterMeshDitherDetectComponent_1.ONg), this.sDe = void 0, this.Hte = void 0, this.Gce = void 0, this.mWi = void 0, this.vsg = COMPONENT_DISABLE_KEY, this.GNg = !1, this.FNg = MAX_VALUE, this.NNg = Quat_1.Quat.Create(), this.VNg = Quat_1.Quat.Create(), this.HNg = Quat_1.Quat.Create(), this.jNg = Quat_1.Quat.Create(), this.$Ng = Vector_1.Vector.Create(), this.WNg = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.dHo = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.H1g = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.KJ = Quat_1.Quat.Create()
+        super(...arguments), this.MeshDitherDetectConfig = void 0, this.C3g = 0, this.p3g = new Map, this.v3g = new PriorityQueue_1.PriorityQueue(CharacterMeshDitherDetectComponent_1.y3g), this.sDe = void 0, this.Hte = void 0, this.Gce = void 0, this.mWi = void 0, this.ysg = COMPONENT_DISABLE_KEY, this.S3g = !1, this.M3g = MAX_VALUE, this.E3g = Quat_1.Quat.Create(), this.I3g = Quat_1.Quat.Create(), this.T3g = Quat_1.Quat.Create(), this.R3g = Quat_1.Quat.Create(), this.b3g = Vector_1.Vector.Create(), this.L3g = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.dHo = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.j1g = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.KJ = Quat_1.Quat.Create()
     }
     static get Dependencies() {
         return [3, 189]
@@ -50,62 +50,62 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
         return Math.max(0, (this.Hte?.Actor.CapsuleComponent?.GetScaledCapsuleHalfHeight() ?? 0) + (this.MeshDitherDetectConfig?.CapsuleAdditionHeight ?? 0))
     }
     OnStart() {
-        return super.OnStart(), this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(189), this.sDe = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity), this.vsg = this.Disable("[Mesh虚化检测]组件默认禁用"), !0
+        return super.OnStart(), this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(189), this.sDe = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity), this.ysg = this.Disable("[Mesh虚化检测]组件默认禁用"), !0
     }
     EnableDetectDither(t) {
-        t = new MeshDitherDetectConfig(t, ++this.BNg);
-        return this.qNg.Push(t), this.kNg.set(t.Id, t), this.QNg(), t.Id
+        t = new MeshDitherDetectConfig(t, ++this.C3g);
+        return this.v3g.Push(t), this.p3g.set(t.Id, t), this.w3g(), t.Id
     }
     DisableDetectDither(t) {
-        t = this.kNg.get(t);
-        t && (t.MarkDelete = !0, this.QNg())
+        t = this.p3g.get(t);
+        t && (t.MarkDelete = !0, this.w3g())
     }
     OnTick(t) {
         var i;
-        this.Hte?.Valid && (this.GNg && (this.WYr(), this.KNg(), TraceElementCommon_1.TraceElementCommon.CapsuleTrace(this.mWi, PROFILE_KEY)) ? (i = this.mWi.HitResult, this.XNg(i), this.YNg()) : this.JNg())
+        this.Hte?.Valid && (this.S3g && (this.WYr(), this.P3g(), TraceElementCommon_1.TraceElementCommon.CapsuleTrace(this.mWi, PROFILE_KEY)) ? (i = this.mWi.HitResult, this.A3g(i), this.D3g()) : this.U3g())
     }
     WYr() {
         this.mWi || (this.mWi = new UE.TraceCapsuleElement, this.mWi.bIsSingle = !1, this.mWi.bIgnoreSelf = !0, this.mWi.WorldContextObject = this.Hte.Owner, this.mWi.ActorsToIgnore.Add(this.Hte.Actor), this.mWi.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.mWi.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldDynamic), this.mWi.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Vehicle))
     }
-    KNg() {
-        this.Gce.IsStandardGravity || (Quat_1.Quat.FindBetween(Vector_1.Vector.UpVectorProxy, this.Gce.GravityUp, this.NNg), this.NNg.Inverse(this.VNg)), CameraUtility_1.CameraUtility.GetSocketLocation(void 0, this.MeshDitherDetectConfig.BasisBoneName, this.Lz, this.sDe), this.Gce.IsStandardGravity ? (this.Hte.ActorQuatProxy.RotateVector(this.MeshDitherDetectConfig.CapsuleAdditionOffset, this.Tz), this.Lz.AdditionEqual(this.Tz)) : (this.VNg.Multiply(this.Hte.ActorQuatProxy, this.KJ), this.KJ.RotateVector(this.MeshDitherDetectConfig.CapsuleAdditionOffset, this.Tz), this.NNg.RotateVector(this.Tz, this.dHo), this.Lz.AdditionEqual(this.dHo)), this.$Ng.DeepCopy(this.Lz), this.WNg.DeepCopy(this.Lz), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.mWi, this.$Ng), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.mWi, this.WNg), CameraUtility_1.CameraUtility.GetSocketLocation(void 0, this.MeshDitherDetectConfig.BaseBoneName, this.Lz, this.sDe), CameraUtility_1.CameraUtility.GetSocketLocation(void 0, this.MeshDitherDetectConfig.TargetBoneName, this.dHo, this.sDe), this.dHo.SubtractionEqual(this.Lz), MathUtils_1.MathUtils.LookRotationUpFirst(this.Hte.ActorForwardProxy, this.dHo, this.Gue), this.Gce.IsStandardGravity ? (Quat_1.Quat.FindBetween(Vector_1.Vector.UpVectorProxy, this.dHo, this.NNg), this.NNg.Inverse(this.VNg), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Gue, this.VNg, this.H1g), this.H1g.AdditionEqual(this.MeshDitherDetectConfig.CapsuleAdditionRotator)) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Gue, this.VNg, this.H1g), Quat_1.Quat.FindBetween(this.Gce.GravityUp, this.dHo, this.HNg), this.HNg.Inverse(this.jNg), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.H1g, this.jNg, this.EPn), this.EPn.AdditionEqual(this.MeshDitherDetectConfig.CapsuleAdditionRotator), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.HNg, this.H1g)), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.H1g, this.NNg, this.Gue), TraceElementCommon_1.TraceElementCommon.SetCapsuleOrientation(this.mWi, this.Gue.Normalize(this.Gue)), this.mWi.Radius = this.TraceCapsuleWidth, this.mWi.HalfHeight = this.TraceCapsuleHeight, Macro_1.NOT_SHIPPING_ENVIRONMENT && this.MeshDitherDetectConfig.EnableDebug && (UE.KismetSystemLibrary.D_DrawDebugCoordinateSystem(GlobalData_1.GlobalData.World, this.$Ng.ToUeVector(), this.Gue.ToUeRotator(), 64, 0, 4), this.mWi.SetDrawDebugTrace(1), this.mWi.DrawTime = 5)
+    P3g() {
+        this.Gce.IsStandardGravity || (Quat_1.Quat.FindBetween(Vector_1.Vector.UpVectorProxy, this.Gce.GravityUp, this.E3g), this.E3g.Inverse(this.I3g)), CameraUtility_1.CameraUtility.GetSocketLocation(void 0, this.MeshDitherDetectConfig.BasisBoneName, this.Lz, this.sDe), this.Gce.IsStandardGravity ? (this.Hte.ActorQuatProxy.RotateVector(this.MeshDitherDetectConfig.CapsuleAdditionOffset, this.Tz), this.Lz.AdditionEqual(this.Tz)) : (this.I3g.Multiply(this.Hte.ActorQuatProxy, this.KJ), this.KJ.RotateVector(this.MeshDitherDetectConfig.CapsuleAdditionOffset, this.Tz), this.E3g.RotateVector(this.Tz, this.dHo), this.Lz.AdditionEqual(this.dHo)), this.b3g.DeepCopy(this.Lz), this.L3g.DeepCopy(this.Lz), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.mWi, this.b3g), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.mWi, this.L3g), CameraUtility_1.CameraUtility.GetSocketLocation(void 0, this.MeshDitherDetectConfig.BaseBoneName, this.Lz, this.sDe), CameraUtility_1.CameraUtility.GetSocketLocation(void 0, this.MeshDitherDetectConfig.TargetBoneName, this.dHo, this.sDe), this.dHo.SubtractionEqual(this.Lz), MathUtils_1.MathUtils.LookRotationUpFirst(this.Hte.ActorForwardProxy, this.dHo, this.Gue), this.Gce.IsStandardGravity ? (Quat_1.Quat.FindBetween(Vector_1.Vector.UpVectorProxy, this.dHo, this.E3g), this.E3g.Inverse(this.I3g), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Gue, this.I3g, this.j1g), this.j1g.AdditionEqual(this.MeshDitherDetectConfig.CapsuleAdditionRotator)) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Gue, this.I3g, this.j1g), Quat_1.Quat.FindBetween(this.Gce.GravityUp, this.dHo, this.T3g), this.T3g.Inverse(this.R3g), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.j1g, this.R3g, this.EPn), this.EPn.AdditionEqual(this.MeshDitherDetectConfig.CapsuleAdditionRotator), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.T3g, this.j1g)), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.j1g, this.E3g, this.Gue), TraceElementCommon_1.TraceElementCommon.SetCapsuleOrientation(this.mWi, this.Gue.Normalize(this.Gue)), this.mWi.Radius = this.TraceCapsuleWidth, this.mWi.HalfHeight = this.TraceCapsuleHeight, Macro_1.NOT_SHIPPING_ENVIRONMENT && this.MeshDitherDetectConfig.EnableDebug && (UE.KismetSystemLibrary.D_DrawDebugCoordinateSystem(GlobalData_1.GlobalData.World, this.b3g.ToUeVector(), this.Gue.ToUeRotator(), 64, 0, 4), this.mWi.SetDrawDebugTrace(1), this.mWi.DrawTime = 5)
     }
-    XNg(i) {
+    A3g(i) {
         var e = i.GetHitCount();
-        this.FNg = MAX_VALUE;
+        this.M3g = MAX_VALUE;
         for (let t = 0; t < e; ++t)
             if (i.Actors.Get(t)) {
                 if (!(i.Components?.Get(t))?.IsValid()) return;
                 TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, t, this.Lz);
-                var s = Vector_1.Vector.Dist(this.Lz, this.$Ng);
-                s >= this.FNg || (this.FNg = s)
+                var s = Vector_1.Vector.Dist(this.Lz, this.b3g);
+                s >= this.M3g || (this.M3g = s)
             }
     }
-    QNg() {
-        var t = this.zNg();
-        this.GNg = !!t, this.MeshDitherDetectConfig = t, this.GNg ? (this.vsg !== COMPONENT_DISABLE_KEY && (this.Enable(this.vsg, "[Mesh虚化检测]开启组件Tick功能"), this.vsg = COMPONENT_DISABLE_KEY), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1)) : (this.vsg === COMPONENT_DISABLE_KEY && (this.vsg = this.Disable("[Mesh虚化检测]关闭组件Tick功能")), this.JNg(), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetIsDitherEffectEnable(!0))
+    w3g() {
+        var t = this.x3g();
+        this.S3g = !!t, this.MeshDitherDetectConfig = t, this.S3g ? (this.ysg !== COMPONENT_DISABLE_KEY && (this.Enable(this.ysg, "[Mesh虚化检测]开启组件Tick功能"), this.ysg = COMPONENT_DISABLE_KEY), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1)) : (this.ysg === COMPONENT_DISABLE_KEY && (this.ysg = this.Disable("[Mesh虚化检测]关闭组件Tick功能")), this.U3g(), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetIsDitherEffectEnable(!0))
     }
-    zNg() {
-        for (; !this.qNg.Empty;) {
-            var t = this.qNg.Top;
+    x3g() {
+        for (; !this.v3g.Empty;) {
+            var t = this.v3g.Top;
             if (!t) return;
             if (!t.MarkDelete) return t;
-            this.qNg.Pop(), this.kNg.delete(t.Id)
+            this.v3g.Pop(), this.p3g.delete(t.Id)
         }
     }
-    YNg() {
-        var t = this.MeshDitherDetectConfig.OverrideDitherConfig ? MathUtils_1.MathUtils.RangeClamp(this.FNg, this.MeshDitherDetectConfig.CompleteHideDistance, this.MeshDitherDetectConfig.StartHideDistance, MIN_DITHER, this.MeshDitherDetectConfig.StartDitherValue) : MathUtils_1.MathUtils.RangeClamp(this.FNg, this.Hte.CompleteHideDistance, this.Hte.StartHideDistance, MIN_DITHER, this.Hte.StartDitherValue);
+    D3g() {
+        var t = this.MeshDitherDetectConfig.OverrideDitherConfig ? MathUtils_1.MathUtils.RangeClamp(this.M3g, this.MeshDitherDetectConfig.CompleteHideDistance, this.MeshDitherDetectConfig.StartHideDistance, MIN_DITHER, this.MeshDitherDetectConfig.StartDitherValue) : MathUtils_1.MathUtils.RangeClamp(this.M3g, this.Hte.CompleteHideDistance, this.Hte.StartHideDistance, MIN_DITHER, this.Hte.StartDitherValue);
         this.Hte.Actor.SetDitherEffect(t, 1)
     }
-    JNg() {
+    U3g() {
         this.Hte?.Actor.SetDitherEffect(1, 1)
     }
-    ZNg() {
-        this.MeshDitherDetectConfig = void 0, this.qNg.Clear(), this.kNg.clear()
+    B3g() {
+        this.MeshDitherDetectConfig = void 0, this.v3g.Clear(), this.p3g.clear()
     }
     OnEnd() {
-        return super.OnEnd(), this.ZNg(), this.Hte = void 0, !(this.Gce = void 0)
+        return super.OnEnd(), this.B3g(), this.Hte = void 0, !(this.Gce = void 0)
     }
 };
-CharacterMeshDitherDetectComponent.ONg = (t, i) => t.Priority === i.Priority ? -1 : i.Priority - t.Priority, CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(346)], CharacterMeshDitherDetectComponent), exports.CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent;
+CharacterMeshDitherDetectComponent.y3g = (t, i) => t.Priority === i.Priority ? -1 : i.Priority - t.Priority, CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(348)], CharacterMeshDitherDetectComponent), exports.CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent;
 //# sourceMappingURL=CharacterMeshDitherDetectComponent.js.map

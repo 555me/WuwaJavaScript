@@ -26,7 +26,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     CD_TIME_REASON = "限时物品主动添加倒计时 [ConfigId:{0}, UniqueId:{1}]";
 class InventoryModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Hci = 0, this.jci = void 0, this.Wci = 0, this.Kci = void 0, this.Qci = void 0, this.Xci = new Map, this.dWt = new Map, this.$ci = new Map, this.TBd = new Map, this.NQf = new Map, this.Yci = new Map, this.Jci = new Map, this.Zci = void 0, this.emi = new Set, this.tmi = new Map, this.IsConfirmDestruction = !1, this.Yfm = void 0, this.Uqu = new Map, this.ySd = void 0
+        super(...arguments), this.Hci = 0, this.jci = void 0, this.Wci = 0, this.Kci = void 0, this.Qci = void 0, this.Xci = new Map, this.dWt = new Map, this.$ci = new Map, this.TBd = new Map, this.VQf = new Map, this.Yci = new Map, this.Jci = new Map, this.Zci = void 0, this.emi = new Set, this.tmi = new Map, this.IsConfirmDestruction = !1, this.Yfm = void 0, this.Uqu = new Map, this.ySd = void 0
     }
     SetItemNeedCount(e) {
         this.Yfm = e
@@ -100,27 +100,27 @@ class InventoryModel extends ModelBase_1.ModelBase {
     ami(e) {
         this.Jci.delete(e)
     }
-    VQf(e) {
-        var t = e.GetType();
-        let a = this.NQf.get(t);
-        a || (a = new Set, this.NQf.set(t, a)), a.add(e)
-    }
     HQf(e) {
-        var t = e.GetType(),
-            t = this.NQf.get(t);
-        t && t.delete(e)
+        var t = e.GetType();
+        let a = this.VQf.get(t);
+        a || (a = new Set, this.VQf.set(t, a)), a.add(e)
     }
     jQf(e) {
-        this.NQf.delete(e)
+        var t = e.GetType(),
+            t = this.VQf.get(t);
+        t && t.delete(e)
+    }
+    $Qf(e) {
+        this.VQf.delete(e)
     }
     NewCommonItemData(e, t, a = 0, r) {
         t = new CommonItemData_1.CommonItemData(e, a, t, 0, r);
         let n = this.Xci.get(e);
-        (n = n || new Map).get(a) || (n.set(a, t), this.Xci.set(e, n), this.VQf(t), this.imi(t), this.nmi(t), this.hmi(t))
+        (n = n || new Map).get(a) || (n.set(a, t), this.Xci.set(e, n), this.HQf(t), this.imi(t), this.nmi(t), this.hmi(t))
     }
     RemoveCommonItemData(e, t = 0) {
         var a, r = this.Xci.get(e);
-        r && (a = r.get(t)) && (r.delete(t), 0 === r.size && this.Xci.delete(e), this.omi(a), this.smi(a), this.HQf(a))
+        r && (a = r.get(t)) && (r.delete(t), 0 === r.size && this.Xci.delete(e), this.omi(a), this.smi(a), this.jQf(a))
     }
     RemoveCommonItemDataAndSaveNewList(e) {
         for (const t of e) this.RemoveCommonItemData(t.ItemId, t.IncId), this.RemoveNewCommonItem(t.ItemId, t.IncId), this.RemoveRedDotCommonItem(t.ItemId, t.IncId);
@@ -227,7 +227,7 @@ class InventoryModel extends ModelBase_1.ModelBase {
             for (const r of a.values()) {
                 var e = r.GetMainType(),
                     t = r.GetType();
-                this.ami(e), this.rmi(t), this.jQf(t)
+                this.ami(e), this.rmi(t), this.$Qf(t)
             }
         this.Xci.clear()
     }
@@ -256,7 +256,7 @@ class InventoryModel extends ModelBase_1.ModelBase {
         this.TBd.clear()
     }
     ClearAllItemData() {
-        this.ClearCommonItemData(), this.ClearWeaponItemData(), this.ClearPhantomItemData(), this.ClearCalabashSkinItemData(), this.Yci.clear(), this.Jci.clear(), this.NQf.clear()
+        this.ClearCommonItemData(), this.ClearWeaponItemData(), this.ClearPhantomItemData(), this.ClearCalabashSkinItemData(), this.Yci.clear(), this.Jci.clear(), this.VQf.clear()
     }
     GetAttributeItemData(e) {
         let t = this.GetWeaponItemData(e);
@@ -309,7 +309,7 @@ class InventoryModel extends ModelBase_1.ModelBase {
         return e
     }
     GetCommonItemByItemType(e) {
-        e = this.NQf.get(e);
+        e = this.VQf.get(e);
         return e ? Array.from(e) : []
     }
     GetCommonItemByShowType(e) {
@@ -414,9 +414,9 @@ class InventoryModel extends ModelBase_1.ModelBase {
             case 18:
                 return this.bBd(e);
             case 21:
-                return this.p3f(e);
+                return this.v3f(e);
             case 24:
-                return this.S1g(e);
+                return this.M1g(e);
             default:
                 return this.GetCommonItemCount(e, t)
         }
@@ -463,7 +463,7 @@ class InventoryModel extends ModelBase_1.ModelBase {
     dGc(e) {
         return ModelManager_1.ModelManager.FlySkinModel?.GetFlySkinItemCount(e) ?? 0
     }
-    p3f(e) {
+    v3f(e) {
         e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e);
         return 1 === e || 2 === e ? 1 : 0
     }
@@ -491,7 +491,7 @@ class InventoryModel extends ModelBase_1.ModelBase {
         }
         return 0
     }
-    S1g(e) {
+    M1g(e) {
         return ModelManager_1.ModelManager.FurnitureModel.GetIsFurnitureUnlockById(e) ? 1 : 0
     }
     TryAddNewCommonItem(e, t = 0) {

@@ -116,9 +116,9 @@ class GuideModel extends ModelBase_1.ModelBase {
         this.kJt.get(e) === i && this.kJt.set(e, void 0)
     }
     EnsureCurrentDungeonId() {
-        const e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        for (var [i, t] of this.CurrentGroupMap) GuideModel.qT1(i).find(i => i === e) || (t.Reset(), this.CurrentGroupMap.delete(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "进入副本时清除不属于当前副本的引导数据", ["groupId", i]));
-        for (const r of this.BJt) GuideModel.qT1(r).find(i => i === e) && GuideController_1.GuideController.ResetFinishedGuide(r)
+        var i, e, t = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
+        for ([i, e] of this.CurrentGroupMap) GuideModel.CheckDungeonAvailable(i, t) || (e.Reset(), this.CurrentGroupMap.delete(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "进入副本时清除不属于当前副本的引导数据", ["groupId", i]));
+        for (const r of this.BJt) GuideModel.CheckDungeonAvailable(r, t) && GuideController_1.GuideController.ResetFinishedGuide(r)
     }
     GmResetAllGuideGroup() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "通过GM命令清除了本地缓存的所有已完成引导数据, 同时所有执行中引导状态被重置, 重登后恢复"), this.bJt.clear(), this.ClearAllGroup()
@@ -145,35 +145,43 @@ class GuideModel extends ModelBase_1.ModelBase {
         var e = ConfigManager_1.ConfigManager.GuideConfig.GetLimitRepeatStepSetOfGroup(i);
         return 0 === e.size || !(e.has(-1) || this.CheckGuideInfoExist(i) && this.CurrentGroupMap.get(i).HasAnyFinishedStep(e))
     }
-    TryGetGuideGroup(i) {
-        if (this.CheckGuideInfoExist(i)) return this.CurrentGroupMap.get(i);
+    TryGetGuideGroup(e) {
+        if (this.CheckGuideInfoExist(e)) return this.CurrentGroupMap.get(e);
         if (GuideModel.IsLocked()) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导当前处于屏蔽状态, 无法创建");
         else {
-            var e = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(i);
-            if (e)
-                if (this.CanGroupInvoke(i)) {
-                    for (var [t] of this.CurrentGroupMap) {
-                        var r = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(t);
-                        if (void 0 === r) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "当前引导组缓存不存在客户端配置", ["组Id", t]));
-                        if (r.Priority > e.Priority) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组当前缓存中存在更高优先级的引导, 不能触发新引导", ["当前组Id", i], ["高优先级组Id", t]))
+            var t = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(e);
+            if (t)
+                if (this.CanGroupInvoke(e)) {
+                    var r, o, s = [];
+                    for ([r, o] of this.CurrentGroupMap) {
+                        var d = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(r);
+                        if (void 0 === d) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "当前引导组缓存不存在客户端配置", ["组Id", r]));
+                        if (d.Priority > t.Priority) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组当前缓存中存在更高优先级的引导, 不能触发新引导", ["当前组Id", e], ["高优先级组Id", r]));
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "新引导组优先级校验通过", ["当前组Id", r], ["新组Id", e], ["当前步骤Id", o.CurrentGuideStep?.Id], ["当前组ExcludeStepIdSet", o.BreakExcludeStepIdSet]);
+                        let i = o.CurrentGuideStep?.Id ?? 0;
+                        0 === i && (i = o.StepInfoList[0]?.Id ?? 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Guide", 95, "[TryGetGuideGroup.优先级校验] 当前引导步骤为0，使用第一个步骤Id", ["当前组Id", r], ["第一个步骤Id", i]), o.BreakExcludeStepIdSet?.has(i) && s.push(r)
                     }
-                    var o = e.OnlineMode;
-                    if (GuideController_1.GuideController.CheckAvailableWhenOnline(o)) {
-                        var s = e.OpenLimitCondition;
-                        if (!s || this.IsGmInvoke || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(s.toString(), void 0)) {
-                            const a = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-                            var u, h = GuideModel.qT1(i);
-                            if (h.find(i => i === a)) return u = new GuideGroupInfo_1.GuideGroupInfo(i), this.CurrentGroupMap.set(u.Id, u), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "创建引导组数据成功", ["组Id", i]), u;
-                            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组的副本Id与当前所在副本不匹配", ["组Id", i], ["当前所在副本Id", a], ["配置副本Id", h])
-                        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组的入队条件组不通过", ["组Id", i], ["conditionGroupId", s])
-                    } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 64, "引导组用于是否联机的情况不匹配", ["组Id", i], ["OnlineMode", o], ["是否处于联机", ModelManager_1.ModelManager.GameModeModel.IsMulti])
-                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组服务端已记录完成且未配置为可重复完成, 不能重复执行", ["组Id", i]);
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组的客户端配置不存在, 无法创建", ["组Id", i])
+                    var i = t.OnlineMode;
+                    if (GuideController_1.GuideController.CheckAvailableWhenOnline(i)) {
+                        var u = t.OpenLimitCondition;
+                        if (!u || this.IsGmInvoke || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(u.toString(), void 0)) {
+                            var a = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
+                            if (GuideModel.CheckDungeonAvailable(e, a)) {
+                                if (0 < s.length)
+                                    for (const h of s) this.CurrentGroupMap.get(h).Reset(), this.CurrentGroupMap.delete(h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 95, "当前引导组优先级低于新引导组，且配置了BreakExcludeStepId，当前引导组被重置", ["当前组Id", h], ["新组Id", e]);
+                                var n = new GuideGroupInfo_1.GuideGroupInfo(e);
+                                return this.CurrentGroupMap.set(n.Id, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "创建引导组数据成功", ["组Id", e]), n
+                            }
+                            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组的副本Id与当前所在副本不匹配", ["组Id", e], ["当前所在副本Id", a])
+                        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组的入队条件组不通过", ["组Id", e], ["conditionGroupId", u])
+                    } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 64, "引导组用于是否联机的情况不匹配", ["组Id", e], ["OnlineMode", i], ["是否处于联机", ModelManager_1.ModelManager.GameModeModel.IsMulti])
+                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组服务端已记录完成且未配置为可重复完成, 不能重复执行", ["组Id", e]);
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组的客户端配置不存在, 无法创建", ["组Id", e])
         }
     }
     SwitchGroupState(i, e) {
         var t = this.CurrentGroupMap.get(i);
-        t ? t.SwitchState(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组数据未创建", ["组Id", i])
+        t ? t.SwitchState(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "[SwitchGroupState] 引导组数据未创建", ["组Id", i], ["groupState", e])
     }
     CheckGroupStatus(i, e, t) {
         if (!this.bJt) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "无法判定引导组状态, 引导数据尚未初始化", ["groupId", i], ["status", e], ["operator", t]), !1;
@@ -212,7 +220,7 @@ class GuideModel extends ModelBase_1.ModelBase {
             this.FocusGroupMapByView.delete(i)
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "尝试结束不存在的引导组", ["View", i])
     }
-    static qT1(i) {
+    static GetAvailableDungeonIdList(i) {
         i = ConfigManager_1.ConfigManager.GuideConfig?.GetGroup(i);
         if (!i) return [];
         if (!i.DungeonSets || 0 === i.DungeonSets.length) return i.DungeonId;
@@ -223,6 +231,36 @@ class GuideModel extends ModelBase_1.ModelBase {
                 for (const o of t.DungeonIdList) e.add(o)
         }
         return Array.from(e)
+    }
+    static CheckDungeonAvailable(i, e, t = !1) {
+        i = ConfigManager_1.ConfigManager.GuideConfig?.GetGroup(i);
+        if (i) {
+            if (!i.DungeonSets || 0 === i.DungeonSets.length) return i.DungeonId.includes(e);
+            for (const o of i.DungeonSets) {
+                var r = ConfigManager_1.ConfigManager.GuideConfig?.GetGuideDungeonSet(o);
+                if (r && this.q1C(r, e, t)) return !0
+            }
+        }
+        return !1
+    }
+    static CheckDungeonAvailableForSetDefine(i, e, t = !1) {
+        var r = ConfigManager_1.ConfigManager.GuideConfig?.GetGuideDungeonSet(i);
+        return r ? !!this.q1C(r, e, t) : (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CheckDungeonAvailableForSetDefine] FALSE 类型集合不存在", ["setDefineId", i], ["dungeonId", e]), !1)
+    }
+    static q1C(i, e, t = !1) {
+        if (i.ExcludeIdList.includes(e)) t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] FALSE 引导组副本Id在排除列表中", ["组Id", i.StrId], ["副本Id", e]);
+        else {
+            if (i.DungeonIdList.includes(e)) return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] TRUE 引导组副本Id在包含列表中", ["组Id", i.StrId], ["副本Id", e]), !0;
+            var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
+            if (r) {
+                for (const s of i.DungeonTypeSetList) {
+                    var o = ConfigManager_1.ConfigManager.GuideConfig?.GetGuideDungeonTypeSet(s);
+                    if (o && (o.InstType === r.InstType && o.InstSubType === r.InstSubType)) return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] TRUE 引导组副本Id在类型集合中", ["组Id", i.StrId], ["副本Id", e], ["副本类型", r.InstType], ["副本子类型", r.InstSubType], ["类型集合Id", o.Id], ["类型集合类型", o.InstType], ["类型集合子类型", o.InstSubType]), !0
+                }
+                t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] FALSE 引导组副本Id在类型集合中未找到", ["组Id", i.StrId], ["副本Id", e], ["副本类型", r.InstType], ["副本子类型", r.InstSubType])
+            }
+        }
+        return !1
     }
 }(exports.GuideModel = GuideModel).IsLock = !1, GuideModel.IsGmLock = !1;
 //# sourceMappingURL=GuideModel.js.map

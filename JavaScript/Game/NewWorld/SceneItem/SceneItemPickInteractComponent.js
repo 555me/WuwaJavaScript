@@ -48,5 +48,5 @@ let SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = class Sc
         this.xGa.length = 0
     }
 };
-SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(282)], SceneItemPickInteractComponent), exports.SceneItemPickInteractComponent = SceneItemPickInteractComponent;
+SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(284)], SceneItemPickInteractComponent), exports.SceneItemPickInteractComponent = SceneItemPickInteractComponent;
 //# sourceMappingURL=SceneItemPickInteractComponent.js.map

@@ -14,10 +14,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     BlackScreenTransitionView_1 = require("./BlackScreenTransitionView");
 class BlackScreenController extends UiControllerBase_1.UiControllerBase {
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.i0t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsAddBlackScreen, this.QNf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsRemoveBlackScreen, this.KNf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.i0t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsAddBlackScreen, this.KNf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsRemoveBlackScreen, this.XNf)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, this.i0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsAddBlackScreen, this.QNf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsRemoveBlackScreen, this.KNf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, this.i0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsAddBlackScreen, this.KNf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsRemoveBlackScreen, this.XNf)
     }
     static AddBlackScreen(e, t) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "触发开始黑屏", ["标签", t]), 0 === this.o0t.size && this.r0t.ShowTemp(e);
@@ -39,15 +39,15 @@ class BlackScreenController extends UiControllerBase_1.UiControllerBase {
     static OnClear() {
         return this.r0t && (this.r0t.Destroy(), this.r0t = void 0), !0
     }
-    static async XNf(e, t) {
+    static async YNf(e, t) {
         await this.AddBlackScreenAsync(e, t), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsNotifyCsAddBlackScreenFinish)
     }
 }
 exports.BlackScreenController = BlackScreenController, (_a = BlackScreenController).r0t = void 0, BlackScreenController.o0t = new Map, BlackScreenController.i0t = () => {
     _a.r0t || (_a.r0t = new BlackScreenTransitionView_1.BlackScreenTransitionView, _a.r0t.CreateByResourceIdAsync("UiView_BlackScreen_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.CG), !0))
-}, BlackScreenController.QNf = (e, t) => {
-    _a.XNf(e, t)
 }, BlackScreenController.KNf = (e, t) => {
+    _a.YNf(e, t)
+}, BlackScreenController.XNf = (e, t) => {
     _a.RemoveBlackScreen(e, t)
 };
 //# sourceMappingURL=BlackScreenController.js.map

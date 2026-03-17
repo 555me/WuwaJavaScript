@@ -27,7 +27,7 @@ class RoleGenderChangeView extends UiViewBase_1.UiViewBase {
             this.CloseMe()
         }, this.OnClickConfirm = () => {
             var e;
-            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(217)?.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")), this.CloseMe()) : ModelManager_1.ModelManager.RoleModel.HasAnyTrialRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_CanNotChangeSexWhenTrail_Text"), this.CloseMe()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(240)).FunctionMap.set(2, () => {
+            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(218)?.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")), this.CloseMe()) : ModelManager_1.ModelManager.RoleModel.HasAnyTrialRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_CanNotChangeSexWhenTrail_Text"), this.CloseMe()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(240)).FunctionMap.set(2, () => {
                 this.Tkl()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }
@@ -66,7 +66,7 @@ class RoleGenderChangeView extends UiViewBase_1.UiViewBase {
                     break
                 }
             }
-            r && (o = this.wSg(n, r), this.SetRoleIcon(o.FromPath, this.GetTexture(0), e), this.SetRoleIcon(o.TargetPath, this.GetTexture(1), i), n = ModelManager_1.ModelManager.MainRoleModel.CanChangeSex(), this.GetInteractionGroup(7)?.SetInteractable(n), e = CommonParamById_1.configCommonParamById.GetIntConfig("ChangeSexCd"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "GenderTransfer", Math.round(e / TimeUtil_1.TimeUtil.Hour)), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "Cancel"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "Confirm"))
+            r && (o = this.PSg(n, r), this.SetRoleIcon(o.FromPath, this.GetTexture(0), e), this.SetRoleIcon(o.TargetPath, this.GetTexture(1), i), n = ModelManager_1.ModelManager.MainRoleModel.CanChangeSex(), this.GetInteractionGroup(7)?.SetInteractable(n), e = CommonParamById_1.configCommonParamById.GetIntConfig("ChangeSexCd"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "GenderTransfer", Math.round(e / TimeUtil_1.TimeUtil.Hour)), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "Cancel"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "Confirm"))
         }
     }
     OnAddEventListener() {
@@ -79,7 +79,7 @@ class RoleGenderChangeView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Boy ? LoginDefine_1.ELoginSex.Girl : LoginDefine_1.ELoginSex.Boy;
         MainRoleController_1.MainRoleController.SendRoleSexChangeRequest(e)
     }
-    wSg(e, r) {
+    PSg(e, r) {
         var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Id);
         if (!i) return {
             FromPath: e.RoleHeadIconBig,

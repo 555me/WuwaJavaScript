@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RoleSkin = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils");
+const GameUtils_1 = require("../../../Game/GameUtils"),
+    Vector_1 = require("./SubType/Vector");
 class RoleSkin {
     constructor() {
         this.J7 = null, this.z7 = 0
@@ -168,6 +169,9 @@ class RoleSkin {
     }
     get SpineParam() {
         return GameUtils_1.GameUtils.ConvertToArray(this.spineparamLength(), this.spineparam, this)
+    }
+    get FormationOffset() {
+        return this.formationoffset()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
@@ -462,6 +466,10 @@ class RoleSkin {
     spineparamArray() {
         var t = this.J7.__offset(this.z7, 110);
         return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    formationoffset(t) {
+        var i = this.J7.__offset(this.z7, 112);
+        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
 }
 exports.RoleSkin = RoleSkin;

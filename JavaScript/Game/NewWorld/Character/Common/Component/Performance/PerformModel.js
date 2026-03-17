@@ -8,13 +8,13 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     ModelManager_1 = require("../../../../../Manager/ModelManager");
 class PerformModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.iX_ = new Map, this.uXf = void 0, this.HidePlayerHandle = 0
+        super(...arguments), this.iX_ = new Map, this.cXf = void 0, this.HidePlayerHandle = 0
     }
     set PlayerSightTarget(e) {
-        this.uXf = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 26, "设置主角看向", ["target", e])
+        this.cXf = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 26, "设置主角看向", ["target", e])
     }
     get PlayerSightTarget() {
-        return this.uXf
+        return this.cXf
     }
     SetSightTarget(e) {
         var r = e.s6n;

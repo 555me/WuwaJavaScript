@@ -10,30 +10,30 @@ class PhantomArenaSelectSkillInteract extends PhantomArenaSkillInteractBase_1.Ph
     constructor() {
         super(...arguments), this.os1 = new Map, this.ns1 = -1, this.$81 = 0
     }
-    jxf() {
+    kxf() {
         let t = void 0;
         t = this.Data.IsFight ? ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleCardByCardId(this.Data.DataId) : ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetHandCardDataByCardId(this.Data.DataId);
         var i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId);
         this.BattleProxy.SkillTriggerMask.ShowTriggerMask(i.ActiveSkillId), this.BattleProxy.SkillTriggerMask.RefreshSkill(i.Name, i.CardEffectDescription, i.CardEffectDescriptionParams)
     }
-    $xf() {
+    qxf() {
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleCardByCardId(this.Data.DataId),
             i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId);
         this.BattleProxy.SkillTriggerMask.ShowTriggerMask(t.ClickActiveSkillId), this.BattleProxy.SkillTriggerMask.RefreshSkill(i.Name, i.DurableSkillDescription, i.DurableSkillDescriptionParams)
     }
-    Wxf() {
+    Oxf() {
         var t, i, a;
         this.BattleProxy.SkillTriggerMask.ShowTriggerMask(this.Data.DataId), this.Data.DataId && (i = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleCardByCardId(this.Data.DataId), t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(i.ConfigId), i.IsField ? (i = 0 < t.PassiveSkillId.length ? t.CardEffectDescription : t.CountSkillDescription, a = 0 < t.PassiveSkillId.length ? t.CardEffectDescriptionParams : t.CountSkillDescriptionParams, this.BattleProxy.SkillTriggerMask.RefreshSkill(t.Name, i, a)) : this.BattleProxy.SkillTriggerMask.RefreshSkill(t.Name, t.CardEffectDescription, t.CardEffectDescriptionParams))
     }
-    Qxf() {
+    Gxf() {
         var t, i, a, e;
         this.BattleProxy.SkillTriggerMask.ShowTriggerMask(this.Data.DataId), this.Data.DataId && (e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.RoleId, t = (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(e)).ActiveSkillId.indexOf(this.Data.DataId), i = e.SkillNameList[t], a = e.SkillDescList[t], e = e.SkillDescParamsList[t] ? e.SkillDescParamsList[t].ArrayString : [], this.BattleProxy.SkillTriggerMask.RefreshSkill(i, a, e))
     }
-    Kxf() {
-        this.Data.IsRole ? this.Qxf() : this.Data.IsPassive ? this.Wxf() : this.Data.DataId && (this.Data.IsClickInteract ? this.$xf() : this.jxf())
+    Fxf() {
+        this.Data.IsRole ? this.Gxf() : this.Data.IsPassive ? this.Oxf() : this.Data.DataId && (this.Data.IsClickInteract ? this.qxf() : this.kxf())
     }
     W81() {
-        this.Kxf(), this.BattleProxy.SkillTriggerMask.RefreshTips(this.os1.size, this.$81), this.BattleProxy.SkillTriggerMask.RefreshCancelBtnActive(this.Data.IsPassive)
+        this.Fxf(), this.BattleProxy.SkillTriggerMask.RefreshTips(this.os1.size, this.$81), this.BattleProxy.SkillTriggerMask.RefreshCancelBtnActive(this.Data.IsPassive)
     }
     Q81() {
         var t = [0, 1];

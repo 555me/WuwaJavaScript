@@ -363,6 +363,13 @@ Object.defineProperty(exports, "__esModule", {
         ParseType: "Server",
         Code: "GmEditorSetVar",
         Hide: !0
+    },
+    CustomText: {
+        CnName: "自定义指令",
+        GmType: "Other",
+        GmSubType: "System",
+        ParseType: "Server",
+        Code: ""
     }
 };
 //# sourceMappingURL=IGm.js.map

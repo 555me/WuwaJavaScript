@@ -15,13 +15,13 @@ const UE = require("ue"),
     MotorFightRoleItem_1 = require("./Item/MotorFightRoleItem");
 class MotorFightRoleSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.yil = void 0, this.Wst = void 0, this.lqe = void 0, this.tFe = void 0, this.BZa = void 0, this.aui = i => this.yil.SelectedRoleId === i, this.Pcg = i => {
+        super(...arguments), this.yil = void 0, this.Wst = void 0, this.lqe = void 0, this.tFe = void 0, this.BZa = void 0, this.aui = i => this.yil.SelectedRoleId === i, this.Acg = i => {
             this.Wst = i, this.Og(i), this.PlayOrReplaySequence("Switch"), this.tFe?.SelectGridProxyByKey(i.Id);
             var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.TrialRoleId);
             MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.RefreshRoleInMotor(t.GetRoleId(), t.GetRoleSkinId(), i.AnimPath)
         }, this.uyi = () => {
             var i = new MotorFightRoleItem_1.MotorFightRoleItem;
-            return i.RecommendRoleIds = this.yil.LevelData.RecommendRoleIds, i.OnToggleClickCallback = this.Pcg, i.IsSelected = this.aui, i
+            return i.RecommendRoleIds = this.yil.LevelData.RecommendRoleIds, i.OnToggleClickCallback = this.Acg, i.IsSelected = this.aui, i
         }, this.tWt = () => {
             this.yil.SelectedRoleId = this.Wst.Id, this.CloseMe()
         }, this.AMo = () => {

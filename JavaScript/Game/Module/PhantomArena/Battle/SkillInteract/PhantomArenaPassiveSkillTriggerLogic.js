@@ -14,7 +14,7 @@ class PhantomArenaPassiveSkillTriggerLogic {
             IsPassive: !0,
             IsFight: !1,
             IsClickInteract: !1,
-            DataId: t.Ixf
+            DataId: t.HUf
         }
     }
     async Execute() {

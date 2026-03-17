@@ -54,12 +54,12 @@ class CharacterSpecialFootEffectConfig {
 }
 let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class CharacterFootEffectComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.I5r = void 0, this.EK1 = void 0, this.R5r = void 0, this._ae = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.kTn = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.fHo = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.XQc = Vector_1.Vector.Create(), this.Qrg = Stats_1.Stat.Create("CharacterFootEffectComponent.AsyncTraceDelegate"), this.Krg = Stats_1.Stat.Create("CharacterFootEffectComponent.GetFootTexture"), this.Xrg = Stats_1.Stat.Create("CharacterFootEffectComponent.PostFootStepAudio"), this.w5r = new Map, this.vzd = new Map, this.B5r = 0, this.e0u = 0, this.b5r = Vector_1.Vector.Create(), this.wq_ = void 0, this.Rq_ = void 0, this.t0u = void 0, this.Dq_ = void 0, this.Bq_ = (t, e, i, r) => {
+        super(...arguments), this.Hte = void 0, this.I5r = void 0, this.EK1 = void 0, this.R5r = void 0, this._ae = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.kTn = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.fHo = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.XQc = Vector_1.Vector.Create(), this.Krg = Stats_1.Stat.Create("CharacterFootEffectComponent.AsyncTraceDelegate"), this.Xrg = Stats_1.Stat.Create("CharacterFootEffectComponent.GetFootTexture"), this.Yrg = Stats_1.Stat.Create("CharacterFootEffectComponent.PostFootStepAudio"), this.w5r = new Map, this.vzd = new Map, this.B5r = 0, this.e0u = 0, this.b5r = Vector_1.Vector.Create(), this.wq_ = void 0, this.Rq_ = void 0, this.t0u = void 0, this.Dq_ = void 0, this.Bq_ = (t, e, i, r) => {
             this.Dq_ && i < this.Dq_.Frame || this.Dq_ && i === this.Dq_.Frame && r < this.Dq_.Index || (t ? (TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0, this.kTn), this.VTn(e.HitResult), t ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharFootOnTheGround) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Detect TriggerEffect Failed", ["location", this.Hte?.ActorLocationProxy], ["start", this._ae], ["end", this.uae]), ControllerHolder_1.ControllerHolder.WorldController.EnvironmentInfoUpdate(this.kTn.ToUeVector(), this.Hte.IsRoleAndCtrlByMe)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Detect Footprint Failed", ["location", this.Hte?.ActorLocationProxy], ["start", this._ae], ["end", this.uae]))
         }, this.kq_ = void 0, this.qq_ = (t, e, i, r) => {
             this.kq_ && i < this.kq_.Frame || this.kq_ && i === this.kq_.Frame && r < this.kq_.Index || (t ? (TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0, this.kTn), this.VTn(e.HitResult), t ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharFootOnTheGround) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Detect TriggerEffect Failed", ["location", this.Hte?.ActorLocationProxy], ["start", this._ae], ["end", this.uae]), ControllerHolder_1.ControllerHolder.WorldController.EnvironmentInfoUpdate(this.kTn.ToUeVector(), this.Hte.IsRoleAndCtrlByMe)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Detect Footprint Failed", ["location", this.Hte?.ActorLocationProxy], ["start", this._ae], ["end", this.uae]))
         }, this.i0u = void 0, this.r0u = (t, e, i, r) => {
-            this.Qrg.Start(), this.i0u && i < this.i0u.Frame || this.i0u && i === this.i0u.Frame && r < this.i0u.Index ? this.o0u() : t ? (TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0, this.kTn), this.o0u()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Detect Footprint Failed", ["location", this.Hte?.ActorLocationProxy], ["start", this._ae], ["end", this.uae]), this.Qrg.Stop()
+            this.Krg.Start(), this.i0u && i < this.i0u.Frame || this.i0u && i === this.i0u.Frame && r < this.i0u.Index ? this.o0u() : t ? (TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0, this.kTn), this.o0u()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Detect Footprint Failed", ["location", this.Hte?.ActorLocationProxy], ["start", this._ae], ["end", this.uae]), this.Krg.Stop()
         }
     }
     static get Dependencies() {
@@ -109,7 +109,7 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
         var i = this.kTn;
         let r = !1,
             o = 0 < t.PhysMaterials.Num() ? t.PhysMaterials.Get(0) : void 0;
-        if (e.CharRenderingComponent?.GetInWater() ? (e = e.CharRenderingComponent.GetWaterHitLocationZ(), r = e > i.Z) : (e = t.Components.Get(0), (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetComponentPhysicalMaterial(e))?.IsValid() && "WaterLightLand" === e.GetName() && (r = !0)), r) return this.uQ_();
+        if (e.CharRenderingComponent?.GetInWater() ? (e = e.CharRenderingComponent.GetWaterHitLocationZ(), r = e > i.Z - this.R5r.Radius) : (e = t.Components.Get(0), (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetComponentPhysicalMaterial(e))?.IsValid() && "WaterLightLand" === e.GetName() && (r = !0)), r) return this.uQ_();
         TraceElementCommon_1.TraceElementCommon.GetHitLocation(t, 0, i);
         e = AudioUtils_1.AudioUtils.QueryFoliageAudioPhysicalMaterial(i.ToUeVector(), this.Entity);
         let s = void 0;
@@ -130,7 +130,7 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
         return e ? this.Ezd(e, t) : t ? [t] : []
     }
     Mzd() {
-        var i = this.Entity?.GetComponent(217);
+        var i = this.Entity?.GetComponent(218);
         if (i) {
             let t = void 0,
                 e = Number.MIN_SAFE_INTEGER;
@@ -179,9 +179,9 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
         }
     }
     o0u() {
-        this.Krg.Start();
+        this.Xrg.Start();
         var t = this.n0u();
-        this.Krg.Stop(), this.Xrg.Start(), this.Entity.GetComponent(201)?.PostFootstepAudio(t), this.Xrg.Stop()
+        this.Xrg.Stop(), this.Yrg.Start(), this.Entity.GetComponent(202)?.PostFootstepAudio(t), this.Yrg.Stop()
     }
     k5r() {
         !ModelManager_1.ModelManager.TeleportModel.IsTeleport && this.Hte.EnableVoxelDetection && this.Hte && this.I5r && this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Stand && ControllerHolder_1.ControllerHolder.WorldController.EnvironmentInfoUpdate(this.Hte.ActorLocation, this.Hte.IsRoleAndCtrlByMe)

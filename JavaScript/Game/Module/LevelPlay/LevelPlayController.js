@@ -46,10 +46,10 @@ const UE = require("ue"),
     };
 class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAssistantBase {
     static OnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(21380, LevelPlayController.Opi), Net_1.Net.Register(25318, LevelPlayController.kpi), Net_1.Net.Register(20288, LevelPlayController.Fpi), Net_1.Net.Register(25315, LevelPlayController.Vpi), Net_1.Net.Register(16414, LevelPlayController.Hpi), Net_1.Net.Register(26188, LevelPlayController.jpi), Net_1.Net.Register(28296, LevelPlayController.oja)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(17869, LevelPlayController.Opi), Net_1.Net.Register(22863, LevelPlayController.kpi), Net_1.Net.Register(18180, LevelPlayController.Fpi), Net_1.Net.Register(15400, LevelPlayController.Vpi), Net_1.Net.Register(24086, LevelPlayController.Hpi), Net_1.Net.Register(28102, LevelPlayController.jpi), Net_1.Net.Register(25116, LevelPlayController.oja)
     }
     static OnUnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(21380), Net_1.Net.UnRegister(25318), Net_1.Net.UnRegister(20288), Net_1.Net.UnRegister(25315), Net_1.Net.UnRegister(16414), Net_1.Net.UnRegister(26188), Net_1.Net.UnRegister(28296)
+        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(17869), Net_1.Net.UnRegister(22863), Net_1.Net.UnRegister(18180), Net_1.Net.UnRegister(15400), Net_1.Net.UnRegister(24086), Net_1.Net.UnRegister(28102), Net_1.Net.UnRegister(25116)
     }
     static OnAddEvents() {
         super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AnyCharGravityDirectChanged, LevelPlayController.M6c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, LevelPlayController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, LevelPlayController.Uku), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, LevelPlayController.nye)
@@ -67,28 +67,28 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
         return this.InitTickOptimize(60, 120), super.OnInit()
     }
     static Wpi() {
-        const o = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
-        if (o) {
-            const a = ModelManager_1.ModelManager.LevelPlayModel;
-            var e = a.GetProcessingLevelPlayInfos();
-            if (0 === e.size) a.SetTrackLevelPlayId(LevelPlayDefine_1.INVALID_LEVELPLAYID);
+        const a = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
+        if (a) {
+            const o = ModelManager_1.ModelManager.LevelPlayModel;
+            var e = o.GetProcessingLevelPlayInfos();
+            if (0 === e.size) o.SetTrackLevelPlayId(LevelPlayDefine_1.INVALID_LEVELPLAYID);
             else {
-                let t = a.GetTrackLevelPlayInfo();
-                t && (t = t.CanTrack && (t.UpdateDistanceSquared(o), t.IsInTrackRange()) ? t : void 0)?.Tree?.GetBlackBoard()?.IsTrackBoundToParent && (t = void 0);
-                const n = a.GetTrackLevelPlayId();
+                let t = o.GetTrackLevelPlayInfo();
+                t && (t = t.CanTrack && (t.UpdateDistanceSquared(a), t.IsInTrackRange()) ? t : void 0)?.Tree?.GetBlackBoard()?.IsTrackBoundToParent && (t = void 0);
+                const n = o.GetTrackLevelPlayId();
                 e.forEach((e, r) => {
                     if (r !== n && e.CanTrack) {
-                        for (var [, l] of a.EverBoundLevelPlayIds ?? [])
+                        for (var [, l] of o.EverBoundLevelPlayIds ?? [])
                             if (l?.has(r)) return;
-                        e?.Tree?.GetBlackBoard()?.IsTrackBoundToParent || (e?.IsOnlyTrackWhenQuestBind ? e.UpdateDistanceSquared(o) : t ? e.TrackPriority < t.TrackPriority || (e.TrackPriority > t.TrackPriority ? (e.UpdateDistanceSquared(o), e.IsInTrackRange() && (t = e)) : (e.UpdateDistanceSquared(o), e.IsInTrackRange() && e.CacheDistanceSquared < t.CacheDistanceSquared && (t = e))) : (e.UpdateDistanceSquared(o), e.IsInTrackRange() && (t = e)))
+                        e?.Tree?.GetBlackBoard()?.IsTrackBoundToParent || (e?.IsOnlyTrackWhenQuestBind ? e.UpdateDistanceSquared(a) : t ? e.TrackPriority < t.TrackPriority || (e.TrackPriority > t.TrackPriority ? (e.UpdateDistanceSquared(a), e.IsInTrackRange() && (t = e)) : (e.UpdateDistanceSquared(a), e.IsInTrackRange() && e.CacheDistanceSquared < t.CacheDistanceSquared && (t = e))) : (e.UpdateDistanceSquared(a), e.IsInTrackRange() && (t = e)))
                     }
                 });
                 e = t?.Id ?? LevelPlayDefine_1.INVALID_LEVELPLAYID;
-                a.SetTrackLevelPlayId(e)
+                o.SetTrackLevelPlayId(e)
             }
         }
     }
-    static GFg() {
+    static pNg() {
         const t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
         if (t) {
             var e = ModelManager_1.ModelManager.LevelPlayModel,
@@ -96,13 +96,13 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
             if (0 === r.size) e.SetTrackBoundLevelPlayId(LevelPlayDefine_1.INVALID_LEVELPLAYID);
             else {
                 let l = e.GetTrackBoundLevelPlayInfo();
-                !l || (l = l.CanTrack && (l.UpdateDistanceSquared(t), l.IsInTrackRange()) ? l : void 0)?.Tree?.GetBlackBoard()?.IsTrackBoundToParent || (l = void 0);
+                l && (a = l.Tree?.GetBlackBoard()?.BoundTrackLevelPlayConfig?.TrackSwitchRule ?? "SwitchByLevelPlayRange", (l = l.CanTrack && (l.UpdateDistanceSquared(t), l.IsInTrackRange() || "SwitchByLevelPlayRange" !== a) ? l : void 0)?.Tree?.GetBlackBoard()?.IsTrackBoundToParent || (l = void 0));
                 const o = e.GetTrackBoundLevelPlayId();
                 r.forEach((e, r) => {
-                    r !== o && e.CanTrack && e?.Tree?.GetBlackBoard()?.IsTrackBoundToParent && (l ? e.TrackPriority < l.TrackPriority || (e.TrackPriority > l.TrackPriority ? (e.UpdateDistanceSquared(t), e.IsInTrackRange() && (l = e)) : (e.UpdateDistanceSquared(t), e.IsInTrackRange() && e.CacheDistanceSquared < l.CacheDistanceSquared && (l = e))) : (e.UpdateDistanceSquared(t), e.IsInTrackRange() && (l = e)))
+                    r !== o && e.CanTrack && e?.Tree?.GetBlackBoard()?.IsTrackBoundToParent && (r = e.Tree?.GetBlackBoard()?.BoundTrackLevelPlayConfig?.TrackSwitchRule ?? "SwitchByLevelPlayRange", l ? e.TrackPriority < l.TrackPriority || (e.TrackPriority > l.TrackPriority ? (e.UpdateDistanceSquared(t), e.IsInTrackRange() && (l = e)) : (e.UpdateDistanceSquared(t), e.IsInTrackRange() && e.CacheDistanceSquared < l.CacheDistanceSquared && (l = e))) : (e.UpdateDistanceSquared(t), !e.IsInTrackRange() && "SwitchByLevelPlayRange" === r || (l = e)))
                 });
-                r = l?.Id ?? LevelPlayDefine_1.INVALID_LEVELPLAYID;
-                e.SetTrackBoundLevelPlayId(r)
+                var a = l?.Id ?? LevelPlayDefine_1.INVALID_LEVELPLAYID;
+                e.SetTrackBoundLevelPlayId(a)
             }
         }
     }
@@ -117,43 +117,43 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
         if (!ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward) {
             const M = ModelManager_1.ModelManager.CreatureModel.GetEntity(l);
             if (M) {
-                var o = M.Entity.GetComponent(0),
-                    a = o.GetPbDataId();
-                const y = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfoByRewardEntityId(a);
+                var a = M.Entity.GetComponent(0),
+                    o = a.GetPbDataId();
+                const y = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfoByRewardEntityId(o);
                 if (y) {
-                    a = ConfigManager_1.ConfigManager.LevelPlayConfig.GetExchangeRewardInfo(y.RewardId);
-                    if (a && a.Cost) {
-                        const C = a.Cost.get(5);
+                    o = ConfigManager_1.ConfigManager.LevelPlayConfig.GetExchangeRewardInfo(y.RewardId);
+                    if (o && o.Cost) {
+                        const L = o.Cost.get(5);
                         let e = !(ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !0),
                             r = void 0;
                         if (0 < t) {
                             const y = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(t);
                             y && "SilentArea" === y.LevelPlayType && (r = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetDungeonUpActivity([3], !1)) && 0 < r.LeftUpCount && (e = !0)
                         }
-                        var [t, n, i, _, v] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(t), s = 0 < a.SharedId;
-                        if (a.SharedId === LevelPlayDefine_1.WEEK_SHARE_ID) {
-                            var g = ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeRewardShareCount(a.SharedId);
-                            if (ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetShareMaxCount(a.SharedId) <= g) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Week_InstanceDungeonRewardTimeNotEnough_Text"), void(ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1)
+                        var [t, n, i, _, v] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(t), s = 0 < o.SharedId;
+                        if (o.SharedId === LevelPlayDefine_1.WEEK_SHARE_ID) {
+                            var g = ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeRewardShareCount(o.SharedId);
+                            if (ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetShareMaxCount(o.SharedId) <= g) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Week_InstanceDungeonRewardTimeNotEnough_Text"), void(ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1)
                         }
                         if (!t && !s && ModelManager_1.ModelManager.FunctionModel.IsOpen(10071) && CommonParamById_1.configCommonParamById.GetIntArrayConfig("MultiExchangeLevelPlayType")?.includes(y.LevelPlayTypeNumber)) {
-                            a = {
-                                SinglePowerCost: C,
+                            o = {
+                                SinglePowerCost: L,
                                 RewardCallBack: e => {
                                     LevelPlayController.RequestReceiveReward(l, e, y)
                                 },
                                 NeedResetLevelPlayModelRewardFlag: !0
                             };
-                            e && (a.Tip = r?.GetFullTip()), UiManager_1.UiManager.OpenView("PowerMagnificationRewardPopView", a)
+                            e && (o.Tip = r?.GetFullTip()), UiManager_1.UiManager.OpenView("PowerMagnificationRewardPopView", o)
                         } else {
                             g = new ConfirmBoxDefine_1.ConfirmBoxDataNew(64);
-                            g.ShowPowerItem = !0, g.IsEscViewTriggerCallBack = !1, g.CanExecuteCloseFunc = e => 2 !== e || ModelManager_1.ModelManager.PowerModel.IsPowerEnough(C), g.SetTextArgs(C.toString());
-                            const L = LevelPlayController.pcm(o); - 1 !== L && (g.SetBtnText(0, ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Text_ButtonTextRetry_Text", "")), g.FunctionMap.set(1, () => {
-                                ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntityInteractOption(l, L, e => M.Entity?.GetComponent(209)?.GetInteractController()?.HandleInteractResponse(e.Q4n, e.UIs))
+                            g.ShowPowerItem = !0, g.IsEscViewTriggerCallBack = !1, g.CanExecuteCloseFunc = e => 2 !== e || ModelManager_1.ModelManager.PowerModel.IsPowerEnough(L), g.SetTextArgs(L.toString());
+                            const C = LevelPlayController.pcm(a); - 1 !== C && (g.SetBtnText(0, ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Text_ButtonTextRetry_Text", "")), g.FunctionMap.set(1, () => {
+                                ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntityInteractOption(l, C, e => M.Entity?.GetComponent(210)?.GetInteractController()?.HandleInteractResponse(e.Q4n, e.UIs))
                             })), g.FunctionMap.set(2, () => {
-                                LevelPlayController.Qpi(C) && LevelPlayController.RequestReceiveReward(l, 1, y)
+                                LevelPlayController.Qpi(L) && LevelPlayController.RequestReceiveReward(l, 1, y)
                             }), g.DestroyFunction = () => {
                                 ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1
-                            }, e && r && (g.Tip = r.GetFullTip()), t && (s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(v), a = StringUtils_1.StringUtils.FormatStaticBuilder(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(_), n, i), g.Tip = "" + s + a), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(g)
+                            }, e && r && (g.Tip = r.GetFullTip()), t && (s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(v), o = StringUtils_1.StringUtils.FormatStaticBuilder(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(_), n, i), g.Tip = "" + s + o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(g)
                         }
                     }
                 }
@@ -177,7 +177,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
             F4n: MathUtils_1.MathUtils.NumberToLong(e),
             Cal: r
         });
-        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(20399, e, e => {
+        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(15071, e, e => {
             ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e)) : l.UpdateCanGetReward(!1)
         })
     }
@@ -197,19 +197,19 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
         }
     }
     static Bku(e, r = 0) {
-        var l, t, o, a, n = [];
-        for ([l, t] of ModelManager_1.ModelManager.VisionCaptureModel.GetVisionFinish()) e.RangeAbsorbPbDataIds.has(l) && (a = (o = EntitySystem_1.EntitySystem.Get(t))?.GetComponent(1), o?.Valid) && a && (ModelManager_1.ModelManager.LevelPlayModel.EntityPositionRangeCheck?.GetOrAdd(e.RangeAbsorbPhantom.AutoAbsorbRangeEntity), ModelManager_1.ModelManager.LevelPlayModel.EntityPositionRangeCheck?.CheckReachedPosition(e.RangeAbsorbPhantom.AutoAbsorbRangeEntity, a.ActorLocationProxy)) && n.push(t);
+        var l, t, a, o, n = [];
+        for ([l, t] of ModelManager_1.ModelManager.VisionCaptureModel.GetVisionFinish()) e.RangeAbsorbPbDataIds.has(l) && (o = (a = EntitySystem_1.EntitySystem.Get(t))?.GetComponent(1), a?.Valid) && o && (ModelManager_1.ModelManager.LevelPlayModel.EntityPositionRangeCheck?.GetOrAdd(e.RangeAbsorbPhantom.AutoAbsorbRangeEntity), ModelManager_1.ModelManager.LevelPlayModel.EntityPositionRangeCheck?.CheckReachedPosition(e.RangeAbsorbPhantom.AutoAbsorbRangeEntity, o.ActorLocationProxy)) && n.push(t);
         n.length <= 0 || this.Dku(n)
     }
     static mMm(e, l, t) {
         if (0 < t.GameplayTags.Num()) {
             e = ActorUtils_1.ActorUtils.GetEntityByActor(e);
             if (!e?.Valid || !e.Entity?.Valid) return;
-            var o = e.Entity.CheckGetComponent(217);
-            if (!o) return;
+            var a = e.Entity.CheckGetComponent(218);
+            if (!a) return;
             for (let e = 0, r = t.GameplayTags.Num(); e < r; ++e) {
-                var a = t.GameplayTags.Get(e);
-                if (!o.HasTag(a.TagId)) return
+                var o = t.GameplayTags.Get(e);
+                if (!a.HasTag(o.TagId)) return
             }
         }
         for (let e = 0, r = l.GameplayTags.Num(); e < r; ++e) {
@@ -232,7 +232,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
                         if (r)
                             for (const t of r.SpawnMonsterConfigs)
                                 if (t.TargetsToAwake)
-                                    for (const o of t.TargetsToAwake) e.RangeAbsorbPbDataIds.add(o)
+                                    for (const a of t.TargetsToAwake) e.RangeAbsorbPbDataIds.add(a)
                     }
                 }
             }
@@ -266,13 +266,13 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
     static Nku(e) {
         ModelManager_1.ModelManager.LevelPlayModel.NightmareLevelPlayWaitEntityTask?.has(e.Id) && (ModelManager_1.ModelManager.LevelPlayModel.NightmareLevelPlayWaitEntityTask?.get(e.Id)?.Cancel(), ModelManager_1.ModelManager.LevelPlayModel.NightmareLevelPlayWaitEntityTask?.delete(e.Id)), EventSystem_1.EventSystem.RemoveAllTargetUseKey(e), this.qku(e)
     }
-    static LogReportMotorcycleLevelPlay(e, r, l, t = 2, o = 1) {
-        var a, n = Global_1.Global.BaseCharacter?.CachedActorLocation;
-        n ? ((a = new LogReportDefine_1.ExploreEntityLogEvent).i_config_id = e, a.i_type = r, a.interaction = o, void 0 !== l && (a.i_status = l ? 2 : 1), a.i_result = t, a.f_pos_x = n.X, a.f_pos_y = n.Y, a.f_pos_z = n.Z, a.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, a.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 18, "埋点上报错误：玩家坐标为空")
+    static LogReportMotorcycleLevelPlay(e, r, l, t = 2, a = 1) {
+        var o, n = Global_1.Global.BaseCharacter?.CachedActorLocation;
+        n ? ((o = new LogReportDefine_1.ExploreEntityLogEvent).i_config_id = e, o.i_type = r, o.interaction = a, void 0 !== l && (o.i_status = l ? 2 : 1), o.i_result = t, o.f_pos_x = n.X, o.f_pos_y = n.Y, o.f_pos_z = n.Z, o.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, o.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 18, "埋点上报错误：玩家坐标为空")
     }
 }
 exports.LevelPlayController = LevelPlayController, (_a = LevelPlayController).OnTick = e => {
-    ModelManager_1.ModelManager.GeneralLogicTreeModel.IsWakeUp && (LevelPlayController.Wpi(), LevelPlayController.GFg(), LevelPlayController.cYt(0)?.Tick(e))
+    ModelManager_1.ModelManager.GeneralLogicTreeModel.IsWakeUp && (LevelPlayController.Wpi(), LevelPlayController.pNg(), LevelPlayController.cYt(0)?.Tick(e))
 }, LevelPlayController.Opi = e => {
     for (const l of e.Dxs) {
         var r = ModelManager_1.ModelManager.LevelPlayModel.SafeCreateLevelPlayInfo(l.s5n);
@@ -324,13 +324,13 @@ exports.LevelPlayController = LevelPlayController, (_a = LevelPlayController).On
     LevelPlayController.E6c()
 }, LevelPlayController.V1m = (e, r, l, t) => {
     _a.mMm(r, l, t)
-}, LevelPlayController.j1m = (e, r, l, t, o, a) => {
-    _a.mMm(r, o, a)
+}, LevelPlayController.j1m = (e, r, l, t, a, o) => {
+    _a.mMm(r, a, o)
 }, LevelPlayController.nye = () => {
     var e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(Global_1.Global.BaseCharacter, UE.KuroLevelPlaySubsystem.StaticClass());
     e?.IsValid() && (e.OnSpecificTagActorHit.Clear(), e.OnSpecificTagActorHit.Add(LevelPlayController.j1m), e.OnSpecificTagActorBeginOverlap.Clear(), e.OnSpecificTagActorBeginOverlap.Add(LevelPlayController.V1m))
 }, LevelPlayController.Uku = e => {
-    var r, l, t, o = ModelManager_1.ModelManager.CreatureModel.GetCreaturePbDataId(e);
-    for ([r, l] of ModelManager_1.ModelManager.LevelPlayModel.NightmareLevelPlayInfos) l.Enable && (t = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(r)) && t.RangeAbsorbPbDataIds?.has(o) && (l.CurrentKillCount++, l.CurrentKillCount >= l.IntervalKillNumber[l.CurrentIntervalIndex % l.IntervalKillNumber.length]) && (l.CurrentKillCount = 0, l.CurrentIntervalIndex = (l.CurrentIntervalIndex + 1) % l.IntervalKillNumber.length, t.RangeAbsorbPhantom?.DelayTime ? TimerSystem_1.TimerSystem.Delay(_a.Bku.bind(_a, t), t.RangeAbsorbPhantom?.DelayTime * CommonDefine_1.MILLIONSECOND_PER_SECOND) : _a.Bku(t))
+    var r, l, t, a = ModelManager_1.ModelManager.CreatureModel.GetCreaturePbDataId(e);
+    for ([r, l] of ModelManager_1.ModelManager.LevelPlayModel.NightmareLevelPlayInfos) l.Enable && (t = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(r)) && t.RangeAbsorbPbDataIds?.has(a) && (l.CurrentKillCount++, l.CurrentKillCount >= l.IntervalKillNumber[l.CurrentIntervalIndex % l.IntervalKillNumber.length]) && (l.CurrentKillCount = 0, l.CurrentIntervalIndex = (l.CurrentIntervalIndex + 1) % l.IntervalKillNumber.length, t.RangeAbsorbPhantom?.DelayTime ? TimerSystem_1.TimerSystem.Delay(_a.Bku.bind(_a, t), t.RangeAbsorbPhantom?.DelayTime * CommonDefine_1.MILLIONSECOND_PER_SECOND) : _a.Bku(t))
 };
 //# sourceMappingURL=LevelPlayController.js.map

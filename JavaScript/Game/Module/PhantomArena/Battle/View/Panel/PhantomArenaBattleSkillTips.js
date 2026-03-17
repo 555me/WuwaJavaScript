@@ -12,7 +12,7 @@ class PhantomArenaBattleSkillTips extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Sequence = void 0, this.IsInActive = !1, this.TimerHandle = void 0, this.Nno = e => {
             "Close" === e && this.SetActive(!1)
-        }, this.ygf = () => {
+        }, this.Bgf = () => {
             this.RootItem ? LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0, !0).enterComponentStack.Contains(this.RootItem) || this.dbu() : this.FBd()
         }
     }
@@ -32,9 +32,9 @@ class PhantomArenaBattleSkillTips extends UiPanelBase_1.UiPanelBase {
         var s = this.GetOriginalItem();
         s?.SetPivot(new UE.Vector2D(e, i)), s?.SetAnchorHAlign(t), s?.SetAnchorOffset(new UE.Vector2D(0, 0))
     }
-    b6f() {
+    R6f() {
         this.FBd(), this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            this.ygf()
+            this.Bgf()
         }, 100)
     }
     FBd() {
@@ -53,7 +53,7 @@ class PhantomArenaBattleSkillTips extends UiPanelBase_1.UiPanelBase {
         this.RootItem?.SetUIParent(e), i ? this.QNm(1, 0, 3) : this.QNm(0, 1, 1)
     }
     SetTipsActive(e) {
-        this.IsInActive !== e && ((this.IsInActive = e) ? this.jt_() : this.b6f())
+        this.IsInActive !== e && ((this.IsInActive = e) ? this.jt_() : this.R6f())
     }
 }
 exports.PhantomArenaBattleSkillTips = PhantomArenaBattleSkillTips;

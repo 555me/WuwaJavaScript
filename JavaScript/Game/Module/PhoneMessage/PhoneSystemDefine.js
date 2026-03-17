@@ -1,13 +1,26 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = void 0;
+}), exports.PhoneMsgInputTimeData = exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager");
 exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = .25;
 class PhoneMsgChatData {
     constructor(t) {
-        this.ChatContentType = 2, this.ContentType = 0, this.SpeakerIcon = 0, this.SpeakerHeadIconPath = "", this.SpeakerName = "", this.ChatDialogId = 0, this.ContentStr = "", this.ContentNum = 0, this.IsSendError = !1, this.IsFinish = !1, this.QuestId = 0, this.BirthdayCardItemId = 0, this.DropId = 0, this.IsGroupChat = !1, this.TalkItem = void 0, this.ShortMessageId = 0, this.ChatParnetId = 0, this.UnLockTime = 0, this.ChatContentType = t
+        this.ChatContentType = 2, this.ContentType = 0, this.SpeakerIcon = 0, this.SpeakerHeadIconPath = "", this.SpeakerName = "", this.ChatDialogId = 0, this.ContentStr = "", this.ContentNum = 0, this.IsSendError = !1, this.IsFinish = !1, this.QuestId = 0, this.BirthdayCardItemId = 0, this.DropId = 0, this.IsGroupChat = !1, this.TalkItem = void 0, this.ScrollWaitTime = 0, this.ScrollWaitTimeType = 0, this.ShortMessageId = 0, this.ChatParnetId = 0, this.UnLockTime = 0, this.ChatContentType = t
+    }
+    SetScrollWaitTime(t) {
+        if (0 < t) this.ScrollWaitTimeType = 1, this.ScrollWaitTime = t;
+        else {
+            if (0 < this.ContentStr.length) {
+                var s = this.ContentStr.length;
+                for (const a of ModelManager_1.ModelManager.PhoneMsgModel.MsgInputTimeList) {
+                    var i = a.GetDelayTime(s);
+                    if (0 <= i) return this.ScrollWaitTimeType = 2, void(this.ScrollWaitTime = i)
+                }
+            }
+            this.ScrollWaitTimeType = 3, this.ScrollWaitTime = 1e3
+        }
     }
 }
 exports.PhoneMsgChatData = PhoneMsgChatData;
@@ -40,8 +53,8 @@ class ChatTalkTabItemData {
             default:
                 this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgNormalIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgNormalIconNml"), t.IsRead && (this.IsFinish = !0)
         }
-        var a = ModelManager_1.ModelManager.PhoneMsgModel.GetFirstMsgDataByShortMsgId(t.ShortMsgId);
-        this.Title = a ? a[2] : ""
+        var i = ModelManager_1.ModelManager.PhoneMsgModel.GetFirstMsgDataByShortMsgId(t.ShortMsgId);
+        this.Title = i ? i[2] : ""
     }
 }
 exports.ChatTalkTabItemData = ChatTalkTabItemData;
@@ -83,4 +96,13 @@ class PhoneMsgBgItemData {
     }
 }
 exports.PhoneMsgBgItemData = PhoneMsgBgItemData;
+class PhoneMsgInputTimeData {
+    constructor(t) {
+        this.DelayTime = 0, this.MinChatNum = 0, this.MaxChatNum = 0, this.DelayTime = t.DelayTime, this.MinChatNum = t.StartChatNum, this.MaxChatNum = t.EndChatNum
+    }
+    GetDelayTime(t) {
+        return this.MinChatNum <= t && (0 === this.MaxChatNum || t < this.MaxChatNum) ? this.DelayTime : -1
+    }
+}
+exports.PhoneMsgInputTimeData = PhoneMsgInputTimeData;
 //# sourceMappingURL=PhoneSystemDefine.js.map

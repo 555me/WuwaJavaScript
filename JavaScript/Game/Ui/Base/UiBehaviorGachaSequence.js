@@ -85,11 +85,18 @@ class UiBehaviorGachaSequence {
         var a = this.cVi.get(e);
         a ? a.PlaybackSettings = r : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "UiBehaviorGachaSequence 未找到SequenceActor", ["roleId", e])
     }
+    ReleaseLevelSequenceActor(e) {
+        var r, a = this.cVi.get(e);
+        a && ((r = a?.GetSequence()) && UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(r, !1), UE.KuroActorManager.DestroyActor(a), this.cVi.delete(e), this.Fpd.has(e)) && (ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(this.Fpd.get(e)), this.Fpd.delete(e))
+    }
     OnBeforeDestroy() {
         this.StopCurrentSequence(), this.Hha?.EndGachaScene();
-        for (const e of this.cVi.values()) UE.KuroActorManager.DestroyActor(e);
+        for (const r of this.cVi.values()) {
+            var e = r?.GetSequence();
+            e && UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !1), UE.KuroActorManager.DestroyActor(r)
+        }
         this.cVi.clear();
-        for (const r of this.Fpd.values()) ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(r);
+        for (const a of this.Fpd.values()) ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(a);
         this.Fpd.clear(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("PlaySequence"), UE.KuroSequencePerformanceManager.CloseKuroPerformanceMode(), this.C4_ && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.SkyBlending.AllowSettingLerpPerFrame 0"), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1"), Info_1.Info.IsLowMemoryDevice && 0 !== this.NHu && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.DepthOfFieldQuality " + this.NHu), ControllerHolder_1.ControllerHolder.MenuController.OpenAllFilter()
     }
 }

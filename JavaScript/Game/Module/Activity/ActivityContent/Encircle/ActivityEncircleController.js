@@ -14,16 +14,16 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     EncirclePlayLevelController_1 = require("./EncirclePlayLevelController");
 class ActivityEncircleController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.BTg = e => {
+        super(...arguments), this.kTg = e => {
             for (const r of e.mps) ActivityEncircleController.GetEncircleData().UpdateChallengeInfo(r)
         }
     }
     OnOpenView(e) {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(17554, this.BTg)
+        Net_1.Net.Register(17885, this.kTg)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(17554)
+        Net_1.Net.UnRegister(17885)
     }
     OnGetActivityResource(e) {
         return "UiItem_ActivityEncircleMain"
@@ -64,13 +64,13 @@ class ActivityEncircleController extends ActivityControllerBase_1.ActivityContro
         return !1
     }
     static SendCompleteRequest(e, r) {
-        Net_1.Net.Call(25274, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29141), r())
+        Net_1.Net.Call(16211, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26964), r())
         })
     }
     static SendEnterRequest(e, r) {
-        Net_1.Net.Call(28541, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29141), r())
+        Net_1.Net.Call(21341, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26964), r())
         })
     }
     OnGetIsOpeningActivityRelativeView() {

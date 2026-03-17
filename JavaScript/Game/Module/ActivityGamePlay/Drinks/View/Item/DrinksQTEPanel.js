@@ -14,7 +14,7 @@ const UE = require("ue"),
     QTE_POINTER_RANGE_MAX = 45;
 class DrinksQTEPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.MaxTime = 9, this.CurTime = 0, this.Speed = 0, this.CurRot = Rotator_1.Rotator.Create(0, QTE_POINTER_RANGE_MAX, 0), this.Button = void 0, this.QTEList = [], this.ThreePartList = [], this.ThreePart1 = void 0, this.ThreePart2 = void 0, this.ThreePart3 = void 0, this.TwoPartList = [], this.TwoPart1 = void 0, this.TwoPart2 = void 0, this.IsFront = !0, this.bXf = () => {
+        super(...arguments), this.MaxTime = 9, this.CurTime = 0, this.Speed = 0, this.CurRot = Rotator_1.Rotator.Create(0, QTE_POINTER_RANGE_MAX, 0), this.Button = void 0, this.QTEList = [], this.ThreePartList = [], this.ThreePart1 = void 0, this.ThreePart2 = void 0, this.ThreePart3 = void 0, this.TwoPartList = [], this.TwoPart1 = void 0, this.TwoPart2 = void 0, this.IsFront = !0, this.RXf = () => {
             this.Button?.SetSelfActive(!1), this.UpdateSectionItem(), ModelManager_1.ModelManager.DrinksModel.GetProxy().SetNeedTick(!1)
         }
     }
@@ -31,7 +31,7 @@ class DrinksQTEPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.Button = new DrinksQTEItem_1.DrinksQTEButton, this.Button.OnClickedCb = this.bXf, t.push(this.Button.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.ThreePart1 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.ThreePart1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.ThreePart2 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.ThreePart2.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.ThreePart3 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.ThreePart3.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.ThreePartList = [this.ThreePart1, this.ThreePart2, this.ThreePart3], this.TwoPart1 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.TwoPart1.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.TwoPart2 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.TwoPart2.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.TwoPartList = [this.TwoPart1, this.TwoPart2], await Promise.all(t)
+        this.Button = new DrinksQTEItem_1.DrinksQTEButton, this.Button.OnClickedCb = this.RXf, t.push(this.Button.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.ThreePart1 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.ThreePart1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.ThreePart2 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.ThreePart2.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.ThreePart3 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.ThreePart3.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.ThreePartList = [this.ThreePart1, this.ThreePart2, this.ThreePart3], this.TwoPart1 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.TwoPart1.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.TwoPart2 = new DrinksQTEItem_1.DrinksQTESectionItem, t.push(this.TwoPart2.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.TwoPartList = [this.TwoPart1, this.TwoPart2], await Promise.all(t)
     }
     OnStart() {
         this.MaxTime = ConfigManager_1.ConfigManager.DrinksConfig.GetQTETimeLimit(), this.Speed = ConfigManager_1.ConfigManager.DrinksConfig.GetQTESpeed(), this.GetItem(6)?.SetUIRelativeRotation(this.CurRot.ToUeRotator())

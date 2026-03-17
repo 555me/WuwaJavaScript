@@ -26,7 +26,7 @@ class TsUiSceneDangoActor extends UE.Actor {
         this.GetStateMachine()?.SetState(t, e, s)
     }
     GetStateMachine() {
-        return this.Model?.CheckGetComponent(27)
+        return this.Model?.CheckGetComponent(29)
     }
     Destroy() {
         this.Model?.End(), this.Model?.Clear(), this.Model = void 0, this.ActorIndex = 0, ActorSystem_1.ActorSystem.Put("TsUiSceneDangoActor.Destroy", this)

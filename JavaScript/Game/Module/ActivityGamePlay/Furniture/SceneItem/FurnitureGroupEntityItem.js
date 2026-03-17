@@ -11,7 +11,7 @@ const TemplateConfigByBlueprintType_1 = require("../../../../../Core/Define/Conf
     FurnitureSceneItemBase_1 = require("./FurnitureSceneItemBase");
 class FurnitureGroupEntityItem extends FurnitureSceneItemBase_1.FurnitureSceneItemBase {
     constructor(e) {
-        super(e), this.Lag = [], this.SceneItemType = 2
+        super(e), this.wag = [], this.SceneItemType = 2
     }
     async LoadAsyncImplement(e) {
         var r = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(this.FurnitureConfigId);
@@ -30,19 +30,19 @@ class FurnitureGroupEntityItem extends FurnitureSceneItemBase_1.FurnitureSceneIt
             if (!i || StringUtils_1.StringUtils.IsBlank(i)) return !1;
             var o = Transform_1.Transform.Create(),
                 n = (ModelManager_1.ModelManager.FurnitureModel.CoverTransform(n.Transform).ComposeTransforms(e, o), new FurnitureSceneItemBase_1.FurnitureLevelContext(o, i));
-            this.Lag.push(n), t.push(this.LoadLevelInstanceAsync(n))
+            this.wag.push(n), t.push(this.LoadLevelInstanceAsync(n))
         }
         return (await Promise.all(t)).every(e => e)
     }
     ShowImplement() {
-        for (const e of this.Lag) this.ShowLevelInstance(e)
+        for (const e of this.wag) this.ShowLevelInstance(e)
     }
     HideImplement() {
-        for (const e of this.Lag) this.HideLevelInstance(e)
+        for (const e of this.wag) this.HideLevelInstance(e)
     }
     UnloadImplement() {
-        for (const e of this.Lag) this.UnloadLevelInstance(e);
-        this.Lag.length = 0
+        for (const e of this.wag) this.UnloadLevelInstance(e);
+        this.wag.length = 0
     }
 }
 exports.FurnitureGroupEntityItem = FurnitureGroupEntityItem;

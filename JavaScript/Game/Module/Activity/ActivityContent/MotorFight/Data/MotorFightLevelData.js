@@ -7,7 +7,7 @@ const LocalStorage_1 = require("../../../../../Common/LocalStorage"),
     TimeUtil_1 = require("../../../../../Common/TimeUtil");
 class MotorFightLevelData {
     constructor(e) {
-        this.Lo = void 0, this.PreMotorFightLevelData = void 0, this.NAu = 0, this._cg = 0, this.ucg = 0, this.VAu = !1, this.Lo = e
+        this.Lo = void 0, this.PreMotorFightLevelData = void 0, this.NAu = 0, this.ucg = 0, this.ccg = 0, this.VAu = !1, this.Lo = e
     }
     set UnlockTime(e) {
         this.NAu = e / TimeUtil_1.TimeUtil.InverseMillisecond
@@ -26,10 +26,10 @@ class MotorFightLevelData {
         return !!this.IsPreLevelFinished() && this.IsReachUnlockTime()
     }
     set BestScore(e) {
-        this._cg = e
+        this.ucg = e
     }
     get BestScore() {
-        return this._cg
+        return this.ucg
     }
     set IsFinished(e) {
         this.VAu = e
@@ -38,10 +38,10 @@ class MotorFightLevelData {
         return this.VAu
     }
     set RoleId(e) {
-        this.ucg = e
+        this.ccg = e
     }
     get RoleId() {
-        return this.ucg
+        return this.ccg
     }
     get HasLevelRedDot() {
         var e;

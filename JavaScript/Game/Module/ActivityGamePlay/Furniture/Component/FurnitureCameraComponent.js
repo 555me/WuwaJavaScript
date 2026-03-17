@@ -10,11 +10,11 @@ const Rotator_1 = require("../../../../../Core/Utils/Math/Rotator"),
     FurnitureDefine_1 = require("../FurnitureDefine");
 class FurnitureCameraComponent {
     constructor() {
-        this.H4g = 0, this.j4g = void 0, this.O5g = void 0, this.W4g = void 0
+        this.R5g = 0, this.b5g = void 0, this.q8g = void 0, this.w5g = void 0
     }
     EnterAreaCamera(e, r) {
-        this.H4g = 1;
-        this.W4g = {
+        this.R5g = 1;
+        this.w5g = {
             AreaCameraId: e
         };
         var e = ConfigManager_1.ConfigManager.FurnitureConfig.GetAreaCameraConfig(e),
@@ -29,10 +29,10 @@ class FurnitureCameraComponent {
                 FadeInTime: FurnitureDefine_1.FURNITURE_AREA_CAMERA_FADE_IN_TIME,
                 FadeInExp: FurnitureDefine_1.FURNITURE_AREA_CAMERA_FADE_IN_EXP
             };
-        this.Q4g(t, o)
+        this.P5g(t, o)
     }
     EnterSlotCamera(t, o) {
-        this.H4g = 2, this.O5g = t;
+        this.R5g = 2, this.q8g = t;
         var a = ModelManager_1.ModelManager.FurnitureModel.MapId,
             i = t.SlotEntityId,
             a = ModelManager_1.ModelManager.FurnitureModel.GetSceneSlotEntitySlotComponentData(a, i);
@@ -52,12 +52,12 @@ class FurnitureCameraComponent {
                 e || (a = r.FadeInTime, o = void 0 !== (i = r.FadeInCurve?.BlendExp), a = void 0 !== a ? a : FurnitureDefine_1.FURNITURE_SLOT_CAMERA_FADE_IN_TIME, o = o ? i : FurnitureDefine_1.FURNITURE_SLOT_CAMERA_FADE_IN_EXP, e = {
                     FadeInTime: a,
                     FadeInExp: o
-                }), this.Q4g(t, e)
+                }), this.P5g(t, e)
             }
         }
     }
-    Q4g(e, r) {
-        this.j4g = e;
+    P5g(e, r) {
+        this.b5g = e;
         var t = ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent;
         t && t.EnterFixSceneSubCamera(e.Pos, e.Rot, e.Fov, r.FadeInTime, 0, 1, void 0, 3, r.FadeInExp, 0, 0)
     }
@@ -65,16 +65,16 @@ class FurnitureCameraComponent {
         ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitFixSceneSubCamera()
     }
     GetCameraMode() {
-        return this.H4g
+        return this.R5g
     }
     GetCameraContext() {
-        return this.j4g
+        return this.b5g
     }
     GetSlotContext() {
-        return this.O5g
+        return this.q8g
     }
     GetAreaCameraContext() {
-        return this.W4g
+        return this.w5g
     }
 }
 exports.FurnitureCameraComponent = FurnitureCameraComponent;

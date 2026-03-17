@@ -18,23 +18,29 @@ const Log_1 = require("../../../Core/Common/Log"),
     MingSuInstance_1 = require("./MingSuInstance");
 class MingSuModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.wbi = new Map, this.Bbi = void 0, this.bbi = 0, this.UpgradeFlow = void 0, this.CurrentPreviewLevel = 0, this.qAr = 0, this.CurrentInteractCreatureDataLongId = void 0, this.oHf = new Set, this.qbi = 0, this.qdi = (e, t) => {
+        super(...arguments), this.wbi = new Map, this.xIC = new Set, this.Bbi = void 0, this.bbi = 0, this.UpgradeFlow = void 0, this.CurrentPreviewLevel = 0, this.qAr = 0, this.CurrentInteractCreatureDataLongId = void 0, this.nHf = new Set, this.qbi = 0, this.qdi = (e, t) => {
             var r, o;
-            this.oHf.has(e) && (e = ConfigManager_1.ConfigManager.CollectItemConfig.GetDragonPoolConfigByCoreId(e)) && e.CanLevelUpTips && e.CanLevelUpTips.length === MingSuDefine_1.PLOTPARAM_NUM && this.QGf(e.Id) && (r = e.CanLevelUpTips[0], o = Number(e.CanLevelUpTips[1]), e = Number(e.CanLevelUpTips[2]), ControllerHolder_1.ControllerHolder.FlowController.StartFlow(r, o, e))
+            this.nHf.has(e) && (e = ConfigManager_1.ConfigManager.CollectItemConfig.GetDragonPoolConfigByCoreId(e)) && e.CanLevelUpTips && e.CanLevelUpTips.length === MingSuDefine_1.PLOTPARAM_NUM && this.VGf(e.Id) && (r = e.CanLevelUpTips[0], o = Number(e.CanLevelUpTips[1]), e = Number(e.CanLevelUpTips[2]), ControllerHolder_1.ControllerHolder.FlowController.StartFlow(r, o, e))
         }
     }
     OnInit() {
         this.InitData(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi);
         var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetAllDragonPoolConfigList();
         if (void 0 !== e)
-            for (const t of e) this.oHf.add(t.CoreId);
+            for (const t of e) this.nHf.add(t.CoreId);
         return !0
     }
     OnClear() {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), !0
     }
     InitData() {
-        this.InitMingSuMap()
+        this.InitMingSuMap();
+        var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetIsDragonPoolCompositeRewardIdList();
+        if (void 0 !== e)
+            for (const t of e) this.xIC.add(t)
+    }
+    IsIdInDragonPoolCompositeRewardIdSet(e) {
+        return this.xIC.has(e)
     }
     SetCurrentDragonPoolId(e) {
         this.bbi = e
@@ -210,7 +216,7 @@ class MingSuModel extends ModelBase_1.ModelBase {
     get MingSuLastLevel() {
         return this.qbi
     }
-    QGf(t) {
+    VGf(t) {
         var e = this.GetDragonPoolInstanceById(t),
             r = e.GetGoalList(),
             o = this.GetTargetDragonPoolCoreCountById(t) + this.GetItemCount(e.GetCoreId()),

@@ -26,5 +26,5 @@ let UiWeaponDataComponent = class UiWeaponDataComponent extends UiModelComponent
         this.ABr = e
     }
 };
-UiWeaponDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(22)], UiWeaponDataComponent), exports.UiWeaponDataComponent = UiWeaponDataComponent;
+UiWeaponDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(24)], UiWeaponDataComponent), exports.UiWeaponDataComponent = UiWeaponDataComponent;
 //# sourceMappingURL=UiWeaponDataComponent.js.map

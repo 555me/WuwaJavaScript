@@ -13,10 +13,10 @@ const UE = require("ue"),
     ActivityEncircleController_1 = require("./ActivityEncircleController");
 class ActivityEncircleSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.CommonInfoPanel = void 0, this.OTg = () => {
+        super(...arguments), this.CommonInfoPanel = void 0, this.GTg = () => {
             var e;
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("EncircleSelectLevelView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
-        }, this.GTg = e => {
+        }, this.FTg = e => {
             this.Nqe()
         }
     }
@@ -28,14 +28,14 @@ class ActivityEncircleSubView extends ActivitySubViewBase_1.ActivitySubViewBase 
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EncircleDataUpdate, this.GTg)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EncircleDataUpdate, this.FTg)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EncircleDataUpdate, this.GTg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EncircleDataUpdate, this.FTg)
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), e.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e), this.CommonInfoPanel.SetClickFunc(this.OTg), this.CommonInfoPanel.SetBtnText("Encircle_OpenBtn_Text")
+        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), e.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e), this.CommonInfoPanel.SetClickFunc(this.GTg), this.CommonInfoPanel.SetBtnText("Encircle_OpenBtn_Text")
     }
     OnRefreshView() {
         this.BNe()

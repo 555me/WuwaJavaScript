@@ -43,7 +43,7 @@ class FindSunSpiritController {
         ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_FindSunSpiritGlobalConfig_C", () => {
             ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/GamePlay/FindSunSpirit/DA_FindSunSpiritGlobalConfig.DA_FindSunSpiritGlobalConfig", UE.BP_FindSunSpiritGlobalConfig_C, e => {
                 var r, i;
-                e?.IsValid() ? (o.GlobalConfig = e, o.TriggerCooldownTime = e.射击冷却时间, o.FailResetDelayTime = e.失败重置延迟时间, this.dig(!1, _), e = o.UploadInfo, r = o.LevelConfig, e && r && ((i = new LogReportDefine_1.FindSunSpiritStartLogEvent).i_config_id = e.PbDataId, i.i_id = _, i.s_type_name = e.BlueprintType, i.i_paint_count = r.MaxStep, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i))) : this.FinishFindSunSpirit()
+                e?.IsValid() ? (o.GlobalConfig = e, o.TriggerCooldownTime = e.射击冷却时间, o.FailResetDelayTime = e.失败重置延迟时间, this.mig(!1, _), e = o.UploadInfo, r = o.LevelConfig, e && r && ((i = new LogReportDefine_1.FindSunSpiritStartLogEvent).i_config_id = e.PbDataId, i.i_id = _, i.s_type_name = e.BlueprintType, i.i_paint_count = r.MaxStep, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i))) : this.FinishFindSunSpirit()
             })
         })
     }
@@ -52,20 +52,20 @@ class FindSunSpiritController {
         if (r.IsGameplayReady) {
             r.IsTriggerCooldown = !1, r.TriggerCooldownTimer?.Remove(), r.TriggerCooldownTimer = void 0, r.IsGameFinish = !1, r.IsGameplayReady = !1, r.ResetTimes++;
             const i = r.Config.DifficultyReductionConfig;
-            !i || r.ResetTimes < i.LoseTimes || r.LevelConfig.CurrentLevelId === i.SubstituteId ? (this.dig(!0), e?.()) : ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(453)).FunctionMap.set(1, () => {
-                this.dig(!0), e?.()
+            !i || r.ResetTimes < i.LoseTimes || r.LevelConfig.CurrentLevelId === i.SubstituteId ? (this.mig(!0), e?.()) : ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(453)).FunctionMap.set(1, () => {
+                this.mig(!0), e?.()
             }), r.FunctionMap.set(2, () => {
-                this.dig(!0, i.SubstituteId), e?.()
+                this.mig(!0, i.SubstituteId), e?.()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r))
         }
     }
-    static dig(e, r = 0) {
+    static mig(e, r = 0) {
         const i = 0 < r && r !== ModelManager_1.ModelManager.FindSunSpiritModel.LevelConfig?.CurrentLevelId;
-        i && this.CAf(r), this.f4f(), UiManager_1.UiManager.IsViewOpen("FindSunSpiritView") ? this.mig(i, e) : UiManager_1.UiManager.OpenView("FindSunSpiritView", void 0, () => {
-            this.mig(i, e)
+        i && this.gAf(r), this.g4f(), UiManager_1.UiManager.IsViewOpen("FindSunSpiritView") ? this.fig(i, e) : UiManager_1.UiManager.OpenView("FindSunSpiritView", void 0, () => {
+            this.fig(i, e)
         })
     }
-    static CAf(e) {
+    static gAf(e) {
         var r = ModelManager_1.ModelManager.FindSunSpiritModel.GlobalConfig;
         if (r?.IsValid()) {
             var i = new FindSunSpiritModel_1.FindSunSpiritLevelConfig,
@@ -139,7 +139,7 @@ class FindSunSpiritController {
             } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵配置不存在", ["Id", e])
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵全局配置缺失")
     }
-    static f4f() {
+    static g4f() {
         var r = ModelManager_1.ModelManager.FindSunSpiritModel,
             i = r.LevelConfig;
         if (i) {
@@ -163,11 +163,11 @@ class FindSunSpiritController {
             e.SunSpiritNum = e.SunSpiritIndexSet.size, e.CurrentStep = 0, e.SelectedModifierIndex = 0
         }
     }
-    static mig(e, r) {
+    static fig(e, r) {
         const i = ModelManager_1.ModelManager.FindSunSpiritModel;
         let o = i.PerformManager;
         o || (o = new FindSunSpiritPerformManager_1.FindSunSpiritPerformManager, i.PerformManager = o), o.RefreshPerformAsync(e, r).finally(() => {
-            i.IsGameplayReady = !0, this.$Wf()
+            i.IsGameplayReady = !0, this.WWf()
         })
     }
     static FinishFindSunSpirit() {
@@ -175,9 +175,9 @@ class FindSunSpiritController {
             t = a.CurrentCameraActor,
             t = (t && (cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(t), a.CurrentCameraActor = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelPlay", 48, "虚影找日灵，移除辅助Actor"), ModelManager_1.ModelManager.CreatureModel.GetPlayerId()),
             t = (ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, 698343876), a.GameFinishResult);
-        t && (e = a.UploadInfo, r = a.LevelPlay, i = a.LevelConfig, e) && r && i && ((o = new LogReportDefine_1.FindSunSpiritFinishLogEvent).i_config_id = e.PbDataId, o.i_id = i.CurrentLevelId, o.s_type_name = e.BlueprintType, o.i_paint_count = r.CurrentStep, o.i_count = a.ResetTimes, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)), ModelManager_1.ModelManager.FindSunSpiritModel.OnFindSunSpiritFinish?.(t), this.vAf(t)
+        t && (e = a.UploadInfo, r = a.LevelPlay, i = a.LevelConfig, e) && r && i && ((o = new LogReportDefine_1.FindSunSpiritFinishLogEvent).i_config_id = e.PbDataId, o.i_id = i.CurrentLevelId, o.s_type_name = e.BlueprintType, o.i_paint_count = r.CurrentStep, o.i_count = a.ResetTimes, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)), ModelManager_1.ModelManager.FindSunSpiritModel.OnFindSunSpiritFinish?.(t), this.pAf(t)
     }
-    static vAf(e) {
+    static pAf(e) {
         var r = ModelManager_1.ModelManager.FindSunSpiritModel;
         r.GlobalConfig = void 0, r.Config = void 0, r.LevelPosition = void 0, r.LevelRotator = void 0, r.ResetTimes = 0, r.IsGameFinish = !1, r.GameFinishResult = !1, r.OnFindSunSpiritFinish = void 0, r.LevelConfig = void 0, r.IsGameplayReady = !1, r.LevelPlay = void 0, r.PerformManager?.ClearPerform(!e), r.PerformManager = void 0, r.UploadInfo = void 0, r.IsTriggerCooldown = !1, r.TriggerCooldownTime = 0, r.TriggerCooldownTimer?.Remove(), r.TriggerCooldownTimer = void 0, r.FailResetDelayTime = 0
     }
@@ -198,7 +198,7 @@ class FindSunSpiritController {
                 n.IsMutable && (n.IsBlock = !n.IsBlock)
             }
             o.TriggerModifier(a.GridIndex);
-            o = this.$Wf();
+            o = this.WWf();
             if (i.CurrentStep++, o)
                 for (const _ of o) i.SunSpiritIndexSet.delete(_[0]);
             return i.SunSpiritIndexSet.size <= 0 ? (e.IsGameFinish = !0, e.GameFinishResult = !0) : i.CurrentStep >= r.MaxStep && (e.IsGameFinish = !0, e.GameFinishResult = !1), o
@@ -216,7 +216,7 @@ class FindSunSpiritController {
     static async PlaySunSpiritPerformAsync(e) {
         await ModelManager_1.ModelManager.FindSunSpiritModel.PerformManager.PlaySunSpiritPerformAsync(e)
     }
-    static $Wf() {
+    static WWf() {
         var e = ModelManager_1.ModelManager.FindSunSpiritModel,
             r = e.LevelConfig,
             i = e.LevelPlay,
@@ -224,16 +224,16 @@ class FindSunSpiritController {
             a = new Array,
             t = r.SunSpiritEndIndex;
         for (const _ of i.SunSpiritIndexSet) {
-            var n = this.yAf(_, t),
+            var n = this.vAf(_, t),
                 l = n.length;
             1 < l && (n[l - 1] === t ? (a.push(n), o.ShowGuideLine(n, !0)) : o.ShowGuideLine(n, !1))
         }
         return a.length <= 0 ? void 0 : a
     }
-    static yAf(e, r) {
+    static vAf(e, r) {
         var i = [];
         let o = e;
-        for (; 0 <= o && (i.push(o), o !== r);) o = this.SAf(o);
+        for (; 0 <= o && (i.push(o), o !== r);) o = this.yAf(o);
         if (i.length <= 1) return i;
         var a = i.length - 1,
             t = [];
@@ -244,7 +244,7 @@ class FindSunSpiritController {
         }
         return t.push(i[a]), t
     }
-    static SAf(e) {
+    static yAf(e) {
         var r, i = ModelManager_1.ModelManager.FindSunSpiritModel,
             o = i.LevelConfig.LevelWidth,
             a = i.LevelConfig.MaxDropHeight,

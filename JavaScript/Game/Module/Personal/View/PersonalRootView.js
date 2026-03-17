@@ -69,7 +69,11 @@ class PersonalRootView extends UiViewBase_1.UiViewBase {
             var e;
             UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") || (ModelManager_1.ModelManager.PersonalModel.SetPersonalTipState(!1), this.BNe(), e = ModelManager_1.ModelManager.RoleModel.GetRoleList(), (e = new QuickRoleSelectView_1.QuickRoleSelectViewData(5, this._Vi, e)).OnWaitLoadingConfirm = this.OnWaitLoadingConfirmCallBack, e.OnRoleSelectFull = this.OnRoleSelectFull, e.OnBack = this.y5t, UiManager_1.UiManager.OpenView("PersonalQuickRoleSelectView", e))
         }, this.OnWaitLoadingConfirmCallBack = async e => {
-            await PersonalController_1.PersonalController.SendRoleShowListUpdateRequestAsync(e) && (await this.FQc.PreloadLevelSequenceList(e), this.RefreshRoleShowList(e, !1), this.BNe())
+            if (await PersonalController_1.PersonalController.SendRoleShowListUpdateRequestAsync(e)) {
+                for (const i of this._Vi) e.includes(i) || i === this.nVi || this.FQc.ReleaseLevelSequenceActor(i);
+                var t = this.nVi;
+                await this.FQc.PreloadLevelSequenceList(e), this.RefreshRoleShowList(e, !1), this.BNe(), e.includes(t) || this.FQc.ReleaseLevelSequenceActor(t)
+            }
         }, this.y5t = () => {
             this.BNe()
         }, this.OnRoleItemClick = t => {

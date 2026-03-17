@@ -114,7 +114,7 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
     VehicleMoveAlongPath(e, t) {
         var i = this.OPt?.SplineEntityId,
             o = this.sDe?.Entity;
-        i && (o = o && o.GetComponent(249)) ? (o.MoveAlongPath({
+        i && (o = o && o.GetComponent(250)) ? (o.MoveAlongPath({
             SplineId: i,
             SimulateRotation: this.OPt?.IsFollowStrictly,
             ForceToFirstPoint: !!this.OPt?.IsForceToFirstPoint,
@@ -126,8 +126,8 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
     OnComplete() {
         this.sDe && EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe);
         var e, t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataIdByPbDataId(this.E0);
-        !this.YLe && t && ((e = Protocol_1.Aki.Protocol.f1s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(22395, e, e => {
-            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21e3)
+        !this.YLe && t && ((e = Protocol_1.Aki.Protocol.f1s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(22584, e, e => {
+            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 17020)
         }))
     }
     LogExecuteInfo() {

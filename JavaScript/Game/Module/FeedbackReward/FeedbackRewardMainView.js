@@ -21,26 +21,26 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../Util/ScrollView/GenericScrollViewNew");
 class FeedbackRewardMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.HFd = [], this.ZOi = [], this.l0g = [], this._0g = 0, this.u0g = void 0, this.bOe = void 0, this.qoh = void 0, this.jWt = () => {
+        super(...arguments), this.lqe = void 0, this.HFd = [], this.ZOi = [], this._0g = [], this.u0g = 0, this.c0g = void 0, this.bOe = void 0, this.qoh = void 0, this.jWt = () => {
             return new RewardItem
         }, this.ou_ = () => {
             return new TaskItem
         }, this.wwe = () => {
-            this._0g <= 0 || (this.UiViewSequence?.PlaySequence("Switch_Left"), this._0g--)
+            this.u0g <= 0 || (this.UiViewSequence?.PlaySequence("Switch_Left"), this.u0g--)
         }, this.Pwe = () => {
-            this._0g >= this.l0g.length - 1 || (this.UiViewSequence?.PlaySequence("Switch_Right"), this._0g++)
+            this.u0g >= this._0g.length - 1 || (this.UiViewSequence?.PlaySequence("Switch_Right"), this.u0g++)
         }, this.i2i = () => {
-            var e = this.l0g[this._0g],
+            var e = this._0g[this.u0g],
                 e = ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(e);
             !e || e.SkipParam <= 0 || (3 === e.ShowType ? ControllerHolder_1.ControllerHolder.ItemController.OpenTitleTipsByItemId(e.SkipParam) : 2 === e.ShowType ? UiManager_1.UiManager.OpenView("FlySkinShowView", e.SkipParam) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.SkipParam))
-        }, this.d0g = () => {
-            for (const e of this.l0g)
+        }, this.m0g = () => {
+            for (const e of this._0g)
                 if (2 !== ModelManager_1.ModelManager.FeedbackRewardModel.GetFeedbackRewardState(e)) {
-                    this._0g = this.l0g.indexOf(e);
+                    this.u0g = this._0g.indexOf(e);
                     break
-                } this.c0g(), this.Z3e()
-        }, this.CIf = (e, t) => {
-            "Sequence_Item_Switch" === t && this.c0g()
+                } this.d0g(), this.Z3e()
+        }, this.AIf = (e, t) => {
+            "Sequence_Item_Switch" === t && this.d0g()
         }
     }
     OnRegisterComponent() {
@@ -70,9 +70,9 @@ class FeedbackRewardMainView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.u0g = new RewardPanel, t.push(this.u0g.CreateThenShowByResourceIdAsync("PnlFeedbackRewardA", this.GetItem(10))), this.ZOi = ModelManager_1.ModelManager.FeedbackRewardModel.GetAllRewardList();
-        for (const e of this.ZOi) 1 !== ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(e)?.ShowType && this.l0g.push(e);
-        var i = this.l0g.length,
+        this.c0g = new RewardPanel, t.push(this.c0g.CreateThenShowByResourceIdAsync("PnlFeedbackRewardA", this.GetItem(10))), this.ZOi = ModelManager_1.ModelManager.FeedbackRewardModel.GetAllRewardList();
+        for (const e of this.ZOi) 1 !== ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(e)?.ShowType && this._0g.push(e);
+        var i = this._0g.length,
             s = this.GetItem(9),
             r = this.GetHorizontalLayout(8).RootUIComp;
         for (let e = 0; e < i; e++) {
@@ -80,31 +80,31 @@ class FeedbackRewardMainView extends UiViewBase_1.UiViewBase {
                 n = LguiUtil_1.LguiUtil.CopyItem(s, r);
             t.push(a.CreateThenShowByActorAsync(n.GetOwner())), this.HFd.push(a)
         }
-        s.SetUIActive(!1), t.push(ControllerHolder_1.ControllerHolder.FeedbackRewardController.GivebackInfoRequest()), await Promise.all(t), this.RootActor?.OnSequencePlayEvent.Bind(this.CIf)
+        s.SetUIActive(!1), t.push(ControllerHolder_1.ControllerHolder.FeedbackRewardController.GivebackInfoRequest()), await Promise.all(t), this.RootActor?.OnSequencePlayEvent.Bind(this.AIf)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FeedbackRewardRefresh, this.d0g)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FeedbackRewardRefresh, this.m0g)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FeedbackRewardRefresh, this.d0g)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FeedbackRewardRefresh, this.m0g)
     }
     OnStart() {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
         }), this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(15), this.jWt), this.qoh = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(12), this.ou_);
-        for (const e of this.l0g)
+        for (const e of this._0g)
             if (2 !== ModelManager_1.ModelManager.FeedbackRewardModel.GetFeedbackRewardState(e)) {
-                this._0g = this.l0g.indexOf(e);
+                this.u0g = this._0g.indexOf(e);
                 break
-            } this.c0g(), this.Z3e(), this.m0g()
+            } this.d0g(), this.Z3e(), this.f0g()
     }
-    c0g() {
-        var e = this.l0g[this._0g],
+    d0g() {
+        var e = this._0g[this.u0g],
             t = ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(e);
         if (t) {
             var i = StringUtils_1.StringUtils.IsEmpty(t.IconLarge) ? void 0 : t.IconLarge;
-            this.u0g?.RefreshItem(i, t.PlayerTitleId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.DesText), this.GetButton(3).RootUIComp.SetUIActive(1 !== t.ShowType), this.GetButton(2).RootUIComp.SetUIActive(this._0g < this.l0g.length - 1), this.GetButton(1).RootUIComp.SetUIActive(0 < this._0g);
-            for (const s of this.HFd) s.RefreshItem(this._0g === this.HFd.indexOf(s));
+            this.c0g?.RefreshItem(i, t.PlayerTitleId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.DesText), this.GetButton(3).RootUIComp.SetUIActive(1 !== t.ShowType), this.GetButton(2).RootUIComp.SetUIActive(this.u0g < this._0g.length - 1), this.GetButton(1).RootUIComp.SetUIActive(0 < this.u0g);
+            for (const s of this.HFd) s.RefreshItem(this.u0g === this.HFd.indexOf(s));
             i = ModelManager_1.ModelManager.FeedbackRewardModel.GetFeedbackRewardState(e), t = (this.GetItem(6).SetUIActive(1 === i), this.GetItem(7).SetUIActive(2 === i), this.bOe?.GetScrollItemList() ?? []);
             for (const r of t) r.SetPreviewVisible(r.RewardId === e)
         }
@@ -112,10 +112,10 @@ class FeedbackRewardMainView extends UiViewBase_1.UiViewBase {
     Z3e() {
         this.bOe?.RefreshByData(this.ZOi, () => {
             let e = !1;
-            for (const t of this.bOe?.GetScrollItemList() ?? []) 0 !== ModelManager_1.ModelManager.FeedbackRewardModel.GetFeedbackRewardState(t.RewardId) || e || (this.bOe?.LateScrollTo(t.GetRootItem()), e = !0), t.SetPreviewVisible(t.RewardId === this.l0g[this._0g])
+            for (const t of this.bOe?.GetScrollItemList() ?? []) 0 !== ModelManager_1.ModelManager.FeedbackRewardModel.GetFeedbackRewardState(t.RewardId) || e || (this.bOe?.LateScrollTo(t.GetRootItem()), e = !0), t.SetPreviewVisible(t.RewardId === this._0g[this.u0g])
         }), this.GetText(14).SetText(Math.min(ModelManager_1.ModelManager.FeedbackRewardModel.CurrentPointCount, ModelManager_1.ModelManager.FeedbackRewardModel.MaxShowScore).toString())
     }
-    m0g() {
+    f0g() {
         this.GetArtText(11).SetText(ModelManager_1.ModelManager.FeedbackRewardModel.CurrentLoginDayCount.toString());
         var e = ModelManager_1.ModelManager.FeedbackRewardModel.GetFeedbackTaskList();
         this.qoh?.RefreshByData(e)

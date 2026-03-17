@@ -81,10 +81,12 @@ class ResourceDiffUpdater {
         }
     }
     CalculateSizeInfo() {
-        var [t, e, i, s] = this.DiffUpdater.CalcNeedSizeInfo();
-        let a = BigInt(0);
-        for (const r of this.ResPackageInfos) a += r.CalculateSavedSizeAndTotalSize()[1];
-        i === s ? this.UpdateStatus = 4 : e < t ? (this.ViewInfoInternal.NotEnoughSpace = !0, this.UpdateStatus = 6) : (this.ViewInfoInternal.NotEnoughSpace = !1, this.UpdateStatus = 0), this.ViewInfoInternal.UpdatePatchProgress(0n, i, s, 0n), this.ViewInfoInternal.TotalSize = a
+        if (1 !== this.UpdateStatus) {
+            var [e, i, s, a] = this.DiffUpdater.CalcNeedSizeInfo();
+            let t = BigInt(0);
+            for (const r of this.ResPackageInfos) t += r.CalculateSavedSizeAndTotalSize()[1];
+            s === a ? this.UpdateStatus = 4 : i < e ? (this.ViewInfoInternal.NotEnoughSpace = !0, this.UpdateStatus = 6) : (this.ViewInfoInternal.NotEnoughSpace = !1, this.UpdateStatus = 0), this.ViewInfoInternal.UpdatePatchProgress(0n, s, a, 0n), this.ViewInfoInternal.TotalSize = t
+        }
     }
     async UpdateResourceProcedure() {
         LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater UpdateResourceProcedure", ["Updater", this.Name]), this.UpdateStatus = 1;

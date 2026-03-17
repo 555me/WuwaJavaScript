@@ -21,13 +21,13 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     GuessJokerTaskBase_1 = require("./GuessJokerTaskBase");
 class GuessJokerPlayerDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase {
     constructor() {
-        super(), this.L8g = !1, this.TaskType = 1
+        super(), this.M7g = !1, this.TaskType = 1
     }
     OnExecute() {
         const o = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         var e;
         o ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetNpcEnterInteractiveStage(!0), o.UpdateCurrentPlayer(0), o.SetPlayerCardClickCallback((e, o, s) => {
-            this.IsFinished() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "任务已完成，忽略点击") : s ? this.w8g(e) : this.P8g(e, o)
+            this.IsFinished() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "任务已完成，忽略点击") : s ? this.E7g(e) : this.I7g(e, o)
         }), (e = []).push(new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(1, 5)), 1 <= ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber && e.push(new GuessJokerRoundStartTipAction_1.GuessJokerRoundStartTipAction(0)), e.push(new GuessJokerCallbackWithCompleteAction_1.GuessJokerCallbackWithCompleteAction(e => {
             o.ShowPlayerDrawCardTip(!0, e)
         }), new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
@@ -35,8 +35,8 @@ class GuessJokerPlayerDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
             e && e.SetCardsClickableExcept(!0)
         })), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(e), 1 < ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetHandCardsByPlayer(1).length && ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushPlotActions([new GuessJokerPlotAction_1.GuessJokerPlotAction(1, 3)])) : this.FinishTask()
     }
-    P8g(e, o) {
-        if (this.L8g) Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "已经抽过牌，忽略选牌操作");
+    I7g(e, o) {
+        if (this.M7g) Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "已经抽过牌，忽略选牌操作");
         else {
             var s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
             if (s) {
@@ -49,13 +49,13 @@ class GuessJokerPlayerDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
             }
         }
     }
-    w8g(n) {
-        if (this.L8g) Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "已经抽过牌，忽略重复点击");
+    E7g(n) {
+        if (this.M7g) Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "已经抽过牌，忽略重复点击");
         else if (this.CanSendRequest()) {
             const a = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
             if (a) {
                 const i = a.GetPositionPanel(5);
-                i && (this.SetRequestFinished(!0), this.L8g = !0, a.GetCardItemById(n)?.SetToggleState(!0), ControllerHolder_1.ControllerHolder.GuessJokerController.RequestJokerGuessDrawCard(n, e => {
+                i && (this.SetRequestFinished(!0), this.M7g = !0, a.GetCardItemById(n)?.SetToggleState(!0), ControllerHolder_1.ControllerHolder.GuessJokerController.RequestJokerGuessDrawCard(n, e => {
                     let o = n;
                     e !== n && (i.SwapCardPositionsSilently(n, e), o = e);
                     var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetCardDataById(o),

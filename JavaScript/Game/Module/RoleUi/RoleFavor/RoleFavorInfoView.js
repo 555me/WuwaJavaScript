@@ -20,6 +20,7 @@ const UE = require("ue"),
     MotionController_1 = require("../../Motion/MotionController"),
     ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController"),
     UiSceneManager_1 = require("../../UiComponent/UiSceneManager"),
+    UiSceneUtils_1 = require("../../UiComponent/UiSceneUtils"),
     UiModelUtil_1 = require("../../UiModel/UiModelUtil"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
@@ -180,7 +181,7 @@ class RoleFavorInfoView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
-            e = (this.dFe = e.RoleId, this.vcd = e.FavorTabType, UiSceneManager_1.UiSceneManager.SetSceneFloorReflection(!0, !0), []);
+            e = (this.dFe = e.RoleId, this.vcd = e.FavorTabType, UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !0), []);
         this.Y_o = new RoleFavorLockComponent_1.RoleFavorLockComponent, e.push(this.Y_o.CreateByActorAsync(this.GetItem(5).GetOwner())), this.K_o = new RoleFavorDescComponent_1.RoleFavorDescComponent, e.push(this.K_o.CreateByActorAsync(this.GetItem(6).GetOwner())), this.Q_o = new RoleFavorBaseInfoComponent_1.RoleFavorBaseInfoComponent, e.push(this.Q_o.CreateByActorAsync(this.GetItem(7).GetOwner())), this.X_o = new RoleFavorPowerInfoComponent_1.RoleFavorPowerInfoComponent, e.push(this.X_o.CreateByActorAsync(this.GetItem(8).GetOwner())), this.$_o = new RoleFavorPreciousItemComponent_1.RoleFavorPreciousItemComponent, e.push(this.$_o.CreateByActorAsync(this.GetItem(9).GetOwner())), await Promise.all(e), this.ClearVerticalLayout(), this.k_o = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Icd), this.euo(), await this.k_o.RefreshByDataAsync(this.Ccd), this.tuo(), 0 < this.Ccd.length ? this.pcd = this.Ccd[0].GetContentDataByIndex(0) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "好感度分类数据列表为空!", ["角色Id", this.dFe])
     }
     OnBeforeShow() {

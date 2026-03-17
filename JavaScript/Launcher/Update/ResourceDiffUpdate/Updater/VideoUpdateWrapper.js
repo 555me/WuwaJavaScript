@@ -17,15 +17,15 @@ class VideoUpdateWrapper extends ResourceDiffUpdater_1.ResourceDiffUpdater {
         return LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater UpdateResourceProcedure", ["Updater", this.Name]), this.SetDownloadVideos(this.VideoIds, this.Gender), this.CalculateSizeInfo(), Promise.resolve()
     }
     CalculateSizeInfo() {
-        6 === this.VideoResType ? this.ToDoList = this.VideoUpdate.ToDoList : this.ToDoList = VideoResUpdate_1.VideoResUpdate.GetVideoResPak(this.VideoResType);
-        var [, e, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(this.ToDoList), i = VideoResUpdate_1.VideoResUpdate.GetFreeSpace();
-        e === t ? this.UpdateStatus = 4 : i < e - t ? (this.UpdateStatus = 6, this.ViewInfo.NotEnoughSpace = !0) : (this.UpdateStatus = 0, this.ViewInfo.NotEnoughSpace = !1), this.ViewInfo.UpdatePatchProgress(0n, t, e, 0n), this.ViewInfo.TotalSize = e
+        var e, t, i;
+        1 !== this.UpdateStatus && (6 === this.VideoResType ? this.ToDoList = this.VideoUpdate.ToDoList : this.ToDoList = VideoResUpdate_1.VideoResUpdate.GetVideoResPak(this.VideoResType), [, e, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(this.ToDoList), i = VideoResUpdate_1.VideoResUpdate.GetFreeSpace(), e === t ? this.UpdateStatus = 4 : i < e - t ? (this.UpdateStatus = 6, this.ViewInfo.NotEnoughSpace = !0) : (this.UpdateStatus = 0, this.ViewInfo.NotEnoughSpace = !1), this.ViewInfo.UpdatePatchProgress(0n, t, e, 0n), this.ViewInfo.TotalSize = e)
     }
     async UpdateResourceProcedure() {
         var e = this.ViewInfo.TotalProgress - this.ViewInfo.CurProgress;
         if (VideoResUpdate_1.VideoResUpdate.GetFreeSpace() < e) this.UpdateStatus = 6, this.ViewInfo.NotEnoughSpace = !0, this.InvokeDownloadFinishCallback();
         else {
             e = new Date;
+            this.UpdateStatus = 1;
             try {
                 await this.VideoUpdate.Update(this.VideoResType, this.UpdateViewImplement)
             } catch (e) {

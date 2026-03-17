@@ -25,7 +25,7 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
         return 3 === this.eFe
     }
     PhraseEx(t) {
-        this.CheckIfInShowTime() && (ActivityRoleTrialController_1.ActivityRoleTrialController.CurrentActivityId = t.s5n), this.RoleIdList.length = 0, this.RoleTrialIdList.length = 0;
+        this.CheckIfInShowTime() && !ActivityRoleTrialController_1.ActivityRoleTrialController.CurrentActivityIdList.includes(t.s5n) && ActivityRoleTrialController_1.ActivityRoleTrialController.CurrentActivityIdList.push(t.s5n), this.RoleIdList.length = 0, this.RoleTrialIdList.length = 0;
         t = t.Vps;
         if (t)
             for (const i of t.Rps) {

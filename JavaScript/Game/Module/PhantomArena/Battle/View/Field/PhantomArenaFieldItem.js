@@ -48,7 +48,7 @@ class PhantomArenaFieldItem extends UiPanelBase_1.UiPanelBase {
         this.SealItem = new PhantomArenaSealItem_1.PhantomArenaSealItem, await this.SealItem.CreateByActorAsync(this.GetItem(10).GetOwner())
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.$xt), this.YBf(!1);
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.$xt), this.zBf(!1);
         var t = this.GetButton(0);
         t.OnPointEnterCallBack.Bind(this.ki1), t.OnPointExitCallBack.Bind(this.sHm)
     }
@@ -62,13 +62,13 @@ class PhantomArenaFieldItem extends UiPanelBase_1.UiPanelBase {
         this.IsLastInSkillCd && !this.FieldData.IsInSkillCd ? (this.GetSprite(3)?.SetUIActive(!0), this.Sequence.PlaySequence("CdClose")) : !this.IsLastInSkillCd && this.FieldData.IsInSkillCd && (this.GetSprite(7)?.SetUIActive(!0), this.Sequence.PlaySequence("CdStart")), this.IsLastInSkillCd = this.FieldData.IsInSkillCd
     }
     M$m() {
-        !this.IsLastCanInteract && this.FieldData.IsCanInteractive ? (this.Sequence.PlaySequence("Activate"), this.YBf(!0)) : this.IsLastCanInteract && !this.FieldData.IsCanInteractive && this.YBf(!1), this.IsLastCanInteract = this.FieldData.IsCanInteractive
+        !this.IsLastCanInteract && this.FieldData.IsCanInteractive ? (this.Sequence.PlaySequence("Activate"), this.zBf(!0)) : this.IsLastCanInteract && !this.FieldData.IsCanInteractive && this.zBf(!1), this.IsLastCanInteract = this.FieldData.IsCanInteractive
     }
-    guf() {
+    Duf() {
         var t;
         this.FieldData.CardData && !StringUtils_1.StringUtils.IsBlank(this.FieldData.FieldButtonColor) && (t = UE.Color.FromHex(this.FieldData.FieldButtonColor), this.GetTexture(11).SetColor(t), this.GetTexture(12).SetColor(t))
     }
-    muf() {
+    Puf() {
         var t, i;
         this.FieldData.CardData && (StringUtils_1.StringUtils.IsBlank(this.FieldData.FieldNorColor) || (t = this.GetUiNiagara(13), i = new UE.LinearColor(UE.Color.FromHex(this.FieldData.FieldNorColor)), t.SetNiagaraVarLinearColor("Base_Color", i)), StringUtils_1.StringUtils.IsBlank(this.FieldData.FieldActivateColor) || (t = this.GetUiNiagara(15), i = UE.Color.FromHex(this.FieldData.FieldActivateColor), t.SetColor(i)))
     }
@@ -76,21 +76,21 @@ class PhantomArenaFieldItem extends UiPanelBase_1.UiPanelBase {
         var t, i, s, e;
         this.FieldData.CardData && (t = this.GetTexture(3), i = this.GetTexture(6), s = this.GetTexture(2), e = this.GetTexture(5), await Promise.all([this.SetTextureAsync(this.FieldData.FieldIcon, t), this.SetTextureAsync(this.FieldData.FieldActivateIcon, i), this.SetTextureAsync(this.FieldData.FieldRing, s), this.SetTextureAsync(this.FieldData.FieldActivateRing, e)]))
     }
-    async Cuf() {
+    async Uuf() {
         var t;
         this.FieldData.CardData && (t = this.GetUiNiagara(14), await this.SetNiagaraSystemByPathAsync(this.FieldData.FieldActivateElementNiagara, t))
     }
     async wke() {
         this.FieldData.IsInSeal ? await this.SealItem.ShowSeal(this.FieldData.SealRemainRound) : await this.SealItem.HideSeal()
     }
-    YBf(t) {
+    zBf(t) {
         this.GetItem(4).SetUIActive(t), this.GetItem(1).SetUIActive(!t)
     }
     async Refresh(t) {
         this.FieldData = t, await this.RefreshSelf()
     }
     async RefreshSelf() {
-        this.d7s(), this.iEc(), this.M$m(), this.guf(), this.muf(), await Promise.all([this.Cuf(), this.wke(), this.Kbe()])
+        this.d7s(), this.iEc(), this.M$m(), this.Duf(), this.Puf(), await Promise.all([this.Uuf(), this.wke(), this.Kbe()])
     }
     UseSkill() {
         this.Sequence.PlaySequence("Use")

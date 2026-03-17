@@ -61,6 +61,7 @@ const UE = require("ue"),
     MediumItemGridVisionRoleHeadComponent_1 = require("./MediumItemGridComponent/MediumItemGridVisionRoleHeadComponent"),
     MediumItemGridVisionSlotComponent_1 = require("./MediumItemGridComponent/MediumItemGridVisionSlotComponent"),
     MediumItemGridVisionWarningComponent_1 = require("./MediumItemGridComponent/MediumItemGridVisionWarningComponent"),
+    MediumItemGridWarningPanelComponent_1 = require("./MediumItemGridComponent/MediumItemGridWarningPanelComponent"),
     MediumItemGridWarningTipsComponent_1 = require("./MediumItemGridComponent/MediumItemGridWarningTipsComponent"),
     MediumItemGridWeeklyRogueTagComponent_1 = require("./MediumItemGridComponent/MediumItemGridWeeklyRogueTagComponent"),
     TRIAL_ROLE_ID = 1e4;
@@ -147,10 +148,11 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
             y = e.TagPathList,
             D = e.SubIconPath,
             B = e.RightTopValue,
-            V = 3 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.ItemConfigId),
-            b = e.IsBranchUpgrade,
-            f = e.IsRecommendVisible;
-        this.SetStartLevel(i), this.SetBuffSprite(m), this.SetLevelAndLock(r, n, s, V, d), this.SetRecommendVisible(f), this.SetItemPrice(e.ItemPrice), this.SetCoolDown(u, h), this.SetIsProhibit(p), this.SetReduceButton(I), this.SetGreenSelected(a), this.SetWarningIcon(C), this.SetCheckTickVisible(M), this.SetTimeFlagVisible(G), this.SetReceivedFlagVisible(l), this.SetRoleHead(_), this.SetSortIndex(g), this.SetIsDisable(S), this.SetRogueFinish(e.IsRogueFinish), this.SetIsMainVision(v), e.IsNewOverRedDot ? (this.SetNewVisible(t), this.SetRedDotVisible(!t && o)) : (this.SetRedDotVisible(o), this.SetNewVisible(!o && t)), this.SetVisionFetterGroup(c), this.SetVisionRoleHead(R), this.SetComposeIcon(q), this.SetComposeChangeAble(U), this.SetDangoRoleHead(T), this.SetUpGradeVisible(k), this.SetTagsInfo(y), this.SetSubIconPath(D), this.SetRightTopValueInfo(B), this.SetIsBranchUpgrade(b), this.ApplyPropBaseDisplay(e)
+            f = 3 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.ItemConfigId),
+            V = e.IsBranchUpgrade,
+            b = e.IsRecommendVisible,
+            P = e.WarningPanelInfo;
+        this.SetStartLevel(i), this.SetBuffSprite(m), this.SetLevelAndLock(r, n, s, f, d), this.SetRecommendVisible(b), this.SetItemPrice(e.ItemPrice), this.SetCoolDown(u, h), this.SetIsProhibit(p), this.SetReduceButton(I), this.SetGreenSelected(a), this.SetWarningIcon(C), this.SetCheckTickVisible(M), this.SetTimeFlagVisible(G), this.SetReceivedFlagVisible(l), this.SetRoleHead(_), this.SetSortIndex(g), this.SetIsDisable(S), this.SetRogueFinish(e.IsRogueFinish), this.SetIsMainVision(v), e.IsNewOverRedDot ? (this.SetNewVisible(t), this.SetRedDotVisible(!t && o)) : (this.SetRedDotVisible(o), this.SetNewVisible(!o && t)), this.SetVisionFetterGroup(c), this.SetVisionRoleHead(R), this.SetComposeIcon(q), this.SetComposeChangeAble(U), this.SetDangoRoleHead(T), this.SetUpGradeVisible(k), this.SetTagsInfo(y), this.SetSubIconPath(D), this.SetRightTopValueInfo(B), this.SetIsBranchUpgrade(V), this.SetWarningPanelInfo(P), this.ApplyPropBaseDisplay(e)
     }
     cwt(e) {
         var i = e.StarLevel,
@@ -168,8 +170,9 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
             a = e.VisionRoleHeadInfo,
             C = e.SpecialSkill,
             M = e.SortNum,
-            G = e.IsDisable;
-        this.SetStartLevel(i), this.SetRedDotVisible(u), this.SetIsMainVision(t), this.SetRoleHead(m), this.SetLevelAndLock(h, n, p, !0, d), this.SetIsPhantomLock(r), this.SetDevelopRewardInfo(s), this.SetNewVisible(o), this.SetVisionFetterGroup(I), this.SetVisionRoleHead(a), this.SetPhantomIsSpecialSkill(C), this.SetPhantomSortNum(M), this.SetIsDisable(G), this.ApplyPhantomBaseDisplay(e)
+            G = e.IsDisable,
+            l = e.WarningPanelInfo;
+        this.SetStartLevel(i), this.SetRedDotVisible(u), this.SetIsMainVision(t), this.SetRoleHead(m), this.SetLevelAndLock(h, n, p, !0, d), this.SetIsPhantomLock(r), this.SetDevelopRewardInfo(s), this.SetNewVisible(o), this.SetVisionFetterGroup(I), this.SetVisionRoleHead(a), this.SetPhantomIsSpecialSkill(C), this.SetPhantomSortNum(M), this.SetIsDisable(G), this.SetWarningPanelInfo(l), this.ApplyPhantomBaseDisplay(e)
     }
     mwt(e) {
         this.SetFrameEffectVisible(e.FrameEffect), this.SetElement(e.ElementId), this.SetSortIndex(e.Index, e.HighlightIndex), this.SetTeamIcon(e.IsInTeam), this.SetRecommendVisible(e.IsRecommendVisible), this.SetUnRecommendVisible(e.IsUnRecommendVisible), this.SetIsDisable(e.IsDisable);
@@ -281,6 +284,9 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
             e = this.RefreshComponent(MediumItemGridReduceButtonComponent_1.MediumItemGridReduceButtonComponent, i, e);
         e && (i ? (e.BindReduceButtonCallback(this.OnClickedReduceButton), e.BindLongPressCallback(this.lwt)) : (e.UnBindReduceButtonCallback(), e.UnBindLongPressCallback()))
     }
+    SetWarningPanelInfo(e) {
+        this.RefreshComponent(MediumItemGridWarningPanelComponent_1.MediumItemGridWarningPanelComponent, void 0 !== e, e)
+    }
     SetSortIndex(e, i = !1) {
         i ? this.RefreshComponent(MediumItemGridSortHighlightIndexComponent_1.MediumItemGridSortHighlightIndexComponent, void 0 !== e, e) : this.RefreshComponent(MediumItemGridSortIndexComponent_1.MediumItemGridSortIndexComponent, void 0 !== e, e)
     }
@@ -378,7 +384,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
             n = e.SpriteIconPath,
             d = (this.Data = e.Data, this.GetTexture(1)),
             r = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(e.ItemConfigId),
-            d = (e.IsIconHide ? d?.SetUIActive(!1) : e.IconPath ? (this.SetTextureByPath(e.IconPath, d), d?.SetUIActive(!0)) : 13 === r ? this.eV1(i) : 21 === r ? this.sCg(i) : this.UTt(i), 10 === r && this.SetSkinIcon(i), this.SetIconSprite(n), this.v5g(e), !StringUtils_1.StringUtils.IsEmpty(t) || !StringUtils_1.StringUtils.IsEmpty(m));
+            d = (e.IsIconHide ? d?.SetUIActive(!1) : e.IconPath ? (this.SetTextureByPath(e.IconPath, d), d?.SetUIActive(!0)) : 13 === r ? this.eV1(i) : 21 === r ? this.aCg(i) : this.UTt(i), 10 === r && this.SetSkinIcon(i), this.SetIconSprite(n), this.g8g(e), !StringUtils_1.StringUtils.IsEmpty(t) || !StringUtils_1.StringUtils.IsEmpty(m));
         this.SetBottomTextVisible(d), d && (this.SetBottomTextId(t, o), this.SetBottomText(m)), this.SetExtendToggleEnable(!0), this.Cwt(!0)
     }
     ApplyPhantomBaseDisplay(e) {
@@ -416,7 +422,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
             PluginItemId: e
         }), this.GetTexture(1)?.SetUIActive(!1)
     }
-    sCg(e) {
+    aCg(e) {
         var i = this.GetTexture(1);
         void 0 !== e && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e)?.IconMiddle) ? (this.SetTextureByPath(e, i), i.SetUIActive(!0)) : i.SetUIActive(!1)
     }
@@ -424,7 +430,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
         var i = this.GetTexture(1);
         void 0 === e ? i.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(e), this.SetTextureByPath(e, i), i.SetUIActive(!0))
     }
-    v5g(e) {
+    g8g(e) {
         var i = e.ItemConfigId,
             t = e.IsQualityHidden,
             m = e.QualityId,

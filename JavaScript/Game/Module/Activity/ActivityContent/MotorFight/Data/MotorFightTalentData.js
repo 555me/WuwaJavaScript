@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MotorFightTalentData = void 0;
 class MotorFightTalentData {
     constructor(t) {
-        this.Lo = void 0, this.ccg = !1, this.P4e = !1, this.Lo = t
+        this.Lo = void 0, this.dcg = !1, this.P4e = !1, this.Lo = t
     }
     set IsUnLock(t) {
         this.P4e = t
@@ -13,10 +13,10 @@ class MotorFightTalentData {
         return this.P4e
     }
     set IsFinishPreCondition(t) {
-        this.ccg = t
+        this.dcg = t
     }
     get IsFinishPreCondition() {
-        return this.ccg
+        return this.dcg
     }
     get Id() {
         return this.Lo.Id

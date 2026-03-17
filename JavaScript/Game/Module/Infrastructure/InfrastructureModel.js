@@ -18,7 +18,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     InfrastructureLoadingPanel_1 = require("./View/Main/InfrastructureLoadingPanel");
 class InfrastructureModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.b0f = 0, this.uyf = void 0, this.i5m = new Map, this.r5m = 0, this.o5m = 0, this.NeedHighlightTrackedRoadInner = !1, this.n5m = 0, this.s5m = 0, this.a5m = 0, this.h5m = Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusLock, this.l5m = 0, this.tQm = 0, this._5m = new Map, this.u5m = new Map, this.iQm = [], this.CNe = void 0
+        super(...arguments), this.N0f = 0, this.byf = void 0, this.i5m = new Map, this.r5m = 0, this.o5m = 0, this.NeedHighlightTrackedRoadInner = !1, this.n5m = 0, this.s5m = 0, this.a5m = 0, this.h5m = Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusLock, this.l5m = 0, this.tQm = 0, this._5m = new Map, this.u5m = new Map, this.iQm = [], this.CNe = void 0
     }
     get TracedRoadId() {
         return this.r5m
@@ -80,10 +80,10 @@ class InfrastructureModel extends ModelBase_1.ModelBase {
         return this.iQm.includes(e)
     }
     get InteractingRoadId() {
-        return this.b0f
+        return this.N0f
     }
     SetInteractingRoadId(e) {
-        this.b0f = e
+        this.N0f = e
     }
     OnInit() {
         return !0
@@ -292,13 +292,13 @@ class InfrastructureModel extends ModelBase_1.ModelBase {
         return t.QuestIds[r]
     }
     CreateLoadingPanel() {
-        return this.uyf && (this.DestroyLoadingPanel(), Log_1.Log.CheckError()) && Log_1.Log.Error("Infrastructure", 86, "LoadingPanel is not undefined"), this.uyf = new InfrastructureLoadingPanel_1.InfrastructureLoadingPanel, this.uyf
+        return this.byf && (this.DestroyLoadingPanel(), Log_1.Log.CheckError()) && Log_1.Log.Error("Infrastructure", 86, "LoadingPanel is not undefined"), this.byf = new InfrastructureLoadingPanel_1.InfrastructureLoadingPanel, this.byf
     }
     CloseLoadingPanel() {
-        this.uyf?.CloseSelf()
+        this.byf?.CloseSelf()
     }
     DestroyLoadingPanel() {
-        this.uyf?.Destroy(), this.uyf = void 0
+        this.byf?.Destroy(), this.byf = void 0
     }
 }
 exports.InfrastructureModel = InfrastructureModel;

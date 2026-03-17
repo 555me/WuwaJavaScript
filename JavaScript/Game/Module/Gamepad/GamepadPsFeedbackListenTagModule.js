@@ -56,7 +56,7 @@ class GamepadPsFeedbackListenTagModule {
     }
     IWm(t) {
         if (t && this.dWm) {
-            var i, s, n = t.GetComponent(217),
+            var i, s, n = t.GetComponent(218),
                 r = this.dWm.size;
             let e = 0;
             for ([i, s] of this.dWm.entries()) {

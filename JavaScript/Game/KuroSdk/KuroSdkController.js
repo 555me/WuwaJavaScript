@@ -82,16 +82,16 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
         this.sSe && Application_1.Application.RemoveApplicationHandler(1, this.A0l), this.sSe = !1
     }
     static mSe() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetLoginServerId, this.CSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoginSuccess, this.gSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkRefreshNoticeRedDot, this.b3l), Platform_1.Platform.IsPs5Platform() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestFinishListNotify, this.Gro)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestOpenSdkExternalUrl, this.kbm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestOpenSdkUrlWnd, this.qbm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSdkBlockingUserData, this.Vig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSdkTargetRelationData, this.Hig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestCommunicationRestricted, this.jig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestCommunicationRestrictedSync, this.$ig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSdkPlayOnlyState, this.Wig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSdkFriendOnlyState, this.Qig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSaveSdkFriendOnlyState, this.Kig)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetLoginServerId, this.CSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoginSuccess, this.gSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkRefreshNoticeRedDot, this.b3l), Platform_1.Platform.IsPs5Platform() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestFinishListNotify, this.Gro)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestOpenSdkExternalUrl, this.kbm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestOpenSdkUrlWnd, this.qbm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSdkBlockingUserData, this.Hig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSdkTargetRelationData, this.jig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestCommunicationRestricted, this.$ig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestCommunicationRestrictedSync, this.Wig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSdkPlayOnlyState, this.Qig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSdkFriendOnlyState, this.Kig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestSaveSdkFriendOnlyState, this.Xig)
     }
     static dSe() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetLoginServerId, this.CSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginSuccess, this.gSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkRefreshNoticeRedDot, this.b3l), Platform_1.Platform.IsPs5Platform() && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestFinishListNotify, this.Gro)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestOpenSdkExternalUrl, this.kbm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestOpenSdkUrlWnd, this.qbm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkBlockingUserData, this.Vig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkTargetRelationData, this.Hig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestCommunicationRestricted, this.jig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestCommunicationRestrictedSync, this.$ig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkPlayOnlyState, this.Wig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkFriendOnlyState, this.Qig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSaveSdkFriendOnlyState, this.Kig)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetLoginServerId, this.CSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginSuccess, this.gSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkRefreshNoticeRedDot, this.b3l), Platform_1.Platform.IsPs5Platform() && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestFinishListNotify, this.Gro)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestOpenSdkExternalUrl, this.kbm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestOpenSdkUrlWnd, this.qbm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkBlockingUserData, this.Hig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkTargetRelationData, this.jig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestCommunicationRestricted, this.$ig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestCommunicationRestrictedSync, this.Wig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkPlayOnlyState, this.Qig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkFriendOnlyState, this.Kig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSaveSdkFriendOnlyState, this.Xig)
     }
     static Gpi() {
-        Net_1.Net.Register(17039, KuroSdkController._ja)
+        Net_1.Net.Register(21686, KuroSdkController._ja)
     }
     static Npi() {
-        Net_1.Net.UnRegister(17039)
+        Net_1.Net.UnRegister(21686)
     }
     static w3l() {
         var e = this.D3l();
@@ -210,8 +210,8 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
             l.s_sdk_pay_order = e.cpOrderId, l.s_sdk_callback_url = e.callbackUrl ?? "", ControllerHolder_1.ControllerHolder.LogReportController.LogReport(l), ModelManager_1.ModelManager.KuroSdkModel.CurrentPayingOrderId = e.cpOrderId, this.cSe?.SdkPay(e), ModelManager_1.ModelManager.KuroSdkModel.CurrentPayItemName = e.goodsName, this.KuroSdkPaymentBindFunction(this.OnSdkPayEnd)
         }
     }
-    static OpenNotice() {
-        this.G3l()
+    static OpenNotice(e = 0) {
+        this.G3l(e)
     }
     static OpenFeedback() {
         KuroSdkController.cSe?.OpenFeedback()
@@ -298,13 +298,13 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
     }
     static RequestServerPlayStationPlayOnlyState() {
         var e = new Protocol_1.Aki.Protocol.Um_;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(15776, e, e => {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(24189, e, e => {
             ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(e.Oxa)
         })
     }
     static RequestWebSign() {
         var e = new Protocol_1.Aki.Protocol.yv_;
-        Net_1.Net.Call(25663, e, e => {
+        Net_1.Net.Call(22812, e, e => {
             ModelManager_1.ModelManager.KuroSdkModel.NoticeSign = e?.VE_ ?? "", this.q3l(0)
         })
     }
@@ -315,14 +315,14 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
             t.push(r)
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "上报屏蔽列表", ["length", t.length]);
         e = new Protocol_1.Aki.Protocol.mC_;
-        e.Srh = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(25147, e, e => {
+        e.Srh = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(21096, e, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestUpdatePlayStationBlockAccount")
         })
     }
     static RequestChangeServerPlayStationPlayOnlyState(r) {
         var e = new Protocol_1.Aki.Protocol.Pm_;
-        e.Oxa = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestChangeServerPlayStationPlayOnlyState", ["state", r]), Net_1.Net.Call(19816, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29332) : ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(r)
+        e.Oxa = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestChangeServerPlayStationPlayOnlyState", ["state", r]), Net_1.Net.Call(25708, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15358) : ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(r)
         })
     }
     static uja() {
@@ -374,15 +374,15 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
     static k3l() {
         this.D3l() ? this.JZh() : KuroSdkController.cSe?.InitializePostWebView()
     }
-    static G3l() {
-        var e = new LogReportDefine_1.NoticeClickLogEvent,
-            e = (ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), this.D3l());
-        e ? this.O3l() : KuroSdkController.cSe?.OpenPostWebView()
+    static G3l(e = 0) {
+        var r = new LogReportDefine_1.NoticeClickLogEvent,
+            r = (ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r), this.D3l());
+        r ? this.O3l(e) : KuroSdkController.cSe?.OpenPostWebView()
     }
-    static O3l() {
+    static O3l(o = 0) {
         this.F3l((e, r) => {
             var t;
-            e ? (t = ModelManager_1.ModelManager.KuroSdkModel.GetNoticeUrl(r), this.OpenWebView("", t, !0, !0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OpenPostWebViewOnClient", ["urlIndex", r])) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "OpenPostWebViewOnClientFail", ["state", e], ["urlIndex", r])
+            e ? (t = ModelManager_1.ModelManager.KuroSdkModel.GetNoticeUrl(r, o), this.OpenWebView("", t, !0, !0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OpenPostWebViewOnClient", ["urlIndex", r])) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "OpenPostWebViewOnClientFail", ["state", e], ["urlIndex", r])
         }, 0)
     }
     static F3l(o, a = 0) {
@@ -447,31 +447,31 @@ exports.KuroSdkController = KuroSdkController, (_a = KuroSdkController).cSe = vo
     _a.OpenExternalUrl(e)
 }, KuroSdkController.qbm = (e, r, t, o, a) => {
     _a.OpenWebView(e, r, t, o, a)
-}, KuroSdkController.Vig = r => {
+}, KuroSdkController.Hig = r => {
     PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkBlockingUser().then(e => {
         e = JSON.stringify(Object.fromEntries(e));
         EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSdkBlockingUserData, r, e ?? ""), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "jsonResult", ["jsonResult", e])
     })
-}, KuroSdkController.Hig = (r, e) => {
+}, KuroSdkController.jig = (r, e) => {
     PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetTargetRelation(e).then(e => {
         e = JSON.stringify(Object.fromEntries(e));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "jsonResult", ["jsonResult", e]), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSdkTargetRelationData, r, e ?? "")
     })
-}, KuroSdkController.jig = (r, e) => {
+}, KuroSdkController.$ig = (r, e) => {
     PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetCommunicationRestrictedAsync(e).then(e => {
         EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseCommunicationRestricted, r, e)
     })
-}, KuroSdkController.$ig = e => {
+}, KuroSdkController.Wig = e => {
     PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetCommunicationRestricted(e, e => {
         EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseCommunicationRestrictedSync, e)
     })
-}, KuroSdkController.Wig = () => {
+}, KuroSdkController.Qig = () => {
     var e = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().PlayOnly();
     EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSdkPlayOnlyState, e)
-}, KuroSdkController.Qig = () => {
+}, KuroSdkController.Kig = () => {
     var e = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetSdkFriendOnlyState();
     EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSdkFriendOnlyState, e)
-}, KuroSdkController.Kig = e => {
+}, KuroSdkController.Xig = e => {
     PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().SaveSdkFriendOnlyState(e)
 }, KuroSdkController.DSe = (e, r, t) => {
     Platform_1.Platform.IsPs5Platform() && ModelManager_1.ModelManager.KuroSdkModel?.UpdateActivityProgress(e)

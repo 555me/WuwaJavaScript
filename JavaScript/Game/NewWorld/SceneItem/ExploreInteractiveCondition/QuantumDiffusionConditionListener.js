@@ -15,8 +15,8 @@ class QuantumDiffusionConditionListener extends CustomConditionListener_1.Custom
     }
     CheckCondition() {
         var e, t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
-            t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(237);
-        return !!t && !!(e = t.GetFollower())?.IsInit && !!t.IsFollowerEnable() && (e.Entity.GetComponent(217)?.HasTag(-377889495) ?? !1)
+            t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(238);
+        return !!t && !!(e = t.GetFollower())?.IsInit && !!t.IsFollowerEnable() && (e.Entity.GetComponent(218)?.HasTag(-377889495) ?? !1)
     }
     SetListenerEnable(e) {
         e ? this.Ore() : this.kre()

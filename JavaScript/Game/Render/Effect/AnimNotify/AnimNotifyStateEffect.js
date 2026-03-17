@@ -65,7 +65,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
         } else if (!this.PlayOnEnd) {
             if (this.ParamsMap.has(e)) return !1;
             if (this.DisableOnVehicle && f instanceof TsBaseCharacter_1.default) {
-                s = f.GetEntityNoBlueprint()?.GetComponent(242);
+                s = f.GetEntityNoBlueprint()?.GetComponent(243);
                 if (s?.IsOnVehicle && "Motorcycle" === s.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 50, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", e?.GetName()], ["outer", f?.GetName()], ["animation", i?.GetName()]), !1
             }
             r = this.SpawnEffectInternal(e, i);
@@ -98,7 +98,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
     }
     AttachEffectToSelfCentered(t, e) {
         var i;
-        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(42)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(314))?.Valid && i.AddEffect(e))
+        t instanceof TsBaseCharacter_1.default && ((i = t.CharacterActorComponent?.Entity?.GetComponent(42)) && i.CurrentSkill || (i = t.CharacterActorComponent?.Entity?.GetComponent(316))?.Valid && i.AddEffect(e))
     }
     AttachEffectToWeapon(t, e, i) {
         if (this.IsWeaponEffect && e instanceof TsBaseCharacter_1.default) {
@@ -114,7 +114,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
         if (!f || !EffectSystem_1.EffectSystem.IsValid(f)) return !1;
         var r, h, n = t.GetOwner();
         if (this.DisableOnVehicle && n instanceof TsBaseCharacter_1.default) {
-            var n = n.GetEntityNoBlueprint()?.GetComponent(242);
+            var n = n.GetEntityNoBlueprint()?.GetComponent(243);
             if (n?.IsOnVehicle && "Motorcycle" === n.VehicleType) return this.StopEffectInternal(t, e, `[动画:${e.GetName()}，AnimNotifyStateEffect StopEffectOnVehicle ]`)
         }
         if (this.NotRealAttach && this.SocketName !== AnimNotifyStateEffect.NameNone && (n = EffectSystem_1.EffectSystem.GetTotalPassTime(f), e = EffectSystem_1.EffectSystem.GetEffectActor(f), r = t.D_GetSocketTransform(this.SocketName, 0), (this.AttachLocationOnly || this.AttachLocationTime > n) && (h = UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.Location), e.D_K2_SetActorLocation(r.TransformPosition(h), !1, void 0, !1)), this.AttachRotationTime > n) && e.K2_SetActorRotation(r.TransformRotation(this.Rotation.Quaternion()).Rotator(), !1), this.SyncEventTimeToEffectTime && (s.HasSeekTo && (s.HasSeekTo = !1, EffectSystem_1.EffectSystem.FreezeHandle(f, !1, !0)), EffectSystem_1.EffectSystem.IsHandleFreeze(f)) && EffectSystem_1.EffectSystem.HandleSeekToTime(f, this.CurrentTimeLength, !1, !0) && !s.ContinuousSeek) {
@@ -142,7 +142,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
                 if (f?.Valid && f.Entity?.Valid && !f.Entity.IsInit) return !1
             }
             if (!(i instanceof TsBaseCharacter_1.default)) return 0 !== this.SpawnEffectInternal(t, e, !0);
-            if (!((i.CharacterActorComponent?.Entity)?.GetComponent(217))?.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(this.WithOutTag))) return 0 !== this.SpawnEffectInternal(t, e, !0)
+            if (!((i.CharacterActorComponent?.Entity)?.GetComponent(218))?.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(this.WithOutTag))) return 0 !== this.SpawnEffectInternal(t, e, !0)
         }
         return this.StopEffectInternal(t, e, `[动画:${e.GetName()}，AnimNotifyStateEffect.K2_NotifyEnd]`)
     }
@@ -151,7 +151,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
         return !!s && (this.ParamsMap.delete(t), s.EffectHandle && (s.HasSeekTo && EffectSystem_1.EffectSystem.FreezeHandle(s.EffectHandle, !1, !0), EffectSystem_1.EffectSystem.StopEffectById(s.EffectHandle, i, this.FasterStop)), !0)
     }
     GameplayTagsCheck(t) {
-        const e = t.GetEntityNoBlueprint()?.GetComponent(217);
+        const e = t.GetEntityNoBlueprint()?.GetComponent(218);
         return !e || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag, this.PlayNeedTags, t => e.HasTag(t))
     }
     K2_PostChangeProperty(t) {

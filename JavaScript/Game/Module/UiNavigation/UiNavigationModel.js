@@ -72,7 +72,7 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
     }
     Vqo(t, e) {
         var i = new Set(e[0]),
-            t = this.lWd(t);
+            t = this.GetPlatformKeyNameDataByActionName(t);
         if (t) {
             e = e[1];
             if (e === t[1])
@@ -86,12 +86,12 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
         }
     }
     rNa(t, e) {
-        t = this.oNa(t);
+        t = this.GetPlatformKeyNameListByAxisName(t);
         if (t)
             for (const i of t)
                 if (e.has(i)) return i
     }
-    lWd(t) {
+    GetPlatformKeyNameDataByActionName(t) {
         var e = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(t);
         if (e) {
             var i = [];
@@ -103,12 +103,15 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
             if (e.GetCurrentPlatformKeyNameList(i), 0 < i.length) return [i, !1]
         }
     }
-    oNa(t) {
-        var t = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(t);
-        if (t) return t.GetCurrentPlatformKeyNameList(t = []), t
+    GetPlatformKeyNameListByAxisName(t) {
+        t = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(t);
+        if (t) {
+            var e = [];
+            if (t.GetCurrentPlatformKeyNameList(e), 0 < e.length) return e
+        }
     }
     CheckActionNameListInNavigation(t) {
-        var e = this.lWd(t);
+        var e = this.GetPlatformKeyNameDataByActionName(t);
         if (e)
             for (var [i, o] of this.Nqo)
                 if (t !== i) {
@@ -119,7 +122,7 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
                 } return !1
     }
     CheckAxisNameListInNavigation(t) {
-        var e = this.oNa(t);
+        var e = this.GetPlatformKeyNameListByAxisName(t);
         if (e) {
             var i, o, r = new Set(e);
             for ([i, o] of this.Oqo)
@@ -129,6 +132,19 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
                             if (n.IsHotKeyActive() && "ShowOnly" !== n.GetHotKeyFunctionType()) return !0
         }
         return !1
+    }
+    GetGamepadKeyNameListByActionName(t) {
+        var e = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(t);
+        if (e) {
+            var i = [];
+            if (e.GetCurrentGamepadKeyNameList(i), 0 < i.length) return i
+        }
+        e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(t);
+        if (e) {
+            i = [];
+            if (e.GetCurrentGamepadKeyNameList(i), 0 < i.length) return i
+        }
+        return []
     }
     AddAxisHotKeyComponent(t, e) {
         this.Oqo.set(t, e)

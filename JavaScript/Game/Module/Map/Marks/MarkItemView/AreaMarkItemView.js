@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AreaMarkItemView = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
+    CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     AreaByDeliveryMarkId_1 = require("../../../../../Core/Define/ConfigQuery/AreaByDeliveryMarkId"),
     StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -17,16 +18,17 @@ class AreaMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
         this.SetNameText()
     }
     SetNameText() {
-        var t = AreaByDeliveryMarkId_1.configAreaByDeliveryMarkId.GetConfig(this.Holder.MarkId);
-        if (t) {
-            var a = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(t.AreaId),
-                o = this.Holder.MarkConfig.MarkTitle;
+        var i = AreaByDeliveryMarkId_1.configAreaByDeliveryMarkId.GetConfig(this.Holder.MarkId);
+        if (i) {
+            var o = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(i.AreaId),
+                t = this.Holder.MarkConfig.MarkTitle;
             let e = LEVEL_TREE_SIZE,
                 r = "",
-                i = "SmallAreaName";
-            2 !== t.Level || t.IsDisableInExplore || (t = a?.GetProgress()?.toString() ?? "0", r = a?.IsReachMaxProgress ? StringUtils_1.StringUtils.Format("<color=#ffd12f>{0}%</color>", t) : StringUtils_1.StringUtils.Format("{0}%", t), e = LEVEL_TWO_SIZE, i = "BigAreaName"), this.MarkItemNameHandle.SetName({
-                FormatStr: i,
-                Name: o,
+                a = "SmallAreaName";
+            var n = CommonParamById_1.configCommonParamById.GetIntArrayConfig("MapAreaMarkDisableExploreDungeonList") ?? [];
+            2 !== i.Level || i.IsDisableInExplore || n.includes(ModelManager_1.ModelManager.CreatureModel.GetInstanceId()) || (i = o?.GetProgress()?.toString() ?? "0", r = o?.IsReachMaxProgress ? StringUtils_1.StringUtils.Format("<color=#ffd12f>{0}%</color>", i) : StringUtils_1.StringUtils.Format("{0}%", i), e = LEVEL_TWO_SIZE, a = "BigAreaName"), this.MarkItemNameHandle.SetName({
+                FormatStr: a,
+                Name: t,
                 Progress: r,
                 FontSize: e
             }), this.MarkItemNameHandle.SetVisible(!0)

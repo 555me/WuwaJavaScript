@@ -90,7 +90,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         return !0
     }
     OnStart() {
-        if (this.mBe = this.Entity.CheckGetComponent(144), this.Lie = this.Entity.CheckGetComponent(208), this.Hte = this.Entity.CheckGetComponent(214), !this.mBe || !this.Lie || !this.Hte) return !1;
+        if (this.mBe = this.Entity.CheckGetComponent(144), this.Lie = this.Entity.CheckGetComponent(209), this.Hte = this.Entity.CheckGetComponent(215), !this.mBe || !this.Lie || !this.Hte) return !1;
         switch (this.Lo.Control.Type) {
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
@@ -136,7 +136,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
     }
     L1n() {
         var t = Protocol_1.Aki.Protocol.zls.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(29343, t, t => {})
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(22732, t, t => {})
     }
     g1n() {
         var t = this.Lo.Control;

@@ -12,9 +12,9 @@ class MotorFightSuccessView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.H3e = void 0, this.W2e = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
-        }, this.nbf = () => {
+        }, this.cbf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.ReChallengeMotorFightDungeon()
-        }, this.sbf = () => {
+        }, this.dbf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.LeaveInstanceDungeon()
         }
     }
@@ -33,25 +33,25 @@ class MotorFightSuccessView extends UiViewBase_1.UiViewBase {
             [10, UE.UIButtonComponent],
             [11, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [10, this.sbf],
-            [11, this.nbf]
+            [10, this.dbf],
+            [11, this.cbf]
         ]
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        if (e && e.Ffg) {
+        if (e && e.bgg) {
             this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.W2e);
             var i, o, r = [];
-            for ([i, o] of Object.entries(e.Vfg)) r.push([{
+            for ([i, o] of Object.entries(e.Lgg)) r.push([{
                 ItemId: Number(i),
                 IncId: 0
             }, o]);
             await this.H3e.RefreshByDataAsync(r);
             let t = 0;
-            for (const n of e.Ffg.bMs) t += n.m9n;
-            this.GetItem(9)?.SetUIActive(e.Hfg), this.GetText(0)?.SetText("" + e.Ffg.jfg), this.GetText(2)?.SetText("" + (e.Ffg.vDd + t)), this.GetText(4)?.SetText("" + e.Ffg.s3g), this.GetArtText(6)?.SetText(e.Ffg.Yma.toString());
-            var s = e.Ffg.$fg;
-            s && (this.GetText(1)?.SetText("+" + s.Qfg), this.GetText(3)?.SetText("+" + s.aE_), this.GetText(5)?.SetText("+" + s.a3g)), this.GetItem(7)?.SetUIActive(e.Nfg)
+            for (const n of e.bgg.bMs) t += n.m9n;
+            this.GetItem(9)?.SetUIActive(e.wgg), this.GetText(0)?.SetText("" + e.bgg.Pgg), this.GetText(2)?.SetText("" + (e.bgg.vDd + t)), this.GetText(4)?.SetText("" + e.bgg.V3g), this.GetArtText(6)?.SetText(e.bgg.Yma.toString());
+            var s = e.bgg.Agg;
+            s && (this.GetText(1)?.SetText("+" + s.Ugg), this.GetText(3)?.SetText("+" + s.aE_), this.GetText(5)?.SetText("+" + s.H3g)), this.GetItem(7)?.SetUIActive(e.Rgg)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗结算数据异常")
     }
 }

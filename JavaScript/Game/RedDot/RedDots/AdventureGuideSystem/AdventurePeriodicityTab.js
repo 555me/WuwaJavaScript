@@ -10,7 +10,7 @@ class AdventurePeriodicityTab extends RedDotBase_1.RedDotBase {
         return "FunctionAdventure"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate]
+        return [EventDefine_1.EEventName.RedDotAdventureManualUpdate, EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate]
     }
     OnCheck() {
         return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ModelManager_1.ModelManager.AdventureGuideModel.CheckRedDotPeriodicityTab()

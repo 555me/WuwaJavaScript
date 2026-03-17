@@ -10,9 +10,9 @@ const UE = require("ue"),
     NewPlayerSupportTrialRoleListItem_1 = require("./NewPlayerSupportTrialRoleListItem");
 class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.qKs = [], this.ROf = void 0, this.dNf = void 0, this.rCg = void 0, this.yil = void 0, this.LOf = (e, t) => {
-            this.ROf && this.ROf.SetSelected(!1), e.SetSelected(!0), this.ROf = e, this.dNf && this.dNf(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGroupTrialRoleRedDotUpdate)
-        }, this.oCg = () => !this.rCg || this.rCg(), this.yil = e
+        super(), this.qKs = [], this.LOf = void 0, this._Nf = void 0, this.oCg = void 0, this.yil = void 0, this.wOf = (e, t) => {
+            this.LOf && this.LOf.SetSelected(!1), e.SetSelected(!0), this.LOf = e, this._Nf && this._Nf(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGroupTrialRoleRedDotUpdate)
+        }, this.nCg = () => !this.oCg || this.oCg(), this.yil = e
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,7 +43,7 @@ class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase {
     }
     async uyi(e, t) {
         t = new NewPlayerSupportTrialRoleListItem_1.NewPlayerSupportTrialRoleListItem(t);
-        t.SetSelectCallback(this.LOf), t.SetCanSelectCallback(this.oCg), this.qKs.push(t), await t.CreateThenShowByResourceIdAsync(ActivityNewPlayerSupportDefine_1.TRIAL_ROLE_LIST_ITEM_RESOURCE_ID, e)
+        t.SetSelectCallback(this.wOf), t.SetCanSelectCallback(this.nCg), this.qKs.push(t), await t.CreateThenShowByResourceIdAsync(ActivityNewPlayerSupportDefine_1.TRIAL_ROLE_LIST_ITEM_RESOURCE_ID, e)
     }
     RefreshDefaultSelected(e = void 0) {
         var t = this.yil.CurUseTrialRoleGroupData();
@@ -53,10 +53,10 @@ class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase {
         (s = (s = i ? e.findIndex(e => e.TrialRoleGroupId === i) : s) < 0 ? e.findIndex(e => e.IsUnlocked()) : s) < 0 && (s = 0), (this.qKs?.[s]).SelectItem()
     }
     SetSelectRoleItemCallback(e) {
-        this.dNf = e
+        this._Nf = e
     }
     SetCanSelectRoleItemCallback(e) {
-        this.rCg = e
+        this.oCg = e
     }
 }
 exports.NewPlayerSupportTrialRoleListComponent = NewPlayerSupportTrialRoleListComponent;

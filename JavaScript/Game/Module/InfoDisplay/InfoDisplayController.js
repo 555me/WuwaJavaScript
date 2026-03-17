@@ -45,8 +45,8 @@ class InfoDisplayController extends ControllerBase_1.ControllerBase {
     }
     static RequestReadDisplayInfo(e) {
         var o = new Protocol_1.Aki.Protocol.bos;
-        o.T9n = e, Net_1.Net.Call(18893, o, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 27, "协议接收", ["协议id", "10162"]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15660)
+        o.T9n = e, Net_1.Net.Call(23974, o, e => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 27, "协议接收", ["协议id", "10162"]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28573)
         })
     }
 }(exports.InfoDisplayController = InfoDisplayController).njt = 0, InfoDisplayController.OnItemUse = (e, o) => {

@@ -15,7 +15,7 @@ const UE = require("ue"),
     UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CameraName = void 0, this.pOg = void 0, this.RWf = () => {
+        super(...arguments), this.CameraName = void 0, this.zOg = void 0, this.LWf = () => {
             var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId();
             ControllerHolder_1.ControllerHolder.GuessJokerController.RequestJokerGuessRematch(e, () => {
                 this.CloseMe()
@@ -42,7 +42,7 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
             [7, UE.UIText],
             [8, UE.UIText]
         ], this.BtnBindInfo = [
-            [4, this.RWf],
+            [4, this.LWf],
             [5, this.sOt]
         ]
     }
@@ -53,7 +53,7 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
         !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && i && (e = !1), this.GetButton(4)?.RootUIComp.SetUIActive(e)
     }
     OnBeforeShow() {
-        this.PauseTimeDilation(), this.pOg || (this.pOg = new GuessJokerDialogLogic_1.GuessJokerDialogLogic), this.pOg.InitData({
+        this.PauseTimeDilation(), this.zOg || (this.zOg = new GuessJokerDialogLogic_1.GuessJokerDialogLogic), this.zOg.InitData({
             GetDialogItem: e => this.GetItem(6),
             GetDialogText: e => this.GetText(8)
         }), this.GetItem(6)?.SetUIActive(!1);
@@ -62,10 +62,10 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
         this.GetText(7).SetText(e)
     }
     OnAfterShow() {
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(this.pOg), ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetNpcPokerState(this.GetNpcPokerState())
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(this.zOg), ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetNpcPokerState(this.GetNpcPokerState())
     }
     OnBeforeHide() {
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(void 0), this.pOg?.Clear(), this.ResumeTimeDilation()
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(void 0), this.zOg?.Clear(), this.ResumeTimeDilation()
     }
     PauseTimeDilation() {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("GuessJokerSettleViewBase")

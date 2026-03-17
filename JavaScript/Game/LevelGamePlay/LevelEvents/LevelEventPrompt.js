@@ -17,110 +17,110 @@ const MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventPrompt extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, i) {
-        var t = e;
-        if (t) {
+        var o = e;
+        if (o) {
             if (3 === i.Type) {
                 i = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(i.LevelPlayId);
                 if (i && "Hang" === i.OnlineType && ModelManager_1.ModelManager.GameModeModel.IsMulti) return
             }
-            var o = t.TipOption;
-            if (o) {
+            var t = o.TipOption;
+            if (t) {
                 let e = void 0,
                     i = void 0,
                     r = 0,
                     a = void 0,
                     n = void 0;
-                switch (o.Type) {
+                switch (t.Type) {
                     case IAction_1.ECommonTipType.TipId:
-                        a = o.Id, r = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfo(a).TypeId, e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfo(a).TipsText);
+                        a = t.Id, r = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfo(a).TypeId, e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfo(a).TipsText);
                         break;
                     case IAction_1.ECommonTipType.ChallengeFail:
-                        e = o.TidMainText, r = 4;
+                        e = t.TidMainText, r = 4;
                         break;
                     case IAction_1.ECommonTipType.ChallengeCondition:
-                        e = o.TidMainText, i = o.TidSubText, r = 0;
+                        e = t.TidMainText, i = t.TidSubText, r = 0;
                         break;
                     case IAction_1.ECommonTipType.ChallengeSuccess:
-                        e = o.TidMainText, r = 3;
+                        e = t.TidMainText, r = 3;
                         break;
                     case IAction_1.ECommonTipType.GeneralFloatingTip:
-                        e = o.TidMainText, r = 9;
+                        e = t.TidMainText, r = 9;
                         break;
                     case IAction_1.ECommonTipType.MissionComplete:
-                        e = o.TidMainText, i = o.TidSubText, r = 7;
+                        e = t.TidMainText, i = t.TidSubText, r = 7;
                         break;
                     case IAction_1.ECommonTipType.ReachChallenge:
-                        e = o.TidMainText, r = 5;
+                        e = t.TidMainText, r = 5;
                         break;
                     case IAction_1.ECommonTipType.TriggerDelegation:
-                        e = o.TidMainText, i = o.TidSubText, r = 6;
+                        e = t.TidMainText, i = t.TidSubText, r = 6;
                         break;
                     case IAction_1.ECommonTipType.PrepareCountdown:
                         r = 13;
                         break;
                     case IAction_1.ECommonTipType.EnterInRange:
-                        var l = o.TidText;
+                        var l = t.TidText;
                         return l ? ((_ = new GameplayViewDefine_1.GameplayEnterViewData).InfoId = "GameplayEnter", _.TitleId = l, void UiManager_1.UiManager.OpenView("GameplayEnterView", _)) : void 0;
                     case IAction_1.ECommonTipType.FirstComplete:
-                        l = o.TidText;
+                        l = t.TidText;
                         return l ? ((_ = new GameplayViewDefine_1.GameplayFirstPassViewData).InfoId = "GameplayFirstPass", _.TitleId = l, void UiManager_1.UiManager.OpenView("GameplayFirstPassView", _)) : void 0;
                     case IAction_1.ECommonTipType.RemainStarWarning:
                         r = 18;
-                        l = o.WarningText;
+                        l = t.WarningText;
                         n = new LguiUtil_1.TableTextArgNew(l);
                         break;
                     case IAction_1.ECommonTipType.DreamlessWarning:
                         r = 20;
-                        var _ = o.WarningText;
+                        var _ = t.WarningText;
                         n = new LguiUtil_1.TableTextArgNew(_);
                         break;
                     case IAction_1.ECommonTipType.PunishReport:
-                        l = o;
+                        l = t;
                         return void UiManager_1.UiManager.OpenView("PunishReportView", l);
                     case IAction_1.ECommonTipType.GreatSwordChallenge:
-                        _ = o;
+                        _ = t;
                         return void UiManager_1.UiManager.OpenView("GreatSwordOpenTipsView", _);
                     case IAction_1.ECommonTipType.WhiteCatWarning:
                         r = 22;
-                        l = o.WarningText;
+                        l = t.WarningText;
                         n = new LguiUtil_1.TableTextArgNew(l);
                         break;
                     case IAction_1.ECommonTipType.BlackCatWarning:
                         r = 23;
-                        _ = o.WarningText;
+                        _ = t.WarningText;
                         n = new LguiUtil_1.TableTextArgNew(_);
                         break;
                     case IAction_1.ECommonTipType.SlashAndTowerTip:
-                        l = o.WarningText;
+                        l = t.WarningText;
                         return void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerBattleTip, l);
                     case IAction_1.ECommonTipType.BadBuKingChallengeTip:
-                        _ = o.WarningText;
+                        _ = t.WarningText;
                         return void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowBadDangoTip, _);
                     case IAction_1.ECommonTipType.MoraleAreaTip:
                         l = {
-                            AreaId: o.AreaType
-                        };
-                        return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(31, void 0, void 0, [PublicUtil_1.PublicUtil.GetConfigTextByKey(o.TidAreaNameText)], [PublicUtil_1.PublicUtil.GetConfigTextByKey(o.TidRecommendText)], void 0, void 0, l);
+                            AreaId: t.AreaType
+                        }, _ = "MoraleUi3_2" === t.UiType ? 38 : 31;
+                        return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(_, void 0, void 0, [PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidAreaNameText)], [PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidRecommendText)], void 0, void 0, l);
                     case IAction_1.ECommonTipType.NightmareLord:
-                        r = 32, e = o.TidMainText, i = o.TidSubText;
+                        r = 32, e = t.TidMainText, i = t.TidSubText;
                         break;
                     case IAction_1.ECommonTipType.NightmareSpawnPoint:
-                        r = 33, e = o.TidMainText, i = o.TidSubText;
+                        r = 33, e = t.TidMainText, i = t.TidSubText;
                         break;
                     case IAction_1.ECommonTipType.VisionSettlement:
                     case IAction_1.ECommonTipType.VisionSettlementHard:
                         r = 37;
-                        e = o.TidMainText, i = o.TidSubText;
-                        _ = o.Type === IAction_1.ECommonTipType.VisionSettlementHard, l = {
+                        e = t.TidMainText, i = t.TidSubText;
+                        _ = t.Type === IAction_1.ECommonTipType.VisionSettlementHard, l = {
                             IsHard: _
                         };
-                        return e = e && PublicUtil_1.PublicUtil.GetConfigTextByKey(e), i = i && PublicUtil_1.PublicUtil.GetConfigTextByKey(i), void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(r, n, void 0, [e], [i], a, void 0, l, t.Duration, !1, t.Token);
+                        return e = e && PublicUtil_1.PublicUtil.GetConfigTextByKey(e), i = i && PublicUtil_1.PublicUtil.GetConfigTextByKey(i), void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(r, n, void 0, [e], [i], a, void 0, l, o.Duration, !1, o.Token);
                     case IAction_1.ECommonTipType.PhotographicTip:
-                        return e = o.MainText, void ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController?.ShowFightPhotoTips(e);
+                        return e = t.MainText, void ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController?.ShowFightPhotoTips(e);
                     default:
                         return
                 }
-                e = e && PublicUtil_1.PublicUtil.GetConfigTextByKey(e), i = i && PublicUtil_1.PublicUtil.GetConfigTextByKey(i), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(r, n, void 0, [e], [i], a, void 0, void 0, t.Duration, !1, t.Token)
+                e = e && PublicUtil_1.PublicUtil.GetConfigTextByKey(e), i = i && PublicUtil_1.PublicUtil.GetConfigTextByKey(i), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(r, n, void 0, [e], [i], a, void 0, void 0, o.Duration, !1, o.Token)
             } else i = e.GeneralTextId, e = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfo(i).TypeId, ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(e, void 0, void 0, void 0, void 0, i)
         }
     }

@@ -13,14 +13,14 @@ const UE = require("ue"),
     MotorFightDetailAttrItem_1 = require("./Item/MotorFightDetailAttrItem");
 class MotorFightAttrDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.kLg = new Map, this.qLg = [], this.lqe = void 0, this.B7t = void 0, this.R0m = void 0, this.HEu = t => {
+        super(...arguments), this.NLg = new Map, this.VLg = [], this.lqe = void 0, this.B7t = void 0, this.R0m = void 0, this.HEu = t => {
             this.B7t.SelectGridProxyByKey(t);
-            t = this.OLg(t);
+            t = this.HLg(t);
             this.R0m?.RefreshByData(t)
         }, this.Hwn = () => {
             var t = new MotorFightAttrTabItem;
             return t.OnToggleClickCallBack = this.HEu, t
-        }, this.GLg = () => new MotorFightDetailAttrItem_1.MotorFightDetailAttrItem, this.AMo = () => {
+        }, this.jLg = () => new MotorFightDetailAttrItem_1.MotorFightDetailAttrItem, this.AMo = () => {
             this.CloseMe()
         }
     }
@@ -32,24 +32,24 @@ class MotorFightAttrDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Hwn), this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.GLg);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Hwn), this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.jLg);
         var t = [],
-            i = (t.push(this.B7t.RefreshByDataAsync([0, 1, 2])), this.OLg(0));
+            i = (t.push(this.B7t.RefreshByDataAsync([0, 1, 2])), this.HLg(0));
         t.push(this.R0m.RefreshByDataAsync(i)), await Promise.all(t), this.B7t.SelectGridProxy(0)
     }
-    OLg(t) {
-        const i = this.kLg.get(t);
+    HLg(t) {
+        const i = this.NLg.get(t);
         if (i) return i;
-        0 === this.qLg.length && (this.qLg = [...ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightAttrShow()]);
+        0 === this.VLg.length && (this.VLg = [...ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightAttrShow()]);
         var e = [];
-        for (const r of this.qLg)
+        for (const r of this.VLg)
             if (0 === t && r.ShowInMainGun || 1 === t && r.ShowInWingman || 2 === t && r.ShowInCommon) {
                 const i = {
                     Type: t,
                     Config: r
                 };
                 e.push(i)
-            } return this.kLg.set(t, e), e
+            } return this.NLg.set(t, e), e
     }
 }
 exports.MotorFightAttrDetailView = MotorFightAttrDetailView;

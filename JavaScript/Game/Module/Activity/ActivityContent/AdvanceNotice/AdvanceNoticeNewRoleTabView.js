@@ -38,9 +38,9 @@ class AdvanceNoticeNewRoleTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoti
             a = this.GetTexture(8),
             r = this.GetUiNiagara(9),
             o = this.GetUiNiagara(10);
-        1 === i.Type ? (s.SetUIActive(!1), a.SetUIActive(!1), t.SetUIActive(!0), r.SetUIActive(!1), o.SetUIActive(!1), this.zAg(i.MainBgPic, t)) : (s.SetUIActive(!0), a.SetUIActive(!0), t.SetUIActive(!0), this.zAg(i.MainPic, s), this.zAg(i.MainBgPic, t), this.zAg(i.MainPic, a), s = i.QualityId, r.SetUIActive(4 === s), o.SetUIActive(5 === s)), this.Ept.Refresh(e)
+        1 === i.Type ? (s.SetUIActive(!1), a.SetUIActive(!1), t.SetUIActive(!0), r.SetUIActive(!1), o.SetUIActive(!1), this.rDg(i.MainBgPic, t)) : (s.SetUIActive(!0), a.SetUIActive(!0), t.SetUIActive(!0), this.rDg(i.MainPic, s), this.rDg(i.MainBgPic, t), this.rDg(i.MainPic, a), s = i.QualityId, r.SetUIActive(4 === s), o.SetUIActive(5 === s)), this.Ept.Refresh(e)
     }
-    zAg(e, i) {
+    rDg(e, i) {
         StringUtils_1.StringUtils.IsBlank(e) || this.SetTextureByPath(e, i)
     }
 }

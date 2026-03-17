@@ -115,7 +115,7 @@ class ChatRowLoopItem extends GridProxyAbstract_1.GridProxyAbstract {
 exports.ChatRowLoopItem = ChatRowLoopItem;
 class ChatRowDynamicItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.$Ag = void 0
+        super(...arguments), this.JAg = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -127,13 +127,13 @@ class ChatRowDynamicItem extends UiPanelBase_1.UiPanelBase {
         return this.GetItem(1).GetOwner()
     }
     Update(t, e) {
-        this.$Ag?.Update(t, e)
+        this.JAg?.Update(t, e)
     }
     async Init(t) {
         await super.CreateByActorAsync(t.GetOwner(), void 0, !0), await this.WZt()
     }
     async WZt() {
-        this.$Ag = new ChatRowDynamicItemInSide, await this.$Ag.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.JAg = new ChatRowDynamicItemInSide, await this.JAg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
     }
     ClearItem() {
         this.Destroy()

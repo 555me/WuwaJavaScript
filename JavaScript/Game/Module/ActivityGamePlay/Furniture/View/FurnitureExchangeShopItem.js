@@ -8,7 +8,7 @@ const UE = require("ue"),
     FurnitureShopExchangeItemProxy_1 = require("../Data/FurnitureShopExchangeItemProxy");
 class FurnitureExchangeShopItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.GDg = new FurnitureShopExchangeItemProxy_1.FurnitureShopExchangeItemProxy, this._yl = void 0
+        super(...arguments), this.$Dg = new FurnitureShopExchangeItemProxy_1.FurnitureShopExchangeItemProxy, this._yl = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,10 +21,10 @@ class FurnitureExchangeShopItem extends UiPanelBase_1.UiPanelBase {
         this._yl = new GameplayShopItem_1.GameplayShopItem, this._yl.CreateThenShowByActor(this.GetItem(0).GetOwner())
     }
     RefreshByData(e) {
-        this.GDg = e, this._yl.RefreshByData(this.GDg.FurnitureShopItemProxy), this.RefreshAtmosphereText()
+        this.$Dg = e, this._yl.RefreshByData(this.$Dg.FurnitureShopItemProxy), this.RefreshAtmosphereText()
     }
     RefreshAtmosphereText() {
-        this.GetText(2).SetText(this.GDg.AtmosphereText)
+        this.GetText(2).SetText(this.$Dg.AtmosphereText)
     }
 }
 exports.FurnitureExchangeShopItem = FurnitureExchangeShopItem;

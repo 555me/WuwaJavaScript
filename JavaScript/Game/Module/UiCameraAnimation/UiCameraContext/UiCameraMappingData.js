@@ -5,23 +5,30 @@ Object.defineProperty(exports, "__esModule", {
 const StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     UiCameraAnimationManager_1 = require("../UiCameraAnimationManager");
 class UiCameraMappingData {
-    constructor(t, i) {
-        this.WDe = t.ViewName, this.Lo = t, this.IsChildView = i
+    constructor(i, t) {
+        this.WDe = i.ViewName, this.Lo = i, this.IsChildView = t
     }
     GetUiCameraMappingConfig() {
         return this.Lo
     }
     GetSourceHandleName() {
-        var t, i, e;
-        if (this.Lo) return i = this.Lo.BodyTargetType, t = this.Lo.DefaultUiCameraSettingsName, 0 === i || !(i = UiCameraAnimationManager_1.UiCameraAnimationManager.GetTargetBodyKey(i)) || !(e = this.Lo.BodyCameraSettingsNameMap) || (e = e.get(i), StringUtils_1.StringUtils.IsEmpty(e)) ? t : e
+        var i, t, e;
+        if (this.Lo) return t = this.Lo.BodyTargetType, i = this.Lo.DefaultUiCameraSettingsName, 0 === t || !(t = UiCameraAnimationManager_1.UiCameraAnimationManager.GetTargetBodyKey(t)) || !(e = this.Lo.BodyCameraSettingsNameMap) || (e = e.get(t), StringUtils_1.StringUtils.IsEmpty(e)) ? i : e
+    }
+    GetTargetBodyKey() {
+        if (this.Lo) {
+            var i = this.Lo.BodyTargetType,
+                i = UiCameraAnimationManager_1.UiCameraAnimationManager.GetTargetBodyKey(i);
+            if (i) return i
+        }
     }
     CanPushCameraHandle() {
-        var t;
-        return !!this.Lo && "None" !== (t = this.Lo.DefaultUiCameraSettingsName) && !StringUtils_1.StringUtils.IsEmpty(t)
+        var i;
+        return !!this.Lo && "None" !== (i = this.Lo.DefaultUiCameraSettingsName) && !StringUtils_1.StringUtils.IsEmpty(i)
     }
-    GetToBlendName(t) {
-        var i = this.Lo.UiCameraBlendNameMap;
-        return !i || (i = i.get(t), StringUtils_1.StringUtils.IsEmpty(i)) ? this.Lo.DefaultCameraBlendName : i
+    GetToBlendName(i) {
+        var t = this.Lo.UiCameraBlendNameMap;
+        return !t || (t = t.get(i), StringUtils_1.StringUtils.IsEmpty(t)) ? this.Lo.DefaultCameraBlendName : t
     }
     GetUiCameraDelayTime() {
         return this.Lo.UiCameraDelayTime

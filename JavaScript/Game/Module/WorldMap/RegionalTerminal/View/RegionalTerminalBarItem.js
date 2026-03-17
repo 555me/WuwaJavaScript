@@ -13,11 +13,11 @@ const UE = require("ue"),
     RegionalTerminalBarGameplayItem_1 = require("./RegionalTerminalBarGameplayItem");
 class RegionalTerminalBarItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.rJm = void 0, this.oJm = !1, this.nJm = !1, this.sJm = !1, this.aJm = !1, this.U0n = !1, this.hJm = !1, this.ShowMode = 1, this.Dwn = [], this.lJm = () => {
+        super(...arguments), this.SPe = void 0, this.rJm = void 0, this.oJm = !1, this.nJm = !1, this.sJm = !1, this.aJm = !1, this.U0n = !1, this.hJm = !1, this.ShowMode = 0, this.Dwn = [], this.lJm = () => {
             this._Jm(), this._Oe()
-        }, this.V1g = () => {
+        }, this.H1g = () => {
             this._Jm(), this._Oe(), !this.sJm && this.hJm && (this.SPe.StopSequenceByKey("Close", !0), this.U0n = !0, this.SPe.PlayOrReplaySequenceByName("Start"))
-        }, this.bCf = e => {
+        }, this.YCf = e => {
             "Close" === e && this._Oe(), this.U0n = !1
         }, this.Wpu = (e, t) => {
             var i = this.rJm?.GetGenericLayout()?.GetUiAnimController();
@@ -56,15 +56,15 @@ class RegionalTerminalBarItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.bCf), this.RootActor.OnSequencePlayEvent.Bind(this.Wpu), this.rJm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.uJm), this._Jm(), this.GetItem(8).SetUIActive(!this.aJm);
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.YCf), this.RootActor.OnSequencePlayEvent.Bind(this.Wpu), this.rJm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.uJm), this._Jm(), this.GetItem(8).SetUIActive(!this.aJm);
         var e = this.OpenParam;
         void 0 !== e?.IsUnfold ? this.sJm = !this.aJm || !e.IsUnfold : this.sJm = !this.aJm || ModelManager_1.ModelManager.RegionalTerminalModel.BarFoldState, this._Oe()
     }
     BeforeShow() {
-        this._Jm(), this._Oe(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RegionalTerminalGameplayPinUpdate, this.lJm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AreaMapGroupIdChanged, this.V1g)
+        this._Jm(), this._Oe(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RegionalTerminalGameplayPinUpdate, this.lJm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AreaMapGroupIdChanged, this.H1g)
     }
     BeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RegionalTerminalGameplayPinUpdate, this.lJm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AreaMapGroupIdChanged, this.V1g)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RegionalTerminalGameplayPinUpdate, this.lJm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AreaMapGroupIdChanged, this.H1g)
     }
     _Jm() {
         this.Dwn = ModelManager_1.ModelManager.RegionalTerminalModel.GetGameplayDataList(), this.hJm = 0 < this.Dwn.length, this.hJm && (this.aJm = !0, this.rJm.RefreshByData(this.Dwn)), this.nJm = !1, this.oJm = !1;
@@ -83,7 +83,7 @@ class RegionalTerminalBarItem extends UiPanelBase_1.UiPanelBase {
         this.GetItem(6).SetUIActive(this.oJm), this.GetItem(9).SetUIActive(this.nJm || this.oJm)
     }
     IsAvailableShow() {
-        return 1 === this.ShowMode
+        return 0 === this.ShowMode
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (0 !== e.length && "BarItem" === e[0]) {

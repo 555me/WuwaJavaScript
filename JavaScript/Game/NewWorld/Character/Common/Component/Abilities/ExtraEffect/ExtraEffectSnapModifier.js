@@ -81,7 +81,7 @@ class ModifierCalculator extends SnapModifyBuffEffect {
     constructor() {
         super(...arguments), this.CalculationPolicy = 0, this.RefAttrId = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.RefValueType = 0, this.StackParam = [], this.RefTargetType = 2, this.AttributeThreshold = 0, this.ModifierMax = 0, this.RefParam1 = 0, this.RefParam2 = 0
     }
-    Txf(t, s, i, e) {
+    bxf(t, s, i, e) {
         var r;
         return 0 < this.AttributeThreshold ? (r = this.GetAttrValue(t, s, i, e) - this.AttributeThreshold, Math.max(r, 0)) : this.GetAttrValue(t, s, i, e)
     }
@@ -96,11 +96,11 @@ class ModifierCalculator extends SnapModifyBuffEffect {
                 break;
             case 1:
                 var h = s * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-                r = this.Txf(t, this.RefAttrId, this.RefValueType, this.RefTargetType) * h;
+                r = this.bxf(t, this.RefAttrId, this.RefValueType, this.RefTargetType) * h;
                 break;
             case 2:
                 h = s * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
-                r = this.Txf(t, this.RefAttrId, this.RefValueType, this.RefTargetType) * h + e
+                r = this.bxf(t, this.RefAttrId, this.RefValueType, this.RefTargetType) * h + e
         }
         return r = 0 < this.ModifierMax && r > this.ModifierMax ? this.ModifierMax : r
     }
@@ -191,9 +191,14 @@ class ModifyDamageElement extends ExtraEffectBase_1.BuffEffect {
         return this.TargetType
     }
     static ApplyEffects(t, s) {
-        if (t)
+        if (t) {
             for (const i of t.BuffEffectManager.FilterById(63))
-                if (i.DamageIds.has(s)) return i.TargetType
+                if (i.DamageIds.has(s)) return i.TargetType;
+            if (t?.IsRoleBuffComponent())
+                if (t.HasBuffAuthority())
+                    for (const e of t.GetFormationBuffComp().BuffEffectManager.FilterById(63))
+                        if (e.DamageIds.has(s)) return e.TargetType
+        }
     }
 }
 exports.ModifyDamageElement = ModifyDamageElement;

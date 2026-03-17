@@ -43,7 +43,7 @@ class AutoPilotPcView extends AutoPilotView_1.AutoPilotView {
         return 2
     }
     InitUi() {
-        super.InitUi(), this.xkf()
+        super.InitUi(), this.Qkf()
     }
     InitUiItemAspectOffsetConfig() {
         var e = this.GetItem(8);
@@ -57,19 +57,19 @@ class AutoPilotPcView extends AutoPilotView_1.AutoPilotView {
     HandleClickSkipBtn() {
         ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
     }
-    xkf() {
+    Qkf() {
         this.n7m = this.GetButton(5), this.n7m?.OnClickCallBack.Bind(this.OnClickPhotoBtn)
     }
     RefreshUiVisible() {
-        super.RefreshUiVisible(), this.Bkf()
+        super.RefreshUiVisible(), this.Kkf()
     }
     RefreshUiByIsMovieModeHideUi() {
-        super.RefreshUiByIsMovieModeHideUi(), this.Bkf()
+        super.RefreshUiByIsMovieModeHideUi(), this.Kkf()
     }
     RefreshUiByIsInMovieMode() {
-        super.RefreshUiByIsInMovieMode(), this.RefreshPhotoBtnVisible(), this.Bkf()
+        super.RefreshUiByIsInMovieMode(), this.RefreshPhotoBtnVisible(), this.Kkf()
     }
-    Bkf() {
+    Kkf() {
         var e = ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode();
         this.n7m?.RootUIComp?.SetUIActive(e && !this.IsMovieModeHideUi)
     }

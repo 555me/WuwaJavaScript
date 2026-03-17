@@ -166,7 +166,7 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         }
     }
     oL(t) {
-        return t?.IsValid() ? (this.G_r = t, this.bxo = this.G_r.GetComponentByClass(UE.UIItem.StaticClass()), this.X_r(), this.$_r(), this.BindOnClickEvents(), this.SetUiActive(!1), this.G_r.OnDestroyed.Add(this.H_r), this.RootActor !== this.G_r && this.RootActor.OnDestroyed.Add(this.do_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[SetActor] actor is not UIBaseActor", ["uiActor", t], ["path", LguiUtil_1.LguiUtil.GetActorFullPath(t)]), !1)
+        return t?.IsValid() ? (this.G_r = t, this.bxo = this.G_r.GetComponentByClass(UE.UIItem.StaticClass()), this.X_r(), this.$_r(), this.BindOnClickEvents(), this.SetUiActive(!1), this.G_r.OnPreDestroyed.Add(this.H_r), this.RootActor !== this.G_r && this.RootActor.OnPreDestroyed.Add(this.do_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[SetActor] actor is not UIBaseActor", ["uiActor", t], ["path", LguiUtil_1.LguiUtil.GetActorFullPath(t)]), !1)
     }
     u_m() {
         this.bxo?.IsValid() && (this.MemoryTag = LguiUtil_1.LguiUtil.GetRootActorMemoryTag(this.bxo))
@@ -194,7 +194,7 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         this.UnBindOnClickEvents(), this.z_r(), this.Z_r(), this.ClearUiPrefabLoadModule(), this.F_r.clear(), this.BtnBindInfo.length = 0, this.u9.length = 0, this.eur(), this.k_r.length = 0, this.OpenParam = void 0, this.tur()
     }
     tur() {
-        this.SkipDestroyActor || (this.G_r?.OnDestroyed.Remove(this.H_r), this.RootActor?.OnDestroyed.Remove(this.do_), this.DestroyOverride() || (this.UsePool ? this.iur() : this.G_r?.IsValid() && UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.G_r, !0)), this.G_r = void 0, this.RootActor = void 0, this.RootItem = void 0)
+        this.SkipDestroyActor || (this.G_r?.OnPreDestroyed.Remove(this.H_r), this.RootActor?.OnPreDestroyed.Remove(this.do_), this.DestroyOverride() || (this.UsePool ? this.iur() : this.G_r?.IsValid() && UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.G_r, !0)), this.G_r = void 0, this.RootActor = void 0, this.RootItem = void 0)
     }
     GetRootItem() {
         return this.RootItem
@@ -433,6 +433,9 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         await this.j_r.SetTextureCustomMaterialAsync(t, i, this.MemoryTag)
     }
     async SetExtendToggleSpriteTransitionByPath(t, i, e = 9) {
+        await this.j_r.SetExtendToggleSpriteTransitionByPath(t, i, [e], this.MemoryTag)
+    }
+    async SetExtendToggleSpriteTransitionByStateList(t, i, e) {
         await this.j_r.SetExtendToggleSpriteTransitionByPath(t, i, e, this.MemoryTag)
     }
     async SetTextureAsync(t, i) {

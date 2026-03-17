@@ -8,7 +8,7 @@ const UE = require("ue"),
     MotorFightLevelItem_1 = require("./MotorFightLevelItem");
 class MotorFightLevelListPanel extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.GLl = void 0, this.oMg = () => new MotorFightLevelItem_1.MotorFightLevelItem
+        super(...arguments), this.GLl = void 0, this.rMg = () => new MotorFightLevelItem_1.MotorFightLevelItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -16,7 +16,7 @@ class MotorFightLevelListPanel extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GLl = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.oMg)
+        this.GLl = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.rMg)
     }
     async RefreshAsync(e, t, r) {
         await this.GLl.RefreshByDataAsync(e)

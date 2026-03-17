@@ -258,7 +258,7 @@ class HandBookModel extends ModelBase_1.ModelBase {
     GetMonsterCount() {
         let e = 0,
             o = 0;
-        for (const t of ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigList()) t.IsSkin || 0 < t.OriginalFormInfoId || (t.DefaultUnlock ? (e++, o++) : (o++, ModelManager_1.ModelManager.AdventureGuideModel.GetMonsterDetectData(t.Id)?.IsLock || e++));
+        for (const t of ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigList()) t.IsSkin || 0 < t.OriginalFormInfoId || ((t.DefaultUnlock || ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(0, t.Id)) && e++, o++);
         return [e, o]
     }
     GetAllHandBookMonsterIdList() {

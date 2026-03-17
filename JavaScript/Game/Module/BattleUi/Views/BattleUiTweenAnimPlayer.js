@@ -8,7 +8,7 @@ const puerts_1 = require("puerts"),
     GlobalData_1 = require("../../../GlobalData");
 class BattleUiTweenAnimPlayer {
     constructor() {
-        this.TweenAnimMap = new Map, this.TweenCallbackMap = new Map, this.TweenDelegateWrapperMap = new Map, this.Wqg = !1
+        this.TweenAnimMap = new Map, this.TweenCallbackMap = new Map, this.TweenDelegateWrapperMap = new Map, this.EOg = !1
     }
     Clear(t = !1) {
         t && this.StopAll(), this.TweenAnimMap.clear();
@@ -20,9 +20,9 @@ class BattleUiTweenAnimPlayer {
     InitTweenAnim(t, e, i = !1) {
         if (e) {
             var o = [],
-                s = e.GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
-                r = s.Num();
-            for (let t = 0; t < r; t++) o.push(s.Get(t));
+                r = e.GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+                s = r.Num();
+            for (let t = 0; t < s; t++) o.push(r.Get(t));
             this.TweenAnimMap || (this.TweenAnimMap = new Map), this.TweenAnimMap.set(t, o), i && this.StopTweenAnim(t)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "BattleUiTweenAnimPlayer.InitTweenAnim : 参数item不能为空")
     }
@@ -30,7 +30,7 @@ class BattleUiTweenAnimPlayer {
         var e, i = this.TweenAnimMap.get(t);
         if (i && 0 < i.length) {
             for (const o of i) o.Play();
-            this.Wqg && (e = (i = i[0]?.GetOwner())?.GetComponentByClass(UE.UIItem.StaticClass())?.GetDisplayName(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 96, `PlayTweenAnim [${i?.GetName()}][${e}][${t}]`)
+            this.EOg && (e = (i = i[0]?.GetOwner())?.GetComponentByClass(UE.UIItem.StaticClass())?.GetDisplayName(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 96, `PlayTweenAnim [${i?.GetName()}][${e}][${t}]`)
         }
     }
     StopTweenAnim(t) {
@@ -41,6 +41,11 @@ class BattleUiTweenAnimPlayer {
     StopAll() {
         for (var [, t] of this.TweenAnimMap)
             for (const e of t) e.Stop()
+    }
+    StopAllBut(t) {
+        for (var [e, i] of this.TweenAnimMap)
+            if (!t || !t.includes(e))
+                for (const o of i) o.Stop()
     }
     Active(t, e) {
         e ? this.PlayTweenAnim(t) : this.StopTweenAnim(t)

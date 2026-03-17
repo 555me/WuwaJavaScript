@@ -132,23 +132,23 @@ class AirWallEffectSplineHandler extends AirWallEffectHandler {
 }
 class RefCompAirWallController extends RefCompControllerBase_1.RefCompControllerBase {
     constructor() {
-        super(...arguments), this.Type = 1, this.gMf = void 0, this.CMf = void 0, this.zvn = new Map, this.Zvn = new Map, this.eMn = new Map, this.gme = void 0, this.tMn = void 0, this.wkd = void 0, this.pMf = void 0, this.PKs = (e, t, i) => {
+        super(...arguments), this.Type = 1, this.AMf = void 0, this.DMf = void 0, this.zvn = new Map, this.Zvn = new Map, this.eMn = new Map, this.gme = void 0, this.tMn = void 0, this.wkd = void 0, this.UMf = void 0, this.PKs = (e, t, i) => {
             var r, l, a = this.zvn.get(e.GetName());
             void 0 !== a && (a <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行") : (r = TimeUtil_1.TimeUtil.GetServerTime(), void 0 !== (l = this.eMn.get(e.GetName())) && r < l || (this.eMn.set(e.GetName(), r + a), this.gme || (this.gme = Vector_1.Vector.Create(0, 0, 0)), this.tMn || (this.tMn = Quat_1.Quat.Create(0, 0, 0, 1)), Vector_1.Vector.CrossProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(i), this.gme), this.gme.Normalize(), l = Math.acos(Vector_1.Vector.DotProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(i))), Quat_1.Quat.ConstructorByAxisAngle(this.gme, l, this.tMn), this.gMn(e, this.tMn.ToUeQuat(), t.ToUeVector()))))
-        }, this.Off = (e, t) => {
+        }, this.Zff = (e, t) => {
             var i, r, l, a;
-            e && e.IsValid() && (this.Zvn.get(e.GetName()) ? (r = e.GetName(), t && t.IsValid() && t instanceof TsBaseCharacter_1.default && void 0 !== (a = this.zvn.get(r)) && (a <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行") : (l = t.CharacterActorComponent) && l.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && l.IsWorldOwner() && (l = TimeUtil_1.TimeUtil.GetServerTime(), void 0 !== (i = this.eMn.get(r)) && l < i || (this.eMn.set(r, l + a), this.gme || (this.gme = Vector_1.Vector.Create(0, 0, 0)), this.tMn || (this.tMn = Quat_1.Quat.Create(0, 0, 0, 1)), i = e.D_K2_GetActorLocation(), r = t.D_K2_GetActorLocation(), (l = Vector_1.Vector.Create(r.X - i.X, r.Y - i.Y, 0)).Normalize(), Vector_1.Vector.CrossProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(l), this.gme), this.gme.Normalize(), a = Math.acos(Vector_1.Vector.DotProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(l))), Quat_1.Quat.ConstructorByAxisAngle(this.gme, a, this.tMn), this.gMn(e, this.tMn.ToUeQuat(), r))))) : (RefCompAirWallController.U_d(e), this.Gff(e)))
+            e && e.IsValid() && (this.Zvn.get(e.GetName()) ? (r = e.GetName(), t && t.IsValid() && t instanceof TsBaseCharacter_1.default && void 0 !== (a = this.zvn.get(r)) && (a <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行") : (l = t.CharacterActorComponent) && l.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && l.IsWorldOwner() && (l = TimeUtil_1.TimeUtil.GetServerTime(), void 0 !== (i = this.eMn.get(r)) && l < i || (this.eMn.set(r, l + a), this.gme || (this.gme = Vector_1.Vector.Create(0, 0, 0)), this.tMn || (this.tMn = Quat_1.Quat.Create(0, 0, 0, 1)), i = e.D_K2_GetActorLocation(), r = t.D_K2_GetActorLocation(), (l = Vector_1.Vector.Create(r.X - i.X, r.Y - i.Y, 0)).Normalize(), Vector_1.Vector.CrossProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(l), this.gme), this.gme.Normalize(), a = Math.acos(Vector_1.Vector.DotProduct(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(l))), Quat_1.Quat.ConstructorByAxisAngle(this.gme, a, this.tMn), this.gMn(e, this.tMn.ToUeQuat(), r))))) : (RefCompAirWallController.U_d(e), this.egf(e)))
         }
     }
     get AirWallEffectViewHandles() {
-        return this.gMf || (this.gMf = new Map), this.gMf
+        return this.AMf || (this.AMf = new Map), this.AMf
     }
     get AirWallRefs() {
-        return this.CMf || (this.CMf = new Array), this.CMf
+        return this.DMf || (this.DMf = new Array), this.DMf
     }
     get AirWallEffectChain() {
         var e, t;
-        return this.pMf || (e = new AirWallEffectSplineHandler, t = new AirWallEffectCommonHandler, e.SetNext(t), this.pMf = e), this.pMf
+        return this.UMf || (e = new AirWallEffectSplineHandler, t = new AirWallEffectCommonHandler, e.SetNext(t), this.UMf = e), this.UMf
     }
     OnStart() {
         this.wkd = UE.NewObject(UE.TraceLineElement.StaticClass()), this.wkd.bIsSingle = !0, this.wkd.bIgnoreSelf = !0, this.wkd.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.wkd.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet), this.wkd.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.AcrossBlock)
@@ -163,14 +163,14 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
         e = e.GetComponentByClass(UE.PrimitiveComponent.StaticClass());
         e && e.OnComponentHit.Clear()
     }
-    Gff(e) {
-        e.OnActorBeginOverlap.Remove(this.Off)
+    egf(e) {
+        e.OnActorBeginOverlap.Remove(this.Zff)
     }
     cMn() {
         if (this.AirWallRefs?.length) {
             for (const t of this.AirWallRefs) {
                 var e = this.ActorSubsystem.GetActor(t);
-                e?.IsValid() && (RefCompAirWallController.U_d(e), this.Gff(e), e.SetActorEnableCollision(!1), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.BulletHitAirWall, this.PKs)) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.BulletHitAirWall, this.PKs)
+                e?.IsValid() && (RefCompAirWallController.U_d(e), this.egf(e), e.SetActorEnableCollision(!1), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.BulletHitAirWall, this.PKs)) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.BulletHitAirWall, this.PKs)
             }
             this.AirWallRefs.length = 0, this.zvn.clear(), this.Zvn.clear(), this.eMn.clear()
         }
@@ -224,7 +224,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
         this.Pkd(r, t)
     }
     Ivl(t, e, i) {
-        RefCompAirWallController.U_d(t), this.Gff(t);
+        RefCompAirWallController.U_d(t), this.egf(t);
         var r = this.AirWallEffectViewHandles?.get(e);
         if (EffectSystem_1.EffectSystem.IsValid(r ?? 0) && EffectSystem_1.EffectSystem.StopEffectById(r, "[SceneItemReferenceComponent.HandleAirWall]", !1), this.AirWallRefs)
             for (let e = 0; e < this.AirWallRefs.length; e++)
@@ -238,7 +238,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
             l = t.D_GetTransform(),
             e = (l.SetScale3D(Vector_1.Vector.OneVectorDouble), new AirWallEffectParameterContext(e, t, i, l, this.AirWallEffectViewHandles, this.AirWallRefs, this.Entity.Id, this.PbDataId)),
             l = (this.AirWallEffectChain.Stop(e), this.AirWallEffectChain.Handle(e), i.HitEffectData ?? "");
-        l ? (this.Zvn.set(r, l), i.CollisionPreset === IAction_1.EAirWallCollisionPreset.PlayerOverlap && t.OnActorBeginOverlap.Add(this.Off), this.zvn.set(r, i.HitCd || DEFAULT_HIT_CD), t.OnActorHit.Add((e, t, i, r) => {
+        l ? (this.Zvn.set(r, l), i.CollisionPreset === IAction_1.EAirWallCollisionPreset.PlayerOverlap && t.OnActorBeginOverlap.Add(this.Zff), this.zvn.set(r, i.HitCd || DEFAULT_HIT_CD), t.OnActorHit.Add((e, t, i, r) => {
             this.ExecuteHitWall(e, t, i, r)
         }), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.BulletHitAirWall, this.PKs) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.BulletHitAirWall, this.PKs)) : this.Zvn.has(r) && this.Zvn.delete(r)
     }

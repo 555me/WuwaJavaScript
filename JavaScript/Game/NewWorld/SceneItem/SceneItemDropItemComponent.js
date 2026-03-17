@@ -90,7 +90,7 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
         return !!t && (this.pie(t.Mys), !!this.fGt) && (this.mCn(t.Mys) && (this.Jdn = !0), !0)
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(214), this.InitDropStateFunction(), !0
+        return this.Hte = this.Entity.GetComponent(215), this.InitDropStateFunction(), !0
     }
     OnActivate() {
         this.zdn = 17 !== this.fGt?.ItemType, this.Jdn && (this.dCn(), this.Hte?.Owner?.SetActorHiddenInGame(!1)), this.zdn && !Info_1.Info.EnableForceTick && this.Active && ComponentForceTickController_1.ComponentForceTickController.RegisterTick(this, this.KHr), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.iXm)
@@ -176,7 +176,7 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
         this.Zdn = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, t, PARABOLIC_EFFECT, "[SceneItemDropItemComponent.InitEffects]"), EffectSystem_1.EffectSystem.IsValid(this.Zdn) && EffectSystem_1.EffectSystem.GetEffectActor(this.Zdn)?.K2_AttachToComponent(this.Hte.StaticMesh, FNameUtil_1.FNameUtil.EMPTY, 2, 0, 0, !0)
     }
     fCn() {
-        var t, e = this.Entity.GetComponent(209);
+        var t, e = this.Entity.GetComponent(210);
         e && (e = e.GetInteractController()) && ((t = new LevelGameplayActionsDefine_1.ActionPickupDropItem).EntityId = this.Entity.Id, e.AddClientInteractOption(t))
     }
     OnForceTick(t) {

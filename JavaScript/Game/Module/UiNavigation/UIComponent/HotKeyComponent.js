@@ -8,16 +8,15 @@ const Info_1 = require("../../../../Core/Common/Info"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    InputSettingsManager_1 = require("../../../InputSettings/InputSettingsManager"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
+    HotKeyCombineComponent_1 = require("../HotKeyCombineComponent"),
     HotKeyViewDefine_1 = require("../HotKeyViewDefine"),
-    IconKeyComponent_1 = require("../KeyComponent/IconKeyComponent"),
     UiNavigationUtil_1 = require("../UiNavigationUtil");
 class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.HotKeyMapIndex = 0, this.CurComponent = void 0, this.IsPress = !1, this.IsAction = !0, this.nqo = void 0, this.sqo = 0, this.HotKeyTextId = void 0, this.w7t = void 0, this.aqo = void 0, this.Xnl = void 0, this.j3g = !1, this.Dut = t => {
+        super(), this.HotKeyMapIndex = 0, this.CurComponent = void 0, this.IsPress = !1, this.nqo = void 0, this.sqo = 0, this.HotKeyTextId = void 0, this.w7t = void 0, this.aqo = void 0, this.Xnl = void 0, this.b4g = !1, this.Dut = t => {
             var i = this.GetActionName();
             StringUtils_1.StringUtils.IsEmpty(i) || i !== t || this.hqo()
         }, this.lqo = !1, this._qo = !1, this.HotKeyMapIndex = t, this.nqo = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHotKeyMapConfig(this.HotKeyMapIndex)
@@ -26,36 +25,25 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
         this.OnInit()
     }
     async OnBeforeStartAsync() {
-        this._qo = this.GetIsLongPress(), this.CurComponent = new IconKeyComponent_1.IconKeyComponent, this.CurComponent.SetIsNeedLongPress(this._qo), this.CurComponent.SetKeyName(this.uqo()), await this.CurComponent.CreateThenShowByActorAsync(this.RootActor), this.aqo = UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(this.CurComponent.GetRootActor())
-    }
-    uqo() {
-        var t = this.GetHotKeyConfig();
-        return !t || Info_1.Info.IsInTouch() ? "" : this.Trt(t)
+        this._qo = this.GetIsLongPress(), this.CurComponent = new HotKeyCombineComponent_1.HotKeyCombineComponent, this.CurComponent.SetConfig(this.GetHotKeyConfig()), this.CurComponent.SetIsNeedLongPress(this._qo), await this.CurComponent.BeforeStartAsync(this.RootActor), this.aqo = UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(this.CurComponent.GetRootActor())
     }
     cqo() {
         return 0 === this.sqo
     }
     mqo(t) {
-        t ? this.OnRefreshMode() : this.IsPress && this.ReleaseWithoutCheck(), this.CurComponent.SetActive(t)
+        t ? this.OnRefreshMode() : this.IsPress && this.ReleaseWithoutCheck(), this.CurComponent.SetVisible(t)
     }
     OnRefreshMode() {
         this.dqo(), this.RefreshHotKeyNameText()
     }
     dqo() {
-        var t = this.GetHotKeyConfig();
-        t && (Info_1.Info.IsInTouch() ? this.CurComponent.SetActive(!1) : (t = this.Trt(t), this.CurComponent.RefreshKeyIcon(t), this.CurComponent.SetActive(!0)))
+        this.CurComponent.RefreshKeyIcon()
     }
     hqo() {
-        var t = this.GetHotKeyConfig();
-        t && !Info_1.Info.IsInTouch() && (t = this.Trt(t), this.CurComponent.RefreshKeyIcon(t))
+        this.CurComponent.RefreshKeyIconWithoutActive()
     }
     GetHotKeyConfig() {
         return this.nqo
-    }
-    Trt(t) {
-        var i = t.ActionName,
-            t = t.AxisName;
-        return !StringUtils_1.StringUtils.IsEmpty(i) && this.IsAction ? (i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(i)) ? i.GetCurrentPlatformKeyByIndex(0)?.KeyName : void 0 : !StringUtils_1.StringUtils.IsEmpty(t) && (i = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(t)) ? i.GetCurrentPlatformKeyByIndex(0)?.KeyName : void 0
     }
     Cqo(t, i) {
         ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "[LogicMode]模式设置", ["配置id", this.HotKeyMapIndex], ["Tag", this.GetBindButtonTag()], ["模式", HotKeyViewDefine_1.logicModeLogString[t]], ["值", i]), i ? this.sqo & t && (this.sqo = this.sqo ^ t) : this.sqo = this.sqo | t
@@ -98,10 +86,10 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
     }
     SetVisibleMode(t, i, e = !1) {
         var s = this.sqo;
-        this.Cqo(t, i), (this.sqo !== s || e || this.j3g) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigationHotKey", 10, "[LogicMode]当前设置可见性模式", ["配置id", this.HotKeyMapIndex], ["this.LogicMode", MathUtils_1.MathUtils.DecimalToBinary(this.sqo)], ["lastLogicMode", MathUtils_1.MathUtils.DecimalToBinary(s)], ["Tag", this.GetBindButtonTag()], ["Path", this.aqo]), this.j3g = !1, this.mqo(this.cqo()))
+        this.Cqo(t, i), (this.sqo !== s || e || this.b4g) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigationHotKey", 10, "[LogicMode]当前设置可见性模式", ["配置id", this.HotKeyMapIndex], ["this.LogicMode", MathUtils_1.MathUtils.DecimalToBinary(this.sqo)], ["lastLogicMode", MathUtils_1.MathUtils.DecimalToBinary(s)], ["Tag", this.GetBindButtonTag()], ["Path", this.aqo]), this.b4g = !1, this.mqo(this.cqo()))
     }
     OnlySetVisibleMode(t, i) {
-        this.j3g = !0, this.Cqo(t, i)
+        this.b4g = !0, this.Cqo(t, i)
     }
     SetHotKeyDescTextForce(t) {
         this.CurComponent.SetNameTextForce(!0), this.CurComponent.SetNameText(t)

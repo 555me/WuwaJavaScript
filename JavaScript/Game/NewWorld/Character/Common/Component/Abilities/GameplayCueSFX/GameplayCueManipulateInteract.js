@@ -20,12 +20,12 @@ class GameplayCueManipulateInteract extends GameplayCueBase_1.GameplayCueBase {
         this.$$o && (this.$$o.Destroy(), this.$$o = void 0)
     }
     GetTargetPosition() {
-        return this.lsf()?.GetTargetLocation()?.ToUeVector()
+        return this.Isf()?.GetTargetLocation()?.ToUeVector()
     }
-    lsf() {
+    Isf() {
         var e = this.EntityHandle.Entity,
             t = e.GetComponent(71);
-        return t || (e.GetComponent(235) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(71) : void 0)
+        return t || (e.GetComponent(236) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(71) : void 0)
     }
 }
 exports.GameplayCueManipulateInteract = GameplayCueManipulateInteract;

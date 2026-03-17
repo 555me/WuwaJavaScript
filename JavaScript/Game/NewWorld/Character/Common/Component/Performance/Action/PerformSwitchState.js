@@ -11,7 +11,7 @@ const TimerSystem_1 = require("../../../../../../../Core/Timer/TimerSystem"),
 class PerformSwitchState extends PerformActionBase_1.PerformActionBase {
     constructor() {
         super(...arguments), this.IsAtomic = !0, this.Jh = void 0, this.Sj_ = void 0, this.Mj_ = void 0, this.qYm = () => {
-            this.Mj_ = void 0, this.Jh.GetComponent(198)?.SwitchAnimState(this.Param)
+            this.Mj_ = void 0, this.Jh.GetComponent(199)?.SwitchAnimState(this.Param)
         }, this.$rr = () => {
             EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd, this.$rr), this.Lmu()
         }, this.wmu = () => {
@@ -20,14 +20,14 @@ class PerformSwitchState extends PerformActionBase_1.PerformActionBase {
     }
     OnExecute() {
         var t;
-        this.PerformComp.Entity.GetComponent(2) && this.PerformComp.Entity.GetComponent(198)?.CanSwitchAnimState(this.Param.TargetStateName) ? (this.Jh = this.PerformComp.Entity, (t = this.Jh.GetComponent(47)).MontageManager.IsMontagePlaying() ? (t.MontageManager.StopMontage({
+        this.PerformComp.Entity.GetComponent(2) && this.PerformComp.Entity.GetComponent(199)?.CanSwitchAnimState(this.Param.TargetStateName) ? (this.Jh = this.PerformComp.Entity, (t = this.Jh.GetComponent(47)).MontageManager.IsMontagePlaying() ? (t.MontageManager.StopMontage({
             Method: 0,
             BlendOutTime: .5
         }), this.Mj_ = TimerSystem_1.TimerSystem.Delay(this.qYm, 250)) : this.Lmu(), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.NpcAnimStateSwitchEnd, this.wmu), this.Sj_ = TimerSystem_1.TimerSystem.Delay(this.wmu, SWITCH_STATE_MAX_TIME)) : this.FinishExecute()
     }
     Lmu() {
         (this.PerformComp?.Entity.GetComponent(192))?.IsTurning ? EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd, this.$rr) : TimerSystem_1.TimerSystem.Delay(() => {
-            (this.PerformComp?.Entity.GetComponent(198))?.SwitchAnimState(this.Param)
+            (this.PerformComp?.Entity.GetComponent(199))?.SwitchAnimState(this.Param)
         }, FORCE_DELAY_UPDATE_TIME)
     }
     OnReset() {

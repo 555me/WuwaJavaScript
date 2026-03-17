@@ -42,13 +42,13 @@ class ActivityTowerGuideController extends ActivityControllerBase_1.ActivityCont
     }
     static RequestTowerReward(e) {
         var t = new Protocol_1.Aki.Protocol.d0s;
-        t.i8n = e, Net_1.Net.Call(21161, t, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29364) : ActivityTowerGuideController.RequestTowerRewardInfo())
+        t.i8n = e, Net_1.Net.Call(29542, t, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26137) : ActivityTowerGuideController.RequestTowerRewardInfo())
         })
     }
     static RequestTowerRewardInfo() {
         var e = new Protocol_1.Aki.Protocol.C0s;
-        Net_1.Net.Call(23767, e, e => {
+        Net_1.Net.Call(20578, e, e => {
             if (e) {
                 var t = ActivityTowerGuideController.t4e();
                 if (t)

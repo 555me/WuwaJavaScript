@@ -31,10 +31,10 @@ class SkillButtonDebugInfo extends Json_1.JsonObjBase {
 }
 class LogController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(24715, this.SLn), !0
+        return Net_1.Net.Register(20702, this.SLn), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(24715), !0
+        return Net_1.Net.UnRegister(20702), !0
     }
     static qfr(o) {
         LogController.Gfr === TickSystem_1.TickSystem.InvalidId && (LogController.Gfr = TickSystem_1.TickSystem.Add(LogController.Nfr, "LogReportFraming", 2).Id), this.Ofr.push(o)
@@ -104,7 +104,7 @@ class LogController extends ControllerBase_1.ControllerBase {
         return o
     }
     static OutputDebugInfo(o = !0) {
-        var e = new DebugInfo(Protocol_1.Aki.Protocol.i4s[ModelManager_1.ModelManager.GameModeModel.InstanceType], ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(), ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId, Time_1.Time.TimeDilation, ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), [Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.X.toFixed(2), Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.Y.toFixed(2), Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.Z.toFixed(2)], ModelManager_1.ModelManager.GameModeModel.IsMulti, ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer(), FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()).GetComponent(211).GetAllBuffs().map(o => String(o.Id)), CharacterGasDebugComponent_1.CharacterGasDebugComponent.GetFormationAttributeDebugStrings().replace(/\n/g, ",").replace(/\s/g, ""), ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems().map(o => ({
+        var e = new DebugInfo(Protocol_1.Aki.Protocol.i4s[ModelManager_1.ModelManager.GameModeModel.InstanceType], ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(), ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId, Time_1.Time.TimeDilation, ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), [Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.X.toFixed(2), Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.Y.toFixed(2), Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy.Z.toFixed(2)], ModelManager_1.ModelManager.GameModeModel.IsMulti, ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer(), FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()).GetComponent(212).GetAllBuffs().map(o => String(o.Id)), CharacterGasDebugComponent_1.CharacterGasDebugComponent.GetFormationAttributeDebugStrings().replace(/\n/g, ",").replace(/\s/g, ""), ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems().map(o => ({
             EntityHandleId: o.EntityHandle?.Id,
             ConfigId: o.GetConfigId,
             IsMyRole: o.IsMyRole(),
@@ -115,8 +115,8 @@ class LogController extends ControllerBase_1.ControllerBase {
         return ModelManager_1.ModelManager.CreatureModel.GetAllEntities().forEach(o => {
             var e, t, r, l = o.Entity,
                 n = l?.GetComponent(3),
-                a = l?.GetComponent(222);
-            l && n && a && (e = l.GetComponent(0), t = l.GetComponent(217), r = l.GetComponent(183), l = l.GetComponent(111), g += `
+                a = l?.GetComponent(223);
+            l && n && a && (e = l.GetComponent(0), t = l.GetComponent(218), r = l.GetComponent(183), l = l.GetComponent(111), g += `
 ***********
 实体信息: EntityHandleId: ${o.Id}, CreatureDataId: ${e?.GetCreatureDataId()}, PbDataId: ${e?.GetPbDataId()}, Type: ${e?.GetEntityType()}, 位置: ${[n?.ActorLocationProxy.X.toFixed(2),n?.ActorLocationProxy.Y.toFixed(2),n?.ActorLocationProxy.Z.toFixed(2)]}, IsInFighting: ${l?.IsInFighting}
 Buff信息: ${a?.GetAllBuffs().map(o=>`${o.Id} ${o.Handle} `+o.StackCount+(o.IsActive()?"":"(非激活)")).join("|")}
@@ -127,7 +127,7 @@ Tag信息: ` + t?.TagContainer.GetExactTagsDebugString().replace(/\n/g, ",").rep
     }
     static RequestOutputDebugInfo() {
         var o = new Protocol_1.Aki.Protocol.Debug.FZn;
-        o.GKn = LogController.OutputDebugInfo(), Net_1.Net.Call(21564, o, o => {
+        o.GKn = LogController.OutputDebugInfo(), Net_1.Net.Call(15016, o, o => {
             o && Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 37, "[Debug]服务器端战斗状态信息打印")
         })
     }

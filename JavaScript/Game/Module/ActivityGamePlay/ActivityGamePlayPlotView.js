@@ -56,7 +56,7 @@ class ActivityGamePlayPlotView extends UiTickViewBase_1.UiTickViewBase {
         }, this.b8i = t => {
             ModelManager_1.ModelManager.PlotModel.CanControlView && (this.x8i = void 0)
         }, this.Neo = () => {
-            this.Mlg(), this.GetButton(0).RootUIComp.SetUIActive(!0), this.Beo = !0, this.GetSprite(7).SetUIActive(this.Beo)
+            this.Elg(), this.GetButton(0).RootUIComp.SetUIActive(!0), this.Beo = !0, this.GetSprite(7).SetUIActive(this.Beo)
         }, this.keo = t => {
             this.Feo(), this.leo = !1, this.vya?.Remove(), this.vya = void 0;
             var i = (t.CaptionParams?.StartTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND;
@@ -198,7 +198,7 @@ class ActivityGamePlayPlotView extends UiTickViewBase_1.UiTickViewBase {
                 i.CheckToggleGray() || i.OptionClick(!0)
             }
     }
-    Mlg() {
+    Elg() {
         var t = ModelManager_1.ModelManager.PlotModel.PlotConfig;
         if (t.ActivityGamePlayPlotConfig) {
             const i = ActivityGamePlayPlotById_1.configActivityGamePlayPlotById.GetConfig(t.ActivityGamePlayPlotConfig);

@@ -44,7 +44,7 @@ class TsUiNavigationPanelConfig extends UE.LGUIBehaviour {
     HandleChildUIActivePanel() {
         this.IsChildPanel && this.Independent && this.ViewHandle?.SetIsUsable(this.IsInActive)
     }
-    OnDestroyBP() {
+    OnPreDestroyBP() {
         GlobalData_1.GlobalData.GameInstance && (this.PanelHandle.Clear(), this.NavigationViewDestroy(), this.ViewHandle = void 0)
     }
     InitDefaultParam() {

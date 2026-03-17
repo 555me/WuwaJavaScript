@@ -18,7 +18,7 @@ const UE = require("ue"),
     GAME_END_TIME = 800;
 class ArtemisQteView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.GameInfo = void 0, this.hfl = void 0, this.HDe = void 0, this._U1 = void 0, this.l8f = void 0, this.CurrentGameplayId = 0, this.f7_ = 0, this.At_ = t => {
+        super(...arguments), this.GameInfo = void 0, this.hfl = void 0, this.HDe = void 0, this._U1 = void 0, this._Vf = void 0, this.CurrentGameplayId = 0, this.f7_ = 0, this.At_ = t => {
             this.hfl.OnArrowStayAreaUpdate(t)
         }, this.xt_ = () => {
             var t, e, i;
@@ -36,17 +36,17 @@ class ArtemisQteView extends UiTickViewBase_1.UiTickViewBase {
     }
     async OnBeforeStartAsync() {
         var t = this.OpenParam,
-            t = (this.GameplayStart(t?.GamePlayId, MAX_QTE_ROUNG), this.l8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), []),
+            t = (this.GameplayStart(t?.GamePlayId, MAX_QTE_ROUNG), this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), []),
             e = (this.hfl = new ArtemisQteProgressItem_1.ArtemisQteProgressItem, this.GetCurrentGameplayId),
             e = (this.hfl?.Init(e, this.GameInfo), this.GetItem(0).GetOwner()),
             e = (t.push(this.hfl.CreateThenShowByActorAsync(e)), this._U1 = new ArtemisQteClickTipsItem_1.ArtemisQteClickTipsItem, this.GetItem(2).GetOwner());
         t.push(this._U1.CreateThenShowByActorAsync(e)), await Promise.all(t)
     }
     OnBeforeShow() {
-        this.Gti(this.l8f, "Start"), this.hfl?.PlayAnim("Start")
+        this.Gti(this._Vf, "Start"), this.hfl?.PlayAnim("Start")
     }
     async OnBeforeHideAsync() {
-        this.hfl?.PlayAnim("Close"), await this.l8f?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
+        this.hfl?.PlayAnim("Close"), await this._Vf?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnArtemisQteAreaChange, this.At_)
@@ -61,7 +61,7 @@ class ArtemisQteView extends UiTickViewBase_1.UiTickViewBase {
         this.GameInfo.SetGameStage(1), this.GameInfo.GetRingInfo().EnterNextValidArea(), this.mO_()
     }
     OnBeforeDestroy() {
-        this.HDe && this.HDe(), this.l8f?.Clear(), this.l8f = void 0
+        this.HDe && this.HDe(), this._Vf?.Clear(), this._Vf = void 0
     }
     OnTick(t) {
         this.hfl?.OnTick(t), this.GameInfo.IsGamePause() || (t = t / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.GameInfo.CurrentScore += this.ScoreUp * t, t = (this?.GetCurrentPlayConfig())?.MaxScore ?? 0, this.GameInfo.CurrentScore >= t && this.Bt_())
@@ -84,17 +84,17 @@ class ArtemisQteView extends UiTickViewBase_1.UiTickViewBase {
         var i = (this?.GetCurrentPlayConfig())?.MaxScore ?? 0;
         switch (t) {
             case 2:
-                this.hfl.StartAnimProgress(), this.Gti(this.l8f, "Perfect"), this.OnPerfectOn();
+                this.hfl.StartAnimProgress(), this.Gti(this._Vf, "Perfect"), this.OnPerfectOn();
                 var s = this.GameInfo.GetRingInfo();
                 s.IsWholeRing || s.EnterNextValidArea(), this.GameInfo.CurrentScore < i && this.hfl.SpawnContinuousArea(e.ContinuousIndex, 2), this._U1?.ShowTip(2);
                 break;
             case 1:
-                this.hfl.StartAnimProgress(), this.Gti(this.l8f, "Success"), this.OnQteOn();
+                this.hfl.StartAnimProgress(), this.Gti(this._Vf, "Success"), this.OnQteOn();
                 s = this.GameInfo.GetRingInfo();
                 s.IsWholeRing || s.EnterNextValidArea(), this.GameInfo.CurrentScore < i && this.hfl.SpawnContinuousArea(e.ContinuousIndex, 1), this._U1?.ShowTip(0);
                 break;
             case 0:
-                this.Gti(this.l8f, "Miss"), this.OnMissOn(), this._U1?.ShowTip(1)
+                this.Gti(this._Vf, "Miss"), this.OnMissOn(), this._U1?.ShowTip(1)
         }
     }
     Gti(t, e) {

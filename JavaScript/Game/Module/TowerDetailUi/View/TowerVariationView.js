@@ -16,6 +16,7 @@ const UE = require("ue"),
     InstanceDungeonEntranceController_1 = require("../../InstanceDungeon/InstanceDungeonEntranceController"),
     TowerController_1 = require("../TowerController"),
     TowerData_1 = require("../TowerData"),
+    TowerModel_1 = require("../TowerModel"),
     TowerAreaItem_1 = require("./TowerAreaItem"),
     TowerTitleItem_1 = require("./TowerTitleItem");
 class TowerVariationView extends UiTickViewBase_1.UiTickViewBase {
@@ -83,13 +84,14 @@ class TowerVariationView extends UiTickViewBase_1.UiTickViewBase {
         }, Promise.resolve())
     }
     OnStart() {
-        ModelManager_1.ModelManager.TowerModel.CheckInTower() && TowerController_1.TowerController.ClearAllHatredInTower(), this.dRo = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.HIGH_RISK_DIFFICULTY), ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties = TowerData_1.VARIATION_RISK_DIFFICULTY, this.gLt = new TowerTitleItem_1.TowerTitleItem(this.GetItem(0), () => {
-            var e;
-            ModelManager_1.ModelManager.TowerModel.CheckInTower() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(137)).FunctionMap.set(2, () => {
-                TowerController_1.TowerController.LeaveTower()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.eRo()
-        }), this.gLt.RefreshText("InstanceDungeonTitle_31_CommonText");
-        var e = ModelManager_1.ModelManager.TowerModel.GetSeasonCountDownData(),
+        ModelManager_1.ModelManager.TowerModel.SetLoopTowerIsClickSeason(ModelManager_1.ModelManager.TowerModel.CurrentSeason);
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(TowerModel_1.TOWER_LOOP_ACTIVITY_ID)?.RedPointShowState ?? !1,
+            e = (ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRedClear(9, e), ModelManager_1.ModelManager.TowerModel.CheckInTower() && TowerController_1.TowerController.ClearAllHatredInTower(), this.dRo = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.HIGH_RISK_DIFFICULTY), ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties = TowerData_1.VARIATION_RISK_DIFFICULTY, this.gLt = new TowerTitleItem_1.TowerTitleItem(this.GetItem(0), () => {
+                var e;
+                ModelManager_1.ModelManager.TowerModel.CheckInTower() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(137)).FunctionMap.set(2, () => {
+                    TowerController_1.TowerController.LeaveTower()
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.eRo()
+            }), this.gLt.RefreshText("InstanceDungeonTitle_31_CommonText"), ModelManager_1.ModelManager.TowerModel.GetSeasonCountDownData()),
             r = (this.GetText(4).SetText(e.CountDownText), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 3), ModelManager_1.ModelManager.TowerModel.CurrentTowerLock = !this.dRo, ModelManager_1.ModelManager.TowerModel.GetDifficultyAllAreaFirstFloor(TowerData_1.VARIATION_RISK_DIFFICULTY));
         for (let e = 0; e < this.CRo.length; e++) this.CRo[e].Refresh(r[e]);
         this._rm()

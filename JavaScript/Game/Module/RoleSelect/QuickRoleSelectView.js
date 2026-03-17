@@ -133,7 +133,10 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
     E5t() {
         this.DelayLoadingTimer || (this.GetItem(14).SetUIActive(!0), this.DelayLoadingTimer = TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this.GetButton(4)?.RootUIComp.SetUIActive(!1), this.GetItem(13)?.SetUIActive(!0), this.LoadingSequencePlayer?.PlaySequence("Progressing")
-        }, EditFormationDefine_1.DELAY_SHOW_LOADING)), this.AutoCloseTimer || (this.AutoCloseTimer = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+        }, EditFormationDefine_1.DELAY_SHOW_LOADING)), this.AutoCloseLoading()
+    }
+    AutoCloseLoading() {
+        this.AutoCloseTimer || (this.AutoCloseTimer = TimerSystem_1.GameplayTimerSystem.Delay(() => {
             UiManager_1.UiManager.ResetToBattleView()
         }, EditFormationDefine_1.AUTO_CLOSE_EDIT_FORMATION))
     }

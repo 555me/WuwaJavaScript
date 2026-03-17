@@ -5,16 +5,23 @@ Object.defineProperty(exports, "__esModule", {
 const ExtraEffectBase_1 = require("./ExtraEffectBase");
 class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.XE1 = []
+        super(...arguments), this.XE1 = [], this.RHg = !1
     }
     InitParameters(e) {
         this.XE1 = e.ExtraEffectParameters[2].split("#").reduce((e, t) => {
-            t = this.YE1(Number(t));
-            return t && e.push(t), e
+            var r = this.YE1(Number(t));
+            return this.bHg(Number(t)), r && e.push(r), e
         }, [])
     }
     YE1(e) {
-        switch (e) {
+        if (this.ExactOwnerEntity?.GetComponent(223)?.IsTeamBuffComponent()) switch (e) {
+            case 1:
+                return;
+            case 0:
+                return this.InstigatorEntity?.Entity;
+            default:
+                return
+        } else switch (e) {
             case 1:
                 return this.OwnerEntity;
             case 0:
@@ -23,6 +30,9 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
                 return
         }
     }
+    bHg(e) {
+        1 === e && (this.RHg = !0)
+    }
     OnExecute() {
         return this.XE1
     }
@@ -30,14 +40,24 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
         return `获取伤害结算属性传递对象列表：客户端逻辑-韧性${this.XE1} `
     }
     static ApplyEffects(e) {
-        var t = new Set,
-            r = e.GetComponent(185),
-            e = r?.BuffEffectManager;
-        if (e)
-            for (const s of e.FilterById(77))
-                if (s.Check({}, r))
-                    for (const i of s.Execute()) t.add(i);
-        return t
+        let t = !1;
+        var r = new Set,
+            s = e.GetComponent(185),
+            i = s?.BuffEffectManager;
+        if (i)
+            for (const a of i.FilterById(77)) {
+                if (a.Check({}, s))
+                    for (const f of a.Execute()) r.add(f);
+                t = !0
+            }
+        if (!t && s?.IsRoleBuffComponent()) {
+            i = s;
+            if (i.HasBuffAuthority())
+                for (const n of i.GetFormationBuffComp().BuffEffectManager.FilterById(77))
+                    if (n.RHg && r.add(e), n.Check({}, s))
+                        for (const c of n.Execute()) r.add(c)
+        }
+        return r
     }
 }
 exports.DamageTransferRecipients = DamageTransferRecipients;

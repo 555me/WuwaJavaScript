@@ -49,7 +49,7 @@ class AiPatrolController {
     }
     ResetConfig(t) {
         var i;
-        t && t !== this.$ie && (this.$ie = t, this.Yie || (this.Yie = new AiPatrolConfig_1.AiPatrolConfig), this.Yie.Init(t), this.Zie = !1, t = this.Hte.CreatureData?.GetPbEntityInitData()) && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent")) && (void 0 !== t.Patrol ? (t.Patrol.SplineEntityId && (this.Yie.SplineEntityId = t.Patrol.SplineEntityId), t.Patrol.SplineEntityId || (this.Yie.Id = 0), t.Patrol.IsCircle ? (this.Yie.Loop = !0, this.Yie.CirclePatrol = !0) : this.Yie.CirclePatrol = !1, (t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(15120, t, () => {})) : this.Yie.Id = 0), 0 !== this.Yie.Id) && (t = this.Hte.Entity.GetComponent(217)) && !t.HasTag(i = 2003306528) && t.AddTag(i)
+        t && t !== this.$ie && (this.$ie = t, this.Yie || (this.Yie = new AiPatrolConfig_1.AiPatrolConfig), this.Yie.Init(t), this.Zie = !1, t = this.Hte.CreatureData?.GetPbEntityInitData()) && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent")) && (void 0 !== t.Patrol ? (t.Patrol.SplineEntityId && (this.Yie.SplineEntityId = t.Patrol.SplineEntityId), t.Patrol.SplineEntityId || (this.Yie.Id = 0), t.Patrol.IsCircle ? (this.Yie.Loop = !0, this.Yie.CirclePatrol = !0) : this.Yie.CirclePatrol = !1, (t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(21539, t, () => {})) : this.Yie.Id = 0), 0 !== this.Yie.Id) && (t = this.Hte.Entity.GetComponent(218)) && !t.HasTag(i = 2003306528) && t.AddTag(i)
     }
     GetConfig() {
         return this.Yie
@@ -137,7 +137,7 @@ class AiPatrolController {
                     }
                 }
             let t = o;
-            i?.IsMain && 0 < i.MoveState && (t = i.MoveState), this.ChangeMoveState(r, t), i?.IsMain && (this.ChangeMoveSpeed(e, r, i.MoveSpeed), (s = this.Hte).SkeletalMesh?.SetVisibility(!i.IsHide), o = s.Entity.GetComponent(217)) && (e = -841499802, i.IsHide ? o.HasTag(e) || o.AddTag(e) : o.HasTag(e) && o.RemoveTag(e))
+            i?.IsMain && 0 < i.MoveState && (t = i.MoveState), this.ChangeMoveState(r, t), i?.IsMain && (this.ChangeMoveSpeed(e, r, i.MoveSpeed), (s = this.Hte).SkeletalMesh?.SetVisibility(!i.IsHide), o = s.Entity.GetComponent(218)) && (e = -841499802, i.IsHide ? o.HasTag(e) || o.AddTag(e) : o.HasTag(e) && o.RemoveTag(e))
         }
     }
     ChangeMoveSpeed(t, i, e) {
@@ -168,7 +168,7 @@ class AiPatrolController {
     AddPerformanceTags(e) {
         this.eoe || (this.eoe = new Array);
         for (let t = 0, i = e.length; t < i; t++) this.eoe.push(e[t]);
-        var t, i = this.Hte.Entity.GetComponent(217);
+        var t, i = this.Hte.Entity.GetComponent(218);
         i && !i.HasTag(t = -1645015979) && i.AddTag(t)
     }
     GetNextPerformanceTag() {

@@ -37,8 +37,8 @@ const UE = require("ue"),
     EXHIBIT_ACTOR_REFERENCE_KEY = "Model";
 let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExhibitComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.CreatureDataComp = void 0, this.StateComponent = void 0, this.ExhibitData = void 0, this.rlg = void 0, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.olg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.wDg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.CharRenderingComponent = void 0, this.SkeletonComponentList = [], this.Lwg = !1, this.nBr = 0, this.hwe = Rotator_1.Rotator.Create(), this.tat = StringUtils_1.EMPTY_STRING, this.j$o = Transform_1.Transform.Create(), this.c2g = 0, this.wAm = () => {
-            this.nlg()
+        super(...arguments), this.ActorComp = void 0, this.CreatureDataComp = void 0, this.StateComponent = void 0, this.ExhibitData = void 0, this.olg = void 0, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.BDg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.CharRenderingComponent = void 0, this.SkeletonComponentList = [], this.Vwg = !1, this.nBr = 0, this.hwe = Rotator_1.Rotator.Create(), this.tat = StringUtils_1.EMPTY_STRING, this.j$o = Transform_1.Transform.Create(), this.v2g = 0, this.wAm = () => {
+            this.slg()
         }
     }
     OnInitData(e) {
@@ -46,40 +46,40 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return this.ExhibitData = e, this.ExhibitData || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent ExhibitData is undefined"), !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(214), this.CreatureDataComp = this.Entity.GetComponent(0), this.StateComponent = this.Entity.GetComponent(144), !0
+        return this.ActorComp = this.Entity.GetComponent(215), this.CreatureDataComp = this.Entity.GetComponent(0), this.StateComponent = this.Entity.GetComponent(144), !0
     }
     OnActivate() {
         EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.wAm)
     }
-    nlg() {
+    slg() {
         var e, t, i = (this.ActorComp?.GetInteractionMainActor()).GetActorByKey(EXHIBIT_ACTOR_REFERENCE_KEY);
-        i ? (void 0 !== (e = this.ExhibitData.ExhibitConfig.ActiveEffect) && (this.tat = e.Path, t = Vector_1.Vector.Create(e.Offset.X ?? 0, e.Offset.Y ?? 0, e.Offset.Z ?? 0), this.j$o.SetLocation(this.ActorComp.Owner.D_K2_GetActorLocation()), this.j$o.GetLocation().Addition(t, this.j$o.GetLocation()), this.j$o.SetScale3D(Vector_1.Vector.Create(e.Scale, e.Scale, e.Scale))), i.SetActorTickEnabled(!0), i.PrimaryActorTick.bCanEverTick = !0, this.rlg = i, this.CreatureDataComp.ExhibitionItemId <= 0 ? this.HideSkeletalMeshComponent() : this.RefreshSkeletalMeshComponent(this.CreatureDataComp.ExhibitionItemId, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent exhibitActor is undefined")
+        i ? (void 0 !== (e = this.ExhibitData.ExhibitConfig.ActiveEffect) && (this.tat = e.Path, t = Vector_1.Vector.Create(e.Offset.X ?? 0, e.Offset.Y ?? 0, e.Offset.Z ?? 0), this.j$o.SetLocation(this.ActorComp.Owner.D_K2_GetActorLocation()), this.j$o.GetLocation().Addition(t, this.j$o.GetLocation()), this.j$o.SetScale3D(Vector_1.Vector.Create(e.Scale, e.Scale, e.Scale))), i.SetActorTickEnabled(!0), i.PrimaryActorTick.bCanEverTick = !0, this.olg = i, this.CreatureDataComp.ExhibitionItemId <= 0 ? this.HideSkeletalMeshComponent() : this.RefreshSkeletalMeshComponent(this.CreatureDataComp.ExhibitionItemId, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent exhibitActor is undefined")
     }
     OnTick(e) {
-        this.rlg && this.Lwg && 0 !== this.nBr && (e = this.nBr * e, this.hwe.Yaw = e, this.rlg.K2_AddActorLocalRotation(this.hwe.ToUeRotator(), !1, void 0, !1))
+        this.olg && this.Vwg && 0 !== this.nBr && (e = this.nBr * e, this.hwe.Yaw = e, this.olg.K2_AddActorLocalRotation(this.hwe.ToUeRotator(), !1, void 0, !1))
     }
     OnDeactivate() {
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.wAm)
     }
     OnEnd() {
-        return this._lg(), this.Bwr(this.SkeletonComponentList, this.rlg), this.CharRenderingComponent?.K2_DestroyComponent(this.rlg), this.d2g(), !0
+        return this.Bwr(this.SkeletonComponentList, this.olg), this.CharRenderingComponent?.K2_DestroyComponent(this.olg), this.y2g(), !0
     }
-    d2g() {
-        EffectSystem_1.EffectSystem.IsValid(this.c2g) && (EffectSystem_1.EffectSystem.StopEffectById(this.c2g, "SceneItemExhibitComponent", !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent ReleaseEffect EffectHandleId", ["EffectHandleId", this.c2g]), this.c2g = 0)
+    y2g() {
+        EffectSystem_1.EffectSystem.IsValid(this.v2g) && (EffectSystem_1.EffectSystem.StopEffectById(this.v2g, "SceneItemExhibitComponent", !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent ReleaseEffect EffectHandleId", ["EffectHandleId", this.v2g]), this.v2g = 0)
     }
     RefreshSkeletalMeshComponent(e, t = !1) {
-        !this.ExhibitData || this.CreatureDataComp.ExhibitionItemId === e && !t || (this.CharRenderingComponent || (this.CharRenderingComponent = this.Rwr()), this.CreatureDataComp.ExhibitionItemId = e, this.d2g(), "Weapon" === this.ExhibitData.ExhibitConfig.Type ? this.slg(e) : "Phantom" === this.ExhibitData.ExhibitConfig.Type && (this.alg(e), this.SetExhibitShowEffect(!0)))
+        !this.ExhibitData || this.CreatureDataComp.ExhibitionItemId === e && !t || (this.CharRenderingComponent || (this.CharRenderingComponent = this.Rwr()), this.CreatureDataComp.ExhibitionItemId = e, this.y2g(), "Weapon" === this.ExhibitData.ExhibitConfig.Type ? this.alg(e) : "Phantom" === this.ExhibitData.ExhibitConfig.Type && (this.hlg(e), this.SetExhibitShowEffect(!0)))
     }
     HideSkeletalMeshComponent() {
-        if ("Phantom" === this.ExhibitData.ExhibitConfig.Type && this.SetExhibitShowEffect(!1), this.CreatureDataComp.ExhibitionItemId = 0, this.Lwg = !1, this.Zht(), this._lg(), 0 !== this.SkeletonComponentList.length)
+        if ("Phantom" === this.ExhibitData.ExhibitConfig.Type && this.SetExhibitShowEffect(!1), this.CreatureDataComp.ExhibitionItemId = 0, this.Vwg = !1, this.Zht(), this.ulg(), 0 !== this.SkeletonComponentList.length)
             for (const e of this.SkeletonComponentList) e.SetHiddenInGame(!0)
     }
     Rwr() {
-        var e = this.rlg.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
-        return e.Init(3), e.SetComponentTickEnabled(!0), Info_1.Info.IsPlayInEditor && UE.LGUIBPLibrary.AddInstanceComponent(this.rlg, e), e
+        var e = this.olg.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
+        return e.Init(3), e.SetComponentTickEnabled(!0), Info_1.Info.IsPlayInEditor && UE.LGUIBPLibrary.AddInstanceComponent(this.olg, e), e
     }
-    slg(t) {
-        this.Lwg = !1;
+    alg(t) {
+        this.Vwg = !1;
         var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t);
         let i = [],
             o = [];
@@ -93,75 +93,75 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
             if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "WeaponSkinConfig is undefined", ["id", t]));
             i = s.Models, o = s.StandAnim
         }
-        this.rlg.SetActorHiddenInGame(!0), this.CharRenderingComponent?.ResetAllRenderingState(), this.Zht(), this._lg(), i.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "ModelIdList is empty", ["id", t]) : o.length <= 0 ? this.hlg(i, () => {
-            this.rlg.SetActorHiddenInGame(!1), this.olg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.llg(t, [])
-        }) : this.PDg(o, e => {
-            this.hlg(i, () => {
-                this.rlg.SetActorHiddenInGame(!1), this.rlg.K2_SetActorRotation(Rotator_1.Rotator.ZeroRotator, !1), this.olg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.llg(t, e)
+        this.olg.SetActorHiddenInGame(!0), this.CharRenderingComponent?.ResetAllRenderingState(), this.Zht(), this.ulg(), i.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "ModelIdList is empty", ["id", t]) : o.length <= 0 ? this.llg(i, () => {
+            this.olg.SetActorHiddenInGame(!1), this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this._lg(t, [])
+        }) : this.kDg(o, e => {
+            this.llg(i, () => {
+                this.olg.SetActorHiddenInGame(!1), this.olg.K2_SetActorRotation(Rotator_1.Rotator.ZeroRotator, !1), this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this._lg(t, e)
             })
         })
     }
-    PDg(t, i) {
+    kDg(t, i) {
         const o = [];
-        t.length <= 0 && i(o), this.ADg(t[0], e => {
+        t.length <= 0 && i(o), this.qDg(t[0], e => {
             o[0] = e, t.length === o.length && i(o)
-        }), 1 < t.length && this.DDg(t[1], e => {
+        }), 1 < t.length && this.ODg(t[1], e => {
             o[1] = e, t.length === o.length && i(o)
         })
     }
-    llg(e, t) {
+    _lg(e, t) {
         if (0 !== this.SkeletonComponentList.length) {
             var i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e),
                 i = ExhibitWeaponTransformById_1.configExhibitWeaponTransformById.GetConfig(i.TransformId),
-                o = this.Udg(i, 1 < this.SkeletonComponentList.length);
+                o = this.xdg(i, 1 < this.SkeletonComponentList.length);
             if (o.length !== this.SkeletonComponentList.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "WeaponLoadComplete transformList length not equal SkeletonComponentList length", ["itemId", e]);
             else {
                 for (var [s, n] of this.SkeletonComponentList.entries()) n.K2_SetRelativeTransform(o[s].ToUeTransformOld(), !1, void 0, !1), n.SetAnimationMode(1), t.length > s && n.PlayAnimation(t[s], !0);
-                this.Lwg = !0, this.nBr = i.RotateTime ? MathCommon_1.MathCommon.RoundAngle / i.RotateTime : 0
+                this.Vwg = !0, this.nBr = i.RotateTime ? MathCommon_1.MathCommon.RoundAngle / i.RotateTime : 0
             }
         }
     }
-    alg(e) {
+    hlg(e) {
         if (this.ExhibitData) {
-            this.rlg.SetActorHiddenInGame(!0);
+            this.olg.SetActorHiddenInGame(!0);
             const t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e);
-            this.Zht(), this._lg(), this.ADg(t.StandAnim, e => {
-                this.hlg([t.MeshId], () => {
-                    this.rlg.SetActorHiddenInGame(!1), this.olg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.clg(e)
+            this.Zht(), this.ulg(), this.qDg(t.StandAnim, e => {
+                this.llg([t.MeshId], () => {
+                    this.olg.SetActorHiddenInGame(!1), this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.dlg(e)
                 })
             })
         }
     }
-    clg(e) {
+    dlg(e) {
         var t, i;
-        0 !== this.SkeletonComponentList.length && (t = this.SkeletonComponentList[0], i = this.m2g(this.CreatureDataComp.ExhibitionItemId), t.K2_SetRelativeTransform(i.ToUeTransformOld(), !1, void 0, !1), t.SetAnimationMode(1), t.PlayAnimation(e, !0))
+        0 !== this.SkeletonComponentList.length && (t = this.SkeletonComponentList[0], i = this.S2g(this.CreatureDataComp.ExhibitionItemId), t.K2_SetRelativeTransform(i.ToUeTransformOld(), !1, void 0, !1), t.SetAnimationMode(1), t.PlayAnimation(e, !0))
     }
-    hlg(e, a) {
+    llg(e, a) {
         const _ = [];
         for (const i of e) {
             var t = ModelUtil_1.ModelUtil.GetModelConfig(i).网格体.ToAssetPathName();
             !t || StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent meshPath is empty", ["modelId", i]) : _.push(t)
         }
-        this._lg(), this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.LoadUiModelResources(_, (e, t) => {
+        this.ulg(), this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.LoadUiModelResources(_, (e, t) => {
             var i = [];
             for (const r of _) {
                 var o = t?.get(r);
                 o ? i.push(o) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent LoadUiModelResources mesh is undefined", ["meshPath", r])
             }
-            this.dlg(), this.Bwr(this.SkeletonComponentList, this.rlg), this.mlg(this.rlg, i);
+            this.mlg(), this.Bwr(this.SkeletonComponentList, this.olg), this.flg(this.olg, i);
             var s = new MeshStreamTaskContext_1.MeshStreamTaskContext,
                 n = UE.NewArray(UE.SkeletalMesh);
             for (const h of i) n.Add(h);
             s.SkeletalMeshes = n, s.OnTaskFinish = a, this.qpd = ControllerHolder_1.ControllerHolder.MeshStreamController.AddMeshStreamTask(s)
         })
     }
-    mlg(e, t) {
+    flg(e, t) {
         for (const o of t) {
             var i = e.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
-            i.SetSkeletalMesh(o), i.bConsiderAllBodiesForBounds = !0, i.KuroMaterialControllerUpdateGroupMode = 1, i.SetHiddenInGame(!1), i.SetComponentTickEnabled(!0), this.xdg(i), Info_1.Info.IsPlayInEditor && UE.LGUIBPLibrary.AddInstanceComponent(e, i), this.SkeletonComponentList.push(i)
+            i.SetSkeletalMesh(o), i.bConsiderAllBodiesForBounds = !0, i.KuroMaterialControllerUpdateGroupMode = 1, i.SetHiddenInGame(!1), i.SetComponentTickEnabled(!0), this.Bdg(i), Info_1.Info.IsPlayInEditor && UE.LGUIBPLibrary.AddInstanceComponent(e, i), this.SkeletonComponentList.push(i)
         }
     }
-    xdg(e) {
+    Bdg(e) {
         "Weapon" === this.ExhibitData.ExhibitConfig.Type ? this.CharRenderingComponent.AddComponent("WeaponCase0", e) : "Phantom" === this.ExhibitData.ExhibitConfig.Type && this.CharRenderingComponent.AddComponent("CharacterMesh0", e)
     }
     Bwr(e, t) {
@@ -169,26 +169,26 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
             e.K2_DestroyComponent(t), Info_1.Info.IsPlayInEditor && UE.LGUIBPLibrary.RemoveInstanceComponent(t, e)
         }), e.length = 0
     }
-    _lg() {
-        this.olg !== UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.olg), this.olg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue), this.wDg !== UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.wDg), this.wDg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue), this.j7l !== UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue && (UiModelResourcesManager_1.UiModelResourcesManager.CancelUiModelResourceLoad(this.j7l), this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue), this.dlg()
+    ulg() {
+        this.nlg !== UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.nlg), this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue), this.BDg !== UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.BDg), this.BDg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue), this.j7l !== UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue && (UiModelResourcesManager_1.UiModelResourcesManager.CancelUiModelResourceLoad(this.j7l), this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue), this.mlg()
     }
     Zht() {
         for (const e of this.SkeletonComponentList) e.Stop()
     }
-    dlg() {
+    mlg() {
         this.qpd !== MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID && (ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(this.qpd), this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID)
     }
-    ADg(t, i) {
-        this.olg = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimationAsset, e => {
+    qDg(t, i) {
+        this.nlg = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimationAsset, e => {
             e ? i(e) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent LoadAnimByModelId animAsset is undefined", ["standAnim", t])
         }, 100, "Ui.PhantomUi")
     }
-    DDg(t, i) {
-        this.wDg = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimationAsset, e => {
+    ODg(t, i) {
+        this.BDg = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimationAsset, e => {
             e ? i(e) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent LoadSecondAnimByModelId animAsset is undefined", ["secondAnim", t])
         }, 100, "Ui.PhantomUi")
     }
-    Udg(e, t) {
+    xdg(e, t) {
         var i = [],
             o = Vector_1.Vector.Create(e.Location.X, e.Location.Y, e.Location.Z),
             s = Rotator_1.Rotator.Create(e.Rotation.Y, e.Rotation.Z, e.Rotation.X),
@@ -196,7 +196,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
             s = Transform_1.Transform.Create(s.Quaternion(), o, n);
         return i.push(s), t && (o = Vector_1.Vector.Create(e.ScabbardOffset.X, e.ScabbardOffset.Y, e.ScabbardOffset.Z), s = Rotator_1.Rotator.Create(e.ScabbardRotationOffset.Y, e.ScabbardRotationOffset.Z, e.ScabbardRotationOffset.X), t = Transform_1.Transform.Create(s.Quaternion(), o, n), i.push(t)), i
     }
-    m2g(e) {
+    S2g(e) {
         var e = ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomItemConfig(e),
             e = ExhibitPhantomById_1.configExhibitPhantomById.GetConfig(e.MonsterId),
             t = Vector_1.Vector.Create(e.Location[0], e.Location[1], e.Location[2]),
@@ -205,7 +205,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return Transform_1.Transform.Create(i.Quaternion(), t, e)
     }
     SetExhibitShowEffect(e) {
-        e ? EffectSystem_1.EffectSystem.IsValid(this.c2g) || this.tat && (this.c2g = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Owner, this.j$o.ToUeTransform(), this.tat, "SceneItemExhibitComponent"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent SetExhibitShowEffect EffectHandleId", ["EffectHandleId", this.c2g]) : this.d2g()
+        e ? EffectSystem_1.EffectSystem.IsValid(this.v2g) || this.tat && (this.v2g = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Owner, this.j$o.ToUeTransform(), this.tat, "SceneItemExhibitComponent"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent SetExhibitShowEffect EffectHandleId", ["EffectHandleId", this.v2g]) : this.y2g()
     }
     GetExhibitConfig() {
         if (this.ExhibitData) return this.ExhibitData.ExhibitConfig
@@ -214,5 +214,5 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return this.CreatureDataComp.ExhibitionItemId
     }
 };
-SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(344)], SceneItemExhibitComponent), exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
+SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(346)], SceneItemExhibitComponent), exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
 //# sourceMappingURL=SceneItemExhibitComponent.js.map

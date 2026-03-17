@@ -14,11 +14,11 @@ const UE = require("ue"),
     HonamiStoryGridItemBase_1 = require("./Item/HonamiStoryGridItemBase");
 class HonamiStoryInteractController {
     constructor() {
-        this.dCd = void 0, this.Ugo = void 0, this.gSf = void 0, this.CSf = void 0, this.pSf = void 0, this.vSf = -1, this.Xpt = void 0, this.PanelBaseList = [], this.BackpackView = void 0, this.PickUpBackpackView = void 0, this.IsSellDragging = !1, this.Tgd = new HonamiStoryInteractOperateAgent_1.HonamiStoryInteractOperateAgent
+        this.dCd = void 0, this.Ugo = void 0, this.ASf = void 0, this.DSf = void 0, this.USf = void 0, this.xSf = -1, this.Xpt = void 0, this.PanelBaseList = [], this.BackpackView = void 0, this.PickUpBackpackView = void 0, this.IsSellDragging = !1, this.Tgd = new HonamiStoryInteractOperateAgent_1.HonamiStoryInteractOperateAgent
     }
     async Init(t) {
         var i = [];
-        this.dCd = t, this.Ugo = new HonamiStoryGridItemBase_1.HonamiStoryGridItemBase(!1), this.Ugo.SetIsForDrag(!0), i.push(this.Ugo.CreateByResourceIdAsync("UiItem_HonamiStoryGrid", this.dCd)), this.gSf = new UiPanelBase_1.UiPanelBase, this.CSf = new UiPanelBase_1.UiPanelBase, this.pSf = new UiPanelBase_1.UiPanelBase, i.push(this.gSf.CreateByResourceIdAsync("UiItem_HonamiStoryGridState", this.dCd)), i.push(this.CSf.CreateByResourceIdAsync("UiItem_HonamiStoryItemState", this.dCd)), i.push(this.pSf.CreateByResourceIdAsync("UiItem_HonamiStoryItemState", this.dCd)), await Promise.all(i), this.Ugo.SetUiActive(!1), this.gSf.SetUiActive(!1), this.CSf.SetUiActive(!1), this.pSf.SetUiActive(!1)
+        this.dCd = t, this.Ugo = new HonamiStoryGridItemBase_1.HonamiStoryGridItemBase(!1), this.Ugo.SetIsForDrag(!0), i.push(this.Ugo.CreateByResourceIdAsync("UiItem_HonamiStoryGrid", this.dCd)), this.ASf = new UiPanelBase_1.UiPanelBase, this.DSf = new UiPanelBase_1.UiPanelBase, this.USf = new UiPanelBase_1.UiPanelBase, i.push(this.ASf.CreateByResourceIdAsync("UiItem_HonamiStoryGridState", this.dCd)), i.push(this.DSf.CreateByResourceIdAsync("UiItem_HonamiStoryItemState", this.dCd)), i.push(this.USf.CreateByResourceIdAsync("UiItem_HonamiStoryItemState", this.dCd)), await Promise.all(i), this.Ugo.SetUiActive(!1), this.ASf.SetUiActive(!1), this.DSf.SetUiActive(!1), this.USf.SetUiActive(!1)
     }
     OnBeforeShow() {
         this.Ugo.GetRootItem().SetPivot(new UE.Vector2D(.5, .5)), this.Ugo.GetOriginalItem().SetUIParent(this.dCd)
@@ -133,7 +133,7 @@ class HonamiStoryInteractController {
                                 var r = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(1).GetCapacity();
                                 if (this.Tgd.OperateData.GetPosition() >= r) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_NoSpaceForQuickAll")
                             }
-                            if (!this.Sff(e)) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_TryDiscardLockItem");
+                            if (!this.kff(e)) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_TryDiscardLockItem");
                             r = this.Tgd.TargetOperateBackpack.GetUpdateInfoInReceiveBackpack(t, this.Tgd.OperateData, e);
                             if (!r) return;
                             i.push(r);
@@ -146,7 +146,7 @@ class HonamiStoryInteractController {
                 }
             } else(t = this.Tgd.OperateData) && t.SetIsDragCross(t.GetIsCross())
     }
-    Sff(t) {
+    kff(t) {
         var i = 2 === this.Tgd.StartOperateBackpack.GetBackpackType(),
             e = 2 === this.Tgd.TargetOperateBackpack.GetBackpackType();
         if (i || e)
@@ -159,17 +159,17 @@ class HonamiStoryInteractController {
         return !0
     }
     OnHoverItem(t, i) {
-        HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() || this.Xpt && i === this.Xpt.GetPanelForHover() || ((t ? this.gSf : this.CSf).GetOriginalItem().SetUIParent(i), this.gSf.SetUiActive(t), this.CSf.SetUiActive(!t))
+        HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() || this.Xpt && i === this.Xpt.GetPanelForHover() || ((t ? this.ASf : this.DSf).GetOriginalItem().SetUIParent(i), this.ASf.SetUiActive(t), this.DSf.SetUiActive(!t))
     }
     OnUnHover() {
-        HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() || (this.gSf.SetUiActive(!1), this.CSf.SetUiActive(!1))
+        HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() || (this.ASf.SetUiActive(!1), this.DSf.SetUiActive(!1))
     }
     OnClickedItem(t, i, e) {
-        this.vSf = i, this.pSf.SetUiActive(t), this.Xpt = e, t && e && this.pSf.GetOriginalItem().SetUIParent(e.GetPanelForHover())
+        this.xSf = i, this.USf.SetUiActive(t), this.Xpt = e, t && e && this.USf.GetOriginalItem().SetUIParent(e.GetPanelForHover())
     }
     RefreshSelectedUiItem() {
         var t;
-        this.Xpt && this.Xpt.IsUiActiveInHierarchy() && !(this.vSf <= 0) && (t = this.Xpt.GetData()) ? this.pSf.SetUiActive(t.GetIncId() === this.vSf) : this.pSf.SetUiActive(!1)
+        this.Xpt && this.Xpt.IsUiActiveInHierarchy() && !(this.xSf <= 0) && (t = this.Xpt.GetData()) ? this.USf.SetUiActive(t.GetIncId() === this.xSf) : this.USf.SetUiActive(!1)
     }
 }
 exports.HonamiStoryInteractController = HonamiStoryInteractController;

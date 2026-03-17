@@ -22,7 +22,7 @@ const puerts_1 = require("puerts"),
     EXP_BAR_ANIM_DURATION = .4;
 class RegressBpMainView extends ActivityRegressMainSubViewBase_1.ActivityRegressMainSubViewBase {
     constructor() {
-        super(...arguments), this.Ivt = void 0, this.Tvt = void 0, this.yvt = [], this.Pug = void 0, this.Aug = void 0, this.Dug = void 0, this.TDa = e => {
+        super(...arguments), this.Ivt = void 0, this.Tvt = void 0, this.yvt = [], this.Aug = void 0, this.Dug = void 0, this.Uug = void 0, this.TDa = e => {
             e === ActivityRegressDefine_1.RECALL_SCORE_ITEM_ID && this.R5e()
         }, this.Og = e => {
             var t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetCurLevelProgressData();
@@ -32,24 +32,24 @@ class RegressBpMainView extends ActivityRegressMainSubViewBase_1.ActivityRegress
         }, this.pqe = e => {
             e = this.yvt[e];
             this.Tvt?.ToggleCallBack(e, e.ChildViewName), (this.Tvt?.GetCurrentTabView())?.RefreshBtnClaimVisible(this.GetButton(7).RootUIComp), this.SequencePlayer?.StopSequenceByKey("Switch"), this.SequencePlayer?.PlaySequence("Switch")
-        }, this.ENf = () => {
-            UiManager_1.UiManager.OpenView("RegressBpBuyLevelView")
         }, this.INf = () => {
-            this.Tvt?.GetCurrentTabView()?.OnClickBtnClaimAll()
+            UiManager_1.UiManager.OpenView("RegressBpBuyLevelView")
         }, this.TNf = () => {
+            this.Tvt?.GetCurrentTabView()?.OnClickBtnClaimAll()
+        }, this.bNf = () => {
             ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetBpPayButtonRedDotChecked(), UiManager_1.UiManager.OpenView("RegressBpPayView", void 0, (e, t) => {
                 UiManager_1.UiManager.GetViewByName("ActivityRegressMainView")?.AddChildViewById(t)
             }), this.Og()
-        }, this.Uug = async (e, t, i, s) => {
-            e < t ? (await this.xug(i, 1), this.Og(), this.SequencePlayer?.PlaySequence("LevelUp"), await this.xug(0, s), UiManager_1.UiManager.OpenView("RegressBpLevelUpTipsView", {
+        }, this.xug = async (e, t, i, s) => {
+            e < t ? (await this.Bug(i, 1), this.Og(), this.SequencePlayer?.PlaySequence("LevelUp"), await this.Bug(0, s), UiManager_1.UiManager.OpenView("RegressBpLevelUpTipsView", {
                 PrevLevel: e,
                 CurLevel: t
-            })) : (await this.xug(i, s), this.Og())
-        }, this.Bug = e => {
+            })) : (await this.Bug(i, s), this.Og())
+        }, this.kug = e => {
             var t = this.GetSprite(4);
             t && t.SetFillAmount(e)
         }, this.tco = () => {
-            this.kug()
+            this.qug()
         }
     }
     OnRegisterComponent() {
@@ -65,25 +65,25 @@ class RegressBpMainView extends ActivityRegressMainSubViewBase_1.ActivityRegress
             [8, UE.UIButtonComponent],
             [9, UE.UIItem]
         ], this.BtnBindInfo = [
-            [5, this.ENf],
-            [7, this.INf],
-            [8, this.TNf]
+            [5, this.INf],
+            [7, this.TNf],
+            [8, this.bNf]
         ]
     }
     OnUpdate(e) {
         this.ZGe(), this.R5e()
     }
     async OnBeforeStartAsync() {
-        this.Ivt = new TabComponent_1.TabComponent(this.GetItem(0), this.fqe, this.pqe, this.GetItem(1)), this.Tvt = new TabViewComponent_1.TabViewComponent(this.GetItem(6)), this.yvt = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("RegressBpMainView"), await this.Ivt.RefreshTabItemAsync(this.CreateTabItemDataByLength(this.yvt.length)), this.Ivt.SelectToggleByIndex(0), this.Og(), this.Aug = (0, puerts_1.toManualReleaseDelegate)(this.Bug)
+        this.Ivt = new TabComponent_1.TabComponent(this.GetItem(0), this.fqe, this.pqe, this.GetItem(1)), this.Tvt = new TabViewComponent_1.TabViewComponent(this.GetItem(6)), this.yvt = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("RegressBpMainView"), await this.Ivt.RefreshTabItemAsync(this.CreateTabItemDataByLength(this.yvt.length)), this.Ivt.SelectToggleByIndex(0), this.Og(), this.Dug = (0, puerts_1.toManualReleaseDelegate)(this.kug)
     }
     OnBeforeShow() {
-        super.OnBeforeShow(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RegressBpExpAnim, this.Uug), this.Og(!0)
+        super.OnBeforeShow(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RegressBpExpAnim, this.xug), this.Og(!0)
     }
     OnBeforeHide() {
-        super.OnBeforeHide(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RegressBpExpAnim, this.Uug), this.kug()
+        super.OnBeforeHide(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RegressBpExpAnim, this.xug), this.qug()
     }
     OnBeforeDestroy() {
-        super.OnBeforeDestroy(), this.kug(), (0, puerts_1.releaseManualReleaseDelegate)(this.Bug)
+        super.OnBeforeDestroy(), this.qug(), (0, puerts_1.releaseManualReleaseDelegate)(this.kug)
     }
     ZGe() {
         var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetCurLevelProgressData();
@@ -103,13 +103,13 @@ class RegressBpMainView extends ActivityRegressMainSubViewBase_1.ActivityRegress
         }
         return s
     }
-    async xug(e, t) {
-        this.kug();
+    async Bug(e, t) {
+        this.qug();
         var i = this.GetSprite(4);
-        i && this.Aug && (i.SetFillAmount(e), this.Dug?.SetResult(), this.Dug = new CustomPromise_1.CustomPromise, this.Pug = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.Aug, e, t, EXP_BAR_ANIM_DURATION, 0, 12), this.Pug && this.Pug.OnCompleteCallBack.Bind(this.tco), this.Dug) && await this.Dug.Promise
+        i && this.Dug && (i.SetFillAmount(e), this.Uug?.SetResult(), this.Uug = new CustomPromise_1.CustomPromise, this.Aug = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.Dug, e, t, EXP_BAR_ANIM_DURATION, 0, 12), this.Aug && this.Aug.OnCompleteCallBack.Bind(this.tco), this.Uug) && await this.Uug.Promise
     }
-    kug() {
-        this.Dug && (this.Dug.SetResult(), this.Dug = void 0), this.Pug && this.Pug.IsValid() && this.Pug.Kill(), this.Pug = void 0
+    qug() {
+        this.Uug && (this.Uug.SetResult(), this.Uug = void 0), this.Aug && this.Aug.IsValid() && this.Aug.Kill(), this.Aug = void 0
     }
 }
 exports.RegressBpMainView = RegressBpMainView;

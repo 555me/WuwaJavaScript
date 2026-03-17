@@ -8,7 +8,8 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    LguiUtil_1 = require("../../Util/LguiUtil");
+    LguiUtil_1 = require("../../Util/LguiUtil"),
+    ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 class SubPackageDownLoadClearTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.uHe = () => {
@@ -16,7 +17,11 @@ class SubPackageDownLoadClearTipsView extends UiViewBase_1.UiViewBase {
         }, this.L3e = () => {
             ControllerHolder_1.ControllerHolder.SubPackageController.DeleteUnneededResource(!0), this.CloseMe()
         }, this.kqe = e => {
-            LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin, 1 === e)
+            1 === e ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(454)).FunctionMap.set(1, () => {
+                ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), this.GetExtendToggle(6).SetToggleState(0)
+            }), e.FunctionMap.set(2, () => {
+                LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin, !0)
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin, !1)
         }
     }
     OnRegisterComponent() {

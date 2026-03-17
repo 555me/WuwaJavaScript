@@ -17,7 +17,7 @@ const UE = require("ue"),
     FurnitureAtmosphereLevelItem_1 = require("./FurnitureAtmosphereLevelItem");
 class FurnitureAreaSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.weg = 0, this.mDf = 0, this.Aeg = new Map, this.lqe = void 0, this.Peg = void 0, this.Deg = void 0, this.Ueg = void 0, this.xeg = void 0, this.Beg = new Map, this.keg = new Map, this.$pt = void 0, this.qeg = new Map([
+        super(...arguments), this.Peg = 0, this.fDf = 0, this.Deg = new Map, this.lqe = void 0, this.Aeg = void 0, this.Ueg = void 0, this.xeg = void 0, this.Beg = void 0, this.keg = new Map, this.qeg = new Map, this.$pt = void 0, this.Oeg = new Map([
             [5, 106],
             [6, 104],
             [7, 102],
@@ -26,21 +26,21 @@ class FurnitureAreaSelectView extends UiViewBase_1.UiViewBase {
             [10, 105],
             [12, 107]
         ]), this.DA_ = e => {
-            var t, i = this.mDf;
-            i !== e && (t = this.keg.get(i), (i = this.Aeg.get(i)) && (i.IsSelected = !1), t && t.RefreshToggleState(), i = this.keg.get(e), (t = this.Aeg.get(e)) && (t.IsSelected = !0, t.RedDotShowState) && (ControllerHolder_1.ControllerHolder.FurnitureController.SetFurnitureAreaRedDotAsRead(e), t.RedDotShowState = !1), i && t && (i.RefreshToggleState(), i.RefreshRedDot(), 1 === (i = t.FloorId) ? this.RefreshFirstFloorRedDot() : 2 === i && this.RefreshSecondFloorRedDot()), this.Geg(e), this.RefreshDetail(), this.PlayDetailSwitchAnimation())
+            var t, i = this.fDf;
+            i !== e && (t = this.qeg.get(i), (i = this.Deg.get(i)) && (i.IsSelected = !1), t && t.RefreshToggleState(), i = this.qeg.get(e), (t = this.Deg.get(e)) && (t.IsSelected = !0, t.RedDotShowState) && (ControllerHolder_1.ControllerHolder.FurnitureController.SetFurnitureAreaRedDotAsRead(e), t.RedDotShowState = !1), i && t && (i.RefreshToggleState(), i.RefreshRedDot(), 1 === (i = t.FloorId) ? this.RefreshFirstFloorRedDot() : 2 === i && this.RefreshSecondFloorRedDot()), this.Feg(e), this.RefreshDetail(), this.PlayDetailSwitchAnimation())
         }, this.lPe = () => {
             this.CloseMe()
         }, this.xco = () => {
             var e;
-            ModelManager_1.ModelManager.FurnitureModel.GetAreaIsUnlock(this.mDf) && (e = {
+            ModelManager_1.ModelManager.FurnitureModel.GetAreaIsUnlock(this.fDf) && (e = {
                 MapId: ModelManager_1.ModelManager.FurnitureModel.MapId,
-                ToSelectAreaId: this.mDf
+                ToSelectAreaId: this.fDf
             }, UiManager_1.UiManager.OpenView("FurnitureDesignView", e))
         }, this.zxl = () => {
             ControllerHolder_1.ControllerHolder.FurnitureController.OpenFurnitureShopViewAsync()
-        }, this.Bfg = () => {
+        }, this.kfg = () => {
             UiManager_1.UiManager.OpenView("FurnitureHandBookView")
-        }, this.zLg = () => {
+        }, this.mwg = () => {
             UiManager_1.UiManager.OpenView("Spring26AtmosphereLevelView")
         }
     }
@@ -79,53 +79,53 @@ class FurnitureAreaSelectView extends UiViewBase_1.UiViewBase {
         ], this.BtnBindInfo = [
             [21, this.xco],
             [24, this.zxl],
-            [26, this.Bfg]
+            [26, this.kfg]
         ]
     }
     async OnBeforeStartAsync() {
         var e, t, i = [];
-        this.Deg = new FurnitureAtmosphereLevelItem_1.FurnitureAtmosphereLevelItem, i.push(this.Deg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
-        for ([e, t] of this.qeg) {
+        this.Ueg = new FurnitureAtmosphereLevelItem_1.FurnitureAtmosphereLevelItem, i.push(this.Ueg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
+        for ([e, t] of this.Oeg) {
             var r = new FurnitureAreaSelectItem_1.FurnitureAreaSelectItem;
-            i.push(r.CreateThenShowByActorAsync(this.GetItem(e).GetOwner())), this.keg.set(t, r)
+            i.push(r.CreateThenShowByActorAsync(this.GetItem(e).GetOwner())), this.qeg.set(t, r)
         }
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Ueg = new FurnitureAreaFinishTipItem_1.FurnitureAreaFinishTipItem, this.xeg = new FurnitureAreaLockTipItem_1.FurnitureAreaLockTipItem, i.push(this.Ueg.CreateThenShowByActorAsync(this.GetItem(22).GetOwner())), i.push(this.xeg.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())), await Promise.all(i), this.xeg?.Refresh("DIY_RegionDesc_Locked_Tip", this.zLg), this.Ueg.Refresh("DIY_DecComplete_Content"), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.xeg = new FurnitureAreaFinishTipItem_1.FurnitureAreaFinishTipItem, this.Beg = new FurnitureAreaLockTipItem_1.FurnitureAreaLockTipItem, i.push(this.xeg.CreateThenShowByActorAsync(this.GetItem(22).GetOwner())), i.push(this.Beg.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())), await Promise.all(i), this.Beg?.Refresh("DIY_RegionDesc_Locked_Tip", this.mwg), this.xeg.Refresh("DIY_DecComplete_Content"), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnStart() {
         let e = this.OpenParam;
-        e = e || 101, this.Geg(e), ControllerHolder_1.ControllerHolder.FurnitureController.SetFurnitureAreaRedDotAsRead(e);
-        var t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.mDf);
+        e = e || 101, this.Feg(e), ControllerHolder_1.ControllerHolder.FurnitureController.SetFurnitureAreaRedDotAsRead(e);
+        var t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.fDf);
         if (t) {
-            this.Feg(t.Floor), this.lqe?.SetCloseCallBack(this.lPe), this.Beg.set(1, this.GetExtendToggle(2)), this.Beg.set(2, this.GetExtendToggle(3));
-            for (const [i, r] of this.Beg) r.OnStateChange.Add(e => {
-                1 === e && this.Neg(i)
+            this.Neg(t.Floor), this.lqe?.SetCloseCallBack(this.lPe), this.keg.set(1, this.GetExtendToggle(2)), this.keg.set(2, this.GetExtendToggle(3));
+            for (const [i, r] of this.keg) r.OnStateChange.Add(e => {
+                1 === e && this.Veg(i)
             });
             this.RefreshFloorToggleState(), this.RefreshFloorAreaRootItemShowState()
         }
     }
     OnBeforeShow() {
-        this.A7g(), this.$_g(), this.RefreshAreaItem(), this.J1l(), this.RefreshDetail(), this.RefreshButton(), this.RefreshFloorRedDot()
+        this.Yjg(), this.W_g(), this.RefreshAreaItem(), this.J1l(), this.RefreshDetail(), this.RefreshButton(), this.RefreshFloorRedDot()
+    }
+    Neg(e) {
+        this.Peg = e
     }
     Feg(e) {
-        this.weg = e
+        this.fDf = e
     }
-    Geg(e) {
-        this.mDf = e
-    }
-    A7g() {
-        for (const t of this.keg.keys()) {
-            var e = this.Veg(t);
-            e && this.Aeg.set(t, e)
+    Yjg() {
+        for (const t of this.qeg.keys()) {
+            var e = this.Heg(t);
+            e && this.Deg.set(t, e)
         }
     }
-    $_g() {
+    W_g() {
         var e = ModelManager_1.ModelManager.FurnitureModel.GetAtmosphereLevelData();
-        e && (this.Peg = e)
+        e && (this.Aeg = e)
     }
-    Veg(e) {
+    Heg(e) {
         var t, i, r, s, h = ModelManager_1.ModelManager.FurnitureModel,
             a = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(e);
-        if (a) return t = h.GetAreaIsUnlock(e), i = this.mDf === e, r = h.GetAreaPlacedSlotCount(e), s = a.MaxSlotCount, h = h.CheckFurnitureAreaRedDot(e), {
+        if (a) return t = h.GetAreaIsUnlock(e), i = this.fDf === e, r = h.GetAreaPlacedSlotCount(e), s = a.MaxSlotCount, h = h.CheckFurnitureAreaRedDot(e), {
             AreaId: e,
             FloorId: a.Floor,
             AreaName: a.AreaName,
@@ -140,26 +140,26 @@ class FurnitureAreaSelectView extends UiViewBase_1.UiViewBase {
         }
     }
     RefreshAreaItem() {
-        for (var [e, t] of this.keg) {
-            e = this.Aeg.get(e);
+        for (var [e, t] of this.qeg) {
+            e = this.Deg.get(e);
             e && t.Refresh(e)
         }
     }
     RefreshFloorToggleState() {
-        for (var [e, t] of this.Beg) t.SetToggleState(e === this.weg ? 1 : 0)
+        for (var [e, t] of this.keg) t.SetToggleState(e === this.Peg ? 1 : 0)
     }
     RefreshFloorAreaRootItemShowState() {
-        this.GetItem(4).SetUIActive(1 === this.weg), this.GetItem(11).SetUIActive(2 === this.weg)
+        this.GetItem(4).SetUIActive(1 === this.Peg), this.GetItem(11).SetUIActive(2 === this.Peg)
     }
     RefreshDetail() {
-        var e, t, i, r, s, h, a = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.mDf);
-        a && (i = (r = ModelManager_1.ModelManager.FurnitureModel).GetAreaIsUnlock(this.mDf), this.GetItem(17).SetUIActive(!i), this.GetItem(16).SetUIActive(i), this.GetItem(23).SetUIActive(!i), this.GetButton(21).RootUIComp.SetUIActive(i), e = this.GetSprite(14), t = this.GetSprite(13), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), a.AreaName), i ? (e.SetUIActive(!0), t.SetUIActive(!1), this.SetSpriteByPath(a.AreaFinishedSmallIcon, e, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), a.AreaDescription), i = r.GetAreaAtmosphere(this.mDf), this.GetText(18).SetText(i.toString()), i = r.GetAreaPlacedSlotCount(this.mDf), s = (r = a.MaxSlotCount) <= i, (h = this.GetText(19)).SetChangeColor(s, h.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(h, "DIY_RegionAtmosphere_Content_1", i, r), this.GetItem(22).SetUIActive(s)) : (e.SetUIActive(!1), t.SetUIActive(!0), this.SetSpriteByPath(a.AreaUnFinishedSmallIcon, t, !1), this.GetItem(22).SetUIActive(!1)))
+        var e, t, i, r, s, h, a = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.fDf);
+        a && (i = (r = ModelManager_1.ModelManager.FurnitureModel).GetAreaIsUnlock(this.fDf), this.GetItem(17).SetUIActive(!i), this.GetItem(16).SetUIActive(i), this.GetItem(23).SetUIActive(!i), this.GetButton(21).RootUIComp.SetUIActive(i), e = this.GetSprite(14), t = this.GetSprite(13), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), a.AreaName), i ? (e.SetUIActive(!0), t.SetUIActive(!1), this.SetSpriteByPath(a.AreaFinishedSmallIcon, e, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), a.AreaDescription), i = r.GetAreaAtmosphere(this.fDf), this.GetText(18).SetText(i.toString()), i = r.GetAreaPlacedSlotCount(this.fDf), s = (r = a.MaxSlotCount) <= i, (h = this.GetText(19)).SetChangeColor(s, h.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(h, "DIY_RegionAtmosphere_Content_1", i, r), this.GetItem(22).SetUIActive(s)) : (e.SetUIActive(!1), t.SetUIActive(!0), this.SetSpriteByPath(a.AreaUnFinishedSmallIcon, t, !1), this.GetItem(22).SetUIActive(!1)))
     }
     PlayDetailSwitchAnimation() {
         this.$pt?.PlayOrReplaySequenceByName("Switch01")
     }
     J1l() {
-        this.Peg && this.Deg?.Refresh(this.Peg)
+        this.Aeg && this.Ueg?.Refresh(this.Aeg)
     }
     RefreshButton() {
         var e = ModelManager_1.ModelManager.FurnitureModel,
@@ -180,11 +180,11 @@ class FurnitureAreaSelectView extends UiViewBase_1.UiViewBase {
     RefreshFloorRedDot() {
         this.RefreshFirstFloorRedDot(), this.RefreshSecondFloorRedDot()
     }
-    Neg(e) {
-        var t = this.weg;
-        t !== e && ((t = this.Beg.get(t)) && t.SetToggleState(0), (t = this.Beg.get(e)) && t.SetToggleState(1), this.Feg(e), this.RefreshFloorAreaRootItemShowState(), this.dBg())
+    Veg(e) {
+        var t = this.Peg;
+        t !== e && ((t = this.keg.get(t)) && t.SetToggleState(0), (t = this.keg.get(e)) && t.SetToggleState(1), this.Neg(e), this.RefreshFloorAreaRootItemShowState(), this.iBg())
     }
-    dBg() {
+    iBg() {
         this.$pt?.PlayOrReplaySequenceByName("Switch")
     }
 }

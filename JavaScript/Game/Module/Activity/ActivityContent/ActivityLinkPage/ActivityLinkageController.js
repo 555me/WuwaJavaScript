@@ -28,8 +28,8 @@ class ActivityLinkageController extends ActivityControllerBase_1.ActivityControl
     }
     static RequestReward(t) {
         var e = new Protocol_1.Aki.Protocol.Sn1;
-        e.w6n = this.LOe, e.In1 = t, Net_1.Net.Call(16189, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23612) : (e = this.GetActivityLinkageData()) && e.ReceiveReward(t))
+        e.w6n = this.LOe, e.In1 = t, Net_1.Net.Call(19037, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25497) : (e = this.GetActivityLinkageData()) && e.ReceiveReward(t))
         })
     }
 }(exports.ActivityLinkageController = ActivityLinkageController).LOe = 0;

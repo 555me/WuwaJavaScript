@@ -17,6 +17,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
+    ServerStorageUtil_1 = require("../../ServerStorage/ServerStorageUtil"),
     UiControllerBase_1 = require("../../Ui/Base/UiControllerBase"),
     InputManager_1 = require("../../Ui/Input/InputManager"),
     UiManager_1 = require("../../Ui/UiManager"),
@@ -35,20 +36,20 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
         return InputManager_1.InputManager.RegisterOpenViewFunc("AdventureGuideView", AdventureGuideController.OpenGuideView), !0
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveMapMark, this.X5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMapMark, this.OnTrackMapMark), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.$5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOnlineWorld, this.i_f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.i_f)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveMapMark, this.X5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMapMark, this.OnTrackMapMark), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.p5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOnlineWorld, this.C_f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.C_f)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveMapMark, this.X5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMapMark, this.OnTrackMapMark), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOnlineWorld, this.i_f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.i_f)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveMapMark, this.X5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMapMark, this.OnTrackMapMark), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.p5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOnlineWorld, this.C_f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.C_f)
     }
     static EmitRedDotFirstAwardEvent(e) {
         var r = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(e);
         r && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotSilentFirstAwardCategory, r.Conf.Secondary), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotSilentFirstAwardResult, e)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(27890, this.Y5e), Net_1.Net.Register(20611, this.J5e), Net_1.Net.Register(20928, this.Jcm), Net_1.Net.Register(19545, this.Z5e), Net_1.Net.Register(28811, this.eVe), Net_1.Net.Register(27392, this.tVe), Net_1.Net.Register(26338, this.Wkl)
+        Net_1.Net.Register(26034, this.Y5e), Net_1.Net.Register(20925, this.J5e), Net_1.Net.Register(20350, this.Jcm), Net_1.Net.Register(22851, this.Z5e), Net_1.Net.Register(25945, this.eVe), Net_1.Net.Register(19775, this.tVe), Net_1.Net.Register(28073, this.Wkl)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(27890), Net_1.Net.UnRegister(20611), Net_1.Net.UnRegister(20928), Net_1.Net.UnRegister(19545), Net_1.Net.UnRegister(28811), Net_1.Net.UnRegister(27392), Net_1.Net.UnRegister(26338)
+        Net_1.Net.UnRegister(26034), Net_1.Net.UnRegister(20925), Net_1.Net.UnRegister(20350), Net_1.Net.UnRegister(22851), Net_1.Net.UnRegister(25945), Net_1.Net.UnRegister(19775), Net_1.Net.UnRegister(28073)
     }
     static OnAddOpenViewCheckFunction() {
         UiManager_1.UiManager.AddOpenViewCheckFunction("AdventureGuideView", AdventureGuideController.iVe, "AdventureGuideController.CanOpenView")
@@ -70,7 +71,7 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
             e = Protocol_1.Aki.Protocol.J$n.create({
                 W5n: e
             }),
-            e = await Net_1.Net.CallAsync(26291, e);
+            e = await Net_1.Net.CallAsync(26853, e);
         AdventureGuideController.oVe(e)
     }
     static rVe(e, r) {
@@ -81,24 +82,24 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
             r = Protocol_1.Aki.Protocol.V$n.create({
                 W5n: r
             });
-        Net_1.Net.Call(22769, r, AdventureGuideController.nVe)
+        Net_1.Net.Call(23264, r, AdventureGuideController.nVe)
     }
     static async RequestMultiForAdventureReward(e) {
         e = Protocol_1.Aki.Protocol.f8u.create({
             s5n: e
-        }), e = await Net_1.Net.CallAsync(26315, e);
+        }), e = await Net_1.Net.CallAsync(24292, e);
         AdventureGuideController.U8u(e)
     }
     static async GetDetectionLabelInfoRequest() {
         var e = Protocol_1.Aki.Protocol.DXn.create({}),
-            e = await Net_1.Net.CallAsync(29873, e);
+            e = await Net_1.Net.CallAsync(18984, e);
         AdventureGuideController.aVe(e)
     }
     static RequestForDetection(e, r, t) {
         this.HardCode(e, t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AdventureGuide", 5, "发送探测请求到后端 DetectionRequest", ["type", Protocol_1.Aki.Protocol.r8n[e]], ["confId", t]), e = Protocol_1.Aki.Protocol.jcm.create({
             h5n: e,
             o8n: t
-        }), Net_1.Net.Call(21106, e, AdventureGuideController.hVe))
+        }), Net_1.Net.Call(19342, e, AdventureGuideController.hVe))
     }
     static HardCode(e, r) {
         return AdventureGuideController.StopTrackCurDetectingDungeon(), AdventureGuideController.StopTrackCurDetectingMonster(), AdventureGuideController.StopTrackCurDetectingSilentArea(), !1
@@ -114,42 +115,42 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
         var e = ModelManager_1.ModelManager.AdventureGuideModel.GetDetectingMonsterMarkId();
         e && this.rVe(7, e), ModelManager_1.ModelManager.AdventureGuideModel.GetIsFromManualDetect() && ModelManager_1.ModelManager.AdventureGuideModel.CleanCurTrackingMonster()
     }
-    static NAg(e) {
+    static QAg(e) {
         let r = MAX_INT32_NUMBER,
             t = void 0,
             o = void 0;
         var n, a = ModelManager_1.ModelManager.AdventureGuideModel.GetMonsterPendingList(),
             i = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        for (const l of a.values()) i === l.MapId && (n = {
-            X: l.PositionX,
-            Y: l.PositionY,
-            Z: l.PositionZ
-        }, n = Vector_1.Vector.Create(n), (n = Vector_1.Vector.Dist(e, n)) < r) && (r = n, t = l.Id);
+        for (const d of a.values()) i === d.MapId && (n = {
+            X: d.PositionX,
+            Y: d.PositionY,
+            Z: d.PositionZ
+        }, n = Vector_1.Vector.Create(n), (n = Vector_1.Vector.Dist(e, n)) < r) && (r = n, t = d.Id);
         if (t) o = i;
         else
             for (const _ of a.values())
                 if (i !== _.MapId) {
-                    var d = {
+                    var l = {
                             X: _.PositionX,
                             Y: _.PositionY,
                             Z: _.PositionZ
                         },
-                        d = Vector_1.Vector.Create(d),
-                        d = Vector_1.Vector.Dist(e, d);
-                    r = d, t = _.Id, o = _.MapId, ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0);
+                        l = Vector_1.Vector.Create(l),
+                        l = Vector_1.Vector.Dist(e, l);
+                    r = l, t = _.Id, o = _.MapId, ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0);
                     break
                 } return {
             TargetId: t,
             TargetMapId: o
         }
     }
-    static VAg(e, r) {
+    static KAg(e, r) {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "尝试追踪下一个距离最近的怪物", ["探测材料Id", e]), e !== ModelManager_1.ModelManager.AdventureGuideModel.GetPendingMonsterConfId()) Log_1.Log.CheckWarn() && Log_1.Log.Warn("AdventureGuide", 5, "pending列表与探测材料目标不一致");
         else {
             var {
                 TargetId: r,
                 TargetMapId: t
-            } = this.NAg(r);
+            } = this.QAg(r);
             if (void 0 !== r) {
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "找到距离最近的怪物发起探测", ["材料探测Id", e], ["实体id", r], ["地图id", t]);
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r, t);
@@ -166,17 +167,17 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "尝试追踪下一个距离最近的怪物", ["探测Id", e]), e !== ModelManager_1.ModelManager.AdventureGuideModel.GetPendingMonsterConfId() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AdventureGuide", 5, "pending列表与探测目标不一致") : ({
             TargetId: r,
             TargetMapId: t
-        } = this.NAg(r), void 0 !== r ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "找到距离最近的怪物发起探测", ["探测Id", e], ["实体id", r], ["地图id", t]), this.Zcm(r, e, Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "没有找到距离最近怪物，结束探测", ["探测Id", e]), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotFindTarget"), this.StopTrackCurDetectingMonster(), this.CancelDetectingRequest()))
+        } = this.QAg(r), void 0 !== r ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "找到距离最近的怪物发起探测", ["探测Id", e], ["实体id", r], ["地图id", t]), this.Zcm(r, e, Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "没有找到距离最近怪物，结束探测", ["探测Id", e]), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotFindTarget"), this.StopTrackCurDetectingMonster(), this.CancelDetectingRequest()))
     }
     static CancelDetectingRequest() {
         var e = Protocol_1.Aki.Protocol.jcm.create();
-        e.o8n = 0, Net_1.Net.Call(21106, e, () => {})
+        e.o8n = 0, Net_1.Net.Call(19342, e, () => {})
     }
     static NormalMonsterManualInfoRequest(e) {
         e = Protocol_1.Aki.Protocol.LXn.create({
             o8n: e
         });
-        Net_1.Net.Call(24235, e, AdventureGuideController.cVe)
+        Net_1.Net.Call(21422, e, AdventureGuideController.cVe)
     }
     static StopTrackCurDetectingDungeon() {
         var e = ModelManager_1.ModelManager.AdventureGuideModel.GetDetectingDungeonMarkId();
@@ -207,8 +208,8 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestSilentFirstAward(o, n) {
         var e = Protocol_1.Aki.Protocol.Z$n.create();
-        e.s5n = o, Net_1.Net.Call(19734, e, e => {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27589);
+        e.s5n = o, Net_1.Net.Call(28029, e, e => {
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24131);
             else {
                 var r = [];
                 for (const t of ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDropShowInfo(n).entries()) r.push([{
@@ -238,10 +239,10 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
         e = Protocol_1.Aki.Protocol.W$n.create({
             h8n: e
         });
-        Net_1.Net.Call(18437, e, AdventureGuideController.gVe)
+        Net_1.Net.Call(24130, e, AdventureGuideController.gVe)
     }
     static edm(e) {
-        ModelManager_1.ModelManager.AdventureGuideModel.DeletePendingMonsterList(e), 0 === ModelManager_1.ModelManager.AdventureGuideModel.GetMonsterPendingList().size ? ModelManager_1.ModelManager.AdventureGuideModel.GetIsMaterialDetect() ? (this.StopTrackCurDetectingMonster(), ModelManager_1.ModelManager.AdventureGuideModel.SetIsMaterialDetect(!1), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!1), this.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_Material, [], ModelManager_1.ModelManager.AdventureGuideModel.GetPendingMonsterConfId())) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MonsterDetection_TodayOver"), AdventureGuideController.StopTrackCurDetectingMonster(), AdventureGuideController.CancelDetectingRequest()) : e === ModelManager_1.ModelManager.AdventureGuideModel.GetDetectingMonsterId() && (ModelManager_1.ModelManager.AdventureGuideModel.GetIsMaterialDetect() ? AdventureGuideController.VAg(ModelManager_1.ModelManager.AdventureGuideModel.GetPendingMonsterConfId(), AdventureGuideController.lVe()) : AdventureGuideController._Ve(ModelManager_1.ModelManager.AdventureGuideModel.GetPendingMonsterConfId(), AdventureGuideController.lVe()))
+        ModelManager_1.ModelManager.AdventureGuideModel.DeletePendingMonsterList(e), 0 === ModelManager_1.ModelManager.AdventureGuideModel.GetMonsterPendingList().size ? ModelManager_1.ModelManager.AdventureGuideModel.GetIsMaterialDetect() ? (this.StopTrackCurDetectingMonster(), ModelManager_1.ModelManager.AdventureGuideModel.SetIsMaterialDetect(!1), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!1), this.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_Material, [], ModelManager_1.ModelManager.AdventureGuideModel.GetPendingMonsterConfId())) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MonsterDetection_TodayOver"), AdventureGuideController.StopTrackCurDetectingMonster(), AdventureGuideController.CancelDetectingRequest()) : e === ModelManager_1.ModelManager.AdventureGuideModel.GetDetectingMonsterId() && (ModelManager_1.ModelManager.AdventureGuideModel.GetIsMaterialDetect() ? AdventureGuideController.KAg(ModelManager_1.ModelManager.AdventureGuideModel.GetPendingMonsterConfId(), AdventureGuideController.lVe()) : AdventureGuideController._Ve(ModelManager_1.ModelManager.AdventureGuideModel.GetPendingMonsterConfId(), AdventureGuideController.lVe()))
     }
     static GetValidMonsterEntityIdsOfDetectConf(e) {
         const r = ModelManager_1.ModelManager.AdventureGuideModel.GetAllCulledMonsters();
@@ -304,7 +305,7 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
         return void 0 === e && void 0 === r ? ModelManager_1.ModelManager.AdventureGuideModel.GetShowSilentAreasList(t) : void 0 !== e ? ModelManager_1.ModelManager.AdventureGuideModel.GetShowSilentAreasList(t, e) : void 0 !== r && ModelManager_1.ModelManager.AdventureGuideModel.GetShowSilentAreasList(t, void 0, r), t
     }
     static RecordAdventureNewSoundAreaTabClick() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RedDotAdventureNewSoundAreaTabLastUpdateTime, TimeUtil_1.TimeUtil.GetServerTimeStamp()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotNewSoundAreaTabUpdate)
+        ModelManager_1.ModelManager.AdventureGuideModel.SetRedDotAdventureNewSoundAreaTabLastUpdateTime(TimeUtil_1.TimeUtil.GetServerTimeStamp()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotNewSoundAreaTabUpdate)
     }
     static CheckIsAdventureGuideHasRedDot() {
         return AdventureGuideController.CheckCanGetTaskAward() || AdventureGuideController.CheckCanGetFirstAward() || AdventureGuideController.CheckCanGetDailyActivityAward()
@@ -338,8 +339,8 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
     }
     static async RequestLevelPlayVarAsync(e, r) {
         var t = Protocol_1.Aki.Protocol.Gp_.create(),
-            t = (t.r6n = e, t._ps = r, await Net_1.Net.CallAsync(22459, t));
-        t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21222) : ModelManager_1.ModelManager.AdventureGuideModel.UpdateNightMareMsg(e, r, t.hEs))
+            t = (t.r6n = e, t._ps = r, await Net_1.Net.CallAsync(15480, t));
+        t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 24922) : ModelManager_1.ModelManager.AdventureGuideModel.UpdateNightMareMsg(e, r, t.hEs))
     }
     static HandlePreOpenDetectionByPreOpenId(e) {
         var r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetPreOpenDetectionConfById(e);
@@ -379,9 +380,9 @@ class AdventureGuideController extends UiControllerBase_1.UiControllerBase {
         if (o)
             if (ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckAdventureTeleportHaveSubPackage(o)) {
                 var t = {
-                        _Jf: e
+                        uJf: e
                     },
-                    n = (ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.uJf = t, []);
+                    n = (ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.cJf = t, []);
                 for (const a of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems()) n.push(a.GetConfigId);
                 ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(o, n, 0, 0)
             } else Log_1.Log.CheckInfo() && Log_1.Log.Info("AdventureGuide", 5, "回流预开放位面副本对应地块资源缺失，需要下载", ["gachaRoleDevelopInsid", e], ["instanceId", o]);
@@ -408,11 +409,16 @@ exports.AdventureGuideController = AdventureGuideController, (_a = AdventureGuid
     })) : UiManager_1.UiManager.OpenView("AdventureGuideView", o, t))
 }, AdventureGuideController.Q5e = () => {
     ModelManager_1.ModelManager.AdventureGuideModel.InitDetectionData()
-}, AdventureGuideController.$5e = () => {
-    ModelManager_1.ModelManager.AdventureGuideModel.DetectionRedDotRecord = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DetectionRedDotRecord) ?? new Map, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventureManualUpdate), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForAdventureManual()
+}, AdventureGuideController.p5a = () => {
+    ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.AdventrueShipTowerSeason, 15), ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.AdventrueTower, 17), ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.AdventrueWeeklyRogue, 16);
+    var e = ModelManager_1.ModelManager.ServerStorageModel.Get(19),
+        r = (ModelManager_1.ModelManager.AdventureGuideModel.DetectionRedDotCache = e, LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DetectionRedDotRecord));
+    if (r)
+        for (var [t, o] of r) o && e.Add(t);
+    ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForAdventureManual()
 }, AdventureGuideController.RQe = (e, r) => {
     10081 !== e && 10055 !== e || !r || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
-}, AdventureGuideController.i_f = () => {
+}, AdventureGuideController.C_f = () => {
     _a.StopTrackCurDetectingDungeon(), _a.StopTrackCurDetectingMonster(), _a.StopTrackCurDetectingSilentArea()
 }, AdventureGuideController.Y5e = e => {
     for (const r of e.NMs) {
@@ -427,14 +433,14 @@ exports.AdventureGuideController = AdventureGuideController, (_a = AdventureGuid
 }, AdventureGuideController.Wkl = e => {
     void 0 !== e && (ModelManager_1.ModelManager.AdventureGuideModel.FullUpdateDetectionPreOpenData(1, e.wE_), ModelManager_1.ModelManager.AdventureGuideModel.FullUpdateDetectionPreOpenData(0, e.LE_))
 }, AdventureGuideController.nVe = e => {}, AdventureGuideController.U8u = e => {
-    e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 23302) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("AdventureGuide", 5, "拾音辑录任务领奖返回", ["ids", e.s5n]), e.s5n.forEach(e => {
+    e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17311) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("AdventureGuide", 5, "拾音辑录任务领奖返回", ["ids", e.s5n]), e.s5n.forEach(e => {
         ModelManager_1.ModelManager.AdventureGuideModel.GetTaskRecordById(e).Status = Protocol_1.Aki.Protocol.Aks.Proto_Received
     }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureTaskStateChange, e.s5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("AdventureGuide", 5, "拾音辑录任务领奖红点刷新", ["id", e.s5n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventureManualUpdate))
 }, AdventureGuideController.aVe = e => {
     for (const r of e?.QMs?.WMs) ModelManager_1.ModelManager.AdventureGuideModel?.GuideTypeUnLockMap.set(r, !0);
     for (const t of e?.QMs?.KMs) ModelManager_1.ModelManager.AdventureGuideModel?.TypeUnLockMap.set(t, !0)
 }, AdventureGuideController.hVe = e => {
-    if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "收到探测请求响应消息 GetDetectionTargetResponse"), e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16304);
+    if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "收到探测请求响应消息 GetDetectionTargetResponse"), e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 23816);
     else if (e.Qcm.length <= 0) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotFindTarget");
     else {
         var r = AdventureGuideController.lVe();
@@ -443,7 +449,7 @@ exports.AdventureGuideController = AdventureGuideController, (_a = AdventureGuid
                 ModelManager_1.ModelManager.AdventureGuideModel.UpdatePendingMonsterList(e.Qcm, e.o8n), AdventureGuideController._Ve(e.o8n, r);
                 break;
             case Protocol_1.Aki.Protocol.r8n.Proto_Material:
-                ModelManager_1.ModelManager.AdventureGuideModel.UpdatePendingMonsterList(e.Qcm, e.o8n, !0), AdventureGuideController.VAg(e.o8n, r);
+                ModelManager_1.ModelManager.AdventureGuideModel.UpdatePendingMonsterList(e.Qcm, e.o8n, !0), AdventureGuideController.KAg(e.o8n, r);
                 break;
             case Protocol_1.Aki.Protocol.r8n.sxu:
                 ModelManager_1.ModelManager.AdventureGuideModel.UpdatePendingDungeonList(e.Qcm, e.o8n), AdventureGuideController.dVe(e.o8n, r);
@@ -453,7 +459,7 @@ exports.AdventureGuideController = AdventureGuideController, (_a = AdventureGuid
         }
     }
 }, AdventureGuideController.cVe = e => {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 64, "普通怪物探测面板信息 DetectionResponse"), e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16331), 0 !== e.FMs.length && ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingMonsterRefreshTime(e.FMs[0].o8n, e.FMs[0].qMs)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 64, "普通怪物探测面板信息 DetectionResponse"), e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16076), 0 !== e.FMs.length && ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingMonsterRefreshTime(e.FMs[0].o8n, e.FMs[0].qMs)
 }, AdventureGuideController.Z5e = e => {
     e && (ModelManager_1.ModelManager.AdventureGuideModel.UpdateSilentFirstAwards(e.s5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotSilentFirstAward), AdventureGuideController.EmitRedDotFirstAwardEvent(e.s5n))
 }, AdventureGuideController.eVe = e => {
@@ -465,7 +471,7 @@ exports.AdventureGuideController = AdventureGuideController, (_a = AdventureGuid
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
     }
 }, AdventureGuideController.gVe = e => {
-    e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29220) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChapterRewardReceived, e.h8n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventureManualUpdate))
+    e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 24433) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChapterRewardReceived, e.h8n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventureManualUpdate))
 }, AdventureGuideController.Jcm = e => {
     e.x9n === Protocol_1.Aki.Protocol.jzm.aWn && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MonsterDetection_MonsterHide"), AdventureGuideController.edm(e.F4n)
 }, AdventureGuideController.sN_ = new Set([19, 6, 29]), AdventureGuideController.Zcm = (r, t, e) => {
@@ -482,21 +488,21 @@ exports.AdventureGuideController = AdventureGuideController, (_a = AdventureGuid
                 if (AdventureGuideController.mVe(M, i.Conf.MarkId, !0)) {
                     e = !0, a = M;
                     break
-                } var d = 7 === (a = e ? a : 7);
-            n = AdventureGuideController.MVe(o, i.Conf.MarkId, e, a, d), ModelManager_1.ModelManager.AdventureGuideModel.SetCurDetectingMonsterMarkId(n), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingMonsterId(r)
+                } var l = 7 === (a = e ? a : 7);
+            n = AdventureGuideController.MVe(o, i.Conf.MarkId, e, a, l), ModelManager_1.ModelManager.AdventureGuideModel.SetCurDetectingMonsterMarkId(n), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingMonsterId(r)
         }
         break;
         case Protocol_1.Aki.Protocol.r8n.sxu:
             ModelManager_1.ModelManager.AdventureGuideModel.GetCurDetectingDungeonConfId() !== t && ModelManager_1.ModelManager.AdventureGuideModel.SetCurDetectingDungeonConfId(t), o = ModelManager_1.ModelManager.AdventureGuideModel.GetDungeonPendingList().get(r);
-            d = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(t), d = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(d.Conf.DungeonId);
-            AdventureGuideController.mVe(6, d.MarkId) && (a = 6, n = AdventureGuideController.MVe(o, d.MarkId, !0, a, !1), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingDungeonMarkId(n), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingDungeonId(r));
+            l = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(t), l = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(l.Conf.DungeonId);
+            AdventureGuideController.mVe(6, l.MarkId) && (a = 6, n = AdventureGuideController.MVe(o, l.MarkId, !0, a, !1), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingDungeonMarkId(n), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingDungeonId(r));
             break;
         case Protocol_1.Aki.Protocol.r8n.Proto_SilentArea:
             ModelManager_1.ModelManager.AdventureGuideModel.GetCurDetectingSilentAreaConfId() !== t && ModelManager_1.ModelManager.AdventureGuideModel.SetCurDetectingSilentAreaConfId(t), o = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaPendingList().get(r);
-            var d = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(t),
-                l = MapMarkByMarkId_1.configMapMarkByMarkId.GetConfig(d.Conf.MarkId),
-                _ = AdventureGuideController.mVe(l?.ObjectType, d.Conf.MarkId);
-            a = _ ? l.ObjectType : 7, n = AdventureGuideController.MVe(o, d.Conf.MarkId, _, a, !_), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingSilentAreaMarkId(n, a), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingSilentAreaId(r)
+            var l = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(t),
+                d = MapMarkByMarkId_1.configMapMarkByMarkId.GetConfig(l.Conf.MarkId),
+                _ = AdventureGuideController.mVe(d?.ObjectType, l.Conf.MarkId);
+            a = _ ? d.ObjectType : 7, n = AdventureGuideController.MVe(o, l.Conf.MarkId, _, a, !_), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingSilentAreaMarkId(n, a), ModelManager_1.ModelManager.AdventureGuideModel.SetDetectingSilentAreaId(r)
     }
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DetectSuccess, t, e), ModelManager_1.ModelManager.AdventureGuideModel.GetIsFromManualDetect() && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!1), e = {
         MarkId: n,

@@ -104,7 +104,7 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
         return this.vtd = this.Lo.HitLogicType.Type === IComponent_1.EHitLogicType.ChangeByPartHit, this.vtd && (this.Std = [], this.Mtd = [], this.ytd = !0, this.ptd = new Map), !0
     }
     OnStart() {
-        if (this.Hte = this.Entity.GetComponent(214), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1;
+        if (this.Hte = this.Entity.GetComponent(215), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1;
         if (this.Jun = this.Entity.GetComponent(165), this.Jun.RegisterComponent(this, this.Lo), this._pn = this.Entity.GetComponent(72), this.Gce = this.Entity.GetComponent(139), this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent OnStart默认关闭"), this.icn && this.zun) {
             var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.zun);
             if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[GamePlayHitGearComponent.OnStart] 无法找到Spline Entity", ["SplineEntityId", this.zun]), !1;
@@ -130,7 +130,7 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
             else {
                 for (var [i, o] of this._Pl) {
                     var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i),
-                        n = i.Entity?.GetComponent(217);
+                        n = i.Entity?.GetComponent(218);
                     if (n) {
                         for (var [s, r] of o.TagListeners) r || (r = n.ListenForTagAddOrRemove(s, this.CPl)) && o.TagListeners.set(s, r);
                         EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.RemoveEntity, this.gPl) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, i, EventDefine_1.EEventName.RemoveEntity, this.gPl)
@@ -179,13 +179,13 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
             if (t)
                 if (t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearFinished) Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 31, "靶机关已完成");
                 else {
-                    if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22879) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
+                    if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17224) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
                     Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 31, "靶机关不存在")
                 }
         })
     }
     IsCanBeManipulateLock() {
-        var t = this.Entity.GetComponent(208);
+        var t = this.Entity.GetComponent(209);
         return -1590436469 === this.scn && t.HasTag(-3775711)
     }
     GetHitPoint() {
@@ -199,7 +199,7 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
             for (var [t, e] of this._Pl) {
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
                 if (!t?.Valid) return !1;
-                t = t.Entity?.GetComponent(217);
+                t = t.Entity?.GetComponent(218);
                 if (!t) return !1;
                 if (!t.HasAnyTag(e.TagListeners.keys())) return !1
             }

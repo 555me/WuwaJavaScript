@@ -8,7 +8,7 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
 class ItemInspectEffectTriggerDialogues extends ItemInspectEffectBase_1.ItemInspectEffectBase {
     Execute(e) {
         var t = ModelManager_1.ModelManager.ItemInspectModel.GetViewName();
-        t ? t && UiManager_1.UiManager.GetViewByName(t)?.ExecuteTriggerDialogues(e.Talks, () => {
+        t ? t && UiManager_1.UiManager.GetViewByName(t)?.ExecuteTriggerDialogues(e, () => {
             this.FinishExecute(!0)
         }) : this.FinishExecute(!0)
     }

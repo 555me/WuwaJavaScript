@@ -6,7 +6,7 @@ const ModelManager_1 = require("../../../../../Manager/ModelManager"),
     GuessJokerActionBase_1 = require("./GuessJokerActionBase");
 class GuessJokerUpCardsAction extends GuessJokerActionBase_1.GuessJokerActionBase {
     constructor(e, s = !0) {
-        super(), this.kRu = [], this.rLf = !1, this.kRu = e, this.rLf = s
+        super(), this.kRu = [], this.oLf = !1, this.kRu = e, this.oLf = s
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
@@ -19,7 +19,7 @@ class GuessJokerUpCardsAction extends GuessJokerActionBase_1.GuessJokerActionBas
             if (0 === s.length) this.Done = !0;
             else {
                 const o = new Array(s.length).fill(!1);
-                for (let e = 0; e < s.length; e++) s[e].CardUp(this.rLf, () => {
+                for (let e = 0; e < s.length; e++) s[e].CardUp(this.oLf, () => {
                     o[e] = !0, o.every(e => e) && (this.Done = !0)
                 })
             }

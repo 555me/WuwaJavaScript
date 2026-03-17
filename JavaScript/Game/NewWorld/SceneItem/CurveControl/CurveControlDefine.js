@@ -66,7 +66,7 @@ class ChargeSlashCurveControl extends(exports.CurveControlBase = CurveControlBas
         super(...arguments), this.Hte = void 0, this.Lie = void 0, this.esr = Vector_1.Vector.Create(), this.pb1 = 0, this.vb1 = void 0, this.rB1 = !1, this.oB1 = !1, this.nB1 = !1
     }
     OnInit(t) {
-        this.Hte = this.Entity?.GetComponent(214), this.Lie = this.Entity?.GetComponent(208);
+        this.Hte = this.Entity?.GetComponent(215), this.Lie = this.Entity?.GetComponent(209);
         const s = t.CurveControlConfig;
         this.pb1 = s.UpHeight, s.UpCurvePath && !StringUtils_1.StringUtils.IsEmpty(s.UpCurvePath) && ResourceSystem_1.ResourceSystem.LoadAsync(s.UpCurvePath, UE.CurveFloat, t => {
             t ? this.vb1 = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 31, "[ChargeSlashCurveControl.OnInit] RiseCurve Load Failed", ["Path", s.UpCurvePath])

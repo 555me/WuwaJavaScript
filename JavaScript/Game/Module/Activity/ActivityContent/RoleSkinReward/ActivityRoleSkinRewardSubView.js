@@ -21,30 +21,30 @@ const UE = require("ue"),
     ActivityRoleSkinRewardController_1 = require("./ActivityRoleSkinRewardController");
 class ActivityRoleSkinRewardSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.b1g = !1, this.vef = !1, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.l8f = void 0, this.InitGridItem = () => {
+        super(...arguments), this.R1g = !1, this.vef = !1, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this._Vf = void 0, this.InitGridItem = () => {
             var i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return i.ShowReceivedCallBack = () => this.vef, i
-        }, this.R1g = () => {
+        }, this.L1g = () => {
             var i = this.GetRoleSkinConfig(),
                 t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i.MaleSkinId);
-            t && (i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i.FemaleSkinId)) && ControllerHolder_1.ControllerHolder.SkinController.OpenBuyRoleSkinPreviewDetailViewByActivityRoleSkinData([t, i], this.b1g)
-        }, this.L1g = () => {
+            t && (i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i.FemaleSkinId)) && ControllerHolder_1.ControllerHolder.SkinController.OpenBuyRoleSkinPreviewDetailViewByActivityRoleSkinData([t, i], this.R1g)
+        }, this.w1g = () => {
             var i = this.GetRoleSkinConfig(),
                 t = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.GetSkinRewardData().CheckTransitionCondition(i.Id);
             if (t)
                 if (0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i.TargetQuestID)) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(i.DirectTrainActivityId);
                 else
                     for (const e of i.PathQuestArray) 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) && UiManager_1.UiManager.OpenView("QuestView", e)
-        }, this.w1g = () => {
+        }, this.P1g = () => {
             var i = this.GetRoleSkinConfig(),
-                t = Protocol_1.Aki.Protocol.Nag.create();
-            t.N6n = i.Id, Net_1.Net.Call(29646, t, i => {
-                i && i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 29141)
+                t = Protocol_1.Aki.Protocol.jag.create();
+            t.N6n = i.Id, Net_1.Net.Call(29443, t, i => {
+                i && i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 26964)
             })
-        }, this.P1g = i => {
-            1 === i && (this.l8f?.StopCurrentSequence(!1, !0), this.l8f.PlayLevelSequenceByName("Switch"), this.b1g = !1, this.OnRefreshView())
         }, this.A1g = i => {
-            1 === i && (this.l8f?.StopCurrentSequence(!1, !0), this.l8f.PlayLevelSequenceByName("Switch"), this.b1g = !0, this.OnRefreshView())
+            1 === i && (this._Vf?.StopCurrentSequence(!1, !0), this._Vf.PlayLevelSequenceByName("Switch"), this.R1g = !1, this.OnRefreshView())
+        }, this.D1g = i => {
+            1 === i && (this._Vf?.StopCurrentSequence(!1, !0), this._Vf.PlayLevelSequenceByName("Switch"), this.R1g = !0, this.OnRefreshView())
         }
     }
     OnRegisterComponent() {
@@ -69,11 +69,11 @@ class ActivityRoleSkinRewardSubView extends ActivitySubViewBase_1.ActivitySubVie
             [17, UE.UIItem],
             [18, UE.UIItem]
         ], this.BtnBindInfo = [
-            [6, this.R1g],
-            [8, this.L1g],
-            [9, this.w1g],
-            [4, this.P1g],
-            [5, this.A1g]
+            [6, this.L1g],
+            [8, this.w1g],
+            [9, this.P1g],
+            [4, this.A1g],
+            [5, this.D1g]
         ]
     }
     async OnBeforeStartAsync() {
@@ -85,16 +85,16 @@ class ActivityRoleSkinRewardSubView extends ActivitySubViewBase_1.ActivitySubVie
     }
     OnRefreshView() {
         var i = this.GetRoleSkinConfig();
-        this.vef = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.GetSkinRewardData().CheckRewarded(i.Id), this.jqe(), this.D1g(), this.Pqe(), this.zao(), this.BNe()
+        this.vef = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.GetSkinRewardData().CheckRewarded(i.Id), this.jqe(), this.U1g(), this.Pqe(), this.zao(), this.BNe()
     }
     OnStart() {
         var i = this.ActivityBaseData.LocalConfig,
             [t, e] = (this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(!StringUtils_1.StringUtils.IsEmpty(i?.DescTheme)), this.GetTimeVisibleAndRemainTime()),
-            t = (this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(e), i?.DescTheme && this.LNe.SetSubTitleByTextId(i.DescTheme), this.DNe.SetContentByText(this.ActivityBaseData.GetTitle()), this.DNe.SetContentVisible(!StringUtils_1.StringUtils.IsEmpty(i?.Desc)), i?.Desc && this.DNe.SetContentByTextId(i.Desc), this.ANe.FunctionButton.SetFunction(this.w1g), ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender());
-        this.b1g = 0 === t, this.l8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.OnRefreshView()
+            t = (this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(e), i?.DescTheme && this.LNe.SetSubTitleByTextId(i.DescTheme), this.DNe.SetContentByText(this.ActivityBaseData.GetTitle()), this.DNe.SetContentVisible(!StringUtils_1.StringUtils.IsEmpty(i?.Desc)), i?.Desc && this.DNe.SetContentByTextId(i.Desc), this.ANe.FunctionButton.SetFunction(this.P1g), ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender());
+        this.R1g = 0 === t, this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.OnRefreshView()
     }
     OnBeforeDestroy() {
-        this.l8f?.Clear(), this.l8f = void 0
+        this._Vf?.Clear(), this._Vf = void 0
     }
     jqe() {
         var i = this.ActivityBaseData.GetPreviewReward();
@@ -102,18 +102,18 @@ class ActivityRoleSkinRewardSubView extends ActivitySubViewBase_1.ActivitySubVie
     }
     Pqe() {
         var i = this.GetRoleSkinConfig(),
-            i = this.b1g ? i.FemaleSkinId : i.MaleSkinId,
+            i = this.R1g ? i.FemaleSkinId : i.MaleSkinId,
             i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i),
             t = i.GetTitleName(),
             i = i.GetSubTitle();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t)
     }
-    D1g() {
-        this.GetItem(0).SetUIActive(!this.b1g), this.GetItem(1).SetUIActive(this.b1g), this.GetItem(2)?.SetUIActive(!this.b1g), this.GetItem(3)?.SetUIActive(this.b1g), this.GetExtendToggle(4)?.SetToggleState(this.b1g ? 0 : 1), this.GetExtendToggle(5)?.SetToggleState(this.b1g ? 1 : 0)
+    U1g() {
+        this.GetItem(0).SetUIActive(!this.R1g), this.GetItem(1).SetUIActive(this.R1g), this.GetItem(2)?.SetUIActive(!this.R1g), this.GetItem(3)?.SetUIActive(this.R1g), this.GetExtendToggle(4)?.SetToggleState(this.R1g ? 0 : 1), this.GetExtendToggle(5)?.SetToggleState(this.R1g ? 1 : 0)
     }
     BNe() {
         var i = this.GetRoleSkinConfig(),
-            i = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.GetSkinRewardData().GetSkinRewardState(i.Id) === Protocol_1.Aki.Protocol.Wag.Proto_TaskComplete;
+            i = ActivityRoleSkinRewardController_1.ActivityRoleSkinRewardController.GetSkinRewardData().GetSkinRewardState(i.Id) === Protocol_1.Aki.Protocol.Xag.Proto_TaskComplete;
         this.ANe.FunctionButton.SetRedDotVisible(i)
     }
     zao() {

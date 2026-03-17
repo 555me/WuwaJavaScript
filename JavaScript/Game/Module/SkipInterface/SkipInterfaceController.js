@@ -25,7 +25,7 @@ class SkipInterfaceController extends ControllerBase_1.ControllerBase {
     }
     static async gFl() {
         var e = Protocol_1.Aki.Protocol.pv_.create(),
-            e = await Net_1.Net.CallAsync(18624, e);
+            e = await Net_1.Net.CallAsync(17802, e);
         e && ModelManager_1.ModelManager.SkipInterfaceModel.FullUpdateAccessPathTimeServerConfig(e.Pb_)
     }
 }

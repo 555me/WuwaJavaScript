@@ -38,5 +38,5 @@ let GongduolaAudioComponent = class GongduolaAudioComponent extends VehicleAudio
         0 !== this.B2l && (AudioSystem_1.AudioSystem.ExecuteAction(this.B2l, 0), this.B2l = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] PostEvent 停止水花音效", ["EntityId", this.Entity.Id], ["Owner", e.GetName()], ["Name", VEHICLE_MOVE_EVENT])
     }
 };
-GongduolaAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(298)], GongduolaAudioComponent), exports.GongduolaAudioComponent = GongduolaAudioComponent;
+GongduolaAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(300)], GongduolaAudioComponent), exports.GongduolaAudioComponent = GongduolaAudioComponent;
 //# sourceMappingURL=GongduolaAudioComponent.js.map

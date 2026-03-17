@@ -12,7 +12,7 @@ class ActivityMotorDevelopData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.QY = new Map
     }
     PhraseEx(t) {
-        t = t.Bkg?.vlu;
+        t = t.Vkg?.vlu;
         t && this.InitMotorDevelopTask(t)
     }
     InitMotorDevelopTask(t) {

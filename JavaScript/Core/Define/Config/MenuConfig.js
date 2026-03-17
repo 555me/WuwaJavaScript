@@ -138,6 +138,9 @@ class MenuConfig {
     get DetailText() {
         return this.detailtext()
     }
+    get DetailPop() {
+        return this.detailpop()
+    }
     get CanDisableDetailShow() {
         return this.candisabledetailshow()
     }
@@ -418,16 +421,20 @@ class MenuConfig {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    candisabledetailshow() {
+    detailpop() {
         var t = this.J7.__offset(this.z7, 78);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    candisabledetailshow() {
+        var t = this.J7.__offset(this.z7, 80);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     conditiongroup() {
-        var t = this.J7.__offset(this.z7, 80);
+        var t = this.J7.__offset(this.z7, 82);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ps5hide() {
-        var t = this.J7.__offset(this.z7, 82);
+        var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

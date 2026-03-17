@@ -18,7 +18,7 @@ const UE = require("ue"),
     VisionFetterSuitItem_1 = require("./VisionFetterSuitItem");
 class VisionRecommendView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.kEd = void 0, this.Zig = void 0, this.b9i = 0, this.zo_ = 0, this.Jo_ = void 0, this.eGe = void 0, this.OEd = !1, this.eRm = void 0, this.tRm = void 0, this.sGe = () => {
+        super(...arguments), this.kEd = void 0, this.erg = void 0, this.b9i = 0, this.zo_ = 0, this.Jo_ = void 0, this.eGe = void 0, this.OEd = !1, this.eRm = void 0, this.tRm = void 0, this.sGe = () => {
             return new VisionFetterDescItem_1.VisionFetterDescItem
         }, this.W2e = () => {
             return new FetterItemContent
@@ -56,13 +56,13 @@ class VisionRecommendView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.zo_ = e.RoleId, this.OEd = e.IsFromRoleDev, this.eRm = e.SuccessCallBack, this.tRm = e.GetSelectedFetterGroupIdCallBack, this.Jo_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.W2e), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.sGe), this.FEd(), this.erg(), this.NEd()
+        this.zo_ = e.RoleId, this.OEd = e.IsFromRoleDev, this.eRm = e.SuccessCallBack, this.tRm = e.GetSelectedFetterGroupIdCallBack, this.Jo_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.W2e), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.sGe), this.FEd(), this.trg(), this.NEd()
     }
     FEd() {
         this.kEd = new ButtonItem_1.ButtonItem(this.GetItem(7)), this.kEd.SetLocalTextNew("RoleProject_PhantomRecommend_Tips01"), this.kEd.SetFunction(this.GEd)
     }
-    erg() {
-        this.Zig = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.Zig.SetLocalTextNew("PrefabTextItem_PhantomQuickEquip_Text"), this.Zig.SetFunction(this.OnClickConfirmBoxBtn)
+    trg() {
+        this.erg = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.erg.SetLocalTextNew("PrefabTextItem_PhantomQuickEquip_Text"), this.erg.SetFunction(this.OnClickConfirmBoxBtn)
     }
     NEd() {
         var e = this.GetItem(6),

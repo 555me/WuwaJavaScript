@@ -43,5 +43,5 @@ let UiRoleMorphComponent = class UiRoleMorphComponent extends UiModelMorphCompon
         }
     }
 };
-UiRoleMorphComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(15)], UiRoleMorphComponent), exports.UiRoleMorphComponent = UiRoleMorphComponent;
+UiRoleMorphComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(17)], UiRoleMorphComponent), exports.UiRoleMorphComponent = UiRoleMorphComponent;
 //# sourceMappingURL=UiRoleMorphComponent.js.map

@@ -11,7 +11,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     LIMIT_WALL_ID = 5;
 class HexMap {
     constructor() {
-        this.FTg = void 0, this.ona = void 0, this.nna = void 0, this.HTg = {
+        this.NTg = void 0, this.ona = void 0, this.nna = void 0, this.jTg = {
             UpLeft: {
                 PosX: -1,
                 PosY: -1
@@ -39,13 +39,13 @@ class HexMap {
         }
     }
     GetHexes() {
-        return this.FTg
+        return this.NTg
     }
     SetHexes(e) {
-        this.FTg = e
+        this.NTg = e
     }
     Clear() {
-        this.FTg = void 0, this.ona = void 0, this.nna = void 0
+        this.NTg = void 0, this.ona = void 0, this.nna = void 0
     }
     GetWidth() {
         return this.ona
@@ -60,10 +60,10 @@ class HexMap {
         this.nna = e
     }
     SetHex(e, t) {
-        this.FTg.set(EncircleUtils_1.EncircleUtils.HexPosToKey(e), t)
+        this.NTg.set(EncircleUtils_1.EncircleUtils.HexPosToKey(e), t)
     }
     GetHex(e) {
-        return this.FTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))
+        return this.NTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))
     }
     CheckCanAddObstacle(e) {
         return this.GetHex(e)?.Type === EncircleHexType_1.EncircleHexType.Plain
@@ -76,40 +76,40 @@ class HexMap {
         return 0 <= e.PosX && e.PosX < this.ona && 0 <= e.PosY && e.PosY < this.nna
     }
     GetAllHexes() {
-        return Array.from(this.FTg.values())
+        return Array.from(this.NTg.values())
     }
-    jTg(e) {
+    $Tg(e) {
         return 0 <= e.PosX && e.PosX < 2 * this.ona && 0 <= e.PosY && e.PosY < this.nna
     }
     IsBoundary(e) {
         return 0 === e.PosX || 1 === e.PosX || e.PosX === 2 * this.ona - 3 || e.PosX === 2 * this.ona - 2 || 0 === e.PosY || e.PosY === this.nna - 1
     }
-    $Tg(e) {
-        return this.FTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.Wall || this.FTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.InitialWall || this.FTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.DifficultyWall
-    }
-    YUg(e) {
-        return this.FTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.LimitWall || this.FTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.Monster
-    }
     WTg(e) {
-        var t = this.HTg;
+        return this.NTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.Wall || this.NTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.InitialWall || this.NTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.DifficultyWall
+    }
+    ixg(e) {
+        return this.NTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.LimitWall || this.NTg.get(EncircleUtils_1.EncircleUtils.HexPosToKey(e))?.Type === EncircleHexType_1.EncircleHexType.Monster
+    }
+    QTg(e) {
+        var t = this.jTg;
         return 1 === e ? [t.UpLeft, t.UpRight, t.Left, t.Right, t.DownLeft, t.DownRight] : [t.DownRight, t.DownLeft, t.Right, t.Left, t.UpRight, t.UpLeft]
     }
     GetOptimalEscapeRoutes(e) {
-        var t = this.WTg(e.Priority),
+        var t = this.QTg(e.Priority),
             e = e.Pos;
         let i = [],
             r = [];
         var s, n, l, o = new Map,
             h = EncircleUtils_1.EncircleUtils.HexPosToKey(e);
         for (o.set(h, void 0), i.push(e); 0 < i.length || 0 < r.length;) {
-            if (0 === i.length && (i = r, r = []), s = i.shift(), this.IsBoundary(s)) return this.QTg(o, s);
+            if (0 === i.length && (i = r, r = []), s = i.shift(), this.IsBoundary(s)) return this.KTg(o, s);
             for (const c of t) n = {
                 PosX: s.PosX + c.PosX,
                 PosY: s.PosY + c.PosY
-            }, l = EncircleUtils_1.EncircleUtils.HexPosToKey(n), !this.jTg(n) || o.has(l) || this.$Tg(n) || ((this.YUg(n) ? r : i).push(n), o.set(l, s))
+            }, l = EncircleUtils_1.EncircleUtils.HexPosToKey(n), !this.$Tg(n) || o.has(l) || this.WTg(n) || ((this.ixg(n) ? r : i).push(n), o.set(l, s))
         }
     }
-    QTg(e, t) {
+    KTg(e, t) {
         var i = [];
         let r = t;
         for (; r;) {
@@ -129,7 +129,7 @@ class HexMap {
 }
 class MapMonster {
     constructor(e, t, i) {
-        this.dch = void 0, this.KTg = void 0, this.XTg = !1, this.RVg = !1, this.cui = 1, this.dch = e, this.KTg = t, this.cui = i
+        this.dch = void 0, this.XTg = void 0, this.YTg = !1, this.A6g = !1, this.cui = 1, this.dch = e, this.XTg = t, this.cui = i
     }
     get Priority() {
         return this.cui
@@ -141,27 +141,27 @@ class MapMonster {
         this.dch = e
     }
     get BeTrapped() {
-        return this.XTg
+        return this.YTg
     }
     set BeTrapped(e) {
-        this.XTg = e
+        this.YTg = e
     }
     get BeCaught() {
-        return this.RVg
+        return this.A6g
     }
     set BeCaught(e) {
-        this.RVg = e
+        this.A6g = e
     }
     get MapItemId() {
-        return this.KTg
+        return this.XTg
     }
     set MapItemId(e) {
-        this.KTg = e
+        this.XTg = e
     }
 }
 class LimitWall {
     constructor(e, t) {
-        this.dch = void 0, this.YTg = 0, this.dch = e, this.YTg = t
+        this.dch = void 0, this.JTg = 0, this.dch = e, this.JTg = t
     }
     get Pos() {
         return this.dch
@@ -170,20 +170,20 @@ class LimitWall {
         this.dch = e
     }
     get LimitRound() {
-        return this.YTg
+        return this.JTg
     }
     set LimitRound(e) {
-        this.YTg = e
+        this.JTg = e
     }
 }
 exports.LimitWall = LimitWall;
 class EncirclePlayDataManager {
     constructor() {
-        this.JTg = new HexMap, this.fGg = 0, this.bVg = 0, this.NTg = [], this.VTg = void 0
+        this.zTg = new HexMap, this.QGg = 0, this.D6g = 0, this.VTg = [], this.HTg = void 0
     }
     InitHexMap(e) {
         var i = ConfigManager_1.ConfigManager.ActivityEncircleConfig?.GetEncircleMap(e),
-            r = this.ZTg(i),
+            r = this.ebg(i),
             s = i.length,
             n = new Map,
             l = [],
@@ -191,107 +191,107 @@ class EncirclePlayDataManager {
         for (let t = 0; t < s; t++)
             for (let e = 0; e < r; e++) {
                 var h, c, a, _ = EncircleUtils_1.EncircleUtils.PlanePosToHexPos(e, t),
-                    p = this.gGg(i, t, e);
+                    p = this.KGg(i, t, e);
                 void 0 !== p && (a = {
                     HexPos: _,
                     Type: h = ConfigManager_1.ConfigManager.ActivityEncircleConfig?.GetMapItemType(p),
                     MapId: p
                 }, c = EncircleUtils_1.EncircleUtils.HexPosToKey(_), n.set(c, a), h === EncircleHexType_1.EncircleHexType.Monster && (a = parseInt(ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetMapItemMemo(p)), l.push(new MapMonster(_, p, a))), h === EncircleHexType_1.EncircleHexType.LimitWall) && (a = parseInt(ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetMapItemMemo(p)), o.set(c, new LimitWall(_, a)))
             }
-        return this.JTg.SetHexes(n), this.JTg.SetHeight(s), this.JTg.SetWidth(r), this.NTg = l, this.VTg = o, n
+        return this.zTg.SetHexes(n), this.zTg.SetHeight(s), this.zTg.SetWidth(r), this.VTg = l, this.HTg = o, n
     }
-    ZTg(e) {
+    ebg(e) {
         let t = 1;
         if (!e) return 0;
-        for (; !this.tbg(e, t);) t += 1;
+        for (; !this.ibg(e, t);) t += 1;
         return t - 1
     }
     GetLimitWall(e) {
-        return this.VTg?.get(e)
+        return this.HTg?.get(e)
     }
-    tbg(e, t) {
+    ibg(e, t) {
         let i = !0;
-        var r = this.ibg(t);
+        var r = this.rbg(t);
         if (e.length <= 0) return !0;
         if (!(r in e[0])) return !0;
         for (const s of e) 0 < s[r].length && (i = !1);
         return i
     }
-    gGg(e, t, i) {
-        e = e[t][this.ibg(i + 1)];
+    KGg(e, t, i) {
+        e = e[t][this.rbg(i + 1)];
         if (Array.isArray(e) && 0 !== e.length) return e[Math.min(EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentDifficulty(), e.length - 1)]
     }
-    ibg(e) {
+    rbg(e) {
         return StringUtils_1.StringUtils.Format("Column{0}", e.toString())
     }
     GetMapHeight() {
-        return this.JTg.GetHeight()
+        return this.zTg.GetHeight()
     }
     GetMapWidth() {
-        return this.JTg.GetWidth()
+        return this.zTg.GetWidth()
     }
-    rbg(e, t) {
+    obg(e, t) {
         return EncircleUtils_1.EncircleUtils.PlanePosToHexPos(e, t)
     }
     CheckCanAddObstacle(e, t) {
-        return this.JTg.CheckCanAddObstacle(this.rbg(e, t))
+        return this.zTg.CheckCanAddObstacle(this.obg(e, t))
     }
     Clear() {
-        this.JTg.Clear(), this.fGg = 0, this.bVg = 0
+        this.zTg.Clear(), this.QGg = 0, this.D6g = 0
     }
     TryMoveMonster() {
         let e = !1;
-        this.fGg = this.fGg % this.NTg.length;
-        var t, i = this.NTg[this.fGg];
-        return this.obg(i) ? e = !0 : (t = !i.BeCaught, i.BeCaught = !0, this.LVg() || (t && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().SetMonsterDead(i.MapItemId), this.fGg += 1, e = this.TryMoveMonster())), this.fGg += 1, e
+        this.QGg = this.QGg % this.VTg.length;
+        var t, i = this.VTg[this.QGg];
+        return this.nbg(i) ? e = !0 : (t = !i.BeCaught, i.BeCaught = !0, this.U6g() || (t && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().SetMonsterDead(i.MapItemId), this.QGg += 1, e = this.TryMoveMonster())), this.QGg += 1, e
     }
-    LVg() {
-        for (const e of this.NTg)
+    U6g() {
+        for (const e of this.VTg)
             if (!e.BeCaught) return !1;
         return !0
     }
     TryShowMonsterMoveEffect() {
-        if (!(this.NTg.length < 2)) {
-            for (const t of this.NTg) t.BeCaught && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ShowItemMoveEffect(t.Pos, !1);
-            let e = this.bVg % this.NTg.length;
-            this.NTg[e].BeCaught && (this.bVg += 1, e = this.bVg % this.NTg.length), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ShowItemMoveEffect(this.NTg[e].Pos, !0), this.bVg += 1
+        if (!(this.VTg.length < 2)) {
+            for (const t of this.VTg) t.BeCaught && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ShowItemMoveEffect(t.Pos, !1);
+            let e = this.D6g % this.VTg.length;
+            this.VTg[e].BeCaught && (this.D6g += 1, e = this.D6g % this.VTg.length), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ShowItemMoveEffect(this.VTg[e].Pos, !0), this.D6g += 1
         }
     }
-    obg(e) {
-        var t = this.JTg.GetOptimalEscapeRoutes(e);
+    nbg(e) {
+        var t = this.zTg.GetOptimalEscapeRoutes(e);
         if (void 0 === t) return !1;
         if (EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetGmLog()) {
             var i = [];
             for (const r of t) i.push(EncircleUtils_1.EncircleUtils.HexPosToPlanePos(r));
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 99, "RoutePath", ["RoutePath", i])
         }
-        return this.nbg(e, t), !0
+        return this.sbg(e, t), !0
     }
-    nbg(e, t) {
+    sbg(e, t) {
         var i = e.Pos;
-        e.BeTrapped ? (e.BeTrapped = !1, EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(e.MapItemId, i, i)) : this.JTg.GetHex(t[1]).Type === EncircleHexType_1.EncircleHexType.LimitWall || this.JTg.GetHex(t[1]).Type === EncircleHexType_1.EncircleHexType.Monster ? EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(e.MapItemId, i, i) : (EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(e.MapItemId, t[1], i), e.Pos = t[1], this.JTg.CheckInTrap(e, t[1]), this.JTg.ChangeMapType(t[1], EncircleHexType_1.EncircleHexType.Monster), i && this.JTg.ChangeMapType(i, EncircleHexType_1.EncircleHexType.Plain))
+        e.BeTrapped ? (e.BeTrapped = !1, EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(e.MapItemId, i, i)) : this.zTg.GetHex(t[1]).Type === EncircleHexType_1.EncircleHexType.LimitWall || this.zTg.GetHex(t[1]).Type === EncircleHexType_1.EncircleHexType.Monster ? EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(e.MapItemId, i, i) : (EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(e.MapItemId, t[1], i), e.Pos = t[1], this.zTg.CheckInTrap(e, t[1]), this.zTg.ChangeMapType(t[1], EncircleHexType_1.EncircleHexType.Monster), i && this.zTg.ChangeMapType(i, EncircleHexType_1.EncircleHexType.Plain))
     }
     AddObstacle(e, t) {
         e = EncircleUtils_1.EncircleUtils.PlanePosToHexPos(e, t);
-        this.JTg.AddObstacle(e), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(EncircleHexType_1.EncircleHexType.Wall, e, void 0)
+        this.zTg.AddObstacle(e), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(EncircleHexType_1.EncircleHexType.Wall, e, void 0)
     }
     CheckMonsterEscape() {
         let e = !1;
-        for (const t of this.NTg) this.JTg.IsBoundary(t.Pos) && (e = !0);
+        for (const t of this.VTg) this.zTg.IsBoundary(t.Pos) && (e = !0);
         return e
     }
     CheckIsBoundary(e) {
-        return this.JTg.IsBoundary(e)
+        return this.zTg.IsBoundary(e)
     }
     PushWallLimit() {
         var e = [];
-        for (const t of this.VTg.values()) EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentRound() >= t.LimitRound && e.push(t);
-        for (const i of e) EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(EncircleHexType_1.EncircleHexType.Plain, i.Pos, void 0), this.JTg.ChangeMapType(i.Pos, EncircleHexType_1.EncircleHexType.Plain), this.VTg?.delete(EncircleUtils_1.EncircleUtils.HexPosToKey(i.Pos));
-        for (const r of this.VTg.values()) EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(LIMIT_WALL_ID, r.Pos, void 0)
+        for (const t of this.HTg.values()) EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentRound() >= t.LimitRound && e.push(t);
+        for (const i of e) EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(EncircleHexType_1.EncircleHexType.Plain, i.Pos, void 0), this.zTg.ChangeMapType(i.Pos, EncircleHexType_1.EncircleHexType.Plain), this.HTg?.delete(EncircleUtils_1.EncircleUtils.HexPosToKey(i.Pos));
+        for (const r of this.HTg.values()) EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ChangeViewMapType(LIMIT_WALL_ID, r.Pos, void 0)
     }
     GetAllMonsterId() {
         var e = [];
-        for (const t of this.NTg) e.push(t.MapItemId);
+        for (const t of this.VTg) e.push(t.MapItemId);
         return e
     }
 }

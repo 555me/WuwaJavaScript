@@ -35,11 +35,11 @@ class TouchUiEditController extends ControllerBase_1.ControllerBase {
     static CreateProxyForFunction(t) {
         if (t === GameSettingsDefine_1.EFunction.MotorMobileButtonCustom) {
             let e = 2;
-            t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout), t = (void 0 !== t && 0 === t && (e = 3), this.pcf(e));
+            t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout), t = (void 0 !== t && 0 === t && (e = 3), this.Ucf(e));
             return t
         }
     }
-    static pcf(e) {
+    static Ucf(e) {
         var t = new CommonTouchUiEditContainer_1.CommonTouchUiEditContainer,
             i = this.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade);
         if (i) return i.SetGroup(e), new TouchUiEditProxy_1.TouchUiEditProxy(t, i, (e, t) => new CommonTouchUiEditItem_1.CommonTouchUiEditItem(e, t))

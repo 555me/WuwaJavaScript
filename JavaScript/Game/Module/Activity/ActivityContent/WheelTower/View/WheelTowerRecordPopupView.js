@@ -15,7 +15,7 @@ const UE = require("ue"),
     WheelTowerScoreItem_1 = require("../Component/WheelTowerScoreItem");
 class WheelTowerRecordPopupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.d0f = void 0, this.m0f = void 0, this.f0f = void 0, this.osa = void 0, this.rsa = void 0, this.rki = () => {
+        super(...arguments), this.w0f = void 0, this.L0f = void 0, this.P0f = void 0, this.osa = void 0, this.rsa = void 0, this.rki = () => {
             this.rsa?.(), this.CloseMe()
         }, this.p5t = () => {
             this.osa?.(), this.CloseMe()
@@ -37,16 +37,16 @@ class WheelTowerRecordPopupView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.d0f = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), () => new ScoreItem, void 0);
+        this.w0f = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), () => new ScoreItem, void 0);
         var e = [];
-        this.m0f = new TeamItem, e.push(this.m0f.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.f0f = new TeamItem, e.push(this.f0f.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(e)
+        this.L0f = new TeamItem, e.push(this.L0f.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.P0f = new TeamItem, e.push(this.P0f.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         var e = this.OpenParam,
             t = (this.osa = e.OnClickConfirm, this.rsa = e.OnClickCancel, e.IsEndless ? "WheelBattleMode_Endless" : "WheelBattleMode_Normal");
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "WheelTowerRecordPopup_Title", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), e.Round.toString()), this.g0f(e), this.m0f?.Refresh(e.BeforeData.TeamRoleIdList, e.BeforeData.BuffId), this.f0f?.Refresh(e.AfterData.TeamRoleIdList, e.AfterData.BuffId), ModelManager_1.ModelManager.WheelTowerModel.BlockEndlessUnlockTips = !1
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "WheelTowerRecordPopup_Title", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), e.Round.toString()), this.A0f(e), this.L0f?.Refresh(e.BeforeData.TeamRoleIdList, e.BeforeData.BuffId), this.P0f?.Refresh(e.AfterData.TeamRoleIdList, e.AfterData.BuffId), ModelManager_1.ModelManager.WheelTowerModel.BlockEndlessUnlockTips = !1
     }
-    g0f(e) {
+    A0f(e) {
         e = [{
             Title: "WheelTowerRecordPopupScore",
             ScoreOld: e.BeforeData.RoundScore,
@@ -63,7 +63,7 @@ class WheelTowerRecordPopupView extends UiViewBase_1.UiViewBase {
             ScoreNew: e.AfterData.ScoreRecord,
             NeedScoreIcon: !0
         }];
-        this.d0f?.RefreshByData(e)
+        this.w0f?.RefreshByData(e)
     }
 }
 exports.WheelTowerRecordPopupView = WheelTowerRecordPopupView;

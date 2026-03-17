@@ -10,7 +10,7 @@ class TsAnimNotifyNpcSwitchState extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(t, e) {
         t = t.GetOwner();
-        return t?.IsA(UE.TsBaseCharacter_C.StaticClass()) && "" !== this.StateName && "None" !== this.StateName && (t.CharacterActorComponent?.Entity.GetComponent(198))?.SwitchAnimState({
+        return t?.IsA(UE.TsBaseCharacter_C.StaticClass()) && "" !== this.StateName && "None" !== this.StateName && (t.CharacterActorComponent?.Entity.GetComponent(199))?.SwitchAnimState({
             TargetStateName: this.StateName,
             Context: e.GetName() + ": AN",
             IsNoTransition: !this.NeedTransition

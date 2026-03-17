@@ -17,19 +17,25 @@ class MarkItemTopRightIconHandle extends MarkItemComponentHandle_1.MarkItemCompo
         var e = this.Context.MarkItemEntity;
         if (e.GamePlay.IsDisable) this.SetVisible(!0), e.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.BLOCK_MARK_ICON_PATH), this.Context.SetSpriteByPathAction(e.Resource.TopRightIconPath, this.Context.TopRightIconSprite, !1);
         else {
-            var n = e.GamePlay.IsFinish,
-                i = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.GamePlay.MarkId),
-                i = MapDefine_1.canDisableGameplayFinishMarkType.has(e.GamePlay.MarkType) && i?.IsDisableGameplayFinishIcon;
-            if (n && !i) this.SetVisible(!0), e.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish"), this.Context.SetSpriteByPathAction(e.Resource.TopRightIconPath, this.Context.TopRightIconSprite, !1);
+            var i = e.GamePlay.IsFinish,
+                n = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.GamePlay.MarkId),
+                n = MapDefine_1.canDisableGameplayFinishMarkType.has(e.GamePlay.MarkType) && n?.IsDisableGameplayFinishIcon;
+            if (i && !n) this.SetVisible(!0), e.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish"), this.Context.SetSpriteByPathAction(e.Resource.TopRightIconPath, this.Context.TopRightIconSprite, !1);
             else {
-                n = this.Context.MarkItem;
-                if (n && n.MarkConfig && (9 === n.MarkConfig.RelativeSubType || 10 === n.MarkConfig.RelativeSubType)) {
-                    i = ModelManager_1.ModelManager.AdventureGuideModel.GetNightMareTarget(n.MarkConfig.MapId, n.MarkConfig.RelativeId);
-                    if (i[0] === i[1] && 0 < i[1]) return this.SetVisible(!0), e.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MarkTimeLimit"), void this.Context.SetSpriteByPathAction(e.Resource.TopRightIconPath, this.Context.TopRightIconSprite, !1)
+                i = this.Context.MarkItem;
+                if (i && i.MarkConfig) {
+                    if (9 === i.MarkConfig.RelativeSubType || 10 === i.MarkConfig.RelativeSubType) {
+                        n = ModelManager_1.ModelManager.AdventureGuideModel.GetNightMareTarget(i.MarkConfig.MapId, i.MarkConfig.RelativeId);
+                        if (n[0] === n[1] && 0 < n[1]) return this.SetVisible(!0), e.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MarkTimeLimit"), void this.Context.SetSpriteByPathAction(e.Resource.TopRightIconPath, this.Context.TopRightIconSprite, !1)
+                    }
+                    if (7 === i.MarkConfig.RelativeSubType) {
+                        n = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId;
+                        if ((ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(n)?.GetStrongholdDataByMarkId(i.MarkId))?.IsPass) return this.SetVisible(!0), e.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish"), void this.Context.SetSpriteByPathAction(e.Resource.TopRightIconPath, this.Context.TopRightIconSprite, !1)
+                    }
                 }
-                if (n && 43 === n.MarkType) {
-                    i = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(n.MarkId);
-                    if (ModelManager_1.ModelManager.InfrastructureModel.GetRoadMaterialEnough(i.Id)) return this.SetVisible(!0), e.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon"), void this.Context.SetSpriteByPathAction(e.Resource.TopRightIconPath, this.Context.TopRightIconSprite, !1)
+                if (i && 43 === i.MarkType) {
+                    n = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(i.MarkId);
+                    if (ModelManager_1.ModelManager.InfrastructureModel.GetRoadMaterialEnough(n.Id)) return this.SetVisible(!0), e.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon"), void this.Context.SetSpriteByPathAction(e.Resource.TopRightIconPath, this.Context.TopRightIconSprite, !1)
                 }
                 this.SetVisible(!1)
             }
@@ -39,8 +45,8 @@ class MarkItemTopRightIconHandle extends MarkItemComponentHandle_1.MarkItemCompo
         this.Context.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(1, e)
     }
     OnApplyModified() {
-        var e, n = this.Context.MarkItemEntity.ViewLifeCircle;
-        n.IsChildViewStateDirty(1) && (e = n.IsChildViewVisible(1), n.SetChildViewVisibleClean(1), this.Context.TopRightIconSprite.SetUIActive(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkTopRightIconUpdate))
+        var e, i = this.Context.MarkItemEntity.ViewLifeCircle;
+        i.IsChildViewStateDirty(1) && (e = i.IsChildViewVisible(1), i.SetChildViewVisibleClean(1), this.Context.TopRightIconSprite.SetUIActive(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkTopRightIconUpdate))
     }
 }
 exports.MarkItemTopRightIconHandle = MarkItemTopRightIconHandle;

@@ -4,21 +4,16 @@ Object.defineProperty(exports, "__esModule", {
 });
 const UE = require("ue"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
-    CharacterUtils_1 = require("../NewWorld/Character/CharacterUtils");
+    disableActorHandleMap = new Map;
 class TsAnimNotifyStateHideActor extends UE.KuroAnimNotifyState {
     Constructor() {}
-    K2_NotifyBegin(r, e, t) {
-        r = r.GetOwner();
-        return !!r && (CharacterUtils_1.CharacterUtils.SetActorHiddenInGame(r, !0, 0), !0)
+    K2_NotifyBegin(e, t, a) {
+        var r, e = e.GetOwner();
+        return !!e && (e instanceof TsBaseCharacter_1.default && e.CharacterActorComponent && (r = e.CharacterActorComponent.DisableActor("TsAnimNotifyStateHideActor"), disableActorHandleMap.set(e.CharacterActorComponent.Entity.Id, r)), !0)
     }
-    K2_NotifyEnd(r, e) {
-        r = r.GetOwner();
-        if (!r) return !1;
-        if (r instanceof TsBaseCharacter_1.default) {
-            var t = r.CharacterActorComponent?.DisableActorHandle;
-            if (t && !t.Empty) return !1
-        }
-        return CharacterUtils_1.CharacterUtils.SetActorHiddenInGame(r, !1, 0), !0
+    K2_NotifyEnd(e, t) {
+        var a, r, e = e.GetOwner();
+        return !!e && (e instanceof TsBaseCharacter_1.default && e.CharacterActorComponent && (a = e.CharacterActorComponent.Entity.Id, void 0 !== (r = disableActorHandleMap.get(a))) && (e.CharacterActorComponent.EnableActor(r), disableActorHandleMap.delete(a)), !0)
     }
     GetNotifyName() {
         return "隐藏Actor"

@@ -25,6 +25,8 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
             this.vni && (i = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData(), this.zAl(i))
         }, this.VQ_ = (t, e) => {
             this.vni && this.vni.SetVisible(!e, 1)
+        }, this.gHg = (t, e) => {
+            this.vni && this.vni.SetFirstPersonState(e)
         }
     }
     OnInitialize() {
@@ -47,7 +49,7 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     c$e(t) {
         var e;
-        t && (e = t.EntityHandle.Id, this.Rni !== e) && (this.Rni = e, this.X9e = t.EntityHandle, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), e = t.GameplayTagComponent) && (this.mdt(e, flyTag, this.UWi), this.mdt(e, motorcycleTag, this.UWi), this.mdt(e, mechanicalTag, this.UWi), this.mdt(e, -689911122, this.VQ_, !0))
+        t && (e = t.EntityHandle.Id, this.Rni !== e) && (this.Rni = e, this.X9e = t.EntityHandle, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), e = t.GameplayTagComponent) && (this.mdt(e, flyTag, this.UWi), this.mdt(e, motorcycleTag, this.UWi), this.mdt(e, mechanicalTag, this.UWi), this.mdt(e, -689911122, this.VQ_, !0), this.mdt(e, 591434694, this.gHg, !0))
     }
     m$e(t) {
         if (t?.Valid && this.Rni === t.Id) {

@@ -19,11 +19,11 @@ const UE = require("ue"),
     NPC = 56;
 class HideActorController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return this.dti = !1, this.Cti = !1, this.jAn.clear(), this.WAn.clear(), this.Tdd = !1, this.Rdd = !1, this.wdd.clear(), this.Ldd.clear(), this.SNg = !1, this.MNg = !1, this.PauseTick(), !0
+        return this.dti = !1, this.Cti = !1, this.jAn.clear(), this.WAn.clear(), this.Tdd = !1, this.Rdd = !1, this.wdd.clear(), this.Ldd.clear(), this.r3g = !1, this.o3g = !1, this.PauseTick(), !0
     }
     static OnTick(t) {
         var r;
-        (this.dti || this.Cti || this.Tdd || this.Rdd) && (this.SNg || this.MNg ? (this.pti(this.dti, this.Cti, !0), this.Pdd(this.dti, this.Cti, !0)) : 0 < HideActorController.ENg && Global_1.Global.BaseCharacter?.IsValid() && HideActorController.INg !== FNameUtil_1.FNameUtil.NONE && Global_1.Global.BaseCharacter.Mesh?.DoesSocketExist(HideActorController.INg) && ((r = HideActorController.Lz).FromUeVector(Global_1.Global.BaseCharacter.Mesh.D_GetSocketLocation(HideActorController.INg)), HideActorController.TNg.Equals(r, MathUtils_1.MathUtils.KindaSmallNumber) || (this.pti(this.dti, this.Cti, !0), this.Pdd(this.dti, this.Cti, !0)))), Macro_1.NOT_SHIPPING_ENVIRONMENT && this.jFr && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, HideActorController.TNg.ToUeVector(), HideActorController.ENg, 12, ColorUtils_1.ColorUtils.LinearGreen, 0, 1)
+        (this.dti || this.Cti || this.Tdd || this.Rdd) && (this.r3g || this.o3g ? (this.pti(this.dti, this.Cti, !0), this.Pdd(this.dti, this.Cti, !0)) : 0 < HideActorController.n3g && Global_1.Global.BaseCharacter?.IsValid() && HideActorController.s3g !== FNameUtil_1.FNameUtil.NONE && Global_1.Global.BaseCharacter.Mesh?.DoesSocketExist(HideActorController.s3g) && ((r = HideActorController.Lz).FromUeVector(Global_1.Global.BaseCharacter.Mesh.D_GetSocketLocation(HideActorController.s3g)), HideActorController.a3g.Equals(r, MathUtils_1.MathUtils.KindaSmallNumber) || (this.pti(this.dti, this.Cti, !0), this.Pdd(this.dti, this.Cti, !0)))), Macro_1.NOT_SHIPPING_ENVIRONMENT && this.jFr && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, HideActorController.a3g.ToUeVector(), HideActorController.n3g, 12, ColorUtils_1.ColorUtils.LinearGreen, 0, 1)
     }
     static HideMesh() {
         this.dti || (this.dti = !0, this.pti(!0, !1), this.ResumeTick())
@@ -50,14 +50,14 @@ class HideActorController extends ControllerBase_1.ControllerBase {
         this.Rdd && (this.Rdd = !1, this.Ddd(!1, !0))
     }
     static SetHideParameter(t, r) {
-        this.ENg === t && this.INg.op_Equality(r) || (this.ENg = t, this.INg = r, this.SNg = !0, this.MNg = !0, this.ResumeTick())
+        this.n3g === t && this.s3g.op_Equality(r) || (this.n3g = t, this.s3g = r, this.r3g = !0, this.o3g = !0, this.ResumeTick())
     }
     static ResetHideParameter() {
-        this.ENg = 0, this.INg = FNameUtil_1.FNameUtil.NONE, this.SNg = !1, this.MNg = !1, this.PauseTick()
+        this.n3g = 0, this.s3g = FNameUtil_1.FNameUtil.NONE, this.r3g = !1, this.o3g = !1, this.PauseTick()
     }
     static pti(t, r, o = !1) {
         if (Global_1.Global.BaseCharacter) {
-            var e, i, l = HideActorController.bNg(o);
+            var e, i, l = HideActorController.h3g(o);
             if (0 < this.WAn.size)
                 for (var [s, h] of this.WAn) l.has(s) || (this.WAn.delete(s), s.Valid && s.Entity.GetComponent(3).EnableActor(h));
             if (0 < this.jAn.size)
@@ -67,7 +67,7 @@ class HideActorController extends ControllerBase_1.ControllerBase {
     }
     static Pdd(t, r, o = !1) {
         if (Global_1.Global.BaseCharacter) {
-            var e, i, l = HideActorController.RNg(o);
+            var e, i, l = HideActorController.l3g(o);
             if (0 < this.Ldd.size)
                 for (var [s, h] of this.Ldd) l.has(s) || (this.Ldd.delete(s), s.Valid && (s.Entity.GetComponent(2).EnableActor(h), this.$0d(s, !1)));
             if (0 < this.wdd.size)
@@ -95,17 +95,17 @@ class HideActorController extends ControllerBase_1.ControllerBase {
             this.wdd.clear()
         }
     }
-    static bNg(t) {
+    static h3g(t) {
         var r;
-        return (HideActorController.LNg !== Time_1.Time.Frame || this.SNg || t) && (HideActorController.LNg = Time_1.Time.Frame, this.SNg = !1, HideActorController.wNg.clear(), t = Global_1.Global.BaseCharacter, 0 < HideActorController.ENg && t?.IsValid() && HideActorController.INg !== FNameUtil_1.FNameUtil.NONE && t.Mesh?.DoesSocketExist(HideActorController.INg) ? ((r = HideActorController.TNg).FromUeVector(t.Mesh.D_GetSocketLocation(HideActorController.INg)), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(r, HideActorController.ENg, CHARACTER, HideActorController.wNg)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "[HideActorController][Actor]隐藏全部角色", ["baseCharacter", t?.IsValid()], ["HideDistance", HideActorController.ENg], ["HideBasisBoneName", HideActorController.INg], ["SocketExist", t?.Mesh?.DoesSocketExist(HideActorController.INg)]), ModelManager_1.ModelManager.CreatureModel.GetAllEntities().forEach(t => {
-            HideActorController.wNg.add(t)
-        }))), HideActorController.wNg
+        return (HideActorController._3g !== Time_1.Time.Frame || this.r3g || t) && (HideActorController._3g = Time_1.Time.Frame, this.r3g = !1, HideActorController.u3g.clear(), t = Global_1.Global.BaseCharacter, 0 < HideActorController.n3g && t?.IsValid() && HideActorController.s3g !== FNameUtil_1.FNameUtil.NONE && t.Mesh?.DoesSocketExist(HideActorController.s3g) ? ((r = HideActorController.a3g).FromUeVector(t.Mesh.D_GetSocketLocation(HideActorController.s3g)), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(r, HideActorController.n3g, CHARACTER, HideActorController.u3g)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "[HideActorController][Actor]隐藏全部角色", ["baseCharacter", t?.IsValid()], ["HideDistance", HideActorController.n3g], ["HideBasisBoneName", HideActorController.s3g], ["SocketExist", t?.Mesh?.DoesSocketExist(HideActorController.s3g)]), ModelManager_1.ModelManager.CreatureModel.GetAllEntities().forEach(t => {
+            HideActorController.u3g.add(t)
+        }))), HideActorController.u3g
     }
-    static RNg(t) {
+    static l3g(t) {
         var r;
-        return (HideActorController.PNg !== Time_1.Time.Frame || this.MNg || t) && (HideActorController.PNg = Time_1.Time.Frame, this.MNg = !1, HideActorController.ANg.clear(), t = Global_1.Global.BaseCharacter, 0 < HideActorController.ENg && t?.IsValid() && HideActorController.INg !== FNameUtil_1.FNameUtil.NONE && t.Mesh?.DoesSocketExist(HideActorController.INg) ? ((r = HideActorController.TNg).FromUeVector(t.Mesh.D_GetSocketLocation(HideActorController.INg)), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(r, HideActorController.ENg, NPC, HideActorController.ANg)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "[HideActorController][Npc]隐藏全部角色", ["baseCharacter", t?.IsValid()], ["HideDistance", HideActorController.ENg], ["HideBasisBoneName", HideActorController.INg], ["SocketExist", t?.Mesh?.DoesSocketExist(HideActorController.INg)]), ModelManager_1.ModelManager.CreatureModel.GetAllEntities().forEach(t => {
-            HideActorController.ANg.add(t)
-        }))), HideActorController.ANg
+        return (HideActorController.c3g !== Time_1.Time.Frame || this.o3g || t) && (HideActorController.c3g = Time_1.Time.Frame, this.o3g = !1, HideActorController.d3g.clear(), t = Global_1.Global.BaseCharacter, 0 < HideActorController.n3g && t?.IsValid() && HideActorController.s3g !== FNameUtil_1.FNameUtil.NONE && t.Mesh?.DoesSocketExist(HideActorController.s3g) ? ((r = HideActorController.a3g).FromUeVector(t.Mesh.D_GetSocketLocation(HideActorController.s3g)), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(r, HideActorController.n3g, NPC, HideActorController.d3g)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "[HideActorController][Npc]隐藏全部角色", ["baseCharacter", t?.IsValid()], ["HideDistance", HideActorController.n3g], ["HideBasisBoneName", HideActorController.s3g], ["SocketExist", t?.Mesh?.DoesSocketExist(HideActorController.s3g)]), ModelManager_1.ModelManager.CreatureModel.GetAllEntities().forEach(t => {
+            HideActorController.d3g.add(t)
+        }))), HideActorController.d3g
     }
     static fti(t, r) {
         t.Entity.GetComponent(43)?.CurrentSkill?.SetEffectHidden(r), t.Entity.GetComponent(21)?.SetHidden(r)
@@ -116,5 +116,5 @@ class HideActorController extends ControllerBase_1.ControllerBase {
     static OnClear() {
         return this.dti = !1, this.Cti = !1, this.vti(!0, !0), this.Tdd = !1, this.Rdd = !1, this.Ddd(!0, !0), this.ResetHideParameter(), !0
     }
-}(exports.HideActorController = HideActorController).dti = !1, HideActorController.Cti = !1, HideActorController.jAn = new Set, HideActorController.WAn = new Map, HideActorController.Tdd = !1, HideActorController.Rdd = !1, HideActorController.wdd = new Set, HideActorController.Ldd = new Map, HideActorController.ENg = 0, HideActorController.INg = FNameUtil_1.FNameUtil.NONE, HideActorController.LNg = 0, HideActorController.PNg = 0, HideActorController.SNg = !1, HideActorController.MNg = !1, HideActorController.wNg = new Set, HideActorController.ANg = new Set, HideActorController.TNg = Vector_1.Vector.Create(), HideActorController.Lz = Vector_1.Vector.Create(), HideActorController.jFr = !1;
+}(exports.HideActorController = HideActorController).dti = !1, HideActorController.Cti = !1, HideActorController.jAn = new Set, HideActorController.WAn = new Map, HideActorController.Tdd = !1, HideActorController.Rdd = !1, HideActorController.wdd = new Set, HideActorController.Ldd = new Map, HideActorController.n3g = 0, HideActorController.s3g = FNameUtil_1.FNameUtil.NONE, HideActorController._3g = 0, HideActorController.c3g = 0, HideActorController.r3g = !1, HideActorController.o3g = !1, HideActorController.u3g = new Set, HideActorController.d3g = new Set, HideActorController.a3g = Vector_1.Vector.Create(), HideActorController.Lz = Vector_1.Vector.Create(), HideActorController.jFr = !1;
 //# sourceMappingURL=HideActorController.js.map

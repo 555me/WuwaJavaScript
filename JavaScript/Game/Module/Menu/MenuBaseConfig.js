@@ -12,6 +12,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     MainTypeById_1 = require("../../../Core/Define/ConfigQuery/MainTypeById"),
     MenuConfigAll_1 = require("../../../Core/Define/ConfigQuery/MenuConfigAll"),
     MenuConfigByFunctionId_1 = require("../../../Core/Define/ConfigQuery/MenuConfigByFunctionId"),
+    MenuDetailPopById_1 = require("../../../Core/Define/ConfigQuery/MenuDetailPopById"),
+    MenuDetailPopItemById_1 = require("../../../Core/Define/ConfigQuery/MenuDetailPopItemById"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class MenuBaseConfig extends ConfigBase_1.ConfigBase {
     GetMenuBaseConfig() {
@@ -23,7 +25,7 @@ class MenuBaseConfig extends ConfigBase_1.ConfigBase {
         var e = MainTypeAll_1.configMainTypeAll.GetConfigList();
         if (e && 0 < e.length) {
             var n = new Map;
-            for (const r of e) n.set(r.Id, r);
+            for (const i of e) n.set(i.Id, i);
             return n
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 64, "没有对应的主类型基础配置，请检查配置表是否缺失")
@@ -46,11 +48,17 @@ class MenuBaseConfig extends ConfigBase_1.ConfigBase {
     GetAxisRevertConfigListByRevertType(e) {
         return AxisRevertByRevertType_1.configAxisRevertByRevertType.GetConfigList(e)
     }
-    GetExclusiveKeySettingConfigByTypeIdAndInputControllerType(e, n, r) {
-        return KeySettingByTypeIdAndInputControllerTypeExclusive_1.configKeySettingByTypeIdAndInputControllerTypeExclusive.GetConfigList(e, n, r)
+    GetExclusiveKeySettingConfigByTypeIdAndInputControllerType(e, n, i) {
+        return KeySettingByTypeIdAndInputControllerTypeExclusive_1.configKeySettingByTypeIdAndInputControllerTypeExclusive.GetConfigList(e, n, i)
     }
     GetExclusiveTypeConfigById(e) {
         return KeyExclusiveTypeById_1.configKeyExclusiveTypeById.GetConfig(e)
+    }
+    GetMenuDetailPopConfigById(e) {
+        return MenuDetailPopById_1.configMenuDetailPopById.GetConfig(e)
+    }
+    GetMenuDetailPopItemConfigById(e) {
+        return MenuDetailPopItemById_1.configMenuDetailPopItemById.GetConfig(e)
     }
 }
 exports.MenuBaseConfig = MenuBaseConfig;

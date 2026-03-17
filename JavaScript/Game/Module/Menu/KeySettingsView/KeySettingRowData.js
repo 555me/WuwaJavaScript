@@ -12,7 +12,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../Manager/ConfigManager");
 class KeySettingRowData {
     constructor() {
-        this.xPi = void 0, this.wPi = void 0, this.BPi = 0, this.IsExpandDetail = !1, this.bPi = "", this.qPi = "", this.Ipm = new Set, this.IsActionOrAxis = !0, this.ActionBinding = void 0, this.AxisBinding = void 0, this.CombinationAxisBinding = void 0, this.OneActionBinding = void 0, this.TwoActionBinding = void 0, this.kPi = 0, this.wAn = 0, this.HPi = 0, this.BAn = 0, this.IsLock = !1, this.W_1 = "", this.Q_1 = "", this.K_1 = "", this.ConnectedKeySettingIdList = [], this.KeyTypeName = "", this.KeyTypeIconSpritePath = "", this.DetailTextId = "", this.ConfigId = 0, this.SortId = 0, this.BothActionName = [], this.BothActionSyncAllExclusive = !1, this.CanCombination = !1, this.OpenViewType = 0, this.IsCheckSameKey = !0, this.ButtonTextId = void 0, this.CanDisable = !1, this.BindingType = 0
+        this.xPi = void 0, this.wPi = void 0, this.BPi = 0, this.IsExpandDetail = !1, this.bPi = "", this.qPi = "", this.Ipm = new Set, this.IsActionOrAxis = !0, this.ActionBinding = void 0, this.AxisBinding = void 0, this.CombinationAxisBinding = void 0, this.OneActionBinding = void 0, this.TwoActionBinding = void 0, this.kPi = 0, this.wAn = 0, this.HPi = 0, this.BAn = 0, this.IsLock = !1, this.W_1 = "", this.Q_1 = "", this.K_1 = "", this.ConnectedKeySettingIdList = [], this.KeyTypeName = "", this.KeyTypeIconSpritePath = "", this.DetailTextId = "", this.ConfigId = 0, this.SortId = 0, this.BothActionName = [], this.BothActionSyncAllExclusive = !1, this.CanCombination = !1, this.OpenViewType = 0, this.IsCheckSameKey = !0, this.ButtonTextId = void 0, this.CanDisable = !1, this.BindingType = 0, this.HelpBtnCallBack = void 0
     }
     get KPi() {
         return "" === this.W_1 ? [] : KeyPoolById_1.configKeyPoolById.GetConfig(this.W_1)?.ValidKeys ?? []
@@ -218,7 +218,7 @@ class KeySettingRowData {
         this.OneActionBinding && this.TwoActionBinding || (this.IsActionOrAxis ? this.TWa(t) : this.LWa(t))
     }
     ConvertKeyToActionOrAxis(t) {
-        return this.IsActionOrAxis && "Gamepad_LeftTriggerAxis" === t ? "Gamepad_LeftTrigger" : this.IsActionOrAxis && "Gamepad_RightTriggerAxis" === t ? "Gamepad_RightTrigger" : this.IsActionOrAxis || "Gamepad_LeftTrigger" !== t ? this.IsActionOrAxis || "Gamepad_RightTrigger" !== t ? t : "Gamepad_RightTriggerAxis" : "Gamepad_LeftTriggerAxis"
+        return InputKeyUtils_1.InputKeyUtils.ConvertKeyToActionOrAxis(t, this.IsActionOrAxis)
     }
     txi(t, i) {
         if (!t || t.length <= 0) this.ActionBinding && (s = this.GetKeyIndex(i), this.ZPi(s, i)), InputSettingsManager_1.InputSettingsManager.ClearCombinationActionKeyMap();
@@ -311,7 +311,7 @@ class KeySettingRowData {
         let e = !1;
         return e = !this.XPi || this.XPi.length <= 0 || this.XPi.includes(i)
     }
-    bQf(t, i) {
+    RQf(t, i) {
         return !(!t || !i || t !== i && !(t.includes("Gamepad_LeftTrigger") && i.includes("Gamepad_LeftTrigger") || t.includes("Gamepad_RightTrigger") && i.includes("Gamepad_RightTrigger")))
     }
     HasKey(t, i) {
@@ -323,11 +323,11 @@ class KeySettingRowData {
             }
         } else {
             var e = t[0];
-            if (this.ActionBinding) return s = this.GetKeyIndex(i), this.ActionBinding.GetKeyNameListByBindingType(t = [], this.BindingType), this.bQf(t[s], e);
+            if (this.ActionBinding) return s = this.GetKeyIndex(i), this.ActionBinding.GetKeyNameListByBindingType(t = [], this.BindingType), this.RQf(t[s], e);
             if (this.AxisBinding) {
                 t = this.GetKeyScale(i);
                 for (const h of this.AxisBinding.GetKey(t, this.BindingType))
-                    if (this.bQf(h.KeyName, e)) return !0
+                    if (this.RQf(h.KeyName, e)) return !0
             }
         }
         return !1

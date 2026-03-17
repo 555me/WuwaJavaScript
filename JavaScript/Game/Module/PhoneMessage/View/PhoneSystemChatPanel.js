@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhoneSystemChatPanel = void 0;
 const UE = require("ue"),
+    Log_1 = require("../../../../Core/Common/Log"),
     TickSystem_1 = require("../../../../Core/Tick/TickSystem"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
@@ -19,75 +20,89 @@ const UE = require("ue"),
     PhoneSystemChatItem_1 = require("./PhoneSystemChatItem");
 class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.VAf = void 0, this.HAf = [], this.Rqe = void 0, this.hUf = !1, this.lUf = !1, this._Uf = !1, this.CWf = !1, this.vzf = !1, this.sye = !1, this.jvf = void 0, this.OnAfterOneMsgShow = void 0, this.OnMsgReadFinished = void 0, this.OnBeforeMsgChange = void 0, this.J_ = t => {
-            this.lUf && (this.cUf(this.HAf.length - 1, this._Uf), this.lUf = !1)
-        }, this.dUf = () => {
-            this.vzf && (this.GetScrollViewWithScrollbar(4).ScrollToEnd(), this.vzf = !1, this.hUf = !1, this.lUf = !1), this.hUf && (this.lUf = !0, this.hUf = !1), this.CWf && this.pWf() && (this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.CWf = !1)
-        }, this._Ff = () => {
+        super(...arguments), this.HAf = void 0, this.jAf = [], this.Rqe = void 0, this._Uf = !1, this.uUf = !1, this.cUf = !1, this.pWf = !1, this.yzf = !1, this.sye = !1, this.nyf = void 0, this.OnAfterOneMsgShow = void 0, this.OnMsgReadFinished = void 0, this.OnBeforeMsgChange = void 0, this.J_ = t => {
+            this.uUf && (this.mUf(this.jAf.length - 1, this.cUf), this.uUf = !1)
+        }, this.fUf = () => {
+            this.yzf && (this.GetScrollViewWithScrollbar(4).ScrollToEnd(), this.yzf = !1, this._Uf = !1, this.uUf = !1), this._Uf && (this.uUf = !0, this._Uf = !1), this.pWf && this.vWf() && (this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.pWf = !1)
+        }, this.nFf = () => {
             var t = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId,
                 t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t).BgPath;
             this.SetTextureByPath(t, this.GetTexture(6))
         }, this.zrf = () => {
-            this.n2f()
-        }, this.Jlg = async t => {
-            var i = this.VAf;
+            this.xkf()
+        }, this.Zlg = async t => {
+            var i = this.HAf;
             return i.ReadIndex >= i.ChatDataList.length - 1 ? i.ReadIndex = i.ChatDataList.length - 1 : i.ReadIndex = t, Promise.resolve()
-        }, this.R8f = async t => {
-            var i = this.VAf;
-            return t > i.ChatDataList.length - 1 || (i = this.$vf(i.ChatDataList[t])) && (this.HAf.push(i), this.jvf.RefreshByData(this.HAf)), Promise.resolve()
-        }, this.L8f = async t => {
-            0 === this.jvf.GetTemplateIndexByDisplayIndex(t) && (t = this.jvf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayInputtingAnimationAsync(), this.YAf()]))
-        }, this.w8f = async t => {
-            var i = this.jvf.GetTemplateIndexByDisplayIndex(t);
+        }, this.LVf = async t => {
+            var i = this.HAf;
+            return t > i.ChatDataList.length - 1 || (i = this.syf(i.ChatDataList[t])) && (this.jAf.push(i), this.nyf.RefreshByData(this.jAf)), Promise.resolve()
+        }, this.wVf = async i => {
+            var s = this.nyf.GetTemplateIndexByDisplayIndex(i);
+            if (0 === s) {
+                s = this.nyf.GetProxyByDisplayIndex(i);
+                let t = s.GetScrollWaitTime();
+                t <= 0 && (t = 1e3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhoneSystem", 43, `[PhoneSystem] 发言内容：${s.GetChatContent()}
+
+            [PhoneSystem] 字符数：${s.GetChatContentNum()}
+
+            [PhoneSystem] 等待时间获取方式（1配置，2根据文本长度自动生成，3保底时长）：${s.GetScrollWaitTimeType()}
+
+            [PhoneSystem] 实际等待时间》》》${t}（毫秒）
+
+            =========================
+`), await Promise.all([s.PlayInputtingAnimationAsyncNew(t), this.zAf()])
+            }
+        }, this.PVf = async t => {
+            var i = this.nyf.GetTemplateIndexByDisplayIndex(t);
             if (0 === i || 1 === i) {
-                var s = this.jvf.GetProxyByDisplayIndex(t);
-                switch (this.OnAfterOneMsgShow && (t = ModelManager_1.ModelManager.PhoneMsgModel.GetLastChatTextByDisplayData(this.VAf), this.OnAfterOneMsgShow(t)), i) {
+                var s = this.nyf.GetProxyByDisplayIndex(t);
+                switch (this.OnAfterOneMsgShow && (t = ModelManager_1.ModelManager.PhoneMsgModel.GetLastChatTextByDisplayData(this.HAf), this.OnAfterOneMsgShow(t)), i) {
                     case 0:
                         var e = s;
-                        e.RefreshDisplayItem(), await Promise.all([this.YAf(), e.PlayChatContentAnimationAsync()]);
+                        e.RefreshDisplayItem(), await Promise.all([this.zAf(), e.PlayChatContentAnimationAsync()]);
                         break;
                     case 1:
-                        await Promise.all([this.YAf(), s.PlayChatContentAnimationAsync()])
+                        await Promise.all([this.zAf(), s.PlayChatContentAnimationAsync()])
                 }
             }
-        }, this.P8f = async t => {
-            2 === this.jvf.GetTemplateIndexByDisplayIndex(t) && (t = this.jvf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayTipsAnimationAsync(), this.YAf()]))
-        }, this.A8f = async t => {
-            5 === this.jvf.GetTemplateIndexByDisplayIndex(t) && (t = this.jvf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayRewardAnimationAsync(), this.YAf()]))
-        }, this.D8f = async t => {
-            4 === this.jvf.GetTemplateIndexByDisplayIndex(t) && (t = this.jvf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayBirthdayAnimationAsync(), this.YAf()]))
-        }, this.U8f = async t => {
-            3 === this.jvf.GetTemplateIndexByDisplayIndex(t) && (t = this.jvf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayTaskAnimationAsync(), this.YAf()]))
-        }, this.iDf = async () => {
+        }, this.AVf = async t => {
+            2 === this.nyf.GetTemplateIndexByDisplayIndex(t) && (t = this.nyf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayTipsAnimationAsync(), this.zAf()]))
+        }, this.DVf = async t => {
+            5 === this.nyf.GetTemplateIndexByDisplayIndex(t) && (t = this.nyf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayRewardAnimationAsync(), this.zAf()]))
+        }, this.UVf = async t => {
+            4 === this.nyf.GetTemplateIndexByDisplayIndex(t) && (t = this.nyf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayBirthdayAnimationAsync(), this.zAf()]))
+        }, this.xVf = async t => {
+            3 === this.nyf.GetTemplateIndexByDisplayIndex(t) && (t = this.nyf.GetProxyByDisplayIndex(t), await Promise.all([t.PlayTaskAnimationAsync(), this.zAf()]))
+        }, this.rDf = async () => {
             var t = new PhoneSystemChatItem_1.EndLineChatGridData(!0);
-            this.HAf.push(t), this.jvf.RefreshByData(this.HAf), await this.YAf()
-        }, this.j8f = t => {
-            1 === t && this.$8f()
-        }, this.rDf = async () => (this.GetItem(14)?.SetUIActive(!0), this.sye = !0, Promise.resolve()), this.W8f = t => {
+            this.jAf.push(t), this.nyf.RefreshByData(this.jAf), await this.zAf()
+        }, this.$Vf = t => {
+            1 === t && this.WVf()
+        }, this.oDf = async () => (this.GetItem(14)?.SetUIActive(!0), this.sye = !0, Promise.resolve()), this.QVf = t => {
             this.GetItem(14)?.SetUIActive(!1), this.sye = !1
-        }, this.oDf = async () => (this.GetItem(14)?.SetUIActive(!1), this.sye = !1, Promise.resolve()), this.Q8f = t => {
+        }, this.nDf = async () => (this.GetItem(14)?.SetUIActive(!1), this.sye = !1, Promise.resolve()), this.KVf = t => {
             1 === t && (this.GetItem(14)?.SetUIActive(!1), this.sye = !1)
-        }, this.sDf = async t => {
-            await this.aDf(t)
-        }, this.nDf = async () => (this.OnMsgReadFinished?.(this.VAf.ShortMsgId), Promise.resolve()), this.h2f = async (t, i) => {
-            this.VAf && void 0 !== (t = this.VAf.ChatDataList[t]) && void 0 !== (t = t.TalkItem?.Id) && void 0 !== (t = this.VAf.IdToIndexMap.get(t)) && (await ControllerHolder_1.ControllerHolder.PhoneMsgController.ShortMessageReplyAsync(this.VAf.ShortMsgId, t, i), this.VAf.OptionSelectedMap.set(t, i), ModelManager_1.ModelManager.PhoneMsgModel.ProcessAfterAnswer(this.VAf, t))
-        }, this.vWf = async t => {
-            t = this.jvf.GetProxyByDisplayIndex(t);
-            t && (this.yWf() || (this.CWf = !0, this.GetVerticalLayout(5)?.SetHeightFitToChildren(!1)), await t?.PlayOptionHideAnimationAsync())
-        }, this.SWf = (t, i) => {
-            1 === t && (this.jvf.GetProxyByDisplayIndex(i)?.StopOptionHideAnimation(), this.CWf = !1, this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0))
-        }, this.MWf = async t => {
-            var i, s = this.jvf.GetProxyByDisplayIndex(t);
-            s && void 0 !== (i = this.VAf.ChatDataList[t]) && (s = s, this.HAf[t].Data = i, s.Refresh(i), this.OnAfterOneMsgShow && (t = ModelManager_1.ModelManager.PhoneMsgModel.GetLastChatTextByDisplayData(this.VAf), this.OnAfterOneMsgShow(t)), await s.PlayChatContentAnimationAsync(!0))
-        }, this.EWf = (t, i) => {
-            1 === t && (t = this.jvf.GetProxyByDisplayIndex(i)) && t?.StopChatContentAnimation(!0)
-        }, this.K8f = async t => (this.IWf(t), this.TWf(t), this.WAf(), this.QAf(), Promise.resolve()), this.X8f = (t, i) => {
+        }, this.aDf = async t => {
+            await this.hDf(t)
+        }, this.sDf = async () => (this.OnMsgReadFinished?.(this.HAf.ShortMsgId), Promise.resolve()), this.qkf = async (t, i) => {
+            this.HAf && void 0 !== (t = this.HAf.ChatDataList[t]) && void 0 !== (t = t.TalkItem?.Id) && void 0 !== (t = this.HAf.IdToIndexMap.get(t)) && (await ControllerHolder_1.ControllerHolder.PhoneMsgController.ShortMessageReplyAsync(this.HAf.ShortMsgId, t, i), this.HAf.OptionSelectedMap.set(t, i), ModelManager_1.ModelManager.PhoneMsgModel.ProcessAfterAnswer(this.HAf, t))
+        }, this.yWf = async t => {
+            t = this.nyf.GetProxyByDisplayIndex(t);
+            t && (this.SWf() || (this.pWf = !0, this.GetVerticalLayout(5)?.SetHeightFitToChildren(!1)), await t?.PlayOptionHideAnimationAsync())
+        }, this.MWf = (t, i) => {
+            1 === t && (this.nyf.GetProxyByDisplayIndex(i)?.StopOptionHideAnimation(), this.pWf = !1, this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0))
+        }, this.EWf = async t => {
+            var i, s = this.nyf.GetProxyByDisplayIndex(t);
+            s && void 0 !== (i = this.HAf.ChatDataList[t]) && (s = s, this.jAf[t].Data = i, s.Refresh(i), this.OnAfterOneMsgShow && (t = ModelManager_1.ModelManager.PhoneMsgModel.GetLastChatTextByDisplayData(this.HAf), this.OnAfterOneMsgShow(t)), await s.PlayChatContentAnimationAsync(!0))
+        }, this.IWf = (t, i) => {
+            1 === t && (t = this.nyf.GetProxyByDisplayIndex(i)) && t?.StopChatContentAnimation(!0)
+        }, this.XVf = async t => (this.TWf(t), this.bWf(t), this.QAf(), this.KAf(), Promise.resolve()), this.YVf = (t, i) => {
             1 === t && this.CancelAllAsyncTask()
-        }, this.l2f = async () => {
+        }, this.Okf = async () => {
             var t, i;
-            await ControllerHolder_1.ControllerHolder.PhoneMsgController.ShortMessageReceiveAsync(this.VAf.ShortMsgId) && (i = this.VAf?.ChatDataList) && (t = i[i.length - 1]) && 2 === t.ChatContentType && 6 === t.ContentType && (t.IsFinish = !0, i = this.jvf.GetProxyByDisplayIndex(i.length - 1)) && i.Refresh(t)
-        }, this.bWf = (t, i) => {
-            void 0 !== this.VAf.ChatDataList[t] && (this.jAf(), this.a2f(t, i), this.Y8f(t))
+            await ControllerHolder_1.ControllerHolder.PhoneMsgController.ShortMessageReceiveAsync(this.HAf.ShortMsgId) && (i = this.HAf?.ChatDataList) && (t = i[i.length - 1]) && 2 === t.ChatContentType && 6 === t.ContentType && (t.IsFinish = !0, i = this.nyf.GetProxyByDisplayIndex(i.length - 1)) && i.Refresh(t)
+        }, this.RWf = (t, i) => {
+            void 0 !== this.HAf.ChatDataList[t] && (this.$Af(), this.kkf(t, i), this.zVf(t))
         }, this.LogReport = (t, i) => {
             var s = ConfigManager_1.ConfigManager.PhoneMsgConfig,
                 e = ModelManager_1.ModelManager.PhoneMsgModel,
@@ -130,112 +145,112 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
                 [5, this.GetItem(12)],
                 [6, this.GetItem(13)]
             ]),
-            t = (this.jvf = new MultiTemplateComponent_1.MultiTemplateComponent(this.GetVerticalLayout(5).RootUIComp, t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this._Ff), this.GetText(0));
+            t = (this.nyf = new MultiTemplateComponent_1.MultiTemplateComponent(this.GetVerticalLayout(5).RootUIComp, t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.nFf), this.GetText(0));
         t.bGameRichText = !0, t.richText = !0
     }
     OnBeforeShow() {
-        this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "PhoneSystemChatPanel", 0, !0, void 0, !0), this.GetScrollViewWithScrollbar(4).OnLateUpdate.Bind(this.dUf), this._Ff()
+        this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "PhoneSystemChatPanel", 0, !0, void 0, !0), this.GetScrollViewWithScrollbar(4).OnLateUpdate.Bind(this.fUf), this.nFf()
     }
     OnBeforeHide() {
-        this._2f(), this.mUf(), this.GetScrollViewWithScrollbar(4).OnLateUpdate.Unbind()
+        this.Gkf(), this.gUf(), this.GetScrollViewWithScrollbar(4).OnLateUpdate.Unbind()
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this._Ff), this.mUf()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.nFf), this.gUf()
     }
-    yWf() {
+    SWf() {
         var t, i = this.GetScrollViewWithScrollbar(4);
         return !!(i && i.IsValid() && (t = this.GetVerticalLayout(5)?.RootUIComp) && t.IsValid()) && (i = i.RootUIComp.GetHeight(), t.GetHeight() < i)
     }
-    pWf() {
+    vWf() {
         var t, i = this.GetVerticalLayout(5)?.RootUIComp;
-        return !!(i && i.IsValid() && (t = this.jvf?.GetItemByDisplayIndex(this.HAf.length - 1)) && t.IsValid()) && (i = i.GetHeight(), t.GetRelativeTransform().GetLocation().Y + t.GetLocalSpaceBottom() < -i)
+        return !!(i && i.IsValid() && (t = this.nyf?.GetItemByDisplayIndex(this.jAf.length - 1)) && t.IsValid()) && (i = i.GetHeight(), t.GetRelativeTransform().GetLocation().Y + t.GetLocalSpaceBottom() < -i)
     }
-    mUf() {
+    gUf() {
         this.Rqe && (TickSystem_1.TickSystem.Remove(this.Rqe.Id), this.Rqe = void 0)
     }
     UpdateChatDialogData() {
-        if (this.VAf)
-            for (const t of this.VAf.ChatDataList) t.ChatDialogId = this.VAf.ChatDialogId
+        if (this.HAf)
+            for (const t of this.HAf.ChatDataList) t.ChatDialogId = this.HAf.ChatDialogId
     }
     UpdateChatScrollViewData() {
-        if (this.VAf) {
-            var t, i = this.VAf.ChatDataList,
-                s = (this.HAf.length = 0, this.VAf.ReadIndex);
+        if (this.HAf) {
+            var t, i = this.HAf.ChatDataList,
+                s = (this.jAf.length = 0, this.HAf.ReadIndex);
             if (!(s < 0)) {
                 for (let t = 0; t <= s; t++) {
                     var e = i[t],
-                        e = this.$vf(e);
-                    e && this.HAf.push(e)
+                        e = this.syf(e);
+                    e && this.jAf.push(e)
                 }
-                this.VAf.IsFinished() && (t = new PhoneSystemChatItem_1.EndLineChatGridData(!0), this.HAf.push(t))
+                this.HAf.IsFinished() && (t = new PhoneSystemChatItem_1.EndLineChatGridData(!0), this.jAf.push(t))
             }
         }
     }
     RefreshChatShow() {
-        this.UpdateChatDialogData(), this.zlf(), this.Jlf()
+        this.UpdateChatDialogData(), this.c1f(), this.d1f()
     }
-    zlf() {
-        (this.VAf?.ChatDialogId ?? 0) <= 0 || this.o1f()
+    c1f() {
+        (this.HAf?.ChatDialogId ?? 0) <= 0 || this.v1f()
     }
-    Jlf() {
-        var t = this.VAf?.ChatBgId ?? 0;
+    d1f() {
+        var t = this.HAf?.ChatBgId ?? 0;
         t <= 0 || (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t)) && this.SetTextureByPath(t.BgPath, this.GetTexture(6))
     }
     RefreshByData(t) {
-        this.VAf && this.fng(), this.Reset(), this.VAf = t, this.n1f(), this.UpdateChatScrollViewData(), this.o1f(), this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.aDf(this.VAf), this.VAf.IsAllChatRead() || (this.jAf(), this.WAf(), this.QAf())
+        this.HAf && this.gng(), this.Reset(), this.HAf = t, this.y1f(), this.UpdateChatScrollViewData(), this.v1f(), this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.hDf(this.HAf), this.HAf.IsAllChatRead() || (this.$Af(), this.QAf(), this.KAf())
     }
-    async _2f() {
-        this.VAf && await this.aDf(this.VAf)
+    async Gkf() {
+        this.HAf && await this.hDf(this.HAf)
     }
-    async fng() {
-        var t = this.VAf;
-        t && (await this._2f(), this.OnBeforeMsgChange?.(t.ShortMsgId))
+    async gng() {
+        var t = this.HAf;
+        t && (await this.Gkf(), this.OnBeforeMsgChange?.(t.ShortMsgId))
     }
     Reset() {
-        this.CancelAllAsyncTask(), this.GetItem(14)?.SetUIActive(!1), this.sye = !1, this.hUf = !1, this._Uf = !1, this.lUf = !1, this.CWf = !1, this.vzf = !1
+        this.CancelAllAsyncTask(), this.GetItem(14)?.SetUIActive(!1), this.sye = !1, this._Uf = !1, this.cUf = !1, this.uUf = !1, this.pWf = !1, this.yzf = !1
     }
-    WAf() {
-        for (let t = this.VAf.ReadIndex + 1; t < this.VAf.ChatDataList.length; t++) this.hDf(t);
-        var t = !this.VAf.IsLastOption();
-        t && this.lDf(), this.uDf(this.VAf), t && this.cDf()
+    QAf() {
+        for (let t = this.HAf.ReadIndex + 1; t < this.HAf.ChatDataList.length; t++) this.lDf(t);
+        var t = !this.HAf.IsLastOption();
+        t && this._Df(), this.cDf(this.HAf), t && this.dDf()
     }
-    hDf(t) {
-        var i = this.VAf.ChatDataList[t],
+    lDf(t) {
+        var i = this.HAf.ChatDataList[t],
             s = i.ChatContentType;
-        switch (this.Zlg(t), 2 === s && 4 === i.ContentType && this.uDf(this.VAf), this.z8f(t), s) {
+        switch (this.e1g(t), 2 === s && 4 === i.ContentType && this.cDf(this.HAf), this.JVf(t), s) {
             case 0:
-                this.J8f(t), this.Z8f(t);
+                this.ZVf(t), this.e6f(t);
                 break;
             case 1:
-                this.Z8f(t);
+                this.e6f(t);
                 break;
             case 2:
                 switch (i.ContentType) {
                     case 7:
-                        this.e6f(t);
-                        break;
-                    case 4:
                         this.t6f(t);
                         break;
-                    case 5:
+                    case 4:
                         this.i6f(t);
                         break;
+                    case 5:
+                        this.r6f(t);
+                        break;
                     case 6:
-                        this.r6f(t)
+                        this.o6f(t)
                 }
         }
     }
-    n1f() {
+    y1f() {
         var t;
-        this.VAf && (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.VAf.ShortMsgId).WhichChat, t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatPartnerConfig(t)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.GetText(1).SetUIActive(!t.IsGroupChat), this.GetItem(2).SetUIActive(t.IsGroupChat), t.IsGroupChat ? this.GetText(3).SetText(String(t.PeopleNum)) : t.Desc && "" !== t.Desc ? (this.GetText(1).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Desc)) : this.GetText(1).SetUIActive(!1), this.Jlf())
+        this.HAf && (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(this.HAf.ShortMsgId).WhichChat, t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatPartnerConfig(t)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.GetText(1).SetUIActive(!t.IsGroupChat), this.GetItem(2).SetUIActive(t.IsGroupChat), t.IsGroupChat ? this.GetText(3).SetText(String(t.PeopleNum)) : t.Desc && "" !== t.Desc ? (this.GetText(1).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Desc)) : this.GetText(1).SetUIActive(!1), this.d1f())
     }
-    $vf(t) {
+    syf(t) {
         switch (t.ChatContentType) {
             case 0:
                 return new PhoneSystemChatItem_1.OtherChatGridData(t);
             case 1:
                 var i = new PhoneSystemChatItem_1.SelfChatGridData(t);
-                return i.OnOptionItemClickDelegate = this.bWf, i;
+                return i.OnOptionItemClickDelegate = this.RWf, i;
             case 2:
                 switch (t.ContentType) {
                     case 7:
@@ -252,133 +267,133 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
                 }
         }
     }
-    o1f() {
-        this.jvf.RefreshByData(this.HAf), this.vzf = !0
+    v1f() {
+        this.nyf.RefreshByData(this.jAf), this.yzf = !0
     }
-    cUf(t, i = !0) {
+    mUf(t, i = !0) {
         var s;
-        this.jvf && (s = this.GetScrollViewWithScrollbar(4)) && (t = this.jvf.GetItemByDisplayIndex(t)) && s.ScrollTo(t, i)
+        this.nyf && (s = this.GetScrollViewWithScrollbar(4)) && (t = this.nyf.GetItemByDisplayIndex(t)) && s.ScrollTo(t, i)
     }
-    Zlg(t) {
-        var i = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.Jlg(t));
+    e1g(t) {
+        var i = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.Zlg(t));
         this.RunAsyncTask(i)
     }
-    z8f(t) {
-        var i = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.R8f(t));
+    JVf(t) {
+        var i = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.LVf(t));
         this.RunAsyncTask(i)
     }
-    J8f(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.L8f(i), t => {
-            this.o6f(t, i)
-        });
-        this.RunAsyncTask(t)
-    }
-    o6f(t, i) {
-        1 === t && 0 === this.jvf.GetTemplateIndexByDisplayIndex(i) && ((t = this.jvf.GetProxyByDisplayIndex(i)) && t.StopInputtingAnimation(), this.$8f())
-    }
-    Z8f(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.w8f(i), t => {
+    ZVf(i) {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.wVf(i), t => {
             this.n6f(t, i)
         });
         this.RunAsyncTask(t)
     }
     n6f(t, i) {
-        1 !== t || 0 !== (t = this.jvf.GetTemplateIndexByDisplayIndex(i)) && 1 !== t || ((t = this.jvf.GetProxyByDisplayIndex(i)) && t.StopChatContentAnimation(), this.$8f())
+        1 === t && 0 === this.nyf.GetTemplateIndexByDisplayIndex(i) && ((t = this.nyf.GetProxyByDisplayIndex(i)) && t.StopInputtingAnimationNew(), this.WVf())
     }
     e6f(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.P8f(i), t => {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.PVf(i), t => {
             this.s6f(t, i)
         });
         this.RunAsyncTask(t)
     }
     s6f(t, i) {
-        1 === t && 2 === this.jvf.GetTemplateIndexByDisplayIndex(i) && ((t = this.jvf.GetProxyByDisplayIndex(i)) && t.StopTipsAnimation(), this.$8f())
+        1 !== t || 0 !== (t = this.nyf.GetTemplateIndexByDisplayIndex(i)) && 1 !== t || ((t = this.nyf.GetProxyByDisplayIndex(i)) && t.StopChatContentAnimation(), this.WVf())
     }
-    r6f(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.A8f(i), t => {
+    t6f(i) {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.AVf(i), t => {
             this.a6f(t, i)
         });
         this.RunAsyncTask(t)
     }
     a6f(t, i) {
-        1 === t && 5 === this.jvf.GetTemplateIndexByDisplayIndex(i) && ((t = this.jvf.GetProxyByDisplayIndex(i)) && t.StopRewardAnimation(), this.$8f())
+        1 === t && 2 === this.nyf.GetTemplateIndexByDisplayIndex(i) && ((t = this.nyf.GetProxyByDisplayIndex(i)) && t.StopTipsAnimation(), this.WVf())
     }
-    i6f(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.D8f(i), t => {
+    o6f(i) {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.DVf(i), t => {
             this.h6f(t, i)
         });
         this.RunAsyncTask(t)
     }
     h6f(t, i) {
-        1 === t && 4 === this.jvf.GetTemplateIndexByDisplayIndex(i) && ((t = this.jvf.GetProxyByDisplayIndex(i)) && t.StopBirthdayAnimation(), this.$8f())
+        1 === t && 5 === this.nyf.GetTemplateIndexByDisplayIndex(i) && ((t = this.nyf.GetProxyByDisplayIndex(i)) && t.StopRewardAnimation(), this.WVf())
     }
-    t6f(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.U8f(i), t => {
+    r6f(i) {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.UVf(i), t => {
             this.l6f(t, i)
         });
         this.RunAsyncTask(t)
     }
     l6f(t, i) {
-        1 === t && 3 === this.jvf.GetTemplateIndexByDisplayIndex(i) && ((t = this.jvf.GetProxyByDisplayIndex(i)) && t.StopTaskAnimation(), this.$8f())
+        1 === t && 4 === this.nyf.GetTemplateIndexByDisplayIndex(i) && ((t = this.nyf.GetProxyByDisplayIndex(i)) && t.StopBirthdayAnimation(), this.WVf())
     }
-    lDf() {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.iDf, this.j8f);
+    i6f(i) {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.xVf(i), t => {
+            this._6f(t, i)
+        });
         this.RunAsyncTask(t)
     }
-    jAf() {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.rDf, this.W8f);
+    _6f(t, i) {
+        1 === t && 3 === this.nyf.GetTemplateIndexByDisplayIndex(i) && ((t = this.nyf.GetProxyByDisplayIndex(i)) && t.StopTaskAnimation(), this.WVf())
+    }
+    _Df() {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.rDf, this.$Vf);
         this.RunAsyncTask(t)
     }
-    QAf() {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.oDf, this.Q8f);
+    $Af() {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.oDf, this.QVf);
         this.RunAsyncTask(t)
     }
-    uDf(t) {
-        var i = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.sDf(t));
+    KAf() {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.nDf, this.KVf);
+        this.RunAsyncTask(t)
+    }
+    cDf(t) {
+        var i = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.aDf(t));
         this.RunAsyncTask(i)
     }
-    async aDf(t) {
+    async hDf(t) {
         var i = t.IsFinished(),
             s = t.ShortMsgId;
         await PhoneMsgController_1.PhoneMsgController.UpdateProgressOfOneMessageAsync(s, t.ReadIndex, i), i && await ControllerHolder_1.ControllerHolder.PhoneMsgController.SetOneMessageAsReadAsync(s)
     }
-    cDf() {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.nDf);
+    dDf() {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.sDf);
         this.RunAsyncTask(t)
     }
-    a2f(t, i) {
-        var s = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.h2f(t, i));
+    kkf(t, i) {
+        var s = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.qkf(t, i));
         this.RunAsyncTask(s)
     }
-    IWf(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.vWf(i), t => {
-            this.SWf(t, i)
-        });
-        this.RunAsyncTask(t)
-    }
     TWf(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.MWf(i), t => {
-            this.EWf(t, i)
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.yWf(i), t => {
+            this.MWf(t, i)
         });
         this.RunAsyncTask(t)
     }
-    Y8f(i) {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.K8f(i), t => {
-            this.X8f(t, i)
+    bWf(i) {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.EWf(i), t => {
+            this.IWf(t, i)
         });
         this.RunAsyncTask(t)
     }
-    n2f() {
-        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.l2f);
+    zVf(i) {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", async () => this.XVf(i), t => {
+            this.YVf(t, i)
+        });
         this.RunAsyncTask(t)
     }
-    async YAf() {
-        this._Uf = !0, this.hUf = !0;
+    xkf() {
+        var t = new UiAsyncTask_1.UiAsyncTask("ChatPerformance", this.Okf);
+        this.RunAsyncTask(t)
+    }
+    async zAf() {
+        this.cUf = !0, this._Uf = !0;
         var t = 1e3 * this.GetScrollViewWithScrollbar(4).ScrollToDuration;
         await TimerSystem_1.GameplayTimerSystem.Wait(t)
     }
-    $8f() {
-        this._Uf = !1, this.hUf = !1, this.GetScrollViewWithScrollbar(4).StopMovement()
+    WVf() {
+        this.cUf = !1, this._Uf = !1, this.GetScrollViewWithScrollbar(4).StopMovement()
     }
 }
 exports.PhoneSystemChatPanel = PhoneSystemChatPanel;

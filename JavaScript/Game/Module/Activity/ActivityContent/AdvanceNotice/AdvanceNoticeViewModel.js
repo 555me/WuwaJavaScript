@@ -9,7 +9,7 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     AdvanceNoticeThumbItemData_1 = require("./AdvanceNoticeThumbItemData");
 class AdvanceNoticeViewModel {
     constructor() {
-        this.DefaultSelectedTabId = 0, this.TabIndex = 0, this.CurrentSubTabIndex = 0, this.TabList = [], this.SubTabIdList = [], this.CurrentTabView = "AdvanceNoticeNewRoleTabView", this.AdvanceNoticeThumbItemDataList = [], this.Jnf = new Map, this.ActivityId = 0, this.OnSwitchSubTabDelegate = void 0
+        this.DefaultSelectedTabId = 0, this.TabIndex = 0, this.CurrentSubTabIndex = 0, this.TabList = [], this.SubTabIdList = [], this.CurrentTabView = "AdvanceNoticeNewRoleTabView", this.AdvanceNoticeThumbItemDataList = [], this.dsf = new Map, this.ActivityId = 0, this.OnSwitchSubTabDelegate = void 0
     }
     get TabId() {
         return this.TabList[this.TabIndex]
@@ -21,12 +21,12 @@ class AdvanceNoticeViewModel {
         this.TabIndex = e;
         var e = this.TabList[e],
             t = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabInfoById(e);
-        this.SubTabIdList = t.SubTabIdList, this.CurrentSubTabIndex = 0, this.AdvanceNoticeThumbItemDataList.length = 0, this.Jnf.clear(), this.CurrentTabView = AdvanceNoticeDefine_1.advanceNoticeTabTypeToTabViewName[t.Type];
+        this.SubTabIdList = t.SubTabIdList, this.CurrentSubTabIndex = 0, this.AdvanceNoticeThumbItemDataList.length = 0, this.dsf.clear(), this.CurrentTabView = AdvanceNoticeDefine_1.advanceNoticeTabTypeToTabViewName[t.Type];
         for (const i of t.SubTabIdList) {
             var a = this.hPm(t.Type, i);
             this.AdvanceNoticeThumbItemDataList.push(a)
         }
-        this.Znf()
+        this.msf()
     }
     hPm(e, t) {
         var a = new AdvanceNoticeThumbItemData_1.AdvanceNoticeThumbItemData;
@@ -45,7 +45,7 @@ class AdvanceNoticeViewModel {
                 i = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabCostumeById(t), a.BgTexturePath = i.ThumbnailPic, a.NameTextId = i.ThumbnailText;
                 break;
             case 5:
-                i = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabEnemyById(t), a.BgTexturePath = i.ThumbnailPic, a.NameTextId = i.ThumbnailText, this.Jnf?.set(i.Type, a);
+                i = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabEnemyById(t), a.BgTexturePath = i.ThumbnailPic, a.NameTextId = i.ThumbnailText, this.dsf?.set(i.Type, a);
                 break;
             case 6:
                 i = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabActivityById(t), a.BgTexturePath = i.ThumbnailPic, a.NameTextId = i.ThumbnailText;
@@ -55,10 +55,10 @@ class AdvanceNoticeViewModel {
         }
         return a.TabId = this.TabId, a.SubTabId = t, a
     }
-    Znf() {
+    msf() {
         let e = 0;
-        var t = this.Jnf?.size;
-        for (const a of this.Jnf) {
+        var t = this.dsf?.size;
+        for (const a of this.dsf) {
             if (++e === t) break;
             a[1].ShowLine = !0
         }

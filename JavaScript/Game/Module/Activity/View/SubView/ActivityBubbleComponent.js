@@ -7,7 +7,7 @@ const TimeUtil_1 = require("../../../../Common/TimeUtil"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
 class ActivityBubbleComponent {
     constructor(e, t, i, r) {
-        this.mrg = e, this.frg = t, this.grg = i, this.Crg = r, this.Pe = void 0, this.prg = !1
+        this.frg = e, this.grg = t, this.Crg = i, this.prg = r, this.Pe = void 0, this.vrg = !1
     }
     RefreshBubble(e) {
         this.Pe = e;
@@ -15,32 +15,32 @@ class ActivityBubbleComponent {
         if (e.RedPointShowState) return this.HideBubble(), !1;
         if (e.UpdateImportantBubble(), !e.IsShowImportantBubble || 0 === e.BubbleType) return this.HideBubble(), !1;
         if (3 !== e.BubbleType && t.CheckBubbleHasClicked(e.Id, e.BubbleType)) return this.HideBubble(), !1;
-        t = ActivityBubbleComponent.vrg.get(e.BubbleType);
+        t = ActivityBubbleComponent.yrg.get(e.BubbleType);
         if (!t) return this.HideBubble(), !1;
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         if (!t) return this.HideBubble(), !1;
-        this.ShowBubble(), this.Crg(t, this.frg, !1);
+        this.ShowBubble(), this.prg(t, this.grg, !1);
         t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(this.L2e(e.BubbleEndShowTime)).CountDownText;
-        return t && this.grg.SetText(t), !0
+        return t && this.Crg.SetText(t), !0
     }
     ShowBubble() {
-        this.prg = !0, this.mrg.SetUIActive(!0)
+        this.vrg = !0, this.frg.SetUIActive(!0)
     }
     HideBubble() {
-        this.prg = !1, this.mrg.SetUIActive(!1)
+        this.vrg = !1, this.frg.SetUIActive(!1)
     }
     CheckToUpdateBubbleClickState() {
         var e;
-        return !(!this.prg || 0 === this.Pe.BubbleType) && (e = ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), ModelManager_1.ModelManager.ActivityModel.SetBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), e !== ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType))
+        return !(!this.vrg || 0 === this.Pe.BubbleType) && (e = ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), ModelManager_1.ModelManager.ActivityModel.SetBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), e !== ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType))
     }
     GetIsShowBubble() {
-        return this.prg
+        return this.vrg
     }
     L2e(e) {
         var t = TimeUtil_1.TimeUtil.GetServerTime();
         return Math.max(e - t, 1)
     }
-}(exports.ActivityBubbleComponent = ActivityBubbleComponent).vrg = new Map([
+}(exports.ActivityBubbleComponent = ActivityBubbleComponent).yrg = new Map([
     [1, "WhiteTimeIcon"],
     [2, "YellowTimeIcon"],
     [3, "RedTimeIcon"]

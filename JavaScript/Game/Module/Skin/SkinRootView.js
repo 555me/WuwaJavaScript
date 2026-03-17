@@ -29,7 +29,7 @@ const UE = require("ue"),
     SkinRootViewModel_1 = require("./SkinRootViewModel");
 class SkinRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TabViewComponent = void 0, this.TabComponent = void 0, this.TabDataList = [], this.C0t = void 0, this.yil = void 0, this.k9m = void 0, this.Gjg = !1, this.L6e = 0, this.Nlo = 0, this.$Oe = () => {
+        super(...arguments), this.TabViewComponent = void 0, this.TabComponent = void 0, this.TabDataList = [], this.C0t = void 0, this.yil = void 0, this.k9m = void 0, this.mrC = !1, this.L6e = 0, this.Nlo = 0, this.$Oe = () => {
             const e = this.yil.NeedLoadRole;
             e && BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "CloseRoleSkinView"), this.CloseMe(() => {
                 e && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "CloseRoleSkinView")
@@ -81,20 +81,20 @@ class SkinRootView extends UiViewBase_1.UiViewBase {
     }
     OnHandleLoadScene() {
         var e;
-        UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor(), (this.yil.NeedLoadRole || this.Gjg) && (e = UiSceneManager_1.UiSceneManager.GetActorByTag("RoleFloorCase")) && (this.Nlo = EffectUtil_1.EffectUtil.SpawnUiEffect("RoleSystemFloorEffect", "[RoleRootView.LoadFloorEffect]", e.D_GetTransform(), new EffectContext_1.EffectContext(void 0, e)))
+        UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor(), (this.yil.NeedLoadRole || this.mrC) && (e = UiSceneManager_1.UiSceneManager.GetActorByTag("RoleFloorCase")) && (this.Nlo = EffectUtil_1.EffectUtil.SpawnUiEffect("RoleSystemFloorEffect", "[RoleRootView.LoadFloorEffect]", e.D_GetTransform(), new EffectContext_1.EffectContext(void 0, e)))
     }
     async OnHandlePostLoadSceneAsync(e) {
         var t;
-        this.yil.TsUiSceneRoleActor || (this.yil.NeedLoadRole || this.Gjg ? (await this.Jjd(), this.Gjg = !1) : (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.yil.TsUiSceneRoleActor = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.k9m.TsUiSceneRoleActor = t))
+        this.yil.TsUiSceneRoleActor || (this.yil.NeedLoadRole || this.mrC ? (await this.Jjd(), this.mrC = !1) : (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.yil.TsUiSceneRoleActor = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.k9m.TsUiSceneRoleActor = t))
     }
     async Jjd() {
         var e = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1),
             t = (this.yil.TsUiSceneRoleActor = e, this.k9m.TsUiSceneRoleActor = e, ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.yil.RoleId)),
             t = (await RoleController_1.RoleController.RefreshUiSceneRoleActorAsync(this.yil.TsUiSceneRoleActor, this.yil.RoleId, t.GetRoleSkinId()), UiSceneManager_1.UiSceneManager.GetActorByTag("RoleCase"));
-        t && e.Model.CheckGetComponent(1)?.SetTransformByTag("RoleCase"), this.Gjg && (0 === this.yil.GetModelState() || 1 === this.yil.GetModelState() ? UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor() : UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor())
+        t && e.Model.CheckGetComponent(1)?.SetTransformByTag("RoleCase"), this.mrC && (0 === this.yil.GetModelState() || 1 === this.yil.GetModelState() ? UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor() : UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor())
     }
     OnHandleReleaseScene() {
-        UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor(), EffectSystem_1.EffectSystem.IsValid(this.Nlo) && EffectSystem_1.EffectSystem.StopEffectById(this.Nlo, "[RoleRootView.HandleReleaseScene]", !1), this.Gjg = !0, this.m8l()
+        UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor(), EffectSystem_1.EffectSystem.IsValid(this.Nlo) && EffectSystem_1.EffectSystem.StopEffectById(this.Nlo, "[RoleRootView.HandleReleaseScene]", !1), this.mrC = !0, this.m8l()
     }
     OnBeforeShow() {
         this.UpdateDynamicTabComponent(), this.RefreshGamePadKeyTip()

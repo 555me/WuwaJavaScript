@@ -20,7 +20,7 @@ const UE = require("ue"),
     LordGymThirdBossItem_1 = require("./LordGymThirdBossItem");
 class LordGymThirdBossSelectView extends LordGymLordEntranceSelectView_1.LordGymLordEntranceSelectView {
     constructor() {
-        super(...arguments), this.zzf = !1, this.ShopTextId = "BossChanllengeShop", this.ConfirmTextId = "BossChanllengeStart", this.ShopTabIndex = PayShopDefine_1.LORD_GYM_THIRD_TAB_INDEX, this.c1o = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)), this.MBf = 0, this.I5t = () => {
+        super(...arguments), this.Jzf = !1, this.ShopTextId = "BossChanllengeShop", this.ConfirmTextId = "BossChanllengeStart", this.ShopTabIndex = PayShopDefine_1.LORD_GYM_THIRD_TAB_INDEX, this.c1o = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)), this.EBf = 0, this.I5t = () => {
             var e;
             ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(401)).FunctionMap.set(2, () => {
                 ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() => {
@@ -53,9 +53,9 @@ class LordGymThirdBossSelectView extends LordGymLordEntranceSelectView_1.LordGym
     InitSelect() {}
     async OnBeforeStartAsync() {
         var e;
-        await super.OnBeforeStartAsync(), UiSceneManager_1.UiSceneManager.HasLordSkeletalHandle() || UiSceneManager_1.UiSceneManager.InitLordSkeletalHandle(), await this.InitSelectAsync(), this.OpenParam?.IsPlaySpecialSequence && (e = LordGymEntranceById_1.configLordGymEntranceById.GetConfig(this.SelectedEntranceId))?.LordUISceneEffect && await this.EBf(e.LordUISceneEffect)
+        await super.OnBeforeStartAsync(), UiSceneManager_1.UiSceneManager.HasLordSkeletalHandle() || UiSceneManager_1.UiSceneManager.InitLordSkeletalHandle(), await this.InitSelectAsync(), this.OpenParam?.IsPlaySpecialSequence && (e = LordGymEntranceById_1.configLordGymEntranceById.GetConfig(this.SelectedEntranceId))?.LordUISceneEffect && await this.IBf(e.LordUISceneEffect)
     }
-    async EBf(e) {
+    async IBf(e) {
         const r = new CustomPromise_1.CustomPromise;
         EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.c1o, e, "LordGymSceneEffect", void 0, 1, void 0, (e, t) => {
             r.SetResult()
@@ -77,16 +77,16 @@ class LordGymThirdBossSelectView extends LordGymLordEntranceSelectView_1.LordGym
     }
     OnHandleLoadScene() {
         var e;
-        UiSceneManager_1.UiSceneManager.HasLordSkeletalHandle() ? ControllerHolder_1.ControllerHolder.LordGymController.CreateLordModelByEntranceId() : (UiSceneManager_1.UiSceneManager.InitLordSkeletalHandle(), ControllerHolder_1.ControllerHolder.LordGymController.CreateLordModelByEntranceId(), ControllerHolder_1.ControllerHolder.LordGymController.LoadLordModelByEntranceId(this.SelectedEntranceId, !0, !0)), this.OpenParam?.IsPlaySpecialSequence && !this.zzf && (e = LordGymEntranceById_1.configLordGymEntranceById.GetConfig(this.SelectedEntranceId))?.LordUISceneEffect && (this.MBf = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.c1o, e.LordUISceneEffect, "LordGymSceneEffect", void 0, 1)), ControllerHolder_1.ControllerHolder.LordGymController.PlayLordModelMaterialAnimationByEntranceId(this.SelectedEntranceId, void 0, void 0, this.zzf, !this.zzf), this.zzf = !0
+        UiSceneManager_1.UiSceneManager.HasLordSkeletalHandle() ? ControllerHolder_1.ControllerHolder.LordGymController.CreateLordModelByEntranceId() : (UiSceneManager_1.UiSceneManager.InitLordSkeletalHandle(), ControllerHolder_1.ControllerHolder.LordGymController.CreateLordModelByEntranceId(), ControllerHolder_1.ControllerHolder.LordGymController.LoadLordModelByEntranceId(this.SelectedEntranceId, !0, !0)), this.OpenParam?.IsPlaySpecialSequence && !this.Jzf && (e = LordGymEntranceById_1.configLordGymEntranceById.GetConfig(this.SelectedEntranceId))?.LordUISceneEffect && (this.EBf = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.c1o, e.LordUISceneEffect, "LordGymSceneEffect", void 0, 1)), ControllerHolder_1.ControllerHolder.LordGymController.PlayLordModelMaterialAnimationByEntranceId(this.SelectedEntranceId, void 0, void 0, this.Jzf, !this.Jzf), this.Jzf = !0
     }
     async OnHandlePostLoadSceneAsync(e) {
         e && await ModelManager_1.ModelManager.LordGymModel.EnterLordGymThirdBossScene(!0)
     }
     async OnHandlePreReleaseSceneAsync(e) {
-        return e && ModelManager_1.ModelManager.LordGymModel.ExitLordGymThirdBossScene(), Promise.resolve()
+        return e && (ModelManager_1.ModelManager.LordGymModel.ExitLordGymThirdBossScene(), ModelManager_1.ModelManager.LordGymModel.DestroyLordGymThirdBossSequenceActor()), Promise.resolve()
     }
     OnHandleReleaseScene() {
-        UiSceneManager_1.UiSceneManager.DestroyLordSkeletalHandle(), EffectSystem_1.EffectSystem.IsValid(this.MBf) && (EffectSystem_1.EffectSystem.StopEffectById(this.MBf, "[LordGymThirdBossSelectView.OnBeforeDestroy]", !0), this.MBf = 0), ModelManager_1.ModelManager.LordGymModel.DestroyLordGymThirdBossSequenceActor()
+        UiSceneManager_1.UiSceneManager.DestroyLordSkeletalHandle(), EffectSystem_1.EffectSystem.IsValid(this.EBf) && (EffectSystem_1.EffectSystem.StopEffectById(this.EBf, "[LordGymThirdBossSelectView.OnBeforeDestroy]", !0), this.EBf = 0)
     }
     SelectLordEntranceByIndex(e) {
         var t = this.LordEntranceList[e];
@@ -96,7 +96,7 @@ class LordGymThirdBossSelectView extends LordGymLordEntranceSelectView_1.LordGym
         0 !== this.LordEntranceList[e] && (this.LordEntranceScrollView?.GetGenericLayout()?.SelectGridProxy(e), this.SelectedEntranceId = this.LordEntranceList[e], await ControllerHolder_1.ControllerHolder.LordGymController.LoadLordModelByEntranceId(this.SelectedEntranceId, !1), e = (e + 1).toString(), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(LordGymDefine_1.LORD_GYM_BOSS_SPRITE_PATH, e, e), this.GetSprite(7), !0), this.PlaySequence("Switch"))
     }
     OnBeforeDestroy() {
-        EffectSystem_1.EffectSystem.IsValid(this.MBf) && (EffectSystem_1.EffectSystem.StopEffectById(this.MBf, "[LordGymThirdBossSelectView.OnBeforeDestroy]", !0), this.MBf = 0), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity()
+        EffectSystem_1.EffectSystem.IsValid(this.EBf) && (EffectSystem_1.EffectSystem.StopEffectById(this.EBf, "[LordGymThirdBossSelectView.OnBeforeDestroy]", !0), this.EBf = 0), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity()
     }
 }
 exports.LordGymThirdBossSelectView = LordGymThirdBossSelectView;

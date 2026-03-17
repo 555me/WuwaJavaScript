@@ -437,14 +437,14 @@ class HonamiStoryMobileBagInfoPanel extends HonamiStoryBackpackPanelBase_1.Honam
                     if (!s) return !1;
                     for (const c of f.GetGridFillPositionList())
                         if (!a.has(c)) return !1;
-                    if (!this.w1f(i, e, r, f, h)) return !1;
+                    if (!this.H1f(i, e, r, f, h)) return !1;
                     n.add(f)
                 }
             }
         }
         return !0
     }
-    w1f(t, i, s, e, r) {
+    H1f(t, i, s, e, r) {
         var h = this.RXl.GetItemDataByInstanceId(s.GetIncId(), !1),
             a = this.RXl.GetItemDataByInstanceId(e.GetIncId(), !1);
         if (h && a) {

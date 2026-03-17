@@ -5,8 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class RoleVisionCommonItem extends UiPanelBase_1.UiPanelBase {
-    constructor(t, e, i, s = !1) {
-        super(), this.AnimationState = !1, this.CurrentIndex = void 0, this.CurrentData = void 0, this.RoleData = void 0, this.ShowType = 0, this.wqe = void 0, this.NeedRedDot = !1, this.OnDragItemDragBegin = () => {
+    constructor(t, e, i, s = !1, h = !1, n = 0) {
+        super(), this.AnimationState = !1, this.CurrentIndex = void 0, this.CurrentData = void 0, this.RoleData = void 0, this.ShowType = 0, this.wqe = void 0, this.NeedRedDot = !1, this.NeedShowOccupyDetail = !1, this.Source = 0, this.OnDragItemDragBegin = () => {
             this.OnDragBegin()
         }, this.OnDragItemDragEnd = () => {
             this.OnDragEnd()
@@ -18,7 +18,7 @@ class RoleVisionCommonItem extends UiPanelBase_1.UiPanelBase {
             this.OnScrollToScrollViewEvent()
         }, this.OnRemoveFromScrollView = () => {
             this.OnRemoveFromScrollViewEvent()
-        }, this.CurrentIndex = e, this.wqe = t, this.RoleData = i, this.NeedRedDot = s
+        }, this.CurrentIndex = e, this.wqe = t, this.RoleData = i, this.NeedRedDot = s, this.NeedShowOccupyDetail = h, this.Source = n
     }
     async Init() {
         await this.CreateByActorAsync(this.wqe.GetOwner()), this.SetUiActive(!0)

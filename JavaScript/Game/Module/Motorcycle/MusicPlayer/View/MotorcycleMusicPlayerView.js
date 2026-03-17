@@ -45,33 +45,33 @@ const puerts_1 = require("puerts"),
     START_SCROLL_COUNT = 3;
 class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.oUm = new Map, this.nUm = void 0, this.sUm = -1, this.aUm = void 0, this.ODm = void 0, this.hUm = void 0, this.lUm = void 0, this._Um = void 0, this.TDe = void 0, this.dCg = void 0, this.uUm = 0, this.ZJm = void 0, this.eZm = void 0, this.cUm = Rotator_1.Rotator.Create(0, 0, 0), this.tZm = !1, this.pCf = Vector2D_1.Vector2D.Create(0, 0), this.vCf = [], this.cGf = [], this.bzf = void 0, this.yCf = () => {
+        super(...arguments), this.xqe = void 0, this.oUm = new Map, this.nUm = void 0, this.sUm = -1, this.aUm = void 0, this.ODm = void 0, this.hUm = void 0, this.lUm = void 0, this._Um = void 0, this.TDe = void 0, this.mCg = void 0, this.uUm = 0, this.ZJm = void 0, this.eZm = void 0, this.cUm = Rotator_1.Rotator.Create(0, 0, 0), this.tZm = !1, this.UCf = Vector2D_1.Vector2D.Create(0, 0), this.xCf = [], this.dGf = [], this.Rzf = void 0, this.BCf = () => {
             var i = this.nUm.GetItems();
-            this.vCf.length = i.length;
-            for (let t = 0; t < i.length; t++) this.vCf[t] ? (this.vCf[t].Distance = Math.abs(i[t].GetCurrentMovePercentage() - .5), this.vCf[t].UiItem = i[t].GetRootItem()) : this.vCf[t] = {
+            this.xCf.length = i.length;
+            for (let t = 0; t < i.length; t++) this.xCf[t] ? (this.xCf[t].Distance = Math.abs(i[t].GetCurrentMovePercentage() - .5), this.xCf[t].UiItem = i[t].GetRootItem()) : this.xCf[t] = {
                 UiItem: i[t].GetRootItem(),
                 Distance: Math.abs(i[t].GetCurrentMovePercentage() - .5)
             };
-            this.vCf.sort((t, i) => t.Distance - i.Distance);
+            this.xCf.sort((t, i) => t.Distance - i.Distance);
             let e = !1;
-            for (let t = 1; t < this.vCf.length; t += 2) {
-                var s = this.vCf[t - 1].UiItem.GetHierarchyIndex();
-                if (this.vCf[t].UiItem.GetHierarchyIndex() > s || this.vCf[t + 1]?.UiItem.GetHierarchyIndex() > s) {
+            for (let t = 1; t < this.xCf.length; t += 2) {
+                var s = this.xCf[t - 1].UiItem.GetHierarchyIndex();
+                if (this.xCf[t].UiItem.GetHierarchyIndex() > s || this.xCf[t + 1]?.UiItem.GetHierarchyIndex() > s) {
                     e = !0;
                     break
                 }
             }
             if (e)
-                for (const t of this.vCf) t.UiItem.SetHierarchyIndex(-1)
+                for (const t of this.xCf) t.UiItem.SetHierarchyIndex(-1)
         }, this.mUm = () => {
             ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetIsPause() || (this.uUm -= CD_ROTATE_SPEED, this.uUm < -360 && (this.uUm += 360), this.cUm.Yaw = this.uUm, this.GetSprite(22).SetUIRelativeRotation(this.cUm.ToUeRotator()))
-        }, this.mCg = () => {
+        }, this.fCg = () => {
             this.gUm()
         }, this.CUm = () => {
             var t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum();
             const i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayMusicId(); - 1 !== t && -1 !== i && this.sUm === t ? (this.LUm(), this.PUm(this.sUm, !1, !1, () => {
                 var t;
-                this.xqe && -1 !== (t = this.cGf.findIndex(t => t.Id === i)) && !this.IsItemInViewport(t) && this.xqe.ScrollToGridIndex(t, !1)
+                this.xqe && -1 !== (t = this.dGf.findIndex(t => t.Id === i)) && !this.IsItemInViewport(t) && this.xqe.ScrollToGridIndex(t, !1)
             }), this.nUm.RefreshItems()) : this.pUm(), this.vUm()
         }, this.yUm = t => {
             t = new MotorcycleAlbumItemGrid(t);
@@ -96,14 +96,14 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
         }, this.SUm = t => {
             this.nUm?.AttachToIndex(t.GetCurrentShowItemIndex())
         }, this.dUm = i => {
-            if (void 0 !== this.bzf) {
-                if (i !== this.bzf) return;
-                this.bzf = void 0
+            if (void 0 !== this.Rzf) {
+                if (i !== this.Rzf) return;
+                this.Rzf = void 0
             }
             if (this.sUm !== i) {
                 var t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList();
                 this.sUm === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && (ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum() === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetPlayList(Array.from(t)), this.iZm(!1)), this.sUm = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "MotorMusicAlbum", this.aUm.findIndex(t => t.Id === i) + 1, this.aUm.length), this.PUm(i, !0, !1, () => {
-                    var t = this.cGf.findIndex(t => t.Id === ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayMusicId()),
+                    var t = this.dGf.findIndex(t => t.Id === ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayMusicId()),
                         t = -1 !== t ? t : 0;
                     0 !== this.xqe.GetDisplayGridNum() && (this.IsItemInViewport(t) ? this.xqe.ResetGridController() : this.xqe.ScrollToGridIndex(t, !0), t = this.xqe.GetGrid(t)) && Info_1.Info.IsInGamepad() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t)
                 }), this.GetButton(5).RootUIComp.SetUIActive(this.sUm === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && 2 <= (this.ODm?.length ?? 0)), this.GetButton(26)?.RootUIComp.SetUIActive(this.nUm.GetCurrentSelectIndex() < this.aUm.length - 1), this.GetButton(27)?.RootUIComp.SetUIActive(0 < this.nUm.GetCurrentSelectIndex()), this.GetButton(19).RootUIComp.SetUIActive(this.sUm !== ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId());
@@ -126,9 +126,9 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
             ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetIsPause() ? ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.ResumeMusic() : ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PauseMusic(), this.oZm(), this.pUm()
         }, this.XRo = () => {
             ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.QuickPlayMusic(), this.oZm()
-        }, this.SCf = () => {
+        }, this.kCf = () => {
             ControllerHolder_1.ControllerHolder.UiNavigationNewController.ResetNavigationFocusForViewWithDirtyCheck(), this.nUm?.AttachToNextItem(1)
-        }, this.MCf = () => {
+        }, this.qCf = () => {
             ControllerHolder_1.ControllerHolder.UiNavigationNewController.ResetNavigationFocusForViewWithDirtyCheck(), this.nUm?.AttachToNextItem(-1)
         }, this.BUm = () => {
             let t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetPlayMode();
@@ -185,8 +185,8 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
             [17, this.XRo],
             [18, this.BUm],
             [19, this.qUm],
-            [26, this.SCf],
-            [27, this.MCf]
+            [26, this.kCf],
+            [27, this.qCf]
         ]
     }
     OnAddEventListener() {
@@ -208,20 +208,20 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
         }), await Promise.all([i.Promise, e.Promise, s.Promise])
     }
     async OnBeforeStartAsync() {
-        this.hUm = (0, puerts_1.toManualReleaseDelegate)(this.wUm), await this.LoadCurveResource(), this.ZJm = this.GetItem(24)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.eZm = this.GetItem(25)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.CloseMe.bind(this)), this.Jfo(), this.Rzf(), this.Lzf();
-        let i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum(); - 1 === i && (ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PlayDefaultMusic(), i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum()), this.sZm(i), this.bzf = i, this.nUm.ReloadView(this.aUm.length, this.aUm);
+        this.hUm = (0, puerts_1.toManualReleaseDelegate)(this.wUm), await this.LoadCurveResource(), this.ZJm = this.GetItem(24)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.eZm = this.GetItem(25)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.CloseMe.bind(this)), this.Jfo(), this.Lzf(), this.wzf();
+        let i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum(); - 1 === i && (ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PlayDefaultMusic(), i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum()), this.sZm(i), this.Rzf = i, this.nUm.ReloadView(this.aUm.length, this.aUm);
         var t = this.aUm.findIndex(t => t.Id === i),
-            t = (this.nUm.AttachToIndex(Math.max(t - START_SCROLL_COUNT, 0), !0), this.nUm.AttachToIndex(t, !1), this.TDe = TimerSystem_1.TimerSystem.Forever(this.mUm, TimerSystem_1.MIN_TIME), this.dCg = TimerSystem_1.TimerSystem.Forever(this.mCg, CommonDefine_1.MILLIONSECOND_PER_SECOND), this.kUm(), this.LUm(), this.gUm(), this.vUm(), this.oZm(), GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION)),
+            t = (this.nUm.AttachToIndex(Math.max(t - START_SCROLL_COUNT, 0), !0), this.nUm.AttachToIndex(t, !1), this.TDe = TimerSystem_1.TimerSystem.Forever(this.mUm, TimerSystem_1.MIN_TIME), this.mCg = TimerSystem_1.TimerSystem.Forever(this.fCg, CommonDefine_1.MILLIONSECOND_PER_SECOND), this.kUm(), this.LUm(), this.gUm(), this.vUm(), this.oZm(), GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION)),
             e = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION);
         0 !== t && 0 !== e || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorMusicTips01")
     }
     Jfo() {
-        this.nUm = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(2).GetOwner(), !0), this.GetItem(3)?.SetUIActive(!1), this.nUm.CreateItems(this.GetItem(3).GetOwner(), -(this.GetItem(3).GetWidth() - ITEM_SPACING), this.yUm, 0), this.nUm.SetShowItemNum(FORCE_SHOW_ALBUM_COUNT), this.nUm.SetMoveItemsCallback(this.yCf), this.nUm.SetMoveMultiFactor(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetAlbumVelocity());
+        this.nUm = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(2).GetOwner(), !0), this.GetItem(3)?.SetUIActive(!1), this.nUm.CreateItems(this.GetItem(3).GetOwner(), -(this.GetItem(3).GetWidth() - ITEM_SPACING), this.yUm, 0), this.nUm.SetShowItemNum(FORCE_SHOW_ALBUM_COUNT), this.nUm.SetMoveItemsCallback(this.BCf), this.nUm.SetMoveMultiFactor(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetAlbumVelocity());
         var t = this.GetLoopScrollViewComponent(20),
             i = this.GetItem(7)?.GetOwner();
         t && i && (this.xqe = new LoopScrollView_1.LoopScrollView(t, i, this.EUm))
     }
-    Lzf() {
+    wzf() {
         const t = ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicList() ?? [];
         for (const i of t) i.Album.forEach(t => {
             this.oUm.has(t) || this.oUm.set(t, []), this.oUm.get(t).push(i.Id)
@@ -235,16 +235,16 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
             })
         }
     }
-    Rzf() {
-        var t = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(26), 1, this.SCf),
-            i = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(27), 1, this.MCf);
+    Lzf() {
+        var t = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(26), 1, this.kCf),
+            i = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(27), 1, this.qCf);
         t.ShouldPlayLongPressSound = !0, i.ShouldPlayLongPressSound = !0
     }
     OnBeforeShow() {
         var t = this.RootItem.GetRootCanvas().GetViewportSize(),
             i = MathUtils_1.MathUtils.RangeClamp(this.GetItem(2).GetPositionInScreen(!0).X, 0, t.X, -1, 1),
             t = MathUtils_1.MathUtils.RangeClamp(this.GetItem(2).GetPositionInScreen(!0).Y, 0, t.Y, 1, -1);
-        this.pCf.X = -i, this.pCf.Y = -t, UiLayer_1.UiLayer.UiRootItem.GetRootCanvas().ProjectCenterOffset = this.pCf.ToUeVector2D()
+        this.UCf.X = -i, this.UCf.Y = -t, UiLayer_1.UiLayer.UiRootItem.GetRootCanvas().ProjectCenterOffset = this.UCf.ToUeVector2D()
     }
     OnAfterHide() {
         UiLayer_1.UiLayer.UiRootItem.GetRootCanvas().ProjectCenterOffset = Vector2D_1.Vector2D.ZeroVector
@@ -260,7 +260,7 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
         t.sort((t, i) => t.Config.SortIndex - i.Config.SortIndex), this.aUm = t
     }
     OnBeforeDestroy() {
-        this.hUm && ((0, puerts_1.releaseManualReleaseDelegate)(this.wUm), this.hUm = void 0), TimerSystem_1.TimerSystem.Has(this._Um) && (TimerSystem_1.TimerSystem.Remove(this._Um), this._Um = void 0), this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0), this.dCg && (TimerSystem_1.TimerSystem.Remove(this.dCg), this.dCg = void 0), this.OUm(), this.sUm === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && (this.iZm(!0), ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum() === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId()) && ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetPlayList(Array.from(ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList())), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.SendFavoriteUpdateRequest(), UiLayer_1.UiLayer.UiRootItem.GetRootCanvas().ProjectCenterOffset = Vector2D_1.Vector2D.ZeroVector, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.ClearAlbum2MusicCache(), MotorcycleAlbumItemGrid.RotateCurve = void 0, MotorcycleAlbumItemGrid.ScaleCurve = void 0, MotorcycleAlbumItemGrid.AlphaCurve = void 0
+        this.hUm && ((0, puerts_1.releaseManualReleaseDelegate)(this.wUm), this.hUm = void 0), TimerSystem_1.TimerSystem.Has(this._Um) && (TimerSystem_1.TimerSystem.Remove(this._Um), this._Um = void 0), this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0), this.mCg && (TimerSystem_1.TimerSystem.Remove(this.mCg), this.mCg = void 0), this.OUm(), this.sUm === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId() && (this.iZm(!0), ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum() === ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetFavoriteAlbumId()) && ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetPlayList(Array.from(ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList())), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.SendFavoriteUpdateRequest(), UiLayer_1.UiLayer.UiRootItem.GetRootCanvas().ProjectCenterOffset = Vector2D_1.Vector2D.ZeroVector, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.ClearAlbum2MusicCache(), MotorcycleAlbumItemGrid.RotateCurve = void 0, MotorcycleAlbumItemGrid.ScaleCurve = void 0, MotorcycleAlbumItemGrid.AlphaCurve = void 0
     }
     iZm(t = 0) {
         var i;
@@ -300,7 +300,7 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
                 IsFavorite: ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.IsMusicFavorite(t)
             }
         });
-        this.cGf = t, this.xqe.RefreshByData(t, !1, s, e), this.GetItem(23)?.SetUIActive(0 === t.length)
+        this.dGf = t, this.xqe.RefreshByData(t, !1, s, e), this.GetItem(23)?.SetUIActive(0 === t.length)
     }
     pUm() {
         this.LUm(), this.PUm(this.sUm), this.nUm.RefreshItems()

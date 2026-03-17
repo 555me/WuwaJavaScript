@@ -48,7 +48,7 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
         }, this.DTc = () => {
             var t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0);
             t && (t = UiSceneManager_1.UiSceneManager.RayTraceDangoActor(t)) && (t = {
-                SelectDangoId: (t.Model?.CheckGetComponent(25)).DangoId,
+                SelectDangoId: (t.Model?.CheckGetComponent(27)).DangoId,
                 LegMatchData: this.wTc,
                 DangoActorList: this.ot1
             }, AudioSystem_1.AudioSystem.PostEvent("play_ui_tuanzi_saima_click_large"), UiManager_1.UiManager.OpenView("RacingBetsBettingView", t))
@@ -76,7 +76,7 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
         }, this.FTc = () => {
             var t;
             0 === this.rt1 || 2 === this.rt1 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_MainPage_MatchNotStart") : 1 === this.rt1 ? (t = {
-                SelectDangoId: (this.ot1[0].Model?.CheckGetComponent(25)).DangoId,
+                SelectDangoId: (this.ot1[0].Model?.CheckGetComponent(27)).DangoId,
                 LegMatchData: this.wTc,
                 DangoActorList: this.ot1
             }, UiManager_1.UiManager.OpenView("RacingBetsBettingView", t)) : (RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(this.ETc.Id, this.wTc.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsWatchGameRecord, this.wTc.Id))
@@ -226,16 +226,16 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
         var s = 2 === e.Type;
         for (let t = 0; t < i.length; t++) {
             var a = i[t],
-                n = a.Model.CheckGetComponent(25),
+                n = a.Model.CheckGetComponent(27),
                 h = e.GetDangoActorData(n.DangoId),
-                a = a.Model.CheckGetComponent(26),
+                a = a.Model.CheckGetComponent(28),
                 r = s ? t + 1 : 0,
                 n = e.BetDangoId === n.DangoId;
             a.SetOffset(h.DangoOffset), a.Refresh(h.Odds / 100, r, n)
         }
     }
     pDc(t, i) {
-        for (const e of t) e.Model.CheckGetComponent(26).SetVisible(i)
+        for (const e of t) e.Model.CheckGetComponent(28).SetVisible(i)
     }
     a3c() {
         this._t1(), this.lt1()

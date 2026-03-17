@@ -6,13 +6,13 @@ const AudioSystem_1 = require("../../../Core/Audio/AudioSystem"),
     LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowPostAudioEvent extends LevelFlowActionBase_1.LevelFlowActionBase {
     constructor() {
-        super(...arguments), this.Pfg = ""
+        super(...arguments), this.Afg = ""
     }
     Init(e) {
-        return this.Pfg = e, this
+        return this.Afg = e, this
     }
     OnExecute() {
-        AudioSystem_1.AudioSystem.PostEvent(this.Pfg), this.FinishExecute(!0)
+        AudioSystem_1.AudioSystem.PostEvent(this.Afg), this.FinishExecute(!0)
     }
 }
 exports.LevelFlowPostAudioEvent = LevelFlowPostAudioEvent;

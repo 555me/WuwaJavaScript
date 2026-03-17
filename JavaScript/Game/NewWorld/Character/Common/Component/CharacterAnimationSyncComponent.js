@@ -36,22 +36,22 @@ let CharacterAnimationSyncComponent = CharacterAnimationSyncComponent_1 = class 
             this.AfterTickInner(t)
         }, this.fwa = 0, this.pwa = 5, this.Y3r = (t, i) => {
             var a;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti && this.ActorComp.IsMoveAutonomousProxy && ((a = Protocol_1.Aki.Protocol.Se_.create()).hWn = t, a.lWn = i, CombatMessage_1.CombatNet.Send(28212, this.Entity, a))
+            ModelManager_1.ModelManager.GameModeModel.IsMulti && this.ActorComp.IsMoveAutonomousProxy && ((a = Protocol_1.Aki.Protocol.Se_.create()).hWn = t, a.lWn = i, CombatMessage_1.CombatNet.Send(16712, this.Entity, a))
         }
     }
     get MainAnimInstance() {
         var t;
-        return this.qwr || (t = this.Entity.GetComponent(47), this.qwr = t?.MainAnimInstance, this.qwr) || (t = this.Entity.GetComponent(248), this.qwr = t?.MainAnimInstance), this.qwr
+        return this.qwr || (t = this.Entity.GetComponent(47), this.qwr = t?.MainAnimInstance, this.qwr) || (t = this.Entity.GetComponent(249), this.qwr = t?.MainAnimInstance), this.qwr
     }
     get _wl() {
         var t;
-        return this.hwl || (t = this.Entity.GetComponent(47), this.hwl = t?.SpecialAnimInstance, this.hwl) || (t = this.Entity.GetComponent(248), this.hwl = t?.SpecialAnimInstance), this.hwl
+        return this.hwl || (t = this.Entity.GetComponent(47), this.hwl = t?.SpecialAnimInstance, this.hwl) || (t = this.Entity.GetComponent(249), this.hwl = t?.SpecialAnimInstance), this.hwl
     }
     OnEnd() {
         return CombatMessageController_1.CombatMessageController.UnregisterAfterTick(this), !0
     }
     OnActivate() {
-        if (CombatMessageController_1.CombatMessageController.RegisterAfterTick(this, this.X3r), this.ActorComp = this.Entity.CheckGetComponent(1), this.Lie = this.Entity.GetComponent(217), this.EIe = this.Entity.GetComponent(0), this.Entity.GetComponent(308)?.IsEnableMorph() && (this.F4u = this.EIe?.GetModelConfig().ID ?? 0), this.J3r(), this.Lie)
+        if (CombatMessageController_1.CombatMessageController.RegisterAfterTick(this, this.X3r), this.ActorComp = this.Entity.CheckGetComponent(1), this.Lie = this.Entity.GetComponent(218), this.EIe = this.Entity.GetComponent(0), this.Entity.GetComponent(310)?.IsEnableMorph() && (this.F4u = this.EIe?.GetModelConfig().ID ?? 0), this.J3r(), this.Lie)
             for (const i of animationTagList) {
                 var t = this.Lie.ListenForTagAddOrRemove(i, this.Y3r);
                 this.Q3r.push(t)
@@ -101,11 +101,11 @@ let CharacterAnimationSyncComponent = CharacterAnimationSyncComponent_1 = class 
     }
     AnimationStateChangedPush(t, i, a) {
         var e;
-        ModelManager_1.ModelManager.GameModeModel.IsMulti && ((e = Protocol_1.Aki.Protocol.de_.create()).rWn = i, e.oWn = a, e.R4u = this.F4u, (e.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT || e.oWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && CombatLog_1.CombatLog.Error("Animation", t, "状态机增量变化数组超长", ["States", CharacterAnimationSyncComponent_1.OrderToString(e.rWn)], ["SpecialStates", CharacterAnimationSyncComponent_1.OrderToString(e.oWn)]), CombatMessage_1.CombatNet.Send(18415, t, e))
+        ModelManager_1.ModelManager.GameModeModel.IsMulti && ((e = Protocol_1.Aki.Protocol.de_.create()).rWn = i, e.oWn = a, e.R4u = this.F4u, (e.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT || e.oWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && CombatLog_1.CombatLog.Error("Animation", t, "状态机增量变化数组超长", ["States", CharacterAnimationSyncComponent_1.OrderToString(e.rWn)], ["SpecialStates", CharacterAnimationSyncComponent_1.OrderToString(e.oWn)]), CombatMessage_1.CombatNet.Send(25507, t, e))
     }
     AnimationStateInitPush() {
         var t, i, a, e;
-        ModelManager_1.ModelManager.GameModeModel.IsMulti && (this.MainAnimInstance.GetOriginStates(animationStateListRef), e = (0, puerts_1.$unref)(animationStateListRef), this._wl?.GetOriginStates(specialStateListRef), t = (0, puerts_1.$unref)(specialStateListRef), e || t) && (i = [], a = [], WorldGlobal_1.WorldGlobal.ToTsArray(e, i), WorldGlobal_1.WorldGlobal.ToTsArray(t, a), (e = Protocol_1.Aki.Protocol.me_.create()).rWn = i, e.oWn = a, e.R4u = this.F4u, (e.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT || e.oWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && CombatLog_1.CombatLog.Error("Animation", this.Entity, "状态机增量变化数组超长", ["States", CharacterAnimationSyncComponent_1.OrderToString(e.rWn)], ["SpecialStates", CharacterAnimationSyncComponent_1.OrderToString(e.oWn)]), CombatLog_1.CombatLog.Info("Animation", this.Entity, "动画状态机初始化请求", ["v", CharacterAnimationSyncComponent_1.OrderToString(i)]), CombatMessage_1.CombatNet.Send(16294, this.Entity, e))
+        ModelManager_1.ModelManager.GameModeModel.IsMulti && (this.MainAnimInstance.GetOriginStates(animationStateListRef), e = (0, puerts_1.$unref)(animationStateListRef), this._wl?.GetOriginStates(specialStateListRef), t = (0, puerts_1.$unref)(specialStateListRef), e || t) && (i = [], a = [], WorldGlobal_1.WorldGlobal.ToTsArray(e, i), WorldGlobal_1.WorldGlobal.ToTsArray(t, a), (e = Protocol_1.Aki.Protocol.me_.create()).rWn = i, e.oWn = a, e.R4u = this.F4u, (e.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT || e.oWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && CombatLog_1.CombatLog.Error("Animation", this.Entity, "状态机增量变化数组超长", ["States", CharacterAnimationSyncComponent_1.OrderToString(e.rWn)], ["SpecialStates", CharacterAnimationSyncComponent_1.OrderToString(e.oWn)]), CombatLog_1.CombatLog.Info("Animation", this.Entity, "动画状态机初始化请求", ["v", CharacterAnimationSyncComponent_1.OrderToString(i)]), CombatMessage_1.CombatNet.Send(17146, this.Entity, e))
     }
     static AnimationStateChangedNotify(t, i) {
         var a = t?.GetComponent(1);

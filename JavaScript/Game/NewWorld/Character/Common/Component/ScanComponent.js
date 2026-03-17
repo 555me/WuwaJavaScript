@@ -98,7 +98,7 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
     }
     Lzr() {
         this.Ovr.IsConcealed && (this.Ovr.IsConcealed = !1, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityConcealedChange, !1), this.czr?.ScanConcealEffectPath) && this.n$t?.Owner && (ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 播放扫描显形特效", ["PbdataId", this.Ovr.GetPbDataId()]), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.n$t.Owner.D_GetTransform(), this.czr.ScanConcealEffectPath, "[ScanComponent.CancelEntityConcealState]", new EffectContext_1.EffectContext(this.Entity.Id)));
-        var t = this.Entity.GetComponent(208);
+        var t = this.Entity.GetComponent(209);
         t?.HasTag(1227933697) && t.RemoveTag(1227933697)
     }
     wzr(e, t = !1) {
@@ -122,7 +122,7 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
         }
         n = this.czr?.ItemMaterialDataPath;
         if (t && i && n)
-            if (this.jGn = !0, this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc) this.Entity.GetComponent(199)?.MaterialController?.ApplySimpleMaterialEffect(n), this.hzr++;
+            if (this.jGn = !0, this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc) this.Entity.GetComponent(200)?.MaterialController?.ApplySimpleMaterialEffect(n), this.hzr++;
             else if (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster) {
             let e = this.n$t?.Owner?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass());
             (e = e || this.n$t?.Owner?.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)) && ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.PD_CharacterControllerData_C, t => {
@@ -139,7 +139,7 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
             t && 0 < this.azr.length ? t.Delay(this.czr.InteractionEffectInterval * SECONDS_TO_MILLISECONDS, !0) : (this.hzr = 0, this.wzr(e, !0), 0 < this.hzr && (t && t.Remove(), (t = new TimerManageContainer(() => {
                 ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 倒计时结束,关闭特效", ["pbdataId", this.Ovr.GetPbDataId()], ["Delay", this.czr?.InteractionEffectInterval]);
                 for (const t of this.azr) ModelManager_1.ModelManager.RenderModuleModel.DisableActorData(t);
-                this.jGn && (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc ? this.Entity.GetComponent(199)?.MaterialController?.RemoveSimpleMaterialEffect() : this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && (this.n$t?.Owner?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()))?.RemoveMaterialControllerDataGroupWithEnding(this.Sjd)), this.azr.length = 0, this.gzr.delete(i)
+                this.jGn && (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc ? this.Entity.GetComponent(200)?.MaterialController?.RemoveSimpleMaterialEffect() : this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && (this.n$t?.Owner?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()))?.RemoveMaterialControllerDataGroupWithEnding(this.Sjd)), this.azr.length = 0, this.gzr.delete(i)
             })).Delay(this.czr.InteractionEffectInterval * SECONDS_TO_MILLISECONDS, !0), this.gzr.set(i, t)))
         }
     }

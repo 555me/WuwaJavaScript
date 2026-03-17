@@ -7,22 +7,22 @@ const Queue_1 = require("../../../../../../Core/Container/Queue"),
     TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem");
 class PassiveSkillPlayerQueue {
     constructor() {
-        this.Vwm = new Queue_1.Queue, this.Fcf = void 0
+        this.Vwm = new Queue_1.Queue, this.tdf = void 0
     }
     DoActionCheckCd(e) {
-        return this.Fcf ? (this.Vwm.Push(e), !1) : (this.Ncf(e), !0)
+        return this.tdf ? (this.Vwm.Push(e), !1) : (this.idf(e), !0)
     }
     jm() {
-        void 0 !== this.Fcf && (TimerSystem_1.TimerSystem.Has(this.Fcf) && TimerSystem_1.TimerSystem.Remove(this.Fcf), this.Fcf = void 0)
+        void 0 !== this.tdf && (TimerSystem_1.TimerSystem.Has(this.tdf) && TimerSystem_1.TimerSystem.Remove(this.tdf), this.tdf = void 0)
     }
-    Vcf() {
+    rdf() {
         var e;
-        this.jm(), this.Vwm.Empty || (e = this.Vwm.Pop()) && this.Ncf(e)
+        this.jm(), this.Vwm.Empty || (e = this.Vwm.Pop()) && this.idf(e)
     }
-    Ncf(e) {
+    idf(e) {
         this.jm();
         e = e();
-        e > TimerSystem_1.MIN_TIME ? this.Fcf = TimerSystem_1.TimerSystem.Delay(this.Vcf.bind(this), e) : this.Fcf = TimerSystem_1.TimerSystem.Next(this.Vcf.bind(this))
+        e > TimerSystem_1.MIN_TIME ? this.tdf = TimerSystem_1.TimerSystem.Delay(this.rdf.bind(this), e) : this.tdf = TimerSystem_1.TimerSystem.Next(this.rdf.bind(this))
     }
     Clear() {
         this.jm(), this.Vwm.Clear()

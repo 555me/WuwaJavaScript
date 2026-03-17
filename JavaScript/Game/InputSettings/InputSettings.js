@@ -17,19 +17,19 @@ const puerts_1 = require("puerts"),
     InputKey_1 = require("./Key/InputKey"),
     LanguageKeyTransUtils_1 = require("./LanguageKeyTrans/LanguageKeyTransUtils");
 class InputSettings {
-    static ngg(t, i, e, n, s, a) {
-        let o = this.sgg.pop();
+    static Xfg(t, i, e, n, s, a) {
+        let o = this.Yfg.pop();
         return o ? InputActionKey_1.InputActionKey.Refresh(o, t, i, e, n, s, a) : o = InputActionKey_1.InputActionKey.New(t, i, e, n, s, a), o
     }
-    static agg(t) {
-        this.sgg.push(t)
+    static zfg(t) {
+        this.Yfg.push(t)
     }
-    static hgg(t, i, e) {
-        let n = this.lgg.pop();
+    static Jfg(t, i, e) {
+        let n = this.Zfg.pop();
         return n ? InputAxisKey_1.InputAxisKey.Refresh(n, t, i, e) : n = InputAxisKey_1.InputAxisKey.New(t, i, e), n
     }
-    static _gg(t) {
-        this.lgg.push(t)
+    static egg(t) {
+        this.Zfg.push(t)
     }
     static Initialize() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "初始化InputSettings"), LanguageKeyTransUtils_1.LanguageKeyTransUtils.Initialize(), this.CEe = UE.InputSettings.GetInputSettings(), this.Refresh()
@@ -196,7 +196,7 @@ class InputSettings {
         if (t) return t.GetKeyIconPath()
     }
     static SetActionMappingApplyInputSettings(t, i, e, n, s) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "设置Action按键映射", ["actionName", t], ["keys", i]), this.xWf(t, e, n), this.ugg(t, i, e, s)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "设置Action按键映射", ["actionName", t], ["keys", i]), this.BWf(t, e, n), this.tgg(t, i, e, s)
     }
     static SetActionMapping(t, i, e, n) {
         if (this.CEe?.IsValid()) {
@@ -214,7 +214,7 @@ class InputSettings {
     static AddActionMapping(t, i, e, n) {
         this.CEe?.IsValid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "添加Action按键映射", ["actionName", t], ["key", i]), this.xEe(t, i, e, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "添加Action按键映射时，InputSetting不可用", ["actionName", t])
     }
-    static ugg(t, i, e, n) {
+    static tgg(t, i, e, n) {
         if (0 < i.length)
             if (n) {
                 var s = UE.NewArray(UE.InputActionKeyMapping);
@@ -231,7 +231,7 @@ class InputSettings {
         let s = this.GetInputActionKeyMap(t),
             a = (s || (s = new Map, this.SEe.set(t, s)), s.get(e));
         a || (a = new Map, s.set(e, a));
-        e = InputSettings.ngg(t, !1, !1, !1, !1, i);
+        e = InputSettings.Xfg(t, !1, !1, !1, !1, i);
         return n && this.CEe.AddActionMapping(e.ToUeInputActionKeyMapping()), a.set(i, e), e
     }
     static RemoveActionMapping(t, i, e, n, s) {
@@ -250,23 +250,23 @@ class InputSettings {
         if (t && 0 < t.size) {
             var i = UE.NewArray(UE.InputActionKeyMapping);
             for (const e of t.values()) {
-                for (const n of e.values()) i.Add(n.ToUeInputActionKeyMapping()), InputSettings.agg(n);
+                for (const n of e.values()) i.Add(n.ToUeInputActionKeyMapping()), InputSettings.zfg(n);
                 e.clear()
             }
             this.CEe.RemoveActionMappings(i)
         }
     }
-    static xWf(t, i, e) {
+    static BWf(t, i, e) {
         t = this.GetInputActionKeyMap(t);
         if (t) {
             t = t.get(i);
             if (t) {
                 if (e && 0 < t.size) {
                     var n = UE.NewArray(UE.InputActionKeyMapping);
-                    for (const s of t.values()) n.Add(s.ToUeInputActionKeyMapping()), InputSettings.agg(s);
+                    for (const s of t.values()) n.Add(s.ToUeInputActionKeyMapping()), InputSettings.zfg(s);
                     this.CEe.RemoveActionMappings(n)
                 } else
-                    for (const a of t.values()) InputSettings.agg(a);
+                    for (const a of t.values()) InputSettings.zfg(a);
                 t.clear()
             }
         }
@@ -291,7 +291,7 @@ class InputSettings {
     static GetActionMappings(t) {
         return this.MEe = (0, puerts_1.$ref)(void 0), this.CEe.GetActionMappingByName(FNameUtil_1.FNameUtil.GetDynamicFName(t), this.MEe), (0, puerts_1.$unref)(this.MEe)
     }
-    static BWf(t, i, e) {
+    static kWf(t, i, e) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings设置Axis按键映射", ["actionName", t], ["keys", i]);
         var n = this.GetInputAxisKeyMap(t, e);
         if (n)
@@ -311,7 +311,7 @@ class InputSettings {
             this.CEe.AddAxisMappings(r)
         }
     }
-    static kWf(t, i, e) {
+    static qWf(t, i, e) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings设置Axis按键映射", ["actionName", t], ["keys", i]);
         var n = this.GetInputAxisKeyMap(t, e);
         if (n) {
@@ -360,8 +360,8 @@ class InputSettings {
                     for (const a of e.values()) s.Add(a.ToUeInputAxisKeyMapping());
                     this.CEe.RemoveAxisMappings(s)
                 }
-                InputSettings.BWf(t, i, n)
-            } else InputSettings.kWf(t, i, n);
+                InputSettings.kWf(t, i, n)
+            } else InputSettings.qWf(t, i, n);
         else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Axis按键映射时，InputSetting不可用", ["actionName", t])
     }
     static bEe(t, i, e, n, s) {
@@ -369,12 +369,12 @@ class InputSettings {
         let a = this.GetInputAxisKeyMapByBindingType(t),
             o = (a || (a = new Map, this.yEe.set(t, a)), a.get(n));
         o || (o = new Map, a.set(n, o));
-        n = InputSettings.hgg(t, i, e);
+        n = InputSettings.Jfg(t, i, e);
         return s && this.CEe.AddAxisMapping(n.ToUeInputAxisKeyMapping(), !0), o.set(e, n), n
     }
     static BEe(t, i, e) {
         var n = t.KeyName;
-        e && this.CEe.RemoveAxisMapping(t.ToUeInputAxisKeyMapping()), InputSettings._gg(t), i.delete(n)
+        e && this.CEe.RemoveAxisMapping(t.ToUeInputAxisKeyMapping()), InputSettings.egg(t), i.delete(n)
     }
     static ClearAxisMapping(t) {
         if (this.CEe?.IsValid()) {
@@ -383,7 +383,7 @@ class InputSettings {
                 if (0 < i.size) {
                     var e = UE.NewArray(UE.InputAxisKeyMapping);
                     for (const n of i.values()) {
-                        for (const s of n.values()) e.Add(s.ToUeInputAxisKeyMapping()), InputSettings._gg(s);
+                        for (const s of n.values()) e.Add(s.ToUeInputAxisKeyMapping()), InputSettings.egg(s);
                         n.clear()
                     }
                     this.CEe.RemoveAxisMappings(e)
@@ -436,5 +436,5 @@ class InputSettings {
         }
         return "Default"
     }
-}(exports.InputSettings = InputSettings).CEe = void 0, InputSettings.UEe = new Map, InputSettings.SEe = new Map, InputSettings.yEe = new Map, InputSettings.LEe = new Map, InputSettings.REe = new Map, InputSettings.vEe = (0, puerts_1.$ref)(void 0), InputSettings.MEe = (0, puerts_1.$ref)(void 0), InputSettings.EEe = (0, puerts_1.$ref)(void 0), InputSettings.sgg = [], InputSettings.lgg = [];
+}(exports.InputSettings = InputSettings).CEe = void 0, InputSettings.UEe = new Map, InputSettings.SEe = new Map, InputSettings.yEe = new Map, InputSettings.LEe = new Map, InputSettings.REe = new Map, InputSettings.vEe = (0, puerts_1.$ref)(void 0), InputSettings.MEe = (0, puerts_1.$ref)(void 0), InputSettings.EEe = (0, puerts_1.$ref)(void 0), InputSettings.Yfg = [], InputSettings.Zfg = [];
 //# sourceMappingURL=InputSettings.js.map

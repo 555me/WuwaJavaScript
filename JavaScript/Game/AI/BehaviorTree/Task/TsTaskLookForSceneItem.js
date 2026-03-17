@@ -38,7 +38,7 @@ class TsTaskLookForSceneItem extends TsTaskAbortImmediatelyBase_1.default {
                                 n = l.GetBaseInfo()?.Category?.CollectType,
                                 l = l.GetBaseInfo()?.Category?.MainType;
                             let t = !1;
-                            !(t = !(t = !(t = this.TsBotanyItem && "Botany" === n && _.Entity.GetComponent(209)?.IsOnlyCollectOption() ? !0 : t) && this.TsMineralItem && "Mineral" === n ? !0 : t) && this.TsDropItem && "Drop" === l ? !0 : t) || this.TsNavigationOn && !AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(i, o.ToUeVector(), h.ToUeVector()) || (s = a, e = _)
+                            !(t = !(t = !(t = this.TsBotanyItem && "Botany" === n && _.Entity.GetComponent(210)?.IsOnlyCollectOption() ? !0 : t) && this.TsMineralItem && "Mineral" === n ? !0 : t) && this.TsDropItem && "Drop" === l ? !0 : t) || this.TsNavigationOn && !AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(i, o.ToUeVector(), h.ToUeVector()) || (s = a, e = _)
                         }
                     } r = r.CharActorComp.Entity.Id;
                 e ? (ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(r, this.TsOutBlackboardKey, e.Id), this.FinishExecute(!0)) : (ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(r, this.TsOutBlackboardKey), this.FinishExecute(!1))

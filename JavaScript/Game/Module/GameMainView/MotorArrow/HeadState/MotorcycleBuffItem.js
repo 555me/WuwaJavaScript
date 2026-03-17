@@ -17,7 +17,7 @@ const UE = require("ue"),
     SHOW_DURATION = 2e3;
 class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ySn = void 0, this.rGg = void 0, this.$pt = void 0, this.IsFree = !0, this.IsUp = !1, this.CloseTime = 0, this.yB = Vector_1.Vector.Create(0, 0, 0)
+        super(...arguments), this.ySn = void 0, this.qGg = void 0, this.$pt = void 0, this.IsFree = !0, this.IsUp = !1, this.CloseTime = 0, this.yB = Vector_1.Vector.Create(0, 0, 0)
     }
     GetResourceId() {
         return "MotorcycleBattleBuff"
@@ -29,7 +29,7 @@ class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase {
         i && 3 <= i.length && this.yB.Set(i[0] ?? 0, i[1] ?? 0, i[2] ?? 0)
     }
     UpdateBuffInfo(e) {
-        this.ySn = e, this.rGg && this.rGg.SetDesc(this.ySn)
+        this.ySn = e, this.qGg && this.qGg.SetDesc(this.ySn)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,7 +38,7 @@ class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.rGg = new MotorcycleBuffItem, await this.rGg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ySn && this.rGg.SetDesc(this.ySn)
+        await super.OnBeforeStartAsync(), this.qGg = new MotorcycleBuffItem, await this.qGg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ySn && this.qGg.SetDesc(this.ySn)
     }
     OnStart() {
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)

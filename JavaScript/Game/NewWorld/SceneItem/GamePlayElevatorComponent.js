@@ -48,7 +48,7 @@ const UE = require("ue"),
 let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElevatorComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.ac = 0, this.Hte = void 0, this.Igo = void 0, this.J_n = void 0, this.W1u = void 0, this.Q1u = void 0, this.K1u = void 0, this.X1u = !1, this.z_n = void 0, this.Z_n = void 0, this.eun = void 0, this.tun = void 0, this.cz = void 0, this.kRe = void 0, this.iun = void 0, this.oun = void 0, this.run = void 0, this.nun = void 0, this.sun = -0, this.aun = void 0, this.hun = void 0, this.lun = -0, this.vtn = void 0, this._un = void 0, this.EIe = void 0, this.uun = -0, this.cun = -0, this.mun = void 0, this.dun = 1, this.Cun = 1, this.u6a = 0, this.Y1u = "Default", this.z1u = !1, this.J1u = !1, this.QEo = 0, this.Z1u = 0, this.euu = 0, this.Fid = void 0, this.Nid = 0, this.Vid = 0, this.tuu = !1, this.vun = !1, this.Mun = !1, this.Eun = !1, this.Sun = void 0, this.yun = void 0, this.Iun = void 0, this.xOi = void 0, this.KHr = t => {
-            this.Ctg(t), this.ptg(t)
+            this.ptg(t), this.vtg(t)
         }, this.Pun = () => {
             this.hun = !1
         }, this.xun = (t, i) => {
@@ -65,10 +65,10 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
             var e = ActorUtils_1.ActorUtils.GetEntityByActor(i);
             e && e.Entity.GetComponent(167) && -1 === this.Sun.indexOf(i) && (this.IsMovingOrTeleporting() && -1 !== this.yun.indexOf(i) && this.qun(i), this.Sun.push(i))
         }, this.OnSceneInteractionLoadCompleted = () => {
-            var t = this.Entity.GetComponent(214),
+            var t = this.Entity.GetComponent(215),
                 t = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(t.GetSceneInteractionLevelHandleId());
             this.Iun = t?.GetComponentByClass(UE.PrimitiveComponent.StaticClass()), this.Iun && (t.OnActorHit.Add(this.bun), this.Iun.SetNotifyRigidBodyCollision(!0))
-        }, this.vtg = new Map, this.ytg = []
+        }, this.ytg = new Map, this.Stg = []
     }
     get CurLiftFloor() {
         return this.dun
@@ -94,7 +94,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
     OnForceTick(t) {
         this.KHr(t)
     }
-    Ctg(t) {
+    ptg(t) {
         this.Tun() || (3 === this.ac ? this.Lun(t) : 1 !== this.ac && 2 !== this.ac || this.tuu && this.Dun() || (this.iuu(), this.Swr(t), this.Aun(), this.ruu(() => this.z1u, () => this.K1u, "关卡.事件.电梯.开始传送", t => {
             this.z1u = t
         }), this.ruu(() => this.J1u, () => this.Q1u, "关卡.事件.电梯.传送结束", t => {
@@ -159,9 +159,8 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
     }
     Aun() {
         var t = this.luu(),
-            i = this.Hte.ActorLocationProxy,
-            t = (t.Subtraction(i, this.cz), this.cz.DotProduct(this.iun));
-        0 < t || this.kun()
+            i = this.Hte.ActorLocationProxy;
+        t.Subtraction(i, this.cz), !this.cz.IsNearlyZero(.01) && 0 < this.cz.DotProduct(this.iun) || this.kun()
     }
     ruu(t, i, e, s) {
         t() && (t = this.Hte, i = i(), t = t.ActorLocationProxy, i.Subtraction(t, this.cz), this.cz.MultiplyEqual(this.iun), 0 <= this.cz.X && 0 <= this.cz.Y && 0 <= this.cz.Z || ((i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CheckClientEvent, i), s(!1)))
@@ -248,7 +247,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         "CustomSpeed" !== this.Y1u && (this.cz.DeepCopy(this.iun), this.cz.Normalize(NORMALIZE), this.cz.Multiply(this.nun * CommonDefine_1.MTOCM, this.z_n), this.cz.Multiply(MIN_SPEED * CommonDefine_1.MTOCM, this.Z_n), this.eun ? this.oun.DeepCopy(this.Wun()) : this.run.DeepCopy(this.jun()))
     }
     Tun() {
-        return this.Entity.GetComponent(208).HasTag(-662723379)
+        return this.Entity.GetComponent(209).HasTag(-662723379)
     }
     Dun() {
         if (!this.vtn) return !1;
@@ -304,7 +303,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
     }
     qun(t) {
         var i = ActorUtils_1.ActorUtils.GetEntityByActor(t);
-        i && (i = i.Entity.GetComponent(167)) && (i.TryDisableTick("[GamePlayElevator.AttachToElevator] 上电梯关闭Tick"), i = this.Entity.GetComponent(214), ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(t, i.Owner, 2, "GamePlayElevatorComponent.AttachToElevator", void 0, 1, 1, 1, !1))
+        i && (i = i.Entity.GetComponent(167)) && (i.TryDisableTick("[GamePlayElevator.AttachToElevator] 上电梯关闭Tick"), i = this.Entity.GetComponent(215), ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(t, i.Owner, 2, "GamePlayElevatorComponent.AttachToElevator", void 0, 1, 1, 1, !1))
     }
     Qun(t) {
         ControllerHolder_1.ControllerHolder.AttachToActorController.DetachActor(t, !1, "GamePlayElevatorComponent.DetachFromElevator", 1, 1, 1);
@@ -312,17 +311,17 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         t && (t = t.Entity.GetComponent(167)) && t.TryEnableTick(!0)
     }
     RegisterAfterElevatorTickHandler(t, i) {
-        let e = this.vtg.get(t);
-        e || (e = new Set, this.vtg.set(t, e)), e.add(i)
+        let e = this.ytg.get(t);
+        e || (e = new Set, this.ytg.set(t, e)), e.add(i)
     }
     UnRegisterAfterElevatorTickHandlers(t) {
-        this.vtg.delete(t)
+        this.ytg.delete(t)
     }
-    ptg(t) {
-        this.ytg.length = 0;
-        for (const i of this.vtg.values()) this.ytg.push(...i);
-        for (const e of this.ytg) e?.(t);
-        this.ytg.length = 0
+    vtg(t) {
+        this.Stg.length = 0;
+        for (const i of this.ytg.values()) this.Stg.push(...i);
+        for (const e of this.Stg) e?.(t);
+        this.Stg.length = 0
     }
     OnActivate() {
         !Info_1.Info.EnableForceTick && this.Active && ComponentForceTickController_1.ComponentForceTickController.RegisterPreMoveTick(this, this.KHr)

@@ -288,6 +288,7 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     SetDitherEffect(t, i) {
         var r = this.GetComponent(RenderConfig_1.RenderConfig.IdDitherEffect);
         if (r) {
+            this.CheckInit() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "CharRenderingComponent.SetDitherEffect在渲染组件初始化前被调用", ["ActorName", this.GetOwner().GetName()]);
             let e = t;
             1 === i && (this.FightDitherRateCache = t, e = this.DisableFightDither ? 1 : t), e = CharRenderingComponent.GlobalDisableDitherEffect ? 1 : e, e = MathUtils_1.MathUtils.Clamp(e / (1 - this.DitherRemap), 0, 1);
             try {

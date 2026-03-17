@@ -16,7 +16,7 @@ class TsAnimNotifySkillBehavior extends UE.KuroAnimNotify {
         if (!(i instanceof TsBaseCharacter_1.default)) return !1;
         var i = i.CharacterActorComponent.Entity,
             e = i.GetComponent(43),
-            o = i.GetComponent(222),
+            o = i.GetComponent(223),
             t = i.GetComponent(43)?.CurrentSkill;
         if (!e || !t || e.IsSkillMontageInvalid(r.GetName())) return !1;
         var o = o?.CreateAnimNotifyContent(r.GetName(), this.exportIndex),

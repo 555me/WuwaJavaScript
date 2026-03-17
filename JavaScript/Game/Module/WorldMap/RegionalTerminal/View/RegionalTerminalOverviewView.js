@@ -102,14 +102,14 @@ class RegionalTerminalOverviewView extends UiViewBase_1.UiViewBase {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 37, "[RegionalTerminal] PinGameplay", ["GameplayId", this.pJm.Id], ["IsPin", e]);
         var i = this.pJm.Id;
         ControllerHolder_1.ControllerHolder.RegionalTerminalController.RequestTerminalPinOperation(i, e, i => {
-            ModelManager_1.ModelManager.RegionalTerminalModel.StartPinCdTimer(), i && (this.WNf(!1), i = e ? "Terminal_Area_PinTipSuccess" : "Terminal_Area_PinTipCancel", ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(i))
+            ModelManager_1.ModelManager.RegionalTerminalModel.StartPinCdTimer(), i && (this.QNf(!1), i = e ? "Terminal_Area_PinTipSuccess" : "Terminal_Area_PinTipCancel", ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(i))
         })
     }
     AJm() {
         var i, e;
-        this.pJm && (this.TJm(this.pJm), this.gJm.GetScrollItemByKey(this.pJm.GroupId)?.SetSelectOn(!0), i = this.pJm.GetLockState(), e = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalByGameplayId(this.pJm.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc), this.WNf(!0), this.GetItem(5).SetUIActive(!i), e = this.pJm.GetViewParams(), this.wVl.SetUiActive(e.ShowLockPanel), e.ShowLockPanel && (void 0 !== e.LockClickFunc ? (this.wVl.ButtonCallBack = e.LockClickFunc, this.wVl.SetButtonVisible(!0)) : this.wVl.SetButtonVisible(!1), e.LockTxtId) && this.wVl.SetTextByTextId(e.LockTxtId), e.ButtonTxtId && this.p4e.SetLocalTextNew(e.ButtonTxtId), this.p4e.SetUiActive(e.ShowButton), this.K8e())
+        this.pJm && (this.TJm(this.pJm), this.gJm.GetScrollItemByKey(this.pJm.GroupId)?.SetSelectOn(!0), i = this.pJm.GetLockState(), e = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalByGameplayId(this.pJm.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc), this.QNf(!0), this.GetItem(5).SetUIActive(!i), e = this.pJm.GetViewParams(), this.wVl.SetUiActive(e.ShowLockPanel), e.ShowLockPanel && (void 0 !== e.LockClickFunc ? (this.wVl.ButtonCallBack = e.LockClickFunc, this.wVl.SetButtonVisible(!0)) : this.wVl.SetButtonVisible(!1), e.LockTxtId) && this.wVl.SetTextByTextId(e.LockTxtId), e.ButtonTxtId && this.p4e.SetLocalTextNew(e.ButtonTxtId), this.p4e.SetUiActive(e.ShowButton), this.K8e())
     }
-    WNf(i) {
+    QNf(i) {
         var e = ModelManager_1.ModelManager.RegionalTerminalModel.IsGameplayPin(this.pJm.Id),
             e = (this.GetExtendToggle(7).SetToggleStateForce(e ? 1 : 0, !1, !1, i), i || AudioSystem_1.AudioSystem.PostEvent("play_ui_ia_com_tab_click"), ModelManager_1.ModelManager.RegionalTerminalModel.GetPinnedGameplayIds().length);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Terminal_Area_PinText", e, this.vJm)

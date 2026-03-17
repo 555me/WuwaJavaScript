@@ -18,10 +18,10 @@ const puerts_1 = require("puerts"),
     baseName = new UE.FName("Base");
 class MotorConfigParams {
     constructor(t, i, o, e) {
-        this.Name = t, this.Lo = i, this.Lie = o, this.fBf = e, this.cSa = !1, this.mQt = new Array, this.gBf = UE.NewArray(UE.BuiltinInt);
+        this.Name = t, this.Lo = i, this.Lie = o, this.gBf = e, this.cSa = !1, this.mQt = new Array, this.CBf = UE.NewArray(UE.BuiltinInt);
         var s = i.ActivateTags.GameplayTags;
         for (let t = s.Num() - 1; 0 <= t; --t) this.mQt.push(s.Get(t).TagId);
-        MotorConfigParams.ConvertVarNames(i.VarNames, this.gBf)
+        MotorConfigParams.ConvertVarNames(i.VarNames, this.CBf)
     }
     static ConvertVarNames(i, o) {
         o.Empty();
@@ -32,18 +32,18 @@ class MotorConfigParams {
         if (!this.cSa) {
             for (const t of this.mQt)
                 if (!this.Lie.HasTag(t)) return;
-            this.cSa = !0, this.fBf.AddSubConfigByNumber(this.Name, this.Lo.Priority, this.gBf, this.Lo.Configs), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "MotorConfig AddSubConfig", ["Name", this.Name])
+            this.cSa = !0, this.gBf.AddSubConfigByNumber(this.Name, this.Lo.Priority, this.CBf, this.Lo.Configs), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "MotorConfig AddSubConfig", ["Name", this.Name])
         }
     }
     Inactivate() {
-        this.cSa && (this.cSa = !1, this.fBf.RemoveSubConfig(this.Name), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 6, "MotorConfig RemoveSubConfig", ["Name", this.Name])
+        this.cSa && (this.cSa = !1, this.gBf.RemoveSubConfig(this.Name), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 6, "MotorConfig RemoveSubConfig", ["Name", this.Name])
     }
 }
 let MotorcycleConfigComponent = class MotorcycleConfigComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Lie = void 0, this.ACd = void 0, this.hId = void 0, this.CBf = new Map, this.UCd = (0, puerts_1.$ref)(void 0), this.UWi = (t, i) => {
+        super(...arguments), this.Lie = void 0, this.ACd = void 0, this.hId = void 0, this.pBf = new Map, this.UCd = (0, puerts_1.$ref)(void 0), this.UWi = (t, i) => {
             if (this.ACd) {
-                t = this.CBf.get(t);
+                t = this.pBf.get(t);
                 if (t)
                     if (i)
                         for (const o of t) o.TryActivate();
@@ -53,13 +53,13 @@ let MotorcycleConfigComponent = class MotorcycleConfigComponent extends EntityCo
         }
     }
     OnStart() {
-        if (this.Lie = this.Entity.GetComponent(254), !this.Lie) return !1;
-        if (this.ACd = this.Entity.GetComponent(247)?.Actor, !this.ACd.GetConfigDataNameTagMap) return !1;
+        if (this.Lie = this.Entity.GetComponent(255), !this.Lie) return !1;
+        if (this.ACd = this.Entity.GetComponent(248)?.Actor, !this.ACd.GetConfigDataNameTagMap) return !1;
         this.hId = this.ACd.VehicleMovementComponent.MotorConfigHelper, this.hId || (this.hId = UE.NewObject(UE.KuroConfigHelper.StaticClass(), this.ACd.VehicleMovementComponent, "MotorConfigHelper"), this.ACd.VehicleMovementComponent.MotorConfigHelper = this.hId);
         var t, i = (0, puerts_1.$ref)(void 0),
             o = (UE.DataTableFunctionLibrary.GetDataTableRowNames(this.ACd.VehicleMovementComponent?.MotorConfigDataTable, i), (0, puerts_1.$unref)(i)),
             e = o.Num();
-        this.CBf.clear();
+        this.pBf.clear();
         for (let t = 0; t < e; ++t) {
             var s = o.Get(t),
                 r = (this.ACd.GetConfigDataByKeyName(s, this.UCd), (0, puerts_1.$unref)(this.UCd));
@@ -70,19 +70,19 @@ let MotorcycleConfigComponent = class MotorcycleConfigComponent extends EntityCo
                     f = h.Num();
                 for (let t = 0; t < f; ++t) {
                     var a, c = h.Get(t);
-                    c && "None" !== c.TagName && ((a = this.CBf.get(c.TagId)) ? a.push(n) : this.CBf.set(c.TagId, [n]))
+                    c && "None" !== c.TagName && ((a = this.pBf.get(c.TagId)) ? a.push(n) : this.pBf.set(c.TagId, [n]))
                 }
                 n.TryActivate()
             }
         }
-        for ([t] of this.CBf) this.Lie.AddTagAddOrRemoveListener(t, this.UWi);
-        var i = this.Entity.GetComponent(246)?.Config?.Asset;
+        for ([t] of this.pBf) this.Lie.AddTagAddOrRemoveListener(t, this.UWi);
+        var i = this.Entity.GetComponent(247)?.Config?.Asset;
         return i && (i = i.ConfigDataTable) && (this.ACd.VehicleMovementComponent.MotorConfigDataTable = i), !0
     }
     OnEnd() {
-        for (var [t] of this.CBf) this.Lie.RemoveTagAddOrRemoveListener(t, this.UWi);
+        for (var [t] of this.pBf) this.Lie.RemoveTagAddOrRemoveListener(t, this.UWi);
         return !0
     }
 };
-MotorcycleConfigComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(269)], MotorcycleConfigComponent), exports.MotorcycleConfigComponent = MotorcycleConfigComponent;
+MotorcycleConfigComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(270)], MotorcycleConfigComponent), exports.MotorcycleConfigComponent = MotorcycleConfigComponent;
 //# sourceMappingURL=MotorcylceConfigComponent.js.map

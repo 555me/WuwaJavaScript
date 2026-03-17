@@ -58,7 +58,7 @@ class DockyardStatePanel extends UiPanelBase_1.UiPanelBase {
         this.GetText(3)?.SetText(e + "/" + t)
     }
     InitSpeedText() {
-        var e = (ModelManager_1.ModelManager.FishingModel.GetShipData().GetEntityHandle()?.Entity?.GetComponent(249))?.VehicleMovement?.MaxSpeed ?? 0;
+        var e = (ModelManager_1.ModelManager.FishingModel.GetShipData().GetEntityHandle()?.Entity?.GetComponent(250))?.VehicleMovement?.MaxSpeed ?? 0;
         this.GetText(4)?.SetText(e.toString())
     }
     async OnBeforeStartAsync() {

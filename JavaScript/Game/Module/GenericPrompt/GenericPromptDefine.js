@@ -39,6 +39,7 @@ Object.defineProperty(exports, "__esModule", {
     33: "NightmareSpawnPointFloatTips",
     34: "PhantomArenaActivityOpen",
     36: "FightPhotoEventTipView",
-    37: "VisionSettlementFloatTips"
+    37: "VisionSettlementFloatTips",
+    38: "FlagChallengePrompt"
 };
 //# sourceMappingURL=GenericPromptDefine.js.map

@@ -50,9 +50,16 @@ class WorldMapModel extends ModelBase_1.ModelBase {
                 MarkId: e.MarkId,
                 MarkType: ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.MarkId).ObjectType,
                 Focal: !0
-            }), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickSeason, ModelManager_1.ModelManager.TowerModel.CurrentSeason)
+            })
         }, this.eMd = () => {
             var e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(3);
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate, {
+                MarkId: e.MarkId,
+                MarkType: ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.MarkId).ObjectType,
+                Focal: !0
+            })
+        }, this.luC = () => {
+            var e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(4);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate, {
                 MarkId: e.MarkId,
                 MarkType: ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.MarkId).ObjectType,
@@ -220,7 +227,8 @@ class WorldMapModel extends ModelBase_1.ModelBase {
         var t = [],
             r = this.rMd(),
             r = (r && t.push(r), this.oMd()),
-            r = (r && t.push(r), this.nMd());
+            r = (r && t.push(r), this.nMd()),
+            r = (r && t.push(r), this.huC());
         if (r && t.push(r), e) t.sort(this.iMd);
         else {
             const a = new Map;
@@ -250,14 +258,14 @@ class WorldMapModel extends ModelBase_1.ModelBase {
         }
     }
     oMd() {
-        if (ModelManager_1.ModelManager.FunctionModel.IsOpen(10055)) {
+        if (ModelManager_1.ModelManager.FunctionModel.IsOpen(10055) && !(ModelManager_1.ModelManager.TowerModel.CurrentSeason < 0)) {
             const n = ModelManager_1.ModelManager.TowerModel;
             var e = MathUtils_1.MathUtils.LongToNumber(n.TowerEndTime) - TimeUtil_1.TimeUtil.GetServerTime(),
                 t = n.GetSeasonCountDownData(),
                 r = n.GetDifficultyMaxStars(TowerData_1.VARIATION_RISK_DIFFICULTY),
                 a = n.GetDifficultyAllStars(TowerData_1.VARIATION_RISK_DIFFICULTY),
                 i = n.GetDifficultyRewardProgress(TowerData_1.VARIATION_RISK_DIFFICULTY),
-                o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickSeason) ?? -1;
+                o = ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickSeason();
             return {
                 Id: 2,
                 LeftTime: 0 < e ? e : 0,
@@ -291,6 +299,22 @@ class WorldMapModel extends ModelBase_1.ModelBase {
                 OnLeftTimeRefreshCb: e => {
                     e.LeftTime = a.GetRemainTime(), e.LeftTimeText = a.GetSeasonCountDownData().CountDownText ?? ""
                 }
+            }
+        }
+    }
+    huC() {
+        const t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData;
+        if (t && t.IsUnLock() && t.IsInCycle()) return {
+            Id: 4,
+            LeftTimeText: t.GetCycleCountDownData().CountDownText ?? "",
+            LeftTime: t.GetCycleRemainTime(),
+            CurrentNum: t.GetCurrentRewardProgress(),
+            TotalNum: t.GetTotalRewardProgress(),
+            IsFinish: t.GetExDataFinishShowState(),
+            RedPoint: t.GetExDataRedPointShowState(),
+            OnClickCb: this.luC,
+            OnLeftTimeRefreshCb: e => {
+                e.LeftTime = t.GetCycleRemainTime(), e.LeftTimeText = t.GetCycleCountDownData().CountDownText ?? ""
             }
         }
     }

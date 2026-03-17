@@ -32,19 +32,19 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         return !!ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_KEY)
     }
     static OnInit() {
-        return Net_1.Net.Register(19989, this.Xnm), Net_1.Net.Register(28132, this.Ynm), Net_1.Net.Register(28229, this.znm), Net_1.Net.Register(17440, this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), !0
+        return Net_1.Net.Register(15948, this.Xnm), Net_1.Net.Register(15109, this.Ynm), Net_1.Net.Register(16488, this.znm), Net_1.Net.Register(24854, this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), !0
     }
     static SQm() {
         const i = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable();
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵系统开启状态更新", ["NewEnable", i]), i ? ModelManager_1.ModelManager.SunSpiritModel.LoadAndInitSunSpiritConfig(!1, e => {
-            e ? ((e = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig().CrowdAiConfig) ? ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigAsset(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 集群启用失败，日灵集群配置获取不到"), ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigPath()), this.MQm(!0), this.w0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵系统开启失败，加载并初始化SunSpiritConfig时被中断")
-        }) : (ControllerHolder_1.ControllerHolder.CrowdAiController.DisableCrowdAiSystem(), ModelManager_1.ModelManager.SunSpiritModel?.ClearAndReleaseSunSpiritConfig(), this.MQm(!0), this.L0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, i))
+            e ? ((e = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig().CrowdAiConfig) ? ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigAsset(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 集群启用失败，日灵集群配置获取不到"), ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigPath()), this.MQm(!0), this.H0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵系统开启失败，加载并初始化SunSpiritConfig时被中断")
+        }) : (ControllerHolder_1.ControllerHolder.CrowdAiController.DisableCrowdAiSystem(), ModelManager_1.ModelManager.SunSpiritModel?.ClearAndReleaseSunSpiritConfig(), this.MQm(!0), this.j0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, i))
     }
-    static w0f() {
-        this.CNg || (this.CNg = new SunSpiritHintView_1.SunSpiritHintView, this.CNg.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD))), this.pNg || (this.pNg = new SunSpiritLauncherHintView_1.SunSpiritLauncherHintView, this.pNg.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD)))
+    static H0f() {
+        this.ZNg || (this.ZNg = new SunSpiritHintView_1.SunSpiritHintView, this.ZNg.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD))), this.e3g || (this.e3g = new SunSpiritLauncherHintView_1.SunSpiritLauncherHintView, this.e3g.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD)))
     }
-    static L0f() {
-        this.CNg && (this.CNg.Destroy(), this.CNg = void 0), this.pNg && (this.pNg.Destroy(), this.pNg = void 0)
+    static j0f() {
+        this.ZNg && (this.ZNg.Destroy(), this.ZNg = void 0), this.e3g && (this.e3g.Destroy(), this.e3g = void 0)
     }
     static EQm() {
         var i = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
@@ -76,15 +76,15 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         this.IQm.length = 0
     }
     static OnClear() {
-        Net_1.Net.UnRegister(19989), Net_1.Net.UnRegister(28132), Net_1.Net.UnRegister(28229), Net_1.Net.UnRegister(17440), this.L0f(), this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe);
+        Net_1.Net.UnRegister(15948), Net_1.Net.UnRegister(15109), Net_1.Net.UnRegister(16488), Net_1.Net.UnRegister(24854), this.j0f(), this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe);
         for (const e of this.Cer) e.EndTask();
         return !(this.Cer.length = 0)
     }
     static OnTick(e) {
-        this.tsm(e), this.vNg(e)
+        this.tsm(e), this.t3g(e)
     }
-    static vNg(e) {
-        this.CNg && this.CNg.Tick(e), this.pNg && this.pNg.Tick(e)
+    static t3g(e) {
+        this.ZNg && this.ZNg.Tick(e), this.e3g && this.e3g.Tick(e)
     }
     static tsm(e) {
         if (this.esm += e, !(this.esm < TICK_INTERVAL)) {
@@ -98,7 +98,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新(实体添加)", ["SpiritConfigs", e]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新(实体添加)");
         for (const i of e) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(i, !0)
     }
-    static RYf(d) {
+    static LYf(d) {
         if (d.aom === Protocol_1.Aki.Protocol.lom.Proto_Fly) {
             const M = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
             if (M) {
@@ -112,7 +112,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     var i = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
                         t = Vector_1.Vector.Create();
                     let r = !1;
-                    i?.Valid && (r = !!i.Entity?.GetComponent(336)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
+                    i?.Valid && (r = !!i.Entity?.GetComponent(338)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
                     const o = e = r && (i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = Vector_1.Vector.Dist(t, i), 0 < (i = M.FlyFromPlayerToGearSpeedForCalc)) ? t / i : e;
                     var n = new Map,
                         a = [];
@@ -127,16 +127,16 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     const s = M.FlyFromPlayerToGearWaitTimeBeforeFly;
                     for (const g of n.values()) {
                         let e = 0;
-                        for (const u of g) e < TimerSystem_1.MIN_TIME ? this.LYf(d, u, s, o) : TimerSystem_1.TimerSystem.Delay(() => {
-                            this.LYf(d, u, s, o)
+                        for (const u of g) e < TimerSystem_1.MIN_TIME ? this.wYf(d, u, s, o) : TimerSystem_1.TimerSystem.Delay(() => {
+                            this.wYf(d, u, s, o)
                         }, Math.min(e, TimerSystem_1.MAX_TIME)), e += S
                     }
-                    for (const f of a) this.LYf(d, f, s, o)
+                    for (const f of a) this.wYf(d, f, s, o)
                 })
             }
         }
     }
-    static wYf(d) {
+    static PYf(d) {
         if (d.aom === Protocol_1.Aki.Protocol.lom.Proto_Back) {
             const M = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
             if (M) {
@@ -150,7 +150,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     var i = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
                         t = Vector_1.Vector.Create();
                     let r = !1;
-                    i?.Valid && (r = !!i.Entity?.GetComponent(336)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
+                    i?.Valid && (r = !!i.Entity?.GetComponent(338)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
                     const o = e = r && (i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = Vector_1.Vector.Dist(t, i), 0 < (i = M.FlyFromGearToPlayerSpeedForCalc)) ? t / i : e;
                     var n = new Map,
                         a = [];
@@ -165,22 +165,22 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     const s = M.FlyFromGearToPlayerWaitTimeBeforeFly;
                     for (const g of n.values()) {
                         let e = 0;
-                        for (const u of g) e < TimerSystem_1.MIN_TIME ? this.PYf(d, u, s, o) : TimerSystem_1.TimerSystem.Delay(() => {
-                            this.PYf(d, u, s, o)
+                        for (const u of g) e < TimerSystem_1.MIN_TIME ? this.AYf(d, u, s, o) : TimerSystem_1.TimerSystem.Delay(() => {
+                            this.AYf(d, u, s, o)
                         }, Math.min(e, TimerSystem_1.MAX_TIME)), e += S
                     }
-                    for (const f of a) this.PYf(d, f, s, o)
+                    for (const f of a) this.AYf(d, f, s, o)
                 })
             }
         }
     }
-    static LYf(e, i, t, r) {
+    static wYf(e, i, t, r) {
         var o, n, a = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataByPlayerIdAndConfigId(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), i.r6n, i.A5n);
         a ? i.oom ? (o = i.oom.rom, n = i.oom.c5n, t = new SunSpiritFlyingToGearState_1.SunSpiritFlyingToGearState(a, t, r, o, n, () => {
             this.TQm(e, i)
         }), a.StopAllAndSetNextSunSpiritState(t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 操作协议内容有误", ["SpiritConfigId", i.A5n]), this.TQm(e, i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", i.A5n]), this.TQm(e, i))
     }
-    static PYf(e, i, t, r) {
+    static AYf(e, i, t, r) {
         var o, n, a = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataByPlayerIdAndConfigId(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), i.r6n, i.A5n);
         a ? i.oom ? (o = i.oom.rom, n = i.oom.c5n, t = new SunSpiritFlyingToPlayerState_1.SunSpiritFlyingToPlayerState(a, t, r, o, n, () => {
             this.TQm(e, i)
@@ -189,7 +189,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
     static ism(e) {
         this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["OperationType", e.aom]);
         var i = Protocol_1.Aki.Protocol.eom.create();
-        i.w5n = e.w5n, i.c5n = e.c5n, i.W5n = e.W5n, Net_1.Net.Send(29686, i)
+        i.w5n = e.w5n, i.c5n = e.c5n, i.W5n = e.W5n, Net_1.Net.Send(20390, i)
     }
     static TQm(e, i) {
         var t = this.bQm.get(e);
@@ -207,7 +207,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
 exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).nye = () => {
     var e = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
     if (e) {
-        var i = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(217);
+        var i = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(218);
         if (i) {
             for (const r of ENABLE_TAGS) {
                 var t = i.ListenForTagAddOrRemove(r, _a.RQm);
@@ -216,7 +216,7 @@ exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).ny
             _a.EQm()
         }
     }
-}, SunSpiritController.CNg = void 0, SunSpiritController.pNg = void 0, SunSpiritController.Cer = [], SunSpiritController.RQm = () => {
+}, SunSpiritController.ZNg = void 0, SunSpiritController.e3g = void 0, SunSpiritController.Cer = [], SunSpiritController.RQm = () => {
     _a.EQm()
 }, SunSpiritController.esm = 0, SunSpiritController.IQm = [], SunSpiritController.Xnm = e => {
     _a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表初始化", ["SpiritConfigs", e.som]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表初始化");
@@ -230,10 +230,10 @@ exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).ny
 }, SunSpiritController.Jnm = e => {
     switch (_a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作", ["OperationType", e.aom]), _a.bQm.set(e, new Set(e.nom)), e.aom) {
         case Protocol_1.Aki.Protocol.lom.Proto_Fly:
-            _a.RYf(e);
+            _a.LYf(e);
             break;
         case Protocol_1.Aki.Protocol.lom.Proto_Back:
-            _a.wYf(e)
+            _a.PYf(e)
     }
 }, SunSpiritController.bQm = new Map, SunSpiritController.Zpe = e => {
     ModelManager_1.ModelManager.SunSpiritModel?.GetAllSunSpiritDataByPlayerIdAndAreaId(ModelManager_1.ModelManager.CreatureModel?.GetPlayerId(), ModelManager_1.ModelManager.AreaModel?.AreaInfo?.AreaId, !0, void 0, _a.IQm);

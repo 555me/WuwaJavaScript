@@ -53,7 +53,7 @@ let UiRoleHuluComponent = class UiRoleHuluComponent extends UiModelComponentBase
     }
     Refresh() {
         var e = this.dBr.Model,
-            t = e.CheckGetComponent(31),
+            t = e.CheckGetComponent(33),
             t = (t?.RefreshCurrentSkinData(this.mBr.RoleConfigId), t.ModelId);
         t !== e.CheckGetComponent(0)?.ModelConfigId && e.CheckGetComponent(2)?.LoadModelByModelId(t)
     }
@@ -72,5 +72,5 @@ let UiRoleHuluComponent = class UiRoleHuluComponent extends UiModelComponentBase
         2 === this.ywr.GetModelLoadState() && (e = this.n$t.MainMeshComponent, (t = this.dBr?.Model?.CheckGetComponent(1))?.Actor?.K2_AttachToComponent(e, this.g1t, 0, 0, 0, !1), t?.Actor?.D_K2_SetActorRelativeTransform(MathUtils_1.MathUtils.DefaultTransformDouble, !1, void 0, !1))
     }
 };
-UiRoleHuluComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(18)], UiRoleHuluComponent), exports.UiRoleHuluComponent = UiRoleHuluComponent;
+UiRoleHuluComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(20)], UiRoleHuluComponent), exports.UiRoleHuluComponent = UiRoleHuluComponent;
 //# sourceMappingURL=UiRoleHuluComponent.js.map

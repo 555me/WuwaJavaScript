@@ -21,19 +21,19 @@ const UE = require("ue"),
     SpringManorRewardQuestItem_1 = require("./SpringManorRewardQuestItem");
 class SpringMonorRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.B7t = void 0, this.opg = void 0, this.fVl = -1, this.A4c = void 0, this.fDm = void 0, this.npg = void 0, this.Og = () => {
-            this.B7t?.RefreshWithoutDataSync(), this.spg(), this.A4c?.Refresh()
+        super(...arguments), this.lqe = void 0, this.B7t = void 0, this.npg = void 0, this.fVl = -1, this.A4c = void 0, this.fDm = void 0, this.spg = void 0, this.Og = () => {
+            this.B7t?.RefreshWithoutDataSync(), this.apg(), this.A4c?.Refresh()
         }, this.Hwn = () => {
             var e = new TabItem;
             return e.SetTabClickCallback(this.l6c), e
         }, this.l6c = e => {
-            this.fVl = e, this.B7t?.SelectGridProxy(e), this.spg(!1)
+            this.fVl = e, this.B7t?.SelectGridProxy(e), this.apg(!1)
         }, this.Ffm = () => {
             var e = new SpringManorRewardQuestItem_1.SpringManorRewardQuestItem;
-            return e.SetReceiveClickCallback(this.apg), e.OnSkipClick = this.O3g, e
-        }, this.O3g = e => {
+            return e.SetReceiveClickCallback(this.hpg), e.OnSkipClick = this.S4g, e
+        }, this.S4g = e => {
             2 === e && this.CloseMe()
-        }, this.apg = () => {
+        }, this.hpg = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.RequestTaskRewardReceive(this.fVl, this.Og)
         }, this.I5t = () => {
             this.CloseMe()
@@ -61,13 +61,13 @@ class SpringMonorRewardView extends UiTickViewBase_1.UiTickViewBase {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.A4c = new SpringManorRewardBottomItem_1.SpringManorRewardBottomItem, e.push(this.A4c.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(e)
     }
     OnStart() {
-        this.zDn(), this.hpg(), this.wsc(), this.A4c?.Refresh(), this.fDm = this.GetText(7), this.npg = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")
+        this.zDn(), this.lpg(), this.wsc(), this.A4c?.Refresh(), this.fDm = this.GetText(7), this.spg = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")
     }
     OnBeforeHide() {
         GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceLimit(this.Info.Name)
     }
     OnTick(e) {
-        var t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(ModelManager_1.ModelManager.SpringManorModel.ActivityData.EndShowTime, this.npg);
+        var t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(ModelManager_1.ModelManager.SpringManorModel.ActivityData.EndShowTime, this.spg);
         this.fDm?.SetText(t)
     }
     OnAddEventListener() {
@@ -88,10 +88,10 @@ class SpringMonorRewardView extends UiTickViewBase_1.UiTickViewBase {
             this.B7t?.GetLayoutItemByIndex(0)?.SetToggleSelect(!0, !0)
         })
     }
-    hpg() {
-        this.opg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Ffm, void 0)
+    lpg() {
+        this.npg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Ffm, void 0)
     }
-    spg(e = !0) {
+    apg(e = !0) {
         var t = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetRewardTaskListByTabId(this.fVl);
         t.sort((e, t) => {
             var e = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetRewardTaskData(e),
@@ -101,9 +101,9 @@ class SpringMonorRewardView extends UiTickViewBase_1.UiTickViewBase {
             return i !== t ? i - t : e.Sort - e.Sort
         });
         let i = e ? void 0 : () => {
-            this.opg?.ScrollToTop(0)
+            this.npg?.ScrollToTop(0)
         };
-        this.opg?.RefreshByData(t, i, !0)
+        this.npg?.RefreshByData(t, i, !0)
     }
 }
 exports.SpringMonorRewardView = SpringMonorRewardView;

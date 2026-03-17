@@ -31,7 +31,7 @@ let CharacterAttachComponent = CharacterAttachComponent_1 = class CharacterAttac
         }
     }
     OnStart() {
-        return this.l4a = [], this.o4a = void 0, this.r4a = void 0, this.n4a = void 0, this.a4a = 2, this.h4a = void 0, this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(189), this.Lie = this.Entity.GetComponent(217), this.lpu = !0, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.hJl), !0
+        return this.l4a = [], this.o4a = void 0, this.r4a = void 0, this.n4a = void 0, this.a4a = 2, this.h4a = void 0, this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(189), this.Lie = this.Entity.GetComponent(218), this.lpu = !0, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.hJl), !0
     }
     OnActivate() {
         this.yql(), this.Eql()
@@ -119,7 +119,7 @@ let CharacterAttachComponent = CharacterAttachComponent_1 = class CharacterAttac
         CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求合体：开始合体", ["EntityId", this.Entity.Id], ["TargetEntityId", this.r4a?.Id]);
         var e = Protocol_1.Aki.Protocol.efl.create(),
             i = Protocol_1.Aki.Protocol.Dql.create();
-        i.Tql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), i.Iql = Protocol_1.Aki.Protocol.Gks.create(), i.Iql.X = this.s4a.X, i.Iql.Y = this.s4a.Y, i.Iql.Z = this.s4a.Z, i.Rql = Protocol_1.Aki.Protocol.D2s.create(), i.Rql.Pitch = 0, i.Rql.Yaw = 0, i.Rql.Roll = 0, i.jjn = this.Mql, e.Dql = i, e.Pql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(28043, this.Entity, e, t => {
+        i.Tql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), i.Iql = Protocol_1.Aki.Protocol.Gks.create(), i.Iql.X = this.s4a.X, i.Iql.Y = this.s4a.Y, i.Iql.Z = this.s4a.Z, i.Rql = Protocol_1.Aki.Protocol.D2s.create(), i.Rql.Pitch = 0, i.Rql.Yaw = 0, i.Rql.Roll = 0, i.jjn = this.Mql, e.Dql = i, e.Pql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(20621, this.Entity, e, t => {
             t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (CharacterAttachComponent_1.Lql && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求合体：合体失败", ["ErrorCode", t.Q4n], ["EntityId", this.Entity.Id], ["TargetEntityId", this.r4a?.Id]), CombatLog_1.CombatLog.Warn("Request", this.Entity, "执行合体失败", ["ErrorCode", t.Q4n], ["EntityId", this.Entity.Id], ["TargetEntityId", this.r4a?.Id])), this.DetachFromHost(!1, !1, !1)) : CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求合体：合体成功", ["ErrorCode", t.Q4n], ["EntityId", this.Entity.Id], ["TargetEntityId", this.r4a?.Id])
         }, t)
     }
@@ -130,7 +130,7 @@ let CharacterAttachComponent = CharacterAttachComponent_1 = class CharacterAttac
     Aql(t) {
         CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求解体：开始解体", ["EntityId", this.Entity.Id], ["TargetEntityId", this.r4a?.Id]);
         var e = Protocol_1.Aki.Protocol.tfl.create();
-        e.xql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), e.wql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(24351, this.Entity, e, t => {
+        e.xql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), e.wql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(28733, this.Entity, e, t => {
             t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求解体：解体失败", ["ErrorCode", t.Q4n], ["EntityId", this.Entity.Id], ["TargetEntityId", this.r4a?.Id]), CombatLog_1.CombatLog.Warn("Request", this.Entity, "执行解体失败", ["ErrorCode", t.Q4n], ["EntityId", this.Entity.Id], ["TargetEntityId", this.r4a?.Id])) : CharacterAttachComponent_1.Lql && CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求解体：解体成功", ["ErrorCode", t.Q4n], ["EntityId", this.Entity.Id], ["TargetEntityId", this.r4a?.Id])
         }, t)
     }

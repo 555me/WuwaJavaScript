@@ -94,9 +94,9 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
         return this.INr(), !0
     }
     yNr() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateAddOrRemove, this.OnAggroChanged), this.qGr = this.Entity.CheckGetComponent(217).ListenForTagAddOrRemove(1922078392, this.cNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate, this.$Gr);
+        EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateAddOrRemove, this.OnAggroChanged), this.qGr = this.Entity.CheckGetComponent(218).ListenForTagAddOrRemove(1922078392, this.cNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate, this.$Gr);
         var t = this.Entity.GetComponent(0);
-        t.IsRole() ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnFallInjure, this.jGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure, this.XGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive, this.lNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BulletRebound, this.rNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnElementEnergyChanged, this.sNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnEnergyChanged, this.aNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), this.GGr.push(this.Entity.CheckGetComponent(217).ListenForTagAddOrRemove(-1371021686, this.BJe)), this.GGr.push(this.Entity.CheckGetComponent(217).ListenForTagAddOrRemove(-1800191060, this.BJe)), this.GGr.push(this.Entity.CheckGetComponent(217).ListenForTagAddOrRemove(-1221493771, this.BJe))) : t.IsMonster() && this.Entity.GetComponent(184)?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Rage, this.uNr)
+        t.IsRole() ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnFallInjure, this.jGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDrownInjure, this.XGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive, this.lNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BulletRebound, this.rNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnElementEnergyChanged, this.sNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnEnergyChanged, this.aNr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), this.GGr.push(this.Entity.CheckGetComponent(218).ListenForTagAddOrRemove(-1371021686, this.BJe)), this.GGr.push(this.Entity.CheckGetComponent(218).ListenForTagAddOrRemove(-1800191060, this.BJe)), this.GGr.push(this.Entity.CheckGetComponent(218).ListenForTagAddOrRemove(-1221493771, this.BJe))) : t.IsMonster() && this.Entity.GetComponent(184)?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Rage, this.uNr)
     }
     INr() {
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiHateAddOrRemove, this.OnAggroChanged), this.qGr.EndTask(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate, this.$Gr);
@@ -127,7 +127,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
         return !!t && "Monster" === (t.GetComponent(3)?.CreatureData).GetBaseInfo()?.Category.MainType
     }
     LNr() {
-        var t = this.Entity.GetComponent(217);
+        var t = this.Entity.GetComponent(218);
         return t.HasTag(-1800191060) || t.HasTag(-1221493771) ? 7 : t.HasTag(-1371021686) ? 6 : void 0
     }
     DNr() {

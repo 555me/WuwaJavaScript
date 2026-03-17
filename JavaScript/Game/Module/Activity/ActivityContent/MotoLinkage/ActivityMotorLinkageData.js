@@ -11,7 +11,7 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ActivityData_1 = require("../../ActivityData");
 class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.eDm = new Map, this.wXf = !1
+        super(...arguments), this.eDm = new Map, this.PXf = !1
     }
     PhraseEx(e) {
         e.kLm?.nAu.forEach(e => {
@@ -20,10 +20,10 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
         })
     }
     CanSubViewPlayShowView() {
-        return !!this.wXf && !(this.wXf = !1)
+        return !!this.PXf && !(this.PXf = !1)
     }
     SetCanSubViewPlayShowView(e) {
-        this.wXf = e
+        this.PXf = e
     }
     GetSortedQuestList(e) {
         var t = [

@@ -157,8 +157,18 @@ exports.FilterTypeFunctionLibrary = FilterTypeFunctionLibrary, (_a = FilterTypeF
 }, FilterTypeFunctionLibrary.GetItemDeprecateFilterList = r => {
     var a = new Array;
     for (const t of r) {
-        var n = t === CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE ? "EchoAbandoned" : "NotAbandoned",
-            n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n),
+        let r = "";
+        switch (t) {
+            case CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE:
+                r = "EchoAbandoned";
+                break;
+            case CalabashDefine_1.VISION_RECOVERT_FILTER_LOCK:
+                r = "PhantomLocked";
+                break;
+            case CalabashDefine_1.VISION_RECOVERT_FILTER_UNDEPERCATE:
+                r = "PhantomNotLabeled"
+        }
+        var n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r),
             e = t === CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionRecoveryDesperateIcon() : ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionRecoveryUnDesperateIcon(),
             n = new FilterData_1.FilterItemData(t, n, e);
         a.push(n)

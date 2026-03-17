@@ -26,13 +26,13 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     VECTOR_DIMENSION = 3;
 class SpringManorController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.ewg = e => {
+        super(...arguments), this.iwg = e => {
             var r = ModelManager_1.ModelManager.SpringManorModel,
                 t = r.ActivityData,
                 o = t.GetAtmosphere(),
-                a = e.ybf,
+                a = e.nsf,
                 t = t.GetAtmosphereLevel(),
-                e = e.YIg,
+                e = e.tTg,
                 n = r.IsMaxLevel(e) ? e : e + 1,
                 n = ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigById(n).AtmosphereNeed,
                 i = r.CheckInInstance();
@@ -49,26 +49,26 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
                 NewLevel: e,
                 Stage: i
             }), ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnAtmosphereUpdateNotify(a, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SpringManorAtmosphereUpdate)
-        }, this.L0g = e => {
-            void 0 !== e.cmg ? this.w0g(e.cmg) : void 0 !== e.vlu ? this.Gqf(e.vlu) : void 0 !== e.TBg ? this.ZBg(e.TBg) : void 0 !== e.smg && this.XFg(e.smg)
+        }, this.w0g = e => {
+            void 0 !== e.Mfg ? this.P0g(e.Mfg) : void 0 !== e.vlu ? this.Fqf(e.vlu) : void 0 !== e.ABg ? this.ZBg(e.ABg) : void 0 !== e.gfg && this.ANg(e.gfg)
         }, this.DSe = (e, r) => {
             r !== Protocol_1.Aki.Protocol.hTs.a3_ && r !== Protocol_1.Aki.Protocol.hTs.Proto_Delete || this.StopTrackSubQuest(e)
         }, this.nye = () => {
-            ModelManager_1.ModelManager.SpringManorModel.CheckInInstance() && this.P0g(!0)
-        }, this.LatestUnlockBookItemId = 0, this.LatestUnlockBrochureId = 0, this.Eyg = r => {
+            ModelManager_1.ModelManager.SpringManorModel.CheckInInstance() && this.A0g(!0)
+        }, this.LatestUnlockBookItemId = 0, this.LatestUnlockBrochureId = 0, this.Iyg = r => {
             if (r) {
                 var t = ModelManager_1.ModelManager.SpringManorModel.ActivityData;
                 if (t) {
                     let e = 0;
-                    for (const n of r.hug) {
-                        var o = n.nug,
+                    for (const n of r.lug) {
+                        var o = n.sug,
                             a = t.GetBookItemStateById(o);
-                        t?.SetBookItemDataById(o, n), 0 === a && n.sug === Protocol_1.Aki.Protocol.sug.Proto_BookItemUnlock && (e = o)
+                        t?.SetBookItemDataById(o, n), 0 === a && n.aug === Protocol_1.Aki.Protocol.aug.Proto_BookItemUnlock && (e = o)
                     }
-                    0 < e && this.Iyg(r.w6n, r.rug, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBrochureBookItemStateUpdate)
+                    0 < e && this.Tyg(r.w6n, r.oug, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBrochureBookItemStateUpdate)
                 }
             }
-        }, this.kkg = void 0
+        }, this.Hkg = void 0
     }
     OnOpenView(e) {}
     OnGetActivityResource(e) {
@@ -84,51 +84,51 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         return !1
     }
     RequestExhibitionSave(e) {
-        var r = new Protocol_1.Aki.Protocol.J1g;
-        r.i_g = e, Net_1.Net.Call(24813, r, e => {
-            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24294)
+        var r = new Protocol_1.Aki.Protocol.t_g;
+        r.n_g = e, Net_1.Net.Call(29205, r, e => {
+            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19292)
         })
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(15245, this.L0g), Net_1.Net.Register(27004, this.ewg), Net_1.Net.Register(23179, this.Eyg)
+        Net_1.Net.Register(24145, this.w0g), Net_1.Net.Register(18306, this.iwg), Net_1.Net.Register(20031, this.Iyg)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15245), Net_1.Net.UnRegister(27004), Net_1.Net.UnRegister(23179)
+        Net_1.Net.UnRegister(24145), Net_1.Net.UnRegister(18306), Net_1.Net.UnRegister(20031)
     }
     ZBg(e) {
         ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnSkipEntryUpdateNotify(e)
     }
-    XFg(e) {
-        ModelManager_1.ModelManager.SpringManorModel?.ActivityData.UpdateGuessJokerGameData(e.WFg)
+    ANg(e) {
+        ModelManager_1.ModelManager.SpringManorModel?.ActivityData.UpdateGuessJokerGameData(e.TNg)
     }
-    w0g(e) {
+    P0g(e) {
         ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnFunctionUpdateNotify(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SpringManorFunctionOpenNotify), SpringManorDefine_1.furnitureFunctionTypeList.includes(e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FurnitureFunctionOpenNotify, e)
     }
-    Gqf(e) {
+    Fqf(e) {
         ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnTaskUpdateNotify(e), this.UpdateRewardTrack(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SpringManorTaskUpdateNotify)
     }
     RequestTaskRewardReceive(e, r) {
-        var t = new Protocol_1.Aki.Protocol.Zdg;
+        var t = new Protocol_1.Aki.Protocol.lfg;
         t.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const o = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetTabCanClaimableTaskId(e);
-        t.B6n = o, Net_1.Net.Call(22651, t, e => {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21295) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnRewardTaskClaimed(o), r?.()))
+        t.B6n = o, Net_1.Net.Call(27935, t, e => {
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24666) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnRewardTaskClaimed(o), r?.()))
         })
     }
     RequestScoreRewardReceive(r) {
-        var e = new Protocol_1.Aki.Protocol.tmg;
+        var e = new Protocol_1.Aki.Protocol.ufg;
         e.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const t = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetCanClaimedScoreRewardList();
-        e._mg = t, Net_1.Net.Call(20670, e, e => {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 22225) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnScoreRewardClaimed(t), r?.()))
+        e.yfg = t, Net_1.Net.Call(28270, e, e => {
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19235) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnScoreRewardClaimed(t), r?.()))
         })
     }
     RequestAtmosphereRewardReceive(r) {
-        var e = new Protocol_1.Aki.Protocol.omg;
+        var e = new Protocol_1.Aki.Protocol.mfg;
         e.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id;
         const t = ModelManager_1.ModelManager.SpringManorModel.GetCanClaimedLevelIdList();
-        e.umg = t, Net_1.Net.Call(19625, e, e => {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27559) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnAtmosphereLevelRewardUpdateNotify(t), r?.()))
+        e.Sfg = t, Net_1.Net.Call(21398, e, e => {
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19988) : (ModelManager_1.ModelManager.SpringManorModel?.ActivityData.OnAtmosphereLevelRewardUpdateNotify(t), r?.()))
         })
     }
     RequestTrackQuest(e, r) {
@@ -144,9 +144,9 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         UiManager_1.UiManager.OpenView("Spring26ActivityOpenView")
     }
     LeaveInstanceDungeonRequest() {
-        this.P0g(!1), this.ClearCustomTrack(), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+        this.A0g(!1), this.ClearCustomTrack(), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
     }
-    P0g(e) {
+    A0g(e) {
         this.gBe(1098729489, e), this.gBe(-8769906, e), this.gBe(-866600078, e), this.gBe(-79759327, e)
     }
     gBe(e, r) {
@@ -160,15 +160,15 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         }) : this.EnterBigWorldInstRequest()
     }
     EnterBigWorldInstRequest() {
-        var e = new Protocol_1.Aki.Protocol.Wpg,
-            r = new Protocol_1.Aki.Protocol.Kpg;
-        r.Xpg = new Protocol_1.Aki.Protocol.Xpg, r.Xpg.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id, e.Kpg = r, Net_1.Net.Call(24560, e, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22152)
+        var e = new Protocol_1.Aki.Protocol.Qpg,
+            r = new Protocol_1.Aki.Protocol.Xpg;
+        r.Ypg = new Protocol_1.Aki.Protocol.Ypg, r.Ypg.w6n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id, e.Xpg = r, Net_1.Net.Call(19375, e, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25514)
         })
     }
-    Iyg(e, r, t) {
+    Tyg(e, r, t) {
         var o, a = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBrochureById(r);
-        if (a && this.C3g(a.Type)) switch (a.Type) {
+        if (a && this.e4g(a.Type)) switch (a.Type) {
             case 0:
             case 1:
                 UiManager_1.UiManager.IsViewOpen("Spring26AlbumPropView") || (o = {
@@ -183,7 +183,7 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
                 }, UiManager_1.UiManager.OpenView("Spring26BrochureCompletedView", o))
         }
     }
-    C3g(e) {
+    e4g(e) {
         switch (e) {
             case 0:
             case 1:
@@ -198,33 +198,33 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
         if (r) {
             const i = ModelManager_1.ModelManager.SpringManorModel.ActivityData;
             if (i) {
-                var a = Protocol_1.Aki.Protocol.J_g.create();
-                a.w6n = e, a.rug = r.Id;
+                var a = Protocol_1.Aki.Protocol.Z_g.create();
+                a.w6n = e, a.oug = r.Id;
                 const _ = [];
                 if (o)
                     for (const t of r.BookItemIds) {
                         var n = i?.GetBookItemDataById(t);
-                        n && n.sug === Protocol_1.Aki.Protocol.sug.Proto_BookItemUnlock && _.push(t)
+                        n && n.aug === Protocol_1.Aki.Protocol.aug.Proto_BookItemUnlock && _.push(t)
                     } else _.push(t);
-                a.hug = _, Net_1.Net.Call(16616, a, e => {
+                a.lug = _, Net_1.Net.Call(28392, a, e => {
                     if (e)
                         if (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) {
-                            for (const r of _) i?.SetTargetBookItemState(r, Protocol_1.Aki.Protocol.sug.Proto_BookItemRewarded), ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId === r && (ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId = 0, ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBrochureId = 0);
+                            for (const r of _) i?.SetTargetBookItemState(r, Protocol_1.Aki.Protocol.aug.Proto_BookItemRewarded), ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId === r && (ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId = 0, ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBrochureId = 0);
                             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBrochureBookItemStateUpdate)
-                        } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19661)
+                        } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25339)
                 })
             }
         }
     }
     ClearCustomTrack() {
-        this.StopTrackRewardTask(), this.StopTrackSkipEntry(), this.StopCurrentTrackSubQuest(), void 0 !== this.kkg && TimerSystem_1.GameplayTimerSystem.Remove(this.kkg)
+        this.StopTrackRewardTask(), this.StopTrackSkipEntry(), this.StopCurrentTrackSubQuest(), void 0 !== this.Hkg && TimerSystem_1.GameplayTimerSystem.Remove(this.Hkg)
     }
     TryStartTrackCheckTimer() {
-        if (void 0 === this.kkg) {
+        if (void 0 === this.Hkg) {
             const r = ModelManager_1.ModelManager.SpringManorModel;
-            r.HasAnyCanAutoEndTrack() && (this.kkg = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+            r.HasAnyCanAutoEndTrack() && (this.Hkg = TimerSystem_1.GameplayTimerSystem.Forever(() => {
                 var e;
-                r.HasAnyCanAutoEndTrack() ? ((e = r.GetCurrentTrackRewardPosition()) && r.CheckPositionIsInAutoEndRange(e) && this.StopTrackRewardTask(), (e = r.GetCurrentTrackGetWayPosition()) && r.CheckPositionIsInAutoEndRange(e) && this.StopTrackSkipEntry()) : (void 0 !== this.kkg && TimerSystem_1.GameplayTimerSystem.Remove(this.kkg), this.kkg = void 0)
+                r.HasAnyCanAutoEndTrack() ? ((e = r.GetCurrentTrackRewardPosition()) && r.CheckPositionIsInAutoEndRange(e) && this.StopTrackRewardTask(), (e = r.GetCurrentTrackGetWayPosition()) && r.CheckPositionIsInAutoEndRange(e) && this.StopTrackSkipEntry()) : (void 0 !== this.Hkg && TimerSystem_1.GameplayTimerSystem.Remove(this.Hkg), this.Hkg = void 0)
             }, AUTO_CHECK_TRACK_RANGE_INTERVAL))
         }
     }
@@ -275,7 +275,7 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
     TrackSubQuest(e) {
         var r = ModelManager_1.ModelManager.SpringManorModel,
             t = r.GetTrackingSubQuestId();
-        t !== e && ModelManager_1.ModelManager.QuestNewModel.GetQuest(e) && (r.CheckTrackingSubQuest() && this.StopTrackSubQuest(t), this.EU_(e), this.Nxg(e), r.SetTrackingSubQuestId(e))
+        t !== e && ModelManager_1.ModelManager.QuestNewModel.GetQuest(e) && (r.CheckTrackingSubQuest() && this.StopTrackSubQuest(t), this.EU_(e), this.Pxg(e), r.SetTrackingSubQuestId(e))
     }
     StopCurrentTrackSubQuest() {
         var e = ModelManager_1.ModelManager.SpringManorModel.GetTrackingSubQuestId();
@@ -283,11 +283,11 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
     }
     StopTrackSubQuest(e) {
         var r = ModelManager_1.ModelManager.SpringManorModel;
-        r.IsTrackingSubQuest(e) && (this.Vxg(), this.IU_(), r.ClearTrackingSubQuest())
+        r.IsTrackingSubQuest(e) && (this.Axg(), this.IU_(), r.ClearTrackingSubQuest())
     }
-    Nxg(e) {
+    Pxg(e) {
         var r = ModelManager_1.ModelManager.SpringManorModel,
-            r = (r.CheckTrackingSubQuest() && this.Vxg(), r.GetQuestTrackPosition(e)),
+            r = (r.CheckTrackingSubQuest() && this.Axg(), r.GetQuestTrackPosition(e)),
             t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e),
             t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(t.QuestMarkId);
         ControllerHolder_1.ControllerHolder.TrackController.StartTrack({
@@ -297,7 +297,7 @@ class SpringManorController extends ActivityControllerBase_1.ActivityControllerB
             IconPath: t
         })
     }
-    Vxg() {
+    Axg() {
         var e = ModelManager_1.ModelManager.SpringManorModel;
         e.CheckTrackingSubQuest() && ControllerHolder_1.ControllerHolder.TrackController.EndTrack(5, e.GetTrackingSubQuestId())
     }

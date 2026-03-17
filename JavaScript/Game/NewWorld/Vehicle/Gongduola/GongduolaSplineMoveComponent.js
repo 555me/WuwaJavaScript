@@ -49,10 +49,10 @@ let GongduolaSplineMoveComponent = class GongduolaSplineMoveComponent extends Ve
     }
     ApplySplineMoveDaConfig() {
         var t;
-        this.ExtraMoveParams && (t = this.Entity.GetComponent(260))?.Config instanceof GongduolaConfig_1.GongduolaConfig && (t.Config.BaseMaxSpeed = this.ExtraMoveParams.ForwardSpeed, t.Config.BaseMaxAcceleration = this.ExtraMoveParams.ForwardAcceleration, t.RefreshMoveConfigFromVehicleConfig(), t.SetEnableInputSprint(!this.ExtraMoveParams.DisableSprint))
+        this.ExtraMoveParams && (t = this.Entity.GetComponent(261))?.Config instanceof GongduolaConfig_1.GongduolaConfig && (t.Config.BaseMaxSpeed = this.ExtraMoveParams.ForwardSpeed, t.Config.BaseMaxAcceleration = this.ExtraMoveParams.ForwardAcceleration, t.RefreshMoveConfigFromVehicleConfig(), t.SetEnableInputSprint(!this.ExtraMoveParams.DisableSprint))
     }
     ResetSplineMoveDaConfig() {
-        var t = this.Entity.GetComponent(260);
+        var t = this.Entity.GetComponent(261);
         t?.ResetVehicleConfig(!0), t?.SetEnableInputSprint(!0)
     }
 };

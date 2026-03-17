@@ -184,6 +184,9 @@ class MathUtils {
         a = Math.pow(10, a);
         return Math.round(t * a) / a
     }
+    static RoundVector(t, a) {
+        return Vector_1.Vector.Create(MathUtils.GetRoundToNDecimalPlaces(t.X, a), MathUtils.GetRoundToNDecimalPlaces(t.Y, a), MathUtils.GetRoundToNDecimalPlaces(t.Z, a))
+    }
     static GetFloatPointFloorString(t, a = 0) {
         return MathUtils.GetFloatPointFloor(t, a).toFixed(a)
     }

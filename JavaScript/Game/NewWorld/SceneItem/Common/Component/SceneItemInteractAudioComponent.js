@@ -27,10 +27,10 @@ let SceneItemInteractAudioComponent = class SceneItemInteractAudioComponent exte
         super(...arguments), this.n$t = void 0, this.Rln = void 0, this.Uln = !1, this.Mass = -0, this.Aln = -0, this.BY = -0, this.bY = -0, this.Pln = -0, this.Anr = Vector_1.Vector.Create(), this.xln = -0, this.wln = Vector_1.Vector.Create(), this.Bln = "", this.bln = "physical_obj_mass", this.qln = "physical_obj_velocity"
     }
     static get Dependencies() {
-        return [214, 0]
+        return [215, 0]
     }
     OnStart() {
-        return this.mFr(), this.Uln ? (this.n$t = this.Entity.GetComponent(214), this.Rln = this.n$t.StaticMesh, this.Rln && this.Rln.OnComponentHit.Add((t, e, i, o, s) => {
+        return this.mFr(), this.Uln ? (this.n$t = this.Entity.GetComponent(215), this.Rln = this.n$t.StaticMesh, this.Rln && this.Rln.OnComponentHit.Add((t, e, i, o, s) => {
             this.Gln(s)
         })) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 33, "未开启控物碰撞音效"), !0
     }

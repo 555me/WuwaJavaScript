@@ -27,11 +27,11 @@ class AbilityUtils {
         CharacterAttributeTypes_1.specialEnergyIds.includes(e) && (t = EntitySystem_1.EntitySystem.GetComponent(t, 183))?.Valid && t.SetBaseValue(e, i)
     }
     static ModifyFuLuoLuoSpecialEnergy(t, e) {
-        t = t?.GetComponent(280)?.SpecialSkill;
+        t = t?.GetComponent(282)?.SpecialSkill;
         return !!t && t instanceof SpecialSkillFuLuoLuo_1.SpecialSkillFuLuoLuo && (0 === e ? t.RemoveSpecialEnergy() : t.AddSpecialEnergy(e), !0)
     }
     static GetFuLuoLuoSpecialEnergyType(t, e) {
-        t = t?.GetComponent(280)?.SpecialSkill;
+        t = t?.GetComponent(282)?.SpecialSkill;
         return t && t instanceof SpecialSkillFuLuoLuo_1.SpecialSkillFuLuoLuo ? t.GetSpecialEnergyType(e) : 0
     }
 }

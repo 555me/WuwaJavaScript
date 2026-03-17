@@ -7,10 +7,10 @@ const ControllerBase_1 = require("../../../../Core/Framework/ControllerBase"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class BattleScoreController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(29455, this.pIn), Net_1.Net.Register(28271, this.cul), !0
+        return Net_1.Net.Register(17561, this.pIn), Net_1.Net.Register(28389, this.cul), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(29455), Net_1.Net.UnRegister(28271), !0
+        return Net_1.Net.UnRegister(17561), Net_1.Net.UnRegister(28389), !0
     }
 }(exports.BattleScoreController = BattleScoreController).pIn = e => {
     ModelManager_1.ModelManager.BattleScoreModel?.HandleBattleScoreNotify(e)

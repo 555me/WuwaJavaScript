@@ -22,7 +22,7 @@ const Info_1 = require("../../../../../Core/Common/Info"),
     OLD_VERSION = 0;
 class ActivityRegressModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Mda = 0, this.NeedShowExtraRewardView = !1, this.Rfa = !1, this.AlreadyStartView = !1, this.iq1 = new Map, this.rq1 = new Map, this.oq1 = new Map, this.EntryEndTimeStamp = void 0, this.$k1 = 0, this.LastUnGetRewardLevelPlayId = 0, this.L$f = [], this.w$f = [], this.LatestBranch = 0, this.SaveInsIdList = [], this.NightmarePhantomInstInfoMap = new Map, this.Zl1 = void 0, this.e_1 = void 0, this.LG1 = !1
+        super(...arguments), this.Mda = 0, this.NeedShowExtraRewardView = !1, this.Rfa = !1, this.AlreadyStartView = !1, this.iq1 = new Map, this.rq1 = new Map, this.oq1 = new Map, this.EntryEndTimeStamp = void 0, this.$k1 = 0, this.LastUnGetRewardLevelPlayId = 0, this.w$f = [], this.P$f = [], this.LatestBranch = 0, this.SaveInsIdList = [], this.NightmarePhantomInstInfoMap = new Map, this.Zl1 = void 0, this.e_1 = void 0, this.LG1 = !1
     }
     get ActivityId() {
         return this.Mda
@@ -43,7 +43,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
         return this.ActivityData.DisposableReward
     }
     OnInit() {
-        return this.$k1 = 3 * TimeUtil_1.TimeUtil.Hour * TimeUtil_1.TimeUtil.OneDayHourCount, this.bI1(), Info_1.Info.IsPlayInEditor && (this.Rfa = !0), this.L$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchOneMainQuest") ?? [], this.w$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchTwoMainQuest") ?? [], this.LatestBranch = CommonParamById_1.configCommonParamById.GetIntConfig("LatestBranch") ?? 0, !0
+        return this.$k1 = 3 * TimeUtil_1.TimeUtil.Hour * TimeUtil_1.TimeUtil.OneDayHourCount, this.bI1(), Info_1.Info.IsPlayInEditor && (this.Rfa = !0), this.w$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchOneMainQuest") ?? [], this.P$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchTwoMainQuest") ?? [], this.LatestBranch = CommonParamById_1.configCommonParamById.GetIntConfig("LatestBranch") ?? 0, !0
     }
     OnClear() {
         return this.Mda = 0, !(this.Rfa = !1)
@@ -482,8 +482,8 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
             let e = 0,
                 t = 0;
             for (const o of r) {
-                var i = this.L$f.includes(o.Id),
-                    a = this.w$f.includes(o.Id);
+                var i = this.w$f.includes(o.Id),
+                    a = this.P$f.includes(o.Id);
                 if (!i && !a) return o.Id;
                 a && (t = o.Id), i && (e = o.Id)
             }
@@ -496,8 +496,8 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
         if (0 < t.length) {
             let e = !1;
             for (const n of t) {
-                var r = this.L$f.includes(n.Id),
-                    i = this.w$f.includes(n.Id);
+                var r = this.w$f.includes(n.Id),
+                    i = this.P$f.includes(n.Id);
                 if (!r && !i) return this.LatestBranch;
                 i && (e = !0)
             }
@@ -505,8 +505,8 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
         }
         let e = !1;
         for (const s of ModelManager_1.ModelManager.QuestNewModel.FinishedMainQuests) {
-            var a = this.L$f.includes(s),
-                o = this.w$f.includes(s);
+            var a = this.w$f.includes(s),
+                o = this.P$f.includes(s);
             if (!a && !o) return this.LatestBranch;
             o && (e = !0)
         }

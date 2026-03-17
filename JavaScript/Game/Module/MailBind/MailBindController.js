@@ -9,8 +9,6 @@ const LanguageSystem_1 = require("../../../Core/Common/LanguageSystem"),
     Net_1 = require("../../../Core/Net/Net"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
-    LocalStorage_1 = require("../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
     TimeUtil_1 = require("../../Common/TimeUtil"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
@@ -24,10 +22,10 @@ class MailBindController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDay, this._Mo)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(23625, MailBindController.oil)
+        Net_1.Net.Register(16409, MailBindController.oil)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(23625)
+        Net_1.Net.UnRegister(16409)
     }
     static MainBindInfoRequest() {
         MailBindController.MailBindInfoRequestAsync().then(void 0).catch(e => {
@@ -37,27 +35,27 @@ class MailBindController extends UiControllerBase_1.UiControllerBase {
     static async MailBindInfoRequestAsync() {
         return new Promise(t => {
             var e = new Protocol_1.Aki.Protocol.bC_;
-            Net_1.Net.Call(20565, e, e => {
+            Net_1.Net.Call(29999, e, e => {
                 (e = e && e.Hb_) ? (ModelManager_1.ModelManager.MailBindModel.UpdateByProtoMailBindInfo(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindInfoResponse), t(!0)) : t(!1)
             })
         })
     }
     static MailBindRequest() {
         var e = new Protocol_1.Aki.Protocol.AC_;
-        Net_1.Net.Call(25870, e, e => {
+        Net_1.Net.Call(18659, e, e => {
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindResponse)
         })
     }
     static MailBindRewardRequest() {
         var e = new Protocol_1.Aki.Protocol.LC_;
-        Net_1.Net.Call(19505, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20661) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindRewardResponse))
+        Net_1.Net.Call(18333, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26986) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindRewardResponse))
         })
     }
     static RecordMailBindNextShowRedDotTime() {
         var e = TimeUtil_1.TimeUtil.GetServerTimeStamp(),
-            t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MailBindNextShowRedDotTime);
-        t && e < t || ((t = new Date(e)).setHours(4, 0, 0, 0), e = (e = t.getDay()) < 1 ? 1 - e : 7 - (e - 1), t = t.getTime() + e * CommonDefine_1.SECOND_PER_DAY * CommonDefine_1.MILLIONSECOND_PER_SECOND, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MailBindNextShowRedDotTime, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMailBindRedDot))
+            t = ModelManager_1.ModelManager.MailBindModel.GetNextShowRedDotTime();
+        t && e < t || ((t = new Date(e)).setHours(4, 0, 0, 0), e = (e = t.getDay()) < 1 ? 1 - e : 7 - (e - 1), t = t.getTime() + e * CommonDefine_1.SECOND_PER_DAY * CommonDefine_1.MILLIONSECOND_PER_SECOND, ModelManager_1.ModelManager.MailBindModel.SetNextShowRedDotTime(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMailBindRedDot))
     }
     static RecordMailBindClick() {
         var e = new LogReportDefine_1.MailBindClickEvent;

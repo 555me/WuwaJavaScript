@@ -24,18 +24,18 @@ const UE = require("ue"),
     actionNameList = [InputMappingsDefine_1.actionMappings.载具音乐上一首, InputMappingsDefine_1.actionMappings.载具音乐播放暂停, InputMappingsDefine_1.actionMappings.载具音乐下一首];
 class MotorcycleControlTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.SPe = void 0, this.otf = !1, this.ltf = void 0, this._tf = 0, this.utf = 0, this.ctf = 0, this.dtf = 0, this.mtf = .1, this.ftf = 1e3, this.gtf = 1e3, this.Ctf = 0, this.i0f = void 0, this.dJs = [], this.K6f = 0, this.X6f = -1, this.eut = !1, this.T0g = !1, this.q$i = void 0, this.ptf = () => {
-            this.Y6f(), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.OpenMusicPlayerView()
+        super(...arguments), this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.SPe = void 0, this.otf = !1, this.ltf = void 0, this._tf = 0, this.utf = 0, this.ctf = 0, this.dtf = 0, this.mtf = .1, this.ftf = 1e3, this.gtf = 1e3, this.Ctf = 0, this.C0f = void 0, this.dJs = [], this.X6f = 0, this.Y6f = -1, this.eut = !1, this.b0g = !1, this.q$i = void 0, this.ptf = () => {
+            this.z6f(), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.OpenMusicPlayerView()
         }, this.vtf = () => {
-            this.Y6f(), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.QuickPlayMusic(!1)
+            this.z6f(), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.QuickPlayMusic(!1)
         }, this.ytf = () => {
-            this.Y6f(), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.QuickPlayMusic(!0)
+            this.z6f(), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.QuickPlayMusic(!0)
         }, this.Stf = t => {
-            this.Y6f(), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.CheckIsEnable() ? (t = 1 === t, 0 < ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayMusicId() ? !ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetIsPause() != t && (t ? ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.ResumeMusic() : ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PauseMusic()) : ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.QuickPlayMusic(!0), this.b0g(t)) : this.btf()
+            this.z6f(), ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.CheckIsEnable() ? (t = 1 === t, 0 < ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayMusicId() ? !ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetIsPause() != t && (t ? ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.ResumeMusic() : ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PauseMusic()) : ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.QuickPlayMusic(!0), this.R0g(t)) : this.btf()
         }, this.Mtf = (t, e) => {
-            this.Ycf()
-        }, this.dCf = t => {
-            this.btf(), this.yQf()
+            this.udf()
+        }, this.wCf = t => {
+            this.btf(), this.SQf()
         }, this.CUm = () => {
             this.Etf(), this.btf()
         }, this.lqt = () => {
@@ -44,11 +44,11 @@ class MotorcycleControlTopPanel extends BattleVisibleChildView_1.BattleVisibleCh
             this.Dqf()
         }, this.bMe = (t, e) => {
             ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.CheckIsEnable() && 0 === e && (t === InputMappingsDefine_1.actionMappings.载具音乐上一首 ? this.vtf() : t === InputMappingsDefine_1.actionMappings.载具音乐下一首 ? this.ytf() : t === InputMappingsDefine_1.actionMappings.载具音乐播放暂停 && (1 === (e = this.GetExtendToggle(4)).GetToggleState() ? e.SetToggleState(0, !0) : e.SetToggleState(1, !0)))
-        }, this.r0f = (t, e) => {
-            this.i0f && MovieModeUtil_1.MovieModeUtil.ApplyAspectOffsetToUi(this.i0f, t, e)
-        }, this.z6f = t => {
-            this.J6f(t)
-        }, this.Mug = t => {
+        }, this.p0f = (t, e) => {
+            this.C0f && MovieModeUtil_1.MovieModeUtil.ApplyAspectOffsetToUi(this.C0f, t, e)
+        }, this.J6f = t => {
+            this.Z6f(t)
+        }, this.Eug = t => {
             2 === t && this.RCd()
         }
     }
@@ -76,14 +76,14 @@ class MotorcycleControlTopPanel extends BattleVisibleChildView_1.BattleVisibleCh
     }
     async OnBeforeStartAsync() {
         var t;
-        this.eut || ((t = []).push(this.DNf(this.GetItem(11))), t.push(this.DNf(this.GetItem(12))), t.push(this.DNf(this.GetItem(13))), await Promise.all(t))
+        this.eut || ((t = []).push(this.UNf(this.GetItem(11))), t.push(this.UNf(this.GetItem(12))), t.push(this.UNf(this.GetItem(13))), await Promise.all(t))
     }
-    async DNf(t) {
+    async UNf(t) {
         var e = new InputMultiKeyItem_1.InputMultiKeyItem(!0);
         this.dJs.push(e), await e.CreateThenShowByActorAsync(t.GetOwner())
     }
     OnStart() {
-        this.n0f(), this.Eah.InitTweenAnim(8, this.GetItem(8)), this.Eah.InitTweenAnim(9, this.GetItem(9)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.ltf = this.GetText(2), this._tf = this.GetItem(1).GetWidth(), this.mtf = CommonParamById_1.configCommonParamById.GetFloatConfig("MusicTitleScrollSpeed"), this.ftf = CommonParamById_1.configCommonParamById.GetFloatConfig("MusicTitleScrollBeginTime"), this.gtf = CommonParamById_1.configCommonParamById.GetFloatConfig("MusicTitleScrollEndTime"), this.Etf(), this.btf(), this.yQf(), this.Ycf(), this.Dqf(), this.UNf(), this.J6f(ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.HudColorState), this.eut && this.RCd(), this.Ore()
+        this.y0f(), this.Eah.InitTweenAnim(8, this.GetItem(8)), this.Eah.InitTweenAnim(9, this.GetItem(9)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.ltf = this.GetText(2), this._tf = this.GetItem(1).GetWidth(), this.mtf = CommonParamById_1.configCommonParamById.GetFloatConfig("MusicTitleScrollSpeed"), this.ftf = CommonParamById_1.configCommonParamById.GetFloatConfig("MusicTitleScrollBeginTime"), this.gtf = CommonParamById_1.configCommonParamById.GetFloatConfig("MusicTitleScrollEndTime"), this.Etf(), this.btf(), this.SQf(), this.udf(), this.Dqf(), this.xNf(), this.Z6f(ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.HudColorState), this.eut && this.RCd(), this.Ore()
     }
     OnShowBattleChildViewPanel() {
         this.otf = !0
@@ -94,7 +94,7 @@ class MotorcycleControlTopPanel extends BattleVisibleChildView_1.BattleVisibleCh
     }
     OnAfterShow() {
         var t = ModelManager_1.ModelManager.AutoPilotModel?.GetIsInMovieMode() ? "MovieIn" : "Start";
-        this.SPe?.PlayLevelSequenceByName(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorMusicPlayerShow), this.Y6f()
+        this.SPe?.PlayLevelSequenceByName(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorMusicPlayerShow), this.z6f()
     }
     async OnBeforeHideAsync() {
         var t;
@@ -107,12 +107,12 @@ class MotorcycleControlTopPanel extends BattleVisibleChildView_1.BattleVisibleCh
         this.Eah.Clear(), this.SPe && (this.SPe.Clear(), this.SPe = void 0), this.kre()
     }
     Ore() {
-        this.GetExtendToggle(4).OnStateChange.Add(this.Stf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiBossStateAreaChanged, this.Mtf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorSwitchMusic, this.CUm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicEnableStateChanged, this.dCf), this.eut ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTouchUiEditSave, this.Mug) : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe), InputDistributeController_1.InputDistributeController.BindActions(actionNameList, this.bMe)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetApply, this.r0f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.z6f)
+        this.GetExtendToggle(4).OnStateChange.Add(this.Stf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiBossStateAreaChanged, this.Mtf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorSwitchMusic, this.CUm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicEnableStateChanged, this.wCf), this.eut ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTouchUiEditSave, this.Eug) : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe), InputDistributeController_1.InputDistributeController.BindActions(actionNameList, this.bMe)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MovieModeAspectOffsetApply, this.p0f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.J6f)
     }
     kre() {
-        this.GetExtendToggle(4).OnStateChange.Remove(this.Stf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiBossStateAreaChanged, this.Mtf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorSwitchMusic, this.CUm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicEnableStateChanged, this.dCf), this.eut ? EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTouchUiEditSave, this.Mug) : (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe), InputDistributeController_1.InputDistributeController.UnBindActions(actionNameList, this.bMe)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetApply, this.r0f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.z6f)
+        this.GetExtendToggle(4).OnStateChange.Remove(this.Stf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiBossStateAreaChanged, this.Mtf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorSwitchMusic, this.CUm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicEnableStateChanged, this.wCf), this.eut ? EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTouchUiEditSave, this.Eug) : (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.RZe), InputDistributeController_1.InputDistributeController.UnBindActions(actionNameList, this.bMe)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MovieModeAspectOffsetApply, this.p0f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.J6f)
     }
-    yQf() {
+    SQf() {
         this.SetVisible(2, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.IsEnable)
     }
     Dqf() {
@@ -125,19 +125,19 @@ class MotorcycleControlTopPanel extends BattleVisibleChildView_1.BattleVisibleCh
     }
     btf() {
         let t = !1;
-        0 < ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayMusicId() && (t = !ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetIsPause() && ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.IsEnable), this.GetExtendToggle(4).SetToggleState(t ? 1 : 0), this.b0g(t), this.otf = !1
+        0 < ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayMusicId() && (t = !ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetIsPause() && ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.IsEnable), this.GetExtendToggle(4).SetToggleState(t ? 1 : 0), this.R0g(t), this.otf = !1
     }
-    b0g(t) {
-        this.T0g !== t && (this.T0g = t, this.GetUiNiagara(10).SetUIActive(t), t ? this.SPe?.PlaySequencePurely("Loop") : this.SPe?.StopSequenceByKey("Loop"))
+    R0g(t) {
+        this.b0g !== t && (this.b0g = t, this.GetUiNiagara(10).SetUIActive(t), t ? this.SPe?.PlaySequencePurely("Loop") : this.SPe?.StopSequenceByKey("Loop"))
     }
     Ptf() {
         this.ctf = 1, this.ltf.SetAnchorOffsetX(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "MotorcycleSpeedUI ResetMusicTitleScroll")
     }
-    Ycf() {
+    udf() {
         var t = 2 <= ModelManager_1.ModelManager.BattleUiModel.GetBossStateAreaType();
         this.SetVisible(1, t)
     }
-    UNf() {
+    xNf() {
         if (!this.eut)
             for (let t = 0; t < this.dJs.length; t++) {
                 var e = this.dJs[t],
@@ -161,26 +161,26 @@ class MotorcycleControlTopPanel extends BattleVisibleChildView_1.BattleVisibleCh
                 case 3:
                     this.dtf -= t, this.dtf <= 0 && (this.dtf = this.ftf, this.ctf = 1, this.ltf.SetAnchorOffsetX(0))
             }
-            this.Z6f(t)
+            this.e7f(t)
         }
     }
-    n0f() {
+    y0f() {
         var t = this.GetItem(7);
-        t && (this.i0f = {
+        t && (this.C0f = {
             UiItem: t,
             OriginalOffset: Vector2D_1.Vector2D.Create(t.GetAnchorOffsetX(), t.GetAnchorOffsetY()),
             OffsetWidthDirection: 0,
             OffsetHeightDirection: -1
-        }, this.r0f(ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode(), ControllerHolder_1.ControllerHolder.MovieModeController.GetAspectOffset()))
-    }
-    J6f(t) {
-        2 !== t && this.K6f !== t && (1 === (this.K6f = t) ? (this.SPe?.StopSequenceByKey("TurnBlue"), this.SPe?.PlaySequencePurely("TurnGreen")) : (this.SPe?.StopSequenceByKey("TurnGreen"), this.SPe?.PlaySequencePurely("TurnBlue")))
+        }, this.p0f(ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode(), ControllerHolder_1.ControllerHolder.MovieModeController.GetAspectOffset()))
     }
     Z6f(t) {
-        this.X6f < 0 || (this.X6f -= t, this.X6f <= 0 && (this.X6f = -1, this.Eah.StopTweenAnim(9), this.Eah.PlayTweenAnim(8)))
+        2 !== t && this.X6f !== t && (1 === (this.X6f = t) ? (this.SPe?.StopSequenceByKey("TurnBlue"), this.SPe?.PlaySequencePurely("TurnGreen")) : (this.SPe?.StopSequenceByKey("TurnGreen"), this.SPe?.PlaySequencePurely("TurnBlue")))
     }
-    Y6f() {
-        -1 === this.X6f && (this.Eah.StopTweenAnim(8), this.Eah.PlayTweenAnim(9)), this.X6f = 5e3
+    e7f(t) {
+        this.Y6f < 0 || (this.Y6f -= t, this.Y6f <= 0 && (this.Y6f = -1, this.Eah.StopTweenAnim(9), this.Eah.PlayTweenAnim(8)))
+    }
+    z6f() {
+        -1 === this.Y6f && (this.Eah.StopTweenAnim(8), this.Eah.PlayTweenAnim(9)), this.Y6f = 5e3
     }
     RCd() {
         TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this, "UiItem_MotorcycleControlTopEdit")

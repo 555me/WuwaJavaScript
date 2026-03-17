@@ -100,6 +100,9 @@ class VisionRecoveryChoosePanel extends UiPanelBase_1.UiPanelBase {
     OnBeforeDestroy() {
         this.Fvt.Destroy(), this.Vvt.Destroy()
     }
+    GetFilterToggleItem() {
+        return this.vpt?.GetFilterToggleItem()
+    }
 }
 exports.VisionRecoveryChoosePanel = VisionRecoveryChoosePanel;
 //# sourceMappingURL=VisionRecoveryChoosePanel.js.map

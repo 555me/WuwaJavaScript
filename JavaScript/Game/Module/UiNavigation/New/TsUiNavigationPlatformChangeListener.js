@@ -16,7 +16,7 @@ class TsUiNavigationPlatformChangeListener extends UE.LGUIBehaviour {
     AwakeBP() {
         GlobalData_1.GlobalData.GameInstance && (this.ChangeAlpha(), ModelManager_1.ModelManager.UiNavigationModel?.AddPlatformListener(this))
     }
-    OnDestroyBP() {
+    OnPreDestroyBP() {
         GlobalData_1.GlobalData.GameInstance && ModelManager_1.ModelManager.UiNavigationModel?.RemovePlatformListener(this)
     }
     ChangeAlpha() {

@@ -11,7 +11,7 @@ class TsAnimNotifyFootstepAudio extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, t) {
         var r, e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !((e.GetEntityNoBlueprint()?.GetComponent(217))?.HasTag(1654452863) || (r = e.GetEntityNoBlueprint()?.GetComponent(201), e = e.GetEntityNoBlueprint()?.GetComponent(62), !r) || !e || (r.ChangeFootstepVariant(this.Variant), e.PostFootstepVoice(), 0))
+        return e instanceof TsBaseCharacter_1.default && !((e.GetEntityNoBlueprint()?.GetComponent(218))?.HasTag(1654452863) || (r = e.GetEntityNoBlueprint()?.GetComponent(202), e = e.GetEntityNoBlueprint()?.GetComponent(62), !r) || !e || (r.ChangeFootstepVariant(this.Variant), e.PostFootstepVoice(), 0))
     }
     GetNotifyName() {
         return "脚步音效"

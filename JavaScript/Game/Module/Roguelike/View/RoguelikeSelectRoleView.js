@@ -23,33 +23,34 @@ const UE = require("ue"),
     RoleInstance_1 = require("../../RoleUi/View/ViewData/RoleInstance"),
     ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController"),
     UiSceneManager_1 = require("../../UiComponent/UiSceneManager"),
+    UiSceneUtils_1 = require("../../UiComponent/UiSceneUtils"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     DynScrollView_1 = require("../../Util/ScrollView/DynScrollView"),
     RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
     RoguelikeController_1 = require("../RoguelikeController");
 class RoguelikeSelectRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.DynamicScrollViewComponent = void 0, this.Jho = void 0, this.zho = [], this.ShowRoleList = [], this.yDn = [], this.NUe = 0, this.IDn = void 0, this.WJs = 1, this.xVi = void 0, this.vNt = void 0, this.Zho = void 0, this.dya = 0, this.Cya = 0, this.UQ = 0, this.KUa = !0, this.Upl = [], this.Dpl = [], this.Gua = (t, e, i) => {
+        super(...arguments), this.DynamicScrollViewComponent = void 0, this.Jho = void 0, this.zho = [], this.ShowRoleList = [], this.yDn = [], this.NUe = 0, this.IDn = void 0, this.WJs = 1, this.xVi = void 0, this.vNt = void 0, this.Zho = void 0, this.dya = 0, this.Cya = 0, this.UQ = 0, this.KUa = !0, this.Upl = [], this.Dpl = [], this.Gua = (i, e, t) => {
             this.KUa || this.DynamicScrollViewComponent.GetScrollItemItems().forEach(e => {
-                1 === e.Data?.Type && (e.Data.RoleIdList = t, e.RefreshData())
+                1 === e.Data?.Type && (e.Data.RoleIdList = i, e.RefreshData())
             })
-        }, this.Bqe = (e, t, i) => {
+        }, this.Bqe = (e, i, t) => {
             e = new RoguelikeSelectRoleGrid(e);
             return e.BindSelectRoleCallBack(this.TDn), e
-        }, this.TDn = (e, t) => {
+        }, this.TDn = (e, i) => {
             this.IDn = e;
-            var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.NUe, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel),
+            var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.NUe, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel),
                 o = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.NUe),
                 o = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(o.FightFormationId),
                 s = 0 < this.dya && this.dya > e.GetLevelData().GetLevel() ? this.dya : e.GetLevelData().GetLevel(),
                 r = e.GetDataId(),
                 n = void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(r),
                 o = o.LimitRole.includes(r),
-                s = s < i && o && n,
-                i = r > RoleDefine_1.ROBOT_DATA_MIN_ID || o && n,
+                s = s < t && o && n,
+                t = r > RoleDefine_1.ROBOT_DATA_MIN_ID || o && n,
                 r = (n ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(e.GetDataId()).GetLevel() : 0) < this.Cya && !e.IsTrialRole() && n && o,
                 e = e.GetLevelData().GetLevel() < this.dya && !e.IsTrialRole() && n && o;
-            this.GetItem(9).SetUIActive(s), this.GetButton(10).RootUIComp.SetUIActive(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Text_RoleAddLevel_Text", this.dya), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "Text_WeaponAddLevel_Text", this.Cya), this.GetText(15).SetUIActive(r), this.GetText(14).SetUIActive(e), this.GetItem(13).SetUIActive(e || r)
+            this.GetItem(9).SetUIActive(s), this.GetButton(10).RootUIComp.SetUIActive(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Text_RoleAddLevel_Text", this.dya), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "Text_WeaponAddLevel_Text", this.Cya), this.GetText(15).SetUIActive(r), this.GetText(14).SetUIActive(e), this.GetItem(13).SetUIActive(e || r)
         }, this.tlo = () => {
             InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RevertEntranceFlowStep(), this.CloseMe()
         }, this.ilo = () => {
@@ -57,13 +58,13 @@ class RoguelikeSelectRoleView extends UiViewBase_1.UiViewBase {
                 e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
             ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e.FightFormationId).LimitRole.includes(this.IDn.GetRoleId()) ? ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.IDn.GetDataId()) ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow() : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Dont_Have_Role") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Roguelike_SelectRole_CannotUse")
         }, this.olo = e => {
-            let t = RoguelikeDefine_1.DEFAULT_ROGUELIKE_ENTRY_RATE;
+            let i = RoguelikeDefine_1.DEFAULT_ROGUELIKE_ENTRY_RATE;
             for (const s of this.Zho.BHn = e) {
-                var i = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikePopularEntriesById(s);
-                i && (t += i.Rate)
+                var t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikePopularEntriesById(s);
+                t && (i += t.Rate)
             }
             let o = UE.Color.FromHex("adadad");
-            t > RoguelikeDefine_1.DEFAULT_ROGUELIKE_ENTRY_RATE ? o = UE.Color.FromHex("c25757") : t < RoguelikeDefine_1.DEFAULT_ROGUELIKE_ENTRY_RATE && (o = UE.Color.FromHex("36cd33")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Rogue_Entry_Multiple", t / 100), this.GetText(11)?.SetColor(o)
+            i > RoguelikeDefine_1.DEFAULT_ROGUELIKE_ENTRY_RATE ? o = UE.Color.FromHex("c25757") : i < RoguelikeDefine_1.DEFAULT_ROGUELIKE_ENTRY_RATE && (o = UE.Color.FromHex("36cd33")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Rogue_Entry_Multiple", i / 100), this.GetText(11)?.SetColor(o)
         }, this.rlo = () => {
             UiManager_1.UiManager.OpenView("RoguelikeInstanceEntrySelectView", this.Zho)
         }, this.nlo = () => {
@@ -103,15 +104,15 @@ class RoguelikeSelectRoleView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         this.NUe = this.OpenParam;
-        await Promise.all([e = await RoguelikeController_1.RoguelikeController.RoguelikePopularEntriesInfoRequest(this.NUe), t = await RoguelikeController_1.RoguelikeController.RoguelikeTrialRoleInfoRequest([this.NUe])]), this.dya = t.Ebs, this.Cya = t.Cjn, this.UQ = t.wJs, this.yDn = t.gL_[0].Rqs, this.Upl = t.gL_[0].C5n, this.Dpl = t.gL_[0].pL_, this.Zho = e.sqs, this.olo(e.sqs.BHn), this.Jho = new RoguelikeSelectRoleBaseGrid, this.DynamicScrollViewComponent = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(3), this.GetItem(4), this.Jho, this.Bqe), await this.DynamicScrollViewComponent.Init();
-        var e, t = this.ITn();
-        this.GetButton(8)?.GetRootComponent()?.SetUIActive(t), t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeHasSelectEntryAndShow), this.vNt = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(5), this.Gua)
+        await Promise.all([e = await RoguelikeController_1.RoguelikeController.RoguelikePopularEntriesInfoRequest(this.NUe), i = await RoguelikeController_1.RoguelikeController.RoguelikeTrialRoleInfoRequest([this.NUe])]), this.dya = i.Ebs, this.Cya = i.Cjn, this.UQ = i.wJs, this.yDn = i.gL_[0].Rqs, this.Upl = i.gL_[0].C5n, this.Dpl = i.gL_[0].pL_, this.Zho = e.sqs, this.olo(e.sqs.BHn), this.Jho = new RoguelikeSelectRoleBaseGrid, this.DynamicScrollViewComponent = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(3), this.GetItem(4), this.Jho, this.Bqe), await this.DynamicScrollViewComponent.Init();
+        var e, i = this.ITn();
+        this.GetButton(8)?.GetRootComponent()?.SetUIActive(i), i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeHasSelectEntryAndShow), this.vNt = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(5), this.Gua)
     }
     OnStart() {
         RoguelikeSelectRoleGrid.CurSelectRoleItem = void 0, RoguelikeSelectRoleGrid.CurSelectRoleId = 0, this.InitRoleList(), this.KUa = !1
     }
     OnBeforeShow() {
-        UiSceneManager_1.UiSceneManager.SetSceneFloorReflection(!0, !1)
+        UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !1)
     }
     InitRoleList() {
         var e = this.OpenParam,
@@ -120,17 +121,17 @@ class RoguelikeSelectRoleView extends UiViewBase_1.UiViewBase {
         e = this.GetTrailRoleInstanceList(this.yDn);
         0 < e.length && this.zho.push(new RoguelikeSelectRoleData(0, e, this.dya, this.Cya, this.UQ, s.LimitRole));
         const r = s.LimitRole,
-            i = ModelManager_1.ModelManager.RoleModel.GetRoleList(),
+            t = ModelManager_1.ModelManager.RoleModel.GetRoleList(),
             o = (ModelManager_1.ModelManager.RoguelikeModel.SelectRoleViewShowRoleList = this.Upl, ModelManager_1.ModelManager.RoguelikeModel.SelectRoleViewRecommendRoleList = s.RecommendFormation, []),
-            n = (this.Upl.forEach(t => {
-                ModelManager_1.ModelManager.RoleModel.IsMainRole(t) && !ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(t) || (void 0 !== i.find(e => e.GetRoleId() === t) ? o.push(i.find(e => e.GetRoleId() === t)) : o.push(new RoleInstance_1.RoleInstance(t)))
+            n = (this.Upl.forEach(i => {
+                ModelManager_1.ModelManager.RoleModel.IsMainRole(i) && !ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i) || (void 0 !== t.find(e => e.GetRoleId() === i) ? o.push(t.find(e => e.GetRoleId() === i)) : o.push(new RoleInstance_1.RoleInstance(i)))
             }), []);
-        this.Dpl.forEach(t => {
-            void 0 !== i.find(e => e.GetRoleId() === t) ? n.push(i.find(e => e.GetRoleId() === t)) : n.push(new RoleInstance_1.RoleInstance(t))
+        this.Dpl.forEach(i => {
+            void 0 !== t.find(e => e.GetRoleId() === i) ? n.push(t.find(e => e.GetRoleId() === i)) : n.push(new RoleInstance_1.RoleInstance(i))
         });
-        e = (e, t) => {
-            var i, o = r.includes(e.GetRoleId()) && 0 !== e.GetLevelData().GetLevel();
-            return o !== (r.includes(t.GetRoleId()) && 0 !== t.GetLevelData().GetLevel()) || (o = s.RecommendFormation.includes(e.GetRoleId())) !== s.RecommendFormation.includes(t.GetRoleId()) ? o ? -1 : 1 : (o = e.GetLevelData().GetLevel()) !== (i = t.GetLevelData().GetLevel()) ? i < o ? -1 : 1 : (i = e.GetRoleConfig().QualityId) !== (o = t.GetRoleConfig().QualityId) ? o < i ? -1 : 1 : (o = e.GetRoleId(), (i = t.GetRoleId()) < o ? -1 : o < i ? 1 : 0)
+        e = (e, i) => {
+            var t, o = r.includes(e.GetRoleId()) && 0 !== e.GetLevelData().GetLevel();
+            return o !== (r.includes(i.GetRoleId()) && 0 !== i.GetLevelData().GetLevel()) || (o = s.RecommendFormation.includes(e.GetRoleId())) !== s.RecommendFormation.includes(i.GetRoleId()) ? o ? -1 : 1 : (o = e.GetLevelData().GetLevel()) !== (t = i.GetLevelData().GetLevel()) ? t < o ? -1 : 1 : (t = e.GetRoleConfig().QualityId) !== (o = i.GetRoleConfig().QualityId) ? o < t ? -1 : 1 : (o = e.GetRoleId(), (t = i.GetRoleId()) < o ? -1 : o < t ? 1 : 0)
         };
         n.sort(e), o.sort(e), this.zho.push(new RoguelikeSelectRoleData(1, o, this.dya, this.Cya, this.UQ, r, s.RecommendFormation)), this.zho.push(new RoguelikeSelectRoleData(2, n, this.dya, this.Cya, this.UQ, r, s.RecommendFormation)), 0 < o.length ? (this.IDn = o[0], this.WJs = 1) : 0 < n.length ? (this.IDn = n[0], this.WJs = 2) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "RoguelikeSelectRoleView没有角色数据"), this.DynamicScrollViewComponent.RefreshByData(this.zho), this.vNt?.UpdateData(34, o)
     }
@@ -147,11 +148,11 @@ class RoguelikeSelectRoleView extends UiViewBase_1.UiViewBase {
         (UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor().Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase"), RoleController_1.RoleController.OnSelectedRoleChangeByConfig(this.IDn.GetRoleId(), -1), this.TDn(this.IDn, this.WJs)
     }
     GetTrailRoleInstanceList(e) {
-        const t = [];
+        const i = [];
         return e.forEach(e => {
             e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleIdConfigByGroupId(e));
-            void 0 !== e && t.push(e)
-        }), t
+            void 0 !== e && i.push(e)
+        }), i
     }
     ITn() {
         for (const e of ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikePopularEntries())
@@ -176,7 +177,7 @@ class RogueAddLevelComponent extends MediumItemGridComponent_1.MediumItemGridCom
 }
 exports.RogueAddLevelComponent = RogueAddLevelComponent;
 class RogueRoleSelectionItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
-    OnRefresh(e, t, i) {
+    OnRefresh(e, i, t) {
         var o = e.GetDataId(),
             o = void 0 !== ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(o, {
                 ParamType: 0
@@ -193,16 +194,16 @@ class RogueRoleSelectionItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMe
                 IsTrialRoleVisible: e.IsTrialRole(),
                 IsNewVisible: e.GetIsNew()
             };
-        this.Apply(o), this.SetSelected(t)
+        this.Apply(o), this.SetSelected(i)
     }
     OnSelected(e) {
         this.SetSelected(!0), this.SetNewVisible(!1), this.Data instanceof RoleDataBase_1.RoleDataBase && this.Data.TryRemoveNewFlag()
     }
-    SetAddLevelComponent(e, t, i) {
+    SetAddLevelComponent(e, i, t) {
         var o = this.Data.GetLevelData().GetLevel(),
             o = Math.max(o, e),
             e = this.RefreshComponent(RogueAddLevelComponent, !0, o);
-        this.SetComponentVisible(e, i)
+        this.SetComponentVisible(e, t)
     }
     OnDeselected(e) {
         this.SetSelected(!1, !0)
@@ -212,8 +213,8 @@ exports.RogueRoleSelectionItemGrid = RogueRoleSelectionItemGrid;
 class RoguelikeSelectRoleGrid extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.RoleItemList = [], this.Data = void 0, this.LDn = void 0, this.slo = e => {
-            var t;
-            0 === e.State && ((t = e.Data).IsTrialRole() ? ModelManager_1.ModelManager.RoguelikeModel.EditFormationRoleList = [t.GetDataId()] : ModelManager_1.ModelManager.RoguelikeModel.EditFormationRoleList = [t.GetRoleId()], RoguelikeSelectRoleGrid.CurSelectRoleItem && RoguelikeSelectRoleGrid.CurSelectRoleItem.SetSelected(!1, !1), RoguelikeSelectRoleGrid.CurSelectRoleItem = e.MediumItemGrid, RoguelikeSelectRoleGrid.CurSelectRoleId = t.GetDataId(), RoleController_1.RoleController.OnSelectedRoleChangeByConfig(t.GetDataId(), t.GetRoleSkinId()), this.LDn) && this.LDn(t, this.Data.Type)
+            var i;
+            0 === e.State && ((i = e.Data).IsTrialRole() ? ModelManager_1.ModelManager.RoguelikeModel.EditFormationRoleList = [i.GetDataId()] : ModelManager_1.ModelManager.RoguelikeModel.EditFormationRoleList = [i.GetRoleId()], RoguelikeSelectRoleGrid.CurSelectRoleItem && RoguelikeSelectRoleGrid.CurSelectRoleItem.SetSelected(!1, !1), RoguelikeSelectRoleGrid.CurSelectRoleItem = e.MediumItemGrid, RoguelikeSelectRoleGrid.CurSelectRoleId = i.GetDataId(), RoleController_1.RoleController.OnSelectedRoleChangeByConfig(i.GetDataId(), i.GetRoleSkinId()), this.LDn) && this.LDn(i, this.Data.Type)
         }, this.Data = e
     }
     BindSelectRoleCallBack(e) {
@@ -222,7 +223,7 @@ class RoguelikeSelectRoleGrid extends UiPanelBase_1.UiPanelBase {
     GetUsingItem(e) {
         return this.GetRootItem().GetOwner()
     }
-    Update(e, t) {
+    Update(e, i) {
         this.Data = e, this.RefreshData()
     }
     async Init(e) {
@@ -236,28 +237,28 @@ class RoguelikeSelectRoleGrid extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async RefreshData() {
-        var t, i, o, s = (e, t) => {
-            var i = 0 < this.Data.LimitRoleList.length && !this.Data.LimitRoleList.includes(t.GetRoleId()) || 0 === t.GetLevelData().GetLevel(),
-                o = void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(t.GetDataId()),
-                s = this.Data.LimitRoleList.includes(t.GetDataId()),
-                r = (o ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(t.GetDataId()).GetLevel() : 0) < this.Data.AddWeaponLevel && !t.IsTrialRole() && o && s,
-                o = t.GetLevelData().GetLevel() < this.Data.AddRoleLevel && !t.IsTrialRole() && o && s,
+        var i, t, o, s = (e, i) => {
+            var t = 0 < this.Data.LimitRoleList.length && !this.Data.LimitRoleList.includes(i.GetRoleId()) || 0 === i.GetLevelData().GetLevel(),
+                o = void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i.GetDataId()),
+                s = this.Data.LimitRoleList.includes(i.GetDataId()),
+                r = (o ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(i.GetDataId()).GetLevel() : 0) < this.Data.AddWeaponLevel && !i.IsTrialRole() && o && s,
+                o = i.GetLevelData().GetLevel() < this.Data.AddRoleLevel && !i.IsTrialRole() && o && s,
                 s = {
                     Type: 2,
-                    Data: t,
-                    ItemConfigId: t.GetRoleId(),
-                    SkinId: t.GetRoleSkinId(),
-                    BottomTextId: !o && !r || i || t.IsTrialRole() ? 0 !== t.GetLevelData().GetLevel() ? "Text_LevelShow_Text" : "Text_Role_Not_Have" : "",
-                    BottomTextParameter: [t.GetLevelData().GetLevel()],
-                    ElementId: t.GetRoleConfig().ElementId,
-                    IsTrialRoleVisible: t.IsTrialRole(),
+                    Data: i,
+                    ItemConfigId: i.GetRoleId(),
+                    SkinId: i.GetRoleSkinId(),
+                    BottomTextId: !o && !r || t || i.IsTrialRole() ? 0 !== i.GetLevelData().GetLevel() ? "Text_LevelShow_Text" : "Text_Role_Not_Have" : "",
+                    BottomTextParameter: [i.GetLevelData().GetLevel()],
+                    ElementId: i.GetRoleConfig().ElementId,
+                    IsTrialRoleVisible: i.IsTrialRole(),
                     IsNewVisible: !1,
-                    IsDisable: i,
-                    IsRecommendVisible: this.Data.RecommendedRoleList.includes(t.GetRoleId())
+                    IsDisable: t,
+                    IsRecommendVisible: this.Data.RecommendedRoleList.includes(i.GetRoleId())
                 };
-            e.Apply(s), e.BindOnExtendToggleClicked(this.slo), e.SetSelected(RoguelikeSelectRoleGrid.CurSelectRoleId === t.GetDataId(), !1), e?.SetAddLevelComponent(this.Data.AddRoleLevel, this.Data.MaxLevel, o || r)
+            e.Apply(s), e.BindOnExtendToggleClicked(this.slo), e.SetSelected(RoguelikeSelectRoleGrid.CurSelectRoleId === i.GetDataId(), !1), e?.SetAddLevelComponent(this.Data.AddRoleLevel, this.Data.MaxLevel, o || r)
         };
-        for (let e = 0; e < this.Data.RoleIdList.length; e++) this.RoleItemList.length <= e ? (t = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(2), this.GetItem(1)), i = new RogueRoleSelectionItemGrid, o = this.Data?.RoleIdList[e], this.RoleItemList.push(i), await i.CreateThenShowByActorAsync(t.GetOwner()), s(i, o), o.IsTrialRole() || void 0 !== RoguelikeSelectRoleGrid.CurSelectRoleItem ? i.SetSelected(!1, !1) : (RoguelikeSelectRoleGrid.CurSelectRoleItem = i, RoguelikeSelectRoleGrid.CurSelectRoleId = o.GetDataId(), i.SetSelected(!0, !1), ModelManager_1.ModelManager.RoguelikeModel.EditFormationRoleList = [o.GetRoleId()])) : s(this.RoleItemList[e], this.Data?.RoleIdList[e]), this.RoleItemList[e].SetActive(!0);
+        for (let e = 0; e < this.Data.RoleIdList.length; e++) this.RoleItemList.length <= e ? (i = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(2), this.GetItem(1)), t = new RogueRoleSelectionItemGrid, o = this.Data?.RoleIdList[e], this.RoleItemList.push(t), await t.CreateThenShowByActorAsync(i.GetOwner()), s(t, o), o.IsTrialRole() || void 0 !== RoguelikeSelectRoleGrid.CurSelectRoleItem ? t.SetSelected(!1, !1) : (RoguelikeSelectRoleGrid.CurSelectRoleItem = t, RoguelikeSelectRoleGrid.CurSelectRoleId = o.GetDataId(), t.SetSelected(!0, !1), ModelManager_1.ModelManager.RoguelikeModel.EditFormationRoleList = [o.GetRoleId()])) : s(this.RoleItemList[e], this.Data?.RoleIdList[e]), this.RoleItemList[e].SetActive(!0);
         for (let e = this.Data.RoleIdList.length; e < this.RoleItemList.length; e++) this.RoleItemList[e].SetActive(!1);
         switch (this.GetItem(2).SetUIActive(!1), this.Data.Type) {
             case 1:
@@ -280,8 +281,8 @@ class RoguelikeSelectRoleBaseGrid extends UiPanelBase_1.UiPanelBase {
     }
     GetItemSize(e) {
         void 0 === this.eqe && (this.eqe = Vector2D_1.Vector2D.Create());
-        var t = this.GetRootItem();
-        return this.eqe.Set(t.GetWidth(), t.GetHeight()), this.eqe.ToUeVector2D(!0)
+        var i = this.GetRootItem();
+        return this.eqe.Set(i.GetWidth(), i.GetHeight()), this.eqe.ToUeVector2D(!0)
     }
     async Init(e) {
         await super.CreateByActorAsync(e.GetOwner(), void 0, !0)
@@ -290,8 +291,8 @@ class RoguelikeSelectRoleBaseGrid extends UiPanelBase_1.UiPanelBase {
 }
 exports.RoguelikeSelectRoleBaseGrid = RoguelikeSelectRoleBaseGrid;
 class RoguelikeSelectRoleData {
-    constructor(e, t, i, o, s, r, n) {
-        this.Type = 1, this.RoleIdList = [], this.LimitRoleList = [], this.RecommendedRoleList = [], this.AddRoleLevel = 0, this.AddWeaponLevel = 0, this.MaxLevel = 0, this.Type = e, this.RoleIdList = t, this.AddRoleLevel = i, this.AddWeaponLevel = o, this.MaxLevel = s, r && (this.LimitRoleList = r), n && (this.RecommendedRoleList = n)
+    constructor(e, i, t, o, s, r, n) {
+        this.Type = 1, this.RoleIdList = [], this.LimitRoleList = [], this.RecommendedRoleList = [], this.AddRoleLevel = 0, this.AddWeaponLevel = 0, this.MaxLevel = 0, this.Type = e, this.RoleIdList = i, this.AddRoleLevel = t, this.AddWeaponLevel = o, this.MaxLevel = s, r && (this.LimitRoleList = r), n && (this.RecommendedRoleList = n)
     }
 }
 exports.RoguelikeSelectRoleData = RoguelikeSelectRoleData;

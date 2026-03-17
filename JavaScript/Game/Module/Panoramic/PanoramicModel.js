@@ -8,28 +8,28 @@ const Log_1 = require("../../../Core/Common/Log"),
     EventSystem_1 = require("../../Common/Event/EventSystem");
 class PanoramicModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.J6m = void 0, this.Z6m = void 0, this.cSa = !1, this.Baf = !1, this.nEf = 0
+        super(...arguments), this.J6m = void 0, this.Z6m = void 0, this.cSa = !1, this.Yaf = !1, this.vEf = 0
     }
     get IsPanoramic() {
-        return this.Baf
+        return this.Yaf
     }
     set IsPanoramic(t) {
-        this.Baf = t
+        this.Yaf = t
     }
     get PlayMoveMotorTag() {
-        return this.nEf
+        return this.vEf
     }
     set PlayMoveMotorTag(t) {
-        this.nEf = t
+        this.vEf = t
     }
     OnInit() {
-        return this.J6m = void 0, this.cSa = !1, this.Baf = !1, this.Z6m = new Map, !0
+        return this.J6m = void 0, this.cSa = !1, this.Yaf = !1, this.Z6m = new Map, !0
     }
     OnClear() {
-        return this.J6m = void 0, this.cSa = !1, this.Baf = !1, this.ClearPoint(), !0
+        return this.J6m = void 0, this.cSa = !1, this.Yaf = !1, this.ClearPoint(), !0
     }
     OnLeaveLevel() {
-        return this.J6m = void 0, this.cSa = !1, this.Baf = !1, this.ClearPoint(), !0
+        return this.J6m = void 0, this.cSa = !1, this.Yaf = !1, this.ClearPoint(), !0
     }
     AddPoint(t, i) {
         this.Z6m || (this.Z6m = new Map), this.Z6m?.has(t) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] AddPoint but already have", ["Id", t]), this.Z6m?.set(t, i)

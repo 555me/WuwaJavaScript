@@ -13,6 +13,7 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     BlackScreenController_1 = require("../../Module/BlackScreen/BlackScreenController"),
     UiCameraAnimationController_1 = require("../../Module/UiCameraAnimation/UiCameraAnimationController"),
     UiViewPending_1 = require("../Base/UiViewPending"),
+    UiLayerType_1 = require("../Define/UiLayerType"),
     UiManager_1 = require("../UiManager"),
     UiModel_1 = require("../UiModel"),
     UiViewContainer_1 = require("./UiViewContainer");
@@ -72,7 +73,7 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer {
         }
     }
     async OpenViewAsync(e) {
-        if (this.Rjt) this.Wcr(e, 1);
+        if (this.Rjt || !this.w$g(e)) this.Wcr(e, 1);
         else {
             var i = this.v9.Peek();
             if (e.IsQueueView) {
@@ -86,7 +87,7 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer {
         await e.CreateAsync() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "[PreOpenViewAsync] CreateAsync failed", ["ViewName", e.Info.Name]), e.WaitToDestroy && e.Destroy()
     }
     async OpenViewAfterPreOpenedAsync(e) {
-        if (this.Rjt) this.Wcr(e, 0);
+        if (this.Rjt || !this.w$g(e)) this.Wcr(e, 0);
         else {
             var i = this.v9.Peek();
             if (e.IsQueueView) {
@@ -119,7 +120,7 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer {
         } else this.Ujt(), this.v9.Peek() === i ? (this.jcr(), await this.gpi(i, this.v9.Peek())) : this.Mcr(i) && await this.gpi(i, void 0), this.Jft()
     }
     async CloseAndOpenNewAsync(e, i) {
-        if (this.Rjt) this.Wcr(e, 6, i);
+        if (this.Rjt || !this.w$g(i)) this.Wcr(e, 6, i);
         else {
             if (this.Ujt(), e === this.v9.Peek()) {
                 this.jcr(), this.Hcr(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseAndOpenNewAsync 入栈", ["ViewName", i.Info.Name]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, i.Info.Name, i.GetViewId());
@@ -260,6 +261,9 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer {
     }
     IsViewPendingListEmpty() {
         return 0 === this.Ocr.length
+    }
+    w$g(e) {
+        return e.Info.GetContainerLayerType() !== UiLayerType_1.ELayerType.Normal || 1 <= this.v9.Size || !(e.Info.Name !== UiModel_1.UiModel.MainViewName && !UiModel_1.UiModel.NormalStackBottomWhiteSet.has(e.Info.Name))
     }
 }
 exports.UiViewStackContainer = UiViewStackContainer;

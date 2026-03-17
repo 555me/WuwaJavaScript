@@ -23,7 +23,7 @@ const puerts_1 = require("puerts"),
 class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     constructor() {
         super(...arguments), this.ac = 0, this.hri = void 0, this.lri = void 0, this._ri = void 0, this.cri = void 0, this.mri = (0, puerts_1.$ref)(void 0), this.rii = !1, this.X9e = void 0, this.dri = void 0, this.Cri = void 0, this.gri = void 0, this.fri = void 0, this.pri = [], this.vri = [], this.Mri = !0, this.fHe = (t, i) => {
-            this.X9e = t, this.dri = this.X9e.Entity.GetComponent(1), this.Cri = this.X9e.Entity.GetComponent(70), this.fri = t.Entity.GetComponent(217), this.Eri();
+            this.X9e = t, this.dri = this.X9e.Entity.GetComponent(1), this.Cri = this.X9e.Entity.GetComponent(70), this.fri = t.Entity.GetComponent(218), this.Eri();
             for (const s of this.pri) {
                 var e = this.fri.ListenForTagAddOrRemove(s, this.Sri, ManipulateCursorHandle.SYe);
                 this.vri.push(e)
@@ -48,7 +48,7 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     OnInitialize() {
         if (this.InitCursorAxis(), this.X9e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.X9e?.Valid) {
-            this.fri = this.X9e.Entity.GetComponent(217), this.dri = this.X9e.Entity.GetComponent(1), this.Cri = this.X9e.Entity.GetComponent(70), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5);
+            this.fri = this.X9e.Entity.GetComponent(218), this.dri = this.X9e.Entity.GetComponent(1), this.Cri = this.X9e.Entity.GetComponent(70), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5);
             var t = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateAimVisibleTags");
             if (t)
                 for (const e of t.split(",")) {
@@ -86,7 +86,7 @@ class ManipulateCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         this.hri?.PlayActivateEffect()
     }
     foi(t) {
-        this.lri = t, this._ri = t.GetComponent(1), (0, RegisterComponent_1.isComponentInstance)(this._ri, 214) && (this.cri = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this._ri.GetSceneInteractionLevelHandleId()), this.cri?.IsValid()) || (this.cri = this._ri.Owner), this.yri(1), this.hri ? this.hri.InAsyncLoading() || (this.bl(), this.Lri(), this.Rri(), this.H7l()) : this.Uri()
+        this.lri = t, this._ri = t.GetComponent(1), (0, RegisterComponent_1.isComponentInstance)(this._ri, 215) && (this.cri = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this._ri.GetSceneInteractionLevelHandleId()), this.cri?.IsValid()) || (this.cri = this._ri.Owner), this.yri(1), this.hri ? this.hri.InAsyncLoading() || (this.bl(), this.Lri(), this.Rri(), this.H7l()) : this.Uri()
     }
     H7l() {
         var t;

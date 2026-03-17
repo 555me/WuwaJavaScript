@@ -9,7 +9,7 @@ function isUe5() {
 }
 
 function getWorkspaceBranchDefine() {
-    return EditorDefine_1.WORKSPACE_BRANCH
+    return (0, EditorDefine_1.getWorkspaceBranch)()
 }
 exports.isUe5 = isUe5, exports.getWorkspaceBranchDefine = getWorkspaceBranchDefine;
 //# sourceMappingURL=Init.js.map

@@ -170,5 +170,5 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
 ` : t
     }
 };
-SceneItemAiRacingMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(309)], SceneItemAiRacingMoveComponent), exports.SceneItemAiRacingMoveComponent = SceneItemAiRacingMoveComponent;
+SceneItemAiRacingMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(311)], SceneItemAiRacingMoveComponent), exports.SceneItemAiRacingMoveComponent = SceneItemAiRacingMoveComponent;
 //# sourceMappingURL=SceneItemAiRacingMoveComponent.js.map

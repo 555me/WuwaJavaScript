@@ -7,9 +7,9 @@ const UE = require("ue"),
     LanguageSystem_1 = require("../../Core/Common/LanguageSystem"),
     Log_1 = require("../../Core/Common/Log"),
     CommonDefine_1 = require("../../Core/Define/CommonDefine"),
+    VideoResUpdate_1 = require("../../Launcher/DiffPatch/Update/VideoResUpdate"),
     CloudGameManagerLauncher_1 = require("../../Launcher/Platform/CloudGameManagerLauncher"),
     Platform_1 = require("../../Launcher/Platform/Platform"),
-    ResourceUpdateManager_1 = require("../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager"),
     LauncherGameSettingLib_1 = require("../../Launcher/Util/LauncherGameSettingLib"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
@@ -21,7 +21,8 @@ const UE = require("ue"),
     ModelManager_1 = require("../Manager/ModelManager"),
     GameSettingsDefine_1 = require("./GameSettingsDefine"),
     GameSettingsDeviceRender_1 = require("./GameSettingsDeviceRender"),
-    GameSettingsInitValueSource_1 = require("./Misc/GameSettingsInitValueSource");
+    GameSettingsInitValueSource_1 = require("./Misc/GameSettingsInitValueSource"),
+    ResourceUpdateManager_1 = require("../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager");
 class GameSettingsManager {
     static get ValidApplyConfigMap() {
         if (void 0 === this.Fsc) {
@@ -37,11 +38,17 @@ class GameSettingsManager {
         var t, [i, n] = this.Vsc(e);
         return i ? ([i, t] = this.jsc(e.FunctionId), i ? ([i, e] = this.udc(e), i ? [!0, "NONE"] : [!1, "CheckDeviceExtra:" + e]) : [!1, "CheckDeviceVendor:" + t]) : [!1, "CheckPlatform:" + n]
     }
+    static IsShowMobileVeryHighOption() {
+        return 25 === GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType || 35 === GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType
+    }
     static IsShowPcVeryHighOption() {
         if (GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsNvidiaLaptopGPU()) {
             if (14 === GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType) return !0
         } else if (15 === GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType) return !0;
         return !1
+    }
+    static IsShowVeryHighOption() {
+        return Info_1.Info.IsPcPlatform() ? this.IsShowPcVeryHighOption() : !!Info_1.Info.IsMobilePlatform() && this.IsShowMobileVeryHighOption()
     }
     static IsShowPcHighestOption() {
         if (!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice()) return !1;
@@ -55,7 +62,7 @@ class GameSettingsManager {
     }
     static udc(e) {
         e = e.Device;
-        return "isBelowVeryHigh" === e ? [!(this.IsShowPcVeryHighOption() || this.IsShowPcHighestOption()), "isBelowVeryHigh"] : "isShowVeryHigh" === e ? [this.IsShowPcVeryHighOption(), "isShowVeryHigh"] : "isShowHighest" === e ? [this.IsShowPcHighestOption(), "isShowHighest"] : "isNotAndroidVeryHigh" === e ? [!(Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice()), "isNotAndroidVeryHigh"] : "isAndroidVeryHigh" === e ? [Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice(), "isAndroidVeryHigh"] : "isLowMemory" === e ? [UE.KuroStaticLibrary.IsLowMemoryDevice(), "isLowMemory"] : "isNotLowMemory" === e ? [!UE.KuroStaticLibrary.IsLowMemoryDevice(), "isNotLowMemory"] : "isNot120Frame" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "isNot120Frame"] : "is120Frame" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "is120Frame"] : "isCloudGame" === e ? [Platform_1.Platform.IsCloudGame(), "isCloudGame"] : "isNotCloudGame" === e ? [!Platform_1.Platform.IsCloudGame(), "isNotCloudGame"] : "isAutoAdjustImageQuality" === e ? [Platform_1.Platform.IsPcPlatform() || Platform_1.Platform.IsAndroidPlatform(), "isAutoAdjustImageQuality"] : "isMac" === e ? [Info_1.Info.IsMacPlatform(), "isMac"] : "isNotMac" === e ? [!Info_1.Info.IsMacPlatform(), "isNotMac"] : "isNotMobile" === e ? [!Info_1.Info.IsIosPlatform() && !Info_1.Info.IsAndroidPlatform(), "isNotMobile"] : "isMetalSupport" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice(), "isMetalSupport"] : "isRedMagicLow" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicLow(), "isRedMagicLow"] : "isRedMagicHigh" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicHigh(), "isRedMagicHigh"] : "isNotRedMagic" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagic(), "isNotRedMagic"] : "isNotGrayscale" === e ? [ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit(), "isNotGrayscale"] : "is50Series" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "is50Series"] : "isNot50Series" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "isNot50Series"] : "isWindows" === e ? [Info_1.Info.IsWindowsPlatform() && !Platform_1.Platform.IsCloudGame(), "isWindows"] : "isNotWindows" === e ? [!Info_1.Info.IsWindowsPlatform() || Platform_1.Platform.IsCloudGame(), "isNotWindows"] : [!0, "DEFAULT"]
+        return "isBelowVeryHigh" === e ? [!(this.IsShowVeryHighOption() || this.IsShowPcHighestOption()), "isBelowVeryHigh"] : "isShowVeryHigh" === e ? [this.IsShowVeryHighOption(), "isShowVeryHigh"] : "isShowHighest" === e ? [this.IsShowPcHighestOption(), "isShowHighest"] : "isNotAndroidVeryHigh" === e ? [!(Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice()), "isNotAndroidVeryHigh"] : "isAndroidVeryHigh" === e ? [Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice(), "isAndroidVeryHigh"] : "isLowMemory" === e ? [UE.KuroStaticLibrary.IsLowMemoryDevice(), "isLowMemory"] : "isNotLowMemory" === e ? [!UE.KuroStaticLibrary.IsLowMemoryDevice(), "isNotLowMemory"] : "isNot120Frame" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "isNot120Frame"] : "is120Frame" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "is120Frame"] : "isCloudGame" === e ? [Platform_1.Platform.IsCloudGame(), "isCloudGame"] : "isNotCloudGame" === e ? [!Platform_1.Platform.IsCloudGame(), "isNotCloudGame"] : "isAutoAdjustImageQuality" === e ? [Platform_1.Platform.IsPcPlatform() || Platform_1.Platform.IsAndroidPlatform(), "isAutoAdjustImageQuality"] : "isMac" === e ? [Info_1.Info.IsMacPlatform(), "isMac"] : "isNotMac" === e ? [!Info_1.Info.IsMacPlatform(), "isNotMac"] : "isNotMobile" === e ? [!Info_1.Info.IsIosPlatform() && !Info_1.Info.IsAndroidPlatform(), "isNotMobile"] : "isMetalSupport" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice(), "isMetalSupport"] : "isRedMagicLow" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicLow(), "isRedMagicLow"] : "isRedMagicHigh" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicHigh(), "isRedMagicHigh"] : "isNotRedMagic" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagic(), "isNotRedMagic"] : "isNotGrayscale" === e ? [ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit(), "isNotGrayscale"] : "isNotClearPack" === e ? [VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit(), "isNotClearPack"] : "is50Series" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "is50Series"] : "isNot50Series" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "isNot50Series"] : "isWindows" === e ? [Info_1.Info.IsWindowsPlatform() && !Platform_1.Platform.IsCloudGame(), "isWindows"] : "isNotWindows" === e ? [!Info_1.Info.IsWindowsPlatform() || Platform_1.Platform.IsCloudGame(), "isNotWindows"] : [!0, "DEFAULT"]
     }
     static jsc(e) {
         var t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssGpuDevice() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssSupported(),
@@ -72,7 +79,7 @@ class GameSettingsManager {
             c = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3FallbackToFsr(),
             f = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting(),
             G = 0 < this.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.RayTracing),
-            D = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenGISupported() && f && G && !GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAMD9000(),
+            D = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenGISupported() && f && G,
             u = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetLumenReflectionsSupported() && f && G,
             d = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingShadowsSupported() && f && G,
             h = UE.KismetRenderingLibrary.IsSupportedAFME();
@@ -171,7 +178,7 @@ class GameSettingsManager {
         void 0 !== e && this.$sc.get(t)?.CacheValue(e, i)
     }
     static Ksc() {
-        this.Xsc(), this.Ysc(), this.zsc(), this.Jsc(), this.MGc(), this.Pr1(), this.q5u(), this.zfg(), this.hWg()
+        this.Xsc(), this.Ysc(), this.zsc(), this.Jsc(), this.MGc(), this.Pr1(), this.q5u(), this.Nfg(), this.cfC(), this.G_C()
     }
     static Xsc() {
         LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !1) || (Info_1.Info.IsPcPlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, " [ViewSensitivity]转化Pc视角灵敏度"), this.Wsc(GameSettingsDefine_1.EFunction.HorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.VerticalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.AimHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.AimVerticalViewSensitivity)), Info_1.Info.IsMobilePlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "[ViewSensitivity]转化Mobile视角灵敏度"), this.Wsc(GameSettingsDefine_1.EFunction.MobileHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileVerticalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileAimHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileAimVerticalViewSensitivity)), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !0))
@@ -202,7 +209,7 @@ class GameSettingsManager {
         var e, t;
         ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply && (t = this.$sc.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY), e = ModelManager_1.ModelManager.RecommendQualityModel.NeedApplyQuality, t?.CacheValue(e, 1), void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e)) && this.Hsc(t, 1), ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply = !1)
     }
-    static r9f() {
+    static o9f() {
         return !1
     }
     static Mud() {
@@ -218,15 +225,19 @@ class GameSettingsManager {
         var e;
         UE.KuroStaticLibrary.IsLowMemoryDevice() && void 0 !== (e = this.$sc.get(GameSettingsDefine_1.EFunction.NPCDENSITY)) && e.CacheValue(0, 1)
     }
-    static zfg() {
+    static Nfg() {
         var e;
         UE.KuroGISystem.CheckWindowsSupportHDR() || void 0 !== (e = this.$sc.get(GameSettingsDefine_1.EFunction.HDR)) && e.CacheValue(0, 1)
     }
-    static hWg() {
+    static cfC() {
         var e = this.$sc.get(GameSettingsDefine_1.EFunction.MotorIsDynamicJoystick),
             t = this.$sc.get(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout),
             i = this.$sc.get(GameSettingsDefine_1.EFunction.JoystickMode);
         void 0 !== e && void 0 !== t && void 0 !== i && 1 !== LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.MotorMobileButtonLayout) && void 0 !== (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.JoystickMode)) && e.CacheValue(t, 1)
+    }
+    static G_C() {
+        var e, t;
+        Info_1.Info.IsMobilePlatform() && (e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), t = this.$sc.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), void 0 === e || void 0 === t || LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality) || (e.OptionsValue.includes(2) && e.OptionsValue.includes(3) ? (3 === LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShadowQuality) && t.CacheValue(2, 1), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "移动端阴影质量重置逻辑不适用当前配置")))
     }
     static eac() {
         for (var [t, i] of this.$sc) {
@@ -316,7 +327,7 @@ class GameSettingsManager {
         this.Ksc(), this.eac(), this.tac(), this.iac(), this.rac(), this.oac(), this.LJd(), this.nac(), this.sac(), this.aac(), this._ac(), this.IsValid(GameSettingsDefine_1.EFunction.DISPLAYMODE) && this.IsValid(GameSettingsDefine_1.EFunction.RESOLUTION) && (void 0 !== (i = this.GetInitValue(GameSettingsDefine_1.EFunction.DISPLAYMODE, !1)) && this.uac(GameSettingsDefine_1.EFunction.DISPLAYMODE, i, 2), void 0 !== (n = this.GetInitValue(GameSettingsDefine_1.EFunction.RESOLUTION))) && 1 === i && this.uac(GameSettingsDefine_1.EFunction.RESOLUTION, n, 2);
         var i = this.GetInitValue(GameSettingsDefine_1.EFunction.TEXTLANGUAGE),
             n = (this.IsValid(GameSettingsDefine_1.EFunction.TEXTLANGUAGE) && void 0 !== i && this.uac(GameSettingsDefine_1.EFunction.TEXTLANGUAGE, i, 2), this.GetInitValue(GameSettingsDefine_1.EFunction.VOICELANGUAGE));
-        this.IsValid(GameSettingsDefine_1.EFunction.VOICELANGUAGE) && void 0 !== n && this.uac(GameSettingsDefine_1.EFunction.VOICELANGUAGE, n, 2), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsXuanJie ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "小米显卡不满足Vulkan条件，强制关闭Vulkan"), this.ForceSaveValue(GameSettingsDefine_1.EFunction.Vulkan, 0), this._X1(GameSettingsDefine_1.EFunction.Vulkan, 0, 2)) : this.IsValid(GameSettingsDefine_1.EFunction.Vulkan) && !LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VulkanChangeFlag) && this.r9f() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "通过灰度测试的设备，强制开启Vulkan"), this.ForceSaveValue(GameSettingsDefine_1.EFunction.Vulkan, 1), this._X1(GameSettingsDefine_1.EFunction.Vulkan, 1, 2)), Info_1.Info.IsPcPlatform() && !GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "不满足光追条件，强制关闭光追"), this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracing, 0), this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedReflection, 0), this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedGI, 0), this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedShadow, 0), this._X1(GameSettingsDefine_1.EFunction.RayTracing, 0, 2), this._X1(GameSettingsDefine_1.EFunction.RayTracedReflection, 0, 2), this._X1(GameSettingsDefine_1.EFunction.RayTracedGI, 0, 2), this._X1(GameSettingsDefine_1.EFunction.RayTracedShadow, 0, 2))
+        this.IsValid(GameSettingsDefine_1.EFunction.VOICELANGUAGE) && void 0 !== n && this.uac(GameSettingsDefine_1.EFunction.VOICELANGUAGE, n, 2), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsXuanJie ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "小米显卡不满足Vulkan条件，强制关闭Vulkan"), this.ForceSaveValue(GameSettingsDefine_1.EFunction.Vulkan, 0), this._X1(GameSettingsDefine_1.EFunction.Vulkan, 0, 2)) : this.IsValid(GameSettingsDefine_1.EFunction.Vulkan) && !LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VulkanChangeFlag) && this.o9f() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "通过灰度测试的设备，强制开启Vulkan"), this.ForceSaveValue(GameSettingsDefine_1.EFunction.Vulkan, 1), this._X1(GameSettingsDefine_1.EFunction.Vulkan, 1, 2)), Info_1.Info.IsPcPlatform() && !GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "不满足光追条件，强制关闭光追"), this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracing, 0), this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedReflection, 0), this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedGI, 0), this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedShadow, 0), this._X1(GameSettingsDefine_1.EFunction.RayTracing, 0, 2), this._X1(GameSettingsDefine_1.EFunction.RayTracedReflection, 0, 2), this._X1(GameSettingsDefine_1.EFunction.RayTracedGI, 0, 2), this._X1(GameSettingsDefine_1.EFunction.RayTracedShadow, 0, 2))
     }
     static HandleInitDataOnOpenLoading() {
         this.Zsc(), this.Mud();

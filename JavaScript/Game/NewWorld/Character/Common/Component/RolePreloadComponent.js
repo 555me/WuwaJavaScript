@@ -39,11 +39,11 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
         }
     }
     OnInitData() {
-        return PreloadDefine_1.PreloadSetting.UseNewPreload && (this.tRr = this.Entity.GetComponent(42), this.u1t = this.Entity.GetComponent(0), this.Entity.GetComponent(217).ListenForTagAddOrRemove(1996802261, this.YJr)), !0
+        return PreloadDefine_1.PreloadSetting.UseNewPreload && (this.tRr = this.Entity.GetComponent(42), this.u1t = this.Entity.GetComponent(0), this.Entity.GetComponent(218).ListenForTagAddOrRemove(1996802261, this.YJr)), !0
     }
     OnTick(e) {
         var o = Time_1.Time.Frame;
-        for (o !== RolePreloadComponent_1.T8g && (RolePreloadComponent_1.t31.ResetCost(), RolePreloadComponent_1.T8g = o); 0 < this.zN1.length && !RolePreloadComponent_1.t31.IsTimeLimitExceeded();) {
+        for (o !== RolePreloadComponent_1.v7g && (RolePreloadComponent_1.t31.ResetCost(), RolePreloadComponent_1.v7g = o); 0 < this.zN1.length && !RolePreloadComponent_1.t31.IsTimeLimitExceeded();) {
             var t = cpp_1.KuroTime.GetMicroseconds64(),
                 r = this.zN1.shift(),
                 r = (r && this.LoadSkillAsync(r), cpp_1.KuroTime.GetMicroseconds64());
@@ -213,7 +213,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
             var o = this.fGn.MorphModelInfoMap;
             if (0 < o.Num()) {
                 this.XJr.HasMorphAssets = !0, this.Entity.GetComponent(25)?.SetHasMorphMontage(!0);
-                var t = this.Entity.GetComponent(308),
+                var t = this.Entity.GetComponent(310),
                     r = ResourceSystem_1.ResourceSystem.Load(DataTableUtil_1.dataTablePaths.get(0), UE.DataTable),
                     i = new Set;
                 this.XJr.MorphAssetsPaths = i;
@@ -270,5 +270,5 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
         return this.T8_
     }
 };
-RolePreloadComponent.t31 = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND), RolePreloadComponent.T8g = -1, RolePreloadComponent.uH1 = Stats_1.Stat.Create("Preload.InitPreload"), RolePreloadComponent.r31 = Stats_1.Stat.Create("Preload.PreloadSkill"), RolePreloadComponent.R6l = Stats_1.Stat.Create("Preload.PreloadBullet1"), RolePreloadComponent.w6l = Stats_1.Stat.Create("Preload.PreloadBullet2"), RolePreloadComponent.P6l = Stats_1.Stat.Create("Preload.PreloadBulletGetDataTableAllRow"), RolePreloadComponent.n31 = Stats_1.Stat.Create("Preload.LoadBulletAsync"), RolePreloadComponent.o31 = Stats_1.Stat.Create("Preload.LoadSkillAsync"), RolePreloadComponent.cH1 = Stats_1.Stat.Create("Preload.PreloadHitEffect"), RolePreloadComponent.yRc = Stats_1.Stat.Create("Preload.PreloadMorphCollectAssetByModelId"), RolePreloadComponent.SRc = Stats_1.Stat.Create("Preload.PreloadMorphLoadAssetAsync"), RolePreloadComponent = RolePreloadComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(232)], RolePreloadComponent), exports.RolePreloadComponent = RolePreloadComponent;
+RolePreloadComponent.t31 = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND), RolePreloadComponent.v7g = -1, RolePreloadComponent.uH1 = Stats_1.Stat.Create("Preload.InitPreload"), RolePreloadComponent.r31 = Stats_1.Stat.Create("Preload.PreloadSkill"), RolePreloadComponent.R6l = Stats_1.Stat.Create("Preload.PreloadBullet1"), RolePreloadComponent.w6l = Stats_1.Stat.Create("Preload.PreloadBullet2"), RolePreloadComponent.P6l = Stats_1.Stat.Create("Preload.PreloadBulletGetDataTableAllRow"), RolePreloadComponent.n31 = Stats_1.Stat.Create("Preload.LoadBulletAsync"), RolePreloadComponent.o31 = Stats_1.Stat.Create("Preload.LoadSkillAsync"), RolePreloadComponent.cH1 = Stats_1.Stat.Create("Preload.PreloadHitEffect"), RolePreloadComponent.yRc = Stats_1.Stat.Create("Preload.PreloadMorphCollectAssetByModelId"), RolePreloadComponent.SRc = Stats_1.Stat.Create("Preload.PreloadMorphLoadAssetAsync"), RolePreloadComponent = RolePreloadComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(233)], RolePreloadComponent), exports.RolePreloadComponent = RolePreloadComponent;
 //# sourceMappingURL=RolePreloadComponent.js.map

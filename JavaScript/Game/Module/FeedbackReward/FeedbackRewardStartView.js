@@ -3,8 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FeedbackRewardStartView = void 0;
 const UE = require("ue"),
-    LocalStorage_1 = require("../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
@@ -31,26 +29,28 @@ class FeedbackRewardStartView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        var e = this.OpenParam;
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FeedbackRewardHaveShowRewardId, e);
-        const r = ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "FeedBackReward_StartView_Text", ModelManager_1.ModelManager.FeedbackRewardModel.CurrentPointCount, r?.Target), this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.sGe);
-        var a, i, o = [];
-        for (const n of ModelManager_1.ModelManager.FeedbackRewardModel.GetCanFinishRewardId()) {
-            const r = ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(n);
-            if (r)
-                for ([a, i] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(r.DropId).DropPreview) {
-                    var t = [{
-                        ItemId: a,
-                        IncId: 0
-                    }, i];
-                    o.push(t);
-                    break
-                }
+        var e = ModelManager_1.ModelManager.FeedbackRewardModel.GetCanFinishRewardId();
+        if (!(e.length <= 0)) {
+            var r = e[e.length - 1];
+            const n = ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(r);
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "FeedBackReward_StartView_Text", ModelManager_1.ModelManager.FeedbackRewardModel.CurrentPointCount, n?.Target), this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.sGe);
+            var i, a, t = [];
+            for (const s of e) {
+                const n = ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(s);
+                if (n)
+                    for ([i, a] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(n.DropId).DropPreview) {
+                        var o = [{
+                            ItemId: i,
+                            IncId: 0
+                        }, a];
+                        t.push(o);
+                        break
+                    }
+            }
+            this.H3e.RefreshByData(t, () => {
+                for (const e of this.H3e?.GetLayoutItemList() ?? []) e.BindOnCanExecuteChange(() => !1), e.SetAllowClickBack(!1)
+            })
         }
-        this.H3e.RefreshByData(o, () => {
-            for (const e of this.H3e?.GetLayoutItemList() ?? []) e.BindOnCanExecuteChange(() => !1), e.SetAllowClickBack(!1)
-        })
     }
     OnBeforeShow() {
         ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(7)

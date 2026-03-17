@@ -17,7 +17,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 let RolePartyComponent = class RolePartyComponent extends EntityComponent_1.EntityComponent {
     OnStart() {
         var e = this.Entity.GetComponent(0),
-            t = this.Entity.CheckGetComponent(217),
+            t = this.Entity.CheckGetComponent(218),
             o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.GetRoleId()),
             o = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(o.PartyId);
         if (o)
@@ -26,5 +26,5 @@ let RolePartyComponent = class RolePartyComponent extends EntityComponent_1.Enti
         return !0
     }
 };
-RolePartyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(297)], RolePartyComponent), exports.RolePartyComponent = RolePartyComponent;
+RolePartyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(299)], RolePartyComponent), exports.RolePartyComponent = RolePartyComponent;
 //# sourceMappingURL=RolePartyComponent.js.map

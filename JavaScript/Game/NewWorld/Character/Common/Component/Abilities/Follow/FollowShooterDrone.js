@@ -22,7 +22,7 @@ const UE = require("ue"),
     LockOnUtils_1 = require("../../../../Common/Component/LockOn/LockOnUtils"),
     deadEyeTag = 1172215447;
 class FollowShooterDrone {
-    static xuf(t, r, o, a, i) {
+    static Xuf(t, r, o, a, i) {
         var e = r.CheckGetComponent(1)?.Owner;
         if (e) {
             var n = e.GetComponentsByTag(UE.SceneComponent.StaticClass(), o);
@@ -37,7 +37,7 @@ class FollowShooterDrone {
         let l = !1;
         var e = ActorUtils_1.ActorUtils.GetEntityByActor(e, !1);
         if (e?.Valid && e.Entity?.Valid) {
-            var s = e.Entity.CheckGetComponent(217);
+            var s = e.Entity.CheckGetComponent(218);
             if (!s) return;
             for (let o = 0, e = a.AutoShootGameplayTagContainer.GameplayTags.Num(); o < e; ++o) {
                 var m = a.AutoShootGameplayTagContainer.GameplayTags.Get(o);
@@ -52,7 +52,7 @@ class FollowShooterDrone {
     static ShouldUpdateRotationToAimAtLockOnTarget(e, o) {
         let t = void 0;
         "number" == typeof o ? t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(o) : o?.IsA(UE.Actor.StaticClass()) && (t = ActorUtils_1.ActorUtils.GetEntityByActor(o, !1));
-        var r = t?.Entity?.CheckGetComponent(217);
+        var r = t?.Entity?.CheckGetComponent(218);
         if (!r) return !1;
         for (let o = 0; o < e.StopUpdateRotationWhileHasTags.GameplayTags.Num(); ++o) {
             var a = e.StopUpdateRotationWhileHasTags.GameplayTags.Get(o);
@@ -64,21 +64,21 @@ class FollowShooterDrone {
         var l, s;
         FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(n, r.Id) && (l = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(o)) && (a.SetAbsolute(!1, !0, !1), s = a.D_K2_GetComponentToWorld(), l = UE.KismetMathLibrary.D_FindLookAtRotation(s.GetLocation(), l).Quaternion().op_Multiply(n.RotateOffset.Quaternion()), s = s.GetRotation().AngularDistance(l) * MathCommon_1.MathCommon.RadToDeg, FollowShooterDrone.iPm(r, o, s, e, i, n), r = UE.KismetMathLibrary.RInterpTo(a.K2_GetComponentRotation(), l.Rotator(), t / CommonDefine_1.MILLIONSECOND_PER_SECOND, n.RotationInterpSpeed), a.K2_SetWorldRotation(r, !1, void 0, !0))
     }
-    static Uuf(t, r, a) {
+    static Kuf(t, r, a) {
         if (r?.IsValid() && t.Valid)
             for (let o = 0, e = r.LockOnConfig.ArrayAutoAimConfig.Num(); o < e; ++o) {
                 var i = r.LockOnConfig.ArrayAutoAimConfig.Get(o);
-                FollowShooterDrone.xuf(a, t, i.ShouldAimAtLockOnTargetName, r.LockOnConfig, i)
+                FollowShooterDrone.Xuf(a, t, i.ShouldAimAtLockOnTargetName, r.LockOnConfig, i)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AllOwnerSceneComponentExecute 参数错误", ["FollowShooterConfig", r], ["entity", t.Id], ["Executor", a])
     }
-    static sPf(o, e, t, r, a, i) {
+    static aPf(o, e, t, r, a, i) {
         FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(i, t.Id) && (t = Global_1.Global.CharacterCameraManager.D_GetActorForwardVector(), t = Global_1.Global.CharacterCameraManager.D_GetCameraLocation().op_Addition(t.op_Multiply(a.CameraForwardDistance)), a = UE.KuroAnimMathLibrary.LookRotation_ForwardFirst(t.op_Subtraction(r.D_K2_GetComponentLocation()).GetSafeNormal(MathUtils_1.MathUtils.KindaSmallNumber).op_ToVector(), o).Quaternion().op_Multiply(i.RotateOffset.Quaternion()).Rotator(), t = UE.KismetMathLibrary.RInterpTo(r.K2_GetComponentRotation(), a, e / CommonDefine_1.MILLIONSECOND_PER_SECOND, i.RotationInterpSpeed), r.K2_SetWorldRotation(t, !1, void 0, !0))
     }
     static SpecificOwnerSceneComponentExecute(t, r, a, i) {
         if (r && t.Valid && !FNameUtil_1.FNameUtil.IsNothing(a))
             for (let o = 0, e = r.LockOnConfig.ArrayAutoAimConfig.Num(); o < e; ++o) {
                 var n = r.LockOnConfig.ArrayAutoAimConfig.Get(o);
-                a.op_Equality(n.ShouldAimAtLockOnTargetName) && FollowShooterDrone.xuf(i, t, a, r.LockOnConfig, n)
+                a.op_Equality(n.ShouldAimAtLockOnTargetName) && FollowShooterDrone.Xuf(i, t, a, r.LockOnConfig, n)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "SpecificOwnerSceneComponentExecute 参数错误", ["FollowShooterConfig", r], ["entity", t.Id])
     }
     static AttachToByConfig(o, e, t, r, a, i) {
@@ -89,15 +89,15 @@ class FollowShooterDrone {
         t.SetHiddenInGame(o, !0)
     }
     static UpdateRotationToAimAtLockOnTarget(o, e, t, r, a) {
-        FollowShooterDrone.Uuf(o, r, FollowShooterDrone.gnm.bind(FollowShooterDrone, e, t, a))
+        FollowShooterDrone.Kuf(o, r, FollowShooterDrone.gnm.bind(FollowShooterDrone, e, t, a))
     }
     static UpdateRotationToCameraForward(o, e, t, r) {
-        FollowShooterDrone.Uuf(o, t, FollowShooterDrone.sPf.bind(FollowShooterDrone, e, r))
+        FollowShooterDrone.Kuf(o, t, FollowShooterDrone.aPf.bind(FollowShooterDrone, e, r))
     }
     static async AsyncStartShootAtTargets(o, e, t, r, a) {
         var o = EntitySystem_1.EntitySystem.Get(o),
             i = o?.CheckGetComponent(1)?.Owner,
-            n = o?.CheckGetComponent(217);
+            n = o?.CheckGetComponent(218);
         const l = o?.CheckGetComponent(42);
         if (i?.IsValid() && e?.IsValid() && 0 !== t.length && r?.IsValid() && n && l) {
             var s = UE.AIBlueprintHelperLibrary.GetAIController(i);

@@ -1,11 +1,11 @@
 "use strict";
 var __decorate = this && this.__decorate || function(i, l, e, a) {
     var S, t = arguments.length,
-        o = t < 3 ? l : null === a ? a = Object.getOwnPropertyDescriptor(l, e) : a;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(i, l, e, a);
+        r = t < 3 ? l : null === a ? a = Object.getOwnPropertyDescriptor(l, e) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(i, l, e, a);
     else
-        for (var r = i.length - 1; 0 <= r; r--)(S = i[r]) && (o = (t < 3 ? S(o) : 3 < t ? S(l, e, o) : S(l, e)) || o);
-    return 3 < t && o && Object.defineProperty(l, e, o), o
+        for (var c = i.length - 1; 0 <= c; c--)(S = i[c]) && (r = (t < 3 ? S(r) : 3 < t ? S(l, e, r) : S(l, e)) || r);
+    return 3 < t && r && Object.defineProperty(l, e, r), r
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -28,8 +28,10 @@ const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     SpecialSkillLuPa_1 = require("./SpecialSkill/SpecialSkillLuPa"),
     SpecialSkillShachong_1 = require("./SpecialSkill/SpecialSkillShachong"),
     SpecialSkillXiaKong_1 = require("./SpecialSkill/SpecialSkillXiaKong"),
+    SpecialSkillXigelika_1 = require("./SpecialSkill/SpecialSkillXigelika"),
     SpecialSkillZheZhi_1 = require("./SpecialSkill/SpecialSkillZheZhi"),
     specialSkillTypes = new Map([
+        [1412, SpecialSkillXigelika_1.SpecialSkillXigelika],
         [1105, SpecialSkillZheZhi_1.SpecialSkillZheZhi],
         [1607, SpecialSkillKanteleila_1.SpecialSkillKanteleila],
         [1407, SpecialSkillXiaKong_1.SpecialSkillXiaKong],
@@ -78,5 +80,5 @@ let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extend
         specialSkillTypes.get(i)?.SetOptimizeEnable(l)
     }
 };
-CharacterSpecialSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(280)], CharacterSpecialSkillComponent), exports.CharacterSpecialSkillComponent = CharacterSpecialSkillComponent;
+CharacterSpecialSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(282)], CharacterSpecialSkillComponent), exports.CharacterSpecialSkillComponent = CharacterSpecialSkillComponent;
 //# sourceMappingURL=CharacterSpecialSkillComponent.js.map

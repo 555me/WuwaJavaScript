@@ -10,6 +10,9 @@ class CompositeRewardDisplay {
     get Id() {
         return this.id()
     }
+    get IsDragonPool() {
+        return this.isdragonpool()
+    }
     get Title() {
         return this.title()
     }
@@ -47,44 +50,48 @@ class CompositeRewardDisplay {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    isdragonpool() {
+        var t = this.J7.__offset(this.z7, 6);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    continuetext(t) {
+    title(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    titleiconpath(t) {
+    continuetext(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
+    titleiconpath(t) {
+        var s = this.J7.__offset(this.z7, 12),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
     isprogressvisible() {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 14);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     progressbartitle(t) {
-        var s = this.J7.__offset(this.z7, 14),
+        var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     progressbaranimationtime() {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 500
     }
     isitemvisible() {
-        var t = this.J7.__offset(this.z7, 18);
-        return !t || !!this.J7.readInt8(this.z7 + t)
-    }
-    issuccess() {
         var t = this.J7.__offset(this.z7, 20);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
+    issuccess() {
+        var t = this.J7.__offset(this.z7, 22);
+        return !t || !!this.J7.readInt8(this.z7 + t)
+    }
     audioid(t) {
-        var s = this.J7.__offset(this.z7, 22),
+        var s = this.J7.__offset(this.z7, 24),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }

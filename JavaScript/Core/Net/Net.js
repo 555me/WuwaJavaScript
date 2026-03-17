@@ -18,6 +18,7 @@ const puerts_1 = require("puerts"),
     MathUtils_1 = require("../Utils/MathUtils"),
     StringUtils_1 = require("../Utils/StringUtils"),
     CsNetParam_1 = require("./CsNetParam"),
+    NetHostInfo_1 = require("./NetHostInfo"),
     NetInfo_1 = require("./NetInfo"),
     ENABLE_NET_STAT = !0,
     ENABLE_NET_LOG = !0,
@@ -208,9 +209,9 @@ class Net {
                 N = 0,
                 o = Net.RX.GetHeadNextNode();
             for (; o;) {
-                var i, r, s = o.Element,
-                    n = s.MessageId;
-                0 == (3 & NetDefine_1.protoConfig[n]) || 4 != (r = void 0 !== (i = s.RpcId) ? 1 : 4) && !s.Handle || (e++, t = s.SeqNo, N = n, Net.UX(r, s.SeqNo, i, n, s.EncodeMessage)), o = o.Next
+                var i, s, r = o.Element,
+                    n = r.MessageId;
+                0 == (3 & NetDefine_1.protoConfig[n]) || 4 != (s = void 0 !== (i = r.RpcId) ? 1 : 4) && !r.Handle || (e++, t = r.SeqNo, N = n, Net.UX(s, r.SeqNo, i, n, r.EncodeMessage)), o = o.Next
             }
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Net", 30, "重连流程, 重发未被服务器确认的消息", ["Count", e], ["lastSeqNo", t], ["lastMsgId", N])
         }
@@ -245,11 +246,11 @@ class Net {
     }
     static PX(e, t, N, o, a, i = !1) {
         Net.NX.Start();
-        var r = Net.OX(),
-            s = (Net.kX.Start(), NetDefine_1.messageDefine[t].encode(N).finish()),
-            a = (Net.kX.Stop(), 30720 < s.length && Log_1.Log.CheckError() && Log_1.Log.Error("Net", 30, "消息过大", ["message", t], ["length", s.length]), new SendMessageCache(o, r, t, s, a, i)),
+        var s = Net.OX(),
+            r = (Net.kX.Start(), NetDefine_1.messageDefine[t].encode(N).finish()),
+            a = (Net.kX.Stop(), 30720 < r.length && Log_1.Log.CheckError() && Log_1.Log.Error("Net", 30, "消息过大", ["message", t], ["length", r.length]), new SendMessageCache(o, s, t, r, a, i)),
             i = Net.FX(a);
-        return Net.VX(t) || Net.UX(e, r, o, t, s, N), Net.NX.Stop(), i
+        return Net.VX(t) || Net.UX(e, s, o, t, r, N), Net.NX.Stop(), i
     }
     static qX(e, N) {
         const o = N.MessageId;
@@ -278,7 +279,7 @@ class Net {
             }
     }
     static xX(e, t = !1) {
-        return !!(t ? Net.bjf : Net.WX).has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Net", 30, "Request重复发送。", ["message", e], ["callFromCs", t]), !0)
+        return !!(t ? Net.Rjf : Net.WX).has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Net", 30, "Request重复发送。", ["message", e], ["callFromCs", t]), !0)
     }
     static _X(e) {
         Net.KX !== e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Net", 8, "连接状态变化", ["Before", Net.KX], ["After", e]), 0 === (Net.KX = e)) && Net.gX && Net.gX.Disconnect()
@@ -320,12 +321,12 @@ class Net {
         return Net.uX && ENABLE_MESSAGE_LOG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Net", 8, "AddMessage", ["SeqNo", e.SeqNo], ["MsgName", Net.jX.get(e.MessageId)]), Net.RX.AddTail(e)
     }
     static bX(e, t) {
-        Net.XX.set(t.Element.RpcId, t), 8 == (8 & NetDefine_1.protoConfig[e]) && (t.Element.CallFromCs ? Net.bjf : Net.WX).add(e)
+        Net.XX.set(t.Element.RpcId, t), 8 == (8 & NetDefine_1.protoConfig[e]) && (t.Element.CallFromCs ? Net.Rjf : Net.WX).add(e)
     }
     static spa(e) {
         var t = e.Element,
             N = t.MessageId;
-        Net.XX.delete(t.RpcId), 8 == (8 & NetDefine_1.protoConfig[N]) && (t.CallFromCs ? Net.bjf : Net.WX).delete(N), 105 === N && Net.gXa(), Net._ha(N) || (Net.RX.RemoveNodesBeforeThis(e, !0), Net.uX && ENABLE_MESSAGE_LOG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Net", 30, "DeleteMessage", ["RpcId", t.RpcId], ["SeqNo", t.SeqNo], ["MsgName", Net.jX.get(N)]))
+        Net.XX.delete(t.RpcId), 8 == (8 & NetDefine_1.protoConfig[N]) && (t.CallFromCs ? Net.Rjf : Net.WX).delete(N), 105 === N && Net.gXa(), Net._ha(N) || (Net.RX.RemoveNodesBeforeThis(e, !0), Net.uX && ENABLE_MESSAGE_LOG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Net", 30, "DeleteMessage", ["RpcId", t.RpcId], ["SeqNo", t.SeqNo], ["MsgName", Net.jX.get(N)]))
     }
     static YX(e) {
         return 111 === e
@@ -333,43 +334,43 @@ class Net {
     static IGd(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Net", 63, "KcpRecvError", ["ErrorCode", e]), -4 === e && (NetInfo_1.NetInfo.DisableCrc = !0, UE.KuroVariableFunctionLibrary.SetBoolValue("DisableCrc", !0))
     }
-    static JX(o, a, t, i, r = void 0) {
-        var N, s, n = new Uint8Array(i),
+    static JX(o, a, t, i, s = void 0) {
+        var N, r, n = new Uint8Array(i),
             n = new Uint8Array(n);
         Net.QX(a);
         let _ = void 0,
             c = void 0,
             g = void 0;
-        const l = t;
-        let d = void 0,
+        const d = t;
+        let l = void 0,
             L = !1;
-        if (3729 === l) this.ivu(l, n);
+        if (3729 === d) this.ivu(d, n);
         else {
             let e = !1;
             const f = Date.now();
-            if (Net.QK = f, r ? (_ = Net.XX.get(r)) ? (Net.spa(_), N = _.Element, s = f - N.SendTimeMs, d = N.MessageId, NetInfo_1.NetInfo.SetRttMs(s), 300 < s && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 30, "RTT过高", ["requestId", d], ["rpcId", r], ["seqNo", N.SeqNo], ["serverSeqNo", a], ["rtt", s], ["deltaTime", Time_1.Time.DeltaTime], ["callFromCs", N.CallFromCs]), g = N.Handle, L = N.CallFromCs, N.TimeoutHandle && TimerSystem_1.GameplayTimerSystem.Remove(N.TimeoutHandle)) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 1, "网络 rpc 响应不存在", ["rpcId", r], ["messageId", t]) : ((g = Net.sX.get(l)) || Net.uX && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 1, "网络 notify 响应不存在", ["Id", l], ["Name", Net.jX.get(l)]), e = !0), 3 === o) {
+            if (Net.QK = f, s ? (_ = Net.XX.get(s)) ? (Net.spa(_), N = _.Element, r = f - N.SendTimeMs, l = N.MessageId, NetInfo_1.NetInfo.SetRttMs(r), 300 < r && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 30, "RTT过高", ["requestId", l], ["rpcId", s], ["seqNo", N.SeqNo], ["serverSeqNo", a], ["rtt", r], ["deltaTime", Time_1.Time.DeltaTime], ["callFromCs", N.CallFromCs]), g = N.Handle, L = N.CallFromCs, N.TimeoutHandle && TimerSystem_1.GameplayTimerSystem.Remove(N.TimeoutHandle)) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 1, "网络 rpc 响应不存在", ["rpcId", s], ["messageId", t]) : ((g = Net.sX.get(d)) || Net.uX && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 1, "网络 notify 响应不存在", ["Id", d], ["Name", Net.jX.get(d)]), e = !0), 3 === o) {
                 const C = `[异常信息:${StringUtils_1.StringUtils.Uint8ArrayToString(n)}]`,
-                    S = g;
+                    I = g;
                 g = () => {
-                    Net.YK?.(r, t, d, _ ? NetDefine_1.messageDefine[d].decode(_.Element.EncodeMessage) : void 0, C), Net.Pkg(S, L, o, a, l, i, c, void 0)
+                    Net.YK?.(s, t, l, _ ? NetDefine_1.messageDefine[l].decode(_.Element.EncodeMessage) : void 0, C), Net.qkg(I, L, o, a, d, i, c, void 0)
                 }
-            } else L || (c = NetDefine_1.messageDefine[l].decode(n)) || Log_1.Log.CheckError() && Log_1.Log.Error("Net", 1, "协议解析异常", ["messageId", l]);
-            c && Net.uX && Net.ZX(l, a, r, c);
+            } else L || (c = NetDefine_1.messageDefine[d].decode(n)) || Log_1.Log.CheckError() && Log_1.Log.Error("Net", 1, "协议解析异常", ["messageId", d]);
+            c && Net.uX && Net.ZX(d, a, s, c);
             var u = e => {
                 let t = void 0;
                 var N;
-                Net.cX && (t = Net.HX.get(l))?.Start(), Net.uX && 0 === e.CallbackCount && 67 < (N = Date.now() - f) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 30, "callback exceeds limit", ["delay", N], ["msg", Net.jX.get(l)]);
+                Net.cX && (t = Net.HX.get(d))?.Start(), Net.uX && 0 === e.CallbackCount && 67 < (N = Date.now() - f) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 30, "callback exceeds limit", ["delay", N], ["msg", Net.jX.get(d)]);
                 try {
-                    0 === e.CallbackCount && d && 4 == (4 & NetDefine_1.protoConfig[d]) && (Net.apa.Start(), Net.zK?.(r), Net.apa.Stop()), Net.Pkg(g, L, o, a, l, i, c, e)
+                    0 === e.CallbackCount && l && 4 == (4 & NetDefine_1.protoConfig[l]) && (Net.apa.Start(), Net.zK?.(s), Net.apa.Stop()), Net.qkg(g, L, o, a, d, i, c, e)
                 } catch (e) {
-                    e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Net", 30, "callback执行异常", e, ["messageId", l], ["error", e.message], ["callFromCs", L]) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 30, "callback执行异常", ["messageId", l], ["error", e], ["callFromCs", L])
+                    e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Net", 30, "callback执行异常", e, ["messageId", d], ["error", e.message], ["callFromCs", L]) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 30, "callback执行异常", ["messageId", d], ["error", e], ["callFromCs", L])
                 } finally {
                     e.IncrementCount(), t?.Stop()
                 }
             };
-            if (Net.UseBudget && !L) this.fIo.AddTail(new CallbackQueueItem(u, l, e)), this._ul += e ? 0 : 1;
+            if (Net.UseBudget && !L) this.fIo.AddTail(new CallbackQueueItem(u, d, e)), this._ul += e ? 0 : 1;
             else
-                for (var v = new CallbackStatus(l); u(v), !v.IsJobFinished;);
+                for (var v = new CallbackStatus(d); u(v), !v.IsJobFinished;);
         }
         return !0
     }
@@ -377,11 +378,11 @@ class Net {
         return Net.uX && (i = i || NetDefine_1.messageDefine[o].decode(a), Net.ZX(o, t, N, i)), Net.gX.SendM(e, t, N, o, a, 0 == (32 & NetDefine_1.protoConfig[o]))
     }
     static LX() {
-        Net.WX.clear(), Net.bjf.clear(), Net.XX.clear(), Net.RX.RemoveAllNodeWithoutHead(), Net.NetEventDispatcher?.CleanNetMessageCaches()
+        Net.WX.clear(), Net.Rjf.clear(), Net.XX.clear(), Net.RX.RemoveAllNodeWithoutHead(), Net.NetEventDispatcher?.CleanNetMessageCaches()
     }
     static ZX(e, t, N, o) {
         var a;
-        (Net.mX || 1650 !== e && 1651 !== e && 28312 !== e) && 16626 !== e && 27338 !== e && 19553 !== e && 22189 !== e && 29349 !== e && 17817 !== e && 20186 !== e && 16357 !== e && 18181 !== e && (Net.dX || 17298 !== e && 26004 !== e && 28834 !== e && 15746 !== e && 25969 !== e && 22427 !== e && 16152 !== e && 24258 !== e && 28166 !== e) && (a = 0 < Object.keys(o).length, Net.uX) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Net", 22, Net.jX.get(e), ["SeqNo", t], ["RpcId", N], ["UpStreamSeqNo", Net.hX], ["DownStream", Net.lX], ["msg", a ? this.tY(o) : ""])
+        (Net.mX || 1650 !== e && 1651 !== e && 18444 !== e) && 29475 !== e && 15959 !== e && 20027 !== e && 16756 !== e && 21122 !== e && 29532 !== e && 26415 !== e && 18111 !== e && 17800 !== e && (Net.dX || 20957 !== e && 18524 !== e && 25877 !== e && 28229 !== e && 21504 !== e && 19056 !== e && 21528 !== e && 29346 !== e && 25460 !== e) && (a = 0 < Object.keys(o).length, Net.uX) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Net", 22, Net.jX.get(e), ["SeqNo", t], ["RpcId", N], ["UpStreamSeqNo", Net.hX], ["DownStream", Net.lX], ["msg", a ? this.tY(o) : ""])
     }
     static tY(e) {
         return JSON.stringify(e, (e, t) => t instanceof Long ? MathUtils_1.MathUtils.LongToBigInt(t).toString() : t)
@@ -397,19 +398,20 @@ class Net {
         return Net.Eoa < Net.Soa && (Net.Eoa++, Net._X(0), Net.Loa(), !0)
     }
     static StartTcpConnect() {
-        Net.gX ? 2 === Net.KX ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 63, "KCP已连接,无需建立TCP连接") : void 0 !== Net.gX && (Net.gX.CloseTcpConnect(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Net", 63, "开始建立TCP连接:", ["TcpPort", NetInfo_1.NetInfo.TcpPort], ["LoginTraceId", NetInfo_1.NetInfo.LoginTraceId]), Net.gX.OnTcpConnected.Add(Net.ovu), Net.gX.OnTcpConnectFailed.Add(Net.nvu), Net.gX.StartTcpConnect(NetInfo_1.NetInfo.TcpPort), Net.IX = TimerSystem_1.GameplayTimerSystem.Delay(e => {
+        var e, t;
+        Net.gX ? 2 === Net.KX ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 63, "KCP已连接,无需建立TCP连接") : void 0 === NetInfo_1.NetInfo.TcpHosts || 0 === NetInfo_1.NetInfo.TcpHosts.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "TCP服务器列表为空, 无法建立TCP连接") : void 0 !== Net.gX && (Net.gX.CloseTcpConnect(), e = NetInfo_1.NetInfo.TcpHosts[0].host, t = NetInfo_1.NetInfo.TcpHosts[0].port, Log_1.Log.CheckInfo() && Log_1.Log.Info("Net", 63, "开始建立TCP连接:", ["addr", e], ["port", t], ["TcpHosts", (0, NetHostInfo_1.formatNetHostInfos)(NetInfo_1.NetInfo.TcpHosts)], ["LoginTraceId", NetInfo_1.NetInfo.LoginTraceId]), Net.gX.OnTcpConnected.Add(Net.ovu), Net.gX.OnTcpConnectFailed.Add(Net.nvu), Net.gX.StartTcpConnect(e, t), Net.IX = TimerSystem_1.GameplayTimerSystem.Delay(e => {
             Net.Doa(5)
         }, Net.Toa), ++NetInfo_1.NetInfo.TcpRetry) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "KCP未初始化,无法启动TCP连接")
     }
     static ivu(e, t) {
         e = NetDefine_1.messageDefine[e].decode(t);
-        0 !== e.Cvs ? (Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "TCP连接建立失败:", ["TcpPort", NetInfo_1.NetInfo.TcpPort], ["Code", e.Cvs]), Net.Doa(4)) : (t = e.Dbs, Net.gX.CloseTcpConnect(), Net.gX.RemoteMtu = e.Rgu, Net.gX.HandleKcpConnect(e.bgu, t))
+        0 !== e.Cvs ? (Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "TCP连接建立失败:", ["TcpHosts", (0, NetHostInfo_1.formatNetHostInfos)(NetInfo_1.NetInfo.TcpHosts)], ["Code", e.Cvs]), Net.Doa(4)) : (t = e.Dbs, Net.gX.CloseTcpConnect(), Net.gX.RemoteMtu = e.Rgu, Net.gX.HandleKcpConnect(e.bgu, t))
     }
-    static Pkg(e, t, N, o, a, i, r, s) {
-        void 0 !== e && (t ? ((t = new CsNetParam_1.CsNetParam).MsgType = N, t.SeqNo = o, t.MessageId = a, t.MessageBuffer = i, e?.(void 0, s, t)) : e?.(r, s))
+    static qkg(e, t, N, o, a, i, s, r) {
+        void 0 !== e && (t ? ((t = new CsNetParam_1.CsNetParam).MsgType = N, t.SeqNo = o, t.MessageId = a, t.MessageBuffer = i, e?.(void 0, r, t)) : e?.(s, r))
     }
 }
-exports.Net = Net, (_a = Net).QK = 0, Net.UseBudget = !0, Net.gX = void 0, Net.Moa = void 0, Net.yoa = "", Net.Ioa = 0, Net.Toa = 0, Net.IX = void 0, Net.Eoa = 0, Net.Soa = 0, Net.sX = new Map, Net.WX = new Set, Net.bjf = new Set, Net.RX = new List_1.default(SendMessageCache.NullMessageCache), Net.XX = new Map, Net.jX = new Map, Net.HX = new Map, Net.wX = Stats_1.Stat.Create("Net.Call"), Net.NX = Stats_1.Stat.Create("Net.SendInternal"), Net.aif = Stats_1.Stat.Create("Net.CsCallDecode"), Net.MX = new Set, Net.aX = 0, Net.hX = 0, Net.lX = 0, Net.KX = 0, Net.aha = 0, Net.nha = !1, Net.uX = !1, Net.cX = !1, Net.mX = !1, Net.dX = !1, Net.YK = void 0, Net.JK = void 0, Net.zK = void 0, Net.$K = void 0, Net.NetEventDispatcher = void 0, Net.rpa = void 0, Net.fIo = new List_1.default(new CallbackQueueItem(() => {}, 103, !0)), Net._ul = 0, Net.hul = !1, Net.fX = () => 0 === _a.fIo.Count || !(!_a.hul || 0 !== _a._ul), Net.pX = () => {
+exports.Net = Net, (_a = Net).QK = 0, Net.UseBudget = !0, Net.gX = void 0, Net.Moa = void 0, Net.yoa = "", Net.Ioa = 0, Net.Toa = 0, Net.IX = void 0, Net.Eoa = 0, Net.Soa = 0, Net.sX = new Map, Net.WX = new Set, Net.Rjf = new Set, Net.RX = new List_1.default(SendMessageCache.NullMessageCache), Net.XX = new Map, Net.jX = new Map, Net.HX = new Map, Net.wX = Stats_1.Stat.Create("Net.Call"), Net.NX = Stats_1.Stat.Create("Net.SendInternal"), Net.aif = Stats_1.Stat.Create("Net.CsCallDecode"), Net.MX = new Set, Net.aX = 0, Net.hX = 0, Net.lX = 0, Net.KX = 0, Net.aha = 0, Net.nha = !1, Net.uX = !1, Net.cX = !1, Net.mX = !1, Net.dX = !1, Net.YK = void 0, Net.JK = void 0, Net.zK = void 0, Net.$K = void 0, Net.NetEventDispatcher = void 0, Net.rpa = void 0, Net.fIo = new List_1.default(new CallbackQueueItem(() => {}, 103, !0)), Net._ul = 0, Net.hul = !1, Net.fX = () => 0 === _a.fIo.Count || !(!_a.hul || 0 !== _a._ul), Net.pX = () => {
     if (!Net.ipa()) {
         let e = _a.fIo.GetHeadNextNode();
         for (; e;) {
@@ -437,13 +439,13 @@ exports.Net = Net, (_a = Net).QK = 0, Net.UseBudget = !0, Net.gX = void 0, Net.M
 }, Net.oX = (e, t, N, o) => {
     Net.JX(3, e, N, o, t), Net.NetEventDispatcher?.ReceiveException(e, t, N, o)
 }, Net.tvu = e => {
-    Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "TCP连接建立失败:", ["TcpPort", NetInfo_1.NetInfo.TcpPort], ["ErrorCode", e]), Net.Doa(4), Net.NetEventDispatcher?.ReceiveTcpException(e)
+    Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "TCP连接建立失败:", ["TcpHosts", (0, NetHostInfo_1.formatNetHostInfos)(NetInfo_1.NetInfo.TcpHosts)], ["ErrorCode", e]), Net.Doa(4), Net.NetEventDispatcher?.ReceiveTcpException(e)
 }, Net.rX = (e, t, N) => {
     Net.JX(4, e, t, N), Net.NetEventDispatcher?.ReceivePush(e, t, N)
 }, Net.ovu = () => {
     var e;
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Net", 63, "TCP连接建立成功:", ["TcpPort", NetInfo_1.NetInfo.TcpPort], ["LoginTraceId", NetInfo_1.NetInfo.LoginTraceId]), Net.gX ? ((e = Protocol_1.Aki.Protocol.Egu.create()).a7n = NetInfo_1.NetInfo.LoginTraceId ?? "", e.oHn = NetInfo_1.NetInfo.DeviceId ?? "", e.Tgu = NetInfo_1.NetInfo.UdpPort, e.$9n = NetInfo_1.NetInfo.Token ?? "", e.S2d = NetInfo_1.NetInfo.DisableCrc, e = NetDefine_1.messageDefine[3728].encode(e).finish(), Net.gX.SendTcpMessage(0, 3728, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "获取KCPConv失败,KCP实例不存在")
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Net", 63, "TCP连接建立成功:", ["TcpHosts", (0, NetHostInfo_1.formatNetHostInfos)(NetInfo_1.NetInfo.TcpHosts)], ["UdpPort", Net.Ioa], ["LoginTraceId", NetInfo_1.NetInfo.LoginTraceId]), Net.gX ? ((e = Protocol_1.Aki.Protocol.Egu.create()).a7n = NetInfo_1.NetInfo.LoginTraceId ?? "", e.oHn = NetInfo_1.NetInfo.DeviceId ?? "", e.Tgu = Net.Ioa, e.$9n = NetInfo_1.NetInfo.Token ?? "", e.S2d = NetInfo_1.NetInfo.DisableCrc, e = NetDefine_1.messageDefine[3728].encode(e).finish(), Net.gX.SendTcpMessage(0, 3728, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "获取KCPConv失败,KCP实例不存在")
 }, Net.nvu = () => {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Net", 63, "TCP连接建立失败:", ["TcpPort", NetInfo_1.NetInfo.TcpPort]), Net.Doa(4)
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Net", 63, "TCP连接建立失败:", ["TcpHosts", (0, NetHostInfo_1.formatNetHostInfos)(NetInfo_1.NetInfo.TcpHosts)]), Net.Doa(4)
 };
 //# sourceMappingURL=Net.js.map

@@ -14,7 +14,7 @@ class TsAnimNotifyRoleHoldingHands extends UE.KuroAnimNotify {
         if (e instanceof TsBaseCharacter_1.default) {
             e = e?.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
-            e = e.GetComponent(323);
+            e = e.GetComponent(325);
             this.InvitationAccept && e?.FollowerAccept(), this.StartBinding && e?.InvitationToBinding()
         }
         return !0

@@ -36,15 +36,15 @@ class ActivityFunPlayController extends ActivityControllerBase_1.ActivityControl
         return this.Data = new ActivityFunPlayData_1.ActivityFunPlayData, this.Data
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(29041, this.dsd)
+        Net_1.Net.Register(18301, this.dsd)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29041)
+        Net_1.Net.UnRegister(18301)
     }
     ChallengeAwardRequest(e) {
         var t = new Protocol_1.Aki.Protocol.W$c;
-        t.e8n = e, Net_1.Net.Call(27982, t, e => {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27982) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "领取奖励回包为空")
+        t.e8n = e, Net_1.Net.Call(25348, t, e => {
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25348) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "领取奖励回包为空")
         })
     }
     async RequestEnterChallengeAsync(e) {

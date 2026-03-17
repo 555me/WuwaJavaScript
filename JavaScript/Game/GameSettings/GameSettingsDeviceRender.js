@@ -6,6 +6,7 @@ const puerts_1 = require("puerts"),
     UE = require("ue"),
     Info_1 = require("../../Core/Common/Info"),
     Log_1 = require("../../Core/Common/Log"),
+    MultiTextLang_1 = require("../../Core/Define/ConfigQuery/MultiTextLang"),
     PerformanceLimitByViewName_1 = require("../../Core/Define/ConfigQuery/PerformanceLimitByViewName"),
     MathUtils_1 = require("../../Core/Utils/MathUtils"),
     Platform_1 = require("../../Launcher/Platform/Platform"),
@@ -17,8 +18,7 @@ const puerts_1 = require("puerts"),
     GameSettingsDefine_1 = require("./GameSettingsDefine"),
     GameSettingsDeviceRenderDefine_1 = require("./GameSettingsDeviceRenderDefine"),
     GameSettingsManager_1 = require("./GameSettingsManager"),
-    GameSettingsUtils_1 = require("./GameSettingsUtils"),
-    MultiTextLang_1 = require("../../Core/Define/ConfigQuery/MultiTextLang");
+    GameSettingsUtils_1 = require("./GameSettingsUtils");
 class GameSettingsDeviceRender {
     static get ksc() {
         if (void 0 === this.qsc) {
@@ -57,7 +57,7 @@ class GameSettingsDeviceRender {
         return t ? e === this.UNa : this.UNa.includes(e)
     }
     static InitializeBaseInfo() {
-        this.ANa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetPhysicalGBRam(), this.DeviceVideoGbRam = 0 < UE.KuroStaticLibrary.GetVideoMemoryGB() ? UE.KuroStaticLibrary.GetVideoMemoryGB() + 1 : 0, this.DNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIVendorName(), this.RNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDeviceName(), this.UNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileBaseProfileName(), this.DeviceScore = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileDeviceScore(), this.xNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName(), this.PNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceHardwareLevel(), this.DriverDate = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDriverDate(), this.DriverVersion = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDriverVersion(), this.WindowsVersion = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWindowsVersion(), this.IsSSDDevice = UE.KuroRenderingRuntimeBPPluginBPLibrary.IsSSDDevice(), this.IsAdreno = this.wwm("Adreno", !1), this.IsXuanJie = this.wwm("Xiaomi_O1", !0), this.HU1 = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceModel(), this.Qud = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceMake(), this.CPUFrequency = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUFrequency(), this.CPUCores = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUCores(), this.CPUCoresIncludingHyperthreads = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUCoresIncludingHyperthreads(), this.CPUBrand = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUBrand(), this.IsSupportedAFME = UE.KismetRenderingLibrary.IsSupportedAFME(), this.LowMemoryDeviceMark = UE.KismetSystemLibrary.GetConsoleVariableIntValue("memory.LowMemoryDeviceMark"), UE.KuroFFXFSR3BlueprintLibrary.IsSupported() && (UE.KuroFFXFSR3BlueprintLibrary.DumpAMDGPUInfos(), UE.KuroFFXFSR3BlueprintLibrary.SupportFI()) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, GameSettingsDeviceRender.TempDisableFFXFIWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFinishLoadingState, GameSettingsDeviceRender.RecoverFFXFITempStateWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, GameSettingsDeviceRender.TempDisableFFXFIWhenSeqC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, GameSettingsDeviceRender.RecoverFFXFITempStateFromSeqC)), Info_1.Info.IsMobilePlatform() && !this.IsVulkanRHI() && this.Qud.includes("Xiaomi") && (this.Kud = !0), Platform_1.Platform.IsMobilePlatform() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading 2"), Platform_1.Platform.IsIOSPlatform() ? (this.DeviceType = 32, this.DeviceScore < 150 ? this.DeviceType = 31 : 250 < this.DeviceScore && this.DeviceScore < 360 ? this.DeviceType = 33 : 360 <= this.DeviceScore && (this.DeviceType = 34), UE.KuroStaticLibrary.IsLowMemoryDevice() && (this.DeviceType = 31)) : Platform_1.Platform.IsAndroidPlatform() || 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(GlobalData_1.GlobalData.World) ? ("Android_Low" === this.UNa ? this.DeviceType = 21 : "Android_Mid" === this.UNa ? this.DeviceType = 22 : "Android_High" === this.UNa ? this.DeviceType = 23 : "Android_VeryHigh" === this.UNa ? this.DeviceType = 24 : this.DeviceType = 22, this.IsHuaweiNewPhone() || this.IsMaliNewSocOrXclipseOrPowerVR() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HZBOcclusion 2")) : Platform_1.Platform.IsPs5Platform() ? this.DeviceType = 41 : Platform_1.Platform.IsMacPlatform() ? "Mac_Low" === this.UNa ? this.DeviceType = 11 : "Mac_Mid" === this.UNa || "Mac_High" === this.UNa ? this.DeviceType = 12 : "Mac_VeryHigh" === this.UNa ? (this.DeviceType = 13, this.DeviceScore = 550) : this.DeviceType = 13 : Platform_1.Platform.IsCloudGame() ? this.DeviceType = 51 : "Windows_Lowest" === this.UNa ? this.DeviceType = 11 : "Windows_Low" === this.UNa ? this.DeviceType = 12 : "Windows_Mid" === this.UNa ? this.DeviceType = 13 : "Windows_High" === this.UNa ? this.DeviceType = 14 : "Windows_VeryHigh" === this.UNa ? this.DeviceType = 15 : "Windows_Highest" === this.UNa ? this.DeviceType = 16 : "Windows" === this.UNa ? this.DeviceType = 14 : this.DeviceType = 13, this.iml(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 64, "初始化当前设备基本信息", ["VendorName", this.DNa], ["CPUBrand", this.CPUBrand], ["DeviceName", this.RNa], ["BaseProfileName", this.UNa], ["DriverDate", this.DriverDate], ["DriverVersion", this.DriverVersion], ["PhysicalGBRam", this.ANa], ["VideoGbRam", this.DeviceVideoGbRam], ["DeviceScore", this.DeviceScore], ["RHIName", this.xNa], ["WindowsVersion", this.WindowsVersion], ["IsSSDDevice", this.IsSSDDevice], ["HardwareLevel", this.PNa], ["DeviceType", this.DeviceType], ["QualityRange", this.rml], ["platform", Platform_1.Platform.Type], ["MobileDeviceModel", this.HU1], ["LowMemoryDeviceMark", this.LowMemoryDeviceMark])
+        this.ANa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetPhysicalGBRam(), this.DeviceVideoGbRam = 0 < UE.KuroStaticLibrary.GetVideoMemoryGB() ? UE.KuroStaticLibrary.GetVideoMemoryGB() + 1 : 0, this.DNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIVendorName(), this.RNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDeviceName(), this.UNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileBaseProfileName(), this.DeviceScore = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileDeviceScore(), this.xNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName(), this.PNa = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceHardwareLevel(), this.DriverDate = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDriverDate(), this.DriverVersion = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDriverVersion(), this.AdapterDriverVersion = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAdapterUserDriverVersion(), this.WindowsVersion = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWindowsVersion(), this.IsSSDDevice = UE.KuroRenderingRuntimeBPPluginBPLibrary.IsSSDDevice(), this.IsAdreno = this.wwm("Adreno", !1), this.IsXuanJie = this.wwm("Xiaomi_O1", !0), this.HU1 = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceModel(), this.Qud = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceMake(), this.CPUFrequency = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUFrequency(), this.CPUCores = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUCores(), this.CPUCoresIncludingHyperthreads = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUCoresIncludingHyperthreads(), this.CPUBrand = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUBrand(), this.IsSupportedAFME = UE.KismetRenderingLibrary.IsSupportedAFME(), this.LowMemoryDeviceMark = UE.KismetSystemLibrary.GetConsoleVariableIntValue("memory.LowMemoryDeviceMark"), UE.KuroFFXFSR3BlueprintLibrary.IsSupported() && (UE.KuroFFXFSR3BlueprintLibrary.DumpAMDGPUInfos(), UE.KuroFFXFSR3BlueprintLibrary.SupportFI()) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, GameSettingsDeviceRender.TempDisableFFXFIWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFinishLoadingState, GameSettingsDeviceRender.RecoverFFXFITempStateWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, GameSettingsDeviceRender.TempDisableFFXFIWhenSeqC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, GameSettingsDeviceRender.RecoverFFXFITempStateFromSeqC)), Info_1.Info.IsMobilePlatform() && !this.IsVulkanRHI() && this.Qud.includes("Xiaomi") && (this.Kud = !0), Platform_1.Platform.IsMobilePlatform() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading 2"), Platform_1.Platform.IsIOSPlatform() ? (this.DeviceType = 32, this.DeviceScore < 150 ? this.DeviceType = 31 : 250 < this.DeviceScore && this.DeviceScore < 360 ? this.DeviceType = 33 : 360 <= this.DeviceScore ? this.DeviceType = 34 : 650 <= this.DeviceScore && (this.DeviceType = 35), UE.KuroStaticLibrary.IsLowMemoryDevice() && (this.DeviceType = 31)) : Platform_1.Platform.IsAndroidPlatform() || 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(GlobalData_1.GlobalData.World) ? ("Android_Lowest" === this.UNa ? this.DeviceType = 21 : "Android_Low" === this.UNa ? this.DeviceType = 22 : "Android_Mid" === this.UNa ? this.DeviceType = 23 : "Android_High" === this.UNa ? this.DeviceType = 24 : "Android_VeryHigh" === this.UNa ? this.DeviceType = 25 : this.DeviceType = 22, this.IsHuaweiNewPhone() || this.IsMaliNewSocOrXclipseOrPowerVR() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HZBOcclusion 2")) : Platform_1.Platform.IsPs5Platform() ? this.DeviceType = 41 : Platform_1.Platform.IsMacPlatform() ? "Mac_Low" === this.UNa ? this.DeviceType = 11 : "Mac_Mid" === this.UNa || "Mac_High" === this.UNa ? this.DeviceType = 12 : "Mac_VeryHigh" === this.UNa ? (this.DeviceType = 13, this.DeviceScore = 550) : this.DeviceType = 13 : Platform_1.Platform.IsCloudGame() ? this.DeviceType = 51 : "Windows_Lowest" === this.UNa ? this.DeviceType = 11 : "Windows_Low" === this.UNa ? this.DeviceType = 12 : "Windows_Mid" === this.UNa ? this.DeviceType = 13 : "Windows_High" === this.UNa ? this.DeviceType = 14 : "Windows_VeryHigh" === this.UNa ? this.DeviceType = 15 : "Windows_Highest" === this.UNa ? this.DeviceType = 16 : "Windows" === this.UNa ? this.DeviceType = 14 : this.DeviceType = 13, this.iml(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 64, "初始化当前设备基本信息", ["VendorName", this.DNa], ["CPUBrand", this.CPUBrand], ["DeviceName", this.RNa], ["BaseProfileName", this.UNa], ["DriverDate", this.DriverDate], ["DriverVersion", this.DriverVersion], ["PhysicalGBRam", this.ANa], ["VideoGbRam", this.DeviceVideoGbRam], ["DeviceScore", this.DeviceScore], ["RHIName", this.xNa], ["WindowsVersion", this.WindowsVersion], ["IsSSDDevice", this.IsSSDDevice], ["HardwareLevel", this.PNa], ["DeviceType", this.DeviceType], ["QualityRange", this.rml], ["platform", Platform_1.Platform.Type], ["MobileDeviceModel", this.HU1], ["LowMemoryDeviceMark", this.LowMemoryDeviceMark])
     }
     static Initialize() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AfterGameQualitySettingsManagerInitialize)
@@ -89,6 +89,8 @@ class GameSettingsDeviceRender {
                 GameSettingsManager_1.GameSettingsManager.IsPcHighestDevice() ? this.rml = 5 : this.rml = 4;
                 break;
             case 15:
+            case 25:
+            case 35:
                 this.rml = 4;
                 break;
             case 14:
@@ -137,13 +139,13 @@ class GameSettingsDeviceRender {
         return this.Gsc.clear(), this.Gsc.set(GameSettingsDefine_1.EFunction.HIGHESTFPS, this.GetFrameIndexByList(e.FPS)), this.Gsc.set(GameSettingsDefine_1.EFunction.SHADOWQUALITY, e.ShadowQuality), this.Gsc.set(GameSettingsDefine_1.EFunction.NIAGARAQUALITY, e.FxQuality), this.Gsc.set(GameSettingsDefine_1.EFunction.IMAGEDETAIL, e.ImageDetail), this.Gsc.set(GameSettingsDefine_1.EFunction.ANTIALISING, e.AntiAliasing), this.Gsc.set(GameSettingsDefine_1.EFunction.SCENEAO, e.AO), this.Gsc.set(GameSettingsDefine_1.EFunction.VOLUMEFOG, e.VolumeFog), this.Gsc.set(GameSettingsDefine_1.EFunction.VOLUMELIGHT, e.VolumeLight), this.Gsc.set(GameSettingsDefine_1.EFunction.MOTIONBLUR, e.MotionBlur), this.Gsc.set(GameSettingsDefine_1.EFunction.PCVSYNC, e.VSync), this.Gsc.set(GameSettingsDefine_1.EFunction.MOBILERESOLUTION, e.ScreenPercentage), this.Gsc.set(GameSettingsDefine_1.EFunction.NPCDENSITY, e.NpcDensity), this.Gsc.set(GameSettingsDefine_1.EFunction.VegetationDensity, e.VegetationDensity), this.Gsc.set(GameSettingsDefine_1.EFunction.BLOOM, e.Bloom), this.Gsc.set(GameSettingsDefine_1.EFunction.SUPERRESOLUTION, e.SuperResolution), this.Gsc.set(GameSettingsDefine_1.EFunction.RayTracing, e.Raytracing), this.Gsc.set(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, 0), this.Gsc
     }
     static IsIosAndAndroidHighDevice() {
-        return 23 === this.DeviceType || 24 === this.DeviceType || 33 === this.DeviceType || 34 === this.DeviceType
+        return 23 === this.DeviceType || 24 === this.DeviceType || 25 === this.DeviceType || 33 === this.DeviceType || 34 === this.DeviceType || 35 === this.DeviceType
     }
     static IsAndroidPlatformNotLow() {
-        return 22 === this.DeviceType || 23 === this.DeviceType || 24 === this.DeviceType
+        return 22 === this.DeviceType || 23 === this.DeviceType || 24 === this.DeviceType || 25 === this.DeviceType
     }
     static IsAndroidPlatformScreenBetter() {
-        return 23 === this.DeviceType || 24 === this.DeviceType
+        return 23 === this.DeviceType || 24 === this.DeviceType || 25 === this.DeviceType
     }
     static IsAndroidPlatformScreenBad() {
         return 21 === this.DeviceType || 22 === this.DeviceType
@@ -154,7 +156,7 @@ class GameSettingsDeviceRender {
     static IsIOSPlatformAOValid() {
         return !!Platform_1.Platform.IsIOSPlatform() && 230 <= this.DeviceScore
     }
-    static IsAndroidPlatformLow() {
+    static IsAndroidPlatformLowest() {
         return 21 === this.DeviceType
     }
     static IsAndroidAdreno() {
@@ -191,18 +193,15 @@ class GameSettingsDeviceRender {
         return "NVIDIA" === this.DNa && this.RNa.includes("4060")
     }
     static IsNvidia5060AndAbove() {
-        var e = this.RNa.match(/\bRTX\s*(50\d{2})\b/i);
+        var e = /\bRTX\s*(50\d{2})\b/i.exec(this.RNa);
         return !!e && (e = parseInt(e[1], 10), "NVIDIA" === this.DNa) && 5060 <= e
-    }
-    static IsAMD9000() {
-        var e = this.T$1(this.RNa);
-        return void 0 !== e && MathUtils_1.MathUtils.InRangeArray(e, [9e3, 9999])
     }
     static Is120FrameGPU() {
         return this.DNa ? ("AMD" === this.DNa || "NVIDIA" === this.DNa || "Intel" === this.DNa) && 1300 < this.DeviceScore || "Intel" === this.DNa && 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameQualitySettingsManager尚未初始化"), !1)
     }
     static IsLaptopCPU() {
-        return !!(this.CPUBrand.includes("14900") || this.CPUBrand.includes("14790") || this.CPUBrand.includes("14700") || this.CPUBrand.includes("14650") || this.CPUBrand.includes("14600") || this.CPUBrand.includes("14500") || this.CPUBrand.includes("14490") || this.CPUBrand.includes("14450") || this.CPUBrand.includes("14400") || this.CPUBrand.includes("13980") || this.CPUBrand.includes("13950") || this.CPUBrand.includes("13905") || this.CPUBrand.includes("13900") || this.CPUBrand.includes("13800") || this.CPUBrand.includes("13790") || this.CPUBrand.includes("13705") || this.CPUBrand.includes("13700") || this.CPUBrand.includes("13650") || this.CPUBrand.includes("13620") || this.CPUBrand.includes("13600") || this.CPUBrand.includes("13500") || this.CPUBrand.includes("13490") || this.CPUBrand.includes("13450") || this.CPUBrand.includes("13400") || this.CPUBrand.includes("12950") || this.CPUBrand.includes("12900") || this.CPUBrand.includes("12850") || this.CPUBrand.includes("12800") || this.CPUBrand.includes("12700") || this.CPUBrand.includes("12650") || this.CPUBrand.includes("12600") || this.CPUBrand.includes("12500") || this.CPUBrand.includes("11980") || this.CPUBrand.includes("11950") || this.CPUBrand.includes("11900") || this.CPUBrand.includes("11850") || this.CPUBrand.includes("11800") || this.CPUBrand.includes("11700") || this.CPUBrand.includes("10980") || this.CPUBrand.includes("10940") || this.CPUBrand.includes("10920") || this.CPUBrand.includes("10900") || this.CPUBrand.includes("10885") || this.CPUBrand.includes("10875") || this.CPUBrand.includes("10870") || this.CPUBrand.includes("10850") || this.CPUBrand.includes("10700") || this.CPUBrand.includes("9980") || this.CPUBrand.includes("9940") || this.CPUBrand.includes("9920") || this.CPUBrand.includes("9900") || this.CPUBrand.includes("9880") || this.CPUBrand.includes("9820") || this.CPUBrand.includes("9800") || this.CPUBrand.includes("9-7900") || this.CPUBrand.includes("7-7820") || this.CPUBrand.includes("7-6900") || this.CPUBrand.includes("9-185") || this.CPUBrand.includes("7-165") || this.CPUBrand.includes("7-155") || this.CPUBrand.includes("5-135") || this.CPUBrand.includes("5-125") || this.CPUBrand.includes("9-3495") || this.CPUBrand.includes("9-3475") || this.CPUBrand.includes("7-3465") || this.CPUBrand.includes("7-3455") || this.CPUBrand.includes("7-3445") || this.CPUBrand.includes("5-3435") || this.CPUBrand.includes("5-3425") || this.CPUBrand.includes("7-1270") || this.CPUBrand.includes("7-1260") || this.CPUBrand.includes("5-1250") || this.CPUBrand.includes("5-1240") || this.CPUBrand.includes("9700") || this.CPUBrand.includes("9600") || this.CPUBrand.includes("8945") || this.CPUBrand.includes("8845") || this.CPUBrand.includes("8840") || this.CPUBrand.includes("8700") || this.CPUBrand.includes("7980") || this.CPUBrand.includes("7970") || this.CPUBrand.includes("7960") || this.CPUBrand.includes("7950") || this.CPUBrand.includes("7945") || this.CPUBrand.includes("7940") || this.CPUBrand.includes("7900") || this.CPUBrand.includes("7845") || this.CPUBrand.includes("7840") || this.CPUBrand.includes("7800") || this.CPUBrand.includes("7745") || this.CPUBrand.includes("7735") || this.CPUBrand.includes("7700") || this.CPUBrand.includes("6980") || this.CPUBrand.includes("6900") || this.CPUBrand.includes("6800") || this.CPUBrand.includes("5980") || this.CPUBrand.includes("5975") || this.CPUBrand.includes("5965") || this.CPUBrand.includes("5955") || this.CPUBrand.includes("5950") || this.CPUBrand.includes("5945") || this.CPUBrand.includes("5900") || this.CPUBrand.includes("5800") || this.CPUBrand.includes("5700") || this.CPUBrand.includes("4900") || this.CPUBrand.includes("4800") || this.CPUBrand.includes("4700") || this.CPUBrand.includes("3975") || this.CPUBrand.includes("3970") || this.CPUBrand.includes("3960") || this.CPUBrand.includes("3955") || this.CPUBrand.includes("3950") || this.CPUBrand.includes("3945") || this.CPUBrand.includes("3900") || this.CPUBrand.includes("3800") || this.CPUBrand.includes("3700") || this.CPUBrand.includes("2950") || this.CPUBrand.includes("2920") || this.CPUBrand.includes("2700") || this.CPUBrand.includes("1950") || this.CPUBrand.includes("1920") || this.CPUBrand.includes("1900") || this.CPUBrand.includes("1800") || this.CPUBrand.includes("1700") || this.CPUBrand.includes("Intel(R) Core(TM) i5-11600K") || this.CPUBrand.includes("Intel(R) Core(TM) i5-12490F") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 9 28") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 9 27") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 7 26") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 7 25") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 5 24") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 5 23") || this.CPUBrand.includes("AMD Ryzen 5 9") || this.CPUBrand.includes("AMD Ryzen 7 9") || this.CPUBrand.includes("AMD Ryzen 9 9") || this.CPUBrand.includes("AMD Ryzen 5 8600") || this.CPUBrand.includes("AMD Ryzen 7 7435H"))
+        var e, t = this.CPUBrand.toUpperCase();
+        return t.includes("INTEL") ? (e = /\b\d+(K|F|KF|T)\b/, /\b\d+(HX|HK|H|P|U|Y|G1|G2|G3|G4|G5|G6|G7)\b/.test(t) && !e.test(t)) : !!t.includes("AMD") && (e = /\b(H|HS|HX|U)\b/, /\b\d+(H|HS|HX|U)\b/.test(t) || e.test(t))
     }
     static IsNvidiaLaptopGPU() {
         return "NVIDIA" === this.DNa && this.RNa.includes("Laptop")
@@ -226,7 +225,7 @@ class GameSettingsDeviceRender {
         return 280 <= this.DeviceScore
     }
     static IsAndroidHighResolutionDevice() {
-        return 23 === this.DeviceType || 24 === this.DeviceType
+        return 23 === this.DeviceType || 24 === this.DeviceType || 25 === this.DeviceType
     }
     static IsMetalFxDevice() {
         return UE.KuroRenderingRuntimeBPPluginBPLibrary.IsSupportsMetalFx()
@@ -329,18 +328,18 @@ class GameSettingsDeviceRender {
                     break
                 } s = s && !i
         } else {
-            var h = UE.KismetSystemLibrary.GetVulkanAllowedModels(),
-                o = UE.KismetSystemLibrary.GetVulkanBlockedModels(),
+            var o = UE.KismetSystemLibrary.GetVulkanAllowedModels(),
+                h = UE.KismetSystemLibrary.GetVulkanBlockedModels(),
                 c = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceModel();
             if (0 !== c.length) {
                 let t = !1;
-                for (let e = 0; e < h.Num(); ++e)
-                    if (h.Get(e).includes(c)) {
+                for (let e = 0; e < o.Num(); ++e)
+                    if (o.Get(e).includes(c)) {
                         t = !0;
                         break
                     } let i = !1;
-                for (let e = 0; e < o.Num(); ++e)
-                    if (o.Get(e).includes(c)) {
+                for (let e = 0; e < h.Num(); ++e)
+                    if (h.Get(e).includes(c)) {
                         i = !0;
                         break
                     } s = t && !i
@@ -399,7 +398,7 @@ class GameSettingsDeviceRender {
         return this.jve
     }
     static GetMobileResolutionByIndex(e) {
-        return (1 === Info_1.Info.PlatformType ? [70, 80, 85, 100] : this.IsAndroidPlatformLow() ? [60, 80, 85, 90] : this.IsAndroidHighestResolutionDevice() ? [66, 75, 83, 100] : [80, 90, 100, 100])[e]
+        return (1 === Info_1.Info.PlatformType ? [70, 80, 85, 100] : this.IsAndroidPlatformLowest() ? [60, 80, 85, 90] : this.IsAndroidHighestResolutionDevice() ? [66, 75, 83, 100] : [80, 90, 100, 100])[e]
     }
     static GetFrameIndexByList(e) {
         return 1 === Info_1.Info.PlatformType ? GameSettingsDeviceRenderDefine_1.frameRateListIos.includes(e) ? GameSettingsDeviceRenderDefine_1.frameRateListIos.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "[ios]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRenderDefine_1.frameRateListIos]), 0) : 2 === Info_1.Info.PlatformType ? GameSettingsDeviceRender.eMe.includes(e) ? GameSettingsDeviceRender.eMe.indexOf(e) : 40 <= e && e <= 45 && GameSettingsDeviceRender.eMe.includes(40) ? GameSettingsDeviceRender.eMe.indexOf(40) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "[android]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRender.eMe]), 0) : GameSettingsDeviceRenderDefine_1.frameRateListPc.includes(e) ? GameSettingsDeviceRenderDefine_1.frameRateListPc.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "[pc]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRender.eMe]), 0)
@@ -417,7 +416,11 @@ class GameSettingsDeviceRender {
         return GameSettingsDeviceRenderDefine_1.frameRateListPc[t]
     }
     static ApplyDLSSG(e) {
-        0 === e ? (this.ApplyFrameRate(this.BNa), UE.StreamlineLibraryDLSSG.SetDLSSGMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "EnableDLSSG 0")) : this.Xn_ && (this.ApplyFrameRate(0), this.IsRTX50() ? 1 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(17) : 2 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(23) : 3 === e && UE.StreamlineLibraryDLSSG.SetDLSSGMode(31) : UE.StreamlineLibraryDLSSG.SetDLSSGMode(251), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 47, "EnableDLSSG", ["Mode", this.GAd])
+        try {
+            0 === e ? (this.ApplyFrameRate(this.BNa), UE.StreamlineLibraryDLSSG.SetDLSSGMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "EnableDLSSG 0")) : this.Xn_ && (this.ApplyFrameRate(0), this.IsRTX50() ? 1 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(17) : 2 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(23) : 3 === e && UE.StreamlineLibraryDLSSG.SetDLSSGMode(31) : UE.StreamlineLibraryDLSSG.SetDLSSGMode(251), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 47, "EnableDLSSG", ["Mode", this.GAd])
+        } catch (e) {
+            e instanceof Error ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 47, "Module Streamline not found", ["error", e.message]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 47, "Module Streamline not found", ["error", "Unknown"])
+        }
     }
     static EnableDLSSG(e) {
         this.Xn_ = 0 !== e, 0 === (this.GAd = e) ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 3"))
@@ -496,8 +499,8 @@ class GameSettingsDeviceRender {
                 for (let e = 0; e < s.Num(); e++) a.push(s.Get(e));
                 a.sort((e, t) => e - t);
                 var r = a.find(e => e >= t);
-                t = void 0 !== r ? r : a[a.length - 1]
-            } this.Kud && (t = 60);
+                t = void 0 !== r ? Math.min(r, t) : a[a.length - 1], this.Nxu && 0 < t && (i = t / 2)
+            } this.Kud && (t = 60, Info_1.Info.IsMobilePlatform()) && this.Nxu && (i = 30);
         r = UE.GameUserSettings.GetGameUserSettings();
         r.SetFrameRateLimit(i), Info_1.Info.IsAndroidPlatform() && r.SetFramePace(t), r.ApplySettings(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFrameRate", ["InputFrameRate", e]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFrameRate", ["RealFrameRate", i]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFrameRate", ["FinalFrameRate", t]), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(801, i.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SettingFrameRateChanged, t)
     }
@@ -595,24 +598,24 @@ class GameSettingsDeviceRender {
         var e = this.CPUBrand.toLowerCase();
         let t = !0;
         if (e.includes("intel")) {
-            var i = this.CPUBrand.match(/i([0-9])-([0-9]{4,5})/i);
+            var i = /i([0-9])-([0-9]{4,5})/i.exec(this.CPUBrand);
             if (i) {
                 var s = parseInt(i[1], 10),
                     i = i[2];
                 let e = 0;
                 e = 4 === i.length ? parseInt(i[0], 10) : parseInt(i.slice(0, 2), 10), (s < 5 || e < 9) && (t = !1)
             }
-        } else e.includes("amd") && (i = this.CPUBrand.match(/ryzen\s+[3579]\s+([0-9]{4})/i)) && parseInt(i[1], 10) < 2700 && (t = !1);
+        } else e.includes("amd") && (i = /ryzen\s+[3579]\s+([0-9]{4})/i.exec(this.CPUBrand)) && parseInt(i[1], 10) < 2700 && (t = !1);
         return [this.CPUBrand, !t]
     }
     static GetGPUInformation() {
         var e, t = this.RNa.toLowerCase();
         let i = !0;
-        return t.includes("nvidia") || t.includes("geforce") ? (e = this.RNa.match(/gtx\s*(\d{3,4})/i)) && parseInt(e[1], 10) < 1060 && (i = !1) : (t.includes("amd") || t.includes("radeon")) && (e = this.RNa.match(/rx\s*(\d{3,4})/i)) && parseInt(e[1], 10) < 570 && (i = !1), 11 === this.DeviceType && (i = !1), [this.RNa, !i]
+        return t.includes("nvidia") || t.includes("geforce") ? (e = /gtx\s*(\d{3,4})/i.exec(this.RNa)) && parseInt(e[1], 10) < 1060 && (i = !1) : (t.includes("amd") || t.includes("radeon")) && (e = /rx\s*(\d{3,4})/i.exec(this.RNa)) && parseInt(e[1], 10) < 570 && (i = !1), 11 === this.DeviceType && (i = !1), [this.RNa, !i]
     }
     static GetGraphicDriverVersion() {
         var e = this.IsDriverNeedUpdate();
-        return [this.DriverVersion, e]
+        return [this.AdapterDriverVersion, e]
     }
     static GetGraphicAPI() {
         let e = this.xNa;
@@ -638,5 +641,5 @@ class GameSettingsDeviceRender {
     static IsAutoExposureOn() {
         return 1 === UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.AutoExposure")
     }
-}(exports.GameSettingsDeviceRender = GameSettingsDeviceRender).qsc = void 0, GameSettingsDeviceRender.Osc = void 0, GameSettingsDeviceRender.ANa = 0, GameSettingsDeviceRender.DeviceVideoGbRam = 0, GameSettingsDeviceRender.CPUFrequency = 0, GameSettingsDeviceRender.CPUCores = 0, GameSettingsDeviceRender.CPUCoresIncludingHyperthreads = 0, GameSettingsDeviceRender.CPUBrand = "", GameSettingsDeviceRender.IsSupportedAFME = !1, GameSettingsDeviceRender.DriverDate = "Unknown", GameSettingsDeviceRender.DriverVersion = "Unknown", GameSettingsDeviceRender.WindowsVersion = "Unknown", GameSettingsDeviceRender.IsSSDDevice = !1, GameSettingsDeviceRender.IsAdreno = !1, GameSettingsDeviceRender.IsXuanJie = !1, GameSettingsDeviceRender.HU1 = "", GameSettingsDeviceRender.DNa = "", GameSettingsDeviceRender.RNa = "", GameSettingsDeviceRender.UNa = "", GameSettingsDeviceRender.DeviceScore = 0, GameSettingsDeviceRender.LowMemoryDeviceMark = 0, GameSettingsDeviceRender.Qud = "", GameSettingsDeviceRender.Kud = !1, GameSettingsDeviceRender.xNa = "", GameSettingsDeviceRender.PNa = 0, GameSettingsDeviceRender.DeviceType = 14, GameSettingsDeviceRender.rml = 1, GameSettingsDeviceRender.dMe = !0, GameSettingsDeviceRender.jve = void 0, GameSettingsDeviceRender.Vve = void 0, GameSettingsDeviceRender.yve = 0, GameSettingsDeviceRender.BNa = 0, GameSettingsDeviceRender.Xn_ = !1, GameSettingsDeviceRender.GAd = 0, GameSettingsDeviceRender.NQ1 = !1, GameSettingsDeviceRender.Nxu = !1, GameSettingsDeviceRender.bNa = -0, GameSettingsDeviceRender.Tve = new Set, GameSettingsDeviceRender.PerformanceLimitRunning = new Map, GameSettingsDeviceRender.InCacheSceneColorMode = 0, GameSettingsDeviceRender.Lwm = void 0, GameSettingsDeviceRender.Gsc = new Map, GameSettingsDeviceRender.cZ_ = new Map, GameSettingsDeviceRender.VQ1 = new Map, GameSettingsDeviceRender.bWd = 0, GameSettingsDeviceRender.RWd = 0, GameSettingsDeviceRender.wWd = new Map;
+}(exports.GameSettingsDeviceRender = GameSettingsDeviceRender).qsc = void 0, GameSettingsDeviceRender.Osc = void 0, GameSettingsDeviceRender.ANa = 0, GameSettingsDeviceRender.DeviceVideoGbRam = 0, GameSettingsDeviceRender.CPUFrequency = 0, GameSettingsDeviceRender.CPUCores = 0, GameSettingsDeviceRender.CPUCoresIncludingHyperthreads = 0, GameSettingsDeviceRender.CPUBrand = "", GameSettingsDeviceRender.IsSupportedAFME = !1, GameSettingsDeviceRender.DriverDate = "Unknown", GameSettingsDeviceRender.DriverVersion = "Unknown", GameSettingsDeviceRender.AdapterDriverVersion = "Unknown", GameSettingsDeviceRender.WindowsVersion = "Unknown", GameSettingsDeviceRender.IsSSDDevice = !1, GameSettingsDeviceRender.IsAdreno = !1, GameSettingsDeviceRender.IsXuanJie = !1, GameSettingsDeviceRender.HU1 = "", GameSettingsDeviceRender.DNa = "", GameSettingsDeviceRender.RNa = "", GameSettingsDeviceRender.UNa = "", GameSettingsDeviceRender.DeviceScore = 0, GameSettingsDeviceRender.LowMemoryDeviceMark = 0, GameSettingsDeviceRender.Qud = "", GameSettingsDeviceRender.Kud = !1, GameSettingsDeviceRender.xNa = "", GameSettingsDeviceRender.PNa = 0, GameSettingsDeviceRender.DeviceType = 14, GameSettingsDeviceRender.rml = 1, GameSettingsDeviceRender.dMe = !0, GameSettingsDeviceRender.jve = void 0, GameSettingsDeviceRender.Vve = void 0, GameSettingsDeviceRender.yve = 0, GameSettingsDeviceRender.BNa = 0, GameSettingsDeviceRender.Xn_ = !1, GameSettingsDeviceRender.GAd = 0, GameSettingsDeviceRender.NQ1 = !1, GameSettingsDeviceRender.Nxu = !1, GameSettingsDeviceRender.bNa = -0, GameSettingsDeviceRender.Tve = new Set, GameSettingsDeviceRender.PerformanceLimitRunning = new Map, GameSettingsDeviceRender.InCacheSceneColorMode = 0, GameSettingsDeviceRender.Lwm = void 0, GameSettingsDeviceRender.Gsc = new Map, GameSettingsDeviceRender.cZ_ = new Map, GameSettingsDeviceRender.VQ1 = new Map, GameSettingsDeviceRender.bWd = 0, GameSettingsDeviceRender.RWd = 0, GameSettingsDeviceRender.wWd = new Map;
 //# sourceMappingURL=GameSettingsDeviceRender.js.map

@@ -13,6 +13,8 @@ const CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
     TimeUtil_1 = require("../../Common/TimeUtil"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../Manager/ModelManager"),
+    ServerStorageUtil_1 = require("../../ServerStorage/ServerStorageUtil"),
     UiManager_1 = require("../../Ui/UiManager"),
     EditBattleTeamController_1 = require("../EditBattleTeam/EditBattleTeamController"),
     TowerData_1 = require("./TowerData");
@@ -30,161 +32,161 @@ class TowerModel extends ModelBase_1.ModelBase {
     FGt() {
         this.YLo(TowerData_1.LOW_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.HIGH_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.VARIATION_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.OVERLOCK_RISK_DIFFICULTY, void 0)
     }
-    RefreshTowerInfo(t) {
-        this.TowerBeginTime = t.cps, this.TowerEndTime = t.dps, this.MaxUnlockDifficulty = t.wGs, this.QuickPassId = t.qod, this.CurrentSeason !== t.EGs && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID), this.CurrentSeason = t.EGs, this.FGt(), this.DataSeason = t.yGs, this.RefreshTowerInfoByDifficulty(t.IGs)
+    RefreshTowerInfo(e) {
+        this.TowerBeginTime = e.cps, this.TowerEndTime = e.dps, this.MaxUnlockDifficulty = e.wGs, this.QuickPassId = e.qod, this.CurrentSeason !== e.EGs && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID), this.CurrentSeason = e.EGs, this.FGt(), this.DataSeason = e.yGs, this.RefreshTowerInfoByDifficulty(e.IGs), this.opC()
     }
-    RefreshTowerInfoByFloor(t) {
-        for (const e of t) this.JLo(e)
+    RefreshTowerInfoByFloor(e) {
+        for (const t of e) this.JLo(t)
     }
-    RefreshTowerInfoByDifficulty(t) {
-        for (const e of t) this.YLo(e.ljn, e.I9n), this.zLo(e.TGs), this.XLo.set(e.ljn, e.LGs)
+    RefreshTowerInfoByDifficulty(e) {
+        for (const t of e) this.YLo(t.ljn, t.I9n), this.zLo(t.TGs), this.XLo.set(t.ljn, t.LGs)
     }
     DeleteVariationTowerInfo() {
-        for (var [t, e] of this.jLo) e.Difficulties === TowerData_1.VARIATION_RISK_DIFFICULTY && this.jLo.delete(t);
+        for (var [e, t] of this.jLo) t.Difficulties === TowerData_1.VARIATION_RISK_DIFFICULTY && this.jLo.delete(e);
         this.QLo.delete(TowerData_1.VARIATION_RISK_DIFFICULTY), this.XLo.set(TowerData_1.VARIATION_RISK_DIFFICULTY, 0);
         for (var [, r] of this.RoleDifficultyFormationMap) r.set(TowerData_1.VARIATION_RISK_DIFFICULTY, 0)
     }
-    GetFloorStars(t) {
-        return this.jLo.get(t)?.Star
+    GetFloorStars(e) {
+        return this.jLo.get(e)?.Star
     }
-    GetFloorStarsIndex(t) {
-        return this.jLo.get(t)?.StarIndex
+    GetFloorStarsIndex(e) {
+        return this.jLo.get(e)?.StarIndex
     }
-    GetAreaStars(t, e, r = !1) {
+    GetAreaStars(e, t, r = !1) {
         let i = 0;
         if (r)
-            for (var [, o] of this.WLo) o.Difficulties === t && o.Area === e && (i += o.Star);
+            for (var [, o] of this.WLo) o.Difficulties === e && o.Area === t && (i += o.Star);
         else
-            for (var [, a] of this.jLo) a.Difficulties === t && a.Area === e && (i += a.Star);
+            for (var [, a] of this.jLo) a.Difficulties === e && a.Area === t && (i += a.Star);
         return i
     }
-    GetDifficultyMaxStars(t, e = !1) {
+    GetDifficultyMaxStars(e, t = !1) {
         let r = void 0;
-        return (r = e ? this.$Lo?.get(t) : this.XLo.get(t)) ?? 0
+        return (r = t ? this.$Lo?.get(e) : this.XLo.get(e)) ?? 0
     }
-    GetDifficultyStars(t) {
-        let e = 0;
-        for (var [, r] of this.jLo) r.Difficulties === t && (e += r.Star);
-        return e
+    GetDifficultyStars(e) {
+        let t = 0;
+        for (var [, r] of this.jLo) r.Difficulties === e && (t += r.Star);
+        return t
     }
-    GetAreaAllStars(t, e) {
-        return exports.FLOOR_STAR * ConfigManager_1.ConfigManager.TowerClimbConfig.GetAreaFloorNumber(this.CurrentSeason, t, e)
+    GetAreaAllStars(e, t) {
+        return exports.FLOOR_STAR * ConfigManager_1.ConfigManager.TowerClimbConfig.GetAreaFloorNumber(this.CurrentSeason, e, t)
     }
-    GetDifficultyAllStars(t, e = !1) {
-        return exports.FLOOR_STAR * ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyFloorNumber(e ? this.KLo : this.CurrentSeason, t)
+    GetDifficultyAllStars(e, t = !1) {
+        return exports.FLOOR_STAR * ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyFloorNumber(t ? this.KLo : this.CurrentSeason, e)
     }
-    GetDifficultyReward(t) {
-        t = this.QLo.get(t);
-        if (t) return t
+    GetDifficultyReward(e) {
+        e = this.QLo.get(e);
+        if (e) return e
     }
-    GetHaveChallengeFloor(t) {
-        return !!this.jLo.get(t)
+    GetHaveChallengeFloor(e) {
+        return !!this.jLo.get(e)
     }
-    GetHaveChallengeFloorAndFormation(t) {
-        t = this.jLo.get(t);
-        return !(!t || !t.Formation || 0 === t.Formation.length)
+    GetHaveChallengeFloorAndFormation(e) {
+        e = this.jLo.get(e);
+        return !(!e || !e.Formation || 0 === e.Formation.length)
     }
-    GetFloorData(t) {
-        return this.jLo.get(t)
+    GetFloorData(e) {
+        return this.jLo.get(e)
     }
-    YLo(t, e) {
-        var r = this.GetDifficultyReward(t);
+    YLo(e, t) {
+        var r = this.GetDifficultyReward(e);
         if (r)
-            for (const n of r) n.IsReceived = e?.includes(n.Index);
+            for (const n of r) n.IsReceived = t?.includes(n.Index);
         else {
             var r = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerSeason(this.CurrentSeason),
-                i = ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyReward(t, r?.RewardGroup ?? 0),
+                i = ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyReward(e, r?.RewardGroup ?? 0),
                 o = i.length,
                 a = [];
-            for (let t = 0; t < o; t++) {
-                var s = i[t],
-                    s = new TowerData_1.TowerReward(s.Item1, s.Item2, t);
-                s.IsReceived = e?.includes(t), a.push(s)
+            for (let e = 0; e < o; e++) {
+                var s = i[e],
+                    s = new TowerData_1.TowerReward(s.Item1, s.Item2, e);
+                s.IsReceived = t?.includes(e), a.push(s)
             }
-            this.QLo.set(t, a)
+            this.QLo.set(e, a)
         }
     }
-    zLo(t) {
-        for (const e of t)
-            for (const r of e.DGs) this.JLo(r)
+    zLo(e) {
+        for (const t of e)
+            for (const r of t.DGs) this.JLo(r)
     }
-    JLo(t) {
-        let e = this.jLo.get(t.hjn);
-        if (e) {
-            e.Star = t.rxs, e.StarIndex = t.AGs, e.IsQuickPass = t.zWc;
-            for (const r of e.Formation) this.ReduceRoleFormationCost(r.Q6n, e.Difficulties, e.Cost);
-            e.Formation = t.ajn
-        } else e = new TowerData_1.TowerFloorInfo(t.hjn, t.rxs, t.ajn, t.AGs, t.zWc), this.jLo.set(t.hjn, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRecordUpdate, t.hjn, e.Difficulties);
-        for (const i of e.Formation) this.ZLo(i.Q6n, e.Difficulties, e.Cost)
+    JLo(e) {
+        let t = this.jLo.get(e.hjn);
+        if (t) {
+            t.Star = e.rxs, t.StarIndex = e.AGs, t.IsQuickPass = e.zWc;
+            for (const r of t.Formation) this.ReduceRoleFormationCost(r.Q6n, t.Difficulties, t.Cost);
+            t.Formation = e.ajn
+        } else t = new TowerData_1.TowerFloorInfo(e.hjn, e.rxs, e.ajn, e.AGs, e.zWc), this.jLo.set(e.hjn, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRecordUpdate, e.hjn, t.Difficulties);
+        for (const i of t.Formation) this.ZLo(i.Q6n, t.Difficulties, t.Cost)
     }
-    ZLo(t, e, r) {
-        let i = this.RoleDifficultyFormationMap.get(t);
+    ZLo(e, t, r) {
+        let i = this.RoleDifficultyFormationMap.get(e);
         var o;
-        i ? (o = i.get(e)) ? (o += r, i.set(e, o)) : i.set(e, r) : (i = new Map).set(e, r), this.RoleDifficultyFormationMap.set(t, i)
+        i ? (o = i.get(t)) ? (o += r, i.set(t, o)) : i.set(t, r) : (i = new Map).set(t, r), this.RoleDifficultyFormationMap.set(e, i)
     }
-    ReduceRoleFormationCost(t, e, r) {
-        var i, t = this.RoleDifficultyFormationMap.get(t);
-        t && (i = t.get(e)) && t.set(e, i -= r)
+    ReduceRoleFormationCost(e, t, r) {
+        var i, e = this.RoleDifficultyFormationMap.get(e);
+        e && (i = e.get(t)) && e.set(t, i -= r)
     }
-    GetDifficultyProgress(t) {
-        t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllFloor(this.CurrentSeason, t);
-        let e = 0;
-        for (const r of t) void 0 !== this.jLo.get(r) && e++;
-        return [e, t.length]
+    GetDifficultyProgress(e) {
+        e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllFloor(this.CurrentSeason, e);
+        let t = 0;
+        for (const r of e) void 0 !== this.jLo.get(r) && t++;
+        return [t, e.length]
     }
-    GetDifficultyIsClear(t) {
-        if (!(this.MaxUnlockDifficulty > t))
-            for (const e of ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllFloor(this.CurrentSeason, t))
-                if (!this.jLo.get(e)) return !1;
+    GetDifficultyIsClear(e) {
+        if (!(this.MaxUnlockDifficulty > e))
+            for (const t of ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllFloor(this.CurrentSeason, e))
+                if (!this.jLo.get(t)) return !1;
         return !0
     }
     GetMaxDifficulty() {
         return this.GetDifficultyIsClear(TowerData_1.LOW_RISK_DIFFICULTY) ? this.GetDifficultyIsClear(TowerData_1.HIGH_RISK_DIFFICULTY) ? 1 !== this.GetDifficultyRewardProgress(TowerData_1.VARIATION_RISK_DIFFICULTY) || 1 === this.GetDifficultyRewardProgress(TowerData_1.OVERLOCK_RISK_DIFFICULTY) ? TowerData_1.VARIATION_RISK_DIFFICULTY : TowerData_1.OVERLOCK_RISK_DIFFICULTY : TowerData_1.HIGH_RISK_DIFFICULTY : TowerData_1.LOW_RISK_DIFFICULTY
     }
-    GetDifficultyAllAreaFirstFloor(t, e = !1) {
-        return ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllAreaFirstFloor(e ? this.KLo : this.CurrentSeason, t)
+    GetDifficultyAllAreaFirstFloor(e, t = !1) {
+        return ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllAreaFirstFloor(t ? this.KLo : this.CurrentSeason, e)
     }
-    GetDifficultyAreaAllFloor(t, e) {
-        return ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAreaAllFloor(this.CurrentSeason, t, e)
+    GetDifficultyAreaAllFloor(e, t) {
+        return ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAreaAllFloor(this.CurrentSeason, e, t)
     }
-    GetDifficultyAllFloor(t) {
-        return ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllFloor(this.CurrentSeason, t)
+    GetDifficultyAllFloor(e) {
+        return ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllFloor(this.CurrentSeason, e)
     }
-    GetFloorIsUnlock(t) {
-        return !!this.GetHaveChallengeFloor(t) || !(t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetLastFloorInArea(t)) || this.GetHaveChallengeFloor(t)
+    GetFloorIsUnlock(e) {
+        return !!this.GetHaveChallengeFloor(e) || !(e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetLastFloorInArea(e)) || this.GetHaveChallengeFloor(e)
     }
-    GetRoleRemainCost(t, e) {
-        var t = this.RoleDifficultyFormationMap.get(t);
-        return (t = t && t.get(e)) ? this.HLo - t : this.HLo
+    GetRoleRemainCost(e, t) {
+        var e = this.RoleDifficultyFormationMap.get(e);
+        return (e = e && e.get(t)) ? this.HLo - e : this.HLo
     }
-    GetFloorIncludeRole(t, e) {
-        e = this.jLo.get(e);
-        if (e)
-            for (const r of e.Formation)
-                if (r.Q6n === t) return !0;
+    GetFloorIncludeRole(e, t) {
+        t = this.jLo.get(t);
+        if (t)
+            for (const r of t.Formation)
+                if (r.Q6n === e) return !0;
         return !1
     }
-    OpenTowerFormationView(t) {
-        this.CurrentSelectFloor = t;
-        t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(t);
-        EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(t.InstanceId)
+    OpenTowerFormationView(e) {
+        this.CurrentSelectFloor = e;
+        e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e);
+        EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(e.InstanceId)
     }
     IsOpenFloorFormation() {
         return -1 !== this.CurrentSelectFloor
     }
     GetCurrentFloorName() {
-        var t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("TowerAreaFloor"),
-            t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t),
-            e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.CurrentTowerId),
-            r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.AreaName);
-        return t.replace("{0}", r).replace("{1}", "" + e.Floor)
+        var e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("TowerAreaFloor"),
+            e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e),
+            t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.CurrentTowerId),
+            r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.AreaName);
+        return e.replace("{0}", r).replace("{1}", "" + t.Floor)
     }
-    GetFloorFormation(t) {
-        var e = [],
-            t = this.jLo.get(t);
-        if (t && t.Formation)
-            for (const r of t.Formation) e.push(r.Q6n);
-        return e
+    GetFloorFormation(e) {
+        var t = [],
+            e = this.jLo.get(e);
+        if (e && e.Formation)
+            for (const r of e.Formation) t.push(r.Q6n);
+        return t
     }
     SaveNeedOpenConfirmView() {
         this.NeedOpenConfirmViewTowerId = this.CurrentTowerId, this.NeedOpenConfirmView = !0
@@ -205,64 +207,89 @@ class TowerModel extends ModelBase_1.ModelBase {
         return -1 !== this.CurrentTowerId
     }
     GetSeasonCountDownData() {
-        let t = MathUtils_1.MathUtils.LongToNumber(this.TowerEndTime) - TimeUtil_1.TimeUtil.GetServerTime();
-        var e = (t = t <= 1 ? 1 : t) >= CommonDefine_1.SECOND_PER_DAY ? 3 : t >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
-            r = t >= CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
-        return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e, r)
+        let e = MathUtils_1.MathUtils.LongToNumber(this.TowerEndTime) - TimeUtil_1.TimeUtil.GetServerTime();
+        var t = (e = e <= 1 ? 1 : e) >= CommonDefine_1.SECOND_PER_DAY ? 3 : e >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
+            r = e >= CommonDefine_1.SECOND_PER_DAY ? 2 : e >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
+        return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, t, r)
     }
     CanGetReward() {
-        var t = this.GetDifficultyReward(this.CurrentSelectDifficulties);
-        if (t) {
-            var e = this.GetDifficultyMaxStars(this.CurrentSelectDifficulties);
-            for (const r of t)
-                if (e >= r.Target && !r.IsReceived) return !0
+        var e = this.GetDifficultyReward(this.CurrentSelectDifficulties);
+        if (e) {
+            var t = this.GetDifficultyMaxStars(this.CurrentSelectDifficulties);
+            for (const r of e)
+                if (t >= r.Target && !r.IsReceived) return !0
         }
         return !1
     }
-    CanGetRewardByDifficulties(t) {
-        var e = this.GetDifficultyReward(t);
-        if (e) {
-            var r = this.GetDifficultyMaxStars(t);
-            for (const i of e)
+    CanGetRewardByDifficulties(e) {
+        var t = this.GetDifficultyReward(e);
+        if (t) {
+            var r = this.GetDifficultyMaxStars(e);
+            for (const i of t)
                 if (r >= i.Target && !i.IsReceived) return !0
         }
         return !1
     }
     CanGetRewardAllDifficulties() {
-        for (let t = TowerData_1.LOW_RISK_DIFFICULTY; t <= TowerData_1.VARIATION_RISK_DIFFICULTY; t++) {
-            var e = this.GetDifficultyReward(t),
-                r = this.GetDifficultyMaxStars(t);
-            if (e)
-                for (const i of e)
+        for (let e = TowerData_1.LOW_RISK_DIFFICULTY; e <= TowerData_1.VARIATION_RISK_DIFFICULTY; e++) {
+            var t = this.GetDifficultyReward(e),
+                r = this.GetDifficultyMaxStars(e);
+            if (t)
+                for (const i of t)
                     if (r >= i.Target && !i.IsReceived) return !0
         }
         return !1
     }
-    IsRewardAllFinished(t = this.CurrentSelectDifficulties) {
-        t = this.GetDifficultyReward(t);
-        if (t)
-            for (const e of t)
-                if (!e.IsReceived) return !1;
+    IsRewardAllFinished(e = this.CurrentSelectDifficulties) {
+        e = this.GetDifficultyReward(e);
+        if (e)
+            for (const t of e)
+                if (!t.IsReceived) return !1;
         return !0
     }
-    IsRoleCostEnough(t) {
-        return !!this.GetFloorIncludeRole(t, this.CurrentSelectFloor) || (t = this.GetRoleRemainCost(t, this.CurrentSelectDifficulties), ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.CurrentSelectFloor)?.Cost <= t)
+    IsRoleCostEnough(e) {
+        return !!this.GetFloorIncludeRole(e, this.CurrentSelectFloor) || (e = this.GetRoleRemainCost(e, this.CurrentSelectDifficulties), ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.CurrentSelectFloor)?.Cost <= e)
     }
     GetIsInOnceTower() {
-        var t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.CurrentTowerId);
-        return t.Difficulty === TowerData_1.LOW_RISK_DIFFICULTY || t.Difficulty === TowerData_1.HIGH_RISK_DIFFICULTY
+        var e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(this.CurrentTowerId);
+        return e.Difficulty === TowerData_1.LOW_RISK_DIFFICULTY || e.Difficulty === TowerData_1.HIGH_RISK_DIFFICULTY
     }
-    GetDifficultyRewardProgress(t) {
-        t = this.GetDifficultyReward(t);
-        let e = 0;
-        for (const r of t) r.IsReceived && e++;
-        return e / t.length
+    GetDifficultyRewardProgress(e) {
+        e = this.GetDifficultyReward(e);
+        let t = 0;
+        for (const r of e) r.IsReceived && t++;
+        return t / e.length
     }
     GetOverLockHasShow() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TowerOverLockArea) ?? !1
+        let e = ModelManager_1.ModelManager.ServerStorageModel.Get(5).Get();
+        return (e = e || LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TowerOverLockArea)) ?? !1
     }
     SetOverLockHasShow() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TowerOverLockArea, !0)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(5).Set(!0)
+    }
+    GetLoopTowerIsClickSeason() {
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickSeason, 3), ModelManager_1.ModelManager.ServerStorageModel.Get(3).Get() ?? -1
+    }
+    SetLoopTowerIsClickSeason(e) {
+        ModelManager_1.ModelManager.ServerStorageModel.Get(3).Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
+    }
+    GetLoopTowerIsClickShop() {
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickShop, 4), ModelManager_1.ModelManager.ServerStorageModel.Get(4).Get() ?? !1
+    }
+    SetLoopTowerIsClickShop(e) {
+        ModelManager_1.ModelManager.ServerStorageModel.Get(4).Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID)
+    }
+    GetRewardIdsByDifficulties(e, t) {
+        var r = this.GetDifficultyReward(e);
+        if (r) {
+            var i = this.GetDifficultyMaxStars(e),
+                o = [];
+            for (const a of r) t ? i >= a.Target && !a.IsReceived && o.push(a.RewardId) : a.IsReceived && o.push(a.RewardId);
+            return o
+        }
+    }
+    opC() {
+        ModelManager_1.ModelManager.ActivityModel.GetActivityById(exports.TOWER_LOOP_ACTIVITY_ID)?.RedPointShowState && ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRedAppear(9)
     }
 }
 exports.TowerModel = TowerModel;

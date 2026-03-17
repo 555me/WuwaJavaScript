@@ -50,9 +50,9 @@ class RoadBookPhantomTaskView extends UiViewBase_1.UiViewBase {
             i && (-1 === a && this.b4c.GetPhantomNewUnlockState(e) && (a = e), o += h), s += h
         }
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoadBookPhantomGain_Progress", o, s), await this.jHm.RefreshByDataAsync(r.sort((e, i) => e - i)), this.jHm.GetGenericLayout().PlayGridAnim();
-        t = r.indexOf(a); - 1 !== t && this.Ozf(t)
+        t = r.indexOf(a); - 1 !== t && this.Gzf(t)
     }
-    Ozf(t) {
+    Gzf(t) {
         const r = this.jHm.GetItemByIndex(Math.max(t, 0));
         r && this.jHm.BindLateUpdate(e => {
             TimerSystem_1.GameplayTimerSystem.Next(() => {
@@ -69,7 +69,7 @@ class PhantomCardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(e) {
         super(), this.ActivityBaseData = e, this.PhantomId = 0, this.jbe = () => {
             var e = Time_1.Time.SystemNow;
-            e - PhantomCardItem.Gzf < CLICK_COOLDOWN_MS || (PhantomCardItem.Gzf = e, e = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetPhantomConfig(this.PhantomId), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster, [], e.MonsterInfoId)))
+            e - PhantomCardItem.Fzf < CLICK_COOLDOWN_MS || (PhantomCardItem.Fzf = e, e = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetPhantomConfig(this.PhantomId), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster, [], e.MonsterInfoId)))
         }
     }
     OnRegisterComponent() {
@@ -115,5 +115,5 @@ class PhantomCardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.ActivityBaseData.SaveFirstCheckRedDotState(4, this.PhantomId)
     }
 }
-PhantomCardItem.Gzf = 0;
+PhantomCardItem.Fzf = 0;
 //# sourceMappingURL=RoadBookPhantomTaskView.js.map

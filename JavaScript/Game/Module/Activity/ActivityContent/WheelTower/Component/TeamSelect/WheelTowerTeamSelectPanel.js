@@ -12,7 +12,7 @@ const UE = require("ue"),
     WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
 class WheelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnTeamSelectCallback = void 0, this.xqe = void 0, this.AMf = [], this.Grf = () => {
+        super(...arguments), this.OnTeamSelectCallback = void 0, this.xqe = void 0, this.jMf = [], this.Grf = () => {
             var e = new WheelTowerTeamItem;
             return e.OnToggleClickCallback = this.Frf, e
         }, this.Frf = (e, t) => {
@@ -32,12 +32,12 @@ class WheelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.Grf);
-        for (let e = 1; e <= EditFormationDefine_1.MAX_FORMATION_ID; e++) this.AMf.push(e);
-        this.xqe?.RefreshByData(this.AMf)
+        for (let e = 1; e <= EditFormationDefine_1.MAX_FORMATION_ID; e++) this.jMf.push(e);
+        this.xqe?.RefreshByData(this.jMf)
     }
     Refresh() {
         var e = this.xqe.GetSelectedIndex();
-        this.xqe?.GetScrollItemByIndex(e)?.SetToggleForce(!1, !0), this.xqe?.RefreshByData(this.AMf)
+        this.xqe?.GetScrollItemByIndex(e)?.SetToggleForce(!1, !0), this.xqe?.RefreshByData(this.jMf)
     }
 }
 exports.WheelTowerTeamSelectPanel = WheelTowerTeamSelectPanel;

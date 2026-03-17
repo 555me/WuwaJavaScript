@@ -49,5 +49,5 @@ let UiDangoStateMachineComponent = class UiDangoStateMachineComponent extends Ui
         if (e) return this.n$t?.GetDangoAnimInstanceFromSkeletalMesh(e)
     }
 };
-UiDangoStateMachineComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(27)], UiDangoStateMachineComponent), exports.UiDangoStateMachineComponent = UiDangoStateMachineComponent;
+UiDangoStateMachineComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(29)], UiDangoStateMachineComponent), exports.UiDangoStateMachineComponent = UiDangoStateMachineComponent;
 //# sourceMappingURL=UiDangoStateMachineComponent.js.map

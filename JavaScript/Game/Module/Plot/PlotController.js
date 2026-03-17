@@ -30,8 +30,7 @@ const cpp_1 = require("cpp"),
     PlotSwitchSubLevel_1 = require("./PlotSwitchSubLevel"),
     PlotAspectTransformView_1 = require("./PlotView/PlotAspectTransformView"),
     PlotViewManager_1 = require("./PlotView/PlotViewManager"),
-    SequenceController_1 = require("./Sequence/SequenceController"),
-    SKIN_UNIFORM = 2e3;
+    SequenceController_1 = require("./Sequence/SequenceController");
 class PlotController extends UiControllerBase_1.UiControllerBase {
     static OnInit() {
         return this.EYi = !1, ResourceSystem_1.ResourceSystem.LoadAsync(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotGoBattleMaterialPath, UE.PD_CharacterControllerData_C, e => {
@@ -76,9 +75,9 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
         e ? t?.EnableStreamingSource() : t?.DisableStreamingSource()
     }
     static TogglePlotIndependentStreaming(e, t = void 0) {
-        this.ZVf?.IsValid() || (this.ZVf = ModelManager_1.ModelManager.GameModeModel?.CreateShapedStreamingSource(360));
-        var o = this.ZVf?.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass());
-        e && t ? (this.ZVf?.D_K2_SetActorLocation(t.ToUeVector(!0), !1, void 0, !1), o?.EnableStreamingSource()) : o?.DisableStreamingSource()
+        this.eVf?.IsValid() || (this.eVf = ModelManager_1.ModelManager.GameModeModel?.CreateShapedStreamingSource(360));
+        var o = this.eVf?.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass());
+        e && t ? (this.eVf?.D_K2_SetActorLocation(t.ToUeVector(!0), !1, void 0, !1), o?.EnableStreamingSource()) : o?.DisableStreamingSource()
     }
     static ChangeFormation() {
         this.yYi.ChangeFormation()
@@ -172,7 +171,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
     }
     static ProtectCurrentRole() {
         var e, t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        t && !this.TYi.has(t.Id) && (this.TYi.add(t.Id), e = t?.Entity?.GetComponent(185), (t = t?.Entity?.GetComponent(217)) && (t.HasTag(this.LYi) || t.AddTag(this.LYi), t.HasTag(this.DYi) || t.AddTag(this.DYi)), e?.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, {
+        t && !this.TYi.has(t.Id) && (this.TYi.add(t.Id), e = t?.Entity?.GetComponent(185), (t = t?.Entity?.GetComponent(218)) && (t.HasTag(this.LYi) || t.AddTag(this.LYi), t.HasTag(this.DYi) || t.AddTag(this.DYi)), e?.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, {
             InstigatorId: e.CreatureDataId,
             Reason: "PlotController.ProtectCurrentRole"
         }))
@@ -186,7 +185,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
     }
     static RYi(e, t) {
         var o = e?.GetComponent(185),
-            e = e?.GetComponent(217);
+            e = e?.GetComponent(218);
         t && (e?.RemoveTag(this.LYi), e?.RemoveTag(this.DYi)), o?.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "PlotController.RemoveProtect")
     }
     static IsEnableInteract() {
@@ -206,7 +205,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
         if (e) {
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
             if (!o) return this.EndInteraction(), !1;
-            var r = o.Entity.GetComponent(209);
+            var r = o.Entity.GetComponent(210);
             if (!r) return this.EndInteraction(), !1;
             if (!r.IsPawnInteractive()) return this.EndInteraction(), !1;
             ModelManager_1.ModelManager.PlotModel.CurrentInteractEntity = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "设置当前交互目标", ["EntityId", e]), EventSystem_1.EventSystem.EmitWithTarget(o.Entity, EventDefine_1.EEventName.OnInteractPlotStart);
@@ -322,25 +321,27 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestChangeRole() {
         let e = -1;
-        for (const r of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0)) {
-            var t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r.GetConfigId);
+        for (const o of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0)) {
+            var t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(o.GetConfigId);
             if (t)
-                if (ModelManager_1.ModelManager.RoleModel.IsMainRole(t)) {
-                    var o = ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(r.GetConfigId) ? ModelManager_1.ModelManager.RoleModel.GetRoleRobotData(r.GetConfigId) : ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(r.GetConfigId);
-                    if (o) {
-                        o = o.GetRoleSkinId();
-                        if (ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(o).GetRoleSkinConfig().GroupId === SKIN_UNIFORM) continue
-                    }
-                    if (void 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:性别信息丢失", ["id", r.GetCreatureDataId()]);
-                    else if (ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(t)?.Gender !== ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非对应性别主角", ["id", r.GetCreatureDataId()]);
-                    else {
-                        if (!r.IsDead()) {
-                            e = r.GetCreatureDataId();
-                            break
+                if (ModelManager_1.ModelManager.RoleModel.IsMainRole(t))
+                    if (void 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:性别信息丢失", ["id", o.GetCreatureDataId()]);
+                    else if (ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(t)?.Gender !== ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非对应性别主角", ["id", o.GetCreatureDataId()]);
+            else {
+                if (!o.IsDead()) {
+                    t = ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(o.GetConfigId) ? ModelManager_1.ModelManager.RoleModel.GetRoleRobotData(o.GetConfigId) : ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o.GetConfigId);
+                    if (t) {
+                        t = t.GetRoleSkinId();
+                        if (ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t).GetRoleSkinConfig().GroupId !== ModelManager_1.ModelManager.PlotModel.PlotConfig.PlayerSkinId) {
+                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非主角皮肤", ["id", o.GetCreatureDataId()]);
+                            continue
                         }
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角角色已死亡", ["id", r.GetCreatureDataId()])
                     }
-                } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非主角角色", ["id", r.GetCreatureDataId()])
+                    e = o.GetCreatureDataId();
+                    break
+                }
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角角色已死亡", ["id", o.GetCreatureDataId()])
+            } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非主角角色", ["id", o.GetCreatureDataId()])
         } - 1 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角ID不存在", ["id", e]) : ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(e, {
             GoBattleInvincible: !0,
             CanUseGoBattleSkill: !1
@@ -385,7 +386,7 @@ exports.PlotController = PlotController, (_a = PlotController).PlotViewManager =
     }), 0 < _a.$cd.size && (_a.$cd.forEach(e => {
         _a.Hcd.delete(e)
     }), _a.$cd.clear()))
-}, PlotController.O01 = void 0, PlotController.ZVf = void 0, PlotController.SYi = () => {
+}, PlotController.O01 = void 0, PlotController.eVf = void 0, PlotController.SYi = () => {
     ModelManager_1.ModelManager.PlotModel.IsInPlot && (ModelManager_1.ModelManager.PlotModel.PlotResult.ResultCode = 1, ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("加载地图前跳过当前剧情", !1))
 }, PlotController.nye = () => {
     ModelManager_1.ModelManager.PlotModel.IsInPlot || PlotController.RYi(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity, !1)

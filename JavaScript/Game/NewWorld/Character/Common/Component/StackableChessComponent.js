@@ -48,5 +48,5 @@ let StackableChessComponent = class StackableChessComponent extends EntityCompon
     }
     GetAttachSocketName() {}
 };
-StackableChessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(311)], StackableChessComponent), exports.StackableChessComponent = StackableChessComponent;
+StackableChessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(313)], StackableChessComponent), exports.StackableChessComponent = StackableChessComponent;
 //# sourceMappingURL=StackableChessComponent.js.map

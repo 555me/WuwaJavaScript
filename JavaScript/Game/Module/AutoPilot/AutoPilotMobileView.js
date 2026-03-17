@@ -11,8 +11,8 @@ const UE = require("ue"),
     AutoPilotView_1 = require("./AutoPilotView");
 class AutoPilotMobileView extends AutoPilotView_1.AutoPilotView {
     constructor() {
-        super(...arguments), this.Xxf = void 0, this.oRf = !0, this.Cke = e => {
-            this.oRf = !e
+        super(...arguments), this.Yxf = void 0, this.nRf = !0, this.Cke = e => {
+            this.nRf = !e
         }
     }
     OnRegisterComponent() {
@@ -47,7 +47,7 @@ class AutoPilotMobileView extends AutoPilotView_1.AutoPilotView {
         return 3
     }
     InitUi() {
-        super.InitUi(), this.Ukf()
+        super.InitUi(), this.Wkf()
     }
     InitUiItemAspectOffsetConfig() {
         var e = this.GetButton(0),
@@ -73,14 +73,14 @@ class AutoPilotMobileView extends AutoPilotView_1.AutoPilotView {
     HandleClickSkipBtn() {
         var e;
         ModelManager_1.ModelManager.AutoPilotModel?.IsSkipConfirmBoxShow ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(180)).HasToggle = !0, e.ToggleText = ConfigManager_1.ConfigManager.TextConfig.GetTextById("PlotSkipConfirmToggle"), e.SetToggleFunction(this.Cke), e.FunctionMap.set(2, () => {
-            ModelManager_1.ModelManager.AutoPilotModel.IsSkipConfirmBoxShow = this.oRf, ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
+            ModelManager_1.ModelManager.AutoPilotModel.IsSkipConfirmBoxShow = this.nRf, ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
     }
-    Ukf() {
-        this.Xxf = this.GetTexture(8)
+    Wkf() {
+        this.Yxf = this.GetTexture(8)
     }
     UpdateRideShareProgress(e) {
-        this.Xxf?.SetFillAmount(e)
+        this.Yxf?.SetFillAmount(e)
     }
 }
 exports.AutoPilotMobileView = AutoPilotMobileView;

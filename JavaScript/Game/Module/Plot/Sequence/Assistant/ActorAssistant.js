@@ -37,12 +37,12 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     }
     Load(t) {
         this.Jto(), this.sjc(), this.zto(e => {
-            this.Zto(e), this.VUg(t)
+            this.Zto(e), this.QUg(t)
         })
     }
     PreAllPlay(t) {
         var e;
-        if ((!this.Model.SequenceData.SaveFinalTransform || (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid && e.Entity?.GetComponent(242)?.IsOnVehicle && "Motorcycle" === e.Entity?.GetComponent(242)?.VehicleType || Global_1.Global.BaseCharacter.KuroSetMovementMode({
+        if ((!this.Model.SequenceData.SaveFinalTransform || (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid && e.Entity?.GetComponent(243)?.IsOnVehicle && "Motorcycle" === e.Entity?.GetComponent(243)?.VehicleType || Global_1.Global.BaseCharacter.KuroSetMovementMode({
                 Mode: Global_1.Global.BaseCharacter.CharacterMovement.DefaultLandMovementMode,
                 Context: "[Plot Sequence: ActorAssistant.PreAllPlay]"
             }), this.PreLoadNpcMap && 0 < this.PreLoadNpcMap.size) && this.Model.BlendInCharacters)
@@ -173,11 +173,11 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     }
     TeleportToFinal() {
         var e, t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        t?.Valid && this.Model.SequenceData.SaveFinalTransform && ((e = this.Model.GetLastTransform()) ? this.GVf(t, e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "SequenceData内缺失FinalPos，联系演出进行后处理"))
+        t?.Valid && this.Model.SequenceData.SaveFinalTransform && ((e = this.Model.GetLastTransform()) ? this.F8f(t, e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "SequenceData内缺失FinalPos，联系演出进行后处理"))
     }
-    GVf(e, t) {
+    F8f(e, t) {
         var i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
-        if (i?.Valid && i.Entity?.GetComponent(242)?.IsOnVehicle && "Motorcycle" === i.Entity?.GetComponent(242)?.VehicleType) {
+        if (i?.Valid && i.Entity?.GetComponent(243)?.IsOnVehicle && "Motorcycle" === i.Entity?.GetComponent(243)?.VehicleType) {
             var o, s, i = Vector_1.Vector.Create();
             let e = void 0;
             for ([o, s] of this.Model.BindingActorMap)
@@ -185,22 +185,20 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
                     e = s;
                     break
                 } e?.IsValid() && e.IsA(UE.BP_BaseVehicle_Seq_V2_C.StaticClass()) && (r = e, t.GetRotation().GetForwardVector(i), i.MultiplyEqual(r.velocity));
-            var r = new UE.VectorDouble(t.GetLocation().X, t.GetLocation().Y, t.GetLocation().Z),
-                n = this.Model.SequenceData.bIsForceFinalTrans;
+            var r = new UE.VectorDouble(t.GetLocation().X, t.GetLocation().Y, t.GetLocation().Z);
             ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle({
                 ClientReason: "Sequence最终位置同步",
                 TargetPosition: r,
                 TargetRotation: t.GetRotation().Rotator(),
                 TeleportMode: 1,
-                NeedWaitStreaming: !n,
-                ConstrainRotatorAxis: !n,
+                NeedWaitStreaming: !this.Model.SequenceData.SaveFinalTransform,
                 TargetSpeed: i
             })
         } else !e.FixBornLocation("Sequence最终位置同步", !0, t.GetLocation(), !1) && this.Model.SequenceData.bIsForceFinalTrans && e.SetActorLocation(t.GetLocation().ToUeVector(), "Sequence最终位置同步", !1), e.SetActorRotation(t.GetRotation().Rotator().ToUeRotator(), "Sequence最终位置同步");
         e.ClearInput(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SaveFinalPos", ["transform", t]), ControllerHolder_1.ControllerHolder.FlowController.RequestPosition(t.GetLocation(), t.GetRotation().Rotator());
-        for (const h of this.Model.NpcGroupPerform) {
-            var l, a, _ = ModelManager_1.ModelManager.SequenceModel.NpcRelationMap.get(h);
-            _ ? 1 === _.RelationType && (_ = _, l = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(_.Leader?.Entity), a = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(_.Follower?.Entity), l && a ? HoldingHandsController_1.HoldingHandsController.RequestHoldHands(_.Key, l, a, _.LeaderHandType, !1, !1, "Sequence结束") : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "牵手者获取失败", ["leaderHandle", l], ["followerHandle", a])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Relation获取失败")
+        for (const _ of this.Model.NpcGroupPerform) {
+            var n, l, a = ModelManager_1.ModelManager.SequenceModel.NpcRelationMap.get(_);
+            a ? 1 === a.RelationType && (a = a, n = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a.Leader?.Entity), l = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a.Follower?.Entity), n && l ? HoldingHandsController_1.HoldingHandsController.RequestHoldHands(a.Key, n, l, a.LeaderHandType, !1, !1, "Sequence结束") : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "牵手者获取失败", ["leaderHandle", n], ["followerHandle", l])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Relation获取失败")
         }
     }
     End() {
@@ -342,12 +340,12 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         if (this.Haa = !1, this.Model.BindingEntityMap && 0 !== this.Model.BindingEntityMap.size) {
             for (var [e, t] of this.Model.BindingEntityMap) {
                 var i, o, s, r = this.Model.ControlEntityMap.get(t.Id);
-                t?.Valid && ((o = t.Entity.GetComponent(1))?.Valid && (o.SetCollisionEnable(!0, "Plot Sequence Binding"), o.SetSequenceBinding(!1), (0, RegisterComponent_1.isComponentInstance)(o, 3)) && (o.ClearInput(), o.Actor.CharRenderingComponent?.SetDisableFightDither(!1), o.Actor.Mesh.SetBoundsScale(1), i = o.Actor.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())) && (i = i.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && i.StopSlotAnimation(BindingActorAnimBlendOutTime, SequenceDefine_1.ABP_Seq_Slot_Name), e.op_Equality(SequenceDefine_1.BOSS_TAG) && (i = t.Entity.GetComponent(188))?.Valid && (i.CancelForceDisableAnimOptimization(0), i.ConsumeRootMotion()), e !== SequenceDefine_1.HERO_TAG && (e = t.Entity.GetComponent(73))?.Valid && r.CacheMovementSync && (e.SetEnableMovementSync(!0, "ActorAssistant"), e.CollectSampleAndSend(!0)), WorldFunctionLibrary_1.default.GetEntityTypeByEntity(t.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (e = Protocol_1.Aki.Protocol.ecs.create(), (s = Protocol_1.Aki.Protocol.Zks.create()).F4n = MathUtils_1.MathUtils.NumberToLong(o.CreatureData.GetCreatureDataId()), s.P5n = o.ActorLocationProxy, s.g8n = o.ActorRotationProxy, e.iVn = [s], Net_1.Net.Send(27349, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 42, "向服务器同步NPC位置", ["实体ID", s.F4n], ["X", s.P5n.X], ["Y", s.P5n.Y], ["Z", s.P5n.Z]), (o = t.Entity.GetComponent(48))?.Valid && (o.StopMove(!1), o.Enable(r.MoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] moveComp.Valid=true")), (e = t.Entity.GetComponent(124))?.Valid && e.Enable(r.UeMoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] ueMoveComp.Valid=true"), (s = t.Entity.GetComponent(185))?.Valid && s.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "ActorAssistant.ReleaseBindingEntity"), t.Entity.GetComponent(50)?.EnableAi("Plot Sequence Binding"))
+                t?.Valid && ((o = t.Entity.GetComponent(1))?.Valid && (o.SetCollisionEnable(!0, "Plot Sequence Binding"), o.SetSequenceBinding(!1), (0, RegisterComponent_1.isComponentInstance)(o, 3)) && (o.ClearInput(), o.Actor.CharRenderingComponent?.SetDisableFightDither(!1), o.Actor.Mesh.SetBoundsScale(1), i = o.Actor.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())) && (i = i.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && i.StopSlotAnimation(BindingActorAnimBlendOutTime, SequenceDefine_1.ABP_Seq_Slot_Name), e.op_Equality(SequenceDefine_1.BOSS_TAG) && (i = t.Entity.GetComponent(188))?.Valid && (i.CancelForceDisableAnimOptimization(0), i.ConsumeRootMotion()), e !== SequenceDefine_1.HERO_TAG && (e = t.Entity.GetComponent(73))?.Valid && r.CacheMovementSync && (e.SetEnableMovementSync(!0, "ActorAssistant"), e.CollectSampleAndSend(!0)), WorldFunctionLibrary_1.default.GetEntityTypeByEntity(t.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (e = Protocol_1.Aki.Protocol.ecs.create(), (s = Protocol_1.Aki.Protocol.Zks.create()).F4n = MathUtils_1.MathUtils.NumberToLong(o.CreatureData.GetCreatureDataId()), s.P5n = o.ActorLocationProxy, s.g8n = o.ActorRotationProxy, e.iVn = [s], Net_1.Net.Send(24289, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 42, "向服务器同步NPC位置", ["实体ID", s.F4n], ["X", s.P5n.X], ["Y", s.P5n.Y], ["Z", s.P5n.Z]), (o = t.Entity.GetComponent(48))?.Valid && (o.StopMove(!1), o.Enable(r.MoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] moveComp.Valid=true")), (e = t.Entity.GetComponent(124))?.Valid && e.Enable(r.UeMoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] ueMoveComp.Valid=true"), (s = t.Entity.GetComponent(185))?.Valid && s.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "ActorAssistant.ReleaseBindingEntity"), t.Entity.GetComponent(50)?.EnableAi("Plot Sequence Binding"))
             }
             this.Model.BindingEntityMap.clear()
         }
     }
-    VUg(i) {
+    QUg(i) {
         this.Model.SequenceData.NeedSwitchMainCharacter ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情加载等待-Seq主角BP-开始"), this.Kto = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(this.Model.GetPlayerBpClass(), UE.Class, e => {
             this.Kto = ResourceSystem_1.ResourceSystem.InvalidId, e ? (this.Model.SeqMainCharacter = UE.KuroActorManager.D_SpawnActor(Info_1.Info.World, e, new UE.TransformDouble(ModelManager_1.ModelManager.SequenceModel.HidePos), 1, void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情加载等待-Seq主角BP-Spawn完成"), 0 < (e = this.Model.SequenceData.葫芦状态) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "葫芦状态", ["HuluState", e]), this.Model.SeqMainCharacter.ChangeHuluState(e)), this.Model.BindingActorMap.set(SequenceDefine_1.HERO_TAG, this.Model.SeqMainCharacter), e = this.Model.SeqMainCharacter.MeshRef.ToAssetPathName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 17, "剧情加载等待-主角Mesh-开始"), this.Qto = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(e, UE.SkeletalMesh, e => {
                 this.Qto = ResourceSystem_1.ResourceSystem.InvalidId, e ? (this.Model.MainSeqCharacterMesh = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 17, "剧情加载等待-主角Mesh-完成")) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 17, "剧情加载等待-主角Mesh-失败");

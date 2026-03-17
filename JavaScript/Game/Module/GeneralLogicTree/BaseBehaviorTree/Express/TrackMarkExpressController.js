@@ -98,7 +98,7 @@ class TrackMarkExpressController {
 exports.TrackMarkExpressController = TrackMarkExpressController;
 class NodeTrackMark {
     constructor(e, t, i, r, s, a) {
-        switch (this.eXt = e, this.$mt = t, this.Yut = i, this.Jut = r, this.Tig = s, this.Lo = a, this.MarkRange = 0, this.RangeMarkShowDis = 0, this.zQt = [], this.RDc = void 0, this.ZQt = new Map, this.tXt = new Map, this.iXt = new Map, this.oXt = new Map, this.rXt = !1, this.nXt = !1, this.sXt = (e, t) => {
+        switch (this.eXt = e, this.$mt = t, this.Yut = i, this.Jut = r, this.pig = s, this.Lo = a, this.MarkRange = 0, this.RangeMarkShowDis = 0, this.zQt = [], this.RDc = void 0, this.ZQt = new Map, this.tXt = new Map, this.iXt = new Map, this.oXt = new Map, this.rXt = !1, this.nXt = !1, this.sXt = (e, t) => {
                 this.ZQt.size && (e = this.ZQt.get(e)) && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), this.eXt?.IsOccupied || this.eXt?.IsTracking && (e.EntityId = t, t = this.hXt(e.DungeonId, e, "CaptureVisions", e.ConfigIndex), ModelManager_1.ModelManager.MapModel.SetTrackMark(this.MarkType, t, !0)))
             }, this.aXt = e => {
                 var t;
@@ -268,7 +268,7 @@ class NodeTrackMark {
             n = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(o)?.BindingExpressionHolder?.GetNodeIdByLevelPlayConfigId(this.Yut) ?? 0,
             s = new MapDefine_1.QuestMarkCreateInfo({
                 TrackTarget: s,
-                MarkConfigId: 0 !== this.Tig ? this.Tig : this.eXt.TaskMarkTableId,
+                MarkConfigId: 0 !== this.pig ? this.pig : this.eXt.TaskMarkTableId,
                 MarkType: this.MarkType,
                 MarkId: 0,
                 TrackSource: this.TrackSource,
@@ -301,7 +301,7 @@ class NodeTrackMark {
         ModelManager_1.ModelManager.MapModel.RemoveMapMark(this.MarkType, e), TrackController_1.TrackController.EndTrack(this.TrackSource, e), this.oXt.delete(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "行为树删除追踪标记", ["行为树Id", this.Yut], ["节点Id", this.Jut], ["markId", e])
     }
     CXt(e) {
-        if (this.eXt.IsTrackBoundToParent && this.Ghg(), e && this.eXt.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst) switch (this.eXt.OnlineType) {
+        if (this.eXt.IsTrackBoundToParent && this.Fhg(), e && this.eXt.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst) switch (this.eXt.OnlineType) {
             case "Hang":
             case "Local":
                 if (ModelManager_1.ModelManager.GameModeModel.IsMulti) return
@@ -329,8 +329,8 @@ class NodeTrackMark {
                             IsInTrackRange: this.eXt.ContainTag(13),
                             IsSubTrack: this.eXt.IsNeedScaledTrackMark(this.Jut),
                             TaskMarkConfigId: s.MarkConfigId,
-                            WeakTrack: 0 !== this.Tig
-                        }, this.eXt.IsTrackBoundToParent ? this.Fhg(a) : TrackController_1.TrackController.StartTrack(a))
+                            WeakTrack: 0 !== this.pig
+                        }, this.eXt.IsTrackBoundToParent ? this.Nhg(a) : TrackController_1.TrackController.StartTrack(a))
                     }
                 } else TrackController_1.TrackController.EndTrack(this.TrackSource, r);
             else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "BehaviorTree:创建追踪标记时找不到地图标记数据", ["行为树Id", this.Yut], ["节点Id", this.Jut], ["markId", r])
@@ -402,11 +402,11 @@ class NodeTrackMark {
     mXt(e, t, i) {
         return e.MapId === t && (e.TrackTarget instanceof Vector_1.Vector && i instanceof Vector_1.Vector ? e.TrackTarget.Equality(i) : e.TrackTarget === i)
     }
-    Fhg(e) {
+    Nhg(e) {
         var t;
         this.eXt.IsTrackBoundToParent && (t = this.eXt.BoundParentTreeId, (t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t))?.BindingExpressionHolder) && (t.BindingExpressionHolder.BindingMapTrackDataCache.has(this.Yut) || t.BindingExpressionHolder.BindingMapTrackDataCache.set(this.Yut, new Map), (t = t.BindingExpressionHolder.BindingMapTrackDataCache.get(this.Yut)).has(this.Jut) || t.set(this.Jut, []), t.get(this.Jut).push(e))
     }
-    Ghg() {
+    Fhg() {
         var e;
         this.eXt.IsTrackBoundToParent && (e = this.eXt.BoundParentTreeId, (e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e))?.BindingExpressionHolder) && e.BindingExpressionHolder.BindingMapTrackDataCache.has(this.Yut) && e.BindingExpressionHolder.BindingMapTrackDataCache.get(this.Yut).delete(this.Jut)
     }

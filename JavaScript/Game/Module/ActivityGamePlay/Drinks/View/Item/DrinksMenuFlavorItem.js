@@ -13,7 +13,7 @@ const UE = require("ue"),
     TXT_FLAVOR_BATCHING = "+{0}";
 class DrinksMenuFlavorItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.TasteItem1 = void 0, this.TasteItem2 = void 0, this.Id = 0, this.IsSelectOnCb = void 0, this.IsEnableCb = void 0, this.OnToggleStateChangeFunction = void 0, this.yXf = () => {
+        super(...arguments), this.TasteItem1 = void 0, this.TasteItem2 = void 0, this.Id = 0, this.IsSelectOnCb = void 0, this.IsEnableCb = void 0, this.OnToggleStateChangeFunction = void 0, this.SXf = () => {
             this.GetExtendToggle(0).SetToggleState(0, !0), this.GetButton(5).RootUIComp.SetUIActive(!1)
         }, this.EXu = () => {
             2 === this.GetExtendToggle(0).GetToggleState() && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Drinks_ConfirmBox_hit")
@@ -32,7 +32,7 @@ class DrinksMenuFlavorItem extends GridProxyAbstract_1.GridProxyAbstract {
             [5, UE.UIButtonComponent],
             [6, UE.UIItem]
         ], this.BtnBindInfo = [
-            [5, this.yXf]
+            [5, this.SXf]
         ]
     }
     async OnBeforeStartAsync() {
@@ -64,11 +64,11 @@ class DrinksMenuFlavorItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.TasteItem1.Refresh(0 < n.length ? n[0] : void 0), this.TasteItem2.Refresh(1 < n.length ? n[1] : void 0), this.GetText(2)?.ShowTextNew(s.Name), this.SetTextureByPath(s.Icon, this.GetTexture(1))
         } else {
             this.IsSelectOnCb && this.Oei(this.IsSelectOnCb(i)), r.SetSelfInteractive(!0), r.bLockStateOnSelect = !0;
-            s = ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(i), r = (this.GetText(2)?.ShowTextNew(s.DrinkName), this.SetTextureByPath(s.DrinkIcon, this.GetTexture(1)), this.SXf(i));
+            s = ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(i), r = (this.GetText(2)?.ShowTextNew(s.DrinkName), this.SetTextureByPath(s.DrinkIcon, this.GetTexture(1)), this.MXf(i));
             this.TasteItem1.Refresh(0 < r.length ? r[0] : void 0), this.TasteItem2.Refresh(1 < r.length ? r[1] : void 0)
         }
     }
-    SXf(i) {
+    MXf(i) {
         var t, e, s, i = ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(i),
             r = [];
         for ([t, [e, s]] of ModelManager_1.ModelManager.DrinksModel.GetDrinksFlavorRange(i.DrinkId)) {

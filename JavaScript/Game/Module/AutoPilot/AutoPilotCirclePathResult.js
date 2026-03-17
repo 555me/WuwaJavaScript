@@ -13,38 +13,38 @@ const UE = require("ue"),
     AutoPilotUtil_1 = require("./AutoPilotUtil");
 class AutoPilotCirclePathResult {
     constructor(t, e) {
-        this.MapId = 0, this.CircleId = 0, this.CircleRoadWaysIds = void 0, this.PathToCircleSplinePoints = UE.NewArray(UE.Vector2D), this.Nwf = [], this.Vwf = !0, this.thg = Vector_1.Vector.Create(), this.vgg = new Map, this.RefreshPathToCircleDataInAutoPilot = () => {
+        this.MapId = 0, this.CircleId = 0, this.CircleRoadWaysIds = void 0, this.PathToCircleSplinePoints = UE.NewArray(UE.Vector2D), this.Vwf = [], this.Hwf = !0, this.ihg = Vector_1.Vector.Create(), this.hgg = new Map, this.RefreshPathToCircleDataInAutoPilot = () => {
             var t = ModelManager_1.ModelManager.AutoPilotModel?.ActorComp;
             if (t) {
                 var e = ModelManager_1.ModelManager.AutoPilotModel?.SplineMoveComp?.CurrentSplineMoveParams?.CurrentRouteIndex;
                 if (void 0 !== e) {
-                    if (e === this.Nwf.length - 1)
-                        if (AutoPilotUtil_1.AutoPilotUtil.CheckReachEnd(this.Nwf[e].RoadSpline, t.ActorLocationProxy, this.thg)) return void this.RefreshIsInCircle(!0);
-                    AutoPilotUtil_1.AutoPilotUtil.ProcessSplinePointsForAutoPilotRoute(this.Nwf[e], this.PathToCircleSplinePoints, t.ActorLocationProxy, this.vgg)
+                    if (e === this.Vwf.length - 1)
+                        if (AutoPilotUtil_1.AutoPilotUtil.CheckReachEnd(this.Vwf[e].RoadSpline, t.ActorLocationProxy, this.ihg)) return void this.RefreshIsInCircle(!0);
+                    AutoPilotUtil_1.AutoPilotUtil.ProcessSplinePointsForAutoPilotRoute(this.Vwf[e], this.PathToCircleSplinePoints, t.ActorLocationProxy, this.hgg)
                 }
             }
-        }, this.CircleId = t, this.Vwf = e;
+        }, this.CircleId = t, this.Hwf = e;
         e = AutoPilotCirclesById_1.configAutoPilotCirclesById.GetConfig(t);
         this.MapId = e?.MapId ?? 0, this.CircleRoadWaysIds = e?.WaySplines
     }
     RefreshPathToCircleData() {
-        if (!this.Vwf) {
+        if (!this.Hwf) {
             var t = ModelManager_1.ModelManager.AutoPilotModel?.EnterCircleRoadId;
             if (t) {
                 t = ControllerHolder_1.ControllerHolder.TransportController.GetTransportSystem().GetRoadWay(t)?.RoadSpline?.D_GetLocationAtSplinePoint(1, 1);
                 if (t) {
-                    this.thg.DeepCopy(t);
+                    this.ihg.DeepCopy(t);
                     t = ModelManager_1.ModelManager.AutoPilotModel?.ActorComp;
                     if (t) {
-                        var e = ControllerHolder_1.ControllerHolder.TransportController.FindPath(t.ActorLocationProxy, this.thg, !0, !1, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode);
+                        var e = ControllerHolder_1.ControllerHolder.TransportController.FindPath(t.ActorLocationProxy, this.ihg, !0, !1, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode);
                         if (e) {
-                            this.Nwf.length = 0;
+                            this.Vwf.length = 0;
                             var r = e.Roadways.Num();
                             for (let t = 0; t < r; t++) {
                                 var i = e.Roadways.Get(t);
-                                this.Nwf.push(i), this.vgg.set(i.Id, [])
+                                this.Vwf.push(i), this.hgg.set(i.Id, [])
                             }
-                            AutoPilotUtil_1.AutoPilotUtil.GenerateAllSplinePoints(this.Nwf, this.PathToCircleSplinePoints, t.ActorLocationProxy, this.thg, this.vgg), ControllerHolder_1.ControllerHolder.AutoPilotController.AddTick(this.RefreshPathToCircleDataInAutoPilot)
+                            AutoPilotUtil_1.AutoPilotUtil.GenerateAllSplinePoints(this.Vwf, this.PathToCircleSplinePoints, t.ActorLocationProxy, this.ihg, this.hgg), ControllerHolder_1.ControllerHolder.AutoPilotController.AddTick(this.RefreshPathToCircleDataInAutoPilot)
                         }
                     }
                 }
@@ -53,16 +53,16 @@ class AutoPilotCirclePathResult {
     }
     GenerateAutopilotRoute() {
         let t = void 0;
-        if (this.Vwf) return this.CircleRoadWaysIds ? t = TransportNetworkController_1.TransportNetworkController.GetAssembleAutopilotRoute(this.CircleRoadWaysIds, !0, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode) : void 0;
+        if (this.Hwf) return this.CircleRoadWaysIds ? t = TransportNetworkController_1.TransportNetworkController.GetAssembleAutopilotRoute(this.CircleRoadWaysIds, !0, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode) : void 0;
         var e = [];
-        for (const r of this.Nwf) e.push(r.Id);
+        for (const r of this.Vwf) e.push(r.Id);
         return t = TransportNetworkController_1.TransportNetworkController.GetAssembleAutopilotRoute(e, !1, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode)
     }
     RefreshIsInCircle(t) {
-        this.Vwf !== t && ((this.Vwf = t) && ControllerHolder_1.ControllerHolder.AutoPilotController.RemoveTick(this.RefreshPathToCircleDataInAutoPilot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCircleStateChange, t))
+        this.Hwf !== t && ((this.Hwf = t) && ControllerHolder_1.ControllerHolder.AutoPilotController.RemoveTick(this.RefreshPathToCircleDataInAutoPilot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCircleStateChange, t))
     }
     GetIsInCircle() {
-        return this.Vwf
+        return this.Hwf
     }
 }
 exports.AutoPilotCirclePathResult = AutoPilotCirclePathResult;

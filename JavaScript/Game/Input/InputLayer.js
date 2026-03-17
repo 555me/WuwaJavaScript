@@ -15,33 +15,48 @@ class InputLayer {
     static GetSwallowCommand() {
         return InputLayer.SwallowCommand || (InputLayer.SwallowCommand = new UE.SInputCommand(11, 0, void 0)), InputLayer.SwallowCommand
     }
-    HandlePress(t, e) {}
-    HandleRelease(t, e) {}
-    HandleHold(t, e) {}
-    DispatchPressEvent(t, e) {}
-    DispatchReleaseEvent(t, e) {}
-    CheckBlockDispatchEvent(t) {
+    HandlePress(e, t) {}
+    HandleRelease(e, t) {}
+    HandleHold(e, t) {}
+    DispatchPressEvent(e, t) {}
+    DispatchReleaseEvent(e, t) {}
+    CheckBlockDispatchEvent(e) {
         return !1
+    }
+    HandlePressEx(e, t, r = 0) {
+        return this.HandlePress(e, t)
+    }
+    HandleReleaseEx(e, t, r = 0) {
+        return this.HandleRelease(e, t)
+    }
+    HandleHoldEx(e, t, r = 0) {
+        return this.HandleHold(e, t)
+    }
+    DispatchPressEventEx(e, t, r = 0) {
+        this.DispatchPressEvent(e, t)
+    }
+    DispatchReleaseEventEx(e, t, r = 0) {
+        this.DispatchReleaseEvent(e, t)
     }
 }(exports.InputLayer = InputLayer).IsTestMode = !1, InputLayer.SwallowCommand = void 0;
 class InputLayerUnit {
     constructor() {
         this.LayerMap = new Map, this.Phh = []
     }
-    Add(t) {
-        var e = t.GetLayerType(),
-            r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]添加InputLayer", ["LayerType", e]), this.LayerMap.get(e));
-        r && (r.Clear(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Input", 67, "[InputLayerUnit]添加的InputLayer类型已存在", ["LayerType", e]), this.LayerMap.set(e, t), this.Sort()
+    Add(e) {
+        var t = e.GetLayerType(),
+            r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]添加InputLayer", ["LayerType", t]), this.LayerMap.get(t));
+        r && (r.Clear(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Input", 67, "[InputLayerUnit]添加的InputLayer类型已存在", ["LayerType", t]), this.LayerMap.set(t, e), this.Sort()
     }
-    Remove(t) {
-        t = t.GetLayerType();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]移除InputLayer", ["LayerType", t]), this.LayerMap.has(t) && (this.LayerMap.delete(t), this.Sort())
+    Remove(e) {
+        e = e.GetLayerType();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]移除InputLayer", ["LayerType", e]), this.LayerMap.has(e) && (this.LayerMap.delete(e), this.Sort())
     }
     Sort() {
-        this.Phh = [...this.LayerMap.values()], this.Phh.sort((t, e) => e.GetLayerType() - t.GetLayerType())
+        this.Phh = [...this.LayerMap.values()], this.Phh.sort((e, t) => t.GetLayerType() - e.GetLayerType())
     }
     Clear() {
-        for (const t of this.LayerMap.values()) t.Clear();
+        for (const e of this.LayerMap.values()) e.Clear();
         this.LayerMap.clear()
     }
     GetLayerList() {

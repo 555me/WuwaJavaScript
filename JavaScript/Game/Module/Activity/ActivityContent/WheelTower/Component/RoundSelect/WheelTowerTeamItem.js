@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.WheelTowerTeamItem = void 0;
+}), exports.RoleItem = exports.WheelTowerTeamItem = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
@@ -40,18 +40,33 @@ class WheelTowerTeamItem extends UiPanelBase_1.UiPanelBase {
 }
 exports.WheelTowerTeamItem = WheelTowerTeamItem;
 class RoleItem extends GridProxyAbstract_1.GridProxyAbstract {
+    constructor() {
+        super(...arguments), this.IsOnlyShowIcon = !1, this.CanClick = !0
+    }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
             [0, UE.UIButtonComponent],
             [1, UE.UITexture],
             [2, UE.UIItem],
             [3, UE.UIText],
-            [4, UE.UIItem]
+            [4, UE.UIItem],
+            [5, UE.UIItem],
+            [6, UE.UIItem],
+            [7, UE.UIItem],
+            [8, UE.UIItem]
         ]
     }
-    Refresh(e, t, r) {
-        var i, a, s = 0 < e;
-        this.GetTexture(1)?.SetUIActive(s), this.GetItem(2)?.SetUIActive(s), this.GetText(3)?.SetUIActive(s), this.GetItem(4)?.SetUIActive(s), s && (e = (s = ModelManager_1.ModelManager.WheelTowerModel).TryGetRealRoleId(e), i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).Card, this.SetTextureShowUntilLoaded(i, this.GetTexture(1)), i = s.SelectedEnergyInfo.GetRoleEnergy(e), (a = this.GetText(3))?.SetText(i.toString()), a?.SetChangeColor(i <= 0, TowerData_1.redColor), a = s.IsEnhanceRole(e), this.GetItem(4)?.SetUIActive(a))
+    Refresh(t, e, i) {
+        var r = 0 < t;
+        if (this.GetTexture(1)?.SetUIActive(r), this.GetItem(2)?.SetUIActive(r && !this.IsOnlyShowIcon), this.GetText(3)?.SetUIActive(r), this.GetItem(4)?.SetUIActive(r && !this.IsOnlyShowIcon), this.GetItem(5)?.SetUIActive(r), this.GetItem(6)?.SetUIActive(!r && this.CanClick), this.GetItem(7)?.SetUIActive(r && !this.IsOnlyShowIcon), this.GetItem(8)?.SetUIActive(!r && !this.CanClick), r) {
+            var r = ModelManager_1.ModelManager.WheelTowerModel,
+                s = r.TryGetRealRoleId(t);
+            let e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(s).SkinId;
+            var a, o = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s),
+                o = (o && (e = o.GetRoleSkinId()), ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e).Card);
+            this.SetTextureShowUntilLoaded(o, this.GetTexture(1)), this.IsOnlyShowIcon || (o = r.SelectedEnergyInfo.GetRoleEnergy(s), (a = this.GetText(3))?.SetText(o.toString()), a?.SetChangeColor(o <= 0, TowerData_1.redColor), a = r.IsEnhanceRole(s), this.GetItem(4)?.SetUIActive(a), o = void 0 !== r.CheckConflict(t), this.GetItem(7)?.SetUIActive(o))
+        }
     }
 }
+exports.RoleItem = RoleItem;
 //# sourceMappingURL=WheelTowerTeamItem.js.map

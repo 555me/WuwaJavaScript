@@ -34,10 +34,10 @@ class BpActorController extends ControllerBase_1.ControllerBase {
             s = (l.Group = 6, l.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.StaticPhysicsInteractionActor"), new UE.GameBudgetBlueprintGroupConfig),
             c = (s.Group = 8, s.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.HighPriorityPhysicsInteractionActor"), new UE.GameBudgetBlueprintGroupConfig),
             a = (c.Group = 9, c.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SpecialBlueprintActor"), new UE.GameBudgetBlueprintGroupConfig);
-        return a.Group = 10, a.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SparseGridPhysicsInteractionActor"), t.Add(r), t.Add(o), t.Add(e), t.Add(i), t.Add(_), t.Add(l), t.Add(s), t.Add(c), t.Add(a), UE.KuroGameBudgetBlueprintDefine.Initialize(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetEnvironmentInteraction, BpActorController.Yag), !0
+        return a.Group = 10, a.GameBudgetGroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SparseGridPhysicsInteractionActor"), t.Add(r), t.Add(o), t.Add(e), t.Add(i), t.Add(_), t.Add(l), t.Add(s), t.Add(c), t.Add(a), UE.KuroGameBudgetBlueprintDefine.Initialize(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetEnvironmentInteraction, BpActorController.zag), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetEnvironmentInteraction, BpActorController.Yag), UE.KuroGameBudgetBlueprintDefine.Clear(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetEnvironmentInteraction, BpActorController.zag), UE.KuroGameBudgetBlueprintDefine.Clear(), !0
     }
     static RegisterBpActor(t, r) {
         if (r?.IsValid()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController 注册", ["BPI_SceneBp", r.GetName()]), t.op_Equality(Media_Actor_Group) ? r ? (r.SetActorTickEnabled(!1), void this.VSa.add(r)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "BpActorController MediaActor 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Extra) ? r ? (r.SetActorTickEnabled(!1), void this.gzl.add(r)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "BpActorController MediaActor_Extra 只能放在Actor下实现接口")) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "SceneBp 注册失败,没有对应的处理类型"));
@@ -51,30 +51,30 @@ class BpActorController extends ControllerBase_1.ControllerBase {
         return ControllerHolder_1.ControllerHolder.TimeOfDayController?.CheckInMinuteSpan(DAY_MINITE_START, DAY_MINITE_END)
     }
     static RegisterDayNightActor(t) {
-        this.kXf.has(t) || (this.kXf.add(t), this.ior() ? t.OnEnterDay() : t.OnEnterNight())
+        this.qXf.has(t) || (this.qXf.add(t), this.ior() ? t.OnEnterDay() : t.OnEnterNight())
     }
     static UnregisterDayNightActor(t) {
-        this.kXf.has(t) && this.kXf.delete(t)
+        this.qXf.has(t) && this.qXf.delete(t)
     }
-    static qXf() {
-        if (!(this.kXf.size < 0))
-            if (void 0 === this.OXf) this.OXf = this.ior();
+    static OXf() {
+        if (!(this.qXf.size < 0))
+            if (void 0 === this.GXf) this.GXf = this.ior();
             else {
                 var t = this.ior();
-                if (this.OXf !== t) {
-                    if (this.OXf = t)
-                        for (const r of this.kXf) r?.IsValid() ? r.OnEnterDay() : this.GXf.add(r);
+                if (this.GXf !== t) {
+                    if (this.GXf = t)
+                        for (const r of this.qXf) r?.IsValid() ? r.OnEnterDay() : this.FXf.add(r);
                     else
-                        for (const o of this.kXf) o?.IsValid() ? o.OnEnterNight() : this.GXf.add(o);
-                    if (0 < this.GXf.size) {
-                        for (const e of this.GXf) this.kXf.delete(e);
-                        this.GXf.clear()
+                        for (const o of this.qXf) o?.IsValid() ? o.OnEnterNight() : this.FXf.add(o);
+                    if (0 < this.FXf.size) {
+                        for (const e of this.FXf) this.qXf.delete(e);
+                        this.FXf.clear()
                     }
                 }
             }
     }
     static OnTick(t) {
-        this.jSa(), this.qXf()
+        this.jSa(), this.OXf()
     }
     static DisableMediaByGM(t) {
         this.IsDisableMediaByGM = t, this.IsDisableMediaByGM && (this.HSa?.Stop(), this.HSa = void 0, this.pzl?.Stop(), this.pzl = void 0)
@@ -88,11 +88,11 @@ class BpActorController extends ControllerBase_1.ControllerBase {
             0 < this.gzl.size && (this.WSa === MEDIA_ACTOR_Extra_CHECKFRAME_CLOSE ? this.ho_() : this.WSa === MEDIA_ACTOR_Extra_CHECKFRAME_PLAY && this.lo_())
         }
     }
-    static g7f(t) {
+    static C7f(t) {
         var r = (0, puerts_1.$ref)(0);
         return t.GetAoiRange(r), (0, puerts_1.$unref)(r)
     }
-    static C7f(t) {
+    static p7f(t) {
         var r = (0, puerts_1.$ref)(!1);
         return t.ShouldStopOnHide(r), (0, puerts_1.$unref)(r)
     }
@@ -105,9 +105,9 @@ class BpActorController extends ControllerBase_1.ControllerBase {
                 var i = l,
                     _ = Vector_1.Vector.Create(),
                     i = (_.FromUeVector(i.D_K2_GetActorLocation()), Vector_1.Vector.Dist(e, _));
-                i < r && !this.C7f(l) && (r = i, t = l)
+                i < r && !this.p7f(l) && (r = i, t = l)
             }
-            t?.IsValid() && this.HSa === t ? (o = this.g7f(t)) && o + AOI_OFFSET < r && (this.HSa.Stop(), this.HSa = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 超出Aoi 关掉当前") : (this.HSa.Stop(), this.HSa = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 要切换新的或不可见 关掉当前"))
+            t?.IsValid() && this.HSa === t ? (o = this.C7f(t)) && o + AOI_OFFSET < r && (this.HSa.Stop(), this.HSa = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 超出Aoi 关掉当前") : (this.HSa.Stop(), this.HSa = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 要切换新的或不可见 关掉当前"))
         }
     }
     static ao_() {
@@ -119,9 +119,9 @@ class BpActorController extends ControllerBase_1.ControllerBase {
                 var i = l,
                     _ = Vector_1.Vector.Create(),
                     i = (_.FromUeVector(i.D_K2_GetActorLocation()), Vector_1.Vector.DistSquared(e, _));
-                i < r && !this.C7f(l) && (r = i, t = l)
+                i < r && !this.p7f(l) && (r = i, t = l)
             }
-            t?.IsValid() && (r = Math.sqrt(r), o = this.g7f(t)) && o > r && (t.Start(), this.HSa = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 当前可见并距离小于AOI 开始播放")
+            t?.IsValid() && (r = Math.sqrt(r), o = this.C7f(t)) && o > r && (t.Start(), this.HSa = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 当前可见并距离小于AOI 开始播放")
         }
     }
     static ho_() {
@@ -133,9 +133,9 @@ class BpActorController extends ControllerBase_1.ControllerBase {
                 var i = l,
                     _ = Vector_1.Vector.Create(),
                     i = (_.FromUeVector(i.D_K2_GetActorLocation()), Vector_1.Vector.Dist(e, _));
-                i < r && !this.C7f(l) && (r = i, t = l)
+                i < r && !this.p7f(l) && (r = i, t = l)
             }
-            t?.IsValid() && this.pzl === t ? (o = this.g7f(t)) && o + AOI_OFFSET < r && (this.pzl.Stop(), this.pzl = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 超出Aoi 关掉当前") : (this.pzl.Stop(), this.pzl = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 要切换新的或不可见 关掉当前"))
+            t?.IsValid() && this.pzl === t ? (o = this.C7f(t)) && o + AOI_OFFSET < r && (this.pzl.Stop(), this.pzl = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 超出Aoi 关掉当前") : (this.pzl.Stop(), this.pzl = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 要切换新的或不可见 关掉当前"))
         }
     }
     static lo_() {
@@ -147,13 +147,13 @@ class BpActorController extends ControllerBase_1.ControllerBase {
                 var i = l,
                     _ = Vector_1.Vector.Create(),
                     i = (_.FromUeVector(i.D_K2_GetActorLocation()), Vector_1.Vector.DistSquared(e, _));
-                i < r && !this.C7f(l) && (r = i, t = l)
+                i < r && !this.p7f(l) && (r = i, t = l)
             }
-            t?.IsValid() && (r = Math.sqrt(r), o = this.g7f(t)) && o > r && (t.Start(), this.pzl = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 当前可见并距离小于AOI 开始播放")
+            t?.IsValid() && (r = Math.sqrt(r), o = this.C7f(t)) && o > r && (t.Start(), this.pzl = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 当前可见并距离小于AOI 开始播放")
         }
     }
-}(exports.BpActorController = BpActorController).IsDisableMediaByGM = !1, BpActorController.WSa = 0, BpActorController.VSa = new Set, BpActorController.gzl = new Set, BpActorController.HSa = void 0, BpActorController.pzl = void 0, BpActorController.kXf = new Set, BpActorController.Yag = t => {
+}(exports.BpActorController = BpActorController).IsDisableMediaByGM = !1, BpActorController.WSa = 0, BpActorController.VSa = new Set, BpActorController.gzl = new Set, BpActorController.HSa = void 0, BpActorController.pzl = void 0, BpActorController.qXf = new Set, BpActorController.zag = t => {
     var r = UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroGameBudgetSubSystem.StaticClass());
     r && r.SetEnvInteractChange(0 < t)
-}, BpActorController.OXf = void 0, BpActorController.GXf = new Set;
+}, BpActorController.GXf = void 0, BpActorController.FXf = new Set;
 //# sourceMappingURL=BpActorController.js.map

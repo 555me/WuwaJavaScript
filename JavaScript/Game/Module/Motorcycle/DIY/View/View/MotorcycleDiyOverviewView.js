@@ -3,8 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MotorcycleDiyOverviewView = void 0;
 const UE = require("ue"),
-    EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
@@ -17,30 +15,30 @@ const UE = require("ue"),
     MotorcycleDiyPartTabItem_1 = require("../../TabItem/MotorcycleDiyPartTabItem");
 class MotorcycleDiyOverviewView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Eyf = void 0, this.eIg = void 0, this.Tyf = [], this.tIg = [], this.ebl = void 0, this.iIg = 0, this.rIg = 0, this.oIg = (e, t) => {
+        super(...arguments), this.lqe = void 0, this.Oyf = void 0, this.tIg = void 0, this.Fyf = [], this.iIg = [], this.ebl = void 0, this.rIg = 0, this.oIg = 0, this.nIg = (e, t) => {
             return new MotorcycleDiyPartTabItem_1.MotorcycleDiyPartTabItem
         }, this.pqe = e => {
-            e = this.Tyf[e];
-            this.iIg = e.PartId, this.kfo(e.PartId, !0)
-        }, this.nIg = () => {
+            e = this.Fyf[e];
+            this.rIg = e.PartId, this.kfo(e.PartId, !0)
+        }, this.sIg = () => {
             var e = new MotorcycleDiyStickerDecoItem_1.MotorcycleDiyStickerDecoItem;
-            return e.OnClickToggleBack = this.sIg, e
-        }, this.aIg = (e, t) => {
-            var i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetItemState(this.rIg, e.ItemId),
-                r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetItemState(this.rIg, t.ItemId);
-            return i !== r ? i - r : (i = e.QualityId) !== (r = t.QualityId) ? r - i : (r = e.SortIndex, t.SortIndex - r)
-        }, this.sIg = (i, r, o) => {
-            var a, s = ModelManager_1.ModelManager.MotorcycleDiyModel.GetItemState(this.rIg, i);
-            if (4 === s) r.SetToggleState(0), (a = ModelManager_1.ModelManager.MotorcycleDiyModel.GetBanTips(this.rIg, i)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", a[0], a[1]);
+            return e.OnClickToggleBack = this.aIg, e
+        }, this.hIg = (e, t) => {
+            var i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetItemState(this.oIg, e.ItemId),
+                r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetItemState(this.oIg, t.ItemId);
+            return i !== r ? i - r : (i = ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) ? 1 : 0) != (r = ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(t.ItemId) ? 1 : 0) ? r - i : (r = e.QualityId) !== (i = t.QualityId) ? i - r : (i = e.SortIndex, t.SortIndex - i)
+        }, this.aIg = (i, r, e) => {
+            var o, a = ModelManager_1.ModelManager.MotorcycleDiyModel.GetItemState(this.oIg, i);
+            if (4 === a) r.SetToggleState(0), (o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetBanTips(this.oIg, i)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", o[0], o[1]);
             else {
-                this.ebl && this.ebl.SetToggleState(0), this.ebl = r, this.ebl.SetToggleState(1), ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewItem(i) && (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateItemNewUnlocked(i, !1), o.SetUIActive(!1)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate);
+                this.ebl && this.ebl.SetToggleState(0), this.ebl = r, this.ebl.SetToggleState(1);
                 let e = !1,
                     t = !1;
-                2 === this.rIg ? (ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectStickerInfo(this.iIg, i), e = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSticker(this.iIg), t = 0 === i && !e, 2 === s || t ? (a = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorStickerRequest(a, () => {
-                    this.kfo(this.iIg, !1)
-                })) : this.kfo(this.iIg, !1)) : 3 === this.rIg && (ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectDecorationInfo(this.iIg, i), e = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(this.iIg), t = 0 === i && !e, 2 === s || t ? (r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorDecorationRequest(r, () => {
-                    this.kfo(this.iIg, !1)
-                })) : this.kfo(this.iIg, !1))
+                2 === this.oIg ? (ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectStickerInfo(this.rIg, i), e = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSticker(this.rIg), t = 0 === i && !e, 2 === a || t ? (o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorStickerRequest(o, () => {
+                    this.kfo(this.rIg, !1)
+                })) : this.kfo(this.rIg, !1)) : 3 === this.oIg && (ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectDecorationInfo(this.rIg, i), e = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(this.rIg), t = 0 === i && !e, 2 === a || t ? (r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorDecorationRequest(r, () => {
+                    this.kfo(this.rIg, !1)
+                })) : this.kfo(this.rIg, !1))
             }
         }, this.xpt = () => {
             this.CloseMe()
@@ -58,24 +56,24 @@ class MotorcycleDiyOverviewView extends UiViewBase_1.UiViewBase {
         var e = this.OpenParam;
         const r = e[0];
         var t, i, e = e[1];
-        this.rIg = r, this.iIg = e;
+        this.oIg = r, this.rIg = e;
         let o = [],
             a = "MotorcycleDiyStickerPartTab",
             s = "MotorcycleDiyStickerPrePartTab";
         2 === r ? (o = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART, a = "MotorcycleDiyStickerPartTab", s = "MotorcycleDiyStickerPrePartTab") : 3 === r && (o = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART, a = "MotorcycleDiyDecorationPartTab", s = "MotorcycleDiyDecorationPrePartTab"), o.forEach((e, t) => {
             var i = new MotorcycleDiyPartTabItem_1.MotorcycleDiyPartTabItemData;
-            i.OutlookType = r, i.PartId = e, i.IsShowLine = t !== o.length - 1, this.Tyf.push(i)
-        }), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.xpt), this.Eyf = new TabComponent_1.TabComponent(this.GetHorizontalLayout(2).RootUIComp, this.oIg, this.pqe, void 0), this.eIg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4), this.GetItem(5).GetOwner(), this.nIg, !0), await this.Eyf.RefreshTabItemAsync(this.Tyf);
-        for ([t, i] of this.Eyf.GetTabItemMap()) i.BindRedDot(a, this.Tyf[t].PartId), i.BindPreviewRedDot(s, this.Tyf[t].PartId)
+            i.OutlookType = r, i.PartId = e, i.IsShowLine = t !== o.length - 1, this.Fyf.push(i)
+        }), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.xpt), this.Oyf = new TabComponent_1.TabComponent(this.GetHorizontalLayout(2).RootUIComp, this.nIg, this.pqe, void 0), this.tIg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4), this.GetItem(5).GetOwner(), this.sIg, !0), await this.Oyf.RefreshTabItemAsync(this.Fyf);
+        for ([t, i] of this.Oyf.GetTabItemMap()) i.BindRedDot(a, this.Fyf[t].PartId), i.BindPreviewRedDot(s, this.Fyf[t].PartId)
     }
     OnBeforeShow() {
-        var e = this.iIg - 1;
-        this.Eyf.SelectToggleByIndex(e)
+        var e = this.rIg - 1;
+        this.Oyf.SelectToggleByIndex(e)
     }
     C01(e) {
-        return 2 === this.rIg ? this.Uyf(e) : 3 === this.rIg ? this.FEg(e) : []
+        return 2 === this.oIg ? this.Kyf(e) : 3 === this.oIg ? this.NEg(e) : []
     }
-    Uyf(e) {
+    Kyf(e) {
         var t, i, r = [],
             o = new MotorcycleDiyDefine_1.MotorcycleDiyStickerDecoItemData,
             o = (o.Part = e, o.ItemId = 0, o.IsSticker = !0, r.push(o), ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerId(e)),
@@ -86,7 +84,7 @@ class MotorcycleDiyOverviewView extends UiViewBase_1.UiViewBase {
         }
         return r
     }
-    FEg(e) {
+    NEg(e) {
         var t, i, r = [],
             o = new MotorcycleDiyDefine_1.MotorcycleDiyStickerDecoItemData,
             o = (o.Part = e, o.ItemId = 0, o.IsSticker = !1, r.push(o), ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedDecorationId(e)),
@@ -99,18 +97,19 @@ class MotorcycleDiyOverviewView extends UiViewBase_1.UiViewBase {
     }
     kfo(e, t) {
         if (t) {
+            ModelManager_1.ModelManager.MotorcycleDiyModel.CollectRedDotOnViewOpen(this.oIg, e);
             const i = this.C01(e);
-            i.sort(this.aIg), this.eIg.RefreshByData(i, !0, () => {
-                this.xyf(e, i)
-            }), void(this.tIg = i)
-        } else this.eIg.RefreshByData(this.tIg, !0)
+            i.sort(this.hIg), this.tIg.RefreshByData(i, !0, () => {
+                this.Xyf(e, i)
+            }), void(this.iIg = i)
+        } else this.tIg.RefreshByData(this.iIg, !0)
     }
-    xyf(e, t) {
+    Xyf(e, t) {
         let i = 0,
             r = 0;
-        var o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedItemId(this.rIg, e),
-            o = (r = 0 !== o ? o : ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedItemId(this.rIg, e), t.find(e => e.ItemId === r));
-        o && (i = t.indexOf(o)), this.eIg.IsGridDisplaying(i) || this.eIg.ScrollToGridIndex(i, !1), this.eIg.DeselectCurrentGridProxy(), this.eIg.SelectGridProxy(i)
+        var o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedItemId(this.oIg, e),
+            o = (r = 0 !== o ? o : ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedItemId(this.oIg, e), t.find(e => e.ItemId === r));
+        o && (i = t.indexOf(o)), this.tIg.IsGridDisplaying(i) || this.tIg.ScrollToGridIndex(i, !1), this.tIg.DeselectCurrentGridProxy(), this.tIg.SelectGridProxy(i)
     }
 }
 exports.MotorcycleDiyOverviewView = MotorcycleDiyOverviewView;

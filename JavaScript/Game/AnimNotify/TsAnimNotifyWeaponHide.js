@@ -15,7 +15,7 @@ class TsAnimNotifyWeaponHide extends UE.KuroAnimNotify {
             e = e?.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
             if ("None" !== this.ActivateTag.TagName) {
-                var s = e.GetComponent(217);
+                var s = e.GetComponent(218);
                 if (s && !s.HasTag(this.ActivateTag.TagId)) return !1
             }
             e.GetComponent(86)?.HideWeapon(this.WeaponIndex, this.Hide, this.HideEffect, !1, this.UseHighPriority ? 1 : 0, "TsAnimNotifyWeaponHide")

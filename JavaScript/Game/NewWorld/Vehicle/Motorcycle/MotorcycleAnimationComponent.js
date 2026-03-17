@@ -30,5 +30,5 @@ let MotorcycleAnimationComponent = class MotorcycleAnimationComponent extends Ve
         } else t.DeepCopy(this.Mesh.D_GetSocketLocation(e))
     }
 };
-MotorcycleAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(272)], MotorcycleAnimationComponent), exports.MotorcycleAnimationComponent = MotorcycleAnimationComponent;
+MotorcycleAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], MotorcycleAnimationComponent), exports.MotorcycleAnimationComponent = MotorcycleAnimationComponent;
 //# sourceMappingURL=MotorcycleAnimationComponent.js.map

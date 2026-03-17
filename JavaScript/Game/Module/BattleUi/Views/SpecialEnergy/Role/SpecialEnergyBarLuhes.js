@@ -10,11 +10,11 @@ const UE = require("ue"),
     ADV_BAR_ID = 151002;
 class SpecialEnergyBarLuhes extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.jHf = void 0, this._ii = 0, this.wZt = [], this.UPi = (t, e) => {
+        super(...arguments), this.$Hf = void 0, this._ii = 0, this.wZt = [], this.UPi = (t, e) => {
             this._Oe()
-        }, this.Qqg = t => {
-            this.Kqg(t)
-        }, this.Xqg = !1
+        }, this.IOg = t => {
+            this.TOg(t)
+        }, this.bOg = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [];
@@ -24,35 +24,35 @@ class SpecialEnergyBarLuhes extends SpecialEnergyBarBase_1.SpecialEnergyBarBase 
         super.OnInitData(), this.wZt.push(this.Config), this.wZt.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(ADV_BAR_ID))
     }
     AddEvents() {
-        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(2130310167, this.UPi), this.ListenForTagCountChanged(1524936646, this.Qqg)
+        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(2130310167, this.UPi), this.ListenForTagCountChanged(1524936646, this.IOg)
     }
     async OnBeforeStartAsync() {
         var t = [];
         t.push(this.InitBarItem()), await Promise.all(t)
     }
     async InitBarItem() {
-        this.jHf = new SpecialEnergyBarLuhesSlot_1.SpecialEnergyBarLuhesSlot, this.jHf.InitData(this.RoleData, this.Config), this.jHf.ForceHideBottomLine = !0, await this.jHf.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.$Hf = new SpecialEnergyBarLuhesSlot_1.SpecialEnergyBarLuhesSlot, this.$Hf.InitData(this.RoleData, this.Config), this.$Hf.ForceHideBottomLine = !0, await this.$Hf.InitByActorAsync(this.GetItem(0).GetOwner())
     }
     OnStart() {
         this.InitTweenAnim(5), this.InitTweenAnim(6), this.InitTweenAnim(7), this.InitTweenAnim(8)
     }
     OnBeforeShow() {
-        this.Xqg = !1, this._Oe(), this.Kqg(this.TagComponent?.GetTagCount(1524936646) ?? 0, !0)
+        this.bOg = !1, this._Oe(), this.TOg(this.TagComponent?.GetTagCount(1524936646) ?? 0, !0)
     }
     ClearAllTweenAnim() {
         this.TweenAnimPlayer?.Clear(!0), super.ClearAllTweenAnim()
     }
-    tZf() {
-        0 === this._ii ? (this.jHf?.SwitchKeyItem(this.wZt[0]), this.jHf?.SetBarState(!1)) : (this.jHf?.SwitchKeyItem(this.wZt[1]), this.jHf?.SetBarState(!0))
+    sZf() {
+        0 === this._ii ? (this.$Hf?.SwitchKeyItem(this.wZt[0]), this.$Hf?.SetBarState(!1)) : (this.$Hf?.SwitchKeyItem(this.wZt[1]), this.$Hf?.SetBarState(!0))
     }
     _Oe() {
-        this._ii = this.TagComponent.HasTag(2130310167) ? 1 : 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "陆赫斯能量条改变状态", ["new", this._ii]), this.tZf()
+        this._ii = this.TagComponent.HasTag(2130310167) ? 1 : 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "陆赫斯能量条改变状态", ["new", this._ii]), this.sZf()
     }
-    Kqg(t, e = !1) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "陆赫斯能量条豆变更", ["", t]), 0 === t ? (this.Xqg = !1, this.TweenAnimPlayer?.PlayTweenAnim(e ? 5 : 6)) : 1 === t ? (this.Xqg = !1, this.TweenAnimPlayer?.PlayTweenAnim(7)) : this.Xqg || (this.Xqg = !0, this.TweenAnimPlayer?.PlayTweenAnim(8))
+    TOg(t, e = !1) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "陆赫斯能量条豆变更", ["", t]), 0 === t ? (this.bOg = !1, this.TweenAnimPlayer?.PlayTweenAnim(e ? 5 : 6)) : 1 === t ? (this.bOg = !1, this.TweenAnimPlayer?.PlayTweenAnim(7)) : this.bOg || (this.bOg = !0, this.TweenAnimPlayer?.PlayTweenAnim(8))
     }
     Tick(t) {
-        super.Tick(t), this.jHf?.Tick(t)
+        super.Tick(t), this.$Hf?.Tick(t)
     }
 }
 exports.SpecialEnergyBarLuhes = SpecialEnergyBarLuhes;

@@ -6,10 +6,10 @@ const UiNavigationNewController_1 = require("../New/UiNavigationNewController"),
     HotKeyComponent_1 = require("./HotKeyComponent");
 class InteractReleaseComponent extends HotKeyComponent_1.HotKeyComponent {
     OnPress(e) {
-        UiNavigationNewController_1.UiNavigationNewController.Interact(!0)
+        UiNavigationNewController_1.UiNavigationNewController.Interact(!0, e.Id)
     }
     OnRelease(e) {
-        UiNavigationNewController_1.UiNavigationNewController.Interact(!1)
+        UiNavigationNewController_1.UiNavigationNewController.Interact(!1, e.Id)
     }
     OnRefreshSelfHotKeyState(e) {
         e = e.GetFocusListener();

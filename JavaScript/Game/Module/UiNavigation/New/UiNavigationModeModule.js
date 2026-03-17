@@ -113,18 +113,18 @@ class UiNavigationModeModule {
         return l && p ? (UiNavigationModeModule.FindOppositeNavigationResult.IsOppositeNavigationPositive = !1, p) : MathUtils_1.MathUtils.IsNearlyEqual(h, 0) ? (!(v instanceof UE.UIDynScrollViewComponent) || v.IsAllItemDisplayed()) && 1 === i && this.nvc(t, d, p, v, M) ? (UiNavigationModeModule.FindOppositeNavigationResult.IsOppositeNavigationPositive = !1, p) : void 0 : (UiNavigationModeModule.FindOppositeNavigationResult.IsOppositeNavigationPositive = !0, U)
     }
     static nvc(i, t, e, o, a) {
-        return !e?.ScrollProxy?.ScrollView || !o || !(!o.CheckContentUnderSize() && (o.Horizontal && o.HorizontalScrollbarComp && 0 !== UiNavigationModeModule.BBo.X ? (e = t, t = 0 < UiNavigationModeModule.BBo.X, e < 1 - ERRORTOLERANCE && t && a?.SlideToRightOrDown || e > ERRORTOLERANCE && !t && a?.SlideToLeftOrTop) : o.Vertical && o.VerticalScrollbarComp && 0 !== UiNavigationModeModule.BBo.Z && (e = i, t = UiNavigationModeModule.BBo.Z < 0, e < 1 - ERRORTOLERANCE && t && a?.SlideToRightOrDown || e > ERRORTOLERANCE && !t && a?.SlideToLeftOrTop)))
-    }
-    RUf(i, t, e) {
-        return this.Nxo.GetNavigationComponent().FindMultiTemplateScrollViewNavigationComponent(UiNavigationModeModule.BBo.ToUeVectorOld(), i, t, this.fgt, this.PBo, this.r2d)
+        return !e?.ScrollProxy?.ScrollView || !o || !(!o.CheckContentUnderSize() && (o.Horizontal && 0 !== UiNavigationModeModule.BBo.X ? (e = t, t = 0 < UiNavigationModeModule.BBo.X, e < 1 - ERRORTOLERANCE && t && a?.SlideToRightOrDown || e > ERRORTOLERANCE && !t && a?.SlideToLeftOrTop) : o.Vertical && 0 !== UiNavigationModeModule.BBo.Z && (e = i, t = UiNavigationModeModule.BBo.Z < 0, e < 1 - ERRORTOLERANCE && t && a?.SlideToRightOrDown || e > ERRORTOLERANCE && !t && a?.SlideToLeftOrTop)))
     }
     LUf(i, t, e) {
+        return this.Nxo.GetNavigationComponent().FindMultiTemplateScrollViewNavigationComponent(UiNavigationModeModule.BBo.ToUeVectorOld(), i, t, this.fgt, this.PBo, this.r2d)
+    }
+    PUf(i, t, e) {
         let o = this.Nxo.GetNavigationComponent().FindLoopScrollViewNavigationComponent(UiNavigationModeModule.BBo.ToUeVectorOld(), i);
         var a, r, n, s;
-        return o || (a = this.Nxo.GetNavigationGroup(), r = this.Nxo.ScrollProxy?.ScrollView, s = this.Nxo.ScrollViewActor, n = this.Nxo.LayoutActor, s = a.GetOppositeListenerListByListener(s, n).filter(i => i !== this.Nxo), n = UiNavigationModeModule.qBo(this.Nxo), n = UiNavigationModeModule.FindOppositeNavigationComponent(n, s, i, t, e, this.PBo, this.r2d, r?.VerticalScrollbarComp?.Value ?? 0, r?.HorizontalScrollbarComp?.Value ?? 0, r, a), s = this.Nxo.PanelConfig?.HandleAfterFindOpposite(this.fgt, this.Nxo, n, UiNavigationModeModule.FindOppositeNavigationResult.IsOppositeNavigationPositive), o = s?.GetSelectableComponent(), !n && this.Nxo.HasDynamicScrollView() && this.Vud(e, i, t, a, 0)), o
+        return o || (a = this.Nxo.GetNavigationGroup(), r = this.Nxo.ScrollProxy?.ScrollView, s = this.Nxo.ScrollViewActor, n = this.Nxo.LayoutActor, s = a.GetOppositeListenerListByListener(s, n).filter(i => i !== this.Nxo), n = UiNavigationModeModule.qBo(this.Nxo), n = UiNavigationModeModule.FindOppositeNavigationComponent(n, s, i, t, e, this.PBo, this.r2d, r?.Progress.Y ?? 0, r?.Progress.X ?? 0, r, a), s = this.Nxo.PanelConfig?.HandleAfterFindOpposite(this.fgt, this.Nxo, n, UiNavigationModeModule.FindOppositeNavigationResult.IsOppositeNavigationPositive), o = s?.GetSelectableComponent(), !n && this.Nxo.HasDynamicScrollView() && this.Vud(e, i, t, a, 0)), o
     }
     GBo(i, t, e) {
-        return this.Nxo.HasMultiTemplateScrollView() ? this.RUf(i, t, e) : this.LUf(i, t, e)
+        return this.Nxo.HasMultiTemplateScrollView() ? this.LUf(i, t, e) : this.PUf(i, t, e)
     }
     qgm(i, t, e) {
         var o, a = i.TotalItemNum,

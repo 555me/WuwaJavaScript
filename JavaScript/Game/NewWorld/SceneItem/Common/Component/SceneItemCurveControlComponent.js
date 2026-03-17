@@ -37,5 +37,5 @@ let SceneItemCurveControlComponent = SceneItemCurveControlComponent_1 = class Sc
         this.nb1 && !this.nb1.IsStop() && this.nb1.Stop()
     }
 };
-SceneItemCurveControlComponent = SceneItemCurveControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(320)], SceneItemCurveControlComponent), exports.SceneItemCurveControlComponent = SceneItemCurveControlComponent;
+SceneItemCurveControlComponent = SceneItemCurveControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(322)], SceneItemCurveControlComponent), exports.SceneItemCurveControlComponent = SceneItemCurveControlComponent;
 //# sourceMappingURL=SceneItemCurveControlComponent.js.map

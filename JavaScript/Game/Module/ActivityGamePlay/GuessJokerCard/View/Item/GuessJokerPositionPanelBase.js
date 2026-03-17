@@ -12,29 +12,29 @@ const AudioSystem_1 = require("../../../../../../Core/Audio/AudioSystem"),
     GuessJokerUtils_1 = require("../../GuessJokerUtils");
 class GuessJokerPositionPanelBase {
     constructor(t, e) {
-        this.CardItemList = [], this.WLf = new Map, this.Position = 7, this.oLf = void 0, this.Position = t, this.oLf = e
+        this.CardItemList = [], this.QLf = new Map, this.Position = 7, this.nLf = void 0, this.Position = t, this.nLf = e
     }
-    QLf(t) {
-        this.CheckCardExist(t.Data.Id) || (t.SetPositionType(this.Position), this.CardItemList.push(t), this.WLf.set(t.Data.Id, t))
+    KLf(t) {
+        this.CheckCardExist(t.Data.Id) || (t.SetPositionType(this.Position), this.CardItemList.push(t), this.QLf.set(t.Data.Id, t))
     }
     GetCardItemByCardId(t) {
-        return this.WLf.get(t)
+        return this.QLf.get(t)
     }
     CheckCardExist(t) {
-        return this.WLf.has(t)
+        return this.QLf.has(t)
     }
     InitCardByItemList(t) {
-        for (const e of t) this.QLf(e);
+        for (const e of t) this.KLf(e);
         this.UpdateCardItemsPosition(), this.UpdateCardItemsIndexInPanel();
         for (const s of t) s.Show()
     }
     AddCardByItemList(t) {
-        for (const e of t) this.QLf(e);
+        for (const e of t) this.KLf(e);
         this.UpdateCardItemsIndexInPanel()
     }
     RemoveCardByCardId(t) {
         var e = this.GetCardItemByCardId(t);
-        if (e) return this.CardItemList.splice(this.CardItemList.indexOf(e), 1), this.WLf.delete(t), e
+        if (e) return this.CardItemList.splice(this.CardItemList.indexOf(e), 1), this.QLf.delete(t), e
     }
     DealCards(a, t, h = 150) {
         if (0 === a.length) t();
@@ -47,7 +47,7 @@ class GuessJokerPositionPanelBase {
                 },
                 l = () => {
                     var t, e, s;
-                    !(i >= a.length) && (t = a[i], e = (0, GuessJokerDefine_1.getCardPositionConfig)(this.Position), s = UiLayer_1.UiLayer.UiRootItem.GetHeight(), s = e.PositionRate * s / 100, t.SetPosition(Vector2D_1.Vector2D.Create(0, s)), t.SetSize(e.Size ?? 1), t.SetAlpha(e.Alpha ?? 1), t.Show(), this.QLf(t), this.UpdateCardItemsIndexInPanel(), r++, this.AnimateCardsToPosition(() => {
+                    !(i >= a.length) && (t = a[i], e = (0, GuessJokerDefine_1.getCardPositionConfig)(this.Position), s = UiLayer_1.UiLayer.UiRootItem.GetHeight(), s = e.PositionRate * s / 100, t.SetPosition(Vector2D_1.Vector2D.Create(0, s)), t.SetSize(e.Size ?? 1), t.SetAlpha(e.Alpha ?? 1), t.Show(), this.KLf(t), this.UpdateCardItemsIndexInPanel(), r++, this.AnimateCardsToPosition(() => {
                         r--, n()
                     }), ++i < a.length) ? TimerSystem_1.TimerSystem.Delay(l, h): (o = !0, n())
                 };
@@ -154,7 +154,7 @@ class GuessJokerPositionPanelBase {
     SwapCardPositionsSilently(t, e) {
         var s, i, r = this.GetCardItemByCardId(t),
             o = this.GetCardItemByCardId(e);
-        r && o && (s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetCardDataById(e), i = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetCardDataById(t), s) && i && (r.UpdateCardData(s), o.UpdateCardData(i), this.WLf.set(e, r), this.WLf.set(t, o), this.oLf.SwapCardItemMap(t, e), r.RefreshCardItem(), o.RefreshCardItem())
+        r && o && (s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetCardDataById(e), i = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetCardDataById(t), s) && i && (r.UpdateCardData(s), o.UpdateCardData(i), this.QLf.set(e, r), this.QLf.set(t, o), this.nLf.SwapCardItemMap(t, e), r.RefreshCardItem(), o.RefreshCardItem())
     }
 }
 exports.GuessJokerPositionPanelBase = GuessJokerPositionPanelBase;

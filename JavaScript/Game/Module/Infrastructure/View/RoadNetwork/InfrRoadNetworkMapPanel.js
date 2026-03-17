@@ -15,19 +15,19 @@ const UE = require("ue"),
     InfrRoadNetworkObservatoryMarkItem_1 = require("./InfrRoadNetworkObservatoryMarkItem");
 class InfrRoadNetworkMapPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.c6m = new Map, this.d6m = new InfrRoadNetworkObservatoryMarkItem_1.InfrRoadNetworkObservatoryMarkItem, this.m6m = 0, this.f6m = 0, this.g6m = void 0, this.cz = Vector_1.Vector.Create(), this.euf = !1, this.tsg = 0, this.isg = Protocol_1.Aki.Protocol.a4m.Proto_Road, this.C6m = [0, 1, 2, 3, 4, 5, 6, 7, 8, 18, 19], this.p6m = [10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22], this.TextureStaticLineList = [53, 54, 55, 56, 57, 58, 59, 60, 61, 62], this.oQf = [23, 24, 25, 26, 27, 28, 29, 30, 31, 32], this.TextureLineSweepList = [33, 34, 35, 36, 37, 38, 39, 40, 41, 42], this.v6m = t => {
+        super(...arguments), this.c6m = new Map, this.d6m = new InfrRoadNetworkObservatoryMarkItem_1.InfrRoadNetworkObservatoryMarkItem, this.m6m = 0, this.f6m = 0, this.g6m = void 0, this.cz = Vector_1.Vector.Create(), this.fuf = !1, this.isg = 0, this.rsg = Protocol_1.Aki.Protocol.a4m.Proto_Road, this.C6m = [0, 1, 2, 3, 4, 5, 6, 7, 8, 18, 19], this.p6m = [10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22], this.TextureStaticLineList = [53, 54, 55, 56, 57, 58, 59, 60, 61, 62], this.nQf = [23, 24, 25, 26, 27, 28, 29, 30, 31, 32], this.TextureLineSweepList = [33, 34, 35, 36, 37, 38, 39, 40, 41, 42], this.v6m = t => {
             if (1 === this.f6m) {
                 var i = this.c6m.get(this.m6m);
                 if (i?.SetSelected(!1), i) {
                     const e = this.E6m();
                     i = e.indexOf(this.m6m);
-                    this.GetItem(this.TextureLineSweepList[i]).SetUIActive(!1), this.GetItem(this.oQf[i]).SetUIActive(!1)
+                    this.GetItem(this.TextureLineSweepList[i]).SetUIActive(!1), this.GetItem(this.nQf[i]).SetUIActive(!1)
                 }
             } else 2 === this.f6m && this.d6m.SetSelected(!1);
             this.f6m = 1, this.m6m = t;
             i = this.c6m.get(t);
             const e = this.E6m();
-            (ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(t)?.Status === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? this.GetItem(this.TextureLineSweepList[e.indexOf(t)]) : this.GetItem(this.oQf[e.indexOf(t)])).SetUIActive(!0), i?.Refresh(t), this.g6m?.({
+            (ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(t)?.Status === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? this.GetItem(this.TextureLineSweepList[e.indexOf(t)]) : this.GetItem(this.nQf[e.indexOf(t)])).SetUIActive(!0), i?.Refresh(t), this.g6m?.({
                 DeliveryType: Protocol_1.Aki.Protocol.a4m.Proto_Road,
                 RoadId: t,
                 OpenSource: 0
@@ -124,15 +124,15 @@ class InfrRoadNetworkMapPanel extends UiPanelBase_1.UiPanelBase {
         t && this.SetNeedPlayFinishSeq(t.NeedPlayFinishSeq ?? !1, t.RoadId, t.DeliveryType), this.RefreshAllMarks(), this.T6m()
     }
     RefreshAllMarks() {
-        for (var [t, i] of this.c6m) i.SetNeedPlayFinishSeq(this.euf && this.isg === Protocol_1.Aki.Protocol.a4m.Proto_Road, this.tsg), i.Refresh(t);
-        this.d6m.SetNeedPlayFinishSeq(this.euf && this.isg === Protocol_1.Aki.Protocol.a4m.Proto_Observatory)
+        for (var [t, i] of this.c6m) i.SetNeedPlayFinishSeq(this.fuf && this.rsg === Protocol_1.Aki.Protocol.a4m.Proto_Road, this.isg), i.Refresh(t);
+        this.d6m.SetNeedPlayFinishSeq(this.fuf && this.rsg === Protocol_1.Aki.Protocol.a4m.Proto_Observatory)
     }
     T6m() {
         var t = this.E6m();
         let i = 0;
         for (i = 0; i < t.length; i++) {
             var e = t[i];
-            ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e)?.Status === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? (this.tsg === e && this.isg === Protocol_1.Aki.Protocol.a4m.Proto_Road ? (this.GetItem(this.p6m[i]).SetUIActive(!1), this.GetItem(this.TextureStaticLineList[i]).SetUIActive(!1)) : (this.GetItem(this.p6m[i]).SetUIActive(!1), this.GetItem(this.TextureStaticLineList[i]).SetUIActive(!0)), 21 === this.p6m[i] && this.GetItem(52).SetUIActive(!1)) : (this.GetItem(this.p6m[i]).SetUIActive(!1), this.GetItem(this.TextureStaticLineList[i]).SetUIActive(!1))
+            ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(e)?.Status === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? (this.isg === e && this.rsg === Protocol_1.Aki.Protocol.a4m.Proto_Road ? (this.GetItem(this.p6m[i]).SetUIActive(!1), this.GetItem(this.TextureStaticLineList[i]).SetUIActive(!1)) : (this.GetItem(this.p6m[i]).SetUIActive(!1), this.GetItem(this.TextureStaticLineList[i]).SetUIActive(!0)), 21 === this.p6m[i] && this.GetItem(52).SetUIActive(!1)) : (this.GetItem(this.p6m[i]).SetUIActive(!1), this.GetItem(this.TextureStaticLineList[i]).SetUIActive(!1))
         }
         for (; i < this.p6m.length && i < this.C6m.length;) this.GetItem(this.p6m[i]).SetUIActive(!1), this.GetItem(this.C6m[i]).SetUIActive(!1), i++
     }
@@ -140,15 +140,15 @@ class InfrRoadNetworkMapPanel extends UiPanelBase_1.UiPanelBase {
         this.g6m = t
     }
     SetNeedPlayFinishSeq(t, i, e) {
-        this.euf = t, this.tsg = i, this.isg = e
+        this.fuf = t, this.isg = i, this.rsg = e
     }
     SelectMark(t, i) {
         var e;
-        t === Protocol_1.Aki.Protocol.a4m.Proto_Road ? (this.c6m.get(i)?.SetSelected(!0), e = this.E6m(), (ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(i)?.Status === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? this.GetItem(this.TextureLineSweepList[e.indexOf(i)]) : this.GetItem(this.oQf[e.indexOf(i)])).SetUIActive(!0)) : t === Protocol_1.Aki.Protocol.a4m.Proto_Observatory && this.d6m.SetSelected(!0)
+        t === Protocol_1.Aki.Protocol.a4m.Proto_Road ? (this.c6m.get(i)?.SetSelected(!0), e = this.E6m(), (ModelManager_1.ModelManager.InfrastructureModel.GetRoadDataByRoadId(i)?.Status === Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete ? this.GetItem(this.TextureLineSweepList[e.indexOf(i)]) : this.GetItem(this.nQf[e.indexOf(i)])).SetUIActive(!0)) : t === Protocol_1.Aki.Protocol.a4m.Proto_Observatory && this.d6m.SetSelected(!0)
     }
     DeselectMark() {
         var t;
-        1 === this.f6m ? ((t = this.c6m.get(this.m6m))?.SetSelected(!1), t && (t = this.E6m().indexOf(this.m6m), this.GetItem(this.TextureLineSweepList[t]).SetUIActive(!1), this.GetItem(this.oQf[t]).SetUIActive(!1))) : 2 === this.f6m && this.d6m.SetSelected(!1), this.f6m = 0, this.m6m = -1
+        1 === this.f6m ? ((t = this.c6m.get(this.m6m))?.SetSelected(!1), t && (t = this.E6m().indexOf(this.m6m), this.GetItem(this.TextureLineSweepList[t]).SetUIActive(!1), this.GetItem(this.nQf[t]).SetUIActive(!1))) : 2 === this.f6m && this.d6m.SetSelected(!1), this.f6m = 0, this.m6m = -1
     }
     GetMarkUiPosition(t) {
         var t = this.c6m.get(t);

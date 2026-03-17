@@ -27,9 +27,9 @@ class AttributeSelectPanel extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "VisionRefineAttributeSelect"), this.eGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.G1o, this.GetItem(1).GetOwner())
     }
     RefreshByData(t, e = void 0) {
-        this.eRg(t, e)
+        this.nRg(t, e)
     }
-    async eRg(t, e = void 0) {
+    async nRg(t, e = void 0) {
         await this.eGe.RefreshByDataAsync(t), void 0 !== e && this.eGe.SelectGridProxy(e)
     }
 }

@@ -269,6 +269,7 @@ const gameRpcServiceConfig = {
         IsEntityActive: t => !1,
         GetEntityPos: t => {},
         GetEntityRotation: t => {},
+        GetEntityTags: t => "",
         GetRuntimeActorName: t => "",
         IsRuntimeActorVisible: t => !1,
         CreateOrUpdateTipsActor: (t, e, i) => {},

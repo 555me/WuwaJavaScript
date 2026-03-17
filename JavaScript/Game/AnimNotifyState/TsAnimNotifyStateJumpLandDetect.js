@@ -73,7 +73,7 @@ class TsAnimNotifyStateJumpLandDetect extends UE.KuroAnimNotifyState {
         r.Pitch = 0, r.Yaw = t.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, e), r.Roll = 0
     }
     TrySetMovementMode(t) {
-        ((t.CharacterActorComponent?.Entity)?.GetComponent(242))?.IsOnVehicle || t.KuroSetMovementMode({
+        ((t.CharacterActorComponent?.Entity)?.GetComponent(243))?.IsOnVehicle || t.KuroSetMovementMode({
             Mode: 1,
             CustomMode: 0,
             Context: "[TsAnimNotifyStateJumpLandDetect.K2_NotifyEnd]"

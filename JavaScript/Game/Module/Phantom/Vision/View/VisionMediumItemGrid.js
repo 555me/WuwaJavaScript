@@ -2,12 +2,13 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.VisionMediumItemGrid = void 0;
-const ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
+const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class VisionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
-        super(...arguments), this.$8i = void 0, this.NOe = 0, this.Nji = void 0, this.Oji = void 0, this.kji = void 0, this.Fji = void 0, this.Vji = () => {
+        super(...arguments), this.$8i = void 0, this.NOe = 0, this.Source = 0, this.RoleId = 0, this.Nji = void 0, this.Oji = void 0, this.kji = void 0, this.Fji = void 0, this.Vji = () => {
             this.kji?.(this, this.$8i)
         }, this.Hji = () => {
             this.Fji?.(this, this.$8i)
@@ -39,49 +40,61 @@ class VisionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
     CheckSelectedState(e) {
         return e === this.$8i
     }
-    OnRefresh(e, t, i) {
-        this.$8i = e, this.NOe = i;
-        var i = ModelManager_1.ModelManager.InventoryModel,
+    OnRefresh(e, i, t) {
+        this.$8i = e, this.NOe = t;
+        var t = ModelManager_1.ModelManager.InventoryModel,
             s = e.GetUniqueId(),
-            o = i.IsNewAttributeItem(s),
-            i = i.GetPhantomItemData(s),
-            r = e.GetCurrentSlotData(),
-            h = e.GetQuality(),
-            l = !o && ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListHasNew(e.GetConfigId()),
-            a = {
+            r = t.IsNewAttributeItem(s),
+            t = t.GetPhantomItemData(s),
+            o = e.GetCurrentSlotData(),
+            a = e.GetQuality(),
+            n = !r && ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListHasNew(e.GetConfigId()),
+            h = this.amC(e),
+            l = {
                 Type: 3,
                 Data: e,
                 ItemConfigId: e.GetConfigId(!0),
                 BottomText: "+" + e.GetPhantomLevel().toString(),
-                StarLevel: h,
-                QualityId: h,
-                IsLockVisible: i.GetIsLock(),
-                IsDeprecate: i.GetIsDeprecated(),
-                IsRedDotVisible: l,
-                IsNewVisible: o,
+                StarLevel: a,
+                QualityId: a,
+                IsLockVisible: t.GetIsLock(),
+                IsDeprecate: t.GetIsDeprecated(),
+                IsRedDotVisible: n,
+                IsNewVisible: r,
                 Level: e.GetCost(),
                 IsLevelTextUseChangeColor: !0,
-                FetterGroupId: e.GetFetterGroupId()
+                FetterGroupId: e.GetFetterGroupId(),
+                WarningPanelInfo: h
             };
-        if (0 < r.length) {
-            var d = r[0]?.SlotState ?? 1,
-                n = r[1]?.SlotState ?? 1,
-                M = r[2]?.SlotState ?? 1;
-            switch (h) {
+        if (0 < o.length) {
+            var d = o[0]?.SlotState ?? 1,
+                M = o[1]?.SlotState ?? 1,
+                g = o[2]?.SlotState ?? 1;
+            switch (a) {
                 case 3:
-                    a.VisionSlotStateList = [d];
+                    l.VisionSlotStateList = [d];
                     break;
                 case 4:
-                    a.VisionSlotStateList = [d, n];
+                    l.VisionSlotStateList = [d, M];
                     break;
                 case 5:
-                    a.VisionSlotStateList = [d, n, M]
+                    l.VisionSlotStateList = [d, M, g]
             }
         }
-        ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(s) && (i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(s), l = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(s), a.VisionRoleHeadInfo = {
-            RoleConfigId: i,
+        ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(s) && (t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(s), n = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(s), l.VisionRoleHeadInfo = {
+            RoleConfigId: t,
             VisionUniqueId: s
-        }, a.IsMainVisionVisible = l), this.Apply(a), 0 !== this.GetItemGridExtendToggle().ToggleState && this.SetSelected(!1, !0), this.Oji?.(this)
+        }, l.IsMainVisionVisible = n), this.Apply(l), 0 !== this.GetItemGridExtendToggle().ToggleState && this.SetSelected(!1, !0), this.Oji?.(this)
+    }
+    amC(e) {
+        if (1 === this.Source) {
+            var e = e.GetIncrId(),
+                i = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo;
+            if (!i.GetPhantomCanUse(e, this.RoleId)) return i = i.GetPhantomOccupyRoleId(e, this.RoleId), e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i), {
+                TipText: ConfigManager_1.ConfigManager.TextConfig.GetMultiText("WheelTower_Occupy_Tip"),
+                IconPath: e.Card
+            }
+        }
     }
 }
 exports.VisionMediumItemGrid = VisionMediumItemGrid;

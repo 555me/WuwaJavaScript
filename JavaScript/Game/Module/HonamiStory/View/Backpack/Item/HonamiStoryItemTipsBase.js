@@ -69,7 +69,7 @@ class HonamiStoryItemTipsBase extends UiPanelBase_1.UiPanelBase {
             var t;
             this.ItemData && 2 !== this.ItemData.GetItemType() && (t = this.ItemData) && (t = t.GetBuffTempIdList(), this.SkillLayout?.RefreshByDataDirectlySync(t))
         }, this.Etl = (i, t) => {
-            this.Xcf()
+            this._df()
         }
     }
     OnRegisterComponent() {
@@ -146,7 +146,7 @@ class HonamiStoryItemTipsBase extends UiPanelBase_1.UiPanelBase {
         var r = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic();
         if (i === this.ItemData) return this.ItemData = void 0, this.OnClickedMask(), !1;
         this.OnHideCb && this.OnHideCb(), this.GridLoc = o, this.GridSize = h, this.OnHideCb = e, this.SetTipsVisible(!0);
-        o = 1 === i.GetItemType() ? 2 : 1, h = 1 === i.GetItemType() ? i : void 0, e = HonamiStoryDefine_1.HonamiBackpackTypeMap.get(t), r.SetLogicState(o, h, e), this.CurrentPos = s, this.ItemData = i, this.BackpackType = t, this.RefreshButton(i, t), this.Xcf(), r = i.GetName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r), o = i.GetDesc(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o), this.GetItem(7)?.SetUIActive(!1), h = 1 === i.GetItemType() ? "SP_TipsTypeIcon1" : "SP_TipsTypeIcon2", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h);
+        o = 1 === i.GetItemType() ? 2 : 1, h = 1 === i.GetItemType() ? i : void 0, e = HonamiStoryDefine_1.HonamiBackpackTypeMap.get(t), r.SetLogicState(o, h, e), this.CurrentPos = s, this.ItemData = i, this.BackpackType = t, this.RefreshButton(i, t), this._df(), r = i.GetName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r), o = i.GetDesc(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o), this.GetItem(7)?.SetUIActive(!1), h = 1 === i.GetItemType() ? "SP_TipsTypeIcon1" : "SP_TipsTypeIcon2", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h);
         this.SetSpriteByPath(e, this.GetSprite(2), !1);
         let n = PublicUtil_1.PublicUtil.GetConfigTextByKey(i.GetItemTypeText());
         Info_1.Info.IsBuildShipping || (n += " ID:" + i.GetItemId(), 1 === i.GetItemType() && (s = i, n += ` Type:${i.GetSubType()} Power:` + s.GetBaseEnhance())), this.GetText(3)?.SetText(n);
@@ -208,7 +208,7 @@ class HonamiStoryItemTipsBase extends UiPanelBase_1.UiPanelBase {
         var i;
         this.ItemData.IsLock() ? (this.SetTipsVisible(!1), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_TryDiscardLockItem"), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)) : (i = 1 === this.BackpackType ? 2 : 4, !ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic().IsBackpackView() ? ModelManager_1.ModelManager.HonamiStoryModel.SetItemIntoBag(this.ItemData, i, 3) && (this.SetTipsVisible(!1), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)) : (HonamiStoryController_1.HonamiStoryController.RequestDiscardItem(this.ItemData, i), this.SetTipsVisible(!1), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)))
     }
-    Xcf() {
+    _df() {
         if (Info_1.Info.IsInGamepad()) this.GetItem(24)?.SetUIActive(!1);
         else {
             var t = 2 === this.ItemData.GetItemType(),
