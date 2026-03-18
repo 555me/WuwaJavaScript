@@ -86,6 +86,13 @@ class UiNavigationLogic {
         var a, t = ModelManager_1.ModelManager.UiNavigationModel;
         t && (a = i.GetActionName()) && (t = t.GetOrAddActionHotKeyComponentSet(a), e ? (t.size <= 0 && InputDistributeController_1.InputDistributeController.BindAction(a, UiNavigationLogic.bMe), t.has(i) || t.add(i)) : t.size <= 0 || (t.delete(i), t.size <= 0 && InputDistributeController_1.InputDistributeController.UnBindAction(a, UiNavigationLogic.bMe)))
     }
+    static ReleaseInputAction(i) {
+        var e = ModelManager_1.ModelManager.UiNavigationModel;
+        if (e) {
+            e = e.GetActionHotKeyComponentSet(i);
+            for (const a of new Set(e)) a.IsHotKeyActive() && a.Release()
+        }
+    }
     static BindHotKeyComponentAxis(i, e) {
         var a, t = ModelManager_1.ModelManager.UiNavigationModel;
         t && (a = i.GetAxisName()) && (t = t.GetOrAddAxisHotKeyComponentsSet(a), e ? (t.size <= 0 && InputDistributeController_1.InputDistributeController.BindAxis(a, UiNavigationLogic.ABo), t.has(i) || t.add(i)) : t.size <= 0 || (t.delete(i), t.size <= 0 && InputDistributeController_1.InputDistributeController.UnBindAxis(a, UiNavigationLogic.ABo)))

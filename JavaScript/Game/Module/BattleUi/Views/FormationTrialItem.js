@@ -16,7 +16,7 @@ class FormationTrialItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(0).Clear(), this.fht && this.U$f(this.fht), this.fht = void 0, this.Ddt && this.POf(this.Ddt), this.Ddt = void 0
+        this.fht && this.U$f(this.fht), this.fht = void 0, this.Ddt && this.POf(this.Ddt), this.Ddt = void 0
     }
     SetNameText(t) {
         this.InAsyncLoading() ? this.fht = t : this.U$f(t)
@@ -25,8 +25,7 @@ class FormationTrialItem extends UiPanelBase_1.UiPanelBase {
         this.InAsyncLoading() ? this.Ddt = t : this.POf(t)
     }
     U$f(t) {
-        var e = this.GetText(0);
-        e.Clear(), e.SetText(t)
+        this.GetText(0).SetText(t)
     }
     POf(t) {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);

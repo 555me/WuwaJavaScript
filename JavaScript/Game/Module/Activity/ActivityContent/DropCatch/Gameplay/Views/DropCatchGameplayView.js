@@ -31,9 +31,9 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
         ], this.kKg = () => {
             this.PlaySequence("Use"), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_energy_use"), this.MSr.UseRoleSkill()
         }, this.qKg = () => {
-            UiManager_1.UiManager.OpenView("DropCatchGameplayPauseView", this.MSr)
+            this.MSr.GetGameplayLogic()?.GetGameplayInputMgr().ReleaseMoveInputAction(), UiManager_1.UiManager.OpenView("DropCatchGameplayPauseView", this.MSr)
         }, this.Nvc = () => {
-            UiManager_1.UiManager.OpenView("DropCatchDropItemDetailView", this.MSr)
+            this.MSr.GetGameplayLogic()?.GetGameplayInputMgr().ReleaseMoveInputAction(), UiManager_1.UiManager.OpenView("DropCatchDropItemDetailView", this.MSr)
         }
     }
     OnRegisterComponent() {

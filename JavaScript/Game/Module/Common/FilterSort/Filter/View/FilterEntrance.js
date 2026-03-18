@@ -101,8 +101,7 @@ class FilterEntrance extends UiPanelBase_1.UiPanelBase {
         this.SetActive(0 < this.Mne)
     }
     ahC() {
-        var t;
-        return 0 !== this.Mne && (12 === (t = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(this.Mne).DataType) || 13 === t)
+        return 0 !== this.Mne && 1 === ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(this.Mne).PrefabType
     }
     async hhC() {
         this.ahC() ? (this.S1a || (this.S1a = new FilterToggleItem, await this.S1a.CreateByResourceIdAsync("UiItem_TogFilter", this.RootItem), this.S1a.GetRootItem().SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector), this.S1a.SetFunction(this.Yai)), this.S1a.SetUiActive(!0), this.GetButton(0).RootUIComp.SetUIActive(!1)) : (this.S1a?.SetUiActive(!1), this.GetButton(0).RootUIComp.SetUIActive(!0))

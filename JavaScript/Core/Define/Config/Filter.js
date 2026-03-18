@@ -13,6 +13,9 @@ class Filter {
     get DataType() {
         return this.datatype()
     }
+    get PrefabType() {
+        return this.prefabtype()
+    }
     get RuleList() {
         return GameUtils_1.GameUtils.ConvertToArray(this.rulelistLength(), this.rulelist, this)
     }
@@ -42,35 +45,39 @@ class Filter {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
+    prefabtype() {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     GetRulelistAt(t) {
         return this.rulelist(t)
     }
     rulelist(t) {
-        var s = this.J7.__offset(this.z7, 8);
+        var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     rulelistLength() {
-        var t = this.J7.__offset(this.z7, 8);
+        var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     rulelistArray() {
-        var t = this.J7.__offset(this.z7, 8);
+        var t = this.J7.__offset(this.z7, 10);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     issupportselectall() {
-        var t = this.J7.__offset(this.z7, 10);
+        var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     isselectallunion() {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 14);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     isshowicon() {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     gridtype(t) {
-        var s = this.J7.__offset(this.z7, 16),
+        var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }

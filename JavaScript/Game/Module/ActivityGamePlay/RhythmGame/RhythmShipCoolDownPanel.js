@@ -16,7 +16,7 @@ class RhythmShipCoolDownPanel extends UiPanelBase_1.UiPanelBase {
         this.RootItem?.SetUIActive(!0), this.$pt?.PlayLevelSequenceByName("Start"), e && (this.B7 = e, this.NSC = TimerSystem_1.TimerSystem.Delay(this.B7, 3e3))
     }
     StopCoolDownSequence() {
-        this.$pt?.StopPlayingSequence(), this.NSC && (TimerSystem_1.TimerSystem.Remove(this.NSC), this.NSC = void 0), this.B7 = void 0
+        this.$pt?.StopPlayingSequence(), this.NSC?.Valid() && (TimerSystem_1.TimerSystem.Remove(this.NSC), this.NSC = void 0), this.B7 = void 0
     }
 }
 exports.RhythmShipCoolDownPanel = RhythmShipCoolDownPanel;
