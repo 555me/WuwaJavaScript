@@ -13,17 +13,19 @@ class TsPatchApi {
     constructor() {
         this.bgc = void 0, this.bgc = new UE.KuroBinPatch
     }
-    async Patch(C, T, O, R) {
-        return LauncherLog_1.LauncherLog.Info("will execute patch.", ["old", T], ["new", O], ["diff", C]), UE.BlueprintPathsLibrary.DirectoryExists(O) || UE.KuroLauncherLibrary.MakeDirectory(O), new Promise(A => {
-            this.bgc.ProgressDelegate.Add(R), this.bgc.CompleteDelegate.Add((R, E) => {
+    async Patch(T, O, e, D) {
+        return LauncherLog_1.LauncherLog.Info("will execute patch.", ["old", O], ["new", e], ["diff", T]), UE.BlueprintPathsLibrary.DirectoryExists(e) || UE.KuroLauncherLibrary.MakeDirectory(e), new Promise(A => {
+            const C = (R, E) => {
+                this.bgc.ProgressDelegate.Remove(D), this.bgc.CompleteDelegate.Remove(C);
                 var _ = new Set,
                     H = E ? E.Num() : 0;
                 for (let R = 0; R < H; R++) {
                     var P = E.Get(R);
                     _.add(P)
                 }
-                R === EKuroPatchResult.HPATCH_SUCCESS ? LauncherLog_1.LauncherLog.Info("patch success.", ["old", T], ["new", O], ["diff", C]) : LauncherLog_1.LauncherLog.Error("patch failed.", ["old", T], ["new", O], ["diff", C], ["code", R], ["successFiles", LauncherSerialize_1.LauncherJson.Stringify(_)]), A([R, _])
-            }), this.bgc.BeginPatch(C, T, O)
+                R === EKuroPatchResult.HPATCH_SUCCESS ? LauncherLog_1.LauncherLog.Info("patch success.", ["old", O], ["new", e], ["diff", T]) : LauncherLog_1.LauncherLog.Error("patch failed.", ["old", O], ["new", e], ["diff", T], ["code", R], ["successFiles", LauncherSerialize_1.LauncherJson.Stringify(_)]), A([R, _])
+            };
+            this.bgc.ProgressDelegate.Add(D), this.bgc.CompleteDelegate.Add(C), this.bgc.BeginPatch(T, O, e)
         })
     }
 }
