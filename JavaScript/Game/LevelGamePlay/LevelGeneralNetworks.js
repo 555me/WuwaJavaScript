@@ -505,8 +505,8 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
             n ? (a = n.AfterGetRewardAction) && 0 !== a.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "开始执行玩法开启/刷新动作"), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(a, LevelGeneralContextDefine_1.LevelPlayContext.Create(n.Id), t.W5n, t.w5n, t.K5n, t.mvs, t.sS_)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知玩法执行行为时：对应的玩法不存在，联系程序检查Bug", ["treeType", GeneralLogicTreeDefine_1.btTypeLogString[Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay]], ["treeId", e]);
             break;
         case Protocol_1.Aki.Protocol.TOs.Uvs:
-            a = o.Uvs.B5n, n = ModelManager_1.ModelManager.QuestNewModel.GetQuest(a);
-            if (!n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知任务执行行为时：对应的任务不存在，联系程序检查Bug", ["treeType", GeneralLogicTreeDefine_1.btTypeLogString[Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest]], ["treeId", a]));
+            a = o.Uvs.B5n, n = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(a);
+            if (!n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知任务执行行为时：对应的任务配置不存在", ["treeType", GeneralLogicTreeDefine_1.btTypeLogString[Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest]], ["treeId", a]));
             e = n.ActiveActions;
             e && 0 !== e.length && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, LevelGeneralContextDefine_1.QuestContext.Create(a), t.W5n, t.w5n, t.K5n, t.mvs, t.sS_);
             break;

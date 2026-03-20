@@ -36,7 +36,7 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
             var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetFormationHelpId();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         }, this.tWt = () => {
-            const e = [...ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet];
+            const e = this.lRC();
             if (0 === e.length) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AtLeastOnePlayer");
             else {
                 const i = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(this.yq);
@@ -48,7 +48,7 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
         }, this.AYm = () => {
             var e = [...this.A_C(), ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()];
             const t = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
-            e = e.filter(e => !t.has(e)), e = [...t, ...e];
+            e = e.filter(e => !t.has(e)), e = [...this.lRC(), ...e];
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam({
                 AgentType: 0,
                 RoleIdList: e,
@@ -122,7 +122,8 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
         this.GetItem(14).SetUIActive(!e.IsPass && i < t.RecommendLevel)
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.FlagChallengeModel.SaveFormationInfo(this.LOe, ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet), ModelManager_1.ModelManager.RoleSelectModel.ClearData()
+        var e = this.lRC();
+        ModelManager_1.ModelManager.FlagChallengeModel.SaveFormationInfo(this.LOe, new Set(e)), ModelManager_1.ModelManager.RoleSelectModel.ClearData()
     }
     vsC() {
         var e = this.OpenParam;
@@ -175,6 +176,14 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
             i.push(r)
         }
         this.tFe.RefreshByData(i)
+    }
+    lRC() {
+        var t = [];
+        for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
+            var i = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.get(e);
+            i && t.push(i.GetRoleId())
+        }
+        return t
     }
 }
 exports.FlagChallengeSelectRoleView = FlagChallengeSelectRoleView;

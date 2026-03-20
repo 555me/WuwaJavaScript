@@ -344,7 +344,7 @@ class ResPackageInfo {
         }
     }
     rSC(e) {
-        e.Pak.GetLocalSize() < e.Pak.ExpectSize && this.VyC.push(e.Pak), e.Sig && e.Sig.GetLocalSize() < e.Sig.ExpectSize && this.VyC.push(e.Sig)
+        e.Pak.GetSelfSize() !== e.Pak.ExpectSize && (e.Pak.DeleteSelf(), this.VyC.push(e.Pak)), e.Sig && e.Sig.GetSelfSize() !== e.Sig.ExpectSize && (e.Sig.DeleteSelf(), this.VyC.push(e.Sig))
     }
     oSC(e) {
         if (e)

@@ -199,9 +199,12 @@ class GameSettingsDeviceRender {
     static Is120FrameGPU() {
         return this.DNa ? ("AMD" === this.DNa || "NVIDIA" === this.DNa || "Intel" === this.DNa) && 1300 < this.DeviceScore || "Intel" === this.DNa && 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameQualitySettingsManager尚未初始化"), !1)
     }
+    static IsOldLaptopCPU() {
+        return !!(this.CPUBrand.includes("14900") || this.CPUBrand.includes("14790") || this.CPUBrand.includes("14700") || this.CPUBrand.includes("14650") || this.CPUBrand.includes("14600") || this.CPUBrand.includes("14500") || this.CPUBrand.includes("14490") || this.CPUBrand.includes("14450") || this.CPUBrand.includes("14400") || this.CPUBrand.includes("13980") || this.CPUBrand.includes("13950") || this.CPUBrand.includes("13905") || this.CPUBrand.includes("13900") || this.CPUBrand.includes("13800") || this.CPUBrand.includes("13790") || this.CPUBrand.includes("13705") || this.CPUBrand.includes("13700") || this.CPUBrand.includes("13650") || this.CPUBrand.includes("13620") || this.CPUBrand.includes("13600") || this.CPUBrand.includes("13500") || this.CPUBrand.includes("13490") || this.CPUBrand.includes("13450") || this.CPUBrand.includes("13400") || this.CPUBrand.includes("12950") || this.CPUBrand.includes("12900") || this.CPUBrand.includes("12850") || this.CPUBrand.includes("12800") || this.CPUBrand.includes("12700") || this.CPUBrand.includes("12650") || this.CPUBrand.includes("12600") || this.CPUBrand.includes("12500") || this.CPUBrand.includes("11980") || this.CPUBrand.includes("11950") || this.CPUBrand.includes("11900") || this.CPUBrand.includes("11850") || this.CPUBrand.includes("11800") || this.CPUBrand.includes("11700") || this.CPUBrand.includes("10980") || this.CPUBrand.includes("10940") || this.CPUBrand.includes("10920") || this.CPUBrand.includes("10900") || this.CPUBrand.includes("10885") || this.CPUBrand.includes("10875") || this.CPUBrand.includes("10870") || this.CPUBrand.includes("10850") || this.CPUBrand.includes("10700") || this.CPUBrand.includes("9980") || this.CPUBrand.includes("9940") || this.CPUBrand.includes("9920") || this.CPUBrand.includes("9900") || this.CPUBrand.includes("9880") || this.CPUBrand.includes("9820") || this.CPUBrand.includes("9800") || this.CPUBrand.includes("9-7900") || this.CPUBrand.includes("7-7820") || this.CPUBrand.includes("7-6900") || this.CPUBrand.includes("9-185") || this.CPUBrand.includes("7-165") || this.CPUBrand.includes("7-155") || this.CPUBrand.includes("5-135") || this.CPUBrand.includes("5-125") || this.CPUBrand.includes("9-3495") || this.CPUBrand.includes("9-3475") || this.CPUBrand.includes("7-3465") || this.CPUBrand.includes("7-3455") || this.CPUBrand.includes("7-3445") || this.CPUBrand.includes("5-3435") || this.CPUBrand.includes("5-3425") || this.CPUBrand.includes("7-1270") || this.CPUBrand.includes("7-1260") || this.CPUBrand.includes("5-1250") || this.CPUBrand.includes("5-1240") || this.CPUBrand.includes("9700") || this.CPUBrand.includes("9600") || this.CPUBrand.includes("8945") || this.CPUBrand.includes("8845") || this.CPUBrand.includes("8840") || this.CPUBrand.includes("8700") || this.CPUBrand.includes("7980") || this.CPUBrand.includes("7970") || this.CPUBrand.includes("7960") || this.CPUBrand.includes("7950") || this.CPUBrand.includes("7945") || this.CPUBrand.includes("7940") || this.CPUBrand.includes("7900") || this.CPUBrand.includes("7845") || this.CPUBrand.includes("7840") || this.CPUBrand.includes("7800") || this.CPUBrand.includes("7745") || this.CPUBrand.includes("7735") || this.CPUBrand.includes("7700") || this.CPUBrand.includes("6980") || this.CPUBrand.includes("6900") || this.CPUBrand.includes("6800") || this.CPUBrand.includes("5980") || this.CPUBrand.includes("5975") || this.CPUBrand.includes("5965") || this.CPUBrand.includes("5955") || this.CPUBrand.includes("5950") || this.CPUBrand.includes("5945") || this.CPUBrand.includes("5900") || this.CPUBrand.includes("5800") || this.CPUBrand.includes("5700") || this.CPUBrand.includes("4900") || this.CPUBrand.includes("4800") || this.CPUBrand.includes("4700") || this.CPUBrand.includes("3975") || this.CPUBrand.includes("3970") || this.CPUBrand.includes("3960") || this.CPUBrand.includes("3955") || this.CPUBrand.includes("3950") || this.CPUBrand.includes("3945") || this.CPUBrand.includes("3900") || this.CPUBrand.includes("3800") || this.CPUBrand.includes("3700") || this.CPUBrand.includes("2950") || this.CPUBrand.includes("2920") || this.CPUBrand.includes("2700") || this.CPUBrand.includes("1950") || this.CPUBrand.includes("1920") || this.CPUBrand.includes("1900") || this.CPUBrand.includes("1800") || this.CPUBrand.includes("1700") || this.CPUBrand.includes("Intel(R) Core(TM) i5-11600K") || this.CPUBrand.includes("Intel(R) Core(TM) i5-12490F") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 9 28") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 9 27") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 7 26") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 7 25") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 5 24") || this.CPUBrand.includes("Intel(R) Core(TM) Ultra 5 23") || this.CPUBrand.includes("AMD Ryzen 5 9") || this.CPUBrand.includes("AMD Ryzen 7 9") || this.CPUBrand.includes("AMD Ryzen 9 9") || this.CPUBrand.includes("AMD Ryzen 5 8600") || this.CPUBrand.includes("AMD Ryzen 7 7435H"))
+    }
     static IsLaptopCPU() {
-        var e, t = this.CPUBrand.toUpperCase();
-        return t.includes("INTEL") ? (e = /\b\d+(K|F|KF|T)\b/, /\b\d+(HX|HK|H|P|U|Y|G1|G2|G3|G4|G5|G6|G7)\b/.test(t) && !e.test(t)) : !!t.includes("AMD") && (e = /\b(H|HS|HX|U)\b/, /\b\d+(H|HS|HX|U)\b/.test(t) || e.test(t))
+        var e, t;
+        return this.IsOldLaptopCPU() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "IsOldLaptopCPU"), !0) : (e = this.CPUBrand.toUpperCase()).includes("INTEL") ? (t = /\b\d+(K|F|KF|T)\b/, /\b\d+(HX|HK|H|P|U|Y|G1|G2|G3|G4|G5|G6|G7)\b/.test(e) && !t.test(e)) : !!e.includes("AMD") && (t = /\b(H|HS|HX|U)\b/, /\b\d+(H|HS|HX|U)\b/.test(e) || t.test(e))
     }
     static IsNvidiaLaptopGPU() {
         return "NVIDIA" === this.DNa && this.RNa.includes("Laptop")
@@ -328,18 +331,18 @@ class GameSettingsDeviceRender {
                     break
                 } s = s && !i
         } else {
-            var o = UE.KismetSystemLibrary.GetVulkanAllowedModels(),
-                h = UE.KismetSystemLibrary.GetVulkanBlockedModels(),
+            var h = UE.KismetSystemLibrary.GetVulkanAllowedModels(),
+                o = UE.KismetSystemLibrary.GetVulkanBlockedModels(),
                 c = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceModel();
             if (0 !== c.length) {
                 let t = !1;
-                for (let e = 0; e < o.Num(); ++e)
-                    if (o.Get(e).includes(c)) {
+                for (let e = 0; e < h.Num(); ++e)
+                    if (h.Get(e).includes(c)) {
                         t = !0;
                         break
                     } let i = !1;
-                for (let e = 0; e < h.Num(); ++e)
-                    if (h.Get(e).includes(c)) {
+                for (let e = 0; e < o.Num(); ++e)
+                    if (o.Get(e).includes(c)) {
                         i = !0;
                         break
                     } s = t && !i

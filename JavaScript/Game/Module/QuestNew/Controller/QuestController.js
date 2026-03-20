@@ -175,22 +175,9 @@ exports.QuestNewController = QuestNewController, (_a = QuestNewController).Vro =
     var e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(),
         t = ConfigManager_1.ConfigManager.AreaConfig?.GetLevelOneAreaId(e);
     if (t) {
-        var o, r, a = QuestNewController.Fro(),
-            n = ModelManager_1.ModelManager.QuestNewModel;
-        for ([o, r] of n.GetCanAcceptQuest())
-            if (r) {
-                var l = n.GetQuestConfig(o);
-                if (l) {
-                    var s = l.AddInteractOption;
-                    if (s) {
-                        s = ModelManager_1.ModelManager.WorldMapModel.GetEntityAreaId(s.EntityId, l?.DungeonId);
-                        if (ConfigManager_1.ConfigManager.AreaConfig?.GetLevelOneAreaId(s) === t || a === o) {
-                            if (n.GetQuest(o)) return;
-                            n.AddQuest(o)?.UpdateState(Protocol_1.Aki.Protocol.hTs.CTs, 0)
-                        } else n.RemoveQuest(o)
-                    }
-                }
-            }
+        var o, r, a, n, l = QuestNewController.Fro(),
+            s = ModelManager_1.ModelManager.QuestNewModel;
+        for ([o, r] of s.GetCanAcceptQuest()) r && (a = s.GetQuestConfig(o)) && (n = a.AddInteractOption) && (n = ModelManager_1.ModelManager.WorldMapModel.GetEntityAreaId(n.EntityId, a?.DungeonId), ConfigManager_1.ConfigManager.AreaConfig?.GetLevelOneAreaId(n) === t || l === o ? s.GetQuest(o) || s.AddQuest(o)?.UpdateState(Protocol_1.Aki.Protocol.hTs.CTs, 0) : (s.RemoveQuest(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "AreaChanged.RemoveQuest", ["questId", o])))
     }
 }, QuestNewController.bro = e => {
     var t;

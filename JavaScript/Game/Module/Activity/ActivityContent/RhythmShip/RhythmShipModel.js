@@ -162,7 +162,7 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     }
     GetSubLevelRedDotActive(e) {
         var r;
-        return !(!this.GetSubLevelActivityId(e) || !(r = this.ActivityData) || r.RedDotInfo?.Szg.includes(e) || !this.GetSubLevelIsUnlock(e))
+        return !(!this.GetSubLevelActivityId(e) || !(r = this.ActivityData) || r.RedDotInfo?.Szg.includes(e) || !(this.GetSubLevelIsUnlock(e) && (r = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(e)) && (e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(r.LevelId)) && this.GetPlanetLevelUnlock(e.Planet)))
     }
     GetPlanetRedDotActive(e) {
         if (this.GetPlanetActivityId(e)) {

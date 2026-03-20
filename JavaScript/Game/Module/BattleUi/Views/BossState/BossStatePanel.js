@@ -49,7 +49,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         ]
     }
     InitializeTemp() {
-        this.xrt = CommonParamById_1.configCommonParamById.GetIntConfig("BossStateShowDistance"), this.wrt = CommonParamById_1.configCommonParamById.GetIntConfig("BossStateShowMaxDistance"), this.TrC()
+        this.xrt = CommonParamById_1.configCommonParamById.GetIntConfig("BossStateShowDistance"), this.wrt = CommonParamById_1.configCommonParamById.GetIntConfig("BossStateShowMaxDistance")
     }
     async InitializeAsync() {
         await this.Frt(), this.RrC()
@@ -57,7 +57,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     Reset() {
         this.qrt(), this.ErC(), this.Hrt(), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, !1), super.Reset()
     }
-    TrC() {
+    InitializeBossBarList() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (t)
             for (const e of t) e.IsInit && this.LrC(e) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe)

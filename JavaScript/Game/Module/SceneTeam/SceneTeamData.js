@@ -81,7 +81,7 @@ class SceneTeamPlayer {
         return !1
     }
     wvl(t, e) {
-        e ? t.EnableByKey(1, !0) : (t.DisableByKey(1, !0), t.GetComponent(101)?.SetTeamTag(2))
+        e ? (t.GetComponent(0).SetVisible(!0), t.EnableByKey(1, !0)) : (t.DisableByKey(1, !0), t.GetComponent(101)?.SetTeamTag(2))
     }
 }
 exports.SceneTeamPlayer = SceneTeamPlayer;

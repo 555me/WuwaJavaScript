@@ -46,13 +46,13 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye)
     }
     static OnLeaveLevel() {
-        return 0 !== this.X0C && (AudioSystem_1.AudioSystem.ExecuteAction(this.X0C, 0, {
+        return this._RC && (0 !== this.X0C && (AudioSystem_1.AudioSystem.ExecuteAction(this.X0C, 0, {
             TransitionDuration: 0
         }), this.X0C = 0), 0 !== this.MEC && (AudioSystem_1.AudioSystem.ExecuteAction(this.MEC, 0, {
             TransitionDuration: 0
         }), this.MEC = 0), 0 !== this.EEC && (AudioSystem_1.AudioSystem.ExecuteAction(this.EEC, 0, {
             TransitionDuration: 0
-        }), this.EEC = 0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount " + this.TIC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), super.OnLeaveLevel()
+        }), this.EEC = 0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount " + this.TIC), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OpenView, this.FQe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), this._RC = !1), super.OnLeaveLevel()
     }
     static async LVg() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "StartRhythmGame");
@@ -243,8 +243,8 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
         return this.X2n
     }
 }
-exports.RhythmGameController = RhythmGameController, (_a = RhythmGameController).UVg = void 0, RhythmGameController.Hnr = void 0, RhythmGameController.zie = void 0, RhythmGameController.BVg = void 0, RhythmGameController.kVg = !1, RhythmGameController.qVg = TickSystem_1.TickSystem.InvalidId, RhythmGameController.H1C = void 0, RhythmGameController.Y0C = void 0, RhythmGameController.j3g = -1, RhythmGameController.z1f = 0, RhythmGameController.X2n = !1, RhythmGameController.aSC = !1, RhythmGameController.RvC = !1, RhythmGameController.uMC = [], RhythmGameController.PlayerCanInput = !1, RhythmGameController.IIC = !1, RhythmGameController.X0C = 0, RhythmGameController.dMC = 0, RhythmGameController.MEC = 0, RhythmGameController.EEC = 0, RhythmGameController.TIC = -1, RhythmGameController.tTC = !0, RhythmGameController.iTC = 0, RhythmGameController.oTC = 0, RhythmGameController.rTC = !1, RhythmGameController.nTC = .005, RhythmGameController.nye = () => {
-    _a.BTC = 0, 53 !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType ? _a.JV() : (_a.JV(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, _a.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, _a.$Ge), ControllerHolder_1.ControllerHolder.GameModeController.AddWorldDoneBlocker(async () => _a.LVg()))
+exports.RhythmGameController = RhythmGameController, (_a = RhythmGameController).UVg = void 0, RhythmGameController.Hnr = void 0, RhythmGameController.zie = void 0, RhythmGameController.BVg = void 0, RhythmGameController.kVg = !1, RhythmGameController.qVg = TickSystem_1.TickSystem.InvalidId, RhythmGameController.H1C = void 0, RhythmGameController.Y0C = void 0, RhythmGameController.j3g = -1, RhythmGameController.z1f = 0, RhythmGameController.X2n = !1, RhythmGameController.aSC = !1, RhythmGameController.RvC = !1, RhythmGameController.uMC = [], RhythmGameController._RC = !1, RhythmGameController.PlayerCanInput = !1, RhythmGameController.IIC = !1, RhythmGameController.X0C = 0, RhythmGameController.dMC = 0, RhythmGameController.MEC = 0, RhythmGameController.EEC = 0, RhythmGameController.TIC = -1, RhythmGameController.tTC = !0, RhythmGameController.iTC = 0, RhythmGameController.oTC = 0, RhythmGameController.rTC = !1, RhythmGameController.nTC = .005, RhythmGameController.nye = () => {
+    _a.BTC = 0, 53 !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType ? (_a._RC = !1, _a.JV()) : (_a._RC = !0, _a.JV(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, _a.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, _a.$Ge), ControllerHolder_1.ControllerHolder.GameModeController.AddWorldDoneBlocker(async () => _a.LVg()))
 }, RhythmGameController.cMC = t => {
     switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnGameEvent", ["event", t]), t) {
         case 3:
