@@ -103,7 +103,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         return this.TurnActionController?.Dispose(), this.ExpressionController?.Dispose(), super.OnEnd(), this.wqf(), this.oin && (this.fin(), this.kre()), !0
     }
     OnClear() {
-        return this.TurnActionController = void 0, this.oin && (this.StateMachine?.Destroy(), this.pin()), !0
+        return this.TurnActionController = void 0, !this.oin || (this.StateMachine?.Destroy(), this.pin(), super.OnClear())
     }
     InitStateMachine() {
         var t;

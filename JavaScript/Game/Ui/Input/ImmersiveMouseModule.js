@@ -60,6 +60,9 @@ class ImmersiveMouseModule {
     IsImmersiveModeEnabled() {
         return this.KLd
     }
+    IsImmersiveInputPaused() {
+        return 0 < this.qua.size
+    }
     PauseImmersiveMode(e, t = !0, i = !0) {
         this.qua.add(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 暂停鼠标沉浸模式 ", ["Reason", e], ["bReset", t], ["bShowCursor", i]), this.KLd && (t && this.Reset(), i) && this.pEC(!0)
     }

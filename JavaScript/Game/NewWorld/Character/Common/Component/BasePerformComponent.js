@@ -29,7 +29,7 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
         return this.AnimComp = this.Entity.GetComponent(47), this.gj_ = new PerformMachine_1.PerformMachine(this), this.gj_.Init(), !0
     }
     OnClear() {
-        return this.gj_.Clear(), !(this.gj_ = void 0)
+        return this.gj_?.Clear(), !(this.gj_ = void 0)
     }
     IsMontagePlaying() {
         return this.AnimComp.MontageManager.IsMontagePlaying()

@@ -151,7 +151,8 @@ class InputManager {
         n && (2 === n.ShowCursorType ? Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为UI表中，此界面的显示鼠标类型为：不影响鼠标显隐藏", ["viewName", e]) : 0 !== InputManager.ymr ? Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为运行了总是显示鼠标的GM指令") : this.Umr.Has(e) ? (this.Umr.Remove(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏鼠标成功", ["viewName", e], ["ShowCursorType", n.ShowCursorType]), this.Zpc(e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为此界面没有再显示鼠标界面列表中", ["viewName", e], ["ShowMouseViewList", this.Umr]))
     }
     static Zpc(e) {
-        var t = this.Umr.HasAny() && !this.IsImmersiveMouseModeEnabled();
+        var t = this.IsImmersiveMouseModeEnabled() && !this.IsImmersiveInputPaused(),
+            t = this.Umr.HasAny() && !t;
         this.SetAlwaysShowCursor(t), "NetWorkMaskView" !== e && (t ? GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe") : GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
     }
     static Imr() {
@@ -222,6 +223,9 @@ class InputManager {
     }
     static IsImmersiveMouseModeEnabled() {
         return void 0 !== this.ImmersiveMouseModule && this.ImmersiveMouseModule.IsImmersiveModeEnabled()
+    }
+    static IsImmersiveInputPaused() {
+        return void 0 !== this.ImmersiveMouseModule && this.ImmersiveMouseModule.IsImmersiveInputPaused()
     }
     static GetImmersiveInputWakeState() {
         return this.avC
