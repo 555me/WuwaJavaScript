@@ -75,7 +75,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         return this.UiC
     }
     set VehicleInfo(e) {
-        this.UiC !== e && ((this.UiC = e) ? void 0 !== this.sxr && (this.Enable(this.sxr, "VehicleInfo"), this.sxr = void 0) : void 0 === this.sxr && this.Disable("VehicleInfo"))
+        this.UiC !== e && ((this.UiC = e) ? void 0 !== this.sxr && (this.Enable(this.sxr, "VehicleInfo"), this.sxr = void 0) : void 0 === this.sxr && (this.sxr = this.Disable("VehicleInfo")))
     }
     get IsDriver() {
         return !!this.VehicleInfo?.IsDriver

@@ -42,7 +42,7 @@ class NpcStandbyShowInfo {
 class NpcPerformIdleState extends NpcPerformBaseState_1.NpcPerformBaseState {
     constructor() {
         super(...arguments), this.ker = !1, this.Fer = -0, this.Ver = -0, this.Her = -0, this.jer = -0, this.Xaa = !1, this.Wer = !1, this.Ker = !1, this.Rga = void 0, this.Qer = void 0, this.Xer = void 0, this.Jer = void 0, this.zer = IComponent_1.ENpcStandbyShowFinitelyPlayMode.Randomly, this.Zer = 0, this.etr = !1, this.ttr = !1, this.itr = !1, this.rtr = void 0, this.ntr = void 0, this.atr = !1, this._Ll = void 0, this.gqn = void 0, this._tr = (t, i) => {
-            this.ker = !0, this.Xaa = !1, this.Wer = !1, this.Qer = void 0, this.Xer = void 0, this.etr = !1, this.utr(), this.Owner.Entity.GetComponent(200).AnyIdleLoopMontagePlaying = !1
+            this.ker = !0, this.Xaa = !1, this.Wer = !1, this.Qer = void 0, this.Xer = void 0, this.etr = !1, this.utr(), this.Owner.Entity ? this.Owner.Entity.GetComponent(200).AnyIdleLoopMontagePlaying = !1 : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 26, "[NpcPerformIdleState.OnIdleMontageEnded] Owner Entity is invalid", ["PbDataID", this.ConfigId], ["OwnerId", this.Owner?.PbDataId], ["montage", t?.GetName()])
         }, this.ctr = !1, this.mtr = !1, this.dtr = !1, this.Ctr = void 0, this.ftr = () => {
             this.StateMachine.Switch(2)
         }, this.ptr = () => {
@@ -104,16 +104,16 @@ class NpcPerformIdleState extends NpcPerformBaseState_1.NpcPerformBaseState {
         var t;
         this.rtr && (this.ntr = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.rtr), this.ntr) && (t = this.ntr.Entity.GetComponent(210)?.GetSubEntityInteractLogicController()) && t.IsSceneInteractionLoadCompleted() && (t.UnPossess(this.Owner.Entity), t.ResetCollision())
     }
-    Itr(r = !1) {
+    Itr(n = !1) {
         if (!this.Xaa && !this.Wer) {
-            const n = this.Owner.Entity.GetComponent(200),
+            const r = this.Owner.Entity.GetComponent(200),
                 o = this.Ker ? this.Rga : this.Rtr();
             if (o && o.MontagePath && "" !== o.MontagePath && "Empty" !== o.MontagePath) {
                 var t = o.MontagePath;
                 const a = o.ExpressionId;
-                this.Xaa = !0, this.Rga && (n.AnyIdleLoopMontagePlaying = !0), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimMontage, (t, i) => {
+                this.Xaa = !0, this.Rga && (r.AnyIdleLoopMontagePlaying = !0), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimMontage, (t, i) => {
                     var e, s, h;
-                    this?.Owner?.Valid && (!t?.IsValid() || 1 !== n?.GetCurrentState() ? (this.Xaa = !1, n.AnyIdleLoopMontagePlaying = !1) : (s = t.SequenceLength, e = r ? CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION : void 0, s = this.Ker || -1 === o.Time || o.Time > s, h = !this.Ker && 0 < o.Time ? o.Time * MathUtils_1.MathUtils.SecondToMillisecond : void 0, this.Qer = t, this.Xer = i, this.Wer = !0, n.ExpressionController.ChangeFaceForExpression(t, a), this.PlayMontage({
+                    this?.Owner?.Valid && (!t?.IsValid() || 1 !== r?.GetCurrentState() ? (this.Xaa = !1, r.AnyIdleLoopMontagePlaying = !1) : (s = t.SequenceLength, e = n ? CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION : void 0, s = this.Ker || -1 === o.Time || o.Time > s, h = !this.Ker && 0 < o.Time ? o.Time * MathUtils_1.MathUtils.SecondToMillisecond : void 0, this.Qer = t, this.Xer = i, this.Wer = !0, r.ExpressionController.ChangeFaceForExpression(t, a), this.PlayMontage({
                         MontageAsset: t,
                         AnimStateParam: o.State,
                         IsLoop: s,
