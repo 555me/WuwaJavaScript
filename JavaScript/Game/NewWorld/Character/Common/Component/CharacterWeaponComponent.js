@@ -231,7 +231,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
     }
     OpenParagliding(t) {
         var i, e;
-        this.ParaglidingIsOpen = t, this.Paragliding && ((i = this.Paragliding.GetAnimInstance()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞", ["bOpen", t], ["location", this.Paragliding?.D_K2_GetComponentLocation()?.ToString()], ["characterLocation", this.ActorComp?.ActorLocation?.ToString()]), (e = this.y5r?.GetAkComponent()) && (t ? AudioSystem_1.AudioSystem.PostEvent("play_role_com_paragliding_open", e) : AudioSystem_1.AudioSystem.PostEvent("play_role_com_paragliding_close", e)), i.SetOpenParagliding(t), i.SyncAnimStates(void 0), this.HQr(!t), t || UE.KuroAnimLibrary.EndAnimNotifyStates(i)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞: 异步未加载完成返回"))
+        this.ParaglidingIsOpen = t, this.Paragliding && ((i = this.Paragliding.GetAnimInstance()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞", ["bOpen", t], ["location", this.Paragliding?.D_K2_GetComponentLocation()?.ToString()], ["characterLocation", this.ActorComp?.ActorLocation?.ToString()]), t && (e = this.y5r?.GetAkComponent()) && AudioSystem_1.AudioSystem.PostEvent("play_role_com_paragliding_open", e), i.SetOpenParagliding(t), i.SyncAnimStates(void 0), this.HQr(!t), t || UE.KuroAnimLibrary.EndAnimNotifyStates(i)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞: 异步未加载完成返回"))
     }
     SetNewParagliding(t) {
         const i = ModelUtil_1.ModelUtil.GetModelConfig(t);
