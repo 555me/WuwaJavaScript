@@ -44,14 +44,14 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
         return this.IsUseFixLocation
     }
     OnStart() {
-        return super.OnStart(), this.ActorComp = this.Entity.GetComponent(2), this.AnimComp = this.Entity.GetComponent(47), this.Owner = this.ActorComp.Owner, this.InitFromEntityData(), this.MaterialController = new NpcMaterialController_1.NpcMaterialController(this.Entity), !0
+        return super.OnStart(), this.ActorComp = this.Entity.GetComponent(2), this.AnimComp = this.Entity.GetComponent(49), this.Owner = this.ActorComp.Owner, this.InitFromEntityData(), this.MaterialController = new NpcMaterialController_1.NpcMaterialController(this.Entity), !0
     }
     OnActivate() {
         super.OnActivate(), this.InitVisibleDitherCheck(), this.IsUseFixLocation && this.FixNpcOnInitLocation()
     }
     OnEnd() {
         this.MaterialController?.Dispose(), this.DestroyVisibleDitherEvent();
-        var t = this.Entity.GetComponent(239);
+        var t = this.Entity.GetComponent(241);
         for (const e of this.CueHandles) t?.RemoveCueByHandle(e);
         return this.CueHandles.clear(), super.OnEnd(), !0
     }
@@ -66,7 +66,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
     }
     TrySetNpcDither(t, e) {
         var i = this.ActorComp?.Actor?.DitherEffectController;
-        i && !this.IsPendingDestroy && (t ? (this.IsNpcFirstVisible && ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && (this.IsNpcFirstVisible = !1, t = (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) ? Vector_1.Vector.Dist2D(t, this.ActorComp.ActorLocationProxy) : -1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("NPC", 50, "NPC首次显示", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["EntityId", this.Entity.Id], ["CreatureId", this.ActorComp?.CreatureData.GetCreatureDataId()], ["ShowRange", this.GetNpcShowRange()], ["Dist", t], ["IsForce", this.IsForceInShowRange]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcPerformComp] NPC显示", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureData", this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterAppearEffect(1, 1, !1), this.Entity.GetComponent(87)?.EnableHeadInfo(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcPerformComp] NPC隐藏", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureData", this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterDisappearEffect(1, 1, !1), this.Entity.GetComponent(87)?.EnableHeadInfo(!1)))
+        i && !this.IsPendingDestroy && (t ? (this.IsNpcFirstVisible && ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && (this.IsNpcFirstVisible = !1, t = (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) ? Vector_1.Vector.Dist2D(t, this.ActorComp.ActorLocationProxy) : -1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("NPC", 50, "NPC首次显示", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["EntityId", this.Entity.Id], ["CreatureId", this.ActorComp?.CreatureData.GetCreatureDataId()], ["ShowRange", this.GetNpcShowRange()], ["Dist", t], ["IsForce", this.IsForceInShowRange]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcPerformComp] NPC显示", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureData", this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterAppearEffect(1, 1, !1), this.Entity.GetComponent(89)?.EnableHeadInfo(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcPerformComp] NPC隐藏", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureData", this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterDisappearEffect(1, 1, !1), this.Entity.GetComponent(89)?.EnableHeadInfo(!1)))
     }
     RefreshNpcDither(t) {
         var e = this.IsForceInShowRange || !this.IsNpcOutShowRange;
@@ -105,8 +105,8 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
             Mode: 5,
             Context: "[NpcPerformComponent.FixNpcOnInitLocation]"
         }), this.ActorComp.SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), "NPC待机表演使用固定位置", !1);
-        var t = this.Entity.GetComponent(192),
-            e = this.Entity.GetComponent(124);
+        var t = this.Entity.GetComponent(194),
+            e = this.Entity.GetComponent(126);
         t?.Disable("NPC待机表演使用固定位置"), e?.Disable("NPC待机表演使用固定位置")
     }
     CanSwitchAnimState(t) {
@@ -138,7 +138,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
                     IsNoTransition: !0,
                     Context: "默认出生动画状态"
                 }), e?.DefaultPerform?.BuffEffectIds) {
-                var i = this.Entity.GetComponent(239);
+                var i = this.Entity.GetComponent(241);
                 for (const r of e.DefaultPerform.BuffEffectIds) this.CueHandles.add(i.AddCue(r))
             }
             if (e?.NpcSpecialMarks)
@@ -146,5 +146,5 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
         }
     }
 };
-NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], NpcPerformComponent), exports.NpcPerformComponent = NpcPerformComponent;
+NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], NpcPerformComponent), exports.NpcPerformComponent = NpcPerformComponent;
 //# sourceMappingURL=NpcPerformComponent.js.map

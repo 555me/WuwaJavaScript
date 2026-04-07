@@ -22,9 +22,9 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase {
             i = r.GetConfig();
         i.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift) || i.Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenGift);
         const a = r.GetCount() - e;
-        Net_1.Net.Call(17126, n, e => {
+        Net_1.Net.Call(24951, n, e => {
             var r;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21668) : (UiManager_1.UiManager.IsViewShow("InventoryGiftView") && UiManager_1.UiManager.CloseView("InventoryGiftView"), (e = ModelManager_1.ModelManager.InventoryModel.GetAcquireData()) && (r = [{
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25291) : (UiManager_1.UiManager.IsViewShow("InventoryGiftView") && UiManager_1.UiManager.CloseView("InventoryGiftView"), (e = ModelManager_1.ModelManager.InventoryModel.GetAcquireData()) && (r = [{
                 ItemId: t,
                 IncId: 0
             }, a], e.SetRemainItemCount(a), e.SetMaxAmount(a), e.SetItemData([r]), this.ShowAcquireView(e))))
@@ -32,7 +32,7 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase {
     }
     static SendGiftPackPreviewRequest(o, _, l, s = 1) {
         var e = new Protocol_1.Aki.Protocol.bg_;
-        e.Igl = _.Id, Net_1.Net.Call(16901, e, e => {
+        e.Igl = _.Id, Net_1.Net.Call(15612, e, e => {
             if (e) {
                 var r, t, n = [];
                 for ([r, t] of _.Content) {
@@ -63,10 +63,10 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase {
         UiManager_1.UiManager.IsViewShow("AcquireView") && UiManager_1.UiManager.CloseView("AcquireView")
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(20455, InventoryGiftController.ItemGiftUseNotify)
+        Net_1.Net.Register(18664, InventoryGiftController.ItemGiftUseNotify)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(20455)
+        Net_1.Net.UnRegister(18664)
     }
 }(exports.InventoryGiftController = InventoryGiftController).ItemGiftUseNotify = r => {
     var e = r.s5n,

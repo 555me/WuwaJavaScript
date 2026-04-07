@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
+}), exports.SkillButtonCustomHandleSharedHoldRingFx = exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
 const Info_1 = require("../../../../Core/Common/Info");
 class SkillButtonCustomHandleBase {
     constructor() {
@@ -45,7 +45,7 @@ class SkillButtonCustomHandleHackFollowAttach extends SkillButtonCustomHandleBas
         super(...arguments), this.P2_ = void 0
     }
     OnInit() {
-        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(308))
+        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(310))
     }
     Refresh() {
         var t;
@@ -108,4 +108,14 @@ class SkillButtonCustomHandleDotIndicator extends SkillButtonCustomHandleBase {
     }
 }
 exports.SkillButtonCustomHandleDotIndicator = SkillButtonCustomHandleDotIndicator;
+class SkillButtonCustomHandleSharedHoldRingFx extends SkillButtonCustomHandleBase {
+    Refresh() {
+        if (this.SkillButtonData && !(this.Params.length < 2)) {
+            this.SkillButtonData.SharedHoldRingFxActions = [];
+            for (const t of this.Params) this.SkillButtonData.SharedHoldRingFxActions.push(Number(t));
+            this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 6
+        }
+    }
+}
+exports.SkillButtonCustomHandleSharedHoldRingFx = SkillButtonCustomHandleSharedHoldRingFx;
 //# sourceMappingURL=SkillButtonCustomHandle.js.map

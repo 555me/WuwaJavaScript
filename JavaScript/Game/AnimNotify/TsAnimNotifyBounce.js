@@ -11,7 +11,7 @@ class TsAnimNotifyBounce extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, t) {
         var s, r, e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (s = (e = e.CharacterActorComponent?.Entity)?.GetComponent(29), e = e?.GetComponent(35), s) && e && (r = this.MotionCurve?.ToAssetPathName() ?? "", s.StartBounceFromAns(this.Time, this.Height, r), e.StartCatapult()), !0
+        return e instanceof TsBaseCharacter_1.default && (s = (e = e.CharacterActorComponent?.Entity)?.GetComponent(31), e = e?.GetComponent(37), s) && e && (r = this.MotionCurve?.ToAssetPathName() ?? "", s.StartBounceFromAns(this.Time, this.Height, r), e.StartCatapult()), !0
     }
     GetNotifyName() {
         return "弹射运动"

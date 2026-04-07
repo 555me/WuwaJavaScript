@@ -38,7 +38,7 @@ class BehaviorTreeTimerCenter {
                     var a = this.Yre.GetNode(t);
                     let e = 0,
                         i = "";
-                    "QuestFailed" === a?.NodeType ? (e = a.TimerUiConfig?.UiType ?? 0, i = a.TimerUiConfig?.TidTitle ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a.TimerUiConfig?.TidTitle) ?? this.Yre.TreeConfigId + "-" + t : this.Yre.TreeConfigId + "-" + t) : "ChildQuest" === a?.NodeType && a.ChildQuestType === IQuest_1.EChildQuest.Timer && (a = a.TimerUiConfig, e = a?.UiType ?? 0, i = a?.TidTitle ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a?.TidTitle) ?? this.Yre.TreeConfigId + "-" + t : this.Yre.TreeConfigId + "-" + t), s = new CountDownTimer_1.CountDownTimer(this.$mt, r, e, i, TICK_INTETVAL_TIME), this.SJ.set(r, s)
+                    "QuestFailed" === a?.NodeType ? (e = a.TimerUiConfig?.UiType ?? 0, i = a.TimerUiConfig?.TidTitle ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a.TimerUiConfig?.TidTitle) ?? this.Yre.TreeConfigId + "-" + t : this.Yre.TreeConfigId + "-" + t) : "ChildQuest" === a?.NodeType && a.ChildQuestType === IQuest_1.EChildQuest.Timer && (a = a.TimerUiConfig, e = a?.UiType ?? 0, i = a?.TidTitle ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a?.TidTitle) ?? this.Yre.TreeConfigId + "-" + t : this.Yre.TreeConfigId + "-" + t), s = new CountDownTimer_1.CountDownTimer(this.$mt, t, r, e, i, TICK_INTETVAL_TIME), this.SJ.set(r, s)
                 }
                 break;
             case "WaitTime":

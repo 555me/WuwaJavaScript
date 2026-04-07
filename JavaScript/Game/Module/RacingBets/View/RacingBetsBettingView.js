@@ -42,12 +42,12 @@ class RacingBetsBettingView extends UiTickViewBase_1.UiTickViewBase {
         }, this.lyt = () => {
             this.CloseMe()
         }, this.lDc = () => {
-            var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(297);
-            i.FunctionMap.set(2, () => {
+            var i;
+            this.$xc.IsAbuDango ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RacingBets", 78, "阿布团子不能下注") : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(297)).FunctionMap.set(2, () => {
                 var i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(),
                     t = i.GetBetCostCount(this.Wxc);
                 RacingBetsController_1.RacingBetsController.RacingBetsGearRequest(i.Id, this.Kxc, this.$xc.DangoId, this.Wxc.Id, t)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i))
         }, this._Dc = () => {
             var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(298);
             i.FunctionMap.set(2, () => {
@@ -89,7 +89,10 @@ class RacingBetsBettingView extends UiTickViewBase_1.UiTickViewBase {
             [22, UE.UIText],
             [23, UE.UIText],
             [24, UE.UIText],
-            [25, UE.UIItem]
+            [25, UE.UIItem],
+            [26, UE.UIItem],
+            [27, UE.UIItem],
+            [28, UE.UIText]
         ], this.BtnBindInfo = [
             [7, this.lyt],
             [11, this.lDc],
@@ -99,7 +102,7 @@ class RacingBetsBettingView extends UiTickViewBase_1.UiTickViewBase {
     async OnBeforeStartAsync() {
         const t = this.OpenParam;
         var i;
-        t ? (this.Kxc = t.LegMatchData, this.Bxc = this.Kxc.GetDangoActorDataList(), i = this.Bxc.findIndex(i => t.SelectDangoId === i.DangoId), this.$xc = this.Bxc[i], this.Xxc = t.DangoActorList, await this.eQt()) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsBettingView Invalid Param")
+        t ? (this.Kxc = t.LegMatchData, this.Bxc = this.Kxc.GetAllDangoActorDataList(), i = this.Bxc.findIndex(i => t.SelectDangoId === i.DangoId), this.$xc = this.Bxc[i], this.Xxc = t.DangoActorList, await this.eQt()) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsBettingView Invalid Param")
     }
     async eQt() {
         this.zxc = new RacingBetsCostItem_1.RacingBetsCostItem, await this.zxc.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.Jxc = new RacingBetsCostItem_1.RacingBetsCostItem, await this.Jxc.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.Zxc = new RacingBetsCostItem_1.RacingBetsCostItem, await this.Zxc.CreateThenShowByActorAsync(this.GetItem(14).GetOwner()), this.eDc = new RacingBetsCostItem_1.RacingBetsCostItem, await this.eDc.CreateThenShowByActorAsync(this.GetItem(15).GetOwner()), this.A3o = new CommonCurrencyItem_1.CommonCurrencyItem, await this.A3o.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.tDc = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.rDc), this.Yxc = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGearList(), await this.tDc.RefreshByDataAsync(this.Yxc), this.Wxc = this.Yxc[0], this.tDc.SelectGridProxy(0), this.iDc = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.nDc), await this.iDc.RefreshByDataAsync(this.Bxc)
@@ -119,17 +122,17 @@ class RacingBetsBettingView extends UiTickViewBase_1.UiTickViewBase {
         this.Zv1 && (1 === this.Kxc.GetLegMatchState() ? (this.Dn1(this.Kxc), this.ZR1()) : (this.Zv1 = !1, this.ey1()))
     }
     Hqe(i, t, e) {
-        i.HasBetting ? (this.GetItem(5).SetUIActive(!0), this.GetItem(4).SetUIActive(!1), this.dDc(i, t)) : (this.GetItem(5).SetUIActive(!1), this.GetItem(4).SetUIActive(!0), this.aDc(i, t, e));
+        !0 === t.IsAbuDango ? (this.GetItem(26).SetUIActive(!1), this.GetItem(27).SetUIActive(!0)) : (this.GetItem(26).SetUIActive(!0), this.GetItem(27).SetUIActive(!1), (i.HasBetting ? (this.dDc(i, t), this.GetItem(5).SetUIActive(!0), this.GetItem(4)) : (this.aDc(i, t, e), this.GetItem(4).SetUIActive(!0), this.GetItem(5))).SetUIActive(!1));
         e = DangoManager_1.DangoManager.GetDangoData(t.DangoId), this.GetText(0).ShowTextNew(e.NameKey), this.GetText(1).ShowTextNew(e.GetSkillConfig()?.Desc ?? StringUtils_1.EMPTY_STRING), this.GetText(3).ShowTextNew(i.Name), this.GetItem(16).SetUIActive(!1), this.Dn1(i), t = this.iDc.GetLayoutItemList();
         for (const s of t) s.RefreshOddsDango(i.BetDangoId);
         this.GetText(22).ShowTextNew("Dango_MainPage_StatusTime_Bet"), this.ZR1()
     }
     aDc(i, t, e) {
         var s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(),
-            r = s.GetCurrencyItemId(),
+            n = s.GetCurrencyItemId(),
             s = s.GetBetCostCount(e),
-            e = (this.zxc.RefreshUi(r, s), Math.ceil(s * t.Odds / 100));
-        this.Jxc.RefreshUi(r, e), this.GetText(24).SetText("×" + t.Odds / 100)
+            e = (this.zxc.RefreshUi(n, s), Math.ceil(s * t.Odds / 100));
+        this.Jxc.RefreshUi(n, e), this.GetText(24).SetText("×" + t.Odds / 100)
     }
     dDc(i, t) {
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurrencyItemId(),

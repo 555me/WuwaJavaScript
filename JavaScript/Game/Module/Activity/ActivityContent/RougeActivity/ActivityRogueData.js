@@ -32,6 +32,9 @@ class ActivityRougeData extends ActivityData_1.ActivityBaseData {
     get ReceiveEndOpenTime() {
         return this.LFe
     }
+    get ReceiveStartOpenTime() {
+        return this.TFe
+    }
     get RedPointShowState() {
         return 2 !== this.GetRogueActivityState() && (!!this.GetIfFirstOpen() || !!this.IsUnLock() && !!this.GetExDataRedPointShowState())
     }

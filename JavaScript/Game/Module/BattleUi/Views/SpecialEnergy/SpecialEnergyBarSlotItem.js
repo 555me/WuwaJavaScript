@@ -72,6 +72,9 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase {
             i = this.GetSprite(8);
         i.SetStretchRight(this.Xdt + this.$dt * (1 - t)), i.SetTileX(this.Ydt * t)
     }
+    SetBarPercent(t) {
+        this.GetSprite(1).SetUIActive(!0), this.GetSprite(1).SetFillAmount(t)
+    }
     PlayUseEffectWithPercent(t) {
         this.GetUiNiagara(6).SetNiagaraVarFloat("Dissolve", t * this.Vdt), this.Jdt()
     }

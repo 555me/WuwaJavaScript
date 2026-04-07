@@ -73,9 +73,9 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
             for (const t of this.QKr.CharacterWeapons) t.UpdateHideEffectStateInSelfCentered()
         }, this.I3r = (t, i) => {
             var e, s;
-            t?.Valid ? (e = t.GetComponent(86), this.vQr(), this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0), t = (i = t.GetComponent(218)).HasTag(this.oQr), s = this.Lie.HasTag(this.oQr), this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr), this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1), this.SoarWing && e.SoarWing && (this.$gl(), this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
+            t?.Valid ? (e = t.GetComponent(88), this.vQr(), this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0), t = (i = t.GetComponent(220)).HasTag(this.oQr), s = this.Lie.HasTag(this.oQr), this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr), this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1), this.SoarWing && e.SoarWing && (this.$gl(), this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
         }, this.EQr = (t, i) => {
-            !i || this.ParaglidingIsOpen || this.Entity.GetComponent(186).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
+            !i || this.ParaglidingIsOpen || this.Entity.GetComponent(188).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
         }, this.SQr = (t, i) => {
             !i && this.ParaglidingIsOpen && (i = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Actor, this.ActorComp.Actor.Mesh.D_GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.GLIDEING_SOCKETNAME, 1), "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Huaxiang_End.DA_Fx_Group_Huaxiang_End", "[CharacterWeaponComponent.OnGlidingChanged]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(i) && (i = EffectSystem_1.EffectSystem.GetEffectActor(i)) && i.IsValid() && i.K2_AttachToComponent(this.Paragliding, FNameUtil_1.FNameUtil.EMPTY, 0, 0, 0, !1), this.OpenParagliding(!1), this.Lie.RemoveTag(this.oQr))
         }, this.yQr = (t, i) => {
@@ -136,7 +136,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
         }), ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.SyncWeaponToConcomitants(this.Entity), !0
     }
     OnStart() {
-        if (this.ActorComp = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(188), this.Lie = this.Entity.GetComponent(218), this.y5r = this.Entity.GetComponent(54), this.I5r = this.Entity.GetComponent(186), this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player, this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity), this.iQr = 0, this.AiItemMarkId = 0, !this.ActorComp) return !1;
+        if (this.ActorComp = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(190), this.Lie = this.Entity.GetComponent(220), this.y5r = this.Entity.GetComponent(56), this.I5r = this.Entity.GetComponent(188), this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player, this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity), this.iQr = 0, this.AiItemMarkId = 0, !this.ActorComp) return !1;
         this.Sba(), this.PQr(), this.xQr();
         var t = this.ActorComp.CreatureData.GetParaglidingSkinId(),
             t = (0 < t ? (t = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(t), this.wQr(t.ModelId)) : (t = ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinModelId(1), this.wQr(t)), this.ActorComp.CreatureData.GetSoarWingSkinId());
@@ -231,7 +231,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
     }
     OpenParagliding(t) {
         var i, e;
-        this.ParaglidingIsOpen = t, this.Paragliding && ((i = this.Paragliding.GetAnimInstance()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞", ["bOpen", t], ["location", this.Paragliding?.D_K2_GetComponentLocation()?.ToString()], ["characterLocation", this.ActorComp?.ActorLocation?.ToString()]), t && (e = this.y5r?.GetAkComponent()) && AudioSystem_1.AudioSystem.PostEvent("play_role_com_paragliding_open", e), i.SetOpenParagliding(t), i.SyncAnimStates(void 0), this.HQr(!t), t || UE.KuroAnimLibrary.EndAnimNotifyStates(i)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞: 异步未加载完成返回"))
+        this.ParaglidingIsOpen = t, this.Paragliding && ((i = this.Paragliding.GetAnimInstance()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞", ["bOpen", t], ["location", this.Paragliding?.D_K2_GetComponentLocation()?.ToString()], ["characterLocation", this.ActorComp?.ActorLocation?.ToString()]), (e = this.y5r?.GetAkComponent()) && (t ? AudioSystem_1.AudioSystem.PostEvent("play_role_com_paragliding_open", e) : AudioSystem_1.AudioSystem.PostEvent("play_role_com_paragliding_close", e)), i.SetOpenParagliding(t), i.SyncAnimStates(void 0), this.HQr(!t), t || UE.KuroAnimLibrary.EndAnimNotifyStates(i)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞: 异步未加载完成返回"))
     }
     SetNewParagliding(t) {
         const i = ModelUtil_1.ModelUtil.GetModelConfig(t);
@@ -576,7 +576,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
             for (const t of this.QKr.CharacterWeapons) !t.WeaponHidden && EffectSystem_1.EffectSystem.IsValid(t.WeaponHideEffect) && EffectSystem_1.EffectSystem.IsPlaying(t.WeaponHideEffect) ? this.Lie.HasTag(577301498) || this.Lie.AddTag(577301498) : this.Lie.HasTag(577301498) && this.Lie.RemoveTag(577301498)
     }
     W7c() {
-        return this.I5r?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 !== this.Entity.GetComponent(64)?.CurrentSoarType
+        return this.I5r?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 !== this.Entity.GetComponent(66)?.CurrentSoarType
     }
     UT1() {
         var t;
@@ -586,5 +586,5 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
         !t || t.SceneInteractWeaponType <= 0 || t.UpdateSceneInteractEnable(0 !== this._Pr)
     }
 };
-CharacterWeaponComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(86)], CharacterWeaponComponent), exports.CharacterWeaponComponent = CharacterWeaponComponent;
+CharacterWeaponComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(88)], CharacterWeaponComponent), exports.CharacterWeaponComponent = CharacterWeaponComponent;
 //# sourceMappingURL=CharacterWeaponComponent.js.map

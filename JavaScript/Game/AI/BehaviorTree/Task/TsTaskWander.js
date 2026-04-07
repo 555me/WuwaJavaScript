@@ -42,12 +42,12 @@ class TsTaskWander extends TsTaskAbortImmediatelyBase_1.default {
             switch (this.TsUsePatrolPointPriority && s.AiPatrol.HasPatrolConfig() && (e = s.AiPatrol.GetLastPatrolPoint()) ? o.DeepCopy(e) : o.DeepCopy(s.CharActorComp.GetInitLocation()), this.FindNavPoint(t, o, r), this.CheckPreLocationDistance(r, 0), this.MoveStateActural) {
                 case 1:
                 case 2:
-                    if (this.NavigationPath || (this.NavigationPath = new Array), r.Entity.GetComponent(111)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? this.CacheVector.DeepCopy(r.FloorLocation) : this.CacheVector.DeepCopy(r.ActorLocationProxy), this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(t, this.CacheVector.ToUeVector(), this.SelectedTargetLocation.ToUeVector(), this.NavigationPath), !this.FoundPath) {
+                    if (this.NavigationPath || (this.NavigationPath = new Array), r.Entity.GetComponent(113)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? this.CacheVector.DeepCopy(r.FloorLocation) : this.CacheVector.DeepCopy(r.ActorLocationProxy), this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(t, this.CacheVector.ToUeVector(), this.SelectedTargetLocation.ToUeVector(), this.NavigationPath), !this.FoundPath) {
                         if (this.TsMoveStateForWanderOrReset) return void this.Finish(!1);
                         if (this.BlinkMoveBegin(r, !0)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "[TsTaskWander]AiWander怪物复位寻路失败", ["Type", t.GetClass().GetName()]))
                     }
                     this.CurrentNavigationIndex = 1, this.NavigationEndTime = Time_1.Time.WorldTime + this.TsMaxNavigationMillisecond;
-                    var a = r.Entity.CheckGetComponent(111);
+                    var a = r.Entity.CheckGetComponent(113);
                     if (a.Valid) switch (this.MoveStateActural) {
                         case 1:
                             a.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
@@ -105,7 +105,7 @@ class TsTaskWander extends TsTaskAbortImmediatelyBase_1.default {
         return !!this.InBlink && (this.InBlink = !1, t.Actor.bActorEnableCollision || Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 57, "[TsTaskWander]AiWander[BlinkMoveEnd]怪物闪烁此刻Actor碰撞不应该为False,查看[BlinkMoveTick]是否置为True", ["Actor:", t.Actor.GetName()]), this.ShowMaterialData && 0 <= this.ShowMaterialData && (t.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.ShowMaterialData), this.ShowMaterialData = void 0), t.Actor.CharRenderingComponent.ResetAllRenderingState(), this.Finish(!0), !0)
     }
     UseSkill(t, i) {
-        var t = t.Entity.GetComponent(43);
+        var t = t.Entity.GetComponent(45);
         t.Valid ? (t = t.BeginSkill(i.MoveStateGA, {
             Reason: "TsTaskWander.UseSkill"
         }), this.Finish(t)) : this.Finish(!1)

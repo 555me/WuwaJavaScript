@@ -31,6 +31,9 @@ class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
             [2, this.pcr]
         ]
     }
+    OnStart() {
+        this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(this.GetItem(4))
+    }
     SetCloseBtnActive(t) {
         this.GetButton(3).RootUIComp.SetUIActive(t), this.SetHomeBtnShowState(t)
     }
@@ -83,8 +86,11 @@ class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
     SetCurrencyItemVisible(t) {
         this.GetItem(4).SetUIActive(t)
     }
+    SetCurrencyItemResourceId(t) {
+        this.ucr?.SetResourceId(t)
+    }
     async SetCurrencyItemList(t) {
-        this.ucr || (this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(this.GetItem(4))), await this.ucr.SetCurrencyItemList(t)
+        await this.ucr?.SetCurrencyItemList(t)
     }
     GetCurrencyItemList() {
         return this.ucr?.GetCurrencyItemList()

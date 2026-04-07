@@ -89,7 +89,7 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
         return !ModelManager_1.ModelManager.PlotModel?.IsInHighLevelPlot() && ((e = this.lzs()) && e.CanShowGuideLine() ? !!e.IsAlwaysShowGuideLine() || (e = ModelManager_1.ModelManager.GeneralLogicTreeModel?.GetGuideLineStartShowTime() ?? 0, this.cro || (t = ConfigManager_1.ConfigManager.QuestNewConfig?.GetGlobalConfig("GuideLineShowTime")) && (this.cro = parseInt(t)), TimeUtil_1.TimeUtil.GetServerTime() - e <= this.cro) : (this.Lro(), !1))
     }
     Rro() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(48);
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(50);
         return e ? this.Pro(e.IsMoving) : (this.Pro(!1), !1)
     }
     Dro(e) {

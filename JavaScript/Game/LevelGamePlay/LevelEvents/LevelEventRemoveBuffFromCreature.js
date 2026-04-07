@@ -20,7 +20,7 @@ class LevelEventRemoveBuffFromCreature extends LevelGeneralBase_1.LevelEventBase
         for (const o of this.fLe) {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o);
             if (e?.IsInit) {
-                var t = e.Entity.GetComponent(185);
+                var t = e.Entity.GetComponent(187);
                 for (const s of this.gLe.BuffIds) t.RemoveBuff(s, -1, "LevelEventRemoveBuffFromCreature")
             }
         }

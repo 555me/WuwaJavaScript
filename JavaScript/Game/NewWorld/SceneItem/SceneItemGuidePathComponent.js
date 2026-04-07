@@ -82,7 +82,7 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
         return !this.ufn.has(e) && (this.ufn.set(e, colorBlue), this.sfn = this.ufn.get(normalTag), this.hfn = this.ufn.get(finishTag), this.afn = this.sfn.op_Subtraction(this.ufn.get(activatedTag)), !0)
     }
     OnActivate() {
-        return this.Hte = this.Entity.GetComponent(1), this.Lie = this.Entity.GetComponent(209), this.sxr = this.Disable("[SceneItemGuidePathComponent.OnActivate] 默认Disable"), Info_1.Info.EnableForceTick || (this.tfn = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass()), this.tfn?.IsValid() || (this.tfn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass(), !1, new UE.Transform, !1)), this.tfn.SetComponentTickEnabled(!1)), this.pfn(), !0
+        return this.Hte = this.Entity.GetComponent(1), this.Lie = this.Entity.GetComponent(211), this.sxr = this.Disable("[SceneItemGuidePathComponent.OnActivate] 默认Disable"), Info_1.Info.EnableForceTick || (this.tfn = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass()), this.tfn?.IsValid() || (this.tfn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass(), !1, new UE.Transform, !1)), this.tfn.SetComponentTickEnabled(!1)), this.pfn(), !0
     }
     vfn() {
         var t = (this.Entity?.GetComponent(0)).GetPbEntityInitData(),
@@ -111,8 +111,8 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
     }
     dfn(e = !1, i = void 0) {
         var t = Protocol_1.Aki.Protocol.Ems.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(17543, t, t => {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18742), this.ofn = t.ZLs, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "response", ["entityID", t.F4n], ["resetTime", t.ZLs]), e && this.tfn?.IsValid() && this.H51() && this.tfn.StartTick(this.sfn, this.afn, this.hfn, colorString, this.rfn / 1e3, this.ofn / 1e3), void 0 !== i && i()
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(20355, t, t => {
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22008), this.ofn = t.ZLs, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "response", ["entityID", t.F4n], ["resetTime", t.ZLs]), e && this.tfn?.IsValid() && this.H51() && this.tfn.StartTick(this.sfn, this.afn, this.hfn, colorString, this.rfn / 1e3, this.ofn / 1e3), void 0 !== i && i()
         })
     }
     Sfn() {
@@ -144,5 +144,5 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
         return void 0 !== this.Lo.ColorChangeOption
     }
 };
-SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(164)], SceneItemGuidePathComponent), exports.SceneItemGuidePathComponent = SceneItemGuidePathComponent;
+SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(166)], SceneItemGuidePathComponent), exports.SceneItemGuidePathComponent = SceneItemGuidePathComponent;
 //# sourceMappingURL=SceneItemGuidePathComponent.js.map

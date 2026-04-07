@@ -16,16 +16,16 @@ const UE = require("ue"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class FormationDragController extends UiControllerBase_1.UiControllerBase {
     static InitDragData(t) {
-        this.KLg = t, this.Oze = Info_1.Info.IsInGamepad(), this.DraggingIndex = 0, this.GamePadSelectModel = !1
+        this.FLg = t, this.Oze = Info_1.Info.IsInGamepad(), this.DraggingIndex = 0, this.GamePadSelectModel = !1
     }
     static SetCustomShield(t) {
-        ModelManager_1.ModelManager.UiNavigationModel.CustomShieldHotKeyComponent(this.KLg.CustomShieldHotKeyComponentSet, t)
+        ModelManager_1.ModelManager.UiNavigationModel.CustomShieldHotKeyComponent(this.FLg.CustomShieldHotKeyComponentSet, t)
     }
     static AddCustomShieldHotKeyComponentSetData(t) {
-        this.KLg?.CustomShieldHotKeyComponentSet.add(t)
+        this.FLg?.CustomShieldHotKeyComponentSet.add(t)
     }
     static ClearDragData() {
-        this.KLg?.ClearData(), this.KLg = void 0
+        this.FLg?.ClearData(), this.FLg = void 0
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo)
@@ -34,54 +34,54 @@ class FormationDragController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo)
     }
     static OnGamePadPress() {
-        this.KLg && this.KLg.FormationRoleViewList[this.KLg.DragItemPosition - 1].GamePadPress()
+        this.FLg && this.FLg.FormationRoleViewList[this.FLg.DragItemPosition - 1].GamePadPress()
     }
     static OnGamePadRelease() {
-        this.KLg && this.KLg.FormationRoleViewList[this.KLg.DragItemPosition - 1].GamePadRelease()
+        this.FLg && this.FLg.FormationRoleViewList[this.FLg.DragItemPosition - 1].GamePadRelease()
     }
     static GetPositionInRange(t) {
         var o, a, r, i;
-        return !(!this.KLg || (o = t.GetLGUISpaceAbsolutePosition(), r = t.GetWidth() / 2, i = o.X + r, r = o.X - r, (a = this.KLg.DragRoleItem.GetRootItem().GetLGUISpaceAbsolutePosition()).X < r) || a.X > i || (r = t.GetHeight() / 2, i = o.Y + r, t = o.Y - r, a.Y < t) || a.Y > i)
+        return !(!this.FLg || (o = t.GetLGUISpaceAbsolutePosition(), r = t.GetWidth() / 2, i = o.X + r, r = o.X - r, (a = this.FLg.DragRoleItem.GetRootItem().GetLGUISpaceAbsolutePosition()).X < r) || a.X > i || (r = t.GetHeight() / 2, i = o.Y + r, t = o.Y - r, a.Y < t) || a.Y > i)
     }
     static SetGamePadSelectPosition(o) {
-        if (this.KLg) {
+        if (this.FLg) {
             if (this.GamePadSelectModel) this.SPg = o;
             else {
-                this.KLg.DragItemPosition = o;
-                for (const t of this.KLg.FormationRoleViewList) t.GamePadUp()
+                this.FLg.DragItemPosition = o;
+                for (const t of this.FLg.FormationRoleViewList) t.GamePadUp()
             }
-            if (this.w9g = this.KLg.FormationRoleViewList[o - 1].GetRootItem().GetUIWorldPosition(), this.w9g.Set(this.w9g.X + 30, this.w9g.Y, this.w9g.Z - 50), this.KLg.DragRoleItem?.GetRootItem().SetUIWorldLocation(this.w9g), this.KLg.DragRoleItem.GetRootItem().IsUIActiveSelf())
-                for (let t = 0; t < this.KLg.FormationRoleViewList.length; t++) {
-                    var a = this.KLg.FormationRoleViewList[t];
+            if (this.rHg = this.FLg.FormationRoleViewList[o - 1].GetRootItem().GetUIWorldPosition(), this.rHg.Set(this.rHg.X + 30, this.rHg.Y, this.rHg.Z - 50), this.FLg.DragRoleItem?.GetRootItem().SetUIWorldLocation(this.rHg), this.FLg.DragRoleItem.GetRootItem().IsUIActiveSelf())
+                for (let t = 0; t < this.FLg.FormationRoleViewList.length; t++) {
+                    var a = this.FLg.FormationRoleViewList[t];
                     t === o - 1 ? a.ShowOtherItemUpState() : a.EndShowDragItem()
                 }
         }
     }
     static SetGamePadSelectModel(t) {
-        this.GamePadSelectModel = t, this.KLg && (this.GamePadSelectModel ? this.SPg = this.KLg.DragItemPosition : this.KLg.DragItemPosition = this.SPg, ModelManager_1.ModelManager.UiNavigationModel.CustomShieldHotKeyComponent(this.KLg.CustomShieldHotKeyComponentSet, !this.GamePadSelectModel))
+        this.GamePadSelectModel = t, this.FLg && (this.GamePadSelectModel ? this.SPg = this.FLg.DragItemPosition : this.FLg.DragItemPosition = this.SPg, ModelManager_1.ModelManager.UiNavigationModel.CustomShieldHotKeyComponent(this.FLg.CustomShieldHotKeyComponentSet, !this.GamePadSelectModel))
     }
     static GetDragItemUiActive() {
-        return this.KLg?.DragRoleItem?.GetRootItem().IsUIActiveSelf() ?? !1
+        return this.FLg?.DragRoleItem?.GetRootItem().IsUIActiveSelf() ?? !1
     }
 }
-exports.FormationDragController = FormationDragController, (_a = FormationDragController).KLg = void 0, FormationDragController.Oze = !1, FormationDragController.XBo = () => {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "Formation-InputControllerChange"), _a.Oze !== Info_1.Info.IsInGamepad() && (_a.Oze ? _a.CancelDrag() : _a.KLg?.FormationRoleViewList[_a.KLg?.DragItemPosition - 1]?.MouseCancelDrag()), _a.Oze = Info_1.Info.IsInGamepad()
+exports.FormationDragController = FormationDragController, (_a = FormationDragController).FLg = void 0, FormationDragController.Oze = !1, FormationDragController.XBo = () => {
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "Formation-InputControllerChange"), _a.Oze !== Info_1.Info.IsInGamepad() && (_a.Oze ? _a.CancelDrag() : _a.FLg?.FormationRoleViewList[_a.FLg?.DragItemPosition - 1]?.MouseCancelDrag()), _a.Oze = Info_1.Info.IsInGamepad()
 }, FormationDragController.OnFormationRoleViewPointDown = (t, o, a, r) => {
-    if (_a.KLg && t) {
-        var i = _a.KLg;
+    if (_a.FLg && t) {
+        var i = _a.FLg;
         LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, i.LastDragPos), i.TempPointerPosition.Set(i.LastDragPos.X, 0, i.LastDragPos.Y), i.DragRoleItem?.GetRootItem().SetUIWorldLocation(i.TempPointerPosition.ToUeVectorOld()), i.DragRoleItem?.RefreshRoleIcon(o, a), i.DragItemPosition = r;
         for (const e of i.FormationRoleViewList) i.FormationRoleViewList.indexOf(e) + 1 !== i.DragItemPosition && e.EndShowDragItem()
     }
 }, FormationDragController.OnFormationRoleViewGamePadDown = (t, o, a, r) => {
-    if (_a.KLg) {
-        var i = _a.KLg;
-        _a.w9g = t.GetUIWorldPosition(), _a.w9g.Set(_a.w9g.X + 30, _a.w9g.Y, _a.w9g.Z - 50), i.DragRoleItem?.RefreshRoleIcon(o, a), i.DragItemPosition = r;
+    if (_a.FLg) {
+        var i = _a.FLg;
+        _a.rHg = t.GetUIWorldPosition(), _a.rHg.Set(_a.rHg.X + 30, _a.rHg.Y, _a.rHg.Z - 50), i.DragRoleItem?.RefreshRoleIcon(o, a), i.DragItemPosition = r;
         for (const t of i.FormationRoleViewList) i.FormationRoleViewList.indexOf(t) + 1 !== i.DragItemPosition && t.EndShowDragItem()
     }
 }, FormationDragController.OnFormationRoleViewEndDrag = a => {
-    if (_a.KLg) {
-        for (const e of _a.KLg?.FormationRoleViewList ?? []) e.RefreshLockItemState(!1);
-        var r = _a.KLg;
+    if (_a.FLg) {
+        for (const e of _a.FLg?.FormationRoleViewList ?? []) e.RefreshLockItemState(!1);
+        var r = _a.FLg;
         r.DragRoleItem?.GetRootItem().SetUIActive(!1);
         let t = -1,
             o = 0;
@@ -90,8 +90,8 @@ exports.FormationDragController = FormationDragController, (_a = FormationDragCo
         t <= 0 || o <= 0 || t === r.DragItemPosition || a || (a = r.FormationRoleViewList[r.DragItemPosition - 1].GetConfigId() ?? 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "编队角色更换-拖拽"), r.ExchangeRoleCallBack?.(t, r.DragItemPosition, a, o))
     }
 }, FormationDragController.OnFormationRoleViewMoveDrag = t => {
-    if (_a.KLg && t) {
-        var o = _a.KLg,
+    if (_a.FLg && t) {
+        var o = _a.FLg,
             t = (LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, o.CurDragPos), Vector2D_1.Vector2D.Create(o.CurDragPos.X, o.CurDragPos.Y).SubtractionEqual(o.LastDragPos));
         if (!t.IsNearlyZero(0)) {
             var t = o.CurDragPos.X - o.LastDragPos.X,
@@ -101,13 +101,13 @@ exports.FormationDragController = FormationDragController, (_a = FormationDragCo
         }
     }
 }, FormationDragController.DraggingIndex = 0, FormationDragController.DragStartMoveFirstRelease = !1, FormationDragController.OnFormationRoleViewStartDrag = () => {
-    _a.KLg?.DragRoleItem?.GetRootItem().SetUIActive(!0);
-    for (const t of _a.KLg?.FormationRoleViewList ?? []) t.RefreshLockItemState(!0);
+    _a.FLg?.DragRoleItem?.GetRootItem().SetUIActive(!0);
+    for (const t of _a.FLg?.FormationRoleViewList ?? []) t.RefreshLockItemState(!0);
     UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKey(), Info_1.Info.IsInGamepad() && (_a.DragStartMoveFirstRelease = !0, _a.SetGamePadSelectModel(!0))
-}, FormationDragController.SPg = 0, FormationDragController.w9g = new UE.Vector, FormationDragController.GamePadSelectModel = !1, FormationDragController.DragConfirm = () => {
-    _a.KLg && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "Formation-GamePad-DragConfirm"), _a.KLg.FormationRoleViewList[_a.KLg.DragItemPosition - 1].GamePadUp(), _a.SetGamePadSelectModel(!1))
+}, FormationDragController.SPg = 0, FormationDragController.rHg = new UE.Vector, FormationDragController.GamePadSelectModel = !1, FormationDragController.DragConfirm = () => {
+    _a.FLg && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "Formation-GamePad-DragConfirm"), _a.FLg.FormationRoleViewList[_a.FLg.DragItemPosition - 1].GamePadUp(), _a.SetGamePadSelectModel(!1))
 }, FormationDragController.CancelDrag = () => {
-    _a.KLg && _a.GamePadSelectModel && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "Formation-GamePad-CancelDrag"), _a.KLg.FormationRoleViewList[_a.KLg.DragItemPosition - 1].GamePadUp(!0), _a.SetGamePadSelectModel(!1))
+    _a.FLg && _a.GamePadSelectModel && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "Formation-GamePad-CancelDrag"), _a.FLg.FormationRoleViewList[_a.FLg.DragItemPosition - 1].GamePadUp(!0), _a.SetGamePadSelectModel(!1))
 };
 class FormationDragData {
     constructor() {

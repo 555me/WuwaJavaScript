@@ -24,23 +24,23 @@ class BirthdayController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.OnWorldDone), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDayZone, this.OnCrossDayZone)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(23360, e => {
+        Net_1.Net.Register(18504, e => {
             ModelManager_1.ModelManager.BirthdayModel.UpdateBirthdayInfo(e)
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(23360)
+        Net_1.Net.UnRegister(18504)
     }
     static TrySelectBirthDayCardRoleRequest(r, t) {
         var e;
-        ModelManager_1.ModelManager.BirthdayModel.GetSelectedRoleId(t) || ((e = Protocol_1.Aki.Protocol.GS1.create()).mjn = r, e.HS1 = t, Net_1.Net.Call(25448, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28624) : ModelManager_1.ModelManager.BirthdayModel.SetSelectedRole(r, t))
+        ModelManager_1.ModelManager.BirthdayModel.GetSelectedRoleId(t) || ((e = Protocol_1.Aki.Protocol.GS1.create()).mjn = r, e.HS1 = t, Net_1.Net.Call(27384, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16173) : ModelManager_1.ModelManager.BirthdayModel.SetSelectedRole(r, t))
         }))
     }
     static TryBirthDayRewardRequest(e) {
         var r;
-        return void 0 === ModelManager_1.ModelManager.BirthdayModel.GetSelectedRoleId(e) && ((r = Protocol_1.Aki.Protocol.NS1.create()).HS1 = e, Net_1.Net.Call(28646, r, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16394) : ModelManager_1.ModelManager.BirthdayModel.SetIsReceiveBirthdayReward(!0))
+        return void 0 === ModelManager_1.ModelManager.BirthdayModel.GetSelectedRoleId(e) && ((r = Protocol_1.Aki.Protocol.NS1.create()).HS1 = e, Net_1.Net.Call(20529, r, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25236) : ModelManager_1.ModelManager.BirthdayModel.SetIsReceiveBirthdayReward(!0))
         }), !0)
     }
     static TryOpenBirthdayView() {

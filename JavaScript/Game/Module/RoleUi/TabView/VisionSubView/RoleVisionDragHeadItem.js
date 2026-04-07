@@ -81,7 +81,7 @@ class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem
     }
     OnUpdateItem(t) {
         var i;
-        t && (this.GetText(5).SetText(t.GetCost().toString()), i = t.GetFetterGroupConfig(), this.bxt.Update(i)), this.NCo(), this.OCo(t), this.kCo(t), this.Ovt(), this.K8e(t), this.GCo(void 0 === t), this.Olt(t), this.GetItem(12)?.SetUIActive(!1), this.cmC(t)
+        t && (this.GetText(5).SetText(t.GetCost().toString()), i = t.GetFetterGroupConfig(), this.bxt.Update(i)), this.NCo(), this.OCo(t), this.kCo(t), this.Ovt(), this.K8e(t), this.GCo(void 0 === t), this.Olt(t), this.GetItem(12)?.SetUIActive(!1), this.mCC(t)
     }
     Olt(t) {
         t && this.Yl_ && (t = t.GetPhantomLevel(), this.GetItem(14)?.SetUIActive(!0), this.GetText(15)?.SetText("+" + t.toString()))
@@ -123,7 +123,7 @@ class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem
     OCo(t) {
         void 0 !== t ? (t = t.GetQuality(), t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(t), this.SetSpriteByPath(t, this.GetSprite(3), !1)) : (t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(0), this.SetSpriteByPath(t, this.GetSprite(3), !1))
     }
-    cmC(t) {
+    mCC(t) {
         var i, e, s = this.RoleData?.GetRoleId();
         if (t && s && 1 === this.Source) return t = t.GetIncrId(), (i = !(e = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo).GetPhantomCanUse(t, s)) && (e = e.GetPhantomOccupyRoleId(t, s), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), this.wYe?.SetWarningIcon(t.Card), this.wYe?.SetLocalTextNew("WheelTower_Occupy_Tip")), this.wYe?.SetUiActive(i && this.NeedShowOccupyDetail), void this.GetItem(17)?.SetUIActive(i && !this.NeedShowOccupyDetail);
         this.wYe?.SetUiActive(!1), this.GetItem(17)?.SetUIActive(!1)

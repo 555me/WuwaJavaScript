@@ -15,9 +15,10 @@ const UE = require("ue"),
     PERCENT = .01;
 class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(), this.tFe = void 0, this.tRo = void 0, this.nFe = (e, t, r) => {
-            var i = new MediumItemGrid_1.MediumItemGrid,
-                t = (i.Initialize(t.GetOwner()), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Q6n)),
+        super(), this.tFe = void 0, this.tRo = void 0, this.c9f = void 0, this.nFe = (e, t, i) => {
+            var r = new MediumItemGrid_1.MediumItemGrid,
+                t = (r.Initialize(t.GetOwner()), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Q6n)),
+                a = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e.Q6n, e.I8C),
                 t = {
                     Type: 2,
                     ItemConfigId: e.Q6n,
@@ -25,14 +26,18 @@ class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
                     BottomTextId: "Text_LevelShow_Text",
                     BottomTextParameter: [e.F6n],
                     ElementId: t.ElementId,
-                    IsDisable: !this.iRo(e)
+                    IsDisable: !this.iRo(e),
+                    SkillBranchIndex: -1 < a ? a : void 0
                 };
-            return i.Apply(t), {
-                Key: r,
-                Value: i
+            return r.Apply(t), {
+                Key: i,
+                Value: r
             }
         }, this.oRo = () => {
-            EditBattleTeamController_1.EditBattleTeamController.ResetSlotDataThenSetEditBattleTeamByRoleId(this.tRo), UiManager_1.UiManager.CloseView("TowerRecommendView")
+            EditBattleTeamController_1.EditBattleTeamController.ResetSlotDataThenSetEditBattleTeamByRoleId(this.tRo), this.tRo.forEach(e => {
+                var t = this.c9f.get(e);
+                t && ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(e, t, "Tower")
+            }), UiManager_1.UiManager.CloseView("TowerRecommendView")
         }
     }
     OnRegisterComponent() {
@@ -47,16 +52,16 @@ class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.tRo = []
+        this.tRo = [], this.c9f = new Map
     }
-    Refresh(e, t, r) {
-        this.GetText(2).SetText("" + (r + 1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_ExplorationDegree_Text", MathUtils_1.MathUtils.GetFloatPointFloorString(e.PGs * PERCENT, 2)), this.tFe = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(4), this.nFe);
-        var i = [];
-        for (const a of e.ajn) i.push(a);
-        i.sort((e, t) => {
-            var r, i;
-            return e.F6n === t.F6n ? (r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Q6n).QualityId) === (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.Q6n).QualityId) ? t.Q6n - e.Q6n : i - r : t.F6n - e.F6n
-        }), this.tFe.RebuildLayoutByDataNew(i)
+    Refresh(e, t, i) {
+        this.c9f.clear(), this.GetText(2).SetText("" + (i + 1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_ExplorationDegree_Text", MathUtils_1.MathUtils.GetFloatPointFloorString(e.PGs * PERCENT, 2)), this.tFe = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(4), this.nFe);
+        var r = [];
+        for (const a of e.ajn) r.push(a), this.c9f.set(a.Q6n, a.I8C);
+        r.sort((e, t) => {
+            var i, r;
+            return e.F6n === t.F6n ? (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Q6n).QualityId) === (r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.Q6n).QualityId) ? t.Q6n - e.Q6n : r - i : t.F6n - e.F6n
+        }), this.tFe.RebuildLayoutByDataNew(r)
     }
     iRo(e) {
         e = e.Q6n;
@@ -71,7 +76,7 @@ class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
         return !0
     }
     OnBeforeDestroy() {
-        this.tRo.length = 0, this.tFe = void 0
+        this.tRo.length = 0, this.tFe = void 0, this.c9f.clear(), this.c9f = void 0
     }
 }
 exports.TowerRecommendItem = TowerRecommendItem;

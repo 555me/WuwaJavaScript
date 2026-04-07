@@ -19,14 +19,14 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
         super(...arguments), this.AnimationComponent = void 0, this.MorphComponent = void 0, this.$Rc = !1
     }
     OnStart() {
-        return this.AnimationComponent = this.Entity.CheckGetComponent(188), !!super.OnStart()
+        return this.AnimationComponent = this.Entity.CheckGetComponent(190), !!super.OnStart()
     }
     GetMainAnimInstance() {
         return this.AnimationComponent.MainAnimInstance
     }
     AddMontage(e, t, o) {
         if (this.$Rc) {
-            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(310);
+            this.MorphComponent = this.MorphComponent ?? this.Entity.GetComponent(312);
             var r = this.MorphComponent;
             if (r) {
                 var n = r.GetMontagePathMorphType(o);
@@ -59,5 +59,5 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
         this.$Rc = e
     }
 };
-CharacterMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(25)], CharacterMontageComponent), exports.CharacterMontageComponent = CharacterMontageComponent;
+CharacterMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(27)], CharacterMontageComponent), exports.CharacterMontageComponent = CharacterMontageComponent;
 //# sourceMappingURL=CharacterMontageComponent.js.map

@@ -52,5 +52,5 @@ let BulletActorComponent = class BulletActorComponent extends BaseActorComponent
         this.ActorInternal.CustomTimeDilation = t
     }
 };
-BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(180)], BulletActorComponent), exports.BulletActorComponent = BulletActorComponent;
+BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(182)], BulletActorComponent), exports.BulletActorComponent = BulletActorComponent;
 //# sourceMappingURL=BulletActorComponent.js.map

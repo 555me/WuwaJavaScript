@@ -12,7 +12,7 @@ const puerts_1 = require("puerts"),
     TWEENTIME = 1.2;
 class DropCatchGameplayFloatEffView extends DropCatchGameplayPoolPanelBase_1.DropCatchGameplayPoolPanelBase {
     constructor() {
-        super(...arguments), this.TCa = void 0, this._Kg = void 0, this.uKg = Vector2D_1.Vector2D.Create(), this.cKg = Vector2D_1.Vector2D.Create(), this.dKg = t => {
+        super(...arguments), this.TCa = void 0, this.XKg = void 0, this.YKg = Vector2D_1.Vector2D.Create(), this.JKg = Vector2D_1.Vector2D.Create(), this.zKg = t => {
             this.GetRootItem().SetAnchorOffset(t)
         }
     }
@@ -27,31 +27,31 @@ class DropCatchGameplayFloatEffView extends DropCatchGameplayPoolPanelBase_1.Dro
         ]
     }
     OnStart() {
-        this._Kg = (0, puerts_1.toManualReleaseDelegate)(this.dKg)
+        this.XKg = (0, puerts_1.toManualReleaseDelegate)(this.zKg)
     }
     OnBeforeShow() {
         var t = this.OpenParam;
         this.InitPos(t.Pos), StringUtils_1.StringUtils.IsEmpty(t.Icon) ? this.GetItem(2)?.SetUIActive(!1) : (this.GetItem(2)?.SetUIActive(!0), this.TrySetSpriteByPath(t.Icon, this.GetSprite(0), !0)), void 0 !== t.Score ? ((t.IsOrangeScore ? (this.GetItem(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!0), this.GetArtText(5)) : (this.GetItem(3)?.SetUIActive(!0), this.GetItem(4)?.SetUIActive(!1), this.GetArtText(1)))?.SetText(t.Score.toString()), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_buff_time")) : (this.GetItem(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1))
     }
     InitPos(t) {
-        this.uKg.Set(t.X, t.Y), this.cKg.Set(t.X, t.Y + 100), this.GetRootItem().SetAnchorOffset(t.ToUeVector2D(!0))
+        this.YKg.Set(t.X, t.Y), this.JKg.Set(t.X, t.Y + 100), this.GetRootItem().SetAnchorOffset(t.ToUeVector2D(!0))
     }
     OnAfterShow() {
-        this.mKg(this.uKg, this.cKg, TWEENTIME, 5), this.fKg()
+        this.ZKg(this.YKg, this.JKg, TWEENTIME, 5), this.eQg()
     }
-    mKg(t, i, e, s) {
-        this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this._Kg, t.ToUeVector2D(), i.ToUeVector2D(), e, 0, s), this.TCa.OnCompleteCallBack.Bind(() => {
+    ZKg(t, i, e, s) {
+        this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.XKg, t.ToUeVector2D(), i.ToUeVector2D(), e, 0, s), this.TCa.OnCompleteCallBack.Bind(() => {
             this.OnRecycle?.(this)
         })
     }
-    fKg() {
+    eQg() {
         this.GetRootItem().PlayUIItemAlphaTween(1, 0, TWEENTIME)
     }
     xCa() {
         this.TCa && (this.TCa.Kill(), this.TCa = void 0)
     }
     OnBeforeDestroy() {
-        this.xCa(), (0, puerts_1.releaseManualReleaseDelegate)(this.dKg)
+        this.xCa(), (0, puerts_1.releaseManualReleaseDelegate)(this.zKg)
     }
 }
 exports.DropCatchGameplayFloatEffView = DropCatchGameplayFloatEffView;

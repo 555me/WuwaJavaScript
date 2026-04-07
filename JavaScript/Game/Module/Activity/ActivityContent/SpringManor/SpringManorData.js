@@ -17,26 +17,26 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     SpringManorDefine_1 = require("./SpringManorDefine");
 class SpringManorData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.ekg = new Map, this.D0g = new Set, this.rwg = 0, this.U0g = new Map, this.owg = 0, this.nwg = 0, this.V5f = new Set, this.$5f = new Set, this.iTg = new Map, this.LAg = new Map, this.byg = new Map, this.Ryg = []
+        super(...arguments), this.tkg = new Map, this.D0g = new Set, this.rwg = 0, this.U0g = new Map, this.owg = 0, this.nwg = 0, this.V5f = new Set, this.$5f = new Set, this.iTg = new Map, this.LAg = new Map, this.byg = new Map, this.Ryg = []
     }
     PhraseEx(e) {
         ModelManager_1.ModelManager.SpringManorModel?.SetActivityId(this.Id);
         var t, e = e.tsf;
-        e && (this.swg(e), this.ParseSkipEntryList(e.PBg), this.k0g(e.Cfg), this.q0g(e.nAu), this.O0g(e.pfg), this.ParseGuessJokerGameData(e.gfg), this.wAg(e.Klg), t = ConfigManager_1.ConfigManager.SpringManorConfig.GetMapIdByActivityId(this.Id), ControllerHolder_1.ControllerHolder.FurnitureController.UpdateData(this.Id, t, e.Ijf, e.osf), this.ParseBrochureInfos(e.iug))
+        e && (this.swg(e), this.ParseSkipEntryList(e.TBg), this.k0g(e.Cfg), this.q0g(e.nAu), this.O0g(e.pfg), this.ParseGuessJokerGameData(e.gfg), this.wAg(e.Klg), t = ConfigManager_1.ConfigManager.SpringManorConfig.GetMapIdByActivityId(this.Id), ControllerHolder_1.ControllerHolder.FurnitureController.UpdateData(this.Id, t, e.Ijf, e.osf), this.ParseBrochureInfos(e.iug))
     }
     ParseSkipEntryList(e) {
-        this.ekg.clear(), e.forEach(e => {
-            this.ekg.set(e.s5n, e)
+        this.tkg.clear(), e.forEach(e => {
+            this.tkg.set(e.s5n, e)
         })
     }
     OnSkipEntryUpdateNotify(e) {
-        this.ekg.set(e.s5n, e)
+        this.tkg.set(e.s5n, e)
     }
     IsSkipEntryUnLock(e) {
-        return this.ekg.get(e)?.MT_ ?? !0
+        return this.tkg.get(e)?.MT_ ?? !0
     }
     IsSkipEntryFinish(e) {
-        return this.ekg.get(e)?.a3_ ?? !1
+        return this.tkg.get(e)?.a3_ ?? !1
     }
     O0g(e) {
         e.forEach(e => {
@@ -139,7 +139,7 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
     swg(e) {
         e.vfg.forEach(e => {
             this.V5f.add(e)
-        }), this.nwg = e.tTg, this.owg = e.nsf
+        }), this.nwg = e.JIg, this.owg = e.nsf
     }
     OnAtmosphereLevelRewardUpdateNotify(e) {
         e.forEach(e => {
@@ -181,8 +181,8 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
                 LevelId: e.gG_,
                 Unlock: e.MT_,
                 FirstPass: e.nA_,
-                RewardGet: e.p4g,
-                PlayerWin: e.M9g
+                RewardGet: e.B4g,
+                PlayerWin: e.J9g
             };
             this.iTg.set(e.gG_, t)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuessJokerRedDotNotify)
@@ -192,7 +192,7 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
             i = !1;
         e.forEach(e => {
             var t, r = this.iTg.get(e.gG_);
-            r ? (!r.Unlock && e.MT_ && (a = !0), r.FirstPass || !e.nA_ || e.p4g || (i = !0, (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim) ?? new Set).add(e.gG_), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim, t)), r.Unlock = e.MT_, r.RewardGet = e.p4g, r.FirstPass = e.nA_, r.PlayerWin = e.M9g) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `UpdateGuessJokerGameData.${e.gG_}失败，因为：数据不存在`)
+            r ? (!r.Unlock && e.MT_ && (a = !0), r.FirstPass || !e.nA_ || e.B4g || (i = !0, (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim) ?? new Set).add(e.gG_), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim, t)), r.Unlock = e.MT_, r.RewardGet = e.B4g, r.FirstPass = e.nA_, r.PlayerWin = e.J9g) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `UpdateGuessJokerGameData.${e.gG_}失败，因为：数据不存在`)
         }), (a || i) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuessJokerRedDotNotify)
     }
     GetGuessJokerGameData(e) {
@@ -219,7 +219,7 @@ class SpringManorData extends ActivityData_1.ActivityBaseData {
                 RoleId: e.Q6n,
                 FirstPass: e.Ylg,
                 MaxLike: e.zlg,
-                RewardGet: e.p4g
+                RewardGet: e.B4g
             };
             this.LAg.set(e.Q6n, t)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDrinksUnlockClickedNotify)

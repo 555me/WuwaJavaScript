@@ -154,7 +154,7 @@ class ItemInspectController extends ControllerBase_1.ControllerBase {
     }
     static UpdateItemInspect(e) {
         var a;
-        !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating ? (this.PCC(a, e), this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e), this.sQu(a)) : this.aQu(a, e) && this.sQu(a))
+        !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating ? (this.hyC(a, e), this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e), this.sQu(a)) : this.aQu(a, e) && this.sQu(a))
     }
     static RSd() {
         ModelManager_1.ModelManager.ItemInspectModel.GetRangeChecker()?.DebugDraw()
@@ -191,7 +191,7 @@ class ItemInspectController extends ControllerBase_1.ControllerBase {
             })) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，开始聚焦旋转（使用默认速度）", ["目标角度", t.ToString()]), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating = !0)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，聚焦旋转配置无效"), r()
     }
-    static PCC(a, r) {
+    static hyC(a, r) {
         a = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(a);
         if (a?.IsValid()) {
             var t = ModelManager_1.ModelManager.ItemInspectModel.TempRotator,

@@ -24,7 +24,7 @@ class ExecutionPanel extends UiPanelBase_1.UiPanelBase {
             1 === i && this.Cat()
         }, this.Cat = () => {
             var t;
-            this.sDe?.Valid ? (this.lat?.OnInputAction(), (t = this.sDe.Entity.GetComponent(129))?.IsPawnInteractive() && t.InteractPawn()) : (this.m$e(), this.sDe = void 0, this.Hide())
+            this.sDe?.Valid ? (this.lat?.OnInputAction(), (t = this.sDe.Entity.GetComponent(131))?.IsPawnInteractive() && t.InteractPawn()) : (this.m$e(), this.sDe = void 0, this.Hide())
         }, this.gat = () => {
             this.mat = this.cat.GetChildVisible(childType), this.mat ? this.sDe?.Valid && !this.IsShowOrShowing && this.Show() : this.IsHideOrHiding || this.Hide()
         }, this.zpe = () => {

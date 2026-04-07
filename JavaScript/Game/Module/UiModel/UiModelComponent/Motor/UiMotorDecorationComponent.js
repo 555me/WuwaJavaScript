@@ -51,5 +51,5 @@ let UiMotorDecorationComponent = class UiMotorDecorationComponent extends UiMode
             for (const t of o.values()) t && t.Model && UiModelUtil_1.UiModelUtil.SetVisible(t.Model, e)
     }
 };
-UiMotorDecorationComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(39)], UiMotorDecorationComponent), exports.UiMotorDecorationComponent = UiMotorDecorationComponent;
+UiMotorDecorationComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(40)], UiMotorDecorationComponent), exports.UiMotorDecorationComponent = UiMotorDecorationComponent;
 //# sourceMappingURL=UiMotorDecorationComponent.js.map

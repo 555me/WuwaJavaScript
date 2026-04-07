@@ -43,10 +43,10 @@ class MotorcycleRailMoveView extends UiTickViewBase_1.UiTickViewBase {
         super.OnStart(), this.Hwc()
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(13, [12, 7, 8, 39, 40], !1)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(14, [12, 7, 8, 39, 40], !1)
     }
     OnAfterHide() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(13, [12, 7, 8, 39, 40], !0)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(14, [12, 7, 8, 39, 40], !0)
     }
     async NewAllSkillItems() {
         var e = [this.GetItem(0).GetOwner(), this.GetItem(1).GetOwner()];
@@ -75,7 +75,7 @@ class MotorcycleRailMoveView extends UiTickViewBase_1.UiTickViewBase {
     }
     c$e() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(213)) && (this.mdt(e, switchLeftTag, this.wRm, !0), this.mdt(e, switchRightTag, this.LRm, !0))
+        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(215)) && (this.mdt(e, switchLeftTag, this.wRm, !0), this.mdt(e, switchRightTag, this.LRm, !0))
     }
     m$e() {
         for (const e of this.ldt) e.EndTask();

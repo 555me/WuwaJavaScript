@@ -12,7 +12,7 @@ class TsAnimNotifyAddTag extends UE.KuroAnimNotify {
     K2_Notify(e, r) {
         var e = e.GetOwner(),
             t = this.Tag?.TagId;
-        return e instanceof TsBaseCharacter_1.default && t && (e = e.CharacterActorComponent.Entity?.GetComponent(218)) && e.TagContainer.UpdateExactTag(4, t, 1), !0
+        return e instanceof TsBaseCharacter_1.default && t && (e = e.CharacterActorComponent.Entity?.GetComponent(220)) && e.TagContainer.UpdateExactTag(4, t, 1), !0
     }
     GetNotifyName() {
         return "添加Tag"

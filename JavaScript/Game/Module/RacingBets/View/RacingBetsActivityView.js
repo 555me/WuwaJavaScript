@@ -19,35 +19,34 @@ const UE = require("ue"),
     ActivityTitleTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA"),
     ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase"),
     InstanceDungeonController_1 = require("../../InstanceDungeon/InstanceDungeonController"),
-    LguiUtil_1 = require("../../Util/LguiUtil");
+    LguiUtil_1 = require("../../Util/LguiUtil"),
+    LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class RacingBetsActivityView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.gLt = void 0, this.nnl = void 0, this.snl = void 0, this.anl = void 0, this.Nxc = void 0, this.Vxc = void 0, this.Myc = void 0, this.BNe = () => {
-            this.anl.FunctionButton.SetRedDotVisible(this.Nxc.RedPointShowState)
-        }, this.ae1 = () => {
-            this.le1()
-        }, this.DFe = () => {
-            this.Nxc.GetIfFirstOpen() && ControllerHolder_1.ControllerHolder.ActivityController.RequestReadActivity(this.Nxc);
-            this.Nxc.GetPreGuideQuestFinishState() || UiManager_1.UiManager.OpenView("QuestView", this.Nxc.GetUnFinishPreGuideQuestId());
+        super(...arguments), this.HbC = void 0, this.gLt = void 0, this.nnl = void 0, this.snl = void 0, this.anl = void 0, this.Vxc = void 0, this.Myc = void 0, this.qYC = void 0, this.GYC = !1, this.BNe = () => {
+            this.anl.FunctionButton.SetRedDotVisible(this.HbC.RedPointShowState)
+        }, this.jbC = () => {}, this.DFe = () => {
+            this.HbC.GetIfFirstOpen() && ControllerHolder_1.ControllerHolder.ActivityController.RequestReadActivity(this.HbC);
+            this.HbC.GetPreGuideQuestFinishState() || UiManager_1.UiManager.OpenView("QuestView", this.HbC.GetUnFinishPreGuideQuestId());
             var t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
             InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(t.GetSeasonConfig().DungeonInstanceId, [ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId()], t.GetSeasonConfig().DungeonEntranceId, 0), ModelManager_1.ModelManager.RacingBetsModel.SetIsFromActivityOpenDungeon()
         }, this.jxc = () => {
-            var t = this.Nxc?.GetGroupRewardData(1),
-                i = this.Nxc?.GetGroupRewardData(3);
+            var t = this.HbC?.GetGroupRewardData(1),
+                i = this.HbC?.GetGroupRewardData(3);
             UiManager_1.UiManager.OpenView("RacingBetsActivityRewardView", [t, i])
         }, this.Hxc = () => {
-            var t = this.Nxc?.GetGroupRewardData(2);
+            var t = this.HbC?.GetGroupRewardData(2);
             UiManager_1.UiManager.OpenView("RacingBetsRewardView", [t])
         }
     }
     OnSetData() {
-        this.Nxc = this.ActivityBaseData
+        this.HbC = this.ActivityBaseData
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsPlayerInfoUpdate, this.ae1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsRewardRefresh, this.BNe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsPlayerInfoUpdate, this.jbC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsRewardRefresh, this.BNe)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsPlayerInfoUpdate, this.ae1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsRewardRefresh, this.BNe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsPlayerInfoUpdate, this.jbC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsRewardRefresh, this.BNe)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -57,53 +56,68 @@ class RacingBetsActivityView extends ActivitySubViewBase_1.ActivitySubViewBase {
             [3, UE.UIItem],
             [4, UE.UIItem],
             [5, UE.UIItem],
-            [6, UE.UIText],
-            [7, UE.UISprite],
-            [8, UE.UISprite],
-            [9, UE.UIText],
-            [10, UE.UIItem],
+            [6, UE.SpineSkeletonAnimationComponent],
+            [7, UE.UIItem],
+            [8, UE.UIItem],
+            [9, UE.UITexture],
+            [10, UE.UIText],
             [11, UE.UIText],
-            [12, UE.UIItem],
-            [13, UE.UIText],
-            [14, UE.UIItem],
+            [12, UE.UISprite],
+            [13, UE.UITexture],
+            [14, UE.UIText],
             [15, UE.UIItem],
-            [16, UE.SpineSkeletonAnimationComponent]
+            [16, UE.UIItem],
+            [17, UE.UIArtText],
+            [18, UE.UIText],
+            [19, UE.UIItem],
+            [20, UE.UIText],
+            [21, UE.UITexture],
+            [22, UE.UIItem]
         ]
     }
     async OnBeforeStartAsync() {
-        this.gLt = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.gLt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.nnl = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.nnl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.snl = new ActivityRewardList_1.ActivityRewardList, await this.snl.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.anl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.anl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.Vxc = new ActivityButtonItem_1.ActivityButtonItem, await this.Vxc.CreateThenShowByActorAsync(this.GetItem(14).GetOwner()), this.Myc = new ActivityButtonItem_1.ActivityButtonItem, await this.Myc.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())
+        this.gLt = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.gLt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.nnl = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.nnl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.snl = new ActivityRewardList_1.ActivityRewardList, await this.snl.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.anl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.anl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.Vxc = new ActivityButtonItem_1.ActivityButtonItem, await this.Vxc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.Myc = new ActivityButtonItem_1.ActivityButtonItem, await this.Myc.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.qYC = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(22))
     }
     OnStart() {
-        var t, i, e = this.Nxc.LocalConfig;
-        e && (this.gLt.SetActivityBaseData(this.Nxc), this.gLt.SetTitleByText(this.Nxc.GetTitle()), i = e.DescTheme, t = !StringUtils_1.StringUtils.IsEmpty(i), this.gLt.SetSubTitleVisible(t), t && (this.gLt.SetSubTitleByTextId(i), t = e.DescThemeIcon) && this.gLt.SetSubTitleIconByPath(t), this.nnl.SetContentByTextId(e.Desc), i = this.Nxc.GetPreviewReward(), this.snl.SetTitleByTextId("CollectActivity_reward"), this.snl.InitGridLayout(this.snl.InitCommonGridItem), this.snl.RefreshItemLayout(i), this.anl.FunctionButton.SetFunction(this.DFe), this.Vxc.BindRedDot("RedDotRacingBetsActivityInternalReward"), this.Vxc.SetFunction(this.Hxc), this.Myc.BindRedDot("RedDotRacingBetsActivityReward"), this.Myc.SetFunction(this.jxc))
+        var t, i, e = this.HbC.LocalConfig;
+        e && (this.gLt.SetActivityBaseData(this.HbC), this.gLt.SetTitleByText(this.HbC.GetTitle()), i = e.DescTheme, t = !StringUtils_1.StringUtils.IsEmpty(i), this.gLt.SetSubTitleVisible(t), t && (this.gLt.SetSubTitleByTextId(i), t = e.DescThemeIcon) && this.gLt.SetSubTitleIconByPath(t), this.nnl.SetContentByTextId(e.Desc), i = this.HbC.GetPreviewReward(), this.snl.SetTitleByTextId("CollectActivity_reward"), this.snl.InitGridLayout(this.snl.InitCommonGridItem), this.snl.RefreshItemLayout(i), this.anl.FunctionButton.SetFunction(this.DFe), this.Vxc.BindRedDot("RedDotRacingBetsActivityInternalReward"), this.Vxc.SetFunction(this.Hxc), this.Myc.BindRedDot("RedDotRacingBetsActivityReward"), this.Myc.SetFunction(this.jxc))
     }
     OnBeforeShow() {
-        this.GetSpine(16).SetAnimation(0, "start", !1).AnimationComplete.Add(() => {
-            this.GetSpine(16).SetAnimation(0, "idle", !0)
+        this.GetSpine(6).SetAnimation(0, "start", !1).AnimationComplete.Add(() => {
+            this.GetSpine(6).SetAnimation(0, "idle", !0)
         })
     }
     OnBeforeHide() {
-        this.GetSpine(16).ClearTracks()
+        this.GetSpine(6).ClearTracks()
     }
     OnRefreshView() {
-        var t;
-        this.Nxc.GetCurLegMatchData() && (t = this.Nxc.IsUnLock(), this.anl.SetPanelConditionVisible(!t), this.FNe(), t || this.anl.SetPerformanceConditionLock(this.Nxc.ConditionGroupId, this.Nxc.Id), this.anl.FunctionButton.SetUiActive(t), this.anl.FunctionButton.SetRedDotVisible(this.Nxc.RedPointShowState))
+        var t = this.HbC.IsUnLock();
+        this.anl.SetPanelConditionVisible(!t), this.$bC(), t || this.anl.SetPerformanceConditionLock(this.HbC.ConditionGroupId, this.HbC.Id), this.anl.FunctionButton.SetUiActive(t), this.anl.FunctionButton.SetRedDotVisible(this.HbC.RedPointShowState), this.WbC()
     }
-    FNe() {
+    OnTimer(t) {
+        this.$bC(), this.WbC()
+    }
+    $bC() {
         var [, t] = this.GetTimeVisibleAndRemainTime();
         this.gLt.SetTimeTextByText(t)
     }
-    Ap1(t, i) {
-        let e = "",
-            n = !1;
-        return n = 1 === i ? (e = "Dango_ActivityPage_StatusTime_Bet", !0) : 2 === i ? (e = "Dango_ActivityPage_StatusTime_Wait", !0) : 3 === i ? (e = "Dango_ActivityPage_StatusTime_Race", !0) : (e = 4 === i ? ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(t) ? "Dango_ActivityPage_StatusTime_FinalRaceEnd" : "Dango_ActivityPage_StatusTime_RaceEnd" : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "当前比赛处于notOpen|end状态", ["state", i]), ""), !1), [e, n]
+    WbC() {
+        var t, i, e = this.HbC.GetCurLegMatchData();
+        e && (i = e.GetLegMatchState(), ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(e.Id) && 4 === i ? (this.GetItem(19).SetUIActive(!0), this.GetItem(8).SetUIActive(!1), this.KbC(e)) : (this.GetItem(19).SetUIActive(!1), this.GetItem(8).SetUIActive(!0), i = 1 === i ? e : void 0, (t = this.HbC.GetEndOfMatchLegMatchData()) && i && t.Id !== i.Id ? this.HbC.CheckLegMatchIsCloseSettle(t.Id) ? this.QbC(i) : this.QbC(t) : this.QbC(e)))
     }
-    le1() {
-        var t, i, e, n, s, a, r = this.Nxc?.GetCurLegMatchData();
-        r && (this.GetText(9).ShowTextNew(r.Name), 0 !== (e = r.GetLegMatchState())) && (n = ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(r.Id), s = r.GetLegRemindTime(), a = this.GetText(11), [i, t] = this.Ap1(r.Id, e), 4 !== e && 0 < s || 4 === e && !n ? (s = 4 === e ? Math.max(s, 1) : s, LguiUtil_1.LguiUtil.SetLocalTextNew(a, i, TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(s).CountDownText)) : a.ShowTextNew(i), a.SetChangeColor(3 === e, a.changeColor), s = 4 === e, i = this.GetText(6), n && s ? (a = r.GetChampionDangoId(), e = ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(a).Name, LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Dango_MainPage_BetStatus_ChampDango", new LguiUtil_1.TableTextArgNew(e)), this.GetSprite(7).SetUIActive(!1), this.GetSprite(8).SetUIActive(!0)) : (s = 0 < (n = r.BetDangoId), t ? s ? (a = ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(n).Name, LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Dango_MainPage_BetStatus_Bet", new LguiUtil_1.TableTextArgNew(a))) : i.ShowTextNew("Dango_MainPage_BetStatus_NotBet") : i.ShowTextNew("Dango_ActivityPage_BetStatus_RaceEnd"), this.GetSprite(7).SetUIActive(!s && t), this.GetSprite(8).SetUIActive(s || !t)))
+    KbC(t) {
+        t = t.GetChampionDangoId(), t = ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(t);
+        t && (this.SetTextureByPath(t.Icon, this.GetTexture(21)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "Dango_MainPage_BetStatus_ChampDango", new LguiUtil_1.TableTextArgNew(t.Name)), this.GYC || (this.GYC = !0, this.qYC.PlaySequencePurely("Win")))
     }
-    OnTimer(t) {
-        this.FNe(), this.le1()
+    QbC(t) {
+        var i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
+        const e = t.ParentGroupMatchData;
+        var s, n, a, r, h, i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigBySeasonId(i.Id).find(t => t.GroupMatchList.includes(e.Id));
+        i ? (this.GetText(10).ShowTextNew(i.Name), this.GetText(11).ShowTextNew(t.Name), h = 4 === (i = t.GetLegMatchState()), r = t.BetDangoId, s = 0 !== t.BetDangoId, n = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(r), a = s ? "T_RaceBannerBlue" : "T_RaceBannerGreen", a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a), this.SetTextureByPath(a, this.GetTexture(9)), s ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Dango_MainPage_BetStatus_Bet", new LguiUtil_1.TableTextArgNew(n.Name)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "Dango_MainPage_BetStatus_NotBet"), h ? (a = t.GetChampionDangoId(), h = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(a), s ? (this.SetTextureByPath(n.Icon, this.GetTexture(13)), (r = r === a) || this.GetArtText(17).SetText(t.GetBetDangoRank().toString()), this.GetItem(16).SetUIActive(!r), this.GetItem(15).SetUIActive(r)) : (this.SetTextureByPath(h.Icon, this.GetTexture(13)), this.GetItem(15).SetUIActive(!0), this.GetItem(16).SetUIActive(!1)), this.GetSprite(12).SetUIActive(!1), this.GetTexture(13).SetUIActive(!0)) : (s && this.SetTextureByPath(n.Icon, this.GetTexture(13)), this.GetTexture(13).SetUIActive(s), this.GetSprite(12).SetUIActive(!s)), a = t.GetLegRemindTime(), r = ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(t.Id), h = this.XbC(i, r), (1 === i || 2 === i) && 0 < a ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), h, TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(a).CountDownText) : this.GetText(18).ShowTextNew(h)) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "赌马赛程|RacingBetsMatch未找到比赛配置", ["legMatchDataId", t.Id])
+    }
+    XbC(t, i) {
+        let e = "";
+        return e = 1 === t ? "Dango_ActivityPage_StatusTime_Bet" : 2 === t ? "Dango_ActivityPage_StatusTime_Wait" : 3 === t ? "Dango_ActivityPage_StatusTime_Race" : 4 === t ? i ? "Dango_ActivityPage_StatusTime_FinalRaceEnd" : "Dango_ActivityPage_StatusTime_RaceEnd" : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "当前比赛处于notOpen|end状态", ["state", t]), "")
     }
 }
 exports.RacingBetsActivityView = RacingBetsActivityView;

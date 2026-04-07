@@ -46,7 +46,7 @@ class PhantomManagerConfigNewSettingItem extends GridProxyAbstract_1.GridProxyAb
 exports.PhantomManagerConfigNewSettingItem = PhantomManagerConfigNewSettingItem;
 class PhantomManagerConfigNewPropItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.CurData = void 0, this.LevelSequence = void 0, this.CurState = 0, this.gaC = e => {
+        super(...arguments), this.CurData = void 0, this.LevelSequence = void 0, this.CurState = 0, this.$aC = e => {
             var t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomConfigData();
             0 === e ? (t.SetPropCurrentState(this.CurData, 0, !0), this.CurState = 0) : (0 === t.GetPropCurrentState(this.CurData) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_ModifyPlan_Des_3") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_ModifyPlan_Des_5"), this.GetExtendToggle(8)?.SetToggleState(0), t.SetPropCurrentState(this.CurData, 2, !0), this.CurState = 2)
         }, this.cUu = e => {
@@ -68,7 +68,7 @@ class PhantomManagerConfigNewPropItem extends GridProxyAbstract_1.GridProxyAbstr
         ]
     }
     OnStart() {
-        this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.GetExtendToggle(7)?.OnStateChange.Add(this.gaC), this.GetExtendToggle(8).OnStateChange.Add(this.cUu)
+        this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.GetExtendToggle(7)?.OnStateChange.Add(this.$aC), this.GetExtendToggle(8).OnStateChange.Add(this.cUu)
     }
     Refresh(e, t, r) {
         var i = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e.MainPropId),

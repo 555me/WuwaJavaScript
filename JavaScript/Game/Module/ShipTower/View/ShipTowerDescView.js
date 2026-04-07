@@ -16,6 +16,7 @@ const UE = require("ue"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ButtonItem_1 = require("../../Common/Button/ButtonItem"),
     LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
+    FormationRoleSkillBranchPopView_1 = require("../../RoleUi/RoleSkill/FormationRoleSkillBranchPopView"),
     GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
     ShipTowerDefine_1 = require("../ShipTowerDefine"),
     ShipTowerDescLeftPanel_1 = require("./ShipTowerDescLeftPanel"),
@@ -48,6 +49,11 @@ class ShipTowerDescView extends UiViewBase_1.UiViewBase {
             var e, t = this.Ns_.Id;
             let i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShipTowerExchangeInstId);
             i && i.has(t) || (i ? i.add(t) : i = new Set([t]), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShipTowerExchangeInstId, i), (e = new LogReportDefine_1.ShipTowerSwitch).i_inst_id = t, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
+        }, this._AC = () => {
+            var e = this.KPC();
+            UiManager_1.UiManager.OpenView("RoleSkillBranchPopView", e)
+        }, this.f9f = e => {
+            this.Vs_?.RefreshRole(e), this.js_?.RefreshByData(this.Ns_.TeamDataList)
         }, this.na_ = () => {
             var e = new ShipTowerDescTeamItem_1.ShipTowerDescTeamItem;
             return e.RoleClickCallBack = this.OnRoleClick, e.BuffClickCallBack = this.aa_, e.MechanismClickCallBack = this.vD_, e
@@ -69,10 +75,10 @@ class ShipTowerDescView extends UiViewBase_1.UiViewBase {
             this.js_?.GetScrollItemByIndex(e)?.UpdateBuff(), UiManager_1.UiManager.CloseView("ShipTowerBuffView")
         }, this._a_ = e => {
             var t, i;
-            this.SelectedLeftRoleData = e, this.$s_ && (t = this.$s_.Index, e = e.GetDataId(), i = ModelManager_1.ModelManager.ShipTowerModel.IsOtherTeamRoleData(e), this.$s_.UpdateRoleListByModel(), i && this.Ns_.UpdateOtherTeamRoleRepeat(t, e), this.Ns_.UpdateAllTeamRoleToModel(), this.js_?.RefreshByData(this.Ns_.TeamDataList))
+            this.SelectedLeftRoleData = e, this.$s_ && (t = this.$s_.Index, e = e.GetDataId(), i = ModelManager_1.ModelManager.ShipTowerModel.IsOtherTeamRoleData(e), this.$s_.UpdateRoleListByModel(), i && this.Ns_.UpdateOtherTeamRoleRepeat(t, e), this.Ns_.UpdateAllTeamRoleToModel(), this.js_?.RefreshByData(this.Ns_.TeamDataList), this.QPC())
         }, this.ca_ = e => {
             var t;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "OnRoleTeamSelect", ["formationData", e]), this.$s_ && (t = this.$s_.Index, this.Ns_.TeamDataList[t].UpdateRoleListByFormationData(e), this.Ns_.UpdateOtherTeamRoleRepeat(t), this.Ns_.UpdateAllTeamRoleToModel(), this.Vs_?.OnlyUpdateTeamList(), this.js_?.RefreshByData(this.Ns_.TeamDataList))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "OnRoleTeamSelect", ["formationData", e]), this.$s_ && (t = this.$s_.Index, this.Ns_.TeamDataList[t].UpdateRoleListByFormationData(e), this.Ns_.UpdateOtherTeamRoleRepeat(t), this.Ns_.UpdateAllTeamRoleToModel(), this.Vs_?.OnlyUpdateTeamList(), this.js_?.RefreshByData(this.Ns_.TeamDataList), this.QPC())
         }, this.kW_ = () => {
             this.z8_ && this.qW_()
         }, this.FG_ = e => {
@@ -102,12 +108,14 @@ class ShipTowerDescView extends UiViewBase_1.UiViewBase {
             [10, UE.UIButtonComponent],
             [11, UE.UIItem],
             [12, UE.UIItem],
-            [13, UE.UIButtonComponent]
+            [13, UE.UIButtonComponent],
+            [14, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [3, this.zs_],
             [10, this.zs_],
             [6, this.oa_],
-            [13, this.SZc]
+            [13, this.SZc],
+            [14, this._AC]
         ]
     }
     Es_() {
@@ -117,7 +125,9 @@ class ShipTowerDescView extends UiViewBase_1.UiViewBase {
         this.Es_(), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.CloseMe.bind(this)), this.zJa.SetHelpBtnActive(!1), this.Vs_ = new ShipTowerTeamPanel_1.ShipTowerTeamPanel, await this.Vs_.Init(this.GetItem(7), this.Ns_), this.Vs_.RoleSelectCallBack = this._a_, this.Vs_.TeamSelectCallBack = this.ca_, this.Vs_.RoleListUpdateCallback = this.kW_, this.Vs_.EmptyStateItem = this.tH_(), this.js_ = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.na_, this.GetItem(11).GetOwner()), this.Hs_ = new ShipTowerDescLeftPanel_1.ShipTowerDescLeftPanel, await this.Hs_.Init(this.GetItem(1), this.Ns_), this.Ws_ = new ButtonItem_1.ButtonItem(this.GetButton(4)?.RootUIComp), this.Qs_ = new ButtonItem_1.ButtonItem(this.GetButton(5)?.RootUIComp), this.ua_()
     }
     OnStart() {
-        this.bA_()
+        this.bA_(), ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("ShipTower");
+        for (const e of this.Ns_.TeamDataList)
+            for (const t of e.RoleList) ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(t.RoleIdEdit, t.SkillBranchId, "ShipTower")
     }
     bA_() {
         this.OpenParam?.IsOpenCover && ModelManager_1.ModelManager.ShipTowerModel.OpenViewCover({
@@ -125,23 +135,34 @@ class ShipTowerDescView extends UiViewBase_1.UiViewBase {
         })
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerStageUpdate, this.FG_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerSureResetStage, this.FG_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, this.FG_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerTeamRecommendApplyFinish, this.J8_)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerStageUpdate, this.FG_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerSureResetStage, this.FG_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, this.FG_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerTeamRecommendApplyFinish, this.J8_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.f9f)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerStageUpdate, this.FG_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerSureResetStage, this.FG_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, this.FG_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerTeamRecommendApplyFinish, this.J8_)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerStageUpdate, this.FG_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerSureResetStage, this.FG_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, this.FG_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerTeamRecommendApplyFinish, this.J8_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.f9f)
     }
     OnBeforeShow() {
         this.ooc && ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId() !== this.ooc && (this.ooc = void 0, this.Ns_.UpdateMainRoleToEdit(), this.noc(), this.Vs_?.UpdateRoleListByMainRoleChange()), this.Slo(), this.Ns_.ProtoIsPassed || this.PlaySequence("Tips")
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.ShipTowerModel.ChallengeStageData !== this.Ns_ && this.Ns_?.UpdateToEdit()
+        ModelManager_1.ModelManager.ShipTowerModel.ChallengeStageData !== this.Ns_ && this.Ns_?.UpdateToEdit(), ModelManager_1.ModelManager.RoleModel.ClearGamePlayRoleEdit("ShipTower")
     }
     Slo() {
-        this.ua_(), this.js_?.RefreshByData(this.Ns_.TeamDataList, void 0, !0), this.z8_ ? this.ha_() : this.Js_()
+        this.ua_(), this.js_?.RefreshByData(this.Ns_.TeamDataList, void 0, !0), this.z8_ ? this.ha_() : this.Js_(), this.QPC()
     }
     ua_() {
         var e = this.Ns_.CanReset();
         this.Ys_ = e ? 1 : 0
+    }
+    KPC() {
+        var e = new FormationRoleSkillBranchPopView_1.RoleSkillBranchPopViewParams;
+        return e.Load(this.Ns_.TeamDataList.map(e => e.GetUseRoleList().map(e => e.RoleIdEdit))), e
+    }
+    XPC() {
+        return this.Ns_.TeamDataList.some(e => e.GetUseRoleList().some(e => 0 < e.RoleIdEdit && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e.RoleIdEdit)))
+    }
+    QPC() {
+        var e = this.XPC();
+        this.GetButton(14)?.RootUIComp.SetUIActive(e)
     }
     ha_() {
         this.z8_ || this.PlaySequence("Team"), this.z8_ = !0, this.Hs_?.SetActive(!1), this.Vs_?.UpdateViewAndShow(this.$s_), this.qW_(), this.ma_(this.Qs_, this.Ys_, this.Ns_.IsUnLocked()), this.da_(!0)

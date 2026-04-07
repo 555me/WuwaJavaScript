@@ -18,14 +18,14 @@ class SunSpiritOccupiedByGearState extends SunSpiritBaseState_1.SunSpiritBaseSta
     }
     OnEnter() {
         var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity,
-            r = e?.GetComponent(338),
+            r = e?.GetComponent(342),
             t = Transform_1.Transform.Create(),
             i = (r?.GetSunSpiritSocketTransform(this.GearSocketIndex, t), this.SunSpiritData.GetSunSpiritPerform());
         return "ToGearRelativePos" === r?.GetSunSpiritPerformType() ? i instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? (i.UpdateCtrlByCrowdAi(!1), i.UpdateForceSpawn(!0)) : this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritCrowdPerform_1.SunSpiritCrowdPerform(this.SunSpiritData, t, !1, !0)) : i instanceof SunSpiritNonePerform_1.SunSpiritNonePerform || this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritNonePerform_1.SunSpiritNonePerform(this.SunSpiritData, t)), e && r && (r.OnSunSpiritTakeUp(this.SunSpiritData, this.GearSocketIndex), EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged)), !0
     }
     OnExit() {
         var e, r = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity,
-            t = r?.GetComponent(338);
+            t = r?.GetComponent(342);
         r && t && ("ScaleUp" === t.GetSunSpiritPerformType() && (e = Transform_1.Transform.Create(), t.GetSunSpiritSocketTransform(this.GearSocketIndex, e), this.SunSpiritData.SetTransform(e)), t?.OnSunSpiritRelease(this.SunSpiritData, this.GearSocketIndex), EventSystem_1.EventSystem.EmitWithTarget(r, EventDefine_1.EEventName.OnSunSpiritOccupiedByGearChanged))
     }
 }

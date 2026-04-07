@@ -48,20 +48,20 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
         e.PcFontSizeScale = .6, e.MobileFontSizeScale = .9, e.MaxDamagePerFrame = 1, ControllerHolder_1.ControllerHolder.DamageUiController.SetUeDamageConfig(e, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "SurvivorsRogueSubController OnInitMap")
     }
     OnMapLoaded() {
-        ControllerHolder_1.ControllerHolder.BulletController.StartKuroBulletWorld();
+        this.InitBulletWorld();
         var e = ResourceSystem_1.ResourceSystem.Load(SurvivorsRogueSubModel_1.SurvivorsRogueSubModel.BulletDtPath, UE.DataTable),
-            r = (e?.IsValid() ? this.GetModel().BulletDataTable = e : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 17, "加载子弹DT失败"), ControllerHolder_1.ControllerHolder.BulletController.KuroBulletWorld);
+            r = (e?.IsValid() ? this.GetModel().BulletDataTable = e : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 17, "加载子弹DT失败"), ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld());
         r && e && r.AddCommonBulletDataTable(e), this.dFd()
     }
     OnWorldDone() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "SurvivorsRogueSubController OnWorldDone");
-        var e, r = ControllerHolder_1.ControllerHolder.BulletController.KuroBulletWorld,
+        var e, r = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld(),
             t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity,
-            r = (t?.Valid ? (e = t.Entity.GetComponent(3).ActorLocation, r?.EnableFlatGroundByAbovePoint(e), this.gAd = t, this.dZr = t.Entity.GetComponent(221), this.cBe = t.Entity.GetComponent(43)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标"), this.xem.Init(), this.GetModel().KscPlayerHeadStateData);
+            r = (t?.Valid ? (e = t.Entity.GetComponent(3).ActorLocation, r?.EnableFlatGroundByAbovePoint(e), this.gAd = t, this.dZr = t.Entity.GetComponent(223), this.cBe = t.Entity.GetComponent(45)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标"), this.xem.Init(), this.GetModel().KscPlayerHeadStateData);
         r && this.xem.OnPlayerHpChange(r)
     }
     OnWorldReset() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "SurvivorsRogueSubController OnWorldReset"), ControllerHolder_1.ControllerHolder.BulletController.StopKuroBulletWorld(), this.gAd = void 0, this.dZr = void 0, this.mFd(), this.xem.Clear()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "SurvivorsRogueSubController OnWorldReset"), this.ClearBulletWorld(), this.gAd = void 0, this.dZr = void 0, this.mFd(), this.xem.Clear()
     }
     OnEntityRemoved(e, r) {
         var t = this.Model.GetLogicProxy(e.CreatureDataId),
@@ -78,11 +78,11 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
                 n = (n.X = e.Location.X, n.Y = e.Location.Y, n.Z = e.Location.Z, s.DJc = n, FNameUtil_1.FNameUtil.GetDynamicFName(e.ReasonName.toString()));
             switch (n) {
                 case KscData_1.KscEntityRemoveReason.Dead:
-                    2 === i.EntityType ? (l = Protocol_1.Aki.Protocol.XNd.create(), s.KNd = l, this.Fom()) : ((l = Protocol_1.Aki.Protocol.e2d.create()).F4n = e.KillerId, s.Xkd = l);
+                    2 === i.EntityType ? (a = Protocol_1.Aki.Protocol.XNd.create(), s.KNd = a, this.Fom()) : ((a = Protocol_1.Aki.Protocol.e2d.create()).F4n = e.KillerId, s.Xkd = a);
                     break;
                 case KscData_1.KscEntityRemoveReason.Coin:
-                    var l = Protocol_1.Aki.Protocol.t2d.create();
-                    s.Ykd = l;
+                    var a = Protocol_1.Aki.Protocol.t2d.create();
+                    s.Ykd = a;
                     break;
                 default:
                     return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "移除幸存者实体失败: 未处理移除原因", ["creatureDataId", e.CreatureDataId], ["reasonName", e.ReasonName]))
@@ -186,15 +186,15 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
             if (s !== r) {
                 if (0 < s) {
                     var n = e.PlayerBuffIds[s - 1],
-                        l = (n && i.KscPlayerEntity && ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(i.KscPlayerEntity.EntityId_, !1, n), e.WeaponBuffIds[s - 1]);
-                    if (l)
-                        for (const _ of i.WeaponKscEntities) ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(_.EntityId_, !1, l)
+                        a = (n && i.KscPlayerEntity && ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(i.KscPlayerEntity.EntityId_, !1, n), e.WeaponBuffIds[s - 1]);
+                    if (a)
+                        for (const u of i.WeaponKscEntities) ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(u.EntityId_, !1, a)
                 }
                 if (0 < r) {
                     var n = e.PlayerBuffIds[r - 1],
-                        a = (n && i.KscPlayerEntity && ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(i.KscPlayerEntity.EntityId_, !0, n), e.WeaponBuffIds[r - 1]);
-                    if (a)
-                        for (const u of i.WeaponKscEntities) ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(u.EntityId_, !0, a)
+                        l = (n && i.KscPlayerEntity && ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(i.KscPlayerEntity.EntityId_, !0, n), e.WeaponBuffIds[r - 1]);
+                    if (l)
+                        for (const _ of i.WeaponKscEntities) ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(_.EntityId_, !0, l)
                 }
                 i.KillComboStage = r
             }

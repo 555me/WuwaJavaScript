@@ -38,7 +38,7 @@ class CommonQteContinuousClickContext extends CommonQteContextBase_1.CommonQteCo
     }
     OnGetAction() {
         var t;
-        return this.Config && 0 < (t = this.Config.BaseConfig.ContinuousClickConfig.UIConfig.Action) && t < QteDefine_1.qteInputActions.length ? QteDefine_1.qteInputActions[t] : void 0
+        if (this.Config) return t = this.Config.BaseConfig.ContinuousClickConfig.UIConfig.Action, CommonQteContextBase_1.CommonQteContextBase.GetQteActionNameByActionId(t, this.QteId)
     }
     OnGetUiConfig() {
         if (this.Config) return this.Config.BaseConfig.ContinuousClickConfig

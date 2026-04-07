@@ -21,10 +21,10 @@ class BindingExpressionComponentHolder {
         }, this.Ahg = (t, e) => {
             var i, s, t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
             t?.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.Ehg.has(t.TreeConfigId) && (t?.GetBlackBoard()?.GetCurrentActiveChildQuestNode() || (i = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), s = this.Ohg(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText, s, i)), this.RemoveBindingExpression(t.TreeConfigId))
-        }, this.fNg = t => {
+        }, this.PNg = t => {
             var e, t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeByConfigId(Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay, t);
             t?.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.Ehg.has(t.TreeConfigId) && (this.Ehg.has(this.whg) || (this.whg = t.TreeConfigId), e = this.Xwg.get(t.TreeConfigId) ?? 0, this.AddBindingExpression(e, t.TreeConfigId))
-        }, this.gNg = t => {
+        }, this.ANg = t => {
             t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeByConfigId(Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay, t);
             t?.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.Ehg.has(t.TreeConfigId) && this.RemoveBindingExpression(t.TreeConfigId)
         }, this.J_ = t => {
@@ -86,10 +86,10 @@ class BindingExpressionComponentHolder {
         return !(!(this.Mhg?.get(t))?.IsValid || (e = this.Xwg.get(t) ?? 0, e = this.Yre.GetNode(e)?.TrackTarget?.TrackType, !(ModelManager_1.ModelManager.LevelPlayModel?.GetLevelPlayInfo(t))?.IsInTrackRange() && "SwitchByLevelPlayTrack" === (e?.TrackSwitchRule ?? "SwitchByLevelPlayTrack")))
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCreateBehaviorTree, this.Phg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGeneralLogicTreeRemove, this.Ahg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterLevelPlayNotify, this.fNg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, this.gNg)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCreateBehaviorTree, this.Phg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGeneralLogicTreeRemove, this.Ahg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterLevelPlayNotify, this.PNg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, this.ANg)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCreateBehaviorTree, this.Phg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGeneralLogicTreeRemove, this.Ahg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterLevelPlayNotify, this.fNg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, this.gNg)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCreateBehaviorTree, this.Phg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGeneralLogicTreeRemove, this.Ahg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterLevelPlayNotify, this.PNg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, this.ANg)
     }
     khg(t, e) {
         let i = 0;
@@ -139,26 +139,26 @@ class BindingExpressionComponentHolder {
         e !== i && (this.whg = i, this.whg && e ? this.Bhg(i) && this.Yre.IsTracking && this.EnableTrack(!0) : this.xhg())
     }
     GetTrackDistance() {
-        var t = this.CNg();
+        var t = this.DNg();
         return this.Mhg.get(this.whg)?.GetTrackDistance(t?.NodeId ?? 0) ?? TrackDefine_1.INVALID_TRACKDISTANCE
     }
     GetDefaultMark() {
-        var t = this.CNg();
+        var t = this.DNg();
         return this.Mhg.get(this.whg)?.GetDefaultMark(t?.NodeId ?? 0) ?? 0
     }
     GetRangeMarkSize() {
-        var t = this.CNg();
+        var t = this.DNg();
         return this.Mhg.get(this.whg)?.GetRangeMarkSize(t?.NodeId ?? 0) ?? 0
     }
     GetRangeMarkShowDis() {
-        var t = this.CNg();
+        var t = this.DNg();
         return this.Mhg.get(this.whg)?.GetRangeMarkShowDis(t?.NodeId ?? 0) ?? 0
     }
     GetNodeTrackPosition() {
-        var t = this.CNg();
+        var t = this.DNg();
         return this.Mhg.get(this.whg)?.GetNodeTrackPosition(t?.NodeId ?? 0)
     }
-    CNg() {
+    DNg() {
         var t = this.Ohg(),
             t = ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.GetTitleTrackNodeId(t.MainStepInfo?.QuestScheduleType),
             e = this.Mhg.get(this.whg);

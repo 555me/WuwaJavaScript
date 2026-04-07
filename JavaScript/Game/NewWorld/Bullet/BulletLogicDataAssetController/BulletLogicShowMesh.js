@@ -42,7 +42,7 @@ class BulletLogicShowMesh extends BulletLogicController_1.BulletLogicController 
     V7o() {
         var t = this.Bullet.GetBulletInfo().Target;
         if (t) {
-            var e = t.GetComponent(86);
+            var e = t.GetComponent(88);
             if (e) {
                 e = e.GetWeaponMesh(), t = t.GetComponent(0).GetRoleConfig().WeaponScale;
                 const s = Vector_1.Vector.Create(t[0], t[1], t[2]);

@@ -9,7 +9,7 @@ class LevelAiTaskMoveTo extends LevelAiTask_1.LevelAiTask {
     }
     ExecuteTask() {
         var e;
-        return this.Gce = this.CreatureDataComponent.Entity.GetComponent(48), this.Gce ? (e = {
+        return this.Gce = this.CreatureDataComponent.Entity.GetComponent(50), this.Gce ? (e = {
             Index: 0,
             Position: this.Target,
             MoveSpeed: this.MoveSpeed,

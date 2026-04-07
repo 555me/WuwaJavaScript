@@ -13,7 +13,7 @@ class ShipTowerMediumItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIte
     OnStart() {
         this.SetToggleInteractive(!1)
     }
-    OnRefresh(e, t, o) {
+    OnRefresh(e, o, i) {
         this.RefreshCallBack?.(e)
     }
     Z8_(e) {
@@ -23,28 +23,31 @@ class ShipTowerMediumItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIte
         this.Z8_(e) ? this.RefreshRecommendRole(e) : this.RefreshRecommendBuff(e)
     }
     RefreshRecommendRole(e) {
-        var t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Id),
-            o = t?.GetRoleConfig() ?? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Id),
+        var o = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Id),
+            i = o?.GetRoleConfig() ?? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Id),
+            o = void 0 !== o,
+            r = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e.Id, e.SkillBranchId),
             e = {
                 Type: 2,
                 ItemConfigId: e.Id,
-                SkinId: o.SkinId,
-                BottomTextId: o.Name,
-                IsDisable: !(void 0 !== t),
-                ElementId: o.ElementId
+                SkinId: i.SkinId,
+                BottomTextId: i.Name,
+                IsDisable: !o,
+                ElementId: i.ElementId,
+                SkillBranchIndex: -1 < r ? r : void 0
             };
         this.Apply(e)
     }
     RefreshRecommendBuff(e) {
-        var t = ModelManager_1.ModelManager.ShipTowerModel?.GetBuffDataByBuffId(e.Id),
-            o = ConfigManager_1.ConfigManager.ShipTowerConfig?.GetBuffCfgById(e.Id),
-            o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(o?.ItemId ?? 1),
+        var o = ModelManager_1.ModelManager.ShipTowerModel?.GetBuffDataByBuffId(e.Id),
+            i = ConfigManager_1.ConfigManager.ShipTowerConfig?.GetBuffCfgById(e.Id),
+            i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(i?.ItemId ?? 1),
             e = {
                 Data: e,
                 Type: 4,
-                ItemConfigId: o.Id,
-                BottomTextId: o.Name,
-                IsDisable: !t?.IsCanUse(this.GetStageIdCallback?.())
+                ItemConfigId: i.Id,
+                BottomTextId: i.Name,
+                IsDisable: !o?.IsCanUse(this.GetStageIdCallback?.())
             };
         this.Apply(e)
     }
@@ -52,25 +55,27 @@ class ShipTowerMediumItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIte
         this.Z8_(e) ? this.RefreshRecordRole(e) : this.RefreshRecordBuff(e)
     }
     RefreshRecordRole(e) {
-        var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Id),
+        var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Id),
+            i = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e.Id, e.SkillBranchId),
             e = {
                 Type: 2,
                 ItemConfigId: e.Id,
-                SkinId: t.SkinId,
+                SkinId: o.SkinId,
                 BottomTextId: ShipTowerDefine_1.shipTowerTextKey.LevelShow,
                 BottomTextParameter: [e.Count],
-                ElementId: t.ElementId
+                ElementId: o.ElementId,
+                SkillBranchIndex: -1 < i ? i : void 0
             };
         this.Apply(e)
     }
     RefreshRecordBuff(e) {
-        var t = ConfigManager_1.ConfigManager.ShipTowerConfig?.GetBuffCfgById(e.Id),
-            t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t?.ItemId ?? 1),
+        var o = ConfigManager_1.ConfigManager.ShipTowerConfig?.GetBuffCfgById(e.Id),
+            o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(o?.ItemId ?? 1),
             e = {
                 Data: e,
                 Type: 4,
-                ItemConfigId: t.Id,
-                BottomTextId: t.Name
+                ItemConfigId: o.Id,
+                BottomTextId: o.Name
             };
         this.Apply(e)
     }

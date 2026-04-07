@@ -6,7 +6,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     SplashScreenById_1 = require("../../../Core/Define/ConfigQuery/SplashScreenById");
 class SplashScreenTask {
     constructor(s, e, a) {
-        this.SourceModule = s, this.Type = e, this.jEr = a, this.h0i = 0, (this.SplashScreenTimeType = 0) === e && (a = SplashScreenById_1.configSplashScreenById.GetConfig(s), this.SplashScreenTimeType = a.Type)
+        this.SourceModule = s, this.Type = e, this.jEr = a, this.h0i = 0, this.SplashScreenTimeType = 0, this.NeedInLongQueue = !1, 0 === e && (a = SplashScreenById_1.configSplashScreenById.GetConfig(s), this.SplashScreenTimeType = a.Type, this.NeedInLongQueue = 1 === this.SplashScreenTimeType && a.InLongTaskQueue)
     }
     get Status() {
         return this.h0i

@@ -6,11 +6,11 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     Net_1 = require("../../../../../Core/Net/Net"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     ActivityControllerBase_1 = require("../../ActivityControllerBase"),
     ActivitySubViewTowerGuide_1 = require("./ActivitySubViewTowerGuide"),
-    ActivityTowerGuideData_1 = require("./ActivityTowerGuideData"),
-    ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+    ActivityTowerGuideData_1 = require("./ActivityTowerGuideData");
 class ActivityTowerGuideController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
         super(...arguments), this.e4e = (e, t) => {
@@ -42,13 +42,13 @@ class ActivityTowerGuideController extends ActivityControllerBase_1.ActivityCont
     }
     static RequestTowerReward(e) {
         var t = new Protocol_1.Aki.Protocol.d0s;
-        t.i8n = e, Net_1.Net.Call(29542, t, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26137) : ActivityTowerGuideController.RequestTowerRewardInfo())
+        t.i8n = e, Net_1.Net.Call(26072, t, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28352) : ActivityTowerGuideController.RequestTowerRewardInfo())
         })
     }
     static RequestTowerRewardInfo() {
         var e = new Protocol_1.Aki.Protocol.C0s;
-        Net_1.Net.Call(20578, e, e => {
+        Net_1.Net.Call(28111, e, e => {
             if (e) {
                 var t = ActivityTowerGuideController.t4e();
                 if (t)

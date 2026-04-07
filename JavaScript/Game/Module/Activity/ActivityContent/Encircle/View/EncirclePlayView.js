@@ -24,20 +24,20 @@ const puerts_1 = require("puerts"),
     HELP_ID = 504;
 class EncirclePlayView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.pDe = void 0, this.Bbg = new Map, this.kbg = void 0, this.qbg = void 0, this._Xg = void 0, this.oQg = void 0, this.uXg = void 0, this.sQg = void 0, this._Vf = void 0, this.Do1 = void 0, this.Dai = 0, this.axg = 0, this.YXg = !1, this.Fbg = e => {
+        super(...arguments), this.lqe = void 0, this.pDe = void 0, this.Bbg = new Map, this.kbg = void 0, this.qbg = void 0, this.XXg = void 0, this.HQg = void 0, this.YXg = void 0, this.$Qg = void 0, this._Vf = void 0, this.Do1 = void 0, this.Dai = 0, this.axg = 0, this.BYg = !1, this.Fbg = e => {
             this._Vf?.StopCurrentSequence(!1, !0), this._Vf.PlayLevelSequenceByName("Refresh"), this.pYc(e)
         }, this.Hbg = () => {
             var e;
-            this.YXg || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(448)).FunctionMap.set(1, () => {}), e.FunctionMap.set(2, () => {
+            this.BYg || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(448)).FunctionMap.set(1, () => {}), e.FunctionMap.set(2, () => {
                 EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ResetEncircle()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }, this.Vgt = () => {
             var e;
-            this.YXg || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(438)).FunctionMap.set(1, () => {}), e.FunctionMap.set(2, () => {
+            this.BYg || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(438)).FunctionMap.set(1, () => {}), e.FunctionMap.set(2, () => {
                 EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().CloseEncircle()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }, this.pcr = () => {
-            this.YXg || ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
+            this.BYg || ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
         }, this.g3e = e => {
             e.has(ActivityEncircleController_1.ActivityEncircleController.ActivityId) && ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()
         }
@@ -65,10 +65,10 @@ class EncirclePlayView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EncircleReset, this.Fbg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     OnStart() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(3)), this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpCallBack(this.pcr), this.pDe = this.OpenParam, this.x3t(), this.VWm(), this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.YXg = !1
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(3)), this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpCallBack(this.pcr), this.pDe = this.OpenParam, this.x3t(), this.VWm(), this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.BYg = !1
     }
     OnBeforeDestroy() {
-        this.Bbg.clear(), this.oQg && (this.kbg?.GetPlayTween()?.UnregisterOnComplete(this.oQg), this.oQg = void 0), this.sQg && (this.kbg?.GetPlayTween()?.UnregisterOnComplete(this.sQg), this.sQg = void 0), this.Do1 && (0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this._Xg = void 0, this.uXg = void 0, this.GetSpine(2)?.ClearTracks(), this.GetSpine(2)?.AnimationComplete.Clear(), this.GetSpine(9)?.ClearTracks(), this.GetSpine(9)?.AnimationComplete.Clear(), this._Vf?.Clear(), this._Vf = void 0, this.YXg = !1
+        this.Bbg.clear(), this.HQg && (this.kbg?.GetPlayTween()?.UnregisterOnComplete(this.HQg), this.HQg = void 0), this.$Qg && (this.kbg?.GetPlayTween()?.UnregisterOnComplete(this.$Qg), this.$Qg = void 0), this.Do1 && (0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.XXg = void 0, this.YXg = void 0, this.GetSpine(2)?.ClearTracks(), this.GetSpine(2)?.AnimationComplete.Clear(), this.GetSpine(9)?.ClearTracks(), this.GetSpine(9)?.AnimationComplete.Clear(), this._Vf?.Clear(), this._Vf = void 0, this.BYg = !1
     }
     VWm() {
         this.kbg = this.GetItem(1).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.qbg = this.GetItem(8).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass())
@@ -142,12 +142,12 @@ class EncirclePlayView extends UiViewBase_1.UiViewBase {
         0 < e ? (a = "sleep", E = "sleep_start", v = "wake up") : e < 0 && (a = "sleep2", E = "sleep_start2", v = "wake up2"), o === s && _ === r ? (i.GetCurrent(0)?.getAnimationName() === a || i.GetCurrent(0)?.getAnimationName() === E ? (i.SetAnimation(0, v, !1), i.AnimationComplete.Add(() => {
             i.SetAnimation(0, "idle", !0)
         })) : i.SetAnimation(0, a, !0), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().TryPushMoveToNextState()) : (this.Do1 = () => {
-            l ? (c.from = Vector2D_1.Vector2D.Create(s, r).ToUeVector2D(), c.to = Vector2D_1.Vector2D.Create(1.3 * s, 1.3 * r).ToUeVector2D(), this.ResetSpineStatus(i), i.SetAnimation(0, "walk_away", !1), this.oQg && c.UnregisterOnComplete(this.oQg), this.sQg && c.UnregisterOnComplete(this.sQg), t.Stop(), t.Play(), i.AnimationComplete.Add(() => {
-                this.fbg(), this.YXg = !1
+            l ? (c.from = Vector2D_1.Vector2D.Create(s, r).ToUeVector2D(), c.to = Vector2D_1.Vector2D.Create(1.3 * s, 1.3 * r).ToUeVector2D(), this.ResetSpineStatus(i), i.SetAnimation(0, "walk_away", !1), this.HQg && c.UnregisterOnComplete(this.HQg), this.$Qg && c.UnregisterOnComplete(this.$Qg), t.Stop(), t.Play(), i.AnimationComplete.Add(() => {
+                this.fbg(), this.BYg = !1
             })) : (h ? (i.SetAnimation(0, E, !1), i.AnimationComplete.Add(() => {
                 i.SetAnimation(0, a, !0)
             })) : i.SetAnimation(0, "idle", !0), this.fbg())
-        }, 1 === n ? ((0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.oQg && c.UnregisterOnComplete(this.oQg), this._Xg = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.oQg = c.RegisterOnComplete(this._Xg)) : ((0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.sQg && c.UnregisterOnComplete(this.sQg), this.uXg = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.sQg = c.RegisterOnComplete(this.uXg)), l && (this.YXg = !0), t.Stop(), t.Play(), i.SetAnimation(0, "walk", !1))
+        }, 1 === n ? ((0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.HQg && c.UnregisterOnComplete(this.HQg), this.XXg = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.HQg = c.RegisterOnComplete(this.XXg)) : ((0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.$Qg && c.UnregisterOnComplete(this.$Qg), this.YXg = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.$Qg = c.RegisterOnComplete(this.YXg)), l && (this.BYg = !0), t.Stop(), t.Play(), i.SetAnimation(0, "walk", !1))
     }
     gzi(e) {
         var t = e.GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
@@ -167,9 +167,9 @@ class EncirclePlayView extends UiViewBase_1.UiViewBase {
     SetAllMonsterDead(e) {
         let t = void 0;
         for (const s of e) s === MONSTER1_ITEM_ID ? t = this.GetSpine(2) : s === MONSTER2_ITEM_ID && (t = this.GetSpine(9)), this.ResetSpineStatus(t), t?.SetAnimation(0, "die", !1), this.ShowSuccessNiagara();
-        this.YXg = !0;
+        this.BYg = !0;
         const i = () => {
-            t?.AnimationComplete.Remove(i), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ExecuteWin(), this.YXg = !1
+            t?.AnimationComplete.Remove(i), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ExecuteWin(), this.BYg = !1
         };
         t?.AnimationComplete.Add(i)
     }
@@ -182,10 +182,10 @@ class EncirclePlayView extends UiViewBase_1.UiViewBase {
                 n = h.GetType();
             let e = !1,
                 t = (n && n === EncircleHexType_1.EncircleHexType.Trap && (e = !0), !1);
-            EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().CheckIsBoundary(s) && (t = !0), h?.ChangeNorMap(i, l), this.Vbg(i, h, !1, this.aQg(r, s), e, t)
+            EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().CheckIsBoundary(s) && (t = !0), h?.ChangeNorMap(i, l), this.Vbg(i, h, !1, this.WQg(r, s), e, t)
         } else this.Bbg.get(l)?.ChangeNorMap(i, l)
     }
-    aQg(e, t) {
+    WQg(e, t) {
         return e ? e === t ? 0 : 0 <= t.PosX - e.PosX ? 1 : -1 : 1
     }
     ShowItemMoveEffect(e, t) {

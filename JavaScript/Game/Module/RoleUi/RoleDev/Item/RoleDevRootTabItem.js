@@ -9,7 +9,7 @@ class RoleDevRootTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.mvd = 0, this.OnClickToggleCallBack = void 0, this.CanClickCallBack = void 0, this.OnClickToggle = t => {
             1 === t && this.OnClickToggleCallBack?.(this.TabIndex)
-        }, this.gke = () => this.CanClickCallBack?.(this.TabIndex) ?? !0
+        }, this.gke = () => this.CanClickCallBack?.(this.TabIndex, this.GetToggleState()) ?? !0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

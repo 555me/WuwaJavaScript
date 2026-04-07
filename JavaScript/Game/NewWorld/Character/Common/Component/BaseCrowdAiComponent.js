@@ -59,13 +59,13 @@ let BaseCrowdAiComponent = class BaseCrowdAiComponent extends EntityComponent_1.
     }
     OnBoidComponentCreated() {
         var t = this.Entity.GetComponent(0),
-            o = this.Entity.GetComponent(247);
+            o = this.Entity.GetComponent(249);
         if ("Motorcycle" === o?.VehicleType) this.BoidComponent.ShapeCollisionTagName = motorCollisionTag, this.BoidComponent.InitializeShapeBoids();
         else if (t?.IsMonster() || t?.IsNpc()) o = this.Entity.GetComponent(2).Actor.CapsuleComponent.CapsuleRadius + (t?.IsMonster() ? MONSTER_EXTRA_RADIUS : NPC_EXTRA_RADIUS), this.BoidComponent.Radius = o, this.BoidComponent.ExtrusionRadius = o;
         else if (t?.IsSceneItem()) {
             var o = t.GetPbEntityInitData(),
                 t = (0, IComponent_1.getComponent)(o.ComponentsData, "ExtraRangeComponent"),
-                n = this.Entity.GetComponent(215);
+                n = this.Entity.GetComponent(217);
             let e = DEFAULT_MIN_RADIUS,
                 i = DEFAULT_MIN_RADIUS;
             this.BoidComponent.Radius = DEFAULT_MIN_RADIUS, this.BoidComponent.HalfHeight = DEFAULT_MIN_RADIUS, this.BoidComponent.ExtrusionRadius = DEFAULT_MIN_RADIUS;
@@ -93,5 +93,5 @@ let BaseCrowdAiComponent = class BaseCrowdAiComponent extends EntityComponent_1.
         t && this.DisableKey ? (this.Enable(this.DisableKey, "BaseCrowdAiComp.OnEnableCrowdAiSystem"), this.DisableKey = void 0) : t || this.DisableKey || (this.DisableKey = this.Disable("BaseCrowdAiComp.OnDisableCrowdAiSystem"))
     }
 };
-BaseCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(336)], BaseCrowdAiComponent), exports.BaseCrowdAiComponent = BaseCrowdAiComponent;
+BaseCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], BaseCrowdAiComponent), exports.BaseCrowdAiComponent = BaseCrowdAiComponent;
 //# sourceMappingURL=BaseCrowdAiComponent.js.map

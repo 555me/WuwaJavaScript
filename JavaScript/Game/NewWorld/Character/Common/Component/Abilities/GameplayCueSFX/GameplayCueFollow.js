@@ -17,7 +17,7 @@ class GameplayCueFollow extends GameplayCueEffect_1.GameplayCueEffect {
     OnInit() {
         super.OnInit(), this.A$o = this.CueConfig.bLockRevolution, this.w$o = this.CueConfig.InterpSpeed, this.B$o = Vector_1.Vector.Create(Math.abs(this.CueConfig.FaultTolerance.X), Math.abs(this.CueConfig.FaultTolerance.Y), Math.abs(this.CueConfig.FaultTolerance.Z)), this.b$o = this.CueConfig.FarthestDistance;
         var t = Vector_1.Vector.Create(this.CueConfig.LockRotation.X, this.CueConfig.LockRotation.Y, this.CueConfig.LockRotation.Z);
-        this.P$o = !t.IsZero(), t.Rotation(this.x$o), this.JHa = this.CueConfig.LockCamera, this.Gce = this.EntityHandle?.Entity?.GetComponent(48)
+        this.P$o = !t.IsZero(), t.Rotation(this.x$o), this.JHa = this.CueConfig.LockCamera, this.Gce = this.EntityHandle?.Entity?.GetComponent(50)
     }
     OnTick(t) {
         super.OnTick(t), this.eja(t)

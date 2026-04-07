@@ -16,7 +16,7 @@ class RoleDevSkillSlotItem extends UiPanelBase_1.UiPanelBase {
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
-            [0, UE.UISprite],
+            [0, UE.UISpriteTransition],
             [1, UE.UISprite],
             [2, UE.UIText],
             [3, UE.UIButtonComponent]
@@ -31,9 +31,9 @@ class RoleDevSkillSlotItem extends UiPanelBase_1.UiPanelBase {
         if (!this.gxd) {
             var e = ConfigManager_1.ConfigManager.RoleSkillConfig?.GetSkillTreeNode(this.Mmo);
             if (e) {
-                var t = this.GetSprite(0);
+                var t = this.GetUiSpriteTransition(0);
                 let i = void 0;
-                (i = 0 < e.SkillId ? (ConfigManager_1.ConfigManager.RoleSkillConfig?.GetSkillConfigById(e.SkillId))?.Icon : e.PropertyNodeIcon) && this.SetSpriteByPath(i, t, !1, void 0)
+                (i = 0 < e.SkillId ? (ConfigManager_1.ConfigManager.RoleSkillConfig?.GetSkillConfigById(e.SkillId))?.Icon : e.PropertyNodeIcon) && this.SetSpriteTransitionByPath(i, t)
             }
         }
     }

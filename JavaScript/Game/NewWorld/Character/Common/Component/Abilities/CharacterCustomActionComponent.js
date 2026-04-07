@@ -66,7 +66,7 @@ class CustomSetCollision extends CustomActionBase {
 exports.CustomSetCollision = CustomSetCollision;
 class CustomMoveToLocation extends CustomActionBase {
     constructor(t, i, s, o, e, h = MODEL_BUFFER_TIME) {
-        super(), this.Gce = t, this.oRe = i, this.Due = s, this.Callback = o, this.OnStart = e, this.U9g = h
+        super(), this.Gce = t, this.oRe = i, this.Due = s, this.Callback = o, this.OnStart = e, this.aHg = h
     }
     OnRunAction() {
         var t;
@@ -82,7 +82,7 @@ class CustomMoveToLocation extends CustomActionBase {
             Loop: !1,
             Callback: t => {
                 var i = this.oRe?.GetMeshTransform?.();
-                i && (this.Gce.ActorComp?.SetActorLocation(this.Due.ToUeVector(), "[CharacterCustomActionComponent]", !1), this.oRe?.SetModelBuffer?.(i, this.U9g)), this.Gce.Entity.GetComponent(186)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand), this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][MoveToLocation] 向目标点移动完成", ["EntityId", this.Gce.Entity.Id], ["point", this.Due])
+                i && (this.Gce.ActorComp?.SetActorLocation(this.Due.ToUeVector(), "[CharacterCustomActionComponent]", !1), this.oRe?.SetModelBuffer?.(i, this.aHg)), this.Gce.Entity.GetComponent(188)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand), this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][MoveToLocation] 向目标点移动完成", ["EntityId", this.Gce.Entity.Id], ["point", this.Due])
             },
             ReturnTimeoutFailed: 2,
             ReturnFalseWhenNavigationFailed: !1,
@@ -96,19 +96,19 @@ class CustomMoveToLocation extends CustomActionBase {
 exports.CustomMoveToLocation = CustomMoveToLocation;
 class CustomSetActorRotation extends CustomActionBase {
     constructor(t, i, s, o, e, h, n = MODEL_BUFFER_TIME) {
-        super(), this.Hte = t, this.Gsn = i, this.oRe = s, this.wco = o, this.VeC = e, this.Callback = h, this.U9g = n, this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Gco = Rotator_1.Rotator.Create(), this.mie = 0
+        super(), this.Hte = t, this.Gsn = i, this.oRe = s, this.wco = o, this.utC = e, this.Callback = h, this.aHg = n, this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Gco = Rotator_1.Rotator.Create(), this.mie = 0
     }
     OnRunAction() {
-        this.Hte && this.oRe && this.Gsn ? (this.mie = 0, this.RTe.DeepCopy(this.Hte.ActorGravityDirectProxy), this.RTe.UnaryNegation(this.RTe), this.RTe.Normalize(), 0 === this.VeC ? (this.jye.DeepCopy(this.Gsn.ActorLocationProxy), this.jye.SubtractionEqual(this.Hte.ActorLocationProxy), this.wco && this.jye.RotateAngleAxis(this.wco, this.RTe, this.jye)) : 1 === this.VeC && (this.jye.DeepCopy(this.Gsn.ActorForwardProxy), this.wco) && this.jye.RotateAngleAxis(this.wco, this.RTe, this.jye)) : this.Finish(!1)
+        this.Hte && this.oRe && this.Gsn ? (this.mie = 0, this.RTe.DeepCopy(this.Hte.ActorGravityDirectProxy), this.RTe.UnaryNegation(this.RTe), this.RTe.Normalize(), 0 === this.utC ? (this.jye.DeepCopy(this.Gsn.ActorLocationProxy), this.jye.SubtractionEqual(this.Hte.ActorLocationProxy), this.wco && this.jye.RotateAngleAxis(this.wco, this.RTe, this.jye)) : 1 === this.utC && (this.jye.DeepCopy(this.Gsn.ActorForwardProxy), this.wco) && this.jye.RotateAngleAxis(this.wco, this.RTe, this.jye)) : this.Finish(!1)
     }
     OnCheckFinish(t) {
-        this.IsFinish || (this.mie += t, t = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte, this.Hte.ActorForwardProxy, this.jye), this.mie > MAX_ROTATION_TIME || this.jye.IsNearlyZero() || Math.abs(t) < ROTATION_ANGLE_TOLERANCE ? (this.jye.IsNearlyZero() ? this.Gco.DeepCopy(this.Hte.ActorRotationProxy) : MathUtils_1.MathUtils.LookRotationUpFirst(this.jye, this.RTe, this.Gco), (t = this.oRe?.GetMeshTransform?.()) && (this.Hte.SetActorRotation(this.Gco.ToUeRotator(), "[CharacterCustomActionComponent]", !1), this.Hte.ClearInput(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomTurnToTarget]", ["EntityId", this.Hte.Entity.Id], ["currentLoc", this.Hte.ActorLocationProxy], ["targetLoc", this.Gsn.ActorLocationProxy], ["currentRot", t.GetRotation()], ["targetRot", this.Gco]), this.oRe?.SetModelBuffer?.(t, this.U9g)), this.Finish(!0)) : (this.Hte.SetInputFacing(this.jye, !0), this.Hte.SetOverrideTurnSpeed(180)))
+        this.IsFinish || (this.mie += t, t = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte, this.Hte.ActorForwardProxy, this.jye), this.mie > MAX_ROTATION_TIME || this.jye.IsNearlyZero() || Math.abs(t) < ROTATION_ANGLE_TOLERANCE ? (this.jye.IsNearlyZero() ? this.Gco.DeepCopy(this.Hte.ActorRotationProxy) : MathUtils_1.MathUtils.LookRotationUpFirst(this.jye, this.RTe, this.Gco), (t = this.oRe?.GetMeshTransform?.()) && (this.Hte.SetActorRotation(this.Gco.ToUeRotator(), "[CharacterCustomActionComponent]", !1), this.Hte.ClearInput(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomTurnToTarget]", ["EntityId", this.Hte.Entity.Id], ["currentLoc", this.Hte.ActorLocationProxy], ["targetLoc", this.Gsn.ActorLocationProxy], ["currentRot", t.GetRotation()], ["targetRot", this.Gco]), this.oRe?.SetModelBuffer?.(t, this.aHg)), this.Finish(!0)) : (this.Hte.SetInputFacing(this.jye, !0), this.Hte.SetOverrideTurnSpeed(180)))
     }
 }
 exports.CustomSetActorRotation = CustomSetActorRotation;
 class CustomPlayMontage extends CustomActionBase {
     constructor(t, i, s, o, e, h, n) {
-        super(), this.ph_ = t, this.oRe = i, this.n8 = s, this.ac = o, this.LYo = e, this.DYo = h, this.Callback = n, this.x9g = -1
+        super(), this.ph_ = t, this.oRe = i, this.n8 = s, this.ac = o, this.LYo = e, this.DYo = h, this.Callback = n, this.hHg = -1
     }
     OnRunAction() {
         if (this.oRe) {
@@ -122,20 +122,20 @@ class CustomPlayMontage extends CustomActionBase {
                     Context: "[CustomAction][CustomPlayMontage]切回之前的状态"
                 }))
             };
-            this.ph_ ? (this.x9g = this.ph_.VolatileMontagePlayByLoad(2, this.n8, this.ac, t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] VolatileMontagePlayByLoad", ["EntityId", this.oRe.Entity.Id])) : (this.x9g = PlayMontageUtils_1.PlayMontageUtils.LoadAndPlayMontage(this.oRe, this.n8, new PlayMontageUtils_1.PlayMontageConfig, t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] LoadAndPlayMontage", ["EntityId", this.oRe.Entity.Id])), this.x9g < 0 && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] LoadAndPlayMontage失败", ["EntityId", this.oRe.Entity.Id], ["path", this.n8]), this.Finish(!1))
+            this.ph_ ? (this.hHg = this.ph_.VolatileMontagePlayByLoad(2, this.n8, this.ac, t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] VolatileMontagePlayByLoad", ["EntityId", this.oRe.Entity.Id])) : (this.hHg = PlayMontageUtils_1.PlayMontageUtils.LoadAndPlayMontage(this.oRe, this.n8, new PlayMontageUtils_1.PlayMontageConfig, t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] LoadAndPlayMontage", ["EntityId", this.oRe.Entity.Id])), this.hHg < 0 && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] LoadAndPlayMontage失败", ["EntityId", this.oRe.Entity.Id], ["path", this.n8]), this.Finish(!1))
         } else this.Finish(!1)
     }
     OnAbort() {
-        this.x9g < 0 || (this.ph_ ? this.ph_.VolatileMontageStopByLoad(3, this.x9g, 0) : PlayMontageUtils_1.PlayMontageUtils.ClearAndStopMontage(this.x9g, this.oRe))
+        this.hHg < 0 || (this.ph_ ? this.ph_.VolatileMontageStopByLoad(3, this.hHg, 0) : PlayMontageUtils_1.PlayMontageUtils.ClearAndStopMontage(this.hHg, this.oRe))
     }
 }
 exports.CustomPlayMontage = CustomPlayMontage;
 class CustomSetPlayerControl extends CustomActionBase {
     constructor(t, i, s, o, e, h, n, r) {
-        super(), this.Q5g = t, this.pLe = i, this.Hte = s, this.cBe = o, this.mBe = e, this.Nce = h, this.Lie = n, this.Callback = r
+        super(), this.h6g = t, this.pLe = i, this.Hte = s, this.cBe = o, this.mBe = e, this.Nce = h, this.Lie = n, this.Callback = r
     }
     OnRunAction() {
-        var t = this.Q5g ? this.IBe() : this.TBe();
+        var t = this.h6g ? this.IBe() : this.TBe();
         this.Finish(t)
     }
     TBe() {
@@ -157,7 +157,7 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
         super(...arguments), this.pLe = "[CharacterCustomActionComponent] Input Limited Action", this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.cBe = void 0, this.mBe = void 0, this.Nce = void 0, this.Lie = void 0, this.Vwm = new Queue_1.Queue
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(188), this.Gce = this.Entity.GetComponent(189), this.cBe = this.Entity.GetComponent(43), this.mBe = this.Entity.GetComponent(186), this.Nce = this.Entity.GetComponent(67), this.Lie = this.Entity.GetComponent(218), !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(190), this.Gce = this.Entity.GetComponent(191), this.cBe = this.Entity.GetComponent(45), this.mBe = this.Entity.GetComponent(188), this.Nce = this.Entity.GetComponent(69), this.Lie = this.Entity.GetComponent(220), !0
     }
     OnTick(t) {
         for (; !this.Vwm.Empty;) {
@@ -189,12 +189,12 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
         var h;
         this.oRe && (i = (i = i ? AbpMontageDataById_1.configAbpMontageDataById.GetConfig(i) : void 0) && 0 < i.InitState.length ? {
             InitStateName: i.InitState
-        } : void 0, h = this.Entity.GetComponent(49), h = new CustomPlayMontage(h, this.oRe, t, i, s, o, e), this.Vwm.Push(h))
+        } : void 0, h = this.Entity.GetComponent(51), h = new CustomPlayMontage(h, this.oRe, t, i, s, o, e), this.Vwm.Push(h))
     }
     AddCustomSetPlayerControl(t, i) {
         t = new CustomSetPlayerControl(t, this.pLe, this.Hte, this.cBe, this.mBe, this.Nce, this.Lie, i);
         this.Vwm.Push(t)
     }
 };
-CharacterCustomActionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(30)], CharacterCustomActionComponent), exports.CharacterCustomActionComponent = CharacterCustomActionComponent;
+CharacterCustomActionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(32)], CharacterCustomActionComponent), exports.CharacterCustomActionComponent = CharacterCustomActionComponent;
 //# sourceMappingURL=CharacterCustomActionComponent.js.map

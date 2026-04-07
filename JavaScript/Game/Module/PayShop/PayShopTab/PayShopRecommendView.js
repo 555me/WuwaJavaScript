@@ -7,6 +7,7 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
+    ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
@@ -14,46 +15,45 @@ const UE = require("ue"),
     TabViewComponent_1 = require("../../Common/TabComponent/TabViewComponent"),
     LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     PayShopDefine_1 = require("../PayShopDefine"),
-    PayShopSwitchItem_1 = require("./TabItem/PayShopSwitchItem");
+    PayShopRecommendSwitchItem_1 = require("./TabItem/PayShopRecommendSwitchItem");
 class RecommendData {
     constructor() {
-        this.TabViewName = void 0, this.Param = void 0, this.TabName = "", this.Id = 0, this.Sort = 0
+        this.TabViewName = void 0, this.Param = void 0, this.TabName = "", this.Id = 0, this.Sort = 0, this.HasBought = !1, this.TabImage = ""
     }
 }
 class PayShopRecommendView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this.TabGroup = void 0, this.TabViewComponent = void 0, this.CurrentSelectTabId = 0, this.pk = 0, this.$Sl = [], this.fqe = (e, i) => {
-            return new PayShopSwitchItem_1.PayShopSwitchItem
+            return new PayShopRecommendSwitchItem_1.PayShopRecommendSwitchItem
         }, this.pqe = e => {
             var i = this.$Sl[e],
                 t = i.TabViewName,
                 o = this.TabGroup.GetTabItemByIndex(e),
-                s = i.Id,
-                t = (this.TabViewComponent.ToggleCallBack(e, t, o, s, e), new LogReportDefine_1.OnClickPayShopTabLogEvent);
+                n = i.Id,
+                t = (this.TabViewComponent.ToggleCallBack(e, t, o, n, e), new LogReportDefine_1.OnClickPayShopTabLogEvent);
             t.i_shop_id = 1, t.i_tab_id = i.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
-        }
+        }, this.kQC = (e, i) => e.HasBought !== i.HasBought ? e.HasBought ? 1 : -1 : e.Sort - i.Sort
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UILoopScrollViewComponent],
-            [3, UE.UIItem],
-            [2, UE.UIHorizontalLayout],
-            [4, UE.UIItem],
-            [5, UE.UIText],
-            [6, UE.UIItem],
-            [7, UE.UIItem]
+            [1, UE.UIItem],
+            [0, UE.UIHorizontalLayout],
+            [2, UE.UIItem],
+            [3, UE.UIItem]
         ]
     }
     OnStart() {
-        this.TabGroup = new TabComponent_1.TabComponent(this.GetHorizontalLayout(2).GetRootComponent(), this.fqe, this.pqe, this.GetItem(3)), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!1), this.GetItem(0).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(7), 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 界面Start", ["ViewName", this.GetViewName()])
+        this.TabGroup = new TabComponent_1.TabComponent(this.GetHorizontalLayout(0).GetRootComponent(), this.fqe, this.pqe, this.GetItem(1)), this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(3), 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 界面Start", ["ViewName", this.GetViewName()])
     }
     OnTickUiTabViewBase(e) {
         var i = TimeUtil_1.TimeUtil.GetServerTime();
         1 <= i - this.pk && (this.pk = i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DiscountShopTimerRefresh))
     }
     OnShowUiTabViewFromToggle() {
-        this.GetText(5).SetUIActive(!1), this.f4e()
+        this.f4e()
+    }
+    OnHideUiTabViewBase(e) {
+        this.TabViewComponent.SetCurrentTabViewState(!1)
     }
     f4e() {
         this.XSl();
@@ -64,17 +64,18 @@ class PayShopRecommendView extends UiTabViewBase_1.UiTabViewBase {
     }
     XSl() {
         this.$Sl = [];
-        for (const i of ModelManager_1.ModelManager.PayShopModel.GetNeedShowRecommendData()) {
+        for (const t of ModelManager_1.ModelManager.PayShopModel.GetNeedShowRecommendData()) {
             var e = new RecommendData;
-            if (1 === i.RecommendType) e.TabViewName = PayShopDefine_1.recommendTabView[2];
-            else if (2 === i.RecommendType) e.TabViewName = PayShopDefine_1.recommendTabView[3];
-            else if (3 === i.RecommendType) {
+            if (1 === t.RecommendType) e.TabViewName = PayShopDefine_1.recommendTabView[2];
+            else if (2 === t.RecommendType) e.TabViewName = PayShopDefine_1.recommendTabView[3];
+            else if (3 === t.RecommendType) {
                 if (!ModelManager_1.ModelManager.WeekCardModel.GetWeekCardIsOpen()) continue;
                 e.TabViewName = PayShopDefine_1.recommendTabView[4]
-            } else 4 === i.RecommendType && (e.TabViewName = PayShopDefine_1.recommendTabView[5]);
-            e.TabName = i.TabName, e.Param = i.RecommendId, e.Id = i.Id, e.Sort = i.Sort, this.$Sl.push(e)
+            } else 4 === t.RecommendType && (e.TabViewName = PayShopDefine_1.recommendTabView[5]);
+            var i = 4 === t.RecommendType || 2 === t.RecommendType ? t.RecommendId : void 0;
+            e.HasBought = ModelManager_1.ModelManager.PayShopModel.CheckRecommendHasBought(t.RecommendType, i), e.TabName = t.TabName, e.TabImage = t.TabImage, e.Param = t.RecommendId, e.Id = t.Id, e.Sort = t.Sort, this.$Sl.push(e)
         }
-        this.$Sl.sort((e, i) => e.Sort - i.Sort)
+        this.$Sl.sort(this.kQC)
     }
     OnAfterShow() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 界面AfterShow", ["ViewName", this.GetViewName()])
@@ -82,7 +83,11 @@ class PayShopRecommendView extends UiTabViewBase_1.UiTabViewBase {
     async CHe() {
         var e, i, t = this.$Sl.length,
             t = (await this.TabGroup.RefreshTabItemByLengthAsync(t), this.TabGroup.GetTabItemMap());
-        for ([e, i] of t) i.BindRedDot("PayShopTab", this.$Sl[e].Id), i.UpdateTitle(this.$Sl[e].TabName), i.GetRootItem().SetUIActive(!1), i.GetRootItem().SetUIActive(!0)
+        for ([e, i] of t) {
+            i.BindRedDot("PayShopTab", this.$Sl[e].Id), i.UpdateTitle(this.$Sl[e].TabName);
+            var o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.$Sl[e].TabImage);
+            i.UpdateTabImage(o), i.GetRootItem().SetUIActive(!1), i.GetRootItem().SetUIActive(!0)
+        }
     }
     OnBeforeDestroy() {
         this.TabGroup.Destroy(), this.TabViewComponent && (this.TabViewComponent.DestroyTabViewComponent(), this.TabViewComponent = void 0)

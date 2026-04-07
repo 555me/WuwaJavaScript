@@ -23,7 +23,7 @@ const EffectUtil_1 = require("../../../../../Utils/EffectUtil"),
     MONTAGE_BLEND_TIME = (exports.MONTAGE_INVALID_INDEX = -1, exports.MONTAGE_DEFAULT_INDEX = 0, .2);
 class Skill {
     constructor() {
-        this.Dzo = Stats_1.Stat.Create("Add Spec Tag"), this.Rzo = Stats_1.Stat.Create("Add InSkill Tag"), this.Uzo = Stats_1.Stat.Create("Add Spec Buff"), this.Azo = Stats_1.Stat.Create("Remove Spec Buff&Tag"), this.Pzo = Stats_1.Stat.Create("Remove InSkill Tag"), this.xzo = Stats_1.Stat.Create("Add Spec EndBuff"), this.ActiveAbility = void 0, this.wzo = void 0, this.Bzo = void 0, this.MontageContextId = void 0, this.PreContextId = void 0, this.ANc = void 0, this.BattleContext = void 0, this.SkillBehaviorAnimNotifyMessageId = void 0, this.FightStateHandle = 0, this.bzo = 0, this.qzo = !1, this.Gzo = !1, this.Nzo = void 0, this.kzo = [], this.CIg = 0, this.Vzo = void 0, this.Hzo = void 0, this.jzo = void 0, this.CurrentMontageIndex = exports.MONTAGE_INVALID_INDEX, this.Wzo = [], this.Kzo = new Map, this.oGl = 0, this.ExtraTargetLocation = void 0, this.Xzo = 0, this.EndSkillInfo = void 0, this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Hte = void 0, this.C51 = void 0, this.vHr = void 0
+        this.Dzo = Stats_1.Stat.Create("Add Spec Tag"), this.Rzo = Stats_1.Stat.Create("Add InSkill Tag"), this.Uzo = Stats_1.Stat.Create("Add Spec Buff"), this.f8g = Stats_1.Stat.Create("Remove Spec Buff"), this.Azo = Stats_1.Stat.Create("Remove Spec Buff&Tag"), this.Pzo = Stats_1.Stat.Create("Remove InSkill Tag"), this.xzo = Stats_1.Stat.Create("Add Spec EndBuff"), this.g8g = Stats_1.Stat.Create("Remove Spec EndBuff"), this.ActiveAbility = void 0, this.wzo = void 0, this.Bzo = void 0, this.MontageContextId = void 0, this.PreContextId = void 0, this.ANc = void 0, this.BattleContext = void 0, this.SkillBehaviorAnimNotifyMessageId = void 0, this.FightStateHandle = 0, this.bzo = 0, this.qzo = !1, this.Gzo = !1, this.Nzo = void 0, this.kzo = [], this.CIg = 0, this.Vzo = void 0, this.Hzo = void 0, this.jzo = void 0, this.CurrentMontageIndex = exports.MONTAGE_INVALID_INDEX, this.Wzo = [], this.Kzo = new Map, this.oGl = 0, this.ExtraTargetLocation = void 0, this.Xzo = 0, this.EndSkillInfo = void 0, this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Hte = void 0, this.C51 = void 0, this.vHr = void 0
     }
     get MNc() {
         return this.ANc
@@ -68,7 +68,7 @@ class Skill {
         this.oGl = t
     }
     Initialize(t, i, s) {
-        this.cBe = s, this.$zo = s.Entity.GetComponent(185), this.Lie = s.Entity.GetComponent(218), this.Hte = s.Entity.GetComponent(3), this.C51 = s.Entity.GetComponent(25), this.vHr = s.Entity.GetComponent(133), this.bzo = t, this.Nzo = i, this.qzo = !1, this.EndSkillInfo = new EndSkillInfo_1.EndSkillInfo, this.oGl = i.InterruptLevel, this.CIg = 0;
+        this.cBe = s, this.$zo = s.Entity.GetComponent(187), this.Lie = s.Entity.GetComponent(220), this.Hte = s.Entity.GetComponent(3), this.C51 = s.Entity.GetComponent(27), this.vHr = s.Entity.GetComponent(135), this.bzo = t, this.Nzo = i, this.qzo = !1, this.EndSkillInfo = new EndSkillInfo_1.EndSkillInfo, this.oGl = i.InterruptLevel, this.CIg = 0;
         for (let t = i.SkillTag.Num() - 1; 0 <= t; t--) {
             var e = i.SkillTag.Get(t),
                 e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e?.TagName);
@@ -77,7 +77,7 @@ class Skill {
         1 === i.SkillMode && this.Yzo(), this.Jzo()
     }
     Clear() {
-        return this.Active && this.EndSkill(), this.Hzo && (this.cBe.Entity.GetComponent(17).ClearAbility(this.Hzo), this.Hzo = void 0), this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Nzo = void 0, this.ActiveAbility = void 0, this.wzo = void 0, this.qzo = !1, this.jzo = void 0, !(this.Vzo = void 0)
+        return this.Active && this.EndSkill(), this.Hzo && (this.cBe.Entity.GetComponent(19).ClearAbility(this.Hzo), this.Hzo = void 0), this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Nzo = void 0, this.ActiveAbility = void 0, this.wzo = void 0, this.qzo = !1, this.jzo = void 0, !(this.Vzo = void 0)
     }
     Yzo() {
         let t = this.SkillInfo.SkillGA.AssetPathName.toString();
@@ -86,7 +86,7 @@ class Skill {
     }
     nO1() {
         var t;
-        this.Vzo && (t = this.cBe.Entity.GetComponent(17), this.Hzo = t.GetAbility(this.Vzo))
+        this.Vzo && (t = this.cBe.Entity.GetComponent(19), this.Hzo = t.GetAbility(this.Vzo))
     }
     Jzo() {
         if (0 < this.SkillInfo.Animations.Num()) {
@@ -192,7 +192,9 @@ class Skill {
                 Reason: `技能${this.SkillId}开始时添加`,
                 PreMessageId: this.MNc
             });
-            this.Uzo.Stop()
+            this.Uzo.Stop(), this.f8g.Start();
+            for (let t = 0; t < this.SkillInfo.StartRemoveBuffIds.Num(); ++t) this.$zo.RemoveBuff(Number(this.SkillInfo.StartRemoveBuffIds.Get(t)), -1, `技能${this.SkillId}开始时移除`, this.MNc);
+            this.f8g.Stop()
         }
     }
     EndSkill() {
@@ -207,7 +209,9 @@ class Skill {
                 Reason: `技能${this.SkillId}结束时添加`,
                 PreMessageId: this.MNc
             });
-            this.xzo.Stop()
+            this.xzo.Stop(), this.g8g.Start();
+            for (let t = 0; t < this.SkillInfo.EndRemoveBuffIds.Num(); ++t) this.$zo.RemoveBuff(Number(this.SkillInfo.EndRemoveBuffIds.Get(t)), -1, `技能${this.SkillId}结束时移除`, this.MNc);
+            this.g8g.Stop()
         }
         return !0
     }
@@ -258,7 +262,7 @@ class Skill {
             i = t?.GetSummonerId();
         if (i && 0 !== i) {
             i = ModelManager_1.ModelManager.CreatureModel?.GetEntity(i)?.Entity;
-            if ((i?.GetComponent(0))?.VisionServerEntityIds?.includes(t.GetCreatureDataId())) return i?.GetComponent(46)?.GetVisionId(0) ?? 0
+            if ((i?.GetComponent(0))?.VisionServerEntityIds?.includes(t.GetCreatureDataId())) return i?.GetComponent(48)?.GetVisionId(0) ?? 0
         }
         return 0
     }

@@ -84,7 +84,7 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
         return [1, 0]
     }
     OnStart() {
-        return this.xJr = this.Entity.GetComponent(128), this.Hte = this.Entity.GetComponent(1), this.wJr = this.Entity.GetComponent(130), this.BJr = this.Entity.GetComponent(210), this.bJr = Vector_1.Vector.Create(), this.pie(), this.Hte instanceof CharacterActorComponent_1.CharacterActorComponent ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished, this.NYs), this.Hte.CreatureData.IsRole() && !this.Hte.IsRoleAndCtrlByMe && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPlayerInfoVisible, this.RefreshPlayerInfoState), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_))) : (this.$Ml = !0, this.FYs()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.WJr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.L21), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.iZe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.Bm1), !0
+        return this.xJr = this.Entity.GetComponent(130), this.Hte = this.Entity.GetComponent(1), this.wJr = this.Entity.GetComponent(132), this.BJr = this.Entity.GetComponent(212), this.bJr = Vector_1.Vector.Create(), this.pie(), this.Hte instanceof CharacterActorComponent_1.CharacterActorComponent ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished, this.NYs), this.Hte.CreatureData.IsRole() && !this.Hte.IsRoleAndCtrlByMe && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPlayerInfoVisible, this.RefreshPlayerInfoState), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_))) : (this.$Ml = !0, this.FYs()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.WJr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.L21), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.iZe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.Bm1), !0
     }
     pie() {
         var t = this.Hte.CreatureData;
@@ -195,7 +195,7 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
     }
     GetAttachToMeshComponent() {
         var t;
-        return this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? (t = this.Entity.GetComponent(342)) ? t.GetSkeletalMeshComponent() : this.Hte.GetStaticMeshComponent() : this.Hte.SkeletalMesh
+        return this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? (t = this.Entity.GetComponent(346)) ? t.GetSkeletalMeshComponent() : this.Hte.GetStaticMeshComponent() : this.Hte.SkeletalMesh
     }
     GetAttachToSocketName() {
         return this.xJr?.GetHeadStateSocketName() ?? ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconSocketName()
@@ -253,5 +253,5 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
         t ? (this.ZMl(), await this.jMl.Promise, t = this.Hte.CreatureData.GetPlayerId(), t = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(t), e = ConfigManager_1.ConfigManager.NpcIconConfig.GetPlayerInfoIconLimitDistance(), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(PLAYER_INFO_DECORATOR_KEY), i = StringUtils_1.StringUtils.Format(i, t.Name), t = playerInfoIconPaths[t.PlayerNumber - 1], this.hor.SetPlayerInfoIcon(t), this.hor.SetCharacterName(i), this.hor.SetupCheckRange(e * e)) : (this.hor?.SetPlayerInfoIconState(!1), this.hor?.SetNameTextState(!0), this.hor?.SetHeadInfoNameState(this.IsShowNameInfo()))
     }
 };
-PawnHeadInfoComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(87)], PawnHeadInfoComponent), exports.PawnHeadInfoComponent = PawnHeadInfoComponent;
+PawnHeadInfoComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(89)], PawnHeadInfoComponent), exports.PawnHeadInfoComponent = PawnHeadInfoComponent;
 //# sourceMappingURL=PawnHeadInfoComponent.js.map

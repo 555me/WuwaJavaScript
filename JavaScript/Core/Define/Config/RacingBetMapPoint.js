@@ -18,6 +18,9 @@ class RacingBetMapPoint {
     get EntityId() {
         return this.entityid()
     }
+    get BackwardEntityId() {
+        return this.backwardentityid()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -38,6 +41,10 @@ class RacingBetMapPoint {
     }
     entityid() {
         var t = this.J7.__offset(this.z7, 10);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    backwardentityid() {
+        var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

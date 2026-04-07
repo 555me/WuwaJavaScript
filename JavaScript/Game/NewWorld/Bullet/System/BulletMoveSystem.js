@@ -122,7 +122,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
     QWo(t) {
         var e, l, o, r, a, i = t.MoveInfo,
             _ = this.KWo(t);
-        _?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), i.FollowTargetBottom ? (r = (l = _.Entity.GetComponent(189)).ActorComp.ActorLocation, a = Math.min(i.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET), o = l.GetHeightAboveGroundAccurate(a), e.Set(r.X, r.Y, r.Z - Math.min(a, o) - l.ActorComp.HalfHeight)) : (r = t.BulletDataMain?.Move.TrackTargetBone, a = BulletUtil_1.BulletUtil.GetTargetLocation(_, FNameUtil_1.FNameUtil.GetDynamicFName(r) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(a)), i.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, i.SpeedFollowTarget, i.LocationFollowTarget), t.SetActorLocation(i.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
+        _?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), i.FollowTargetBottom ? (r = (l = _.Entity.GetComponent(191)).ActorComp.ActorLocation, a = Math.min(i.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET), o = l.GetHeightAboveGround(a), e.Set(r.X, r.Y, r.Z - Math.min(a, o) - l.ActorComp.HalfHeight)) : (r = t.BulletDataMain?.Move.TrackTargetBone, a = BulletUtil_1.BulletUtil.GetTargetLocation(_, FNameUtil_1.FNameUtil.GetDynamicFName(r) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(a)), i.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, i.SpeedFollowTarget, i.LocationFollowTarget), t.SetActorLocation(i.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
     }
     VWo(t) {
         var e = this.KWo(t),
@@ -136,7 +136,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
             var r = this.KWo(e);
             let t = void 0;
             if (1 < o) {
-                o = r?.Entity?.GetComponent(189);
+                o = r?.Entity?.GetComponent(191);
                 if (!o?.Valid) return;
                 var a = BulletPool_1.BulletPool.CreateVector(),
                     i = BulletPool_1.BulletPool.CreateVector(),
@@ -149,7 +149,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
                 o = e.BulletDataMain?.Move.TrackTargetBone;
                 t = BulletUtil_1.BulletUtil.GetTargetLocation(r, StringUtils_1.StringUtils.IsNothing(o) ? e.SkillBoneName : FNameUtil_1.FNameUtil.GetDynamicFName(o), e)
             }
-            t && (r?.Entity.GetComponent(218)?.HasTag(1008164187) ? e.OnTargetInValid() : 0 !== l.TrackParams[0].X ? this.XWo(e, t) : 0 === l.TrackParams[0].Y && 0 === l.TrackParams[0].Z || this.$Wo(e, t))
+            t && (r?.Entity.GetComponent(220)?.HasTag(1008164187) ? e.OnTargetInValid() : 0 !== l.TrackParams[0].X ? this.XWo(e, t) : 0 === l.TrackParams[0].Y && 0 === l.TrackParams[0].Z || this.$Wo(e, t))
         }
     }
     XWo(e, l) {
@@ -182,23 +182,31 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
     }
     jWo(t) {
         var e = t.MoveInfo,
-            l = BulletPool_1.BulletPool.CreateVector(),
-            o = t.BulletDataMain.Move,
-            r = o.Speed * this.mie * MathCommon_1.MathCommon.RadToDeg / o.TrackParams[0].X,
-            a = BulletPool_1.BulletPool.CreateVector(),
-            i = (a.FromUeVector(e.RoundCenter), BulletPool_1.BulletPool.CreateVector()),
-            _ = 1 < o.TrackParams.length ? o.TrackParams[1] : void 0;
-        const u = t.AttackerMoveComp?.IsStandardGravity ?? !0;
-        if (_) {
-            var s = o.TrackParams[0],
-                n = (0 === o.TrackTarget || 10 === o.TrackTarget ? (n = BulletUtil_1.BulletUtil.GetCurrentRole(t))?.Valid ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, _, e.RoundOnceAxis, l, n, u ? void 0 : t.AttackerMoveComp.GravityUp) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "围绕中心旋转子弹获取不到当前玩家控制的角色", ["Id", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()]) : (n = this.KWo(t))?.Valid ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, _, e.RoundOnceAxis, l, n, u ? void 0 : t.AttackerMoveComp.GravityUp) : BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, _, e.RoundOnceAxis, l, void 0, u ? void 0 : t.AttackerMoveComp.GravityUp), e.AroundAngle += r, l.RotateAngleAxis(e.AroundAngle, e.RoundOnceAxis, i), i.MultiplyEqual(s.X), a.AdditionEqual(i), l.RotateAngleAxis(e.AroundAngle + 90, e.RoundOnceAxis, i), BulletPool_1.BulletPool.CreateRotator());
-            MathUtils_1.MathUtils.LookRotationUpFirst(i, e.RoundOnceAxis, n), t.SetActorRotation(n), BulletPool_1.BulletPool.RecycleRotator(n)
+            l = t.BulletDataMain.Move;
+        let o = l.TrackParams[0].X;
+        var r = 0 < l.TrackCurves.length;
+        if ((o = r && (a = BulletStaticFunction_1.BulletStaticFunction.CompCurveVector(t.LiveTime / TimeUtil_1.TimeUtil.InverseMillisecond, t.Duration, l.TrackCurves[0]).X, (o *= 1 + a) < 0) ? 0 : o) <= MathCommon_1.MathCommon.KindaSmallNumber) {
+            const B = BulletPool_1.BulletPool.CreateVector();
+            B.FromUeVector(e.RoundCenter), 0 !== l.TrackTarget && 10 !== l.TrackTarget && (a = this.KWo(t)?.Entity) && (i = BulletPool_1.BulletPool.CreateVector(), t.SetTargetById(a.Id), this.YWo(t, t.TargetActorComp, i), B.AdditionEqual(i), e.RoundCenter.AdditionEqual(i), BulletPool_1.BulletPool.RecycleVector(i)), t.SetActorLocation(B), void BulletPool_1.BulletPool.RecycleVector(B)
         } else {
-            l.FromUeVector(t.ActorComponent.ActorLocationProxy), l.SubtractionEqual(e.RoundCenter), l.RotateAngleAxis(r, e.RoundOnceAxis, i), a.AdditionEqual(i);
-            const u = t.AttackerMoveComp?.IsStandardGravity ?? !0;
-            u ? t.SetActorRotation(UE.KismetMathLibrary.D_FindLookAtRotation(t.ActorComponent.ActorLocation, a.ToUeVector())) : ((_ = BulletPool_1.BulletPool.CreateVector()).FromUeVector(t.GetActorLocation()), _.SubtractionEqual(e.RoundCenter), _.Normalize(), s = BulletPool_1.BulletPool.CreateRotator(), MathUtils_1.MathUtils.LookRotationUpFirst(_, e.RoundOnceAxis, s), t.SetActorRotation(s), BulletPool_1.BulletPool.RecycleRotator(s), BulletPool_1.BulletPool.RecycleVector(_))
+            var a = BulletPool_1.BulletPool.CreateVector(),
+                i = l.Speed * this.mie * MathCommon_1.MathCommon.RadToDeg / o;
+            const B = BulletPool_1.BulletPool.CreateVector();
+            B.FromUeVector(e.RoundCenter);
+            var _ = BulletPool_1.BulletPool.CreateVector(),
+                u = 1 < l.TrackParams.length ? l.TrackParams[1] : void 0;
+            const h = t.AttackerMoveComp?.IsStandardGravity ?? !0;
+            if (u) {
+                var s = l.TrackParams[0],
+                    n = (0 === l.TrackTarget || 10 === l.TrackTarget ? (n = BulletUtil_1.BulletUtil.GetCurrentRole(t))?.Valid ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, n, h ? void 0 : t.AttackerMoveComp.GravityUp) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "围绕中心旋转子弹获取不到当前玩家控制的角色", ["Id", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()]) : (n = this.KWo(t))?.Valid ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, n, h ? void 0 : t.AttackerMoveComp.GravityUp) : BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, void 0, h ? void 0 : t.AttackerMoveComp.GravityUp), e.AroundAngle += i, a.RotateAngleAxis(e.AroundAngle, e.RoundOnceAxis, _), _.MultiplyEqual(o), B.AdditionEqual(_), a.RotateAngleAxis(e.AroundAngle + 90, e.RoundOnceAxis, _), BulletPool_1.BulletPool.CreateRotator());
+                MathUtils_1.MathUtils.LookRotationUpFirst(_, e.RoundOnceAxis, n), t.SetActorRotation(n), BulletPool_1.BulletPool.RecycleRotator(n)
+            } else {
+                a.FromUeVector(t.ActorComponent.ActorLocationProxy), a.SubtractionEqual(e.RoundCenter), r && (a.Normalize(), a.MultiplyEqual(o)), a.RotateAngleAxis(i, e.RoundOnceAxis, _), B.AdditionEqual(_);
+                const h = t.AttackerMoveComp?.IsStandardGravity ?? !0;
+                h ? t.SetActorRotation(UE.KismetMathLibrary.D_FindLookAtRotation(t.ActorComponent.ActorLocation, B.ToUeVector())) : ((s = BulletPool_1.BulletPool.CreateVector()).FromUeVector(t.GetActorLocation()), s.SubtractionEqual(e.RoundCenter), s.Normalize(), u = BulletPool_1.BulletPool.CreateRotator(), MathUtils_1.MathUtils.LookRotationUpFirst(s, e.RoundOnceAxis, u), t.SetActorRotation(u), BulletPool_1.BulletPool.RecycleRotator(u), BulletPool_1.BulletPool.RecycleVector(s))
+            }
+            0 !== l.TrackTarget && 10 !== l.TrackTarget && (n = this.KWo(t)?.Entity) && (r = BulletPool_1.BulletPool.CreateVector(), t.SetTargetById(n.Id), this.YWo(t, t.TargetActorComp, r), B.AdditionEqual(r), e.RoundCenter.AdditionEqual(r), BulletPool_1.BulletPool.RecycleVector(r)), t.SetActorLocation(B), BulletPool_1.BulletPool.RecycleVector(a), BulletPool_1.BulletPool.RecycleVector(B), BulletPool_1.BulletPool.RecycleVector(_)
         }
-        0 !== o.TrackTarget && 10 !== o.TrackTarget && (n = this.KWo(t)?.Entity) && (r = BulletPool_1.BulletPool.CreateVector(), t.SetTargetById(n.Id), this.YWo(t, t.TargetActorComp, r), a.AdditionEqual(r), e.RoundCenter.AdditionEqual(r), BulletPool_1.BulletPool.RecycleVector(r)), t.SetActorLocation(a), BulletPool_1.BulletPool.RecycleVector(l), BulletPool_1.BulletPool.RecycleVector(a), BulletPool_1.BulletPool.RecycleVector(i)
     }
     YWo(t, e, l) {
         e = e.ActorLocationProxy, l.FromUeVector(e), t = t.MoveInfo;
@@ -258,7 +266,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
             K8n: void 0,
             uVn: l,
             CVn: MathUtils_1.MathUtils.NumberToLong(o)
-        }, CombatMessage_1.CombatNet.Send(17195, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]), t.TargetIdLast = e))
+        }, CombatMessage_1.CombatNet.Send(28392, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]), t.TargetIdLast = e))
     }
 }(exports.BulletMoveSystem = BulletMoveSystem).gW = Stats_1.Stat.Create("BulletMoveTick");
 //# sourceMappingURL=BulletMoveSystem.js.map

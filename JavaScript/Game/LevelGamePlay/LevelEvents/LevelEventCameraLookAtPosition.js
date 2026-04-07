@@ -50,7 +50,7 @@ class LevelEventCameraLookAtPosition extends LevelGeneralBase_1.LevelEventBase {
                         t.BanInput && (ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), t.HideUi && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), this.FinishExecute(!0), this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync Finish", ["params.BanInput", t.BanInput], ["params.HideUi", t.HideUi], ["params.CancelBlendOut", t.CancelBlendOut], ["endTime", e])
                     }, e * CommonDefine_1.MILLIONSECOND_PER_SECOND), this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync", ["params.BanInput", t.BanInput], ["params.HideUi", t.HideUi], ["params.CancelBlendOut", t.CancelBlendOut], ["endTime", e])
                 }
-                Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(67)?.InterruptAutoMoving("进入相机调整LookAtPosition", !0)
+                Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(69)?.InterruptAutoMoving("进入相机调整LookAtPosition", !0)
             }
         } else this.FinishExecute(!1)
     }

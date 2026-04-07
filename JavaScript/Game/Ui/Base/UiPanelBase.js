@@ -99,7 +99,7 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         }), this.OnHideAsyncImplementImplementCompatible(), this.SetUiActive(!1), this.OnAfterHide(), this.OnAfterHideImplement()
     }
     async OnDestroyAsyncImplement() {
-        this.OnBeforeDestroy(), this.OnBeforeDestroyImplement(), await Promise.all([...this.k_r.map(async t => t.DestroyAsync()), ...this.u9.map(async t => t.CloseMeAsync())]), await this.OnDestroyAsyncImplementImplement(), this.Q_r(), this.OnAfterDestroy(), this.OnAfterDestroyImplement()
+        this.CancelAllAsyncTask(), this.OnBeforeDestroy(), this.OnBeforeDestroyImplement(), await Promise.all([...this.k_r.map(async t => t.DestroyAsync()), ...this.u9.map(async t => t.CloseMeAsync())]), await this.OnDestroyAsyncImplementImplement(), this.Q_r(), this.OnAfterDestroy(), this.OnAfterDestroyImplement()
     }
     OnDestroyAsyncImplementImplementCompatible() {}
     OnDestroyImplementCompatible() {

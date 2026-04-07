@@ -112,6 +112,9 @@ class PlatformSdkConfig {
     static GetDataReportUrl() {
         return this.hsl ? this.hsl.DataReportUrl : ""
     }
+    static GetKuroDataReportUrl() {
+        return this.hsl ? this.hsl.kuro_DataReportUrl : ""
+    }
     static GetDataReportId() {
         return this.hsl ? this.hsl.DataReportId : ""
     }

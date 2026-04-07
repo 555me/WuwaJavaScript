@@ -6,18 +6,18 @@ const CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise"),
     ModelManager_1 = require("../../../../../Manager/ModelManager");
 class ChessItem {
     constructor() {
-        this.xe = 0, this.CurrentState = 0, this.CurrentPoint = void 0, this.Agent = void 0, this.Zkc = 0
+        this.xe = 0, this.CurrentState = 0, this.CurrentPoint = void 0, this.Agent = void 0, this.Zkc = 0, this.nbC = !0
     }
-    Init(t, s) {
-        this.xe = t, this.Agent = s
+    Init(t, s, i) {
+        this.xe = t, this.Agent = s, this.nbC = i
     }
     OnClear() {}
     GetId() {
         return this.xe
     }
     SetCurrentPoint(t) {
-        var s, e = this.CurrentPoint;
-        this.CurrentPoint = t, e && (s = ModelManager_1.ModelManager.ChessModel.GetTerminalPoint()) && (s.GetId() === t.GetId() || (s = s.GetSortIndex(), t = t.GetSortIndex(), e.GetSortIndex() < s && s < t)) && this.Zkc++
+        var s, i = this.CurrentPoint;
+        this.CurrentPoint = t, i && (s = ModelManager_1.ModelManager.ChessModel.GetTerminalPoint()) && (s.GetId() === t.GetId() || (s = s.GetSortIndex(), t = t.GetSortIndex(), i.GetSortIndex() < s && s < t)) && this.Zkc++
     }
     GetCurrentPoint() {
         return this.CurrentPoint
@@ -28,11 +28,14 @@ class ChessItem {
     GetLocation() {
         return this.Agent?.GetLocation()
     }
-    async MoveAsync(t, s) {
+    RotationIsForward() {
+        return this.nbC
+    }
+    async MoveAsync(t, s, i) {
         if (0 === this.CurrentState && this.Agent) {
             this.CurrentState = 1;
             const e = new CustomPromise_1.CustomPromise;
-            this.Agent.Move(t, s, () => {
+            this.Agent.Move(t, s, i, () => {
                 e.SetResult()
             }), await e.Promise, this.CurrentState = 0
         }

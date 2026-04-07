@@ -70,9 +70,9 @@ class VisionRefineResultView extends UiViewBase_1.UiViewBase {
                 o = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(e);
             void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "Proto_PhantomPolishResponse.Proto_UpdateInfo为空") : o.CanLock() && !o.GetIsLock() && i.push(e)
         }
-        0 < i.length && this.X5g(i)
+        0 < i.length && this._6g(i)
     }
-    async X5g(i) {
+    async _6g(i) {
         await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(i, Protocol_1.Aki.Protocol.Fxu.Z6n) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemLockSuccess") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoAbandonToLock"), await this.c3a.RefreshByDataAsync(this.qGe)
     }
     ZEd(i) {

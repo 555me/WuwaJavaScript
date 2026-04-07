@@ -19,7 +19,7 @@ class AudioUtils {
     static HandleAudioBoxUpdate(e, o) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[AudioBox] 更新音频盒子队列", ["Type", o], ["Box", e]);
         var e = ModelManager_1.ModelManager.AudioModel.UpdateAudioBoxQueue(e, o);
-        e && (o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.PbDataId)) && (e = o.Entity.GetComponent(142)) && e.PostAudioBoxEvent()
+        e && (o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.PbDataId)) && (e = o.Entity.GetComponent(144)) && e.PostAudioBoxEvent()
     }
     static QueryFoliageAudioPhysicalMaterial(e, o = void 0) {
         var r = new FoliageAudioInfo,
@@ -34,7 +34,7 @@ class AudioUtils {
                 var u = _.StaticMesh.Tags.Get(e).toString();
                 u.startsWith(AUDIO_TAG_PREFIX) && (r.AudioShrubTag = new UE.FName(u.substring(AUDIO_TAG_PREFIX.length)))
             }
-        return o?.GetComponent(202)?.UpdateIsInAudioShrubEvent(r.IsAudioShrub, r.AudioShrubTag), r
+        return o?.GetComponent(204)?.UpdateIsInAudioShrubEvent(r.IsAudioShrub, r.AudioShrubTag), r
     }
 }
 exports.AudioUtils = AudioUtils;

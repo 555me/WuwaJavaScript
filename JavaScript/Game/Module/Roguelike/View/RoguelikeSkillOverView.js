@@ -26,8 +26,8 @@ class RoguelikeSkillDesc extends UiPanelBase_1.UiPanelBase {
         this.Refresh()
     }
     Refresh() {
-        var e, i;
-        this.Data && (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeDescConfig(this.Data.Describe), i = ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(this.Data.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.BaseDesc, e.Args[i - 1]), this.Index % 2 == 1 && (this.GetSprite(2).useChangeColor = !0), this.SetTextureByPath(e.TalentIcon, this.GetTexture(0)))
+        var e;
+        this.Data && (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeDescConfig(this.Data.Describe), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.BaseDesc, ...e.Params), this.Index % 2 == 1 && (this.GetSprite(2).useChangeColor = !0), this.SetTextureByPath(e.TalentIcon, this.GetTexture(0)))
     }
 }
 exports.RoguelikeSkillDesc = RoguelikeSkillDesc;

@@ -47,21 +47,21 @@ class UpdateRateOptimizeController extends ControllerBase_1.ControllerBase {
     static EnableUpdateRateOptimizationForArray(t, e, i) {
         if (0 !== e.length)
             for (const r of e) {
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(47) : r.Entity?.GetComponent(249);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }
     static EnableUpdateRateOptimizationForSet(t, e, i) {
         if (0 !== e.size)
             for (const r of e) {
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(47) : r.Entity?.GetComponent(249);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }
     static EnableUpdateRateOptimizationForMap(t, e, i) {
         if (0 !== e.size)
             for (const r of e.keys()) {
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(47) : r.Entity?.GetComponent(249);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }

@@ -168,7 +168,9 @@ class FunctionModel extends ModelBase_1.ModelBase {
             case 10098:
                 return "FunctionMotorDevelop";
             case 10131:
-                return "Infrastructure"
+                return "Infrastructure";
+            case 10150:
+                return "VillageInfr"
         }
     }
     RedDotFunctionPhantomCondition() {

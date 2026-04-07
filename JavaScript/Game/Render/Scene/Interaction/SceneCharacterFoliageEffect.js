@@ -44,7 +44,7 @@ class SceneCharacterFoliageEffect {
     }
     fbf() {
         var t;
-        this.IsReady && this.Owner && this.NDCAsset && ((t = this.Owner.CharacterActorComponent?.Entity?.GetComponent(218))?.HasTag(1566606455) || t?.HasTag(40422668) || 0 < this.SpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(), this.NDCAsset, SceneCharacterFoliageEffect.NDCSearchParam, this.SpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC"))
+        this.IsReady && this.Owner && this.NDCAsset && ((t = this.Owner.CharacterActorComponent?.Entity?.GetComponent(220))?.HasTag(1566606455) || t?.HasTag(40422668) || 0 < this.SpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(), this.NDCAsset, SceneCharacterFoliageEffect.NDCSearchParam, this.SpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC"))
     }
     gbf() {
         var t;
@@ -59,7 +59,8 @@ class SceneCharacterFoliageEffect {
                 var h, s = this.ConfigMap.get(this.foliageNameArray.Get(t));
                 s && 0 < (h = i.Get(t) * s.SpawnNum) && this.WeightSpawnArray.push([h, s])
             }
-            this.WeightSpawnArray.sort((t, i) => i[0] * i[1].Weight - t[0] * t[1].Weight)
+            var t = this.Owner.GetComponentByClass(UE.KuroEnviInteractionComponent.StaticClass());
+            t && (t = t.GetEnviInteractionData().HitBushActor) && (t = t.GetComponentByClass(UE.StaticMeshComponent.StaticClass())) && t.StaticMesh && 0 < (t = this.kuroEnviInteractionSystem.SearchInteractionStaticMeshConfig(t.StaticMesh)).SpawnNum && this.WeightSpawnArray.push([t.SpawnNum, t]), this.WeightSpawnArray.sort((t, i) => i[0] * i[1].Weight - t[0] * t[1].Weight)
         }
     }
     vbf(t) {
@@ -103,7 +104,7 @@ class SceneCharacterFoliageEffect {
     }
     MDf() {
         var t, i;
-        this.IsReady && (t = this.Owner.CharacterActorComponent?.ActorForward, (i = this.Owner.CharacterActorComponent?.Entity?.GetComponent(218))?.HasTag(346080557) ? (this.PlayerMoveTypeParam = 1, this.OnMotorcycle = !0, i?.HasTag(232903598) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.5 * this.PlayerSpeed).op_ToVector() : i?.HasTag(-1260861532) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(-100).op_ToVector() : this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.2 * this.PlayerSpeed).op_ToVector()) : (i?.HasTag(498191540) || i?.HasTag(-1625986130) || i?.HasTag(248240472) ? this.PlayerMoveTypeParam = 0 : this.PlayerMoveTypeParam = .1, this.OnMotorcycle = !1))
+        this.IsReady && (t = this.Owner.CharacterActorComponent?.ActorForward, (i = this.Owner.CharacterActorComponent?.Entity?.GetComponent(220))?.HasTag(346080557) ? (this.PlayerMoveTypeParam = 1, this.OnMotorcycle = !0, i?.HasTag(232903598) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.5 * this.PlayerSpeed).op_ToVector() : i?.HasTag(-1260861532) ? this.PlayerMotorcycleSpawnOffset = t.op_Multiply(-100).op_ToVector() : this.PlayerMotorcycleSpawnOffset = t.op_Multiply(1.2 * this.PlayerSpeed).op_ToVector()) : (i?.HasTag(498191540) || i?.HasTag(-1625986130) || i?.HasTag(248240472) ? this.PlayerMoveTypeParam = 0 : this.PlayerMoveTypeParam = .1, this.OnMotorcycle = !1))
     }
     Jlr(t, i, e, h) {
         this.TempColor.R = t, this.TempColor.G = i, this.TempColor.B = e, this.TempColor.A = h

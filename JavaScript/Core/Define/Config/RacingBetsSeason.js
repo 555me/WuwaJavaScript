@@ -22,6 +22,21 @@ class RacingBetsSeason {
     get GroupMatches() {
         return GameUtils_1.GameUtils.ConvertToArray(this.groupmatchesLength(), this.groupmatches, this)
     }
+    get EliminateMatches() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.eliminatematchesLength(), this.eliminatematches, this)
+    }
+    get EliminateMatchesSecond() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.eliminatematchessecondLength(), this.eliminatematchessecond, this)
+    }
+    get FinalMatches() {
+        return this.finalmatches()
+    }
+    get FinalCurtainGroupMatch() {
+        return this.finalcurtaingroupmatch()
+    }
+    get FinalCurtainEliminateMatch() {
+        return this.finalcurtaineliminatematch()
+    }
     get OddsUpdate() {
         return GameUtils_1.GameUtils.ConvertToArray(this.oddsupdateLength(), this.oddsupdate, this)
     }
@@ -49,11 +64,11 @@ class RacingBetsSeason {
     get CalcRankDelay() {
         return this.calcrankdelay()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, i) {
+        return this.z7 = t, this.J7 = i, this
     }
-    static getRootAsRacingBetsSeason(t, s) {
-        return (s || new RacingBetsSeason).__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsRacingBetsSeason(t, i) {
+        return (i || new RacingBetsSeason).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -75,8 +90,8 @@ class RacingBetsSeason {
         return this.groupmatches(t)
     }
     groupmatches(t) {
-        var s = this.J7.__offset(this.z7, 12);
-        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+        var i = this.J7.__offset(this.z7, 12);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     groupmatchesLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -86,51 +101,93 @@ class RacingBetsSeason {
         var t = this.J7.__offset(this.z7, 12);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
+    GetEliminatematchesAt(t) {
+        return this.eliminatematches(t)
+    }
+    eliminatematches(t) {
+        var i = this.J7.__offset(this.z7, 14);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    eliminatematchesLength() {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    eliminatematchesArray() {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetEliminatematchessecondAt(t) {
+        return this.eliminatematchessecond(t)
+    }
+    eliminatematchessecond(t) {
+        var i = this.J7.__offset(this.z7, 16);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    eliminatematchessecondLength() {
+        var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    eliminatematchessecondArray() {
+        var t = this.J7.__offset(this.z7, 16);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    finalmatches() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    finalcurtaingroupmatch() {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    finalcurtaineliminatematch() {
+        var t = this.J7.__offset(this.z7, 22);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     GetOddsupdateAt(t) {
         return this.oddsupdate(t)
     }
     oddsupdate(t) {
-        var s = this.J7.__offset(this.z7, 14);
-        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+        var i = this.J7.__offset(this.z7, 24);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     oddsupdateLength() {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     oddsupdateArray() {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     gearnum() {
-        var t = this.J7.__offset(this.z7, 16);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    legmatchroundmintime() {
-        var t = this.J7.__offset(this.z7, 18);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    dungeoninstanceid() {
-        var t = this.J7.__offset(this.z7, 20);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    dungeonentranceid() {
-        var t = this.J7.__offset(this.z7, 22);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    buttlescreencd() {
-        var t = this.J7.__offset(this.z7, 24);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    randomseedindex() {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    endmailid() {
+    legmatchroundmintime() {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    calcrankdelay() {
+    dungeoninstanceid() {
         var t = this.J7.__offset(this.z7, 30);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    dungeonentranceid() {
+        var t = this.J7.__offset(this.z7, 32);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    buttlescreencd() {
+        var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    randomseedindex() {
+        var t = this.J7.__offset(this.z7, 36);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    endmailid() {
+        var t = this.J7.__offset(this.z7, 38);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    calcrankdelay() {
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

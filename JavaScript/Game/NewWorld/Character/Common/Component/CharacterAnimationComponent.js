@@ -52,6 +52,7 @@ const puerts_1 = require("puerts"),
     ROTATABLE_THREADHOLD = .5,
     MIN_SCLOPE_SCALE = .5,
     MAX_SCLOPE_SCALE = 1,
+    BLINK_MOVE_MIN_TIME = 5,
     CAMERA_INFEED_ME = .3,
     TURN_SPEED = .36,
     TURN_RATIO = .04,
@@ -103,11 +104,11 @@ class SightCameraData {
 exports.SightCameraData = SightCameraData;
 let CharacterAnimationComponent = CharacterAnimationComponent_1 = class CharacterAnimationComponent extends BaseAnimationComponent_1.BaseAnimationComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.Gce = void 0, this.bre = void 0, this.Lie = void 0, this.zFr = void 0, this.$zo = void 0, this.ph_ = void 0, this.N8g = void 0, this.uwl = void 0, this.ZFr = void 0, this.e3r = -0, this.SlopeStepPeriodicCurve = void 0, this.SlopeStepSizeCurve = void 0, this.t3r = 0, this.i3r = 0, this.o3r = Vector_1.Vector.Create(), this.r3r = 0, this.n3r = Vector_1.Vector.Create(), this.s3r = void 0, this.iym = void 0, this.OMf = !1, this.EnableLowerBlend = !1, this.EnableLeftArmBlend = !1, this.EnableRightArmBlend = !1, this.Z_e = Transform_1.Transform.Create(), this.a3r = Transform_1.Transform.Create(), this.az = Quat_1.Quat.Create(), this.KJ = Quat_1.Quat.Create(), this.dSu = Vector_1.Vector.Create(), this.mSu = Vector_1.Vector.Create(), this.h3r = Vector_1.Vector.Create(), this.l3r = Vector_1.Vector.Create(), this._3r = Vector_1.Vector.Create(), this.u3r = -0, this.BufferModelTransform = Transform_1.Transform.Create(), this.BufferOriginTransform = Transform_1.Transform.Create(), this.BufferShowTransform = Transform_1.Transform.Create(), this.BufferNowTime = 0, this.BufferTimeLength = 0, this.LastRemainBufferFrame = 0, this.RemainBufferTime = 0, this.BufferNowScale = 1, this.c3r = !1, this.BufferLocation = !1, this.Wnr = Vector_1.Vector.Create(), this.Kxr = Vector_1.Vector.Create(), this.m3r = Vector_1.Vector.Create(), this.d3r = -1, this.C3r = 0, this.g3r = 0, this.b0a = -1, this.f3r = !1, this.dFe = 0, this.p3r = -1, this.v3r = 2, this.M3r = Vector_1.Vector.Create(), this.AnimLogicParamsSetter = void 0, this.vJ = void 0, this.BBn = Vector_1.Vector.Create(), this.EDa = 0, this.RotateBonesToTargetMgr = void 0, this.AGl = void 0, this.fSu = [!1, !1, !1], this.m1m = [new Set, new Set, new Set], this.MainAnimInstanceRole = void 0, this.w3a = Vector_1.Vector.Create(-1e8, -1e8, -1e8), this.mn_ = 0, this.pth = !1, this.JTc = !1, this.ZTc = Vector_1.Vector.Create(), this.m2c = !1, this.I3r = (t, i) => {
+        super(...arguments), this.ActorComp = void 0, this.Gce = void 0, this.bre = void 0, this.Lie = void 0, this.zFr = void 0, this.$zo = void 0, this.ph_ = void 0, this.c8g = void 0, this.uwl = void 0, this.ZFr = void 0, this.e3r = -0, this.SlopeStepPeriodicCurve = void 0, this.SlopeStepSizeCurve = void 0, this.t3r = 0, this.i3r = 0, this.o3r = Vector_1.Vector.Create(), this.r3r = 0, this.n3r = Vector_1.Vector.Create(), this.s3r = void 0, this.iym = void 0, this.OMf = !1, this.EnableLowerBlend = !1, this.EnableLeftArmBlend = !1, this.EnableRightArmBlend = !1, this.Z_e = Transform_1.Transform.Create(), this.a3r = Transform_1.Transform.Create(), this.az = Quat_1.Quat.Create(), this.KJ = Quat_1.Quat.Create(), this.dSu = Vector_1.Vector.Create(), this.mSu = Vector_1.Vector.Create(), this.h3r = Vector_1.Vector.Create(), this.l3r = Vector_1.Vector.Create(), this._3r = Vector_1.Vector.Create(), this.u3r = -0, this.BufferModelTransform = Transform_1.Transform.Create(), this.BufferOriginTransform = Transform_1.Transform.Create(), this.BufferShowTransform = Transform_1.Transform.Create(), this.BufferNowTime = 0, this.BufferTimeLength = 0, this.LastRemainBufferFrame = 0, this.RemainBufferTime = 0, this.BufferNowScale = 1, this.c3r = !1, this.BufferLocation = !1, this.Wnr = Vector_1.Vector.Create(), this.Kxr = Vector_1.Vector.Create(), this.m3r = Vector_1.Vector.Create(), this.d3r = -1, this.C3r = 0, this.g3r = 0, this.b0a = -1, this.f3r = !1, this.dFe = 0, this.p3r = -1, this.v3r = 2, this.M3r = Vector_1.Vector.Create(), this.AnimLogicParamsSetter = void 0, this.vJ = void 0, this.BBn = Vector_1.Vector.Create(), this.EDa = 0, this.RotateBonesToTargetMgr = void 0, this.AGl = void 0, this.fSu = [!1, !1, !1], this.m1m = [new Set, new Set, new Set], this.MainAnimInstanceRole = void 0, this.w3a = Vector_1.Vector.Create(-1e8, -1e8, -1e8), this.mn_ = 0, this.pth = !1, this.JTc = !1, this.ZTc = Vector_1.Vector.Create(), this.m2c = !1, this.I3r = (t, i) => {
             var s;
-            t?.Valid && (s = t.GetComponent(188))?.Valid && (i ? this.T3r() : t.GetComponent(218)?.HasTag(715234113) || ((i = this.Mesh.GetAnimInstance()) !== (t = this.GetAnimInstance()) && i.SyncAnimStates(void 0), this.SpecialAnimInstance && this.SpecialAnimInstance.CurrentSkeleton?.IsValid() && this.SpecialAnimInstance?.SyncAnimStates(void 0), s.SpecialAnimInstance && s.SpecialAnimInstance.CurrentSkeleton?.IsValid() && s.SpecialAnimInstance?.SyncAnimStates(void 0), UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && UE.KuroStaticLibrary.IsObjectClassByName(s.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? (t.替换角色时同步动作数据(s.MainAnimInstance), this.lCa(t)) : t?.SyncAnimStates(void 0), (i = this.Entity.GetComponent(53))?.ClearOrders(), i?.AnimationStateInitPush(), this.T3r()))
+            t?.Valid && (s = t.GetComponent(190))?.Valid && (i ? this.T3r() : t.GetComponent(220)?.HasTag(715234113) || ((i = this.Mesh.GetAnimInstance()) !== (t = this.GetAnimInstance()) && i.SyncAnimStates(void 0), this.SpecialAnimInstance && this.SpecialAnimInstance.CurrentSkeleton?.IsValid() && this.SpecialAnimInstance?.SyncAnimStates(void 0), s.SpecialAnimInstance && s.SpecialAnimInstance.CurrentSkeleton?.IsValid() && s.SpecialAnimInstance?.SyncAnimStates(void 0), UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && UE.KuroStaticLibrary.IsObjectClassByName(s.MainAnimInstanceInternal, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? (t.替换角色时同步动作数据(s.MainAnimInstance), this.lCa(t)) : t?.SyncAnimStates(void 0), (i = this.Entity.GetComponent(55))?.ClearOrders(), i?.AnimationStateInitPush(), this.T3r()))
         }, this.L3r = () => {
-            this.GetAnimInstanceFromMesh(), this.d6_(), this.StartAnimInstance(), this.jIu(), this.Entity.GetComponent(53)?.RebuildAnimationStates(), this.Entity.GetComponent(125)?.RefreshCharacterAnimInstance()
+            this.GetAnimInstanceFromMesh(), this.d6_(), this.StartAnimInstance(), this.jIu(), this.Entity.GetComponent(55)?.RebuildAnimationStates(), this.Entity.GetComponent(127)?.RefreshCharacterAnimInstance()
         }, this.bpr = t => {
             t && !ModelManager_1.ModelManager.LevelLoadingModel?.IsLoading || this.D3r()
         }, this.Oul = () => {
@@ -134,7 +135,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
                 for (let t = 0; t < PERFORMANCE_COUNT; ++t) this.AGl.DisableTagIds[t].has(s) && (h ? this.m1m[t].add(s) : this.m1m[t].delete(s), i = !0);
                 i && this.RefreshPerformanceAnimBlueprint()
             }
-        }, this.VvC = !1, this.HvC = void 0
+        }, this.wbC = !1, this.PbC = void 0
     }
     static get Dependencies() {
         return [3, 0]
@@ -200,7 +201,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
     OnStart() {
         if (this.ActorComp = this.Entity.CheckGetComponent(3), !this.ActorComp.Actor?.Mesh) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型仍未初始化", ["Entity", this.Entity.Id]), !1;
         if (this.ActorComp.Actor.Mesh.SkeletalMesh) {
-            if (this.Actor = this.ActorComp.Actor, this.Mesh = this.Actor.Mesh, this.Gce = this.Entity.GetComponent(48), this.bre = this.Entity.GetComponent(50), this.Lie = this.Entity.GetComponent(218), this.zFr = this.Entity.GetComponent(86), this.$zo = this.Entity.GetComponent(185), this.ph_ = this.Entity.GetComponent(49), this.N8g = this.Entity.GetComponent(39), this.uwl = this.Entity.GetComponent(243), this.EDa = this.Mesh?.KuroAnimInstanceLod ?? 0, this.Mesh && (this.Mesh.KuroLodMask = ModelManager_1.ModelManager.CreatureModel.KuroLodMask), Info_1.Info.EnableForceTick || (this.ZFr = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()), this.ZFr?.IsValid() || (this.ZFr = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)), this.ZFr.SetComponentTickEnabled(!0)), this.GetAnimInstanceFromMesh(), !this.MainAnimInstanceInternal) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "缺少MainAnimInstance", ["Entity", this.Entity.Id], ["pbDataId", this.ActorComp.CreatureData.GetPbDataId()]), !1;
+            if (this.Actor = this.ActorComp.Actor, this.Mesh = this.Actor.Mesh, this.Gce = this.Entity.GetComponent(50), this.bre = this.Entity.GetComponent(52), this.Lie = this.Entity.GetComponent(220), this.zFr = this.Entity.GetComponent(88), this.$zo = this.Entity.GetComponent(187), this.ph_ = this.Entity.GetComponent(51), this.c8g = this.Entity.GetComponent(41), this.uwl = this.Entity.GetComponent(245), this.EDa = this.Mesh?.KuroAnimInstanceLod ?? 0, this.Mesh && (this.Mesh.KuroLodMask = ModelManager_1.ModelManager.CreatureModel.KuroLodMask), Info_1.Info.EnableForceTick || (this.ZFr = this.Actor.GetComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass()), this.ZFr?.IsValid() || (this.ZFr = this.Actor.AddComponentByClass(UE.KuroCharacterAnimationComponent.StaticClass(), !1, new UE.Transform, !1)), this.ZFr.SetComponentTickEnabled(!0)), this.GetAnimInstanceFromMesh(), !this.MainAnimInstanceInternal) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "缺少MainAnimInstance", ["Entity", this.Entity.Id], ["pbDataId", this.ActorComp.CreatureData.GetPbDataId()]), !1;
             if (this.InitBaseInfo(), this.Ore(), this.CheckNpcAnimationAssets(), this.Mesh.DoesSocketExist(CharacterAnimationComponent_1.CameraPosition) ? (this.v3r = 0, this.M3r.FromUeVector(this.Mesh.D_GetSocketTransform(CharacterAnimationComponent_1.CameraPosition, 1).GetLocation())) : this.Mesh.DoesSocketExist(CharacterAnimationComponent_1.HitCase) ? this.v3r = 1 : this.v3r = 2, this.ActorComp.IsRoleAndCtrlByMe) {
                 var i, s = this.ActorComp.CreatureData.GetRoleId();
                 let t = PerformanceConditionByIdWithZero_1.configPerformanceConditionByIdWithZero.GetConfig(s, s, s);
@@ -253,7 +254,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
         this.Mesh && (this.Mesh.bBanMontage = !1), super.OnEnable()
     }
     OnDisable(t) {
-        this.Mesh && (this.Mesh.bBanMontage = !0), 0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 57, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:", this.Entity.Id]), this.p3r = -1, this.Entity.GetComponent(200)?.AnyIdleLoopMontagePlaying || (this.MainAnimInstanceInternal?.IsValid() && (this.MainAnimInstanceInternal.Montage_Stop(0), this.vJ.AddHoldEntity("CharacterAnimationComponent.OnDisable"), 0 === this.B$a) && (this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, this.OnPostEndAnimNotify)), this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy), this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy)), super.OnDisable(t)
+        this.Mesh && (this.Mesh.bBanMontage = !0), 0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 57, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:", this.Entity.Id]), this.p3r = -1, this.Entity.GetComponent(202)?.AnyIdleLoopMontagePlaying || (this.MainAnimInstanceInternal?.IsValid() && (this.MainAnimInstanceInternal.Montage_Stop(0), this.vJ.AddHoldEntity("CharacterAnimationComponent.OnDisable"), 0 === this.B$a) && (this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, this.OnPostEndAnimNotify)), this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy), this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy)), super.OnDisable(t)
     }
     yDa() {
         var t = Info_1.Info.IsPcPlatform() ? 3e3 : 1500;
@@ -316,6 +317,9 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
     SetLocationAndRotatorWithModelBuffer(t, i, s, h, e = 2, r = !0) {
         var o;
         this.Mesh ? s < exports.MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Short", ["Actor", this.ActorComp?.Actor.GetName()], ["timeLength", s]), this.ActorComp.SetActorLocationAndRotation(t, i, h + ".移动表现优化.Mesh缓动.没有缓动", r, e), this.StopModelBuffer()) : Math.abs(s) < MAX_BUFFER_TIME_LENGTH ? (Info_1.Info.EnableForceTick ? (this.BufferNowTime = 0, this.BufferTimeLength = s) : this.ZFr && (this.ZFr.BufferNowTime = 0, this.ZFr.BufferTimeLength = s / 1e3, this.ZFr.SetComponentTickEnabled(!0)), this.BufferNowScale = this.O0d(), o = this.Mesh.D_K2_GetComponentToWorld(), this.ActorComp.SetActorLocationAndRotationExceptMesh(t, i, h + "移动表现优化，Mesh缓动", r, e), this.G3r(o, this.ActorComp, this.BufferModelTransform), this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Long", ["Actor", this.ActorComp?.Actor.GetName()], ["timeLength", s]) : this.ActorComp.SetActorLocationAndRotation(t, i, h + "移动表现优化，Mesh缓动", r, e)
+    }
+    SetLocationAndRotatorWithKeepingModelBuffer(t, i, s, h, e = 2) {
+        Info_1.Info.EnableForceTick ? (this.BufferNowTime = 0, this.BufferTimeLength = s) : (this.RemainBufferTime = this.ZFr.BufferTimeLength - this.ZFr.BufferNowTime, this.LastRemainBufferFrame = Time_1.Time.Frame, this.BufferNowTime = 0, this.BufferTimeLength = s / 1e3, 0 < this.RemainBufferTime && (this.BufferTimeLength += this.RemainBufferTime)), 1e3 * this.BufferTimeLength < exports.MIN_BUFFER_TIME_LENGTH || this.BufferTimeLength > BLINK_MOVE_MIN_TIME ? (this.HasModelBuffer() && this.StopModelBuffer(), this.BufferTimeLength > BLINK_MOVE_MIN_TIME ? this.ActorComp.SetActorLocation(t, h, !1) : this.ActorComp.SetActorLocationNoTeleport(t, h, !1), this.ActorComp.SetActorRotation(i, h, !0)) : (s = this.Mesh.D_K2_GetComponentToWorld(), this.ActorComp.SetActorLocationAndRotationExceptMesh(t, i, h, !1, e), this.ZFr.BufferNowTime = 0, this.ZFr.BufferTimeLength = this.BufferTimeLength, this.ZFr.SetComponentTickEnabled(!0), this.G3r(s, this.ActorComp, this.BufferModelTransform), this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10))
     }
     SetModelBuffer(t, i) {
         var s;
@@ -387,7 +391,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
                         if (this.Lie.HasTag(1733479717)) return this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy), this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy), !(this.SightDirectIsEqual = !0);
                         if (this.Lie.HasTag(-1371021686) || this.Lie.HasTag(504239013) || !this.Lie.HasTag(-1462404775)) return this.n3r.DeepCopy(this.ActorComp.ActorForwardProxy), !0
                     }
-                    0 < this.C3r || !this.Gce.CanResponseInput() ? (this.u3r = Time_1.Time.WorldTime + WATCH_CAMERA_TIME_2, this.n3r.DeepCopy(this.ActorComp.ActorForwardProxy)) : (this.H3r(), this.GetSightTargetItem() ? this.F3r(this.n3r) : (!this.Lie?.Valid || this.Lie.HasTag(-1898186757) || this.Lie.HasTag(855966206)) && this.Gce.HasMoveInput ? (this.u3r = Time_1.Time.WorldTime + WATCH_CAMERA_TIME, this.k3r(this.n3r)) : this.n3r.DeepCopy(this.ActorComp.ActorForwardProxy))
+                    0 < this.C3r || !this.Gce.CanResponseInput() ? (this.u3r = Time_1.Time.WorldTime + WATCH_CAMERA_TIME_2, this.n3r.DeepCopy(this.ActorComp.ActorForwardProxy)) : (this.H3r(), this.GetSightTargetItem() ? this.F3r(this.n3r) : !this.Lie?.Valid || this.Lie.HasTag(-1898186757) || this.Lie.HasTag(855966206) ? this.Gce.HasMoveInput ? (this.u3r = Time_1.Time.WorldTime + WATCH_CAMERA_TIME, this.k3r(this.n3r)) : this.Lie?.HasTag(417006098) ? this.UpdateStaticRotation(this.n3r) : this.n3r.DeepCopy(this.ActorComp.ActorForwardProxy) : this.n3r.DeepCopy(this.ActorComp.ActorForwardProxy))
                 }
             }
         }
@@ -493,7 +497,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
         this.s3r && (this.ActorComp.ActorQuatProxy.Inverse(this.az), this.az.RotateVector(t, t), this.s3r.RotateVector(t, t), this.ActorComp.ActorQuatProxy.RotateVector(t, t))
     }
     HideBone(t, i, s = !0) {
-        CombatLog_1.CombatLog.Info("Animation", this.Entity, "骨骼隐藏", ["boneName", t], ["hide", i], ["sync", s]), this.Mesh.IsBoneHiddenByName(t) !== i && (i ? this.Mesh.HideBoneByName(t, 0) : this.Mesh.UnHideBoneByName(t), this.zFr?.HideWeaponsWhenHideBones(i, t), ModelManager_1.ModelManager.GameModeModel.IsMulti) && this.ActorComp.IsAutonomousProxy && s && ((s = Protocol_1.Aki.Protocol.Me_.create()).nWn = Protocol_1.Aki.Protocol.nWn.create(), s.nWn.sWn = t.toString(), s.nWn.aWn = !i, CombatMessage_1.CombatNet.Send(19113, this.Entity, s))
+        CombatLog_1.CombatLog.Info("Animation", this.Entity, "骨骼隐藏", ["boneName", t], ["hide", i], ["sync", s]), this.Mesh.IsBoneHiddenByName(t) !== i && (i ? this.Mesh.HideBoneByName(t, 0) : this.Mesh.UnHideBoneByName(t), this.zFr?.HideWeaponsWhenHideBones(i, t), ModelManager_1.ModelManager.GameModeModel.IsMulti) && this.ActorComp.IsAutonomousProxy && s && ((s = Protocol_1.Aki.Protocol.Me_.create()).nWn = Protocol_1.Aki.Protocol.nWn.create(), s.nWn.sWn = t.toString(), s.nWn.aWn = !i, CombatMessage_1.CombatNet.Send(17209, this.Entity, s))
     }
     static BoneVisibleChangeNotify(t, i) {}
     w3r(t = !0) {
@@ -517,7 +521,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
                 this.DefaultVisibilityBasedAnimTickOption = 0;
                 break;
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
-                var a = this.Entity.GetComponent(236),
+                var a = this.Entity.GetComponent(238),
                     a = this.Entity.GetComponent(0).GetSummonerId() || a?.Valid;
                 this.DefaultVisibilityBasedAnimTickOption = a ? 1 : 3;
                 break;
@@ -562,12 +566,12 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
             for (let t = 0; t < i.Num(); ++t) i.Get(t).ConsumeExtractedRootMotion(1)
     }
     RefreshPerformancePosition() {
-        if (this.ActorComp?.IsRoleAndCtrlByMe && this.AGl && this.MainAnimInstanceRole && (this.Lie?.HasTag(248240472) || this.N8g?.IsOnGround))
+        if (this.ActorComp?.IsRoleAndCtrlByMe && this.AGl && this.MainAnimInstanceRole && (this.Lie?.HasTag(248240472) || this.c8g?.IsOnGround))
             if (this.w3a.Equals(this.ActorComp.ActorLocationProxy)) {
                 if (!(this.mn_ > Time_1.Time.Now)) {
                     this.mn_ = Time_1.Time.Now + REFRESH_PERFORMANCE_PERIOD_NOT_MOVE;
                     var e, r, o, a, n, _ = this.Gce.CharacterMovement.CurrentFloor.HitResult.ImpactNormal.Z,
-                        m = this.Entity.GetComponent(82).WaterHeightAboveMe;
+                        m = this.Entity.GetComponent(84).WaterHeightAboveMe;
                     let s = !1,
                         h = 0;
                     for (let i = 0; i < PERFORMANCE_COUNT; ++i) {
@@ -595,7 +599,7 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
     }
     d6_() {
         var t, i, s;
-        this.AnimLogicParamsSetter && (t = this.MainAnimInstanceRole?.LogicParams) && (i = this.AnimLogicParamsSetter, t.InputDirectRef = i.InputDirect.ToUeVectorOld(), t.InputRotatorRef = i.InputRotator.ToUeRotator(), t.AccelerationRef = i.Acceleration.ToUeVectorOld(), t.IsMovingRef = i.IsMoving, t.HasMoveInputRef = i.HasMoveInput, t.SpeedRef = i.Speed, t.IsJumpRef = i.IsJump, t.GroundedTimeRef = i.GroundedTime, t.IsFallingIntoWaterRef = i.IsFallingIntoWater, t.JumpUpRateRef = i.JumpUpRate, t.ForceExitStateStopRef = i.ForceExitStateStop, (s = this.Entity.GetComponent(36))?.Valid && (t.ClimbInfoRef = s.GetClimbInfoNew(), t.ClimbStateRef = s.GetClimbStateNew()), t.ClimbOnWallAngleRef = i.ClimbOnWallAngle, t.SprintSwimOffsetRef = i.SprintSwimOffset, t.SprintSwimOffsetLerpSpeedRef = i.SprintSwimOffsetLerpSpeed, t.SlideForwardRef = i.SlideForward.ToUeVectorOld(), t.SlideSwitchThisFrameRef = i.SlideSwitchThisFrame, t.SlideStandModeRef = i.SlideStandMode, t.bIsInSplineMove = i.IsInSplineMove, t.CharMoveStateRef = i.CharMoveState, t.CharPositionStateRef = i.CharPositionState, t.CharCameraStateRef = i.CharCameraState, t.bSitDown = i.SitDown, t.SitDownType = i.SitDownType, t.SitDownDirect = i.SitDownDirect, t.StandUpDirect = i.StandUpDirect, t.LeftHandIKTargetCS = i.LeftHandIkTarget.ToUeIkTarget(), t.RightHandIKTargetCS = i.RightHandIkTarget.ToUeIkTarget(), t.RagQuitStateRef = i.RagQuitState, t.IsOnVehicle = i.IsOnVehicle, t.VehicleType = i.VehicleType, t.IsLeavingVehicle = i.IsLeavingVehicle)
+        this.AnimLogicParamsSetter && (t = this.MainAnimInstanceRole?.LogicParams) && (i = this.AnimLogicParamsSetter, t.InputDirectRef = i.InputDirect.ToUeVectorOld(), t.InputRotatorRef = i.InputRotator.ToUeRotator(), t.AccelerationRef = i.Acceleration.ToUeVectorOld(), t.IsMovingRef = i.IsMoving, t.HasMoveInputRef = i.HasMoveInput, t.SpeedRef = i.Speed, t.IsJumpRef = i.IsJump, t.GroundedTimeRef = i.GroundedTime, t.IsFallingIntoWaterRef = i.IsFallingIntoWater, t.JumpUpRateRef = i.JumpUpRate, t.ForceExitStateStopRef = i.ForceExitStateStop, (s = this.Entity.GetComponent(38))?.Valid && (t.ClimbInfoRef = s.GetClimbInfoNew(), t.ClimbStateRef = s.GetClimbStateNew()), t.ClimbOnWallAngleRef = i.ClimbOnWallAngle, t.SprintSwimOffsetRef = i.SprintSwimOffset, t.SprintSwimOffsetLerpSpeedRef = i.SprintSwimOffsetLerpSpeed, t.SlideForwardRef = i.SlideForward.ToUeVectorOld(), t.SlideSwitchThisFrameRef = i.SlideSwitchThisFrame, t.SlideStandModeRef = i.SlideStandMode, t.bIsInSplineMove = i.IsInSplineMove, t.CharMoveStateRef = i.CharMoveState, t.CharPositionStateRef = i.CharPositionState, t.CharCameraStateRef = i.CharCameraState, t.bSitDown = i.SitDown, t.SitDownType = i.SitDownType, t.SitDownDirect = i.SitDownDirect, t.StandUpDirect = i.StandUpDirect, t.LeftHandIKTargetCS = i.LeftHandIkTarget.ToUeIkTarget(), t.RightHandIKTargetCS = i.RightHandIkTarget.ToUeIkTarget(), t.RagQuitStateRef = i.RagQuitState, t.IsDriver = i.IsDriver, t.IsOnVehicle = i.IsOnVehicle, t.IsOnVehicleWithOther = i.IsOnVehicleWithOther, t.VehicleType = i.VehicleType, t.IsLeavingVehicle = i.IsLeavingVehicle)
     }
     GetAnimInstance() {
         if (this.ActorComp?.IsChangingMeshAnim) {
@@ -613,15 +617,15 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
     GetSightCameraData() {
         return this.iym
     }
-    jvC() {
-        this.VvC = !0;
+    AbC() {
+        this.wbC = !0;
         var t = UE.KismetSystemLibrary.GetPathName(this.MainAnimInstance?.GetClass()),
             t = t.substr(0, t.length - 2);
-        t && (t = AbpExtendConfigCsvByAbp_1.configAbpExtendConfigCsvByAbp.GetConfigList(t))?.length && (this.HvC = t[0])
+        t && (t = AbpExtendConfigCsvByAbp_1.configAbpExtendConfigCsvByAbp.GetConfigList(t))?.length && (this.PbC = t[0])
     }
     GetExtendConfig() {
-        return this.VvC || this.jvC(), this.HvC
+        return this.wbC || this.AbC(), this.PbC
     }
 };
-CharacterAnimationComponent.CameraPosition = new UE.FName("CameraPosition"), CharacterAnimationComponent.HitCase = new UE.FName("HitCase"), CharacterAnimationComponent.ebc = new UE.FName("DD_Bip001Pelvis"), __decorate([CombatMessage_1.CombatNet.Listen("YFn", !0)], CharacterAnimationComponent, "BoneVisibleChangeNotify", null), CharacterAnimationComponent = CharacterAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(188)], CharacterAnimationComponent), exports.CharacterAnimationComponent = CharacterAnimationComponent;
+CharacterAnimationComponent.CameraPosition = new UE.FName("CameraPosition"), CharacterAnimationComponent.HitCase = new UE.FName("HitCase"), CharacterAnimationComponent.ebc = new UE.FName("DD_Bip001Pelvis"), __decorate([CombatMessage_1.CombatNet.Listen("YFn", !0)], CharacterAnimationComponent, "BoneVisibleChangeNotify", null), CharacterAnimationComponent = CharacterAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(190)], CharacterAnimationComponent), exports.CharacterAnimationComponent = CharacterAnimationComponent;
 //# sourceMappingURL=CharacterAnimationComponent.js.map

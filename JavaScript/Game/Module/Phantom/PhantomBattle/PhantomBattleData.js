@@ -12,7 +12,7 @@ class PhantomBattleData extends PhantomDataBase_1.PhantomDataBase {
         super(...arguments), this.wTt = 0
     }
     SetData(e) {
-        this.wTt = e.b9n ?? 0, this.PhantomLevel = e.$ws ?? 0, this.ItemId = e.s5n ?? 0, this.PhantomExp = e.Hws ?? 0, this.PhantomMainProp = e.jws ?? [], this.PhantomSubProp = e.Wws ?? [], this.FetterGroupId = e.Kws ?? 0, this.FuncValue = e.Vws ?? 0, this.SetSkinId(e.Z7n ?? 0), this.SetIncId(this.wTt), this.UnAckSubProp = e.uNg ?? [], this.LockSubPropIndices = e.LSg ?? []
+        this.wTt = e.b9n ?? 0, this.PhantomLevel = e.$ws ?? 0, this.ItemId = e.s5n ?? 0, this.PhantomExp = e.Hws ?? 0, this.PhantomMainProp = e.jws ?? [], this.PhantomSubProp = e.Wws ?? [], this.FetterGroupId = e.Kws ?? 0, this.FuncValue = e.Vws ?? 0, this.SetSkinId(e.Z7n ?? 0), this.SetIncId(this.wTt), this.UnAckSubProp = e.bNg ?? [], this.LockSubPropIndices = e.LSg ?? []
     }
     GetUniqueId() {
         return this.wTt

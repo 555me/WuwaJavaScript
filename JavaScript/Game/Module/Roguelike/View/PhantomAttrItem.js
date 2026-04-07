@@ -8,9 +8,9 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
+    LguiUtil_1 = require("../../Util/LguiUtil"),
     RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
-    ElementItem_1 = require("./ElementItem"),
-    LguiUtil_1 = require("../../Util/LguiUtil");
+    ElementItem_1 = require("./ElementItem");
 class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.AffixEntry = void 0, this.Mli = void 0, this.rho = void 0, this.SPe = void 0, this.jli = () => {
@@ -57,7 +57,7 @@ class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = this.GetItem(6),
             r = this.GetItem(5).GetOwner().GetComponentByClass(UE.UISizeControlByOther.StaticClass()),
             s = (e ? t : i).GetOwner();
-        r.SetTargetActor(s), t.SetUIActive(e), i.SetUIActive(!e), void 0 === this.Mli && (this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.jli, void 0)), void 0 === this.rho && (this.rho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.jli, this.GetItem(2)?.GetOwner()))
+        r.SetTargetActor(s), t.SetUIActive(e), i.SetUIActive(!e), void 0 === this.Mli && (this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.jli, void 0)), void 0 === this.rho && (this.rho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.jli, this.GetItem(2).GetOwner()))
     }
     Hxt() {
         var e = this.AffixEntry.GetSortElementInfoArrayByCount();

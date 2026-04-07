@@ -49,7 +49,7 @@ class FlowActionSetEntityVisible extends FlowActionServerAction_1.FlowActionServ
         if (i) ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(o, !0, "FlowActionSetEntityVisible.OnEntityReady");
         else {
             var i = o.GetComponent(0).GetPbEntityInitData(),
-                l = o.GetComponent(144);
+                l = o.GetComponent(146);
             let e = !1;
             n && i && (n = (0, IComponent_1.getComponent)(i?.ComponentsData, "SceneItemLifeCycleComponent"), e = Boolean(l && n?.DestroyStageConfig.PerformDuration)), e ? (r.set(t, l.StateTagId), LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(t), l.HandleDestroyState()) : ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(o, !1, "FlowActionSetEntityVisible.OnEntityReady")
         }

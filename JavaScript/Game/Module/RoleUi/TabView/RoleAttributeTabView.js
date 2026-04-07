@@ -115,7 +115,9 @@ class RoleAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
             [22, UE.UIItem],
             [23, UE.UIItem],
             [24, UE.UISprite],
-            [25, UE.UIText]
+            [25, UE.UIText],
+            [26, UE.UITexture],
+            [27, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.DetailClick],
             [14, this.TeachClick],
@@ -159,9 +161,9 @@ class RoleAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
     $do() {
         this.SetRoleLevelUpState();
         var e = this.RoleInstance.GetLevelData(),
-            t = (1 === this.Ndo || 0 === this.Ndo ? this.GetText(2).SetText("") : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "RoleExp", e.GetExp(), e.GetCurrentMaxExp()), 1 === this.Ndo || 0 === this.Ndo ? 1 : e.GetExpPercentage()),
+            t = (1 === this.Ndo || 0 === this.Ndo ? (this.GetText(2).SetText(""), this.GetItem(27).SetUIActive(!0)) : (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "RoleExp", e.GetExp(), e.GetCurrentMaxExp()), this.GetItem(27).SetUIActive(!1)), 1 === this.Ndo || 0 === this.Ndo ? 1 : e.GetExpPercentage()),
             t = (this.GetSprite(3).SetFillAmount(t), this.GetText(6));
-        LguiUtil_1.LguiUtil.SetLocalText(t, "RoleMaxLevel02", e.GetCurrentMaxLevel())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Level_Text_New_Suffix", e.GetCurrentMaxLevel())
     }
     Ydo() {
         var e = this.RoleInstance.GetLevelData(),
@@ -182,7 +184,7 @@ class RoleAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
             r[e] = n
         }
         this.$be.RefreshByData(r);
-        e = 0 === this.Ndo ? e.GetRoleMaxLevel() : e.GetLevel(), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(7), "CommonLevel", e), e = this.RoleInstance.GetElementInfo(), this.SetElementIcon(e.Icon, this.GetTexture(9), this.RoleInstance.GetRoleConfig().ElementId, "RoleRootView"), e = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfoLocalName(e.Name);
+        e = 0 === this.Ndo ? e.GetRoleMaxLevel() : e.GetLevel(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "Level_Text_New", e), e = this.RoleInstance.GetElementInfo(), this.SetElementIcon(e.Icon, this.GetTexture(9), this.RoleInstance.GetRoleConfig().ElementId, "RoleRootView"), this.SetElementIcon(e.Icon, this.GetTexture(26), this.RoleInstance.GetRoleConfig().ElementId, "RoleRootView"), e = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfoLocalName(e.Name);
         this.GetText(8).SetText(e)
     }
     Jdo() {

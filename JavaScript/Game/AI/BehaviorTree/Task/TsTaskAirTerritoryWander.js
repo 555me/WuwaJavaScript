@@ -30,7 +30,7 @@ class TsTaskAirTerritoryWander extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(t, i) {
         this.InitTsVariables();
         var s = t.AiController;
-        s ? (this.ActorComp = s.CharActorComp, this.ActorComp?.Valid && (s = this.ActorComp.Entity, this.MoveComp = s.GetComponent(189), this.InitRangeEntity(s), this.RangeInfo) ? (this.CacheVector || (this.CacheVector = Vector_1.Vector.Create()), this.FindWanderLocation(), this.NavigationEndTime = Time_1.Time.WorldTime + NAVIGATION_END_TIME, this.ActorComp.Actor.CharacterMovement && (this.OldMovementMode = this.ActorComp.Actor.CharacterMovement.MovementMode)) : this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1))
+        s ? (this.ActorComp = s.CharActorComp, this.ActorComp?.Valid && (s = this.ActorComp.Entity, this.MoveComp = s.GetComponent(191), this.InitRangeEntity(s), this.RangeInfo) ? (this.CacheVector || (this.CacheVector = Vector_1.Vector.Create()), this.FindWanderLocation(), this.NavigationEndTime = Time_1.Time.WorldTime + NAVIGATION_END_TIME, this.ActorComp.Actor.CharacterMovement && (this.OldMovementMode = this.ActorComp.Actor.CharacterMovement.MovementMode)) : this.Finish(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1))
     }
     ReceiveTickAI(t, i, s) {
         t instanceof TsAiController_1.default && this.FoundPath && this.MoveComp?.CanMove() ? Time_1.Time.WorldTime > this.NavigationEndTime || (this.ActorComp?.Actor && this.ActorComp.Actor.KuroSetMovementMode({

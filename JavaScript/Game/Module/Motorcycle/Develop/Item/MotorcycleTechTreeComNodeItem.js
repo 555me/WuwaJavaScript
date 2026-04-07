@@ -5,10 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
+    GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
     MotorcycleTechTreeLevelItem_1 = require("./MotorcycleTechTreeLevelItem");
-class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
+class MotorcycleTechTreeComNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
             this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
@@ -34,34 +34,34 @@ class MotorcycleTechTreeComNodeItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.GLl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.j1a)
     }
-    async RefreshNodeAsync() {
-        await this.RefreshNodeAsyncByData(this.Node)
+    Refresh(e, t, r) {
+        this.RefreshNodeAsyncByData(e)
     }
     async RefreshNodeAsyncByData(e) {
         if (e) {
             this.Node = e;
             var t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(e.NodeId),
-                i = e.Status,
-                s = -1 === i,
-                r = 1 === i,
-                i = 0 === i,
-                a = ModelManager_1.ModelManager.MotorcycleDevelopModel.IsPreNodeActivated(e),
-                o = this.GetItem(8),
+                r = e.Status,
+                i = -1 === r,
+                s = 1 === r,
+                r = 0 === r,
+                o = ModelManager_1.ModelManager.MotorcycleDevelopModel.IsPreNodeActivated(e),
+                a = this.GetItem(8),
                 h = this.GetSprite(9),
-                n = this.GetTexture(2),
-                c = this.GetItem(6),
-                s = (o.SetUIActive(!1), h.SetUIActive(!1), n.SetChangeColor(!1, n.changeColor), c.SetUIActive(!1), this.GetItem(10).SetUIActive(s), this.GetItem(5).SetUIActive(s), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
-                l = (i ? (o.SetUIActive(!0), h.SetUIActive(!1), c.SetUIActive(a && s)) : r && (i = e.NodeLevel >= t.TechLv.length, o.SetUIActive(!0), h.SetUIActive(!0), n.SetChangeColor(!0, n.changeColor), c.SetUIActive(!i && s)), e.NodeLevel),
+                c = this.GetTexture(2),
+                n = this.GetItem(6),
+                i = (a.SetUIActive(!1), h.SetUIActive(!1), c.SetChangeColor(!1, c.changeColor), n.SetUIActive(!1), this.GetItem(10).SetUIActive(i), this.GetItem(5).SetUIActive(i), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
+                l = (r ? (a.SetUIActive(!0), h.SetUIActive(!1), n.SetUIActive(o && i)) : s && (r = e.NodeLevel >= t.TechLv.length, a.SetUIActive(!0), h.SetUIActive(!0), c.SetChangeColor(!0, c.changeColor), n.SetUIActive(!r && i)), e.NodeLevel),
                 M = [];
             for (let e = 0; e < t.TechLv.length; e++) {
-                var u = {
+                var d = {
                     TargetLevel: e + 1,
                     CurLevel: l
                 };
-                M.push(u)
+                M.push(d)
             }
-            a = [this.SetTextureAsync(t.Icon, this.GetTexture(2)), this.SetTextureAsync(t.Icon, this.GetTexture(4)), this.GLl.RefreshByDataAsync(M)];
-            await Promise.all(a)
+            o = [this.SetTextureAsync(t.Icon, this.GetTexture(2)), this.SetTextureAsync(t.Icon, this.GetTexture(4)), this.GLl.RefreshByDataAsync(M)];
+            await Promise.all(o)
         }
     }
     SelectNode() {

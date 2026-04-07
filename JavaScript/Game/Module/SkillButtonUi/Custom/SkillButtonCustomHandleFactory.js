@@ -28,6 +28,7 @@ class SkillButtonCustomHandleFactory {
     [2, SkillButtonCustomHandle_1.SkillButtonCustomHandleHackFollowAttach],
     [3, SkillButtonCustomHandle_1.SkillButtonCustomHandleZanNiUltimate],
     [4, SkillButtonCustomHandle_1.SkillButtonCustomHandleAimisiMobileUpDown],
-    [5, SkillButtonCustomHandle_1.SkillButtonCustomHandleDotIndicator]
+    [5, SkillButtonCustomHandle_1.SkillButtonCustomHandleDotIndicator],
+    [6, SkillButtonCustomHandle_1.SkillButtonCustomHandleSharedHoldRingFx]
 ]);
 //# sourceMappingURL=SkillButtonCustomHandleFactory.js.map

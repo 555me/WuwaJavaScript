@@ -127,6 +127,10 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase {
     GetRoleIdList() {
         return this.Vlo.map(e => e.GetDataId())
     }
+    RefreshRole(i) {
+        var e, t = this.Vlo.findIndex(e => e.GetDataId() === i);
+        t < 0 || (e = this.Flo.GetScrollItemByIndex(t)) && e.Refresh(this.Vlo[t], !1, t)
+    }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var i = (this.Ivt?.GetTabItemByIndex(1))?.GetRootItem();
         return i ? [i, i] : void 0

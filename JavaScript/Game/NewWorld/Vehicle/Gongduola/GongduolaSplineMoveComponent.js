@@ -28,7 +28,7 @@ let GongduolaSplineMoveComponent = class GongduolaSplineMoveComponent extends Ve
             i = e.EdgeLimitCurve.GetCurrentValue(Math.abs(this.TmpVector.Y) / e.MaxOffsetDist);
         let o = -e.InputLimitAngle,
             s = e.InputLimitAngle;
-        this.TmpVector.Y < 0 ? o *= 1 - i : s *= 1 - i, this.TmpVector1.DeepCopy(t), this.ConvertToTriangleInput(this.TmpVector1), this.TmpVector1.X = 1, this.AdjustInputForValid(this.TmpVector1, this.TmpVector.Y, this.TmpRotator.Yaw, o, s), this.ConvertToCircleInput(this.TmpVector1), this.CharActorComp?.SetInputDirect(this.TmpVector1)
+        this.TmpVector.Y < 0 ? o *= 1 - i : s *= 1 - i, this.TmpVector1.DeepCopy(t), this.ConvertToTriangleInput(this.TmpVector1), this.TmpVector1.X = 1, this.AdjustInputForValid(this.TmpVector1, this.TmpVector.Y, this.TmpRotator.Yaw, o, s), this.ConvertToCircleInput(this.TmpVector1), this.VehicleActorComp?.SetInputDirect(this.TmpVector1)
     }
     ConvertToTriangleInput(t) {
         var e = t.GetAbsMax();
@@ -49,12 +49,12 @@ let GongduolaSplineMoveComponent = class GongduolaSplineMoveComponent extends Ve
     }
     ApplySplineMoveDaConfig() {
         var t;
-        this.ExtraMoveParams && (t = this.Entity.GetComponent(261))?.Config instanceof GongduolaConfig_1.GongduolaConfig && (t.Config.BaseMaxSpeed = this.ExtraMoveParams.ForwardSpeed, t.Config.BaseMaxAcceleration = this.ExtraMoveParams.ForwardAcceleration, t.RefreshMoveConfigFromVehicleConfig(), t.SetEnableInputSprint(!this.ExtraMoveParams.DisableSprint))
+        this.ExtraMoveParams && (t = this.Entity.GetComponent(263))?.Config instanceof GongduolaConfig_1.GongduolaConfig && (t.Config.BaseMaxSpeed = this.ExtraMoveParams.ForwardSpeed, t.Config.BaseMaxAcceleration = this.ExtraMoveParams.ForwardAcceleration, t.RefreshMoveConfigFromVehicleConfig(), t.SetEnableInputSprint(!this.ExtraMoveParams.DisableSprint))
     }
     ResetSplineMoveDaConfig() {
-        var t = this.Entity.GetComponent(261);
+        var t = this.Entity.GetComponent(263);
         t?.ResetVehicleConfig(!0), t?.SetEnableInputSprint(!0)
     }
 };
-GongduolaSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(120)], GongduolaSplineMoveComponent), exports.GongduolaSplineMoveComponent = GongduolaSplineMoveComponent;
+GongduolaSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(122)], GongduolaSplineMoveComponent), exports.GongduolaSplineMoveComponent = GongduolaSplineMoveComponent;
 //# sourceMappingURL=GongduolaSplineMoveComponent.js.map

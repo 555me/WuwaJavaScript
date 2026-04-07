@@ -54,6 +54,10 @@ class PayShopModel extends ModelBase_1.ModelBase {
             o ? o.Phrase(a) : ((o = new PayShopRecommendData_1.PayShopRecommendData).Phrase(a), this.g2d.set(t, o))
         }
     }
+    CheckRecommendHasBought(e, t) {
+        if (1 !== e && (2 === e || 4 === e)) return !!t && (ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(t)?.IsSoldOut() ?? !1);
+        return !1
+    }
     SetPayShopTabData(e) {
         if (0 !== e.length) {
             this.f2d = [];

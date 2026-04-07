@@ -18,6 +18,7 @@ const puerts_1 = require("puerts"),
     CharacterNameDefines_1 = require("../../NewWorld/Character/Common/CharacterNameDefines"),
     UiLayer_1 = require("../../Ui/UiLayer"),
     EffectUtil_1 = require("../../Utils/EffectUtil"),
+    RoleUtils_1 = require("../RoleUi/RoleUtils"),
     WorldMapUtil_1 = require("../WorldMap/WorldMapUtil");
 class UiModelUtil {
     static PlayEffectOnRootByPath(e, t) {
@@ -66,7 +67,7 @@ class UiModelUtil {
         e.CheckGetComponent(1)?.SetTransformByTag("MonsterCase")
     }
     static SelectDangoActor(e, t) {
-        e.Model.CheckGetComponent(32)?.ReplaceSelectMaterial(t)
+        e.Model.CheckGetComponent(33)?.ReplaceSelectMaterial(t)
     }
     static DangoFadeIn(e, t = "RoleFadeInCurve", r) {
         var e = e.Model.CheckGetComponent(8),
@@ -140,6 +141,15 @@ class UiModelUtil {
     }
     static IsSkeletalObserver(e) {
         return e.IsA(UE.TsSkeletalObserver_C.StaticClass())
+    }
+    static GetSkinWearingOrnamentModelIds(e, t) {
+        if (!(void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e))) return [];
+        e = ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllWearingOrnaments(t);
+        if (0 === e.length) return [];
+        const r = [];
+        return e.forEach(e => {
+            r.push(RoleUtils_1.RoleUtils.GetSkinOrnamentModelId(t, e))
+        }), r
     }
 }
 exports.UiModelUtil = UiModelUtil;

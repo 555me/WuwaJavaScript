@@ -10,7 +10,7 @@ const UE = require("ue"),
     TotalTopUpDefine_1 = require("../../TotalTopUpDefine");
 class TotalTopUpPickRoleRolePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.$hu = new Map, this.mWt = void 0, this.ko_ = 0, this.g7g = void 0
+        super(...arguments), this.$hu = new Map, this.mWt = void 0, this.ko_ = 0, this.j7g = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,14 +27,14 @@ class TotalTopUpPickRoleRolePanel extends UiPanelBase_1.UiPanelBase {
         var e = [],
             i = (this.mWt = new RoleDescribeComponent_1.RoleDescribeComponent, this.mWt.CreateByActorAsync(this.GetItem(1).GetOwner()));
         e.push(i), await Promise.all(e), this.mWt?.SetUiActive(!0), this.mWt?.SetLookBtnActive(!0), this.mWt && (this.mWt.OnClickLookCallback = () => {
-            this.g7g?.()
+            this.j7g?.()
         })
     }
     Refresh(e) {
         var i;
-        e.CurrentRoleId <= 0 || (this.ko_ = e.CurrentRoleId, this.g7g = e.PreviewAllRoles, this.ckg(e.CurrentRoleId), this.mWt?.Update(e.CurrentRoleId), i = e.CurrentRoleChainNum, this.GetItem(6)?.SetUIActive(!e.CurrentRoleOwned), this.GetItem(2)?.SetUIActive(e.CurrentRoleOwned), this.bFg(e.CurrentIsFullChain), this.GetText(5)?.SetText(i.toString()))
+        e.CurrentRoleId <= 0 || (this.ko_ = e.CurrentRoleId, this.j7g = e.PreviewAllRoles, this.dkg(e.CurrentRoleId), this.mWt?.Update(e.CurrentRoleId), i = e.CurrentRoleChainNum, this.GetItem(6)?.SetUIActive(!e.CurrentRoleOwned), this.GetItem(2)?.SetUIActive(e.CurrentRoleOwned), this.NFg(e.CurrentIsFullChain), this.GetText(5)?.SetText(i.toString()))
     }
-    async ckg(e) {
+    async dkg(e) {
         const i = this.$hu.get(e);
         if (!i) {
             var o = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRoleViewConfigByRoleIdOrItemId(e);
@@ -45,15 +45,15 @@ class TotalTopUpPickRoleRolePanel extends UiPanelBase_1.UiPanelBase {
             const i = new SpineRoleGachaPoolItem_1.SpineRoleGachaPoolItem(4);
             await i.CreateByResourceIdAsync(o, this.GetItem(0)), i.SetUiActive(!0), i.SetDescUiActive(!1), this.$hu.set(e, i)
         }
-        this.dkg(this.ko_)
+        this.mkg(this.ko_)
     }
-    dkg(o) {
+    mkg(o) {
         this.$hu.forEach((e, i) => {
             i = i === o;
             e.SetUiActive(i), i && e.RefreshAnimation()
         })
     }
-    bFg(e) {
+    NFg(e) {
         var i = this.GetText(3),
             i = (i?.SetChangeColor(e, i.changeColor), this.GetSprite(4)),
             i = (i?.SetChangeColor(e, i.changeColor), this.GetText(5));

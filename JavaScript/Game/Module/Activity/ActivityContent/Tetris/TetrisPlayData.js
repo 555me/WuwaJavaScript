@@ -67,18 +67,18 @@ class TetrisBoardData {
 exports.TetrisBoardData = TetrisBoardData;
 class TetrisScoreData {
     constructor() {
-        this.HFe = 0, this.cZg = -999, this.dZg = 0, this.PSC = 0
+        this.HFe = 0, this.RZg = -999, this.bZg = 0, this.PUC = 0
     }
     Reset() {
-        this.HFe = 0, this.cZg = -999, this.dZg = 0, this.PSC = 0
+        this.HFe = 0, this.RZg = -999, this.bZg = 0, this.PUC = 0
     }
     Calculate(t, e, s) {
-        if (t <= 0) return 2 <= s - this.cZg && (this.dZg = 0), 0;
+        if (t <= 0) return 2 <= s - this.RZg && (this.bZg = 0), 0;
         var r = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("BasicScore").BasicScore;
         if (t > r.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "消除行数没有对应的分数", ["行数", t]), 0;
         let i = r[t - 1];
-        e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear").AllClear), s - this.cZg < 2 ? this.dZg++ : this.dZg = 1, this.dZg = Math.min(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation.length, this.dZg), this.dZg > this.PSC && (this.PSC = this.dZg);
-        r = 100 + ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation[this.dZg - 1], i = Math.floor(i * r / 100), this.cZg = s, t = this.HFe;
+        e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear").AllClear), s - this.RZg < 2 ? this.bZg++ : this.bZg = 1, this.bZg = Math.min(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation.length, this.bZg), this.bZg > this.PUC && (this.PUC = this.bZg);
+        r = 100 + ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation[this.bZg - 1], i = Math.floor(i * r / 100), this.RZg = s, t = this.HFe;
         return this.HFe = Math.min(this.HFe + i, TetrisScoreData.xte), this.HFe - t
     }
     GetScore() {
@@ -88,67 +88,67 @@ class TetrisScoreData {
         this.HFe = Math.min(this.HFe + t, TetrisScoreData.xte)
     }
     GetComboCount() {
-        return this.dZg
+        return this.bZg
     }
     SetComboCount(t, e) {
-        this.dZg = t, this.cZg = e, this.dZg > this.PSC && (this.PSC = this.dZg)
+        this.bZg = t, this.RZg = e, this.bZg > this.PUC && (this.PUC = this.bZg)
     }
     GetMaxComboCount() {
-        return this.PSC
+        return this.PUC
     }
     CreateSnapshot() {
         return {
             CurrentScore: this.HFe,
-            LastClearTurn: this.cZg,
-            ComboCount: this.dZg,
-            MaxComboCount: this.PSC
+            LastClearTurn: this.RZg,
+            ComboCount: this.bZg,
+            MaxComboCount: this.PUC
         }
     }
     RestoreFromSnapshot(t) {
-        this.HFe = Math.min(t.CurrentScore, TetrisScoreData.xte), this.cZg = t.LastClearTurn, this.dZg = t.ComboCount, this.PSC = t.MaxComboCount
+        this.HFe = Math.min(t.CurrentScore, TetrisScoreData.xte), this.RZg = t.LastClearTurn, this.bZg = t.ComboCount, this.PUC = t.MaxComboCount
     }
 }(exports.TetrisScoreData = TetrisScoreData).xte = 999999;
 class TetrisGemData {
     constructor() {
-        this.mZg = new Map, this.fZg = [], this.gZg = new Map
+        this.LZg = new Map, this.wZg = [], this.PZg = new Map
     }
     Reset() {
-        this.mZg.clear(), this.gZg.clear(), this.fZg = []
+        this.LZg.clear(), this.PZg.clear(), this.wZg = []
     }
     get CurrentGemBag() {
-        return this.fZg
+        return this.wZg
     }
     set CurrentGemBag(t) {
-        this.fZg = t
+        this.wZg = t
     }
     GetCurrentGem() {
-        return this.mZg
+        return this.LZg
     }
     GetSpawnCount(t) {
-        return this.gZg.get(t) ?? 0
+        return this.PZg.get(t) ?? 0
     }
     SetSpawnCount(t, e) {
-        this.gZg.set(t, e)
+        this.PZg.set(t, e)
     }
     AddGem(t, e) {
-        var s = this.mZg.get(t) ?? 0;
-        this.mZg.set(t, s + 1)
+        var s = this.LZg.get(t) ?? 0;
+        this.LZg.set(t, s + 1)
     }
     GetGem(t) {
-        return this.mZg.get(t) ?? 0
+        return this.LZg.get(t) ?? 0
     }
     CreateSnapshot() {
         return {
-            CollectedGems: new Map(this.mZg),
-            CurrentGemBag: [...this.fZg],
-            SpawnCounts: new Map(this.gZg)
+            CollectedGems: new Map(this.LZg),
+            CurrentGemBag: [...this.wZg],
+            SpawnCounts: new Map(this.PZg)
         }
     }
     RestoreFromSnapshot(t) {
-        this.mZg.clear();
-        for (var [e, s] of t.CollectedGems) this.mZg.set(e, s);
-        this.fZg = [...t.CurrentGemBag], this.gZg.clear();
-        for (var [r, i] of t.SpawnCounts) this.gZg.set(r, i)
+        this.LZg.clear();
+        for (var [e, s] of t.CollectedGems) this.LZg.set(e, s);
+        this.wZg = [...t.CurrentGemBag], this.PZg.clear();
+        for (var [r, i] of t.SpawnCounts) this.PZg.set(r, i)
     }
 }
 exports.TetrisGemData = TetrisGemData;

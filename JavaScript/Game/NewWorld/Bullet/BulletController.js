@@ -31,9 +31,7 @@ const UE = require("ue"),
     StatDefine_1 = require("../../Common/StatDefine"),
     TimeUtil_1 = require("../../Common/TimeUtil"),
     Global_1 = require("../../Global"),
-    GlobalData_1 = require("../../GlobalData"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     CombatMessage_1 = require("../../Module/CombatMessage/CombatMessage"),
     CombatLog_1 = require("../../Utils/CombatLog"),
@@ -58,17 +56,17 @@ class BulletController extends ControllerBase_1.ControllerBase {
         }
     }
     static OnAfterTick(t) {
-        if (this.X9o && this.Q9o) {
+        if (ModelManager_1.ModelManager.BulletModel.ProcessKuroBulletPendingOperation(), this.X9o && this.Q9o) {
             this.Q9o.Pause();
             for (const e of this.X9o) e.OnAfterTick(t);
             this.Q9o.Resume(), this.Q9o.Run(t, !0), BulletPool_1.BulletPool.CheckAtFrameEnd()
         }
     }
     static OnClear() {
-        return this.Q9o.Clear(), this.aCe(), BulletPool_1.BulletPool.Clear(), this.X9o.length = 0, this.StopKuroBulletWorld(), !0
+        return this.Q9o.Clear(), this.aCe(), BulletPool_1.BulletPool.Clear(), !(this.X9o.length = 0)
     }
     static OnLeaveLevel() {
-        return BulletConfig_1.BulletConfig.ClearBulletDataCache(), ConfigManager_1.ConfigManager.BulletConfig.ClearPreload(), this.StopKuroBulletWorld(), !0
+        return BulletConfig_1.BulletConfig.ClearBulletDataCache(), ConfigManager_1.ConfigManager.BulletConfig.ClearPreload(), !0
     }
     static GetActionCenter() {
         return this.Q9o.GetActionCenter()
@@ -103,23 +101,23 @@ class BulletController extends ControllerBase_1.ControllerBase {
         Source: f = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource,
         LocationOffset: B,
         BeginRotatorOffset: c,
-        DtType: C = -1,
-        CreateOnAuthority: d = !0,
+        DtType: d = -1,
+        CreateOnAuthority: C = !0,
         BattleContext: M = void 0,
         ParentIds: g = void 0
     } = {}, h = void 0, m = 0) {
         if (ModelManager_1.ModelManager.GameModeModel.WorldDone) {
             if (BulletController.x7c(e), t || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "创建子弹时Owner为空", ["rowName", e]), h || (0, CharacterBuffIds_1.checkBulletInSpecialList)(e)) {
                 var S = t instanceof Entity_1.Entity ? t : t.GetEntityNoBlueprint(),
-                    v = (BulletController.$9o.Start(), ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(S, e, !0, C));
+                    v = (BulletController.$9o.Start(), ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(S, e, !0, d));
                 if (BulletController.$9o.Stop(), v) {
                     if (1 === m && v.Base.DestroyOnSkillEnd) {
-                        var y = S.GetComponent(42);
+                        var y = S.GetComponent(44);
                         if (!y?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "勾选了技能结束是否销毁子弹, 技能组件不存在", ["bulletRowName", e], ["SkillId", r]), void BulletController.U7c(e);
                         if (!y.GetSkill(r)?.Active) return void BulletController.U7c(e)
                     }
                     y = BulletController.sNn(i, v);
-                    if (!d || 1 !== y || BulletController.HasAuthority(t)) return i = this.Y9o(S, v, e, a, n), d = this.J9o(S, v, e, a, n), t = this.aNn(S, v, e, a, n), a = this.CreateBullet(S, e, l, {
+                    if (!C || 1 !== y || BulletController.HasAuthority(t)) return i = this.Y9o(S, v, e, a, n), C = this.J9o(S, v, e, a, n), t = this.aNn(S, v, e, a, n), a = this.CreateBullet(S, e, l, {
                         SkillId: r,
                         SkillContextId: o,
                         SyncType: y,
@@ -127,13 +125,13 @@ class BulletController extends ControllerBase_1.ControllerBase {
                         BulletData: v,
                         TargetId: i,
                         BaseTransformId: t,
-                        BaseVelocityId: d,
+                        BaseVelocityId: C,
                         Size: u,
                         InitTargetLocation: _,
                         Source: f,
                         LocationOffset: B,
                         BeginRotatorOffset: c,
-                        DtType: C,
+                        DtType: d,
                         BattleContext: M,
                         ParentIds: g
                     }, h, m), BulletController.U7c(e), a;
@@ -151,7 +149,7 @@ class BulletController extends ControllerBase_1.ControllerBase {
         if (8 === i) return o;
         if (10 === i || 11 === i) return r = parseInt(e.Base.BlackboardKey), this.Z9o(t, r, l);
         if (4 === i) {
-            o = t.GetComponent(34)?.GetCurrentTarget();
+            o = t.GetComponent(36)?.GetCurrentTarget();
             if (o?.Valid) return o.Id
         } else if (9 === i) return this.hNn();
         return 0
@@ -174,12 +172,12 @@ class BulletController extends ControllerBase_1.ControllerBase {
         var t = t.GetEntityNoBlueprint()?.Id ?? 0,
             t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t),
             l = new Protocol_1.Aki.Protocol.Gzn;
-        return l.VVn = 0, l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(24325, Protocol_1.Aki.Protocol.Gzn.create(l), () => {}), 0
+        return l.VVn = 0, l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(23035, Protocol_1.Aki.Protocol.Gzn.create(l), () => {}), 0
     }
     static Y9o(t, e, l, r, o) {
         var i = e.Move.TrackTarget;
         if (4 === i || 3 === i) {
-            var a = t.GetComponent(34)?.GetCurrentTarget();
+            var a = t.GetComponent(36)?.GetCurrentTarget();
             if (a?.Valid) return a.Id
         } else {
             if (5 === i) return ModelManager_1.ModelManager.BulletModel.GetEntityIdByCustomKey(t.Id, e.Move.TrackTargetBlackboardKey, l);
@@ -205,17 +203,17 @@ class BulletController extends ControllerBase_1.ControllerBase {
         return 0
     }
     static z9o(t, e) {
-        var l, t = t.GetComponent(42)?.SkillTarget;
+        var l, t = t.GetComponent(44)?.SkillTarget;
         return BulletConstant_1.BulletConstant.OpenCreateLog && (l = t?.Entity?.GetComponent(1)?.Owner?.GetName(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "获取技能目标", ["BulletId", e], ["Target", l ?? StringUtils_1.NONE_STRING]), t?.Valid ? t.Id : 0
     }
     static hNn() {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(34)?.GetCurrentTarget();
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(36)?.GetCurrentTarget();
         return t?.Valid ? t.Id : 0
     }
     static J9o(t, e, l, r, o) {
         var i = e.Move.InitVelocityDirStandard;
         if (5 === i) {
-            var a = t.GetComponent(34)?.GetCurrentTarget();
+            var a = t.GetComponent(36)?.GetCurrentTarget();
             if (a?.Valid) return a.Id
         } else {
             if (6 === i) return ModelManager_1.ModelManager.BulletModel.GetEntityIdByCustomKey(t.Id, e.Move.TrackTargetBlackboardKey, l);
@@ -239,8 +237,8 @@ class BulletController extends ControllerBase_1.ControllerBase {
         Size: f,
         InitTargetLocation: B,
         Source: c = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource,
-        LocationOffset: C,
-        BeginRotatorOffset: d,
+        LocationOffset: d,
+        BeginRotatorOffset: C,
         DtType: M = -1,
         RandomPosOffset: g = void 0,
         RandomInitSpeedOffset: h = void 0,
@@ -248,7 +246,7 @@ class BulletController extends ControllerBase_1.ControllerBase {
         ParentIds: S = void 0
     } = {}, v = void 0, y = 0) {
         var I = 2 === i,
-            t = ModelManager_1.ModelManager.BulletModel.CreateBullet(t, e, l, B, r, a, I, s, u, _, f, n, i, v, o, c, C, d, M, g, h, m, S, y);
+            t = ModelManager_1.ModelManager.BulletModel.CreateBullet(t, e, l, B, r, a, I, s, u, _, f, n, i, v, o, c, d, C, M, g, h, m, S, y);
         if (t?.Valid) return t
     }
     static DestroyBullet(t, e, l = 0, r = !1) {
@@ -385,18 +383,17 @@ class BulletController extends ControllerBase_1.ControllerBase {
         t = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo();
         t && (t.LiveTimeRatio = e)
     }
-    static StartKuroBulletWorld() {
-        var t;
-        this.KuroBulletWorld || (t = UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroBulletSubsystem.StaticClass()), this.KuroBulletWorld = t.GetBulletWorld(), this.KuroBulletWorld || (this.KuroBulletWorld = t.CreateWorld()), this.KuroBulletWorld && (this.KuroBulletWorld.ForceUpdateOverlap = !0, this.KuroBulletWorld.OnBulletModifyBuff.Add(BulletController.qAd)))
-    }
-    static StopKuroBulletWorld() {
-        this.KuroBulletWorld && (this.KuroBulletWorld.OnBulletModifyBuff.Clear(), UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroBulletSubsystem.StaticClass()).DestroyWorld(), this.KuroBulletWorld = void 0)
-    }
-    static SpawnPattern(t, e) {
-        return ModelManager_1.ModelManager.BulletModel.SpawnPattern(t, e)
+    static SpawnPattern(t, e, l) {
+        return ModelManager_1.ModelManager.BulletModel.SpawnPattern(t, e, l)
     }
     static DestroyPatternById(t) {
         ModelManager_1.ModelManager.BulletModel.DestroyPatternById(t)
+    }
+    static ProcessKuroBulletOperationList() {
+        ModelManager_1.ModelManager.BulletModel.ProcessKuroBulletOperationList()
+    }
+    static ProcessKuroBulletOperation(t) {
+        ModelManager_1.ModelManager.BulletModel.ProcessKuroBulletOperation(t)
     }
 }
 BulletController.X9o = [], BulletController.Q9o = void 0, BulletController.i7o = new Map, BulletController.o7o = new Map, BulletController.r7o = new Map, BulletController.n7o = new Map, BulletController.s7o = new Map, BulletController.bJe = (t, e) => {
@@ -415,7 +412,5 @@ BulletController.X9o = [], BulletController.Q9o = void 0, BulletController.i7o =
         var t = e.GetBulletInfo();
         t.NeedDestroy || BulletStaticFunction_1.BulletStaticFunction.UpdateEffectQualityLevel(t)
     }
-}, BulletController.$9o = Stats_1.Stat.Create("BulletConfigGetData"), BulletController.Mme = Transform_1.Transform.Create(), BulletController.cie = Rotator_1.Rotator.Create(), BulletController.e7o = Quat_1.Quat.Create(), BulletController.KuroBulletWorld = void 0, BulletController.qAd = (t, e, l) => {
-    ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(t, l, Number(e))
-}, __decorate([CombatMessage_1.CombatNet.Listen("MFn", !0)], BulletController, "CreateBulletNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("SFn", !0)], BulletController, "DestroyBulletNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("FFn", !0)], BulletController, "ModifyBulletParamsNotify", null), exports.BulletController = BulletController;
+}, BulletController.$9o = Stats_1.Stat.Create("BulletConfigGetData"), BulletController.Mme = Transform_1.Transform.Create(), BulletController.cie = Rotator_1.Rotator.Create(), BulletController.e7o = Quat_1.Quat.Create(), __decorate([CombatMessage_1.CombatNet.Listen("MFn", !0)], BulletController, "CreateBulletNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("SFn", !0)], BulletController, "DestroyBulletNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("FFn", !0)], BulletController, "ModifyBulletParamsNotify", null), exports.BulletController = BulletController;
 //# sourceMappingURL=BulletController.js.map

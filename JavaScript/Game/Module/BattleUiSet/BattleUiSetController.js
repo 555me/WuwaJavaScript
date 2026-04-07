@@ -16,14 +16,14 @@ class BattleUiSetController extends UiControllerBase_1.UiControllerBase {
         return !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(25960, BattleUiSetController.lgt)
+        Net_1.Net.Register(22797, BattleUiSetController.lgt)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(25960)
+        Net_1.Net.UnRegister(22797)
     }
     static MobileButtonSettingUpdateRequest(e) {
         var t = new Protocol_1.Aki.Protocol.Bms;
-        t.v8n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 17, "MobileButtonSettingUpdateRequest 客户端请求移动端键位设置", ["request", t]), Net_1.Net.Call(24476, Protocol_1.Aki.Protocol.Bms.create(t), this._gt)
+        t.v8n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 17, "MobileButtonSettingUpdateRequest 客户端请求移动端键位设置", ["request", t]), Net_1.Net.Call(20477, Protocol_1.Aki.Protocol.Bms.create(t), this._gt)
     }
 }(exports.BattleUiSetController = BattleUiSetController).lgt = e => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 17, "SettingNotify 通知移动端按键设置", ["notify", e]);
@@ -38,6 +38,6 @@ class BattleUiSetController extends UiControllerBase_1.UiControllerBase {
         }
     }
 }, BattleUiSetController._gt = e => {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 17, "MobileButtonSettingUpdateResponse 服务端返回移动端键位设置", ["response", e]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16840) : ModelManager_1.ModelManager.BattleUiModel?.PureModeData?.IsOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveButtonPureMode") : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveButton")
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 17, "MobileButtonSettingUpdateResponse 服务端返回移动端键位设置", ["response", e]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19527) : ModelManager_1.ModelManager.BattleUiModel?.PureModeData?.IsOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveButtonPureMode") : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveButton")
 };
 //# sourceMappingURL=BattleUiSetController.js.map

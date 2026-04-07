@@ -20,7 +20,7 @@ class SpecialEnergyBarMotorcycle extends SpecialEnergyBarBase_1.SpecialEnergyBar
         ]
     }
     InitMotorcycleData(t, e) {
-        this.sDe = t, this.Config = e, this.TagComponent = t.Entity.GetComponent(218), this.OnInitData(), this.PercentMachine.Init(0), this.InitKeyEnableTag()
+        this.sDe = t, this.Config = e, this.TagComponent = t.Entity.GetComponent(220), this.OnInitData(), this.PercentMachine.Init(0), this.InitKeyEnableTag()
     }
     async OnBeforeStartAsync() {
         var t = [];

@@ -15,12 +15,12 @@ class ModifyCd extends ExtraEffectBase_1.BuffEffect {
         this.SkillType = Number(e[1]), this.ModifyType = Number(e[2]), this.Voa = t.ExtraEffectGrowParameters1
     }
     OnCreated() {
-        var t = this.ExactOwnerEntity?.GetComponent(220);
+        var t = this.ExactOwnerEntity?.GetComponent(222);
         t && (this.ModifyValue = AbilityUtils_1.AbilityUtils.GetLevelValue(this.Voa, this.Level, 0), 1 === this.ModifyType && (this.ModifyValue *= CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND), t.UpdateModifyCdEffect(!0, this))
     }
     OnExecute() {}
     OnRemoved(t) {
-        var e = this.ExactOwnerEntity?.GetComponent(220);
+        var e = this.ExactOwnerEntity?.GetComponent(222);
         e && e.UpdateModifyCdEffect(!1, this)
     }
 }

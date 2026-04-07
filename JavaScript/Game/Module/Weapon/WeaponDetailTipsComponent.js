@@ -39,7 +39,10 @@ class WeaponDetailTipsComponent extends UiPanelBase_1.UiPanelBase {
             [9, UE.UIText],
             [10, UE.UIItem],
             [11, UE.UIItem],
-            [12, UE.UIItem]
+            [12, UE.UIItem],
+            [13, UE.UISprite],
+            [14, UE.UIItem],
+            [15, UE.UIText]
         ], this.BtnBindInfo = [
             [3, this.Eko]
         ]
@@ -64,23 +67,23 @@ class WeaponDetailTipsComponent extends UiPanelBase_1.UiPanelBase {
             e = this.WeaponData.GetLevel(),
             i = this.WeaponData.GetBreachLevel(),
             o = [];
-        for (const s of t) {
-            var a = s.PropId,
-                n = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(s.CurveId, a.Value, e, i),
-                a = {
-                    Id: a.Id,
-                    IsRatio: a.IsRatio,
-                    CurValue: n,
+        for (const n of t) {
+            var s = n.PropId,
+                a = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(n.CurveId, s.Value, e, i),
+                s = {
+                    Id: s.Id,
+                    IsRatio: s.IsRatio,
+                    CurValue: a,
                     BgActive: !0
                 };
-            o.push(a)
+            o.push(s)
         }
         this.AttributeLayout.RefreshByData(o)
     }
     jxt(e, i) {
         var o = new Array(i);
         for (let t = 0; t < i; ++t) {
-            var a = {
+            var s = {
                 StarOnActive: t < e,
                 StarOffActive: t >= e,
                 StarNextActive: !1,
@@ -88,14 +91,14 @@ class WeaponDetailTipsComponent extends UiPanelBase_1.UiPanelBase {
                 PlayLoopSequence: !1,
                 PlayActivateSequence: !1
             };
-            o[t] = a
+            o[t] = s
         }
         this.StarLayout.RefreshByData(o)
     }
     vWt(t) {
         for (const e of ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfList())
             if (t === e.Value) {
-                this.SetSpriteByPath(e.Icon, this.GetSprite(0), !1);
+                this.SetSpriteByPath(e.Icon, this.GetSprite(0), !1), this.SetSpriteByPath(e.Icon, this.GetSprite(13), !1);
                 break
             }
     }
@@ -103,15 +106,15 @@ class WeaponDetailTipsComponent extends UiPanelBase_1.UiPanelBase {
         var e = (this.WeaponData = t).GetWeaponConfig(),
             i = t.GetLevel(),
             o = t.GetBreachLevel(),
-            a = e.WeaponName,
-            n = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(e.BreachId),
-            s = t.GetBreachConfig(),
+            s = e.WeaponName,
+            a = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(e.BreachId),
+            n = t.GetBreachConfig(),
             r = t.GetResonanceLevel(),
-            i = (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "LevelRichText", i, s.LevelLimit), ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e.QualityId)),
-            s = UE.Color.FromHex(i.DropColor),
-            i = (this.GetText(1).SetColor(s), this.GetText(1).ShowTextNew(a), this.vWt(e.WeaponType), this.k1o(e), this.jxt(o, n), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "WeaponResonanceItemLevelText", r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e.BgDescription), ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(e.ResonId, r)),
-            a = (i ? (this.GetText(7).SetUIActive(!0), this.GetText(8).SetUIActive(!0), this.GetText(7).SetText(ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceDesc(i.Name)), s = ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(e, r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.Desc, ...s)) : (this.GetText(7).SetUIActive(!1), this.GetText(8).SetUIActive(!1)), t);
-        a instanceof WeaponInstance_1.WeaponInstance ? (this.Sko(!0), this.yko(!0), o = a.GetIncId(), this.ReplaceButtonItem.SetData(o), this.CultureButtonItem.SetData(o), this.UpdateWeaponLock(a.IsLock())) : (this.Sko(!1), this.yko(!1))
+            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Level_Text_New", i, n.LevelLimit), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "Level_Text_New_Suffix", n.LevelLimit.toString()), this.GetItem(14).SetUIActive(i >= n.LevelLimit), ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e.QualityId)),
+            n = UE.Color.FromHex(i.DropColor),
+            i = (this.GetText(1).SetColor(n), this.GetText(1).ShowTextNew(s), this.vWt(e.WeaponType), this.k1o(e), this.jxt(o, a), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "WeaponResonanceItemLevelText", r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e.BgDescription), ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(e.ResonId, r)),
+            s = (i ? (this.GetText(7).SetUIActive(!0), this.GetText(8).SetUIActive(!0), this.GetText(7).SetText(ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceDesc(i.Name)), n = ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(e, r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.Desc, ...n)) : (this.GetText(7).SetUIActive(!1), this.GetText(8).SetUIActive(!1)), t);
+        s instanceof WeaponInstance_1.WeaponInstance ? (this.Sko(!0), this.yko(!0), o = s.GetIncId(), this.ReplaceButtonItem.SetData(o), this.CultureButtonItem.SetData(o), this.UpdateWeaponLock(s.IsLock())) : (this.Sko(!1), this.yko(!1))
     }
     UpdateWeaponLock(t) {
         t = t ? 0 : 1;

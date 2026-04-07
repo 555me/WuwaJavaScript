@@ -22,7 +22,7 @@ const RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponen
 let CharacterCrowdAiComponent = class CharacterCrowdAiComponent extends BaseCrowdAiComponent_1.BaseCrowdAiComponent {
     constructor() {
         super(...arguments), this.ActorComp = void 0, this.CurRadius = CrowdAiController_1.DEFAULT_ROLE_BOID_MIN_RADIUS, this.MinRadius = CrowdAiController_1.DEFAULT_ROLE_BOID_MIN_RADIUS, this.MaxRadius = CrowdAiController_1.DEFAULT_ROLE_BOID_MAX_RADIUS, this.MaxRadiusChangeTime = CrowdAiController_1.DEFAULT_ROLE_BOID_CHANGE_TIME, this.OnChangeRole = (t, e) => {
-            t = t.Entity?.GetComponent(337), e = e?.Entity?.GetComponent(337);
+            t = t.Entity?.GetComponent(339), e = e?.Entity?.GetComponent(339);
             e && t && (t.CurRadius = e.CurRadius, t.MinRadius = e.MinRadius, t.MaxRadius = e.MaxRadius, t.MaxRadiusChangeTime = e.MaxRadiusChangeTime)
         }
     }
@@ -46,5 +46,5 @@ let CharacterCrowdAiComponent = class CharacterCrowdAiComponent extends BaseCrow
         this.BoidComponent && (MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.ActorComp.ActorLocationProxy), MathUtils_1.MathUtils.CommonTempVector.SubtractionEqual(this.ActorComp.LastActorLocation), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.SizeSquared() > t * t * STOP_MOVE_MAX_SPEED_SQUARED ? this.CurRadius = this.MinRadius : (e = (this.MaxRadius - this.MinRadius) / this.MaxRadiusChangeTime, this.CurRadius = Math.min(this.CurRadius + t * e, this.MaxRadius)), this.BoidComponent.Radius = this.CurRadius)
     }
 };
-CharacterCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(337)], CharacterCrowdAiComponent), exports.CharacterCrowdAiComponent = CharacterCrowdAiComponent;
+CharacterCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(339)], CharacterCrowdAiComponent), exports.CharacterCrowdAiComponent = CharacterCrowdAiComponent;
 //# sourceMappingURL=CharacterCrowdAiComponent.js.map

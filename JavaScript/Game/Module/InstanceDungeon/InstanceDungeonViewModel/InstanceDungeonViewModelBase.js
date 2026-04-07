@@ -17,16 +17,24 @@ class InstanceDungeonViewModelBase {
     }
     Jfc() {
         var e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(this.EntranceId).FlowId;
-        this.aH_ = InstanceDungeonMapDefine_1.instanceDungeonEntranceViewGetterDataMap[e]
+        this.aH_ = (0, InstanceDungeonMapDefine_1.getInstanceDungeonEntranceViewGetterDataMap)()[e]
     }
     RegisterView(e) {
         this.View = e
     }
+    async OnBeforeStartAsync() {}
+    OnBeforeHide() {}
+    OnBeforeDestroy() {}
     async RequestServerData() {
         await this.OnRequestServerData()
     }
     SortInstanceArray(e) {
         this.OnSortInstanceArray(e)
+    }
+    GetDiyInstanceDetectionDynamicData(e, t) {
+        return [
+            [], 0
+        ]
     }
     GetInstanceItemTextureBg(e) {
         return this.OnGetInstanceItemTextureBg(e)

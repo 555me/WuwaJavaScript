@@ -20,11 +20,11 @@ const UE = require("ue"),
     CANVAS_CLIP_FEATHER = 10;
 class GuideFocusItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, i) {
-        super(), this.Pzt = void 0, this.Owner = void 0, this.xzt = void 0, this.wzt = void 0, this.tYe = void 0, this.RectItem = void 0, this.Config = void 0, this.Bzt = !1, this.bzt = !1, this.qzt = !1, this.Gzt = void 0, this.Nzt = void 0, this.Ozt = void 0, this.Iwm = new UE.Vector2D(0, 0), this.Twm = new UE.Vector(0, 0, 0), this.fQg = !1, this.Fr = () => {
+        super(), this.Pzt = void 0, this.Owner = void 0, this.xzt = void 0, this.wzt = void 0, this.tYe = void 0, this.RectItem = void 0, this.Config = void 0, this.Bzt = !1, this.bzt = !1, this.qzt = !1, this.Gzt = void 0, this.Nzt = void 0, this.Ozt = void 0, this.Iwm = new UE.Vector2D(0, 0), this.Twm = new UE.Vector(0, 0, 0), this.eXg = !1, this.Fr = () => {
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick enter");
             var e = this.Nzt;
-            if (this.kzt(), this.fQg) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "引导框连点，不重复执行点击回调");
-            else if (this.fQg = !0, e?.IsInteractable() && this.xzt.bIsUIActive) {
+            if (this.kzt(), this.eXg) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "引导框连点，不重复执行点击回调");
+            else if (this.eXg = !0, e?.IsInteractable() && this.xzt.bIsUIActive) {
                 if (e.IsA(UE.UIExtendButtonComponent.StaticClass())) {
                     var t = e;
                     if (!t.OnClickCallBack.IsBound() && 0 < t.HelpGroupId) return GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonClick execute parent SetDelegateForHelpClick UIExtendButtonComponent"), void ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t.HelpGroupId)

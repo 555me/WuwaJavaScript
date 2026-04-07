@@ -26,7 +26,7 @@ class DrinksData {
             Ornament: 0
         };
         for (var [e] of this.SelectedEndMap) this.SelectedEndMap.set(e, !1);
-        this.FlavorValue = [0, 0, 0], i ? this.RequireId = i : (i = ConfigManager_1.ConfigManager.DrinksConfig.GetRequireListByRole(t), t = MathUtils_1.MathUtils.GetRandomItem([...i]), this.RequireId = t.Id), this.Data.RequireId = this.RequireId, this.jNg()
+        this.FlavorValue = [0, 0, 0], i ? this.RequireId = i : (i = ConfigManager_1.ConfigManager.DrinksConfig.GetRequireListByRole(t), t = MathUtils_1.MathUtils.GetRandomItem([...i]), this.RequireId = t.Id), this.Data.RequireId = this.RequireId, this.h3g()
     }
     GetCurData() {
         return this.Data
@@ -121,9 +121,9 @@ class DrinksData {
         }
     }
     GetDialogHintBubbleInfo() {
-        if (4 === this.CurStep) return this.jDg()
+        if (4 === this.CurStep) return this.HDg()
     }
-    jDg() {
+    HDg() {
         let t = "";
         for (const e of ConfigManager_1.ConfigManager.DrinksConfig.GetRequireList(this.RequireId).RoleLikeSetting) {
             var i = ConfigManager_1.ConfigManager.DrinksConfig.GetRoleLikeDrink(e);
@@ -137,11 +137,11 @@ class DrinksData {
     UpdateStepEnd(t, i) {
         this.SelectedEndMap.set(t, i)
     }
-    jNg() {
+    h3g() {
         this.RandomSort.length = 0, this.RandomSort = MathUtils_1.MathUtils.Shuffle([1, 2, 3])
     }
     Azf() {
-        0 === this.RandomSort.length && this.jNg();
+        0 === this.RandomSort.length && this.h3g();
         var t = this.RandomSort.shift();
         return String(t)
     }

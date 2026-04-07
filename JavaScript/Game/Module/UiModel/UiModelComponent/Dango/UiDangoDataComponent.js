@@ -23,5 +23,5 @@ let UiDangoDataComponent = class UiDangoDataComponent extends UiModelComponentBa
         return this.wpc
     }
 };
-UiDangoDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(27)], UiDangoDataComponent), exports.UiDangoDataComponent = UiDangoDataComponent;
+UiDangoDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(28)], UiDangoDataComponent), exports.UiDangoDataComponent = UiDangoDataComponent;
 //# sourceMappingURL=UiDangoDataComponent.js.map

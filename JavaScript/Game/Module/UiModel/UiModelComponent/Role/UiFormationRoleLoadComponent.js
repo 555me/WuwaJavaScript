@@ -23,10 +23,10 @@ const UE = require("ue"),
     UiModelLoadComponent_1 = require("../Common/UiModelLoadComponent");
 let UiFormationRoleLoadComponent = class UiFormationRoleLoadComponent extends UiModelLoadComponent_1.UiModelLoadComponent {
     constructor() {
-        super(...arguments), this.pBr = void 0
+        super(...arguments), this.pBr = void 0, this.K9C = void 0
     }
     OnInit() {
-        super.OnInit(), this.pBr = this.Owner.CheckGetComponent(14)
+        super.OnInit(), this.pBr = this.Owner.CheckGetComponent(13), this.K9C = this.Owner.CheckGetComponent(14)
     }
     OnEnd() {
         super.OnEnd()
@@ -41,7 +41,7 @@ let UiFormationRoleLoadComponent = class UiFormationRoleLoadComponent extends Ui
         return (this.pBr.RoleSkinId <= 0 ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.pBr.RoleConfigId) : ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.pBr.RoleSkinId).GetRoleSkinConfig()).UiScenePerformanceABP
     }
     GetStandAnimPath() {
-        var e = ConfigManager_1.ConfigManager.MotionConfig.GetPerformanceMotionConfigByPosition(this.pBr.RoleConfigId, this.pBr.Position);
+        var e = ConfigManager_1.ConfigManager.MotionConfig.GetPerformanceMotionConfigByPosition(this.pBr.RoleConfigId, this.K9C.Position);
         return e ? e.AniMontage : ""
     }
     LoadModel(l, e, h = 0) {

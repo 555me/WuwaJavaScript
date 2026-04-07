@@ -21,9 +21,9 @@ const UE = require("ue"),
     FlagChallengeStateItem_1 = require("./FlagChallengeStateItem");
 class FlagChallengeMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LOe = void 0, this.Pe = void 0, this.SUl = void 0, this.lqe = void 0, this.csC = void 0, this.dct = void 0, this.BsC = [], this.ksC = new Map, this.oMg = void 0, this.lKf = void 0, this.qsC = void 0, this.$pt = void 0, this.fsC = () => {
+        super(...arguments), this.LOe = void 0, this.Pe = void 0, this.SUl = void 0, this.lqe = void 0, this.xsC = void 0, this.dct = void 0, this.raC = [], this.oaC = new Map, this.oMg = void 0, this.lKf = void 0, this.naC = void 0, this.$pt = void 0, this.qsC = () => {
             ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeBuffView(this.LOe)
-        }, this.gsC = () => {
+        }, this.OsC = () => {
             ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeTaskView(this.LOe)
         }, this.Nvc = () => {
             var e = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(this.LOe, this.oMg),
@@ -32,19 +32,19 @@ class FlagChallengeMainView extends UiViewBase_1.UiViewBase {
         }, this._ti = () => {
             var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMainViewHelpId();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
-        }, this.GsC = () => {
-            ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeSelectRoleView(this.LOe, this.oMg, this.qsC)
+        }, this.aaC = () => {
+            ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeSelectRoleView(this.LOe, this.oMg, this.naC)
         }, this.c71 = () => {
             var e = new FlagChallengeLevelTabItem_1.FlagChallengeLevelTabItem;
-            return e.SetToggleCallback(this.FsC), e
+            return e.SetToggleCallback(this.haC), e
         }, this.dV1 = () => {
             this.CloseMe()
         }, this.Ymf = e => {
             e === this.LOe && this.Yqf()
-        }, this.FsC = e => {
+        }, this.haC = e => {
             var t = this.SUl.GetGenericLayout();
-            t.DeselectCurrentGridProxy(), this.oMg = e, t.SelectGridProxyByKey(e), this.NsC(), this.VsC(!0), this.WLl(), this.HsC(), this.$pt.StopCurrentSequenceByName("Switch", !1, !0), this.$pt.PlayOrReplaySequenceByName("Switch", !0)
-        }, this.jsC = e => {
+            t.DeselectCurrentGridProxy(), this.oMg = e, t.SelectGridProxyByKey(e), this.laC(), this._aC(!0), this.WLl(), this.uaC(), this.$pt.StopCurrentSequenceByName("Switch", !1, !0), this.$pt.PlayOrReplaySequenceByName("Switch", !0)
+        }, this.caC = e => {
             this.lKf = e;
             e = ModelManager_1.ModelManager.FlagChallengeModel.GetAreaRecommendStrongholdId(this.LOe, e);
             ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeAreaDetailView(this.LOe, this.oMg, this.lKf, e)
@@ -93,19 +93,19 @@ class FlagChallengeMainView extends UiViewBase_1.UiViewBase {
             [38, UE.UISprite],
             [39, UE.UIItem]
         ], this.BtnBindInfo = [
-            [13, this.fsC],
-            [17, this.gsC],
+            [13, this.qsC],
+            [17, this.OsC],
             [27, this.Nvc],
-            [28, this.GsC]
+            [28, this.aaC]
         ]
     }
     async OnBeforeStartAsync() {
-        this.vsC(), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
+        this.NsC(), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         const i = [];
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.csC = new FlagChallengeLevelInfoItem_1.FlagChallengeLevelInfoItem(this.LOe), i.push(this.csC.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.dct = new FlagChallengeStateItem_1.FlagChallengeCompleteItem, i.push(this.dct.CreateThenShowByActorAsync(this.GetItem(39).GetOwner()));
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.xsC = new FlagChallengeLevelInfoItem_1.FlagChallengeLevelInfoItem(this.LOe), i.push(this.xsC.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.dct = new FlagChallengeStateItem_1.FlagChallengeCompleteItem, i.push(this.dct.CreateThenShowByActorAsync(this.GetItem(39).GetOwner()));
         [7, 8, 9, 10, 11].forEach((e, t) => {
             e = this.GetItem(e);
-            i.push(this.$sC(e, t + 1))
+            i.push(this.daC(e, t + 1))
         });
         var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetLevelDataList(!0),
             e = (this.SUl = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(35), this.c71), i.push(this.SUl.RefreshByDataAsync(e)), await Promise.all(i), ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMainViewHelpId()),
@@ -118,22 +118,22 @@ class FlagChallengeMainView extends UiViewBase_1.UiViewBase {
         RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityReward", this.GetItem(36), void 0, this.LOe);
         var e = this.GetItem(14),
             e = (RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityBuffNewlyUnlocked", e, void 0, this.LOe), e.SetUIActive(this.Pe.HasBuffNewlyUnlocked()), this.SUl.GetGenericLayout().SelectGridProxyByKey(this.oMg, !0), this.SUl.GetItemByKey(this.oMg));
-        e && this.SUl.LateScrollTo(e), this.csC.RefreshView(), this.Yqf(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeTaskUpdate, this.Ymf)
+        e && this.SUl.LateScrollTo(e), this.xsC.RefreshView(), this.Yqf(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeTaskUpdate, this.Ymf)
     }
     OnBeforeDestroy() {
         RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityReward", this.GetItem(36), this.LOe), RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityBuffNewlyUnlocked", this.GetItem(14), this.LOe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeTaskUpdate, this.Ymf)
     }
-    vsC() {
-        var e = this.OpenParam;
-        this.LOe = e.Id, this.Pe = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe), this.oMg = this.Pe.GetMainViewSelectLevelId() ?? ModelManager_1.ModelManager.FlagChallengeModel.GetRecommendLevel(this.LOe), this.Pe.SetMainViewSelectLevelId(void 0), this.NsC()
-    }
     NsC() {
-        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(this.LOe, this.oMg);
-        this.qsC = e
+        var e = this.OpenParam;
+        this.LOe = e.Id, this.Pe = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe), this.oMg = this.Pe.GetMainViewSelectLevelId() ?? ModelManager_1.ModelManager.FlagChallengeModel.GetRecommendLevel(this.LOe), this.Pe.SetMainViewSelectLevelId(void 0), this.laC()
     }
-    async $sC(e, t) {
+    laC() {
+        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(this.LOe, this.oMg);
+        this.naC = e
+    }
+    async daC(e, t) {
         var i = new FlagChallengeLevelAreaItem_1.FlagChallengeLevelAreaItem;
-        await i.CreateByActorAsync(e.GetOwner()), i.SetResIndex(t), i.SetButtonClickCallback(this.jsC), this.BsC.push(i)
+        await i.CreateByActorAsync(e.GetOwner()), i.SetResIndex(t), i.SetButtonClickCallback(this.caC), this.raC.push(i)
     }
     Yqf() {
         this.GetText(18).SetText(this.Pe.GetTaskProgressText())
@@ -144,17 +144,17 @@ class FlagChallengeMainView extends UiViewBase_1.UiViewBase {
             i = ConfigManager_1.ConfigManager.UiResourceConfig;
         this.SetTextureByPath(i.GetResourcePath(t.LevelMapBg), this.GetTexture(1)), this.SetTextureByPath(i.GetResourcePath(t.LevelMapTopBg), this.GetTexture(2)), this.SetTextureByPath(i.GetResourcePath(t.LevelListLight), this.GetTexture(3)), this.SetTextureByPath(i.GetResourcePath(t.LevelFrame), this.GetTexture(5)), this.SetTextureByPath(i.GetResourcePath(t.LevelSetOffLight), this.GetTexture(6)), this.SetTextureByPath(i.GetResourcePath(t.LevelTitleBg), this.GetTexture(19)), this.SetTextureByPath(i.GetResourcePath(t.MaskBg), this.GetTexture(4)), this.GetItem(32).SetUIActive(1 === e), this.GetItem(33).SetUIActive(2 === e), this.GetItem(34).SetUIActive(3 === e || 4 === e)
     }
-    HsC() {
+    uaC() {
         var e = this.Pe.GetLevelData(this.oMg),
             t = (this.GetArtText(20).SetText(e.Index.toString().padStart(2, "0")), this.GetText(21).ShowTextNew(e.LevelConfig.Name), this.GetText(26).ShowTextNew(e.LevelConfig.Desc), e.GetRecommendLevel()),
             i = (this.GetArtText(23).SetText(t[0].toString()), this.GetArtText(25).SetText(t[1].toString()), ConfigManager_1.ConfigManager.UiResourceConfig),
-            i = (this.SetSpriteByPath(i.GetResourcePath(this.TsC(t[0])), this.GetSprite(22), !1), this.SetSpriteByPath(i.GetResourcePath(this.TsC(t[1])), this.GetSprite(24), !1), ModelManager_1.ModelManager.FlagChallengeModel.GetTotalLevel(this.LOe)),
-            t = this.Pe.GetStrongholdData(this.qsC),
+            i = (this.SetSpriteByPath(i.GetResourcePath(this.KsC(t[0])), this.GetSprite(22), !1), this.SetSpriteByPath(i.GetResourcePath(this.KsC(t[1])), this.GetSprite(24), !1), ModelManager_1.ModelManager.FlagChallengeModel.GetTotalLevel(this.LOe)),
+            t = this.Pe.GetStrongholdData(this.naC),
             i = (this.GetItem(31).SetUIActive(!t.IsPass && i < t.StrongholdConfig.RecommendLevel), this.GetText(37).ShowTextNew("Morale_32_Region_NickName_" + t.GetIndex()), this.Pe.GetAreaData(t.StrongholdConfig.AreaId)),
             t = (this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MoraleRome" + i.Config.UiPos), this.GetSprite(38), !1), e.IsCompleted());
         this.GetItem(29).SetUIActive(!t), this.GetButton(27).RootUIComp.SetUIActive(!t), this.GetButton(28).RootUIComp.SetUIActive(!t), this.GetItem(39).SetUIActive(t)
     }
-    TsC(e) {
+    KsC(e) {
         switch (ModelManager_1.ModelManager.FlagChallengeModel.GetLevelDiffType(this.LOe, e)) {
             case 0:
                 return "SP_MoralePowerGreen";
@@ -165,19 +165,19 @@ class FlagChallengeMainView extends UiViewBase_1.UiViewBase {
         }
         return "SP_MoralePowerGreen"
     }
-    VsC(e = !0) {
+    _aC(e = !0) {
         if (e) {
-            this.ksC.clear();
+            this.oaC.clear();
             var t, i, e = this.Pe.GetLevelAreaDataList(this.oMg);
-            this.BsC.forEach(e => {
+            this.raC.forEach(e => {
                 e.SetUiActive(!1)
             });
             for ([t, i] of e.entries()) {
                 var s = i.GetAreaItemPos(),
-                    s = this.BsC[s - 1];
-                s && (s.Refresh(i, t + 1), s.SetUiActive(!0), this.ksC.set(i.Id, s))
+                    s = this.raC[s - 1];
+                s && (s.Refresh(i, t + 1), s.SetUiActive(!0), this.oaC.set(i.Id, s))
             }
-        } else this.ksC.forEach(e => {
+        } else this.oaC.forEach(e => {
             e.RefreshView()
         })
     }

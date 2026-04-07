@@ -17,9 +17,9 @@ const UE = require("ue"),
     REWARD_BUSINESS_CARD_ID = 80065017;
 class RhythmShipLimitTaskView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.ubf = void 0, this.CF1 = "", this.u3e = 0, this.JfC = () => {
+        super(...arguments), this.lqe = void 0, this.ubf = void 0, this.CF1 = "", this.u3e = 0, this.AvC = () => {
             this.iam()
-        }, this.KgC = () => {
+        }, this.X0C = () => {
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(REWARD_BUSINESS_CARD_ID)
         }
     }
@@ -32,14 +32,14 @@ class RhythmShipLimitTaskView extends UiTickViewBase_1.UiTickViewBase {
             [4, UE.UIScrollViewWithScrollbarComponent],
             [5, UE.UIItem]
         ], this.BtnBindInfo = [
-            [1, this.KgC]
+            [1, this.X0C]
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipTaskRefresh, this.JfC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipTaskRefresh, this.AvC)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipTaskRefresh, this.JfC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipTaskRefresh, this.AvC)
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
@@ -54,7 +54,7 @@ class RhythmShipLimitTaskView extends UiTickViewBase_1.UiTickViewBase {
         this.CF1 = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("ActivityRemainingTime") ?? "", this.iam(), this.sSt()
     }
     iam() {
-        var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskIdByTypeAndActivityId(Protocol_1.Aki.Protocol.wzg.Proto_Limit, ModelManager_1.ModelManager.RhythmShipModel.ActivityId),
+        var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskIdByTypeAndActivityId(Protocol_1.Aki.Protocol.eZg.Proto_Limit, ModelManager_1.ModelManager.RhythmShipModel.ActivityId),
             e = ModelManager_1.ModelManager.RhythmShipModel.SortTaskItem(e, !0);
         this.ubf?.RefreshByData(e, void 0, !0)
     }

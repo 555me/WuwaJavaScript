@@ -10,8 +10,8 @@ class HotKeyCombineComponent {
         this.CurComponent = void 0, this.DynamicKeyComponent = void 0, this.IsLongPress = !1, this.NeedRefreshKeyName = !0, this.Config = void 0
     }
     async BeforeStartAsync(t) {
-        var e = this.$Kg();
-        await this.WKg(e[0], t), 1 < e.length && await this.KKg(e[1])
+        var e = this.PQg();
+        await this.AQg(e[0], t), 1 < e.length && await this.DQg(e[1])
     }
     SetConfig(t) {
         this.Config = t
@@ -23,12 +23,12 @@ class HotKeyCombineComponent {
         this.NeedRefreshKeyName = t
     }
     RefreshKeyIcon() {
-        var t = this.$Kg();
-        this.CurComponent.RefreshKeyIcon(t[0]), this.CurComponent.SetActive(!0), this.QKg(t)
+        var t = this.PQg();
+        this.CurComponent.RefreshKeyIcon(t[0]), this.CurComponent.SetActive(!0), this.UQg(t)
     }
     RefreshKeyIconWithoutActive() {
-        var t = this.$Kg();
-        this.CurComponent.RefreshKeyIcon(t[0]), this.QKg(t)
+        var t = this.PQg();
+        this.CurComponent.RefreshKeyIcon(t[0]), this.UQg(t)
     }
     SetVisible(t) {
         this.CurComponent.SetActive(t), this.DynamicKeyComponent && this.DynamicKeyComponent.SetActive(t)
@@ -60,17 +60,17 @@ class HotKeyCombineComponent {
     SetLongPressItemAlpha(t) {
         this.CurComponent?.SetLongPressItemAlpha(t), this.DynamicKeyComponent && this.DynamicKeyComponent.SetLongPressItemAlpha(t)
     }
-    $Kg() {
+    PQg() {
         return this.NeedRefreshKeyName && this.Config ? UiNavigationUtil_1.UiNavigationUtil.GetKeyNameListByConfig(this.Config) : [""]
     }
-    async WKg(t, e) {
+    async AQg(t, e) {
         this.CurComponent = new IconKeyComponent_1.IconKeyComponent, this.CurComponent.SetIsNeedLongPress(this.IsLongPress), this.CurComponent.SetKeyName(t), await this.CurComponent.CreateThenShowByActorAsync(e)
     }
-    async KKg(t) {
+    async DQg(t) {
         this.DynamicKeyComponent = new DynamicKeyComponent_1.DynamicKeyComponent, this.DynamicKeyComponent.SetIsNeedLongPress(this.IsLongPress), this.DynamicKeyComponent.SetKeyName(t), await this.DynamicKeyComponent.CreateThenShowByResourceIdAsync("UiItem_HotKeyDynCombine", this.CurComponent.GetRootItem())
     }
-    async QKg(t) {
-        1 < t.length ? (this.DynamicKeyComponent || await this.KKg(t[1]), this.DynamicKeyComponent?.SetActive(!0), this.DynamicKeyComponent?.RefreshKeyIcon(t[1])) : this.DynamicKeyComponent?.SetActive(!1)
+    async UQg(t) {
+        1 < t.length ? (this.DynamicKeyComponent || await this.DQg(t[1]), this.DynamicKeyComponent?.SetActive(!0), this.DynamicKeyComponent?.RefreshKeyIcon(t[1])) : this.DynamicKeyComponent?.SetActive(!1)
     }
 }
 exports.HotKeyCombineComponent = HotKeyCombineComponent;

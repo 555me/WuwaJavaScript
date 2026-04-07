@@ -23,7 +23,7 @@ class TsTaskNpcPlayFlow extends TsTaskAbortImmediatelyBase_1.default {
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0, this.TsFlowListName = this.FlowListName, this.TsFlowSubTitle = this.FlowSubTitle)
     }
     ReceiveExecuteAI(t, i) {
-        this.InitTsVariables(), t instanceof TsAiController_1.default && this.TsFlowListName && this.TsFlowSubTitle && (t = t.AiController.CharActorComp) ? (this.Reset(), this.HeadInfoComp = t.Entity.GetComponent(87), this.AnimComp = t.Entity.GetComponent(188), this.PerformComp = t.Entity.GetComponent(49), this.HandlePlayFlow() ? this.HandleFlowAction(0) : this.Finish(!1)) : this.FinishExecute(!1)
+        this.InitTsVariables(), t instanceof TsAiController_1.default && this.TsFlowListName && this.TsFlowSubTitle && (t = t.AiController.CharActorComp) ? (this.Reset(), this.HeadInfoComp = t.Entity.GetComponent(89), this.AnimComp = t.Entity.GetComponent(190), this.PerformComp = t.Entity.GetComponent(51), this.HandlePlayFlow() ? this.HandleFlowAction(0) : this.Finish(!1)) : this.FinishExecute(!1)
     }
     ReceiveTickAI(t, i, s) {
         this.FlowEnd ? this.Finish(!0) : 0 < this.TimeRemain && (this.TimeRemain -= s, this.TimeRemain < 0) && this.HandleFlowAction(this.TempFlowIndex + 1)

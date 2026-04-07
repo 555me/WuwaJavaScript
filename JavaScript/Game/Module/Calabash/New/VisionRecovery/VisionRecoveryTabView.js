@@ -107,7 +107,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
             var e, t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(i);
             void 0 !== t && (0 <= (e = this.cMt.findIndex(e => e.IncId === i)) && t.GetIsLock() && (this.cMt.splice(e, 1), this.S3a(this.cMt)), 0 <= (t = this.dMt.findIndex(e => e.GetUniqueId() === i))) && this.CMt.UpdatePartByIndex(t)
         }, this.JSg = () => {
-            this.QSg?.RefreshItem(), this.XSg(), this.Wxg()
+            this.QSg?.RefreshItem(), this.XSg(), this.Qxg()
         }, this.ZSg = () => {
             UiManager_1.UiManager.CloseView("CalabashRootView")
         }, this.BMt = e => {
@@ -283,7 +283,7 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase {
             s ? ((a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(s)).SetTextArgs(...r), a.FunctionMap.set(2, h), a.HasToggle = !0, a.ToggleText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemRecycleConfirmToggle_text"), a.SetToggleFunction(this.RMt), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a)) : h()
         }
     }
-    Wxg() {
+    Qxg() {
         this.g3a = 2, this.cMt = [], this.fMt ? this.SMt(this.mMt, this.cMt) : this.MMt(this.g3a), this.Zvt(this.cMt), this.S3a(this.cMt), this.u7a(), this.EMt(), this.QSg?.SetUiActive(!0), this.QSg?.RefreshItem(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "VisionRecoveryTabView_Btn_AimModel"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "VisionRecoveryBatchStart")
     }
     XSg() {

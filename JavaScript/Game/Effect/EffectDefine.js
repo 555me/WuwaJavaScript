@@ -30,6 +30,7 @@ exports.effectSpecMap = new Map([
     [10, () => new EffectModelStaticMeshSpec_1.EffectModelStaticMeshSpec],
     [11, () => new EffectModelTrailSpec_1.EffectModelTrailSpec],
     [12, () => new EffectModelMultiEffectSpec_1.EffectModelMultiEffectSpec],
-    [13, () => new EffectModelMaterialControllerSpec_1.EffectModelMaterialControllerSpec]
+    [13, () => new EffectModelMaterialControllerSpec_1.EffectModelMaterialControllerSpec],
+    [17, () => new EffectModelNiagaraSpec_1.EffectModelNiagaraSpec]
 ]);
 //# sourceMappingURL=EffectDefine.js.map

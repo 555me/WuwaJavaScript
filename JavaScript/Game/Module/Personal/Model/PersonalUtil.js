@@ -18,15 +18,14 @@ class PersonalUtil {
     static async PreloadRoleSequence(e, a, o) {
         if (!a.has(e)) {
             var n = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e);
-            if (n) {
-                n = ConfigManager_1.ConfigManager.GachaConfig.GetGachaSequenceConfigById(n.ShowSequence);
-                if (n) {
+            if (n)
+                if (ConfigManager_1.ConfigManager.GachaConfig.GetGachaSequenceConfigById(n.ShowSequence)) {
                     const u = new CustomPromise_1.CustomPromise;
                     let r = void 0;
-                    ResourceSystem_1.ResourceSystem.LoadAsync(n.SequencePath, UE.LevelSequence, e => {
-                        UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !0), r = e, u.SetResult(!0)
-                    }, 102, "Ui.GachaUi"), await u.Promise;
-                    var n = ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0),
+                    var n = ModelManager_1.ModelManager.GachaModel.GetGachaSequencePath(e),
+                        n = (ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.LevelSequence, e => {
+                            UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !0), r = e, u.SetResult(!0)
+                        }, 102, "Ui.GachaUi"), await u.Promise, ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0)),
                         a = (n.SetSequence(r), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(r, !0), a.set(e, n), new UE.MovieSceneSequencePlaybackSettings),
                         t = (a.bRestoreState = !0, a.bPauseAtEnd = !0, n.PlaybackSettings = a, UE.NewArray(UE.SkeletalMesh));
                     const C = new CustomPromise_1.CustomPromise;
@@ -46,7 +45,6 @@ class PersonalUtil {
                         C.SetResult()
                     }, n = ControllerHolder_1.ControllerHolder.MeshStreamController.AddMeshStreamTask(a), o.set(e, n), await C.Promise)
                 }
-            }
         }
     }
     static PlayRoleGachaSequence(e) {

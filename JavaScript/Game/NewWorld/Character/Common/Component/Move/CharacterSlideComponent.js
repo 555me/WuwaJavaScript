@@ -56,7 +56,7 @@ class SkiParams {
 }
 let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.osn = void 0, this.I5r = void 0, this.cBe = void 0, this.Lie = void 0, this.Nce = void 0, this.Lz = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.fHo = Vector_1.Vector.Create(), this.pHo = Vector_1.Vector.Create(), this.vHo = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.az = Quat_1.Quat.Create(), this.KJ = Quat_1.Quat.Create(), this.lJr = Vector_1.Vector.Create(), this._Jr = -0, this.SlideForward = Vector_1.Vector.Create(), this.GroundNormal = Vector_1.Vector.Create(), this.Cer = new Array, this.uJr = new Set, this.mJr = 0, this.dJr = 0, this.SlideSwitchThisFrame = !1, this.StandMode = !1, this.LastAngleOffset = 0, this.CJr = void 0, this.gJr = void 0, this.fJr = 0, this.pJr = void 0, this.N8a = !1, this.F8a = !1, this.MJr = void 0, this.exn = void 0, this.l8g = 0, this.EJr = Vector_1.Vector.Create(), this.r2n = Vector_1.Vector.Create(), this.o2n = Vector_1.Vector.Create(), this.Sbd = !1, this.hUe = (t, i) => {
+        super(...arguments), this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.osn = void 0, this.I5r = void 0, this.cBe = void 0, this.Lie = void 0, this.Nce = void 0, this.Lz = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.fHo = Vector_1.Vector.Create(), this.pHo = Vector_1.Vector.Create(), this.vHo = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.az = Quat_1.Quat.Create(), this.KJ = Quat_1.Quat.Create(), this.lJr = Vector_1.Vector.Create(), this._Jr = -0, this.SlideForward = Vector_1.Vector.Create(), this.GroundNormal = Vector_1.Vector.Create(), this.Cer = new Array, this.uJr = new Set, this.mJr = 0, this.dJr = 0, this.SlideSwitchThisFrame = !1, this.StandMode = !1, this.LastAngleOffset = 0, this.CJr = void 0, this.gJr = void 0, this.fJr = 0, this.pJr = void 0, this.N8a = !1, this.F8a = !1, this.MJr = void 0, this.exn = void 0, this.I6g = 0, this.EJr = Vector_1.Vector.Create(), this.r2n = Vector_1.Vector.Create(), this.o2n = Vector_1.Vector.Create(), this.Sbd = !1, this.hUe = (t, i) => {
             i !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && (this.Gce.CharacterMovement.FallingLateralFriction = 0), i === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && (this.o2n.DeepCopy(this.Hte.ActorForwardProxy), this.Gce.ResetTurnRate(), this.r2n.Equality(Vector_1.Vector.ZeroVectorProxy) || (this.Lz.DeepCopy(this.r2n), this.EJr.Multiply(this.Lz.DotProduct(this.EJr), this.Tz), this.Lz.Subtraction(this.Tz, this.Tz), i = Math.min(this.Tz.Size(), DEFAULT_SKI_MAX_SPEED), this.Lz.DeepCopy(this.Hte.ActorForwardProxy), this.EJr.Multiply(this.Lz.DotProduct(this.EJr), this.fHo), this.Lz.Subtraction(this.fHo, this.fHo), this.fHo.Normalize() || this.fHo.DeepCopy(this.Hte.ActorForwardProxy), this.fHo.MultiplyEqual(i), this.Gce.SetForceSpeed(this.fHo), this.r2n.Reset()))
         }, this.SJr = !1, this.yJr = t => {
             this.N8a && (this.Hte.ActorForwardProxy.Multiply(this.pJr.InitSpeed, this.Lz), this.Gce.SetForceSpeed(this.Lz), this.N8a = !1), this.n2n(t, this.o2n), this.s2n(this.Lz);
@@ -94,7 +94,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
                 Context: "[CharacterSlideComponent.OnMoveSlide] Falling"
             }), this.SJr = !0))
         }, this.DJr = (t, i) => {
-            i || (i = t.GetComponent(37), this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && i.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && i.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki) || (this._Jr = i._Jr, this.SlideForward.DeepCopy(i.SlideForward), this.mJr = i.mJr, this.dJr = i.dJr, this.SlideSwitchThisFrame = i.SlideSwitchThisFrame, this.StandMode = i.StandMode, this.LastAngleOffset = i.LastAngleOffset, this.pJr = i.pJr, this.gJr = i.gJr, this.fJr = i.fJr)
+            i || (i = t.GetComponent(39), this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && i.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && i.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki) || (this._Jr = i._Jr, this.SlideForward.DeepCopy(i.SlideForward), this.mJr = i.mJr, this.dJr = i.dJr, this.SlideSwitchThisFrame = i.SlideSwitchThisFrame, this.StandMode = i.StandMode, this.LastAngleOffset = i.LastAngleOffset, this.pJr = i.pJr, this.gJr = i.gJr, this.fJr = i.fJr)
         }, this.txn = (t, i) => {
             i || (this.CJr && this.Gce.StopAddMove(this.CJr), this.Gce.ResetTurnRate(), this.Lie.RemoveTagAddOrRemoveListener(378770267, this.txn))
         }
@@ -138,7 +138,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         return this.RJr || (this.RJr = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SLIDE_JUMP_ADD_MOVE_CURVE, UE.CurveFloat)), this.RJr
     }
     static get Dependencies() {
-        return [3, 189, 186]
+        return [3, 191, 188]
     }
     s2n(t) {
         let i = this.pJr.BaseAccForSpeedUp,
@@ -158,7 +158,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
             a = this.pJr.TurnSpeed;
         let o = -DEFAULT_SKI_MAX_TURN_ANGLE,
             _ = DEFAULT_SKI_MAX_TURN_ANGLE;
-        var n = this.Entity.GetComponent(118),
+        var n = this.Entity.GetComponent(120),
             n = (s.DeepCopy(this.Hte.ActorForwardProxy), n?.Active && (o = n.MinTurnAngle, _ = n.MaxTurnAngle, s.DeepCopy(n.SplineDirection)), Vector_1.Vector.DotProduct(s, this.SlideForward)),
             l = (this.SlideForward.Multiply(n, this.vHo), s.SubtractionEqual(this.vHo), s.Normalize(), this.SlideForward.CrossProduct(s, e), e.Normalize() || e.DeepCopy(this.Hte.ActorRightProxy), h.DeepCopy(this.Hte.InputDirectProxy), h.Normalize() ? e.Multiply(e.DotProduct(h), h) : h.Reset(), h.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "滑雪输入中有NaN", ["Input", h]), r.DeepCopy(this.Hte.ActorVelocityProxy), r.Normalize() || r.DeepCopy(this.Hte.ActorForwardProxy), n = Vector_1.Vector.DotProduct(r, this.SlideForward), this.SlideForward.Multiply(n, this.vHo), r.SubtractionEqual(this.vHo), r.Normalize(), Math.acos(MathUtils_1.MathUtils.Clamp(r.DotProduct(s), -1, 1)) * MathUtils_1.MathUtils.RadToDeg),
             r = this.a2n(Math.sign(r.DotProduct(e)) * l),
@@ -173,7 +173,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         return i
     }
     OnStart() {
-        if (this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(189), this.oRe = this.Entity.GetComponent(188), this.osn = this.Entity.GetComponent(184), this.Nce = this.Entity.GetComponent(67), this.I5r = this.Entity.GetComponent(186), this.cBe = this.Entity.GetComponent(43), this.Lie = this.Entity.GetComponent(218), this.Lz.Reset(), this.lJr.Reset(), this.Lie?.Valid)
+        if (this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(191), this.oRe = this.Entity.GetComponent(190), this.osn = this.Entity.GetComponent(186), this.Nce = this.Entity.GetComponent(69), this.I5r = this.Entity.GetComponent(188), this.cBe = this.Entity.GetComponent(45), this.Lie = this.Entity.GetComponent(220), this.Lz.Reset(), this.lJr.Reset(), this.Lie?.Valid)
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i, t => {
                 this.Sri(i, t)
             })), this.Lie.HasTag(i) && this.uJr.add(i);
@@ -256,7 +256,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
     TickSkiMode(i) {
         if (0 < this.fJr && (s = this.Hte.Owner.CustomTimeDilation, this.fJr -= i * MathUtils_1.MathUtils.MillisecondToSecond * s, this.fJr < 0) && (this.fJr = 0, this.gJr = void 0, this.Lie.RemoveTag(-1940399338)), this.SJr) this.SJr = !1;
         else {
-            i = this.Entity.GetComponent(84);
+            i = this.Entity.GetComponent(86);
             if (!(i?.IsActive && 2 !== i.WalkOnWaterStage || this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ski))
                 if (0 < this.uJr.size || this.oRe?.Valid && this.oRe.HasKuroRootMotion) this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && (this.Hte?.Actor.KuroSetMovementMode({
                     Mode: 1,
@@ -266,10 +266,10 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
                     this.GroundNormal.Reset(), this.fHo.FromUeVector(this.Gce.CharacterMovement.Velocity);
                     let t = !1;
                     var s = this.IJr();
-                    if (s ? (this.exn = s.Components.Get(0), this.MJr = this.exn?.GetOwner(), this.l8g = s.ItemArray.Get(0), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(s, 0, this.EJr)) : (this.exn = void 0, this.MJr = void 0, this.l8g = 0, this.EJr.Reset()), this.ixn()) {
+                    if (s ? (this.exn = s.Components.Get(0), this.MJr = this.exn?.GetOwner(), this.I6g = s.ItemArray.Get(0), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(s, 0, this.EJr)) : (this.exn = void 0, this.MJr = void 0, this.I6g = 0, this.EJr.Reset()), this.ixn()) {
                         if (this.SlideForward.DeepCopy(this.EJr), this.GroundNormal.DeepCopy(this.SlideForward), this.Sbd && UE.KuroStaticLibrary.SetBaseAndSaveBaseLocation(this.Hte.Actor.CharacterMovement, this.exn), this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki) {
                             if (!this.E2u()) return;
-                            i = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace(), s = this.Entity.GetComponent(188);
+                            i = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace(), s = this.Entity.GetComponent(190);
                             TraceElementCommon_1.TraceElementCommon.GetHitLocation(i.HitResult, 0, this.Lz), s?.SetLocationAndRotatorWithModelBuffer(this.Lz.ToUeVector(), this.Hte.ActorRotation, ENTER_SKI_BUFFER_TIME, "CharacterSlideComp.EnterSki"), this.Gce?.ActorComp?.Actor.KuroSetMovementMode({
                                 Mode: 6,
                                 CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SKI,
@@ -295,20 +295,20 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         })), t) && this.RKa()
     }
     ixn() {
-        return !!this.exn && !(this.MJr && UE.KuroCollisionLibrary.ActorHasTag(this.MJr, CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE, this.l8g) || this.EJr.ContainsNaN() || 0 === GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.EJr) || Math.acos(Vector_1.Vector.DotProduct(this.EJr, this.Hte.MoveComp.GravityUp)) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE)
+        return !!this.exn && !(this.MJr && UE.KuroCollisionLibrary.ActorHasTag(this.MJr, CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE, this.I6g) || this.EJr.ContainsNaN() || 0 === GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.EJr) || Math.acos(Vector_1.Vector.DotProduct(this.EJr, this.Hte.MoveComp.GravityUp)) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE)
     }
     V8a(t) {
         return !(Math.acos(Vector_1.Vector.DotProduct(this.GroundNormal, this.Hte.MoveComp.GravityUp)) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE || (this.Lz.FromUeVector(this.Hte.Actor.D_K2_GetActorLocation()), Vector_1.Vector.Dist(this.Hte.LastActorLocation, this.Lz) < t * DEFAULT_SKI_MIN_SPEED) || (this._Jr = LEAVE_SKI_TIME, 0))
     }
     AKa() {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
-        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None, t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(20296, t, t => {
+        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None, t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(26877, t, t => {
             t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "请求切换滑雪模式失败"), this.ExitSkiMode(!1))
         })
     }
     RKa() {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
-        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(20296, t, () => {})
+        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(26877, t, () => {})
     }
     LKa() {
         if (this.pJr) {
@@ -336,5 +336,5 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         return i?.IsValid() ? (this.pJr = new SkiParams(i), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "获取滑雪参数DA失败", ["DaPath", t], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]), !1)
     }
 };
-CharacterSlideComponent.SlideConfigInternal = void 0, CharacterSlideComponent.SlideFallingCoefficientArray = [0, 0, 0, 0], CharacterSlideComponent.SpeedReduceCurve = void 0, CharacterSlideComponent.RJr = void 0, CharacterSlideComponent.I2r = [-1503953470, 1008164187, -752177221], CharacterSlideComponent = CharacterSlideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(37)], CharacterSlideComponent), exports.CharacterSlideComponent = CharacterSlideComponent;
+CharacterSlideComponent.SlideConfigInternal = void 0, CharacterSlideComponent.SlideFallingCoefficientArray = [0, 0, 0, 0], CharacterSlideComponent.SpeedReduceCurve = void 0, CharacterSlideComponent.RJr = void 0, CharacterSlideComponent.I2r = [-1503953470, 1008164187, -752177221], CharacterSlideComponent = CharacterSlideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(39)], CharacterSlideComponent), exports.CharacterSlideComponent = CharacterSlideComponent;
 //# sourceMappingURL=CharacterSlideComponent.js.map

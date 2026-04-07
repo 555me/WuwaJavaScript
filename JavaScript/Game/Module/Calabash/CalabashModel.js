@@ -14,6 +14,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
+    PhantomBattleModel_1 = require("../Phantom/PhantomBattle/PhantomBattleModel"),
     CalabashInstance_1 = require("./CalabashInstance");
 class CalabashDevelopRewardData {
     constructor(e, t) {
@@ -184,6 +185,10 @@ class CalabashModel extends ModelBase_1.ModelBase {
     }
     get CalabashUnlockTipsList() {
         return this.opt
+    }
+    AddCalabashUnlockTipsList(e, t) {
+        var a = new PhantomBattleModel_1.VisionUnlockQualityData;
+        a.MonsterItemId = e, a.UnlockQuality = t, this.opt.push(a)
     }
     SetCalabashLevelsReward(e) {
         this.CalabashInstance.SetRewardedLevelsSet(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GetCalabashReward)

@@ -12,9 +12,9 @@ const UE = require("ue"),
     MotorFightTitleItem_1 = require("./Item/MotorFightTitleItem");
 class MotorFightHandBookView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.mcg = void 0, this.hLt = 1, this.Scg = [], this.cs1 = void 0, this.lqe = void 0, this.gxg = void 0, this.Mcg = void 0, this.kAg = t => this.mcg.GetItemUnlockNum(t), this.Bco = (t, i) => {
-            this.gxg = t, this.Mcg.RefreshProxyDirectly(this.hLt), this.hLt = i, this.Mcg.RefreshProxyDirectly(i), this.cs1?.Refresh(t), this.PlayOrReplaySequence("Switch")
-        }, this.aui = t => !!this.gxg && this.gxg.Id === t, this.AMo = () => {
+        super(...arguments), this.mcg = void 0, this.hLt = 1, this.Scg = [], this.cs1 = void 0, this.lqe = void 0, this.dxg = void 0, this.Mcg = void 0, this.kAg = t => this.mcg.GetItemUnlockNum(t), this.Bco = (t, i) => {
+            this.dxg = t, this.Mcg.RefreshProxyDirectly(this.hLt), this.hLt = i, this.Mcg.RefreshProxyDirectly(i), this.cs1?.Refresh(t), this.PlayOrReplaySequence("Switch")
+        }, this.aui = t => !!this.dxg && this.dxg.Id === t, this.AMo = () => {
             this.CloseMe()
         }
     }

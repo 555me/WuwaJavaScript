@@ -23,6 +23,9 @@ class MontageManager {
     get cj_() {
         return this.oRe.MainAnimInstance
     }
+    GetPlayingMontage() {
+        return this.sj_
+    }
     Init(t) {
         this.oRe = t, this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.Entity.Id)
     }
@@ -164,6 +167,9 @@ class MontageManager {
     }
     GetCurrentMontage() {
         return ObjectUtils_1.ObjectUtils.IsValid(this.sj_) ? this.sj_ : void 0
+    }
+    GetCurrentMontagePath() {
+        return this.aj_ || (this.sj_ ? UE.KismetSystemLibrary.GetPathName(this.sj_) : void 0)
     }
 }
 exports.MontageManager = MontageManager;

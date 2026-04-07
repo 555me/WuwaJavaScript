@@ -49,7 +49,7 @@ class ExtraEffectBuffCopy extends ExtraEffectBase_1.BuffEffect {
         this.RemoveEvent();
         const t = [],
             s = (this.EntityIds.forEach(e => {
-                e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(223);
+                e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(225);
                 e && t.push(e)
             }), []);
         this.BuffIds.forEach(e => {

@@ -19,6 +19,9 @@ class ChatExpression {
     get ExpressionTexturePath() {
         return this.expressiontexturepath()
     }
+    get MaleVariant() {
+        return this.malevariant()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -40,6 +43,11 @@ class ChatExpression {
     }
     expressiontexturepath(t) {
         var s = this.J7.__offset(this.z7, 10),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    malevariant(t) {
+        var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }

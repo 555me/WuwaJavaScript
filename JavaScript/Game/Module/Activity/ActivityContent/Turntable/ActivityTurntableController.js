@@ -32,10 +32,10 @@ class ActivityTurntableController extends ActivityControllerBase_1.ActivityContr
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(16790, this.ZTl)
+        Net_1.Net.Register(18470, this.ZTl)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16790)
+        Net_1.Net.UnRegister(18470)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi)
@@ -58,9 +58,9 @@ class ActivityTurntableController extends ActivityControllerBase_1.ActivityContr
     }
     static RequestTurntableRun(a) {
         var e = new Protocol_1.Aki.Protocol.sfs;
-        e.w6n = a, Net_1.Net.Call(24706, e, e => {
+        e.w6n = a, Net_1.Net.Call(21884, e, e => {
             if (e) {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16358);
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15168);
                 var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(a);
                 if (t) {
                     var r = [];

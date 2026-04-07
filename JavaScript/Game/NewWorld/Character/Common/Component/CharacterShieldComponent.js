@@ -36,7 +36,7 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
         return this.Qjr
     }
     OnStart() {
-        return this.m1t = this.Entity.CheckGetComponent(185), this.Xte = this.Entity.CheckGetComponent(218), !0
+        return this.m1t = this.Entity.CheckGetComponent(187), this.Xte = this.Entity.CheckGetComponent(220), !0
     }
     OnActivate() {
         this.Kjr.clear(), this.Qjr = 0;
@@ -61,7 +61,7 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
         s ? (r = s.ShieldValue, s.ShieldValue = i, this.Xjr(i - r), this.o8d(r, i, o, t)) : this.Add(e, t, i)
     }
     static OnShieldUpdateNotify(e, t) {
-        var i = e?.GetComponent(80);
+        var i = e?.GetComponent(82);
         if (i)
             for (const s of t.kAs) {
                 var o = s.OAs,
@@ -85,5 +85,5 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
         return this.Kjr.entries()
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("E3n", !1)], CharacterShieldComponent, "OnShieldUpdateNotify", null), CharacterShieldComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(80)], CharacterShieldComponent), exports.CharacterShieldComponent = CharacterShieldComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("E3n", !1)], CharacterShieldComponent, "OnShieldUpdateNotify", null), CharacterShieldComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(82)], CharacterShieldComponent), exports.CharacterShieldComponent = CharacterShieldComponent;
 //# sourceMappingURL=CharacterShieldComponent.js.map

@@ -45,7 +45,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         this.iKa(t)
     }
     iKa(t) {
-        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t, this.n$t = this.sDe.Entity?.GetComponent(1), this.BPl = this.sDe.Entity?.GetComponent(236), this.c$e(), this.HGa()) : (this.sDe = void 0, this.n$t = void 0, this.BPl = void 0))
+        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t, this.n$t = this.sDe.Entity?.GetComponent(1), this.BPl = this.sDe.Entity?.GetComponent(238), this.c$e(), this.HGa()) : (this.sDe = void 0, this.n$t = void 0, this.BPl = void 0))
     }
     HGa() {}
     OnDestroyed() {
@@ -84,6 +84,11 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
                     this.noi?.SetActive(!0), this.HGa()
                 });
                 break;
+            case 7:
+                this.noi = this.NewHudUnitWithReturn(FollowShootAutoAimUnit_1.FollowShootAutoAimUnit, t || "UiView_SightB", !0, () => {
+                    this.HGa(), this.noi instanceof FollowShootAutoAimUnit_1.FollowShootAutoAimUnit && this.noi.SetRingAimVisible(!1)
+                });
+                break;
             default:
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 67, "[FollowShootAutoAimHandle]创建AimUnit失败, followType不合法", ["followType", this.doh])
         }
@@ -93,72 +98,72 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         this.noi && (this.DestroyHudUnit(this.noi), this.noi = void 0)
     }
     doi(t) {
-        var i, e;
-        this.noi?.GetVisible() && (t = !!(i = this.BPl?.LockOnTarget) && this.WRl(i, t), e = this.hym?.deref() !== i?.deref(), t && (this.hym = i), this.noi.SetTargetAimVisible(t, e))
+        var i, o;
+        this.noi?.GetVisible() && (t = !!(i = this.BPl?.LockOnTarget) && this.WRl(i, t), o = this.hym?.deref() !== i?.deref(), t && (this.hym = i), this.noi.SetTargetAimVisible(t, o))
     }
     Pxl(t) {
-        var e = this.BPl?.FollowShooterConfig?.LockOnConfig;
-        if (this.BPl?.GetEnable() && e && e.Enable && !(e.GapTime <= 0)) {
-            if (0 < e.ArrayAutoAimConfig.Num()) {
+        var o = this.BPl?.FollowShooterConfig?.LockOnConfig;
+        if (this.BPl?.GetEnable() && o && o.Enable && !(o.GapTime <= 0)) {
+            if (0 < o.ArrayAutoAimConfig.Num()) {
                 let i = !1;
-                for (let t = 0; t < e.ArrayAutoAimConfig.Num(); t++) {
-                    var o = e.ArrayAutoAimConfig.Get(t);
-                    if (FollowShooterDrone_1.FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(o, this.BPl.Entity.Id)) {
+                for (let t = 0; t < o.ArrayAutoAimConfig.Num(); t++) {
+                    var e = o.ArrayAutoAimConfig.Get(t);
+                    if (FollowShooterDrone_1.FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(e, this.BPl.Entity.Id)) {
                         i = !0;
                         break
                     }
                 }
                 if (!i) return void(this.BPl.LockOnTarget = void 0)
             }
-            var i = FollowUtils_1.FollowUtils.GetPlayerFollowHandler(this.BPl.PlayerId, IFollow_1.EPlayerFollowerHandlerType.FollowShooter)?.GetFollowShooterCustomEntityId(e.CustomEntityKey);
-            0 === this.HFt && (i = this.Yhc(e, this.n$t.Owner, e.Distance, e.WorldDistanceWeight, e.Radius, e.ScreenDistanceWeight, e.CharacterExtraWeight, e.SceneItemExtraWeight, e.LockOnGameplayTagContainer, e.IgnoreLockOnGameplayTagContainer, this.BPl.LockableCategories, [64, 256], i), this.BPl.LockOnTarget = i ? new WeakRef(i) : void 0), this.HFt += t, this.HFt > e.GapTime * TimeUtil_1.TimeUtil.InverseMillisecond && (this.HFt = 0)
+            var i = FollowUtils_1.FollowUtils.GetPlayerFollowHandler(this.BPl.PlayerId, IFollow_1.EPlayerFollowerHandlerType.FollowShooter)?.GetFollowShooterCustomEntityId(o.CustomEntityKey);
+            0 === this.HFt && (i = this.Yhc(o, this.n$t.Owner, o.Distance, o.WorldDistanceWeight, o.Radius, o.ScreenDistanceWeight, o.CharacterExtraWeight, o.SceneItemExtraWeight, o.LockOnGameplayTagContainer, o.IgnoreLockOnGameplayTagContainer, this.BPl.LockableCategories, [64, 256], i), this.BPl.LockOnTarget = i ? new WeakRef(i) : void 0), this.HFt += t, this.HFt > o.GapTime * TimeUtil_1.TimeUtil.InverseMillisecond && (this.HFt = 0)
         }
     }
-    Coi(t, i, e) {
-        if (this.hoi || (this.hoi = UE.NewObject(UE.TraceLineElement.StaticClass()), this.hoi.bIsSingle = !0, this.hoi.bIgnoreSelf = !0, this.hoi.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround)), this.hoi.WorldContextObject = t, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.hoi, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.hoi, e), TraceElementCommon_1.TraceElementCommon.LineTrace(this.hoi, PROFILE_KEY)) return this.hoi.HitResult
+    Coi(t, i, o) {
+        if (this.hoi || (this.hoi = UE.NewObject(UE.TraceLineElement.StaticClass()), this.hoi.bIsSingle = !0, this.hoi.bIgnoreSelf = !0, this.hoi.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround)), this.hoi.WorldContextObject = t, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.hoi, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.hoi, o), TraceElementCommon_1.TraceElementCommon.LineTrace(this.hoi, PROFILE_KEY)) return this.hoi.HitResult
     }
     WRl(t, i) {
         var t = t.deref();
         return !(!t?.IsValid() || !(t = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(t)) || !HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(t, this.jma) || (this.noi?.SetTargetItemOffset(this.jma.X, this.jma.Y), 0))
     }
-    Yhc(i, e, o, s, r, n, l, h, t, a, _, u, m) {
+    Yhc(i, o, e, s, r, n, l, h, t, a, _, u, m) {
         let v = Number.MIN_VALUE,
-            d = void 0;
-        var U = e.D_K2_GetActorLocation();
+            U = void 0;
+        var d = o.D_K2_GetActorLocation();
         if (void 0 !== m) {
             m = ModelManager_1.ModelManager.BulletModel.GetBulletSetByAttacker(m);
             if (!m) return;
-            let t = o;
-            for (const O of m) {
-                var c = O.GetBulletInfo().BulletRowName;
+            let t = e;
+            for (const k of m) {
+                var c = k.GetBulletInfo().BulletRowName;
                 if (i.CustomBulletTargetRowNameSet.Contains(c)) {
-                    c = O.CheckGetComponent(180);
+                    c = k.CheckGetComponent(182);
                     if (c) {
-                        const o = U.op_Subtraction(c.ActorLocation).Size();
-                        o < t && (t = o, d = O.CheckGetComponent(180)?.Owner)
+                        const e = d.op_Subtraction(c.ActorLocation).Size();
+                        e < t && (t = e, U = k.CheckGetComponent(182)?.Owner)
                     }
                 }
             }
-            if (d) return d
+            if (U) return U
         }
         m = [];
-        ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(o, 255, m);
-        for (const k of m)
-            if (LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(k, t, a)) {
+        ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(e, 255, m);
+        for (const O of m)
+            if (LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(O, t, a)) {
                 let t = 0;
-                var f = k.Entity.GetComponent(0),
-                    w = k.Entity.GetComponent(1).Owner;
+                var f = O.Entity.GetComponent(0),
+                    w = O.Entity.GetComponent(1).Owner;
                 switch (f?.GetEntityType()) {
                     case Protocol_1.Aki.Protocol.kks.Proto_Player:
                     case Protocol_1.Aki.Protocol.kks.Proto_Npc:
                         continue;
                     case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
-                        if (void 0 === k.Entity.GetComponent(165) || 7 !== f.GetBaseInfo().Camp) continue;
+                        if (void 0 === O.Entity.GetComponent(167) || 7 !== f.GetBaseInfo().Camp) continue;
                         t = h;
                         break;
                     case Protocol_1.Aki.Protocol.kks.Proto_Animal:
                     case Protocol_1.Aki.Protocol.kks.Proto_Monster:
-                        var A = k.Entity.GetComponent(2);
+                        var A = O.Entity.GetComponent(2);
                         if (A && LockOnUtils_1.LockOnUtils.CheckFriendCamp(A.Actor.Camp)) continue;
                         t = l
                 }
@@ -168,14 +173,14 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
                         var E = HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(C, this.jma),
                             S = this.jma.Size();
                         if (E && !(r < S)) {
-                            E = this.Coi(e, U, C);
+                            E = this.Coi(o, d, C);
                             if (E?.bBlockingHit) {
                                 var E = E.Actors.Get(0),
                                     F = ModelManager_1.ModelManager.CreatureModel.GetEntityActorByChildActor(E);
                                 if (w !== E && w !== F) continue
                             }
-                            E = (1 - U.op_Subtraction(C).Size() / o) * s + (1 - S / r) * n + t;
-                            E < v || (v = E, d = w)
+                            E = (1 - d.op_Subtraction(C).Size() / e) * s + (1 - S / r) * n + t;
+                            E < v || (v = E, U = w)
                         }
                     }
                 }
@@ -183,20 +188,20 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
             var p = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(Global_1.Global.BaseCharacter, UE.GamePartitionSubsystem.StaticClass())?.GetGamePartition(0);
             if (p?.IsValid())
                 for (const L of u) {
-                    var M = p.RangeQuery(U, o, L);
+                    var M = p.RangeQuery(d, e, L);
                     for (let t = 0, i = M.Num(); t < i; ++t) {
-                        var y, H, g, q = M.Get(t).Actor;
-                        q?.IsValid() && !q.bHidden && (g = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(q)) && (H = HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(g, this.jma), y = this.jma.Size(), !H || r < y || (H = U.op_Subtraction(g).Size(), (g = MathUtils_1.MathUtils.Clamp((1 - H / o) * s, 0, 1) + MathUtils_1.MathUtils.Clamp((1 - y / r) * n, 0, 1)) < v) || (v = g, d = q))
+                        var g, y, H, q = M.Get(t).Actor;
+                        q?.IsValid() && !q.bHidden && (H = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(q)) && (y = HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(H, this.jma), g = this.jma.Size(), !y || r < g || (y = d.op_Subtraction(H).Size(), (H = MathUtils_1.MathUtils.Clamp((1 - y / e) * s, 0, 1) + MathUtils_1.MathUtils.Clamp((1 - g / r) * n, 0, 1)) < v) || (v = H, U = q))
                     }
                 }
         }
-        return d
+        return U
     }
     Jhc(t, i) {
         if (!t || 0 === t.length) return !0;
         if (void 0 !== i)
-            for (const e of t)
-                if ((0, IUtil_1.matchCategory)(e, i)) return !0;
+            for (const o of t)
+                if ((0, IUtil_1.matchCategory)(o, i)) return !0;
         return !1
     }
 }(exports.FollowShootAutoAimHandle = FollowShootAutoAimHandle).Ult = Stats_1.Stat.Create("[BattleView]FollowShootAimHandleTick");

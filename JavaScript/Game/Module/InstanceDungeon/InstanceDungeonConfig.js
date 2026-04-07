@@ -21,7 +21,7 @@ const Log_1 = require("../../../Core/Common/Log"),
 class InstanceDungeonConfig extends ConfigBase_1.ConfigBase {
     constructor() {
         super(...arguments), this.thi = new Map, this._ec = new Map, this.cec = () => {
-            return ModelManager_1.ModelManager.TowerModel.CheckInTower() ? !this.uec() : ModelManager_1.ModelManager.ShipTowerModel?.CheckInBattleShipTower() ? !UiManager_1.UiManager.IsViewOpen("ShipTowerDescView") : ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? !this.uec() : !ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() || !UiManager_1.UiManager.IsViewOpen("WheelTowerTeamSelectView")
+            return ModelManager_1.ModelManager.TowerModel.CheckInTower() ? !this.uec() : ModelManager_1.ModelManager.ShipTowerModel?.CheckInBattleShipTower() ? !UiManager_1.UiManager.IsViewOpen("ShipTowerDescView") : !ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || !this.uec()
         }, this.mec = () => this.cec(), this.uec = () => !!UiManager_1.UiManager.IsViewOpen("TeamRoleSelectView") || !!UiManager_1.UiManager.IsViewOpen("MultiTeamRoleSelectView") || !!UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView")
     }
     OnInit() {

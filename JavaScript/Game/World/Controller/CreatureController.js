@@ -87,7 +87,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         return this.hYs
     }
     static OnInit() {
-        return WorldGlobal_1.WorldGlobal.Initialize(), this.hYs = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.NPCDENSITY, GameSettingsDefine_1.NPC_DENSITY_THRESHOLD), !!Global_1.Global.WorldEntityHelper.Initialize() && (Net_1.Net.Register(24525, CreatureController.P0r), Net_1.Net.Register(22951, CreatureController.x0r), Net_1.Net.Register(15008, CreatureController.w0r), Net_1.Net.Register(22178, CreatureController.B0r), Net_1.Net.Register(24305, CreatureController.PushContextIdNotify), Net_1.Net.Register(26192, CreatureController.JoinSceneNotify), Net_1.Net.Register(16864, CreatureController.AfterJoinSceneNotify), Net_1.Net.Register(16554, CreatureController.G0r), Net_1.Net.Register(19254, CreatureController.N0r), Net_1.Net.Register(28305, CreatureController.V0r), Net_1.Net.Register(21679, CreatureController.j0r), Net_1.Net.Register(17156, this.SwitchBattleModeNotify), Net_1.Net.Register(22086, this.GravityUpdateNotify), Net_1.Net.Register(25001, this.BattleLogNotify), Net_1.Net.Register(16084, this.W0r), Net_1.Net.Register(15278, this.STn), Net_1.Net.Register(27614, this.K0r), Net_1.Net.Register(17385, this.SceneLoadingTimeOutNotify), Net_1.Net.Register(16993, CreatureController.Q0r), Net_1.Net.Register(20407, CreatureController.X0r), Net_1.Net.Register(18764, CreatureController.$0r), Net_1.Net.Register(21351, CreatureController.Y0r), Net_1.Net.Register(17800, TimeController_1.TimeController.TimeCheckNotify), Net_1.Net.Register(18213, CreatureController.J0r), Net_1.Net.Register(23779, CreatureController.z0r), Net_1.Net.Register(24322, CreatureController.Z0r), Net_1.Net.Register(16903, CreatureController.oZa), Net_1.Net.Register(26140, CreatureController.FIc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateEntityFail, CreatureController.OnCreateEntityFail), EntitySystem_1.EntitySystem.SetEntityDestroyHandle(CreatureController.OnRemoveTargetEntity), this.IEa.OnInit(), !0)
+        return WorldGlobal_1.WorldGlobal.Initialize(), this.hYs = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.NPCDENSITY, GameSettingsDefine_1.NPC_DENSITY_THRESHOLD), !!Global_1.Global.WorldEntityHelper.Initialize() && (Net_1.Net.Register(28439, CreatureController.P0r), Net_1.Net.Register(28357, CreatureController.x0r), Net_1.Net.Register(28613, CreatureController.w0r), Net_1.Net.Register(16686, CreatureController.B0r), Net_1.Net.Register(20393, CreatureController.PushContextIdNotify), Net_1.Net.Register(28750, CreatureController.JoinSceneNotify), Net_1.Net.Register(16984, CreatureController.AfterJoinSceneNotify), Net_1.Net.Register(25967, CreatureController.G0r), Net_1.Net.Register(20090, CreatureController.N0r), Net_1.Net.Register(23551, CreatureController.V0r), Net_1.Net.Register(17697, CreatureController.j0r), Net_1.Net.Register(15198, this.SwitchBattleModeNotify), Net_1.Net.Register(18702, this.GravityUpdateNotify), Net_1.Net.Register(23277, this.BattleLogNotify), Net_1.Net.Register(29510, this.W0r), Net_1.Net.Register(19478, this.STn), Net_1.Net.Register(15402, this.K0r), Net_1.Net.Register(29452, this.SceneLoadingTimeOutNotify), Net_1.Net.Register(15684, CreatureController.Q0r), Net_1.Net.Register(26686, CreatureController.X0r), Net_1.Net.Register(15451, CreatureController.$0r), Net_1.Net.Register(27170, CreatureController.Y0r), Net_1.Net.Register(15830, TimeController_1.TimeController.TimeCheckNotify), Net_1.Net.Register(20546, CreatureController.J0r), Net_1.Net.Register(21891, CreatureController.z0r), Net_1.Net.Register(24831, CreatureController.Z0r), Net_1.Net.Register(17923, CreatureController.oZa), Net_1.Net.Register(22475, CreatureController.FIc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateEntityFail, CreatureController.OnCreateEntityFail), EntitySystem_1.EntitySystem.SetEntityDestroyHandle(CreatureController.OnRemoveTargetEntity), this.IEa.OnInit(), !0)
     }
     static CheckEnableEntityLog(t) {
         if (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog) return !0;
@@ -102,7 +102,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         return !1
     }
     static OnClear() {
-        return WorldGlobal_1.WorldGlobal.Clear(), !!Global_1.Global.WorldEntityHelper.Clear() && (this.DBi(), Net_1.Net.UnRegister(24525), Net_1.Net.UnRegister(22951), Net_1.Net.UnRegister(15008), Net_1.Net.UnRegister(22178), Net_1.Net.UnRegister(26192), Net_1.Net.UnRegister(16864), Net_1.Net.UnRegister(19254), Net_1.Net.UnRegister(28305), Net_1.Net.UnRegister(21679), Net_1.Net.UnRegister(17156), Net_1.Net.UnRegister(16084), Net_1.Net.UnRegister(15278), Net_1.Net.UnRegister(17385), Net_1.Net.UnRegister(16993), Net_1.Net.UnRegister(27614), Net_1.Net.UnRegister(20407), Net_1.Net.UnRegister(21351), Net_1.Net.UnRegister(18213), Net_1.Net.UnRegister(23779), Net_1.Net.UnRegister(24322), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateEntityFail, CreatureController.OnCreateEntityFail), EntitySystem_1.EntitySystem.SetEntityDestroyHandle(void 0), this.IEa.OnClear(), this.aTa.clear(), !0)
+        return WorldGlobal_1.WorldGlobal.Clear(), !!Global_1.Global.WorldEntityHelper.Clear() && (this.DBi(), Net_1.Net.UnRegister(28439), Net_1.Net.UnRegister(28357), Net_1.Net.UnRegister(28613), Net_1.Net.UnRegister(16686), Net_1.Net.UnRegister(28750), Net_1.Net.UnRegister(16984), Net_1.Net.UnRegister(20090), Net_1.Net.UnRegister(23551), Net_1.Net.UnRegister(17697), Net_1.Net.UnRegister(15198), Net_1.Net.UnRegister(29510), Net_1.Net.UnRegister(19478), Net_1.Net.UnRegister(29452), Net_1.Net.UnRegister(15684), Net_1.Net.UnRegister(15402), Net_1.Net.UnRegister(26686), Net_1.Net.UnRegister(27170), Net_1.Net.UnRegister(20546), Net_1.Net.UnRegister(21891), Net_1.Net.UnRegister(24831), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateEntityFail, CreatureController.OnCreateEntityFail), EntitySystem_1.EntitySystem.SetEntityDestroyHandle(void 0), this.IEa.OnClear(), this.aTa.clear(), !0)
     }
     static async PreAwakeEntitiesFromPending(e) {
         var t, r = ModelManager_1.ModelManager.CreatureModel.GetAllEntitiesNeedToPreAwake(),
@@ -158,18 +158,18 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         if (r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeResetByModeChange) return CreatureController.DestroyEntity(e, !1), a.RemoveEntity(t, "RemoveEntityInternal RemoveTypeResetByModeChange");
         let _ = r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce;
         if (_ || (r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeNormal && i !== Protocol_1.Aki.Protocol.kks.Proto_Npc && i !== Protocol_1.Aki.Protocol.kks.Proto_SceneItem && i !== Protocol_1.Aki.Protocol.kks.Proto_Animal && i !== Protocol_1.Aki.Protocol.kks.HI_ && (_ = !0), e.Entity.Active) || (_ = !0), i === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) {
-            n = e.Entity.GetComponent(144);
+            n = e.Entity.GetComponent(146);
             if (l.GetModelComponent()?.AoiFadeOut) return this.AddDelayRemoveEntity(t, e), n.StartFadeOut(), !0
         }
         if (_ = i === Protocol_1.Aki.Protocol.kks.Proto_Player && ControllerHolder_1.ControllerHolder.SceneTeamController.TrySeamlessDelayRemoveEntity(e) ? !1 : _) return CreatureController.DestroyEntity(e), a.RemoveEntity(t, "RemoveEntityInternal forceRemove=true");
-        if (this.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:删除实体] 延迟删除实体", ["Context", o], ["CreatureDataId", t], ["EntityId", e.Id], ["RemoveType", r]), this.AddDelayRemoveEntity(t, e), i === Protocol_1.Aki.Protocol.kks.Proto_Npc)(l = e.Entity.GetComponent(199)) ? l.HandlePendingDestroy() : CreatureController.DelayRemoveEntityFinished(e);
+        if (this.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:删除实体] 延迟删除实体", ["Context", o], ["CreatureDataId", t], ["EntityId", e.Id], ["RemoveType", r]), this.AddDelayRemoveEntity(t, e), i === Protocol_1.Aki.Protocol.kks.Proto_Npc)(l = e.Entity.GetComponent(201)) ? l.HandlePendingDestroy() : CreatureController.DelayRemoveEntityFinished(e);
         else {
             if (i === Protocol_1.Aki.Protocol.kks.Proto_Animal) {
-                n = e.Entity.GetComponent(182);
+                n = e.Entity.GetComponent(184);
                 if (!n?.PendingDestroy) return CreatureController.DelayRemoveEntityFinished(e), !0;
                 n.HandlePendingDestroy()
             }
-            i === Protocol_1.Aki.Protocol.kks.HI_ ? e.Entity.GetComponent(247).HandlePendingDestroy() : r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeDrop ? (a = e.Entity.GetComponent(160)) && a.DestroyWithEffect() : i === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && e.Entity.GetComponent(144).HandleDestroyState(r)
+            i === Protocol_1.Aki.Protocol.kks.HI_ ? e.Entity.GetComponent(249).HandlePendingDestroy() : r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeDrop ? (a = e.Entity.GetComponent(162)) && a.DestroyWithEffect() : i === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && e.Entity.GetComponent(146).HandleDestroyState(r)
         }
         return !0
     }
@@ -196,31 +196,31 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         return e.Pitch = t.Pitch, e.Roll = t.Roll, e.Yaw = t.Yaw, l._8n = e, l.UKn = o, l.RKn = MathUtils_1.MathUtils.NumberToLong(a), l
     }
     static async SummonRequestInternal(e, t) {
-        e = await Net_1.Net.CallAsync(17647, e);
-        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ModelManager_1.ModelManager.CreatureModel.RemovePreCreature(t), CreatureController.RemoveEntity(t, "SummonRequestInternal"), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24268), !1)
+        e = await Net_1.Net.CallAsync(25012, e);
+        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ModelManager_1.ModelManager.CreatureModel.RemovePreCreature(t), CreatureController.RemoveEntity(t, "SummonRequestInternal"), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25321), !1)
     }
     static async SummonRandomRequestInternal(e) {
-        e = await Net_1.Net.CallAsync(26644, e);
-        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20806), !1)
+        e = await Net_1.Net.CallAsync(17508, e);
+        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27275), !1)
     }
     static async Summon2RequestInternal(e, t, r) {
-        e = await Net_1.Net.CallAsync(17090, e);
-        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.CreatureModel.RemovePreCreature(t), CreatureController.RemoveEntity(t, "Summon2RequestInternal"), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27863), !1) : (EntitySystem_1.EntitySystem.Get(r).GetComponent(0).SetSummonsVersion(e.K7n), !0)
+        e = await Net_1.Net.CallAsync(27633, e);
+        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.CreatureModel.RemovePreCreature(t), CreatureController.RemoveEntity(t, "Summon2RequestInternal"), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21297), !1) : (EntitySystem_1.EntitySystem.Get(r).GetComponent(0).SetSummonsVersion(e.K7n), !0)
     }
     static async RemoveSummonEntityRequest(e, t, r) {
         var o = Protocol_1.Aki.Protocol.scs.create(),
-            r = (o.xKn = [ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(r)], o.PKn = Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce, o.r5n = e, o.YWn = ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(t), await Net_1.Net.CallAsync(16594, o));
-        return r.G9n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 24252), !1)
+            r = (o.xKn = [ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(r)], o.PKn = Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce, o.r5n = e, o.YWn = ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(t), await Net_1.Net.CallAsync(15898, o));
+        return r.G9n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 18609), !1)
     }
     static async RemoveSummonEntityByServerIdRequest(e, t, r) {
         var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity?.GetComponent(0).GetEntityType(),
             a = Protocol_1.Aki.Protocol.scs.create(),
-            r = (a.xKn = [MathUtils_1.MathUtils.NumberToLong(r)], a.PKn = o && o === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeNormal : Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce, a.r5n = e, a.YWn = ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(t), await Net_1.Net.CallAsync(16594, a));
-        return r.G9n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 24252), !1)
+            r = (a.xKn = [MathUtils_1.MathUtils.NumberToLong(r)], a.PKn = o && o === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeNormal : Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce, a.r5n = e, a.YWn = ModelManager_1.ModelManager.CreatureModel.GetServerEntityId(t), await Net_1.Net.CallAsync(15898, a));
+        return r.G9n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 18609), !1)
     }
     static async ChangeEntityRoleRequest(e, t) {
         var r, o;
-        return 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.ChangeEntityRoleRequest] 实体ID无效。", ["EntityId", e]), !1) : (r = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)) ? ((o = Protocol_1.Aki.Protocol.hcs.create()).s5n = MathUtils_1.MathUtils.NumberToLong(r), o.W5n = t, !(!(t = await Net_1.Net.CallAsync(24016, o)) || (t.KRs ? (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)) ? (o.Entity.GetComponent(0).SetPlayerId(t.W5n), o.IsInit && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.W5n, o.Entity.GetComponent(1).SetAutonomous(t)), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.ChangeEntityRoleRequest] 不存在实体Entity。", ["CreatureDataId", r]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.ChangeEntityRoleRequest] 改变权限失败。", ["EntityId", e]), 1)))) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.ChangeEntityRoleRequest] 实体ID无效。", ["EntityId", e], ["CreatureDataId", r]), !1)
+        return 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.ChangeEntityRoleRequest] 实体ID无效。", ["EntityId", e]), !1) : (r = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)) ? ((o = Protocol_1.Aki.Protocol.hcs.create()).s5n = MathUtils_1.MathUtils.NumberToLong(r), o.W5n = t, !(!(t = await Net_1.Net.CallAsync(20946, o)) || (t.KRs ? (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)) ? (o.Entity.GetComponent(0).SetPlayerId(t.W5n), o.IsInit && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.W5n, o.Entity.GetComponent(1).SetAutonomous(t)), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.ChangeEntityRoleRequest] 不存在实体Entity。", ["CreatureDataId", r]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.ChangeEntityRoleRequest] 改变权限失败。", ["EntityId", e]), 1)))) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.ChangeEntityRoleRequest] 实体ID无效。", ["EntityId", e], ["CreatureDataId", r]), !1)
     }
     static async H$a(e) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
@@ -247,8 +247,8 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     static async SceneLoadingFinishRequest(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 5, "世界加载完成", ["SceneId", e]);
         var t = new Protocol_1.Aki.Protocol.zds,
-            e = (t.BKn = e, await Net_1.Net.CallAsync(18815, t));
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25519)
+            e = (t.BKn = e, await Net_1.Net.CallAsync(20074, t));
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27911)
     }
     static DBi() {
         UE.KuroTencentCOSLibrary.ClearAllProgressCallback(), this.nZa && ((0, puerts_1.releaseManualReleaseDelegate)(this.UploadEventCallBack), this.nZa = void 0)
@@ -258,26 +258,26 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     }
     static AnimalDieRequest(e, t) {
         var r = Protocol_1.Aki.Protocol.pes.create();
-        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.l8n = Protocol_1.Aki.Protocol.Gks.create(), r.l8n.X = t.X, r.l8n.Y = t.Y, r.l8n.Z = t.Z, Net_1.Net.Call(24493, r, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAnimalEntityNotExist && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16218)
+        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.l8n = Protocol_1.Aki.Protocol.Gks.create(), r.l8n.X = t.X, r.l8n.Y = t.Y, r.l8n.Z = t.Z, Net_1.Net.Call(18443, r, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAnimalEntityNotExist && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26306)
         })
     }
     static AnimalDropItemRequest(e) {
         var t = Protocol_1.Aki.Protocol.Ies.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(18505, t, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAnimalEntityNotExist && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15688)
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(17736, t, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAnimalEntityNotExist && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25665)
         })
     }
     static AnimalDestroyRequest(e) {
         var t = Protocol_1.Aki.Protocol.Ees.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(26992, t, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAnimalEntityNotExist && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26651)
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(25606, t, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAnimalEntityNotExist && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25399)
         })
     }
     static LandingDamageRequest(e, t, r) {
         var o = Protocol_1.Aki.Protocol.yis.create();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), o.wKn = t, o.bKn = r, Net_1.Net.Call(27805, o, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21517)
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), o.wKn = t, o.bKn = r, Net_1.Net.Call(23120, o, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18071)
         })
     }
     static AddPublicTags(e, t) {
@@ -297,7 +297,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     static async HardnessModeChangedRequest(e, t) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e),
             r = Protocol_1.Aki.Protocol.Dcs.create();
-        return r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.$Wn = t, await Net_1.Net.CallAsync(25091, r), new Promise(e => {
+        return r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.$Wn = t, await Net_1.Net.CallAsync(28132, r), new Promise(e => {
             e(!0)
         })
     }
@@ -319,49 +319,48 @@ class CreatureController extends ControllerBase_1.ControllerBase {
             var l = r.$Rs,
                 e = (a.JoinSceneInfo = l).d5n,
                 n = (ControllerHolder_1.ControllerHolder.GameModeController.CheckIsSameMapTravel(e) && (a.IsSameMapTraveling = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearSceneBegin), await GlobalData_1.GlobalData.ClearSceneDone?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] 场景清理完成"), Net_1.Net.ResumeAllNotifyCallback(), CombatMessageController_1.CombatMessageController.FlushMessagePack(), a.LoadingPhase = 2, o.LeavingLevel = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] Begin", ["InstanceId", e]), Protocol_1.Aki.Protocol.EC_.create());
-            if (n.brl = l.brl, Net_1.Net.Call(20428, n, () => {}), o.SetIsLoadingScene(!0), ControllerHolder_1.ControllerHolder.GameModeController.SetGameModeData(e, l.E7n))
+            if (n.brl = l.brl, Net_1.Net.Call(27364, n, () => {}), o.SetIsLoadingScene(!0), ControllerHolder_1.ControllerHolder.GameModeController.SetGameModeData(e, l.E7n))
                 if (CreatureController.ResumeId(MathUtils_1.MathUtils.LongToBigInt(r.HRs)), o.SetInstanceId(e), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e, ModelManager_1.ModelManager.MapModel.LastHighLevelArea = l.bq1, o.InitEntityDataConfig(ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId)) {
                     PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), o.InitDynamicEntityDataConfig(), FormationDataController_1.FormationDataController.RefreshPlayerEntities(), o.SetWorldOwner(l.nIs), o.SetSceneId(l.BKn), o.SetSceneTraceId(MathUtils_1.MathUtils.LongToBigInt(l.brl));
-                    var n = l.RRs,
-                        i = l.TRs;
-                    if (i) {
-                        const M = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-                        var _ = i.find(e => e.W5n === M);
-                        _ ? (CharacterBuffController_1.default.SetHandlePrefix(_.mRs, _.CRs), ModelManager_1.ModelManager.CombatMessageModel.SetLastPrefix(_.mRs), ModelManager_1.ModelManager.OnlineModel.SetPlayerGravityIsNormal(_.ZE_)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.JoinSceneNotify] 未找到自身玩家信息", ["PlayerId", M])
+                    n = l.RRs, r = l.TRs;
+                    if (r) {
+                        const c = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+                        var i = r.find(e => e.W5n === c);
+                        i ? (CharacterBuffController_1.default.SetHandlePrefix(i.mRs, i.CRs), ModelManager_1.ModelManager.CombatMessageModel.SetLastPrefix(i.mRs), ModelManager_1.ModelManager.OnlineModel.SetPlayerGravityIsNormal(i.ZE_)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.JoinSceneNotify] 未找到自身玩家信息", ["PlayerId", c])
                     }
                     CreatureController.lfr(n.gDs), ModelManager_1.ModelManager.BlackboardModel.SetWorldBlackboardByProtocol(l.pIs);
                     let e = Global_1.Global.BaseCharacter = void 0,
                         t = void 0;
-                    if (i) {
-                        var C = new Array;
-                        for (const y of i) {
-                            var s = y.W5n,
-                                d = new ScenePlayerData_1.ScenePlayerData(s),
-                                u = (d.SetTimerStart(), new Array);
-                            for (const v of y.ERs) {
-                                var g = [];
-                                for (const f of v.gRs) {
-                                    var c = new SceneTeamData_1.SceneTeamRole;
-                                    c.CreatureDataId = MathUtils_1.MathUtils.LongToNumber(f.F4n), c.RoleId = f.Q6n, c.OnStageWithoutControl = f.eT_, g.push(c)
+                    if (r) {
+                        var _ = new Array;
+                        for (const M of r) {
+                            var C = M.W5n,
+                                s = new ScenePlayerData_1.ScenePlayerData(C, M.p6n),
+                                d = (s.SetTimerStart(), new Array);
+                            for (const y of M.ERs) {
+                                var u = [];
+                                for (const v of y.gRs) {
+                                    var g = new SceneTeamData_1.SceneTeamRole;
+                                    g.CreatureDataId = MathUtils_1.MathUtils.LongToNumber(v.F4n), g.RoleId = v.Q6n, g.OnStageWithoutControl = v.eT_, u.push(g)
                                 }
-                                u.push({
-                                    GroupType: v.USs,
-                                    GroupRoleList: g,
-                                    CurrentRoleId: v.NVn,
-                                    LivingState: ControllerHolder_1.ControllerHolder.SceneTeamController.GetLivingSate(v.JEs)
+                                d.push({
+                                    GroupType: y.USs,
+                                    GroupRoleList: u,
+                                    CurrentRoleId: y.NVn,
+                                    LivingState: ControllerHolder_1.ControllerHolder.SceneTeamController.GetLivingSate(y.JEs)
                                 })
                             }
-                            C.push({
-                                PlayerId: s,
-                                CurrentGroupType: y.USs,
-                                Groups: u
-                            }), o.AddScenePlayerData(y.W5n, d), y.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (e = y.P5n, t = y.g8n)
+                            _.push({
+                                PlayerId: C,
+                                CurrentGroupType: M.USs,
+                                Groups: d
+                            }), o.AddScenePlayerData(M.W5n, s), M.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (e = M.P5n, t = M.g8n)
                         }
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 48, "[CreatureController.JoinSceneNotify] 全量更新编队", ["编队数据", C]), ModelManager_1.ModelManager.SceneTeamModel.UpdateAllPlayerData(C), ModelManager_1.ModelManager.VehicleModel.UpdateAllPlayerVehicleData(i)
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 48, "[CreatureController.JoinSceneNotify] 全量更新编队", ["编队数据", _]), ModelManager_1.ModelManager.SceneTeamModel.UpdateAllPlayerData(_), ModelManager_1.ModelManager.VehicleModel.UpdateAllPlayerVehicleData(r)
                     }
                     ModelManager_1.ModelManager.OnlineModel.ResetContinuingChallengeConfirmState(), a.SetBornInfo(e, t), TimeOfDayController_1.TimeOfDayController.SyncSceneTime(l.ARs.rjn, l.ARs.ojn, l.ARs.FRs);
-                    _ = Number(MathUtils_1.MathUtils.LongToBigInt(l.ARs.FRs));
-                    if (EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncSceneTime, l.ARs.rjn, l.ARs.ojn, _), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitArea, l.wRs), o.SetRestoreEntityId(l.xRs), ControllerHolder_1.ControllerHolder.GameAudioController.UpdateAudioState(l.wSs), ControllerHolder_1.ControllerHolder.GameAudioController.UpdateLoadingTypeFromTransitionOption(r.f5n), ModelManager_1.ModelManager.BulletModel.SceneBulletOwnerId = MathUtils_1.MathUtils.LongToNumber(l.tla), GameModeModel_1.GameModeModel.EnableLoadMapMode) {
+                    i = Number(MathUtils_1.MathUtils.LongToBigInt(l.ARs.FRs));
+                    if (EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncSceneTime, l.ARs.rjn, l.ARs.ojn, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitArea, l.wRs), o.SetRestoreEntityId(l.xRs), ControllerHolder_1.ControllerHolder.GameAudioController.UpdateAudioState(l.wSs), ModelManager_1.ModelManager.BulletModel.SceneBulletOwnerId = MathUtils_1.MathUtils.LongToNumber(l.tla), GameModeModel_1.GameModeModel.EnableLoadMapMode) {
                         n = ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.get(ModelManager_1.ModelManager.GameModeModel.MapPath);
                         if (n && 0 !== n.size) await ControllerHolder_1.ControllerHolder.LoadMapController.Load(ModelManager_1.ModelManager.GameModeModel.JoinSceneInfo);
                         else switch (ModelManager_1.ModelManager.GameModeModel.LoadMapMode) {
@@ -372,7 +371,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
                                 await ControllerHolder_1.ControllerHolder.LoadMapController.Load(ModelManager_1.ModelManager.GameModeModel.JoinSceneInfo)
                         }
                     } else await ControllerHolder_1.ControllerHolder.GameModeController.Load(ModelManager_1.ModelManager.GameModeModel.JoinSceneInfo);
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitStaticEntity, l), ControllerHolder_1.ControllerHolder.GameAudioController.UpdateLoadingType(void 0), a.IsSameMapTraveling = !1
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitStaticEntity, l), a.IsSameMapTraveling = !1
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.JoinSceneNotify] 初始化EntityDataConfig失败。", ["InstanceId", e]);
             else Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] 设置GameModeData失败。", ["InstanceId", e])
         }
@@ -418,10 +417,10 @@ class CreatureController extends ControllerBase_1.ControllerBase {
             n = e.LEs,
             i = e.zHn,
             _ = e.rVn,
-            C = e.b6g;
+            C = e.eVg;
         if (this.CheckEnableEntityLog(i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:创建实体] CreateEntity(开始)", ["CreatureDataId", t], ["ConfigType", a], ["PbDataId", l], ["PrefabId", n], ["IsVisible", _], ["IsDisableByServer", C], ["Context", r]), SeamlessTravelController_1.SeamlessTravelController.WasRoleInSeamlessTraveling(t)) {
             const u = ModelManager_1.ModelManager.SeamlessTravelModel.GetSeamlessTravelRoleEntityHandle(t);
-            u?.Entity.GetComponent(144)?.StopFadeOut();
+            u?.Entity.GetComponent(146)?.StopFadeOut();
             var s = u?.Entity?.GetComponent(0);
             return s ? (ModelManager_1.ModelManager.CreatureModel.RemoveEntity(t, "无缝加载复用实体"), u.CreatureDataId = t, ModelManager_1.ModelManager.CreatureModel.AddEntity(t, u), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "[无缝加载:重新添加保留实体", ["creatureDataId", t]), ModelManager_1.ModelManager.CreatureModel.CheckSetPrefabEntity(u), s.SetCreatureDataId(t), s.SetLocation(e.l8n), s.SetRotation(e._8n), u) : void(Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 50, "无缝加载复用Entity失败"))
         }
@@ -447,7 +446,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
                         return void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[实体生命周期:创建实体] 下发了不支持的实体类型, 创建实体失败。", ["CreatureDataId", t], ["ConfigType", a], ["PbDataId", l], ["PrefabId", n], ["EntityType", i]))
                 }
                 if (e?.Valid) {
-                    if (e.Entity.GetComponent(144)?.StopFadeOut(), o.AddEntity(t, e), ControllerHolder_1.ControllerHolder.CharacterController.InitData(e, e.Entity, d)) return CreatureController.SetEntityEnable(e.Entity, _ && !C, "CreatureController.CreateEntity"), o.AddLoadingEntity(e), o.AddOwnerEntityInfo(t), s = e.Entity.GetComponent(0), o.CheckSetPrefabEntity(e), this.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:创建实体] 实体详细数据。", ["CreatureDataId", t], ["EntityId", e.Id], ["ConfigType", a], ["EntityType", s.GetEntityType()], ["PbDataId", l], ["PrefabId", n], ["ModelId", s.GetModelId()], ["ModelBlueprintPath", s.ModelBlueprintPath], ["Visible", s.GetVisible()], ["DisableByServer", s.IsDisableByServer()], ["PlayerId", s.GetPlayerId()], ["OwnerId", s.GetOwnerId()], ["Location", s.GetLocation()], ["Rotation", s.GetRotation()], ["Flag", e.Entity?.Flag]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CreateEntity, s, e), e;
+                    if (e.Entity.GetComponent(146)?.StopFadeOut(), o.AddEntity(t, e), ControllerHolder_1.ControllerHolder.CharacterController.InitData(e, e.Entity, d)) return CreatureController.SetEntityEnable(e.Entity, _ && !C, "CreatureController.CreateEntity"), o.AddLoadingEntity(e), o.AddOwnerEntityInfo(t), s = e.Entity.GetComponent(0), o.CheckSetPrefabEntity(e), this.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:创建实体] 实体详细数据。", ["CreatureDataId", t], ["EntityId", e.Id], ["ConfigType", a], ["EntityType", s.GetEntityType()], ["PbDataId", l], ["PrefabId", n], ["ModelId", s.GetModelId()], ["ModelBlueprintPath", s.ModelBlueprintPath], ["Visible", s.GetVisible()], ["DisableByServer", s.IsDisableByServer()], ["PlayerId", s.GetPlayerId()], ["OwnerId", s.GetOwnerId()], ["Location", s.GetLocation()], ["Rotation", s.GetRotation()], ["Flag", e.Entity?.Flag]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CreateEntity, s, e), e;
                     Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[实体生命周期:创建实体] InitData失败，创建实体失败。", ["CreatureDataId", t], ["ConfigType", a], ["PbDataId", l], ["PrefabId", n]), o.RemoveEntity(t, "CreateEntity执行InitData失败"), ControllerHolder_1.ControllerHolder.CharacterController.Destroy(e)
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[实体生命周期:创建实体] entity.Valid=false，创建实体失败。", ["CreatureDataId", t], ["ConfigType", a], ["PbDataId", l], ["PrefabId", n])
             } else this.CheckEnableEntityLog(i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 35, "[实体生命周期:创建实体] CreateEntity(平台拦截)", ["CreatureDataId", t], ["ConfigType", e.ZHn], ["PbDataId", e.v9n], ["EntityType", i], ["Context", r])
@@ -520,14 +519,14 @@ class CreatureController extends ControllerBase_1.ControllerBase {
                 }
                 e = Protocol_1.Aki.Protocol.ges.create();
                 const _ = i.GetCreatureDataId();
-                e.F4n = MathUtils_1.MathUtils.NumberToLong(_), this.CheckEnableEntityLog(n) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:创建实体] 请求Activate实体", ["CreatureDataId", _], ["PbDataId", i.GetPbDataId()], ["EntityId", n.Id]), Net_1.Net.Call(24230, e, t => {
+                e.F4n = MathUtils_1.MathUtils.NumberToLong(_), this.CheckEnableEntityLog(n) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:创建实体] 请求Activate实体", ["CreatureDataId", _], ["PbDataId", i.GetPbDataId()], ["EntityId", n.Id]), Net_1.Net.Call(24300, e, t => {
                     var r = 8 & (n.Entity?.Flag ?? 0);
                     if (!r) {
                         let e = !1;
                         if (t)
-                            if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) e = !0, ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 24880, void 0, !1, !0);
+                            if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) e = !0, ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23420, void 0, !1, !0);
                             else {
-                                CreatureController.SetEntityEnable(n.Entity, t.rVn && !i.IsDisableByServer(), "EntityActiveResponse"), ModelManager_1.ModelManager.GameModeModel.IsMulti && n.Entity.GetComponent(50)?.SwitchControl(t.Ixg === ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
+                                CreatureController.SetEntityEnable(n.Entity, t.rVn && !i.IsDisableByServer(), "EntityActiveResponse"), ModelManager_1.ModelManager.GameModeModel.IsMulti && n.Entity.GetComponent(52)?.SwitchControl(t.Ixg === ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
                                 var r = WorldGlobal_1.WorldGlobal.ToUeVector(t.l8n),
                                     o = WorldGlobal_1.WorldGlobal.ToUeRotator(t._8n);
                                 n.Entity.GetComponent(1)?.SetActorLocationAndRotation(r, o, "ActivateEntityRequest");
@@ -583,11 +582,11 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     }
     static ChangeLockTagByCreatureGenId(e, t) {
         var r;
-        for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity.GetComponent(0).GetOwnerId() === e && (r = o.Entity.GetComponent(114)) && r.ChangeLockTag(t)
+        for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity.GetComponent(0).GetOwnerId() === e && (r = o.Entity.GetComponent(116)) && r.ChangeLockTag(t)
     }
     static ChangeLockTagByTeleportPbDataId(e, t) {
         var r;
-        for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity.GetComponent(0).GetPbDataId() === e && (r = o.Entity.GetComponent(114)) && r.ChangeLockTag(t)
+        for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity.GetComponent(0).GetPbDataId() === e && (r = o.Entity.GetComponent(116)) && r.ChangeLockTag(t)
     }
     static LoadActorByPbModelConfig(e, t) {
         var r = UE.KismetSystemLibrary.Conv_SoftClassPathToSoftClassRef(UE.KismetSystemLibrary.MakeSoftObjectPath(e.BluePrintClass));
@@ -631,7 +630,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     }
     static MonsterBoomRequest(e, t) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
-        e && e.Entity && CombatMessage_1.CombatNet.Send(22214, e.Entity, Protocol_1.Aki.Protocol.be_.create({
+        e && e.Entity && CombatMessage_1.CombatNet.Send(21125, e.Entity, Protocol_1.Aki.Protocol.be_.create({
             qKn: t
         }))
     }
@@ -674,26 +673,26 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     }
     static SetActorVisible(e, t, r, o, a, l = !1) {
         var n, i;
-        e?.Valid && (n = e.GetComponent(1), i = e.GetComponent(111), Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 28, "CreatureController.SetActorVisible", ["Visible", t], ["EntityId", e.Id], ["Reason", a]), n.SetActorVisible(t, a), n.SetCollisionEnable(r, a), i?.SetIsInGame(t), this.SetActorMovable(e, o, a), l) && CreatureController.gfr(e, t)
+        e?.Valid && (n = e.GetComponent(1), i = e.GetComponent(113), Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 28, "CreatureController.SetActorVisible", ["Visible", t], ["EntityId", e.Id], ["Reason", a]), n.SetActorVisible(t, a), n.SetCollisionEnable(r, a), i?.SetIsInGame(t), this.SetActorMovable(e, o, a), l) && CreatureController.gfr(e, t)
     }
     static SetActorMovable(e, t, r) {
-        var o, a = e.GetComponent(124),
-            l = e.GetComponent(125);
+        var o, a = e.GetComponent(126),
+            l = e.GetComponent(127);
         a && l && !t != !!(o = ModelManager_1.ModelManager.CreatureModel.ActorMovableHandleMap.get(e.Id)) && (t ? (a.Enable(o[0], r), l.Enable(o[1], r), ModelManager_1.ModelManager.CreatureModel.ActorMovableHandleMap.delete(e.Id)) : (o = [a.Disable(r), l.Disable(r)], ModelManager_1.ModelManager.CreatureModel.ActorMovableHandleMap.set(e.Id, o)))
     }
     static Cfr(e, t) {
         var r = e.GetComponent(0),
             o = Protocol_1.Aki.Protocol.le_.create();
-        o.s5n = MathUtils_1.MathUtils.NumberToLong(r.GetCreatureDataId()), o.rVn = t, CombatMessage_1.CombatNet.Send(28798, e, o)
+        o.s5n = MathUtils_1.MathUtils.NumberToLong(r.GetCreatureDataId()), o.rVn = t, CombatMessage_1.CombatNet.Send(20489, e, o)
     }
     static thg(e, t) {
         var r = e.GetComponent(0),
             o = Protocol_1.Aki.Protocol.Hag.create();
-        o.s5n = MathUtils_1.MathUtils.NumberToLong(r.GetCreatureDataId()), o.yIs = t, CombatMessage_1.CombatNet.Send(22651, e, o)
+        o.s5n = MathUtils_1.MathUtils.NumberToLong(r.GetCreatureDataId()), o.yIs = t, CombatMessage_1.CombatNet.Send(28018, e, o)
     }
     static gfr(e, t) {
         var r, o;
-        ModelManager_1.ModelManager.GameModeModel.IsMulti && (r = e.GetComponent(0), (o = Protocol_1.Aki.Protocol.Oe_.create()).s5n = MathUtils_1.MathUtils.NumberToLong(r.GetCreatureDataId()), o.oVn = t, CombatMessage_1.CombatNet.Send(23236, e, o))
+        ModelManager_1.ModelManager.GameModeModel.IsMulti && (r = e.GetComponent(0), (o = Protocol_1.Aki.Protocol.Oe_.create()).s5n = MathUtils_1.MathUtils.NumberToLong(r.GetCreatureDataId()), o.oVn = t, CombatMessage_1.CombatNet.Send(25922, e, o))
     }
     static RecoverDensityEntity(e, t) {
         var r = this.GetDensityItemByPbDataId(e);
@@ -713,14 +712,14 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     }
     static uf1(e) {
         var t = Protocol_1.Aki.Protocol.Zes.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(25305, t, e => {
-            e && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28479)
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(21549, t, e => {
+            e && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 15220)
         })
     }
     static SetKawaiiEnable(e) {
         var t, r = ModelManager_1.ModelManager.CreatureModel;
         r.SetKawaiiMask(0 < e);
-        for (const o of r.GetAllEntities()) o.Valid && (t = o.Entity?.GetComponent(188))?.Actor?.Mesh && (0 < e ? t.Actor.Mesh.KuroLodMask &= CreatureModel_1.ENABLE_KAWAII_MASK : t.Actor.Mesh.KuroLodMask |= CreatureModel_1.DISABLE_KAWAII_MASK)
+        for (const o of r.GetAllEntities()) o.Valid && (t = o.Entity?.GetComponent(190))?.Actor?.Mesh && (0 < e ? t.Actor.Mesh.KuroLodMask &= CreatureModel_1.ENABLE_KAWAII_MASK : t.Actor.Mesh.KuroLodMask |= CreatureModel_1.DISABLE_KAWAII_MASK)
     }
     static OnModifyEntityCampNotify(e, t) {
         var r, o, a;
@@ -750,7 +749,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     for (const o of e.QRs) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(o.s5n));
         if (!t?.Valid) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 19, "[CreatureController.MonsterAttributeArrayNotify] 更新Monster属性失败, Entity无效或不存在。", ["CreatureDataId", o.s5n]));
-        var r = t.Entity.GetComponent(184);
+        var r = t.Entity.GetComponent(186);
         if (r)
             for (const a of Object.keys(o.GSs)) r.SetBaseValue(Number(a), o.GSs[a])
     }
@@ -768,7 +767,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
 }, CreatureController.x0r = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-    t.Entity.GetComponent(46)?.SetVisionData(e), t.Entity.GetComponent(0).VisionServerEntityIds = e.CIs.map(e => MathUtils_1.MathUtils.LongToNumber(e.Z5n)), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.EntityVisionSkillChanged)
+    t.Entity.GetComponent(48)?.SetVisionData(e), t.Entity.GetComponent(0).VisionServerEntityIds = e.CIs.map(e => MathUtils_1.MathUtils.LongToNumber(e.Z5n)), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.EntityVisionSkillChanged)
 }, CreatureController.w0r = e => {
     var t, r = MathUtils_1.MathUtils.LongToNumber(e.s5n),
         o = ModelManager_1.ModelManager.CreatureModel.GetEntity(r);
@@ -794,11 +793,11 @@ class CreatureController extends ControllerBase_1.ControllerBase {
 }, CreatureController.X0r = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-    r ? ((r = r.Entity.GetComponent(218))?.AddTag(1008164187), e.W5n !== ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (r?.AddTag(1961456719), r?.AddTag(1800978500))) : Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[CreatureController.AnimalDieNotify] 不存Entity。", ["CreatureDataId", t])
+    r ? ((r = r.Entity.GetComponent(220))?.AddTag(1008164187), e.W5n !== ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (r?.AddTag(1961456719), r?.AddTag(1800978500))) : Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[CreatureController.AnimalDieNotify] 不存Entity。", ["CreatureDataId", t])
 }, CreatureController.B0r = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-    r ? (r.Entity.GetComponent(0).SetHardnessModeId(e.$Wn), (r = r.Entity.GetComponent(66)).SetHardnessModeId(e.$Wn), r.RefreshHardnessModeConfig()) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 14, "[CreatureController.HardnessModeChangedNotify] entity为空。", ["creatureDataId", t])
+    r ? (r.Entity.GetComponent(0).SetHardnessModeId(e.$Wn), (r = r.Entity.GetComponent(68)).SetHardnessModeId(e.$Wn), r.RefreshHardnessModeConfig()) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 14, "[CreatureController.HardnessModeChangedNotify] entity为空。", ["creatureDataId", t])
 }, CreatureController.PushContextIdNotify = e => {
     ModelManager_1.ModelManager.CombatMessageModel.SetLastMessageId(MathUtils_1.MathUtils.LongToBigInt(e.s5n))
 }, CreatureController.JoinSceneNotify = e => {
@@ -820,9 +819,10 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         e || Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 29, "切换DataLayer失败", ["unloads", t.join()], ["newLoads", r.join()])
     }, e.WJc, e.c8f, e.Agf, e.Dgf)
 }, CreatureController.N0r = e => {
-    var e = e.jRs.W5n,
-        t = new ScenePlayerData_1.ScenePlayerData(e);
-    t.SetTimerStart(), t.SetRemoteSceneLoading(!0), ModelManager_1.ModelManager.CreatureModel.AddScenePlayerData(e, t), ModelManager_1.ModelManager.VehicleModel.AddOtherPlayerVehicleData(e), ModelManager_1.ModelManager.OnlineModel.SetContinuingChallengeConfirmState(e, 2), ModelManager_1.ModelManager.OnlineModel.DeleteOtherScenePlayerDataList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ScenePlayerChanged)
+    var e = e.jRs,
+        t = e.W5n,
+        e = new ScenePlayerData_1.ScenePlayerData(t, e.p6n);
+    e.SetTimerStart(), e.SetRemoteSceneLoading(!0), ModelManager_1.ModelManager.CreatureModel.AddScenePlayerData(t, e), ModelManager_1.ModelManager.VehicleModel.AddOtherPlayerVehicleData(t), ModelManager_1.ModelManager.OnlineModel.SetContinuingChallengeConfirmState(t, 2), ModelManager_1.ModelManager.OnlineModel.DeleteOtherScenePlayerDataList(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ScenePlayerChanged)
 }, CreatureController.Tku = new Array, CreatureController.IEa = new WaitEntityToLoadTask_1.WaitEntityToLoadTask(_a.LEa.bind(_a), _a.cfr.bind(_a)), CreatureController.nja = {
     Result: 0,
     Component: void 0
@@ -838,7 +838,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
     if (r) {
-        r = r.Entity?.GetComponent(189) ?? r.Entity?.GetComponent(250);
+        r = r.Entity?.GetComponent(191) ?? r.Entity?.GetComponent(252);
         if (r) {
             var o = Vector_1.Vector.Create(e.wI_);
             if (ModelManager_1.ModelManager.TeleportModel?.IsTeleport)

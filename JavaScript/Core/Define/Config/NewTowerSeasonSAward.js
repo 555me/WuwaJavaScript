@@ -21,11 +21,14 @@ class NewTowerSeasonSAward {
     get DropId() {
         return this.dropid()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    get MotorPreviewId() {
+        return this.motorpreviewid()
     }
-    static getRootAsNewTowerSeasonSAward(t, s) {
-        return (s || new NewTowerSeasonSAward).__init(t.readInt32(t.position()) + t.position(), t)
+    __init(t, r) {
+        return this.z7 = t, this.J7 = r, this
+    }
+    static getRootAsNewTowerSeasonSAward(t, r) {
+        return (r || new NewTowerSeasonSAward).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -45,6 +48,10 @@ class NewTowerSeasonSAward {
     }
     dropid() {
         var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    motorpreviewid() {
+        var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

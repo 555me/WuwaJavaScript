@@ -2,51 +2,52 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityCache = void 0;
-const LocalStorage_1 = require("../../Common/LocalStorage"),
+const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
+    LocalStorage_1 = require("../../Common/LocalStorage"),
     LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class ActivityCache {
     constructor() {
-        this.nNe = new Map, this.Gjg = void 0
+        this.nNe = new Map, this.d$g = void 0
     }
     InitData() {
-        this.nNe = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity) ?? new Map, this.Gjg = ModelManager_1.ModelManager.ServerStorageModel.Get(1)
+        this.nNe = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity) ?? new Map, this.d$g = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.XU1)
     }
     OnReceiveActivityData() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap();
-        const t = new Array;
-        e.forEach((e, a) => {
+        const a = new Array;
+        e.forEach((e, t) => {
             e = e.GetCacheKey();
-            t.push(e)
+            a.push(e)
         });
-        var a = Array.from(this.nNe.keys()),
-            r = a.length;
-        for (let e = 0; e < r; e++) t.includes(a[e]) || this.nNe.delete(a[e]);
-        r !== this.nNe.size && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity, this.nNe), this.Fjg()
+        var t = Array.from(this.nNe.keys()),
+            o = t.length;
+        for (let e = 0; e < o; e++) a.includes(t[e]) || this.nNe.delete(t[e]);
+        o !== this.nNe.size && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity, this.nNe), this.m$g()
     }
-    Fjg() {
+    m$g() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap();
-        const o = new Map;
-        e.forEach((e, a) => {
+        const r = new Map;
+        e.forEach((e, t) => {
             e = e.GetCacheKey();
-            o.set(e, a)
-        }), this.nNe.forEach((e, a) => {
-            if (o.has(a)) {
-                var t = o.get(a);
-                for (const r of e) this.Gjg.Get(t, r.Key) || this.Gjg.Set(t, r.Key, r.Value)
+            r.set(e, t)
+        }), this.nNe.forEach((e, t) => {
+            if (r.has(t)) {
+                var a = r.get(t);
+                for (const o of e) this.d$g.Get(a, o.Key) || this.d$g.Set(a, o.Key, o.Value)
             }
         })
     }
-    SaveCacheData(e, a, t, r, o) {
-        a = this.Njg(a, t, r);
-        this.Gjg.Set(e.Id, a, o)
+    SaveCacheData(e, t, a, o, r) {
+        t = this.f$g(t, a, o);
+        this.d$g.Set(e.Id, t, r)
     }
-    GetCacheData(e, a, t, r, o) {
-        t = this.Njg(t, r, o), r = this.Gjg.Get(e.Id, t);
-        return void 0 !== r ? r : a
+    GetCacheData(e, t, a, o, r) {
+        a = this.f$g(a, o, r), o = this.d$g.Get(e.Id, a);
+        return void 0 !== o ? o : t
     }
-    Njg(e, a, t) {
-        return 1e5 * e + 1e3 * a + 100 * t
+    f$g(e, t, a) {
+        return 1e5 * e + 1e3 * t + 100 * a
     }
 }
 exports.ActivityCache = ActivityCache;

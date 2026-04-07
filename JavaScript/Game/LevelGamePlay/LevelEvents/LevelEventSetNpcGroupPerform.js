@@ -17,7 +17,7 @@ const Log_1 = require("../../../Core/Common/Log"),
 class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
     constructor() {
         super(...arguments), this.jye = Vector_1.Vector.Create(), this.OPt = void 0, this.nx = void 0, this.zpe = (e, r) => {
-            this.I9g(r)
+            this.z9g(r)
         }
     }
     ExecuteNew(e, r) {
@@ -25,10 +25,10 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
         var t = this.OPt.PerformType;
         switch (this.OPt.PerformType.Type) {
             case 0:
-                this.FinishExecute(this.G5g(t));
+                this.FinishExecute(this.e6g(t));
                 break;
             case 5:
-                this.F5g(t)
+                this.t6g(t)
         }
     }
     ExecuteWhenEntitiesReady() {
@@ -38,7 +38,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
             var t = e.PerformType;
             switch (t.Type) {
                 case 0:
-                    var o = this.T9g(e, r);
+                    var o = this.Z9g(e, r);
                     this.FinishExecute(o);
                     break;
                 case 5:
@@ -46,10 +46,10 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
             }
         } else this.FinishExecute(!1)
     }
-    F5g(e) {
+    t6g(e) {
         return !(!e || !e.Target || (this.CreateWaitEntityTask(e.Target), 0))
     }
-    N5g(t, o) {
+    i6g(t, o) {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent,
             i = e?.CreatureData.GetPbDataId();
         if (e && i) {
@@ -76,22 +76,22 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
     f7u(e, r) {
         if (!e || !e.Target) return !1;
         if (e.Initiator.Type !== IAction_1.ENpcGroupPerformInitiatorType.Player) return !1;
-        const t = this.N5g(e, r);
+        const t = this.i6g(e, r);
         if (!t) return !1;
         this.jye.Set(t.RelativeOffset[0], t.RelativeOffset[1], t.RelativeOffset[2]);
         const o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.Target),
             i = o?.Entity?.GetComponent(1);
-        var n = o?.Entity?.GetComponent(210);
-        return !!(o && i && n) && (EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.RemoveEntity, this.zpe) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.RemoveEntity, this.zpe), (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(30))?.AddCustomSetCollision(i, !0), n.AddWaitNpcTurnCompleteCallback(() => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演", ["configId", t.Id], ["PerformType", r], ["RoleId", t.RoleId], ["GroupPerformMark", e.GroupPerformMark], ["RelativeOffset", t.RelativeOffset]), this.V5g(o, i, t)
+        var n = o?.Entity?.GetComponent(212);
+        return !!(o && i && n) && (EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.RemoveEntity, this.zpe) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.RemoveEntity, this.zpe), (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(32))?.AddCustomSetCollision(i, !0), n.AddWaitNpcTurnCompleteCallback(() => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演", ["configId", t.Id], ["PerformType", r], ["RoleId", t.RoleId], ["GroupPerformMark", e.GroupPerformMark], ["RelativeOffset", t.RelativeOffset]), this.r6g(o, i, t)
         }), !0)
     }
-    V5g(r, t, o) {
+    r6g(r, t, o) {
         const i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (i?.Valid && t.Valid) {
             var e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i.CreatureData.GetPbDataId());
-            const a = i.Entity.GetComponent(30),
-                s = t.Entity.GetComponent(30);
+            const a = i.Entity.GetComponent(32),
+                s = t.Entity.GetComponent(32);
             if (a) {
                 var n = t.ActorTransform.TransformVector(this.jye.ToUeVector()),
                     n = (this.jye.DeepCopy(n), this.jye.AdditionEqual(t.ActorLocationProxy), ModelManager_1.ModelManager.RoleModel.IsMainRole(e));
@@ -105,7 +105,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
                                 s?.AddCustomPlayMontage(o.NpcMontage, o.NpcAbpMontageId, () => {
                                     a?.AddCustomPlayMontage(f)
                                 }, () => {
-                                    this.I9g(r)
+                                    this.z9g(r)
                                 })
                             })
                         })
@@ -114,12 +114,12 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
             } else this.FinishExecute(!1)
         } else this.FinishExecute(!1)
     }
-    I9g(e) {
-        var r = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(30),
+    z9g(e) {
+        var r = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(32),
             t = e?.Entity?.GetComponent(1);
         t && r?.AddCustomSetCollision(t, !1), r?.AddCustomSetPlayerControl(!1), e && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.FinishExecute(!0)
     }
-    G5g(e) {
+    e6g(e) {
         if (e && e.Follower) {
             var r = e.Initiator.Initiator;
             switch (r.Type) {
@@ -133,7 +133,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
         }
         return !1
     }
-    T9g(e, r) {
+    Z9g(e, r) {
         var t, o = e.PerformType,
             i = this.g7u(o.Initiator.Initiator),
             n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o.Follower);

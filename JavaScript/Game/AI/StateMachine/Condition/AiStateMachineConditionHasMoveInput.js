@@ -9,21 +9,21 @@ class AiStateMachineConditionHasMoveInput extends AiStateMachineCondition_1.AiSt
     constructor() {
         super(...arguments), this.Awu = (t, e) => {
             this.ResultSelf = this.Node.MoveComponent.HasMoveInput || !!this.Node.FloatingComponent?.HasFloatingMoveInput, this.Node?.Activated && this.Node.Owner.TickStateMachine(this.Result, "AiStateMachineConditionHasMoveInput", this.Node.Name)
-        }, this.CHg = (t, e) => {
+        }, this.$Hg = (t, e) => {
             this.ResultSelf = this.Node.MoveComponent.HasMoveInput || !!this.Node.FloatingComponent?.HasFloatingMoveInput, this.Node?.Activated && this.Node.Owner.TickStateMachine(this.Result, "AiStateMachineConditionHasFloatingMoveInput", this.Node.Name)
         }
     }
     RegisterEvents() {
         if (super.RegisterEvents() && this.Node && this.Node.Entity) {
             let t = !1;
-            return EventSystem_1.EventSystem.HasWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnInputMoveChanged, this.Awu) || (EventSystem_1.EventSystem.AddWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnInputMoveChanged, this.Awu), t = !0), EventSystem_1.EventSystem.HasWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.CHg) || (EventSystem_1.EventSystem.AddWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.CHg), t = !0), t
+            return EventSystem_1.EventSystem.HasWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnInputMoveChanged, this.Awu) || (EventSystem_1.EventSystem.AddWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnInputMoveChanged, this.Awu), t = !0), EventSystem_1.EventSystem.HasWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.$Hg) || (EventSystem_1.EventSystem.AddWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.$Hg), t = !0), t
         }
         return !1
     }
     UnregisterEvents() {
         if (super.UnregisterEvents() && this.Node && this.Node.Entity) {
             let t = !1;
-            return EventSystem_1.EventSystem.HasWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnInputMoveChanged, this.Awu) && (EventSystem_1.EventSystem.RemoveWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnInputMoveChanged, this.Awu), t = !0), EventSystem_1.EventSystem.HasWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.CHg) && (EventSystem_1.EventSystem.RemoveWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.CHg), t = !0), t
+            return EventSystem_1.EventSystem.HasWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnInputMoveChanged, this.Awu) && (EventSystem_1.EventSystem.RemoveWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnInputMoveChanged, this.Awu), t = !0), EventSystem_1.EventSystem.HasWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.$Hg) && (EventSystem_1.EventSystem.RemoveWithTarget(this.Node.Entity, EventDefine_1.EEventName.OnFloatingMoveInputChanged, this.$Hg), t = !0), t
         }
         return !1
     }

@@ -212,11 +212,11 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView {
         if (e) {
             var t = e.e9n.L8n,
                 e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(t),
-                s = ConfigManager_1.ConfigManager.GachaConfig.GetGachaSequenceConfigById(e.ShowSequence),
-                r = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(t),
-                s = ModelManager_1.ModelManager.GachaModel.GetLoadedSequence(s.SequencePath),
-                a = (GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("RefreshModel"), UE.KuroSequencePerformanceManager.OpenKuroPerformanceMode(s), this.DKt(), CameraController_1.CameraController.SetViewTarget(this.exe, "GachaScanView.RefreshModel"), new UE.MovieSceneSequencePlaybackSettings),
-                h = (a.bRestoreState = !0, a.bPauseAtEnd = !0, this.b2t = ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0), this.b2t.PlaybackSettings = a, this.SPe = this.b2t.SequencePlayer, this.b2t.SetSequence(s), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(s, !0), this.b2t.SetTickableWhenPaused(!0), this.b2t.AddBindingByTag(exports.SCENE_CAMERA_TAG, this.exe, !1, !0), RenderModuleController_1.RenderModuleController.DebugNewUiSceneWorkflow ? 0 < e.BindPoint?.length ? (this.b2t.bOverrideInstanceData = !0, this.b2t.DefaultInstanceData.TransformOriginActor = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e.BindPoint), 1)) : (this.b2t.bOverrideInstanceData = !0, a = this.b2t.DefaultInstanceData, s = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("KuroUiSceneRoot"), 1), s = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(s.D_GetTransform()), a.TransformOrigin = s) : 0 < e.BindPoint?.length && (this.b2t.bOverrideInstanceData = !0, this.b2t.DefaultInstanceData.TransformOriginActor = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e.BindPoint), 1)), this.b2t.GetBindingByTagInTemplate(exports.SCENE_ROLE_TAG, !0)),
+                s = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(t),
+                r = ModelManager_1.ModelManager.GachaModel.GetGachaSequencePath(t),
+                r = ModelManager_1.ModelManager.GachaModel.GetLoadedSequence(r),
+                a = (GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("RefreshModel"), UE.KuroSequencePerformanceManager.OpenKuroPerformanceMode(r), this.DKt(), CameraController_1.CameraController.SetViewTarget(this.exe, "GachaScanView.RefreshModel"), new UE.MovieSceneSequencePlaybackSettings),
+                h = (a.bRestoreState = !0, a.bPauseAtEnd = !0, this.b2t = ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0), this.b2t.PlaybackSettings = a, this.SPe = this.b2t.SequencePlayer, this.b2t.SetSequence(r), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(r, !0), this.b2t.SetTickableWhenPaused(!0), this.b2t.AddBindingByTag(exports.SCENE_CAMERA_TAG, this.exe, !1, !0), RenderModuleController_1.RenderModuleController.DebugNewUiSceneWorkflow ? 0 < e.BindPoint?.length ? (this.b2t.bOverrideInstanceData = !0, this.b2t.DefaultInstanceData.TransformOriginActor = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e.BindPoint), 1)) : (this.b2t.bOverrideInstanceData = !0, a = this.b2t.DefaultInstanceData, r = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("KuroUiSceneRoot"), 1), r = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(r.D_GetTransform()), a.TransformOrigin = r) : 0 < e.BindPoint?.length && (this.b2t.bOverrideInstanceData = !0, this.b2t.DefaultInstanceData.TransformOriginActor = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e.BindPoint), 1)), this.b2t.GetBindingByTagInTemplate(exports.SCENE_ROLE_TAG, !0)),
                 o = h.Num();
             for (let e = 0; e < o; e++) {
                 var n = h.Get(e);
@@ -230,18 +230,18 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView {
                     n instanceof UE.BP_BaseRole_Seq_V2_C && n.SetTickableWhenPaused(!0)
                 }
             }
-            this.CKt = !1, 1 === r ? (this.SPe.OnPause.Add(() => {
+            this.CKt = !1, 1 === s ? (this.SPe.OnPause.Add(() => {
                 this.CKt = !0
             }), a = this.SPe.GetStartTime().Time, this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnFinished.Add(() => {
                 this.CKt = !0
             }), this.SPe.Play()), this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt), this.cKt = void 0);
             let i = 120;
-            switch (r) {
+            switch (s) {
                 case 1:
                     this.lKt = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(t).QualityId, i = this.mKt, this.RKt();
                     break;
                 case 2:
-                    this.UKt(t), this.lKt = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(t)?.QualityId, i = this.dKt
+                    this.UKt(t), this.lKt = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(t)?.QualityId, i = ModelManager_1.ModelManager.GachaModel.GetGachaSequenceEndFrame(t)
             }
             this.ZWt.StopSequenceByKey("Show"), this.cKt = TimerSystem_1.GameplayTimerSystem.Forever(() => {
                 var e = this.SPe.GetCurrentTime().Time.FrameNumber.Value;

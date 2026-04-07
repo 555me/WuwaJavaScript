@@ -45,14 +45,14 @@ const UE = require("ue"),
     RoleInheritComponent_1 = require("./RoleInheritComponent");
 let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.m1t = void 0, this.Xte = void 0, this.mBe = void 0, this.N8g = void 0, this.Mrn = void 0, this.cBe = void 0, this.Ern = void 0, this.Gce = void 0, this.Nce = void 0, this.cZr = void 0, this.xGl = void 0, this.wGl = void 0, this._du = void 0, this.BGl = void 0, this._pn = void 0, this.uwl = void 0, this.Srn = void 0, this.yrn = void 0, this.Irn = -1, this.wCl = void 0, this.GoBattleSkill = !1, this.Trn = void 0, this.Lrn = void 0, this.DSa = 0, this.Drn = void 0, this.X6u = !1, this.MtC = !1, this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.z4g = () => {
+        super(...arguments), this.Hte = void 0, this.m1t = void 0, this.Xte = void 0, this.mBe = void 0, this.c8g = void 0, this.Mrn = void 0, this.cBe = void 0, this.Ern = void 0, this.Gce = void 0, this.Nce = void 0, this.cZr = void 0, this.xGl = void 0, this.wGl = void 0, this._du = void 0, this.BGl = void 0, this._pn = void 0, this.uwl = void 0, this.Srn = void 0, this.yrn = void 0, this.Irn = -1, this.wCl = void 0, this.GoBattleSkill = !1, this.Trn = void 0, this.Lrn = void 0, this.DSa = 0, this.Drn = void 0, this.X6u = !1, this.$tC = !1, this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.E5g = () => {
             TimerSystem_1.TimerSystem.Next(() => {
                 this.brn()
             })
         }
     }
     OnInit(e) {
-        return this.m1t = this.Entity.GetComponent(185), this.Xte = this.Entity.GetComponent(218), this.Hte = this.Entity.GetComponent(3), this.mBe = this.Entity.GetComponent(186), this.N8g = this.Entity.GetComponent(39), this.Mrn = this.Entity.GetComponent(104), this.cBe = this.Entity.GetComponent(43), this.Ern = this.Entity.GetComponent(106), this.Gce = this.Entity.GetComponent(189), this.Nce = this.Entity.GetComponent(67), this.cZr = this.Entity.GetComponent(34), this.xGl = this.Entity.GetComponent(70), this.wGl = this.Entity.GetComponent(71), this._du = this.Entity.GetComponent(58), this.BGl = this.Entity.GetComponent(107), this.uwl = this.Entity.GetComponent(243), this._pn = this.Entity.GetComponent(73), !0
+        return this.m1t = this.Entity.GetComponent(187), this.Xte = this.Entity.GetComponent(220), this.Hte = this.Entity.GetComponent(3), this.mBe = this.Entity.GetComponent(188), this.c8g = this.Entity.GetComponent(41), this.Mrn = this.Entity.GetComponent(106), this.cBe = this.Entity.GetComponent(45), this.Ern = this.Entity.GetComponent(108), this.Gce = this.Entity.GetComponent(191), this.Nce = this.Entity.GetComponent(69), this.cZr = this.Entity.GetComponent(36), this.xGl = this.Entity.GetComponent(72), this.wGl = this.Entity.GetComponent(73), this._du = this.Entity.GetComponent(60), this.BGl = this.Entity.GetComponent(109), this.uwl = this.Entity.GetComponent(245), this._pn = this.Entity.GetComponent(75), !0
     }
     OnStart() {
         var e = EffectUtil_1.EffectUtil.GetEffectPath(SceneTeamDefine_1.GO_BATTLE_MATERIAL),
@@ -64,7 +64,7 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         }), !0
     }
     OnPostActivate() {
-        this.EtC(), this.MtC && (this.MtC = !1, this.ItC())
+        this.WtC(), this.$tC && (this.$tC = !1, this.KtC())
     }
     OnEnd() {
         return this.Rrn(), !0
@@ -77,8 +77,8 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
     }
     static OnChangeRole(e, t, i, s, o, h, a) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "执行战斗换人", ["Last", e?.Id], ["New", t.Id]);
-        var r = e?.Entity?.GetComponent(101),
-            t = t.Entity.GetComponent(101),
+        var r = e?.Entity?.GetComponent(103),
+            t = t.Entity.GetComponent(103),
             n = ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType ?? 0,
             n = SceneTeamDefine_1.needInheritTypeSet.has(n),
             _ = r?.cBe;
@@ -104,7 +104,7 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
     xrn(e, t, i, s) {
         this.X6u = !1;
         var o = void 0 === e;
-        ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，GM推进中，继承位置"), this.InheritTransform(o, e)) : i ? s ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，强制继承位置"), this.InheritTransform(o, e)) : this.Ern.IsInQte ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，角色QTE中，不更新位置") : (i = e?.Entity?.GetComponent(218))?.HasAnyTag([-1388400236, -2100129479, 1144073280, -2044964178]) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，上个角色还在场，进行寻点"), s = !!t || !i.HasTag(1788158005) && i.HasTag(40422668), this.Entity.GetComponent(106).SetQtePosition({
+        ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，GM推进中，继承位置"), this.InheritTransform(o, e)) : i ? s ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，强制继承位置"), this.InheritTransform(o, e)) : this.Ern.IsInQte ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，角色QTE中，不更新位置") : (i = e?.Entity?.GetComponent(220))?.HasAnyTag([-1388400236, -2100129479, 1144073280, -2044964178]) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，上个角色还在场，进行寻点"), s = !!t || !i.HasTag(1788158005) && i.HasTag(40422668), this.Entity.GetComponent(108).SetQtePosition({
             Rotate: s ? SceneTeamDefine_1.SPECIAL_CHANGE_ANGLE_AIR : SceneTeamDefine_1.SPECIAL_CHANGE_ANGLE_LAND,
             Length: s ? SceneTeamDefine_1.SPECIAL_CHANGE_DIS_AIR : SceneTeamDefine_1.SPECIAL_CHANGE_DIS_LAND,
             Height: s ? SceneTeamDefine_1.SPECIAL_CHANGE_HEIGHT_AIR : SceneTeamDefine_1.SPECIAL_CHANGE_HEIGHT_LAND,
@@ -119,20 +119,20 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         this.X6u = !0;
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetSpawnTransform();
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 48, "继承位置失败，获取角色Transform为空"), !1;
-        this.Entity.GetComponent(243)?.IsOnVehicle || (this.Gce.IsStandardGravity ? i.SetRotation(new UE.Rotator(0, i.Rotator().Yaw, 0).Quaternion()) : (this.e7o.FromUeQuat(i.GetRotation()), this.e7o.RotateVector(Vector_1.Vector.ForwardVectorProxy, this.cz), MathUtils_1.MathUtils.LookRotationUpFirst(this.cz, this.Gce.GravityUp, this.cie), this.cie.Quaternion(this.e7o), i.SetRotation(this.e7o.ToUeQuat()))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "继承位置", ["Location", i.GetLocation()]), this.Hte.SetActorTransform(i, "换人.上场", !1), e && this.Hte.SetInputFacing(this.Hte.ActorForwardProxy), ModelManager_1.ModelManager.SceneTeamModel.SetLastTransform(void 0);
-        i = this.mBe, e = t?.Valid ? t.Entity.GetComponent(39) : void 0, e = !!e?.Valid && e.WasNearGround;
-        return i.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && ModelManager_1.ModelManager.SceneTeamModel.LastEntityIsOnGround ? this.Brn("换人.地面修正", t) : i.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Slide || i.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki ? this.Brn("换人.滑行修正", t) : (e || this.N8g?.InFloatingState) && this.Brn("换人.悬浮修正", t), !0
+        this.Entity.GetComponent(245)?.IsOnVehicle || (this.Gce.IsStandardGravity ? i.SetRotation(new UE.Rotator(0, i.Rotator().Yaw, 0).Quaternion()) : (this.e7o.FromUeQuat(i.GetRotation()), this.e7o.RotateVector(Vector_1.Vector.ForwardVectorProxy, this.cz), MathUtils_1.MathUtils.LookRotationUpFirst(this.cz, this.Gce.GravityUp, this.cie), this.cie.Quaternion(this.e7o), i.SetRotation(this.e7o.ToUeQuat()))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "继承位置", ["Location", i.GetLocation()]), this.Hte.SetActorTransform(i, "换人.上场", !1), e && this.Hte.SetInputFacing(this.Hte.ActorForwardProxy), ModelManager_1.ModelManager.SceneTeamModel.SetLastTransform(void 0);
+        i = this.mBe, e = t?.Valid ? t.Entity.GetComponent(41) : void 0, e = !!e?.Valid && e.WasNearGround;
+        return i.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && ModelManager_1.ModelManager.SceneTeamModel.LastEntityIsOnGround ? this.Brn("换人.地面修正", t) : i.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Slide || i.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki ? this.Brn("换人.滑行修正", t) : (e || this.c8g?.InFloatingState) && this.Brn("换人.悬浮修正", t), !0
     }
     Brn(e, t = void 0) {
         let i = 0;
-        var s = t?.Valid ? t.Entity.GetComponent(39) : void 0;
+        var s = t?.Valid ? t.Entity.GetComponent(41) : void 0;
         s?.Valid && s.WasNearGround && ((t = t.Entity.GetComponent(3))?.Valid && (i = this.Hte.HalfHeight - t.HalfHeight), i -= s.WasNearGroundDist), this.Hte.FixSwitchLocation(e, !0, !0, i)
     }
     wrn(e) {
         var t, i, s;
         this.Ern.IsInQte ? this.GoBattleSkill = !1 : (s = this.Xte.HasTag(1949807524), this.cZr.DetectSoftLockTarget({}), t = void 0 !== this.cZr.GetCurrentTarget(), i = this.Xte.HasTag(-1207177910), this.GoBattleSkill = s || e && i && t), this.Rrn();
         for (const o of CharacterUnifiedStateComponent_1.outGameRoleTags) this.Xte.RemoveTag(o);
-        this.SetTeamTag(0), !ModelManager_1.ModelManager.PlotModel.InSeamlessFormation ? this.Entity.EnableByKey(1, !0) : this.Entity.DisableByKey(1, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable), TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, this.z4g), this.Hte.KuroMoveAlongFloor(Vector_1.Vector.ZeroVector, 0, "GoBattle"), UiCameraAnimationManager_1.UiCameraAnimationManager.IsActivate() || CameraController_1.CameraController.ExitCameraMode(2), this.GoBattleSkill && (s = this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air, e = this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && !this.N8g?.IsNearGround, this.Hte.Actor.FightCommand(s || e)), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp)
+        this.SetTeamTag(0), !ModelManager_1.ModelManager.PlotModel.InSeamlessFormation ? this.Entity.EnableByKey(1, !0) : this.Entity.DisableByKey(1, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable), TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, this.E5g), this.Hte.KuroMoveAlongFloor(Vector_1.Vector.ZeroVector, 0, "GoBattle"), UiCameraAnimationManager_1.UiCameraAnimationManager.IsActivate() || CameraController_1.CameraController.ExitCameraMode(2), this.GoBattleSkill && (s = this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air, e = this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && !this.c8g?.IsNearGround, this.Hte.Actor.FightCommand(s || e)), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp)
     }
     brn() {
         var e, t;
@@ -179,9 +179,9 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         return 0 < this.Irn ? this.Irn - Time_1.Time.PlayerWorldTime : -1
     }
     SetTeamTag(e) {
-        this.wCl = e, this.Entity.IsInit && this.EtC()
+        this.wCl = e, this.Entity.IsInit && this.WtC()
     }
-    EtC() {
+    WtC() {
         if (void 0 !== this.wCl) switch (this.wCl) {
             case 0:
                 this.Xte.AddTag(-1384309247), this.QQa(!1), this.Xte.HasTag(-1207177910) && this.Xte.RemoveTag(-1207177910), this.Xte.HasTag(-1388400236) && this.Xte.RemoveTag(-1388400236);
@@ -200,15 +200,15 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         e ? this.Xte?.AddTag(85148660) : this.Xte?.RemoveTag(85148660)
     }
     OutOfControl() {
-        this.SetTeamTag(1), this.Entity.IsInit ? this.ItC() : this.MtC = !0
+        this.SetTeamTag(1), this.Entity.IsInit ? this.KtC() : this.$tC = !0
     }
-    ItC() {
+    KtC() {
         this.cBe.StopAllSkills("RoleTeamComponent.OutOfControl"), this.Nce?.ClearMoveVectorCache(), this.Nce?.SetActive(!1), this.Hte.ClearInput(), this.Gce?.StopMove(!0), this.Hte.RestoreDefaultController(), this.Gce?.StopAllAddMove()
     }
     static OnSimulateChangeRole(e, t, i, s = void 0, o = void 0) {
         var h, a, e = e.Entity,
             t = t.Entity;
-        t && e && (t.GetComponent(101).SimulateGoBattle(), h = s && o, t.IsInit && (a = t.GetComponent(3), h ? a.SetActorLocationAndRotation(s.ToUeVector(), o.ToUeRotator(), "SwitchRoleNotify", !1) : (a.SetActorTransform(e.GetComponent(3).ActorTransform, "SwitchRoleNotify", !1), e.GetComponent(218).HasAnyTag(SceneTeamDefine_1.needFixLocationTagList) && a.FixSwitchLocation("模拟端换人地面修正", !0, !0)), a.SetInputFacing(a.ActorForwardProxy)), s = t.GetComponent(188).MainAnimInstance, o = e.GetComponent(188).MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(s, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && UE.KuroStaticLibrary.IsObjectClassByName(o, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && s.替换角色时同步动作数据(o), h || (a = t.GetComponent(73), s = e.GetComponent(73), a.CloneMoveSampleInfos(s)), i || e.GetComponent(101).SimulateGoDown(!1))
+        t && e && (t.GetComponent(103).SimulateGoBattle(), h = s && o, t.IsInit && (a = t.GetComponent(3), h ? a.SetActorLocationAndRotation(s.ToUeVector(), o.ToUeRotator(), "SwitchRoleNotify", !1) : (a.SetActorTransform(e.GetComponent(3).ActorTransform, "SwitchRoleNotify", !1), e.GetComponent(220).HasAnyTag(SceneTeamDefine_1.needFixLocationTagList) && a.FixSwitchLocation("模拟端换人地面修正", !0, !0)), a.SetInputFacing(a.ActorForwardProxy)), s = t.GetComponent(190).MainAnimInstance, o = e.GetComponent(190).MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(s, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && UE.KuroStaticLibrary.IsObjectClassByName(o, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && s.替换角色时同步动作数据(o), h || (a = t.GetComponent(75), s = e.GetComponent(75), a.CloneMoveSampleInfos(s)), i || e.GetComponent(103).SimulateGoDown(!1))
     }
     SimulateGoBattle() {
         this.InterruptDisableWithEffect(), this.Entity.GetComponent(0).SetVisible(!0), this.Entity.EnableByKey(1, !0)
@@ -225,5 +225,5 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         this.uwl.IsAttachToMoveSceneItem = !1, this.Gce.NeedRootMotionWhenAttached = !1, this.Gce.CharacterMovement.bKuroStopUpdateBasedMovement = !1, this.Hte?.Owner?.K2_DetachFromActor(1, 1, 1), this._pn?.ClearBasePlatform()
     }
 };
-RoleTeamComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(101)], RoleTeamComponent), exports.RoleTeamComponent = RoleTeamComponent;
+RoleTeamComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(103)], RoleTeamComponent), exports.RoleTeamComponent = RoleTeamComponent;
 //# sourceMappingURL=RoleTeamComponent.js.map

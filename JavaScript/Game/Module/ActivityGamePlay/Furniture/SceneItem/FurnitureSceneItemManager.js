@@ -47,9 +47,9 @@ class FurnitureSceneItemManager {
     }
     UnloadRootFurnitureSceneItem(e) {
         e = this.GetSceneSlotItemInfo(e);
-        e && this.kFg(e)
+        e && this.JFg(e)
     }
-    kFg(e) {
+    JFg(e) {
         var t = e.RootFurnitureSceneItem;
         t && (t.Unload(), e.RootFurnitureSceneItem = void 0)
     }
@@ -66,9 +66,9 @@ class FurnitureSceneItemManager {
     }
     UnloadSubFurnitureSceneItem(e, t) {
         e = this.GetSceneSlotItemInfo(e);
-        e && this.qFg(e, t)
+        e && this.zFg(e, t)
     }
-    qFg(e, t) {
+    zFg(e, t) {
         e = e.SubFurnitureSceneItemMap;
         e.has(t) && (e.get(t)?.Unload(), e.delete(t))
     }

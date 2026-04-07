@@ -16,7 +16,7 @@ const UE = require("ue"),
     MotorcycleUiModelUtil_1 = require("../../../Model/MotorcycleUiModelUtil");
 class MotorcycleDiyStickerPreviewView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.dIf = !0, this.lqe = void 0, this.n4g = void 0, this.a4g = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.W2e = () => {
+        super(...arguments), this.dIf = !0, this.lqe = void 0, this.E4g = void 0, this.T4g = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.W2e = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.B6e = () => {
             UiManager_1.UiManager.CloseView("MotorcycleDiyStickerPreviewView")
@@ -25,7 +25,7 @@ class MotorcycleDiyStickerPreviewView extends UiViewBase_1.UiViewBase {
             const i = this.dIf;
             i ? (this.GetItem(3).SetUIActive(i), this.PlaySequence("UiIn", () => {}, !0)) : this.PlaySequence("UiOut", () => {
                 this.GetItem(3).SetUIActive(i)
-            }, !0), this.s4g()
+            }, !0), this.I4g()
         }
     }
     lOe(i) {
@@ -66,13 +66,13 @@ class MotorcycleDiyStickerPreviewView extends UiViewBase_1.UiViewBase {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(2)), this.lqe.SetCloseCallBack(this.B6e), this.lqe.SetHelpBtnActive(!1), this.lqe.SetTitleTextActive(!1), this.lqe.SetTitleIconVisible(!1);
         var i = this.OpenParam,
             i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorGeneralPreviewConfig(i);
-        i && (this.n4g = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i.IconTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.Describe), this.a4g = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.W2e), i = this.lOe(i.Sticker), this.a4g.RefreshByData(i))
+        i && (this.E4g = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i.IconTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.Describe), this.T4g = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.W2e), i = this.lOe(i.Sticker), this.T4g.RefreshByData(i))
     }
     OnHandleLoadScene() {
         this.H7f()
     }
     OnBeforeShow() {
-        this.F3f(this.n4g.FreeCameraConfig), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0)
+        this.F3f(this.E4g.FreeCameraConfig), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0)
     }
     OnHandleReleaseScene() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()
@@ -86,8 +86,8 @@ class MotorcycleDiyStickerPreviewView extends UiViewBase_1.UiViewBase {
     H7f() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor();
         var i = {
-            FrameId: this.n4g.Frame,
-            StickerIds: this.n4g.Sticker
+            FrameId: this.E4g.Frame,
+            StickerIds: this.E4g.Sticker
         };
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(i)
     }
@@ -99,11 +99,11 @@ class MotorcycleDiyStickerPreviewView extends UiViewBase_1.UiViewBase {
                 CameraSettingConfig: i,
                 SourceLocation: e
             };
-        this.CameraInputComponent.InitData(i), this.CameraInputComponent.CanCameraInput = this.n4g.IsFree
+        this.CameraInputComponent.InitData(i), this.CameraInputComponent.CanCameraInput = this.E4g.IsFree
     }
-    s4g() {
-        var i = this.dIf ? this.n4g.CameraId : this.n4g.FreeCamera;
-        this.n4g.IsFree || (this.CameraInputComponent.CanCameraInput = !this.dIf), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "1001")
+    I4g() {
+        var i = this.dIf ? this.E4g.CameraId : this.E4g.FreeCamera;
+        this.E4g.IsFree || (this.CameraInputComponent.CanCameraInput = !this.dIf), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "1001")
     }
 }
 exports.MotorcycleDiyStickerPreviewView = MotorcycleDiyStickerPreviewView;

@@ -49,6 +49,9 @@ class ChatDialog {
     get SortId() {
         return this.sortid()
     }
+    get TextColor() {
+        return this.textcolor()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -131,6 +134,11 @@ class ChatDialog {
     sortid() {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    textcolor(t) {
+        var i = this.J7.__offset(this.z7, 32),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.ChatDialog = ChatDialog;

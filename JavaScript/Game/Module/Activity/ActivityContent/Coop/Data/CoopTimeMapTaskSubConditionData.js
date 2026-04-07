@@ -7,17 +7,16 @@ const MathUtils_1 = require("../../../../../../Core/Utils/MathUtils"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     CoopSubConditionDataBase_1 = require("./CoopSubConditionDataBase");
 class CoopTimeMapTaskSubConditionData extends CoopSubConditionDataBase_1.CoopSubConditionDataBase {
-    constructor(t, e) {
-        super(t, e), this.UnlockTime = 0;
-        e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopTaskConfigById(t);
-        e && (this.Title = e.TaskTitle5 ?? "")
+    constructor(i, t) {
+        super(i, t), this.UnlockTime = 0;
+        t = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopTaskConfigById(i);
+        t && (this.Title = t.TaskTitle5 ?? "")
     }
     IsTaskDone() {
-        var t;
-        return 0 !== this.UnlockTime && (t = TimeUtil_1.TimeUtil.GetServerTime(), this.UnlockTime <= t)
+        return 0 !== this.UnlockTime && this.UnlockTime <= TimeUtil_1.TimeUtil.GetServerTime()
     }
-    RefreshData(t) {
-        this.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.vmC)
+    RefreshData(i) {
+        this.UnlockTime = MathUtils_1.MathUtils.LongToNumber(i.SCC) / TimeUtil_1.TimeUtil.InverseMillisecond
     }
 }
 exports.CoopTimeMapTaskSubConditionData = CoopTimeMapTaskSubConditionData;

@@ -30,9 +30,9 @@ const UE = require("ue"),
     RacingBetsIconBulletScreenItem_1 = require("./Item/RacingBetsIconBulletScreenItem"),
     RacingBetsTextBulletScreenItem_1 = require("./Item/RacingBetsTextBulletScreenItem"),
     DANGO_ORDER_ITEM_START_INDEX = 24,
-    DANGO_ORDER_ITEM_COUNT = 6,
-    DANGO_DICE_ITEM_START_INDEX = 37,
-    DANGO_DICE_ITEM_COUNT = 6;
+    DANGO_ORDER_ITEM_COUNT = 7,
+    DANGO_DICE_ITEM_START_INDEX = 38,
+    DANGO_DICE_ITEM_COUNT = 7;
 class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.z01 = !1, this.J01 = !1, this.dx1 = !1, this.Z01 = 0, this.ep1 = 0, this.ty1 = 0, this.vU1 = !1, this.iy1 = [], this.tt1 = void 0, this.Ckc = [], this.LT1 = void 0, this.ZFc = void 0, this.eNc = void 0, this.YT1 = [], this.nw1 = [], this.tNc = () => {
@@ -50,15 +50,15 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
         }, this.an1 = e => {
             this.wT1(e)
         }, this.mmo = e => {
-            "RacingBetsGamePlayView" === e.ViewName && UiCameraAnimationController_1.UiCameraAnimationController.ExitUiCameraMode()
+            "RacingBetsGamePlayView" === e.ViewName && (e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.GameplayMode, (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetGameplayModeConfig(e)) && CameraController_1.CameraController.FreeCamera.LogicComponent.InitConfig(e.CameraParams), UiCameraAnimationController_1.UiCameraAnimationController.ExitUiCameraMode())
         }, this.Akc = e => {
             this.tt1.SetActive(1 !== e)
         }, this.ip1 = () => {
             var e = !this.J01;
-            this.GetButton(30).RootUIComp.SetUIActive(e), this.Jk1(e), this.Zk1(!1), this.eO1(!1)
+            this.GetButton(31).RootUIComp.SetUIActive(e), this.Jk1(e), this.Zk1(!1), this.eO1(!1)
         }, this.rp1 = () => {
             var e = !this.z01;
-            this.GetButton(30).RootUIComp.SetUIActive(e), this.eO1(e), this.Zk1(!1), this.Jk1(!1)
+            this.GetButton(31).RootUIComp.SetUIActive(e), this.eO1(e), this.Zk1(!1), this.Jk1(!1)
         }, this.op1 = e => {
             this.GetExtendToggle(9).SetToggleStateForce(1);
             this.GetExtendToggle(10).SetToggleStateForce(0);
@@ -74,17 +74,23 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
             var e = this.iy1[this.ty1];
             UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.World, e), this.GetText(23).SetText("×" + e.toFixed(1))
         }, this.mx1 = () => {
-            this.Zk1(!1), this.Jk1(!1), this.eO1(!1), this.GetButton(30).RootUIComp.SetUIActive(!1)
+            this.Zk1(!1), this.Jk1(!1), this.eO1(!1), this.GetButton(31).RootUIComp.SetUIActive(!1)
         }, this.fx1 = e => {
             e = Math.floor(e);
-            ModelManager_1.ModelManager.RacingBetsModel.SetRacingBetsBulletScreenAlpha(e), this.GetText(33).SetText(e + "%"), this.tt1.GetRootItem().SetAlpha(e / 100)
+            ModelManager_1.ModelManager.RacingBetsModel.SetRacingBetsBulletScreenAlpha(e), this.GetText(34).SetText(e + "%"), this.tt1.GetRootItem().SetAlpha(e / 100)
         }, this.gx1 = () => {
             var e = !this.dx1;
-            this.GetButton(30).RootUIComp.SetUIActive(e), this.Zk1(e), this.Jk1(!1), this.eO1(!1)
+            this.GetButton(31).RootUIComp.SetUIActive(e), this.Zk1(e), this.Jk1(!1), this.eO1(!1)
         }, this.Cx1 = e => {
-            ModelManager_1.ModelManager.RacingBetsModel.SetRacingBetsBulletScreenShowType(2), this.tt1.SetBulletScreenShowType(2), this.GetExtendToggle(36).SetToggleStateForce(0)
+            ModelManager_1.ModelManager.RacingBetsModel.SetRacingBetsBulletScreenShowType(2), this.tt1.SetBulletScreenShowType(2), this.GetExtendToggle(37).SetToggleStateForce(0)
         }, this.px1 = e => {
-            ModelManager_1.ModelManager.RacingBetsModel.SetRacingBetsBulletScreenShowType(1), this.tt1.SetBulletScreenShowType(1), this.GetExtendToggle(35).SetToggleStateForce(0)
+            ModelManager_1.ModelManager.RacingBetsModel.SetRacingBetsBulletScreenShowType(1), this.tt1.SetBulletScreenShowType(1), this.GetExtendToggle(36).SetToggleStateForce(0)
+        }, this.WSn = () => {
+            var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(),
+                i = e.Id,
+                e = e.GetCurLegMatchData().Id,
+                i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetLegMatchOrganList(i, e);
+            i && (e = Array.from(i.values()), UiManager_1.UiManager.OpenView("RacingBetsDangoTerrainView", e))
         }, this.lyt = () => {
             var e;
             this.vU1 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_InGame_ExitError") : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(308)).FunctionMap.set(2, () => {
@@ -128,20 +134,23 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
             [27, UE.UIItem],
             [28, UE.UIItem],
             [29, UE.UIItem],
-            [30, UE.UIButtonComponent],
+            [30, UE.UIItem],
             [31, UE.UIButtonComponent],
-            [32, UE.UIItem],
-            [33, UE.UIText],
-            [34, UE.UISliderComponent],
-            [35, UE.UIExtendToggle],
+            [32, UE.UIButtonComponent],
+            [33, UE.UIItem],
+            [34, UE.UIText],
+            [35, UE.UISliderComponent],
             [36, UE.UIExtendToggle],
-            [37, UE.UIItem],
+            [37, UE.UIExtendToggle],
             [38, UE.UIItem],
             [39, UE.UIItem],
             [40, UE.UIItem],
             [41, UE.UIItem],
             [42, UE.UIItem],
-            [43, UE.UISprite]
+            [43, UE.UIItem],
+            [44, UE.UIItem],
+            [45, UE.UISprite],
+            [46, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [2, this.Akc],
             [3, this.ip1],
@@ -151,16 +160,17 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
             [9, this.op1],
             [10, this.sNc],
             [22, this.ay1],
-            [30, this.mx1],
-            [31, this.gx1],
-            [34, this.fx1],
-            [35, this.Cx1],
-            [36, this.px1]
+            [31, this.mx1],
+            [32, this.gx1],
+            [35, this.fx1],
+            [36, this.Cx1],
+            [37, this.px1],
+            [46, this.WSn]
         ]
     }
     async OnBeforeStartAsync() {
         var e = [],
-            i = (this.Ckc = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoList(), this.LT1 = new RacingBetsDangoRankPanel_1.RacingBetsDangoRankPanel, await this.LT1.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.LT1.InitAsync(this.Ckc), this.ZFc = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(12), this.tNc), ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsBulletScreen(1)),
+            i = (this.Ckc = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonRankDangoList(), this.LT1 = new RacingBetsDangoRankPanel_1.RacingBetsDangoRankPanel, await this.LT1.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.LT1.InitAsync(this.Ckc), this.ZFc = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(12), this.tNc), ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsBulletScreen(1)),
             i = (e.push(this.ZFc.RefreshByDataAsync(i)), this.eNc = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11), this.iNc), ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsBulletScreen(2));
         e.push(this.eNc.RefreshByDataAsync(i)), this.tt1 = new RacingBetsBulletScreenPanel_1.RacingBetsBulletScreenPanel, e.push(this.tt1.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())), e.push(this.tb1()), e.push(this.sw1()), await Promise.all(e), this.Z01 = CommonParamById_1.configCommonParamById.GetIntConfig("DangoRaceBulletChatCoolDown"), this.iy1 = ConfigCommon_1.ConfigCommon.ToList(CommonParamById_1.configCommonParamById.GetIntArrayConfig("DangoRaceReplaySpeed")), this.vx1(), this.Hqe()
     }
@@ -183,19 +193,19 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
         await Promise.all(i)
     }
     vx1() {
-        this.z01 = !1, this.J01 = !1, this.dx1 = !1, this.GetItem(5).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetItem(32).SetUIActive(!1), this.GetButton(30).RootUIComp.SetUIActive(!1);
+        this.z01 = !1, this.J01 = !1, this.dx1 = !1, this.GetItem(5).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetItem(33).SetUIActive(!1), this.GetButton(31).RootUIComp.SetUIActive(!1);
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsBulletScreenAlpha(),
-            i = this.GetSlider(34),
+            i = this.GetSlider(35),
             i = (i.MaxValue = RacingBetsDefine_1.RACING_BETS_BULLET_SCREEN_MAX_ALPHA, i.MinValue = RacingBetsDefine_1.RACING_BETS_BULLET_SCREEN_MIN_ALPHA, i.Value = e, this.tt1.GetRootItem().SetAlpha(e / 100), ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsBulletScreenShowType()),
             t = 2 === i,
-            s = this.GetExtendToggle(35),
-            n = this.GetExtendToggle(36);
-        s.SetToggleStateForce(t ? 1 : 0), s.bLockStateOnSelect = !0, n.SetToggleStateForce(t ? 0 : 1), n.bLockStateOnSelect = !0, this.tt1.SetBulletScreenShowType(i), this.GetText(33).SetText(e + "%")
+            s = this.GetExtendToggle(36),
+            n = this.GetExtendToggle(37);
+        s.SetToggleStateForce(t ? 1 : 0), s.bLockStateOnSelect = !0, n.SetToggleStateForce(t ? 0 : 1), n.bLockStateOnSelect = !0, this.tt1.SetBulletScreenShowType(i), this.GetText(34).SetText(e + "%")
     }
     Hqe() {
         var e = ModelManager_1.ModelManager.RacingBetsModel.IsReplayDungeon;
         this.GetItem(13).SetUIActive(!1), this.GetExtendToggle(9).SetToggleStateForce(1), this.GetExtendToggle(10).SetToggleStateForce(0), this.z01 = !1, this.J01 = !1, this.GetItem(5).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetButton(22).RootUIComp.SetUIActive(e);
-        const i = this.GetSprite(43);
+        const i = this.GetSprite(45);
         i.SetUIActive(!1);
         var t = e ? "SP_RaceScheduleTitleBgRec" : "SP_RaceScheduleTitleBg",
             t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
@@ -209,7 +219,7 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
             for (let e = i.length; e < this.YT1.length; e++) this.YT1[e].SetActive(!1)
     }
     aw1(i) {
-        for (let e = 0; e < i.length; e++) this.nw1[e].Refresh(i[e]);
+        for (let e = 0; e < i.length; e++) this.nw1[e].Refresh(i[e]), this.nw1[e].SetActive(!0);
         if (this.nw1.length > i.length)
             for (let e = i.length; e < this.nw1.length; e++) this.nw1[e].SetActive(!1)
     }
@@ -238,11 +248,11 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
         UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.World, 1)
     }
     async JT1(e, i, t) {
-        this.GetText(20).SetText(e.toString().padStart(2, "0")), this.ib1(i), this.GetItem(18).SetUIActive(!0), i.length === RacingBetsDefine_1.RACING_BETS_FOUR_DANGO ? await this.PlaySequenceAsync("OrderInB", !1, !1, Time_1.Time.TimeDilation) : await this.PlaySequenceAsync("OrderInA", !1, !1, Time_1.Time.TimeDilation), this.GetItem(18).SetUIActive(!1), this.aw1(i), t.SetResult(void 0)
+        this.GetText(20).SetText(e.toString().padStart(2, "0")), this.ib1(i), this.GetItem(18).SetUIActive(!0), await this.PlaySequenceAsync("OrderInA", !1, !1, Time_1.Time.TimeDilation), this.GetItem(18).SetUIActive(!1), this.aw1(i), t.SetResult(void 0)
     }
     async eb1(e, i) {
         var t = [];
-        t.push(this.PlaySequenceAsync("DiceAnim", !1, !1, Time_1.Time.TimeDilation)), e === RacingBetsDefine_1.RACING_BETS_FOUR_DANGO ? t.push(this.PlaySequenceAsync("OrderOutB", !1, !1, Time_1.Time.TimeDilation)) : t.push(this.PlaySequenceAsync("OrderOutA", !1, !1, Time_1.Time.TimeDilation)), await Promise.all(t), i.SetResult(void 0)
+        t.push(this.PlaySequenceAsync("DiceAnim", !1, !1, Time_1.Time.TimeDilation)), t.push(this.PlaySequenceAsync("OrderOutA", !1, !1, Time_1.Time.TimeDilation)), await Promise.all(t), i.SetResult(void 0)
     }
     async wT1(e) {
         await this.LT1.RefreshRankItemAsync(), e.SetResult(void 0)

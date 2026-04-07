@@ -49,10 +49,10 @@ class DropCatchSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.CommonInfoPanel?.OnRefreshView(), this.Nqe(), this._Fe(), this.Cxl()
     }
     Cxl() {
-        var e = this.bpC();
+        var e = this.mRC();
         this.cxl.SetUiActive(e), e && (e = CommonParamById_1.configCommonParamById.GetStringConfig("DropCatchPreQuestTips"), this.cxl.SetTipsTxtByTextId(e))
     }
-    bpC() {
+    mRC() {
         var e = this.ActivityBaseData.IsUnLock(),
             i = this.ActivityBaseData.CanPreOpen();
         return !e && i

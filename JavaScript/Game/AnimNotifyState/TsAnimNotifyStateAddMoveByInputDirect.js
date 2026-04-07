@@ -26,7 +26,7 @@ class TsAnimNotifyStateAddMoveByInputDirect extends UE.KuroAnimNotifyState {
         this.TmpVector || (this.TmpVector = Vector_1.Vector.Create());
         var h = new AddMoveParams,
             e = t.CharacterActorComponent.Entity;
-        return h.CharSkillComp = e.GetComponent(43), h.MoveComp = e.GetComponent(48), h.CharActorComp = t.CharacterActorComponent, paramMap.set(t.EntityId, h), this.TotalTime = s, this.AccelerationTime + this.DecelerationTime > s ? (CombatLog_1.CombatLog.Error("Skill", t.CharacterActorComponent.Entity, "加速时间+减速时间大于帧事件总时长", ["加速时间", this.AccelerationTime], ["减速时间", this.DecelerationTime], ["总时长", this.TotalTime], ["动画", i.GetName()]), !1) : (0 < this.AccelerationTime && (this.Acceleration = this.MaxSpeed / this.AccelerationTime), 0 < this.DecelerationTime && (this.Deceleration = this.MaxSpeed / this.DecelerationTime), !0)
+        return h.CharSkillComp = e.GetComponent(45), h.MoveComp = e.GetComponent(50), h.CharActorComp = t.CharacterActorComponent, paramMap.set(t.EntityId, h), this.TotalTime = s, this.AccelerationTime + this.DecelerationTime > s ? (CombatLog_1.CombatLog.Error("Skill", t.CharacterActorComponent.Entity, "加速时间+减速时间大于帧事件总时长", ["加速时间", this.AccelerationTime], ["减速时间", this.DecelerationTime], ["总时长", this.TotalTime], ["动画", i.GetName()]), !1) : (0 < this.AccelerationTime && (this.Acceleration = this.MaxSpeed / this.AccelerationTime), 0 < this.DecelerationTime && (this.Deceleration = this.MaxSpeed / this.DecelerationTime), !0)
     }
     K2_NotifyTick(t, i, s) {
         var h, e, t = t.GetOwner();

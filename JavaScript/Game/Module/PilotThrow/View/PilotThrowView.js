@@ -20,7 +20,7 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase {
         super(...arguments), this.Kti = [], this.$pt = void 0, this.B6e = () => {
             ControllerHolder_1.ControllerHolder.PilotThrowController.RequestChangePilotState(!1), ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint(), 4, void 0, 1);
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-            e && e.Entity && e.Entity.GetComponent(43)?.StopAllSkills("铁驭中断,停止技能");
+            e && e.Entity && e.Entity.GetComponent(45)?.StopAllSkills("铁驭中断,停止技能");
             for (const t of this.Kti) t.Close();
             this.Kti.length = 0, this.CloseMe()
         }, this.jZd = () => {

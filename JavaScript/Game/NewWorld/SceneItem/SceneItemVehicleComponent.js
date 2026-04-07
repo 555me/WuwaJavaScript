@@ -38,7 +38,7 @@ class MontageConfig extends SceneItemVehicleFeature {
     Init(t) {
         t = t.MovePerformConfig?.VehicleMontagePlayConfigs;
         if (t) {
-            this.wO_ = new Map, this.Lie = this.ActorComp?.Entity.GetComponent(218);
+            this.wO_ = new Map, this.Lie = this.ActorComp?.Entity.GetComponent(220);
             for (const i of t) {
                 var e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i.TargetState);
                 e ? this.wO_.set(e, {
@@ -69,7 +69,7 @@ class GameplayCueConfig extends SceneItemVehicleFeature {
     Init(t) {
         t = t.MovePerformConfig?.PlayerSpeedEffectConfigs;
         if (t) {
-            if (this.ph_ = this.ActorComp?.Entity.GetComponent(252), !this.ph_) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", ["EntityId", this.ActorComp?.Entity.Id], ["PbDataId", this.ActorComp?.CreatureData?.GetPbDataId()]), !1;
+            if (this.ph_ = this.ActorComp?.Entity.GetComponent(254), !this.ph_) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", ["EntityId", this.ActorComp?.Entity.Id], ["PbDataId", this.ActorComp?.CreatureData?.GetPbDataId()]), !1;
             this.RO_ = [];
             for (const e of t) this.RO_.push({
                 SpeedRange: [e.MinVehicleSpeed, e.MaxVehicleSpeed],
@@ -107,7 +107,7 @@ class GameplayCueConfig extends SceneItemVehicleFeature {
             this.AO_ ? this.AO_.length = 0 : this.AO_ = [];
             for (const e of this.ph_.PassengerInfoMap) {
                 var t;
-                e[1].IsRolePassenger() && (t = e[1].PassengerEntity?.GetComponent(239)) && this.AO_.push(t)
+                e[1].IsRolePassenger() && (t = e[1].PassengerEntity?.GetComponent(241)) && this.AO_.push(t)
             }
         }
     }
@@ -156,7 +156,7 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
         super(...arguments), this.Ovr = void 0, this.Hte = void 0, this.Ist = 0, this.mie = 0, this.wZt = [], this.tZl = void 0, this.iZl = void 0, this.Wnr = Vector_1.Vector.Create()
     }
     OnStart() {
-        return this.Ovr = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(215), this.aGe(), !0
+        return this.Ovr = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(217), this.aGe(), !0
     }
     OnTick(t) {
         if (!MathUtils_1.MathUtils.IsNearlyZero(t) && this.Hte && (this.mie += t, !(this.mie < DELTA_TIME))) {
@@ -213,5 +213,5 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
         return this.Hte?.GetReferenceActor(t)?.RootComponent
     }
 };
-SceneItemVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(302)], SceneItemVehicleComponent), exports.SceneItemVehicleComponent = SceneItemVehicleComponent;
+SceneItemVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(304)], SceneItemVehicleComponent), exports.SceneItemVehicleComponent = SceneItemVehicleComponent;
 //# sourceMappingURL=SceneItemVehicleComponent.js.map

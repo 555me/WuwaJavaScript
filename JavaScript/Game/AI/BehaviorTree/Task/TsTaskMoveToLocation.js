@@ -26,7 +26,7 @@ class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default {
         var s, e, o, h = t.AiController;
         h ? (e = (h = h.CharActorComp).Entity, o = Vector_1.Vector.Create(), this.TsBlackboardLocation === CURRENT_PLAYER ? (s = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && o.DeepCopy(s) : (s = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(e.Id, this.TsBlackboardLocation)) && o.DeepCopy(s), o.IsNearlyZero() ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "TsTaskMoveToLocation没有获取到目标坐标", ["BehaviorTree", this.TreeAsset.GetName()], ["BlackboardLocation", this.TsBlackboardLocation]), this.Finish(!1)) : (this.HandleMoveEnd || (this.HandleMoveEnd = t => {
             1 === t ? this.Finish(!0) : this.Finish(!1)
-        }), this.MoveComp = e.GetComponent(48), s = {
+        }), this.MoveComp = e.GetComponent(50), s = {
             Index: 0,
             Position: o,
             MoveState: this.TsMoveState

@@ -7,7 +7,10 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
     CommonCurrencyItem_1 = require("./CommonCurrencyItem");
 class CommonCurrencyItemListComponent {
     constructor(e) {
-        this.PTt = void 0, this.nGe = [], this.xTt = void 0, this.xTt = e
+        this.PTt = void 0, this.nGe = [], this.NPt = "UIItem_CommonCurrencyItem", this.xTt = void 0, this.xTt = e
+    }
+    SetResourceId(e) {
+        this.NPt = e
     }
     qXs(e) {
         return new(ModelManager_1.ModelManager.PowerModel.CheckItemIfPowerItem(e) ? PowerCurrencyItem_1.PowerCurrencyItem : CommonCurrencyItem_1.CommonCurrencyItem)
@@ -18,7 +21,7 @@ class CommonCurrencyItemListComponent {
         for (let e = this.PTt.length; e < t.length; e++) {
             const r = this.qXs(t[e]);
             this.PTt.push(r);
-            var o = r.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", this.xTt);
+            var o = r.CreateThenShowByResourceIdAsync(this.NPt, this.xTt);
             this.nGe.push(o)
         }
         await Promise.all(this.nGe);

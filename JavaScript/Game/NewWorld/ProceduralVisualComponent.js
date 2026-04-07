@@ -19,6 +19,8 @@ const EntityComponent_1 = require("../../Core/Entity/EntityComponent"),
     TimeUtil_1 = require("../Common/TimeUtil"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
     ModelManager_1 = require("../Manager/ModelManager"),
+    EventSystem_1 = require("../Common/Event/EventSystem"),
+    EventDefine_1 = require("../Common/Event/EventDefine"),
     DEFAULT_ROTATION_LERP_SPEED = .1;
 let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVisualComponent extends EntityComponent_1.EntityComponent {
     constructor() {
@@ -29,11 +31,14 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
         return this.Lo = t, !!this.Lo
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(215), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
+        return this.Hte = this.Entity.GetComponent(217), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
     }
     OnTick(t) {
         if (this.Lo)
             for (const e of this.Lo.Configs) e.Type === IComponent_1.EProceduralVisualType.LookAt && this.shf(t, e)
+    }
+    _OC(t, e, o) {
+        t && "KeepInitialPitchRoll" === t && (o.Pitch = e.Pitch, o.Roll = e.Roll)
     }
     shf(r, i) {
         if (this.Hte && i) {
@@ -48,7 +53,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                     n = Rotator_1.Rotator.Create();
                     this.pUf.Rotation(n), o !== this.Hte.Owner && this.pUf.DeepCopy(this.Hte.ActorForwardProxy);
                     const l = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
-                    return l.Equals2(n) ? void 0 : (MathUtils_1.MathUtils.RotatorInterpConstantTo(l, n, r, t, s), void o.K2_SetActorRotation(s.ToUeRotator(), !0))
+                    return (this._OC(i.RotateMode, l, n), l.Equals2(n)) ? void 0 : (MathUtils_1.MathUtils.RotatorInterpConstantTo(l, n, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0), void EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
                 }
                 n = Vector_1.Vector.Create();
                 let e = void 0;
@@ -63,11 +68,13 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                     var a = e.GetComponent(1);
                     a && n.DeepCopy(a.ActorLocation), n.SubtractionEqual(this.Hte.ActorLocationProxy), n.Z = 0, n.Normalize();
                     const l = Rotator_1.Rotator.Create();
-                    n.Rotation(l), MathUtils_1.MathUtils.RotatorInterpConstantTo(Rotator_1.Rotator.Create(o.K2_GetActorRotation()), l, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0)
+                    n.Rotation(l);
+                    a = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
+                    this._OC(i.RotateMode, a, l), a.Equals2(l) || (MathUtils_1.MathUtils.RotatorInterpConstantTo(a, l, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
                 }
             }
         }
     }
 };
-ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(345)], ProceduralVisualComponent), exports.ProceduralVisualComponent = ProceduralVisualComponent;
+ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(349)], ProceduralVisualComponent), exports.ProceduralVisualComponent = ProceduralVisualComponent;
 //# sourceMappingURL=ProceduralVisualComponent.js.map

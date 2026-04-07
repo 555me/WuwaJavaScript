@@ -23,7 +23,7 @@ const UE = require("ue"),
     ARROW_DISABLE_ALPHA = .3;
 class SpringManorAtmosphereView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.Wnu = void 0, this.W5f = void 0, this.Q5f = void 0, this.bOe = void 0, this._6g = void 0, this.r71 = -1, this.t$g = !1, this.Qnu = (t, e) => {
+        super(...arguments), this.Qyi = void 0, this.Wnu = void 0, this.W5f = void 0, this.Q5f = void 0, this.bOe = void 0, this.q8g = void 0, this.r71 = -1, this.w$g = !1, this.Qnu = (t, e) => {
             if (this.r71 !== t) {
                 var i = this.Wnu?.GetItemByShowIndex(this.r71 - 1);
                 if (i) {
@@ -32,14 +32,14 @@ class SpringManorAtmosphereView extends UiViewBase_1.UiViewBase {
                 }
                 e.PlaySequence("NorToSle"), this.r71 = t, this.Og()
             }
-        }, this.aVt = () => this.t$g, this.POg = () => {
+        }, this.aVt = () => this.w$g, this.POg = () => {
             UiManager_1.UiManager.ResetToBattleView()
         }, this.c71 = (t, e, i) => {
             var s = new LevelItem;
-            return s.CreateThenShowByActor(t), s.ClickCallback = this.Jj1, s.SelectCallback = this.Qnu, s.GetIsSelectLevel = this.k8g, s
+            return s.CreateThenShowByActor(t), s.ClickCallback = this.Jj1, s.SelectCallback = this.Qnu, s.GetIsSelectLevel = this.J6g, s
         }, this.Jj1 = t => {
             this.Wnu?.GetCurrentSelectIndex() !== t - 1 && this.Wnu.AttachToIndex(t - 1)
-        }, this.k8g = t => this.r71 === t, this.hoc = () => {
+        }, this.J6g = t => this.r71 === t, this.hoc = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.RequestAtmosphereRewardReceive(() => {
                 this.Og(), this.WLl()
             })
@@ -69,10 +69,10 @@ class SpringManorAtmosphereView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, t.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this._6g = new ButtonItem_1.ButtonItem, this._6g.SetFunction(this.hoc), t.push(this._6g.OnlyCreateByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(t)
+        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, t.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.q8g = new ButtonItem_1.ButtonItem, this.q8g.SetFunction(this.hoc), t.push(this.q8g.OnlyCreateByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(t)
     }
     OnStart() {
-        this.zDn(), this.K5f(), this.X5f(), this.Y5f(), this.Fmm(), this._6g?.SetRedDotVisible(!0)
+        this.zDn(), this.K5f(), this.X5f(), this.Y5f(), this.Fmm(), this.q8g?.SetRedDotVisible(!0)
     }
     OnBeforeShow() {
         this.WLl(), this.z5f()
@@ -106,11 +106,11 @@ class SpringManorAtmosphereView extends UiViewBase_1.UiViewBase {
     r7d() {
         var t, e = ModelManager_1.ModelManager.SpringManorModel,
             i = e.GetLevelConfig(this.r71);
-        i && 0 !== i.DropId ? (t = e.ActivityData.IsLevelRewardClaimed(i.Id), this.t$g = t, i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(i.DropId), this.bOe?.RefreshByData(i), t ? this.e8f(3) : e.GetAtmosphereLevel() >= this.r71 ? this.e8f(2) : this.e8f(1)) : this.e8f(0)
+        i && 0 !== i.DropId ? (t = e.ActivityData.IsLevelRewardClaimed(i.Id), this.w$g = t, i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(i.DropId), this.bOe?.RefreshByData(i), t ? this.e8f(3) : e.GetAtmosphereLevel() >= this.r71 ? this.e8f(2) : this.e8f(1)) : this.e8f(0)
     }
     e8f(t) {
         var e = 0 === t;
-        this.GetItem(11)?.SetUIActive(!e), this.GetItem(12)?.SetUIActive(e), this._6g?.SetUiActive(2 === t), this.GetItem(9)?.SetUIActive(1 === t), this.GetItem(10)?.SetUIActive(3 === t)
+        this.GetItem(11)?.SetUIActive(!e), this.GetItem(12)?.SetUIActive(e), this.q8g?.SetUiActive(2 === t), this.GetItem(9)?.SetUIActive(1 === t), this.GetItem(10)?.SetUIActive(3 === t)
     }
     X5f() {
         this.W5f = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), () => {

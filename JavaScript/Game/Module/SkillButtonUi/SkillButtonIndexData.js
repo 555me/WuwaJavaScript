@@ -10,7 +10,7 @@ class SkillButtonIndexData {
     }
     RefreshSkillButtonIndex(t) {
         this.IsNormalButtonTypeList = !1;
-        var i, s, h = t.Entity.GetComponent(218);
+        var i, s, h = t.Entity.GetComponent(220);
         let o = 0;
         for (const e of this.ButtonIndexTagIdList) {
             let t = !0;
@@ -50,7 +50,7 @@ class SkillButtonIndexData {
     }
     RefreshMotorPadSkillButtonIndex(t, i) {
         this.IsRoundJoystick = i;
-        var s, h, o = t.Entity.GetComponent(218);
+        var s, h, o = t.Entity.GetComponent(220);
         for ([s, h] of this.IsRoundJoystick ? this.MotorJoystickPadButtonTypeTagMap : this.MotorPadButtonTypeTagMap)
             if (o.HasTag(s)) return void(this.MotorPadButtonTypeList = h)
     }

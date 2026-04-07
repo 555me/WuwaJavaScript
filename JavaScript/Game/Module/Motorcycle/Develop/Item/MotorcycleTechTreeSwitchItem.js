@@ -9,8 +9,8 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
 class MotorcycleTechTreeSwitchItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnClickToggleBack = void 0, this.Zwg = 0, this.ePg = 0, this.jbe = () => {
-            this.Zwg && this.OnClickToggleBack?.(this.Zwg, this.GetExtendToggle(0))
+        super(...arguments), this.OnClickToggleBack = void 0, this.zwg = 0, this.Jwg = 0, this.jbe = () => {
+            this.zwg && this.OnClickToggleBack?.(this.zwg, this.GetExtendToggle(0))
         }
     }
     OnRegisterComponent() {
@@ -24,11 +24,11 @@ class MotorcycleTechTreeSwitchItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     OnStart() {
-        this.ePg = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType(), this.GetExtendToggle(0).SetToggleStateForce(0)
+        this.Jwg = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType(), this.GetExtendToggle(0).SetToggleStateForce(0)
     }
     Refresh(t, e, i) {
         var r = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(t);
-        r && (this.Zwg = t, this.SetTextureByPath(r.Icon512, this.GetTexture(1)), this.GetItem(2).SetUIActive(t === this.ePg), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.Name))
+        r && (this.zwg = t, this.SetTextureByPath(r.Icon512, this.GetTexture(1)), this.GetItem(2).SetUIActive(t === this.Jwg), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.Name))
     }
     OnSelected(t) {
         this.jbe()

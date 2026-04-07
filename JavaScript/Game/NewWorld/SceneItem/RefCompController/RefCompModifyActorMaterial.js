@@ -14,20 +14,20 @@ const UE = require("ue"),
     RefCompControllerBase_1 = require("./RefCompControllerBase");
 class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControllerBase {
     constructor() {
-        super(...arguments), this.Type = 2, this.oMn = void 0, this.iMn = void 0, this.ONg = void 0, this.GNg = void 0, this.FNg = e => {
-            if (this.ONg && 0 < this.ONg.size)
-                for (const t of this.ONg.values())
+        super(...arguments), this.Type = 2, this.oMn = void 0, this.iMn = void 0, this.i3g = void 0, this.r3g = void 0, this.o3g = e => {
+            if (this.i3g && 0 < this.i3g.size)
+                for (const t of this.i3g.values())
                     for (const a of t) {
                         var r;
                         a.TargetMaterialInstanceDynamic?.IsValid() && a.SplineComp?.IsValid() && (r = RefCompModifyActorMaterial.GetSplineProgressValue(a.SplineComp, a.SplineProgressType), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel("RefCompModifyActorMaterial") && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 72, "[RefCompModifyActorMaterial:OnTick] 设置材质参数", ["TargetMaterialInstanceDynamic", a.TargetMaterialInstanceDynamic.GetName()], ["SplineComponent", a.SplineComp.GetName()], ["MaterialParamName", a.MaterialParamName], ["CustomTime", r], ["Delta", e]), a.TargetMaterialInstanceDynamic.SetScalarParameterValue(a.MaterialParamName, r))
                     }
         }
     }
-    get NNg() {
-        return this.ONg || (this.ONg = new Map), this.ONg
+    get n3g() {
+        return this.i3g || (this.i3g = new Map), this.i3g
     }
     OnEnd() {
-        super.OnEnd(), this.ONg?.clear(), this.GNg && (TimerSystem_1.TimerSystem.Remove(this.GNg), this.GNg = void 0)
+        super.OnEnd(), this.i3g?.clear(), this.r3g && (TimerSystem_1.TimerSystem.Remove(this.r3g), this.r3g = void 0)
     }
     OnTick(e) {
         super.OnTick(e)
@@ -44,13 +44,13 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
     HandleModifyActorMaterialParamBySplineProgress(e) {
         switch (e.Config.Type) {
             case 0:
-                return this.VNg(e.Config);
+                return this.s3g(e.Config);
             case 1:
-                return this.HNg(e.Config)
+                return this.a3g(e.Config)
         }
         return !1
     }
-    VNg(t, a = 0) {
+    s3g(t, a = 0) {
         let e = void 0;
         switch (a) {
             case 0:
@@ -58,7 +58,7 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
                 break;
             case 1:
                 var r = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-                r?.Valid && (e = r.Entity.CheckGetComponent(243)?.VehicleEntity?.Id)
+                r?.Valid && (e = r.Entity.CheckGetComponent(245)?.VehicleEntity?.Id)
         }
         if (!e) return !1;
         var o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t.SplineEntityId, e, 1);
@@ -72,19 +72,19 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
                         var n = s.GetMaterials();
                         for (let e = 0, r = n.Num(); e < r; e++) {
                             var l = n.Get(e);
-                            l?.IsValid() ? (l = s.CreateDynamicMaterialInstance(e, l))?.IsValid() ? (s.SetMaterial(e, l), this.NNg.has(t.SplineEntityId) || this.NNg.set(t.SplineEntityId, []), this.NNg.get(t.SplineEntityId).push({
+                            l?.IsValid() ? (l = s.CreateDynamicMaterialInstance(e, l))?.IsValid() ? (s.SetMaterial(e, l), this.n3g.has(t.SplineEntityId) || this.n3g.set(t.SplineEntityId, []), this.n3g.get(t.SplineEntityId).push({
                                 SplineProgressType: a,
                                 SplineComp: o,
                                 TargetMaterialInstanceDynamic: l,
                                 MaterialParamName: FNameUtil_1.FNameUtil.GetDynamicFName(c.MaterialParam)
-                            }), this.GNg || (this.GNg = TimerSystem_1.TimerSystem.Forever(this.FNg, TimerSystem_1.MIN_TIME))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]创建DynamicMaterialInstance失败", ["ActorRef", c.ActorRef], ["MaterialIndex", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]无效Material", ["ActorRef", c.ActorRef], ["MaterialIndex", e])
+                            }), this.r3g || (this.r3g = TimerSystem_1.TimerSystem.Forever(this.o3g, TimerSystem_1.MIN_TIME))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]创建DynamicMaterialInstance失败", ["ActorRef", c.ActorRef], ["MaterialIndex", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]无效Material", ["ActorRef", c.ActorRef], ["MaterialIndex", e])
                         }
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]无效MeshComponent", ["ActorRef", c.ActorRef])
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]无效Actor", ["ActorRef", c.ActorRef])
             } return !0
     }
-    HNg(e) {
-        return this.ONg && this.ONg.delete(e.SplineEntityId) && this.GNg && 0 === this.ONg.size && (TimerSystem_1.TimerSystem.Remove(this.GNg), this.GNg = void 0), !1
+    a3g(e) {
+        return this.i3g && this.i3g.delete(e.SplineEntityId) && this.r3g && 0 === this.i3g.size && (TimerSystem_1.TimerSystem.Remove(this.r3g), this.r3g = void 0), !1
     }
     static GetSplineProgressValue(e, r) {
         if (!e?.IsValid()) return 0;
@@ -95,7 +95,7 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
                 break;
             case 1:
                 var a = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-                a?.Valid && (a = a.Entity.CheckGetComponent(243)?.VehicleEntity)?.Valid && (t = a.CheckGetComponent(248)?.ActorLocationProxy)
+                a?.Valid && (a = a.Entity.CheckGetComponent(245)?.VehicleEntity)?.Valid && (t = a.CheckGetComponent(250)?.ActorLocationProxy)
         }
         var o, i;
         return t && (r = t.ToUeVector(), o = e.D_FindInputKeyClosestToWorldLocation(r), 0 < (i = ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel("RefCompModifyActorMaterial")) && (UE.KismetSystemLibrary.D_DrawDebugSphere(e, r, 50 * i, 16, ColorUtils_1.ColorUtils.LinearGreen), r = e.D_GetLocationAtSplineInputKey(o, 1), UE.KismetSystemLibrary.D_DrawDebugSphere(e, r, 50 * i, 16, ColorUtils_1.ColorUtils.LinearRed)), r = e.GetDistanceAlongSplineAtSplineInputKey(o), 0 < (i = e.GetSplineLength())) ? r / i : 0

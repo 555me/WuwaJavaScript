@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RedDotFunctionPhotograph = void 0;
-const EventDefine_1 = require("../../../Common/Event/EventDefine"),
+const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
     LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     ServerStorageUtil_1 = require("../../../ServerStorage/ServerStorageUtil"),
@@ -12,7 +13,7 @@ class RedDotFunctionPhotograph extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RedDotFilter]
     }
     OnCheck() {
-        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterRedPoint, 21), ModelManager_1.ModelManager.ServerStorageModel.Get(21).Get() ?? !0
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterRedPoint, Protocol_1.Aki.Protocol.Wjg.Proto_FilterRedPoint), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FilterRedPoint).Get() ?? !0
     }
 }
 exports.RedDotFunctionPhotograph = RedDotFunctionPhotograph;

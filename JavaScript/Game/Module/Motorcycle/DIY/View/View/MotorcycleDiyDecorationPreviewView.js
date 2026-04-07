@@ -14,14 +14,14 @@ const UE = require("ue"),
     MotorcycleUiModelUtil_1 = require("../../../Model/MotorcycleUiModelUtil");
 class MotorcycleDiyDecorationPreviewView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.dIf = !0, this.lqe = void 0, this.n4g = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.B6e = () => {
+        super(...arguments), this.dIf = !0, this.lqe = void 0, this.E4g = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.B6e = () => {
             UiManager_1.UiManager.CloseView("MotorcycleDiyDecorationPreviewView")
         }, this.tSf = () => {
             this.dIf = !this.dIf, this.GetItem(5).SetUIActive(!this.dIf);
             const i = this.dIf;
             i ? (this.GetItem(5).SetUIActive(i), this.PlaySequence("UiIn", () => {}, !0), this.CameraInputComponent.End()) : (this.PlaySequence("UiOut", () => {
                 this.GetItem(5).SetUIActive(i)
-            }, !0), this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate()), this.s4g()
+            }, !0), this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate()), this.I4g()
         }
     }
     OnRegisterComponent() {
@@ -40,20 +40,20 @@ class MotorcycleDiyDecorationPreviewView extends UiViewBase_1.UiViewBase {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(1)), this.lqe.SetCloseCallBack(this.B6e), this.lqe.SetHelpBtnActive(!1), this.lqe.SetTitleTextActive(!1), this.lqe.SetTitleIconVisible(!1);
         var i = this.OpenParam,
             i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorGeneralPreviewConfig(i);
-        i && (this.n4g = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.SubTitle))
+        i && (this.E4g = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.SubTitle))
     }
     OnHandleLoadScene() {
         this.H7f()
     }
     OnBeforeShow() {
-        this.F3f(this.n4g.FreeCameraConfig), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0)
+        this.F3f(this.E4g.FreeCameraConfig), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0)
     }
     OnHandleReleaseScene() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()
     }
     H7f() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor();
-        var i = this.n4g,
+        var i = this.E4g,
             i = {
                 FrameId: i.Frame,
                 DecorationIds: i.Decorations
@@ -70,9 +70,9 @@ class MotorcycleDiyDecorationPreviewView extends UiViewBase_1.UiViewBase {
             };
         this.CameraInputComponent.InitData(i)
     }
-    s4g() {
-        var i = this.dIf ? this.n4g.CameraId : this.n4g.FreeCamera;
-        this.n4g.IsFree || (this.CameraInputComponent.CanCameraInput = !this.dIf), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "1001")
+    I4g() {
+        var i = this.dIf ? this.E4g.CameraId : this.E4g.FreeCamera;
+        this.E4g.IsFree || (this.CameraInputComponent.CanCameraInput = !this.dIf), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "1001")
     }
 }
 exports.MotorcycleDiyDecorationPreviewView = MotorcycleDiyDecorationPreviewView;

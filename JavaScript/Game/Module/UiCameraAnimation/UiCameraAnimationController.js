@@ -6,12 +6,12 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../Core/Common/Log"),
     ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
-    CameraController_1 = require("../../Camera/CameraController"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
     ModelManager_1 = require("../../Manager/ModelManager"),
+    UiModel_1 = require("../../Ui/UiModel"),
     UiCameraAnimationManager_1 = require("./UiCameraAnimationManager"),
-    UiModel_1 = require("../../Ui/UiModel");
+    ControllerHolder_1 = require("../../Manager/ControllerHolder");
 class UiCameraAnimationController extends ControllerBase_1.ControllerBase {
     static OnInit() {
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenTabView, this.GAo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnViewLoadCompleted, this.NAo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, this.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetModuleAfterResetToBattleView, this.Vya), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DestroyAllUiCameraAnimationHandles, this.kAo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectedRoleChanged, this.Y2e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleMorphTypeChanged, this.r51), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiSceneLoaded, this.FAo), UiCameraAnimationManager_1.UiCameraAnimationManager.Initialize(), !0
@@ -51,7 +51,7 @@ exports.UiCameraAnimationController = UiCameraAnimationController, (_a = UiCamer
     e && UiCameraAnimationManager_1.UiCameraAnimationManager.ActivateCameraHandle(e, !1, !1)
 }, UiCameraAnimationController.ExitUiCameraMode = () => {
     var e = UiCameraAnimationManager_1.UiCameraAnimationManager.UiCamera?.GetStructure();
-    e && e.Deactivate(), CameraController_1.CameraController.ExitCameraMode(2)
+    e && e.Deactivate(), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2)
 }, UiCameraAnimationController.DeepCopyCamera = e => {
     var a = UiCameraAnimationManager_1.UiCameraAnimationManager.GetCurrentCameraHandle();
     a && a.DeepCopyCameraInfo(e)
@@ -63,11 +63,11 @@ exports.UiCameraAnimationController = UiCameraAnimationController, (_a = UiCamer
 }, UiCameraAnimationController.SYi = () => {
     UiCameraAnimationManager_1.UiCameraAnimationManager.ClearDisplay()
 }, UiCameraAnimationController.Vya = () => {
-    UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.ClearDisplay(), CameraController_1.CameraController.ExitCameraMode(2)
+    UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.ClearDisplay(), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2)
 }, UiCameraAnimationController.JDe = () => {
     UiCameraAnimationController.VAo()
 }, UiCameraAnimationController.kAo = () => {
-    UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.ClearDisplay(), CameraController_1.CameraController.ExitCameraMode(2)
+    UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.ClearDisplay(), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2)
 }, UiCameraAnimationController.zpe = (e, a) => {
     var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
     i && a.Id === i.Id && UiCameraAnimationManager_1.UiCameraAnimationManager.DeactivateCurrentCameraHandle()

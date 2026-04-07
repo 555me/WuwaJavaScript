@@ -8,6 +8,7 @@ const UE = require("ue"),
     AchievementAll_1 = require("../../Core/Define/ConfigQuery/AchievementAll"),
     PlayStationActivityConfigAll_1 = require("../../Core/Define/ConfigQuery/PlayStationActivityConfigAll"),
     PlayStationStaticActivityAll_1 = require("../../Core/Define/ConfigQuery/PlayStationStaticActivityAll"),
+    Protocol_1 = require("../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../Core/Framework/ModelBase"),
     BaseConfigController_1 = require("../../Launcher/BaseConfig/BaseConfigController"),
     Platform_1 = require("../../Launcher/Platform/Platform"),
@@ -213,12 +214,12 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         return this.jrd
     }
     Hrd() {
-        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalStringToServerString(LocalStorageDefine_1.ELocalStoragePlayerKey.IntroductionVersion, 18);
-        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(18).Get() ?? "";
+        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalStringToServerString(LocalStorageDefine_1.ELocalStoragePlayerKey.IntroductionVersion, Protocol_1.Aki.Protocol.Wjg.Proto_IntroductionVersion);
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_IntroductionVersion).Get() ?? "";
         this.jrd && this.jrd.version.toString() !== e.toString() ? this.IntroductionNoticeState = !0 : this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
     }
     SaveCurrentClickIntroductionVersion() {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(18).Set(this.jrd ? this.jrd.version.toString() : ""), this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_IntroductionVersion).Set(this.jrd ? this.jrd.version.toString() : ""), this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
     }
     GetNoticePlatformId() {
         return Platform_1.Platform.IsAndroidPlatform() ? 2 : Platform_1.Platform.IsIOSPlatform() ? 3 : Platform_1.Platform.IsPs5Platform() ? 4 : Platform_1.Platform.IsMacPlatform() ? 5 : 1

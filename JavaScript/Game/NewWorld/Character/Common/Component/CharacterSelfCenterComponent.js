@@ -27,7 +27,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.EIe = void 0, this.Hte = void 0, this.vHr = void 0, this.uZr = void 0, this.H8c = void 0, this.hed = void 0, this.led = void 0, this._ed = void 0, this.Cs1 = 1, this.$8c = !1, this.TDe = void 0, this.gdu = 0, this.Cdu = 0, this.tZ = !1, this.W8c = t => {
-            var t = EntitySystem_1.EntitySystem.GetComponent(t, 316);
+            var t = EntitySystem_1.EntitySystem.GetComponent(t, 318);
             t?.$8c && (t = t.vHr?.GetForeverTimeScale(t.gdu) ?? 1, this.SetSelfCenterTimeDilation(t))
         }, this.lSl = () => {
             this.cTa()
@@ -45,7 +45,7 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         return this.Cs1
     }
     OnStart() {
-        return this.tZ = !0, this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(3), this.vHr = this.Entity.GetComponent(190), this.H8c = this.Entity.GetComponent(61), this.uZr = this.Entity.GetComponent(16), this.hed = this.Entity.GetComponent(133), this.led = new Set, this._ed = new Set, ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered && 5 === ModelManager_1.ModelManager.CharacterModel.SelfCenteredMode && this.InitEntityBornDilation(ModelManager_1.ModelManager.CharacterModel.SelfCenteredMode, ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterSetMaster, this.W8c), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.lSl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.InitEntityBornDilation), !0
+        return this.tZ = !0, this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(3), this.vHr = this.Entity.GetComponent(192), this.H8c = this.Entity.GetComponent(63), this.uZr = this.Entity.GetComponent(18), this.hed = this.Entity.GetComponent(135), this.led = new Set, this._ed = new Set, ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered && 5 === ModelManager_1.ModelManager.CharacterModel.SelfCenteredMode && this.InitEntityBornDilation(ModelManager_1.ModelManager.CharacterModel.SelfCenteredMode, ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterSetMaster, this.W8c), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.lSl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.InitEntityBornDilation), !0
     }
     OnEnd() {
         return this.cTa(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterSetMaster, this.W8c), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.lSl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.InitEntityBornDilation), !0
@@ -54,10 +54,10 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         if (this.Cs1 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "SetSelfCenterTimeDilation", ["Char", this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.gdu && this.vHr?.RemoveForeverTimeScale(this.gdu), this.gdu = this.vHr?.SetForeverTimeScale(14, t, 0, !0) ?? 0, e) {
             var i = this.H8c?.AttributeSharerIds;
             if (i)
-                for (const s of i) EntitySystem_1.EntitySystem.GetComponent(s, 316)?.SetSelfCenterTimeDilation(t, e);
+                for (const s of i) EntitySystem_1.EntitySystem.GetComponent(s, 318)?.SetSelfCenterTimeDilation(t, e);
             i = this.EIe.CustomServerEntityIds;
             if (0 < i.length)
-                for (const h of i) EntitySystem_1.EntitySystem.GetComponent(ModelManager_1.ModelManager.CreatureModel.GetEntityId(h), 316)?.SetSelfCenterTimeDilation(t, e)
+                for (const h of i) EntitySystem_1.EntitySystem.GetComponent(ModelManager_1.ModelManager.CreatureModel.GetEntityId(h), 318)?.SetSelfCenterTimeDilation(t, e)
         }
         this.$8c = 1 !== t && e
     }
@@ -94,5 +94,5 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         return this.tZ
     }
 };
-CharacterSelfCenterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(316)], CharacterSelfCenterComponent), exports.CharacterSelfCenterComponent = CharacterSelfCenterComponent;
+CharacterSelfCenterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(318)], CharacterSelfCenterComponent), exports.CharacterSelfCenterComponent = CharacterSelfCenterComponent;
 //# sourceMappingURL=CharacterSelfCenterComponent.js.map

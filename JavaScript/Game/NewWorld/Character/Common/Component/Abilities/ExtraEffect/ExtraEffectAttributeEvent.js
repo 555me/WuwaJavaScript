@@ -18,7 +18,7 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     ExtraEffectPassiveEffects_1 = require("./ExtraEffectPassiveEffects");
 class AttributeEventEffects extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.TargetType = 0, this.GoalType = 0, this.Ids = [], this.Times = void 0, this.KQo = void 0, this.QQo = void 0, this.y7g = !1, this.jht = !1, this.$Qo = new Array, this.YQo = 0, this._yo = (t, e, i) => {
+        super(...arguments), this.TargetType = 0, this.GoalType = 0, this.Ids = [], this.Times = void 0, this.KQo = void 0, this.QQo = void 0, this.Q7g = !1, this.jht = !1, this.$Qo = new Array, this.YQo = 0, this._yo = (t, e, i) => {
             var s = this.jht;
             this.jht = this.KQo.CheckListenActiveness(e, this.QQo), s !== this.jht && (this.jht ? this.TryExecute({}, this.OwnerBuffComponent) : this.zQo())
         }
@@ -32,11 +32,11 @@ class AttributeEventEffects extends ExtraEffectBase_1.BuffEffect {
             h = 1 === Number(e[1]),
             i = AbilityUtils_1.AbilityUtils.GetLevelValue(i, s, -1),
             t = AbilityUtils_1.AbilityUtils.GetLevelValue(t, s, -1);
-        this.KQo = new CharacterAttributeIntervalCheck_1.AttributeIntervalCheck(r, i, t, h), this.GoalType = Number(e[2]), this.Ids = e[3].split("#").map(t => t), this.y7g = 1 === Number(e[4] ?? 0), 1 === Number(e[5] ?? 0) ? this.YQo = 2 : this.YQo = 0, 1 === Number(e[6] ?? 0) ? this.TargetType = 2 : this.TargetType = 0
+        this.KQo = new CharacterAttributeIntervalCheck_1.AttributeIntervalCheck(r, i, t, h), this.GoalType = Number(e[2]), this.Ids = e[3].split("#").map(t => t), this.Q7g = 1 === Number(e[4] ?? 0), 1 === Number(e[5] ?? 0) ? this.YQo = 2 : this.YQo = 0, 1 === Number(e[6] ?? 0) ? this.TargetType = 2 : this.TargetType = 0
     }
     OnCreated() {
         var t = this.JQo();
-        t ? (this.QQo = t.GetComponent(184), this.KQo.IsPerTenThousand && void 0 === this.KQo.MaxAttributeId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "Buff额外效果6 监听属性变化到特定区间，基于相对最大值的万分比，但是监听的属性没有对应的最大值属性，该效果无效", ["buff Id", this.BuffId], ["属性Id", this.KQo.ListenAttributeId]) : (t = this.QQo.GetCurrentValue(this.KQo.ListenAttributeId), this._yo(this.KQo.ListenAttributeId, t, t), this.QQo.AddListener(this.KQo.ListenAttributeId, this._yo, "ExtraEffectAttributeEvent"))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "Invalid listen target when add extra effect attribute event", ["handle", this.ActiveHandleId], ["instigator id", this.InstigatorEntityId], ["instigator name", this.InstigatorBuffComponent?.ActorComponent?.Owner?.GetName()], ["owner id", this.OwnerEntity?.Id], ["owner name", this.OwnerBuffComponent?.GetActorComponent()?.Owner?.GetName()], ["listen type", this.YQo])
+        t ? (this.QQo = t.GetComponent(186), this.KQo.IsPerTenThousand && void 0 === this.KQo.MaxAttributeId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "Buff额外效果6 监听属性变化到特定区间，基于相对最大值的万分比，但是监听的属性没有对应的最大值属性，该效果无效", ["buff Id", this.BuffId], ["属性Id", this.KQo.ListenAttributeId]) : (t = this.QQo.GetCurrentValue(this.KQo.ListenAttributeId), this._yo(this.KQo.ListenAttributeId, t, t), this.QQo.AddListener(this.KQo.ListenAttributeId, this._yo, "ExtraEffectAttributeEvent"))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "Invalid listen target when add extra effect attribute event", ["handle", this.ActiveHandleId], ["instigator id", this.InstigatorEntityId], ["instigator name", this.InstigatorBuffComponent?.ActorComponent?.Owner?.GetName()], ["owner id", this.OwnerEntity?.Id], ["owner name", this.OwnerBuffComponent?.GetActorComponent()?.Owner?.GetName()], ["listen type", this.YQo])
     }
     OnRemoved() {
         this.QQo?.RemoveListener(this.KQo.ListenAttributeId, this._yo)
@@ -65,12 +65,12 @@ class AttributeEventEffects extends ExtraEffectBase_1.BuffEffect {
     zQo() {
         switch (this.GoalType) {
             case 0:
-                if (this.y7g)
+                if (this.Q7g)
                     for (const t of this.$Qo) this.GetEffectTarget()?.RemoveBuffByHandle(t, -1, `因为其它buff属性监听额外效果而移除（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`);
                 this.$Qo.length = 0;
                 break;
             case 3:
-                this.y7g && this.ExecuteAddOrRemoveTags(!1)
+                this.Q7g && this.ExecuteAddOrRemoveTags(!1)
         }
     }
     ExecuteAddBuffs() {
@@ -87,7 +87,7 @@ class AttributeEventEffects extends ExtraEffectBase_1.BuffEffect {
                         ServerId: this.ServerId,
                         Reason: `因为其它buff额外效果而添加（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`
                     });
-                this.y7g && 0 < i && this.$Qo.push(i)
+                this.Q7g && 0 < i && this.$Qo.push(i)
             }
     }
     ExecuteAddBullet() {
@@ -111,30 +111,30 @@ class AttributeEventEffects extends ExtraEffectBase_1.BuffEffect {
         if (this.CheckExecutable() && e)
             for (const s of this.Ids) {
                 var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s);
-                (this.OwnerEntity?.CheckGetComponent(218))?.TagContainer.UpdateExactTag(2, i, t ? 1 : -1)
+                (this.OwnerEntity?.CheckGetComponent(220))?.TagContainer.UpdateExactTag(2, i, t ? 1 : -1)
             }
     }
 }
 exports.AttributeEventEffects = AttributeEventEffects;
 class AttributeConvert extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.xul = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.Pul = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.wul = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.Bul = !1, this.bul = 2, this.qul = !1, this.dBi = 0, this.yB = 0, this.THg = new Map, this._yo = (t, e, i, s) => {
+        super(...arguments), this.xul = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.Pul = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.wul = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.Bul = !1, this.bul = 2, this.qul = !1, this.dBi = 0, this.yB = 0, this.ZHg = new Map, this._yo = (t, e, i, s) => {
             this.OwnerBuffComponent ? (i -= s, 1 === this.bul && i <= 0 || 0 === this.bul && 0 <= i || this.TryExecute({}, this.OwnerBuffComponent, t, i)) : CombatLog_1.CombatLog.Error("Buff", this.OwnerEntity, "属性转换额外效果没有找到buff组件", ["handle", this.ActiveHandleId], ["buff Id", this.BuffId])
         }, this.yvi = () => {
-            var t = Array.from(this.THg.keys()).map(t => t.Id);
+            var t = Array.from(this.ZHg.keys()).map(t => t.Id);
             for (const a of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !0)) {
-                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(a)?.Entity?.CheckGetComponent(184);
+                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(a)?.Entity?.CheckGetComponent(186);
                 if (e) {
                     const f = e.Entity;
                     var i = (t, e, i) => {
                         this._yo(f, t, e, i)
                     };
-                    e.AddListener(this.xul, i, "ExtraEffectAttributeEvent"), this.THg.set(f, i)
+                    e.AddListener(this.xul, i, "ExtraEffectAttributeEvent"), this.ZHg.set(f, i)
                 }
             }
             for (const o of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !1)) {
-                var s, r, h = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(184);
-                h && (s = h.Entity, (r = this.THg.get(s)) && h.RemoveListener(this.xul, r), this.THg.delete(s))
+                var s, r, h = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(186);
+                h && (s = h.Entity, (r = this.ZHg.get(s)) && h.RemoveListener(this.xul, r), this.ZHg.delete(s))
             }
         }
     }
@@ -147,35 +147,35 @@ class AttributeConvert extends ExtraEffectBase_1.BuffEffect {
     }
     OnCreated() {
         if (!this.Bul || this.Pul !== CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None) {
-            var t = this.ExactOwnerEntity.CheckGetComponent(223);
-            for (const i of t?.GetTargetComponents(184) ?? []) {
+            var t = this.ExactOwnerEntity.CheckGetComponent(225);
+            for (const i of t?.GetTargetComponents(186) ?? []) {
                 const s = i.Entity;
                 var e = (t, e, i) => {
                     this._yo(s, t, e, i)
                 };
-                i.AddListener(this.xul, e, "ExtraEffectAttributeEvent"), this.THg.set(s, e)
+                i.AddListener(this.xul, e, "ExtraEffectAttributeEvent"), this.ZHg.set(s, e)
             }
             t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
         }
     }
     OnRemoved() {
-        var t = this.ExactOwnerEntity.CheckGetComponent(223);
-        for (const h of t?.GetTargetComponents(184) ?? []) {
+        var t = this.ExactOwnerEntity.CheckGetComponent(225);
+        for (const h of t?.GetTargetComponents(186) ?? []) {
             var e = h.Entity,
-                i = this.THg.get(e);
-            i && (h.RemoveListener(this.xul, i), this.THg.delete(e))
+                i = this.ZHg.get(e);
+            i && (h.RemoveListener(this.xul, i), this.ZHg.delete(e))
         }
-        if (0 < this.THg.size) {
+        if (0 < this.ZHg.size) {
             CombatLog_1.CombatLog.Error("Buff", t?.Entity, "额外效果AttributeConvert有遗留的监听未释放");
-            for (var [s, r] of this.THg) {
-                s = s.CheckGetComponent(184);
+            for (var [s, r] of this.ZHg) {
+                s = s.CheckGetComponent(186);
                 s && s.RemoveListener(this.xul, r)
             }
         }
-        this.THg.clear(), t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
+        this.ZHg.clear(), t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
     }
     OnExecute(e, i) {
-        e = e?.GetComponent(183);
+        e = e?.GetComponent(185);
         if (e) {
             let t = this.qul ? Math.abs(i) : i;
             this.Bul && (t = t / e.GetCurrentValue(this.Pul) * CharacterAttributeTypes_1.PER_TEN_THOUSAND);

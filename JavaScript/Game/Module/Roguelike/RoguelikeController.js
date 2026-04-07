@@ -26,6 +26,7 @@ const UE = require("ue"),
     ConfirmBoxController_1 = require("../ConfirmBox/ConfirmBoxController"),
     ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine"),
     InstanceDungeonEntranceController_1 = require("../InstanceDungeon/InstanceDungeonEntranceController"),
+    RoguelikeDungeonViewModel_1 = require("../InstanceDungeon/InstanceDungeonViewModel/RoguelikeDungeonViewModel"),
     ItemHintController_1 = require("../ItemHint/ItemHintController"),
     ItemRewardController_1 = require("../ItemReward/ItemRewardController"),
     ItemRewardDefine_1 = require("../ItemReward/ItemRewardDefine"),
@@ -33,7 +34,6 @@ const UE = require("ue"),
     RoleController_1 = require("../RoleUi/RoleController"),
     ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController"),
     WeatherController_1 = require("../Weather/WeatherController"),
-    WeatherModel_1 = require("../Weather/WeatherModel"),
     EventResult_1 = require("./Define/EventResult"),
     RogueGainEntry_1 = require("./Define/RogueGainEntry"),
     RoguelikeInfo_1 = require("./Define/RoguelikeInfo");
@@ -58,7 +58,7 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
     }
     static async OpenBuffSelectViewByIdAsync(e) {
         var o, r = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeChooseDataById(e);
-        r || ((o = new Protocol_1.Aki.Protocol.l_s).c5n = ModelManager_1.ModelManager.RoguelikeModel.CurIndex, o.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, r.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.flu && (o.c5n = Protocol_1.Aki.Protocol.s8s.Proto_ShopBindId), r = await Net_1.Net.CallAsync(25232, o), ModelManager_1.ModelManager.RoguelikeModel.SetRoguelikeChooseData([r.Q2s])), await RoguelikeController.OpenBuffSelectViewById(e)
+        r || ((o = new Protocol_1.Aki.Protocol.l_s).c5n = ModelManager_1.ModelManager.RoguelikeModel.CurIndex, o.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, r.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.flu && (o.c5n = Protocol_1.Aki.Protocol.s8s.Proto_ShopBindId), r = await Net_1.Net.CallAsync(26179, o), ModelManager_1.ModelManager.RoguelikeModel.SetRoguelikeChooseData([r.Q2s])), await RoguelikeController.OpenBuffSelectViewById(e)
     }
     static async OpenBuffSelectViewById(e) {
         var o, r = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeChooseDataById(e);
@@ -85,13 +85,13 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
     }
     static RoguelikeRefreshGainRequest(e) {
         var o = new Protocol_1.Aki.Protocol.a_s;
-        o.RHn = e, o.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, Net_1.Net.Call(16725, o, e => {
+        o.RHn = e, o.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, Net_1.Net.Call(26424, o, e => {
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeScrollingTipsView(e.Q4n, e.lvs) : (ModelManager_1.ModelManager.RoguelikeModel.SetRoguelikeChooseData([e.Q2s]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeRefreshGain, e.Q2s.c5n))
         })
     }
     static async RoguelikeLastInfoRequestAsync() {
         var e = new Protocol_1.Aki.Protocol.C_s,
-            e = await Net_1.Net.CallAsync(15699, e);
+            e = await Net_1.Net.CallAsync(25389, e);
         e?.oqs && this.RoguelikeResultRequest(e.nqs[0].r6n)
     }
     static EnterCurrentRogueEntrance() {
@@ -99,28 +99,29 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
         e ? (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterEntrance(e.InstanceDungeonEntrance).finally(void 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 34, "打开副本选择界面时肉鸽赛季数据为空")
     }
     static OpenRoguelikeInstanceView() {
-        var e = new Protocol_1.Aki.Protocol.C_s;
-        Net_1.Net.Call(15699, e, o => {
-            if (o?.oqs) {
-                const r = o.nqs[0];
-                o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(135);
-                o.IsEscViewTriggerCallBack = !1, o.SetTextArgs(r.iqs.toString(), r.rqs.toString());
-                let e = !1;
-                o.SetCloseFunction(() => {
-                    UiManager_1.UiManager.IsViewShow("InstanceDungeonEntranceView") && !e && UiManager_1.UiManager.CloseView("InstanceDungeonEntranceView")
-                }), o.FunctionMap.set(1, () => {
-                    e = !0, this.RoguelikeResultRequest(r.r6n), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
-                }), o.FunctionMap.set(2, () => {
-                    ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : this.RoguelikeStartRequest(!0, r.r6n, [])
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
-            }
-        }), UiManager_1.UiManager.OpenView("InstanceDungeonEntranceView")
+        var e = new Protocol_1.Aki.Protocol.C_s,
+            e = (Net_1.Net.Call(25389, e, o => {
+                if (o?.oqs) {
+                    const r = o.nqs[0];
+                    o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(135);
+                    o.IsEscViewTriggerCallBack = !1, o.SetTextArgs(r.iqs.toString(), r.rqs.toString());
+                    let e = !1;
+                    o.SetCloseFunction(() => {
+                        UiManager_1.UiManager.IsViewShow("InstanceDungeonEntranceView") && !e && UiManager_1.UiManager.CloseView("InstanceDungeonEntranceView")
+                    }), o.FunctionMap.set(1, () => {
+                        e = !0, this.RoguelikeResultRequest(r.r6n), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
+                    }), o.FunctionMap.set(2, () => {
+                        ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : this.RoguelikeStartRequest(!0, r.r6n, [], 0)
+                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
+                }
+            }), new RoguelikeDungeonViewModel_1.RoguelikeDungeonViewModel);
+        UiManager_1.UiManager.OpenView("InstanceDungeonEntranceView", e)
     }
     static OpenRogueInfoView() {
         UiManager_1.UiManager.OpenView("RogueInfoView")
     }
     static OpenRoguelikeSelectRoleView(e) {
-        UiManager_1.UiManager.OpenView("RoguelikeSelectRoleView", e)
+        UiManager_1.UiManager.OpenView("RoguelikeEntranceView", e)
     }
     static OpenRoguelikeSkillView(e) {
         this.RoguelikeTalentInfoRequest(e).then(() => {
@@ -129,8 +130,8 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
     }
     static async RoguelikeTalentInfoRequest(e) {
         var o = Protocol_1.Aki.Protocol.D_s.create(),
-            r = (o.UHn = e, await Net_1.Net.CallAsync(18263, o));
-        if (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 19503);
+            r = (o.UHn = e, await Net_1.Net.CallAsync(28324, o));
+        if (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 18102);
         else {
             for (const l of Object.keys(r.Mqs)) ModelManager_1.ModelManager.RoguelikeModel.SetRoguelikeSkillData(Number(l), r.Mqs[l]);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeDataUpdate)
@@ -138,38 +139,44 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
     }
     static async RoguelikeRoleRoomSelectRequest(e, o) {
         var r = new Protocol_1.Aki.Protocol.Ara,
-            e = (r.Mra = e, r.c5n = o, await Net_1.Net.CallAsync(17963, r));
-        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24583), !1)
+            e = (r.Mra = e, r.c5n = o, await Net_1.Net.CallAsync(17745, r));
+        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29934), !1)
     }
     static async RoguelikeSeasonRewardReceiveRequest(e, o) {
         var r = new Protocol_1.Aki.Protocol.G_s,
-            o = (r.UHn = o ?? 0, r.c5n = e, await Net_1.Net.CallAsync(23958, r));
-        return o.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 27319), !1)
+            o = (r.UHn = o ?? 0, r.c5n = e, await Net_1.Net.CallAsync(26971, r));
+        return o.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 23886), !1)
     }
     static async RoguelikeTalentLevelUpRequest(e) {
         var o = Protocol_1.Aki.Protocol.P_s.create(),
-            o = (o.r5n = e, await Net_1.Net.CallAsync(25967, o));
-        o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 22459) : (ModelManager_1.ModelManager.RoguelikeModel.SetRoguelikeSkillData(e, o.F6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeTalentLevelUp, e))
+            o = (o.r5n = e, await Net_1.Net.CallAsync(15366, o));
+        o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 18484) : (ModelManager_1.ModelManager.RoguelikeModel.SetRoguelikeSkillData(e, o.F6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeTalentLevelUp, e))
     }
-    static async RoguelikeStartRequest(e, o, r) {
-        var l = Protocol_1.Aki.Protocol.f_s.create(),
-            e = (l.xHn = e, l.r6n = o, l.C5n = r, l.UHn = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, ModelManager_1.ModelManager.RoguelikeModel.CurDungeonId = o, BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "LeaveScene"), await Net_1.Net.CallAsync(21889, l));
-        return BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "LeaveScene"), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15550), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RevertEntranceFlowStep(), !1) : (ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeon), !0)
+    static async RoguelikeStartRequest(e, o, r, l) {
+        var t = Protocol_1.Aki.Protocol.f_s.create(),
+            e = (t.xHn = e, t.r6n = o, t.C5n = r, t.xPC = l, t.UHn = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, ModelManager_1.ModelManager.RoguelikeModel.CurDungeonId = o, BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "LeaveScene"), await Net_1.Net.CallAsync(28195, t));
+        return BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "LeaveScene"), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19004), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RevertEntranceFlowStep(), !1) : (ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeon), !0)
     }
     static RoguelikeQuitRequest() {
         if (!this.Sao) {
             const o = ModelManager_1.ModelManager.RoguelikeModel?.CheckIsGuideDungeon();
             var e = Protocol_1.Aki.Protocol.p_s.create();
-            Net_1.Net.Call(29821, e, e => {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23558), this.Sao = !o, ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceDungeonInfo()
+            Net_1.Net.Call(27697, e, e => {
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26798), this.Sao = !o, ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceDungeonInfo()
             })
         }
     }
     static RoguelikeResultRequest(e) {
         var o;
-        this.Sao || ((o = Protocol_1.Aki.Protocol.E_s.create()).r6n = e, Net_1.Net.Call(25587, o, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29407) : (this.Sao = ModelManager_1.ModelManager.RoguelikeModel?.CheckInRoguelike(), UiManager_1.UiManager.OpenView("RoguelikeSettleView", e.dqs))
+        this.Sao || ((o = Protocol_1.Aki.Protocol.E_s.create()).r6n = e, Net_1.Net.Call(16851, o, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20552) : (this.Sao = ModelManager_1.ModelManager.RoguelikeModel?.CheckInRoguelike(), UiManager_1.UiManager.OpenView("RoguelikeSettleView", e.dqs))
         }))
+    }
+    static async RoguelikeInstExtraInfoRequest(e) {
+        var o = new Protocol_1.Aki.Protocol.APC,
+            e = (o.UHn = e ?? ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, await Net_1.Net.CallAsync(21852, o));
+        if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return e;
+        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21852)
     }
     static RogueChooseDataResultRequest(l) {
         const t = ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry;
@@ -182,9 +189,9 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
             if (ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeCurrency(e) < (0 === t.CurrentPrice ? t.OriginalPrice : t.CurrentPrice)) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("RoguelikeShopNotEnoughCurrency")
         } else n = ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.PhantomEntry;
         const i = new Protocol_1.Aki.Protocol.c_s;
-        i.c5n = t?.Index ?? 0, i.RHn = t?.BindId ?? 0, i.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, 7 === l && (i.RHn = Protocol_1.Aki.Protocol.s8s.Proto_EventBindId), Net_1.Net.Call(23626, i, o => {
-            if (o.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_RogueGainIsSelect) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 23626, o.lvs, !1);
-            else if (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 23626, o.lvs);
+        i.c5n = t?.Index ?? 0, i.RHn = t?.BindId ?? 0, i.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, 7 === l && (i.RHn = Protocol_1.Aki.Protocol.s8s.Proto_EventBindId), Net_1.Net.Call(25631, i, o => {
+            if (o.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_RogueGainIsSelect) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 25631, o.lvs, !1);
+            else if (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 25631, o.lvs);
             else {
                 var r = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeChooseDataById(i.RHn);
                 r.IsSelect = o?.k2s;
@@ -196,52 +203,52 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
         })
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(23951, RoguelikeController.yao), Net_1.Net.Register(22069, RoguelikeController.Iao), Net_1.Net.Register(26535, RoguelikeController.RoguelikeChooseDataNotify), Net_1.Net.Register(16597, RoguelikeController.Tao), Net_1.Net.Register(27945, RoguelikeController.Lao), Net_1.Net.Register(22753, RoguelikeController.RoguelikeTalentUnlockNotify), Net_1.Net.Register(26818, RoguelikeController.RoguelikeCurrencyNotify), Net_1.Net.Register(23373, RoguelikeController.RoguelikeCurrencyUpdateNotify), Net_1.Net.Register(21949, RoguelikeController.XMa), Net_1.Net.Register(25882, RoguelikeController.RoguelikeGainDataUpdateNotify), Net_1.Net.Register(24011, RoguelikeController.Sra), Net_1.Net.Register(22081, RoguelikeController.Tpl)
+        Net_1.Net.Register(22300, RoguelikeController.yao), Net_1.Net.Register(22365, RoguelikeController.Iao), Net_1.Net.Register(29651, RoguelikeController.RoguelikeChooseDataNotify), Net_1.Net.Register(19024, RoguelikeController.Tao), Net_1.Net.Register(22051, RoguelikeController.Lao), Net_1.Net.Register(21461, RoguelikeController.RoguelikeTalentUnlockNotify), Net_1.Net.Register(16446, RoguelikeController.RoguelikeCurrencyNotify), Net_1.Net.Register(20138, RoguelikeController.RoguelikeCurrencyUpdateNotify), Net_1.Net.Register(23096, RoguelikeController.XMa), Net_1.Net.Register(25618, RoguelikeController.RoguelikeGainDataUpdateNotify), Net_1.Net.Register(23255, RoguelikeController.Sra), Net_1.Net.Register(21993, RoguelikeController.Tpl)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(23951), Net_1.Net.UnRegister(22069), Net_1.Net.UnRegister(26535), Net_1.Net.UnRegister(16597), Net_1.Net.UnRegister(27945), Net_1.Net.UnRegister(22753), Net_1.Net.UnRegister(26818), Net_1.Net.UnRegister(23373), Net_1.Net.UnRegister(21949), Net_1.Net.UnRegister(24011), Net_1.Net.UnRegister(25882)
+        Net_1.Net.UnRegister(22300), Net_1.Net.UnRegister(22365), Net_1.Net.UnRegister(29651), Net_1.Net.UnRegister(19024), Net_1.Net.UnRegister(22051), Net_1.Net.UnRegister(21461), Net_1.Net.UnRegister(16446), Net_1.Net.UnRegister(20138), Net_1.Net.UnRegister(23096), Net_1.Net.UnRegister(23255), Net_1.Net.UnRegister(25618)
     }
     static UWa(o) {
         return [o.fL_.filter(e => !o.mL_.includes(e)), o.mL_.filter(e => !o.fL_.includes(e))]
     }
     static Lpl(e, o) {
         var r = Protocol_1.Aki.Protocol.Vg_.create();
-        r.A5n = e, r.lUl = o, Net_1.Net.Call(16796, r, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15379)
+        r.A5n = e, r.lUl = o, Net_1.Net.Call(23562, r, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17646)
         })
     }
     static async Dao() {
         var e = Protocol_1.Aki.Protocol.T_s.create(),
-            e = await Net_1.Net.CallAsync(25417, e);
+            e = await Net_1.Net.CallAsync(25193, e);
         e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(15) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 8, "肉鸽副本进入下个房间失败")
     }
     static async RoguelikeGiveUpGainRequest(e) {
         var o = Protocol_1.Aki.Protocol.k_s.create(),
-            e = (o.RHn = e, o.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, await Net_1.Net.CallAsync(18325, o));
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18325) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeCloseGainSelectView)
+            e = (o.RHn = e, o.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, await Net_1.Net.CallAsync(18107, o));
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18107) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeCloseGainSelectView)
     }
     static async RoguelikeTokenReceiveRequest(e, o) {
         var r = Protocol_1.Aki.Protocol.B_s.create(),
-            e = (r.UHn = e, r.s5n = o, await Net_1.Net.CallAsync(22157, r));
-        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22157), !1)
+            e = (r.UHn = e, r.s5n = o, await Net_1.Net.CallAsync(23554, r));
+        return e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23554), !1)
     }
     static async RoguelikePopularEntriesInfoRequest(e) {
         var o = Protocol_1.Aki.Protocol.Ogs.create(),
-            e = (o.r6n = e, o.UHn = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, await Net_1.Net.CallAsync(21303, o));
-        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21303), e
+            e = (o.r6n = e, o.UHn = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, await Net_1.Net.CallAsync(29720, o));
+        return e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29720), e
     }
     static async RoguelikeTrialRoleInfoRequest(e) {
         var o = new Protocol_1.Aki.Protocol.Rfs,
-            e = (o.UHn = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, o.Rpl = e, await Net_1.Net.CallAsync(19011, o));
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19011);
+            e = (o.UHn = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, o.Rpl = e, await Net_1.Net.CallAsync(22649, o));
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22649);
         let r = [];
         for (const l of e.gL_) r = r.concat(l.Rqs);
         return await RoleController_1.RoleController.RobotRolePropRequest(r), e
     }
     static async RoguelikePopularEntriesChangeRequest(e, o) {
         var r = Protocol_1.Aki.Protocol.Ngs.create(),
-            e = (r.r6n = e, r.BHn = o, r.UHn = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, await Net_1.Net.CallAsync(17103, r));
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17103), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikePopularEntriesChange, o)
+            e = (r.r6n = e, r.BHn = o, r.UHn = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().SeasonData.UHn, await Net_1.Net.CallAsync(27251, r));
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27251), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikePopularEntriesChange, o)
     }
 }
 exports.RoguelikeController = RoguelikeController, (_a = RoguelikeController).Sao = !1, RoguelikeController.CurrentFlowListName = "", RoguelikeController.CurrentFlowId = 0, RoguelikeController.CurrentStateId = 0, RoguelikeController.RandomEventIndex = 0, RoguelikeController.OnCloseLoading = () => {
@@ -287,7 +294,7 @@ exports.RoguelikeController = RoguelikeController, (_a = RoguelikeController).Sa
         UiManager_1.UiManager.OpenView("RogueEventResultViewAll", new EventResult_1.EventResult(r, o))
     } else o?.()
 }, RoguelikeController.RoguelikeGainDataUpdateNotify = e => {
-    e.Lqs?.h5n === Protocol_1.Aki.Protocol.a8s.Proto_Miraclecreation && (e.Tqs === Protocol_1.Aki.Protocol.Tqs.Proto_GainDataUpdate ? ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.SpecialEntryList[e.c5n] = new RogueGainEntry_1.RogueGainEntry(e.Lqs) : e.Tqs === Protocol_1.Aki.Protocol.Tqs.Proto_GainDataDelete && ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.SpecialEntryList.splice(e.c5n, 1))
+    ModelManager_1.ModelManager.RoguelikeModel.RogueInfo && ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.Update(e)
 }, RoguelikeController.RoguelikeChooseDataNotify = e => {
     ModelManager_1.ModelManager.RoguelikeModel.SetRoguelikeChooseData(e.eqs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeChooseDataNotify)
 }, RoguelikeController.RoguelikeTalentUnlockNotify = e => {
@@ -313,7 +320,7 @@ exports.RoguelikeController = RoguelikeController, (_a = RoguelikeController).Sa
     ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount = e.iqs, ModelManager_1.ModelManager.RoguelikeModel.TotalRoomCount = e.rqs, ModelManager_1.ModelManager.RoguelikeModel.CurRoomId = e.CL_;
     var o = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeRoomPoolConfig(e.CL_),
         r = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeRoomTypeConfigById(e.vqs);
-    ModelManager_1.ModelManager.RoguelikeModel.CurRoomTypeId = r?.RoomType, ModelManager_1.ModelManager.RoguelikeModel.CurRoomType = r?.RoomTipsType, StringUtils_1.StringUtils.IsEmpty(o?.RoomsMusicState) ? ModelManager_1.ModelManager.RoguelikeModel.CurRoomMusicState = r?.RoomsMusicState : ModelManager_1.ModelManager.RoguelikeModel.CurRoomMusicState = o?.RoomsMusicState, 0 !== e.pqs ? WeatherModel_1.WeatherModel.GetWorldWeatherActor().ChangeWeather(e.pqs, 0) : WeatherController_1.WeatherController.StopWeather()
+    ModelManager_1.ModelManager.RoguelikeModel.CurRoomTypeId = r?.RoomType, ModelManager_1.ModelManager.RoguelikeModel.CurRoomType = r?.RoomTipsType, StringUtils_1.StringUtils.IsEmpty(o?.RoomsMusicState) ? ModelManager_1.ModelManager.RoguelikeModel.CurRoomMusicState = r?.RoomsMusicState : ModelManager_1.ModelManager.RoguelikeModel.CurRoomMusicState = o?.RoomsMusicState, 0 !== e.pqs ? ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().ChangeWeather(e.pqs, 0) : WeatherController_1.WeatherController.StopWeather(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Roguelike", 37, "[经典肉鸽] 房间信息变更", ["RoomId", e.CL_], ["RoomTypeId", e.vqs], ["RoomType", r?.RoomType], ["Progress", e.iqs + "/" + e.rqs])
 }, RoguelikeController.Iao = e => {
     ModelManager_1.ModelManager.RoguelikeModel.RogueInfo = new RoguelikeInfo_1.RoguelikeInfo(e)
 }, RoguelikeController.yao = n => {

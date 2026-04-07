@@ -79,7 +79,7 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase {
             this.CloseMe()
         } else {
             this.Wst = t;
-            t = this.Wst.EntityHandle?.Entity?.GetComponent(282);
+            t = this.Wst.EntityHandle?.Entity?.GetComponent(284);
             if (this.hBa = t?.SpecialSkill, this.hBa.GetIsUltraSkillState()) {
                 this.ehr(!0);
                 for (const e of this.VY1) e.Refresh(this.hBa)

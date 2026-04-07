@@ -14,7 +14,7 @@ class LevelEventChangeNpcPerformState extends LevelGeneralBase_1.LevelEventBase 
     }
     ExecuteWhenEntitiesReady() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0);
-        e?.Entity?.IsInit ? (e.Entity.GetComponent(200).PerformGroupController.SwitchPerformState(this.ac), this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventChangeNpcPerformState失败，实体没有Activate")
+        e?.Entity?.IsInit ? (e.Entity.GetComponent(202).PerformGroupController.SwitchPerformState(this.ac), this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventChangeNpcPerformState失败，实体没有Activate")
     }
     OnReset() {
         this.ac = "", this.E0 = 0

@@ -24,7 +24,7 @@ let VehicleFrozenComponent = class VehicleFrozenComponent extends MonsterFrozenC
         }
     }
     OnStart() {
-        return super.OnStart(), this.mSe(), this.VehiclePerformComponent = this.Entity.GetComponent(247), !0
+        return super.OnStart(), this.mSe(), this.VehiclePerformComponent = this.Entity.GetComponent(249), !0
     }
     OnEnd() {
         return super.OnEnd(), this.dSe(), !0
@@ -36,8 +36,8 @@ let VehicleFrozenComponent = class VehicleFrozenComponent extends MonsterFrozenC
         EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.cFm) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange, this.cFm)
     }
     RefreshFrozen() {
-        0 < this.FrozenLockSet.size || (this.VehiclePerformComponent?.Driver)?.GetComponent(16)?.IsFrozen() ? this.SetFrozen(!0) : this.SetFrozen(!1)
+        0 < this.FrozenLockSet.size || (this.VehiclePerformComponent?.Driver)?.GetComponent(18)?.IsFrozen() ? this.SetFrozen(!0) : this.SetFrozen(!1)
     }
 };
-VehicleFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(343)], VehicleFrozenComponent), exports.VehicleFrozenComponent = VehicleFrozenComponent;
+VehicleFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(347)], VehicleFrozenComponent), exports.VehicleFrozenComponent = VehicleFrozenComponent;
 //# sourceMappingURL=VehicleFrozenComponent.js.map

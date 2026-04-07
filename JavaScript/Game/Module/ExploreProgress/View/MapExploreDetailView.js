@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MapExploreDetailView = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
+    Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -110,7 +111,9 @@ class MapExploreDetailView extends UiTickViewBase_1.UiTickViewBase {
             [26, UE.UISprite],
             [27, UE.UIItem],
             [28, UE.UIItem],
-            [29, UE.UIItem]
+            [29, UE.UIItem],
+            [30, UE.UIItem],
+            [31, UE.UIText]
         ], this.BtnBindInfo = [
             [1, this._Nl],
             [2, this.cNl],
@@ -182,7 +185,7 @@ class MapExploreDetailView extends UiTickViewBase_1.UiTickViewBase {
         if (!this.YOl) return !1;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "UpdateAreaData", ["AreaId", this.YOl.AreaId], ["AreaName", ConfigManager_1.ConfigManager.TextConfig?.GetMultiTextByKey(this.YOl.GetNameId())]), this.GetButton(1)?.RootUIComp.SetUIActive(0 < this.JOl), this.GetButton(2)?.RootUIComp.SetUIActive(this.JOl < this.zOl.length - 1), this.YOl.CheckUpdatePlayPointData(), this.TNl(), this.ENl(), this.INl();
         var t = this.YOl.GetProgress();
-        return this.GetSprite(26)?.SetFillAmount(t / 100), this.LNl(), this.yNl(), !0
+        return this.GetSprite(26)?.SetFillAmount(t / 100), this.LNl(), this.yNl(), this.BGC(), !0
     }
     TNl() {
         this.GetText(5)?.ShowTextNew(this.YOl.GetNameId());
@@ -235,6 +238,10 @@ class MapExploreDetailView extends UiTickViewBase_1.UiTickViewBase {
     }
     get IsShowProgressBar() {
         return this.eNl?.IsShowProgressBar
+    }
+    BGC() {
+        var t;
+        this.GetItem(30).SetUIActive(!1), this.eNl && (t = ConfigManager_1.ConfigManager.ExploreProgressConfig.GetExploreProgressConfigById(this.eNl.ConfigId)) && 1 === t.TagType && (t = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByAreaId(this.eNl.AreaId)) && ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(t.Id)?.Status === Protocol_1.Aki.Protocol.DGC.Proto_InfrV2StatusProgress && this.GetItem(30).SetUIActive(!0)
     }
 }
 exports.MapExploreDetailView = MapExploreDetailView;

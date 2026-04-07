@@ -36,7 +36,8 @@ class HudUnitHandleManager {
             [7, LuPaAimHandle_1.LuPaAimHandle],
             [8, WeeklyRogueHandle_1.WeeklyRogueHandle],
             [9, TDFollowShootAimHandle_1.TDFollowShootAimHandle],
-            [10, AiMiSiHudHandle_1.AiMiSiHudHandle]
+            [10, AiMiSiHudHandle_1.AiMiSiHudHandle],
+            [11, FollowShootAutoAimHandle_1.FollowShootAutoAimHandle]
         ])
     }
 }

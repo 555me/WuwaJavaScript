@@ -12,7 +12,7 @@ class TsAnimNotifySendGamePlayEvent extends UE.KuroAnimNotify {
     K2_Notify(e, t) {
         e = e.GetOwner();
         if (e instanceof TsBaseCharacter_1.default) {
-            e = e.CharacterActorComponent.Entity.GetComponent(17);
+            e = e.CharacterActorComponent.Entity.GetComponent(19);
             if (!e?.Valid) return !1;
             e.SendGameplayEventToActor(this.事件Tag)
         }

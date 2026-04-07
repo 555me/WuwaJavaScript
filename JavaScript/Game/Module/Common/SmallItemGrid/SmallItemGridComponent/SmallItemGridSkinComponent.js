@@ -43,7 +43,7 @@ class SmallItemGridSkinComponent extends SmallItemGridComponent_1.SmallItemGridC
     }
     QSl(e) {
         var t, e = e.SkinId;
-        return e ? 10 === (t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e)) ? "T_IconFilterSkin3" : 11 === t ? 0 < ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e).GetSuitWeaponSkinId() ? "T_IconFilterSkin1" : "T_IconFilterSkin2" : 14 === t ? (e = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(e), ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinBottomIconResourceId(e.SkinType)) : 18 === t ? "T_IconFilterSkin6" : "" : ""
+        return e ? 10 === (t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e)) ? "T_IconFilterSkin3" : 11 === t ? 0 < ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e).GetSuitWeaponSkinId() ? "T_IconFilterSkin1" : "T_IconFilterSkin2" : 14 === t ? (e = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(e), ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinBottomIconResourceId(e.SkinType)) : 18 === t ? "T_IconFilterSkin6" : 28 === t ? "T_IconFilterSkin7" : "" : ""
     }
     mbl(t) {
         var t = t.SkinId;

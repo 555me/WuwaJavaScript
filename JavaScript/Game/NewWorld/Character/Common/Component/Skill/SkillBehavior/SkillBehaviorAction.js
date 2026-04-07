@@ -95,7 +95,7 @@ class SkillBehaviorAction {
             try {
                 switch (e.ActionType) {
                     case 2:
-                        e.Entity.GetComponent(21).RemoveCueByHandle(e.GameplayCue);
+                        e.Entity.GetComponent(23).RemoveCueByHandle(e.GameplayCue);
                         break;
                     case 6:
                         e.Entity.GetComponent(3).Actor.KuroSetMovementMode({
@@ -115,7 +115,7 @@ class SkillBehaviorAction {
         }), SkillBehaviorMisc_1.paramMap.delete(t)
     }
     static CalculateLocation(e, t) {
-        SkillBehaviorAction.C5g.Start();
+        SkillBehaviorAction.V5g.Start();
         var a = t.Entity.GetComponent(3);
         let l = a.ActorLocation,
             i = a.ActorForward,
@@ -140,7 +140,7 @@ class SkillBehaviorAction {
                 }
                 break;
             case 2:
-                c = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(34).GetCurrentTarget();
+                c = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(36).GetCurrentTarget();
                 c && ([l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(c.Entity.GetComponent(1).Owner));
                 break;
             case 3:
@@ -159,7 +159,7 @@ class SkillBehaviorAction {
                 break;
             case 7:
                 r = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(t.Entity.Id, e.BlackboardKey), c = EntitySystem_1.EntitySystem.Get(r);
-                c?.Valid && ([l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(c.GetComponent(180).Owner));
+                c?.Valid && ([l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(c.GetComponent(182).Owner));
                 break;
             case 8:
                 r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, e.FollowIndex);
@@ -215,7 +215,7 @@ class SkillBehaviorAction {
                 case 0:
                 case 1:
                     var B = (0, SkillBehaviorMisc_1.traceWall)(a, n, h, e.DebugTrace);
-                    if (!B) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation撞墙停止射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.C5g.Stop(), o;
+                    if (!B) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation撞墙停止射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
                     h = B[1];
                     break;
                 case 2:
@@ -228,21 +228,21 @@ class SkillBehaviorAction {
                     for (const U of SkillBehaviorMisc_1.angles) {
                         u.RotateAngleAxis(U, Vector_1.Vector.UpVectorProxy, M), n.Addition(M, h);
                         var m = (0, SkillBehaviorMisc_1.traceWall)(a, n, h, e.DebugTrace);
-                        if (!m) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation四向查询射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.C5g.Stop(), o;
+                        if (!m) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation四向查询射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
                         if (!m[0]) {
                             i = !0, h = m[1];
                             break
                         }
                     }
                     if (i) break;
-                    return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation四个方向都撞墙了，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.C5g.Stop(), o
+                    return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation四个方向都撞墙了，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o
                 }
             } {
                 let i = void 0;
                 if (3 === e.Strategy || 1 === e.Strategy ? 0 !== e.LocationType && (i = Vector_1.Vector.Create(a.ActorLocation)) : 4 === e.Strategy && (i = Vector_1.Vector.Create(Global_1.Global.BaseCharacter.D_K2_GetActorLocation())), i) {
                     var v = Vector_1.Vector.Create(h),
                         d = (0, SkillBehaviorMisc_1.traceWall)(a, i, v, e.DebugTrace);
-                    if (!d) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation检测空气墙射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.C5g.Stop(), o;
+                    if (!d) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation检测空气墙射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
                     var b = d[0];
                     if (b) {
                         var A = b.GetHitCount();
@@ -259,30 +259,30 @@ class SkillBehaviorAction {
             }
             if (e.OnGround) {
                 S = (0, SkillBehaviorMisc_1.traceGroundWithGravity)(a, h, e.DebugTrace);
-                if (!S[0]) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation贴地没有找到合法的落脚点，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.C5g.Stop(), o;
+                if (!S[0]) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation贴地没有找到合法的落脚点，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
                 (h = S[1]).Z += e.GroundOffset
             }
         }
         l = h.ToUeVector();
         v = e.Navigation;
         if (0 < v) {
-            var S = t.Entity.GetComponent(189),
+            var S = t.Entity.GetComponent(191),
                 p = Vector_1.Vector.Create();
             if (S.GravityUp.Multiply(v, p), !UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(GlobalData_1.GlobalData.World, l, void 0, void 0, void 0, p.ToUeVector(), v)) {
                 S = (0, puerts_1.$ref)(void 0);
-                if (!UE.NavigationSystemV1.D_K2_GetRandomLocationInNavigableRadius(GlobalData_1.GlobalData.World, l, S, v)) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation没有找到合法的导航网格落点，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.C5g.Stop(), o;
+                if (!UE.NavigationSystemV1.D_K2_GetRandomLocationInNavigableRadius(GlobalData_1.GlobalData.World, l, S, v)) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation没有找到合法的导航网格落点，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
                 l = (0, puerts_1.$unref)(S)
             }
         }
-        return SkillBehaviorAction.C5g.Stop(), l
+        return SkillBehaviorAction.V5g.Stop(), l
     }
     static tZo(i, e) {
-        SkillBehaviorAction.p5g.Start();
+        SkillBehaviorAction.H5g.Start();
         var t, i = SkillBehaviorAction.CalculateLocation(i, e);
-        i.Equals(Vector_1.Vector.ZeroVectorDouble, MathCommon_1.MathCommon.KindaSmallNumber) || (t = e.Entity.GetComponent(3), SkillUtils_1.SkillUtils.Log(0, 1, e.Entity, "SkillBehaviorAction.SetLocation最终点", ["位置", i.ToString()]), t.SetActorLocation(i, SkillBehaviorMisc_1.CONTEXT + ".Final", !1)), SkillBehaviorAction.p5g.Stop()
+        i.Equals(Vector_1.Vector.ZeroVectorDouble, MathCommon_1.MathCommon.KindaSmallNumber) || (t = e.Entity.GetComponent(3), SkillUtils_1.SkillUtils.Log(0, 1, e.Entity, "SkillBehaviorAction.SetLocation最终点", ["位置", i.ToString()]), t.SetActorLocation(i, SkillBehaviorMisc_1.CONTEXT + ".Final", !1)), SkillBehaviorAction.H5g.Stop()
     }
     static CalculateRotation(i, e) {
-        SkillBehaviorAction.v5g.Start();
+        SkillBehaviorAction.j5g.Start();
         let t = void 0,
             a = void 0,
             l = void 0;
@@ -316,17 +316,17 @@ class SkillBehaviorAction {
         }
         a && a.Entity !== e.Entity && (t = a.Entity.GetComponent(1).ActorLocationProxy);
         const r = e.Entity.GetComponent(3);
-        return t ? (t.Subtraction(r.ActorLocationProxy, tmpVector), MathUtils_1.MathUtils.LookRotationUpFirst(tmpVector, r.MoveComp.GravityUp, tmpQuat)) : l ? MathUtils_1.MathUtils.LookRotationUpFirst(l, r.MoveComp.GravityUp, tmpQuat) : tmpQuat.DeepCopy(r.ActorQuatProxy), 0 !== i.DirectionOffset && (tmpRotator.Set(0, i.DirectionOffset, 0), tmpQuat.Multiply(tmpRotator.Quaternion(), tmpQuat)), tmpQuat.Rotator(tmpRotator), SkillBehaviorAction.v5g.Stop(), tmpRotator.ToUeRotator()
+        return t ? (t.Subtraction(r.ActorLocationProxy, tmpVector), MathUtils_1.MathUtils.LookRotationUpFirst(tmpVector, r.MoveComp.GravityUp, tmpQuat)) : l ? MathUtils_1.MathUtils.LookRotationUpFirst(l, r.MoveComp.GravityUp, tmpQuat) : tmpQuat.DeepCopy(r.ActorQuatProxy), 0 !== i.DirectionOffset && (tmpRotator.Set(0, i.DirectionOffset, 0), tmpQuat.Multiply(tmpRotator.Quaternion(), tmpQuat)), tmpQuat.Rotator(tmpRotator), SkillBehaviorAction.j5g.Stop(), tmpRotator.ToUeRotator()
     }
     static bd(i, e) {
-        SkillBehaviorAction.y5g.Start();
+        SkillBehaviorAction.$5g.Start();
         var t = e.Entity.GetComponent(3),
             i = SkillBehaviorAction.CalculateRotation(i, e);
-        SkillUtils_1.SkillUtils.Log(0, 1, e.Entity, "SkillBehaviorAction.SetRotation", ["朝向", i]), t.SetActorRotation(i, "SkillBehaviorAction.SetDirection"), SkillBehaviorAction.y5g.Stop()
+        SkillUtils_1.SkillUtils.Log(0, 1, e.Entity, "SkillBehaviorAction.SetRotation", ["朝向", i]), t.SetActorRotation(i, "SkillBehaviorAction.SetDirection"), SkillBehaviorAction.$5g.Stop()
     }
     static iZo(e, t) {
-        SkillBehaviorAction.S5g.Start();
-        var a = t.Entity.GetComponent(21);
+        SkillBehaviorAction.W5g.Start();
+        var a = t.Entity.GetComponent(23);
         for (let i = 0; i < e.Cues.Num(); i++) {
             var l = e.Cues.Get(i),
                 o = a.AddCue(Number(l.CueId), {
@@ -338,10 +338,10 @@ class SkillBehaviorAction {
                 GameplayCue: o
             })
         }
-        SkillBehaviorAction.S5g.Stop()
+        SkillBehaviorAction.W5g.Stop()
     }
     static oZo(e, t) {
-        SkillBehaviorAction.M5g.Start();
+        SkillBehaviorAction.K5g.Start();
         for (let i = 0; i < e.Bullets.Num(); i++) {
             var a, l = e.Bullets.Get(i);
             for (let i = 0; i < l.bulletCount; i++) {
@@ -355,15 +355,15 @@ class SkillBehaviorAction {
                 }, t.Skill.MNc).Id, l.BlackboardKey && ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(t.Entity.Id, l.BlackboardKey, i)
             }
         }
-        SkillBehaviorAction.M5g.Stop()
+        SkillBehaviorAction.K5g.Stop()
     }
     static rZo(i, e) {
-        SkillBehaviorAction.E5g.Start();
+        SkillBehaviorAction.Q5g.Start();
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.Entity.Id);
-        CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(e, i.CameraModifierSettings, i.CameraEffectiveClientType, i.CameraModifierConditions) && ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraModify(i.Tag, i.Duration, i.BlendInTime, i.BlendOutTime, i.CameraModifierSettings, void 0, i.BreakBlendOutTime, i.BlendInCurve, i.BlendOutCurve, void 0, i.CameraAttachSocket.toString()), SkillBehaviorAction.E5g.Stop()
+        CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(e, i.CameraModifierSettings, i.CameraEffectiveClientType, i.CameraModifierConditions) && ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraModify(i.Tag, i.Duration, i.BlendInTime, i.BlendOutTime, i.CameraModifierSettings, void 0, i.BreakBlendOutTime, i.BlendInCurve, i.BlendOutCurve, void 0, i.CameraAttachSocket.toString()), SkillBehaviorAction.Q5g.Stop()
     }
     static nZo(i, e) {
-        SkillBehaviorAction.E5g.Start(), ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.PlayerComponent.PlayCameraSequence(i.CameraSequenceSettings, i.ResetLockOnCamera, i.AdditiveRotation, e.Entity.GetComponent(3).Actor, i.CameraAttachSocket, i.CameraDetectSocket, i.ExtraSphereLocation, i.ExtraDetectSphereRadius, i.IsShowExtraSphere), SkillBehaviorAction.E5g.Stop()
+        SkillBehaviorAction.Q5g.Start(), ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.PlayerComponent.PlayCameraSequence(i.CameraSequenceSettings, i.ResetLockOnCamera, i.AdditiveRotation, e.Entity.GetComponent(3).Actor, i.CameraAttachSocket, i.CameraDetectSocket, i.ExtraSphereLocation, i.ExtraDetectSphereRadius, i.IsShowExtraSphere), SkillBehaviorAction.Q5g.Stop()
     }
     static sZo(i, e) {
         e.Entity.GetComponent(3).Actor.KuroSetMovementMode({
@@ -386,7 +386,7 @@ class SkillBehaviorAction {
     }
     static hZo(i, e) {
         var t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(e.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, i.FollowIndex);
-        t && (t = t.Entity.GetComponent(42), i.StopSummonSkill && (0, SkillBehaviorMisc_1.getEndSkillBehaviorParamList)(e.Skill).push({
+        t && (t = t.Entity.GetComponent(44), i.StopSummonSkill && (0, SkillBehaviorMisc_1.getEndSkillBehaviorParamList)(e.Skill).push({
             Entity: e.Entity,
             ActionType: i.ActionType,
             SummonSkillComponent: t,
@@ -400,10 +400,10 @@ class SkillBehaviorAction {
         let t = void 0;
         switch (i.BuffTarget) {
             case 0:
-                t = e.Entity.GetComponent(185);
+                t = e.Entity.GetComponent(187);
                 break;
             case 1:
-                t = e.SkillComponent.SkillTarget?.Entity?.GetComponent(185)
+                t = e.SkillComponent.SkillTarget?.Entity?.GetComponent(187)
         }
         var a;
         t && (i.Add ? (a = e.Skill.SkillBehaviorAnimNotifyMessageId || e.Skill.MNc, a = {
@@ -413,19 +413,19 @@ class SkillBehaviorAction {
         }, t.AddBuff(Number(i.BuffId), a)) : t.RemoveBuff(Number(i.BuffId), -1, "从技能行为移除Buff"))
     }
     static lZo(i, e) {
-        e = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 218);
+        e = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 220);
         e?.Valid && "None" !== i.Tag.TagName && (i.Add ? e.AddTag(i.Tag.TagId) : e.RemoveTag(i.Tag.TagId))
     }
     static _Zo(i, e) {
-        e = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 19);
+        e = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 21);
         e?.Valid && e.TryExitWeakTime()
     }
     static Kpl(i, e) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 42);
+        var t = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 44);
         t?.Valid && t.PlaySkillMontageWithEndAbility(e.Skill, i.MontageIndex, i.StartSection, i.StartTime)
     }
     static K4_(i, e) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 309);
+        var t = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 311);
         if (t?.Valid) {
             var a = i.UpdateCustomValue.ValueName,
                 l = a.Num();
@@ -436,7 +436,7 @@ class SkillBehaviorAction {
         }
     }
     static LQ_(i, e, t) {
-        SkillBehaviorAction.I5g.Start(), SkillBehaviorBatchBulletTask_1.SkillBehaviorBatchBulletTask.Create(i, e, t).StartAsync(), SkillBehaviorAction.I5g.Stop()
+        SkillBehaviorAction.X5g.Start(), SkillBehaviorBatchBulletTask_1.SkillBehaviorBatchBulletTask.Create(i, e, t).StartAsync(), SkillBehaviorAction.X5g.Stop()
     }
-}(exports.SkillBehaviorAction = SkillBehaviorAction).C5g = Stats_1.Stat.Create("[SkillBehaviorAction]CalculateLocation"), SkillBehaviorAction.v5g = Stats_1.Stat.Create("[SkillBehaviorAction]CalculateRotation"), SkillBehaviorAction.p5g = Stats_1.Stat.Create("[SkillBehaviorAction]SetLocation"), SkillBehaviorAction.y5g = Stats_1.Stat.Create("[SkillBehaviorAction]SetRotation"), SkillBehaviorAction.S5g = Stats_1.Stat.Create("[SkillBehaviorAction]PlayEffect"), SkillBehaviorAction.M5g = Stats_1.Stat.Create("[SkillBehaviorAction]CreateBullet"), SkillBehaviorAction.E5g = Stats_1.Stat.Create("[SkillBehaviorAction]Camera"), SkillBehaviorAction.I5g = Stats_1.Stat.Create("[SkillBehaviorAction]BatchCreate");
+}(exports.SkillBehaviorAction = SkillBehaviorAction).V5g = Stats_1.Stat.Create("[SkillBehaviorAction]CalculateLocation"), SkillBehaviorAction.j5g = Stats_1.Stat.Create("[SkillBehaviorAction]CalculateRotation"), SkillBehaviorAction.H5g = Stats_1.Stat.Create("[SkillBehaviorAction]SetLocation"), SkillBehaviorAction.$5g = Stats_1.Stat.Create("[SkillBehaviorAction]SetRotation"), SkillBehaviorAction.W5g = Stats_1.Stat.Create("[SkillBehaviorAction]PlayEffect"), SkillBehaviorAction.K5g = Stats_1.Stat.Create("[SkillBehaviorAction]CreateBullet"), SkillBehaviorAction.Q5g = Stats_1.Stat.Create("[SkillBehaviorAction]Camera"), SkillBehaviorAction.X5g = Stats_1.Stat.Create("[SkillBehaviorAction]BatchCreate");
 //# sourceMappingURL=SkillBehaviorAction.js.map

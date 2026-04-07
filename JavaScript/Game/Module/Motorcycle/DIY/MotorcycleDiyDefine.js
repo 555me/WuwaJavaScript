@@ -19,5 +19,5 @@ class MotorcycleDiyStickerDecoItemData {
         this.Part = 0, this.ItemId = 0, this.QualityId = 0, this.SortIndex = 0, this.IsSticker = !1
     }
 }
-exports.MotorcycleDiyStickerDecoItemData = MotorcycleDiyStickerDecoItemData, exports.MOTORCYCLE_DIY_TAB_VIEW_CAMERA_CONFIG_ID = "摩托车自定义界面", exports.MOTORCYCLE_DIY_ROOT_VIEW_CAMERA_CONFIG_ID = "摩托车贴纸界面", exports.MOTORCYCLE_DIY_IMPORT_VIEW_CAMERA_CONFIG_ID = "摩托车预设界面", exports.MOTORCYCLE_DIY_STICKER_PART = [1, 2, 3], exports.MOTORCYCLE_DIY_DECORATION_PART = [1];
+exports.MotorcycleDiyStickerDecoItemData = MotorcycleDiyStickerDecoItemData, exports.MOTORCYCLE_DIY_TAB_VIEW_CAMERA_CONFIG_ID = "摩托车自定义界面", exports.MOTORCYCLE_DIY_ROOT_VIEW_CAMERA_CONFIG_ID = "摩托车贴纸界面", exports.MOTORCYCLE_DIY_IMPORT_VIEW_CAMERA_CONFIG_ID = "摩托车预设界面", exports.MOTORCYCLE_DIY_STICKER_PART = [1, 2, 3], exports.MOTORCYCLE_DIY_DECORATION_PART = [1, 2];
 //# sourceMappingURL=MotorcycleDiyDefine.js.map

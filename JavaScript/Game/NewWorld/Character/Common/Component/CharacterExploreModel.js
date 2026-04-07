@@ -7,14 +7,14 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     Global_1 = require("../../../../Global");
 class CharacterExploreModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ZIC = void 0, this.AutoResetSkillFinishedInternal = !0, this.FAc = new Array(4).fill(0), this.NAc = 1001, this.VAc = 0
+        super(...arguments), this.FVC = void 0, this.AutoResetSkillFinishedInternal = !0, this.FAc = new Array(4).fill(0), this.NAc = 1001, this.VAc = 0
     }
     GetActiveExploreComponent() {
-        if (this.ZIC?.Valid) return this.ZIC;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件", ["Valid", this.ZIC?.Valid])
+        if (this.FVC?.Valid) return this.FVC;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件", ["Valid", this.FVC?.Valid])
     }
     RegisterExploreComponent(e) {
-        this.ZIC?.Valid && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] RegisterExploreComponent", ["OldComponentEntityId", this.ZIC?.Entity.Id]), this.ZIC = e
+        this.FVC?.Valid && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] RegisterExploreComponent", ["OldComponentEntityId", this.FVC?.Entity.Id]), this.FVC = e
     }
     get AutoResetSkillFinished() {
         return this.AutoResetSkillFinishedInternal
@@ -24,7 +24,7 @@ class CharacterExploreModel extends ModelBase_1.ModelBase {
     }
     get IsPlayerDrivingMotorcycle() {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !!e && !!(e = e.Entity.CheckGetComponent(243)) && "Motorcycle" === e.VehicleType
+        return !!e && !!(e = e.Entity.CheckGetComponent(245)) && "Motorcycle" === e.VehicleType
     }
     jAc(e) {
         if (void 0 !== e) this.VAc = 0 === e ? this.NAc : e;

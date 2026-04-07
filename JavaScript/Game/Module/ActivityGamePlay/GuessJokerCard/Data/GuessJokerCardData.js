@@ -5,12 +5,12 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../Manager/ConfigManager");
 class GuessJokerCardData {
     constructor(t) {
-        this.FFe = 0, this.Gmh = 0, this.Bjh = "", this.f8o = 0, this.c3f = !1, this.DNg = !1, this.Kdn = void 0, this.sLf = void 0, this.FFe = t;
+        this.FFe = 0, this.Gmh = 0, this.Bjh = "", this.f8o = 0, this.c3f = !1, this.QNg = !1, this.Kdn = void 0, this.sLf = void 0, this.FFe = t;
         t = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerDeck(t);
         this.f8o = t.CardType, this.Gmh = t.CardNumber, this.Bjh = t.TexturePath
     }
     ChangeBlankValue(t) {
-        2 === this.Type && t !== this.Id && 0 !== t && (t = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerDeck(t), this.Gmh = t.CardNumber, this.Bjh = t.TexturePath, this.c3f = !0, this.DNg = !0, this.Kdn = t)
+        2 === this.Type && t !== this.Id && 0 !== t && (t = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerDeck(t), this.Gmh = t.CardNumber, this.Bjh = t.TexturePath, this.c3f = !0, this.QNg = !0, this.Kdn = t)
     }
     IsChangedToJoker() {
         return 2 === this.Type && 1 === this.Kdn?.CardType
@@ -31,8 +31,8 @@ class GuessJokerCardData {
         return this.c3f
     }
     GetChange() {
-        var t = this.DNg;
-        return this.DNg = !1, t
+        var t = this.QNg;
+        return this.QNg = !1, t
     }
     get Id() {
         return this.FFe

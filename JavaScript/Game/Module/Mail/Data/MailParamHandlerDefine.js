@@ -70,6 +70,12 @@ Object.defineProperty(exports, "__esModule", {
         Handler: e => {
             e.SetNeedPlayerInfo(!0)
         }
+    }],
+    ["playerInfoFormatStyle", {
+        Handler: (e, a) => {
+            a = Number(a);
+            isNaN(a) || e.SetPlayerInfoFormatStyle(a)
+        }
     }]
 ]);
 //# sourceMappingURL=MailParamHandlerDefine.js.map

@@ -14,23 +14,23 @@ const UE = require("ue"),
 class TsControlBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     Constructor() {}
     static GetMoveVectorCache(t) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
         if (t) return t = t.GetMoveVectorCache(), tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
     }
     static GetMoveDirectionCache(t) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
         if (t) return t = t.GetMoveDirectionCache(), tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
     }
     static GetWorldMoveDirectionCache(t) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
         if (t) return t = t.GetWorldMoveDirectionCache(), tmpVector2D.X = t.X, tmpVector2D.Y = t.Y, tmpVector2D
     }
     static GetMoveVector(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
         if (t) return t.GetMoveVector(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y, tmpVector2D
     }
     static GetMoveDirection(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 67);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
         if (t) return t.GetMoveDirection(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y, tmpVector2D
     }
     static PlayKuroForceFeedback(t, e, r, o, c) {
@@ -48,7 +48,7 @@ class TsControlBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         t && (t.UseControllerRotation = e)
     }
     static SetBpInputComponent(t, e) {
-        var r = EntitySystem_1.EntitySystem.GetComponent(t, 67),
+        var r = EntitySystem_1.EntitySystem.GetComponent(t, 69),
             t = EntitySystem_1.EntitySystem.GetComponent(t, 3);
         r && (r.SetBpInputComp(e), t?.Actor) && (e.OwnerActor = t.Actor)
     }

@@ -22,7 +22,7 @@ var Proto_ErrorCode = Protocol_1.Aki.Protocol.Q4n,
 const TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem");
 class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.g3_ = e => {
+        super(...arguments), this.GetInstanceSubtitleTextIdByInstanceId = e => ModelManager_1.ModelManager.SolarSpeedModel.GetInstanceSubtitleTextIdByInstanceId(e), this.GetInstanceSubtitleArgsByInstanceId = e => ModelManager_1.ModelManager.SolarSpeedModel.GetInstanceSubtitleArgsByInstanceId(e), this.g3_ = e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "HandleTeamParkourTaskNotify", ["msg", e]), ModelManager_1.ModelManager.SolarSpeedModel.SyncTeamParkourTaskNotify(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId)
         }, this.C3_ = e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "HandleTeamParkourSettleNotify", ["msg", e], ["msg", e.gG_]);
@@ -54,10 +54,10 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(15473, this.g3_), Net_1.Net.Register(15767, this.C3_)
+        Net_1.Net.Register(19005, this.g3_), Net_1.Net.Register(17014, this.C3_)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15473), Net_1.Net.UnRegister(15767)
+        Net_1.Net.UnRegister(19005), Net_1.Net.UnRegister(17014)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectInstanceIdChallenge, this.U6_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseInstanceEntrancePositively, this.OY_)
@@ -71,8 +71,8 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
     }
     async RequestTeamParkourRewardRequest(e) {
         var r = Proto_TeamParkourRewardRequest.create(),
-            r = (r.w6n = ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId, r.N6n = e, await Net_1.Net.CallAsync(28124, r));
-        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 21432), !1) : (ModelManager_1.ModelManager.SolarSpeedModel.SyncAfterRewardedById(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SolarSpeedRewarded), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId), !0))
+            r = (r.w6n = ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId, r.N6n = e, await Net_1.Net.CallAsync(22156, r));
+        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 23827), !1) : (ModelManager_1.ModelManager.SolarSpeedModel.SyncAfterRewardedById(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SolarSpeedRewarded), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId), !0))
     }
     SyncCurrentChosenLevelId(e) {
         ModelManager_1.ModelManager.SolarSpeedModel.SetCurrentChosenTabInRewardView(e)
@@ -100,5 +100,6 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
             };
         ItemRewardController_1.ItemRewardController.OpenExploreRewardView(ItemRewardDefine_1.SOLAR_SPEED_SUCCESS, !0, void 0, void 0, void 0, [r], void 0, void 0, void 0, void 0, void 0, void 0, void 0, e.BuildSettleReachTargetData())
     }
-}(exports.ActivitySolarSpeedController = ActivitySolarSpeedController).GetInstanceSubtitleTextIdByInstanceId = e => ModelManager_1.ModelManager.SolarSpeedModel.GetInstanceSubtitleTextIdByInstanceId(e), ActivitySolarSpeedController.GetInstanceSubtitleArgsByInstanceId = e => ModelManager_1.ModelManager.SolarSpeedModel.GetInstanceSubtitleArgsByInstanceId(e);
+}
+exports.ActivitySolarSpeedController = ActivitySolarSpeedController;
 //# sourceMappingURL=ActivitySolarSpeedController.js.map

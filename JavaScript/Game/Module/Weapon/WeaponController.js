@@ -33,16 +33,16 @@ class WeaponController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItem, this.QCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnResponseWeaponItem, this.vko), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(29641, e => {
+        Net_1.Net.Register(28407, e => {
             e && ModelManager_1.ModelManager.WeaponModel.WeaponRoleLoadEquip(e.Gxs)
-        }), Net_1.Net.Register(22165, e => {
+        }), Net_1.Net.Register(29352, e => {
             var o = MathUtils_1.MathUtils.LongToNumber(e.F4n),
-                o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o).Entity.GetComponent(86);
+                o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o).Entity.GetComponent(88);
             o && o.OnEquipWeaponForRoleNotify(e)
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29641), Net_1.Net.UnRegister(22165)
+        Net_1.Net.UnRegister(28407), Net_1.Net.UnRegister(29352)
     }
     static SendPbWeaponLevelUpRequest(e, o) {
         var t = Protocol_1.Aki.Protocol.R0s.create();
@@ -51,15 +51,15 @@ class WeaponController extends UiControllerBase_1.UiControllerBase {
             var r = Protocol_1.Aki.Protocol.X8s.create();
             r.m9n = a.SelectedCount, r.w5n = a.IncId, r.L8n = a.ItemId, t.tHn.push(r)
         }
-        Net_1.Net.Call(22790, t, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.WeaponModel.WeaponLevelUpResponse(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18709))
+        Net_1.Net.Call(26370, t, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.WeaponModel.WeaponLevelUpResponse(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19780))
         })
     }
     static SendPbWeaponBreachRequest(t, r) {
         var e = Protocol_1.Aki.Protocol.A0s.create();
-        e.w5n = t, Net_1.Net.Call(16234, e, e => {
+        e.w5n = t, Net_1.Net.Call(20384, e, e => {
             var o;
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = e.ujn, ModelManager_1.ModelManager.WeaponModel.SetWeaponBreachData(t, o), r(o), UiManager_1.UiManager.OpenView("WeaponBreachSuccessView", t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponBreakUp)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23822))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = e.ujn, ModelManager_1.ModelManager.WeaponModel.SetWeaponBreachData(t, o), r(o), UiManager_1.UiManager.OpenView("WeaponBreachSuccessView", t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponBreakUp)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28583))
         })
     }
     static SendPbResonUpRequest(o, e) {
@@ -67,15 +67,15 @@ class WeaponController extends UiControllerBase_1.UiControllerBase {
             var t = Protocol_1.Aki.Protocol.U0s.create();
             t.w5n = o, t.cjn = e;
             const r = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(o).GetResonanceLevel();
-            Net_1.Net.Call(23485, t, e => {
-                e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WeaponModel.SetWeaponResonanceData(e.w5n, e.hOs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponResonanceSuccess, o, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22239))
+            Net_1.Net.Call(26585, t, e => {
+                e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WeaponModel.SetWeaponResonanceData(e.w5n, e.hOs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponResonanceSuccess, o, r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24656))
             })
         }
     }
     static SendPbEquipTakeOnRequest(e, o, t) {
         var r;
-        RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() || !e || e <= 0 || ((r = Protocol_1.Aki.Protocol.css.create()).R5n = Protocol_1.Aki.Protocol.v5s.create(), r.R5n.mjn = e, r.R5n.l8n = o, r.R5n.djn = t, Net_1.Net.Call(28106, r, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.WeaponModel.WeaponRoleLoadEquip(e.Gxs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19211))
+        RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() || !e || e <= 0 || ((r = Protocol_1.Aki.Protocol.css.create()).R5n = Protocol_1.Aki.Protocol.v5s.create(), r.R5n.mjn = e, r.R5n.l8n = o, r.R5n.djn = t, Net_1.Net.Call(25710, r, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.WeaponModel.WeaponRoleLoadEquip(e.Gxs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20313))
         }))
     }
     static Qil(o, t, r, a, e, n, i, l = !1, s) {
@@ -85,7 +85,8 @@ class WeaponController extends UiControllerBase_1.UiControllerBase {
                 o.length !== t.length && Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 78, "武器模型与索引配置长度不一致 请检查");
                 const c = new CustomPromise_1.CustomPromise,
                     d = new CustomPromise_1.CustomPromise;
-                var _ = n.CheckGetComponent(24),
+                var _ = n.GetComponent(4),
+                    _ = (_ && (_.NeedSetUiScale = !0), n.CheckGetComponent(25)),
                     s = s || _.WeaponConfigId;
                 let e = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(22, s.toString());
                 void 0 === e && (e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponModelTransformData(r));
@@ -118,7 +119,7 @@ class WeaponController extends UiControllerBase_1.UiControllerBase {
     }
     static OnSelectedWeaponChange(e, o, t, r = WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, a = !1) {
         var n;
-        o.Model && ((n = o.Model).CheckGetComponent(24)?.SetWeaponData(e), n.CheckGetComponent(0)?.SetLoadingIconFollowState(a)), t.Model && t.Model.CheckGetComponent(24).SetWeaponData(e), WeaponController.Qil(e.GetModels(r), e.GetModelsIndex(r), e.GetTransformId(r), "WeaponCase", "WeaponScabbardCase", o.Model, t.Model, a, r !== WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? r : void 0)
+        o.Model && ((n = o.Model).CheckGetComponent(25)?.SetWeaponData(e), n.CheckGetComponent(0)?.SetLoadingIconFollowState(a)), t.Model && t.Model.CheckGetComponent(25).SetWeaponData(e), WeaponController.Qil(e.GetModels(r), e.GetModelsIndex(r), e.GetTransformId(r), "WeaponCase", "WeaponScabbardCase", o.Model, t.Model, a, r !== WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? r : void 0)
     }
     static PlayWeaponRenderingMaterial(e, o, t) {
         UiModelUtil_1.UiModelUtil.SetRenderingMaterial(o.Model, e), t && UiModelUtil_1.UiModelUtil.SetRenderingMaterial(t.Model, e)

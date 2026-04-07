@@ -36,7 +36,7 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
     }
     PhraseEx(e) {
         e = e.hpf;
-        e && (this.jqf(e.zLf), this.$qf(e.nAu), this.Wqf(e.sRf, e.l_g), this.HaveFinishCarnivalRole = e.c6g, this.tJf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportInfoUpdate))
+        e && (this.jqf(e.zLf), this.$qf(e.nAu), this.Wqf(e.sRf, e.l_g), this.HaveFinishCarnivalRole = e.G8g, this.tJf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportInfoUpdate))
     }
     Wqf(e, t) {
         RoleUtils_1.RoleUtils.IsTrialRole(e) && ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(e, t)

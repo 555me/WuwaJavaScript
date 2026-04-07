@@ -20,9 +20,9 @@ const UE = require("ue"),
     FOREVER_LEVEL_PERCOUNT = 5;
 class MotorcycleArrowBattleProgressItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.DistancePressBar = void 0, this.HeadList = void 0, this.HeadItem = void 0, this.PlayerHead = void 0, this.PlayerTextureHead = void 0, this.BarLength = 0, this.SubBarLength = 0, this.HeadItemList = [], this.SPe = void 0, this.tOg = -1, this.iOg = 0, this.rOg = 0, this.oOg = !1, this.nOg = 0, this.MVg = 0, this.EVg = 0, this.Refresh = (t, i) => {
+        super(...arguments), this.DistancePressBar = void 0, this.HeadList = void 0, this.HeadItem = void 0, this.PlayerHead = void 0, this.PlayerTextureHead = void 0, this.BarLength = 0, this.SubBarLength = 0, this.HeadItemList = [], this.SPe = void 0, this.tOg = -1, this.iOg = 0, this.rOg = 0, this.oOg = !1, this.nOg = 0, this.XVg = 0, this.YVg = 0, this.Refresh = (t, i) => {
             var e = Math.floor(t / FOREVER_LEVEL_PERCOUNT) * FOREVER_LEVEL_PERCOUNT,
-                s = (this.oOg && this.nOg !== e && (this.nOg = e, this.SPe.PlaySequencePurely("Start"), this.Q7g()), t - this.nOg);
+                s = (this.oOg && this.nOg !== e && (this.nOg = e, this.SPe.PlaySequencePurely("Start"), this.S9g()), t - this.nOg);
             for (let t = 0; t < this.HeadItemList.length; t++) {
                 var h = this.HeadItemList[t];
                 t < s ? h.SetBossState(3) : t === s ? h.SetBossState(i ? 2 : 1) : h.SetBossState(1)
@@ -41,13 +41,13 @@ class MotorcycleArrowBattleProgressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.DistancePressBar = this.GetSprite(0), this.HeadList = this.GetItem(1), this.HeadItem = this.GetItem(2), this.PlayerHead = this.GetItem(3), this.PlayerTextureHead = this.GetTexture(4), this.BarLength = this.HeadList.GetHeight(), this.HeadItem.SetUIActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.OnAddEventListener(), this.InitPlayerHead(), this.EVg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorArrowBattleProgressOffsetY") ?? 0, await this.InitBossHeadItem(), this.UpdatePlayerHeadPos()
+        this.DistancePressBar = this.GetSprite(0), this.HeadList = this.GetItem(1), this.HeadItem = this.GetItem(2), this.PlayerHead = this.GetItem(3), this.PlayerTextureHead = this.GetTexture(4), this.BarLength = this.HeadList.GetHeight(), this.HeadItem.SetUIActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.OnAddEventListener(), this.InitPlayerHead(), this.YVg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorArrowBattleProgressOffsetY") ?? 0, await this.InitBossHeadItem(), this.UpdatePlayerHeadPos()
     }
     OnBeforeDestroy() {
         this.OnRemoveEventListener()
     }
     OnBeforeShow() {
-        this.SPe.PlaySequencePurely("Start"), this.Q7g(), this.sOg()
+        this.SPe.PlaySequencePurely("Start"), this.S9g(), this.sOg()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorArrowSubLevelNotify, this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorArrowBossStateChange, this.RefreshBattleState)
@@ -70,10 +70,10 @@ class MotorcycleArrowBattleProgressItem extends UiPanelBase_1.UiPanelBase {
                     h = [];
                 let i = -this.BarLength / 2;
                 if (this.oOg) {
-                    this.SubBarLength = this.BarLength / FOREVER_LEVEL_PERCOUNT, this.MVg = FOREVER_LEVEL_PERCOUNT, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 85, "[摩托战斗]初始化boss头像");
+                    this.SubBarLength = this.BarLength / FOREVER_LEVEL_PERCOUNT, this.XVg = FOREVER_LEVEL_PERCOUNT, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 85, "[摩托战斗]初始化boss头像");
                     for (let t = 0; t < FOREVER_LEVEL_PERCOUNT; t++) i += this.SubBarLength, h.push(this.oof(i))
                 } else {
-                    this.SubBarLength = this.BarLength / s, this.MVg = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 85, "[摩托战斗]初始化boss头像");
+                    this.SubBarLength = this.BarLength / s, this.XVg = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 85, "[摩托战斗]初始化boss头像");
                     for (let t = 0; t < s; t++) i += this.SubBarLength, h.push(this.oof(i))
                 }
                 await Promise.all(h), this.Refresh(t.SubLevelIndex, t.IsInBossBattle)
@@ -94,8 +94,8 @@ class MotorcycleArrowBattleProgressItem extends UiPanelBase_1.UiPanelBase {
             var e = i.SubLevelIndex - this.nOg;
             let t = 0;
             0 < i.EndDistance && (s = KscEnv_1.KscEnv.KscWorld?.SceneMovement?.MoveDistance ?? 0, t = MathUtils_1.MathUtils.Clamp(s / i.EndDistance, 0, 1));
-            var s = -this.BarLength / 2 + (e + t) * this.SubBarLength + this.EVg;
-            this.PlayerHead?.SetAnchorOffsetY(s), 0 < this.MVg && (i = (e + t) / this.MVg, this.DistancePressBar?.SetFillAmount(i))
+            var s = -this.BarLength / 2 + (e + t) * this.SubBarLength + this.YVg;
+            this.PlayerHead?.SetAnchorOffsetY(s), 0 < this.XVg && (i = (e + t) / this.XVg, this.DistancePressBar?.SetFillAmount(i))
         }
     }
     sOg() {
@@ -104,7 +104,7 @@ class MotorcycleArrowBattleProgressItem extends UiPanelBase_1.UiPanelBase {
     aOg() {
         this.tOg--, this.tOg >= this.HeadItemList.length || this.tOg < 0 ? this.iOg = -1 : (this.iOg = Time_1.Time.Now + this.rOg, this.HeadItemList[this.tOg].ShowAsync())
     }
-    Q7g() {
+    S9g() {
         var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel;
         if (t) {
             var i = t.BossIconPathList;

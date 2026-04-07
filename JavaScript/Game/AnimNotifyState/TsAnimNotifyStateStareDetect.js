@@ -48,7 +48,7 @@ class TsAnimNotifyStateStareDetect extends UE.KuroAnimNotifyState {
         return !!(t && r && e)
     }
     SendGameplayEvent(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 17)?.SendGameplayEventToActor(this.发送GameplayEvent)
+        EntitySystem_1.EntitySystem.GetComponent(t, 19)?.SendGameplayEventToActor(this.发送GameplayEvent)
     }
     AngleInRangeDeg(t, e) {
         var t = MathUtils_1.MathUtils.NormalizeDeg180(t),

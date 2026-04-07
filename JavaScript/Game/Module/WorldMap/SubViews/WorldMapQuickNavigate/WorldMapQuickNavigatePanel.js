@@ -134,7 +134,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
                 i = e.NavigateCountry,
                 r = new QuickNavigateDynamicData_1.QuickNavigateDynamicData;
             if (r.ItemType = 0, r.CountryId = t, r.Index = o.length, r.IsSelected = this.xYa.CountryId === t, r.RefreshType = n, r.HasState = void 0 !== i.StateMap, o.push(r), void 0 !== i.StateMap)
-                for (const [, e] of i.StateMap) {
+                for (const e of [...i.StateMap.values()].sort((e, t) => e.SortIndex - t.SortIndex)) {
                     0 === this.xYa.CountryId && (this.xYa.CountryId = t, this.xYa.ExpandCountry = !0, this.xYa.StateId = e.StateId ?? 0, this.xYa.AreaId = e.AreaNavigateList[0].AreaId, r.IsSelected = this.xYa.CountryId === t), r.StateId = e.StateId;
                     var a = this.xYa.CountryId === t,
                         s = this.xYa.ExpandCountry;
@@ -168,7 +168,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
         var i = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateCountryMap.get(e);
         let r = !this.xYa.ExpandCountry;
         var a, s, n = e !== this.xYa.CountryId;
-        void 0 !== i.StateMap ? (n && (r = !0), s = (a = i.StateMap.values().next().value).AreaNavigateList[0], this.xec = e === this.xYa?.CountryId, this.Fp({
+        void 0 !== i.StateMap ? (n && (r = !0), s = (a = [...i.StateMap.values()].sort((e, t) => e.SortIndex - t.SortIndex)[0]).AreaNavigateList[0], this.xec = e === this.xYa?.CountryId, this.Fp({
             FirstIndex: t,
             SecondIndex: 0,
             CountryId: e,

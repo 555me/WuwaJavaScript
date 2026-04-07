@@ -35,19 +35,19 @@ const CustomPromise_1 = require("../../Core/Common/CustomPromise"),
 exports.WAIT_ENTITY_ERROR_TIME = 9e4;
 class LevelGeneralNetworks {
     static Register() {
-        Net_1.Net.Register(15477, this.QUe), Net_1.Net.Register(15447, LevelGeneralNetworks.XUe), Net_1.Net.Register(27381, LevelGeneralNetworks.$Ue), Net_1.Net.Register(26341, LevelGeneralNetworks.YUe), Net_1.Net.Register(17823, LevelGeneralNetworks.JUe), Net_1.Net.Register(15840, this.zUe), Net_1.Net.Register(29615, this.XTl), Net_1.Net.Register(28249, this.ZUe), Net_1.Net.Register(25745, this.Iqn), Net_1.Net.Register(27784, this.eAe), Net_1.Net.Register(21454, this.tAe), Net_1.Net.Register(15084, this.iAe), Net_1.Net.Register(26897, this.mza), Net_1.Net.Register(27932, this.dza), Net_1.Net.Register(28516, this.rAe), Net_1.Net.Register(18159, this.nAe), Net_1.Net.Register(20039, this.sAe), Net_1.Net.Register(26729, this.HPl), Net_1.Net.Register(21677, this.aAe), Net_1.Net.Register(26150, this.hAe), Net_1.Net.Register(23357, this.lAe), Net_1.Net.Register(25132, this._Ae), Net_1.Net.Register(15541, this.uAe), Net_1.Net.Register(18758, this.URn), Net_1.Net.Register(29864, this.Pm1), Net_1.Net.Register(25941, this.sQs), Net_1.Net.Register(19401, this.mla), Net_1.Net.Register(29163, this.u3a), Net_1.Net.Register(25288, this.$Ja), Net_1.Net.Register(29836, this.$rh), Net_1.Net.Register(25559, this.xal), Net_1.Net.Register(15135, this.yMl), Net_1.Net.Register(17576, this.rEl), Net_1.Net.Register(28682, this.oEl), Net_1.Net.Register(27432, this.nEl), Net_1.Net.Register(25425, this.FTl), Net_1.Net.Register(18182, this.mwl), Net_1.Net.Register(20616, this.ujl), Net_1.Net.Register(20955, this.R2_), Net_1.Net.Register(24077, this.A2_), Net_1.Net.Register(27290, this.kZ_), Net_1.Net.Register(20181, this.Flc), Net_1.Net.Register(21467, this.XS1), Net_1.Net.Register(18563, this.ob1), Net_1.Net.Register(22134, this.B5u), Net_1.Net.Register(19933, this.Zjd), Net_1.Net.Register(22384, this.OnRollBlockOpenGamePlayNotify), Net_1.Net.Register(17920, this.OnRollBlockCloseGamePlayNotify), Net_1.Net.Register(15024, this.OnRbBlockStateChangeNotify), Net_1.Net.Register(21150, this.OnRollBlockUpdateGamePlayNotify), Net_1.Net.Register(29686, this.OnRollBlockResetGamePlayNotify), Net_1.Net.Register(26868, this.OnRollBlockUpdateAvailableInputsNotify), Net_1.Net.Register(19570, this.OnRollBlockItemUpdateNotify)
+        Net_1.Net.Register(15472, this.QUe), Net_1.Net.Register(22106, LevelGeneralNetworks.XUe), Net_1.Net.Register(29975, LevelGeneralNetworks.$Ue), Net_1.Net.Register(18246, LevelGeneralNetworks.YUe), Net_1.Net.Register(22682, LevelGeneralNetworks.JUe), Net_1.Net.Register(23994, this.zUe), Net_1.Net.Register(22213, this.XTl), Net_1.Net.Register(26863, this.ZUe), Net_1.Net.Register(23547, this.Iqn), Net_1.Net.Register(23730, this.eAe), Net_1.Net.Register(16559, this.tAe), Net_1.Net.Register(28976, this.iAe), Net_1.Net.Register(29571, this.mza), Net_1.Net.Register(25313, this.dza), Net_1.Net.Register(15230, this.rAe), Net_1.Net.Register(22889, this.nAe), Net_1.Net.Register(23882, this.sAe), Net_1.Net.Register(18628, this.HPl), Net_1.Net.Register(20311, this.aAe), Net_1.Net.Register(26559, this.hAe), Net_1.Net.Register(17512, this.lAe), Net_1.Net.Register(23783, this._Ae), Net_1.Net.Register(25047, this.uAe), Net_1.Net.Register(22867, this.URn), Net_1.Net.Register(26297, this.Pm1), Net_1.Net.Register(23597, this.sQs), Net_1.Net.Register(29437, this.mla), Net_1.Net.Register(18945, this.u3a), Net_1.Net.Register(27222, this.$Ja), Net_1.Net.Register(19787, this.$rh), Net_1.Net.Register(22039, this.xal), Net_1.Net.Register(27558, this.yMl), Net_1.Net.Register(27464, this.rEl), Net_1.Net.Register(17973, this.oEl), Net_1.Net.Register(21096, this.nEl), Net_1.Net.Register(29128, this.FTl), Net_1.Net.Register(27187, this.mwl), Net_1.Net.Register(20920, this.ujl), Net_1.Net.Register(17710, this.R2_), Net_1.Net.Register(17348, this.A2_), Net_1.Net.Register(24112, this.kZ_), Net_1.Net.Register(24591, this.Flc), Net_1.Net.Register(21710, this.XS1), Net_1.Net.Register(22377, this.ob1), Net_1.Net.Register(25667, this.B5u), Net_1.Net.Register(27130, this.Zjd), Net_1.Net.Register(23004, this.OnRollBlockOpenGamePlayNotify), Net_1.Net.Register(16393, this.OnRollBlockCloseGamePlayNotify), Net_1.Net.Register(29853, this.OnRbBlockStateChangeNotify), Net_1.Net.Register(22149, this.OnRollBlockUpdateGamePlayNotify), Net_1.Net.Register(27890, this.OnRollBlockResetGamePlayNotify), Net_1.Net.Register(26890, this.OnRollBlockUpdateAvailableInputsNotify), Net_1.Net.Register(26039, this.OnRollBlockItemUpdateNotify), Net_1.Net.Register(23165, this.OnBeamReceiveNotify)
     }
     static UnRegister() {
-        Net_1.Net.UnRegister(15477), Net_1.Net.UnRegister(15447), Net_1.Net.UnRegister(27381), Net_1.Net.UnRegister(26341), Net_1.Net.UnRegister(15840), Net_1.Net.UnRegister(28249), Net_1.Net.UnRegister(25745), Net_1.Net.UnRegister(27784), Net_1.Net.UnRegister(15084), Net_1.Net.UnRegister(26897), Net_1.Net.UnRegister(27932), Net_1.Net.UnRegister(28516), Net_1.Net.UnRegister(20039), Net_1.Net.UnRegister(21677), Net_1.Net.UnRegister(23357), Net_1.Net.UnRegister(25132), Net_1.Net.UnRegister(15541), Net_1.Net.UnRegister(18758), Net_1.Net.UnRegister(29864), Net_1.Net.UnRegister(19401), Net_1.Net.UnRegister(29163), Net_1.Net.UnRegister(25288), Net_1.Net.UnRegister(29836), Net_1.Net.UnRegister(25559), Net_1.Net.UnRegister(15135), Net_1.Net.UnRegister(17576), Net_1.Net.UnRegister(28682), Net_1.Net.UnRegister(27432), Net_1.Net.UnRegister(25425), Net_1.Net.UnRegister(18182), Net_1.Net.UnRegister(20616), Net_1.Net.UnRegister(20955), Net_1.Net.UnRegister(24077), Net_1.Net.UnRegister(27290), Net_1.Net.UnRegister(20181), Net_1.Net.UnRegister(22134), Net_1.Net.UnRegister(19933), Net_1.Net.UnRegister(22384), Net_1.Net.UnRegister(17920), Net_1.Net.UnRegister(15024), Net_1.Net.UnRegister(21150), Net_1.Net.UnRegister(29686), Net_1.Net.UnRegister(26868)
+        Net_1.Net.UnRegister(15472), Net_1.Net.UnRegister(22106), Net_1.Net.UnRegister(29975), Net_1.Net.UnRegister(18246), Net_1.Net.UnRegister(23994), Net_1.Net.UnRegister(26863), Net_1.Net.UnRegister(23547), Net_1.Net.UnRegister(23730), Net_1.Net.UnRegister(28976), Net_1.Net.UnRegister(29571), Net_1.Net.UnRegister(25313), Net_1.Net.UnRegister(15230), Net_1.Net.UnRegister(23882), Net_1.Net.UnRegister(20311), Net_1.Net.UnRegister(17512), Net_1.Net.UnRegister(23783), Net_1.Net.UnRegister(25047), Net_1.Net.UnRegister(22867), Net_1.Net.UnRegister(26297), Net_1.Net.UnRegister(29437), Net_1.Net.UnRegister(18945), Net_1.Net.UnRegister(27222), Net_1.Net.UnRegister(19787), Net_1.Net.UnRegister(22039), Net_1.Net.UnRegister(27558), Net_1.Net.UnRegister(27464), Net_1.Net.UnRegister(17973), Net_1.Net.UnRegister(21096), Net_1.Net.UnRegister(29128), Net_1.Net.UnRegister(27187), Net_1.Net.UnRegister(20920), Net_1.Net.UnRegister(17710), Net_1.Net.UnRegister(17348), Net_1.Net.UnRegister(24112), Net_1.Net.UnRegister(24591), Net_1.Net.UnRegister(25667), Net_1.Net.UnRegister(27130), Net_1.Net.UnRegister(23004), Net_1.Net.UnRegister(16393), Net_1.Net.UnRegister(29853), Net_1.Net.UnRegister(22149), Net_1.Net.UnRegister(27890), Net_1.Net.UnRegister(26890)
     }
     static cAe(e) {
         var t, o = MathUtils_1.MathUtils.LongToNumber(e.F4n),
-            o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o)?.Entity?.GetComponent(167);
+            o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o)?.Entity?.GetComponent(169);
         o ? (t = MathUtils_1.MathUtils.LongToNumber(e.bDs), o.SetControllerId(t), e.BDs && o.ResetItemLocationAndRotation()) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[ControllerIdModifyNotify] 找不到Entity对应的SceneItemManipulatableComponent")
     }
     static Tqn(e, t) {
         var o, r = ModelManager_1.ModelManager.CreatureModel?.GetEntity(e);
-        r?.Valid ? (o = r?.Entity?.GetComponent(169)) ? o.SetAutonomousId(t) : CombatLog_1.CombatLog.Error("Move", r?.Entity, "[ControllerIdModifyNotify] 场景物找不到移动同步组件", ["entityId", e], ["PbDataId", r.PbDataId], ["posSender", t]) : CombatLog_1.CombatLog.Error("Move", r?.Entity, "[ControllerIdModifyNotify] 场景物找不到对应的实体", ["entityId", e], ["posSender", t])
+        r?.Valid ? (o = r?.Entity?.GetComponent(171)) ? o.SetAutonomousId(t) : CombatLog_1.CombatLog.Error("Move", r?.Entity, "[ControllerIdModifyNotify] 场景物找不到移动同步组件", ["entityId", e], ["PbDataId", r.PbDataId], ["posSender", t]) : CombatLog_1.CombatLog.Error("Move", r?.Entity, "[ControllerIdModifyNotify] 场景物找不到对应的实体", ["entityId", e], ["posSender", t])
     }
     static mAe(e) {
         var t = MathUtils_1.MathUtils.LongToNumber(e.xDs),
@@ -62,33 +62,33 @@ class LevelGeneralNetworks {
             o = MathUtils_1.MathUtils.LongToNumber(e.bDs),
             o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o),
             r = o?.Entity?.GetComponent(3);
-        r && !r.IsRoleAndCtrlByMe && (r = o.Entity.GetComponent(70), e.q5n ? r.ActiveHandFX(t.Entity) : r.DeactiveHandFx())
+        r && !r.IsRoleAndCtrlByMe && (r = o.Entity.GetComponent(72), e.q5n ? r.ActiveHandFX(t.Entity) : r.DeactiveHandFx())
     }
     static Cza(e) {
         var t, o, r = MathUtils_1.MathUtils.LongToNumber(e.DI_),
             r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r),
-            a = r.Entity.GetComponent(148),
-            r = r.Entity.GetComponent(172);
-        r && r.Valid && (r = r.Config.Config.Type, t = MathUtils_1.MathUtils.LongToNumber(e.nLs.iLs), t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t).Entity.GetComponent(149), o = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.nLs.l8n.N5n, e.nLs.l8n.F5n), t.Rotation = e.nLs.l8n.V5n, a.PutDownItem(t, o, r))
+            a = r.Entity.GetComponent(150),
+            r = r.Entity.GetComponent(174);
+        r && r.Valid && (r = r.Config.Config.Type, t = MathUtils_1.MathUtils.LongToNumber(e.nLs.iLs), t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t).Entity.GetComponent(151), o = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.nLs.l8n.N5n, e.nLs.l8n.F5n), t.Rotation = e.nLs.l8n.V5n, a.PutDownItem(t, o, r))
     }
     static gza(e) {
         var t, o, r = MathUtils_1.MathUtils.LongToNumber(e.DI_),
             r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r),
-            a = r.Entity.GetComponent(148),
-            r = r.Entity.GetComponent(172);
-        r && r.Valid && (r = r.Config.Config.Type, t = MathUtils_1.MathUtils.LongToNumber(e.nLs.iLs), t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t).Entity.GetComponent(149), o = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.nLs.l8n.N5n, e.nLs.l8n.F5n), t.Rotation = e.nLs.l8n.V5n, a.PickUpItem(t, o, r))
+            a = r.Entity.GetComponent(150),
+            r = r.Entity.GetComponent(174);
+        r && r.Valid && (r = r.Config.Config.Type, t = MathUtils_1.MathUtils.LongToNumber(e.nLs.iLs), t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t).Entity.GetComponent(151), o = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.nLs.l8n.N5n, e.nLs.l8n.F5n), t.Rotation = e.nLs.l8n.V5n, a.PickUpItem(t, o, r))
     }
     static gAe(e) {
         var t = MathUtils_1.MathUtils.LongToNumber(e.G5n),
-            t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t).Entity.GetComponent(148),
+            t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t).Entity.GetComponent(150),
             o = MathUtils_1.MathUtils.LongToNumber(e.O5n),
-            o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o).Entity.GetComponent(149),
+            o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o).Entity.GetComponent(151),
             r = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.k5n.N5n, e.k5n.F5n);
         o.Rotation = e.k5n.V5n, t.PickUpItem(o, r, IComponent_1.EItemFoundation.BuildingBlock), t.PutDownItem(o, r, IComponent_1.EItemFoundation.BuildingBlock)
     }
     static fAe(e) {
         e = MathUtils_1.MathUtils.LongToNumber(e.j5n);
-        ModelManager_1.ModelManager.CreatureModel.GetEntity(e).Entity.GetComponent(148).OnFinish()
+        ModelManager_1.ModelManager.CreatureModel.GetEntity(e).Entity.GetComponent(150).OnFinish()
     }
     static pAe(r, a, n, l) {
         ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "执行EntityGroupAction，等待创建Entity", ["CreatureDataId", a], ["PlayerId", r.W5n], ["SessionId", r.w5n], ["StartIndex", r.K5n], ["EndIndex", r.mvs]), WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.HandleEntityGroupActionByServerNotify", a, t => {
@@ -127,11 +127,11 @@ class LevelGeneralNetworks {
     }
     static RequestSceneItemStateChange(e, t) {
         var o = Protocol_1.Aki.Protocol.fms.create();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.Q5n = t, Net_1.Net.Call(18630, o, e => {})
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.Q5n = t, Net_1.Net.Call(17910, o, e => {})
     }
     static RequestActiveOrDeactiveManipulateFx(e, t) {
         var o = Protocol_1.Aki.Protocol.Dds.create();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.q5n = t, Net_1.Net.Call(20194, o, e => {})
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.q5n = t, Net_1.Net.Call(18830, o, e => {})
     }
     static RequestAwakePbEntity(e, t) {}
     static RequestSpawnPbEntity(e, t) {
@@ -139,36 +139,36 @@ class LevelGeneralNetworks {
     }
     static RequestChangeEntityState(t, e) {
         var o = Protocol_1.Aki.Protocol.pds.create();
-        o.F4n = t.EntityId, o.X5n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), Net_1.Net.Call(29310, o, e => {
+        o.F4n = t.EntityId, o.X5n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), Net_1.Net.Call(15162, o, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "[ControllerHolder.LevelGeneralController.RequestChangeEntityState] 请求实体状态改变成功", ["PbDataId:", t.EntityId], ["TargetState:", t.State])
         })
     }
     static RequestEntitySendEvent(t, o) {
         var e;
-        void 0 === EntitySelfEventConfigByKey_1.configEntitySelfEventConfigByKey.GetConfig(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 64, "[ControllerHolder.LevelGeneralController.RequestEntitySendEvent] 不能获取实体事件配置，请在s.实体自身事件文件夹中添加配置", ["creatureDataId:", t], ["eventKey:", o]) : ((e = Protocol_1.Aki.Protocol.tts.create()).F4n = t, e.$5n = o, Net_1.Net.Call(22614, e, e => {
+        void 0 === EntitySelfEventConfigByKey_1.configEntitySelfEventConfigByKey.GetConfig(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 64, "[ControllerHolder.LevelGeneralController.RequestEntitySendEvent] 不能获取实体事件配置，请在s.实体自身事件文件夹中添加配置", ["creatureDataId:", t], ["eventKey:", o]) : ((e = Protocol_1.Aki.Protocol.tts.create()).F4n = t, e.$5n = o, Net_1.Net.Call(27541, e, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 35, "[ControllerHolder.LevelGeneralController.EntitySendEventResponse] 请求实体监听事件成功", ["creatureDataId:", t], ["eventKey:", o])
         }))
     }
     static RequestDoAction(e, t) {}
     static RequestSetInitTagRequest(e) {
         var t;
-        e && ((t = Protocol_1.Aki.Protocol.Vds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(22207, t, e => {}))
+        e && ((t = Protocol_1.Aki.Protocol.Vds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(23310, t, e => {}))
     }
     static RequestActionsFinish(e, t, o, r, a) {
         var n = Protocol_1.Aki.Protocol.d$n.create();
-        n.W5n = e, n.w5n = t, n.K5n = o, n.J5n = r, Net_1.Net.Call(24413, n, a)
+        n.W5n = e, n.w5n = t, n.K5n = o, n.J5n = r, Net_1.Net.Call(16650, n, a)
     }
     static RequestEntityInteractOption(e, t, o, r) {
         var a = Protocol_1.Aki.Protocol.Res.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(e), a.z5n = t, r && (a.Z5n = r), Net_1.Net.Call(21585, a, o)
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(e), a.z5n = t, r && (a.Z5n = r), Net_1.Net.Call(26412, a, o)
     }
     static RequestEntityDynamicInteractOption(e, t, o) {
         var r = Protocol_1.Aki.Protocol.Ues.create();
-        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.e6n = t, Net_1.Net.Call(22907, r, o)
+        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.e6n = t, Net_1.Net.Call(20926, r, o)
     }
     static RequestEntityRandomInteractOption(e, t, o) {
         var r = Protocol_1.Aki.Protocol.Aes.create();
-        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.z5n = t, Net_1.Net.Call(17512, r, o)
+        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.z5n = t, Net_1.Net.Call(29862, r, o)
     }
     static RequestClientTeleportByClientTrigger(e, t, o, r, a, n, l) {
         var i = Protocol_1.Aki.Protocol.Gg_.create(),
@@ -177,15 +177,15 @@ class LevelGeneralNetworks {
             a = (r.c5n = a, Protocol_1.Aki.Protocol.IOs.create()),
             _ = (a.fvs = Protocol_1.Aki.Protocol.TOs.Proto_ClientTriggerActionCtx, Protocol_1.Aki.Protocol.aw_.create()),
             n = (_.SDs = n, Protocol_1.Aki.Protocol.DOs.create());
-        n.v9n = t, n.w5n = e, _.eps = n, a.dpl = _, r.gpl = a, o.Cpl = r, i.ppl = o, Net_1.Net.Call(20431, i, l)
+        n.v9n = t, n.w5n = e, _.eps = n, a.dpl = _, r.gpl = a, o.Cpl = r, i.ppl = o, Net_1.Net.Call(16538, i, l)
     }
     static RequestClientTeleportByNoRenderPortal(e, t, o, r, a) {
         var n = Protocol_1.Aki.Protocol.Gg_.create();
-        n.TI_ = t, n.P5n = Protocol_1.Aki.Protocol.Gks.create(), n.P5n.X = o.X, n.P5n.Y = o.Y, n.P5n.Z = o.Z, n.g8n = Protocol_1.Aki.Protocol.D2s.create(), n.g8n.Roll = r.Roll, n.g8n.Pitch = r.Pitch, n.g8n.Yaw = r.Yaw, n.mpl = Protocol_1.Aki.Protocol.Xw_.Proto_NoRenderPortalComponent, n.ppl = Protocol_1.Aki.Protocol.Yw_.create(), n.ppl.MIl = Protocol_1.Aki.Protocol.MIl.create(), n.ppl.MIl.A5n = e, Net_1.Net.Call(20431, n, a)
+        n.TI_ = t, n.P5n = Protocol_1.Aki.Protocol.Gks.create(), n.P5n.X = o.X, n.P5n.Y = o.Y, n.P5n.Z = o.Z, n.g8n = Protocol_1.Aki.Protocol.D2s.create(), n.g8n.Roll = r.Roll, n.g8n.Pitch = r.Pitch, n.g8n.Yaw = r.Yaw, n.mpl = Protocol_1.Aki.Protocol.Xw_.Proto_NoRenderPortalComponent, n.ppl = Protocol_1.Aki.Protocol.Yw_.create(), n.ppl.MIl = Protocol_1.Aki.Protocol.MIl.create(), n.ppl.MIl.A5n = e, Net_1.Net.Call(16538, n, a)
     }
     static RequestClientTeleportVehicle(e, t, o, r) {
         var a = Protocol_1.Aki.Protocol.kGf.create();
-        a.OGf = e, a.P5n = t, a.g8n = o, Net_1.Net.Call(29240, a, r)
+        a.OGf = e, a.P5n = t, a.g8n = o, Net_1.Net.Call(21938, a, r)
     }
     static IsEntityEnableAwake(e) {
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner())
@@ -261,22 +261,22 @@ class LevelGeneralNetworks {
     }
     static RequestPlayerAccessEffectArea(e, t) {
         var o = Protocol_1.Aki.Protocol.Ugs.create();
-        o.zWn = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(24403, o, e => {})
+        o.zWn = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(29680, o, e => {})
     }
     static aQs(e, t, o) {
-        e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(241);
+        e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(243);
         e && (o ? e.ServerConnectEntities(t) : e.ServerDisconnectEntities(t))
     }
     static PushEntityTimeDilation(e, t) {
         var o = Protocol_1.Aki.Protocol.Cm_.create();
-        o.F4n = e, o.dKn = t, Net_1.Net.Send(22325, o)
+        o.F4n = e, o.dKn = t, Net_1.Net.Send(27797, o)
     }
     static CheckEntityCanPushTimeDilation(e) {
         return !ModelManager_1.ModelManager.GameModeModel.IsMulti && 1 === e
     }
     static RequestEntityCameraAlertStateChange(o, r) {
         var e = Protocol_1.Aki.Protocol.Xp_.create();
-        e.F4n = o, e.eOl = r, Net_1.Net.Call(29043, e, e => {
+        e.F4n = o, e.eOl = r, Net_1.Net.Call(25259, e, e => {
             var t = !r && e?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_CameraAlertHasNotAlert || r && e?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_CameraAlertHasAlert;
             e && (t || e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || Log_1.Log.CheckError() && Log_1.Log.Error("Level", 35, "[LevelGeneralNetworks.RequestEntityCameraAlertStateChange] 请求摄像头预警触发状态变更失败", ["CreatureDataId", o], ["IsAlert", r])
         })
@@ -299,7 +299,7 @@ class LevelGeneralNetworks {
                 if (o?.Valid && o.Entity?.Valid) {
                     e = o.Entity.GetComponent(1);
                     if (e?.Valid) {
-                        var t = o.Entity.GetComponent(250);
+                        var t = o.Entity.GetComponent(252);
                         if (t?.Valid) {
                             const r = e.Owner;
                             r instanceof TsBaseVehicle_1.default && (r.WasRecentlyRenderedOnScreen(.5) ? ControllerHolder_1.ControllerHolder.GongduolaSummonController.PlayCancelSummonAnim(o.Entity, n, l, i) : (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(o.Entity, !1, "GongduolaSummonController.BeforePlaySummonAnim", !1), i.IsZero() || t.SetGravityDirect(i), TimerSystem_1.TimerSystem.Delay(() => {
@@ -313,12 +313,12 @@ class LevelGeneralNetworks {
     }
     static async k5u(e, t) {
         e ? ModelManager_1.ModelManager.GameModeModel.EnableHLODStreaming(1) : ModelManager_1.ModelManager.GameModeModel.DisableHLODStreaming(1), ModelManager_1.ModelManager.GameModeModel.ForceClientTravel = !0, this.n8u = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.ForceClientTravelModify, this.s8u), ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride = t;
-        e = await this.n8u.Promise, ModelManager_1.ModelManager.GameModeModel.ForceClientTravel = !1, ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride = void 0, this.n8u = void 0, t = Protocol_1.Aki.Protocol.R5u.create(), t = await Net_1.Net.CallAsync(15470, t);
+        e = await this.n8u.Promise, ModelManager_1.ModelManager.GameModeModel.ForceClientTravel = !1, ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride = void 0, this.n8u = void 0, t = Protocol_1.Aki.Protocol.R5u.create(), t = await Net_1.Net.CallAsync(27383, t);
         t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[LevelGeneralNetworks] LowMemoryChangeSceneFinish response", ["ErrorCode", t?.Q4n], ["FromForceClientTravel", e])
     }
     static PushCharacterMoveToPointEnd(e, t) {
         var o = Protocol_1.Aki.Protocol.kjd.create();
-        o.F4n = e, o.LAc = t, Net_1.Net.Send(22212, o)
+        o.F4n = e, o.LAc = t, Net_1.Net.Send(17619, o)
     }
     static HandleRecvCharacterMoveToPoint(e, t) {
         const o = e.GetComponent(0).GetCreatureDataId(),
@@ -351,11 +351,11 @@ class LevelGeneralNetworks {
             default:
                 return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[CharacterMoveToPoint] 不支持的实体类型", ["CreatureDataId", o], ["EntityId", e.Id], ["EntityType", r]))
         }
-        t = e.GetComponent(48);
+        t = e.GetComponent(50);
         t?.IsMovingToLocation() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 39, "[CharacterMoveToPoint]正在移动中，先停止当前移动并触发回调", ["CreatureDataId", o], ["EntityId", e.Id], ["EntityType", r]), t.MoveToLocationEnd(2)), t?.MoveAlongPath(a)
     }
     static HandleRecvChracterMoveToPointEnd(e, t) {
-        e = e.GetComponent(48);
+        e = e.GetComponent(50);
         e?.IsMovingToLocation() && (t ? e.MoveToLocationEnd(2) : e.MoveToLocationEnd(1))
     }
 }
@@ -378,11 +378,11 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
     }, exports.WAIT_ENTITY_ERROR_TIME, !0, !0)
 }, LevelGeneralNetworks.zUe = e => {
     var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e.F4n));
-    t && t.Entity.GetComponent(144)?.UpdateState(e.m5n, e.CTs)
+    t && t.Entity.GetComponent(146)?.UpdateState(e.m5n, e.CTs)
 }, LevelGeneralNetworks.XTl = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         o = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t);
-    o?.Valid && o.Entity ? o.Entity.GetComponent(169)?.ModifyBlackboardFromRemote(e.C6n, e.GI_) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 19, "SceneItemBlackboardNotify下发的Id找不到对应的Entity", ["Entity Id", t])
+    o?.Valid && o.Entity ? o.Entity.GetComponent(171)?.ModifyBlackboardFromRemote(e.C6n, e.GI_) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 19, "SceneItemBlackboardNotify下发的Id找不到对应的Entity", ["Entity Id", t])
 }, LevelGeneralNetworks.ZUe = t => {
     var e = MathUtils_1.MathUtils.LongToNumber(t.F4n),
         o = MathUtils_1.MathUtils.LongToNumber(t.bDs);
@@ -417,12 +417,12 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
         o = MathUtils_1.MathUtils.LongToNumber(e.wDs),
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t),
         r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o);
-    r?.Valid ? (r = r.Entity.GetComponent(294)) ? (r.EntityInSocket = t?.Entity, e.x9n === Protocol_1.Aki.Protocol.tR_.Proto_ItemRelateFoundationReason_Init && r.InitMatch(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "ItemRelateFoundationNotify指定的Entity缺少SceneItemGenericOutletComponent", ["EntityConfigId", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "ItemRelateFoundationNotify下发的Id找不到对应的Entity", ["EntityConfigId", o])
+    r?.Valid ? (r = r.Entity.GetComponent(296)) ? (r.EntityInSocket = t?.Entity, e.x9n === Protocol_1.Aki.Protocol.tR_.Proto_ItemRelateFoundationReason_Init && r.InitMatch(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "ItemRelateFoundationNotify指定的Entity缺少SceneItemGenericOutletComponent", ["EntityConfigId", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "ItemRelateFoundationNotify下发的Id找不到对应的Entity", ["EntityConfigId", o])
 }, LevelGeneralNetworks.tAe = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         o = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
     if (o?.Valid) {
-        var r = o?.Entity?.GetComponent(136);
+        var r = o?.Entity?.GetComponent(138);
         if (r) {
             var a = new SceneItemDynamicAttachTargetComponent_1.AttachParam;
             switch (a.PosAttachType = 2, a.PosAttachOffset = e.o6n, a.PosAbsolute = !1, a.RotAttachType = 2, a.RotAttachOffset = e.n6n, a.RotAbsolute = !1, e.s6n) {
@@ -505,8 +505,8 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
             n ? (a = n.AfterGetRewardAction) && 0 !== a.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "开始执行玩法开启/刷新动作"), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(a, LevelGeneralContextDefine_1.LevelPlayContext.Create(n.Id), t.W5n, t.w5n, t.K5n, t.mvs, t.sS_)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知玩法执行行为时：对应的玩法不存在，联系程序检查Bug", ["treeType", GeneralLogicTreeDefine_1.btTypeLogString[Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay]], ["treeId", e]);
             break;
         case Protocol_1.Aki.Protocol.TOs.Uvs:
-            a = o.Uvs.B5n, n = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(a);
-            if (!n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知任务执行行为时：对应的任务配置不存在", ["treeType", GeneralLogicTreeDefine_1.btTypeLogString[Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest]], ["treeId", a]));
+            a = o.Uvs.B5n, n = ModelManager_1.ModelManager.QuestNewModel.GetQuest(a);
+            if (!n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知任务执行行为时：对应的任务不存在，联系程序检查Bug", ["treeType", GeneralLogicTreeDefine_1.btTypeLogString[Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest]], ["treeId", a]));
             e = n.ActiveActions;
             e && 0 !== e.length && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, LevelGeneralContextDefine_1.QuestContext.Create(a), t.W5n, t.w5n, t.K5n, t.mvs, t.sS_);
             break;
@@ -646,7 +646,7 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
         if (e) {
             e = ModelManager_1.ModelManager.CreatureModel.GetEntity(l);
             if (e) {
-                var t = e.Entity.GetComponent(148);
+                var t = e.Entity.GetComponent(150);
                 if (t)
                     for (const a of n.aLs) {
                         var o = new SceneItemJigsawBaseComponent_1.JigsawIndex(a.zTs, a.ZTs),
@@ -659,7 +659,7 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
 }, LevelGeneralNetworks.HPl = t => {
     const o = MathUtils_1.MathUtils.LongToNumber(t.j5n);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnBoardCanMovePlacementNotify", o, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o)) && (e = e.Entity.GetComponent(148)) && e.OnBoardCanMovePlacementNotify(t.gI_)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o)) && (e = e.Entity.GetComponent(150)) && e.OnBoardCanMovePlacementNotify(t.gI_)
     })
 }, LevelGeneralNetworks.aAe = e => {
     for (const t of e.KEs) ModelManager_1.ModelManager.FunctionModel?.UpdateFunctionOpenLockByBehaviorTree(t.d6n, !t.Sps)
@@ -679,20 +679,20 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
         r = [];
     for (const a of e.HKs) r.push(MathUtils_1.MathUtils.LongToNumber(a));
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnEntityAccessRangeNotify", t, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid && (e = e.Entity.GetComponent(91)) && e.ServerUpdateEntitiesInRangeOnline(o, r)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid && (e = e.Entity.GetComponent(93)) && e.ServerUpdateEntitiesInRangeOnline(o, r)
     })
 }, LevelGeneralNetworks._Ae = e => {
     const t = MathUtils_1.MathUtils.LongToNumber(e.g2s),
         o = e.i6n === Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter,
         r = e.f2s;
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnPlayerAccessRangeNotify", t, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid && (e = e.Entity.GetComponent(91)) && e.ServerUpdatePlayerInRangeOnline(o, r)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid && (e = e.Entity.GetComponent(93)) && e.ServerUpdatePlayerInRangeOnline(o, r)
     })
 }, LevelGeneralNetworks.uAe = e => {
     const t = MathUtils_1.MathUtils.LongToNumber(e.v2s),
         o = e.p2s === Protocol_1.Aki.Protocol.p2s.Proto_Up;
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnTrampleGearTransitionNotify", t, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid && (e = e.Entity.GetComponent(163)) && e.ChangeTransition(o)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid && (e = e.Entity.GetComponent(165)) && e.ChangeTransition(o)
     })
 }, LevelGeneralNetworks.URn = e => {
     var t;
@@ -718,7 +718,7 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
     const a = MathUtils_1.MathUtils.LongToNumber(e.F4n);
     a && WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnFirecrackerEntityCreatedNotify", a, e => {
         var t, o, r;
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a))?.Valid && (t = (r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(70), r = r?.GetComponent(1), t?.Valid) && r?.Valid && t.CanManipulate() && ((o = MathUtils_1.MathUtils.CommonTempVector).Set(100, 0, 0), r = r.ActorTransform.TransformPositionNoScale(o.ToUeVector()), e.Entity.GetComponent(215)?.SetActorLocation(r), t.TryManipulateSpecificItem(e.Entity))
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a))?.Valid && (t = (r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(72), r = r?.GetComponent(1), t?.Valid) && r?.Valid && t.CanManipulate() && ((o = MathUtils_1.MathUtils.CommonTempVector).Set(100, 0, 0), r = r.ActorTransform.TransformPositionNoScale(o.ToUeVector()), e.Entity.GetComponent(217)?.SetActorLocation(r), t.TryManipulateSpecificItem(e.Entity))
     })
 }, LevelGeneralNetworks.u3a = e => {
     const a = MathUtils_1.MathUtils.LongToNumber(e.F4n);
@@ -726,36 +726,36 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
         const n = MathUtils_1.MathUtils.LongToNumber(e.tT_);
         n && WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnPortalReplaceNotify", n, e => {
             var t, o, r;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a))?.Valid && e.Entity?.Valid && e.Entity?.IsInit && (t = e.Entity.GetComponent(1))?.Valid && (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(n))?.Valid && o.Entity?.Valid && o?.IsInit && (o = o.Entity.GetComponent(1))?.Valid && (r = e.Entity.GetComponent(229))?.Valid && (r.GetPortalEffectActor()?.Stop("移动传送门到新位置之前", !0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "移动传送门到新位置之前", !1), t.SetActorLocationAndRotation(o.ActorLocation, o.ActorRotation, "OnPortalReplaceNotify", !1), e.Entity.GetComponent(0)?.SetOwnerIncId(n), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !0, "移动传送门到新位置之后", !1))
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a))?.Valid && e.Entity?.Valid && e.Entity?.IsInit && (t = e.Entity.GetComponent(1))?.Valid && (o = ModelManager_1.ModelManager.CreatureModel.GetEntity(n))?.Valid && o.Entity?.Valid && o?.IsInit && (o = o.Entity.GetComponent(1))?.Valid && (r = e.Entity.GetComponent(231))?.Valid && (r.GetPortalEffectActor()?.Stop("移动传送门到新位置之前", !0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "移动传送门到新位置之前", !1), t.SetActorLocationAndRotation(o.ActorLocation, o.ActorRotation, "OnPortalReplaceNotify", !1), e.Entity.GetComponent(0)?.SetOwnerIncId(n), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !0, "移动传送门到新位置之后", !1))
         })
     }
 }, LevelGeneralNetworks.$rh = t => {
     const o = MathUtils_1.MathUtils.LongToNumber(t.F4n);
     o && WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnSceneItemAttributeChangeNotify", o, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.IsInit && (e = e.Entity?.GetComponent(141)) && e.HandleAttributeChanged(t.EI_, t.lWn)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.IsInit && (e = e.Entity?.GetComponent(143)) && e.HandleAttributeChanged(t.EI_, t.lWn)
     })
 }, LevelGeneralNetworks.yMl = e => {
     AlertAreaController_1.AlertAreaController.UpdateAlertDataByServerNotify(e)
 }, LevelGeneralNetworks.oEl = e => {
     const t = MathUtils_1.MathUtils.LongToNumber(e.F4n);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnSceneItemAiDisableNotify", t, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid && (e = e.Entity.GetComponent(147)) && e.ModifyAiEnableState(!1)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t))?.Valid && (e = e.Entity.GetComponent(149)) && e.ModifyAiEnableState(!1)
     })
 }, LevelGeneralNetworks.rEl = t => {
     const o = MathUtils_1.MathUtils.LongToNumber(t.F4n);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnSceneItemAiEnableNotify", o, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(147)) && e.ModifyAiEnableState(!0, t.tVn?.RI_)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(149)) && e.ModifyAiEnableState(!0, t.tVn?.RI_)
     })
 }, LevelGeneralNetworks.nEl = t => {
     const o = MathUtils_1.MathUtils.LongToNumber(t.F4n);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnSceneItemAiPatrolPointNotify", o, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(147)) && e.UpdateLastPassIndex(t.AI_)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(149)) && e.UpdateLastPassIndex(t.AI_)
     })
 }, LevelGeneralNetworks.FTl = r => {
     const a = MathUtils_1.MathUtils.LongToNumber(r.F4n);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnAnimalCollectStateNotify", a, e => {
         var t, o;
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a))?.Valid && (t = e.Entity.GetComponent(182)) && (o = "Collected" + r.jjn, r.xI_ === Protocol_1.Aki.Protocol.$w_.Proto_SlotRefreshed ? (t.ShowPart(r.jjn), ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(e.Id, o, !1)) : (t.HidePart(r.jjn), ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(e.Id, o, !0)))
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a))?.Valid && (t = e.Entity.GetComponent(184)) && (o = "Collected" + r.jjn, r.xI_ === Protocol_1.Aki.Protocol.$w_.Proto_SlotRefreshed ? (t.ShowPart(r.jjn), ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(e.Id, o, !1)) : (t.HidePart(r.jjn), ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(e.Id, o, !0)))
     })
 }, LevelGeneralNetworks.mwl = e => {
     for (const r of e.vS_) {
@@ -769,26 +769,26 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
 }, LevelGeneralNetworks.ujl = t => {
     const o = MathUtils_1.MathUtils.LongToNumber(t.oT_);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnHookLockPointInfoNotify", o, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(90)) && e.UpdateHookPointInfoByNotify(t)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(92)) && e.UpdateHookPointInfoByNotify(t)
     })
 }, LevelGeneralNetworks.R2_ = e => {
     const o = MathUtils_1.MathUtils.LongToNumber(e.bx_),
         r = MathUtils_1.MathUtils.LongToNumber(e.Lx_);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.AddHackingEntityNotify", [o, r], e => {
         var t;
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r))?.Valid && (e = e.Entity.GetComponent(308)) && (ControllerHolder_1.ControllerHolder.FollowShooterHackController.AddRelationship(o, r), e.AddHackEntity(t.Entity))
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r))?.Valid && (e = e.Entity.GetComponent(310)) && (ControllerHolder_1.ControllerHolder.FollowShooterHackController.AddRelationship(o, r), e.AddHackEntity(t.Entity))
     })
 }, LevelGeneralNetworks.A2_ = e => {
     const o = MathUtils_1.MathUtils.LongToNumber(e.bx_),
         r = MathUtils_1.MathUtils.LongToNumber(e.Lx_);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.RemoveHackingEntityNotify", [o, r], e => {
         var t;
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r))?.Valid && (e = e.Entity.GetComponent(308)) && (ControllerHolder_1.ControllerHolder.FollowShooterHackController.RemoveRelationship(o, r), e.RemoveHackEntity(t.Entity))
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r))?.Valid && (e = e.Entity.GetComponent(310)) && (ControllerHolder_1.ControllerHolder.FollowShooterHackController.RemoveRelationship(o, r), e.RemoveHackEntity(t.Entity))
     })
 }, LevelGeneralNetworks.kZ_ = t => {
     const o = MathUtils_1.MathUtils.LongToNumber(t.F4n);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnGravityFlipUpdateTypeNotify", o, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(312)) && e.OnNotifyUpdateGravityDirection(t.wY_)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(314)) && e.OnNotifyUpdateGravityDirection(t.wY_)
     })
 }, LevelGeneralNetworks.Flc = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
@@ -804,7 +804,7 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
 }, LevelGeneralNetworks.ob1 = t => {
     const o = MathUtils_1.MathUtils.LongToNumber(t.F4n);
     WaitEntityTask_1.WaitEntityTask.Create("LevelGeneralNetworks.OnTemplateEntitySpawnerContentNotify", o, e => {
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(323)) && e.OnNotifyUpdateContent(t.Pv1)
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(o))?.Valid && (e = e.Entity.GetComponent(325)) && e.OnNotifyUpdateContent(t.Pv1)
     })
 }, LevelGeneralNetworks.s8u = (e, t) => {
     _a.n8u && _a.n8u.SetResult(e && !t)
@@ -842,5 +842,8 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
     ControllerHolder_1.ControllerHolder.RollBlockController.OnNotifyAvailableInputsChange(e)
 }, LevelGeneralNetworks.OnRollBlockItemUpdateNotify = e => {
     ControllerHolder_1.ControllerHolder.RollBlockController.UpdateRollBlockItem(e)
+}, LevelGeneralNetworks.OnBeamReceiveNotify = e => {
+    var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e.F4n));
+    t && (t = t.Entity.GetComponent(228)) && t.OnNotifyBeamReceive(e)
 };
 //# sourceMappingURL=LevelGeneralNetworks.js.map

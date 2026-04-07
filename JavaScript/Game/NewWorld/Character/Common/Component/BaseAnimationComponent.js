@@ -39,7 +39,7 @@ const puerts_1 = require("puerts"),
     yAngleLimits = [-18 * MathUtils_1.MathUtils.DegToRad, 31 * MathUtils_1.MathUtils.DegToRad];
 let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Actor = void 0, this.Mesh = void 0, this.ActorComp = void 0, this.SightTargetItemId = 0, this.SightTargetPoint = void 0, this.SightTargetActor = void 0, this.HeadBaseYaw = 0, this.HeadBaseYawBuffer = 0, this.EnableSightDirectInternal = !1, this.DisableBlink = !1, this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.SightDirect = Vector_1.Vector.Create(), this.LookAtBlendSpaceVector2D = Vector2D_1.Vector2D.Create(), this.EnableBlendSpaceLookAtInner = !1, this.SightDirect2 = Vector_1.Vector.Create(), this.SightDirectIsEqual = !0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.MontageManager = new MontageManager_1.MontageManager, this.NoUpdateMeshes = void 0, this.CurMontageTimerHandle = void 0
+        super(...arguments), this.Actor = void 0, this.Mesh = void 0, this.ActorComp = void 0, this.SightTargetItemId = 0, this.SightTargetPoint = void 0, this.SightTargetActor = void 0, this.HeadBaseYaw = 0, this.HeadBaseYawBuffer = 0, this.EnableSightDirectInternal = !1, this.DisableBlink = !1, this.DisableHumanIk = !1, this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.SightDirect = Vector_1.Vector.Create(), this.LookAtBlendSpaceVector2D = Vector2D_1.Vector2D.Create(), this.EnableBlendSpaceLookAtInner = !1, this.SightDirect2 = Vector_1.Vector.Create(), this.SightDirectIsEqual = !0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.MontageManager = new MontageManager_1.MontageManager, this.NoUpdateMeshes = void 0, this.CurMontageTimerHandle = void 0
     }
     static get Dependencies() {
         return [2, 0]
@@ -197,7 +197,7 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     }
     RefreshAnimOptimization() {
         if (this.Actor) {
-            var t = this.Entity.GetComponent(186)?.IsInFighting ?? !1,
+            var t = this.Entity.GetComponent(188)?.IsInFighting ?? !1,
                 e = 0 < this.ForceDisableAnimOptimizationSet.size,
                 i = e || t,
                 s = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass()),
@@ -253,5 +253,5 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
         this.MontageManager.OnTick(t)
     }
 };
-BaseAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(47)], BaseAnimationComponent), exports.BaseAnimationComponent = BaseAnimationComponent;
+BaseAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(49)], BaseAnimationComponent), exports.BaseAnimationComponent = BaseAnimationComponent;
 //# sourceMappingURL=BaseAnimationComponent.js.map

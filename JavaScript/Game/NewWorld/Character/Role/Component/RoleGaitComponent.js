@@ -34,16 +34,16 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
         }, this.hng = !0
     }
     static get Dependencies() {
-        return [3, 189]
+        return [3, 191]
     }
     OnInitData() {
         return this.RoleForbidMovementHelper = new RoleForbidMovementHelper_1.RoleForbidMovementHelper, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.Gce = this.Entity.CheckGetComponent(189), this.HBr = this.Entity.CheckGetComponent(186), this.Xte = this.Entity.CheckGetComponent(218), this.Nce = this.Entity.CheckGetComponent(67), this.$zo = this.Entity.CheckGetComponent(185), RoleGaitStatic_1.RoleGaitStatic.Init(), this.InitRoleForbidMovementHelper(), !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.Gce = this.Entity.CheckGetComponent(191), this.HBr = this.Entity.CheckGetComponent(188), this.Xte = this.Entity.CheckGetComponent(220), this.Nce = this.Entity.CheckGetComponent(69), this.$zo = this.Entity.CheckGetComponent(187), RoleGaitStatic_1.RoleGaitStatic.Init(), this.InitRoleForbidMovementHelper(), !0
     }
     InitRoleForbidMovementHelper() {
-        this.RoleGaitUnEnableState.set(2, new Set), this.RoleGaitUnEnableState.set(1, new Set), this.RoleGaitUnEnableState.set(3, new Set), this.RoleForbidMovementHelper.TagComp = this.Entity.CheckGetComponent(218), this.RoleForbidMovementHelper.CreateTagHandler(-63548288, 1, this.Xin), this.RoleForbidMovementHelper.CreateTagHandler(229513169, 1, this.Yin), this.RoleForbidMovementHelper.CreateTagHandler(930178923, 0, this.Jin), this.RoleForbidMovementHelper.RegisterMutuallyTags([-63548288, 930178923]), this.RoleForbidMovementHelper.CreateTagHandler(477750727, 0, this.zin), this.RoleForbidMovementHelper.Awake()
+        this.RoleGaitUnEnableState.set(2, new Set), this.RoleGaitUnEnableState.set(1, new Set), this.RoleGaitUnEnableState.set(3, new Set), this.RoleForbidMovementHelper.TagComp = this.Entity.CheckGetComponent(220), this.RoleForbidMovementHelper.CreateTagHandler(-63548288, 1, this.Xin), this.RoleForbidMovementHelper.CreateTagHandler(229513169, 1, this.Yin), this.RoleForbidMovementHelper.CreateTagHandler(930178923, 0, this.Jin), this.RoleForbidMovementHelper.RegisterMutuallyTags([-63548288, 930178923]), this.RoleForbidMovementHelper.CreateTagHandler(477750727, 0, this.zin), this.RoleForbidMovementHelper.Awake()
     }
     OnClear() {
         return this.RoleForbidMovementHelper.Clear(), !0
@@ -144,5 +144,5 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
         this.Nce.GetMoveVectorCache().SizeSquared() > MathUtils_1.MathUtils.Square(RoleGaitStatic_1.RoleGaitStatic.GetWalkOrRunRate()) ? this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && this.HBr.WalkPress() : this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Run && this.HBr.WalkPress()
     }
 };
-RoleGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(102)], RoleGaitComponent), exports.RoleGaitComponent = RoleGaitComponent;
+RoleGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(104)], RoleGaitComponent), exports.RoleGaitComponent = RoleGaitComponent;
 //# sourceMappingURL=RoleGaitComponent.js.map

@@ -16,6 +16,9 @@ class ActivityFilter {
     get FilterName() {
         return this.filtername()
     }
+    get SortId() {
+        return this.sortid()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -35,6 +38,10 @@ class ActivityFilter {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    sortid() {
+        var t = this.J7.__offset(this.z7, 10);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.ActivityFilter = ActivityFilter;

@@ -5,14 +5,16 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     UiCameraInputComponent_1 = require("../Common/UiCamera/UiCameraInputComponent"),
+    RoleOrnamentDefine_1 = require("../Ornament/RoleOrnamentDefine"),
     SkinViewModelBase_1 = require("./SkinViewModelBase"),
     CalabashSkinDefine_1 = require("./Tab/Calabash/CalabashSkinDefine");
 class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
     constructor() {
         super(), this.O9m = void 0, this.Til = 0, this.JGi = 0, this.G9m = void 0, this.F9m = !1, this.N9m = new Map([
             ["RoleSkinTabView", 146],
-            ["CalabashSkinTabView", CalabashSkinDefine_1.CALABASH_SKIN_HELP_ID]
-        ]), this.TsUiSceneRoleActor = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.DataMap.set(0, void 0), this.DataMap.set(1, !0), this.DataMap.set(2, !0), this.DataMap.set(3, !0), this.DataMap.set(4, void 0)
+            ["CalabashSkinTabView", CalabashSkinDefine_1.CALABASH_SKIN_HELP_ID],
+            ["RoleOrnamentTabView", RoleOrnamentDefine_1.ORANMENT_HELP_ID]
+        ]), this.TsUiSceneRoleActor = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.r2C = void 0, this.DataMap.set(0, void 0), this.DataMap.set(1, !0), this.DataMap.set(2, !0), this.DataMap.set(3, !0), this.DataMap.set(4, void 0), this.DataMap.set(5, void 0)
     }
     get ViewData() {
         return this.O9m
@@ -43,6 +45,12 @@ class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
     }
     GetMoveGamepadKeyTipActive() {
         return this.GetData(2)
+    }
+    SetSelectTabViewName(e, t) {
+        this.SetData(5, e, t)
+    }
+    GetSelectTabViewName() {
+        return this.GetData(5)
     }
     SetModelState(e, t) {
         this.GetModelState() !== e && this.SetData(4, e, t)
@@ -94,6 +102,13 @@ class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
     }
     GetTabRedDotName(e) {
         return "FlySkinTabView" === e ? "FlySkinTab" : "CalabashSkinTabView" === e ? "HuluSkinTab" : void 0
+    }
+    SetTabViewParam(e) {
+        this.r2C = e
+    }
+    GetTabViewParam() {
+        var e = this.r2C;
+        return this.r2C = void 0, e
     }
 }
 exports.SkinRootViewModel = SkinRootViewModel;

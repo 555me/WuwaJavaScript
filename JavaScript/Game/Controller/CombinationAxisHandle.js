@@ -12,16 +12,16 @@ const Info_1 = require("../../Core/Common/Info"),
     InputDistributeDefine_1 = require("../Ui/InputDistribute/InputDistributeDefine");
 class CombinationAxisHandle {
     constructor() {
-        this.Hde = void 0, this.PressMainKeyTimeStamp = 0, this.Jde = void 0, this.Ajg = new Set, this.InCombinationAxis = !1, this.M7a = new Set
+        this.Hde = void 0, this.PressMainKeyTimeStamp = 0, this.Jde = void 0, this.n$g = new Set, this.InCombinationAxis = !1, this.M7a = new Set
     }
     Clear() {
         this.Jde = void 0
     }
     PressAnyKey(t) {
-        this.Hde ? 0 < this.Ajg.size && this.Ajg.add(t) : InputSettingsManager_1.InputSettingsManager.IsCombinationAxisMainKey(t) ? this.Xde(t) : this.Ajg.add(t)
+        this.Hde ? 0 < this.n$g.size && this.n$g.add(t) : InputSettingsManager_1.InputSettingsManager.IsCombinationAxisMainKey(t) ? this.Xde(t) : this.n$g.add(t)
     }
     ReleaseAnyKey(t) {
-        this.Hde === t ? this.Yde() : this.Ajg.delete(t)
+        this.Hde === t ? this.Yde() : this.n$g.delete(t)
     }
     Xde(t) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[Input]按下组合Axis主键", ["MainKeyName", t]), this.Hde = t, this.PressMainKeyTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.Jde = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingMapByMainKeyName(t)
@@ -35,7 +35,7 @@ class CombinationAxisHandle {
         this.Jde = void 0, this.Hde = void 0, this.PressMainKeyTimeStamp = 0
     }
     Tick(t) {
-        if (0 < this.Ajg.size) this.InCombinationAxis = !1;
+        if (0 < this.n$g.size) this.InCombinationAxis = !1;
         else if (this.Jde)
             if (this.Jde.size <= 0) this.InCombinationAxis = !1;
             else {

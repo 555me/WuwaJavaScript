@@ -8,7 +8,7 @@ const UE = require("ue"),
     DangoManager_1 = require("../../../Dango/DangoLogic/DangoManager");
 class RacingBetsBulletScreenItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.$01 = void 0, this.W01 = !1
+        super(...arguments), this.$01 = void 0, this.W01 = !1, this.OccupiedTracks = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -37,7 +37,8 @@ class RacingBetsBulletScreenItem extends UiPanelBase_1.UiPanelBase {
         return 1 === this.$01.Type && (e = this.GetTexture(2).GetHeight()), this.W01 ? (t = this.GetUiSizeControlByOther(3), e + t.AdditionalHeight) : e
     }
     MoveLeft(e) {
-        this.GetRootItem().SetAnchorOffsetX(this.GetRootItem().GetAnchorOffsetX() - e)
+        var t = this.GetRootItem();
+        t.SetAnchorOffsetX(t.GetAnchorOffsetX() - e)
     }
 }
 exports.RacingBetsBulletScreenItem = RacingBetsBulletScreenItem;

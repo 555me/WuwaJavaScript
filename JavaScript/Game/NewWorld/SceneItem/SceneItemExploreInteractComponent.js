@@ -142,7 +142,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         return t.Type === IComponent_1.EExploreSkillInteractType.QuantumDiffusion && t.NeedFollowShooter && (this.Ybm = (0, CustomConditionDefine_1.createConditionListener)(0, this.Jbm)), !0
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(215), this.EIe = this.Entity.GetComponent(0), this.Oln = this.Entity.GetComponent(141), this.Lie = this.Entity.GetComponent(209), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.Lo.Option.Type !== IComponent_1.EExploreSkillInteractType.PullStatue && this.Disable("非拉取雕像类型不用tick"), this.Lrl();
+        this.Hte = this.Entity.GetComponent(217), this.EIe = this.Entity.GetComponent(0), this.Oln = this.Entity.GetComponent(143), this.Lie = this.Entity.GetComponent(211), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.Lo.Option.Type !== IComponent_1.EExploreSkillInteractType.PullStatue && this.Disable("非拉取雕像类型不用tick"), this.Lrl();
         var t = this.EIe?.GetBaseInfo();
         switch (this.Hfn = t?.OnlineInteractType, this.Lo.Option.Type) {
             case IComponent_1.EExploreSkillInteractType.PullGiant:
@@ -152,10 +152,10 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
             case IComponent_1.EExploreSkillInteractType.LonelyDollPollutant:
             case IComponent_1.EExploreSkillInteractType.QuantumDiffusion:
             case IComponent_1.EExploreSkillInteractType.Custom:
-                this.vtn = this.Entity.GetComponent(91), this.vtn?.Valid && this.vtn.AddOnPlayerOverlapCallback(this.eln);
+                this.vtn = this.Entity.GetComponent(93), this.vtn?.Valid && this.vtn.AddOnPlayerOverlapCallback(this.eln);
                 break;
             case IComponent_1.EExploreSkillInteractType.PullStatue:
-                this.Gce = this.Entity.GetComponent(139)
+                this.Gce = this.Entity.GetComponent(141)
         }
         return this.p4l(), !0
     }
@@ -227,7 +227,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
     }
     Val() {
         var t;
-        this.Lo && this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.PullStatue && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.Option.StatueInteractPointId)) && t.Entity ? (this.Oal = t.Entity.GetComponent(161), (this.Oal.AttachParent = this).eJl()) : (this.Gal = this.Lo.Option.StatueInteractPointId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe)))
+        this.Lo && this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.PullStatue && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.Option.StatueInteractPointId)) && t.Entity ? (this.Oal = t.Entity.GetComponent(163), (this.Oal.AttachParent = this).eJl()) : (this.Gal = this.Lo.Option.StatueInteractPointId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe)))
     }
     eJl() {
         if (this.Oal && this.Lo && this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.PullStatue) {
@@ -347,7 +347,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
                 var n = this.Bi_.HitResult.Actors.Get(t);
                 if (void 0 !== n) {
                     let t = void 0;
-                    n = (t = (UE.KuroStaticLibrary.IsImplementInterface(n.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(n))?.Entity?.GetComponent(294);
+                    n = (t = (UE.KuroStaticLibrary.IsImplementInterface(n.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(n))?.Entity?.GetComponent(296);
                     if (!t || !n) return !0
                 }
             }
@@ -371,11 +371,11 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         if (void 0 === this.AttachParent || this.AttachParent.IsMoving) return !1;
         if (this.Oln?.IsLocked) return !1;
         if (this.Lie?.HasTag(-709838471)) return !1;
-        var t = this.AttachParent.Entity.GetComponent(141);
+        var t = this.AttachParent.Entity.GetComponent(143);
         if (void 0 === t || t.IsLocked) return !1;
-        t = this.AttachParent.Entity.GetComponent(209);
+        t = this.AttachParent.Entity.GetComponent(211);
         if (void 0 === t || t.HasTag(-709838471)) return !1;
-        t = this.AttachParent.Entity.GetComponent(215);
+        t = this.AttachParent.Entity.GetComponent(217);
         if (void 0 === t) return !1;
         var e = this.AttachParent.MatchRoleOption;
         if (e && 0 < e?.length && !SceneTeamController_1.SceneTeamController.IsMatchRoleOption(e)) return !1;
@@ -389,9 +389,9 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         n.SubtractionEqual(i), n.Z = 0, n.Normalize();
         let o = MathUtils_1.MathUtils.MaxFloat;
         for (const _ of this.DKo) {
-            var r = _.Entity?.GetComponent(294);
+            var r = _.Entity?.GetComponent(296);
             if (void 0 !== r && (!r.EntityInSocket && r.TryMatch(this.AttachParent.Entity))) {
-                var s = _.Entity?.GetComponent(215);
+                var s = _.Entity?.GetComponent(217);
                 if (void 0 !== s) {
                     var a = Vector_1.Vector.Create(s.ActorLocationProxy),
                         a = (a.SubtractionEqual(i), a.Z = 0, a.Normalize(), Vector_1.Vector.DotProduct(n, a)),
@@ -407,5 +407,5 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         this.Xbm = !1, this.zbm(0)
     }
 };
-SceneItemExploreInteractComponent.StatueTraceDebug = !1, SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(161)], SceneItemExploreInteractComponent), exports.SceneItemExploreInteractComponent = SceneItemExploreInteractComponent;
+SceneItemExploreInteractComponent.StatueTraceDebug = !1, SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(163)], SceneItemExploreInteractComponent), exports.SceneItemExploreInteractComponent = SceneItemExploreInteractComponent;
 //# sourceMappingURL=SceneItemExploreInteractComponent.js.map

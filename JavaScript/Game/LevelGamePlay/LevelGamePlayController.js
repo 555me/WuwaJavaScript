@@ -22,10 +22,10 @@ const UE = require("ue"),
     SHOW_FAKE_ERROR_CODE_TIPS_INTERVAL = 1e3;
 class LevelGamePlayController extends ControllerBase_1.ControllerBase {
     static HandleScanResponse(e, t = 0) {
-        return !(!e || !UE.KuroStaticLibrary.IsImplementInterface(e.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) || (e = e, !(e = EntitySystem_1.EntitySystem.Get(e.GetEntityId()))) || (e.GetComponent(88)?.StartProcess(t), e.GetComponent(75)?.ShowScanEffect(), 0))
+        return !(!e || !UE.KuroStaticLibrary.IsImplementInterface(e.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) || (e = e, !(e = EntitySystem_1.EntitySystem.Get(e.GetEntityId()))) || (e.GetComponent(90)?.StartProcess(t), e.GetComponent(77)?.ShowScanEffect(), 0))
     }
     static HandleScanEntityResponse(e, t = 0) {
-        e.GetComponent(88)?.StartProcess(t), e.GetComponent(75)?.ShowScanEffect()
+        e.GetComponent(90)?.StartProcess(t), e.GetComponent(77)?.ShowScanEffect()
     }
     static HandleClearAllScanEffect() {}
     static MultiplayerLimitTypeCheck(e, t = !0) {
@@ -46,33 +46,33 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
         Time_1.Time.Now - this.lUe < SHOW_FAKE_ERROR_CODE_TIPS_INTERVAL || (this.lUe = Time_1.Time.Now, e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [e]))
     }
     static OnInit() {
-        return Net_1.Net.Register(21356, LevelGamePlayController._Ue), Net_1.Net.Register(17934, LevelGamePlayController.uUe), Net_1.Net.Register(16834, LevelGamePlayController.cUe), Net_1.Net.Register(29486, LevelGamePlayController.dUe), Net_1.Net.Register(19903, LevelGamePlayController.OnEnableNearbyTrackingNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), this.fUe = new Map, !0
+        return Net_1.Net.Register(20813, LevelGamePlayController._Ue), Net_1.Net.Register(27438, LevelGamePlayController.uUe), Net_1.Net.Register(24502, LevelGamePlayController.cUe), Net_1.Net.Register(23286, LevelGamePlayController.dUe), Net_1.Net.Register(27951, LevelGamePlayController.OnEnableNearbyTrackingNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), this.fUe = new Map, !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(21356), Net_1.Net.UnRegister(17934), Net_1.Net.UnRegister(16834), Net_1.Net.UnRegister(29486), Net_1.Net.UnRegister(19903), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), !(this.fUe = void 0)
+        return Net_1.Net.UnRegister(20813), Net_1.Net.UnRegister(27438), Net_1.Net.UnRegister(24502), Net_1.Net.UnRegister(23286), Net_1.Net.UnRegister(27951), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), !(this.fUe = void 0)
     }
     static ThrowDamageChangeRequest(e, t) {
         var a = Protocol_1.Aki.Protocol.Dms.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), a.I5n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(26074, a, e => {
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), a.I5n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(26427, a, e => {
             switch (e.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrThrowDamageEntityNotExit:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrThrowDamageReqEntityIsAlreadyDead:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24183)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29181)
             }
         })
     }
     static ManipulatableBeCastOrDrop2Server(e, t) {
         var a = Protocol_1.Aki.Protocol.Uds.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), a.vul = t, Net_1.Net.Call(22710, a, e => {
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), a.vul = t, Net_1.Net.Call(21309, a, e => {
             switch (e.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBeControlledEntityNotExist:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24183)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29181)
             }
         })
     }
@@ -80,62 +80,62 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
         if (this.fUe?.get(e)) return !1;
         this.fUe.set(e, !0);
         var t = Protocol_1.Aki.Protocol.wms.create(),
-            a = (t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), await Net_1.Net.CallAsync(25271, t));
+            a = (t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), await Net_1.Net.CallAsync(15598, t));
         if (this.fUe.delete(e), !a) return !1;
         switch (a.Q4n) {
             case Protocol_1.Aki.Protocol.Q4n.KRs:
             case Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange:
                 break;
             default:
-                return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 15572), !1
+                return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 20676), !1
         }
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenTreasureBox, e), !0
     }
     static ElevatorStateChangeRequest(e, t, a, r) {
         var o = Protocol_1.Aki.Protocol.WZn.create();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.L5n = t, o.Y4n = a, Net_1.Net.Call(28367, o, e => {
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.L5n = t, o.Y4n = a, Net_1.Net.Call(24808, o, e => {
             if (r(), e) switch (e.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrElevatorLocked:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29522)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22485)
             }
         })
     }
     static OnManipulatableItemExitAreaInternal(e, t, a = 0) {
         var r, o, l, n = e instanceof EntityHandle_1.EntityHandle ? e.Entity : e;
-        e && n ? (o = n.GetComponent(215), l = n.GetComponent(169), (r = n.GetComponent(167)) || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "[Manipulate] 重置控物对象实体时找不到对应的控物组件"), o && l && l.HasMoveAuthority() && (r?.ResetItemLocationAndRotation(a, !0), o = n.GetComponent(177)) && o.StopTimerOnResetPos(), r && r.ControlledByLocalPlayer() && (l = t ?? "ResetPositionTip", ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(l), a = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity) && (n = a.GetComponent(70)) && e.Id === n.GetHoldingEntity()?.Id && n.StopManipulate()) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "[Manipulate] 重置控物对象实体时找不到对应的Entity")
+        e && n ? (o = n.GetComponent(217), l = n.GetComponent(171), (r = n.GetComponent(169)) || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "[Manipulate] 重置控物对象实体时找不到对应的控物组件"), o && l && l.HasMoveAuthority() && (r?.ResetItemLocationAndRotation(a, !0), o = n.GetComponent(179)) && o.StopTimerOnResetPos(), r && r.ControlledByLocalPlayer() && (l = t ?? "ResetPositionTip", ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(l), a = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity) && (n = a.GetComponent(72)) && e.Id === n.GetHoldingEntity()?.Id && n.StopManipulate()) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "[Manipulate] 重置控物对象实体时找不到对应的Entity")
     }
     static EntityFollowTrackRequest(e, t) {
         var a = Protocol_1.Aki.Protocol.Nds.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(21982, a, t)
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(17222, a, t)
     }
     static EntityBuffProducerRequest(e, t) {
         var a = Protocol_1.Aki.Protocol._es.create();
-        a.D5n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(22714, a, t)
+        a.D5n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(23192, a, t)
     }
     static ShootTargetHitGearStateChangeRequest(e, t, a, r, o) {
         var l = Protocol_1.Aki.Protocol.Lms.create();
-        l.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), l.yX_ = t, l.Mjn = a, r && (l.Ced = r), Net_1.Net.Call(22233, l, o)
+        l.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), l.yX_ = t, l.Mjn = a, r && (l.Ced = r), Net_1.Net.Call(17517, l, o)
     }
     static OnEnableNearbyTrackingNotify(t) {
         for (const e of t.PSs) {
             const a = MathUtils_1.MathUtils.LongToNumber(e);
             WaitEntityTask_1.WaitEntityTask.Create("LevelGamePlayController.OnEnableNearbyTrackingNotify", a, e => {
-                e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a)) && (e = e.Entity.GetComponent(171)) && (e.EnableTracking = t.yIs)
+                e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a)) && (e = e.Entity.GetComponent(173)) && (e.EnableTracking = t.yIs)
             }, 6e4, !0, !0)
         }
     }
     static EntityAdsorbRequest(e, t) {
         var a = Protocol_1.Aki.Protocol.Fes.create();
-        a.F4n = e, Net_1.Net.Call(29137, a, t)
+        a.F4n = e, Net_1.Net.Call(28539, a, t)
     }
     static RequestChairSit(e, t, a) {
         var r = Protocol_1.Aki.Protocol.rms.create(),
             e = (r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.U5n = t, Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(0).GetCreatureDataId());
-        e && (r.R5n = CombatMessage_1.CombatNet.CreateCombatCommon(e)), r.x5n = a, Net_1.Net.Call(27739, r, e => {
-            (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(29))?.OnResponseSit(t, e.Q4n)
+        e && (r.R5n = CombatMessage_1.CombatNet.CreateCombatCommon(e)), r.x5n = a, Net_1.Net.Call(20736, r, e => {
+            (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(31))?.OnResponseSit(t, e.Q4n)
         })
     }
     static ClientAddTagToTarget(e, t) {
@@ -173,12 +173,12 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
 }, LevelGamePlayController._Ue = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.s5n),
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-    t && (t.Entity.GetComponent(0).UpdateEntityCommonTags(e.aSs), t.Entity.GetComponent(209).SyncTagsFromServer(e.aSs))
+    t && (t.Entity.GetComponent(0).UpdateEntityCommonTags(e.aSs), t.Entity.GetComponent(211).SyncTagsFromServer(e.aSs))
 }, LevelGamePlayController.dUe = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
     if (t) {
-        var a = t.Entity.GetComponent(150);
+        var a = t.Entity.GetComponent(152);
         if (a) switch (e.Pmu?.h5n) {
             case Protocol_1.Aki.Protocol.Gmu.dm1:
                 var r = e.Pmu.Umu;

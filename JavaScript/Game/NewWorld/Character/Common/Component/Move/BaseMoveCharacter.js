@@ -41,7 +41,7 @@ class BaseMoveCharacter {
         }, this.PushMoveInfo = () => {
             var t = Protocol_1.Aki.Protocol.ecs.create(),
                 i = Protocol_1.Aki.Protocol.Zks.create();
-            i.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), i.P5n = this.Hte.ActorLocationProxy, i.g8n = void 0, t.iVn = [i], Net_1.Net.Send(24289, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
+            i.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), i.P5n = this.Hte.ActorLocationProxy, i.g8n = void 0, t.iVn = [i], Net_1.Net.Send(25287, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
         }, this.xsa = (t, i) => {
             var e;
             this.MJo.TargetPoint && (e = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(i).has(e) && this.rJo.SetMoveState(e)
@@ -51,7 +51,7 @@ class BaseMoveCharacter {
         return this.MJo.TargetPoint.Position
     }
     Init(t) {
-        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(111), this.wDe = this.Hte.CreatureData.GetPbDataId(), this.fJo = [], this.Ero = !1, this.MJo.Init(this.Hte), this.EJo.Init(this.Jh), EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa) || EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa)
+        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(113), this.wDe = this.Hte.CreatureData.GetPbDataId(), this.fJo = [], this.Ero = !1, this.MJo.Init(this.Hte), this.EJo.Init(this.Jh), EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa) || EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa)
     }
     UpdateMove(t) {
         this.IsRunning && (this.MJo.TargetPoint ? (this.mie += t, 1 < this.mie && (this.mie = 0, this.yJo()), GlobalData_1.GlobalData.IsPlayInEditor && MoveToLocationController_1.MoveToLocationController.DebugDraw && this.IJo(), this.Dlh(t)) : this.MoveEnd(2))
@@ -143,13 +143,13 @@ class BaseMoveCharacter {
         this.JLe?.NoAsyncPoint || ((t = WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.Hte.Entity.Id)) === Protocol_1.Aki.Protocol.kks.Proto_Npc && this.wJo(), t === Protocol_1.Aki.Protocol.kks.Proto_Monster && this.BJo())
     }
     BJo() {
-        var t = this.Hte.Entity.GetComponent(73),
+        var t = this.Hte.Entity.GetComponent(75),
             i = t.GetCurrentMoveSample(),
             e = (i.P5n = this.Hte.ActorLocationProxy, t.PendingMoveInfos.push(i), Protocol_1.Aki.Protocol.Yus.create());
-        e.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(t.CollectPendingMoveInfos()), Net_1.Net.Send(29475, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+        e.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(t.CollectPendingMoveInfos()), Net_1.Net.Send(29957, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
             scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
             instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-            msg_id: 29475,
+            msg_id: 29957,
             immediately: !0,
             sub_count: e.WRs.length,
             is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
@@ -160,17 +160,17 @@ class BaseMoveCharacter {
     wJo() {
         var t = Protocol_1.Aki.Protocol.Zks.create(),
             i = (t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), t.P5n = this.Hte.ActorLocationProxy, t.g8n = this.Hte.ActorRotationProxy, Protocol_1.Aki.Protocol.ecs.create());
-        i.iVn = [t], Net_1.Net.Send(24289, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.wDe], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
+        i.iVn = [t], Net_1.Net.Send(25287, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.wDe], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
     }
     yJo() {
         var t, i;
-        this.MJo.TargetPoint && (i = this.Jh.GetComponent(48)) && (t = this.MJo.TargetPoint.MoveSpeed, this.sJo ? (this.Hte?.Actor.KuroSetMovementMode({
+        this.MJo.TargetPoint && (i = this.Jh.GetComponent(50)) && (t = this.MJo.TargetPoint.MoveSpeed, this.sJo ? (this.Hte?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[BaseMoveCharacter.UpdateMoveStateAndSpeed]"
-        }), t && i.SetMaxSpeed(t)) : (t && i.SetMaxSpeed(t), (i = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState).has(i) && (i === CharacterUnifiedStateTypes_1.ECharMoveState.Walk || i === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? this.Iac(i) : i === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.Hte?.IsRoleAndCtrlByMe && this.Jh?.GetComponent(186)?.SprintPress(), this.rJo.SetMoveState(i))))
+        }), t && i.SetMaxSpeed(t)) : (t && i.SetMaxSpeed(t), (i = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState).has(i) && (i === CharacterUnifiedStateTypes_1.ECharMoveState.Walk || i === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? this.Iac(i) : i === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.Hte?.IsRoleAndCtrlByMe && this.Jh?.GetComponent(188)?.SprintPress(), this.rJo.SetMoveState(i))))
     }
     Iac(t) {
-        this.Hte?.IsRoleAndCtrlByMe && (0, RegisterComponent_1.isComponentInstance)(this.rJo, 186) && (this.rJo.MarkWalkOrRun(t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, !1), this.Eac = t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk)
+        this.Hte?.IsRoleAndCtrlByMe && (0, RegisterComponent_1.isComponentInstance)(this.rJo, 188) && (this.rJo.MarkWalkOrRun(t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, !1), this.Eac = t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk)
     }
     bJo(t) {
         if (t && this.rJo?.Valid) switch (t) {

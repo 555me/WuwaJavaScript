@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.NormalWorldMotorInputData = void 0;
-const ModelManager_1 = require("../../Manager/ModelManager"),
+const Info_1 = require("../../../Core/Common/Info"),
+    ModelManager_1 = require("../../Manager/ModelManager"),
     InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine"),
     InputEnums_1 = require("../InputEnums"),
     BattleInputData_1 = require("./BattleInputData");
@@ -25,6 +26,7 @@ class NormalWorldMotorInputData extends BattleInputData_1.BattleInputData {
             [InputMappingsDefine_1.axisMappings.Turn, InputEnums_1.EInputAxis.Turn],
             [InputMappingsDefine_1.axisMappings.MotorMoveForward, InputEnums_1.EInputAxis.MoveForward],
             [InputMappingsDefine_1.axisMappings.MotorMoveRight, InputEnums_1.EInputAxis.MoveRight],
+            [InputMappingsDefine_1.axisMappings.MotorSoarMoveForward, InputEnums_1.EInputAxis.MoveForward],
             [InputMappingsDefine_1.axisMappings.Zoom, InputEnums_1.EInputAxis.Zoom],
             [InputMappingsDefine_1.axisMappings.WheelAxis, InputEnums_1.EInputAxis.WheelAxis]
         ])
@@ -37,6 +39,13 @@ class NormalWorldMotorInputData extends BattleInputData_1.BattleInputData {
     }
     OnCheckActionInAllowFightActionNameList(n, p) {
         return n === InputMappingsDefine_1.actionMappings.载具辅助机攻击 ? ModelManager_1.ModelManager.SkillButtonUiModel.GetGamepadDataByType(1)?.ShootEnable : super.OnCheckActionInAllowFightActionNameList(n, p)
+    }
+    OnCheckAxisInAllowFightAxisNameList(n, p) {
+        if (Info_1.Info.IsInGamepad()) {
+            if (n === InputMappingsDefine_1.axisMappings.MotorMoveForward) return !ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsMotorSoaring;
+            if (n === InputMappingsDefine_1.axisMappings.MotorSoarMoveForward) return ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsMotorSoaring
+        }
+        return super.OnCheckAxisInAllowFightAxisNameList(n, p)
     }
 }
 exports.NormalWorldMotorInputData = NormalWorldMotorInputData;

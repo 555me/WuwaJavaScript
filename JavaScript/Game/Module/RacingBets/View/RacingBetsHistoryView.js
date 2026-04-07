@@ -81,8 +81,8 @@ class RacingBetsHistoryItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Kxc = e, this.Xqe()
     }
     Xqe() {
-        var e, t, i;
-        this.Kxc && (e = this.Kxc.IsLegMatchFinished(), t = this.Kxc.BetDangoId, i = (t = ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(t))?.Icon ?? "", this.SetTextureByPath(i, this.GetTexture(2)), this.GetText(3).ShowTextNew("" + t?.Name), this.GetText(0).SetText(TimeUtil_1.TimeUtil.DateFormat6String(this.Kxc.MatchStartTime)), this.GetText(1).ShowTextNew(this.Kxc.Name), e ? (this.GetText(4).SetText("" + this.Kxc.GetBetDangoRank()), this.GetText(5).SetText("" + this.Kxc.OddsReward)) : (this.GetText(4).SetText("-"), this.GetText(5).SetText("-")), this.GetButton(6).RootUIComp.SetUIActive(e))
+        var e, t, i, s;
+        this.Kxc && (e = this.Kxc.IsLegMatchFinished(), (t = 0 !== (i = this.Kxc.BetDangoId)) ? (s = (i = ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(i))?.Icon ?? "", this.SetTextureByPath(s, this.GetTexture(2)), this.GetTexture(2)?.SetUIActive(!0), this.GetText(3).ShowTextNew("" + i?.Name)) : (this.GetTexture(2)?.SetUIActive(!1), this.GetText(3).SetText("-")), this.GetText(0).SetText(TimeUtil_1.TimeUtil.DateFormat6String(this.Kxc.MatchStartTime)), this.GetText(1).ShowTextNew(this.Kxc.Name), e && t ? (this.GetText(4).SetText("" + this.Kxc.GetBetDangoRank()), this.GetText(5).SetText("" + this.Kxc.OddsReward)) : (this.GetText(4).SetText("-"), this.GetText(5).SetText("-")), this.GetButton(6).RootUIComp.SetUIActive(e))
     }
 }
 exports.RacingBetsHistoryItem = RacingBetsHistoryItem;

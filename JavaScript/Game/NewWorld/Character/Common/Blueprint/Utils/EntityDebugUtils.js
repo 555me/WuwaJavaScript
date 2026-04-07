@@ -49,7 +49,7 @@ class EntityDebugUtils {
         var e = t.GetComponent(1),
             n = t.GetComponent(0),
             e = `[${n?.GetPbDataId()??"?"}] ` + (e?.Owner?.GetName() ?? "?");
-        e += ` (${t.GetComponent(128)?.PawnName??n?.GetBaseInfo()?.TidName??"无名字"})`, this.$Ko.Add(e), this.YKo.set(e, t.Id), this.JKo.set(t.Id, e)
+        e += ` (${t.GetComponent(130)?.PawnName??n?.GetBaseInfo()?.TidName??"无名字"})`, this.$Ko.Add(e), this.YKo.set(e, t.Id), this.JKo.set(t.Id, e)
     }
     static GetSelectedEntityId(t) {
         return t && this.YKo && this.YKo.get(t) || 0
@@ -61,7 +61,7 @@ class EntityDebugUtils {
         if (!n) return "无";
         if (!e?.IsInit) return "实体尚未完成Init";
         var r = e.GetComponent(1),
-            i = e.GetComponent(128),
+            i = e.GetComponent(130),
             a = e.GameBudgetManagedToken ? cpp_1.FKuroGameBudgetAllocatorInterface.GetGameBudgetDebugString(e.GameBudgetManagedToken) : "Null",
             o = n.GetOwnerIncId(),
             o = ModelManager_1.ModelManager.CreatureModel?.GetPbDataIdByEntity(ModelManager_1.ModelManager.CreatureModel?.GetEntity(o));
@@ -69,28 +69,28 @@ class EntityDebugUtils {
         s = (s = (s = (s = (s = (s = (s += "\t\t") + "TidName: " + (n.GetBaseInfo()?.TidName ?? "无名字") + "\t\t") + "EntityId: " + t + "\t\t") + "PbDataId: " + n.GetPbDataId() + "\t\t") + "CreatureDataId: " + n.GetCreatureDataId() + "\t\t") + "ModelId: " + n.GetModelId() + "\t\t") + "OwnerPbDataId: " + o + "\t\t", r instanceof SceneItemActorComponent_1.SceneItemActorComponent && (s += "SceneInteractActorState: " + r.GetInteractionMainActor()?.GetCurrentState()), s = (s = (s += "\n\n") + `GameBudgetToken: ${e.GameBudgetManagedToken}
 `) + `GameBudgetInfo:
 ${a} ` + "\n\n";
-        var i = e.GetComponent(141),
+        var i = e.GetComponent(143),
             o = (i && (s = s + (`SceneItemAttributeId:
-` + i.AttributeIdSet) + "\n\n"), s = (s += "EntityTag: \n") + this.GetEntityCommonTagDebugString(t) + "\n\n", e.GetComponent(91)),
+` + i.AttributeIdSet) + "\n\n"), s = (s += "EntityTag: \n") + this.GetEntityCommonTagDebugString(t) + "\n\n", e.GetComponent(93)),
             a = (o && (s = (s = (s = (s = (s = (s += `范围组件内实体(客户端)列表: 
 `) + this.GetInRangeLocalEntityListDebugString(t)) + "\n\n" + `范围组件内Actor(客户端)列表: 
 `) + this.GetInRangeActorListDebugString(t)) + "\n\n" + `范围组件内实体(服务端)列表: 
-`) + this.GetInRangeOnlineEntityListDebugString(t) + "\n\n"), e.GetComponent(132)),
-            i = (a && (s = (s = (s = s + ("进入逻辑范围: " + a.IsInLogicRange) + "\t\t") + "LogicRange: " + a.LogicRange + "\t\t") + "PlayerDistance: " + a.PlayerDist + "\n\n"), e.GetComponent(141)),
-            o = (i && (s = (s = (s += "SceneItem属性:\t\t") + "IsLocked: " + i.IsLocked + "\t\t") + "IsMoving: " + i.IsMoving + "\n\n"), e.GetComponent(167)),
-            t = (o && (s = (s += "SceneItemManipulable属性:\t\t") + "State: " + o.GetState() + "\n\n"), e.GetComponent(210)),
-            a = (t && (s = (s = s + ("启用交互: " + t.DebugInteractOpened) + "\t\t") + "定时器开启: " + t.DebugTimerRunning + "\n\n"), e.GetComponent(112)),
-            i = (a && (s = (s = s + ("启用销毁: " + !!a.DeadActions) + "\t\t") + "耐久: " + n.GetDurabilityValue() + "\n\n"), e.GetComponent(14)),
+`) + this.GetInRangeOnlineEntityListDebugString(t) + "\n\n"), e.GetComponent(134)),
+            i = (a && (s = (s = (s = s + ("进入逻辑范围: " + a.IsInLogicRange) + "\t\t") + "LogicRange: " + a.LogicRange + "\t\t") + "PlayerDistance: " + a.PlayerDist + "\n\n"), e.GetComponent(143)),
+            o = (i && (s = (s = (s += "SceneItem属性:\t\t") + "IsLocked: " + i.IsLocked + "\t\t") + "IsMoving: " + i.IsMoving + "\n\n"), e.GetComponent(169)),
+            t = (o && (s = (s += "SceneItemManipulable属性:\t\t") + "State: " + o.GetState() + "\n\n"), e.GetComponent(212)),
+            a = (t && (s = (s = s + ("启用交互: " + t.DebugInteractOpened) + "\t\t") + "定时器开启: " + t.DebugTimerRunning + "\n\n"), e.GetComponent(114)),
+            i = (a && (s = (s = s + ("启用销毁: " + !!a.DeadActions) + "\t\t") + "耐久: " + n.GetDurabilityValue() + "\n\n"), e.GetComponent(16)),
             a = (i && (o = i.CurrentState(), t = AnimalStateMachineComponent_1.AnimalStateMachineComponent.GetTsState(o), s = s + (`动物状态: ${o}-` + AnimalStateMachineComponent_1.AnimalStateMachineComponent.GetStateName(t)) + "\n\n"), n.GetInitLocation()),
             i = (a && (s = s + `初始位置: [${a.X.toFixed(2)}, ${a.Y.toFixed(2)}, ${a.Z.toFixed(2)}]` + "\n\n"), r?.ActorLocationProxy),
             o = (i && (s = s + `当前位置: [${i.X.toFixed(2)}, ${i.Y.toFixed(2)}, ${i.Z.toFixed(2)}]` + "\n\n"), r?.Owner),
-            n = (o && (t = o?.D_GetVelocity(), s = (s += `Self Velocity: [${t.X.toFixed(2)}, ${t.Y.toFixed(2)}, ${t.Z.toFixed(2)}]`) + this.eQo(o) + "\n\n"), e.GetComponent(139)),
+            n = (o && (t = o?.D_GetVelocity(), s = (s += `Self Velocity: [${t.X.toFixed(2)}, ${t.Y.toFixed(2)}, ${t.Z.toFixed(2)}]`) + this.eQo(o) + "\n\n"), e.GetComponent(141)),
             a = (n && (s = (s += `SceneItemMove信息:
-`) + n.GetDebugString() + "\n\n"), e.GetComponent(311)),
+`) + n.GetDebugString() + "\n\n"), e.GetComponent(313)),
             i = (a && (s = (s += `Ai追逐信息:
-`) + a.GetDebugString() + "\n\n"), e.GetComponent(133)),
+`) + a.GetDebugString() + "\n\n"), e.GetComponent(135)),
             r = (i && (s = (s += `TimeScale信息:
-`) + i.GetDebugString() + "\n\n"), e.GetComponent(338));
+`) + i.GetDebugString() + "\n\n"), e.GetComponent(342));
         return s = r ? (s += `日灵机关信息:
 `) + r.GetDebugString() + "\n\n" : s
     }
@@ -112,28 +112,28 @@ ${a} ` + "\n\n";
         t = EntitySystem_1.EntitySystem.Get(t);
         if (!t) return "无";
         let e = "";
-        var n = t.GetComponent(132),
-            n = (n && (e += n.GetDebugString()), t.GetComponent(130)),
-            n = (n && (e += n.GetDebugString()), e += "\n", t.GetComponent(210));
+        var n = t.GetComponent(134),
+            n = (n && (e += n.GetDebugString()), t.GetComponent(132)),
+            n = (n && (e += n.GetDebugString()), e += "\n", t.GetComponent(212));
         return n && (t = n.GetInteractController()) ? e + t.GetInteractionDebugInfos() : e
     }
     static GetEntityCommonTagDebugString(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
         if (!t) return "无";
-        let e = t.GetComponent(218)?.GetTagDebugStrings()?.trim();
+        let e = t.GetComponent(220)?.GetTagDebugStrings()?.trim();
         return e = e && 0 !== e.length ? e : "无"
     }
     static GetInRangeLocalEntityListDebugString(t) {
         var e = EntitySystem_1.EntitySystem.Get(t);
         if (!e) return "无";
-        t = e.GetComponent(91)?.GetEntitiesInRangeLocal();
+        t = e.GetComponent(93)?.GetEntitiesInRangeLocal();
         let n = "";
         if (t?.size) {
             for (var [, r] of t) {
                 var i = r.Entity?.GetComponent(1),
                     r = r.Entity?.GetComponent(0),
                     i = `[${r?.GetPbDataId()??"?"}] ` + (i?.Owner?.GetName() ?? "?");
-                i += ` (${e.GetComponent(128)?.PawnName??r?.GetBaseInfo()?.TidName??"无名字"})`, n += i + `
+                i += ` (${e.GetComponent(130)?.PawnName??r?.GetBaseInfo()?.TidName??"无名字"})`, n += i + `
 `
             }
             n = n.trimEnd()
@@ -143,14 +143,14 @@ ${a} ` + "\n\n";
     static GetInRangeOnlineEntityListDebugString(t) {
         var e = EntitySystem_1.EntitySystem.Get(t);
         if (!e) return "无";
-        t = e.GetComponent(91)?.GetEntitiesInRangeOnline();
+        t = e.GetComponent(93)?.GetEntitiesInRangeOnline();
         let n = "";
         if (t?.size) {
             for (var [, r] of t) {
                 var i = r.Entity?.GetComponent(1),
                     r = r.Entity?.GetComponent(0),
                     i = `[${r?.GetPbDataId()??"?"}] ` + (i?.Owner?.GetName() ?? "?");
-                i += ` (${e.GetComponent(128)?.PawnName??r?.GetBaseInfo()?.TidName??"无名字"})`, n += i + `
+                i += ` (${e.GetComponent(130)?.PawnName??r?.GetBaseInfo()?.TidName??"无名字"})`, n += i + `
 `
             }
             n = n.trimEnd()
@@ -160,7 +160,7 @@ ${a} ` + "\n\n";
     static GetInRangeActorListDebugString(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
         if (!t) return "无";
-        t = t.GetComponent(91)?.GetActorsInRangeLocal();
+        t = t.GetComponent(93)?.GetActorsInRangeLocal();
         let e = "";
         if (t?.size) {
             for (const n of t) n?.IsValid() && (e += UE.KismetSystemLibrary.GetDisplayName(n) + `
@@ -185,11 +185,11 @@ ${a} ` + "\n\n";
     }
     static GetEntityTimeScale(t) {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        return (t = t && t.GetComponent(133)) ? t.CurrentTimeScale : -1
+        return (t = t && t.GetComponent(135)) ? t.CurrentTimeScale : -1
     }
     static SetEntityTimeScale(t, e) {
         var n, r = EntitySystem_1.EntitySystem.Get(t);
-        r && (r = r.GetComponent(133)) && (void 0 !== (n = this.Hs1.get(t)) && (r.RemoveTimeScale(n), this.Hs1.delete(t)), n = r.SetTimeScale(1 / 0, e, void 0, 1 / 0, 0), this.Hs1.set(t, n))
+        r && (r = r.GetComponent(135)) && (void 0 !== (n = this.Hs1.get(t)) && (r.RemoveTimeScale(n), this.Hs1.delete(t)), n = r.SetTimeScale(1 / 0, e, void 0, 1 / 0, 0), this.Hs1.set(t, n))
     }
 }(exports.EntityDebugUtils = EntityDebugUtils).Hs1 = new Map;
 //# sourceMappingURL=EntityDebugUtils.js.map

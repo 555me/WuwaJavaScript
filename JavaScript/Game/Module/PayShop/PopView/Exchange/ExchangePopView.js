@@ -25,30 +25,30 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.i4i = void 0, this.Goods = void 0, this.o4i = !0, this.r4i = void 0, this.ResellTimerId = void 0, this.n4i = 0, this.WGe = void 0, this.bAt = () => {
             this.CloseMe()
         }, this.qAt = () => {
-            var t, e = this.Goods.GetGoodsData();
-            this.IsEnoughMoney() ? (t = this.OpenParam).CheckIfCanBuy && !t.CheckIfCanBuy() || ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopBuy(e.Id, this.s4i) : (t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.Price.Id), e = new LguiUtil_1.TableTextArgNew(t.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", e))
+            var t, i = this.Goods.GetGoodsData();
+            this.IsEnoughMoney() ? (t = this.OpenParam).CheckIfCanBuy && !t.CheckIfCanBuy() || ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopBuy(i.Id, this.s4i) : (t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.Price.Id), i = new LguiUtil_1.TableTextArgNew(t.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", i))
         }, this.R3i = () => {
             this.Og()
         }, this.KGe = t => {
-            var e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("BugCount");
-            return new LguiUtil_1.TableTextArgNew(e, t)
+            var i = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("BugCount");
+            return new LguiUtil_1.TableTextArgNew(i, t)
         }, this.QGe = t => {
             this.SetPrice()
         }, this.Pgi = () => {
             this.CloseMe()
         }, this.SetEndTime = () => {
-            var t, e = this.Goods.GetCountDownData();
-            0 !== e[2] && (t = this.Goods.GetCountDownData()[1], this.GetText(14).SetUIActive(3 === e[0]), 3 === e[0] ? this.GetText(14).ShowTextNew("DownShopItem") : 2 === e[0] ? this.GetText(14).ShowTextNew("ReUpShopItem") : 1 === e[0] && this.GetText(14).ShowTextNew("DiscountItem"), t) ? (this.GetItem(15).SetUIActive(!0), this.o4i = !0, e = this.GetText(1), "string" == typeof t ? e.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(e, t.TextId, t.TimeValue)) : (this.GetItem(15).SetUIActive(!1), this.o4i = !1)
+            var t, i = this.Goods.GetCountDownData();
+            0 !== i[2] && (t = this.Goods.GetCountDownData()[1], this.GetText(14).SetUIActive(3 === i[0]), 3 === i[0] ? this.GetText(14).ShowTextNew("DownShopItem") : 2 === i[0] ? this.GetText(14).ShowTextNew("ReUpShopItem") : 1 === i[0] && this.GetText(14).ShowTextNew("DiscountItem"), t) ? (this.GetItem(15).SetUIActive(!0), this.o4i = !0, i = this.GetText(1), "string" == typeof t ? i.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(i, t.TextId, t.TimeValue)) : (this.GetItem(15).SetUIActive(!1), this.o4i = !1)
         }, this.P3i = () => {
             this.RemoveResellTimer();
             var t = this.Goods.GetExchangePopViewResellText();
-            if (this.Goods.GetIfNeedExtraLimitText())(i = this.Goods.GetExtraLimitText()) && (this.GetItem(11).SetUIActive(!0), this.GetText(12).ShowTextNew(i));
+            if (this.Goods.GetIfNeedExtraLimitText())(e = this.Goods.GetExtraLimitText()) && (this.GetItem(11).SetUIActive(!0), this.GetText(12).ShowTextNew(e));
             else if (this.Goods.GetPriceData().Enough) {
-                var e, i = this.Goods.GetCountDownData();
-                if (2 !== i[0])
-                    if (!this.Goods.GetPriceData().Enough) return this.GetItem(11).SetUIActive(!0), e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.Goods.GetPriceData().CurrencyId), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name), void LguiUtil_1.LguiUtil.SetLocalText(this.GetText(12), "CurrencyNotEnough", e);
-                i[1] ? (StringUtils_1.StringUtils.IsEmpty(t) ? this.GetItem(11).SetUIActive(!1) : (this.GetItem(11).SetUIActive(!0), this.GetText(12).ShowTextNew(t)), 0 < i[2] && (this.ResellTimerId = TimerSystem_1.RealTimeTimerSystem.Delay(this.P3i, i[2] * CommonDefine_1.MILLIONSECOND_PER_SECOND))) : (this.GetItem(11).SetUIActive(!1), this.GetText(12).SetUIActive(!1))
-            } else this.GetItem(11).SetUIActive(!0), StringUtils_1.StringUtils.IsEmpty(t) ? (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Goods.GetPriceData().CurrencyId), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(12), "CurrencyNotEnough", i)) : this.GetText(12).ShowTextNew(t)
+                var i, e = this.Goods.GetCountDownData();
+                if (2 !== e[0])
+                    if (!this.Goods.GetPriceData().Enough) return this.GetItem(11).SetUIActive(!0), i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.Goods.GetPriceData().CurrencyId), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), void LguiUtil_1.LguiUtil.SetLocalText(this.GetText(12), "CurrencyNotEnough", i);
+                e[1] ? (StringUtils_1.StringUtils.IsEmpty(t) ? this.GetItem(11).SetUIActive(!1) : (this.GetItem(11).SetUIActive(!0), this.GetText(12).ShowTextNew(t)), 0 < e[2] && (this.ResellTimerId = TimerSystem_1.RealTimeTimerSystem.Delay(this.P3i, e[2] * CommonDefine_1.MILLIONSECOND_PER_SECOND))) : (this.GetItem(11).SetUIActive(!1), this.GetText(12).SetUIActive(!1))
+            } else this.GetItem(11).SetUIActive(!0), StringUtils_1.StringUtils.IsEmpty(t) ? (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Goods.GetPriceData().CurrencyId), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(12), "CurrencyNotEnough", e)) : this.GetText(12).ShowTextNew(t)
         }
     }
     get s4i() {
@@ -84,10 +84,10 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
     }
     async OnCreateAsync() {
         var t = this.OpenParam;
-        const e = new CustomPromise_1.CustomPromise;
+        const i = new CustomPromise_1.CustomPromise;
         LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(t.ShopItemResource, void 0, t => {
-            this.i4i = new PayShopItem_1.PayShopItem, this.i4i.CreateThenShowByActor(t), e.SetResult(!0)
-        }), await e.Promise
+            this.i4i = new PayShopItem_1.PayShopItem, this.i4i.CreateThenShowByActor(t), i.SetResult(!0)
+        }), await i.Promise
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.bAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i)
@@ -112,43 +112,43 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
     }
     Og() {
         var t = this.GetItem(2);
-        this.i4i.GetOriginalItem().SetUIParent(t), this.i4i.HideExchangePopViewElement(), this.i4i.Refresh(this.Goods, !1, 0), this.SetEndTime(), this.SetInteractionGroup(), this.SetNameAndDescribe(), this.P3i(), this.K3i(), this.h4i()
+        this.i4i.GetOriginalItem().SetUIParent(t), this.i4i.HideExchangePopViewElement(), this.Goods.GetGoodsData().HasOnceBuyLimit() && this.i4i.SetNeedShowOnceBuyLimit(!0), this.i4i.Refresh(this.Goods, !1, 0), this.SetEndTime(), this.SetInteractionGroup(), this.SetNameAndDescribe(), this.P3i(), this.K3i(), this.h4i()
     }
     async ITt() {
         var t = [this.Goods.GetPriceData().CurrencyId],
-            e = this.ChildPopView.PopItem,
-            t = (await e.SetCurrencyItemList(t), e.GetCurrencyComponent().GetCurrencyItemList()[0]);
+            i = this.ChildPopView.PopItem,
+            t = (await i.SetCurrencyItemList(t), i.GetCurrencyComponent().GetCurrencyItemList()[0]);
         t.SetBeforeButtonFunction(this.Pgi), t.SetToPayShopFunction()
     }
     OnBeforeDestroy() {
         this.WGe.Destroy(), this.i4i.Destroy(), this.RemoveResellTimer()
     }
     SetMaxCanBuyCount() {
-        var t, e, i = this.OpenParam;
-        i.GetMaxBuyCount ? this.n4i = i.GetMaxBuyCount() : (e = (i = this.Goods.GetGoodsData()).Price.Id, e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e), e = Math.trunc(e / i.GetNowPrice()), i.HasBuyLimit() ? this.n4i = Math.min(i.GetRemainingCount(), e) : this.n4i = e, e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ItemId), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(i.ItemId), e && 1 === t && e.ShowTypes.includes(30) && (this.n4i = 1), e.ShowTypes.includes(30) && (t = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(i.ItemId), e = ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(t[0]), this.n4i = this.n4i > (e = 0 === e ? 1 : e) ? e : this.n4i))
+        var t, i, e = this.OpenParam;
+        e.GetMaxBuyCount ? this.n4i = e.GetMaxBuyCount() : (i = (e = this.Goods.GetGoodsData()).Price.Id, i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i), i = Math.trunc(i / e.GetNowPrice()), e.HasBuyLimit() ? this.n4i = Math.min(e.GetRemainingCount(), i) : this.n4i = i, e.HasOnceBuyLimit() && (this.n4i = Math.min(this.n4i, e.OnceBuyLimit)), i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.ItemId), i && 1 === t && i.ShowTypes.includes(30) && (this.n4i = 1), i.ShowTypes.includes(30) && (t = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(e.ItemId), i = ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(t[0]), this.n4i = this.n4i > (i = 0 === i ? 1 : i) ? i : this.n4i))
     }
     SetInteractionGroup() {
         this.Goods.IsLocked() || this.Goods.IsSoldOut() || !this.Goods.IfCanBuy() || !this.Goods.GetPriceData().Enough ? this.r4i.SetInteractable(!1) : this.r4i.SetInteractable(!0)
     }
     SetPriceIcon() {
         var t = this.Goods.GetGoodsData(),
-            e = this.GetTexture(3),
-            e = (this.SetItemIcon(e, t.Price.Id), this.GetText(4)),
+            i = this.GetTexture(3),
+            i = (this.SetItemIcon(i, t.Price.Id), this.GetText(4)),
             t = this.s4i * t.GetNowPrice();
-        e.SetText(t.toString())
+        i.SetText(t.toString())
     }
     SetPrice() {
         var t = this.Goods.GetGoodsData(),
-            e = this.GetText(4),
+            i = this.GetText(4),
             t = this.s4i * t.GetNowPrice(),
-            i = this.IsEnoughMoney();
-        e.SetChangeColor(!i, e.changeColor), e.SetText(t.toString())
+            e = this.IsEnoughMoney();
+        i.SetChangeColor(!e, i.changeColor), i.SetText(t.toString())
     }
     SetNameAndDescribe() {
         var t = this.Goods.GetGoodsData(),
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.ItemId);
-        let i = "";
-        i = 1 === e ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.ItemId).Introduction : ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId).AttributesDescription, this.GetText(5).ShowTextNew(i)
+            i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.ItemId);
+        let e = "";
+        e = 1 === i ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.ItemId).Introduction : ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId).AttributesDescription, this.GetText(5).ShowTextNew(e)
     }
     IsEnoughMoney() {
         var t = this.Goods.GetGoodsData().GetItemConfig();
@@ -157,8 +157,8 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
             if (this.s4i > t) return !1
         }
         var t = this.Goods.GetGoodsData(),
-            e = t.Price.Id;
-        return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) >= t.GetNowPrice() * this.s4i
+            i = t.Price.Id;
+        return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i) >= t.GetNowPrice() * this.s4i
     }
     h4i() {
         var t = this.Goods.GetBuyLimitText(),
@@ -167,8 +167,8 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
     }
     K3i() {
         var t = this.Goods.GetExchangeViewShopTipsText();
-        let e = void 0;
-        (e = this.o4i ? this.GetText(10) : this.GetText(16)).SetUIActive("" !== t), e.SetText(t), e?.SetColor(UE.Color.FromHex(COLOR))
+        let i = void 0;
+        (i = this.o4i ? this.GetText(10) : this.GetText(16)).SetUIActive("" !== t), i.SetText(t), i?.SetColor(UE.Color.FromHex(COLOR))
     }
     RemoveResellTimer() {
         void 0 !== this.ResellTimerId && (TimerSystem_1.RealTimeTimerSystem.Remove(this.ResellTimerId), this.ResellTimerId = void 0)

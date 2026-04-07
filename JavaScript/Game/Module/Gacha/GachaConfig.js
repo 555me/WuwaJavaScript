@@ -13,6 +13,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     GachaTextureInfoById_1 = require("../../../Core/Define/ConfigQuery/GachaTextureInfoById"),
     GachaViewInfoById_1 = require("../../../Core/Define/ConfigQuery/GachaViewInfoById"),
     GachaViewTypeInfoByType_1 = require("../../../Core/Define/ConfigQuery/GachaViewTypeInfoByType"),
+    GachaWeaponSeqConfigById_1 = require("../../../Core/Define/ConfigQuery/GachaWeaponSeqConfigById"),
     GachaWeaponTransformById_1 = require("../../../Core/Define/ConfigQuery/GachaWeaponTransformById"),
     RoleQualityInfoById_1 = require("../../../Core/Define/ConfigQuery/RoleQualityInfoById"),
     TextById_1 = require("../../../Core/Define/ConfigQuery/TextById"),
@@ -90,6 +91,9 @@ class GachaConfig extends ConfigBase_1.ConfigBase {
     }
     GetGachaSequenceConfigById(e) {
         return GachaSequenceConfigById_1.configGachaSequenceConfigById.GetConfig(e)
+    }
+    GetGachaWeaponSeqConfigById(e) {
+        return GachaWeaponSeqConfigById_1.configGachaWeaponSeqConfigById.GetConfig(e)
     }
     GetGachaWeaponTransformConfig(e) {
         return GachaWeaponTransformById_1.configGachaWeaponTransformById.GetConfig(e)

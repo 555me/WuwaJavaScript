@@ -15,7 +15,7 @@ class TsAnimNotifyStateSetHitPriority extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(t, e) {
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (t.GetEntityNoBlueprint().GetComponent(189).ResetHitPriorityAndGoThrough(), !0)
+        return t instanceof TsBaseCharacter_1.default && (t.GetEntityNoBlueprint().GetComponent(191).ResetHitPriorityAndGoThrough(), !0)
     }
     GetNotifyName() {
         return "（废弃别使用）设置帧状态事件期间碰撞等级"

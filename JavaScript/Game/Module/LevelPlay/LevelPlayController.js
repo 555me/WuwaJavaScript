@@ -46,10 +46,10 @@ const UE = require("ue"),
     };
 class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAssistantBase {
     static OnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(17869, LevelPlayController.Opi), Net_1.Net.Register(22863, LevelPlayController.kpi), Net_1.Net.Register(18180, LevelPlayController.Fpi), Net_1.Net.Register(15400, LevelPlayController.Vpi), Net_1.Net.Register(24086, LevelPlayController.Hpi), Net_1.Net.Register(28102, LevelPlayController.jpi), Net_1.Net.Register(25116, LevelPlayController.oja)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(25844, LevelPlayController.Opi), Net_1.Net.Register(28004, LevelPlayController.kpi), Net_1.Net.Register(27828, LevelPlayController.Fpi), Net_1.Net.Register(29565, LevelPlayController.Vpi), Net_1.Net.Register(21735, LevelPlayController.Hpi), Net_1.Net.Register(16318, LevelPlayController.jpi), Net_1.Net.Register(29133, LevelPlayController.oja)
     }
     static OnUnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(17869), Net_1.Net.UnRegister(22863), Net_1.Net.UnRegister(18180), Net_1.Net.UnRegister(15400), Net_1.Net.UnRegister(24086), Net_1.Net.UnRegister(28102), Net_1.Net.UnRegister(25116)
+        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(25844), Net_1.Net.UnRegister(28004), Net_1.Net.UnRegister(27828), Net_1.Net.UnRegister(29565), Net_1.Net.UnRegister(21735), Net_1.Net.UnRegister(16318), Net_1.Net.UnRegister(29133)
     }
     static OnAddEvents() {
         super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AnyCharGravityDirectChanged, LevelPlayController.M6c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, LevelPlayController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, LevelPlayController.Uku), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, LevelPlayController.nye)
@@ -88,7 +88,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
             }
         }
     }
-    static pNg() {
+    static UNg() {
         const t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
         if (t) {
             var e = ModelManager_1.ModelManager.LevelPlayModel,
@@ -148,7 +148,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
                             g = new ConfirmBoxDefine_1.ConfirmBoxDataNew(64);
                             g.ShowPowerItem = !0, g.IsEscViewTriggerCallBack = !1, g.CanExecuteCloseFunc = e => 2 !== e || ModelManager_1.ModelManager.PowerModel.IsPowerEnough(L), g.SetTextArgs(L.toString());
                             const C = LevelPlayController.pcm(a); - 1 !== C && (g.SetBtnText(0, ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Text_ButtonTextRetry_Text", "")), g.FunctionMap.set(1, () => {
-                                ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntityInteractOption(l, C, e => M.Entity?.GetComponent(210)?.GetInteractController()?.HandleInteractResponse(e.Q4n, e.UIs))
+                                ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntityInteractOption(l, C, e => M.Entity?.GetComponent(212)?.GetInteractController()?.HandleInteractResponse(e.Q4n, e.UIs))
                             })), g.FunctionMap.set(2, () => {
                                 LevelPlayController.Qpi(L) && LevelPlayController.RequestReceiveReward(l, 1, y)
                             }), g.DestroyFunction = () => {
@@ -177,7 +177,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
             F4n: MathUtils_1.MathUtils.NumberToLong(e),
             Cal: r
         });
-        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(15071, e, e => {
+        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(27485, e, e => {
             ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e)) : l.UpdateCanGetReward(!1)
         })
     }
@@ -192,7 +192,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
     static async Dku(e) {
         for (const t of await BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(e)) {
             var r = EntitySystem_1.EntitySystem.Get(t),
-                l = r?.GetComponent(157);
+                l = r?.GetComponent(159);
             r?.Valid && l && l.AfterCapture()
         }
     }
@@ -205,7 +205,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
         if (0 < t.GameplayTags.Num()) {
             e = ActorUtils_1.ActorUtils.GetEntityByActor(e);
             if (!e?.Valid || !e.Entity?.Valid) return;
-            var a = e.Entity.CheckGetComponent(218);
+            var a = e.Entity.CheckGetComponent(220);
             if (!a) return;
             for (let e = 0, r = t.GameplayTags.Num(); e < r; ++e) {
                 var o = t.GameplayTags.Get(e);
@@ -251,7 +251,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
     static Gku(e) {
         var r, l = e.RangeAbsorbPhantom.PlayerActiveFuncRangeEntity,
             l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(l);
-        l?.Valid && l.Entity?.Valid && ((r = l.Entity?.GetComponent(91)) ? r.IsOverlappingPlayer() ? this.kku(e) : EventSystem_1.EventSystem.AddWithTargetUseHoldKey(e, l.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, this.H0n.bind(this, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 72, "范围吸收声骸功能没有正确配置范围实体", ["LevelPlayId", e.Id], ["RangeAbsorbPhantom", e.RangeAbsorbPhantom]))
+        l?.Valid && l.Entity?.Valid && ((r = l.Entity?.GetComponent(93)) ? r.IsOverlappingPlayer() ? this.kku(e) : EventSystem_1.EventSystem.AddWithTargetUseHoldKey(e, l.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, this.H0n.bind(this, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 72, "范围吸收声骸功能没有正确配置范围实体", ["LevelPlayId", e.Id], ["RangeAbsorbPhantom", e.RangeAbsorbPhantom]))
     }
     static Fku(r) {
         if ("NightmareSpawnPoint" === r.LevelPlayType)
@@ -272,7 +272,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
     }
 }
 exports.LevelPlayController = LevelPlayController, (_a = LevelPlayController).OnTick = e => {
-    ModelManager_1.ModelManager.GeneralLogicTreeModel.IsWakeUp && (LevelPlayController.Wpi(), LevelPlayController.pNg(), LevelPlayController.cYt(0)?.Tick(e))
+    ModelManager_1.ModelManager.GeneralLogicTreeModel.IsWakeUp && (LevelPlayController.Wpi(), LevelPlayController.UNg(), LevelPlayController.cYt(0)?.Tick(e))
 }, LevelPlayController.Opi = e => {
     for (const l of e.Dxs) {
         var r = ModelManager_1.ModelManager.LevelPlayModel.SafeCreateLevelPlayInfo(l.s5n);

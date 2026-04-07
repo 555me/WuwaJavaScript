@@ -14,7 +14,7 @@ const LauncherConfigLib_1 = require("../../Define/LauncherConfigLib"),
     HotFixManager_1 = require("./HotFixManager");
 class HotFixDownLoadView extends LaunchComponentsAction_1.LaunchComponentsAction {
     constructor() {
-        super(...arguments), this.HF1 = -1, this.rN1 = void 0, this.ebl = void 0, this.SetFreeSpaceTipsPopActiveCallBack = void 0, this.kqe = (t, e) => {
+        super(...arguments), this.HF1 = -1, this.rN1 = void 0, this.ebl = void 0, this.SetFreeSpaceTipsPopActiveCallBack = void 0, this.SetClearSubPackagePopActiveCallBack = void 0, this.kqe = (t, e) => {
             this.ebl?.SetToggleState(0), this.ebl = e, this.QF1(t)
         }, this.$ct = (t, e) => {
             0 !== t && HotPatchInputDefine_1.axisMappings.手柄右摇杆垂直方向 === e && this.GetUiScrollViewWithScrollBar(12).SetVelocity(t * HotPatchInputDefine_1.SCROLLBAR_INTERVAL)
@@ -23,13 +23,19 @@ class HotFixDownLoadView extends LaunchComponentsAction_1.LaunchComponentsAction
         }
     }
     OnStart() {
-        var t = this.AttachElement(9, HotFixBtnUiItem_1.HotFixBtnUiItem),
-            t = (t.BindClickCallback(() => {
-                LauncherLog_1.LauncherLog.Info("HotFixDownLoadView ClickBtnCallback", ["this.SelectTabIndex", this.HF1]), HotFixManager_1.HotFixManager.ResDownLoadType = this.HF1;
-                var t = Number(ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1)),
-                    e = (HotFixManager_1.HotFixManager.NeedDownLoadByte = t, VideoResUpdate_1.VideoResUpdate.GetFreeSpace());
-                t <= e ? HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack?.() : this.SetFreeSpaceTipsPopActive(!0), this.SetActive(!1)
-            }), t.SetText("Download_DownLoadBtnText"), this.GetLayout(1)),
+        var t = this.AttachElement(8, HotFixBtnUiItem_1.HotFixBtnUiItem);
+        t.BindClickCallback(() => {
+            LauncherLog_1.LauncherLog.Info("HotFixDownLoadView ClickBtnCallback", ["this.SelectTabIndex", this.HF1]), HotFixManager_1.HotFixManager.ResDownLoadType = this.HF1;
+            var t = Number(ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1)),
+                e = (HotFixManager_1.HotFixManager.NeedDownLoadByte = t, VideoResUpdate_1.VideoResUpdate.GetFreeSpace());
+            t <= e ? HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack?.() : this.SetFreeSpaceTipsPopActive(!0), this.SetActive(!1)
+        }), t.SetText("Download_DownLoadBtnText");
+        this.AttachElement(9, HotFixBtnUiItem_1.HotFixBtnUiItem).BindClickCallback(() => {
+            this.SetClearSubPackagePopActiveCallBack?.(!0, () => {
+                this.SetActive(!0)
+            }), this.SetActive(!1)
+        });
+        var t = this.GetLayout(1),
             e = this.GetItem(0).GetOwner();
         this.rN1 = new HotFixLayout_1.HotFixLayout(t, () => {
             var t = new HotFixDownLoadTabItem;
@@ -47,7 +53,10 @@ class HotFixDownLoadView extends LaunchComponentsAction_1.LaunchComponentsAction
             };
             e.push(a)
         }
-        this.rN1.RefreshByData(e), this.rN1.GetLayoutItemByIndex(0).Select()
+        this.rN1.RefreshByData(e), this.rN1.GetLayoutItemByIndex(0).Select();
+        var t = HotFixManager_1.HotFixManager.GetAllCanClearSpace(),
+            i = (this.GetButton(9).SetSelfInteractive(0 < t), this.GetElement(9));
+        0 < t ? i.SetText("HotFixSubPackageClearButton_Out", HotFixManager_1.HotFixManager.ByteConverter(t)) : i.SetText("HotFixSubPackageHaveNoSpaceClear")
     }
     QF1(t) {
         this.HF1 = t;

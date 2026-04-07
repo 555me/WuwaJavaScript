@@ -77,7 +77,7 @@ class GameMainViewProxy {
         this.JoystickPanel = await this.CreateChildPanel("PnlJoystick", this.View.GetContentPanel(), JoystickPanel_1.JoystickPanel, !0, !0, 27)
     }
     async $Pd() {
-        this.PositionPanel = await this.CreateChildPanel("PnlPosition", this.View.GetContentPanel(), PositionPanel_1.PositionPanel, !0, !0, 43)
+        this.PositionPanel = await this.CreateChildPanel("PnlPosition", this.View.GetContentPanel(), PositionPanel_1.PositionPanel, !0, !0, 44)
     }
     mrt() {
         for (const t of this.ChildPanelMap.values()) void 0 !== t && t.Reset();

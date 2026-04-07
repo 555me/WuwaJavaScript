@@ -19,6 +19,7 @@ const UE = require("ue"),
     EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent"),
     EntitySystem_1 = require("../../../../../../Core/Entity/EntitySystem"),
     RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent"),
+    TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem"),
     DataTableUtil_1 = require("../../../../../../Core/Utils/DataTableUtil"),
     Rotator_1 = require("../../../../../../Core/Utils/Math/Rotator"),
     Transform_1 = require("../../../../../../Core/Utils/Math/Transform"),
@@ -66,7 +67,7 @@ class SkillRotateTarget {
 exports.SkillRotateTarget = SkillRotateTarget;
 let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.cn_ = new Map, this.sZr = !1, this.LoadedSkills = new Map, this.aZr = new Map, this.hZr = new Set, this.Cn_ = !1, this.StartOnGivenList = [], this.cel = [], this.lZr = void 0, this._Zr = void 0, this.w6a = new Map, this.DtSkillInfoExtraList = void 0, this.DtSkillInfoMapForDebug = new Map, this.a3m = !1, this.DtBulletInfo = void 0, this.DtBulletInfoExtraList = void 0, this.DtHitEffect = void 0, this.DtHitEffectExtraList = void 0, this.EIe = void 0, this.Bzr = void 0, this.TagComp = void 0, this.BuffComp = void 0, this.AbilityComp = void 0, this.ActorComp = void 0, this.uZr = void 0, this.LockOnComp = void 0, this.mZr = void 0, this.bre = void 0, this.vHr = void 0, this.dZr = void 0, this.FightStateComp = void 0, this.StateMachineComp = void 0, this.MontageComp = void 0, this.qk_ = void 0, this.oxr = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpTransform = Transform_1.Transform.Create(), this.CZr = t => {
+        super(...arguments), this.cn_ = new Map, this.sZr = !1, this.LoadedSkills = new Map, this.aZr = new Map, this.hZr = new Set, this.Cn_ = !1, this.StartOnGivenList = [], this.cel = [], this.lZr = void 0, this._Zr = void 0, this.w6a = new Map, this.DtSkillInfoExtraList = void 0, this.DtSkillInfoMapForDebug = new Map, this.a3m = !1, this.DtBulletInfo = void 0, this.DtBulletInfoExtraList = void 0, this.DtKuroBulletInfo = void 0, this.DtHitEffect = void 0, this.DtHitEffectExtraList = void 0, this.EIe = void 0, this.Bzr = void 0, this.TagComp = void 0, this.BuffComp = void 0, this.AbilityComp = void 0, this.ActorComp = void 0, this.uZr = void 0, this.LockOnComp = void 0, this.mZr = void 0, this.bre = void 0, this.vHr = void 0, this.dZr = void 0, this.FightStateComp = void 0, this.StateMachineComp = void 0, this.MontageComp = void 0, this.qk_ = void 0, this.oxr = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpTransform = Transform_1.Transform.Create(), this.CZr = t => {
             this.SkillTarget?.Id === t.Id && (this.SkillTarget = void 0)
         }, this.bpr = t => {
             this.EIe?.IsRole() && this.ActorComp.IsAutonomousProxy && (t && !ModelManager_1.ModelManager.LevelLoadingModel?.IsLoading || (this.SkillTarget = void 0, this.SkillTargetSocket = "", this.StopAllSkills("BaseSkillComponent.OnTeleportStart")))
@@ -86,7 +87,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         }, this.zpe = (t, i) => {
             this.SkillTarget === i && this.AUn()
         }, this.I3r = t => {
-            t = t.GetComponent(42);
+            t = t.GetComponent(44);
             this.SkillTarget = t.SkillTarget, this.SkillTargetSocket = t.SkillTargetSocket
         }, this.Vma = () => {
             this.StopGroup1Skill("电梯开始移动")
@@ -140,7 +141,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
                 for (const h of this.EIe.CustomServerEntityIds) {
                     var n = ModelManager_1.ModelManager.CreatureModel.GetEntity(h);
                     if (n) {
-                        i = n.Entity?.GetComponent(42)?.GetSkillInfo(t);
+                        i = n.Entity?.GetComponent(44)?.GetSkillInfo(t);
                         break
                     }
                 }
@@ -148,11 +149,11 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
                 for (const a of this.EIe.VisionServerEntityIds) {
                     var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(a);
                     if (o) {
-                        i = o.Entity?.GetComponent(42)?.GetSkillInfo(t);
+                        i = o.Entity?.GetComponent(44)?.GetSkillInfo(t);
                         break
                     }
                 }
-            return i || this.EIe.VisionControlCreatureDataId && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EIe.VisionControlCreatureDataId)) && (i = e.Entity?.GetComponent(42)?.GetSkillInfo(t)), i
+            return i || this.EIe.VisionControlCreatureDataId && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EIe.VisionControlCreatureDataId)) && (i = e.Entity?.GetComponent(44)?.GetSkillInfo(t)), i
         }
     }
     GetSkill(t) {
@@ -178,7 +179,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return this.wZr(), this.BZr(), this.sZr = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnEndPlay, this.CZr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.ZXr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd, this.Oul), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetFightDtTypeForDebug, this.h3m), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.gZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, this.OnSwitchControl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiHateTargetChanged, this.MZr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), !0
     }
     OnInit() {
-        return this.Bzr = this.Entity.CheckGetComponent(183), this.TagComp = this.Entity.CheckGetComponent(218), this.AbilityComp = this.Entity.CheckGetComponent(17), this.BuffComp = this.Entity.GetComponent(185), this.uZr = this.Entity.GetComponent(16), this.LockOnComp = this.Entity.GetComponent(33), this.bre = this.Entity.GetComponent(50), this.mZr = this.Entity.GetComponent(103), this.vHr = this.Entity.GetComponent(133), this.dZr = this.Entity.GetComponent(221), this.FightStateComp = this.Entity.GetComponent(60), this.StateMachineComp = this.Entity.GetComponent(81), this.MontageComp = this.Entity.GetComponent(24), this.qk_ = this.Entity.GetComponent(233), !0
+        return this.Bzr = this.Entity.CheckGetComponent(185), this.TagComp = this.Entity.CheckGetComponent(220), this.AbilityComp = this.Entity.CheckGetComponent(19), this.BuffComp = this.Entity.GetComponent(187), this.uZr = this.Entity.GetComponent(18), this.LockOnComp = this.Entity.GetComponent(35), this.bre = this.Entity.GetComponent(52), this.mZr = this.Entity.GetComponent(105), this.vHr = this.Entity.GetComponent(135), this.dZr = this.Entity.GetComponent(223), this.FightStateComp = this.Entity.GetComponent(62), this.StateMachineComp = this.Entity.GetComponent(83), this.MontageComp = this.Entity.GetComponent(26), this.qk_ = this.Entity.GetComponent(235), !0
     }
     OnDisable(t) {
         this.StopGroup1Skill(t)
@@ -259,10 +260,10 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
     }
     EndOwnerAndFollowSkills() {
         this.StopGroup1Skill("BaseSkillComponent.EndOwnerAndFollowSkills");
-        var t = this.Entity.GetComponent(61)?.AttributeSharerIds;
+        var t = this.Entity.GetComponent(63)?.AttributeSharerIds;
         if (t)
             for (const e of t) {
-                var i = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(42);
+                var i = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(44);
                 i && i.StopGroup1Skill("BaseSkillComponent.EndOwnerAndFollowSkills")
             }
     }
@@ -305,7 +306,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return n || (e.length = 0), n
     }
     FZr(t, i) {
-        t?.Active && (t.IsSimulated ? this.SimulateEndSkill(t.SkillId) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInterruptSkill, this.Entity.Id, t.SkillId), this.VZr(t, i)))
+        t?.Active && (t.IsSimulated ? this.SimulateEndSkill(t.SkillId) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInterruptSkill, this.Entity.Id, t.SkillId), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharInterruptSkill, this.Entity.Id, t.SkillId), this.VZr(t, i)))
     }
     VZr(t, i) {
         BaseSkillComponent_1.Zzr.Start(), SkillUtils_1.SkillUtils.Log(0, 0, this.Entity, "BaseSkillComponent.RequestEndSkill", ["结束技能ID", t.SkillId], ["结束技能名称", t.SkillName], ["Reason", i], ["CanInterrupt", this.vZr], ["ReadyEnd", this.IsMainSkillReadyEnd], ["InterruptLevel", t.InterruptLevel]), this.dZr?.ResetMultiSkills(t.SkillId), this.dZr?.ResetCdDelayTime(t.SkillId);
@@ -382,7 +383,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         var e = this.LoadedSkills.has(i),
             s = this.GetSkillInfo(i);
         if (!e && 0 < this.AbilityComp.GetAbilityScopeLockCount() && 1 === s.SkillMode) return this.BeginSkillAsync(i, t), BaseSkillComponent_1.kzr.Stop(), !1;
-        var l = this.KZr(i);
+        const l = this.KZr(i);
         if (!l) return CombatLog_1.CombatLog.Error("Skill", this.Entity, "BeginSkill使用了不存在的技能", ["技能Id", i]), BaseSkillComponent_1.kzr.Stop(), !1;
         if (l.ExtraTargetLocation = t.ExtraTargetLocation, this.Vh_(i)) return CombatLog_1.CombatLog.Error("Skill", this.Entity, "技能打断的过程中不能新开技能", ["技能Id", i], ["技能名", l.SkillName], ["原因", t.Reason]), BaseSkillComponent_1.kzr.Stop(), !1;
         SkillUtils_1.SkillUtils.Log(0, 0, this.Entity, "BaseSkillComponent." + (t.IsAsync ? "BeginSkillAsync" : "BeginSkill"), ["技能Id", i], ["技能名", l.SkillName], ["技能目标", (t.Target instanceof Entity_1.Entity ? t.Target.GetComponent(1)?.Owner : t.Target)?.GetName()], ["原因", t.Reason]);
@@ -403,7 +404,9 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
                 if (this.lZr = l, this.AbilityComp.TryActivateAbilityByClass(l.AbilityClass, !0)) break;
                 return SkillUtils_1.SkillUtils.Log(3, 0, this.Entity, "BaseSkillComponent.执行GA失败!", ["技能Id", l.SkillId], ["技能名", l.SkillName], ["GaClass", l.AbilityClass?.GetName()]), this.lZr = void 0, this.SkillTarget = void 0, this.SkillTargetSocket = "", this.FightStateComp?.ExitState(l.FightStateHandle), BaseSkillComponent_1.jzr.Stop(), !1;
             case 0:
-                this.XZr(l), l.GetMontageByIndex(Skill_1.MONTAGE_DEFAULT_INDEX) ? l.CurrentMontageIndex === Skill_1.MONTAGE_INVALID_INDEX && this.PlaySkillMontageWithEndAbility(l, Skill_1.MONTAGE_DEFAULT_INDEX, "", 0) : this.DoSkillEnd(l)
+                this.XZr(l), l.GetMontageByIndex(Skill_1.MONTAGE_DEFAULT_INDEX) ? l.CurrentMontageIndex === Skill_1.MONTAGE_INVALID_INDEX && (l.SkillInfo?.MontageDelayOneFrame ? TimerSystem_1.TimerSystem.Next(() => {
+                    l.Active && this.PlaySkillMontageWithEndAbility(l, Skill_1.MONTAGE_DEFAULT_INDEX, "", 0)
+                }) : this.PlaySkillMontageWithEndAbility(l, Skill_1.MONTAGE_DEFAULT_INDEX, "", 0)) : this.DoSkillEnd(l)
         }
         return BaseSkillComponent_1.jzr.Stop(), BaseSkillComponent_1.nva.Start(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharUseSkill, this.Entity.Id, l.SkillId, n), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.Entity.Id, l.SkillId, n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate, this.SkillTarget, l.SkillId, s.SkillGenre), this.BuffComp?.TriggerEvents(2, this.BuffComp, {
             SkillId: Number(l.SkillId),
@@ -423,7 +426,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
             if (!r) return !1;
             n.FightStateHandle = r
         } else n.FightStateHandle = 0;
-        return CombatLog_1.CombatLog.Info("Skill", this.Entity, "执行远端技能", ["技能Id", t], ["技能名", n.SkillName], ["特殊技能", e], ["打断等级", n.InterruptLevel]), e && (this.CurrentSkill && this.FZr(this.CurrentSkill, "远端特殊技能"), this.ActorComp.SetMoveControlled(!1, s, "远端特殊技能")), this.Entity.GetComponent(186)?.ExitHitState("远端释放技能"), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote, this.Entity.Id, n.SkillId), this.YZr(o.GroupId, n), n.SimulatedBeginSkill(l), this.IsMainSkillReadyEnd = !1, this.SkillTarget = ModelManager_1.ModelManager.CreatureModel.GetEntity(i), !0
+        return CombatLog_1.CombatLog.Info("Skill", this.Entity, "执行远端技能", ["技能Id", t], ["技能名", n.SkillName], ["特殊技能", e], ["打断等级", n.InterruptLevel]), e && (this.CurrentSkill && this.FZr(this.CurrentSkill, "远端特殊技能"), this.ActorComp.SetMoveControlled(!1, s, "远端特殊技能")), this.Entity.GetComponent(188)?.ExitHitState("远端释放技能"), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote, this.Entity.Id, n.SkillId), this.YZr(o.GroupId, n), n.SimulatedBeginSkill(l), this.IsMainSkillReadyEnd = !1, this.SkillTarget = ModelManager_1.ModelManager.CreatureModel.GetEntity(i), !0
     }
     SimulateEndSkill(t) {
         var i;
@@ -679,5 +682,5 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return this.GetSkill(t)?.ExtraTargetLocation
     }
 };
-BaseSkillComponent.Ozr = Stats_1.Stat.Create("BeginSkill"), BaseSkillComponent.kzr = Stats_1.Stat.Create("BeginSkill1 CheckSkillCanUse"), BaseSkillComponent.Fzr = Stats_1.Stat.Create("BeginSkill2 InterruptSkill"), BaseSkillComponent.Vzr = Stats_1.Stat.Create("BeginSkill3 StateMachine"), BaseSkillComponent.Hzr = Stats_1.Stat.Create("BeginSkill4 SelectTarget"), BaseSkillComponent.jzr = Stats_1.Stat.Create("BeginSkill5 ActiveSkill"), BaseSkillComponent.nva = Stats_1.Stat.Create("BeginSkill6 EmitSkillBegin"), BaseSkillComponent.Wzr = Stats_1.Stat.Create("DoSkillBegin"), BaseSkillComponent.Kzr = Stats_1.Stat.Create("DoSkillBegin1 NetSend"), BaseSkillComponent.Qzr = Stats_1.Stat.Create("DoSkillBegin2 SkillBehaviorStart"), BaseSkillComponent.Xzr = Stats_1.Stat.Create("DoSkillBegin3 CD&Cost"), BaseSkillComponent.$zr = Stats_1.Stat.Create("DoSkillBegin4 Buff&Tag"), BaseSkillComponent.Zzr = Stats_1.Stat.Create("RequestEndSkill"), BaseSkillComponent.eZr = Stats_1.Stat.Create("DoSkillEnd"), BaseSkillComponent.tZr = Stats_1.Stat.Create("DoSkillEnd1 SkillBehaviorEnd"), BaseSkillComponent.iZr = Stats_1.Stat.Create("DoSkillEnd2 RestoreSkillInfoStaff"), BaseSkillComponent.oZr = Stats_1.Stat.Create("DoSkillEnd3 RestoreMoveState"), BaseSkillComponent.rZr = Stats_1.Stat.Create("DoSkillEnd4 NetSend"), BaseSkillComponent.nZr = Stats_1.Stat.Create("DoSkillEnd5 EmitSkillEnd"), BaseSkillComponent = BaseSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(42)], BaseSkillComponent), exports.BaseSkillComponent = BaseSkillComponent;
+BaseSkillComponent.Ozr = Stats_1.Stat.Create("BeginSkill"), BaseSkillComponent.kzr = Stats_1.Stat.Create("BeginSkill1 CheckSkillCanUse"), BaseSkillComponent.Fzr = Stats_1.Stat.Create("BeginSkill2 InterruptSkill"), BaseSkillComponent.Vzr = Stats_1.Stat.Create("BeginSkill3 StateMachine"), BaseSkillComponent.Hzr = Stats_1.Stat.Create("BeginSkill4 SelectTarget"), BaseSkillComponent.jzr = Stats_1.Stat.Create("BeginSkill5 ActiveSkill"), BaseSkillComponent.nva = Stats_1.Stat.Create("BeginSkill6 EmitSkillBegin"), BaseSkillComponent.Wzr = Stats_1.Stat.Create("DoSkillBegin"), BaseSkillComponent.Kzr = Stats_1.Stat.Create("DoSkillBegin1 NetSend"), BaseSkillComponent.Qzr = Stats_1.Stat.Create("DoSkillBegin2 SkillBehaviorStart"), BaseSkillComponent.Xzr = Stats_1.Stat.Create("DoSkillBegin3 CD&Cost"), BaseSkillComponent.$zr = Stats_1.Stat.Create("DoSkillBegin4 Buff&Tag"), BaseSkillComponent.Zzr = Stats_1.Stat.Create("RequestEndSkill"), BaseSkillComponent.eZr = Stats_1.Stat.Create("DoSkillEnd"), BaseSkillComponent.tZr = Stats_1.Stat.Create("DoSkillEnd1 SkillBehaviorEnd"), BaseSkillComponent.iZr = Stats_1.Stat.Create("DoSkillEnd2 RestoreSkillInfoStaff"), BaseSkillComponent.oZr = Stats_1.Stat.Create("DoSkillEnd3 RestoreMoveState"), BaseSkillComponent.rZr = Stats_1.Stat.Create("DoSkillEnd4 NetSend"), BaseSkillComponent.nZr = Stats_1.Stat.Create("DoSkillEnd5 EmitSkillEnd"), BaseSkillComponent = BaseSkillComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(44)], BaseSkillComponent), exports.BaseSkillComponent = BaseSkillComponent;
 //# sourceMappingURL=BaseSkillComponent.js.map

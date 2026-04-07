@@ -25,7 +25,7 @@ let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTag
             var e = this.Entity.GetComponent(0),
                 o = e.GetPlayerId(),
                 t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(o),
-                o = FormationDataController_1.FormationDataController.GetPlayerEntity(o)?.GetComponent(218);
+                o = FormationDataController_1.FormationDataController.GetPlayerEntity(o)?.GetComponent(220);
             if (o) {
                 var n, r, t = t.some(e => e.EntityHandle?.Entity === this.Entity) && o,
                     a = new Map;
@@ -53,13 +53,13 @@ let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTag
                 case -1207177910:
                 case -1388400236:
                     var r;
-                    (0 < o && t <= 0 || o <= 0 && 0 < t) && ((r = Protocol_1.Aki.Protocol.Ke_.create()).m5n = e, r.iSs = o, CombatMessage_1.CombatNet.Send(29868, this.Entity, r, void 0))
+                    (0 < o && t <= 0 || o <= 0 && 0 < t) && ((r = Protocol_1.Aki.Protocol.Ke_.create()).m5n = e, r.iSs = o, CombatMessage_1.CombatNet.Send(23294, this.Entity, r, void 0))
             }
             super.OnAnyTagChanged(e, o, t, n);
             n = this.Entity.GetComponent(0)?.GetPlayerId();
-            n && (FormationDataController_1.FormationDataController.GetPlayerEntity(n)?.GetComponent(212))?.OnTagChanged(e)
+            n && (FormationDataController_1.FormationDataController.GetPlayerEntity(n)?.GetComponent(214))?.OnTagChanged(e)
         }
     }
 };
-RoleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(206)], RoleTagComponent), exports.RoleTagComponent = RoleTagComponent;
+RoleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(208)], RoleTagComponent), exports.RoleTagComponent = RoleTagComponent;
 //# sourceMappingURL=RoleTagComponent.js.map

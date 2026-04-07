@@ -110,10 +110,29 @@ class KscSubControllerBase {
     AddEvents() {}
     RemoveEvents() {}
     vYc() {
-        KscEnv_1.KscEnv.Start(), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.StartKscHeadStateManager()
+        this.RegisterCollisionAlgorithm(), KscEnv_1.KscEnv.Start(this.GetKscWorldClass()), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.StartKscHeadStateManager()
     }
     yYc() {
-        ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.StopKscHeadStateManager(), KscEnv_1.KscEnv.Stop()
+        this.UnregisterCollisionAlgorithm(), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.StopKscHeadStateManager(), KscEnv_1.KscEnv.Stop()
+    }
+    InitBulletWorld() {
+        KscEnv_1.KscEnv.KscWorld?.SetKFCAlgorithm(this.Model.KfcAlgorithm), ModelManager_1.ModelManager.BulletModel.StartKuroBulletWorld(this.Model.KfcAlgorithm), ModelManager_1.ModelManager.BulletModel.StartKscBullet()
+    }
+    ClearBulletWorld() {
+        ModelManager_1.ModelManager.BulletModel.StopKuroBulletWorld(), ModelManager_1.ModelManager.BulletModel.StopKscBullet()
+    }
+    UnregisterCollisionAlgorithm() {
+        this.GetCollisionAlgorithmConfig() && ControllerHolder_1.ControllerHolder.KuroFastCollisionController.DestroyAlgorithm(this.Model.KfcAlgorithm)
+    }
+    RegisterCollisionAlgorithm() {
+        var e = this.GetCollisionAlgorithmConfig();
+        e ? this.Model.KfcAlgorithm = ControllerHolder_1.ControllerHolder.KuroFastCollisionController.CreateAlgorithm(e.AlgorithmClass, e.TickEnabled) : KscLog_1.KscLog.Info("Common", 28, KscEnv_1.KscEnv.KscWorld, "玩法不使用KFC碰撞系统，跳过注册", ["gameplayType", this.Model.GameplayType])
+    }
+    GetCollisionAlgorithmConfig() {
+        return {
+            AlgorithmClass: UE.KuroFastCollisionAlgorithm_Grid.StaticClass(),
+            TickEnabled: !0
+        }
     }
     OnEntityRemoved(e, t) {}
     InitPropertyConfigs() {
@@ -148,7 +167,7 @@ class KscSubControllerBase {
             t = (e || KscLog_1.KscLog.Error("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), e?.DamageData),
             i = (t && t.IsValid() || KscLog_1.KscLog.Error("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), this.Model.DamageIds);
         for (const s of KSCDamageByKscGameplayType_1.configKSCDamageByKscGameplayType.GetConfigList(this.Model.GameplayType)) {
-            var r = new UE.KSCDamage(s.CalculateType, s.Element, s.Amplify * exports.DIVIDED_TEN_THOUSAND, s.RelatedProperty);
+            var r = new UE.KSCDamage(s.Id, s.CalculateType, s.Element, s.Amplify * exports.DIVIDED_TEN_THOUSAND, s.RelatedProperty, 0);
             i.set(s.Id, r), t.AddDamageData(s.Id, r)
         }
     }
@@ -241,6 +260,7 @@ class KscSubControllerBase {
     ClearHeadState() {
         this.HeadStateScaleCurve = void 0, this.HeadStateDynamicBatchActor?.IsValid() && (ActorSystem_1.ActorSystem.Put("Ksc.ClearHeadState", this.HeadStateDynamicBatchActor), this.HeadStateDynamicBatchActor = void 0), this.HeadStateViewActor?.IsValid() && (ActorSystem_1.ActorSystem.Put("Ksc.ClearHeadState", this.HeadStateViewActor), this.HeadStateViewActor = void 0), (0, puerts_1.$unref)(this.HeadInfos).Empty()
     }
+    GetKscWorldClass() {}
     GmAddPlayerEntity() {
         var e, t;
         KscEnv_1.KscEnv.KscWorld ? (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid ? (KscLog_1.KscLog.Info("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc尝试添加玩家角色", ["Player", e?.Id]), t = e.Entity.GetComponent(3).ActorTransform, ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AddEntityDt(e.CreatureDataId, PLAYER_ENTITY_KEY, void 0, t, e => {

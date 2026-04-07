@@ -17,6 +17,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ConfirmBoxController_1 = require("../../ConfirmBox/ConfirmBoxController"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
     InfrastructureController_1 = require("../../Infrastructure/InfrastructureController"),
+    VillageInfrController_1 = require("../../VillageInfr/VillageInfrController"),
     GeneralLogicTreeDefine_1 = require("../Define/GeneralLogicTreeDefine"),
     ControllerAssistantBase_1 = require("./ControllerAssistantBase");
 class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
@@ -82,53 +83,60 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
         }, this.uMa = e => {
             var r = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
             if (!r || e.W5n === r) {
-                const t = e.K4s;
-                if (t) switch (t.uS_) {
+                const n = e.K4s;
+                if (n) switch (n.uS_) {
                     case Protocol_1.Aki.Protocol.tw_.Proto_ActionOpenSystem:
-                        var o = t.dS_;
+                        var o = n.dS_;
                         o ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(o.cS_)).FunctionMap.set(1, () => {
-                            this.OpenSystemBoardResultRequest(0, t.w5n)
+                            this.OpenSystemBoardResultRequest(0, n.w5n)
                         }), o.FunctionMap.set(2, () => {
-                            this.OpenSystemBoardResultRequest(1, t.w5n)
+                            this.OpenSystemBoardResultRequest(1, n.w5n)
                         }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "ActionOpenSystemBoardNotify:打开带返回值的确认框时，服务端下发参数为空");
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_SoaringChallenge:
-                        o = t.mS_;
+                        o = n.mS_;
                         if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "ActionOpenSystemBoardNotify:打开翱翔结算时，服务端下发参数为空"));
-                        o = new GeneralLogicTreeDefine_1.FlySettlementViewParams(o.SMs, o.aS_, o.hS_, o.lS_, ModelManager_1.ModelManager.GeneralLogicTreeModel.HistorySoarScore, t.w5n);
+                        o = new GeneralLogicTreeDefine_1.FlySettlementViewParams(o.SMs, o.aS_, o.hS_, o.lS_, ModelManager_1.ModelManager.GeneralLogicTreeModel.HistorySoarScore, n.w5n);
                         UiManager_1.UiManager.OpenView("FlySettlementView", o);
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_FishingHandIn:
-                        o = t.fS_;
+                        o = n.fS_;
                         if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 10, "ActionOpenSystemBoardNotify:打开捕鱼交付界面时，服务端下发参数为空"));
-                        ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardInteractView(o._S_, t.w5n);
+                        ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardInteractView(o._S_, n.w5n);
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_GreatSwordChallenge:
-                        o = t.j$c;
+                        o = n.j$c;
                         if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "ActionOpenSystemBoardNotify:打开大剑挑战时，服务端下发参数为空"));
-                        ControllerHolder_1.ControllerHolder.GreatSwordController.RequestGreatSwordInfoAndOpenView(o.s5n, t.w5n);
+                        ControllerHolder_1.ControllerHolder.GreatSwordController.RequestGreatSwordInfoAndOpenView(o.s5n, n.w5n);
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_InfrHandIn:
-                        o = t.O3m;
+                        o = n.O3m;
                         if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "ActionOpenSystemBoardNotify:打开基建交付时，服务端下发参数为空"));
-                        if (ModelManager_1.ModelManager.CreatureModel.GetIsLoadingScene()) return void ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.OpenSystemBoardResultRequest(0, t.w5n);
-                        InfrastructureController_1.InfrastructureController.OpenMaterialDelivery(o.h5n, o.s5n, t.w5n, 1);
+                        if (ModelManager_1.ModelManager.CreatureModel.GetIsLoadingScene()) return void ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.OpenSystemBoardResultRequest(0, n.w5n);
+                        InfrastructureController_1.InfrastructureController.OpenMaterialDelivery(o.h5n, o.s5n, n.w5n, 1);
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_MotorRaceChallenge:
-                        o = t.sAf;
+                        o = n.sAf;
                         if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 71, "ActionOpenSystemBoardNotify:打开摩托模拟赛结算时，服务端下发参数为空"));
-                        o = new GeneralLogicTreeDefine_1.MotorSettlementViewParams(o.SMs, o.aS_, o.hS_, o.lS_, t.w5n);
-                        UiManager_1.UiManager.OpenView("MotorRaceSettlementView", o)
+                        o = new GeneralLogicTreeDefine_1.MotorSettlementViewParams(o.SMs, o.aS_, o.hS_, o.lS_, n.w5n);
+                        UiManager_1.UiManager.OpenView("MotorRaceSettlementView", o);
+                        break;
+                    case Protocol_1.Aki.Protocol.tw_.Proto_InfrV2HandIn:
+                        o = n.TGC;
+                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("VillageInfr", 86, "ActionOpenSystemBoardNotify:打开村建交付时，服务端下发参数为空"));
+                        if (ModelManager_1.ModelManager.CreatureModel.GetIsLoadingScene()) return void ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.OpenSystemBoardResultRequest(0, n.w5n);
+                        var t = o.h5n === Protocol_1.Aki.Protocol.bGC.Proto_Village ? 2 : 1;
+                        VillageInfrController_1.VillageInfrController.OpenVillageInfrWorldBuildView(t, o.s5n, n.w5n)
                 }
             }
         }
     }
     OnDestroy() {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(15582, this.X$t), Net_1.Net.Register(16899, this.$$t), Net_1.Net.Register(19876, this.Y$t), Net_1.Net.Register(16853, this.J$t), Net_1.Net.Register(27198, this.z$t), Net_1.Net.Register(26107, this.Z$t), Net_1.Net.Register(22761, this.eYt), Net_1.Net.Register(16820, this.iYt), Net_1.Net.Register(22515, this.oYt), Net_1.Net.Register(29401, this.rYt), Net_1.Net.Register(24196, this.nYt), Net_1.Net.Register(22508, this.sYt), Net_1.Net.Register(29058, this.uMa), Net_1.Net.Register(26988, this.Ahl)
+        Net_1.Net.Register(26330, this.X$t), Net_1.Net.Register(17363, this.$$t), Net_1.Net.Register(24634, this.Y$t), Net_1.Net.Register(19132, this.J$t), Net_1.Net.Register(22434, this.z$t), Net_1.Net.Register(15869, this.Z$t), Net_1.Net.Register(22661, this.eYt), Net_1.Net.Register(16264, this.iYt), Net_1.Net.Register(20574, this.oYt), Net_1.Net.Register(18798, this.rYt), Net_1.Net.Register(21397, this.nYt), Net_1.Net.Register(16512, this.sYt), Net_1.Net.Register(23779, this.uMa), Net_1.Net.Register(20449, this.Ahl)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15582), Net_1.Net.UnRegister(16899), Net_1.Net.UnRegister(19876), Net_1.Net.UnRegister(16853), Net_1.Net.UnRegister(26107), Net_1.Net.UnRegister(22761), Net_1.Net.UnRegister(16820), Net_1.Net.UnRegister(22515), Net_1.Net.UnRegister(29401), Net_1.Net.UnRegister(24196), Net_1.Net.UnRegister(22508), Net_1.Net.UnRegister(29058), Net_1.Net.UnRegister(26988)
+        Net_1.Net.UnRegister(26330), Net_1.Net.UnRegister(17363), Net_1.Net.UnRegister(24634), Net_1.Net.UnRegister(19132), Net_1.Net.UnRegister(15869), Net_1.Net.UnRegister(22661), Net_1.Net.UnRegister(16264), Net_1.Net.UnRegister(20574), Net_1.Net.UnRegister(18798), Net_1.Net.UnRegister(21397), Net_1.Net.UnRegister(16512), Net_1.Net.UnRegister(23779), Net_1.Net.UnRegister(20449)
     }
     OpenSystemBoardResultRequest(e, r) {
         var o = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
@@ -137,8 +145,8 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                 j7n: e,
                 w5n: r
             });
-        Net_1.Net.Call(24916, o, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26867, void 0, !1)
+        Net_1.Net.Call(28481, o, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26157, void 0, !1)
         })
     }
 }

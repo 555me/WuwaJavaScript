@@ -111,7 +111,7 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     Cl() {
         var t, e;
-        this.p11()?.IsValid() && (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity) && ((t = t.Entity?.GetComponent(189)) && this.Yrc && (e = MathUtils_1.MathUtils.RangeClamp(t.Speed, 0, MAX_SPEED, 0, 1), this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 7, "RenderMaskComponent", ["CurSpeed", t.Speed], ["RtpcValue", e]), AudioSystem_1.AudioSystem.SetRtpcValue("interact_level_chun_huaqiao", e)), this.C11())
+        this.p11()?.IsValid() && (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity) && ((t = t.Entity?.GetComponent(191)) && this.Yrc && (e = MathUtils_1.MathUtils.RangeClamp(t.Speed, 0, MAX_SPEED, 0, 1), this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 7, "RenderMaskComponent", ["CurSpeed", t.Speed], ["RtpcValue", e]), AudioSystem_1.AudioSystem.SetRtpcValue("interact_level_chun_huaqiao", e)), this.C11())
     }
     nsl() {
         if (this.Lo?.RenderConfig.Type !== IComponent_1.ERenderSpecifiedRangeType.FlowerBridge) return !0;
@@ -177,5 +177,5 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
         if (t?.IsValid()) return t
     }
 };
-RenderMaskComponent = RenderMaskComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(281)], RenderMaskComponent), exports.RenderMaskComponent = RenderMaskComponent;
+RenderMaskComponent = RenderMaskComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], RenderMaskComponent), exports.RenderMaskComponent = RenderMaskComponent;
 //# sourceMappingURL=RenderMaskComponent.js.map

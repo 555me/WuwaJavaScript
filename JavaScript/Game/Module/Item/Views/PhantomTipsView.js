@@ -10,13 +10,14 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiManager_1 = require("../../../Ui/UiManager"),
+    VisionGridItem_1 = require("../../Calabash/VisionGridItem"),
     MediumItemGridLevelAndLockComponent_1 = require("../../Common/MediumItemGrid/MediumItemGridComponent/MediumItemGridLevelAndLockComponent"),
     VisionFetterSuitItem_1 = require("../../Phantom/Vision/View/VisionFetterSuitItem"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     PhantomTipsAttributeItem_1 = require("../SpecialItem/PhantomTipsAttributeItem");
 class PhantomTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.rgi = !1, this.poh = void 0, this.voh = void 0, this.bxt = void 0, this.WGu = void 0, this.Moh = () => {
+        super(...arguments), this.rgi = !1, this.poh = void 0, this.voh = void 0, this.bxt = void 0, this.WGu = void 0, this.tQC = void 0, this.Moh = () => {
             this.IsPendingDestroy || this.CloseMe()
         }
     }
@@ -24,7 +25,7 @@ class PhantomTipsView extends UiViewBase_1.UiViewBase {
         this.ComponentRegisterInfos = [
             [0, UE.UIText],
             [1, UE.UIText],
-            [2, UE.UITexture],
+            [2, UE.UIItem],
             [3, UE.UITexture],
             [4, UE.UIItem],
             [5, UE.UIItem],
@@ -35,38 +36,52 @@ class PhantomTipsView extends UiViewBase_1.UiViewBase {
             [10, UE.UIItem]
         ]
     }
-    async OnBeforeStartAsync() {
-        this.poh = new PhantomTipsAttributeItem_1.PhantomTipsAttributeItem, await this.poh.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.voh = new PhantomTipsAttributeItem_1.PhantomTipsAttributeItem, await this.voh.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
+    async iQC() {
+        this.tQC = new VisionGridItem_1.VisionGridItem, await this.tQC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+    }
+    async rQC() {
+        this.poh = new PhantomTipsAttributeItem_1.PhantomTipsAttributeItem, await this.poh.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
+    }
+    async oQC() {
+        this.voh = new PhantomTipsAttributeItem_1.PhantomTipsAttributeItem, await this.voh.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
+    }
+    async fpt() {
         var i = this.GetItem(4);
-        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(i), await this.bxt.CreateThenShowByActorAsync(i.GetOwner()), this.WGu = new MediumItemGridLevelAndLockComponent_1.MediumItemGridLevelAndLockComponent, await this.WGu.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.WGu.SetLevel(void 0), this.GetButton(8).SetSelfInteractive(!1)
+        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(i), await this.bxt.CreateThenShowByActorAsync(i.GetOwner())
+    }
+    async _ql() {
+        this.WGu = new MediumItemGridLevelAndLockComponent_1.MediumItemGridLevelAndLockComponent, await this.WGu.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.WGu.SetLevel(void 0)
+    }
+    async OnBeforeStartAsync() {
+        await Promise.all([this.iQC(), this.fpt(), this.rQC(), this.oQC(), this._ql()]), this.GetButton(8).SetSelfInteractive(!1)
     }
     OnStart() {
-        var i, e = this.OpenParam;
-        void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomTipsView无效输入"), this.CloseMe()) : void 0 === (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomTipsView无效uniqueId", ["uniqueId", e]), this.CloseMe()) : (this.Hqe(i), this._Oe(i), e = this.rgi ? "Golden" : "Start01", this.UiViewSequence.StartSequenceName = e, this.UiViewSequence.AddSequenceFinishEvent(e, this.Moh))
+        var i, t = this.OpenParam;
+        void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomTipsView无效输入"), this.CloseMe()) : void 0 === (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(t)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomTipsView无效uniqueId", ["uniqueId", t]), this.CloseMe()) : (this.Hqe(i), this._Oe(i), t = this.rgi ? "Golden" : "Start01", this.UiViewSequence.StartSequenceName = t, this.UiViewSequence.AddSequenceFinishEvent(t, this.Moh))
     }
     Hqe(i) {
-        var e = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i.GetQuality()),
-            t = UE.Color.FromHex(e.TextColor),
+        var t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i.GetQuality()),
+            e = UE.Color.FromHex(t.TextColor),
             s = this.GetText(0),
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(s, i.GetMonsterName()), s.SetColor(t), this.GetText(1).SetText(i.GetCost().toString()), this.SetItemIcon(this.GetTexture(2), i.GetConfigId(!0)), this.SetTextureByPath(e.AcquireNewItemQualityTexPath, this.GetTexture(3)), this.rgi = 5 === e?.Id, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.GetFetterGroupId()));
-        this.bxt.Update(s), this.fvt(i), this.Soh(e)
+            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(s, i.GetMonsterName()), s.SetColor(e), this.GetText(1).SetText(i.GetCost().toString()), this.tQC.RefreshByData(i.GetConfigId(!0)), this.SetTextureByPath(t.AcquireNewItemQualityTexPath, this.GetTexture(3)), this.rgi = 5 === t?.Id, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.GetFetterGroupId()));
+        this.bxt.Update(s), this.fvt(i), this.Soh(t)
     }
     _Oe(i) {
-        var e = i.GetIsLock(),
+        var t = i.GetIsLock(),
             i = i.GetIsDeprecated();
-        this.WGu.SetLock(e), this.WGu.SetDeprecate(i), this.GetButton(8).SetSelfInteractive(!0)
+        this.WGu.SetLock(t), this.WGu.SetDeprecate(i), this.GetButton(8).SetSelfInteractive(!0)
     }
     fvt(i) {
         i = i.GetMainPropShowAttributeList(1);
         i.length < 2 || (this.poh.RefreshUi(i[0]), this.voh.RefreshUi(i[1]))
     }
     Soh(i) {
-        const t = UE.Color.FromHex(i.TextColor);
+        const e = UE.Color.FromHex(i.TextColor);
         this.rgi = 5 === i?.Id;
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.rgi ? "NS_Fx_LGUI_Item_Golden" : "NS_Fx_LGUI_Item_Other");
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.NiagaraSystem, i => {
-            var e;
-            i && UiManager_1.UiManager.IsViewOpen("PhantomTipsView") && this.RootItem && ((e = this.GetUiNiagara(7)).SetNiagaraSystem(i), this.rgi || (e.ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(t)))
+            var t;
+            i && UiManager_1.UiManager.IsViewOpen("PhantomTipsView") && this.RootItem && ((t = this.GetUiNiagara(7)).SetNiagaraSystem(i), this.rgi || (t.ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(e)))
         }, 100, this.MemoryTag)
     }
     OnBeforeDestroy() {

@@ -18,10 +18,10 @@ class PawnTurnActionController {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 50, "转身结束", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]), this.RemoveEvents(), this.OnTurnEndHandle && this.OnTurnEndHandle()
         }, this.Yrr = () => {
             var t;
-            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent, this.Gce.Entity.GetComponent(200)?.SightTarget(t, 3), this.WaitTurnEnd && (this.Jrr(!1), this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
+            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent, this.Gce.Entity.GetComponent(202)?.SightTarget(t, 3), this.WaitTurnEnd && (this.Jrr(!1), this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
         }, this.zrr = () => {
             this.OnTurnToDefaultForwardEndHandle && this.OnTurnToDefaultForwardEndHandle()
-        }, this.Jh = t, this.Gce = t.GetComponent(48), this.Hte = t.GetComponent(1), this.Gce?.Valid && this.vir.DeepCopy(this.Hte.ActorForwardProxy)
+        }, this.Jh = t, this.Gce = t.GetComponent(50), this.Hte = t.GetComponent(1), this.Gce?.Valid && this.vir.DeepCopy(this.Hte.ActorForwardProxy)
     }
     AddEvents() {
         EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnBegin, this.Xrr) || (EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnBegin, this.Xrr), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd, this.$rr))
@@ -35,7 +35,7 @@ class PawnTurnActionController {
                 if (1 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE) {
                     var t = Global_1.Global.BaseCharacter.CharacterActorComponent,
                         i = this.Gce.Entity;
-                    const o = i.GetComponent(200);
+                    const o = i.GetComponent(202);
                     i = i.GetComponent(3);
                     if (i) {
                         var e = Vector_1.Vector.Create(t.ActorLocationProxy),
@@ -47,7 +47,7 @@ class PawnTurnActionController {
                             this.WaitTurnEnd ? this.Jrr(!0) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle();
                             e = Vector_1.Vector.Create(t.ActorLocationProxy);
                             e.AdditionEqual(this.PlayerOffset);
-                            const o = this.Jh.GetComponent(49);
+                            const o = this.Jh.GetComponent(51);
                             o.PerformTurn(2, {
                                 TargetLocation: e
                             }), this.OnTurnEndHandle = this.Yrr, this.AddEvents(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 添加转身监听事件", ["PbDataID", this.Hte?.CreatureData.GetPbDataId()]), this.Krr = !0
@@ -59,16 +59,16 @@ class PawnTurnActionController {
     }
     Jrr(t) {
         var i, e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
-        e && (i = e.GetComponent(67), t ? (e.GetComponent(3).SetInputDirect(Vector_1.Vector.ZeroVector), i.ClearMoveVectorCache(), i.SetActive(!1)) : i.SetActive(!0), this.IsPlayerInputLocked = t)
+        e && (i = e.GetComponent(69), t ? (e.GetComponent(3).SetInputDirect(Vector_1.Vector.ZeroVector), i.ClearMoveVectorCache(), i.SetActive(!1)) : i.SetActive(!0), this.IsPlayerInputLocked = t)
     }
     TurnToDefaultForward() {
         if (this.Gce?.Valid) {
             var t = this.Gce.Entity;
-            const i = t.GetComponent(200);
+            const i = t.GetComponent(202);
             if (i?.SightTarget(void 0, 3), this.NeedTurn && this.Krr)
                 if (1 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE) {
                     if (t.GetComponent(3)) {
-                        const i = this.Jh.GetComponent(49);
+                        const i = this.Jh.GetComponent(51);
                         i.PerformTurn(2, {
                             Direction: this.vir
                         }), this.OnTurnEndHandle = this.zrr, this.AddEvents(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] 添加转身监听事件", ["PbDataID", this.Hte?.CreatureData.GetPbDataId()])

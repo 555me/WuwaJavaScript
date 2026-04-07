@@ -11,7 +11,7 @@ const UE = require("ue"),
     WheelTowerDefine_1 = require("../../WheelTowerDefine");
 class WheelTowerLoadingTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.iYg = void 0, this.dTC = !1
+        super(...arguments), this.$Yg = void 0, this.PHC = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,30 +19,26 @@ class WheelTowerLoadingTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstrac
             [1, UE.UITexture],
             [2, UE.UITexture],
             [3, UE.UIText],
-            [4, UE.UIText]
+            [4, UE.UIText],
+            [5, UE.UIItem]
         ]
     }
     Refresh(e, i, r) {
         var t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e),
             t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t),
             a = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(e);
-        this.iYg = t, this.dTC = a;
+        this.$Yg = t, this.PHC = a;
         let o = 0;
         o = a ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(e)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : t.GetLevelData().GetLevel();
-        var a = t.GetRoleConfig(),
-            e = a.ElementId,
-            t = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(e),
-            t = (t && (e = t.Icon5, this.SetTextureShowUntilLoaded(e, this.GetTexture(2))), r + 1),
-            e = StringUtils_1.StringUtils.Format("T_WheelTowerLoadingTeamNum{0}", t.toString()),
-            r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
-        this.SetTextureShowUntilLoaded(r, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_LevelShow_Text", o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), a.Name)
+        a = t.GetRoleConfig(), t = a.ElementId, t = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(t), t && (t = t.Icon5, this.SetTextureShowUntilLoaded(t, this.GetTexture(2))), t = r + 1, r = StringUtils_1.StringUtils.Format("T_WheelTowerLoadingTeamNum{0}", t.toString()), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r), this.SetTextureShowUntilLoaded(t, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_LevelShow_Text", o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), a.Name), r = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInGamePlay(e, "WheeTowerLoading"), t = UE.Rotator.MakeFromEuler(new UE.Vector(0, 0 === r ? 0 : 180, 0));
+        this.GetItem(5)?.SetUIRelativeRotation(t), this.GetItem(5)?.SetUIActive(-1 < r)
     }
     async RefreshRoleSkinAsync() {
-        var i = this.iYg;
+        var i = this.$Yg;
         if (i) {
             var r = i.GetRoleConfig(),
                 i = i.GetRoleSkinId(),
-                t = this.dTC;
+                t = this.PHC;
             let e = "";
             e = (!t && i ? ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i) : r).FormationRoleCard, await this.SetTextureAsync(e, this.GetTexture(0))
         }

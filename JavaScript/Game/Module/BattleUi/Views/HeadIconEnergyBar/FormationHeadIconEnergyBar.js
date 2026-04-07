@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FormationHeadIconEnergyBar = void 0;
 const ModelManager_1 = require("../../../../Manager/ModelManager"),
     HeadIconEnergyBarCommon_1 = require("./HeadIconEnergyBarCommon"),
+    HeadIconEnergyBarDaniya_1 = require("./HeadIconEnergyBarDaniya"),
     HeadIconEnergyBarFuLuoLuo_1 = require("./HeadIconEnergyBarFuLuoLuo"),
     HeadIconEnergyBarJiaBeiLiNa_1 = require("./HeadIconEnergyBarJiaBeiLiNa"),
     HeadIconEnergyBarXigelika_1 = require("./HeadIconEnergyBarXigelika"),
@@ -11,7 +12,8 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
         [0, HeadIconEnergyBarCommon_1.HeadIconEnergyBarCommon],
         [1, HeadIconEnergyBarFuLuoLuo_1.HeadIconEnergyBarFuLuoLuo],
         [2, HeadIconEnergyBarJiaBeiLiNa_1.HeadIconEnergyBarJiaBeiLiNa],
-        [3, HeadIconEnergyBarXigelika_1.HeadIconEnergyBarXigelika]
+        [3, HeadIconEnergyBarDaniya_1.HeadIconEnergyBarDaniya],
+        [4, HeadIconEnergyBarXigelika_1.HeadIconEnergyBarXigelika]
     ]);
 class FormationHeadIconEnergyBar {
     constructor() {

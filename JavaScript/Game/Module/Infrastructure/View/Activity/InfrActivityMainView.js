@@ -57,10 +57,10 @@ class InfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewBase {
         await this.Zmu.CreateThenShowByActorAsync(this.GetButton(1).GetOwner()), this.Zmu.SetFunction(this.A5m)
     }
     OnStart() {
-        this._Qm(), this.IZm(), this.Nqe(), this.G_l(), this.a_g()
+        this._Qm(), this.IZm(), this.Nqe(), this.G_l(), this.J1g()
     }
     OnRefreshView() {
-        this._Qm(), this.IZm(), this.Nqe(), this.G_l(), this.a_g()
+        this._Qm(), this.IZm(), this.Nqe(), this.G_l(), this.J1g()
     }
     IZm() {
         var t, e;
@@ -90,7 +90,7 @@ class InfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewBase {
             };
         t.RefreshGeneralPerformance(e)
     }
-    a_g() {
+    J1g() {
         1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? this.SetTextureByPath(InfrastructureDefine_1.INFR_ACTIVITY_MALE_TEXTURE, this.GetTexture(11)) : this.SetTextureByPath(InfrastructureDefine_1.INFR_ACTIVITY_FEMALE_TEXTURE, this.GetTexture(11))
     }
 }

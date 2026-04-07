@@ -8,6 +8,7 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     UiManager_1 = require("../../../../Ui/UiManager"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
+    LguiUtil_1 = require("../../../Util/LguiUtil"),
     VisionFetterSuitItem_1 = require("../../Vision/View/VisionFetterSuitItem");
 class PhantomFetterItemData {
     constructor() {
@@ -58,7 +59,7 @@ class PhantomFettersItem extends GridProxyAbstract_1.GridProxyAbstract {
         var t = this.fGt.PhantomFetterGroup.Id,
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(t),
             e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArray(t);
-        this.GetText(4).SetText(e + "/" + t.length)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Illustration_Progress_Iteration", e, t.length)
     }
     BindOnItemButtonClickedCallback(t) {
         this.ndi = t

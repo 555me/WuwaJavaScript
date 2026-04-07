@@ -49,10 +49,10 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
         return !0
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.Register(16182, this.lU_), Net_1.Net.Register(16639, this.KB1), Net_1.Net.Register(18650, this.XB1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.Register(28635, this.lU_), Net_1.Net.Register(22813, this.KB1), Net_1.Net.Register(19412, this.XB1)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.UnRegister(16182), Net_1.Net.UnRegister(16639), Net_1.Net.UnRegister(18650)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.UnRegister(28635), Net_1.Net.UnRegister(22813), Net_1.Net.UnRegister(19412)
     }
     OnOpenView(e) {}
     OnCreateActivityData(e) {

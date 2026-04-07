@@ -52,7 +52,7 @@ let SceneItemWindPipelineComponent = SceneItemWindPipelineComponent_1 = class Sc
         return this.Lo = e, !0
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(215);
+        this.Hte = this.Entity.GetComponent(217);
         var e = this.Hte.CreatureData.GetPbEntityInitData();
         return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemWindPipelineComponent]找不到entityData", ["PbDataId", this.Hte.CreatureData.GetPbDataId()]), !1) : void 0 === (e = (0, IComponent_1.getComponent)(e.ComponentsData, "SplineComponent")) || e.Option.Type !== IComponent_1.ESplineType.AirPassage ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemWindPipelineComponent]获取不到正确的Spline数据", ["PbDataId", this.Hte.CreatureData.GetPbDataId()]), !1) : (this.SplineData = e.Option, this.Zsh = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.i0l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Etn), !0)
     }
@@ -104,5 +104,5 @@ let SceneItemWindPipelineComponent = SceneItemWindPipelineComponent_1 = class Sc
         return 0 === e || e === this.Ygl.length - 1
     }
 };
-SceneItemWindPipelineComponent = SceneItemWindPipelineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(290)], SceneItemWindPipelineComponent), exports.SceneItemWindPipelineComponent = SceneItemWindPipelineComponent;
+SceneItemWindPipelineComponent = SceneItemWindPipelineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(292)], SceneItemWindPipelineComponent), exports.SceneItemWindPipelineComponent = SceneItemWindPipelineComponent;
 //# sourceMappingURL=SceneItemWindPipelineComponent.js.map

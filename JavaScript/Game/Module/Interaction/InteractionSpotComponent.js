@@ -48,7 +48,7 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
             -1278190765 === t && (this.DZs(), this.Yfe())
         }, this.r21 = (t = !1) => {
             var e;
-            this.SpotView && (e = this.BJr?.GetInteractController()) && ((e = e.HasInteractOptions()) !== this.e21 || t) && (this.e21 = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.e21), this.SpotView.SetRootItemState(this.e21))
+            this.SpotView && (e = this.BJr?.GetInteractController()) && ((e = e.HasInteractOptions()) !== this.e21 || t) && (this.e21 = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.e21), this.e21 ? this.SpotView.Show() : this.SpotView.Hide())
         }, this.o21 = t => {
             t.TrackTarget === this.Hte?.CreatureData?.GetPbDataId() && (this.FNl = t, this.SpotView?.SetIsTracking(!0), TimerSystem_1.TimerSystem.Next(() => {
                 ControllerHolder_1.ControllerHolder.TrackController.SetInteractSpotOccupied(t.TrackSource, t.Id, !!this.SpotView && this.e21)
@@ -60,7 +60,7 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
         }
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(1), this.xJr = this.Entity.GetComponent(128), this.BJr = this.Entity.GetComponent(210);
+        this.Hte = this.Entity.GetComponent(1), this.xJr = this.Entity.GetComponent(130), this.BJr = this.Entity.GetComponent(212);
         var t, e, i = this.Hte?.CreatureData?.GetPbEntityInitData();
         return !!i && ((e = (i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent"))?.PointIconConfig?.MaxShowDistance) && (t = this.Entity.GameBudgetManagedToken, this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(), this.Jq1.Init(e, t, () => {
             this.s21()
@@ -99,7 +99,7 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
     async u21() {
         this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_InteractionSpot");
         var t = UiLayer_1.UiLayer.GetBattleViewUnit(1);
-        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, t), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.SpotView = new InteractionSpotView_1.InteractionSpotView, this.SpotView?.SetOwnerActor(this.Hte?.Owner), UiModel_1.UiModel.AddNpcIconViewUnit(this.SpotView), await this.SpotView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this._j1(), this.f21(), this.r21(!0), !0))
+        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, t), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.SpotView = new InteractionSpotView_1.InteractionSpotView, this.SpotView?.SetOwnerEntity(this.Entity), this.SpotView?.SetOwnerActor(this.Hte?.Owner), UiModel_1.UiModel.AddNpcIconViewUnit(this.SpotView), await this.SpotView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this._j1(), this.f21(), this.r21(!0), !0))
     }
     Yfe() {
         this.Kr = !0, this.SpotView && (UiModel_1.UiModel.RemoveNpcIconViewUnit(this.SpotView), this.e21 && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, !1), this.SpotView.DestroySelf(() => {
@@ -151,5 +151,5 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
         return !!this.SpotView && this.e21
     }
 };
-InteractionSpotComponent.uoe = void 0, InteractionSpotComponent = InteractionSpotComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(324)], InteractionSpotComponent), exports.InteractionSpotComponent = InteractionSpotComponent;
+InteractionSpotComponent.uoe = void 0, InteractionSpotComponent = InteractionSpotComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(326)], InteractionSpotComponent), exports.InteractionSpotComponent = InteractionSpotComponent;
 //# sourceMappingURL=InteractionSpotComponent.js.map

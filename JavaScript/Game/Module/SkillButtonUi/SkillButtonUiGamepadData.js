@@ -213,7 +213,7 @@ class SkillButtonUiGamepadData extends SkillButtonUiGamepadDataBase_1.SkillButto
     rIo() {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (t?.Valid) {
-            var i = t.Entity.CheckGetComponent(218),
+            var i = t.Entity.CheckGetComponent(220),
                 t = (this.Climbing = i.HasTag(504239013), this.CurStateTagId = 0, this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData?.ButtonIndexConfig?.GamepadButtonTypeMap);
             if (t)
                 for (var [e, s] of t)

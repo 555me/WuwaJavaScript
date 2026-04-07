@@ -38,7 +38,7 @@ class ItemUseLogic {
         if (!n) return !1;
         if (n.GetConfigId > RoleDefine_1.ROBOT_DATA_MIN_ID) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoneRole");
         else {
-            n = (n?.EntityHandle?.Entity)?.GetComponent(184);
+            n = (n?.EntityHandle?.Entity)?.GetComponent(186);
             if (!n) return !1;
             var t = Math.ceil(n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life));
             Math.ceil(n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n)) <= t ? (n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("HpFull"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(n)) : BuffItemControl_1.BuffItemControl.RequestUseBuffItem(e, r, o)

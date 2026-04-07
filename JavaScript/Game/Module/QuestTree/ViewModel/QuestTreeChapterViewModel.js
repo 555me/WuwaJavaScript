@@ -61,6 +61,9 @@ class QuestTreeChapterViewModel {
     RecordHeightBalanceValue(e, t, i) {
         this.NodeHeightDeltaMap.set(e, [t, i])
     }
+    RemoveHeightBalanceValue(e) {
+        this.NodeHeightDeltaMap.delete(e)
+    }
     RecordToggleHeight(e) {
         e > this.MaxToggleHeight && (this.MaxToggleHeight = e)
     }

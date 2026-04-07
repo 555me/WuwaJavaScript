@@ -39,10 +39,10 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
     }
     OnDestroy() {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(17366, this.Hro)
+        Net_1.Net.Register(16305, this.Hro)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(17366)
+        Net_1.Net.UnRegister(16305)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.jro), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪, this.bMe)
@@ -71,8 +71,8 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
             fHn: r ? 1 : 2,
             gHn: t
         });
-        return Net_1.Net.Call(17518, i, e => {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 29111), n?.()
+        return Net_1.Net.Call(22956, i, e => {
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22659), n?.()
         }), 0
     }
     TryChangeTrackedQuest(e) {

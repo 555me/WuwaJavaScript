@@ -124,6 +124,9 @@ class Activity {
     get AreaTips() {
         return this.areatips()
     }
+    get HideTabSidebar() {
+        return this.hidetabsidebar()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -338,6 +341,10 @@ class Activity {
         var i = this.J7.__offset(this.z7, 80),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    hidetabsidebar() {
+        var t = this.J7.__offset(this.z7, 82);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.Activity = Activity;

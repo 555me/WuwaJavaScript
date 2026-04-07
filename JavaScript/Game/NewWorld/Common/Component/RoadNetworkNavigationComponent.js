@@ -39,11 +39,11 @@ const puerts_1 = require("puerts"),
     INIT_VISIBLE_DISTANCE = 1e3;
 let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class RoadNetworkNavigationComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.u1t = void 0, this.n$t = void 0, this.Nln = void 0, this.emn = void 0, this.XPg = void 0, this.YPg = void 0, this.e1C = !1, this.wDe = 0, this.Wpo = 0, this.y2f = !1, this.b1n = !1, this.wig = !1, this.M_g = !1, this.JPg = !1, this.zPg = !1, this.Lo = void 0, this.w6f = void 0, this.Pig = void 0, this.jUn = 0, this.FY1 = 0, this.wY = 0, this.ZPg = 1, this.eAg = 0, this.Aig = Transform_1.Transform.Create(), this.Dig = void 0, this.tog = -1, this.iog = void 0, this.aDg = void 0, this.Mag = new Map, this.fGr = (t, e) => {
-            this.e1C = t
+        super(...arguments), this.u1t = void 0, this.n$t = void 0, this.Nln = void 0, this.emn = void 0, this.XPg = void 0, this.YPg = void 0, this.n_C = !1, this.wDe = 0, this.Wpo = 0, this.y2f = !1, this.b1n = !1, this.wig = !1, this.M_g = !1, this.JPg = !1, this.zPg = !1, this.Lo = void 0, this.w6f = void 0, this.Pig = void 0, this.jUn = 0, this.FY1 = 0, this.wY = 0, this.ZPg = 1, this.eAg = 0, this.Aig = Transform_1.Transform.Create(), this.Dig = void 0, this.tog = -1, this.iog = void 0, this.aDg = void 0, this.Mag = new Map, this.fGr = (t, e) => {
+            this.n_C = t
         }, this.Uig = t => {
             var e;
-            this.e1C || (e = this.GetVehicleTeamMember()) && (e.OnForceTick(t), this.IsTickOnPreMove()) && (this.zPg && 1 !== this.ZPg ? (this.eAg += t, ++this.wY % this.ZPg == 0 && (e.OnTick(0, this.eAg, this.ZPg), this.eAg = 0)) : e.OnTick(0, t, 1))
+            this.n_C || (e = this.GetVehicleTeamMember()) && (e.OnForceTick(t), this.IsTickOnPreMove()) && (this.zPg && 1 !== this.ZPg ? (this.eAg += t, ++this.wY % this.ZPg == 0 && (e.OnTick(0, this.eAg, this.ZPg), this.eAg = 0)) : e.OnTick(0, t, 1))
         }, this.hDg = () => {
             var t = this.lDg();
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "车流载具预制体:加载完毕", ["CreatureDataId", this.Wpo], ["PlayerInInitLocation", !t]), t ? this._Dg() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "车流载具预制体:玩家在出生范围", ["CreatureDataId", this.Wpo]), this.aDg = TimerSystem_1.TimerSystem.Forever(this.uDg, 1e3))
@@ -52,7 +52,7 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
         }, this.wAm = () => {
             this.JPg = this.GetShowActor()?.WasRecentlyRenderedOnScreen() ?? !1;
             var t = this.n$t?.GetInteractionSkeletalMeshActor(),
-                e = (this.emn = t?.SkeletalMeshComponent, this.Entity.GetComponent(91)),
+                e = (this.emn = t?.SkeletalMeshComponent, this.Entity.GetComponent(93)),
                 e = (e && e.SetRangeActorParent(t, !1, FNameUtil_1.FNameUtil.GetDynamicFName("BoostPad")), this.LaunchVehicle());
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "车流载具预制体:显示", ["CreatureDataId", this.Wpo], ["RecentlyRenderedOnScreen", this.JPg], ["LaunchSuccess", e]), e && this.Nln?.SetEnableMovementSync(!0, "RoadNetworkNavigationComponent Enable")
         }, this.Eag = t => {
@@ -87,7 +87,7 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
     OnInitData(t) {
         var e = t.GetParam(RoadNetworkNavigationComponent_1)[0],
             e = (this.Lo = e, this.Lo.ObstacleConfig.ExtraObstacleDetectionRange),
-            e = ("Box" === e?.Type && (this.w6f = e), this.Pig = this.Lo.BasicConfig.HitEffect, this.Dig = new EffectContext_1.EffectContext(this.Entity.Id), this.wDe = t.PbDataId, this.Wpo = t.CreatureDataId, this.u1t = this.Entity.GetComponent(0), this.Nln = this.Entity.GetComponent(169), this.n$t = this.Entity.GetComponent(215), this.XPg = this.Entity.GetComponent(132), this.u1t.ComponentDataMap.get("$wm")?.$wm?.lqm);
+            e = ("Box" === e?.Type && (this.w6f = e), this.Pig = this.Lo.BasicConfig.HitEffect, this.Dig = new EffectContext_1.EffectContext(this.Entity.Id), this.wDe = t.PbDataId, this.Wpo = t.CreatureDataId, this.u1t = this.Entity.GetComponent(0), this.Nln = this.Entity.GetComponent(171), this.n$t = this.Entity.GetComponent(217), this.XPg = this.Entity.GetComponent(134), this.u1t.ComponentDataMap.get("$wm")?.$wm?.lqm);
         return e && e.uPm && e.fom && ControllerHolder_1.ControllerHolder.VehicleStreamController.RegisterVehicleTeamMember(this.Wpo, this.wDe, e.uPm, e.cPm, e.fom, e.gom, Vector_1.Vector.Create(this.u1t.ServerStartLocation), Rotator_1.Rotator.Create(this.u1t.GetRotation()), this.Lo.BasicConfig), this.u1t.SetVisible(!1), !0
     }
     OnActivate() {
@@ -109,7 +109,7 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
         return t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.MotorcycleBaseMovementChanged, this.E_g) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.MotorcycleBaseMovementChanged, this.E_g), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnEnterVehicle, this.M6l) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnAbsoluteTimeStop, this.fGr) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbsoluteTimeStop, this.fGr), ControllerHolder_1.ControllerHolder.VehicleStreamController.UnRegisterVehicleTeamMember(this.Wpo)
     }
     OnTick(t) {
-        if (!this.e1C) {
+        if (!this.n_C) {
             this.y2f || (this.y2f = !0, this.Entity.DistanceWithCamera > VehicleStreamDefine_1.COLLISION_AUDIO_ENABLE_RANGE ? this.Fhn() : this.Ohn());
             const e = this.GetVehicleTeamMember();
             e && (this.zPg ? (this.zPg = !1, TimerSystem_1.TimerSystem.Next(() => {
@@ -139,7 +139,7 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
         Global_1.Global.BaseCharacter && Global_1.Global.BaseCharacter.EntityId === t && (this.wig = !1)
     }
     I_g() {
-        return ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(243))?.VehicleEntity
+        return ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(245))?.VehicleEntity
     }
     xig() {
         var t = this.I_g();
@@ -217,5 +217,5 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
         this.n3m && (t ? (this.Mag.delete(e), this.Mag.size || this.n3m.IsComponentTickEnabled() || (this.n3m.SetComponentTickEnabled(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "SetModelBufferComponentTickable", ["PbDataId", this.wDe], ["CreatureDataId", this.Wpo], ["source", e], ["enable", !0]))) : (this.Mag.set(e, !0), this.n3m.IsComponentTickEnabled() && (this.n3m.SetComponentTickEnabled(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 18, "SetModelBufferComponentTickable", ["PbDataId", this.wDe], ["CreatureDataId", this.Wpo], ["source", e], ["enable", !1])))
     }
 };
-RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(342)], RoadNetworkNavigationComponent), exports.RoadNetworkNavigationComponent = RoadNetworkNavigationComponent;
+RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(346)], RoadNetworkNavigationComponent), exports.RoadNetworkNavigationComponent = RoadNetworkNavigationComponent;
 //# sourceMappingURL=RoadNetworkNavigationComponent.js.map

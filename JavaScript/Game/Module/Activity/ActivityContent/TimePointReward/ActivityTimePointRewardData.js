@@ -1,11 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.ActivityTimePointRewardData = exports.TimePointRewardData = void 0;
+}), exports.ActivityTimePointRewardData = exports.TimePointRewardData = exports.CLICKKEY = void 0;
 const MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../../../Manager/ModelManager"),
     ActivityData_1 = require("../../ActivityData");
+exports.CLICKKEY = 100;
 class TimePointRewardData {
     constructor() {
         this.Id = 0, this.RewardTime = 0, this.HasClaimed = !1, this.HasUnlock = !1
@@ -30,7 +32,16 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
         }
     }
+    GetClickRedDotState() {
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, exports.CLICKKEY, 0, 0)
+    }
+    SaveClickRedDotState() {
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, exports.CLICKKEY, 0, 0, 1)
+    }
     GetExDataRedPointShowState() {
+        return this.UVC() || this.GetClickRedDotState()
+    }
+    UVC() {
         for (const t of this.nJs.values())
             if (1 === t.RewardState) return !0;
         return !1

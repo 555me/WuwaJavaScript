@@ -8,7 +8,7 @@ const Log_1 = require("../../../Core/Common/Log"),
 class LevelEventModifyActorMedia extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, t) {
         var o;
-        e ? (t = t) ? (o = EntitySystem_1.EntitySystem.Get(t.EntityId))?.Valid ? (o = o.GetComponent(174)) && o.HandleActorMedia(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 58, "状态控制entity不存在", ["EntityId", t.EntityId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 58, "此LevelEvent只能配置在SceneActorRefComponent中") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 58, "参数类型错误")
+        e ? (t = t) ? (o = EntitySystem_1.EntitySystem.Get(t.EntityId))?.Valid ? (o = o.GetComponent(176)) && o.HandleActorMedia(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 58, "状态控制entity不存在", ["EntityId", t.EntityId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 58, "此LevelEvent只能配置在SceneActorRefComponent中") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 58, "参数类型错误")
     }
 }
 exports.LevelEventModifyActorMedia = LevelEventModifyActorMedia;

@@ -6,6 +6,7 @@ const UE = require("ue"),
     Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
+    ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
@@ -27,33 +28,40 @@ const UE = require("ue"),
     UiPanelFormationRoleDangoExtension_1 = require("../UiPanelFormationRoleDangoExtension"),
     UiPanelFormationRolePhantomExtension_1 = require("../UiPanelFormationRolePhantomExtension"),
     FormationRoleDragStateItem_1 = require("./FormationRoleDragStateItem"),
+    FormationSkillBranchItem_1 = require("./FormationSkillBranchItem"),
     HEALTH_ID = 3;
 class FormationRoleView extends UiPanelBase_1.UiPanelBase {
-    constructor(t) {
-        super(), this.b5t = void 0, this.OnPointDown = void 0, this.OnGamePadDown = void 0, this.OnDragStart = void 0, this.OnDragMove = void 0, this.OnDragEnd = void 0, this.cC = 0, this.q5t = void 0, this.Mne = void 0, this.BIl = void 0, this.G5t = void 0, this.N5t = void 0, this.O5t = void 0, this.k5t = void 0, this.Nzs = void 0, this.PSc = void 0, this.VRc = void 0, this.SPe = void 0, this.P9g = void 0, this.A9g = void 0, this.F5t = void 0, this.V5t = void 0, this.G2e = void 0, this.H5t = !1, this.j5t = !1, this.UOf = void 0, this.XLg = void 0, this.W5t = () => {
+    constructor(i) {
+        super(), this.b5t = void 0, this.OnPointDown = void 0, this.OnGamePadDown = void 0, this.OnDragStart = void 0, this.OnDragMove = void 0, this.OnDragEnd = void 0, this.cC = 0, this.q5t = void 0, this.Mne = void 0, this.BIl = void 0, this.G5t = void 0, this.N5t = void 0, this.O5t = void 0, this.k5t = void 0, this.Nzs = void 0, this.PSc = void 0, this.VRc = void 0, this.SPe = void 0, this.oHg = void 0, this.nHg = void 0, this.F5t = void 0, this.V5t = void 0, this.G2e = void 0, this.H5t = !1, this.j5t = !1, this.UOf = void 0, this.NLg = void 0, this.YPC = void 0, this.W5t = () => {
             ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex || this.b5t && this.b5t(this.cC)
-        }, this.x3_ = void 0, this._fe = !1, this.vlm = !1, this.JLg = 0, this.GFo = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-OnPointerUp"), ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.cC && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.zLg())
-        }, this.Ngo = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-OnPointerDown"), this.Mne && this.q5t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "FormationRoleView-CanDragStart-false") : (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = this.cC, this._fe = !0, this.JLg = 0, this.OnPointDown?.(t, this.Mne ?? 0, this.BIl ?? 0, this.cC)))
+        }, this.x3_ = void 0, this._fe = !1, this.vlm = !1, this.HLg = 0, this.GFo = i => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-OnPointerUp"), ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.cC && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.jLg())
+        }, this.Ngo = i => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-OnPointerDown"), this.Mne && this.q5t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "FormationRoleView-CanDragStart-false") : (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = this.cC, this._fe = !0, this.HLg = 0, this.OnPointDown?.(i, this.Mne ?? 0, this.BIl ?? 0, this.cC)))
         }, this.GamePadPress = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadPress"), this.Mne && this.q5t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this._fe = !0, this.JLg = 0, this.OnGamePadDown?.(this.RootItem, this.Mne ?? 0, this.BIl ?? 0, this.cC))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadPress"), this.Mne && this.q5t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this._fe = !0, this.HLg = 0, this.OnGamePadDown?.(this.RootItem, this.Mne ?? 0, this.BIl ?? 0, this.cC))
         }, this.GamePadRelease = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadRelease"), this.vlm ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePad-DragLogic") : (this.b5t && this.b5t(this.cC), this.GamePadUp())
-        }, this.GamePadUp = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadUp"), this.Mne && (this._fe = !1, this.EndShowDragItem(), this.zLg(t))
-        }, this.vKe = t => {
-            t && this.vlm && this.OnDragMove?.(t)
-        }, this.A1C = !1, this.D9g = !1, this.kzs = () => {
+        }, this.GamePadUp = i => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadUp"), this.Mne && (this._fe = !1, this.EndShowDragItem(), this.jLg(i))
+        }, this.vKe = i => {
+            i && this.vlm && this.OnDragMove?.(i)
+        }, this.j_C = !1, this.sHg = !1, this.XQC = !1, this.kzs = () => {
             this.Fzs()
-        }, this.Cwc = t => {
-            var i = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
-                i = void 0 !== this.q5t && this.q5t <= 0 ? i : this.q5t;
+        }, this.Cwc = i => {
+            var t = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
+                t = void 0 !== this.q5t && this.q5t <= 0 ? t : this.q5t;
             const e = this.Mne;
-            t.has(i) && -1 !== t.get(i).findIndex(t => t === e) && this.DSc()
-        }, this.rAt = (t, i) => {
-            this.vlm && t && !Info_1.Info.IsInGamepad() && this.MouseCancelDrag()
-        }, this.cC = t
+            i.has(t) && -1 !== i.get(t).findIndex(i => i === e) && this.DSc()
+        }, this.rAt = (i, t) => {
+            this.vlm && i && !Info_1.Info.IsInGamepad() && this.MouseCancelDrag()
+        }, this.zPC = i => {
+            i = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.Mne, i);
+            ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.Mne, i) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.Mne, i)
+        }, this.JPC = i => {
+            i = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.Mne, i), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i);
+            return i ? i.Icon : ""
+        }, this.cC = i
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -66,7 +74,7 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
             [6, UE.SpineSkeletonAnimationComponent],
             [7, UE.UIItem],
             [8, UE.UIText],
-            [9, UE.UIText],
+            [9, UE.UIArtText],
             [10, UE.UIItem],
             [11, UE.UIItem],
             [12, UE.UIItem],
@@ -97,13 +105,15 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
             [37, UE.UIDraggableComponent],
             [38, UE.UIItem],
             [39, UE.UIItem],
-            [40, UE.UIItem]
+            [40, UE.UIItem],
+            [41, UE.UIItem],
+            [42, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.W5t]
         ]
     }
-    BindOnSelectRole(t) {
-        this.b5t = t
+    BindOnSelectRole(i) {
+        this.b5t = i
     }
     OnBeforeShow() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefensePhantomChanged, this.kzs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshFormationDango, this.Cwc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt)
@@ -112,37 +122,37 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefensePhantomChanged, this.kzs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshFormationDango, this.Cwc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt)
     }
     async OnBeforeStartAsync() {
-        var t = [];
-        t.push(super.OnBeforeStartAsync()), t.push(this.Vzs()), t.push(this.xSc()), t.push(this.xOf()), this.XLg = new FormationRoleDragStateItem_1.FormationRoleDragStateItem, t.push(this.XLg.CreateThenShowByActorAsync(this.GetItem(38).GetOwner())), await Promise.all(t)
+        var i = [];
+        i.push(super.OnBeforeStartAsync()), i.push(this.Vzs()), i.push(this.xSc()), i.push(this.xOf()), this.NLg = new FormationRoleDragStateItem_1.FormationRoleDragStateItem, i.push(this.NLg.CreateThenShowByActorAsync(this.GetItem(38).GetOwner())), this.YPC = new FormationSkillBranchItem_1.FormationSkillBranchItem, this.YPC.SwitchBranchHandler = this.zPC, i.push(this.YPC?.CreateThenShowByActorAsync(this.GetItem(41).GetOwner())), await Promise.all(i), this.YPC?.SetUiActive(!1)
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.F5t = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.V5t = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.P9g = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.A9g = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(7).SetAlpha(0);
-        var t = this.GetDraggable(37);
-        t.OnPointerCancelCallBack.Bind(this.GFo), t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerDownCallBack.Bind(this.Ngo), t.OnPointerDragCallBack.Bind(this.vKe), this.x3_ = this.GetItem(5)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.F5t = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.V5t = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.oHg = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.nHg = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(7).SetAlpha(0);
+        var i = this.GetDraggable(37);
+        i.OnPointerCancelCallBack.Bind(this.GFo), i.OnPointerUpCallBack.Bind(this.GFo), i.OnPointerDownCallBack.Bind(this.Ngo), i.OnPointerDragCallBack.Bind(this.vKe), this.x3_ = this.GetItem(5)
     }
     MouseCancelDrag() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-MouseCancelDrag"), this.Mne && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.zLg(!0))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-MouseCancelDrag"), this.Mne && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.jLg(!0))
     }
-    OnTick(t) {
-        this._fe && (this.JLg += t, this.JLg > EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME ? this.ZLg() : this.JLg > EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME && this.ewg())
+    OnTick(i) {
+        this._fe && (this.HLg += i, this.HLg > EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME ? this.$Lg() : this.HLg > EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME && this.WLg())
     }
-    ewg() {
-        this.D9g && (this.P9g?.StopCurrentSequence(), this.A9g?.PlaySequencePurely("CircleOut"), this.D9g = !1), this.A1C || (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!1), this.A1C = !0), this.GetItem(40).SetUIActive(!1), this.XLg?.SetBarFill((this.JLg - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME) / (EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME))
+    WLg() {
+        this.sHg && (this.oHg?.StopCurrentSequence(), this.nHg?.PlaySequencePurely("CircleOut"), this.sHg = !1), this.j_C || (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!1), this.j_C = !0), this.GetItem(40).SetUIActive(!1), this.NLg?.SetBarFill((this.HLg - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME) / (EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME))
     }
     EndShowDragItem() {
-        this.D9g && (this.P9g?.StopCurrentSequence(), this.A9g?.PlaySequencePurely("CircleOut"), this.D9g = !1), this.A1C && (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!0), this.A1C = !1), this.GetItem(40).SetUIActive(!1), this.XLg?.SetBarFill(0)
+        this.sHg && (this.oHg?.StopCurrentSequence(), this.nHg?.PlaySequencePurely("CircleOut"), this.sHg = !1), this.j_C && (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!0), this.j_C = !1), this.GetItem(40).SetUIActive(!1), this.NLg?.SetBarFill(0)
     }
-    ZLg() {
-        this.vlm || (this.vlm = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-StartMove"), this.EndShowDragItem(), this.OnDragStart?.(), this.x3_.SetUIActive(!1), this.GetItem(1).SetUIActive(!0), this.GetItem(1).SetAlpha(1), this.GetItem(3).SetUIActive(!1))
+    $Lg() {
+        this.vlm || (this.vlm = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-StartMove"), this.EndShowDragItem(), this.OnDragStart?.(), this.x3_.SetUIActive(!1), this.GetItem(42).SetUIActive(!1), this.GetItem(1).SetUIActive(!0), this.GetItem(1).SetAlpha(1), this.GetItem(3).SetUIActive(!1))
     }
-    zLg(t) {
-        this.Mne && this.vlm && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-StopMove"), this.vlm = !1, this.x3_.SetUIActive(!0), this.GetItem(1).SetAlpha(0), this.GetItem(3).SetUIActive(!0), this.OnDragEnd?.(t))
+    jLg(i) {
+        this.Mne && this.vlm && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-StopMove"), this.vlm = !1, this.x3_.SetUIActive(!0), this.GetItem(42).SetUIActive(!0), this.GetItem(1).SetAlpha(0), this.GetItem(3).SetUIActive(!0), this.OnDragEnd?.(i))
     }
     ShowOtherItemUpState() {
-        (ModelManager_1.ModelManager.PlayerInfoModel.GetId() === this.q5t ? (this.D9g || this.vlm || (this.P9g?.PlaySequencePurely("CircleIn"), this.D9g = !0), this.GetItem(40)) : this.GetItem(39)).SetUIActive(!0)
+        (ModelManager_1.ModelManager.PlayerInfoModel.GetId() === this.q5t ? (this.sHg || this.vlm || (this.oHg?.PlaySequencePurely("CircleIn"), this.sHg = !0), this.GetItem(40)) : this.GetItem(39)).SetUIActive(!0)
     }
-    RefreshLockItemState(t) {
-        t ? (t = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), ((this.Mne ?? 0) <= 0 || t !== this.q5t) && (this.GetItem(39).SetUIActive(!0), this.GetItem(3).SetUIActive(!1))) : (this.GetItem(39).SetUIActive(!1), this.GetItem(3).SetUIActive(!0))
+    RefreshLockItemState(i) {
+        i ? (i = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), ((this.Mne ?? 0) <= 0 || i !== this.q5t) && (this.GetItem(39).SetUIActive(!0), this.GetItem(3).SetUIActive(!1))) : (this.GetItem(39).SetUIActive(!1), this.GetItem(3).SetUIActive(!0))
     }
     GetPlayerId() {
         return this.q5t ?? 0
@@ -150,21 +160,21 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
     OnBeforeDestroy() {
         this.SPe?.Clear(), this.SPe = void 0, this.Nzs = void 0, this.PSc = void 0
     }
-    GetGuideUiItemAndUiItemForShowEx(t) {
-        var i;
-        return this.Nzs && t[0].includes("FirstSelf") ? t.length < 2 || void 0 === (i = this.Nzs.GetGuideUiItemAndUiItemForShowEx(t)) ? void 0 : ("G" === t[1] && (i[1] = this.GetButton(0).RootUIComp), i) : this.PSc && t[0].includes("FirstDangoSlot") ? this.PSc.GetGuideUiItemAndUiItemForShowEx(t) : void 0
+    GetGuideUiItemAndUiItemForShowEx(i) {
+        var t;
+        return this.Nzs && i[0].includes("FirstSelf") ? i.length < 2 || void 0 === (t = this.Nzs.GetGuideUiItemAndUiItemForShowEx(i)) ? void 0 : ("G" === i[1] && (t[1] = this.GetButton(0).RootUIComp), t) : this.PSc && i[0].includes("FirstDangoSlot") ? this.PSc.GetGuideUiItemAndUiItemForShowEx(i) : void 0
     }
-    Refresh(t, i, e, s, o, h, r, n = !0) {
-        t && this.Mne !== t && (this.GetItem(5).SetUIActive(!0), this.V5t?.StopSequenceByKey("PlayerOut", !1, !1)), this.U5t(t, i, e, s, h, n), this.RefreshTowerCost(t), this.RefreshWeeklyRogueTag(), this.wyt(o, h), this.RefreshPlayStationItem(r), this.H5t = !1, this.K5t(!1), this.Fzs(), this.DSc(), this.GetItem(15).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!0)
+    Refresh(i, t, e, s, o, h, r, n = !0) {
+        i && this.Mne !== i && (this.GetItem(5).SetUIActive(!0), this.V5t?.StopSequenceByKey("PlayerOut", !1, !1)), this.GetItem(42).SetUIActive(0 < i), this.U5t(i, t, e, s, h, n), this.RefreshTowerCost(i), this.RefreshWeeklyRogueTag(), this.wyt(o, h), this.RefreshPlayStationItem(r), this.H5t = !1, this.K5t(!1), this.Fzs(), this.DSc(), this.GetItem(15).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!0)
     }
-    RefreshPlayStationItem(t) {
-        var i = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId(),
+    RefreshPlayStationItem(i) {
+        var t = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId(),
             e = ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon || ModelManager_1.ModelManager.GameModeModel.IsMulti;
-        i && e ? (this.GetItem(28)?.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 27, "当前第三方信息", ["onlineId", t], ["playStationItem", this.GetItem(28)]), void 0 !== t && "" !== t ? (this.GetText(31)?.SetText(t), this.GetText(31)?.SetUIActive(!0), this.GetItem(30)?.SetUIActive(!1), this.GetItem(29)?.SetUIActive(!0)) : (this.GetText(31)?.SetUIActive(!1), this.GetItem(30)?.SetUIActive(!0), this.GetItem(29)?.SetUIActive(!1))) : (this.GetItem(28)?.SetUIActive(!1), this.GetText(31)?.SetUIActive(!1), this.GetItem(30)?.SetUIActive(!1), this.GetItem(29)?.SetUIActive(!1))
+        t && e ? (this.GetItem(28)?.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 27, "当前第三方信息", ["onlineId", i], ["playStationItem", this.GetItem(28)]), void 0 !== i && "" !== i ? (this.GetText(31)?.SetText(i), this.GetText(31)?.SetUIActive(!0), this.GetItem(30)?.SetUIActive(!1), this.GetItem(29)?.SetUIActive(!0)) : (this.GetText(31)?.SetUIActive(!1), this.GetItem(30)?.SetUIActive(!0), this.GetItem(29)?.SetUIActive(!1))) : (this.GetItem(28)?.SetUIActive(!1), this.GetText(31)?.SetUIActive(!1), this.GetItem(30)?.SetUIActive(!1), this.GetItem(29)?.SetUIActive(!1))
     }
-    U5t(i, e, s, o, h, r) {
-        this.Mne = i, this.BIl = e;
-        var n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i),
+    U5t(t, e, s, o, h, r) {
+        this.Mne = t, this.BIl = e;
+        var n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t),
             e = e ? ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e) : void 0;
         if (n) {
             var a = this.GetText(8),
@@ -178,19 +188,34 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
             this.SetSpineAssetByPath(o, a, _).then(() => {
                 l.SetAlpha(1), _.SetAnimation(0, "idle", !0), l.SetAnchorOffsetX(d[0]), l.SetAnchorOffsetY(d[1]), l.SetUIItemScale(new UE.Vector(d[2], d[2], d[2]))
             });
-            n = this.GetText(9), e = (n && LguiUtil_1.LguiUtil.SetLocalText(n, "LevelShow", s), this.GetItem(25).SetUIActive(!1), !ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon && ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i).IsTrialRole());
-            let t = !0;
-            (ModelManager_1.ModelManager.GameModeModel.IsMulti || ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon) && (t = h === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), this.j5t = !1, !t || e || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || (this.j5t = ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(i), this.j5t && (o = (ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID) ?? 0, this.j5t = o <= 0)), this.GetItem(24).SetUIActive(this.j5t), this.BOf(i), this.pZf(i, r)
+            n = this.GetArtText(9), e = (n && n.SetText(s.toString()), this.GetItem(25).SetUIActive(!1), !ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon && ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t).IsTrialRole());
+            let i = !0;
+            (ModelManager_1.ModelManager.GameModeModel.IsMulti || ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon) && (i = h === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), this.j5t = !1, !i || e || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || (this.j5t = ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(t), this.j5t && (o = (ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID) ?? 0, this.j5t = o <= 0)), this.GetItem(24).SetUIActive(this.j5t), this.BOf(t), this.pZf(t, r), this.C9f(t, h), this.YQC()
         }
     }
-    wyt(i, e) {
-        var s = 0 < i;
+    YQC() {
+        if (this.XQC !== this.j5t) {
+            this.XQC = this.j5t;
+            const e = this.GetSpine(6).GetOwner().GetComponentByClass(UE.UISpineRenderable.StaticClass());
+            var i = this.j5t ? "MI_LGUI_Spine_TextureClip_Desaturate" : "MI_LGUI_Spine_TextureClip",
+                i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i),
+                t = this.j5t ? "MI_LGUI_Spine_TextureClip_Add_Desaturate" : "MI_LGUI_Spine_TextureClip_Add",
+                t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
+            ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.MaterialInterface, i => {
+                i && e.NormalBlendMaterials.Set(e.NormalBlendMaterials.Num() - 1, i)
+            }, 102, this.MemoryTag), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.MaterialInterface, i => {
+                i && (e.AdditiveBlendMaterials.Set(e.AdditiveBlendMaterials.Num() - 1, i), e.MultiplyBlendMaterials.Set(e.MultiplyBlendMaterials.Num() - 1, i), e.ScreenBlendMaterials.Set(e.ScreenBlendMaterials.Num() - 1, i))
+            }, 102, this.MemoryTag)
+        }
+    }
+    wyt(t, e) {
+        var s = 0 < t;
         if (this.GetItem(12).SetUIActive(s), this.GetSprite(14).SetUIActive(!1), s) {
-            let t = void 0;
-            s = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), s = (t = s ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX, this.SPe.StopSequenceByKey("LocationNotice", !1, !0), s && this.q5t !== e && this.SPe.PlayLevelSequenceByName("LocationNotice"), StringUtils_1.StringUtils.Format(t, i.toString())), s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s), s = (this.SetSpriteByPath(s, this.GetSprite(13), !1), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(e)?.PingState);
+            let i = void 0;
+            s = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), s = (i = s ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX, this.SPe.StopSequenceByKey("LocationNotice", !1, !0), s && this.q5t !== e && this.SPe.PlayLevelSequenceByName("LocationNotice"), StringUtils_1.StringUtils.Format(i, t.toString())), s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s), s = (this.SetSpriteByPath(s, this.GetSprite(13), !1), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(e)?.PingState);
             this.RefreshPing(s)
         }
-        this.G5t = i, this.q5t = e
+        this.G5t = t, this.q5t = e
     }
     Reset() {
         this.SPe?.Clear(), this.SPe = void 0, this.b5t = void 0, this.ResetRole()
@@ -205,41 +230,41 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
         return this.G5t
     }
     ResetRole() {
-        this.Mne ? (this.F5t?.StopSequenceByKey("PlayerIn", !1, !1), this.V5t?.PlayLevelSequenceByName("PlayerOut")) : this.GetItem(5).SetUIActive(!1), this.q5t = void 0, this.Mne = void 0, this.G5t = void 0, this.H5t = !1, this.K5t(!1), this.GetItem(12).SetUIActive(!1), this.GetSprite(14).SetUIActive(!1), this.GetItem(15).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!0), this.GetItem(1).SetUIActive(!0), this.DSc()
+        this.Mne ? (this.F5t?.StopSequenceByKey("PlayerIn", !1, !1), this.V5t?.PlayLevelSequenceByName("PlayerOut")) : this.GetItem(5).SetUIActive(!1), this.q5t = void 0, this.Mne = void 0, this.G5t = void 0, this.H5t = !1, this.K5t(!1), this.GetItem(12).SetUIActive(!1), this.GetSprite(14).SetUIActive(!1), this.GetItem(15).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!0), this.GetItem(1).SetUIActive(!0), this.GetItem(42).SetUIActive(!1), this.DSc()
     }
-    RefreshPing(t) {
-        let i = void 0;
-        switch (t) {
+    RefreshPing(i) {
+        let t = void 0;
+        switch (i) {
             case Protocol_1.Aki.Protocol.r7s.Proto_UNKNOWN:
-                i = "SP_SignalUnknown";
+                t = "SP_SignalUnknown";
                 break;
             case Protocol_1.Aki.Protocol.r7s.Proto_POOR:
-                i = "SP_SignalPoor"
+                t = "SP_SignalPoor"
         }
-        var e, t = this.GetSprite(14);
-        i ? (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), this.SetSpriteByPath(e, t, !1), t.SetUIActive(!0)) : t.SetUIActive(!1)
+        var e, i = this.GetSprite(14);
+        t ? (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.SetSpriteByPath(e, i, !1), i.SetUIActive(!0)) : i.SetUIActive(!1)
     }
-    SetCanAddRole(t) {
-        this.GetItem(3).SetUIActive(t), this.GetItem(4).SetUIActive(!t)
+    SetCanAddRole(i) {
+        this.GetItem(3).SetUIActive(i), this.GetItem(4).SetUIActive(!i)
     }
     RefreshPrepareState() {
-        var t = ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon,
-            i = this.GetItem(15),
+        var i = ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon,
+            t = this.GetItem(15),
             e = this.GetItem(17),
             s = this.GetItem(24);
-        if (e.SetUIActive(!1), i.SetUIActive(!1), t)
+        if (e.SetUIActive(!1), t.SetUIActive(!1), i)
             if (!ModelManager_1.ModelManager.EditBattleTeamModel.IsRoleConflict(this.q5t, this.Mne) || TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() || ModelManager_1.ModelManager.DangoAbyssModel.CheckInAbyssEditFormationState()) {
                 s.SetUIActive(this.j5t);
-                t = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo();
-                if (t) {
-                    var o = t.qVn,
+                i = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo();
+                if (i) {
+                    var o = i.qVn,
                         h = this.q5t ?? o;
                     switch (ModelManager_1.ModelManager.InstanceDungeonModel.GetPlayerUiState(h)) {
                         case Protocol_1.Aki.Protocol.G5s.Proto_Selecting:
-                            i.SetUIActive(!0), this.GetItem(16).SetUIActive(!0), this.G2e !== Protocol_1.Aki.Protocol.G5s.Proto_Selecting && this.SPe.PlayLevelSequenceByName("Connecting"), this.G2e = Protocol_1.Aki.Protocol.G5s.Proto_Selecting;
+                            t.SetUIActive(!0), this.GetItem(16).SetUIActive(!0), this.G2e !== Protocol_1.Aki.Protocol.G5s.Proto_Selecting && this.SPe.PlayLevelSequenceByName("Connecting"), this.G2e = Protocol_1.Aki.Protocol.G5s.Proto_Selecting;
                             break;
                         case Protocol_1.Aki.Protocol.G5s.CTs:
-                            h !== o && (i.SetUIActive(!0), this.GetItem(16).SetUIActive(!1), this.G2e !== Protocol_1.Aki.Protocol.G5s.CTs && this.SPe.PlayLevelSequenceByName("Match"), this.G2e = Protocol_1.Aki.Protocol.G5s.CTs);
+                            h !== o && (t.SetUIActive(!0), this.GetItem(16).SetUIActive(!1), this.G2e !== Protocol_1.Aki.Protocol.G5s.CTs && this.SPe.PlayLevelSequenceByName("Match"), this.G2e = Protocol_1.Aki.Protocol.G5s.CTs);
                             break;
                         default:
                             this.G2e = Protocol_1.Aki.Protocol.G5s.Proto_Wait
@@ -247,60 +272,87 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
                 }
             } else s.SetUIActive(!1), e.SetUIActive(!0)
     }
-    SetMatchState(t) {
-        this.H5t !== t && (this.H5t = t, this.Mne && (t ? (this.F5t?.StopSequenceByKey("PlayerIn", !1, !1), this.SPe?.StopSequenceByKey("LocationNotice", !1, !0), this.V5t?.PlayLevelSequenceByName("PlayerOut")) : (this.V5t?.StopSequenceByKey("PlayerOut", !1, !1), this.SPe?.StopSequenceByKey("LocationNotice", !1, !0), this.F5t?.IsPlayingSequence("PlayerIn") || this.F5t?.PlayLevelSequenceByName("PlayerIn"))), this.K5t(t))
+    SetMatchState(i) {
+        this.H5t !== i && (this.H5t = i, this.Mne && (i ? (this.F5t?.StopSequenceByKey("PlayerIn", !1, !1), this.SPe?.StopSequenceByKey("LocationNotice", !1, !0), this.V5t?.PlayLevelSequenceByName("PlayerOut")) : (this.V5t?.StopSequenceByKey("PlayerOut", !1, !1), this.SPe?.StopSequenceByKey("LocationNotice", !1, !0), this.F5t?.IsPlayingSequence("PlayerIn") || this.F5t?.PlayLevelSequenceByName("PlayerIn"))), this.K5t(i))
     }
-    K5t(t) {
-        this.GetItem(2).SetUIActive(t), this.GetItem(3).SetUIActive(!t), this.GetButton(0).SetSelfInteractive(!t), t ? (this.F5t?.StopSequenceByKey("PlayerIn", !1, !0), this.SPe?.PlayLevelSequenceByName("Matching")) : (this.SPe?.StopSequenceByKey("Matching", !1, !0), this.Mne && !this.F5t?.IsPlayingSequence("PlayerIn") && this.F5t?.PlayLevelSequenceByName("PlayerIn"))
+    K5t(i) {
+        this.GetItem(2).SetUIActive(i), this.GetItem(3).SetUIActive(!i), this.GetButton(0).SetSelfInteractive(!i), i ? (this.F5t?.StopSequenceByKey("PlayerIn", !1, !0), this.SPe?.PlayLevelSequenceByName("Matching")) : (this.SPe?.StopSequenceByKey("Matching", !1, !0), this.Mne && !this.F5t?.IsPlayingSequence("PlayerIn") && this.F5t?.PlayLevelSequenceByName("PlayerIn"))
     }
-    SetMatchTime(t) {
-        this.GetText(23).SetText(TimeUtil_1.TimeUtil.GetTimeString(t))
+    SetMatchTime(i) {
+        this.GetText(23).SetText(TimeUtil_1.TimeUtil.GetTimeString(i))
     }
     RefreshWeeklyRogueTag() {
         ModelManager_1.ModelManager.WeeklyRogueModel.IsWeeklyRogueOpen() && (this.GetItem(32).SetUIActive(ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(this.Mne)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(33), "WeeklyRogueTag"))
     }
-    RefreshTowerCost(t) {
+    RefreshTowerCost(i) {
         if (ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation()) {
-            var i = ModelManager_1.ModelManager.TowerModel.GetRoleRemainCost(t, ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties),
+            var t = ModelManager_1.ModelManager.TowerModel.GetRoleRemainCost(i, ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties),
                 e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor)?.Cost;
-            const s = i < e,
-                o = ModelManager_1.ModelManager.TowerModel.GetFloorIncludeRole(t, ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor);
-            t = s && !o;
+            const s = t < e,
+                o = ModelManager_1.ModelManager.TowerModel.GetFloorIncludeRole(i, ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor);
+            i = s && !o;
             this.GetItem(18).SetUIActive(!0), this.O5t || (this.O5t = new TowerCostItem_1.TowerCostItem, this.O5t.CreateThenShowByActorAsync(this.GetItem(21).GetOwner()).finally(() => {
                 this.O5t.SetUiActive(!s && !o)
             })), this.k5t || (this.k5t = new TowerCostItem_1.TowerCostItem, this.k5t.CreateThenShowByActorAsync(this.GetItem(22).GetOwner()).finally(() => {
                 this.k5t.SetUiActive(!s || o)
-            })), this.GetItem(19).SetUIActive(t), this.GetItem(20).SetUIActive(!t), this.O5t.SetUiActive(!s && !o), this.k5t.SetUiActive(!s || o), s || o ? o && this.k5t.Update(i) : (this.O5t.Update(i), this.k5t.Update(i - e))
+            })), this.GetItem(19).SetUIActive(i), this.GetItem(20).SetUIActive(!i), this.O5t.SetUiActive(!s && !o), this.k5t.SetUiActive(!s || o), s || o ? o && this.k5t.Update(t) : (this.O5t.Update(t), this.k5t.Update(t - e))
         } else this.GetItem(18).SetUIActive(!1)
     }
     async xSc() {
-        var t, i = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig;
-        i && 33 === i.InstSubType && (i = this.GetItem(5), await (t = new UiPanelFormationRoleDangoExtension_1.UiPanelFormationRoleDangoExtension).CreateThenShowByActorAsync(i.GetOwner()), t.SetRelativeUiActive(!0), this.PSc = t, this.VRc = new RoleFormationLikeItem_1.RoleFormationLikeItem, await this.VRc.CreateThenShowByActorAsync(this.GetItem(34).GetOwner()), this.VRc.SetActive(!1))
+        var i, t = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig;
+        t && 33 === t.InstSubType && (t = this.GetItem(5), await (i = new UiPanelFormationRoleDangoExtension_1.UiPanelFormationRoleDangoExtension).CreateThenShowByActorAsync(t.GetOwner()), i.SetRelativeUiActive(!0), this.PSc = i, this.VRc = new RoleFormationLikeItem_1.RoleFormationLikeItem, await this.VRc.CreateThenShowByActorAsync(this.GetItem(34).GetOwner()), this.VRc.SetActive(!1))
     }
     DSc() {
-        var t;
-        this.PSc && (t = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), t = void 0 !== this.q5t && this.q5t <= 0 ? t : this.q5t, this.PSc.Refresh(this.cC, this.Mne ?? 0, t), ModelManager_1.ModelManager.DangoAbyssModel.CheckIsInMatch()) && (this.VRc?.SetActive(!0), this.VRc?.Refresh(t))
+        var i;
+        this.PSc && (i = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), i = void 0 !== this.q5t && this.q5t <= 0 ? i : this.q5t, this.PSc.Refresh(this.cC, this.Mne ?? 0, i), ModelManager_1.ModelManager.DangoAbyssModel.CheckIsInMatch()) && (this.VRc?.SetActive(!0), this.VRc?.Refresh(i))
     }
     async Vzs() {
-        var t, i;
-        TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() && (t = this.GetItem(5), await (i = new UiPanelFormationRolePhantomExtension_1.UiPanelFormationRolePhantomExtension(this.RootItem)).CreateThenShowByActorAsync(t.GetOwner()), i.SetRelativeUiActive(!0), this.Nzs = i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnShowPhantomInFormation))
+        var i, t;
+        TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() && (i = this.GetItem(5), await (t = new UiPanelFormationRolePhantomExtension_1.UiPanelFormationRolePhantomExtension(this.RootItem)).CreateThenShowByActorAsync(i.GetOwner()), t.SetRelativeUiActive(!0), this.Nzs = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnShowPhantomInFormation))
     }
     Fzs() {
-        var t, i, e;
-        this.Nzs && (t = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), i = void 0 !== this.q5t && this.q5t <= 0 ? t : this.q5t, e = this.Mne, this.Nzs.PlayerId = i, this.Nzs.RoleCfgId = e, e = TowerDefenceController_1.TowerDefenseController.BuildTeamPhantomIconData(i, e), this.Nzs.SetIcon(e, TowerDefenceController_1.TowerDefenseController.CheckIsSelf(i)), this.Nzs.SetRedDotActive(t === i && !e))
+        var i, t, e;
+        this.Nzs && (i = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), t = void 0 !== this.q5t && this.q5t <= 0 ? i : this.q5t, e = this.Mne, this.Nzs.PlayerId = t, this.Nzs.RoleCfgId = e, e = TowerDefenceController_1.TowerDefenseController.BuildTeamPhantomIconData(t, e), this.Nzs.SetIcon(e, TowerDefenceController_1.TowerDefenseController.CheckIsSelf(t)), this.Nzs.SetRedDotActive(i === t && !e))
     }
     async xOf() {
         this.UOf = new RoleTrialLabelItem_1.RoleTrialLabelItem, await this.UOf.CreateThenShowByActorAsync(this.GetItem(35).GetOwner()), this.UOf.SetActive(!1)
     }
-    BOf(t) {
-        !RoleUtils_1.RoleUtils.IsTrialRole(t) || 0 === RoleUtils_1.RoleUtils.GetTrialRoleType(t) ? this.UOf?.SetUiActive(!1) : (this.UOf?.SetUiActive(!0), this.UOf?.Refresh(t))
+    BOf(i) {
+        !RoleUtils_1.RoleUtils.IsTrialRole(i) || 0 === RoleUtils_1.RoleUtils.GetTrialRoleType(i) ? this.UOf?.SetUiActive(!1) : (this.UOf?.SetUiActive(!0), this.UOf?.Refresh(i))
     }
-    pZf(t, i) {
+    pZf(i, t) {
         var e = this.GetItem(36);
-        RoleUtils_1.RoleUtils.IsSpecialTrialRole(t) ? i ? (e.SetUIActive(!1), (i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t, {
+        RoleUtils_1.RoleUtils.IsSpecialTrialRole(i) ? t ? (e.SetUIActive(!1), (t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(i, {
             ParamType: 0,
             OnlyMyRole: !0
-        })) && i.EntityHandle && i.EntityHandle.Entity ? this.j5t = ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(t) : (i = (ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID) ?? 0, this.j5t = i <= 0), this.GetItem(24).SetUIActive(this.j5t)) : e.SetUIActive(!0) : e.SetUIActive(!1)
+        })) && t.EntityHandle && t.EntityHandle.Entity ? this.j5t = ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(i) : (t = (ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID) ?? 0, this.j5t = t <= 0), this.GetItem(24).SetUIActive(this.j5t)) : e.SetUIActive(!0) : e.SetUIActive(!1)
+    }
+    C9f(i, t) {
+        if (this.YPC) {
+            var e = ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(i);
+            if (this.YPC.SetUiActive(e), e) {
+                var {
+                    IsMulti: e,
+                    MultiSkillBranchId: s
+                } = this.cHC(t), o = t === ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+                if (e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 联机编队角色技能分支刷新", ["position", this.cC], ["playerId", t], ["selfPlayerId", ModelManager_1.ModelManager.PlayerInfoModel.GetId()], ["multiSkillBranchId", s]), e && !o) {
+                    this.YPC.SetToggleInteractive(!1);
+                    const h = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(i, s);
+                    void this.YPC.SetActiveBranchIndex(h)
+                } else {
+                    this.YPC.SetToggleInteractive(!0);
+                    const h = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(i);
+                    this.YPC.SetActiveBranchIndex(h), this.YPC.RefreshIcon(this.JPC)
+                }
+            }
+        }
+    }
+    cHC(t) {
+        var i, e = {
+            IsMulti: !1,
+            MultiSkillBranchId: 0
+        };
+        return ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo() ? (e.IsMulti = !0, i = ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarFormationDataList().find(i => i.GetPlayerId() === t), e.MultiSkillBranchId = i?.GetMultiSkillBranchId() ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 95, "[玩法技能分支] [匹配信息]", ["position", this.cC], ["playerId", t], ["configId", this.Mne], ["multiSkillBranchId", e.MultiSkillBranchId])) : ModelManager_1.ModelManager.GameModeModel.IsMulti && (e.IsMulti = !0, e.MultiSkillBranchId = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationSkillBranchId(this.cC), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("InstanceDungeon", 95, "[玩法技能分支] [多人大世界编队]", ["position", this.cC], ["multiSkillBranchId", e.MultiSkillBranchId]), e
     }
 }
 exports.FormationRoleView = FormationRoleView;

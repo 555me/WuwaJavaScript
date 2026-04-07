@@ -52,7 +52,7 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
             }
             this.TimeScaleMap.delete(o.Id), this.TimeScaleList.Pop()
         }
-        var s, n = this.Entity.GetComponent(15),
+        var s, n = this.Entity.GetComponent(17),
             n = (!this.ActorComp || this.ActorComp.IsMoveAutonomousProxy || n && n.IsDead() || (t = this.gKr, r = this.gKr), 0 <= this.Ix1 && (t = this.Ix1, r = this.Ix1), this.FreezeTimeScaleInternal = t, this.GetTopForeverTimeScale()),
             n = (t *= n, r * this.Entity.TimeDilation * ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * n);
         n !== this.LastAkTimeScale && (s = this.ActorComp?.Owner) && (this.J81 || AudioSystem_1.AudioSystem.SetRtpcValue("entity_time_scale_combat", n, {
@@ -69,13 +69,13 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
         this.Ix1 = -1, e && this.OnTick(0)
     }
     SetTimeScale(e, t, i, r, o, s, n = !1) {
-        var a = this.Entity.GetComponent(185)?.BuffEffectManager?.FilterFirstById(85);
+        var a = this.Entity.GetComponent(187)?.BuffEffectManager?.FilterFirstById(85);
         return a ? a.SetTimeScale(e, t, i, r, o, s, n) : super.SetTimeScale(e, t, i, r, o, s, n)
     }
     RemoveTimeScale(e) {
-        var t = this.Entity.GetComponent(185)?.BuffEffectManager?.FilterFirstById(85);
+        var t = this.Entity.GetComponent(187)?.BuffEffectManager?.FilterFirstById(85);
         t ? t.RemoveTimeScale(e) : super.RemoveTimeScale(e)
     }
 };
-CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(190)], CharacterTimeScaleComponent), exports.CharacterTimeScaleComponent = CharacterTimeScaleComponent;
+CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(192)], CharacterTimeScaleComponent), exports.CharacterTimeScaleComponent = CharacterTimeScaleComponent;
 //# sourceMappingURL=CharacterTimeScaleComponent.js.map

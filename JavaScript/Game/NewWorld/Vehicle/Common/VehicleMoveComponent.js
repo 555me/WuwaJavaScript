@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.VehicleMoveComponent = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
+    QueryTypeDefine_1 = require("../../../../Core/Define/QueryTypeDefine"),
     EntityComponent_1 = require("../../../../Core/Entity/EntityComponent"),
     RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent"),
     Quat_1 = require("../../../../Core/Utils/Math/Quat"),
@@ -19,6 +20,7 @@ const UE = require("ue"),
     Transform_1 = require("../../../../Core/Utils/Math/Transform"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
+    TraceElementCommon_1 = require("../../../../Core/Utils/TraceElementCommon"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
@@ -28,15 +30,19 @@ const UE = require("ue"),
     MIN_MOVE_SPEED = 20,
     INVALID_FORCE_SPEED = -1e8,
     cannotResponseInputTag = [-648310348, -2044964178, 1008164187, 191377386],
-    splineDebugColor = new UE.LinearColor(1, 0, 0, 1);
+    splineDebugColor = new UE.LinearColor(1, 0, 0, 1),
+    HEIGHT_DETECT = 500,
+    PROFILE_KEY = "VehicleMoveComponent_GetHeightAboveGround";
 let VehicleMoveComponent = class VehicleMoveComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.AnimComp = void 0, this.TagComponent = void 0, this.AudioComp = void 0, this.UeMovementMgrComp = void 0, this.VehicleMovement = void 0, this.UeMovementDisableHandle = 0, this.AutoUpdateUeMovementTickState = !0, this.IsMoving = !1, this.HasMoveInput = !1, this.IsSpecialMove = !1, this.IsMovePath = !1, this.DeltaTimeSeconds = 0, this.IsStopInternal = !1, this.ForceSpeed = Vector_1.Vector.Create(INVALID_FORCE_SPEED, INVALID_FORCE_SPEED, INVALID_FORCE_SPEED), this.Speed = 0, this.AimYawRate = 0, this.Acceleration = Vector_1.Vector.Create(), this.PreviousAimYaw = 0, this.PreviousVelocity = Vector_1.Vector.Create(), this.TurnRate = 1, this.CanMoveWithDistanceInternal = !0, this.CanMoveFromInputInternal = !0, this.AdditiveTurnYaw = 0, this.AdditiveTurnYawCache = 0, this.AdditiveTurnDuration = 0, this.AdditiveTurnElapsedTime = 0, this.CannotResponseInputCount = 0, this.CanResponseInputTasks = new Array, this.GravityDirectInternal = Vector_1.Vector.Create(0, 0, -1), this.GravityUpInternal = Vector_1.Vector.Create(0, 0, 1), this.IsStandardGravityInternal = !0, this.DebugCurve = void 0, this.IsSummoningPerform = !1, this.CreatureProperty = void 0, this.TmpVector = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpTrans = Transform_1.Transform.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.zum = 2, this.StopMoveContinuousTime = 0, this.vyf = 1e3, this.OnResponseInputTagsChanged = (t, i) => {
+        super(...arguments), this.ActorComp = void 0, this.AnimComp = void 0, this.TagComponent = void 0, this.AudioComp = void 0, this.UeMovementMgrComp = void 0, this.VehicleMovement = void 0, this.UeMovementDisableHandle = 0, this.AutoUpdateUeMovementTickState = !0, this.IsMoving = !1, this.HasMoveInput = !1, this.IsSpecialMove = !1, this.IsMovePath = !1, this.DeltaTimeSeconds = 0, this.IsStopInternal = !1, this.ForceSpeed = Vector_1.Vector.Create(INVALID_FORCE_SPEED, INVALID_FORCE_SPEED, INVALID_FORCE_SPEED), this.SphereTrace = void 0, this.CharHeightAboveGround = -1, this.CharHeightAboveGroundDetectHeight = -1, this.CharHeightAboveWater = -1, this.CharHeightAboveWaterDetectHeight = -1, this.Speed = 0, this.AimYawRate = 0, this.Acceleration = Vector_1.Vector.Create(), this.PreviousAimYaw = 0, this.PreviousVelocity = Vector_1.Vector.Create(), this.TurnRate = 1, this.CanMoveWithDistanceInternal = !0, this.CanMoveFromInputInternal = !0, this.AdditiveTurnYaw = 0, this.AdditiveTurnYawCache = 0, this.AdditiveTurnDuration = 0, this.AdditiveTurnElapsedTime = 0, this.CannotResponseInputCount = 0, this.CanResponseInputTasks = new Array, this.GravityDirectInternal = Vector_1.Vector.Create(0, 0, -1), this.GravityUpInternal = Vector_1.Vector.Create(0, 0, 1), this.IsStandardGravityInternal = !0, this.DebugCurve = void 0, this.IsSummoningPerform = !1, this.CreatureProperty = void 0, this.TmpVector = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpTrans = Transform_1.Transform.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.zum = 2, this.StopMoveContinuousTime = 0, this.vyf = 1e3, this.UWi = (t, i) => {
+            i && 5 === this.VehicleMovement?.MotorSubState && this.VehicleMovement.SetMotorSubState(3)
+        }, this.OnResponseInputTagsChanged = (t, i) => {
             i ? (0 === this.CannotResponseInputCount && (this.HasMoveInput = !1), ++this.CannotResponseInputCount) : --this.CannotResponseInputCount
         }, this.OnEnterVehicle = t => {
             t.IsDriver && t.IsRolePassenger() && (this.AutoUpdateUeMovementTickState = !1, this.UeMovementDisableHandle) && (this.UeMovementMgrComp.Enable(this.UeMovementDisableHandle, "进入载具主动启用移动组件Tick"), this.UeMovementDisableHandle = 0)
-        }, this.OnLeaveVehicle = t => {
-            t.IsDriver && t.IsRolePassenger() && (this.AutoUpdateUeMovementTickState = !0)
+        }, this.OnLeaveVehicleWrapper = (t, i) => {
+            this.OnLeaveVehicle(t, i)
         }
     }
     get CanMoveFromInput() {
@@ -58,17 +64,17 @@ let VehicleMoveComponent = class VehicleMoveComponent extends EntityComponent_1.
         return this.IsStandardGravityInternal = !0, this.GravityDirectInternal.Set(0, 0, -1), this.GravityUpInternal.Set(0, 0, 1), !0
     }
     OnStart() {
-        if (this.ActorComp = this.Entity.GetComponent(248), this.AnimComp = this.Entity.GetComponent(249), this.TagComponent = this.Entity.GetComponent(218), this.AudioComp = this.Entity.GetComponent(256), this.InitCreatureProperty(), this.UeMovementMgrComp = this.Entity.GetComponent(260), this.UeMovementDisableHandle = this.UeMovementMgrComp.Disable("载具出生时默认关闭移动组件"), this.VehicleMovement = this.ActorComp.Actor.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
+        if (this.ActorComp = this.Entity.GetComponent(250), this.AnimComp = this.Entity.GetComponent(251), this.TagComponent = this.Entity.GetComponent(220), this.AudioComp = this.Entity.GetComponent(258), this.InitCreatureProperty(), this.UeMovementMgrComp = this.Entity.GetComponent(262), this.UeMovementDisableHandle = this.UeMovementMgrComp.Disable("载具出生时默认关闭移动组件"), this.VehicleMovement = this.ActorComp.Actor.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
         if (this.GravityDirectInternal.FromUeVector(this.VehicleMovement.Kuro_GetGravityDirect()), this.IsStandardGravityInternal = Math.abs(this.GravityDirectInternal.Z + 1) < MathUtils_1.MathUtils.SmallNumber, this.IsStandardGravityInternal && this.GravityDirectInternal.Set(0, 0, -1), this.GravityDirectInternal.UnaryNegation(this.GravityUpInternal), "Motorcycle" === this.ActorComp?.CreatureData.GetBaseInfo()?.Category.VehicleType ? this.zum = this.VehicleMovement.GravityScale : this.VehicleMovement.GravityScale = this.zum, this.InitGravityDirect(), this.CannotResponseInputCount = 0, this.TagComponent)
             for (const t of cannotResponseInputTag) this.TagComponent.HasTag(t) && ++this.CannotResponseInputCount, this.CanResponseInputTasks.push(this.TagComponent.ListenForTagAddOrRemove(t, this.OnResponseInputTagsChanged));
-        return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle), !0
+        return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicleWrapper), this.TagComponent.AddTagAddOrRemoveListener(2131842839, this.UWi), !0
     }
     OnActivate() {
         var t = this.ActorComp.CreatureData.ComponentDataMap.get("pAc")?.pAc;
         t && ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SyncVehicleMoveAlongPath(this.Entity, t.dTs)
     }
     OnTick(i) {
-        if (this.DrawDebugCurve(), super.OnTick(i), this.CanMoveWithDistanceInternal = this.Entity.DistanceWithCamera <= 7e3, this.ActorComp && (this.DeltaTimeSeconds = i * MathUtils_1.MathUtils.MillisecondToSecond, !this.IsSpecialMove)) {
+        if (this.CharHeightAboveGround = -1, this.CharHeightAboveGroundDetectHeight = -1, this.CharHeightAboveWater = -1, this.CharHeightAboveWaterDetectHeight = -1, this.DrawDebugCurve(), super.OnTick(i), this.CanMoveWithDistanceInternal = this.Entity.DistanceWithCamera <= 7e3, this.ActorComp && (this.DeltaTimeSeconds = i * MathUtils_1.MathUtils.MillisecondToSecond, !this.IsSpecialMove)) {
             this.IsStopInternal ? this.Speed = 0 : this.Speed = this.ActorComp.ActorVelocityProxy.Size(), this.IsMoving = this.Speed > MIN_MOVE_SPEED, this.IsMovePath || this.AudioComp?.UpdateVehicleMoveSound(this.Speed, this.ActorComp.Owner), this.UpdateUeMovementDisableState(i);
             var s = 1 < this.Entity.GetTickInterval() && this.AnimComp?.Valid && this.ActorComp.Owner.WasRecentlyRenderedOnScreen();
             let t = void 0;
@@ -77,7 +83,7 @@ let VehicleMoveComponent = class VehicleMoveComponent extends EntityComponent_1.
     }
     OnEnd() {
         for (const t of this.CanResponseInputTasks) t.EndTask();
-        return this.CanResponseInputTasks.length = 0, this.StopMove(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle), !0
+        return this.CanResponseInputTasks.length = 0, this.StopMove(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicleWrapper), this.TagComponent.RemoveTagAddOrRemoveListener(2131842839, this.UWi), !0
     }
     SetInfoVar() {
         this.DeltaTimeSeconds > MathUtils_1.MathUtils.SmallNumber && (this.Acceleration.DeepCopy(this.ActorComp.ActorVelocityProxy), this.Acceleration.SubtractionEqual(this.PreviousVelocity), this.Acceleration.DivisionEqual(this.DeltaTimeSeconds), this.AimYawRate = Math.abs(this.ActorComp.ActorRotationProxy.Yaw - this.PreviousAimYaw) / this.DeltaTimeSeconds), this.HasMoveInput = GravityUtils_1.GravityUtils.GetPlanarSizeSquared2dForActor(this.ActorComp, this.ActorComp.InputDirectProxy) > MathUtils_1.MathUtils.SmallNumber
@@ -117,6 +123,9 @@ let VehicleMoveComponent = class VehicleMoveComponent extends EntityComponent_1.
     }
     SetForceSpeed(t) {
         t.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "SetForceSpeed Contains NaN", ["speed", t]), this.ForceSpeed.DeepCopy(t), this.ActorComp && (this.ActorComp.SetActorVelocity(this.ForceSpeed), this.ActorComp.ResetCachedVelocityTime())
+    }
+    OnLeaveVehicle(t, i) {
+        t.IsDriver && t.IsRolePassenger() && (this.AutoUpdateUeMovementTickState = !0)
     }
     EnableUeMovementTick(t) {
         this.AutoUpdateUeMovementTickState && this.UeMovementMgrComp && this.UeMovementDisableHandle && (this.UeMovementMgrComp.Enable(this.UeMovementDisableHandle, t), this.UeMovementDisableHandle = 0, this.StopMoveContinuousTime = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 50, "开启移动组件Tick", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])
@@ -175,7 +184,10 @@ let VehicleMoveComponent = class VehicleMoveComponent extends EntityComponent_1.
         return this.VehicleMovement ? this.VehicleMovement.MotorSubState : 0
     }
     SetMotorSubState(t) {
-        this.VehicleMovement && (this.VehicleMovement.MotorSubState = t)
+        this.VehicleMovement && this.VehicleMovement.SetMotorSubState(t)
+    }
+    SwitchAirMode() {
+        this.VehicleMovement && !this.TagComponent?.HasTag(2131842839) && (3 === this.VehicleMovement.MotorSubState ? this.VehicleMovement.SetMotorSubState(5) : 5 === this.VehicleMovement.MotorSubState && this.VehicleMovement.SetMotorSubState(3))
     }
     SmoothVehicleRotation(t, i, s, h = !1, e = "Movement.SmoothCharacterRotation", o = !0) {
         var r = this.ActorComp.ActorRotationProxy;
@@ -187,6 +199,13 @@ let VehicleMoveComponent = class VehicleMoveComponent extends EntityComponent_1.
     ResetGravityScale() {
         this.VehicleMovement.GravityScale = this.zum
     }
+    InitTraceInfo() {
+        this.SphereTrace || (this.SphereTrace = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.SphereTrace.WorldContextObject = this.ActorComp.Owner, this.SphereTrace.bIsSingle = !0, this.SphereTrace.bIgnoreSelf = !0, this.SphereTrace.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible))
+    }
+    GetHeightAboveGround(t = HEIGHT_DETECT) {
+        var i, s;
+        return this.CharHeightAboveGroundDetectHeight >= t || (this.InitTraceInfo(), this.CharHeightAboveGroundDetectHeight = t, i = this.ActorComp.ActorLocationProxy, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.SphereTrace, i), this.TmpVector.DeepCopy(i), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.ActorComp, this.TmpVector, -t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.SphereTrace, this.TmpVector), this.SphereTrace.Radius = this.ActorComp.ScaledRadius, i = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.SphereTrace, PROFILE_KEY), s = this.SphereTrace.HitResult, i && s.bBlockingHit ? this.CharHeightAboveGround = s.TimeArray.Get(0) * t : this.CharHeightAboveGround = t), this.CharHeightAboveGround
+    }
 };
-VehicleMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(250)], VehicleMoveComponent), exports.VehicleMoveComponent = VehicleMoveComponent;
+VehicleMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(252)], VehicleMoveComponent), exports.VehicleMoveComponent = VehicleMoveComponent;
 //# sourceMappingURL=VehicleMoveComponent.js.map

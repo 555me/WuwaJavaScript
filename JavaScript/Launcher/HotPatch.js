@@ -290,6 +290,7 @@ class HotPatch {
             t = (t.s_step_id = "clear_patch_resources", HotPatchLogReport_1.HotPatchLogReport.Report(t), ResPackageInfo_1.ResPackageInfo.LauncherInfo.ClearRecord(), ResPackageInfo_1.ResPackageInfo.ResourceInfo.ClearRecord(), ResPackageInfo_1.ResPackageInfo.GetAllLanguageInfos());
         for (const _ of t) _.ClearRecord();
         for ([, e] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo) e.ClearRecord();
+        LauncherLog_1.LauncherLog.Info("清理全量包,精简包选择记录"), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.HasSelectedMaxOrMinPack);
         var t = new HotPatchLogReport_1.HotPatchLog,
             a = (t.s_step_id = "clear_patch_check", new Array),
             o = UE.KuroLauncherLibrary.GameSavedDir() + "Resources/" + UE.KuroLauncherLibrary.GetAppVersion(),

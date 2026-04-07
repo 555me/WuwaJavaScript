@@ -24,11 +24,11 @@ let MotorcycleStrengthComponent = class MotorcycleStrengthComponent extends Enti
     }
     OnStart() {
         var t;
-        return this.TagComp = this.Entity.GetComponent(218), !!this.TagComp && (t = this.Entity.GetComponent(0), this.IsCtrlByMe = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t?.GetPlayerId(), this.IsCtrlByMe && FormationAttributeController_1.FormationAttributeController.AddValueListener(14, this.Pni), !0)
+        return this.TagComp = this.Entity.GetComponent(220), !!this.TagComp && (t = this.Entity.GetComponent(0), this.IsCtrlByMe = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t?.GetPlayerId(), this.IsCtrlByMe && FormationAttributeController_1.FormationAttributeController.AddValueListener(14, this.Pni), !0)
     }
     OnEnd() {
         return this.IsCtrlByMe && FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14, this.Pni), !0
     }
 };
-MotorcycleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(275)], MotorcycleStrengthComponent), exports.MotorcycleStrengthComponent = MotorcycleStrengthComponent;
+MotorcycleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(277)], MotorcycleStrengthComponent), exports.MotorcycleStrengthComponent = MotorcycleStrengthComponent;
 //# sourceMappingURL=MotorcycleStrengthComponent.js.map

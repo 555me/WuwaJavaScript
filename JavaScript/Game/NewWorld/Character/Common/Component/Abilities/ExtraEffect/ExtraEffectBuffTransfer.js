@@ -12,7 +12,7 @@ class ExtraEffectBuffTransfer extends ExtraEffectBase_1.BuffEffect {
     constructor() {
         super(...arguments), this.BuffIds = [], this.RecordDuration = 0, this.EffectInternal = 0, this.BuffTransferRecords = [], this.KillRecord = void 0, this.NextExecutionTime = -1, this.RecordValidTime = -1, this.BuffStack = [], this.OnEvent = (e, t, i, s) => {
             if (i.SkillMessageId && i.BulletMessageId) {
-                t = t.GetComponent(223);
+                t = t.GetComponent(225);
                 if (t) {
                     var r = this.BuffTransferRecords.findIndex(e => e.RecordSkillMessageId === i.SkillMessageId),
                         f = this.BuffTransferRecords.findIndex(e => e.TargetSkillMessageId === i.SkillMessageId);

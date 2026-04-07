@@ -70,7 +70,7 @@ class TsUiNavigationBehaviorListener extends UE.UINavigationBehaviour {
         this.IsInitAnimController || (this.IsInitAnimController = !0, this.ScrollProxy && (this.AnimController = this.ScrollProxy.GetInturnAnimController()), this.LayoutBase && (this.AnimController = this.LayoutBase?.GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())))
     }
     InitScrollView() {
-        !this.ScrollViewActor || this.ScrollProxy || (this.ScrollProxy = new UiNavigationScrollProxy_1.UiNavigationScrollProxy, this.ScrollProxy.InitScrollView(this.ScrollViewActor, this.RootUIComp), this.DynamicGridActor = this.ScrollProxy.GetDynamicGridActor(), this.BindLoopScrollView(), this.ScrollProxy.ScrollView) || Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "找不到滚动列表组件", ["节点", this.RootUIComp.displayName])
+        !this.ScrollViewActor || this.ScrollProxy || (this.ScrollProxy = new UiNavigationScrollProxy_1.UiNavigationScrollProxy, this.ScrollProxy.InitScrollView(this.ScrollViewActor, this), this.DynamicGridActor = this.ScrollProxy.GetDynamicGridActor(), this.BindLoopScrollView(), this.ScrollProxy.ScrollView) || Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "找不到滚动列表组件", ["节点", this.RootUIComp.displayName])
     }
     InitLayout() {
         !this.LayoutActor || this.IsInitLayout || (this.LayoutBase = this.LayoutActor.GetComponentByClass(UE.UILayoutBase.StaticClass()), this.IsInitLayout = !0, this.LayoutBase) || Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "找不到循环滚动列表组件", ["节点", this.RootUIComp.displayName])

@@ -34,7 +34,7 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
         super(...arguments), this.Hte = void 0, this.oRe = void 0, this.Gce = void 0, this.Htn = 0, this.jtn = 0, this.szo = !1, this.sH1 = !1, this.tu = void 0, this.jnr = void 0, this.JLe = void 0, this.SBu = void 0, this.lf1 = !1, this.Ktn = Vector_1.Vector.Create(), this._f1 = DEFAULT_EXCEPTION_COUNTER_TIME, this.cf1 = !1
     }
     OnCreate(t) {
-        return this.lf1 = !1, this.Hte = this.Entity.CheckGetComponent(2), this.oRe = this.Entity.GetComponent(188), this.Gce = this.Entity.GetComponent(48), !(!this.Hte || !this.Gce)
+        return this.lf1 = !1, this.Hte = this.Entity.CheckGetComponent(2), this.oRe = this.Entity.GetComponent(190), this.Gce = this.Entity.GetComponent(50), !(!this.Hte || !this.Gce)
     }
     OnStart() {
         var t = this.Hte.CreatureData,
@@ -49,7 +49,7 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
             if (this.Htn === s.SplineEntityId) {
                 if (this.szo = !!s.IsLoop, s.MoveState) {
                     if (this.tu = s.MoveState.MoveState, s.MoveState?.UseAbpMappingSpeed) {
-                        var o = this.$vC(this.tu);
+                        var o = this.DbC(this.tu);
                         if (o) {
                             this.jnr = o;
                             break
@@ -108,21 +108,21 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
     }
     SendMessage() {
         var t;
-        this.lf1 = !1, this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(25305, t, t => {
-            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 28479)
+        this.lf1 = !1, this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(21549, t, t => {
+            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 15220)
         }))
     }
     TryMoveAlongPath() {
         this.HC(this.Htn) && this.JLe && this.Gce.MoveAlongPath(this.JLe)
     }
     InitMatFromGenerator() {
-        this.SBu && this.Entity.GetComponent(199)?.MaterialController?.ApplyMaterialEffect(this.SBu)
+        this.SBu && this.Entity.GetComponent(201)?.MaterialController?.ApplyMaterialEffect(this.SBu)
     }
     TryEnableIK() {
         var t, e;
         this.oRe && this.Hte?.Owner?.IsA(UE.BP_BaseNPC_C.StaticClass()) && (t = this.Hte.Owner, (e = !!this.Hte?.MoveComp?.IsMoving && Math.abs(this.oRe.DegMovementSlope) > ENABLE_IK_MIN_ANGLE_DEGREE) !== this.sH1) && (this.sH1 = e, t.IsEnableIK = e)
     }
-    $vC(t) {
+    DbC(t) {
         var e = this.oRe?.GetExtendConfig();
         if (e) {
             if (t === IComponent_1.EPatrolMoveState.Walk) return e.WalkSpeed;
@@ -131,5 +131,5 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
         return 0
     }
 };
-NpcPasserbyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(97)], NpcPasserbyComponent), exports.NpcPasserbyComponent = NpcPasserbyComponent;
+NpcPasserbyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(99)], NpcPasserbyComponent), exports.NpcPasserbyComponent = NpcPasserbyComponent;
 //# sourceMappingURL=NpcPasserbyComponent.js.map

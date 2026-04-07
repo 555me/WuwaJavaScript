@@ -7,19 +7,20 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     LoopScrollMediumItemGrid_1 = require("../../../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class WheelTowerRecommendRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     OnRefresh(e, r, o) {
-        let a = e;
-        ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && (a = ModelManager_1.ModelManager.RoleModel.GetCorrectMainRoleConfig(e).Id);
-        var e = ModelManager_1.ModelManager.RoleModel.IsHasRole(a),
-            n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a),
-            n = {
+        let n = e.RoleId;
+        ModelManager_1.ModelManager.RoleModel.IsMainRole(e.RoleId) && (n = ModelManager_1.ModelManager.RoleModel.GetCorrectMainRoleConfig(e.RoleId).Id);
+        var a = ModelManager_1.ModelManager.RoleModel.IsHasRole(n),
+            d = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(n),
+            d = {
                 Type: 2,
-                ItemConfigId: a,
-                SkinId: n.SkinId,
-                BottomTextId: n.Name,
-                ElementId: n.ElementId,
-                IsDisable: !e
+                ItemConfigId: n,
+                SkinId: d.SkinId,
+                BottomTextId: d.Name,
+                ElementId: d.ElementId,
+                IsDisable: !a,
+                SkillBranchIndex: -1 < e.SkillBranchIndex ? e.SkillBranchIndex : void 0
             };
-        this.SetUseFixedAsync(!0), this.Apply(n)
+        this.SetUseFixedAsync(!0), this.Apply(d)
     }
     OnCanExecuteChange() {
         return !1

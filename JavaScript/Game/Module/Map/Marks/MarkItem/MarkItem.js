@@ -180,12 +180,13 @@ class MarkItem {
     UpdateVisibleRelativeState() {
         var t = !this.IsInConsistentDistrict(),
             i = this.CheckCanShowInGravityLayer(),
-            t = t && i,
+            e = this.CheckCanShowInMultiMap(),
+            t = t && i && e,
             i = this.MarkItemEntity.ViewLifeCircle.IsSelected,
-            i = this.CheckCanShowView() || i;
-        let e = t && i,
-            s = (1 !== this.MarkItemType && (e &&= this.IsTempMapMarkShow()), this.IsCanShowView = e, this.IsTracked = this.IsTracking(), this.MarkId && (this.IsAutoPilotTracked = ModelManager_1.ModelManager.AutoPilotModel?.GetIsTracking(this.MarkId) ?? !1), !0);
-        s = !(!e || !t) && (1 === this.MapType && !this.IsTracked || (this.IsInAoiRange = !0), this.IsTracked || this.IsInAoiRange), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(9, this.MarkItemEntity.GamePlay.CanShowGravityChildIcon), ModelManager_1.ModelManager.MapModel?.HasExtraUiMarkType(this.MapType) && 1 !== this.MarkType && (s = ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkTypeVisible(this.MapType, this.MarkType)), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(0, s)
+            e = this.CheckCanShowView() || i;
+        let s = t && e,
+            r = (1 !== this.MarkItemType && (s &&= this.IsTempMapMarkShow()), this.IsCanShowView = s, this.IsTracked = this.IsTracking(), this.MarkId && (this.IsAutoPilotTracked = ModelManager_1.ModelManager.AutoPilotModel?.GetIsTracking(this.MarkId) ?? !1), !0);
+        r = !(!s || !t) && (1 === this.MapType && !this.IsTracked || (this.IsInAoiRange = !0), this.IsTracked || this.IsInAoiRange), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(9, this.MarkItemEntity.GamePlay.CanShowGravityChildIcon), ModelManager_1.ModelManager.MapModel?.HasExtraUiMarkType(this.MapType) && 1 !== this.MarkType && (r = ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkTypeVisible(this.MapType, this.MarkType)), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(0, r)
     }
     CreateOrCycleView() {
         var t;
@@ -285,6 +286,10 @@ class MarkItem {
     }
     CheckCanShowInGravityLayer() {
         return !(!this.IsTracking() && !MarkDefine_1.permanentShowInGravityLayerTypeSet.has(this.MarkType)) || this.MarkItemEntity.GamePlay.InGravityLayer
+    }
+    CheckCanShowInMultiMap() {
+        var t;
+        return 1 === this.MapType || !(t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(this.MarkId)) || 0 === t.MultiFloorShowCondition || (this.IsMultiMap() ? this.GetIsSelectThisFloor() : void 0 === (t = ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId) || 0 === (ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigById(t)?.Floor ?? 0))
     }
     GetShowScale() {
         var t = this.GetCurrentMapShowScale();

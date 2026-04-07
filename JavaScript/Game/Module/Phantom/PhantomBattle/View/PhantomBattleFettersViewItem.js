@@ -17,6 +17,7 @@ const UE = require("ue"),
     UiSceneManager_1 = require("../../../UiComponent/UiSceneManager"),
     UiModelUtil_1 = require("../../../UiModel/UiModelUtil"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
+    LguiUtil_1 = require("../../../Util/LguiUtil"),
     LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView"),
     PhantomBattleItemView_1 = require("./PhantomBattleItemView"),
     VisionFetterDescItem_1 = require("./VisionFetterDescItem"),
@@ -121,7 +122,7 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase {
         }), n.sort((e, t) => t.Cost - e.Cost);
         0 < n.length && this.H1i.RefreshByData(n);
         var e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArray(t);
-        this.GetText(9).SetText(e + "/" + t.length)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Illustration_Progress_Iteration", e, t.length)
     }
     SelectByFetterId(t) {
         var e = this.t8i.findIndex(e => e.PhantomFetterGroup.Id === t);

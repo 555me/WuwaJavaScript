@@ -6,6 +6,8 @@ const puerts_1 = require("puerts"),
     UE = require("ue"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
     Global_1 = require("../../../Global"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
@@ -14,18 +16,34 @@ const puerts_1 = require("puerts"),
     center = Vector2D_1.Vector2D.Create(0, CENTER_Y);
 class InteractionSpotView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RootActorRotation = void 0, this.p21 = void 0, this.v21 = void 0, this.Wai = !1, this.I21 = !1, this.T21 = !1, this.Tmu = !1, this.Hea = void 0, this.MF1 = void 0, this.EF1 = !1, this.IF1 = !1, this.TF1 = void 0, this.bF1 = void 0, this.uj1 = void 0, this.yB = Vector_1.Vector.Create(), this.ScreenPosition = Vector2D_1.Vector2D.Create(), this.ICt = Vector2D_1.Vector2D.Create(), this._ii = !1, this.$xt = t => {
+        super(...arguments), this.RootActorRotation = void 0, this.p21 = void 0, this.v21 = void 0, this.wQC = void 0, this.PQC = void 0, this.Wai = !1, this.I21 = !1, this.T21 = !1, this.Tmu = !1, this.Hea = void 0, this.MF1 = void 0, this.EF1 = !1, this.IF1 = !1, this.TF1 = void 0, this.bF1 = void 0, this.vJa = void 0, this.uj1 = void 0, this.yB = Vector_1.Vector.Create(), this.ScreenPosition = Vector2D_1.Vector2D.Create(), this.ICt = Vector2D_1.Vector2D.Create(), this.tHd = !1, this.AQC = t => {
+            0 < t ? (this.PQC.SetFillAmount(t), this.wQC.SetUIActive(!0)) : this.wQC.SetUIActive(!1)
+        }, this.$xt = t => {
             this.IF1 && this.TF1 === t ? this.Destroy(this.bF1) : this.EF1 && (this.EF1 = !1, "NorOut" === t ? this.Hea?.PlayLevelSequenceByName("Select") : "Start" !== t && "UnSelect" !== t || this.Hea?.PlayLevelSequenceByName("Loop"))
         }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
             [0, UE.UIItem],
-            [1, UE.UIItem]
+            [1, UE.UIItem],
+            [2, UE.UIItem],
+            [3, UE.UISprite]
         ]
     }
     OnStart() {
-        this.RootItem?.SetUIActive(!0), this.RootActorRotation = this.RootActor.K2_GetActorRotation(), this.p21 = this.GetItem(0), this.v21 = this.GetItem(1), this.p21.SetUIActive(!0), this.v21.SetUIActive(!1), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea.BindSequenceCloseEvent(this.$xt)
+        this.RootItem?.SetUIActive(!0), this.RootActorRotation = this.RootActor.K2_GetActorRotation(), this.p21 = this.GetItem(0), this.v21 = this.GetItem(1), this.wQC = this.GetItem(2), this.PQC = this.GetSprite(3), this.p21.SetUIActive(!0), this.v21.SetUIActive(!1), this.wQC.SetUIActive(!1), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea.BindSequenceCloseEvent(this.$xt)
+    }
+    OnBeforeShow() {
+        this.tHd = !0, this.OnAddEventListener()
+    }
+    OnBeforeHide() {
+        this.tHd = !1, this.OnRemoveEventListener()
+    }
+    OnAddEventListener() {
+        this.vJa?.Valid && EventSystem_1.EventSystem.AddWithTarget(this.vJa, EventDefine_1.EEventName.OnInteractionLongPressProgressChange, this.AQC)
+    }
+    OnRemoveEventListener() {
+        this.vJa?.Valid && EventSystem_1.EventSystem.RemoveWithTarget(this.vJa, EventDefine_1.EEventName.OnInteractionLongPressProgressChange, this.AQC)
     }
     OnAfterShow() {
         this.b21()
@@ -34,14 +52,14 @@ class InteractionSpotView extends UiPanelBase_1.UiPanelBase {
         this.IF1 = !0, this.Hea?.StopCurrentSequence(), this.MF1 ? (this.TF1 = "SetOut", this.Hea?.PlayLevelSequenceByName("SetOut")) : !1 === this.MF1 && (this.TF1 = "NorOut", this.Hea?.PlayLevelSequenceByName("NorOut")), this.bF1 = t
     }
     Update() {
-        var t, i, s;
-        this.uj1 && this._ii && (t = Global_1.Global.CharacterController, i = this.uj1.D_GetTransform().TransformPositionNoScale(this.yB.ToUeVector()), s = (0, puerts_1.$ref)(void 0), UE.GameplayStatics.D_ProjectWorldToScreen(t, i, s) ? (this.RootItem.SetUIActive(!0), t = (0, puerts_1.$unref)(s), this.ScreenPosition.Set(t.X, t.Y), this.ICt.Equals(this.ScreenPosition, 1) || (this.ICt.DeepCopy(this.ScreenPosition), i = Vector2D_1.Vector2D.Create(t.X, t.Y), s = ModelManager_1.ModelManager.BattleUiModel, i.MultiplyEqual(s.ScreenPositionScale).AdditionEqual(s.ScreenPositionOffset).MultiplyEqual(Vector2D_1.Vector2D.Create(1, -1)).AdditionEqual(center), this.RootItem.SetAnchorOffset(i.ToUeVector2D()))) : this.RootItem.SetUIActive(!1))
+        var t, i, e;
+        this.uj1 && this.tHd && (t = Global_1.Global.CharacterController, i = this.uj1.D_GetTransform().TransformPositionNoScale(this.yB.ToUeVector()), e = (0, puerts_1.$ref)(void 0), UE.GameplayStatics.D_ProjectWorldToScreen(t, i, e) ? (this.RootItem.SetUIActive(!0), t = (0, puerts_1.$unref)(e), this.ScreenPosition.Set(t.X, t.Y), this.ICt.Equals(this.ScreenPosition, 1) || (this.ICt.DeepCopy(this.ScreenPosition), i = Vector2D_1.Vector2D.Create(t.X, t.Y), e = ModelManager_1.ModelManager.BattleUiModel, i.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset).MultiplyEqual(Vector2D_1.Vector2D.Create(1, -1)).AdditionEqual(center), this.RootItem.SetAnchorOffset(i.ToUeVector2D()))) : this.RootItem.SetUIActive(!1))
+    }
+    SetOwnerEntity(t) {
+        this.vJa = t
     }
     SetOwnerActor(t) {
         this.uj1 = t
-    }
-    SetRootItemState(t) {
-        this._ii = t, this.RootItem?.SetUIActive(t)
     }
     SetIsSelect(t) {
         this.Wai = t, this.b21()
@@ -60,7 +78,7 @@ class InteractionSpotView extends UiPanelBase_1.UiPanelBase {
     }
     b21() {
         var t = this.Wai && this.I21;
-        this.T21 ? (this.p21.SetUIActive(!1), this.v21.SetUIActive(!0)) : (this.p21.SetUIActive(!0), this.v21.SetUIActive(!1)), this.MF1 !== t && (this.RF1(t), this.MF1 = t), this.p21.SetAlpha(this.Tmu ? .3 : 1), this.v21.SetAlpha(this.Tmu ? .3 : 1)
+        this.T21 ? (this.p21.SetUIActive(!1), this.v21.SetUIActive(!0)) : (this.p21.SetUIActive(!0), this.v21.SetUIActive(!1)), this.MF1 !== t && (this.RF1(t), this.MF1 = t), this.p21.SetAlpha(this.Tmu ? .3 : 1), this.v21.SetAlpha(this.Tmu ? .3 : 1), this.PQC.SetAlpha(this.Tmu ? .3 : 1)
     }
     RF1(t) {
         this.EF1 = !1, this.Hea?.StopCurrentSequence(), void 0 === this.MF1 ? t ? this.Hea?.PlayLevelSequenceByName("Select") : (this.Hea?.PlayLevelSequenceByName("Start"), this.EF1 = this.T21) : this.MF1 ? this.MF1 && (this.EF1 = this.T21, this.Hea?.PlayLevelSequenceByName("UnSelect")) : this.Hea?.PlayLevelSequenceByName("Select")

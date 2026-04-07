@@ -12,9 +12,12 @@ class CostItem extends UiPanelBase_1.UiPanelBase {
             [2, UE.UITexture]
         ]
     }
+    Refresh(e) {
+        var s = this.GetText(1);
+        s.SetText(e.Cost.toString()), this.SetItemIcon(this.GetTexture(2), e.ItemId), s.SetChangeColor(e.Cost > e.Count, s.changeColor)
+    }
     RefreshCost(e) {
-        var s;
-        this.SetUiActive(!1), 0 < e.length && (this.SetUiActive(!0), e = e[0], (s = this.GetText(1)).SetText(e.Cost.toString()), this.SetItemIcon(this.GetTexture(2), e.ItemId), s.SetChangeColor(e.Cost > e.Count, s.changeColor))
+        this.SetUiActive(!1), 0 < e.length && (this.SetUiActive(!0), e = e[0], this.Refresh(e))
     }
 }
 exports.CostItem = CostItem;

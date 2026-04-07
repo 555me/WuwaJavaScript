@@ -20,13 +20,16 @@ class StackableChessItem extends ChessItem_1.ChessItem {
     GetStackableLocation() {
         return this.Agent?.GetStackableLocation()
     }
-    async MoveAsync(t, s) {
-        var e = this.Agent;
-        if (0 === this.CurrentState && e) {
-            const i = new CustomPromise_1.CustomPromise;
-            this.CurrentState = 1, e.Move(t, s, () => {
-                i.SetResult()
-            }), this.bpc(e, !0), await i.Promise, this.CurrentState = 0, this.bpc(e, !1)
+    GetStackableRotator(t) {
+        return this.Agent?.GetStackableRotator(this.RotationIsForward() === t)
+    }
+    async MoveAsync(t, s, e) {
+        var i = this.Agent;
+        if (0 === this.CurrentState && i) {
+            const h = new CustomPromise_1.CustomPromise;
+            this.CurrentState = 1, i.Move(t, s, e, () => {
+                h.SetResult()
+            }), this.bpc(i, !0, e), await h.Promise, this.CurrentState = 0, this.bpc(i, !1, e)
         }
     }
     async PerformAsync(t) {
@@ -39,15 +42,21 @@ class StackableChessItem extends ChessItem_1.ChessItem {
             }), e && this.un1(s, t, !0), await i.Promise, this.CurrentState = 0, e && this.un1(s, t, !1)
         }
     }
-    bpc(t, s) {
-        var e = new Set;
-        let i = this._dc;
-        for (; i && !e.has(i.GetId());) e.add(i.GetId()), i?.Agent?.OnPreviousMoveStateChange(t, s), i = i._dc
+    bpc(t, s, e) {
+        var i = new Set,
+            h = this.RotationIsForward();
+        let r = this._dc;
+        for (; r && !i.has(r.GetId());) i.add(r.GetId()), r.Agent?.OnPreviousMoveStateChange(t, s, e, h === r.RotationIsForward()), r = r._dc
     }
     un1(t, s, e) {
         var i = new Set;
         let h = this._dc;
         for (; h && !i.has(h.GetId());) i.add(h.GetId()), h?.Agent?.OnPreviousPerformStateChange(t, s, e), h = h._dc
+    }
+    DetachSelfFromChain() {
+        var t, s = this._dc,
+            e = this.GetCurrentPoint();
+        this.SetNextItem(void 0), e && s && ((t = e.FindPreviousItem(this)) ? (t.SetNextItem(s), (t = t.GetStackableLocation()) && s.Teleport(t, e.GetPointRotator())) : (t = e.GetPointLocation(), s.Teleport(t, e.GetPointRotator())))
     }
 }
 exports.StackableChessItem = StackableChessItem;

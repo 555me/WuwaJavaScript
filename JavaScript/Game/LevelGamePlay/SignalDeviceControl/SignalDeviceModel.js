@@ -88,7 +88,7 @@ class SignalDeviceModel extends ModelBase_1.ModelBase {
     EDe() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceFinish), TimerSystem_1.TimerSystem.Delay(() => {
             var t = Protocol_1.Aki.Protocol.wJn.create();
-            t.a5n = "0", t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SignalDevice, Net_1.Net.Call(16437, t, t => {
+            t.a5n = "0", t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SignalDevice, Net_1.Net.Call(20962, t, t => {
                 t.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && (this.gPe(), SignalDeviceController_1.SignalDeviceController.CallFinishCallback())
             })
         }, 1.7 * TimeUtil_1.TimeUtil.InverseMillisecond)

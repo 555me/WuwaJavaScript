@@ -62,8 +62,8 @@ class RacingBetsController extends ActivityControllerBase_1.ActivityControllerBa
         !e || !(e = e.GetCurLegMatchData()) || (e = TimeUtil_1.TimeUtil.SetTimeMillisecond(e.GetLegRemindTime())) <= 0 || (this.m$1 && (TimerSystem_1.RealTimeTimerSystem.Remove(this.m$1), this.m$1 = void 0), this.m$1 = TimerSystem_1.RealTimeTimerSystem.Delay(this.f$1, e, void 0, void 0, !1))
     }
     static TryStartRacingBetsGaming(e) {
-        var t, n;
-        ConfirmBoxController_1.ConfirmBoxController.CheckIsConfirmBoxOpen() || (t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(), (e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsLegMatchData(e)) && t && (n = e.GetLegMatchState(), ModelManager_1.ModelManager.RacingBetsModel.GetIsFromActivityOpenDungeon()) && 3 === n && (RacingBetsController.RacingBetMatchActionRequest(t.Id, e.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsWatchGameRecord, e.Id)))
+        var t, r;
+        ConfirmBoxController_1.ConfirmBoxController.CheckIsConfirmBoxOpen() || (t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(), (e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsLegMatchData(e)) && t && (r = e.GetLegMatchState(), ModelManager_1.ModelManager.RacingBetsModel.GetIsFromActivityOpenDungeon()) && 3 === r && (RacingBetsController.RacingBetMatchActionRequest(t.Id, e.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsWatchGameRecord, e.Id)))
     }
     static TryOpenRacingBetsLegMatchResultView() {
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetLegMatchResultData();
@@ -73,57 +73,63 @@ class RacingBetsController extends ActivityControllerBase_1.ActivityControllerBa
         ModelManager_1.ModelManager.RacingBetsModel.CheckInRacingBetsDungeon() && (ModelManager_1.ModelManager.RacingBetsModel.IsDungeonPlaying ? (ModelManager_1.ModelManager.RacingBetsModel.LeaveDungeonOnEnd = !0, ModelManager_1.ModelManager.RacingBetsModel.RacingBetsAbortDungeon()) : InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest())
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(17345, RacingBetsController.STc), Net_1.Net.Register(22722, RacingBetsController.MTc), Net_1.Net.Register(19094, RacingBetsController.Ae1), Net_1.Net.Register(25589, RacingBetsController.cx1)
+        Net_1.Net.Register(16785, RacingBetsController.STc), Net_1.Net.Register(21320, RacingBetsController.MTc), Net_1.Net.Register(20866, RacingBetsController.Ae1), Net_1.Net.Register(28171, RacingBetsController.cx1)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(17345), Net_1.Net.UnRegister(22722), Net_1.Net.UnRegister(19094), Net_1.Net.UnRegister(25589)
+        Net_1.Net.UnRegister(16785), Net_1.Net.UnRegister(21320), Net_1.Net.UnRegister(20866), Net_1.Net.UnRegister(28171)
     }
-    static RacingBetsGearRequest(t, e, n, r, o) {
+    static RacingBetsGearRequest(t, e, r, n, o) {
         var a = Protocol_1.Aki.Protocol.Az_.create();
-        a.w6n = t, a.mJ_ = e.Id, a.Kz_ = n, a.gJ_ = r, a._J_ = o, a.zZ_ = e.OddsVersion, Net_1.Net.Call(15443, a, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25428) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_BetPage_BetSuccess"), ModelManager_1.ModelManager.RacingBetsModel.OnPlayerInfoUpdate(e.jRs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsBettingInfoUpdate, n, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)))
+        a.w6n = t, a.mJ_ = e.Id, a.Kz_ = r, a.gJ_ = n, a._J_ = o, a.zZ_ = e.OddsVersion, Net_1.Net.Call(29855, a, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19935) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_BetPage_BetSuccess"), ModelManager_1.ModelManager.RacingBetsModel.OnPlayerInfoUpdate(e.jRs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsBettingInfoUpdate, r, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)))
         })
     }
-    static RacingBetsGearRefundRequest(t, e, n) {
-        var r = Protocol_1.Aki.Protocol.ZRc.create();
-        r.w6n = t, r.mJ_ = e.Id, r.Kz_ = n, Net_1.Net.Call(26334, r, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25428) : (ModelManager_1.ModelManager.RacingBetsModel.OnPlayerInfoUpdate(e.jRs), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_BetPage_CancelSuccess"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsBettingInfoUpdate, n, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)))
+    static RacingBetsGearRefundRequest(t, e, r) {
+        var n = Protocol_1.Aki.Protocol.ZRc.create();
+        n.w6n = t, n.mJ_ = e.Id, n.Kz_ = r, Net_1.Net.Call(23199, n, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19935) : (ModelManager_1.ModelManager.RacingBetsModel.OnPlayerInfoUpdate(e.jRs), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_BetPage_CancelSuccess"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsBettingInfoUpdate, r, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)))
         })
     }
     static RacingBetsRankRequest(e, t) {
-        var n = Protocol_1.Aki.Protocol.wz_.create();
-        n.w6n = e, Net_1.Net.Call(15562, n, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_RacingBetsBulletNotFundOpenRankCurTime ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_RankPage_EmptyInfo") : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18107) : (ModelManager_1.ModelManager.RacingBetsModel.RacingBetsRankRefresh(e), t?.()))
+        var r = Protocol_1.Aki.Protocol.wz_.create();
+        r.w6n = e, Net_1.Net.Call(25332, r, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_RacingBetsBulletNotFundOpenRankCurTime ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_RankPage_EmptyInfo") : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25881) : (ModelManager_1.ModelManager.RacingBetsModel.RacingBetsRankRefresh(e), t?.()))
         })
     }
     static RacingBetsTaskRewardRequest(e) {
         var t = Protocol_1.Aki.Protocol.Bz_.create();
-        t.gps = e, Net_1.Net.Call(23648, t, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20501), e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().Id, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e))
+        t.gps = e, Net_1.Net.Call(25839, t, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22591), e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().Id, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e))
         })
     }
-    static RacingBetMatchActionRequest(t, n) {
+    static RacingBetsRepeatedTaskRewardRequest(e) {
+        var t = Protocol_1.Aki.Protocol.TKC.create();
+        t.gps = e, Net_1.Net.Call(26614, t, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20561), e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().Id, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e))
+        })
+    }
+    static RacingBetMatchActionRequest(t, r) {
         var e = Protocol_1.Aki.Protocol.aa1.create();
-        e.w6n = t, e.mJ_ = n, Net_1.Net.Call(27027, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15567) : (ModelManager_1.ModelManager.RacingBetsModel.RacingBetsMatchStart(n, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)))
+        e.w6n = t, e.mJ_ = r, Net_1.Net.Call(17339, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15757) : (ModelManager_1.ModelManager.RacingBetsModel.RacingBetsMatchStart(r, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t)))
         })
     }
-    static async RacingBetsMatchRoundActionRequestAsync(e, t, n) {
-        var r = Protocol_1.Aki.Protocol.la1.create(),
-            e = (r.w6n = e, r.mJ_ = t, r.pBc = n, await Net_1.Net.CallAsync(17234, r));
-        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16313), !1) : (ModelManager_1.ModelManager.RacingBetsModel.RacingBetsMatchRoundRefresh(t, e.BJ_, !0), !0))
+    static async RacingBetsMatchRoundActionRequestAsync(e, t, r) {
+        var n = Protocol_1.Aki.Protocol.la1.create(),
+            e = (n.w6n = e, n.mJ_ = t, n.pBc = r, await Net_1.Net.CallAsync(28587, n));
+        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25091), !1) : (ModelManager_1.ModelManager.RacingBetsModel.RacingBetsMatchRoundRefresh(t, e.BJ_, !0), !0))
     }
     static RacingBetsMatchInfoRequest(e, t) {
-        var n = Protocol_1.Aki.Protocol.sl1.create();
-        n.w6n = e, n.mJ_ = t, Net_1.Net.Call(27717, n, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19387) : ModelManager_1.ModelManager.RacingBetsModel.RacingBetsMatchPreview(t, e))
+        var r = Protocol_1.Aki.Protocol.sl1.create();
+        r.w6n = e, r.mJ_ = t, Net_1.Net.Call(23341, r, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21673) : ModelManager_1.ModelManager.RacingBetsModel.RacingBetsMatchPreview(t, e))
         })
     }
     static RacingBetsBulletScreenRequest(t) {
         var e = Protocol_1.Aki.Protocol.Vz_.create(),
-            n = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
-        e.w6n = n.Id, e.mJ_ = ModelManager_1.ModelManager.RacingBetsModel.DungeonMatchId, e.kJ_ = t, e.mTs = ModelManager_1.ModelManager.RacingBetsModel.GetCommandActionIndex(), Net_1.Net.Call(26615, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24596) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsPushBulletScreen, [t], !0))
+            r = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
+        e.w6n = r.Id, e.mJ_ = ModelManager_1.ModelManager.RacingBetsModel.DungeonMatchId, e.kJ_ = t, e.mTs = ModelManager_1.ModelManager.RacingBetsModel.GetCommandActionIndex(), Net_1.Net.Call(17930, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29084) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsPushBulletScreen, [t], !0))
         })
     }
 }
@@ -144,9 +150,15 @@ exports.RacingBetsController = RacingBetsController, (_a = RacingBetsController)
 }, RacingBetsController.RacingBetsUpdateOddsRequest = () => {
     var e = Protocol_1.Aki.Protocol.KZ_.create();
     const t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
-    var n = t.GetCurLegMatchData();
-    e.w6n = t.Id, e.mJ_ = n.Id, Net_1.Net.Call(28380, e, e => {
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20805) : (ModelManager_1.ModelManager.RacingBetsModel.OnRacingBetsOddsUpdate(e), _a.TryRegisterNextDangoOddsUpdateRequest(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate)))
+    var r = t.GetCurLegMatchData();
+    e.w6n = t.Id, e.mJ_ = r.Id, Net_1.Net.Call(29533, e, e => {
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29032) : (ModelManager_1.ModelManager.RacingBetsModel.OnRacingBetsOddsUpdate(e), _a.TryRegisterNextDangoOddsUpdateRequest(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate)))
+    })
+}, RacingBetsController.RacingBetsCloseSettleMenuRequest = t => {
+    var e = Protocol_1.Aki.Protocol.MSC.create(),
+        r = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
+    e.w6n = r.Id, e.mJ_ = t, Net_1.Net.Call(17295, e, e => {
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27428) : ModelManager_1.ModelManager.RacingBetsModel.OnRacingBetsCloseSettleMenu(t))
     })
 }, RacingBetsController.STc = e => {
     ModelManager_1.ModelManager.RacingBetsModel.OnPlayerInfoUpdate(e.jRs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsPlayerInfoUpdate)

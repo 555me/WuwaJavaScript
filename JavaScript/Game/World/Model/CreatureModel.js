@@ -57,7 +57,7 @@ class CreatureModel extends ModelBase_1.ModelBase {
             if (t) {
                 for (const i of this.GetAllEntities()) {
                     var e;
-                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(122)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"), this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(124)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
+                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(124)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"), this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(126)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
                 }
                 this.CMr = !0
             }
@@ -70,7 +70,7 @@ class CreatureModel extends ModelBase_1.ModelBase {
                 }
                 for (var [i, r] of this.NCa) {
                     i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i);
-                    i?.Valid && (i.Entity.GetComponent(122).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"), r = i.Entity.GetComponent(124)) && (r.OnEntityBudgetTickEnableChange(!0), r.TeleportLock = !1)
+                    i?.Valid && (i.Entity.GetComponent(124).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"), r = i.Entity.GetComponent(126)) && (r.OnEntityBudgetTickEnableChange(!0), r.TeleportLock = !1)
                 }
                 this.dMr.clear(), this.NCa.clear()
             }
@@ -212,6 +212,10 @@ class CreatureModel extends ModelBase_1.ModelBase {
     RemoveScenePlayerData(t) {
         var e = this.ScenePlayerDataMap.get(t);
         return e && e.Clear(), this.ScenePlayerDataMap.delete(t)
+    }
+    SetScenePlayerArea(t, e) {
+        t = this.ScenePlayerDataMap.get(t);
+        t && t.SetAreaId(e)
     }
     GetGameplayTagHash() {
         return this.cMr

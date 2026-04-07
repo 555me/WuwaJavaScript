@@ -21,10 +21,10 @@ let RoleInheritComponent = class RoleInheritComponent extends EntityComponent_1.
         super(...arguments), this.u1t = void 0, this.m1t = void 0
     }
     OnStart() {
-        return this.u1t = this.Entity.GetComponent(0), this.m1t = this.Entity.CheckGetComponent(185), !0
+        return this.u1t = this.Entity.GetComponent(0), this.m1t = this.Entity.CheckGetComponent(187), !0
     }
     static StateInherit(e, t, o, n) {
-        e && t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "换人进入StateInherit"), e.u1t.GetRemoveState() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 48, "换人StateInherit时Last已在销毁流程") : (e.m1t.TriggerEvents(5, t.m1t, {}), t.m1t.TriggerEvents(4, e.m1t, {}), this.non(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "换人进入RoleOnStateInherit"), EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.RoleOnStateInherit, e.Entity, 1 === o || n || (t.Entity.GetComponent(218)?.HasAnyTag([-1388400236, 1144073280]) ?? !1)))
+        e && t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "换人进入StateInherit"), e.u1t.GetRemoveState() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 48, "换人StateInherit时Last已在销毁流程") : (e.m1t.TriggerEvents(5, t.m1t, {}), t.m1t.TriggerEvents(4, e.m1t, {}), this.non(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "换人进入RoleOnStateInherit"), EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.RoleOnStateInherit, e.Entity, 1 === o || n || (t.Entity.GetComponent(220)?.HasAnyTag([-1388400236, 1144073280]) ?? !1)))
     }
     static non(t, o) {
         for (const f of t.m1t.GetAllBuffs()) {
@@ -50,5 +50,5 @@ let RoleInheritComponent = class RoleInheritComponent extends EntityComponent_1.
         }
     }
 };
-RoleInheritComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(104)], RoleInheritComponent), exports.RoleInheritComponent = RoleInheritComponent;
+RoleInheritComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(106)], RoleInheritComponent), exports.RoleInheritComponent = RoleInheritComponent;
 //# sourceMappingURL=RoleInheritComponent.js.map

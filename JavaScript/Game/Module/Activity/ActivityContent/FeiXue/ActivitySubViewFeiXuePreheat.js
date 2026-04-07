@@ -16,7 +16,7 @@ const UE = require("ue"),
 class ActivitySubViewFeiXuePreheat extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.cxl = void 0, this.s6e = void 0, this.wNe = e => {
-            this.ActivityBaseData.Id === e && this.CommonInfoPanel?.SetFunctionRedDotVisible(this.xMC())
+            this.ActivityBaseData.Id === e && this.CommonInfoPanel?.SetFunctionRedDotVisible(this.cBC())
         }, this.tWt = () => {
             var e;
             this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("FeiXuePreheatMainView", this.ActivityBaseData) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, this.ActivityBaseData.Id)
@@ -40,7 +40,7 @@ class ActivitySubViewFeiXuePreheat extends ActivitySubViewBase_1.ActivitySubView
         this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this.cxl.CreateThenShowByActorAsync(e.GetOwner()), this.cxl.BindClickBtnTipsCallBack(this.mxl)
     }
     OnRefreshView() {
-        this.CommonInfoPanel?.OnRefreshView(), this.CommonInfoPanel?.SetFunctionRedDotVisible(this.xMC()), this._Fe(), this.s6e?.SetRedDotVisible(this.ActivityBaseData.IsExistClaimableTask()), this.s6e?.SetText(this.ActivityBaseData.GetFinishedTaskNum() + "/" + this.ActivityBaseData.GetTotalTaskNum()), this.Cxl()
+        this.CommonInfoPanel?.OnRefreshView(), this.CommonInfoPanel?.SetFunctionRedDotVisible(this.cBC()), this._Fe(), this.s6e?.SetRedDotVisible(this.ActivityBaseData.IsExistClaimableTask()), this.s6e?.SetText(this.ActivityBaseData.GetFinishedTaskNum() + "/" + this.ActivityBaseData.GetTotalTaskNum()), this.Cxl()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
@@ -48,7 +48,7 @@ class ActivitySubViewFeiXuePreheat extends ActivitySubViewBase_1.ActivitySubView
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
     }
-    xMC() {
+    cBC() {
         return this.ActivityBaseData.IsFirstDoingTaskIsUnClick() || this.ActivityBaseData.IsExistClaimableTask()
     }
     _Fe() {
@@ -59,13 +59,13 @@ class ActivitySubViewFeiXuePreheat extends ActivitySubViewBase_1.ActivitySubView
             };
         e.RefreshGeneralPerformance(i)
     }
-    bpC() {
+    mRC() {
         var e = this.ActivityBaseData.IsUnLock(),
             i = this.ActivityBaseData.CanPreOpen();
         return !e && i
     }
     Cxl() {
-        var e = this.bpC();
+        var e = this.mRC();
         this.cxl.SetUiActive(e), e && this.cxl.SetTipsTxtByTextId(FeiXueDefine_1.FEIXUE_RECOMMEND_TEXT_ID)
     }
 }

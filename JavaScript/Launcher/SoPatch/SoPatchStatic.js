@@ -59,12 +59,12 @@ class SoPatchStatic {
             r = new HotPatchLogReport_1.HotPatchLog;
         return r.s_step_id = "so_download_patch", r.s_step_result = a.Success ? "success" : "failed", HotPatchLogReport_1.HotPatchLogReport.Report(r), (a.Success ? LauncherLog_1.LauncherLog.Info : LauncherLog_1.LauncherLog.Error)("download so patch.", ["success", a.Success]), a.Success ? n.SavePath : ""
     }
-    static async aEC(t) {
-        return SoPatchStatic.hEC || (SoPatchStatic.hEC = new UE.KuroVerify), new Promise(e => {
+    static async F2C(t) {
+        return SoPatchStatic.N2C || (SoPatchStatic.N2C = new UE.KuroVerify), new Promise(e => {
             const a = t => {
-                SoPatchStatic.hEC.CheckCallback.Remove(a), e(t)
+                SoPatchStatic.N2C.CheckCallback.Remove(a), e(t)
             };
-            SoPatchStatic.hEC.CheckCallback.Add(a), SoPatchStatic.hEC.CheckLib(t)
+            SoPatchStatic.N2C.CheckCallback.Add(a), SoPatchStatic.N2C.CheckLib(t)
         })
     }
     static async hYd() {
@@ -90,7 +90,7 @@ class SoPatchStatic {
                     });
                     if ("" !== n) {
                         LauncherLog_1.LauncherLog.Info("so using.");
-                        var n = await SoPatchStatic.aEC(n);
+                        var n = await SoPatchStatic.F2C(n);
                         if (s.Check = !0, s.RetCode = n, h.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(s), HotPatchLogReport_1.HotPatchLogReport.Report(h), n < 0) return LauncherLog_1.LauncherLog.Error("check lib failed!"), void AppUtil_1.AppUtil.QuitGame("check lib failed!")
                     } else h.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(s), HotPatchLogReport_1.HotPatchLogReport.Report(h), LauncherLog_1.LauncherLog.Info("so not using.");
                     o === r ? LauncherLog_1.LauncherLog.Info("so using version == remote version.") : UE.KuroTinkerTools.GetCurLoadingVersion() === r ? LauncherLog_1.LauncherLog.Info("so loading version == remote version.") : (i <= 0 && (UE.KuroTinkerTools.CleanPatch(), c.s_step_result = "local patch is invalid on remote", HotPatchLogReport_1.HotPatchLogReport.Report(c), LauncherLog_1.LauncherLog.Info("clean so patch, local: -1")), a <= 0 ? LauncherLog_1.LauncherLog.Info("there is no so patch.") : ((n = new HotPatchLogReport_1.HotPatchLog).s_step_id = "so_discover_new", s = {
@@ -122,5 +122,5 @@ class SoPatchStatic {
     static Tick(t) {
         SoPatchStatic.le += t, SoPatchStatic.le >= SoPatchStatic.ZZt && (SoPatchStatic.le -= SoPatchStatic.ZZt, SoPatchStatic.Fix().then(() => {}).catch(() => {}).finally(() => {}))
     }
-}(exports.SoPatchStatic = SoPatchStatic).hEC = void 0, SoPatchStatic.Lo = void 0, SoPatchStatic.rYd = "", SoPatchStatic.nYd = "", SoPatchStatic.jio = "", SoPatchStatic.oYd = 0n, SoPatchStatic.ZZt = 3e5, SoPatchStatic.le = 3e5, SoPatchStatic.Ak_ = !1;
+}(exports.SoPatchStatic = SoPatchStatic).N2C = void 0, SoPatchStatic.Lo = void 0, SoPatchStatic.rYd = "", SoPatchStatic.nYd = "", SoPatchStatic.jio = "", SoPatchStatic.oYd = 0n, SoPatchStatic.ZZt = 3e5, SoPatchStatic.le = 3e5, SoPatchStatic.Ak_ = !1;
 //# sourceMappingURL=SoPatchStatic.js.map

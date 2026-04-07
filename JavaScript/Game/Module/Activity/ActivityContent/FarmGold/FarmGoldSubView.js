@@ -13,7 +13,7 @@ const UE = require("ue"),
     ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.jwl = void 0, this.Q6a = void 0, this.Dsc = void 0, this.TBg = () => {
+        super(...arguments), this.jwl = void 0, this.Q6a = void 0, this.Dsc = void 0, this.wBg = () => {
             this.R2e()
         }, this.R2e = () => {
             UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", this.jwl.GetRewardPopUpViewData(), (e, t) => {
@@ -27,7 +27,7 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
                 t = this.jwl.GetPreGuideQuestFinishState();
             this.Q6a.SetFunctionRedDotVisible(t && e)
         }, this.m7s = e => {
-            this.jwl && this.bBg()
+            this.jwl && this.PBg()
         }
     }
     OnRegisterComponent() {
@@ -37,7 +37,7 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this.ActivityBaseData), this.Q6a.SetClickFunc(this.DFe), this.Q6a.SetRewardButtonFunction(this.R2e), await this.Q6a.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Dsc = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.Dsc.SetFunction(this.TBg)
+        this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this.ActivityBaseData), this.Q6a.SetClickFunc(this.DFe), this.Q6a.SetRewardButtonFunction(this.R2e), await this.Q6a.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Dsc = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.Dsc.SetFunction(this.wBg)
     }
     OnAddEventListener() {
         super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot, this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, this.m7s)
@@ -52,9 +52,9 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText("FarmGoldEnterText") : this.Q6a.SetBtnText("PrefabTextItem_2701983798_Text"), this.Zl_(), this.Dsc?.BindRedDot("FarmGoldReward", this.ActivityBaseData?.Id ?? 0)
     }
     OnRefreshView() {
-        this.bBg(), this.BNe()
+        this.PBg(), this.BNe()
     }
-    bBg() {
+    PBg() {
         var e = this.jwl?.GetAllRewardClaimedAndTotalNum();
         e && this.Dsc?.SetText(e.ClaimedNum + "/" + e.TotalNum)
     }

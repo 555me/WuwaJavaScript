@@ -15,15 +15,15 @@ const Info_1 = require("../../../../../../../Core/Common/Info"),
 function visionSkill1Function(n, e = !1) {
     var o = Global_1.Global.BaseCharacter;
     if (o) {
-        o = ((o.CharacterActorComponent?.Entity)?.GetComponent(243))?.VehicleEntity;
+        o = ((o.CharacterActorComponent?.Entity)?.GetComponent(245))?.VehicleEntity;
         if (o) {
-            var l = o.GetComponent(218);
+            var l = o.GetComponent(220);
             if (l) {
                 var r = (0, InputFunctionCommon_1.createInputCommandFromDataTable)(o.Id, 7, 1);
                 if (r) return r;
                 let n = 0,
                     i = 0;
-                var r = o?.GetComponent(59),
+                var r = o?.GetComponent(61),
                     t = r?.GetSkillIdByCurrentTarget();
                 if (t && (n = t, i = 6004), 0 === n) {
                     i = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId;

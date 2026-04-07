@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhoneMsgEmojiItem = void 0;
 const UE = require("ue"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class PhoneMsgEmojiItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
@@ -22,11 +22,11 @@ class PhoneMsgEmojiItem extends GridProxyAbstract_1.GridProxyAbstract {
         var t = this.GetExtendToggle(0);
         t.OnPointDownCallBack.Bind(this.kqe), t.CanExecuteChange.Bind(this.Lke)
     }
-    Refresh(t, r, s) {
+    Refresh(t, e, r) {
         this.Data = t;
-        var e = this.GetTexture(1),
-            t = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(t);
-        t && (t = t.ExpressionTexturePath, this.SetTextureByPath(t, e, void 0))
+        var s = this.GetTexture(1),
+            t = ModelManager_1.ModelManager.PhoneMsgModel.GetEmojiTexturePathByEmojiId(t);
+        void 0 !== t && this.SetTextureByPath(t, s, void 0)
     }
 }
 exports.PhoneMsgEmojiItem = PhoneMsgEmojiItem;

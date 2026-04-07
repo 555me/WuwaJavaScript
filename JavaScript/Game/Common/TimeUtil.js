@@ -275,6 +275,10 @@ class TimeUtil {
         let e = [0, 0];
         return t >= CommonDefine_1.SECOND_PER_DAY ? e = [3, 3] : t >= CommonDefine_1.SECOND_PER_HOUR ? e = [2, 2] : t >= CommonDefine_1.SECOND_PER_MINUTE && (e = [1, 1]), TimeUtil.Vde(t, 1, e[0], e[1])
     }
+    static GetRemainTimeDataFormat8(t) {
+        var e, i, a = this.Ode;
+        return t >= CommonDefine_1.SECOND_PER_DAY ? (e = Math.floor(t / CommonDefine_1.SECOND_PER_DAY), i = CommonDefine_1.remainTimeTextIdFormat2[3], i = a.GetTextById(i), StringUtils_1.StringUtils.Format(i, e.toString())) : t >= CommonDefine_1.SECOND_PER_HOUR ? (i = Math.floor(t / CommonDefine_1.SECOND_PER_HOUR), e = CommonDefine_1.remainTimeTextIdFormat2[2], e = a.GetTextById(e), StringUtils_1.StringUtils.Format(e, i.toString())) : (e = Math.max(1, Math.floor(t / CommonDefine_1.SECOND_PER_MINUTE)), i = CommonDefine_1.remainTimeTextIdFormat2[1], t = a.GetTextById(i), StringUtils_1.StringUtils.Format(t, e.toString()))
+    }
 }(exports.TimeUtil = TimeUtil).OneDayHourCount = 24, TimeUtil.Hour = 3600, TimeUtil.Minute = 60, TimeUtil.OneDaySeconds = 86400, TimeUtil.Millisecond = .001, TimeUtil.InverseMillisecond = 1e3, TimeUtil.CrossDayHour = 4, TimeUtil.kde = 0, TimeUtil.TimeDeviation = .1, TimeUtil.Fde = {
     [0]: t => {
         if (0 < t) return [t = Math.floor(t), t]

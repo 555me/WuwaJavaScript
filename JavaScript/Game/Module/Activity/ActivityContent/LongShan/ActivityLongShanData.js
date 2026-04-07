@@ -30,16 +30,16 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
     }
     PhraseEx(e) {
         this.ROe?.clear(), this.ROe = this.ROe ?? new Map, this.StageIds = [];
-        for (const a of LongShanStageAll_1.configLongShanStageAll.GetConfigList(this.Id)) {
-            this.StageIds.push(a.Id);
-            var t = e.Kps?.gMs?.find(e => e.s5n === a.Id);
-            t && (t = new LongShanStageInfo_1.LongShanStageInfo(t), this.ROe.set(a.Id, t))
+        for (const n of LongShanStageAll_1.configLongShanStageAll.GetConfigList(this.Id)) {
+            this.StageIds.push(n.Id);
+            var t = e.Kps?.gMs?.find(e => e.s5n === n.Id);
+            t && (t = new LongShanStageInfo_1.LongShanStageInfo(t), this.ROe.set(n.Id, t))
         }
         var r = e.Kps?.nK1;
         if (r)
-            for (const n of r) {
-                var i = this.GetScoreRewardDataById(n);
-                i ? i.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 71, "[LongShanActivity] 奖励Id不存在", ["ActivityId", this.Id], ["RewardId", n])
+            for (const a of r) {
+                var i = this.GetScoreRewardDataById(a);
+                i ? i.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 71, "[LongShanActivity] 奖励Id不存在", ["ActivityId", this.Id], ["RewardId", a])
             }
     }
     InitScoreReward() {
@@ -59,8 +59,8 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
     }
     OnStageInfoChange(e, t) {
         for (var [r, i] of e.TaskInfoMap) {
-            var a = t.TaskInfoMap.get(r);
-            a && this.OnStageTaskInfoChange(r, i, a)
+            var n = t.TaskInfoMap.get(r);
+            n && this.OnStageTaskInfoChange(r, i, n)
         }
     }
     OnStageTaskInfoChange(e, t, r) {
@@ -87,6 +87,13 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
         if (t) return t;
         Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "龙山活动阶段数据为空", ["stageId", e])
     }
+    GetFinishedAndUnclaimedTasksByStageId(e) {
+        e = this.GetStageInfoById(e);
+        if (!e) return [];
+        var t = [];
+        for (const r of e.cMs) r.dMs && !r.mMs && t.push(r.s5n);
+        return t
+    }
     GetProgress(e) {
         var t, e = this.GetStageInfoById(e);
         return e ? (t = e.cMs.filter(e => e.mMs).length, Math.ceil(t / e.cMs.length * 100)) : 0
@@ -104,8 +111,8 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
             r = e.findIndex(e => e.Id === t),
             i = e[r].Goal,
             r = r - 1;
-        let a = 0;
-        return 0 <= r && (a = e[r].Goal), (this.GetScoreItemCount() - a) / (i - a)
+        let n = 0;
+        return 0 <= r && (n = e[r].Goal), (this.GetScoreItemCount() - n) / (i - n)
     }
     CheckStageRed(e) {
         var t = this.GetStageInfoById(e);

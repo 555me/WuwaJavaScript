@@ -12,11 +12,11 @@ class TsAnimNotifyStateReplaceHitEffect extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(e, t, r) {
         var s, e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (this.Setting ? !!(s = e.CharacterActorComponent?.Entity)?.Valid && !!(s = s.GetComponent(66))?.Valid && (s.ReplaceHitEffect(this.Setting), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "替换受击效果的ANS缺少配置", ["", e?.GetName()]), !1))
+        return e instanceof TsBaseCharacter_1.default && (this.Setting ? !!(s = e.CharacterActorComponent?.Entity)?.Valid && !!(s = s.GetComponent(68))?.Valid && (s.ReplaceHitEffect(this.Setting), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "替换受击效果的ANS缺少配置", ["", e?.GetName()]), !1))
     }
     K2_NotifyEnd(e, t) {
         var e = e?.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity)?.Valid && !!(e = e.GetComponent(66))?.Valid && (e.RemoveHitEffectReplaced(), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity)?.Valid && !!(e = e.GetComponent(68))?.Valid && (e.RemoveHitEffectReplaced(), !0)
     }
     GetNotifyName() {
         return "替换受击效果"

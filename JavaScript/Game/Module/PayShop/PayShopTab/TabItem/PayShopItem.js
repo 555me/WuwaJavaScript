@@ -9,15 +9,18 @@ const UE = require("ue"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
+    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     PayShopGoods_1 = require("../../PayShopData/PayShopGoods"),
     PayShopDefine_1 = require("../../PayShopDefine"),
+    PayShopUtil_1 = require("../../PayShopUtil"),
+    PayShopCheckBtnItem_1 = require("./PayShopCheckBtnItem"),
     PayShopItemBase_1 = require("./PayShopItemBase"),
     PayShopTagItem_1 = require("./PayShopTagItem");
 class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.d3i = !1, this.C3i = !1, this.Pe = void 0, this.g3i = void 0, this.f3i = !1, this.p3i = 0, this.v3i = !1, this.M3i = "", this.E3i = 0, this.S3i = !1, this.y3i = !1, this.I3i = !1, this.T3i = !1, this.L3i = !1, this.D3i = !0, this.K71 = !1, this.RMa = void 0, this.ETf = void 0, this.jbe = () => {
+        super(...arguments), this.d3i = !1, this.C3i = !1, this.Pe = void 0, this.g3i = void 0, this.f3i = !1, this.p3i = 0, this.v3i = !1, this.M3i = "", this.E3i = 0, this.S3i = !1, this.y3i = !1, this.uZC = !1, this.cZC = !1, this.I3i = !1, this.T3i = !1, this.L3i = !1, this.D3i = !0, this.K71 = !1, this.RMa = void 0, this.ETf = void 0, this.dZC = void 0, this.mZC = void 0, this.jbe = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击商品", ["Id", this.Pe.GetGoodsData().Id]), ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe, this.ETf), this.RMa && this.RMa(this, this.Pe)
         }, this.R3i = () => {
             if (this.Pe && this.IsUiActiveInHierarchy()) {
@@ -46,7 +49,8 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
             [15, UE.UIItem],
             [16, UE.UIText],
             [17, UE.UIItem],
-            [18, UE.UIItem]
+            [18, UE.UIItem],
+            [19, UE.UIItem]
         ], this.BtnBindInfo = [
             [8, this.jbe]
         ]
@@ -82,7 +86,10 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i)
     }
     Refresh(t, i, s) {
-        t instanceof PayShopGoods_1.PayShopGoods && (this.Pe = t, this.g3i.Refresh(t.ConvertToPayShopBaseSt(), i, s), this.Z9e(), this.U3i(), this.B2t(), this.A3i(), this.P3i(), this.x3i(), this.Svt(), this.b3i(), this.w3i(), this.B3i())
+        t instanceof PayShopGoods_1.PayShopGoods && (this.Pe = t, this.g3i.Refresh(t.ConvertToPayShopBaseSt(), i, s), this.Z9e(), this.U3i(), this.B2t(), this.A3i(), this.P3i(), this.x3i(), this.Svt(), this.b3i(), this.w3i(), this.B3i(), this.gZC(), this.fZC())
+    }
+    SetNeedShowOnceBuyLimit(t) {
+        this.g3i.SetLeftTimeTextShowOnceBuy(t)
     }
     Z9e() {
         this.GetItem(15).SetUIActive(!1), this.y3i = !1
@@ -105,8 +112,23 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         i = 0 < t && (!!this.Pe.InLabelShowTime() || (this.Pe.InLabelShowTime(), !1)), this.f3i !== i && (this.GetItem(4).SetUIActive(i), this.f3i = i)
     }
     w3i() {
-        var t = this.f3i || this.C3i;
+        var t = this.Pe.GetIfShowRecommendTag(),
+            t = this.f3i || this.C3i || t;
         this.D3i !== t && (this.D3i = t, this.GetItem(12).SetUIActive(t))
+    }
+    gZC() {
+        this.uZC = this.Pe.GetIfShowRecommendTag(), this.uZC && !this.dZC ? (this.dZC = new UiPanelBase_1.UiPanelBase, this.dZC.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Recommend", this.GetItem(18)).then(() => {
+            this.dZC.SetUiActive(this.uZC)
+        })) : this.dZC?.SetUiActive(this.uZC)
+    }
+    fZC() {
+        var t = PayShopDefine_1.payShopNeedCheckBtnItemTypeSet;
+        const i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.Pe.GetItemData().ItemId);
+        this.cZC = t.has(i), this.cZC && !this.mZC ? (this.mZC = new PayShopCheckBtnItem_1.PayShopCheckBtnItem, this.mZC.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Look", this.GetItem(19)).then(() => {
+            this.mZC?.SetUiActive(this.cZC)
+        }), this.mZC?.SetCallback(() => {
+            PayShopUtil_1.PayShopUtil.OpenItemPreview(i, this.Pe.GetItemData().ItemId)
+        })) : this.mZC?.SetUiActive(this.cZC)
     }
     A3i() {
         var t = this.Pe.GetDiscountLabel();

@@ -247,8 +247,8 @@ class WorldTeamRoleInfo {
 }
 exports.WorldTeamRoleInfo = WorldTeamRoleInfo;
 class OtherScenePlayerData {
-    constructor(t, e, r) {
-        this.PlayerId = 0, this.MapId = 0, this.Location = void 0, this.PlayerId = t, this.MapId = e, this.Location = Vector_1.Vector.Create(r)
+    constructor(t, e, r, i) {
+        this.PlayerId = 0, this.MapId = 0, this.Area = 0, this.Location = void 0, this.PlayerId = t, this.MapId = e, this.Location = Vector_1.Vector.Create(r), this.Area = i
     }
     SetLocation(t) {
         this.Location?.Set(t?.X ?? 0, t?.Y ?? 0, t?.Z ?? 0)

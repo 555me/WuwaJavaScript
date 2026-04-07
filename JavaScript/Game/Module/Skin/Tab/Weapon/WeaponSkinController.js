@@ -21,43 +21,43 @@ class WeaponSkinController extends UiControllerBase_1.UiControllerBase {
     }
     static Wil() {
         var e = new Protocol_1.Aki.Protocol._ss;
-        Net_1.Net.Call(18211, Protocol_1.Aki.Protocol._ss.create(e), e => {
+        Net_1.Net.Call(26946, Protocol_1.Aki.Protocol._ss.create(e), e => {
             e && ModelManager_1.ModelManager.WeaponSkinModel.NotifyWeaponSkinData(e.qxs)
         })
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(27888, e => {
+        Net_1.Net.Register(19117, e => {
             e && (e.wVn ? ModelManager_1.ModelManager.WeaponSkinModel.NotifyAllUnlockSkinData(e.bBs) : ModelManager_1.ModelManager.WeaponSkinModel.SetUnlockSkinData(e.bBs))
-        }), Net_1.Net.Register(26429, e => {
+        }), Net_1.Net.Register(20016, e => {
             e && (ModelManager_1.ModelManager.WeaponSkinModel.DeleteWeaponSkinData(e.Q6n), Log_1.Log.CheckInfo()) && Log_1.Log.Info("WeaponSkin,", 10, "武器皮肤卸载成功", ["roleId", e.Q6n])
-        }), Net_1.Net.Register(28971, e => {
+        }), Net_1.Net.Register(17097, e => {
             var t = MathUtils_1.MathUtils.LongToNumber(e.F4n);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "服务器下发武器皮肤", ["WeaponSkinId", e.lI_?.yI_], ["ServerEntityId", t]);
-            t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t).Entity.GetComponent(86);
+            t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t).Entity.GetComponent(88);
             t && t.OnEntityEquipSkinChangeNotify(e)
-        }), Net_1.Net.Register(22928, e => {
+        }), Net_1.Net.Register(26769, e => {
             for (const o of e.zDc) {
                 var t = MathUtils_1.MathUtils.LongToNumber(o.F4n);
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "服务器下发翱翔与滑翔翼皮肤", ["FlySkinId", o.cGc], ["ServerEntityId", t]);
-                t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t).Entity.GetComponent(86);
+                t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t).Entity.GetComponent(88);
                 if (!t) return;
                 t.OnEntitySoarWingOrParaglidingSkinChangeNotify(o)
             }
-        }), Net_1.Net.Register(17983, this.TOd)
+        }), Net_1.Net.Register(25512, this.TOd)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(27888), Net_1.Net.UnRegister(26429), Net_1.Net.UnRegister(28971), Net_1.Net.UnRegister(22928), Net_1.Net.UnRegister(17983)
+        Net_1.Net.UnRegister(19117), Net_1.Net.UnRegister(20016), Net_1.Net.UnRegister(17097), Net_1.Net.UnRegister(26769), Net_1.Net.UnRegister(25512)
     }
     static Jsl(t, o) {
         var e = Protocol_1.Aki.Protocol.tg_.create();
-        e.R5n = Protocol_1.Aki.Protocol.kR_.create(), e.R5n.mjn = t, e.R5n.Zsl = o, Net_1.Net.Call(22525, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WeaponSkinModel.EquipWeaponSkinData(e.Gxs), Log_1.Log.CheckInfo() && Log_1.Log.Info("WeaponSkin,", 10, "武器皮肤装备成功", ["roleId", t], ["skinId", o])) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23312))
+        e.R5n = Protocol_1.Aki.Protocol.kR_.create(), e.R5n.mjn = t, e.R5n.Zsl = o, Net_1.Net.Call(22516, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WeaponSkinModel.EquipWeaponSkinData(e.Gxs), Log_1.Log.CheckInfo() && Log_1.Log.Info("WeaponSkin,", 10, "武器皮肤装备成功", ["roleId", t], ["skinId", o])) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29673))
         })
     }
     static eal(e) {
         var t;
-        !e || e <= 0 || ((t = Protocol_1.Aki.Protocol.rg_.create()).mjn = e, Net_1.Net.Call(16013, t, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27715)
+        !e || e <= 0 || ((t = Protocol_1.Aki.Protocol.rg_.create()).mjn = e, Net_1.Net.Call(17861, t, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21648)
         }))
     }
     static SendEquipSkinRequest(e, t) {

@@ -23,10 +23,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     };
 class ItemHintController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(24024, this.HandleItemRewardNotify)
+        Net_1.Net.Register(18574, this.HandleItemRewardNotify)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24024)
+        Net_1.Net.UnRegister(18574)
     }
     static qgi(e) {
         e.length <= 0 || ItemHintController.Ggi() && ModelManager_1.ModelManager.ItemHintModel.MainInterfaceInsertItemRewardInfo(e)

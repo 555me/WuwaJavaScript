@@ -49,7 +49,7 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
     OnStart() {
         super.OnStart();
         var t, e = this.Actor;
-        return this.DebugMovementComp = this.Entity.GetComponent(31), e ? (GlobalData_1.GlobalData.BpFightManager.添加Debug的对象(this.Actor), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(!1, Protocol_1.Aki.Protocol.kks.Proto_Npc)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
+        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? (GlobalData_1.GlobalData.BpFightManager.添加Debug的对象(this.Actor), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(!1, Protocol_1.Aki.Protocol.kks.Proto_Npc)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate() {
         super.OnActivate(), this.SetActorVisible(!0, "[CharacterActorComponent.OnActivate] Visible"), this.SetCollisionEnable(!0, "[CharacterActorComponent.OnActivate] Visible"), this.SetTickEnable(!0, "[CharacterActorComponent.OnActivate] Visible"), ControllerHolder_1.ControllerHolder.WorldController.SetActorDataByCreature(this.CreatureDataInternal, this.ActorInternal), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Entity.Id, this.Actor.CharacterMovement.DefaultLandMovementMode, this.Actor.CharacterMovement.MovementMode, 0, 0), this.CFr()
@@ -67,7 +67,7 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
         this.OnSetActorActive(!1, t)
     }
     OnChangeTimeDilation(t) {
-        var e = this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     OnSetActorActive(e, t) {
@@ -88,5 +88,5 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
         BlackboardController_1.BlackboardController.SetVectorValueByEntity(this.Entity.Id, INIT_LOCATION_KEY, t.X, t.Y, t.Z)
     }
 };
-SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(207)], SimpleNpcActorComponent), exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
+SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], SimpleNpcActorComponent), exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
 //# sourceMappingURL=SimpleNpcActorComponent.js.map

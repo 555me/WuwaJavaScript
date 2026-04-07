@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.NewFlagModel = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
+    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
@@ -10,11 +11,11 @@ const Log_1 = require("../../../Core/Common/Log"),
     LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     localToServerStorageKey = {
-        [LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot]: 8,
-        [LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot]: 7,
-        [LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSkin]: 2,
-        [LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot]: 12,
-        [LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot]: 6
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot]: Protocol_1.Aki.Protocol.Wjg.Proto_CalabashSkinRedDot,
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot]: Protocol_1.Aki.Protocol.Wjg.Proto_FlySkinRedDot,
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.VisionSkin]: Protocol_1.Aki.Protocol.Wjg.Proto_VisionSkin,
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot]: Protocol_1.Aki.Protocol.Wjg.Proto_RoleSkinRedDot,
+        [LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot]: Protocol_1.Aki.Protocol.Wjg.Proto_WeaponSkinRedDot
     };
 class NewFlagModel extends ModelBase_1.ModelBase {
     constructor() {
@@ -48,16 +49,16 @@ class NewFlagModel extends ModelBase_1.ModelBase {
         if (!this.xta.get(e)) return !1;
         this.RGi.length = o.size;
         let t = 0;
-        for (const a of o) this.RGi[t++] = a;
+        for (const r of o) this.RGi[t++] = r;
         return this.xta.set(e, !1), LocalStorage_1.LocalStorage.SetPlayer(e, this.RGi)
     }
     AddNewFlag(e, o) {
-        var t, a = this.DGi.get(e);
-        return a ? ((t = localToServerStorageKey[e]) ? ModelManager_1.ModelManager.ServerStorageModel.Get(t).Add(o) : (a.add(o), this.xta.set(e, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法添加, 请检查是否初始化", ["System", e]), !1)
+        var t, r = this.DGi.get(e);
+        return r ? ((t = localToServerStorageKey[e]) ? ModelManager_1.ModelManager.ServerStorageModel.Get(t).Add(o) : (r.add(o), this.xta.set(e, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法添加, 请检查是否初始化", ["System", e]), !1)
     }
     RemoveNewFlag(e, o) {
-        var t, a = this.DGi.get(e);
-        return a ? (t = localToServerStorageKey[e]) ? (ModelManager_1.ModelManager.ServerStorageModel.Get(t).Remove(o), !0) : (t = a.delete(o), a = this.xta.get(e), this.xta.set(e, t || a), t) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法删除, 请检查是否初始化", ["System", e]), !1)
+        var t, r = this.DGi.get(e);
+        return r ? (t = localToServerStorageKey[e]) ? (ModelManager_1.ModelManager.ServerStorageModel.Get(t).Remove(o), !0) : (t = r.delete(o), r = this.xta.get(e), this.xta.set(e, t || r), t) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法删除, 请检查是否初始化", ["System", e]), !1)
     }
     HasNewFlag(e, o) {
         var t = localToServerStorageKey[e];

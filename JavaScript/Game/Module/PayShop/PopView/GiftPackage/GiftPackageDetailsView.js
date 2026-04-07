@@ -13,9 +13,11 @@ const UE = require("ue"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
+    ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
     LguiResourceManager_1 = require("../../../../Ui/LguiResourceManager"),
     ActivityControllerHolder_1 = require("../../../Activity/ActivityControllerHolder"),
+    ButtonItem_1 = require("../../../Common/Button/ButtonItem"),
     ItemDefines_1 = require("../../../Item/Data/ItemDefines"),
     ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
@@ -26,17 +28,17 @@ const UE = require("ue"),
     GiftPackageSupplyPackItem_1 = require("./GiftPackageSupplyPackItem");
 class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this._yl = void 0, this.uyl = void 0, this.Goods = void 0, this.GoodsData = void 0, this.ResellTimerId = void 0, this.l4i = ItemDefines_1.EItemFunctionType.ManualOpenGift, this._4i = void 0, this.xe = void 0, this.bAt = () => {
+        super(...arguments), this._yl = void 0, this.uyl = void 0, this.Goods = void 0, this.GoodsData = void 0, this.ResellTimerId = void 0, this.ConfirmBtn = void 0, this.l4i = ItemDefines_1.EItemFunctionType.ManualOpenGift, this._4i = void 0, this.xe = void 0, this.bAt = () => {
             this.CloseMe()
         }, this.qAt = () => {
-            var i;
-            this.IsEnoughMoney() && this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(this.GoodsData.Id), this.CloseMe()) : this.IsEnoughMoney() && !this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopBuy(this.GoodsData.Id), this.CloseMe()) : (i = ConfigManager_1.ConfigManager.GachaConfig.PrimaryCurrency(), this.GoodsData.Price.Id === i ? (ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowFirstCurrencyConfirm(), this.CloseMe()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(this.GoodsData.Price.Id), i = new LguiUtil_1.TableTextArgNew(i.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", i)))
+            var e;
+            this.IsEnoughMoney() && this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(this.GoodsData.Id), this.CloseMe()) : this.IsEnoughMoney() && !this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopBuy(this.GoodsData.Id), this.CloseMe()) : this.GoodsData.Price.Id === ItemDefines_1.EItemId.PayGold ? (ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewToRecharge(), this.CloseMe()) : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(this.GoodsData.Price.Id), e = new LguiUtil_1.TableTextArgNew(e.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", e))
         }, this.Pgi = () => {
             this.CloseMe()
         }, this.P3i = () => {
             this.RemoveResellTimer();
-            var i, t = this.Goods.GetExchangePopViewResellText();
-            this.Goods.GetIfNeedExtraLimitText() ? (i = this.Goods.GetExtraLimitText()) && (this.ndm(!0), this.GetText(8).ShowTextNew(i)) : this.Goods.GetPriceData().Enough ? 2 !== (i = this.Goods.GetCountDownData())[0] ? (this.ndm(!1), this.GetText(8).SetUIActive(!1)) : (this.ndm(!0), StringUtils_1.StringUtils.IsEmpty(t) || this.GetText(8).ShowTextNew(t), this.ResellTimerId = TimerSystem_1.RealTimeTimerSystem.Delay(this.P3i, i[2] * CommonDefine_1.MILLIONSECOND_PER_SECOND)) : StringUtils_1.StringUtils.IsEmpty(t) ? (this.ndm(!0), (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Goods.GetPriceData().CurrencyId)) && (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(8), "CurrencyNotEnough", i))) : this.GetText(8).ShowTextNew(t)
+            var e, t, i, s = this.Goods.GetExchangePopViewResellText();
+            this.Goods.GetIfNeedExtraLimitText() ? (t = this.Goods.GetExtraLimitText()) && (this.ndm(!0), this.GetText(8).ShowTextNew(t)) : (t = this.Goods.GetPriceData()).Enough ? 2 !== (i = this.Goods.GetCountDownData())[0] ? (this.ndm(!1), this.GetText(8).SetUIActive(!1)) : (this.ndm(!0), StringUtils_1.StringUtils.IsEmpty(s) || this.GetText(8).ShowTextNew(s), this.ResellTimerId = TimerSystem_1.RealTimeTimerSystem.Delay(this.P3i, i[2] * CommonDefine_1.MILLIONSECOND_PER_SECOND)) : StringUtils_1.StringUtils.IsEmpty(s) ? (this.ndm(!0), (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.CurrencyId)) && (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.CurrencyId), t = t.NowPrice - e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "CurrencyNotEnoughDetailed", i, t))) : this.GetText(8).ShowTextNew(s)
         }
     }
     OnRegisterComponent() {
@@ -46,7 +48,7 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
             [2, UE.UIItem],
             [3, UE.UIText],
             [4, UE.UIButtonComponent],
-            [5, UE.UIButtonComponent],
+            [5, UE.UIItem],
             [6, UE.UIInteractionGroup],
             [8, UE.UIText],
             [7, UE.UIItem],
@@ -60,18 +62,17 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
             [16, UE.UIText],
             [17, UE.UITexture]
         ], this.BtnBindInfo = [
-            [4, this.bAt],
-            [5, this.qAt]
+            [4, this.bAt]
         ]
     }
     OnBeforeCreate() {
-        var i, t, e = this.OpenParam,
-            e = (this.Goods = e.PayShopGoods, this.GoodsData = this.Goods.GetGoodsData(), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.GoodsData.ItemId));
+        var e, t, i = this.OpenParam,
+            i = (this.Goods = i.PayShopGoods, this.GoodsData = this.Goods.GetGoodsData(), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.GoodsData.ItemId));
         this.xe = void 0;
-        for ([i, t] of e.Parameters) {
-            var s = ItemDefines_1.EItemFunctionType[i];
+        for ([e, t] of i.Parameters) {
+            var s = ItemDefines_1.EItemFunctionType[e];
             if (!StringUtils_1.StringUtils.IsEmpty(s)) {
-                this.l4i = i, this.xe = t;
+                this.l4i = e, this.xe = t;
                 break
             }
         }
@@ -80,29 +81,29 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
     async OnCreateAsync() {
         await this.sGe(this.Goods)
     }
-    async sGe(i) {
+    async sGe(e) {
         const t = new CustomPromise_1.CustomPromise;
-        var e = i.CheckIfRoleSkinGoods(),
-            s = i.CheckIfFlySkinGoods(),
-            i = this.cyl(i);
-        e || s ? e ? LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(i, void 0, i => {
-            this.uyl = new PayShopSkinItem_1.PayShopSkinItem, this.uyl.CreateByActorAsync(i).finally(() => {
+        var i = e.CheckIfRoleSkinGoods(),
+            s = e.CheckIfFlySkinGoods(),
+            e = this.cyl(e);
+        i || s ? i ? LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(e, void 0, e => {
+            this.uyl = new PayShopSkinItem_1.PayShopSkinItem, this.uyl.CreateByActorAsync(e).finally(() => {
                 t.SetResult(!0)
             })
-        }) : s && LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(i, void 0, i => {
-            this.uyl = new PayShopFlySkinItem_1.PayShopFlySkinItem, this.uyl.CreateByActorAsync(i).finally(() => {
+        }) : s && LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(e, void 0, e => {
+            this.uyl = new PayShopFlySkinItem_1.PayShopFlySkinItem, this.uyl.CreateByActorAsync(e).finally(() => {
                 t.SetResult(!0)
             })
-        }) : LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(i, void 0, i => {
-            this._yl = new PayShopItem_1.PayShopItem, this._yl.CreateByActorAsync(i).finally(() => {
+        }) : LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(e, void 0, e => {
+            this._yl = new PayShopItem_1.PayShopItem, this._yl.CreateByActorAsync(e).finally(() => {
                 t.SetResult(!0)
             })
         }), await t.Promise
     }
-    cyl(i) {
-        var t = i.CheckIfRoleSkinGoods(),
-            i = i.CheckIfFlySkinGoods();
-        return t || i ? "UiItem_ShopSkinItem" : "UiItem_ShopItem"
+    cyl(e) {
+        var t = e.CheckIfRoleSkinGoods(),
+            e = e.CheckIfFlySkinGoods();
+        return t || e ? "UiItem_ShopSkinItem" : "UiItem_ShopItem"
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.bAt)
@@ -111,36 +112,36 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy, this.bAt)
     }
     OnStart() {
-        var i;
-        this.xe && (i = this.GetItem(1), this.l4i === ItemDefines_1.EItemFunctionType.AutoOpenMonthCard ? this._4i = new GiftPackageMonthlyCardItem_1.GiftPackageMonthlyCardItem(this.xe, i) : this.l4i !== ItemDefines_1.EItemFunctionType.AutoOpenGift && this.l4i !== ItemDefines_1.EItemFunctionType.ManualOpenGift || (this._4i = new GiftPackageSupplyPackItem_1.GiftPackageSupplyPackItem(this.xe, i, this.Goods)), this._yl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this.uyl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this._yl?.SetActive(!0), this.uyl?.SetActive(!0))
+        var e;
+        this.xe && (this.ConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.ConfirmBtn.SetFunction(this.qAt), e = this.GetItem(1), this.l4i === ItemDefines_1.EItemFunctionType.AutoOpenMonthCard ? this._4i = new GiftPackageMonthlyCardItem_1.GiftPackageMonthlyCardItem(this.xe, e) : this.l4i !== ItemDefines_1.EItemFunctionType.AutoOpenGift && this.l4i !== ItemDefines_1.EItemFunctionType.ManualOpenGift || (this._4i = new GiftPackageSupplyPackItem_1.GiftPackageSupplyPackItem(this.xe, e, this.Goods)), this._yl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this.uyl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this._yl?.SetActive(!0), this.uyl?.SetActive(!0))
     }
     OnBeforeShow() {
-        this._yl?.HidePackageViewElement(), this.myl(), this._yl?.Refresh(this.Goods, !1, 0), this.uyl?.Refresh(this.Goods, !1, 0), this.SetInteractionGroup(), this.P3i(), this.ITt(), this.kV_(), this.pK1(), this.EBg()
+        this._yl?.HidePackageViewElement(), this.myl(), this._yl?.Refresh(this.Goods, !1, 0), this.uyl?.Refresh(this.Goods, !1, 0), this.SetInteractionGroup(), this.P3i(), this.ITt(), this.kV_(), this.pK1(), this.IBg()
     }
     myl() {
-        var i = ConfigManager_1.ConfigManager.PayShopConfig.GetMonthCardShopId();
-        this.Goods?.GetGoodsId() === i && this._yl?.SetLeftTimeTextShowState(!0)
+        var e = ConfigManager_1.ConfigManager.PayShopConfig.GetMonthCardShopId();
+        this.Goods?.GetGoodsId() === e && this._yl?.SetLeftTimeTextShowState(!0)
     }
     async ITt() {
-        var i;
-        this.Goods.IsDirect() || 0 !== this.GoodsData.GetNowPrice() && (0 < this.Goods.GetPriceData().CurrencyId && ((i = new Array).push(this.Goods.GetPriceData().CurrencyId), await this.ChildPopView?.PopItem.SetCurrencyItemList(i)), (this.ChildPopView?.PopItem.GetCurrencyComponent().GetCurrencyItemList()).forEach(i => {
-            i.SetBeforeButtonFunction(this.Pgi), i.SetToPayShopFunction()
+        var e;
+        this.Goods.IsDirect() || 0 !== this.GoodsData.GetNowPrice() && (0 < this.Goods.GetPriceData().CurrencyId && ((e = new Array).push(this.Goods.GetPriceData().CurrencyId), await this.ChildPopView?.PopItem.SetCurrencyItemList(e)), (this.ChildPopView?.PopItem.GetCurrencyComponent().GetCurrencyItemList()).forEach(e => {
+            e.SetBeforeButtonFunction(this.Pgi), e.SetToPayShopFunction()
         }))
     }
     kV_() {
         this.GetItem(9).SetUIActive(this.Goods.HasCloudGameInfo() && !this.Goods.GetIfNeedExtraLimitText())
     }
     pK1() {
-        var i, t = this.GetItem(10),
-            e = this.GetTexture(12),
+        var e, t = this.GetItem(10),
+            i = this.GetTexture(12),
             s = this.GetText(11),
             r = this.Goods.GetAvailableCouponItem();
-        !r || this.Goods.IsDirect() || !this.Goods.GetPriceData().Enough || this.Goods.GetIfNeedExtraLimitText() ? t.SetUIActive(!1) : (t.SetUIActive(!0), t = this.Goods.GetAvailableCouponDiscount(), i = this.Goods.GetPriceData().CurrencyId, i = `<texture=${ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(i)?.IconSmall??""},0.6/>`, LguiUtil_1.LguiUtil.SetLocalTextNew(s, "ItemInfo_50020_Tip", t, i), this.SetTextureByPath(r.GetConfig().IconSmall, e))
+        !r || this.Goods.IsDirect() || !this.Goods.GetPriceData().Enough || this.Goods.GetIfNeedExtraLimitText() ? t.SetUIActive(!1) : (t.SetUIActive(!0), t = this.Goods.GetAvailableCouponDiscount(), e = this.Goods.GetPriceData().CurrencyId, e = `<texture=${ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e)?.IconSmall??""},0.6/>`, LguiUtil_1.LguiUtil.SetLocalTextNew(s, "ItemInfo_50020_Tip", t, e), this.SetTextureByPath(r.GetConfig().IconSmall, i))
     }
-    EBg() {
-        var i, t = this.GetItem(15),
-            e = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetSingleActivityData();
-        !e || (i = e.GoodsScoreMap?.get(this.GoodsData.Id) ?? 0) <= 0 ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.GetText(16).SetText(i.toString()), i = this.GetTexture(17), (e = e.ViewConfig?.ScoreIcon) && this.SetTextureByPath(e, i))
+    IBg() {
+        var e, t = this.GetItem(15),
+            i = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetSingleActivityData();
+        !i || (e = i.GoodsScoreMap?.get(this.GoodsData.Id) ?? 0) <= 0 ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.GetText(16).SetText(e.toString()), e = this.GetTexture(17), (i = i.ViewConfig?.ScoreIcon) && this.SetTextureByPath(i, e))
     }
     OnBeforeDestroy() {
         this._4i && this._4i.Destroy(), this.RemoveResellTimer()
@@ -148,20 +149,22 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
     RemoveResellTimer() {
         void 0 !== this.ResellTimerId && (TimerSystem_1.RealTimeTimerSystem.Remove(this.ResellTimerId), this.ResellTimerId = void 0)
     }
-    ndm(i) {
-        this.GetItem(7).SetUIActive(i), this.vJd(i)
+    ndm(e) {
+        this.GetItem(7).SetUIActive(e), this.vJd(e)
     }
-    vJd(i) {
+    vJd(e) {
         var t = this.GoodsData?.DisclaimerText,
-            i = !StringUtils_1.StringUtils.IsEmpty(t) && !i;
-        this.GetItem(13).SetUIActive(i), i && this.GetText(14).SetText(t)
+            e = !StringUtils_1.StringUtils.IsEmpty(t) && !e;
+        this.GetItem(13).SetUIActive(e), e && this.GetText(14).SetText(t)
     }
     IsEnoughMoney() {
         return !!this.GoodsData.IsDirect() || this.Goods.GetPriceData().Enough
     }
     SetInteractionGroup() {
-        var i = this.GetInteractionGroup(6);
-        this.Goods.IsLocked() || this.Goods.IsSoldOut() || !this.Goods.IfCanBuy() || !this.Goods.GetPriceData().Enough ? i.SetInteractable(!1) : i.SetInteractable(!0)
+        var e = this.GetInteractionGroup(6),
+            t = this.Goods.GetPriceData(),
+            i = !(t.CurrencyId === ItemDefines_1.EItemId.PayGold) && !t.Enough;
+        this.Goods.IsLocked() || this.Goods.IsSoldOut() || !this.Goods.IfCanBuy() || i ? e.SetInteractable(!1) : (e.SetInteractable(!0), this.ConfirmBtn?.SetLocalTextNew(t.Enough ? "PrefabTextItem_2105804973_Text" : "CurrencyNotEnoughGo"))
     }
 }
 exports.GiftPackageDetailsView = GiftPackageDetailsView;

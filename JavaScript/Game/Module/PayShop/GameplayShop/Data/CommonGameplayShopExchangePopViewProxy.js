@@ -57,10 +57,10 @@ class CommonGameplayShopExchangePopViewProxy extends AbstractGameplayShopExchang
         else {
             this.LockItemVisible = !0;
             const e = this.GoodsData.GetExchangePopViewResellText();
-            void(StringUtils_1.StringUtils.IsEmpty(e) ? (t = this.WDg(), this.LockTextData.SetData(new LguiUtil_1.TableTextArgNew("CurrencyNotEnough", t))) : this.LockTextData.SetData(new LguiUtil_1.TableTextArgNew(e)))
+            void(StringUtils_1.StringUtils.IsEmpty(e) ? (t = this.$Dg(), this.LockTextData.SetData(new LguiUtil_1.TableTextArgNew("CurrencyNotEnough", t))) : this.LockTextData.SetData(new LguiUtil_1.TableTextArgNew(e)))
         }
     }
-    WDg() {
+    $Dg() {
         var t;
         return this.GoodsData ? (t = this.GoodsData.GetPriceData().CurrencyId, t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) ?? "") : ""
     }

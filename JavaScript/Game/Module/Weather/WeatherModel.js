@@ -29,8 +29,8 @@ class WeatherModel extends ModelBase_1.ModelBase {
     SetCurrentWeatherId(e) {
         this.Oto = e
     }
-    static GetWorldWeatherActor() {
-        return this.$ko
+    GetWorldWeatherActor() {
+        return WeatherModel.$ko
     }
     get JPf() {
         if (void 0 === this.zPf) {

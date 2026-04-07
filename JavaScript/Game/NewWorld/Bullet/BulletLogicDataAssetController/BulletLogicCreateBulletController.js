@@ -49,7 +49,7 @@ class BulletLogicCreateBulletController extends BulletLogicController_1.BulletLo
                     BattleContext: i.BulletInitParams.BattleContext,
                     ParentIds: void 0
                 }, o);
-            l && ((e = l.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect ? BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(i, e) : (o = r.AttachToBoneName, (i = this.l7o(r.AttachToActor, t)) && o !== StringUtils_1.NONE_STRING && (e = FNameUtil_1.FNameUtil.GetDynamicFName(o), (r = l.GetComponent(180)).SetActorLocation(i.GetSocketLocation(e)), r.SetAttachToComponent(i.Owner.Mesh, e, 1, 0, 0, !1), r.NeedDetach = !0)))
+            l && ((e = l.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect ? BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(i, e) : (o = r.AttachToBoneName, (i = this.l7o(r.AttachToActor, t)) && o !== StringUtils_1.NONE_STRING && (e = FNameUtil_1.FNameUtil.GetDynamicFName(o), (r = l.GetComponent(182)).SetActorLocation(i.GetSocketLocation(e)), r.SetAttachToComponent(i.Owner.Mesh, e, 1, 0, 0, !1), r.NeedDetach = !0)))
         }
     }
     l7o(t, e) {

@@ -54,7 +54,7 @@ class DisableEntityHandle {
 exports.DisableEntityHandle = DisableEntityHandle;
 let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.MoveComp = void 0, this.VehicleMoveComp = void 0, this.ActorInternal = void 0, this.CachedActorTransform = void 0, this.CachedActorLocation = Vector_1.Vector.Create(), this.CachedActorRotation = Rotator_1.Rotator.Create(0, 0, 0), this.CachedActorScale = Vector_1.Vector.Create(), this.CachedActorQuat = Quat_1.Quat.Create(0, 0, 0, 1), this.CachedActorForward = Vector_1.Vector.Create(1, 0, 0), this.CachedActorRight = Vector_1.Vector.Create(0, 1, 0), this.CachedActorUp = Vector_1.Vector.Create(0, 0, 1), this.CachedActorGravityDirect = Vector_1.Vector.Create(0, 0, -1), this.CachedActorInitNotStandardGravity = void 0, this.CachedActorInitGravityRotation = void 0, this.CachedLocationTime = -1, this.CachedForwardTime = -1, this.CachedScaleTime = -1, this.CachedRotationTime = -1, this.CachedTransformTime = -1, this.CachedRightTime = -1, this.CachedUpTime = -1, this.CachedVelocityTime = -1, this.CachedActorVelocity = Vector_1.Vector.Create(0, 0, 0), this.CachedGravityDirectTime = -1, this.CachedDesiredActorLocation = Vector_1.Vector.Create(), this.IsChangingLocation = !1, this.CreatureDataInternal = void 0, this.DebugMovementComp = void 0, this.Nrn = !0, this.Orn = !0, this.IsInSequenceBinding = !1, this.DisableActorHandle = void 0, this.DisableCollisionHandle = void 0, this.krn = void 0, this.Frn = void 0, this.Vrn = void 0, this.Hrn = void 0, this.jrn = void 0, this.LastActorLocation = Vector_1.Vector.Create(), this.vJ = void 0, this.IsRoleAndCtrlByMe = !1, this.D3c = new Set, this.B3c = new Set, this.OwnedBasePlatform = void 0, this.RadiusInternal = 0, this.HalfHeightInternal = 0, this.DefaultRadiusInternal = 0, this.DefaultHalfHeightInternal = 0, this.ReplaceEffectMap = new Map, this.ReplaceMontageMap = new Map
+        super(...arguments), this.MoveComp = void 0, this.VehicleMoveComp = void 0, this.ActorInternal = void 0, this.CachedActorTransform = void 0, this.CachedActorLocation = Vector_1.Vector.Create(), this.CachedActorRotation = Rotator_1.Rotator.Create(0, 0, 0), this.CachedActorScale = Vector_1.Vector.Create(), this.CachedActorQuat = Quat_1.Quat.Create(0, 0, 0, 1), this.CachedActorForward = Vector_1.Vector.Create(1, 0, 0), this.CachedActorRight = Vector_1.Vector.Create(0, 1, 0), this.CachedActorUp = Vector_1.Vector.Create(0, 0, 1), this.CachedActorGravityDirect = Vector_1.Vector.Create(0, 0, -1), this.CachedActorInitNotStandardGravity = void 0, this.CachedActorInitGravityRotation = void 0, this.CachedLocationTime = -1, this.CachedForwardTime = -1, this.CachedScaleTime = -1, this.CachedRotationTime = -1, this.CachedTransformTime = -1, this.CachedRightTime = -1, this.CachedUpTime = -1, this.CachedVelocityTime = -1, this.CachedActorVelocity = Vector_1.Vector.Create(0, 0, 0), this.CachedGravityDirectTime = -1, this.CachedDesiredActorLocation = Vector_1.Vector.Create(), this.IsChangingLocation = !1, this.CreatureDataInternal = void 0, this.DebugMovementComp = void 0, this.Nrn = !0, this.Orn = !0, this.IsInSequenceBinding = !1, this.DisableActorHandle = void 0, this.DisableCollisionHandle = void 0, this.krn = void 0, this.Frn = void 0, this.Vrn = void 0, this.Hrn = void 0, this.jrn = void 0, this.LastActorLocation = Vector_1.Vector.Create(), this.LastActorRotation = Rotator_1.Rotator.Create(), this.SimulatedVelocity = Vector_1.Vector.Create(), this.SimulatedRotYawSpeed = 0, this.vJ = void 0, this.IsRoleAndCtrlByMe = !1, this.D3c = new Set, this.B3c = new Set, this.OwnedBasePlatform = void 0, this.RadiusInternal = 0, this.HalfHeightInternal = 0, this.DefaultRadiusInternal = 0, this.DefaultHalfHeightInternal = 0, this.ReplaceEffectMap = new Map, this.ReplaceMontageMap = new Map
     }
     get IsAutonomousProxy() {
         return this.Nrn
@@ -88,10 +88,10 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         return this.CachedActorForward.Set(1, 0, 0), this.CachedActorRight.Set(0, 1, 0), this.CachedActorUp.Set(0, 0, 1), !0
     }
     OnStart() {
-        return this.MoveComp = this.Entity.GetComponent(48), this.VehicleMoveComp = this.Entity.GetComponent(250), this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), !0
+        return this.MoveComp = this.Entity.GetComponent(50), this.VehicleMoveComp = this.Entity.GetComponent(252), this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), !0
     }
     OnActivate() {
-        this.ActorInternal.Kuro_SetRole(this.Orn ? 2 : 1), this.LastActorLocation.DeepCopy(this.ActorLocationProxy), this.ActorInternal.SetActorHiddenInGame(!this.DisableActorHandle.Empty), this.ActorInternal.SetActorEnableCollision(this.DisableCollisionHandle.Empty)
+        this.ActorInternal.Kuro_SetRole(this.Orn ? 2 : 1), this.LastActorLocation.DeepCopy(this.ActorLocationProxy), this.LastActorRotation.DeepCopy(this.ActorRotationProxy), this.ActorInternal.SetActorHiddenInGame(!this.DisableActorHandle.Empty), this.ActorInternal.SetActorEnableCollision(this.DisableCollisionHandle.Empty)
     }
     SetAutonomous(t, i = void 0) {
         this.Nrn = t, this.SetMoveAutonomous(void 0 === i ? t : i, "切换逻辑主控")
@@ -170,7 +170,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
     }
     get ActorGravityDirectProxy() {
         var t;
-        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame, this.MoveComp ? this.CachedActorGravityDirect.DeepCopy(this.MoveComp.GravityDirect) : (t = this.CreatureData.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t)), this.CachedActorGravityDirect
+        return this.CachedGravityDirectTime < Time_1.Time.Frame && (this.CachedGravityDirectTime = Time_1.Time.Frame, this.VehicleMoveComp ? this.CachedActorGravityDirect.DeepCopy(this.VehicleMoveComp.GravityDirect) : this.MoveComp ? this.CachedActorGravityDirect.DeepCopy(this.MoveComp.GravityDirect) : (t = this.CreatureData.GetInitGravityDirection()) && this.CachedActorGravityDirect.FromConfigVector(t)), this.CachedActorGravityDirect
     }
     get ActorGravityDirection() {
         return this.ActorGravityDirectProxy.ToUeVector()
@@ -212,12 +212,17 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         return !1
     }
     OnTeleport() {
-        this.LastActorLocation.DeepCopy(this.ActorLocationProxy)
+        this.LastActorLocation.DeepCopy(this.ActorLocationProxy), this.LastActorRotation.DeepCopy(this.ActorRotationProxy)
     }
     SetActorLocation(t, i = "unknown", e = !0) {
         if (!MathUtils_1.MathUtils.IsValidVector(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "SetActorLocation的value无效", ["value", t], ["CreatureDataId", this.CreatureData?.GetCreatureDataId()]), !1;
         let s = !1;
         return this.ActorInternal?.IsValid() && (this.CachedDesiredActorLocation.FromUeVector(t), this.IsChangingLocation = !0, s = this.ActorInternal.D_K2_SetActorLocation(t, e, void 0, !0), this.IsChangingLocation = !1, this.CheckIsForbidSettingLocAndRot(!0), this.DebugMovementComp) && this.DebugMovementComp.MarkDebugRecord(i + ".SetActorLocation", 1), this.ResetLocationCachedTime(), this.OnTeleport(), this.ActorInternal?.IsValid() && ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 57, "[SetActorLocation]", ["location:", t], ["owner", this?.Owner.GetName()]), s
+    }
+    SetActorLocationNoTeleport(t, i = "unknown", e = !0) {
+        if (!MathUtils_1.MathUtils.IsValidVector(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "SetActorLocation的value无效", ["value", t], ["CreatureDataId", this.CreatureData?.GetCreatureDataId()]), !1;
+        let s = !1;
+        return this.ActorInternal?.IsValid() && (this.CachedDesiredActorLocation.FromUeVector(t), this.IsChangingLocation = !0, s = this.ActorInternal.D_K2_SetActorLocation(t, e, void 0, !0), this.IsChangingLocation = !1, this.CheckIsForbidSettingLocAndRot(!0), this.DebugMovementComp) && this.DebugMovementComp.MarkDebugRecord(i + ".SetActorLocation", 1), this.ResetLocationCachedTime(), this.ActorInternal?.IsValid() && ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 57, "[SetActorLocation]", ["location:", t], ["owner", this?.Owner.GetName()]), s
     }
     TeleportTo(t, i, e = "unknown") {
         if (!MathUtils_1.MathUtils.IsValidVector(t) || !MathUtils_1.MathUtils.IsValidRotator(i)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "TeleportTo的location无效", ["location", t], ["CreatureDataId", this.CreatureData?.GetCreatureDataId()]), !1;
@@ -312,7 +317,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
                 var t = this.DisableActorHandle.Empty;
                 this.ActorInternal.SetActorHiddenInGame(!t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetActorHidden, this.Entity.Id, t), this.vJ && EventSystem_1.EventSystem.EmitWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden, this.Entity.Id, t)
             };
-            this.Entity.GetComponent(125) ? TimerSystem_1.TimerSystem.Next(() => {
+            this.Entity.GetComponent(127) ? TimerSystem_1.TimerSystem.Next(() => {
                 this.ActorInternal?.IsValid() && i()
             }) : i()
         }
@@ -330,7 +335,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         return this.DisableCollisionHandle.DumpDisableInfo()
     }
     DumpDisableTickInfo() {
-        var t = this.Entity.GetComponent(122);
+        var t = this.Entity.GetComponent(124);
         return t ? t.DumpDisableTickInfo() : ""
     }
     SetActorVisible(t, i) {
@@ -340,7 +345,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         t ? this.Frn && (this.EnableCollision(this.Frn), this.Frn = void 0) : this.Frn || (this.Frn = this.DisableCollision(i))
     }
     SetTickEnable(t, i) {
-        t ? this.Vrn && (this.Entity.GetComponent(122)?.EnableTickWithLog(this.Vrn, i), this.Vrn = void 0) : this.Vrn || (this.Vrn = this.Entity.GetComponent(122)?.DisableTickWithLog(i))
+        t ? this.Vrn && (this.Entity.GetComponent(124)?.EnableTickWithLog(this.Vrn, i), this.Vrn = void 0) : this.Vrn || (this.Vrn = this.Entity.GetComponent(124)?.DisableTickWithLog(i))
     }
     OnClear() {
         return this.SetCachedActorLocationWritable(!0), this.CreatureDataInternal && (this.CreatureDataInternal.Reset(), this.CreatureDataInternal = void 0), this.DisableActorHandle.Clear(), this.DisableCollisionHandle.Clear(), this.ResetAllCachedTime(), !0

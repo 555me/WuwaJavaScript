@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MailBindModel = void 0;
 const CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
+    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     StringUtils_1 = require("../../../Core/Utils/StringUtils"),
@@ -50,10 +51,10 @@ class MailBindModel extends ModelBase_1.ModelBase {
         return !!ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && !(FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() || this.GetIsReward() && TimeUtil_1.TimeUtil.GetServerTime() > this.GetCloseTime())
     }
     SetNextShowRedDotTime(e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(9).Set(e)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime).Set(e)
     }
     GetNextShowRedDotTime() {
-        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerLong(LocalStorageDefine_1.ELocalStoragePlayerKey.MailBindNextShowRedDotTime, 9), ModelManager_1.ModelManager.ServerStorageModel.Get(9).Get()
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerLong(LocalStorageDefine_1.ELocalStoragePlayerKey.MailBindNextShowRedDotTime, Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime).Get()
     }
 }
 exports.MailBindModel = MailBindModel;

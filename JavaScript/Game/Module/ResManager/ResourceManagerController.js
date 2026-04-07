@@ -44,10 +44,15 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
     static GetMapBlockResPackageInfos(e) {
         var o = ModelManager_1.ModelManager.ResourceManagerModel,
             t = [],
-            r = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo;
-        for (const n of e) {
-            var a, s = o.MapBlockIdToPackName.get(n);
-            s ? (a = r.get(s)) ? t.push(a) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, `地块${n}对应的资源包${s}不存在`) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, `地块${n}没有配置资源包`)
+            r = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo,
+            a = new Set;
+        for (const _ of e) {
+            var s = o.MapBlockIdToPackName.get(_);
+            s ? a.add(s) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, `地块${_}没有配置资源包`)
+        }
+        for (const i of a) {
+            var n = r.get(i);
+            n ? t.push(n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, `资源包${i}不存在`)
         }
         return t
     }
@@ -77,20 +82,8 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
                 for (const l of g.Area) a.add(l)
             } return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "核心资源中的需要的地块:" + [...a]), [...a]
     }
-    static NeedDownloadResources() {
-        if (!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) return !1;
-        var e = ModelManager_1.ModelManager.ResourceManagerModel;
-        for (const o of this.GetCoreMapBlocks())
-            if (!e.GetBlockDownloadState(o)) return !0;
-        return ModelManager_1.ModelManager.QuestResourceModel.NeedCheckQuestResource()
-    }
-    static async CheckOptResDownload() {
-        if (this.ChangeHttpTickFrequency(), this.NeedDownloadResources()) {
-            var [e, o] = await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateLoginPrepareUpdaters();
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("SubPackageDownLoad", 70, "登录时发现有未下载的核心资源, 触发保底开始下载"), this.PushCurBlock(o, "登录时触发保底下载");
-            for (const t of e) await t.UpdateResourceProcedure()
-        }
-        await ModelManager_1.ModelManager.SubPackageDownLoadModel.InitSubPackageDownLoadItemUpdater(), this.RestoreHttpTickFrequency()
+    static async InitSubPackageDownloader() {
+        this.ChangeHttpTickFrequency(), await ModelManager_1.ModelManager.SubPackageDownLoadModel.InitSubPackageDownLoadItemUpdater(), this.RestoreHttpTickFrequency()
     }
     static OnTick(e) {
         this.VXf(e)
@@ -103,7 +96,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         o = Protocol_1.Aki.Protocol.nGf.create({
             sGf: e
         });
-        Net_1.Net.Send(15587, o)
+        Net_1.Net.Send(22197, o)
     }
     static GetMapBlockFromPosition(e, o) {
         var t = MapBlockInfoByMapId_1.configMapBlockInfoByMapId.GetConfigList(e, !0);
@@ -173,7 +166,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
             const _ = Protocol_1.Aki.Protocol.Y61.create({
                 l31: s
             });
-            Net_1.Net.Call(24623, _, e => {
+            Net_1.Net.Call(21191, _, e => {
                 e && Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "计算出新状态后通知服务器任务资源状态改变", ["新状态", s])
             })
         }
@@ -182,7 +175,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         const _ = Protocol_1.Aki.Protocol.EDm.create({
             TDm: n
         });
-        Net_1.Net.Send(28347, _)
+        Net_1.Net.Send(16148, _)
     }
     static UpdateBlockDownloadState(e, o) {
         var t, r = ModelManager_1.ModelManager.ResourceManagerModel;
@@ -205,8 +198,8 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
             o = Protocol_1.Aki.Protocol.uau.create({
                 a2s: [...t]
             });
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "通知服务器登录任务下载完成", ["LoginQuests", t]), Net_1.Net.Call(27227, o, e => {
-                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 23875)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "通知服务器登录任务下载完成", ["LoginQuests", t]), Net_1.Net.Call(23013, o, e => {
+                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 27471)
             })
         }
     }

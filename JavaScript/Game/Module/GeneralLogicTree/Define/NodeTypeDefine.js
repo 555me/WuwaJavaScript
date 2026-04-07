@@ -14,6 +14,7 @@ const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest"),
     CompareDemoActorVarChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/CompareDemoActorVarChildQuestNode"),
     DeliverBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/DeliverBehaviorNode"),
     EntityPhotoBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/EntityPhotoBehaviorNode"),
+    FinishArcadeGameplayNode_1 = require("../BehaviorNode/ChildQuestNode/FinishArcadeGameplayNode"),
     GuideFinishBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/GuideFinishBehaviorNode"),
     InteractBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/InteractBehaviorNode"),
     KillBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/KillBehaviorNode"),
@@ -27,6 +28,7 @@ const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest"),
     RhythmGameNode_1 = require("../BehaviorNode/ChildQuestNode/RhythmGameNode"),
     ServerAchieveChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/ServerAchieveChildQuestNode"),
     ShowUiBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ShowUiBehaviorNode"),
+    SlidingBlocksNode_1 = require("../BehaviorNode/ChildQuestNode/SlidingBlocksNode"),
     SpringManorGameplayCloseNode_1 = require("../BehaviorNode/ChildQuestNode/SpringManorGameplayCloseNode"),
     TakePicturesWithTimeScaleChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/TakePicturesWithTimeScaleChildQuestNode"),
     UseItemBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/UseItemBehaviorNode"),
@@ -48,8 +50,8 @@ function newNodeObj(d) {
         var a = d.Id;
         switch (d.Type) {
             case "ChildQuest": {
-                var r = d.Condition.Type;
-                let e = exports.childQuestNodeType[r];
+                var i = d.Condition.Type;
+                let e = exports.childQuestNodeType[i];
                 e = e || defaultNodeType, o = new e.Ctor(a);
                 break
             }
@@ -96,7 +98,7 @@ exports.childQuestNodeType = {
     [IQuest_1.EChildQuest.ShowUi]: new NodeTypeData(ShowUiBehaviorNode_1.ShowUiBehaviorNode),
     [IQuest_1.EChildQuest.WaitBattleCondition]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.TakePhoto]: new NodeTypeData(EntityPhotoBehaviorNode_1.EntityPhotoBehaviorNode),
-    [IQuest_1.EChildQuest.TakePhoto2]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
+    [IQuest_1.EChildQuest.TakePhoto2]: new NodeTypeData(EntityPhotoBehaviorNode_1.EntityPhotoBehaviorNode),
     [IQuest_1.EChildQuest.VisionSystem]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.ParallaxAlign]: new NodeTypeData(ParallaxBehaviorNode_1.ParallaxBehaviorNode),
     [IQuest_1.EChildQuest.CheckConditionGroup]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
@@ -118,9 +120,10 @@ exports.childQuestNodeType = {
     [IQuest_1.EChildQuest.ReadPhoneMessage]: new NodeTypeData(ReadPhoneMessageBehaviorNode_1.ReadPhoneMessageBehaviorNode),
     [IQuest_1.EChildQuest.UseWeatherSwitch]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.CheckSpringFestivalGameplayCompleted]: new NodeTypeData(SpringManorGameplayCloseNode_1.SpringManorGameplayCloseNode),
-    [IQuest_1.EChildQuest.FinishTetris]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.FinishRhythmSpaceship]: new NodeTypeData(RhythmGameNode_1.RhythmGameNode),
     [IQuest_1.EChildQuest.FinishFlipper]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
-    [IQuest_1.EChildQuest.FinishKurotato]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode)
+    [IQuest_1.EChildQuest.FinishKurotato]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
+    [IQuest_1.EChildQuest.FinishTetris]: new NodeTypeData(SlidingBlocksNode_1.SlidingBlocksNode),
+    [IQuest_1.EChildQuest.FinishArcadeGameplay]: new NodeTypeData(FinishArcadeGameplayNode_1.FinishArcadeGameplayNode)
 }, exports.newNodeObj = newNodeObj;
 //# sourceMappingURL=NodeTypeDefine.js.map

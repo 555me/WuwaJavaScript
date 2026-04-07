@@ -12,19 +12,19 @@ const UE = require("ue"),
     OFFSET_LENGTH = -150;
 class FindSunSpiritShootEffect {
     constructor() {
-        this.i4g = "", this.r4g = "", this.Mme = Transform_1.Transform.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create()
+        this.y4g = "", this.S4g = "", this.Mme = Transform_1.Transform.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create()
     }
     InitConfig(t, e) {
-        this.i4g = t, this.r4g = e, this.Mme.SetRotation(ModelManager_1.ModelManager.FindSunSpiritModel.LevelQuat)
+        this.y4g = t, this.S4g = e, this.Mme.SetRotation(ModelManager_1.ModelManager.FindSunSpiritModel.LevelQuat)
     }
     SpawnEffect(t) {
         var e = this.cz,
             i = this.fz,
             i = (e.FromUeVector(Global_1.Global.CharacterCameraManager.D_GetCameraLocation()), i.FromUeVector(Global_1.Global.CharacterCameraManager.GetActorUpVector()), e.AdditionEqual(i.MultiplyEqual(OFFSET_LENGTH)), this.Mme),
-            e = (i.SetLocation(e), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i.ToUeTransform(), this.i4g, "[FindSunSpiritGuideLine.SpawnShootLineEffect]")),
+            e = (i.SetLocation(e), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i.ToUeTransform(), this.y4g, "[FindSunSpiritGuideLine.SpawnShootLineEffect]")),
             e = EffectSystem_1.EffectSystem.GetNiagaraComponent(e),
             r = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, t.ToUeVector());
-        e?.SetNiagaraVariableVec3("end", r), i.SetLocation(t), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i.ToUeTransform(), this.r4g, "[FindSunSpiritGuideLine.SpawnShootEndEffect]")
+        e?.SetNiagaraVariableVec3("end", r), i.SetLocation(t), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i.ToUeTransform(), this.S4g, "[FindSunSpiritGuideLine.SpawnShootEndEffect]")
     }
 }
 exports.FindSunSpiritShootEffect = FindSunSpiritShootEffect;

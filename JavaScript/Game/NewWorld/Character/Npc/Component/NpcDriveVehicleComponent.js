@@ -1,11 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, r, o) {
-    var i, n = arguments.length,
-        s = n < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, r) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, r, o);
+var __decorate = this && this.__decorate || function(e, t, r, i) {
+    var o, s = arguments.length,
+        n = s < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, r) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, r, i);
     else
-        for (var c = e.length - 1; 0 <= c; c--)(i = e[c]) && (s = (n < 3 ? i(s) : 3 < n ? i(t, r, s) : i(t, r)) || s);
-    return 3 < n && s && Object.defineProperty(t, r, s), s
+        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (n = (s < 3 ? o(n) : 3 < s ? o(t, r, n) : o(t, r)) || n);
+    return 3 < s && n && Object.defineProperty(t, r, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -25,7 +25,7 @@ let NpcDriveVehicleComponent = class NpcDriveVehicleComponent extends CharacterD
         super(...arguments), this.NpcPerformComp = void 0, this.AnimComp = void 0
     }
     OnStart() {
-        return !!super.OnStart() && (this.NpcPerformComp = this.Entity.GetComponent(200), this.AnimComp = this.Entity.GetComponent(188), !0)
+        return !!super.OnStart() && (this.NpcPerformComp = this.Entity.GetComponent(202), this.AnimComp = this.Entity.GetComponent(190), !0)
     }
     OnActivate() {
         this.NpcPerformComp?.IsBaseRoleNpc || this.AttachOffset.Set(DRIVE_MONTAGE_DEFAULT_OFFSET_X, 0, 0), super.OnActivate();
@@ -41,12 +41,12 @@ let NpcDriveVehicleComponent = class NpcDriveVehicleComponent extends CharacterD
     }
     RegisterExtraFollow(e) {
         var t, r;
-        "Motorcycle" === this.VehicleType && (this.MoveComp.IsRegionMoveMode = !0, t = this.Entity.GetComponent(110)) && (t.SyncLinkGameplayAnimBlueprint(1), (t = this.ActorComp?.Actor?.Mesh?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY))?.IsA(UE.KuroAnimInstance.StaticClass()) ? (r = (e.VehicleEntity?.GetComponent(249))?.MainAnimInstance, t?.IsValid() && r?.IsValid() && t.RegisterExtraFollowOwnerAnimInstance(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "NPC进入摩托时无法获取GameplayABP实例", ["P_PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["V_PbDataId", e.VehicleEntity?.GetComponent(0)?.GetPbDataId()]))
+        "Motorcycle" !== this.VehicleType && "Thunderbird" !== this.VehicleType || (r = this.GetUeGameplayTypeFromVehicleType(this.VehicleType)) && (this.MoveComp.IsRegionMoveMode = !0, t = this.Entity.GetComponent(112)) && (t.SyncLinkGameplayAnimBlueprint(r), (t = this.ActorComp?.Actor?.Mesh?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY))?.IsA(UE.KuroAnimInstance.StaticClass()) ? (r = (e.VehicleEntity?.GetComponent(251) ?? e.VehicleEntity?.GetComponent(190))?.MainAnimInstance, t?.IsValid() && r?.IsValid() && t.RegisterExtraFollowOwnerAnimInstance(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "NPC进入载具时无法获取GameplayABP实例", ["P_PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["V_PbDataId", e.VehicleEntity?.GetComponent(0)?.GetPbDataId()], ["Type", this.VehicleType]))
     }
     UnregisterExtraFollow(e) {
         var t;
-        "Motorcycle" === this.VehicleType && (this.MoveComp.IsRegionMoveMode = !1, (t = this.ActorComp?.Actor?.Mesh?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY))?.IsA(UE.KuroAnimInstance.StaticClass())) && (t?.IsValid() && t.RegisterExtraFollowOwnerAnimInstance(void 0), t = this.Entity.GetComponent(110)) && t.SyncLinkGameplayAnimBlueprint(0)
+        "Motorcycle" !== this.VehicleType && "Thunderbird" !== this.VehicleType || this.GetUeGameplayTypeFromVehicleType(this.VehicleType) && (this.MoveComp.IsRegionMoveMode = !1, (t = this.ActorComp?.Actor?.Mesh?.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY))?.IsA(UE.KuroAnimInstance.StaticClass())) && (t?.IsValid() && t.RegisterExtraFollowOwnerAnimInstance(void 0), t = this.Entity.GetComponent(112)) && t.SyncLinkGameplayAnimBlueprint(0)
     }
 };
-NpcDriveVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(245)], NpcDriveVehicleComponent), exports.NpcDriveVehicleComponent = NpcDriveVehicleComponent;
+NpcDriveVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(247)], NpcDriveVehicleComponent), exports.NpcDriveVehicleComponent = NpcDriveVehicleComponent;
 //# sourceMappingURL=NpcDriveVehicleComponent.js.map

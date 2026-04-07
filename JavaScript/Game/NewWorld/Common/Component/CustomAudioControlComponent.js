@@ -30,14 +30,14 @@ let CustomAudioControlComponent = CustomAudioControlComponent_1 = class CustomAu
     OnStart() {
         switch (this.G1n) {
             case IComponent_1.EAudioRangeType.RangeComp:
-                if (!this.Entity.GetComponent(91)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "RangeComponent不存在", ["ConfigId", this.EIe?.GetPbDataId()]), !1;
+                if (!this.Entity.GetComponent(93)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "RangeComponent不存在", ["ConfigId", this.EIe?.GetPbDataId()]), !1;
                 EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Q1n) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Q1n);
                 break;
             case IComponent_1.EAudioRangeType.AOI:
                 this.Q1n(!0);
                 break;
             case IComponent_1.EAudioRangeType.SceneActorRefComp:
-                if (this.Hi_ = this.Entity.GetComponent(174), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["ConfigId", this.EIe?.GetPbDataId()]), !1;
+                if (this.Hi_ = this.Entity.GetComponent(176), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["ConfigId", this.EIe?.GetPbDataId()]), !1;
                 this.Hi_.AddOnPlayerOverlapCallback(this.Q1n)
         }
         return !0
@@ -74,5 +74,5 @@ let CustomAudioControlComponent = CustomAudioControlComponent_1 = class CustomAu
         this.Wi_ && this.Qi_(!0)
     }
 };
-CustomAudioControlComponent = CustomAudioControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(143)], CustomAudioControlComponent), exports.CustomAudioControlComponent = CustomAudioControlComponent;
+CustomAudioControlComponent = CustomAudioControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(145)], CustomAudioControlComponent), exports.CustomAudioControlComponent = CustomAudioControlComponent;
 //# sourceMappingURL=CustomAudioControlComponent.js.map

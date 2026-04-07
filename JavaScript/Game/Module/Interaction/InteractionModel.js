@@ -90,7 +90,7 @@ let InteractionModel = class InteractionModel extends ModelBase_1.ModelBase {
                 if (i?.Valid) {
                     if (SceneItemCaptureComponent_1.VISION_CAPTURE_WITH_RANGE) {
                         let t = !1;
-                        for (const n of e) n.GetComponent(128)?.GetPawnNameKey() === SceneItemCaptureComponent_1.ABSORB_PAWN_NAME_KEY && (t = !0);
+                        for (const n of e) n.GetComponent(130)?.GetPawnNameKey() === SceneItemCaptureComponent_1.ABSORB_PAWN_NAME_KEY && (t = !0);
                         if (t) continue
                     }
                     var r = o.DirectOptionInstanceIds.length;
@@ -101,7 +101,7 @@ let InteractionModel = class InteractionModel extends ModelBase_1.ModelBase {
                     }
                 }
             } return this.x_i = e.length, e.sort((t, e) => {
-            t = t.GetComponent(210), e = e.GetComponent(210), t = t.GetInteractController().InteractEntity.Priority;
+            t = t.GetComponent(212), e = e.GetComponent(212), t = t.GetInteractController().InteractEntity.Priority;
             return e.GetInteractController().InteractEntity.Priority - t
         }), t
     }
@@ -110,7 +110,7 @@ let InteractionModel = class InteractionModel extends ModelBase_1.ModelBase {
     }
     CanAutoPickUp(t) {
         var e;
-        return !!t?.Valid && !t.GetComponent(280)?.GetIsDisableOneClickCollection() && !(!(e = t.GetComponent(210))?.IsPawnInteractive() || !t.GetComponent(128)?.IsDropItem() && !e.IsCollection() && (!e.IsAnimationItem() || !(e = t.GetComponent(0))?.Valid || !(t = e.GetPbEntityInitData()) || !(e = t.ComponentsData) || e.CollectComponent.Disabled))
+        return !!t?.Valid && !t.GetComponent(282)?.GetIsDisableOneClickCollection() && !(!(e = t.GetComponent(212))?.IsPawnInteractive() || !t.GetComponent(130)?.IsDropItem() && !e.IsCollection() && (!e.IsAnimationItem() || !(e = t.GetComponent(0))?.Valid || !(t = e.GetPbEntityInitData()) || !(e = t.ComponentsData) || e.CollectComponent.Disabled))
     }
     GetOptionInstanceIdByIndex(t) {
         let e = t;
@@ -192,7 +192,7 @@ let InteractionModel = class InteractionModel extends ModelBase_1.ModelBase {
     }
     GetInteractController(t) {
         if (t) {
-            t = t.GetComponent(210);
+            t = t.GetComponent(212);
             if (t) return t.GetInteractController()
         }
     }
@@ -258,7 +258,7 @@ let InteractionModel = class InteractionModel extends ModelBase_1.ModelBase {
         return this.L_i
     }
     LockInteraction(t, e) {
-        t = t?.GetComponent(210);
+        t = t?.GetComponent(212);
         t && t.Valid && t.SetServerLockInteract(e, "Interacting Notify")
     }
     GetInteractEntityIds() {
@@ -269,7 +269,7 @@ let InteractionModel = class InteractionModel extends ModelBase_1.ModelBase {
     }
     RecoverInteractFromLock() {
         var t;
-        this.LockInteractionEntity && (t = EntitySystem_1.EntitySystem.GetComponent(this.LockInteractionEntity, 210), this.LockInteractionEntity = void 0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t?.AfterUnlockInteractionEntity(), InputDistributeController_1.InputDistributeController.RefreshInputTag())
+        this.LockInteractionEntity && (t = EntitySystem_1.EntitySystem.GetComponent(this.LockInteractionEntity, 212), this.LockInteractionEntity = void 0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t?.AfterUnlockInteractionEntity(), InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
 };
 __decorate([(0, Descriptors_1.CSharpDataUid)()], InteractionModel.prototype, "uid", void 0), __decorate([(0, Descriptors_1.CSharpField)("CurrentInteractEntityId")], InteractionModel.prototype, "CurrentInteractEntityIdInternal", void 0), __decorate([(0, Descriptors_1.CSharpField)("InteractCreatureDataId")], InteractionModel.prototype, "InterctCreatureDataIdInternal", void 0), InteractionModel = __decorate([(0, Descriptors_1.CSharpDataProxy)("CSharpScript.Game.Module.Interaction", "InteractionCrossData")], InteractionModel), exports.InteractionModel = InteractionModel;

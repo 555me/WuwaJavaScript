@@ -137,7 +137,7 @@ class UiNavigationViewHandle {
     }
     cXn() {
         if (this.ubo?.IsValid()) {
-            if (this.ubo.IsInScrollOrLayoutCanFocus()) return this.ubo;
+            if (this.ubo.IsInScrollOrLayoutCanFocus()) return this.ubo.ScrollProxy?.HasMultiTemplateScrollView() ? this.ubo.ScrollProxy?.GetCurrentFocusListenerInMultiTemplateScrollView() : this.ubo;
             var e = this.ubo.GetNavigationGroup(),
                 s = this.ubo.GetScrollOrLayoutActor();
             for (let i = 0, t = e.ListenerList.length; i < t; ++i) {
@@ -148,7 +148,7 @@ class UiNavigationViewHandle {
         }
     }
     Tbo() {
-        this.ybo() && (this.State = "HasNavigationButDisActive", ModelManager_1.ModelManager.UiNavigationModel?.SetCursorFollowItem(void 0))
+        this.ybo() && (this.State = "HasNavigationButDisActive", ModelManager_1.ModelManager.UiNavigationModel?.SetCursorFollowItem(void 0), this.ubo?.ScrollProxy?.RecordFocusListenerIndexInMultiTemplateScrollView())
     }
     FindDefaultNavigation() {
         this.HasNavigationButDisActive() ? this.Rbo() : this.Ibo() && this.FindSuitableNavigation(!0)

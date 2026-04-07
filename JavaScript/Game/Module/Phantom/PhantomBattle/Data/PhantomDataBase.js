@@ -115,7 +115,7 @@ class PhantomDataBase {
         return this.PhantomExp
     }
     UpdateData(t) {
-        this.BVi = t.b9n ?? 0, this.FuncValue = t.Vws ?? 0, this.PhantomLevel = t.$ws ?? 0, this.PhantomExp = t.Hws ?? 0, this.PhantomMainProp = t.jws ?? [], this.PhantomSubProp = t.Wws ?? [], this.FetterGroupId = t.Kws ?? 0, this.bVi = t.Z7n ?? 0, this.UnAckSubProp = t.uNg ?? [], this.LockSubPropIndices = t.LSg ?? []
+        this.BVi = t.b9n ?? 0, this.FuncValue = t.Vws ?? 0, this.PhantomLevel = t.$ws ?? 0, this.PhantomExp = t.Hws ?? 0, this.PhantomMainProp = t.jws ?? [], this.PhantomSubProp = t.Wws ?? [], this.FetterGroupId = t.Kws ?? 0, this.bVi = t.Z7n ?? 0, this.UnAckSubProp = t.bNg ?? [], this.LockSubPropIndices = t.LSg ?? []
     }
     SetMainProp(t) {
         this.PhantomMainProp = t

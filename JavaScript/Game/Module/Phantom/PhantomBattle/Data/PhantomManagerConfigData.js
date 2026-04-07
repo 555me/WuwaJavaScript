@@ -15,16 +15,16 @@ class PhantomManagerConfigData {
     UpdateFetterMap(t) {
         var r = new Set;
         for (const a of t) {
-            var e, o = a.uJg;
-            r.add(o), this.FetterMap.has(o) || (e = new PhantomManagerConfigFetterData(o), this.FetterMap.set(o, e)), this.UpdateFetterUsing(a.uJg, a.Sps), this.FetterMap.get(o).UpdateMainPropMap(a.cJg)
+            var e, o = a.DJg;
+            r.add(o), this.FetterMap.has(o) || (e = new PhantomManagerConfigFetterData(o), this.FetterMap.set(o, e)), this.UpdateFetterUsing(a.DJg, a.Sps), this.FetterMap.get(o).UpdateMainPropMap(a.UJg)
         }
         for (const [i, t] of this.FetterMap) r.has(i) || (this.UpdateFetterUsing(i, !1), t.UpdateMainPropMap([]))
     }
     CacheShareFetterMap(t) {
         var r = new Set;
         for (const a of t) {
-            var e, o = a.uJg;
-            r.add(o), this.FetterMap.has(o) || (e = new PhantomManagerConfigFetterData(o), this.FetterMap.set(o, e)), this.FetterMap.get(o).CacheSharePropMap(a.cJg)
+            var e, o = a.DJg;
+            r.add(o), this.FetterMap.has(o) || (e = new PhantomManagerConfigFetterData(o), this.FetterMap.set(o, e)), this.FetterMap.get(o).CacheSharePropMap(a.UJg)
         }
         for (const [i, t] of this.FetterMap) r.has(i) || t.CacheSharePropMap([])
     }
@@ -47,11 +47,11 @@ class PhantomManagerConfigData {
         for (var [, r] of this.FetterMap) r.DoCacheDataUpdate(t)
     }
     GetCacheStateProto() {
-        var t, r = new Protocol_1.Aki.Protocol.EJg;
+        var t, r = new Protocol_1.Aki.Protocol.jJg;
         let e = !1;
         for ([, t] of this.FetterMap) {
             var [o, a] = t.GetCacheProtoData();
-            e = e || o, 0 !== a.cJg.length && r.dJg.push(a)
+            e = e || o, 0 !== a.UJg.length && r.xJg.push(a)
         }
         if (e) return r
     }
@@ -115,7 +115,7 @@ class PhantomManagerConfigData {
     }
     GetPhantomSmartDiscardUserPlan() {
         var t, r, e, o = [];
-        for (const a of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) a.GetIsLock() || (t = a.GetUniqueId(), t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t), e = a.GetFetterGroupConfig().Id, this.IsUsingMap.get(e) && this.$gC(t) && (r = t.GetMainPropShowAttributeList(1)[0].Id, e = {
+        for (const a of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) a.GetIsLock() || (t = a.GetUniqueId(), t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t), e = a.GetFetterGroupConfig().Id, this.IsUsingMap.get(e) && this.K0C(t) && (r = t.GetMainPropShowAttributeList(1)[0].Id, e = {
             FetterId: e,
             Cost: t.GetCost(),
             MainPropId: r,
@@ -127,7 +127,7 @@ class PhantomManagerConfigData {
         var t, r, e, o = [];
         if (0 === this.RecommendAllDiscardMap.size)
             for (const a of ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomManagerPlanAll()) 0 !== a.DiscardGroup.length && (this.RecommendAllDiscardMap.has(a.FetterId) || this.RecommendAllDiscardMap.set(a.FetterId, new Map), this.RecommendAllDiscardMap.get(a.FetterId).set(a.Cost, new Set(a.DiscardGroup)));
-        for (const i of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) i.GetIsLock() || (e = i.GetUniqueId(), e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e), t = i.GetFetterGroupConfig().Id, this.$gC(e) && (r = e.GetCost(), this.RecommendAllDiscardMap.has(t)) && this.RecommendAllDiscardMap.get(t).has(r) && (e = e.GetMainPropShowAttributeList(1)[0].Id, this.RecommendAllDiscardMap.get(t).get(r).has(e)) && o.push(i));
+        for (const i of ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList()) i.GetIsLock() || (e = i.GetUniqueId(), e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e), t = i.GetFetterGroupConfig().Id, this.K0C(e) && (r = e.GetCost(), this.RecommendAllDiscardMap.has(t)) && this.RecommendAllDiscardMap.get(t).has(r) && (e = e.GetMainPropShowAttributeList(1)[0].Id, this.RecommendAllDiscardMap.get(t).get(r).has(e)) && o.push(i));
         return o
     }
     DoLogReport(t, r = !1) {
@@ -137,7 +137,7 @@ class PhantomManagerConfigData {
             e.i_suit_id = a, e.i_success = this.IsUsingMap.get(a) ? 1 : 0, e.i_type = !o || o.GetEditFetterConfigRecommendDirty() ? 0 : 1, e.i_if_finish = r ? 1 : 0, o && (e.o_setting_plan = o.GetLogReport()), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
         }
     }
-    $gC(t) {
+    K0C(t) {
         return !!t.GetVisionNoCultivated() && !t.GetIsDeprecated() && !ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(t.GetUniqueId())
     }
 }
@@ -148,12 +148,12 @@ class PhantomManagerConfigFetterData {
     }
     UpdateMainPropMap(t) {
         var r, e, o = new Set;
-        for (const a of t) o.add(a.lJg), this.TryInitCost(a.lJg), this.CostMap.get(a.lJg).UpdateMainProp(a._Jg);
+        for (const a of t) o.add(a.PJg), this.TryInitCost(a.PJg), this.CostMap.get(a.PJg).UpdateMainProp(a.AJg);
         for ([r, e] of this.CostMap) o.has(r) || e.UpdateMainProp([])
     }
     CacheSharePropMap(t) {
         var r, e, o = new Set;
-        for (const a of t) o.add(a.lJg), this.TryInitCost(a.lJg), this.CostMap.get(a.lJg).CacheShareProp(a._Jg);
+        for (const a of t) o.add(a.PJg), this.TryInitCost(a.PJg), this.CostMap.get(a.PJg).CacheShareProp(a.AJg);
         for ([r, e] of this.CostMap) o.has(r) || e.CacheShareProp([])
     }
     TryInitCost(t) {
@@ -170,13 +170,13 @@ class PhantomManagerConfigFetterData {
         for (var [, r] of this.CostMap) r.DoCacheDataUpdate(t)
     }
     GetCacheProtoData() {
-        var t, r, e = new Protocol_1.Aki.Protocol.MJg;
-        e.uJg = this.FetterId;
+        var t, r, e = new Protocol_1.Aki.Protocol.HJg;
+        e.DJg = this.FetterId;
         let o = !1;
         for ([t, r] of this.CostMap) {
-            var a = new Protocol_1.Aki.Protocol.SJg,
-                [i, n] = (a.lJg = t, r.GetCacheProtoData());
-            o = o || i, 0 !== n.length && (a._Jg = n, e.cJg.push(a))
+            var a = new Protocol_1.Aki.Protocol.VJg,
+                [i, n] = (a.PJg = t, r.GetCacheProtoData());
+            o = o || i, 0 !== n.length && (a.AJg = n, e.UJg.push(a))
         }
         return [o, e]
     }
@@ -227,7 +227,7 @@ class PhantomManagerConfigCostGroupData {
         var r, e = new Set;
         for (const a of t) {
             var o = a.E6n;
-            e.add(o), this.MainPropMap.set(o, a.hJg)
+            e.add(o), this.MainPropMap.set(o, a.wJg)
         }
         for ([r] of this.MainPropMap) e.has(r) || this.MainPropMap.delete(r)
     }
@@ -235,7 +235,7 @@ class PhantomManagerConfigCostGroupData {
         var r, e = new Set;
         for (const a of t) {
             var o = a.E6n;
-            e.add(o), this.CachePropMap.set(o, a.hJg)
+            e.add(o), this.CachePropMap.set(o, a.wJg)
         }
         for ([r] of this.MainPropMap) e.has(r) || this.CachePropMap.set(r, 0)
     }
@@ -250,11 +250,11 @@ class PhantomManagerConfigCostGroupData {
     GetCacheProtoData() {
         var t, r, e, o, a, i = [];
         let n = !1;
-        for ([t, r] of this.MainPropMap) this.CachePropMap.has(t) || 0 === r || ((e = new Protocol_1.Aki.Protocol.vJg).E6n = t, e.hJg = r, i.push(e));
+        for ([t, r] of this.MainPropMap) this.CachePropMap.has(t) || 0 === r || ((e = new Protocol_1.Aki.Protocol.FJg).E6n = t, e.wJg = r, i.push(e));
         for ([o, a] of this.CachePropMap) {
             (!this.MainPropMap.has(o) && 0 !== a || this.MainPropMap.has(o) && this.MainPropMap.get(o) !== a) && (n = !0);
-            var s = new Protocol_1.Aki.Protocol.vJg;
-            s.E6n = o, s.hJg = a, i.push(s)
+            var s = new Protocol_1.Aki.Protocol.FJg;
+            s.E6n = o, s.wJg = a, i.push(s)
         }
         return [n, i]
     }

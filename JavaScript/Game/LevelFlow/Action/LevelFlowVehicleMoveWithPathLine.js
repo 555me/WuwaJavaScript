@@ -45,7 +45,7 @@ class LevelFlowVehicleMoveWithPathLine extends LevelFlowActionBase_1.LevelFlowAc
         }
     }
     guc() {
-        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(243)?.VehicleEntity;
+        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245)?.VehicleEntity;
         Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取玩家载具失败，找不到全局玩家角色")
     }
     Cuc() {
@@ -53,11 +53,11 @@ class LevelFlowVehicleMoveWithPathLine extends LevelFlowActionBase_1.LevelFlowAc
             switch (this.OPt.ControlType.Type) {
                 case "EnterPathMoving":
                     var e = this.OPt.SplineEntityId,
-                        t = this.Jh.GetComponent(119);
+                        t = this.Jh.GetComponent(121);
                     t?.SetExtraMoveParams(this.OPt.ControlType.ControlParams), t?.StartSplineMove(e, this.OPt.ControlType.Pattern), ModelManager_1.ModelManager.LevelFlowModel.IsDebug && (t = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(e, this.Jh.Id, 1), this.OPm(t, this.OPt.ControlType.Pattern.MaxOffsetDistance ?? 0));
                     break;
                 case "ExitPathMoving":
-                    e = this.OPt.SplineEntityId, t = this.Jh.GetComponent(119);
+                    e = this.OPt.SplineEntityId, t = this.Jh.GetComponent(121);
                     t?.ResetExtraMoveParams(), t?.EndSplineMove(e)
             }
             this.FinishExecute(!0)

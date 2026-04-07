@@ -26,7 +26,7 @@ class SkillUtils {
         if (r.Reset(), t?.Valid && i) {
             var l = t.Entity.GetComponent(1);
             if (l?.Valid) {
-                var o = t.Entity.GetComponent(42);
+                var o = t.Entity.GetComponent(44);
                 if (o?.Valid) {
                     var a, s, _ = l.ActorLocationProxy;
                     switch (i.Type) {
@@ -86,19 +86,19 @@ class SkillUtils {
     }
     static BeginAbsoluteTimeStop(e, t, i) {
         var r, l, o;
-        ModelManager_1.ModelManager.GameModeModel?.IsMulti || (r = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (l = r.Entity, CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(r)) && (!!(o = l.GetComponent(0))?.IsRole() || !!o?.IsAutoRole() ? ControllerHolder_1.ControllerHolder.TimeController.AddLock(e, i) ? (CombatLog_1.CombatLog.Info("Skill", l, "开启大招时停"), this.Pbd(r), (o = Protocol_1.Aki.Protocol.Qe_.create()).o5n = !0, o.n5n = t * TimeUtil_1.TimeUtil.InverseMillisecond, CombatMessage_1.CombatNet.Send(22736, l, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbsoluteTimeStop, !0, t), EventSystem_1.EventSystem.EmitWithTarget(l, EventDefine_1.EEventName.OnAbsoluteTimeStop, !0, t)) : CombatLog_1.CombatLog.Error("Skill", l, "重复调用动画和子弹冻结功能，将不做处理") : CombatLog_1.CombatLog.Error("Skill", l, "只有角色才能使用动画和子弹冻结功能"))
+        ModelManager_1.ModelManager.GameModeModel?.IsMulti || (r = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (l = r.Entity, CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(r)) && (!!(o = l.GetComponent(0))?.IsRole() || !!o?.IsAutoRole() ? ControllerHolder_1.ControllerHolder.TimeController.AddLock(e, i) ? (CombatLog_1.CombatLog.Info("Skill", l, "开启大招时停"), this.Pbd(r), (o = Protocol_1.Aki.Protocol.Qe_.create()).o5n = !0, o.n5n = t * TimeUtil_1.TimeUtil.InverseMillisecond, CombatMessage_1.CombatNet.Send(29718, l, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbsoluteTimeStop, !0, t), EventSystem_1.EventSystem.EmitWithTarget(l, EventDefine_1.EEventName.OnAbsoluteTimeStop, !0, t)) : CombatLog_1.CombatLog.Error("Skill", l, "重复调用动画和子弹冻结功能，将不做处理") : CombatLog_1.CombatLog.Error("Skill", l, "只有角色才能使用动画和子弹冻结功能"))
     }
     static EndAbsoluteTimeStop(e) {
         var t;
-        ControllerHolder_1.ControllerHolder.TimeController.RemoveLock(e) && (e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (t = e.Entity, CombatLog_1.CombatLog.Info("Skill", t, "结束大招时停"), this.Abd(e), (e = Protocol_1.Aki.Protocol.Qe_.create()).o5n = !1, e.n5n = 0, CombatMessage_1.CombatNet.Send(22736, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbsoluteTimeStop, !1, 0), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnAbsoluteTimeStop, !1, 0))
+        ControllerHolder_1.ControllerHolder.TimeController.RemoveLock(e) && (e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (t = e.Entity, CombatLog_1.CombatLog.Info("Skill", t, "结束大招时停"), this.Abd(e), (e = Protocol_1.Aki.Protocol.Qe_.create()).o5n = !1, e.n5n = 0, CombatMessage_1.CombatNet.Send(29718, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbsoluteTimeStop, !1, 0), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnAbsoluteTimeStop, !1, 0))
     }
     static BeginTimeStopRequest(e, t) {
         var i, r = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e);
-        r?.Valid && (i = r.Entity, ModelManager_1.ModelManager.GameModeModel?.IsMulti || CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(r) && (ControllerHolder_1.ControllerHolder.TimeController.AddTimeStopRequestLock(e) ? (CombatLog_1.CombatLog.Info("Skill", i, "开启副本时停"), this.Pbd(r), (e = Protocol_1.Aki.Protocol.Fe_.create()).o5n = !0, e.n5n = t * TimeUtil_1.TimeUtil.InverseMillisecond, CombatMessage_1.CombatNet.Send(19771, i, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeStopRequest, !0, t), EventSystem_1.EventSystem.EmitWithTarget(i, EventDefine_1.EEventName.OnTimeStopRequest, !0, t)) : CombatLog_1.CombatLog.Error("Skill", i, "重复进入副本时停，将不做处理")))
+        r?.Valid && (i = r.Entity, ModelManager_1.ModelManager.GameModeModel?.IsMulti || CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(r) && (ControllerHolder_1.ControllerHolder.TimeController.AddTimeStopRequestLock(e) ? (CombatLog_1.CombatLog.Info("Skill", i, "开启副本时停"), this.Pbd(r), (e = Protocol_1.Aki.Protocol.Fe_.create()).o5n = !0, e.n5n = t * TimeUtil_1.TimeUtil.InverseMillisecond, CombatMessage_1.CombatNet.Send(20755, i, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeStopRequest, !0, t), EventSystem_1.EventSystem.EmitWithTarget(i, EventDefine_1.EEventName.OnTimeStopRequest, !0, t)) : CombatLog_1.CombatLog.Error("Skill", i, "重复进入副本时停，将不做处理")))
     }
     static EndTimeStopRequest(e) {
         var t;
-        ControllerHolder_1.ControllerHolder.TimeController.RemoveTimeStopRequestLock(e) && (e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (t = e.Entity, CombatLog_1.CombatLog.Info("Skill", t, "结束副本时停"), this.Abd(e), (e = Protocol_1.Aki.Protocol.Fe_.create()).o5n = !1, e.n5n = 0, CombatMessage_1.CombatNet.Send(19771, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeStopRequest, !1, 0), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnTimeStopRequest, !1, 0))
+        ControllerHolder_1.ControllerHolder.TimeController.RemoveTimeStopRequestLock(e) && (e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && (t = e.Entity, CombatLog_1.CombatLog.Info("Skill", t, "结束副本时停"), this.Abd(e), (e = Protocol_1.Aki.Protocol.Fe_.create()).o5n = !1, e.n5n = 0, CombatMessage_1.CombatNet.Send(20755, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTimeStopRequest, !1, 0), EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnTimeStopRequest, !1, 0))
     }
     static IsTsActor(e) {
         e = e?.Entity?.GetComponent(0)?.GetEntityType();
@@ -106,7 +106,7 @@ class SkillUtils {
     }
     static Log(e, t, i, r, ...l) {
         if (Info_1.Info.IsPlayInEditor) {
-            var o = i.GetComponent(22);
+            var o = i.GetComponent(24);
             if (o?.Valid) switch (t) {
                 case 0:
                     o.AddSkillLogString(r, ...l);

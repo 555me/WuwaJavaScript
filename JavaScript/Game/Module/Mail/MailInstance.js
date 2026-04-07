@@ -13,7 +13,7 @@ const UE = require("ue"),
     MailParamHandlerDefine_1 = require("./Data/MailParamHandlerDefine");
 class MailData extends ScrollViewDataBase_1.ScrollViewDataBase {
     constructor() {
-        super(...arguments), this.Id = "0", this.ConfigId = 0, this.Time = 0, this.FinishTime = 0, this.Level = 1, this.Title = "", this.Content = "", this.Sender = "", this.ExpiryTime = 0, this.AttachmentInfos = [], this.ReadTime = 0, this.pyi = 0, this.vyi = 0, this.Myi = "", this.Eyi = "", this.Syi = 0, this.yyi = "", this.Iyi = 0, this.Tyi = "", this.Lyi = "", this.Dyi = "", this.Ryi = !1, this.Uyi = !1, this.Ayi = !1, this.Pyi = "", this.vjs = !0, this.WKa = !1
+        super(...arguments), this.Id = "0", this.ConfigId = 0, this.Time = 0, this.FinishTime = 0, this.Level = 1, this.Title = "", this.Content = "", this.Sender = "", this.ExpiryTime = 0, this.AttachmentInfos = [], this.ReadTime = 0, this.pyi = 0, this.vyi = 0, this.Myi = "", this.Eyi = "", this.Syi = 0, this.yyi = "", this.Iyi = 0, this.Tyi = "", this.Lyi = "", this.Dyi = "", this.Ryi = !1, this.Uyi = !1, this.Ayi = !1, this.Pyi = "", this.vjs = !0, this.WKa = !1, this.vpC = 0
     }
     GetAttachmentStatus() {
         return this.pyi
@@ -62,6 +62,9 @@ class MailData extends ScrollViewDataBase_1.ScrollViewDataBase {
     }
     SetNeedPlayerInfo(t) {
         this.WKa = t
+    }
+    SetPlayerInfoFormatStyle(t) {
+        this.vpC = t
     }
     GetReceiveTime() {
         return this.Time
@@ -122,7 +125,8 @@ class MailData extends ScrollViewDataBase_1.ScrollViewDataBase {
     }
     GetSubUrl() {
         let t = this.Dyi;
-        return t = this.WKa ? PublicUtil_1.PublicUtil.GetExternalUrl(t, 0) ?? t : t
+        var e;
+        return this.WKa && (e = 0 === this.vpC ? 0 : 4, t = PublicUtil_1.PublicUtil.GetExternalUrl(t, e) ?? t, t = PublicUtil_1.PublicUtil.GetExtendExternalUrl(t, !this.Ayi)), t
     }
     GetSubTitle() {
         return this.Lyi

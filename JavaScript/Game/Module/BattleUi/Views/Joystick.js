@@ -41,13 +41,13 @@ class Joystick extends BattleChildView_1.BattleChildView {
         }, this.mut = () => {
             this.dut()
         }, this.OnDynamicChanged = t => {
-            this.m7g(!0)
+            this.V7g(!0)
         }, this.UTa = () => {
             this.UpdateJoystickVisible()
         }
     }
     Initialize(t) {
-        super.Initialize(t), this.ParentUiItem = t, this.H_t = this.GetRootActor().GetComponentByClass(UE.UIDraggableComponent.StaticClass()), this.Ore(), this.WalkBgItem = this.GetSprite(0), this.RunBgItem = this.GetSprite(1), this.K_t = this.GetSprite(2), this.ITa = this.GetItem(3), this.TTa = this.GetItem(5), this.R$e = Global_1.Global.CharacterController, this.iut = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeMinLength"), this.out = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeJoystickSlideMinTime"), this.m7g(), this.LTa = CommonParamById_1.configCommonParamById.GetFloatConfig("MaskAreaEnableRootX")
+        super.Initialize(t), this.ParentUiItem = t, this.H_t = this.GetRootActor().GetComponentByClass(UE.UIDraggableComponent.StaticClass()), this.Ore(), this.WalkBgItem = this.GetSprite(0), this.RunBgItem = this.GetSprite(1), this.K_t = this.GetSprite(2), this.ITa = this.GetItem(3), this.TTa = this.GetItem(5), this.R$e = Global_1.Global.CharacterController, this.iut = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeMinLength"), this.out = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeJoystickSlideMinTime"), this.V7g(), this.LTa = CommonParamById_1.configCommonParamById.GetFloatConfig("MaskAreaEnableRootX")
     }
     ShowBattleVisibleChildView() {
         var t, i;
@@ -148,7 +148,7 @@ class Joystick extends BattleChildView_1.BattleChildView {
     OnStandInTouch() {
         1 !== this.CurrentJoystickType && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "按下摇杆时控制角色站立"), this.K_t.SetUIActive(!0), 0 !== this.CurrentJoystickType && (this.WalkBgItem.SetUIActive(!1), this.RunBgItem.SetUIActive(!1)), this.CurrentJoystickType = 1)
     }
-    m7g(t = !1) {
+    V7g(t = !1) {
         var i = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
         let s = !1;
         s = (i.IsDriving && i.GetIsRoundJoystick() ? i : ModelManager_1.ModelManager.BattleUiModel).GetIsDynamicJoystick(), this.IsDynamicJoystick !== s && (this.IsDynamicJoystick = s, 0 <= this.JoystickTouchId && this.dut(), t) && !this.IsDynamicJoystick && (this.J_t.Set(0, 0, 0), this.Q_t.Set(this.J_t.X, this.J_t.Y), i = this.Q_t.ToUeVector2D(), this.WalkBgItem.SetAnchorOffset(i), this.RunBgItem.SetAnchorOffset(i), this.K_t.SetAnchorOffset(i))
@@ -160,7 +160,7 @@ class Joystick extends BattleChildView_1.BattleChildView {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(t, 12, i)
     }
     SetEnable(t) {
-        this.SetActive(t), t && this.m7g(!0)
+        this.SetActive(t), t && this.V7g(!0)
     }
     SetForbidMove(t) {}
 }

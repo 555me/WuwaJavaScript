@@ -43,6 +43,7 @@ class QuestUtil {
         return !!e && !(r && !InputManager_1.InputManager.IsAllowOpenViewByShortcutKey() || !e.TrackPhoneMessageBoard || (r = e.TrackPhoneMessageBoard.PhoneMessageId ?? 0, (e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(r)) ? ModelManager_1.ModelManager.PhoneMsgModel.IsPhoneMsgUnlock(r) ? (UiManager_1.UiManager.IsViewOpen("PhoneMsgPanelViewBig") || UiManager_1.UiManager.IsViewOpen("PhoneMsgPanelViewSmall") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "手机短信界面已打开，无需重复打开") : (e = {
             ShortMessage: e,
             NeedShowTips: !1,
+            NeedForceReadAllMsg: !1,
             OpenWay: 3,
             ViewType: 1
         }, UiManager_1.UiManager.OpenView("PhoneMsgPanelViewBig", e)), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 74, "短信未解锁，无法追踪", ["短信ID", r]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 74, "找不到对应的短信配置", ["短信ID", r]), 1)))

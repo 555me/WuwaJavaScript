@@ -54,6 +54,8 @@ class ElementPanel extends UiPanelBase_1.UiPanelBase {
                 case 0:
                     this.GetExtendToggle(5).SetToggleState(0), this.GetItem(4).SetUIActive(!1)
             }
+        }, this.fYC = () => {
+            this.GetExtendToggle(5).SetToggleState(0, !0)
         }
     }
     OnRegisterComponent() {
@@ -63,10 +65,12 @@ class ElementPanel extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIHorizontalLayout],
             [3, UE.UIItem],
             [4, UE.UIItem],
-            [5, UE.UIExtendToggle]
+            [5, UE.UIExtendToggle],
+            [6, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [5, this.tho],
-            [0, this.iho]
+            [0, this.iho],
+            [6, this.fYC]
         ]
     }
     async OnBeforeStartAsync() {
@@ -78,7 +82,7 @@ class ElementPanel extends UiPanelBase_1.UiPanelBase {
     Refresh(e = void 0) {
         var i = new Array,
             [, t] = ModelManager_1.ModelManager.RoguelikeModel.GetSortElementInfoArrayMap(e?.ElementDict);
-        for (const n of RoguelikeDefine_1.sortElementArray) {
+        for (const n of ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().ElementList) {
             let e = t.get(n);
             e = e || new RoguelikeDefine_1.ElementInfo(n, 0), i.push(e)
         }

@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RoleSkillTreeInfoItem = void 0;
 const UE = require("ue"),
     CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
+    Log_1 = require("../../../../Core/Common/Log"),
     MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -29,7 +30,7 @@ const UE = require("ue"),
     RoleSkillTreeInfoItemData_1 = require("./RoleSkillTreeInfoItemData");
 class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.GWd = new RoleSkillTreeInfoItemData_1.RoleSkillTreeInfoItemData, this.Bmo = void 0, this.bmo = void 0, this.wmo = 0, this.B9l = 0, this.G9l = 0, this.ESo = void 0, this.O9l = void 0, this.qmo = void 0, this.Gmo = void 0, this.lqe = void 0, this.p9t = void 0, this.Nmo = void 0, this.RoleBackgroundMusicSwitchItem = void 0, this.vmo = !1, this.Omo = !1, this.kmo = 1, this.Fmo = [], this.Vmo = [], this.SPe = void 0, this.OnBackBtnCallBack = void 0, this.Dcl = 0, this.Rif = void 0, this.g9f = !1, this.O$f = !1, this.yzi = void 0, this.OnCommonItemCountAnyChange = () => {
+        super(...arguments), this.GWd = new RoleSkillTreeInfoItemData_1.RoleSkillTreeInfoItemData, this.Bmo = void 0, this.bmo = void 0, this.wmo = 0, this.B9l = 0, this.G9l = 0, this.ESo = void 0, this.O9l = void 0, this.qmo = void 0, this.Gmo = void 0, this.lqe = void 0, this.p9t = void 0, this.Nmo = void 0, this.RoleBackgroundMusicSwitchItem = void 0, this.vmo = !1, this.Omo = !1, this.kmo = 1, this.Fmo = [], this.Vmo = [], this.SPe = void 0, this.OnBackBtnCallBack = void 0, this.Dcl = 0, this.Rif = void 0, this.g9f = !1, this.O$f = !1, this.yzi = void 0, this.hAC = void 0, this.OnCommonItemCountAnyChange = () => {
             this.Refresh()
         }, this.pFe = () => {
             this.OnBackBtnCallBack?.()
@@ -80,6 +81,8 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
                 Key: e,
                 Value: i
             }
+        }, this.lAC = () => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 95, "ClickBranchDetailBtn"), this.hAC && (this.hAC.IsShowOrShowing ? this.hAC.Hide() : this.hAC.Show())
         }, this.OnRoleSkillBranchChanged = () => {
             this.C9f(), this.Refresh()
         }
@@ -122,7 +125,9 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
             [33, UE.UIText],
             [34, UE.UIItem],
             [35, UE.UIItem],
-            [36, UE.UIText]
+            [36, UE.UIText],
+            [37, UE.UIButtonComponent],
+            [38, UE.UIItem]
         ], this.BtnBindInfo = [
             [4, this.zmo],
             [5, this.Zmo],
@@ -131,14 +136,16 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
             [25, this.Xmo],
             [26, this.tdo],
             [29, this.Ymo],
-            [30, this.Pcl]
+            [30, this.Pcl],
+            [37, this.lAC]
         ]
     }
     async OnBeforeStartAsync() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.Nmo = new RoleSkillInputPanel_1.RoleSkillInputPanel;
         var t = this.GetItem(28).GetOwner(),
-            i = (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem, this.GetItem(34).GetOwner());
-        await Promise.all([this.Nmo.CreateThenShowByActorAsync(t), this.RoleBackgroundMusicSwitchItem.CreateThenShowByActorAsync(i)])
+            i = (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem, this.GetItem(34).GetOwner()),
+            e = (this.hAC = new BranchDetailItem, this.GetItem(38));
+        await Promise.all([this.Nmo.CreateThenShowByActorAsync(t), this.RoleBackgroundMusicSwitchItem.CreateThenShowByActorAsync(i), this.hAC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)])
     }
     OnStart() {
         this.qmo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11), this.ido), this.Gmo = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(8), this.OWe), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(21)), this.lqe.SetCurrencyItemList([ItemDefines_1.EItemId.Gold]), this.lqe.SetCurrencyItemVisible(!0), this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(14)), this.p9t.SetFunction(this.edo), this.GetItem(20).SetUIActive(!1), this.SetItemIcon(this.GetTexture(12), ItemDefines_1.EItemId.Gold), this.xcl();
@@ -314,8 +321,8 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
         return this.kmo
     }
     C9f() {
-        var t, i = this.GWd.SkillNodeId;
-        ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(i) ? (this.g9f = !0, t = this.GWd.RoleId, t = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(t, i), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(t), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchActivatedDescKey(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(36), i, t)) : this.g9f = !1
+        var t, i, e, s = this.GWd.SkillNodeId;
+        ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(s) ? (this.g9f = !0, e = this.GWd.RoleId, i = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(e, s), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), t = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchActivatedDescKey(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(36), t, i), i = 0 < ((t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(s))?.SkillBranchDescList?.length ?? 0), this.GetButton(37).RootUIComp.SetUIActive(i), i && (i = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(e), (e = t?.SkillBranchDescList?.[i]) ? this.hAC?.Refresh(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 95, "技能分支描述数量不匹配", ["RoleId", this.GWd.RoleId], ["SkillNodeId", s], ["BranchIndex", i]))) : this.g9f = !1
     }
     p9f(t) {
         this.GetItem(35).SetUIActive(this.O$f && this.g9f && t)
@@ -328,4 +335,24 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
     }
 }
 exports.RoleSkillTreeInfoItem = RoleSkillTreeInfoItem;
+class BranchDetailItem extends UiPanelBase_1.UiPanelBase {
+    constructor() {
+        super(...arguments), this.AMo = () => {
+            this.Hide()
+        }
+    }
+    OnRegisterComponent() {
+        this.ComponentRegisterInfos = [
+            [0, UE.UIItem],
+            [1, UE.UIText],
+            [2, UE.UIText],
+            [3, UE.UIButtonComponent]
+        ], this.BtnBindInfo = [
+            [3, this.AMo]
+        ]
+    }
+    Refresh(t) {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)
+    }
+}
 //# sourceMappingURL=RoleSkillTreeInfoItem.js.map

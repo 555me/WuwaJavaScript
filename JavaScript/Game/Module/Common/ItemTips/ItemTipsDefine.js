@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.TipsFurnitureData = exports.TipsHonamiStoryData = exports.TipsAbyssDangoData = exports.TipsCardData = exports.TipsOverPowerData = exports.TipsCharacterData = exports.TipsVisionData = exports.TipsWeaponData = exports.TipsMaterialData = exports.ItemTipsData = void 0;
+}), exports.TipsFurnitureData = exports.TipsRoleSkinData = exports.TipsHonamiStoryData = exports.TipsAbyssDangoData = exports.TipsCardData = exports.TipsOverPowerData = exports.TipsCharacterData = exports.TipsVisionData = exports.TipsWeaponData = exports.TipsMaterialData = exports.ItemTipsData = void 0;
 const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
     PhantomRarityByRare_1 = require("../../../../Core/Define/ConfigQuery/PhantomRarityByRare"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
@@ -19,21 +19,21 @@ class ItemTipsData {
     constructor(t) {
         this.IsIconByType = !1, this.IsQualityByType = !1, this.ItemType = 0, this.GetWayData = void 0, this.LimitTimeTxt = void 0, this.CanClickLockButton = t => !0, this.UpdateShowNumCallback = void 0, this.IsShowNumTextCallback = void 0;
         var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId),
-            e = (this.ConfigId = t.ItemId, this.IncId = t.ItemUid, this.CanSkip = t.CanSkip, this.Title = i.Name, this.QualityId = i.QualityId, []);
+            s = (this.ConfigId = t.ItemId, this.IncId = t.ItemUid, this.CanSkip = t.CanSkip, this.Title = i.Name, this.QualityId = i.QualityId, []);
         if (i.ItemAccess && 0 < i.ItemAccess?.length)
             for (const a of i.ItemAccess) {
-                var s = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(a);
-                s && ModelManager_1.ModelManager.SkipInterfaceModel.CheckAccessPathCondition(a) && (s = {
+                var e = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(a);
+                e && ModelManager_1.ModelManager.SkipInterfaceModel.CheckAccessPathCondition(a) && (e = {
                     Id: a,
-                    Type: s?.Type,
-                    Text: s?.Description,
-                    SortIndex: s?.SortIndex,
+                    Type: e?.Type,
+                    Text: e?.Description,
+                    SortIndex: e?.SortIndex,
                     Function: () => {
                         this.CanSkip ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(a, this.ConfigId) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SkipTask_Prevent")
                     }
-                }, e.push(s))
+                }, s.push(e))
             }
-        this.GetWayData = e
+        this.GetWayData = s
     }
     CanDeprecate() {
         var t;
@@ -72,10 +72,10 @@ exports.TipsMaterialData = TipsMaterialData;
 class TipsWeaponData extends ItemTipsData {
     constructor(t) {
         super(t), this.WeaponType = "", this.WeaponLevel = 0, this.WeaponLimitLevel = 0, this.BreachLevel = 0, this.BreachMaxLevel = 0, this.WeaponStage = 0, this.WeaponSkillName = "", this.WeaponEffect = "", this.WeaponEffectParam = void 0, this.WeaponDescription = "", this.AttributeData = void 0, this.IsEquip = !1, this.EquippedId = void 0;
-        var i, e, s, a, o, r, n, t = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.IncId),
+        var i, s, e, a, o, r, n, t = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.IncId),
             t = 0 !== this.IncId ? t.GetConfig() : ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(this.ConfigId);
-        void 0 !== t && (t = (i = 0 !== this.IncId ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.IncId) : void 0) ? i.GetWeaponConfig() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(t.ItemId), n = i ? i.GetBreachLevel() : 0, o = i ? i.GetResonanceLevel() : 1, e = i ? i.GetBreachConfig() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(t.BreachId, n), a = t.BreachId, s = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(t.ResonId, o), this.ItemType = 1, this.WeaponType = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponTypeName(t.WeaponType), r = i ? i.GetLevel() : 1, e = e.LevelLimit, this.WeaponLevel = r, this.WeaponLimitLevel = e, this.BreachLevel = n, e = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(a), this.BreachMaxLevel = e, this.WeaponStage = o, this.WeaponSkillName = s.Name, this.WeaponEffect = t.Desc, a = ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(t, o), this.WeaponEffectParam = a, this.WeaponDescription = t.AttributesDescription, e = [], s = t.FirstPropId.Id, o = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(s), a = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(t.FirstCurve, t.FirstPropId.Value, r, n), s = {
-            Id: s,
+        void 0 !== t && (t = (i = 0 !== this.IncId ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.IncId) : void 0) ? i.GetWeaponConfig() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(t.ItemId), n = i ? i.GetBreachLevel() : 0, o = i ? i.GetResonanceLevel() : 1, s = i ? i.GetBreachConfig() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(t.BreachId, n), a = t.BreachId, e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(t.ResonId, o), this.ItemType = 1, this.WeaponType = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponTypeName(t.WeaponType), r = i ? i.GetLevel() : 1, s = s.LevelLimit, this.WeaponLevel = r, this.WeaponLimitLevel = s, this.BreachLevel = n, s = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(a), this.BreachMaxLevel = s, this.WeaponStage = o, this.WeaponSkillName = e.Name, this.WeaponEffect = t.Desc, a = ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(t, o), this.WeaponEffectParam = a, this.WeaponDescription = t.AttributesDescription, s = [], e = t.FirstPropId.Id, o = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e), a = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(t.FirstCurve, t.FirstPropId.Value, r, n), e = {
+            Id: e,
             IsMainAttribute: !0,
             Name: o.Name,
             IconPath: o.Icon,
@@ -88,7 +88,7 @@ class TipsWeaponData extends ItemTipsData {
             IconPath: o.Icon,
             Value: r,
             IsRatio: t.SecondPropId.IsRatio
-        }, e.push(s), e.push(n), this.AttributeData = e, i) && (this.EquippedId = i.GetRoleId(), this.IsEquip = 0 !== this.EquippedId)
+        }, s.push(e), s.push(n), this.AttributeData = s, i) && (this.EquippedId = i.GetRoleId(), this.IsEquip = 0 !== this.EquippedId)
     }
 }
 exports.TipsWeaponData = TipsWeaponData;
@@ -98,21 +98,21 @@ class TipsVisionData extends ItemTipsData {
         i = i.ExtraParam;
         let t = void 0;
         t = i instanceof Protocol_1.Aki.Protocol.t5s ? ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataByPhantomItem(i) : ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.IncId);
-        var e = ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomItemConfig(this.ConfigId),
-            s = this.IncId ? t.GetConfig() : e;
-        if (void 0 !== s) {
+        var s = ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomItemConfig(this.ConfigId),
+            e = this.IncId ? t.GetConfig() : s;
+        if (void 0 !== e) {
             var a = ModelManager_1.ModelManager.PhantomBattleModel;
             let t = void 0;
-            i = (t = i instanceof Protocol_1.Aki.Protocol.t5s ? ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleDataByPhantomItem(i) : this.IncId ? a.GetPhantomBattleData(this.IncId) : void 0) ? t.GetPhantomLevel() : 0, a = t ? t.GetQuality() : 1, s = (this.ItemType = 2, this.VisionId = s.MonsterId, s.Rarity), s = (this.VisionType = PhantomRarityByRare_1.configPhantomRarityByRare.GetConfig(s).Desc, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(s).Cost, this.ConfigId = t ? t.GetConfigId(!0) : this.ConfigId, this.Title = t ? t.GetMonsterName() : this.Title, ConfigManager_1.ConfigManager.TextConfig.GetTextById("VisionLevel"));
-            this.UpgradeLevel = StringUtils_1.StringUtils.Format(s, i.toString());
+            i = (t = i instanceof Protocol_1.Aki.Protocol.t5s ? ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleDataByPhantomItem(i) : this.IncId ? a.GetPhantomBattleData(this.IncId) : void 0) ? t.GetPhantomLevel() : 0, a = t ? t.GetQuality() : 1, e = (this.ItemType = 2, this.VisionId = e.MonsterId, e.Rarity), e = (this.VisionType = PhantomRarityByRare_1.configPhantomRarityByRare.GetConfig(e).Desc, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(e).Cost, this.ConfigId = t ? t.GetConfigId(!0) : this.ConfigId, this.Title = t ? t.GetMonsterName() : this.Title, ConfigManager_1.ConfigManager.TextConfig.GetTextById("VisionLevel"));
+            this.UpgradeLevel = StringUtils_1.StringUtils.Format(e, i.toString());
             const p = new VisionDetailInfoComponent_1.VisionDetailInfoComponentData;
-            var s = ConfigManager_1.ConfigManager.PhantomBattleConfig,
-                o = (e && !t && (e = e.SkillId, h = s.GetPhantomSkillBySkillId(e), this.MainSkillText = h.DescriptionEx, this.MainSkillParams = s.GetPhantomSkillDescExByPhantomSkillIdAndQuality(e, a), VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionSkillDescToDescData(h, i, !0, !0, a).forEach(t => {
+            var e = ConfigManager_1.ConfigManager.PhantomBattleConfig,
+                o = (s && !t && (s = s.SkillId, h = e.GetPhantomSkillBySkillId(s), this.MainSkillText = h.DescriptionEx, this.MainSkillParams = e.GetPhantomSkillDescExByPhantomSkillIdAndQuality(s, a), VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionSkillDescToDescData(h, i, !0, !0, a).forEach(t => {
                     p.AddDescData(t)
                 })), []),
-                s = t?.GetMainPropShowAttributeList(1);
-            if (void 0 !== s)
-                for (const l of s) {
+                e = t?.GetMainPropShowAttributeList(1);
+            if (void 0 !== e)
+                for (const l of e) {
                     var r = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(l.Id),
                         r = {
                             Id: l.Id,
@@ -124,17 +124,17 @@ class TipsVisionData extends ItemTipsData {
                         };
                     o.push(r)
                 }
-            e = t?.GetSubPropShowAttributeList(1);
-            if (void 0 !== e)
-                for (const d of e) {
-                    var n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(d.Id),
+            s = t?.GetSubPropShowAttributeList(1);
+            if (void 0 !== s)
+                for (const g of s) {
+                    var n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(g.Id),
                         n = {
-                            Id: d.Id,
+                            Id: g.Id,
                             IsMainAttribute: !1,
                             Name: n.Name,
                             IconPath: n.Icon,
-                            Value: d.BaseValue,
-                            IsRatio: d.IsRatio
+                            Value: g.BaseValue,
+                            IsRatio: g.IsRatio
                         };
                     o.push(n)
                 }
@@ -155,8 +155,8 @@ class TipsCharacterData extends ItemTipsData {
         super(t), this.mxt = "", this.Qst = void 0, this.dxt = "", this.Cxt = "", this.ItemType = 3;
         t = ConfigManager_1.ConfigManager.RoleConfig;
         let i = t.GetRoleConfig(this.ConfigId);
-        var e = i.ParentId,
-            t = (i = 0 < e ? t.GetRoleConfig(e) : i).ElementId;
+        var s = i.ParentId,
+            t = (i = 0 < s ? t.GetRoleConfig(s) : i).ElementId;
         this.mxt = i.Name, this.Qst = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(t), this.dxt = i.RoleHeadIconBig, this.Cxt = i.Introduction
     }
     GetRoleName() {
@@ -202,6 +202,14 @@ class TipsHonamiStoryData extends ItemTipsData {
     }
 }
 exports.TipsHonamiStoryData = TipsHonamiStoryData;
+class TipsRoleSkinData extends TipsMaterialData {
+    constructor(t) {
+        super(t), this.ItemType = 9;
+        t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.ItemId);
+        this.Title = t.TitleName
+    }
+}
+exports.TipsRoleSkinData = TipsRoleSkinData;
 class TipsFurnitureData extends ItemTipsData {
     constructor(t) {
         super(t), this.ItemType = 8

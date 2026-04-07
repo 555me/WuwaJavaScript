@@ -110,7 +110,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
         return 0 < i ? t / i : 0
     }
     iqi() {
-        this.$te = this.EntityHandle.Entity.GetComponent(183), this.m1t = this.EntityHandle.Entity.GetComponent(223), this.Xte = this.EntityHandle.Entity.GetComponent(218)
+        this.$te = this.EntityHandle.Entity.GetComponent(185), this.m1t = this.EntityHandle.Entity.GetComponent(225), this.Xte = this.EntityHandle.Entity.GetComponent(220)
     }
     SyncMagnitude(t) {}
 }

@@ -18,7 +18,7 @@ class TsTaskAddGe extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveTickAI(s, e, t) {
         this.InitTsVariables();
         var a, i = s.AiController;
-        i ? ((a = i.CharActorComp.Entity.CheckGetComponent(185)).AddBuffFromAi(i.AiCombatMessageId, Number(this.TsGeId), {
+        i ? ((a = i.CharActorComp.Entity.CheckGetComponent(187)).AddBuffFromAi(i.AiCombatMessageId, Number(this.TsGeId), {
             InstigatorId: a.CreatureDataId,
             Reason: "行为树TsTaskAddGe节点"
         }), this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", s.GetClass().GetName()])

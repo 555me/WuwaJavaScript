@@ -33,7 +33,6 @@ class CalabashGridData {
         this.Level = 0, this.OverFlowExp = 0, this.LimitExp = 0, this.MaxExp = 0, this.IsMaxLevel = !1, this.HasOverFlowExpReach = !1
     }
 }
-const tempVector = new UE.Vector;
 class CalabashGrid extends AutoAttachItem_1.AutoAttachItem {
     constructor() {
         super(...arguments), this.ButtonFunction = void 0, this.ItemCurve = void 0, this.Xpt = () => {
@@ -51,16 +50,12 @@ class CalabashGrid extends AutoAttachItem_1.AutoAttachItem {
             [6, UE.UISprite],
             [7, UE.UISprite],
             [8, UE.UIItem],
-            [9, UE.UIItem],
+            [9, UE.UIExtendToggle],
             [10, UE.UIItem],
             [11, UE.UIItem],
-            [12, UE.UIButtonComponent],
-            [13, UE.UIItem],
-            [14, UE.UINiagara],
-            [15, UE.UITexture],
-            [16, UE.UITexture]
+            [12, UE.UIItem]
         ], this.BtnBindInfo = [
-            [12, this.Xpt]
+            [9, this.Xpt]
         ]
     }
     OnRefreshItem(t) {
@@ -68,29 +63,42 @@ class CalabashGrid extends AutoAttachItem_1.AutoAttachItem {
             i = ModelManager_1.ModelManager.CalabashModel.GetReceiveRewardStateByLevel(e),
             a = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             r = e <= a,
-            i = (this.GetItem(2)?.SetUIActive(r), this.GetItem(1)?.SetUIActive(!r), this.GetItem(4).SetUIActive(2 === i), this.GetItem(10).SetUIActive(3 === i), this.GetItem(11).SetUIActive(0 < e && 3 !== i), t.IsMaxLevel ? this.GetItem(5).SetUIActive(!1) : (this.GetItem(5).SetUIActive(!0), r = t.MaxExp, i = t.OverFlowExp, this.GetSprite(6).SetFillAmount(i / r), this.GetSprite(7).SetFillAmount(t.LimitExp / r)), this.GetItem(8)?.SetUIActive(t.HasOverFlowExpReach), this.GetItem(9)?.SetUIActive(!t.HasOverFlowExpReach), this.GetCurrentSelectedState());
-        this.SetSelectState(i), this.Olt(a, e), this.W2m(a, e)
+            s = (this.JwC(e, r), this.ZwC(e, r), this.GetItem(4).SetUIActive(2 === i), this.GetItem(8).SetUIActive(3 === i), t.IsMaxLevel ? this.GetItem(5).SetUIActive(!1) : (this.GetItem(5).SetUIActive(!0), i = t.MaxExp, s = t.OverFlowExp, this.GetSprite(6).SetFillAmount(s / i), this.GetSprite(7).SetFillAmount(t.LimitExp / i)), this.GetCurrentSelectedState());
+        this.GetExtendToggle(9)?.SetToggleState(s ? 1 : 0), this.SetSelectState(s), this.Olt(a, e), this.W2m(e, r)
+    }
+    JwC(t, e) {
+        t = t < CalabashDefine_1.CALABASH_SPECIALUI_LEVEL && !e;
+        this.GetItem(1)?.SetUIActive(t)
+    }
+    ZwC(t, e) {
+        t = t < CalabashDefine_1.CALABASH_SPECIALUI_LEVEL && e;
+        this.GetItem(2)?.SetUIActive(t)
+    }
+    ePC(t, e) {
+        t = t >= CalabashDefine_1.CALABASH_SPECIALUI_LEVEL && e;
+        this.GetItem(10)?.SetUIActive(t), this.GetItem(12)?.SetUIActive(t)
+    }
+    tPC(t, e) {
+        t = t >= CalabashDefine_1.CALABASH_SPECIALUI_LEVEL && !e;
+        this.GetItem(11)?.SetUIActive(t)
     }
     W2m(t, e) {
-        var i = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(e);
-        i && (t = e <= t && e >= CalabashDefine_1.CALABASH_SPECIALUI_LEVEL, this.GetItem(13)?.SetUIActive(t), t) && (StringUtils_1.StringUtils.IsEmpty(i.TexPatternStatePath) || this.TrySetTextureByPath(i.TexPatternStatePath, this.GetTexture(15)), StringUtils_1.StringUtils.IsEmpty(i.TexAddLight) || this.TrySetTextureByPath(i.TexAddLight, this.GetTexture(16)))
+        ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(t) ? (this.ePC(t, e), this.tPC(t, e)) : (this.ePC(0, e), this.tPC(0, e))
     }
     Olt(t, e) {
         var i = this.GetText(3);
-        i && (t = e <= t, i.SetText(e.toString()), e = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(e)) && (i.SetChangeColor(t, UE.Color.FromHex(e.ReachTextChangeColor)), i.SetFontOutlineColor(UE.Color.FromHex(e.ReachTextOutlineColor)), i.outlineSize = t ? e.ReachTextOutlineSize : 0)
+        i && i.SetText(e.toString())
     }
     OnSelect() {
-        this.SetSelectState(!0), this.Xpt()
+        this.SetSelectState(!0), this.Xpt(), this.GetExtendToggle(9)?.SetToggleState(1)
     }
     OnUnSelect() {
-        this.SetSelectState(!1)
+        this.SetSelectState(!1);
+        let t = !0;
+        this.GetCurrentSelectedState() && (t = !1), this.GetExtendToggle(9)?.SetToggleState(0, !1, t)
     }
     SetSelectState(t) {}
-    OnMoveItem() {
-        var t = this.GetCurrentMovePercentage(),
-            t = this.ItemCurve.GetFloatValue(t);
-        tempVector.X = t, tempVector.Y = t, tempVector.Z = 1, this.GetItem(0)?.SetUIItemScale(tempVector), tempVector.X = 1 / t, tempVector.Y = 1 / t, tempVector.Z = 1, this.GetItem(4)?.SetUIItemScale(tempVector)
-    }
+    OnMoveItem() {}
 }
 class CalabashAttributeData {
     constructor() {
@@ -408,15 +416,15 @@ class CalabashLevelUpTabView extends UiTabViewBase_1.UiTabViewBase {
     vvt(t = !1) {
         var r = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             s = ModelManager_1.ModelManager.CalabashModel.GetCurrentExp(),
-            o = ModelManager_1.ModelManager.CalabashModel.GetCalabashMaxLevel();
-        this.rvt || (this.rvt = new Array(o));
-        let h = 0;
-        for (let a = 0; a <= o; a++) {
+            h = ModelManager_1.ModelManager.CalabashModel.GetCalabashMaxLevel();
+        this.rvt || (this.rvt = new Array(h));
+        let o = 0;
+        for (let a = 0; a <= h; a++) {
             var n = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(a).LevelUpExp;
             let t = 0,
                 e = 0,
-                i = (a < r ? (t = n, e = n) : (t = Math.min(n, s - h), e = 0, h += n), this.rvt[a]);
-            i || (i = new CalabashGridData, this.rvt[a] = i), i.Level = a, i.OverFlowExp = t, i.LimitExp = e, i.MaxExp = n, i.IsMaxLevel = a === o, 0 === a ? i.HasOverFlowExpReach = !0 : (n = this.rvt[a - 1], i.HasOverFlowExpReach = n.OverFlowExp === n.MaxExp)
+                i = (a < r ? (t = n, e = n) : (t = Math.min(n, s - o), e = 0, o += n), this.rvt[a]);
+            i || (i = new CalabashGridData, this.rvt[a] = i), i.Level = a, i.OverFlowExp = t, i.LimitExp = e, i.MaxExp = n, i.IsMaxLevel = a === h, 0 === a ? i.HasOverFlowExpReach = !0 : (n = this.rvt[a - 1], i.HasOverFlowExpReach = n.OverFlowExp === n.MaxExp)
         }
         if (t) this.ovt.ReloadView(this.rvt.length, this.rvt), this.ovt.AttachToIndex(r, !0);
         else

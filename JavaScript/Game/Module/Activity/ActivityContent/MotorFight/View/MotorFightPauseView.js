@@ -32,9 +32,9 @@ class MotorFightPauseView extends UiViewBase_1.UiViewBase {
         }, this.Bqe = () => {
             var t = new MotorcycleArrowCollectionGridItem_1.CollectionGridItemPanel;
             return t.OnClickCallBack = this.Bco, t.NeedSelectedState = !1, t
-        }, this.jLg = () => new MotorFightSummaryAttrItem_1.MotorFightSummaryAttrItem, this.$Lg = () => {
+        }, this.zLg = () => new MotorFightSummaryAttrItem_1.MotorFightSummaryAttrItem, this.ZLg = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.LeaveInstanceDungeon()
-        }, this.WLg = () => {
+        }, this.ewg = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.RequestSettlement(!0), this.CloseMe()
         }, this.cbf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.RequestSettlement(!1, () => {
@@ -60,15 +60,15 @@ class MotorFightPauseView extends UiViewBase_1.UiViewBase {
             [8, UE.UIVerticalLayout],
             [10, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [1, this.$Lg],
-            [2, this.WLg],
+            [1, this.ZLg],
+            [2, this.ewg],
             [3, this.cbf],
             [4, this.xMo],
             [10, this.AYm]
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.c4u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.Bqe), this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8), this.jLg);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.c4u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.Bqe), this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8), this.zLg);
         var t = [],
             e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.ViewModeCollectionSelect.GetAllMotorFightItemData();
         for (const r of e) {

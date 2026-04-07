@@ -37,6 +37,15 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 IsReceivedVisible: this.ShowReceivedCallBack?.(e)
             };
             void this.Apply(s)
+        } else if (28 === t) {
+            const s = {
+                Data: e,
+                Type: 5,
+                ItemConfigId: this.ConfigId,
+                BottomText: 0 < i ? "" + i : "",
+                IsReceivedVisible: this.ShowReceivedCallBack?.(e)
+            };
+            void this.Apply(s)
         } else {
             const s = {
                 Data: e,
@@ -68,6 +77,15 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 Type: 3,
                 BottomText: t && 0 < t ? "" + t : "",
                 ItemConfigId: this.ConfigId,
+                IsReceivedVisible: o
+            };
+            void this.Apply(l)
+        } else if (28 === e) {
+            const l = {
+                Data: i,
+                Type: 5,
+                ItemConfigId: this.ConfigId,
+                BottomText: t && 0 < t ? "" + t : "",
                 IsReceivedVisible: o
             };
             void this.Apply(l)

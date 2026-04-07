@@ -20,7 +20,7 @@ class PerformTurn extends PerformActionBase_1.PerformActionBase {
     }
     OnExecute() {
         var t;
-        this.PerformComp.Entity.GetComponent(3) ? ((t = this.PerformComp.Entity.GetComponent(47)).MontageManager.IsMontagePlaying() ? (t.MontageManager.StopMontage({
+        this.PerformComp.Entity.GetComponent(3) ? ((t = this.PerformComp.Entity.GetComponent(49)).MontageManager.IsMontagePlaying() ? (t.MontageManager.StopMontage({
             Method: 0,
             BlendOutTime: .5
         }), this.Mj_ = TimerSystem_1.TimerSystem.Delay(this.Ej_, 250)) : this.Ej_(), this.Jh = this.PerformComp.Entity, EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd, this.Ij_), this.Sj_ = TimerSystem_1.TimerSystem.Delay(this.Ij_, TURN_MAX_TIME)) : this.FinishExecute()

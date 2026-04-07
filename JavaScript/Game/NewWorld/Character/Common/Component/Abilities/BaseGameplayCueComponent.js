@@ -18,6 +18,7 @@ const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     CombatMessage_1 = require("../../../../../Module/CombatMessage/CombatMessage"),
     CombatLog_1 = require("../../../../../Utils/CombatLog"),
     GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController"),
+    GameplauCueMotorcycleAssemble_1 = require("./GameplayCueSFX/GameplauCueMotorcycleAssemble"),
     GameplayCueAnimBeam_1 = require("./GameplayCueSFX/GameplayCueAnimBeam"),
     GameplayCueAudioEvent_1 = require("./GameplayCueSFX/GameplayCueAudioEvent"),
     GameplayCueBeam_1 = require("./GameplayCueSFX/GameplayCueBeam"),
@@ -104,6 +105,8 @@ function getGameplayCueClass(e, a) {
             return GameplayCueReference_1.GameplayCueReference;
         case 28:
             return GameplayCueRtpc_1.GameplayCueRtpc;
+        case 35:
+            return a ? void 0 : GameplauCueMotorcycleAssemble_1.GameplayCueMotorcycleAssemble;
         default:
             return
     }
@@ -152,10 +155,10 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
     xJs(e) {
         var a = Protocol_1.Aki.Protocol.he_.create();
-        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(25775, this.GetEntityHandle().Entity, a)
+        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(22113, this.GetEntityHandle().Entity, a)
     }
     static GameplayCueNotify(e, a) {
-        e = e?.GetComponent(21), a = MathUtils_1.MathUtils.LongToNumber(a.TJs);
+        e = e?.GetComponent(23), a = MathUtils_1.MathUtils.LongToNumber(a.TJs);
         e?.AddCue(a, {
             Instant: !0
         })
@@ -209,5 +212,5 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
         e && 0 < e.CueConfig.Group && this.Eau.delete(e.CueConfig.Group)
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null), BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(239)], BaseGameplayCueComponent), exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null), BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], BaseGameplayCueComponent), exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
 //# sourceMappingURL=BaseGameplayCueComponent.js.map

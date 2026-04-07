@@ -14,75 +14,75 @@ const TickSystem_1 = require("../../../../../../../Core/Tick/TickSystem"),
     DropCatchGameplayTimeMgr_1 = require("./DropCatchGameplayTimeMgr");
 class DropCatchGameplayLogic {
     constructor() {
-        this.sKe = TickSystem_1.TickSystem.InvalidId, this.Proxy = void 0, this.VWg = void 0, this.HWg = void 0, this.jWg = void 0, this.$Wg = void 0, this.WWg = void 0, this.KWg = void 0, this.QWg = void 0, this.XWg = void 0, this.YWg = void 0, this.JWg = 3, this.QXg = 3, this.zWg = void 0, this.GetProxy = () => this.Proxy, this.GetGameplayTimeMgr = () => this.VWg, this.GetGameplayRoleMgr = () => this.HWg, this.GetGameplayDropItemMgr = () => this.jWg, this.GetGameplayCollisionMgr = () => this.$Wg, this.GetGameplayCommandMgr = () => this.WWg, this.GetGameplayModifierMgr = () => this.KWg, this.GetGameplayInputMgr = () => this.zWg, this.GetGameplayArea = () => this.QWg, this.Pause = () => {
-            2 !== this.JWg && (this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Pause(this.sKe), this.QXg = this.JWg, this.JWg = 2)
+        this.sKe = TickSystem_1.TickSystem.InvalidId, this.Proxy = void 0, this.bKg = void 0, this.LKg = void 0, this.wKg = void 0, this.PKg = void 0, this.AKg = void 0, this.DKg = void 0, this.UKg = void 0, this.xKg = void 0, this.BKg = void 0, this.kKg = 3, this.UYg = 3, this.qKg = void 0, this.GetProxy = () => this.Proxy, this.GetGameplayTimeMgr = () => this.bKg, this.GetGameplayRoleMgr = () => this.LKg, this.GetGameplayDropItemMgr = () => this.wKg, this.GetGameplayCollisionMgr = () => this.PKg, this.GetGameplayCommandMgr = () => this.AKg, this.GetGameplayModifierMgr = () => this.DKg, this.GetGameplayInputMgr = () => this.qKg, this.GetGameplayArea = () => this.UKg, this.Pause = () => {
+            2 !== this.kKg && (this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Pause(this.sKe), this.UYg = this.kKg, this.kKg = 2)
         }, this.Resume = () => {
-            2 === this.JWg && (this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.sKe), this.JWg = this.QXg)
+            2 === this.kKg && (this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.sKe), this.kKg = this.UYg)
         }, this.J_ = t => {
-            0 === this.JWg ? this.pCC(t) : 1 === this.JWg && this.vCC(t)
+            0 === this.kKg ? this.YvC(t) : 1 === this.kKg && this.zvC(t)
         }
     }
     Init(t) {
         this.Proxy = t, this.End();
         t = this.Proxy.GetGameplayConfig();
-        this.QWg = {
+        this.UKg = {
             MinX: t?.Area[0] ?? 0,
             MinY: t?.Area[1] ?? 0,
             MaxX: t?.Area[2] ?? 0,
             MaxY: t?.Area[3] ?? 0
-        }, this.ZWg(), this.eKg()
+        }, this.OKg(), this.GKg()
     }
-    ZWg() {
-        this.KWg || (this.KWg = new DropCatchGameplayModifierMgr_1.DropCatchGameplayModifierMgr(this)), this.KWg.Init?.(), this.WWg || (this.WWg = new DropCatchGameplayCommandMgr_1.DropCatchGameplayCommandMgr(this)), this.WWg.Init?.(), this.VWg || (this.VWg = new DropCatchGameplayTimeMgr_1.DropCatchGameplayTimeMgr(this)), this.VWg.Init?.(), this.zWg || (this.zWg = new DropCatchGameplayInputMgr_1.DropCatchGameplayInputMgr(this)), this.zWg.Init?.(), this.HWg || (this.HWg = new DropCatchGameplayRoleMgr_1.DropCatchGameplayRoleMgr(this)), this.HWg.Init?.(), this.jWg || (this.jWg = new DropCatchGameplayDropItemMgr_1.DropCatchGameplayDropItemMgr(this)), this.jWg.Init?.(), this.$Wg || (this.$Wg = new DropCatchGameplayCollisionMgr_1.DropCatchGameplayCollisionMgr(this)), this.$Wg.Init?.()
+    OKg() {
+        this.DKg || (this.DKg = new DropCatchGameplayModifierMgr_1.DropCatchGameplayModifierMgr(this)), this.DKg.Init?.(), this.AKg || (this.AKg = new DropCatchGameplayCommandMgr_1.DropCatchGameplayCommandMgr(this)), this.AKg.Init?.(), this.bKg || (this.bKg = new DropCatchGameplayTimeMgr_1.DropCatchGameplayTimeMgr(this)), this.bKg.Init?.(), this.qKg || (this.qKg = new DropCatchGameplayInputMgr_1.DropCatchGameplayInputMgr(this)), this.qKg.Init?.(), this.LKg || (this.LKg = new DropCatchGameplayRoleMgr_1.DropCatchGameplayRoleMgr(this)), this.LKg.Init?.(), this.wKg || (this.wKg = new DropCatchGameplayDropItemMgr_1.DropCatchGameplayDropItemMgr(this)), this.wKg.Init?.(), this.PKg || (this.PKg = new DropCatchGameplayCollisionMgr_1.DropCatchGameplayCollisionMgr(this)), this.PKg.Init?.()
     }
-    eKg() {
-        this.XWg = new DropCatchGameplayAttribute_1.DropCatchGameplayAttribute("AddScoreRate", 1), this.YWg = new DropCatchGameplayAttribute_1.DropCatchGameplayAttribute("EnergyGetRate", 1)
+    GKg() {
+        this.xKg = new DropCatchGameplayAttribute_1.DropCatchGameplayAttribute("AddScoreRate", 1), this.BKg = new DropCatchGameplayAttribute_1.DropCatchGameplayAttribute("EnergyGetRate", 1)
     }
     Ready() {
-        this.sKe = TickSystem_1.TickSystem.Add(this.J_, "DropCatchGameplayLogic", 0, !0, void 0, !0).Id, this.JWg = 0
+        this.sKe = TickSystem_1.TickSystem.Add(this.J_, "DropCatchGameplayLogic", 0, !0, void 0, !0).Id, this.kKg = 0
     }
     Play() {
-        this.JWg = 1;
+        this.kKg = 1;
         var t = this.Proxy.GetGameplayView();
         t && UiAudioModel_1.UiAudioModel.SetLoopAudioEventShow(t.GetViewId(), t.GetRootActor(), "play_ui_music_coincatch")
     }
     End() {
-        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId), this.JWg = 3;
+        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId), this.kKg = 3;
         var t = this.Proxy.GetGameplayView();
         t && UiAudioModel_1.UiAudioModel.SetLoopAudioEventDestroy(t.GetViewId(), t.GetRootActor(), "play_ui_music_coincatch")
     }
-    pCC(t) {
-        this.zWg?.OnReadyTick?.(t), this.HWg?.OnReadyTick?.(t)
+    YvC(t) {
+        this.qKg?.OnReadyTick?.(t), this.LKg?.OnReadyTick?.(t)
     }
-    vCC(t) {
-        this.VWg?.OnTick?.(t), this.KWg?.OnTick?.(t), this.jWg?.OnTick?.(t), this.zWg?.OnTick?.(t), this.HWg?.OnTick?.(t), this.WWg?.OnTick?.(t), this.$Wg?.OnTick?.(t)
+    zvC(t) {
+        this.bKg?.OnTick?.(t), this.DKg?.OnTick?.(t), this.wKg?.OnTick?.(t), this.qKg?.OnTick?.(t), this.LKg?.OnTick?.(t), this.AKg?.OnTick?.(t), this.PKg?.OnTick?.(t)
     }
     UseRoleSkill() {
-        "Enable" === this.HWg?.GetRole()?.GetSkillState() && (this.HWg?.GetRole()?.UseSkill(), this.WWg?.ExecuteSkillCommand())
+        "Enable" === this.LKg?.GetRole()?.GetSkillState() && (this.LKg?.GetRole()?.UseSkill(), this.AKg?.ExecuteSkillCommand())
     }
     GetEnergyGetRate() {
-        return this.YWg.GetFinalValue()
+        return this.BKg.GetFinalValue()
     }
     GetAddScoreRate() {
-        return this.XWg.GetFinalValue()
+        return this.xKg.GetFinalValue()
     }
     GetRole() {
-        return this.HWg?.GetRole()
+        return this.LKg?.GetRole()
     }
     GetRemainingTime() {
-        return this.VWg?.GetRemainingTime() ?? 0
+        return this.bKg?.GetRemainingTime() ?? 0
     }
     GetAddScoreRateAttr() {
-        return this.XWg
+        return this.xKg
     }
     GetEnergyGetRateAttr() {
-        return this.YWg
+        return this.BKg
     }
     GetGameplayState() {
-        return this.JWg
+        return this.kKg
     }
     Destroy() {
-        this.End(), this.VWg?.Destroy?.(), this.HWg?.Destroy?.(), this.jWg?.Destroy?.(), this.$Wg?.Destroy?.(), this.WWg?.Destroy?.(), this.zWg?.Destroy?.(), this.KWg?.Destroy?.()
+        this.End(), this.bKg?.Destroy?.(), this.LKg?.Destroy?.(), this.wKg?.Destroy?.(), this.PKg?.Destroy?.(), this.AKg?.Destroy?.(), this.qKg?.Destroy?.(), this.DKg?.Destroy?.()
     }
 }
 exports.DropCatchGameplayLogic = DropCatchGameplayLogic;

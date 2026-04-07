@@ -37,7 +37,7 @@ class RhythmShipTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, r, t) {
         var i, o, l = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskById(e);
-        l && (i = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), l.TaskName), o = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(l.DropId), this.bOe?.RefreshByData(o), o = (l.TaskType === Protocol_1.Aki.Protocol.wzg.Proto_Resident ? i.TaskInfoMap : i.LimitTaskInfoMap).get(e)) && (this.BOe = e, this.GetText(2).SetText(o.lMs + "/" + o.j6n), l = o.H6n, this.GetButton(6).RootUIComp.SetUIActive(l === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetItem(7).SetUIActive(l === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning), this.GetItem(8).SetUIActive(l === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken))
+        l && (i = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), l.TaskName), o = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(l.DropId), this.bOe?.RefreshByData(o), o = (l.TaskType === Protocol_1.Aki.Protocol.eZg.Proto_Resident ? i.TaskInfoMap : i.LimitTaskInfoMap).get(e)) && (this.BOe = e, this.GetText(2).SetText(o.lMs + "/" + o.j6n), l = o.H6n, this.GetButton(6).RootUIComp.SetUIActive(l === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetItem(7).SetUIActive(l === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning), this.GetItem(8).SetUIActive(l === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken))
     }
 }
 exports.RhythmShipTaskItem = RhythmShipTaskItem;

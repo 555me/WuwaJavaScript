@@ -108,7 +108,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
         Info_1.Info.IsInTouch() || (this.CombinePressTipSprite = this.GetSprite(13), t = this.GetItem(14), this.KeyItem = new InputMultiKeyItem_1.InputMultiKeyItem(!0), this.sit = this.RootItem.GetParentAsUIItem(), await this.KeyItem.CreateByActorAsync(t.GetOwner()))
     }
     Refresh(t) {
-        this.SkillButtonData !== t && (this.TryReleaseButton(), this.ClickEffect?.Stop(), this.ExtraEffectComponent?.Stop(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem)), t && (this.SkillButtonData = t, this.InitVehicleHandle(), this.RefreshVisible(), this.RefreshSkillIcon(), this.RefreshSkillName(), this.RefreshCdCompletedEffect(), this.RefreshDynamicEffect(), this.RefreshKey(), this.RefreshTimeDilation(), this.RefreshSkillCoolDown(), this.RefreshLimitCount(!0), this.f8g(), this.RefreshAttribute(!1), this.Fit() && this.RefreshEquipExplore(), this.RefreshSkillButtonLongPress(), this.RefreshConfigLongPress(), this.RefreshSlideControl(), this.Qel) && this.RefreshLinkStatus(this.ZKa)
+        this.SkillButtonData !== t && (this.TryReleaseButton(), this.ClickEffect?.Stop(), this.ExtraEffectComponent?.Stop(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem)), t && (this.SkillButtonData = t, this.InitVehicleHandle(), this.RefreshVisible(), this.RefreshSkillIcon(), this.RefreshSkillName(), this.RefreshCdCompletedEffect(), this.RefreshDynamicEffect(), this.RefreshKey(), this.RefreshTimeDilation(), this.RefreshSkillCoolDown(), this.RefreshLimitCount(!0), this.L6g(), this.RefreshAttribute(!1), this.Fit() && this.RefreshEquipExplore(), this.RefreshSkillButtonLongPress(), this.RefreshConfigLongPress(), this.RefreshSlideControl(), this.Qel) && this.RefreshLinkStatus(this.ZKa)
     }
     Deactivate() {
         this.TryReleaseButton(), this.ResetSkillCoolDown(), this.Vit(), this.jit(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem), this.SkillButtonData = void 0, this.SetTextureHandleId = 0, this.OnCoolDownFinishedCallback = void 0, this.KeyItem?.SetActive(!1), this.KeyItem?.ResetLongPress(), this.KeyActionName = void 0, this.KeyOperationType = void 0, this.PressActionType = InputEnums_1.EInputAction.None, this.ClickEffect.Stop(), this.ZKa = 0, this.lKm?.Reset(), this.CancelLoadCdCompletedNiagara(), this.HideAndClearSkillSprite("休眠技能按钮"), this.HideAndClearSkillTexture(), this.Mit = void 0, this.UltraComponent && (this.UltraComponent.Destroy(), this.UltraComponent = void 0), this.NumComponent && (this.NumComponent.Destroy(), this.NumComponent = void 0), this.DotIndicatorComponent && (this.DotIndicatorComponent.Destroy(), this.DotIndicatorComponent = void 0), this.SwitchComponent && (this.SwitchComponent.Destroy(), this.SwitchComponent = void 0), this.LongPressComponent && (this.LongPressComponent.Destroy(), this.LongPressComponent = void 0), this.ExtraEffectComponent && (this.ExtraEffectComponent.Stop(), this.ExtraEffectComponent.Destroy(), this.ExtraEffectComponent = void 0), this.OnRefreshVisible(!1), this.OnDeactivate()
@@ -448,18 +448,18 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
         var t, i;
         this.SkillButtonData && ((t = this.SkillButtonData.IsShowLongPress()) ? ((i = this.GetLongPressComponent).SetComponentActive(t), i.SetAction(this.SkillButtonData.GetActionType()), this.SkillButtonData.RefreshLongPressDuration(), i.SetDuration(this.SkillButtonData.GetLongPressDuration()), this.SkillButtonData.GetIsLongPressing() && i.StartProgress()) : this.LongPressComponent?.SetComponentActive(!1))
     }
-    f8g(t = !0) {
+    L6g(t = !0) {
         this.SkillButtonData && ((t = this.SkillButtonData.IsEnableDotIndicator && t) !== (this.DotIndicatorComponent?.IsComponentActive ?? !1) && (this.DotIndicatorComponent ? this.DotIndicatorComponent.SetComponentActive(t) : this.GetDotIndicatorComponent?.SetComponentActive(t)), t) && this.DotIndicatorComponent && this.DotIndicatorComponent.SetCount(this.SkillButtonData.DotIndicatorCount)
     }
     RefreshCustomHdData(t = -1) {
-        5 === t && this.f8g()
+        5 === t ? this.L6g() : 6 === t && this.RefreshConfigLongPress()
     }
     InitVehicleHandle() {
         this.SkillButtonData?.InitVehicleHandle()
     }
     RefreshConfigLongPress() {
-        var t;
-        this.SkillButtonData && (this.SkillButtonData.GetIsConfigShowLongPress() ? ((t = this.GetConfigLongPressComponent).SetComponentActive(!0), t.SetAction(this.SkillButtonData.GetActionType()), t.SetDuration(this.SkillButtonData.GetLongPressTime())) : this.ConfigLongPressComponent?.SetComponentActive(!1))
+        var t, i;
+        this.SkillButtonData && (this.SkillButtonData.GetIsConfigShowLongPress() ? ((t = this.GetConfigLongPressComponent).SetComponentActive(!0), t.SetAction(this.SkillButtonData.GetActionType()), t.SetDuration(this.SkillButtonData.GetLongPressTime()), (i = this.SkillButtonData.SharedHoldRingFxActions) && 1 < i.length && i[0] === this.SkillButtonData.GetActionType() && t.SetSharedFxActions(i.slice(1, i.length))) : this.ConfigLongPressComponent?.SetComponentActive(!1))
     }
     RefreshExtraEffect() {
         if (this.SkillButtonData) {

@@ -90,11 +90,11 @@ class TowerDefensePlayerController {
     }
     static ced() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(218)?.AddTag(-1383501816)
+        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(220)?.AddTag(-1383501816)
     }
     static ded() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(218)?.RemoveTag(-1383501816)
+        ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(220)?.RemoveTag(-1383501816)
     }
     static TogglePlayerFollower() {
         var t = this.IsPlayerFollowerEnabled();
@@ -206,8 +206,8 @@ class TowerDefensePlayerController {
     }
     static BeginMontageSkillFollower(e) {
         var t = e.SkillId,
-            s = this.Model.PossessedFollowerEntity?.GetComponent(42);
-        const i = this.Model.PossessedFollowerEntity?.GetComponent(221);
+            s = this.Model.PossessedFollowerEntity?.GetComponent(44);
+        const i = this.Model.PossessedFollowerEntity?.GetComponent(223);
         s && i && !i.IsSkillInCd(t) && s.Active && s.BeginSkillAsync(t, {
             Reason: "TDPlayerController.BeginSkillFollower"
         }).then(t => {
@@ -249,14 +249,14 @@ class TowerDefensePlayerController {
     }
     static ClearFollowerCdCue() {
         if (this.Model.FollowerCdCueHandle) {
-            var t = this.Model.PossessedFollowerEntity?.GetComponent(21);
+            var t = this.Model.PossessedFollowerEntity?.GetComponent(23);
             for (const e of this.Model.FollowerCdCueHandle) t?.RemoveCueByHandle(e);
             this.Model.FollowerCdCueHandle.length = 0
         }
     }
     static RemoveFollowerCue() {
         if (this.Model.FollowCueHandle) {
-            var t = this.Model.PossessedFollowerEntity?.GetComponent(21);
+            var t = this.Model.PossessedFollowerEntity?.GetComponent(23);
             for (const e of this.Model.FollowCueHandle) t?.RemoveCueByHandle(e);
             this.Model.FollowCueHandle.length = 0
         }
@@ -265,7 +265,7 @@ class TowerDefensePlayerController {
         if (this.RemoveFollowerCue(), this.Model.CurrentFollowerProxyId) {
             var t = KscUtil_1.KscUtil.GetFollowerCueIds(this.Model.CurrentFollowerProxyId);
             if (t && !(t.length <= 0)) {
-                var e = this.Model.PossessedFollowerEntity?.GetComponent(21);
+                var e = this.Model.PossessedFollowerEntity?.GetComponent(23);
                 if (e) {
                     void 0 === this.Model.FollowCueHandle && (this.Model.FollowCueHandle = []);
                     for (const i of t) {
@@ -280,7 +280,7 @@ class TowerDefensePlayerController {
         this.Model.PsFeedbackId !== (this.Model.PsFeedbackId = t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshTrapDefensePsFeedback)
     }
     static RemoveChargeEffect() {
-        0 < this.Model.ChargeCueHandle && ((this.Model.PossessedFollowerEntity?.GetComponent(21))?.RemoveCueByHandle(this.Model.ChargeCueHandle), this.Model.ChargeCueHandle = 0), this.Model.LastSkillChargeFull = !1, this.Model.ChargeSkill = void 0, this.SetPsFeedbackId(void 0), this.Model.PsFeedbackId = void 0
+        0 < this.Model.ChargeCueHandle && ((this.Model.PossessedFollowerEntity?.GetComponent(23))?.RemoveCueByHandle(this.Model.ChargeCueHandle), this.Model.ChargeCueHandle = 0), this.Model.LastSkillChargeFull = !1, this.Model.ChargeSkill = void 0, this.SetPsFeedbackId(void 0), this.Model.PsFeedbackId = void 0
     }
     static TryPlayCharageEffect(i, o) {
         if (2 !== i) this.RemoveChargeEffect();
@@ -297,7 +297,7 @@ class TowerDefensePlayerController {
                             e = r[t], s = t;
                             break
                         } var i = this.Model,
-                    l = i.PossessedFollowerEntity?.GetComponent(21);
+                    l = i.PossessedFollowerEntity?.GetComponent(23);
                 void 0 !== l && (t && !i.LastSkillChargeFull && (i.LastSkillChargeFull = !0, 0 < e.ChargeFullCueId && l.AddCue(e.ChargeFullCueId, {
                     Instant: !0
                 }), this.SetPsFeedbackId(e.PsFeedback)), i.ChargeSkill !== e) && (i.ChargeSkill && 0 < i.ChargeSkill.ChargeFullCueId && l.AddCue(i.ChargeSkill.ChargeFullCueId, {
@@ -360,7 +360,7 @@ class TowerDefensePlayerController {
         var t = this.Model.PossessedFollowerKscEntity?.GetSkillComp();
         if (t) {
             var e = t.GetSkillCollDown(),
-                s = this.Model.PossessedFollowerEntity?.GetComponent(221);
+                s = this.Model.PossessedFollowerEntity?.GetComponent(223);
             if (s) {
                 t = this.Model.SkillId2SkillData;
                 if (t)
@@ -390,7 +390,7 @@ class TowerDefensePlayerController {
     }
     static Mad(t, e) {
         var s, i, o = this.GetFollowListenSkillData(t);
-        return o ? (i = this.Model.PossessedFollowerKscEntity) ? 1 === o.SkillType ? void 0 === (s = (this.Model.PossessedFollowerEntity?.GetComponent(221))?.GetGroupSkillCdInfo(o.SkillId)) ? 0 : e ? s.CurRemainingCd : s.CurMaxCd : (i = (s = i.GetSkillComp()?.Skills_)?.Num(), o = o.SkillId, !i || i <= o ? (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机CDSkill不合法", ["proxyId", t]), 0) : (i = s.Get(o)) && i.IsValid() ? e ? i.GetSkillCoolDownRemain() : i.GetSkillCoolDownMax() : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机技能不合法", ["proxyId", t]), 0)) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防监听辅助机实体不存在", ["proxyId", t]), 0) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机没有CD技能", ["proxyId", t]), 0)
+        return o ? (i = this.Model.PossessedFollowerKscEntity) ? 1 === o.SkillType ? void 0 === (s = (this.Model.PossessedFollowerEntity?.GetComponent(223))?.GetGroupSkillCdInfo(o.SkillId)) ? 0 : e ? s.CurRemainingCd : s.CurMaxCd : (i = (s = i.GetSkillComp()?.Skills_)?.Num(), o = o.SkillId, !i || i <= o ? (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机CDSkill不合法", ["proxyId", t]), 0) : (i = s.Get(o)) && i.IsValid() ? e ? i.GetSkillCoolDownRemain() : i.GetSkillCoolDownMax() : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机技能不合法", ["proxyId", t]), 0)) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防监听辅助机实体不存在", ["proxyId", t]), 0) : (KscLog_1.KscLog.Warn("Skill", 85, KscEnv_1.KscEnv.KscWorld, "塔防辅助机没有CD技能", ["proxyId", t]), 0)
     }
     static GMd(t, e) {
         var s;
@@ -440,7 +440,7 @@ exports.TowerDefensePlayerController = TowerDefensePlayerController, (_a = Tower
         let t = 0;
         if ((t = 0 < _a.GetFollowerSkillRemainCD(e) ? 1 : 2) !== _a.Model.FollowerState) {
             _a.ClearFollowerCdCue(), _a.SetFollowerState(t);
-            var s = _a.Model.PossessedFollowerEntity?.GetComponent(21),
+            var s = _a.Model.PossessedFollowerEntity?.GetComponent(23),
                 e = KscUtil_1.KscUtil.GetFollowerCdCueIds(e, t);
             if (void 0 !== e && s) {
                 void 0 === _a.Model.FollowerCdCueHandle && (_a.Model.FollowerCdCueHandle = []);

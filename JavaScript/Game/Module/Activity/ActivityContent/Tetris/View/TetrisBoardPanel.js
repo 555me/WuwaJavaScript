@@ -14,7 +14,7 @@ const UE = require("ue"),
     TetrisGridPanel_1 = require("./TetrisGridPanel");
 class TetrisBoardPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.CZg = new Map, this.bdC = new Set, this.CpC = new Set, this.wdC = void 0
+        super(...arguments), this.AZg = new Map, this.mfC = new Set, this.oTC = new Set, this.ffC = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,7 +27,7 @@ class TetrisBoardPanel extends UiPanelBase_1.UiPanelBase {
             s = this.GetItem(1),
             r = [];
         for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
-            for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) r.push(this.pZg(t, s, {
+            for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) r.push(this.DZg(t, s, {
                 R: i,
                 C: e
             }));
@@ -35,31 +35,31 @@ class TetrisBoardPanel extends UiPanelBase_1.UiPanelBase {
     }
     RefreshView(e, i, t = !1) {
         if (e) {
-            var s, r, h = (this.wdC = e).Cells,
+            var s, r, h = (this.ffC = e).Cells,
                 a = i || t;
             a && AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.TETRIS_CELL_START_EFX);
             for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
                 for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) {
-                    const n = this.CZg.get(TetrisUtils_1.TetrisUtils.GenPosKey(i, e)),
+                    const n = this.AZg.get(TetrisUtils_1.TetrisUtils.GenPosKey(i, e)),
                         o = h[i][e];
                     o.IsOccupied ? n && (n.Refresh(o), a) && (n.HideGrid(), s = (TerisDefine_1.BOARDROWS - 1) / 2, r = (TerisDefine_1.BOARDCOLS - 1) / 2, s = Math.abs(i - s) + Math.abs(e - r), TimerSystem_1.TimerSystem.Delay(() => {
                         n.Refresh(o), n.PlayAnim("Start")
-                    }, TerisDefine_1.TETRIS_CELL_START_TIME * s)) : n && (r = TetrisUtils_1.TetrisUtils.GenPosKey(i, e), this.CpC.has(r) || n.HideGrid())
+                    }, TerisDefine_1.TETRIS_CELL_START_TIME * s)) : n && (r = TetrisUtils_1.TetrisUtils.GenPosKey(i, e), this.oTC.has(r) || n.HideGrid())
                 }
         }
     }
     PlayLoseRefreshAnimation(e, i) {
-        var t = (this.wdC = e).Cells;
+        var t = (this.ffC = e).Cells;
         for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
             for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) {
-                var s = this.CZg.get(TetrisUtils_1.TetrisUtils.GenPosKey(i, e));
+                var s = this.AZg.get(TetrisUtils_1.TetrisUtils.GenPosKey(i, e));
                 s?.RefreshWithColorId(s.ColorId)
             }
         let r = 0;
         for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
             for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) {
                 var h = TetrisUtils_1.TetrisUtils.GenPosKey(i, e);
-                const a = this.CZg.get(h);
+                const a = this.AZg.get(h);
                 if (a) {
                     h = (i + e + 1) * TerisDefine_1.TETRIS_CELL_REMOVE_DELAY;
                     h > r && (r = h);
@@ -74,7 +74,7 @@ class TetrisBoardPanel extends UiPanelBase_1.UiPanelBase {
     PlayPlaceAnimation(e, i) {
         for (const s of e) {
             var t = TetrisUtils_1.TetrisUtils.GenPosKey(s.Row, s.Column),
-                t = this.CZg.get(t);
+                t = this.AZg.get(t);
             t && t.PlayAnim("Up")
         }
         i && TimerSystem_1.TimerSystem.Delay(i, 500)
@@ -85,15 +85,15 @@ class TetrisBoardPanel extends UiPanelBase_1.UiPanelBase {
         let f = 0;
         var h = (i, t) => {
             const s = TetrisUtils_1.TetrisUtils.GenPosKey(i.Row, i.Column),
-                r = this.CZg.get(s);
+                r = this.AZg.get(s);
             if (r) {
-                this.CpC.add(s), r.RefreshWithColorId(i.ColorId);
+                this.oTC.add(s), r.RefreshWithColorId(i.ColorId);
                 let e = 0;
                 var h, a, n = _.has(i.Row),
                     o = l.has(i.Column);
                 n && o ? (h = (i.Column + 1) * TerisDefine_1.TETRIS_CELL_REMOVE_DELAY, a = (TerisDefine_1.BOARDROWS - i.Row) * TerisDefine_1.TETRIS_CELL_REMOVE_DELAY, e = Math.min(h, a)) : n ? e = (i.Column + 1) * TerisDefine_1.TETRIS_CELL_REMOVE_DELAY : o && (e = (TerisDefine_1.BOARDROWS - i.Row) * TerisDefine_1.TETRIS_CELL_REMOVE_DELAY), e > f && (f = e), TimerSystem_1.TimerSystem.Delay(() => {
                     var e;
-                    r.PlayAnim(t ? "Remove2" : "Remove"), t && (e = this.PdC(i.Row, i.Column)) && r.Refresh(e), this.CpC.delete(s)
+                    r.PlayAnim(t ? "Remove2" : "Remove"), t && (e = this.gfC(i.Row, i.Column)) && r.Refresh(e), this.oTC.delete(s)
                 }, e)
             }
         };
@@ -106,7 +106,7 @@ class TetrisBoardPanel extends UiPanelBase_1.UiPanelBase {
         for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
             for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) {
                 var s = TetrisUtils_1.TetrisUtils.GenPosKey(i, e);
-                const r = this.CZg.get(s);
+                const r = this.AZg.get(s);
                 r && ((s = (i + e + 1) * TerisDefine_1.TETRIS_CELL_REMOVE_DELAY) > t && (t = s), TimerSystem_1.TimerSystem.Delay(() => {
                     r.HideGrid(), r.PlayAnim("Clean")
                 }, s))
@@ -116,53 +116,53 @@ class TetrisBoardPanel extends UiPanelBase_1.UiPanelBase {
     ShowDragHighlight(e, i, t = [], s = []) {
         for (const o of e) {
             var r = TetrisUtils_1.TetrisUtils.GenPosKey(o.Row, o.Column),
-                h = this.CZg.get(r);
-            h && (this.bdC.add(r), h.ShowDragFrame(i))
+                h = this.AZg.get(r);
+            h && (this.mfC.add(r), h.ShowDragFrame(i))
         }
         const a = new Set(t),
             n = new Set(s);
-        this.CZg.forEach(e => {
+        this.AZg.forEach(e => {
             var i = a.has(e.Row),
                 t = n.has(e.Column);
             e.SetMaskItemActive(i || t)
         })
     }
     ClearDragHighlight() {
-        for (const t of this.bdC) {
-            var e, i = this.CZg.get(t);
-            i && (i.HideDragFrame(), (e = this.PdC(i.Row, i.Column)) && e.IsOccupied ? i.Refresh(e) : i.HideGrid())
+        for (const t of this.mfC) {
+            var e, i = this.AZg.get(t);
+            i && (i.HideDragFrame(), (e = this.gfC(i.Row, i.Column)) && e.IsOccupied ? i.Refresh(e) : i.HideGrid())
         }
-        this.bdC.clear(), this.CZg.forEach(e => {
+        this.mfC.clear(), this.AZg.forEach(e => {
             e.SetMaskItemActive(!1)
         })
     }
-    PdC(e, i) {
-        if (this.wdC) return this.wdC.Cells[e][i]
+    gfC(e, i) {
+        if (this.ffC) return this.ffC.Cells[e][i]
     }
     GetGridPanel(e, i) {
-        return this.CZg.get(TetrisUtils_1.TetrisUtils.GenPosKey(e, i))
+        return this.AZg.get(TetrisUtils_1.TetrisUtils.GenPosKey(e, i))
     }
-    async pZg(e, i, t) {
+    async DZg(e, i, t) {
         var s = e.GetWidth(),
             r = e.GetHeight(),
             e = LguiUtil_1.LguiUtil.CopyItem(e, i),
             i = s / 2 + t.C * s,
             s = (e.SetAnchorOffsetX(i), -r / 2 - t.R * r),
             i = (e.SetAnchorOffsetY(s), new TetrisBoardGridPanel(t.R, t.C));
-        await this.vZg(e, i), i.HideGrid(), this.CZg.set(TetrisUtils_1.TetrisUtils.GenPosKey(t.R, t.C), i)
+        await this.UZg(e, i), i.HideGrid(), this.AZg.set(TetrisUtils_1.TetrisUtils.GenPosKey(t.R, t.C), i)
     }
-    async vZg(e, i) {
-        await i.CreateThenShowByActorAsync(e.GetOwner(), e), this.CZg.set(TetrisUtils_1.TetrisUtils.GenPosKey(i.Row, i.Column), i)
+    async UZg(e, i) {
+        await i.CreateThenShowByActorAsync(e.GetOwner(), e), this.AZg.set(TetrisUtils_1.TetrisUtils.GenPosKey(i.Row, i.Column), i)
     }
     OnBeforeDestroy() {
-        this.CZg.clear()
+        this.AZg.clear()
     }
 }
 exports.TetrisBoardPanel = TetrisBoardPanel;
 class TetrisBoardGridPanel extends TetrisGridPanel_1.TetrisGridPanel {
     constructor(e, i) {
-        super(), this.Row = 0, this.Column = 0, this._Vf = void 0, this.ColorId = -1, this.gEC = new Map, this.$xt = e => {
-            this.gEC.has(e) && this.gEC.get(e)?.()
+        super(), this.Row = 0, this.Column = 0, this._Vf = void 0, this.ColorId = -1, this.QkC = new Map, this.$xt = e => {
+            this.QkC.has(e) && this.QkC.get(e)?.()
         }, this.Row = e, this.Column = i
     }
     OnRegisterComponent() {
@@ -184,16 +184,16 @@ class TetrisBoardGridPanel extends TetrisGridPanel_1.TetrisGridPanel {
         this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this._Vf.BindSequenceCloseEvent(this.$xt)
     }
     Refresh(e) {
-        this.ColorId = e.ColorId, this.uaC(e), this.WNe(e), this.AdC(e)
+        this.ColorId = e.ColorId, this.FaC(e), this.WNe(e), this.CfC(e)
     }
     RefreshWithColorId(e) {
         -1 !== e && (e = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e)) && (this.GetSprite(0)?.SetUIActive(!0), this.SetSpriteByPath(e.BgPath, this.GetSprite(0), !1), this.GetSprite(3)?.SetUIActive(!0), this.SetSpriteByPath(e.IconPath, this.GetSprite(3), !1), this.GetSprite(8)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetItem(6)?.SetUIActive(!1))
     }
-    AdC(e) {
+    CfC(e) {
         var i = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e.ColorId);
         1 === e.SealState ? (this.GetItem(6)?.SetUIActive(!0), this.GetItem(5)?.SetUIActive(!1), this.GetSprite(3)?.SetUIActive(0 !== e.GemType), this.SetTextureByPath(i.OneSealPath, this.GetTexture(10))) : 2 === e.SealState ? (this.GetItem(5)?.SetUIActive(!0), this.GetItem(6)?.SetUIActive(!1), this.GetSprite(3)?.SetUIActive(0 !== e.GemType), this.SetTextureByPath(i.TwoSealPath, this.GetTexture(9))) : (this.GetItem(6)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1))
     }
-    uaC(e) {
+    FaC(e) {
         var i, t = this.GetSprite(3);
         t && (t.SetUIActive(!0), t.SetAlpha(1), i = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e.ColorId), this.SetSpriteByPath(0 === e.GemType ? i.IconPath : i.GemPath, t, !1))
     }
@@ -218,7 +218,7 @@ class TetrisBoardGridPanel extends TetrisGridPanel_1.TetrisGridPanel {
         this.GetSprite(0)?.SetUIActive(!1), this.GetSprite(8)?.SetUIActive(!1), this.GetSprite(3)?.SetUIActive(!1), this.GetSprite(1)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1), this.ColorId = -1
     }
     PlayAnim(e, i) {
-        this._Vf.GetCurrentSequence() === e ? this._Vf.ReplaySequenceByKey(e) : (this._Vf.StopPlayingSequence(!1, !0), this._Vf.PlayLevelSequenceByName(e, !1)), i && this.gEC.set(e, i)
+        this._Vf.GetCurrentSequence() === e ? this._Vf.ReplaySequenceByKey(e) : (this._Vf.StopPlayingSequence(!1, !0), this._Vf.PlayLevelSequenceByName(e, !1)), i && this.QkC.set(e, i)
     }
     PlayLevelSequenceByName(e) {
         this._Vf.PlayLevelSequenceByName(e)
@@ -227,7 +227,7 @@ class TetrisBoardGridPanel extends TetrisGridPanel_1.TetrisGridPanel {
         this._Vf.GetCurrentSequence() === e && this._Vf.StopPlayingSequence(!1, !0)
     }
     OnBeforeDestroy() {
-        this._Vf?.Clear(), this._Vf = void 0, this.gEC.clear()
+        this._Vf?.Clear(), this._Vf = void 0, this.QkC.clear()
     }
 }
 exports.TetrisBoardGridPanel = TetrisBoardGridPanel;

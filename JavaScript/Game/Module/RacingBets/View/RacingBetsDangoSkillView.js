@@ -17,7 +17,8 @@ class RacingBetsDangoSkillView extends UiViewBase_1.UiViewBase {
             [0, UE.UIButtonComponent],
             [1, UE.UIVerticalLayout],
             [2, UE.UIItem],
-            [3, UE.UIButtonComponent]
+            [3, UE.UIButtonComponent],
+            [4, UE.UIText]
         ], this.BtnBindInfo = [
             [0, this.lyt],
             [3, this.lyt]
@@ -25,7 +26,7 @@ class RacingBetsDangoSkillView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        void 0 !== e && (this.aNc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.hNc), await this.aNc.RefreshByDataAsync(e))
+        void 0 !== e && (this.aNc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.hNc), await this.aNc.RefreshByDataAsync(e), this.GetText(4)?.ShowTextNew("Dango_ActivityPage_SkillTitle"))
     }
 }
 exports.RacingBetsDangoSkillView = RacingBetsDangoSkillView;

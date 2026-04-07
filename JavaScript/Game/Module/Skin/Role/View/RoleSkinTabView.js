@@ -13,6 +13,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../../Ui/Base/UiTabViewBase"),
     NoCircleAttachView_1 = require("../../../AutoAttach/NoCircleAttachView"),
+    CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallItemGrid"),
     ConfirmBoxController_1 = require("../../../ConfirmBox/ConfirmBoxController"),
     ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine"),
     RoleController_1 = require("../../../RoleUi/RoleController"),
@@ -27,9 +28,9 @@ const UE = require("ue"),
     RoleSkinViewModel_1 = require("./RoleSkinViewModel");
 class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.kIl = void 0, this.ObtainLayout = void 0, this.L9m = void 0, this.yil = void 0, this.OIl = void 0, this.NIl = 0, this.gbl = 0, this.pbl = 0, this.SQl = !0, this.m3c = !1, this.fTu = i => {
+        super(...arguments), this.kIl = void 0, this.ObtainLayout = void 0, this.L9m = void 0, this.yil = void 0, this.OIl = void 0, this.ZBC = void 0, this.NIl = 0, this.gbl = 0, this.pbl = 0, this.SQl = !0, this.m3c = !1, this.fTu = i => {
             0 !== i && 1 !== i || (i = this.OIl[this.NIl], this.Hqe(i))
-        }, this.c4g = i => {
+        }, this.P4g = i => {
             0 === i && this.IsShowOrShowing && this.oTl()
         }, this.VIl = i => {
             var e = new RoleSkinItem_1.RoleSkinItem;
@@ -61,7 +62,11 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         }, this.ZIl = (i, e) => {
             i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i);
             this.XIl(i, e), this.kIl.RefreshItems()
-        }
+        }, this.e2C = () => {
+            this.L9m.SetTabViewParam({
+                SkinId: this.yil.GetSelectRoleSkinId()
+            }), this.L9m.SetSelectTabViewName("RoleOrnamentTabView")
+        }, this.IXf = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -81,7 +86,11 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
             [13, UE.UIItem],
             [14, UE.UIButtonComponent],
             [15, UE.UIItem],
-            [16, UE.UINiagara]
+            [16, UE.UINiagara],
+            [17, UE.UIItem],
+            [18, UE.UIButtonComponent],
+            [19, UE.UIGridLayout],
+            [20, UE.UIItem]
         ], this.BtnBindInfo = [
             [2, this.jIl],
             [3, this.WIl],
@@ -89,11 +98,12 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
             [5, this.KIl],
             [10, this.$Il],
             [11, this.zIl],
-            [14, this.JIl]
+            [14, this.JIl],
+            [18, this.e2C]
         ]
     }
     async OnBeforeStartAsync() {
-        this.L9m = this.ExtraParams, this.L9m.Bind(this.c4g), this.yil = new RoleSkinViewModel_1.RoleSkinViewModel, this.yil.Init(this.L9m.ViewData), this.yil.Bind(this.fTu);
+        this.L9m = this.ExtraParams, this.L9m.Bind(this.P4g), this.yil = new RoleSkinViewModel_1.RoleSkinViewModel, this.yil.Init(this.L9m.ViewData), this.yil.Bind(this.fTu);
         var i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.yil.GetSelectRoleSkinId()).IsWearWeaponSkin();
         this.yil.SetIsWearWeaponSkin(i, !0), this.gbl = CommonParamById_1.configCommonParamById.GetIntConfig("SkinDetailButtonGap"), await this.Ykl(), this.kIl = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(0).GetOwner()), this.GetItem(1).SetUIActive(!1), this.kIl.CreateItems(this.GetItem(1).GetOwner(), -50, this.VIl), this.ObtainLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(12), this.qil, this.GetItem(13).GetOwner()), this.GetExtendToggle(2).SetToggleState(1), this.GetExtendToggle(10).CanExecuteChange.Bind(this.gke), this.eTl()
     }
@@ -122,7 +132,7 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         let s = ModelManager_1.ModelManager.RoleSkinModel.CheckSuitWeaponFirstWear(t.SuitWeaponSkinId);
         s && e && (s = !1, ModelManager_1.ModelManager.RoleSkinModel?.RecordSuitWeaponFirstWear(t.SuitWeaponSkinId, !1)), this.GetUiNiagara(16).SetUIActive(s), RoleController_1.RoleController.RefreshUiSceneRoleActor(this.L9m.TsUiSceneRoleActor, this.L9m.RoleId, i.ItemId);
         t = e && 0 < t.SuitWeaponSkinId;
-        t && this.iTl(i), this.ubc(i, e), this.YIl(t), this.i4_(i)
+        t && this.iTl(i), this.ubc(i, e), this.YIl(t), this.i4_(i), this.t2C(i)
     }
     ubc(i, e) {
         e = e ? 1 : 0, this.GetExtendToggle(10).SetToggleStateForce(e), e = UiCameraAnimationManager_1.UiCameraAnimationManager.GetLastHandleData();
@@ -163,7 +173,7 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.rTl(), this.D11()
     }
     OnBeforeDestroy() {
-        this.L9m.UnBind(this.c4g), this.yil.UnBind(this.fTu)
+        this.L9m.UnBind(this.P4g), this.yil.UnBind(this.fTu)
     }
     rTl() {
         this.WQl()
@@ -204,6 +214,25 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     A9m() {
         var i = this.L9m.CameraInputComponent;
         i.TryDeActivate(), i.CanCameraInput = !1, this.B9m(), i.TryActivate(), i.CanCameraInput = !0
+    }
+    t2C(i) {
+        var i = ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllOrnaments(i.GetItemId(), !0),
+            e = this.GetItem(17);
+        if (0 === i.length) e.SetUIActive(!1);
+        else {
+            e.SetUIActive(!0), this.ZBC || (this.ZBC = new GenericLayout_1.GenericLayout(this.GetGridLayout(19), this.IXf, this.GetItem(20).GetOwner()));
+            const s = [];
+            for (const t of i) s.push([{
+                ItemId: t,
+                IncId: 0
+            }, 0]);
+            this.ZBC.RefreshByData(s, () => {
+                for (let i = 0; i < s.length; i++) {
+                    var e, t = this.ZBC.GetLayoutItemByIndex(i);
+                    t && (e = s[i], t.SetLockBlackVisible(!ModelManager_1.ModelManager.RoleOrnamentModel.IsOwnOrnament(e[0].ItemId)))
+                }
+            })
+        }
     }
 }
 exports.RoleSkinTabView = RoleSkinTabView;

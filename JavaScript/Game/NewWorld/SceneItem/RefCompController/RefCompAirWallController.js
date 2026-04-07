@@ -193,7 +193,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
                             if (!a.IsControl()) {
                                 var r = a.EntityHandle?.Entity;
                                 if (r) {
-                                    var l = r.GetComponent(101);
+                                    var l = r.GetComponent(103);
                                     if (l && 1 === l.GetTeamState()) {
                                         l = r.GetComponent(1).ActorLocationProxy;
                                         if (!MathUtils_1.MathUtils.IsInsideBoxSphereBounds(t, l.ToUeVectorOld()) || this.Lkd(e, l)) {

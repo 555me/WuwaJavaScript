@@ -10,8 +10,8 @@ const TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     TIME_INTERVAL = 1e3;
 class ScenePlayerData {
-    constructor(e) {
-        this.j8 = 0, this.UAe = void 0, this.bvr = !1, this.qvr = void 0, this.j8 = e, this.UAe = Vector_1.Vector.Create()
+    constructor(e, t) {
+        this.j8 = 0, this.L9e = 0, this.UAe = void 0, this.bvr = !1, this.qvr = void 0, this.j8 = e, this.L9e = t, this.UAe = Vector_1.Vector.Create()
     }
     Clear() {
         this.j8 = 0, this.UAe = void 0, this.qvr && TimerSystem_1.TimerSystem.Remove(this.qvr)
@@ -36,6 +36,12 @@ class ScenePlayerData {
     }
     GetLocation() {
         return ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.j8 ? Global_1.Global.BaseCharacter ? Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy : void 0 : this.UAe
+    }
+    GetAreaId() {
+        return this.L9e
+    }
+    SetAreaId(e) {
+        this.L9e = e, this.SetLocation()
     }
 }
 exports.ScenePlayerData = ScenePlayerData;

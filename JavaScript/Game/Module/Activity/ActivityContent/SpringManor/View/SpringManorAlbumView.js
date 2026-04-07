@@ -28,7 +28,7 @@ const UE = require("ue"),
     SpringManorAlbumTaskItem_1 = require("./Item/SpringManorAlbumTaskItem");
 class SpringManorAlbumView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Uyg = void 0, this.xyg = void 0, this.Byg = void 0, this.kyg = void 0, this.s4e = void 0, this.c01 = void 0, this.qyg = 2, this.LOe = 0, this.vef = !1, this.Oyg = 0, this.FHg = 0, this.Gyg = new Map, this.$pt = void 0, this.Xva = void 0, this.Ybg = void 0, this.Jbg = "", this.zbg = "", this.AIf = (t, i) => {
+        super(...arguments), this.lqe = void 0, this.Uyg = void 0, this.xyg = void 0, this.Byg = void 0, this.kyg = void 0, this.s4e = void 0, this.c01 = void 0, this.qyg = 2, this.LOe = 0, this.vef = !1, this.Oyg = 0, this.mjg = 0, this.Gyg = new Map, this.$pt = void 0, this.Xva = void 0, this.Ybg = void 0, this.Jbg = "", this.zbg = "", this.AIf = (t, i) => {
             var e;
             "Sequence_Switch_Top" === i ? this.jFi(this.qyg, !0) : "Sequence_Switch_List" === i ? (e = this.$yg()) && this.Qyg(e) : "List_Sequence_In" === i ? this.Xva?.Play("Start") : ("Sequence_Start_Unlock" === i || "Sequence_Switch_Top_Unlock" === i || "Sequence_Switch_List_Unlock" === i) && (this.CheckPlayUnlockSequence(), e = this.$yg()) && this.Qyg(e)
         }, this.Fyg = () => {
@@ -107,21 +107,21 @@ class SpringManorAlbumView extends UiViewBase_1.UiViewBase {
         }), this.Byg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.qoc), this.c01 = this.GetScrollViewWithScrollbar(3), this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(15), this.W2e)
     }
     OnBeforeShow() {
-        this.LOe = ModelManager_1.ModelManager.SpringManorModel.ActivityData?.Id, this.lqe?.SetTitleByTextIdAndArgNew("PictureAlbum_ActivityName"), this.lqe?.SetHelpCallBack(this.D3e), this.yPg(0), this.yPg(1), this.C5e(this.Uyg, 0), this.C5e(this.xyg, 1), this.NHg(), this.jFi(this.qyg, !0)
+        this.LOe = ModelManager_1.ModelManager.SpringManorModel.ActivityData?.Id, this.lqe?.SetTitleByTextIdAndArgNew("PictureAlbum_ActivityName"), this.lqe?.SetHelpCallBack(this.D3e), this.yPg(0), this.yPg(1), this.C5e(this.Uyg, 0), this.C5e(this.xyg, 1), this.fjg(), this.jFi(this.qyg, !0)
     }
-    NHg() {
-        this.Oyg = 0, this.FHg = 0;
+    fjg() {
+        this.Oyg = 0, this.mjg = 0;
         var t = this.OpenParam,
             t = (this.qyg = t?.OpenTab ?? 0, ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBookItemId);
         if (0 < t) {
             var i = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBrochureById(ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.LatestUnlockBrochureId);
-            if (i) return this.qyg = i?.Type, void(this.FHg = t)
+            if (i) return this.qyg = i?.Type, void(this.mjg = t)
         }
         for (const r of this.Gyg) {
             var e = r[1];
             if (e) {
                 e = e?.find(t => 1 === t.State);
-                if (e) return this.FHg = e.ConfigId, void(this.qyg = r[0])
+                if (e) return this.mjg = e.ConfigId, void(this.qyg = r[0])
             }
         }
     }
@@ -171,7 +171,7 @@ class SpringManorAlbumView extends UiViewBase_1.UiViewBase {
     }
     Xyg(i) {
         var t, e;
-        this.Gyg.has(this.qyg) && (t = this.Gyg.get(this.qyg), i && t?.sort(this.Rbe), 0 < this.FHg && (e = t?.findIndex(t => t.ConfigId === this.FHg) ?? 0, this.Oyg = 0 <= e ? e : 0, this.FHg = 0), t) && this.Byg?.RefreshByData(t, () => {
+        this.Gyg.has(this.qyg) && (t = this.Gyg.get(this.qyg), i && t?.sort(this.Rbe), 0 < this.mjg && (e = t?.findIndex(t => t.ConfigId === this.mjg) ?? 0, this.Oyg = 0 <= e ? e : 0, this.mjg = 0), t) && this.Byg?.RefreshByData(t, () => {
             var t;
             this.Byg?.SelectGridProxy(this.Oyg), i && (this.Xva?.Play("Start"), t = this.Byg?.GetScrollItemByIndex(this.Oyg)) && (this.c01?.ScrollTo(t.GetRootItem(), !0), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t.GetRootItem(), !0))
         }, !0)
@@ -191,7 +191,7 @@ class SpringManorAlbumView extends UiViewBase_1.UiViewBase {
     Qyg(t) {
         this.Ybg = void 0;
         let i = t.State;
-        1 === t.State && this.lXg(t.ConfigId) && (i = 0), this.LtC(t.ConfigId, t.State), 0 === this.qyg ? this.Zbg(t, i) : this.eRg(t, i)
+        1 === t.State && this.QXg(t.ConfigId) && (i = 0), this.YtC(t.ConfigId, t.State), 0 === this.qyg ? this.Zbg(t, i) : this.eRg(t, i)
     }
     eRg(t, i) {
         var e = 0 === i,
@@ -204,7 +204,7 @@ class SpringManorAlbumView extends UiViewBase_1.UiViewBase {
             t = (this.GetButton(8)?.RootUIComp?.SetUIActive(!i), this.GetItem(6)?.SetUIActive(!0), this.GetTexture(9)?.SetUIActive(!i), ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(t.ConfigId));
         t && (e = i && !StringUtils_1.StringUtils.IsBlank(t.IllustrationPath), this.GetTexture(7)?.SetUIActive(e), r = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? t.PohtoPath : t.GirlPohtoPath, this.Ybg = i ? void 0 : r, e && this.SetTextureByPath(t.IllustrationPath, this.GetTexture(7)), this.SetTextureByPath(i ? this.Jbg : r, this.GetTexture(9)), this.SetTextureByPath(this.Jbg, this.GetTexture(17)))
     }
-    LtC(t, i) {
+    YtC(t, i) {
         var e = 0 === i,
             r = 1 === i,
             s = 2 === i,
@@ -216,7 +216,7 @@ class SpringManorAlbumView extends UiViewBase_1.UiViewBase {
         i = t && 0 < t.length;
         this.s4e?.SetActive(i), i && this.s4e?.RefreshByData(t)
     }
-    lXg(t) {
+    QXg(t) {
         var i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SpringManorBrochureUnlockSequencePlayed);
         return !i || !i.has(t)
     }

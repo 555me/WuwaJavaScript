@@ -7,6 +7,7 @@ const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     ItemGridBase_1 = require("../ItemGridBase/ItemGridBase"),
+    MediumItemGridAddLevelComponent_1 = require("./MediumItemGridComponent/MediumItemGridAddLevelComponent"),
     MediumItemGridBranchUpgradeComponent_1 = require("./MediumItemGridComponent/MediumItemGridBranchUpgradeComponent"),
     MediumItemGridBuffIconComponent_1 = require("./MediumItemGridComponent/MediumItemGridBuffIconComponent"),
     MediumItemGridChangeAbleComponent_1 = require("./MediumItemGridComponent/MediumItemGridChangeAbleComponent"),
@@ -43,6 +44,7 @@ const UE = require("ue"),
     MediumItemGridRoleDevTagComponent_1 = require("./MediumItemGridComponent/MediumItemGridRoleDevTagComponent"),
     MediumItemGridRoleHeadComponent_1 = require("./MediumItemGridComponent/MediumItemGridRoleHeadComponent"),
     MediumItemGridRoleRightBottomTag_1 = require("./MediumItemGridComponent/MediumItemGridRoleRightBottomTag"),
+    MediumItemGridRoleSkillBranchComponent_1 = require("./MediumItemGridComponent/MediumItemGridRoleSkillBranchComponent"),
     MediumItemGridSkinComponent_1 = require("./MediumItemGridComponent/MediumItemGridSkinComponent"),
     MediumItemGridSortHighlightIndexComponent_1 = require("./MediumItemGridComponent/MediumItemGridSortHighlightIndexComponent"),
     MediumItemGridSortIndexComponent_1 = require("./MediumItemGridComponent/MediumItemGridSortIndexComponent"),
@@ -145,14 +147,14 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
             q = e.ComposeIconTag,
             U = e.ChangeAble,
             k = e.IsUpGrade,
-            y = e.TagPathList,
-            D = e.SubIconPath,
-            B = e.RightTopValue,
+            B = e.TagPathList,
+            y = e.SubIconPath,
+            D = e.RightTopValue,
             f = 3 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.ItemConfigId),
             V = e.IsBranchUpgrade,
             b = e.IsRecommendVisible,
-            P = e.WarningPanelInfo;
-        this.SetStartLevel(i), this.SetBuffSprite(m), this.SetLevelAndLock(r, n, s, f, d), this.SetRecommendVisible(b), this.SetItemPrice(e.ItemPrice), this.SetCoolDown(u, h), this.SetIsProhibit(p), this.SetReduceButton(I), this.SetGreenSelected(a), this.SetWarningIcon(C), this.SetCheckTickVisible(M), this.SetTimeFlagVisible(G), this.SetReceivedFlagVisible(l), this.SetRoleHead(_), this.SetSortIndex(g), this.SetIsDisable(S), this.SetRogueFinish(e.IsRogueFinish), this.SetIsMainVision(v), e.IsNewOverRedDot ? (this.SetNewVisible(t), this.SetRedDotVisible(!t && o)) : (this.SetRedDotVisible(o), this.SetNewVisible(!o && t)), this.SetVisionFetterGroup(c), this.SetVisionRoleHead(R), this.SetComposeIcon(q), this.SetComposeChangeAble(U), this.SetDangoRoleHead(T), this.SetUpGradeVisible(k), this.SetTagsInfo(y), this.SetSubIconPath(D), this.SetRightTopValueInfo(B), this.SetIsBranchUpgrade(V), this.SetWarningPanelInfo(P), this.ApplyPropBaseDisplay(e)
+            A = e.WarningPanelInfo;
+        this.SetStartLevel(i), this.SetBuffSprite(m), this.SetLevelAndLock(r, n, s, f, d), this.SetRecommendVisible(b), this.SetItemPrice(e.ItemPrice), this.SetCoolDown(u, h), this.SetIsProhibit(p), this.SetReduceButton(I), this.SetGreenSelected(a), this.SetWarningIcon(C), this.SetCheckTickVisible(M), this.SetTimeFlagVisible(G), this.SetReceivedFlagVisible(l), this.SetRoleHead(_), this.SetSortIndex(g), this.SetIsDisable(S), this.SetRogueFinish(e.IsRogueFinish), this.SetIsMainVision(v), e.IsNewOverRedDot ? (this.SetNewVisible(t), this.SetRedDotVisible(!t && o)) : (this.SetRedDotVisible(o), this.SetNewVisible(!o && t)), this.SetVisionFetterGroup(c), this.SetVisionRoleHead(R), this.SetComposeIcon(q), this.SetComposeChangeAble(U), this.SetDangoRoleHead(T), this.SetUpGradeVisible(k), this.SetTagsInfo(B), this.SetSubIconPath(y), this.SetRightTopValueInfo(D), this.SetIsBranchUpgrade(V), this.SetWarningPanelInfo(A), this.ApplyPropBaseDisplay(e)
     }
     cwt(e) {
         var i = e.StarLevel,
@@ -184,7 +186,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
         e.IsTrialRoleVisible && (t = {
             IsTrialRole: e.IsTrialRoleVisible ?? !1,
             TrialRoleId: e.ItemConfigId ?? 0
-        }), this.SetTrialRoleRightBottomTagVisible(t), this.SetLevelAndLock(e.Level, e.IsShowLock, e.IsLevelTextUseChangeColor), this.SetNewVisible(e.IsNewVisible), this.fwt(e.ShowCostData), this.SetHalfAreaInfo(e.HalfAreaInfo), this.SetWeeklyRogueTag(e.IsShowWeeklyRogueTag), this.SetLevelAndStar(e.LvAndStar), this.SetRoleDevTag(e.RoleDevTag), this.SetRoleDevelopTagMark(e.IsRoleDevelopTagMark), this.ApplyCharacterBaseDisplay(e)
+        }), this.SetTrialRoleRightBottomTagVisible(t), this.SetLevelAndLock(e.Level, e.IsShowLock, e.IsLevelTextUseChangeColor), this.SetNewVisible(e.IsNewVisible), this.fwt(e.ShowCostData), this.SetHalfAreaInfo(e.HalfAreaInfo), this.SetWeeklyRogueTag(e.IsShowWeeklyRogueTag), this.SetLevelAndStar(e.LvAndStar), this.SetRoleDevTag(e.RoleDevTag), this.SetRoleDevelopTagMark(e.IsRoleDevelopTagMark), this.SetAddLevel(e.AddLevel), this.SetRoleSkillBranch(e.SkillBranchIndex), this.ApplyCharacterBaseDisplay(e)
     }
     Qzd(e) {
         this.ApplyForecastCharacterBaseDisplay(e)
@@ -384,7 +386,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
             n = e.SpriteIconPath,
             d = (this.Data = e.Data, this.GetTexture(1)),
             r = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(e.ItemConfigId),
-            d = (e.IsIconHide ? d?.SetUIActive(!1) : e.IconPath ? (this.SetTextureByPath(e.IconPath, d), d?.SetUIActive(!0)) : 13 === r ? this.eV1(i) : 21 === r ? this.aCg(i) : this.UTt(i), 10 === r && this.SetSkinIcon(i), this.SetIconSprite(n), this.g8g(e), !StringUtils_1.StringUtils.IsEmpty(t) || !StringUtils_1.StringUtils.IsEmpty(m));
+            d = (e.IsIconHide ? d?.SetUIActive(!1) : e.IconPath ? (this.SetTextureByPath(e.IconPath, d), d?.SetUIActive(!0)) : 13 === r ? this.eV1(i) : 21 === r ? this.aCg(i) : this.UTt(i), 10 !== r && 28 !== r || this.SetSkinIcon(i), this.SetIconSprite(n), this.D6g(e), !StringUtils_1.StringUtils.IsEmpty(t) || !StringUtils_1.StringUtils.IsEmpty(m));
         this.SetBottomTextVisible(d), d && (this.SetBottomTextId(t, o), this.SetBottomText(m)), this.SetExtendToggleEnable(!0), this.Cwt(!0)
     }
     ApplyPhantomBaseDisplay(e) {
@@ -430,7 +432,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
         var i = this.GetTexture(1);
         void 0 === e ? i.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(e), this.SetTextureByPath(e, i), i.SetUIActive(!0))
     }
-    g8g(e) {
+    D6g(e) {
         var i = e.ItemConfigId,
             t = e.IsQualityHidden,
             m = e.QualityId,
@@ -531,6 +533,12 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
     }
     SetRoleDevelopTagMark(e) {
         this.RefreshComponent(MediumItemGridRoleDevelopTagMarkComponent_1.MediumItemGridRoleDevelopTagMarkComponent, e, e)
+    }
+    SetRoleSkillBranch(e) {
+        this.RefreshComponent(MediumItemGridRoleSkillBranchComponent_1.MediumItemGridRoleSkillBranchComponent, void 0 !== e, e)
+    }
+    SetAddLevel(e) {
+        this.RefreshComponent(MediumItemGridAddLevelComponent_1.MediumItemGridAddLevelComponent, void 0 !== e, e)
     }
     SetWarningTips(e) {
         this.RefreshComponent(MediumItemGridWarningTipsComponent_1.MediumItemGridWarningTipsComponent, e, e)

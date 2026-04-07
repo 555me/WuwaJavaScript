@@ -23,7 +23,7 @@ class TsDecoratorBlackboardIntCompare extends UE.BTDecorator_BlueprintBase {
         if (!t) return !1;
         this.InitTsVariables();
         let s = void 0;
-        e = t.Entity.GetComponent(81);
+        e = t.Entity.GetComponent(83);
         switch (s = (s = void 0 === (s = e ? e.StateMachineGroup?.GetCustomBlackboard(this.TsBlackboardKey) : s) ? ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(t.Entity.Id, this.TsBlackboardKey) : s) || 0, this.TsOperation) {
             case 0:
                 return s === this.TsCompareValue;

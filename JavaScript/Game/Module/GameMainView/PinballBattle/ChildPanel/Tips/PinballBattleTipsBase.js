@@ -1,0 +1,51 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.PinballBattleTipsBase = void 0;
+const TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem"),
+    ModelManager_1 = require("../../../../../../Game/Manager/ModelManager"),
+    EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
+    UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase"),
+    UiManager_1 = require("../../../../../Ui/UiManager"),
+    PinballDefine_1 = require("../../../../Activity/ActivityContent/Pinball/PinballDefine");
+class PinballBattleTipsBase extends UiViewBase_1.UiViewBase {
+    constructor() {
+        super(...arguments), this.mwC = void 0, this.tEt = PinballDefine_1.PINBALL_DEFAULT_TIPS_DURATION, this.PNo = void 0, this.ZCr = !1, this.FQe = e => {
+            "PinballBattlePauseView" === e && this.mwC && !this.mwC.IsPause() && this.mwC.Pause()
+        }, this.$Ge = e => {
+            "PinballBattlePauseView" === e && this.mwC && this.mwC.IsPause() && this.mwC.Resume()
+        }
+    }
+    OnStart() {
+        this.erp();
+        var e = this.OpenParam,
+            i = ModelManager_1.ModelManager.PinballModel?.GetBattleCenterRootItem();
+        i && this.SetParentUiItem(i), this.PNo = e.CloseCallback, this.ZCr = e.AddMask ?? !1, this.ZCr && this.sop(!0), this.tEt = e.CloseTime ?? PinballDefine_1.PINBALL_DEFAULT_TIPS_DURATION
+    }
+    OnBeforeDestroy() {
+        this.trp(), this.PNo?.(), this.ZCr && this.sop(!1)
+    }
+    erp() {
+        this.mwC || (this.mwC = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            this.CloseMe(), this.mwC = void 0
+        }, this.tEt))
+    }
+    trp() {
+        this.mwC && (TimerSystem_1.GameplayTimerSystem.Remove(this.mwC), this.mwC = void 0)
+    }
+    ResetCloseTimer() {
+        this.trp(), this.erp()
+    }
+    sop(e) {
+        UiManager_1.UiManager.GetViewByName("CommonGameMainView")?.SetMaskItemActive(e)
+    }
+    OnAddEventListener() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge)
+    }
+    OnRemoveEventListener() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge)
+    }
+}
+exports.PinballBattleTipsBase = PinballBattleTipsBase;
+//# sourceMappingURL=PinballBattleTipsBase.js.map

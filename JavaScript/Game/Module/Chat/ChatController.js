@@ -32,18 +32,18 @@ class ChatController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSelectChatFriend, this.LEt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterTeam, this.Cze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveTeam, this.vze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOnlineWorld, this.pze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveFriend, this.DEt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResetModuleByResetToBattleView, this.REt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetFriendInitData, this.UEt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWorldTeamPlayerInfoChanged, this.AEt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestAddMutePlayer, this.Lbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestRemoveMutePlayer, this.Pbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestChatOption, this.Abf)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(16040, this.PEt), Net_1.Net.Register(25167, this.xEt), Net_1.Net.Register(20310, this.wEt), Net_1.Net.Register(29189, this.BEt), Net_1.Net.Register(29706, this.bEt), Net_1.Net.Register(18606, this.qEt), Net_1.Net.Register(27179, this.Dhl)
+        Net_1.Net.Register(28773, this.PEt), Net_1.Net.Register(23107, this.xEt), Net_1.Net.Register(26226, this.wEt), Net_1.Net.Register(19033, this.BEt), Net_1.Net.Register(28768, this.bEt), Net_1.Net.Register(24352, this.qEt), Net_1.Net.Register(29940, this.Dhl)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16040), Net_1.Net.UnRegister(25167), Net_1.Net.UnRegister(20310), Net_1.Net.UnRegister(29189), Net_1.Net.UnRegister(29706), Net_1.Net.UnRegister(18606), Net_1.Net.UnRegister(27179)
+        Net_1.Net.UnRegister(28773), Net_1.Net.UnRegister(23107), Net_1.Net.UnRegister(26226), Net_1.Net.UnRegister(19033), Net_1.Net.UnRegister(28768), Net_1.Net.UnRegister(24352), Net_1.Net.UnRegister(29940)
     }
     static PrivateChatRequest(l, t, a) {
         PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetCommunicationRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId(), e => {
-            1 === e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限")) : (a || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "PrivateChatRequest 私聊对象玩家Id不存在", ["targetPlayerId", a]), (e = new Protocol_1.Aki.Protocol.$zn).p8n = l, e.P8n = t, e.B8n = a, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatRequest 客户端请求私聊聊天", ["request", e]), Net_1.Net.Call(22172, Protocol_1.Aki.Protocol.$zn.create(e), e => {
+            1 === e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限")) : (a || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "PrivateChatRequest 私聊对象玩家Id不存在", ["targetPlayerId", a]), (e = new Protocol_1.Aki.Protocol.$zn).p8n = l, e.P8n = t, e.B8n = a, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatRequest 客户端请求私聊聊天", ["request", e]), Net_1.Net.Call(15995, Protocol_1.Aki.Protocol.$zn.create(e), e => {
                 var t, a, o, r, n = ModelManager_1.ModelManager.ChatModel,
                     i = e.B8n,
                     _ = e.Q4n;
-                _ !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(_, 23580) : (_ = e.O8n, t = e.ALs, a = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), o = TimeUtil_1.TimeUtil.GetServerTime(), r = (i = n.GetPrivateChatRoom(i)).GetLastTimeStamp(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatResponse 私聊聊天服务端回应", ["response", e]), n.AddChatContent(i, _, a, t, l, Protocol_1.Aki.Protocol.GFs.Proto_None, !1, o, r), (e = ModelManager_1.ModelManager.FriendModel?.GetFriendById(a)) && n.RefreshChatPlayerData(a, e.PlayerHeadPhoto, e.PlayerName, e.PlayerTitleId, e.PlayerTitleStarLevel), ChatController.PrivateChatOperateRequest(Protocol_1.Aki.Protocol.xFs.Proto_ReadMsg, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRowData, !1))
+                _ !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(_, 23837) : (_ = e.O8n, t = e.ALs, a = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), o = TimeUtil_1.TimeUtil.GetServerTime(), r = (i = n.GetPrivateChatRoom(i)).GetLastTimeStamp(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatResponse 私聊聊天服务端回应", ["response", e]), n.AddChatContent(i, _, a, t, l, Protocol_1.Aki.Protocol.GFs.Proto_None, !1, o, r), (e = ModelManager_1.ModelManager.FriendModel?.GetFriendById(a)) && n.RefreshChatPlayerData(a, e.PlayerHeadPhoto, e.PlayerName, e.PlayerTitleId, e.PlayerTitleStarLevel), ChatController.PrivateChatOperateRequest(Protocol_1.Aki.Protocol.xFs.Proto_ReadMsg, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRowData, !1))
             }))
         })
     }
@@ -52,8 +52,8 @@ class ChatController extends UiControllerBase_1.UiControllerBase {
     }
     static ChannelChatRequest(t, a, o) {
         PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetCommunicationRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId(), e => {
-            1 === e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限")) : ((e = new Protocol_1.Aki.Protocol.iZn).w8n = Protocol_1.Aki.Protocol.bFs.Proto_Team, e.b8n = o, e.p8n = t, e.P8n = a, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChannelChatRequest 客户端请求队伍聊天", ["request", e]), Net_1.Net.Call(26586, Protocol_1.Aki.Protocol.iZn.create(e), e => {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20598) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChannelChatRequest 队伍聊天服务端回应", ["response", e])
+            1 === e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限")) : ((e = new Protocol_1.Aki.Protocol.iZn).w8n = Protocol_1.Aki.Protocol.bFs.Proto_Team, e.b8n = o, e.p8n = t, e.P8n = a, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChannelChatRequest 客户端请求队伍聊天", ["request", e]), Net_1.Net.Call(26143, Protocol_1.Aki.Protocol.iZn.create(e), e => {
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20907) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChannelChatRequest 队伍聊天服务端回应", ["response", e])
             }))
         })
     }
@@ -71,7 +71,7 @@ class ChatController extends UiControllerBase_1.UiControllerBase {
     }
     static PrivateChatHistoryRequest(o) {
         PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetCommunicationRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId(), e => {
-            1 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatHistoryRequest 通信受限") : ((e = new Protocol_1.Aki.Protocol.Wzn).B8n = o, this.IsInRequestHistory = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatHistoryRequest 客户端请求最近的私聊记录", ["request", e]), Net_1.Net.Call(26048, Protocol_1.Aki.Protocol.Wzn.create(e), e => {
+            1 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatHistoryRequest 通信受限") : ((e = new Protocol_1.Aki.Protocol.Wzn).B8n = o, this.IsInRequestHistory = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatHistoryRequest 客户端请求最近的私聊记录", ["request", e]), Net_1.Net.Call(25598, Protocol_1.Aki.Protocol.Wzn.create(e), e => {
                 var t, a;
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatHistoryResponse 私聊聊天历史服务端回应", ["response", e]), e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ChatController.IsInRequestHistory = !1, t = ModelManager_1.ModelManager.ChatModel, a = (e = e.R5n).B8n) && (t = t.GetPrivateChatRoom(a)) && (a = e.ULs) && !(a.length <= 0) && this.$za(t, e.ULs, o)
             }))
@@ -122,18 +122,18 @@ class ChatController extends UiControllerBase_1.UiControllerBase {
             o.AddTeamHistoryChatContent(r, e);
             for (const m of e) 5 === a.get(m.KI_) || (i = m.GLs, _ = m.P8n, l = m.p8n, s = m.NLs, C = m.kLs, h = m.OLs, v = m.w8d, g = m.L8d, M = Number(MathUtils_1.MathUtils.LongToBigInt(m.FLs)), o.RefreshChatPlayerData(i, h, C, v, g), s === Protocol_1.Aki.Protocol.GFs.Proto_None && o.AddChatRowData(i, _, l, !0, n, M, 0, C, h));
             o.SortChatRowData(), o.ClampChatRowDataListLength();
-            for (const d of o.GetChatRowDataList()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]ChannelChatHistoryNotify---打印最终聊天数据", ["Content", d.Content], ["TimeStamp", d.TimeStamp], ["IsOfflineMassage", d.IsOfflineMassage]);
+            for (const c of o.GetChatRowDataList()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]ChannelChatHistoryNotify---打印最终聊天数据", ["Content", c.Content], ["TimeStamp", c.TimeStamp], ["IsOfflineMassage", c.IsOfflineMassage]);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRowData, !0)
         }
     }
     static ChatMutePlayerRequest(e, t) {
         var a = new Protocol_1.Aki.Protocol.Jzn;
-        a.B8n = e, a.q8n = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChatMutePlayerRequest 客户端请求屏蔽", ["request", a]), Net_1.Net.Call(16929, Protocol_1.Aki.Protocol.Jzn.create(a), this.NEt), t ? (ModelManager_1.ModelManager.ChatModel.AddMutePlayer(e), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncAddMutePlayer, e)) : (ModelManager_1.ModelManager.ChatModel.RemoveMutePlayer(e), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncRemoveMutePlayer, e))
+        a.B8n = e, a.q8n = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChatMutePlayerRequest 客户端请求屏蔽", ["request", a]), Net_1.Net.Call(29613, Protocol_1.Aki.Protocol.Jzn.create(a), this.NEt), t ? (ModelManager_1.ModelManager.ChatModel.AddMutePlayer(e), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncAddMutePlayer, e)) : (ModelManager_1.ModelManager.ChatModel.RemoveMutePlayer(e), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncRemoveMutePlayer, e))
     }
     static ChatReportPush(e) {}
     static PrivateChatOperateRequest(e, t) {
         var a = new Protocol_1.Aki.Protocol.Zzn;
-        a.Q5n = e, a.G8n = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatOperateRequest 客户端请求聊天操作", ["request", a]), Net_1.Net.Call(18777, Protocol_1.Aki.Protocol.Zzn.create(a), this.OEt), e === Protocol_1.Aki.Protocol.xFs.Proto_CloseChat && ModelManager_1.ModelManager.ChatModel.ClosePrivateChatRoom(t)
+        a.Q5n = e, a.G8n = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatOperateRequest 客户端请求聊天操作", ["request", a]), Net_1.Net.Call(22965, Protocol_1.Aki.Protocol.Zzn.create(a), this.OEt), e === Protocol_1.Aki.Protocol.xFs.Proto_CloseChat && ModelManager_1.ModelManager.ChatModel.ClosePrivateChatRoom(t)
     }
     static OpenFriendChat(e) {
         ModelManager_1.ModelManager.ChatModel.SelectedPrivateChatFriend(e), UiManager_1.UiManager.OpenView("ChatView")
@@ -144,7 +144,7 @@ class ChatController extends UiControllerBase_1.UiControllerBase {
     }
     static S5a() {
         var e = new Protocol_1.Aki.Protocol.Xzn;
-        Net_1.Net.Call(15578, e, e => {
+        Net_1.Net.Call(17367, e, e => {
             e.XI_ || this.M5a && TimerSystem_1.GameplayTimerSystem.Has(this.M5a) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatDataResponse 服务端加载聊天数据失败，等待一段时间后重新请求", ["DelayTime", ChatDefine_1.DELAY_PRIVATE_CHAT_DATA_REQUEST_TIME]), this.M5a = TimerSystem_1.GameplayTimerSystem.Delay(this.E5a, ChatDefine_1.DELAY_PRIVATE_CHAT_DATA_REQUEST_TIME))
         })
     }
@@ -204,9 +204,10 @@ exports.ChatController = ChatController, (_a = ChatController).IsInRequestHistor
         for (const a of e) t.RemoveMutePlayer(a)
     }
 }, ChatController.qEt = e => {
-    var t = MathUtils_1.MathUtils.LongToBigInt(e.xSs),
-        t = TimeUtil_1.TimeUtil.GetCountDownData(Number(t) - TimeUtil_1.TimeUtil.GetServerTime());
-    ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("BanChatText" + e.bSs, t.CountDownText)
+    var t, a = MathUtils_1.MathUtils.LongToBigInt(e.xSs),
+        a = Number(a) - TimeUtil_1.TimeUtil.GetServerTime(),
+        e = e.bSs;
+    e === Protocol_1.Aki.Protocol.bSs.Proto_Foreign ? (t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat8(a), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_BanChatTextTime_Text", t)) : (t = TimeUtil_1.TimeUtil.GetCountDownData(a), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("BanChatText" + e, t.CountDownText))
 }, ChatController.Dhl = e => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateMessageNotify 私聊聊天服务端通知删除信息", ["notify", e]);
     for (const t of e.W5n) ModelManager_1.ModelManager.ChatModel.DeletePrivateChat(t), ModelManager_1.ModelManager.ChatModel.GetPrivateChatRoom(t)?.Close(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClosePrivateChatRoom, t);

@@ -19,6 +19,12 @@ class VideoSound {
     get EventPath() {
         return this.eventpath()
     }
+    get StartMoment() {
+        return this.startmoment()
+    }
+    get EndMoment() {
+        return this.endmoment()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -42,6 +48,14 @@ class VideoSound {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    startmoment() {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readFloat32(this.z7 + t) : 0
+    }
+    endmoment() {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readFloat32(this.z7 + t) : -1
     }
 }
 exports.VideoSound = VideoSound;

@@ -37,7 +37,7 @@ const UE = require("ue"),
     EXHIBIT_ACTOR_REFERENCE_KEY = "Model";
 let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExhibitComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.CreatureDataComp = void 0, this.StateComponent = void 0, this.ExhibitData = void 0, this.olg = void 0, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.BDg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.CharRenderingComponent = void 0, this.SkeletonComponentList = [], this.Vwg = !1, this.nBr = 0, this.hwe = Rotator_1.Rotator.Create(), this.tat = StringUtils_1.EMPTY_STRING, this.j$o = Transform_1.Transform.Create(), this.v2g = 0, this.wAm = () => {
+        super(...arguments), this.ActorComp = void 0, this.CreatureDataComp = void 0, this.StateComponent = void 0, this.ExhibitData = void 0, this.olg = void 0, this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.qpd = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID, this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.BDg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue, this.CharRenderingComponent = void 0, this.SkeletonComponentList = [], this.Uwg = !1, this.nBr = 0, this.hwe = Rotator_1.Rotator.Create(), this.tat = StringUtils_1.EMPTY_STRING, this.j$o = Transform_1.Transform.Create(), this.v2g = 0, this.wAm = () => {
             this.slg()
         }
     }
@@ -46,7 +46,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return this.ExhibitData = e, this.ExhibitData || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent ExhibitData is undefined"), !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(215), this.CreatureDataComp = this.Entity.GetComponent(0), this.StateComponent = this.Entity.GetComponent(144), !0
+        return this.ActorComp = this.Entity.GetComponent(217), this.CreatureDataComp = this.Entity.GetComponent(0), this.StateComponent = this.Entity.GetComponent(146), !0
     }
     OnActivate() {
         EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.wAm)
@@ -56,7 +56,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         i ? (void 0 !== (e = this.ExhibitData.ExhibitConfig.ActiveEffect) && (this.tat = e.Path, t = Vector_1.Vector.Create(e.Offset.X ?? 0, e.Offset.Y ?? 0, e.Offset.Z ?? 0), this.j$o.SetLocation(this.ActorComp.Owner.D_K2_GetActorLocation()), this.j$o.GetLocation().Addition(t, this.j$o.GetLocation()), this.j$o.SetScale3D(Vector_1.Vector.Create(e.Scale, e.Scale, e.Scale))), i.SetActorTickEnabled(!0), i.PrimaryActorTick.bCanEverTick = !0, this.olg = i, this.CreatureDataComp.ExhibitionItemId <= 0 ? this.HideSkeletalMeshComponent() : this.RefreshSkeletalMeshComponent(this.CreatureDataComp.ExhibitionItemId, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent exhibitActor is undefined")
     }
     OnTick(e) {
-        this.olg && this.Vwg && 0 !== this.nBr && (e = this.nBr * e, this.hwe.Yaw = e, this.olg.K2_AddActorLocalRotation(this.hwe.ToUeRotator(), !1, void 0, !1))
+        this.olg && this.Uwg && 0 !== this.nBr && (e = this.nBr * e, this.hwe.Yaw = e, this.olg.K2_AddActorLocalRotation(this.hwe.ToUeRotator(), !1, void 0, !1))
     }
     OnDeactivate() {
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.wAm)
@@ -71,7 +71,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         !this.ExhibitData || this.CreatureDataComp.ExhibitionItemId === e && !t || (this.CharRenderingComponent || (this.CharRenderingComponent = this.Rwr()), this.CreatureDataComp.ExhibitionItemId = e, this.y2g(), "Weapon" === this.ExhibitData.ExhibitConfig.Type ? this.alg(e) : "Phantom" === this.ExhibitData.ExhibitConfig.Type && (this.hlg(e), this.SetExhibitShowEffect(!0)))
     }
     HideSkeletalMeshComponent() {
-        if ("Phantom" === this.ExhibitData.ExhibitConfig.Type && this.SetExhibitShowEffect(!1), this.CreatureDataComp.ExhibitionItemId = 0, this.Vwg = !1, this.Zht(), this.ulg(), 0 !== this.SkeletonComponentList.length)
+        if ("Phantom" === this.ExhibitData.ExhibitConfig.Type && this.SetExhibitShowEffect(!1), this.CreatureDataComp.ExhibitionItemId = 0, this.Uwg = !1, this.Zht(), this.ulg(), 0 !== this.SkeletonComponentList.length)
             for (const e of this.SkeletonComponentList) e.SetHiddenInGame(!0)
     }
     Rwr() {
@@ -79,7 +79,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return e.Init(3), e.SetComponentTickEnabled(!0), Info_1.Info.IsPlayInEditor && UE.LGUIBPLibrary.AddInstanceComponent(this.olg, e), e
     }
     alg(t) {
-        this.Vwg = !1;
+        this.Uwg = !1;
         var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t);
         let i = [],
             o = [];
@@ -117,7 +117,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
             if (o.length !== this.SkeletonComponentList.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "WeaponLoadComplete transformList length not equal SkeletonComponentList length", ["itemId", e]);
             else {
                 for (var [s, n] of this.SkeletonComponentList.entries()) n.K2_SetRelativeTransform(o[s].ToUeTransformOld(), !1, void 0, !1), n.SetAnimationMode(1), t.length > s && n.PlayAnimation(t[s], !0);
-                this.Vwg = !0, this.nBr = i.RotateTime ? MathCommon_1.MathCommon.RoundAngle / i.RotateTime : 0
+                this.Uwg = !0, this.nBr = i.RotateTime ? MathCommon_1.MathCommon.RoundAngle / i.RotateTime : 0
             }
         }
     }
@@ -214,5 +214,5 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return this.CreatureDataComp.ExhibitionItemId
     }
 };
-SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(346)], SceneItemExhibitComponent), exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
+SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(350)], SceneItemExhibitComponent), exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
 //# sourceMappingURL=SceneItemExhibitComponent.js.map

@@ -16,10 +16,10 @@ const UE = require("ue"),
     WheelTowerSeasonTaskItem_1 = require("../Component/SeasonReward/WheelTowerSeasonTaskItem");
 class WheelTowerSeasonRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.lqe = void 0, this.K_C = void 0, this.Xmf = void 0, this.laC = void 0, this.Y5c = 0, this.VOe = () => {
+        super(...arguments), this.CNe = void 0, this.lqe = void 0, this.lcC = void 0, this.Xmf = void 0, this.OaC = void 0, this.Y5c = 0, this.VOe = () => {
             var e = new WheelTowerSeasonTaskItem_1.WheelTowerSeasonTaskItem;
             return e.OnClickToGet = this.qim, e
-        }, this.AfC = () => {
+        }, this.uvC = () => {
             this.UiViewSequence.StopSequenceByKey("Switch"), this.UiViewSequence.PlaySequence("Switch")
         }, this.qim = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestSeasonTaskReceive().then(() => {
@@ -47,7 +47,7 @@ class WheelTowerSeasonRewardView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.CNe = ModelManager_1.ModelManager.WheelTowerModel.ActivityData, this.Y5c = this.CNe.GetCurrentSeasonId(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.K_C = new WheelTowerSeasonRewardInfoPanel_1.WheelTowerSeasonRewardInfoPanel, this.Xmf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), this.GetItem(4).GetOwner(), this.VOe), this.laC = new WheelTowerSeasonScoreProgressItem_1.WheelTowerSeasonScoreProgressItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.K_C.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.laC.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]), this.lqe.SetCloseCallBack(this.I5t), this.K_C.PlaySwitchTween = this.AfC, this.laC.OnClickToGet = this.mx_, ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.RecordReadSeasonReward(), await ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestSeasonTaskProgress(), this.nOe()
+        this.CNe = ModelManager_1.ModelManager.WheelTowerModel.ActivityData, this.Y5c = this.CNe.GetCurrentSeasonId(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lcC = new WheelTowerSeasonRewardInfoPanel_1.WheelTowerSeasonRewardInfoPanel, this.Xmf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), this.GetItem(4).GetOwner(), this.VOe), this.OaC = new WheelTowerSeasonScoreProgressItem_1.WheelTowerSeasonScoreProgressItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lcC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.OaC.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]), this.lqe.SetCloseCallBack(this.I5t), this.lcC.PlaySwitchTween = this.uvC, this.OaC.OnClickToGet = this.mx_, ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.RecordReadSeasonReward(), await ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestSeasonTaskProgress(), this.nOe()
     }
     OnTick(e) {
         var i = this.CNe.GetSeasonTaskList();
@@ -56,7 +56,7 @@ class WheelTowerSeasonRewardView extends UiTickViewBase_1.UiTickViewBase {
             for (let e = this.Xmf.Iei; e < r; e++) this.Xmf.UnsafeGetGridProxy(e)?.OnTick()
         }
     }
-    Q_C() {
+    _cC() {
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("NewTowerScoreItem") ?? 0,
             i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e),
             r = [];
@@ -65,7 +65,8 @@ class WheelTowerSeasonRewardView extends UiTickViewBase_1.UiTickViewBase {
                 Score: o.Score,
                 CurScore: i,
                 IsReceived: this.CNe.IsSeasonScoreRewardReceived(o.Id),
-                DropId: o.DropId
+                DropId: o.DropId,
+                MotorPreviewId: o.MotorPreviewId
             };
             r.push(t)
         }
@@ -79,8 +80,8 @@ class WheelTowerSeasonRewardView extends UiTickViewBase_1.UiTickViewBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_SeasonReward_EndVersion", e.EndVersionId), this.SetTextureByPath(e.SmallIcon, this.GetTexture(7)), this.SetTextureByPath(e.VersionIcon, this.GetTexture(8))
     }
     A3d() {
-        var e = this.Q_C();
-        this.K_C.RefreshDataList(e)
+        var e = this._cC();
+        this.lcC.RefreshDataList(e)
     }
     Oim() {
         var e = this.CNe.GetSeasonTaskList().sort((e, i) => e.Status !== i.Status ? e.Status - i.Status : e.Id - i.Id);
@@ -89,8 +90,8 @@ class WheelTowerSeasonRewardView extends UiTickViewBase_1.UiTickViewBase {
     dx_() {
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("NewTowerScoreItem") ?? 0,
             e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e),
-            i = this.Q_C();
-        this.laC.Refresh(e, i)
+            i = this._cC();
+        this.OaC.Refresh(e, i)
     }
 }
 exports.WheelTowerSeasonRewardView = WheelTowerSeasonRewardView;

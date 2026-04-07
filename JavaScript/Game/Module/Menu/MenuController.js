@@ -138,7 +138,9 @@ class MenuController extends UiControllerBase_1.UiControllerBase {
         e.i_filter_list = `id:${t}-intense:${n?n[2]:-1}-x:${n?n[0]:-1}-y:${n?n[1]:-1}-SharpenIntensity:${n?n[3]:-1}-Brightness:${n?n[4]:-1}-Contrast:${n?n[5]:-1}-ColorTemperature:${n?n[6]:-1}-Saturation:${n?n[7]:-1}-Bloom:${n?n[8]:-1}-Gamma:${n?n[9]:-1}-ShadowIntensity:${n?n[10]:-1}-NoiseIntensity:${n?n[11]:-1}-Halation:` + (n ? n[12] : -1), e.i_image_mode = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.ImageDisplayMode), e.eyeprotect_mode = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.EyeProtectionMode), 2 === e.eyeprotect_mode && (e.eyeprotect_list = `temp:${GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.EyeProtectionTemp)}-strength:${GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.EyeProtectionStrength)}-brightness:${GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.EyeProtectionBrightness)}-texture:` + GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.EyeProtectionTexture)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "上报设置系统埋点数据[Data Collect Done]"), LogReportController_1.LogReportController.LogReport(e)
     }
     static BeforeViewClose() {
-        GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY, 1)
+        GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY, 1);
+        var e = ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom;
+        GameSettingsManager_1.GameSettingsManager.SetIsUsingQualityPreset(!e)
     }
     static MFe() {
         this.OpenViewFuncMap.set("LogUploadView", this.ewi), this.OpenViewFuncMap.set("CdKeyInputView", this.twi), this.OpenViewFuncMap.set("MobileSwitchInputView", this._Wa), this.OpenViewFuncMap.set("SubPackageDownLoadView", this.UF1), this.OpenViewFuncMap.set("SubPackageDownLoadClearTipsView", this.AFm), this.OpenViewFuncMap.set("FilterSettingView", this.OpenFilterSettingView), this.OpenViewFuncMap.set("EyeProtectView", this.OpenEyeProtectView), this.OpenViewFuncMap.set("VersionCheckView", this.XKd)
@@ -234,7 +236,7 @@ exports.MenuController = MenuController, (_a = MenuController).lWa = (e, t, n) =
 }, MenuController.UF1 = () => {
     UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
 }, MenuController.AFm = () => {
-    UiManager_1.UiManager.OpenView("SubPackageDownLoadClearTipsView")
+    Info_1.Info.IsMobilePlatform() ? UiManager_1.UiManager.OpenView("SubPackageDownLoadMobileClearPopView") : UiManager_1.UiManager.OpenView("SubPackageDownLoadClearTipsView")
 }, MenuController.ita = e => {
     for (var [t, n] of e) 0 === t ? GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.KeyboardLockEnemyMode, n, 1) : 1 === t && GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.GamepadLockEnemyMode, n, 1)
 }, MenuController.OpenFilterSettingView = () => {

@@ -525,6 +525,10 @@ class PlotAssetManager {
         var s = this.Sy1.get(t);
         return s ? s.Loading() : !!this.IdPendingMap.get(t)
     }
+    IsLoaded(t) {
+        t = this.Sy1.get(t);
+        return !!t && 0 < t.LoadedSet.size && 0 === t.LoadingSet.size
+    }
     GetAsset(t, s, e) {
         if (this.iI1.has(t)) {
             var i = this.iI1.get(t),

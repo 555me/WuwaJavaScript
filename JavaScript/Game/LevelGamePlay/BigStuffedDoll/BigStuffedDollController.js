@@ -23,7 +23,7 @@ class BigStuffedDollController extends ControllerBase_1.ControllerBase {
     }
     static kLe(e) {
         var t, e = EntitySystem_1.EntitySystem.Get(e);
-        e?.Valid && (e = e.GetComponent(18))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(394204955)) && e.SendGameplayEventToActor(t)
+        e?.Valid && (e = e.GetComponent(20))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(394204955)) && e.SendGameplayEventToActor(t)
     }
 }
 exports.BigStuffedDollController = BigStuffedDollController;

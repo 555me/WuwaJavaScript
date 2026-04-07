@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
+    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
@@ -33,7 +34,7 @@ class TowerModel extends ModelBase_1.ModelBase {
         this.YLo(TowerData_1.LOW_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.HIGH_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.VARIATION_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.OVERLOCK_RISK_DIFFICULTY, void 0)
     }
     RefreshTowerInfo(e) {
-        this.TowerBeginTime = e.cps, this.TowerEndTime = e.dps, this.MaxUnlockDifficulty = e.wGs, this.QuickPassId = e.qod, this.CurrentSeason !== e.EGs && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID), this.CurrentSeason = e.EGs, this.FGt(), this.DataSeason = e.yGs, this.RefreshTowerInfoByDifficulty(e.IGs), this.opC()
+        this.TowerBeginTime = e.cps, this.TowerEndTime = e.dps, this.MaxUnlockDifficulty = e.wGs, this.QuickPassId = e.qod, this.CurrentSeason !== e.EGs && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID), this.CurrentSeason = e.EGs, this.FGt(), this.DataSeason = e.yGs, this.RefreshTowerInfoByDifficulty(e.IGs), this.EIC()
     }
     RefreshTowerInfoByFloor(e) {
         for (const t of e) this.JLo(t)
@@ -53,12 +54,12 @@ class TowerModel extends ModelBase_1.ModelBase {
         return this.jLo.get(e)?.StarIndex
     }
     GetAreaStars(e, t, r = !1) {
-        let i = 0;
+        let o = 0;
         if (r)
-            for (var [, o] of this.WLo) o.Difficulties === e && o.Area === t && (i += o.Star);
+            for (var [, i] of this.WLo) i.Difficulties === e && i.Area === t && (o += i.Star);
         else
-            for (var [, a] of this.jLo) a.Difficulties === e && a.Area === t && (i += a.Star);
-        return i
+            for (var [, a] of this.jLo) a.Difficulties === e && a.Area === t && (o += a.Star);
+        return o
     }
     GetDifficultyMaxStars(e, t = !1) {
         let r = void 0;
@@ -95,11 +96,11 @@ class TowerModel extends ModelBase_1.ModelBase {
             for (const n of r) n.IsReceived = t?.includes(n.Index);
         else {
             var r = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerSeason(this.CurrentSeason),
-                i = ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyReward(e, r?.RewardGroup ?? 0),
-                o = i.length,
+                o = ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyReward(e, r?.RewardGroup ?? 0),
+                i = o.length,
                 a = [];
-            for (let e = 0; e < o; e++) {
-                var s = i[e],
+            for (let e = 0; e < i; e++) {
+                var s = o[e],
                     s = new TowerData_1.TowerReward(s.Item1, s.Item2, e);
                 s.IsReceived = t?.includes(e), a.push(s)
             }
@@ -117,16 +118,16 @@ class TowerModel extends ModelBase_1.ModelBase {
             for (const r of t.Formation) this.ReduceRoleFormationCost(r.Q6n, t.Difficulties, t.Cost);
             t.Formation = e.ajn
         } else t = new TowerData_1.TowerFloorInfo(e.hjn, e.rxs, e.ajn, e.AGs, e.zWc), this.jLo.set(e.hjn, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRecordUpdate, e.hjn, t.Difficulties);
-        for (const i of t.Formation) this.ZLo(i.Q6n, t.Difficulties, t.Cost)
+        for (const o of t.Formation) this.ZLo(o.Q6n, t.Difficulties, t.Cost)
     }
     ZLo(e, t, r) {
-        let i = this.RoleDifficultyFormationMap.get(e);
-        var o;
-        i ? (o = i.get(t)) ? (o += r, i.set(t, o)) : i.set(t, r) : (i = new Map).set(t, r), this.RoleDifficultyFormationMap.set(e, i)
+        let o = this.RoleDifficultyFormationMap.get(e);
+        var i;
+        o ? (i = o.get(t)) ? (i += r, o.set(t, i)) : o.set(t, r) : (o = new Map).set(t, r), this.RoleDifficultyFormationMap.set(e, o)
     }
     ReduceRoleFormationCost(e, t, r) {
-        var i, e = this.RoleDifficultyFormationMap.get(e);
-        e && (i = e.get(t)) && e.set(t, i -= r)
+        var o, e = this.RoleDifficultyFormationMap.get(e);
+        e && (o = e.get(t)) && e.set(t, o -= r)
     }
     GetDifficultyProgress(e) {
         e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetDifficultyAllFloor(this.CurrentSeason, e);
@@ -225,8 +226,8 @@ class TowerModel extends ModelBase_1.ModelBase {
         var t = this.GetDifficultyReward(e);
         if (t) {
             var r = this.GetDifficultyMaxStars(e);
-            for (const i of t)
-                if (r >= i.Target && !i.IsReceived) return !0
+            for (const o of t)
+                if (r >= o.Target && !o.IsReceived) return !0
         }
         return !1
     }
@@ -235,8 +236,8 @@ class TowerModel extends ModelBase_1.ModelBase {
             var t = this.GetDifficultyReward(e),
                 r = this.GetDifficultyMaxStars(e);
             if (t)
-                for (const i of t)
-                    if (r >= i.Target && !i.IsReceived) return !0
+                for (const o of t)
+                    if (r >= o.Target && !o.IsReceived) return !0
         }
         return !1
     }
@@ -261,34 +262,34 @@ class TowerModel extends ModelBase_1.ModelBase {
         return t / e.length
     }
     GetOverLockHasShow() {
-        let e = ModelManager_1.ModelManager.ServerStorageModel.Get(5).Get();
+        let e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_TowerOverLockArea).Get();
         return (e = e || LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TowerOverLockArea)) ?? !1
     }
     SetOverLockHasShow() {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(5).Set(!0)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_TowerOverLockArea).Set(!0)
     }
     GetLoopTowerIsClickSeason() {
-        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickSeason, 3), ModelManager_1.ModelManager.ServerStorageModel.Get(3).Get() ?? -1
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickSeason, Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickSeason), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickSeason).Get() ?? -1
     }
     SetLoopTowerIsClickSeason(e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(3).Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickSeason).Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
     }
     GetLoopTowerIsClickShop() {
-        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickShop, 4), ModelManager_1.ModelManager.ServerStorageModel.Get(4).Get() ?? !1
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerIsClickShop, Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickShop), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickShop).Get() ?? !1
     }
     SetLoopTowerIsClickShop(e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(4).Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickShop).Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID)
     }
     GetRewardIdsByDifficulties(e, t) {
         var r = this.GetDifficultyReward(e);
         if (r) {
-            var i = this.GetDifficultyMaxStars(e),
-                o = [];
-            for (const a of r) t ? i >= a.Target && !a.IsReceived && o.push(a.RewardId) : a.IsReceived && o.push(a.RewardId);
-            return o
+            var o = this.GetDifficultyMaxStars(e),
+                i = [];
+            for (const a of r) t ? o >= a.Target && !a.IsReceived && i.push(a.RewardId) : a.IsReceived && i.push(a.RewardId);
+            return i
         }
     }
-    opC() {
+    EIC() {
         ModelManager_1.ModelManager.ActivityModel.GetActivityById(exports.TOWER_LOOP_ACTIVITY_ID)?.RedPointShowState && ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRedAppear(9)
     }
 }

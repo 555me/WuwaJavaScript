@@ -16,7 +16,7 @@ class ActivityPlayerHpHandle {
     Init(i, t, s, e) {
         this.gU = !0, void 0 !== i && (this.LowHpCueId = i), void 0 !== s && (this.HurtCueId = s), void 0 !== t && (this.LowHpPercent = t), void 0 !== e && (this.r1t = e);
         i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
-        i?.Valid && (this.aeu = i.Entity.GetComponent(21))
+        i?.Valid && (this.aeu = i.Entity.GetComponent(23))
     }
     OnPlayerHpChange(i) {
         !this.gU || i.MaxHp <= 0 || (i.Hp < this.zna && i.Hp < i.MaxHp && this.Aem(), this.zna = i.Hp, i.Hp / i.MaxHp <= this.LowHpPercent ? this.Dem() : this.Uem())

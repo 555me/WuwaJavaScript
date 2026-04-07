@@ -25,9 +25,9 @@ const puerts_1 = require("puerts"),
     AutoPilotUtil_1 = require("./AutoPilotUtil");
 class AutoPilotModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.A8m = !1, this.D8m = !1, this.U8m = void 0, this.x8m = void 0, this.Xgf = void 0, this.k8m = 0, this.q8m = 0, this.O8m = -1, this.G8m = 0, this.F8m = 0, this.N8m = 0, this.V8m = 0, this.j8m = 0, this.Ygf = void 0, this.zgf = !1, this.IsDebugMode = !1, this.IsSkipConfirmBoxShow = !0, this.MapIdToCirclePathMap = new Map, this.AutoPilotMovieCameraRowName = "", this.AutoPilotMovieCameraInitialIndex = 0, this.EnterCircleRoadId = 0, this.n8m = {
+        super(...arguments), this.A8m = !1, this.D8m = !1, this.U8m = void 0, this.x8m = void 0, this.Xgf = void 0, this.k8m = 0, this.q8m = 0, this.O8m = -1, this.G8m = 0, this.F8m = 0, this.N8m = 0, this.V8m = 0, this.j8m = 0, this.Ygf = void 0, this.zgf = !1, this.IsDebugMode = !1, this.IsSkipConfirmBoxShow = !0, this.MapIdToCirclePathMap = new Map, this.EnterCircleRoadId = 0, this.n8m = {
             Value: 0
-        }, this.RideShareBtnProgress = 0, this.HideQuickTransferConfirmBox = !1, this.IsAllowExitByMove = !1, this.DebugRoadWayIds = [], this.DebugCircleId = 0, this.LastActorLocation = Vector_1.Vector.Create(), this.SplineMoveComp = void 0, this.IsSummonWaitingEnterVehicle = !1, this.ZZf = 0, this.VehicleEntity = void 0, this.ExitMovieModeWithRideShareQuitPromise = void 0, this.EnterRideSharePromise = void 0, this.HighLightSampleDist = 0, this.AutoPilotRoadWayWidthOffset = 0, this.AutoPilotExitHorizontalDistThreshold = 0, this.AutoPilotExitVerticalDistThreshold = 0, this.RefreshFindPath = () => {
+        }, this.RideShareBtnProgress = 0, this.HideQuickTransferConfirmBox = !1, this.IsAllowExitByMove = !1, this.DebugRoadWayIds = [], this.DebugCircleId = 0, this.LastActorLocation = Vector_1.Vector.Create(), this.SplineMoveComp = void 0, this.IsSummonWaitingEnterVehicle = !1, this.ZZf = 0, this.VehicleEntity = void 0, this.ExitMovieModeWithRideShareQuitPromise = void 0, this.EnterRideSharePromise = void 0, this.HighLightSampleDist = 0, this.AutoPilotRoadWayWidthOffset = 0, this.AutoPilotExitHorizontalDistThreshold = 0, this.AutoPilotExitVerticalDistThreshold = 0, this.MovieModeCameraRowNameArray = [], this.RefreshFindPath = () => {
             if (this.ActorComp) {
                 let t = !1;
                 if (this.x8m || (this.x8m = new AutoPilotFindPathResult_1.AutoPilotFindPathResult, t = !0), this.A8m) this.x8m.RefreshDataInAutoPilot();
@@ -53,7 +53,11 @@ class AutoPilotModel extends ModelBase_1.ModelBase {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark, this.n21), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, this.s0f)
     }
     rRf() {
-        this.k8m = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotPlayerToTargetDistanceThreshold") ?? 0, 2), this.q8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotSplineDistanceThreshold") ?? 0, this.O8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotSkillHighLightTime") ?? -1, this.G8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotEnterMovieModeTimeThreshold") ?? 0, this.F8m = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotEnterMovieModeDistanceThreshold") ?? 0, 2), this.N8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotCanSkipTimeThreshold") ?? 0, this.V8m = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotCanSkipDistanceThreshold") ?? 0, 2), this.AutoPilotMovieCameraRowName = CommonParamById_1.configCommonParamById.GetStringConfig("AutoPilotMovieCameraRowName") ?? "3.0大世界电影镜头", this.AutoPilotMovieCameraInitialIndex = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotMovieCameraInitialIndex") ?? 0, this.IsAllowExitByMove = CommonParamById_1.configCommonParamById.GetBoolConfig("AutoPilotExitByMove") ?? !1, this.AutoPilotRoadWayWidthOffset = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotRoadWayWidthOffset") ?? 0, this.AutoPilotExitHorizontalDistThreshold = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotExitHorizontalDistanceThreshold") ?? 1800, 2), this.AutoPilotExitVerticalDistThreshold = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotExitVerticalDistanceThreshold") ?? 1200, this.HighLightSampleDist = AutoPilotDefine_1.HIGHLIGHTLINEDISTANCEINTERVAL, this.UpdateCirclePathData()
+        this.k8m = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotPlayerToTargetDistanceThreshold") ?? 0, 2), this.q8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotSplineDistanceThreshold") ?? 0, this.O8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotSkillHighLightTime") ?? -1, this.G8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotEnterMovieModeTimeThreshold") ?? 0, this.F8m = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotEnterMovieModeDistanceThreshold") ?? 0, 2), this.N8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotCanSkipTimeThreshold") ?? 0, this.V8m = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotCanSkipDistanceThreshold") ?? 0, 2), this.IsAllowExitByMove = CommonParamById_1.configCommonParamById.GetBoolConfig("AutoPilotExitByMove") ?? !1, this.AutoPilotRoadWayWidthOffset = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotRoadWayWidthOffset") ?? 0, this.AutoPilotExitHorizontalDistThreshold = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotExitHorizontalDistanceThreshold") ?? 1800, 2), this.AutoPilotExitVerticalDistThreshold = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotExitVerticalDistanceThreshold") ?? 1200, this.HighLightSampleDist = AutoPilotDefine_1.HIGHLIGHTLINEDISTANCEINTERVAL;
+        var t = CommonParamById_1.configCommonParamById.GetStringArrayConfig("AutoPilotMovieCameraRowName");
+        if (t)
+            for (const e of t) this.MovieModeCameraRowNameArray.push(e);
+        this.UpdateCirclePathData()
     }
     UpdateCirclePathData() {
         this.MapIdToCirclePathMap.clear(), this.MapIdToCirclePathMap.set(105, {
@@ -119,7 +123,7 @@ class AutoPilotModel extends ModelBase_1.ModelBase {
     }
     SetAutoPilotState(t) {
         var e, t = 0 !== (this.ZZf = t);
-        this.A8m !== t && (this.A8m = t, e = ((ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity)?.GetComponent(243))?.VehicleEntity?.GetComponent(218), t ? e?.HasTag(AutoPilotDefine_1.autoPilotTag) || e?.AddTag(AutoPilotDefine_1.autoPilotTag) : e?.HasTag(AutoPilotDefine_1.autoPilotTag) && e?.RemoveTag(AutoPilotDefine_1.autoPilotTag), AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_moto_autopilot_tips_enter" : "play_ui_moto_autopilot_tips_exit"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotStateChange, t))
+        this.A8m !== t && (this.A8m = t, e = ((ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity)?.GetComponent(245))?.VehicleEntity?.GetComponent(220), t ? e?.HasTag(AutoPilotDefine_1.autoPilotTag) || e?.AddTag(AutoPilotDefine_1.autoPilotTag) : e?.HasTag(AutoPilotDefine_1.autoPilotTag) && e?.RemoveTag(AutoPilotDefine_1.autoPilotTag), AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_moto_autopilot_tips_enter" : "play_ui_moto_autopilot_tips_exit"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotStateChange, t))
     }
     GetIsInMovieMode() {
         return this.D8m
@@ -180,7 +184,7 @@ class AutoPilotModel extends ModelBase_1.ModelBase {
         if (this.CheckCommonConditions()) {
             var t = this.MapIdToCirclePathMap.get(ModelManager_1.ModelManager.MapModel.CurrentWorldMapConfigId);
             if (t) {
-                var e = this.VehicleEntity?.GetComponent(350);
+                var e = this.VehicleEntity?.GetComponent(355);
                 if (e?.GetIsOnNearestRoadway()) {
                     var i = (e?.GetNearestRoadway())?.Roadway;
                     if (i) {
@@ -247,7 +251,7 @@ class AutoPilotModel extends ModelBase_1.ModelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.n21), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse, this.s0f)
     }
     OnClear() {
-        return this.ClearData(), this.MapIdToCirclePathMap.clear(), this.kre(), this.EnterRideSharePromise = void 0, !(this.ExitMovieModeWithRideShareQuitPromise = void 0)
+        return this.ClearData(), this.MapIdToCirclePathMap.clear(), this.kre(), this.EnterRideSharePromise = void 0, this.ExitMovieModeWithRideShareQuitPromise = void 0, !(this.MovieModeCameraRowNameArray.length = 0)
     }
 }
 exports.AutoPilotModel = AutoPilotModel;

@@ -18,7 +18,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     displaySkillTypes = [11, 2, 3, 6];
 class WheelTowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.yof = -1, this.Sof = void 0, this.Mof = -1, this.EndlessMode = !1, this.SelectedRound = -1, this.SelectedBuff = -1, this.SelectedBossId = -1, this.SelectedRoleList = [], this.SelectedEnergyInfo = void 0, this.TmpSelectedRoleMap = new Map, this.F0f = new Map, this.xlC = new Map, this.BlockEndlessUnlockTips = !0, this.VJf = !1, this.CachedRoundInProgress = -1, this.IsTimeStopBanned = !1, this.Tof = new Map, this.bof = new Map, this.VQg = new Set, this.TmpSelectRoleId = 0
+        super(...arguments), this.yof = -1, this.Sof = void 0, this.Mof = -1, this.EndlessMode = !1, this.SelectedRound = -1, this.SelectedBuff = -1, this.SelectedBossId = -1, this.SelectedRoleList = [], this.SelectedEnergyInfo = void 0, this.TmpSelectedRoleMap = new Map, this.F0f = new Map, this.D1C = new Map, this.BlockEndlessUnlockTips = !0, this.VJf = !1, this.CachedRoundInProgress = -1, this.IsTimeStopBanned = !1, this.Tof = new Map, this.bof = new Map, this.bXg = new Set, this.TmpSelectRoleId = 0
     }
     OnInit() {
         return this.$Nr(), !0
@@ -357,11 +357,11 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
     }
     GetScoreLevelList() {
         var e = this.GetCurrentLevelRecord().gG_,
-            t = this.xlC.get(e);
+            t = this.D1C.get(e);
         if (t) return t;
         var r, i, n = [];
         for ([r, i] of ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e).ScoreLevelRule) 0 !== r && n.push(new WheelTowerScoreLevelTargetItem_1.WheelTowerScoreLevelTargetData(r, i));
-        return this.xlC.set(e, n), n
+        return this.D1C.set(e, n), n
     }
     CheckInInstanceDungeon() {
         var e;
@@ -392,7 +392,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         })
     }
     wof() {
-        this.Tof.clear(), this.bof.clear(), this.VQg.clear()
+        this.Tof.clear(), this.bof.clear(), this.bXg.clear()
     }
     IsTemplateRole(e) {
         return this.bof.has(e)
@@ -412,7 +412,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
     }
     get EnhancedRoleSet() {
         var e;
-        return 0 === this.VQg.size && (e = this.GetTowerConfig(), this.VQg = new Set(e.EnhanceRoleIds)), this.VQg
+        return 0 === this.bXg.size && (e = this.GetTowerConfig(), this.bXg = new Set(e.EnhanceRoleIds)), this.bXg
     }
     GetEnhanceRoleIdList() {
         return [...this.EnhancedRoleSet.keys()]

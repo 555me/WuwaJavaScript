@@ -23,7 +23,7 @@ const Info_1 = require("../../../Core/Common/Info"),
     commonRoleSkillButtonTypes = new Set([4, 6, 8, 11]);
 class SkillButtonEntityData {
     constructor() {
-        this.IsCurEntity = !1, this.EntityHandle = void 0, this.RoleId = 0, this.RoleConfig = void 0, this.AttributeComponent = void 0, this.GameplayTagComponent = void 0, this.SkillComponent = void 0, this.CharacterSkillCdComponent = void 0, this.Cvl = void 0, this.SkillButtonConfigList = void 0, this.SkillCommonButtonConfigList = void 0, this.SkillButtonIndexConfig = void 0, this.SkillButtonDataMap = new Map, this.BehaviorButtonDataMap = new Map, this.AttributeIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.AttributeIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.FormationAttrIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.FormationAttrIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.EnableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableSkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.VisibleTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.HiddenTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DynamicEffectTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.ConfigShowLongPressTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIconTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.CustomHandleSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.EnableTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.DisableTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.DisableSkillIdTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.KSo = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.QSo = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.DynamicEffectTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.SkillIconTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.SkillIdTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.XSo = new Set, this.GYe = new Map, this.QXd = new Map, this.KXd = new Map, this.wXe = void 0, this.kxm = !1, this.$So = new Set, this.YSo = new Set, this.JSo = new Set, this.zSo = new Set, this.ZSo = new Set, this.C8g = new Set, this.cKm = new Set, this.eyo = new Set, this.dKm = new Set, this.mKm = new Set, this.fKm = new Set, this.tyo = new Set, this.pdt = new Set, this.vvl = new Set, this.COg = new Set, this.iyo = !1, this.Y7g = !1, this.oyo = !1, this.ryo = 5, this.GXe = () => {
+        this.IsCurEntity = !1, this.EntityHandle = void 0, this.RoleId = 0, this.RoleConfig = void 0, this.AttributeComponent = void 0, this.GameplayTagComponent = void 0, this.SkillComponent = void 0, this.CharacterSkillCdComponent = void 0, this.Cvl = void 0, this.SkillButtonConfigList = void 0, this.SkillCommonButtonConfigList = void 0, this.SkillButtonIndexConfig = void 0, this.SkillButtonDataMap = new Map, this.BehaviorButtonDataMap = new Map, this.AttributeIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.AttributeIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.FormationAttrIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.FormationAttrIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.EnableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableSkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.VisibleTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.HiddenTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DynamicEffectTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.ConfigShowLongPressTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIconTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.CustomHandleSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.EnableTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.DisableTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.DisableSkillIdTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.KSo = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.QSo = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.DynamicEffectTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.SkillIconTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.SkillIdTagBehaviorButtonMapping = new BehaviorButtonMapping_1.BehaviorButtonMapping, this.XSo = new Set, this.GYe = new Map, this.QXd = new Map, this.KXd = new Map, this.wXe = void 0, this.kxm = !1, this.$So = new Set, this.YSo = new Set, this.JSo = new Set, this.zSo = new Set, this.ZSo = new Set, this.w6g = new Set, this.cKm = new Set, this.eyo = new Set, this.dKm = new Set, this.mKm = new Set, this.fKm = new Set, this.tyo = new Set, this.pdt = new Set, this.vvl = new Set, this.COg = new Set, this.iyo = !1, this.I9g = !1, this.oyo = !1, this.ryo = 5, this.GXe = () => {
             if (this.kxm) this.kxm = !1, this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, SkillButtonEntityData.jXe);
             else {
                 this.wXe = void 0;
@@ -37,8 +37,8 @@ class SkillButtonEntityData {
                 this.zSo.clear();
                 for (const e of this.ZSo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, e.GetButtonType());
                 this.ZSo.clear();
-                for (const o of this.C8g) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, o.GetButtonType(), o.GetCustomHdMarkFrom());
-                this.C8g.clear();
+                for (const o of this.w6g) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, o.GetButtonType(), o.GetCustomHdMarkFrom());
+                this.w6g.clear();
                 for (const n of this.tyo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, n.GetButtonType());
                 this.tyo.clear();
                 for (const r of this.pdt) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, r.GetButtonType());
@@ -52,7 +52,7 @@ class SkillButtonEntityData {
                 for (const v of this.mKm) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonIconPathRefresh, v.ButtonType);
                 this.mKm.clear();
                 for (const _ of this.fKm) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonDynamicEffectRefresh, _.ButtonType);
-                this.fKm.clear(), this.iyo && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonIndexRefresh), this.iyo = !1), this.Y7g && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorPadSkillButtonIndexRefresh), this.Y7g = !1), this.oyo && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.ryo), this.oyo = !1);
+                this.fKm.clear(), this.iyo && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonIndexRefresh), this.iyo = !1), this.I9g && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorPadSkillButtonIndexRefresh), this.I9g = !1), this.oyo && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.ryo), this.oyo = !1);
                 for (const u of this.vvl) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, u.GetButtonType());
                 this.vvl.clear();
                 for (const S of this.COg) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonSlideControlRefresh, S.GetButtonType());
@@ -171,14 +171,14 @@ class SkillButtonEntityData {
         }, this.Wpl = (t, i) => {
             var s, h, e, o, i = this.CustomHandleSkillButtonMapping?.Get(i);
             if (i)
-                for (const n of i) n.CustomHandle && (s = n.IsEnableSlideControl, h = n.CustomSkillTexturePath, e = n.CustomSkillIconName, n.CustomHandle.RefreshByTagChanged(), this.IsCurEntity ? (n.CustomHandle.SkillCdModifyMark && (this.tyo.add(n), this.VXe()), n.CustomHandle.EnableModifyMark && (o = n.IsEnable(), n.RefreshIsEnable(), o !== n.IsEnable()) && (this.$So.add(n), this.VXe()), n.CustomHandle.CustomHdModifyMark && (n.CustomHandle.CustomHdModifyMark = !1, this.C8g.add(n), this.VXe()), n.CustomHandle.ClearModifyMark(), s !== n.IsEnableSlideControl && (this.COg.add(n), this.VXe()), h === n.CustomSkillTexturePath && e === n.CustomSkillIconName || (n.RefreshSkillTexturePath(), this.zSo.add(n), this.VXe())) : (n.CustomHandle.EnableModifyMark && n.RefreshIsEnable(), n.CustomHandle.ClearModifyMark()))
+                for (const n of i) n.CustomHandle && (s = n.IsEnableSlideControl, h = n.CustomSkillTexturePath, e = n.CustomSkillIconName, n.CustomHandle.RefreshByTagChanged(), this.IsCurEntity ? (n.CustomHandle.SkillCdModifyMark && (this.tyo.add(n), this.VXe()), n.CustomHandle.EnableModifyMark && (o = n.IsEnable(), n.RefreshIsEnable(), o !== n.IsEnable()) && (this.$So.add(n), this.VXe()), n.CustomHandle.CustomHdModifyMark && (n.CustomHandle.CustomHdModifyMark = !1, this.w6g.add(n), this.VXe()), n.CustomHandle.ClearModifyMark(), s !== n.IsEnableSlideControl && (this.COg.add(n), this.VXe()), h === n.CustomSkillTexturePath && e === n.CustomSkillIconName || (n.RefreshSkillTexturePath(), this.zSo.add(n), this.VXe())) : (n.CustomHandle.EnableModifyMark && n.RefreshIsEnable(), n.CustomHandle.ClearModifyMark()))
         }, this.iO_ = (t, i) => {
             var s, h = this.GetSkillButtonDataByButton(7);
             h && (s = h.IsExploreAsFight, h.RefreshIsExploreAsFight(), s !== h.IsExploreAsFight) && (s = h.IsEnable(), h.RefreshIsEnable(), this.IsCurEntity) && s !== h.IsEnable() && (this.$So.add(h), this.VXe())
         }, this.gyo = (t, i) => {
             this.IsCurEntity && (ModelManager_1.ModelManager.SkillButtonUiModel.RefreshSkillButtonIndexByTag(this.SkillButtonIndexConfig, this.EntityHandle, t, i), this.iyo = !0, this.VXe())
-        }, this.J7g = (t, i) => {
-            this.IsCurEntity && (ModelManager_1.ModelManager.SkillButtonUiModel.RefreshMotorPadSkillButtonIndex(this.SkillButtonIndexConfig, this.EntityHandle), this.Y7g = !0, this.VXe())
+        }, this.T9g = (t, i) => {
+            this.IsCurEntity && (ModelManager_1.ModelManager.SkillButtonUiModel.RefreshMotorPadSkillButtonIndex(this.SkillButtonIndexConfig, this.EntityHandle), this.I9g = !0, this.VXe())
         }, this._yo = (t, i, s) => {
             if (this.RefreshSkillButtonEnableByAttributeId(t), this.IsCurEntity) {
                 t = this.GetSkillButtonDataByAttributeId(t);
@@ -246,7 +246,7 @@ class SkillButtonEntityData {
         }
     }
     Init(t, i) {
-        t = (this.EntityHandle = t).Entity, this.IsCurEntity = i, this.RoleId = SkillButtonUiController_1.SkillButtonUiController.GetRoleId(t), this.RoleConfig = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId), this.AttributeComponent = t.GetComponent(184), this.GameplayTagComponent = t.GetComponent(218), this.SkillComponent = t.GetComponent(43), this.CharacterSkillCdComponent = t.GetComponent(221), this.Cvl = t.GetComponent(243), i = ConfigManager_1.ConfigManager.SkillButtonConfig;
+        t = (this.EntityHandle = t).Entity, this.IsCurEntity = i, this.RoleId = SkillButtonUiController_1.SkillButtonUiController.GetRoleId(t), this.RoleConfig = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId), this.AttributeComponent = t.GetComponent(186), this.GameplayTagComponent = t.GetComponent(220), this.SkillComponent = t.GetComponent(45), this.CharacterSkillCdComponent = t.GetComponent(223), this.Cvl = t.GetComponent(245), i = ConfigManager_1.ConfigManager.SkillButtonConfig;
         this.SkillButtonConfigList = i.GetAllSkillButtonConfig(this.RoleId), this.SkillCommonButtonConfigList = i.GetAllSkillCommonButtonConfig(), 2 === this.RoleConfig.RoleType && (this.SkillButtonIndexConfig = i.GetSkillIndexConfig(this.RoleId), this.SkillButtonIndexConfig) || (this.SkillButtonIndexConfig = i.GetSkillIndexConfig(0)), this.vyo(), this.Myo(), this.c$e(), this.IsCurEntity && this.RefreshBehaviorButtonState()
     }
     OnChangeRole(t) {
@@ -352,7 +352,7 @@ class SkillButtonEntityData {
                     for (const U of (2 === Info_1.Info.OperationType ? i.DesktopButtonTypeMap : i.PadButtonTypeMap).keys()) s.add(U)
                 }
                 for (const A of s) this.Tyo(A, this.gyo);
-                for (const q of i.MotorPadButtonTypeMap.keys()) this.Tyo(q, this.J7g)
+                for (const q of i.MotorPadButtonTypeMap.keys()) this.Tyo(q, this.T9g)
             }
         }
     }
@@ -393,14 +393,14 @@ class SkillButtonEntityData {
         this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, SkillButtonEntityData.jXe)
     }
     OXe() {
-        TimerSystem_1.TimerSystem.Has(this.wXe) ? TimerSystem_1.TimerSystem.Remove(this.wXe) : this.wXe && CombatLog_1.CombatLog.Error("BattleUi", this.EntityHandle?.Entity, "技能按钮NextTimer异常, 计时器已经非法，但仍持有Handle"), this.wXe = void 0, this.kxm = !1, this.$So.clear(), this.YSo.clear(), this.JSo.clear(), this.zSo.clear(), this.ZSo.clear(), this.C8g.clear(), this.tyo.clear(), this.pdt.clear(), this.cKm.clear(), this.eyo.clear(), this.dKm.clear(), this.mKm.clear(), this.fKm.clear(), this.vvl.clear(), this.COg.clear(), this.iyo = !1, this.Y7g = !1, this.oyo = !1
+        TimerSystem_1.TimerSystem.Has(this.wXe) ? TimerSystem_1.TimerSystem.Remove(this.wXe) : this.wXe && CombatLog_1.CombatLog.Error("BattleUi", this.EntityHandle?.Entity, "技能按钮NextTimer异常, 计时器已经非法，但仍持有Handle"), this.wXe = void 0, this.kxm = !1, this.$So.clear(), this.YSo.clear(), this.JSo.clear(), this.zSo.clear(), this.ZSo.clear(), this.w6g.clear(), this.tyo.clear(), this.pdt.clear(), this.cKm.clear(), this.eyo.clear(), this.dKm.clear(), this.mKm.clear(), this.fKm.clear(), this.vvl.clear(), this.COg.clear(), this.iyo = !1, this.I9g = !1, this.oyo = !1
     }
     RefreshSkillButtonData(t) {
         CombatLog_1.CombatLog.Info("BattleUi", this.EntityHandle?.Entity, "整体刷新技能按钮", ["原因", t], ["多次调用", this.oyo]), this.oyo ? t < this.ryo && (this.ryo = t) : (this.oyo = !0, this.ryo = t, this.VXe())
     }
     RefreshBehaviorButtonState() {
         var t, i, s;
-        this.EntityHandle?.Valid && (s = this.EntityHandle.Entity.GetComponent(186).DirectionState, (i = this.GetBehaviorButtonDataByButton(101)) && (t = s === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? 1 : 0, i.State !== t) && (i.State = t, t = i.GetSkillTexturePath(), i.RefreshSkillTexturePath(), this.IsCurEntity) && t !== i.GetSkillTexturePath() && (this.mKm.add(i), this.VXe()), t = this.GetBehaviorButtonDataByButton(102)) && (i = s === CharacterUnifiedStateTypes_1.ECharDirectionState.LockDirection ? 1 : 0, t.State !== i) && (t.State = i, s = t.GetSkillTexturePath(), t.RefreshSkillTexturePath(), this.IsCurEntity) && s !== t.GetSkillTexturePath() && (this.mKm.add(t), this.VXe())
+        this.EntityHandle?.Valid && (s = this.EntityHandle.Entity.GetComponent(188).DirectionState, (i = this.GetBehaviorButtonDataByButton(101)) && (t = s === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? 1 : 0, i.State !== t) && (i.State = t, t = i.GetSkillTexturePath(), i.RefreshSkillTexturePath(), this.IsCurEntity) && t !== i.GetSkillTexturePath() && (this.mKm.add(i), this.VXe()), t = this.GetBehaviorButtonDataByButton(102)) && (i = s === CharacterUnifiedStateTypes_1.ECharDirectionState.LockDirection ? 1 : 0, t.State !== i) && (t.State = i, s = t.GetSkillTexturePath(), t.RefreshSkillTexturePath(), this.IsCurEntity) && s !== t.GetSkillTexturePath() && (this.mKm.add(t), this.VXe())
     }
     Ai_(t, i) {
         var s, h = this.SkillButtonDataMap.get(1);
@@ -507,11 +507,11 @@ class SkillButtonEntityData {
         if (this.SkillButtonDataMap)
             for (const n of this.SkillButtonDataMap.values()) {
                 var s, h, e, o;
-                n.CustomHandle && (s = n.IsEnableSlideControl, h = n.CustomSkillTexturePath, e = n.CustomSkillIconName, n.CustomHandle.RefreshOnInputControllerChange()) && (this.IsCurEntity ? (n.CustomHandle.SkillCdModifyMark && (this.tyo.add(n), this.VXe()), n.CustomHandle.EnableModifyMark && (o = n.IsEnable(), n.RefreshIsEnable(), o !== n.IsEnable()) && (this.$So.add(n), this.VXe()), n.CustomHandle.CustomHdModifyMark && (n.CustomHandle.CustomHdModifyMark = !1, this.C8g.add(n), this.VXe()), n.CustomHandle.ClearModifyMark(), s !== n.IsEnableSlideControl && (this.COg.add(n), this.VXe()), h === n.CustomSkillTexturePath && e === n.CustomSkillIconName || (n.RefreshSkillTexturePath(), this.zSo.add(n), this.VXe())) : (n.CustomHandle.EnableModifyMark && n.RefreshIsEnable(), n.CustomHandle.ClearModifyMark()))
+                n.CustomHandle && (s = n.IsEnableSlideControl, h = n.CustomSkillTexturePath, e = n.CustomSkillIconName, n.CustomHandle.RefreshOnInputControllerChange()) && (this.IsCurEntity ? (n.CustomHandle.SkillCdModifyMark && (this.tyo.add(n), this.VXe()), n.CustomHandle.EnableModifyMark && (o = n.IsEnable(), n.RefreshIsEnable(), o !== n.IsEnable()) && (this.$So.add(n), this.VXe()), n.CustomHandle.CustomHdModifyMark && (n.CustomHandle.CustomHdModifyMark = !1, this.w6g.add(n), this.VXe()), n.CustomHandle.ClearModifyMark(), s !== n.IsEnableSlideControl && (this.COg.add(n), this.VXe()), h === n.CustomSkillTexturePath && e === n.CustomSkillIconName || (n.RefreshSkillTexturePath(), this.zSo.add(n), this.VXe())) : (n.CustomHandle.EnableModifyMark && n.RefreshIsEnable(), n.CustomHandle.ClearModifyMark()))
             }
     }
     MarkMotorPadSkillIndexChanged() {
-        this.IsCurEntity && (this.Y7g = !0, this.VXe())
+        this.IsCurEntity && (this.I9g = !0, this.VXe())
     }
 }(exports.SkillButtonEntityData = SkillButtonEntityData).jXe = Stats_1.Stat.Create("SkillButtonEntityDataNextTick");
 //# sourceMappingURL=SkillButtonEntityData.js.map

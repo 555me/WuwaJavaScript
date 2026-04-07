@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ObservatoryModule = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../Core/Common/Log"),
+    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     ObservatoryByAreaId_1 = require("../../../Core/Define/ConfigQuery/ObservatoryByAreaId"),
     ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
@@ -12,14 +13,14 @@ const UE = require("ue"),
     TimeUtil_1 = require("../../Common/TimeUtil"),
     GlobalData_1 = require("../../GlobalData"),
     SimpleLevelSequenceActor_1 = require("../../LevelGamePlay/StaticScene/SimpleLevelSequenceActor"),
+    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     RefCompDefine_1 = require("../../NewWorld/SceneItem/RefCompController/RefCompDefine"),
     TimeOfDayController_1 = require("../TimeOfDay/TimeOfDayController"),
-    TimeOfDayModel_1 = require("../TimeOfDay/TimeOfDayModel"),
-    ControllerHolder_1 = require("../../Manager/ControllerHolder");
+    TimeOfDayModel_1 = require("../TimeOfDay/TimeOfDayModel");
 class ObservatoryModule {
     constructor() {
-        this.bRf = !1, this.wRf = void 0, this.$vn = void 0, this.RRf = 0, this.LRf = 0, this.QEr = void 0, this.u6f = void 0, this.PRf = () => {
+        this.bRf = !1, this.wRf = void 0, this.$vn = void 0, this.RRf = 0, this.LRf = 0, this.sxC = void 0, this.QEr = void 0, this.u6f = void 0, this.PRf = () => {
             this.ARf(this.RRf)
         }, this.Yht = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 79, "[天文台]监听到Sequence停止事件, 恢复正常时间流逝", ["AccelerationPassedTime", this.LRf], ["AccelerationDuration", this.RRf]), this.DRf()
@@ -34,7 +35,7 @@ class ObservatoryModule {
         }), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 79, "[天文台]天气剧情配置不存在", ["AreaId", e]), !1))
     }
     PlayWeatherControlSequence(e) {
-        this.QEr = e, this.lwr("/Game/Aki/Scene/InteractionLevel/Animation/3_0/TianQiKongZhiQi/TianQiKongZhiQi.TianQiKongZhiQi")
+        this.QEr = e, this.sxC || (this.sxC = CommonParamById_1.configCommonParamById.GetStringConfig("ObservatorySequencePath")), this.sxC ? this.lwr(this.sxC) : Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 79, "[天文台]天文台资源配置ObservatorySequencePath不存在, 检查c.参数.xlsx")
     }
     ARf(e) {
         if (this.bRf) {

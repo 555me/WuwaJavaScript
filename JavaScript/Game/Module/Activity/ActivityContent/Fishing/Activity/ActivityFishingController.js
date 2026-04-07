@@ -48,10 +48,10 @@ class ActivityFishingController extends ActivityControllerBase_1.ActivityControl
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingRefreshHandBookRewardView, ActivityFishingController.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnLockGoods, ActivityFishingController.y9_)
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(21687, ActivityFishingController.ZP_), Net_1.Net.Register(28143, ActivityFishingController.ex_), Net_1.Net.Register(15543, ActivityFishingController.tx_)
+        Net_1.Net.Register(16315, ActivityFishingController.ZP_), Net_1.Net.Register(27477, ActivityFishingController.ex_), Net_1.Net.Register(22397, ActivityFishingController.tx_)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(21687), Net_1.Net.UnRegister(28143), Net_1.Net.UnRegister(15543)
+        Net_1.Net.UnRegister(16315), Net_1.Net.UnRegister(27477), Net_1.Net.UnRegister(22397)
     }
     static GetCurrentActivityData() {
         var e = ModelManager_1.ModelManager.ActivityModel?.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_FishingActivity);
@@ -62,15 +62,15 @@ class ActivityFishingController extends ActivityControllerBase_1.ActivityControl
     }
     static FishingActivityLimitRewardRequest(e) {
         var i = new Protocol_1.Aki.Protocol.ky_;
-        i.gps = e, Net_1.Net.Call(25149, i, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25890)
+        i.gps = e, Net_1.Net.Call(19256, i, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21782)
         })
     }
     static FishingActivityMilestoneRewardRequest(e) {
         var i = new Protocol_1.Aki.Protocol.Oy_,
             t = this.GetCurrentActivityData();
-        t && (i.w6n = t.Id, i.KM_ = e, Net_1.Net.Call(26040, i, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25926)
+        t && (i.w6n = t.Id, i.KM_ = e, Net_1.Net.Call(18658, i, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23544)
         }))
     }
 }

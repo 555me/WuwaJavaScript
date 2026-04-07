@@ -26,10 +26,10 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
         return this.IsInPlotInternal
     }
     OnStart() {
-        return this.AnimComp = this.Entity.GetComponent(47), this.gj_ = new PerformMachine_1.PerformMachine(this), this.gj_.Init(), !0
+        return this.AnimComp = this.Entity.GetComponent(49), this.gj_ = new PerformMachine_1.PerformMachine(this), this.gj_.Init(), !0
     }
     OnClear() {
-        return this.gj_?.Clear(), !(this.gj_ = void 0)
+        return this.gj_.Clear(), !(this.gj_ = void 0)
     }
     IsMontagePlaying() {
         return this.AnimComp.MontageManager.IsMontagePlaying()
@@ -109,5 +109,5 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
         this.gj_?.CleanAction()
     }
 };
-BasePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(49)], BasePerformComponent), exports.BasePerformComponent = BasePerformComponent;
+BasePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(51)], BasePerformComponent), exports.BasePerformComponent = BasePerformComponent;
 //# sourceMappingURL=BasePerformComponent.js.map

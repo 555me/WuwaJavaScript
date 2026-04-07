@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const NpcPerformBaseState_1 = require("./NpcPerformBaseState");
 class NpcPerformImpactedState extends NpcPerformBaseState_1.NpcPerformBaseState {
     OnEnter(e) {
-        this.Owner.Entity.GetComponent(200)?.StopPerformMontage(3, {
+        this.Owner.Entity.GetComponent(202)?.StopPerformMontage(3, {
             Method: 0,
             BlendOutTime: 0
         })

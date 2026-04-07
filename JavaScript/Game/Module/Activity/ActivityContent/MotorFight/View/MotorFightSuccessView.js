@@ -49,9 +49,9 @@ class MotorFightSuccessView extends UiViewBase_1.UiViewBase {
             await this.H3e.RefreshByDataAsync(r);
             let t = 0;
             for (const n of e.bgg.bMs) t += n.m9n;
-            this.GetItem(9)?.SetUIActive(e.wgg), this.GetText(0)?.SetText("" + e.bgg.Pgg), this.GetText(2)?.SetText("" + (e.bgg.vDd + t)), this.GetText(4)?.SetText("" + e.bgg.V3g), this.GetArtText(6)?.SetText(e.bgg.Yma.toString());
+            this.GetItem(9)?.SetUIActive(e.wgg), this.GetText(0)?.SetText("" + e.bgg.Pgg), this.GetText(2)?.SetText("" + (e.bgg.vDd + t)), this.GetText(4)?.SetText("" + e.bgg.s4g), this.GetArtText(6)?.SetText(e.bgg.Yma.toString());
             var s = e.bgg.Agg;
-            s && (this.GetText(1)?.SetText("+" + s.Ugg), this.GetText(3)?.SetText("+" + s.aE_), this.GetText(5)?.SetText("+" + s.H3g)), this.GetItem(7)?.SetUIActive(e.Rgg)
+            s && (this.GetText(1)?.SetText("+" + s.Ugg), this.GetText(3)?.SetText("+" + s.aE_), this.GetText(5)?.SetText("+" + s.a4g)), this.GetItem(7)?.SetUIActive(e.Rgg)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗结算数据异常")
     }
 }

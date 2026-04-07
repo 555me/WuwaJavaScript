@@ -51,13 +51,17 @@ class TouchUiEditProxy {
     OnStart() {
         TouchUiEditViewModel_1.TouchUiEditViewModel.SetRootItem(this.ERi.GetRootItem());
         var i = this.N$u.GetResIdList(),
-            e = new Set,
-            t = this.N$u.GetGroupConfig()?.Id ?? 0;
-        for (const u of i) {
-            var n, s, o, r, h = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigListByPanelResId(u);
-            if (h) {
-                for (const p of h) p.EditGroup === t && (n = p.ItemIndex, s = p.SubPanelIndex, (s = this.ERi.GetItem(u, n, s)) && (e.add(s), o = this.N$u.GetData(u, n), (s = this.V$u(s, o)).SetData(o), (o = this.N$u.GetStorageId(u, n)) && this.j$u.set(o, s), this.p5l.push(s), s.Data?.DefaultSelect && TouchUiEditViewModel_1.TouchUiEditViewModel.SetCurrentSelectedItem(s), Log_1.Log.CheckDebug())) && Log_1.Log.Debug("TouchUiEdit", 95, "创建初始改键数据", ["configId", o], ["resId", u], ["itemIndex", n]);
-                for (const a of this.ERi.GetRegistryItemList(u)) e.has(a) || (r = this.V$u(a, void 0), this.p5l.push(r))
+            e = new Set;
+        for (const h of i) {
+            var t, n = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigListByPanelResId(h);
+            if (n) {
+                for (const u of n) {
+                    var s, o = u.ItemIndex,
+                        r = u.SubPanelIndex,
+                        r = this.ERi.GetItem(h, o, r);
+                    r && (e.add(r), s = this.N$u.GetData(h, o), (r = this.V$u(r, s)).SetData(s), (s = this.N$u.GetStorageId(h, o)) && this.j$u.set(s, r), this.p5l.push(r), r.Data?.DefaultSelect && TouchUiEditViewModel_1.TouchUiEditViewModel.SetCurrentSelectedItem(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("TouchUiEdit", 95, "创建初始改键数据", ["configId", s], ["resId", h], ["itemIndex", o])
+                }
+                for (const p of this.ERi.GetRegistryItemList(h)) e.has(p) || (t = this.V$u(p, void 0), this.p5l.push(t))
             }
         }
         this.W$u()

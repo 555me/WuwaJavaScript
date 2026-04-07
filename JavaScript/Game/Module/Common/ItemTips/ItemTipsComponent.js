@@ -61,7 +61,8 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
             [1, ItemTipsWeaponComponent_1.TipsWeaponComponent],
             [2, ItemTipsVisionComponent_1.TipsVisionComponent],
             [3, ItemTipsCharacterComponent_1.ItemTipsCharacterComponent],
-            [6, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent]
+            [6, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent],
+            [9, ItemTipsMaterialComponent_1.TipsMaterialComponent]
         ])
     }
     GetComponentByType(e) {

@@ -36,7 +36,7 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
     }
     ReceiveExecuteAI(t, i) {
         var s, h = t.AiController;
-        h ? (s = h.CharActorComp)?.Valid ? (this.InitTsVariables(), this.MoveComp = h.CharActorComp?.Entity?.GetComponent(48), h.CharActorComp?.Actor.KuroSetMovementMode({
+        h ? (s = h.CharActorComp)?.Valid ? (this.InitTsVariables(), this.MoveComp = h.CharActorComp?.Entity?.GetComponent(50), h.CharActorComp?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[TsTaskFollowPlayerSoftMode.ReceiveExecuteAI]"
         }), this.TraceElement || (this.TraceElement = UE.NewObject(UE.TraceCapsuleElement.StaticClass()), this.TraceElement.bIsSingle = !0, this.TraceElement.bIgnoreSelf = !0, this.TraceElement.WorldContextObject = s.Owner, this.TraceElement.HalfHeight = s.DefaultHalfHeight, this.TraceElement.Radius = s.DefaultRadius, this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet))) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 48, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1))
@@ -63,7 +63,7 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
                         "" !== this.TsMoveEntityIdBlackboardKey && (a = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(r.Entity.Id, this.TsRotateEntityIdBlackboardKey)) && (a = EntitySystem_1.EntitySystem.Get(a), t = a?.GetComponent(1));
                         break;
                     case 3:
-                        a = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.CheckGetComponent(243);
+                        a = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.CheckGetComponent(245);
                         a && a.VehicleEntity?.Valid && (t = a.VehicleEntity?.GetComponent(1))
                 }
                 t?.Valid ? (h = s * r.Actor.CustomTimeDilation, this.UpdateRotate(r, h), s = t.ActorLocationProxy, e = r.ActorLocationProxy, this.TempTarget.DeepCopy(s), s = t.ActorTransform.TransformVector(this.TsOffset.ToUeVector()), this.TempVector.FromUeVector(s), this.TempTarget.AdditionEqual(this.TempVector), this.TempTarget.Subtraction(e, this.TempVector), s = this.TempVector.SizeSquared(), !this.TsKeepDistanceMin && s < this.TsMinSquared ? (o = this.TempTarget.Z - e.Z, Math.abs(o) >= START_MOVE_HEIGHT_LIMIT && (this.TempVector.Set(0, 0, o), this.LerpMove(this.TempVector, h))) : (e.Subtraction(this.TempTarget, this.TempVector), Vector_1.Vector.VectorPlaneProject(this.TempVector, t.ActorUpProxy, this.TempDirection), this.TempDirection.Normalize(), this.TempDirection.MultiplyEqual(this.TsDistanceMin), this.TempTarget.AdditionEqual(this.TempDirection), s < this.TsSweepMoveSquared ? (this.TempTarget.Subtraction(e, this.TempVector), this.LerpMove(this.TempVector, h)) : s < this.TsDistanceForceMove * this.TsDistanceForceMove ? r.SetActorLocation(this.TempTarget.ToUeVector(), "FollowPlayerSoftMode", !0) : this.CheckObstacle(this.TempTarget, this.TempTarget) && (o = 2 * r.DefaultRadius, this.TempTarget.Subtraction(e, this.TempVector), h = this.TempVector.Size(), (h -= o) <= 0 || (this.TempVector.Normalize(), this.TempVector.MultiplyEqual(h), e.Addition(this.TempVector, this.TempTarget), this.CheckObstacle(this.TempTarget, this.TempTarget))) || r.SetActorLocation(this.TempTarget.ToUeVector(), "FollowPlayerSoftMode", !1))) : this.FinishExecute(!1)
@@ -87,7 +87,7 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default {
                     "" !== this.TsRotateEntityIdBlackboardKey && (e = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(o.Id, this.TsRotateEntityIdBlackboardKey)) && (t = EntitySystem_1.EntitySystem.Get(e));
                     break;
                 case 3:
-                    t = o.GetComponent(43)?.SkillTarget?.Entity
+                    t = o.GetComponent(45)?.SkillTarget?.Entity
             }
             let i = void 0;
             if ((i = t?.Valid ? t.GetComponent(1) : i) && 2 === this.TsRotateType ? this.TempRotator.DeepCopy(i.ActorRotationProxy) : (i ? this.TempTarget.DeepCopy(i.ActorLocationProxy) : (this.TempTarget.FromUeVector(Global_1.Global.CharacterCameraManager.D_GetCameraLocation()), this.TempCameraForward.FromUeVector(Global_1.Global.CharacterCameraManager.GetActorForwardVector()), this.TempTarget.AdditionEqual(this.TempCameraForward.MultiplyEqual(this.TsCameraDistance))), this.TempDirect.DeepCopy(this.TempTarget), this.TempDirect.Subtraction(s.ActorLocationProxy, this.TempDirect), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempDirect, this.MoveComp.GravityUp, this.TempRotator)), !(this.TsNotSyncAxisList.length <= 0)) {

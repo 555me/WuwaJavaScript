@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MenuData = void 0;
 const UE = require("ue"),
+    Log_1 = require("../../../Core/Common/Log"),
     StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
     GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender"),
@@ -91,6 +92,9 @@ class MenuData {
     get DisableFunction() {
         return this.rSl.DisableFunction
     }
+    get DisableOverrideText() {
+        return this.rSl.DisableOverrideText
+    }
     get BtnDisableTips() {
         return this.rSl.BtnDisableTips
     }
@@ -118,14 +122,14 @@ class MenuData {
         if (this.FunctionId === GameSettingsDefine_1.EFunction.Filter) return 1 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.EyeProtection) return 2 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.HDR) return UE.KuroGISystem.CheckWindowsSupportHDR();
-        if (this.z9g()) return !1;
+        if (this.RHg()) return !1;
         for (var [e, t] of this.gac) {
             e = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(e);
             if (void 0 !== e && t.includes(e)) return !1
         }
         return !0
     }
-    z9g() {
+    RHg() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
             e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
         if (!e) return !1;
@@ -150,6 +154,21 @@ class MenuData {
     }
     HasDisableFunction() {
         return 0 < this.DisableFunction.length
+    }
+    GetDisableOverrideText() {
+        if (!this.GetEnable())
+            for (var [e, t] of this.gac) {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "检查禁用覆写文本", ["sourceFunctionId", e]);
+                var i = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(e);
+                if (void 0 !== i && t.includes(i)) {
+                    t = ModelManager_1.ModelManager.MenuModel?.GetMenuDataByFunctionId(e);
+                    if (void 0 !== t) {
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "检查禁用覆写文本-找到源菜单数据", ["sourceMenuData", t.FunctionId]);
+                        i = t.DisableOverrideText?.get(this.FunctionId);
+                        if (void 0 !== i) return i
+                    }
+                }
+            }
     }
     get OptionsNameList() {
         return this.OptionsNameListInternal

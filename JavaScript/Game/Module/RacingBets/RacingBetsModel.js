@@ -15,6 +15,7 @@ const UE = require("ue"),
     LocalStorage_1 = require("../../Common/LocalStorage"),
     LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
     TimeUtil_1 = require("../../Common/TimeUtil"),
+    EffectSystem_1 = require("../../Effect/EffectSystem"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
@@ -29,16 +30,16 @@ const UE = require("ue"),
     RacingBetsDefine_1 = require("./RacingBetsDefine");
 class RacingBetsModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ETc = void 0, this.Pe1 = void 0, this.UseGmState = !1, this.gkc = new Map, this.Ckc = [], this._kc = new DangoDungeonCommandQueue_1.DangoDungeonCommandQueue, this.WFc = void 0, this.IsDungeonPlaying = !1, this.DungeonMatchId = 0, this.IsReplayDungeon = !1, this.LeaveDungeonOnEnd = !1, this.OnDangoDungeonEnd = e => {
-            UiSceneDangoActorManager_1.UiSceneDangoActorManager.SetAllActorVisible(!0), this.j01(), UiManager_1.UiManager.CloseView("RacingBetsGamePlayView", () => {
+        super(...arguments), this.ETc = void 0, this.Pe1 = void 0, this.UseGmState = !1, this.gkc = new Map, this.Ckc = [], this.h8C = [], this._kc = new DangoDungeonCommandQueue_1.DangoDungeonCommandQueue, this.WFc = void 0, this.IsDungeonPlaying = !1, this.DungeonMatchId = 0, this.IsReplayDungeon = !1, this.LeaveDungeonOnEnd = !1, this.OnDangoDungeonEnd = e => {
+            UiSceneDangoActorManager_1.UiSceneDangoActorManager.SetAllActorVisible(!0), this.j01(), this.UxC(), UiManager_1.UiManager.CloseView("RacingBetsGamePlayView", () => {
                 this.N11()
             }), this.IsDungeonPlaying = !1, this.LeaveDungeonOnEnd && InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         }, this.OnDangoDungeonPreviewEnd = e => {
-            this.IsDungeonPlaying = !1, this.LeaveDungeonOnEnd && InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
-        }, this.ne1 = [], this.Nx1 = void 0, this.Od1 = void 0, this.yO1 = !1, this.Kz1 = 0, this.Xz1 = 0
+            this.LeaveDungeonOnEnd && InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
+        }, this.xxC = [], this.BxC = new Map, this.ne1 = [], this.Nx1 = void 0, this.Od1 = void 0, this.yO1 = !1, this.Kz1 = 0, this.Xz1 = 0
     }
     OnClear() {
-        return this.Fd1(), !0
+        return this.UxC(), this.Fd1(), !0
     }
     OnPlayerInfoUpdate(e) {
         this.ETc ? this.ETc.RefreshPlayerData(e) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "OnPlayerInfoUpdate SeasonData is not undefined")
@@ -53,6 +54,9 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
     OnRacingBetsOddsUpdate(e) {
         var t;
         this.ETc && (t = this.ETc.GetLegMatchData(e.mJ_)) && t.RefreshDangoOdds(e)
+    }
+    OnRacingBetsCloseSettleMenu(e) {
+        this.ETc && this.ETc.AddCloseSettleLegMatchId(e)
     }
     RefreshLegMatchResult(e) {
         var t;
@@ -82,43 +86,45 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
     GetRacingBetsBulletScreen(e) {
         if (!this.ETc) return [];
         var t = [];
-        for (const a of ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsBulletScreenList(this.ETc.Id)) a.Type !== e || 0 !== a.DangoId && !this.GetDungeonDangoInfo(a.DangoId) || t.push(a);
+        for (const n of ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsBulletScreenList(this.ETc.Id)) n.Type !== e || 0 !== n.DangoId && !this.GetDungeonDangoInfo(n.DangoId) || t.push(n);
         return t
     }
     IsFinalLegMatch(e) {
         return !!this.ETc && this.ETc.IsFinalLegMatch(e)
     }
-    RacingBetsMatchStart(t, a) {
+    RacingBetsMatchStart(t, n) {
         if (this.IsDungeonPlaying) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBets玩法重复开始");
         else {
-            this.IsDungeonPlaying = !0, this.DungeonMatchId = t, this.IsReplayDungeon = a.Ep1, this.pkc(a.zz_), this.H01(t), this._kc.Init(), this._kc.BindCommandQueueEndCallBack(this.OnDangoDungeonEnd), this.vkc(this.Ckc), this.ykc();
-            for (let e = 0; e < a.BJ_.length; e++) {
-                var n = a.BJ_[e];
-                this.RacingBetsMatchRoundRefresh(t, n, e === a.BJ_.length - 1)
+            this.IsDungeonPlaying = !0, this.DungeonMatchId = t, this.IsReplayDungeon = n.Ep1, this.pkc(n.zz_), this.H01(t), this._kc.Init(), this._kc.BindCommandQueueEndCallBack(this.OnDangoDungeonEnd), this.vkc(this.h8C), this.ykc();
+            for (let e = 0; e < n.BJ_.length; e++) {
+                var a = n.BJ_[e];
+                this.RacingBetsMatchRoundRefresh(t, a, e === n.BJ_.length - 1)
             }
             this._kc.Execute()
         }
     }
     pkc(e) {
         this.Ckc = [], this.gkc.clear();
+        var t = [];
         for (const a of e) {
-            var t = new RacingBetsDungeonDangoInfo_1.RacingBetsDungeonDangoInfo(a);
-            this.gkc.set(t.DangoId, t), this.Ckc.push(t)
+            var n = new RacingBetsDungeonDangoInfo_1.RacingBetsDungeonDangoInfo(a);
+            this.gkc.set(n.DangoId, n), n.IsAbuDango() ? t.push(n) : this.Ckc.push(n)
         }
         this.Ckc.sort((e, t) => e.CurPoint !== t.CurPoint ? t.CurPoint - e.CurPoint : t.High - e.High);
-        for (let e = 0; e < this.Ckc.length; e++) this.Ckc[e].Rank = e + 1
+        for (let e = 0; e < this.Ckc.length; e++) this.Ckc[e].Rank = e + 1;
+        this.h8C = [...this.Ckc, ...t]
     }
-    RacingBetsMatchRoundRefresh(e, t, a) {
-        var n;
-        this.RacingBetsMatchRoundActionRefresh(t), t.gBc ? (this.RefreshLegMatchResult(t.j7n), n = this.ETc.GetLegMatchData(e), this.Qv1(n)) : a && this.V11(this.ETc.Id, e, t.AJ_ + 1)
+    RacingBetsMatchRoundRefresh(e, t, n) {
+        var a;
+        this.RacingBetsMatchRoundActionRefresh(t), t.gBc ? (this.RefreshLegMatchResult(t.j7n), a = this.ETc.GetLegMatchData(e), this.Qv1(a)) : n && this.V11(this.ETc.Id, e, t.AJ_ + 1)
     }
     RacingBetsMatchPreview(e, t) {
-        this.IsDungeonPlaying ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBets玩法重复开始") : (this.IsDungeonPlaying = !0, this.DungeonMatchId = e, this.pkc(t.zz_), this.H01(e), this._kc.Init(), this._kc.BindCommandQueueEndCallBack(this.OnDangoDungeonPreviewEnd), this.vkc(this.Ckc), this.j11(), this._kc.Execute())
+        this.IsDungeonPlaying ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBets玩法重复开始") : (this.IsDungeonPlaying = !0, this.DungeonMatchId = e, this.pkc(t.zz_), this.H01(e), this._kc.Init(), this._kc.BindCommandQueueEndCallBack(this.OnDangoDungeonPreviewEnd), t = 1 === this.GetRacingBetsLegMatchData(e)?.Type ? this.h8C.filter(e => e.IsAbuDango()) : this.h8C, this.vkc(t), this.j11(!0), this._kc.Execute())
     }
     RacingBetsMatchRoundActionRefresh(t) {
-        for (const a of t.ga1) {
+        for (const n of t.ga1) {
             let e = void 0;
-            switch (a.n3s) {
+            switch (n.n3s) {
                 case Protocol_1.Aki.Protocol.Ca1.Proto_MatchStart:
                     e = this.Skc();
                     break;
@@ -126,52 +132,62 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
                     e = this.Za1();
                     break;
                 case Protocol_1.Aki.Protocol.Ca1.DangoRoundStart:
-                    e = this.eh1(a.ma1.Kz_);
+                    e = this.eh1(n.ma1.Kz_);
                     break;
                 case Protocol_1.Aki.Protocol.Ca1.Proto_MatchRoundDice:
-                    e = this.Ekc(t.AJ_, a.ca1.ca1);
+                    e = this.Ekc(t.AJ_, n.ca1.ca1);
                     break;
                 case Protocol_1.Aki.Protocol.Ca1.Proto_DangoMove:
-                    e = this.Tkc(a.TJ_);
+                    e = this.Tkc(n.TJ_);
                     break;
                 case Protocol_1.Aki.Protocol.Ca1.Proto_DangoSkill:
-                    e = this.bkc(a.LJ_);
+                    e = this.bkc(n.LJ_);
                     break;
                 case Protocol_1.Aki.Protocol.Ca1.Proto_DangoChangeHigh:
-                    e = this.Lkc(a.wJ_);
+                    e = this.Lkc(n.wJ_);
                     break;
                 case Protocol_1.Aki.Protocol.Ca1.fa1:
-                    e = this.rn1(a.fa1.Kz_);
+                    e = this.rn1(n.fa1.Kz_);
                     break;
                 case Protocol_1.Aki.Protocol.Ca1.Yy1:
-                    e = this.yS1(a.Yy1.Kz_);
+                    e = this.yS1(n.Yy1.Kz_);
                     break;
                 case Protocol_1.Aki.Protocol.Ca1.fI1:
-                    e = this.mT1(a.fI1.Kz_)
+                    e = this.mT1(n.fI1.Kz_);
+                    break;
+                case Protocol_1.Aki.Protocol.Ca1.ARC:
+                    e = this.VbC(n.ARC);
+                    break;
+                case Protocol_1.Aki.Protocol.Ca1.S8C:
+                    e = this.x8C(n.S8C);
+                    break;
+                case Protocol_1.Aki.Protocol.Ca1.lxC:
+                    e = this.kxC(n.lxC)
             }
-            e.ActionIndex = a.mTs, e.PushBulletScreenTimes(a.vNc)
+            e.ActionIndex = n.mTs, e.PushBulletScreenTimes(n.vNc)
         }
     }
-    RefreshBetsDangoRankInfo(t) {
-        let a = !1;
-        for (let e = 0; e < t.length; e++) {
-            var n = t[e],
-                n = this.gkc.get(n);
-            n && (n.Rank !== e + 1 && (a = !0), n.LastRank = n.Rank, n.Rank = e + 1)
+    RefreshBetsDangoRankInfo(e) {
+        let t = !1,
+            n = 1;
+        for (const i of e) {
+            var a = this.gkc.get(i);
+            !a || a.IsAbuDango() || (a.Rank !== n && (t = !0), a.LastRank = a.Rank, a.Rank = n, n++)
         }
-        return a && this.Ckc.sort((e, t) => e.Rank - t.Rank), a
+        return t && this.Ckc.sort((e, t) => e.Rank - t.Rank), t
     }
     vkc(e) {
-        var t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetMapPointList(this.ETc.Id),
-            e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsInitDungeonCommand(e, t);
+        var t = this.ETc.Id,
+            n = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetMapPointList(t),
+            e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsInitDungeonCommand(e, n, t);
         return this._kc.AddCommand(e), e
     }
     ykc() {
         var e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateOpenRacingBetsGameplayView();
         return this._kc.AddCommand(e), e
     }
-    j11() {
-        var e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateOpenRacingBetsGamePlayPreviewView();
+    j11(e = !1) {
+        e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateOpenRacingBetsGamePlayPreviewView(e);
         return this._kc.AddCommand(e), e
     }
     Skc() {
@@ -206,8 +222,8 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
         e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsChangeDangoCameraBlendCommand(e);
         return this._kc.AddCommand(e), e
     }
-    V11(e, t, a) {
-        e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsNextRoundRequestCommand(e, t, a);
+    V11(e, t, n) {
+        e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsNextRoundRequestCommand(e, t, n);
         return this._kc.AddCommand(e), e
     }
     Qv1(e) {
@@ -222,14 +238,26 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
         e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsDangoRankChangeCommand(e);
         return this._kc.AddCommand(e), e
     }
+    VbC(e) {
+        e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsDangoTransmitCommand(e);
+        return this._kc.AddCommand(e), e
+    }
+    x8C(e) {
+        e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsBlackHoleTransmitCommand(e);
+        return this._kc.AddCommand(e), e
+    }
+    kxC(e) {
+        e = DangoDungeonCommandFactory_1.DangoDungeonCommandFactory.CreateRacingBetsOrganEffectCommand(e);
+        return this._kc.AddCommand(e), e
+    }
     CloseDangoGamePlayPreviewView() {
         UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsGamePlayPreviewView", !0), UiSceneDangoActorManager_1.UiSceneDangoActorManager.SetAllActorVisible(!0), this.j01(), UiManager_1.UiManager.CloseView("RacingBetsGamePlayPreviewView", () => {
-            this.N11(), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsGamePlayPreviewView", !1)
+            this.UxC(), this.IsDungeonPlaying = !1, this.N11(), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsGamePlayPreviewView", !1)
         })
     }
     N11() {
         ModelManager_1.ModelManager.ChessModel.ClearAll();
-        for (const t of this.Ckc) {
+        for (const t of this.gkc.values()) {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t.EntityId);
             e && CreatureController_1.CreatureController.SetEntityEnable(e.Entity, !1, "RacingBetsModel inactive dango")
         }
@@ -244,7 +272,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
     j01() {
         4 === this.ETc.GetCurLegMatchData().GetLegMatchState() ? AudioSystem_1.AudioSystem.SetState(RacingBetsDefine_1.RACING_BETS_AUDIO_STATE_GROUP, "race_finals") : AudioSystem_1.AudioSystem.SetState(RacingBetsDefine_1.RACING_BETS_AUDIO_STATE_GROUP, "none")
     }
-    GetDungeonDangoList() {
+    GetDungeonRankDangoList() {
         return this.Ckc
     }
     GetDungeonDangoInfo(e) {
@@ -273,6 +301,27 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
     CheckInRacingBetsDungeon() {
         return 31 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.CreatureModel.GetInstanceId())?.InstSubType && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()
     }
+    AddDungeonEffectHandle(e) {
+        0 !== e && this.xxC.push(e)
+    }
+    AddPointDynamicEffect(e, t) {
+        0 !== t && this.BxC.set(e, t)
+    }
+    RefreshPointDynamicEffect(e) {
+        var t, n = this.BxC.get(e);
+        n && EffectSystem_1.EffectSystem.IsValid(n) && (t = ModelManager_1.ModelManager.ChessModel.GetChessboardPoint(e)) && (t = t.HasItem(), EffectSystem_1.EffectSystem.SetEffectHidden(n, t, `[RefreshPointDynamicEffect] Point ${e} has item: ` + t))
+    }
+    SetActivePointDynamicEffect(e, t) {
+        var n = this.BxC.get(e);
+        n && EffectSystem_1.EffectSystem.IsValid(n) && EffectSystem_1.EffectSystem.SetEffectHidden(n, t, `[SetActivePointDynamicEffect] Point ${e} is active: ` + t)
+    }
+    RefreshPointsDynamicEffects(e) {
+        for (const t of Array.from(new Set(e))) this.RefreshPointDynamicEffect(t)
+    }
+    UxC() {
+        for (const e of this.xxC) EffectSystem_1.EffectSystem.IsValid(e) && EffectSystem_1.EffectSystem.StopEffectById(e, "[RacingBetsModel.ClearDungeonEffects]", !0);
+        this.xxC.length = 0, this.BxC.clear()
+    }
     GetIsFromActivityOpenDungeon() {
         var e = this.yO1;
         return this.yO1 = !1, e
@@ -289,7 +338,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
     RacingBetsRankRefresh(e) {
         if (this.ne1 = [], e.f91) {
             var t = e.H6n,
-                a = (this.Nx1 = {
+                n = (this.Nx1 = {
                     RankStatus: t,
                     RankNum: 0,
                     HeadIcon: e.f91.lJ_,
@@ -298,7 +347,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
                     CashNum: e.f91._J_
                 }, t === Protocol_1.Aki.Protocol.R8c.Proto_Top50 && (this.Nx1.RankNum = e.E8c), ModelManager_1.ModelManager.PlayerInfoModel?.GetId());
             for (const i of e.jRs) {
-                var n = {
+                var a = {
                     PlayerId: i.W5n,
                     PlayerHeadPhoto: i.lJ_,
                     RankNum: i.cJ_,
@@ -306,14 +355,14 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
                     HitNum: i.aJ_,
                     CashNum: i._J_
                 };
-                t === Protocol_1.Aki.Protocol.R8c.cJ_ && n.PlayerId === a && (this.Nx1.RankNum = n.RankNum), this.ne1.push(n)
+                t === Protocol_1.Aki.Protocol.R8c.cJ_ && a.PlayerId === n && (this.Nx1.RankNum = a.RankNum), this.ne1.push(a)
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "团子排行榜数据异常，没有自身数据", ["data", e])
     }
     GetRacingBetsHistoryData() {
         if (this.ETc) {
             var e = [];
-            for (const t of this.ETc.GetReverseLegMatchList()) 0 !== t.BetDangoId && e.push(t);
+            for (const t of this.ETc.GetReverseLegMatchList()) 0 !== t.GetLegMatchState() && e.push(t);
             return e
         }
     }
@@ -336,15 +385,15 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
         this.Od1 && (TimerSystem_1.RealTimeTimerSystem.Remove(this.Od1), this.Od1 = void 0)
     }
     CheckRankRedDot() {
-        var e, t, a, n, i;
-        this.ETc && (this.Fd1(), e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsRankViewRecord) ?? ModelManager_1.ModelManager.RacingBetsModel.CreateDefaultRedDotState(), t = (a = this.ETc.GetCurLegMatchRankOpenTime())[0], a = a[1], n = TimeUtil_1.TimeUtil.GetServerTimeStamp(), i = e.HasViewed, e.LastViewedData < t ? n < t ? this.qd1(t - n + 1) : (e.HasViewed = !1, e.LastViewedData = t, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsRankViewRecord, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsRedDotUpdate), 0 !== a && n < a && this.qd1(a - n + 1)) : i && 0 !== a && n < a && this.qd1(a - n + 1))
+        var e, t, n, a, i;
+        this.ETc && (this.Fd1(), e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsRankViewRecord) ?? ModelManager_1.ModelManager.RacingBetsModel.CreateDefaultRedDotState(), t = (n = this.ETc.GetCurLegMatchRankOpenTime())[0], n = n[1], a = TimeUtil_1.TimeUtil.GetServerTimeStamp(), i = e.HasViewed, e.LastViewedData < t ? a < t ? this.qd1(t - a + 1) : (e.HasViewed = !1, e.LastViewedData = t, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsRankViewRecord, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsRedDotUpdate), 0 !== n && a < n && this.qd1(n - a + 1)) : i && 0 !== n && a < n && this.qd1(n - a + 1))
     }
     CheckMatchRedDot() {
         if (this.ETc) {
             var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsMatchViewRecord) ?? ModelManager_1.ModelManager.RacingBetsModel.CreateDefaultRedDotState();
             let e = 0;
-            var a, n = this.ETc.GetCurLegMatchData();
-            n && (a = n.Id, e = n.IsLegMatchFinished() ? a : Math.max(0, a - 1)), (!t.HasViewed || e > t.LastViewedData) && (t.HasViewed = !1, t.LastViewedData = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsMatchViewRecord, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsRedDotUpdate))
+            var n, a = this.ETc.GetCurLegMatchData();
+            a && (n = a.Id, e = a.IsLegMatchFinished() ? n : Math.max(0, n - 1)), (!t.HasViewed || e > t.LastViewedData) && (t.HasViewed = !1, t.LastViewedData = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsMatchViewRecord, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsRedDotUpdate))
         }
     }
     GetRacingBetsBulletScreenAlpha() {

@@ -18,11 +18,11 @@ class TsAnimNotifyStateRotateBonesToTarget extends UE.KuroAnimNotifyState {
     K2_NotifyBegin(t, e, s) {
         this.Init();
         var i, r, t = t.GetOwner();
-        return !!t.CharacterActorComponent && !!(i = t.GetEntityNoBlueprint()?.GetComponent(188)?.RotateBonesToTargetMgr) && ((r = this.HandleMap.get(t)) && i.StopBoneToTarget(r, .1), tmpVector.FromUeVector(this.DefaultOffset), tmpVector.Z += t.CharacterActorComponent.DefaultHalfHeight, i.SetDefaultTarget(tmpVector, this.LerpSpeed, this.TargetUpdateThreshold), this.HandleMap.set(t, i.SetBoneToTarget(this.BoneNames, this.StartLerpTime)), !0)
+        return !!t.CharacterActorComponent && !!(i = t.GetEntityNoBlueprint()?.GetComponent(190)?.RotateBonesToTargetMgr) && ((r = this.HandleMap.get(t)) && i.StopBoneToTarget(r, .1), tmpVector.FromUeVector(this.DefaultOffset), tmpVector.Z += t.CharacterActorComponent.DefaultHalfHeight, i.SetDefaultTarget(tmpVector, this.LerpSpeed, this.TargetUpdateThreshold), this.HandleMap.set(t, i.SetBoneToTarget(this.BoneNames, this.StartLerpTime)), !0)
     }
     K2_NotifyEnd(t, e) {
         var s, i, t = t.GetOwner();
-        return !!t.CharacterActorComponent && !!(s = t.GetEntityNoBlueprint()?.GetComponent(188)?.RotateBonesToTargetMgr) && ((i = this.HandleMap.get(t)) && (s.StopBoneToTarget(i, this.EndLerpTime), this.HandleMap.delete(t)), !0)
+        return !!t.CharacterActorComponent && !!(s = t.GetEntityNoBlueprint()?.GetComponent(190)?.RotateBonesToTargetMgr) && ((i = this.HandleMap.get(t)) && (s.StopBoneToTarget(i, this.EndLerpTime), this.HandleMap.delete(t)), !0)
     }
     GetNotifyName() {
         return "控制多根骨骼朝向目标"

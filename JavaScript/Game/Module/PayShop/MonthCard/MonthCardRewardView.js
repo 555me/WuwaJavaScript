@@ -8,11 +8,11 @@ const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
+    UiInteractLogReport_1 = require("../../../Ui/LogReport/UiInteractLogReport"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ItemRewardController_1 = require("../../ItemReward/ItemRewardController"),
     RewardItemData_1 = require("../../ItemReward/RewardData/RewardItemData"),
-    SplashScreenController_1 = require("../../SplashScreen/SplashScreenController"),
-    UiInteractLogReport_1 = require("../../../Ui/LogReport/UiInteractLogReport");
+    SplashScreenController_1 = require("../../SplashScreen/SplashScreenController");
 class MonthCardRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Jkt = 0, this.Y2i = 0, this.J2i = () => {
@@ -47,7 +47,7 @@ class MonthCardRewardView extends UiViewBase_1.UiViewBase {
         this.Jkt = e[0].ItemId, this.Y2i = e[1], this.Og(), this.UiViewSequence.PlaySequence("Loop")
     }
     Og() {
-        ModelManager_1.ModelManager.MonthCardModel.CanShowDailyRewardView = !1, this.GetText(1).SetText(ModelManager_1.ModelManager.MonthCardModel.GetRemainDayText("e2b54e"))
+        ModelManager_1.ModelManager.MonthCardModel.CanShowDailyRewardView = !1, this.GetText(1).SetText(ModelManager_1.ModelManager.MonthCardModel.GetRemainDays().toString())
     }
 }
 exports.MonthCardRewardView = MonthCardRewardView;

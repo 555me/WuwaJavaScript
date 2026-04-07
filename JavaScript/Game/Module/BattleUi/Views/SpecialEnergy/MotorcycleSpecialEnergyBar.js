@@ -38,7 +38,7 @@ class MotorcycleSpecialEnergyBar {
         ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? (this.rtf = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.MotorcycleEntityHandle, this.$Bf(), this.WBf(this.rtf.Entity)) : (this.$Bf(), this.jBf(), this.rtf = void 0), t !== this.IsEnable() && this.GBf?.()
     }
     WBf(t) {
-        t = t.GetComponent(218);
+        t = t.GetComponent(220);
         this.OBf = t.ListenForTagAddOrRemove(923901365, this.VBf), t.HasTag(923901365) && this.HBf()
     }
     $Bf() {

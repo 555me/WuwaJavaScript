@@ -17,10 +17,10 @@ const UE = require("ue"),
     FurnitureHandBookItem_1 = require("./FurnitureHandBookItem");
 class FurnitureHandBookView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CurSelectedFurnitureData = void 0, this.kcg = [], this.CurShowDataList = [], this.oBg = void 0, this.S9t = [], this.zJa = void 0, this.p1g = void 0, this.qcg = void 0, this.Ept = void 0, this._5e = () => {
+        super(...arguments), this.CurSelectedFurnitureData = void 0, this.kcg = [], this.CurShowDataList = [], this.nBg = void 0, this.S9t = [], this.zJa = void 0, this.p1g = void 0, this.qcg = void 0, this.Ept = void 0, this._5e = () => {
             this.CloseMe()
         }, this.y1g = (t, e) => {
-            this.oBg = this.S9t[t], this.Ocg(), this.RefreshGrid(), this.SelectProxy()
+            this.nBg = this.S9t[t], this.Ocg(), this.RefreshGrid(), this.SelectProxy()
         }, this.Qld = () => {
             var t = new FurnitureHandBookItem_1.FurnitureHandBookItem;
             return t.BindOnExtendToggleStateChanged(t => {
@@ -75,7 +75,7 @@ class FurnitureHandBookView extends UiViewBase_1.UiViewBase {
         }
     }
     Ocg() {
-        const e = this.oBg?.TagList;
+        const e = this.nBg?.TagList;
         e ? this.CurShowDataList = this.kcg.filter(t => e.includes(t.FurnitureConfig.TagId)) : this.CurShowDataList = this.kcg, this.aSg()
     }
     aSg() {

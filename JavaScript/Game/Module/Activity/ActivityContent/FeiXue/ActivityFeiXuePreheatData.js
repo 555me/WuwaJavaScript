@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FeiXuePreheatTaskData = exports.ActivityFeiXuePreheatData = void 0;
 const FeiXuePreheatById_1 = require("../../../../../Core/Define/ConfigQuery/FeiXuePreheatById"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
@@ -11,23 +12,23 @@ const FeiXuePreheatById_1 = require("../../../../../Core/Define/ConfigQuery/FeiX
     ActivityData_1 = require("../../ActivityData");
 class ActivityFeiXuePreheatData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.r$g = new Map, this.o$g = new Map
+        super(...arguments), this.A$g = new Map, this.D$g = new Map
     }
     PhraseEx(t) {
-        t = t.K8g?.X8g;
+        t = t.S8g?.M8g;
         t && this.InitFeiXuePreheatData(t)
     }
     InitFeiXuePreheatData(t) {
-        this.r$g.clear();
+        this.A$g.clear();
         for (const i of t) {
-            this.r$g.set(i.s5n, i);
+            this.A$g.set(i.s5n, i);
             var e = new FeiXuePreheatTaskData(i);
-            this.o$g.set(i.s5n, e)
+            this.D$g.set(i.s5n, e)
         }
     }
     UpdateFeiXuePreheatInfo(t) {
-        this.r$g.set(t.s5n, t);
-        var e = this.o$g.get(t.s5n);
+        this.A$g.set(t.s5n, t);
+        var e = this.D$g.get(t.s5n);
         e && e.UpdateTaskData(t)
     }
     GetExDataFinishShowState() {
@@ -37,84 +38,84 @@ class ActivityFeiXuePreheatData extends ActivityData_1.ActivityBaseData {
         return this.IsExistClaimableTask() || this.IsFirstDoingTaskIsUnClick()
     }
     GetTaskDataList() {
-        return [...this.o$g.values()]
+        return [...this.D$g.values()]
     }
     GetTaskDataSortList() {
-        var t = [...this.o$g.values()];
+        var t = [...this.D$g.values()];
         return t.sort((t, e) => this.Jue(t) - this.Jue(e)), t
     }
     Jue(t) {
         return t.IsUnclaimed ? 0 : t.IsDoing ? 1 : t.IsLock ? 2 : 3
     }
     GetTotalTaskNum() {
-        return this.r$g.size
+        return this.A$g.size
     }
     GetClaimableOrFinishedTaskNum() {
         let t = 0;
-        for (const e of this.r$g.values()) 2 <= e.Y4n && t++;
+        for (const e of this.A$g.values()) 2 <= e.Y4n && t++;
         return t
     }
     GetFinishedTaskNum() {
         let t = 0;
-        for (const e of this.r$g.values()) 3 === e.Y4n && t++;
+        for (const e of this.A$g.values()) 3 === e.Y4n && t++;
         return t
     }
     IsExistClaimableTask() {
-        for (const t of this.r$g.values())
+        for (const t of this.A$g.values())
             if (2 === t.Y4n) return !0;
         return !1
     }
     GetFirstDoingTaskIndex() {
-        var e = [...this.r$g.values()];
-        for (let t = 0; t < this.r$g.size; t++)
+        var e = [...this.A$g.values()];
+        for (let t = 0; t < this.A$g.size; t++)
             if (1 === e[t].Y4n) return t;
         return -1
     }
     GetLastFinishedTaskIndex() {
-        var e = [...this.r$g.values()];
+        var e = [...this.A$g.values()];
         for (let t = e.length - 1; 0 <= t; t--)
             if (2 === e[t].Y4n) return t;
         return -1
     }
     IsFirstDoingTaskIsUnClick() {
         var t, e = this.GetFirstDoingTaskIndex();
-        return -1 !== e && ((t = ModelManager_1.ModelManager.ServerStorageModel.Get(27)).Has(e) ? 1 === t.Get(e) : (t.Set(e, 1), !0))
+        return -1 !== e && ((t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FeiXuePreheatSubViewRedDot)).Has(e) ? 1 === t.Get(e) : (t.Set(e, 1), !0))
     }
     CancelFirstDoingTaskRedDot() {
-        var t, e = this.GetFirstDoingTaskIndex(); - 1 !== e && ((t = ModelManager_1.ModelManager.ServerStorageModel.Get(27)).Has(e) && t.Set(e, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
+        var t, e = this.GetFirstDoingTaskIndex(); - 1 !== e && ((t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FeiXuePreheatSubViewRedDot)).Has(e) && t.Set(e, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
     }
     IsAllTaskClaimable() {
-        for (const t of this.r$g.values())
+        for (const t of this.A$g.values())
             if (t.Y4n < 2) return !1;
         return !0
     }
     IsAllTaskFinish() {
-        for (const t of this.r$g.values())
+        for (const t of this.A$g.values())
             if (3 !== t.Y4n) return !1;
         return !0
     }
     IsAllTaskDone() {
-        for (const t of this.r$g.values())
+        for (const t of this.A$g.values())
             if (2 !== t.Y4n && 3 !== t.Y4n) return !1;
         return !0
     }
     GetTaskData(t) {
-        return this.r$g.get(t)
+        return this.A$g.get(t)
     }
     GetClaimableTaskIdList() {
         var t = [];
-        for (const e of this.r$g.values()) 2 === e.Y4n && t.push(e.s5n);
+        for (const e of this.A$g.values()) 2 === e.Y4n && t.push(e.s5n);
         return t
     }
     GetBtnGoShowTaskData() {
         let t = void 0,
             e = void 0,
             i = !1;
-        for (const a of this.r$g.values()) 1 === a.Y4n && (e = new FeiXuePreheatTaskData(a)), i || 0 !== a.Y4n || (t = new FeiXuePreheatTaskData(a), i = !0);
+        for (const r of this.A$g.values()) 1 === r.Y4n && (e = new FeiXuePreheatTaskData(r)), i || 0 !== r.Y4n || (t = new FeiXuePreheatTaskData(r), i = !0);
         return e ?? t
     }
     GetLastTaskData() {
-        var t = [...this.r$g.values()];
+        var t = [...this.A$g.values()];
         return new FeiXuePreheatTaskData(t[t.length - 1])
     }
     GetHasPlayFinishAnimation(t) {

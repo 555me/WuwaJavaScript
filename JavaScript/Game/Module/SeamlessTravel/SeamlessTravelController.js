@@ -70,11 +70,11 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase {
         l.UseTreadmill = !1, l.UseKeepKite = !1, l.UseKeepMovementMode = !1;
         let _ = void 0,
             n = void 0;
-        return r?.Valid && (e.KeepMovementStateFeatures?.KeepKite && (a = r?.GetComponent(107))?.GetIsHooking() && "KiteHook" === a.GetCurrentTarget()?.GetHookInteractType() && (l.UseKeepKite = !0), l.UseKeepKite ? (l.UseKeepMovementMode = !0, _ = 6, n = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE) : e.KeepMovementStateFeatures && (t = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(e)) && (l.UseKeepMovementMode = !0, _ = t[0], n = t[1]), l.UseKeepMovementMode ? l.UseTreadmill = !1 : l.UseTreadmill = !0), l.UseTreadmill && (l.SeamlessTravelTreadmill = new SeamlessTravelTreadmill_1.SeamlessTravelTreadmill, l.SeamlessTravelTreadmill.Init(e, e => {
+        return r?.Valid && (e.KeepMovementStateFeatures?.KeepKite && (a = r?.GetComponent(109))?.GetIsHooking() && "KiteHook" === a.GetCurrentTarget()?.GetHookInteractType() && (l.UseKeepKite = !0), l.UseKeepKite ? (l.UseKeepMovementMode = !0, _ = 6, n = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE) : e.KeepMovementStateFeatures && (t = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(e)) && (l.UseKeepMovementMode = !0, _ = t[0], n = t[1]), l.UseKeepMovementMode ? l.UseTreadmill = !1 : l.UseTreadmill = !0), l.UseTreadmill && (l.SeamlessTravelTreadmill = new SeamlessTravelTreadmill_1.SeamlessTravelTreadmill, l.SeamlessTravelTreadmill.Init(e, e => {
             l.MeshAssetLoadedPromise?.SetResult(e)
         })), l.UseKeepMovementMode && (l.SeamlessTravelKeepMovementMode = new SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode, l.SeamlessTravelKeepMovementMode.SetInitDataWithTargetMode(_, n), l.SeamlessTravelKeepMovementMode?.Init(e, e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:保持运动状态开始]"), l.SeamlessTravelKeepMovementMode?.AppearEffect()
-        })), l.UseKeepKite && ((a = (r?.GetComponent(107))?.GetCurrentTargetEntity()?.Entity)?.Valid && r?.Valid ? (l.SeamlessTravelKeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, l.SeamlessTravelKeepKite.SetInitData(a, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:风筝资产加载(开始)]"), l.SeamlessTravelKeepKite.Init(e, e => {
+        })), l.UseKeepKite && ((a = (r?.GetComponent(109))?.GetCurrentTargetEntity()?.Entity)?.Valid && r?.Valid ? (l.SeamlessTravelKeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, l.SeamlessTravelKeepKite.SetInitData(a, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:风筝资产加载(开始)]"), l.SeamlessTravelKeepKite.Init(e, e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:风筝资产加载(完成)]");
             var a = [];
             l.SeamlessTravelKeepKite.GetSeamlessTravelActors(a);
@@ -104,7 +104,7 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase {
                 s instanceof UE.SkeletalMeshComponent && (s.PrimaryComponentTick.bStartWithTickEnabled = !1)
             }
             var r = r?.CreatureData.GetEntityType();
-            r !== Protocol_1.Aki.Protocol.kks.Proto_SceneItem && (r === Protocol_1.Aki.Protocol.kks.Proto_Monster ? (r = e.Entity.GetComponent(50), a.SeamlessTravelTeamDefaultController.push(r.TsAiController), SeamlessTravelController.AddSeamlessTravelActor(r.TsAiController)) : (r = e.Entity.GetComponent(3), a.SeamlessTravelTeamDefaultController.push(r.DefaultController), SeamlessTravelController.AddSeamlessTravelActor(r.DefaultController)))
+            r !== Protocol_1.Aki.Protocol.kks.Proto_SceneItem && (r === Protocol_1.Aki.Protocol.kks.Proto_Monster ? (r = e.Entity.GetComponent(52), a.SeamlessTravelTeamDefaultController.push(r.TsAiController), SeamlessTravelController.AddSeamlessTravelActor(r.TsAiController)) : (r = e.Entity.GetComponent(3), a.SeamlessTravelTeamDefaultController.push(r.DefaultController), SeamlessTravelController.AddSeamlessTravelActor(r.DefaultController)))
         }
     }
     static AddSeamlessTravelActor(e) {
@@ -204,7 +204,7 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase {
         return !1
     }
     static SeamlessTravelingRefreshData(e) {
-        e.GetComponent(184)?.SeamlessTravelingRefresh(), e.GetComponent(223)?.SeamlessTravelingRefresh()
+        e.GetComponent(186)?.SeamlessTravelingRefresh(), e.GetComponent(225)?.SeamlessTravelingRefresh()
     }
 }(exports.SeamlessTravelController = SeamlessTravelController).qea = () => {
     var e = ModelManager_1.ModelManager.SeamlessTravelModel;

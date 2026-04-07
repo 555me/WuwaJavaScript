@@ -16,8 +16,8 @@ class HotFixBtnUiItem extends LaunchComponentsAction_1.LaunchComponentsAction {
     OnBeforeDestroy() {
         this.Callback && (this.Callback = void 0), this.GetButton(0).OnClickCallBack.Unbind()
     }
-    SetText(t) {
-        HotFixManager_1.HotFixManager.SetLocalText(this.GetText(1), t)
+    SetText(t, ...e) {
+        HotFixManager_1.HotFixManager.SetLocalText(this.GetText(1), t, ...e)
     }
     BindClickCallback(t) {
         this.Callback = t

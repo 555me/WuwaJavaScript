@@ -54,7 +54,7 @@ class BigStuffedDollView extends UiTickViewBase_1.UiTickViewBase {
                         var a = t.GetGlobalTime();
                         if (this.ufl.StartCountDown(a), this.GetButton(8)?.SetSelfInteractive(!0), this.GetButton(1)?.SetSelfInteractive(!0), -1 !== this.E0) {
                             ControllerHolder_1.ControllerHolder.BigStuffedDollController.SetBooleanValueThenSendEvent(this.E0, COUNTDOWNOVER, !0);
-                            a = s.Entity.GetComponent(43);
+                            a = s.Entity.GetComponent(45);
                             if (!a) break;
                             a.BeginSkill(t.Config.NormalSkill)
                         }
@@ -156,7 +156,7 @@ class BigStuffedDollView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnBeforeDestroy() {
         this.cDl?.Clear(), this.cDl = void 0, this.mDl?.Clear(), this.mDl = void 0, this._Dl = void 0, this.uDl = void 0, ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(this.E0, COUNTDOWNSTART), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(this.E0, COUNTDOWNOVER), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(this.E0, GAMEOVER), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(this.E0, PRESS_FAIL_COUNT), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(this.E0, PRESS_COMMONAREA_SUCCESS_COUNT), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(this.E0, PRESS_PERFECTAREA_SUCCESS_COUNT), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(this.E0, PRESS_BONUSAREA_SUCCESS_COUNT), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(this.E0, FINISH_SKILL_OVER);
-        var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(43);
+        var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(45);
         e && e.EndSkill(ModelManager_1.ModelManager.BigStuffedDollModel.Config.NormalSkill, "BigStuffedDollView.OnBeforeDestroy")
     }
     OnAfterDestroy() {
@@ -218,7 +218,7 @@ class BigStuffedDollView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBigStuffedDollGameStageUpdate, this.gfl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBigStuffedDollArrowStayAreaUpdate, this.pfl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBigStuffedDollRingItemSequencePlayStart, this.nwl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreePrepareRollbackFinish, this.cJl)
     }
     async WGn(e) {
-        e ? (this.HDe = this.OpenParam, this.GetItem(0)?.SetUIActive(!1), ControllerHolder_1.ControllerHolder.BigStuffedDollController.SetBooleanValueThenSendEvent(this.E0, GAMEOVER, !0), (EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(43))?.BeginSkill(ModelManager_1.ModelManager.BigStuffedDollModel.Config.FinishSkill), this.ufl.Hide(() => {
+        e ? (this.HDe = this.OpenParam, this.GetItem(0)?.SetUIActive(!1), ControllerHolder_1.ControllerHolder.BigStuffedDollController.SetBooleanValueThenSendEvent(this.E0, GAMEOVER, !0), (EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(45))?.BeginSkill(ModelManager_1.ModelManager.BigStuffedDollModel.Config.FinishSkill), this.ufl.Hide(() => {
             ModelManager_1.ModelManager.BigStuffedDollModel.EnterNextGameStage()
         })) : (await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(16, 3), ControllerHolder_1.ControllerHolder.BigStuffedDollController.SetBooleanValueThenSendEvent(this.E0, GAMEOVER, !0), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(ModelManager_1.ModelManager.BigStuffedDollModel.BrokenRockEntityCreatureDataId, "DboQTEFailed"), this.GetItem(0)?.SetUIActive(!1), await this.ufl.HideAsync(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreePrepareRollbackFinish, this.cJl))
     }

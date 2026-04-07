@@ -37,8 +37,8 @@ class TsTaskSetTag extends TsTaskAbortImmediatelyBase_1.default {
         else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!1)
     }
     SetGameplayTag(t) {
-        this.TsIsCommonTag && (s = t.GetComponent(209)) && (i = this.TsGameplayTag.TagId, e = s.HasTag(i), this.TsIsAdd && !e ? s.AddTag(i) : !this.TsIsAdd && e && s.RemoveTag(i));
-        var s, i, e = t.GetComponent(218);
+        this.TsIsCommonTag && (s = t.GetComponent(211)) && (i = this.TsGameplayTag.TagId, e = s.HasTag(i), this.TsIsAdd && !e ? s.AddTag(i) : !this.TsIsAdd && e && s.RemoveTag(i));
+        var s, i, e = t.GetComponent(220);
         e && (s = this.TsGameplayTag.TagId, i = e.HasTag(s), this.TsIsAdd && !i ? e.AddTag(s) : !this.TsIsAdd && i && e.RemoveTag(s))
     }
 }

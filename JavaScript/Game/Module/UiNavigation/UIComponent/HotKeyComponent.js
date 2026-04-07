@@ -16,7 +16,7 @@ const Info_1 = require("../../../../Core/Common/Info"),
     UiNavigationUtil_1 = require("../UiNavigationUtil");
 class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.HotKeyMapIndex = 0, this.CurComponent = void 0, this.IsPress = !1, this.nqo = void 0, this.sqo = 0, this.HotKeyTextId = void 0, this.w7t = void 0, this.aqo = void 0, this.Xnl = void 0, this.b4g = !1, this.Dut = t => {
+        super(), this.HotKeyMapIndex = 0, this.CurComponent = void 0, this.IsPress = !1, this.nqo = void 0, this.sqo = 0, this.HotKeyTextId = void 0, this.w7t = void 0, this.aqo = void 0, this.Xnl = void 0, this.$4g = !1, this.Dut = t => {
             var i = this.GetActionName();
             StringUtils_1.StringUtils.IsEmpty(i) || i !== t || this.hqo()
         }, this.lqo = !1, this._qo = !1, this.HotKeyMapIndex = t, this.nqo = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHotKeyMapConfig(this.HotKeyMapIndex)
@@ -86,10 +86,10 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
     }
     SetVisibleMode(t, i, e = !1) {
         var s = this.sqo;
-        this.Cqo(t, i), (this.sqo !== s || e || this.b4g) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigationHotKey", 10, "[LogicMode]当前设置可见性模式", ["配置id", this.HotKeyMapIndex], ["this.LogicMode", MathUtils_1.MathUtils.DecimalToBinary(this.sqo)], ["lastLogicMode", MathUtils_1.MathUtils.DecimalToBinary(s)], ["Tag", this.GetBindButtonTag()], ["Path", this.aqo]), this.b4g = !1, this.mqo(this.cqo()))
+        this.Cqo(t, i), (this.sqo !== s || e || this.$4g) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigationHotKey", 10, "[LogicMode]当前设置可见性模式", ["配置id", this.HotKeyMapIndex], ["this.LogicMode", MathUtils_1.MathUtils.DecimalToBinary(this.sqo)], ["lastLogicMode", MathUtils_1.MathUtils.DecimalToBinary(s)], ["Tag", this.GetBindButtonTag()], ["Path", this.aqo]), this.$4g = !1, this.mqo(this.cqo()))
     }
     OnlySetVisibleMode(t, i) {
-        this.b4g = !0, this.Cqo(t, i)
+        this.$4g = !0, this.Cqo(t, i)
     }
     SetHotKeyDescTextForce(t) {
         this.CurComponent.SetNameTextForce(!0), this.CurComponent.SetNameText(t)

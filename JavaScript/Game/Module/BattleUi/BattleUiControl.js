@@ -49,10 +49,10 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
         InputDistributeController_1.InputDistributeController.UnBindActions(e, this.bMe), InputDistributeController_1.InputDistributeController.UnBindActions(ModelManager_1.ModelManager.BattleUiModel.FormationPanelData.GetActionNames(), this.gTn), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(0, this.wQe), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(18, this.BQe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(19287, this.Omc), Net_1.Net.Register(25771, this.qmc)
+        Net_1.Net.Register(22586, this.Omc), Net_1.Net.Register(22912, this.qmc)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(19287), Net_1.Net.UnRegister(25771)
+        Net_1.Net.UnRegister(22586), Net_1.Net.UnRegister(22912)
     }
     static RefreshWorldFormationInputType() {
         var e = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData;
@@ -126,7 +126,7 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
     }
     static ResetFocus() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e?.Valid && e.Entity.GetComponent(34).ResetFocus()
+        e?.Valid && e.Entity.GetComponent(36).ResetFocus()
     }
     static TryOpenPureMode() {
         const t = ModelManager_1.ModelManager.BattleUiModel?.PureModeData;
@@ -144,6 +144,10 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
     static UpdateTimeDilationSkillButtonState() {
         var e = UiManager_1.UiManager.GetViewByName("BattleView");
         e && e.UpdateTimeDilationButton()
+    }
+    static OffsetMissionAnchor(e) {
+        var t = UiManager_1.UiManager.GetViewByName("BattleView");
+        t && t.OffsetMissionAnchor(e)
     }
     static PlayConcertoExtraEffect(e, t = 0) {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiConcertoExtraEffectRefresh, e, t)
@@ -212,8 +216,8 @@ exports.BattleUiControl = BattleUiControl, (_a = BattleUiControl).kQe = Stats_1.
 }, BattleUiControl.qmc = e => {
     ModelManager_1.ModelManager.BattleUiModel.RemoveGuest(e.hdc)
 }, BattleUiControl.M6l = e => {
-    e.IsRolePassenger(!0) && "Motorcycle" === e.VehicleType && ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.EnterVehicle(e)
+    e.IsRolePassenger(!0) && ("Motorcycle" === e.VehicleType && ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.EnterVehicle(e), ModelManager_1.ModelManager.BattleUiModel.JoystickData.EnterVehicle(e))
 }, BattleUiControl.E6l = e => {
-    e.IsRolePassenger(!0) && ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.LeaveVehicle(e)
+    e.IsRolePassenger(!0) && (ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.LeaveVehicle(e), ModelManager_1.ModelManager.BattleUiModel.JoystickData.LeaveVehicle(e))
 };
 //# sourceMappingURL=BattleUiControl.js.map

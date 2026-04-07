@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    RoleDefine_1 = require("../../RoleUi/RoleDefine"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     TowerData_1 = require("../TowerData"),
@@ -40,15 +41,15 @@ class TowerFloorItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.TDo = e, this.Rjt = !ModelManager_1.ModelManager.TowerModel.GetFloorIsUnlock(this.TDo);
         var r = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e),
-            s = (this.GetText(2).SetText("" + r.Floor), ModelManager_1.ModelManager.TowerModel.GetFloorData(this.TDo)),
-            o = (this.BDo = s?.Star ?? 0, []);
-        for (let e = 1; e <= TowerModel_1.FLOOR_STAR; e++) o.push(this.BDo >= e);
-        this.$be.RefreshByData(o);
+            o = (this.GetText(2).SetText("" + r.Floor), ModelManager_1.ModelManager.TowerModel.GetFloorData(this.TDo)),
+            s = (this.BDo = o?.Star ?? 0, []);
+        for (let e = 1; e <= TowerModel_1.FLOOR_STAR; e++) s.push(this.BDo >= e);
+        this.$be.RefreshByData(s);
         var h = [];
-        if (s)
-            for (const a of s.Formation) h.push(a.Q6n);
-        for (; h.length < TowerData_1.TOWER_TEAM_MAX_NUMBER;) h.push(0);
-        this.tFe.RefreshByData(h), this.SetTextureByPath(r.ItemBgPath, this.GetTexture(1)), this.Rjt ? this.GetExtendToggle(5).SetToggleState(2) : this.GetExtendToggle(5).SetToggleState(0), ModelManager_1.ModelManager.TowerModel.DefaultFloor === e && this.SetToggleState(1), this.GetItem(6).SetUIActive(s?.IsQuickPass ?? !1)
+        if (o)
+            for (const a of o.Formation) h.push(new RoleDefine_1.RoleDataWithBranch(a.Q6n, a.I8C));
+        for (; h.length < TowerData_1.TOWER_TEAM_MAX_NUMBER;) h.push(new RoleDefine_1.RoleDataWithBranch(0, 0));
+        this.tFe.RefreshByData(h), this.SetTextureByPath(r.ItemBgPath, this.GetTexture(1)), this.Rjt ? this.GetExtendToggle(5).SetToggleState(2) : this.GetExtendToggle(5).SetToggleState(0), ModelManager_1.ModelManager.TowerModel.DefaultFloor === e && this.SetToggleState(1), this.GetItem(6).SetUIActive(o?.IsQuickPass ?? !1)
     }
     BindOnClickToggle(e) {
         this.IDo = e

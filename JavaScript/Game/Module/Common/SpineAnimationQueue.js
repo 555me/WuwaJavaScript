@@ -4,17 +4,17 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.SpineAnimationQueue = void 0;
 class SpineAnimationQueue {
     constructor(i) {
-        this.qxg = i, this.Oxg = void 0, this.Gxg = void 0, this.Fxg = () => {
+        this.Oxg = i, this.Gxg = void 0, this.Fxg = void 0, this.Nxg = () => {
             var i;
-            this.Gxg = void 0, this.Oxg && 0 < this.Oxg.length && (i = this.Oxg.shift(), this.Gxg = this.qxg?.SetAnimation(i.LayerIndex, i.AnimationName, i.Loop), this.Gxg?.AnimationComplete.Add(this.Fxg))
+            this.Fxg = void 0, this.Gxg && 0 < this.Gxg.length && (i = this.Gxg.shift(), this.Fxg = this.Oxg?.SetAnimation(i.LayerIndex, i.AnimationName, i.Loop), this.Fxg?.AnimationComplete.Add(this.Nxg))
         }
     }
     PushAnimation(i, t, s) {
-        this.qxg && (this.Gxg ? (this.Oxg || (this.Oxg = []), this.Oxg?.push({
+        this.Oxg && (this.Fxg ? (this.Gxg || (this.Gxg = []), this.Gxg?.push({
             LayerIndex: i,
             AnimationName: t,
             Loop: s
-        })) : (this.Gxg = this.qxg.SetAnimation(i, t, s), this.Gxg?.AnimationComplete.Add(this.Fxg)))
+        })) : (this.Fxg = this.Oxg.SetAnimation(i, t, s), this.Fxg?.AnimationComplete.Add(this.Nxg)))
     }
 }
 exports.SpineAnimationQueue = SpineAnimationQueue;

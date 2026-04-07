@@ -43,13 +43,13 @@ class FlagChallengeAreaStrongholdPanel extends UiPanelBase_1.UiPanelBase {
         this.Pe = ModelManager_1.ModelManager.FlagChallengeModel.GetStrongholdData(e);
         var t, i, e = this.Pe.StrongholdConfig,
             a = ConfigManager_1.ConfigManager.UiResourceConfig,
-            l = (this.SetTextureByPath(e.MonsterIconPath, this.GetTexture(5)), this.GetArtText(1).SetText(e.MonsterLevel.toString()), this.TsC(e.MonsterLevel)),
+            l = (this.SetTextureByPath(e.MonsterIconPath, this.GetTexture(5)), this.GetArtText(1).SetText(e.MonsterLevel.toString()), this.KsC(e.MonsterLevel)),
             a = (this.SetTextureByPath(a.GetResourcePath(l), this.GetTexture(0)), this.DNe.SetContentByTextId(e.MonsterDesc), this.GetSprite(2).SetUIActive(this.Pe.IsPass), this.Pe.IsUnlocked()),
             l = this.GetButton(4),
             e = this.GetItem(8);
         a ? (i = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe), t = this.Pe.StrongholdConfig.ChallengeLevelId, i = i.GetLevelData(t).IsCompleted(), l.RootUIComp.SetUIActive(!i), e.SetUIActive(i)) : (l.RootUIComp.SetUIActive(!1), e.SetUIActive(!1)), this.GetItem(7).SetUIActive(!a)
     }
-    TsC(e) {
+    KsC(e) {
         switch (ModelManager_1.ModelManager.FlagChallengeModel.GetLevelDiffType(this.LOe, e)) {
             case 0:
                 return "T_EnemyFlagChallengeLevelGreenBg";

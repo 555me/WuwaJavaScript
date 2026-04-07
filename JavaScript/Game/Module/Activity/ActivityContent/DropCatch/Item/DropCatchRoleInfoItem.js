@@ -10,7 +10,7 @@ const UE = require("ue"),
     MAX_ROLE_INFO_VALUE = 5;
 class DropCatchRoleInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.gtC = void 0, this.CtC = () => {
+        super(...arguments), this.GtC = void 0, this.FtC = () => {
             return new DropCatchRoleBarItem_1.DropCatchRoleBarItem
         }
     }
@@ -23,7 +23,7 @@ class DropCatchRoleInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.gtC = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.CtC)
+        this.GtC = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.FtC)
     }
     Refresh(r, e, t) {
         var a = [];
@@ -40,7 +40,7 @@ class DropCatchRoleInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
             case 2:
                 o = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_GoldCatchIconCharge"), i = "CoinCatch_Character_Energy"
         }
-        o && this.SetSpriteByPath(o, this.GetSprite(0), !1), i && this.GetText(1)?.ShowTextNew(i), this.gtC?.RefreshByData(a)
+        o && this.SetSpriteByPath(o, this.GetSprite(0), !1), i && this.GetText(1)?.ShowTextNew(i), this.GtC?.RefreshByData(a)
     }
 }
 exports.DropCatchRoleInfoItem = DropCatchRoleInfoItem;

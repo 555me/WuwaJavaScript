@@ -6,7 +6,7 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     DAMAGE_EXPRESSION_CACHE = 100,
     builtinFunc = {
         EntityTagContainer: (e, t) => {
-            var a = t?.GetComponent(218);
+            var a = t?.GetComponent(220);
             if (a) return a.TagContainer;
             e.ErrorMsg?.push("获取实体TagContainer失败 实体ID" + t?.Id)
         },
@@ -15,8 +15,9 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
         ExecDamage: (e, t) => {
             if (0 === e.ContextType) {
                 e.DamageParam.DamageDataId = t;
-                var a = e.Victim.ExecuteBulletDamage(e.BulletEntityId, e.DamageParam, e.ContextId);
-                e.ToughResult += a
+                var a = e.Victim.ExecuteBulletDamage(e.BulletEntityId, e.DamageParam, e.ContextId),
+                    s = e.DamageResult;
+                s.ToughResult += a.ToughResult, s.IsAddEnergy = s.IsAddEnergy || a.IsAddEnergy
             } else if (1 === e.ContextType) e.DamageParam.DamageDataId = BigInt(t), e.Victim.ExecuteBuffDamage(e.DamageParam, e.Payload, e.ContextId);
             else if (2 === e.ContextType) e.DamageParam.DamageDataId = BigInt(t), e.Victim.ExecuteBuffShareDamage(e.DamageParam, e.Payload, e.ExtraRate, e.ContextId);
             else {

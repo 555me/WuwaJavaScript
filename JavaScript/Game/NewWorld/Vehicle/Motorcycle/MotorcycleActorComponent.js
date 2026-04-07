@@ -22,6 +22,15 @@ const Log_1 = require("../../../../Core/Common/Log"),
     TEX_MIP_OFFSET = -10,
     TEX_MIP_OFFSET_DEFAULT = 0;
 let MotorcycleActorComponent = MotorcycleActorComponent_1 = class MotorcycleActorComponent extends VehicleActorComponent_1.VehicleActorComponent {
+    constructor() {
+        super(...arguments), this.rvC = Vector_1.Vector.Create()
+    }
+    get AirRotateInputProxy() {
+        return this.rvC
+    }
+    SetAirRotateInput(t) {
+        this.rvC.DeepCopy(t)
+    }
     SetActorLocation(t, o, e) {
         return e ? (MathUtils_1.MathUtils.IsValidVector(t) ? (this.ActorInternal?.IsValid() && (VehicleActorComponent_1.VehicleActorComponent.TmpVector.FromUeVector(t), VehicleActorComponent_1.VehicleActorComponent.TmpVector.SubtractionEqual(this.ActorLocationProxy), this.CachedDesiredActorLocation.FromUeVector(t), this.IsChangingLocation = !0, this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(VehicleActorComponent_1.VehicleActorComponent.TmpVector.ToUeVectorOld(), Quat_1.Quat.Identity, e), this.IsChangingLocation = !1, this.CheckIsForbidSettingLocAndRot(!0), this.DebugMovementComp) && this.DebugMovementComp.MarkDebugRecord(o + ".SetActorLocation", 1), this.ResetLocationCachedTime(), this.OnTeleport()) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "SetActorLocation的value无效", ["value", t], ["CreatureDataId", this.CreatureData?.GetCreatureDataId()]), !1) : super.SetActorLocation(t, o, e)
     }
@@ -66,5 +75,5 @@ let MotorcycleActorComponent = MotorcycleActorComponent_1 = class MotorcycleActo
         e ? (MotorcycleActorComponent_1.TmpRotator.FromUeRotator(t), MotorcycleActorComponent_1.TmpRotator.Quaternion(MotorcycleActorComponent_1.TmpQuat), this.ActorQuatProxy.Multiply(MotorcycleActorComponent_1.TmpQuat, MotorcycleActorComponent_1.TmpQuat2), this.ActorQuatProxy.Inverse(MotorcycleActorComponent_1.TmpQuat), MotorcycleActorComponent_1.TmpQuat2.Multiply(MotorcycleActorComponent_1.TmpQuat, MotorcycleActorComponent_1.TmpQuat3), this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(Vector_1.Vector.ZeroVector, MotorcycleActorComponent_1.TmpQuat3.ToUeQuat(), e), this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(o + ".AddActorWorldRotation", 1), this.ResetRotationCachedTime()) : super.AddActorLocalRotation(t, o, e)
     }
 };
-MotorcycleActorComponent.TmpRotator = Rotator_1.Rotator.Create(), MotorcycleActorComponent.TmpQuat2 = Quat_1.Quat.Create(), MotorcycleActorComponent.TmpQuat3 = Quat_1.Quat.Create(), MotorcycleActorComponent = MotorcycleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(264)], MotorcycleActorComponent), exports.MotorcycleActorComponent = MotorcycleActorComponent;
+MotorcycleActorComponent.TmpRotator = Rotator_1.Rotator.Create(), MotorcycleActorComponent.TmpQuat2 = Quat_1.Quat.Create(), MotorcycleActorComponent.TmpQuat3 = Quat_1.Quat.Create(), MotorcycleActorComponent = MotorcycleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(266)], MotorcycleActorComponent), exports.MotorcycleActorComponent = MotorcycleActorComponent;
 //# sourceMappingURL=MotorcycleActorComponent.js.map

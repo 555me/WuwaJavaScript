@@ -8,7 +8,7 @@ class TsAnimNotifyBreakPoint extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, r) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(67)) && e.AnimBreakPoint(), !0
+        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(69)) && e.AnimBreakPoint(), !0
     }
     GetNotifyName() {
         return "打断点（强制执行一次按键缓存检测）"

@@ -18,13 +18,13 @@ class ActivityTetrisData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.qTg = new Map
     }
     PhraseEx(e) {
-        e = e.XaC?.YaC;
+        e = e.RhC?.LhC;
         if (e)
             for (const t of e) this.qTg.set(t.s5n, t)
     }
     CheckChallengeComplete(e) {
         e = this.qTg.get(e);
-        return !!e && e.Y4n === Protocol_1.Aki.Protocol.ihC.Proto_TetrisFinished
+        return !!e && e.Y4n === Protocol_1.Aki.Protocol.UhC.Proto_TetrisFinished
     }
     CheckPreChallengeComplete(e) {
         e = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(e);
@@ -55,7 +55,7 @@ class ActivityTetrisData extends ActivityData_1.ActivityBaseData {
     }
     GetCompleteChallengeCount() {
         let e = 0;
-        for (const t of this.qTg.values()) t.Y4n === Protocol_1.Aki.Protocol.ihC.Proto_TetrisFinished && e++;
+        for (const t of this.qTg.values()) t.Y4n === Protocol_1.Aki.Protocol.UhC.Proto_TetrisFinished && e++;
         return e
     }
     GetCurrentChallengeCount() {

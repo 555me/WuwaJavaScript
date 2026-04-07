@@ -33,10 +33,10 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase {
             case IAction_1.ESetBattleStateType.SetBattleTag:
                 if (this.aDe.SetTags && 0 !== this.aDe.SetTags.length) {
                     var i = [];
-                    for (const a of this.aDe.SetTags) {
-                        i.push(a.EntityId);
-                        var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId);
-                        a.BeforeHide && o?.Entity?.GetComponent(218)?.AddTag(447365096)
+                    for (const s of this.aDe.SetTags) {
+                        i.push(s.EntityId);
+                        var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s.EntityId);
+                        s.BeforeHide && o?.Entity?.GetComponent(220)?.AddTag(447365096)
                     }
                     this.CreateWaitEntityTask(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState CreateWaitEntityTask", ["EntityIds", i])
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "LevelEventSetBattleState 未配置具体操作对象"), this.FinishExecute(!1);
@@ -63,18 +63,18 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase {
         for (const i of t.SetTags) {
             const o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i.EntityId);
             if (o?.IsInit) {
-                const a = i.GameplayTag;
+                const s = i.GameplayTag;
                 var e = i.DelayTime;
                 switch (i.SetType) {
                     case IAction_1.ESetEntityTagType.Add:
                         e && 0 < e ? this.MRe.push(TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                            this.URe(i.EntityId, o, a)
-                        }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) : this.URe(i.EntityId, o, a);
+                            this.URe(i.EntityId, o, s)
+                        }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) : this.URe(i.EntityId, o, s);
                         break;
                     case IAction_1.ESetEntityTagType.Remove:
                         e && 0 < e ? this.MRe.push(TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                            this.ARe(i.EntityId, o, a)
-                        }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) : this.ARe(i.EntityId, o, a)
+                            this.ARe(i.EntityId, o, s)
+                        }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) : this.ARe(i.EntityId, o, s)
                 }
             } else this.SRe += 1
         }
@@ -82,36 +82,36 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase {
     }
     URe(t, e, i) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState AddTag", ["EntityId", t], ["TagName", i]);
-        e = e.Entity.GetComponent(218);
+        e = e.Entity.GetComponent(220);
         e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState AddTagByName", ["EntityId", t], ["TagName", i]), e.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)), this.SRe += 1, this.SRe >= this.ERe && this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     ARe(t, e, i) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState RemoveTag", ["EntityId", t], ["TagName", i]);
-        e = e.Entity.GetComponent(218);
+        e = e.Entity.GetComponent(220);
         e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState RemoveTagByName", ["EntityId", t], ["TagName", i]), e.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)), this.SRe += 1, this.SRe >= this.ERe && this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     TRe(t) {
         var e = [],
             i = [];
-        for (const s of t.EntityIds) {
-            var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s);
-            if (!o?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "被通知Entity不合法", ["ID", s]), void this.FinishExecute(!1);
-            o = o.Entity.GetComponent(50);
-            if (!o?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "被通知Entity没有AIComponent", ["ID", s]), void this.FinishExecute(!1);
-            e.push(o.AiController), i.push(s)
+        for (const a of t.EntityIds) {
+            var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a);
+            if (!o?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "被通知Entity不合法", ["ID", a]), void this.FinishExecute(!1);
+            o = o.Entity.GetComponent(52);
+            if (!o?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "被通知Entity没有AIComponent", ["ID", a]), void this.FinishExecute(!1);
+            e.push(o.AiController), i.push(a)
         }
         switch (this.yRe = new NotifyData, this.yRe.Entities = e, t.PerceptionBehaviorOption.Type) {
             case IAction_1.EBattleStatePerceptionBehavior.NotifyGatherToEntity:
-                var a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.PerceptionBehaviorOption.EntityId);
-                a?.Valid ? (a = a.Entity.GetComponent(1))?.Valid ? (this.yRe.Target = a, i.push(t.PerceptionBehaviorOption.EntityId), this.CreateWaitEntityTask(i)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "未能获取到该实体对应的有效Actor", ["entityId", t.PerceptionBehaviorOption.EntityId]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "中心实体不合法", ["ID", t.PerceptionBehaviorOption.EntityId]), this.FinishExecute(!1));
+                var s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.PerceptionBehaviorOption.EntityId);
+                s?.Valid ? (s = s.Entity.GetComponent(1))?.Valid ? (this.yRe.Target = s, i.push(t.PerceptionBehaviorOption.EntityId), this.CreateWaitEntityTask(i)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "未能获取到该实体对应的有效Actor", ["entityId", t.PerceptionBehaviorOption.EntityId]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "中心实体不合法", ["ID", t.PerceptionBehaviorOption.EntityId]), this.FinishExecute(!1));
                 break;
             case IAction_1.EBattleStatePerceptionBehavior.NotifyGatherToPlayer:
                 this.yRe.Target = Global_1.Global.BaseCharacter.CharacterActorComponent, this.CreateWaitEntityTask(i)
         }
     }
     RRe(t) {
-        for (const a of t.Entities)
-            if (!a.CharActorComp.Entity.IsInit) return;
+        for (const s of t.Entities)
+            if (!s.CharActorComp.Entity.IsInit) return;
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("qianxing_notify_interval");
         const i = Global_1.Global.BaseCharacter.CharacterActorComponent;
         i?.Valid ? t.Entities.sort((t, e) => {
@@ -123,19 +123,17 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase {
         }, e, t.Entities.length)
     }
     LRe(t, e) {
-        if (0 !== t.StandbyTags.length && 1 === e.Type) {
-            e = EntitySystem_1.EntitySystem.Get(e.EntityId);
-            if (e && e.GetComponent(50)?.AiController?.AiPatrol) {
-                const o = e.GetComponent(1);
-                e = e.GetComponent(51);
-                if (e && -1 !== e.GetLastPointRawIndex()) {
-                    var i = Math.floor(MathUtils_1.MathUtils.GetRandomFloatNumber(0, t.StandbyTags.length));
-                    const a = Protocol_1.Aki.Protocol.Mgs.create();
-                    a.F4n = MathUtils_1.MathUtils.NumberToLong(o.CreatureData.GetCreatureDataId()), a.u5n = e.GetCurrentPatrolSplineId(), a.c5n = e.GetLastPointRawIndex(), a.m5n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.StandbyTags[i]), Net_1.Net.Call(25435, a, t => {
-                        t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "请求状态机切换生态表演失败", ["CreatureId", a.F4n], ["PbDataId", o.CreatureData.GetPbDataId()], ["SplineId", a.u5n], ["Index", a.c5n], ["Tag", a.m5n])
+        if (1 === e.Type && ((e = EntitySystem_1.EntitySystem.Get(e.EntityId)) && e.GetComponent(52)?.AiController?.AiPatrol)) {
+            const i = e.GetComponent(1);
+            e = e.GetComponent(53);
+            if (e && -1 !== e.GetLastPointRawIndex())
+                if (t.StandbyConfigs?.length) {
+                    const o = Protocol_1.Aki.Protocol.Mgs.create();
+                    o.F4n = MathUtils_1.MathUtils.NumberToLong(i.CreatureData.GetCreatureDataId()), o.u5n = e.GetCurrentPatrolSplineId(), o.c5n = e.GetLastPointRawIndex(), o.m5n = 0, Net_1.Net.Call(26387, o, t => {
+                        t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "请求状态机切换生态表演失败", ["CreatureId", o.F4n], ["PbDataId", i.CreatureData.GetPbDataId()], ["SplineId", o.u5n], ["Index", o.c5n], ["Tag", o.m5n])
                     })
-                } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 获取不到巡逻组件，无法通知怪物切换表演状态")
-            }
+                } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 无对应待机表演配置，无法通知怪物切换表演状态");
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 获取不到巡逻组件，无法通知怪物切换表演状态")
         }
         this.FinishExecute(!0)
     }

@@ -13,7 +13,7 @@ const UE = require("ue"),
     SpecialEnergyBarLinNaiSlot_1 = require("./SpecialEnergyBarLinNaiSlot");
 class NeedleNumber {
     constructor() {
-        this.vig = !0, this.le = 0, this.yig = [], this.Vfn = 0, this.Sig = 1, this.o0g = 1, this.MFg = !1
+        this.vig = !0, this.le = 0, this.yig = [], this.Vfn = 0, this.Sig = 1, this.o0g = 1, this.qFg = !1
     }
     SetTargetMode(t) {
         this.vig = t
@@ -28,7 +28,7 @@ class NeedleNumber {
         this.vig && (t = Math.abs(t)), this.o0g = t, (i || !this.vig || this.vig && (this.IsDone() || 0 !== t)) && (this.Sig = t)
     }
     SetCurrent(t) {
-        this.MFg = this.le !== t, this.le = t
+        this.qFg = this.le !== t, this.le = t
     }
     ForceTo(t) {
         this.SetCurrent(t), this.vig && this.ResetTarget(t)
@@ -37,7 +37,7 @@ class NeedleNumber {
         this.vig || this.SetCurrent(MathUtils_1.MathUtils.Clamp(this.le, 0, 1))
     }
     IsDone() {
-        return this.vig ? !this.MFg && this.Vfn >= this.yig.length : !this.MFg && (0 === this.Sig || this.le < 0 || 1 < this.le)
+        return this.vig ? !this.qFg && this.Vfn >= this.yig.length : !this.qFg && (0 === this.Sig || this.le < 0 || 1 < this.le)
     }
     Tick(t) {
         if (this.vig) {
@@ -46,7 +46,7 @@ class NeedleNumber {
                 s = Math.sign(i - this.le);
             this.le += s * this.Sig * t, (0 < s && this.le >= i || s < 0 && this.le <= i) && (this.le = i, this.Sig = this.o0g, this.Vfn++)
         } else this.le += this.Sig * t;
-        this.MFg = !1
+        this.qFg = !1
     }
     Get() {
         return this.le
@@ -75,9 +75,9 @@ class SpecialEnergyBarLinNai extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
             this.sZf()
         }, this.KJf = (t, i) => {
             this.sZf()
-        }, this.cvg = (t, i) => {
-            this.YIg(!0)
-        }, this.JIg = !1, this.zJf = void 0, this.BZf = !1, this.ZJf = 0, this.Mig = 0, this.tZf = new NeedleNumber, this.Gue = new UE.Rotator(0, 0, 0), this.Eig = !1, this.Alg = !1, this.Dlg = void 0, this.Iig = (t, i) => {
+        }, this.uvg = (t, i) => {
+            this.zIg(!0)
+        }, this.ZIg = !1, this.zJf = void 0, this.BZf = !1, this.ZJf = 0, this.Mig = 0, this.tZf = new NeedleNumber, this.Gue = new UE.Rotator(0, 0, 0), this.Eig = !1, this.Alg = !1, this.Dlg = void 0, this.Iig = (t, i) => {
             661078136 === t && this.TagComponent.HasTag(1781274524) && (i ? this.Alg = !1 : (this.Alg = !0, this.Dlg = TimerSystem_1.TimerSystem.Delay(() => {
                 this.Dlg = void 0, this.Alg = !1, this.Eig = !0
             }, CHECK_LOST_MOVETAG, void 0, void 0, !0, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation))), this.Eig = !0
@@ -106,7 +106,7 @@ class SpecialEnergyBarLinNai extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         super.OnInitData(), this.wZt.push(this.Config), this.wZt.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(SPACEBTN_CONFIG)), this.wZt.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(E_SPACEBTN_CONFIG))
     }
     AddEvents() {
-        super.AddEvents(), this.ListenForAttributeChanged(ENERGY_ATTR_ID, this.jJf), this.ListenForAttributeChanged(JUMP_ATTR_ID, this.WJf), this.ListenForTagAddOrRemoveChanged(35512583, this.UWi), this.ListenForTagAddOrRemoveChanged(1078757575, this.UWi), this.ListenForTagAddOrRemoveChanged(906443840, this.Iig), this.ListenForTagAddOrRemoveChanged(661078136, this.Iig), this.ListenForTagAddOrRemoveChanged(958328631, this.Iig), this.ListenForTagAddOrRemoveChanged(-922579053, this.cvg), this.ListenForTagAddOrRemoveChanged(-1718607820, this.KJf), this.ListenForTagAddOrRemoveChanged(-1459213240, this.KJf), this.ListenForTagAddOrRemoveChanged(-405886070, this.xZf)
+        super.AddEvents(), this.ListenForAttributeChanged(ENERGY_ATTR_ID, this.jJf), this.ListenForAttributeChanged(JUMP_ATTR_ID, this.WJf), this.ListenForTagAddOrRemoveChanged(35512583, this.UWi), this.ListenForTagAddOrRemoveChanged(1078757575, this.UWi), this.ListenForTagAddOrRemoveChanged(906443840, this.Iig), this.ListenForTagAddOrRemoveChanged(661078136, this.Iig), this.ListenForTagAddOrRemoveChanged(958328631, this.Iig), this.ListenForTagAddOrRemoveChanged(-922579053, this.uvg), this.ListenForTagAddOrRemoveChanged(-1718607820, this.KJf), this.ListenForTagAddOrRemoveChanged(-1459213240, this.KJf), this.ListenForTagAddOrRemoveChanged(-405886070, this.xZf)
     }
     async OnBeforeStartAsync() {
         var t = [];
@@ -122,14 +122,14 @@ class SpecialEnergyBarLinNai extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     OnBeforeShow() {
         var t;
-        super.OnBeforeShow(), this._Oe(!0), this.YIg(!0), 0 === this._ii ? (t = this.AttributeComponent.GetCurrentValue(PAINT_ATTR_ID) / this.AttributeComponent.GetCurrentValue(PAINT_MAX_ATTR_ID), this.J3g(t)) : (this.QJf(), this.Tig(), this._Zf(0))
+        super.OnBeforeShow(), this._Oe(!0), this.zIg(!0), 0 === this._ii ? (t = this.AttributeComponent.GetCurrentValue(PAINT_ATTR_ID) / this.AttributeComponent.GetCurrentValue(PAINT_MAX_ATTR_ID), this.f4g(t)) : (this.QJf(), this.Tig(), this._Zf(0))
     }
     ClearAllTweenAnim() {
         this.TweenAnimPlayer?.Clear(!0), super.ClearAllTweenAnim()
     }
     OnBarPercentChanged() {
         var t = this.PercentMachine.GetCurPercent();
-        this.J3g(t)
+        this.f4g(t)
     }
     _Oe(t = !1) {
         this.TagComponent.HasTag(1078757575) ? this.Owt(1, t) : this.TagComponent.HasTag(35512583) ? this.Owt(2, t) : this.Owt(0, t)
@@ -155,12 +155,12 @@ class SpecialEnergyBarLinNai extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
                 case 2:
                     this.tZf.SetCurrent(h / e), this.Eig = !0, this.PlayTweenAnim(0 === s ? 36 : 26)
             }
-            this.UAg(), this.YIg(), this.sZf()
+            this.UAg(), this.zIg(), this.sZf()
         }
     }
-    YIg(t = !1) {
+    zIg(t = !1) {
         var i = this.TagComponent?.HasTag(-922579053) ?? !1;
-        !t && this.JIg === i || this.PlayTweenAnim(i ? 38 : 37), this.JIg = i
+        !t && this.ZIg === i || this.PlayTweenAnim(i ? 38 : 37), this.ZIg = i
     }
     GetKeyEnable() {
         return 0 === this._ii ? super.GetKeyEnable() : 1 === this._ii || this.TagComponent.HasTag(-405886070) || this.TagComponent.HasTag(-1718607820) || this.TagComponent.HasTag(-1459213240)
@@ -168,7 +168,7 @@ class SpecialEnergyBarLinNai extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     sZf() {
         2 === this._ii ? this.TagComponent.HasTag(-1718607820) || this.TagComponent.HasTag(-1459213240) ? (this.$Hf?.SwitchKeyItem(this.wZt[2], !0), this.$Hf?.RefreshKeyEnable(!0, !0)) : (this.$Hf?.SwitchKeyItem(this.wZt[1], !0), this.$Hf?.RefreshKeyEnable(this.TagComponent.HasTag(-405886070), !0)) : (this.$Hf?.SwitchKeyItem(this.wZt[0]), 1 === this._ii && this.$Hf?.RefreshKeyEnable(!0, !0))
     }
-    J3g(t) {
+    f4g(t) {
         1 === this._ii && 0 !== t || this.GetSlider(6).SetValue(t), 0 === this._ii && (this.ZJf < 1 && 1 <= t ? this.PlayTweenAnim(32) : this.BZf || this.zJf || (this.BZf = !0, this.PlayTweenAnim(24))), this.ZJf = t
     }
     Tig() {

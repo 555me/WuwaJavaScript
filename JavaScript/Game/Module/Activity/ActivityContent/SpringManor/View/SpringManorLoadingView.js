@@ -7,7 +7,7 @@ const UE = require("ue"),
     LoadingViewBase_1 = require("../../../../Loading/View/LoadingViewBase");
 class SpringManorLoadingView extends LoadingViewBase_1.LoadingViewBase {
     constructor() {
-        super(...arguments), this.xxg = [], this.Bxg = void 0
+        super(...arguments), this.Bxg = [], this.kxg = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,12 +21,12 @@ class SpringManorLoadingView extends LoadingViewBase_1.LoadingViewBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.xxg.push(new SpineAnimationQueue_1.SpineAnimationQueue(this.GetSpine(2)), new SpineAnimationQueue_1.SpineAnimationQueue(this.GetSpine(3)), new SpineAnimationQueue_1.SpineAnimationQueue(this.GetSpine(4)), new SpineAnimationQueue_1.SpineAnimationQueue(this.GetSpine(5))), this.xxg.forEach(e => {
+        super.OnStart(), this.Bxg.push(new SpineAnimationQueue_1.SpineAnimationQueue(this.GetSpine(2)), new SpineAnimationQueue_1.SpineAnimationQueue(this.GetSpine(3)), new SpineAnimationQueue_1.SpineAnimationQueue(this.GetSpine(4)), new SpineAnimationQueue_1.SpineAnimationQueue(this.GetSpine(5))), this.Bxg.forEach(e => {
             e.PushAnimation(0, "start", !1), e.PushAnimation(0, "idle", !0)
-        }), this.Bxg = this.GetUiNiagara(6)
+        }), this.kxg = this.GetUiNiagara(6)
     }
     UpdateProgressRate(e) {
-        this.Bxg?.SetNiagaraVarFloat("Dissolve", e)
+        this.kxg?.SetNiagaraVarFloat("Dissolve", e)
     }
     UpdateShowTipsUi(e, i) {
         this.GetText(1)?.ShowTextNew(i)

@@ -49,7 +49,7 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
     OnStart() {
         this.Hte = this.Entity.GetComponent(1);
         var t, i = this.Hte?.CreatureData?.GetPbEntityInitData();
-        return i && (this.xe = this.Hte?.CreatureData?.GetPbDataId() ?? -1, i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent")) && i?.InteractStyleType && (this.AngleRange = i.InteractStyleType.TriggerAngle ?? 180, this.Range = i.InteractStyleType.TriggerRange ?? 200, this.SafeRange = i.InteractStyleType.ProtectRange ?? -1, this.TargetPos.X = i.InteractStyleType.TargetPos.X ?? 0, this.TargetPos.Y = i.InteractStyleType.TargetPos.Y ?? 0, this.TargetPos.Z = i.InteractStyleType.TargetPos.Z ?? 0, this.jBr = this.Entity.GetComponent(130), this.jBr && this.jBr.SetSightRange(this.Range), i?.InteractStyleType?.TargetPos && (t = this.Entity.GameBudgetManagedToken, this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(), this.Jq1.Init(this.Range, t, () => {
+        return i && (this.xe = this.Hte?.CreatureData?.GetPbDataId() ?? -1, i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent")) && i?.InteractStyleType && (this.AngleRange = i.InteractStyleType.TriggerAngle ?? 180, this.Range = i.InteractStyleType.TriggerRange ?? 200, this.SafeRange = i.InteractStyleType.ProtectRange ?? -1, this.TargetPos.X = i.InteractStyleType.TargetPos.X ?? 0, this.TargetPos.Y = i.InteractStyleType.TargetPos.Y ?? 0, this.TargetPos.Z = i.InteractStyleType.TargetPos.Z ?? 0, this.jBr = this.Entity.GetComponent(132), this.jBr && this.jBr.SetSightRange(this.Range), i?.InteractStyleType?.TargetPos && (t = this.Entity.GameBudgetManagedToken, this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(), this.Jq1.Init(this.Range, t, () => {
             this.s21()
         }, () => {
             this.a21()
@@ -156,5 +156,5 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
         this.DZs(), this.Yfe(), TickSystem_1.TickSystem.Has(this.sKe) && TickSystem_1.TickSystem.Remove(this.sKe), this.DestroyShowSpotEvent()
     }
 };
-PanoramicPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(344)], PanoramicPointComponent), exports.PanoramicPointComponent = PanoramicPointComponent;
+PanoramicPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(348)], PanoramicPointComponent), exports.PanoramicPointComponent = PanoramicPointComponent;
 //# sourceMappingURL=PanoramicPointComponent.js.map

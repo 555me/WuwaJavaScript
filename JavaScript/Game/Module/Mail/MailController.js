@@ -32,25 +32,25 @@ class MailController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.dyi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSelectMail, this.Obm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestPickMailAttachment, this.Gbm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestDeleteMail, this.Fbm)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(25538, this.Cyi), Net_1.Net.Register(17640, this.gyi), Net_1.Net.Register(27067, this.fyi)
+        Net_1.Net.Register(24794, this.Cyi), Net_1.Net.Register(29285, this.gyi), Net_1.Net.Register(18293, this.fyi)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(25538), Net_1.Net.UnRegister(17640), Net_1.Net.UnRegister(27067)
+        Net_1.Net.UnRegister(24794), Net_1.Net.UnRegister(29285), Net_1.Net.UnRegister(18293)
     }
     static SelectedMail(e) {
         e && (e.GetWasScanned() ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectedMail, e.Id, e.ConfigId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchUnfinishedFlag)) : this.RequestReadMail(e.Id, e.ConfigId))
     }
     static RequestReadMail(e, t) {
         var o = new Protocol_1.Aki.Protocol.Nss;
-        o.s5n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：RequestReadMail 未阅读邮件，申请阅读", ["mailId", e]), Net_1.Net.Call(27299, Protocol_1.Aki.Protocol.Nss.create(o), e => {
+        o.s5n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：RequestReadMail 未阅读邮件，申请阅读", ["mailId", e]), Net_1.Net.Call(28005, Protocol_1.Aki.Protocol.Nss.create(o), e => {
             var o;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21805) : (o = ModelManager_1.ModelManager.MailModel.GetMailInstanceById(e.s5n)) && (o.ReadTime = MathUtils_1.MathUtils.LongToNumber(e.ebs), o.ExpiryTime = MathUtils_1.MathUtils.LongToNumber(e.jb_), ModelManager_1.ModelManager.MailModel.SetMailStatusByStatusCode(e.Y4n, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：阅读选中，状态码", ["response.State", e.Y4n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectedMail, e.s5n, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchUnfinishedFlag)), o = Protocol_1.Aki.Protocol.Fss.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsOnReadMailResponse, o))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16656) : (o = ModelManager_1.ModelManager.MailModel.GetMailInstanceById(e.s5n)) && (o.ReadTime = MathUtils_1.MathUtils.LongToNumber(e.ebs), o.ExpiryTime = MathUtils_1.MathUtils.LongToNumber(e.jb_), ModelManager_1.ModelManager.MailModel.SetMailStatusByStatusCode(e.Y4n, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：阅读选中，状态码", ["response.State", e.Y4n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectedMail, e.s5n, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchUnfinishedFlag)), o = Protocol_1.Aki.Protocol.Fss.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsOnReadMailResponse, o))
         })
     }
     static RequestPickAttachment(e, t) {
         var o = new Protocol_1.Aki.Protocol.Vss,
             a = CommonParamById_1.configCommonParamById.GetIntConfig("mail_take_limit");
-        o.I7n = e.slice(0, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：RequestPickAttachment 申请领取附件", ["attachmentIds", o.I7n]), Net_1.Net.Call(26485, Protocol_1.Aki.Protocol.Vss.create(o), o => {
+        o.I7n = e.slice(0, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：RequestPickAttachment 申请领取附件", ["attachmentIds", o.I7n]), Net_1.Net.Call(21804, Protocol_1.Aki.Protocol.Vss.create(o), o => {
             if (o) {
                 if (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) {
                     let e = "";
@@ -62,7 +62,7 @@ class MailController extends UiControllerBase_1.UiControllerBase {
                         case 1e4:
                             e = "MailOutOfDate"
                     }
-                    "" !== e ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 22251)
+                    "" !== e ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 16267)
                 } else ModelManager_1.ModelManager.MailModel.SetLastPickedAttachments(o.lbs, t);
                 o = Protocol_1.Aki.Protocol.$ss.encode(o).finish().slice().buffer;
                 EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsOnPickMailAttachmentResponse, o, t)
@@ -71,9 +71,9 @@ class MailController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestDeleteMail(e) {
         var o = new Protocol_1.Aki.Protocol.Hss;
-        o.I7n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：RequestDeleteMail请求删除邮件", ["mailId", e]), Net_1.Net.Call(23153, Protocol_1.Aki.Protocol.Hss.create(o), e => {
+        o.I7n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：RequestDeleteMail请求删除邮件", ["mailId", e]), Net_1.Net.Call(15893, Protocol_1.Aki.Protocol.Hss.create(o), e => {
             if (e) {
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20763);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17911);
                 else if (0 < e._bs.length) {
                     for (const o of e._bs) ModelManager_1.ModelManager.MailModel.DeleteMail(o);
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件控制器：删除邮件", ["邮件id", e._bs]), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MailDelete"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeletingMail, e._bs)

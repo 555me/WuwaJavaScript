@@ -52,7 +52,7 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         (this.orn = t) && this.FocusTarget && this.FocusTarget.ChangeHookPointState(this.FocusTargetLegalExceptSkill ? 1 : 2)
     }
     OnStart() {
-        return this.LogKey = "(角色)探索组件", super.OnStart(), this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(70), this.SJl = this.Entity.GetComponent(71), this.Zeg = this.Entity.GetComponent(107), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), !0
+        return this.LogKey = "(角色)探索组件", super.OnStart(), this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(72), this.SJl = this.Entity.GetComponent(73), this.Zeg = this.Entity.GetComponent(109), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), !0
     }
     OnEnd() {
         return super.OnEnd(), this.CheckDisableComponent() || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), this.OnExploreComponentDisable("OnEnd")), !0
@@ -80,7 +80,7 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         this.k4r ? this.m5r(1) : (i = this.ActorComponent.ActorLocationProxy, e = this.FocusTarget.HookLocation, t = this.j4r.ActorLocationProxy, e = Vector_1.Vector.DistSquared(i, e), i = Vector_1.Vector.DistSquared(i, t), Math.abs(e - i) < Number.EPSILON || i < e ? (this.Hlg !== this.Vlg && this.m5r(1), this.NeedChangeTargetState = !1) : (this.$lg !== this.jlg && this.FocusTargetLegalExceptSkill && this.m5r(0), this.NeedChangeTargetState = !0))
     }
     SetDataFromOldRole(t) {
-        t = t.Entity.GetComponent(58);
+        t = t.Entity.GetComponent(60);
         this.uSf = t.uSf, t.IsLockingTarget ? this.ForceLockTarget(t.FocusTarget, "上场角色继承下场角色锁定目标") : (this.FocusTarget = t.FocusTarget, this.FocusTargetLegal = t.FocusTargetLegal), this.PendingHighlightSkill = t.PendingHighlightSkill, t.HighlightLogic ? (this.HighlightLogic = t.HighlightLogic, t.HighlightLogic = void 0, this.HighlightLogic?.Init(this)) : this.InitHighlightHandle(), t.CurrentIconTagId && this.UpdateHookIconTag(!0, t.CurrentIconTagId, "上场角色继承下场角色Tag"), t.CurrentIconHighlightTagId && this.UpdateHookIconHighlightTag(!0, t.CurrentIconHighlightTagId)
     }
     OnDetectedTargetChanged(t) {
@@ -131,5 +131,5 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         return !!this.SkillComponent.CurrentSkill && (e = this.SkillComponent.CurrentSkill.SkillId, !(0 !== t || !HOOK_SKILL_ID_MAP.has(e)) || !(1 !== t || !MANIPULATE_SKILL_ID_MAP.has(e)))
     }
 };
-CharacterExploreComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(58)], CharacterExploreComponent), exports.CharacterExploreComponent = CharacterExploreComponent;
+CharacterExploreComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(60)], CharacterExploreComponent), exports.CharacterExploreComponent = CharacterExploreComponent;
 //# sourceMappingURL=CharacterExploreComponent.js.map

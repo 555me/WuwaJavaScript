@@ -36,26 +36,26 @@ class TimePointRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Pe = i;
         var r = ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(this.Pe.Id);
         if (r) {
-            var s, h, a = [];
-            for ([s, h] of r.RewardItem) {
-                var o = [{
+            var s = [];
+            for (const n of r.Rewards) {
+                var h = [{
                     IncId: 0,
-                    ItemId: s
-                }, h];
-                a.push(o)
+                    ItemId: n.Item1
+                }, n.Item2];
+                s.push(h)
             }
-            this.qsi = a[0];
-            var n = this.GetItem(3),
-                d = this.GetText(4);
+            this.qsi = s[0];
+            var o = this.GetItem(3),
+                a = this.GetText(4);
             switch (i.RewardState) {
                 case 0:
-                    n.SetUIActive(!1), d.ShowTextNew("TimePointRewardActivity_RewardDesc01"), this.lJs(!1);
+                    o.SetUIActive(!1), a.ShowTextNew("TimePointRewardActivity_RewardDesc01"), this.lJs(!1);
                     break;
                 case 1:
-                    n.SetUIActive(!0), d.ShowTextNew("TimePointRewardActivity_RewardDesc02"), this.lJs(!1);
+                    o.SetUIActive(!0), a.ShowTextNew("TimePointRewardActivity_RewardDesc02"), this.lJs(!1);
                     break;
                 case 2:
-                    n.SetUIActive(!1), d.ShowTextNew("TimePointRewardActivity_RewardDesc03"), this.lJs(!0)
+                    o.SetUIActive(!1), a.ShowTextNew("TimePointRewardActivity_RewardDesc03"), this.lJs(!0)
             }
             this._Js(e + 1), this.uJs(this.Pe.RewardTime), this.cNe()
         }

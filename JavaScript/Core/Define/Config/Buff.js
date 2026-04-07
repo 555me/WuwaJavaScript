@@ -179,8 +179,17 @@ class Buff {
     get DeadRemove() {
         return this.deadremove()
     }
+    get RelatedAttributeBuffId() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.relatedattributebuffidLength(), this.relatedattributebuffid, this)
+    }
     get bOnlyLocalAdd() {
         return this.bonlylocaladd()
+    }
+    get ReplaceBuffIds() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.replacebuffidsLength(), this.replacebuffids, this)
+    }
+    get ReplaceConditions() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.replaceconditionsLength(), this.replaceconditions, this)
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
@@ -720,9 +729,51 @@ class Buff {
         var t = this.J7.__offset(this.z7, 116);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    bonlylocaladd() {
+    GetRelatedattributebuffidAt(t) {
+        return this.relatedattributebuffid(t)
+    }
+    relatedattributebuffid(t) {
+        var i = this.J7.__offset(this.z7, 118);
+        return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
+    }
+    relatedattributebuffidLength() {
         var t = this.J7.__offset(this.z7, 118);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    relatedattributebuffidArray() {
+        var t = this.J7.__offset(this.z7, 118);
+        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    bonlylocaladd() {
+        var t = this.J7.__offset(this.z7, 120);
         return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    GetReplacebuffidsAt(t) {
+        return this.replacebuffids(t)
+    }
+    replacebuffids(t) {
+        var i = this.J7.__offset(this.z7, 122);
+        return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
+    }
+    replacebuffidsLength() {
+        var t = this.J7.__offset(this.z7, 122);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    replacebuffidsArray() {
+        var t = this.J7.__offset(this.z7, 122);
+        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetReplaceconditionsAt(t) {
+        return this.replaceconditions(t)
+    }
+    replaceconditions(t, i) {
+        var s = this.J7.__offset(this.z7, 124),
+            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    replaceconditionsLength() {
+        var t = this.J7.__offset(this.z7, 124);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }
 exports.Buff = Buff;

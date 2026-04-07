@@ -104,7 +104,7 @@ class FurnitureAreaSelectView extends UiViewBase_1.UiViewBase {
         }
     }
     OnBeforeShow() {
-        this.Yjg(), this.W_g(), this.RefreshAreaItem(), this.J1l(), this.RefreshDetail(), this.RefreshButton(), this.RefreshFloorRedDot()
+        this.I$g(), this.W_g(), this.RefreshAreaItem(), this.J1l(), this.RefreshDetail(), this.RefreshButton(), this.RefreshFloorRedDot()
     }
     Neg(e) {
         this.Peg = e
@@ -112,7 +112,7 @@ class FurnitureAreaSelectView extends UiViewBase_1.UiViewBase {
     Feg(e) {
         this.fDf = e
     }
-    Yjg() {
+    I$g() {
         for (const t of this.qeg.keys()) {
             var e = this.Heg(t);
             e && this.Deg.set(t, e)
@@ -182,9 +182,9 @@ class FurnitureAreaSelectView extends UiViewBase_1.UiViewBase {
     }
     Veg(e) {
         var t = this.Peg;
-        t !== e && ((t = this.keg.get(t)) && t.SetToggleState(0), (t = this.keg.get(e)) && t.SetToggleState(1), this.Neg(e), this.RefreshFloorAreaRootItemShowState(), this.iBg())
+        t !== e && ((t = this.keg.get(t)) && t.SetToggleState(0), (t = this.keg.get(e)) && t.SetToggleState(1), this.Neg(e), this.RefreshFloorAreaRootItemShowState(), this.rBg())
     }
-    iBg() {
+    rBg() {
         this.$pt?.PlayOrReplaySequenceByName("Switch")
     }
 }

@@ -11,10 +11,10 @@ const UE = require("ue"),
     BattleSkillInputHandler_1 = require("./BattleSkillInputHandler");
 class BattleSkillConfigLongPressItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.HIt = void 0, this.TargetActive = !1, this.hvl = void 0, this.IO = void 0, this.r1t = 0, this.ae = 0, this.UOt = !0, this.uvl = t => {
-            this.IO === t && (this.r1t <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "技能按钮长按提示播放失败, 长按时间不合法", ["duration", this.r1t]) : this.cvl())
+        super(...arguments), this.HIt = void 0, this.TargetActive = !1, this.hvl = void 0, this.IO = void 0, this.r1t = 0, this.ae = 0, this.UOt = !0, this.mHC = void 0, this.uvl = t => {
+            this.gHC(t) && (this.r1t <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "技能按钮长按提示播放失败, 长按时间不合法", ["duration", this.r1t]) : this.cvl())
         }, this.mvl = t => {
-            this.IO === t && (this.dvl(), this.hvl?.SetFillAmount(0))
+            this.gHC(t) && (this.dvl(), this.hvl?.SetFillAmount(0))
         }
     }
     OnRegisterComponent() {
@@ -23,7 +23,7 @@ class BattleSkillConfigLongPressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.hvl = this.GetTexture(0), this.hvl?.SetFillAmount(0), this.SetComponentActive(this.TargetActive), this.HIt = new BattleSkillInputHandler_1.BattleSkillInputHandler, this.HIt.InitCallback(this.uvl, this.mvl), this.IO && this.HIt.SetActionType(this.IO)
+        this.hvl = this.GetTexture(0), this.hvl?.SetFillAmount(0), this.SetComponentActive(this.TargetActive), this.HIt = new BattleSkillInputHandler_1.BattleSkillInputHandler, this.HIt.InitCallback(this.uvl, this.mvl), this.IO && (this.HIt.SetActionType(this.IO), this.HIt.AddActionTypes(this.mHC))
     }
     OnBeforeShow() {
         this.HIt && ControllerHolder_1.ControllerHolder.InputController.AddInputHandler(this.HIt)
@@ -35,7 +35,13 @@ class BattleSkillConfigLongPressItem extends UiPanelBase_1.UiPanelBase {
         this.TargetActive === t && !this.UOt || (this.TargetActive = t, this.InAsyncLoading()) || (this.UOt = !1, this.SetActive(t), this.hvl?.SetFillAmount(0))
     }
     SetAction(t) {
-        this.IO !== t && (this.IO = t, this.HIt?.SetActionType(t), this.dvl(), this.hvl?.SetFillAmount(0))
+        this.IO !== t && (this.IO = t, this.HIt?.SetActionType(t), this.HIt?.AddActionTypes(this.mHC), this.dvl(), this.hvl?.SetFillAmount(0))
+    }
+    SetSharedFxActions(t) {
+        this.mHC = t, this.HIt?.AddActionTypes(t)
+    }
+    gHC(t) {
+        return !(!this.mHC || !this.mHC.includes(t)) || this.IO === t
     }
     SetDuration(t) {
         this.r1t = t * TimeUtil_1.TimeUtil.InverseMillisecond

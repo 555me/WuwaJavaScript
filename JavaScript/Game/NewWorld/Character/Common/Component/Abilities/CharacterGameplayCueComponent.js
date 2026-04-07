@@ -20,7 +20,7 @@ let CharacterGameplayCueComponent = class CharacterGameplayCueComponent extends 
         super(...arguments), this.ybr = void 0, this.JWu = new Map
     }
     OnStart() {
-        return super.OnStart(), this.ybr = this.Entity.GetComponent(133), !0
+        return super.OnStart(), this.ybr = this.Entity.GetComponent(135), !0
     }
     OnEnable() {
         this.SetHidden(!1)
@@ -48,5 +48,5 @@ let CharacterGameplayCueComponent = class CharacterGameplayCueComponent extends 
         })
     }
 };
-CharacterGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(21)], CharacterGameplayCueComponent), exports.CharacterGameplayCueComponent = CharacterGameplayCueComponent;
+CharacterGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(23)], CharacterGameplayCueComponent), exports.CharacterGameplayCueComponent = CharacterGameplayCueComponent;
 //# sourceMappingURL=CharacterGameplayCueComponent.js.map

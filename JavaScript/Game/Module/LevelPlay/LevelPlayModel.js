@@ -19,12 +19,12 @@ class NightmareKillInfo {
 exports.NightmareKillInfo = NightmareKillInfo;
 class LevelPlayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Xpi = void 0, this.$pi = void 0, this.Ypi = 0, this.vNg = 0, this.Jpi = void 0, this.zpi = void 0, this.NightmareLevelPlayInfos = void 0, this.NightmareLevelPlayWaitEntityTask = void 0, this.IsInReceiveReward = !1, this.EntityPositionRangeCheck = void 0, this.EverBoundLevelPlayIds = void 0, this.Zpi = e => {
+        super(...arguments), this.Xpi = void 0, this.$pi = void 0, this.Ypi = 0, this.xNg = 0, this.Jpi = void 0, this.zpi = void 0, this.NightmareLevelPlayInfos = void 0, this.NightmareLevelPlayWaitEntityTask = void 0, this.IsInReceiveReward = !1, this.EntityPositionRangeCheck = void 0, this.EverBoundLevelPlayIds = void 0, this.Zpi = e => {
             for (const i of JSON.parse(e).LevelPlays) this.Jpi.set(i.Id, i), i.Tree && GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitBehaviorNodeConfig(this.zpi, i.Id, i.Tree)
         }
     }
     OnInit() {
-        return this.Xpi = new Map, this.$pi = new Map, this.Jpi = new Map, this.zpi = new Map, this.NightmareLevelPlayInfos = new Map, this.NightmareLevelPlayWaitEntityTask = new Map, this.Ypi = LevelPlayDefine_1.INVALID_LEVELPLAYID, this.vNg = LevelPlayDefine_1.INVALID_LEVELPLAYID, this.EntityPositionRangeCheck = new RangeCheck_1.RangeCheck, this.EverBoundLevelPlayIds = new Map, this.InitLevelPlayConfig(), PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), !0
+        return this.Xpi = new Map, this.$pi = new Map, this.Jpi = new Map, this.zpi = new Map, this.NightmareLevelPlayInfos = new Map, this.NightmareLevelPlayWaitEntityTask = new Map, this.Ypi = LevelPlayDefine_1.INVALID_LEVELPLAYID, this.xNg = LevelPlayDefine_1.INVALID_LEVELPLAYID, this.EntityPositionRangeCheck = new RangeCheck_1.RangeCheck, this.EverBoundLevelPlayIds = new Map, this.InitLevelPlayConfig(), PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), !0
     }
     OnClear() {
         return this.Xpi = void 0, this.$pi = void 0, this.Jpi.clear(), this.Jpi = void 0, this.zpi.clear(), this.zpi = void 0, this.NightmareLevelPlayInfos?.clear(), this.NightmareLevelPlayInfos = void 0, this.NightmareLevelPlayWaitEntityTask?.clear(), this.NightmareLevelPlayWaitEntityTask = void 0, this.EntityPositionRangeCheck?.OnClear(), this.EntityPositionRangeCheck = void 0, this.EverBoundLevelPlayIds?.clear(), !(this.EverBoundLevelPlayIds = void 0)
@@ -62,10 +62,10 @@ class LevelPlayModel extends ModelBase_1.ModelBase {
     }
     LevelPlayFinish(e) {
         var i = this.GetProcessingLevelPlayInfo(e);
-        i && (i.Destroy(), i.UpdateState(3), this.$pi.delete(e), this.Ypi === e && (i.SetTrack(!1), this.Ypi = LevelPlayDefine_1.INVALID_LEVELPLAYID), this.vNg === e) && (i.SetTrack(!1), this.vNg = LevelPlayDefine_1.INVALID_LEVELPLAYID)
+        i && (i.Destroy(), i.UpdateState(3), this.$pi.delete(e), this.Ypi === e && (i.SetTrack(!1), this.Ypi = LevelPlayDefine_1.INVALID_LEVELPLAYID), this.xNg === e) && (i.SetTrack(!1), this.xNg = LevelPlayDefine_1.INVALID_LEVELPLAYID)
     }
     LevelPlayClose(e) {
-        e && (e.UpdateState(0), e.Destroy(), this.$pi.delete(e.Id), e.Id === this.Ypi && (this.Ypi = 0), e.Id === this.vNg) && (this.vNg = 0)
+        e && (e.UpdateState(0), e.Destroy(), this.$pi.delete(e.Id), e.Id === this.Ypi && (this.Ypi = 0), e.Id === this.xNg) && (this.xNg = 0)
     }
     SetTrackLevelPlayId(e) {
         var i;
@@ -73,7 +73,7 @@ class LevelPlayModel extends ModelBase_1.ModelBase {
     }
     SetTrackBoundLevelPlayId(e) {
         var i;
-        this.vNg !== e && ((i = this.GetProcessingLevelPlayInfo(this.vNg))?.IsTrackPriorityOverride() || i?.SetTrack(!1), this.vNg = e, this.GetProcessingLevelPlayInfo(this.vNg)?.SetTrack(!0))
+        this.xNg !== e && ((i = this.GetProcessingLevelPlayInfo(this.xNg))?.IsTrackPriorityOverride() || i?.SetTrack(!1), this.xNg = e, this.GetProcessingLevelPlayInfo(this.xNg)?.SetTrack(!0))
     }
     ChangeLevelPlayTrackRange(e, i) {
         e = this.GetProcessingLevelPlayInfo(e);
@@ -111,13 +111,13 @@ class LevelPlayModel extends ModelBase_1.ModelBase {
         if (this.Ypi !== LevelPlayDefine_1.INVALID_LEVELPLAYID) return this.GetProcessingLevelPlayInfo(this.Ypi)
     }
     GetTrackBoundLevelPlayInfo() {
-        if (this.vNg !== LevelPlayDefine_1.INVALID_LEVELPLAYID) return this.GetProcessingLevelPlayInfo(this.vNg)
+        if (this.xNg !== LevelPlayDefine_1.INVALID_LEVELPLAYID) return this.GetProcessingLevelPlayInfo(this.xNg)
     }
     GetTrackLevelPlayId() {
         return this.Ypi
     }
     GetTrackBoundLevelPlayId() {
-        return this.vNg
+        return this.xNg
     }
     GetLevelPlayInfoByRewardEntityId(e) {
         for (var [, i] of this.Xpi)

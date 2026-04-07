@@ -31,7 +31,7 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         }, this.zpe = (e, r) => {
             r = r.Entity.GetComponent(0).GetPbDataId();
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetAllGuessJokerNpcIds().includes(r) && ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearHideJokerNpcRecord(r)
-        }, this.G0g = !1, this.F0g = 0, this.Uxg = 0, this.jkg = void 0, this.tkg = 0, this.$kg = void 0, this.wOg = void 0, this.Hvg = () => {
+        }, this.G0g = !1, this.F0g = 0, this.xxg = 0, this.jkg = void 0, this.ikg = 0, this.$kg = void 0, this.wOg = void 0, this.Hvg = () => {
             var e = this.GetAtmosphereLevel(),
                 r = this.ActivityData.GetAtmosphere(),
                 t = this.GetNextLevel();
@@ -151,31 +151,31 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         this.F0g = 0
     }
     GetCurrentTrackRewardId() {
-        return this.Uxg
+        return this.xxg
     }
     GetCurrentTrackRewardPosition() {
         return this.jkg
     }
     SetCurrentTrackRewardId(e, r) {
-        this.Uxg = e, this.jkg = r
+        this.xxg = e, this.jkg = r
     }
     ClearCurrentTrackRewardId() {
-        this.Uxg = 0, this.jkg = void 0
+        this.xxg = 0, this.jkg = void 0
     }
     GetCurrentTrackGetWayId() {
-        return this.tkg
+        return this.ikg
     }
     GetCurrentTrackGetWayPosition() {
         return this.$kg
     }
     SetCurrentTrackGetWayId(e, r) {
-        this.tkg = e, this.$kg = r
+        this.ikg = e, this.$kg = r
     }
     ClearCurrentTrackGetWayId() {
-        this.tkg = 0, this.$kg = void 0
+        this.ikg = 0, this.$kg = void 0
     }
     HasAnyCanAutoEndTrack() {
-        return 0 !== this.Uxg || 0 !== this.tkg
+        return 0 !== this.xxg || 0 !== this.ikg
     }
     CheckPositionIsInAutoEndRange(e) {
         var r = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();

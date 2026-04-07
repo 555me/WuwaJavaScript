@@ -38,14 +38,14 @@ let NpcTimetableComponent = class NpcTimetableComponent extends EntityComponent_
         }
     }
     static get Dependencies() {
-        return [3, 50]
+        return [3, 52]
     }
     OnInitData(t) {
         var e = this.Entity.GetComponent(0);
         return this.CreatureId = e.GetCreatureDataId(), !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.CheckGetComponent(3), this.AiComp = this.Entity.CheckGetComponent(50), this.PatrolComp = this.Entity.GetComponent(51), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree, this.OnRunBehaviorTree), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeAiDisable, this.OnBeforeAiDisable), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnAiEnable, this.OnAiEnable), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolStart, this.OnPatrolStartOrResume), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolResume, this.OnPatrolStartOrResume), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolPause, this.OnPatrolPauseOrStop), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolStop, this.OnPatrolPauseOrStop), !0
+        return this.ActorComp = this.Entity.CheckGetComponent(3), this.AiComp = this.Entity.CheckGetComponent(52), this.PatrolComp = this.Entity.GetComponent(53), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree, this.OnRunBehaviorTree), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeAiDisable, this.OnBeforeAiDisable), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnAiEnable, this.OnAiEnable), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolStart, this.OnPatrolStartOrResume), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolResume, this.OnPatrolStartOrResume), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolPause, this.OnPatrolPauseOrStop), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolStop, this.OnPatrolPauseOrStop), !0
     }
     OnActivate() {
         var t = this.ActorComp.CreatureData.GetCreatureDataId(),
@@ -91,7 +91,7 @@ let NpcTimetableComponent = class NpcTimetableComponent extends EntityComponent_
     }
     SendTimetableSavedDataToExternal() {
         var t, e;
-        this.CurTimetableData && (this.LastSavedData && this.LastSavedData.TimetableConfig === this.CurTimetableData && this.LastSavedData.TimetableConfig.IsMatchTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime) && ControllerHolder_1.ControllerHolder.NpcTimetableController.SaveTimetableSavedData(this.CreatureId, this.LastSavedData), this.LastSavedPatrolData?.SplineId) && 1 === this.LastSavedPatrolData.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 请求样条模拟", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["InstanceId", ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id], ["PatrolData", this.LastSavedPatrolData]), t = this.ActorComp.CreatureData.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.QrC.create()).r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id, e.poC = this.LastSavedPatrolData.SplineId, e.voC = this.LastSavedPatrolData.PointId, e.V4n = this.LastSavedPatrolData.Direction, e.F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(23060, e, () => {}))
+        this.CurTimetableData && (this.LastSavedData && this.LastSavedData.TimetableConfig === this.CurTimetableData && this.LastSavedData.TimetableConfig.IsMatchTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime) && ControllerHolder_1.ControllerHolder.NpcTimetableController.SaveTimetableSavedData(this.CreatureId, this.LastSavedData), this.LastSavedPatrolData?.SplineId) && 1 === this.LastSavedPatrolData.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 请求样条模拟", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["InstanceId", ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id], ["PatrolData", this.LastSavedPatrolData]), t = this.ActorComp.CreatureData.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.MaC.create()).r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id, e.baC = this.LastSavedPatrolData.SplineId, e.waC = this.LastSavedPatrolData.PointId, e.V4n = this.LastSavedPatrolData.Direction, e.F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(20831, e, () => {}))
     }
     SwitchTimetable(e, t = "") {
         this.CurTimetableData = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 切换日程", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["StartTime", e.StartTime], ["EndTime", e.EndTime], ["BTPath", e.BehaviorTreePath], ["SplineId", e.SplineId], ["Reason", t]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 当前游戏时间", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["Hour", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Hour], ["Minute", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Minute % 60], ["Second", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second % 60]), ControllerHolder_1.ControllerHolder.NpcTimetableController.GetTimetableSavedData(this.CreatureId)?.BehaviorTreeData.Path === e.BehaviorTreePath ? (this.AiComp?.ChangeAiBehaviorTree(e.BehaviorTreePath), this.AiComp?.TrySetLevelAiController()) : (this.AiComp?.DisableAi("NpcTimetableComp.SwitchTimetable"), this.PatrolComp?.StartPatrol(e.SplineId, {
@@ -104,5 +104,5 @@ let NpcTimetableComponent = class NpcTimetableComponent extends EntityComponent_
         }))
     }
 };
-NpcTimetableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(198)], NpcTimetableComponent), exports.NpcTimetableComponent = NpcTimetableComponent;
+NpcTimetableComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(200)], NpcTimetableComponent), exports.NpcTimetableComponent = NpcTimetableComponent;
 //# sourceMappingURL=NpcTimetableComponent.js.map

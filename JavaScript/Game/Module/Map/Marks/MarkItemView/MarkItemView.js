@@ -29,7 +29,6 @@ const UE = require("ue"),
     MarkItemTrackHandle_1 = require("./Handles/MarkItemTrackHandle"),
     MarkItemVerticlePointerHandle_1 = require("./Handles/MarkItemVerticlePointerHandle"),
     MarkPanelBase_1 = require("./MarkPanelBase"),
-    MapLogger_1 = require("../../Misc/MapLogger"),
     SCALE_TWEEN_DURATION = .2;
 class MarkItemView extends MarkPanelBase_1.MarkPanelBase {
     constructor(e) {
@@ -91,8 +90,7 @@ class MarkItemView extends MarkPanelBase_1.MarkPanelBase {
         this.Holder = e, this.OnDataInitialized(this.Holder)
     }
     InitializeView() {
-        var e;
-        this.SId || (this.SId = !0, this.GetSprite(2).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.RefreshActorLabel(), this.RefreshParentSocketTransform(), this.Xd(), this.Wum(), this.ApplyRootAnchorOffset(), this.OnViewInitialize(), 2 === this.Holder?.MapType && (e = this.GetSprite(4), MapLogger_1.MapLogger.InfoOnce(this.Holder.MarkId ?? 0, 86, "MapMarkSprite", ["MarkId", this.Holder.MarkId ?? 0], ["className", e?.GetSprite()?.GetClass().GetName()], ["GetAtlasTexture", e?.sprite?.GetAtlasTexture()], ["bNotUseDynamicSpriteAtlas", e?.bNotUseDynamicSpriteAtlas])))
+        this.SId || (this.SId = !0, this.GetSprite(2).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.RefreshActorLabel(), this.RefreshParentSocketTransform(), this.Xd(), this.Wum(), this.ApplyRootAnchorOffset(), this.OnViewInitialize())
     }
     RefreshView() {
         this.IsShowIcon = !0, this.RefreshActorLabel(), this.ApplyRootAnchorOffset(), this.GetItem(0)?.SetAlpha(1), this.MarkComponentContext.MarkItemEntity = this.Holder.MarkItemEntity, this.MarkComponentContext.MarkItem = this.Holder, this.MarkComponentContext.MarkParentItem = this.RootItem.GetParentAsUIItem(), this.MarkComponentContext.MarkRootItem = this.RootItem, this.Xd(), this.xW_(), this.OnViewRefresh(), this.RegisterEvents()

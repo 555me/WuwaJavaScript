@@ -13,7 +13,7 @@ class UiCameraTargetTypeUiSceneFormationRole extends UiCameraTargetTypeBase_1.Ui
     GetTargetBodyKey() {
         var e = UiSceneManager_1.UiSceneManager.GetCurrentSelectFormationRoleActor();
         if (e) {
-            var e = e.Model?.CheckGetComponent(14),
+            var e = e.Model?.CheckGetComponent(13),
                 a = e.RoleConfigId,
                 e = e.RoleSkinId,
                 a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a);

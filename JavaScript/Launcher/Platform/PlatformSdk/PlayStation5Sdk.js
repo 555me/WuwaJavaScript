@@ -31,7 +31,7 @@ class AuthCodeData {
 exports.AuthCodeData = AuthCodeData;
 class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     constructor() {
-        super(...arguments), this.Vwa = void 0, this.hba = void 0, this.CFa = void 0, this.V3a = !1, this.Yza = new Map, this.zza = 0, this.Vrh = new Map, this.Hrh = new Map, this.jrh = new Map, this.wsh = "", this.Rqe = void 0, this.Rsl = new Map, this.Asl = 0, this.xsl = 0, this.FSr = "", this.Psl = 50, this.wsl = "", this.Bsl = new Array, this.uSl = !1, this.Szl = "", this.Mzl = "", this.gFa = void 0, this.pFa = 0, this.sIC = 20, this.aIC = 0
+        super(...arguments), this.Vwa = void 0, this.hba = void 0, this.CFa = void 0, this.V3a = !1, this.Yza = new Map, this.zza = 0, this.Vrh = new Map, this.Hrh = new Map, this.jrh = new Map, this.wsh = "", this.Rqe = void 0, this.Rsl = new Map, this.Asl = 0, this.xsl = 0, this.FSr = "", this.Psl = 50, this.wsl = "", this.Bsl = new Array, this.uSl = !1, this.Szl = "", this.Mzl = "", this.gFa = void 0, this.pFa = 0, this.r8C = 20, this.o8C = 0
     }
     OnInit() {
         var t, e = this.ZAa("psn:s2s openid id_token:psn.basic_claims");
@@ -52,8 +52,9 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
         PlatformSdkReportData_1.PlatformSdkReportBaseData.InitSdkBaseValue(t, e, r, "PlayStation", "", s, a, i, o, n, d, u, h)
     }
     OnInitDataReport() {
-        var t, e, r;
-        UE.ThinkingAnalytics.HasInstanceInitialized(this.Psl) || (t = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportUrl(), e = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportId(), r = PlatformSdkReportData_1.PlatformSdkReportBaseData.GetPuid().toString(), r = new UE.CreateInstanceParam(this.Psl, t, e, UE.ThinkingAnalytics.GetMachineID(), r, "SdkData", "", 1e3, 0, 0, 0, !0, !1, !1, !0, EXIT_WAIT_TIME, MAX_PENDING_LOG, SEND_HTTP_TIMEOUT, !0, CALIBRATE_INTERVAL, CALIBRATE_STOP_TIMER, !1), LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] InitDataReport", ["url", t], ["appId", e]), UE.ThinkingAnalytics.CreateSimpleInstance(r)), this.zQl()
+        var t, e, r = UE.ThinkingAnalytics.HasInstanceInitialized(this.Psl),
+            a = UE.KuroAnalytics.HasInstanceInitialized(this.Psl);
+        r && a || (r || (r = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportUrl(), t = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportId(), e = PlatformSdkReportData_1.PlatformSdkReportBaseData.GetPuid().toString(), e = new UE.CreateInstanceParam(this.Psl, r, t, UE.ThinkingAnalytics.GetMachineID(), e, "SdkData", "", 1e3, 0, 0, 0, !0, !1, !1, !0, EXIT_WAIT_TIME, MAX_PENDING_LOG, SEND_HTTP_TIMEOUT, !0, CALIBRATE_INTERVAL, CALIBRATE_STOP_TIMER, !1), LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] InitThinkingDataReport", ["url", r], ["appId", t]), UE.ThinkingAnalytics.CreateSimpleInstance(e)), a) || (r = PlatformSdkConfig_1.PlatformSdkConfig.GetKuroDataReportUrl(), t = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportId(), e = PlatformSdkReportData_1.PlatformSdkReportBaseData.GetPuid().toString(), a = new UE.KACreateInstanceParam(this.Psl, r, t, UE.KuroAnalytics.GetMachineID(), e, "SdkData", "", 1e3, 0, 0, 0, !0, !1, !1, !0, EXIT_WAIT_TIME, MAX_PENDING_LOG, SEND_HTTP_TIMEOUT, !0, CALIBRATE_INTERVAL, CALIBRATE_STOP_TIMER, !1), LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] InitKuroDataReport", ["url", r], ["appId", t]), UE.KuroAnalytics.CreateSimpleInstance(a)), this.zQl()
     }
     zQl() {
         if (0 < this.Bsl.length) {
@@ -284,15 +285,15 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     async fFa() {
         return new Promise(e => {
             var t = Date.now();
-            3e4 < t - this.pFa ? (this.pFa = t, t = UE.NewArray(UE.ProductData), this.hIC(0, this.sIC, t, t => {
+            3e4 < t - this.pFa ? (this.pFa = t, t = UE.NewArray(UE.ProductData), this.n8C(0, this.r8C, t, t => {
                 this.gFa = t, e(this.gFa)
             })) : e(this.gFa)
         })
     }
-    hIC(t, e, r, a) {
-        var i = ue_1.KuroStaticPS5Library.GetStoreProductsWithParams(this.aIC, t, e);
+    n8C(t, e, r, a) {
+        var i = ue_1.KuroStaticPS5Library.GetStoreProductsWithParams(this.o8C, t, e);
         for (let t = 0; t < i.Num(); t++) r.Add(i.Get(t));
-        0 === i.Num() || i.Num() < e ? a(r) : this.hIC(t + e, e, r, a)
+        0 === i.Num() || i.Num() < e ? a(r) : this.n8C(t + e, e, r, a)
     }
     async QueryProductInfo(e) {
         var t = new PlatformSdkReportData_1.PlatformReportGetEntitlementLabelList,
@@ -525,7 +526,7 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     }
     jhl(t) {
         var e;
-        PlatformSdkServer_1.PlatformSdkServer.IsReportEnable ? (e = t.GetReportEventName(), t = t.GetReportData(), LauncherLog_1.LauncherLog.Debug("ReportToThirdParty", ["eventName", e], ["data", t]), cpp_1.FThinkingAnalyticsForPuerts.Track(e, t, this.Psl)) : LauncherLog_1.LauncherLog.Debug("关闭了数数上报")
+        PlatformSdkServer_1.PlatformSdkServer.IsReportEnable ? (e = t.GetReportEventName(), t = t.GetReportData(), LauncherLog_1.LauncherLog.Debug("ReportToThirdParty", ["eventName", e], ["data", t]), cpp_1.FThinkingAnalyticsForPuerts.Track(e, t, this.Psl), cpp_1.FKuroAnalyticsForPuerts.Track(e, t, this.Psl)) : LauncherLog_1.LauncherLog.Debug("关闭了数数上报")
     }
     NotifyCurrentLanguage(t) {
         var e = new PlatformSdkReportData_1.PlatformReportGetGameLanguage;

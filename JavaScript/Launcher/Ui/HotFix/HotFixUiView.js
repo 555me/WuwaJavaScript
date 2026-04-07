@@ -18,6 +18,7 @@ const puerts_1 = require("puerts"),
     SdkProtocolView_1 = require("../SdkView/SdkProtocolView"),
     HotFixDownLoadFreeSpaceTipsView_1 = require("./HotFixDownLoadFreeSpaceTipsView"),
     HotFixDownLoadView_1 = require("./HotFixDownLoadView"),
+    HotFixDownSubPackageDownLoadMobileClearPopView_1 = require("./HotFixDownSubPackageDownLoadMobileClearPopView"),
     HotFixListenDeviceSwitchText_1 = require("./HotFixListenDeviceSwitchText"),
     HotFixManager_1 = require("./HotFixManager"),
     HotFixPopupUiView_1 = require("./HotFixPopupUiView"),
@@ -32,6 +33,18 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction {
             this.GetElement(102).SetActive(t), LauncherLog_1.LauncherLog.Info("SetDownLoadActive", ["value", t])
         }, this.SetFreeSpaceTipsPopActive = t => {
             this.GetElement(103).SetActive(t), LauncherLog_1.LauncherLog.Info("SetHotFixDownLoadFreeSpaceTipsViewActive", ["value", t])
+        }, this.SetClearSubPackagePopActive = (t, i) => {
+            LauncherLog_1.LauncherLog.Info("HotFixDownSubPackageDownLoadMobileClearPopView", ["value", t]);
+            var e = this.GetElement(104);
+            e.SetActive(t), t && i && (e.OnCloseCallBack = i)
+        }, this.ShowClearSubPackagePopConfirmBox = t => {
+            LauncherLog_1.LauncherLog.Info("ShowClearSubPackagePopConfirmBox"), this.SetConfirmationItemActive(!0), this.SetConfirmationTitle("HotFixTipsTitle"), this.SetConfirmationContent("HotFixSubPackageClearConfirmContent"), this.SetConfirmationLeftButtonActive(!0), this.SetConfirmationLeftButtonText("HotFixCancel"), this.SetConfirmationLeftButtonCallBack(() => {
+                this.SetConfirmationItemActive(!1), this.SetClearSubPackagePopActive(!0)
+            }), this.SetConfirmationMiddleButtonActive(!1), this.SetConfirmationRightButtonActive(!0), this.SetConfirmationRightButtonText("ConfirmText"), this.SetConfirmationRightButtonCallBack(() => {
+                this.SetConfirmationItemActive(!1), t()
+            }), this.SetConfirmationCloseButtonActive(!0), this.SetConfirmationCloseButtonCallBack(() => {
+                this.SetConfirmationItemActive(!1), this.SetClearSubPackagePopActive(!0)
+            })
         }, this.RefreshLoginStateOnLoginSuccess = () => {
             this.NTf()
         }, this.RefreshLoginStateBeforeLogin = () => {
@@ -59,8 +72,11 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction {
     }
     async LoadResourceAsync(t) {
         await this.AttachElementAsyncFromPath(100, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_HotFixPopup.UiView_HotFixPopup", HotFixPopupUiView_1.HotFixPopupUiView), this.SetConfirmationItemActive(!1);
-        var i = await this.AttachElementAsyncFromPath(101, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_ToolPopup.UiView_ToolPopup", HotFixToolWindowView_1.HotFixToolWindowView);
-        this.SetToolWindowActive(!1), await i.LoadAsync(t), (await this.AttachElementAsyncFromPath(102, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_Download.UiView_Download", HotFixDownLoadView_1.HotFixDownLoadView)).SetFreeSpaceTipsPopActiveCallBack = this.SetFreeSpaceTipsPopActive, this.SetDownLoadActive(!1), (await this.AttachElementAsyncFromPath(103, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_DownloadMemory.UiView_DownloadMemory", HotFixDownLoadFreeSpaceTipsView_1.HotFixDownLoadFreeSpaceTipsView)).SetDownLoadActiveCallBack = this.SetDownLoadActive, this.SetFreeSpaceTipsPopActive(!1), await this.Gyr()
+        var i = await this.AttachElementAsyncFromPath(101, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_ToolPopup.UiView_ToolPopup", HotFixToolWindowView_1.HotFixToolWindowView),
+            i = (this.SetToolWindowActive(!1), await i.LoadAsync(t), await this.AttachElementAsyncFromPath(102, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_Download.UiView_Download", HotFixDownLoadView_1.HotFixDownLoadView)),
+            t = (i.SetFreeSpaceTipsPopActiveCallBack = this.SetFreeSpaceTipsPopActive, i.SetClearSubPackagePopActiveCallBack = this.SetClearSubPackagePopActive, this.SetDownLoadActive(!1), await this.AttachElementAsyncFromPath(103, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_DownloadMemory.UiView_DownloadMemory", HotFixDownLoadFreeSpaceTipsView_1.HotFixDownLoadFreeSpaceTipsView)),
+            i = (this.SetFreeSpaceTipsPopActive(!1), t.SetDownLoadActiveCallBack = this.SetDownLoadActive, t.SetClearSubPackagePopActiveCallBack = this.SetClearSubPackagePopActive, await this.AttachElementAsyncFromPath(104, "/Game/Aki/UI/Module/HotFix/Prefab/UiItem_ResourceCleanup.UiItem_ResourceCleanup", HotFixDownSubPackageDownLoadMobileClearPopView_1.HotFixDownSubPackageDownLoadMobileClearPopView));
+        this.SetClearSubPackagePopActive(!1), i.ShowConfirmBox = this.ShowClearSubPackagePopConfirmBox, await i.OnInitTipsView(), await this.Gyr()
     }
     async Gyr() {
         let e = new Map,

@@ -15,10 +15,10 @@ const UE = require("ue"),
     MapDebugger_1 = require("../Map/Mark/Debug/MapDebugger");
 class TrackController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterNearbyTrackRange, this.gRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveNearbyTrackRange, this.fRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemNearbyTrackingEnd, this.fRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveNearbyTrack, this.fRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInstanceChange, this.o1m), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterNearbyTrackRange, this.gRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveNearbyTrackRange, this.fRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemNearbyTrackingEnd, this.fRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveNearbyTrack, this.fRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInstanceChange, this.o1m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateChange, this.mIe), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterNearbyTrackRange, this.gRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveNearbyTrackRange, this.fRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemNearbyTrackingEnd, this.fRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveNearbyTrack, this.fRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange, this.o1m), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterNearbyTrackRange, this.gRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveNearbyTrackRange, this.fRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemNearbyTrackingEnd, this.fRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveNearbyTrack, this.fRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange, this.o1m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateChange, this.mIe), !0
     }
     static StartTrack(e, r = !0) {
         return !!e && (ModelManager_1.ModelManager.WorldMapModel.EnableDebug ? MapDebugger_1.MapDebugger.PrintTrackDataInfo("追踪控制器.开始追踪:", e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 63, "开始追踪:", ["追踪类型:", e.TrackSource], ["追踪Id:", e.Id], ["追踪目标:", e.TrackTarget], ["追踪数据:", e]), e.IsSubTrack = r, ModelManager_1.ModelManager.TrackModel.AddTrackData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrackMark, e), !0)
@@ -40,11 +40,11 @@ class TrackController extends ControllerBase_1.ControllerBase {
 }
 exports.TrackController = TrackController, (_a = TrackController).gRo = r => {
     if (r) {
-        var t = r.GetComponent(171);
+        var t = r.GetComponent(173);
         if (t?.Valid && "Compass" !== t.TrackConfigType) {
             var n = r.GetComponent(1).CreatureData.GetPbEntityInitData(),
                 a = (0, IComponent_1.getComponent)(n.ComponentsData, "InteractComponent"),
-                e = r.GetComponent(209);
+                e = r.GetComponent(211);
             if (!e || !e.HasTag(1196894179)) {
                 let e = 3;
                 a && (e = a.Range / 100), TrackController.StartTrack({
@@ -65,5 +65,16 @@ exports.TrackController = TrackController, (_a = TrackController).gRo = r => {
     TrackController.EndTrack(3, e.Id)
 }, TrackController.o1m = () => {
     _a.Ahf()
+}, TrackController.mIe = (e, r) => {
+    if (3 === r) {
+        for (const a of ModelManager_1.ModelManager.TrackModel.GetTracksByType(1)?.values() ?? []) {
+            var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(a.Id);
+            if (29 === t?.ObjectType && 1 === t?.RelativeType && t.RelativeId === e) return void TrackController.EndTrack(1, a.Id)
+        }
+        for (const o of ModelManager_1.ModelManager.TrackModel.GetTracksByType(2)?.values() ?? []) {
+            var n = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(o.Id);
+            if (29 === n?.ObjectType && 1 === n?.RelativeType && n.RelativeId === e) return void TrackController.EndTrack(2, o.Id)
+        }
+    }
 };
 //# sourceMappingURL=TrackController.js.map

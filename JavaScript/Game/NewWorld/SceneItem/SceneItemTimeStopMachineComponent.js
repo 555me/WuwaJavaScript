@@ -61,8 +61,8 @@ let SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = cl
             }
     }
     tEn(e) {
-        var t, i, n = e.Entity?.GetComponent(133);
-        n && (t = n.SetTimeScale(1, 0, void 0, this.Lo.StopTime + TOLERANCE_TIME, 8), (i = e.Entity.GetComponent(0).GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? e.Entity.GetComponent(209)?.AddTag(-1201477412) : e.Entity.GetComponent(223)?.AddBuff(TIME_STOP_BUFF_ID, {
+        var t, i, n = e.Entity?.GetComponent(135);
+        n && (t = n.SetTimeScale(1, 0, void 0, this.Lo.StopTime + TOLERANCE_TIME, 8), (i = e.Entity.GetComponent(0).GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? e.Entity.GetComponent(211)?.AddTag(-1201477412) : e.Entity.GetComponent(225)?.AddBuff(TIME_STOP_BUFF_ID, {
             InstigatorId: this.u1t.GetCreatureDataId(),
             Level: 1,
             Reason: "TimeStopMachine"
@@ -74,11 +74,11 @@ let SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = cl
     }
     ZMn(e) {
         var t = this.$Mn.get(e);
-        t && (t.TimeScaleComponent.RemoveTimeScale(t.TimeScaleId), t.IsSceneItem ? e.Entity.GetComponent(209)?.RemoveTag(-1201477412) : e.Entity.GetComponent(223)?.RemoveBuff(TIME_STOP_BUFF_ID, -1, "TimeStopMachine"))
+        t && (t.TimeScaleComponent.RemoveTimeScale(t.TimeScaleId), t.IsSceneItem ? e.Entity.GetComponent(211)?.RemoveTag(-1201477412) : e.Entity.GetComponent(225)?.RemoveBuff(TIME_STOP_BUFF_ID, -1, "TimeStopMachine"))
     }
     iEn() {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.eEn) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.eEn)
     }
 };
-SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(227)], SceneItemTimeStopMachineComponent), exports.SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent;
+SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(229)], SceneItemTimeStopMachineComponent), exports.SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent;
 //# sourceMappingURL=SceneItemTimeStopMachineComponent.js.map

@@ -34,7 +34,7 @@ class RacingBetsDangoOddsItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, s) {
         this.Oxc = e;
         e = DangoManager_1.DangoManager.GetDangoData(this.Oxc.DangoId);
-        this.GetText(1).SetText((this.Oxc.Odds / 100).toString()), this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(2)), this.Gxc(t)
+        0 === this.Oxc.Odds ? this.GetText(1).SetText("-") : this.GetText(1).SetText((this.Oxc.Odds / 100).toString()), this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(2)), this.Gxc(t)
     }
     OnBeforeHide() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate, this.st1)

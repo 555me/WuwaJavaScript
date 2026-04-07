@@ -29,6 +29,7 @@ const puerts_1 = require("puerts"),
     KscLog_1 = require("./KscLog"),
     KscUtil_1 = require("./KscUtil"),
     MotorcycleArrowSubController_1 = require("./MA/MotorcycleArrowSubController"),
+    PinballBattleSubController_1 = require("./PB/PinballBattleSubController"),
     SurvivorsRogueSubController_1 = require("./SR/SurvivorsRogueSubController"),
     TDPlayerController_1 = require("./TD/TDPlayer/TDPlayerController"),
     TowerDefenseSubController_1 = require("./TD/TowerDefenseSubController");
@@ -51,11 +52,11 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     static OnInit() {
         this.PauseTick();
         for (var [t, e] of this.DSd) e.Init(t);
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(29210, KuroSimpleCombatController.GKu), Net_1.Net.Register(24957, KuroSimpleCombatController.qSd), Net_1.Net.Register(23117, KuroSimpleCombatController.wId), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(15607, KuroSimpleCombatController.GKu), Net_1.Net.Register(20728, KuroSimpleCombatController.qSd), Net_1.Net.Register(26779, KuroSimpleCombatController.wId), !0
     }
     static OnClear() {
         for (const t of this.DSd.values()) t.Clear();
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(29210), Net_1.Net.UnRegister(24957), this.StopKscHeadStateManager(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(15607), Net_1.Net.UnRegister(20728), this.StopKscHeadStateManager(), !0
     }
     static OnLeaveLevel() {
         return this.StopKscHeadStateManager(), !0
@@ -148,7 +149,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     }
     static _Wu(e) {
         var t = Protocol_1.Aki.Protocol.Cwu.create();
-        t.pWc = e, Net_1.Net.Call(17272, t, t => {
+        t.pWc = e, Net_1.Net.Call(24428, t, t => {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "请求实体死亡异常", ["requestInfos", e], ["error", t?.Q4n])
         })
     }
@@ -191,7 +192,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
             i = {},
             s = Protocol_1.Aki.Protocol.MGd.create(),
             n = {};
-        n[3] = e, n[2] = o, s.vGd = n, i[t] = s, r.yGd = i, Net_1.Net.Send(28995, r)
+        n[3] = e, n[2] = o, s.vGd = n, i[t] = s, r.yGd = i, Net_1.Net.Send(20279, r)
     }
     static SetDebugOn(t) {
         this.IsDebug = t
@@ -243,7 +244,8 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
 exports.KuroSimpleCombatController = KuroSimpleCombatController, (_a = KuroSimpleCombatController).DSd = new Map([
     [0, new TowerDefenseSubController_1.TowerDefenseSubController],
     [1, new SurvivorsRogueSubController_1.SurvivorsRogueSubController],
-    [2, new MotorcycleArrowSubController_1.MotorcycleArrowSubController]
+    [2, new MotorcycleArrowSubController_1.MotorcycleArrowSubController],
+    [3, new PinballBattleSubController_1.PinballBattleSubController]
 ]), KuroSimpleCombatController.CurSubController = void 0, KuroSimpleCombatController.vbd = (0, puerts_1.$ref)(UE.NewArray(UE.KSC_MiniMapContext)), KuroSimpleCombatController.ECd = !1, KuroSimpleCombatController.ICd = !1, KuroSimpleCombatController.dYc = () => {
     if (_a.CurSubController = void 0, ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) {
         var t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType;

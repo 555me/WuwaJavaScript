@@ -70,16 +70,16 @@ class ItemConfig {
                 this.N6m(i);
                 break;
             case 25:
-                this.l9g(i);
+                this.q9g(i);
                 break;
             case 21:
                 this.y3f(i);
                 break;
             case 26:
-                this._9g(i);
+                this.O9g(i);
                 break;
             case 27:
-                this.u9g(i);
+                this.G9g(i);
                 break;
             case 22:
                 this.XXf(i);
@@ -88,7 +88,16 @@ class ItemConfig {
                 this.YXf(i);
                 break;
             case 24:
-                this.E1g(i)
+                this.E1g(i);
+                break;
+            case 28:
+                this.NBC(i);
+                break;
+            case 29:
+                this.Eop(i);
+                break;
+            case 30:
+                this.Iop(i)
         }
     }
     Cmi(i) {
@@ -159,16 +168,16 @@ class ItemConfig {
         var s = i.ShowTypes[0];
         s ? (s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemShowTypeConfig(s)) && (this.TypeDescription = s.Name) : this.TypeDescription = void 0, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = void 0
     }
-    l9g(i) {
+    q9g(i) {
         this.ItemDataType = 25, this.ItemType = 32, this.MainTypeId = 1, this.Name = i.Title, this.TypeDescription = i.TypeDescription, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.Mesh = void 0
     }
     y3f(i) {
         this.ItemDataType = 21, this.ItemType = 30, this.MainTypeId = 1, this.Name = i.Title, this.TypeDescription = i.TypeDescription, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.Mesh = void 0
     }
-    _9g(i) {
+    O9g(i) {
         this.ItemDataType = 26, this.ItemType = 31, this.MainTypeId = 1, this.Name = i.Title, this.TypeDescription = i.TypeDescription, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.Mesh = void 0
     }
-    u9g(i) {
+    G9g(i) {
         this.ItemDataType = 27, this.ItemType = 33, this.MainTypeId = 1, this.Name = i.Name, this.TypeDescription = i.TypeDescription, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.Mesh = void 0
     }
     XXf(i) {
@@ -177,8 +186,17 @@ class ItemConfig {
     YXf(i) {
         this.ItemDataType = 23, this.ItemType = 60018, this.MainTypeId = 1, this.Name = i.Name, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.TypeDescription = i.TypeDescription, this.AttributesDescription = i.AttributesDescription, this.BgDescription = i.BgDescription, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = 0, this.RedDotDisableRule = 0, this.ShowInBag = !0, this.ObtainedShowDescription = ""
     }
+    NBC(i) {
+        this.ItemDataType = 28, this.ItemType = 35, this.MainTypeId = 1, this.Name = i.Name, this.TypeDescription = i.TypeDescription, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription
+    }
     E1g(i) {
         this.ItemDataType = 24, this.ItemType = 60019, this.MainTypeId = 1, this.Name = i.Name, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.Icon, this.Mesh = void 0, this.Parameters.clear(), this.SortIndex = 0, this.ItemBuffType = 0, this.ShowInBag = !1
+    }
+    Eop(i) {
+        this.ItemDataType = 29, this.ItemType = 37, this.MainTypeId = 1
+    }
+    Iop(i) {
+        this.ItemDataType = 30, this.ItemType = 36, this.MainTypeId = 1
     }
 }
 exports.ItemConfig = ItemConfig;

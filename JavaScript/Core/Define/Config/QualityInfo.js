@@ -139,6 +139,27 @@ class QualityInfo {
     get PayShopQualityTexture() {
         return this.payshopqualitytexture()
     }
+    get PayShopQualityLightTexture() {
+        return this.payshopqualitylighttexture()
+    }
+    get PayShopLineColor() {
+        return this.payshoplinecolor()
+    }
+    get VisionGridQualitySpritePath() {
+        return this.visiongridqualityspritepath()
+    }
+    get PayShopItemQualityTexture() {
+        return this.payshopitemqualitytexture()
+    }
+    get PayShopItemQualityLightTexture() {
+        return this.payshopitemqualitylighttexture()
+    }
+    get PayShopItemLineColor() {
+        return this.payshopitemlinecolor()
+    }
+    get VisionGetTipsBgPath() {
+        return this.visiongettipsbgpath()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -360,6 +381,41 @@ class QualityInfo {
     }
     payshopqualitytexture(t) {
         var i = this.J7.__offset(this.z7, 90),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopqualitylighttexture(t) {
+        var i = this.J7.__offset(this.z7, 92),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshoplinecolor(t) {
+        var i = this.J7.__offset(this.z7, 94),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    visiongridqualityspritepath(t) {
+        var i = this.J7.__offset(this.z7, 96),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopitemqualitytexture(t) {
+        var i = this.J7.__offset(this.z7, 98),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopitemqualitylighttexture(t) {
+        var i = this.J7.__offset(this.z7, 100),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopitemlinecolor(t) {
+        var i = this.J7.__offset(this.z7, 102),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    visiongettipsbgpath(t) {
+        var i = this.J7.__offset(this.z7, 104),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

@@ -26,7 +26,7 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
             this.yzf && (this.GetScrollViewWithScrollbar(4).ScrollToEnd(), this.yzf = !1, this._Uf = !1, this.uUf = !1), this._Uf && (this.uUf = !0, this._Uf = !1), this.pWf && this.vWf() && (this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.pWf = !1)
         }, this.nFf = () => {
             var t = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId,
-                t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t).BgPath;
+                t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t).ChatBgPathBig;
             this.SetTextureByPath(t, this.GetTexture(6))
         }, this.zrf = () => {
             this.xkf()
@@ -194,7 +194,7 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
     }
     d1f() {
         var t = this.HAf?.ChatBgId ?? 0;
-        t <= 0 || (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t)) && this.SetTextureByPath(t.BgPath, this.GetTexture(6))
+        t <= 0 || (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t)) && this.SetTextureByPath(t.ChatBgPathBig, this.GetTexture(6))
     }
     RefreshByData(t) {
         this.HAf && this.gng(), this.Reset(), this.HAf = t, this.y1f(), this.UpdateChatScrollViewData(), this.v1f(), this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.hDf(this.HAf), this.HAf.IsAllChatRead() || (this.$Af(), this.QAf(), this.KAf())

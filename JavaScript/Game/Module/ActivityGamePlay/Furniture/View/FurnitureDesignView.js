@@ -29,7 +29,7 @@ const UE = require("ue"),
     FurnitureSlotScrollItem_1 = require("./FurnitureSlotScrollItem");
 class FurnitureDesignView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this._Ui = 0, this.uA_ = [], this.h6t = -1, this.lKf = 0, this._Kf = -1, this.uKf = 0, this.cKf = -1, this.dKf = 0, this.mKf = -1, this.fKf = 0, this.oGg = 0, this.D5g = 0, this.gKf = void 0, this.n1g = void 0, this.ngi = [], this.CKf = [], this.pKf = [], this.vKf = new Map, this.ivg = !1, this.tGg = 0, this.OFg = !1, this.P6g = !1, this.lqe = void 0, this.U5g = void 0, this.yKf = void 0, this.SKf = void 0, this.MKf = void 0, this.$pt = void 0, this.AtmosphereTween = void 0, this.x5g = new FurnitureCameraComponent_1.FurnitureCameraComponent, this.rBg = () => {
+        super(...arguments), this._Ui = 0, this.uA_ = [], this.h6t = -1, this.lKf = 0, this._Kf = -1, this.uKf = 0, this.cKf = -1, this.dKf = 0, this.mKf = -1, this.fKf = 0, this.oGg = 0, this.r8g = 0, this.gKf = void 0, this.n1g = void 0, this.ngi = [], this.CKf = [], this.pKf = [], this.vKf = new Map, this.ivg = !1, this.tGg = 0, this.ZFg = !1, this.lVg = !1, this.lqe = void 0, this.o8g = void 0, this.yKf = void 0, this.SKf = void 0, this.MKf = void 0, this.$pt = void 0, this.AtmosphereTween = void 0, this.n8g = new FurnitureCameraComponent_1.FurnitureCameraComponent, this.oBg = () => {
             var t = this.SKf?.GetItemByIndex(0);
             t && this.SKf?.LateScrollTo(t)
         }, this.Jvt = () => {
@@ -40,8 +40,8 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
                     t = ModelManager_1.ModelManager.FurnitureModel.GetAreaData(t);
                     t && !t.Compare(i) && (e.push(t), s.push(i))
                 }
-                0 === e.length ? this.CloseMe() : this.O3g(433, () => {
-                    this.HQg(!1);
+                0 === e.length ? this.CloseMe() : this.i4g(433, () => {
+                    this.LXg(!1);
                     for (let t = 0; t < e.length; t++) ControllerHolder_1.ControllerHolder.FurnitureController.ChangeAreaFurnitureSceneItemsAsync(s[t], e[t]);
                     this.CloseMe()
                 }, () => {
@@ -50,14 +50,14 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
                     })
                 })
             } else this.CloseMe()
-        }, this.B5g = () => {
+        }, this.s8g = () => {
             var t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.lKf),
                 i = t.CameraList;
-            0 === this.D5g ? this.D5g = i.length - 1 : this.D5g--, this.x5g.EnterAreaCamera(t.CameraList[this.D5g]), this.RefreshAreaCameraSelectionItem()
-        }, this.k5g = () => {
+            0 === this.r8g ? this.r8g = i.length - 1 : this.r8g--, this.n8g.EnterAreaCamera(t.CameraList[this.r8g]), this.RefreshAreaCameraSelectionItem()
+        }, this.a8g = () => {
             var t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.lKf),
                 i = t.CameraList;
-            this.D5g === i.length - 1 ? this.D5g = 0 : this.D5g++, this.x5g.EnterAreaCamera(t.CameraList[this.D5g]), this.RefreshAreaCameraSelectionItem()
+            this.r8g === i.length - 1 ? this.r8g = 0 : this.r8g++, this.n8g.EnterAreaCamera(t.CameraList[this.r8g]), this.RefreshAreaCameraSelectionItem()
         }, this.Pwe = () => {
             let t = this.h6t + 1;
             t >= this.uA_.length && (t = 0), this.TrySwitchArea(t)
@@ -72,11 +72,11 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
                 if (i)
                     for (const s of i) s.RefreshCheckItem()
             })
-        }, this.rvg = async () => !!this.gKf && (this.HQg(!0), ControllerHolder_1.ControllerHolder.FurnitureController.FurnitureSaveRequestAsync(this.gKf)), this.lQg = async (t, i) => {
+        }, this.rvg = async () => !!this.gKf && (this.LXg(!0), ControllerHolder_1.ControllerHolder.FurnitureController.FurnitureSaveRequestAsync(this.gKf)), this.QQg = async (t, i) => {
             var e = ControllerHolder_1.ControllerHolder.BlackScreenController,
                 t = (await e.AddBlackScreenAsync("None", "SaveAndTeleport"), t && await this.rvg(), ModelManager_1.ModelManager.FurnitureModel.GetAreaData(this.lKf));
-            i && this.gKf && t && await ControllerHolder_1.ControllerHolder.FurnitureController.ChangeAreaFurnitureSceneItemsAsync(this.gKf, t), await ControllerHolder_1.ControllerHolder.FurnitureController.TeleportToAreaAsync(this.lKf), await this.Kjg(), e.RemoveBlackScreen("Close", "SaveAndTeleport")
-        }, this.Kjg = async () => {
+            i && this.gKf && t && await ControllerHolder_1.ControllerHolder.FurnitureController.ChangeAreaFurnitureSceneItemsAsync(this.gKf, t), await ControllerHolder_1.ControllerHolder.FurnitureController.TeleportToAreaAsync(this.lKf), await this.M$g(), e.RemoveBlackScreen("Close", "SaveAndTeleport")
+        }, this.M$g = async () => {
             const i = new CustomPromise_1.CustomPromise;
             return UiManager_1.UiManager.ResetToBattleView(t => {
                 i.SetResult(t)
@@ -89,20 +89,20 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
                 AreaData: this.gKf,
                 OnApplyDelegate: this.h1g
             }, UiManager_1.UiManager.OpenView("FurniturePresetView", t))
-        }, this.GFg = () => !1, this.FFg = () => !1, this.NFg = () => !1, this.VFg = () => {
-            this.P6g = !0, this.GetButton(23).RootUIComp.SetUIActive(!0), this.GetExtendToggle(22)?.RootUIComp.SetUIActive(!1), this.GetExtendToggle(21)?.RootUIComp.SetUIActive(!1), this.RefreshAreaCameraSelectionItem()
+        }, this.eNg = () => !1, this.tNg = () => !1, this.iNg = () => !1, this.rNg = () => {
+            this.lVg = !0, this.GetButton(23).RootUIComp.SetUIActive(!0), this.GetExtendToggle(22)?.RootUIComp.SetUIActive(!1), this.GetExtendToggle(21)?.RootUIComp.SetUIActive(!1), this.RefreshAreaCameraSelectionItem()
         }, this.eWf = () => {
-            this.P6g = !1, this.GetButton(23).RootUIComp.SetUIActive(!1), this.GetExtendToggle(22)?.RootUIComp.SetUIActive(!0), this.GetExtendToggle(21)?.RootUIComp.SetUIActive(!0), this.RefreshAreaCameraSelectionItem()
-        }, this.HFg = () => {
+            this.lVg = !1, this.GetButton(23).RootUIComp.SetUIActive(!1), this.GetExtendToggle(22)?.RootUIComp.SetUIActive(!0), this.GetExtendToggle(21)?.RootUIComp.SetUIActive(!0), this.RefreshAreaCameraSelectionItem()
+        }, this.oNg = () => {
             this.CancelAreaCameraToggle()
-        }, this.F3g = () => {
+        }, this.o4g = () => {
             var t;
-            this.gKf && (t = ModelManager_1.ModelManager.FurnitureModel.GetAreaData(this.lKf)) && (!t.Compare(this.gKf) ? this.O3g(451, () => {
-                this.lQg(!1, !0)
+            this.gKf && (t = ModelManager_1.ModelManager.FurnitureModel.GetAreaData(this.lKf)) && (!t.Compare(this.gKf) ? this.i4g(451, () => {
+                this.QQg(!1, !0)
             }, () => {
-                this.lQg(!0, !1)
-            }) : this.O3g(460, void 0, () => {
-                this.lQg(!1, !1)
+                this.QQg(!0, !1)
+            }) : this.i4g(460, void 0, () => {
+                this.QQg(!1, !1)
             }))
         }, this.h1g = t => {
             this.xKf(), this.kKf(), this.yKf?.RefreshByData(this.ngi), this.RefreshFurnitureScrollItemLayout(), this.RefreshAtmosphereText(!0), this.RefreshSaveBtn(), this.gKf && (this.gKf.UsePreset = !0);
@@ -123,10 +123,10 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
             var i = this.wKf(t);
             if (0 !== i) switch (i) {
                 case 2:
-                    this.G9g(t);
+                    this.dHg(t);
                     break;
                 case 3:
-                    this.F9g(t);
+                    this.mHg(t);
                     break;
                 case 4:
                     ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("DIY_RemoveBannedTips")
@@ -183,22 +183,22 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
             [11, this.EKf],
             [20, this.a1g],
             [23, this.eWf],
-            [24, this.F3g]
+            [24, this.o4g]
         ]
     }
     async OnBeforeStartAsync() {
         this.n1g = ControllerHolder_1.ControllerHolder.FurnitureController.StartEditArea();
         var t = this.OpenParam,
-            t = (this._Ui = t.MapId, this.uA_ = Array.from(this.n1g?.keys() ?? []), this.uA_.sort((t, i) => t - i), this.lKf = t.ToSelectAreaId, this.h6t = this.uA_.indexOf(this.lKf), this._Kf = 0, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(this.Jvt), this.U5g = new FurnitureAreaCameraSelectionItem_1.FurnitureAreaCameraSelectionItem, this.U5g.PreBtnClickDelegate = this.B5g, this.U5g.NextBtnClickDelegate = this.k5g, this.yKf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.AKf, this.GetItem(10).GetOwner()), this.SKf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(12), this.DKf), this.MKf = new GenericLayout_1.GenericLayout(this.GetLayoutBase(6), this.UKf), this.gKf = this.n1g?.get(this.lKf), ControllerHolder_1.ControllerHolder.FurnitureController),
-            t = (await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), t.LoadAllFurnitureSceneItemByMapIdAsync(this._Ui, t.FurnitureEntityFilter), this.U5g.CreateThenShowByActorAsync(this.GetItem(25).GetOwner())]), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.$pt.BindSequenceCloseEvent(this.yct), this.AtmosphereTween = new LguiFloatTween_1.LguiFloatTween, this.AtmosphereTween.SetCurrentEase(12), this.AtmosphereTween.BindUpdateTween(this.iGg), this.GetExtendToggle(16)),
-            t = (t.CanExecuteChange.Bind(this.GFg), t.OnPointUpCallBack.Bind(this.IKf), this.GetExtendToggle(22)),
-            t = (t.CanExecuteChange.Bind(this.FFg), t.OnPointUpCallBack.Bind(this.HFg), this.GetExtendToggle(21)),
-            t = (t.CanExecuteChange.Bind(this.NFg), t.OnPointUpCallBack.Bind(this.VFg), this.GetArtText(19).SetUIActive(!1), ModelManager_1.ModelManager.FurnitureModel.FurnitureEntityVisibleManager);
+            t = (this._Ui = t.MapId, this.uA_ = Array.from(this.n1g?.keys() ?? []), this.uA_.sort((t, i) => t - i), this.lKf = t.ToSelectAreaId, this.h6t = this.uA_.indexOf(this.lKf), this._Kf = 0, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(this.Jvt), this.o8g = new FurnitureAreaCameraSelectionItem_1.FurnitureAreaCameraSelectionItem, this.o8g.PreBtnClickDelegate = this.s8g, this.o8g.NextBtnClickDelegate = this.a8g, this.yKf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.AKf, this.GetItem(10).GetOwner()), this.SKf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(12), this.DKf), this.MKf = new GenericLayout_1.GenericLayout(this.GetLayoutBase(6), this.UKf), this.gKf = this.n1g?.get(this.lKf), ControllerHolder_1.ControllerHolder.FurnitureController),
+            t = (await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), t.LoadAllFurnitureSceneItemByMapIdAsync(this._Ui, t.FurnitureEntityFilter), this.o8g.CreateThenShowByActorAsync(this.GetItem(25).GetOwner())]), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.$pt.BindSequenceCloseEvent(this.yct), this.AtmosphereTween = new LguiFloatTween_1.LguiFloatTween, this.AtmosphereTween.SetCurrentEase(12), this.AtmosphereTween.BindUpdateTween(this.iGg), this.GetExtendToggle(16)),
+            t = (t.CanExecuteChange.Bind(this.eNg), t.OnPointUpCallBack.Bind(this.IKf), this.GetExtendToggle(22)),
+            t = (t.CanExecuteChange.Bind(this.tNg), t.OnPointUpCallBack.Bind(this.oNg), this.GetExtendToggle(21)),
+            t = (t.CanExecuteChange.Bind(this.iNg), t.OnPointUpCallBack.Bind(this.rNg), this.GetArtText(19).SetUIActive(!1), ModelManager_1.ModelManager.FurnitureModel.FurnitureEntityVisibleManager);
         t.DisabledAllEntities(), t.LockFurnitureEntity()
     }
     async OnBeforeShowAsyncImplementImplement() {
         var t = this._Kf,
-            t = (this.ResetSlotSelected(), this.xKf(), this.BKf(t), this.kKf(), this.qKf(), this.D5g = 0, await Promise.all([this.yKf?.RefreshByDataAsync(this.ngi), this.SKf?.RefreshByDataAsync(this.CKf), this.MKf?.RefreshByDataAsync(this.pKf)]), this.RefreshFurnitureEmptyItem(), this.RefreshAtmosphereText(), this.RefreshAreaNameText(), this.RefreshPresetBtn(), this.RefreshSaveBtn(), this.rBg(), this.RefreshSwitchAreaBtn(), this.RefreshAreaCameraSelectionItem(), ControllerHolder_1.ControllerHolder.BlackScreenController),
+            t = (this.ResetSlotSelected(), this.xKf(), this.BKf(t), this.kKf(), this.qKf(), this.r8g = 0, await Promise.all([this.yKf?.RefreshByDataAsync(this.ngi), this.SKf?.RefreshByDataAsync(this.CKf), this.MKf?.RefreshByDataAsync(this.pKf)]), this.RefreshFurnitureEmptyItem(), this.RefreshAtmosphereText(), this.RefreshAreaNameText(), this.RefreshPresetBtn(), this.RefreshSaveBtn(), this.oBg(), this.RefreshSwitchAreaBtn(), this.RefreshAreaCameraSelectionItem(), ControllerHolder_1.ControllerHolder.BlackScreenController),
             i = "OnFurnitureDesignViewBeforeShow";
         await t.AddBlackScreenAsync("None", i), this.EnterCurSelectedSceneSlotCamera(!1), this.PauseTimeDilation(), t.RemoveBlackScreen("Close", i)
     }
@@ -382,7 +382,7 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
     ResetSlotSelected() {
         this._Kf = -1, this.uKf = 0, this.cKf = -1, this.dKf = 0, this.mKf = -1, this.fKf = 0, this.CKf.length = 0
     }
-    O3g(t, i, e) {
+    i4g(t, i, e) {
         t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(t);
         t.IsEscViewTriggerCallBack = !1, t.FunctionMap.set(1, i), t.FunctionMap.set(2, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
     }
@@ -390,8 +390,8 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
         const h = this.gKf;
         if (h) {
             const a = ModelManager_1.ModelManager.FurnitureModel.GetAreaData(this.lKf);
-            a && (a?.Compare(h) ? (this.SwitchArea(i, e, s), r?.()) : this.O3g(443, () => {
-                this.HQg(!1), ControllerHolder_1.ControllerHolder.FurnitureController.ChangeAreaFurnitureSceneItemsAsync(h, a);
+            a && (a?.Compare(h) ? (this.SwitchArea(i, e, s), r?.()) : this.i4g(443, () => {
+                this.LXg(!1), ControllerHolder_1.ControllerHolder.FurnitureController.ChangeAreaFurnitureSceneItemsAsync(h, a);
                 var t = new FurnitureAreaData_1.FurnitureAreaData;
                 t.DeepCopy(a), this.n1g?.set(a.GetAreaId(), t), this.SwitchArea(i, e, s), r?.()
             }, () => {
@@ -408,16 +408,16 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
             var r = ControllerHolder_1.ControllerHolder.BlackScreenController;
             await r.AddBlackScreenAsync("None", "SwitchArea"), this.h6t = i, this.lKf = this.uA_[i], this.h6t = i, this.gKf = this.n1g?.get(this.lKf) ?? void 0, this.ResetSlotSelected(), this.xKf();
             let t = 0;
-            0 < e && (t = this.ngi.findIndex(t => t.SceneSlotEntityId === e && t.SubSlotIndex === s)), this.BKf(t), this.kKf(), this.qKf(), this.D5g = 0, this.yKf?.RefreshByData(this.ngi), this.RefreshFurnitureScrollItemLayout(!0), this.MKf?.RefreshByData(this.pKf), this.RefreshAtmosphereText(), this.RefreshAreaNameText(), this.RefreshSaveBtn(), this.RefreshAreaCameraSelectionItem(), this.EnterCurSelectedSceneSlotCamera(!1), r.RemoveBlackScreen("Close", "SwitchArea"), this.$pt?.PlayOrReplaySequenceByName("Switch")
+            0 < e && (t = this.ngi.findIndex(t => t.SceneSlotEntityId === e && t.SubSlotIndex === s)), this.BKf(t), this.kKf(), this.qKf(), this.r8g = 0, this.yKf?.RefreshByData(this.ngi), this.RefreshFurnitureScrollItemLayout(!0), this.MKf?.RefreshByData(this.pKf), this.RefreshAtmosphereText(), this.RefreshAreaNameText(), this.RefreshSaveBtn(), this.RefreshAreaCameraSelectionItem(), this.EnterCurSelectedSceneSlotCamera(!1), r.RemoveBlackScreen("Close", "SwitchArea"), this.$pt?.PlayOrReplaySequenceByName("Switch")
         }
     }
     SelectAreaCameraToggle() {
-        this.OFg = !0, this.GetExtendToggle(21)?.RootUIComp.SetUIActive(!0), this.GetExtendToggle(16)?.RootUIComp.SetUIActive(!1), this.GetExtendToggle(22)?.RootUIComp.SetUIActive(!0);
+        this.ZFg = !0, this.GetExtendToggle(21)?.RootUIComp.SetUIActive(!0), this.GetExtendToggle(16)?.RootUIComp.SetUIActive(!1), this.GetExtendToggle(22)?.RootUIComp.SetUIActive(!0);
         var t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.lKf);
-        this.x5g.EnterAreaCamera(t.CameraList[this.D5g]), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIY_CamEnterSuccess_Tip"), this.$pt?.PlayOrReplaySequenceByName("Hide", !0), this.RefreshAreaCameraSelectionItem()
+        this.n8g.EnterAreaCamera(t.CameraList[this.r8g]), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIY_CamEnterSuccess_Tip"), this.$pt?.PlayOrReplaySequenceByName("Hide", !0), this.RefreshAreaCameraSelectionItem()
     }
     CancelAreaCameraToggle() {
-        this.OFg = !1, this.GetExtendToggle(21)?.RootUIComp.SetUIActive(!1), this.GetExtendToggle(16)?.RootUIComp.SetUIActive(!0), this.GetExtendToggle(22)?.RootUIComp.SetUIActive(!1), this.EnterCurSelectedSceneSlotCamera(), this.GetItem(17).SetUIActive(!0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIY_CamBackSuccess_Tip"), this.$pt?.PlayOrReplaySequenceByName("Show"), this.RefreshAreaCameraSelectionItem()
+        this.ZFg = !1, this.GetExtendToggle(21)?.RootUIComp.SetUIActive(!1), this.GetExtendToggle(16)?.RootUIComp.SetUIActive(!0), this.GetExtendToggle(22)?.RootUIComp.SetUIActive(!1), this.EnterCurSelectedSceneSlotCamera(), this.GetItem(17).SetUIActive(!0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIY_CamBackSuccess_Tip"), this.$pt?.PlayOrReplaySequenceByName("Show"), this.RefreshAreaCameraSelectionItem()
     }
     EnterCurSelectedSceneSlotCamera(i = !0) {
         if (0 !== this.uKf) {
@@ -430,11 +430,11 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
                 SlotEntityId: this.uKf,
                 SubSlotIndex: this.cKf
             };
-            this.x5g.EnterSlotCamera(i, t)
+            this.n8g.EnterSlotCamera(i, t)
         }
     }
     RefreshFurnitureScrollItemLayout(t = !1) {
-        this.SKf?.RefreshByData(this.CKf, this.rBg, t), this.RefreshFurnitureEmptyItem()
+        this.SKf?.RefreshByData(this.CKf, this.oBg, t), this.RefreshFurnitureEmptyItem()
     }
     RefreshAtmosphereText(t = !1) {
         var i;
@@ -452,8 +452,8 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
         this.gKf && (t = ModelManager_1.ModelManager.FurnitureModel.GetAreaData(this.lKf)) && (t = !t.Compare(this.gKf), this.GetButton(11).SetSelfInteractive(t))
     }
     RefreshAreaCameraSelectionItem() {
-        var t = this.OFg && !this.P6g;
-        this.U5g?.SetUiActive(t), t && (t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.lKf).CameraList[this.D5g], t = ConfigManager_1.ConfigManager.FurnitureConfig.GetAreaCameraConfig(t), this.U5g?.Refresh(t.CameraName))
+        var t = this.ZFg && !this.lVg;
+        this.o8g?.SetUiActive(t), t && (t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(this.lKf).CameraList[this.r8g], t = ConfigManager_1.ConfigManager.FurnitureConfig.GetAreaCameraConfig(t), this.o8g?.Refresh(t.CameraName))
     }
     RefreshPresetBtn() {
         var t = ModelManager_1.ModelManager.FurnitureModel.GetFurniturePresetFunctionIsUnlocked();
@@ -471,11 +471,11 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
         var i, t = this.CKf[t];
         return t ? t.IsLock ? 2 : (i = t.FurnitureConfig.LimitCount, !t.IsSelected && 0 < i && t.LeftCount <= 0 ? 3 : !((i = t.FurnitureConfig.TagId) <= 0) && (i = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureTagConfig(i)) ? !i.CanUnPlace && t.IsSelected ? 4 : 0 : 1) : 1
     }
-    G9g(t) {
+    dHg(t) {
         t = this.CKf[t]?.FurnitureConfig;
-        t && (1 === t.SourceType ? this.N9g(t) : 2 === t.SourceType ? this.V9g(t) : 3 === t.SourceType && this.JXg(t))
+        t && (1 === t.SourceType ? this.fHg(t) : 2 === t.SourceType ? this.gHg(t) : 3 === t.SourceType && this.kYg(t))
     }
-    N9g(e) {
+    fHg(e) {
         const s = e.GetWayId;
         if (!(s <= 0)) {
             var r = ModelManager_1.ModelManager.PayShopModel.GetPayShopGoods(s);
@@ -495,7 +495,7 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
             }
         }
     }
-    V9g(t) {
+    gHg(t) {
         var i = {
             FurnitureConfig: t,
             LockReason: 3,
@@ -506,7 +506,7 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
         };
         UiManager_1.UiManager.OpenView("FurnitureGetWayView", i)
     }
-    JXg(t) {
+    kYg(t) {
         t = {
             FurnitureConfig: t,
             LockReason: 4,
@@ -515,7 +515,7 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
         };
         UiManager_1.UiManager.OpenView("FurnitureGetWayView", t)
     }
-    F9g(t) {
+    mHg(t) {
         if (this.n1g && this.gKf) {
             t = this.CKf[t]?.FurnitureConfig;
             if (t) {
@@ -562,11 +562,11 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
         }))
     }
     avg(t) {
-        this.O3g(440, void 0, () => {
-            this.H9g(t)
+        this.i4g(440, void 0, () => {
+            this.CHg(t)
         })
     }
-    async H9g(t) {
+    async CHg(t) {
         var i, e, s, r, h, a;
         this.ivg || (this.ivg = !0, i = ControllerHolder_1.ControllerHolder.FurnitureController, s = (e = t.SourceContext).AreaData, a = (h = e.SlotContext).SlotEntityId, r = (t = t.TargetContext).AreaData, h = h.SubSlotIndex, a = {
             AreaSlotContext: t,
@@ -578,7 +578,7 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
             KeepSubFurniture: !1
         }), i.PlaceFurnitureAsync(a)]), await ControllerHolder_1.ControllerHolder.FurnitureController.FurnitureSaveRequestAsync(s), await ControllerHolder_1.ControllerHolder.FurnitureController.FurnitureSaveRequestAsync(r), this.fKf = t, this.xKf(), this.kKf(), this.yKf?.RefreshByData(this.ngi), this.RefreshFurnitureScrollItemLayout(), this.RefreshAtmosphereText(!0), this.RefreshSaveBtn(), UiManager_1.UiManager.CloseView("FurnitureGetWayView"), this.ivg = !1)
     }
-    HQg(t) {
+    LXg(t) {
         var i = ModelManager_1.ModelManager.FurnitureModel.GetAreaData(this.lKf),
             e = this.gKf;
         i && e && (i = {

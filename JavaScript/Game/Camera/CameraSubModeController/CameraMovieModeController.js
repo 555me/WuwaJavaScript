@@ -79,16 +79,16 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
                     var a = [],
                         h = [];
                     for (let i = 0; i < this.Snf.MovieCameraConfigItemList.Num(); i++) {
-                        var o = this.Snf.MovieCameraConfigItemList.Get(i);
-                        2 === o.Type && (o = o.SequenceSetting.SequenceAsset?.ToAssetPathName()) && (a.push(this.Ekf(o)), h.push(i))
+                        var r = this.Snf.MovieCameraConfigItemList.Get(i);
+                        2 === r.Type && (r = r.SequenceSetting.SequenceAsset?.ToAssetPathName()) && (a.push(this.Ekf(r)), h.push(i))
                     }
-                    var r = await Promise.all(a);
+                    var o = await Promise.all(a);
                     for (let i = 0; i < this.Snf.MovieCameraConfigItemList.Num(); i++) {
                         var _ = this.Snf.MovieCameraConfigItemList.Get(i);
                         switch (this.ykf.push(_), _.Type) {
                             case 2: {
                                 const l = _.SequenceSetting.SequenceAsset?.ToAssetPathName();
-                                var n = r.find(i => i && l.endsWith(i.GetName()));
+                                var n = o.find(i => i && l.endsWith(i.GetName()));
                                 n && n.HasBindingTag(CAMERA_TAG, !0) ? (this.Enf.set(i, this.Mnf.length), this.Inf.set(this.Mnf.length, i), this.Mnf.push(i), this.Skf.set(_, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Sequence镜头类型配置错误", ["index", i]);
                                 break
                             }
@@ -101,7 +101,8 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
                     }
                     if (4 === this.GetCurrentPlayState()) this.ilf?.(!1);
                     else {
-                        let i = !0; - 1 !== this.ynf ? i = this.Dnf < 0 ? this.Fnf(this.ynf) : this.Fnf(this.Dnf) : this.NMf(), this.U_g(), this.ilf?.(i)
+                        let i = !0;
+                        i = -1 !== this.ynf ? this.Dnf < 0 ? this.Fnf(this.ynf) : this.Fnf(this.Dnf) : 2 === this.Snf.MovieCameraSwitchType ? this.Bnf() : this.NMf(), this.U_g(), this.ilf?.(i)
                     }
                 }
             else Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Invalid MovieCameraConfig", ["movieCameraConfigKey", i]), this.ilf?.(!1)
@@ -136,23 +137,25 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]继续播放电影镜头"), this.Pnf?.Valid() && TimerSystem_1.FlowTimeTimerSystem.Resume(this.Pnf), this.Anf && this.Anf.Resume()
     }
     NMf() {
-        if (this.Snf) {
-            if (this.o1h()) switch (this.Tnf = 2, this.Snf.MovieCameraSwitchType) {
-                case 0:
-                    this.Bnf();
-                    break;
-                case 1:
-                    this.VMf()
-            }
-        } else this.StopMovieCamera(void 0, "没有常规电影镜头数据,停止电影镜头")
+        if (!this.Snf) return this.StopMovieCamera(void 0, "[电影镜头]没有常规电影镜头数据,停止电影镜头"), !1;
+        if (!this.o1h()) return !1;
+        switch (this.Tnf = 2, this.Snf.MovieCameraSwitchType) {
+            case 0:
+                return this.Bnf();
+            case 1:
+            case 2:
+                return this.VMf();
+            default:
+                return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]未支持的播放模式", ["Type", this.Snf.MovieCameraSwitchType]), !1
+        }
     }
     Bnf() {
         var i, e;
-        this.Mnf.length <= 0 || (i = Math.round(MathUtils_1.MathUtils.GetRandomFloatNumber(0, this.Mnf.length - 1)), e = this.Inf.has(i) ? this.Inf.get(i) : -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]随机播放电影镜头", ["index", e], ["cacheIndex", i]), this.Enf.has(this.Dnf) ? this.Hnf(this.Dnf, this.Enf.get(this.Dnf)) : this.Hnf(e, i))
+        return !(this.Mnf.length <= 0 || (i = Math.round(MathUtils_1.MathUtils.GetRandomFloatNumber(0, this.Mnf.length - 1)), e = this.Inf.has(i) ? this.Inf.get(i) : -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]随机播放电影镜头", ["index", e], ["cacheIndex", i]), this.Enf.has(this.Dnf) ? this.Hnf(this.Dnf, this.Enf.get(this.Dnf)) : this.Hnf(e, i), 0))
     }
     VMf() {
         var i, e;
-        this.Mnf.length <= 0 || (i = -1 === this.Rnf ? 0 : (this.Rnf + 1) % this.Mnf.length, e = this.Inf.has(i) ? this.Inf.get(i) : -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]顺序播放电影镜头", ["index", e], ["cacheIndex", i]), this.Enf.has(this.Dnf) ? this.Hnf(this.Dnf, this.Enf.get(this.Dnf)) : this.Hnf(e, i))
+        return !(this.Mnf.length <= 0 || (i = -1 === this.Rnf ? 0 : (this.Rnf + 1) % this.Mnf.length, e = this.Inf.has(i) ? this.Inf.get(i) : -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]顺序播放电影镜头", ["index", e], ["cacheIndex", i]), this.Enf.has(this.Dnf) ? this.Hnf(this.Dnf, this.Enf.get(this.Dnf)) : this.Hnf(e, i), 0))
     }
     Fnf(i) {
         var e;

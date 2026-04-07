@@ -9,6 +9,7 @@ const UE = require("ue"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
     FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil"),
     MathCommon_1 = require("../../../../../Core/Utils/Math/MathCommon"),
+    MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../../Common/TimeUtil"),
@@ -41,11 +42,11 @@ class SpeedColorObj {
 }
 class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.i3f = void 0, this.r3f = void 0, this.rtf = void 0, this.Ggm = void 0, this.stf = 0, this.oHf = !1, this.q9f = 0, this.O9f = 0, this.G9f = 300, this.F9f = 0, this.N9f = !1, this.V9f = new MotorcyclePercentMachine_1.MotorcyclePercentMachine, this.X6f = 0, this.SZf = void 0, this.MZf = [], this.hSg = void 0, this.lSg = 0, this._Sg = 0, this.Pnr = 0, this.uSg = 0, this.cSg = 0, this.dSg = 0, this.mSg = 0, this.Gue = new UE.Rotator(0, 0, 0), this.K6f = t => {
+        super(...arguments), this.SPe = void 0, this.i3f = void 0, this.r3f = void 0, this.rtf = void 0, this.Ggm = void 0, this.stf = 0, this.oHf = !1, this.q9f = 0, this.O9f = 0, this.G9f = 300, this.F9f = 0, this.N9f = !1, this.V9f = new MotorcyclePercentMachine_1.MotorcyclePercentMachine, this.X6f = 0, this.SZf = void 0, this.MZf = [], this.hSg = void 0, this.lSg = 0, this._Sg = 0, this.Pnr = 0, this.uSg = 0, this.cSg = 0, this.dSg = 0, this.mSg = 0, this.wIC = 0, this.Gue = new UE.Rotator(0, 0, 0), this.K6f = t => {
             this.SetVisible(1, t)
         }, this.J6f = t => {
             0 === this.X6f && 0 !== t ? (this.SPe?.IsPlayingSequence("BoostOut") && this.SPe?.StopSequenceByKey("BoostOut"), this.SPe?.PlayLevelSequenceByName("BoostIn")) : 0 !== this.X6f && 0 === t && (this.SPe?.IsPlayingSequence("BoostIn") && this.SPe?.StopSequenceByKey("BoostIn"), this.SPe?.PlayLevelSequenceByName("BoostOut")), this.Z6f(t)
-        }, this.EZf = t => {
+        }, this.PIC = void 0, this.AIC = !1, this.EZf = t => {
             this.SZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.SZf, FNameUtil_1.FNameUtil.GetDynamicFName("MainColor"), t), this.i3f?.SetMainColor(t), this.r3f?.SetMainColor(t)
         }, this.IZf = t => {
             this.SZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.SZf, FNameUtil_1.FNameUtil.GetDynamicFName("ColorA"), t)
@@ -53,11 +54,11 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
             this.SZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.SZf, FNameUtil_1.FNameUtil.GetDynamicFName("ColorB"), t)
         }, this.bZf = t => {
             this.i3f?.SetPointerColor(t), this.r3f?.SetPointerColor(t)
-        }, this.$4g = t => {
+        }, this.g5g = t => {
             this.i3f?.SetNumTextColor(t)
-        }, this.W4g = t => {
+        }, this.C5g = t => {
             this.i3f?.SetNumTextStrokeColor(t)
-        }, this.Q4g = t => {
+        }, this.p5g = t => {
             this.i3f?.SetNumTextGlowColor(t)
         }
     }
@@ -75,7 +76,7 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
         this.i3f = new MotorcycleHudSpeedItem_1.MotorcycleHudSpeedItem, this.i3f.IsLeft = !0, await this.i3f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.r3f = new MotorcycleHudSpeedItem_1.MotorcycleHudSpeedItem, await this.r3f.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
     }
     OnStart() {
-        this.InitChildType(40), this.uSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateYaw"), this.cSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateSpeed"), this.dSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateBackSpeed"), this.mSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateOutSpeed"), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.hSg = this.GetItem(2), this.Ore(), this.Rtf(!0), this.SetVisible(1, ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetHudVisible())
+        this.InitChildType(40), this.uSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateYaw"), this.cSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateSpeed"), this.dSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateBackSpeed"), this.mSg = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudRotateOutSpeed"), this.wIC = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorHudSoarPitch"), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.hSg = this.GetItem(2), this.Ore(), this.Rtf(!0), this.SetVisible(1, ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetHudVisible())
     }
     OnShowBattleChildViewPanel() {}
     OnHideBattleChildViewPanel() {}
@@ -83,7 +84,7 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
         super.OnBeforeShow(), this.Rtf(!0)
     }
     OnAfterHide() {
-        super.OnAfterHide(), this.rtf = void 0, this.Ggm = void 0
+        super.OnAfterHide(), this.rtf = void 0, this.Ggm = void 0, this.DIC()
     }
     OnAfterShow() {
         this.e7f(0, !0), this.N9f = !0, this.SPe?.PlayLevelSequenceByName("Start")
@@ -95,7 +96,7 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
         t.push(i), this.SPe?.PlaySequenceAsync("Close", i), await Promise.all(t)
     }
     OnBeforeDestroy() {
-        this.Reset(), this.kre(), this.SZf = void 0;
+        this.Reset(), this.kre(), this.DIC(), this.SZf = void 0;
         for (const t of this.MZf) t.Clear();
         this.MZf.length = 0
     }
@@ -111,17 +112,20 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
             if (i) {
                 var e = i.WheelDisplayInfosObj?.DisplayInfos;
                 let t = 0;
-                e && 2 <= e.Num() && (o = i.MotorShapeConfig, t = Math.max(Math.abs(e.Get(0).WheelSpeed * o.FrontWheelShape.Radius), Math.abs(e.Get(1).WheelSpeed * o.BackWheelShape.Radius)), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud WheelInfo", ["speed0", e.Get(0).WheelSpeed.toFixed(2)], ["speed1", e.Get(1).WheelSpeed.toFixed(2)], ["radius0", o.FrontWheelShape.Radius.toFixed(2)], ["radius1", o.BackWheelShape.Radius.toFixed(2)]);
-                var e = i.MotorAccelConfig.MaxSpeed,
-                    o = (this.i3f.SetSpeed(t, e), i.MotorAccelConfig.PowerAccel.ToMax),
-                    i = i.GetCurrentMotorPower();
-                this.r3f.SetSpeed(i, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud", ["speed", t], ["mSpeed", e], ["acc", i], ["mAcc", o])
+                this.AIC ? t = i.Velocity.Size() : e && 2 <= e.Num() && (o = i.MotorShapeConfig, t = Math.max(Math.abs(e.Get(0).WheelSpeed * o.FrontWheelShape.Radius), Math.abs(e.Get(1).WheelSpeed * o.BackWheelShape.Radius)), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud WheelInfo", ["speed0", e.Get(0).WheelSpeed.toFixed(2)], ["speed1", e.Get(1).WheelSpeed.toFixed(2)], ["radius0", o.FrontWheelShape.Radius.toFixed(2)], ["radius1", o.BackWheelShape.Radius.toFixed(2)]);
+                var s, o, h, e = i.MotorAccelConfig.MaxSpeed;
+                this.i3f.SetSpeed(t, e), this.AIC ? (o = this.wIC, h = MathUtils_1.MathUtils.Clamp(this.Ggm.ActorRotationProxy.Pitch, -o, o), this.r3f.SetSpeed(s = (h + o) / (2 * o) * o, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 96, "MotorcycleControlHud Soar", ["speed", t], ["mSpeed", e], ["pitch", h], ["value", s])) : (o = i.MotorAccelConfig.PowerAccel.ToMax, h = i.GetCurrentMotorPower(), this.r3f.SetSpeed(h, o), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "MotorcycleControlHud", ["speed", t], ["mSpeed", e], ["acc", h], ["mAcc", o]))
             }
         }
     }
     wtf() {
         var t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
-        this.rtf = t.MotorcycleEntityHandle, this.rtf?.Valid ? this.Ggm = this.rtf.Entity.GetComponent(248) : this.Ggm = void 0
+        this.rtf = t.MotorcycleEntityHandle, this.rtf?.Valid ? (this.Ggm = this.rtf.Entity.GetComponent(250), this.DIC(), t = this.rtf.Entity.GetComponent(220), this.PIC = t.ListenForTagAddOrRemove(-1809415382, (t, i) => {
+            this.AIC = i, this.r3f?.SetSoarMode(i)
+        }), this.AIC = t.HasTag(-1809415382), this.r3f.SetSoarMode(this.AIC)) : (this.Ggm = void 0, this.DIC())
+    }
+    DIC() {
+        this.PIC && (this.PIC.EndTask(), this.PIC = void 0)
     }
     Tick(t) {
         if (this.IsShowOrShowing) {
@@ -158,13 +162,13 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
     }
     LZf() {
         var i = ["MotorHudMainColor", "MotorHudColorA", "MotorHudColorB", "MotorHudPointerColor", "MotorHudTextColor", "MotorHudTextStrokeColor", "MotorHudTextGlowColor"],
-            e = [this.EZf, this.IZf, this.TZf, this.bZf, this.$4g, this.W4g, this.Q4g];
+            e = [this.EZf, this.IZf, this.TZf, this.bZf, this.g5g, this.C5g, this.p5g];
         for (let t = 0; t < i.length; t++) {
-            var o = new SpeedColorObj,
-                s = (o.UpdateFunc = e[t], CommonParamById_1.configCommonParamById.GetStringArrayConfig(i[t]));
-            if (s)
-                for (let t = 0; t < 3; t++) s[t] && o.ColorMap.set(t, s[t]);
-            o.Init(), this.MZf.push(o)
+            var s = new SpeedColorObj,
+                o = (s.UpdateFunc = e[t], CommonParamById_1.configCommonParamById.GetStringArrayConfig(i[t]));
+            if (o)
+                for (let t = 0; t < 3; t++) o[t] && s.ColorMap.set(t, o[t]);
+            s.Init(), this.MZf.push(s)
         }
     }
     fSg(t) {

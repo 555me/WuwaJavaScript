@@ -53,5 +53,5 @@ let MonsterDebugComponent = class MonsterDebugComponent extends EntityComponent_
         TimerSystem_1.FlowTimeTimerSystem.Has(this.j3) && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.j3), this.j3 = void 0)
     }
 };
-MonsterDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(195)], MonsterDebugComponent), exports.MonsterDebugComponent = MonsterDebugComponent;
+MonsterDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(197)], MonsterDebugComponent), exports.MonsterDebugComponent = MonsterDebugComponent;
 //# sourceMappingURL=MonsterDebugComponent.js.map

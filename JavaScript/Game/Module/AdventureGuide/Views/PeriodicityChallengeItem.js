@@ -106,7 +106,7 @@ class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase {
 }
 class PeriodicityChallengeDetectionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.E9 = 0, this.Oam = void 0, this.Gam = void 0, this.Fam = void 0, this.auC = void 0, this.Nam = () => {
+        super(...arguments), this.Pe = void 0, this.E9 = 0, this.Oam = void 0, this.Gam = void 0, this.Fam = void 0, this.IcC = void 0, this.Nam = () => {
             return new TowerItem
         }, this.Vam = () => {
             return new ShipTowerItem
@@ -166,7 +166,7 @@ class PeriodicityChallengeDetectionItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Fam = new ShipTowerItem, e.push(this.Fam.CreateByActorAsync(this.GetItem(16).GetOwner())), this.auC = new WheelTowerInfoPanel_1.WheelTowerInfoPanel, e.push(this.auC.CreateThenShowByActorAsync(this.GetItem(18).GetOwner())), await Promise.all(e)
+        this.Fam = new ShipTowerItem, e.push(this.Fam.CreateByActorAsync(this.GetItem(16).GetOwner())), this.IcC = new WheelTowerInfoPanel_1.WheelTowerInfoPanel, e.push(this.IcC.CreateThenShowByActorAsync(this.GetItem(18).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.GetItem(4).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetSprite(2).SetUIActive(!1), this.Oam = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), this.Nam), this.Gam = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(13), this.Vam)
@@ -187,11 +187,11 @@ class PeriodicityChallengeDetectionItem extends UiPanelBase_1.UiPanelBase {
             t = ModelManager_1.ModelManager.AdventureGuideModel.IsShipTowerType(this.E9),
             r = ModelManager_1.ModelManager.AdventureGuideModel.IsWeeklyRogueType(this.E9),
             s = ModelManager_1.ModelManager.AdventureGuideModel.IsWheelTowerType(this.E9);
-        this.GetVerticalLayout(7).RootUIComp.SetUIActive(i), this.GetScrollViewWithScrollbar(13).RootUIComp.SetUIActive(t), this.Fam.SetUiActive(t), this.GetItem(9).SetUIActive(r), this.auC?.SetUiActive(s), i ? (i = AdventureDefine_1.periodicityChallengeTypeToTarget[this.E9], e = ModelManager_1.ModelManager.TowerModel.GetDifficultyAllAreaFirstFloor(i), this.Oam.RefreshByData(e), e = ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty(), this.GetItem(4).SetUIActive(e === i)) : t ? (e = ModelManager_1.ModelManager.AdventureGuideModel.GetShipTowerStateListByType(this.E9), 5 === this.E9 ? this.Fam.SetUiActive(!1) : (i = e.pop(), this.Fam.SetUiActive(!0), this.Fam.Refresh(i ?? 1)), this.Gam?.RefreshByData(e, () => {
+        this.GetVerticalLayout(7).RootUIComp.SetUIActive(i), this.GetScrollViewWithScrollbar(13).RootUIComp.SetUIActive(t), this.Fam.SetUiActive(t), this.GetItem(9).SetUIActive(r), this.IcC?.SetUiActive(s), i ? (i = AdventureDefine_1.periodicityChallengeTypeToTarget[this.E9], e = ModelManager_1.ModelManager.TowerModel.GetDifficultyAllAreaFirstFloor(i), this.Oam.RefreshByData(e), e = ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty(), this.GetItem(4).SetUIActive(e === i)) : t ? (e = ModelManager_1.ModelManager.AdventureGuideModel.GetShipTowerStateListByType(this.E9), 5 === this.E9 ? this.Fam.SetUiActive(!1) : (i = e.pop(), this.Fam.SetUiActive(!0), this.Fam.Refresh(i ?? 1)), this.Gam?.RefreshByData(e, () => {
             var i = this.Gam.GetScrollItemList();
             for (let e = i.length - 1; 0 <= e; e--) i[e].GetRootItem().SetHierarchyIndex(0);
             5 === this.E9 && i[i.length - 1].SetNextItemClose()
-        }), ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStage()?.BelongToSeason === ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON ? this.GetItem(4).SetUIActive(5 === this.E9) : this.GetItem(4).SetUIActive(6 === this.E9)) : r ? (t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.GetCycleConfig(), i = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Score, this.GetText(12)?.SetText(i + "/" + t.MaxScore), this.GetItem(10).SetUIActive(i < t.MaxScore), this.GetItem(11).SetUIActive(i >= t.MaxScore), this.GetItem(4).SetUIActive(!1)) : s && this.auC?.Refresh(9 === this.E9)
+        }), ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStage()?.BelongToSeason === ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON ? this.GetItem(4).SetUIActive(5 === this.E9) : this.GetItem(4).SetUIActive(6 === this.E9)) : r ? (t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.GetCycleConfig(), i = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Score, this.GetText(12)?.SetText(i + "/" + t.MaxScore), this.GetItem(10).SetUIActive(i < t.MaxScore), this.GetItem(11).SetUIActive(i >= t.MaxScore), this.GetItem(4).SetUIActive(!1)) : s && this.IcC?.Refresh(9 === this.E9)
     }
     iql() {
         var e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id),

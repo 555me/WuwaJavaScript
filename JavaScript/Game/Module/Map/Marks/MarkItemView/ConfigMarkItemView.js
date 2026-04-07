@@ -13,10 +13,10 @@ class ConfigMarkItemView extends MarkItemView_1.MarkItemView {
     constructor(e) {
         super(e), this.dRi = void 0, this.CRi = void 0, this.den = () => {
             this.Holder.UpdateIconPath(), this.UpdateIcon()
-        }, this.XEC = () => {
-            this.Holder && this.OnIconPathChanged(this.Holder.IconPath)
-        }, this.YEC = e => {
+        }, this.L4C = e => {
             e === this.MarkConfig.MarkId && this.UpdateIcon()
+        }, this.P5C = () => {
+            this.Holder && this.OnIconPathChanged(this.Holder.IconPath)
         }, this.OnSubMapChanged = e => {
             this.Holder?.ChangeSubMap(e)
         }
@@ -28,14 +28,14 @@ class ConfigMarkItemView extends MarkItemView_1.MarkItemView {
         this.CRi && (this.CRi = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem))
     }
     RegisterEvents() {
-        var e = this.tvC();
-        e && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData, this.XEC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.YEC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.YEC), 2 === this.Holder?.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
+        var e = this.xRC();
+        e && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.L4C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.L4C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData, this.P5C), 2 === this.Holder?.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
     }
     UnRegisterEvents() {
-        var e = this.tvC();
-        e && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData, this.XEC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.YEC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.YEC), 2 === this.Holder?.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
+        var e = this.xRC();
+        e && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.L4C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.L4C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData, this.P5C), 2 === this.Holder?.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.OnSubMapChanged)
     }
-    tvC() {
+    xRC() {
         if (ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(this.MarkConfig.MarkId)) {
             var e = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(this.MarkConfig.MarkId);
             if (void 0 !== e) {

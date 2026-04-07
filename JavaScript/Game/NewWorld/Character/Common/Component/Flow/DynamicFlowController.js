@@ -75,10 +75,10 @@ class FlowTriggerRange {
 exports.FlowTriggerRange = FlowTriggerRange;
 class DynamicFlowController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return this.jYo(), Net_1.Net.Register(21298, DynamicFlowController.WYo), Net_1.Net.Register(22056, DynamicFlowController.KYo), !0
+        return this.jYo(), Net_1.Net.Register(29458, DynamicFlowController.WYo), Net_1.Net.Register(25559, DynamicFlowController.KYo), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(21298), Net_1.Net.UnRegister(22056), !0
+        return Net_1.Net.UnRegister(29458), Net_1.Net.UnRegister(25559), !0
     }
     static jYo() {
         this.DynamicFlowTypePriority.set(1, 5), this.DynamicFlowTypePriority.set(2, 20), this.DynamicFlowTypePriority.set(3, 20), this.DynamicFlowTypePriority.set(4, 20)
@@ -100,11 +100,11 @@ class DynamicFlowController extends ControllerBase_1.ControllerBase {
             if (this.PbDataIdFlowActors.has(i)) {
                 var o = this.GetDynamicFlowByActorPbDataId(i);
                 if (e <= this.GetDynamicFlowPriority(o.Type)) return !1
-            } return !!t.MasterInfo?.IsValid() && ((r = this.GetFlowActorEntityHandle(t.MasterInfo))?.Entity?.IsInit && (r.Entity?.GetComponent(32))?.PlayDynamicFlowBegin(t), this.UpdateDynamicFlowCache(t, !0), !0)
+            } return !!t.MasterInfo?.IsValid() && ((r = this.GetFlowActorEntityHandle(t.MasterInfo))?.Entity?.IsInit && (r.Entity?.GetComponent(34))?.PlayDynamicFlowBegin(t), this.UpdateDynamicFlowCache(t, !0), !0)
     }
     static RemoveDynamicFlow(t) {
         var r, t = this.GetMasterActorInfoByActorInfo(t);
-        return !!t && !!(r = this.GetDynamicFlowByMasterActorInfo(t)) && ((t = this.GetFlowActorEntityHandle(t))?.Entity?.IsInit && (t.Entity?.GetComponent(32))?.PlayDynamicFlowEnd(), this.UpdateDynamicFlowCache(r, !1), !0)
+        return !!t && !!(r = this.GetDynamicFlowByMasterActorInfo(t)) && ((t = this.GetFlowActorEntityHandle(t))?.Entity?.IsInit && (t.Entity?.GetComponent(34))?.PlayDynamicFlowEnd(), this.UpdateDynamicFlowCache(r, !1), !0)
     }
     static UpdateDynamicFlowCache(t, r) {
         var e = t.MasterInfo;

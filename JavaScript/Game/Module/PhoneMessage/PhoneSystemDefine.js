@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.PhoneMsgInputTimeData = exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = void 0;
+}), exports.PhoneMsgInputTimeData = exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.DEFAULT_CHAT_BG_ID = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = exports.ALPHA_ENABLE = exports.ALPHA_DISABLE = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager");
-exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = .25;
+exports.ALPHA_DISABLE = 1, exports.ALPHA_ENABLE = .5, exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = .25, exports.DEFAULT_CHAT_BG_ID = 80820001;
 class PhoneMsgChatData {
     constructor(t) {
         this.ChatContentType = 2, this.ContentType = 0, this.SpeakerIcon = 0, this.SpeakerHeadIconPath = "", this.SpeakerName = "", this.ChatDialogId = 0, this.ContentStr = "", this.ContentNum = 0, this.IsSendError = !1, this.IsFinish = !1, this.QuestId = 0, this.BirthdayCardItemId = 0, this.DropId = 0, this.IsGroupChat = !1, this.TalkItem = void 0, this.ScrollWaitTime = 0, this.ScrollWaitTimeType = 0, this.ShortMessageId = 0, this.ChatParnetId = 0, this.UnLockTime = 0, this.ChatContentType = t

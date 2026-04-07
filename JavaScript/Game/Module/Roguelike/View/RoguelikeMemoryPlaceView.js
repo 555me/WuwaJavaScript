@@ -12,7 +12,6 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView"),
-    RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
     RoguelikeController_1 = require("../RoguelikeController");
 class RoguelikeMemoryRewardItemData {
     constructor() {
@@ -22,7 +21,8 @@ class RoguelikeMemoryRewardItemData {
 class RoguelikeMemoryRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.GridItem = void 0, this.Data = void 0, this.OnBtnRewardClick = () => {
-            ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(RoguelikeDefine_1.COLLECT_SCORE_ID) >= this.Data.Config.Point && RoguelikeController_1.RoguelikeController.RoguelikeSeasonRewardReceiveRequest([this.Data?.Config?.Index ?? 0]).then(e => {})
+            var e = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().PointItem ?? 0;
+            ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) >= this.Data.Config.Point && RoguelikeController_1.RoguelikeController.RoguelikeSeasonRewardReceiveRequest([this.Data?.Config?.Index ?? 0]).then(e => {})
         }
     }
     OnRegisterComponent() {
@@ -41,7 +41,8 @@ class RoguelikeMemoryRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, i, t) {
         this.Data = e;
-        var r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(RoguelikeDefine_1.COLLECT_SCORE_ID) >= e.Config.Point,
+        var r = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().PointItem ?? 0,
+            r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r) >= e.Config.Point,
             o = (r && !e.SeasonReward?.ovs ? this.GetButton(4).SetActive(!0) : this.GetButton(4).SetActive(!1), this.GridItem.SetActive(!0), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(e.Config.DropId)),
             o = Array.from(o),
             o = [{
@@ -90,7 +91,8 @@ class RoguelikeMemoryPlaceView extends UiViewBase_1.UiViewBase {
     }
     UpdateView() {
         var e = this.SeasonData.Eqs.length,
-            i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(RoguelikeDefine_1.COLLECT_SCORE_ID),
+            i = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().PointItem ?? 0,
+            i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i),
             t = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId(),
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Roguelike_MemoryPlace_Level", e.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Roguelike_MemoryPlace_Exp", i, t.PointItemMaxCount), ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(this.SeasonData.UHn));
         let r = 0,

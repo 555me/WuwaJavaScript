@@ -68,6 +68,9 @@ class ExploreProgress {
     get AccessPathId() {
         return this.accesspathid()
     }
+    get TagType() {
+        return this.tagtype()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -153,6 +156,10 @@ class ExploreProgress {
     }
     accesspathid() {
         var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    tagtype() {
+        var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

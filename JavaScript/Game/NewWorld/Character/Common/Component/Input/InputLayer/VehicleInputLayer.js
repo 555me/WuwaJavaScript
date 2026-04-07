@@ -18,7 +18,7 @@ class VehicleInputLayer extends InputLayer_1.InputLayer {
     Init(s) {
         s = s.Entity;
         let t = void 0,
-            e = s.CheckGetComponent(248);
+            e = s.CheckGetComponent(250);
         t = e ? e.Actor.InputComponentClass?.AssetPathName?.toString() : (e = s.CheckGetComponent(3), NPC_VEHICLE_INPUT_CLASS_PATH);
         const n = e.Actor;
         this.ResetBpInputComp(), this.Aia || (t ? ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class, s => {

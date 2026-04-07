@@ -12,7 +12,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     PhantomUtil_1 = require("../Phantom/PhantomUtil");
 class AutoPilotSkillHighLightLogic {
     constructor() {
-        this.Kng = 6001, this.raC = 6001, this.Nlg = -139436970, this.Xng = !1, this.TDe = void 0, this.tGo = () => {
+        this.Kng = 6001, this.DaC = 6001, this.Nlg = -139436970, this.Xng = !1, this.TDe = void 0, this.tGo = () => {
             this.TDe = TimerSystem_1.TimerSystem.Delay(this.Mzo, ModelManager_1.ModelManager.AutoPilotModel.GetSkillHighLightTime() * TimeUtil_1.TimeUtil.InverseMillisecond)
         }, this.Mzo = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "高亮时间结束，玩家探索技能取消高亮"), this.Ezo()
@@ -30,24 +30,24 @@ class AutoPilotSkillHighLightLogic {
         this.Xng && this.Ezo(), this.jm()
     }
     ShowHighlightExploreSkill() {
-        this.Xng ? Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "上一次高亮探索技能未结束") : (this.raC = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId, Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "主动触发玩家探索技能高亮"), this.Izo())
+        this.Xng ? Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "上一次高亮探索技能未结束") : (this.DaC = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId, Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "主动触发玩家探索技能高亮"), this.Izo())
     }
     HideHighlightExploreSkill() {
         this.Xng && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "主动触发玩家探索技能取消高亮"), this.Ezo())
     }
     NDc() {
-        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(218);
+        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(220);
         t && !t.HasTag(this.Nlg) && t.AddTag(this.Nlg)
     }
     VDc() {
-        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(218);
+        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(220);
         t && t.HasTag(this.Nlg) && t.RemoveTag(this.Nlg)
     }
     Izo() {
         this.Xng = !0, ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(this.Kng), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.NDc(), this.tGo()
     }
     Ezo() {
-        this.Xng = !1, this.VDc(), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(this.raC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.jm()
+        this.Xng = !1, this.VDc(), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(this.DaC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.jm()
     }
 }
 exports.AutoPilotSkillHighLightLogic = AutoPilotSkillHighLightLogic;

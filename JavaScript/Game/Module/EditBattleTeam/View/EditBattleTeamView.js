@@ -288,7 +288,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
                 }
                 this.g4t(), this.f4t(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "单机切换队伍时")
             }
-        }, this.QLg = (o, r, i, n) => {
+        }, this.GLg = (o, r, i, n) => {
             var a = ModelManager_1.ModelManager.EditBattleTeamModel;
             for (let t = 1; t <= SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; t++) {
                 var l, _ = a.GetRoleSlotData(t);
@@ -356,15 +356,23 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
         var e = ModelManager_1.ModelManager.EditBattleTeamModel,
             t = (e.InitAllRoleSlotData(), e.IsMultiInstanceDungeon),
             o = ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation(),
-            r = ModelManager_1.ModelManager.EditBattleTeamModel.IsEditBattleTeamForMowingInstance(),
-            r = (this.vy1(), this.GetButton(8).RootUIComp.SetUIActive(t), this.GetItem(12).SetUIActive(!t && !o && !r), this.GetButton(14).RootUIComp.SetUIActive(o || r), this.GetButton(15).RootUIComp.SetUIActive(o), this.GetItem(13).SetUIActive(o || r), t ? (this.GetItem(12).SetUIActive(!1), this.GetItem(9).SetUIActive(!1)) : o ? (this.GetItem(12).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(19), "EditBattleTeamTitle")) : (this.d4t = !0, await this.Y4t()), this.k4t(!0), await this.Uua(), new FormationRoleDragItem_1.FormationRoleDragItem),
-            t = (await r.CreateByActorAsync(this.GetItem(30).GetOwner()), new FormationDragController_1.FormationDragData),
-            i = (t.DragRoleItem = r, t.FormationRoleViewList = this.l4t, t.ExchangeRoleCallBack = this.QLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(t), this.g4t(), this.f4t(), this.RefreshEnterButton(), this.mGe(o), this.Ore(), this.p4t(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), []);
-        for (const a of e.GetRoleList()) {
-            var n = a.GetDataId();
-            RoleUtils_1.RoleUtils.IsTrialRole(n) && i.push(n)
+            r = ModelManager_1.ModelManager.EditBattleTeamModel.IsEditBattleTeamForMowingInstance();
+        if (this.vy1(), this.GetButton(8).RootUIComp.SetUIActive(t), this.GetItem(12).SetUIActive(!t && !o && !r), this.GetButton(14).RootUIComp.SetUIActive(o || r), this.GetButton(15).RootUIComp.SetUIActive(o), this.GetItem(13).SetUIActive(o || r), o) {
+            ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Tower");
+            var i = ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor,
+                i = ModelManager_1.ModelManager.TowerModel.GetFloorData(i);
+            if (i)
+                for (const l of i.Formation) ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(l.Q6n, l.I8C, "Tower"), 0 < l.I8C && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 爬塔读取记录-RoleId", ["RoleId", l.Q6n], ["SkillBranchId", l.I8C])
+        } else r ? ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Mowing") : ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Normal");
+        t ? (this.GetItem(12).SetUIActive(!1), this.GetItem(9).SetUIActive(!1)) : o ? (this.GetItem(12).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(19), "EditBattleTeamTitle")) : (this.d4t = !0, await this.Y4t()), this.k4t(!0), await this.Uua();
+        var i = new FormationRoleDragItem_1.FormationRoleDragItem,
+            r = (await i.CreateByActorAsync(this.GetItem(30).GetOwner()), new FormationDragController_1.FormationDragData),
+            n = (r.DragRoleItem = i, r.FormationRoleViewList = this.l4t, r.ExchangeRoleCallBack = this.GLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(r), this.g4t(), this.f4t(), this.RefreshEnterButton(), this.mGe(o), this.Ore(), this.p4t(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), []);
+        for (const _ of e.GetRoleList()) {
+            var a = _.GetDataId();
+            RoleUtils_1.RoleUtils.IsTrialRole(a) && n.push(a)
         }
-        0 < i.length && await ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(i)
+        0 < n.length && await ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(n)
     }
     vy1() {
         var e = this.GetButton(20);
@@ -381,8 +389,9 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
         for (const o of this._4t) o.Destroy();
         this._4t.splice(0, this._4t.length), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetEditBattleTeamMatching(!1);
         var e = ModelManager_1.ModelManager.InstanceDungeonModel?.GetMatchTeamInfo(),
-            e = (e && e.P9n !== Protocol_1.Aki.Protocol.B5s.Proto_EnterInstStart && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveMatchTeamRequest(), ModelManager_1.ModelManager.TowerModel.CheckInTower());
-        ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon || e || (InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RevertEntranceFlowStep(), ModelManager_1.ModelManager.EditBattleTeamModel.SetInstanceDungeonId(void 0)), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.OnEditBattleViewClose(), ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter && (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1), ModelManager_1.ModelManager.EditBattleTeamModel.CanUseSpecialTrialRole = !1, this.Ivt && (this.Ivt.Destroy(), this.Ivt = void 0), this.kre(), this.SPe?.Clear(), this.SPe = void 0, this.d4t = !1, ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction && (ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction = !1, InstanceDungeonController_1.InstanceDungeonController.TeleportDungeonRequest([], !1)), ControllerHolder_1.ControllerHolder.FormationDragController.ClearDragData()
+            e = (e && e.P9n !== Protocol_1.Aki.Protocol.B5s.Proto_EnterInstStart && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveMatchTeamRequest(), ModelManager_1.ModelManager.TowerModel.CheckInTower()),
+            e = (ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon || e || (InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RevertEntranceFlowStep(), ModelManager_1.ModelManager.EditBattleTeamModel.SetInstanceDungeonId(void 0)), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.OnEditBattleViewClose(), ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter && (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1), ModelManager_1.ModelManager.EditBattleTeamModel.CanUseSpecialTrialRole = !1, this.Ivt && (this.Ivt.Destroy(), this.Ivt = void 0), this.kre(), this.SPe?.Clear(), this.SPe = void 0, this.d4t = !1, ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction && (ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction = !1, InstanceDungeonController_1.InstanceDungeonController.TeleportDungeonRequest([], !1)), ControllerHolder_1.ControllerHolder.FormationDragController.ClearDragData(), ModelManager_1.ModelManager.RoleModel.RoleSkillBranchCacheType);
+        "Tower" !== e && "Mowing" !== e || ModelManager_1.ModelManager.RoleModel.ClearGamePlayRoleEdit(e)
     }
     OnStart() {
         var e;

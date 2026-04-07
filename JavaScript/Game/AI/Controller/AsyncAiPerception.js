@@ -160,8 +160,8 @@ class AsyncAiPerception {
             AsyncAiPerception.qoe.Start();
             var t, i, s = this.Bte.CharActorComp.ActorLocationProxy,
                 e = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(s, this.AiSenseGroup.ShareDis, 248, this.Ioe), this.voe.clear(), this.voe.add(this.E0), this.Bte.CharActorComp.Actor.Camp);
-            for (const r of this.Ioe) !r.Entity?.Active || this.voe.has(r.Entity.Id) || !(t = r.Entity.GetComponent(3))?.Valid || e !== t.Actor.Camp || Vector_1.Vector.DistSquared(s, t.ActorLocationProxy) > this.Ooe || (this.voe.add(r.Entity.Id), this.ShareAllyLink.has(r.Entity.Id)) || (t = r.Entity.GetComponent(50))?.Valid && t.AiController.AiPerception?.Moe.add(this.E0);
-            for (const n of this.ShareAllyLink) this.voe.has(n) || (i = EntitySystem_1.EntitySystem.Get(n))?.Valid && (i = i.GetComponent(50))?.Valid && i.AiController.AiPerception?.Moe.delete(this.E0);
+            for (const r of this.Ioe) !r.Entity?.Active || this.voe.has(r.Entity.Id) || !(t = r.Entity.GetComponent(3))?.Valid || e !== t.Actor.Camp || Vector_1.Vector.DistSquared(s, t.ActorLocationProxy) > this.Ooe || (this.voe.add(r.Entity.Id), this.ShareAllyLink.has(r.Entity.Id)) || (t = r.Entity.GetComponent(52))?.Valid && t.AiController.AiPerception?.Moe.add(this.E0);
+            for (const n of this.ShareAllyLink) this.voe.has(n) || (i = EntitySystem_1.EntitySystem.Get(n))?.Valid && (i = i.GetComponent(52))?.Valid && i.AiController.AiPerception?.Moe.delete(this.E0);
             var h = this.voe;
             this.voe = this.ShareAllyLink, this.ShareAllyLink = h, AsyncAiPerception.qoe.Stop()
         }
@@ -175,7 +175,7 @@ class AsyncAiPerception {
             var t = this.f6.pop(),
                 t = EntitySystem_1.EntitySystem.Get(t);
             if (t?.Valid) {
-                t = t.GetComponent(50);
+                t = t.GetComponent(52);
                 if (t?.Valid && t.AiController.AiPerception) {
                     for (const e of t.AiController.AiPerception.Enemies) this.AllEnemies.add(e);
                     for (const h of t.AiController.AiPerception.Moe) this.Eoe.has(h) || (this.Eoe.add(h), this.f6.push(h))

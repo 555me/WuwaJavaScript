@@ -103,9 +103,9 @@ class GameplayExchangePopView extends UiViewBase_1.UiViewBase {
     }
     RefreshCurrency() {
         var i;
-        this.ViewProxy && (i = new UiAsyncTask_1.UiAsyncTask("RefreshCurrency", async () => this.QDg()), this.RunAsyncTask(i))
+        this.ViewProxy && (i = new UiAsyncTask_1.UiAsyncTask("RefreshCurrency", async () => this.WDg()), this.RunAsyncTask(i))
     }
-    async QDg() {
+    async WDg() {
         if (this.ViewProxy) {
             var i = this.ChildPopView.PopItem,
                 i = (await i.SetCurrencyItemList(this.ViewProxy.CurrencyIdList), i.GetCurrencyComponent().GetCurrencyItemList());

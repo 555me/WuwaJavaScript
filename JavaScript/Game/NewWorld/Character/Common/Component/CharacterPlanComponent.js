@@ -88,7 +88,7 @@ let CharacterPlanComponent = class CharacterPlanComponent extends EntityComponen
         return !0
     }
     OnActivate() {
-        this.bjr && this.Entity.GetComponent(49)?.InLevelAiControl() && this.StartLevelAi()
+        this.bjr && this.Entity.GetComponent(51)?.InLevelAiControl() && this.StartLevelAi()
     }
     OnTick(e) {
         this.bjr && this.qjr && this.xjr.Tick(e)
@@ -169,5 +169,5 @@ let CharacterPlanComponent = class CharacterPlanComponent extends EntityComponen
         return !1
     }
 };
-CharacterPlanComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(78)], CharacterPlanComponent), exports.CharacterPlanComponent = CharacterPlanComponent;
+CharacterPlanComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(80)], CharacterPlanComponent), exports.CharacterPlanComponent = CharacterPlanComponent;
 //# sourceMappingURL=CharacterPlanComponent.js.map

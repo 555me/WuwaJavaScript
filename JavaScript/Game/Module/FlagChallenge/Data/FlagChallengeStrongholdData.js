@@ -8,13 +8,13 @@ const UE = require("ue"),
     FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 class FlagChallengeStrongholdData {
     constructor(e) {
-        this.Id = void 0, this.StrongholdConfig = void 0, this.ssC = !1, this.Id = e, this.StrongholdConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(e)
+        this.Id = void 0, this.StrongholdConfig = void 0, this.bsC = !1, this.Id = e, this.StrongholdConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(e)
     }
     get IsPass() {
-        return this.ssC
+        return this.bsC
     }
     Refresh(e) {
-        this.ssC = e.JX_
+        this.bsC = e.JX_
     }
     GetType() {
         return this.StrongholdConfig.Type
@@ -53,14 +53,14 @@ class FlagChallengeStrongholdData {
     }
     IsLowLevel() {
         var e, a;
-        return !this.ssC && (e = ModelManager_1.ModelManager.FlagChallengeModel, a = FlagChallengeUtils_1.FlagChallengeUtils.GetStrongholdActivityId(this.Id), !e.IsReachTargetLevel(a, this.StrongholdConfig.RecommendLevel)) && e.GetTotalLevel(a) < e.GetMaxLevel(a)
+        return !this.bsC && (e = ModelManager_1.ModelManager.FlagChallengeModel, a = FlagChallengeUtils_1.FlagChallengeUtils.GetStrongholdActivityId(this.Id), !e.IsReachTargetLevel(a, this.StrongholdConfig.RecommendLevel)) && e.GetTotalLevel(a) < e.GetMaxLevel(a)
     }
     GetMarkId() {
         return this.StrongholdConfig.MarkId
     }
     CanTeleport() {
         var e = this.GetMarkId();
-        return !!e && (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e), !!(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityConfigId))) && 2 === e.Entity?.GetComponent(144)?.State
+        return !!e && (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e), !!(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityConfigId))) && 2 === e.Entity?.GetComponent(146)?.State
     }
     IsUnlocked() {
         return ModelManager_1.ModelManager.FlagChallengeModel.IsTeleportUnlock(this.GetMarkId())

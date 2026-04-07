@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CoopSpRewardData = exports.CoopLevelData = exports.CoopRoleData = exports.CoopActivityData = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -20,7 +21,7 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
         return [...this.CoopRoleDataDict.values()]
     }
     PhraseEx(t) {
-        this.egC(t.MEm.IEm), this.tgC(t.MEm.gmC), this.igC(t.MEm.B_C), this.UpdatePreCompleteLevelIdSet(t.MEm.CmC)
+        this.r0C(t.MEm.IEm), this.o0C(t.MEm.pCC), this.n0C(t.MEm.juC), this.UpdatePreCompleteLevelIdSet(t.MEm.vCC)
     }
     GetExternalButtonRedPointState() {
         return this.IsAnyRoleHasRedDot() || this.IsHasCoopSpRewardRedDot()
@@ -28,7 +29,7 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
     GetExDataRedPointShowState() {
         return this.IsAnyRoleHasRedDot() || this.IsHasCoopSpRewardRedDot()
     }
-    egC(t) {
+    r0C(t) {
         this.CoopRoleDataDict.clear();
         for (const s of t) {
             var o = s.TEm,
@@ -47,19 +48,19 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
         for (const n of t) a.set(n, this.CoopRoleDataDict.get(n));
         this.CoopRoleDataDict = a
     }
-    tgC(t) {
+    o0C(t) {
         for (const o of t) this.UpdateOneRoleLevelSubConditionData(o)
     }
-    igC(t) {
+    n0C(t) {
         this.CoopSpRewardClaimedSet.clear();
         for (const o of t) this.CoopSpRewardClaimedSet.add(o);
-        this.rgC()
+        this.s0C()
     }
     UpdatePreCompleteLevelIdSet(t) {
         for (const o of t) this.PreCompleteLevelIdSet.add(o);
         this.UpdateAllCoopRoleLevelDataState()
     }
-    rgC() {
+    s0C() {
         var e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopSpRewardConfigByActivityId(this.Id);
         if (e) {
             var i = this.GetCurTotalCoopLevel();
@@ -81,10 +82,10 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateOneRoleData(t) {
         var o, e = this.CoopRoleDataDict.get(t.TEm);
-        return !!e && (o = e.CurRoleLevel, e.UpdateCurLevel(t.Ebs, t.bEm), 0 !== t.rvs && e.SetMaxLevelTimeStamp(t.rvs), this.rgC(), o < t.Ebs)
+        return !!e && (o = e.CurRoleLevel, e.UpdateCurLevel(t.Ebs, t.bEm), 0 !== t.rvs && e.SetMaxLevelTimeStamp(t.rvs), this.s0C(), o < t.Ebs)
     }
     UpdateOneRoleLevelSubConditionData(t) {
-        var o = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopTaskConfigById(t.pmC);
+        var o = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopTaskConfigById(t.yCC);
         o && (o = o.CoopLevelId, o = this.CoopLevelDataDict.get(o)) && o.IsHaveSubCondition && o.UpdateSubConditionState(t)
     }
     UpdateCoopRoleReward(t) {
@@ -93,7 +94,7 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateCoopSpRewardClaimed(t) {
         for (const o of t) this.CoopSpRewardClaimedSet.add(o);
-        this.rgC()
+        this.s0C()
     }
     GetRoleData(t) {
         if (this.CoopRoleDataDict.has(t)) return this.CoopRoleDataDict.get(t);
@@ -153,12 +154,12 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
     }
     IsRoleHasRedDot(t) {
         var o = this.CoopRoleDataDict.get(t);
-        return !(!o || !o.IsUnLock || !this.IsRoleHasPhotoRedDot(t) && !this.ngC(t))
+        return !(!o || !o.IsUnLock || !this.IsRoleHasPhotoRedDot(t) && !this.h0C(t))
     }
     IsRoleHasPhotoRedDot(t) {
-        return !!this.IsRoleCurCoopLevelMax(t) && !ModelManager_1.ModelManager.ServerStorageModel.Get(32).Has(t)
+        return !!this.IsRoleCurCoopLevelMax(t) && !ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_CoopRolePhotoRedDot).Has(t)
     }
-    ngC(t) {
+    h0C(t) {
         for (const o of this.CoopRoleDataDict.get(t).CoopLevelDataDict.values()) {
             if (2 === o.State) return !0;
             if (o.IsShowDoingNew) return !0
@@ -220,7 +221,7 @@ class CoopLevelData {
         this.SubConditionId = o.TaskGroupId, this.IsHaveSubCondition = 0 !== o.TaskGroupId, this.IsHaveSubCondition && (0 !== (t = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopTaskConfigById(this.SubConditionId)).CoopPreQuest && (o = new CoopPreTaskSubConditionData_1.CoopPreTaskSubConditionData(this.SubConditionId, 1), this.CoopSubConditionDataDict.set(1, o)), t.TaskTitle2 && (o = new CoopProgressSubConditionData_1.CoopProgressSubConditionData(this.SubConditionId, 2), this.CoopSubConditionDataDict.set(2, o)), t.TaskTitle3 && (o = new CoopMapTaskSubConditionData1_1.CoopMapTaskSubConditionData1(this.SubConditionId, 3), this.CoopSubConditionDataDict.set(3, o)), t.TaskTitle4 && (o = new CoopMapTaskSubConditionData2_1.CoopMapTaskSubConditionData2(this.SubConditionId, 4), this.CoopSubConditionDataDict.set(4, o)), t.TaskTitle5) && (o = new CoopTimeMapTaskSubConditionData_1.CoopTimeMapTaskSubConditionData(this.SubConditionId, 5), this.CoopSubConditionDataDict.set(5, o))
     }
     get IsShowDoingNew() {
-        return 1 === this.State && !ModelManager_1.ModelManager.ServerStorageModel.Get(33).Has(this.LevelId)
+        return 1 === this.State && !ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_CoopRoleNewLevelRedDot).Has(this.LevelId)
     }
     UpdateSubConditionState(t) {
         for (const o of this.CoopSubConditionDataDict.values()) o.RefreshData(t)

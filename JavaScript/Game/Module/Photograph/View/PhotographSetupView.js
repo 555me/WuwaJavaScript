@@ -20,7 +20,8 @@ const puerts_1 = require("puerts"),
     PhotographExpressionItem_1 = require("./PhotographExpressionItem"),
     PhotographOptionSetup_1 = require("./PhotographOptionSetup"),
     PhotographTab_1 = require("./PhotographTab"),
-    PhotographValueSetup_1 = require("./PhotographValueSetup");
+    PhotographValueSetup_1 = require("./PhotographValueSetup"),
+    Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 class PhotographSetupView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.BIl = 0, this.Ifm = 1, this.Tfm = 1, this.qKi = new Set, this.GKi = new Map, this.M1_ = new Map, this.E1_ = void 0, this.c4_ = void 0, this.NKi = void 0, this.OKi = void 0, this.I1_ = void 0, this.UiScrollView = void 0, this.kKi = new Map, this.Xva = void 0, this.FKi = new Map, this.Vgt = () => {
@@ -32,7 +33,7 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase {
         }, this.jKi = () => {
             this.VKi(2)
         }, this.T1_ = () => {
-            var t = ModelManager_1.ModelManager.ServerStorageModel.Get(21);
+            var t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FilterRedPoint);
             (t.Get() ?? !0) && (t.Set(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotFilter), this.c4_?.RefreshRedDot()), this.VKi(3)
         }, this.moc = i => {
             this.UiScrollView.OnLateUpdate.Bind(t => {

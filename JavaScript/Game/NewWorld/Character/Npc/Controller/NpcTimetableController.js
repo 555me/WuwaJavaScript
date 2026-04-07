@@ -58,10 +58,10 @@ class TimetableConfigData {
 exports.TimetableConfigData = TimetableConfigData;
 class NpcTimetableController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(24529, this.OnTimeScheduleTriggerNotify), !0
+        return Net_1.Net.Register(22839, this.OnTimeScheduleTriggerNotify), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(24529), !0
+        return Net_1.Net.UnRegister(22839), !0
     }
     static GetTimeScheduleByCreatureId(e) {
         return this.TimeScheduleCache.get(e)
@@ -101,17 +101,17 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase {
             for (const i of t) {
                 this.TimeScheduleCache.set(i, a);
                 var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(i);
-                r?.Entity?.IsInit && r.Entity.GetComponent(198)?.SwitchTimetable(a, "Test")
+                r?.Entity?.IsInit && r.Entity.GetComponent(200)?.SwitchTimetable(a, "Test")
             }
     }
 }
 exports.NpcTimetableController = NpcTimetableController, (_a = NpcTimetableController).TimetableSavedDataMap = new Map, NpcTimetableController.TimeScheduleConfigDataMap = new Map, NpcTimetableController.TimeScheduleCache = new Map, NpcTimetableController.OnTimeScheduleTriggerNotify = e => {
-    var t = _a.GetTimetableConfigData(e.yoC);
+    var t = _a.GetTimetableConfigData(e.PaC);
     if (t)
         for (const r of e.PSs) {
             var a = MathUtils_1.MathUtils.LongToNumber(r),
                 a = (_a.TimeScheduleCache.set(a, t), _a.ClearTimetableSavedData(a, "Notify"), ModelManager_1.ModelManager.CreatureModel.GetEntity(a));
-            a?.Entity?.IsInit && a.Entity.GetComponent(198)?.SwitchTimetable(t, "Notify")
+            a?.Entity?.IsInit && a.Entity.GetComponent(200)?.SwitchTimetable(t, "Notify")
         }
 };
 //# sourceMappingURL=NpcTimetableController.js.map

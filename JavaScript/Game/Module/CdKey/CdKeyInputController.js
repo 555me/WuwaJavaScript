@@ -32,7 +32,7 @@ exports.CdKeyInputController = CdKeyInputController, (_a = CdKeyInputController)
     CdKeyInputController.sEt += e, CdKeyInputController.sEt >= CDKEY_USE_INTERVAL && CdKeyInputController.lEt()
 }, CdKeyInputController.RequestCdKey = async e => {
     var t = new Protocol_1.Aki.Protocol.Bzn,
-        e = (t.R8n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 37, "请求CdKey兑换", ["CdKey", e]), CdKeyInputController.nEt(), await Net_1.Net.CallAsync(23660, t));
+        e = (t.R8n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 37, "请求CdKey兑换", ["CdKey", e]), CdKeyInputController.nEt(), await Net_1.Net.CallAsync(16775, t));
     if (e) return e.Q4n
 };
 //# sourceMappingURL=CdKeyInputController.js.map

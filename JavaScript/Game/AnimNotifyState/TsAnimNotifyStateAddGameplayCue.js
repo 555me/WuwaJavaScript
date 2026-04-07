@@ -14,7 +14,7 @@ class TsAnimNotifyStateAddGameplayCue extends UE.KuroAnimNotifyState {
         e = e.GetOwner()?.CharacterActorComponent;
         if (!e?.Valid) return !1;
         var e = e.Entity,
-            o = e?.GetComponent(21);
+            o = e?.GetComponent(23);
         if (!o) return !1;
         if (this.Buff特效Id列表) {
             let t = entityCueMap.get(e.Id);
@@ -31,7 +31,7 @@ class TsAnimNotifyStateAddGameplayCue extends UE.KuroAnimNotifyState {
         e = e.GetOwner()?.CharacterActorComponent;
         if (!e?.Valid) return !1;
         var e = e.Entity,
-            r = e?.GetComponent(21);
+            r = e?.GetComponent(23);
         if (!r) return !1;
         var o = entityCueMap.get(e.Id);
         if (o) {

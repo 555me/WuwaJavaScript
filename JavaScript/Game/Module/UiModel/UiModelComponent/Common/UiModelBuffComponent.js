@@ -47,14 +47,14 @@ let UiModelBuffComponent = class UiModelBuffComponent extends UiModelComponentBa
                     var o = new BuffHandle;
                     for (const r of i) {
                         var s = GameplayCueById_1.configGameplayCueById.GetConfig(r);
-                        s && this.r6g(t, s, o)
+                        s && this.P8g(t, s, o)
                     }
                     this.BuffToHandlesMap.set(e, o)
                 }
             }
         }
     }
-    r6g(e, t, i) {
+    P8g(e, t, i) {
         var o;
         switch (t.CueType) {
             case 0:

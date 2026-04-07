@@ -32,7 +32,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
         super(...arguments), this.xOr = void 0, this.wOr = void 0, this.BOr = void 0, this.H1m = void 0, this.bOr = new Map, this.nx = void 0, this.LockMap = new Set
     }
     OnInit() {
-        return this.xOr = this.Entity.CheckGetComponent(28), this.wOr = this.Entity.CheckGetComponent(185), this.BOr = this.Entity.GetComponent(220), this.H1m = this.Entity.GetComponent(3), this.nx = {
+        return this.xOr = this.Entity.CheckGetComponent(30), this.wOr = this.Entity.CheckGetComponent(187), this.BOr = this.Entity.GetComponent(222), this.H1m = this.Entity.GetComponent(3), this.nx = {
             SkillId: 0,
             Owner: this.Entity,
             BuffComp: this.wOr,
@@ -91,7 +91,8 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                 Type: r.TriggerType,
                 Preset: r.TriggerPreset,
                 Params: r.TriggerParams,
-                Formula: r.TriggerFormula
+                Formula: r.TriggerFormula,
+                ExecuteType: r.ExecuteType
             }, (t, e) => {
                 var i = this.jxm(s, r.InstigatorType, t, e);
                 i && (t = this.jxm(s, r.CDType, t, e)) && this.CheckSkillHasAuthority(r) && !this.BOr?.IsPassiveSkillInCd(s, t.Id) && this.ExecuteAction(s, i, t, e)
@@ -184,19 +185,19 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
             var r = this.bOr.get(t);
             if (void 0 !== r) {
                 this.BOr?.StartPassiveCd(t, i.Id), this.LockMap.add(t);
-                for (const b of r.Actions) switch (b.Action) {
+                for (const y of r.Actions) switch (y.Action) {
                     case ESkillAction.AddBullet:
                         var l = (e?.GetComponent(1))?.ActorTransform;
                         if (l)
-                            for (const y of b.BulletRowNames) BulletController_1.BulletController.CreateBulletCustomTarget(this.Entity, y, l, {}, r.CombatMessageId);
+                            for (const b of y.BulletRowNames) BulletController_1.BulletController.CreateBulletCustomTarget(this.Entity, b, l, {}, r.CombatMessageId);
                         else CombatLog_1.CombatLog.Error("PassiveSkill", this.Entity, "被动技能目标没有ActorTransform", ["skillId", t], ["targetEntity", e?.Id]);
                         break;
                     case ESkillAction.RemoveBullet:
                         var o = ModelManager_1.ModelManager.BulletModel?.GetBulletSetByAttacker(this.Entity.Id);
                         if (void 0 !== o) {
                             var a, n, c = new Array,
-                                h = b.BulletRowNames,
-                                u = b.SummonChild;
+                                h = y.BulletRowNames,
+                                u = y.SummonChild;
                             for (const P of o) {
                                 var k = P.GetBulletInfo(),
                                     v = h.indexOf(k.BulletRowName);
@@ -206,51 +207,51 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                         }
                         break;
                     case ESkillAction.AddBuff:
-                        var S = e.GetComponent(185),
+                        var S = e.GetComponent(187),
                             d = `被动技能${t}添加`;
-                        for (const p of b.BuffId) S?.AddBuff(p, {
+                        for (const p of y.BuffId) S?.AddBuff(p, {
                             InstigatorId: this.wOr.CreatureDataId,
                             PreMessageId: r.CombatMessageId,
                             Reason: d
                         });
                         break;
                     case ESkillAction.RemoveBuff:
-                        var C = e.GetComponent(185),
+                        var C = e.GetComponent(187),
                             f = `被动技能${t}移除`;
-                        for (let t = 0; t < b.BuffId.length; t++) {
-                            var g = b.StackCount[t] ?? -1;
-                            C?.RemoveBuff(b.BuffId[t], g, f)
+                        for (let t = 0; t < y.BuffId.length; t++) {
+                            var g = y.StackCount[t] ?? -1;
+                            C?.RemoveBuff(y.BuffId[t], g, f)
                         }
                         break;
                     case ESkillAction.StartSkill:
-                        o = e.CheckGetComponent(43);
-                        o && o.BeginSkillAsync(b.SkillId, {
+                        o = e.CheckGetComponent(45);
+                        o && o.BeginSkillAsync(y.SkillId, {
                             ContextId: r.CombatMessageId,
                             Reason: "PassiveSkillComponent.ExecuteAction"
                         });
                         break;
                     case ESkillAction.LockOn:
-                        var _ = e.CheckGetComponent(34),
-                            m = e.CheckGetComponent(43);
-                        b.IsHardLock ? _?.EnterLockDirection() : m?.LockOnTargetAndSetShow({
-                            LockOnConfigId: b.LockOnConfigId,
-                            SkillTargetPriority: b.SkillTargetPriority,
-                            ShowTarget: b.ShowTarget,
-                            GlobalTarget: b.GlobalTarget
+                        var _ = e.CheckGetComponent(36),
+                            m = e.CheckGetComponent(45);
+                        y.IsHardLock ? _?.EnterLockDirection() : m?.LockOnTargetAndSetShow({
+                            LockOnConfigId: y.LockOnConfigId,
+                            SkillTargetPriority: y.SkillTargetPriority,
+                            ShowTarget: y.ShowTarget,
+                            GlobalTarget: y.GlobalTarget
                         });
                         break;
                     case ESkillAction.Customize:
-                        this.nx.SkillId = t, b.Formula?.Evaluate(s, this.nx);
+                        this.nx.SkillId = t, y.Formula?.Evaluate(s, this.nx);
                         break;
                     case ESkillAction.ReduceSkillCd:
-                        var A = e.CheckGetComponent(221);
+                        var A = e.CheckGetComponent(223);
                         if (A)
-                            for (let t = 0; t < b.SkillId.length; t++) switch (b.CdResetType[t]) {
+                            for (let t = 0; t < y.SkillId.length; t++) switch (y.CdResetType[t]) {
                                 case 0:
-                                    A.ModifyCdTime([b.SkillId[t]], -b.DecreaseMagnitude[t], -b.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND);
+                                    A.ModifyCdTime([y.SkillId[t]], -y.DecreaseMagnitude[t], -y.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND);
                                     break;
                                 case 1:
-                                    A.ModifyCdTimeBySkillGenres([b.SkillId[t]], -b.DecreaseMagnitude[t], -b.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)
+                                    A.ModifyCdTimeBySkillGenres([y.SkillId[t]], -y.DecreaseMagnitude[t], -y.DecreaseRatio[t] * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)
                             }
                 }
                 this.LockMap.delete(t)
@@ -265,15 +266,15 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
         e && SkillMessageController_1.SkillMessageController.PassiveSkillRemoveRequest(this.Entity, t)
     }
     static PassiveSkillAddNotify(t, e) {
-        var i = t?.GetComponent(26);
+        var i = t?.GetComponent(28);
         for (const s of e.KIs) i?.LearnPassiveSkill(MathUtils_1.MathUtils.LongToNumber(s.r5n), {
             CombatMessageId: MathUtils_1.MathUtils.LongToBigInt(s.K8n.$8n)
         })
     }
     static PassiveSkillRemoveNotify(t, e) {
-        var i = t?.GetComponent(26);
+        var i = t?.GetComponent(28);
         for (const s of e._As) i?.ForgetPassiveSkill(MathUtils_1.MathUtils.LongToNumber(s))
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("T3n", !1)], CharacterPassiveSkillComponent, "PassiveSkillAddNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("L3n", !1)], CharacterPassiveSkillComponent, "PassiveSkillRemoveNotify", null), CharacterPassiveSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(26)], CharacterPassiveSkillComponent), exports.CharacterPassiveSkillComponent = CharacterPassiveSkillComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("T3n", !1)], CharacterPassiveSkillComponent, "PassiveSkillAddNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("L3n", !1)], CharacterPassiveSkillComponent, "PassiveSkillRemoveNotify", null), CharacterPassiveSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(28)], CharacterPassiveSkillComponent), exports.CharacterPassiveSkillComponent = CharacterPassiveSkillComponent;
 //# sourceMappingURL=CharacterPassiveSkillComponent.js.map

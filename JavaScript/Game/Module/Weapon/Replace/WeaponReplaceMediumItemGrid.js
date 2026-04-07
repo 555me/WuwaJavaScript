@@ -19,7 +19,7 @@ class WeaponReplaceMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
         var r = e.IncId,
             r = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(r),
             i = r.GetWeaponConfig(),
-            a = this.amC(e),
+            a = this.lCC(e),
             i = {
                 Type: 4,
                 Data: e,
@@ -36,7 +36,7 @@ class WeaponReplaceMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
             };
         this.Apply(i), this.SetSelected(t, !0)
     }
-    amC(e) {
+    lCC(e) {
         if (1 === this.Source) {
             var e = e.IncId,
                 t = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo;

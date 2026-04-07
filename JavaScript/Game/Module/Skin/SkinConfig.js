@@ -13,6 +13,7 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     RoleSkinByGroupId_1 = require("../../../Core/Define/ConfigQuery/RoleSkinByGroupId"),
     RoleSkinById_1 = require("../../../Core/Define/ConfigQuery/RoleSkinById"),
     RoleSkinByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleSkinByRoleId"),
+    RoleSkinByRoleIdAndGroupId_1 = require("../../../Core/Define/ConfigQuery/RoleSkinByRoleIdAndGroupId"),
     WeaponSkinById_1 = require("../../../Core/Define/ConfigQuery/WeaponSkinById"),
     WeaponSkinByType_1 = require("../../../Core/Define/ConfigQuery/WeaponSkinByType"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
@@ -62,8 +63,8 @@ class SkinConfig extends ConfigBase_1.ConfigBase {
     GetFlySkinBottomIconResourceId(n) {
         return 1 === n ? "T_IconParagliding" : 0 === n ? "T_IconSoarWing" : ""
     }
-    GetFlySkinEquipBtnTextId(n, i) {
-        return 1 === n ? i ? "GliderSkin_EquipmentStatus_Equip" : "GliderSkin_EquipmentStatus_IsEquipped" : 0 === n ? i ? "SoarWingSkin_EquipmentStatus_Equip" : "SoarWingSkin_EquipmentStatus_IsEquipped" : ""
+    GetFlySkinEquipBtnTextId(n, e) {
+        return 1 === n ? e ? "GliderSkin_EquipmentStatus_Equip" : "GliderSkin_EquipmentStatus_IsEquipped" : 0 === n ? e ? "SoarWingSkin_EquipmentStatus_Equip" : "SoarWingSkin_EquipmentStatus_IsEquipped" : ""
     }
     GetFlySkinSpawnEffectId(n) {
         return 1 === n ? "GliderEffect" : 0 === n ? "SoarWingEffect" : ""
@@ -85,6 +86,9 @@ class SkinConfig extends ConfigBase_1.ConfigBase {
     }
     GetSkinDetailButtonSwitchGap() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("SkinDetailButtonSwitchGap")
+    }
+    GetSkinConfigByRoleIdAndGroupId(n, e) {
+        return RoleSkinByRoleIdAndGroupId_1.configRoleSkinByRoleIdAndGroupId.GetConfig(n, e)
     }
     GetFlySkinConfig(n) {
         return FlySkinConfigById_1.configFlySkinConfigById.GetConfig(n)

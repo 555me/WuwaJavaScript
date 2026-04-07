@@ -70,7 +70,7 @@ class MotorcycleDiyDecorationTabView extends UiTabViewBase_1.UiTabViewBase {
             i.OutlookType = 3, i.PartId = e, i.IsShowLine = t !== MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART.length - 1, this.Fyf.push(i)
         }), await this.Oyf.RefreshTabItemAsync(this.Fyf);
         for ([e, t] of this.Oyf.GetTabItemMap()) t.BindRedDot("MotorcycleDiyDecorationPartTab", this.Fyf[e].PartId), t.BindPreviewRedDot("MotorcycleDiyDecorationPrePartTab", this.Fyf[e].PartId);
-        this.GetButton(14).RootUIComp.SetUIActive(!1), this.GetItem(16).SetUIActive(!0), this.GetItem(15).SetUIActive(!1)
+        this.GetButton(14).RootUIComp.SetUIActive(!1), this.GetItem(16).SetUIActive(!1), this.GetItem(15).SetUIActive(!0)
     }
     OnBeforeShow() {
         var e = 0 < this.BEg ? this.BEg - 1 : 0;

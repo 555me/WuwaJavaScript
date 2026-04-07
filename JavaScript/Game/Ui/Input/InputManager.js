@@ -151,8 +151,7 @@ class InputManager {
         n && (2 === n.ShowCursorType ? Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为UI表中，此界面的显示鼠标类型为：不影响鼠标显隐藏", ["viewName", e]) : 0 !== InputManager.ymr ? Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为运行了总是显示鼠标的GM指令") : this.Umr.Has(e) ? (this.Umr.Remove(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏鼠标成功", ["viewName", e], ["ShowCursorType", n.ShowCursorType]), this.Zpc(e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 10, "关闭界面时尝试隐藏失败，原因是因为此界面没有再显示鼠标界面列表中", ["viewName", e], ["ShowMouseViewList", this.Umr]))
     }
     static Zpc(e) {
-        var t = this.IsImmersiveMouseModeEnabled() && !this.IsImmersiveInputPaused(),
-            t = this.Umr.HasAny() && !t;
+        var t = this.Umr.HasAny() && !this.IsImmersiveMouseModeEnabled();
         this.SetAlwaysShowCursor(t), "NetWorkMaskView" !== e && (t ? GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe") : GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
     }
     static Imr() {
@@ -224,17 +223,14 @@ class InputManager {
     static IsImmersiveMouseModeEnabled() {
         return void 0 !== this.ImmersiveMouseModule && this.ImmersiveMouseModule.IsImmersiveModeEnabled()
     }
-    static IsImmersiveInputPaused() {
-        return void 0 !== this.ImmersiveMouseModule && this.ImmersiveMouseModule.IsImmersiveInputPaused()
-    }
     static GetImmersiveInputWakeState() {
-        return this.avC
+        return this.BRC
     }
     static SetImmersiveInputWakeState(e, t) {
-        this.avC !== t && (this.avC = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnImmersiveInputStateChange, e, t))
+        this.BRC !== t && (this.BRC = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnImmersiveInputStateChange, e, t))
     }
 }
-exports.InputManager = InputManager, (_a = InputManager).ymr = 0, InputManager.Amr = !1, InputManager.Pmr = !1, InputManager.gU = !1, InputManager.Umr = new InputViewRecord_1.InputViewRecord, InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer, InputManager.IsAutoMoveCursorToCenter = !0, InputManager.IsAltPress = !1, InputManager.ImmersiveMouseModule = void 0, InputManager.m9m = new Map, InputManager.avC = !1, InputManager.il = () => {
+exports.InputManager = InputManager, (_a = InputManager).ymr = 0, InputManager.Amr = !1, InputManager.Pmr = !1, InputManager.gU = !1, InputManager.Umr = new InputViewRecord_1.InputViewRecord, InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer, InputManager.IsAutoMoveCursorToCenter = !0, InputManager.IsAltPress = !1, InputManager.ImmersiveMouseModule = void 0, InputManager.m9m = new Map, InputManager.BRC = !1, InputManager.il = () => {
     InputManager.gU || (InputManager.smr(), InputManager.gU = !0, InputManager.Umr.Clear(), InputManager.DisableShortcutKeyViewRecord.Clear(), InputManager.DisableCloseViewByShortcutKeyViewRecord.Clear(), InputManager.IsAltPress = !1, _a.ImmersiveMouseModule = new ImmersiveMouseModule_1.ImmersiveMouseModule, _a.ImmersiveMouseModule.Initialize()), UE.KuroInputFunctionLibrary.ClearInputModeReply()
 }, InputManager.ht = () => {
     InputManager.gU && (InputManager.Bfe(), InputManager.Umr.Clear(), InputManager.DisableShortcutKeyViewRecord.Clear(), InputManager.DisableCloseViewByShortcutKeyViewRecord.Clear(), InputManager.$ya?.Clear(), InputManager.gU = !1, InputManager.IsAltPress = !1)

@@ -25,7 +25,9 @@ class RoleDevPhantomVisionSuitItem extends GridProxyAbstract_1.GridProxyAbstract
             [2, UE.UIItem],
             [3, UE.UIItem],
             [4, UE.UISprite],
-            [5, UE.UITexture]
+            [5, UE.UITexture],
+            [6, UE.UIItem],
+            [7, UE.UIItem]
         ]
     }
     async OnBeforeStartAsync() {
@@ -38,7 +40,7 @@ class RoleDevPhantomVisionSuitItem extends GridProxyAbstract_1.GridProxyAbstract
         this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
     }
     Refresh(t) {
-        this.Pe = t, this.DLu.SetFunction(this.p5t), this.DLu.SetLocalTextNew(this.Pe.ButtonName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), 1 === t.ItemType ? (this.GetSprite(4).SetUIActive(!1), this.GetTexture(5).SetUIActive(!0), this.SetTextureByPath(t.TypeIcon, this.GetTexture(5))) : 0 === t.ItemType && (this.GetSprite(4).SetUIActive(!0), this.GetTexture(5).SetUIActive(!1)), this.vad(t)
+        this.Pe = t, this.DLu.SetFunction(this.p5t), this.DLu.SetLocalTextNew(this.Pe.ButtonName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), 1 === t.ItemType ? (this.GetSprite(4).SetUIActive(!1), this.GetTexture(5).SetUIActive(!0), this.SetTextureByPath(t.TypeIcon, this.GetTexture(5))) : 0 === t.ItemType && (this.GetSprite(4).SetUIActive(!0), this.GetTexture(5).SetUIActive(!1)), this.vad(t), this.XqC()
     }
     vad(t) {
         var e = [];
@@ -55,6 +57,11 @@ class RoleDevPhantomVisionSuitItem extends GridProxyAbstract_1.GridProxyAbstract
     Jsd(t, e) {
         var i = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e);
         UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [t, e, i])
+    }
+    XqC() {
+        var t = this.GetItem(6),
+            e = this.GetItem(7);
+        t.SetUIActive(0 !== this.GridIndex), e.SetUIActive(0 === this.GridIndex)
     }
 }
 exports.RoleDevPhantomVisionSuitItem = RoleDevPhantomVisionSuitItem;

@@ -2,35 +2,24 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RoguelikeSkillView = void 0;
-const UE = require("ue"),
-    ConfigCommon_1 = require("../../../../Core/Config/ConfigCommon"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
+const puerts_1 = require("puerts"),
+    UE = require("ue"),
+    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem"),
     UiManager_1 = require("../../../Ui/UiManager"),
     GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
-    RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
     RoguelikeSkillDetail_1 = require("./RoguelikeSkillDetail"),
-    RoguelikeSkillGridPanel_1 = require("./RoguelikeSkillGridPanel");
+    RoguelikeTalentTreeNodeRowItem_1 = require("./TalentTree/RoguelikeTalentTreeNodeRowItem");
 class RoguelikeSkillView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.SkillTreeConfigList = new Array, this.SkillGridList = [], this.CaptionItem = void 0, this.CurSelectNode = void 0, this.SkillDetailPanel = void 0, this.ScrollView = void 0, this.SelectColumn = 0, this.ExecuteCount = 1, this.CreateGridPanel = () => {
-            return new RoguelikeSkillGridPanel_1.RoguelikeSkillGridPanel
-        }, this.OnSkillLevelUp = e => {
-            this.ScrollView?.GetScrollItemList().forEach(e => {
-                e.NodeMap.forEach(e => {
-                    e.Refresh(), this.CaptionItem.SetCurrencyItemList([RoguelikeDefine_1.SKILL_POINT_ID])
-                })
-            })
-        }, this.OnBtnMaskClick = () => {
-            this.GetButton(6).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(!1), this.SkillDetailPanel.SetActive(!1), this.CurSelectNode.SetToggleState(0)
+        super(...arguments), this.HLn = void 0, this.lqe = void 0, this.RDC = void 0, this.xqe = void 0, this.CreateRowItem = () => {
+            return new RoguelikeTalentTreeNodeRowItem_1.RoguelikeTalentTreeNodeRowItem
         }, this.OnBtnSkillOverViewClick = () => {
             UiManager_1.UiManager.OpenView("RoguelikeSkillOverView")
-        }, this.OnSelectSkill = e => {
-            this.CurSelectNode && this.CurSelectNode.SetToggleState(0), ModelManager_1.ModelManager.RoguelikeModel.SelectSkillId = e.Data.Id, this.CurSelectNode = e, this.CurSelectNode.SetToggleState(1), -1 === this.SelectColumn && this.ScrollView?.ScrollTo(e.GridPanelItem), this.SkillDetailPanel.Refresh(e.Data), this.SkillDetailPanel.SetActive(!0)
+        }, this.Djd = (e, i) => {
+            e && (void 0 !== this.HLn.CurSelectNode && this.HLn.CurSelectNode.SetNodeToggleState?.(!1, !1), this.HLn.SelectNode(i), i.SetNodeToggleState?.(!0, !1), this.RDC.Refresh(i.Config))
         }
     }
     OnRegisterComponent() {
@@ -40,40 +29,31 @@ class RoguelikeSkillView extends UiViewBase_1.UiViewBase {
             [2, UE.UIButtonComponent],
             [3, UE.UIScrollViewWithScrollbarComponent],
             [4, UE.UIItem],
-            [5, UE.UIItem],
-            [6, UE.UIButtonComponent]
+            [5, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [2, this.OnBtnSkillOverViewClick],
-            [6, this.OnBtnMaskClick]
+            [2, this.OnBtnSkillOverViewClick]
         ]
     }
     async OnBeforeStartAsync() {
-        this.SkillDetailPanel = new RoguelikeSkillDetail_1.RoguelikeSkillDetail, await this.SkillDetailPanel.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.CreateGridPanel, this.GetItem(5).GetOwner()), this.BuildSkillTreeConfig(), await this.ScrollView.RefreshByDataAsync(this.SkillTreeConfigList)
+        ModelManager_1.ModelManager.RoguelikeModel.ClearTalentTreeViewModel(), this.HLn = ModelManager_1.ModelManager.RoguelikeModel.GetTalentTreeViewModel();
+        var e = this.OpenParam,
+            e = (this.HLn.Init(e), this.HLn.OnClickNode = this.Djd, []);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
+            this.CloseMe()
+        }), e.push(this.lqe.SetCurrencyItemList([ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().SkillPoint])), this.RDC = new RoguelikeSkillDetail_1.RoguelikeSkillDetail, e.push(this.RDC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.CreateRowItem), e.push(this.xqe.RefreshByDataAsync(this.HLn.RowDataList)), await Promise.all(e), this.GetButton(5).RootUIComp.SetUIActive(!1)
     }
     OnStart() {
-        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(() => {
-            UiManager_1.UiManager.CloseView(this.Info.Name)
-        }), this.ScrollView.BindLateUpdate(e => {
-            var i;
-            0 < this.SelectColumn && 2 === this.ExecuteCount && (i = this.ScrollView.GetItemByIndex(this.SelectColumn), this.ScrollView?.ScrollTo(i), this.SelectColumn = -1, this.ScrollView.UnBindLateUpdate()), this.ExecuteCount++
-        }), this.CaptionItem?.SetCurrencyItemList([RoguelikeDefine_1.SKILL_POINT_ID])
+        var e = this.HLn.GetDefaultSelectNode();
+        this.Djd(!0, e), this.u$c(e, !0)
     }
     OnBeforeDestroy() {
-        this.ScrollView?.UnBindLateUpdate()
+        ModelManager_1.ModelManager.RoguelikeModel.ClearTalentTreeViewModel()
     }
-    OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeSelectSkill, this.OnSelectSkill), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeTalentLevelUp, this.OnSkillLevelUp)
-    }
-    OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeSelectSkill, this.OnSelectSkill), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeTalentLevelUp, this.OnSkillLevelUp)
-    }
-    BuildSkillTreeConfig() {
-        const i = this.OpenParam;
-        let e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeConfig());
-        (e = e?.filter(e => e.SeasonId === i))?.sort((e, i) => e.Column - i.Column);
-        for (const t of e) this.SkillTreeConfigList[t.Column] || (this.SkillTreeConfigList[t.Column] = new Array), 0 === ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(t.Id) && t.Column > this.SelectColumn && (this.SelectColumn = t.Column), this.SkillTreeConfigList[t.Column].push(t);
-        for (const s of this.SkillTreeConfigList) s?.sort((e, i) => e.Row - i.Row);
-        ModelManager_1.ModelManager.RoguelikeModel.SelectSkillId = ModelManager_1.ModelManager.RoguelikeModel.GetNextCanUnlockSkillId()
+    async u$c(e, i = !1) {
+        await TimerSystem_1.TimerSystem.Wait(TimerSystem_1.MIN_TIME);
+        var t = (0, puerts_1.$ref)(new UE.Vector2D(this.xqe.ContentItem.RelativeLocation)),
+            e = this.xqe.GetItemByKey(Math.max(e.Row - 1, 1));
+        this.GetScrollViewWithScrollbar(3).ScrollToTop(t, e, i)
     }
 }
 exports.RoguelikeSkillView = RoguelikeSkillView;

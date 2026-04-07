@@ -27,7 +27,7 @@ const puerts_1 = require("puerts"),
     DRAW_DURATION = 5;
 class BulletLogicCurveMovementController extends BulletLogicController_1.BulletLogicController {
     constructor(t, e) {
-        super(t, e), this.zie = void 0, this.r1t = -0, this.uoe = void 0, this._7o = 0, this.u7o = 1, this.Hte = this.Bullet.GetComponent(180), this.a7o = this.Bullet.GetBulletInfo()
+        super(t, e), this.zie = void 0, this.r1t = -0, this.uoe = void 0, this._7o = 0, this.u7o = 1, this.Hte = this.Bullet.GetComponent(182), this.a7o = this.Bullet.GetBulletInfo()
     }
     OnInit() {
         ResourceSystem_1.ResourceSystem.LoadAsync(this.LogicController.SplineTrace.ToAssetPathName(), UE.Class, t => {

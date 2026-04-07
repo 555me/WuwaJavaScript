@@ -53,7 +53,7 @@ class TsParkourCheckPoint extends UE.Actor {
             if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "[ParkourCheckPoint]检测到玩家", ["ParkourId", this.ParkourId], ["Index", this.CheckPointIndex]), !StringUtils_1.StringUtils.IsEmpty(this.CheckTag)) {
                 t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
                 if (t) {
-                    t = t.GetComponent(218);
+                    t = t.GetComponent(220);
                     if (t && !t.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.CheckTag))) return
                 }
             }

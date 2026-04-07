@@ -65,7 +65,7 @@ let GongduolaPerformComponent = class GongduolaPerformComponent extends VehicleP
         }
     }
     OnStart() {
-        return !!super.OnStart() && (this.UeMovementMgr = this.Entity.GetComponent(260), "AutoMoveGongduola" === this.VehicleType && (this.CanBeenManipulated = !1, this.UeMovementMgr?.Disable("城区贡多拉默认关闭移动组件")), this.EnterSprintTagListenTask = this.TagComp?.ListenForTagAddOrRemove(653152204, this.EnterSprintTagListenTaskCallback), this.InitWaterfallMoveMontage(), this.InitWaterTraceElement(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleport), !0)
+        return !!super.OnStart() && (this.UeMovementMgr = this.Entity.GetComponent(262), "AutoMoveGongduola" === this.VehicleType && (this.CanBeenManipulated = !1, this.UeMovementMgr?.Disable("城区贡多拉默认关闭移动组件")), this.EnterSprintTagListenTask = this.TagComp?.ListenForTagAddOrRemove(653152204, this.EnterSprintTagListenTaskCallback), this.InitWaterfallMoveMontage(), this.InitWaterTraceElement(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleport), !0)
     }
     OnActivate() {
         this.ActorComp.Actor.VehicleMovementComponent.SetMovementMode(2), this.FixBornLocation(void 0, "贡多拉出生位置修正"), this.LastActorRotation.DeepCopy(this.ActorComp.ActorRotationProxy), super.OnActivate()
@@ -298,5 +298,5 @@ let GongduolaPerformComponent = class GongduolaPerformComponent extends VehicleP
         return !!t && (this.MoveComp?.IsStandardGravity ? i.FromUeRotator(t) : (this.TmpRotator.FromUeRotator(t), GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(this.ActorComp, this.TmpQuat1), this.TmpQuat1.Inverse(this.TmpQuat2), GravityUtils_1.GravityUtils.GetRotInInverseQuat(this.TmpRotator, this.TmpQuat2, i)), !0)
     }
 };
-GongduolaPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(261)], GongduolaPerformComponent), exports.GongduolaPerformComponent = GongduolaPerformComponent;
+GongduolaPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(263)], GongduolaPerformComponent), exports.GongduolaPerformComponent = GongduolaPerformComponent;
 //# sourceMappingURL=GongduolaPerformComponent.js.map

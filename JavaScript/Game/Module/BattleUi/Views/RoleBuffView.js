@@ -21,7 +21,7 @@ class RoleBuffView extends BattleVisibleChildView_1.BattleVisibleChildView {
         ]
     }
     OnStart() {
-        super.OnStart(), this.InitChildType(43), this.E4u();
+        super.OnStart(), this.InitChildType(44), this.E4u();
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("RoleBuffItemCount");
         this.mkn.Init(this.GetItem(1), e, !1, !0, !1, this.S4u.GetRootItem())
     }

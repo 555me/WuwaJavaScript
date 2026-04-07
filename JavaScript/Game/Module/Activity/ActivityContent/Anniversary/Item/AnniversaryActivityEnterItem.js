@@ -1,0 +1,66 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.AnniversaryActivityEnterItem = void 0;
+const UE = require("ue"),
+    CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise"),
+    Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
+    StringUtils_1 = require("../../../../../../Core/Utils/StringUtils"),
+    TimeUtil_1 = require("../../../../../Common/TimeUtil"),
+    ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../../../Manager/ModelManager"),
+    LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer"),
+    GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
+class AnniversaryActivityEnterItem extends GridProxyAbstract_1.GridProxyAbstract {
+    constructor() {
+        super(...arguments), this.Data = void 0, this.NTt = () => {}, this.SequencePlayer = void 0, this.eTt = () => {
+            this.Data && this.NTt(this.Data?.GetSubId())
+        }
+    }
+    OnRegisterComponent() {
+        this.ComponentRegisterInfos = [
+            [0, UE.UIButtonComponent],
+            [1, UE.UIText],
+            [2, UE.UIItem],
+            [3, UE.UITexture],
+            [4, UE.UIItem],
+            [5, UE.UITexture],
+            [6, UE.UIItem],
+            [7, UE.UIItem],
+            [8, UE.UITexture],
+            [9, UE.UIText],
+            [10, UE.UIItem],
+            [11, UE.UIItem],
+            [12, UE.UIText]
+        ], this.BtnBindInfo = [
+            [0, this.eTt]
+        ]
+    }
+    OnStart() {
+        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+    }
+    SetClickCallback(e) {
+        this.NTt = e
+    }
+    Refresh(e) {
+        var i, t;
+        e && (i = 0 === (this.Data = e).GetCurrentState(), (t = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetAnniversaryEntranceById(e.GetSubId())) && this.SetTextureByPath(t.IconPath, this.GetTexture(3)), (t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(e.GetActivityId())) && this.GetText(12)?.ShowTextNew(t.Title), this.GetItem(6)?.SetUIActive(!1), this.Euo(i), this.GetItem(4)?.SetUIActive(!1), this.GetTexture(5)?.SetUIActive(!1), this.ChildUpdateStateInfo(), this.b9C())
+    }
+    b9C() {
+        0 === this.Data?.GetCurrentState() ? this.RefreshTimeText() : this.ChildUpdateTips()
+    }
+    RefreshTimeText() {
+        var e, i;
+        this.Data && ((i = this.Data.GetActivityData()) ? (i = i.BeginOpenTime, e = TimeUtil_1.TimeUtil.GetServerTime(), this.GetText(1)?.SetUIActive(e < i), e < i && (i = Math.max(i - e, 1), e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(i).CountDownText ?? "", i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Activity_Anniversary2 _Countdown"), this.GetText(1)?.SetText(StringUtils_1.StringUtils.Format(i, e)))) : this.GetText(1)?.SetUIActive(!1))
+    }
+    async PlayUnlockSequence() {
+        this.Euo(!0), await this.SequencePlayer?.PlaySequenceAsync("Unlock", new CustomPromise_1.CustomPromise), this.Euo(!1), this.Data && ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AnniversaryActivityFirstClick)?.Add(this.Data.GetActivityId())
+    }
+    Euo(e) {
+        this.GetItem(2)?.SetUIActive(e), this.GetItem(10)?.SetUIActive(e), this.GetItem(11)?.SetUIActive(!e), this.GetTexture(3)?.SetIsGray(e)
+    }
+    ChildUpdateStateInfo() {}
+    ChildUpdateTips() {}
+}
+exports.AnniversaryActivityEnterItem = AnniversaryActivityEnterItem;
+//# sourceMappingURL=AnniversaryActivityEnterItem.js.map

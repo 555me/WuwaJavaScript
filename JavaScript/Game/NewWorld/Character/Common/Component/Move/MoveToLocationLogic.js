@@ -39,7 +39,7 @@ class MoveToLocation {
         return this.nRi
     }
     Init(t) {
-        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.mBe = this.Jh.GetComponent(111), this.oRe = this.Jh.GetComponent(188), this.wDe = this.Hte.CreatureData.GetPbDataId()
+        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.mBe = this.Jh.GetComponent(113), this.oRe = this.Jh.GetComponent(190), this.wDe = this.Hte.CreatureData.GetPbDataId()
     }
     SetMoveToLocation(t) {
         return !!t && (this.ht(), this.uqn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "开始移动。", ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["EntityId", this.Hte.Entity.Id], ["Config", t], ["CollisionEnable", this.Hte.DisableCollisionHandle?.Empty]), !0)
@@ -81,7 +81,7 @@ class MoveToLocation {
         return t < 0 && (this.dqn(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "经过了目标位置", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["distance", this.nRi], ["dotProduct", t]), t < 0
     }
     yJo() {
-        var t, i = this.Jh.GetComponent(48);
+        var t, i = this.Jh.GetComponent(50);
         i && (t = this.hqn.MoveSpeed, this.hqn.IsFly ? (this.Hte?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[MoveToLocation.UpdateMoveStateAndSpeed]"

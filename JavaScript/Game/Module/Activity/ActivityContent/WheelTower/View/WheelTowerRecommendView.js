@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WheelTowerRecommendView = void 0;
 const UE = require("ue"),
+    Log_1 = require("../../../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase"),
@@ -13,9 +14,11 @@ class WheelTowerRecommendView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Ea_ = void 0, this.Grf = () => {
             var e = new WheelTowerRecommendTeam_1.WheelTowerRecommendTeam;
-            return e.OnApplyBtnClick = this.AlC, e
-        }, this.AlC = e => {
-            ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList = [...e.C5n], ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = e.$As[0], this.CloseMe()
+            return e.OnApplyBtnClick = this.w1C, e
+        }, this.w1C = o => {
+            ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList = [...o.C5n], ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = o.$As[0], o.E8C.forEach((e, r) => {
+                ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(o.C5n[r], e, "WheelTower")
+            }), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -30,7 +33,9 @@ class WheelTowerRecommendView extends UiViewBase_1.UiViewBase {
             r = ModelManager_1.ModelManager.WheelTowerModel.SelectedBossId,
             r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(r).RecommendId,
             e = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetLevelRecommendTeam(e, r);
-        this.GetText(1)?.SetUIActive(0 === e.length), await this.Ea_.RefreshByDataAsync(e)
+        this.GetText(1)?.SetUIActive(0 === e.length), await this.Ea_.RefreshByDataAsync(e), e.forEach(e => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRush刷新推荐", ["RoleId", e.C5n[0]], ["SkillBranchId", e.E8C[0]])
+        })
     }
 }
 exports.WheelTowerRecommendView = WheelTowerRecommendView;

@@ -48,13 +48,13 @@ class GameAudioController extends ControllerBase_1.ControllerBase {
         this.xin(e), this.$Tn(e), this.kWe(e), 10 < Math.abs(this.e5f - e.Z) && (this.e5f = e.Z, AudioSystem_1.AudioSystem.SetRtpcValue("player_z", e.Z))
     }
     static OnInit() {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, this.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeatherChange, this.dIe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInstanceChange, this.jUc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAggroAdd, this.zwa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAggroRemoved, this.Jwa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.pr1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateNotify, this.Fpi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterLevelPlayNotify, this.Hpi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, this.jpi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.OnTeleportStart), Net_1.Net.Register(28518, GameAudioController.UUn), this.bQc.Init(), this.xq1(), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, this.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeatherChange, this.dIe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInstanceChange, this.jUc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAggroAdd, this.zwa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAggroRemoved, this.Jwa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.pr1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateNotify, this.Fpi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterLevelPlayNotify, this.Hpi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, this.jpi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.OnTeleportStart), Net_1.Net.Register(29526, GameAudioController.UUn), this.bQc.Init(), this.xq1(), !0
     }
     static OnTick(e) {
         this.mie += e, this.mie > exports.CHECK_TIME_OUT_COOLDOWN_RECORD && (this.mie = 0, ModelManager_1.ModelManager.GameAudioModel?.CheckTimeOutCooldownRecords()), this.bQc.Update()
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, this.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeatherChange, this.dIe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange, this.jUc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAggroAdd, this.zwa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAggroRemoved, this.Jwa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, this.pr1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateNotify, this.Fpi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterLevelPlayNotify, this.Hpi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, this.jpi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.OnTeleportStart), Net_1.Net.UnRegister(28518), this.bQc.Clear(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, this.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeatherChange, this.dIe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange, this.jUc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAggroAdd, this.zwa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAggroRemoved, this.Jwa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, this.pr1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateNotify, this.Fpi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterLevelPlayNotify, this.Hpi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, this.jpi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.OnTeleportStart), Net_1.Net.UnRegister(29526), this.bQc.Clear(), !0
     }
     static zUn() {
         switch (ModelManager_1.ModelManager.WeatherModel?.GetCurrentWeatherType()) {
@@ -110,6 +110,7 @@ class GameAudioController extends ControllerBase_1.ControllerBase {
                     AudioSystem_1.AudioSystem.SetState("loading", "default");
                     break;
                 case 2:
+                case 3:
                     AudioSystem_1.AudioSystem.SetState("loading", "fade");
                     break;
                 case 4:
@@ -145,7 +146,7 @@ class GameAudioController extends ControllerBase_1.ControllerBase {
     }
     static GetAkComponent(e, t) {
         if (e.IsA(UE.TsBaseCharacter_C.StaticClass())) {
-            var o = e.CharacterActorComponent?.Entity?.GetComponent(54);
+            var o = e.CharacterActorComponent?.Entity?.GetComponent(56);
             if (o?.Valid) return o.GetAkComponent(t)
         }
         if (e.IsA(UE.TsUiSceneRoleActor_C.StaticClass())) {
@@ -258,7 +259,7 @@ class GameAudioController extends ControllerBase_1.ControllerBase {
     }
     static N21(e) {
         var t, o = e.CreatureData.GetAttributeComponent(),
-            i = e.Entity.GetComponent(218);
+            i = e.Entity.GetComponent(220);
         if (o.FightMusic) return this.B6l = o.FightMusic, this.k6l = o.FightMusic, o.FightMusic;
         let a = "";
         if (o.FightMusics && 0 < o.FightMusics.Element.length) {
@@ -355,9 +356,9 @@ exports.GameAudioController = GameAudioController, (_a = GameAudioController).HW
         _a.HUc.clear()
     }
 }, GameAudioController.Dq1 = new Map, GameAudioController._7_ = (e, t, o) => {
-    var i = e.GetComponent(310),
+    var i = e.GetComponent(312),
         a = e.EntityData?.GetActor(),
-        n = e.GetComponent(297)?.GetAkComponent();
+        n = e.GetComponent(299)?.GetAkComponent();
     a && i && n ? (t = i.GetMorphData(t)?.ModelId, (i = i.GetMorphData(o)?.ModelId) && _a.Dq1.has(i) && (o = _a.Dq1.get(i), AudioSystem_1.AudioSystem.PostEvent(o.ExitEvent, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MorphAudio] 发送旧状态的结束Event", ["EntityId", e.Id], ["OldModelId", i], ["ExitEvent", o.ExitEvent]), t && _a.Dq1.has(t) && (n = _a.Dq1.get(t), AudioSystem_1.AudioSystem.SetSwitch(n.SwitchName.Key, n.SwitchName.Value, a), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MorphAudio] 切换新状态Switch", ["EntityId", e.Id], ["ModelId", t], ["Key", n.SwitchName.Key], ["Value", n.SwitchName.Value])) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[MorphAudio] Actor或MorphComp无效", ["EntityId", e.Id])
 }, GameAudioController.oWe = new Set, GameAudioController.zwa = e => {
     for (const t of e) _a.lWe(t)

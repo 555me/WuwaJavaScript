@@ -5,16 +5,16 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 class DropCatchGameplayViewModel {
     constructor() {
-        this.Y$g = 0, this.IIn = 0, this.J$g = new Map, this.z$g = [], this.WEC = "", this.KEC = 0, this.QEC = 0
+        this.BWg = 0, this.IIn = 0, this.kWg = new Map, this.qWg = [], this.v3C = "", this.y3C = 0, this.S3C = 0
     }
     GetCurGameplayId() {
-        return this.Y$g
+        return this.BWg
     }
     SetCurGameplayId(t) {
-        this.Y$g = t, this.z$g.length = 0;
+        this.BWg = t, this.qWg.length = 0;
         t = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchGameplayById(t);
         if (t)
-            for (const e of t.RewardIds) this.z$g.push(ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchRewardById(e)?.Score ?? 0)
+            for (const e of t.RewardIds) this.qWg.push(ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchRewardById(e)?.Score ?? 0)
     }
     AddScore(t) {
         this.IIn += t
@@ -23,35 +23,35 @@ class DropCatchGameplayViewModel {
         return this.IIn
     }
     GetDropItemRecord() {
-        return this.J$g
+        return this.kWg
     }
     AddDropItemRecord(t) {
-        var e = this.J$g.get(t) ?? 0;
-        this.J$g.set(t, ++e)
+        var e = this.kWg.get(t) ?? 0;
+        this.kWg.set(t, ++e)
     }
     GetScoreLevels() {
-        return this.z$g
+        return this.qWg
     }
     GetGameplayTimeStamp() {
-        return this.WEC
+        return this.v3C
     }
     SetGameplayTimeStamp(t) {
-        this.WEC = t
+        this.v3C = t
     }
     AddSkillTimes() {
-        this.KEC++
+        this.y3C++
     }
     GetSkillTimes() {
-        return this.KEC
+        return this.y3C
     }
     AddAddTime(t) {
-        this.QEC += t
+        this.S3C += t
     }
     GetAddTime() {
-        return this.QEC
+        return this.S3C
     }
     Reset() {
-        this.IIn = 0, this.J$g.clear(), this.WEC = "", this.KEC = 0, this.QEC = 0
+        this.IIn = 0, this.kWg.clear(), this.v3C = "", this.y3C = 0, this.S3C = 0
     }
 }
 exports.DropCatchGameplayViewModel = DropCatchGameplayViewModel;

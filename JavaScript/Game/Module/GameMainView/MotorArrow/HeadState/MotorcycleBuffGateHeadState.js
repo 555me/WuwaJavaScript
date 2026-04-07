@@ -10,7 +10,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class MotorcycleBuffGateHeadState extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.P4g = void 0, this.UAe = void 0
+        super(...arguments), this.t5g = void 0, this.UAe = void 0
     }
     GetResourceId() {
         return "UiItem_WorldPosBuff2"
@@ -18,7 +18,7 @@ class MotorcycleBuffGateHeadState extends UiPanelBase_1.UiPanelBase {
     CreateHeadStateView(e, t) {
         var a = this.GetResourceId(),
             a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a);
-        this.CreateThenShowByPathAsync(a, e, !0), this.P4g = t
+        this.CreateThenShowByPathAsync(a, e, !0), this.t5g = t
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,7 +28,7 @@ class MotorcycleBuffGateHeadState extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e;
-        await super.OnBeforeStartAsync(), this.RefreshHeadStateRotation(), this.P4g && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.P4g.Desc[0], ...this.P4g.Desc[1]), e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateConfigById(this.P4g.BuffGateId), e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightQuality(e.Quality), this.SetTextureByPath(e.DoorBuffGateBg, this.GetTexture(0)), this.UAe) && this.LCg(this.UAe)
+        await super.OnBeforeStartAsync(), this.RefreshHeadStateRotation(), this.t5g && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.t5g.Desc[0], ...this.t5g.Desc[1]), e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateConfigById(this.t5g.BuffGateId), e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightQuality(e.Quality), this.SetTextureByPath(e.DoorBuffGateBg, this.GetTexture(0)), this.UAe) && this.LCg(this.UAe)
     }
     UpdateByHeadInfo(e) {
         this.LCg(e.Location)

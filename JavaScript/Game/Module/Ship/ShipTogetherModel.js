@@ -30,11 +30,11 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
             var t = e.SDs;
             e.Uof === Protocol_1.Aki.Protocol.Bof.Proto_ShareRideMode_MovieMotor && this.OnMovieRideSharingModeChangeForMotorcycle(t)
         }, this.IY1 = e => {
-            var t = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(218);
+            var t = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(220);
             this.Dnu(e), e ? t?.AddTag(-844934933) : t?.RemoveTag(-844934933)
         }, this.Bnu = () => {
             var e = Protocol_1.Aki.Protocol.xZ1.create();
-            Net_1.Net.Call(28613, e, () => {})
+            Net_1.Net.Call(17139, e, () => {})
         }, this.IsInMovieRideSharingMode = !1, this.R0f = !1, this.xMf = void 0, this.dZf = 0, this.mZf = 0, this.$Yf = void 0, this.vsf = .5, this.MotorSharingRideBlackScreenLoad = .5, this.MotorSharingRideBlackScreenQuit = .5, this.MotorSharingMovieCameraConfig = "", this.CheckCanOpenMotorcycleTogetherView = (e, t) => !!this.IsInMovieRideSharingMode, this.RequestMovieRideSharingModeChangeForMotorcycle = async (e, t) => {
             const i = this.$Yf;
             this.$Yf = (async () => {
@@ -83,21 +83,21 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
     }
     TY1(e) {
         var t = e?.PassengerEntity;
-        (t?.GetComponent(218))?.AddTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(255))?.AddTagForPassenger(t, 1, 1937468570)
+        (t?.GetComponent(220))?.AddTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(257))?.AddTagForPassenger(t, 1, 1937468570)
     }
     RY1(e) {
         var t = e?.PassengerEntity;
-        (t?.GetComponent(218))?.RemoveTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(255))?.RemoveTagForPassenger(t, 1, 1937468570)
+        (t?.GetComponent(220))?.RemoveTag(-1296410005), ((e?.VehicleEntity)?.GetComponent(257))?.RemoveTagForPassenger(t, 1, 1937468570)
     }
     bY1(e) {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView, this.IY1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnScreenShotDone, this.Bnu)
     }
     LY1(e) {
-        ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(218))?.RemoveTag(-844934933), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView, this.IY1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnScreenShotDone, this.Bnu), ModelManager_1.ModelManager.ShowerModel.ExitAndClear()
+        ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(220))?.RemoveTag(-844934933), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoBathSwitchFirstPlayerView, this.IY1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnScreenShotDone, this.Bnu), ModelManager_1.ModelManager.ShowerModel.ExitAndClear()
     }
     Dnu(e) {
         var t = Protocol_1.Aki.Protocol.AZ1.create();
-        t.BZ1 = e ? Protocol_1.Aki.Protocol.kZ1.j4n : Protocol_1.Aki.Protocol.kZ1.Proto_Third, Net_1.Net.Call(23578, t, () => {})
+        t.BZ1 = e ? Protocol_1.Aki.Protocol.kZ1.j4n : Protocol_1.Aki.Protocol.kZ1.Proto_Third, Net_1.Net.Call(20017, t, () => {})
     }
     CanEnterMotorcycleMovieRideSharingMode(e) {
         return !ModelManager_1.ModelManager.GameModeModel.IsMulti || (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorSharingRide_Tips03"), !1)
@@ -113,8 +113,8 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
     }
     SendMovieModeRideSharingRequest(t) {
         var e = Protocol_1.Aki.Protocol.Pof.create();
-        e.SDs = t, e.Uof = Protocol_1.Aki.Protocol.Bof.Proto_ShareRideMode_MovieMotor, Net_1.Net.Call(21865, e, e => {
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17042), this.PostMovieRideSharingModeChangeForMotorcycle(t, !1))
+        e.SDs = t, e.Uof = Protocol_1.Aki.Protocol.Bof.Proto_ShareRideMode_MovieMotor, Net_1.Net.Call(19601, e, e => {
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24270), this.PostMovieRideSharingModeChangeForMotorcycle(t, !1))
         })
     }
     async OnMovieRideSharingModeChangeForMotorcycle(e) {
@@ -137,7 +137,7 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
         var e = ModelManager_1.ModelManager.VehicleModel?.RideSharingInfoMap.values().next().value,
             t = e?.RoleId ?? 0,
             i = e?.RoleCreatureId ?? 0;
-        if (i && t) switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(243)?.VehicleType) {
+        if (i && t) switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(245)?.VehicleType) {
             case "Gongduola":
                 ModelManager_1.ModelManager.GameAudioModel.RegisterDriveAudioEvent(t, i);
                 break;
@@ -146,7 +146,7 @@ class ShipTogetherModel extends ModelBase_1.ModelBase {
         }
     }
     zbl() {
-        switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(243)?.VehicleType) {
+        switch (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(245)?.VehicleType) {
             case "Gongduola":
                 ModelManager_1.ModelManager.GameAudioModel.RemoveDriveAudioEvent();
                 break;

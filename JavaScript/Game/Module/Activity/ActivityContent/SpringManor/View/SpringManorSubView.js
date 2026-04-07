@@ -71,7 +71,7 @@ class SpringManorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     nOe() {
         let e = "";
         var i = this.ActivityBaseData.GetPreGuideQuestFinishState();
-        e = i ? "Spring26_Entrance_Button" : "JumpToQuestText", this.xKt?.SetBtnText(e), this.u6g()
+        e = i ? "Spring26_Entrance_Button" : "JumpToQuestText", this.xKt?.SetBtnText(e), this.O8g()
     }
     upg() {
         var e, i, t, r = this.ActivityBaseData?.IsUnLock() ?? !1;
@@ -80,7 +80,7 @@ class SpringManorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     DOg(e, i, t) {
         this.GetArtText(4)?.SetText(e.toString()), this.GetText(3)?.SetText(i.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Spring26_Atmosphere_TargetProgress", t.toString())
     }
-    u6g() {
+    O8g() {
         this.ActivityBaseData?.IsUnLock() && this.xKt?.SetFunctionRedDotVisible(this.ActivityBaseData?.HasActivityRedDot() ?? !1)
     }
     jqe() {

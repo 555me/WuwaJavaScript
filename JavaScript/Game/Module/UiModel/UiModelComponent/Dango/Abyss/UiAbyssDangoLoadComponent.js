@@ -17,7 +17,7 @@ let UiAbyssDangoLoadComponent = class UiAbyssDangoLoadComponent extends UiModelL
         super(...arguments), this.Rpc = void 0
     }
     OnInit() {
-        super.OnInit(), this.Rpc = this.Owner.CheckGetComponent(27)
+        super.OnInit(), this.Rpc = this.Owner.CheckGetComponent(28)
     }
     OnEnd() {
         super.OnEnd(), this.Rpc = void 0
@@ -26,5 +26,5 @@ let UiAbyssDangoLoadComponent = class UiAbyssDangoLoadComponent extends UiModelL
         this.Rpc.DangoId = e, this.UiModelDataComponent.ModelConfigId = o, this.LoadFinishCallBack = n, this.LoadModel(t, void 0, 1)
     }
 };
-UiAbyssDangoLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(30)], UiAbyssDangoLoadComponent), exports.UiAbyssDangoLoadComponent = UiAbyssDangoLoadComponent;
+UiAbyssDangoLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(31)], UiAbyssDangoLoadComponent), exports.UiAbyssDangoLoadComponent = UiAbyssDangoLoadComponent;
 //# sourceMappingURL=UiAbyssDangoLoadComponent.js.map

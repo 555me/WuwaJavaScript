@@ -21,10 +21,10 @@ class TutorialController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(24856, this.PRo)
+        Net_1.Net.Register(26348, this.PRo)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24856)
+        Net_1.Net.UnRegister(26348)
     }
     static OpenExclusiveTutorial(e) {
         e = {
@@ -43,7 +43,7 @@ class TutorialController extends UiControllerBase_1.UiControllerBase {
     }
     static GmUnlockOneTutorial(e) {
         var r = Protocol_1.Aki.Protocol.E0s.create();
-        r.s5n = e, Net_1.Net.Call(21365, r, e => {
+        r.s5n = e, Net_1.Net.Call(18049, r, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && ModelManager_1.ModelManager.TutorialModel.UpdateUnlockTutorials(e.aOs)
         })
     }
@@ -54,7 +54,7 @@ class TutorialController extends UiControllerBase_1.UiControllerBase {
     }
     static xRo(e) {
         var r;
-        ConfigManager_1.ConfigManager.TutorialConfig.HasUnlockReward(e) && ((r = Protocol_1.Aki.Protocol.E0s.create()).s5n = e, Net_1.Net.Call(17483, r, e => {
+        ConfigManager_1.ConfigManager.TutorialConfig.HasUnlockReward(e) && ((r = Protocol_1.Aki.Protocol.E0s.create()).s5n = e, Net_1.Net.Call(24682, r, e => {
             if (e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                 var r = Number(Object.keys(e._vs)[0]),
                     t = e._vs[r],
@@ -77,7 +77,7 @@ class TutorialController extends UiControllerBase_1.UiControllerBase {
         const t = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorial(e);
         var o = t?.CopiedFrom || e;
         const a = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorial(o);
-        t?.PageId?.length !== a?.PageId?.length || t?.PageId?.some((e, r) => e !== a?.PageId[r]) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Tutorial", 74, "复制图文引导和源图文引导内容不一致", ["Id", e]), r(!1)) : ModelManager_1.ModelManager.TutorialModel.GetSavedDataById(o) && !t?.DefaultUnlock ? r(!0) : ((e = Protocol_1.Aki.Protocol.E0s.create()).s5n = o, Net_1.Net.Call(21365, e, e => {
+        t?.PageId?.length !== a?.PageId?.length || t?.PageId?.some((e, r) => e !== a?.PageId[r]) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Tutorial", 74, "复制图文引导和源图文引导内容不一致", ["Id", e]), r(!1)) : ModelManager_1.ModelManager.TutorialModel.GetSavedDataById(o) && !t?.DefaultUnlock ? r(!0) : ((e = Protocol_1.Aki.Protocol.E0s.create()).s5n = o, Net_1.Net.Call(18049, e, e => {
             !e || e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? r(!1) : (t?.DefaultUnlock || ModelManager_1.ModelManager.TutorialModel.UpdateUnlockTutorials(e.aOs), r(!0))
         }))
     }
@@ -87,7 +87,7 @@ class TutorialController extends UiControllerBase_1.UiControllerBase {
 }, TutorialController.Q5e = () => {
     ModelManager_1.ModelManager.TutorialModel.InitDefaultUnlockTutorials();
     var e = Protocol_1.Aki.Protocol.p0s.create();
-    Net_1.Net.Call(19307, e, e => {
+    Net_1.Net.Call(19531, e, e => {
         e && (ModelManager_1.ModelManager.TutorialModel.InitUnlockTutorials(e.sOs), (e = ModelManager_1.ModelManager.TutorialModel.GetUnlockedTutorialDataByType(TutorialDefine_1.ETutorialType.All))?.length && ModelManager_1.ModelManager.TutorialModel.InvokeTutorialRedDot(e[0].SavedData), ModelManager_1.ModelManager.TutorialModel.InitTutorialTotalData())
     })
 }, TutorialController.iVe = e => !(!ModelManager_1.ModelManager.FunctionModel.IsOpen(10022) || UiManager_1.UiManager.IsViewOpen("GuideTutorialTipsView") && !UiManager_1.UiManager.IsViewOpen("FunctionView") && !ModelManager_1.ModelManager.GuideModel.HaveCurrentTutorial()), TutorialController.OpenTutorialView = () => {

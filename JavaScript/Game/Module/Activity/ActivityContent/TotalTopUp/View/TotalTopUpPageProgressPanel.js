@@ -7,7 +7,7 @@ const UE = require("ue"),
     TotalTopUpPageGetScoreBtnItem_1 = require("./TotalTopUpPageGetScoreBtnItem");
 class TotalTopUpPageProgressPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.dBg = void 0, this.pkg = void 0
+        super(...arguments), this.mBg = void 0, this.vkg = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,13 +22,13 @@ class TotalTopUpPageProgressPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         var e = [],
             t = this.GetItem(3),
-            t = (this.pkg = new TotalTopUpPageGetScoreBtnItem_1.TotalTopUpPageGetScoreBtnItem, this.pkg.CreateByActorAsync(t.GetOwner()));
-        e.push(t), await Promise.all(e), this.pkg.OnClickCallback = () => {
-            this.dBg?.GotoStore()
-        }, this.pkg.SetUiActive(!0)
+            t = (this.vkg = new TotalTopUpPageGetScoreBtnItem_1.TotalTopUpPageGetScoreBtnItem, this.vkg.CreateByActorAsync(t.GetOwner()));
+        e.push(t), await Promise.all(e), this.vkg.OnClickCallback = () => {
+            this.mBg?.GotoStore()
+        }, this.vkg.SetUiActive(!0)
     }
     Refresh(e) {
-        this.dBg = e, this.GetText(0)?.SetText("" + e.CurrentScore);
+        this.mBg = e, this.GetText(0)?.SetText("" + e.CurrentScore);
         this.GetText(1)?.SetText("" + e.NextScore);
         var t = this.GetSprite(2),
             s = e.ProgressPercent,

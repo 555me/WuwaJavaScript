@@ -23,83 +23,83 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static CheckPlayerGameplayTag(t, e) {
         var a = Global_1.Global.BaseCharacter;
-        return !!a && !!(a = a.CharacterActorComponent.Entity.GetComponent(218)) && a.HasTag(e?.TagId)
+        return !!a && !!(a = a.CharacterActorComponent.Entity.GetComponent(220)) && a.HasTag(e?.TagId)
     }
     static RestartBehaviorTree(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 52);
         t && t.RestartBehaviorTree()
     }
     static SetAiEnabled(t, e, a) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 52);
         t && (a = "EcologicalBridge_" + a, e ? t.EnableAi(a) : t.DisableAi(a))
     }
     static NeedCheckPlayerImpact(t) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 52);
         return !!t && !!(t = t.TsAiController.AiController.NpcDecision) && t.CheckPlayerImpact
     }
     static NeedCheckPlayerAttack(t) {
         return TsAiBlueprintFunctionLibrary.NeedCheckPlayerAttackNoBlueprint(t)
     }
     static NeedCheckPlayerAttackNoBlueprint(t) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 52);
         return !!t && !!(t = t.TsAiController.AiController.NpcDecision) && t.CheckPlayerAttack
     }
     static UpdateInteractionComponent(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 129);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 131);
         t && t.ForceUpdate()
     }
     static OnPlayerAttack(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         t && t.OnPlayerAttack()
     }
     static OnPlayerImpact(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         t && t.OnPlayerImpact()
     }
     static OnPlayerAttackBegin(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         t && t.OnPlayerAttackBegin()
     }
     static OnPlayerImpactBegin(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         t && t.OnPlayerImpactBegin()
     }
     static OnPlayerAttackEnd(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         t && t.OnPlayerAttackEnd()
     }
     static OnPlayerImpactEnd(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         t && t.OnPlayerImpactEnd()
     }
     static UpdateNpcPerformData(t, e, a, r, i) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         t && ((0, puerts_1.$set)(e, t.IsBeingAttacked), (0, puerts_1.$set)(a, t.IsBeingImpacted), (0, puerts_1.$set)(r, t.CollisionDirection), (0, puerts_1.$set)(i, t.CollisionStrength))
     }
     static UpdateNpcStateData(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         t && (0, puerts_1.$set)(e, t.CurAnimState)
     }
     static GetAndResetNoTransitionSwitch(t) {
-        var e, t = EntitySystem_1.EntitySystem.GetComponent(t, 199);
+        var e, t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
         return !!t && (e = t.IsNoTransitionSwitch, t.IsNoTransitionSwitch = !1, e)
     }
     static IsAiDriver(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 52);
         return !!t && t.IsAiDriver
     }
     static GetRoleActor(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 61)?.GetRoleActor()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 63)?.GetRoleActor()
     }
     static SetFollowData(t, e, a) {}
     static GetFollowActor(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 61)?.GetAttributeSharerActors()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 63)?.GetAttributeSharerActors()
     }
     static Reset(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 61)?.Reset(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 63)?.Reset(e)
     }
     static GetToRoleDistance(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 61)?.GetToRoleDistance()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 63)?.GetToRoleDistance()
     }
     static GetSummonType(t) {
         return 0

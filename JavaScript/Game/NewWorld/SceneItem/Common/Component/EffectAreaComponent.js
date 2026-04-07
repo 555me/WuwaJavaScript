@@ -30,5 +30,5 @@ let EffectAreaComponent = class EffectAreaComponent extends EntityComponent_1.En
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.eln), this.Zhn && this.eln(!1), !0
     }
 };
-EffectAreaComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(234)], EffectAreaComponent), exports.EffectAreaComponent = EffectAreaComponent;
+EffectAreaComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(236)], EffectAreaComponent), exports.EffectAreaComponent = EffectAreaComponent;
 //# sourceMappingURL=EffectAreaComponent.js.map

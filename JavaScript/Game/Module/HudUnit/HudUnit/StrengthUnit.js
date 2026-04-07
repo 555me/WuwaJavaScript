@@ -31,7 +31,7 @@ const UE = require("ue"),
     FIRST_PERSON_OFFSETX = 600;
 class StrengthUnit extends HudUnitBase_1.HudUnitBase {
     constructor() {
-        super(...arguments), this.jma = new Vector2D_1.Vector2D, this.Wst = void 0, this.n$t = void 0, this.Rii = 0, this.Uii = 0, this.Aii = 0, this.Pii = 0, this.x5e = [], this.NRl = new Map, this.FRl = !1, this.UMg = !0, this.VRl = [0, 0], this.fHg = !1, this.HRl = t => {
+        super(...arguments), this.jma = new Vector2D_1.Vector2D, this.Wst = void 0, this.n$t = void 0, this.Rii = 0, this.Uii = 0, this.Aii = 0, this.Pii = 0, this.x5e = [], this.NRl = new Map, this.FRl = !1, this.UMg = !0, this.VRl = [0, 0], this.HHg = !1, this.HRl = t => {
             this.jRl()
         }
     }
@@ -95,7 +95,7 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase {
         }
     }
     SetFirstPersonState(t) {
-        this.fHg = t
+        this.HHg = t
     }
     Tick(t) {
         this.WRl(t);
@@ -103,7 +103,7 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase {
     }
     WRl(t) {
         var i, e;
-        this.GetActive() && (this.fHg ? this.SetAnchorOffset(FIRST_PERSON_OFFSETX, 0) : this.n$t && this.n$t.Actor?.IsValid() && (i = this.n$t.ActorLocation, HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i, this.jma)) && (i = this.jma.X, e = this.jma.Y, Math.abs(i - this.Rii) > MAX_POS_OFFSET || Math.abs(e - this.Uii) > MAX_POS_OFFSET ? (this.Rii = i, this.Uii = e, this.SetAnchorOffset(this.Rii, this.Uii)) : (this.Aii = this.jii(t, i, this.Rii, this.Aii), this.Pii = this.jii(t, e, this.Uii, this.Pii), i = this.Aii * t, e = this.Pii * t, i < MIN_DELTA_OFFSET && i > -MIN_DELTA_OFFSET && e < MIN_DELTA_OFFSET && e > -MIN_DELTA_OFFSET || (this.Rii += i, this.Uii += e, this.SetAnchorOffset(this.Rii, this.Uii)))))
+        this.GetActive() && (this.HHg ? this.SetAnchorOffset(FIRST_PERSON_OFFSETX, 0) : this.n$t && this.n$t.Actor?.IsValid() && (i = this.n$t.ActorLocation, HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i, this.jma)) && (i = this.jma.X, e = this.jma.Y, Math.abs(i - this.Rii) > MAX_POS_OFFSET || Math.abs(e - this.Uii) > MAX_POS_OFFSET ? (this.Rii = i, this.Uii = e, this.SetAnchorOffset(this.Rii, this.Uii)) : (this.Aii = this.jii(t, i, this.Rii, this.Aii), this.Pii = this.jii(t, e, this.Uii, this.Pii), i = this.Aii * t, e = this.Pii * t, i < MIN_DELTA_OFFSET && i > -MIN_DELTA_OFFSET && e < MIN_DELTA_OFFSET && e > -MIN_DELTA_OFFSET || (this.Rii += i, this.Uii += e, this.SetAnchorOffset(this.Rii, this.Uii)))))
     }
     jii(t, i, e, s) {
         let h = i - e,

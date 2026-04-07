@@ -7,13 +7,13 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
 class ItemModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.LastCloseTimeStamp = 0, this.XCi = new Array, this.foh = new Array, this.$Ci = []
+        super(...arguments), this.LastCloseTimeStamp = 0, this.XCi = new Array, this.foh = new Array, this.nVC = new Array, this.$Ci = []
     }
     OnInit() {
-        return this.LastCloseTimeStamp = 0, this.foh = [], !0
+        return this.LastCloseTimeStamp = 0, this.foh = [], this.nVC = [], !0
     }
     OnClear() {
-        return this.XCi.length = 0, this.$Ci.length = 0, !(this.foh.length = 0)
+        return this.XCi.length = 0, this.$Ci.length = 0, this.foh.length = 0, !(this.nVC.length = 0)
     }
     LoadGetItemConfigIdList() {
         this.$Ci = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GetItemConfigListSaveKey) ?? []
@@ -44,6 +44,15 @@ class ItemModel extends ModelBase_1.ModelBase {
     }
     ShiftWaitPhantomList() {
         return this.foh.shift()
+    }
+    IsWaitVillageInfrTreeListEmpty() {
+        return 0 === this.nVC.length
+    }
+    PushWaitVillageInfrTree(t) {
+        this.nVC.push(t)
+    }
+    ShiftWaitVillageInfrTree() {
+        return this.nVC.shift()
     }
     GmClearWaitItemList() {
         this.XCi = []

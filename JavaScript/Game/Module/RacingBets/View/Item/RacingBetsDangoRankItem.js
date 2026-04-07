@@ -13,7 +13,7 @@ const UE = require("ue"),
     RacingBetsDefine_1 = require("../../RacingBetsDefine");
 class RacingBetsDangoRankItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.UiLevelSequence = void 0, this.fT1 = void 0, this.gT1 = 0, this.LerpTime = RacingBetsDefine_1.RACING_BETS_DANGO_RANK_ITEM_LERP_INTERVAL, this.CT1 = 0, this.pT1 = 0, this.vT1 = 0, this.yT1 = void 0, this.TDe = void 0, this.ST1 = void 0, this.J_ = i => {
+        super(...arguments), this.UiLevelSequence = void 0, this.fT1 = void 0, this.gT1 = 0, this.LerpTime = RacingBetsDefine_1.RACING_BETS_DANGO_RANK_ITEM_LERP_INTERVAL, this.CT1 = 0, this.pT1 = 0, this.vT1 = 0, this.yT1 = void 0, this.TDe = void 0, this.ST1 = void 0, this.NeedRank = !0, this.J_ = i => {
             this.CT1 += i;
             var i = this.LerpTime / Time_1.Time.TimeDilation;
             this.CT1 >= i ? (this.RootItem.SetAnchorOffsetY(this.vT1), this.MT1(), this.ReleaseHandle()) : (i = this.ST1.GetFloatValue(this.CT1 / i) * (this.vT1 - this.pT1) + this.pT1, this.RootItem.SetAnchorOffsetY(i))
@@ -32,7 +32,7 @@ class RacingBetsDangoRankItem extends UiPanelBase_1.UiPanelBase {
         this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiLevelSequence)
     }
     Init(i, e, s) {
-        this.fT1 = i, this.ST1 = e, this.gT1 = s, this.GetText(0).SetText(i.Rank.toString());
+        this.fT1 = i, this.ST1 = e, this.gT1 = s, this.GetText(0).SetUIActive(this.NeedRank), this.GetText(0).SetText(i.Rank.toString());
         e = DangoManager_1.DangoManager.GetDangoData(i.DangoId), this.GetText(2).ShowTextNew(e.NameKey), this.RootItem.SetAnchorOffsetY(this.ET1(i.Rank)), this.SetTextureShowUntilLoaded(e.DangoConfig.IconSmall, this.GetTexture(1)), s = i.GetDiceConfig(), this.SetTextureShowUntilLoaded(s.RollDiceBackgroundIcon, this.GetTexture(3)), e = ModelManager_1.ModelManager.RacingBetsModel.IsDungeonBettingDango(i.DangoId);
         this.GetItem(4).SetUIActive(e)
     }

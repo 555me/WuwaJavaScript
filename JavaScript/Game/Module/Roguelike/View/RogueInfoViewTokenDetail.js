@@ -101,19 +101,23 @@ class RogueInfoViewTokenDetailGrid extends LoopScrollMediumItemGrid_1.LoopScroll
     }
     OnRefresh(e, t, i) {
         var o = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueBuffConfig(e.ConfigId),
-            o = {
-                Type: 4,
-                Data: e,
-                IconPath: o.BuffIcon,
-                QualityId: o.Quality,
-                QualityType: "MediumItemGridQualitySpritePath",
-                IsDisable: e.IsSell
-            },
-            o = (this.Apply(o), this.SetSelected(t), t && this.OnSelected(!0), this.RefreshComponent(RogueInfoViewTokenElement, !0, e)),
-            o = (this.SetComponentVisible(o, 0 !== e.OriginalPrice), this.RefreshComponent(RogueInfoViewShopDiscount, !0, e)),
-            n = (this.SetComponentVisible(o, 0 !== e.OriginalPrice), this.RefreshComponent(RogueInfoViewTokenDetailGridBottom, !0, e)),
-            n = (this.SetComponentVisible(n, 0 === e.OriginalPrice), this.RefreshComponent(RogueInfoViewShopDiscountTag, !0, e));
-        this.SetComponentVisible(n, e.IsDiscounted()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roguelike", 34, "肉鸽商店刷新数据 格子", ["isSelected", t], ["gridIndex", i], ["discountComponent", void 0 !== o], ["isDiscounted", e.IsDiscounted()])
+            n = ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e.ShopItemCoinId) ?? 0;
+        let s = void 0;
+        0 !== e.OriginalPrice && (n = {
+            CurPrice: e.CurrentPrice,
+            OriginalPrice: e.OriginalPrice,
+            CurrencyNotEnough: n < e.CurrentPrice
+        }, s = n);
+        n = {
+            Type: 4,
+            Data: e,
+            IconPath: o.BuffIcon,
+            QualityId: o.Quality,
+            QualityType: "MediumItemGridQualitySpritePath",
+            IsRogueFinish: e.IsSell,
+            ItemPrice: s
+        }, this.Apply(n), this.SetSelected(t), t && this.OnSelected(!0), o = this.RefreshComponent(RogueInfoViewTokenElement, !0, e), this.SetComponentVisible(o, 0 !== e.OriginalPrice), n = this.RefreshComponent(RogueInfoViewTokenDetailGridBottom, !0, e), this.SetComponentVisible(n, 0 === e.OriginalPrice), o = this.RefreshComponent(RogueInfoViewShopDiscountTag, !0, e);
+        this.SetComponentVisible(o, e.IsDiscounted()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roguelike", 34, "肉鸽商店刷新数据 格子", ["isSelected", t], ["gridIndex", i], ["Discount", s], ["isDiscounted", e.IsDiscounted()])
     }
     OnSelected(e) {
         this.IsSelected || (this.SetSelected(!0, e), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeInfoSelectedToken, this.Data, this.GridIndex))
@@ -125,7 +129,10 @@ class RogueInfoViewTokenDetailGrid extends LoopScrollMediumItemGrid_1.LoopScroll
 exports.RogueInfoViewTokenDetailGrid = RogueInfoViewTokenDetailGrid;
 class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LoopScrollView = void 0, this.DetailItem = void 0, this.UiViewSequence = void 0, this.Oho = () => {
+        super(...arguments), this.LoopScrollView = void 0, this.DetailItem = void 0, this.UiViewSequence = void 0, this._ZC = (e, t) => {
+            e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueBuffConfig(e.ConfigId)?.Quality, t = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueBuffConfig(t.ConfigId)?.Quality;
+            return void 0 === e || void 0 === t ? 0 : t - e
+        }, this.Oho = () => {
             return new RogueInfoViewTokenDetailGrid
         }
     }
@@ -142,10 +149,7 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         this.DetailItem = new CommonSelectItem_1.CommonSelectItem, await this.DetailItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.Oho);
         var e = ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.BuffEntryList;
-        e.sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueBuffConfig(e.ConfigId)?.Quality, t = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueBuffConfig(t.ConfigId)?.Quality;
-            return void 0 === e || void 0 === t ? 0 : t - e
-        }), await this.LoopScrollView.RefreshByDataAsync(e)
+        e.sort(this._ZC), await this.LoopScrollView.RefreshByDataAsync(e)
     }
     OnStart() {
         this.DetailItem.SetActive(!1)
@@ -154,7 +158,7 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
         this.LoopScrollView.SelectGridProxy(0, !0)
     }
     Update(e) {
-        this.LoopScrollView?.ReloadData(e)
+        this.LoopScrollView?.ReloadData(e.sort(this._ZC))
     }
     OnSelected(e, t) {
         var i = this.LoopScrollView.GetSelectedGridIndex();

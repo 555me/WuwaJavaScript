@@ -39,7 +39,7 @@ class InstanceDungeonData {
 exports.InstanceDungeonData = InstanceDungeonData;
 class InstanceDetectionDynamicData {
     constructor() {
-        this.IsSelect = !1, this.IsOnlyOneGrid = !1, this.IsShow = !0, this.InstanceSeriesTitle = 0, this.InstanceGirdId = 0
+        this.IsSelect = !1, this.IsOnlyOneGrid = !1, this.IsShow = !0, this.InstanceSeriesTitle = 0, this.InstanceGirdId = 0, this.ExtraType = 0, this.ExtraText = ""
     }
 }
 exports.InstanceDetectionDynamicData = InstanceDetectionDynamicData, exports.INSTANCE_LOCK = "ADADAD", exports.instanceLockColor = UE.Color.FromHex(exports.INSTANCE_LOCK);

@@ -8,7 +8,7 @@ const EntitySystem_1 = require("../../../Core/Entity/EntitySystem"),
 class LevelEventSendGameplayEventToPlayer extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, t) {
         var l = Global_1.Global.BaseCharacter;
-        l && ((l = l.CharacterActorComponent.Entity.GetComponent(18)) && e.Tag && l.SendGameplayEventToActor(e.Tag), e.Both) && 1 === t.Type && (l = EntitySystem_1.EntitySystem.Get(t.EntityId))?.Valid && (t = l.GetComponent(18))?.Valid && t.SendGameplayEventToActor(e.Tag)
+        l && ((l = l.CharacterActorComponent.Entity.GetComponent(20)) && e.Tag && l.SendGameplayEventToActor(e.Tag), e.Both) && 1 === t.Type && (l = EntitySystem_1.EntitySystem.Get(t.EntityId))?.Valid && (t = l.GetComponent(20))?.Valid && t.SendGameplayEventToActor(e.Tag)
     }
 }
 exports.LevelEventSendGameplayEventToPlayer = LevelEventSendGameplayEventToPlayer;

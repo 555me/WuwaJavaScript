@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ActivityLongShanController = void 0;
 const LongShanActivityConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/LongShanActivityConfigByActivityId"),
     LongShanStageById_1 = require("../../../../../Core/Define/ConfigQuery/LongShanStageById"),
+    LongShanTaskById_1 = require("../../../../../Core/Define/ConfigQuery/LongShanTaskById"),
     LongShanUiConfigById_1 = require("../../../../../Core/Define/ConfigQuery/LongShanUiConfigById"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     Net_1 = require("../../../../../Core/Net/Net"),
@@ -89,13 +90,13 @@ class ActivityLongShanController extends ActivityControllerBase_1.ActivityContro
         }
     }
     OnInit() {
-        return ActivityLongShanController.DOe = [], !0
+        return !0
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(25023, this.TOe)
+        Net_1.Net.Register(26443, this.TOe)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(25023)
+        Net_1.Net.UnRegister(26443)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, ActivityLongShanController.qdi)
@@ -114,19 +115,28 @@ class ActivityLongShanController extends ActivityControllerBase_1.ActivityContro
         e = LongShanStageById_1.configLongShanStageById.GetConfig(e), e = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e.OpenConditionId);
         ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, new LguiUtil_1.TableTextArgNew(e))
     }
-    static TakeTaskReward(i) {
-        var e;
-        this.DOe.includes(i) || (this.DOe.push(i), (e = Protocol_1.Aki.Protocol.Igs.create()).B6n = [i], Net_1.Net.Call(26421, e, e => {
-            e && this.DOe.splice(this.DOe.indexOf(i), 1)
-        }))
+    static TakeTaskReward(e) {
+        var i = LongShanTaskById_1.configLongShanTaskById.GetConfig(e).StageId;
+        let t = [];
+        for (const r of ActivityLongShanController.wja()) {
+            var n = r.GetFinishedAndUnclaimedTasksByStageId(i);
+            if (0 < n.length) {
+                t = n;
+                break
+            }
+        }
+        e = Protocol_1.Aki.Protocol.Igs.create();
+        e.B6n = t, Net_1.Net.Call(16824, e, e => {
+            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 27578)
+        })
     }
     static RequestScoreReward(i, e) {
         var t = Protocol_1.Aki.Protocol.rK1.create();
-        t.w6n = i, t.BVn = e, Net_1.Net.Call(28710, t, e => {
-            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 23436) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(i).UpdateScoreRewardStatus(e.nK1))
+        t.w6n = i, t.BVn = e, Net_1.Net.Call(18488, t, e => {
+            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 23065) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(i).UpdateScoreRewardStatus(e.nK1))
         })
     }
-}(exports.ActivityLongShanController = ActivityLongShanController).DOe = [], ActivityLongShanController.qdi = (e, i) => {
+}(exports.ActivityLongShanController = ActivityLongShanController).qdi = (e, i) => {
     var t = ActivityLongShanController.wja();
     if (0 !== t.length)
         for (const n of t) n.ScoreItemId === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, n.Id)

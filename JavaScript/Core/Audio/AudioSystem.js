@@ -113,9 +113,8 @@ class AudioSystem {
         }
     }
     static GetSourcePlayPosition(t) {
-        var e, t = this._8.get(t);
-        if (t) return -1 === (e = UE.KuroAudioStatics.GetSourcePlayPosition(t)) && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t], ["position", e]), -1 === e ? void 0 : e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t])
+        var t = this._8.get(t);
+        return !t || -1 === (t = UE.KuroAudioStatics.GetSourcePlayPosition(t)) ? void 0 : t
     }
     static SetSwitch(t, e, o) {
         this.h8.Enqueue(() => {

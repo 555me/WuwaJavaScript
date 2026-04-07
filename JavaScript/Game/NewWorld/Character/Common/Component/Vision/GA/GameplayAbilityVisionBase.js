@@ -55,28 +55,28 @@ class GameplayAbilityVisionBase {
         return this.Entity.GetComponent(3)
     }
     get AttributeComponent() {
-        return this.Entity.GetComponent(184)
+        return this.Entity.GetComponent(186)
     }
     get GameplayTagComponent() {
-        return this.Entity.GetComponent(218)
+        return this.Entity.GetComponent(220)
     }
     get SkillComponent() {
-        return this.Entity.GetComponent(43)
+        return this.Entity.GetComponent(45)
     }
     get BuffComponent() {
-        return this.Entity.GetComponent(185)
+        return this.Entity.GetComponent(187)
     }
     get MoveComponent() {
-        return this.Entity.GetComponent(189)
+        return this.Entity.GetComponent(191)
     }
     get AudioComponent() {
-        return this.Entity.GetComponent(54)
+        return this.Entity.GetComponent(56)
     }
     get TeamComponent() {
-        return this.Entity.GetComponent(101)
+        return this.Entity.GetComponent(103)
     }
     get CueComponent() {
-        return this.Entity.GetComponent(21)
+        return this.Entity.GetComponent(23)
     }
 }
 exports.GameplayAbilityVisionBase = GameplayAbilityVisionBase;

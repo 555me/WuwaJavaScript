@@ -11,12 +11,12 @@ class ServerStorageList extends ServerStorageContainerEntry_1.ServerStorageConta
     }
     Serialize(e) {
         var r;
-        e.JHg ? ((r = this.GetContainer()).length = 0, r.push(...e.JHg.R5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageList Serialize error, Proto_ListData is null", ["key", this.Key], ["info", e])
+        e.Pjg ? ((r = this.GetContainer()).length = 0, r.push(...e.Pjg.R5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageList Serialize error, Proto_ListData is null", ["key", this.Key], ["info", e])
     }
     Deserialize() {
         var e = this.GetContainer(),
             r = ServerStorageUtil_1.ServerStorageUtil.CreateDefaultStorageInfo(this.Key);
-        return r.JHg = {
+        return r.Pjg = {
             R5n: e
         }, r
     }

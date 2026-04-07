@@ -81,6 +81,9 @@ class CommonConfig extends ConfigBase_1.ConfigBase {
     GetKoShopRuleUrl() {
         return CommonParamById_1.configCommonParamById.GetStringConfig("KoShopRuleUrl")
     }
+    GetJaShopRuleUrl() {
+        return CommonParamById_1.configCommonParamById.GetStringConfig("JaShopRuleUrl")
+    }
     GetReviewCd() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("ReviewCd")
     }

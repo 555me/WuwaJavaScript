@@ -49,32 +49,32 @@ class EncirclePlayMapItemView extends UiPanelBase_1.UiPanelBase {
             l = this.E9,
             n = ConfigManager_1.ConfigManager.ActivityEncircleConfig?.GetMapItemType(e);
         e = (this.E9 = n) === EncircleHexType_1.EncircleHexType.Plain, this.GetExtendToggle(0)?.SetToggleState(e ? 0 : 2), e = () => {
-            this.B6g();
-            var e, i, t = this.ZKg(n, l);
-            this.eQg(n, l), this.tQg(n, l), this.iQg(n, l), n === EncircleHexType_1.EncircleHexType.LimitWall && r ? (e = EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentRound(), i = EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetLimitWallByPosKey(r).LimitRound, i = this.k6g(i - e), this.UTt(i)) : t || this.UTt(s)
+            this.aVg();
+            var e, i, t = this.OQg(n, l);
+            this.GQg(n, l), this.FQg(n, l), this.NQg(n, l), n === EncircleHexType_1.EncircleHexType.LimitWall && r ? (e = EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentRound(), i = EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetLimitWallByPosKey(r).LimitRound, i = this.hVg(i - e), this.UTt(i)) : t || this.UTt(s)
         };
         n === EncircleHexType_1.EncircleHexType.Monster && l === EncircleHexType_1.EncircleHexType.Trap ? TimerSystem_1.GameplayTimerSystem.Delay(e, 500) : e()
     }
-    ZKg(e, i) {
+    OQg(e, i) {
         let t = !1;
         return e === EncircleHexType_1.EncircleHexType.Plain && i === EncircleHexType_1.EncircleHexType.LimitWall && (this.GetSprite(3)?.SetAlpha(0), this.GetItem(3)?.SetUIActive(!0), this._Vf.PlayLevelSequenceByName("Ice"), t = !0), t
     }
-    eQg(e, i) {
+    GQg(e, i) {
         e === EncircleHexType_1.EncircleHexType.Wall && (this.GetItem(3)?.SetUIActive(!0), this._Vf.PlayLevelSequenceByName("Start"))
     }
-    tQg(e, i) {
+    FQg(e, i) {
         e === EncircleHexType_1.EncircleHexType.Trap && this.GetItem(3)?.SetUIActive(!0)
     }
-    iQg(e, i) {
+    NQg(e, i) {
         e === EncircleHexType_1.EncircleHexType.DifficultyWall && (this.GetSprite(5)?.SetAlpha(1), this.GetItem(3)?.SetUIActive(!0), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().IncreaseDifficultyRound())
     }
-    B6g() {
+    aVg() {
         this.GetSprite(5)?.SetAlpha(0), this.GetTexture(4)?.SetAlpha(0), this.GetSprite(1)?.SetAlpha(1), this.GetItem(3)?.SetUIActive(!1), this._Vf?.StopSequenceByKey("Next", !0, !0)
     }
     ShowMonsterMoveEffect(e) {
         e ? this._Vf?.PlayOrReplaySequenceByName("Next") : this._Vf?.StopSequenceByKey("Next", !0, !0)
     }
-    k6g(e) {
+    hVg(e) {
         return 1 === e ? EncircleDefine_1.LIMIT_WALL_ROUND1 : 2 === e ? EncircleDefine_1.LIMIT_WALL_ROUND2 : void 0
     }
     OnBeforeDestroy() {

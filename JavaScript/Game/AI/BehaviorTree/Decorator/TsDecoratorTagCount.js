@@ -29,7 +29,7 @@ class TsDecoratorTagCount extends UE.BTDecorator_BlueprintBase {
             if (!i) return !1;
             o = i
         }
-        t = o.Entity.CheckGetComponent(218).GetTagCount(this.TsTag.TagId);
+        t = o.Entity.CheckGetComponent(220).GetTagCount(this.TsTag.TagId);
         return MathUtils_1.MathUtils.InFastUeRange(t, this.TsRange)
     }
 }

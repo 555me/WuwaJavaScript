@@ -24,27 +24,27 @@ const puerts_1 = require("puerts"),
     LIGHT_BEAM_BOX_EXTENT_HEIGHT = 5;
 class RbLightBeamItemLogic extends RbItemLogicBase_1.RbItemLogicBase {
     constructor() {
-        super(...arguments), this.zln = void 0, this.rvi = void 0, this.jUn = void 0, this.j3g = void 0, this._sg = UE.NewArray(UE.VectorDouble), this.UAe = Vector_1.Vector.Create(0, 0, 0), this.mWi = void 0, this.vtn = void 0, this.usg = Vector_1.Vector.Create(0, LIGHT_BEAM_BOX_EXTENT_WIDTH, LIGHT_BEAM_BOX_EXTENT_HEIGHT), this.csg = UE.NewArray(UE.VectorDouble), this.$Ag = UE.NewArray(UE.VectorDouble), this.$3g = new UE.VectorDouble, this.dsg = !1, this.Nmn = (t, e) => {
+        super(...arguments), this.zln = void 0, this.rvi = void 0, this.jUn = void 0, this.h4g = void 0, this._sg = UE.NewArray(UE.VectorDouble), this.UAe = Vector_1.Vector.Create(0, 0, 0), this.mWi = void 0, this.vtn = void 0, this.usg = Vector_1.Vector.Create(0, LIGHT_BEAM_BOX_EXTENT_WIDTH, LIGHT_BEAM_BOX_EXTENT_HEIGHT), this.csg = UE.NewArray(UE.VectorDouble), this.$Ag = UE.NewArray(UE.VectorDouble), this.l4g = new UE.VectorDouble, this.dsg = !1, this.Nmn = (t, e) => {
             var i;
-            this.dsg || (i = this.ftn(e)) && i.Id === this.Owner.Entity.Id || (this.W3g(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic] OnActorOverlapCallback", ["CreatureDataId", this.Owner.CreatureDataId], ["actor", e.GetName()], ["selfEntity", this.Owner.Entity.Id], ["actorEntity", i?.Id], ["impactPoint", this.$3g]))
+            this.dsg || (i = this.ftn(e)) && i.Id === this.Owner.Entity.Id || (this._4g(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic] OnActorOverlapCallback", ["CreatureDataId", this.Owner.CreatureDataId], ["actor", e.GetName()], ["selfEntity", this.Owner.Entity.Id], ["actorEntity", i?.Id], ["impactPoint", this.l4g]))
         }, this.F0n = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic] SceneItemLockPropChange", ["isLock", t], ["CreatureDataId", this.Owner.CreatureDataId], ["selfEntity", this.Owner.Entity.Id]), t ? (this.Q3g(), this._sg.Empty(), this.csg.Empty(), this.v$m()) : (this.W3g(), this.p$m())
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic] SceneItemLockPropChange", ["isLock", t], ["CreatureDataId", this.Owner.CreatureDataId], ["selfEntity", this.Owner.Entity.Id]), t ? (this.u4g(), this._sg.Empty(), this.csg.Empty(), this.v$m()) : (this._4g(), this.p$m())
         }
     }
     Start(t) {
         var e = this.Owner.ActorTransform,
-            e = (this.zln = e.GetLocation(), this.vtn = this.Owner.Entity.GetComponent(91), t);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic.Start] 激光机关初始化", ["CreatureDataId", this.Owner.CreatureDataId], ["selfEntity", this.Owner.Entity.Id], ["LaserPoints", e.oYf]), this.Csg(e.oYf), 1 < this._sg.Num() && (this.psg(), this.W3g()), this.p$m(), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.F0n)
+            e = (this.zln = e.GetLocation(), this.vtn = this.Owner.Entity.GetComponent(93), t);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic.Start] 激光机关初始化", ["CreatureDataId", this.Owner.CreatureDataId], ["selfEntity", this.Owner.Entity.Id], ["LaserPoints", e.oYf]), this.Csg(e.oYf), 1 < this._sg.Num() && (this.psg(), this._4g()), this.p$m(), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.F0n)
     }
     End() {
-        this.Q3g(), this._sg.Empty(), this.csg.Empty(), this.mWi = void 0, this.v$m(), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.F0n)
+        this.u4g(), this._sg.Empty(), this.csg.Empty(), this.mWi = void 0, this.v$m(), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.F0n)
     }
     OnStateChange(t) {
-        -1278190765 === t && (this.Q3g(), this.v$m(), this._sg.Empty(), this.csg.Empty(), this.mWi = void 0)
+        -1278190765 === t && (this.u4g(), this.v$m(), this._sg.Empty(), this.csg.Empty(), this.mWi = void 0)
     }
     OnRbItemUpdate(t) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic.OnRbItemUpdate] 激光机关更新", ["CreatureDataId", this.Owner.CreatureDataId], ["selfEntity", this.Owner.Entity.Id], ["LaserPoints", t.oYf]), t = this.Csg(t.oYf);
-        this.dsg = !0, 1 < this._sg.Num() && (t && this.psg(), this.W3g(), this.K3g()), this.dsg = !1
+        this.dsg = !0, 1 < this._sg.Num() && (t && this.psg(), this._4g(), this.c4g()), this.dsg = !1
     }
     Csg(t) {
         if (0 < t.length) {
@@ -61,8 +61,8 @@ class RbLightBeamItemLogic extends RbItemLogicBase_1.RbItemLogicBase {
         }
         return !1
     }
-    W3g() {
-        this.X3g(), this.$3g.Equals(this.csg.Get(this.csg.Num() - 1), MathCommon_1.MathCommon.KindaSmallNumber) && this.rvi || (this.csg.Set(this.csg.Num() - 1, this.$3g), this._sg.Set(this._sg.Num() - 1, this.$3g.op_Subtraction(this.zln)), this.gsg())
+    _4g() {
+        this.d4g(), this.l4g.Equals(this.csg.Get(this.csg.Num() - 1), MathCommon_1.MathCommon.KindaSmallNumber) && this.rvi || (this.csg.Set(this.csg.Num() - 1, this.l4g), this._sg.Set(this._sg.Num() - 1, this.l4g.op_Subtraction(this.zln)), this.gsg())
     }
     psg() {
         var t = this.csg.Get(0),
@@ -72,19 +72,19 @@ class RbLightBeamItemLogic extends RbItemLogicBase_1.RbItemLogicBase {
             t = t.op_Subtraction(e).Size();
         this.usg.X = .5 * t, this.vtn.UpdateBoxRange(i, this.usg.ToUeVector())
     }
-    X3g() {
+    d4g() {
         this.WYr(this.$Ag.Get(0), this.$Ag.Get(this.$Ag.Num() - 1)), TraceElementCommon_1.TraceElementCommon.BoxTrace(this.mWi, "[RbLightBeamItemLogic.UpdateLightBeam]");
         var t = this.mWi.HitResult;
-        if (t && t.bBlockingHit && t.Actors.Get(0)?.IsValid()) return this.$3g.X = t.ImpactPointX_Array.Get(0), this.$3g.Y = t.ImpactPointY_Array.Get(0), void(this.$3g.Z = t.ImpactPointZ_Array.Get(0));
+        if (t && t.bBlockingHit && t.Actors.Get(0)?.IsValid()) return this.l4g.X = t.ImpactPointX_Array.Get(0), this.l4g.Y = t.ImpactPointY_Array.Get(0), void(this.l4g.Z = t.ImpactPointZ_Array.Get(0));
         t = this.$Ag.Num() - 1;
-        this.$3g.X = this.$Ag.Get(t).X, this.$3g.Y = this.$Ag.Get(t).Y, this.$3g.Z = this.$Ag.Get(t).Z
+        this.l4g.X = this.$Ag.Get(t).X, this.l4g.Y = this.$Ag.Get(t).Y, this.l4g.Z = this.$Ag.Get(t).Z
     }
-    K3g() {
+    c4g() {
         var t, e, i, s, h;
-        this.j3g || 0 !== this._sg.Num() && (t = ControllerHolder_1.ControllerHolder.RollBlockController.GameplaySetting?.LightBeamStartEffect.ToAssetPathName()) && (e = new UE.TransformDouble, s = this.csg.Get(0), h = this.csg.Get(this.csg.Num() - 1), (h = Vector_1.Vector.Create(h.op_Subtraction(s))).Normalize(), i = MathUtils_1.MathUtils.GetAngleByVectorDot(Vector_1.Vector.LeftVectorProxy, h), i = new UE.Rotator(0, i, 0), s = s.op_Addition(h.ToUeVector().op_Multiply(50)), e.SetTranslation(s), e.SetRotation(i.Quaternion()), h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, t, "[RbLightBeamItemLogic] HitEffect]", new EffectContext_1.EffectContext(this.Owner.Entity.Id)), EffectSystem_1.EffectSystem.GetEffectActor(h).K2_AttachToActor(this.Owner.ActorComp.Owner, void 0, 1, 1, 1, !1), this.j3g = h)
+        this.h4g || 0 !== this._sg.Num() && (t = ControllerHolder_1.ControllerHolder.RollBlockController.GameplaySetting?.LightBeamStartEffect.ToAssetPathName()) && (e = new UE.TransformDouble, s = this.csg.Get(0), h = this.csg.Get(this.csg.Num() - 1), (h = Vector_1.Vector.Create(h.op_Subtraction(s))).Normalize(), i = MathUtils_1.MathUtils.GetAngleByVectorDot(Vector_1.Vector.LeftVectorProxy, h), i = new UE.Rotator(0, i, 0), s = s.op_Addition(h.ToUeVector().op_Multiply(50)), e.SetTranslation(s), e.SetRotation(i.Quaternion()), h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, t, "[RbLightBeamItemLogic] HitEffect]", new EffectContext_1.EffectContext(this.Owner.Entity.Id)), EffectSystem_1.EffectSystem.GetEffectActor(h).K2_AttachToActor(this.Owner.ActorComp.Owner, void 0, 1, 1, 1, !1), this.h4g = h)
     }
     gsg() {
-        if (this.Y3g(), 0 !== this._sg?.Num()) {
+        if (this.m4g(), 0 !== this._sg?.Num()) {
             var e = ControllerHolder_1.ControllerHolder.RollBlockController.GameplaySetting?.LightBeamEffect.ToAssetPathName();
             if (this.UAe.FromUeVector(this.zln), e) {
                 var i = GameSplineUtils_1.GameSplineUtils.GenerateGuideEffect(this.UAe, this._sg, e);
@@ -124,10 +124,10 @@ class RbLightBeamItemLogic extends RbItemLogicBase_1.RbItemLogicBase {
     v$m() {
         EventSystem_1.EventSystem.HasWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn)
     }
-    Q3g() {
-        this.Y3g(), this.j3g && (EffectSystem_1.EffectSystem.StopEffectById(this.j3g, "RbLightBeamItemLogic StopAllEffect", !0), this.j3g = void 0)
+    u4g() {
+        this.m4g(), this.h4g && (EffectSystem_1.EffectSystem.StopEffectById(this.h4g, "RbLightBeamItemLogic StopAllEffect", !0), this.h4g = void 0)
     }
-    Y3g() {
+    m4g() {
         this.rvi && (EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "RbLightBeamItemLogic StopBeamEffect", !0), this.rvi = void 0), this.jUn && (EffectSystem_1.EffectSystem.StopEffectById(this.jUn, "RbLightBeamItemLogic StopBeamEffect", !0), this.jUn = void 0)
     }
 }

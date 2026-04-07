@@ -27,6 +27,7 @@ const cpp_1 = require("cpp"),
     FollowShooterInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/FollowShooterInputLayer"),
     HoldingHandsInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/HoldingHandsInputLayer"),
     ManipulateInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/ManipulateInputLayer"),
+    OverShoulderInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/OverShoulderInputLayer"),
     PanoramicInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/PanoramicInputLayer"),
     VehicleInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/VehicleInputLayer"),
     VisionInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/VisionInputLayer"),
@@ -69,7 +70,7 @@ class InputController extends ControllerBase_1.ControllerBase {
     static UnBindInputMoveAxes(t) {
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxes(t, this.BMe)
     }
-    static vQg(t) {
+    static oXg(t) {
         t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 17, "强制清理所有轴输入", ["Reason", t]);
         var e, n, r = this.Model.GetAxisValues(),
             o = this.Model.GetHandlers();
@@ -200,7 +201,7 @@ class InputController extends ControllerBase_1.ControllerBase {
             if (Info_1.Info.AxisInputOptimize) {
                 for (const c of this.j$a) {
                     this.Model.GetAxisValues().has(c) && this.Model.GetAxisValues().delete(c);
-                    for (const E of u) E.ClearSingleAxisInput(c, !0)
+                    for (const m of u) m.ClearSingleAxisInput(c, !0)
                 }
                 this.j$a.clear()
             } else this.Model.GetAxisValues().clear();
@@ -260,6 +261,8 @@ class InputController extends ControllerBase_1.ControllerBase {
                 return new VehicleInputLayer_1.VehicleInputLayer;
             case 10:
                 return new PanoramicInputLayer_1.PanoramicInputLayer;
+            case 11:
+                return new OverShoulderInputLayer_1.OverShoulderInputLayer;
             default:
                 return
         }
@@ -307,7 +310,7 @@ exports.InputController = InputController, (_a = InputController).HMe = Stats_1.
 }, InputController.jUc = (t, e) => {
     InputController.$Zm(e)
 }, InputController.VZm = t => {
-    InputController.PMe("OnRefreshInputData"), InputController.vQg("OnRefreshInputData");
+    InputController.PMe("OnRefreshInputData"), InputController.oXg("OnRefreshInputData");
     var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
     Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "刷新当前绑定输入", ["原因", t], ["当前副本id", e]), InputController.$Zm(e)
 }, InputController.xMe = t => {

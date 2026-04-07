@@ -71,11 +71,11 @@ class TrialRoleModel extends ModelBase_1.ModelBase {
         if (!t?.Valid) return !1;
         var o = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         if (2 === r.GetCurrentGroupLivingState(o)) return !1;
-        o = t.Entity.GetComponent(218);
+        o = t.Entity.GetComponent(220);
         if (!o?.Valid) return !1;
-        var i = t.Entity.GetComponent(185);
+        var i = t.Entity.GetComponent(187);
         if (!i?.Valid) return !1;
-        if (t.Entity.GetComponent(244)?.IsOnVehicle) return e.ShowTipsById(this.o5t), !1;
+        if (t.Entity.GetComponent(246)?.IsOnVehicle) return e.ShowTipsById(this.o5t), !1;
         if (ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial()) return e.ShowTipsById(this.o5t), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTeamLimit"), !1;
         if (o.HasTag(855966206)) return e.ShowTipsById(this.o5t), !1;
         if (o.HasTag(191377386)) return e.ShowTipsById(this.o5t), !1;
@@ -85,9 +85,9 @@ class TrialRoleModel extends ModelBase_1.ModelBase {
         if (o.HasTag(-1697149502)) return e.ShowTipsById(this.o5t), !1;
         if (o.HasTag(-2100129479)) {
             var o = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision);
-            if (o && o.Entity.GetComponent(218)?.HasTag(40422668)) return e.ShowTipsById(this.o5t), !1
+            if (o && o.Entity.GetComponent(220)?.HasTag(40422668)) return e.ShowTipsById(this.o5t), !1
         }
-        return 0 < i.GetBuffTotalStackById(90003001) || (o = t.Entity.GetComponent(84)) && 0 < o.WalkOnWaterStage ? (e.ShowTipsById(this.o5t), !1) : 1 === r.CurrentGroupType
+        return 0 < i.GetBuffTotalStackById(90003001) || (o = t.Entity.GetComponent(86)) && 0 < o.WalkOnWaterStage ? (e.ShowTipsById(this.o5t), !1) : 1 === r.CurrentGroupType
     }
     SetTrialRoleVisibility(e, r) {
         RoleUtils_1.RoleUtils.IsSpecialTrialRole(e) && (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)) instanceof RoleSpecialRobotData_1.RoleSpecialRobotData && (e.SetIsVisibleInFormation(r), e.SetIsVisibleInRoleSystem(r))

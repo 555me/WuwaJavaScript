@@ -31,10 +31,7 @@ class GuideTipsView extends GuideBaseView_1.GuideBaseView {
             [2, UE.UIText],
             [3, UE.UIItem],
             [4, UE.UIItem],
-            [5, UE.UIItem],
-            [6, UE.UIItem],
-            [7, UE.UIItem],
-            [8, UE.UIItem]
+            [5, UE.UIItem]
         ]
     }
     OnGuideBaseViewAddEvent() {
@@ -53,7 +50,7 @@ class GuideTipsView extends GuideBaseView_1.GuideBaseView {
         var e = this.GetText(2);
         e.SetUIActive(!1), e.SetUIActive(!0);
         new GuideDescribeNew_1.GuideDescribeNew(e).SetUpText(this.Lo.Content, ...this.Lo.Button), (0, GuidePrefabDefine_1.setPrefabText)(e, e.GetText());
-        var e = this.GetItem(7),
+        var e = this.GetItem(4),
             i = MathCommon_1.MathCommon.Clamp(this.Lo.UseMask / 100, 0, 1);
         e.SetAlpha(i), e.SetRaycastTarget(0 < i)
     }
@@ -63,7 +60,7 @@ class GuideTipsView extends GuideBaseView_1.GuideBaseView {
     }
     async OnBeforeHideAsync() {
         var e = this.GetItem(3);
-        this.UiViewSequence.StopSequenceByKey("Start"), e.SetUIActive(!1), this.C9s(), this.IsFinished && !this.TimeTicker && (this.GetItem(1).SetUIActive(!0), this.GetItem(8).SetUIActive(!0), await this.PlaySequenceAsync("TipsGuideFinished"))
+        this.UiViewSequence.StopSequenceByKey("Start"), e.SetUIActive(!1), this.C9s(), this.IsFinished && !this.TimeTicker && (this.GetItem(1).SetUIActive(!0), this.GetItem(5).SetUIActive(!0), await this.PlaySequenceAsync("TipsGuideFinished"))
     }
     OnGuideBaseViewTick(e) {
         var i = this.wSd() && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(26) && !this.HasConflictView();

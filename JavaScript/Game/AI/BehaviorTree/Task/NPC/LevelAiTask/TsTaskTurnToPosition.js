@@ -23,10 +23,10 @@ class TsTaskTurnToPosition extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(t, i) {
         this.InitTsVariables();
         var s, e = t.AiController;
-        e ? (s = (e = e.CharAiDesignComp.Entity).GetComponent(0), e?.Valid ? (this.Character = e.GetComponent(3), (e = e.GetComponent(48)?.CharacterMovement)?.IsValid() ? (this.MovementMode = e.MovementMode, e.MovementMode = 1, AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(this.Character, this.TsTargetPos, this.TsTurnSpeed)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, "[TsTaskTurnToPosition]无效的CharacterMovement", ["PbDataId", s.GetPbDataId()]), this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "执行转向动作时实体不存在:", ["PbDataId", s.GetPbDataId()]), this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!0))
+        e ? (s = (e = e.CharAiDesignComp.Entity).GetComponent(0), e?.Valid ? (this.Character = e.GetComponent(3), (e = e.GetComponent(50)?.CharacterMovement)?.IsValid() ? (this.MovementMode = e.MovementMode, e.MovementMode = 1, AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(this.Character, this.TsTargetPos, this.TsTurnSpeed)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, "[TsTaskTurnToPosition]无效的CharacterMovement", ["PbDataId", s.GetPbDataId()]), this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "执行转向动作时实体不存在:", ["PbDataId", s.GetPbDataId()]), this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!0))
     }
     ReceiveTickAI(t, i, s) {
-        GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Character) < TOLERANCE && (this.Character.Entity.GetComponent(48).CharacterMovement.MovementMode = this.MovementMode, this.Finish(!0))
+        GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Character) < TOLERANCE && (this.Character.Entity.GetComponent(50).CharacterMovement.MovementMode = this.MovementMode, this.Finish(!0))
     }
     OnAbort() {
         this.Character?.ClearInput()

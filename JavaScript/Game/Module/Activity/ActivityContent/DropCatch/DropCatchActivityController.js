@@ -15,16 +15,16 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     DropCatchSubView_1 = require("./DropCatchSubView");
 class DropCatchActivityController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.jeC = e => {
+        super(...arguments), this.dtC = e => {
             var t;
-            e && e.Nzg && (t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(DropCatchActivityController.ActivityId)) && (t.OnLevelRewardUpdateNotify(e.Nzg), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropCatchActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, DropCatchActivityController.ActivityId))
+            e && e.WZg && (t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(DropCatchActivityController.ActivityId)) && (t.OnLevelRewardUpdateNotify(e.WZg), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropCatchActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, DropCatchActivityController.ActivityId))
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(24688, this.jeC)
+        Net_1.Net.Register(23240, this.dtC)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24688)
+        Net_1.Net.UnRegister(23240)
     }
     OnOpenView(e) {}
     OnGetActivityResource(e) {
@@ -42,22 +42,22 @@ class DropCatchActivityController extends ActivityControllerBase_1.ActivityContr
     static RequestLevelReward(e) {
         var t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(DropCatchActivityController.ActivityId);
         if (t) {
-            var r = Protocol_1.Aki.Protocol.Bzg.create(),
-                o = (r.Vzg = e, t.GetLevelData(e));
+            var r = Protocol_1.Aki.Protocol.FZg.create(),
+                o = (r.KZg = e, t.GetLevelData(e));
             if (o) {
                 var i = [];
                 for (let e = 0; e < o.RewardStates.length; e++) 1 === o.RewardStates[e] && i.push(e);
-                r.KIf = i, Net_1.Net.Call(29856, r, e => {
-                    e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 21456)
+                r.KIf = i, Net_1.Net.Call(29379, r, e => {
+                    e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 21199)
                 })
             }
         }
     }
     static IsNewRoleClicked(e) {
-        return !ModelManager_1.ModelManager.ServerStorageModel.Get(28)?.Has(e)
+        return !ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_DropCatchRoleClickDetail)?.Has(e)
     }
     static SetNewRoleClicked(e) {
-        var t = ModelManager_1.ModelManager.ServerStorageModel.Get(28);
+        var t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_DropCatchRoleClickDetail);
         t?.Has(e) || (t.Add(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropCatchActivityRewardUpdate))
     }
     async OnOpenSubView(e, t) {

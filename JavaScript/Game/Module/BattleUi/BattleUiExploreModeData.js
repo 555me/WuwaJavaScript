@@ -73,7 +73,7 @@ class BattleUiExploreModeData {
         this.YQe = this.rXe(), this.YQe && this.$Qe && this.EnterBattleMode()
     }
     oXe(e) {
-        return e.EntityHandle.Entity.GetComponent(186).DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection
+        return e.EntityHandle.Entity.GetComponent(188).DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection
     }
     rXe() {
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;

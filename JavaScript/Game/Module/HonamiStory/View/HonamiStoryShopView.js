@@ -77,7 +77,7 @@ class HonamiStoryShopView extends UiViewBase_1.UiViewBase {
     }
     Yh_(e) {
         var i, t = e.EntityId;
-        t <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(t), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) && (i = t?.Entity?.GetComponent(199), t = t?.Entity?.GetComponent(47), i?.PlayPerformMontage(2, {
+        t <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(t), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) && (i = t?.Entity?.GetComponent(201), t = t?.Entity?.GetComponent(49), i?.PlayPerformMontage(2, {
             MontagePath: t?.GetMontageResPathByName(e.MontagePath)
         })))
     }

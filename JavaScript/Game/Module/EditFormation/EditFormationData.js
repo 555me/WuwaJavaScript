@@ -4,18 +4,18 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.EditFormationData = void 0;
 const RoleUtils_1 = require("../RoleUi/RoleUtils");
 class EditFormationRoleData {
-    constructor(t, i, e, s, r) {
-        this.Position = 0, this.ConfigId = 0, this.RoleSkinId = 0, this.PlayerId = 0, this.Level = 0, this.Position = t, this.ConfigId = i, this.RoleSkinId = e, this.PlayerId = r, this.Level = s
+    constructor(t, i, s, e, r, o) {
+        this.Position = 0, this.ConfigId = 0, this.RoleSkinId = 0, this.PlayerId = 0, this.Level = 0, this.MultiSkillBranchIndex = 0, this.Position = t, this.ConfigId = i, this.RoleSkinId = s, this.PlayerId = r, this.Level = e, this.MultiSkillBranchIndex = o
     }
 }
 class EditFormationData {
     constructor(t) {
         this.FormationId = 0, this.n5t = 0, this.Wke = [], this.pXe = new Map, this.FormationId = t
     }
-    AddRoleData(t, i, e, s, r = !1) {
-        var o = this.Wke.length + 1,
-            t = (this.Wke.push(t), new EditFormationRoleData(o, t, i, e, s));
-        this.pXe.set(o, t), r && (this.n5t = o)
+    AddRoleData(t, i, s, e, r = !1, o = 0) {
+        var a = this.Wke.length + 1,
+            t = (this.Wke.push(t), new EditFormationRoleData(a, t, i, s, e, o));
+        this.pXe.set(a, t), r && (this.n5t = a)
     }
     GetRoleDataByPosition(t) {
         return this.pXe.get(t)
@@ -39,9 +39,9 @@ class EditFormationData {
     }
     GetRoleDataMapWithTrial(t) {
         if (t) return this.GetRoleDataMap();
-        var i, e, s = new Map;
-        for ([i, e] of this.GetRoleDataMap()) RoleUtils_1.RoleUtils.IsTrialRole(e.ConfigId) || s.set(i, e);
-        return s
+        var i, s, e = new Map;
+        for ([i, s] of this.GetRoleDataMap()) RoleUtils_1.RoleUtils.IsTrialRole(s.ConfigId) || e.set(i, s);
+        return e
     }
     get GetCurrentRoleConfigId() {
         var t = this.n5t - 1;

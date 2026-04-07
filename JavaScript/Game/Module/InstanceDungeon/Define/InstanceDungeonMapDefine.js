@@ -1,22 +1,25 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.instanceDungeonEntranceViewGetterDataMap = exports.instanceDetectItemGetterDataMap = void 0;
-const ActivityMowingRiskController_1 = require("../../Activity/ActivityContent/MowingRisk/Controller/ActivityMowingRiskController"),
-    ActivitySolarSpeedController_1 = require("../../Activity/ActivityContent/SolarisSpeed/Controller/ActivitySolarSpeedController");
-exports.instanceDetectItemGetterDataMap = {
-    [22]: {
-        SubtitleTextIdGetter: ActivityMowingRiskController_1.ActivityMowingRiskController.GetInstanceSubtitleTextIdByInstanceId,
-        SubtitleArgsGetter: ActivityMowingRiskController_1.ActivityMowingRiskController.GetInstanceSubtitleArgsByInstanceId,
-        CheckFinishedGetter: ActivityMowingRiskController_1.ActivityMowingRiskController.CheckInstanceFinishedByInstanceId
+}), exports.getInstanceDungeonEntranceViewGetterDataMap = exports.getInstanceDetectItemGetterDataMap = void 0;
+const ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
+let instanceDetectItemGetterDataMap = void 0,
+    instanceDungeonEntranceViewGetterDataMap = void 0;
+const getInstanceDetectItemGetterDataMap = () => instanceDetectItemGetterDataMap = instanceDetectItemGetterDataMap || {
+        [22]: {
+            SubtitleTextIdGetter: ActivityControllerHolder_1.ActivityControllerHolder.ActivityMowingRiskController.GetInstanceSubtitleTextIdByInstanceId,
+            SubtitleArgsGetter: ActivityControllerHolder_1.ActivityControllerHolder.ActivityMowingRiskController.GetInstanceSubtitleArgsByInstanceId,
+            CheckFinishedGetter: ActivityControllerHolder_1.ActivityControllerHolder.ActivityMowingRiskController.CheckInstanceFinishedByInstanceId
+        },
+        28: {
+            SubtitleTextIdGetter: ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController.GetInstanceSubtitleTextIdByInstanceId,
+            SubtitleArgsGetter: ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController.GetInstanceSubtitleArgsByInstanceId
+        }
     },
-    28: {
-        SubtitleTextIdGetter: ActivitySolarSpeedController_1.ActivitySolarSpeedController.GetInstanceSubtitleTextIdByInstanceId,
-        SubtitleArgsGetter: ActivitySolarSpeedController_1.ActivitySolarSpeedController.GetInstanceSubtitleArgsByInstanceId
-    }
-}, exports.instanceDungeonEntranceViewGetterDataMap = {
-    [12]: {
-        DefaultSelectDataGetter: ActivityMowingRiskController_1.ActivityMowingRiskController.GetEntranceViewDefaultSelectData
-    }
-};
+    getInstanceDungeonEntranceViewGetterDataMap = (exports.getInstanceDetectItemGetterDataMap = getInstanceDetectItemGetterDataMap, () => instanceDungeonEntranceViewGetterDataMap = instanceDungeonEntranceViewGetterDataMap || {
+        [12]: {
+            DefaultSelectDataGetter: ActivityControllerHolder_1.ActivityControllerHolder.ActivityMowingRiskController.GetEntranceViewDefaultSelectData
+        }
+    });
+exports.getInstanceDungeonEntranceViewGetterDataMap = getInstanceDungeonEntranceViewGetterDataMap;
 //# sourceMappingURL=InstanceDungeonMapDefine.js.map

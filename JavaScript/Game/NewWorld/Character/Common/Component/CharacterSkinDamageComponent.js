@@ -57,7 +57,7 @@ let CharacterSkinDamageComponent = CharacterSkinDamageComponent_1 = class Charac
         }
     }
     OnStart() {
-        return this.EIe = this.Entity.CheckGetComponent(0), this.Hte = this.Entity.CheckGetComponent(3), this.Lie = this.Entity.CheckGetComponent(218), this.SkinDamageType = 0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleGoDown, this.q2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnResetSkinDamageMode, this.Mi_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, this.gne), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive, this.UQe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity, this.bpr), !0
+        return this.EIe = this.Entity.CheckGetComponent(0), this.Hte = this.Entity.CheckGetComponent(3), this.Lie = this.Entity.CheckGetComponent(220), this.SkinDamageType = 0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleGoDown, this.q2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnResetSkinDamageMode, this.Mi_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, this.gne), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive, this.UQe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity, this.bpr), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleGoDown, this.q2t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnResetSkinDamageMode, this.Mi_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, this.gne), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive, this.UQe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity, this.bpr), this.BCe(), !0
@@ -101,5 +101,5 @@ let CharacterSkinDamageComponent = CharacterSkinDamageComponent_1 = class Charac
         return this.tec
     }
 };
-CharacterSkinDamageComponent.EnableSkinDamage = !0, CharacterSkinDamageComponent = CharacterSkinDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(224)], CharacterSkinDamageComponent), exports.CharacterSkinDamageComponent = CharacterSkinDamageComponent;
+CharacterSkinDamageComponent.EnableSkinDamage = !0, CharacterSkinDamageComponent = CharacterSkinDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(226)], CharacterSkinDamageComponent), exports.CharacterSkinDamageComponent = CharacterSkinDamageComponent;
 //# sourceMappingURL=CharacterSkinDamageComponent.js.map

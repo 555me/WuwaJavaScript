@@ -47,7 +47,7 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
         return !0
     }
     OnStart() {
-        return this.mBe = this.Entity.GetComponent(144), !0
+        return this.mBe = this.Entity.GetComponent(146), !0
     }
     OnActivate() {
         EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.oFe), this.mBe.IsInState(0) || this.oFe()
@@ -56,7 +56,7 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
         return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.vCl(), !0
     }
     OnChangeTimeDilation(t) {
-        var e = this.Entity.GetComponent(133)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
         for (const o of this.gCl) o.SetTimeDilation(t * e)
     }
     fCl() {
@@ -72,5 +72,5 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
         }
     }
 };
-BatchBulletCasterComponent = BatchBulletCasterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], BatchBulletCasterComponent), exports.BatchBulletCasterComponent = BatchBulletCasterComponent;
+BatchBulletCasterComponent = BatchBulletCasterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(290)], BatchBulletCasterComponent), exports.BatchBulletCasterComponent = BatchBulletCasterComponent;
 //# sourceMappingURL=BatchBulletCasterComponent.js.map

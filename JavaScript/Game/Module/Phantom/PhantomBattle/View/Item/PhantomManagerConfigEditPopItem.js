@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhantomManagerConfigEditPopItem = void 0;
 const UE = require("ue"),
+    Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     PublicUtil_1 = require("../../../../../Common/PublicUtil"),
@@ -18,17 +19,17 @@ const UE = require("ue"),
     PhantomManagerConfigNewSettingItem_1 = require("./PhantomManagerConfigNewSettingItem");
 class PhantomManagerConfigEditPopItem extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.waC = new Map, this.ConfigData = void 0, this.CurData = [], this.CurrentFetterId = 0, this.FetterCount = 0, this.PhantomConfigEditToggle = void 0, this.aGu = void 0, this.qcC = void 0, this.xaC = () => {
+        super(...arguments), this.ohC = new Map, this.ConfigData = void 0, this.CurData = [], this.CurrentFetterId = 0, this.FetterCount = 0, this.PhantomConfigEditToggle = void 0, this.aGu = void 0, this.LmC = void 0, this.lhC = () => {
             var e, t;
-            !this.ConfigData.CheckDirty() || 1 === this.ConfigData.ConfigViewEditCloseSelect ? this.BaC(!1) : 2 === this.ConfigData.ConfigViewEditCloseSelect ? this.kaC() : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(464)).HasToggle = !0, t = PublicUtil_1.PublicUtil.GetConfigTextByKey("PhantomProject_CommonText"), e.ToggleText = t, e.IsEscViewTriggerCallBack = !1, e.SetToggleFunction(e => {
-                this.waC.set(464, e)
+            !this.ConfigData.CheckDirty() || 1 === this.ConfigData.ConfigViewEditCloseSelect ? this._hC(!1) : 2 === this.ConfigData.ConfigViewEditCloseSelect ? this.uhC() : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(464)).HasToggle = !0, t = PublicUtil_1.PublicUtil.GetConfigTextByKey("PhantomProject_CommonText"), e.ToggleText = t, e.IsEscViewTriggerCallBack = !1, e.SetToggleFunction(e => {
+                this.ohC.set(464, e)
             }), e.FunctionMap.set(1, () => {
-                this.BaC(!1), this.waC.get(464) && (this.ConfigData.ConfirmBoxLoginSet.add(464), this.ConfigData.ConfigViewEditCloseSelect = 1)
+                this._hC(!1), this.ohC.get(464) && (this.ConfigData.ConfirmBoxLoginSet.add(464), this.ConfigData.ConfigViewEditCloseSelect = 1)
             }), e.FunctionMap.set(2, () => {
-                this.kaC(), this.waC.get(464) && (this.ConfigData.ConfirmBoxLoginSet.add(464), this.ConfigData.ConfigViewEditCloseSelect = 2)
+                this.uhC(), this.ohC.get(464) && (this.ConfigData.ConfirmBoxLoginSet.add(464), this.ConfigData.ConfigViewEditCloseSelect = 2)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
-        }, this.kaC = () => {
-            const t = ModelManager_1.ModelManager.ServerStorageModel.Get(26).Get(),
+        }, this.uhC = () => {
+            const t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PhantomBattleConfigApplyPlanWhenSaved).Get(),
                 i = this.ConfigData.GetFetterConfigIsOpen(this.CurrentFetterId);
             ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanSaveUsePlan(!1, t ? new Set([this.CurrentFetterId]) : new Set).then(e => {
                 e && (this.ConfigData.DoCacheDataUpdate(!0), t ? (i, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_OnePlanPreparatory_Des_4")) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_OnePlanPreparatory_Des_3"), this.ConfigData.DoLogReport([this.CurrentFetterId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomConfigManagerDataUpdate, !1)), this.CloseMe(), this.OpenParam.CloseCb()
@@ -36,12 +37,12 @@ class PhantomManagerConfigEditPopItem extends UiViewBase_1.UiViewBase {
         }, this.vXu = () => {
             const t = 463;
             var e, i;
-            this.ConfigData.ConfirmBoxLoginSet.has(t) ? this.qaC() : (this.waC.set(t, !1), (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(t)).HasToggle = !0, i = PublicUtil_1.PublicUtil.GetConfigTextByKey("PhantomProject_CommonText"), e.ToggleText = i, e.SetToggleFunction(e => {
-                this.waC.set(t, e)
+            this.ConfigData.ConfirmBoxLoginSet.has(t) ? this.chC() : (this.ohC.set(t, !1), (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(t)).HasToggle = !0, i = PublicUtil_1.PublicUtil.GetConfigTextByKey("PhantomProject_CommonText"), e.ToggleText = i, e.SetToggleFunction(e => {
+                this.ohC.set(t, e)
             }), e.FunctionMap.set(2, () => {
-                this.qaC(), this.waC.get(t) && this.ConfigData.ConfirmBoxLoginSet.add(t)
+                this.chC(), this.ohC.get(t) && this.ConfigData.ConfirmBoxLoginSet.add(t)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
-        }, this.HaC = () => {
+        }, this.phC = () => {
             if (this.ConfigData.CheckEditFetterConfigRecommendDirty(this.CurrentFetterId)) {
                 this.ConfigData.SetFetterConfigRecommend(this.CurrentFetterId);
                 for (const e of this.aGu.GetScrollItemList()) e.RefreshState(!0, !0);
@@ -64,10 +65,10 @@ class PhantomManagerConfigEditPopItem extends UiViewBase_1.UiViewBase {
             [10, UE.UIButtonComponent],
             [11, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [1, this.xaC],
-            [11, this.kaC],
+            [1, this.lhC],
+            [11, this.uhC],
             [9, this.vXu],
-            [10, this.HaC]
+            [10, this.phC]
         ]
     }
     async OnBeforeStartAsync() {
@@ -83,14 +84,14 @@ class PhantomManagerConfigEditPopItem extends UiViewBase_1.UiViewBase {
             };
             this.CurData.push(t)
         }
-        this.CurrentFetterId = e.FetterId, this.FetterCount = e.Count, this.PhantomConfigEditToggle = new PhantomConfigEditToggle, await this.PhantomConfigEditToggle.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.qcC = new PhantomManagerConfigNewFetterItem_1.PhantomManagerConfigNewFetterItem, this.qcC.IsSelectOnCb = () => !0, await this.qcC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.aGu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.xGu)
+        this.CurrentFetterId = e.FetterId, this.FetterCount = e.Count, this.PhantomConfigEditToggle = new PhantomConfigEditToggle, await this.PhantomConfigEditToggle.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.LmC = new PhantomManagerConfigNewFetterItem_1.PhantomManagerConfigNewFetterItem, this.LmC.IsSelectOnCb = () => !0, await this.LmC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.aGu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.xGu)
     }
     OnStart() {
         var e = {
             FetterId: this.CurrentFetterId,
             Count: this.FetterCount
         };
-        this.qcC.Refresh(e, !1, 0), this.aGu.RefreshByData(this.CurData, void 0, !0), this.RefreshState()
+        this.LmC.Refresh(e, !1, 0), this.aGu.RefreshByData(this.CurData, void 0, !0), this.RefreshState()
     }
     RefreshState() {
         var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.CurrentFetterId),
@@ -98,10 +99,10 @@ class PhantomManagerConfigEditPopItem extends UiViewBase_1.UiViewBase {
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "PhantomProject_PlanName", e), this.ConfigData.GetFetterConfigIsOpen(this.CurrentFetterId));
         this.GetTexture(3)?.SetUIActive(!e), this.GetItem(4)?.SetUIActive(e)
     }
-    BaC(e) {
+    _hC(e) {
         this.ConfigData.DoCacheDataUpdate(e), this.OpenParam.CloseCb(), this.CloseMe()
     }
-    qaC() {
+    chC() {
         this.ConfigData.ResetFetterConfig(this.CurrentFetterId);
         for (const e of this.aGu.GetScrollItemList()) e.RefreshState(!0, !0);
         ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_OnePlanClean_Des_2")
@@ -111,7 +112,7 @@ exports.PhantomManagerConfigEditPopItem = PhantomManagerConfigEditPopItem;
 class PhantomConfigEditToggle extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.EXu = () => {
-            var e = ModelManager_1.ModelManager.ServerStorageModel.Get(26),
+            var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PhantomBattleConfigApplyPlanWhenSaved),
                 t = e.Get(),
                 i = t ? 0 : 1;
             e.Set(!t), this.GetExtendToggle(0)?.SetToggleState(i)
@@ -126,7 +127,7 @@ class PhantomConfigEditToggle extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(26).Get() ? 1 : 0;
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PhantomBattleConfigApplyPlanWhenSaved).Get() ? 1 : 0;
         this.GetExtendToggle(0)?.SetToggleState(e, !1, !1, !0)
     }
 }

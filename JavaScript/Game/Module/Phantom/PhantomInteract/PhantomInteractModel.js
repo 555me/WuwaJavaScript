@@ -24,7 +24,7 @@ const UE = require("ue"),
     REOPEN_AUTO_EXPOSURE_DELAY = 2e3;
 class PhantomInteractModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.InteractInfoData = new PhantomInteractDefine_1.PhantomInteractInfoData, this.EditViewModel = new PhantomInteractViewModel_1.PhantomInteractEditViewModel, this.sMf = 0, this.CGf = 0, this.pGf = 0, this.rLg = new Map, this.Cxg = new Set, this.TDe = void 0, this.B4g = !1, this.aMf = e => {
+        super(...arguments), this.InteractInfoData = new PhantomInteractDefine_1.PhantomInteractInfoData, this.EditViewModel = new PhantomInteractViewModel_1.PhantomInteractEditViewModel, this.sMf = 0, this.CGf = 0, this.pGf = 0, this.rLg = new Map, this.mxg = new Set, this.TDe = void 0, this.s5g = !1, this.aMf = e => {
             var t = e.SelectedGridData;
             let o = 0;
             var n = e.SelectedItemData?.MonsterId ?? 0,
@@ -57,11 +57,11 @@ class PhantomInteractModel extends ModelBase_1.ModelBase {
         this.pGf = e, this.CGf = t
     }
     DisableAutoExposureOnViewOpen() {
-        this._1o(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAutoExposureOn() && (this.B4g = !0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 0"))
+        this._1o(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAutoExposureOn() && (this.s5g = !0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 0"))
     }
     ReEnableAutoExposureOnViewClose() {
-        this.B4g && (this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 1"), this.TDe = void 0, this.B4g = !1
+        this.s5g && (this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 1"), this.TDe = void 0, this.s5g = !1
         }, REOPEN_AUTO_EXPOSURE_DELAY))
     }
     Ybf(e) {
@@ -136,13 +136,13 @@ class PhantomInteractModel extends ModelBase_1.ModelBase {
         return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "获取最近挂点", ["playerLocation", e], ["point", t], ["distance", o]), t
     }
     AddVisionDisplayHighlightExploreType(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "记录高亮声骸显像类型", ["type", e]), this.Cxg.add(e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "记录高亮声骸显像类型", ["type", e]), this.mxg.add(e)
     }
     RemoveVisionDisplayHighlightExploreType(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "移除高亮声骸显像类型", ["type", e]), this.Cxg.delete(e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "移除高亮声骸显像类型", ["type", e]), this.mxg.delete(e)
     }
     GetVisionDisplayHighlightExploreTypes() {
-        return Array.from(this.Cxg)
+        return Array.from(this.mxg)
     }
 }
 exports.PhantomInteractModel = PhantomInteractModel;

@@ -36,7 +36,8 @@ exports.getNpcPerformStateTypes = getNpcPerformStateTypes, exports.getNpcPerform
         FishingBoat: "捕鱼船",
         SceneItemAutoMoveVehicle: "通用不可控场景物件载具",
         Motorcycle: "摩托(3.0)",
-        CoBathingEmptyVehicle: "共浴用不可控空场景物件载具 "
+        CoBathingEmptyVehicle: "共浴用不可控空场景物件载具 ",
+        Thunderbird: "雷鸟(3.3)"
     },
     function(e) {
         e.CurLap = "CurLap", e.TotalTime = "TotalTime", e.ParkourFinished = "ParkourFinished", e.BestTime = "BestTime", e.CurCostTime = "CurCostTime"

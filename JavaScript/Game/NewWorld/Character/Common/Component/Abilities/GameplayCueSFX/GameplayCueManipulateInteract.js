@@ -24,8 +24,8 @@ class GameplayCueManipulateInteract extends GameplayCueBase_1.GameplayCueBase {
     }
     Isf() {
         var e = this.EntityHandle.Entity,
-            t = e.GetComponent(71);
-        return t || (e.GetComponent(236) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(71) : void 0)
+            t = e.GetComponent(73);
+        return t || (e.GetComponent(238) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(73) : void 0)
     }
 }
 exports.GameplayCueManipulateInteract = GameplayCueManipulateInteract;

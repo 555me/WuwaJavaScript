@@ -30,16 +30,17 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowFloatTips, this.flf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNewPhoneMsgNeedShowTips, this.flf)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22859, PhoneMsgController.Clf), Net_1.Net.Register(22425, PhoneMsgController.plf)
+        Net_1.Net.Register(18884, PhoneMsgController.Clf), Net_1.Net.Register(27526, PhoneMsgController.plf)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22859), Net_1.Net.UnRegister(22425)
+        Net_1.Net.UnRegister(18884), Net_1.Net.UnRegister(27526)
     }
     static QuickOpenPhoneMsgPanelViewBig(e, n) {
         var a = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e);
         a ? (a = {
             ShortMessage: a,
             NeedShowTips: !1,
+            NeedForceReadAllMsg: !1,
             OpenWay: n,
             ViewType: 1
         }, UiManager_1.UiManager.OpenView("PhoneMsgPanelViewBig", a)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "短信配置不存在，msgId: " + e)
@@ -47,8 +48,8 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase {
     static OpenPhoneMsgTipView() {
         var e = ModelManager_1.ModelManager.PhoneMsgModel.CurrentToBeNotifiedMsgArray;
         if (ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowInitDone) {
-            for (const r of e) {
-                var n = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(r);
+            for (const o of e) {
+                var n = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(o);
                 if (n) switch (n.TipType) {
                     case 1:
                         break;
@@ -59,6 +60,7 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase {
                         var a = {
                             ShortMessage: n,
                             NeedShowTips: !0,
+                            NeedForceReadAllMsg: !1,
                             OpenWay: 6,
                             ViewType: 2
                         };
@@ -68,10 +70,21 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase {
                         a = {
                             ShortMessage: n,
                             NeedShowTips: !1,
+                            NeedForceReadAllMsg: !1,
                             OpenWay: 6,
                             ViewType: 2
                         };
-                        UiManager_1.UiManager.OpenView("PhoneMsgPanelViewSmall", a)
+                        UiManager_1.UiManager.OpenView("PhoneMsgPanelViewSmall", a);
+                        break;
+                    case 5:
+                        var r = {
+                            ShortMessage: n,
+                            NeedShowTips: !0,
+                            NeedForceReadAllMsg: !0,
+                            OpenWay: 6,
+                            ViewType: 2
+                        };
+                        UiManager_1.UiManager.OpenView("PhoneMsgPanelViewSmall", r)
                 }
             }
             e.length = 0
@@ -87,7 +100,7 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase {
     }
     static RequestAllMsg() {
         var e = new Protocol_1.Aki.Protocol.Iaf;
-        Net_1.Net.Call(25495, e, e => {
+        Net_1.Net.Call(16871, e, e => {
             e && e.Faf && (ModelManager_1.ModelManager.PhoneMsgModel.InitChatShow(e.Vaf, e.jaf, e.Naf, e.Haf), ModelManager_1.ModelManager.PhoneMsgModel.AddMessages(e.Faf, void 0, !1))
         })
     }
@@ -96,20 +109,20 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase {
         if (n) {
             if (n.IsRead) return !0;
             var a = new Protocol_1.Aki.Protocol.baf,
-                a = (a.v9n = e, await Net_1.Net.CallAsync(29633, a));
+                a = (a.v9n = e, await Net_1.Net.CallAsync(21774, a));
             if (a) {
                 if (a.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return n.IsRead = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgSetAsRead, e), !0;
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 27421)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 17463)
             }
         }
         return !1
     }
     static async ShortMessageReplyAsync(e, n, a) {
         var r = new Protocol_1.Aki.Protocol.waf,
-            r = (r.v9n = e, r.$af = n, r.Waf = a, await Net_1.Net.CallAsync(28431, r));
+            r = (r.v9n = e, r.$af = n, r.Waf = a, await Net_1.Net.CallAsync(27664, r));
         if (r) {
             if (r.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return ModelManager_1.ModelManager.PhoneMsgModel.SetShortMsgOptionData(e, n, a), !0;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 23734)
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 15626)
         }
         return !1
     }
@@ -117,10 +130,10 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase {
         var n = ModelManager_1.ModelManager.PhoneMsgModel.GetPhoneMsgShortMsgDataByShortMsgId(e);
         if (n) {
             var a = new Protocol_1.Aki.Protocol.waf,
-                a = (a.v9n = e, await Net_1.Net.CallAsync(26271, a));
+                a = (a.v9n = e, await Net_1.Net.CallAsync(29548, a));
             if (a) {
                 if (a.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return n.IsReceived = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgSetReceived, e), !0;
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 23734)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 15626)
             }
         }
         return !1
@@ -130,18 +143,18 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase {
             r = ModelManager_1.ModelManager.PhoneMsgModel.GetPhoneMsgShortMsgDataByShortMsgId(e);
         if (r) {
             var o = new Protocol_1.Aki.Protocol.Uaf,
-                o = (o.v9n = e, o.Oaf = n, o.CM_ = a, await Net_1.Net.CallAsync(27695, o));
+                o = (o.v9n = e, o.Oaf = n, o.CM_ = a, await Net_1.Net.CallAsync(16244, o));
             if (o) {
                 if (o.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) return r.LatestProgress = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgReadProgressUpdate, e, n, a), !0;
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.G9n, 15531)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.G9n, 21282)
             }
         }
         return !1
     }
     static SendChangeChatDialogAndBgRequest(n, a) {
         var e = new Protocol_1.Aki.Protocol.kaf;
-        e.Vaf = n, e.jaf = a, Net_1.Net.Call(22847, e, e => {
-            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId = n, ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId = a, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatShowChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28969))
+        e.Vaf = n, e.jaf = a, Net_1.Net.Call(15838, e, e => {
+            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId = n, ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId = a, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgChatShowChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29399))
         })
     }
     static OpenAttachmentImgView(e) {
@@ -175,12 +188,14 @@ exports.PhoneMsgController = PhoneMsgController, (_a = PhoneMsgController).IsPho
     let r = {
         ShortMessage: void 0,
         NeedShowTips: !1,
+        NeedForceReadAllMsg: !1,
         OpenWay: e,
         ViewType: n
     };
     0 !== a && (a = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(a), r = {
         ShortMessage: a,
         NeedShowTips: !1,
+        NeedForceReadAllMsg: !1,
         OpenWay: e,
         ViewType: n
     }), UiManager_1.UiManager.OpenView("PhoneMsgPanelViewBig", r)

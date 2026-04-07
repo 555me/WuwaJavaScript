@@ -16,18 +16,18 @@ const CustomPromise_1 = require("../../../../../Core/Common/CustomPromise"),
     WorldMapSecondaryUiLayoutHelper_1 = require("./WorldMapSecondaryUiLayoutHelper");
 class WorldMapSecondaryUiAutoPilotContext {
     constructor(t) {
-        this.LayoutContext = t, this.RefreshPanelCallback = void 0, this.s9m = void 0, this.a9m = void 0, this.Ewg = void 0, this.l9m = void 0, this._9m = void 0, this.v3o = void 0, this.Iwg = () => {
+        this.LayoutContext = t, this.RefreshPanelCallback = void 0, this.s9m = void 0, this.a9m = void 0, this.wwg = void 0, this.l9m = void 0, this._9m = void 0, this.v3o = void 0, this.Pwg = () => {
             this.OnHandleTrackAutoPilot(!0)
-        }, this.Twg = () => {
+        }, this.Awg = () => {
             this.OnHandleTrackAutoPilot(!1)
-        }, this.bwg = () => {
+        }, this.Dwg = () => {
             ModelManager_1.ModelManager.AutoPilotModel.HideQuickTransferConfirmBox ? this.HandleQuickGotoAutoPilot() : this.UFf(this.HandleQuickGotoAutoPilot)
         }, this.I4o = t => {
             var e;
             9 === t.MarkType && ((e = this.v3o?.GetMarkItem(9, t.MarkId)) ? ((e = e).IsCreated = !0, this.U8f(e, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 87, "获取不到创建的自定义标记", ["MarkId", t.MarkId]))
         }, this.HandleQuickGotoAutoPilot = () => {
             var t = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
-            t ? ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(243)?.IsDriver ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle({
+            t ? ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(245)?.IsDriver ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle({
                 ClientReason: "QuickGotoAutoPilot",
                 TargetPosition: t.StartPoint.ToUeVector(),
                 TargetRotation: t.GetStartRotator(),
@@ -52,10 +52,10 @@ class WorldMapSecondaryUiAutoPilotContext {
         this.a9m?.SetUIActive(t)
     }
     SetAutoPilotNavBtnActive(t) {
-        this.Ewg?.GetOriginalItem()?.SetUIActive(t)
+        this.wwg?.GetOriginalItem()?.SetUIActive(t)
     }
     UpdateAutoPilotNavBtn(t, e) {
-        this.Ewg?.RefreshUi(t, e)
+        this.wwg?.RefreshUi(t, e)
     }
     RefreshAutoPilotTrackBtnGroup(t) {
         this.l9m?.GetOriginalItem()?.SetUIActive(t), t && (t = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult(), this.SetBtnGoQuickEnable(ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi && !t?.GetIsShowPlayerToTargetLine()))
@@ -70,7 +70,7 @@ class WorldMapSecondaryUiAutoPilotContext {
         this.v3o = t
     }
     async InitAutoPilotUi() {
-        this.Ewg = new AutoPilotNavBtnView_1.AutoPilotNavBtnView(this), this.Ewg.OnBtnClickCallback = this.Iwg, await this.Ewg.CreateThenShowByResourceIdAsync("UiItem_AutocruiseNavBtn", this.s9m), this.l9m = new AutoPilotTrackBtnGroup_1.AutoPilotTrackBtnGroup, this.l9m.BtnGoQuickCallback = this.bwg, this.l9m.BtnCancelCallback = this.Twg, await this.l9m.CreateThenShowByResourceIdAsync("PnlSetOutBtn", this.s9m)
+        this.wwg = new AutoPilotNavBtnView_1.AutoPilotNavBtnView(this), this.wwg.OnBtnClickCallback = this.Pwg, await this.wwg.CreateThenShowByResourceIdAsync("UiItem_AutocruiseNavBtn", this.s9m), this.l9m = new AutoPilotTrackBtnGroup_1.AutoPilotTrackBtnGroup, this.l9m.BtnGoQuickCallback = this.Dwg, this.l9m.BtnCancelCallback = this.Awg, await this.l9m.CreateThenShowByResourceIdAsync("PnlSetOutBtn", this.s9m)
     }
     async OnHandleTrackAutoPilot(t) {
         var e = this.LayoutContext.MarkItem;
@@ -95,7 +95,7 @@ class WorldMapSecondaryUiAutoPilotContext {
                 this.RefreshPanelCallback?.(t), ModelManager_1.ModelManager.AutoPilotModel?.SetTrackingMarkItem(t), o.SetResult()
             }), await o.Promise
         } else ModelManager_1.ModelManager.AutoPilotModel?.SetTrackingMarkItem(void 0);
-        this.SetDownStateBtnRootActive(!e), this.RefreshAutoPilotTrackBtnGroup(e), this.Ewg?.RefreshUi(e)
+        this.SetDownStateBtnRootActive(!e), this.RefreshAutoPilotTrackBtnGroup(e), this.wwg?.RefreshUi(e)
     }
     UFf(t) {
         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(427);

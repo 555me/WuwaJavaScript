@@ -13,24 +13,24 @@ const UE = require("ue"),
     TetrisShapePanel_1 = require("./TetrisShapePanel");
 class TetrisShapeBagGridView extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.bjo = void 0, this.Pe = void 0, this.Xy = -1, this.zuC = void 0, this._Vf = void 0, this.YIC = !1, this.JIC = !1, this.sTC = !1, this.OnViewBeginDrag = void 0, this.OnViewDrag = void 0, this.OnViewEndDrag = void 0, this.MR1 = (t, i = !1) => !!this.Dfd() && (!(!this.YIC || i) || (this.sTC = !1, this.bjo?.SetUiActive(!1), !!this.OnViewBeginDrag && this.OnViewBeginDrag(t, this.Pe))), this.Agt = t => !!this.OnViewDrag && this.OnViewDrag(t), this.ER1 = t => {
-            if (this.sTC) return !1;
-            this.sTC = !0, this.bjo?.SetUiActive(!0);
-            t = this.JIC ? void 0 : t;
-            return this.JIC = !1, !!this.OnViewEndDrag && this.OnViewEndDrag(t, this.Xy, this.Pe)
+        super(...arguments), this.bjo = void 0, this.Pe = void 0, this.Xy = -1, this.fdC = void 0, this._Vf = void 0, this.vVC = !1, this.yVC = !1, this.WVC = !1, this.OnViewBeginDrag = void 0, this.OnViewDrag = void 0, this.OnViewEndDrag = void 0, this.MR1 = (t, i = !1) => !!this.Dfd() && (!(!this.vVC || i) || (this.WVC = !1, this.bjo?.SetUiActive(!1), !!this.OnViewBeginDrag && this.OnViewBeginDrag(t, this.Pe))), this.Agt = t => !!this.OnViewDrag && this.OnViewDrag(t), this.ER1 = t => {
+            if (this.WVC) return !1;
+            this.WVC = !0, this.bjo?.SetUiActive(!0);
+            t = this.yVC ? void 0 : t;
+            return this.yVC = !1, !!this.OnViewEndDrag && this.OnViewEndDrag(t, this.Xy, this.Pe)
         }, this.Ngo = () => {
             var t, i;
-            this.YIC ? (this.YIC = !1, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(), t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.ER1(t)) : (this.YIC = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging(), this.YIC && (t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), (i = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && i.HideCloseBtn(), this.MR1(t, !0), this.Agt(t)))
+            this.vVC ? (this.vVC = !1, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(), t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.ER1(t)) : (this.vVC = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging(), this.vVC && (t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), (i = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && i.HideCloseBtn(), this.MR1(t, !0), this.Agt(t)))
         }, this.GFo = () => {
             var t;
-            this.YIC && (this.YIC = !1, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(), t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.ER1(t))
-        }, this.zIC = () => {
+            this.vVC && (this.vVC = !1, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(), t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.ER1(t))
+        }, this.SVC = () => {
             var t;
-            this.YIC && (this.YIC = !1, this.JIC = !0, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(), t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.ER1(t))
+            this.vVC && (this.vVC = !1, this.yVC = !0, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(), t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.ER1(t))
         }
     }
     SetPoolManager(t) {
-        this.zuC = t, this.bjo && this.bjo.SetPoolManager(t)
+        this.fdC = t, this.bjo && this.bjo.SetPoolManager(t)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,18 +40,18 @@ class TetrisShapeBagGridView extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.bjo = new TetrisShapePanel_1.TetrisShapePanel, await this.bjo.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.zuC && this.bjo.SetPoolManager(this.zuC)
+        this.bjo = new TetrisShapePanel_1.TetrisShapePanel, await this.bjo.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.fdC && this.bjo.SetPoolManager(this.fdC)
     }
     OnStart() {
-        this.GetButton(0)?.OnPointerBeginDragCallBack.Bind(this.MR1), this.GetButton(0)?.OnPointerDragCallBack.Bind(this.Agt), this.GetButton(0)?.OnPointerEndDragCallBack.Bind(this.ER1), this.GetButton(0)?.OnPointDownCallBack.Bind(this.Ngo), this.GetButton(0)?.OnPointUpCallBack.Bind(this.GFo), this.GetButton(0)?.OnPointCancelCallBack.Bind(this.GFo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.zIC), this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.GetButton(0)?.OnPointerBeginDragCallBack.Bind(this.MR1), this.GetButton(0)?.OnPointerDragCallBack.Bind(this.Agt), this.GetButton(0)?.OnPointerEndDragCallBack.Bind(this.ER1), this.GetButton(0)?.OnPointDownCallBack.Bind(this.Ngo), this.GetButton(0)?.OnPointUpCallBack.Bind(this.GFo), this.GetButton(0)?.OnPointCancelCallBack.Bind(this.GFo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.SVC), this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     PlayRefreshAnimation() {
         this._Vf.PlayLevelSequenceByName("Refresh")
     }
     Refresh(t, i, e) {
-        this.Pe = t, this.Xy = e, this.bjo.RefreshView(t), this.BdC()
+        this.Pe = t, this.Xy = e, this.bjo.RefreshView(t), this.SfC()
     }
-    BdC() {
+    SfC() {
         var t = this.GetButton(0);
         t && t.RootUIComp.SetRaycastTarget(void 0 !== this.Pe)
     }
@@ -63,7 +63,7 @@ class TetrisShapeBagGridView extends GridProxyAbstract_1.GridProxyAbstract {
         return void 0 !== this.Pe
     }
     OnBeforeDestroy() {
-        this._Vf?.Clear(), this._Vf = void 0, this.YIC = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.zIC)
+        this._Vf?.Clear(), this._Vf = void 0, this.vVC = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.SVC)
     }
 }
 exports.TetrisShapeBagGridView = TetrisShapeBagGridView;

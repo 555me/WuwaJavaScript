@@ -46,7 +46,7 @@ let SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = class Sc
         return this.JUn = MathUtils_1.MathUtils.LongToBigInt(e?.Xys?._Vn), !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(215), this.Hte ? (this.wsn = this.Entity.GetComponent(209), this.wsn ? (this.mBe = this.Entity.GetComponent(144), this.mBe ? (this.vtn = this.Entity.GetComponent(91), this.vtn ? (ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() || (this.Wpo = this.Hte.CreatureData.GetCreatureDataId(), this.wsn.AddTag(HIT_CONDITION_TAGID), this.Xln = this.Entity.GetComponent(165), this.Xln.RegisterComponent(this), this.vtn.AddOnPlayerOverlapCallback(this.Q1n)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少RangeComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少LevelTagComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 Actor Component Undefined"), !1)
+        return this.Hte = this.Entity.GetComponent(217), this.Hte ? (this.wsn = this.Entity.GetComponent(211), this.wsn ? (this.mBe = this.Entity.GetComponent(146), this.mBe ? (this.vtn = this.Entity.GetComponent(93), this.vtn ? (ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() || (this.Wpo = this.Hte.CreatureData.GetCreatureDataId(), this.wsn.AddTag(HIT_CONDITION_TAGID), this.Xln = this.Entity.GetComponent(167), this.Xln.RegisterComponent(this), this.vtn.AddOnPlayerOverlapCallback(this.Q1n)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少RangeComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少LevelTagComponent", ["CreatureDataId", this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["PlayerId", this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 Actor Component Undefined"), !1)
     }
     OnEnd() {
         return this.vtn?.RemoveOnPlayerOverlapCallback(this.Q1n), this.rdn && TimerSystem_1.TimerSystem.Remove(this.rdn) && this._dn(), !0
@@ -58,10 +58,10 @@ let SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = class Sc
         var e = Global_1.Global.BaseCharacter;
         if (!e) return !1;
         var e = e.CharacterActorComponent.Entity,
-            t = e.CheckGetComponent(185);
+            t = e.CheckGetComponent(187);
         if (!t) return !1;
         let o = 0 < t.GetBuffTotalStackById(this.eHr);
-        t = e.CheckGetComponent(203);
+        t = e.CheckGetComponent(205);
         return t && (o ||= 0 < (t.GetFormationBuffComp()?.GetBuffTotalStackById(this.eHr) ?? 0)), o
     }
     hdn() {
@@ -77,5 +77,5 @@ let SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = class Sc
         })
     }
 };
-SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(216)], SceneItemBuffConsumerComponent), exports.SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent;
+SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(218)], SceneItemBuffConsumerComponent), exports.SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent;
 //# sourceMappingURL=SceneItemBuffConsumerComponent.js.map

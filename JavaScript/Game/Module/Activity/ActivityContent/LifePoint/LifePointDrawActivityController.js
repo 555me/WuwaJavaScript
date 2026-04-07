@@ -43,18 +43,18 @@ class LifePointDrawActivityController extends ActivityControllerBase_1.ActivityC
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(29967, this.RPu)
+        Net_1.Net.Register(16454, this.RPu)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29967)
+        Net_1.Net.UnRegister(16454)
     }
     wPu(e) {
         if (ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) return ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)
     }
     RequestStartChallenge(e, t) {
         var r = new Protocol_1.Aki.Protocol.eAu;
-        r.s5n = t, ModelManager_1.ModelManager.LifePointDrawModel.CurrentChallengeFinishState = ModelManager_1.ModelManager.LifePointDrawModel.GetChallengeFinishState(e, t), Net_1.Net.Call(27540, r, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19904)
+        r.s5n = t, ModelManager_1.ModelManager.LifePointDrawModel.CurrentChallengeFinishState = ModelManager_1.ModelManager.LifePointDrawModel.GetChallengeFinishState(e, t), Net_1.Net.Call(18457, r, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26320)
         })
     }
     async OpenLifePointDrawActivityView() {

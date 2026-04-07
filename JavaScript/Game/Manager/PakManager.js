@@ -7,6 +7,7 @@ const puerts_1 = require("puerts"),
     Log_1 = require("../../Core/Common/Log"),
     MultiTextLang_1 = require("../../Core/Define/ConfigQuery/MultiTextLang"),
     TimerSystem_1 = require("../../Core/Timer/TimerSystem"),
+    Platform_1 = require("../../Launcher/Platform/Platform"),
     AppUtil_1 = require("../../Launcher/Update/AppUtil"),
     PakKeyUpdate_1 = require("../../Launcher/Update/PakKeyUpdate"),
     ConfirmBoxDefine_1 = require("../Module/ConfirmBox/ConfirmBoxDefine"),
@@ -15,7 +16,7 @@ const puerts_1 = require("puerts"),
     ControllerHolder_1 = require("./ControllerHolder");
 class PakManager {
     static Init() {
-        void 0 !== PakManager.xBe && (TimerSystem_1.GameplayTimerSystem.Remove(PakManager.xBe), PakManager.xBe = void 0), UE.KuroPakKeyLibrary.BindPakMountedCallback((0, puerts_1.toManualReleaseDelegate)(PakManager.Upm)), PakManager.vih(), PakManager.Mih()
+        void 0 !== PakManager.xBe && (TimerSystem_1.GameplayTimerSystem.Remove(PakManager.xBe), PakManager.xBe = void 0), UE.KuroPakKeyLibrary.BindPakMountedCallback((0, puerts_1.toManualReleaseDelegate)(PakManager.Upm)), PakManager.vih(), Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.StartSha1Check(), PakManager.Mih()
     }
     static TestPakMounted() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 21, "测试Pak挂载");

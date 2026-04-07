@@ -25,14 +25,14 @@ const puerts_1 = require("puerts"),
     CharRuntimeMaterialControllerGroupInfo_1 = require("../Components/MaterialController/CharRuntimeMaterialControllerGroupInfo");
 class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     constructor() {
-        super(...arguments), this.RenderType = void 0, this.InteractionConfig = void 0, this.DecalShadowConfig = void 0, this.AllRenderComps = void 0, this.AllRenderCompsMap = void 0, this.IsInit = !1, this.IsStartInvoke = !1, this.DeltaTime = 0, this.IsOnMobile = !1, this.AllMaterialControlRuntimeDataGroupMap = void 0, this.IndexCount = 0, this.TempRemoveList = void 0, this.SequenceHandleIds = void 0, this.IsDebug = !1, this.CachedOwner = void 0, this.CachedOwnerName = "", this.CachedOwnerEntity = void 0, this.LogicOwner = void 0, this.IsLogicOwnerTsEffectActor = !1, this.IsUiUpdate = !1, this.MonsterUseBodyEffect = !1, this.UseMaterialContainerV2 = !0, this.CanUpdate = !0, this.UseProxy = !1, this.ProxyMaterialsOverride = void 0, this.ProxyRenderInMainPass = !1, this.ProxyRenderShadow = !1, this.ProxyRenderTrail = !1, this.Proxy = void 0, this.DitherRemap = 0, this.PreBodyInfoRuntimeInitEvent = e => {
+        super(...arguments), this.RenderType = void 0, this.InteractionConfig = void 0, this.DecalShadowConfig = void 0, this.AllRenderComps = void 0, this.AllRenderCompsMap = void 0, this.IsInit = !1, this.IsStartInvoke = !1, this.DeltaTime = 0, this.IsOnMobile = !1, this.AllMaterialControlRuntimeDataGroupMap = void 0, this.IndexCount = 0, this.TempRemoveList = void 0, this.SequenceHandleIds = void 0, this.IsDebug = !1, this.CachedOwner = void 0, this.CachedOwnerName = "", this.CachedOwnerEntity = void 0, this.LogicOwner = void 0, this.IsLogicOwnerTsEffectActor = !1, this.IsUiUpdate = !1, this.MonsterUseBodyEffect = !1, this.UseMaterialContainerV2 = !0, this.CanUpdate = !0, this.UseProxy = !1, this.ProxyMaterialsOverride = void 0, this.ProxyRenderInMainPass = !1, this.ProxyRenderShadow = !1, this.ProxyRenderTrail = !1, this.Proxy = void 0, this.DitherRemap = 0, this.MotorExtraComp = void 0, this.PreBodyInfoRuntimeInitEvent = e => {
             this.PreBodyInfoRuntimeInit(e)
         }, this.PostBodyInfoRuntimeInitEvent = e => {
             this.PostBodyInfoRuntimeInit(e)
         }, this.DisableFightDither = !1, this.FightDitherRateCache = 1, this.OnRoleGoDownFinishEventAdded = !1, this.RemoveInteractionOnRoleGoDownFinish = void 0, this.IsInDebugModeInternal = !1, this.IsRecordInternal = !1
     }
     Constructor() {
-        this.RenderType = void 0, this.AllRenderComps = void 0, this.AllRenderCompsMap = void 0, this.IsInit = !1, this.IsStartInvoke = !1, this.DeltaTime = 0, this.IsOnMobile = !1, this.AllMaterialControlRuntimeDataGroupMap = void 0, this.IndexCount = 0, this.TempRemoveList = void 0, this.SequenceHandleIds = void 0, this.IsDebug = !1, this.CachedOwner = void 0, this.CachedOwnerName = "", this.CachedOwnerEntity = void 0, this.LogicOwner = void 0, this.IsLogicOwnerTsEffectActor = !1, this.IsUiUpdate = !1, this.UseMaterialContainerV2 = !0, this.CanUpdate = !0, this.Proxy = void 0, this.PreBodyInfoRuntimeInitEvent = e => {
+        this.RenderType = void 0, this.AllRenderComps = void 0, this.AllRenderCompsMap = void 0, this.IsInit = !1, this.IsStartInvoke = !1, this.DeltaTime = 0, this.IsOnMobile = !1, this.AllMaterialControlRuntimeDataGroupMap = void 0, this.IndexCount = 0, this.TempRemoveList = void 0, this.SequenceHandleIds = void 0, this.IsDebug = !1, this.CachedOwner = void 0, this.CachedOwnerName = "", this.CachedOwnerEntity = void 0, this.LogicOwner = void 0, this.IsLogicOwnerTsEffectActor = !1, this.IsUiUpdate = !1, this.UseMaterialContainerV2 = !0, this.CanUpdate = !0, this.Proxy = void 0, this.MotorExtraComp = void 0, this.PreBodyInfoRuntimeInitEvent = e => {
             this.PreBodyInfoRuntimeInit(e)
         }, this.PostBodyInfoRuntimeInitEvent = e => {
             this.PostBodyInfoRuntimeInit(e)
@@ -165,7 +165,7 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     GetTimeDilation(e = void 0) {
         let t = RenderModuleController_1.RenderModuleController.IsGamePaused ? 0 : RenderModuleController_1.RenderModuleController.GlobalTimeDilation;
         var i;
-        return 0 === t ? 0 : (this.LogicOwner && this.IsLogicOwnerTsEffectActor ? EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.CachedOwnerEntity?.GetComponent(190)) && (1 < (i = this.CachedOwnerEntity.TimeDilation * i.CurrentTimeScale) ? t *= i : e && (e.LogicalTimeDilation = i)), t)
+        return 0 === t ? 0 : (this.LogicOwner && this.IsLogicOwnerTsEffectActor ? EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.CachedOwnerEntity?.GetComponent(192)) && (1 < (i = this.CachedOwnerEntity.TimeDilation * i.CurrentTimeScale) ? t *= i : e && (e.LogicalTimeDilation = i)), t)
     }
     GetInWater(e = 2) {
         return this.GetComponent(RenderConfig_1.RenderConfig.IdSceneInteraction)?.GetInWater(e)
@@ -428,6 +428,15 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     SetShouldCastShadow(e) {
         var t = this.GetComponent(RenderConfig_1.RenderConfig.IdDecalShadow);
         t && t.SetShouldCastShadow(e)
+    }
+    AddMotorExtraCompInner(e) {
+        this.MotorExtraComp?.IsValid || (this.MotorExtraComp = new UE.BP_MotorExtraComponent_C), this.MotorExtraComp?.AddAllMotorExtraComponent_Func(e, this.GetOwner())
+    }
+    AddMotorExtraComp(e) {
+        this.AddMotorExtraCompInner(e)
+    }
+    RemoveMotorExtraComp() {
+        this.MotorExtraComp?.IsValid() && this.MotorExtraComp.RemoveAllMotorExtraComponent_Func()
     }
     Update(e) {
         if (this.CanUpdate && this.IsValid()) {

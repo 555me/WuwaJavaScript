@@ -211,7 +211,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
     static obo(t) {
         if (t.DefaultListener) {
             let i = t.DefaultListener;
-            if (i.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.kiC(t);
+            if (i.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.nrC(t);
             var a;
             if (!(i = i.GetNavigationGroup()?.SuitableListenerByNoDynamic && (a = this.FindSuitableListenerWithoutLayout(t)) ? a : i).IsScrollOrLayoutActor() && i.IsCanFocus()) return i
         }
@@ -223,7 +223,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
             t = this.nbo(i, t);
             if (t) return t
         }
-        return this.kiC(i)
+        return this.nrC(i)
     }
     static sFf(a, i) {
         let e = void 0;
@@ -239,7 +239,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
         return e
     }
-    static qiC(i, t) {
+    static srC(i, t) {
         let a = void 0;
         var e = t.GetScrollOrLayoutActor(),
             n = i.MultiTemplateScrollSortListenerList;
@@ -250,9 +250,9 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         return a
     }
     static rbo(i, t) {
-        return t.HasDynamicScrollView() ? UiNavigationNewController.sFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.qiC(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
+        return t.HasDynamicScrollView() ? UiNavigationNewController.sFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.srC(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
     }
-    static kiC(a) {
+    static nrC(a) {
         let e = void 0;
         for (let i = 0, t = a.ListenerList.length; i < t; ++i) {
             var n = a.ListenerList[i],

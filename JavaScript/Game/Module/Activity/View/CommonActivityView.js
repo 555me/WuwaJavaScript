@@ -134,12 +134,12 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
     }
     bvt() {
         var i = [],
-            t = ConfigManager_1.ConfigManager.ActivityConfig.GetAllActivityFilter();
+            t = this._NC();
         if (t) {
             var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities();
-            for (const n of t) {
-                var s = this.FilterActivitiesByTabId(e, n.Id);
-                0 !== s.length && (0 < i.length && n.Id === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && i.push({
+            for (const r of t) {
+                var s, n = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityFilter(r);
+                n && 0 !== (s = this.FilterActivitiesByTabId(e, n.Id)).length && (0 < i.length && n.Id === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && i.push({
                     IsLineType: !0
                 }), i.push({
                     Id: n.Id,
@@ -150,6 +150,20 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
                 }))
             }
             this.yvt = i, this.YPd.RefreshByData(this.yvt)
+        }
+    }
+    _NC() {
+        var i = ConfigManager_1.ConfigManager.ActivityConfig.GetAllActivityFilter();
+        if (i) {
+            var t = [];
+            for (const s of i) {
+                var e = {
+                    Id: s.Id,
+                    SortId: s.SortId
+                };
+                t.push(e)
+            }
+            return t.sort((i, t) => i.SortId - t.SortId), t.map(i => i.Id)
         }
     }
     I5e() {
@@ -243,7 +257,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities(),
             s = (this.h5e = this.FilterActivitiesByTabId(e, i), this.IsPermanentTab(i) && this.ZPd !== ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID && (this.h5e = this.h5e.filter(i => i.LocalConfig.PermanentFilterType === this.ZPd)), new LogReportDefine_1.OnClickActivityCategorytab);
         1 === i ? s.i_type = 1 : 3 === i ? s.i_type = 2 : i === ActivityCommonDefine_1.ACTIVITY_PERMANENT_TAB_ID && (s.i_type = 3), s.o_content = [];
-        for (const h of this.h5e) s.o_content.push(new ActivityDefine_1.ActivityLogReportInfo(h.Id, Number(h.Type)));
+        for (const r of this.h5e) s.o_content.push(new ActivityDefine_1.ActivityLogReportInfo(r.Id, Number(r.Type)));
         ControllerHolder_1.ControllerHolder.LogReportController.LogReport(s), await this.i5e.RefreshByDataAsync(this.h5e);
         let n = 0;
         for (let i = 0; i < this.h5e.length; i++)
@@ -258,7 +272,9 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
         this.D5e(t), await this.R5e(t, i)
     }
     D5e(i) {
-        this.t5e = i.GetHelpId(), this.lqe.SetHelpBtnActive(0 !== this.t5e), this.bel.SetActive(i.LocalConfig.ShowPermanentTips), this.RefreshTabIcon()
+        this.t5e = i.GetHelpId(), this.lqe.SetHelpBtnActive(0 !== this.t5e), this.bel.SetActive(i.LocalConfig.ShowPermanentTips);
+        i = i.LocalConfig.HideTabSidebar;
+        this.GetScrollViewWithScrollbar(1).RootUIComp?.SetUIActive(!i), this.RefreshTabIcon()
     }
     async WNe(i) {
         const t = new CustomPromise_1.CustomPromise;
@@ -323,7 +339,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
                 s = [t.find(i => i.Id === ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID)];
             if (e) {
                 var n = new Set(e.Activities?.map(i => i.LocalConfig.PermanentFilterType) ?? []);
-                for (const h of t) h.Id !== ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID && n.has(h.Id) && s.push(h)
+                for (const r of t) r.Id !== ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID && n.has(r.Id) && s.push(r)
             }
             let i = s.findIndex(i => i.Id === this.ZPd); - 1 === i && (i = 0), this.JPd.InitScroll(s, i => {
                 return new LguiUtil_1.TableTextArgNew(i.FilterName)

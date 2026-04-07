@@ -92,7 +92,7 @@ class CameraGuideController extends CameraControllerBase_1.CameraControllerBase 
     }
     Hqc() {
         var t;
-        return !!this.Camera.CharacterEntityHandle?.Valid && !!(t = this.Camera.CharacterEntityHandle.Entity.GetComponent(67))?.Valid && t.HasCameraInput()
+        return !!this.Camera.CharacterEntityHandle?.Valid && !!(t = this.Camera.CharacterEntityHandle.Entity.GetComponent(69))?.Valid && t.HasCameraInput()
     }
     CameraGuideFinishStaying() {
         this.j6m = !0

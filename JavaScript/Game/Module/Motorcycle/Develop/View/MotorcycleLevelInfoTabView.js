@@ -40,7 +40,7 @@ class MotorcycleLevelInfoTabView extends UiTabViewBase_1.UiTabViewBase {
             return e.ShowReceivedCallBack = this.tmu, e
         }, this.OWe = () => new MotorcycleLevelAttrItem_1.MotorcycleLevelAttrItem, this.Fmf = () => {
             var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurLevel();
-            this.qVl = e, this.h6g(), this.qmf()
+            this.qVl = e, this.B8g(), this.qmf()
         }, this.kWm = () => {
             var e = [];
             for (const r of ConfigManager_1.ConfigManager.MotorConfig.GetAllMotorLevelHintList()) {
@@ -112,7 +112,7 @@ class MotorcycleLevelInfoTabView extends UiTabViewBase_1.UiTabViewBase {
         this.Wnu.ReloadView(this.Bmf.length, this.Bmf, e), this.AXf.SetFunction(this.Hmf), this.qVl = t
     }
     OnBeforeShow() {
-        this.h6g()
+        this.B8g()
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopInfoUpdate, this.Fmf)
@@ -165,7 +165,7 @@ class MotorcycleLevelInfoTabView extends UiTabViewBase_1.UiTabViewBase {
         }
         return i
     }
-    h6g() {
+    B8g() {
         this.xmf.SetUiActive(0 !== ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()), this.xmf.Refresh()
     }
     $mf() {

@@ -91,7 +91,7 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
     }
     PlayMontageTaskWhenReady(t, e, i, s = -1) {
         var o, n = this.UOr.get(t);
-        n ? (n.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = n.MontageName, o.V7s = n.MontagePathHash, o.vVn = 1, o.MVn = "", o.SVn = e, this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(27168, this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), n.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
+        n ? (n.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = n.MontageName, o.V7s = n.MontagePathHash, o.vVn = 1, o.MVn = "", o.SVn = e, this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(21158, this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), n.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
     }
     EndMontageTask(t) {
         var e = this.UOr.get(t);
@@ -151,5 +151,5 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
         return i ? void 0 === (e = this.P2l.get(t)) ? (i = UE.KuroStaticLibrary.IsMontageContainGivenAnimNotify(i, BaseMontageComponent_1.x2l), this.P2l.set(t, i), i) : e : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "montage找不到", ["Name", t]), !1)
     }
 };
-BaseMontageComponent.x2l = void 0, BaseMontageComponent.RemainedTriggerOn = !0, BaseMontageComponent = BaseMontageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(24)], BaseMontageComponent), exports.BaseMontageComponent = BaseMontageComponent;
+BaseMontageComponent.x2l = void 0, BaseMontageComponent.RemainedTriggerOn = !0, BaseMontageComponent = BaseMontageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(26)], BaseMontageComponent), exports.BaseMontageComponent = BaseMontageComponent;
 //# sourceMappingURL=BaseMontageComponent.js.map

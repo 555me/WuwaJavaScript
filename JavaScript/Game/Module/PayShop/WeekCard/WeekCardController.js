@@ -12,20 +12,20 @@ class WeekCardController extends UiControllerBase_1.UiControllerBase {
         return !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22881, this.dLg)
+        Net_1.Net.Register(16169, this.dLg)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22881)
+        Net_1.Net.UnRegister(16169)
     }
     static async RequestWeekCardInfo(e) {
         var r = Protocol_1.Aki.Protocol.akf.create(),
-            e = (r.ukf = e, await Net_1.Net.CallAsync(20698, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17019) && (ModelManager_1.ModelManager.WeekCardModel.SetWeekCardInfo(e.OUs), !0)
+            e = (r.ukf = e, await Net_1.Net.CallAsync(25357, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 25168) && (ModelManager_1.ModelManager.WeekCardModel.SetWeekCardInfo(e.OUs), !0)
     }
     static async RequestWeekCardReward(e) {
         var r = Protocol_1.Aki.Protocol.lkf.create(),
-            e = (r.mkf = e, await Net_1.Net.CallAsync(19754, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17546)
+            e = (r.mkf = e, await Net_1.Net.CallAsync(28370, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 25491)
     }
 }(exports.WeekCardController = WeekCardController).dLg = e => {
     ModelManager_1.ModelManager.WeekCardModel.SetWeekCardInfo(e.OUs)

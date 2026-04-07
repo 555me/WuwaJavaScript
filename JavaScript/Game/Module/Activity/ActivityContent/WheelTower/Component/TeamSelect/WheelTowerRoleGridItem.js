@@ -14,29 +14,30 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
     OnStart() {
         this.BindOnCanExecuteChange(() => !1)
     }
-    OnRefresh(o, e, t) {
+    OnRefresh(o, e, r) {
         if (0 === o) {
-            const M = {
+            const g = {
                 Type: 6,
                 IsClickable: !1
             };
-            this.Apply(M), void this.SetSelected(!1, !0)
+            this.Apply(g), void this.SetSelected(!1, !0)
         } else {
             this.dFe = o;
-            var r = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(o),
+            var t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(o),
                 a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o),
                 i = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(o),
                 l = ModelManager_1.ModelManager.WheelTowerModel.GetRoleSlot(o),
                 l = -1 === l ? void 0 : l + 1,
-                s = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(o),
-                n = i <= 0,
-                d = !s && !n && void 0 !== ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(o);
+                n = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(o),
+                d = i <= 0,
+                s = !n && !d && void 0 !== ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(o);
             let e = 0;
-            e = s ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(o)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : a.GetLevelData().GetLevel();
-            const M = {
+            e = n ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(o)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : a.GetLevelData().GetLevel();
+            var M = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(o);
+            const g = {
                 Type: 2,
                 Data: a,
-                ItemConfigId: r,
+                ItemConfigId: t,
                 SkinId: a.GetRoleSkinId(),
                 BottomTextId: "Text_LevelShow_Text",
                 BottomTextParameter: [e],
@@ -46,10 +47,11 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
                     Color: 0 < i ? TowerData_1.highColor : TowerData_1.redColor
                 },
                 Index: l,
-                IsDisable: n
+                IsDisable: d,
+                SkillBranchIndex: -1 < M ? M : void 0
             };
-            this.SetUseFixedAsync(!0), this.Apply(M), this.SetWarningTips(d), this.SetTemplateIcon(s);
-            a = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceRole(r), i = (this.SetUpgradeArrow(a), ModelManager_1.ModelManager.WheelTowerModel.IsSelectRole(o));
+            this.SetUseFixedAsync(!0), this.Apply(g), this.SetWarningTips(s), this.SetTemplateIcon(n);
+            a = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceRole(t), i = (this.SetUpgradeArrow(a), ModelManager_1.ModelManager.WheelTowerModel.IsSelectRole(o));
             this.GetItemGridExtendToggle().SetToggleStateForce(i ? 1 : 0, !1)
         }
     }

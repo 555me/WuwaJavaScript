@@ -4,7 +4,6 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CommonQteSelectOptionContext = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    QteDefine_1 = require("../QteDefine"),
     CommonQteContextBase_1 = require("./CommonQteContextBase");
 class CommonQteSelectOptionContext extends CommonQteContextBase_1.CommonQteContextBase {
     constructor() {
@@ -26,7 +25,7 @@ class CommonQteSelectOptionContext extends CommonQteContextBase_1.CommonQteConte
         return this.OnGetAction(t)
     }
     OnGetAction(t) {
-        return this.Config && 0 < (t = this.Config.BaseConfig.SelectOptionConfig.UIConfigList.Get(t ?? 0).Action) && t < QteDefine_1.qteInputActions.length ? QteDefine_1.qteInputActions[t] : void 0
+        if (this.Config) return t = this.Config.BaseConfig.SelectOptionConfig.UIConfigList.Get(t ?? 0).Action, CommonQteContextBase_1.CommonQteContextBase.GetQteActionNameByActionId(t, this.QteId)
     }
     OnGetUiConfig() {
         if (this.Config) return this.Config.BaseConfig.SelectOptionConfig

@@ -8,7 +8,7 @@ class TsAnimNotifyCatapult extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, t) {
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e.CharacterActorComponent.Entity?.GetComponent(35)).StartCatapult(), !0
+        return e instanceof TsBaseCharacter_1.default && (e.CharacterActorComponent.Entity?.GetComponent(37)).StartCatapult(), !0
     }
     GetNotifyName() {
         return "轨迹运动"

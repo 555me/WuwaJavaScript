@@ -179,7 +179,7 @@ let InstFightStartRecord = class InstFightStartRecord extends PlayerCommonLogDat
     }),
     LoginProcessLink = (DeathRecord = __decorate([CheckEventIdUnique("102706")], DeathRecord), exports.DeathRecord = DeathRecord, class LoginProcessLink extends CommonLogData {
         constructor() {
-            super(...arguments), this.event_id = "18000", this.s_trace_id = "", this.s_user_id = "", this.s_user_name = "", this.s_login_step = "", this.s_app_version = "", this.s_launcher_version = "", this.s_resource_version = "", this.s_client_version = "", this.i_error_code = 0, this.s_cpu_info = "", this.s_device_info = "", this.s_driver_date = "", this.s_device_id = "", this.s_command_line = "", this.s_os = "", this.s_os_version = ""
+            super(...arguments), this.event_id = "18000", this.s_trace_id = "", this.s_user_id = "", this.s_user_name = "", this.s_login_step = "", this.s_app_version = "", this.s_launcher_version = "", this.s_resource_version = "", this.s_client_version = "", this.i_error_code = 0, this.s_cpu_info = "", this.s_device_info = "", this.s_driver_date = "", this.s_device_id = "", this.s_command_line = "", this.s_os = "", this.s_os_version = "", this.o_ini_info = []
         }
     }),
     ReconvProcessLink = (LoginProcessLink = __decorate([CheckEventIdUnique("18000")], LoginProcessLink), exports.LoginProcessLink = LoginProcessLink, class ReconvProcessLink extends CommonLogData {

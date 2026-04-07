@@ -32,7 +32,7 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
         ]
     }
     async OnBeforeStartAsync() {
-        this.InitChildType(43), await this.NewAllKeyItems(), this.etf(), this.SetVisible(1, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(9)), this.Ore()
+        this.InitChildType(44), await this.NewAllKeyItems(), this.etf(), this.SetVisible(1, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(9)), this.Ore()
     }
     async NewAllKeyItems() {
         var e = [this.GetItem(1).GetOwner(), this.GetItem(2).GetOwner(), this.GetItem(3).GetOwner()];

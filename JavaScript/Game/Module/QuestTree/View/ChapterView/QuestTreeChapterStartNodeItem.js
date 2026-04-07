@@ -35,7 +35,7 @@ class QuestTreeChapterStartNodeItem extends UiPanelBase_1.UiPanelBase {
         this.Rom = this.GetUiSizeControlByOther(5).GetAdditionalHeight(), this.iwd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), () => QuestTreeNodeItemFactory_1.QuestTreeNodeItemFactory.Instance.CreateLogicalNodeItem(4)), this.rwd(), this.sKe = TickSystem_1.TickSystem.Add(this.J_, "QuestTreeChapterStartNodeItem", 0, !0, void 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId
     }
     OnBeforeDestroy() {
-        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId)
+        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RemoveHeightBalanceValue(this.Pe.Id)
     }
     async RefreshByData(e) {
         this.Pe = e, this.rwd(), await this.nOe()

@@ -18,7 +18,7 @@ class LevelFlowRemoveCueAction extends LevelFlowActionBase_1.LevelFlowActionBase
         if (e = this.IsFloater ? FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()) : ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.EntityId)) {
             var o = e.Entity;
             if (o) {
-                var t = o.GetComponent(239);
+                var t = o.GetComponent(241);
                 if (t) {
                     for (const i of this.CueIdList) t.RemoveCue(i);
                     this.FinishExecute(!0)

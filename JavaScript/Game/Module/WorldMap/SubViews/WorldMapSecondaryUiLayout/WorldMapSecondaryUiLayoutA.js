@@ -83,9 +83,10 @@ class WorldMapSecondaryUiLayoutA extends WorldMapSecondaryUi_1.WorldMapSecondary
         var t = this.LayoutContext.MarkItem,
             i = ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(t.MarkId).ShowFlag !== Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable,
             e = !t.IsLocked,
-            t = 1 === t.MarkConfig.EnableQuickTransfer;
-        this.LayoutContext?.SetConfirmBtnActive(t && e), this.ZAt.SetEnableClick(e), this.UpdateQuickGotoActive(!t || !e);
-        i ? this.UpdateTopRightIconActive() : (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.BLOCK_MARK_ICON_PATH), this.UpdateTopRightIcon(!0, t))
+            s = 1 === t.MarkConfig.EnableQuickTransfer,
+            s = (this.LayoutContext?.SetConfirmBtnActive(s && e), this.ZAt.SetEnableClick(e), this.UpdateQuickGotoActive(!s || !e), ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(t.MarkId));
+        s?.IsDisableBtnGoto && this.GetItem(27).SetUIActive(!1);
+        i ? this.UpdateTopRightIconActive() : (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.BLOCK_MARK_ICON_PATH), this.UpdateTopRightIcon(!0, e))
     }
     UpdateMarkItemRelativeLayout() {
         this.UpdateMultiMap(), this.UpdateTopRightIconActive()

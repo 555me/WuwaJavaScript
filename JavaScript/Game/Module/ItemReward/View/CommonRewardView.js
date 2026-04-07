@@ -3,34 +3,33 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CommonRewardView = void 0;
 const UE = require("ue"),
-    StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiInteractLogReport_1 = require("../../../Ui/LogReport/UiInteractLogReport"),
-    UiManager_1 = require("../../../Ui/UiManager"),
-    ButtonItem_1 = require("../../Common/Button/ButtonItem"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
     ItemRewardController_1 = require("../ItemRewardController"),
-    RewardItemList_1 = require("./RewardItemList"),
-    RewardItemLoopList_1 = require("./RewardItemLoopList"),
-    MAXROWCNT = 2;
+    CommonRewardComponent_1 = require("./CommonRewardComponent");
 class CommonRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.$Tt = void 0, this.sOe = void 0, this.q9a = void 0, this.s$a = void 0, this.Dwf = void 0, this.V0i = t => {
-            var e = t.GetRewardInfo();
-            1 === e.Type && "CommonRewardView" === e.ViewName && (this.UiViewSequence?.PlaySequencePurely("Start01", !0), this.$Tt = t, this.bYt()) && this.qYt()
+        super(...arguments), this.zpC = void 0, this.V0i = e => {
+            this.zpC?.OnRefreshRewardView(e)
+        }, this.$Ge = () => {
+            UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(10), this.CloseMe()
+        }, this.JSi = () => {
+            this.UiViewSequence?.PlaySequencePurely("Start01", !0)
         }, this.dSt = () => {
-            var t = this.$Tt?.GetRewardInfo();
-            t?.LeftBtnTextId && t?.RightBtnTextId || (UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(10), UiManager_1.UiManager.CloseView("CommonRewardView"))
-        }, this.BYt = t => {
-            this.bYt() && this.qYt()
-        }, this.tNe = () => {
-            this.$Tt?.GetRewardInfo()?.LeftAction?.(), this.CloseMe()
-        }, this.iNe = () => {
-            this.$Tt?.GetRewardInfo()?.RightAction?.(), this.CloseMe()
+            this.zpC?.OnClickMaskButton()
         }
+    }
+    GetItemForComponent(e) {
+        return this.GetItem(e)
+    }
+    GetTextForComponent(e) {
+        return this.GetText(e)
+    }
+    GetGridLayoutForComponent(e) {
+        return this.GetGridLayout(e)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,20 +47,34 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardViewItemList, this.BYt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeChildView, this.dSt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
+        this.zpC?.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardViewItemList, this.BYt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeChildView, this.dSt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
+        this.zpC?.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
+    }
+    async OnCreateAsync() {
+        var e = {
+            OnCloseView: this.$Ge,
+            OnRefreshView: this.JSi
+        };
+        return this.zpC = new CommonRewardComponent_1.CommonRewardComponent(this, {
+            TitleText: 1,
+            TitlePanelItem: 2,
+            RewardItemListItem: 3,
+            ContinueText: 4,
+            LeftButton: 5,
+            RightButton: 6,
+            RewardItemLoopListItem: 7,
+            ListContentItem: 8
+        }, e), Promise.resolve()
     }
     async OnBeforeStartAsync() {
-        var t = this.GetItem(3),
-            t = (this.sOe = new RewardItemList_1.RewardItemList, await this.sOe.CreateThenShowByActorAsync(t.GetOwner(), t), this.q9a = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.s$a = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.q9a?.SetFunction(this.tNe), this.s$a?.SetFunction(this.iNe), this.GetItem(7));
-        this.Dwf = new RewardItemLoopList_1.RewardItemLoopList, await this.Dwf.CreateByActorAsync(t.GetOwner(), t)
+        await this.zpC?.InitializeAsync("CommonRewardView")
     }
     OnStart() {
-        var t = this.OpenParam,
-            t = (this.bl(t), t.GetRewardInfo().AudioId);
-        ItemRewardController_1.ItemRewardController.PlayAudio(t)
+        var e = this.OpenParam,
+            e = (this.zpC?.Refresh(e), e.GetRewardInfo().AudioId);
+        ItemRewardController_1.ItemRewardController.PlayAudio(e)
     }
     OnAfterPlayStartSequence() {
         this.UiViewSequence.PlaySequence("Switch")
@@ -73,49 +86,7 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         this.UiViewSequence.StopSequenceByKey("Switch")
     }
     OnBeforeDestroy() {
-        this.Dwf = void 0, this.sOe = void 0;
-        var t = this.$Tt.GetRewardInfo().OnCloseCallback;
-        t && t(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData()
-    }
-    bl(t) {
-        this.$Tt = t, this.GYt() && this.mGe(), this.NYt() && this.OYt(), this.bYt() && this.qYt(), this.ZGe(t)
-    }
-    GYt() {
-        var t = this.$Tt.GetRewardInfo().Title,
-            t = !StringUtils_1.StringUtils.IsEmpty(t);
-        return this.GetItem(2).SetUIActive(t), t
-    }
-    mGe() {
-        var t, e = this.$Tt.GetRewardInfo().Title;
-        StringUtils_1.StringUtils.IsEmpty(e) || (t = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalTextNew(t, e))
-    }
-    NYt() {
-        var t = this.$Tt.GetRewardInfo(),
-            e = t.ContinueText,
-            e = !StringUtils_1.StringUtils.IsEmpty(e) && void 0 === t.LeftBtnTextId && void 0 === t.RightBtnTextId;
-        return this.GetItem(4).SetUIActive(e), e
-    }
-    OYt() {
-        var t, e = this.$Tt.GetRewardInfo().ContinueText;
-        StringUtils_1.StringUtils.IsEmpty(e) || (t = this.GetText(4), LguiUtil_1.LguiUtil.SetLocalTextNew(t, e))
-    }
-    bYt() {
-        var t = this.$Tt.GetRewardInfo().IsItemVisible,
-            e = this.$Tt.GetItemList(),
-            t = t && void 0 !== e && 0 < e?.length;
-        return this.sOe.GetActive() !== t && this.sOe.SetActive(t), t
-    }
-    Uwf() {
-        var t = this.GetGridLayout(8).GetCellSize().X,
-            e = this.GetGridLayout(8).RootUIComp;
-        return Math.floor(e.GetWidth() / t) * MAXROWCNT
-    }
-    qYt() {
-        this.$Tt && this.sOe && this.Dwf && (this.$Tt.GetItemList().length < this.Uwf() ? (this.sOe.Show(), this.Dwf.Hide(), this.sOe) : (this.sOe.Hide(), this.Dwf.Show(), this.Dwf)).Refresh(this.$Tt.GetItemList(), this.$Tt.GetRewardInfo().TipsCanSkip)
-    }
-    ZGe(t) {
-        t = t.GetRewardInfo();
-        t?.LeftBtnTextId ? (this.q9a?.SetShowText(t.LeftBtnTextId), this.q9a?.SetUiActive(!0)) : this.q9a?.SetUiActive(!1), t?.RightBtnTextId ? (this.s$a?.SetShowText(t.RightBtnTextId), this.s$a?.SetUiActive(!0)) : this.s$a?.SetUiActive(!1), this.GetText(4)?.SetUIActive(void 0 !== t.LeftBtnTextId || void 0 !== t.RightBtnTextId)
+        this.zpC?.HandleCloseCallback(), this.zpC?.Destroy(), this.zpC = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData()
     }
 }
 exports.CommonRewardView = CommonRewardView;

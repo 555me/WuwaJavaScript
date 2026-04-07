@@ -32,8 +32,8 @@ let ActorDebugMovementComponent = class ActorDebugMovementComponent extends Enti
         this.WLa && this.ActorComp && (!o && Vector_1.Vector.DistSquared(this.LastRecordLocation, this.ActorComp.ActorLocationProxy) > WARNING_THRESHOLD_SQUARED && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 6, "MarkDebugRecord 移动距离超五十米", ["PbDataId", this.ActorComp.CreatureData.GetPbDataId()], ["EntityId", this.ActorComp.Entity.Id], ["Context", t], ["From", this.LastRecordLocation], ["To", this.ActorComp.ActorLocationProxy], ["Actor", this.ActorComp.Owner.GetName()]), this.LastRecordLocation.DeepCopy(this.ActorComp.ActorLocationProxy)), this.IsDebug && (o = "[PbDataId:" + (this.ActorComp?.CreatureData.GetPbDataId() ?? "") + "][CreatureDataId:" + (this.ActorComp?.CreatureData.GetCreatureDataId() ?? "") + "]", this.UeDebugComp.RecordModifyInfo(t + o, void 0, e))
     }
     static StaticMarkDebugRecord(t, e, o = 15, i = Vector_1.Vector.ZeroVector) {
-        t.GetComponent(31).MarkDebugRecord(e, o)
+        t.GetComponent(33).MarkDebugRecord(e, o)
     }
 };
-ActorDebugMovementComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(31)], ActorDebugMovementComponent), exports.ActorDebugMovementComponent = ActorDebugMovementComponent;
+ActorDebugMovementComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(33)], ActorDebugMovementComponent), exports.ActorDebugMovementComponent = ActorDebugMovementComponent;
 //# sourceMappingURL=ActorDebugMovementComponent.js.map

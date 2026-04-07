@@ -18,19 +18,19 @@ const UE = require("ue"),
     HELP_ID = 532;
 class PhantomSmartDiscardPopupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.C0t = void 0, this.ConfigData = void 0, this.ulC = !1, this.clC = !1, this.VgC = [], this.HgC = [], this.dlC = [], this.l0C = !1, this.NvC = void 0, this.pcr = () => {
+        super(...arguments), this.C0t = void 0, this.ConfigData = void 0, this.l1C = !1, this._1C = !1, this.j0C = [], this.$0C = [], this.u1C = [], this.ZyC = !1, this.bbC = void 0, this.pcr = () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
-        }, this.mlC = () => {
+        }, this.c1C = () => {
             var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet);
             e && e.has(2) || ((e = e ?? new Set).add(2), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet, e), (e = new LogReportDefine_1.PhantomDiscardPlanSmartDiscardReport).i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)), ControllerHolder_1.ControllerHolder.InventoryController.OpenManageConfigNewView()
-        }, this.flC = e => {
+        }, this.d1C = e => {
             var t = ModelManager_1.ModelManager.FunctionModel.IsOpen(InventoryDefine_1.MANAGE_CONFIG_FUNCTION_ID);
-            t && this.l0C ? (this.ulC = 1 === e, this.glC(), (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet)) && e.has(3) || ((e = e ?? new Set).add(3), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet, e), (e = new LogReportDefine_1.PhantomDiscardPlanSmartDiscardReport).i_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))) : (e = t ? "PrefabTextItem_18455432_Text" : "PhantomManagementLocked_Tips", this.GetExtendToggle(3)?.SetToggleState(0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e))
-        }, this.ClC = e => {
+            t && this.ZyC ? (this.l1C = 1 === e, this.m1C(), (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet)) && e.has(3) || ((e = e ?? new Set).add(3), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet, e), (e = new LogReportDefine_1.PhantomDiscardPlanSmartDiscardReport).i_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))) : (e = t ? "PrefabTextItem_18455432_Text" : "PhantomManagementLocked_Tips", this.GetExtendToggle(3)?.SetToggleState(0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e))
+        }, this.f1C = e => {
             var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet);
-            t && t.has(1) || ((t = t ?? new Set).add(1), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet, t), (t = new LogReportDefine_1.PhantomDiscardPlanSmartDiscardReport).i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)), this.clC = 1 === e, this.glC()
+            t && t.has(1) || ((t = t ?? new Set).add(1), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomDiscardPlanRecycleSet, t), (t = new LogReportDefine_1.PhantomDiscardPlanSmartDiscardReport).i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)), this._1C = 1 === e, this.m1C()
         }, this.L3e = () => {
-            0 === this.dlC.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("NoPhantomDiscarded_Tips") : this.plC()
+            0 === this.u1C.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("NoPhantomDiscarded_Tips") : this.g1C()
         }
     }
     OnRegisterComponent() {
@@ -44,57 +44,57 @@ class PhantomSmartDiscardPopupView extends UiViewBase_1.UiViewBase {
             [6, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [0, this.pcr],
-            [2, this.mlC],
-            [3, this.flC],
-            [1, this.ClC],
+            [2, this.c1C],
+            [3, this.d1C],
+            [1, this.f1C],
             [6, this.L3e]
         ]
     }
     async OnBeforeStartAsync() {
-        this.NvC = new PhantomSmartDiscardPopupActivatePanel, await this.NvC.CreateByActorAsync(this.GetItem(4).GetOwner()), this.C0t = this.OpenParam, this.ConfigData = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomConfigData(), ModelManager_1.ModelManager.FunctionModel.IsOpen(InventoryDefine_1.MANAGE_CONFIG_FUNCTION_ID) && !this.ConfigData.CheckHasInited() && await ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanUsePlan(), this.GetButton(6)?.SetCanClickWhenDisable(!0)
+        this.bbC = new PhantomSmartDiscardPopupActivatePanel, await this.bbC.CreateByActorAsync(this.GetItem(4).GetOwner()), this.C0t = this.OpenParam, this.ConfigData = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomConfigData(), ModelManager_1.ModelManager.FunctionModel.IsOpen(InventoryDefine_1.MANAGE_CONFIG_FUNCTION_ID) && !this.ConfigData.CheckHasInited() && await ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanUsePlan(), this.GetButton(6)?.SetCanClickWhenDisable(!0)
     }
     OnBeforeShow() {
-        this.jgC(), this.vlC(), this.glC()
+        this.W0C(), this.C1C(), this.m1C()
     }
-    glC() {
-        this.dlC = this.ylC();
-        var e = this.dlC.length,
+    m1C() {
+        this.u1C = this.p1C();
+        var e = this.u1C.length,
             t = this.GetText(5);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "PrefabTextItem_1413403477_Text", this.dlC.length), this.GetButton(6).SetSelfInteractive(0 < e)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "PrefabTextItem_1413403477_Text", this.u1C.length), this.GetButton(6).SetSelfInteractive(0 < e)
     }
-    jgC() {
-        this.VgC = this.ConfigData.GetPhantomSmartDiscardRecommendPlan(), this.HgC = this.ConfigData.GetPhantomSmartDiscardUserPlan()
+    W0C() {
+        this.j0C = this.ConfigData.GetPhantomSmartDiscardRecommendPlan(), this.$0C = this.ConfigData.GetPhantomSmartDiscardUserPlan()
     }
-    vlC() {
+    C1C() {
         var e;
         let t = !1;
         for ([, e] of this.ConfigData.IsUsingMap)
             if (e) {
                 t = !0;
                 break
-            } this.l0C = t, this.NvC.SetUiActive(!t), t || (this.ulC = !1, this.GetExtendToggle(3)?.SetToggleState(0))
+            } this.ZyC = t, this.bbC.SetUiActive(!t), t || (this.l1C = !1, this.GetExtendToggle(3)?.SetToggleState(0))
     }
-    ylC() {
+    p1C() {
         const t = new Set;
-        return this.clC && this.VgC.forEach(e => {
+        return this._1C && this.j0C.forEach(e => {
             t.add(e)
-        }), this.ulC && this.HgC.forEach(e => {
+        }), this.l1C && this.$0C.forEach(e => {
             t.add(e)
         }), Array.from(t)
     }
-    plC() {
-        var e = this.dlC.map(e => e);
+    g1C() {
+        var e = this.u1C.map(e => e);
         const t = new LogReportDefine_1.PhantomDiscardPlanSmartDiscardConfirmReport;
         e = {
             Title: "PhantomFilterDiscardConfirmTitle",
             SubTitle: "PhantomFilterDiscardDisplayTips",
             PhantomUniqueIdList: e.map(e => e.GetUniqueId()),
             OnMiddle: () => {
-                t.i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), this.ElC()
+                t.i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), this.S1C()
             },
             OnRight: () => {
                 t.i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
-                var e = this.dlC.map(e => e.GetUniqueId());
+                var e = this.u1C.map(e => e.GetUniqueId());
                 ControllerHolder_1.ControllerHolder.InventoryController.ShowPhantomDiscardFusionTip(e).then(e => {
                     e && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhantomProject_Warning07"), this.CloseMe())
                 })
@@ -104,8 +104,8 @@ class PhantomSmartDiscardPopupView extends UiViewBase_1.UiViewBase {
         };
         UiManager_1.UiManager.OpenView("PhantomBatchConfirmPopupView", e)
     }
-    async ElC() {
-        var e = this.dlC.map(e => e.GetUniqueId());
+    async S1C() {
+        var e = this.u1C.map(e => e.GetUniqueId());
         await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(e, Protocol_1.Aki.Protocol.Fxu.Proto_Disuse) && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhantomProject_Warning07"), this.C0t?.OnConfirm?.(), this.CloseMe())
     }
 }

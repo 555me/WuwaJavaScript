@@ -21,21 +21,21 @@ class TetrisTipsBaseView extends UiViewBase_1.UiViewBase {
 }
 class TetrisTipsWinView extends TetrisTipsBaseView {
     constructor() {
-        super(...arguments), this.nyC = void 0
+        super(...arguments), this.xwC = void 0
     }
     OnStart() {
-        super.OnStart(), this.nyC = this.OpenParam
+        super.OnStart(), this.xwC = this.OpenParam
     }
     OnClose() {
         this.CloseMe(() => {
-            this.nyC?.()
+            this.xwC?.()
         })
     }
 }
 exports.TetrisTipsWinView = TetrisTipsWinView;
 class TetrisTipsTargetView extends TetrisTipsBaseView {
     constructor() {
-        super(...arguments), this.pDe = void 0, this.kdC = void 0, this.Xqe = () => {
+        super(...arguments), this.pDe = void 0, this.MfC = void 0, this.Xqe = () => {
             return new TetrisTipsTargetGrid
         }
     }
@@ -46,7 +46,7 @@ class TetrisTipsTargetView extends TetrisTipsBaseView {
         ]
     }
     OnStart() {
-        super.OnStart(), this.pDe = this.OpenParam, this.kdC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Xqe)
+        super.OnStart(), this.pDe = this.OpenParam, this.MfC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Xqe)
     }
     OnBeforeShow() {
         this.bl()
@@ -58,7 +58,7 @@ class TetrisTipsTargetView extends TetrisTipsBaseView {
             Num: i,
             Tip: 0 === e ? "Tetristext_09" : "Tetristext_10"
         });
-        this.kdC.RefreshByData(s)
+        this.MfC.RefreshByData(s)
     }
 }
 exports.TetrisTipsTargetView = TetrisTipsTargetView;
@@ -83,7 +83,7 @@ class TetrisTipsLoseView extends TetrisTipsBaseView {
 exports.TetrisTipsLoseView = TetrisTipsLoseView;
 class TetrisTipsEndLessEndView extends TetrisTipsBaseView {
     constructor() {
-        super(...arguments), this.pDe = void 0, this.dIC = !1
+        super(...arguments), this.pDe = void 0, this.g8C = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -93,19 +93,19 @@ class TetrisTipsEndLessEndView extends TetrisTipsBaseView {
         ]
     }
     OnStart() {
-        super.OnStart(), "number" == typeof this.OpenParam ? this.pDe = this.OpenParam : (this.pDe = this.OpenParam.Score, this.dIC = this.OpenParam.IsQuit)
+        super.OnStart(), "number" == typeof this.OpenParam ? this.pDe = this.OpenParam : (this.pDe = this.OpenParam.Score, this.g8C = this.OpenParam.IsQuit)
     }
     OnBeforeShow() {
         this.bl()
     }
     OnClose() {
         var e;
-        this.dIC ? this.CloseMe(() => {
+        this.g8C ? this.CloseMe(() => {
             UiManager_1.UiManager.CloseView("TetrisPlayView")
         }) : (super.OnClose(), (e = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && e.OpenLoseConfirm())
     }
     bl() {
-        this.dIC && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_ChallengeFinish_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Tetristext_13", this.pDe.toString()), this.GetItem(2).SetUIActive(this.pDe > ControllerHolder_1.ControllerHolder.TetrisController.GetHighestScore())
+        this.g8C && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_ChallengeFinish_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Tetristext_13", this.pDe.toString()), this.GetItem(2).SetUIActive(this.pDe > ControllerHolder_1.ControllerHolder.TetrisController.GetHighestScore())
     }
 }
 exports.TetrisTipsEndLessEndView = TetrisTipsEndLessEndView;

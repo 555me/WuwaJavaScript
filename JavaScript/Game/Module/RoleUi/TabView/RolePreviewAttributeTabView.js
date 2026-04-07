@@ -42,7 +42,8 @@ class RolePreviewAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
             [4, UE.UIText],
             [5, UE.UIHorizontalLayout],
             [6, UE.UIItem],
-            [7, UE.UIButtonComponent]
+            [7, UE.UIButtonComponent],
+            [8, UE.UITexture]
         ], this.BtnBindInfo = [
             [7, this.RoleTagClick]
         ]
@@ -75,7 +76,7 @@ class RolePreviewAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
     }
     rCo() {
         var e = this.RoleInstance.GetElementInfo(),
-            e = (this.SetElementIcon(e.Icon, this.GetTexture(1), this.RoleInstance.GetRoleConfig().ElementId), ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfoLocalName(e.Name));
+            e = (this.SetElementIcon(e.Icon, this.GetTexture(1), this.RoleInstance.GetRoleConfig().ElementId), this.SetSpriteByPath(e.Icon, this.GetSprite(8), !1), ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfoLocalName(e.Name));
         this.GetText(2).SetText(e)
     }
     oCo() {

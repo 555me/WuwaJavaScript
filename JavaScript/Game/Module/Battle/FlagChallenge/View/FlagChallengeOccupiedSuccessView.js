@@ -16,7 +16,7 @@ class FlagChallengeOccupiedSuccessView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.OpenParam = void 0, this.RL1 = void 0, this.xOi = void 0, this.gSm = void 0, this.AMe = () => {
             this.svi()
         }, this.AIf = (e, t) => {
-            "Sequence_Level_Switch" === t && this.mfC()
+            "Sequence_Level_Switch" === t && this.cpC()
         }
     }
     OnRegisterComponent() {
@@ -37,7 +37,7 @@ class FlagChallengeOccupiedSuccessView extends UiViewBase_1.UiViewBase {
         (this.RL1?.GetOwner())?.OnSequencePlayEvent.Unbind(), this.Rbt()
     }
     OnBeforeDestroy() {
-        this.YN1(), this.gfC()
+        this.YN1(), this.dpC()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.AMe)
@@ -56,15 +56,15 @@ class FlagChallengeOccupiedSuccessView extends UiViewBase_1.UiViewBase {
     YN1() {
         this.xOi && (TimerSystem_1.GameplayTimerSystem.Remove(this.xOi), this.xOi = void 0)
     }
-    gfC() {
+    dpC() {
         this.gSm && (TimerSystem_1.GameplayTimerSystem.Remove(this.gSm), this.gSm = void 0)
     }
-    mfC() {
+    cpC() {
         let t = 0;
         const i = ModelManager_1.ModelManager.FlagChallengeBattleModel.GetPreCalculatedLevel(),
             s = ModelManager_1.ModelManager.FlagChallengeBattleModel.GetCalculatedLevel();
         this.gSm = TimerSystem_1.GameplayTimerSystem.Forever(e => {
-            (t += e) >= ROLLING_DURATION ? (this.gfC(), this.RL1?.SetText(s.toString())) : (e = Math.min(t / ROLLING_DURATION, 1), e = 1 - Math.pow(1 - e, 3), e = MathUtils_1.MathUtils.Lerp(i, s, e), this.RL1?.SetText(Math.round(e).toString()))
+            (t += e) >= ROLLING_DURATION ? (this.dpC(), this.RL1?.SetText(s.toString())) : (e = Math.min(t / ROLLING_DURATION, 1), e = 1 - Math.pow(1 - e, 3), e = MathUtils_1.MathUtils.Lerp(i, s, e), this.RL1?.SetText(Math.round(e).toString()))
         }, TimerSystem_1.MIN_TIME)
     }
 }

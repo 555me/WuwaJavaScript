@@ -1,10 +1,10 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, o, e, r) {
-    var i, s = arguments.length,
-        n = s < 3 ? o : null === r ? r = Object.getOwnPropertyDescriptor(o, e) : r;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, o, e, r);
+var __decorate = this && this.__decorate || function(t, o, e, i) {
+    var r, s = arguments.length,
+        n = s < 3 ? o : null === i ? i = Object.getOwnPropertyDescriptor(o, e) : i;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, o, e, i);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(i = t[h]) && (n = (s < 3 ? i(n) : 3 < s ? i(o, e, n) : i(o, e)) || n);
+        for (var h = t.length - 1; 0 <= h; h--)(r = t[h]) && (n = (s < 3 ? r(n) : 3 < s ? r(o, e, n) : r(o, e)) || n);
     return 3 < s && n && Object.defineProperty(o, e, n), n
 };
 Object.defineProperty(exports, "__esModule", {
@@ -14,77 +14,76 @@ const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     MotorDecorationsById_1 = require("../../../../Core/Define/ConfigQuery/MotorDecorationsById"),
     MotorStickerById_1 = require("../../../../Core/Define/ConfigQuery/MotorStickerById"),
-    EntityComponent_1 = require("../../../../Core/Entity/EntityComponent"),
     RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent"),
     ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
-    DataTableUtil_1 = require("../../../../Core/Utils/DataTableUtil"),
-    FNameUtil_1 = require("../../../../Core/Utils/FNameUtil"),
-    Quat_1 = require("../../../../Core/Utils/Math/Quat"),
-    Transform_1 = require("../../../../Core/Utils/Math/Transform"),
-    Vector_1 = require("../../../../Core/Utils/Math/Vector"),
-    tmpTrans = Transform_1.Transform.Create();
+    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    BaseOutlookComponent_1 = require("../../Common/Component/BaseOutlookComponent"),
+    SOAR_WING_INDEX = 101,
+    SOAR_WING_ID = 800001,
+    SOAR_WING_HIDE_DELAY = 1200;
 class StickerParams {
     constructor(t, o = 0) {
         this.StickerId = 0, this.PdHandle = 0, this.StickerId = t, this.PdHandle = o
     }
 }
-class DecorationItem {
-    constructor(t, o) {
-        this.ParentMesh = t, this.Index = o, this.yen = void 0, this.Y4g = 0, this.yen = t.GetOwner().AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, new UE.Transform, !1, new UE.FName("Dec" + o.toString())), this.yen.SetComponentTickEnabled(!1), this.yen.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)
-    }
-    SetDecorationId(o) {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "Equip Decoration", ["Index", this.Index], ["From", this.Y4g], ["To", o]), this.Y4g !== o) {
-            if (!this.yen) return !1;
-            if (0 === (this.Y4g = o)) this.yen.SetSkeletalMesh(void 0), this.yen.SetComponentTickEnabled(!1);
-            else {
-                var t = MotorDecorationsById_1.configMotorDecorationsById.GetConfig(o);
-                if (!t?.ModelId) return Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 6, "Equip Decoration Error. 缺失Excel配置", ["Id", o]), this.yen.SetSkeletalMesh(void 0), this.yen.SetComponentTickEnabled(!1), !1;
-                const e = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(29, t.ModelId.toString());
-                if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 6, "Equip Decoration Error. 缺失DT配置", ["Id", o], ["DecConfigId", t.ModelId]), this.yen.SetSkeletalMesh(void 0), this.yen.SetComponentTickEnabled(!1), !1;
-                ResourceSystem_1.ResourceSystem.LoadAsync(e.SkeletalMesh.ToAssetPathName(), UE.SkeletalMesh, t => {
-                    this.Y4g === o && (this.yen.SetSkeletalMesh(t), this.yen.SetComponentTickEnabled(!0), e.SetMasterFollow && (this.yen.SetMasterPoseComponent(this.ParentMesh, !0), this.yen.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)), this.yen.SetMasterPoseComponent(void 0, !1), e.AnimBlueprint && ResourceSystem_1.ResourceSystem.LoadAsync(e.AnimBlueprint.ToAssetPathName(), UE.Class, t => {
-                        this.yen.SetAnimClass(t)
-                    }), 0 < e.AttachSocket.Num() ? this.yen.K2_AttachToComponent(this.ParentMesh, e.AttachSocket.Get(0), 0, 0, 0, !1) : this.yen.K2_AttachToComponent(this.ParentMesh, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1), 0 < e.AttachTrans.Num() ? tmpTrans.FromUeTransform(e.AttachTrans.Get(0)) : (tmpTrans.SetLocation(Vector_1.Vector.ZeroVectorProxy), tmpTrans.SetRotation(Quat_1.Quat.IdentityProxy), tmpTrans.SetLocation(Vector_1.Vector.OneVectorProxy)), this.yen.D_K2_SetRelativeTransform(tmpTrans.ToUeTransform(), !1, void 0, !1))
-                })
-            }
-        }
-        return !0
-    }
-}
-let MotorcycleOutlookComponent = class MotorcycleOutlookComponent extends EntityComponent_1.EntityComponent {
+let MotorcycleOutlookComponent = class MotorcycleOutlookComponent extends BaseOutlookComponent_1.BaseOutlookComponent {
     constructor() {
-        super(...arguments), this.SkelMeshComp = void 0, this.CurrentDecoration = new Array, this.CurrentStickers = new Array, this.CharRenderComp = void 0
+        super(...arguments), this.TagComp = void 0, this.CharRenderComp = void 0, this.CurrentStickers = new Array, this.SoarWingDecoration = void 0, this.tbC = void 0, this.uOC = new Set, this.YyC = (t, o) => {
+            if (o) {
+                if (this.uOC.has(t)) return;
+                this.uOC.add(t)
+            } else {
+                if (!this.uOC.has(t)) return;
+                this.uOC.delete(t)
+            }
+            this.SoarWingDecoration && (o ? 1 === this.uOC.size : 0 === this.uOC.size) && (this.tbC && (TimerSystem_1.TimerSystem.Remove(this.tbC), this.tbC = void 0), o ? (this.SoarWingDecoration.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration.SetVisible(!0)) : this.tbC = TimerSystem_1.TimerSystem.Delay(() => {
+                0 < this.uOC.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "[Decoration][Motor] 不可以隐藏翱翔翼", ["tags", JSON.stringify(this.uOC)]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "[Decoration][Motor] 翱翔翼由计时器触发了隐藏"), this.SoarWingDecoration.SetVisible(!1))
+            }, SOAR_WING_HIDE_DELAY))
+        }, this.rbC = (t, o) => {
+            o || (0 < this.uOC.size ? (this.SoarWingDecoration?.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration?.SetVisible(!0)) : this.SoarWingDecoration?.SetVisible(!1))
+        }, this.AddRenderMesh = t => {
+            var o = this.Entity.GetComponent(3),
+                o = (o && t.MeshComp && o.Actor.CharRenderingComponent.AddComponent(t.MeshComp.GetName(), t.MeshComp), this.Entity.GetComponent(266));
+            o && t.MeshComp && o.VehicleOwner.CharRenderingComponent.AddComponent(t.MeshComp.GetName(), t.MeshComp)
+        }
     }
     OnStart() {
-        var t = this.Entity.GetComponent(248);
-        return t && (this.SkelMeshComp = t.Actor.Mesh, this.CharRenderComp = t.Actor.CharRenderingComponent, Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "EquipMotor OnStart"), this.EquipMotor(t.CreatureData.MotorOutlookInfo)), !0
+        var t = this.Entity.GetComponent(250);
+        return this.TagComp = this.Entity.GetComponent(220), t && (this.SkelMeshComp = t.Actor.Mesh, this.CharRenderComp = t.Actor.CharRenderingComponent, Log_1.Log.CheckInfo() && Log_1.Log.Info("Decoration", 6, "[Decoration][Motor] EquipMotor OnStart"), this.EquipMotor(t.CreatureData.MotorOutlookInfo)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.rbC), !0
+    }
+    OnEnd() {
+        return this.SkelMeshComp && this.TagComp?.RemoveTagAddOrRemoveListener(-1809415382, this.YyC), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.rbC), !0
+    }
+    OnActivate() {
+        this.SkelMeshComp && (this.SoarWingDecoration = this.NewDecorationItem(this.Entity, this.SkelMeshComp, SOAR_WING_INDEX, !1, !0), this.SoarWingDecoration.SetDecorationId(SOAR_WING_ID), this.TagComp) && (this.TagComp.HasTag(-1809415382) && this.uOC.add(-1809415382), this.TagComp.HasTag(933315870) && this.uOC.add(933315870), 0 < this.uOC.size && (this.SoarWingDecoration.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration.SetVisible(!0)), this.TagComp.AddTagAddOrRemoveListener(-1809415382, this.YyC), this.TagComp.AddTagAddOrRemoveListener(933315870, this.YyC))
     }
     EquipMotor(t) {
         return this.EquipDecoration(t?.Tvg), this.EquipMotorSticker(t?.Gpf)
     }
-    EquipDecoration(t) {
-        var o = t ?? [];
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "Equip Decorations", ["length", o.length]), this.SkelMeshComp) {
-            for (let t = 0; t < o.length; ++t) this.CurrentDecoration.length <= t && this.CurrentDecoration.push(new DecorationItem(this.SkelMeshComp, t)), this.CurrentDecoration[t].SetDecorationId(o[t]);
-            for (let t = o.length; t < this.CurrentDecoration.length; ++t) this.CurrentDecoration[t].SetDecorationId(0)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 6, "No Mesh to Equip.")
+    GetDecorationModelId(t) {
+        return MotorDecorationsById_1.configMotorDecorationsById.GetConfig(t)?.ModelId
     }
     EquipMotorSticker(t) {
         var o = t ?? [];
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "Equip MotorStickers", ["length", o.length]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Decoration", 6, "[Decoration][Motor] Equip MotorStickers", ["length", o.length]);
         for (let t = 0; t < o.length; ++t) {
             this.CurrentStickers.length <= t && this.CurrentStickers.push(new StickerParams(0));
-            var e, r, i = this.CurrentStickers[t],
+            var e, i, r = this.CurrentStickers[t],
                 s = o[t];
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "Equip MotorSticker", ["Index", t], ["From", i.StickerId], ["To", s]), i.StickerId !== s && (i.PdHandle && (this.CharRenderComp?.RemoveMaterialControllerData(i.PdHandle), i.PdHandle = 0), i.StickerId = s) && ((e = MotorStickerById_1.configMotorStickerById.GetConfig(s))?.MaterialDA ? (r = ResourceSystem_1.ResourceSystem.Load(e.MaterialDA, UE.PD_CharacterControllerData_C)) ? i.PdHandle = this.CharRenderComp?.AddMaterialControllerData(r) ?? 0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Motor", 6, "Motor CharCtrl not found.", ["Path", e?.MaterialDA]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Motor", 6, "Motor stickerId not found.", ["Id", s]))
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Decoration", 6, "[Decoration][Motor] Equip MotorSticker", ["Index", t], ["From", r.StickerId], ["To", s]), r.StickerId !== s && (r.PdHandle && (this.CharRenderComp?.RemoveMaterialControllerData(r.PdHandle), r.PdHandle = 0), r.StickerId = s) && ((e = MotorStickerById_1.configMotorStickerById.GetConfig(s))?.MaterialDA ? (i = ResourceSystem_1.ResourceSystem.Load(e.MaterialDA, UE.PD_CharacterControllerData_C)) ? r.PdHandle = this.CharRenderComp?.AddMaterialControllerData(i) ?? 0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Decoration", 6, "[Decoration][Motor] Motor CharCtrl not found.", ["Path", e?.MaterialDA]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Decoration", 6, "[Decoration][Motor] Motor stickerId not found.", ["Id", s]))
         }
         for (let t = o.length; t < this.CurrentStickers.length; ++t) {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 6, "EquipMotor Clear", ["Index", t]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Decoration", 6, "[Decoration][Motor] EquipMotor Clear", ["Index", t]);
             var n = this.CurrentStickers[t];
             n.PdHandle && (this.CharRenderComp?.RemoveMaterialControllerData(n.PdHandle), n.PdHandle = 0), n.StickerId = 0
         }
         return !0
     }
+    DisableSoarWing() {
+        0 < this.uOC.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "[Decoration][Motor] 不可以隐藏翱翔翼", ["tags", JSON.stringify(this.uOC)]) : (this.tbC && (TimerSystem_1.TimerSystem.Remove(this.tbC), this.tbC = void 0), this.SoarWingDecoration?.SetVisible(!1))
+    }
 };
-MotorcycleOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(271)], MotorcycleOutlookComponent), exports.MotorcycleOutlookComponent = MotorcycleOutlookComponent;
+MotorcycleOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], MotorcycleOutlookComponent), exports.MotorcycleOutlookComponent = MotorcycleOutlookComponent;
 //# sourceMappingURL=MotorcycleOutlookComponent.js.map

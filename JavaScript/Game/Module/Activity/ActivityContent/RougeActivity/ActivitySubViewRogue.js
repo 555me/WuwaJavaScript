@@ -27,10 +27,11 @@ const UE = require("ue"),
 class ActivitySubViewRogue extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.Sgl = void 0, this.OnBtnAchievement = () => {
-            2 === ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : UiManager_1.UiManager.OpenView("RoguelikeAchievementView")
+            var i;
+            2 === ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : void 0 !== (i = this.ActivityBaseData?.SeasonData) && 0 !== ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(i.UHn).Achievement && UiManager_1.UiManager.OpenView("RoguelikeAchievementView")
         }, this.OnBtnShop = () => {
             var i, e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData();
-            2 === e.GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : void 0 !== (e = e?.SeasonData) && (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn), (i = new PayShopViewData_1.PayShopViewData).ShowShopIdList = [e.ShopId], i.PayShopId = e.ShopId, ModelManager_1.ModelManager.RoguelikeModel?.RecordRoguelikeShopRedDot(!0), e = TimeUtil_1.TimeUtil.GetNextDayTimeStamp(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopNextTimeStamp, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeDataUpdate), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(i))
+            2 === e.GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : void 0 !== (e = e?.SeasonData) && 0 !== (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn)).ShopId && ((i = new PayShopViewData_1.PayShopViewData).ShowShopIdList = [e.ShopId], i.PayShopId = e.ShopId, ModelManager_1.ModelManager.RoguelikeModel?.RecordRoguelikeShopRedDot(!0), e = TimeUtil_1.TimeUtil.GetNextDayTimeStamp(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopNextTimeStamp, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeDataUpdate), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(i))
         }, this.DFe = () => {
             var i = this.ActivityBaseData.GetPreGuideQuestFinishState(),
                 e = this.ActivityBaseData.GetRogueActivityState();
@@ -62,7 +63,7 @@ class ActivitySubViewRogue extends ActivitySubViewBase_1.ActivitySubViewBase {
             i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
             i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3)),
             i = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(10));
-        this.Sgl = new RoguelikeBlackFlowerItem_1.RoguelikeBlackFlowerItem, await this.Sgl.CreateThenShowByActorAsync(i.GetOwner())
+        ModelManager_1.ModelManager.RoguelikeModel.HasBlackFlowerDrop() ? (this.Sgl = new RoguelikeBlackFlowerItem_1.RoguelikeBlackFlowerItem, await this.Sgl.CreateThenShowByActorAsync(i.GetOwner())) : i.SetUIActive(!1)
     }
     OnStart() {
         var i, e = this.ActivityBaseData.LocalConfig,

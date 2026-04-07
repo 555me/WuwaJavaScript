@@ -68,7 +68,7 @@ class SceneItemCaptureUtility {
     }
     static PlayerHasTagId(t) {
         var e;
-        return !!Global_1.Global.BaseCharacter.IsValid() && !!(e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(218)) && e.HasTag(t)
+        return !!Global_1.Global.BaseCharacter.IsValid() && !!(e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(220)) && e.HasTag(t)
     }
     static IsUsageSpecialCapture() {
         return !!exports.VISION_CAPTURE_WITH_RANGE && this.PlayerHasTagId(exports.SPECIAL_CAPTURE_CHECK_TAG)
@@ -83,7 +83,7 @@ class SceneItemCaptureUtility {
         return this.AU(), t ? this.ihf : this.ehf
     }
     static IsMotorDriving() {
-        return !!Global_1.Global.BaseCharacter && (Global_1.Global.BaseCharacter.GetEntityNoBlueprint()?.GetComponent(218)?.HasAllTag(this.Ggg) ?? !1)
+        return !!Global_1.Global.BaseCharacter && (Global_1.Global.BaseCharacter.GetEntityNoBlueprint()?.GetComponent(220)?.HasAllTag(this.Ggg) ?? !1)
     }
     static GetActionId() {
         return this.AU(), this.IsMotorDriving() ? this.IsUsageSpecialCapture() ? this.Ogg : this.qgg : this.IsUsageSpecialCapture() ? this.thf : this.Zaf
@@ -101,7 +101,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     OnActivate() {
         var t;
-        this.i4o = this.Entity.GetComponent(210), this.i4o && (this.vzi = this.i4o.GetInteractController(), this.vzi) && (t = this.Entity.GetComponent(128)) && (t.SetPawnNameKey(exports.ABSORB_PAWN_NAME_KEY), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "开始生成抓取幻象Item", ["EntityId", this.Entity.Id]), this.Cmn())
+        this.i4o = this.Entity.GetComponent(212), this.i4o && (this.vzi = this.i4o.GetInteractController(), this.vzi) && (t = this.Entity.GetComponent(130)) && (t.SetPawnNameKey(exports.ABSORB_PAWN_NAME_KEY), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "开始生成抓取幻象Item", ["EntityId", this.Entity.Id]), this.Cmn())
     }
     OnDisable(t) {
         this.Ora || EffectSystem_1.EffectSystem.SetEffectHidden(this.rvi, !0)
@@ -120,7 +120,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     Cmn() {
         let e = 0;
-        const i = this.Entity.GetComponent(215);
+        const i = this.Entity.GetComponent(217);
         let t = SceneItemCaptureUtility.GetCaptureInteractionRadius();
         var o = i.CreatureData.GetPbEntityInitData();
         if ((0, IComponent_1.getComponent)(o.ComponentsData, "VisionItemComponent")) {
@@ -151,7 +151,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     Ifr() {
         this.Mao && this.vao || this.koe();
-        var t = this.Entity.GetComponent(215),
+        var t = this.Entity.GetComponent(217),
             e = t.ActorLocation,
             i = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Mao, e), this.Lz.DeepCopy(e), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, this.Lz, -CHECK_WATER_OFFSET_Z), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Mao, this.Lz), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Mao, CHECK_WATER_PROFILE_KEY)),
             e = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.vao, e), this.Lz.DeepCopy(e), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, this.Lz, -CHECK_GROUND_OFFSET_Z), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.vao, this.Lz), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.vao, CHECK_GROUND_PROFILE_KEY));
@@ -176,14 +176,14 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
         }
     }
     xdn(t) {
-        this.Entity.Valid && (t ? (this._9e = this.l9e.AddMaterialControllerDataGroup(t), t = t.DataMap.GetKey(0), this.GOu = t.LoopTime.Start, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "开始倒计时关闭Rendering.Tick", ["EntityId", this.Entity.Id], ["Delay", this.GOu]), this.qBu = TimerSystem_1.TimerSystem.Delay(this.OBu, 1e3 * this.GOu, void 0, "SceneItemCapture Disable Tick"), this.Ad_ ? (this.Entity.GetComponent(215).SkeletalMesh.SetHiddenInGame(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId", this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.Ldn, this.Entity.Id)) : ResourceSystem_1.ResourceSystem.LoadAsync(this.Tdn, UE.AnimationAsset, t => {
+        this.Entity.Valid && (t ? (this._9e = this.l9e.AddMaterialControllerDataGroup(t), t = t.DataMap.GetKey(0), this.GOu = t.LoopTime.Start, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "开始倒计时关闭Rendering.Tick", ["EntityId", this.Entity.Id], ["Delay", this.GOu]), this.qBu = TimerSystem_1.TimerSystem.Delay(this.OBu, 1e3 * this.GOu, void 0, "SceneItemCapture Disable Tick"), this.Ad_ ? (this.Entity.GetComponent(217).SkeletalMesh.SetHiddenInGame(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId", this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.Ldn, this.Entity.Id)) : ResourceSystem_1.ResourceSystem.LoadAsync(this.Tdn, UE.AnimationAsset, t => {
             this.wdn(t)
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "无法找到收服材质效果", ["AbsorbedStateEffectPath", AbsorbedStateEffectPath]))
     }
     wdn(t) {
         if (this.Entity.Valid)
             if (t) {
-                const e = this.Entity.GetComponent(215).SkeletalMesh;
+                const e = this.Entity.GetComponent(217).SkeletalMesh;
                 e.PlayAnimation(t, !1), e.SetPosition(0), e.SetPlayRate(0), e.SetHiddenInGame(!1), TimerSystem_1.TimerSystem.Next(() => {
                     e.SetComponentTickEnabled(!1)
                 }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId", this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.Ldn, this.Entity.Id)
@@ -191,9 +191,9 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     ExecuteCapture(t, e) {
         let i = e;
-        i || (s = this.Entity.GetComponent(215), i = s.ActorLocationProxy);
+        i || (s = this.Entity.GetComponent(217), i = s.ActorLocationProxy);
         var o, s = Global_1.Global.BaseCharacter.CharacterActorComponent;
-        SceneItemCaptureUtility.IsMotorDriving() || ((o = Vector_1.Vector.Create(i)).SubtractionEqual(s.ActorLocationProxy), MathUtils_1.MathUtils.LookRotationUpFirst(o, s.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy, this.az), this.az.Rotator(this.Gue), s.Entity.GetComponent(48)?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), s.SetActorRotation(this.Gue.ToUeRotator(), this.constructor.name, !1)), this.Ldn !== SpecialDropEntityConfigId && ((o = s.Entity.GetComponent(43)) && o.BeginSkillAsync(SceneItemCaptureUtility.GetActionId(), {
+        SceneItemCaptureUtility.IsMotorDriving() || ((o = Vector_1.Vector.Create(i)).SubtractionEqual(s.ActorLocationProxy), MathUtils_1.MathUtils.LookRotationUpFirst(o, s.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy, this.az), this.az.Rotator(this.Gue), s.Entity.GetComponent(50)?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), s.SetActorRotation(this.Gue.ToUeRotator(), this.constructor.name, !1)), this.Ldn !== SpecialDropEntityConfigId && ((o = s.Entity.GetComponent(45)) && o.BeginSkillAsync(SceneItemCaptureUtility.GetActionId(), {
             Target: this.Entity,
             Reason: "SceneItemCaptureComponent.ExecuteCapture",
             ExtraTargetLocation: e?.ToUeVector()
@@ -201,9 +201,9 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
     }
     AfterCapture() {
         this.Ora = !0;
-        var t = this.Entity.GetComponent(129);
+        var t = this.Entity.GetComponent(131);
         t && t.CloseInteract("触发收复后关闭交互"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.Ldn, this.Entity.Id), this.GBu = TimerSystem_1.TimerSystem.Delay(this.Udn, this.Idn), this.FBu = TimerSystem_1.TimerSystem.Delay(this.Adn, this.ydn), EffectSystem_1.EffectSystem.IsValid(this.rvi) && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "开始收服，关闭特效", !1), RenderModuleController_1.RenderModuleController.AddCharRenderShell(this.l9e)
     }
 };
-SceneItemCaptureComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(157)], SceneItemCaptureComponent), exports.SceneItemCaptureComponent = SceneItemCaptureComponent;
+SceneItemCaptureComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(159)], SceneItemCaptureComponent), exports.SceneItemCaptureComponent = SceneItemCaptureComponent;
 //# sourceMappingURL=SceneItemCaptureComponent.js.map

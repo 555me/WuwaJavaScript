@@ -38,7 +38,7 @@ const UE = require("ue"),
     VideoLauncher_1 = require("./VideoLauncher");
 class VideoView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.xNo = void 0, this.wNo = void 0, this.BNo = void 0, this._hc = void 0, this.bNo = void 0, this.ONo = void 0, this.kNo = void 0, this.deo = void 0, this.MUe = ResourceSystem_1.ResourceSystem.InvalidId, this.RTn = !1, this.FNo = !1, this.VNo = !1, this.$ul = void 0, this.Xul = void 0, this.ngl = void 0, this.Pbn = !0, this.sgl = 4e3, this.agl = 1e3, this.lgl = 0, this.hgl = !1, this.YCl = 0, this.zCl = 0, this.b3c = IAction_1.EMovieBackgroundType.Black, this.fkl = new Set, this.Rxg = 0, this.Mp4FadeOutTime = 0, this.BlackBorderFadeOutTime = 0, this.GRf = !1, this.FRf = 0, this.HNo = () => {
+        super(...arguments), this.xNo = void 0, this.wNo = void 0, this.BNo = void 0, this._hc = void 0, this.bNo = void 0, this.ONo = void 0, this.kNo = void 0, this.deo = void 0, this.MUe = ResourceSystem_1.ResourceSystem.InvalidId, this.RTn = !1, this.FNo = !1, this.VNo = !1, this.$ul = void 0, this.Xul = void 0, this.ngl = void 0, this.Pbn = !0, this.sgl = 4e3, this.agl = 1e3, this.lgl = 0, this.hgl = !1, this.YCl = 0, this.zCl = 0, this.b3c = IAction_1.EMovieBackgroundType.Black, this.fkl = new Set, this.Lxg = 0, this.Mp4FadeOutTime = 0, this.BlackBorderFadeOutTime = 0, this.GRf = !1, this.FRf = 0, this.HNo = () => {
             ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("UI点击跳过(VideoView)")
         }, this.Bra = e => {
             this.OpenParam = e, this.OnStart(), this.Pbn = !1, this.XNo()
@@ -84,7 +84,7 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase {
                     var e = i.EventPath;
                     AudioController_1.AudioController.PostEventByUi(e, VideoLauncher_1.VideoLauncher.AudioEventResult)
                 }
-            this.YNo(), this.Rxg = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetDuration()), this.FRf = this.xNo.GetWidth() / this.xNo.GetHeight(), this.VNo = !0
+            this.YNo(), this.Lxg = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetDuration()), this.FRf = this.xNo.GetWidth() / this.xNo.GetHeight(), this.VNo = !0
         }, this.YNo = () => {
             var e, i = this.wNo.GetVideoTrackAspectRatio(0, 0),
                 t = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight(),
@@ -204,7 +204,7 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnTick(e) {
         var i;
-        this.VNo && (i = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetTime()), this.JNo(i), this.chc(i), 0 < this.Mp4FadeOutTime && this.Rxg - i <= this.Mp4FadeOutTime && (this.NRf(), this.GetRootItem().SetAlpha(MathUtils_1.MathUtils.GetRangePct(0, this.Mp4FadeOutTime, this.Rxg - i))), VideoLauncher_1.VideoLauncher.OnCheckFrameEvent?.(i)), this.hgl && (this.lgl += e, this.lgl > this.agl) && (i = MathUtils_1.MathUtils.GetRangePct(0, this.sgl - this.agl, this.lgl - this.agl), e = this.zCl + (this.YCl - this.zCl) * i, this.ZCl(e))
+        this.VNo && (i = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetTime()), this.JNo(i), this.chc(i), 0 < this.Mp4FadeOutTime && this.Lxg - i <= this.Mp4FadeOutTime && (this.NRf(), this.GetRootItem().SetAlpha(MathUtils_1.MathUtils.GetRangePct(0, this.Mp4FadeOutTime, this.Lxg - i))), VideoLauncher_1.VideoLauncher.OnCheckFrameEvent?.(i)), this.hgl && (this.lgl += e, this.lgl > this.agl) && (i = MathUtils_1.MathUtils.GetRangePct(0, this.sgl - this.agl, this.lgl - this.agl), e = this.zCl + (this.YCl - this.zCl) * i, this.ZCl(e))
     }
     NRf() {
         this.GRf || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "VideoView TriggerBlendOut"), this.GRf = !0, ModelManager_1.ModelManager.PlotModel.PlotAspectTransformView.SetAspectRatio(this.FRf), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelAllPerformanceLimit(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VideoTriggerBlendOut, this.ONo), this._jm(!1), this.wqg(), LevelLoadingController_1.LevelLoadingController.CloseLoading(0, () => {

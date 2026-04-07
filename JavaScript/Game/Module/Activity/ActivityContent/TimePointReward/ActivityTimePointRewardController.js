@@ -28,8 +28,8 @@ class ActivityTimePointRewardController extends ActivityControllerBase_1.Activit
     }
     static GetRewardById(t, r) {
         var e = Protocol_1.Aki.Protocol.RYs.create();
-        e.s5n = r, Net_1.Net.Call(29583, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16665) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(r)
+        e.s5n = r, Net_1.Net.Call(24985, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27511) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(r)
         })
     }
 }

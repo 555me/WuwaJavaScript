@@ -46,11 +46,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiResourceById_1 = require("../../../Core/Define/ConfigQuery/UiResourceById"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
     StringUtils_1 = require("../../../Core/Utils/StringUtils"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    MapLogger_1 = require("./Misc/MapLogger");
+    ConfigManager_1 = require("../../Manager/ConfigManager");
 class MapConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.Yt1 = new Map, this.pDi = void 0, this.vDi = void 0, this.aVa = void 0, this.vSl = void 0, this.MSl = void 0, this.rO_ = void 0, this.vYa = void 0, this.MYa = void 0, this.dfc = [], this.mlh = new Map, this.Qy1 = new Map, this.o41 = new Map, this.n41 = [], this.JCC = new Set
+        super(...arguments), this.Yt1 = new Map, this.pDi = void 0, this.vDi = void 0, this.aVa = void 0, this.vSl = void 0, this.MSl = void 0, this.rO_ = void 0, this.vYa = void 0, this.MYa = void 0, this.dfc = [], this.mlh = new Map, this.Qy1 = new Map, this.o41 = new Map, this.n41 = [], this.wyC = new Set
     }
     OnInit() {
         this.pDi = new Map, this.vDi = new Map;
@@ -80,10 +79,10 @@ class MapConfig extends ConfigBase_1.ConfigBase {
             this.MSl = new Map;
             for (const n of e) this.MSl.set(n.MarkId, n)
         }
-        return this.SYa(), this.zt1(), this.Ky1(), this.s41(), this.zCC(), !0
+        return this.SYa(), this.zt1(), this.Ky1(), this.s41(), this.PyC(), !0
     }
     OnClear() {
-        return this.pDi?.clear(), this.vDi?.clear(), this.aVa?.clear(), this.vSl?.clear(), this.MSl?.clear(), this.WorldMapNavigateAreaMap?.clear(), this.WorldMapNavigateCountryMap?.clear(), this.rO_?.clear(), this.mlh.clear(), this.Yt1?.clear(), this.pDi = void 0, this.vDi = void 0, this.Qy1.clear(), this.o41.clear(), this.n41.length = 0, this.JCC.clear(), !0
+        return this.pDi?.clear(), this.vDi?.clear(), this.aVa?.clear(), this.vSl?.clear(), this.MSl?.clear(), this.WorldMapNavigateAreaMap?.clear(), this.WorldMapNavigateCountryMap?.clear(), this.rO_?.clear(), this.mlh.clear(), this.Yt1?.clear(), this.pDi = void 0, this.vDi = void 0, this.Qy1.clear(), this.o41.clear(), this.n41.length = 0, this.wyC.clear(), !0
     }
     SYa() {
         this.vYa = new Map, this.MYa = new Map;
@@ -111,8 +110,8 @@ class MapConfig extends ConfigBase_1.ConfigBase {
         if (e)
             for (const r of e) this.o41.set(r.Id, r), this.n41.push(r)
     }
-    zCC() {
-        for (const e of InstEntityTeleporterAll_1.configInstEntityTeleporterAll.GetConfigList() ?? []) this.JCC.add(e.Id)
+    PyC() {
+        for (const e of InstEntityTeleporterAll_1.configInstEntityTeleporterAll.GetConfigList() ?? []) this.wyC.add(e.Id)
     }
     yYa(e) {
         e.forEach(e => {
@@ -138,6 +137,7 @@ class MapConfig extends ConfigBase_1.ConfigBase {
             e = r.StateId;
             0 !== e && (void 0 === i.StateMap && (i.StateMap = new Map), i.StateMap.has(e) || i.StateMap.set(e, {
                 StateId: e,
+                SortIndex: ConfigManager_1.ConfigManager.ExploreProgressConfig.GetStateConfigByStateId(e).SortIndex,
                 AreaNavigateList: []
             }), i.StateMap.get(e).AreaNavigateList.push(r)), i.AreaNavigateList.push(r)
         }), this.MYa.forEach(e => {
@@ -181,7 +181,7 @@ class MapConfig extends ConfigBase_1.ConfigBase {
         return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "找不到DynamicMapMark表", ["markId", e]), r
     }
     SearchMarkConfig(e) {
-        return this.vSl.has(e) ? this.vSl.get(e) : this.MSl.has(e) ? this.MSl.get(e) : void MapLogger_1.MapLogger.Debug(63, "查询标记配置失败->MapMark和DynamicMark配置都不存在相关配置", ["MarkId", e])
+        return this.vSl.has(e) ? this.vSl.get(e) : this.MSl.has(e) ? this.MSl.get(e) : void 0
     }
     SearchMapConfigByType(e, r) {
         var i = this.vSl.get(e);
@@ -199,7 +199,7 @@ class MapConfig extends ConfigBase_1.ConfigBase {
         return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 86, "找不到InstEntityTeleporter表的配置,EntityId = ", ["InstEntityTeleportId", e]), r
     }
     GetIsInstanceTeleporterExist(e) {
-        return this.JCC.has(e)
+        return this.wyC.has(e)
     }
     GetTemporaryTeleportMarkConfigById(e) {
         var r = TemporaryTeleportMarkByMarkId_1.configTemporaryTeleportMarkByMarkId.GetConfig(e);

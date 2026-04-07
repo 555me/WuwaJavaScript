@@ -40,10 +40,10 @@ class RoleRobotData extends RoleDataBase_1.RoleDataBase {
             (o || i) && (3 === o?.NodeType ? e.SetSkillLevel(l.Id, 0) : e.SetSkillLevel(l.Id, n), e.SetSkillReferenceMapBySkillId(l.Id))
         }
         var s = new Map;
-        for (const _ of a.UnlockSkillNodeList) this.T6g(t, _, s);
-        this.T6g(t, 8, s), this.T6g(t, 17, s), e.SetSkillNodeStateData(s)
+        for (const _ of a.UnlockSkillNodeList) this.z8g(t, _, s);
+        this.z8g(t, 8, s), this.z8g(t, 17, s), e.SetSkillNodeStateData(s)
     }
-    T6g(a, e, t) {
+    z8g(a, e, t) {
         var a = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(a, e),
             e = a?.NodeType;
         4 !== e && 3 !== e || (e = a.Id, a = new SkillNodeDataInfo_1.SkillNodeDataInfo(e, !0, a.SkillId), t.set(e, a))

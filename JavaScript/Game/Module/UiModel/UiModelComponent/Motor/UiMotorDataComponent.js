@@ -14,7 +14,7 @@ const UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
     UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.bVi = 0, this.NGg = [], this.FYh = 0, this.VGg = [], this.JGi = 0, this.aTl = 0, this.N$g = ""
+        super(...arguments), this.bVi = 0, this.NGg = [], this.FYh = 0, this.VGg = [], this.JGi = 0, this.aTl = 0, this.dWg = ""
     }
     GetSkinId() {
         return this.bVi
@@ -47,7 +47,7 @@ let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBa
         return this.VGg[t - 1] === e
     }
     SetRoleData(t, e, o) {
-        this.JGi = t, this.aTl = e, this.N$g = o ?? ""
+        this.JGi = t, this.aTl = e, this.dWg = o ?? ""
     }
     GetRoleId() {
         return this.JGi
@@ -56,8 +56,8 @@ let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBa
         return this.aTl
     }
     GetAnimPath() {
-        return this.N$g
+        return this.dWg
     }
 };
-UiMotorDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(34)], UiMotorDataComponent), exports.UiMotorDataComponent = UiMotorDataComponent;
+UiMotorDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(35)], UiMotorDataComponent), exports.UiMotorDataComponent = UiMotorDataComponent;
 //# sourceMappingURL=UiMotorDataComponent.js.map

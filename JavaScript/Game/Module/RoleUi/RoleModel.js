@@ -37,7 +37,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     RoleViewAgent_1 = require("./View/AgentData/RoleViewAgent");
 class RoleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.dco = new Map, this.Cco = new Map, this.kOf = new Map, this.qOf = new Map, this.gco = new Set, this.P9l = new Set, this.fco = new Map, this.pco = !1, this.vco = void 0, this.Mco = !1, this.RoleTrialIdList = new Set, this.c9f = new Map, this.OOf = !0, this.GOf = (t, r) => {
+        super(...arguments), this.dco = new Map, this.Cco = new Map, this.kOf = new Map, this.qOf = new Map, this.gco = new Set, this.P9l = new Set, this.fco = new Map, this.pco = !1, this.vco = void 0, this.Mco = !1, this.RoleTrialIdList = new Set, this.c9f = new Map, this.tAC = new Map, this.n6C = "Normal", this.pXC = new Set, this.vXC = !1, this.OOf = !0, this.GOf = (t, r) => {
             let o = -1,
                 n = -1;
             var i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0);
@@ -53,7 +53,7 @@ class RoleModel extends ModelBase_1.ModelBase {
                 o = t.GetLevelData();
             return r.GetLevel() !== o.GetLevel() ? o.GetLevel() - r.GetLevel() : e.GetRoleConfig().QualityId !== t.GetRoleConfig().QualityId ? t.GetRoleConfig().QualityId - e.GetRoleConfig().QualityId : e.GetRoleConfig().Priority !== t.GetRoleConfig().Priority ? t.GetRoleConfig().Priority - e.GetRoleConfig().Priority : -1
         }, this.yco = void 0, this.Ico = [], this.zyn = !1, this.xie = (e, t) => {
-            t && (t.Entity?.GetComponent(206)).RemoveTagAddOrRemoveListener(1733479717, this.Zyn), e && ((t = e.Entity?.GetComponent(206)).AddTagAddOrRemoveListener(1733479717, this.Zyn), this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.zyn))
+            t && (t.Entity?.GetComponent(208)).RemoveTagAddOrRemoveListener(1733479717, this.Zyn), e && ((t = e.Entity?.GetComponent(208)).AddTagAddOrRemoveListener(1733479717, this.Zyn), this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.zyn))
         }, this.Zyn = (e, t) => {
             1733479717 === e && (this.zyn = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, t))
         }
@@ -63,6 +63,12 @@ class RoleModel extends ModelBase_1.ModelBase {
     }
     get IsInRoleTrial() {
         return this.Mco
+    }
+    get IsInGamePlayRoleEdit() {
+        return "Normal" !== this.n6C
+    }
+    get RoleSkillBranchCacheType() {
+        return this.n6C
     }
     SetCanUseSpecialTrialRole(e) {
         this.OOf = e
@@ -803,6 +809,7 @@ class RoleModel extends ModelBase_1.ModelBase {
         return ConfigManager_1.ConfigManager.RoleConfig.GetRoleBranchIds(e)
     }
     GetRoleCurrentBranchId(e) {
+        if (!this.IsRoleHasBranch(e)) return 0;
         let t = this.c9f.get(e);
         return t = t || this.GetRoleDefaultBranchId(e)
     }
@@ -828,7 +835,7 @@ class RoleModel extends ModelBase_1.ModelBase {
     }
     CheckCanSwitchRoleBranch(e = !1) {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !!t?.Valid && !(!(t = t.Entity.GetComponent(218))?.Valid || t.HasTag(1996802261) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ForbiddenActionInFight"), 1))
+        return !!t?.Valid && !(!(t = t.Entity.GetComponent(220))?.Valid || t.HasTag(1996802261) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ForbiddenActionInFight"), 1))
     }
     IsSkillNodeHasBranch(e) {
         e = this.GetSkillNodeBranchIdList(e);
@@ -840,6 +847,47 @@ class RoleModel extends ModelBase_1.ModelBase {
     }
     GetSkillNodeBranchIdList(e) {
         return ConfigManager_1.ConfigManager.RoleConfig.GetSkillNodeBranchIds(e)
+    }
+    GetRoleBranchIndexById(e, t) {
+        return this.GetRoleBranchIdList(e).findIndex(e => t === e)
+    }
+    StartGamePlayRoleEdit(e) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 开始玩法编队", ["gamePlayType", e]), this.n6C = e
+    }
+    ClearGamePlayRoleEdit(e) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 结束玩法编队", ["gamePlayType", e]);
+        var t = this.tAC.get(e);
+        t && t.clear(), this.n6C === e && (this.n6C = "Normal")
+    }
+    SetRoleSkillBranchGamePlayCache(t, r, o) {
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 设置角色技能分支缓存", ["roleId", t], ["branchId", r], ["gamePlayType", o]), 0 !== r && 0 !== t) {
+            let e = this.tAC.get(o);
+            e || (e = new Map, this.tAC.set(o, e)), e.set(t, r)
+        }
+    }
+    GetRoleSkillBranchIdInCurrentGamePlay(e) {
+        return this.GetRoleSkillBranchIdInGamePlay(e, this.n6C)
+    }
+    GetRoleSkillBranchIdInGamePlay(e, t) {
+        var r;
+        return 0 < e && this.IsRoleHasBranch(e) ? (r = this.tAC.get(t)?.get(e)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 获取角色技能分支，使用缓存技能分支", ["roleId", e], ["branchId", r], ["gamePlayType", t]), r) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 获取角色技能分支，使用默认技能分支", ["roleId", e], ["gamePlayType", t]), this.GetRoleCurrentBranchId(e)) : 0
+    }
+    GetRoleSkillBranchIndexInCurrentGamePlay(e) {
+        return this.GetRoleSkillBranchIndexInGamePlay(e, this.n6C)
+    }
+    GetRoleSkillBranchIndexInGamePlay(e, t) {
+        const r = this.GetRoleSkillBranchIdInGamePlay(e, t);
+        return 0 === r ? -1 : this.GetRoleBranchIdList(e).findIndex(e => r === e)
+    }
+    StartRecordRoleSkillBranchChangeRequest() {
+        this.vXC = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 开始记录角色技能分支修改请求")
+    }
+    AddRoleSkillBranchChangeRequestRecord(e) {
+        this.vXC && (this.pXC.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 添加角色技能分支修改请求记录", ["roleId", e])
+    }
+    StopRecordRoleSkillBranchChangeRequest() {
+        var e = Array.from(this.pXC);
+        return this.pXC.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 停止记录角色技能分支修改请求", ["requestList", e]), e
     }
 }
 exports.RoleModel = RoleModel;

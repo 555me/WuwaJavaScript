@@ -26,13 +26,13 @@ let RbBlockComponent = class RbBlockComponent extends RbBaseComponent_1.RbBaseCo
         super(...arguments), this.Hte = void 0, this.EIe = void 0, this.SizeX = 1, this.SizeY = 1, this.SizeZ = 1, this._Sm = void 0, this.OIm = void 0, this.Xtn = void 0, this.GIm = void 0, this.l_l = !1, this.AvailableInputDirs = [], this.Rne = -1, this.IsVisionBlock = !1, this.mRm = new Stack_1.Stack
     }
     OnStart() {
-        if (this.Hte = this.Entity.GetComponent(215), void 0 === this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbBlockComponent] OnStart ActorComp is undefined"), !1;
+        if (this.Hte = this.Entity.GetComponent(217), void 0 === this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbBlockComponent] OnStart ActorComp is undefined"), !1;
         if (this.EIe = this.Entity.GetComponent(0), void 0 === this.EIe) return !1;
         this.dSm();
         var t = this.EIe.RbBlockInfo;
         if (void 0 === t) return !1;
         this.SizeX = t.rtm, this.SizeY = t.otm, this.SizeZ = t.ntm, this.IsVisionBlock = void 0 !== t.VIm, this.IsVisionBlock || void 0 === t.NIm || (this.IsMainController = t.NIm.htm), void 0 !== this.IncId ? (this.ChangeMoveState(t.Y4n, !0), 0 < this.mRm.Size && this._Sm?.IsFinished() && this.ChangeMoveState(this.mRm.Pop(), !0)) : this.I3f(t.Y4n);
-        t = this.Entity.GetComponent(215), Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 31, "[RbBlockComponent] OnStart", ["SizeX", this.SizeX], ["SizeY", this.SizeY], ["location", t?.ActorLocation]), t = this.EIe?.RbBlockInfo?.gff;
+        t = this.Entity.GetComponent(217), Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 31, "[RbBlockComponent] OnStart", ["SizeX", this.SizeX], ["SizeY", this.SizeY], ["location", t?.ActorLocation]), t = this.EIe?.RbBlockInfo?.gff;
         if (t)
             for (const e of t) this.OccupiedCellIndex.push(new SceneItemJigsawBaseComponent_1.JigsawIndex(e.iPs, e.rPs));
         return !0
@@ -121,5 +121,5 @@ let RbBlockComponent = class RbBlockComponent extends RbBaseComponent_1.RbBaseCo
         void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[SetActorLocation] ActorComp is undefined") : o.SetActorLocationAndRotation(t.ToUeVector(), e.ToUeRotator(), "RollBlockController")
     }
 };
-RbBlockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(333)], RbBlockComponent), exports.RbBlockComponent = RbBlockComponent;
+RbBlockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(335)], RbBlockComponent), exports.RbBlockComponent = RbBlockComponent;
 //# sourceMappingURL=RbBlockComponent.js.map

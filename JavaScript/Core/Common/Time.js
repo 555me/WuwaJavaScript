@@ -102,10 +102,10 @@ class Time {
         this.qv1 = this.B9
     }
     static Initialize() {
-        this.B9 = 0, this.b9 = 0, this.q9 = 0, this.uP_ = 0, this.x9 = 0, this.F8c = 0, this.N8c = cpp_1.KuroTime.GetMilliseconds64(), Time.OriginTimeDilation = 1, this.R9 = 1, this.cP_ = 1
+        this.B9 = 0, this.b9 = 0, this.q9 = 0, this.uP_ = 0, this.x9 = 0, this.F8c = 0, this.N8c = (new Date).getTime(), Time.OriginTimeDilation = 1, this.R9 = 1, this.cP_ = 1
     }
     static Tick(t) {
-        this.x9 = t, this.B9 += 1, this.b9 += t, this.lju += t * this.V8c, this.q9 += t * this.R9, this.kUu += t * this.R9 * this.V8c, this.uP_ += t * this.R9 * this.cP_, this.F8c = cpp_1.KuroTime.GetMilliseconds64() - this.N8c
+        this.x9 = t, this.B9 += 1, this.b9 += t, this.lju += t * this.V8c, this.q9 += t * this.R9, this.kUu += t * this.R9 * this.V8c, this.uP_ += t * this.R9 * this.cP_, this.F8c = (new Date).getTime() - this.N8c
     }
 }(exports.Time = Time).w9 = .001, Time.B9 = 0, Time.b9 = 0, Time.lju = 0, Time.q9 = 0, Time.kUu = 0, Time.uP_ = 0, Time.x9 = 0, Time.F8c = 0, Time.N8c = 0, Time.A9 = 0, Time.K$a = 0, Time.U9 = 0, Time.P9 = 0, Time._P_ = 0, Time.R9 = 1, Time.cP_ = 1, Time.V8c = 1, Time.OriginTimeDilation = 1, Time.LastPauseTimeFrame = 0, Time.LastResumeTimeFrame = 0, Time.qv1 = 0;
 //# sourceMappingURL=Time.js.map

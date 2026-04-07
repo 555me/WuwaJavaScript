@@ -48,7 +48,7 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
             }), i.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : this.CloseMe()
         }, this.xmg = i => {
             var t = this.wmg;
-            t === i ? this.RBg(i) : (this._Tg(i), this.LBg(t, i))
+            t === i ? this.ABg(i) : (this._Tg(i), this.DBg(t, i))
         }
     }
     OnRegisterComponent() {
@@ -80,7 +80,7 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
         this.Vmg()
     }
     OnBeforeDestroy() {
-        UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.img?.ClearData(50), this.wBg()
+        UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.img?.ClearData(50), this.UBg()
     }
     Hmg() {
         if (0 < this.Img.length) {
@@ -147,7 +147,7 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
         i = 0 < this.bmg.length;
         this.GetItem(8)?.SetUIActive(!i), this.$mg()
     }
-    RBg(i) {
+    ABg(i) {
         if (0 === this.Img.length) this.wmg = -1;
         else {
             let e = i;
@@ -179,7 +179,7 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
     Cmg(i) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
         if (t) {
-            t = t.Entity.GetComponent(346);
+            t = t.Entity.GetComponent(350);
             if (t) return t;
             Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, `刷新场景物品展示模型失败，PbDataId: ${i}，Entity没有ActorComponent`)
         }
@@ -195,10 +195,10 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
                 void 0 !== e && (t = this.Amg[i], this.fmg(e, t))
             }
     }
-    LBg(i, t) {
+    DBg(i, t) {
         this.Pmg && (void 0 !== i && 0 <= i && i < this.Pmg.length && void 0 !== (i = this.Pmg[i]) && this.Cmg(i)?.SetExhibitShowEffect(!1), 0 <= t) && t < this.Pmg.length && void 0 !== (i = this.Pmg[t]) && this.Cmg(i)?.SetExhibitShowEffect(!0)
     }
-    wBg() {
+    UBg() {
         if (this.Pmg)
             for (const i of this.Pmg) void 0 !== i && this.Cmg(i)?.SetExhibitShowEffect(!1)
     }
@@ -223,7 +223,7 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
         return t
     }
     _Tg(i) {
-        this.RBg(i);
+        this.ABg(i);
         i = this.Lmg[i];
         0 !== i ? this.Bmg(i) : (this.Tmg?.DeselectCurrentGridProxy(), this.bdf = void 0), this._mg()
     }

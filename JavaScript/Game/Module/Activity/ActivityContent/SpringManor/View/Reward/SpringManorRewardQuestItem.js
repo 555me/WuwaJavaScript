@@ -15,7 +15,7 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../../../ActivityControllerHolder");
 class SpringManorRewardQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.BOe = 0, this.X0g = void 0, this.T8e = void 0, this._6g = void 0, this.OnSkipClick = void 0, this.Y8d = () => {
+        super(...arguments), this.BOe = 0, this.X0g = void 0, this.T8e = void 0, this.q8g = void 0, this.OnSkipClick = void 0, this.Y8d = () => {
             if (0 !== this.BOe)
                 if (ModelManager_1.ModelManager.SpringManorModel.CheckInInstance()) {
                     var i = ConfigManager_1.ConfigManager.SpringManorConfig.GetRewardTaskConfigById(this.BOe);
@@ -58,14 +58,14 @@ class SpringManorRewardQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this._6g = new ButtonItem_1.ButtonItem, this._6g.SetFunction(this.FVc), await this._6g.OnlyCreateByActorAsync(this.GetItem(1).GetOwner())
+        this.q8g = new ButtonItem_1.ButtonItem, this.q8g.SetFunction(this.FVc), await this.q8g.OnlyCreateByActorAsync(this.GetItem(1).GetOwner())
     }
     OnStart() {
-        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid), this.GetText(5)?.SetUIActive(!0), this._6g?.SetRedDotVisible(!0)
+        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid), this.GetText(5)?.SetUIActive(!0), this.q8g?.SetRedDotVisible(!0)
     }
     Refresh(e, i, r) {
         var t, o, s = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetRewardTaskData(e);
-        s && (o = ConfigManager_1.ConfigManager.SpringManorConfig.GetRewardTaskConfigById(e)) && (this.BOe = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), o.Desc), this.GetText(5).SetText(s.Current + "/" + s.Target), e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(o.DropId), this.T8e?.RefreshByData(e), e = 0 === s.Status, t = 2 === s.Status, s = 1 === s.Status, o = 0 < o.SkipType, this._6g?.SetUiActive(e), this.GetButton(0).RootUIComp.SetUIActive(s && o), this.GetItem(2).SetUIActive(s && !o), this.GetItem(3).SetUIActive(t))
+        s && (o = ConfigManager_1.ConfigManager.SpringManorConfig.GetRewardTaskConfigById(e)) && (this.BOe = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), o.Desc), this.GetText(5).SetText(s.Current + "/" + s.Target), e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(o.DropId), this.T8e?.RefreshByData(e), e = 0 === s.Status, t = 2 === s.Status, s = 1 === s.Status, o = 0 < o.SkipType, this.q8g?.SetUiActive(e), this.GetButton(0).RootUIComp.SetUIActive(s && o), this.GetItem(2).SetUIActive(s && !o), this.GetItem(3).SetUIActive(t))
     }
     SetReceiveClickCallback(e) {
         this.X0g = e

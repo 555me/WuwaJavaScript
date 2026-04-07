@@ -9,7 +9,7 @@ const UE = require("ue"),
     WheelTowerSeasonScoreItem_1 = require("./WheelTowerSeasonScoreItem");
 class WheelTowerSeasonScoreProgressItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.F_C = void 0, this.NTC = [], this.OnClickToGet = void 0, this.kim = () => {
+        super(...arguments), this.icC = void 0, this.aQC = [], this.OnClickToGet = void 0, this.kim = () => {
             var e = new WheelTowerSeasonScoreItem_1.WheelTowerSeasonScoreItem;
             return e.OnClickToGet = this.OnClickToGet, e
         }
@@ -27,17 +27,17 @@ class WheelTowerSeasonScoreProgressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.F_C = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.kim, this.GetItem(3).GetOwner()), this.NTC = [this.GetSprite(4), this.GetSprite(5), this.GetSprite(6), this.GetSprite(7)]
+        this.icC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.kim, this.GetItem(3).GetOwner()), this.aQC = [this.GetSprite(4), this.GetSprite(5), this.GetSprite(6), this.GetSprite(7)]
     }
     Refresh(t, e) {
-        var s = e[e.length - 1].Score / this.NTC.length;
-        for (let e = 0; e < this.NTC.length; e++) {
-            var i = this.NTC[e],
+        var s = e[e.length - 1].Score / this.aQC.length;
+        for (let e = 0; e < this.aQC.length; e++) {
+            var i = this.aQC[e],
                 r = (t - e * s) / s,
                 r = Math.min(1, Math.max(0, r));
             i.SetFillAmount(r)
         }
-        this.GetText(0).SetText(t.toString()), this.F_C.RefreshByData(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_SeasonScore_TotalScore")
+        this.GetText(0).SetText(t.toString()), this.icC.RefreshByData(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_SeasonScore_TotalScore")
     }
 }
 exports.WheelTowerSeasonScoreProgressItem = WheelTowerSeasonScoreProgressItem;

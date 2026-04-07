@@ -19,10 +19,10 @@ const UE = require("ue"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine");
 class RollBlockView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.HRf = 0, this.jRf = 0, this.$pt = void 0, this.Y2f = void 0, this.Pxf = void 0, this.Fxe = void 0, this.xlg = !1, this.gQg = void 0, this.$Rf = (e, t) => {
-            this.xSg() && (e === InputMappingsDefine_1.axisMappings.NavigationTopDown && Math.abs(this.HRf - t) > MathCommon_1.MathCommon.SmallNumber ? (.5 < t && this.HRf <= .5 ? (ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向后移动", 1), ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向前移动", 0)) : t < -.5 && -.5 <= this.HRf ? (ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向前移动", 1), ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向后移动", 0)) : -.5 < t && t < .5 && ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput(0 < this.HRf ? "向前移动" : "向后移动", 1), this.HRf = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 31, "[input] ForwardInputValue", ["Value", this.HRf])) : e === InputMappingsDefine_1.axisMappings.NavigationLeftRight && Math.abs(this.jRf - t) > MathCommon_1.MathCommon.SmallNumber && (.5 < t && this.jRf <= .5 ? (ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向左移动", 1), ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向右移动", 0)) : t < -.5 && -.5 <= this.jRf ? (ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向右移动", 1), ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向左移动", 0)) : -.5 < t && t < .5 && ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput(0 < this.jRf ? "向右移动" : "向左移动", 1), this.jRf = t, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RollBlock", 31, "[input] RightInputValue", ["Value", this.jRf]))
+        super(...arguments), this.HRf = 0, this.jRf = 0, this.$pt = void 0, this.Y2f = void 0, this.Pxf = void 0, this.Fxe = void 0, this.xlg = !1, this.tXg = void 0, this.$Rf = (e, t) => {
+            this.BSg() && (e === InputMappingsDefine_1.axisMappings.NavigationTopDown && Math.abs(this.HRf - t) > MathCommon_1.MathCommon.SmallNumber ? (.5 < t && this.HRf <= .5 ? (ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向后移动", 1), ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向前移动", 0)) : t < -.5 && -.5 <= this.HRf ? (ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向前移动", 1), ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向后移动", 0)) : -.5 < t && t < .5 && ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput(0 < this.HRf ? "向前移动" : "向后移动", 1), this.HRf = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("RollBlock", 31, "[input] ForwardInputValue", ["Value", this.HRf])) : e === InputMappingsDefine_1.axisMappings.NavigationLeftRight && Math.abs(this.jRf - t) > MathCommon_1.MathCommon.SmallNumber && (.5 < t && this.jRf <= .5 ? (ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向左移动", 1), ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向右移动", 0)) : t < -.5 && -.5 <= this.jRf ? (ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向右移动", 1), ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向左移动", 0)) : -.5 < t && t < .5 && ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput(0 < this.jRf ? "向右移动" : "向左移动", 1), this.jRf = t, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RollBlock", 31, "[input] RightInputValue", ["Value", this.jRf]))
         }, this.bOi = (e, t) => {
-            (this.xSg() || 0 !== t) && (e === InputMappingsDefine_1.actionMappings.Ui方向上 ? ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向前移动", t) : e === InputMappingsDefine_1.actionMappings.Ui方向下 ? ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向后移动", t) : e === InputMappingsDefine_1.actionMappings.Ui方向左 ? ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向左移动", t) : e === InputMappingsDefine_1.actionMappings.Ui方向右 && ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向右移动", t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RollBlock", 31, "[input] OnInput", ["ActionName", e], ["ActionType", t.toString()])
+            (this.BSg() || 0 !== t) && (e === InputMappingsDefine_1.actionMappings.Ui方向上 ? ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向前移动", t) : e === InputMappingsDefine_1.actionMappings.Ui方向下 ? ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向后移动", t) : e === InputMappingsDefine_1.actionMappings.Ui方向左 ? ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向左移动", t) : e === InputMappingsDefine_1.actionMappings.Ui方向右 && ControllerHolder_1.ControllerHolder.RollBlockController.OnClickMoveInput("向右移动", t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RollBlock", 31, "[input] OnInput", ["ActionName", e], ["ActionType", t.toString()])
         }, this.KCf = () => {
             this.Pxf?.bIsUIActive || (this.Pxf?.SetUIActive(!0), this.$pt?.PlayLevelSequenceByName("TipsIn"))
         }, this.z2f = e => {
@@ -39,8 +39,8 @@ class RollBlockView extends UiViewBase_1.UiViewBase {
         }, this.yct = e => {
             "Start01" === e && this.AddEventListener()
         }, this.J2f = () => {
-            this.GetButton(5)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(ControllerHolder_1.ControllerHolder.RollBlockController.GetIsMultiBlock()), this.Y2f?.SetUIActive(!0), this.$pt?.PlayLevelSequenceByName("Start01"), ControllerHolder_1.ControllerHolder.RollBlockController.NotifyServerShowAllBlock(), this.Fxe?.SetUIActive(!1), this.gQg && TimerSystem_1.FlowTimeTimerSystem.Remove(this.gQg), this.gQg = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
-                this.gQg = void 0, this.Fxe?.SetUIActive(!0)
+            this.GetButton(5)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(ControllerHolder_1.ControllerHolder.RollBlockController.GetIsMultiBlock()), this.Y2f?.SetUIActive(!0), this.$pt?.PlayLevelSequenceByName("Start01"), ControllerHolder_1.ControllerHolder.RollBlockController.NotifyServerShowAllBlock(), this.Fxe?.SetUIActive(!1), this.tXg && TimerSystem_1.FlowTimeTimerSystem.Remove(this.tXg), this.tXg = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
+                this.tXg = void 0, this.Fxe?.SetUIActive(!0)
             }, 4e3)
         }, this.Fdf = () => {
             ControllerHolder_1.ControllerHolder.RollBlockController.OnClickSwitch()
@@ -118,7 +118,7 @@ class RollBlockView extends UiViewBase_1.UiViewBase {
     eqf() {
         this.GetButton(1)?.OnPointDownCallBack.Unbind(), this.GetButton(1)?.OnPointUpCallBack.Unbind(), this.GetButton(2)?.OnPointDownCallBack.Unbind(), this.GetButton(2)?.OnPointUpCallBack.Unbind(), this.GetButton(3)?.OnPointDownCallBack.Unbind(), this.GetButton(3)?.OnPointUpCallBack.Unbind(), this.GetButton(4)?.OnPointDownCallBack.Unbind(), this.GetButton(4)?.OnPointUpCallBack.Unbind()
     }
-    xSg() {
+    BSg() {
         var e = ModelManager_1.ModelManager.InputDistributeModel.GetNotAllowFightInputViewNameSet(),
             e = Array.from(e);
         return 0 !== e.length && e[e.length - 1] === this.Info.Name
@@ -134,7 +134,7 @@ class RollBlockView extends UiViewBase_1.UiViewBase {
         }), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.$pt?.BindSequenceCloseEvent(this.yct), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.RollBlockAllCompleted, this.J2f))
     }
     OnBeforeDestroy() {
-        this.gQg && TimerSystem_1.FlowTimeTimerSystem.Remove(this.gQg), this.gQg = void 0
+        this.tXg && TimerSystem_1.FlowTimeTimerSystem.Remove(this.tXg), this.tXg = void 0
     }
 }
 exports.RollBlockView = RollBlockView;

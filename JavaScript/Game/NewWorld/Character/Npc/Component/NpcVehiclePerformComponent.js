@@ -61,5 +61,5 @@ let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVe
         this.ActorComp && e.DeepCopy(this.ActorComp.ActorVelocityProxy)
     }
 };
-NpcVehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(246)], NpcVehiclePerformComponent), exports.NpcVehiclePerformComponent = NpcVehiclePerformComponent;
+NpcVehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(248)], NpcVehiclePerformComponent), exports.NpcVehiclePerformComponent = NpcVehiclePerformComponent;
 //# sourceMappingURL=NpcVehiclePerformComponent.js.map

@@ -4,18 +4,20 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.UiNavigationScrollProxy = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
-    MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+    MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
+    TsUiNavigationBehaviorListener_1 = require("../TsUiNavigationBehaviorListener"),
+    ERRORTOLERANCE = .001;
 class UiNavigationScrollProxy {
     constructor() {
-        this.ScrollView = void 0, this.RootUiComp = void 0
+        this.ScrollView = void 0, this.Listener = void 0, this.sHC = -1
     }
     RUf(t) {
-        var i, r = this.RootUiComp.RelativeScale3D;
+        var i, r = this.Listener.RootUIComp.RelativeScale3D;
         let s = 2 * MathUtils_1.MathUtils.KindaSmallNumber;
-        return t && 1 < r.Y ? (i = r.Y - 1, s += i * this.RootUiComp.Height / 2) : !t && 1 < r.X && (i = r.X - 1, s += i * this.RootUiComp.Width / 2), s
+        return t && 1 < r.Y ? (i = r.Y - 1, s += i * this.Listener.RootUIComp.Height / 2) : !t && 1 < r.X && (i = r.X - 1, s += i * this.Listener.RootUIComp.Width / 2), s
     }
     InitScrollView(t, i) {
-        this.RootUiComp = i, this.ScrollView = t.GetComponentByClass(UE.UIScrollViewWithScrollbarComponent.StaticClass())
+        this.Listener = i, this.ScrollView = t.GetComponentByClass(UE.UIScrollViewWithScrollbarComponent.StaticClass())
     }
     IsScrollViewActive() {
         return !!this.ScrollView && this.ScrollView.RootUIComp.IsUIActiveInHierarchy()
@@ -63,7 +65,7 @@ class UiNavigationScrollProxy {
             s = (0, puerts_1.$ref)(3),
             e = this.RUf(i.Vertical);
         let o = void 0;
-        return o = t ? t.GetUIItem() : this.RootUiComp, i.GetOutOfBottomBoundsType(o, r, s, e), i.Vertical ? 0 === (0, puerts_1.$unref)(r) : 0 === (0, puerts_1.$unref)(s)
+        return o = t ? t.GetUIItem() : this.Listener.RootUIComp, i.GetOutOfBottomBoundsType(o, r, s, e), i.Vertical ? 0 === (0, puerts_1.$unref)(r) : 0 === (0, puerts_1.$unref)(s)
     }
     IsScrollDisplayByGridActor(t) {
         if (!this.ScrollView) return !0;
@@ -71,13 +73,13 @@ class UiNavigationScrollProxy {
             r = (0, puerts_1.$ref)(3),
             s = this.RUf(this.ScrollView.Vertical);
         let e = void 0;
-        return e = t ? t.GetUIItem() : this.RootUiComp, this.ScrollView.GetOutOfBottomBoundsType(e, i, r, s), this.ScrollView.Vertical ? 0 === (0, puerts_1.$unref)(i) : 0 === (0, puerts_1.$unref)(r)
+        return e = t ? t.GetUIItem() : this.Listener.RootUIComp, this.ScrollView.GetOutOfBottomBoundsType(e, i, r, s), this.ScrollView.Vertical ? 0 === (0, puerts_1.$unref)(i) : 0 === (0, puerts_1.$unref)(r)
     }
     GetDynamicGridActor() {
         if (this.HasDynamicScrollView()) {
             var r = this.ScrollView?.GetContent();
             if (r) {
-                let t = this.RootUiComp.GetOwner(),
+                let t = this.Listener.GetOwner(),
                     i = !1;
                 for (; t && t.IsValid() && t !== r;) {
                     if (t.GetAttachParentActor() === r) {
@@ -100,10 +102,20 @@ class UiNavigationScrollProxy {
             s = (0, puerts_1.$ref)(3),
             e = this.RUf(i.Vertical);
         let o = void 0;
-        return o = t ? t.GetUIItem() : this.RootUiComp, i.GetOutOfBottomBoundsType(o, r, s, e), i.Vertical ? 0 === (0, puerts_1.$unref)(r) : 0 === (0, puerts_1.$unref)(s)
+        return o = t ? t.GetUIItem() : this.Listener.RootUIComp, i.GetOutOfBottomBoundsType(o, r, s, e), i.Vertical ? 0 === (0, puerts_1.$unref)(r) : 0 === (0, puerts_1.$unref)(s)
     }
     GetMultiTemplateScrollPositiveFind(t, i, r) {
         return !this.ScrollView || (this.ScrollView.Vertical ? 0 !== t.Z ? 0 < t.Z ? r < i : i < r : 0 < t.X ? i < r : r < i : 0 !== t.X ? 0 < t.X ? i < r : r < i : 0 < t.Z ? r < i : i < r)
+    }
+    IsNeedSlideToEdge(t, i, r, s) {
+        return !(r || !(i < t && s.SlideToLeftOrTop) && !(t < i && s.SlideToRightOrDown))
+    }
+    IsNeedReturnBestPick(t, i) {
+        var r, s, e = this.ScrollView;
+        return !(e && (e.Horizontal && e.HorizontalScrollbarComp && 0 !== t.X ? (r = e.HorizontalScrollbarComp.Value, s = 0 < t.X, r < 1 - ERRORTOLERANCE && s && i?.SlideToRightOrDown || r > ERRORTOLERANCE && !s && i?.SlideToLeftOrTop) : e.Vertical && e.VerticalScrollbarComp && 0 !== t.Z && (r = e.VerticalScrollbarComp.Value, s = t.Z < 0, r < 1 - ERRORTOLERANCE && s && i?.SlideToRightOrDown || r > ERRORTOLERANCE && !s && i?.SlideToLeftOrTop)))
+    }
+    SetScrollProgress(t) {
+        this.ScrollView?.SetScrollProgress(t ? 0 : 1)
     }
     TryMultiTemplateScrollToGridIndex(t, i) {
         var r;
@@ -111,6 +123,13 @@ class UiNavigationScrollProxy {
     }
     HasMultiTemplateScrollView() {
         return !!this.ScrollView && this.ScrollView instanceof UE.UIMultiTemplateScrollViewComponent
+    }
+    RecordFocusListenerIndexInMultiTemplateScrollView() {
+        var t;
+        this.HasMultiTemplateScrollView() && (t = this.ScrollView, this.sHC = t.GetGridIndexByChildComponent(this.Listener.GetSelectableComponent()))
+    }
+    GetCurrentFocusListenerInMultiTemplateScrollView() {
+        return this.HasMultiTemplateScrollView() && -1 !== this.sHC && this.ScrollView.GetNavigationComponentByGridIndex(this.sHC)?.GetOwner()?.GetComponentByClass(TsUiNavigationBehaviorListener_1.TsUiNavigationBehaviorListener.StaticClass()) || this.Listener
     }
 }
 exports.UiNavigationScrollProxy = UiNavigationScrollProxy;

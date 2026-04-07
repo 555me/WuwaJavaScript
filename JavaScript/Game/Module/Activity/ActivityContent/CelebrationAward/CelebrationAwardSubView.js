@@ -72,24 +72,24 @@ class CelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewBase 
         this.qO1 ? this.PlaySubViewSequence("ShowView") : (this.PlaySubViewSequence("Start1"), this.qO1 = !0)
     }
     sqe() {
-        var i, t, e = this.ActivityTimePointRewardData.GetRewardDataList(),
-            r = [];
-        for ([i, t] of ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(e[0].Id).RewardItem) {
-            var s = [{
+        var i = this.ActivityTimePointRewardData.GetRewardDataList(),
+            t = [];
+        for (const r of ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(i[0].Id).Rewards) {
+            var e = [{
                     IncId: 0,
-                    ItemId: i
-                }, t],
-                s = {
-                    Data: s,
+                    ItemId: r.Item1
+                }, r.Item2],
+                e = {
+                    Data: e,
                     Type: 4,
-                    ItemConfigId: s[0].ItemId,
-                    BottomText: s[1].toString(),
-                    IsLockVisible: 0 === e[0].RewardState,
-                    IsReceivedVisible: 2 === e[0].RewardState
+                    ItemConfigId: e[0].ItemId,
+                    BottomText: e[1].toString(),
+                    IsLockVisible: 0 === i[0].RewardState,
+                    IsReceivedVisible: 2 === i[0].RewardState
                 };
-            r.push(s)
+            t.push(e)
         }
-        this.b11.Apply(r[0]), this.b11.BindOnCanExecuteChange(() => !1), this.R11.Apply(r[1]), this.R11.BindOnCanExecuteChange(() => !1)
+        this.b11.Apply(t[0]), this.b11.BindOnCanExecuteChange(() => !1), this.R11.Apply(t[1]), this.R11.BindOnCanExecuteChange(() => !1)
     }
     Nda() {
         var i = this.ActivityTimePointRewardData.GetRewardDataList(),

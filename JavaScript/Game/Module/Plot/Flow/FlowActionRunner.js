@@ -52,14 +52,14 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
     GetInteractPoint() {
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t) {
-            var i = t.GetComponent(210);
+            var i = t.GetComponent(212);
             if (i) return i.GetInteractController()?.GetInteractPoint()
         }
     }
     GetCameraOffsetConfig() {
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t) {
-            var i = t.GetComponent(210);
+            var i = t.GetComponent(212);
             if (i) return i.GetInteractController()?.GetCameraOffsetConfig()
         }
     }

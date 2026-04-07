@@ -57,7 +57,7 @@ class RoleDevRoleViewItem extends UiPanelBase_1.UiPanelBase {
     Kvd(e) {
         if (0 === RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(e.RoleId)) {
             const s = {
-                Type: 5,
+                Type: 6,
                 Data: e,
                 RoleId: e.RoleId
             };

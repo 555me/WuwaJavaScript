@@ -11,7 +11,7 @@ const UE = require("ue"),
     AutoPilotUtil_1 = require("./AutoPilotUtil");
 class AutoPilotFindPathResult {
     constructor() {
-        this.MapId = 0, this.TargetPoint = Vector_1.Vector.Create(), this.StartPoint = Vector_1.Vector.Create(), this.EndPoint = Vector_1.Vector.Create(), this.jpg = Vector_1.Vector.Create(), this.Roadways = [], this.SplinePoints = UE.NewArray(UE.Vector2D), this.Hce = 0, this.p3f = !1, this.hgg = new Map, this.oDg = new Stack_1.Stack, this.qSg = !1, this.Y8m = !1, this.K8m = 0, this.CheckFindPathAutoPilotConditions = () => {
+        this.MapId = 0, this.TargetPoint = Vector_1.Vector.Create(), this.StartPoint = Vector_1.Vector.Create(), this.EndPoint = Vector_1.Vector.Create(), this.jpg = Vector_1.Vector.Create(), this.Roadways = [], this.SplinePoints = UE.NewArray(UE.Vector2D), this.Hce = 0, this.p3f = !1, this.hgg = new Map, this.oDg = new Stack_1.Stack, this.OSg = !1, this.Y8m = !1, this.K8m = 0, this.CheckFindPathAutoPilotConditions = () => {
             ModelManager_1.ModelManager.AutoPilotModel?.CheckCommonConditions() && (this.GetIsShowPlayerToTargetLine() ? ModelManager_1.ModelManager.AutoPilotModel?.SetEnableAutoPilot(0, 6) : (this.RefreshHasArriveStartPoint(), this.GetHasArriveStartPoint() ? ModelManager_1.ModelManager.AutoPilotModel?.SetEnableAutoPilot(1) : ModelManager_1.ModelManager.AutoPilotModel?.SetEnableAutoPilot(0, 2)))
         }, ControllerHolder_1.ControllerHolder.AutoPilotController.AddTick(this.CheckFindPathAutoPilotConditions)
     }
@@ -72,7 +72,7 @@ class AutoPilotFindPathResult {
         } else this.SetIsShowPlayerToTargetLine(!0, "没有找到路径")
     }
     RefreshDataInAutoPilot() {
-        this.qSg = !0, this.StartPoint.FromUeVector(this.PlayerPoint), this.K8m = Vector_1.Vector.DistSquared(this.PlayerPoint, this.EndPoint);
+        this.OSg = !0, this.StartPoint.FromUeVector(this.PlayerPoint), this.K8m = Vector_1.Vector.DistSquared(this.PlayerPoint, this.EndPoint);
         var t = ModelManager_1.ModelManager.AutoPilotModel?.SplineMoveComp?.CurrentSplineMoveParams?.CurrentRouteIndex;
         if (void 0 !== t) {
             if (t === this.Roadways.length - 1)
@@ -92,7 +92,7 @@ class AutoPilotFindPathResult {
     }
     IsNeedRefreshByFindPath(t) {
         var i;
-        return this.qSg ? !(this.qSg = !1) : 0 !== this.Roadways.length && (t = Vector_1.Vector.DistSquared(t, this.jpg), i = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotRoadWayWidthOffset, (i = this.Roadways[0].Width / 2 + i) * i < t)
+        return this.OSg ? !(this.OSg = !1) : 0 !== this.Roadways.length && (t = Vector_1.Vector.DistSquared(t, this.jpg), i = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotRoadWayWidthOffset, (i = this.Roadways[0].Width / 2 + i) * i < t)
     }
     GetStartRotator() {
         var t;

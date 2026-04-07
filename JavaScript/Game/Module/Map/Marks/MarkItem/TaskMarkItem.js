@@ -31,7 +31,13 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
         this.sRi !== t && (this.sRi = t) && 1 === this.MapType && (this.aRi = !1)
     }
     IsMultiMap() {
-        return !1
+        return 0 !== this.GetMultiMapId()
+    }
+    GetMultiMapId() {
+        return ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(this.TrackAreaId)?.Id ?? 0
+    }
+    LocateInGround() {
+        return 0 === this.GetMultiMapId()
     }
     get InstanceDungeonId() {
         var t = this.ServerMarkInfo.InstanceDungeonId,

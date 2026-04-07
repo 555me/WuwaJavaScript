@@ -10,9 +10,9 @@ const UE = require("ue"),
     ROME_ICON_PATH = "/Game/Aki/UI/UIResources/Common/Atlas/Num/Roman/RomanB/SP_RomanA0{0}.SP_RomanA0{1}";
 class DropCatchRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.AQo = 0, this.hMC = 0, this.gQl = !1, this.NTt = () => {}, this.jYe = () => {
+        super(...arguments), this.AQo = 0, this.pxC = 0, this.gQl = !1, this.NTt = () => {}, this.jYe = () => {
             var t;
-            this.gQl && (DropCatchActivityController_1.DropCatchActivityController.SetNewRoleClicked(this.AQo), t = DropCatchActivityController_1.DropCatchActivityController.IsNewRoleClicked(this.AQo), this.GetItem(5)?.SetUIActive(t)), this.NTt?.(this.hMC, this.GridIndex)
+            this.gQl && (DropCatchActivityController_1.DropCatchActivityController.SetNewRoleClicked(this.AQo), t = DropCatchActivityController_1.DropCatchActivityController.IsNewRoleClicked(this.AQo), this.GetItem(5)?.SetUIActive(t)), this.NTt?.(this.pxC, this.GridIndex)
         }
     }
     OnRegisterComponent() {
@@ -29,7 +29,7 @@ class DropCatchRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, s) {
-        t && (this.AQo = t.RoleCfgId, this.hMC = t.BookCfgId, this.gQl = t.IsUnlock, this.SetToggleSelect(i), (t = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchRoleById(this.AQo)) && (this.GetTexture(2)?.SetUIActive(this.gQl), this.GetTexture(3)?.SetUIActive(!this.gQl), this.gQl ? (this.SetTextureByPath(t.RoleTexturePath, this.GetTexture(2)), this.GetText(1)?.ShowTextNew(t.Name)) : (this.SetTextureByPath(t.SilhouettePath, this.GetTexture(6)), this.GetText(1)?.ShowTextNew("CoinCatch_Character_UnlockName"))), i = (s + 1).toString(), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, i, i), this.GetSprite(4), !1), this.GetItem(3)?.SetUIActive(!this.gQl), t = this.gQl && DropCatchActivityController_1.DropCatchActivityController.IsNewRoleClicked(this.AQo), this.GetItem(5)?.SetUIActive(t))
+        t && (this.AQo = t.RoleCfgId, this.pxC = t.BookCfgId, this.gQl = t.IsUnlock, this.SetToggleSelect(i), (t = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchRoleById(this.AQo)) && (this.GetTexture(2)?.SetUIActive(this.gQl), this.GetTexture(3)?.SetUIActive(!this.gQl), this.gQl ? (this.SetTextureByPath(t.RoleTexturePath, this.GetTexture(2)), this.GetText(1)?.ShowTextNew(t.Name)) : (this.SetTextureByPath(t.SilhouettePath, this.GetTexture(6)), this.GetText(1)?.ShowTextNew("CoinCatch_Character_UnlockName"))), i = (s + 1).toString(), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, i, i), this.GetSprite(4), !1), this.GetItem(3)?.SetUIActive(!this.gQl), t = this.gQl && DropCatchActivityController_1.DropCatchActivityController.IsNewRoleClicked(this.AQo), this.GetItem(5)?.SetUIActive(t))
     }
     SetClickCallback(t) {
         this.NTt = t

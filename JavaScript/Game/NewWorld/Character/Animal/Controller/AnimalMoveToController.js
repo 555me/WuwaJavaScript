@@ -14,7 +14,7 @@ const UE = require("ue"),
     MAX_TURN_SPEED = 360;
 class AnimalMoveToController {
     constructor(t) {
-        this.tu = CharacterUnifiedStateTypes_1.ECharMoveState.Other, this.ZWo = !1, this.eKo = !1, this.tKo = void 0, this.iKo = 0, this.oKo = 0, this.IC = !1, this.rKo = !1, this.jye = Vector_1.Vector.Create(), this.nKo = 0, this.Hte = t.GetComponent(3), UE.KuroStaticLibrary.IsObjectClassByName(this.Hte.Owner, CharacterNameDefines_1.CharacterNameDefines.BP_BASEANIMAL) ? this.sKo = this.Hte.Owner.TurnSpeedCurve : this.sKo = void 0, this.mBe = t.GetComponent(111), this.Gce = t.GetComponent(189), this.aKo = this.Gce.CharacterMovement.MaxAcceleration
+        this.tu = CharacterUnifiedStateTypes_1.ECharMoveState.Other, this.ZWo = !1, this.eKo = !1, this.tKo = void 0, this.iKo = 0, this.oKo = 0, this.IC = !1, this.rKo = !1, this.jye = Vector_1.Vector.Create(), this.nKo = 0, this.Hte = t.GetComponent(3), UE.KuroStaticLibrary.IsObjectClassByName(this.Hte.Owner, CharacterNameDefines_1.CharacterNameDefines.BP_BASEANIMAL) ? this.sKo = this.Hte.Owner.TurnSpeedCurve : this.sKo = void 0, this.mBe = t.GetComponent(113), this.Gce = t.GetComponent(191), this.aKo = this.Gce.CharacterMovement.MaxAcceleration
     }
     Init(t, i) {
         this.tu = t, this.mBe.SetMoveState(t), this.ZWo = i, this.IC = !0

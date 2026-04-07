@@ -130,14 +130,14 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase {
                 C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId),
                 b5n: this.NodeId,
                 g9n: e
-            }), Net_1.Net.Call(27289, t, e => {
+            }), Net_1.Net.Call(19367, t, e => {
                 switch (e.BEs) {
                     case Protocol_1.Aki.Protocol.Q4n.KRs:
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrNotInSneak:
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBehaviorTreeNotFound:
                         break;
                     default:
-                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 20403)
+                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 24258)
                 }
             }))
         }, this.vYe = e => {
@@ -152,8 +152,8 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase {
                     C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId),
                     b5n: this.NodeId
                 });
-            Net_1.Net.Call(16112, e, e => {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19829)
+            Net_1.Net.Call(16796, e, e => {
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19484)
             })
         }, this.NodeType = "QuestFailed"
     }
@@ -181,18 +181,18 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase {
     }
     G$t() {
         var e;
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), this.B$t(!0), this.A$t = !0, Net_1.Net.Register(25409, e => {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), this.B$t(!0), this.A$t = !0, Net_1.Net.Register(28810, e => {
             e = Number(MathUtils_1.MathUtils.LongToBigInt(e.dps));
             this.R$t = 0 !== e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSneakFoundChange, this.R$t, e)
         }), this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SneakStart), e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(this.TreeIncId), e = Protocol_1.Aki.Protocol.LJn.create({
             d9n: e,
             C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId)
-        }), Net_1.Net.Call(15614, e, e => {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21816)
+        }), Net_1.Net.Call(26944, e, e => {
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22997)
         }))
     }
     O$t() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SneakEnd), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), this.A$t && (Net_1.Net.UnRegister(25409), this.A$t = !1)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SneakEnd), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), this.A$t && (Net_1.Net.UnRegister(28810), this.A$t = !1)
     }
     N$t() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStalkFound, this.vYe)
@@ -201,7 +201,7 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnStalkFound, this.vYe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStalkFound, this.vYe)
     }
     B$t(e) {
-        var t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(185);
+        var t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(187);
         t?.Valid && (e ? t.AddBuff(CharacterBuffIds_1.buffId.StealthIgnoreHateBuff, {
             InstigatorId: t.CreatureDataId,
             Reason: "QuestFailedBehaviorNode"

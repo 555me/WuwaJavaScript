@@ -33,7 +33,7 @@ class UiModelEffectPlayContext {
 exports.UiModelEffectPlayContext = UiModelEffectPlayContext;
 let UiModelEffectComponent = class UiModelEffectComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.led = new Set, this.Ywr = new Map, this.Jwr = void 0, this.rb1 = void 0, this.Zla = !0, this.e1a = .5, this.t1a = .5, this.OnAnsBegin = t => {
+        super(...arguments), this.NeedSetUiScale = !1, this.led = new Set, this.Ywr = new Map, this.Jwr = void 0, this.rb1 = void 0, this.RJC = new Map, this.Zla = !0, this.e1a = .5, this.t1a = .5, this.OnAnsBegin = t => {
             this.PlayEffectByAnsContext(t)
         }, this.OnAnsEnd = t => {
             var e = t.EffectContext.AnsSlotName;
@@ -43,8 +43,18 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     OnInit() {
         this.Jwr = this.Owner.CheckGetComponent(6), this.rb1 = this.Owner.CheckGetComponent(0)
     }
+    OnTick(t) {
+        if (this.NeedSetUiScale && 0 !== this.RJC.size) {
+            const s = [];
+            this.RJC.forEach((t, e) => {
+                var i;
+                EffectSystem_1.EffectSystem.IsValid(e) ? (i = EffectSystem_1.EffectSystem.GetSureNiagaraComponent(e)) && t && t.IsValid() && (t = t.K2_GetComponentScale().X, i.SetNiagaraVariableFloat("UiScale", t)) : s.push(e)
+            });
+            for (const e of s) this.RJC.delete(e)
+        }
+    }
     OnStart() {
-        this.Jwr?.RegisterAnsTrigger("UiEffectAnsContext", this.OnAnsBegin, this.OnAnsEnd), ControllerHolder_1.ControllerHolder.UiModelEffectController.SetEffectAdditionTimeScaleEnable(!0, this.Owner.Id)
+        this.Jwr?.RegisterAnsTrigger("UiEffectAnsContext", this.OnAnsBegin, this.OnAnsEnd), ControllerHolder_1.ControllerHolder.UiModelEffectController.SetEffectAdditionTimeScaleEnable(!0, this.Owner.Id), this.NeedTick = !0
     }
     OnEnd() {
         ControllerHolder_1.ControllerHolder.UiModelEffectController.SetEffectAdditionTimeScaleEnable(!1, this.Owner.Id), this.DestroyAllEffect()
@@ -60,18 +70,18 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     PlayEffectOnRoot(t, e, i, s) {
         this.PlayEffectByPath(t, e, i, !0, !1, Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVectorDouble, s)
     }
-    PlayEffectByPath(t, i, s, o, f, h, r, n, a, e, c) {
-        t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t, "[RoleAnimStateEffectManager.PlayEffect]", e || new EffectContext_1.EffectContext(void 0, i), 1, t => {
-            var e, t = EffectSystem_1.EffectSystem.GetEffectActor(t);
-            t && t.IsValid() && (o && !f ? (t.K2_AttachToComponent(i, s, 0, 0, 0, !1), e = new UE.TransformDouble(r, h, n), t.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = i.D_GetSocketTransform(s, 0), t.D_K2_SetActorLocationAndRotation(e.TransformPosition(h), e.TransformRotation(r.Quaternion()).Rotator(), !1, void 0, !0), t.D_SetActorScale3D(n)), t.SetActorHiddenInGame(!this.Zla && !a))
-        }, c);
+    PlayEffectByPath(t, s, o, f, h, r, n, c, a, e, i) {
+        t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t, "[RoleAnimStateEffectManager.PlayEffect]", e || new EffectContext_1.EffectContext(void 0, s), 1, t => {
+            var e, i = EffectSystem_1.EffectSystem.GetEffectActor(t);
+            i && i.IsValid() && (f && !h ? (i.K2_AttachToComponent(s, o, 0, 0, 0, !1), e = new UE.TransformDouble(n, r, c), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = s.D_GetSocketTransform(o, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(r), e.TransformRotation(n.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(c)), i.SetActorHiddenInGame(!this.Zla && !a), this.NeedSetUiScale) && this.RJC.set(t, s)
+        }, i);
         return EffectSystem_1.EffectSystem.IsValid(t) && this.led.add(t), t
     }
-    PlayEffectByContext(i) {
-        var t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i.Transform, i.EffectPath, "[RoleAnimStateEffectManager.PlayEffect]", new EffectContext_1.EffectContext(void 0, i.AttachTargetComponent), i.EffectType, t => {
-            var e, t = EffectSystem_1.EffectSystem.GetEffectActor(t);
-            t && t.IsValid() && (i.Attached && !i.AttachLocationOnly ? (t.K2_AttachToComponent(i.AttachTargetComponent, i.SocketName, i.LocationRule, i.RotationRule, i.ScaleRule, !1), e = new UE.TransformDouble(i.Rotator, i.Location, i.Scale), t.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = i.AttachTargetComponent.D_GetSocketTransform(i.SocketName, 0), t.D_K2_SetActorLocationAndRotation(e.TransformPosition(i.Location), e.TransformRotation(i.Rotator.Quaternion()).Rotator(), !1, void 0, !0), t.D_SetActorScale3D(i.Scale)), t.SetActorHiddenInGame(!this.Zla && !i.IsForceShow))
-        }, i.Callback);
+    PlayEffectByContext(s) {
+        var t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, s.Transform, s.EffectPath, "[RoleAnimStateEffectManager.PlayEffect]", new EffectContext_1.EffectContext(void 0, s.AttachTargetComponent), s.EffectType, t => {
+            var e, i = EffectSystem_1.EffectSystem.GetEffectActor(t);
+            i && i.IsValid() && (s.Attached && !s.AttachLocationOnly ? (i.K2_AttachToComponent(s.AttachTargetComponent, s.SocketName, s.LocationRule, s.RotationRule, s.ScaleRule, !1), e = new UE.TransformDouble(s.Rotator, s.Location, s.Scale), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = s.AttachTargetComponent.D_GetSocketTransform(s.SocketName, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(s.Location), e.TransformRotation(s.Rotator.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(s.Scale)), i.SetActorHiddenInGame(!this.Zla && !s.IsForceShow), this.NeedSetUiScale) && s.AttachTargetComponent && this.RJC.set(t, s.AttachTargetComponent)
+        }, s.Callback);
         return EffectSystem_1.EffectSystem.IsValid(t) && this.led.add(t), t
     }
     PlayEffectByAnsContext(t) {
@@ -89,7 +99,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     DestroyAllEffect() {
         this.led && 0 !== this.led.size && (this.led.forEach(t => {
             EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.SetEffectHidden(t, !0), EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.RecycleEffect]", !0))
-        }), this.led.clear(), this.Ywr.clear())
+        }), this.led.clear(), this.Ywr.clear(), this.RJC.clear())
     }
     SetAllEffectShowState(e) {
         this.led.forEach(t => {
@@ -107,7 +117,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
         })
     }
     StopEffect(t, e = !0) {
-        (!EffectSystem_1.EffectSystem.IsValid(t) || (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), e)) && this.led.delete(t)
+        EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), !e) || this.led.delete(t), this.RJC.delete(t)
     }
     EBd(t) {
         var e = t.EffectContext.AnsSlotName;

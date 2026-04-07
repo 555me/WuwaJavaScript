@@ -33,7 +33,9 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
             [4, UE.UIItem],
             [5, UE.UIItem],
             [6, UE.UIItem],
-            [7, UE.UIText]
+            [7, UE.UIText],
+            [8, UE.UIItem],
+            [9, UE.UIItem]
         ]
     }
     async OnBeforeStartAsync() {
@@ -46,7 +48,7 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Pe = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Title);
         var t = e.ItemGroup.map(e => RoleDevDetailSubItemList_1.RoleDevDetailSubItemList.CreateMaterialData(e.ItemId, e.RequiredCount)),
             t = (this.gnd?.RefreshByData(t), t.every(e => e.RequiredCount <= (ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e.ItemId) ?? 0)));
-        this.z4d = e.ItemGroup.some(e => e.ItemId === ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()?.UnknownItemId), this.GetItem(6)?.SetUIActive(t && !this.z4d), this.DLu.SetUiActive(!this.z4d), this.DLu.SetLocalTextNew(this.z4d ? "RoleProject_Access_None" : "RoleProject_Button03"), this.DLu?.SetFunction(this.OnBtnTrack), this.DLu?.SetEnableClick(this.J4d()), this.GetItem(5)?.SetUIActive(this.z4d), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "RoleProject_Access_None"), this.hKd(e)
+        this.z4d = e.ItemGroup.some(e => e.ItemId === ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()?.UnknownItemId), this.GetItem(6)?.SetUIActive(t && !this.z4d), this.DLu.SetUiActive(!this.z4d), this.DLu.SetLocalTextNew(this.z4d ? "RoleProject_Access_None" : "RoleProject_Button03"), this.DLu?.SetFunction(this.OnBtnTrack), this.DLu?.SetEnableClick(this.J4d()), this.GetItem(5)?.SetUIActive(this.z4d), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "RoleProject_Access_None"), this.hKd(e), this.XqC()
     }
     hKd(e) {
         const t = ConfigManager_1.ConfigManager.RoleDevConfig;
@@ -92,6 +94,11 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
         ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CantUseInMultiplayerMode") : void 0 !== (t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetPreOpenDetectionConfById(e)) && (t.Spoiler ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(380)).FunctionMap.set(2, () => {
             ControllerHolder_1.ControllerHolder.AdventureGuideController.HandlePreOpenDetectionByPreOpenId(e)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : ControllerHolder_1.ControllerHolder.AdventureGuideController.HandlePreOpenDetectionByPreOpenId(e))
+    }
+    XqC() {
+        var e = this.GetItem(8),
+            t = this.GetItem(9);
+        e.SetUIActive(0 !== this.GridIndex), t.SetUIActive(0 === this.GridIndex)
     }
 }
 exports.RoleDevDetailItem = RoleDevDetailItem;

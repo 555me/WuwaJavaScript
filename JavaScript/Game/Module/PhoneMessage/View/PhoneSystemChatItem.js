@@ -42,9 +42,9 @@ exports.SelfChatGridData = SelfChatGridData;
 class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
         super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.dWf = [], this.mWf = [], this.l1f = void 0, this.h1f = void 0, this.cng = 0, this.dng = 0, this.mng = 0, this.fng = 0, this.OnOptionItemClickDelegate = void 0, this.RefreshChatDialogShow = () => {
-            var t = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId,
-                t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(t);
-            t && (t = t.BgPath, this.SetSpriteByPath(t, this.GetSprite(10), !1))
+            var t, e = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId,
+                e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(e);
+            e && (t = e.BgPath, this.SetSpriteByPath(t, this.GetSprite(10), !1), this.GetText(4).SetColor(UE.Color.FromHex(e.TextColor)), this.GetText(2).SetChangeColor(!ModelManager_1.ModelManager.PhoneMsgModel.IsUsingDefaultChatBg))
         }, this.ETg = () => {
             var t = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
             t && (this.PhoneMsgChatData.SpeakerName = t, this.GetText(2).SetText(t))
@@ -124,8 +124,8 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
                 break;
             case 2:
                 var t = this.PhoneMsgChatData.ContentNum,
-                    t = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(t);
-                this.SetTextureByPath(t.ExpressionTexturePath, this.GetTexture(6));
+                    t = ModelManager_1.ModelManager.PhoneMsgModel.GetEmojiTexturePathByEmojiId(t);
+                t && this.SetTextureByPath(t, this.GetTexture(6));
                 break;
             case 3:
                 t = PhoneMessageAttachmentById_1.configPhoneMessageAttachmentById.GetConfig(this.PhoneMsgChatData.ContentNum);
@@ -219,6 +219,8 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.Ylf = () => {
             var t = this.PhoneMsgChatData?.ContentNum ?? 0;
             t <= 0 || ControllerHolder_1.ControllerHolder.PhoneMsgController.OpenAttachmentImgView(t)
+        }, this.eGC = () => {
+            this.GetText(2).SetChangeColor(!ModelManager_1.ModelManager.PhoneMsgModel.IsUsingDefaultChatBg)
         }
     }
     OnRegisterComponent() {
@@ -242,7 +244,10 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var t = this.GetText(4),
             e = this.GetText(2);
-        t.bGameRichText = !0, t.richText = !0, e.bGameRichText = !0, e.richText = !0
+        t.bGameRichText = !0, t.richText = !0, e.bGameRichText = !0, e.richText = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.eGC)
+    }
+    OnBeforeDestroy() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.eGC)
     }
     Refresh(t) {
         this.PhoneMsgChatData = t, this.RefreshDisplayItem(), this.RefreshTimeText(), this.RefreshSpeakerInfo(), this.RefreshChatContent()
@@ -267,7 +272,7 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         this.GetText(0).SetUIActive(!1)
     }
     RefreshSpeakerInfo() {
-        this.GetText(2).SetText(this.PhoneMsgChatData.SpeakerName);
+        this.GetText(2).SetText(this.PhoneMsgChatData.SpeakerName), this.eGC();
         var t = this.GetTexture(1),
             e = this.PhoneMsgChatData.SpeakerIcon;
         e ? (e = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e, !1), this.SetTextureShowUntilLoaded(e.GetRoleHeadIconCircle(), t)) : (e = this.PhoneMsgChatData.SpeakerHeadIconPath, StringUtils_1.StringUtils.IsEmpty(e) ? t.SetUIActive(!1) : this.SetTextureShowUntilLoaded(e, t))
@@ -279,8 +284,8 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
                 break;
             case 2:
                 var e = this.PhoneMsgChatData.ContentNum,
-                    e = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(e);
-                this.SetTextureByPath(e.ExpressionTexturePath, this.GetTexture(6));
+                    e = ModelManager_1.ModelManager.PhoneMsgModel.GetEmojiTexturePathByEmojiId(e);
+                e && this.SetTextureByPath(e, this.GetTexture(6));
                 break;
             case 3: {
                 e = PhoneMessageAttachmentById_1.configPhoneMessageAttachmentById.GetConfig(this.PhoneMsgChatData.ContentNum);

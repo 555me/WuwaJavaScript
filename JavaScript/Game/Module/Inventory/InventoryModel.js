@@ -417,6 +417,12 @@ class InventoryModel extends ModelBase_1.ModelBase {
                 return this.v3f(e);
             case 24:
                 return this.M1g(e);
+            case 28:
+                return this.FBC(e);
+            case 29:
+                return this.Sop(e);
+            case 30:
+                return this.Mop(e);
             default:
                 return this.GetCommonItemCount(e, t)
         }
@@ -493,6 +499,15 @@ class InventoryModel extends ModelBase_1.ModelBase {
     }
     M1g(e) {
         return ModelManager_1.ModelManager.FurnitureModel.GetIsFurnitureUnlockById(e) ? 1 : 0
+    }
+    FBC(e) {
+        return ModelManager_1.ModelManager.RoleOrnamentModel.GetOrnamentCountById(e)
+    }
+    Sop(e) {
+        return ModelManager_1.ModelManager.PinballModel.IsRoleUnlock(e) ? 1 : 0
+    }
+    Mop(e) {
+        return ModelManager_1.ModelManager.PinballModel.GetWeaponItemCount(e)
     }
     TryAddNewCommonItem(e, t = 0) {
         return 0 !== t ? this.TryAddNewAttributeItem(t) : !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItem, e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItem, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetNewItem, e), !0)

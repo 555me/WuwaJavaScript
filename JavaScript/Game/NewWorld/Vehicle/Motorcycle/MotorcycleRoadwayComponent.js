@@ -24,16 +24,16 @@ const puerts_1 = require("puerts"),
     motorBanRoadUnlimitedNitroTag = -1512852789;
 let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Rne = void 0, this.DDg = !1, this.qqg = void 0, this.Hte = void 0, this.Lie = void 0, this.sLg = !1, this.BKs = Vector_1.Vector.Create(), this.Oqg = (0, puerts_1.$ref)(void 0), this.Jwf = new NearestRoadway, this.ntg = t => {
+        super(...arguments), this.Rne = void 0, this.DDg = !1, this.qqg = void 0, this.Hte = void 0, this.Lie = void 0, this.nLg = !1, this.BKs = Vector_1.Vector.Create(), this.Oqg = (0, puerts_1.$ref)(void 0), this.Jwf = new NearestRoadway, this.ntg = t => {
             t.IsDriver && "Motorcycle" === t.VehicleType && t.IsRolePassenger(!0) && (void 0 !== this.Rne && this.Enable(this.Rne, DISABLE_REASON), this.Rne = void 0)
         }, this.IVf = t => {
             t.IsDriver && "Motorcycle" === t.VehicleType && t.IsRolePassenger(!0) && (this.Rne = this.Disable(DISABLE_REASON))
         }, this.$qg = () => {
-            if (!this.DDg && this.sLg) {
+            if (!this.DDg && this.nLg) {
                 var t = (0, TransportDefine_1.getRoadwayAutopilotSprintConfig)(this.Jwf.Roadway);
-                if (1 === t || 2 === t) return void this.wtC()
+                if (1 === t || 2 === t) return void this.ztC()
             }
-            this.PtC()
+            this.ZtC()
         }, this.jqg = (t, e) => {
             this.DDg = e
         }
@@ -42,10 +42,10 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
         return this.qqg && this.qqg.IsValid() || (this.qqg = ControllerHolder_1.ControllerHolder.TransportController.GetTransportSystem()), this.qqg
     }
     static get Dependencies() {
-        return [248, 218]
+        return [250, 220]
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(248), this.Lie = this.Entity.GetComponent(218), this.Lie?.ListenForTagAddOrRemove(motorBanRoadUnlimitedNitroTag, this.jqg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), !0
+        return this.Hte = this.Entity.GetComponent(250), this.Lie = this.Entity.GetComponent(220), this.Lie?.ListenForTagAddOrRemove(motorBanRoadUnlimitedNitroTag, this.jqg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), !0
     }
     OnEnd() {
         return this.Hte = void 0, this.Lie?.RemoveTagAddOrRemoveListener(motorBanRoadUnlimitedNitroTag, this.jqg), this.Lie = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), !0
@@ -64,23 +64,23 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
             }
         }
     }
-    wtC() {
+    ztC() {
         this.Lie?.HasTag(motorRoadUnlimitedNitroTag) || this.Lie?.AddTag(motorRoadUnlimitedNitroTag)
     }
-    PtC() {
+    ZtC() {
         this.Lie?.HasTag(motorRoadUnlimitedNitroTag) && this.Lie?.RemoveTag(motorRoadUnlimitedNitroTag)
     }
     GetNearestRoadway() {
         return this.Jwf
     }
     SetNearestRoadway(t, e) {
-        e && t && this.Hte ? (this.Jwf.NearestPos || (this.Jwf.NearestPos = Vector_1.Vector.Create()), this.Jwf.NearestPos.FromUeVector(t), this.Jwf.Roadway = e, t = Vector_1.Vector.DistSquared(this.Jwf.NearestPos, this.Hte.ActorLocationProxy), e = e.Width / 2 + ModelManager_1.ModelManager.AutoPilotModel.AutoPilotRoadWayWidthOffset, e = Math.pow(e, 2), this.sLg = !(e < t)) : this.sLg = !1
+        e && t && this.Hte ? (this.Jwf.NearestPos || (this.Jwf.NearestPos = Vector_1.Vector.Create()), this.Jwf.NearestPos.FromUeVector(t), this.Jwf.Roadway = e, t = Vector_1.Vector.DistSquared(this.Jwf.NearestPos, this.Hte.ActorLocationProxy), e = e.Width / 2 + ModelManager_1.ModelManager.AutoPilotModel.AutoPilotRoadWayWidthOffset, e = Math.pow(e, 2), this.nLg = !(e < t)) : this.nLg = !1
     }
     GetIsOnNearestRoadway() {
-        return this.sLg
+        return this.nLg
     }
 };
-MotorcycleRoadWayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(350)], MotorcycleRoadWayComponent), exports.MotorcycleRoadWayComponent = MotorcycleRoadWayComponent;
+MotorcycleRoadWayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(355)], MotorcycleRoadWayComponent), exports.MotorcycleRoadWayComponent = MotorcycleRoadWayComponent;
 class NearestRoadway {
     constructor() {
         this.NearestPos = Vector_1.Vector.Create(), this.Roadway = void 0

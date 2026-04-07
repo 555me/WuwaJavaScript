@@ -8,21 +8,22 @@ class StackableChessboardPoint extends ChessboradPoint_1.ChessboardPoint {
     constructor() {
         super(...arguments), this.iGi = void 0, this.cdc = void 0, this.s7 = 0
     }
-    GetMoveLocationAndRotator() {
-        var t = this.cdc?.GetStackableLocation();
-        return t ? [t, this.Rotator] : super.GetMoveLocationAndRotator()
+    GetMoveLocationAndRotator(t = !0) {
+        var i = this.cdc?.GetStackableLocation(),
+            s = this.cdc?.GetStackableRotator(t);
+        return i && s ? [i, s] : super.GetMoveLocationAndRotator(t)
     }
     ItemEnter(t) {
         var i = new Set;
         let s = 1,
             e = (t.SetCurrentPoint(this), t),
-            h = t.GetNextItem();
-        for (; void 0 !== h;) {
-            if (i.has(h.GetId())) {
+            r = t.GetNextItem();
+        for (; void 0 !== r;) {
+            if (i.has(r.GetId())) {
                 Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "ItemEnter 发生循环，数据错误");
                 break
             }
-            s++, h.SetCurrentPoint(this), e = h, i.add(h.GetId()), h = h.GetNextItem()
+            s++, r.SetCurrentPoint(this), e = r, i.add(r.GetId()), r = r.GetNextItem()
         }
         this.cdc ? this.cdc.SetNextItem(t) : this.iGi = t, this.cdc = e, this.s7 += s
     }
@@ -41,42 +42,60 @@ class StackableChessboardPoint extends ChessboradPoint_1.ChessboardPoint {
         if (!(this.s7 <= 1) && this.iGi && this.cdc) {
             var e = s.GetId();
             if (e !== this.cdc.GetId()) {
-                var h = s.GetNextItem();
-                if (h)
+                var r = s.GetNextItem();
+                if (r) {
+                    var h = this.GetPointLocation(),
+                        o = this.GetPointRotator(s.RotationIsForward());
                     if (e === this.iGi.GetId()) {
                         s.SetNextItem(void 0);
-                        const r = this.cdc.GetStackableLocation();
-                        s.Teleport(r || this.Location, this.Rotator), this.cdc.SetNextItem(s), this.cdc = s, h.Teleport(this.Location, this.Rotator), void(this.iGi = h)
+                        const n = this.cdc.GetStackableLocation();
+                        s.Teleport(n || h, o), this.cdc.SetNextItem(s), this.cdc = s, r.Teleport(h, o), void(this.iGi = r)
                     } else {
                         let t = 0,
                             i = this.iGi;
                         for (; t < this.s7;) {
-                            var o = i.GetNextItem();
-                            if (!o) return;
-                            if (o.GetId() === e) break;
-                            i = o, t++
+                            var a = i.GetNextItem();
+                            if (!a) return;
+                            if (a.GetId() === e) break;
+                            i = a, t++
                         }
                         i.SetNextItem(void 0), s.SetNextItem(void 0);
-                        const r = this.cdc.GetStackableLocation();
-                        s.Teleport(r || this.Location, this.Rotator), this.cdc.SetNextItem(s), this.cdc = s;
+                        const n = this.cdc.GetStackableLocation();
+                        s.Teleport(n || h, o), this.cdc.SetNextItem(s), this.cdc = s;
                         s = i.GetStackableLocation();
-                        h.Teleport(s || this.Location, this.Rotator), i.SetNextItem(h)
+                        r.Teleport(s || h, o), i.SetNextItem(r)
                     }
+                }
             }
         }
     }
     ComparePriority(t, i) {
         var s = t.GetId(),
             e = i.GetId();
-        let h = 0,
-            o = this.iGi;
-        for (; o && h < this.s7;) {
-            var r = o.GetId();
-            if (r === s) return 1;
-            if (r === e) return -1;
-            o = o.GetNextItem(), h++
+        let r = 0,
+            h = this.iGi;
+        for (; h && r < this.s7;) {
+            var o = h.GetId();
+            if (o === s) return 1;
+            if (o === e) return -1;
+            h = h.GetNextItem(), r++
         }
         return 0
+    }
+    HasItem() {
+        return 0 < this.s7
+    }
+    FindPreviousItem(i) {
+        if (this.iGi && i !== this.iGi) {
+            let t = this.iGi;
+            for (; t;) {
+                if (t.GetNextItem() === i) return t;
+                t = t.GetNextItem()
+            }
+        }
+    }
+    GetHeadItem() {
+        return this.iGi
     }
 }
 exports.StackableChessboardPoint = StackableChessboardPoint;

@@ -87,7 +87,7 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
         return this.yhn = UE.NewMap(UE.BuiltinInt, UE.BuiltinInt), this.ConfigId = this.Entity.GetComponent(0).GetPbDataId(), !0
     }
     OnInit() {
-        return this.rzr = this.Entity.GetComponent(132), !0
+        return this.rzr = this.Entity.GetComponent(134), !0
     }
     OnStart() {
         var t = this.Entity.GetComponent(0),
@@ -95,7 +95,7 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
         return UE.KismetSystemLibrary.IsValid(e) ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange, this.vzr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnUpdateNearbyEnable, this.Rhn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Pawn", 7, "[PawnPerceptionComponent.OnStart] 非法Actor", ["PbDataId", t.GetPbDataId()]), !1)
     }
     OnActivate() {
-        var t, e, i = this.Entity.GetComponent(171);
+        var t, e, i = this.Entity.GetComponent(173);
         return i && (t = i.ShowRange, e = i.HideRange, this.NearbyEnable = i.EnableTracking, this.Shn = !1, this.rzr.CreatePerceptionEvent(t, this.Entity?.GameBudgetManagedToken, () => {
             this.Shn = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterNearbyTrackRange, this.Entity)
         }, () => {
@@ -116,5 +116,5 @@ InteractRangeInfo:
         return t
     }
 };
-PawnPerceptionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(130)], PawnPerceptionComponent), exports.PawnPerceptionComponent = PawnPerceptionComponent;
+PawnPerceptionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(132)], PawnPerceptionComponent), exports.PawnPerceptionComponent = PawnPerceptionComponent;
 //# sourceMappingURL=PawnPerceptionComponent.js.map

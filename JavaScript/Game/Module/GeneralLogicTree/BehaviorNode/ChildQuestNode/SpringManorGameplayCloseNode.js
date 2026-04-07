@@ -8,25 +8,25 @@ const IQuest_1 = require("../../../../../UniverseEditor/Interface/IQuest"),
     ChildQuestNodeBase_1 = require("./ChildQuestNodeBase");
 class SpringManorGameplayCloseNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     constructor() {
-        super(...arguments), this.$Ng = void 0, this.yq = void 0, this.WNg = (e, t) => {
-            void 0 === this.$Ng || this.$Ng !== e || this.yq && t !== this.yq || this.SubmitNode()
+        super(...arguments), this.l3g = void 0, this.yq = void 0, this._3g = (e, t) => {
+            void 0 === this.l3g || this.l3g !== e || this.yq && t !== this.yq || this.SubmitNode()
         }, this.OnAfterSubmit = e => {
-            super.OnAfterSubmit(e), e && (this.$Ng = void 0, this.yq = void 0)
+            super.OnAfterSubmit(e), e && (this.l3g = void 0, this.yq = void 0)
         }
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.CheckSpringFestivalGameplayCompleted && (this.$Ng = e.GameplayType.Type, this.yq = e.GameplayType.Id, !0)
+        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.CheckSpringFestivalGameplayCompleted && (this.l3g = e.GameplayType.Type, this.yq = e.GameplayType.Id, !0)
     }
     OnStart() {}
     OnDestroy() {
-        super.OnDestroy(), this.$Ng = void 0, this.yq = void 0
+        super.OnDestroy(), this.l3g = void 0, this.yq = void 0
     }
     AddEventsOnChildQuestStart() {
-        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpringManorGameplayFinish, this.WNg)
+        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpringManorGameplayFinish, this._3g)
     }
     RemoveEventsOnChildQuestEnd() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpringManorGameplayFinish, this.WNg), super.RemoveEventsOnChildQuestEnd()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpringManorGameplayFinish, this._3g), super.RemoveEventsOnChildQuestEnd()
     }
 }
 exports.SpringManorGameplayCloseNode = SpringManorGameplayCloseNode;

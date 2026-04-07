@@ -8,7 +8,7 @@ class TsAnimNotifyRoleSitDown extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, t) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(29)) && e.DoSitDownAction(), !0
+        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(31)) && e.DoSitDownAction(), !0
     }
     GetNotifyName() {
         return "角色坐下"
