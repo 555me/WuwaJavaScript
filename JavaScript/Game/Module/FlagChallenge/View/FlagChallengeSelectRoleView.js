@@ -128,15 +128,14 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
     vsC() {
         var e = this.OpenParam;
         this.LOe = e.ActivityId, this.yq = e.LevelId, this.KsC = e.StrongholdId, this.m0o = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(), this.m0o.sort((e, t) => t.GetRoleConfig().Priority - e.GetRoleConfig().Priority);
-        const r = this.zsC(),
-            o = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetFormationInfo();
-        o.forEach(t => {
-            var e = this.m0o.find(e => e.GetRoleId() === t),
-                i = r.find(e => e.GetRoleId() === t);
-            e || i || o.delete(t)
+        const i = this.zsC(),
+            r = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetFormationInfo();
+        r.forEach(t => {
+            var e = this.m0o.find(e => e.GetRoleId() === t);
+            i.find(e => e.GetRoleId() === t) ? ModelManager_1.ModelManager.RoleModel.IsRoleOwned(t) || r.delete(t) : e || r.delete(t)
         }), ModelManager_1.ModelManager.RoleSelectModel.ClearData();
         let t = 1;
-        o.forEach(e => {
+        r.forEach(e => {
             ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(e), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.set(t, ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)), t++
         })
     }
@@ -181,7 +180,7 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
         var t = [];
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
             var i = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.get(e);
-            i && t.push(i.GetRoleId())
+            i && t.push(i.GetDataId())
         }
         return t
     }

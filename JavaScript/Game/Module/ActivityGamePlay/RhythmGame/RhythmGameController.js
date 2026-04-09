@@ -113,7 +113,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
                     TransitionDuration: 0
                 }), AudioSystem_1.AudioSystem.SeekOnEvent(this.Y0C, 0, {
                     Handle: this.X0C
-                })) : 8 === t && (t = 1e3 * this.CurrentPlayedTime(), i = (e = AudioSystem_1.AudioSystem.GetSourcePlayPosition(this.X0C) ?? 0) - t, 500 < Math.abs(i) && Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "MusicSyncBeat Offset too large", ["Offset", i]), this.ApplyAudioTimeOffset(i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RhythmGame", 31, "MusicSyncBeat", ["GameMusicTime", t], ["AudioTime", e], ["Offset", i])
+                })) : 8 === t && (t = 1e3 * this.CurrentPlayedTime(), i = (e = AudioSystem_1.AudioSystem.GetSourcePlayPosition(this.X0C, !0) ?? 0) - t, 500 < Math.abs(i) && Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "MusicSyncBeat Offset too large", ["Offset", i]), this.ApplyAudioTimeOffset(i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RhythmGame", 31, "MusicSyncBeat", ["GameMusicTime", t], ["AudioTime", e], ["Offset", i])
             },
             CallbackMask: 1048960
         }))

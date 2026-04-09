@@ -112,10 +112,10 @@ class AudioSystem {
             })
         }
     }
-    static GetSourcePlayPosition(t) {
-        var e, t = this._8.get(t);
-        if (t) return -1 === (e = UE.KuroAudioStatics.GetSourcePlayPosition(t)) && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t], ["position", e]), -1 === e ? void 0 : e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t])
+    static GetSourcePlayPosition(t, e = !1) {
+        var o, t = this._8.get(t);
+        if (t) return -1 === (o = UE.KuroAudioStatics.GetSourcePlayPosition(t)) && e && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t], ["position", o]), -1 === o ? void 0 : o;
+        e && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t])
     }
     static SetSwitch(t, e, o) {
         this.h8.Enqueue(() => {
