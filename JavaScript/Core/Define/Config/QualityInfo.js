@@ -160,6 +160,15 @@ class QualityInfo {
     get VisionGetTipsBgPath() {
         return this.visiongettipsbgpath()
     }
+    get VisionNameColor() {
+        return this.visionnamecolor()
+    }
+    get ItemTipsEffectColor() {
+        return this.itemtipseffectcolor()
+    }
+    get TypeAItemTipsEffectColor() {
+        return this.typeaitemtipseffectcolor()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -416,6 +425,21 @@ class QualityInfo {
     }
     visiongettipsbgpath(t) {
         var i = this.J7.__offset(this.z7, 104),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    visionnamecolor(t) {
+        var i = this.J7.__offset(this.z7, 106),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    itemtipseffectcolor(t) {
+        var i = this.J7.__offset(this.z7, 108),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    typeaitemtipseffectcolor(t) {
+        var i = this.J7.__offset(this.z7, 110),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
