@@ -30,24 +30,21 @@ class DailyActivityController extends UiControllerBase_1.UiControllerBase {
             e = await Net_1.Net.CallAsync(19370, e);
         return !!e && (ModelManager_1.ModelManager.DailyActivityModel.RefreshDailyActivityData(e.Bxs), !0)
     }
-    static RequestDailyActivityTaskReward(e) {
-        var t = Protocol_1.Aki.Protocol.sss.create();
-        t.B6n = e, Net_1.Net.Call(21411, t, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20454)
-        })
+    static async RequestDailyActivityTaskRewardAsync(e) {
+        var t = Protocol_1.Aki.Protocol.sss.create(),
+            e = (t.B6n = e, await Net_1.Net.CallAsync(21411, t));
+        if (e) {
+            if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return !0;
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20454)
+        }
+        return !1
     }
-    static RequestDailyActivityReward(e) {
+    static RequestDailyActivityReward(e, r) {
         var t = Protocol_1.Aki.Protocol.hss.create();
         t.BVn = e, Net_1.Net.Call(27483, t, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.DailyActivityModel.RefreshActivityInfo(e.BVn) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16676))
+            var t;
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ((t = ModelManager_1.ModelManager.DailyActivityModel).ShowRewardList && (ControllerHolder_1.ControllerHolder.ItemRewardController.OpenCommonRewardView(1009, t.ShowRewardList, r), t.ShowRewardList = void 0), t.RefreshActivityInfo(e.BVn)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16676))
         })
-    }
-    static RequestAllAvailableActivityReward() {
-        var e = ModelManager_1.ModelManager.DailyActivityModel.DailyActivityGoalMap;
-        const r = [];
-        e.forEach((e, t) => {
-            1 === e.State && r.push(t)
-        }), DailyActivityController.RequestDailyActivityReward(r)
     }
 }(exports.DailyActivityController = DailyActivityController).xkt = () => {
     ModelManager_1.ModelManager.DailyActivityModel.InitGoalData(), DailyActivityController.RequestDailyActivityData()

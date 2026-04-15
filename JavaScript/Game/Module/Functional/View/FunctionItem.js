@@ -35,9 +35,9 @@ class FunctionItem extends UiPanelBase_1.UiPanelBase {
     UpdateItem(e) {
         this.FunctionId = e;
         var t = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionConfig(e),
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.FunctionName), ModelManager_1.ModelManager.FunctionModel.IsOpen(e)),
-            e = (this.GetItem(0).SetUIActive(!e), this.GetUiSpriteTransition(3));
-        this.SetSpriteTransitionByPath(t.FunctionIcon, e), this.K8e()
+            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.FunctionName), ModelManager_1.ModelManager.FunctionModel.IsOpen(e)),
+            r = (this.GetItem(0).SetUIActive(!r), this.GetUiSpriteTransition(3));
+        10001 === e ? (e = ConfigManager_1.ConfigManager.FunctionConfig.GetRoleFunctionIconPath(), this.SetSpriteTransitionByPath(e, r)) : this.SetSpriteTransitionByPath(t.FunctionIcon, r), this.K8e()
     }
     K8e() {
         var e;

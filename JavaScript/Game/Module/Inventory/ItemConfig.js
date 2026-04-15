@@ -6,7 +6,7 @@ const ModelUtil_1 = require("../../../Core/Utils/ModelUtil"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class ItemConfig {
     constructor() {
-        this.Id = 0, this.ItemDataType = 0, this.ItemType = void 0, this.MainTypeId = 1, this.Name = "", this.TypeDescription = void 0, this.AttributesDescription = "", this.AttributesDescriptionArgs = [], this.ObtainedShowDescription = "", this.BgDescription = void 0, this.ShowInBag = !1, this.Icon = "", this.IconMiddle = void 0, this.IconSmall = void 0, this.Mesh = void 0, this.QualityId = 0, this.ItemAccess = [], this.SortIndex = 0, this.RedDotDisableRule = 0, this.Parameters = new Map, this.ItemBuffType = 0, this.ShowTypes = []
+        this.Id = 0, this.ItemDataType = 0, this.ItemType = void 0, this.MainTypeId = 1, this.Name = "", this.TypeDescription = void 0, this.AttributesDescription = "", this.AttributesDescriptionArgs = [], this.ObtainedShowDescription = "", this.BgDescription = void 0, this.ShowInBag = !1, this.Icon = "", this.IconBig = void 0, this.IconMiddle = void 0, this.IconSmall = void 0, this.Mesh = void 0, this.QualityId = 0, this.ItemAccess = [], this.SortIndex = 0, this.RedDotDisableRule = 0, this.Parameters = new Map, this.ItemBuffType = 0, this.ShowTypes = []
     }
     Refresh(i, s, t) {
         switch (this.Id = t, this.Icon = i.Icon, this.QualityId = i.QualityId, this.AttributesDescription = i.AttributesDescription, s) {
@@ -108,7 +108,7 @@ class ItemConfig {
         this.SortIndex = i.SortIndex, this.ShowTypes = i.ShowTypes
     }
     gmi(i) {
-        this.ItemDataType = 3, this.ItemType = 9, this.MainTypeId = 3, this.Name = i.MonsterName, this.TypeDescription = i.TypeDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = i.Mesh, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ItemBuffType = 0, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription
+        this.ItemDataType = 3, this.ItemType = 9, this.MainTypeId = 3, this.Name = i.MonsterName, this.TypeDescription = i.TypeDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = i.Mesh, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ItemBuffType = 0, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.IconBig = i.IconBig
     }
     Emi(i) {
         this.ItemDataType = 8, this.QualityId = i.QualityId, this.ItemType = 15, this.MainTypeId = 1, this.TypeDescription = i.TypeDescription, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ItemBuffType = 0, this.Name = i.Title, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription
@@ -117,7 +117,7 @@ class ItemConfig {
         this.ItemDataType = 9, this.QualityId = i.QualityId, this.ItemType = 15, this.MainTypeId = 1, this.TypeDescription = i.TypeDescription, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ItemBuffType = 0, this.Name = i.Title, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription
     }
     fmi(i) {
-        this.ItemDataType = 2, this.ItemType = 2, this.MainTypeId = 2, this.Name = i.WeaponName, this.TypeDescription = i.TypeDescription, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = i.Mesh, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ItemBuffType = 0, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription
+        this.ItemDataType = 2, this.ItemType = 2, this.MainTypeId = 2, this.Name = i.WeaponName, this.TypeDescription = i.TypeDescription, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = i.Mesh, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ItemBuffType = 0, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.IconBig = i.IconBig
     }
     Ukc(i) {
         this.ItemDataType = 14, this.QualityId = i.QualityId, this.ItemType = 24, this.MainTypeId = 1, this.Name = i.Name, this.TypeDescription = i.TypeDescription, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = i.Mesh, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription

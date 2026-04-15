@@ -44,8 +44,8 @@ class RoleDevSkillSlotItem extends UiPanelBase_1.UiPanelBase {
     wke() {
         var i = this.gxd,
             e = this.GetSprite(1),
-            t = this.GetSprite(0);
-        e?.SetUIActive(i), t?.SetUIActive(!i), t && t.SetChangeColor(i, t.changeColor)
+            t = this.GetUiSpriteTransition(0);
+        e?.SetUIActive(i), t?.RootUIComp.SetUIActive(!i), t && t.RootUIComp.SetChangeColor(i, t.RootUIComp.changeColor)
     }
     SetIsPerfectPlan(i) {
         this.fxd = i

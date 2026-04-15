@@ -94,7 +94,8 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
             [2, UE.UITexture],
             [3, UE.UINiagara],
             [4, UE.UIItem],
-            [5, UE.UIText]
+            [5, UE.UIText],
+            [6, UE.UITexture]
         ]
     }
     OnBeforeDestroy() {
@@ -118,8 +119,9 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
         e.IsQualityByType ? s.SetUIActive(!1) : (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_TipsQualityTypeLevel" + e.QualityId), e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(e.QualityId).QualityColor, e = UE.Color.FromHex(e), i.SetColor(e), i.ActivateSystem(!0), this.SetTextureByPath(t, s))
     }
     t01(e) {
-        var t = this.GetTexture(2);
-        e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.ConfigId))
+        this.GetTexture(2).SetUIActive(!1), this.GetTexture(6).SetUIActive(!1);
+        let t = this.GetTexture(2);
+        1 !== e.ItemType && 3 !== e.ItemType || (t = this.GetTexture(6)), e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.ConfigId))
     }
     uxt(e) {
         var t = this.GetText(5);

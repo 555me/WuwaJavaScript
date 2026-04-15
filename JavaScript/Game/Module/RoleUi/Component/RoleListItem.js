@@ -10,6 +10,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     RedDotController_1 = require("../../../RedDot/RedDotController"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
+    UiSequencePlayer_1 = require("../../../Ui/Base/UiSequencePlayer"),
     EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     RoleUtils_1 = require("../RoleUtils");
@@ -73,8 +74,8 @@ class RoleListItem extends GridProxyAbstract_1.GridProxyAbstract {
         let s = void 0,
             r = 1;
         for (let e = 0; e < i.length; e++) {
-            var o = i[e];
-            o.GetConfigId === t && (s = o, r = e + 1)
+            var a = i[e];
+            a.GetConfigId === t && (s = a, r = e + 1)
         }
         void 0 !== s ? (e = Math.min(r, ROLE_MAX_POSITION), this.$H_(e)) : this.$H_()
     }
@@ -110,7 +111,7 @@ class RoleListItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.s1o(s, e.NeedShowTrial), this.a1o(e), this.c7c(), this._CC(e), e.NeedRedDot ? RedDotController_1.RedDotController.BindRedDot("RoleSystemRoleList", this.GetRedDotItem(), void 0, this.DataId) : this.GetRedDotItem().SetUIActive(!1), t ? this.OnSelected(!1) : this.OnDeselected(!1)
     }
     OnSelected(e) {
-        this.SetToggleState(1, !0), this.N1l(this.DataId), this.c7c()
+        this.SetToggleState(1, !0), this.N1l(this.DataId), this.c7c(), this.RoleIconItem?.PlaySelectSequence()
     }
     N1l(e) {
         e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
@@ -125,6 +126,9 @@ class RoleListItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 exports.RoleListItem = RoleListItem;
 class RoleIconItem extends UiPanelBase_1.UiPanelBase {
+    constructor() {
+        super(...arguments), this.jPt = 0, this.$pt = void 0
+    }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
             [0, UE.UITexture],
@@ -133,8 +137,23 @@ class RoleIconItem extends UiPanelBase_1.UiPanelBase {
             [3, UE.UISprite]
         ]
     }
+    OnStart() {
+        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
+    }
     Refresh(e) {
-        this.SetRoleIconByRoleIdOrSkinId(e.GetRoleConfig().RoleHeadIconBig, this.GetTexture(0), e.GetRoleId(), e.GetRoleSkinId(), void 0, "RoleRootView"), this.mFe(e.GetRoleConfig().QualityId)
+        this.jPt = e.GetRoleConfig().QualityId, this.SetRoleIconByRoleIdOrSkinId(e.GetRoleConfig().RoleHeadIconBig, this.GetTexture(0), e.GetRoleId(), e.GetRoleSkinId(), void 0, "RoleRootView"), this.mFe(this.jPt), this.$op(this.jPt)
+    }
+    $op(e) {
+        4 === e ? this.$pt.PlaySequencePurely("Purple") : 5 === e && this.$pt.PlaySequencePurely("Yellow")
+    }
+    PlaySelectSequence() {
+        switch (this.jPt) {
+            case 4:
+                this.$pt.PlaySequencePurely("PurpleSelect");
+                break;
+            case 5:
+                this.$pt.PlaySequencePurely("YellowSelect")
+        }
     }
     mFe(e) {
         var t = this.GetSprite(1),

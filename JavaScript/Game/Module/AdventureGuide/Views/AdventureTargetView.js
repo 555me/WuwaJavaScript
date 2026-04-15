@@ -85,7 +85,8 @@ class AdventureTargetView extends UiTabViewBase_1.UiTabViewBase {
             [15, UE.UIText],
             [16, UE.UIText],
             [19, UE.UIText],
-            [20, UE.UIText]
+            [20, UE.UIText],
+            [21, UE.UIText]
         ], this.BtnBindInfo = [
             [0, this.g6e],
             [3, this.d6e],
@@ -100,7 +101,7 @@ class AdventureTargetView extends UiTabViewBase_1.UiTabViewBase {
     }
     OnTickUiTabViewBase(e) {
         var t;
-        this._6e || (t = this.h6e.fillAmount) < this.l6e && this.h6e.SetFillAmount(t + FRONT_ADD_FRAME)
+        this._6e || (t = this.h6e.fillAmount) < this.l6e && (t = Math.min(t + FRONT_ADD_FRAME, this.l6e), this.h6e.SetFillAmount(t))
     }
     OnStart() {
         this.GetText(1).SetUIActive(!1), this.h6e = this.GetSprite(8), this.GetItem(14).SetUIActive(!0), this.s6e = this.GetButton(0), this.GetItem(5).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.H3e = new GenericLayout_1.GenericLayout(this.GetLayoutBase(7), this.YVe), this.a6e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(12), this.m6e), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
@@ -157,11 +158,11 @@ class AdventureTargetView extends UiTabViewBase_1.UiTabViewBase {
         this.s6e?.RootUIComp.SetUIActive(n.includes(e)), this.s6e.SetSelfInteractive(v <= g && !s.includes(e)), n.includes(e) ? (s.includes(e) ? LguiUtil_1.LguiUtil.SetLocalText(_, REWARD_RECEIVED) : v <= g ? LguiUtil_1.LguiUtil.SetLocalText(_, GET_REWARD) : LguiUtil_1.LguiUtil.SetLocalText(_, AdventureGuideController_1.DOING), a.SetUIActive(!0), o.SetUIActive(!0), h.SetUIActive(!1)) : (o.SetUIActive(!1), h.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "Adventure_Taget_UnlockTips", e - 1, t?.LevelUnlockCount))
     }
     E6e(e) {
-        this.a6e?.RefreshByData(e)
+        this.a6e?.RefreshByData(e, void 0, !0)
     }
     S6e(e) {
-        var t, i, r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetChapterAdventureConfig(e);
-        r && (i = e >= ConfigManager_1.ConfigManager.AdventureModuleConfig.GetMaxChapter(), t = ModelManager_1.ModelManager.AdventureGuideModel.GetChapterReceivedCount(e), r = r.RewardUnlockCount, i ? (this.GetText(6).SetText(t + "/" + r), this.l6e = Math.min(1, t / r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(19), "Adventure_Taget_LastLevel")) : (i = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetChapterAdventureConfig(e + 1).LevelUnlockCount, this.GetText(6).SetText(t + "/" + i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(19), t < i ? "Adventure_Taget_NextLevelLock" : "Adventure_Taget_NextLevelUnlock", e + 1), this.l6e = Math.min(1, t / i)), i = ModelManager_1.ModelManager.AdventureGuideModel.GetUnLockChaptersList().includes(e), this.GetText(19).SetUIActive(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "Adventure_Taget_State_Number", e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "Adventure_Taget_RewardUnlock", Math.min(t, r), r), this.GetItem(9).SetUIActive(r <= t && !ModelManager_1.ModelManager.AdventureGuideModel.GetRewardChaptersList().includes(e)))
+        var t, i, r, s = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetChapterAdventureConfig(e);
+        s && (r = e >= ConfigManager_1.ConfigManager.AdventureModuleConfig.GetMaxChapter(), t = ModelManager_1.ModelManager.AdventureGuideModel.GetChapterReceivedCount(e), i = s.RewardUnlockCount, r ? (this.GetText(6).SetText(t.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), "Wandering_Log_Prograss", s.LevelUnlockCount), this.l6e = Math.min(1, t / i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(19), "Adventure_Taget_LastLevel")) : (r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetChapterAdventureConfig(e + 1).LevelUnlockCount, this.GetText(6).SetText(t.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), "Wandering_Log_Prograss", r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(19), t < r ? "Adventure_Taget_NextLevelLock" : "Adventure_Taget_NextLevelUnlock", e + 1), this.l6e = Math.min(1, t / r)), s = ModelManager_1.ModelManager.AdventureGuideModel.GetUnLockChaptersList().includes(e), this.GetText(19).SetUIActive(s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "Adventure_Taget_State_Number", e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "Adventure_Taget_RewardUnlock", Math.min(t, i), i), this.GetItem(9).SetUIActive(i <= t && !ModelManager_1.ModelManager.AdventureGuideModel.GetRewardChaptersList().includes(e)))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var t = Number(e[0]),

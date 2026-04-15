@@ -13,7 +13,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     PayShopGoods_1 = require("../../PayShopData/PayShopGoods"),
     PayShopDefine_1 = require("../../PayShopDefine"),
-    NORMALCOLOR = "BCCDD0FF",
+    NORMALCOLOR = "F9FFFFFF",
     REDCOLOR = "BA5C59FF";
 class PayShopItemBaseSt {
     constructor() {

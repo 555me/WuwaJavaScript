@@ -61,10 +61,9 @@ class PhantomTipsView extends UiViewBase_1.UiViewBase {
     }
     Hqe(i) {
         var t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i.GetQuality()),
-            e = UE.Color.FromHex(t.TextColor),
-            s = this.GetText(0),
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(s, i.GetMonsterName()), s.SetColor(e), this.GetText(1).SetText(i.GetCost().toString()), this.tQC.RefreshByData(i.GetConfigId(!0)), this.SetTextureByPath(t.AcquireNewItemQualityTexPath, this.GetTexture(3)), this.rgi = 5 === t?.Id, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.GetFetterGroupId()));
-        this.bxt.Update(s), this.fvt(i), this.Soh(t)
+            e = this.GetText(0),
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.GetMonsterName()), this.GetText(1).SetText(i.GetCost().toString()), this.tQC.RefreshByData(i.GetConfigId(!0)), this.SetTextureByPath(t.AcquireNewItemQualityTexPath, this.GetTexture(3)), this.rgi = 5 === t?.Id, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.GetFetterGroupId()));
+        this.bxt.Update(e), this.fvt(i), this.Soh(t)
     }
     _Oe(i) {
         var t = i.GetIsLock(),

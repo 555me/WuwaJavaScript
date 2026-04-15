@@ -371,7 +371,7 @@ class RegressPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.nFe);
+        this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RegressPanelRemainTime"), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.nFe);
         var e = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpRole(),
             e = (this.tFe.RefreshByData(e), ModelManager_1.ModelManager.ActivityRegressModel.CheckIfInShowTime);
         this.CNe = e ? this.CNe = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData : ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData, this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.kOe, TimeUtil_1.TimeUtil.InverseMillisecond), this.kOe()

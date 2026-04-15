@@ -48,7 +48,7 @@ class NewItemTipsView extends UiTickViewBase_1.UiTickViewBase {
             else {
                 e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByConfig(i);
                 const t = UE.Color.FromHex(e.TextColor);
-                this.GetText(1).SetColor(t), this.rgi = 5 <= (e?.Id ?? 0);
+                this.rgi = 5 <= (e?.Id ?? 0);
                 i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.rgi ? "NS_Fx_LGUI_Item_Golden" : "NS_Fx_LGUI_Item_Other");
                 const r = new CustomPromise_1.CustomPromise;
                 ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.NiagaraSystem, e => {

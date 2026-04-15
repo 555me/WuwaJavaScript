@@ -43,6 +43,9 @@ class MonsterInfo {
     get PerchId() {
         return GameUtils_1.GameUtils.ConvertToArray(this.perchidLength(), this.perchid, this)
     }
+    get IconBig() {
+        return this.iconbig()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -126,6 +129,11 @@ class MonsterInfo {
     perchidArray() {
         var t = this.J7.__offset(this.z7, 26);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    iconbig(t) {
+        var i = this.J7.__offset(this.z7, 28),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.MonsterInfo = MonsterInfo;

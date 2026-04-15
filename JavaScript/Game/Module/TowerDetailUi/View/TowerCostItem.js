@@ -18,8 +18,8 @@ class TowerCostItem extends UiPanelBase_1.UiPanelBase {
     Update(e) {
         var t = this.GetText(0),
             a = (t.SetText("" + e), e >= TowerData_1.HIGH_COST),
-            e = a ? TowerData_1.highColor : 0 === e ? TowerData_1.noneColor : TowerData_1.lowColor;
-        t.SetColor(e), this.GetItem(1).SetChangeColor(a, this.GetItem(1)?.changeColor)
+            a = a ? TowerData_1.highColor : 0 === e ? TowerData_1.noneColor : TowerData_1.lowColor;
+        t.SetColor(a), this.GetItem(1).SetColor(a)
     }
 }
 exports.TowerCostItem = TowerCostItem;

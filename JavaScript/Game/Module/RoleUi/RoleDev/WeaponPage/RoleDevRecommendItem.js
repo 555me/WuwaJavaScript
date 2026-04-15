@@ -53,9 +53,7 @@ class RoleDevRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
             [4, UE.UIItem],
             [5, UE.UIText],
             [6, UE.UIItem],
-            [7, UE.UIItem],
-            [8, UE.UIItem],
-            [9, UE.UIItem]
+            [7, UE.UIItem]
         ], this.BtnBindInfo = [
             [2, this.y8i]
         ]
@@ -79,7 +77,7 @@ class RoleDevRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
         return this.Xlm
     }
     PKt(t) {
-        this.GetItem(7)?.SetUIActive(t.IsEquipped), this.GetButton(2).RootUIComp.SetUIActive(!t.IsEquipped && t.IsCall), this.o9i(t), this.cvd(t), this.ssc(t), this.XqC()
+        this.GetItem(7)?.SetUIActive(t.IsEquipped), this.GetButton(2).RootUIComp.SetUIActive(!t.IsEquipped && t.IsCall), this.o9i(t), this.cvd(t), this.ssc(t)
     }
     ssc(t) {
         t = {
@@ -143,11 +141,6 @@ class RoleDevRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     avd() {
         UiManager_1.UiManager.OpenView("GachaMainView", this.Pe.GachaId)
-    }
-    XqC() {
-        var t = this.GetItem(8),
-            e = this.GetItem(9);
-        t.SetUIActive(0 !== this.GridIndex), e.SetUIActive(0 === this.GridIndex)
     }
 }
 exports.RoleDevRecommendItem = RoleDevRecommendItem;

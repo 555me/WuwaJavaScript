@@ -36,6 +36,7 @@ const UE = require("ue"),
     AlertAreaInfoView_1 = require("../AlertAreaView/AlertAreaInfoView"),
     BattleDungeonGuideButton_1 = require("../BattleChildView/BattleDungeonGuideButton"),
     BattleEntranceButton_1 = require("../BattleChildView/BattleEntranceButton"),
+    BattleEntranceRoleButton_1 = require("../BattleChildView/BattleEntranceRoleButton"),
     BattleFishingView_1 = require("../BattleChildView/BattleFishingView"),
     BattleFormationButton_1 = require("../BattleChildView/BattleFormationButton"),
     BattleOnlineButton_1 = require("../BattleChildView/BattleOnlineButton"),
@@ -378,7 +379,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     async Utt() {
         var t = this.GetItem(8);
-        (await this.Vtt(t, "FunctionRole", 10001, !0)).BindOnClicked(this.mtt)
+        (await this.Gop(t, "FunctionRole", 10001, !0)).BindOnClicked(this.mtt)
     }
     async Att() {
         var t = this.GetItem(9);
@@ -426,6 +427,16 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                 HideByRoleConfig: !0
             };
         this.Zet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleTowerButton_1.BattleTowerButton, e), this.Zet.BindOnClicked(this.ftt)
+    }
+    async Gop(t, e = void 0, i = void 0, s = !1, a = !0, n = 3) {
+        e = {
+            RedDotName: e,
+            FunctionType: i,
+            ChildType: n,
+            HideInGamepad: s,
+            HideByRoleConfig: a
+        }, i = await this.NewStaticChildViewAsync(t.GetOwner(), BattleEntranceRoleButton_1.BattleEntranceRoleButton, e);
+        return this.Het.push(i), i
     }
     async Vtt(t, e = void 0, i = void 0, s = !1, a = !0, n = 3) {
         e = {

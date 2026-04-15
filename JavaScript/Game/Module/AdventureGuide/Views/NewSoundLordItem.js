@@ -33,8 +33,9 @@ class NewSoundLordItem extends UiPanelBase_1.UiPanelBase {
                 this.SetTextureShowUntilLoaded(r.BigIcon, t);
                 const i = r.AdditionalId;
                 LordGymController_1.LordGymController.LordGymInfoRequest().finally(() => {
-                    var e = ModelManager_1.ModelManager.LordGymModel?.GetLordGymEntranceFinish(i);
-                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "LordGymDifficulty", e ?? "0/0")
+                    var e = ModelManager_1.ModelManager.LordGymModel.GetGymCanFightMaxLevelWithoutLockCondition(i),
+                        r = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(i);
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "LordGymDifficulty", r, e)
                 })
             }
         }

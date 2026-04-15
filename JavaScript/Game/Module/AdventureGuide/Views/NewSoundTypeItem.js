@@ -64,7 +64,7 @@ class NewSoundTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
         t && this.SetSelectToggle(1)
     }
     SetSelectToggle(t = 1) {
-        this.GetExtendToggle(3).SetToggleStateForce(t, !1, !0), this.G8e(this.q8e, this.H5e)
+        this.GetExtendToggle(3).SetToggleStateForce(t, !1, !1, !0), this.G8e(this.q8e, this.H5e)
     }
     GetSelfToggle() {
         return this.GetExtendToggle(3)

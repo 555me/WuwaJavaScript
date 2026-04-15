@@ -72,7 +72,7 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
             t = this.GetSkillNodeId(),
             e = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(e, t),
             i = this.GetLevelText();
-        i && (t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillMaxLevelBySkillNodeId(t), LguiUtil_1.LguiUtil.SetLocalText(i, "LevelRichText", e, t))
+        i && (t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillMaxLevelBySkillNodeId(t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoleSkillTreeLevelText", e, t))
     }
     SetToggleCallBack(e) {
         this.pdo.SetToggleCallBack(e)

@@ -18,7 +18,7 @@ const UE = require("ue"),
     VisionFetterSuitItem_1 = require("./VisionFetterSuitItem"),
     NORMALCOLOR = "EBE5D7FF",
     GREENCOLOR = "E0D799FF",
-    GRAYCOLOR = "A0CBCBFF",
+    GRAYCOLOR = "F9FFFF6F",
     COUNTERHELPID = 59;
 class VisionDetailDesc {
     constructor() {
