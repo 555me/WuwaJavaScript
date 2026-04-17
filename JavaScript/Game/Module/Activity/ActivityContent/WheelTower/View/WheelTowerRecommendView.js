@@ -15,7 +15,11 @@ class WheelTowerRecommendView extends UiViewBase_1.UiViewBase {
             var e = new WheelTowerRecommendTeam_1.WheelTowerRecommendTeam;
             return e.OnApplyBtnClick = this.AlC, e
         }, this.AlC = e => {
-            ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList = [...e.C5n], ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = e.$As[0], this.CloseMe()
+            var r = e.C5n.map(e => {
+                var r = ModelManager_1.ModelManager.RoleModel.GetCorrectMainRoleConfig(e);
+                return r ? r.Id : e
+            });
+            ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList = r, ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = e.$As[0], this.CloseMe()
         }
     }
     OnRegisterComponent() {
